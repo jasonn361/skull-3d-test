@@ -1,12 +1,246 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming soon</title>
+<link rel="icon" href="data:,">
+<meta name="format-detection" content="telephone=no">
+<title>Xương đầu mặt</title>
+<link rel="stylesheet" href="css/app.css">
+<!-- the import map must come before any module load, modulepreload included -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/addons/",
+    "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js"
+  }
+}
+</script>
+<link rel="modulepreload" href="vendor/three/build/three.core.js">
+<link rel="modulepreload" href="vendor/three/build/three.module.js">
+<link rel="modulepreload" href="vendor/three/addons/controls/OrbitControls.js">
+<link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="vendor/three-mesh-bvh/index.module.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/viewer.js">
+<link rel="modulepreload" href="js/cel-material.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/tips.js">
+<script>
+// Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
+// missing or the module code does not start in time; also starts the downloads early.
+(function () {
+  var W = window, q = new URLSearchParams(location.search), s = {};
+  try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
+  var lang = q.get('lang') || s.lang;
+  if (lang !== 'en') lang = 'vi';
+  var theme = q.get('bg') || s.theme;
+  document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+  document.documentElement.lang = lang;
+  W.__skull = { errors: [], started: false, failed: false };
+  // previous visit in this tab ended unexpectedly? (flag set on start and on a
+  // back-forward return, cleared on pagehide; per tab, so other tabs do not touch it)
+  try { W.__skull.prevCrash = sessionStorage.getItem('skull.running') === '1'; sessionStorage.setItem('skull.running', '1'); } catch (e) {}
+  W.addEventListener('pagehide', function () { try { sessionStorage.removeItem('skull.running'); } catch (e) {} });
+  W.addEventListener('pageshow', function (e) { if (e.persisted) { try { sessionStorage.setItem('skull.running', '1'); } catch (er) {} } });
+
+  var TEXT = {
+    vi: 'Thiết bị này không chạy được mô hình 3D. Hãy thử Safari hoặc Chrome mới hơn, hoặc một máy khác.',
+    en: 'This device cannot run the 3D model. Try a newer Safari or Chrome, or another device.'
+  };
+  W.__skullFail = function (reason) {
+    if (W.__skull.failed) return;
+    W.__skull.failed = true; W.__skull.failReason = String(reason);
+    function show() {
+      var c = document.getElementById('no3d');
+      if (!c) return setTimeout(show, 50);
+      var first = lang === 'en' ? 'en' : 'vi', second = first === 'en' ? 'vi' : 'en';
+      c.querySelector('.no3d-main').textContent = TEXT[first];
+      c.querySelector('.no3d-alt').textContent = TEXT[second];
+      c.querySelector('.no3d-why').textContent = String(reason).slice(0, 200);
+      c.hidden = false;
+      document.documentElement.classList.add('no3d');
+    }
+    show();
+  };
+  W.addEventListener('error', function (e) {
+    var t = e.target, msg;
+    if (t && t !== W && t.tagName) msg = 'could not load ' + (t.src || t.href || t.tagName);
+    else msg = (e.message || 'script error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '');
+    W.__skull.errors.push(msg);
+    if (!W.__skull.started) W.__skullFail(msg);
+  }, true);
+  W.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason; W.__skull.errors.push('unhandled: ' + (r && r.message ? r.message : String(r)));
+  });
+  try {
+    var c = document.createElement('canvas'), g = c.getContext('webgl2');
+    if (!g) W.__skullFail('WebGL 2 is not available');
+    else { var lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } // free the probe context at once
+  } catch (e) { W.__skullFail('WebGL 2 check failed: ' + e.message); }
+  if (q.get('fail') === '1') W.__skullFail('forced by the URL (fail=1)');
+  if (!(W.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+    W.__skullFail('This browser has no import maps (needs Safari 16.4 or newer)');
+  }
+  W.__skull.watchdog = setTimeout(function () { if (!W.__skull.started) W.__skullFail('the 3D code did not start within 25 s'); }, 25000);
+  // start the downloads at once, in parallel with the script files
+  if (!W.__skull.failed && W.fetch) {
+    var lv = q.get('level'); if (lv !== 'low' && lv !== 'full') lv = 'medium';
+    var url = 'models/skull_' + lv + '.glb';
+    W.__skull.early = {
+      manifest: fetch('models/manifest.json').then(function (r) { if (!r.ok) throw new Error('manifest HTTP ' + r.status); return r.json(); }),
+      level: lv, url: url, start: performance.now(), response: fetch(url)
+    };
+    W.__skull.early.manifest.catch(function () {});
+    W.__skull.early.response.catch(function () {});
+  }
+})();
+</script>
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
-<p>Coming soon.</p>
+<div id="app">
+  <canvas id="view" tabindex="0" data-t-aria="model_label"></canvas>
+  <div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progress-fill"></div></div>
+
+  <header id="topbar">
+    <div class="brand panel">
+      <h1 id="title" data-t="title">Xương đầu mặt</h1>
+      <span id="tri-count" class="muted dev-only"></span>
+    </div>
+    <div class="bar-controls">
+      <div class="seg" role="group" id="detail-seg" data-t-aria="detail">
+        <span class="seg-label" aria-hidden="true"><span class="seg-text" data-t="detail">Độ chi tiết</span><svg class="seg-icon" viewBox="0 0 24 24" width="20" height="20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3z"/><path d="M7.5 11.5h9L12 19.5z"/></g></svg></span>
+        <button type="button" data-level="low" data-t="detail_low">Thấp</button>
+        <button type="button" data-level="medium" data-t="detail_medium">Trung bình</button>
+        <button type="button" data-level="full" data-t="detail_full">Đầy đủ</button>
+      </div>
+      <div class="seg" role="group" id="look-seg" data-t-aria="colouring">
+        <button type="button" data-look="natural" data-t="look_natural">Màu tự nhiên</button>
+        <button type="button" data-look="coded" data-t="look_coded">Tô màu từng xương</button>
+      </div>
+      <div class="seg" role="group" id="lang-seg" data-t-aria="language">
+        <button type="button" data-lang="vi" lang="vi">VI</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="views" class="pill" data-t-aria="views">
+    <button type="button" data-view="front" data-t="view_front">Trước</button>
+    <button type="button" data-view="back" data-t="view_back">Sau</button>
+    <button type="button" data-view="right" data-t="view_right">Phải</button>
+    <button type="button" data-view="left" data-t="view_left">Trái</button>
+    <button type="button" data-view="top" data-t="view_top">Trên</button>
+    <button type="button" data-view="below" data-t="view_below">Dưới</button>
+    <button type="button" data-view="home" class="reset" data-t="reset">Đặt lại</button>
+  </nav>
+
+  <aside id="side">
+    <section id="card" class="panel" hidden aria-live="polite">
+      <div class="card-head">
+        <div>
+          <h2 id="card-name"></h2>
+          <p id="card-alt" class="muted"></p>
+        </div>
+        <button type="button" id="card-close" class="icon" data-t-aria="close"><span aria-hidden="true">&#x2715;</span></button>
+      </div>
+      <div id="card-body">
+        <dl id="card-facts"></dl>
+        <div id="card-tip" class="tip" hidden>
+          <p class="tip-label"><svg class="bulb" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2a7 7 0 0 0-4.1 12.7c.7.5 1.1 1.2 1.1 2v.6h6v-.6c0-.8.4-1.5 1.1-2A7 7 0 0 0 12 2.2z"/><path fill="currentColor" d="M9.2 18.8h5.6v1.3a1.3 1.3 0 0 1-1.3 1.3h-3a1.3 1.3 0 0 1-1.3-1.3z" opacity="0.75"/></svg><span id="card-tip-label"></span></p>
+          <p id="card-tip-hook" class="tip-hook"></p>
+          <button type="button" id="card-tip-toggle" class="tip-toggle" aria-expanded="false" aria-controls="card-tip-text"><span class="tip-toggle-text"></span><span class="chev" aria-hidden="true"></span></button>
+          <p id="card-tip-text" class="tip-more" hidden></p>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button type="button" id="btn-hide" data-t="hide">Ẩn</button>
+        <button type="button" id="btn-isolate" data-t="isolate">Chỉ xem phần này</button>
+        <button type="button" id="btn-showall" data-t="show_all">Hiện tất cả</button>
+      </div>
+    </section>
+    <section id="parts" class="panel">
+      <button type="button" id="parts-toggle" aria-expanded="false" aria-controls="parts-list">
+        <span data-t="parts">Các phần</span> <span id="parts-count" class="muted"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div id="parts-list" hidden></div>
+    </section>
+  </aside>
+
+  <div id="tools" class="pill">
+    <button type="button" id="btn-outlines" aria-pressed="true" data-t="outlines">Đường viền</button>
+    <button type="button" id="btn-theme" class="icon">
+      <svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></g></svg>
+    </button>
+    <button type="button" id="btn-speed" class="icon dev-only" aria-expanded="false" data-t-aria="speed_test">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3.2-3.2M9.5 2.5h5M12 2.5v3.5"/></g></svg>
+    </button>
+  </div>
+
+  <a id="credits-link" href="credits.html"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.6"/></g><circle cx="12" cy="7.7" r="1.35" fill="currentColor"/></svg><span id="credits-text">Nguồn</span></a>
+
+  <section id="speed" class="panel" hidden>
+    <div class="card-head">
+      <h2 data-t="speed_test">Đo tốc độ</h2>
+      <button type="button" id="speed-close" class="icon" data-t-aria="close"><span aria-hidden="true">&#x2715;</span></button>
+    </div>
+    <div class="speed-actions">
+      <button type="button" id="btn-run" data-t="run_speed_test">Chạy đo tốc độ</button>
+      <button type="button" id="btn-runall" data-t="run_all">Chạy tất cả</button>
+      <button type="button" id="btn-copy" data-t="copy_results">Sao chép kết quả</button>
+    </div>
+    <div class="stress-row">
+      <span data-t="stress">Thử tải</span>
+      <div class="seg" role="group" id="stress-seg" data-t-aria="stress">
+        <button type="button" data-stress="1">1</button>
+        <button type="button" data-stress="2">2</button>
+        <button type="button" data-stress="4">4</button>
+        <button type="button" data-stress="8">8</button>
+      </div>
+    </div>
+    <p id="speed-status" class="muted" aria-live="polite"></p>
+    <div id="speed-results"></div>
+    <p class="note">On an iPad, a result stuck at exactly 30 frames per second usually means Low Power Mode is on.</p>
+    <textarea id="speed-report" rows="6" readonly hidden aria-label="Report"></textarea>
+    <dl id="speed-facts" class="facts"></dl>
+  </section>
+
+  <div id="hint" class="toast" data-t="tap_hint" hidden>Chạm vào một phần để xem tên</div>
+  <div id="notice" class="toast" hidden></div>
+  <div id="loading" class="loading"><span data-t="loading">Đang tải mô hình…</span></div>
+
+  <div id="no3d" hidden role="alert">
+    <div class="no3d-card">
+      <p class="no3d-main"></p>
+      <p class="no3d-alt muted"></p>
+      <p class="no3d-why muted"></p>
+    </div>
+  </div>
+  <pre id="selftest" hidden></pre>
+</div>
+<script>
+// The credits link follows the language switch: main.js sets <html lang> every time the language
+// changes (the label is not in the ui_text table, so it is set here, by textContent).
+(function () {
+  var el = document.getElementById('credits-text'), root = document.documentElement;
+  if (!el) return;
+  var LABEL = { vi: 'Nguồn', en: 'Credits' };
+  function sync() {
+    var l = root.lang === 'en' ? 'en' : 'vi';
+    el.textContent = LABEL[l];
+    el.parentNode.lang = l;
+  }
+  sync();
+  if (window.MutationObserver) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
 </body>
 </html>
