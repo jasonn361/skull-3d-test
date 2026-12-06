@@ -90,8 +90,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .seg { display: inline-flex; padding: 3px; gap: 2px; white-space: nowrap; }
 .seg button { padding: 0 12px; }
-.seg-label { align-self: center; display: inline-flex; align-items: center; padding: 0 6px 0 9px; font-size: 12.5px; color: var(--muted); }
-.seg-icon { display: none; }
 
 /* ---- top bar ---- */
 #progress {
@@ -139,6 +137,9 @@ button:disabled { opacity: 0.45; cursor: default; }
 #card-body {
   flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
   -webkit-overflow-scrolling: touch; margin-right: -6px; padding-right: 6px;
+  /* the room of a scrollbar is kept whether one shows or not: the text never rewraps when it
+     comes or goes (it stayed, with "More" cut, after the parts list was closed) */
+  scrollbar-gutter: stable;
 }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .card-head h2 { margin: 6px 0 2px; font-size: 19px; font-weight: 650; line-height: 1.25; }
@@ -153,6 +154,16 @@ button:disabled { opacity: 0.45; cursor: default; }
    does not get a scrollbar for nothing but a margin */
 #card .card-actions { margin-top: 10px; }
 #card-tip { margin-top: 10px; }
+/* the quiet line under the buttons (how to keep several parts; opens the parts list); with the
+   buttons, it never scrolls away */
+#keep-hint {
+  flex: none; display: block; width: 100%; min-width: 0; min-height: 36px; margin-top: 4px; padding: 4px 2px;
+  text-align: left; font-size: 13px; line-height: 1.35; color: var(--muted); background: transparent; border-radius: 6px;
+}
+@media (hover: hover) { #keep-hint:hover { background: transparent; color: var(--text); text-decoration: underline; } }
+/* a touch screen has no hover: the line is always underlined there, so it reads as something to
+   tap, and it is as tall as the other buttons of the card */
+@media (hover: none), (pointer: coarse) { #keep-hint { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; } }
 
 /* ---- memory tip (name card and parts list) ---- */
 .tip {
@@ -265,6 +276,10 @@ button:disabled { opacity: 0.45; cursor: default; }
 .no3d-main { font-size: 19px; font-weight: 600; margin: 0 0 10px; }
 .no3d-alt { margin: 0 0 12px; }
 .no3d-why { font-size: 12px; margin: 0; }
+/* the crash guard's card: one button that tries again now (44 px tall, as every button) */
+#no3d .no3d-retry { margin-top: 6px; background: var(--on-bg); color: var(--on-text); border-radius: 999px; padding: 0 20px; }
+.no3d-retry-alt { font-weight: normal; opacity: 0.8; }
+.no3d-retry-main { font-weight: 600; }
 html.no3d #topbar, html.no3d #views, html.no3d #side, html.no3d #tools, html.no3d .loading, html.no3d #hint { display: none; }
 #selftest { position: absolute; left: 0; bottom: 0; max-width: 40vw; max-height: 30vh; overflow: auto; font-size: 10px; z-index: 60; background: var(--panel-solid); margin: 0; }
 
@@ -283,10 +298,6 @@ html.no3d #topbar, html.no3d #views, html.no3d #side, html.no3d #tools, html.no3
   .brand { padding: 4px 10px; }
   .brand h1 { font-size: 17px; }
   .seg button { padding: 0 9px; }
-  /* one row at 810 px with Vietnamese texts: the detail label becomes a small icon (the group keeps its name) */
-  .seg-label { padding: 0 2px 0 7px; }
-  .seg-text { display: none; }
-  .seg-icon { display: block; }
   #views {
     top: calc(var(--bar-b, 62px) + 8px); transform: none;
     flex-direction: row; gap: 2px;
@@ -315,10 +326,15 @@ html.no3d #topbar, html.no3d #views, html.no3d #side, html.no3d #tools, html.no3
   #views button { min-width: 54px; font-size: 14px; }
 }
 
-/* ---- credits link (bottom left corner; free of the view pill, the card and the tools) ---- */
-#credits-link {
+/* ---- bottom left corner: credits link and frame-rate readout (free of the view pill, the card and the tools) ---- */
+#corner {
   position: absolute; z-index: 10;
   left: calc(var(--safe-l) + 12px); bottom: calc(var(--safe-b) + 17px);
+  display: flex; align-items: center; gap: 4px;
+  pointer-events: none;
+}
+#credits-link {
+  pointer-events: auto;
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; padding: 0 12px; border-radius: 10px;
   font-size: 13.5px; color: var(--muted); text-decoration: none;
@@ -328,10 +344,20 @@ html.no3d #topbar, html.no3d #views, html.no3d #side, html.no3d #tools, html.no3
 @media (hover: hover) { #credits-link:hover { color: var(--text); background: var(--hover); text-decoration: underline; } }
 #credits-link:focus { outline: none; }
 #credits-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; color: var(--text); }
-html.no3d #credits-link { display: none; }
-/* portrait: the bottom sheet rises 24 px to leave a strip for the link under it */
+/* frame rate while the model moves (see FpsMeter in viewer.js); dimmed between movements; it
+   never takes a touch, so a drag can start on it */
+#fps {
+  flex: none; min-width: 68px; padding: 3px 8px; border-radius: 8px;
+  font-size: 12.5px; line-height: 1.3; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap;
+  color: var(--muted); background: var(--panel); border: 1px solid var(--line);
+  transition: background-color var(--t), border-color var(--t);
+}
+#fps.live { color: var(--text); }
+html.no3d #corner { display: none; }
+/* portrait: the bottom sheet rises 24 px to leave a strip for the corner under it */
 @media (orientation: portrait) and (max-width: 1100px) {
-  #credits-link { bottom: calc(var(--safe-b) + 1px); left: calc(var(--safe-l) + 10px); min-height: 32px; padding: 0 10px; font-size: 13px; }
+  #corner { bottom: calc(var(--safe-b) + 1px); left: calc(var(--safe-l) + 10px); }
+  #credits-link { min-height: 32px; padding: 0 10px; font-size: 13px; }
   #side { bottom: calc(var(--safe-b) + 34px); }
   #speed { bottom: calc(var(--safe-b) + 34px); }
   #hint { bottom: calc(var(--safe-b) + 100px); }

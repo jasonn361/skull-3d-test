@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import { runSpeedTest } from './speedtest.js';
 import { tipFor } from './tips.js';
+import { FpsMeter } from './viewer.js';
+import { DetailGovernor, LEVELS, SCALES } from './detail.js';
+import { Guard, readGuard, afterDeath, bannedAt, allowedAt, offAt, firstLevel, GUARD_KEY, RISK_KEY } from './guard.js';
 
 const wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 // failure details stay ASCII (Vietnamese text as \u escapes)
@@ -30,6 +33,13 @@ function outlineBox( viewer ) {
 
 async function settle( viewer ) {
   for ( let i = 0; i < 40 && ( viewer.tween || viewer._raf ); i ++ ) await nextFrame();
+  await nextFrame();
+}
+// until the picture is at rest (a glide after a drag lasts a fixed time, not a number of frames),
+// at most `ms`
+async function untilRest( viewer, ms = 4000 ) {
+  const t0 = performance.now();
+  while ( ( viewer.moving || viewer._raf ) && performance.now() - t0 < ms ) await nextFrame();
   await nextFrame();
 }
 
@@ -94,6 +104,12 @@ export async function runSelfTest( app ) {
     out.gpu = viewer.gpuString();
 
     out.style = viewer.style;
+    // what the address asked for, as the page took it (option runs read this)
+    out.startState = { query: location.search, lang: app.state.lang, look: app.state.look, theme: app.state.theme, outlines: app.state.outlines, level: viewer.level, fallback: !! viewer.fallback };
+    // the crash guard's marker as the page found it (a marker left by an earlier visit stays: the
+    // guard is off in the self-test)
+    let riskAtStart = null;
+    try { riskAtStart = sessionStorage.getItem( RISK_KEY ); } catch ( e ) { riskAtStart = 'unreadable'; }
 
     stage( 'parts' );
     // 1. every manifest part found in the GLB
@@ -132,13 +148,36 @@ export async function runSelfTest( app ) {
     const good = out.picks.filter( ( p ) => p.hit === p.want ).length;
     check( 'picks hit the expected parts', good >= 2, good + ' of 3' );
     check( 'picks hit something', out.picks.every( ( p ) => p.hit ) );
-    // clicking empty space clears
-    viewer.select( out.picks[ 0 ].hit );
-    const r = viewer.canvas.getBoundingClientRect();
-    const empty = viewer.pick( r.left + r.width - 60, r.top + r.height - 30 );
-    out.emptyPick = empty;
-    viewer.select( empty );
-    check( 'empty pick clears selection', viewer.selected === null );
+    // a real tap (pointer down and up on the canvas) on empty space keeps the selection and its
+    // card; a tap on another part switches to it; the card's X clears (OrbitControls is off for
+    // the taps: it cannot capture synthetic pointers)
+    {
+      const card = document.getElementById( 'card' );
+      const tap = ( x, y ) => {
+        for ( const type of [ 'pointerdown', 'pointerup' ] ) {
+          viewer.canvas.dispatchEvent( new PointerEvent( type, { pointerId: 61, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } ) );
+        }
+      };
+      viewer.select( 'frontal_bone' );
+      await settle( viewer ); // the picture shifts beside the card
+      const r = viewer.canvas.getBoundingClientRect();
+      const ex = r.left + r.width - 60, ey = r.top + r.height - 30;
+      out.emptyPick = viewer.pick( ex, ey );
+      check( 'the empty spot is empty', out.emptyPick === null, String( out.emptyPick ) );
+      viewer.controls.enabled = false;
+      try {
+        tap( ex, ey );
+        check( 'tap on empty space keeps the selection and the card', viewer.selected === 'frontal_bone' && ! card.hidden, String( viewer.selected ) );
+        const other = [ 'zygomatic_bone_l', 'maxilla_r' ].map( pickAt ).find( ( p ) => p.hit === p.want );
+        check( 'a part to tap on', !! other );
+        if ( other ) {
+          tap( other.x, other.y );
+          check( 'tap on another part switches', viewer.selected === other.want && ! card.hidden, String( viewer.selected ) );
+        }
+      } finally { viewer.controls.enabled = true; }
+      document.getElementById( 'card-close' ).click();
+      check( 'the card\'s X clears the selection', viewer.selected === null && card.hidden, String( viewer.selected ) );
+    }
     viewer.select( 'mandible' );
 
     stage( 'colour' );
@@ -170,10 +209,43 @@ export async function runSelfTest( app ) {
     check( 'selection kept', viewer.selected === 'mandible' );
     check( 'hidden kept', viewer.parts.get( 'hyoid_bone' ).hidden && ! viewer.parts.get( 'hyoid_bone' ).mesh.visible );
     check( 'camera kept', viewer.camera.position.distanceTo( cam ) < 1e-6 );
-    // the remaining level too, so the baked attributes are checked at every level
+    // the remaining level is parsed and kept WITHOUT being shown: nothing on screen changes
+    // (same level, same triangles drawn); its baked attributes are checked with the others
+    {
+      const rest = [ 'low', 'medium', 'full' ].find( ( lv ) => ! viewer.loaded( lv ) );
+      if ( rest ) {
+        const dl = await viewer.download( rest );
+        viewer.renderNow();
+        const before = { level: viewer.level, drawn: viewer.lastInfo.triangles, file: viewer.levelTriangles };
+        const parsed = await viewer.prepare( rest, dl );
+        viewer.renderNow();
+        const after = { level: viewer.level, drawn: viewer.lastInfo.triangles, file: viewer.levelTriangles };
+        out.prepare = { level: rest, parsed, before, after, loaded: viewer.loaded( rest ) };
+        check( 'prepare keeps a level without showing it', parsed && JSON.stringify( before ) === JSON.stringify( after ) && viewer.loaded( rest ), JSON.stringify( out.prepare ) );
+      }
+    }
     for ( const lv of [ 'low', 'medium', 'full' ] ) if ( ! viewer.attrCheck?.[ lv ] ) { await app.setLevel( lv ); await settle( viewer ); }
-    await app.setLevel( first );
-    await settle( viewer );
+    // every level is kept in memory: going back to one does not parse again and takes under 30 ms
+    {
+      const parses = viewer.parseCount, times = {};
+      let right = true;
+      for ( const lv of [ 'full', other, first ] ) {
+        const t0 = performance.now();
+        await app.setLevel( lv );
+        times[ lv ] = + ( performance.now() - t0 ).toFixed( 1 );
+        right = right && viewer.level === lv && viewer.levelTriangles === manifest.levels[ lv ].triangles;
+        await settle( viewer );
+      }
+      out.levelsBack = { times, parses: viewer.parseCount - parses };
+      check( 'kept levels come back at once, without parsing (under 30 ms)', right && viewer.parseCount === parses && Object.values( times ).every( ( x ) => x < 30 ), JSON.stringify( out.levelsBack ) );
+      // and they are three distinct sets of geometry
+      const sets = [ 'low', 'medium', 'full' ].map( ( lv ) => viewer.kept.get( lv ) );
+      const distinct = sets.every( Boolean ) && manifest.parts.every( ( d ) => {
+        const g = sets.map( ( s ) => s.geoms.get( d.id ) );
+        return g.every( Boolean ) && new Set( g ).size === 3;
+      } );
+      check( 'kept levels: three distinct geometries for every part', distinct );
+    }
     check( 'back to ' + first, viewer.level === first && viewer.levelTriangles === manifest.levels[ first ].triangles );
     viewer.showAll();
     // shape normal and shading data on all 51 meshes at every level
@@ -187,6 +259,10 @@ export async function runSelfTest( app ) {
     // 5. outlines on / off
     await settle( viewer );
     const hulls = () => [ ...viewer.parts.values() ].filter( ( p ) => p.hullMesh && p.hullMesh.visible ).length;
+    // from a known state (outline=0 in the address starts with them off); the address's setting
+    // comes back afterwards
+    const outlinesWere = app.state.outlines;
+    app.setOutlines( true );
     viewer.renderNow();
     const callsOn = viewer.lastInfo.calls, hullsOn = hulls();
     app.setOutlines( false );
@@ -200,6 +276,7 @@ export async function runSelfTest( app ) {
     check( 'outlines toggle', forcedToon ? callsOff === callsOn
       : ( ! viewer.fallback && hullsOff === ( viewer.selected ? 1 : 0 ) && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff ),
     callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff );
+    app.setOutlines( outlinesWere );
 
     stage( 'pen' );
     // pen (Apple Pencil): a tap selects, a drag never turns the model
@@ -318,23 +395,73 @@ export async function runSelfTest( app ) {
         check( 'More opens the text', ! text.hidden && text.textContent === tips.teeth[ '1' ].lower.more.vi && toggle.getAttribute( 'aria-expanded' ) === 'true' && toggle.textContent === tips.less_label.vi, asc( toggle.textContent ) );
         viewer.select( 'frontal_bone' );
         check( 'open state carries to the next part', ! text.hidden && text.textContent === tips.bones.frontal_bone.more.vi );
-        await nextFrame();
+        // layout is measured at rest: the card rises 6 px into place when it appears (a 170 ms
+        // animation), and a rectangle read during it is up to 6 px lower than the card's place
+        const still = async () => {
+          await Promise.race( [ Promise.all( $( 'card' ).getAnimations().map( ( a ) => a.finished.catch( () => {} ) ) ), wait( 1500 ) ] );
+          await nextFrame();
+        };
+        await still();
         // layout: the card stays in its column and off the other controls; the button is big enough
         const R = ( id ) => $( id ).getBoundingClientRect();
-        const overlap = ( a, b ) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        const overlap = ( a, b ) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+        // the card and the parts panel stay in the window, off each other, off the corner row
+        // (credits, frame rate), the view buttons, the tools and the top bar
+        const layoutRule = () => {
+          const bad = [], c = R( 'card' ), l = R( 'parts' ), inWin = ( r ) => r.left >= - 0.5 && r.top >= - 0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5;
+          if ( ! inWin( c ) ) bad.push( 'card leaves the window' );
+          if ( ! inWin( l ) ) bad.push( 'list leaves the window' );
+          if ( overlap( c, l ) ) bad.push( 'card over list' );
+          for ( const id of [ 'corner', 'views', 'tools', 'topbar' ] ) {
+            if ( overlap( c, R( id ) ) ) bad.push( 'card over ' + id );
+            if ( overlap( l, R( id ) ) ) bad.push( 'list over ' + id );
+          }
+          return bad;
+        };
         const cr = R( 'card' ), sr = R( 'side' );
         out.tipLayout = { card: [ Math.round( cr.top ), Math.round( cr.bottom ) ], side: [ Math.round( sr.top ), Math.round( sr.bottom ) ], button: Math.round( toggle.getBoundingClientRect().height ) };
         check( 'tip button at least 44 px tall', toggle.getBoundingClientRect().height >= 44, String( out.tipLayout.button ) );
         check( 'card stays in its column', cr.top >= sr.top - 1 && cr.bottom <= sr.bottom + 1, JSON.stringify( out.tipLayout ) );
-        check( 'card covers no other control', ! overlap( cr, R( 'views' ) ) && ! overlap( cr, R( 'tools' ) ) && ! overlap( cr, R( 'topbar' ) ) );
+        check( 'card covers no other control', ! layoutRule().length, layoutRule().join( ', ' ) );
         // with the parts list open too: the card keeps its name, buttons and some of the tip, inside the column
         viewer.select( 'sphenoid_bone' ); // the longest "more" text
         $( 'parts-toggle' ).click();
-        await nextFrame();
+        await still();
+        check( 'card and open list cover nothing', ! layoutRule().length, layoutRule().join( ', ' ) );
         {
           const c2 = R( 'card' ), s2 = R( 'side' ), body = $( 'card-body' ), act = document.querySelector( '#card .card-actions' ).getBoundingClientRect();
           out.tipLayoutListOpen = { card: [ Math.round( c2.top ), Math.round( c2.bottom ) ], body: body.clientHeight, actionsBottom: Math.round( act.bottom ), side: [ Math.round( s2.top ), Math.round( s2.bottom ) ], parts: Math.round( R( 'parts' ).height ) };
           check( 'card and open list share the column', c2.bottom <= s2.bottom + 1 && act.bottom <= c2.bottom + 1 && body.clientHeight >= 100 && R( 'parts' ).height >= 150 && R( 'parts' ).bottom <= s2.bottom + 1, JSON.stringify( out.tipLayoutListOpen ) );
+        }
+        // the card's buttons and the hint line under them stay in view with the tip open or closed,
+        // in both languages, with the list open or closed; a tip without room scrolls in the card
+        {
+          const bad = [];
+          out.cardFit = [];
+          const listOpen = () => ! $( 'parts-list' ).hidden;
+          for ( const l of [ 'vi', 'en' ] ) {
+            langBtn( l );
+            for ( const open of [ true, false ] ) {
+              if ( ( toggle.getAttribute( 'aria-expanded' ) === 'true' ) !== open ) toggle.click();
+              for ( const list of [ true, false ] ) {
+                if ( listOpen() !== list ) $( 'parts-toggle' ).click();
+                await nextFrame();
+                const c = R( 'card' ), sd = R( 'side' ), act = document.querySelector( '#card .card-actions' ).getBoundingClientRect(), h = R( 'keep-hint' ), body = $( 'card-body' );
+                const tag = l + ( open ? ' tip open' : ' tip closed' ) + ( list ? ' list open' : ' list closed' );
+                const row = { tag, card: [ c.top, c.bottom ].map( Math.round ), side: [ sd.top, sd.bottom ].map( Math.round ), actions: [ act.top, act.bottom ].map( Math.round ), hint: [ h.top, h.bottom ].map( Math.round ), body: [ body.clientHeight, body.scrollHeight ] };
+                out.cardFit.push( row );
+                const inCard = ( r ) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1 && r.height > 0;
+                if ( ! inCard( act ) || ! inCard( h ) || c.bottom > sd.bottom + 1 || c.top < sd.top - 1 || h.height < 36 ) bad.push( JSON.stringify( row ) );
+                if ( body.scrollHeight > body.clientHeight + 1 && getComputedStyle( body ).overflowY !== 'auto' ) bad.push( tag + ': tip cut without scrolling' );
+                const rule = layoutRule();
+                if ( rule.length ) bad.push( tag + ': ' + rule.join( ', ' ) );
+              }
+            }
+          }
+          check( 'card buttons and hint line in view (tip open / closed, vi / en, list open / closed)', ! bad.length, bad.join( '; ' ) );
+          langBtn( 'vi' );
+          if ( toggle.getAttribute( 'aria-expanded' ) !== 'true' ) toggle.click();
+          if ( ! listOpen() ) $( 'parts-toggle' ).click();
         }
         $( 'parts-toggle' ).click();
         toggle.click();
@@ -376,7 +503,16 @@ export async function runSelfTest( app ) {
         await settle( viewer );
         const b = outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
         const f = out.focus[ id ] = { box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), free: [ ins.left, ins.top, W - ins.right, H - ins.bottom ].map( Math.round ) };
-        check( 'picked ' + id + ': whole skull inside the free area', b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1 && W - ins.right < $( 'card' ).getBoundingClientRect().left + 1, JSON.stringify( f ) );
+        // the skull's outline lies inside the free rectangle, and that rectangle (canvas px ->
+        // page px) is clear of the card and the open list, whether they stand at the side or below
+        {
+          const cv = viewer.canvas.getBoundingClientRect();
+          const free = { left: cv.left + ins.left, top: cv.top + ins.top, right: cv.left + W - ins.right, bottom: cv.top + H - ins.bottom };
+          const clear = ( el ) => { const r = el.getBoundingClientRect(); return free.right <= r.left + 1 || r.right <= free.left + 1 || free.bottom <= r.top + 1 || r.bottom <= free.top + 1; };
+          f.card = [ 'left', 'top', 'right', 'bottom' ].map( ( k ) => Math.round( $( 'card' ).getBoundingClientRect()[ k ] ) );
+          check( 'picked ' + id + ': whole skull inside the free area', b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1
+            && clear( $( 'card' ) ) && clear( $( 'parts' ) ), JSON.stringify( f ) );
+        }
         {
           // the card keeps its full height whenever the column has room for it next to the list
           // at its smallest; only when it has not does the card's middle scroll (list at its minimum)
@@ -402,6 +538,862 @@ export async function runSelfTest( app ) {
       viewer.select( null );
     }
 
+    stage( 'isolate' );
+    // "Only this" with the real button: the part alone, in the middle of the free area and
+    // filling it, and the camera turns about the part; then "Show all" and "Reset"
+    {
+      const $ = ( id ) => document.getElementById( id );
+      const flight = async () => {
+        for ( let i = 0; i < 100 && ( viewer.tween || viewer._offT ); i ++ ) await wait( 30 );
+        await nextFrame();
+      };
+      // the part's own vertices (all of them) on the canvas (CSS px, as in outlineBox), and its world box
+      const partBox = ( id ) => {
+        const p = viewer.parts.get( id ), cam = viewer.camera, W = viewer.width, H = viewer.height;
+        const a = p.mesh.geometry.getAttribute( 'position' ).array;
+        const world = new THREE.Box3(), v = new THREE.Vector3();
+        let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+        cam.updateMatrixWorld();
+        cam.updateProjectionMatrix();
+        for ( let i = 0; i < a.length; i += 3 ) {
+          v.set( a[ i ], a[ i + 1 ], a[ i + 2 ] ).applyMatrix4( p.mesh.matrixWorld );
+          world.expandByPoint( v );
+          v.project( cam );
+          const px = ( v.x + 1 ) / 2 * W, py = ( 1 - v.y ) / 2 * H;
+          x0 = Math.min( x0, px ); x1 = Math.max( x1, px ); y0 = Math.min( y0, py ); y1 = Math.max( y1, py );
+        }
+        return { x0, x1, y0, y1, world };
+      };
+      const dirNow = () => viewer._toFrame( viewer.camera.position.clone().sub( viewer.controls.target ) );
+      const angle = ( a, b ) => Math.abs( Math.atan2( Math.sin( a - b ), Math.cos( a - b ) ) );
+      const allShown = () => [ ...viewer.parts.values() ].every( ( p ) => ! p.hidden && ( ! p.mesh || p.missing || p.mesh.visible ) );
+      const r1 = ( x ) => + x.toFixed( 1 );
+      out.isolate = {};
+      const cases = [ [ 'tooth_44', 'home' ], [ 'tooth_11', 'front' ], [ 'lacrimal_bone_r', 'home' ], [ 'vomer', 'left' ],
+        [ 'mandible', 'home' ], [ 'frontal_bone', 'top' ], [ 'hyoid_bone', 'below' ] ];
+      for ( const [ id, start ] of cases ) {
+        if ( ! viewer.parts.has( id ) ) { check( 'only ' + id + ': part exists', false ); continue; }
+        viewer.reset( 0 );
+        viewer.view( start, 0 );
+        await settle( viewer );
+        viewer.select( id );
+        await settle( viewer );
+        $( 'btn-isolate' ).click();
+        await flight();
+        const b = partBox( id ), ins = viewer.insets, W = viewer.width, H = viewer.height;
+        const fw = W - ins.left - ins.right, fh = H - ins.top - ins.bottom;
+        const dx = ( b.x0 + b.x1 ) / 2 - ( ins.left + fw / 2 ), dy = ( b.y0 + b.y1 ) / 2 - ( ins.top + fh / 2 );
+        const fill = Math.max( ( b.x1 - b.x0 ) / fw, ( b.y1 - b.y0 ) / fh );
+        const mid = b.world.getCenter( new THREE.Vector3() ), half = b.world.getSize( new THREE.Vector3() ).length() / 2;
+        const pivot = viewer.controls.target.distanceTo( mid );
+        const big = id === 'mandible' || id === 'frontal_bone';
+        const f = out.isolate[ id ] = { from: start, off: [ r1( dx ), r1( dy ) ], fill: + fill.toFixed( 3 ), pivotMm: r1( pivot * 1000 ), halfDiagMm: r1( half * 1000 ),
+          box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), free: [ ins.left, ins.top, W - ins.right, H - ins.bottom ].map( Math.round ) };
+        check( 'only ' + id + ': in the middle of the free area', Math.abs( dx ) <= 3 && Math.abs( dy ) <= 3, JSON.stringify( f ) );
+        check( 'only ' + id + ': inside the free area, filling it', b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1
+          && ( big ? fill >= 0.76 && fill <= 0.84 : fill >= 0.30 && fill <= 0.84 ), JSON.stringify( f ) );
+        check( 'only ' + id + ': the camera turns about the part', pivot <= half, JSON.stringify( f ) );
+        check( 'only ' + id + ': alone', viewer._soloPart() === id, String( viewer._soloPart() ) );
+      }
+      // "Show all" after the last part on its own: the whole skull back in the free area, same side
+      {
+        const before = dirNow();
+        $( 'btn-showall' ).click();
+        await flight();
+        const after = dirNow();
+        const b = outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
+        const f = out.isolate.showAll = { box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), free: [ ins.left, ins.top, W - ins.right, H - ins.bottom ].map( Math.round ),
+          minDistance: viewer.controls.minDistance, dTheta: + angle( after.theta, before.theta ).toFixed( 4 ), dPhi: + Math.abs( after.phi - before.phi ).toFixed( 4 ) };
+        check( 'show all: the whole skull is back inside the free area', b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1
+          && allShown() && viewer.controls.minDistance === 0.12 && f.dTheta <= 0.02 && f.dPhi <= 0.02, JSON.stringify( f ) );
+      }
+      // "Reset" after a tooth on its own: every part back, the home view
+      {
+        viewer.select( 'tooth_44' );
+        await settle( viewer );
+        $( 'btn-isolate' ).click();
+        await flight();
+        document.querySelector( '#views button.reset' ).click();
+        await flight();
+        const pos = viewer.camera.position.clone(), tgt = viewer.controls.target.clone();
+        const shown = allShown();
+        viewer.view( 'home', 0 );
+        await settle( viewer );
+        const dPos = pos.distanceTo( viewer.camera.position ), dTgt = tgt.distanceTo( viewer.controls.target );
+        const f = out.isolate.reset = { allShown: shown, dPos: + dPos.toExponential( 2 ), dTarget: + dTgt.toExponential( 2 ), minDistance: viewer.controls.minDistance };
+        check( 'reset: every part back, home view', shown && dPos <= 1e-4 && dTgt <= 1e-4, JSON.stringify( f ) );
+      }
+
+      // the outline box (canvas px) of the points given, and how it sits in the free area
+      const boxOf = ( pts ) => {
+        const cam = viewer.camera, W = viewer.width, H = viewer.height, v = new THREE.Vector3();
+        cam.updateMatrixWorld();
+        cam.updateProjectionMatrix();
+        let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+        for ( let i = 0; i < pts.length; i += 3 ) {
+          v.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( viewer.root.matrixWorld ).project( cam );
+          const px = ( v.x + 1 ) / 2 * W, py = ( 1 - v.y ) / 2 * H;
+          x0 = Math.min( x0, px ); x1 = Math.max( x1, px ); y0 = Math.min( y0, py ); y1 = Math.max( y1, py );
+        }
+        const ins = viewer.insets, fw = W - ins.left - ins.right, fh = H - ins.top - ins.bottom;
+        return { dx: r1( ( x0 + x1 ) / 2 - ( ins.left + fw / 2 ) ), dy: r1( ( y0 + y1 ) / 2 - ( ins.top + fh / 2 ) ),
+          fill: + Math.max( ( x1 - x0 ) / fw, ( y1 - y0 ) / fh ).toFixed( 3 ), box: [ x0, y0, x1, y1 ].map( Math.round ), free: [ ins.left, ins.top, W - ins.right, H - ins.bottom ].map( Math.round ) };
+      };
+      const framedWell = ( f ) => Math.abs( f.dx ) <= 2 && Math.abs( f.dy ) <= 2 && f.fill >= 0.76 && f.fill <= 0.84;
+      const camDist = () => viewer.camera.position.distanceTo( viewer.controls.target );
+      // the end of a flight, at once (the state a flight ends in, as flyTo( ..., 0 ) does)
+      const land = () => { viewer._stepTween( Infinity ); viewer._stepOffset( Infinity ); viewer.renderNow(); };
+
+      // "Only this" on EVERY part: its outline (the points the fit uses) in the middle of the free
+      // area within 2 px, filling 0.76 to 0.84 of it; the camera distance is the fit's radius,
+      // unless the zoom limits clamped it
+      {
+        const bad = { centre: [], fill: [], dist: [] };
+        let clamped = 0;
+        for ( const def of manifest.parts ) {
+          const id = def.id;
+          viewer.reset( 0 );
+          viewer.select( id );
+          land();
+          viewer.isolate( id );
+          land();
+          const f = boxOf( viewer._partPoints( id ) );
+          const c = viewer.controls, fit = viewer.lastFit;
+          const want = fit ? THREE.MathUtils.clamp( fit.radius, c.minDistance, c.maxDistance ) : NaN;
+          // held back by the zoom limit: the fit itself stops there (and centres for that distance)
+          const isClamped = fit && Math.abs( camDist() - c.minDistance ) <= 1e-6;
+          if ( isClamped ) clamped ++;
+          if ( ! ( Math.abs( f.dx ) <= 2 && Math.abs( f.dy ) <= 2 ) ) bad.centre.push( id + ' ' + f.dx + ',' + f.dy );
+          if ( ! ( f.fill >= 0.76 && f.fill <= 0.84 ) && ! ( isClamped && f.fill <= 0.84 ) ) bad.fill.push( id + ' ' + f.fill );
+          if ( ! ( Math.abs( camDist() - want ) <= 1e-6 ) ) bad.dist.push( id + ' ' + camDist().toFixed( 5 ) + ' vs ' + want );
+        }
+        out.isolate.every = { parts: manifest.parts.length, clamped, bad };
+        check( 'only (every part): outline in the middle of the free area within 2 px', ! bad.centre.length, bad.centre.join( '; ' ) );
+        check( 'only (every part): outline fills 0.76 to 0.84', ! bad.fill.length, bad.fill.join( '; ' ) );
+        check( 'only (every part): camera distance is the fit radius', ! bad.dist.length, bad.dist.join( '; ' ) );
+      }
+
+      // every tooth alone, seen from above: centred for the distance the camera really uses (a
+      // tooth held back by the zoom limit fills less, honestly, but is still in the middle)
+      {
+        const bad = [];
+        let limited = 0;
+        for ( const def of manifest.parts.filter( ( d ) => d.material === 'tooth' ) ) {
+          viewer.reset( 0 );
+          viewer.select( def.id );
+          land();
+          viewer.isolate( def.id );
+          land();
+          viewer.view( 'top', 0 );
+          land();
+          const f = boxOf( viewer._partPoints( def.id ) );
+          const atLimit = Math.abs( camDist() - viewer.controls.minDistance ) <= 1e-6;
+          if ( atLimit ) limited ++;
+          if ( ! ( Math.abs( f.dx ) <= 2 && Math.abs( f.dy ) <= 2 && f.fill <= 0.84 && ( f.fill >= 0.76 || atLimit ) ) ) bad.push( def.id + ' ' + f.dx + ',' + f.dy + ' fill ' + f.fill + ( atLimit ? ' (at the zoom limit)' : '' ) );
+        }
+        out.isolate.teethTop = { limited, bad };
+        check( 'only (every tooth, from above): centred within 2 px, fill at most 0.84 (at least 0.76 unless at the zoom limit)', ! bad.length, bad.join( '; ' ) );
+      }
+
+      // a pick of the part (focusPart) while parts are kept frames the parts shown, not the skull
+      {
+        viewer.reset( 0 );
+        viewer.select( 'vomer' );
+        land();
+        viewer.isolate( 'vomer' );
+        land();
+        viewer.focusPart( 'vomer', 0 );
+        land();
+        const f = boxOf( viewer._partPoints( 'vomer' ) );
+        const g = viewer.parts.get( 'vomer' ).mesh.geometry;
+        if ( ! g.boundingBox ) g.computeBoundingBox();
+        const inside = g.boundingBox.clone().applyMatrix4( viewer.parts.get( 'vomer' ).mesh.matrixWorld ).containsPoint( viewer.controls.target );
+        out.isolate.focusKept = { ...f, pivotInside: inside };
+        check( 'focusPart while keeping frames the part shown (vomer)', framedWell( f ) && inside, JSON.stringify( out.isolate.focusKept ) );
+      }
+
+      // the window changes shape but the insets stay the same: a part alone is framed again
+      {
+        const app$ = $( 'app' );
+        viewer.reset( 0 );
+        viewer.select( 'vomer' );
+        land();
+        viewer.isolate( 'vomer' );
+        land();
+        const ins0 = { ...viewer.insets };
+        const W0 = app$.getBoundingClientRect().width, H0 = app$.getBoundingClientRect().height;
+        const style0 = app$.getAttribute( 'style' );
+        try {
+          // like shot=WxH: the app pinned to a size, here 80 px lower (the insets do not change)
+          Object.assign( app$.style, { right: 'auto', bottom: 'auto', width: W0 + 'px', height: ( H0 - 80 ) + 'px' } );
+          window.dispatchEvent( new Event( 'resize' ) );
+          land();
+          const f = boxOf( viewer._partPoints( 'vomer' ) );
+          const same = [ 'left', 'right', 'top', 'bottom' ].every( ( k ) => Math.abs( viewer.insets[ k ] - ins0[ k ] ) <= 0.5 );
+          out.isolate.resized = { ...f, sameInsets: same, height: viewer.height };
+          check( 'a resize with the same insets frames the part alone again', framedWell( f ) && viewer.height === Math.round( H0 - 80 ), JSON.stringify( out.isolate.resized ) );
+        } finally {
+          if ( style0 === null ) app$.removeAttribute( 'style' ); else app$.setAttribute( 'style', style0 );
+          window.dispatchEvent( new Event( 'resize' ) );
+          land();
+        }
+      }
+
+      // "Show all" and "Reset" fly from where the camera is: no jump to the zoom limit first
+      {
+        for ( const how of [ 'showAll', 'reset' ] ) {
+          viewer.reset( 0 );
+          viewer.select( 'tooth_44' );
+          land();
+          viewer.isolate( 'tooth_44' );
+          land();
+          const d = camDist();
+          viewer[ how ]();
+          const a = viewer.tween ? viewer.tween.a.radius : NaN;
+          out.isolate[ how + 'Start' ] = { distance: + d.toFixed( 6 ), flightStart: + a.toFixed( 6 ) };
+          check( how + ': the flight starts at the camera distance (no jump)', Math.abs( a - d ) <= 1e-6, JSON.stringify( out.isolate[ how + 'Start' ] ) );
+          land();
+        }
+      }
+
+      // a plain tap leaves the framing marker set; a drag clears it (real pointer events on the
+      // canvas with OrbitControls on; pointer capture is stubbed for the synthetic pointer)
+      {
+        viewer.reset( 0 );
+        viewer.select( 'tooth_44' );
+        land();
+        viewer.isolate( 'tooth_44' );
+        land();
+        const cv = viewer.canvas, r = cv.getBoundingClientRect();
+        const ex = r.left + 40, ey = r.top + r.height - 40;
+        const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 1, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+        cv.setPointerCapture = cv.releasePointerCapture = () => {};
+        try {
+          const before = viewer.fitId;
+          cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+          cv.dispatchEvent( ev( 'pointerup', ex, ey ) );
+          const afterTap = viewer.fitId;
+          out.isolate.tap = { before, afterTap, selected: viewer.selected };
+          check( 'a plain tap keeps the framing marker', before === 'tooth_44' && afterTap === 'tooth_44' && viewer.selected === 'tooth_44', JSON.stringify( out.isolate.tap ) );
+          cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+          for ( let k = 1; k <= 6; k ++ ) cv.dispatchEvent( ev( 'pointermove', ex + k * 20, ey - k * 6 ) );
+          cv.dispatchEvent( ev( 'pointerup', ex + 120, ey - 36 ) );
+          out.isolate.tap.afterDrag = viewer.fitId;
+          check( 'a drag clears the framing marker', viewer.fitId === null && ! viewer.framed, JSON.stringify( out.isolate.tap ) );
+        } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+        await untilRest( viewer ); // the glide after the drag
+      }
+
+      // a tap that moves a pixel or two is still a tap (the rule of wirePointer: at most 8 px
+      // within 300 ms): the framing marker stays, and the next "Hide" frames the part left again;
+      // a drag of 30 px clears the marker
+      {
+        viewer.reset( 0 );
+        viewer.select( 'tooth_44' );
+        land();
+        viewer.isolate( 'tooth_44' );
+        land();
+        app.pickFromList( 'tooth_45' );
+        land();
+        const cv = viewer.canvas, r = cv.getBoundingClientRect();
+        const ex = r.left + 40, ey = r.top + r.height - 40;
+        const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 2, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+        const gesture = ( pts ) => {
+          cv.dispatchEvent( ev( 'pointerdown', pts[ 0 ][ 0 ], pts[ 0 ][ 1 ] ) );
+          for ( const [ x, y ] of pts.slice( 1 ) ) cv.dispatchEvent( ev( 'pointermove', x, y ) );
+          const [ x, y ] = pts[ pts.length - 1 ];
+          cv.dispatchEvent( ev( 'pointerup', x, y ) );
+        };
+        cv.setPointerCapture = cv.releasePointerCapture = () => {};
+        try {
+          const before = viewer.framed, shown = viewer.shownCount();
+          gesture( [ [ ex, ey ], [ ex + 1, ey ], [ ex + 2, ey ] ] );
+          const afterTap = viewer.framed, selected = viewer.selected;
+          $( 'btn-hide' ).click(); // hides tooth_45: tooth_44 is left
+          land();
+          const f = boxOf( viewer._partPoints( 'tooth_44' ) );
+          const t2 = out.isolate.tap2px = { before, shown, afterTap, selected, afterHide: { ...f, framed: viewer.framed, alone: viewer._soloPart() } };
+          check( 'a tap that moves 2 px keeps the framing marker', before && shown === 2 && afterTap && selected === 'tooth_45', JSON.stringify( t2 ) );
+          check( 'after a 2 px tap, "Hide" frames the part left again', viewer._soloPart() === 'tooth_44' && viewer.framed && Math.abs( f.dx ) <= 2 && Math.abs( f.dy ) <= 2, JSON.stringify( t2 ) );
+          gesture( [ [ ex, ey ], [ ex + 10, ey ], [ ex + 20, ey ], [ ex + 30, ey ] ] );
+          t2.afterDrag30 = { framed: viewer.framed, fitId: viewer.fitId };
+          check( 'a drag of 30 px clears the framing marker', ! viewer.framed && viewer.fitId === null, JSON.stringify( t2 ) );
+          // a tap during a flight does not stop it: "Only this" on a tooth, a tap on empty space
+          // 100 ms later (still, and moving 2 px): the flight ends where it ends without a tap,
+          // still framed; a drag of 30 px during the flight takes the camera over at once
+          const endOf = async ( during ) => {
+            viewer.reset( 0 );
+            viewer.select( 'tooth_44' );
+            land();
+            $( 'btn-isolate' ).click();
+            const flying = !! viewer.tween;
+            await wait( 100 );
+            const still = !! viewer.tween;
+            if ( during ) during();
+            const after = !! viewer.tween;
+            await flight();
+            return { flying, still, after, pos: viewer.camera.position.clone(), framed: viewer.framed };
+          };
+          const plain = await endOf( null );
+          const runs = {
+            tap: await endOf( () => gesture( [ [ ex, ey ] ] ) ),
+            tap2px: await endOf( () => gesture( [ [ ex, ey ], [ ex + 2, ey ] ] ) ),
+            drag30: await endOf( () => gesture( [ [ ex, ey ], [ ex + 10, ey ], [ ex + 20, ey ], [ ex + 30, ey ] ] ) ),
+          };
+          const fl = out.isolate.tapInFlight = { plain: { flying: plain.flying, still: plain.still, framed: plain.framed } };
+          for ( const [ k, v ] of Object.entries( runs ) ) fl[ k ] = { flyingWhenTouched: v.still, flightAfter: v.after, framed: v.framed, offMm: + ( v.pos.distanceTo( plain.pos ) * 1000 ).toFixed( 4 ) };
+          check( 'a tap during a flight does not stop it (the flight ends where it would have ended)', plain.flying && plain.still && plain.framed
+            && [ 'tap', 'tap2px' ].every( ( k ) => runs[ k ].still && runs[ k ].after && runs[ k ].framed && fl[ k ].offMm <= 0.001 ), JSON.stringify( fl ) );
+          check( 'a drag of 30 px during a flight cancels it', runs.drag30.still && ! runs.drag30.after && ! runs.drag30.framed && fl.drag30.offMm > 0.1, JSON.stringify( fl ) );
+        } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+        await untilRest( viewer ); // the glide after the drag
+      }
+
+      // A tap that wobbles 2 or 4 px ON a part, with a marker to put back (the whole skull turned
+      // to a part picked from the list): the camera is put back and the pick that follows casts its
+      // ray from that camera, so the part under the finger is selected, not a neighbour. Then a
+      // tap on empty space while the model still glides after a drag, with no marker: the camera
+      // is not thrown back to where the tap began, and the glide goes on.
+      {
+        const cv = viewer.canvas;
+        const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 3, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+        cv.setPointerCapture = cv.releasePointerCapture = () => {};
+        try {
+          // a spot on a front tooth (tooth_12, else a neighbour) where the tap's start, its end 4 px
+          // further and 2 px around them hit the same part, from the view a pick of the frontal
+          // bone gives (on a small upright picture a tooth is only a few pixels wide)
+          const marked = () => { viewer.reset( 0 ); land(); app.pickFromList( 'frontal_bone' ); land(); land(); };
+          marked();
+          const r = cv.getBoundingClientRect();
+          let spot = null, tooth = null;
+          for ( const id of [ 'tooth_12', 'tooth_11', 'tooth_21', 'tooth_22' ] ) {
+            const c = viewer.toClient( viewer.partCenter( id ) );
+            let best = 0;
+            for ( let dy = - 40; dy <= 40; dy += 2 ) {
+              for ( let dx = - 40; dx <= 40; dx += 2 ) {
+                const x = c.x + dx, y = c.y + dy;
+                if ( x <= r.left || y <= r.top || x >= r.right - 8 || y >= r.bottom - 8 || viewer.pick( x, y ) !== id ) continue;
+                const near = [ [ 2, 1 ], [ 4, 2 ], [ - 2, 0 ], [ 0, - 2 ], [ 0, 2 ], [ 6, 3 ], [ 2, - 1 ], [ 4, 4 ] ].filter( ( [ a, b ] ) => viewer.pick( x + a, y + b ) === id ).length;
+                if ( near > best && near >= 6 && [ [ 2, 1 ], [ 4, 2 ] ].every( ( [ a, b ] ) => viewer.pick( x + a, y + b ) === id ) ) { best = near; spot = [ x, y ]; }
+              }
+            }
+            if ( spot ) { tooth = id; break; }
+          }
+          const wob = {};
+          for ( const m of [ 2, 4 ] ) {
+            marked();
+            const markBefore = viewer.focusId;
+            if ( spot ) {
+              const [ x, y ] = spot;
+              cv.dispatchEvent( ev( 'pointerdown', x, y ) );
+              for ( let k = 1; k <= m; k ++ ) cv.dispatchEvent( ev( 'pointermove', x + k, y + k / 2 ) );
+              cv.dispatchEvent( ev( 'pointerup', x + m, y + m / 2 ) );
+            }
+            wob[ m ] = { markBefore, selected: viewer.selected };
+          }
+          out.isolate.wobbleOnPart = { tooth, spot: spot && spot.map( Math.round ), wob };
+          check( 'a tap that wobbles 2 px or 4 px on a part selects that part (a front tooth, a marker set)', !! spot && [ 2, 4 ].every( ( m ) => wob[ m ].markBefore === 'frontal_bone' && wob[ m ].selected === tooth ), JSON.stringify( out.isolate.wobbleOnPart ) );
+          await untilRest( viewer );
+
+          // the glide: no marker (the home view), a quick drag to the right, then a 2 px tap on
+          // empty space held for about 80 ms while the model glides
+          viewer.reset( 0 );
+          viewer.select( null );
+          land();
+          await untilRest( viewer );
+          const ex = r.left + 40, ey = r.top + r.height - 40;
+          const th = () => dirNow().theta;
+          const diff = ( a, b ) => Math.atan2( Math.sin( a - b ), Math.cos( a - b ) );
+          const t0 = th();
+          cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+          for ( let k = 1; k <= 6; k ++ ) { cv.dispatchEvent( ev( 'pointermove', ex + k * 25, ey ) ); await nextFrame(); }
+          cv.dispatchEvent( ev( 'pointerup', ex + 150, ey ) );
+          await nextFrame();
+          await nextFrame();
+          const empty = viewer.pick( ex, ey ) === null && viewer.pick( ex + 2, ey ) === null;
+          const tA = th();
+          cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+          await wait( 80 );
+          cv.dispatchEvent( ev( 'pointermove', ex + 1, ey ) );
+          cv.dispatchEvent( ev( 'pointermove', ex + 2, ey ) );
+          const tB = th(); // right before the tap ends
+          cv.dispatchEvent( ev( 'pointerup', ex + 2, ey ) );
+          const tC = th(); // right after
+          for ( let k = 0; k < 3; k ++ ) await nextFrame();
+          const tD = th();
+          const dir = Math.sign( diff( tA, t0 ) );
+          const g = out.isolate.glideTap = { empty, dir, glided: + diff( tA, t0 ).toFixed( 4 ), duringTap: + diff( tB, tA ).toFixed( 5 ), atTapEnd: + diff( tC, tB ).toFixed( 5 ), after: + diff( tD, tC ).toFixed( 5 ), selected: viewer.selected };
+          check( 'a tap on a gliding model: no jump back, the glide goes on', empty && dir !== 0 && dir * g.duringTap > 0 && dir * g.atTapEnd >= - 1e-9 && dir * g.after > 1e-6 && viewer.selected === null, JSON.stringify( g ) );
+          await untilRest( viewer );
+        } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+        await settle( viewer );
+      }
+
+      // A tap picks what was under the pointer when it went DOWN, seen from the camera of that
+      // moment, whatever is held: (a) no marker and (b) a marker set, a tap that wobbles 4 or 7 px
+      // on a front tooth selects that tooth; (c) a tap on a model gliding after a drag selects what
+      // was under the down point at the down, the camera does not jump back and the glide goes on
+      // (frames driven by hand with fixed times, so the machine's speed does not count); (d) after
+      // a tap with nothing held the camera's position, target and world matrix are those of just
+      // before the tap's pick, and with a marker held those of the gesture's start. Each spot is
+      // chosen where the lift point, and the camera the wobble left, would pick something else.
+      {
+        const cv = viewer.canvas, c = viewer.controls, cam = viewer.camera, r = cv.getBoundingClientRect();
+        const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 6, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+        const wobble = ( x, y, m ) => { for ( let k = 1; k <= m; k ++ ) cv.dispatchEvent( ev( 'pointermove', x + k, y + k / 2 ) ); };
+        const snap = () => ( { pos: cam.position.clone(), quat: cam.quaternion.clone(), target: c.target.clone() } );
+        // the world matrix that belongs to a camera state, and a pick from a camera state (put back after)
+        const mwOf = ( s ) => new THREE.Matrix4().compose( s.pos, s.quat, cam.scale ).toArray();
+        const near = ( a, b, tol ) => a.length === b.length && a.every( ( v, i ) => Math.abs( v - b[ i ] ) <= tol );
+        const pickFrom = ( s, x, y ) => {
+          const now = snap();
+          cam.position.copy( s.pos ); cam.quaternion.copy( s.quat ); cam.updateMatrixWorld();
+          const id = viewer.pick( x, y );
+          cam.position.copy( now.pos ); cam.quaternion.copy( now.quat ); cam.updateMatrixWorld();
+          return id;
+        };
+        const theta = ( s ) => viewer._toFrame( s.pos.clone().sub( s.target ) ).theta;
+        const diff = ( a, b ) => Math.atan2( Math.sin( a - b ), Math.cos( a - b ) );
+        const ex = r.left + 40, ey = r.top + r.height - 40;
+        // the camera at the entry and at the return of the viewer's tap method (for d)
+        const tapOwn = viewer.tap;
+        let seen = null;
+        viewer.tap = function ( x, y ) {
+          const a = snap(), dIn = c._sphericalDelta.clone(), pIn = c._panOffset.clone();
+          const id = tapOwn.call( this, x, y );
+          seen = { a, dIn, pIn, b: snap(), mwOut: cam.matrixWorld.toArray(), dOut: c._sphericalDelta.clone(), pOut: c._panOffset.clone(), id };
+          return id;
+        };
+        const meter = viewer.fpsMeter, testing = viewer.testing;
+        viewer.testing = false; // wirePointer leaves taps alone while a test drives the page
+        cv.setPointerCapture = cv.releasePointerCapture = () => {};
+        let ts = 0;
+        const unschedule = () => { cancelAnimationFrame( viewer._raf ); viewer._raf = 0; clearTimeout( viewer._rafGuard ); };
+        const step = ( n ) => { for ( let i = 0; i < n; i ++ ) { unschedule(); ts += 16.7; viewer._frame( ts ); } unschedule(); };
+        const home = async () => { viewer.select( null ); viewer.reset( 0 ); land(); await untilRest( viewer ); };
+        const marked = async () => { await home(); app.pickFromList( 'frontal_bone' ); land(); land(); await untilRest( viewer ); };
+        try {
+          // (a) and (b)
+          const landed = async ( prepare ) => {
+            // where the camera stands when the pointer lifts after a wobble of m px (the turn does
+            // not depend on where the pointer is)
+            const lifted = {};
+            for ( const m of [ 4, 7 ] ) {
+              await prepare();
+              cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+              wobble( ex, ey, m );
+              lifted[ m ] = snap();
+              cv.dispatchEvent( ev( 'pointerup', ex + m, ey + m / 2 ) );
+            }
+            await prepare();
+            let spot = null, tooth = null, apart = - 1;
+            for ( const id of [ 'tooth_11', 'tooth_21', 'tooth_12', 'tooth_22', 'tooth_13', 'tooth_23', 'tooth_41', 'tooth_31', 'tooth_42', 'tooth_32' ] ) {
+              const p = viewer.toClient( viewer.partCenter( id ) );
+              for ( let dy = - 30; dy <= 30; dy += 2 ) {
+                for ( let dx = - 30; dx <= 30; dx += 2 ) {
+                  const x = p.x + dx, y = p.y + dy;
+                  if ( x <= r.left + 2 || y <= r.top + 2 || x >= r.right - 10 || y >= r.bottom - 10 || viewer.pick( x, y ) !== id ) continue;
+                  let s = 0;
+                  for ( const m of [ 4, 7 ] ) {
+                    if ( viewer.pick( x + m, y + m / 2 ) !== id ) s ++;
+                    if ( pickFrom( lifted[ m ], x, y ) !== id ) s ++;
+                    if ( pickFrom( lifted[ m ], x + m, y + m / 2 ) !== id ) s ++;
+                  }
+                  if ( s > apart ) { apart = s; spot = [ x, y ]; tooth = id; }
+                }
+              }
+              if ( apart === 6 ) break;
+            }
+            const wob = {};
+            for ( const m of [ 4, 7 ] ) {
+              await prepare();
+              const w = wob[ m ] = { focusId: viewer.focusId, framed: viewer.framed, tween: !! viewer.tween, want: spot && viewer.pick( spot[ 0 ], spot[ 1 ] ) };
+              if ( spot ) {
+                const [ x, y ] = spot;
+                cv.dispatchEvent( ev( 'pointerdown', x, y ) );
+                wobble( x, y, m );
+                cv.dispatchEvent( ev( 'pointerup', x + m, y + m / 2 ) );
+              }
+              w.selected = viewer.selected;
+            }
+            return { tooth, spot: spot && spot.map( ( v ) => + v.toFixed( 1 ) ), apart, wob };
+          };
+          const la = out.isolate.tapLanded = await landed( home );
+          check( 'a tap with no marker that wobbles 4 or 7 px on a front tooth selects that tooth', !! la.spot && [ 4, 7 ].every( ( m ) => la.wob[ m ].focusId === null && ! la.wob[ m ].framed && ! la.wob[ m ].tween && la.wob[ m ].want === la.tooth && la.wob[ m ].selected === la.tooth ), JSON.stringify( la ) );
+          const lb = out.isolate.tapLandedMarked = await landed( marked );
+          check( 'a tap with a marker set that wobbles 4 or 7 px on a front tooth selects that tooth', !! lb.spot && [ 4, 7 ].every( ( m ) => lb.wob[ m ].focusId === 'frontal_bone' && ! lb.wob[ m ].tween && lb.wob[ m ].want === lb.tooth && lb.wob[ m ].selected === lb.tooth ), JSON.stringify( lb ) );
+
+          // (c) and (d) with nothing held: a quick drag to the right, two frames of glide, the
+          // pointer down at ( x, y ), two frames, a 4 px wobble, the pointer up, three frames
+          viewer.fpsMeter = new FpsMeter( () => {} );
+          const glideTap = ( x, y ) => {
+            ts = Math.max( viewer._frameAt || 0, performance.now() ) + 1000;
+            c.dampingFactor = 0.14;
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            for ( let k = 1; k <= 6; k ++ ) cv.dispatchEvent( ev( 'pointermove', ex + k * 25, ey ) );
+            cv.dispatchEvent( ev( 'pointerup', ex + 150, ey ) );
+            step( 2 );
+            const g = { down: snap(), want: viewer.pick( x, y ) };
+            seen = null;
+            cv.dispatchEvent( ev( 'pointerdown', x, y ) );
+            step( 2 );
+            wobble( x, y, 4 );
+            g.lift = snap();
+            cv.dispatchEvent( ev( 'pointerup', x + 4, y + 2 ) );
+            unschedule();
+            g.after = snap();
+            g.seen = seen;
+            step( 3 );
+            g.later = snap();
+            return g;
+          };
+          // a spot on a part that the glide and the wobble move away from it (a run on empty space first)
+          await home();
+          const dry = glideTap( ex, ey );
+          viewer.requestRender();
+          await home();
+          let spot = null, apart = - 1;
+          for ( let y = r.top + 20; y < r.bottom - 20 && apart < 3; y += 10 ) {
+            for ( let x = r.left + 20; x < r.right - 20 && apart < 3; x += 10 ) {
+              const id = pickFrom( dry.down, x, y );
+              if ( ! id ) continue;
+              const s = ( pickFrom( dry.down, x + 4, y + 2 ) !== id ) + ( pickFrom( dry.lift, x, y ) !== id ) + ( pickFrom( dry.lift, x + 4, y + 2 ) !== id );
+              if ( s > apart ) { apart = s; spot = [ x, y ]; }
+            }
+          }
+          const g = spot ? glideTap( spot[ 0 ], spot[ 1 ] ) : null;
+          const sel = viewer.selected;
+          viewer.requestRender();
+          if ( g ) {
+            const dir = Math.sign( diff( theta( g.lift ), theta( g.down ) ) );
+            const s = g.seen;
+            const gc = out.isolate.tapGliding = { spot, apart, want: g.want, selected: sel, dir, sameStart: g.down.pos.equals( dry.down.pos ),
+              glidedDuringTap: + diff( theta( g.lift ), theta( g.down ) ).toFixed( 5 ), atTapEnd: g.after.pos.distanceTo( g.lift.pos ), after: + diff( theta( g.later ), theta( g.after ) ).toFixed( 5 ) };
+            check( 'a tap on a gliding model selects what was under the pointer when it went down; no jump back, the glide goes on', !! g.want && sel === g.want && dir !== 0
+              && g.after.pos.equals( g.lift.pos ) && g.after.target.equals( g.lift.target ) && dir * gc.after > 1e-6, JSON.stringify( gc ) );
+            const gd = out.isolate.tapNothingHeld = { seen: !! s, id: s && s.id, pos: s && s.b.pos.equals( s.a.pos ), target: s && s.b.target.equals( s.a.target ),
+              matrix: s && near( s.mwOut, mwOf( s.a ), 1e-12 ), glide: s && [ 'radius', 'phi', 'theta' ].every( ( k ) => s.dOut[ k ] === s.dIn[ k ] ) && s.pOut.equals( s.pIn ), glideLeft: s && + s.dOut.theta.toFixed( 5 ) };
+            check( 'after a tap with nothing held the camera, its target and its world matrix are those of just before the tap, the glide untouched', gd.seen && gd.pos && gd.target && gd.matrix && gd.glide && gd.glideLeft !== 0, JSON.stringify( gd ) );
+          } else check( 'a tap on a gliding model selects what was under the pointer when it went down; no jump back, the glide goes on', false, 'no spot' );
+          viewer.fpsMeter = meter;
+          await untilRest( viewer );
+
+          // (d) with a marker held: a 4 px tap on empty space after a pick from the list
+          await marked();
+          const e2 = [ [ ex, ey ], [ r.left + 40, r.top + 40 ], [ r.right - 40, r.bottom - 40 ], [ r.right - 40, r.top + 40 ] ].find( ( [ x, y ] ) => viewer.pick( x, y ) === null && viewer.pick( x + 4, y + 2 ) === null );
+          const start = snap(), mark = viewer.focusId;
+          seen = null;
+          let lift = null;
+          if ( e2 ) {
+            cv.dispatchEvent( ev( 'pointerdown', e2[ 0 ], e2[ 1 ] ) );
+            wobble( e2[ 0 ], e2[ 1 ], 4 );
+            lift = snap();
+            cv.dispatchEvent( ev( 'pointerup', e2[ 0 ] + 4, e2[ 1 ] + 2 ) );
+          }
+          const s = seen;
+          const dm = out.isolate.tapMarkerHeld = { e2, mark, moved: lift && lift.pos.distanceTo( start.pos ), seen: !! s, pos: s && s.b.pos.equals( start.pos ), target: s && s.b.target.equals( start.target ),
+            matrix: s && near( s.mwOut, mwOf( start ), 1e-9 ), markAfter: viewer.focusId, glideLeft: + c._sphericalDelta.theta.toFixed( 6 ) };
+          check( 'after a tap with a marker held the camera, its target and its world matrix are those of the gesture\'s start', !! e2 && mark === 'frontal_bone' && dm.moved > 0
+            && dm.seen && dm.pos && dm.target && dm.matrix && dm.markAfter === 'frontal_bone' && dm.glideLeft === 0, JSON.stringify( dm ) );
+          await untilRest( viewer );
+        } finally {
+          delete viewer.tap;
+          viewer.fpsMeter = meter;
+          viewer.testing = testing;
+          delete cv.setPointerCapture; delete cv.releasePointerCapture;
+        }
+        await settle( viewer );
+      }
+
+      // A change of what is shown measures the free area again (updateInsets, which reads the app's
+      // box) from the 'visibility' handler only when the line under the card's buttons changes its
+      // form (the hint, the count): a pick from the list while parts are kept does not (a forced
+      // layout in the middle of the click); the first "Only this" and "Show all" do, once.
+      {
+        const appEl = $( 'app' ), box = appEl.getBoundingClientRect;
+        let all = 0, inVis = 0, during = false;
+        appEl.getBoundingClientRect = function () { all ++; if ( during ) inVis ++; return box.call( this ); };
+        const emit = viewer.emit;
+        viewer.emit = function ( name, data ) {
+          const was = during;
+          if ( name === 'visibility' ) during = true;
+          try { return emit.call( this, name, data ); } finally { during = was; }
+        };
+        try {
+          viewer.reset( 0 );
+          viewer.select( 'tooth_44' );
+          land();
+          const count = ( f ) => { all = 0; inVis = 0; f(); const n = { all, visibility: inVis }; land(); return n; };
+          const res = out.isolate.insetsOnVisibility = {};
+          res.isolate = count( () => $( 'btn-isolate' ).click() );
+          res.listPick = count( () => app.pickFromList( 'tooth_45' ) );
+          res.listPick2 = count( () => app.pickFromList( 'tooth_46' ) );
+          res.shown = viewer.shownCount();
+          res.showAll = count( () => $( 'btn-showall' ).click() );
+          check( 'a list pick while parts are kept does not measure the free area from the visibility handler', res.shown === 3 && res.listPick.visibility === 0 && res.listPick2.visibility === 0, JSON.stringify( res ) );
+          check( 'the first "Only this" and "Show all" measure the free area once from the visibility handler', res.isolate.visibility === 1 && res.showAll.visibility === 1, JSON.stringify( res ) );
+        } finally { delete appEl.getBoundingClientRect; delete viewer.emit; }
+        await settle( viewer );
+      }
+
+      // a part shown alone is drawn plain: its normal tones, normal outline, no see-through overlay
+      {
+        const was = app.state.look;
+        viewer.reset( 0 );
+        viewer.view( 'front', 0 );
+        viewer.select( 'frontal_bone' );
+        land();
+        const p = viewer.parts.get( 'frontal_bone' ), q = viewer.parts.get( 'parietal_bone_r' );
+        const hex = ( c ) => c.getHexString();
+        const selTone = hex( p.mat.uniforms.uBase.value ), selWidth = p.hullMat.uniforms.uWidth.value;
+        const normalWidth = q.hullMat.uniforms.uWidth.value;
+        $( 'btn-isolate' ).click();
+        await flight();
+        // (its outline follows the Outlines switch, off with outline=0 in the address; the fallback
+        // look draws no outlines and no overlay at all)
+        for ( const look of [ 'natural', 'coded' ] ) {
+          app.setLook( look );
+          const src = look === 'coded' ? p.coded : p.natural;
+          const u = p.mat.uniforms, h = p.hullMat.uniforms;
+          const f = out.isolate[ 'plain_' + look ] = { base: hex( u.uBase.value ), want: hex( src.base ), selTone, fx: u.uFx.value, hull: hex( h.uColor.value ), hullWant: hex( src.outline ),
+            width: h.uWidth.value, normalWidth, xray: viewer.xray.visible, stencil: p.mat.stencilRef, hullShown: p.hullMesh.visible };
+          check( 'plain (' + look + '): the part alone has its own tones and outline, no overlay', f.base === f.want && f.base !== selTone && f.fx === 1 && f.hull === f.hullWant
+            && f.width === normalWidth && f.width !== selWidth && ! f.xray && f.stencil === 0 && ( f.hullShown || viewer.fallback || ! app.state.outlines ), JSON.stringify( f ) );
+        }
+        app.setLook( 'natural' );
+        app.setOutlines( false );
+        check( 'plain: with Outlines off the part has no outline', ! p.hullMesh.visible );
+        app.setOutlines( true );
+        {
+          await settle( viewer );
+          const bb = manifest.parts.find( ( d ) => d.id === 'frontal_bone' ).bbox;
+          const s = viewer.toClient( new THREE.Vector3().fromArray( bb.min ).add( new THREE.Vector3().fromArray( bb.max ) ).multiplyScalar( 0.5 ) );
+          const px = await readPixel( viewer, s.x, s.y );
+          out.isolate.plainPixel = px;
+          check( 'plain: the part is not drawn blue', px[ 3 ] > 200 && px[ 0 ] > px[ 2 ], JSON.stringify( px ) );
+        }
+        // stress copies (developer option) on: the part is no longer the only one drawn, so it is
+        // the selection again (blue, wide outline); copies off: plain again at once
+        {
+          viewer.setStress( 2, false );
+          const on = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, xray: viewer.xray.visible };
+          viewer.setStress( 1, false );
+          const off = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, xray: viewer.xray.visible };
+          const f = out.isolate.plainStress = { on, off, selTone, natural: hex( p.natural.base ) };
+          check( 'plain follows the stress copies (on: selected look; off: plain)', on.base === selTone && on.width === selWidth && ( on.xray || viewer.fallback )
+            && off.base === f.natural && off.width === normalWidth && ! off.xray, JSON.stringify( f ) );
+        }
+        // a second part back: the selected one is blue again, the other faded
+        viewer.setHidden( manifest.parts.map( ( d ) => d.id ).filter( ( k ) => k !== 'frontal_bone' && k !== 'parietal_bone_r' ) );
+        const f = out.isolate.plainEnds = { base: hex( p.mat.uniforms.uBase.value ), selTone, width: p.hullMat.uniforms.uWidth.value, xray: viewer.xray.visible, otherFx: q.mat.uniforms.uFx.value };
+        check( 'plain ends when a second part is shown', f.base === selTone && f.width === selWidth && ( f.xray || viewer.fallback ) && f.otherFx === 0.5, JSON.stringify( f ) );
+        if ( was !== 'natural' ) app.setLook( was );
+      }
+
+      // keeping several parts: "Only this" on a tooth, two more teeth from the list (real rows)
+      {
+        const { t, fill } = await import( './i18n.js' );
+        const row = ( id ) => document.querySelector( `#parts-list .part-btn[data-id="${ id }"]` );
+        const hint = $( 'keep-hint' ), count = $( 'parts-count' );
+        const total = manifest.parts.length;
+        viewer.reset( 0 );
+        viewer.select( null );
+        land();
+        viewer.select( 'tooth_11' );
+        land();
+        check( 'keep hint (all shown)', ! hint.hidden && hint.textContent === fill( t( 'keep_hint' ), { isolate: t( 'isolate' ), parts: t( 'parts' ) } ) && count.textContent === '(' + total + ')', asc( hint.textContent ) + ' ' + count.textContent );
+        $( 'btn-isolate' ).click();
+        await flight();
+        check( 'keeping after "Only this"', viewer.keeping === true );
+        if ( $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
+        row( 'tooth_12' ).click();
+        await flight();
+        row( 'tooth_21' ).click();
+        await flight();
+        const kept = [ 'tooth_11', 'tooth_12', 'tooth_21' ];
+        const sel = viewer.parts.get( 'tooth_21' );
+        const shownIds = [ ...viewer.parts.keys() ].filter( ( k ) => viewer.parts.get( k ).mesh.visible );
+        const f3 = boxOf( viewer._shownPoints() );
+        const world = new THREE.Box3();
+        for ( const k of kept ) { const g = viewer.parts.get( k ).mesh.geometry; if ( ! g.boundingBox ) g.computeBoundingBox(); world.union( g.boundingBox ); }
+        const k3 = out.isolate.keep3 = { shown: shownIds, selected: viewer.selected, framed: f3, fitId: viewer.fitId, pivotInside: world.containsPoint( viewer.controls.target ),
+          selBase: sel.mat.uniforms.uBase.value.getHexString(), otherFx: kept.slice( 0, 2 ).map( ( k ) => viewer.parts.get( k ).mat.uniforms.uFx.value ), count: count.textContent, hint: asc( hint.textContent ),
+          minDistance: + viewer.controls.minDistance.toFixed( 4 ) };
+        check( 'keep: three teeth shown, the last picked selected', shownIds.length === 3 && kept.every( ( k ) => shownIds.includes( k ) ) && viewer.selected === 'tooth_21', JSON.stringify( k3 ) );
+        check( 'keep: the selected one blue, the other two faded', sel.mat.uniforms.uFx.value === 1 && sel.hullMat.uniforms.uWidth.value === 3 && k3.otherFx.every( ( x ) => x === 0.5 ), JSON.stringify( k3 ) );
+        check( 'keep: the three framed together (centred within 2 px, filling 0.76 to 0.84)', framedWell( f3 ) && viewer.framed, JSON.stringify( k3 ) );
+        check( 'keep: the camera turns inside their common box', k3.pivotInside, JSON.stringify( k3 ) );
+        check( 'keep: zoom limit from the kept parts', viewer.controls.minDistance < 0.12 && Math.abs( viewer.controls.minDistance - Math.min( 0.12, viewer._shownRadius() + 0.02 ) ) < 1e-9, JSON.stringify( k3 ) );
+        check( 'keep: parts count (3/' + total + ')', count.textContent === '(3/' + total + ')', count.textContent );
+        check( 'keep: hint line counts', hint.textContent === fill( t( 'keep_count' ), { n: 3, total, parts: t( 'parts' ) } ), asc( hint.textContent ) );
+        // a view button while keeping frames the kept parts from that side
+        document.querySelector( '#views button[data-view="left"]' ).click();
+        await flight();
+        {
+          const fv = boxOf( viewer._shownPoints() ), d = dirNow();
+          out.isolate.keepView = { ...fv, theta: + d.theta.toFixed( 3 ) };
+          check( 'keep: a view button frames the kept parts', framedWell( fv ) && angle( d.theta, Math.PI / 2 ) < 0.02 && viewer.framed, JSON.stringify( out.isolate.keepView ) );
+        }
+        // "Hide" on the selected: two left, framed again
+        $( 'btn-hide' ).click();
+        await flight();
+        {
+          const f2 = boxOf( viewer._shownPoints() );
+          out.isolate.keep2 = { ...f2, shown: viewer.shownCount(), selected: viewer.selected, hint: asc( hint.textContent ) };
+          check( 'keep: Hide leaves two, framed again', viewer.shownCount() === 2 && framedWell( f2 ) && viewer.keeping, JSON.stringify( out.isolate.keep2 ) );
+        }
+        viewer.select( 'tooth_12' );
+        check( 'keep: Hide enabled with two shown', ! $( 'btn-hide' ).disabled );
+        $( 'btn-hide' ).click();
+        await flight();
+        viewer.select( 'tooth_11' );
+        check( 'keep: Hide disabled when the selected part is the only one shown', $( 'btn-hide' ).disabled && viewer.shownCount() === 1 );
+        // "Show all": keeping ends, the whole skull framed, the hint line back to how to keep parts
+        $( 'btn-showall' ).click();
+        await flight();
+        {
+          const b = outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
+          const fa = out.isolate.keepEnd = { keeping: viewer.keeping, box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), free: [ ins.left, ins.top, W - ins.right, H - ins.bottom ].map( Math.round ), count: count.textContent, hideDisabled: $( 'btn-hide' ).disabled };
+          check( 'keep: Show all ends keeping and frames the whole skull', ! viewer.keeping && allShown() && b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1
+            && count.textContent === '(' + total + ')' && ! fa.hideDisabled, JSON.stringify( fa ) );
+          check( 'keep: hint line back after Show all', hint.textContent === fill( t( 'keep_hint' ), { isolate: t( 'isolate' ), parts: t( 'parts' ) } ), asc( hint.textContent ) );
+        }
+        if ( ! $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
+      }
+
+      // more of S1 to S3, one short case each (each line says what it guards)
+      {
+        const card = $( 'card' ), cv = viewer.canvas;
+        const theta = () => dirNow().theta;
+        const keep3 = () => { viewer.reset( 0 ); viewer.select( 'tooth_11' ); land(); $( 'btn-isolate' ).click(); land(); app.pickFromList( 'tooth_12' ); land(); app.pickFromList( 'tooth_21' ); land(); };
+        const alone = ( id ) => { viewer.reset( 0 ); viewer.select( id ); land(); $( 'btn-isolate' ).click(); land(); };
+        const r = {};
+        // Escape clears the selection and closes the card
+        viewer.select( 'tooth_11' );
+        window.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true } ) );
+        check( 'Escape clears the selection and closes the card', viewer.selected === null && card.hidden, String( viewer.selected ) );
+        // several parts kept and framed: no single part is "the framed one"
+        keep3();
+        r.fitId = { framed: viewer.framed, fitId: viewer.fitId, keeping: viewer.keeping };
+        check( 'keep: with several framed, fitId is null', viewer.framed && viewer.keeping && viewer.fitId === null, JSON.stringify( r.fitId ) );
+        // "Only this" again while several are kept: the selected part alone
+        $( 'btn-isolate' ).click();
+        land();
+        check( '"Only this" while keeping three: the selected part alone', viewer._soloPart() === 'tooth_21' && viewer.shownCount() === 1, String( viewer.shownCount() ) );
+        // every part back (setHidden of none): keeping ends
+        keep3();
+        viewer.setHidden( [] );
+        check( 'keep: every part back ends keeping', ! viewer.keeping && ! viewer.framed, JSON.stringify( { keeping: viewer.keeping, framed: viewer.framed } ) );
+        // "Show all" from kept parts seen from the left: the whole skull from the same side
+        keep3();
+        document.querySelector( '#views button[data-view="left"]' ).click();
+        land();
+        const th0 = theta();
+        $( 'btn-showall' ).click();
+        land();
+        r.showAllSide = { before: + th0.toFixed( 3 ), after: + theta().toFixed( 3 ) };
+        check( 'keep: Show all comes back from the same side', angle( theta(), th0 ) <= 0.02 && Math.abs( th0 - Math.PI / 2 ) < 0.02, JSON.stringify( r.showAllSide ) );
+        // "Reset" ends keeping and the framing marker by itself (even in a state where no part is
+        // hidden: here keeping is set by hand, as nothing else could leave it so)
+        viewer.select( null );
+        land();
+        viewer.keeping = true;
+        viewer.reset( 0 );
+        land();
+        check( 'Reset ends keeping and the framing marker', ! viewer.keeping && ! viewer.framed, JSON.stringify( { keeping: viewer.keeping, framed: viewer.framed } ) );
+        // the hint line opens the parts list at the selected part
+        viewer.select( 'tooth_37' );
+        land();
+        if ( ! $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
+        $( 'parts-list' ).scrollTop = 0;
+        $( 'keep-hint' ).click();
+        await nextFrame();
+        {
+          const lr = $( 'parts-list' ).getBoundingClientRect(), rr = document.querySelector( '#parts-list .part-btn[data-id="tooth_37"]' )?.getBoundingClientRect();
+          r.hint = { open: ! $( 'parts-list' ).hidden, list: [ lr.top, lr.bottom ].map( Math.round ), row: rr && [ rr.top, rr.bottom ].map( Math.round ) };
+          check( 'the hint line opens the list with the selected row in view', r.hint.open && !! rr && rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1, JSON.stringify( r.hint ) );
+        }
+        if ( ! $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
+        // on a touch screen the hint line is a full-size target and always underlined
+        if ( matchMedia( '(hover: none)' ).matches ) {
+          const h = $( 'keep-hint' ), cs = getComputedStyle( h );
+          r.hintTouch = { height: Math.round( h.getBoundingClientRect().height ), deco: cs.textDecorationLine };
+          check( 'touch: the hint line is at least 44 px tall and underlined', r.hintTouch.height >= 44 && /underline/.test( r.hintTouch.deco ), JSON.stringify( r.hintTouch ) );
+        }
+        // the keyboard nudge (arrow keys on the model) takes the camera: the marker goes
+        alone( 'tooth_44' );
+        $( 'view' ).dispatchEvent( new KeyboardEvent( 'keydown', { key: 'ArrowLeft', bubbles: true } ) );
+        land();
+        check( 'the keyboard nudge clears the framing marker', ! viewer.framed && viewer.focusId === null, JSON.stringify( { framed: viewer.framed, focusId: viewer.focusId } ) );
+        // with a framing marker, a tap that moves 2 px leaves the camera where it was
+        alone( 'tooth_44' );
+        {
+          const b = cv.getBoundingClientRect(), ex = b.left + 40, ey = b.top + b.height - 40;
+          const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 4, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+          cv.setPointerCapture = cv.releasePointerCapture = () => {};
+          try {
+            const p0 = viewer.camera.position.clone(), t0 = viewer.controls.target.clone();
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            cv.dispatchEvent( ev( 'pointermove', ex + 1, ey ) );
+            cv.dispatchEvent( ev( 'pointermove', ex + 2, ey ) );
+            cv.dispatchEvent( ev( 'pointerup', ex + 2, ey ) );
+            r.tapCam = { movedMm: + ( viewer.camera.position.distanceTo( p0 ) * 1000 ).toFixed( 5 ), targetMm: + ( viewer.controls.target.distanceTo( t0 ) * 1000 ).toFixed( 5 ), framed: viewer.framed };
+            check( 'with a framing marker, a 2 px tap leaves the camera where it was', r.tapCam.movedMm === 0 && r.tapCam.targetMm === 0 && viewer.framed, JSON.stringify( r.tapCam ) );
+          } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+        }
+        await untilRest( viewer );
+        // a part alone stays plain after a theme switch and after another level is shown
+        {
+          const plainNow = ( id ) => {
+            const p = viewer.parts.get( id ), src = app.state.look === 'coded' ? p.coded : p.natural;
+            const q = [ ...viewer.parts.values() ].find( ( x ) => x !== p );
+            return { base: p.mat.uniforms.uBase.value.getHexString(), want: src.base.getHexString(), hull: p.hullMat.uniforms.uColor.value.getHexString(), hullWant: src.outline.getHexString(),
+              width: p.hullMat.uniforms.uWidth.value, normalWidth: q.hullMat.uniforms.uWidth.value, xray: viewer.xray.visible };
+          };
+          const isPlain = ( f ) => f.base === f.want && f.hull === f.hullWant && f.width === f.normalWidth && ! f.xray;
+          alone( 'frontal_bone' );
+          $( 'btn-theme' ).click();
+          r.plainTheme = { theme: app.state.theme, ...plainNow( 'frontal_bone' ) };
+          $( 'btn-theme' ).click();
+          check( 'plain after a theme switch', isPlain( r.plainTheme ), JSON.stringify( r.plainTheme ) );
+          const lv0 = viewer.level, other = [ 'low', 'medium', 'full' ].find( ( l ) => l !== lv0 && viewer.loaded( l ) );
+          if ( other ) {
+            viewer.show( other );
+            r.plainLevel = { level: viewer.level, ...plainNow( 'frontal_bone' ) };
+            viewer.show( lv0 );
+            check( 'plain after another level is shown', r.plainLevel.level === other && isPlain( r.plainLevel ), JSON.stringify( r.plainLevel ) );
+          }
+        }
+        // "Hide" on the selected part (all shown) closes its card
+        viewer.reset( 0 );
+        viewer.select( 'frontal_bone' );
+        land();
+        $( 'btn-hide' ).click();
+        r.hideSel = { selected: viewer.selected, cardHidden: card.hidden, hidden: viewer.parts.get( 'frontal_bone' ).hidden };
+        check( '"Hide" on the selected part closes its card', r.hideSel.selected === null && r.hideSel.cardHidden && r.hideSel.hidden, JSON.stringify( r.hideSel ) );
+        viewer.setHidden( [] );
+        // a tap on the part already selected keeps it (and its card)
+        viewer.view( 'front', 0 );
+        viewer.select( 'frontal_bone' );
+        land();
+        {
+          const s = viewer.toClient( viewer.partCenter( 'frontal_bone' ) );
+          const hitHere = viewer.pick( s.x, s.y );
+          viewer.controls.enabled = false;
+          try {
+            for ( const type of [ 'pointerdown', 'pointerup' ] ) cv.dispatchEvent( new PointerEvent( type, { pointerId: 62, pointerType: 'touch', isPrimary: true, clientX: s.x, clientY: s.y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } ) );
+          } finally { viewer.controls.enabled = true; }
+          r.tapSame = { hitHere, selected: viewer.selected, cardHidden: card.hidden };
+          check( 'a tap on the part already selected keeps it', hitHere === 'frontal_bone' && viewer.selected === 'frontal_bone' && ! card.hidden, JSON.stringify( r.tapSame ) );
+        }
+        out.isolate.more = r;
+        viewer.reset( 0 );
+        land();
+      }
+      viewer.select( null );
+      await settle( viewer );
+    }
+
     stage( 'home' );
     // the home view: upright (camera up = Frankfurt up), 10 to 15 degrees above the
     // Frankfurt horizontal, from the front-right, outline about 80 % of the free area
@@ -422,6 +1414,681 @@ export async function runSelfTest( app ) {
       check( 'home view from the front-right', off.x < 0 && off.z > 0 );
       check( 'home view upright (Frankfurt up)', up.z > 0.05 && up.y > 0.99 );
       check( 'home view fills about 80 %', fill > 0.76 && fill < 0.84 && Math.abs( dx ) < 0.03 && Math.abs( dy ) < 0.03, JSON.stringify( out.home ) );
+    }
+
+    stage( 'fps' );
+    // the frame-rate readout: the meter fed with made-up frame times, the label on the page, then real frames
+    {
+      const rep = [];
+      // reports: [ fps, live, fresh, ms, n ]
+      const m = new FpsMeter( ( fps, live, fresh, ms, n ) => rep.push( [ + fps.toFixed( 2 ), live, fresh, + Number( ms ).toFixed( 2 ), n ] ) );
+      let t = 10000;
+      const run = ( n, dt, meter = m ) => { for ( let i = 0; i < n; i ++ ) { t += dt; meter.frame( t, true ); } };
+      // 1. the first frame of a movement has nothing to count; 25 intervals of 20 ms fill the window
+      //    (slower frames than the screen's refresh leave the follow window at the refresh)
+      m.frame( t, false );
+      run( 25, 20 );
+      check( 'fps meter: 20 ms frames read 50', rep.length === 1 && rep[ 0 ].join() === '50,true,true,500,25' && m.period === 1000 / 60 && m.refresh === 1000 / 60, JSON.stringify( rep ) + ' period=' + m.period );
+      rep.length = 0;
+      // 2. the hand paused: that gap must not count (8 intervals spread over more than half a
+      //    second are reported at once); then drop() forgets the rest without a report
+      run( 5, 20 );
+      t += 700; m.frame( t, false );
+      run( 20, 20 );
+      check( 'fps meter: a pause is not counted', rep.length === 1 && rep[ 0 ].join() === '50,true,true,160,8', JSON.stringify( rep ) );
+      rep.length = 0;
+      m.drop();
+      check( 'fps meter: drop() reports nothing and keeps the figure', rep.length === 0 && m.n === 0 && m.sum === 0 && m.value === 50 && m.live === true, JSON.stringify( rep ) + ' n=' + m.n );
+      // 3. a short movement is reported when it ends (a quarter of a second or more)
+      m.frame( t, false );
+      run( 12, 25 );
+      m.settle();
+      check( 'fps meter: a short movement is reported when it ends', rep.length === 1 && rep[ 0 ].join() === '40,false,true,300,12', JSON.stringify( rep ) );
+      rep.length = 0;
+      // 4. too short to report (with a hitch in it): forgotten when it ends
+      t += 100; m.frame( t, false );
+      run( 3, 6 );
+      t += 182; m.frame( t, true );
+      run( 2, 6 );
+      m.settle();
+      check( 'fps meter: a movement too short to report is forgotten', rep.length === 0 && m.n === 0 && m.sum === 0, JSON.stringify( rep ) + ' n=' + m.n + ' sum=' + m.sum );
+      rep.length = 0;
+      // 5. the next movement is measured on its own (the hitch of case 4 is not mixed in); being
+      //    the only measure of its movement, a tail under a quarter of a second is reported; its
+      //    frames come faster than the refresh, so the refresh (and the follow window) follow it
+      t += 600; m.frame( t, false );
+      run( 28, 6.25 );
+      m.settle();
+      check( 'fps meter: nothing of an earlier movement is mixed in', rep.length === 1 && rep[ 0 ][ 0 ] === 160 && rep[ 0 ][ 1 ] === false && m.refresh === 6.25 && m.period === 6.25, JSON.stringify( rep ) + ' refresh=' + m.refresh );
+      rep.length = 0;
+      // 6. a frame started by a timer gives nothing to measure from; 300 ms or more is not a frame time
+      m.frame( undefined, true );
+      t += 100; m.frame( t, true );
+      t += 400; m.frame( t, true );
+      m.settle();
+      check( 'fps meter: timer frames and stalls are not counted', rep.length === 0 && m.n === 0, JSON.stringify( rep ) + ' n=' + m.n );
+      rep.length = 0;
+      // 7. the readout dims when the movement ends (the 5 left-over intervals are dropped)
+      t += 50; m.frame( t, false );
+      run( 30, 20 );
+      m.settle();
+      check( 'fps meter: the readout dims when the movement ends', rep.length === 2 && rep[ 0 ].join() === '50,true,true,500,25' && rep[ 1 ].join() === '50,false,false,0,0' && m.live === false, JSON.stringify( rep ) );
+      rep.length = 0;
+      // 8. after a slow spell (45 ms frames) the follow window stays at the refresh: a frame asked
+      //    for 30 ms after the previous one ended (a separate wheel notch) does not count
+      {
+        const m2 = new FpsMeter( () => {} );
+        m2.frame( t, false );
+        run( 12, 45, m2 );
+        const f = { period: m2.period, refresh: m2.refresh, value: + m2.value.toFixed( 2 ), follows30: m2.follows( 30 ) };
+        check( 'fps meter: a slow spell does not widen the follow window', m2.value > 0 && m2.period <= m2.refresh && ! f.follows30 && m2.follows( 10 ), JSON.stringify( f ) );
+      }
+      // 9. a slow, jerky drag (8 counted intervals spread over 600 ms) is reported while it lasts
+      {
+        const r9 = [];
+        const m3 = new FpsMeter( ( fps, live, fresh ) => r9.push( [ + fps.toFixed( 2 ), live, fresh ] ) );
+        m3.frame( t, false );
+        for ( let i = 0; i < 8; i ++ ) { t += 55; m3.frame( t, false ); t += 20; m3.frame( t, true ); }
+        check( 'fps meter: a jerky drag is reported', r9.length === 1 && r9[ 0 ].join() === '50,true,true', JSON.stringify( r9 ) );
+        // 10. a 240 ms tail after a live report is dropped: the readout only dims
+        r9.length = 0;
+        m3.frame( t, false );
+        run( 12, 20, m3 );
+        m3.settle();
+        check( 'fps meter: a short tail after a live report is dropped', r9.length === 1 && r9[ 0 ].join() === '50,false,false' && m3.n === 0, JSON.stringify( r9 ) );
+      }
+      // 11. the steady figure for the detail governor: the window without its longest tenth of
+      //     intervals (a flight that starts with two long frames is not slow)
+      {
+        const steadyOf = ( dts ) => {
+          const r = [];
+          const m4 = new FpsMeter( ( fps, live, fresh, ms, n, steady ) => r.push( { fps, steady, fresh, n } ) );
+          m4.frame( t, false );
+          for ( const d of dts ) { t += d; m4.frame( t, true ); }
+          m4.settle();
+          return r.find( ( x ) => x.fresh ) || { fps: NaN, steady: NaN };
+        };
+        const a = steadyOf( [ 70, 70, ...Array( 20 ).fill( 16 ) ] );
+        const b = steadyOf( Array( 22 ).fill( 20 ) );
+        const c = steadyOf( Array.from( { length: 22 }, ( _, i ) => ( i % 2 ? 33 : 16 ) ) );
+        const f = out.fpsSteady = { longStart: [ a.fps, a.steady ].map( ( x ) => + x.toFixed( 2 ) ), even: [ b.fps, b.steady ].map( ( x ) => + x.toFixed( 2 ) ), alternate: [ c.fps, c.steady ].map( ( x ) => + x.toFixed( 2 ) ) };
+        check( 'fps meter: steady leaves out two long frames (fps near 48, steady near 62)', Math.abs( a.fps - 48 ) < 1 && Math.abs( a.steady - 62 ) < 1, JSON.stringify( f ) );
+        check( 'fps meter: steady equals fps for even frames', Math.abs( b.steady - b.fps ) < 1e-9, JSON.stringify( f ) );
+        check( 'fps meter: steady within 12 % of fps for alternating 16 / 33 ms frames', Math.abs( c.steady - c.fps ) <= 0.12 * c.fps, JSON.stringify( f ) );
+      }
+      // 12. the real meter learned the screen's refresh after the first frame (from empty frames
+      //     at rest: wait for it, at most 6 s, drawing a still frame now and then to give it rests)
+      {
+        const fm0 = viewer.fpsMeter;
+        for ( let i = 0; i < 30 && ! fm0.learned && ! viewer.rafStalls; i ++ ) { if ( ! viewer._learn.sampling ) viewer.requestRender(); await wait( 200 ); }
+        if ( ! viewer.rafStalls ) check( 'refresh interval learned', fm0.learned === true && fm0.refresh > 3 && fm0.refresh < 50 && fm0.period === Math.min( 50, fm0.refresh ), JSON.stringify( { learned: fm0.learned, refresh: fm0.refresh, period: fm0.period, learn: viewer._learn } ) );
+        // ... once the start work was over (the bounds trees of the first level were built), not
+        // at the first frame, the busiest moment of the start
+        check( 'refresh learned after the bounds trees were built', viewer._learnFrom === 'trees', String( viewer._learnFrom ) );
+      }
+      // 13. separate wheel notches when drawing takes almost a whole refresh (15 ms on a 16.7 ms
+      //     screen; notches 50 ms apart, each just after a refresh, so it arrives within the follow
+      //     window of the frame before): no window is reported (counted, they read 20 fps). Real
+      //     movement still counts: frames of 40 ms asked for while the one before is drawn, or
+      //     just after it was finished, read 20 fps. Driven as the viewer drives the meter.
+      {
+        const R = 1000 / 60;
+        const drive = ( work, gapOf, n ) => {
+          const r = [];
+          const mm = new FpsMeter( ( fps, live, fresh ) => { if ( fresh ) r.push( + fps.toFixed( 1 ) ); } );
+          let endAt = 0, ts = Math.ceil( t / R ) * R;
+          for ( let i = 0; i < n; i ++ ) {
+            const asked = gapOf( i, ts, endAt );
+            if ( i ) ts = Math.max( Math.ceil( asked / R ), Math.ceil( endAt / R ) ) * R; // the next refresh after both
+            const f = i > 0 && mm.follows( asked - endAt, ts, endAt );
+            mm.frame( ts, f );
+            endAt = ts + work;
+          }
+          mm.settle();
+          t = ts + 1000;
+          return r;
+        };
+        // each notch came half a millisecond after a refresh and ran at the next one: the next
+        // notch, 50 ms later, also comes half a millisecond after a refresh
+        const notches = drive( 15, ( i, ts ) => ts - R + 0.5 + 50, 40 );
+        const chained = drive( 40, ( i, ts, endAt ) => endAt - 5, 40 );
+        const after = drive( 40, ( i, ts, endAt ) => endAt + 1, 40 );
+        const f = out.fpsNotches = { notches, chained, after };
+        check( 'fps meter: separate wheel notches are not counted when drawing takes almost a refresh', ! notches.length, JSON.stringify( f ) );
+        check( 'fps meter: slow real frames (40 ms) are still counted', chained.length >= 2 && after.length >= 2 && chained.concat( after ).every( ( x ) => Math.abs( x - 20 ) < 0.5 ), JSON.stringify( f ) );
+      }
+
+      // 14. the learning of the refresh, from empty frames at rest only, on a fresh meter and a
+      //     fresh learning state (both put back afterwards). Empty frames are made late by work
+      //     that draws nothing (a busy wait in every animation frame).
+      {
+        const meter0 = viewer.fpsMeter, from0 = viewer._learnFrom, learn0 = viewer._learn;
+        const fresh = () => { viewer.fpsMeter = new FpsMeter( () => {} ); viewer._learnFrom = null; viewer._learn = { started: 0, done: 0, want: false, sampling: false }; };
+        const L = () => viewer._learn, fmN = () => viewer.fpsMeter;
+        // until the sample owed has been taken (it waits for busy work, such as the bounds trees of
+        // kept levels, to end), at most 15 s
+        const sampled = async () => { const t0 = performance.now(); while ( ( L().sampling || L().want ) && performance.now() - t0 < 15000 ) await nextFrame(); };
+        // until no model file is parsed and no bounds trees are built, and nothing moves
+        const idle = async () => { const t0 = performance.now(); while ( ( viewer._learnBusy() || viewer.moving ) && performance.now() - t0 < 15000 ) await nextFrame(); };
+        // a still frame drawn (a rest), then the sample it starts
+        const rest = async () => { viewer.requestRender(); await nextFrame(); await nextFrame(); await sampled(); };
+        const lag = { ms: 0 };
+        const lagLoop = () => { if ( ! lag.ms ) return; const t0 = performance.now(); while ( performance.now() - t0 < lag.ms ); requestAnimationFrame( lagLoop ); };
+        const lagOn = ( ms ) => { const was = lag.ms; lag.ms = ms; if ( ! was ) requestAnimationFrame( lagLoop ); };
+        const r2 = ( x ) => + Number( x ).toFixed( 2 );
+        const median = ( a ) => { const q = [ ...a ].sort( ( x, y ) => x - y ); return q.length ? q[ q.length >> 1 ] : NaN; };
+        const A = out.learnRules = {};
+        await untilRest( viewer );
+        try {
+          // (i) moving frames slower than a refresh are running when the trees are done: nothing
+          //     is sampled and refresh does not change; the next rest learns the screen's
+          await idle();
+          fresh();
+          const proto = Object.getPrototypeOf( viewer );
+          viewer.renderNow = function () { const t0 = performance.now(); while ( performance.now() - t0 < 14 ); return proto.renderNow.call( this ); };
+          let chain = true, last = 0;
+          const gaps = [];
+          const drive = ( ts ) => { if ( ! chain ) return; if ( last ) gaps.push( ts - last ); last = ts; viewer.requestRender( true ); requestAnimationFrame( drive ); };
+          requestAnimationFrame( drive );
+          for ( let i = 0; i < 6; i ++ ) await nextFrame();
+          const r0 = fmN().refresh;
+          viewer._learnOnce( 'trees' );
+          for ( let i = 0; i < 20; i ++ ) await nextFrame();
+          const during = { learned: fmN().learned, refresh: r2( fmN().refresh ), started: L().started, frameMs: r2( median( gaps ) ) };
+          chain = false;
+          delete viewer.renderNow;
+          await untilRest( viewer );
+          await sampled();
+          A.i = { r0: r2( r0 ), during, after: { learned: fmN().learned, refresh: r2( fmN().refresh ), started: L().started, done: L().done, want: L().want },
+            busy: { parsing: viewer._parsing, trees: viewer._treesBuilding, kept: !! viewer._keptTrees, moving: viewer.moving } };
+          check( 'learn (i): moving frames when the trees are done: nothing learned until the next rest, then the screen\'s refresh', ! during.learned && during.refresh === r2( r0 ) && during.started === 0
+            && A.i.after.learned && A.i.after.done === 1 && fmN().refresh < 0.8 * during.frameMs, JSON.stringify( A.i ) );
+
+          // (ii) a later shorter sample replaces a longer one; a later longer one does not
+          await idle();
+          fresh();
+          lagOn( 20 );
+          viewer._learnOnce( 'trees' );
+          await nextFrame();
+          await sampled();
+          const v1 = { learned: fmN().learned, refresh: r2( fmN().refresh ) };
+          lagOn( 0 );
+          await nextFrame();
+          await rest();
+          const v2 = { refresh: r2( fmN().refresh ), last: r2( L().last ) };
+          lagOn( 20 );
+          await rest();
+          lagOn( 0 );
+          const v3 = { refresh: r2( fmN().refresh ), last: r2( L().last ), done: L().done };
+          A.ii = { v1, v2, v3 };
+          check( 'learn (ii): a later shorter sample replaces a longer one, a later longer one does not', v1.learned && v2.refresh === v2.last && v2.refresh < 0.8 * v1.refresh
+            && v3.refresh === v2.refresh && v3.last > 1.5 * v2.refresh && v3.done === 3, JSON.stringify( A.ii ) );
+
+          // (iii) a refused sample (median over 50 ms) is followed by another at the next rest
+          await idle();
+          fresh();
+          lagOn( 60 );
+          viewer._learnOnce( 'trees' );
+          await nextFrame();
+          await sampled();
+          lagOn( 0 );
+          const w1 = { learned: fmN().learned, done: L().done, last: r2( L().last ) };
+          await nextFrame();
+          await rest();
+          const w2 = { learned: fmN().learned, done: L().done, refresh: r2( fmN().refresh ) };
+          A.iii = { w1, w2 };
+          check( 'learn (iii): a refused sample is followed by another at the next rest', ! w1.learned && w1.done === 1 && w1.last > 50 && w2.learned && w2.done === 2 && w2.refresh < 50, JSON.stringify( A.iii ) );
+
+          // (iv) after 4 completed samples a rest starts no further sample
+          await idle();
+          fresh();
+          viewer._learnOnce( 'trees' );
+          await nextFrame();
+          await sampled();
+          for ( let k = 0; k < 4; k ++ ) await rest();
+          A.iv = { started: L().started, done: L().done, sampling: L().sampling };
+          check( 'learn (iv): after 4 completed samples a rest starts no further sample', A.iv.started === 4 && A.iv.done === 4 && ! A.iv.sampling, JSON.stringify( A.iv ) );
+
+          // (v) a sample leaves no animation frame, timer or interval behind (counted from its
+          //     start to 2.5 s after its end; its own eight frames are expected)
+          await idle();
+          fresh();
+          const raf0 = window.requestAnimationFrame, st0 = window.setTimeout, si0 = window.setInterval;
+          const n = { raf: 0, timeout: 0, interval: 0 };
+          const pause = ( ms ) => new Promise( ( r ) => st0.call( window, r, ms ) );
+          window.requestAnimationFrame = ( f ) => { n.raf ++; return raf0.call( window, f ); };
+          window.setTimeout = ( ...x ) => { n.timeout ++; return st0.apply( window, x ); };
+          window.setInterval = ( ...x ) => { n.interval ++; return si0.apply( window, x ); };
+          try {
+            viewer._learnOnce( 'trees' );
+            for ( let i = 0; i < 60 && ( L().sampling || ! L().done ); i ++ ) await pause( 50 );
+            await pause( 2500 );
+          } finally { window.requestAnimationFrame = raf0; window.setTimeout = st0; window.setInterval = si0; }
+          A.v = { ...n, done: L().done, started: L().started };
+          check( 'learn (v): a sample leaves no animation frame, timer or interval behind', n.raf === 8 && n.timeout === 0 && n.interval === 0 && L().done === 1 && L().started === 1, JSON.stringify( A.v ) );
+        } finally {
+          lag.ms = 0;
+          delete viewer.renderNow;
+          viewer.fpsMeter = meter0; viewer._learnFrom = from0; viewer._learn = learn0;
+        }
+        await untilRest( viewer );
+      }
+
+      // the label on the page follows the viewer's reports (put back afterwards through the same path)
+      const el = document.getElementById( 'fps' );
+      check( 'fps label on the page', !! el );
+      if ( el && ! el.hidden ) {
+        viewer.emit( 'fps', { fps: 47.6, live: true } );
+        const shown = el.textContent, lit = el.classList.contains( 'live' );
+        viewer.emit( 'fps', { fps: 47.6, live: false } );
+        check( 'fps label shows the report', shown === '48 fps' && lit && ! el.classList.contains( 'live' ), asc( shown ) );
+        viewer.emit( 'fps', { fps: viewer.fpsMeter.value, live: viewer.fpsMeter.live } );
+      }
+
+      // real frames: an animated turn must be measured and leave the meter at rest (on a host that
+      // stalls animation frames, or draws too few of them, nothing is measured, which is fine)
+      const fm = viewer.fpsMeter;
+      let reports = 0, lastFresh = null;
+      viewer.on( 'fps', ( e ) => { reports ++; if ( e.fresh ) lastFresh = e; } );
+      let stalls = viewer.rafStalls || 0, frames = viewer.frameCount;
+      reports = 0;
+      viewer.view( 'left', 400 );
+      for ( let i = 0; i < 60 && viewer.tween; i ++ ) await wait( 50 );
+      await wait( 450 ); // the sharp frame ends the movement
+      const turnReports = reports;
+      const turnFrames = viewer.frameCount - frames;
+      check( 'fps meter measured a real turn', ( viewer.rafStalls || 0 ) > stalls || turnFrames < 10 || ( turnReports >= 1 && fm.value > 1 && fm.value < 1000 && fm.live === false && fm.n === 0 ),
+        JSON.stringify( { reports: turnReports, frames: turnFrames, value: fm.value, live: fm.live, n: fm.n } ) );
+      check( 'fps event carries the steady figure', ( viewer.rafStalls || 0 ) > stalls || turnFrames < 10 || ( !! lastFresh && lastFresh.steady > 0 && lastFresh.steady >= lastFresh.fps - 1e-9 ),
+        JSON.stringify( lastFresh ) );
+      // zoom by the mouse wheel has no glide: every frame is asked for by the next wheel event
+      reports = 0;
+      stalls = viewer.rafStalls || 0; frames = viewer.frameCount;
+      {
+        const cr = viewer.canvas.getBoundingClientRect();
+        const cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
+        for ( let i = 0; i < 70; i ++ ) {
+          const dy = Math.floor( i / 10 ) % 2 ? 12 : - 12;
+          viewer.canvas.dispatchEvent( new WheelEvent( 'wheel', { deltaY: dy, clientX: cx, clientY: cy, bubbles: true, cancelable: true } ) );
+          await nextFrame();
+        }
+      }
+      await wait( 450 );
+      const wheelReports = reports, wheelFrames = viewer.frameCount - frames;
+      check( 'fps meter measures wheel zoom', ( viewer.rafStalls || 0 ) > stalls || wheelFrames < 30 || wheelReports >= 1,
+        JSON.stringify( { reports: wheelReports, frames: wheelFrames } ) );
+      check( 'follow window within the refresh', fm.period >= 4 && fm.period <= 50 && fm.period <= fm.refresh, String( fm.period ) );
+      viewer.view( 'home', 0 );
+      await settle( viewer );
+      const r1 = ( x ) => + Number( x ).toFixed( 1 );
+      out.fps = { value: r1( fm.value ), live: fm.live, rafStalls: viewer.rafStalls || 0, reports: turnReports, wheelReports, period: r1( fm.period ), refresh: r1( fm.refresh ), learned: fm.learned };
+    }
+
+    // The glide after a drag lasts a fixed time, not a fixed number of frames: the viewer's own
+    // frame driven with made-up frame times (the meter set aside, nothing left scheduled).
+    {
+      const c = viewer.controls, meter = viewer.fpsMeter;
+      viewer.view( 'home', 0 );
+      await untilRest( viewer );
+      const pos0 = viewer.camera.position.clone(), tgt0 = c.target.clone();
+      const theta = () => viewer._toFrame( viewer.camera.position.clone().sub( c.target ) ).theta;
+      let ts = Math.max( viewer._frameAt, performance.now() ) + 1000;
+      const unschedule = () => { cancelAnimationFrame( viewer._raf ); viewer._raf = 0; clearTimeout( viewer._rafGuard ); };
+      const step = ( dt ) => { unschedule(); ts += dt; viewer._frame( ts ); unschedule(); };
+      // the damping of one frame that follows a moving frame dt ms earlier
+      const factorAt = ( dt ) => { viewer._wasMoving = true; viewer._frameAt = ts; step( dt ); return c.dampingFactor; };
+      // a release that leaves 0.3 radian to glide (a brisk flick), from the same camera, frames dt ms apart
+      const glide = ( dt ) => {
+        viewer.camera.position.copy( pos0 ); c.target.copy( tgt0 ); viewer.camera.lookAt( tgt0 );
+        c._sphericalDelta.set( 0, 0, 0 ); c._panOffset.set( 0, 0, 0 ); c.update();
+        const th0 = theta();
+        c._sphericalDelta.theta = 0.3;
+        viewer._wasMoving = true; viewer._frameAt = ts;
+        let n = 0, last = 0;
+        for ( ; n < 3000 && viewer._wasMoving; n ++ ) { step( dt ); if ( viewer._wasMoving ) last = n + 1; }
+        return { turn: Math.atan2( Math.sin( theta() - th0 ), Math.cos( theta() - th0 ) ), frames: n, restMs: last * dt + 150 };
+      };
+      viewer.fpsMeter = new FpsMeter( () => {} );
+      let g;
+      try {
+        const f = { at16: factorAt( 16.7 ), at6: factorAt( 6.06 ), at33: factorAt( 33.3 ) };
+        g = out.glide = { factor: f, g6: glide( 6 ), g16: glide( 16.7 ), g100: glide( 100 ) };
+        // a rest (the glide has ended), then the first moving frame half a second later
+        c._sphericalDelta.theta = 0.1;
+        step( 500 );
+        f.afterRest = c.dampingFactor;
+        for ( let i = 0; i < 3000 && viewer._wasMoving; i ++ ) step( 16.7 );
+        for ( const k in f ) f[ k ] = + f[ k ].toFixed( 4 );
+        for ( const k of [ 'g6', 'g16', 'g100' ] ) g[ k ].turn = + g[ k ].turn.toFixed( 4 );
+      } finally {
+        viewer.fpsMeter = meter;
+        viewer.camera.position.copy( pos0 ); c.target.copy( tgt0 ); viewer.camera.lookAt( tgt0 );
+        c._sphericalDelta.set( 0, 0, 0 ); c.update();
+        viewer._wasMoving = false;
+        viewer.requestRender();
+      }
+      const f = g.factor, turns = [ g.g6.turn, g.g16.turn, g.g100.turn ];
+      check( 'glide: damping 0.14 at 16.7 ms, about 0.053 at 6.06 ms, about 0.26 at 33.3 ms', Math.abs( f.at16 - 0.14 ) < 1e-4 && Math.abs( f.at6 - 0.053 ) < 0.002 && Math.abs( f.at33 - 0.26 ) < 0.003, JSON.stringify( g ) );
+      check( 'glide: the first moving frame after a rest is damped as at 60 frames a second', Math.abs( f.afterRest - 0.14 ) < 1e-4, JSON.stringify( g ) );
+      check( 'glide: the same release turns as far at 6, 16.7 and 100 ms frames (within 5 %)', turns.every( ( x ) => Math.abs( x ) > 0.2 ) && Math.max( ...turns.map( Math.abs ) ) <= 1.05 * Math.min( ...turns.map( Math.abs ) ), JSON.stringify( g ) );
+      check( 'glide: with 100 ms frames the page is at rest within 1.5 s of the release', g.g100.restMs <= 1500, JSON.stringify( g ) );
+      await untilRest( viewer );
+    }
+
+    stage( 'detail' );
+    // automatic detail: the governor on its own (simulated devices and corners), then wired into
+    // the page with synthetic frame-rate windows
+    {
+      const $ = ( id ) => document.getElementById( id );
+      const D = app.detail;
+      let nCases = 0;
+      // the noisy devices (cases 11 and 12) with a tenth of their seeds, to stay quick; the case
+      // page runs them all
+      const figures = {};
+      runDetailCases( { DetailGovernor, LEVELS, SCALES }, ( name, pass, detail ) => { nCases ++; check( 'detail ' + name, pass, asc( detail || '' ).slice( 0, 600 ) ); },
+        { noise: 0.1, figures: ( name, v ) => { figures[ name ] = v; } } );
+      out.detail = { cases: nCases, figures };
+      const win = ( fps ) => viewer.emit( 'fps', { fps, live: true, fresh: true, ms: 500, n: 10 } );
+      const snap = () => JSON.stringify( D.governor.snapshot() );
+      // pinned (level= in the address, the self-test, or setAuto( false )): windows change nothing
+      const pinnedCase = ( tag ) => {
+        const before = { level: viewer.level, scale: viewer.moveScale, gov: snap() };
+        for ( let i = 0; i < 8; i ++ ) win( 15 );
+        const after = { level: viewer.level, scale: viewer.moveScale, gov: snap() };
+        out.detail[ 'pinned_' + tag ] = { auto: D.auto, before: { level: before.level, scale: before.scale }, after: { level: after.level, scale: after.scale } };
+        check( 'detail: pinned (' + tag + '), slow windows change nothing', ! D.auto && JSON.stringify( before ) === JSON.stringify( after ) && viewer.moveScale === 1 && /pinned/.test( $( 'tri-count' ).textContent ), JSON.stringify( out.detail[ 'pinned_' + tag ] ) );
+      };
+      pinnedCase( new URLSearchParams( location.search ).has( 'level' ) ? 'level= in the address' : 'self-test' );
+      if ( ! new URLSearchParams( location.search ).has( 'level' ) ) {
+        viewer.reset( 0 );
+        viewer.select( null );
+        await settle( viewer );
+        D.setAuto( true );
+        const s0 = D.governor.snapshot();
+        check( 'detail: auto on, governor at medium x1', D.auto && s0.L === 1 && s0.s === 2 && s0.mode === 'normal' && viewer.level === 'medium' && viewer.moveScale === 1 && /auto/.test( $( 'tri-count' ).textContent ),
+          JSON.stringify( { s0, level: viewer.level, scale: viewer.moveScale, readout: asc( $( 'tri-count' ).textContent ) } ) );
+        for ( let i = 0; i < 100 && ! viewer.treesReady; i ++ ) await wait( 50 );
+        await wait( 900 ); // windows count only 800 ms after a level was shown
+        // the first second and a half of movement after a level was put on screen is left out
+        win( 20 ); win( 20 ); win( 20 );
+        out.detail.settle = { evidenceMs: D.governor.snapshot().evidenceMs, scale: viewer.moveScale };
+        check( 'detail: the first second and a half of movement after a level was shown is not judged', out.detail.settle.evidenceMs === 0 && viewer.moveScale === 1, JSON.stringify( out.detail.settle ) );
+        // slow windows: the moving picture goes to 0.75 after 3 s of evidence; no faster there
+        // for 3 s: to 0.6; still no faster: back to 1 (the picture size does not help this
+        // device); nothing but the mark is noted for saving
+        const run = ( fps, n ) => { const got = []; for ( let i = 0; i < n; i ++ ) { win( fps ); got.push( viewer.moveScale ); } return got; };
+        const scales = run( 20, 18 );
+        out.detail.scales = scales;
+        out.detail.saved1 = D.saved;
+        check( 'detail: slow windows: moving picture 0.75 after 3 s, then 0.6, then back to 1', scales.join() === '1,1,1,1,1,0.75,0.75,0.75,0.75,0.75,0.75,0.6,0.6,0.6,0.6,0.6,0.6,1'
+          && !! D.governor.snapshot( performance.now() ).marks.useless.scale?.active && D.saved === '{"v":2,"L":1,"s":2,"h":{},"u":[1,0]}', JSON.stringify( [ scales, D.saved ] ) );
+        // a real gain: twice as fast at 0.75; the control windows back at 1 are slow again: the
+        // reduction is confirmed and kept, and the state is noted as "v": 2
+        D.restart( null );
+        const g1 = run( 20, 6 ), g2 = run( 40, 6 ), g3 = run( 20, 6 );
+        const sg = D.governor.snapshot();
+        out.detail.gain = { g1, g2, g3, mode: sg.mode, saved: D.saved };
+        check( 'detail: a gain confirmed by its control: 0.75, back to 1 for the control, then 0.75 kept and noted as v 2',
+          g1.join() === '1,1,1,1,1,0.75' && g2.join() === '0.75,0.75,0.75,0.75,0.75,1' && g3.join() === '1,1,1,1,1,0.75' && viewer.moveScale === 0.75 && sg.mode === 'normal'
+          && D.saved === '{"v":2,"L":1,"s":1,"h":{},"u":[0,0]}', JSON.stringify( out.detail.gain ) );
+        // a short slow spell: the windows at 0.75 are fast, and so are the control windows at 1:
+        // the gain was not real (a fast reduced state counts only while the control is still
+        // slow); the page stays at 1 and nothing but the mark is noted
+        D.restart( null );
+        const n1 = run( 20, 6 ), n2 = run( 60, 6 ), n3 = run( 60, 6 );
+        const sn = D.governor.snapshot( performance.now() );
+        out.detail.noGain = { n1, n2, n3, mode: sn.mode, saved: D.saved };
+        check( 'detail: a control as fast as the reduction: not confirmed, stays at 1, only the mark noted',
+          n1.join() === '1,1,1,1,1,0.75' && n2.join() === '0.75,0.75,0.75,0.75,0.75,1' && n3.join() === '1,1,1,1,1,1' && viewer.moveScale === 1 && sn.mode === 'normal'
+          && sn.L === 1 && sn.s === 2 && !! sn.marks.useless.scale?.active && D.saved === '{"v":2,"L":1,"s":2,"h":{},"u":[1,0]}', JSON.stringify( out.detail.noGain ) );
+        D.restart( null );
+        // the first second and a half of every movement that follows a rest is left out: after the
+        // picture came to rest, three windows of 500 ms do not reach the governor, the next one does
+        {
+          const evidence = () => D.governor.snapshot().evidenceMs;
+          viewer.emit( 'rest' );
+          const e0 = evidence();
+          win( 20 ); win( 20 ); win( 20 );
+          const e1 = evidence();
+          win( 20 );
+          const e2 = evidence();
+          out.detail.afterRest = { e0, e1, e2 };
+          check( 'detail: the first second and a half of movement after a rest does not reach the governor, the next window does', e0 === 0 && e1 === 0 && e2 === 500, JSON.stringify( out.detail.afterRest ) );
+          D.restart( null );
+          // the page comes back from being hidden (nothing was drawn meanwhile: a rest): after the
+          // second of quiet, the settle time is left out again
+          let rests = 0;
+          const onRest = () => { rests ++; };
+          viewer.on( 'rest', onRest );
+          let hid = false;
+          Object.defineProperty( document, 'hidden', { configurable: true, get: () => hid } );
+          try {
+            win( 20 ); // the settle of the last rest is used up: this one counts
+            const h0 = evidence();
+            hid = true; document.dispatchEvent( new Event( 'visibilitychange' ) );
+            hid = false; document.dispatchEvent( new Event( 'visibilitychange' ) );
+            await wait( 1100 );
+            const h1 = evidence();
+            win( 20 ); win( 20 ); win( 20 );
+            const h2 = evidence();
+            win( 20 );
+            const h3 = evidence();
+            out.detail.afterHidden = { h0, h1, h2, h3, rests };
+            check( 'detail: back from hidden, the first second and a half of movement does not reach the governor', h0 === 500 && h1 === 500 && h2 === 500 && h3 === 1000 && rests === 0, JSON.stringify( out.detail.afterHidden ) );
+          } finally {
+            delete document.hidden;
+            viewer.listeners.rest.splice( viewer.listeners.rest.indexOf( onRest ), 1 );
+            D.restart( null );
+          }
+        }
+        // "Only this" on a tooth asks for Full; with Full not in memory it is loaded in the
+        // background (no progress bar, no message) and shown once loaded
+        viewer.forget( 'full' );
+        viewer.select( 'tooth_11' );
+        await settle( viewer );
+        $( 'btn-isolate' ).click();
+        const at = viewer.level;
+        let bar = false, notice = false, n = 0;
+        for ( ; n < 300 && viewer.level !== 'full'; n ++ ) {
+          bar = bar || ! $( 'progress' ).hidden;
+          notice = notice || ! $( 'notice' ).hidden;
+          await wait( 50 );
+        }
+        out.detail.only = { right: at, then: viewer.level, ms: n * 50, bar, notice };
+        check( 'detail: "Only this" on a tooth shows Full once it is loaded (quietly)', at === 'medium' && viewer.level === 'full' && ! bar && ! notice, JSON.stringify( out.detail.only ) );
+        await settle( viewer );
+        // "Show all": the governed level again, at once
+        $( 'btn-showall' ).click();
+        out.detail.showAll = viewer.level;
+        check( 'detail: "Show all" returns to the governed level', viewer.level === 'medium', String( viewer.level ) );
+        await settle( viewer );
+        // a level pinned (developer action) while the background load of the same level is still
+        // busy waits for that load: one download of the file, and the level shown
+        {
+          const count = { full: 0 }, orig = viewer.download;
+          viewer.forget( 'full' );
+          viewer.download = function ( name, ...rest ) { if ( name in count ) count[ name ] ++; return orig.call( this, name, ...rest ); };
+          try {
+            viewer.select( 'tooth_11' );
+            $( 'btn-isolate' ).click(); // Full is wanted and loaded in the background
+            const started = count.full;
+            await app.setLevel( 'full' );
+            await settle( viewer );
+            out.detail.pinWhileLoading = { started, downloads: count.full, level: viewer.level, auto: D.auto };
+            check( 'detail: a level pinned while its background load is busy is downloaded once', started === 1 && count.full === 1 && viewer.level === 'full', JSON.stringify( out.detail.pinWhileLoading ) );
+          } finally { delete viewer.download; }
+          // back as the next cases expect: Medium, everything shown, automatic detail on
+          await app.setLevel( 'medium' );
+          $( 'btn-showall' ).click();
+          D.setAuto( true );
+          await settle( viewer );
+        }
+        viewer.select( null );
+        D.setAuto( false );
+        pinnedCase( 'setAuto( false )' );
+        check( 'detail: setAuto( false ) leaves Medium, full moving picture', viewer.level === 'medium' && viewer.moveScale === 1 && ! D.auto, viewer.level + ' ' + viewer.moveScale );
+        // saved states start the governor as a reload would (pinned now, so nothing is shown):
+        // an old "v": 1 state, and a "v": 2 state with the counts of its marks (a bad piece left out)
+        const v1 = D.restart( '{"v":1,"L":0,"s":1}' );
+        const v2 = D.restart( '{"v":2,"L":2,"s":1,"h":{"2,2":2,"9,9":1},"u":[1,"a"]}' );
+        const v2m = D.governor.snapshot( performance.now() );
+        D.governor.shownChanged( performance.now() ); // the first call with a time arms the counts
+        const v2a = D.governor.snapshot( performance.now() );
+        const bad = D.restart( '{"v":2,"L":3,"s":1,"h":{"2,2":2}}' );
+        out.detail.restart = { v1: v1.save, v2: v2.save, armed: v2a.marks, bad: bad.save };
+        check( 'detail: a saved v 1 state and a saved state with marks start the governor; a bad L ignores the whole state',
+          v1.L === 0 && v1.s === 1 && v1.mode === 'normal' && JSON.stringify( v1.save.heavy ) === '{}'
+          && v2.L === 2 && v2.s === 1 && JSON.stringify( v2.save ) === '{"L":2,"s":1,"heavy":{"2,2":2},"useless":{"scale":1,"level":0}}'
+          && JSON.stringify( v2m.marks.heavy ) === '{}' && v2a.marks.heavy[ '2,2' ]?.n === 2 && v2a.marks.heavy[ '2,2' ].active && v2a.marks.useless.scale?.n === 1 && v2a.marks.useless.scale.active
+          && bad.L === 1 && bad.s === 2 && JSON.stringify( bad.save.heavy ) === '{}' && viewer.level === 'medium' && viewer.moveScale === 1,
+          JSON.stringify( out.detail.restart ) );
+        D.restart( null );
+      }
+      // the readout as the meter has it (the synthetic windows changed it)
+      viewer.emit( 'fps', { fps: viewer.fpsMeter.value, live: viewer.fpsMeter.live } );
+      viewer.view( 'home', 0 );
+      await settle( viewer );
+    }
+
+    stage( 'guard' );
+    // the crash guard: its rules with hand-made storage and clock, the inline script's first file
+    // against main.js's, then wired into the page (the guard is off in the self-test; a test hook
+    // switches it on for these cases only, and every storage key is put back afterwards)
+    {
+      const $ = ( id ) => document.getElementById( id );
+      const Gd = app.detail.guard;
+      const st0 = Gd.state();
+      let riskKey = null;
+      try { riskKey = sessionStorage.getItem( RISK_KEY ); } catch ( e ) { riskKey = 'unreadable'; }
+      check( 'guard: off in the self-test (no marker written, nothing banned)', ! st0.on && st0.risk === null && riskKey === riskAtStart && ! st0.banned.length, JSON.stringify( { st0, riskKey, riskAtStart } ) );
+      let nGuard = 0;
+      runGuardCases( ( name, pass, detail ) => { nGuard ++; check( 'guard ' + name, pass, detail ); } );
+      out.guard = { cases: nGuard };
+      // rule 3, the first file: the inline script and main.js choose the same for every saved L
+      // (none, 0, 1, 2), every set of banned levels and every set of proved levels, with level=
+      // and in the self-test too
+      {
+        const now = Date.now(), names = [ 'low', 'medium', 'full' ], pick = S.guard?.pick, diff = [];
+        let n = 0;
+        for ( const L of [ null, 0, 1, 2 ] ) {
+          for ( let mask = 0; mask < 8; mask ++ ) {
+            for ( let pm = 0; pm < 8; pm ++ ) {
+              const bad = {};
+              names.forEach( ( k, i ) => { if ( mask & ( 1 << i ) ) bad[ k ] = { n: 1, until: now + 86400000 }; else if ( mask === 0 ) bad[ k ] = { n: 2, until: now - 1 }; } );
+              const dt = L === null ? null : JSON.stringify( { v: 2, L, s: 2, h: {}, u: [ 0, 0 ] } );
+              const gt = JSON.stringify( { v: 1, ok: names.filter( ( k, i ) => pm & ( 1 << i ) ), bad } );
+              for ( const [ lq, stt ] of [ [ null, false ], [ 'full', false ], [ 'low', false ], [ null, true ] ] ) {
+                n ++;
+                const a = typeof pick === 'function' ? pick( lq, stt, dt, gt, now ) : 'no inline';
+                const b = Gd.first( dt, gt, now, lq, stt );
+                if ( a !== b ) diff.push( [ L, mask, pm, lq, stt, a, b ] );
+              }
+            }
+          }
+        }
+        const until = now + 1e6;
+        const spot = typeof pick === 'function' ? [
+          pick( null, false, '{"v":2,"L":1,"s":2}', '{"v":1,"ok":[],"bad":{"medium":{"n":1,"until":' + until + '}}}', now ),
+          pick( null, false, '{"v":1,"L":0,"s":2}', '{"v":1,"ok":[],"bad":{"low":{"n":1,"until":' + until + '}}}', now ),
+          pick( null, false, null, '{"v":1,"ok":[],"bad":{"low":{"n":1,"until":' + until + '},"medium":{"n":1,"until":' + until + '},"full":{"n":3,"until":' + until + '}}}', now ),
+          pick( 'full', false, null, '{"v":1,"ok":[],"bad":{"full":{"n":1,"until":' + until + '}}}', now ),
+          pick( null, false, '{"v":1,"L":0,"s":2}', '{"v":1,"ok":["medium"],"bad":{"low":{"n":1,"until":' + until + '}}}', now ),
+          pick( null, false, null, '{"v":1,"ok":["low","full"],"bad":{"medium":{"n":1,"until":' + until + '}}}', now ),
+        ] : [];
+        out.guard.firstFile = { combinations: n, differ: diff.slice( 0, 5 ), spot };
+        check( 'guard: the inline script and main.js choose the same first model', n === 1024 && ! diff.length && spot.join() === 'low,,,full,medium,low', JSON.stringify( out.guard.firstFile ) );
+      }
+      // wired: real storage, the page's own events
+      const keep = {};
+      const keys = [ [ 'sessionStorage', RISK_KEY ], [ 'localStorage', GUARD_KEY ], [ 'sessionStorage', 'skull.running' ] ];
+      for ( const [ s, k ] of keys ) keep[ s + k ] = window[ s ].getItem( k );
+      const proveMs = Gd.proveMs;
+      let hidden = false;
+      Object.defineProperty( document, 'hidden', { configurable: true, get: () => hidden } );
+      const risk = () => sessionStorage.getItem( RISK_KEY );
+      const setHidden = ( h ) => { hidden = h; document.dispatchEvent( new Event( 'visibilitychange' ) ); };
+      const w = {};
+      try {
+        sessionStorage.removeItem( RISK_KEY );
+        localStorage.removeItem( GUARD_KEY );
+        $( 'btn-showall' ).click();
+        viewer.select( null );
+        if ( viewer.level !== 'medium' ) await app.setLevel( 'medium' );
+        await settle( viewer );
+        Gd.test( true );
+        w.onScreen = risk();
+        setHidden( true ); w.hidden = risk();
+        setHidden( false ); w.visible = risk();
+        window.dispatchEvent( new PageTransitionEvent( 'pagehide', { persisted: true } ) ); w.pagehide = risk();
+        window.dispatchEvent( new PageTransitionEvent( 'pageshow', { persisted: true } ) ); w.pageshow = risk();
+        check( 'guard: a level not proved on screen sets the marker; hidden or left clears it; visible or back sets it again',
+          w.onScreen === 'medium' && w.hidden === null && w.visible === 'medium' && w.pagehide === null && w.pageshow === 'medium', JSON.stringify( w ) );
+        // a lost WebGL context draws nothing: no proving while it lasts, the marker stays; the
+        // proving time starts again when it is back
+        const lose = viewer.renderer.getContext().getExtension( 'WEBGL_lose_context' );
+        if ( lose ) {
+          const once = ( name ) => new Promise( ( r ) => canvas.addEventListener( name, r, { once: true } ) );
+          const lost = once( 'webglcontextlost' ), restored = once( 'webglcontextrestored' );
+          lose.loseContext();
+          await Promise.race( [ lost, wait( 2000 ) ] );
+          // a short proving time, started again (hidden and back) while the context is lost
+          Gd.proveMs = 300;
+          setHidden( true ); setHidden( false );
+          await wait( 600 );
+          w.ctxLost = { risk: risk(), ok: Gd.state().ok, proving: Gd.state().proving };
+          lose.restoreContext();
+          await Promise.race( [ restored, wait( 3000 ) ] );
+          await wait( 30 );
+          w.ctxBack = { risk: risk(), ok: Gd.state().ok, proving: Gd.state().proving };
+          await wait( 600 );
+          w.ctxProved = { risk: risk(), ok: Gd.state().ok };
+          check( 'guard: while the WebGL context is lost nothing is proved and the marker stays; the proving starts again when it is back',
+            w.ctxLost.risk === 'medium' && ! w.ctxLost.ok.includes( 'medium' ) && w.ctxLost.proving === null && w.ctxBack.risk === 'medium' && ! w.ctxBack.ok.includes( 'medium' )
+            && w.ctxBack.proving === 'medium' && w.ctxProved.ok.includes( 'medium' ) && w.ctxProved.risk === null, JSON.stringify( { lost: w.ctxLost, back: w.ctxBack, proved: w.ctxProved } ) );
+          // as before: Medium not proved, for the cases that follow
+          Gd.proveMs = proveMs;
+          localStorage.removeItem( GUARD_KEY );
+          Gd.test( false ); Gd.test( true );
+          await settle( viewer );
+        }
+        // a shortened proving time; becoming visible starts it again
+        Gd.proveMs = 300;
+        setHidden( true ); setHidden( false );
+        await wait( 150 );
+        w.early = { risk: risk(), ok: Gd.state().ok };
+        await wait( 400 );
+        w.proved = { risk: risk(), ok: Gd.state().ok, stored: localStorage.getItem( GUARD_KEY ), proving: Gd.state().proving };
+        check( 'guard: on screen for the proving time, the level is proved and the marker cleared',
+          w.early.risk === 'medium' && ! w.early.ok.includes( 'medium' ) && w.proved.risk === null && w.proved.ok.includes( 'medium' ) && JSON.parse( w.proved.stored || '{}' ).ok?.includes( 'medium' ) && w.proved.proving === null,
+          JSON.stringify( { early: w.early, proved: w.proved } ) );
+        // Full for one tooth only: at risk while on screen, never proved
+        viewer.select( 'tooth_11' );
+        viewer.isolate( 'tooth_11' );
+        await app.setLevel( 'full' );
+        await settle( viewer );
+        w.tooth = { level: viewer.level, risk: risk(), proving: Gd.state().proving };
+        await wait( 600 );
+        w.tooth.after = { risk: risk(), ok: Gd.state().ok };
+        check( 'guard: a level shown for one tooth only is at risk and not proved',
+          w.tooth.level === 'full' && w.tooth.risk === 'full' && w.tooth.proving === null && w.tooth.after.risk === 'full' && ! w.tooth.after.ok.includes( 'full' ), JSON.stringify( w.tooth ) );
+        // the whole model at Full: proved; Medium back on screen sets nothing (proved)
+        $( 'btn-showall' ).click();
+        await wait( 600 );
+        await app.setLevel( 'medium' );
+        w.full = { ok: Gd.state().ok, risk: risk() };
+        check( 'guard: Full proved with the whole model shown; a proved level is not marked again',
+          w.full.ok.includes( 'full' ) && w.full.ok.includes( 'medium' ) && w.full.risk === null, JSON.stringify( w.full ) );
+      } finally {
+        Gd.test( false );
+        Gd.proveMs = proveMs;
+        delete document.hidden;
+        for ( const [ s, k ] of keys ) { if ( keep[ s + k ] === null ) window[ s ].removeItem( k ); else window[ s ].setItem( k, keep[ s + k ] ); }
+        $( 'btn-showall' ).click();
+        viewer.select( null );
+        if ( viewer.level !== 'medium' ) await app.setLevel( 'medium' );
+        await settle( viewer );
+      }
+      out.guard.wired = w;
     }
 
     stage( 'speed' );
@@ -474,4 +2141,1219 @@ export async function runSelfTest( app ) {
   pre.hidden = false;
   document.title = out.ok ? 'SELFTEST DONE' : 'SELFTEST FAIL';
   return out;
+}
+
+// The crash guard's rules (js/guard.js) with hand-made storage, clock and timers: no browser
+// storage is touched. check( name, pass, detail ).
+function runGuardCases( check ) {
+  const DAY = 86400000, T0 = 1.8e12;
+  const store = ( init = {} ) => {
+    const m = new Map( Object.entries( init ) );
+    return { m, getItem: ( k ) => ( m.has( k ) ? m.get( k ) : null ), setItem: ( k, v ) => { m.set( k, String( v ) ); }, removeItem: ( k ) => { m.delete( k ); } };
+  };
+  const throwing = { getItem() { throw new Error( 'no storage' ); }, setItem() { throw new Error( 'no storage' ); }, removeItem() { throw new Error( 'no storage' ); } };
+  // a world: storage, a clock and one-shot timers that run when the clock is moved on
+  const world = ( { local = store(), session = store(), on = true } = {} ) => {
+    const w = { local, session, now: T0, timers: [], seq: 0, warns: [], made: 0 };
+    w.guard = new Guard( { on, local, session, now: () => w.now,
+      setTimer: ( fn, ms ) => { w.made ++; const id = ++ w.seq; w.timers.push( { id, fn, at: w.now + ms } ); return id; },
+      clearTimer: ( id ) => { w.timers = w.timers.filter( ( x ) => x.id !== id ); },
+      warn: ( text ) => w.warns.push( text ) } );
+    w.to = ( t ) => {
+      for ( ;; ) {
+        const due = w.timers.filter( ( x ) => x.at <= T0 + t ).sort( ( a, b ) => a.at - b.at )[ 0 ];
+        if ( ! due ) break;
+        w.timers = w.timers.filter( ( x ) => x !== due );
+        w.now = due.at;
+        due.fn();
+      }
+      w.now = T0 + t;
+    };
+    w.risk = () => session.m ? session.m.get( RISK_KEY ) ?? null : null;
+    w.saved = () => ( local.m && local.m.has( GUARD_KEY ) ? JSON.parse( local.m.get( GUARD_KEY ) ) : null );
+    return w;
+  };
+  const J = JSON.stringify;
+
+  // 1. a first visit: the first model at risk while parsed and on screen, proved after 5 s in a row
+  {
+    const w = world();
+    w.guard.start();
+    w.guard.parsing( 'medium' );
+    const a = w.risk();
+    w.guard.screen( 'medium', 1, true );
+    w.guard.parsed( 'medium' );
+    const b = w.risk();
+    w.to( 4999 );
+    const c = { risk: w.risk(), ok: w.guard.state().ok.slice() };
+    w.to( 5000 );
+    const d = { risk: w.risk(), saved: w.saved(), timers: w.timers.length };
+    check( '1 first visit: marked while parsed and shown, proved after 5 s, nothing left running', a === 'medium' && b === 'medium' && c.risk === 'medium' && ! c.ok.length
+      && d.risk === null && J( d.saved ) === '{"v":1,"ok":["medium"],"bad":{}}' && d.timers === 0, J( { a, b, c, d } ) );
+  }
+  // 2. a parse names its level while it runs; then the parsed level, not shown, stays at risk 2 s
+  // even when the level on screen is not proved either (a death right after a parse is the
+  // parse's); then the level on screen
+  {
+    const w = world();
+    w.guard.start();
+    w.guard.screen( 'medium', 1, true );
+    w.to( 1000 ); w.guard.parsing( 'full' ); const a = w.risk();
+    w.to( 4000 ); w.guard.parsed( 'full' ); const b = w.risk();
+    w.to( 5000 ); const c = w.risk(); // medium proved: Full's 2 s are not over
+    w.to( 5999 ); const d = w.risk();
+    w.to( 6000 ); const e = { risk: w.risk(), timers: w.timers.length, ok: w.guard.state().ok };
+    w.to( 7000 ); w.guard.parsing( 'low' ); w.to( 7500 ); w.guard.parsed( 'low' ); const f = w.risk();
+    w.to( 9500 ); const g = w.risk();
+    check( '2 a parse, then the 2 s after it (before an unproved level on screen), then the screen', a === 'full' && b === 'full' && c === 'full' && d === 'full'
+      && e.risk === null && e.timers === 0 && J( e.ok ) === '["medium"]' && f === 'low' && g === null, J( { a, b, c, d, e, f, g } ) );
+  }
+  // 3. hidden clears the marker and stops the proving; visible starts the 5 s again; pagehide
+  // (visible false) the same
+  {
+    const w = world();
+    w.guard.start();
+    w.guard.screen( 'medium', 1, true );
+    w.to( 3000 ); w.guard.screen( 'medium', 1, false ); const a = { risk: w.risk(), timers: w.timers.length };
+    w.to( 4000 ); w.guard.screen( 'medium', 1, true ); const b = w.risk();
+    w.to( 8999 ); const c = w.guard.state().ok.length;
+    w.to( 9000 ); const d = { ok: w.guard.state().ok, risk: w.risk() };
+    check( '3 hidden: marker cleared, proving stopped; visible again: the 5 s start again', a.risk === null && a.timers === 0 && b === 'medium' && c === 0 && J( d.ok ) === '["medium"]' && d.risk === null, J( { a, b, c, d } ) );
+  }
+  // 4. a level shown for a few parts is at risk and never proved; fewer than nine tenths shown stops
+  // the proving; a level leaving the screen stops it too
+  {
+    const w = world();
+    w.guard.start();
+    w.guard.screen( 'full', 0.01, true );
+    w.to( 60000 ); const a = { risk: w.risk(), ok: w.guard.state().ok.length, timers: w.timers.length };
+    w.guard.screen( 'full', 1, true );
+    w.to( 64000 ); w.guard.screen( 'full', 0.89, true ); const b = w.timers.length;
+    w.to( 70000 ); const c = { risk: w.risk(), ok: w.guard.state().ok.length };
+    w.guard.screen( 'full', 0.9, true );
+    w.to( 72000 ); w.guard.screen( 'medium', 1, true ); const d = { risk: w.risk(), proving: w.guard.state().proving };
+    w.to( 75000 ); const e = w.guard.state().ok.slice();
+    w.to( 77000 ); const f = w.guard.state().ok.slice();
+    check( '4 one tooth never proved; under 9/10 or another level on screen stops the proving', a.risk === 'full' && a.ok === 0 && a.timers === 0 && b === 0 && c.risk === 'full' && c.ok === 0
+      && d.risk === 'medium' && d.proving === 'medium' && ! e.length && J( f ) === '["medium"]', J( { a, b, c, d, e, f } ) );
+  }
+  // 5. a proved level is never marked again
+  {
+    const w = world( { local: store( { [ GUARD_KEY ]: '{"v":1,"ok":["medium","full"],"bad":{}}' } ) } );
+    w.guard.start();
+    w.guard.parsing( 'medium' ); const a = w.risk();
+    w.guard.screen( 'medium', 1, true ); w.guard.parsed( 'medium' );
+    w.guard.parsing( 'full' ); w.guard.parsed( 'full' ); const b = { risk: w.risk(), made: w.made };
+    w.guard.parsing( 'low' ); const c = w.risk();
+    w.guard.parsed( 'low' ); const d = w.risk();
+    w.to( 2000 ); const e = { risk: w.risk(), timers: w.timers.length };
+    check( '5 proved levels are never marked; an unproved parse is', a === null && b.risk === null && b.made === 0 && c === 'low' && d === 'low' && e.risk === null && e.timers === 0, J( { a, b, c, d, e } ) );
+  }
+  // 6. rule 2: a marker at the start of a visit is a death: 3 days, 30, 180, 180 ...; the level
+  // leaves ok; the marker is removed; one warning
+  {
+    const runs = [];
+    let local = store( { [ GUARD_KEY ]: '{"v":1,"ok":["medium","full"],"bad":{}}' } );
+    for ( let i = 0; i < 4; i ++ ) {
+      const w = world( { local, session: store( { [ RISK_KEY ]: 'full' } ) } );
+      const banned = w.guard.start();
+      const s = w.saved();
+      runs.push( { banned, n: s.bad.full.n, days: ( s.bad.full.until - T0 ) / DAY, ok: s.ok, risk: w.risk(), warns: w.warns.length } );
+      // the next death comes after this ban has ended
+      s.bad.full.until = T0 - 1;
+      local = store( { [ GUARD_KEY ]: J( s ) } );
+    }
+    check( '6 a death bans the level 3, 30, 180, 180 days; it leaves ok; marker removed; one warning',
+      J( runs.map( ( r ) => [ r.n, r.days ] ) ) === '[[1,3],[2,30],[3,180],[4,180]]' && runs.every( ( r ) => J( r.banned ) === '["full"]' && J( r.ok ) === '["medium"]' && r.risk === null && r.warns === 1 ), J( runs ) );
+  }
+  // 7. rule 3 and 4: bans in the future count, ended ones do not (their entries stay)
+  {
+    const text = J( { v: 1, ok: [], bad: { low: { n: 1, until: T0 + 10 }, medium: { n: 2, until: T0 - 10 }, full: { n: 1, until: T0 + DAY } } } );
+    const w = world( { local: store( { [ GUARD_KEY ]: text } ) } );
+    const banned = w.guard.start();
+    const st = w.guard.state();
+    check( '7 only bans in the future count; ended ones stay noted', J( banned ) === '["low","full"]' && w.guard.isOff( 'full' ) && st.bad.medium?.n === 2 && w.saved() !== null, J( { banned, st } ) );
+  }
+  // 8. a marker that names no level is removed and noted as nothing
+  {
+    const w = world( { session: store( { [ RISK_KEY ]: 'banana' } ) } );
+    const banned = w.guard.start();
+    check( '8 a marker that names no level: removed, nothing noted', ! banned.length && w.risk() === null && w.saved() === null && ! w.warns.length, J( { banned, warns: w.warns } ) );
+  }
+  // 9. off (level= in the address, the self-test): nothing at all, storage untouched
+  {
+    const local = store( { [ GUARD_KEY ]: J( { v: 1, ok: [], bad: { full: { n: 1, until: T0 + DAY } } } ) } );
+    const w = world( { local, session: store( { [ RISK_KEY ]: 'medium' } ), on: false } );
+    const banned = w.guard.start();
+    w.guard.parsing( 'full' ); w.guard.screen( 'full', 1, true ); w.guard.parsed( 'full' );
+    w.to( 10000 );
+    check( '9 off: no marker, no bans, no timers, storage untouched', ! banned.length && ! w.guard.isOff( 'full' ) && ! w.guard.state().off.length && w.risk() === 'medium' && w.made === 0
+      && local.m.get( GUARD_KEY ) === J( { v: 1, ok: [], bad: { full: { n: 1, until: T0 + DAY } } } ) && w.guard.state().risk === null, J( w.guard.state() ) );
+  }
+  // 10. malformed stored state: each piece on its own
+  {
+    const now = T0;
+    const cases = [
+      [ 'not json', '{"ok":[],"bad":{}}' ], [ 'null', '{"ok":[],"bad":{}}' ], [ '[1,2]', '{"ok":[],"bad":{}}' ], [ '7', '{"ok":[],"bad":{}}' ],
+      [ '{"ok":["full"],"bad":{}}', '{"ok":[],"bad":{}}' ], [ '{"v":2,"ok":["full"]}', '{"ok":[],"bad":{}}' ],
+      [ '{"v":1,"ok":"full","bad":[]}', '{"ok":[],"bad":{}}' ],
+      [ '{"v":1,"ok":["high",3,null,"low","low","full"],"bad":"x"}', '{"ok":["low","full"],"bad":{}}' ],
+      [ '{"v":1,"ok":[],"bad":{"full":{"n":0,"until":5},"medium":{"n":1.5,"until":5},"low":{"n":"2","until":5}}}', '{"ok":[],"bad":{}}' ],
+      [ '{"v":1,"ok":[],"bad":{"full":{"n":1,"until":"x"},"medium":{"n":1},"low":[1],"huge":{"n":1,"until":5}}}', '{"ok":[],"bad":{}}' ],
+      [ '{"v":1,"ok":["medium"],"bad":{"full":{"n":2,"until":' + ( now + 999 * DAY ) + '},"low":{"n":1,"until":7}}}', '{"ok":["medium"],"bad":{"low":{"n":1,"until":7},"full":{"n":2,"until":' + ( now + 30 * DAY ) + '}}}' ],
+      // a stored end is cut to the length of THAT ban from now (3, 30 or 180 days by its count)
+      [ '{"v":1,"ok":[],"bad":{"low":{"n":1,"until":' + ( now + 999 * DAY ) + '},"medium":{"n":3,"until":' + ( now + 999 * DAY ) + '},"full":{"n":7,"until":' + ( now + 170 * DAY ) + '}}}',
+        '{"ok":[],"bad":{"low":{"n":1,"until":' + ( now + 3 * DAY ) + '},"medium":{"n":3,"until":' + ( now + 180 * DAY ) + '},"full":{"n":7,"until":' + ( now + 170 * DAY ) + '}}}' ],
+      // a first death noted while the clock was a year ahead: 3 days from the right time, not 180
+      [ J( { v: 1, ok: [], bad: { full: { n: 1, until: now + 365 * DAY + 3 * DAY } } } ), '{"ok":[],"bad":{"full":{"n":1,"until":' + ( now + 3 * DAY ) + '}}}' ],
+    ];
+    const bad = cases.filter( ( [ text, want ] ) => J( readGuard( text, now ) ) !== want ).map( ( [ text ] ) => [ text, readGuard( text, now ) ] );
+    const inline = window.__skull?.guard?.read;
+    const differ = typeof inline === 'function' ? cases.filter( ( [ text ] ) => J( inline( text, now ) ) !== J( readGuard( text, now ) ) ).map( ( [ text ] ) => text ) : [ 'no inline copy' ];
+    check( '10 malformed pieces are ignored one by one (and the inline copy reads the same)', ! bad.length && ! differ.length, J( { bad, differ } ).slice( 0, 600 ) );
+  }
+  // 11. a storage that throws never stops anything
+  {
+    let ok = true, err = '';
+    try {
+      const w = world( { local: throwing, session: throwing } );
+      w.guard.start();
+      w.guard.parsing( 'medium' ); w.guard.screen( 'medium', 1, true ); w.guard.parsed( 'medium' );
+      w.to( 6000 );
+      ok = w.guard.state().ok.includes( 'medium' ) && ! w.guard.banned.length;
+    } catch ( e ) { ok = false; err = String( e ); }
+    check( '11 a storage that throws: nothing throws, the guard goes on in memory', ok, err );
+  }
+  // 12. rule 3: the first model
+  {
+    const rows = [
+      [ 'medium', [], 'medium' ], [ 'medium', [ 'medium' ], 'low' ], [ 'medium', [ 'medium', 'low' ], 'full' ], [ 'medium', [ 'low' ], 'medium' ],
+      [ 'medium', [ 'full' ], 'medium' ], [ 'low', [ 'low' ], 'medium' ], [ 'low', [ 'low', 'medium' ], 'full' ], [ 'low', [ 'low', 'medium', 'full' ], null ],
+      [ 'medium', [ 'low', 'medium', 'full' ], null ],
+    ];
+    const bad = rows.filter( ( [ b, ban, want ] ) => firstLevel( b, ban ) !== want );
+    const g = afterDeath( { ok: [ 'low' ], bad: {} }, 'low', T0 );
+    check( '12 the first model: base, else nearest poorer, else nearest richer, else none', ! bad.length && J( bannedAt( g, T0 ) ) === '["low"]' && ! g.ok.length && J( bannedAt( g, T0 + 3 * DAY ) ) === '[]', J( bad ) );
+  }
+  // 13. rule 3 as decided in fix round 2: a death holds back everything richer that has not proved
+  // itself. Rows: usual choice, banned, proved -> first model, the levels not allowed
+  {
+    const N = { L: 'low', M: 'medium', F: 'full' };
+    const list = ( t ) => [ ...t ].filter( ( c ) => N[ c ] ).map( ( c ) => N[ c ] );
+    const rows = [
+      [ 'M', '', '', 'medium', '' ], [ 'M', 'F', '', 'medium', 'F' ], [ 'M', 'M', '', 'low', 'MF' ], [ 'M', 'L', '', null, 'LMF' ],
+      [ 'M', 'LM', '', null, 'LMF' ], [ 'M', 'L', 'M', 'medium', 'LF' ], [ 'M', 'F', 'M', 'medium', 'F' ], [ 'M', 'L', 'MF', 'medium', 'L' ],
+      [ 'M', 'M', 'F', 'low', 'M' ], [ 'M', 'LM', 'F', 'full', 'LM' ], [ 'M', 'LMF', 'LMF', null, 'LMF' ], [ 'L', '', '', 'low', '' ],
+      [ 'L', 'L', '', null, 'LMF' ], [ 'L', 'L', 'M', 'medium', 'LF' ], [ 'L', 'L', 'F', 'full', 'LM' ], [ 'L', 'M', '', 'low', 'MF' ],
+    ];
+    const bad = [];
+    for ( const [ base, ban, ok, first, off ] of rows ) {
+      const g = { ok: list( ok ), bad: Object.fromEntries( list( ban ).map( ( k ) => [ k, { n: 1, until: T0 + DAY } ] ) ) };
+      const got = { first: firstLevel( N[ base ], offAt( g, T0 ) ), off: offAt( g, T0 ), allowed: allowedAt( g, T0 ) };
+      if ( got.first !== first || J( got.off ) !== J( list( off ) ) || got.allowed.length + got.off.length !== 3 ) bad.push( [ base, ban, ok, got ] );
+    }
+    // the guard: the levels not allowed are decided at the start of the visit
+    const w = world( { local: store( { [ GUARD_KEY ]: J( { v: 1, ok: [ 'medium' ], bad: { low: { n: 1, until: T0 + DAY } } } ) } ) } );
+    w.guard.start();
+    const st = w.guard.state();
+    const okGuard = J( st.banned ) === '["low"]' && J( st.off ) === '["low","full"]' && w.guard.isOff( 'full' ) && ! w.guard.isOff( 'medium' );
+    check( '13 a death holds back everything richer that has not proved itself', ! bad.length && okGuard, J( { bad, st } ).slice( 0, 600 ) );
+  }
+  // 14. the guard card's button (the inline script's own, it must work without the modules): every
+  // ban ends now, the counts stay, proved levels stay proved, a ban already over is left as it is
+  {
+    const endBans = window.__skull?.guard?.endBans, pick = window.__skull?.guard?.pick;
+    let r = 'no inline endBans', ok = false;
+    if ( typeof endBans === 'function' && typeof pick === 'function' ) {
+      const text = J( { v: 1, ok: [ 'medium' ], bad: { low: { n: 2, until: T0 + 20 * DAY }, medium: { n: 1, until: T0 + DAY }, full: { n: 4, until: T0 - 5 } } } );
+      r = endBans( text, T0 );
+      const want = J( { v: 1, ok: [ 'medium' ], bad: { low: { n: 2, until: T0 }, medium: { n: 1, until: T0 }, full: { n: 4, until: T0 - 5 } } } );
+      // before the press no level is allowed (the card); after it the usual choice comes back
+      ok = r === want && pick( null, false, null, text, T0 ) === null && pick( null, false, null, r, T0 + 1 ) === 'medium';
+    }
+    check( '14 the card\'s button ends every ban now; the counts and the proved levels stay', ok, String( r ).slice( 0, 400 ) );
+  }
+}
+
+// ---- the detail governor's own cases (simulated devices and corners; written with detail.js) ----
+// Cases of the detail governor (js/detail.js): simulated devices and corners. No imports, no
+// side effects, no clock and no Math.random: every case is the same on every run (the noisy
+// devices use their own seeded generator).
+// runDetailCases( { DetailGovernor, LEVELS, SCALES }, check, opts ): check( name, pass, detail ).
+// opts.noise: the share of the noisy runs of cases 11 and 12 to run (1 = all: 2,000 and 500
+// seeds; the page's self-test runs a smaller share to stay quick). opts.figures( name, value )
+// gets the measured figures (counts, shares) for a report.
+function runDetailCases( { DetailGovernor, LEVELS, SCALES }, check, opts ) {
+
+  const TRI = { low: 39657, medium: 71594, full: 136583 }; // whole skull
+  const MANDIBLE = { low: 5084, medium: 9416, full: 18834 };
+  const CRANIAL = { low: 15113, medium: 27994, full: 55991 };
+  const MIN = 60000;
+  const noiseShare = opts && opts.noise > 0 ? Math.min( 1, opts.noise ) : 1;
+  const figure = ( name, value ) => { if ( opts && opts.figures ) opts.figures( name, value ); };
+  const make = ( extra ) => new DetailGovernor( { triangles: { ...TRI }, ...( extra || {} ) } );
+  const same = ( a, b ) => JSON.stringify( a ) === JSON.stringify( b );
+  const show = ( v ) => JSON.stringify( v );
+  // Index of a level name (the level on screen).
+  const idx = ( name ) => LEVELS.indexOf( name );
+  // The lines at refresh 16.7 ms: R = 59.88, slow 44.91, trial 49.70, fast 53.89.
+
+  // Feeds windows as the page would: the level on screen is always the wanted one and the
+  // moving scale the governor's own. f( Lscreen, s, t ) gives the fps of the window that ends at
+  // t. Returns the trace: one entry { t, L, s, mode } for every change of L, s or mode.
+  function sim( gov, o ) {
+    const ms = o.ms || 500;
+    const shown = o.shown || TRI;
+    const trace = [];
+    let t = o.from || 0;
+    let prev = gov.snapshot();
+    let changes = 0;
+    while ( t + ms <= o.until ) {
+      t += ms;
+      const level = gov.wanted( shown );
+      const before = gov.snapshot();
+      const fps = o.f( idx( level ), gov.s, t );
+      const ret = gov.window( { fps, ms, level, scale: gov.scale, shown, refresh: o.refresh === undefined ? 16.7 : o.refresh, now: t } );
+      const snap = gov.snapshot();
+      if ( snap.L !== prev.L || snap.s !== prev.s || snap.mode !== prev.mode ) trace.push( { t, L: snap.L, s: snap.s, mode: snap.mode } );
+      if ( snap.L !== before.L || snap.s !== before.s ) changes ++;
+      if ( ret !== ( snap.L !== before.L || snap.s !== before.s ) ) trace.push( { t, bad: 'return value ' + ret } );
+      if ( o.each ) o.each( before, snap, t, fps );
+      prev = snap;
+    }
+    return { trace, changes, t };
+  }
+  const T = ( t, L, s, mode ) => ( { t, L, s, mode } );
+  const expectTrace = ( name, got, want ) => check( name, same( got.trace, want ), 'got ' + show( got.trace ) + ' want ' + show( want ) );
+
+  // A seeded generator (mulberry32): the noisy devices and the random monotone devices.
+  const seeded = ( seed ) => {
+    let a = seed | 0;
+    return () => {
+      a = ( a + 0x6D2B79F5 ) | 0;
+      let x = a;
+      x = Math.imul( x ^ ( x >>> 15 ), x | 1 );
+      x ^= x + Math.imul( x ^ ( x >>> 7 ), x | 61 );
+      return ( ( x ^ ( x >>> 14 ) ) >>> 0 ) / 4294967296;
+    };
+  };
+
+  // ---- 1. Always 60: medium x1 -> full x1 after 4 s of evidence and a passed trial; stable.
+  {
+    const g = make();
+    const r = sim( g, { f: () => 60, until: 6500 + 6 * MIN } );
+    expectTrace( 'D1 always 60: trial of full after 4 s, kept, stable 6 min', r, [ T( 4000, 2, 2, 'trial' ), T( 6500, 2, 2, 'normal' ) ] );
+  }
+
+  // ---- 2. Limited by picture size: fps = min( 60, 33 / scale^2 ): 33 at x1, 58.67 at x0.75,
+  // 60 at x0.6. x0.75 looks helped (58.67 >= 1.25 x 33), the control at x1 measures 33 again:
+  // confirmed. Then full x0.75 is tried and kept; full x1 fails and is retried once per mark.
+  {
+    const g = make();
+    const f = ( L, s ) => Math.min( 60, 33 / ( SCALES[ s ] * SCALES[ s ] ) );
+    const r = sim( g, { f, until: 1820000 + 6 * MIN } );
+    expectTrace( 'D2 picture-size limited: x0.75 confirmed by its control; ends full x0.75, scale 1 retried once per mark period (10, 20 min)', r, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 1, 'normal' ),
+      T( 13000, 2, 1, 'trial' ), T( 15500, 2, 1, 'normal' ),
+      T( 17000, 2, 2, 'trial' ), T( 18000, 2, 1, 'normal' ),
+      T( 618000, 2, 2, 'trial' ), T( 619000, 2, 1, 'normal' ),
+      T( 1819000, 2, 2, 'trial' ), T( 1820000, 2, 1, 'normal' ),
+    ] );
+    const sn = g.snapshot( 1820000 + 6 * MIN );
+    const m = sn.marks.heavy[ '2,2' ];
+    check( 'D2 third heavy mark lasts 40 min; medium x1 has one strike; save holds the counts', !! m && m.n === 3 && m.until === 1820000 + 40 * MIN && sn.marks.strikes[ '1,2' ] === 1 &&
+      same( sn.save, { L: 2, s: 1, heavy: { '2,2': 3 }, useless: { scale: 0, level: 0 } } ), show( sn ) );
+  }
+
+  // ---- 3. Limited by triangles: 30 at medium, 55 at low, 14 at full, whatever the scale.
+  // (D7.7f: from low x1, medium x0.75 and then medium x0.6 are the last candidates; each is
+  // tried 4 s after the one before failed, fails too, and medium x0.6 blocks the other two until
+  // its own mark ends; hand trace in RULES.md.)
+  {
+    const g = make();
+    const f = ( L ) => [ 55, 30, 14 ][ L ];
+    const r = sim( g, { f, until: 656000 + 6 * MIN } );
+    expectTrace( 'D3 triangle limited: x0.75, x0.6 no gain, undone; low confirmed and kept; medium x1 retried after 8 s, heavy; medium x0.75 and x0.6 after 4 s each, heavy; all three once more; low x1 stable', r, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 0, 'verify' ), T( 9000, 1, 2, 'normal' ),
+      T( 12000, 0, 2, 'verify' ), T( 15000, 1, 2, 'confirm' ), T( 18000, 0, 2, 'normal' ),
+      T( 26000, 1, 2, 'trial' ), T( 27000, 0, 2, 'normal' ),
+      T( 31000, 1, 1, 'trial' ), T( 32000, 0, 2, 'normal' ),
+      T( 36000, 1, 0, 'trial' ), T( 37000, 0, 2, 'normal' ),
+      T( 637000, 1, 2, 'trial' ), T( 638000, 0, 2, 'normal' ),
+      T( 646000, 1, 1, 'trial' ), T( 647000, 0, 2, 'normal' ),
+      T( 655000, 1, 0, 'trial' ), T( 656000, 0, 2, 'normal' ),
+    ] );
+    const sn = g.snapshot( 656000 );
+    check( 'D3 marks: scale axis useless (set at 9 s), medium x1, x0.75 and x0.6 heavy twice', sn.marks.useless.scale && sn.marks.useless.scale.until === 9000 + 10 * MIN && sn.marks.heavy[ '1,2' ]?.n === 2 && sn.marks.heavy[ '1,2' ]?.until === 638000 + 20 * MIN
+      && sn.marks.heavy[ '1,1' ]?.n === 2 && sn.marks.heavy[ '1,1' ]?.until === 647000 + 20 * MIN && sn.marks.heavy[ '1,0' ]?.n === 2 && sn.marks.heavy[ '1,0' ]?.until === 656000 + 20 * MIN, show( sn.marks ) );
+  }
+
+  // ---- 4. Nothing helps: fps 30 always. Both axes tried, both undone, at most 5 changes, stable;
+  // the scale axis mark ends exactly at its end (9 s + 10 min).
+  {
+    const g = make();
+    const r = sim( g, { f: () => 30, until: 609000 } );
+    expectTrace( 'D4 nothing helps: both axes undone and useless, 5 changes, stable until the first mark ends', r, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 0, 'verify' ), T( 9000, 1, 2, 'normal' ),
+      T( 12000, 0, 2, 'verify' ), T( 15000, 1, 2, 'normal' ),
+      T( 609000, 1, 1, 'verify' ),
+    ] );
+    check( 'D4 at most 5 changes before the marks end', r.changes === 6 && r.trace.filter( ( e ) => e.t < 609000 ).length === 5, 'changes ' + r.changes );
+  }
+
+  // ---- 5. Capped at 30 by the device (refresh 33.3, fps 30): rises to full x1, stable.
+  {
+    const g = make();
+    const r = sim( g, { f: () => 30, refresh: 33.3, until: 6500 + 6 * MIN } );
+    expectTrace( 'D5 30 Hz cap: rises to full x1, stable', r, [ T( 4000, 2, 2, 'trial' ), T( 6500, 2, 2, 'normal' ) ] );
+  }
+
+  // ---- 6. wanted
+  {
+    const res = [];
+    for ( let L = 0; L <= 2; L ++ ) {
+      const g = make( { start: { L, s: 2 } } );
+      res.push( [ g.wanted( MANDIBLE ), g.wanted( TRI ), g.wanted( CRANIAL ) ] );
+    }
+    check( 'D6 wanted: mandible full at every L; whole skull = governed; cranial full at medium, medium at low', same( res, [
+      [ 'full', 'low', 'medium' ], [ 'full', 'medium', 'full' ], [ 'full', 'full', 'full' ] ] ), show( res ) );
+  }
+
+  // ---- 7. Windows of another state are ignored; shownChanged in VERIFY / TRIAL goes back without marks.
+  {
+    const g = make();
+    const base = { fps: 20, ms: 500, shown: TRI, refresh: 16.7, now: 500 };
+    const r1 = g.window( { ...base, level: 'full', scale: 1 } );
+    const r2 = g.window( { ...base, level: 'medium', scale: 0.75 } );
+    const r3 = g.window( { ...base, level: 'low', scale: 1 } );
+    check( 'D7 windows at another level or scale are ignored', ! r1 && ! r2 && ! r3 && g.snapshot().evidenceN === 0, show( g.snapshot() ) );
+    g.window( { ...base, level: 'medium', scale: 1 + 1e-7 } );
+    check( 'D7 a scale within 1e-6 counts', g.snapshot().evidenceN === 1, show( g.snapshot() ) );
+
+    const v = make();
+    sim( v, { f: () => 20, until: 3000 } );
+    const inVerify = v.snapshot().mode === 'verify' && v.s === 1;
+    const back = v.shownChanged( 3100 );
+    const sv = v.snapshot( 3100 );
+    check( 'D7 shownChanged in VERIFY: back to medium x1, no marks', inVerify && back === true && sv.mode === 'normal' && sv.L === 1 && sv.s === 2 && sv.evidenceMs === 0 &&
+      ! sv.marks.useless.scale && ! sv.marks.useless.level && same( sv.marks.strikes, {} ) && same( sv.marks.heavy, {} ), show( sv ) );
+
+    const t = make();
+    sim( t, { f: () => 60, until: 4000 } );
+    const inTrial = t.snapshot().mode === 'trial' && t.L === 2;
+    const back2 = t.shownChanged( 4100 );
+    const st = t.snapshot( 4100 );
+    check( 'D7 shownChanged in TRIAL: back to medium x1, no marks', inTrial && back2 === true && st.mode === 'normal' && st.L === 1 && st.s === 2 && same( st.marks.heavy, {} ) && same( st.marks.strikes, {} ), show( st ) );
+    const r = sim( t, { f: () => 60, from: 4000, until: 8000 } );
+    expectTrace( 'D7 after an abandoned trial the trial comes again after 4 s', r, [ T( 8000, 2, 2, 'trial' ) ] );
+  }
+
+  // ---- 8. Vsync steps: c = 4 + 28 x scale^2 x k; 60 at <= 16.7 ms, 30 at <= 33.3, else 20.
+  // medium: x1 30, x0.75 30, x0.6 60; full: x0.6 60, x0.75 30.
+  const vsync = ( L, s ) => {
+    const c = 4 + 28 * SCALES[ s ] * SCALES[ s ] * [ 0.8, 0.9, 1 ][ L ];
+    return c <= 16.7 ? 60 : c <= 33.3 ? 30 : 20;
+  };
+  {
+    const lines = [];
+    const g = make( { log: ( text ) => lines.push( text ) } );
+    const r = sim( g, { f: vsync, until: 21000 + 6 * MIN } );
+    expectTrace( 'D8 vsync: x0.75 no gain, second step x0.6 looks helped, confirmed by its control; full x0.6 kept; full x0.75 heavy; stable', r, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 0, 'verify' ), T( 9000, 1, 2, 'confirm' ), T( 12000, 1, 0, 'normal' ),
+      T( 16000, 2, 0, 'trial' ), T( 18500, 2, 0, 'normal' ),
+      T( 20000, 2, 1, 'trial' ), T( 21000, 2, 0, 'normal' ),
+    ] );
+    check( 'D8 log: one ASCII line per change of state', lines.length === r.trace.length && lines.every( ( l ) => /^detail: [\x20-\x7e]+$/.test( l ) ), show( lines ) );
+    check( 'D8 log: the control lines as written', /^detail: looks helped 60\.0 \(before 30\.0\): control at medium x1$/.test( lines[ 2 ] ) && /^detail: confirmed \(control 30\.0\): keep medium x0\.6$/.test( lines[ 3 ] ), show( lines ) );
+  }
+
+  // ---- 9. Random monotone devices (seeded): at most 20 changes in 10 minutes (proof in
+  // RULES.md; the second step after a refused control of D7.7b makes a kept reduction cost up to
+  // 5 changes, but an axis still costs at most 6; the trials of D7.7f, a level up with the moving
+  // picture one or two sizes smaller, make the trial phase cost at most 7: 19 in all), never more than
+  // 6 s of evidence in VERIFY,
+  // CONFIRM or TRIAL, never a kept
+  // reduction that its control did not confirm.
+  {
+    let maxChanges = 0, worst = '', badChanges = '', badLong = '', badKeep = '', badEnd = '';
+    const N = 240;
+    for ( let seed = 1; seed <= N; seed ++ ) {
+      const rng = seeded( seed * 7919 );
+      const u = rng();
+      const refresh = u < 0.7 ? 16.7 : u < 0.85 ? 33.3 : 8.33;
+      const R = Math.min( 60, 1000 / refresh );
+      const v = [ 0, 1, 2 ].map( () => [ 0, 1, 2 ].map( () => 10 + rng() * 65 ) );
+      const quant = seed % 3 === 0;
+      const table = [ 0, 1, 2 ].map( ( L ) => [ 0, 1, 2 ].map( ( s ) => {
+        let m = Infinity;
+        for ( let l = 0; l <= L; l ++ ) for ( let t = 0; t <= s; t ++ ) m = Math.min( m, v[ l ][ t ] );
+        if ( quant ) m = m >= 60 ? 60 : m >= 30 ? 30 : m >= 20 ? 20 : 15;
+        return Math.min( m, R );
+      } ) );
+      const start = { L: Math.floor( rng() * 3 ), s: Math.floor( rng() * 3 ) };
+      const variable = seed % 2 === 1;
+      const g = make( { start } );
+      const fast = 0.9 * R, slow = 0.75 * R;
+      let t = 0, changes = 0;
+      while ( t < 10 * MIN ) {
+        const ms = variable ? 300 + Math.floor( rng() * 500 ) : 500;
+        t += ms;
+        const before = g.snapshot();
+        const level = g.wanted( TRI );
+        const fps = table[ idx( level ) ][ g.s ];
+        g.window( { fps, ms, level, scale: g.scale, shown: TRI, refresh, now: t } );
+        const after = g.snapshot();
+        if ( after.L !== before.L || after.s !== before.s ) changes ++;
+        if ( after.mode !== 'normal' && after.evidenceMs > 6000 && ! badLong ) badLong = 'seed ' + seed + ' t ' + t;
+        // A poorer state reached in NORMAL mode is a kept reduction: it must come from a control
+        // that confirmed it (the reduced state beat the state left behind by 25 %, or is fast
+        // while that one is slow).
+        // (A failed trial going back is not a reduction.)
+        if ( before.mode !== 'trial' && after.mode === 'normal' && ( after.L < before.L || after.s < before.s ) ) {
+          const a = table[ before.L ][ before.s ], b = table[ after.L ][ after.s ];
+          const ok = before.mode === 'confirm' && ( b >= 1.25 * a - 1e-9 || ( b >= fast - 1e-9 && a < slow ) );
+          if ( ! ok && ! badKeep ) badKeep = 'seed ' + seed + ' t ' + t + ' from ' + show( before ) + ' kept ' + b + ' control ' + a;
+        }
+      }
+      const end = g.snapshot();
+      if ( end.mode !== 'normal' && end.evidenceMs > 6000 && ! badEnd ) badEnd = 'seed ' + seed;
+      if ( changes > maxChanges ) { maxChanges = changes; worst = 'seed ' + seed + ' start ' + show( start ) + ' table ' + show( table ); }
+      if ( changes > 20 && ! badChanges ) badChanges = 'seed ' + seed + ': ' + changes;
+    }
+    figure( 'D9 largest number of changes', maxChanges );
+    check( 'D9 random monotone devices (' + N + '): at most 20 changes in 10 min', ! badChanges, badChanges || ( 'max ' + maxChanges + ' (' + worst + ')' ) );
+    check( 'D9 never more than 6 s of evidence in VERIFY, CONFIRM or TRIAL', ! badLong && ! badEnd, badLong || badEnd || 'ok' );
+    check( 'D9 never keeps a reduction that its control did not confirm', ! badKeep, badKeep || 'ok' );
+  }
+
+  // ---- 10. Marks end: after a failed trial the same state is tried again only after 10 minutes,
+  // exactly when no mark blocks it any more, and after a second failure only after 20 more
+  // minutes. (D7.7f: full x0.75 and full x0.6 are the last candidates of medium x1 and fail too;
+  // the mark of full x0.6, which also covers the other two, ends last; hand trace in RULES.md.)
+  {
+    const g = make();
+    const f = ( L ) => L <= 1 ? 60 : 30;
+    const r = sim( g, { f, until: 1853000 + MIN } );
+    expectTrace( 'D10 failed trials retried exactly when no mark blocks them any more (10 min, then 20 min)', r, [
+      T( 4000, 2, 2, 'trial' ), T( 5000, 1, 2, 'normal' ),
+      T( 9000, 2, 1, 'trial' ), T( 10000, 1, 2, 'normal' ),
+      T( 14000, 2, 0, 'trial' ), T( 15000, 1, 2, 'normal' ),
+      T( 615000, 2, 2, 'trial' ), T( 616000, 1, 2, 'normal' ),
+      T( 624000, 2, 1, 'trial' ), T( 625000, 1, 2, 'normal' ),
+      T( 633000, 2, 0, 'trial' ), T( 634000, 1, 2, 'normal' ),
+      T( 1834000, 2, 2, 'trial' ), T( 1835000, 1, 2, 'normal' ),
+      T( 1843000, 2, 1, 'trial' ), T( 1844000, 1, 2, 'normal' ),
+      T( 1852000, 2, 0, 'trial' ), T( 1853000, 1, 2, 'normal' ),
+    ] );
+    const h = make();
+    sim( h, { f, until: 5000 } );
+    const a = h.snapshot( 604999 ).marks.heavy[ '2,2' ], b = h.snapshot( 605000 ).marks.heavy[ '2,2' ];
+    check( 'D10 a mark blocks until 1 ms before its end and not at its end', a?.active === true && b?.active === false && h.snapshot().marks.strikes[ '2,2' ] === 1, show( [ a, b ] ) );
+  }
+
+  // ---- Noisy devices (cases 11 and 12): each 500 ms window reports the true rate times a factor
+  // drawn evenly from [ lo, hi ]. Returns counts over the seeds: ended with a reduction kept,
+  // ever kept one (settled, in NORMAL mode, in a state poorer than the start medium x1), and the
+  // committed scale index at the end (the state a judgement in progress would go back to).
+  const noisy = ( seeds, minutes, lo, hi, trueRate ) => {
+    let endKept = 0, everKept = 0, maxChanges = 0;
+    const endScale = [ 0, 0, 0 ];
+    for ( let seed = 1; seed <= seeds; seed ++ ) {
+      const rng = seeded( seed * 104729 + Math.round( lo * 1000 ) );
+      const g = make();
+      let t = 0, kept = false, changes = 0;
+      while ( t < minutes * MIN ) {
+        t += 500;
+        const s0 = g.s;
+        const level = g.wanted( TRI );
+        const fps = trueRate( idx( level ), s0 ) * ( lo + ( hi - lo ) * rng() );
+        if ( g.window( { fps, ms: 500, level, scale: g.scale, shown: TRI, refresh: 16.7, now: t } ) ) changes ++;
+        if ( g.mode === 'normal' && ( g.L < 1 || g.s < 2 ) ) kept = true;
+      }
+      const sn = g.snapshot();
+      const at = sn.mode === 'verify' || sn.mode === 'confirm' ? sn.probe.from : sn.mode === 'trial' ? sn.trialOf.from : sn;
+      if ( at.L < 1 || at.s < 2 ) endKept ++;
+      if ( kept ) everKept ++;
+      endScale[ at.s ] ++;
+      maxChanges = Math.max( maxChanges, changes );
+    }
+    return { seeds, endKept, everKept, endScale, maxChanges };
+  };
+
+  // ---- 11. Nothing helps, with noise: 12.3 fps in every state.
+  {
+    const seeds = Math.max( 1, Math.round( 2000 * noiseShare ) );
+    const flat = () => 12.3;
+    const a = noisy( seeds, 60, 0.88, 1.12, flat );
+    const b = noisy( seeds, 60, 0.8, 1.2, flat );
+    const c = noisy( seeds, 60, 0.65, 1.35, flat );
+    figure( 'D11 factors 0.88 to 1.12', a );
+    figure( 'D11 factors 0.8 to 1.2', b );
+    figure( 'D11 factors 0.65 to 1.35 (no pass mark)', c );
+    check( 'D11 nothing helps, noise 0.88 to 1.12 (' + seeds + ' seeds x 60 min): no run ends with a reduction kept; kept ever in under 0.2 % of runs',
+      a.endKept === 0 && a.everKept < 0.002 * seeds, show( a ) );
+    check( 'D11 the same with noise 0.8 to 1.2: no run ends with a reduction kept; kept ever in under 0.2 % of runs',
+      b.endKept === 0 && b.everKept < 0.002 * seeds, show( b ) );
+  }
+
+  // ---- 12. Real gain, with noise: 20 fps at x1, 32 at x0.75, 50 at x0.6, whatever the level.
+  {
+    const seeds = Math.max( 1, Math.round( 500 * noiseShare ) );
+    const r = noisy( seeds, 10, 0.8, 1.2, ( L, s ) => [ 50, 32, 20 ][ s ] );
+    figure( 'D12 picture-size limited, factors 0.8 to 1.2', r );
+    check( 'D12 real gain with noise (' + seeds + ' seeds x 10 min): at least 95 % hold a scale below 1', r.endScale[ 0 ] + r.endScale[ 1 ] >= 0.95 * seeds, show( r ) );
+  }
+
+  // ---- 13. Drift: the device gets faster on its own, whatever the state: 20 fps rising evenly to
+  // 60 over the first 40 s, then 60. The x0.6 step looks helped (27.75 against 21.75 before),
+  // but its control at x1 measures 30.75: not confirmed. The evidence stays, so the next window
+  // tries the level (31.25 slow): no gain. Full comes once the device is fast.
+  {
+    const g = make();
+    const f = ( L, s, t ) => 20 + 40 * Math.min( t, 40000 ) / 40000;
+    const r = sim( g, { f, until: 6 * MIN } );
+    expectTrace( 'D13 drift: the reduction is not confirmed, the level step shows no gain; ends full x1', r, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 0, 'verify' ), T( 9000, 1, 2, 'confirm' ), T( 12000, 1, 2, 'normal' ),
+      T( 12500, 0, 2, 'verify' ), T( 15500, 1, 2, 'normal' ),
+      T( 36000, 2, 2, 'trial' ), T( 38500, 2, 2, 'normal' ),
+    ] );
+    check( 'D13 ends at full x1', g.L === 2 && g.s === 2 && g.mode === 'normal', show( g.snapshot() ) );
+  }
+
+  // ---- 14. A slow spell: 30 fps for the first 4 s of windows, then 60 for ever. The step to
+  // x0.75 looks helped (50 against 30), the control at x1 measures 60: not confirmed.
+  {
+    const g = make();
+    const f = ( L, s, t ) => t <= 4000 ? 30 : 60;
+    const r = sim( g, { f, until: 6 * MIN } );
+    expectTrace( 'D14 slow spell: the reduction is not confirmed; full x1 follows', r, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 2, 'normal' ),
+      T( 10000, 2, 2, 'trial' ), T( 12500, 2, 2, 'normal' ),
+    ] );
+    const sn = g.snapshot( 6 * MIN );
+    check( 'D14 the scale axis is useless for 10 minutes from 9 s', sn.marks.useless.scale && sn.marks.useless.scale.active && sn.marks.useless.scale.until === 9000 + 10 * MIN && sn.save.useless.scale === 1, show( sn.marks ) );
+
+    // D7.7b: the control is fast, so no second step is taken: it stays at x1
+    const lines4 = [];
+    const h4 = make( { log: ( text ) => lines4.push( text ) } );
+    sim( h4, { f, until: 9000 } );
+    check( 'D14 4 s spell: log says not confirmed (control 60.0, reduced 50.0): stay, no second step',
+      lines4[ 2 ] === 'detail: not confirmed (control 60.0, reduced 50.0): stay at medium x1, scale axis useless' && h4.L === 1 && h4.s === 2, show( lines4 ) );
+
+    // A spell of exactly 3 s (6 windows of 30, then 60): x0.75 measures 60, which is fast, and so
+    // is the control at x1. "B fast" alone must not keep B: the second rule needs A still slow.
+    const lines = [];
+    const h = make( { log: ( text ) => lines.push( text ) } );
+    const r2 = sim( h, { f: ( L, s, t ) => t <= 3000 ? 30 : 60, until: 6 * MIN } );
+    expectTrace( 'D14 3 s spell: B fast and the control fast too: not confirmed; full x1 follows', r2, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 2, 'normal' ),
+      T( 10000, 2, 2, 'trial' ), T( 12500, 2, 2, 'normal' ),
+    ] );
+    check( 'D14 3 s spell: log says not confirmed (control 60.0, reduced 60.0); scale axis useless',
+      lines[ 2 ] === 'detail: not confirmed (control 60.0, reduced 60.0): stay at medium x1, scale axis useless' && h.snapshot().save.useless.scale === 1, show( lines ) );
+  }
+
+  // ---- 15. Counts carried over from an earlier visit.
+  {
+    // full x1 failed twice before: blocked for 10 minutes from the first call (t = 500; D7.7f:
+    // a carried heavy count arms 10 minutes whatever it is), then tried with 8 s of evidence (it
+    // has one strike), passes, and forgets its mark and strike. Meanwhile full x0.75, the last
+    // candidate of medium x1, is tried after 4 s and kept.
+    const g = make( { start: { L: 1, s: 2, heavy: { '2,2': 2 } } } );
+    const s0 = g.snapshot();
+    const r = sim( g, { f: () => 60, until: 603000 + 6 * MIN } );
+    expectTrace( 'D15 heavy 2,2 counted 2: full x0.75 meanwhile; full x1 tried 10 min after the first call, passes', r, [
+      T( 4000, 2, 1, 'trial' ), T( 6500, 2, 1, 'normal' ), T( 600500, 2, 2, 'trial' ), T( 603000, 2, 2, 'normal' ) ] );
+    const s1 = g.snapshot();
+    check( 'D15 the carried count is saved until it is armed; a passed trial removes mark and strike', same( s0.save.heavy, { '2,2': 2 } ) && same( s1.save.heavy, {} ) && ! s1.marks.strikes[ '2,2' ],
+      show( [ s0.save, s1.save, s1.marks ] ) );
+
+    // the scale axis was useless once before, on the device of case 12 without noise: for the
+    // first 10 minutes only the level axis is tried (and given up), then the scale reductions are
+    // tried, confirmed, and the useless count of the scale axis is 0 again.
+    const h = make( { start: { L: 1, s: 2, useless: { scale: 1 } } } );
+    const f = ( L, s ) => [ 50, 32, 20 ][ s ];
+    const r2 = sim( h, { f, until: 615500 + 6 * MIN } );
+    expectTrace( 'D15 useless scale counted 1: scale left alone for 10 min, then x0.75 and x0.6 confirmed', r2, [
+      T( 3000, 0, 2, 'verify' ), T( 6000, 1, 2, 'normal' ),
+      T( 600500, 1, 1, 'verify' ), T( 603500, 1, 2, 'confirm' ), T( 606500, 1, 1, 'normal' ),
+      T( 609500, 1, 0, 'verify' ), T( 612500, 1, 1, 'confirm' ), T( 615500, 1, 0, 'normal' ),
+    ] );
+    const sh = h.snapshot();
+    check( 'D15 save: scale useless 0 after the confirmation; the level count stays', same( sh.save, { L: 1, s: 0, heavy: {}, useless: { scale: 0, level: 1 } } ) && sh.marks.useless.scale === null, show( sh.save ) );
+
+    // A carried useless count of 2 (an earlier visit of 10 minutes or more on which nothing
+    // helped) blocks the axis for the first 10 minutes only, not 20: the same trace as count 1.
+    // A 20 minute block would cover the whole of a 20 minute visit, every visit, for good.
+    const h2 = make( { start: { L: 1, s: 2, useless: { scale: 2 } } } );
+    const r2b = sim( h2, { f, until: 615500 + 6 * MIN } );
+    expectTrace( 'D15 useless scale counted 2: still left alone for 10 min only, then x0.75 and x0.6 confirmed', r2b, [
+      T( 3000, 0, 2, 'verify' ), T( 6000, 1, 2, 'normal' ),
+      T( 600500, 1, 1, 'verify' ), T( 603500, 1, 2, 'confirm' ), T( 606500, 1, 1, 'normal' ),
+      T( 609500, 1, 0, 'verify' ), T( 612500, 1, 1, 'confirm' ), T( 615500, 1, 0, 'normal' ),
+    ] );
+    check( 'D15 count 2: save scale useless 0 after the confirmation', same( h2.snapshot().save, { L: 1, s: 0, heavy: {}, useless: { scale: 0, level: 1 } } ), show( h2.snapshot().save ) );
+
+    // Nothing helps (30 fps everywhere), carried useless counts 2 and 3: both axes wait 10
+    // minutes from the first call (t = 500), are tried once more, fail, and their next marks are
+    // numbers 3 and 4 (40 and 80 minutes).
+    const n2 = make( { start: { L: 1, s: 2, useless: { scale: 2, level: 3 } } } );
+    const rn = sim( n2, { f: () => 30, until: 612500 + 5 * MIN } );
+    expectTrace( 'D15 nothing helps, useless counted 2 and 3: tried again after 10 min, fail, marks 3 and 4', rn, [
+      T( 600500, 1, 1, 'verify' ), T( 603500, 1, 0, 'verify' ), T( 606500, 1, 2, 'normal' ),
+      T( 609500, 0, 2, 'verify' ), T( 612500, 1, 2, 'normal' ),
+    ] );
+    const sn2 = n2.snapshot( 612500 + 5 * MIN );
+    check( 'D15 nothing helps: scale mark n 3 for 40 min, level mark n 4 for 80 min; saved 3 and 4',
+      sn2.marks.useless.scale?.n === 3 && sn2.marks.useless.scale.until === 606500 + 40 * MIN && sn2.marks.useless.level?.n === 4 && sn2.marks.useless.level.until === 612500 + 80 * MIN
+      && same( sn2.save.useless, { scale: 3, level: 4 } ), show( sn2.marks ) );
+
+    // a carried heavy state has one strike: a confirmed reduction from it makes it heavy again,
+    // as number n + 1 (D7.7f: after full x0.75 failed, full x0.6, the last candidate of medium
+    // x0.75, is tried and fails too)
+    const k = make( { start: { L: 1, s: 2, heavy: { '1,2': 1 } } } );
+    const fk = ( L, s ) => ( L === 1 && s === 2 ) || L === 2 ? 30 : 60;
+    const r3 = sim( k, { f: fk, until: 19000 + 5 * MIN } );
+    expectTrace( 'D15 carried heavy 1,2 (one strike): the confirmed reduction from it is its second strike', r3, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 1, 'normal' ),
+      T( 13000, 2, 1, 'trial' ), T( 14000, 1, 1, 'normal' ),
+      T( 18000, 2, 0, 'trial' ), T( 19000, 1, 1, 'normal' ),
+    ] );
+    const sk = k.snapshot( 19000 );
+    check( 'D15 heavy 1,2 now n 2 for 20 min from 9 s', sk.marks.heavy[ '1,2' ]?.n === 2 && sk.marks.heavy[ '1,2' ]?.until === 9000 + 20 * MIN && same( sk.save.heavy, { '1,2': 2, '2,1': 1, '2,0': 1 } ), show( sk.marks ) );
+
+    // armed at the first call that carries a numeric now, whichever it is
+    const m = make( { start: { heavy: { '2,2': 1 }, useless: { level: 2 } } } );
+    m.window( { fps: 60, ms: 500, level: 'medium', scale: 1, shown: TRI, refresh: 16.7 } ); // no now: not armed
+    const m0 = m.snapshot( 0 );
+    m.shownChanged( 7000 );
+    const m1 = m.snapshot( 7000 );
+    check( 'D15 carried marks are armed at the first call with a numeric now (here shownChanged at 7 s); a useless count of 2 for 10 minutes',
+      same( m0.marks.heavy, {} ) && m0.marks.useless.level === null && same( m0.save.useless, { scale: 0, level: 2 } ) &&
+      m1.marks.heavy[ '2,2' ]?.until === 7000 + 10 * MIN && m1.marks.strikes[ '2,2' ] === 1 && m1.marks.useless.level?.until === 7000 + 10 * MIN && m1.marks.useless.level?.n === 2,
+      show( [ m0.marks, m1.marks ] ) );
+    const q = make( { start: { useless: { scale: 30 } } } );
+    q.setAvailable( 'full', true, 100 );
+    const sq = q.snapshot( 100 );
+    check( 'D15 a carried count above 9 counts as 9 (a useless mark is armed for 10 minutes whatever its count); setAvailable arms too', sq.marks.useless.scale?.n === 9 && sq.marks.useless.scale?.until === 100 + 10 * MIN && sq.save.useless.scale === 9, show( sq.marks ) );
+  }
+
+  // ---- 16. Malformed carried counts: ignored piece by piece, no exception, the state intact.
+  {
+    const heavies = [ undefined, null, 'x', 5, true, [], [ 1, 2 ], { '9,9': 1, '2,2': - 3, '1,1': 2.5, '2,1': 40, '0,0': '1', ' 1,1': 1, '1,1 ': 1, '1,1,1': 1, '1;1': 1, '0,1': 1, '1,0': 0, '0,2': NaN, '2,0': Infinity, '1,2': null, '2,2': {} },
+      JSON.parse( '{"__proto__":1,"constructor":2,"0,0":3}' ), Object.create( { '1,1': 2 } ) ];
+    const uselesses = [ undefined, null, 7, 'x', [ 1, 2 ], { scale: 0, level: 3 }, { scale: '1', level: - 1 }, { scale: 1.5, level: 12 }, { foo: 1, scale: 2 }, Object.create( { scale: 2 } ) ];
+    const want = [ {}, {}, {}, {}, {}, {}, {}, { '2,1': 9, '0,1': 1 }, { '0,0': 3 }, {} ];
+    const wantU = [ [ 0, 0 ], [ 0, 0 ], [ 0, 0 ], [ 0, 0 ], [ 0, 0 ], [ 0, 3 ], [ 0, 0 ], [ 0, 9 ], [ 2, 0 ], [ 0, 0 ] ];
+    let bad = '';
+    heavies.forEach( ( hv, i ) => uselesses.forEach( ( us, j ) => {
+      try {
+        const g = make( { start: { L: 0, s: 1, heavy: hv, useless: us } } );
+        const sv = g.snapshot().save;
+        const wantSave = { L: 0, s: 1, heavy: want[ i ], useless: { scale: wantU[ j ][ 0 ], level: wantU[ j ][ 1 ] } };
+        if ( ! same( sv, wantSave ) && ! bad ) bad = 'heavy ' + i + ' useless ' + j + ': ' + show( sv ) + ' want ' + show( wantSave );
+        sim( g, { f: () => 20, until: 20000 } ); // and it still governs
+      } catch ( e ) { if ( ! bad ) bad = 'heavy ' + i + ' useless ' + j + ': ' + e; }
+    } ) );
+    let thrown = '';
+    try {
+      const nasty = { L: 2, s: 0, get heavy() { throw new Error( 'no' ); }, get useless() { throw new Error( 'no' ); } };
+      const g = make( { start: nasty } );
+      if ( g.L !== 2 || g.s !== 0 || ! same( g.snapshot().save, { L: 2, s: 0, heavy: {}, useless: { scale: 0, level: 0 } } ) ) thrown = show( g.snapshot().save );
+    } catch ( e ) { thrown = String( e ); }
+    check( 'D16 malformed carried counts are ignored piece by piece; no exception; L and s intact', ! bad && ! thrown, bad || thrown );
+  }
+
+  // ---- 17. 'confirm' corners.
+  {
+    // a device on which x0.75 is twice as fast: the control comes at 6 s
+    const twice = ( L, s ) => s === 2 ? 20 : 40;
+    const a = make();
+    sim( a, { f: twice, until: 6000 } );
+    const sa = a.snapshot();
+    const inConfirm = sa.mode === 'confirm' && sa.L === 1 && sa.s === 2 && sa.probe.axis === 'scale' && sa.probe.after === 40 && sa.probe.before === 20 && same( sa.probe.to, { L: 1, s: 1 } );
+    // a window measured in the reduced state (x0.75) during the control is ignored
+    const rB = a.window( { fps: 40, ms: 500, level: 'medium', scale: 0.75, shown: TRI, refresh: 16.7, now: 6500 } );
+    const ign = rB === false && a.snapshot().evidenceN === 0 && a.mode === 'confirm';
+    const back = a.shownChanged( 6600 );
+    const sb = a.snapshot( 6600 );
+    check( 'D17 in confirm: probe has after and to; a window of the reduced state is ignored; shownChanged ends the control without marks, state stays',
+      inConfirm && ign && back === false && sb.mode === 'normal' && sb.L === 1 && sb.s === 2 && sb.evidenceMs === 0 && ! sb.marks.useless.scale && same( sb.marks.strikes, {} ),
+      show( [ sa, sb ] ) );
+
+    // the level axis: low twice as fast; during its control, Low becomes unavailable
+    const lv = ( L ) => L === 0 ? 40 : 20;
+    const b = make( { start: { L: 1, s: 0 } } );
+    sim( b, { f: lv, until: 6000 } );
+    const wasB = b.mode === 'confirm' && b.L === 1 && b.s === 0;
+    const rLow = b.window( { fps: 40, ms: 500, level: 'low', scale: 0.6, shown: TRI, refresh: 16.7, now: 6500 } );
+    const rAv = b.setAvailable( 'low', false, 6600 );
+    const sl = b.snapshot( 6600 );
+    check( 'D17 level control: a window at Low is ignored; Low unavailable: normal, state stays, level axis useless',
+      wasB && rLow === false && rAv === false && sl.mode === 'normal' && sl.L === 1 && sl.s === 0 && sl.marks.useless.level && sl.marks.useless.level.until === 6600 + 10 * MIN,
+      show( sl ) );
+
+    // scale control: another level lost changes nothing; the governed level lost: the control is
+    // left without marks and the nearest level below is governed
+    const c = make();
+    sim( c, { f: twice, until: 6000 } );
+    const r1 = c.setAvailable( 'full', false, 6100 );
+    const stay = r1 === false && c.mode === 'confirm';
+    const r2 = c.setAvailable( 'medium', false, 6200 );
+    const sc = c.snapshot( 6200 );
+    check( 'D17 scale control: Full lost changes nothing; the governed level lost: control dropped without marks, governs low',
+      stay && r2 === true && sc.mode === 'normal' && sc.L === 0 && sc.s === 2 && ! sc.marks.useless.scale && ! sc.marks.useless.level, show( sc ) );
+
+    // a control that does not confirm keeps its evidence: the next slow window moves to the level
+    // axis at once (9.5 s), without waiting 3 s again. Started at x0.75, so that the reduction
+    // refused is x0.6 and no second step exists (D7.7b).
+    const d = make( { start: { L: 1, s: 1 } } );
+    const r = sim( d, { f: ( L, s, t ) => t <= 3000 ? 20 : 40, until: 9500 } );
+    expectTrace( 'D17 not confirmed: evidence kept, the next slow window tries the level axis', r, [
+      T( 3000, 1, 0, 'verify' ), T( 6000, 1, 1, 'confirm' ), T( 9000, 1, 1, 'normal' ), T( 9500, 0, 1, 'verify' ),
+    ] );
+    const sd = d.snapshot( 9500 );
+    check( 'D17 not confirmed: scale axis useless, no strike', sd.marks.useless.scale && sd.marks.useless.scale.until === 9000 + 10 * MIN && same( sd.marks.strikes, {} ), show( sd.marks ) );
+    // the same device from x1: the control (40) is slow and x0.75 has a step below, so x0.6 is
+    // tried against the control (D7.7b); it shows no gain, the axis is given up (evidence cleared
+    // by the change back), and the level axis follows 3 s later
+    const d2 = make();
+    const r2b = sim( d2, { f: ( L, s, t ) => t <= 3000 ? 20 : 40, until: 18000 + 5 * MIN } );
+    expectTrace( 'D17 from x1: refused x0.75 is followed by x0.6, no gain, then the level axis', r2b, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 0, 'verify' ), T( 12000, 1, 2, 'normal' ),
+      T( 15000, 0, 2, 'verify' ), T( 18000, 1, 2, 'normal' ),
+    ] );
+
+    // confirmed by "fast while the control is slow": x1 at 44.5 (slow, under 44.91) and x0.75 at
+    // 55 (fast, over 53.89, but under 1.25 x 44.5 = 55.6): kept by the second rule only.
+    const e = make();
+    const re = sim( e, { f: ( L, s ) => s === 2 ? 44.5 : 55, until: 9000 } );
+    expectTrace( 'D17 confirmed because the reduced state is fast and the control slow', re, [ T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 1, 'normal' ) ] );
+  }
+
+  // ---- 18. (D7.7b) A first step that its control did not confirm, while the control is under
+  // the trial line, is followed by the second step on the same axis, judged against the control
+  // figure.
+  // Hand traces in RULES.md.
+  {
+    // the checker's device: fps = 3000 / ( level cost 25, 40, 70 + 30 x scale^2 ): medium x1
+    // 42.86, x0.75 52.75, x0.6 59.06; low x1 54.55; full x0.6 37.13
+    const dev = ( L, s ) => Math.min( 60, 3000 / ( [ 25, 40, 70 ][ L ] + 30 * SCALES[ s ] * SCALES[ s ] ) );
+    // windows by hand: a low 'before' (41.5), x0.75 at 52 (looks helped only against 41.5), an
+    // honest control (44.2), then the device
+    const byHand = ( L, s, t ) => t <= 3000 ? 41.5 : t <= 6000 ? 52 : t <= 9000 ? 44.2 : dev( L, s );
+    const lines = [];
+    const g = make( { log: ( text ) => lines.push( text ) } );
+    const r = sim( g, { f: byHand, until: 26500 + 6 * MIN } );
+    expectTrace( 'D18 test 1: x0.75 refused by a slow control, x0.6 tried against it, confirmed; then full x0.6 fails, x0.75 passes; never Low', r, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 0, 'verify' ), T( 12000, 1, 2, 'confirm' ), T( 15000, 1, 0, 'normal' ),
+      T( 19000, 2, 0, 'trial' ), T( 20000, 1, 0, 'normal' ), T( 24000, 1, 1, 'trial' ), T( 26500, 1, 1, 'normal' ),
+    ] );
+    check( 'D18 test 1: log lines of the second step', lines[ 2 ] === 'detail: not confirmed (control 44.2, reduced 52.0): scale down again to medium x0.6'
+      && lines[ 3 ] === 'detail: looks helped 59.1 (before 44.2): control at medium x1' && lines[ 4 ] === 'detail: confirmed (control 42.9): keep medium x0.6', show( lines ) );
+    const sg = g.snapshot( 26500 + 6 * MIN );
+    check( 'D18 test 1: never Low, no useless mark on the scale axis, medium x1 one strike, 5 changes for the scale episode',
+      r.trace.every( ( e ) => e.L !== 0 ) && sg.marks.useless.scale === null && sg.save.useless.scale === 0 && sg.marks.strikes[ '1,2' ] === 1 && r.changes === 8,
+      show( [ sg.marks, r.changes ] ) );
+    // the probe of the second step: from medium x1, before = the control, no after / to
+    const p = make();
+    sim( p, { f: byHand, until: 9000 } );
+    const sp = p.snapshot();
+    check( 'D18 test 1: in the second step the probe keeps axis and from, before is the control figure',
+      sp.mode === 'verify' && sp.L === 1 && sp.s === 0 && same( Object.keys( sp.probe ), [ 'axis', 'from', 'before' ] ) && sp.probe.axis === 'scale'
+      && same( sp.probe.from, { L: 1, s: 2 } ) && Math.abs( sp.probe.before - 44.2 ) < 1e-9 && sp.evidenceMs === 0, show( sp ) );
+
+    // test 2a: after the first control every state gives 44.2: x0.6 shows no gain (VERIFY's own
+    // rule: back, scale useless, evidence cleared), the level axis 3 s later, also no gain
+    const alike = ( L, s, t ) => t <= 3000 ? 41.5 : t <= 6000 ? 52 : 44.2;
+    const a = make();
+    const ra = sim( a, { f: alike, until: 611500 } );
+    expectTrace( 'D18 test 2a: B2 does not help either: scale useless, then the level axis, nothing kept', ra, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 0, 'verify' ), T( 12000, 1, 2, 'normal' ),
+      T( 15000, 0, 2, 'verify' ), T( 18000, 1, 2, 'normal' ),
+    ] );
+    const sa = a.snapshot( 611500 );
+    check( 'D18 test 2a: both axes useless (10 min from 12 s and 18 s), no strike, saved u [ 1, 1 ]', sa.marks.useless.scale?.until === 12000 + 10 * MIN && sa.marks.useless.level?.until === 18000 + 10 * MIN
+      && same( sa.marks.strikes, {} ) && same( sa.save, { L: 1, s: 2, heavy: {}, useless: { scale: 1, level: 1 } } ), show( sa ) );
+
+    // test 2b: x0.6 looks helped (56 >= 1.25 x 44.2) but its control (45.5) does not confirm it:
+    // no third step; stay at x1, scale useless, the evidence stays, and the next window (40)
+    // brings the mean under the line: the level axis at once
+    const lines2 = [];
+    const unlucky = ( L, s, t ) => t <= 3000 ? 41.5 : t <= 6000 ? 52 : t <= 9000 ? 44.2 : t <= 12000 ? 56 : t <= 15000 ? 45.5 : 40;
+    const b = make( { log: ( text ) => lines2.push( text ) } );
+    const rb = sim( b, { f: unlucky, until: 614500 } );
+    expectTrace( 'D18 test 2b: the second control does not confirm: stay, evidence kept, the level axis at the next window', rb, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 0, 'verify' ), T( 12000, 1, 2, 'confirm' ), T( 15000, 1, 2, 'normal' ),
+      T( 15500, 0, 2, 'verify' ), T( 18500, 1, 2, 'normal' ),
+    ] );
+    check( 'D18 test 2b: log of the second refusal; scale useless from 15 s, never kept', lines2[ 4 ] === 'detail: not confirmed (control 45.5, reduced 56.0): stay at medium x1, scale axis useless'
+      && b.snapshot( 614500 ).marks.useless.scale?.until === 15000 + 10 * MIN && same( b.snapshot().marks.strikes, {} ), show( lines2 ) );
+
+    // the level axis: a step below B that would not change what is drawn is not taken. Shown:
+    // full at L 2, medium at L 1 and at L 0 (the full set does not fit the medium budget, the
+    // medium set fits the low one).
+    const SH = { low: 20000, medium: 38000, full: 75000 };
+    const c = make( { start: { L: 2, s: 0 } } );
+    const rc = sim( c, { f: ( L, s, t ) => t <= 3000 ? 30 : t <= 6000 ? 39 : 32, shown: SH, until: 9000 + 5 * MIN } );
+    expectTrace( 'D18 level axis: no second step when the step below B draws the same; level useless, stay', rc, [
+      T( 3000, 1, 0, 'verify' ), T( 6000, 2, 0, 'confirm' ), T( 9000, 2, 0, 'normal' ),
+    ] );
+    check( 'D18 level axis: level useless from 9 s, wanted at L 1 and L 0 both medium', c.snapshot( 9000 ).marks.useless.level?.until === 9000 + 10 * MIN
+      && make( { start: { L: 1, s: 0 } } ).wanted( SH ) === 'medium' && make( { start: { L: 0, s: 0 } } ).wanted( SH ) === 'medium', show( c.snapshot( 9000 ).marks ) );
+
+    // the level axis, a second step that IS taken: the scale axis blocked by a carried useless
+    // count, whole skull, start full x1. Full 41.5 (the low before), medium 52 (looks helped
+    // only against 41.5), the control at full 44.2 (slow): low is tried against 44.2. After 9 s
+    // the device by the level drawn: low 59, medium 52.75, full 42.86.
+    const lvHand = ( L, s, t ) => t <= 3000 ? 41.5 : t <= 6000 ? 52 : t <= 9000 ? 44.2 : [ 59, 52.75, 42.86 ][ L ];
+    const lines3 = [];
+    const lp = make( { start: { L: 2, s: 2, useless: { scale: 1 } }, log: ( text ) => lines3.push( text ) } );
+    const rlp = sim( lp, { f: lvHand, until: 21500 + 5 * MIN } );
+    expectTrace( 'D18 level axis: medium refused by a slow control, low tried against it, confirmed; medium then passes its trial', rlp, [
+      T( 3000, 1, 2, 'verify' ), T( 6000, 2, 2, 'confirm' ), T( 9000, 0, 2, 'verify' ), T( 12000, 2, 2, 'confirm' ), T( 15000, 0, 2, 'normal' ),
+      T( 19000, 1, 2, 'trial' ), T( 21500, 1, 2, 'normal' ),
+    ] );
+    check( 'D18 level axis: log lines of the second level step', lines3[ 2 ] === 'detail: not confirmed (control 44.2, reduced 52.0): level down again to low x1'
+      && lines3[ 3 ] === 'detail: looks helped 59.0 (before 44.2): control at full x1' && lines3[ 4 ] === 'detail: confirmed (control 42.9): keep low x1'
+      && lines3[ 5 ] === 'detail: fast 59.0 >= 53.9: trial of medium x1' && lines3[ 6 ] === 'detail: trial passed: keep medium x1', show( lines3 ) );
+
+    // D7.7b as amended: the second step is taken while the control is under the TRIAL line
+    // (49.70), not only under the slow line (44.91). Test 1 with the control at 47: the same trace
+    // as test 1 (x0.6 is tried against 47: 59.06 >= 1.25 x 47 = 58.75).
+    const mid = ( L, s, t ) => t <= 3000 ? 41.5 : t <= 6000 ? 52 : t <= 9000 ? 47 : dev( L, s );
+    const lines4 = [];
+    const m4 = make( { log: ( text ) => lines4.push( text ) } );
+    const rm = sim( m4, { f: mid, until: 26500 + 6 * MIN } );
+    expectTrace( 'D18 control 47 (between the slow and the trial line): x0.6 still tried, confirmed; never Low', rm, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 0, 'verify' ), T( 12000, 1, 2, 'confirm' ), T( 15000, 1, 0, 'normal' ),
+      T( 19000, 2, 0, 'trial' ), T( 20000, 1, 0, 'normal' ), T( 24000, 1, 1, 'trial' ), T( 26500, 1, 1, 'normal' ),
+    ] );
+    check( 'D18 control 47: log lines of the second step', lines4[ 2 ] === 'detail: not confirmed (control 47.0, reduced 52.0): scale down again to medium x0.6'
+      && lines4[ 3 ] === 'detail: looks helped 59.1 (before 47.0): control at medium x1' && lines4[ 4 ] === 'detail: confirmed (control 42.9): keep medium x0.6', show( lines4 ) );
+    // The control at 49.8, just over the trial line: medium x1 is fine, nothing more is tried on
+    // the scale axis: stay, scale useless, evidence kept. The device's 42.86 then pulls the 3 s
+    // mean under the slow line at 11.5 s ( 49.8 + 5 x 42.86 ) / 6 = 44.01: the level axis.
+    const over = ( L, s, t ) => t <= 3000 ? 41.5 : t <= 6000 ? 52 : t <= 9000 ? 49.8 : dev( L, s );
+    const lines5 = [];
+    const o5 = make( { log: ( text ) => lines5.push( text ) } );
+    const ro = sim( o5, { f: over, until: 11500 } );
+    expectTrace( 'D18 control 49.8 (just over the trial line): no second step; scale useless, the level axis when the mean is slow again', ro, [
+      T( 3000, 1, 1, 'verify' ), T( 6000, 1, 2, 'confirm' ), T( 9000, 1, 2, 'normal' ), T( 11500, 0, 2, 'verify' ),
+    ] );
+    check( 'D18 control 49.8: log says stay, scale axis useless (until 9 s + 10 min)', lines5[ 2 ] === 'detail: not confirmed (control 49.8, reduced 52.0): stay at medium x1, scale axis useless'
+      && o5.snapshot( 11500 ).marks.useless.scale?.until === 9000 + 10 * MIN, show( lines5 ) );
+  }
+
+  // ---- 19. (D7.7f) The way back from a poorer state: the next level with the moving picture one
+  // size smaller, and then two sizes smaller, are the last candidates, and a carried heavy count
+  // is armed for 10 minutes whatever it is. Hand traces in RULES.md (cases a to k). Carried
+  // counts are armed by the first window, at 500.
+  {
+    // (a) low x1, medium x1 heavy and active: the trial is of medium x0.75, which passes (50, just
+    // over the trial line 49.70) and is kept
+    const devA = ( L, s ) => [ 60, [ 56, 50, 40 ][ s ], 30 ][ L ];
+    const la = [];
+    const a = make( { start: { L: 0, s: 2, heavy: { '1,2': 1 } }, log: ( text ) => la.push( text ) } );
+    const ra = sim( a, { f: devA, until: 6500 + 6 * MIN } );
+    expectTrace( 'D19 (a) low x1 with medium x1 heavy: medium x0.75 tried after 4 s, passes, kept', ra, [ T( 4000, 1, 1, 'trial' ), T( 6500, 1, 1, 'normal' ) ] );
+    const sa = a.snapshot( 6500 );
+    check( 'D19 (a) the log names medium x0.75; medium x1 still heavy and active at 6.5 s', la[ 0 ] === 'detail: fast 60.0 >= 53.9: trial of medium x0.75' && la[ 1 ] === 'detail: trial passed: keep medium x0.75'
+      && sa.marks.heavy[ '1,2' ]?.active === true && sa.marks.heavy[ '1,2' ]?.until === 600500 && ! sa.marks.heavy[ '1,1' ], show( [ la, sa.marks ] ) );
+
+    // (b) the same with medium plainly slow at every size: medium x0.75 heavy, back at low x1;
+    // then medium x0.6, the last candidate, fails too; no trial while the marks are active; then
+    // medium x1 (count 1 + 1: 20 min), medium x0.75 and medium x0.6 once more
+    const devB = ( L ) => [ 60, 40, 30 ][ L ];
+    const lb = [];
+    const b = make( { start: { L: 0, s: 2, heavy: { '1,2': 1 } }, log: ( text ) => lb.push( text ) } );
+    const rb = sim( b, { f: devB, until: 629000 + 5 * MIN } );
+    expectTrace( 'D19 (b) medium plainly slow: x0.75 then x0.6 heavy, back to low x1, no trial while the marks are active', rb, [
+      T( 4000, 1, 1, 'trial' ), T( 5000, 0, 2, 'normal' ), T( 9000, 1, 0, 'trial' ), T( 10000, 0, 2, 'normal' ),
+      T( 610000, 1, 2, 'trial' ), T( 611000, 0, 2, 'normal' ), T( 619000, 1, 1, 'trial' ), T( 620000, 0, 2, 'normal' ),
+      T( 628000, 1, 0, 'trial' ), T( 629000, 0, 2, 'normal' ),
+    ] );
+    const sb = b.snapshot( 629000 );
+    check( 'D19 (b) log of the failures; medium x1 n 2 for 20 min, medium x0.75 and x0.6 n 2', lb[ 1 ] === 'detail: trial failed: 1,1 heavy, back to low x1'
+      && lb[ 2 ] === 'detail: fast 60.0 >= 53.9: trial of medium x0.6' && lb[ 3 ] === 'detail: trial failed: 1,0 heavy, back to low x1'
+      && sb.marks.heavy[ '1,2' ]?.n === 2 && sb.marks.heavy[ '1,2' ]?.until === 611000 + 20 * MIN && sb.marks.heavy[ '1,1' ]?.n === 2 && sb.marks.heavy[ '1,1' ]?.until === 620000 + 20 * MIN
+      && sb.marks.heavy[ '1,0' ]?.n === 2 && sb.marks.heavy[ '1,0' ]?.until === 629000 + 20 * MIN,
+      show( [ lb, sb.marks ] ) );
+
+    // (c) low x1 with nothing heavy: medium x1 is the candidate, exactly as before
+    const lc = [];
+    const c = make( { start: { L: 0, s: 2 }, log: ( text ) => lc.push( text ) } );
+    const rc = sim( c, { f: () => 60, until: 10500 + 5 * MIN } );
+    expectTrace( 'D19 (c) low x1, nothing heavy: medium x1 first, then full x1, as before', rc, [ T( 4000, 1, 2, 'trial' ), T( 6500, 1, 2, 'normal' ), T( 8000, 2, 2, 'trial' ), T( 10500, 2, 2, 'normal' ) ] );
+    check( 'D19 (c) log: trial of medium x1', lc[ 0 ] === 'detail: fast 60.0 >= 53.9: trial of medium x1', show( lc ) );
+
+    // (d) low x0.6 with medium x0.6 and low x0.75 heavy: s - 1 does not exist, so nothing is tried
+    // until the marks end; then medium x0.6 first
+    const d = make( { start: { L: 0, s: 0, heavy: { '1,0': 1, '0,1': 1 } } } );
+    const rd = sim( d, { f: () => 60, until: 600500 } );
+    expectTrace( 'D19 (d) low x0.6: no third candidate; medium x0.6 when the marks end', rd, [ T( 600500, 1, 0, 'trial' ) ] );
+
+    // (e) medium x0.75 with medium x1 heavy: full x0.75, then (medium x1 blocked) full x0.6
+    const devE = ( L, s ) => L < 2 ? 60 : [ 50, 40, 30 ][ s ];
+    const le = [];
+    const e = make( { start: { L: 1, s: 1, heavy: { '1,2': 1 } }, log: ( text ) => le.push( text ) } );
+    const re = sim( e, { f: devE, until: 11500 + 15 * MIN } );
+    expectTrace( 'D19 (e) medium x0.75, medium x1 heavy: full x0.75 fails, full x0.6 passes and is kept', re, [
+      T( 4000, 2, 1, 'trial' ), T( 5000, 1, 1, 'normal' ), T( 9000, 2, 0, 'trial' ), T( 11500, 2, 0, 'normal' ),
+    ] );
+    check( 'D19 (e) log: the candidates in order', same( le, [ 'detail: fast 60.0 >= 53.9: trial of full x0.75', 'detail: trial failed: 2,1 heavy, back to medium x0.75',
+      'detail: fast 60.0 >= 53.9: trial of full x0.6', 'detail: trial passed: keep full x0.6' ] ), show( le ) );
+
+    // (f) a carried count of 3 on medium x1: blocked until exactly 10 minutes after the first
+    // window, one strike (8 s of fast evidence), and its next failure is number 4 (80 minutes).
+    // Full is unavailable (a call without now does not arm), so medium x1 is the only candidate.
+    const devF = ( L, s ) => L === 1 && s === 2 ? 40 : 60;
+    const makeF = () => { const x = make( { start: { L: 1, s: 1, heavy: { '1,2': 3 } } } ); x.setAvailable( 'full', false ); return x; };
+    const f0 = makeF();
+    const s00 = f0.snapshot( 0 );
+    sim( f0, { f: devF, until: 600000 } );
+    const m1 = f0.snapshot( 600499 ).marks, m2 = f0.snapshot( 600500 ).marks;
+    check( 'D19 (f) count 3 armed at the first window for 10 minutes: active at 600499, not at 600500; one strike', same( s00.marks.heavy, {} ) && same( s00.save.heavy, { '1,2': 3 } )
+      && m1.heavy[ '1,2' ]?.n === 3 && m1.heavy[ '1,2' ]?.until === 600500 && m1.heavy[ '1,2' ]?.active === true && m2.heavy[ '1,2' ]?.active === false && m1.strikes[ '1,2' ] === 1,
+      show( [ s00.marks, m1, m2 ] ) );
+    const f1 = makeF();
+    const rf1 = sim( f1, { f: devF, until: 601500 + 5 * MIN } );
+    expectTrace( 'D19 (f) medium x1 tried at 600500 exactly, fails', rf1, [ T( 600500, 1, 2, 'trial' ), T( 601500, 1, 1, 'normal' ) ] );
+    const sf1 = f1.snapshot( 601500 );
+    check( 'D19 (f) the next failure is number 4: 80 minutes; saved 4', sf1.marks.heavy[ '1,2' ]?.n === 4 && sf1.marks.heavy[ '1,2' ]?.until === 601500 + 80 * MIN && same( sf1.save.heavy, { '1,2': 4 } ), show( sf1.marks ) );
+    const f2 = makeF();
+    sim( f2, { f: devF, until: 596500 } );
+    f2.shownChanged( 596500 );
+    const rf2 = sim( f2, { f: devF, from: 596500, until: 605500 + 5 * MIN } );
+    expectTrace( 'D19 (f) with 4 s of evidence at 600500 no trial (one strike: 8 s needed); tried at 604500', rf2, [ T( 604500, 1, 2, 'trial' ), T( 605500, 1, 1, 'normal' ) ] );
+
+    // (g) a carried heavy count and a carried useless count together: both armed at the first
+    // window for 10 minutes; the level axis is tried meanwhile; full x0.75 is tried and kept once
+    // the device is fast; full x1 exactly at 10 minutes; the useless count stays
+    const devG = ( L, s, t ) => t <= 20000 ? 30 : 60;
+    const gg = make( { start: { L: 1, s: 2, heavy: { '2,2': 2 }, useless: { scale: 2 } } } );
+    const rg1 = sim( gg, { f: devG, until: 600000 } );
+    const mg = gg.snapshot( 600000 ).marks;
+    const rg2 = sim( gg, { f: devG, from: 600000, until: 603000 + 5 * MIN } );
+    expectTrace( 'D19 (g) carried heavy and useless counts: level tried, full x0.75 kept, full x1 at 10 min', { trace: [ ...rg1.trace, ...rg2.trace ] }, [
+      T( 3000, 0, 2, 'verify' ), T( 6000, 1, 2, 'normal' ), T( 23500, 2, 1, 'trial' ), T( 26000, 2, 1, 'normal' ),
+      T( 600500, 2, 2, 'trial' ), T( 603000, 2, 2, 'normal' ),
+    ] );
+    check( 'D19 (g) marks at 10 min minus 500 ms: heavy 2,2 n 2 and scale n 2 until 600500, level n 1; save at the end keeps the useless count only',
+      mg.heavy[ '2,2' ]?.n === 2 && mg.heavy[ '2,2' ]?.until === 600500 && mg.useless.scale?.n === 2 && mg.useless.scale?.until === 600500 && mg.useless.level?.n === 1 && mg.useless.level?.until === 606000
+      && same( gg.snapshot().save, { L: 2, s: 2, heavy: {}, useless: { scale: 2, level: 1 } } ) && ! gg.snapshot().marks.strikes[ '2,2' ], show( [ mg, gg.snapshot().save ] ) );
+
+    // (h) the picture step comes before the new candidates: medium x0.75 with full x0.75 heavy,
+    // 60 everywhere. The level step is blocked; the picture step (medium x1) and full x0.6 are
+    // both free: medium x1 is tried first. From medium x1 full x1 and full x0.75 are blocked by
+    // the heavy full x0.75: full x0.6 (two sizes smaller) is tried and kept.
+    const lh = [];
+    const hh = make( { start: { L: 1, s: 1, heavy: { '2,1': 1 } }, log: ( text ) => lh.push( text ) } );
+    const rh = sim( hh, { f: () => 60, until: 10500 + 5 * MIN } );
+    expectTrace( 'D19 (h) level step blocked, picture step and new candidate free: the picture step first', rh, [
+      T( 4000, 1, 2, 'trial' ), T( 6500, 1, 2, 'normal' ), T( 8000, 2, 0, 'trial' ), T( 10500, 2, 0, 'normal' ),
+    ] );
+    check( 'D19 (h) log: trial of medium x1 first, then full x0.6', lh[ 0 ] === 'detail: fast 60.0 >= 53.9: trial of medium x1' && lh[ 2 ] === 'detail: fast 60.0 >= 53.9: trial of full x0.6', show( lh ) );
+
+    // (i) the same from low x0.75 with medium x0.75 heavy: low x1 first (not medium x0.6); from low
+    // x1 medium x1 and medium x0.75 are blocked: medium x0.6, then full x0.6
+    const hi = make( { start: { L: 0, s: 1, heavy: { '1,1': 1 } } } );
+    const ri = sim( hi, { f: () => 60, until: 14500 + 5 * MIN } );
+    expectTrace( 'D19 (i) from low x0.75: low x1 first, then medium x0.6 (two sizes smaller), then full x0.6', ri, [
+      T( 4000, 0, 2, 'trial' ), T( 6500, 0, 2, 'normal' ), T( 8000, 1, 0, 'trial' ), T( 10500, 1, 0, 'normal' ), T( 12000, 2, 0, 'trial' ), T( 14500, 2, 0, 'normal' ),
+    ] );
+
+    // (j) the way back from Low when medium x0.75 is still too slow (attack 4): low 60, medium x0.6
+    // 56, x0.75 48 (under the trial line), x1 40, full 30. Medium x1 fails, medium x0.75 fails
+    // its trial at 2.5 s, medium x0.6 passes and is kept; full x0.6 then fails.
+    const devJ = ( L, s ) => [ 60, [ 56, 48, 40 ][ s ], 30 ][ L ];
+    const lj = [];
+    const hj = make( { start: { L: 0, s: 2 }, log: ( text ) => lj.push( text ) } );
+    const rj = sim( hj, { f: devJ, until: 20500 + 5 * MIN } );
+    expectTrace( 'D19 (j) low x1: medium x1 and x0.75 fail, medium x0.6 passes and is kept, full x0.6 fails', rj, [
+      T( 4000, 1, 2, 'trial' ), T( 5000, 0, 2, 'normal' ), T( 9000, 1, 1, 'trial' ), T( 11500, 0, 2, 'normal' ),
+      T( 15500, 1, 0, 'trial' ), T( 18000, 1, 0, 'normal' ), T( 19500, 2, 0, 'trial' ), T( 20500, 1, 0, 'normal' ),
+    ] );
+    check( 'D19 (j) log: trial of medium x0.6 passed and kept', lj[ 4 ] === 'detail: fast 60.0 >= 53.9: trial of medium x0.6' && lj[ 5 ] === 'detail: trial passed: keep medium x0.6'
+      && lj[ 7 ] === 'detail: trial failed: 2,0 heavy, back to medium x0.6', show( lj ) );
+
+    // (k) at x0.75 there is no candidate two sizes smaller: low x0.75 with medium x0.6 and low x1
+    // heavy (both until 600500): nothing is tried before 600500, then medium x0.75
+    const hk = make( { start: { L: 0, s: 1, heavy: { '1,0': 1, '0,2': 1 } } } );
+    const rk = sim( hk, { f: () => 60, until: 600500 } );
+    expectTrace( 'D19 (k) low x0.75: no candidate two sizes smaller; medium x0.75 when the marks end', rk, [ T( 600500, 1, 1, 'trial' ) ] );
+  }
+
+  // ---- Corners
+
+  // Bad start values: each value that is not 0, 1 or 2 takes its default (L 1, s 2).
+  {
+    const starts = [ undefined, null, 5, {}, { L: 5, s: - 1 }, { L: '1', s: 1.5 }, { L: NaN, s: Infinity }, { L: 0, s: 0 }, { L: 2 }, { s: 0 }, { L: 0, s: 3 } ];
+    const got = starts.map( ( st ) => { const g = make( { start: st } ); return [ g.L, g.s, g.level, g.scale ]; } );
+    const want = [ [ 1, 2 ], [ 1, 2 ], [ 1, 2 ], [ 1, 2 ], [ 1, 2 ], [ 1, 2 ], [ 1, 2 ], [ 0, 0 ], [ 2, 2 ], [ 1, 0 ], [ 0, 2 ] ].map( ( [ L, s ] ) => [ L, s, LEVELS[ L ], SCALES[ s ] ] );
+    check( 'C bad start values take the defaults', same( got, want ), show( got ) );
+    const n = new DetailGovernor();
+    check( 'C no arguments at all: medium x1, normal', n.level === 'medium' && n.scale === 1 && n.mode === 'normal', show( n.snapshot() ) );
+  }
+
+  // Windows that cannot count: fps 0 or below, ms under 100, nothing a number, no clock.
+  {
+    const g = make();
+    const ok = { fps: 30, ms: 500, level: 'medium', scale: 1, shown: TRI, refresh: 16.7, now: 1000 };
+    const bad = [ null, 5, { ...ok, fps: 0 }, { ...ok, fps: - 3 }, { ...ok, fps: NaN }, { ...ok, fps: '30' }, { ...ok, ms: 99 }, { ...ok, ms: 0 }, { ...ok, ms: '500' }, { ...ok, now: undefined }, { ...ok, now: NaN }, { ...ok, scale: undefined }, { ...ok, level: undefined } ];
+    const rets = bad.map( ( w ) => g.window( w ) );
+    check( 'C windows with fps 0, ms under 100 or bad fields are ignored', rets.every( ( x ) => x === false ) && g.snapshot().evidenceN === 0, show( g.snapshot() ) );
+    g.window( { ...ok, ms: 100 } );
+    check( 'C a window of exactly 100 ms counts', g.snapshot().evidenceN === 1 && g.snapshot().evidenceMs === 100, show( g.snapshot() ) );
+    // A missing or malformed shown means the whole model.
+    const m = make();
+    m.window( { ...ok, shown: undefined } );
+    m.window( { ...ok, shown: { low: 1 } } );
+    check( 'C a window without shown counts as the whole model', m.snapshot().evidenceN === 2, show( m.snapshot() ) );
+  }
+
+  // Evidence is trimmed at 12,000 ms of summed window lengths.
+  {
+    const g = make( { start: { L: 2, s: 2 } } ); // nothing richer to try: only evidence moves
+    sim( g, { f: () => 60, until: 15000 } );
+    const a = g.snapshot();
+    const h = make( { start: { L: 2, s: 2 } } );
+    sim( h, { f: () => 60, ms: 700, until: 28000 } );
+    const b = h.snapshot();
+    const k = make( { start: { L: 2, s: 2 } } );
+    const w = { fps: 60, level: 'full', scale: 1, shown: TRI, refresh: 16.7 };
+    k.window( { ...w, ms: 13000, now: 13000 } );
+    k.window( { ...w, ms: 500, now: 13500 } );
+    const c = k.snapshot();
+    check( 'C evidence trimmed at 12,000 ms (500 ms windows: 24 kept; 700 ms: 18 kept, 12,600 ms; an old window goes only when the newer ones hold 12 s)',
+      a.evidenceMs === 12000 && a.evidenceN === 24 && b.evidenceMs === 12600 && b.evidenceN === 18 && c.evidenceN === 2 && c.evidenceMs === 13500, show( [ a.evidenceMs, a.evidenceN, b.evidenceMs, b.evidenceN, c.evidenceMs, c.evidenceN ] ) );
+  }
+
+  // The lines follow the refresh: none given means 60.
+  {
+    const run = ( fps, refresh ) => sim( make(), { f: () => fps, refresh, until: 20000 } ).trace;
+    const none50 = run( 50, undefined ), cap50 = run( 50, 33.3 ), hz120 = run( 50, 8.33 ), none44 = run( 44, undefined ), bad50 = run( 50, - 1 );
+    check( 'C lines: 50 fps neither slow nor fast at 60 Hz (also with refresh missing, 120 Hz or bad); fast at 30 Hz; 44 slow',
+      same( none50, [] ) && same( hz120, [] ) && same( bad50, [] ) && same( cap50.slice( 0, 2 ), [ T( 4000, 2, 2, 'trial' ), T( 6500, 2, 2, 'normal' ) ] ) && same( none44[ 0 ], T( 3000, 1, 1, 'verify' ) ),
+      show( [ none50, cap50, hz120, none44, bad50 ] ) );
+  }
+
+  // setAvailable in every mode.
+  {
+    // NORMAL: Full cannot be loaded: no trial of it, wanted never says full; when it can again,
+    // the trial follows at the next window (the evidence is there).
+    const g = make();
+    const r0 = g.setAvailable( 'full', false, 0 );
+    const r = sim( g, { f: () => 60, until: 20000 } );
+    const w0 = g.wanted( MANDIBLE );
+    const r1 = g.setAvailable( 'full', true, 20000 );
+    const r2 = sim( g, { f: () => 60, from: 20000, until: 20500 } );
+    check( 'C setAvailable NORMAL: full unavailable blocks its trial and is never wanted; available again: trial', r0 === false && same( r.trace, [] ) && w0 === 'medium' && r1 === false && same( r2.trace, [ T( 20500, 2, 2, 'trial' ) ] ), show( [ r.trace, w0, r2.trace ] ) );
+
+    // NORMAL with the governed level itself unavailable: govern the nearest level below.
+    const h = make( { start: { L: 2, s: 2 } } );
+    const rh = h.setAvailable( 'full', false, 0 );
+    check( 'C setAvailable NORMAL: governed level unavailable -> nearest below', rh === true && h.L === 1 && h.mode === 'normal', show( h.snapshot() ) );
+
+    // VERIFY on the level axis towards low: back, level axis useless.
+    const v = make( { start: { L: 1, s: 0 } } );
+    sim( v, { f: () => 30, until: 3000 } );
+    const was = v.mode === 'verify' && v.L === 0;
+    const rv = v.setAvailable( 'low', false, 3500 );
+    const sv = v.snapshot( 3500 );
+    check( 'C setAvailable VERIFY level axis towards it: back, level axis useless', was && rv === true && sv.L === 1 && sv.s === 0 && sv.mode === 'normal' && sv.marks.useless.level?.active && sv.marks.useless.level?.until === 3500 + 10 * MIN, show( sv ) );
+
+    // VERIFY on the scale axis: nothing to do.
+    const vs = make();
+    sim( vs, { f: () => 30, until: 3000 } );
+    const rvs = vs.setAvailable( 'low', false, 3100 );
+    check( 'C setAvailable VERIFY scale axis: unchanged', rvs === false && vs.mode === 'verify' && vs.L === 1 && vs.s === 1, show( vs.snapshot() ) );
+
+    // TRIAL towards full: back, full x1 heavy.
+    const t = make();
+    sim( t, { f: () => 60, until: 4000 } );
+    const rt = t.setAvailable( 'full', false, 4200 );
+    const st = t.snapshot( 4200 );
+    check( 'C setAvailable TRIAL towards it: back, the state tried is heavy', rt === true && st.L === 1 && st.s === 2 && st.mode === 'normal' && st.marks.heavy[ '2,2' ]?.until === 4200 + 10 * MIN, show( st ) );
+
+    // TRIAL on the scale axis at medium, medium lost: back, heavy, then govern low.
+    const u = make( { start: { L: 1, s: 1 } } );
+    u.setAvailable( 'full', false, 0 );
+    sim( u, { f: () => 60, until: 4000 } );
+    const wasT = u.mode === 'trial' && u.L === 1 && u.s === 2;
+    const ru = u.setAvailable( 'medium', false, 4100 );
+    const su = u.snapshot( 4100 );
+    check( 'C setAvailable TRIAL with the lost level: back, heavy, governs low', wasT && ru === true && su.L === 0 && su.s === 1 && su.mode === 'normal' && !! su.marks.heavy[ '1,2' ], show( su ) );
+
+    const z = make();
+    check( 'C setAvailable with an unknown level name changes nothing', z.setAvailable( 'ultra', false, 0 ) === false && same( z.snapshot().available, { low: true, medium: true, full: true } ), show( z.snapshot() ) );
+  }
+
+  // shownChanged in NORMAL: evidence cleared, nothing else.
+  {
+    const g = make();
+    sim( g, { f: () => 60, until: 2000 } );
+    const n0 = g.snapshot().evidenceMs;
+    const r = g.shownChanged( 2000 );
+    const s = g.snapshot();
+    check( 'C shownChanged in NORMAL: evidence cleared, state unchanged', n0 === 2000 && r === false && s.evidenceMs === 0 && s.L === 1 && s.s === 2 && s.mode === 'normal', show( s ) );
+  }
+
+  // One part alone: a level step would not change what is drawn, so it is never taken; and its
+  // movement is not representative, so it never starts a trial.
+  {
+    const g = make();
+    const r = sim( g, { f: () => 20, shown: MANDIBLE, until: 9000 + 5 * MIN } );
+    expectTrace( 'C mandible alone, slow: only the scale axis is tried; no level step', r, [ T( 3000, 1, 1, 'verify' ), T( 6000, 1, 0, 'verify' ), T( 9000, 1, 2, 'normal' ) ] );
+    const h = make();
+    const r2 = sim( h, { f: () => 60, shown: MANDIBLE, until: 5 * MIN } );
+    check( 'C mandible alone, fast: no trial (not representative)', same( r2.trace, [] ), show( r2.trace ) );
+    const c = make( { start: { L: 1, s: 0 } } );
+    const r3 = sim( c, { f: () => 20, shown: CRANIAL, until: 3000 } );
+    check( 'C cranial bones at medium, slow: the level step changes the drawing (full -> medium) and is taken', same( r3.trace, [ T( 3000, 0, 0, 'verify' ) ] ) && c.wanted( CRANIAL ) === 'medium', show( r3.trace ) );
+  }
+
+  // wanted() when a level is unavailable.
+  {
+    const g = make();
+    g.setAvailable( 'medium', false, 0 );
+    const a = [ g.wanted( TRI ), g.wanted( MANDIBLE ), g.wanted( CRANIAL ) ];
+    const h = make();
+    h.setAvailable( 'low', false, 0 );
+    h.setAvailable( 'medium', false, 0 );
+    const b = [ h.wanted( TRI ), h.wanted( MANDIBLE ) ];
+    const k = make( { start: { L: 0, s: 2 } } );
+    k.setAvailable( 'medium', false, 0 );
+    const c = [ k.wanted( CRANIAL ), k.wanted( MANDIBLE ) ];
+    const m = make();
+    m.setAvailable( 'full', false, 0 );
+    const d = [ m.wanted( MANDIBLE ), m.wanted( TRI ) ];
+    // g: governed medium was lost, so g now governs low (nearest below); see setAvailable.
+    check( 'C wanted with unavailable levels: nearest below, else above; richer parts still fit',
+      same( a, [ 'low', 'full', 'low' ] ) && same( b, [ 'full', 'full' ] ) && same( c, [ 'low', 'full' ] ) && same( d, [ 'medium', 'medium' ] ),
+      show( [ a, b, c, d ] ) );
+  }
+
+  // No valid triangle counts: the governed level is drawn for everything.
+  {
+    const g = new DetailGovernor( { triangles: { low: 1 } } );
+    check( 'C without triangle counts wanted is the governed level', g.wanted( MANDIBLE ) === 'medium' && g.wanted( TRI ) === 'medium', g.wanted( MANDIBLE ) );
+  }
+
+  // The governor keeps no reference to its arguments.
+  {
+    const tri = { ...TRI };
+    const heavy = { '2,2': 1 }, useless = { scale: 1 };
+    const start = { L: 1, s: 2, heavy, useless };
+    const g = new DetailGovernor( { triangles: tri, start } );
+    tri.medium = 1; start.L = 0; heavy[ '2,2' ] = 5; heavy[ '1,1' ] = 2; useless.scale = 4;
+    const shown = { ...CRANIAL };
+    g.window( { fps: 60, ms: 500, level: 'full', scale: 1, shown, refresh: 16.7, now: 500 } );
+    shown.full = 1e9;
+    const sn = g.snapshot();
+    sn.marks.strikes[ '1,2' ] = 5;
+    sn.save.heavy[ '0,0' ] = 3;
+    check( 'C no references kept to triangles, start (and its counts), shown or snapshots', g.wanted( CRANIAL ) === 'full' && g.L === 1 && g.snapshot().evidenceN === 1 && ! g.snapshot().marks.strikes[ '1,2' ] &&
+      same( g.snapshot().save.heavy, { '2,2': 1 } ) && g.snapshot().save.useless.scale === 1, show( g.snapshot() ) );
+  }
 }

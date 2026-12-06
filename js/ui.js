@@ -1,5 +1,5 @@
 // DOM helpers: parts list, name card, speed panel, toasts.
-import { t, nameOf, getLang } from './i18n.js';
+import { t, nameOf, getLang, fill } from './i18n.js';
 import { tipsData, tipFor, classTipFor, classTipKey } from './tips.js';
 
 export const $ = ( id ) => document.getElementById( id );
@@ -103,8 +103,36 @@ export function buildPartsList( manifest, onPick ) {
   $( 'parts-count' ).textContent = '(' + manifest.parts.length + ')';
 }
 
+// how many parts are shown (not hidden); every part before the model is there
+export function shownParts( manifest, viewer ) {
+  let n = 0;
+  for ( const p of manifest.parts ) if ( ! viewer?.parts.get( p.id )?.hidden ) n ++;
+  return n;
+}
+
+// The line under the name card's buttons: how to see several parts together, or (when some are
+// hidden) how many are shown and where to add more. Uses the real labels of the buttons.
+// True when the line changed its form (no line, the hint, the count): only that can change its
+// height, so only then must the free area be measured again (a count from 3 to 4 cannot).
+let keepForm = null;
+export function renderKeepHint( manifest, viewer ) {
+  const el = $( 'keep-hint' );
+  const total = manifest.parts.length, n = shownParts( manifest, viewer );
+  const form = ! el ? 'none' : n >= total ? 'hint' : 'count';
+  const changed = form !== keepForm;
+  keepForm = form;
+  if ( ! el ) return changed;
+  const text = n >= total ? fill( t( 'keep_hint' ), { isolate: t( 'isolate' ), parts: t( 'parts' ) } )
+    : fill( t( 'keep_count' ), { n, total, parts: t( 'parts' ) } );
+  if ( el.textContent !== text ) el.textContent = text;
+  return changed;
+}
+
 export function refreshPartsList( manifest, viewer ) {
   const byId = new Map( manifest.parts.map( ( p ) => [ p.id, p ] ) );
+  // the count beside "Parts": (51) with everything shown, (3/51) when not
+  const total = manifest.parts.length, shown = shownParts( manifest, viewer );
+  $( 'parts-count' ).textContent = shown >= total ? '(' + total + ')' : '(' + shown + '/' + total + ')';
   document.querySelectorAll( '#parts-list .group-title' ).forEach( ( h ) => { h.textContent = nameOf( manifest.classes[ h.dataset.cls ] ) || h.dataset.cls; } );
   document.querySelectorAll( '#parts-list .tip-list' ).forEach( ( box ) => {
     const tip = classTipFor( box.dataset.tipCls );

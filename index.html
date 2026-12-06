@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
+<meta name="skull-version" content="2026-12-05.7">
 <link rel="icon" href="data:,">
 <meta name="format-detection" content="telephone=no">
 <title>Xương đầu mặt</title>
@@ -31,6 +32,8 @@
 <link rel="modulepreload" href="js/ui.js">
 <link rel="modulepreload" href="js/i18n.js">
 <link rel="modulepreload" href="js/tips.js">
+<link rel="modulepreload" href="js/detail.js">
+<link rel="modulepreload" href="js/guard.js">
 <script>
 // Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
 // missing or the module code does not start in time; also starts the downloads early.
@@ -53,16 +56,35 @@
     vi: 'Thiết bị này không chạy được mô hình 3D. Hãy thử Safari hoặc Chrome mới hơn, hoặc một máy khác.',
     en: 'This device cannot run the 3D model. Try a newer Safari or Chrome, or another device.'
   };
-  W.__skullFail = function (reason) {
+  // the crash guard's own card (no level may be tried in this visit): a newer browser is not the
+  // cure here, so it says what happened, that the page tries again by itself, and offers a button
+  var GUARD_TEXT = {
+    vi: 'Ở những lần mở trước, mô hình 3D đã làm trang này bị tắt. Trang sẽ tự thử lại sau vài ngày. Bạn cũng có thể thử lại ngay.',
+    en: 'On earlier visits the 3D model closed this page. The page will try again by itself in a few days. You can also try again now.'
+  };
+  var RETRY = { vi: 'Thử lại ngay', en: 'Try again now' };
+  // kind 'guard': the crash guard's card, with its button and without the small reason line
+  W.__skullFail = function (reason, kind) {
     if (W.__skull.failed) return;
-    W.__skull.failed = true; W.__skull.failReason = String(reason);
+    var guardCard = kind === 'guard', T = guardCard ? GUARD_TEXT : TEXT;
+    W.__skull.failed = true; W.__skull.failReason = String(reason); W.__skull.failKind = guardCard ? 'guard' : 'general';
     function show() {
       var c = document.getElementById('no3d');
       if (!c) return setTimeout(show, 50);
       var first = lang === 'en' ? 'en' : 'vi', second = first === 'en' ? 'vi' : 'en';
-      c.querySelector('.no3d-main').textContent = TEXT[first];
-      c.querySelector('.no3d-alt').textContent = TEXT[second];
-      c.querySelector('.no3d-why').textContent = String(reason).slice(0, 200);
+      var main = c.querySelector('.no3d-main'), alt = c.querySelector('.no3d-alt'), why = c.querySelector('.no3d-why'), btn = c.querySelector('.no3d-retry');
+      main.textContent = T[first]; main.lang = first;
+      alt.textContent = T[second]; alt.lang = second;
+      why.textContent = guardCard ? '' : String(reason).slice(0, 200);
+      why.hidden = guardCard;
+      if (guardCard && btn) {
+        btn.querySelector('.no3d-retry-main').textContent = RETRY[first];
+        btn.querySelector('.no3d-retry-main').lang = first;
+        btn.querySelector('.no3d-retry-alt').textContent = RETRY[second];
+        btn.querySelector('.no3d-retry-alt').lang = second;
+        btn.onclick = G.retry; // a native button: touch, mouse, and Enter or Space from the keyboard
+        btn.hidden = false;
+      }
       c.hidden = false;
       document.documentElement.classList.add('no3d');
     }
@@ -88,9 +110,97 @@
     W.__skullFail('This browser has no import maps (needs Safari 16.4 or newer)');
   }
   W.__skull.watchdog = setTimeout(function () { if (!W.__skull.started) W.__skullFail('the 3D code did not start within 25 s'); }, 25000);
-  // start the downloads at once, in parallel with the script files
+  // The crash guard (js/guard.js holds the rules and the reasons; this is a short copy of the two
+  // it needs before the first download, rules 2 and 3, with nothing but storage to go by): the
+  // marker in sessionStorage names a level that was at risk when the page in this tab ended
+  // without leaving, so that level is noted as bad for 3 days (30 the second time, 180 from the
+  // third on); a death holds back everything richer that has not proved itself; a level that is
+  // not allowed is not the first file. Off with level= in the address and in the self-test. Keep
+  // it the same as guard.js.
+  var NAMES = ['low', 'medium', 'full'], DAY = 86400000;
+  var G = W.__skull.guard = {
+    read: function (text, now) {
+      var g = { ok: [], bad: {} }, d = null, i, b;
+      try { d = JSON.parse(text || 'null'); } catch (e) {}
+      if (!d || typeof d !== 'object' || Array.isArray(d) || d.v !== 1) return g;
+      if (Array.isArray(d.ok)) for (i = 0; i < d.ok.length; i++) if (NAMES.indexOf(d.ok[i]) >= 0 && g.ok.indexOf(d.ok[i]) < 0) g.ok.push(d.ok[i]);
+      if (d.bad && typeof d.bad === 'object' && !Array.isArray(d.bad)) {
+        for (i = 0; i < 3; i++) {
+          b = d.bad[NAMES[i]];
+          if (b && typeof b === 'object' && !Array.isArray(b) && Number.isInteger(b.n) && b.n >= 1 && typeof b.until === 'number' && isFinite(b.until)) g.bad[NAMES[i]] = { n: b.n, until: Math.min(b.until, now + [3, 30, 180][Math.min(b.n, 3) - 1] * DAY) };
+        }
+      }
+      return g;
+    },
+    // the levels allowed in a visit: not banned now, and proved on this device or no poorer
+    // level banned now
+    allowed: function (g, now) {
+      var a = [], i, j, poorer, banned = function (n) { return !!(g.bad[n] && g.bad[n].until > now); };
+      for (i = 0; i < 3; i++) {
+        if (banned(NAMES[i])) continue;
+        for (poorer = false, j = 0; j < i; j++) if (banned(NAMES[j])) poorer = true;
+        if (g.ok.indexOf(NAMES[i]) >= 0 || !poorer) a.push(NAMES[i]);
+      }
+      return a;
+    },
+    // the first file: level= wins; else Low when the automatic detail was at Low last time, else
+    // Medium (main.js decides the same way; the self-test starts at Medium); then, guard on, the
+    // richest allowed level not richer than that, else the poorest allowed level above it; null
+    // when no level is allowed (the guard's card). The saved state may be of either form, "v" 1
+    // or 2 (2 adds the counts of the marks, which only main.js reads).
+    pick: function (level, selftest, detailText, guardText, now) {
+      if (level === 'low' || level === 'medium' || level === 'full') return level;
+      var lv = 'medium', i, x, g, order;
+      if (selftest) return lv;
+      try {
+        var d = JSON.parse(detailText || 'null');
+        var ok = function (v) { return v === 0 || v === 1 || v === 2; };
+        if (d && (d.v === 1 || d.v === 2) && ok(d.L) && ok(d.s) && d.L === 0) lv = 'low';
+      } catch (e) {}
+      g = G.allowed(G.read(guardText, now), now);
+      i = NAMES.indexOf(lv); order = [i];
+      for (x = i - 1; x >= 0; x--) order.push(x);
+      for (x = i + 1; x < 3; x++) order.push(x);
+      for (x = 0; x < order.length; x++) if (g.indexOf(NAMES[order[x]]) >= 0) return NAMES[order[x]];
+      return null;
+    },
+    // the guard card's button: every ban ends now (the counts stay, so a level that ends the page
+    // again is left alone for longer; proved levels stay proved), then the page is loaded again
+    endBans: function (text, now) {
+      var g = G.read(text, now), i, b;
+      for (i = 0; i < 3; i++) { b = g.bad[NAMES[i]]; if (b && b.until > now) b.until = now; }
+      return JSON.stringify({ v: 1, ok: g.ok, bad: g.bad });
+    },
+    // one press, one reload; a storage that cannot be read or written still reloads (the card then
+    // comes back: nothing loops by itself)
+    retry: function () {
+      if (G.pressed) return;
+      G.pressed = true;
+      try { localStorage.setItem('skull.guard', G.endBans(localStorage.getItem('skull.guard'), Date.now())); } catch (e) {}
+      location.reload();
+    }
+  };
+  var get = function (store, key) { try { return W[store].getItem(key); } catch (e) { return null; } };
+  var lvq = q.get('level'), selftest = q.get('selftest') === '1', now = Date.now();
+  if (lvq !== 'low' && lvq !== 'medium' && lvq !== 'full' && !selftest) {
+    var died = get('sessionStorage', 'skull.risk');
+    if (died !== null) {
+      try { sessionStorage.removeItem('skull.risk'); } catch (e) {}
+      if (NAMES.indexOf(died) >= 0) {
+        var g = G.read(get('localStorage', 'skull.guard'), now), n = (g.bad[died] ? g.bad[died].n : 0) + 1;
+        g.bad[died] = { n: n, until: now + [3, 30, 180][Math.min(n, 3) - 1] * DAY };
+        g.ok = g.ok.filter(function (x) { return x !== died; });
+        try { localStorage.setItem('skull.guard', JSON.stringify({ v: 1, ok: g.ok, bad: g.bad })); } catch (e) {}
+        W.__skull.died = died;
+        if (W.console) console.warn('guard: the page ended while ' + died + ' was at risk: ' + died + ' is left alone for ' + Math.round((g.bad[died].until - now) / DAY) + ' days');
+      }
+    }
+  }
+  // start the downloads at once, in parallel with the script files (not when no level is allowed:
+  // the guard's card, and nothing is requested)
+  var lv = G.pick(lvq, selftest, get('localStorage', 'skull.detail'), get('localStorage', 'skull.guard'), now);
+  if (!lv) W.__skullFail('the 3D model ended the page on earlier visits', 'guard');
   if (!W.__skull.failed && W.fetch) {
-    var lv = q.get('level'); if (lv !== 'low' && lv !== 'full') lv = 'medium';
     var url = 'models/skull_' + lv + '.glb';
     W.__skull.early = {
       manifest: fetch('models/manifest.json').then(function (r) { if (!r.ok) throw new Error('manifest HTTP ' + r.status); return r.json(); }),
@@ -114,12 +224,6 @@
       <span id="tri-count" class="muted dev-only"></span>
     </div>
     <div class="bar-controls">
-      <div class="seg" role="group" id="detail-seg" data-t-aria="detail">
-        <span class="seg-label" aria-hidden="true"><span class="seg-text" data-t="detail">Độ chi tiết</span><svg class="seg-icon" viewBox="0 0 24 24" width="20" height="20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3z"/><path d="M7.5 11.5h9L12 19.5z"/></g></svg></span>
-        <button type="button" data-level="low" data-t="detail_low">Thấp</button>
-        <button type="button" data-level="medium" data-t="detail_medium">Trung bình</button>
-        <button type="button" data-level="full" data-t="detail_full">Đầy đủ</button>
-      </div>
       <div class="seg" role="group" id="look-seg" data-t-aria="colouring">
         <button type="button" data-look="natural" data-t="look_natural">Màu tự nhiên</button>
         <button type="button" data-look="coded" data-t="look_coded">Tô màu từng xương</button>
@@ -164,6 +268,7 @@
         <button type="button" id="btn-isolate" data-t="isolate">Chỉ xem phần này</button>
         <button type="button" id="btn-showall" data-t="show_all">Hiện tất cả</button>
       </div>
+      <button type="button" id="keep-hint"></button>
     </section>
     <section id="parts" class="panel">
       <button type="button" id="parts-toggle" aria-expanded="false" aria-controls="parts-list">
@@ -185,7 +290,10 @@
     </button>
   </div>
 
-  <a id="credits-link" href="credits.html"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.6"/></g><circle cx="12" cy="7.7" r="1.35" fill="currentColor"/></svg><span id="credits-text">Nguồn</span></a>
+  <div id="corner">
+    <a id="credits-link" href="credits.html"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.6"/></g><circle cx="12" cy="7.7" r="1.35" fill="currentColor"/></svg><span id="credits-text">Nguồn</span></a>
+    <span id="fps">&ndash; fps</span>
+  </div>
 
   <section id="speed" class="panel" hidden>
     <div class="card-head">
@@ -222,6 +330,7 @@
       <p class="no3d-main"></p>
       <p class="no3d-alt muted"></p>
       <p class="no3d-why muted"></p>
+      <button type="button" class="no3d-retry" hidden><span class="no3d-retry-main"></span> <span class="no3d-retry-alt"></span></button>
     </div>
   </div>
   <pre id="selftest" hidden></pre>

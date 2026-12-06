@@ -110,9 +110,135 @@ const FIT_FILL = 0.86; // share of the free area the skull may take
 const HOME_FILL = 0.8; // home view: the skull's outline fills this share of the free area
 const FOCUS_FILL = 0.9; // a part picked from the list (or select=): the whole skull still fits
 const FOCUS_FILL_SMALL = 0.96; // teeth and other small parts
+const MIN_DISTANCE = 0.12; // metres: how close the camera may come to the point it turns about
 
 const noRaycast = () => {};
 const ease = ( k ) => ( k < 0.5 ? 4 * k * k * k : 1 - Math.pow( - 2 * k + 2, 3 ) / 2 );
+
+// Frame rate of motion, for the small readout on the page. The view draws on demand, so the time
+// between two frames is a frame time only when they were drawn back to back: the later one was
+// asked for while the earlier, a moving one, was being drawn, or within about one screen refresh
+// after it was finished (input events arrive about once per refresh, so a zoom by smooth wheel or
+// pinch, which has no glide, still counts). How soon the next frame was asked for is what decides,
+// not how long frames take: so the follow window is the screen's refresh interval, learned once
+// at the start and only ever made shorter. Pauses of the hand, the sharp frame after a movement,
+// frames started by a timer and the separate notches of a notched mouse wheel are left out.
+// Costs a few additions per frame, has no timer of its own, never asks for a frame, and reports
+// about twice a second while the model moves.
+const median = ( a ) => {
+  const s = Array.from( a ).sort( ( x, y ) => x - y ), k = s.length >> 1;
+  return s.length % 2 ? s[ k ] : ( s[ k - 1 ] + s[ k ] ) / 2;
+};
+// The frame rate of a window without its longest tenth of intervals (at least one): a flight
+// often starts with a long frame or two that come from page work (the card, the list), not from
+// drawing; the detail governor must judge sustained speed only. `kept` holds the first intervals
+// of the window (at most 128); when there were more, the mean of the kept ones stands for the rest.
+function steadyRate( kept, n, ms ) {
+  if ( ! n || ! ( ms > 0 ) ) return 0;
+  const k = Math.max( 1, Math.ceil( 0.1 * n ) );
+  if ( k >= n ) return 1000 * n / ms;
+  const all = Array.from( kept );
+  if ( n > all.length && all.length ) {
+    const mean = all.reduce( ( a, b ) => a + b, 0 ) / all.length;
+    for ( let i = all.length; i < n; i ++ ) all.push( mean );
+  }
+  all.sort( ( a, b ) => b - a );
+  let rest = 0;
+  for ( let i = k; i < all.length; i ++ ) rest += all[ i ];
+  return rest > 0 ? 1000 * ( n - k ) / rest : 1000 * n / ms;
+}
+export class FpsMeter {
+
+  constructor( report ) {
+    this.report = report; // ( framesPerSecond, live, fresh, ms, n, steady ) => void
+    this.value = 0; // last reported figure (0: nothing measured yet)
+    this.steady = 0; // the same window without its longest intervals (see steadyRate)
+    this.live = false; // a movement is being measured (the readout is lit)
+    this.last = 0; // animation-frame time of the previous moving frame, ms (0: not known)
+    this.sum = 0; // ms of the intervals counted so far in the open window
+    this.n = 0; // intervals counted so far in the open window
+    this.first = 0; // animation-frame time at which the window's first counted interval began
+    this.dts = new Float32Array( 128 ); // the intervals of the open window (any beyond 128 are not kept)
+    this.refresh = 1000 / 60; // the screen's refresh interval, ms (learned by the viewer; never grows)
+    this.learned = false;
+    this.period = Math.min( 50, this.refresh ); // follow window: a frame asked for sooner than this (+3 ms) follows
+  }
+
+  // The next frame was asked for `gap` ms after the previous moving frame was finished; ts: its
+  // animation-frame time, endAt: when the previous frame was finished. A frame asked for after
+  // the previous one was finished (by input, not by the movement itself) must also have run at
+  // the first refresh that the work of the previous frame allows: when drawing takes almost a
+  // whole refresh, a separate wheel notch still arrives inside the follow window, but its frame
+  // runs refreshes later than the work explains (it waited for the hand), so it does not follow.
+  // Frames asked for while the one before was being drawn (a drag, a glide, a flight) always
+  // follow, however long they take.
+  follows( gap, ts, endAt ) {
+    if ( ! ( gap < this.period + 3 ) ) return false;
+    if ( gap >= 0 && ts && this.last && endAt > this.last ) {
+      const need = Math.max( 1, Math.ceil( ( endAt - this.last ) / this.refresh - 0.1 ) );
+      if ( Math.round( ( ts - this.last ) / this.refresh ) > need ) return false;
+    }
+    return true;
+  }
+
+  // the refresh interval measured from empty animation frames
+  learn( ms ) {
+    if ( ! ( ms > 3 && ms < 50 ) ) return false;
+    this.refresh = ms;
+    this.period = Math.min( 50, this.refresh );
+    this.learned = true;
+    return true;
+  }
+
+  // A moving frame was drawn. ts: its animation-frame time (nothing when a timer started it);
+  // follows: it was drawn back to back with the moving frame before it.
+  frame( ts, follows ) {
+    if ( ! ts ) { this.last = 0; return; }
+    const dt = ts - this.last;
+    if ( follows && this.last && dt > 0 && dt < 300 ) {
+      if ( ! this.n ) this.first = this.last;
+      if ( this.n < this.dts.length ) this.dts[ this.n ] = dt;
+      this.sum += dt;
+      this.n ++;
+      // half a second of frames, or (slow, jerky drags) 8 frames spread over half a second
+      if ( this.sum >= 500 || ( this.n >= 8 && ts - this.first >= 500 ) ) this._report( true );
+    }
+    this.last = ts;
+  }
+
+  // The movement is over (the sharp frame is drawn, or drawing stopped): the tail of the movement
+  // is reported if it holds 8 intervals or more and either a quarter of a second of them or the
+  // only measure of this movement; anything less is forgotten, so it can never be mixed into the
+  // next movement. The readout dims.
+  settle() {
+    this.last = 0;
+    if ( this.n >= 8 && ( this.sum >= 250 || ! this.live ) ) { this._report( false ); return; }
+    this.sum = 0; this.n = 0;
+    if ( this.live ) { this.live = false; this.report( this.value, false, false, 0, 0, this.steady ); }
+  }
+
+  // A frame that is not part of the movement was drawn: the next interval is not a frame time.
+  skip() { this.last = 0; }
+
+  // Forget the open window without reporting (the figure and the lit state stay); the next
+  // interval is not counted either (what is drawn has just changed).
+  drop() { this.sum = 0; this.n = 0; this.last = 0; }
+
+  _report( live ) {
+    const ms = this.sum, n = this.n;
+    const kept = this.dts.subarray( 0, Math.min( n, this.dts.length ) );
+    // a screen faster than was learned (or than the start value): follow it
+    const med = median( kept );
+    if ( med < 0.75 * this.refresh ) this.refresh = Math.max( 4, med );
+    this.period = Math.min( 50, this.refresh );
+    this.value = 1000 * n / ms;
+    this.steady = steadyRate( kept, n, ms );
+    this.sum = 0; this.n = 0;
+    this.live = live;
+    this.report( this.value, live, true, ms, n, this.steady );
+  }
+
+}
 
 export class Viewer {
 
@@ -162,12 +288,35 @@ export class Viewer {
     controls.rotateSpeed = 0.9;
     controls.zoomSpeed = 1.1;
     controls.panSpeed = 0.9;
-    controls.minDistance = 0.12;
+    controls.minDistance = MIN_DISTANCE;
     controls.maxDistance = 2.4;
     controls.target.copy( this.center );
-    controls.addEventListener( 'change', () => this.requestRender( true ) );
-    controls.addEventListener( 'start', () => { this.tween = null; this.focusId = null; } );
+    // The user takes the camera when a gesture really moves it (a 'change' between the controls'
+    // start and end that the viewer did not cause itself): a flight in progress stops and the
+    // framing markers go. A gesture that moves nothing changes nothing, so a tap during a flight
+    // ("Only this", a list pick) no longer stops it half-way. A tap (the rule of wirePointer in
+    // main.js: at most 8 px within 300 ms; a finger seldom stays on the same pixel) puts back what
+    // a pixel or two of movement took, through tap(), so a part framed on its own is still
+    // framed again when the free area changes; a drag or a wheel step moves the camera and the
+    // markers stay cleared. What the viewer held at the gesture's start is kept until the next start.
+    this._held = null;
+    this._ownUpdate = false; // the viewer itself is calling controls.update()
+    let gesture = false;
+    controls.addEventListener( 'change', () => {
+      if ( gesture && ! this._ownUpdate ) { this.tween = null; this.focusId = null; this.framed = false; }
+      this.requestRender( true );
+    } );
+    controls.addEventListener( 'start', () => {
+      gesture = true;
+      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), end: 0 };
+    } );
+    controls.addEventListener( 'end', () => { gesture = false; if ( this._held ) this._held.end = performance.now(); } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
+    // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
+    // button while keeping), until the user moves the camera; see fitId and reframe()
+    this.framed = false;
+    // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
+    this.keeping = false;
     this.controls = controls;
 
     // state
@@ -198,6 +347,20 @@ export class Viewer {
     this._raf = 0;
     this._moving = false;
     this._restTimer = 0;
+    this._wasMoving = false; // the last frame drawn was a moving one
+    this._askedAt = 0; // when the pending frame was asked for, ms
+    this._endAt = 0; // when the last frame was finished, ms
+    this._frameAt = 0; // animation-frame time of the last frame drawn, ms (the glide's clock)
+    this._treesBuilding = false; // bounds trees of the level on screen are being built
+    this._learnFrom = null; // what armed the learning of the refresh: 'trees' or 'timer'
+    this._learn = { started: 0, done: 0, want: false, sampling: false }; // samples of it (see _learnOnce)
+    this._parsing = 0; // model files being parsed now
+    this.fpsMeter = new FpsMeter( ( fps, live, fresh, ms, n, steady ) => this.emit( 'fps', { fps, live, fresh, ms, n, steady } ) );
+    // size of the moving picture, a factor on the moving pixel ratio (the detail governor sets it)
+    this.moveScale = 1;
+    // levels kept in memory (option keepLevels): name -> { geoms: id -> geometry, ... }
+    this.kept = new Map();
+    this.parseCount = 0; // GLB files parsed so far (a test hook: a kept level is never parsed again)
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ) };
     for ( const def of manifest.parts ) {
@@ -247,7 +410,13 @@ export class Viewer {
   on( name, fn ) { ( this.listeners[ name ] ||= [] ).push( fn ); }
   emit( name, data ) { ( this.listeners[ name ] || [] ).forEach( ( fn ) => fn( data ) ); }
 
-  get lowRatio() { return Math.min( window.devicePixelRatio || 1, 1 ); }
+  // the part framed on its own: exactly one part shown and the framing marker set (else null)
+  get fitId() { return this.framed ? this._soloPart() : null; }
+
+  // while the model moves; moveScale (the detail governor's picture size) makes it smaller still
+  get lowRatio() { return Math.min( window.devicePixelRatio || 1, 1 ) * this.moveScale; }
+  // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
+  get moving() { return !! ( this._moving || this.tween || this._offT || this._restTimer ); }
   get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
 
   // ---- loading --------------------------------------------------------
@@ -296,9 +465,71 @@ export class Viewer {
   // Replace the current geometry with a downloaded level. The old geometry stays
   // on screen until the new one has been parsed and prepared; if that fails,
   // nothing changes and the error goes to the caller.
+  // With the option keepLevels the old geometry is kept in memory (see show()), and a level that
+  // is already in memory is put on screen without being parsed again.
   async install( name, dl ) {
+    const keep = !! this.opts.keepLevels;
+    if ( keep && this.loaded( name ) ) { this.show( name ); return this.lastLoad; }
     const t0 = performance.now();
-    const gltf = await new GLTFLoader().parseAsync( dl.buffer, '' );
+    let set = await this._parse( name, dl );
+    if ( keep ) {
+      // parsed twice at the same time (a background load and a pinned one): the first one stays
+      if ( this.kept.has( name ) ) { this._disposeSet( set ); set = this.kept.get( name ); } else this.kept.set( name, set );
+    }
+    this._put( set, ! keep );
+    this.lastLoad = { ...set.load, parseMs: performance.now() - t0 };
+    return this.lastLoad;
+  }
+
+  // Parse a downloaded level and keep it in memory WITHOUT showing it (nothing on screen
+  // changes); its bounds trees are built later, while nothing moves. Does nothing when the level
+  // is already loaded. Returns true when it was parsed.
+  async prepare( name, dl ) {
+    if ( this.loaded( name ) ) return false;
+    const set = await this._parse( name, dl );
+    if ( this.loaded( name ) ) { this._disposeSet( set ); return false; }
+    this.kept.set( name, set );
+    this._keptTreesSoon();
+    return true;
+  }
+
+  // the level is on screen or kept in memory
+  loaded( name ) { return this.level === name || this.kept.has( name ); }
+
+  // Put a kept level on screen at once (synchronously). False when it is not in memory.
+  show( name ) {
+    const set = this.kept.get( name );
+    if ( ! set ) return false;
+    if ( name === this.level ) return true;
+    this._put( set, false );
+    this.lastLoad = { ...set.load, downloadMs: 0, parseMs: 0, fromMemory: true };
+    return true;
+  }
+
+  // Free a kept level that is not on screen (memory; a test hook). False when there was none.
+  forget( name ) {
+    const set = this.kept.get( name );
+    if ( ! set || name === this.level ) return false;
+    this.kept.delete( name );
+    this._disposeSet( set );
+    return true;
+  }
+
+  _disposeSet( set ) {
+    for ( const g of set.geoms.values() ) {
+      if ( g.boundsTree ) g.disposeBoundsTree();
+      g.dispose();
+    }
+    set.empty?.dispose();
+  }
+
+  // GLB -> { name, geoms: part id -> geometry, load: facts }. Nothing on screen changes.
+  async _parse( name, dl ) {
+    const t0 = performance.now();
+    this._parsing ++;
+    let gltf;
+    try { gltf = await new GLTFLoader().parseAsync( dl.buffer, '' ); } finally { this._parsing --; this._learnTry(); }
+    this.parseCount ++;
     const found = new Map();
     gltf.scene.traverse( ( o ) => {
       if ( ! o.isMesh ) return;
@@ -322,23 +553,36 @@ export class Viewer {
       throw e;
     }
     this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
+    let triangles = 0;
+    const missing = [];
+    for ( const id of this.parts.keys() ) {
+      const g = found.get( id );
+      if ( ! g ) { missing.push( id ); continue; }
+      triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3;
+    }
+    return { name, geoms: found, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
+  }
 
-    // swap in one go (no await below this line)
+  // Put a parsed level on screen in one go (no await in here): the geometry of every part, the
+  // level and its tuning, visibility, colours, the x-ray's geometry, the stress copies, the
+  // fit-points cache and treesReady. dispose: free the geometry it replaces (without keepLevels).
+  _put( set, dispose ) {
+    const name = set.name;
     this.suspended = true;
     try {
       this.treeToken = ( this.treeToken || 0 ) + 1;
       this.treesReady = false;
       const old = [];
-      let triangles = 0;
-      const missing = [];
       for ( const [ id, p ] of this.parts ) {
-        const g = found.get( id );
+        const g = set.geoms.get( id );
         if ( ! g ) {
-          missing.push( id );
-          if ( p.mesh ) { old.push( p.mesh.geometry ); p.mesh.geometry = p.hullMesh.geometry = new THREE.BufferGeometry(); p.missing = true; }
+          if ( p.mesh ) {
+            old.push( p.mesh.geometry );
+            p.mesh.geometry = p.hullMesh.geometry = dispose ? new THREE.BufferGeometry() : ( set.empty ||= new THREE.BufferGeometry() );
+            p.missing = true;
+          }
           continue;
         }
-        triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3;
         if ( ! p.mesh ) {
           p.mesh = new THREE.Mesh( g, this.fallback ? p.toonMat : p.mat );
           p.mesh.userData.partId = id;
@@ -355,24 +599,54 @@ export class Viewer {
         }
         p.missing = false;
       }
-      for ( const g of old ) {
-        if ( g.boundsTree ) g.disposeBoundsTree();
-        g.dispose();
+      if ( dispose ) {
+        for ( const g of old ) {
+          if ( g.boundsTree ) g.disposeBoundsTree();
+          g.dispose();
+        }
       }
       this.level = name;
       this.applyLevelTuning();
-      this.levelTriangles = triangles;
+      this.levelTriangles = set.load.triangles;
+      this._fitPts = null;
       this.applyVisibility();
       this.applyColours();
       if ( this.stressCount > 1 ) this.setStress( this.stressCount, false );
-      const parseMs = performance.now() - t0;
-      this.lastLoad = { level: name, downloadMs: dl.downloadMs, parseMs, bytes: dl.bytes, triangles, missing, unknown, attrs };
-      this._needTrees = true;
+      this.lastLoad = { ...set.load };
+      // a kept level may have its bounds trees already (built while it was on screen, or at rest)
+      const geos = [ ...this.parts.values() ].filter( ( p ) => p.mesh && ! p.missing ).map( ( p ) => p.mesh.geometry );
+      if ( ! dispose && geos.every( ( g ) => g.boundsTree ) ) this.treesReady = true;
+      else this._needTrees = true;
     } finally {
       this.suspended = false;
     }
     this.requestRender();
-    return this.lastLoad;
+    this.emit( 'level', { level: name } );
+  }
+
+  // Bounds trees of the kept levels that are not on screen, in the same small slices, but only
+  // while nothing moves (a movement pauses it; the next frame at rest goes on), so that a later
+  // show() finds them ready.
+  _keptTreesSoon() {
+    if ( this._keptTrees ) return;
+    this._keptTrees = true;
+    const step = () => {
+      if ( this.moving || this.suspended ) { this._keptTrees = false; this._keptTreesLater = true; this._learnTry(); return; }
+      const s = performance.now();
+      let left = false;
+      for ( const [ name, set ] of this.kept ) {
+        if ( name === this.level ) continue;
+        for ( const g of set.geoms.values() ) {
+          if ( g.boundsTree ) continue;
+          if ( performance.now() - s >= 6 ) { left = true; break; }
+          g.computeBoundsTree();
+        }
+        if ( left ) break;
+      }
+      if ( left ) setTimeout( step, 0 );
+      else { this._keptTrees = false; this._learnTry(); }
+    };
+    setTimeout( step, 30 );
   }
 
   // Bounds trees in small slices after the frame is on screen; plain raycasting until then.
@@ -383,8 +657,9 @@ export class Viewer {
     const list = [ ...this.parts.values() ].filter( ( p ) => p.mesh && ! p.missing ).map( ( p ) => p.mesh.geometry );
     let i = 0;
     const t0 = performance.now();
+    this._treesBuilding = true;
     const step = () => {
-      if ( token !== this.treeToken ) return;
+      if ( token !== this.treeToken ) { this._treesBuilding = false; this._learnTry(); return; }
       const s = performance.now();
       while ( i < list.length && performance.now() - s < 6 ) {
         if ( ! list[ i ].boundsTree ) list[ i ].computeBoundsTree();
@@ -393,8 +668,12 @@ export class Viewer {
       if ( i < list.length ) setTimeout( step, 0 );
       else {
         this.treesReady = true;
+        this._treesBuilding = false;
         this.treeMs = performance.now() - t0;
         this.emit( 'trees', { ms: this.treeMs } );
+        // the busiest part of the start is over: now the screen's refresh can be learned
+        if ( this.firstFrameAt ) this._learnOnce( 'trees' );
+        this._learnTry();
       }
     };
     setTimeout( step, 30 );
@@ -426,13 +705,18 @@ export class Viewer {
     return m[ key ] ||= fadeTones( src, BG_COLOR[ key ], FADE[ key ] );
   }
 
+  // "Plain": the selected part is the only part shown. Nothing is there to tell it from, so it
+  // is drawn in its normal colours (no selection tone, no wide outline, no see-through overlay).
+  _isPlain() { return !! this.selected && this.selected === this._soloPart(); }
+
   applyColours() {
     const any = !! this.selected;
+    this._plain = this._isPlain();
     // outline: 2 CSS px at pixel ratio 1, 1.75 on high-density screens (never under 1.5)
     const width = ( window.devicePixelRatio || 1 ) < 1.5 ? 2 : 1.75;
     for ( const [ id, p ] of this.parts ) {
-      const sel = id === this.selected;
-      const faded = any && ! sel;
+      const sel = id === this.selected && ! this._plain;
+      const faded = any && id !== this.selected;
       let src = sel ? SEL_TONES : this.lookMode === 'coded' ? p.coded : p.natural;
       if ( faded ) src = this._fadedTones( p.natural );
       const u = p.mat.uniforms;
@@ -454,7 +738,7 @@ export class Viewer {
 
   _updateXray() {
     const p = this.selected && this.parts.get( this.selected );
-    const show = !! ( p && p.mesh && ! p.hidden && ! p.missing && ! this.fallback );
+    const show = !! ( p && p.mesh && ! p.hidden && ! p.missing && ! this.fallback && ! this._plain );
     this.xray.visible = show;
     if ( show ) this.xray.geometry = p.mesh.geometry;
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
@@ -462,13 +746,20 @@ export class Viewer {
 
   applyVisibility() {
     let shown = 0;
-    for ( const [ id, p ] of this.parts ) {
+    for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
       const show = ! p.hidden && ! p.missing;
       p.mesh.visible = show;
       if ( show ) shown ++;
-      // the selected part keeps its outline even with outlines off
-      p.hullMesh.visible = show && ! this.fallback && ( this.outlines || id === this.selected );
+    }
+    // every part back: nothing is kept any more
+    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; }
+    // the selected part alone is drawn plain: when that flips, the colours follow
+    if ( this._isPlain() !== !! this._plain ) this.applyColours();
+    for ( const [ id, p ] of this.parts ) {
+      if ( ! p.mesh ) continue;
+      // the selected part keeps its outline even with outlines off (not when it is drawn plain)
+      p.hullMesh.visible = p.mesh.visible && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain ) );
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;
@@ -480,6 +771,30 @@ export class Viewer {
     }
     this._updateXray();
     if ( this.stressGroups.length ) this.setStress( this.stressCount, false );
+    this._zoomLimit();
+  }
+
+  // one part on its own, or a few kept parts, may be looked at from much closer than the whole skull
+  _zoomLimit() {
+    let min = MIN_DISTANCE;
+    if ( this.stressCount === 1 && ( this.keeping || this._soloPart() ) ) {
+      const r = this._shownRadius();
+      if ( r ) min = Math.min( MIN_DISTANCE, r + 0.02 );
+    }
+    this.controls.minDistance = min;
+  }
+
+  // radius of a sphere around the parts shown (from their bounding spheres); 0 when none
+  _shownRadius() {
+    let s = null;
+    for ( const p of this.parts.values() ) {
+      if ( ! p.mesh || ! p.mesh.visible ) continue;
+      const g = p.mesh.geometry;
+      if ( ! g.boundingSphere ) g.computeBoundingSphere();
+      if ( ! g.boundingSphere || g.boundingSphere.isEmpty() ) continue;
+      if ( s ) s.union( g.boundingSphere ); else s = g.boundingSphere.clone();
+    }
+    return s ? s.radius : 0;
   }
 
   useFallback( reason ) {
@@ -513,23 +828,147 @@ export class Viewer {
     this.requestRender();
     this.emit( 'select', id );
   }
-  hide( id ) { const p = this.parts.get( id ); if ( ! p ) return; p.hidden = true; if ( this.selected === id ) this.select( null ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
-  // "Only this": the part on its own, framed (from the current direction) so it fills the free area
-  isolate( id ) {
-    for ( const [ k, p ] of this.parts ) p.hidden = k !== id;
+  // While parts are kept, the remaining ones are framed again (if the camera still sits where a
+  // framing put it).
+  hide( id ) {
+    const p = this.parts.get( id );
+    if ( ! p ) return;
+    p.hidden = true;
+    if ( this.selected === id ) this.select( null );
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
-    if ( this.level && this._soloPart() ) {
-      const s = this._toFrame( this.camera.position.clone().sub( this.controls.target ) );
-      const fit = this.fitOutline( s.theta, s.phi, HOME_FILL, this._partPoints( id ) );
-      if ( fit ) { this.focusId = null; this.flyTo( { theta: s.theta, phi: s.phi, radius: fit.radius, target: fit.target } ); }
+    if ( this.keeping && this.framed && this.shownCount() ) this.reframe();
+  }
+  // "Only this": the part on its own, in the middle of the free area and filling it, seen from
+  // the side it was seen from; from then on the camera turns about the part's own middle. The
+  // parts shown from now on are kept: a pick from the list adds to them (see frameShown).
+  isolate( id ) {
+    if ( ! this.parts.has( id ) ) return;
+    const dir = this._direction();
+    for ( const [ k, p ] of this.parts ) p.hidden = k !== id;
+    this.keeping = true;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
+  }
+  // every part back; after parts were kept (or one part on its own), the whole skull comes back
+  // into the free area, seen from the same side
+  showAll() {
+    const from = this.keeping || !! this._soloPart();
+    const dir = this._direction();
+    for ( const p of this.parts.values() ) p.hidden = false;
+    this.keeping = false;
+    this.framed = false;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    if ( from && this.level && this.stressCount === 1 ) {
+      const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? FOCUS_FILL : HOME_FILL );
+      if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }
     }
   }
-  showAll() { for ( const p of this.parts.values() ) p.hidden = false; this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
+  // "Reset": every part back and the home view
+  reset( ms = 350 ) {
+    let any = false;
+    for ( const p of this.parts.values() ) if ( p.hidden ) { p.hidden = false; any = true; }
+    this.keeping = false;
+    this.framed = false;
+    if ( any ) { this.applyVisibility(); this.emit( 'visibility' ); } else this._zoomLimit();
+    this.view( 'home', ms );
+  }
+  // the side the camera looks from: where a flight in progress will end, else where it is now
+  _direction() {
+    if ( this.tween ) return { theta: this.tween.b.theta, phi: this.tween.b.phi };
+    const s = this._toFrame( this.camera.position.clone().sub( this.controls.target ) );
+    return { theta: s.theta, phi: s.phi };
+  }
+  // fly to the parts shown (one part on its own, or the kept parts) seen from (theta, phi): their
+  // outline in the middle of the free area, filling it; the camera then turns about their middle
+  _frameShownFrom( theta, phi, ms = 350 ) {
+    if ( this.stressCount !== 1 ) return false;
+    const pts = this._shownPoints();
+    const fit = pts && this.fitOutline( theta, phi, HOME_FILL, pts );
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = true;
+    this.lastFit = { theta, phi, radius: fit.radius, target: fit.target.clone() };
+    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms );
+    return true;
+  }
+  // the parts shown, framed together from the side the camera is on now (a pick from the list
+  // while parts are kept)
+  frameShown( ms = 350 ) {
+    if ( ! this.level ) return false;
+    const d = this._direction();
+    return this._frameShownFrom( d.theta, d.phi, ms );
+  }
+  // the free area changed (or a kept part was hidden) while the shown parts are framed: frame them again
+  reframe( ms = 350 ) {
+    if ( ! this.framed || ! this.level || ! this.shownCount() ) return false;
+    const d = this._direction();
+    return this._frameShownFrom( d.theta, d.phi, ms );
+  }
+  // The gesture that has just ended was a tap (main.js, wirePointer: at most 8 px within 300 ms)
+  // that went down at ( x, y ). It picks what was under the pointer when it LANDED, seen from the
+  // camera of that moment: a finger seldom lifts on the pixel it landed on, one pixel of movement
+  // turns the front of the model by two or three, and a model still gliding after a drag moves
+  // on under a still finger. Then what the movement took is put back: with a framing or a focus
+  // marker held the camera stays where the gesture began (with nothing left to glide) and the
+  // markers come back; a flight that was running comes back and goes on by its own clock from
+  // where it is drawn now; with nothing held the camera, its target and the glide are exactly as
+  // they were before the pick, so nothing jumps and a glide goes on. Only right after the
+  // controls' end of that gesture: otherwise (the pen rule switched the controls off, a tap not
+  // made through the controls) the pick is made with the camera as it is. The part picked, or null.
+  tap( x, y ) {
+    const h = this._held;
+    if ( ! h || ! h.end || performance.now() - h.end > 100 ) return this.pick( x, y );
+    this._held = null;
+    const cam = this.camera, c = this.controls;
+    const pos = cam.position.clone(), quat = cam.quaternion.clone(), target = c.target.clone();
+    // the camera of the gesture's start (set directly: controls.update() would fire the controls'
+    // 'change', which clears the markers and stops a flight)
+    cam.position.copy( h.pos );
+    c.target.copy( h.target );
+    cam.lookAt( c.target );
+    // lookAt() leaves the turned rotation in the world matrix, and the ray is cast from that matrix
+    cam.updateMatrixWorld();
+    const id = this.pick( x, y );
+    const marker = !! ( h.framed || h.focusId );
+    if ( h.tween || ! marker ) {
+      // back to the camera of this moment, its world matrix up to date for the next frame and pick
+      cam.position.copy( pos );
+      c.target.copy( target );
+      cam.quaternion.copy( quat );
+      cam.updateMatrixWorld();
+      if ( ! h.tween ) return id;
+    }
+    c._sphericalDelta?.set( 0, 0, 0 );
+    c._panOffset?.set( 0, 0, 0 );
+    let draw;
+    if ( h.tween ) {
+      draw = this.tween !== h.tween;
+      this.tween = h.tween;
+    } else draw = ! pos.equals( h.pos ) || ! target.equals( h.target );
+    this.focusId = h.focusId;
+    this.framed = h.framed;
+    if ( draw ) this.requestRender( true );
+    return id;
+  }
   // ids may also name a class of the manifest (cranial, facial, hyoid, teeth_upper, teeth_lower)
   setHidden( ids ) { for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
   shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible ) n ++; return n; }
+  // triangles of the parts shown, per level (from the manifest), for the detail governor
+  shownTriangles() {
+    const t = { low: 0, medium: 0, full: 0 };
+    for ( const p of this.parts.values() ) {
+      if ( p.hidden ) continue;
+      const d = p.def.triangles || {};
+      for ( const k in t ) t[ k ] += d[ k ] || 0;
+    }
+    return t;
+  }
 
   pickables() {
     const out = [];
@@ -572,12 +1011,9 @@ export class Viewer {
   view( name, ms = 350 ) {
     const v = VIEWS[ name ] || VIEWS.home;
     this.focusId = null;
-    // one part shown on its own: the views frame that part
-    const solo = this._soloPart();
-    if ( solo ) {
-      const fit = this.fitOutline( v.theta, v.phi, HOME_FILL, this._partPoints( solo ) );
-      if ( fit ) { this.flyTo( { theta: v.theta, phi: v.phi, radius: fit.radius, target: fit.target }, ms ); return; }
-    }
+    // kept parts, or one part shown on its own: the views frame the parts shown
+    if ( ( this.keeping || this._soloPart() ) && this._frameShownFrom( v.theta, v.phi, ms ) ) return;
+    this.framed = false;
     if ( v === VIEWS.home && this.stressCount === 1 ) {
       const fit = this.fitOutline( v.theta, v.phi, HOME_FILL );
       if ( fit ) { this.flyTo( { theta: v.theta, phi: v.phi, radius: fit.radius, target: fit.target }, ms ); return; }
@@ -632,12 +1068,35 @@ export class Viewer {
     return new Float32Array( pts );
   }
 
+  // surface points of the parts shown, for framing them together: one part as _partPoints, several
+  // up to about 6000 in all (every part thinned by the same stride, so in proportion to its size)
+  _shownPoints() {
+    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.missing );
+    if ( ! shown.length ) return null;
+    if ( shown.length === 1 ) return this._partPoints( shown[ 0 ][ 0 ] );
+    let total = 0;
+    for ( const [ , p ] of shown ) total += p.mesh.geometry.getAttribute( 'position' ).count;
+    const stride = Math.max( 1, Math.ceil( total / 6000 ) );
+    const pts = [];
+    for ( const [ , p ] of shown ) {
+      const a = p.mesh.geometry.getAttribute( 'position' ).array;
+      for ( let i = 0; i < a.length / 3; i += stride ) pts.push( a[ 3 * i ], a[ 3 * i + 1 ], a[ 3 * i + 2 ] );
+    }
+    return new Float32Array( pts );
+  }
+
   // Camera distance and target for which the skull's outline (or that of the points given),
   // seen from (theta, phi), fills `fill` of the free area (the tighter of width and height)
   // and sits in its middle.
+  // One part (points given) is framed about its own middle: starting from the skull's centre,
+  // a small part far in front of that centre was thrown further off with every re-centring step
+  // (that step is exact only for points in the target's own plane), and the camera then turned
+  // about a point off the part. So the target starts at the middle of the part's own extent
+  // along the view axes, and the step is the exact one for the two extreme points.
   fitOutline( theta, phi, fill, points ) {
     const pts = points || this._outlinePoints();
     if ( ! pts ) return null;
+    const one = !! points;
     const m = this.root.matrixWorld;
     const z = this._fromFrame( new THREE.Spherical( 1, phi, theta ) ); // target -> camera
     const x = new THREE.Vector3().crossVectors( this.camera.up, z ).normalize();
@@ -648,27 +1107,44 @@ export class Viewer {
     const target = this.center.clone().applyMatrix4( m );
     const n = pts.length / 3, A = new Float32Array( n ), B = new Float32Array( n ), C = new Float32Array( n );
     const v = new THREE.Vector3();
-    // outline extent in free-area units (1 = the free area's half size), and its middle
+    if ( one ) {
+      // the middle of the part's own extent along the three view axes
+      let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity, z0 = Infinity, z1 = - Infinity;
+      for ( let i = 0; i < n; i ++ ) {
+        v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m );
+        const a = v.dot( x ), b = v.dot( y ), c = v.dot( z );
+        if ( a < x0 ) x0 = a; if ( a > x1 ) x1 = a;
+        if ( b < y0 ) y0 = b; if ( b > y1 ) y1 = b;
+        if ( c < z0 ) z0 = c; if ( c > z1 ) z1 = c;
+      }
+      target.set( 0, 0, 0 ).addScaledVector( x, ( x0 + x1 ) / 2 ).addScaledVector( y, ( y0 + y1 ) / 2 ).addScaledVector( z, ( z0 + z1 ) / 2 );
+    }
+    // outline extent in free-area units (1 = the free area's half size), and its middle; sx, sy:
+    // the exact step that brings the middle of the two extreme points to the middle of the view
     const extent = ( d ) => {
       let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+      let kx0 = 0, kx1 = 0, ky0 = 0, ky1 = 0;
       for ( let i = 0; i < n; i ++ ) {
         const k = 1 / ( ( d - C[ i ] ) );
         const px = A[ i ] * k / tanH, py = B[ i ] * k / tanV;
-        if ( px < x0 ) x0 = px; if ( px > x1 ) x1 = px;
-        if ( py < y0 ) y0 = py; if ( py > y1 ) y1 = py;
+        if ( px < x0 ) { x0 = px; kx0 = k; } if ( px > x1 ) { x1 = px; kx1 = k; }
+        if ( py < y0 ) { y0 = py; ky0 = k; } if ( py > y1 ) { y1 = py; ky1 = k; }
       }
-      return { size: Math.max( ( x1 - x0 ) / 2 / fw, ( y1 - y0 ) / 2 / fh ), cx: ( x0 + x1 ) / 2, cy: ( y0 + y1 ) / 2 };
+      return { size: Math.max( ( x1 - x0 ) / 2 / fw, ( y1 - y0 ) / 2 / fh ), cx: ( x0 + x1 ) / 2, cy: ( y0 + y1 ) / 2,
+        sx: ( x0 + x1 ) * tanH / ( kx0 + kx1 ), sy: ( y0 + y1 ) * tanV / ( ky0 + ky1 ) };
     };
     let d = this.fitDistance();
-    for ( let pass = 0; pass < 3; pass ++ ) {
+    for ( let pass = 0; pass < ( one ? 6 : 3 ); pass ++ ) {
       let nearest = 0;
       for ( let i = 0; i < n; i ++ ) {
         v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ).sub( target );
         A[ i ] = v.dot( x ); B[ i ] = v.dot( y ); C[ i ] = v.dot( z );
         if ( C[ i ] > nearest ) nearest = C[ i ];
       }
-      // the outline shrinks as the camera moves away: halve the interval (camera always outside the skull)
-      let lo = nearest + 0.01, hi = 4;
+      // the outline shrinks as the camera moves away: halve the interval (camera always outside the
+      // skull). Points given: never closer than the zoom limit (the flight would stop there), so
+      // the centring below is done for the distance the camera will really use.
+      let lo = one ? Math.max( nearest + 0.02, this.controls.minDistance ) : nearest + 0.01, hi = 4;
       for ( let it = 0; it < 40; it ++ ) {
         const mid = ( lo + hi ) / 2;
         if ( extent( mid ).size > fill ) lo = mid; else hi = mid;
@@ -676,7 +1152,8 @@ export class Viewer {
       d = hi;
       // move the target so the outline's middle comes to the middle of the free area
       const e = extent( d );
-      target.addScaledVector( x, e.cx * tanH * d ).addScaledVector( y, e.cy * tanV * d );
+      if ( one ) target.addScaledVector( x, e.sx ).addScaledVector( y, e.sy );
+      else target.addScaledVector( x, e.cx * tanH * d ).addScaledVector( y, e.cy * tanV * d );
     }
     return { radius: d, target };
   }
@@ -685,7 +1162,10 @@ export class Viewer {
   focusPart( id, ms = 350 ) {
     const p = this.parts.get( id );
     if ( ! p ) return;
+    // while parts are kept, the parts shown are framed (the whole skull is not on screen)
+    if ( this.keeping && this.frameShown( ms ) ) return;
     this.focusId = id;
+    this.framed = false;
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const pc = this.partCenter( id );
     let theta, phi;
@@ -712,13 +1192,21 @@ export class Viewer {
     const c = this.controls;
     const s = this._toFrame( this.camera.position.clone().sub( c.target ) );
     this.focusId = null;
+    this.framed = false;
     this.flyTo( { theta: s.theta + dTheta, phi: THREE.MathUtils.clamp( s.phi + dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone() }, 160 );
   }
 
   flyTo( to, ms = 350 ) {
     const c = this.controls;
-    // drop any damping still in flight
+    // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
+    // a part shown alone may just have changed: the camera would jump before it flies). The end
+    // of the flight is clamped below.
+    const lim = [ c.minDistance, c.maxDistance ];
+    c.minDistance = 0; c.maxDistance = Infinity;
+    this._ownUpdate = true; // not the user's gesture (see the controls' 'change')
     c.enableDamping = false; c.update(); c.enableDamping = true;
+    this._ownUpdate = false;
+    [ c.minDistance, c.maxDistance ] = lim;
     const s0 = this._toFrame( this.camera.position.clone().sub( c.target ) );
     let dTheta = to.theta - s0.theta;
     dTheta = Math.atan2( Math.sin( dTheta ), Math.cos( dTheta ) );
@@ -745,7 +1233,9 @@ export class Viewer {
     this.camera.lookAt( target );
     if ( k >= 1 ) {
       this.tween = null;
+      this._ownUpdate = true;
       this.controls.update();
+      this._ownUpdate = false;
       return false;
     }
     return true;
@@ -825,6 +1315,11 @@ export class Viewer {
       this.flyTo( { theta: s.theta, phi: s.phi, radius: this.fitDistance() * this.stressScale, target: this.center.clone() }, 350 );
       if ( n > 1 ) this.controls.maxDistance = Math.max( 2.4, this.fitDistance() * this.stressScale * 2 );
     }
+    // the close limit of a part shown alone does not hold with copies on (and comes back without)
+    this._zoomLimit();
+    // nor is a selected part shown alone drawn plain with copies on: when that flips, the colours
+    // and the outlines follow (applyVisibility calls this again, which then finds nothing to do)
+    if ( this._isPlain() !== !! this._plain ) { this.applyColours(); this.applyVisibility(); }
     this.requestRender();
   }
 
@@ -852,6 +1347,7 @@ export class Viewer {
   requestRender( moving = false ) {
     if ( moving ) this._moving = true;
     if ( this.testing || this._raf ) return;
+    this._askedAt = performance.now();
     this._raf = requestAnimationFrame( this._frame );
     // some hosts (headless browsers with virtual time) stall animation frames: draw anyway
     clearTimeout( this._rafGuard );
@@ -860,11 +1356,24 @@ export class Viewer {
     }, 250 );
   }
 
-  _frame = () => {
+  _frame = ( ts ) => {
     this._raf = 0;
     clearTimeout( this._rafGuard );
-    if ( this.suspended || this.testing || ! this.level ) return;
+    // drawn back to back with the moving frame before it (see FpsMeter): asked for while that
+    // one was being drawn, or within about one screen refresh after it was finished
+    const follows = this._wasMoving && this.fpsMeter.follows( this._askedAt - this._endAt, ts, this._endAt );
+    const wasMoving = this._wasMoving;
+    this._wasMoving = false;
+    if ( this.suspended || this.testing || ! this.level ) { this.fpsMeter.settle(); return; }
     const now = performance.now();
+    // The glide after a drag lasts a fixed time, not a fixed number of frames: the damping of a
+    // frame is what 0.14 per frame at 60 frames a second takes in the time since the frame before
+    // (on a slow page a frame-counted glide went on for seconds, and nothing waiting for rest
+    // could run). The first frame after a rest counts as one at 60 a second, as before.
+    const t = ts || now;
+    const dt = wasMoving && this._frameAt ? Math.min( 250, Math.max( 4, t - this._frameAt ) ) : 16.7;
+    this._frameAt = t;
+    this.controls.dampingFactor = 1 - Math.pow( 0.86, dt / 16.7 );
     let again = false;
     let moving = this._moving;
     this._moving = false;
@@ -879,6 +1388,21 @@ export class Viewer {
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
     this.renderNow();
     if ( again ) this.requestRender( true );
+    this._wasMoving = moving;
+    this._endAt = performance.now();
+    // frame rate of motion, after the drawing, so that nothing here can cost a drawn frame;
+    // nothing is counted while the context is lost (nothing is drawn then)
+    const meter = this.fpsMeter;
+    if ( this.contextLost > this.contextRestored ) meter.settle();
+    else if ( moving ) meter.frame( ts, follows );
+    else if ( this._restTimer ) meter.skip(); // an odd frame inside a movement (a colour change)
+    else meter.settle(); // the sharp frame: the movement is over
+    // a frame drawn at rest (the sharp frame after a movement included): work that waits for rest
+    if ( ! moving && ! this._restTimer ) {
+      if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
+      this.emit( 'rest' );
+      this._learnAtRest();
+    }
   };
 
   renderNow() {
@@ -893,9 +1417,88 @@ export class Viewer {
     if ( ! this.firstFrameAt ) {
       this.firstFrameAt = performance.now();
       this.emit( 'firstframe', this.firstFrameAt );
+      // the refresh is learned once the start work is over (see _learnOnce); this timer is only
+      // for a page whose bounds trees are never built (it waits while they are being built)
+      let waits = 0;
+      const later = () => {
+        if ( this._treesBuilding && ++ waits < 4 ) this._learnTimer = setTimeout( later, 5000 );
+        else this._learnOnce( 'timer' );
+      };
+      this._learnTimer = setTimeout( later, 5000 );
     }
     if ( this._needTrees ) this.buildTreesSoon();
     if ( this.afterRender ) { const f = this.afterRender; this.afterRender = null; f(); }
+  }
+
+  // Learning the screen's refresh. At the first frame the page is at its busiest (the bounds
+  // trees are built in slices right after it), and on a slow processor empty frames then come
+  // every second refresh, so twice the real interval was learned (and with it the governor's lines
+  // for a screen of half the rate); in a drag the frames are the drag's own. So the refresh is
+  // learned only from EMPTY frames at rest: a sample is eight animation frames in a row during
+  // which nothing moves, nothing is drawn and no model file is parsed and no bounds trees are
+  // built. The first sample is armed when the bounds trees of the first level are built (from
+  // 'trees'), or by the timer of renderNow when they never are ('timer'); it starts then if the
+  // page is at rest, else at the next rest. Later samples start at later rests. Busy work can
+  // only make empty frames late, never early: a later sample replaces the value only when it is
+  // shorter. At most 4 completed samples and 12 started ones per visit; after the last one
+  // nothing of this runs any more (no timer: a sample is its eight frames and nothing else).
+  _learnOnce( from ) {
+    if ( this._learnFrom ) return;
+    this._learnFrom = from;
+    clearTimeout( this._learnTimer );
+    this._learn.want = true;
+    this._learnTry();
+  }
+
+  // A frame was drawn at rest (see _frame): a sample is owed.
+  _learnAtRest() {
+    const L = this._learn;
+    if ( ! this._learnFrom || L.sampling || L.done >= 4 || L.started >= 12 ) return;
+    L.want = true;
+    this._learnTry();
+  }
+
+  // a model file is being parsed or bounds trees are being built: empty frames come late then
+  _learnBusy() { return !! ( this._parsing || this._treesBuilding || this._keptTrees ); }
+
+  // Starts the sample that is owed, when the page is at rest and not busy; otherwise the next
+  // frame drawn at rest, or the end of the busy work, comes back here.
+  _learnTry() {
+    const L = this._learn;
+    if ( ! this._learnFrom || ! L.want || L.sampling || L.done >= 4 || L.started >= 12 ) return;
+    if ( this.moving || this._learnBusy() ) return;
+    L.want = false;
+    L.started ++;
+    L.sampling = true;
+    this._learnPeriod();
+  }
+
+  // One sample: eight empty animation frames; the median of their seven intervals goes to the
+  // meter. Thrown away (not counted as done) when a frame is drawn, a movement starts or busy
+  // work begins while it is taken.
+  _learnPeriod() {
+    const L = this._learn, f0 = this.frameCount;
+    const times = [];
+    const step = ( t ) => {
+      if ( this.frameCount !== f0 || this.moving || this._learnBusy() ) {
+        L.sampling = false;
+        L.thrown = ( L.thrown || 0 ) + 1;
+        L.want = true;
+        this._learnTry();
+        return;
+      }
+      times.push( t );
+      if ( times.length < 8 ) { requestAnimationFrame( step ); return; }
+      L.sampling = false;
+      L.done ++;
+      const d = [];
+      for ( let i = 1; i < times.length; i ++ ) d.push( times[ i ] - times[ i - 1 ] );
+      const med = median( d ), m = this.fpsMeter;
+      L.last = med;
+      // the first believable value is taken; a later one only when it is shorter
+      if ( ! m.learned || med < m.refresh ) m.learn( med );
+    };
+    requestAnimationFrame( step );
   }
 
   // Turn the camera about the skull's vertical axis through the target (speed test).

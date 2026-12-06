@@ -20,6 +20,9 @@ const EXTRA = {
   load_error: { en: 'Could not load the model.', vi: 'Không tải được mô hình.' },
   retry: { en: 'Try again', vi: 'Thử lại' },
   fallback_note: { en: 'Simple shading (fallback)', vi: 'Tô bóng đơn giản (dự phòng)' },
+  // the line under the name card's buttons ({isolate} and {parts} are the real button labels)
+  keep_hint: { en: 'To see several parts together: tap “{isolate}”, then add more from the “{parts}” list.', vi: 'Xem nhiều phần cùng lúc: bấm “{isolate}”, rồi chọn thêm trong “{parts}”.' },
+  keep_count: { en: 'Showing {n} of {total} parts. Add more from the “{parts}” list.', vi: 'Đang hiện {n}/{total} phần. Chọn thêm trong “{parts}”.' },
 };
 
 let lang = 'vi';
@@ -35,6 +38,8 @@ export function t( key ) {
 }
 // Name of a manifest entry ({en, vi}) in the current language.
 export function nameOf( entry ) { return entry ? ( entry[ lang ] || entry.en ) : ''; }
+// A text with {name} slots filled from `values` (unknown slots stay as they are).
+export function fill( text, values ) { return text.replace( /\{(\w+)\}/g, ( m, k ) => ( k in values ? String( values[ k ] ) : m ) ); }
 
 // Fill every [data-t] element; [data-t-aria] sets aria-label / title.
 export function applyText( root = document ) {

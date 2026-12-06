@@ -5,6 +5,8 @@ import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
 import { loadTips } from './tips.js';
+import { DetailGovernor } from './detail.js';
+import { Guard, readGuard, offAt, firstLevel } from './guard.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -19,6 +21,8 @@ const SELFTEST = params.get( 'selftest' ) === '1';
 const DEV = params.get( 'dev' ) === '1' || SELFTEST;
 const LEVELS = [ 'low', 'medium', 'full' ];
 const oneOf = ( v, list ) => ( list.includes( v ) ? v : null );
+// the version mark of this page (a meta tag in index.html)
+const VERSION = document.querySelector( 'meta[name="skull-version"]' )?.content || '';
 if ( DEV ) document.documentElement.classList.add( 'dev' );
 
 // "Colour by bone" palette, chosen in OKLCH: one lightness for the bones (L 0.80; the
@@ -59,7 +63,25 @@ const prefs = ( () => {
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
   };
 } )();
-const state = { ...prefs, level: 'medium' };
+// Automatic detail (see applyDetail): the governor's state from the last visit and what the
+// device taught it, { v: 2, L, s, h: { 'L,s': n }, u: [ nScale, nLevel ] } (the counts of its
+// marks); an older { v: 1, L, s } is still read. The whole state is ignored when L or s is
+// malformed; the governor checks the counts piece by piece. The inline script in index.html
+// reads L the same way.
+const DETAIL_KEY = 'skull.detail';
+function readDetail( text ) {
+  try {
+    const d = JSON.parse( text || 'null' );
+    const ok = ( v ) => Number.isInteger( v ) && v >= 0 && v <= 2;
+    if ( ! d || typeof d !== 'object' || ( d.v !== 1 && d.v !== 2 ) || ! ok( d.L ) || ! ok( d.s ) ) return null;
+    const start = { L: d.L, s: d.s };
+    if ( d.v === 2 && d.h && typeof d.h === 'object' && ! Array.isArray( d.h ) ) start.heavy = d.h;
+    if ( d.v === 2 && Array.isArray( d.u ) ) start.useless = { scale: d.u[ 0 ], level: d.u[ 1 ] };
+    return start;
+  } catch ( e ) { return null; }
+}
+const savedDetail = ( () => { try { return readDetail( localStorage.getItem( DETAIL_KEY ) ); } catch ( e ) { return null; } } )();
+const state = { ...prefs, level: firstModel( null, SELFTEST, savedDetail, [] ) };
 const urlOverrides = {
   lang: oneOf( params.get( 'lang' ), [ 'vi', 'en' ] ),
   look: oneOf( params.get( 'look' ), [ 'natural', 'coded' ] ),
@@ -69,6 +91,28 @@ const urlOverrides = {
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
 };
 for ( const [ k, v ] of Object.entries( urlOverrides ) ) if ( v !== null ) state[ k ] = v;
+// automatic detail is on unless level= in the address pins a level, or the self-test runs (it
+// pins Medium unless level= says otherwise)
+let auto = ! urlOverrides.level && ! SELFTEST;
+// The crash guard (js/guard.js): a level that ended the page on an earlier visit is left alone
+// for a while. Off, completely, with level= in the address (the owner's level= must always work)
+// and in the self-test (its own cases switch it on through a test hook).
+const storageOf = ( name ) => { try { return window[ name ]; } catch ( e ) { return null; } };
+const guard = new Guard( { on: ! urlOverrides.level && ! SELFTEST, local: storageOf( 'localStorage' ), session: storageOf( 'sessionStorage' ),
+  warn: ( text ) => console.warn( text ) } );
+guard.start();
+// The first model: Low when the device ended at Low last time, else Medium; a level= in the
+// address wins (the guard is then off); then the richest level the guard allows that is not
+// richer than that, else the poorest allowed level above it; null when no level is allowed (the
+// guard's card). off: the levels not allowed in this visit. The inline script in index.html
+// chooses the same way (the self-test compares the two).
+function firstModel( urlLevel, selftest, detailStart, off ) {
+  if ( urlLevel ) return urlLevel;
+  const base = ! selftest && detailStart?.L === 0 ? 'low' : 'medium';
+  return selftest ? base : firstLevel( base, off );
+}
+state.level = firstModel( urlOverrides.level, SELFTEST, savedDetail, guard.on ? guard.off : [] );
+const DETAIL_LOG = params.get( 'detail' ) === 'log';
 // Saves only the setting the user just changed (URL presets stay out of storage).
 const save = ( key ) => {
   if ( SELFTEST || ! key ) return;
@@ -77,7 +121,7 @@ const save = ( key ) => {
 };
 
 const timings = { moduleStart: performance.now() };
-let manifest, viewer;
+let manifest, viewer, governor;
 const results = [];
 let busy = false;
 
@@ -88,6 +132,10 @@ start().catch( ( e ) => {
 } );
 
 async function start() {
+  // no level is allowed (the 3D model ended the page on earlier visits): the guard's own card with
+  // its "Try again now" button (the inline script has shown it already, without downloading
+  // anything), and nothing else runs
+  if ( ! state.level ) { window.__skullFail?.( 'the 3D model ended the page on earlier visits', 'guard' ); return; }
   if ( S.failed ) return; // the watchdog already showed the "no 3D" card
   // shot=WxH pins the app to a fixed CSS size (headless screenshots resize the
   // viewport just before capture without running scripts, which would stretch the canvas)
@@ -118,6 +166,7 @@ async function start() {
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
+      keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
   } catch ( e ) {
     window.__skullFail?.( 'WebGL 2 context could not be created: ' + ( e && e.message ) );
@@ -135,12 +184,19 @@ async function start() {
     const x = parseFloat( params.get( k ) );
     if ( Number.isFinite( x ) ) { shared[ u ].value = x; viewer.pinned.add( u ); }
   }
-  window.skullApp = { viewer, manifest, state, setLevel, setLook, setOutlines, results, timings, tipsReady };
+  startGovernor( SELFTEST ? null : savedDetail );
+  window.skullApp = { viewer, manifest, state, setLevel, setLook, setOutlines, results, timings, tipsReady, version: VERSION, pickFromList, setPartsOpen,
+    detail: { get governor() { return governor; }, get auto() { return auto; }, setAuto, apply: applyDetail, get saved() { return savedKey; },
+      restart: ( text ) => { startGovernor( readDetail( text ) ); applyDetail( 'restart' ); return governor.snapshot(); },
+      guard: guardHook } };
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
   viewer.setOutlines( state.outlines );
   viewer.on( 'select', onSelect );
-  viewer.on( 'visibility', () => ui.refreshPartsList( manifest, viewer ) );
+  // the free area is measured again only when the card's line under the buttons changed its form:
+  // a measurement here, in the middle of a click's changes to the page, costs a forced layout
+  viewer.on( 'visibility', () => { ui.refreshPartsList( manifest, viewer ); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
+  wireDetail();
   let lostTimer = 0;
   viewer.on( 'context', ( c ) => {
     clearTimeout( lostTimer );
@@ -150,6 +206,7 @@ async function start() {
       lostTimer = setTimeout( () => ui.notice( t( 'context_failed' ), 0, { label: t( 'reload' ), fn: () => location.reload() } ), 6000 );
     } else ui.notice( t( 'context_restored' ), 2500 );
     refreshSpeedFacts();
+    syncGuard(); // nothing is drawn while the context is lost: the proving waits for it
   } );
   viewer.on( 'fallback', () => { ui.notice( t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   viewer.on( 'firstframe', ( tm ) => {
@@ -159,6 +216,18 @@ async function start() {
     showHint();
     refreshSpeedFacts();
   } );
+  // frame-rate readout (bottom left corner): the viewer reports about twice a second while the
+  // model moves and once more when the movement is over; fps=0 in the address hides it
+  const fpsEl = $( 'fps' );
+  if ( fpsEl && params.get( 'fps' ) === '0' ) fpsEl.hidden = true;
+  else if ( fpsEl ) {
+    let fpsText = '';
+    viewer.on( 'fps', ( f ) => {
+      const s = f.fps > 0 ? Math.round( f.fps ) + ' fps' : '\u2013 fps';
+      if ( s !== fpsText ) { fpsText = s; fpsEl.textContent = s; }
+      fpsEl.classList.toggle( 'live', !! f.live );
+    } );
+  }
   wireControls();
   wirePointer();
   applyPanelPresets();
@@ -169,6 +238,7 @@ async function start() {
     await loadLevel( state.level, early );
   } finally { lock( false ); }
   applyViewPresets();
+  applyDetail( 'start' );
 
   if ( SELFTEST ) {
     const { runSelfTest } = await import( './selftest.js' );
@@ -181,10 +251,19 @@ async function start() {
 // ---- level loading ----
 // The caller holds the lock (busy), so a run of several loads stays locked throughout.
 async function loadLevel( level, early ) {
+  // the background load of the same level is still busy: wait for it (one download, one parse)
+  if ( loads[ level ]?.busy ) await loads[ level ].p.catch( () => {} );
+  // a level kept in memory comes back at once: no download, no parsing, no progress bar
+  if ( viewer.show( level ) ) { state.level = level; syncControls(); refreshSpeedFacts(); return; }
   ui.setProgress( 0.02 );
   try {
     const dl = await viewer.download( level, ( f ) => ui.setProgress( 0.02 + f * 0.93 ), early );
-    const info = await viewer.install( level, dl );
+    // the crash guard's marker is set just before a parse (install parses unless the level is in
+    // memory) and follows what is on screen afterwards
+    const parses = ! viewer.loaded( level );
+    if ( parses ) guard.parsing( level );
+    let info;
+    try { info = await viewer.install( level, dl ); } finally { if ( parses ) guard.parsed( level ); }
     state.level = level;
     timings.downloadMs = info.downloadMs;
     timings.parseMs = info.parseMs;
@@ -195,25 +274,263 @@ async function loadLevel( level, early ) {
     refreshSpeedFacts();
   }
 }
-async function setLevel( level ) {
-  if ( ! LEVELS.includes( level ) || level === viewer.level || busy ) return;
+// Pins that level (automatic detail off) and loads it with the progress bar. pin false: the
+// retry after a failed first load, which leaves automatic detail as it was.
+async function setLevel( level, pin = true ) {
+  if ( ! LEVELS.includes( level ) ) return;
+  if ( pin && auto ) setAuto( false );
+  if ( level === viewer.level || busy ) return;
   const first = ! viewer.level;
   lock( true );
   try {
     await loadLevel( level );
-    if ( first ) applyViewPresets();
+    if ( first ) { applyViewPresets(); applyDetail( 'start' ); }
   } catch ( e ) {
     showLoadError( level, e );
   } finally { lock( false ); }
 }
 function showLoadError( level, e ) {
   console.warn( 'load failed', e );
-  ui.notice( t( 'load_error' ), 0, { label: t( 'retry' ), fn: () => { ui.notice( '', 1 ); setLevel( level ); } } );
+  ui.notice( t( 'load_error' ), 0, { label: t( 'retry' ), fn: () => { ui.notice( '', 1 ); setLevel( level, ! auto ); } } );
 }
 function lock( on ) {
   busy = on;
-  document.querySelectorAll( '#detail-seg button' ).forEach( ( b ) => { b.disabled = on; } );
   [ 'btn-run', 'btn-runall' ].forEach( ( id ) => { $( id ).disabled = on; } );
+}
+
+// ---- automatic detail ----
+// The governor (detail.js) decides the level L and the moving picture size s from the measured
+// frame rate of real movement; this part shows what it decided, loads levels in the background
+// (no progress bar, no message: nothing is shown on screen) and feeds it the meter's windows.
+let lastShowAt = 0; // when a level was last put on screen (show or install)
+// Movement measured (ms) still to be left out after the page started, a level was parsed or put
+// on screen, or the picture came to rest (every movement that follows a rest): the first frames
+// of movement after that are often slow for reasons that have nothing to do with drawing (memory
+// being tidied up, code warming up); seen in tests as about half a second of frames at half
+// speed. Such a start would make a reduction look helpful.
+const SETTLE_MS = 1500;
+let settleLeft = SETTLE_MS;
+let quietUntil = 0; // no windows before this time (the page was hidden)
+let speedRunning = false; // the developer speed test is running
+let savedKey = ''; // the text saved last (in the self-test: the text that would have been saved)
+let shownKey = ''; // which parts are shown, to tell a real change of the set
+let preloaded = false;
+const loads = {}; // level -> { busy, p (the load in progress), fails, timer, unavailable }
+const restWaiters = [];
+const detailLog = ( text ) => { if ( DETAIL_LOG ) console.log( 'detail page: ' + text ); };
+// What is kept for the next visit: the state and the counts of the governor's marks.
+const detailText = () => {
+  const v = governor.snapshot().save;
+  return JSON.stringify( { v: 2, L: v.L, s: v.s, h: v.heavy, u: [ v.useless.scale, v.useless.level ] } );
+};
+
+// A new governor from a saved state (null: as on a first visit). Also used by the self-test
+// (skullApp.detail.restart) to start from a given saved text, as a reload would.
+function startGovernor( start ) {
+  const tri = ( n ) => manifest.levels[ n ]?.triangles;
+  governor = new DetailGovernor( {
+    triangles: { low: tri( 'low' ), medium: tri( 'medium' ), full: tri( 'full' ) },
+    start,
+    log: DETAIL_LOG ? ( text ) => console.log( text ) : null,
+  } );
+  // the levels the crash guard does not allow in this visit (banned, or held back by a ban of a
+  // poorer level) cannot be had; the text noted as saved is taken after this, so that alone never
+  // writes the governor's saved state
+  for ( const name of guard.on ? guard.off : [] ) governor.setAvailable( name, false, performance.now() );
+  savedKey = detailText();
+}
+
+function wireDetail() {
+  viewer.on( 'level', ( e ) => {
+    lastShowAt = performance.now();
+    settleLeft = SETTLE_MS;
+    viewer.fpsMeter.drop(); // what is drawn has just changed
+    state.level = e.level;
+    syncControls();
+    refreshSpeedFacts();
+    syncGuard();
+  } );
+  viewer.on( 'rest', () => {
+    // the picture is at rest: the first second and a half of the next movement is left out too
+    // (after a rest the device may be slower, clocked down, or faster, cooler, for a second or two;
+    // the stages of a judgement would hold different numbers of such starts). A drag that begins
+    // while the picture still glides is the same movement: no rest came in between.
+    settleLeft = SETTLE_MS;
+    // work that waits for rest (a parse of a level loaded in the background)
+    while ( restWaiters.length ) restWaiters.shift()();
+    if ( ! preloaded && timings.firstFrame && performance.now() - timings.firstFrame >= 2000 ) preloadFull();
+    applyDetail( 'rest' );
+  } );
+  viewer.on( 'fps', onWindow );
+  viewer.on( 'firstframe', () => {
+    // Full in memory soon after the start: at the first rest 2 s after the first frame, or after
+    // 2.5 s without any movement
+    setTimeout( () => { if ( ! viewer.moving ) preloadFull(); }, 2500 );
+  } );
+  document.addEventListener( 'visibilitychange', () => {
+    // a hidden page draws nothing: what the meter holds is not a frame time, and the first
+    // movements after coming back are often slow for other reasons (nothing was drawn while it
+    // was hidden: that is a rest, so the settle time starts again too)
+    viewer.fpsMeter.drop();
+    if ( ! document.hidden ) { quietUntil = performance.now() + 1000; settleLeft = SETTLE_MS; }
+    syncGuard(); // hidden: the marker is cleared (a page that dies in the background is not the level's fault)
+  } );
+  // the page is left (reload, close, another address, the back-forward cache): the marker is
+  // cleared, so only a page that dies keeps it; back from the cache: as on becoming visible
+  window.addEventListener( 'pagehide', () => { pageGone = true; syncGuard(); } );
+  window.addEventListener( 'pageshow', () => { pageGone = false; syncGuard(); } );
+}
+
+// ---- crash guard (js/guard.js) ----
+let pageGone = false; // between pagehide and pageshow
+// Tells the guard what is on screen: the level, the share of the whole model's triangles shown at
+// that level (none while the WebGL context is lost: nothing is drawn, so nothing is proved; the
+// marker stays), and whether the page can be seen.
+function syncGuard() {
+  if ( ! guard.on || ! viewer ) return;
+  const lv = viewer.level || null;
+  const total = lv ? manifest.levels[ lv ]?.triangles : 0;
+  const drawn = viewer.contextLost <= viewer.contextRestored;
+  guard.screen( lv, total && drawn ? viewer.shownTriangles()[ lv ] / total : 0, ! document.hidden && ! pageGone );
+}
+// For tests: the state ({ ok, bad, risk, ... }), the proving time, the first model the page would
+// choose for given stored texts (the inline script's own choice is window.__skull.guard.pick),
+// and a switch that turns the guard on for the self-test's own cases only.
+const guardHook = {
+  state: () => guard.state(),
+  get proveMs() { return guard.proveMs; },
+  set proveMs( ms ) { guard.proveMs = ms; },
+  first: ( detailText, guardText, now, urlLevel = null, selftest = false ) => {
+    const on = ! urlLevel && ! selftest;
+    return firstModel( urlLevel, selftest, readDetail( detailText ), on ? offAt( readGuard( guardText, now ), now ) : [] );
+  },
+  test: ( on ) => { guard.setOn( on ); syncGuard(); return guard.state(); },
+};
+
+function atRest() {
+  return new Promise( ( resolve ) => { if ( ! viewer.moving ) resolve(); else restWaiters.push( resolve ); } );
+}
+
+function preloadFull() {
+  if ( preloaded || ! auto ) return;
+  preloaded = true;
+  // not on a data saver, and not when the device ended at Low last time (the slowest devices,
+  // where Full would mostly cost memory): Full is then loaded only when it is wanted (applyDetail)
+  if ( navigator.connection?.saveData || savedDetail?.L === 0 || guard.isOff( 'full' ) ) return;
+  loadInBackground( 'full' );
+}
+
+// One measured window of real movement goes to the governor, when it can say something about
+// the governor's own state.
+function onWindow( f ) {
+  if ( ! auto || ! governor || ! f.fresh || document.hidden || speedRunning ) return;
+  const now = performance.now();
+  if ( now < quietUntil || viewer.stressCount !== 1 || ! viewer.treesReady || now - lastShowAt < 800 ) return;
+  if ( settleLeft > 0 ) { settleLeft -= f.ms; return; }
+  const changed = governor.window( {
+    fps: Number.isFinite( f.steady ) && f.steady > 0 ? f.steady : f.fps, ms: f.ms,
+    level: viewer.level, scale: viewer.moveScale, shown: viewer.shownTriangles(), refresh: viewer.fpsMeter.refresh, now,
+  } );
+  saveDetail();
+  if ( changed ) applyDetail( 'governor' );
+}
+
+// The set of shown parts changed: what was measured no longer applies.
+function onShownChanged() {
+  const key = [ ...viewer.parts.values() ].map( ( p ) => ( p.hidden ? 0 : 1 ) ).join( '' );
+  if ( key === shownKey ) return;
+  shownKey = key;
+  if ( ! auto || ! governor ) return;
+  governor.shownChanged( performance.now() );
+  saveDetail();
+  applyDetail( 'visibility' );
+}
+
+// The governor's state and the counts of its marks, saved when they changed and the governor is
+// settled (NORMAL mode: never half-way through a judgement); never while a level is pinned. The
+// self-test stores nothing: it only notes the text (skullApp.detail.saved).
+function saveDetail() {
+  if ( ! auto || ! governor || governor.mode !== 'normal' ) return;
+  const text = detailText();
+  if ( text === savedKey ) return;
+  savedKey = text;
+  if ( SELFTEST ) return;
+  try { localStorage.setItem( DETAIL_KEY, text ); } catch ( e ) { /* private mode */ }
+}
+
+// Shows what the governor decided: the moving picture size, and the level wanted for the parts
+// shown (from memory; a level not yet loaded is loaded in the background first).
+function applyDetail( reason ) {
+  if ( ! auto || ! governor || ! viewer?.level || speedRunning ) return;
+  if ( viewer.moveScale !== governor.scale ) {
+    viewer.moveScale = governor.scale;
+    viewer.fpsMeter.drop();
+    detailLog( 'moving picture x' + governor.scale + ' (' + reason + ')' );
+    syncControls();
+  }
+  const want = governor.wanted( viewer.shownTriangles() );
+  if ( want === viewer.level || guard.isOff( want ) ) return;
+  if ( ! viewer.loaded( want ) ) { loadInBackground( want ); return; }
+  // poorer, or what is shown changed: at once; richer (asked for by the governor, or a level that
+  // has just been loaded): at rest, so a movement never stutters for it
+  const poorer = LEVELS.indexOf( want ) < LEVELS.indexOf( viewer.level );
+  if ( ! poorer && reason !== 'visibility' && viewer.moving ) return; // the next 'rest' comes back here
+  const from = viewer.level;
+  viewer.show( want );
+  detailLog( 'shows ' + want + ' (was ' + from + ', ' + reason + ')' );
+}
+
+// Download and parse a level without a word on screen. One load per level at a time; a failure
+// is tried again after 5 s, 20 s and 60 s; after the third the governor no longer wants it.
+function loadInBackground( name ) {
+  // a level the crash guard does not allow in this visit is never downloaded
+  if ( guard.isOff( name ) ) return;
+  const L = loads[ name ] ||= { busy: false, fails: 0, timer: 0, unavailable: false };
+  if ( L.busy || L.timer || viewer.loaded( name ) ) return;
+  L.busy = true;
+  detailLog( 'loading ' + name + ' in the background' );
+  // kept, so that a pinned load of the same level (loadLevel) waits for it instead of downloading
+  // the file a second time
+  L.p = ( async () => {
+    const dl = await viewer.download( name );
+    await atRest();
+    // the parse counts for the crash guard (the preload of Full included): marked while it runs,
+    // and for 2 s after it while the level is not on screen
+    if ( viewer.loaded( name ) ) return;
+    guard.parsing( name );
+    try { await viewer.prepare( name, dl ); } finally { guard.parsed( name ); }
+  } )();
+  L.p.then( () => {
+    L.busy = false;
+    L.fails = 0;
+    settleLeft = SETTLE_MS;
+    if ( L.unavailable ) { L.unavailable = false; governor.setAvailable( name, true, performance.now() ); }
+    detailLog( name + ' loaded' );
+    applyDetail( 'loaded' );
+  }, ( e ) => {
+    L.busy = false;
+    L.fails ++;
+    console.warn( 'detail: background load of ' + name + ' failed (' + L.fails + ')', e );
+    if ( L.fails === 3 && ! L.unavailable ) {
+      L.unavailable = true;
+      if ( governor.setAvailable( name, false, performance.now() ) ) applyDetail( 'unavailable' );
+      saveDetail();
+    }
+    const wait = [ 5000, 20000, 60000 ][ L.fails - 1 ];
+    if ( wait ) L.timer = setTimeout( () => { L.timer = 0; loadInBackground( name ); }, wait );
+  } );
+}
+
+// Automatic detail on, or off: off pins the level now on screen, with the full moving picture.
+function setAuto( on ) {
+  auto = !! on;
+  if ( auto ) {
+    applyDetail( 'auto' );
+  } else if ( viewer ) {
+    if ( viewer.moveScale !== 1 ) { viewer.moveScale = 1; viewer.fpsMeter.drop(); }
+    if ( viewer.level ) state.level = viewer.level;
+  }
+  syncControls();
 }
 
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
@@ -222,7 +539,6 @@ function applyTheme() { document.documentElement.setAttribute( 'data-theme', sta
 
 // ---- controls ----
 function syncControls() {
-  ui.setPressed( 'detail-seg', 'level', state.level );
   ui.setPressed( 'look-seg', 'look', state.look );
   ui.setPressed( 'lang-seg', 'lang', state.lang );
   ui.setPressed( 'stress-seg', 'stress', viewer ? viewer.stressCount : 1 );
@@ -230,14 +546,17 @@ function syncControls() {
   const bg = t( 'background' ) + ': ' + t( state.theme );
   $( 'btn-theme' ).setAttribute( 'aria-label', bg );
   $( 'btn-theme' ).title = bg;
+  // developer read-out (dev=1): version · auto or pinned · level · triangles · moving picture size
   const tris = viewer?.levelTriangles;
   const loc = getLang() === 'vi' ? 'vi-VN' : 'en-GB';
-  $( 'tri-count' ).textContent = tris ? `${ t( 'detail_' + state.level ) } · ${ tris.toLocaleString( loc ) } ${ t( 'triangles' ) }` : '';
+  const bits = VERSION ? [ 'v' + VERSION ] : [];
+  bits.push( auto ? 'auto' : 'pinned' );
+  if ( tris ) bits.push( t( 'detail_' + state.level ), `${ tris.toLocaleString( loc ) } ${ t( 'triangles' ) }`, 'moving x' + ( viewer?.moveScale ?? 1 ) );
+  $( 'tri-count' ).textContent = bits.join( ' · ' );
   document.title = SELFTEST && /SELFTEST/.test( document.title ) ? document.title : t( 'title' );
 }
 
 function wireControls() {
-  document.querySelectorAll( '#detail-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setLevel( b.dataset.level ) ) );
   document.querySelectorAll( '#look-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setLook( b.dataset.look ) ) );
   document.querySelectorAll( '#lang-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
     state.lang = b.dataset.lang; setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
@@ -246,13 +565,21 @@ function wireControls() {
     refreshSpeedFacts();
     requestAnimationFrame( () => updateInsets() );
   } ) );
-  document.querySelectorAll( '#views button' ).forEach( ( b ) => b.addEventListener( 'click', () => viewer.view( b.dataset.view ) ) );
+  // the views; "Reset" also brings every hidden part back
+  document.querySelectorAll( '#views button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
+    if ( b.classList.contains( 'reset' ) ) viewer.reset(); else viewer.view( b.dataset.view );
+  } ) );
   $( 'btn-outlines' ).addEventListener( 'click', () => setOutlines( ! state.outlines ) );
   $( 'btn-theme' ).addEventListener( 'click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save( 'theme' ); syncControls(); } );
   $( 'card-close' ).addEventListener( 'click', () => viewer.select( null ) );
   $( 'btn-hide' ).addEventListener( 'click', () => viewer.selected && viewer.hide( viewer.selected ) );
   $( 'btn-isolate' ).addEventListener( 'click', () => viewer.selected && viewer.isolate( viewer.selected ) );
   $( 'btn-showall' ).addEventListener( 'click', () => viewer.showAll() );
+  // the line under the buttons: opens the parts list at the selected part
+  $( 'keep-hint' ).addEventListener( 'click', () => {
+    if ( $( 'parts-list' ).hidden ) setPartsOpen( true );
+    if ( viewer.selected ) ui.scrollPartIntoView( viewer.selected );
+  } );
   // memory tip: More / Less; the choice carries over to the next part (and is saved)
   $( 'card-tip-toggle' ).addEventListener( 'click', () => {
     state.tipOpen = ! state.tipOpen;
@@ -304,6 +631,10 @@ function setSpeedOpen( open ) {
   updateInsets();
 }
 
+// A pick from the parts list brings the part back if it was hidden and selects it. While parts
+// are kept ("Only this" was used) it joins them and all the parts shown are framed together
+// (focusPart does that itself while keeping); otherwise the part is turned towards the user with
+// the whole skull in view.
 function pickFromList( id ) {
   const p = viewer.parts.get( id );
   if ( p?.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
@@ -314,10 +645,22 @@ function pickFromList( id ) {
 function onSelect( id, quiet ) {
   const part = id ? manifest.parts.find( ( p ) => p.id === id ) : null;
   ui.renderCard( manifest, part, state.tipOpen );
+  syncKeep();
   $( 'side' ).classList.toggle( 'has-card', !! part );
   ui.refreshPartsList( manifest, viewer );
   if ( id && ! quiet ) { ui.scrollPartIntoView( id ); hideHint(); }
   updateInsets();
+}
+
+// The card's line under the buttons follows what is shown; "Hide" is off while the selected part
+// is the only one shown (the screen must never become empty that way).
+// True when the line changed its form (see ui.renderKeepHint).
+function syncKeep() {
+  if ( ! viewer ) return false;
+  const formChanged = ui.renderKeepHint( manifest, viewer );
+  const sel = viewer.selected;
+  $( 'btn-hide' ).disabled = !! sel && ui.shownParts( manifest, viewer ) === 1 && ! viewer.parts.get( sel )?.hidden;
+  return formChanged;
 }
 
 // ---- pointer: tap to select, pen never orbits ----
@@ -352,7 +695,14 @@ function wirePointer() {
     const d = downs.get( e.pointerId );
     downs.delete( e.pointerId );
     if ( d && ! multi && d.button === 0 && e.timeStamp - d.t <= 300 && Math.hypot( e.clientX - d.x, e.clientY - d.y ) <= 8 ) {
-      if ( ! viewer.testing ) viewer.select( viewer.pick( e.clientX, e.clientY ) );
+      // only a part changes the selection: a tap on empty space (often a slip while turning the
+      // model) keeps the part and its card; the card's X (or Escape) closes it. A tap that moved
+      // a pixel or two is still a tap: it picks where it went down, seen as it was then, and the
+      // viewer puts back the framing (and a flight) it held.
+      if ( ! viewer.testing ) {
+        const id = viewer.tap( d.x, d.y );
+        if ( id ) viewer.select( id );
+      }
     }
     if ( ! downs.size ) multi = false;
   } );
@@ -364,6 +714,7 @@ function wirePointer() {
 }
 
 // ---- layout: keep the skull in the middle of the free area ----
+const lastSize = { w: 0, h: 0 }; // the app's size at the last call
 function updateInsets( animate = true ) {
   const app = $( 'app' ).getBoundingClientRect();
   const W = app.width, H = app.height;
@@ -371,6 +722,9 @@ function updateInsets( animate = true ) {
   const barB = Math.round( $( 'topbar' ).getBoundingClientRect().bottom - app.top );
   document.documentElement.style.setProperty( '--bar-b', barB + 'px' );
   if ( ! viewer ) return;
+  // the window's resize event comes before the canvas' own resize observer: take the new canvas
+  // size first, so a turned iPad is framed for its new shape (returns at once when unchanged)
+  viewer.resize();
   const portrait = matchMedia( '(orientation: portrait) and (max-width: 1100px)' ).matches;
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? el.getBoundingClientRect() : null );
   const speed = rect( $( 'speed' ) );
@@ -390,10 +744,17 @@ function updateInsets( animate = true ) {
   }
   const prev = viewer.insets;
   viewer.setInsets( { left, right, top, bottom }, animate );
-  // a part framed from the list or select= stays framed when the free area changes (the card
-  // grows with "more", the tips arrive, the list opens, the iPad turns), until the user moves the camera
-  const changed = [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( prev[ k ] || 0 ) - viewer.insets[ k ] ) > 0.5 );
-  if ( changed && viewer.focusId && viewer.focusId === viewer.selected && ! viewer.testing && viewer.level ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
+  // a part framed from the list or select=, or the parts shown on their own ("Only this", and the
+  // parts added to it from the list), stay framed when the free area changes (the card grows with
+  // "more", the tips arrive, the list opens, the iPad turns) or the window changes shape with the
+  // same insets (a laptop window, an iPad in Split View), until the user moves the camera
+  const resized = W !== lastSize.w || H !== lastSize.h;
+  lastSize.w = W; lastSize.h = H;
+  const changed = resized || [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( prev[ k ] || 0 ) - viewer.insets[ k ] ) > 0.5 );
+  if ( changed && ! viewer.testing && viewer.level ) {
+    if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
+    else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
+  }
 }
 
 // ---- hint toast ----
@@ -462,7 +823,9 @@ function speedFacts() {
     [ 'GPU', String( v.gpuString() ) ],
     [ 'three.js', 'r' + THREE.REVISION ],
     [ 'Level', `${ v.level } (${ ( v.levelTriangles || 0 ).toLocaleString( 'en-GB' ) } triangles in the file)` ],
+    [ 'Detail', detailLine() ],
     [ 'Last frame', `${ v.lastInfo.triangles.toLocaleString( 'en-GB' ) } triangles drawn (outlines included), ${ v.lastInfo.calls } draw calls, ${ v.lastRenderMs.toFixed( 2 ) } ms in render` ],
+    [ 'Frame rate, moving', v.fpsMeter.value ? v.fpsMeter.value.toFixed( 1 ) + ' fps' + ( v.fpsMeter.live ? '' : ' (last movement)' ) : '-' ],
     [ 'Parts shown', `${ v.shownCount() } of ${ manifest.parts.length }` + ( v.stressCount > 1 ? `, ${ v.stressCount } copies` : '' ) ],
     [ 'First frame', timings.firstFrame ? ms( timings.firstFrame ) + ' after navigation start' : '-' ],
     [ 'Download', ms( timings.downloadMs ) + ( v.lastLoad ? ` (${ ( v.lastLoad.bytes / 1e6 ).toFixed( 2 ) } MB)` : '' ) ],
@@ -474,14 +837,47 @@ function speedFacts() {
     [ 'Previous visit', S.prevCrash ? 'ended unexpectedly' : 'closed normally' ],
   ];
 }
+// the governor's snapshot in one line
+function detailLine() {
+  if ( ! governor ) return '-';
+  const now = performance.now(), s = governor.snapshot( now );
+  const marks = [];
+  for ( const [ k, n ] of Object.entries( s.marks.strikes ) ) if ( n ) marks.push( 'strike ' + k );
+  for ( const [ k, m ] of Object.entries( s.marks.heavy ) ) if ( m?.active ) marks.push( 'heavy ' + k + ' ' + Math.ceil( ( m.until - now ) / 60000 ) + ' min' );
+  for ( const [ k, m ] of Object.entries( s.marks.useless ) ) if ( m?.active ) marks.push( k + ' useless ' + Math.ceil( ( m.until - now ) / 60000 ) + ' min' );
+  const off = Object.entries( s.available ).filter( ( [ , ok ] ) => ! ok ).map( ( [ k ] ) => k );
+  return `${ auto ? 'auto' : 'pinned' }, L ${ s.level }, moving x${ s.scale }, ${ s.mode }, evidence ${ ( s.evidenceMs / 1000 ).toFixed( 1 ) } s`
+    + ( marks.length ? ', ' + marks.join( ', ' ) : '' ) + ( off.length ? ', unavailable ' + off.join( ' ' ) : '' )
+    + `, in memory ${ LEVELS.filter( ( l ) => viewer.loaded( l ) ).join( ' ' ) }` + guardLine();
+}
+// the crash guard: the levels proved on this device, the ones left alone (days left), the marker
+function guardLine() {
+  if ( ! guard.on ) return ', guard off';
+  const g = guard.state(), now = Date.now();
+  const bad = Object.entries( g.bad ).filter( ( [ , b ] ) => b.until > now ).map( ( [ k, b ] ) => k + ' ' + Math.ceil( ( b.until - now ) / 86400000 ) + ' d' );
+  const held = g.off.filter( ( k ) => ! g.banned.includes( k ) );
+  return ', proved ' + ( g.ok.join( ' ' ) || 'none' ) + ( bad.length ? ', bad ' + bad.join( ' ' ) : '' ) + ( held.length ? ', held back ' + held.join( ' ' ) : '' )
+    + ( g.risk ? ', at risk ' + g.risk : '' );
+}
 function refreshSpeedFacts() {
   if ( ! viewer || $( 'speed' ).hidden ) return;
   ui.renderFacts( $( 'speed-facts' ), speedFacts() );
 }
 
 // One measurement; the caller holds the lock.
+// It runs with the full moving picture; the governor's picture size comes back afterwards.
 async function measure( moveSec = 6, restSec = 3 ) {
-  const r = await runSpeedTest( viewer, { moveSec, restSec, onStatus: ( s ) => { $( 'speed-status' ).textContent = s; } } );
+  const was = speedRunning;
+  speedRunning = true;
+  viewer.moveScale = 1;
+  let r;
+  try {
+    r = await runSpeedTest( viewer, { moveSec, restSec, onStatus: ( s ) => { $( 'speed-status' ).textContent = s; } } );
+  } finally {
+    speedRunning = was;
+    viewer.moveScale = auto && ! was ? governor.scale : 1;
+    viewer.fpsMeter.drop();
+  }
   results.push( r );
   ui.renderResults( results );
   $( 'speed-status' ).textContent = r.valid ? 'Done.' : 'Done, but animation frames stalled: this result is not valid (marked "timer").';
@@ -499,6 +895,7 @@ async function runAll() {
   if ( busy ) return;
   lock( true );
   const keep = { level: viewer.level, outlines: state.outlines };
+  speedRunning = true;
   try {
     for ( const level of LEVELS ) {
       await loadLevel( level );
@@ -513,7 +910,10 @@ async function runAll() {
     $( 'speed-status' ).textContent = 'Run all stopped: ' + ( e && e.message );
   } finally {
     setOutlines( keep.outlines, false );
-    try { if ( viewer.level !== keep.level ) await loadLevel( keep.level ); } catch ( e ) { showLoadError( keep.level, e ); }
+    speedRunning = false;
+    // automatic detail: the level the governor wants (from memory); pinned: the level as before
+    if ( auto ) { viewer.moveScale = governor.scale; applyDetail( 'speed test' ); }
+    else try { if ( viewer.level !== keep.level ) await loadLevel( keep.level ); } catch ( e ) { showLoadError( keep.level, e ); }
     lock( false );
   }
 }
