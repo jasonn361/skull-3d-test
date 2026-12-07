@@ -664,12 +664,14 @@ function wireControls() {
   } );
   viewer.on( 'apart', syncApart );
   railArrows = new RailArrows( {
-    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ) ],
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ), $( 'hint' ), $( 'notice' ) ],
     // the arrows went away with the keyboard focus: to the card's spread button, else the model
     focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
     homed: ( r ) => { sheetLeft = { at: performance.now(), top: r.top, bottom: r.bottom, left: r.left, right: r.right }; },
   } );
+  // a hint or a notice came or went (no frame is drawn for that): the arrows keep clear of it
+  for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( () => railArrows.layout() ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
   wireCard();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
   // (a search that hides that row stays, and nothing scrolls)
@@ -1512,12 +1514,16 @@ function applyViewPresets() {
     viewer.camera.lookAt( c.target );
     c.update();
   }
+  // spread=button: a selection does not spread by itself (the card's button alone does)
+  if ( params.get( 'spread' ) === 'button' ) viewer.spreadOnSelect = false;
   const sel = params.get( 'select' );
   if ( sel && viewer.parts.has( sel ) ) {
     const p = viewer.parts.get( sel );
     if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
     viewer.select( sel );
-    if ( params.get( 'apart' ) === '1' ) viewer.setApart( true, 0 ); // spread around it at once
+    // selecting spreads around the part (animated); apart=1: at once, apart=0: not spread
+    if ( params.get( 'apart' ) === '1' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); viewer.setApart( true, 0 ); }
+    else if ( params.get( 'apart' ) === '0' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); }
     // like picking from the list: turn the part towards the viewer (unless a view was asked for)
     if ( ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0 ); }
   }

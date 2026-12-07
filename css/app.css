@@ -208,11 +208,14 @@ button:disabled { opacity: 0.45; cursor: default; }
   will-change: transform;
 }
 :root[data-theme="light"] #rails button { box-shadow: inset 0 0 0 2px #0A78AA, var(--shadow); }
-#rails .rail-arrow { width: 48px; height: 48px; min-width: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: grab; }
+#rails .rail-arrow, #rails .rail-home { width: 48px; height: 48px; min-width: 48px; min-height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+#rails .rail-arrow { cursor: grab; }
 #rails .rail-arrow.held { cursor: grabbing; background: rgba(111, 211, 242, 0.3); }
 /* at the end of its rail: fainter, still 3:1 or more on both backgrounds (dark 5.1, light 3.75) */
 #rails .rail-arrow.end svg { opacity: 0.55; }
-#rails .rail-home { height: 44px; min-height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+/* "back in place": a small round button beside the arrow, the same size and look (a return arrow) */
+#rails .rail-home { cursor: pointer; }
+#rails .rail-home:active { background: rgba(111, 211, 242, 0.3); }
 #rails button[hidden] { display: none; }
 #card-tip { margin-top: 10px; }
 /* the quiet line under the buttons (how to keep several parts; opens the parts list); with the

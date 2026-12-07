@@ -154,17 +154,27 @@ export function touching( A, B ) {
 //   smaller of the two boxes, between gapMin and gapMax.
 // rail: how far the selected part may slide along its way out: railK x its half diagonal,
 //   between railMin and railMax; railClear more is opened in front of it; a rail shorter than
-//   railShort is not offered. railStep: the step of every sweep.
+//   railShort is not offered. railStep: the step of every sweep. railKeep: when the way out
+//   comes out shorter than this share of its full length, what stops it is sent further along
+//   it (the last push).
 // tolAbs, tolRel, tolCap: two parts collide when either has more surface cubes in the other
 //   than it has at home + tolAbs + the smaller of tolRel x that number and tolCap; counted
 //   twice, in any cube of the other and in the cubes inside it (see into()).
-// blockers: a way out that the page finds itself may have this many units standing in it
-//   (they are moved); with more in every direction the part is boxed in. A way out given in the
-//   data is taken whatever stands in it.
+// Every part gets a way out. The page compares the cube's 26 directions by the work of clearing
+//   them: the weight of the units that stand in the rail's length (they are moved aside along
+//   the way, as one block) times how far they must go, plus beyond x the weight of the units
+//   that stand further on (they hide the part), less viewK for a direction turned towards one
+//   of the usual views and outK for an outward one. The best `tries` are worked out in turn
+//   until one gives a rail. A way out given in the data is taken first, whatever stands in it.
+// hide0, hide1, wide: how enclosed a part is (see hidden): above hide0 the parts around it
+//   leave it by a wider gap, growing evenly to wide x the gap at hide1 and above; around it are
+//   then, besides the parts that touch it, its walls: the parts that at least the share `wall`
+//   of its lines meet first. look: about how many surface cubes are asked for that.
 // mid: a centre nearer than this to the midline is on it. scan: about how many surface cubes
 //   of the selected part are asked while directions are compared.
-export const RULES = { gapK: 0.5, gapMin: 0.004, gapMax: 0.010, railK: 1.2, railMin: 0.010, railMax: 0.024, railClear: 0.002, railShort: 0.006, railStep: 0.002,
-  tolAbs: 2, tolRel: 0.1, tolCap: 4, blockers: 0, mid: 0.001, scan: 400 };
+export const RULES = { gapK: 0.5, gapMin: 0.004, gapMax: 0.010, railK: 1.2, railMin: 0.010, railMax: 0.024, railClear: 0.002, railShort: 0.006, railStep: 0.002, railKeep: 0.6,
+  tolAbs: 2, tolRel: 0.1, tolCap: 4, mid: 0.001, scan: 400,
+  beyond: 0.25, viewK: 0.03, outK: 0.02, tries: 4, hide0: 0.8, hide1: 0.95, wide: 3, wall: 0.03, look: 240 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -192,8 +202,10 @@ for ( let x = - 1; x <= 1; x ++ ) for ( let y = - 1; y <= 1; y ++ ) for ( let z 
 //   there is no symmetry rule.
 // solidOf( id ): the part's solid (see buildSolid), or null when it has no shape yet.
 // up: the direction taken when nothing else gives one.
+// eyes: the directions from the region towards the camera in its usual views ( [ [ x, y, z ] ] ;
+//   the data's `views` come first); with a midline their mirror images count too.
 export class SpreadWorld {
-  constructor( parts, data, solidOf, up = [ 0, 1, 0 ] ) {
+  constructor( parts, data, solidOf, up = [ 0, 1, 0 ], eyes = [] ) {
     this.parts = new Map( parts.map( ( p ) => [ p.id, { id: p.id, c: p.c.slice(), min: p.min.slice(), max: p.max.slice(), R: 0.5 * len( sub( p.max, p.min ) ) } ] ) );
     this.solidOf = solidOf;
     this.up = up;
@@ -222,7 +234,18 @@ export class SpreadWorld {
       }
       for ( const [ a, b ] of [ ...this.twin ] ) if ( this.twin.get( b ) !== a ) this.twin.delete( a );
     }
+    this.eyes = [];
+    for ( const e of [ ...( Array.isArray( data.views ) ? data.views : [] ), ...( eyes || [] ) ] ) {
+      const u = Array.isArray( e ) && unit( e );
+      if ( ! u ) continue;
+      this.eyes.push( u );
+      if ( this.mid && u[ this.mid.axis ] !== 0 ) this.eyes.push( this.mirror( u ) );
+    }
     this._solid = new Map();
+    this._plans = new Map();
+    this._hidden = new Map();
+    this._walls = new Map();
+    this._all = null;
     this._home = new Map();
     this._near = new Map();
     this._scene = null;
@@ -239,8 +262,80 @@ export class SpreadWorld {
 
   solid( id ) {
     let s = this._solid.get( id );
-    if ( s === undefined ) { s = this.solidOf( id ) || null; if ( s ) this._solid.set( id, s ); }
+    if ( s === undefined ) { s = this.solidOf( id ) || null; if ( s ) { this._solid.set( id, s ); this._plans.clear(); this._hidden.clear(); this._all = null; } }
     return s || null;
+  }
+
+  // The plan around sel, kept: worked out once (see plan) and handed out again as long as the
+  // rules have not changed. The viewer makes them ahead, one at a time (unplanned), so that a
+  // selection finds its spread ready.
+  planned( sel ) {
+    const key = JSON.stringify( RULES );
+    if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._plansKey = key; }
+    let p = this._plans.get( sel );
+    if ( ! p ) { p = this.plan( sel ); if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p ); }
+    return p;
+  }
+
+  unplanned() { return this.missing().length ? [] : [ ...this.parts.keys() ].filter( ( k ) => ! this._plans.has( k ) ); }
+
+  // One grid for the whole region at home: in every cube the number (from 1) of the part that
+  // fills it.
+  _homeGrid() {
+    if ( this._all ) return this._all;
+    const h = VOX, pad = 2;
+    const lo = this.min.map( ( x ) => Math.floor( x / h ) - pad ), n = this.max.map( ( x, k ) => Math.floor( x / h ) - lo[ k ] + 1 + pad );
+    const g = new Uint16Array( n[ 0 ] * n[ 1 ] * n[ 2 ] ), nx = n[ 0 ], nxy = n[ 0 ] * n[ 1 ];
+    const index = new Map();
+    let pi = 0;
+    for ( const id of this.parts.keys() ) {
+      index.set( id, ++ pi );
+      const B = this.solid( id );
+      if ( ! B ) continue;
+      const bx = B.n[ 0 ], bxy = B.n[ 0 ] * B.n[ 1 ], c = B.cells;
+      const dx = B.lo[ 0 ] - lo[ 0 ], dy = B.lo[ 1 ] - lo[ 1 ], dz = B.lo[ 2 ] - lo[ 2 ];
+      for ( let i = 0; i < c.length; i ++ ) {
+        const q = c[ i ], iz = Math.floor( q / bxy ), r = q - iz * bxy, iy = Math.floor( r / bx ), ix = r - iy * bx;
+        g[ ix + dx + nx * ( iy + dy ) + nxy * ( iz + dz ) ] = pi;
+      }
+    }
+    return ( this._all = { g, lo, n, index } );
+  }
+
+  // How enclosed the part is, 0 to 1: of the straight lines from its surface cubes (about
+  // RULES.look of them) along the cube's 26 directions, the share that meets another part before
+  // it leaves the region, everything at home. A part that lies open on one side has about half
+  // of them shut; a part inside the region nearly all. walls( id ): the parts those lines meet
+  // first, each with its share of all the lines: [ [ id, share ] ], largest first.
+  walls( id ) { this.hidden( id ); return this._walls.get( id ) || []; }
+
+  hidden( id ) {
+    let hid = this._hidden.get( id );
+    if ( hid !== undefined ) return hid;
+    const A = this.solid( id );
+    if ( ! A || ! A.m ) return 0;
+    const first = new Map();
+    const { g, lo, n, index } = this._homeGrid(), me = index.get( id ), inv = 1 / VOX, nx = n[ 0 ], ny = n[ 1 ], nz = n[ 2 ], p = A.pts;
+    const d = 3 * Math.max( 1, Math.ceil( A.m / RULES.look ) );
+    let asked = 0, shut = 0;
+    for ( let i = 0, e = A.m * 3; i < e; i += d ) {
+      const x0 = p[ i ] * inv - lo[ 0 ], y0 = p[ i + 1 ] * inv - lo[ 1 ], z0 = p[ i + 2 ] * inv - lo[ 2 ];
+      for ( let k = 0; k < DIRS.length; k ++ ) {
+        const u = DIRS[ k ];
+        asked ++;
+        for ( let t = 0; ; t ++ ) {
+          const ix = Math.floor( x0 + u[ 0 ] * t ), iy = Math.floor( y0 + u[ 1 ] * t ), iz = Math.floor( z0 + u[ 2 ] * t );
+          if ( ix < 0 || ix >= nx || iy < 0 || iy >= ny || iz < 0 || iz >= nz ) break;
+          const c = g[ ix + nx * ( iy + ny * iz ) ];
+          if ( c && c !== me ) { shut ++; first.set( c, ( first.get( c ) || 0 ) + 1 ); break; }
+        }
+      }
+    }
+    hid = asked ? shut / asked : 0;
+    const ids = [ ...index.keys() ];
+    this._walls.set( id, [ ...first ].map( ( [ c, k ] ) => [ ids[ c - 1 ], k / asked ] ).sort( ( a, b ) => b[ 1 ] - a[ 1 ] ) );
+    this._hidden.set( id, hid );
+    return hid;
   }
 
   // the lists of touching parts that are still to be made (made ahead too, one at a time)
@@ -362,6 +457,116 @@ export class SpreadWorld {
     return met;
   }
 
+  // The spread goes on from where the parts stand now. pos: id -> offset now (the parts not in it
+  // are at home). The plan around sel (worked out at home, see plan) is added to those offsets,
+  // each unit by as much as it is not yet away from sel along its offset; `again`: it was added
+  // before (nothing is added a second time). sel itself stays where it is.
+  // Then, until nothing collides: of two parts that have come to collide, and of which one moved
+  // in this call, the one further from sel goes a step further away from the other and from sel,
+  // with the parts of its group that stand with it. A pair that stands as the plan around sel
+  // put it is not asked (the plan vouches for it). When that does not end, the plan around sel
+  // is laid out afresh around the place where sel stands (`fell`).
+  // The rails: the plan's, each as long as sel can slide from where it stands before the first
+  // touch; with none left, the longest of the cube's 26 directions; and, for a part that is off
+  // its home, one more straight back to it (`home`: true when the way is clear to the end).
+  // Returns { sel, to: id -> offset (every part off its home), rails: [ { dir, len, home? } ],
+  //   rest: the offset of sel, left: pairs still colliding, rounds, fell, base: the plan, ms }.
+  planFrom( sel, pos, again = false ) {
+    const t0 = now(), base = this.planned( sel ), step = RULES.railStep, zero = [ 0, 0, 0 ], S = this.parts.get( sel );
+    const ids = [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) );
+    const v = new Map(), ver = new Map(), moved = new Set();
+    const at = ( k ) => v.get( k ) || zero, bt = ( k ) => ( k === sel ? zero : base.to.get( k ) || zero );
+    const plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
+    const set = ( k, o ) => { v.set( k, o ); ver.set( k, ( ver.get( k ) || 0 ) + 1 ); moved.add( k ); };
+    for ( const [ k, o ] of pos ) if ( this.parts.has( k ) ) v.set( k, o.slice() );
+    const rest = at( sel ).slice();
+    // (a unit of the plan goes only as much further as it is not already away from sel along its
+    // offset, so that the parts do not wander off as one part after another is selected)
+    if ( ! again ) for ( const U of base.units ) {
+      const a = len( U.v ), d = a > 0 && mul( U.v, 1 / a );
+      if ( ! d ) continue;
+      let need = 0;
+      for ( const k of U.ids ) need = Math.max( need, a - dot( sub( at( k ), rest ), d ) );
+      need = Math.min( a, Math.ceil( need / step - 1e-9 ) * step );
+      if ( need > 0 ) for ( const k of U.ids ) if ( k !== sel ) set( k, plus( at( k ), need === a ? U.v : mul( d, need ) ) );
+    }
+    const cen = ( k ) => plus( this.parts.get( k ).c, at( k ) );
+    const vouched = ( a, b ) => len( sub( sub( at( a ), at( b ) ), sub( bt( a ), bt( b ) ) ) ) < 1e-9;
+    const seen = new Map();
+    const hit = ( a, b ) => {
+      if ( ! moved.has( a ) && ! moved.has( b ) ) return false;
+      const k = a + '|' + b, c = seen.get( k ), va = ver.get( a ) || 0, vb = ver.get( b ) || 0;
+      if ( c && c[ 0 ] === va && c[ 1 ] === vb ) return c[ 2 ];
+      const r = ! vouched( a, b ) && this.hits( a, at( a ), b, at( b ) );
+      seen.set( k, [ va, vb, r ] );
+      return r;
+    };
+    const first = () => { for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) if ( hit( ids[ i ], ids[ j ] ) ) return [ ids[ i ], ids[ j ] ]; return null; };
+    const far = new Map();
+    let rounds = 0, fell = false, pair = null;
+    for ( ; ( pair = first() ) && rounds < 400; rounds ++ ) {
+      const [ a, b ] = pair, cs = cen( sel );
+      const m = a === sel ? b : b === sel ? a : len( sub( cen( a ), cs ) ) >= len( sub( cen( b ), cs ) ) ? a : b, o = m === a ? b : a;
+      const d1 = unit( sub( cen( m ), cen( o ) ) ) || this.up, d2 = unit( sub( cen( m ), cs ) ) || d1;
+      const d = mul( unit( plus( d1, d2 ) ) || d1, step ), g = this.groupOf.get( m ), vm = at( m );
+      const go = g ? [ g.base, ...g.members ].filter( ( k ) => k !== sel && same( at( k ), vm ) ) : [ m ];
+      for ( const k of go ) set( k, plus( at( k ), d ) );
+      far.set( m, ( far.get( m ) || 0 ) + step );
+      if ( far.get( m ) > 0.08 ) { rounds = 400; break; }
+    }
+    if ( pair && first() ) {
+      // afresh, around the place where sel stands
+      fell = true;
+      v.clear();
+      for ( const k of ids ) { const o = plus( rest, bt( k ) ); if ( ! still( o ) ) v.set( k, o ); }
+      for ( const k of ids ) { ver.set( k, ( ver.get( k ) || 0 ) + 1 ); moved.add( k ); }
+    }
+    const left = [];
+    for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) if ( hit( ids[ i ], ids[ j ] ) ) left.push( [ ids[ i ], ids[ j ] ] );
+    // the rails, from where sel stands
+    const L = clamp( RULES.railK * S.R, RULES.railMin, RULES.railMax ), myGroup = this.groupOf.get( sel );
+    const slide = ( dir, most, given ) => {
+      for ( let t = step; t <= most + 1e-9; t += step ) {
+        const o = plus( rest, mul( dir, t ) );
+        for ( const k of ids ) {
+          if ( k === sel ) continue;
+          if ( vouched( sel, k ) && ( given && myGroup && k === myGroup.base || base.kind.get( k ) === 'out' && dot( dir, this.out.get( k ) || zero ) <= 1e-9 ) ) continue;
+          if ( this.hits( sel, o, k, at( k ) ) ) return t - step;
+        }
+      }
+      return Infinity;
+    };
+    const rails = [];
+    const measure = ( dir, given ) => { const f = slide( dir, L + step, given ) - step; return f >= RULES.railShort - 1e-9 ? { dir: dir.slice(), len: Math.min( L, f ) } : null; };
+    base.rails.forEach( ( r, i ) => { const m = measure( r.dir, i === 0 && base.way && base.way.given ); if ( m ) rails.push( m ); } );
+    if ( ! rails.length ) {
+      let best = null;
+      for ( const dir of DIRS ) { const m = measure( dir, false ); if ( m && ( ! best || m.len > best.len ) ) best = m; }
+      if ( best ) rails.push( best );
+    }
+    const back = len( rest );
+    if ( back >= 0.0005 ) {
+      const dir = mul( rest, - 1 / back ), f = slide( dir, back, false ), n = f === Infinity ? back : f - step;
+      if ( n >= Math.min( back, RULES.railShort ) - 1e-9 && n > 0 ) { rails.length = Math.min( rails.length, 1 ); rails.push( { dir, len: n, home: f === Infinity } ); } // (two arrows at most)
+    }
+    const to = new Map();
+    for ( const [ k, o ] of v ) if ( ! still( o ) ) to.set( k, o );
+    return { sel, to, rails, rest, left, rounds, fell, base, ms: now() - t0 };
+  }
+
+  // The part sel, moved by off, is in no other part as they stand (pos: id -> offset; the parts
+  // not in it are at home). Not asked: its own group's base, and the members of the group it is
+  // the base of (the data vouches for the sockets).
+  free( sel, off, pos ) {
+    const zero = [ 0, 0, 0 ], g = this.groupOf.get( sel );
+    for ( const k of this.parts.keys() ) {
+      if ( k === sel || ! this._solid.get( k ) ) continue;
+      if ( g && g === this.groupOf.get( k ) && ( g.base === sel || g.base === k ) ) continue;
+      if ( this.hits( sel, off, k, pos.get( k ) || zero ) ) return false;
+    }
+    return true;
+  }
+
   // The places of every part around the selected part sel.
   // 1. Units: a group of the data moves as one; when sel is its base, every member is on its own;
   //    when sel is a member, the others stay one unit.
@@ -370,15 +575,15 @@ export class SpreadWorld {
   //    up); a member around its own base goes along its own way out when the data gives one.
   //    Around a part on the midline a unit on the midline keeps to it, and mirrored units have
   //    mirrored directions. A unit only ever moves along its direction, by some distance.
-  // 3. Every unit that touches sel leaves it by the gap. Around a part that has its own way out
-  //    in the data nothing leaves by the gap: the part comes out along its rail instead, and only
-  //    what stands in that way moves.
-  // 4. The way out of sel: the data's, or the best of the cube's 26 directions (in the midline
-  //    plane for a part on it): fewest units in the way (to the edge of the region), then the
-  //    longest free start, then the most outward. With more than RULES.blockers units in the way
-  //    the part is boxed in and gets no rail. Every unit that stands in the rail's length
-  //    moves along the way out instead of its own direction, as a whole, as far as the sweep
-  //    needs and no further.
+  // 3. Every unit that touches sel leaves it by the gap, and by a wider gap the more enclosed sel
+  //    is (see hidden). Around a part that has its own way out in the data nothing leaves by the
+  //    gap: the part comes out along its rail instead, and only what stands in that way moves.
+  // 4. The way out of sel: the data's, or the cube's 26 directions (in the midline plane for a
+  //    part on it) in the order of the work of clearing them (see RULES), tried one after
+  //    another until one gives a rail. The units that stand in the rail's length move along the
+  //    way out instead of their own directions, together, as far as the sweep needs and no
+  //    further. The members that left the selected base are not moved: a direction they stand in
+  //    is not taken, and one that leads away from them is not asked against them.
   // 5. The ripple, in blocks. A block is a set of units with one offset: a unit that touches
   //    sel (or stands in the way out) leads its own. Until nothing collides, the first colliding
   //    pair, strongest first, is settled: a unit that stood still joins the block that ran into
@@ -390,11 +595,15 @@ export class SpreadWorld {
   //    unit goes back to its own place when it can, and around a part on the midline mirrored
   //    units end as mirror images.
   // 6. The rails: the way out, and one more free direction 60 to 120 degrees from it when there
-  //    is one, each as long as the selected part can slide before it touches anything.
+  //    is one, each as long as the selected part can slide before it touches anything. A unit
+  //    that still stops the way out too early is sent further along it, with everything it runs
+  //    into (the last push); when that cannot be, the next direction is tried.
   // Returns { to: id -> offset (moved parts only), kind: id -> 'near' | 'out' | 'way' | 'pushed',
-  //   units: [ { key, ids, v, kind, rank } ], rails: [ { dir, len } ], boxed: true when sel has
-  //   no way out, way: { dir, given, blockers } or null, left: pairs still colliding (none, as a
-  //   rule), rounds, ms: { near, way, ripple, rails } }.
+  //   units: [ { key, ids, v, kind, rank } ], rails: [ { dir, len } ], boxed: true when no
+  //   direction gave a rail (a part hooked into its neighbours every way), way: { dir, given,
+  //   blockers, tried: how many directions were worked out } or null, hidden: how enclosed sel
+  //   is, wide: the gap's factor, left: pairs still colliding (none, as a rule), rounds,
+  //   ms: { near, way, ripple, rails } }.
   plan( sel ) {
     const T = [ now() ];
     const S = this.parts.get( sel ), mid = this.onMid( sel ), zero = [ 0, 0, 0 ];
@@ -415,8 +624,10 @@ export class SpreadWorld {
     }
     for ( const k of this.parts.keys() ) if ( ! unitOf.has( k ) ) add( k, [ k ] );
     const A = this.solid( sel );
-    if ( ! A ) return { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, left: [], rounds: 0, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
+    if ( ! A ) return { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
     const myGroup = this.groupOf.get( sel ), myOut = this.out.get( sel ) || null;
+    // the more enclosed, the wider the gap
+    const hid = myOut ? 0 : Math.max( this.hidden( sel ), this.twin.has( sel ) ? this.hidden( this.twin.get( sel ) ) : 0 ), wide = 1 + ( RULES.wide - 1 ) * clamp( ( hid - RULES.hide0 ) / Math.max( 1e-9, RULES.hide1 - RULES.hide0 ), 0, 1 );
     // 2. directions
     const plain = ( U ) => {
       if ( myGroup && myGroup.base === sel && this.groupOf.get( U.key ) === myGroup && this.out.has( U.key ) ) { U.kind = 'out'; return this.out.get( U.key ); }
@@ -452,7 +663,16 @@ export class SpreadWorld {
       if ( myOut ) break; // a part with its own way out comes out along its rail: nothing leaves it
       dirOf( U );
       U.kind = U.kind || 'near'; U.rank = 1;
-      U.gap = clamp( RULES.gapK * Math.min( S.R, U.R ), RULES.gapMin, RULES.gapMax );
+      U.gap = Math.round( wide * clamp( RULES.gapK * Math.min( S.R, U.R ), RULES.gapMin, RULES.gapMax ) * 1e6 ) / 1e6;
+      put( U, U.gap );
+    }
+    // around an enclosed part its walls leave too, by the same rule
+    if ( wide > 1 ) for ( const [ k, share ] of this.walls( sel ) ) {
+      const U = unitOf.get( k );
+      if ( share < RULES.wall || U === me || U.rank === 1 ) continue;
+      dirOf( U );
+      U.kind = U.kind || 'near'; U.rank = 1; U.wall = true;
+      U.gap = Math.round( wide * clamp( RULES.gapK * Math.min( S.R, U.R ), RULES.gapMin, RULES.gapMax ) * 1e6 ) / 1e6;
       put( U, U.gap );
     }
     if ( mid ) for ( const U of units ) { // mirrored units take the same gap
@@ -481,42 +701,74 @@ export class SpreadWorld {
       for ( let t = step; t <= far + 1e-9; t += step ) if ( this.unitsHit( me, mul( dir, t ), U, v ) ) return t - step;
       return Infinity;
     };
-    let way = null, others = [];
     const scene = this._stamp( units, me );
-    if ( myOut ) way = { dir: myOut, given: true, met: this._scan( A, scene, myOut, reach, step ) };
-    else {
-      const outward = unit( sub( S.c, this.mc ) ) || this.up;
-      const tried = [];
+    // The directions the page finds itself, best first: the wholly free ones (nothing in them up
+    // to the edge of the region), the most outward first, then the others by the work of clearing
+    // them. A member that left the selected base is not moved: a direction it stands in is left
+    // out, one that leads away from it is not asked against it.
+    const weigh = ( U ) => { if ( U.w === undefined ) { U.w = 0; for ( const k of U.ids ) { const B = this.solid( k ); if ( B ) U.w += B.cells.length; } } return U.w; };
+    const scored = () => {
+      const outward = unit( sub( S.c, this.mc ) ) || this.up, list = [];
+      let total = 0;
+      for ( const U of units ) if ( U !== me ) total += weigh( U );
       for ( const dir of DIRS ) {
         if ( mid && dir[ this.mid.axis ] !== 0 ) continue;
         const met = this._scan( A, scene, dir, reach, step );
-        let free = reach;
-        for ( const t of met.values() ) free = Math.min( free, t );
-        tried.push( { dir, out: dot( dir, outward ), met, free } );
+        let must = 0, far = 0, first = reach, n = 0, bad = false;
+        for ( const [ ui, t ] of met ) {
+          const U = units[ ui ];
+          if ( U.kind === 'out' ) {
+            if ( dot( dir, U.dir ) <= 1e-9 ) { met.delete( ui ); continue; }
+            if ( t < reach ) { bad = true; break; }
+          }
+          n ++;
+          if ( t < reach ) { must += weigh( U ); if ( t < first ) first = t; } else far += weigh( U );
+        }
+        if ( bad ) continue;
+        let view = 0;
+        for ( const e of this.eyes ) view = Math.max( view, dot( dir, e ) );
+        const out = dot( dir, outward );
+        list.push( { dir, met, free: ! n, out, cost: ( must / total ) * ( reach - first ) / reach + RULES.beyond * far / total - RULES.viewK * view - RULES.outK * out } );
       }
-      tried.sort( ( a, b ) => a.met.size - b.met.size || b.free - a.free || b.out - a.out );
-      if ( tried.length && tried[ 0 ].met.size <= RULES.blockers ) {
-        way = tried[ 0 ];
-        others = tried.filter( ( t ) => t !== way && ! t.met.size && Math.abs( dot( t.dir, way.dir ) ) <= 0.5 + 1e-9 );
-      }
+      return list.sort( ( a, b ) => ( a.free ? 0 : 1 ) - ( b.free ? 0 : 1 ) || ( a.free ? b.out - a.out : a.cost - b.cost ) );
+    };
+    let cands = myOut ? [ { dir: myOut, given: true, met: this._scan( A, scene, myOut, reach, step ) } ] : scored(), all = ! myOut;
+    // a mirrored part first tries the mirror image of the way its twin took (the twin on the
+    // midline's far side is worked out on its own)
+    const tw = ! myOut && this.twin.get( sel );
+    if ( tw && S.c[ this.mid.axis ] < this.mid.at ) {
+      const other = this.planned( tw ), d = other.way && ! other.boxed ? this.mirror( other.way.dir ) : null;
+      const i = d ? cands.findIndex( ( c ) => len( sub( c.dir, d ) ) < 1e-6 ) : - 1;
+      if ( i > 0 ) cands.unshift( cands.splice( i, 1 )[ 0 ] );
     }
+    T.push( now() );
+    // the units as they stand now: every direction that is tried starts from here
+    const start = units.map( ( U ) => ( { v: U.v, a: U.a, dir: U.dir, rank: U.rank, kind: U.kind } ) );
+    const ms = { ripple: 0, rails: 0 };
+    const attempt = ( way ) => {
+    const T = [ now() ];
+    units.forEach( ( U, i ) => { const o = start[ i ]; U.v = o.v.slice(); U.a = o.a; U.dir = o.dir ? o.dir.slice() : null; U.rank = o.rank; U.kind = o.kind; U.joined = 0; } );
+    const others = way && ! way.given ? cands.filter( ( t ) => t !== way && t.free && Math.abs( dot( t.dir, way.dir ) ) <= 0.5 + 1e-9 ) : [];
     const blockers = [];
+    const train = [];
     if ( way ) {
-      // What stands in the rail's length moves along the way out, measured from its own place.
+      // What stands in the rail's length moves along the way out, all of it together and as far
+      // as the one that needs most, measured from its own place.
       // Along a way out given in the data the part's own unit is not asked: the data vouches for it.
+      let a = 0;
       for ( let ui = 0; ui < units.length; ui ++ ) {
         const U = units[ ui ], seen = way.met.has( ui ) && way.met.get( ui ) < reach;
         if ( U === me || U.kind === 'out' || ( way.given && myGroup && U.key === myGroup.base ) ) continue;
-        if ( ! seen ) continue;
+        // (a unit that has left by the gap and still stands in the way is looked at closely)
+        if ( ! seen && ( U.rank !== 1 || firstHit( way.dir, U, U.v, reach ) >= reach ) ) continue;
         const t0 = firstHit( way.dir, U, zero, reach );
-        U.dir = way.dir.slice();
-        if ( mid && ! way.given && this.onMid( U.key ) ) { U.dir[ this.mid.axis ] = 0; U.dir = unit( U.dir ) || this.up; }
-        put( U, Math.max( Math.ceil( ( reach - Math.min( t0, reach ) ) / step - 1e-9 ) * step, U.gap || 0 ) );
-        U.rank = 1; U.kind = 'way';
-        blockers.push( U.key );
+        a = Math.max( a, Math.ceil( ( reach - Math.min( t0, reach ) ) / step - 1e-9 ) * step, U.gap || 0 );
+        U.t0 = t0;
+        train.push( U );
       }
+      train.sort( ( p, q ) => p.t0 - q.t0 || p.d - q.d );
+      for ( const U of train ) { U.dir = way.dir.slice(); put( U, a ); U.rank = 1; U.kind = 'way'; blockers.push( U.key ); }
     }
-    T.push( now() );
     // 5. the ripple, in blocks
     const blocks = [];
     const block = ( dir, a, fixed, lead ) => { const B = { dir, a, v: mul( dir, a ), fixed, lead, order: blocks.length, train: null }; blocks.push( B ); return B; };
@@ -553,8 +805,10 @@ export class SpreadWorld {
       return true;
     };
     const outs = [];
+    // what stands in the way out is one block, led by the unit that is met first
+    if ( train.length && train[ 0 ].a > 0 ) { const B = block( train[ 0 ].dir, train[ 0 ].a, true, train[ 0 ] ); for ( const U of train ) { U.b = B; U.v = B.v; } }
     for ( const U of units.slice().sort( ( a, b ) => a.d - b.d ) ) {
-      if ( U.rank !== 1 || ! ( U.a > 0 ) ) continue;
+      if ( U.rank !== 1 || ! ( U.a > 0 ) || U.b ) continue;
       U.b = block( U.dir, U.a, U.kind !== 'near', U );
       U.v = U.b.v;
       if ( U.kind === 'out' ) outs.push( U );
@@ -563,8 +817,8 @@ export class SpreadWorld {
       let m = [ 0, 0, 0 ];
       for ( const U of outs ) m = [ m[ 0 ] + U.v[ 0 ] / outs.length, m[ 1 ] + U.v[ 1 ] / outs.length, m[ 2 ] + U.v[ 2 ] / outs.length ];
       if ( mid ) m[ this.mid.axis ] = 0;
-      const T = block( unit( m ) || this.up, len( m ), true, null );
-      for ( const U of outs ) U.b.train = T;
+      const C = block( unit( m ) || this.up, len( m ), true, null );
+      for ( const U of outs ) U.b.train = C;
     }
     const seen = new Map();
     // the members of the selected base leave it along the data's ways: they are not asked against
@@ -665,6 +919,67 @@ export class SpreadWorld {
         if ( clear( U ) && clear( W ) ) { U.kind = W.kind = null; U.rank = W.rank = Infinity; } else { U.v = a0; W.v = b0; }
       }
     }
+    T.push( now() );
+    // 6. the rails
+    const rails = [], stops = [], pushes = [];
+    // how far sel slides along dir before the first touch, and the unit it touches
+    const reachOf = ( dir ) => {
+      let far = L + step, stop = null;
+      for ( const U of units ) {
+        // along a way out given in the data the part's own unit is not asked: the data vouches
+        // for it; nor is a member that left the selected base, when the way leads away from it
+        if ( U === me || ( way.given && dir === way.dir && myGroup && U.key === myGroup.base ) || ( U.kind === 'out' && dot( dir, U.dir ) <= 1e-9 ) ) continue;
+        const t = firstHit( dir, U, U.v, far );
+        if ( t < far ) { far = t; stop = U; }
+      }
+      return { far, stop };
+    };
+    // The last push: the unit Q, and with it its mirror image around a part on the midline, goes
+    // by `more` further along the way out, and every unit that it would run into then goes with
+    // it by as much, as one block (so those that go keep their places to each other). False (and
+    // nothing moved) when one of them would run into the selected part, or is a member that left
+    // the selected base.
+    const push = ( Q, more ) => {
+      const d = mul( way.dir, more ), plus = ( U ) => [ U.v[ 0 ] + d[ 0 ], U.v[ 1 ] + d[ 1 ], U.v[ 2 ] + d[ 2 ] ];
+      const go = [ Q ], tk = mid && this.twin.get( Q.key ), W = tk && unitOf.get( tk );
+      if ( W && W !== Q && W.key === tk ) go.push( W );
+      for ( let i = 0; i < go.length; i ++ ) {
+        const X = go[ i ], vx = plus( X );
+        if ( X.kind === 'out' || this.unitsHit( X, vx, me, zero ) ) return false;
+        for ( const Y of units ) if ( Y !== me && ! go.includes( Y ) && this.unitsHit( X, vx, Y, Y.v ) ) go.push( Y );
+      }
+      for ( const X of go ) { X.v = plus( X ); if ( ! X.kind ) { X.kind = 'pushed'; X.rank = Math.min( X.rank, 2 ); } }
+      pushes.push( [ Q.key, more, go.length ] );
+      return true;
+    };
+    const measure = ( dir, mayPush ) => {
+      let m = reachOf( dir );
+      for ( let n = 0; mayPush && n < 6 && m.stop && m.far - step < RULES.railKeep * L - 1e-9; n ++ ) {
+        if ( ! push( m.stop, Math.ceil( ( L + step - m.far ) / step - 1e-9 ) * step ) ) break;
+        m = reachOf( dir );
+      }
+      if ( m.stop ) stops.push( [ m.stop.key, m.far ] );
+      const far = m.far - step; // one step short of the first touch
+      if ( far >= RULES.railShort - 1e-9 ) rails.push( { dir: dir.slice(), len: Math.min( L, far ) } );
+    };
+    if ( way ) {
+      measure( way.dir, true );
+      if ( rails.length && others.length ) measure( others[ 0 ].dir, false );
+      // after a last push: a unit that was only pushed goes back to its own place when it is
+      // clear there, also of the selected part all along its way out
+      if ( pushes.length && rails.length ) {
+        const inWay = ( Q ) => { for ( let t = step; t <= rails[ 0 ].len + step + 1e-9; t += step ) if ( this.unitsHit( me, mul( way.dir, t ), Q, Q.v ) ) return true; return false; };
+        for ( let again = true, n = 0; again && n < 3; n ++ ) {
+          again = false;
+          for ( const Q of units ) {
+            if ( Q === me || Q.kind !== 'pushed' || still( Q.v ) ) continue;
+            const was = Q.v;
+            Q.v = [ 0, 0, 0 ];
+            if ( clear( Q ) && ! inWay( Q ) ) { Q.kind = null; Q.rank = Infinity; Q.b = null; again = true; } else Q.v = was;
+          }
+        }
+      }
+    }
     for ( const U of units ) if ( U !== me && still( U.v ) ) { U.kind = U.rank === 1 ? U.kind : null; }
     const left = [];
     for ( let i = 0; i < units.length; i ++ ) {
@@ -673,31 +988,27 @@ export class SpreadWorld {
       }
     }
     T.push( now() );
-    // 6. the rails
-    const rails = [], stops = [];
-    const measure = ( dir ) => {
-      let far = L + step;
-      for ( const U of units ) {
-        // along a way out given in the data the part's own unit is not asked: the data vouches for it
-        if ( U === me || ( way.given && dir === way.dir && myGroup && U.key === myGroup.base ) ) continue;
-        const t = firstHit( dir, U, U.v, far );
-        if ( t < far ) { far = t; stops.push( [ U.key, t ] ); }
-      }
-      far -= step; // one step short of the first touch
-      if ( far >= RULES.railShort - 1e-9 ) rails.push( { dir: dir.slice(), len: Math.min( L, far ) } );
-    };
-    if ( way ) {
-      measure( way.dir );
-      if ( rails.length && others.length ) measure( others[ 0 ].dir );
-    }
-    T.push( now() );
+    ms.ripple += T[ 1 ] - T[ 0 ]; ms.rails += T[ 2 ] - T[ 1 ];
     const to = new Map(), kind = new Map();
     for ( const U of units ) {
       if ( U === me || still( U.v ) ) continue;
       for ( const k of U.ids ) { to.set( k, U.v.slice() ); kind.set( k, U.kind ); }
     }
-    return { sel, to, kind, units: units.filter( ( U ) => U !== me ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v, kind: U.kind, rank: U.rank } ) ), rails,
-      boxed: ! way, way: way ? { dir: way.dir, given: !! way.given, blockers } : null, stops, left, rounds,
-      ms: { near: T[ 1 ] - T[ 0 ], way: T[ 2 ] - T[ 1 ], ripple: T[ 3 ] - T[ 2 ], rails: T[ 4 ] - T[ 3 ] } };
+    return { sel, to, kind, units: units.filter( ( U ) => U !== me ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: U.rank, wall: !! U.wall } ) ), rails,
+      boxed: ! rails.length, way: way ? { dir: way.dir, given: !! way.given, blockers } : null, hidden: hid, wide, stops, pushes, left, rounds };
+    };
+    // one direction after another until one gives a rail; with none, the plain spread
+    let got = null, tried = 0;
+    for ( let i = 0; i < RULES.tries && ! got; i ++ ) {
+      if ( i >= cands.length && ! all ) { cands = cands.concat( scored() ); all = true; }
+      if ( i >= cands.length ) break;
+      tried ++;
+      const r = attempt( cands[ i ] );
+      if ( r.rails.length ) got = r;
+    }
+    if ( ! got ) got = attempt( null );
+    if ( got.way ) got.way.tried = tried;
+    got.ms = { near: T[ 1 ] - T[ 0 ], way: T[ 2 ] - T[ 1 ], ripple: ms.ripple, rails: ms.rails };
+    return got;
   }
 }

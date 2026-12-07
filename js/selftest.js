@@ -88,6 +88,10 @@ function readPixel( viewer, x, y ) {
 export async function runSelfTest( app ) {
   const { viewer, manifest } = app;
   const S = window.__skull;
+  // the stages select parts without spreading (as with spread=button in the address); the
+  // Spread apart cases check the default themselves, and it is back at the end
+  viewer.cancelApartSoon(); viewer.setApart( false, 0 );
+  viewer.spreadOnSelect = false;
   const out = { ok: true, failures: [], ua: navigator.userAgent, three: THREE.REVISION };
   const pre = document.getElementById( 'selftest' );
   // every stage starts with the parts unmoved: a spread is switched off at once
@@ -3062,6 +3066,7 @@ export async function runSelfTest( app ) {
   check( 'no console errors', ! out.consoleErrors.length );
   pre.textContent = JSON.stringify( out );
   pre.hidden = false;
+  viewer.spreadOnSelect = true;
   document.title = out.ok ? 'SELFTEST DONE' : 'SELFTEST FAIL';
   return out;
 }

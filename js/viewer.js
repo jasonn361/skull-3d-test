@@ -412,10 +412,12 @@ export class Viewer {
     // (part id -> Vector3, model metres; empty while off), the offsets on screen (cur), the
     // animation in progress and the value k on screen (u, the shading's uApart)
     this._ap = { on: false, id: null, to: new Map(), cur: new Map(), anim: null, u: 0, paths: new Map(), plan: null, computeMs: 0, solidMs: 0,
-      rails: [], rail: { i: - 1, t: 0 }, settled: false };
+      rails: [], rail: { i: - 1, t: 0 }, settled: false, rest: new THREE.Vector3(), applied: new Set() };
     // the region's own description for the spread (setSpreadData) and the solid model made from it
     this._spreadData = null;
     this._spreadWorld = null;
+    // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
+    this.spreadOnSelect = true;
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ) };
     for ( const def of manifest.parts ) {
@@ -939,9 +941,19 @@ export class Viewer {
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
     this.selected = id;
-    this._apartFollow(); // while spread: re-centred on the new part, or everything goes back
+    // spreadOnSelect (the default): a part selected is spread around at once; while spread, the
+    // parts stay where they are and the spread goes on around the new part (only "Put back"
+    // sends them home; with no part selected they stay too). Without it: re-centred, or back.
+    if ( ! this.spreadOnSelect ) this._apartFollow();
+    else if ( ! id ) this._apartDrop();
     this.applyColours();
     this.applyVisibility();
+    if ( id && this.spreadOnSelect ) {
+      // (before the bounds trees are there, it waits for them and for the preparation)
+      if ( ! this._ap.on ) { if ( this.canApart() ) { if ( this.treesReady ) this.setApartSoon(); else this._apartWait = id; } }
+      else if ( this.canApart() ) this._apartAim( id, this._apartMs( APART_MS ), true );
+      else this._apartDrop();
+    }
     this._pulseStart();
     this.requestRender();
     this.emit( 'select', id );
@@ -1168,7 +1180,11 @@ export class Viewer {
   // identity. The animation runs in the frame loop and counts as movement. Fitting measures the
   // parts where they will be when it has ended (the target offsets).
   // Rails: while spread and at rest, the selected part may slide along its way out (see rails,
-  // railTo, railStep, railHome). The slide is one more target offset, that of the selected part.
+  // railTo, railMove, railStep, railHome). The slide is one more target offset, that of the
+  // selected part.
+  // spreadOnSelect (the default): a selection spreads by itself, and the spread goes on from
+  // part to part (see select, _apartMore): the offsets stay and add up until "Put back"
+  // (setApart( false )), which alone sends every part home.
 
   // a part is selected and shown, at least one other part is shown, and no stress copies
   canApart() {
@@ -1213,20 +1229,30 @@ export class Viewer {
     const a = this._ap;
     if ( ! a.on && ! a.anim ) return;
     if ( shown < 2 ) this._apartAim( null, 0 );
-    else if ( a.on && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+    else if ( a.on && a.id && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+  }
+
+  // no part is selected any more while spread: every part stays where it is, without rails
+  _apartDrop() {
+    const a = this._ap;
+    if ( ! a.on || ! a.id ) return;
+    a.id = null; a.rails = []; a.rail = { i: - 1, t: 0 }; a.rest = new THREE.Vector3();
+    this.emit( 'apart', { on: true, id: null } );
+    this.emit( 'rails', this.railState );
   }
 
   // Aim the spread at the part id (null: back together), animated over ms from the offsets on
   // screen, or at once. 'apart' ( { on, id } ) when either changed.
-  _apartAim( id, ms ) {
+  _apartAim( id, ms, keep = false ) {
     const a = this._ap, on = !! id;
     if ( ! on && ! a.on ) {
       if ( ! a.anim && ! a.cur.size && a.u === 0 ) return; // nothing to put back
       if ( a.anim && ms > 0 ) return; // already on its way back
     }
     const changed = on !== a.on || ( on && id !== a.id );
-    a.to = on ? this._apartTargets( id ) : new Map();
-    if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); }
+    // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom)
+    a.to = on ? ( keep && a.on ? this._apartMore( id ) : this._apartTargets( id ) ) : new Map();
+    if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); }
     a.rail = { i: - 1, t: 0 };
     a.on = on;
     a.id = on ? id : null;
@@ -1317,14 +1343,36 @@ export class Viewer {
     const t0 = performance.now();
     for ( const k of W.missing() ) W.solid( k );
     const t1 = performance.now();
-    const plan = W.plan( id );
+    const plan = W.planned( id ); // (kept: made ahead by _solidsSoon, or here the first time)
     a.solidMs = t1 - t0;
     a.computeMs = performance.now() - t1;
     a.plan = plan;
     a.paths = plan.kind;
     a.rails = plan.rails.map( ( r ) => ( { dir: new THREE.Vector3().fromArray( r.dir ), len: r.len } ) );
+    a.rest = new THREE.Vector3();
+    a.applied = new Set( [ id ] );
     const out = new Map();
     for ( const [ k, v ] of plan.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
+    return out;
+  }
+
+  // The same while spread already: the plan around id is added to the offsets the parts have
+  // now (once for each part selected until "Put back"), id stays where it stands (also out on
+  // its rail), and what comes to collide is moved on. _ap.more: { left, rounds, fell, ms }.
+  _apartMore( id ) {
+    const a = this._ap, W = this._world();
+    for ( const k of W.missing() ) W.solid( k );
+    const pos = new Map();
+    for ( const [ k, v ] of a.to ) pos.set( k, v.toArray() );
+    const r = W.planFrom( id, pos, a.applied.has( id ) );
+    a.applied.add( id );
+    a.computeMs = r.ms;
+    a.plan = Object.assign( {}, r.base, { rails: r.rails, left: r.left, from: true, fell: r.fell, more: r.rounds } );
+    a.paths = r.base.kind;
+    a.rails = r.rails.map( ( x ) => ( { dir: new THREE.Vector3().fromArray( x.dir ), len: x.len, home: !! x.home } ) );
+    a.rest = new THREE.Vector3().fromArray( r.rest );
+    const out = new Map();
+    for ( const [ k, v ] of r.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
     return out;
   }
 
@@ -1335,6 +1383,7 @@ export class Viewer {
     this._spreadData = data && typeof data === 'object' ? data : null;
     this._spreadWorld = null;
     this._prepDone = false;
+    this._plansDone = false;
     if ( this._ap.on ) this._apartAim( this.canApart() ? this.selected : null, 0 );
     if ( this.treesReady ) this._solidsSoon(); // the solids are made again, ahead
   }
@@ -1384,10 +1433,21 @@ export class Viewer {
       let j = 0;
       while ( j < lists.length && performance.now() - s < ms && ( rush || j < 1 ) ) W.near( lists[ j ++ ] );
       if ( lists.length > j ) { setTimeout( step, 0 ); return; }
-      this._solidsBusy = false;
+      // then the plans, one part a slice: the one a "Spread apart" waits for first; the others
+      // while nothing moves, so that a selection finds its spread ready
       this._prepDone = true;
       this._planOnce( W );
-      if ( this._apartWait ) setTimeout( () => this._apartGo(), 0 );
+      const wait = this._apartWait, plans = W.unplanned();
+      if ( wait && plans.includes( wait ) ) { W.planned( wait ); setTimeout( step, 0 ); return; }
+      if ( wait ) setTimeout( () => this._apartGo(), 0 );
+      if ( plans.length ) {
+        if ( this.moving || wait ) { setTimeout( step, wait ? 60 : 300 ); return; }
+        W.planned( plans[ 0 ] );
+        setTimeout( step, 0 );
+        return;
+      }
+      this._solidsBusy = false;
+      this._plansDone = true;
     };
     setTimeout( step, this._apartWait ? 0 : 30 );
   }
@@ -1433,16 +1493,46 @@ export class Viewer {
   // offered, n: how many, i: the rail the part is out on (-1: at home), t: how far (metres) }.
   get rails() { const a = this._ap; return a.on && a.settled ? a.rails : []; }
 
-  get railState() { const a = this._ap; return { on: this.rails.length > 0, n: this.rails.length, i: a.rail.i, t: a.rail.t }; }
+  // s: how far along each rail (with two rails the part may stand anywhere in their plane).
+  get railState() { const a = this._ap; return { on: this.rails.length > 0, n: this.rails.length, i: a.rail.i, t: a.rail.t, s: this.rails.map( ( r, k ) => ( a.rail.s && a.rail.s[ k ] ) || 0 ) }; }
 
   // Slide the selected part to t metres along rail i (clamped to the rail; under half a
   // millimetre is home, exactly). ms: animated, else at once. False when there is no such rail
   // or the part is out on another one (it goes home first).
   railTo( i, t, ms = 0 ) {
-    const a = this._ap, r = this.rails[ i ];
-    if ( ! r || ( a.rail.i >= 0 && a.rail.i !== i ) ) return false;
-    t = Math.min( r.len, Math.max( 0, + t || 0 ) );
-    if ( t < 0.0005 ) { t = 0; a.to.delete( a.id ); a.rail = { i: - 1, t: 0 }; } else { a.to.set( a.id, r.dir.clone().multiplyScalar( t ) ); a.rail = { i, t }; }
+    const a = this._ap, r = this.rails[ i ], s = this.railState.s;
+    // (out on another rail alone: false; out in the plane of both: this rail's share changes)
+    if ( ! r || ( a.rail.i >= 0 && a.rail.i !== i && ! ( s[ i ] > 0 ) ) ) return false;
+    s[ i ] = t;
+    return this.railMove( s, i, ms );
+  }
+
+  // Slide the selected part in the plane of its rails: s[ k ] metres along rail k, each clamped
+  // to its own rail (under half a millimetre is none). With more than one share the part is
+  // asked against the other parts as they stand: when it would be in one, the share of the
+  // other rail (not `lead`, the rail whose arrow is held) gives way, as far as needed. ms:
+  // animated, else at once. False when there are no rails.
+  railMove( s, lead = 0, ms = 0 ) {
+    const a = this._ap, R = this.rails;
+    if ( ! R.length || ! a.id ) return false;
+    const c = R.map( ( r, k ) => { const x = Math.min( r.len, Math.max( 0, + ( s && s[ k ] ) || 0 ) ); return x < 0.0005 ? 0 : x; } );
+    const place = () => { const p = a.rest.clone(); c.forEach( ( x, k ) => { if ( x > 0 ) p.addScaledVector( R[ k ].dir, x ); } ); return p; };
+    if ( c.filter( ( x ) => x > 0 ).length > 1 ) {
+      const W = this._world(), pos = new Map();
+      for ( const [ k, v ] of a.to ) if ( k !== a.id ) pos.set( k, v.toArray() );
+      if ( ! W.free( a.id, place().toArray(), pos ) ) {
+        const k = c.findIndex( ( x, j ) => j !== lead && x > 0 );
+        let lo = 0, hi = c[ k ];
+        for ( let n = 0; n < 5; n ++ ) { c[ k ] = ( lo + hi ) / 2; if ( W.free( a.id, place().toArray(), pos ) ) lo = c[ k ]; else hi = c[ k ]; }
+        c[ k ] = lo < 0.0005 ? 0 : lo;
+      }
+    }
+    // (the part slides from where it stood when it was selected: _ap.rest, its home as a rule)
+    const i = c[ lead ] > 0 ? lead : c.findIndex( ( x ) => x > 0 );
+    a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
+    const at = place();
+    if ( i >= 0 && R[ i ].home && c[ i ] >= R[ i ].len - 1e-9 && c.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 ); // the rail back ends at home, exactly
+    if ( at.lengthSq() < 1e-18 ) a.to.delete( a.id ); else a.to.set( a.id, at );
     ms = this._apartMs( ms );
     if ( ms > 0 ) {
       const from = new Map();
@@ -1463,16 +1553,16 @@ export class Viewer {
 
   // a tap on the arrow: one step further out (a third of the rail), animated
   railStep( i ) {
-    const a = this._ap, r = this.rails[ i ];
+    const r = this.rails[ i ];
     if ( ! r ) return false;
-    return this.railTo( i, ( a.rail.i === i ? a.rail.t : 0 ) + r.len * RAIL_STEP, RAIL_MS );
+    return this.railTo( i, this.railState.s[ i ] + r.len * RAIL_STEP, RAIL_MS );
   }
 
   // back in place
   railHome( ms = RAIL_MS ) {
     const a = this._ap;
     if ( a.rail.i < 0 ) return false;
-    return this.railTo( a.rail.i, 0, ms );
+    return this.railMove( [], 0, ms );
   }
 
   // the parts' points (a cache of _outlinePoints) with their target offsets added while spread

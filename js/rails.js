@@ -1,9 +1,14 @@
 // The arrows of "Spread apart": while the parts are spread and at rest, the selected part can
 // slide along its rails (viewer.rails). One round arrow per rail, drawn over the model at the
 // part's far side along the rail and turned the way the rail runs on screen; drag it (finger,
-// pencil or mouse) to slide the part, tap it to go one step further. While the part is out, the
-// arrows of its other rails are put away and a "back in place" button stands where the part
-// came from. The buttons follow the camera (they are placed after every drawn frame, and again
+// pencil or mouse) to slide the part, tap it to go one step further; at the end of the rail a tap
+// sends the part home. With two rails a drag moves the part in the plane of both (the finger's
+// way is taken apart into the two rails' ways on screen; viewer.railMove clamps each share to its
+// own rail and keeps the part out of the other parts). A part that stands off its home has a
+// rail straight back to it (rail.home). While the part is out, the arrows of its other rails are put away and a
+// small round "back in place" button (a return arrow, the same size and look as the arrow, named
+// for screen readers and in its tooltip) stands right beside the arrow, on the side of it
+// across the rail. The buttons follow the camera (they are placed after every drawn frame, and again
 // through layout() when the panels change without one), stay inside the free area of the view,
 // keep clear of the boxes given in `avoid` (the card, the parts tab, the drawer) and of each
 // other. While no button is shown a drawn frame costs nothing here, and a button is written to
@@ -14,14 +19,20 @@ const SIZE = 48; // px, the arrow's box (the tap target)
 const EDGE = 6; // px kept between a button and the edge of the free area or a box to keep clear of
 const SLOP = 6; // px a press may wander and still be a tap
 const LATER_MS = 300; // the panels' own movement (the card's rise, the sheet settling) has ended
+const BESIDE = SIZE + EDGE + 2; // px from the arrow's middle to the middle of "back in place"
+const PLANE = 0.35; // two rails are dragged together when the sine of their angle on screen is at least this
+const NEAR = 0.0025; // m
+const SWAP = 12; // px the other side of the arrow must be better by before "back in place" changes sides
 const ARROW = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const RETURN = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14.5 4.5 10 9 5.5M4.5 10h9.25a5 5 0 0 1 0 10H11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export class RailArrows {
   // layer: an element that covers the view (its children are placed in it); viewer; avoid: () =>
   // elements whose boxes the buttons keep clear of; focusOut: () => the element that takes the
   // keyboard focus when the buttons go away with it; homed: (box) => called when a pointer's
-  // tap on "back in place" has sent the part home (box: where the button was; a second tap of a
-  // double tap there must pick nothing)
+  // tap on "back in place", or on the arrow at the end of its rail, has sent the part home (box:
+  // where the button was; a second tap of a double tap there must pick nothing)
   constructor( { layer, viewer, avoid, focusOut, homed } ) {
     this.layer = layer;
     this.viewer = viewer;
@@ -33,13 +44,16 @@ export class RailArrows {
     this.geo = [];
     this._on = false; // a button is shown
     this._last = - 1; // the rail the part was out on last
-    this._homeSize = null; // { key: its text, w, h }
+    this._side = 0; // the side of the arrow "back in place" stands on (1, -1; 0: not shown)
     this.home = document.createElement( 'button' );
     this.home.type = 'button';
     this.home.className = 'rail-home';
-    this.home.dataset.t = 'rail_home';
-    this.home.textContent = t( 'rail_home' );
+    this.home.dataset.tAria = 'rail_home';
+    this.home.setAttribute( 'aria-label', t( 'rail_home' ) );
+    this.home.title = t( 'rail_home' );
+    this.home.innerHTML = RETURN;
     this.home.hidden = true;
+    this.home.addEventListener( 'contextmenu', ( e ) => e.preventDefault() );
     this.home.addEventListener( 'click', ( e ) => {
       if ( this.viewer.railState.i < 0 ) return;
       if ( e.detail > 0 ) this.homed( this.home.getBoundingClientRect() );
@@ -71,7 +85,7 @@ export class RailArrows {
       b.addEventListener( 'keydown', ( e ) => {
         if ( e.key !== 'Enter' && e.key !== ' ' ) return;
         e.preventDefault();
-        this.viewer.railStep( n );
+        this._tap( n, null );
       } );
       b.addEventListener( 'contextmenu', ( e ) => e.preventDefault() );
       this.layer.insertBefore( b, this.home );
@@ -86,7 +100,10 @@ export class RailArrows {
     if ( ! g ) return;
     e.preventDefault();
     try { e.currentTarget.setPointerCapture( e.pointerId ); } catch ( err ) { /* an old browser: the drag still works over the button */ }
-    this.drag = { i, id: e.pointerId, x: e.clientX, y: e.clientY, t0: st.i === i ? st.t : 0, ex: g.ex, ey: g.ey, pxPerM: g.pxPerM, moved: false };
+    this.drag = { i, id: e.pointerId, x: e.clientX, y: e.clientY, t0: st.s[ i ] || 0, ex: g.ex, ey: g.ey, pxPerM: g.pxPerM, moved: false, k: - 1 };
+    // two rails that run clearly apart on screen: the drag moves the part in their plane
+    const k = this.viewer.rails.length === 2 ? 1 - i : - 1, o = k >= 0 && this.geo[ k ];
+    if ( o && Math.abs( g.ex * o.ey - g.ey * o.ex ) >= PLANE ) Object.assign( this.drag, { k, s0: st.s[ k ] || 0, ox: o.ex, oy: o.ey, oPx: o.pxPerM } );
     e.currentTarget.classList.add( 'held' );
   }
 
@@ -98,15 +115,32 @@ export class RailArrows {
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     if ( ! d.moved && Math.hypot( dx, dy ) <= SLOP ) return;
     d.moved = true;
-    // along the rail as it ran on screen when the press began
-    this.viewer.railTo( d.i, d.t0 + ( dx * d.ex + dy * d.ey ) / d.pxPerM, 0 );
+    // along the rail as it ran on screen when the press began; with two rails: the finger's
+    // way taken apart into the two rails' ways on screen, each share along its own rail
+    if ( d.k < 0 ) { this.viewer.railTo( d.i, d.t0 + ( dx * d.ex + dy * d.ey ) / d.pxPerM, 0 ); return; }
+    const det = d.ex * d.oy - d.ey * d.ox, s = [];
+    s[ d.i ] = d.t0 + ( dx * d.oy - dy * d.ox ) / det / d.pxPerM;
+    // (from the rail itself the other rail's share begins after NEAR: a finger that wanders a little keeps to the rail)
+    const b = ( d.ex * dy - d.ey * dx ) / det / d.oPx;
+    s[ d.k ] = d.s0 > 0 ? d.s0 + b : Math.max( 0, b - NEAR );
+    this.viewer.railMove( s, d.i, 0 );
   }
 
   _up( e, tap ) {
     const d = this.drag;
     if ( ! d || e.pointerId !== d.id ) return;
     this._drop();
-    if ( tap && ! d.moved ) this.viewer.railStep( d.i );
+    if ( tap && ! d.moved ) this._tap( d.i, e.currentTarget );
+  }
+
+  // a tap (or Enter, Space) on the arrow of rail i: one step further out; at the end of the rail,
+  // home. b: the button a pointer tapped, if one did.
+  _tap( i, b ) {
+    const v = this.viewer, st = v.railState, r = v.rails[ i ];
+    if ( r && st.i === i && st.t >= r.len - 1e-6 ) {
+      if ( b ) this.homed( b.getBoundingClientRect() );
+      v.railHome();
+    } else v.railStep( i );
   }
 
   // the drag ends where it is (no tap)
@@ -156,8 +190,6 @@ export class RailArrows {
     const keep = this.avoid().filter( ( el ) => el && ! el.hidden ).map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
       .map( ( r ) => ( { left: r.left, right: r.right, top: r.top, bottom: r.bottom } ) );
     const out = st.i >= 0 && rails[ st.i ];
-    const key = this.home.textContent;
-    if ( out && ! this.home.hidden && ( ! this._homeSize || this._homeSize.key !== key ) && this.home.offsetWidth ) this._homeSize = { key, w: this.home.offsetWidth, h: this.home.offsetHeight };
     const cam = v.camera;
     const toClient = ( p ) => { const q = p.clone().project( cam ); return { x: C.left + ( q.x + 1 ) / 2 * C.width, y: C.top + ( 1 - q.y ) / 2 * C.height }; };
     const box = P.def.bbox, half = [ 0, 1, 2 ].map( ( k ) => 0.5 * ( box.max[ k ] - box.min[ k ] ) );
@@ -194,21 +226,26 @@ export class RailArrows {
       return best || first || [ x, y ];
     };
     const geo = [], writes = [];
+    // the part's place before any slide (the rails start there)
+    const origin = here.clone();
+    st.s.forEach( ( x, k ) => { if ( x > 0 && rails[ k ] ) origin.addScaledVector( rails[ k ].dir.clone().transformDirection( v.root.matrixWorld ), - x ); } );
     for ( let i = 0; i < Math.max( rails.length, this.arrows.length ); i ++ ) {
       const r = rails[ i ], b = r ? this._arrow( i ) : this.arrows[ i ];
-      if ( ! r || ( st.i >= 0 && st.i !== i ) ) { if ( b ) writes.push( () => this._show( b, false ) ); continue; }
+      if ( ! r ) { if ( b ) writes.push( () => this._show( b, false ) ); continue; }
       const dir = r.dir.clone().transformDirection( v.root.matrixWorld );
       const reach = Math.abs( r.dir.x ) * half[ 0 ] + Math.abs( r.dir.y ) * half[ 1 ] + Math.abs( r.dir.z ) * half[ 2 ];
       const pa = toClient( here.clone().addScaledVector( dir, reach + 0.006 ) );
       // the way the rail runs on screen, seen from the part's own place: the arrow does not turn
       // as the part slides
-      const from = st.i === i ? here.clone().addScaledVector( dir, - st.t ) : here, pf = toClient( from ), pe = toClient( from.clone().addScaledVector( dir, 0.02 ) );
+      const from = origin, pf = toClient( from ), pe = toClient( from.clone().addScaledVector( dir, 0.02 ) );
       let ex = pe.x - pf.x, ey = pe.y - pf.y;
       const run = Math.hypot( ex, ey ), scale = pxPer( from, pf );
       // a rail that runs towards the eye or away from it has hardly a direction on screen: it is
       // dragged downwards then, at a sensible pace
       if ( run < 0.25 * scale * 0.02 ) { ex = 0; ey = 1; } else { ex /= run; ey /= run; }
       const pxPerM = Math.max( run / 0.02, 0.35 * scale );
+      // (the arrow of the other rail is put away while the part is out; its way on screen is kept for a drag in the plane)
+      if ( st.i >= 0 && st.i !== i ) { writes.push( () => this._show( b, false ) ); geo[ i ] = { ex, ey, pxPerM, away: true }; continue; }
       // not on top of the part's middle: at least a button's width from it along the rail
       let x = pa.x, y = pa.y;
       if ( Math.hypot( x - p0.x, y - p0.y ) < SIZE ) { x = p0.x + ex * SIZE; y = p0.y + ey * SIZE; }
@@ -217,32 +254,37 @@ export class RailArrows {
       keep.push( { left: x - SIZE / 2, right: x + SIZE / 2, top: y - SIZE / 2, bottom: y + SIZE / 2 } );
       const tf = `translate(${ ( x - L.left - SIZE / 2 ).toFixed( 1 ) }px, ${ ( y - L.top - SIZE / 2 ).toFixed( 1 ) }px)`;
       const rot = `rotate(${ ( Math.atan2( ey, ex ) * 180 / Math.PI ).toFixed( 1 ) }deg)`;
-      const end = st.i === i && st.t >= r.len - 1e-6;
+      // at the end of its rail the arrow is fainter, and named for what a tap does there
+      const end = st.i === i && st.t >= r.len - 1e-6, name = end ? 'rail_home' : 'rail_out';
       writes.push( () => {
         this._show( b, true );
         this._style( b, tf );
         this._style( b.firstElementChild, rot );
         if ( b.classList.contains( 'end' ) !== end ) b.classList.toggle( 'end', end );
+        if ( b.dataset.tAria !== name ) { b.dataset.tAria = name; b.setAttribute( 'aria-label', t( name ) ); b.title = t( name ); }
       } );
       geo[ i ] = { ex, ey, pxPerM, x, y };
     }
     this.geo = geo;
     for ( const w of writes ) w();
     this._on = true;
-    // back in place: where the part came from, on the side away from the rail, clear of the arrows
-    if ( ! out ) this._show( this.home, false );
+    // back in place: right beside the arrow, across the rail; on the side it stood on before,
+    // else on the side of the free area's middle; on the other side when that one is clearly
+    // nearer to its place (the first is against a panel or the edge)
+    if ( ! out ) { this._show( this.home, false ); this._side = 0; }
     else {
       this._last = st.i;
-      const fresh = this.home.hidden;
+      const g = geo[ st.i ], px = - g.ey, py = g.ex;
+      const mid = ( ( free.l + free.r ) / 2 - g.x ) * px + ( ( free.t + free.b ) / 2 - g.y ) * py >= 0 ? 1 : - 1;
+      let best = null;
+      for ( const side of this._side ? [ this._side, - this._side ] : [ mid, - mid ] ) {
+        const ix = g.x + side * px * BESIDE, iy = g.y + side * py * BESIDE, [ x, y ] = settle( ix, iy, SIZE, SIZE ), off = Math.hypot( x - ix, y - iy );
+        if ( ! best || off < best.off - SWAP ) best = { x, y, off, side };
+        if ( best.off < 1 ) break;
+      }
+      this._side = best.side;
       this._show( this.home, true );
-      if ( fresh || ! this._homeSize || this._homeSize.key !== key ) this._homeSize = { key, w: this.home.offsetWidth || 120, h: this.home.offsetHeight || 44 };
-      const { w, h } = this._homeSize;
-      const g = geo[ st.i ], dirW = out.dir.clone().transformDirection( v.root.matrixWorld );
-      const ph = toClient( here.clone().addScaledVector( dirW, - st.t ) );
-      let [ x, y ] = settle( ph.x - g.ex * ( w / 2 + 10 ), ph.y - g.ey * ( h / 2 + 10 ), w, h );
-      // never under the arrow
-      if ( Math.abs( x - g.x ) < ( w + SIZE ) / 2 + EDGE && Math.abs( y - g.y ) < ( h + SIZE ) / 2 + EDGE ) [ x, y ] = settle( x, g.y + ( g.ey > 0 ? - 1 : 1 ) * ( ( h + SIZE ) / 2 + EDGE ), w, h );
-      this._style( this.home, `translate(${ ( x - L.left - w / 2 ).toFixed( 1 ) }px, ${ ( y - L.top - h / 2 ).toFixed( 1 ) }px)` );
+      this._style( this.home, `translate(${ ( best.x - L.left - SIZE / 2 ).toFixed( 1 ) }px, ${ ( best.y - L.top - SIZE / 2 ).toFixed( 1 ) }px)` );
     }
     if ( had && focused.hidden ) this._refocus();
   }
