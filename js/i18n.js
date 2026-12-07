@@ -44,6 +44,10 @@ const EXTRA = {
   sheet_handle: { en: 'Change the card\'s height', vi: 'Đổi chiều cao của thẻ' },
   apart: { en: 'Spread apart', vi: 'Tách ra' },
   together: { en: 'Put back', vi: 'Ghép lại' },
+  // "Spread apart": the arrow that slides the selected part along its way out, and the button
+  // that puts it back
+  rail_out: { en: 'Slide out', vi: 'Kéo ra' },
+  rail_home: { en: 'Back in place', vi: 'Về chỗ cũ' },
   // the notice while the model file is still on its way 45 s after the 3D code started (shown in
   // both languages, Vietnamese first)
   slow_model: { en: 'The model is still loading; the connection may be slow.', vi: 'Mô hình vẫn đang tải; có thể kết nối mạng đang chậm.' },

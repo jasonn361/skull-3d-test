@@ -21,8 +21,15 @@ This is an early test build, not a finished course.
   parts tree, with an eye for each part and group; the teeth are grouped by jaw and side.
 - **Card:** a tap on a part opens its card: on the right on wide screens (it can be folded),
   as a bottom sheet with up to three heights when the screen is held upright. Its buttons:
-  Hide, Only this, Spread apart (moves the other parts a little away from the selected one)
-  and Show all.
+  Hide, Only this, Spread apart and Show all.
+- **Spread apart:** the parts that touch the selected part step back from it (4 to 10 mm),
+  and what they would run into goes with them; the rest stays. While spread, round arrows
+  let the selected part slide out along a rail (drag, or tap to step) and "Back in place"
+  brings it home; a part that is closed in on every side gets no arrow. The planning is in
+  `js/spread.js` (solids of 2 mm cubes; nothing in it knows the region), the arrows in
+  `js/rails.js`. What is special about a region is in `content/skull_spread.json`: the
+  midline, the groups that move as one unit (a jaw with its teeth) and a part's own way out
+  (a tooth's long axis). Without that file the general rules alone are used.
 - **Ending a selection:** the card's X, Escape (one thing per press: the menu, the search
   text, the drawer, the card), Hide, or the eye of the selected part or its group. A tap on
   empty space changes nothing.

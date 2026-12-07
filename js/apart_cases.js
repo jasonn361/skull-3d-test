@@ -1,6 +1,11 @@
-// "Spread apart" (the gentle exploded view): the self-test's cases for the viewer's part of it
+// "Spread apart" (the local exploded view): the self-test's cases for the solid model that plans
+// it (js/spread.js, with made-up shapes and on the region shown), for the viewer's part of it
 // (viewer.canApart, viewer.setApart, viewer.apart, the event 'apart', the offsets on the part
-// matrices, the fitting at the target offsets, the shading value uApart).
+// matrices, the fitting at the target offsets, the shading value uApart), and for the rails and
+// their arrows (viewer.rails, railTo, railStep, railHome; js/rails.js).
+// Nothing here names a part for the rules themselves: units, ways out and the midline come from
+// the region's own description (app.spreadReady); a few cases name parts of the skull as
+// examples and skip themselves where those are not there.
 //
 // export async function runApartCases( app, h )
 //   app: window.skullApp (viewer, manifest, setLevel, pickFromList, detail)
@@ -11,7 +16,8 @@
 // It ends with the spread off, nothing selected, every part shown, the home view and the level
 // (and the automatic detail) it found.
 import * as THREE from 'three';
-import { apartOffset, apartSettle, APART_BITE } from './viewer.js';
+import { SpreadWorld, buildSolid, overlap, touching } from './spread.js';
+import { t } from './i18n.js';
 import { shared } from './cel-material.js';
 import { runSpeedTest } from './speedtest.js';
 
@@ -99,11 +105,9 @@ export async function runApartCases( app, h ) {
     return any;
   };
   const cardHidden = () => { const c = $( 'card' ); return ! c || c.hidden; };
+  // the part that moves furthest when the parts are spread around sel
+  const furthest = ( sel ) => { let best = null, d = 0; for ( const [ k, x ] of v._apartTargets( sel ) ) if ( x.length() > d ) { d = x.length(); best = k; } return best; };
   // ---- measuring whether one part lies inside another (sampled points) ----
-  // the bone that holds a tooth, by the first digit of the tooth's number
-  const JAW = { 1: 'maxilla_r', 2: 'maxilla_l', 3: 'mandible', 4: 'mandible' };
-  const teeth = allIds.filter( ( k ) => v.parts.get( k ).def.fdi );
-  const jawOf = ( k ) => JAW[ Math.floor( ( v.parts.get( k ).def.fdi || 0 ) / 10 ) ] || null;
   const none = new THREE.Vector3();
   const geo = ( id ) => {
     const g = v.parts.get( id ).mesh.geometry;
@@ -171,7 +175,8 @@ export async function runApartCases( app, h ) {
       land();
       take();
       const c0 = cam(), geo = v.parts.get( 'maxilla_r' ).mesh.geometry, ver = geo.getAttribute( 'position' ).version, arr0 = geo.getAttribute( 'position' ).array[ 0 ];
-      v.setPartsHidden( [ 'hyoid_bone' ], true ); // a hidden part gets its offset too
+      const far = furthest( 'mandible' ); // the part that moves furthest around the mandible
+      v.setPartsHidden( [ far ], true ); // a hidden part gets its offset too
       const r0 = rests.n;
       const ret = v.setApart( true );
       const a = v._ap.anim;
@@ -181,18 +186,18 @@ export async function runApartCases( app, h ) {
       v._stepApart( a.t0 + 70 );
       const quarter = r6( v.apart.t );
       v._stepApart( a.t0 + 140 );
-      const half = { t: r6( v.apart.t ), u: r6( shared.uApart.value ), maxR: r6( shift( 'maxilla_r' ).length() / v.apart.offsets.get( 'maxilla_r' ).length() ) };
+      const half = { t: r6( v.apart.t ), u: r6( shared.uApart.value ), maxR: r6( shift( far ).length() / v.apart.offsets.get( far ).length() ) };
       await settle();
       const restsDuring = rests.n - r0;
       const end = { t: v.apart.t, u: shared.uApart.value, atTargets: atTargets(), cam: camSame( c0 ), geoSame: v.parts.get( 'maxilla_r' ).mesh.geometry === geo && geo.getAttribute( 'position' ).version === ver && geo.getAttribute( 'position' ).array[ 0 ] === arr0 };
       await wait( 250 );
       const restAfter = rests.n - r0;
       const ev = take();
-      const hiddenToo = v.apart.offsets.has( 'hyoid_bone' ) && v.apart.offsets.get( 'hyoid_bone' ).length() >= 0.0015 && shift( 'hyoid_bone' ).equals( v.apart.offsets.get( 'hyoid_bone' ) );
-      v.setPartsHidden( [ 'hyoid_bone' ], false );
+      const hiddenToo = v.apart.offsets.has( far ) && v.apart.offsets.get( far ).length() >= 0.004 && shift( far ).equals( v.apart.offsets.get( far ) );
+      v.setPartsHidden( [ far ], false );
       const f = o.on = { start, quarter, half, end, restsDuring, restAfter, events: ev, hiddenToo };
       check( 'apart: setApart( true ) animates 280 ms (moving, uApart and the offsets follow it, eased: half at 140 ms), ends exactly at the targets with uApart 1; one event',
-        ret === true && start.on && start.id === 'mandible' && start.t === 0 && start.moving && start.ms === 280 && start.offsets === 50 && start.u === 0
+        ret === true && start.on && start.id === 'mandible' && start.t === 0 && start.moving && start.ms === 280 && start.offsets >= 2 && start.offsets < allIds.length && start.u === 0
         && Math.abs( quarter - 0.0625 ) < 1e-6 && Math.abs( half.t - 0.5 ) < 1e-6 && Math.abs( half.u - 0.5 ) < 1e-6 && Math.abs( half.maxR - 0.5 ) < 1e-6
         && end.t === 1 && end.u === 1 && end.atTargets && f.hiddenToo && J( ev ) === J( [ 'on:mandible' ] ), J( f ) );
       check( 'apart: the animation counts as movement (no rest event before it ends, one after); the camera and the geometry do not change',
@@ -226,448 +231,649 @@ export async function runApartCases( app, h ) {
 
     // ---- a second press in mid-animation starts from the offsets on screen ----
     {
+      const far = furthest( 'mandible' );
       v.setApart( true );
       const a = v._ap.anim;
       v._stepApart( a.t0 + 100 );
-      const before = shift( 'frontal_bone' ), uB = shared.uApart.value;
+      const before = shift( far ), uB = shared.uApart.value;
       v.setApart( false );
       const b = v._ap.anim;
       v._stepApart( b.t0 ); // the first step of the new animation
-      const first = shift( 'frontal_bone' ), uF = shared.uApart.value;
+      const first = shift( far ), uF = shared.uApart.value;
       v._stepApart( b.t0 + 140 );
-      const half = shift( 'frontal_bone' ).length() / before.length();
+      const half = shift( far ).length() / before.length();
       land();
       const f = o.reverse = { jumpMm: mm( first.distanceTo( before ) ), uB: r6( uB ), uF: r6( uF ), half: r6( half ), ident: allIdent(), events: take() };
       check( 'apart: put back in mid-animation starts from the offsets on screen (no jump), the shading value too',
         first.distanceTo( before ) < 1e-12 && uB === uF && uB > 0 && uB < 1 && Math.abs( half - 0.5 ) < 1e-6 && f.ident && J( f.events ) === J( [ 'on:mandible', 'off' ] ), J( f ) );
     }
 
-    // ---- the direction rules: which parts take which path on this skull, and each rule ----
+    // ---- the solid model by itself (js/spread.js), with made-up shapes ----
+    // Boxes, in millimetres; every box is set 1 mm off along x, y and z so that its faces lie in
+    // the middle of the 2 mm cubes or on their edges as worked out below.
     {
-      const f = o.paths = {};
-      const counts = {}, wrong = [], later = [];
-      let shortest = Infinity;
-      for ( const id of allIds ) {
-        const to = v._apartTargets( id );
-        for ( const [ k, p ] of v._ap.paths ) {
-          counts[ p ] = ( counts[ p ] || 0 ) + 1;
-          // a tooth and its own jaw bone part along the bite; every other tooth goes with its jaw
-          // bone; the rest take the plain rule (the nearest surface point; a pair or two whose
-          // centre lies within 1 mm of the other's surface take the next one)
-          const want = jawOf( k ) ? ( jawOf( k ) === id ? 'bite' : 'jaw' ) : jawOf( id ) === k ? 'bite' : 'plain';
-          const is = p === 'bite' || p === 'jaw' ? p : 'plain';
-          if ( is !== want ) wrong.push( id + '>' + k + ':' + p );
-          if ( is === 'plain' && p !== 'surface' ) later.push( id + '>' + k + ':' + p );
-          shortest = Math.min( shortest, to.get( k ).length() );
-        }
-      }
-      f.counts = counts;
-      f.wrong = wrong.slice( 0, 12 );
-      f.notSurface = later;
-      f.shortestMm = mm( shortest );
-      // surface: mandible > frontal_bone, from the nearest point of the mandible towards the frontal's
-      // centre; both are on the midline, so without its sideways share (x)
-      v.select( 'mandible' );
-      v.setApart( true, 0 );
-      const g = v.parts.get( 'mandible' ).mesh.geometry, cen = ( id ) => new THREE.Vector3().fromArray( v.parts.get( id ).def.center );
-      const near = g.boundsTree.closestPointToPoint( cen( 'frontal_bone' ), {} ).point;
-      const wantS = cen( 'frontal_bone' ).sub( near ).setX( 0 ).normalize();
-      const gotS = v.apart.offsets.get( 'frontal_bone' ).clone().normalize();
-      f.surface = { path: v._ap.paths.get( 'frontal_bone' ), angle: r6( gotS.angleTo( wantS ) ), held: v._ap.held.has( 'frontal_bone' ) };
-      v.setApart( false, 0 );
-      check( 'apart: direction from the nearest surface point (mandible > frontal_bone, no sideways share); a tooth and its own jaw bone take the bite, every other tooth goes with its jaw bone, all other pairs take the plain rule; every part moves 1.5 mm or more',
-        f.surface.path === 'surface' && f.surface.angle < 1e-5 && ! f.surface.held && ! wrong.length && counts.surface > 1000 && counts.bite === 2 * teeth.length && shortest > 0.0015 - 1e-9, J( f ) );
-      // centre, model and up: taken by hardly any pair of parts on this skull (f.notSurface): the
-      // rule itself, with made-up points
-      const P = ( x, y, z ) => new THREE.Vector3( x, y, z );
-      const c1 = apartOffset( P( 0, 1.6, 0.05 ), P( 0, 1.6005, 0.05 ), P( 0, 1.6, 0 ), P( 0, 1.7, 0 ), 0.012 );
-      const m1 = apartOffset( P( 0.0103, 1.6, 0 ), P( 0.0105, 1.6, 0 ), P( 0.0101, 1.6, 0 ), P( 0, 1.6, 0 ), 0.012 );
-      const u1 = apartOffset( P( 0, 1.6, 0 ), P( 0, 1.6005, 0 ), P( 0, 1.6003, 0 ), P( 0.0002, 1.6, 0 ), 0.012 );
-      const s1 = apartOffset( P( 0.05, 1.6, 0 ), P( 0.03, 1.6, 0 ), P( 0, 1.6, 0 ), P( 0, 1.6, 0 ), 0.012 );
-      const arr = ( x ) => x.v.toArray().map( r6 );
-      f.centre = { path: c1.path, v: arr( c1 ) };
-      f.model = { path: m1.path, v: arr( m1 ), dist: r6( m1.dist ) };
-      f.up = { path: u1.path, v: arr( u1 ) };
-      f.surfaceMade = { path: s1.path, v: arr( s1 ) };
-      // centre: the surface is 0.5 mm away, the centre 50 mm along z -> 0.12 x 50 mm = 6 mm;
-      // model: 0.0103 - 0 = 10.3 mm along x -> 0.12 x 10.3 mm = 1.236 mm, raised to 1.5 mm;
-      // up: every distance under 1 mm -> the model's up, 1.5 mm; surface: 20 mm -> 2.4 mm along x
-      check( 'apart: from the selected part\'s centre when the surface is under 1 mm away, from the model\'s centre when both are, then the model\'s up (made-up points; no pair takes these paths here)',
-        c1.path === 'centre' && J( f.centre.v ) === J( [ 0, 0, 0.006 ] ) && m1.path === 'model' && J( f.model.v ) === J( [ 0.0015, 0, 0 ] ) && Math.abs( m1.dist - 0.0103 ) < 1e-9
-        && u1.path === 'up' && J( f.up.v ) === J( [ 0, 0.0015, 0 ] ) && s1.path === 'surface' && J( f.surfaceMade.v ) === J( [ 0.0024, 0, 0 ] ), J( f ) );
-      // the midline rule, with made-up points. A part at x = +10 mm, pushed from a point at
-      // x = +30 mm, z = +10 mm: the direction is ( -20, 0, -10 ) mm, its length 22.3607 mm, the
-      // distance 0.12 x 22.3607 = 2.68328 mm.
-      //   may not move inwards (0): x = 0, the whole 2.68328 mm goes to z;
-      //   may move 1 mm inwards: x = -1 mm, z = -sqrt( 2.68328^2 - 1 ) = -2.48998 mm;
-      //   no limit: ( -2.4, 0, -1.2 ) mm, as the plain rule gives;
-      //   pushed straight inwards (from x = +30 mm, z = 0): 2.4 mm, all of it to the model's up;
-      //   a part on the midline (x = 0) keeps a sideways direction;
-      //   along the bite: 1.5 mm along the direction given, whatever the rest says.
-      const pc = P( 0.01, 1.6, 0 ), far = P( 0.03, 1.6, 0.01 ), sc0 = P( 0.05, 1.6, 0 ), mc0 = P( 0, 1.6, 0 );
-      const k0 = apartOffset( pc, far, sc0, mc0, 0.012 ), k1 = apartOffset( pc, far, sc0, mc0, 0.012, null, 0.001 ), k2 = apartOffset( pc, far, sc0, mc0, 0.012, null, Infinity );
-      const k3 = apartOffset( pc, P( 0.03, 1.6, 0 ), sc0, mc0, 0.012 ), k4 = apartOffset( P( 0, 1.6, 0 ), P( 0.02, 1.6, 0 ), sc0, mc0, 0.012 );
-      const k5 = apartOffset( pc, far, sc0, mc0, 0.012, P( 0, 0.6, 0.8 ) );
-      const near6 = ( x, w ) => x.v.toArray().every( ( n, i ) => Math.abs( n - w[ i ] ) < 5e-9 );
-      const g2 = o.midline = { none: arr( k0 ), one: arr( k1 ), free: arr( k2 ), straight: arr( k3 ), onMidline: arr( k4 ), bite: arr( k5 ), flags: [ k0.mid, k1.mid, k2.mid, k3.mid, k4.mid, k5.mid ], bitePath: k5.path };
-      check( 'apart: the midline rule (made-up points): a part off the midline moves no further towards it than it may; the offset keeps its length, the rest goes to its other directions (to the model\'s up when it has none); a part on the midline and a pair on the bite are left alone',
-        near6( k0, [ 0, 0, - 0.00268328 ] ) && near6( k1, [ - 0.001, 0, - 0.00248998 ] ) && near6( k2, [ - 0.0024, 0, - 0.0012 ] ) && near6( k3, [ 0, 0.0024, 0 ] ) && near6( k4, [ - 0.0024, 0, 0 ] )
-        && near6( k5, [ 0, 0.0009, 0.0012 ] ) && k5.path === 'bite' && J( g2.flags ) === J( [ true, true, false, true, false, false ] ), J( g2 ) );
-      // two parts on the midline, with made-up points. The selected part's centre at x = 0; a part
-      // at x = 0 pushed from a point at x = +30 mm, z = +40 mm: the direction is ( -30, 0, -40 ) mm,
-      // 50 mm long, the distance 0.12 x 50 = 6 mm, all of it along z; pushed straight sideways
-      // (from x = +20 mm): 2.4 mm, all of it to the model's up; a centre 0.9 mm from the midline
-      // still counts as on it; the same part around a part off the midline keeps ( -3.6, 0, -4.8 ) mm.
-      const scM = P( 0, 1.6, 0.05 ), n1 = apartOffset( P( 0, 1.6, 0 ), P( 0.03, 1.6, 0.04 ), scM, mc0, 0.012 ), n2 = apartOffset( P( 0, 1.6, 0 ), P( 0.02, 1.6, 0 ), scM, mc0, 0.012 );
-      const n3 = apartOffset( P( 0.0009, 1.6, 0 ), P( 0.0309, 1.6, 0.04 ), P( - 0.0009, 1.6, 0.05 ), mc0, 0.012 ), n4 = apartOffset( P( 0, 1.6, 0 ), P( 0.03, 1.6, 0.04 ), sc0, mc0, 0.012 );
-      const g3 = o.midlineBoth = { slant: arr( n1 ), sideways: arr( n2 ), nearMidline: arr( n3 ), aroundOffMidline: arr( n4 ), flags: [ n1.mid, n2.mid, n3.mid, n4.mid ] };
-      check( 'apart: two parts on the midline (made-up points): around a part on the midline a part on the midline has no sideways share and keeps its length (to the model\'s up when it has no other direction); around a part off the midline it keeps its sideways share',
-        near6( n1, [ 0, 0, - 0.006 ] ) && near6( n2, [ 0, 0.0024, 0 ] ) && near6( n3, [ 0, 0, - 0.006 ] ) && near6( n4, [ - 0.0036, 0, - 0.0048 ] ) && n1.v.x === 0 && n2.v.x === 0
-        && J( g3.flags ) === J( [ true, true, true, false ] ), J( g3 ) );
+      const tri = [ 0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3 ];
+      const box = ( id, x0, x1, y0, y1, z0, z1 ) => {
+        const a = [ x0, y0, z0 ].map( ( x ) => ( x + 1 ) / 1000 ), b = [ x1, y1, z1 ].map( ( x ) => ( x + 1 ) / 1000 ), pos = [];
+        for ( const q of tri ) pos.push( q & 1 ? b[ 0 ] : a[ 0 ], q & 2 ? b[ 1 ] : a[ 1 ], q & 4 ? b[ 2 ] : a[ 2 ] );
+        return { id, min: a, max: b, c: a.map( ( x, k ) => ( x + b[ k ] ) / 2 ), pos };
+      };
+      const world = ( list, data ) => { const m = new Map( list.map( ( p ) => [ p.id, p ] ) ); return new SpreadWorld( list, data, ( id ) => buildSolid( m.get( id ).pos, null ) ); };
+      const vmm = ( p, k ) => ( p.to.has( k ) ? p.to.get( k ).map( mm ) : null );
+      const f = o.solid = {};
+      // a cube from 0 to 8 mm: 5 x 5 x 5 cubes of 2 mm (set 1 mm off it runs from 1 to 9 mm, cubes
+      // 0 to 4), 98 of them on the surface
+      const A = buildSolid( box( 'a', 0, 8, 0, 8, 0, 8 ).pos, null ), B = buildSolid( box( 'b', 8.5, 16.5, 0, 8, 0, 8 ).pos, null ), C = buildSolid( box( 'c', 13, 21, 0, 8, 0, 8 ).pos, null );
+      // moved 4 mm (two cubes) along x into itself: the surface cubes of its layers 0, 1 and 2
+      // (25 + 16 + 16) land in the solid; moved 10 mm: none
+      f.cube = { cells: A.cells.length, surface: A.m, self: overlap( A, A ), by4: overlap( A, A, 0.004 ), by10: overlap( A, A, 0.010 ), stop: overlap( A, A, 0, 0, 0, 10 ),
+        touchNear: touching( A, B ), touchFar: touching( A, C ) };
+      check( 'apart: the solid model: a cube of 8 mm is 125 small cubes, 98 on its surface; moved 4 mm into a copy of itself 57 of them are inside, moved 10 mm none; a box half a millimetre away touches, one 5 mm away does not',
+        f.cube.cells === 125 && f.cube.surface === 98 && f.cube.self === 98 && f.cube.by4 === 57 && f.cube.by10 === 0 && f.cube.stop === 11 && f.cube.touchNear === true && f.cube.touchFar === false, J( f.cube ) );
 
-      // the neighbour rule, with made-up points (apartSettle). A lies 10 mm from the selected part, B 20 mm.
-      const part = ( c, vv, dist, more ) => ( { c: P( ...c ), v: P( ...vv ), dist, fixed: false, twin: null, ...more } );
-      const run = ( parts, pairs, midSel ) => { const m = new Map( Object.entries( parts ) ), ch = apartSettle( m, pairs, !! midSel ); return { ch: [ ...ch ].sort().join( ' ' ), v: ( k ) => m.get( k ).v.toArray().map( r6 ) }; };
-      const AB = [ [ 'A', 'B' ] ];
-      //  in a row along z, A moves 3 mm towards B and B 2 mm away: A is held back to 2 mm
-      const q1 = run( { A: part( [ 0.02, 0, 0 ], [ 0, 0, 0.003 ], 0.01 ), B: part( [ 0.02, 0, 0.01 ], [ 0, 0, 0.002 ], 0.02 ) }, AB );
-      //  the pair given the other way round, and B moving faster than A: nothing changes
-      const q2 = run( { A: part( [ 0.02, 0, 0 ], [ 0, 0, 0.002 ], 0.01 ), B: part( [ 0.02, 0, 0.01 ], [ 0, 0, 0.003 ], 0.02 ) }, [ [ 'B', 'A' ] ] );
-      //  A is on the bite (fixed): B is pushed on to 3 mm
-      const q3 = run( { A: part( [ 0.02, 0, 0 ], [ 0, 0, 0.003 ], 0, { fixed: true } ), B: part( [ 0.02, 0, 0.01 ], [ 0, 0, 0.002 ], 0.02 ) }, AB );
-      //  a slanting line (0.6, 0, 0.8): A (5, 1, 0) mm, B (2, 0, 0) mm: closer by (3, 1, 0).(0.6, 0, 0.8)
-      //  = 1.8 mm; A loses 1.8 mm along the line only: (5 - 1.08, 1, -1.44) mm
-      const q4 = run( { A: part( [ 0.02, 0, 0 ], [ 0.005, 0.001, 0 ], 0.01 ), B: part( [ 0.026, 0, 0.008 ], [ 0.002, 0, 0 ], 0.02 ) }, AB );
-      //  held back to 0.3 mm: its length is made up to 1.5 mm in y and z
-      const q5 = run( { A: part( [ 0.02, 0, 0 ], [ 0, 0.0003, 0.003 ], 0.01 ), B: part( [ 0.02, 0, 0.01 ], [ 0, 0.002, 0 ], 0.02 ) }, AB );
-      //  mirrored parts: L (at x = +10 mm) is pushed 1.5 mm towards the midline by a fixed part; its
-      //  twin R does not move away: L keeps x = 0. With R moving 1 mm away, L may go 1 mm.
-      const tw = ( rx ) => run( { F: part( [ 0.03, 0, 0 ], [ - 0.0015, 0, 0 ], 0, { fixed: true } ), L: part( [ 0.01, 0, 0 ], [ 0, 0, 0.002 ], 0.01, { twin: 'R' } ), R: part( [ - 0.01, 0, 0 ], [ rx, 0, 0.002 ], 0.01, { twin: 'L' } ) }, [ [ 'F', 'L' ] ] );
-      const q6 = tw( 0 ), q7 = tw( - 0.001 );
-      //  a part on the midline pushed sideways by a fixed part: x stays 0 around a part on the
-      //  midline, and follows the push around a part off it
-      const md = ( midSel ) => run( { F: part( [ 0.02, 0, 0 ], [ - 0.0015, 0, 0 ], 0, { fixed: true } ), M: part( [ 0, 0, 0 ], [ 0, 0, 0.002 ], 0.01 ) }, [ [ 'F', 'M' ] ], midSel );
-      const q8 = md( true ), q9 = md( false );
-      //  two fixed parts, and a pair with a part that is not in the list: left alone
-      const q10 = run( { A: part( [ 0.02, 0, 0 ], [ 0, 0, 0.003 ], 0, { fixed: true } ), B: part( [ 0.02, 0, 0.01 ], [ 0, 0, 0.002 ], 0, { fixed: true } ) }, [ [ 'A', 'B' ], [ 'A', 'Z' ] ] );
-      const g4 = o.settle = { held: [ q1.v( 'A' ), q1.ch ], other: [ q2.v( 'A' ), q2.v( 'B' ), q2.ch ], fixed: [ q3.v( 'A' ), q3.v( 'B' ), q3.ch ], slant: [ q4.v( 'A' ), q4.ch ], min: [ q5.v( 'A' ), q5.ch ],
-        twinStill: [ q6.v( 'L' ), q6.v( 'R' ) ], twinAway: [ q7.v( 'L' ), q7.v( 'R' ) ], midSel: q8.v( 'M' ), midFree: q9.v( 'M' ), bothFixed: [ q10.v( 'A' ), q10.v( 'B' ), q10.ch ] };
-      check( 'apart: the neighbour rule (made-up points): the part nearer the selected one is held back so that it gets no closer to its neighbour along the line between their centres; a part on the bite is not changed and its neighbour is pushed on instead; then no mirrored pair gets closer, a midline part keeps x = 0 around a midline part, and no part moves less than 1.5 mm',
-        J( g4.held ) === J( [ [ 0, 0, 0.002 ], 'A' ] ) && J( g4.other ) === J( [ [ 0, 0, 0.002 ], [ 0, 0, 0.003 ], '' ] ) && J( g4.fixed ) === J( [ [ 0, 0, 0.003 ], [ 0, 0, 0.003 ], 'B' ] )
-        && J( g4.slant ) === J( [ [ 0.00392, 0.001, - 0.00144 ], 'A' ] ) && J( g4.min ) === J( [ [ 0, 0.0015, 0 ], 'A' ] )
-        && J( g4.twinStill ) === J( [ [ 0, 0, 0.002 ], [ 0, 0, 0.002 ] ] ) && J( g4.twinAway ) === J( [ [ - 0.001, 0, 0.002 ], [ - 0.001, 0, 0.002 ] ] )
-        && J( g4.midSel ) === J( [ 0, 0, 0.002 ] ) && J( g4.midFree ) === J( [ - 0.0015, 0, 0.002 ] ) && J( g4.bothFixed ) === J( [ [ 0, 0, 0.003 ], [ 0, 0, 0.002 ], '' ] ), J( g4 ) );
+      // a row along x: S (the selected part, a cube of 20 mm), N half a millimetre from it, P 2 mm
+      // behind N, Q 14 mm behind P, and F 30 mm away on the other side.
+      //   gap = 0.5 x half the diagonal of the smaller box = 0.5 x 0.5 x sqrt( 3 ) x 20 = 8.660 mm
+      //   N leaves S by 8.660 mm along x; it would run into P, so P goes with it; Q (14 mm away)
+      //   and F (touching nothing) stay.
+      //   rail = 1.2 x 17.32 = 20.785 mm, in a direction with nothing in it up to the edge.
+      const row = [ box( 'S', - 10, 10, - 10, 10, - 10, 10 ), box( 'N', 10.5, 30.5, - 10, 10, - 10, 10 ), box( 'P', 32.5, 52.5, - 10, 10, - 10, 10 ), box( 'Q', 66.5, 86.5, - 10, 10, - 10, 10 ), box( 'F', - 60, - 40, - 10, 10, - 10, 10 ) ];
+      const W1 = world( row, null ), p1 = W1.plan( 'S' );
+      const end1 = p1.rails[ 0 ] ? p1.rails[ 0 ].dir.map( ( x ) => x * p1.rails[ 0 ].len ) : [ 0, 0, 0 ];
+      const clear1 = [ 'N', 'P', 'Q', 'F' ].map( ( k ) => { const u = p1.to.get( k ) || [ 0, 0, 0 ]; return overlap( W1.solid( 'S' ), W1.solid( k ), end1[ 0 ] - u[ 0 ], end1[ 1 ] - u[ 1 ], end1[ 2 ] - u[ 2 ] ); } );
+      f.row = { moved: [ ...p1.to.keys() ].sort(), N: vmm( p1, 'N' ), P: vmm( p1, 'P' ), kinds: [ p1.kind.get( 'N' ), p1.kind.get( 'P' ) ], rails: p1.rails.map( ( r ) => [ r.dir.map( r6 ), mm( r.len ) ] ), boxed: p1.boxed, left: p1.left, atRailEnd: clear1 };
+      check( 'apart: made-up row: only the part that touches the selected one (8.660 mm away from it, the gap worked out by hand) and the part it would run into move; the part 14 mm further and the part on the far side stay; the rail is 20.785 mm long, leads away from them and ends clear of every part',
+        J( f.row.moved ) === J( [ 'N', 'P' ] ) && J( f.row.N ) === J( [ 8.66, 0, 0 ] ) && J( f.row.P ) === J( [ 8.66, 0, 0 ] ) && J( f.row.kinds ) === J( [ 'near', 'pushed' ] ) && ! p1.boxed && ! p1.left.length
+        && p1.rails.length >= 1 && p1.rails.length <= 2 && Math.abs( p1.rails[ 0 ].len - 0.0207846 ) < 1e-6 && p1.rails[ 0 ].dir[ 0 ] <= 0 && clear1.every( ( x ) => x === 0 ), J( f.row ) );
+
+      // boxed in: the same cube inside six plates (4 mm thick, half a millimetre away, the box
+      // closed all round). Every plate leaves along its own axis by the gap: 8.660 mm (the cube is
+      // the smaller box), and 7.141 mm for the two smallest plates (20 x 20 x 4 mm: half diagonal
+      // 14.283 mm, half of it). No rail.
+      const shell = [ box( 'S', - 10, 10, - 10, 10, - 10, 10 ), box( 'X+', 10.5, 14.5, - 20, 20, - 20, 20 ), box( 'X-', - 14.5, - 10.5, - 20, 20, - 20, 20 ),
+        box( 'Y+', - 10, 10, 10.5, 14.5, - 20, 20 ), box( 'Y-', - 10, 10, - 14.5, - 10.5, - 20, 20 ), box( 'Z+', - 10, 10, - 10, 10, 10.5, 14.5 ), box( 'Z-', - 10, 10, - 10, 10, - 14.5, - 10.5 ) ];
+      const p2 = world( shell, null ).plan( 'S' );
+      f.shell = { boxed: p2.boxed, rails: p2.rails.length, way: p2.way, left: p2.left, to: Object.fromEntries( [ ...p2.to ].map( ( [ k, x ] ) => [ k, x.map( mm ) ] ) ) };
+      const axis = { 'X+': [ 8.66, 0, 0 ], 'X-': [ - 8.66, 0, 0 ], 'Y+': [ 0, 8.66, 0 ], 'Y-': [ 0, - 8.66, 0 ], 'Z+': [ 0, 0, 7.141 ], 'Z-': [ 0, 0, - 7.141 ] };
+      check( 'apart: made-up box: a part closed in on every side gets no rail (boxed in); its six neighbours each leave it along their own axis by the gap',
+        p2.boxed === true && p2.rails.length === 0 && p2.way === null && ! p2.left.length && Object.keys( axis ).every( ( k ) => J( f.shell.to[ k ] ) === J( axis[ k ] ) ), J( f.shell ) );
+
+      // the midline: S on it, M on it above S, L and R to the sides (R 2 mm taller than L's
+      // mirror image, so without the rule the two would not move as mirror images)
+      const sym = [ box( 'S', - 10, 10, - 10, 10, - 10, 10 ), box( 'M', - 10, 10, 10.5, 20.5, - 10, 10 ), box( 'L', 10.5, 30.5, 0, 20, - 10, 10 ), box( 'R', - 30.5, - 10.5, 0, 22, - 10, 10 ) ];
+      const p3 = world( sym, { midline: { axis: 'x', at: 0.001 } } ).plan( 'S' ), p3n = world( sym, null ).plan( 'S' );
+      const mir = ( p ) => { const l = p.to.get( 'L' ), r = p.to.get( 'R' ); return !! l && !! r && l[ 0 ] === - r[ 0 ] && l[ 1 ] === r[ 1 ] && l[ 2 ] === r[ 2 ]; };
+      f.midline = { M: vmm( p3, 'M' ), L: vmm( p3, 'L' ), R: vmm( p3, 'R' ), mirrored: mir( p3 ), noData: { L: vmm( p3n, 'L' ), R: vmm( p3n, 'R' ), mirrored: mir( p3n ) } };
+      check( 'apart: made-up midline: around a part on the midline a part on the midline moves with no sideways share and a mirrored pair moves as exact mirror images; with no midline in the data the same pair does not',
+        !! p3.to.get( 'M' ) && p3.to.get( 'M' )[ 0 ] === 0 && p3.to.get( 'M' )[ 1 ] > 0.004 && mir( p3 ) && p3.to.get( 'L' )[ 0 ] > 0.004 && ! mir( p3n ) && ! p3.left.length, J( f.midline ) );
+
+      // groups and ways out: a lower block J with its peg T standing on it, an upper block O
+      // 4 mm above the peg with its own peg OT hanging beside. T's way out is up, OT's is down.
+      //   T selected: nothing leaves T by the gap (J stays). O stands in T's way (rail 10 mm + 2 mm
+      //   to spare): it moves up, as one unit with OT, far enough for the whole rail.
+      //   J selected: T leaves it upwards by gap = 0.5 x half diagonal of T (8 x 12 x 8 mm) = 4.123 mm.
+      const jaw = [ box( 'J', - 20, 20, - 30, - 10, - 10, 10 ), box( 'T', - 4, 4, - 9.5, 2.5, - 4, 4 ), box( 'O', - 20, 20, 6.5, 26.5, - 10, 10 ), box( 'OT', 8, 16, 0.5, 6, - 4, 4 ) ];
+      const jd = { groups: [ { base: 'J', members: [ 'T' ] }, { base: 'O', members: [ 'OT' ] } ], out: { T: [ 0, 1, 0 ], OT: [ 0, - 1, 0 ] } };
+      const W4 = world( jaw, jd ), p4 = W4.plan( 'T' ), p4j = W4.plan( 'J' ), p4n = world( jaw, null ).plan( 'T' );
+      const r4 = p4.rails[ 0 ] || { dir: [ 0, 0, 0 ], len: 0 }, o4 = p4.to.get( 'O' ) || [ 0, 0, 0 ];
+      const sweep = ( up ) => { let c = 0; for ( let s = 0.002; s <= r4.len + 1e-9; s += 0.002 ) for ( const k of [ 'O', 'OT' ] ) c += overlap( W4.solid( 'T' ), W4.solid( k ), 0, s - up, 0 ); return c; };
+      f.groups = { T: { moved: [ ...p4.to.keys() ].sort(), O: vmm( p4, 'O' ), OT: vmm( p4, 'OT' ), kind: p4.kind.get( 'O' ), way: p4.way, rails: p4.rails.map( ( r ) => [ r.dir.map( r6 ), mm( r.len ) ] ), inTheWayMoved: sweep( o4[ 1 ] ), inTheWayAtHome: sweep( 0 ) },
+        J: { T: vmm( p4j, 'T' ), kind: p4j.kind.get( 'T' ), O: vmm( p4j, 'O' ), OT: vmm( p4j, 'OT' ) }, noData: { moved: [ ...p4n.to.keys() ].sort(), J: vmm( p4n, 'J' ), given: !! ( p4n.way && p4n.way.given ) } };
+      check( 'apart: made-up jaws: around a part with its own way out nothing leaves by the gap; the unit standing in the way moves along it as a whole (the block with its own peg), far enough for the whole rail (10 mm) and no further than 12 mm; with it left at home the same slide runs into it',
+        J( f.groups.T.moved ) === J( [ 'O', 'OT' ] ) && J( f.groups.T.O ) === J( f.groups.T.OT ) && o4[ 0 ] === 0 && o4[ 2 ] === 0 && o4[ 1 ] >= 0.008 - 1e-9 && o4[ 1 ] <= 0.012 + 1e-9 && p4.kind.get( 'O' ) === 'way'
+        && p4.way.given === true && J( p4.way.blockers ) === J( [ 'O' ] ) && p4.rails.length === 1 && J( f.groups.T.rails[ 0 ] ) === J( [ [ 0, 1, 0 ], 10 ] ) && f.groups.T.inTheWayMoved === 0 && f.groups.T.inTheWayAtHome > 0, J( f.groups ) );
+      check( 'apart: made-up jaws: around its own base a member leaves along the way out given in the data, by the gap (4.123 mm, by hand); with no data the same part has no set way out and its base leaves it by the gap like any neighbour',
+        J( f.groups.J.T ) === J( [ 0, 4.123, 0 ] ) && f.groups.J.kind === 'out' && J( f.groups.J.O ) === J( f.groups.J.OT ) && f.groups.noData.moved.includes( 'J' ) && ! f.groups.noData.given, J( f.groups ) );
     }
 
-    // ---- mirrored parts never get closer across the midline ----
-    // around every bone (the mandible, the sphenoid and the vomer among them): for each pair of
-    // mirrored parts (..._l and ..._r, and each tooth with the same tooth of the other side), the
-    // left one's offset along x minus the right one's is never below 0. Teeth on the bite are
-    // listed apart: they leave along their own sockets, and the lower molars lean inwards.
+    // ---- the spread on this region: local, collision-free, symmetric ----
+    const data = app.spreadReady ? await app.spreadReady : null; // the region's own description (null: none)
+    const groups = ( data && data.groups || [] ).filter( ( g ) => allIds.includes( g.base ) );
+    const baseOf = new Map();
+    for ( const g of groups ) for ( const k of g.members ) baseOf.set( k, g.base );
+    const outOf = ( k ) => ( data && data.out && data.out[ k ] ? new THREE.Vector3().fromArray( data.out[ k ] ).normalize() : null );
+    const midAxis = data && data.midline ? [ 'x', 'y', 'z' ].indexOf( data.midline.axis ) : - 1, midAt = data && data.midline ? + data.midline.at || 0 : 0;
+    const halfDiag = ( id ) => { const b = v.parts.get( id ).def.bbox; return 0.5 * Math.hypot( b.max[ 0 ] - b.min[ 0 ], b.max[ 1 ] - b.min[ 1 ], b.max[ 2 ] - b.min[ 2 ] ); };
+    const ptsOf = new Map();
+    const pts = ( id ) => { if ( ! ptsOf.has( id ) ) ptsOf.set( id, samplePts( id, 200 ) ); return ptsOf.get( id ); };
+    // the plan around a part, without switching the spread on
+    const planOf = ( id ) => { const to = v._apartTargets( id ); return { to, plan: v._ap.plan, kind: v._ap.paths }; };
+    const offOf = ( to, k ) => to.get( k ) || none;
+    const rel = new THREE.Vector3();
+    // the points of A inside B plus those of B inside A, with A moved by oa and B by ob (rays on
+    // the meshes, not the small cubes the viewer plans with)
+    const inside2 = ( A, B, oa, ob, deep = 0 ) => insideCount( pts( A ), B, rel.subVectors( oa, ob ), deep ) + insideCount( pts( B ), A, rel.subVectors( ob, oa ), deep );
+    const limit2 = ( A, B ) => Math.ceil( 0.03 * ( pts( A ).length + pts( B ).length ) );
+    // the boxes of two parts, moved, are within 1 mm of each other
+    const boxesNear = ( A, B, oa, ob ) => {
+      const p = v.parts.get( A ).def.bbox, q = v.parts.get( B ).def.bbox, a = oa.toArray(), b = ob.toArray();
+      return [ 0, 1, 2 ].every( ( k ) => p.min[ k ] + a[ k ] - 0.001 <= q.max[ k ] + b[ k ] && q.min[ k ] + b[ k ] - 0.001 <= p.max[ k ] + a[ k ] );
+    };
+    const manyOf = new Map();
+    const many = ( id ) => { if ( ! manyOf.has( id ) ) manyOf.set( id, samplePts( id, 1500 ) ); return manyOf.get( id ); };
+    // the smallest distance between the surfaces of two parts at home (sampled points of each to the other's surface)
+    const surfaceGap = ( A, B ) => {
+      let d = Infinity;
+      const hit = {};
+      for ( const [ X, Y ] of [ [ A, B ], [ B, A ] ] ) { const g = geo( Y ); for ( const p of many( X ) ) d = Math.min( d, g.boundsTree.closestPointToPoint( p, hit ).distance ); }
+      return d;
+    };
+
+    // Around every part:
+    //  - nothing is left colliding by the plan's own count;
+    //  - a part that moves is one that touches the selected part ('near', 'out'), one that stands in
+    //    its way out ('way'), or one that a moving part would run into ('pushed'); every other part
+    //    has no offset at all;
+    //  - 'near' and 'out': the two surfaces are under 4 mm apart at home, measured here on the
+    //    meshes (around a part on the midline the mirror image of such a part counts too);
+    //  - 'pushed': with that unit put back and everything else left where it is, a moving unit is
+    //    in it (the solid model's own test; around a part on the midline, in it or in its mirror image);
+    //  - a selected part never has an offset of its own.
     {
-      const twin = ( k ) => ( /_l$/.test( k ) ? k.replace( /_l$/, '_r' ) : jawOf( k ) ? 'tooth_' + ( { 1: 2, 2: 1, 3: 4, 4: 3 } )[ k.charAt( 6 ) ] + k.charAt( 7 ) : null );
-      const pairs = allIds.filter( ( k ) => twin( k ) && allIds.includes( twin( k ) ) && v.parts.get( k ).def.center[ 0 ] > 0 ).map( ( k ) => [ k, twin( k ) ] );
-      const closer = [], onBite = [], centres = allIds.filter( ( k ) => ! jawOf( k ) );
-      let worstBite = 0;
-      for ( const id of centres ) {
-        const to = v._apartTargets( id ), x = ( k ) => ( to.has( k ) ? to.get( k ).x : 0 );
-        for ( const [ L, R ] of pairs ) {
-          const d = x( L ) - x( R );
-          if ( d >= - 1e-9 ) continue;
-          if ( v._ap.paths.get( L ) === 'bite' && v._ap.paths.get( R ) === 'bite' ) { onBite.push( id + ':' + L + '/' + R + ' ' + mm( d ) ); worstBite = Math.min( worstBite, d ); }
-          else closer.push( id + ':' + L + '/' + R + ' ' + mm( d ) );
+      const Wd = v._world(), zero = [ 0, 0, 0 ];
+      const bad = [], counts = {}, far = [], idle = [];
+      let worstNear = 0, pushed = 0, near = 0, way = 0;
+      for ( const id of allIds ) {
+        const { to, plan, kind } = planOf( id );
+        counts[ id ] = to.size;
+        if ( plan.left.length ) bad.push( id + ': left ' + J( plan.left.slice( 0, 3 ) ) );
+        if ( to.has( id ) ) bad.push( id + ': the selected part moves' );
+        for ( const [ k ] of to ) if ( ! [ 'near', 'out', 'way', 'pushed' ].includes( kind.get( k ) ) ) bad.push( id + '>' + k + ': moves as ' + kind.get( k ) );
+        const units = plan.units.filter( ( U ) => U.v.some( ( x ) => x !== 0 ) );
+        const me = { ids: [ id ], v: zero };
+        for ( const U of units ) {
+          if ( U.kind === 'near' || U.kind === 'out' ) {
+            near ++;
+            const reach = ( ids ) => Math.min( ...ids.map( ( k ) => surfaceGap( id, k ) ) );
+            let d = reach( U.ids );
+            const tw = Wd.twin.get( U.key ), TU = tw && plan.units.find( ( X ) => X.key === tw );
+            if ( d > 0.004 && Wd.onMid( id ) && TU ) d = Math.min( d, reach( TU.ids ) );
+            if ( d > worstNear ) worstNear = d;
+            if ( d > 0.004 ) far.push( id + '>' + U.key + ' ' + mm( d ) );
+          } else if ( U.kind === 'pushed' ) {
+            pushed ++;
+            // (around a part on the midline a unit may move only to mirror its twin)
+            const tw = Wd.twin.get( U.key ), TU = Wd.onMid( id ) && tw && units.find( ( X ) => X.key === tw );
+            const needed = ( X ) => [ me, ...units ].some( ( H ) => H !== X && Wd.unitsHit( H, H.v, X, zero ) );
+            if ( ! needed( U ) && ! ( TU && needed( TU ) ) ) idle.push( id + '>' + U.key );
+          } else if ( U.kind === 'way' ) way ++;
         }
       }
-      v.select( 'mandible' );
-      v.setApart( true, 0 );
-      const nas = [ 'nasal_bone_l', 'nasal_bone_r' ].map( ( k ) => v.apart.offsets.get( k ).toArray().map( mm ) );
-      v.setApart( false, 0 );
-      v.select( null );
-      const f = o.mirror = { pairs: pairs.length, centres: centres.length, closer, onBite, worstBiteMm: mm( worstBite ), nasalsAroundMandible: nas };
-      check( 'apart: around every bone no pair of mirrored parts gets closer across the midline (the mandible, the sphenoid, the vomer; the nasal bones around the mandible keep x = 0); teeth on the bite follow their sockets (under 1.2 mm closer)',
-        pairs.length >= 20 && [ 'mandible', 'sphenoid_bone', 'vomer' ].every( ( k ) => centres.includes( k ) ) && ! closer.length && worstBite > - 0.0012 && nas.every( ( n ) => n[ 0 ] === 0 && Math.hypot( n[ 1 ], n[ 2 ] ) >= 1.5 ), J( f ) );
-      take();
+      const f = o.local = { level: v.level, moved: counts, units: { near, way, pushed }, worstNearMm: mm( worstNear ), far, idle: idle.slice( 0, 12 ), idleCount: idle.length, bad: bad.slice( 0, 12 ),
+        fewest: Math.min( ...Object.values( counts ) ), most: Math.max( ...Object.values( counts ) ) };
+      check( 'apart: around every part only three kinds of part move: those that touch it (surfaces under 4 mm apart, measured on the meshes), those that stand in its way out, and those a moving part would run into (put back alone, each of them is run into); the plan leaves no collision and the selected part has no offset',
+        ! bad.length && ! far.length && ! idle.length && near > 60 && pushed > 20, J( f ).slice( 0, 1800 ) );
+    }
+
+    // ---- the rest of the model keeps together ----
+    // The selected part never moves, so what touches it steps back and takes along what it would
+    // run into. That rest is not pulled apart: around every part the parts that move without
+    // touching it do so in a few blocks (at most 6 different offsets, whatever their number), and
+    // no part moves further than the gap (10 mm), or than the rail's length and 2 mm to spare
+    // (26 mm) where a way out had to be cleared. Around the smallest spreads only a handful move.
+    {
+      const rows = {}, wrong = [];
+      let most = 0, fewest = Infinity, mostBlocks = 0;
+      for ( const id of allIds ) {
+        const { to, plan, kind } = planOf( id );
+        const blocks = new Set(), cleared = !! ( plan.way && plan.way.blockers.length );
+        let far = 0;
+        for ( const [ k, x ] of to ) { far = Math.max( far, x.length() ); if ( kind.get( k ) === 'pushed' ) blocks.add( x.toArray().map( ( n ) => n.toFixed( 6 ) ).join() ); }
+        rows[ id ] = [ to.size, blocks.size, mm( far ) ];
+        most = Math.max( most, to.size ); fewest = Math.min( fewest, to.size ); mostBlocks = Math.max( mostBlocks, blocks.size );
+        if ( blocks.size > 6 || far > ( cleared ? 0.026 : 0.010 ) + 1e-9 ) wrong.push( id + ' ' + J( rows[ id ] ) );
+      }
+      o.together = { most, fewest, mostBlocks, wrong, rows };
+      check( 'apart: the rest of the model keeps together: around every part the parts that only make room move in 6 blocks or fewer, and no part moves further than 10 mm (26 mm where a way out is cleared); some spreads move 5 parts or fewer, none moves every part',
+        ! wrong.length && fewest <= 5 && most < allIds.length - 1, J( o.together ).slice( 0, 1800 ) );
+    }
+
+    // ---- no part ends inside another (measured on the meshes, not with the planner's cubes) ----
+    // Around eighteen parts: every pair of parts that do not move as one and whose moved boxes are
+    // within 1 mm: the points of the one inside the other, both ways (200 points each), at home
+    // and spread. A pair fails when it gains more than 3 % of its points. A member leaving its own
+    // selected base (a tooth out of its jaw) is measured 0.3 mm under the surface, against the base
+    // and against the other members leaving with it: the root sits against the bone, and
+    // neighbouring teeth against each other, before and after.
+    {
+      const centres = [ 'mandible', 'maxilla_l', 'maxilla_r', 'sphenoid_bone', 'frontal_bone', 'temporal_bone_l', 'zygomatic_bone_r', 'occipital_bone', 'parietal_bone_l', 'ethmoid_bone', 'vomer',
+        'nasal_bone_l', 'palatine_bone_r', 'tooth_16', 'tooth_26', 'tooth_36', 'tooth_11', 'tooth_47' ].filter( ( k ) => allIds.includes( k ) );
+      const fails = [], gains = [], home = new Map();
+      let measured = 0, worst = 0;
+      const homeOf = ( A, B, deep ) => { const k = A + '|' + B + '|' + deep; if ( ! home.has( k ) ) home.set( k, inside2( A, B, none, none, deep ) ); return home.get( k ); };
+      for ( const id of centres ) {
+        const { to, kind } = planOf( id );
+        for ( const A of to.keys() ) {
+          for ( const B of allIds ) {
+            if ( B === A || ( to.has( B ) && B < A ) ) continue; // every pair once
+            const oa = to.get( A ), ob = offOf( to, B );
+            if ( oa.equals( ob ) || ! boxesNear( A, B, oa, ob ) ) continue;
+            const deep = kind.get( A ) === 'out' && ( B === id || kind.get( B ) === 'out' ) ? 0.0003 : 0;
+            measured ++;
+            const before = homeOf( A, B, deep ), after = inside2( A, B, oa, ob, deep ), gain = after - before;
+            if ( gain > worst ) worst = gain;
+            if ( gain > 0 ) gains.push( id + ':' + A + '/' + B + ' ' + before + '>' + after );
+            if ( gain > limit2( A, B ) ) fails.push( id + ':' + A + '/' + B + ' ' + before + '>' + after );
+          }
+        }
+      }
+      o.noGain = { level: v.level, centres, measured, worstGain: worst, limit: Math.ceil( 0.03 * 400 ), fails: fails.slice( 0, 20 ), failCount: fails.length, gains: gains.slice( 0, 40 ) };
+      check( 'apart: no part is pushed into another: around eighteen parts no pair of parts gains more than 3 % of its sampled points inside each other (rays on the meshes)',
+        centres.length >= 15 && measured > 300 && ! fails.length, J( o.noGain ).slice( 0, 1800 ) );
     }
 
     // ---- around a part on the midline the spread is the same on both sides ----
-    // around each of the parts whose centre is on the midline (the mandible, the sphenoid, the
-    // frontal, the occipital, the ethmoid, the vomer, the hyoid): every other part on the midline
-    // has x = 0 exactly (before, the vault and the middle bones slid up to 4.9 mm to different sides
-    // around the mandible), and the two parts of every mirrored pair have mirrored offsets (within
-    // 0.5 mm: the two halves of the model are not exact mirror images, 0.25 mm at most here).
-    // Teeth on the bite follow their own sockets and are left out.
-    {
-      const cx = ( k ) => v.parts.get( k ).def.center[ 0 ];
-      const mids = allIds.filter( ( k ) => ! jawOf( k ) && Math.abs( cx( k ) ) <= 0.001 );
-      const twin = ( k ) => ( /_l$/.test( k ) ? k.replace( /_l$/, '_r' ) : jawOf( k ) ? 'tooth_' + ( { 1: 2, 2: 1, 3: 4, 4: 3 } )[ k.charAt( 6 ) ] + k.charAt( 7 ) : null );
-      const pairs = allIds.filter( ( k ) => twin( k ) && allIds.includes( twin( k ) ) && cx( k ) > 0 ).map( ( k ) => [ k, twin( k ) ] );
+    if ( midAxis >= 0 ) {
+      const ax = [ 'x', 'y', 'z' ][ midAxis ];
+      const onMid = ( k ) => Math.abs( v.parts.get( k ).def.center[ midAxis ] - midAt ) <= 0.001;
+      const Wd = v._world();
+      const mids = allIds.filter( onMid ), pairs = [ ...Wd.twin ].filter( ( [ a ] ) => v.parts.get( a ).def.center[ midAxis ] > midAt );
       const sideways = [], uneven = [], rows = {};
-      let worst = 0, short = Infinity;
       for ( const id of mids ) {
-        const to = v._apartTargets( id );
-        for ( const k of mids ) {
-          if ( k === id ) continue;
-          if ( to.get( k ).x !== 0 ) sideways.push( id + '>' + k + ' ' + mm( to.get( k ).x ) );
-          short = Math.min( short, to.get( k ).length() );
-        }
+        const { to, kind } = planOf( id );
+        for ( const k of mids ) if ( to.has( k ) && to.get( k )[ ax ] !== 0 ) sideways.push( id + '>' + k + ' ' + mm( to.get( k )[ ax ] ) );
         let w = 0;
         for ( const [ L, R ] of pairs ) {
-          if ( v._ap.paths.get( L ) === 'bite' || v._ap.paths.get( R ) === 'bite' ) continue;
-          const a = to.get( L ), b = to.get( R ), d = Math.hypot( a.x + b.x, a.y - b.y, a.z - b.z );
+          if ( kind.get( L ) === 'out' || kind.get( R ) === 'out' ) continue; // along their own ways out, from the data
+          const a = offOf( to, L ).clone(), b = offOf( to, R ).clone();
+          b[ ax ] = - b[ ax ];
+          const d = a.distanceTo( b );
           w = Math.max( w, d );
           if ( d > 0.0005 ) uneven.push( id + ':' + L + '/' + R + ' ' + mm( d ) );
         }
         rows[ id ] = mm( w );
-        worst = Math.max( worst, w );
       }
-      v.select( 'mandible' );
-      v.setApart( true, 0 );
-      const vault = [ 'frontal_bone', 'occipital_bone', 'ethmoid_bone', 'vomer' ].filter( ( k ) => allIds.includes( k ) ).map( ( k ) => [ k, ...v.apart.offsets.get( k ).toArray().map( mm ) ] );
-      v.setApart( false, 0 );
-      v.select( null );
-      o.midlineSkull = { mids, sideways, uneven: uneven.slice( 0, 12 ), unevenMm: rows, shortestMm: mm( short ), aroundMandible: vault };
-      check( 'apart: around each part on the midline every other part on the midline moves with x = 0 (the vault and the middle bones no longer twist around the mandible), and every mirrored pair moves as mirror images (within 0.5 mm)',
-        mids.length >= 6 && mids.includes( 'mandible' ) && pairs.length >= 20 && ! sideways.length && ! uneven.length && short > 0.0015 - 1e-9, J( o.midlineSkull ) );
-      take();
+      o.midlineRegion = { mids, pairs: pairs.length, sideways, uneven: uneven.slice( 0, 12 ), unevenMm: rows };
+      check( 'apart: around each part on the midline every other part on the midline moves with no sideways share, and every mirrored pair moves as mirror images (within 0.5 mm)',
+        mids.length >= 3 && pairs.length >= 10 && ! sideways.length && ! uneven.length, J( o.midlineRegion ) );
     }
 
-    // ---- neighbours do not get closer (the neighbour rule on the skull) ----
-    // (1) around every part: for each pair of parts that lie against each other (the viewer's
-    //     list: boxes under 1 mm apart; the teeth that go with their jaw bone left out), how much
-    //     closer the two get along the line between their centres. Never more than 0.3 mm (the
-    //     rule leaves up to about 0.2 mm where the midline rule or the 1.5 mm rule comes first).
-    // (2) five pairs that used to slide into each other, measured as the neighbouring teeth are:
-    //     the points of the one inside the other, both ways, before and after. A pair fails when
-    //     it gains more than 3 % of its points. The same measure on the offsets of the plain
-    //     rule alone (worked out here with apartOffset) must fail for each of the five.
+    // ---- the gap ----
+    // gap = 0.5 x the half diagonal of the smaller of the two boxes, between 4 and 10 mm (before:
+    // 1.5 to about 10 mm, and 1.5 to 2 mm at the teeth). By hand, from the manifest's boxes:
+    //   maxilla_r (half diagonal 49.061 mm) and zygomatic_bone_r (36.942 mm): 18.5 mm -> 10 mm;
+    //   maxilla_r and nasal_bone_r (19.3206 mm): 9.660 mm;
+    //   mandible and tooth_36 (13.5422 mm): 6.771 mm (before: 1.5 mm).
+    // A unit goes less far only where it would run into something.
     {
-      const cen = ( id ) => new THREE.Vector3().fromArray( v.parts.get( id ).def.center );
-      const pairsV = v._apartPairs(), n = new THREE.Vector3();
-      // the pairs worked out here, from the manifest's boxes and the 1 mm gap of section 7.2 (the
-      // viewer's own list must be the same list, in the same order)
-      const own = [];
-      for ( let i = 0; i < manifest.parts.length; i ++ ) {
-        for ( let j = i + 1; j < manifest.parts.length; j ++ ) {
-          const p = manifest.parts[ i ].bbox, q = manifest.parts[ j ].bbox;
-          if ( [ 0, 1, 2 ].every( ( k ) => p.min[ k ] - 0.001 <= q.max[ k ] && q.min[ k ] - 0.001 <= p.max[ k ] ) ) own.push( manifest.parts[ i ].id + '|' + manifest.parts[ j ].id );
-        }
-      }
-      const theirs = pairsV.map( ( [ a, b ] ) => a + '|' + b ), ownSet = new Set( own ), theirSet = new Set( theirs );
-      const pairList = { own: own.length, viewer: theirs.length, missing: own.filter( ( s ) => ! theirSet.has( s ) ).slice( 0, 8 ), extra: theirs.filter( ( s ) => ! ownSet.has( s ) ).slice( 0, 8 ) };
-      check( 'apart: the viewer\'s list of parts that lie against each other equals the list worked out from the manifest boxes with a 1 mm gap (section 7.2)',
-        own.length > 100 && own.length === theirs.length && ! pairList.missing.length && ! pairList.extra.length, J( pairList ) );
-      let worst = 0, worstAt = '', measured = 0, held = 0;
+      const want = ( a, b ) => THREE.MathUtils.clamp( 0.5 * Math.min( halfDiag( a ), halfDiag( b ) ), 0.004, 0.010 );
+      let exact = 0, less = 0, more = 0, smallest = Infinity, all = 0;
       const over = [];
       for ( const id of allIds ) {
-        const to = v._apartTargets( id ), path = ( k ) => v._ap.paths.get( k );
-        held += v._ap.held.size;
-        for ( const [ A, B ] of pairsV ) {
-          if ( A === id || B === id || path( A ) === 'jaw' || path( B ) === 'jaw' || ( path( A ) === 'bite' && path( B ) === 'bite' ) ) continue;
-          measured ++;
-          const d = to.get( A ).clone().sub( to.get( B ) ).dot( n.subVectors( cen( B ), cen( A ) ).normalize() );
-          if ( d > worst ) { worst = d; worstAt = id + ':' + A + '/' + B; }
-          if ( d > 0.0003 ) over.push( id + ':' + A + '/' + B + ' ' + mm( d ) );
+        const { plan } = planOf( id );
+        for ( const U of plan.units ) {
+          if ( U.kind !== 'near' && U.kind !== 'out' ) continue;
+          const d = Math.hypot( ...U.v );
+          if ( d === 0 ) continue;
+          all ++;
+          const w = want( id, U.key );
+          if ( Math.abs( d - w ) < 1e-9 ) exact ++; else if ( d < w ) less ++; else { more ++; if ( d > 0.010 + 1e-9 ) over.push( id + '>' + U.key + ' ' + mm( d ) ); }
+          smallest = Math.min( smallest, d );
         }
       }
-      const f = o.neighbourRule = { pairs: pairsV.length, measured, heldParts: held, worstMm: mm( worst ), worstAt, over: over.slice( 0, 12 ) };
-      check( 'apart: around every part no two parts that lie against each other get more than 0.3 mm closer along the line between their centres',
-        pairsV.length > 100 && measured > 3000 && held > 50 && ! over.length, J( f ) );
-
-      // the offset of part k around sel by the plain rule and the midline rules only
-      const plain = ( sel, k ) => {
-        const S = v.parts.get( sel ).def, b = S.bbox, g = geo( sel );
-        const cap = THREE.MathUtils.clamp( 0.06 * Math.hypot( b.max[ 0 ] - b.min[ 0 ], b.max[ 1 ] - b.min[ 1 ], b.max[ 2 ] - b.min[ 2 ] ), 0.002, 0.012 );
-        const raw = ( q, inward ) => apartOffset( cen( q ), g.boundsTree.closestPointToPoint( cen( q ), {} ).point, cen( sel ), v.center, cap, null, inward ).v;
-        const j = jawOf( k ) || k, t = j.replace( /_([lr])$/, ( m, c ) => ( c === 'l' ? '_r' : '_l' ) );
-        if ( Math.abs( cen( j ).x ) <= 0.001 ) return raw( j, 0 );
-        return raw( j, t !== j ? Math.max( 0, raw( t, Infinity ).x * Math.sign( cen( t ).x ) ) : 0 );
-      };
-      const five = [ [ 'temporal_bone_l', 'maxilla_l', 'palatine_bone_l' ], [ 'parietal_bone_r', 'occipital_bone', 'parietal_bone_l' ], [ 'mandible', 'palatine_bone_r', 'sphenoid_bone' ],
-        [ 'temporal_bone_l', 'palatine_bone_l', 'tooth_27' ], [ 'temporal_bone_l', 'lacrimal_bone_l', 'maxilla_l' ] ].filter( ( r ) => r.every( ( k ) => allIds.includes( k ) ) );
-      const rowsF = [], rel = new THREE.Vector3();
-      for ( const [ sel, A, B ] of five ) {
-        const pa = samplePts( A, 300 ), pb = samplePts( B, 300 );
-        const count = ( oa, ob ) => insideCount( pa, B, rel.subVectors( oa, ob ), 0 ) + insideCount( pb, A, rel.subVectors( ob, oa ), 0 );
-        v.select( sel );
-        v.setApart( true, 0 );
-        const before = count( none, none ), after = count( v.apart.offsets.get( A ), v.apart.offsets.get( B ) ), alone = count( plain( sel, A ), plain( sel, B ) );
-        v.setApart( false, 0 );
-        rowsF.push( { sel, pair: A + '/' + B, before, after, plainRule: alone, limit: Math.ceil( 0.03 * ( pa.length + pb.length ) ) } );
+      const hand = {};
+      if ( allIds.includes( 'maxilla_r' ) ) {
+        const { to } = planOf( 'maxilla_r' );
+        hand.zygomatic = mm( offOf( to, 'zygomatic_bone_r' ).length() ); hand.nasal = mm( offOf( to, 'nasal_bone_r' ).length() );
+        hand.tooth = mm( offOf( planOf( 'mandible' ).to, 'tooth_36' ).length() );
       }
-      v.select( null );
-      o.neighbourFive = { level: v.level, rows: rowsF };
-      check( 'apart: five pairs that used to slide into each other gain no points inside each other (limit 3 %): maxilla / palatine, palatine / tooth 27 and lacrimal / maxilla around a temporal bone, occipital / parietal around the other parietal, palatine / sphenoid around the mandible; on the plain rule alone each of them fails the same measure',
-        rowsF.length === 5 && rowsF.every( ( r ) => r.after <= r.before + r.limit && r.plainRule > r.before + r.limit ), J( o.neighbourFive ) );
-      take();
+      o.gap = { units: all, exact, less, more, over, smallestMm: mm( smallest ), hand };
+      check( 'apart: the gap: a part that touches the selected one leaves it by half the half-diagonal of the smaller box, between 4 and 10 mm (by hand: zygomatic around a maxilla 10 mm, nasal 9.660 mm, a lower molar out of the mandible 6.771 mm); most take exactly that, none more than 10 mm',
+        all > 60 && exact >= all * 0.6 && ! over.length && ( ! allIds.includes( 'maxilla_r' ) || ( hand.zygomatic === 10 && hand.nasal === 9.66 && hand.tooth === 6.771 ) ), J( o.gap ) );
     }
 
-    // ---- the distance by hand for five pairs ----
-    // cap = clamp( 0.12 R, 2 mm, 12 mm ), R half the diagonal of the selected part's bbox (manifest):
-    //   frontal_bone  0.5 sqrt( 0.122378^2 + 0.10658^2 + 0.069099^2 ) = 0.0881906 -> cap 0.0105829
-    //   sphenoid_bone 0.5 sqrt( 0.108838^2 + 0.069937^2 + 0.053202^2 ) = 0.0699417 -> cap 0.0083930
-    //   maxilla_r     0.5 sqrt( 0.046245^2 + 0.067775^2 + 0.053813^2 ) = 0.0490609 -> cap 0.0058873
-    //   tooth_36      0.5 sqrt( 0.012067^2 + 0.019244^2 + 0.014752^2 ) = 0.0135422 -> 0.0016251 -> cap 0.002
-    //   nasal_bone_r  0.5 sqrt( 0.0084^2 + 0.031373^2 + 0.020936^2 )   = 0.0193206 -> cap 0.0023185
-    // d = clamp( 0.12 dist, 0.0015, cap ), dist from the selected part's nearest surface point to the
-    // other part's centre (measured here on the level on screen). Five pairs the neighbour rule
-    // leaves alone; two of them (frontal and sphenoid with the occipital) are both on the midline,
-    // where the offset loses its sideways share and keeps this length.
-    {
-      const pairs = [ [ 'frontal_bone', 'occipital_bone', 0.0105829 ], [ 'sphenoid_bone', 'occipital_bone', 0.0083930 ], [ 'maxilla_r', 'occipital_bone', 0.0058873 ],
-        [ 'tooth_36', 'maxilla_l', 0.002 ], [ 'nasal_bone_r', 'nasal_bone_l', 0.0023185 ] ];
-      const rows = [];
-      for ( const [ s, p, cap ] of pairs ) {
-        v.select( s );
-        v.setApart( true, 0 );
-        const g = v.parts.get( s ).mesh.geometry, pc = new THREE.Vector3().fromArray( v.parts.get( p ).def.center );
-        const dist = pc.distanceTo( g.boundsTree.closestPointToPoint( pc, {} ).point );
-        const want = Math.min( cap, Math.max( 0.0015, 0.12 * dist ) );
-        const got = v.apart.offsets.get( p ).length();
-        const kind = want === cap ? 'cap' : want === 0.0015 ? 'min' : 'between';
-        rows.push( { s, p, kind, path: v._ap.paths.get( p ), held: v._ap.held.has( p ), distMm: mm( dist ), wantMm: mm( want ), gotMm: mm( got ), err: Math.abs( got - want ) } );
-        v.setApart( false, 0 );
-      }
-      o.distance = rows;
-      check( 'apart: distance = clamp( 0.12 dist, 1.5 mm, cap ) for five pairs that the neighbour rule leaves alone (caps worked out by hand, within 0.0002 mm; at the cap, at 1.5 mm and in between)',
-        rows.every( ( r ) => r.path === 'surface' && ! r.held && r.err < 2e-7 ) && [ 'cap', 'min', 'between' ].every( ( k ) => rows.some( ( r ) => r.kind === k ) ), J( rows ) );
-      v.select( null );
-    }
-
-    // ---- teeth and their jaw ----
-    // A tooth's root sits in its socket, touching the bone, so the nearest distance between the
-    // two is about 0 before and after, whatever the tooth does: it cannot show a root pushed
-    // through the wall. Measured here instead: how many of about 300 of the tooth's points lie
-    // INSIDE the jaw bone, more than 0.3 mm from its surface (see insideCount), before and after
-    // the spread. A pair fails when that number grows by more than 3 % of the points. (That much
-    // is the measure's own noise: on the straight way out the hooked roots of the lower second
-    // molars and the three roots of the upper molars graze the bone by up to 9 points of 308 at
-    // Full, whatever the direction. Off the bite a tooth gains 20 to 120 points.)
-    //  - the mandible and each maxilla selected: each of its own teeth;
-    //  - each tooth selected: that tooth against its own jaw bone (the bone moves, the tooth stays).
-    {
-      const DEEP = 0.0003;
-      const pts = {}, before = {};
-      for ( const k of teeth ) { pts[ k ] = samplePts( k, 300 ); before[ k ] = insideCount( pts[ k ], jawOf( k ), none, DEEP ); }
-      const tol = ( k ) => Math.ceil( pts[ k ].length * 0.03 );
-      const rows = {}, fails = [];
-      for ( const jaw of [ 'mandible', 'maxilla_r', 'maxilla_l' ] ) {
-        v.select( jaw );
-        v.setApart( true, 0 );
-        rows[ jaw ] = [];
-        for ( const k of teeth.filter( ( t ) => jawOf( t ) === jaw ) ) {
-          const after = insideCount( pts[ k ], jaw, v.apart.offsets.get( k ), DEEP );
-          if ( after > before[ k ] + tol( k ) ) fails.push( jaw + '|' + k );
-          rows[ jaw ].push( [ k, v._ap.paths.get( k ), before[ k ], after, pts[ k ].length ] );
-        }
-        v.setApart( false, 0 );
-      }
-      const fromTooth = [], failsTooth = [];
-      for ( const k of teeth ) {
-        v.select( k );
-        v.setApart( true, 0 );
-        const jaw = jawOf( k ), after = insideCount( pts[ k ], jaw, none.clone().sub( v.apart.offsets.get( jaw ) ), DEEP );
-        if ( after > before[ k ] + tol( k ) ) failsTooth.push( k + '|' + jaw );
-        fromTooth.push( [ k, v._ap.paths.get( jaw ), before[ k ], after ] );
-        v.setApart( false, 0 );
-      }
-      o.teeth = { level: v.level, deepMm: 0.3, fails, failsTooth, bite: APART_BITE.size, rows, fromTooth };
-      check( 'apart: teeth and jaw: with the mandible or a maxilla selected no tooth of its own ends with more points inside the bone (more than 0.3 mm deep) than it began with; the same for each tooth selected, against its own jaw bone',
-        ! fails.length && ! failsTooth.length && Object.values( rows ).reduce( ( n, r ) => n + r.length, 0 ) === teeth.length, J( { fails, failsTooth, level: v.level, rows } ).slice( 0, 1500 ) );
-
-      // The check can fail: a pair taken out of APART_BITE goes back to the plain rule (the
-      // nearest wall of the bone, or the bone's centre), and its root then goes into the bone.
-      const out2 = {};
-      const proof = [ [ 'mandible', 'tooth_31' ], [ 'mandible', 'tooth_37' ], [ 'maxilla_r', 'tooth_16' ], [ 'maxilla_l', 'tooth_26' ] ];
-      const had = proof.map( ( [ j, k ] ) => APART_BITE.delete( j + '|' + k ) );
-      try {
-        for ( const [ jaw, k ] of proof ) {
-          v.select( jaw );
-          v.setApart( true, 0 );
-          const after = insideCount( pts[ k ], jaw, v.apart.offsets.get( k ), DEEP );
-          out2[ jaw + '|' + k ] = { path: v._ap.paths.get( k ), before: before[ k ], after, tol: tol( k ), fails: after > before[ k ] + tol( k ) };
-          v.setApart( false, 0 );
-        }
-      } finally { proof.forEach( ( [ j, k ], i ) => { if ( had[ i ] ) APART_BITE.add( j + '|' + k ); } ); }
-      o.teethOffBite = out2;
-      check( 'apart: teeth and jaw: the same measure fails for a pair taken off the bite (the plain rule takes the root into the bone): mandible with 31 and 37, a maxilla with 16 and 26',
-        Object.values( out2 ).every( ( r ) => r.fails && r.path !== 'bite' ), J( out2 ) );
-
-      // the bite rule itself: a tooth leaves its jaw bone 1.5 mm along its own long axis (up for a
-      // lower tooth, down for an upper one, within 40 degrees of the model's up); the jaw bone seen
-      // from the tooth goes the same distance the other way; every other tooth of that jaw goes
-      // with the bone
-      const got = {};
-      const unit = ( x ) => x.clone().normalize();
-      let biteOk = true;
-      for ( const [ jaw, k, sign ] of [ [ 'mandible', 'tooth_36', 1 ], [ 'mandible', 'tooth_31', 1 ], [ 'maxilla_r', 'tooth_16', - 1 ], [ 'maxilla_l', 'tooth_21', - 1 ] ] ) {
-        v.select( jaw );
-        v.setApart( true, 0 );
-        const a = v.apart.offsets.get( k ).clone(), pa = v._ap.paths.get( k );
-        v.select( k ); // re-centred on the tooth
-        v._stepApart( Infinity );
-        const b = ( v.apart.offsets.get( jaw ) || new THREE.Vector3( NaN, 0, 0 ) ).clone(), pb = v._ap.paths.get( jaw ); // no offset (the spread did not follow the selection): fails by name
-        const mates = teeth.filter( ( t ) => t !== k && jawOf( t ) === jaw );
-        const withBone = mates.every( ( t ) => v.apart.offsets.get( t ).equals( b ) && v._ap.paths.get( t ) === 'jaw' );
-        // the long axis by another way: from the middle of the half of the points towards the root
-        // to the middle of the half towards the crown (sorted along the model's up)
-        const q = samplePts( k, 300 ).sort( ( m, n ) => ( m.y - n.y ) * sign ), half = q.length >> 1, lo = new THREE.Vector3(), hi = new THREE.Vector3();
-        q.forEach( ( p, i ) => ( i < half ? lo : hi ).add( p ) );
-        const rough = hi.divideScalar( q.length - half ).sub( lo.divideScalar( half ) ).normalize();
-        const r = got[ jaw + '>' + k ] = { paths: [ pa, pb ], mm: [ mm( a.length() ), mm( b.length() ) ], dir: unit( a ).toArray().map( ( x ) => + x.toFixed( 3 ) ),
-          opposite: r6( a.clone().add( b ).length() ), fromUpDeg: + THREE.MathUtils.radToDeg( unit( a ).angleTo( new THREE.Vector3( 0, sign, 0 ) ) ).toFixed( 1 ),
-          fromRoughDeg: + THREE.MathUtils.radToDeg( unit( a ).angleTo( rough ) ).toFixed( 1 ), withBone };
-        biteOk = biteOk && pa === 'bite' && pb === 'bite' && Math.abs( a.length() - 0.0015 ) < 1e-9 && r.opposite < 1e-12 && r.fromUpDeg < 40 && r.fromRoughDeg < 15 && withBone;
-        v.setApart( false, 0 );
-      }
-      o.bite = got;
-      check( 'apart: the bite rule: a tooth leaves its own jaw bone 1.5 mm along the tooth\'s long axis (lower teeth upwards, upper teeth downwards), the jaw bone leaves that tooth the other way, and the jaw\'s other teeth go with the bone',
-        biteOk, J( got ) );
-
-      // around every part, a tooth that is not on the bite has exactly the offset of its own jaw
-      // bone (so it cannot go into that bone, and the teeth of a jaw keep their row)
+    // ---- units: members move with their base; around its own base a member leaves along its way out ----
+    if ( groups.length ) {
+      const members = [ ...baseOf.keys() ];
+      // (1) around every part that is not their base, the members of a group have exactly their base's offset
       const loose = [];
       for ( const id of allIds ) {
-        const to = v._apartTargets( id );
-        for ( const k of teeth ) {
-          const jaw = jawOf( k );
-          if ( k === id || jaw === id ) continue;
-          if ( ! to.get( k ).equals( to.get( jaw ) ) ) loose.push( id + '>' + k );
+        const { to } = planOf( id );
+        for ( const k of members ) {
+          const base = baseOf.get( k );
+          if ( k === id || base === id ) continue;
+          if ( ! offOf( to, k ).equals( offOf( to, base ) ) ) loose.push( id + '>' + k );
         }
       }
-      o.teethWithJaw = { loose: loose.length, first: loose.slice( 0, 8 ) };
-      check( 'apart: around every other part each tooth moves exactly as its own jaw bone does (the teeth of a jaw keep their row and stay out of the bone)', ! loose.length, J( o.teethWithJaw ) );
+      o.unitsTogether = { members: members.length, loose: loose.length, first: loose.slice( 0, 8 ) };
+      check( 'apart: around every other part each member of a unit moves exactly as its base does (a jaw keeps its teeth)', members.length > 0 && ! loose.length, J( o.unitsTogether ) );
 
-      // ---- neighbouring teeth do not move into each other ----
-      // each tooth and the next one along its arch, around the parts where they used to collide:
-      // the points of the one inside the other (both ways, about 300 points each), before and
-      // after. A pair fails when it gains more than 2 % of its points.
-      const arch = ( nums ) => nums.map( ( n ) => 'tooth_' + n ).filter( ( k ) => allIds.includes( k ) );
-      const rowsN = [ arch( [ 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27 ] ), arch( [ 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37 ] ) ];
-      const nb = rowsN.flatMap( ( r ) => r.slice( 1 ).map( ( k, i ) => [ r[ i ], k ] ) );
-      const baseN = nb.map( ( [ A, B ] ) => insideCount( pts[ A ], B, none, 0 ) + insideCount( pts[ B ], A, none, 0 ) );
-      const centresN = [ 'mandible', 'maxilla_r', 'maxilla_l', 'sphenoid_bone', 'frontal_bone', 'temporal_bone_l', 'vomer', 'tooth_13', 'tooth_34', 'tooth_36', 'tooth_16' ].filter( ( k ) => allIds.includes( k ) );
-      const gains = [], failsN = [], rel = new THREE.Vector3();
-      let measured = 0, worst = 0;
-      for ( const id of centresN ) {
-        v.select( id );
-        v.setApart( true, 0 );
-        const off = ( k ) => v.apart.offsets.get( k ) || none;
-        nb.forEach( ( [ A, B ], i ) => {
-          if ( off( A ).equals( off( B ) ) ) return; // they move as one
-          measured ++;
-          const after = insideCount( pts[ A ], B, rel.subVectors( off( A ), off( B ) ), 0 ) + insideCount( pts[ B ], A, rel.subVectors( off( B ), off( A ) ), 0 );
-          const gain = after - baseN[ i ], lim = Math.ceil( 0.02 * ( pts[ A ].length + pts[ B ].length ) );
-          worst = Math.max( worst, gain );
-          if ( gain > 0 ) gains.push( id + ':' + A + '/' + B + ' ' + baseN[ i ] + '>' + after );
-          if ( gain > lim ) failsN.push( id + ':' + A + '/' + B + ' ' + baseN[ i ] + '>' + after );
-        } );
-        v.setApart( false, 0 );
+      // (2) the base selected: each member leaves along the data's way out (the tooth's long axis:
+      // within 15 degrees of the axis found here another way, from the middle of the half of its
+      // points towards the root to the middle of the half towards the crown), and gains no points
+      // inside the base, 0.3 mm under the surface (limit 3 %)
+      const DEEP = 0.0003, rows = {}, fails = [], offAxis = [], stay = [];
+      for ( const g of groups ) {
+        const { to, kind } = planOf( g.base );
+        rows[ g.base ] = [];
+        for ( const k of g.members ) {
+          const want = outOf( k ), a = offOf( to, k );
+          if ( ! want ) continue;
+          if ( a.length() === 0 ) { stay.push( k ); continue; }
+          const ang = THREE.MathUtils.radToDeg( a.clone().normalize().angleTo( want ) );
+          const q = samplePts( k, 300 ).sort( ( m, n ) => m.dot( want ) - n.dot( want ) ), half = q.length >> 1, lo = new THREE.Vector3(), hi = new THREE.Vector3();
+          q.forEach( ( p, i ) => ( i < half ? lo : hi ).add( p ) );
+          const rough = THREE.MathUtils.radToDeg( hi.divideScalar( q.length - half ).sub( lo.divideScalar( half ) ).normalize().angleTo( want ) );
+          const before = insideCount( pts( k ), g.base, none, DEEP ), after = insideCount( pts( k ), g.base, a, DEEP );
+          if ( kind.get( k ) !== 'out' || ang > 1e-3 || rough > 15 ) offAxis.push( k + ' ' + kind.get( k ) + ' ' + ang.toFixed( 3 ) + ' ' + rough.toFixed( 1 ) );
+          if ( after > before + Math.ceil( 0.03 * pts( k ).length ) ) fails.push( k + ' ' + before + '>' + after );
+          rows[ g.base ].push( [ k, mm( a.length() ), + rough.toFixed( 1 ), before, after ] );
+        }
       }
-      o.neighbours = { level: v.level, pairs: nb.length, centres: centresN, measured, worstGain: worst, fails: failsN, gains };
-      check( 'apart: no two neighbouring teeth gain points inside each other (26 pairs along the arches; around the mandible, both maxillae, the sphenoid, the frontal, a temporal, the vomer and teeth 13, 16, 34, 36)',
-        nb.length === teeth.length - 2 && ! failsN.length, J( o.neighbours ).slice( 0, 1500 ) );
+      o.unitsOut = { level: v.level, fails, offAxis, stay, rows };
+      check( 'apart: a base selected: each of its members leaves it along its own way out from the data (a tooth along its long axis, checked against the axis found from its points) and ends with no more points inside the base than it began with',
+        ! fails.length && ! offAxis.length && stay.length <= 2 && Object.values( rows ).reduce( ( n, r ) => n + r.length, 0 ) >= members.length - 2, J( o.unitsOut ).slice( 0, 1800 ) );
+
+      // (3) a member selected: its own base does not leave it (it comes out along its rail), the
+      // first rail is the data's way out, and whatever moves stands in that way
+      const wrong = [], noRail = [];
+      for ( const k of members ) {
+        const want = outOf( k );
+        if ( ! want ) continue;
+        const { to, plan, kind } = planOf( k );
+        if ( to.has( baseOf.get( k ) ) ) wrong.push( k + ': its base moves' );
+        if ( [ ...kind.values() ].some( ( x ) => x === 'near' || x === 'out' ) ) wrong.push( k + ': a part leaves by the gap' );
+        if ( ! plan.way || ! plan.way.given || new THREE.Vector3().fromArray( plan.way.dir ).angleTo( want ) > 1e-6 ) wrong.push( k + ': way' );
+        if ( ! plan.rails.length ) noRail.push( k ); else if ( new THREE.Vector3().fromArray( plan.rails[ 0 ].dir ).angleTo( want ) > 1e-6 ) wrong.push( k + ': rail' );
+      }
+      o.memberSelected = { wrong: wrong.slice( 0, 12 ), noRail };
+      check( 'apart: a member selected (a tooth): its base stays, nothing leaves by the gap, its way out and its first rail are the data\'s; only a few members have no room to come out at all',
+        ! wrong.length && noRail.length <= 4, J( o.memberSelected ) );
+    }
+
+    // ---- what stands in the way out moves as a whole ----
+    // The members whose way out runs into another unit (an upper tooth: the lower jaw with all its
+    // teeth stands under it). Around each of them:
+    //  - every part of the unit in the way has one and the same offset, along the way out (the
+    //    mandible keeps its teeth);
+    //  - sliding the part along its rail, a third at a time, puts none of its points inside any
+    //    part of that unit, nor any of theirs inside it;
+    //  - with that unit left at home the same slide does (so it had to move).
+    if ( groups.length ) {
+      const rows = {}, wrong = [];
+      let tried = 0, needed = 0;
+      for ( const k of [ ...baseOf.keys() ] ) {
+        const { to, plan, kind } = planOf( k );
+        if ( ! plan.way || ! plan.way.blockers.length || ! plan.rails.length ) continue;
+        const dir = new THREE.Vector3().fromArray( plan.rails[ 0 ].dir ), len = plan.rails[ 0 ].len;
+        for ( const key of plan.way.blockers ) {
+          const U = plan.units.find( ( X ) => X.key === key ), g = groups.find( ( x ) => x.base === key );
+          if ( ! g || U.ids.length < 2 ) continue; // a unit of one part
+          tried ++;
+          const off = offOf( to, key );
+          const whole = U.ids.length === g.members.length + 1 && U.ids.every( ( x ) => offOf( to, x ).equals( off ) && kind.get( x ) === 'way' ) && off.length() > 0
+            && off.clone().normalize().angleTo( dir ) < 1e-5;
+          let moved = 0, home = 0;
+          const slide = new THREE.Vector3();
+          for ( const s of [ 1 / 3, 2 / 3, 1 ] ) {
+            slide.copy( dir ).multiplyScalar( len * s );
+            for ( const x of U.ids ) {
+              if ( boxesNear( k, x, slide, off ) ) moved += inside2( k, x, slide, off );
+              if ( boxesNear( k, x, slide, none ) ) home += inside2( k, x, slide, none );
+            }
+          }
+          if ( home > 0 ) needed ++;
+          rows[ k + '>' + key ] = { parts: U.ids.length, offMm: mm( off.length() ), railMm: mm( len ), insideMoved: moved, insideAtHome: home, whole };
+          if ( ! whole || moved > 0 ) wrong.push( k + '>' + key );
+        }
+      }
+      const molars = [ 'tooth_16', 'tooth_17', 'tooth_26', 'tooth_27' ].filter( ( k ) => allIds.includes( k ) );
+      o.wayUnit = { tried, needed, wrong, rows };
+      check( 'apart: a part\'s way out is cleared by the whole unit that stands in it: around each upper tooth the mandible and all its teeth move together, by one offset along the way out, and the tooth slides its whole rail without a point inside any of them; left at home, they would be in its way',
+        tried >= 8 && ! wrong.length && needed >= tried * 0.5 && molars.every( ( k ) => rows[ k + '>mandible' ] && rows[ k + '>mandible' ].parts === 15 && rows[ k + '>mandible' ].insideAtHome > 0 && rows[ k + '>mandible' ].railMm >= 10 ), J( o.wayUnit ).slice( 0, 1800 ) );
+    }
+    clean();
+
+    // ---- rails: the selected part slides, stops before it touches, and snaps home ----
+    // Every part in turn, spread around it. For each of its rails (three at most):
+    //  - a slide past the end stops at the end; the offset is exactly the rail's direction x the length;
+    //  - at the end and half way, no pair (the part, another part where it stands now) gains more
+    //    than 3 % of its sampled points inside each other (a member on its own way out against
+    //    its base: 0.3 mm under the surface);
+    //  - a slide to under half a millimetre is home exactly (no offset, the identity), "back in
+    //    place" too; while out on one rail the other rails refuse.
+    // Parts with no rail are listed (boxed in, or no room to start).
+    {
+      const fails = [], wrong = [], none0 = [], lens = {}, homeIn = new Map();
+      let railsAll = 0, most = 0, railEvents = 0;
+      let counting = true;
+      v.on( 'rails', () => { if ( counting ) railEvents ++; } );
+      for ( const id of allIds ) {
+        v.setApart( false, 0 );
+        v.select( id );
+        if ( ! v.setApart( true, 0 ) ) { wrong.push( id + ': no spread' ); continue; }
+        const rails = v.rails, to = v.apart.offsets, plan = v._ap.plan;
+        most = Math.max( most, rails.length );
+        if ( ! rails.length ) { none0.push( id + ( plan.boxed ? '' : ' (short)' ) ); continue; }
+        lens[ id ] = rails.map( ( r ) => mm( r.len ) );
+        const given = plan.way && plan.way.given, base = baseOf.get( id );
+        for ( let i = 0; i < rails.length; i ++ ) {
+          railsAll ++;
+          const r = rails[ i ];
+          const ok = v.railTo( i, r.len + 0.05 );
+          const st = v.railState, at = shift( id ), wantAt = r.dir.clone().multiplyScalar( r.len );
+          if ( ! ok || st.i !== i || st.t !== r.len || at.distanceTo( wantAt ) > 1e-12 || ! pureMove( id ) || ! isFinite( r.len ) || r.len < 0.006 - 1e-9 || r.len > 0.024 + 1e-9 ) wrong.push( id + ' rail ' + i + ': end ' + J( st ) );
+          if ( rails.length > 1 && v.railTo( 1 - i, 0.004 ) !== false ) wrong.push( id + ' rail ' + i + ': the other rail answers' );
+          for ( const s of [ 1, 0.5 ] ) {
+            const slide = r.dir.clone().multiplyScalar( r.len * s );
+            for ( const k of allIds ) {
+              if ( k === id ) continue;
+              const ob = offOf( to, k );
+              if ( ! boxesNear( id, k, slide, ob ) ) continue;
+              const deep = given && i === 0 && k === base ? 0.0003 : 0, key = id + '|' + k + '|' + deep;
+              if ( ! homeIn.has( key ) ) homeIn.set( key, inside2( id, k, none, none, deep ) );
+              const after = inside2( id, k, slide, ob, deep );
+              if ( after > homeIn.get( key ) + limit2( id, k ) ) fails.push( id + ' rail ' + i + ' x' + s + ' / ' + k + ' ' + homeIn.get( key ) + '>' + after );
+            }
+          }
+          // under half a millimetre: home, exactly
+          v.railTo( i, 0.0004 );
+          if ( v.railState.i !== - 1 || v.railState.t !== 0 || v.apart.offsets.has( id ) || ! ident( id ) || ! isI( v.xray.matrix ) ) wrong.push( id + ' rail ' + i + ': not home ' + J( v.railState ) );
+          v.railTo( i, r.len * 0.5 );
+          const out = v.railState.i === i && ! ident( id ) && v.xray.matrix.equals( v.parts.get( id ).mesh.matrix );
+          v.railHome( 0 );
+          if ( ! out || v.railState.i !== - 1 || v.apart.offsets.has( id ) || ! ident( id ) ) wrong.push( id + ' rail ' + i + ': back in place' );
+        }
+      }
+      counting = false;
+      v.setApart( false, 0 );
       v.select( null );
-      take();
+      o.rails = { level: v.level, parts: Object.keys( lens ).length, rails: railsAll, most, none: none0, lensMm: lens, wrong: wrong.slice( 0, 12 ), fails: fails.slice( 0, 12 ), failCount: fails.length, events: railEvents };
+      check( 'apart: rails: every part with a rail slides to its end and no further, exactly along the rail; at the end and half way it is inside no other part (3 % of the sampled points at most, on the meshes); under half a millimetre and "back in place" are home exactly; three rails at most, 6 to 24 mm long',
+        railsAll >= 20 && most <= 3 && ! wrong.length && ! fails.length && railEvents > railsAll, J( o.rails ).slice( 0, 1800 ) );
+      clean();
+    }
+
+    // ---- boxed in: no rail, no arrows ----
+    // A part with no way out (the plan says boxed) gets no rail. Checked on the meshes for up to
+    // four of them: along each of the 26 directions (faces, edges and corners of a cube), stepping
+    // 3 mm at a time to the far side of the region, the part's points come to lie inside some other
+    // part standing where the spread put it (two points or more of 200).
+    {
+      const boxed = [], open = [], rows = {};
+      for ( const id of allIds ) { const { plan } = planOf( id ); if ( plan.boxed ) boxed.push( id ); }
+      const dirs = [];
+      for ( let x = - 1; x <= 1; x ++ ) for ( let y = - 1; y <= 1; y ++ ) for ( let z = - 1; z <= 1; z ++ ) if ( x || y || z ) dirs.push( new THREE.Vector3( x, y, z ).normalize() );
+      const bb = new THREE.Box3();
+      for ( const k of allIds ) { const b = v.parts.get( k ).def.bbox; bb.expandByPoint( new THREE.Vector3().fromArray( b.min ) ); bb.expandByPoint( new THREE.Vector3().fromArray( b.max ) ); }
+      const span = bb.getSize( new THREE.Vector3() ).length();
+      const probe = [ 'sphenoid_bone', 'ethmoid_bone', 'vomer', 'palatine_bone_l' ].filter( ( k ) => boxed.includes( k ) );
+      for ( const id of probe ) {
+        const { to } = planOf( id );
+        const base = new Map(), slide = new THREE.Vector3();
+        let free = 0, first = Infinity, last = 0;
+        for ( const d of dirs ) {
+          let met = - 1;
+          for ( let s = 0.003; s <= span && met < 0; s += 0.003 ) {
+            slide.copy( d ).multiplyScalar( s );
+            for ( const k of allIds ) {
+              if ( k === id ) continue;
+              const ob = offOf( to, k );
+              if ( ! boxesNear( id, k, slide, ob ) ) continue;
+              if ( ! base.has( k ) ) base.set( k, insideCount( pts( id ), k, rel.copy( ob ).negate(), 0 ) );
+              if ( insideCount( pts( id ), k, rel.subVectors( slide, ob ), 0 ) >= base.get( k ) + 2 ) { met = s; break; }
+            }
+          }
+          if ( met < 0 ) { free ++; open.push( id + ' ' + d.toArray().map( ( x ) => + x.toFixed( 2 ) ) ); } else { first = Math.min( first, met ); last = Math.max( last, met ); }
+        }
+        rows[ id ] = { free, nearestMm: mm( first ), furthestMm: mm( last ) };
+      }
+      // on the page: a boxed-in part selected and spread shows no arrow and no "back in place"
+      const shown = () => [ ...document.querySelectorAll( '#rails button' ) ].filter( ( b ) => ! b.hidden ).length;
+      let buttons = - 1, railsOn = null;
+      if ( probe.length ) {
+        v.select( probe[ 0 ] );
+        v.setApart( true, 0 );
+        land();
+        buttons = shown();
+        railsOn = { n: v.rails.length, state: v.railState, railTo: v.railTo( 0, 0.005 ), railStep: v.railStep( 0 ), railHome: v.railHome( 0 ), ident: ident( probe[ 0 ] ) };
+      }
+      o.boxed = { boxed, probe, rows, open, buttons, railsOn };
+      check( 'apart: a boxed-in part gets no rail and no arrows: for the sphenoid and up to three more, every one of 26 directions runs into another part (measured on the meshes); on the page no arrow is shown and the rail calls do nothing',
+        boxed.includes( 'sphenoid_bone' ) && probe.length >= 2 && ! open.length && buttons === 0 && railsOn.n === 0 && railsOn.state.on === false && railsOn.railTo === false && railsOn.railStep === false && railsOn.railHome === false && railsOn.ident, J( o.boxed ) );
+      clean();
+    }
+
+    // ---- the arrows on the page ----
+    // A part with a rail, spread: one round arrow per rail (three at most), each 44 px or more,
+    // inside the view, clear of the card and of the parts tab. A tap takes the part a third of
+    // the rail out (animated); "back in place" appears with its label in the page's language and
+    // the other arrows go; a drag along the arrow slides the part with the finger, a drag across
+    // it does not; a long drag stops at the rail's end, a long drag back ends at home exactly.
+    // Picking another part, Reset and "Put back" each put the part home.
+    {
+      const layer = $( 'rails' );
+      const arrows = () => [ ...layer.querySelectorAll( '.rail-arrow' ) ].filter( ( b ) => ! b.hidden );
+      const pill = () => layer.querySelector( '.rail-home' );
+      const centre = ( b ) => { const r = b.getBoundingClientRect(); return [ r.left + r.width / 2, r.top + r.height / 2 ]; };
+      const fire = ( b, type, x, y, id = 81, kind = 'touch' ) => b.dispatchEvent( new PointerEvent( type, { pointerId: id, pointerType: kind, isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } ) );
+      const turn = ( b ) => { const m = /rotate\(([-\d.]+)deg\)/.exec( b.firstElementChild.style.transform ), a = ( m ? + m[ 1 ] : 0 ) * Math.PI / 180; return [ Math.cos( a ), Math.sin( a ) ]; };
+      const drag = ( b, dx, dy, kind ) => { const [ x, y ] = centre( b ); fire( b, 'pointerdown', x, y, 82, kind ); for ( let s = 1; s <= 4; s ++ ) fire( b, 'pointermove', x + dx * s / 4, y + dy * s / 4, 82, kind ); fire( b, 'pointerup', x + dx, y + dy, 82, kind ); land(); };
+      const railCount = ( k ) => { v.select( k ); v.setApart( true, 0 ); const n = v.rails.length; v.setApart( false, 0 ); return n; };
+      const withRail = [ 'zygomatic_bone_l', ...allIds ].find( ( k ) => allIds.includes( k ) && railCount( k ) > 0 );
+      const f = o.arrows = { part: withRail };
+      v.select( withRail );
+      v.setApart( true );
+      const during = { rails: v.rails.length, shown: arrows().length }; // while the spread animates: none
+      await settle();
+      v.renderNow();
+      const rails = v.rails, list = arrows();
+      const C = v.canvas.getBoundingClientRect(), keep = [ 'card', 'parts-tab' ].map( $ ).filter( ( e ) => e && ! e.hidden ).map( ( e ) => e.getBoundingClientRect() );
+      const boxes = list.map( ( b ) => b.getBoundingClientRect() );
+      f.during = during;
+      f.shown = { rails: rails.length, arrows: list.length, sizes: boxes.map( ( r ) => [ Math.round( r.width ), Math.round( r.height ) ] ), label: list.map( ( b ) => b.getAttribute( 'aria-label' ) ), pill: ! pill().hidden,
+        inside: boxes.every( ( r ) => r.left >= C.left && r.right <= C.right && r.top >= C.top && r.bottom <= C.bottom ),
+        clear: boxes.every( ( r ) => keep.every( ( k ) => r.right <= k.left || r.left >= k.right || r.bottom <= k.top || r.top >= k.bottom ) ),
+        onTop: list.every( ( b ) => { const [ x, y ] = centre( b ); return b.contains( document.elementFromPoint( x, y ) ); } ) };
+      check( 'arrows: no arrow while the spread animates; then one per rail (three at most), 44 px or more each way, named in the page\'s language, inside the view, clear of the card and the parts tab, on top of the model; no "back in place" while the part is home',
+        during.rails === 0 && during.shown === 0 && rails.length >= 1 && rails.length <= 3 && list.length === rails.length && f.shown.sizes.every( ( s ) => s[ 0 ] >= 44 && s[ 1 ] >= 44 ) && f.shown.label.every( ( s ) => s === t( 'rail_out' ) && s.length > 0 )
+        && f.shown.inside && f.shown.clear && f.shown.onTop && ! f.shown.pill, J( f ) );
+      // a tap: one third of the rail, animated
+      const b0 = list[ 0 ], r0 = rails[ 0 ];
+      { const [ x, y ] = centre( b0 ); fire( b0, 'pointerdown', x, y ); fire( b0, 'pointerup', x + 2, y + 1 ); }
+      const tapNow = { anim: !! v._ap.anim, moving: v.moving, state: v.railState };
+      await settle();
+      v.renderNow();
+      const pr = pill().getBoundingClientRect();
+      f.tap = { ...tapNow, t: mm( v.railState.t ), wantMm: mm( r0.len / 3 ), at: mm( shift( withRail ).distanceTo( r0.dir.clone().multiplyScalar( r0.len / 3 ) ) ), arrows: arrows().length, pill: ! pill().hidden, pillText: pill().textContent, pillBox: [ Math.round( pr.width ), Math.round( pr.height ) ],
+        pillClear: keep.every( ( k ) => pr.right <= k.left || pr.left >= k.right || pr.bottom <= k.top || pr.top >= k.bottom ) && pr.left >= C.left && pr.right <= C.right && pr.top >= C.top && pr.bottom <= C.bottom };
+      check( 'arrows: a tap on an arrow slides the part one third of its rail out, animated; "back in place" appears (44 px high, labelled in the page\'s language, clear of the card and the parts tab) and only that rail\'s arrow stays',
+        tapNow.anim && tapNow.moving && Math.abs( v.railState.t - r0.len / 3 ) < 1e-9 && f.tap.at < 1e-6 && f.tap.arrows === 1 && f.tap.pill && f.tap.pillText === t( 'rail_home' ) && f.tap.pillBox[ 1 ] >= 44 && f.tap.pillClear, J( f.tap ) );
+      // drags
+      const [ ex, ey ] = turn( arrows()[ 0 ] );
+      const t1 = v.railState.t;
+      drag( arrows()[ 0 ], - ey * 60, ex * 60 ); // across the arrow
+      const across = v.railState.t;
+      drag( arrows()[ 0 ], ex * 30, ey * 30, 'pen' ); // along it, with a pencil
+      const along = v.railState.t, onRail = shift( withRail ).clone().cross( r0.dir ).length();
+      v.renderNow();
+      const [ ex2, ey2 ] = turn( arrows()[ 0 ] ); // the arrow has not turned with the part out
+      drag( arrows()[ 0 ], ex * 3000, ey * 3000, 'mouse' );
+      const end = { t: v.railState.t, cls: arrows()[ 0 ].classList.contains( 'end' ) };
+      drag( arrows()[ 0 ], - ex * 6000, - ey * 6000 );
+      v.renderNow();
+      const back = { state: v.railState, ident: ident( withRail ), has: v.apart.offsets.has( withRail ), pill: ! pill().hidden, arrows: arrows().length };
+      f.drag = { t1: mm( t1 ), acrossMm: mm( across ), alongMm: mm( along ), onRail: r6( onRail ), endMm: mm( end.t ), endMark: end.cls, railMm: mm( r0.len ), arrowTurned: r6( Math.hypot( ex2 - ex, ey2 - ey ) ), back };
+      check( 'arrows: a drag across the arrow does not move the part, a drag along it (pencil) slides it out along the rail and the arrow keeps its direction, a long drag (mouse) stops at the rail\'s end, a long drag back (finger) ends at home exactly; then every arrow is back and "back in place" is gone',
+        Math.abs( across - t1 ) < 0.0005 && along > across + 0.0005 && onRail < 1e-12 && Math.hypot( ex2 - ex, ey2 - ey ) < 1e-3 && end.t === r0.len && end.cls && back.state.i === - 1 && back.state.t === 0 && back.ident && ! back.has && ! back.pill && back.arrows === rails.length, J( f.drag ) );
+      // "back in place", the keyboard, and the three ways everything goes home
+      arrows()[ 0 ].dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Enter', bubbles: true, cancelable: true } ) );
+      await settle();
+      const key = v.railState.t;
+      pill().click();
+      const homing = !! v._ap.anim;
+      await settle();
+      const home1 = ident( withRail ) && v.railState.i === - 1;
+      const outAgain = () => { v.select( withRail ); v.setApart( true, 0 ); v.railTo( 0, 0.006 ); land(); return ! ident( withRail ) && v.railState.i === 0; };
+      const other = allIds.find( ( k ) => k !== withRail && ! baseOf.has( k ) && ! groups.some( ( g ) => g.base === k ) );
+      const a1 = outAgain();
+      v.select( other );
+      await settle();
+      const slid = r0.dir.clone().multiplyScalar( 0.006 );
+      const byPick = { out: a1, home: shift( withRail ).distanceTo( slid ) > 1e-6, state: v.railState, on: v.apart.on, id: v.apart.id };
+      v.setApart( false, 0 );
+      const a2 = outAgain();
+      v.reset();
+      await settle();
+      const byReset = { out: a2, ident: allIdent(), on: v.apart.on, shown: arrows().length + ( pill().hidden ? 0 : 1 ) };
+      const a3 = outAgain();
+      v.setApart( false );
+      await settle();
+      const byOff = { out: a3, ident: allIdent(), shown: arrows().length + ( pill().hidden ? 0 : 1 ) };
+      f.home = { keyMm: mm( key ), homing, home1, byPick, byReset, byOff };
+      check( 'arrows: Enter on an arrow steps the part out, "back in place" brings it home (animated); picking another part, Reset and "Put back" each end with the part off its rail and no arrow left from it',
+        Math.abs( key - r0.len / 3 ) < 1e-9 && homing && home1 && byPick.out && byPick.home && byPick.state.i === - 1 && byPick.on && byPick.id === other && byReset.out && byReset.ident && ! byReset.on && byReset.shown === 0 && byOff.out && byOff.ident && byOff.shown === 0, J( f.home ) );
+      clean();
+    }
+
+    // ---- with no description of the region: the same rules, nothing region-specific ----
+    // The data is taken away (as for a region that has none): every part is its own unit, no way
+    // out is given, no midline. The spread must still be sane: around every part nothing is left
+    // colliding and not every part moves; around six parts no pair gains points inside each other
+    // (but see the hollows below); a member of a unit is now free of its base. Then the data is
+    // put back.
+    if ( data ) {
+      v.setSpreadData( null );
+      let f;
+      try {
+        const bad = [], counts = {};
+        let givenWays = 0, railParts = 0, apartFromBase = 0;
+        for ( const id of allIds ) {
+          const { to, plan } = planOf( id );
+          counts[ id ] = to.size;
+          if ( plan.left.length ) bad.push( id + ': left ' + J( plan.left.slice( 0, 2 ) ) );
+          if ( to.has( id ) ) bad.push( id + ': the selected part moves' );
+          if ( plan.way && plan.way.given ) givenWays ++;
+          if ( plan.rails.length ) railParts ++;
+          if ( plan.rails.length > 3 ) bad.push( id + ': rails' );
+          for ( const [ k, b ] of baseOf ) if ( k !== id && b !== id && ! offOf( to, k ).equals( offOf( to, b ) ) ) { apartFromBase ++; break; }
+        }
+        const centres = [ 'mandible', 'sphenoid_bone', 'frontal_bone', 'zygomatic_bone_r', 'tooth_16', 'tooth_36' ].filter( ( k ) => allIds.includes( k ) ), fails = [];
+        const hollow = [];
+        let measured = 0, hollowAll = 0;
+        for ( const id of centres ) {
+          const { to } = planOf( id );
+          for ( const A of to.keys() ) {
+            for ( const B of allIds ) {
+              if ( B === A || ( to.has( B ) && B < A ) ) continue;
+              const oa = to.get( A ), ob = offOf( to, B );
+              if ( oa.equals( ob ) || ! boxesNear( A, B, oa, ob ) ) continue;
+              // A part that sits in a hollow of another (a tooth in its socket; the data names them:
+              // member and base) is the one thing the general rules cannot do right alone: the thin
+              // wall of the hollow is finer than the planner's cubes. Counted apart, not failed.
+              const hollowPair = baseOf.get( A ) === B || baseOf.get( B ) === A;
+              const before = inside2( A, B, none, none ), after = inside2( A, B, oa, ob );
+              if ( hollowPair ) { hollowAll ++; if ( after > before + limit2( A, B ) ) hollow.push( id + ':' + A + '/' + B + ' ' + before + '>' + after ); continue; }
+              measured ++;
+              if ( after > before + limit2( A, B ) ) fails.push( id + ':' + A + '/' + B + ' ' + before + '>' + after );
+            }
+          }
+        }
+        f = o.noData = { moved: counts, most: Math.max( ...Object.values( counts ) ), small: allIds.filter( ( k ) => counts[ k ] <= 15 ).length, bad: bad.slice( 0, 12 ), givenWays, railParts, apartFromBase, measured, fails: fails.slice( 0, 12 ), failCount: fails.length, hollowPairs: hollowAll, hollowInTheWall: hollow.length, hollowFirst: hollow.slice( 0, 6 ) };
+      } finally { v.setSpreadData( data ); }
+      check( 'apart: with the region\'s description taken away the spread still works by the general rules alone: nothing is left colliding by the plan, 99 in 100 pairs or more gain no points inside each other (six centres, on the meshes; a part in a hollow of another, which only the description can name, counted apart), not every part moves, parts still get rails, no way out is given, and members move free of their base',
+        ! f.bad.length && f.fails.length <= f.measured * 0.01 && f.measured > 100 && f.most < allIds.length - 1 && f.givenWays === 0 && f.railParts >= 10 && f.apartFromBase > 0, J( f ).slice( 0, 1800 ) );
+      clean();
     }
 
     // ---- 7.3: the card's X / Escape (select null), Hide, the eye of the selected part or its group ----
@@ -834,7 +1040,7 @@ export async function runApartCases( app, h ) {
       v.showAll();
       const flyingShowAll = !! v.tween;
       land();
-      const f = o.showAll = { on: v.apart.on, shown: v.shownCount(), same: sameOffsets( before, v.apart.offsets ), atTargets: atTargets(), back: [ 'parietal_bone_r', 'hyoid_bone', 'tooth_17' ].map( ( id ) => mm( shift( id ).distanceTo( before.get( id ) ) ) ), events: take(), flyingShowAll };
+      const f = o.showAll = { on: v.apart.on, shown: v.shownCount(), same: sameOffsets( before, v.apart.offsets ), atTargets: atTargets(), back: [ 'parietal_bone_r', 'hyoid_bone', 'tooth_17' ].map( ( id ) => mm( shift( id ).distanceTo( before.get( id ) || none ) ) ), events: take(), flyingShowAll };
       check( 'apart: Show all brings hidden parts back in their spread places; the spread stays on',
         f.on && f.shown === allIds.length && f.same && f.atTargets && f.back.every( ( x ) => x === 0 ) && ! f.events.length, J( f ) );
     }
@@ -881,7 +1087,7 @@ export async function runApartCases( app, h ) {
         ? 0 : mm( v.partCenter( 'zygomatic_bone_l' ).distanceTo( new THREE.Vector3().fromArray( v.parts.get( 'zygomatic_bone_l' ).def.center ) ) );
       v.select( 'mandible' ); // re-centred: the zygomatic now has an offset
       land();
-      const pc = v.partCenter( 'zygomatic_bone_l' ), want = new THREE.Vector3().fromArray( v.parts.get( 'zygomatic_bone_l' ).def.center ).add( v.apart.offsets.get( 'zygomatic_bone_l' ) );
+      const pc = v.partCenter( 'zygomatic_bone_l' ), want = new THREE.Vector3().fromArray( v.parts.get( 'zygomatic_bone_l' ).def.center ).add( v.apart.offsets.get( 'zygomatic_bone_l' ) || none );
       f.partCenterOffset = pc.distanceTo( want ) < 1e-12;
       f.events = take();
       check( 'apart: a pick from the list re-centres the spread and the camera turns as a list pick does; partCenter is where the part will be',
@@ -1235,12 +1441,19 @@ export async function runApartCases( app, h ) {
       clean();
     }
 
-    // ---- the first use: the time of the 50 direction queries ----
+    // ---- the time of a plan (the page keeps it; the solids are made ahead, in idle slices) ----
     {
-      v.select( 'mandible' );
-      v.setApart( true, 0 );
-      o.firstUse = { level: v.level, centre: 'mandible', queriesMs: + v._ap.computeMs.toFixed( 2 ), treeMs: + v._ap.treeMs.toFixed( 2 ) };
-      check( 'apart: the 50 direction queries take under 100 ms here', v._ap.computeMs < 100, J( o.firstUse ) );
+      const rows = {};
+      let worst = 0;
+      for ( const id of [ 'mandible', 'sphenoid_bone', 'frontal_bone', 'tooth_16', 'zygomatic_bone_l' ].filter( ( k ) => allIds.includes( k ) ) ) {
+        v.select( id );
+        v.setApart( true, 0 );
+        rows[ id ] = { planMs: + v._ap.computeMs.toFixed( 2 ), solidsMs: + v._ap.solidMs.toFixed( 2 ), moved: v.apart.offsets.size, rails: v.rails.length };
+        worst = Math.max( worst, v._ap.computeMs + v._ap.solidMs );
+        v.setApart( false, 0 );
+      }
+      o.planTime = { level: v.level, rows };
+      check( 'apart: working out a spread takes under 100 ms here (five parts; the solids were made ahead)', worst < 100, J( o.planTime ) );
       clean();
     }
   } finally {

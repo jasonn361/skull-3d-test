@@ -9,6 +9,7 @@ import { DetailGovernor } from './detail.js';
 import { Guard, readGuard, offAt, firstLevel } from './guard.js';
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
+import { RailArrows } from './rails.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -233,7 +234,9 @@ async function start() {
     if ( Number.isFinite( x ) ) { shared[ u ].value = x; viewer.pinned.add( u ); }
   }
   startGovernor( SELFTEST ? null : savedDetail );
-  window.skullApp = { viewer, manifest, state, setLevel, setLook, setOutlines, results, timings, tipsReady, version: VERSION, pickFromList, setPartsOpen,
+  // the spread's data: asked for now, used when it is there (a spread that is on is worked out again)
+  const spreadReady = loadSpreadFile().then( ( d ) => { if ( d ) viewer.setSpreadData( d ); return d; } );
+  window.skullApp = { viewer, manifest, state, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
     setDrawerOpen: setPartsOpen, menu, treeReady, WIDE,
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
     get savedSettings() { return savedSettings; },
@@ -650,6 +653,7 @@ function wireControls() {
   $( 'btn-showall' ).addEventListener( 'click', () => { framingStarts(); viewer.showAll(); } );
   $( 'btn-apart' ).addEventListener( 'click', () => { if ( viewer.selected ) viewer.setApart( ! viewer.apart.on ); } );
   viewer.on( 'apart', syncApart );
+  new RailArrows( { layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ) ] } );
   wireCard();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
   // (a search that hides that row stays, and nothing scrolls)
@@ -740,6 +744,14 @@ const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
 // upright: a framing that started while the drawer was open frames into the area right of the
 // drawer and its tab, until the drawer closes
 let uprightInset = false;
+
+// The region's own description for "Spread apart" (which parts move as one, a part's own way
+// out, the midline). The page works without it: every part is then its own unit.
+function loadSpreadFile() {
+  return fetch( 'content/skull_spread.json' )
+    .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
+    .catch( () => null );
+}
 
 function loadTreeFile() {
   return fetch( 'content/skull_tree.json' )
