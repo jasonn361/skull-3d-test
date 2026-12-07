@@ -319,6 +319,13 @@ export class Viewer {
     controls.minDistance = MIN_DISTANCE;
     controls.maxDistance = 2.4;
     controls.target.copy( this.center );
+    // The controls listen for moves and releases on the whole document (from their first press):
+    // a second finger resting on a panel (the tab, the card, an arrow being dragged) would be taken
+    // for the camera's own and throw the model round. Only their own pointers reach them.
+    for ( const n of [ '_onPointerMove', '_onPointerUp' ] ) {
+      const f = controls[ n ];
+      controls[ n ] = ( e ) => { if ( controls._pointers.includes( e.pointerId ) ) f( e ); };
+    }
     // The user takes the camera when a gesture really moves it (a 'change' between the controls'
     // start and end that the viewer did not cause itself): a flight in progress stops and the
     // framing markers go. A gesture that moves nothing changes nothing, so a tap during a flight
@@ -1281,6 +1288,7 @@ export class Viewer {
   setSpreadData( data ) {
     this._spreadData = data && typeof data === 'object' ? data : null;
     this._spreadWorld = null;
+    this._prepDone = false;
     if ( this._ap.on ) this._apartAim( this.canApart() ? this.selected : null, 0 );
     if ( this.treesReady ) this._solidsSoon(); // the solids are made again, ahead
   }
@@ -1311,26 +1319,56 @@ export class Viewer {
   // The solids, and then each part's list of touching parts, made ahead in small slices while
   // nothing moves (after the bounds trees), so that the first "Spread apart" finds them ready;
   // what is still missing then is made at once.
+  // While a "Spread apart" waits for them (setApartSoon), the slices are longer and do not wait
+  // for the movement to stop; the spread starts when they are done.
   _solidsSoon() {
     if ( this._solidsBusy ) return;
     this._solidsBusy = true;
     const step = () => {
-      if ( ! this.level || this.suspended ) { this._solidsBusy = false; return; }
-      if ( this.moving ) { setTimeout( step, 300 ); return; }
+      const rush = !! this._apartWait, ms = rush ? 12 : 6;
+      if ( ! this.level || this.suspended ) { this._solidsBusy = false; this._apartGo(); return; }
+      if ( this.moving && ! rush ) { setTimeout( step, 300 ); return; }
       const W = this._world(), s = performance.now(), todo = W.missing();
       let i = 0;
-      while ( i < todo.length && performance.now() - s < 6 ) W.solid( todo[ i ++ ] );
+      while ( i < todo.length && performance.now() - s < ms ) W.solid( todo[ i ++ ] );
       // a part with no shape at this level stays missing: stop when a slice made nothing new
       if ( i < todo.length && W.missing().length < todo.length ) { setTimeout( step, 0 ); return; }
-      // then the lists of touching parts, one part at a time
+      // then the lists of touching parts, one part at a time (as many as fit while rushed)
       const lists = W.unlisted();
-      const did = lists.length > 0 && performance.now() - s < 6;
-      if ( did ) W.near( lists[ 0 ] );
-      if ( lists.length > ( did ? 1 : 0 ) ) { setTimeout( step, 0 ); return; }
+      let j = 0;
+      while ( j < lists.length && performance.now() - s < ms && ( rush || j < 1 ) ) W.near( lists[ j ++ ] );
+      if ( lists.length > j ) { setTimeout( step, 0 ); return; }
       this._solidsBusy = false;
+      this._prepDone = true;
       this._planOnce( W );
+      if ( this._apartWait ) setTimeout( () => this._apartGo(), 0 );
     };
-    setTimeout( step, 30 );
+    setTimeout( step, this._apartWait ? 0 : 30 );
+  }
+
+  // "Spread apart" from the card: at once when the preparation above is done; pressed before
+  // that (the first seconds), the rest of it is made first in slices of about a frame, and the
+  // spread starts then if the same part is still selected (the page does not freeze for the
+  // whole preparation in one task). True when the spread started or will start.
+  setApartSoon() {
+    if ( this._prepDone || ! this.treesReady || this._ap.on ) return this.setApart( true );
+    if ( ! this.canApart() ) return false;
+    this._apartWait = this.selected;
+    this._solidsSoon();
+    return true;
+  }
+
+  // a "Spread apart" waits for the preparation (the card's button reads "Put back" meanwhile);
+  // cancelApartSoon: pressed again before it started
+  get apartPending() { return !! this._apartWait; }
+
+  cancelApartSoon() { this._apartWait = null; }
+
+  _apartGo() {
+    const id = this._apartWait;
+    this._apartWait = null;
+    if ( id && this.selected === id && ! this._ap.on && this.setApart( true ) ) return;
+    if ( id ) this.emit( 'apart', { on: this._ap.on, id: this._ap.id } ); // (the button reads its state again)
   }
 
   // One plan thrown away, around the smallest part (a few milliseconds): the planner's code has
@@ -1370,6 +1408,9 @@ export class Viewer {
       this._apartShow( 1, a.cur, a.u );
       this.requestRender();
     }
+    // the part out on its rail reaches further: the zoom limit follows (eased with the slide),
+    // so the near plane never cuts it
+    this._zoomLimit();
     this.emit( 'rails', this.railState );
     return true;
   }

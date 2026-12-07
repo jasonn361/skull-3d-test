@@ -143,6 +143,7 @@ const SLOW_MODEL_MS = 45000; // the model's notice (slowModel)
 let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
 let tree, menu, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
+let railArrows = null; // the spread's arrows (js/rails.js)
 let treeBuilds = 0; // how many times its rows were built (the self-test reads it: once on a plain visit)
 const results = [];
 let busy = false;
@@ -651,9 +652,23 @@ function wireControls() {
   $( 'btn-hide' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; if ( viewer.keeping && viewer.framed ) framingStarts(); viewer.hide( viewer.selected ); } );
   $( 'btn-isolate' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; framingStarts(); viewer.isolate( viewer.selected ); } );
   $( 'btn-showall' ).addEventListener( 'click', () => { framingStarts(); viewer.showAll(); } );
-  $( 'btn-apart' ).addEventListener( 'click', () => { if ( viewer.selected ) viewer.setApart( ! viewer.apart.on ); } );
+  $( 'btn-apart' ).addEventListener( 'click', () => {
+    if ( ! viewer.selected ) return;
+    // pressed before the preparation was done: the spread starts when it is (the button reads
+    // "Put back" meanwhile); pressed again before that, nothing starts
+    if ( viewer.apart.on ) viewer.setApart( false );
+    else if ( viewer.apartPending ) viewer.cancelApartSoon();
+    else viewer.setApartSoon();
+    syncApart();
+  } );
   viewer.on( 'apart', syncApart );
-  new RailArrows( { layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ) ] } );
+  railArrows = new RailArrows( {
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ) ],
+    // the arrows went away with the keyboard focus: to the card's spread button, else the model
+    focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
+    // a tap on "back in place": a second tap of a double tap where it stood picks nothing
+    homed: ( r ) => { sheetLeft = { at: performance.now(), top: r.top, bottom: r.bottom, left: r.left, right: r.right }; },
+  } );
   wireCard();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
   // (a search that hides that row stays, and nothing scrolls)
@@ -957,7 +972,7 @@ function syncKeep() {
 function syncApart() {
   const b = $( 'btn-apart' );
   if ( ! b || ! viewer ) return;
-  const on = viewer.apart.on;
+  const on = viewer.apart.on || viewer.apartPending;
   const pressed = String( on ), key = on ? 'together' : 'apart', w = b.querySelector( '.apart-word' );
   if ( b.getAttribute( 'aria-pressed' ) !== pressed ) b.setAttribute( 'aria-pressed', pressed );
   b.disabled = ! on && ! viewer.canApart();
@@ -1173,8 +1188,13 @@ function wireCard() {
   // tap of a double tap on its handle or chevron: its click is swallowed, whatever is there now
   // (a row or an eye of the parts list uncovered by the lower sheet). On the model, wirePointer
   // does the same for the tap itself.
+  // The spread's arrows act on the press itself, not on a click: such a press on an arrow (one
+  // that followed the sheet down, or stands where "back in place" was) does nothing at all.
   let leftPressAt = - Infinity;
-  window.addEventListener( 'pointerdown', ( e ) => { leftPressAt = inSheetLeft( e.clientX, e.clientY ) ? performance.now() : - Infinity; }, true );
+  window.addEventListener( 'pointerdown', ( e ) => {
+    leftPressAt = inSheetLeft( e.clientX, e.clientY ) ? performance.now() : - Infinity;
+    if ( leftPressAt > 0 && e.target.closest && e.target.closest( '#rails' ) ) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true );
   window.addEventListener( 'click', ( e ) => {
     const left = performance.now() - leftPressAt < 1000;
     leftPressAt = - Infinity;
@@ -1392,6 +1412,9 @@ function updateInsets( animate = true, framing = true ) {
     if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
   }
+  // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
+  // the drawer floats over it)
+  if ( railArrows ) railArrows.layout();
 }
 
 // A panel's place without its transform (the card and the speed panel rise 6 px as they appear:

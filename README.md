@@ -23,13 +23,20 @@ This is an early test build, not a finished course.
   as a bottom sheet with up to three heights when the screen is held upright. Its buttons:
   Hide, Only this, Spread apart and Show all.
 - **Spread apart:** the parts that touch the selected part step back from it (4 to 10 mm),
-  and what they would run into goes with them; the rest stays. While spread, round arrows
+  and what they would run into goes with them; the rest stays. A part standing in the
+  selected part's way out is moved aside (for an upper tooth, the lower jaw with its teeth).
+  While spread, round arrows
   let the selected part slide out along a rail (drag, or tap to step) and "Back in place"
   brings it home; a part that is closed in on every side gets no arrow. The planning is in
   `js/spread.js` (solids of 2 mm cubes; nothing in it knows the region), the arrows in
   `js/rails.js`. What is special about a region is in `content/skull_spread.json`: the
   midline, the groups that move as one unit (a jaw with its teeth) and a part's own way out
   (a tooth's long axis). Without that file the general rules alone are used.
+- **Look:** cel shading with outlines and thin inner lines (`js/inner-lines.js`, one extra
+  draw call, from each detail level's own mesh). No dark tone in the hollows (`uCavShow` 0 in
+  `js/cel-material.js`) and no baked crease shadow (`uAoShow` 0); 1 brings either back.
+  Suture lines are drawn with `uSutRise` 0.6 at every level. The fallback look (`shader=toon`)
+  draws no inner lines.
 - **Ending a selection:** the card's X, Escape (one thing per press: the menu, the search
   text, the drawer, the card), Hide, or the eye of the selected part or its group. A tap on
   empty space changes nothing.

@@ -4275,7 +4275,7 @@ async function runLayoutCases( app, check, out ) {
     // ---- every new string in both languages ----
     {
       const keys = [ 'apart', 'card_fold', 'card_unfold', 'credits', 'deselect', 'display', 'display_menu', 'eye_hide', 'eye_show', 'group_close', 'group_open', 'nothing_found', 'parts_close',
-        'parts_open', 'reset_full', 'search_clear', 'search_label', 'search_placeholder', 'sheet_handle', 'slow_model', 'together' ];
+        'parts_open', 'rail_home', 'rail_out', 'reset_full', 'search_clear', 'search_label', 'search_placeholder', 'sheet_handle', 'slow_model', 'together' ];
       // read from the table itself, language by language: t() would give the English text for a key
       // with no Vietnamese one
       const missing = [];
@@ -4678,12 +4678,15 @@ async function runCardCases( app, check, out ) {
       const rows = o.apartRows = {};
       const row = ( name, extra = {} ) => { const s = apartButton(); rows[ name ] = { ...s, ...extra }; return apartSync( s ); };
       let ok = true;
-      const on = async () => { if ( ! viewer.apart.on ) ab.click(); land(); await nextFrame(); };
+      // a press before the spread's preparation is done starts it when that is done (viewer.setApartSoon)
+      const started = async () => { for ( let i = 0; i < 200 && viewer.apartPending; i ++ ) await wait( 25 ); };
+      const on = async () => { if ( ! viewer.apart.on ) ab.click(); await started(); land(); await nextFrame(); };
       viewer.reset( 0 );
       app.pickFromList( 'mandible' );
       await flight();
       ok = row( 'selected' ) && rows.selected.on === false && ! rows.selected.disabled && ok;
       ab.click();
+      await started();
       await nextFrame();
       ok = row( 'pressed' ) && rows.pressed.on && ok;
       const camQ = viewer.camera.quaternion.clone();
