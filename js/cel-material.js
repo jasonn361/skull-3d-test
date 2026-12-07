@@ -17,8 +17,8 @@
 // the inner face of the closed vault take a deep tone, a light step below the shade (the baked
 // shadows decide where a hollow is, never how dark it is); thin dark suture lines (about 1.5
 // CSS px, never wider than about 0.5 mm on the model), also inside hollows; an inverted-hull
-// outline (with the inner lines of inner-lines.js) and an x-ray glow for a selected part where
-// other parts hide it.
+// outline (with the inner lines of inner-lines.js; the selected part's is a wider amber one) and
+// a see-through amber x-ray layer for a selected part where other parts hide it.
 import * as THREE from 'three';
 
 export const STYLES = {
@@ -80,7 +80,7 @@ uniform vec3 uMid;         // style c: flat mid-tone on the side away from the l
 uniform vec3 uShade;
 uniform vec3 uCavity;
 uniform vec3 uLine;        // suture line tone
-uniform float uFx;         // 1 = full glint, lower while the part is faded
+uniform float uFx;         // glint strength factor (1; parts are no longer faded)
 uniform vec3 uLightDir;    // view space, unit length, fixed to the camera
 uniform float uT1;         // style a: light value (N.L) above which the base tone shows
 uniform float uAoBias;     // style a: how far the fine shadow pushes the light value down
@@ -274,6 +274,7 @@ void main() {
 const HULL_VERT = /* glsl */`
 attribute vec3 snormal;
 uniform float uWidth;     // outline width in CSS pixels
+uniform float uGrow;      // added to it for a moment (the pulse of a new selection)
 uniform vec2 uViewport;   // canvas size in CSS pixels
 uniform float uDepthPush; // pushes the hull back a little: fewer stray interior lines
 uniform float uHullSn;    // 0 = push along the ordinary normal, 1 = along the shape normal
@@ -286,7 +287,7 @@ void main() {
   vec2 d = ( projectionMatrix * vec4( vn, 0.0 ) ).xy * uViewport;
   float len = length( d );
   if ( len > 1e-6 ) d /= len;
-  clip.xy += d * uWidth * 2.0 / uViewport * clip.w;
+  clip.xy += d * ( uWidth + uGrow ) * 2.0 / uViewport * clip.w;
   clip.z += uDepthPush * clip.w;
   gl_Position = clip;
 }`;
@@ -435,6 +436,7 @@ export function makeHullMaterial() {
     uniforms: {
       uColor: { value: new THREE.Color() },
       uWidth: { value: 2 },
+      uGrow: { value: 0 },
       uViewport: shared.uViewport,
       uDepthPush: shared.uDepthPush,
       uHullSn: shared.uHullSn,
@@ -549,18 +551,5 @@ export function tones( base, mid, shade, cavity, line, outline ) {
   return { base: c( base ), mid: c( mid ), shade: c( shade ), cavity: c( cavity ), line: c( line ?? cavity ), outline: c( outline ?? cavity ) };
 }
 
-// A faded copy of a tone set (the parts that are not selected), so the rest of the skull
-// recedes without turning into muddy khaki:
-//   f.L set: a light, nearly neutral grey (the dark page): every tone keeps its lightness step
-//     from the set's base, compressed by f.k, around lightness f.L (OKLCH), chroma f.c, hue kept;
-//   otherwise: lightness pulled towards the page background `bg` by f.k (then moved by f.dL),
-//     chroma cut to f.c of itself, hue kept (the light page).
-export function fadeTones( t, bg, f ) {
-  const B = toOklch( bg ), L0 = toOklch( t.base ).L;
-  const one = ( c, cK = 1 ) => {
-    const o = toOklch( c );
-    if ( f.L !== undefined ) return fromOklch( f.L + ( L0 - f.ref ) * f.tk + ( o.L - L0 ) * f.k, f.c * cK, o.h );
-    return fromOklch( o.L + ( B.L - o.L ) * f.k + f.dL, o.C * f.c * cK, o.h );
-  };
-  return { base: one( t.base ), mid: one( t.mid ), shade: one( t.shade ), cavity: one( t.cavity, 0.7 ), line: one( t.line, 0.7 ), outline: one( t.outline ) };
-}
+// (2026-12-07.11: fadeTones, the greyed copy of a tone set for the parts not selected, is gone:
+// every part keeps its own colours while another is selected; see viewer.js, SEL_COLOR)

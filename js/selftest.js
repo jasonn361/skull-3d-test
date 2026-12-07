@@ -191,20 +191,56 @@ export async function runSelfTest( app ) {
     viewer.select( 'mandible' );
 
     stage( 'colour' );
-    // 3. colouring (on an unselected bone with nothing selected: while a part is selected every
-    // other part recedes into the same grey in both colourings)
+    // 3. colouring; while a part is selected every part keeps its own colours in both colourings
+    // (2026-12-07.11: no blue selection colour and no greyed-out rest; the amber outline marks it)
     viewer.select( null );
     const before = viewer.parts.get( 'frontal_bone' ).mat.uniforms.uBase.value.getHexString();
     app.setLook( app.state.look === 'coded' ? 'natural' : 'coded' );
     const after = viewer.parts.get( 'frontal_bone' ).mat.uniforms.uBase.value.getHexString();
     check( 'colouring switch changes tones', before !== after );
-    viewer.select( 'mandible' );
-    const fadedCoded = viewer.parts.get( 'frontal_bone' ).mat.uniforms.uBase.value.getHexString();
-    out.pixelsColoured = await readFrame( viewer );
-    app.setLook( app.state.look === 'coded' ? 'natural' : 'coded' );
-    const fadedNatural = viewer.parts.get( 'frontal_bone' ).mat.uniforms.uBase.value.getHexString();
-    out.fadedTone = fadedNatural;
-    check( 'receded parts take the same grey in both colourings', fadedCoded === fadedNatural && fadedNatural !== before && fadedNatural !== after );
+    {
+      const own = () => {
+        const bad = [];
+        for ( const [ id, p ] of viewer.parts ) {
+          const src = app.state.look === 'coded' ? p.coded : p.natural, u = p.mat.uniforms;
+          if ( ! [ 'base', 'mid', 'shade', 'cavity', 'line' ].every( ( k ) => u[ 'u' + k[ 0 ].toUpperCase() + k.slice( 1 ) ].value.equals( src[ k ] ) ) || u.uFx.value !== 1
+            || ! p.hullMat.uniforms.uColor.value.equals( src.outline ) ) bad.push( id );
+        }
+        return bad;
+      };
+      viewer.select( 'mandible' );
+      const tones = {};
+      tones[ app.state.look ] = { frontal: viewer.parts.get( 'frontal_bone' ).mat.uniforms.uBase.value.getHexString(), mandible: viewer.parts.get( 'mandible' ).mat.uniforms.uBase.value.getHexString(), notOwn: own() };
+      out.pixelsColoured = await readFrame( viewer );
+      app.setLook( app.state.look === 'coded' ? 'natural' : 'coded' );
+      tones[ app.state.look ] = { frontal: viewer.parts.get( 'frontal_bone' ).mat.uniforms.uBase.value.getHexString(), mandible: viewer.parts.get( 'mandible' ).mat.uniforms.uBase.value.getHexString(), notOwn: own() };
+      out.selectedTones = tones;
+      const n = tones.natural, c = tones.coded;
+      check( 'while a part is selected every part keeps its own colours (both colourings)', n.notOwn.length === 0 && c.notOwn.length === 0 && n.frontal !== c.frontal && n.mandible !== c.mandible, JSON.stringify( tones ) );
+      // the amber outline and its dark rim go round the selected part (and the x-ray), in both colourings
+      const h = viewer.highlight;
+      const f = out.selectedLook = { line: viewer.selLine.visible, rim: viewer.selRim.visible, xray: viewer.xray.visible, color: viewer.selLine.material.uniforms.uColor.value.getHexString(),
+        want: h.color.getHexString(), width: viewer.selLine.material.uniforms.uWidth.value, rimWidth: viewer.selRim.material.uniforms.uWidth.value, xrayColor: viewer.xray.material.uniforms.uColor.value.getHexString(),
+        geom: viewer.selLine.geometry === viewer.parts.get( 'mandible' ).mesh.geometry };
+      check( 'the selected part has the amber outline with its rim, and the amber x-ray', viewer.fallback || ( f.line && f.rim && f.xray && f.geom && f.color === f.want && f.xrayColor === f.want
+        && f.width >= 3 && f.width <= 4 && f.rimWidth > f.width ), JSON.stringify( f ) );
+      // a new selection pulses once: the outline a little wider for a moment, then back to its
+      // width and nothing left running (none with prefers-reduced-motion)
+      {
+        const reduce = matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+        const grow = () => viewer.selLine.material.uniforms.uGrow.value;
+        viewer.select( 'frontal_bone' );
+        const started = !! viewer._pulse, t0 = performance.now();
+        let peak = 0;
+        while ( ( viewer._pulse || performance.now() - t0 < 100 ) && performance.now() - t0 < viewer.highlight.pulseMs + 1500 ) { await nextFrame(); peak = Math.max( peak, grow() ); }
+        const p = out.selectPulse = { reduce, testing: viewer.testing, started, peak: + peak.toFixed( 2 ), after: grow(), left: !! viewer._pulse, ms: Math.round( performance.now() - t0 ),
+          xrayAlpha: viewer.xray.material.uniforms.uAlpha.value };
+        check( 'a new selection pulses once, then the outline is back to its width', viewer.fallback || viewer.testing || ( reduce ? ! started && p.peak === 0
+          : started && p.peak > 1 && p.after === 0 && ! p.left && p.ms < viewer.highlight.pulseMs + 1500 ), JSON.stringify( p ) );
+        viewer.select( 'mandible' );
+        await settle( viewer );
+      }
+    }
 
     stage( 'levels' );
     // 4. another level and back (Low when starting at Medium), keeping camera, selection and hidden parts
@@ -367,6 +403,19 @@ export async function runSelfTest( app ) {
       const dist = Math.max( ...[ 1, 3, 5 ].map( ( i, k ) => Math.abs( parseInt( want.slice( i, i + 2 ), 16 ) - px[ k ] ) ) );
       out.tone = { pixel: px, base: want, maxChannelDiff: dist };
       check( 'frontal shows its base tone', dist <= 12, JSON.stringify( out.tone ) );
+      // the same spot while the frontal is selected (no blue fill) and while another part is
+      // selected (no grey fade): the same base tone (projected again: the card may shift the picture)
+      const at = async ( id ) => {
+        viewer.select( id );
+        await settle( viewer );
+        const s = viewer.toClient( new THREE.Vector3().fromArray( fb.min ).add( new THREE.Vector3().fromArray( fb.max ) ).multiplyScalar( 0.5 ) );
+        const q = await readPixel( viewer, s.x, s.y );
+        return { at: [ Math.round( s.x ), Math.round( s.y ) ], pixel: q, diff: Math.max( ...[ 1, 3, 5 ].map( ( i, k ) => Math.abs( parseInt( want.slice( i, i + 2 ), 16 ) - q[ k ] ) ) ) };
+      };
+      out.toneSelected = { self: await at( 'frontal_bone' ), other: await at( 'mandible' ) };
+      viewer.select( null );
+      await settle( viewer );
+      check( 'the frontal keeps its base tone when selected and when another part is selected', out.toneSelected.self.diff <= 12 && out.toneSelected.other.diff <= 12, JSON.stringify( out.toneSelected ) );
       if ( was !== 'natural' ) app.setLook( was );
     }
 
@@ -1254,8 +1303,15 @@ export async function runSelfTest( app ) {
         land();
         const p = viewer.parts.get( 'frontal_bone' ), q = viewer.parts.get( 'parietal_bone_r' );
         const hex = ( c ) => c.getHexString();
-        const selTone = hex( p.mat.uniforms.uBase.value ), selWidth = p.hullMat.uniforms.uWidth.value;
+        // (2026-12-07.11) selected: own tones, own thin outline, plus the amber outline (selLine) and the x-ray
+        const own = ( x ) => hex( ( app.state.look === 'coded' ? x.coded : x.natural ).base );
+        const amber = () => ( { line: viewer.selLine.visible, rim: viewer.selRim.visible, xray: viewer.xray.visible } );
+        const selWidth = viewer.highlight.width;
         const normalWidth = q.hullMat.uniforms.uWidth.value;
+        {
+          const f = out.isolate.selectedLook = { base: hex( p.mat.uniforms.uBase.value ), want: own( p ), width: p.hullMat.uniforms.uWidth.value, normalWidth, ...amber() };
+          check( 'selected (all parts shown): its own tones and outline, plus the amber outline and x-ray', f.base === f.want && f.width === normalWidth && ( viewer.fallback || ( f.line && f.rim && f.xray ) ), JSON.stringify( f ) );
+        }
         $( 'btn-isolate' ).click();
         await flight();
         // (its outline follows the Outlines switch, off with outline=0 in the address; the fallback
@@ -1264,10 +1320,10 @@ export async function runSelfTest( app ) {
           app.setLook( look );
           const src = look === 'coded' ? p.coded : p.natural;
           const u = p.mat.uniforms, h = p.hullMat.uniforms;
-          const f = out.isolate[ 'plain_' + look ] = { base: hex( u.uBase.value ), want: hex( src.base ), selTone, fx: u.uFx.value, hull: hex( h.uColor.value ), hullWant: hex( src.outline ),
-            width: h.uWidth.value, normalWidth, xray: viewer.xray.visible, stencil: p.mat.stencilRef, hullShown: p.hullMesh.visible };
-          check( 'plain (' + look + '): the part alone has its own tones and outline, no overlay', f.base === f.want && f.base !== selTone && f.fx === 1 && f.hull === f.hullWant
-            && f.width === normalWidth && f.width !== selWidth && ! f.xray && f.stencil === 0 && ( f.hullShown || viewer.fallback || ! app.state.outlines ), JSON.stringify( f ) );
+          const f = out.isolate[ 'plain_' + look ] = { base: hex( u.uBase.value ), want: hex( src.base ), fx: u.uFx.value, hull: hex( h.uColor.value ), hullWant: hex( src.outline ),
+            width: h.uWidth.value, normalWidth, ...amber(), stencil: p.mat.stencilRef, hullShown: p.hullMesh.visible };
+          check( 'plain (' + look + '): the part alone has its own tones and outline, no amber outline, no overlay', f.base === f.want && f.fx === 1 && f.hull === f.hullWant
+            && f.width === normalWidth && ! f.line && ! f.rim && ! f.xray && f.stencil === 0 && ( f.hullShown || viewer.fallback || ! app.state.outlines ), JSON.stringify( f ) );
         }
         app.setLook( 'natural' );
         app.setOutlines( false );
@@ -1282,20 +1338,20 @@ export async function runSelfTest( app ) {
           check( 'plain: the part is not drawn blue', px[ 3 ] > 200 && px[ 0 ] > px[ 2 ], JSON.stringify( px ) );
         }
         // stress copies (developer option) on: the part is no longer the only one drawn, so it is
-        // the selection again (blue, wide outline); copies off: plain again at once
+        // the selection again (amber outline, x-ray); copies off: plain again at once
         {
           viewer.setStress( 2, false );
-          const on = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, xray: viewer.xray.visible };
+          const on = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, ...amber() };
           viewer.setStress( 1, false );
-          const off = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, xray: viewer.xray.visible };
-          const f = out.isolate.plainStress = { on, off, selTone, natural: hex( p.natural.base ) };
-          check( 'plain follows the stress copies (on: selected look; off: plain)', on.base === selTone && on.width === selWidth && ( on.xray || viewer.fallback )
-            && off.base === f.natural && off.width === normalWidth && ! off.xray, JSON.stringify( f ) );
+          const off = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, ...amber() };
+          const f = out.isolate.plainStress = { on, off, natural: hex( p.natural.base ), selWidth };
+          check( 'plain follows the stress copies (on: selected look; off: plain)', on.base === f.natural && on.width === normalWidth && ( viewer.fallback || ( on.line && on.xray ) )
+            && off.base === f.natural && off.width === normalWidth && ! off.line && ! off.xray, JSON.stringify( f ) );
         }
-        // a second part back: the selected one is blue again, the other faded
+        // a second part back: the amber outline comes back; the other part keeps its own colours
         viewer.setHidden( manifest.parts.map( ( d ) => d.id ).filter( ( k ) => k !== 'frontal_bone' && k !== 'parietal_bone_r' ) );
-        const f = out.isolate.plainEnds = { base: hex( p.mat.uniforms.uBase.value ), selTone, width: p.hullMat.uniforms.uWidth.value, xray: viewer.xray.visible, otherFx: q.mat.uniforms.uFx.value };
-        check( 'plain ends when a second part is shown', f.base === selTone && f.width === selWidth && ( f.xray || viewer.fallback ) && f.otherFx === 0.5, JSON.stringify( f ) );
+        const f = out.isolate.plainEnds = { base: hex( p.mat.uniforms.uBase.value ), want: own( p ), ...amber(), otherBase: hex( q.mat.uniforms.uBase.value ), otherWant: own( q ), otherFx: q.mat.uniforms.uFx.value };
+        check( 'plain ends when a second part is shown (amber outline back; the other in its own colours)', f.base === f.want && ( viewer.fallback || ( f.line && f.xray ) ) && f.otherBase === f.otherWant && f.otherFx === 1, JSON.stringify( f ) );
         if ( was !== 'natural' ) app.setLook( was );
       }
 
@@ -1328,9 +1384,12 @@ export async function runSelfTest( app ) {
         for ( const k of kept ) { const g = viewer.parts.get( k ).mesh.geometry; if ( ! g.boundingBox ) g.computeBoundingBox(); world.union( g.boundingBox ); }
         const k3 = out.isolate.keep3 = { shown: shownIds, selected: viewer.selected, framed: f3, fitId: viewer.fitId, pivotInside: world.containsPoint( viewer.controls.target ),
           selBase: sel.mat.uniforms.uBase.value.getHexString(), otherFx: kept.slice( 0, 2 ).map( ( k ) => viewer.parts.get( k ).mat.uniforms.uFx.value ), count: count.textContent, hint: asc( hint.textContent ),
+          ownTones: kept.every( ( k ) => { const x = viewer.parts.get( k ); return x.mat.uniforms.uBase.value.equals( ( app.state.look === 'coded' ? x.coded : x.natural ).base ); } ),
+          amber: { line: viewer.selLine.visible, xray: viewer.xray.visible, on: viewer.selLine.geometry === sel.mesh.geometry },
           minDistance: + viewer.controls.minDistance.toFixed( 4 ) };
         check( 'keep: three teeth shown, the last picked selected', shownIds.length === 3 && kept.every( ( k ) => shownIds.includes( k ) ) && viewer.selected === 'tooth_21', JSON.stringify( k3 ) );
-        check( 'keep: the selected one blue, the other two faded', sel.mat.uniforms.uFx.value === 1 && sel.hullMat.uniforms.uWidth.value === 3 && k3.otherFx.every( ( x ) => x === 0.5 ), JSON.stringify( k3 ) );
+        check( 'keep: all three in their own colours, the selected one with the amber outline', k3.ownTones && sel.mat.uniforms.uFx.value === 1 && k3.otherFx.every( ( x ) => x === 1 )
+          && ( viewer.fallback || ( k3.amber.line && k3.amber.xray && k3.amber.on ) ), JSON.stringify( k3 ) );
         check( 'keep: the three framed together (centred within 2 px, filling 0.76 to 0.84)', framedWell( f3 ) && viewer.framed, JSON.stringify( k3 ) );
         check( 'keep: the camera turns inside their common box', k3.pivotInside, JSON.stringify( k3 ) );
         check( 'keep: zoom limit from the kept parts', viewer.controls.minDistance < 0.12 && Math.abs( viewer.controls.minDistance - Math.min( 0.12, viewer._shownRadius() + 0.02 ) ) < 1e-9, JSON.stringify( k3 ) );

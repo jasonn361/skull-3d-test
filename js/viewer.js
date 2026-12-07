@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { SpreadWorld, buildSolid } from './spread.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
-import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, fadeTones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
+import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
@@ -41,21 +41,24 @@ const _v1 = new THREE.Vector3(), _zero = new THREE.Vector3(), _sph = new THREE.S
 // Parts that sit inside the skull are best seen from a fixed side.
 const PART_VIEW = { sphenoid_bone: 'below', vomer: 'below', palatine_bone_l: 'below', palatine_bone_r: 'below', ethmoid_bone: 'front' };
 
-// Selection: a colour used nowhere in the palette, a strong outline, the rest faded.
-// (two flat cyan tones, so its own landmarks and borders stay readable)
-const SEL_TONES = tones( '#6FD3F2', '#57C1E5', '#3BA7CF', '#0A4D73', '#0B5A85', '#05466B' );
-const SEL_XRAY = '#00C2FF';
-const SEL_XRAY_ALPHA = 0.42;
-const SEL_OUTLINE = { dark: new THREE.Color( '#FFFFFF' ), light: new THREE.Color( '#00314F' ) };
-// While a part is selected the others recede (see fadeTones). On the dark page into a light,
-// nearly neutral grey (OKLCH L 0.72, chroma 0.012; the steps between their tones halved), so
-// the skull stays light and calm instead of sinking into a muddy grey-brown: natural bone
-// becomes about #A8A49D, teeth a little lighter. On the light page the bone is nearly as light
-// as the page: there it recedes by losing most of its colour and stepping a little darker
-// (about #D9D4CB). In colour by bone every receded part takes the same grey (its natural
-// tones), not a darkened copy of its own hue.
-const BG_COLOR = { dark: new THREE.Color( '#262D39' ), light: new THREE.Color( '#E7EBF0' ) };
-const FADE = { dark: { L: 0.72, ref: 0.92, tk: 0.5, k: 0.5, c: 0.012 }, light: { k: 0.45, dL: - 0.06, c: 0.45 } };
+// Selection (2026-12-07.11, the owner's wish: no blue fill, no greyed-out rest): every part keeps
+// its own colours, the selected one included; the selected part gets a thick amber outline
+// (SEL_WIDTH CSS px) with a thin dark rim outside it (SEL_RIM px more), so it reads on the dark
+// and the light page and next to every bone. The outline goes round the part's whole shape on
+// screen, drawn over its neighbours (a tooth or a nasal bone sits among other parts, where a
+// depth-tested outline hardly showed), and also round the parts of it that others hide. Amber (OKLCH L 0.81, chroma 0.17, hue 76) is twice
+// as saturated as any colour-by-bone colour (chroma 0.085, see main.js) and at least 0.09 away
+// from each in OKLab (nearest: palatine/hyoid 0.093, frontal 0.095). Where other parts hide the
+// selected one, the x-ray shows it as a see-through amber layer. A short soft pulse (outline a
+// little wider, the x-ray a little stronger, SEL_PULSE_MS) marks a new selection; none with
+// prefers-reduced-motion.
+const SEL_COLOR = new THREE.Color( '#FFB000' );
+const SEL_RIM_COLOR = new THREE.Color( '#3A2400' );
+const SEL_WIDTH = 3.5;
+const SEL_RIM = 1;
+const SEL_XRAY_ALPHA = 0.45;
+const SEL_PULSE_MS = 650;
+const SEL_PULSE_PX = 2.5;
 
 // Natural colouring: warm bone, the shade a little darker and cooler (anime style), a flat
 // light mid-tone between them; teeth clean white with a soft warm-grey shade (only in the
@@ -108,7 +111,6 @@ const LEVEL_TUNING = {
   uSutOffMm: { low: 0.4, medium: 0.4, full: 0.4 },
 };
 
-const OUTLINE_SELECTED_PX = 3;
 // parts around the mouth whose baked shadows count on the mandible being there (the palate,
 // and the cranial base round the mandible's fossae and the infratemporal fossae)
 const MOUTH_ROOF = [ 'maxilla_l', 'maxilla_r', 'palatine_bone_l', 'palatine_bone_r', 'vomer',
@@ -433,9 +435,32 @@ export class Viewer {
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
     }
-    this._faded = new Map(); // tone set -> faded copy, per theme
-    // see-through outline of the selected part where other parts cover it
-    this.xray = new THREE.Mesh( new THREE.BufferGeometry(), makeXrayMaterial( SEL_XRAY ) );
+    // the selection's look (read by the self-test): its outline colour and width
+    this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
+    this._pulse = null; // { id, t0 }: the soft pulse of a new selection
+    // The amber outline of the selected part and its dark rim: its hull, drawn after the x-ray
+    // without the depth test, only where the stencil does not hold 1. The selected part's own
+    // surface (where it is the nearest) and the x-ray (where others hide it) both mark 1, so
+    // exactly the band round its whole shape on screen is left. The rim first, a little wider;
+    // the amber over it.
+    const selHull = ( color, width, order ) => {
+      const m = new THREE.Mesh( new THREE.BufferGeometry(), makeHullMaterial() );
+      const mat = m.material;
+      mat.uniforms.uColor.value.copy( color );
+      mat.uniforms.uWidth.value = width;
+      Object.assign( mat, { transparent: true, depthTest: false, depthWrite: false, stencilWrite: true, stencilRef: 1,
+        stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp, stencilZPass: THREE.KeepStencilOp } );
+      m.raycast = noRaycast;
+      m.renderOrder = order;
+      m.matrixAutoUpdate = false;
+      m.visible = false;
+      this.root.add( m );
+      return m;
+    };
+    this.selRim = selHull( SEL_RIM_COLOR, SEL_WIDTH + SEL_RIM, 4 );
+    this.selLine = selHull( SEL_COLOR, SEL_WIDTH, 5 );
+    // see-through layer of the selected part where other parts cover it
+    this.xray = new THREE.Mesh( new THREE.BufferGeometry(), makeXrayMaterial( SEL_COLOR ) );
     this.xray.material.uniforms.uAlpha.value = SEL_XRAY_ALPHA;
     this.xray.raycast = noRaycast;
     this.xray.renderOrder = 3;
@@ -760,40 +785,30 @@ export class Viewer {
     this.requestRender();
   }
 
-  // faded copy of a tone set for the current theme (made once, then kept)
-  _fadedTones( src ) {
-    const key = this.theme;
-    let m = this._faded.get( src );
-    if ( ! m ) this._faded.set( src, m = {} );
-    return m[ key ] ||= fadeTones( src, BG_COLOR[ key ], FADE[ key ] );
-  }
-
   // "Plain": the selected part is the only part shown. Nothing is there to tell it from, so it
-  // is drawn in its normal colours (no selection tone, no wide outline, no see-through overlay).
+  // is drawn as every part is (no amber outline, no see-through overlay).
   _isPlain() { return !! this.selected && this.selected === this._soloPart(); }
 
   applyColours() {
-    const any = !! this.selected;
     this._plain = this._isPlain();
     // outline: 2 CSS px at pixel ratio 1, 1.75 on high-density screens (never under 1.5)
     const width = ( window.devicePixelRatio || 1 ) < 1.5 ? 2 : 1.75;
     for ( const [ id, p ] of this.parts ) {
       const sel = id === this.selected && ! this._plain;
-      const faded = any && id !== this.selected;
-      let src = sel ? SEL_TONES : this.lookMode === 'coded' ? p.coded : p.natural;
-      if ( faded ) src = this._fadedTones( p.natural );
+      // every part in its own colours, the selected one too (the outline marks it)
+      const src = this.lookMode === 'coded' ? p.coded : p.natural;
       const u = p.mat.uniforms;
       u.uBase.value.copy( src.base );
       u.uMid.value.copy( src.mid );
       u.uShade.value.copy( src.shade );
       u.uCavity.value.copy( src.cavity );
       u.uLine.value.copy( src.line );
-      u.uFx.value = faded ? 0.5 : 1;
+      u.uFx.value = 1;
       p.mat.stencilRef = sel ? 1 : 0;
+      // its own outline as every part's (the amber one is selLine, drawn round it)
       const hu = p.hullMat.uniforms;
-      if ( sel ) hu.uColor.value.copy( SEL_OUTLINE[ this.theme ] );
-      else hu.uColor.value.copy( src.outline );
-      hu.uWidth.value = sel ? OUTLINE_SELECTED_PX : width;
+      hu.uColor.value.copy( src.outline );
+      hu.uWidth.value = width;
       if ( p.toonMat ) p.toonMat.color.copy( src.base );
     }
     this._updateXray();
@@ -808,6 +823,34 @@ export class Viewer {
     this.xray.matrixWorldNeedsUpdate = true;
     if ( show ) this.xray.geometry = p.mesh.geometry;
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
+    // the amber outline and its rim go with the x-ray (they need its stencil marks)
+    for ( const m of [ this.selRim, this.selLine ] ) {
+      m.visible = show;
+      m.matrix.copy( this.xray.matrix );
+      m.matrixWorldNeedsUpdate = true;
+      m.geometry = this.xray.geometry;
+    }
+    if ( ! show ) this._pulseSet( 0 );
+  }
+
+  // the soft pulse of a new selection: 0 -> 1 -> 0 over SEL_PULSE_MS (a smooth bump)
+  _pulseStart() {
+    this._pulseSet( 0 );
+    this._pulse = this.selected && ! this._plain && ! this.fallback && ! this.testing && ! reducedMotion() ? { id: this.selected, t0: performance.now() } : null;
+  }
+  _pulseSet( k ) {
+    this.selRim.material.uniforms.uGrow.value = this.selLine.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
+    this.xray.material.uniforms.uAlpha.value = SEL_XRAY_ALPHA + k * 0.25;
+    if ( ! k ) this._pulse = null;
+  }
+  // one frame of the pulse; true while it goes on
+  _stepPulse( now ) {
+    const pu = this._pulse;
+    if ( ! pu || pu.id !== this.selected ) { this._pulseSet( 0 ); return false; }
+    const e = ( now - pu.t0 ) / SEL_PULSE_MS;
+    if ( e >= 1 ) { this._pulseSet( 0 ); return false; }
+    this._pulseSet( Math.sin( Math.PI * Math.max( 0, e ) ) ** 2 || 1e-6 );
+    return true;
   }
 
   applyVisibility() {
@@ -899,6 +942,7 @@ export class Viewer {
     this._apartFollow(); // while spread: re-centred on the new part, or everything goes back
     this.applyColours();
     this.applyVisibility();
+    this._pulseStart();
     this.requestRender();
     this.emit( 'select', id );
   }
@@ -1255,7 +1299,9 @@ export class Viewer {
     shared.uApart.value = a.u;
     const s = this.selected && this.parts.get( this.selected );
     if ( s && s.mesh ) this.xray.matrix.copy( s.mesh.matrix ); else this.xray.matrix.identity();
-    this.xray.matrixWorldNeedsUpdate = true;
+    this.selRim.matrix.copy( this.xray.matrix );
+    this.selLine.matrix.copy( this.xray.matrix );
+    this.xray.matrixWorldNeedsUpdate = this.selRim.matrixWorldNeedsUpdate = this.selLine.matrixWorldNeedsUpdate = true;
     // picking right after (before the next frame) finds the parts where they are drawn
     this.root.updateMatrixWorld();
   }
@@ -1904,6 +1950,8 @@ export class Viewer {
     else if ( this.controls.update() ) { again = true; moving = true; }
     if ( this._stepOffset( now ) ) { again = true; moving = true; }
     if ( this._ap.anim ) { again = this._stepApart( now ) || again; moving = true; }
+    // the selection's pulse: drawn sharp (not a movement)
+    const pulsing = !! this._pulse && this._stepPulse( now );
     if ( moving ) {
       clearTimeout( this._restTimer );
       this._restTimer = setTimeout( () => { this._restTimer = 0; this.requestRender(); }, 150 );
@@ -1912,6 +1960,7 @@ export class Viewer {
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
     this.renderNow();
     if ( again ) this.requestRender( true );
+    else if ( pulsing ) this.requestRender();
     this._wasMoving = moving;
     this._endAt = performance.now();
     // frame rate of motion, after the drawing, so that nothing here can cost a drawn frame;
@@ -1922,7 +1971,10 @@ export class Viewer {
     else if ( this._restTimer ) meter.skip(); // an odd frame inside a movement (a colour change)
     else meter.settle(); // the sharp frame: the movement is over
     // a frame drawn at rest (the sharp frame after a movement included): work that waits for rest
-    if ( ! moving && ! this._restTimer ) {
+    // (the pulse's frames: only the first one counts as the frame at rest, as one frame drawn for
+    // a colour change did; the rest of them are quiet frames)
+    if ( ! moving && ! this._restTimer && ! ( pulsing && this._pulse.rested ) ) {
+      if ( pulsing ) this._pulse.rested = true;
       if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
       this.emit( 'rest' );
       this._learnAtRest();
