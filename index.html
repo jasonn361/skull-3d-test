@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
-<meta name="skull-version" content="2026-12-05.7">
+<meta name="skull-version" content="2026-12-07.1">
 <link rel="icon" href="data:,">
 <meta name="format-detection" content="telephone=no">
 <title>Xương đầu mặt</title>
@@ -59,8 +59,8 @@
   // the crash guard's own card (no level may be tried in this visit): a newer browser is not the
   // cure here, so it says what happened, that the page tries again by itself, and offers a button
   var GUARD_TEXT = {
-    vi: 'Ở những lần mở trước, mô hình 3D đã làm trang này bị tắt. Trang sẽ tự thử lại sau vài ngày. Bạn cũng có thể thử lại ngay.',
-    en: 'On earlier visits the 3D model closed this page. The page will try again by itself in a few days. You can also try again now.'
+    vi: 'Trước đây, mô hình 3D đã làm trang này bị tắt đột ngột. Sau một thời gian, trang sẽ tự thử lại. Bạn cũng có thể thử lại ngay.',
+    en: 'Earlier, the 3D model made this page close suddenly. The page will try again by itself later. You can also try again now.'
   };
   var RETRY = { vi: 'Thử lại ngay', en: 'Try again now' };
   // kind 'guard': the crash guard's card, with its button and without the small reason line
@@ -85,6 +85,9 @@
         btn.onclick = G.retry; // a native button: touch, mouse, and Enter or Space from the keyboard
         btn.hidden = false;
       }
+      // the hidden canvas behind the card is no Tab stop: the first Tab reaches the button
+      var view = document.getElementById('view');
+      if (view) view.tabIndex = -1;
       c.hidden = false;
       document.documentElement.classList.add('no3d');
     }
@@ -132,6 +135,13 @@
       }
       return g;
     },
+    // the stored text, the bans in the order low, medium, full: the same text as guard.js writes
+    // for the same state (each writes it back only when it differs, so neither rewrites the other's)
+    write: function (g) {
+      var bad = {}, i;
+      for (i = 0; i < 3; i++) if (g.bad[NAMES[i]]) bad[NAMES[i]] = { n: g.bad[NAMES[i]].n, until: g.bad[NAMES[i]].until };
+      return JSON.stringify({ v: 1, ok: g.ok, bad: bad });
+    },
     // the levels allowed in a visit: not banned now, and proved on this device or no poorer
     // level banned now
     allowed: function (g, now) {
@@ -169,7 +179,7 @@
     endBans: function (text, now) {
       var g = G.read(text, now), i, b;
       for (i = 0; i < 3; i++) { b = g.bad[NAMES[i]]; if (b && b.until > now) b.until = now; }
-      return JSON.stringify({ v: 1, ok: g.ok, bad: g.bad });
+      return G.write(g);
     },
     // one press, one reload; a storage that cannot be read or written still reloads (the card then
     // comes back: nothing loops by itself)
@@ -183,18 +193,25 @@
   var get = function (store, key) { try { return W[store].getItem(key); } catch (e) { return null; } };
   var lvq = q.get('level'), selftest = q.get('selftest') === '1', now = Date.now();
   if (lvq !== 'low' && lvq !== 'medium' && lvq !== 'full' && !selftest) {
+    // the stored text is written back when it is not what the guard would write for what was read
+    // (a ban end that was cut, pieces that were dropped; here too, so that it is stored on a visit
+    // whose modules never run): one write at most, with rule 2's own; nothing when nothing is
+    // stored
+    var gtext = get('localStorage', 'skull.guard'), g = G.read(gtext, now), dead = false;
     var died = get('sessionStorage', 'skull.risk');
     if (died !== null) {
       try { sessionStorage.removeItem('skull.risk'); } catch (e) {}
       if (NAMES.indexOf(died) >= 0) {
-        var g = G.read(get('localStorage', 'skull.guard'), now), n = (g.bad[died] ? g.bad[died].n : 0) + 1;
+        var n = (g.bad[died] ? g.bad[died].n : 0) + 1;
         g.bad[died] = { n: n, until: now + [3, 30, 180][Math.min(n, 3) - 1] * DAY };
         g.ok = g.ok.filter(function (x) { return x !== died; });
-        try { localStorage.setItem('skull.guard', JSON.stringify({ v: 1, ok: g.ok, bad: g.bad })); } catch (e) {}
+        dead = true;
         W.__skull.died = died;
         if (W.console) console.warn('guard: the page ended while ' + died + ' was at risk: ' + died + ' is left alone for ' + Math.round((g.bad[died].until - now) / DAY) + ' days');
       }
     }
+    var gout = G.write(g);
+    if (gout !== gtext && (dead || gtext !== null)) { try { localStorage.setItem('skull.guard', gout); } catch (e) {} }
   }
   // start the downloads at once, in parallel with the script files (not when no level is allowed:
   // the guard's card, and nothing is requested)
@@ -330,7 +347,7 @@
       <p class="no3d-main"></p>
       <p class="no3d-alt muted"></p>
       <p class="no3d-why muted"></p>
-      <button type="button" class="no3d-retry" hidden><span class="no3d-retry-main"></span> <span class="no3d-retry-alt"></span></button>
+      <button type="button" class="no3d-retry" hidden><span class="no3d-retry-main"></span> / <span class="no3d-retry-alt"></span></button>
     </div>
   </div>
   <pre id="selftest" hidden></pre>

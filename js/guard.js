@@ -46,7 +46,14 @@ export function readGuard( text, now ) {
   return g;
 }
 const banDays = ( n ) => BAN_DAYS[ Math.min( n, 3 ) - 1 ];
-export function writeGuard( g ) { return JSON.stringify( { v: 1, ok: g.ok, bad: g.bad } ); }
+// The stored text. The bans always in the order low, medium, full (the order readGuard gives), so
+// that the same state always gives the same text: the start of a visit writes the text back only
+// when it differs, and the inline script writes the same text for the same state.
+export function writeGuard( g ) {
+  const bad = {};
+  for ( const n of NAMES ) if ( g.bad[ n ] ) bad[ n ] = { n: g.bad[ n ].n, until: g.bad[ n ].until };
+  return JSON.stringify( { v: 1, ok: g.ok, bad } );
+}
 
 // Rule 2: the page died while that level was at risk. Its ban grows with every death; it is no
 // longer proved. A new object; g is not changed.
@@ -121,20 +128,28 @@ export class Guard {
   // Start of a visit: rule 2 (the inline script has usually done it already; then the marker is
   // gone and nothing happens here), then the bans of this visit and the levels not allowed in it
   // (this.off; fixed for the visit). Returns the banned levels.
+  // The stored text is written back when it is not what the guard would write for what it read
+  // (a ban end that was cut, pieces that were dropped): a cut that is never stored is worked out
+  // again from the clock of every visit, and such a ban would never end. One write at most, with
+  // rule 2's own; nothing when nothing is stored.
   start() {
     if ( ! this.on ) return [];
     const now = this._now();
-    this.g = this._read();
+    const text = this._get( this._local, GUARD_KEY );
+    this.g = readGuard( text, now );
+    let died = false;
     const was = this._get( this._session, RISK_KEY );
     if ( was !== null ) {
       this._drop( this._session, RISK_KEY );
       if ( NAMES.includes( was ) ) {
         this.g = afterDeath( this.g, was, now );
-        this._put( this._local, GUARD_KEY, writeGuard( this.g ) );
+        died = true;
         this.died = was;
         this._warn( 'guard: the page ended while ' + was + ' was at risk: ' + was + ' is left alone for ' + Math.round( ( this.g.bad[ was ].until - now ) / DAY ) + ' days' );
       }
     }
+    const out = writeGuard( this.g );
+    if ( out !== text && ( died || text !== null ) ) this._put( this._local, GUARD_KEY, out );
     this.banned = bannedAt( this.g, now );
     this.off = offAt( this.g, now );
     return this.banned.slice();

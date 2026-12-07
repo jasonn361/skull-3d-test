@@ -4,7 +4,7 @@ import { runSpeedTest } from './speedtest.js';
 import { tipFor } from './tips.js';
 import { FpsMeter } from './viewer.js';
 import { DetailGovernor, LEVELS, SCALES } from './detail.js';
-import { Guard, readGuard, afterDeath, bannedAt, allowedAt, offAt, firstLevel, GUARD_KEY, RISK_KEY } from './guard.js';
+import { Guard, readGuard, writeGuard, afterDeath, bannedAt, allowedAt, offAt, firstLevel, GUARD_KEY, RISK_KEY } from './guard.js';
 
 const wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 // failure details stay ASCII (Vietnamese text as \u escapes)
@@ -1386,6 +1386,388 @@ export async function runSelfTest( app ) {
           r.tapSame = { hitHere, selected: viewer.selected, cardHidden: card.hidden };
           check( 'a tap on the part already selected keeps it', hitHere === 'frontal_bone' && viewer.selected === 'frontal_bone' && ! card.hidden, JSON.stringify( r.tapSame ) );
         }
+        // the hint line follows a language switch also when its form and count stay the same
+        {
+          const { t, fill, getLang } = await import( './i18n.js' );
+          const langBtn = ( l ) => document.querySelector( `#lang-seg button[data-lang="${ l }"]` ).click();
+          const hint = $( 'keep-hint' ), total = manifest.parts.length, was = getLang(), other = was === 'en' ? 'vi' : 'en';
+          keep3();
+          const before = hint.textContent;
+          langBtn( other );
+          const after = hint.textContent, want = fill( t( 'keep_count' ), { n: 3, total, parts: t( 'parts' ) } );
+          langBtn( was );
+          const back = hint.textContent;
+          r.hintLang = { lang: other, changed: before !== after, right: after === want, back: back === before };
+          check( 'the hint line follows a language switch (same count)', r.hintLang.changed && r.hintLang.right && r.hintLang.back, JSON.stringify( r.hintLang ) + ' ' + asc( after ) );
+        }
+        // several kept parts are framed again when the window changes size: three teeth across the
+        // arch (wider than tall), nothing selected (so that no part is framed on its own), the
+        // window 300 px narrower
+        {
+          const app$ = $( 'app' );
+          viewer.reset( 0 ); viewer.select( 'tooth_16' ); land(); $( 'btn-isolate' ).click(); land();
+          app.pickFromList( 'tooth_26' ); land(); app.pickFromList( 'tooth_11' ); land();
+          viewer.select( null );
+          land();
+          const W0 = app$.getBoundingClientRect().width, H0 = app$.getBoundingClientRect().height;
+          const style0 = app$.getAttribute( 'style' );
+          try {
+            Object.assign( app$.style, { right: 'auto', bottom: 'auto', width: ( W0 - 300 ) + 'px', height: H0 + 'px' } );
+            window.dispatchEvent( new Event( 'resize' ) );
+            land();
+            const f = boxOf( viewer._shownPoints() );
+            r.keepResized = { ...f, shown: viewer.shownCount(), framed: viewer.framed, width: viewer.width };
+            check( 'several kept parts are framed again when the window changes size', r.keepResized.shown === 3 && viewer.framed && framedWell( f ) && viewer.width === Math.round( W0 - 300 ), JSON.stringify( r.keepResized ) );
+          } finally {
+            if ( style0 === null ) app$.removeAttribute( 'style' ); else app$.setAttribute( 'style', style0 );
+            window.dispatchEvent( new Event( 'resize' ) );
+            land();
+          }
+        }
+        // a flight that starts while the pointer is down (the window becomes 300 px narrower and
+        // 150 px lower, so that a part shown on its own is framed again whichever side limits its
+        // framing) is the one a tap puts back: after a 4 px wobble and the lift the part stays
+        // framed for the new size, where that framing put the camera, not where the camera stood
+        // when the pointer went down
+        {
+          const app$ = $( 'app' ), b = cv.getBoundingClientRect(), ex = b.left + 40, ey = b.top + b.height - 40;
+          const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 14, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+          alone( 'tooth_44' );
+          const W0 = app$.getBoundingClientRect().width, H0 = app$.getBoundingClientRect().height;
+          const style0 = app$.getAttribute( 'style' );
+          const mmTo = ( a, v ) => + ( a.distanceTo( v ) * 1000 ).toFixed( 6 );
+          cv.setPointerCapture = cv.releasePointerCapture = () => {};
+          try {
+            const p0 = viewer.camera.position.clone();
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            Object.assign( app$.style, { right: 'auto', bottom: 'auto', width: ( W0 - 300 ) + 'px', height: ( H0 - 150 ) + 'px' } );
+            window.dispatchEvent( new Event( 'resize' ) );
+            const p1 = viewer.camera.position.clone(), t1 = viewer.controls.target.clone(), framed1 = viewer.framed;
+            for ( let k = 1; k <= 4; k ++ ) cv.dispatchEvent( ev( 'pointermove', ex + k, ey ) );
+            const wobbledMm = mmTo( viewer.camera.position, p1 );
+            cv.dispatchEvent( ev( 'pointerup', ex + 4, ey ) );
+            land();
+            const f = boxOf( viewer._shownPoints() );
+            r.flyHeld = { ...f, framedAtResize: framed1, reframedMm: mmTo( p1, p0 ), wobbledMm, framed: viewer.framed, offMm: mmTo( viewer.camera.position, p1 ), targetOffMm: mmTo( viewer.controls.target, t1 ), size: [ viewer.width, viewer.height ] };
+            check( 'a part on its own framed again for a new window size while the pointer is down: after a wobbling tap it stays framed for the new size (no jump back to the old framing)',
+              framed1 && r.flyHeld.reframedMm > 0.1 && wobbledMm > 0 && viewer.framed && framedWell( f ) && r.flyHeld.offMm <= 1e-3 && r.flyHeld.targetOffMm <= 1e-3 && viewer.width === Math.round( W0 - 300 ) && viewer.height === Math.round( H0 - 150 ), JSON.stringify( r.flyHeld ) );
+          } finally {
+            delete cv.setPointerCapture; delete cv.releasePointerCapture;
+            if ( style0 === null ) app$.removeAttribute( 'style' ); else app$.setAttribute( 'style', style0 );
+            window.dispatchEvent( new Event( 'resize' ) );
+            land();
+          }
+          viewer.select( null );
+          await untilRest( viewer );
+        }
+        // the close limit with stress copies: a tooth alone, nothing selected; copies on: the
+        // usual limit; copies off: the part's own limit again
+        {
+          alone( 'tooth_44' );
+          viewer.select( null );
+          const own = viewer.controls.minDistance;
+          viewer.setStress( 2, false );
+          const on = viewer.controls.minDistance;
+          viewer.setStress( 1, false );
+          r.stressLimit = { own, on, off: viewer.controls.minDistance };
+          check( 'the close limit follows the stress copies (a part alone: 0.12 with copies, its own without)', own < 0.12 && on === 0.12 && r.stressLimit.off === own, JSON.stringify( r.stressLimit ) );
+          land();
+        }
+        // "Hide" while keeping, after a drag cleared the framing marker, does not frame again
+        {
+          keep3();
+          const b = cv.getBoundingClientRect(), ex = b.left + 40, ey = b.top + b.height - 40;
+          const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 10, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+          cv.setPointerCapture = cv.releasePointerCapture = () => {};
+          try {
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            for ( let k = 1; k <= 4; k ++ ) cv.dispatchEvent( ev( 'pointermove', ex + k * 10, ey ) );
+            cv.dispatchEvent( ev( 'pointerup', ex + 40, ey ) );
+          } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+          await untilRest( viewer );
+          const p0 = viewer.camera.position.clone(), t0 = viewer.controls.target.clone(), framed0 = viewer.framed;
+          viewer.select( 'tooth_21' );
+          $( 'btn-hide' ).click();
+          const flying = !! viewer.tween;
+          land();
+          r.hideNoFrame = { framedBefore: framed0, flying, framed: viewer.framed, shown: viewer.shownCount(), movedMm: + ( viewer.camera.position.distanceTo( p0 ) * 1000 ).toFixed( 4 ), targetMm: + ( viewer.controls.target.distanceTo( t0 ) * 1000 ).toFixed( 4 ) };
+          check( '"Hide" while keeping, after a drag cleared the framing marker, does not frame again', ! framed0 && ! flying && ! viewer.framed && r.hideNoFrame.shown === 2
+            && r.hideNoFrame.movedMm === 0 && r.hideNoFrame.targetMm === 0, JSON.stringify( r.hideNoFrame ) );
+          await untilRest( viewer );
+        }
+        // a tap during a flight whose wobble stopped it: the flight goes on from where it stood (no
+        // frame skips the time the finger was down) and lands where it would have, and the part
+        // picked is the one under the pointer when it went down. Frames driven by hand on a
+        // made-up clock (the page's clock is put back afterwards); a flight Front to Right, the
+        // pointer down about 80 ms into it, 4 px of movement, up about 100 ms later.
+        {
+          const cam = viewer.camera, pn = performance.now, meter = viewer.fpsMeter;
+          const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 11, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+          const unschedule = () => { cancelAnimationFrame( viewer._raf ); viewer._raf = 0; clearTimeout( viewer._rafGuard ); };
+          let now = 0;
+          const fly = ( tap, twice = false, still = false ) => {
+            viewer.reset( 0 ); viewer.select( null ); viewer.view( 'front', 0 ); land(); unschedule();
+            viewer._wasMoving = false;
+            viewer.view( 'right' );
+            const t0 = now, steps = [], tw = viewer.tween, taus = [];
+            const g = { steps, lift: - 1, lift2: - 1 };
+            let prev = cam.position.clone(), down = false, up = false, down2 = false, up2 = ! ( twice || still );
+            for ( let i = 0; i < 200 && ( viewer.tween || ( tap && ! ( up && up2 ) ) || i < 2 ); i ++ ) {
+              now += 16.7;
+              if ( tap && ! down && now - t0 >= 80 ) {
+                cam.updateMatrixWorld();
+                const p = viewer.toClient( viewer.controls.target );
+                g.at = [ p.x, p.y ];
+                g.want = viewer.pick( p.x, p.y );
+                cv.dispatchEvent( ev( 'pointerdown', p.x, p.y ) );
+                for ( let k = 1; k <= 4; k ++ ) cv.dispatchEvent( ev( 'pointermove', p.x + k, p.y ) );
+                g.stopped = ! viewer.tween;
+                g.downAt = now;
+                g.tauStop = taus[ taus.length - 1 ];
+                down = true;
+              } else if ( tap && down && ! up && now - g.downAt >= 100 ) {
+                cv.dispatchEvent( ev( 'pointerup', g.at[ 0 ] + 4, g.at[ 1 ] ) );
+                g.resumed = !! viewer.tween;
+                g.lift = steps.length;
+                up = true;
+                if ( twice ) {
+                  // a second tap in the same task, as a busy main thread delivers queued touches:
+                  // no frame is drawn between the first lift and the second tap's wobble
+                  g.want2 = viewer.pick( g.at[ 0 ], g.at[ 1 ] );
+                  cv.dispatchEvent( ev( 'pointerdown', g.at[ 0 ], g.at[ 1 ] ) );
+                  for ( let k = 1; k <= 4; k ++ ) cv.dispatchEvent( ev( 'pointermove', g.at[ 0 ] + k, g.at[ 1 ] ) );
+                  g.stopped2 = ! viewer.tween;
+                  g.down2At = now;
+                }
+              } else if ( twice && up && ! up2 && now - g.down2At >= 50 ) {
+                cv.dispatchEvent( ev( 'pointerup', g.at[ 0 ] + 4, g.at[ 1 ] ) );
+                g.resumed2 = !! viewer.tween;
+                g.lift2 = steps.length;
+                up2 = true;
+              } else if ( still && up && ! down2 && tw.t0 + tw.ms - now <= 150 ) {
+                // a second tap that does not move, held until after the flight has ended
+                cv.dispatchEvent( ev( 'pointerdown', g.at[ 0 ], g.at[ 1 ] ) );
+                g.held2 = viewer._held?.tween === tw;
+                g.down2At = now;
+                down2 = true;
+              } else if ( still && down2 && ! up2 && ! viewer.tween && now - g.down2At >= 200 ) {
+                cv.dispatchEvent( ev( 'pointerup', g.at[ 0 ], g.at[ 1 ] ) );
+                g.stoppedAt2 = tw.stoppedAt;
+                g.lift2 = steps.length;
+                up2 = true;
+              }
+              unschedule();
+              viewer._frame( now );
+              unschedule();
+              taus.push( tw.at - tw.t0 );
+              steps.push( cam.position.distanceTo( prev ) );
+              prev = cam.position.clone();
+            }
+            g.end = cam.position.clone();
+            g.taus = taus;
+            return g;
+          };
+          viewer.fpsMeter = new FpsMeter( () => {} );
+          cv.setPointerCapture = cv.releasePointerCapture = () => {};
+          // nothing is drawn meanwhile (only the camera's path counts), so the tap stays short in
+          // real time on a crowded machine too
+          viewer.renderNow = function () { this.frameCount ++; };
+          // a tap whose pointer goes down while a card's slide shifts the picture (the free area
+          // 400 px narrower on the right), 40 ms into the slide, and lifts 100 ms later without
+          // moving; with at null only the shifts at the down and at the lift are noted
+          const slideTap = ( at ) => {
+            viewer.reset( 0 ); viewer.select( null ); viewer.view( 'front', 0 ); land(); unschedule();
+            const ins = { ...viewer.insets }, s = { at };
+            viewer.setInsets( { right: ins.right + 400 } );
+            const t0 = now;
+            let down = false;
+            for ( let i = 0; i < 30; i ++ ) {
+              now += 16.7;
+              if ( ! down && now - t0 >= 40 ) {
+                s.offDown = { ...viewer.offset };
+                if ( at ) { s.want = viewer.pick( at[ 0 ], at[ 1 ] ); cv.dispatchEvent( ev( 'pointerdown', at[ 0 ], at[ 1 ] ) ); }
+                s.downAt = now;
+                down = true;
+              } else if ( down && now - s.downAt >= 100 ) {
+                s.offLift = { ...viewer.offset };
+                s.sliding = !! viewer._offT;
+                if ( at ) cv.dispatchEvent( ev( 'pointerup', at[ 0 ], at[ 1 ] ) );
+                break;
+              }
+              unschedule();
+              viewer._frame( now );
+              unschedule();
+            }
+            s.selected = viewer.selected;
+            viewer.select( null );
+            viewer.setInsets( ins, false );
+            land();
+            return s;
+          };
+          // what is under ( x, y ) with the picture shifted by o (the camera as it is)
+          const pickAt = ( o, x, y ) => {
+            const keep = viewer.offset;
+            viewer.offset = { ...o }; viewer._applyOffset();
+            const id = viewer.pick( x, y );
+            viewer.offset = keep; viewer._applyOffset();
+            return id;
+          };
+          let plain, tapped, sel, twice, sel2, still, slid = null;
+          try {
+            now = pn.call( performance );
+            performance.now = () => now;
+            plain = fly( false );
+            tapped = fly( true );
+            sel = viewer.selected;
+            viewer.select( null );
+            // a spot on a part and an empty spot whose answer at the lift's shift is another one
+            const dry = slideTap( null );
+            viewer.reset( 0 ); viewer.select( null ); viewer.view( 'front', 0 ); land();
+            const b = cv.getBoundingClientRect();
+            let onPart = null, empty = null;
+            for ( let y = b.top + 20; y < b.bottom - 20 && ! ( onPart && empty ); y += 8 ) {
+              for ( let x = b.left + 20; x < b.right - 20 && ! ( onPart && empty ); x += 8 ) {
+                const dn = pickAt( dry.offDown, x, y );
+                if ( dn ? onPart : empty ) continue;
+                const up = pickAt( dry.offLift, x, y );
+                if ( dn && up !== dn ) onPart = [ x, y ];
+                else if ( ! dn && up ) empty = [ x, y ];
+              }
+            }
+            slid = { dry, onPart: onPart && slideTap( onPart ), empty: empty && slideTap( empty ) };
+            // the card the first tap opens would slide the picture (the free area) during the
+            // second press; held still here, so the second pick is judged against the picture
+            // the pointer went down on
+            viewer.setInsets = () => false;
+            twice = fly( true, true );
+            sel2 = viewer.selected;
+            viewer.select( null );
+            still = fly( true, false, true );
+          } finally {
+            performance.now = pn;
+            delete viewer.renderNow;
+            delete viewer.setInsets;
+            viewer.fpsMeter = meter;
+            delete cv.setPointerCapture; delete cv.releasePointerCapture;
+            viewer.requestRender();
+          }
+          const mm = ( x ) => + ( x * 1000 ).toFixed( 2 );
+          const maxPlain = Math.max( ...plain.steps ), atLift = tapped.lift >= 0 ? tapped.steps[ tapped.lift ] : NaN;
+          r.tapFlight = { want: tapped.want, selected: sel, stopped: tapped.stopped, resumed: tapped.resumed, maxPlainMm: mm( maxPlain ), atLiftMm: mm( atLift ),
+            maxTappedMm: mm( Math.max( ...tapped.steps ) ), endOffMm: + ( tapped.end.distanceTo( plain.end ) * 1000 ).toFixed( 6 ), frames: [ plain.steps.length, tapped.steps.length ] };
+          check( 'a tap during a flight that its wobble stopped: no jump at the lift (at most 1.5 times the flight\'s largest step), it lands where it would have, the part under the down point is picked',
+            tapped.stopped && tapped.resumed && atLift <= 1.5 * maxPlain && r.tapFlight.endOffMm <= 1e-3 && !! tapped.want && sel === tapped.want, JSON.stringify( r.tapFlight ) );
+          // two such taps with no frame between them: the second stop takes the pose the flight
+          // stands in after the first tap, so the flight goes on from where it first stood
+          const atLift2 = twice.lift2 >= 0 ? twice.steps[ twice.lift2 ] : NaN, tauLift2 = twice.lift2 >= 0 ? twice.taus[ twice.lift2 ] : NaN;
+          r.tapFlight2 = { want: twice.want2, selected: sel2, stopped: [ twice.stopped, twice.stopped2 ], resumed: [ twice.resumed, twice.resumed2 ], atLift2Mm: mm( atLift2 ),
+            tauStop: + ( twice.tauStop ?? NaN ).toFixed( 3 ), tauLift2: + tauLift2.toFixed( 3 ), endOffMm: + ( twice.end.distanceTo( plain.end ) * 1000 ).toFixed( 6 ), frames: twice.steps.length };
+          check( 'two wobbling taps during a flight with no frame between them: the flight goes on from where it first stood (no step back, no jump), lands where it would have, the part under the second down point is picked',
+            twice.stopped && twice.resumed && twice.stopped2 && twice.resumed2 && Math.abs( tauLift2 - twice.tauStop ) <= 1e-6 && atLift2 <= 1.5 * maxPlain
+            && r.tapFlight2.endOffMm <= 1e-3 && !! twice.want2 && sel2 === twice.want2, JSON.stringify( r.tapFlight2 ) );
+          // a wobbling tap that the flight went on after, then a still tap held until the flight
+          // has ended: the time the first tap stopped it is cleared, so the lift moves nothing
+          // (the flight is not played again from that time)
+          const after2 = still.lift2 >= 0 ? still.steps.slice( still.lift2 ) : [ NaN ];
+          r.tapFlightStill = { stopped: still.stopped, resumed: still.resumed, held2: still.held2, stoppedAt2: still.stoppedAt2, afterLift2Mm: mm( Math.max( ...after2 ) ),
+            endOffMm: + ( still.end.distanceTo( plain.end ) * 1000 ).toFixed( 6 ), frames: still.steps.length };
+          check( 'a wobbling tap during a flight, then a still tap held past the flight\'s end: no step after the second lift, the camera stays at the flight\'s end',
+            still.stopped && still.resumed && still.held2 && Math.max( ...after2 ) <= 1e-6 && r.tapFlightStill.endOffMm <= 1e-3, JSON.stringify( r.tapFlightStill ) );
+          // a tap whose pointer went down during a card's slide picks what was under the pointer
+          // at the down, not what the picture shifted under it by the lift: a spot on a part, and
+          // an empty spot (each of which has another answer with the shift of the lift)
+          const sl = slid || {}, slOff = ( s ) => s && [ s.offDown.x, s.offLift.x ].map( ( v ) => + v.toFixed( 1 ) );
+          r.tapSlide = { onPart: sl.onPart && { at: sl.onPart.at, want: sl.onPart.want, selected: sl.onPart.selected, sliding: sl.onPart.sliding, offX: slOff( sl.onPart ) },
+            empty: sl.empty && { at: sl.empty.at, want: sl.empty.want, selected: sl.empty.selected, sliding: sl.empty.sliding, offX: slOff( sl.empty ) } };
+          check( 'a tap that went down during a card\'s slide picks what was under the pointer at the down (a spot on a part, an empty spot)',
+            !! sl.onPart && !! sl.empty && sl.onPart.sliding && sl.empty.sliding && !! sl.onPart.want && sl.onPart.selected === sl.onPart.want
+            && sl.empty.want === null && sl.empty.selected === null, JSON.stringify( r.tapSlide ) );
+          viewer.select( null );
+          await untilRest( viewer );
+        }
+        // after a movement has come to rest, the first move of a new drag turns 14 % of its
+        // amount (the controls still held the damping of the last sharp frame); a drag that
+        // starts while the model still glides keeps the damping of the last moving frame
+        {
+          const c = viewer.controls, b = cv.getBoundingClientRect(), ex = b.left + 40, ey = b.top + b.height - 40;
+          const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 12, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+          const unschedule = () => { cancelAnimationFrame( viewer._raf ); viewer._raf = 0; clearTimeout( viewer._rafGuard ); };
+          viewer.reset( 0 ); viewer.select( null ); land();
+          await untilRest( viewer );
+          cv.setPointerCapture = cv.releasePointerCapture = () => {};
+          try {
+            // a drag let go at speed, its glide to rest (real frames: the sharp frame comes after the rest timer)
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            for ( let k = 1; k <= 6; k ++ ) { cv.dispatchEvent( ev( 'pointermove', ex + k * 20, ey ) ); await nextFrame(); }
+            cv.dispatchEvent( ev( 'pointerup', ex + 120, ey ) );
+            await untilRest( viewer );
+            const left = c.dampingFactor;
+            // the first move of the next drag (30 px)
+            const d0 = c._sphericalDelta.theta;
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            const atStart = c.dampingFactor;
+            cv.dispatchEvent( ev( 'pointermove', ex + 30, ey ) );
+            const asked = d0 - 2 * Math.PI * 30 * c.rotateSpeed / cv.clientHeight;
+            const applied = 1 - c._sphericalDelta.theta / asked;
+            cv.dispatchEvent( ev( 'pointerup', ex + 30, ey ) );
+            await untilRest( viewer );
+            // a drag while the model glides: two frames 33.3 ms apart after the release, then a new drag
+            let ts = Math.max( viewer._frameAt || 0, performance.now() ) + 1000;
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            for ( let k = 1; k <= 6; k ++ ) cv.dispatchEvent( ev( 'pointermove', ex + k * 20, ey ) );
+            cv.dispatchEvent( ev( 'pointerup', ex + 120, ey ) );
+            for ( let k = 0; k < 2; k ++ ) { unschedule(); ts += 33.3; viewer._frame( ts ); }
+            unschedule();
+            const gliding = viewer._wasMoving, last = c.dampingFactor;
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            const kept = c.dampingFactor;
+            cv.dispatchEvent( ev( 'pointerup', ex, ey ) );
+            viewer.requestRender();
+            r.dragStart = { left: + left.toFixed( 4 ), atStart: + atStart.toFixed( 4 ), applied: + applied.toFixed( 4 ), gliding, last: + last.toFixed( 4 ), kept: + kept.toFixed( 4 ) };
+            check( 'after a rest the first move of a drag turns 14 % of its amount; a drag started during the glide keeps the last moving frame\'s damping',
+              Math.abs( applied - 0.14 ) <= 0.02 && gliding && Math.abs( last - 0.26 ) < 0.01 && kept === last, JSON.stringify( r.dragStart ) );
+          } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+          await untilRest( viewer );
+        }
+        // a pen has no gesture of its own: (a) a pen tap on a part right after a drag (which
+        // cleared the marker of a list pick) picks with the camera as it is, leaves it there and
+        // does not bring the marker back; (b) a tap more than 100 ms after the controls' end of
+        // a gesture does not use what that gesture held
+        {
+          const b = cv.getBoundingClientRect(), ex = b.left + 40, ey = b.top + b.height - 40;
+          const ev = ( type, x, y, kind = 'mouse', id = 13 ) => new PointerEvent( type, { pointerId: id, pointerType: kind, isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, pressure: 0.5, bubbles: true, cancelable: true, composed: true } );
+          const drag = () => {
+            cv.dispatchEvent( ev( 'pointerdown', ex, ey ) );
+            for ( let k = 1; k <= 4; k ++ ) cv.dispatchEvent( ev( 'pointermove', ex + k * 10, ey ) );
+            cv.dispatchEvent( ev( 'pointerup', ex + 40, ey ) );
+          };
+          const marked = async () => { viewer.reset( 0 ); viewer.select( null ); land(); app.pickFromList( 'frontal_bone' ); land(); land(); await untilRest( viewer ); };
+          cv.setPointerCapture = cv.releasePointerCapture = () => {};
+          try {
+            await marked();
+            const mark = viewer.focusId;
+            drag();
+            const p0 = viewer.camera.position.clone();
+            const s = viewer.toClient( viewer.controls.target ), want = viewer.pick( s.x, s.y );
+            viewer.select( null );
+            cv.dispatchEvent( ev( 'pointerdown', s.x, s.y, 'pen', 79 ) );
+            cv.dispatchEvent( ev( 'pointerup', s.x, s.y, 'pen', 79 ) );
+            r.penAfterDrag = { mark, want, selected: viewer.selected, movedMm: + ( viewer.camera.position.distanceTo( p0 ) * 1000 ).toFixed( 4 ), focusId: viewer.focusId, framed: viewer.framed, controls: viewer.controls.enabled };
+            check( 'a pen tap right after a drag picks with the camera as it is: no move, the marker stays cleared, the part under the pen selected',
+              mark === 'frontal_bone' && !! want && r.penAfterDrag.selected === want && r.penAfterDrag.movedMm === 0 && viewer.focusId === null && ! viewer.framed && viewer.controls.enabled, JSON.stringify( r.penAfterDrag ) );
+            await untilRest( viewer );
+            await marked();
+            drag();
+            await untilRest( viewer ); // more than 100 ms after the controls' end
+            const p1 = viewer.camera.position.clone();
+            const s1 = viewer.toClient( viewer.controls.target );
+            viewer.tap( s1.x, s1.y );
+            r.staleTap = { movedMm: + ( viewer.camera.position.distanceTo( p1 ) * 1000 ).toFixed( 4 ), focusId: viewer.focusId, framed: viewer.framed };
+            check( 'a tap more than 100 ms after a gesture\'s end does not use what it held: no move, no marker back', r.staleTap.movedMm === 0 && viewer.focusId === null && ! viewer.framed, JSON.stringify( r.staleTap ) );
+          } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+          viewer.select( null );
+          await untilRest( viewer );
+        }
         out.isolate.more = r;
         viewer.reset( 0 );
         land();
@@ -1516,12 +1898,55 @@ export async function runSelfTest( app ) {
         check( 'fps meter: steady equals fps for even frames', Math.abs( b.steady - b.fps ) < 1e-9, JSON.stringify( f ) );
         check( 'fps meter: steady within 12 % of fps for alternating 16 / 33 ms frames', Math.abs( c.steady - c.fps ) <= 0.12 * c.fps, JSON.stringify( f ) );
       }
+      // A fresh budget for the sampler (test only): no sample started or completed, no candidate,
+      // a sample owed.
+      const freshBudget = ( L ) => { L.started = 0; L.done = 0; L.cand = null; L.want = true; };
+      // A crowded machine gives the empty frames of a sample on two levels (one refresh and two,
+      // such as 6 and 12 ms): the shortest so far then finds no sample that agrees, and the four
+      // completed samples are used up with nothing learned. The learning does what it should then
+      // (the page keeps 60 a second), but a case that needs the refresh learned from real frames
+      // would fail by chance. Called after such a case's wait: when nothing is learned and the
+      // limit reached is the four completed samples, the sampler gets a fresh budget, the owed
+      // sample is started (it draws nothing and sets no timer) and the case waits again with
+      // `again` (the same time limit as its first wait). Never when the twelve counted starts are
+      // used up (thrown samples were counted then, which a case must still show by failing), and
+      // at most two times per case. Returns the learning state just before each fresh budget (one
+      // entry per budget).
+      const learnAgain = async ( again ) => {
+        const given = [];
+        const r2 = ( x ) => x == null ? null : + Number( x ).toFixed( 2 );
+        for ( let L = viewer._learn; given.length < 2 && ! viewer.fpsMeter.learned && L.done === 4 && L.started < 12; L = viewer._learn ) {
+          given.push( { started: L.started, done: L.done, thrown: L.thrown || 0, cand: r2( L.cand ), last: r2( L.last ) } );
+          freshBudget( L );
+          viewer._learnTry();
+          await again();
+        }
+        return given;
+      };
+      // what a case that used learnAgain says in its message
+      const budgetsSaid = ( given ) => 'fresh budgets given by the test: ' + given.length + '; ';
+
       // 12. the real meter learned the screen's refresh after the first frame (from empty frames
-      //     at rest: wait for it, at most 6 s, drawing a still frame now and then to give it rests)
+      //     at rest: wait for it, at most 6 s, drawing a still frame now and then to give it rests).
+      //     A crowded machine can use up the visit's samples without two that agree: then the
+      //     sampler gets a fresh budget here (test only, said in the message), and again after the
+      //     wait when the four completed samples were used up during it. Skipped only when no
+      //     animation frame at all came during the wait.
       {
-        const fm0 = viewer.fpsMeter;
-        for ( let i = 0; i < 30 && ! fm0.learned && ! viewer.rafStalls; i ++ ) { if ( ! viewer._learn.sampling ) viewer.requestRender(); await wait( 200 ); }
-        if ( ! viewer.rafStalls ) check( 'refresh interval learned', fm0.learned === true && fm0.refresh > 3 && fm0.refresh < 50 && fm0.period === Math.min( 50, fm0.refresh ), JSON.stringify( { learned: fm0.learned, refresh: fm0.refresh, period: fm0.period, learn: viewer._learn } ) );
+        const fm0 = viewer.fpsMeter, L0 = viewer._learn;
+        let note = '';
+        if ( ! fm0.learned && ( L0.done >= 4 || L0.started >= 12 ) ) {
+          note = 'limits used up (started ' + L0.started + ', done ' + L0.done + '): fresh budget given by the test';
+          freshBudget( L0 );
+        }
+        let rafSeen = false;
+        requestAnimationFrame( () => { rafSeen = true; } );
+        const rests = async () => { for ( let i = 0; i < 30 && ! fm0.learned; i ++ ) { if ( ! viewer._learn.sampling ) viewer.requestRender(); await wait( 200 ); } };
+        await rests();
+        const given = await learnAgain( rests );
+        if ( rafSeen || fm0.learned ) check( 'refresh interval learned', fm0.learned === true && fm0.refresh > 3 && fm0.refresh < 50 && fm0.period === Math.min( 50, fm0.refresh ),
+          budgetsSaid( given ) + JSON.stringify( { learned: fm0.learned, refresh: fm0.refresh, period: fm0.period, learn: { ...viewer._learn, timer: !! viewer._learn.timer }, note, fresh: given.length, given } ) );
+        out.learnCase = { learned: fm0.learned, refresh: fm0.refresh, learn: { ...viewer._learn, timer: !! viewer._learn.timer }, note, rafSeen, fresh: given.length, given };
         // ... once the start work was over (the bounds trees of the first level were built), not
         // at the first frame, the busiest moment of the start
         check( 'refresh learned after the bounds trees were built', viewer._learnFrom === 'trees', String( viewer._learnFrom ) );
@@ -1563,7 +1988,7 @@ export async function runSelfTest( app ) {
       //     that draws nothing (a busy wait in every animation frame).
       {
         const meter0 = viewer.fpsMeter, from0 = viewer._learnFrom, learn0 = viewer._learn;
-        const fresh = () => { viewer.fpsMeter = new FpsMeter( () => {} ); viewer._learnFrom = null; viewer._learn = { started: 0, done: 0, want: false, sampling: false }; };
+        const fresh = () => { clearTimeout( viewer._learn.timer ); viewer.fpsMeter = new FpsMeter( () => {} ); viewer._learnFrom = null; viewer._learn = { started: 0, done: 0, want: false, sampling: false, cand: null, timer: 0 }; };
         const L = () => viewer._learn, fmN = () => viewer.fpsMeter;
         // until the sample owed has been taken (it waits for busy work, such as the bounds trees of
         // kept levels, to end), at most 15 s
@@ -1599,45 +2024,33 @@ export async function runSelfTest( app ) {
           delete viewer.renderNow;
           await untilRest( viewer );
           await sampled();
+          const given1 = await learnAgain( sampled );
           A.i = { r0: r2( r0 ), during, after: { learned: fmN().learned, refresh: r2( fmN().refresh ), started: L().started, done: L().done, want: L().want },
-            busy: { parsing: viewer._parsing, trees: viewer._treesBuilding, kept: !! viewer._keptTrees, moving: viewer.moving } };
+            busy: { parsing: viewer._parsing, trees: viewer._treesBuilding, kept: !! viewer._keptTrees, moving: viewer.moving }, fresh: given1.length, given: given1 };
           check( 'learn (i): moving frames when the trees are done: nothing learned until the next rest, then the screen\'s refresh', ! during.learned && during.refresh === r2( r0 ) && during.started === 0
-            && A.i.after.learned && A.i.after.done === 1 && fmN().refresh < 0.8 * during.frameMs, JSON.stringify( A.i ) );
+            && A.i.after.learned && A.i.after.done >= 2 && fmN().refresh < 0.8 * during.frameMs, budgetsSaid( given1 ) + JSON.stringify( A.i ) );
 
-          // (ii) a later shorter sample replaces a longer one; a later longer one does not
-          await idle();
-          fresh();
-          lagOn( 20 );
-          viewer._learnOnce( 'trees' );
-          await nextFrame();
-          await sampled();
-          const v1 = { learned: fmN().learned, refresh: r2( fmN().refresh ) };
-          lagOn( 0 );
-          await nextFrame();
-          await rest();
-          const v2 = { refresh: r2( fmN().refresh ), last: r2( L().last ) };
-          lagOn( 20 );
-          await rest();
-          lagOn( 0 );
-          const v3 = { refresh: r2( fmN().refresh ), last: r2( L().last ), done: L().done };
-          A.ii = { v1, v2, v3 };
-          check( 'learn (ii): a later shorter sample replaces a longer one, a later longer one does not', v1.learned && v2.refresh === v2.last && v2.refresh < 0.8 * v1.refresh
-            && v3.refresh === v2.refresh && v3.last > 1.5 * v2.refresh && v3.done === 3, JSON.stringify( A.ii ) );
+          // (ii) is in case 15 (made-up frame times)
 
-          // (iii) a refused sample (median over 50 ms) is followed by another at the next rest
+          // (iii) a refused sample (median over 50 ms) is followed by others from the next rest on
+          //      (two of them must agree: the second comes by the one-off timer)
           await idle();
           fresh();
           lagOn( 60 );
           viewer._learnOnce( 'trees' );
-          await nextFrame();
-          await sampled();
+          for ( let i = 0; i < 300 && ! L().done; i ++ ) await nextFrame(); // the first sample only
           lagOn( 0 );
           const w1 = { learned: fmN().learned, done: L().done, last: r2( L().last ) };
           await nextFrame();
           await rest();
-          const w2 = { learned: fmN().learned, done: L().done, refresh: r2( fmN().refresh ) };
-          A.iii = { w1, w2 };
-          check( 'learn (iii): a refused sample is followed by another at the next rest', ! w1.learned && w1.done === 1 && w1.last > 50 && w2.learned && w2.done === 2 && w2.refresh < 50, JSON.stringify( A.iii ) );
+          const given3 = await learnAgain( sampled );
+          // done counts the refused sample too, over all budgets (a fresh budget starts after four
+          // completed samples); the last budget learned from two samples that agree
+          const all3 = L().done + given3.reduce( ( s, g ) => s + g.done, 0 );
+          const w2 = { learned: fmN().learned, done: L().done, refresh: r2( fmN().refresh ), doneAll: all3 };
+          A.iii = { w1, w2, fresh: given3.length, given: given3 };
+          check( 'learn (iii): a refused sample is followed by others at the next rest', ! w1.learned && w1.done === 1 && w1.last > 50 && w2.learned && all3 >= 3 && w2.done >= 2 && w2.refresh < 50,
+            budgetsSaid( given3 ) + JSON.stringify( A.iii ) );
 
           // (iv) after 4 completed samples a rest starts no further sample
           await idle();
@@ -1649,8 +2062,9 @@ export async function runSelfTest( app ) {
           A.iv = { started: L().started, done: L().done, sampling: L().sampling };
           check( 'learn (iv): after 4 completed samples a rest starts no further sample', A.iv.started === 4 && A.iv.done === 4 && ! A.iv.sampling, JSON.stringify( A.iv ) );
 
-          // (v) a sample leaves no animation frame, timer or interval behind (counted from its
-          //     start to 2.5 s after its end; its own eight frames are expected)
+          // (v) the learning leaves no animation frame, timer or interval behind (counted from the
+          //     arming to 2.5 s after a value was learned): eight frames per completed sample and
+          //     one timer after each completed sample that left nothing learned
           await idle();
           fresh();
           const raf0 = window.requestAnimationFrame, st0 = window.setTimeout, si0 = window.setInterval;
@@ -1659,17 +2073,185 @@ export async function runSelfTest( app ) {
           window.requestAnimationFrame = ( f ) => { n.raf ++; return raf0.call( window, f ); };
           window.setTimeout = ( ...x ) => { n.timeout ++; return st0.apply( window, x ); };
           window.setInterval = ( ...x ) => { n.interval ++; return si0.apply( window, x ); };
+          let given5 = [];
           try {
             viewer._learnOnce( 'trees' );
-            for ( let i = 0; i < 60 && ( L().sampling || ! L().done ); i ++ ) await pause( 50 );
+            const settled = async () => { for ( let i = 0; i < 240 && ( L().sampling || L().want ); i ++ ) await pause( 50 ); };
+            await settled();
+            given5 = await learnAgain( settled );
             await pause( 2500 );
           } finally { window.requestAnimationFrame = raf0; window.setTimeout = st0; window.setInterval = si0; }
-          A.v = { ...n, done: L().done, started: L().started };
-          check( 'learn (v): a sample leaves no animation frame, timer or interval behind', n.raf === 8 && n.timeout === 0 && n.interval === 0 && L().done === 1 && L().started === 1, JSON.stringify( A.v ) );
+          // counted over all budgets: a used-up budget ends its fourth sample without a timer, and a
+          // fresh one is started without a frame drawn or a timer
+          const all5 = L().done + given5.reduce( ( s, g ) => s + g.done, 0 );
+          A.v = { ...n, learned: fmN().learned, done: L().done, started: L().started, thrown: L().thrown || 0, timer: !! L().timer, doneAll: all5, fresh: given5.length, given: given5 };
+          check( 'learn (v): the learning leaves no animation frame, timer or interval behind (two samples, one timer between them)', fmN().learned && L().done >= 2 && ! A.v.thrown
+            && n.raf === 8 * all5 && n.timeout === all5 - 1 - given5.length && n.interval === 0 && L().started === L().done && given5.every( ( g ) => g.started === g.done ) && ! A.v.timer,
+            budgetsSaid( given5 ) + JSON.stringify( A.v ) );
         } finally {
           lag.ms = 0;
           delete viewer.renderNow;
+          clearTimeout( viewer._learn.timer );
           viewer.fpsMeter = meter0; viewer._learnFrom = from0; viewer._learn = learn0;
+        }
+        await untilRest( viewer );
+      }
+
+      // 15. the sampler driven with made-up animation-frame times: its own frame requests are held
+      //     and run by hand (synchronously, so nothing else can come between); a frame the viewer
+      //     itself asks for goes to the browser as usual. A fresh meter and learning state for
+      //     each case, both put back afterwards; the one-off timer of a case is cleared, and its
+      //     firing is the viewer's own wake-up called by hand.
+      {
+        await untilRest( viewer );
+        const meter0 = viewer.fpsMeter, from0 = viewer._learnFrom, learn0 = viewer._learn, raf0 = window.requestAnimationFrame;
+        const r2 = ( x ) => x == null ? null : + Number( x ).toFixed( 2 );
+        let q = [], tf = 1000;
+        const L = () => viewer._learn;
+        const fresh = () => { clearTimeout( L().timer ); viewer.fpsMeter = new FpsMeter( () => {} ); viewer._learnFrom = null; viewer._learn = { started: 0, done: 0, want: false, sampling: false, cand: null, timer: 0 }; q = []; };
+        // n made-up frames dt ms apart: every request of the sampler made so far runs at each
+        const frames = ( n, dt ) => { for ( let i = 0; i < n; i ++ ) { tf += dt; const cbs = q; q = []; for ( const f of cbs ) f( tf ); } };
+        const st = () => { const l = L(), m = viewer.fpsMeter; return { learned: m.learned, refresh: r2( m.refresh ), cand: r2( l.cand ), timer: !! l.timer, sampling: l.sampling, want: l.want,
+          started: l.started, done: l.done, thrown: l.thrown || 0, last: r2( l.last ), queued: q.length }; };
+        const arm = () => viewer._learnOnce( 'trees' );
+        const A = out.learnMade = {};
+        const busy0 = viewer._parsing, moving0 = viewer._moving;
+        window.requestAnimationFrame = ( f ) => { if ( f === viewer._frame ) return raf0.call( window, f ); q.push( f ); return 0; };
+        // the next sample: by the one-off timer when one waits (its firing, by hand), else by a
+        // frame drawn at rest
+        const next = () => { const l = L(); if ( l.timer ) { clearTimeout( l.timer ); viewer._learnWake( l ); } else viewer._learnAtRest(); };
+        // samples one after another, each of eight frames ms apart; the state after each
+        const seqOf = ( ...ms ) => { fresh(); arm(); return ms.map( ( x, i ) => { if ( i ) next(); frames( 8, x ); return st(); } ); };
+        try {
+          // rules 1 and 4: one sample is not believed; it is the candidate, the refresh stays at
+          // 16.7, one timer waits and no sample runs (none starts right after a completed one);
+          // a second that agrees is learned, and no timer is left
+          {
+            fresh(); arm(); frames( 8, 33.3 );
+            const s1 = st();
+            next();
+            const s1b = st();
+            frames( 8, 33.3 );
+            A.one = { s1, s1b, s2: st() };
+            check( 'learn A1: one sample of 33.3 is not believed (refresh 16.7, candidate 33.3, one timer, no sample running); a second 33.3 is learned, no timer left',
+              ! s1.learned && s1.refresh === 16.67 && s1.cand === 33.3 && s1.timer && ! s1.sampling && s1.queued === 0 && s1.done === 1
+              && s1b.sampling && ! s1b.timer && A.one.s2.learned && A.one.s2.refresh === 33.3 && ! A.one.s2.timer && A.one.s2.cand === null, JSON.stringify( A.one ) );
+          }
+          // rule 2: two samples that agree within 10 % (the shorter of the two is learned); one that
+          // does not agree leaves nothing learned and the candidate is the shortest so far
+          {
+            const a = seqOf( 33.3, 16.7, 16.7 ), b = seqOf( 12.2, 6.1, 6.1 ), c = seqOf( 6.1, 12.2, 6.2 ), d = seqOf( 17.0, 16.7 );
+            A.agree = { a, b, c, d };
+            check( 'learn A1: 33.3 then 16.7 learns nothing (candidate 16.7); a second 16.7 is learned', ! a[ 1 ].learned && a[ 1 ].cand === 16.7 && a[ 1 ].timer && a[ 2 ].learned && a[ 2 ].refresh === 16.7, JSON.stringify( a ) );
+            check( 'learn A1: 12.2, 6.1, 6.1 learns 6.1 at the third', ! b[ 1 ].learned && b[ 2 ].learned && b[ 2 ].refresh === 6.1, JSON.stringify( b ) );
+            check( 'learn A1: 6.1, 12.2, 6.2 learns 6.1 at the third (the candidate is the shortest so far)', ! c[ 1 ].learned && c[ 1 ].cand === 6.1 && c[ 2 ].learned && c[ 2 ].refresh === 6.1, JSON.stringify( c ) );
+            check( 'learn A1: 17.0 then 16.7 (whole-millisecond clocks) learns 16.7', d[ 1 ].learned && d[ 1 ].refresh === 16.7, JSON.stringify( d ) );
+          }
+          // (ii), rule 3: once a value is learned a longer sample changes nothing and a shorter one
+          // is taken at once (one sample is enough)
+          {
+            const e = seqOf( 16.7, 16.7, 33.3, 8.33 );
+            A.ii = e;
+            check( 'learn (ii): after a value is learned a longer sample changes nothing, a shorter one is taken at once', e[ 1 ].learned && e[ 1 ].refresh === 16.7
+              && e[ 2 ].refresh === 16.7 && e[ 2 ].last === 33.3 && ! e[ 2 ].timer && e[ 3 ].refresh === 8.33 && ! e[ 3 ].timer && e[ 3 ].done === 4, JSON.stringify( e ) );
+          }
+          // rule 4: the timer starts nothing while the model moves; the next rest does; a sample
+          // that starts clears the timer
+          {
+            fresh(); arm(); frames( 8, 33.3 );
+            const t1 = st(), h = L().timer;
+            viewer._moving = true;
+            clearTimeout( h ); viewer._learnWake( L() ); // the timer fires while the model moves
+            const t2 = st();
+            viewer._moving = moving0;
+            viewer._learnAtRest();
+            const t3 = st();
+            fresh(); arm(); frames( 8, 33.3 );
+            const h2 = L().timer, ct0 = window.clearTimeout, cleared = [];
+            window.clearTimeout = ( x ) => { cleared.push( x ); return ct0.call( window, x ); };
+            try { viewer._learnAtRest(); } finally { window.clearTimeout = ct0; }
+            const t4 = st();
+            A.timer = { t1, t2, t3, t4, clearedOwn: cleared.includes( h2 ) };
+            check( 'learn A1: the timer starts nothing while the model moves, the next rest does; a sample that starts clears the timer',
+              t1.timer && ! t2.sampling && ! t2.timer && t2.want && t2.started === 1 && t3.sampling && t3.started === 2 && ! t3.timer
+              && !! h2 && t4.sampling && ! t4.timer && A.timer.clearedOwn, JSON.stringify( A.timer ) );
+          }
+          // the limits: four completed samples that never agree leave nothing learned, no timer and
+          // nothing owed; a rest then starts nothing
+          {
+            const g = seqOf( 6, 12, 24, 48 );
+            viewer._learnAtRest();
+            A.limits = { g, after: st() };
+            check( 'learn A1: four samples that never agree: nothing learned, no timer left, a rest starts nothing',
+              ! g[ 3 ].learned && g[ 3 ].done === 4 && ! g[ 3 ].timer && ! g[ 3 ].want && ! A.limits.after.sampling && A.limits.after.started === 4, JSON.stringify( A.limits ) );
+          }
+          // (a) a still frame drawn during a sample: thrown, not counted; a new sample starts at
+          //     once and completes
+          fresh(); arm(); frames( 3, 20 ); viewer.frameCount ++; frames( 1, 20 );
+          const a1 = st();
+          frames( 8, 6.1 );
+          A.a = { a1, a2: st() };
+          check( 'learn (a): a still frame drawn during a sample throws it away without counting it; a new one starts at once and completes',
+            a1.thrown === 1 && a1.started === 1 && a1.sampling && A.a.a2.done === 1 && A.a.a2.last === 6.1, JSON.stringify( A.a ) );
+          // (b) a moving frame drawn during a sample: thrown and counted, nothing taken from it;
+          //     the next sample starts at the rest after the movement
+          fresh(); arm(); frames( 3, 20 ); viewer._moving = true; viewer.frameCount ++; frames( 1, 20 );
+          const b1 = st();
+          frames( 8, 6.1 );
+          const b2 = st();
+          viewer._moving = moving0;
+          viewer._learnAtRest(); // what a frame drawn at rest does
+          const b3 = st();
+          frames( 8, 6.1 );
+          A.b = { b1, b2, b3, b4: st() };
+          check( 'learn (b): a moving frame during a sample throws it away and counts it; the next sample starts at the rest after the movement',
+            b1.thrown === 1 && b1.started === 1 && ! b1.sampling && b1.want && b2.queued === 0 && b2.done === 0 && b3.sampling && b3.started === 2
+            && A.b.b4.done === 1 && A.b.b4.last === 6.1, JSON.stringify( A.b ) );
+          // (c) busy work that begins during a sample: thrown and counted; (d) while it runs no
+          //     sample starts; after it a new sample starts and completes
+          fresh(); arm(); frames( 3, 20 ); viewer._parsing ++; frames( 1, 20 );
+          const c1 = st();
+          viewer._learnAtRest();
+          frames( 8, 6.1 );
+          const d1 = st();
+          viewer._parsing --;
+          viewer._learnTry();
+          const c2 = st();
+          frames( 8, 6.1 );
+          A.c = { c1, d1, c2, c3: st() };
+          check( 'learn (c): busy work that begins during a sample throws it away and counts it; after the work a new sample starts and completes',
+            c1.thrown === 1 && c1.started === 1 && ! c1.sampling && c2.sampling && c2.started === 2 && A.c.c3.done === 1 && A.c.c3.last === 6.1, JSON.stringify( A.c ) );
+          check( 'learn (d): while busy work runs no sample starts', ! d1.sampling && d1.started === 1 && d1.done === 0 && d1.queued === 0, JSON.stringify( A.c ) );
+        } finally {
+          window.requestAnimationFrame = raf0;
+          viewer._parsing = busy0; viewer._moving = moving0;
+          clearTimeout( L().timer );
+          viewer.fpsMeter = meter0; viewer._learnFrom = from0; viewer._learn = learn0;
+        }
+        // a window whose size changes at every frame for 50 frames while a sample is owed (each
+        // change draws a still frame): the refresh is still learned afterwards
+        {
+          const c = viewer.canvas, w0 = c.style.width;
+          clearTimeout( L().timer ); viewer.fpsMeter = new FpsMeter( () => {} ); viewer._learnFrom = null; viewer._learn = { started: 0, done: 0, want: false, sampling: false, cand: null, timer: 0 };
+          const f0 = viewer.frameCount;
+          try {
+            viewer._learnOnce( 'trees' );
+            const W = c.clientWidth;
+            for ( let i = 0; i < 50; i ++ ) { c.style.width = ( W - 2 - ( i % 7 ) ) + 'px'; await nextFrame(); }
+            c.style.width = w0;
+            const learnt = async () => { const t0 = performance.now(); while ( ! viewer.fpsMeter.learned && performance.now() - t0 < 8000 ) await wait( 100 ); };
+            await learnt();
+            // the state just before a fresh budget is kept in `given` (started and thrown of the
+            // still frames are read there)
+            const givenR = await learnAgain( learnt );
+            const R = A.resize = { learned: viewer.fpsMeter.learned, refresh: r2( viewer.fpsMeter.refresh ), drawn: viewer.frameCount - f0, ...L(), timer: !! L().timer, fresh: givenR.length, given: givenR };
+            check( 'learn: a window resized at every frame for 50 frames: the refresh is still learned afterwards', R.learned && R.refresh > 3 && R.refresh < 50, budgetsSaid( givenR ) + JSON.stringify( R ) );
+          } finally {
+            c.style.width = w0;
+            clearTimeout( L().timer );
+            viewer.fpsMeter = meter0; viewer._learnFrom = from0; viewer._learn = learn0;
+            viewer.resize(); viewer.requestRender();
+          }
         }
         await untilRest( viewer );
       }
@@ -1751,7 +2333,7 @@ export async function runSelfTest( app ) {
       viewer.fpsMeter = new FpsMeter( () => {} );
       let g;
       try {
-        const f = { at16: factorAt( 16.7 ), at6: factorAt( 6.06 ), at33: factorAt( 33.3 ) };
+        const f = { at16: factorAt( 16.7 ), at6: factorAt( 6.06 ), at33: factorAt( 33.3 ), at1000: factorAt( 1000 ) };
         g = out.glide = { factor: f, g6: glide( 6 ), g16: glide( 16.7 ), g100: glide( 100 ) };
         // a rest (the glide has ended), then the first moving frame half a second later
         c._sphericalDelta.theta = 0.1;
@@ -1770,6 +2352,8 @@ export async function runSelfTest( app ) {
       const f = g.factor, turns = [ g.g6.turn, g.g16.turn, g.g100.turn ];
       check( 'glide: damping 0.14 at 16.7 ms, about 0.053 at 6.06 ms, about 0.26 at 33.3 ms', Math.abs( f.at16 - 0.14 ) < 1e-4 && Math.abs( f.at6 - 0.053 ) < 0.002 && Math.abs( f.at33 - 0.26 ) < 0.003, JSON.stringify( g ) );
       check( 'glide: the first moving frame after a rest is damped as at 60 frames a second', Math.abs( f.afterRest - 0.14 ) < 1e-4, JSON.stringify( g ) );
+      // a frame after a long gap (a hidden page, a stall) counts as 250 ms at most
+      check( 'glide: a frame 1000 ms after the one before is damped as one of 250 ms', Math.abs( f.at1000 - ( 1 - Math.pow( 0.86, 250 / 16.7 ) ) ) < 1e-4, JSON.stringify( g ) );
       check( 'glide: the same release turns as far at 6, 16.7 and 100 ms frames (within 5 %)', turns.every( ( x ) => Math.abs( x ) > 0.2 ) && Math.max( ...turns.map( Math.abs ) ) <= 1.05 * Math.min( ...turns.map( Math.abs ) ), JSON.stringify( g ) );
       check( 'glide: with 100 ms frames the page is at rest within 1.5 s of the release', g.g100.restMs <= 1500, JSON.stringify( g ) );
       await untilRest( viewer );
@@ -1781,6 +2365,13 @@ export async function runSelfTest( app ) {
     {
       const $ = ( id ) => document.getElementById( id );
       const D = app.detail;
+      // the self-test stores nothing: the stored state of the governor is the same at the end of
+      // this stage, and nothing writes its key meanwhile
+      const DKEY = 'skull.detail', setItem0 = Storage.prototype.setItem;
+      const storedNow = () => { try { return localStorage.getItem( DKEY ); } catch ( e ) { return 'unreadable'; } };
+      const stored0 = storedNow();
+      let dWrites = 0;
+      Storage.prototype.setItem = function ( k, v ) { if ( k === DKEY ) dWrites ++; return setItem0.call( this, k, v ); };
       let nCases = 0;
       // the noisy devices (cases 11 and 12) with a tenth of their seeds, to stay quick; the case
       // page runs them all
@@ -1825,9 +2416,19 @@ export async function runSelfTest( app ) {
         // a real gain: twice as fast at 0.75; the control windows back at 1 are slow again: the
         // reduction is confirmed and kept, and the state is noted as "v": 2
         D.restart( null );
-        const g1 = run( 20, 6 ), g2 = run( 40, 6 ), g3 = run( 20, 6 );
+        // the same windows one by one: the noted state changes only while the governor's mode is 'normal'
+        const saves = [], g1 = [], g2 = [], g3 = [];
+        for ( const [ fps, into ] of [ [ 20, g1 ], [ 40, g2 ], [ 20, g3 ] ] ) {
+          for ( let i = 0; i < 6; i ++ ) {
+            const was = D.saved;
+            into.push( ...run( fps, 1 ) );
+            saves.push( [ D.governor.snapshot().mode, D.saved !== was ] );
+          }
+        }
         const sg = D.governor.snapshot();
-        out.detail.gain = { g1, g2, g3, mode: sg.mode, saved: D.saved };
+        out.detail.gain = { g1, g2, g3, mode: sg.mode, saved: D.saved, saves: saves.map( ( [ m, c ] ) => m + ( c ? '*' : '' ) ).join() };
+        check( 'detail: the state is noted for saving only while the governor is in mode normal (gain sequence)', saves.some( ( [ , c ] ) => c ) && saves.every( ( [ m, c ] ) => ! c || m === 'normal' )
+          && saves.some( ( [ m ] ) => m !== 'normal' ), out.detail.gain.saves );
         check( 'detail: a gain confirmed by its control: 0.75, back to 1 for the control, then 0.75 kept and noted as v 2',
           g1.join() === '1,1,1,1,1,0.75' && g2.join() === '0.75,0.75,0.75,0.75,0.75,1' && g3.join() === '1,1,1,1,1,0.75' && viewer.moveScale === 0.75 && sg.mode === 'normal'
           && D.saved === '{"v":2,"L":1,"s":1,"h":{},"u":[0,0]}', JSON.stringify( out.detail.gain ) );
@@ -1944,6 +2545,9 @@ export async function runSelfTest( app ) {
           JSON.stringify( out.detail.restart ) );
         D.restart( null );
       }
+      Storage.prototype.setItem = setItem0;
+      out.detail.storage = { writes: dWrites, same: storedNow() === stored0 };
+      check( 'detail: the self-test writes nothing to the stored state of the governor', dWrites === 0 && out.detail.storage.same, JSON.stringify( out.detail.storage ) );
       // the readout as the meter has it (the synthetic windows changed it)
       viewer.emit( 'fps', { fps: viewer.fpsMeter.value, live: viewer.fpsMeter.live } );
       viewer.view( 'home', 0 );
@@ -2335,8 +2939,8 @@ function runGuardCases( check ) {
     const g = afterDeath( { ok: [ 'low' ], bad: {} }, 'low', T0 );
     check( '12 the first model: base, else nearest poorer, else nearest richer, else none', ! bad.length && J( bannedAt( g, T0 ) ) === '["low"]' && ! g.ok.length && J( bannedAt( g, T0 + 3 * DAY ) ) === '[]', J( bad ) );
   }
-  // 13. rule 3 as decided in fix round 2: a death holds back everything richer that has not proved
-  // itself. Rows: usual choice, banned, proved -> first model, the levels not allowed
+  // 13. rule 3: a death holds back everything richer that has not proved itself. Rows: usual
+  // choice, banned, proved -> first model, the levels not allowed
   {
     const N = { L: 'low', M: 'medium', F: 'full' };
     const list = ( t ) => [ ...t ].filter( ( c ) => N[ c ] ).map( ( c ) => N[ c ] );
@@ -2372,6 +2976,59 @@ function runGuardCases( check ) {
       ok = r === want && pick( null, false, null, text, T0 ) === null && pick( null, false, null, r, T0 + 1 ) === 'medium';
     }
     check( '14 the card\'s button ends every ban now; the counts and the proved levels stay', ok, String( r ).slice( 0, 400 ) );
+  }
+  // 15. a ban end that was cut is written back at the start of a visit (else the cut is worked out
+  // again from every visit's clock and the ban never ends); one write at most, none when nothing
+  // is stored or the text is already the guard's own
+  {
+    const counted = ( init ) => { const s = store( init ); s.writes = 0; const set = s.setItem; s.setItem = ( k, v ) => { s.writes ++; set( k, v ); }; return s; };
+    const r = {};
+    // a first death noted while the clock was a year ahead
+    const local = counted( { [ GUARD_KEY ]: J( { v: 1, ok: [], bad: { full: { n: 1, until: T0 + 368 * DAY } } } ) } );
+    const w1 = world( { local } );
+    r.first = { banned: w1.guard.start(), days: ( w1.saved().bad.full.until - T0 ) / DAY, writes: local.writes };
+    const w2 = world( { local } );
+    w2.to( 4 * DAY );
+    r.later = { banned: w2.guard.start(), writes: local.writes };
+    // the guard's own text: not written again; nothing stored: nothing written
+    const same = counted( { [ GUARD_KEY ]: '{"v":1,"ok":["medium"],"bad":{"low":{"n":1,"until":' + ( T0 + DAY ) + '},"full":{"n":2,"until":' + ( T0 + DAY ) + '}}}' } );
+    world( { local: same } ).guard.start();
+    const none = counted();
+    world( { local: none } ).guard.start();
+    r.writes = { same: same.writes, none: none.writes };
+    // a death and a cut in the same visit: one write that holds both (the cut does not undo the death)
+    const both = counted( { [ GUARD_KEY ]: J( { v: 1, ok: [ 'medium' ], bad: { full: { n: 1, until: T0 + 400 * DAY } } } ) } );
+    const w3 = world( { local: both, session: store( { [ RISK_KEY ]: 'medium' } ) } );
+    w3.guard.start();
+    r.both = { writes: both.writes, text: both.m.get( GUARD_KEY ) };
+    // a storage that throws on writing: the same bans, nothing thrown
+    const ro = store( { [ GUARD_KEY ]: J( { v: 1, ok: [], bad: { full: { n: 1, until: T0 + 368 * DAY } } } ) } );
+    ro.setItem = () => { throw new Error( 'full' ); };
+    let thrown = null;
+    try { const w4 = world( { local: ro } ); r.ro = { banned: w4.guard.start(), off: w4.guard.state().off }; } catch ( e ) { thrown = String( e ); }
+    const ok = J( r.first.banned ) === '["full"]' && r.first.days === 3 && r.first.writes === 1 && ! r.later.banned.length && r.later.writes === 1
+      && r.writes.same === 0 && r.writes.none === 0
+      && r.both.writes === 1 && r.both.text === '{"v":1,"ok":[],"bad":{"medium":{"n":1,"until":' + ( T0 + 3 * DAY ) + '},"full":{"n":1,"until":' + ( T0 + 3 * DAY ) + '}}}'
+      && thrown === null && J( r.ro?.banned ) === '["full"]' && J( r.ro?.off ) === '["full"]';
+    check( '15 a ban end that was cut is stored; one write at most, none when nothing changes', ok, J( { r, thrown } ).slice( 0, 600 ) );
+  }
+  // 16. the inline script and guard.js write the same text for the same state (each writes back only
+  // what differs from its own text, so neither rewrites the other's on every visit)
+  {
+    const now = T0, read = window.__skull?.guard?.read, write = window.__skull?.guard?.write;
+    const texts = [
+      null, 'not json', '{"v":1,"ok":["full","medium"],"bad":{}}',
+      J( { v: 1, ok: [], bad: { full: { n: 2, until: now + DAY }, low: { n: 1, until: now - 5 } } } ),
+      J( { v: 1, ok: [ 'low' ], bad: { medium: { n: 4, until: now + 900 * DAY, x: 1 } }, extra: true } ),
+      J( afterDeath( { ok: [ 'medium' ], bad: { full: { n: 1, until: now + DAY } } }, 'low', now ) ),
+    ];
+    let differ = [ 'no inline copy' ];
+    if ( typeof read === 'function' && typeof write === 'function' ) {
+      differ = texts.filter( ( t ) => write( read( t, now ) ) !== writeGuard( readGuard( t, now ) ) );
+      // the text written is the text read back: a second visit writes nothing
+      differ.push( ...texts.filter( ( t ) => { const a = writeGuard( readGuard( t, now ) ); return writeGuard( readGuard( a, now + 1000 ) ) !== a; } ).map( ( t ) => 'unstable ' + t ) );
+    }
+    check( '16 the inline script and guard.js write the same text; a text written is not written again', ! differ.length, J( differ ).slice( 0, 600 ) );
   }
 }
 

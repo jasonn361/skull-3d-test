@@ -159,7 +159,10 @@ export class FpsMeter {
     this.n = 0; // intervals counted so far in the open window
     this.first = 0; // animation-frame time at which the window's first counted interval began
     this.dts = new Float32Array( 128 ); // the intervals of the open window (any beyond 128 are not kept)
-    this.refresh = 1000 / 60; // the screen's refresh interval, ms (learned by the viewer; never grows)
+    // a fast window only ever lowers the refresh (see _report); the learning sets it to the value
+    // two samples agreed on (afterwards only a shorter sample replaces it), which can be longer
+    // than a value a fast window set before anything was learned
+    this.refresh = 1000 / 60; // the screen's refresh interval, ms (learned by the viewer)
     this.learned = false;
     this.period = Math.min( 50, this.refresh ); // follow window: a frame asked for sooner than this (+3 ms) follows
   }
@@ -303,12 +306,21 @@ export class Viewer {
     this._ownUpdate = false; // the viewer itself is calling controls.update()
     let gesture = false;
     controls.addEventListener( 'change', () => {
-      if ( gesture && ! this._ownUpdate ) { this.tween = null; this.focusId = null; this.framed = false; }
+      if ( gesture && ! this._ownUpdate ) {
+        // the flight keeps the time it stands still from: that of the last frame it drew (its
+        // start when it drew none), not this moment, which can be a frame or more later; a tap
+        // puts it back from where it stood (see tap())
+        if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
+        this.tween = null; this.focusId = null; this.framed = false;
+      }
       this.requestRender( true );
     } );
     controls.addEventListener( 'start', () => {
       gesture = true;
-      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), end: 0 };
+      // after a rest the controls still hold the damping of the last sharp frame (worked out from
+      // the long time before it): the first move of a drag turns as at 60 frames a second
+      if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
+      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0 };
     } );
     controls.addEventListener( 'end', () => { gesture = false; if ( this._held ) this._held.end = performance.now(); } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
@@ -353,7 +365,7 @@ export class Viewer {
     this._frameAt = 0; // animation-frame time of the last frame drawn, ms (the glide's clock)
     this._treesBuilding = false; // bounds trees of the level on screen are being built
     this._learnFrom = null; // what armed the learning of the refresh: 'trees' or 'timer'
-    this._learn = { started: 0, done: 0, want: false, sampling: false }; // samples of it (see _learnOnce)
+    this._learn = { started: 0, done: 0, want: false, sampling: false, cand: null, timer: 0 }; // samples of it (see _learnOnce)
     this._parsing = 0; // model files being parsed now
     this.fpsMeter = new FpsMeter( ( fps, live, fresh, ms, n, steady ) => this.emit( 'fps', { fps, live, fresh, ms, n, steady } ) );
     // size of the moving picture, a factor on the moving pixel ratio (the detail governor sets it)
@@ -912,16 +924,21 @@ export class Viewer {
   }
   // The gesture that has just ended was a tap (main.js, wirePointer: at most 8 px within 300 ms)
   // that went down at ( x, y ). It picks what was under the pointer when it LANDED, seen from the
-  // camera of that moment: a finger seldom lifts on the pixel it landed on, one pixel of movement
+  // camera of that moment and with the picture shifted as it was then (a card that opens or
+  // closes slides it): a finger seldom lifts on the pixel it landed on, one pixel of movement
   // turns the front of the model by two or three, and a model still gliding after a drag moves
   // on under a still finger. Then what the movement took is put back: with a framing or a focus
   // marker held the camera stays where the gesture began (with nothing left to glide) and the
-  // markers come back; a flight that was running comes back and goes on by its own clock from
-  // where it is drawn now; with nothing held the camera, its target and the glide are exactly as
-  // they were before the pick, so nothing jumps and a glide goes on. Only right after the
-  // controls' end of that gesture: otherwise (the pen rule switched the controls off, a tap not
-  // made through the controls) the pick is made with the camera as it is. The part picked, or null.
-  tap( x, y ) {
+  // markers come back; a flight that the gesture stopped comes back and goes on from where it
+  // stood (its clock moves on by the time it stood still, so no frame skips that time), and one
+  // that ended by itself during the tap lands where it would have; with nothing held the camera,
+  // its target and the glide are exactly as they were before the pick, so nothing jumps and a
+  // glide goes on. Only right after the controls' end of that gesture: otherwise (a tap not made
+  // through the controls) the pick is made with the camera as it is. A pen has no gesture of its
+  // own (the pen rule switches the controls off for it), so a pen tap always picks with the
+  // camera as it is and leaves what another pointer's gesture held alone. The part picked, or null.
+  tap( x, y, pen = false ) {
+    if ( pen ) return this.pick( x, y );
     const h = this._held;
     if ( ! h || ! h.end || performance.now() - h.end > 100 ) return this.pick( x, y );
     this._held = null;
@@ -934,7 +951,11 @@ export class Viewer {
     cam.lookAt( c.target );
     // lookAt() leaves the turned rotation in the world matrix, and the ray is cast from that matrix
     cam.updateMatrixWorld();
+    // and the picture shifted as it was then (the slide of a card lasts 180 ms)
+    const off = this.offset, offMoved = h.off.x !== off.x || h.off.y !== off.y;
+    if ( offMoved ) { this.offset = { ...h.off }; this._applyOffset(); }
     const id = this.pick( x, y );
+    if ( offMoved ) { this.offset = off; this._applyOffset(); }
     const marker = !! ( h.framed || h.focusId );
     if ( h.tween || ! marker ) {
       // back to the camera of this moment, its world matrix up to date for the next frame and pick
@@ -948,8 +969,13 @@ export class Viewer {
     c._panOffset?.set( 0, 0, 0 );
     let draw;
     if ( h.tween ) {
-      draw = this.tween !== h.tween;
-      this.tween = h.tween;
+      const tw = h.tween;
+      draw = this.tween !== tw;
+      // the time of its last drawn frame moves on with its clock: a second gesture that stops it
+      // before a frame is drawn must take the pose it stands in now, not the one before this tap
+      if ( draw && tw.stoppedAt ) { const d = performance.now() - tw.stoppedAt; tw.t0 += d; tw.at = tw.stoppedAt + d; }
+      tw.stoppedAt = 0;
+      this.tween = tw;
     } else draw = ! pos.equals( h.pos ) || ! target.equals( h.target );
     this.focusId = h.focusId;
     this.framed = h.framed;
@@ -1216,6 +1242,9 @@ export class Viewer {
       a: { theta: s0.theta, phi: s0.phi, radius: s0.radius, target: c.target.clone() },
       b: { theta: s0.theta + dTheta, phi: to.phi, radius, target: to.target.clone() },
     };
+    // a flight that starts while a gesture is under way (a resize that frames again) is the one a
+    // tap puts back, not the one it replaced
+    if ( this._held && ! this._held.end ) this._held.tween = this.tween;
     if ( ms <= 0 ) this._stepTween( Infinity );
     this.requestRender( true );
   }
@@ -1223,6 +1252,7 @@ export class Viewer {
   _stepTween( now ) {
     const tw = this.tween;
     if ( ! tw ) return false;
+    tw.at = now; // where the flight stands is its pose at this time (see the controls' 'change')
     const k = Math.min( 1, ( now - tw.t0 ) / tw.ms );
     const e = ease( k );
     const lerp = THREE.MathUtils.lerp;
@@ -1438,10 +1468,20 @@ export class Viewer {
   // which nothing moves, nothing is drawn and no model file is parsed and no bounds trees are
   // built. The first sample is armed when the bounds trees of the first level are built (from
   // 'trees'), or by the timer of renderNow when they never are ('timer'); it starts then if the
-  // page is at rest, else at the next rest. Later samples start at later rests. Busy work can
-  // only make empty frames late, never early: a later sample replaces the value only when it is
-  // shorter. At most 4 completed samples and 12 started ones per visit; after the last one
-  // nothing of this runs any more (no timer: a sample is its eight frames and nothing else).
+  // page is at rest, else at the next rest. Start work the viewer cannot see can still make one
+  // sample two or three times too long, so one sample is not believed: the shortest completed
+  // sample is kept as the candidate, and a value is learned only when a later sample agrees with
+  // it within 10 % (the shorter of the two). Until then the page works with the start value of
+  // 60 a second. The next sample does not start right after the one that completed (the busy
+  // stretch may still run) but at the next frame drawn at rest, at the end of busy work, or by
+  // one one-off timer 1.5 s later (it starts nothing while the model moves or work runs; the
+  // next rest or the end of the work does). Once a value is learned, a later sample replaces it
+  // only when it is shorter (busy work can only make empty frames late, never early), and later
+  // samples start only at later rests. At most 4 completed samples and 12 counted starts per
+  // visit: a sample thrown away only because a frame was drawn at rest is not counted (only a
+  // frame drawn at rest can start a sample, and a sample draws nothing, so this cannot keep
+  // itself going). After the last one nothing of this runs any more; no timer is left once a
+  // value is learned or the limits are reached.
   _learnOnce( from ) {
     if ( this._learnFrom ) return;
     this._learnFrom = from;
@@ -1450,10 +1490,19 @@ export class Viewer {
     this._learnTry();
   }
 
+  // the visit's samples are used up
+  _learnSpent( L ) { return L.done >= 4 || L.started >= 12; }
+
+  // the one-off timer after a sample that left nothing learned (see _learnOnce)
+  _learnWake( L ) {
+    L.timer = 0;
+    if ( this._learn === L ) this._learnTry();
+  }
+
   // A frame was drawn at rest (see _frame): a sample is owed.
   _learnAtRest() {
     const L = this._learn;
-    if ( ! this._learnFrom || L.sampling || L.done >= 4 || L.started >= 12 ) return;
+    if ( ! this._learnFrom || L.sampling || this._learnSpent( L ) ) return;
     L.want = true;
     this._learnTry();
   }
@@ -1465,16 +1514,18 @@ export class Viewer {
   // frame drawn at rest, or the end of the busy work, comes back here.
   _learnTry() {
     const L = this._learn;
-    if ( ! this._learnFrom || ! L.want || L.sampling || L.done >= 4 || L.started >= 12 ) return;
+    if ( ! this._learnFrom || ! L.want || L.sampling || this._learnSpent( L ) ) return;
     if ( this.moving || this._learnBusy() ) return;
+    clearTimeout( L.timer );
+    L.timer = 0;
     L.want = false;
     L.started ++;
     L.sampling = true;
     this._learnPeriod();
   }
 
-  // One sample: eight empty animation frames; the median of their seven intervals goes to the
-  // meter. Thrown away (not counted as done) when a frame is drawn, a movement starts or busy
+  // One sample: eight empty animation frames; the median of their seven intervals. Thrown away
+  // (not counted as done, nothing of it used) when a frame is drawn, a movement starts or busy
   // work begins while it is taken.
   _learnPeriod() {
     const L = this._learn, f0 = this.frameCount;
@@ -1483,6 +1534,8 @@ export class Viewer {
       if ( this.frameCount !== f0 || this.moving || this._learnBusy() ) {
         L.sampling = false;
         L.thrown = ( L.thrown || 0 ) + 1;
+        // thrown only by a frame drawn at rest: that start is not counted (see _learnOnce)
+        if ( ! this.moving && ! this._learnBusy() ) L.started --;
         L.want = true;
         this._learnTry();
         return;
@@ -1495,8 +1548,21 @@ export class Viewer {
       for ( let i = 1; i < times.length; i ++ ) d.push( times[ i ] - times[ i - 1 ] );
       const med = median( d ), m = this.fpsMeter;
       L.last = med;
-      // the first believable value is taken; a later one only when it is shorter
-      if ( ! m.learned || med < m.refresh ) m.learn( med );
+      if ( m.learned ) {
+        if ( med < m.refresh ) m.learn( med );
+      } else if ( L.cand != null && Math.abs( med - L.cand ) <= 0.1 * Math.max( med, L.cand ) && m.learn( Math.min( med, L.cand ) ) ) {
+        L.cand = null;
+      } else {
+        // not believed yet: the shortest so far waits for a sample that agrees
+        L.cand = L.cand == null ? med : Math.min( L.cand, med );
+        L.want = true;
+        if ( ! this._learnSpent( L ) && ! L.timer ) L.timer = setTimeout( () => this._learnWake( L ), 1500 );
+      }
+      if ( m.learned || this._learnSpent( L ) ) {
+        clearTimeout( L.timer );
+        L.timer = 0;
+        if ( ! m.learned ) L.want = false;
+      }
     };
     requestAnimationFrame( step );
   }

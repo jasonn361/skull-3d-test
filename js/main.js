@@ -687,7 +687,7 @@ function wirePointer() {
   };
   canvas.addEventListener( 'lostpointercapture', penUp );
   canvas.addEventListener( 'pointerdown', ( e ) => {
-    downs.set( e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp, button: e.button } );
+    downs.set( e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp, button: e.button, pen: e.pointerType === 'pen' } );
     if ( downs.size > 1 ) multi = true;
   } );
   window.addEventListener( 'pointerup', ( e ) => {
@@ -698,9 +698,9 @@ function wirePointer() {
       // only a part changes the selection: a tap on empty space (often a slip while turning the
       // model) keeps the part and its card; the card's X (or Escape) closes it. A tap that moved
       // a pixel or two is still a tap: it picks where it went down, seen as it was then, and the
-      // viewer puts back the framing (and a flight) it held.
+      // viewer puts back the framing (and a flight) it held. A pen tap has no gesture of its own.
       if ( ! viewer.testing ) {
-        const id = viewer.tap( d.x, d.y );
+        const id = viewer.tap( d.x, d.y, d.pen );
         if ( id ) viewer.select( id );
       }
     }
