@@ -101,6 +101,7 @@ uniform float uAoTHollow;  // fine shadow below which the crease shade shows ins
 uniform float uHollowLit;  // inside hollows: N.L above which a wall is lit
 uniform float uHollowMid;  // inside hollows: 1 = the lit walls take the mid-tone
 uniform float uDeepK;      // the deep tone: this share of the way from the shade to the cavity tone
+uniform float uCavShow;    // 1 = hollows take the deep tone, 0 = no dark spots: the cel bands alone
 uniform float uVaultOpen;  // 1 = a bone of the vault is not shown: the braincase is open (see frameLook)
 uniform float uSutPx;      // suture line width, CSS px (both sides of the suture together)
 uniform float uSutMinMm;   // suture line at least this wide on the model when zoomed in
@@ -231,7 +232,7 @@ void main() {
   // the inner face of the closed vault, seen only through the foramen magnum, the orbits'
   // fissures and other openings, stays deep even where lit, so an opening reads as an opening
   // (with a vault bone hidden the braincase is open: its inside takes the light like the rest)
-  col = mix( col, deep, cav );
+  col = mix( col, deep, cav * uCavShow );
   // suture lines where the neighbouring bone is close: each bone draws its own half
   // half the line on each bone, in z units (6 mm): the width from screen pixels, kept
   // between the min and max on the model; neighbouring bones seldom touch exactly (at the
@@ -336,6 +337,7 @@ export const shared = {
   uHollowLit: { value: 0.1 },
   uHollowMid: { value: 1 },
   uDeepK: { value: 0.5 },
+  uCavShow: { value: 0 },
   uVaultOpen: { value: 0 },
   uFaceT: { value: 0.55 },
   uSutPx: { value: 1.5 },
