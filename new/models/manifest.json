@@ -1,0 +1,2666 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.07439,
+   1.491518,
+   -0.103375
+  ],
+  "max": [
+   0.074286,
+   1.705454,
+   0.100272
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/skull_low.glb",
+   "triangles": 39657,
+   "vertices": 19849,
+   "bytes": 1489620,
+   "bbox": {
+    "min": [
+     -0.074316,
+     1.491525,
+     -0.103501
+    ],
+    "max": [
+     0.07452,
+     1.705489,
+     0.100289
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/skull_medium.glb",
+   "triangles": 71594,
+   "vertices": 35830,
+   "bytes": 2640252,
+   "bbox": {
+    "min": [
+     -0.074338,
+     1.491525,
+     -0.103375
+    ],
+    "max": [
+     0.074286,
+     1.7055,
+     0.100272
+    ]
+   }
+  },
+  "full": {
+   "file": "models/skull_full.glb",
+   "triangles": 136583,
+   "vertices": 68327,
+   "bytes": 4980112,
+   "bbox": {
+    "min": [
+     -0.07439,
+     1.491518,
+     -0.103375
+    ],
+    "max": [
+     0.074286,
+     1.705454,
+     0.100272
+    ]
+   }
+  }
+ },
+ "classes": {
+  "cranial": {
+   "en": "Cranial bones",
+   "vi": "Xương sọ não"
+  },
+  "facial": {
+   "en": "Facial bones",
+   "vi": "Xương sọ mặt"
+  },
+  "hyoid": {
+   "en": "Hyoid",
+   "vi": "Xương móng"
+  },
+  "teeth_upper": {
+   "en": "Upper teeth",
+   "vi": "Cung răng trên"
+  },
+  "teeth_lower": {
+   "en": "Lower teeth",
+   "vi": "Cung răng dưới"
+  }
+ },
+ "parts": [
+  {
+   "id": "ethmoid_bone",
+   "class": "cranial",
+   "side": null,
+   "en": "Ethmoid bone",
+   "vi": "Xương sàng",
+   "color": "#EE9CC0",
+   "material": "bone",
+   "source_object": "Ethmoid bone",
+   "triangles": {
+    "low": 1360,
+    "medium": 2519,
+    "full": 5038
+   },
+   "bbox": {
+    "min": [
+     -0.01874,
+     1.565877,
+     0.031409
+    ],
+    "max": [
+     0.01874,
+     1.605311,
+     0.075946
+    ]
+   },
+   "center": [
+    -0.0,
+    1.585594,
+    0.053678
+   ]
+  },
+  {
+   "id": "frontal_bone",
+   "class": "cranial",
+   "side": null,
+   "en": "Frontal bone",
+   "vi": "Xương trán",
+   "color": "#E6C04B",
+   "material": "bone",
+   "source_object": "Frontal bone",
+   "triangles": {
+    "low": 2100,
+    "medium": 3888,
+    "full": 7776
+   },
+   "bbox": {
+    "min": [
+     -0.061189,
+     1.592612,
+     0.018013
+    ],
+    "max": [
+     0.061189,
+     1.699192,
+     0.087112
+    ]
+   },
+   "center": [
+    -0.0,
+    1.645902,
+    0.052563
+   ]
+  },
+  {
+   "id": "inferior_nasal_concha_l",
+   "class": "facial",
+   "side": "L",
+   "en": "Inferior nasal concha, left",
+   "vi": "Xương xoăn mũi dưới trái",
+   "color": "#B5A642",
+   "material": "bone",
+   "source_object": "Inferior nasal concha bone.l",
+   "triangles": {
+    "low": 260,
+    "medium": 442,
+    "full": 476
+   },
+   "bbox": {
+    "min": [
+     0.004423,
+     1.552103,
+     0.040788
+    ],
+    "max": [
+     0.01488,
+     1.574623,
+     0.075429
+    ]
+   },
+   "center": [
+    0.009652,
+    1.563363,
+    0.058109
+   ]
+  },
+  {
+   "id": "inferior_nasal_concha_r",
+   "class": "facial",
+   "side": "R",
+   "en": "Inferior nasal concha, right",
+   "vi": "Xương xoăn mũi dưới phải",
+   "color": "#B5A642",
+   "material": "bone",
+   "source_object": "Inferior nasal concha bone.r",
+   "triangles": {
+    "low": 260,
+    "medium": 442,
+    "full": 476
+   },
+   "bbox": {
+    "min": [
+     -0.01488,
+     1.552103,
+     0.040788
+    ],
+    "max": [
+     -0.004423,
+     1.574623,
+     0.075429
+    ]
+   },
+   "center": [
+    -0.009652,
+    1.563363,
+    0.058109
+   ]
+  },
+  {
+   "id": "lacrimal_bone_l",
+   "class": "facial",
+   "side": "L",
+   "en": "Lacrimal bone, left",
+   "vi": "Xương lệ trái",
+   "color": "#D94FA0",
+   "material": "bone",
+   "source_object": "Lacrimal bone.l",
+   "triangles": {
+    "low": 260,
+    "medium": 442,
+    "full": 588
+   },
+   "bbox": {
+    "min": [
+     0.006468,
+     1.573117,
+     0.061519
+    ],
+    "max": [
+     0.01712,
+     1.598219,
+     0.076228
+    ]
+   },
+   "center": [
+    0.011794,
+    1.585668,
+    0.068873
+   ]
+  },
+  {
+   "id": "lacrimal_bone_r",
+   "class": "facial",
+   "side": "R",
+   "en": "Lacrimal bone, right",
+   "vi": "Xương lệ phải",
+   "color": "#D94FA0",
+   "material": "bone",
+   "source_object": "Lacrimal bone.r",
+   "triangles": {
+    "low": 260,
+    "medium": 442,
+    "full": 588
+   },
+   "bbox": {
+    "min": [
+     -0.01712,
+     1.573117,
+     0.061519
+    ],
+    "max": [
+     -0.006468,
+     1.598219,
+     0.076228
+    ]
+   },
+   "center": [
+    -0.011794,
+    1.585668,
+    0.068873
+   ]
+  },
+  {
+   "id": "maxilla_l",
+   "class": "facial",
+   "side": "L",
+   "en": "Maxilla, left",
+   "vi": "Xương hàm trên trái",
+   "color": "#35B3A6",
+   "material": "bone",
+   "source_object": "Maxilla.l",
+   "triangles": {
+    "low": 1294,
+    "medium": 2398,
+    "full": 4798
+   },
+   "bbox": {
+    "min": [
+     -0.000211,
+     1.537444,
+     0.04006
+    ],
+    "max": [
+     0.046034,
+     1.605219,
+     0.093873
+    ]
+   },
+   "center": [
+    0.022912,
+    1.571332,
+    0.066967
+   ]
+  },
+  {
+   "id": "maxilla_r",
+   "class": "facial",
+   "side": "R",
+   "en": "Maxilla, right",
+   "vi": "Xương hàm trên phải",
+   "color": "#35B3A6",
+   "material": "bone",
+   "source_object": "Maxilla.r",
+   "triangles": {
+    "low": 1294,
+    "medium": 2398,
+    "full": 4798
+   },
+   "bbox": {
+    "min": [
+     -0.046034,
+     1.537444,
+     0.04006
+    ],
+    "max": [
+     0.000211,
+     1.605219,
+     0.093873
+    ]
+   },
+   "center": [
+    -0.022912,
+    1.571332,
+    0.066967
+   ]
+  },
+  {
+   "id": "nasal_bone_l",
+   "class": "facial",
+   "side": "L",
+   "en": "Nasal bone, left",
+   "vi": "Xương mũi trái",
+   "color": "#A8D34E",
+   "material": "bone",
+   "source_object": "Nasal bone.l",
+   "triangles": {
+    "low": 220,
+    "medium": 292,
+    "full": 292
+   },
+   "bbox": {
+    "min": [
+     0.0,
+     1.573707,
+     0.079336
+    ],
+    "max": [
+     0.0084,
+     1.60508,
+     0.100272
+    ]
+   },
+   "center": [
+    0.0042,
+    1.589393,
+    0.089804
+   ]
+  },
+  {
+   "id": "nasal_bone_r",
+   "class": "facial",
+   "side": "R",
+   "en": "Nasal bone, right",
+   "vi": "Xương mũi phải",
+   "color": "#A8D34E",
+   "material": "bone",
+   "source_object": "Nasal bone.r",
+   "triangles": {
+    "low": 220,
+    "medium": 292,
+    "full": 292
+   },
+   "bbox": {
+    "min": [
+     -0.0084,
+     1.573707,
+     0.079336
+    ],
+    "max": [
+     -0.0,
+     1.60508,
+     0.100272
+    ]
+   },
+   "center": [
+    -0.0042,
+    1.589393,
+    0.089804
+   ]
+  },
+  {
+   "id": "occipital_bone",
+   "class": "cranial",
+   "side": null,
+   "en": "Occipital bone",
+   "vi": "Xương chẩm",
+   "color": "#63B36B",
+   "material": "bone",
+   "source_object": "Occipital bone",
+   "triangles": {
+    "low": 2029,
+    "medium": 3759,
+    "full": 7519
+   },
+   "bbox": {
+    "min": [
+     -0.059631,
+     1.550736,
+     -0.103375
+    ],
+    "max": [
+     0.059631,
+     1.655193,
+     0.012472
+    ]
+   },
+   "center": [
+    -0.0,
+    1.602965,
+    -0.045451
+   ]
+  },
+  {
+   "id": "palatine_bone_l",
+   "class": "facial",
+   "side": "L",
+   "en": "Palatine bone, left",
+   "vi": "Xương khẩu cái trái",
+   "color": "#A9774B",
+   "material": "bone",
+   "source_object": "Palatine bone.l",
+   "triangles": {
+    "low": 400,
+    "medium": 730,
+    "full": 1460
+   },
+   "bbox": {
+    "min": [
+     0.000784,
+     1.543978,
+     0.024778
+    ],
+    "max": [
+     0.027038,
+     1.584131,
+     0.059997
+    ]
+   },
+   "center": [
+    0.013911,
+    1.564054,
+    0.042387
+   ]
+  },
+  {
+   "id": "palatine_bone_r",
+   "class": "facial",
+   "side": "R",
+   "en": "Palatine bone, right",
+   "vi": "Xương khẩu cái phải",
+   "color": "#A9774B",
+   "material": "bone",
+   "source_object": "Palatine bone.r",
+   "triangles": {
+    "low": 400,
+    "medium": 730,
+    "full": 1460
+   },
+   "bbox": {
+    "min": [
+     -0.027038,
+     1.543978,
+     0.024778
+    ],
+    "max": [
+     -0.000784,
+     1.584131,
+     0.059997
+    ]
+   },
+   "center": [
+    -0.013911,
+    1.564054,
+    0.042387
+   ]
+  },
+  {
+   "id": "parietal_bone_l",
+   "class": "cranial",
+   "side": "L",
+   "en": "Parietal bone, left",
+   "vi": "Xương đỉnh trái",
+   "color": "#4F9BD9",
+   "material": "bone",
+   "source_object": "Parietal bone.l",
+   "triangles": {
+    "low": 1858,
+    "medium": 3442,
+    "full": 6886
+   },
+   "bbox": {
+    "min": [
+     -0.007425,
+     1.589692,
+     -0.10056
+    ],
+    "max": [
+     0.074286,
+     1.705368,
+     0.042743
+    ]
+   },
+   "center": [
+    0.03343,
+    1.64753,
+    -0.028909
+   ]
+  },
+  {
+   "id": "parietal_bone_r",
+   "class": "cranial",
+   "side": "R",
+   "en": "Parietal bone, right",
+   "vi": "Xương đỉnh phải",
+   "color": "#4F9BD9",
+   "material": "bone",
+   "source_object": "Parietal bone.r",
+   "triangles": {
+    "low": 1830,
+    "medium": 3390,
+    "full": 6780
+   },
+   "bbox": {
+    "min": [
+     -0.07439,
+     1.58982,
+     -0.100305
+    ],
+    "max": [
+     0.005616,
+     1.705454,
+     0.039061
+    ]
+   },
+   "center": [
+    -0.034387,
+    1.647637,
+    -0.030622
+   ]
+  },
+  {
+   "id": "sphenoid_bone",
+   "class": "cranial",
+   "side": null,
+   "en": "Sphenoid bone",
+   "vi": "Xương bướm",
+   "color": "#9A6CCB",
+   "material": "bone",
+   "source_object": "Sphenoid bone",
+   "triangles": {
+    "low": 1972,
+    "medium": 3652,
+    "full": 7304
+   },
+   "bbox": {
+    "min": [
+     -0.054419,
+     1.550312,
+     0.002252
+    ],
+    "max": [
+     0.054419,
+     1.620249,
+     0.055454
+    ]
+   },
+   "center": [
+    -0.0,
+    1.58528,
+    0.028853
+   ]
+  },
+  {
+   "id": "temporal_bone_l",
+   "class": "cranial",
+   "side": "L",
+   "en": "Temporal bone, left",
+   "vi": "Xương thái dương trái",
+   "color": "#E0694A",
+   "material": "bone",
+   "source_object": "Temporal bone.l",
+   "triangles": {
+    "low": 1982,
+    "medium": 3672,
+    "full": 7344
+   },
+   "bbox": {
+    "min": [
+     0.009649,
+     1.548727,
+     -0.051564
+    ],
+    "max": [
+     0.07242,
+     1.623146,
+     0.044783
+    ]
+   },
+   "center": [
+    0.041034,
+    1.585936,
+    -0.00339
+   ]
+  },
+  {
+   "id": "temporal_bone_r",
+   "class": "cranial",
+   "side": "R",
+   "en": "Temporal bone, right",
+   "vi": "Xương thái dương phải",
+   "color": "#E0694A",
+   "material": "bone",
+   "source_object": "Temporal bone.r",
+   "triangles": {
+    "low": 1982,
+    "medium": 3672,
+    "full": 7344
+   },
+   "bbox": {
+    "min": [
+     -0.07242,
+     1.548727,
+     -0.051564
+    ],
+    "max": [
+     -0.009649,
+     1.623146,
+     0.044783
+    ]
+   },
+   "center": [
+    -0.041034,
+    1.585936,
+    -0.00339
+   ]
+  },
+  {
+   "id": "vomer",
+   "class": "facial",
+   "side": null,
+   "en": "Vomer",
+   "vi": "Xương lá mía",
+   "color": "#58C7E8",
+   "material": "bone",
+   "source_object": "Vomer",
+   "triangles": {
+    "low": 320,
+    "medium": 544,
+    "full": 1022
+   },
+   "bbox": {
+    "min": [
+     -0.005119,
+     1.557407,
+     0.020958
+    ],
+    "max": [
+     0.005119,
+     1.580358,
+     0.082102
+    ]
+   },
+   "center": [
+    0.0,
+    1.568882,
+    0.05153
+   ]
+  },
+  {
+   "id": "zygomatic_bone_l",
+   "class": "facial",
+   "side": "L",
+   "en": "Zygomatic bone, left",
+   "vi": "Xương gò má trái",
+   "color": "#6A6FE0",
+   "material": "bone",
+   "source_object": "Zygomatic bone.l",
+   "triangles": {
+    "low": 400,
+    "medium": 680,
+    "full": 1328
+   },
+   "bbox": {
+    "min": [
+     0.031617,
+     1.553717,
+     0.032709
+    ],
+    "max": [
+     0.062325,
+     1.608466,
+     0.071677
+    ]
+   },
+   "center": [
+    0.046971,
+    1.581091,
+    0.052193
+   ]
+  },
+  {
+   "id": "zygomatic_bone_r",
+   "class": "facial",
+   "side": "R",
+   "en": "Zygomatic bone, right",
+   "vi": "Xương gò má phải",
+   "color": "#6A6FE0",
+   "material": "bone",
+   "source_object": "Zygomatic bone.r",
+   "triangles": {
+    "low": 400,
+    "medium": 680,
+    "full": 1328
+   },
+   "bbox": {
+    "min": [
+     -0.062325,
+     1.553717,
+     0.032709
+    ],
+    "max": [
+     -0.031617,
+     1.608466,
+     0.071677
+    ]
+   },
+   "center": [
+    -0.046971,
+    1.581091,
+    0.052193
+   ]
+  },
+  {
+   "id": "hyoid_bone",
+   "class": "hyoid",
+   "side": null,
+   "en": "Hyoid bone",
+   "vi": "Xương móng",
+   "color": "#B8B2D6",
+   "material": "bone",
+   "source_object": "Hyoid bone",
+   "triangles": {
+    "low": 400,
+    "medium": 680,
+    "full": 1324
+   },
+   "bbox": {
+    "min": [
+     -0.022744,
+     1.491518,
+     0.003027
+    ],
+    "max": [
+     0.022744,
+     1.511031,
+     0.038998
+    ]
+   },
+   "center": [
+    0.0,
+    1.501275,
+    0.021013
+   ]
+  },
+  {
+   "id": "mandible",
+   "class": "facial",
+   "side": null,
+   "en": "Mandible",
+   "vi": "Xương hàm dưới",
+   "color": "#F09A3E",
+   "material": "bone",
+   "source_object": "Mandible",
+   "triangles": {
+    "low": 5084,
+    "medium": 9416,
+    "full": 18834
+   },
+   "bbox": {
+    "min": [
+     -0.051664,
+     1.496297,
+     0.001798
+    ],
+    "max": [
+     0.051664,
+     1.578647,
+     0.08371
+    ]
+   },
+   "center": [
+    0.0,
+    1.537472,
+    0.042754
+   ]
+  },
+  {
+   "id": "tooth_33",
+   "class": "teeth_lower",
+   "side": "L",
+   "fdi": 33,
+   "en": "Canine, lower left",
+   "vi": "Răng nanh hàm dưới bên trái",
+   "color": "#F5D6A8",
+   "material": "tooth",
+   "source_object": "Lower canine.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1276
+   },
+   "bbox": {
+    "min": [
+     0.008993,
+     1.501652,
+     0.068712
+    ],
+    "max": [
+     0.016699,
+     1.527828,
+     0.083917
+    ]
+   },
+   "center": [
+    0.012846,
+    1.51474,
+    0.076314
+   ]
+  },
+  {
+   "id": "tooth_43",
+   "class": "teeth_lower",
+   "side": "R",
+   "fdi": 43,
+   "en": "Canine, lower right",
+   "vi": "Răng nanh hàm dưới bên phải",
+   "color": "#F5D6A8",
+   "material": "tooth",
+   "source_object": "Lower canine.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1276
+   },
+   "bbox": {
+    "min": [
+     -0.016699,
+     1.501652,
+     0.068712
+    ],
+    "max": [
+     -0.008993,
+     1.527828,
+     0.083917
+    ]
+   },
+   "center": [
+    -0.012846,
+    1.51474,
+    0.076314
+   ]
+  },
+  {
+   "id": "tooth_32",
+   "class": "teeth_lower",
+   "side": "L",
+   "fdi": 32,
+   "en": "Lateral incisor, lower left",
+   "vi": "Răng cửa bên hàm dưới bên trái",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Lower lateral incisor.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1040
+   },
+   "bbox": {
+    "min": [
+     0.004217,
+     1.502898,
+     0.071345
+    ],
+    "max": [
+     0.011909,
+     1.527422,
+     0.087791
+    ]
+   },
+   "center": [
+    0.008063,
+    1.51516,
+    0.079568
+   ]
+  },
+  {
+   "id": "tooth_42",
+   "class": "teeth_lower",
+   "side": "R",
+   "fdi": 42,
+   "en": "Lateral incisor, lower right",
+   "vi": "Răng cửa bên hàm dưới bên phải",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Lower lateral incisor.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1040
+   },
+   "bbox": {
+    "min": [
+     -0.011909,
+     1.502898,
+     0.071345
+    ],
+    "max": [
+     -0.004217,
+     1.527422,
+     0.087791
+    ]
+   },
+   "center": [
+    -0.008063,
+    1.51516,
+    0.079568
+   ]
+  },
+  {
+   "id": "tooth_41",
+   "class": "teeth_lower",
+   "side": "R",
+   "fdi": 41,
+   "en": "Central incisor, lower right",
+   "vi": "Răng cửa giữa hàm dưới bên phải",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Lower medial incisor.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 984
+   },
+   "bbox": {
+    "min": [
+     -0.006279,
+     1.502694,
+     0.070661
+    ],
+    "max": [
+     -0.000156,
+     1.527413,
+     0.088567
+    ]
+   },
+   "center": [
+    -0.003218,
+    1.515054,
+    0.079614
+   ]
+  },
+  {
+   "id": "tooth_31",
+   "class": "teeth_lower",
+   "side": "L",
+   "fdi": 31,
+   "en": "Central incisor, lower left",
+   "vi": "Răng cửa giữa hàm dưới bên trái",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Lower medial incisor.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 984
+   },
+   "bbox": {
+    "min": [
+     0.000156,
+     1.502694,
+     0.070661
+    ],
+    "max": [
+     0.006279,
+     1.527413,
+     0.088567
+    ]
+   },
+   "center": [
+    0.003218,
+    1.515054,
+    0.079614
+   ]
+  },
+  {
+   "id": "tooth_23",
+   "class": "teeth_upper",
+   "side": "L",
+   "fdi": 23,
+   "en": "Canine, upper left",
+   "vi": "Răng nanh hàm trên bên trái",
+   "color": "#F5D6A8",
+   "material": "tooth",
+   "source_object": "Upper canine.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1470
+   },
+   "bbox": {
+    "min": [
+     0.012548,
+     1.527107,
+     0.076862
+    ],
+    "max": [
+     0.021604,
+     1.557715,
+     0.085963
+    ]
+   },
+   "center": [
+    0.017076,
+    1.542411,
+    0.081413
+   ]
+  },
+  {
+   "id": "tooth_13",
+   "class": "teeth_upper",
+   "side": "R",
+   "fdi": 13,
+   "en": "Canine, upper right",
+   "vi": "Răng nanh hàm trên bên phải",
+   "color": "#F5D6A8",
+   "material": "tooth",
+   "source_object": "Upper canine.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1470
+   },
+   "bbox": {
+    "min": [
+     -0.021604,
+     1.527107,
+     0.076862
+    ],
+    "max": [
+     -0.012548,
+     1.557715,
+     0.085963
+    ]
+   },
+   "center": [
+    -0.017076,
+    1.542411,
+    0.081413
+   ]
+  },
+  {
+   "id": "tooth_22",
+   "class": "teeth_upper",
+   "side": "L",
+   "fdi": 22,
+   "en": "Lateral incisor, upper left",
+   "vi": "Răng cửa bên hàm trên bên trái",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Upper lateral incisor.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1454
+   },
+   "bbox": {
+    "min": [
+     0.006504,
+     1.525594,
+     0.079109
+    ],
+    "max": [
+     0.015873,
+     1.553795,
+     0.090152
+    ]
+   },
+   "center": [
+    0.011188,
+    1.539694,
+    0.08463
+   ]
+  },
+  {
+   "id": "tooth_12",
+   "class": "teeth_upper",
+   "side": "R",
+   "fdi": 12,
+   "en": "Lateral incisor, upper right",
+   "vi": "Răng cửa bên hàm trên bên phải",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Upper lateral incisor.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1454
+   },
+   "bbox": {
+    "min": [
+     -0.015873,
+     1.525594,
+     0.079109
+    ],
+    "max": [
+     -0.006504,
+     1.553795,
+     0.090152
+    ]
+   },
+   "center": [
+    -0.011188,
+    1.539694,
+    0.08463
+   ]
+  },
+  {
+   "id": "tooth_21",
+   "class": "teeth_upper",
+   "side": "L",
+   "fdi": 21,
+   "en": "Central incisor, upper left",
+   "vi": "Răng cửa giữa hàm trên bên trái",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Upper medial incisor.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1368
+   },
+   "bbox": {
+    "min": [
+     6.2e-05,
+     1.526293,
+     0.080612
+    ],
+    "max": [
+     0.008847,
+     1.552045,
+     0.093203
+    ]
+   },
+   "center": [
+    0.004454,
+    1.539169,
+    0.086908
+   ]
+  },
+  {
+   "id": "tooth_11",
+   "class": "teeth_upper",
+   "side": "R",
+   "fdi": 11,
+   "en": "Central incisor, upper right",
+   "vi": "Răng cửa giữa hàm trên bên phải",
+   "color": "#F6F1E7",
+   "material": "tooth",
+   "source_object": "Upper medial incisor.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1368
+   },
+   "bbox": {
+    "min": [
+     -0.008847,
+     1.526293,
+     0.080612
+    ],
+    "max": [
+     -6.2e-05,
+     1.552045,
+     0.093203
+    ]
+   },
+   "center": [
+    -0.004454,
+    1.539169,
+    0.086908
+   ]
+  },
+  {
+   "id": "tooth_36",
+   "class": "teeth_lower",
+   "side": "L",
+   "fdi": 36,
+   "en": "First molar, lower left",
+   "vi": "Răng cối lớn thứ nhất hàm dưới bên trái",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Lower first molar tooth.l",
+   "triangles": {
+    "low": 496,
+    "medium": 918,
+    "full": 1836
+   },
+   "bbox": {
+    "min": [
+     0.016771,
+     1.513428,
+     0.049916
+    ],
+    "max": [
+     0.028838,
+     1.532672,
+     0.064668
+    ]
+   },
+   "center": [
+    0.022804,
+    1.52305,
+    0.057292
+   ]
+  },
+  {
+   "id": "tooth_46",
+   "class": "teeth_lower",
+   "side": "R",
+   "fdi": 46,
+   "en": "First molar, lower right",
+   "vi": "Răng cối lớn thứ nhất hàm dưới bên phải",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Lower first molar tooth.r",
+   "triangles": {
+    "low": 496,
+    "medium": 918,
+    "full": 1836
+   },
+   "bbox": {
+    "min": [
+     -0.028838,
+     1.513428,
+     0.049916
+    ],
+    "max": [
+     -0.016771,
+     1.532672,
+     0.064668
+    ]
+   },
+   "center": [
+    -0.022804,
+    1.52305,
+    0.057292
+   ]
+  },
+  {
+   "id": "tooth_34",
+   "class": "teeth_lower",
+   "side": "L",
+   "fdi": 34,
+   "en": "First premolar, lower left",
+   "vi": "Răng cối nhỏ thứ nhất hàm dưới bên trái",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Lower first premolar.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1222
+   },
+   "bbox": {
+    "min": [
+     0.012983,
+     1.506491,
+     0.063952
+    ],
+    "max": [
+     0.020763,
+     1.528453,
+     0.077776
+    ]
+   },
+   "center": [
+    0.016873,
+    1.517472,
+    0.070864
+   ]
+  },
+  {
+   "id": "tooth_44",
+   "class": "teeth_lower",
+   "side": "R",
+   "fdi": 44,
+   "en": "First premolar, lower right",
+   "vi": "Răng cối nhỏ thứ nhất hàm dưới bên phải",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Lower first premolar.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1222
+   },
+   "bbox": {
+    "min": [
+     -0.020763,
+     1.506491,
+     0.063952
+    ],
+    "max": [
+     -0.012983,
+     1.528453,
+     0.077776
+    ]
+   },
+   "center": [
+    -0.016873,
+    1.517472,
+    0.070864
+   ]
+  },
+  {
+   "id": "tooth_37",
+   "class": "teeth_lower",
+   "side": "L",
+   "fdi": 37,
+   "en": "Second molar, lower left",
+   "vi": "Răng cối lớn thứ hai hàm dưới bên trái",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Lower second molar tooth.l",
+   "triangles": {
+    "low": 452,
+    "medium": 838,
+    "full": 1676
+   },
+   "bbox": {
+    "min": [
+     0.020321,
+     1.518596,
+     0.037628
+    ],
+    "max": [
+     0.032137,
+     1.536839,
+     0.053768
+    ]
+   },
+   "center": [
+    0.026229,
+    1.527717,
+    0.045698
+   ]
+  },
+  {
+   "id": "tooth_47",
+   "class": "teeth_lower",
+   "side": "R",
+   "fdi": 47,
+   "en": "Second molar, lower right",
+   "vi": "Răng cối lớn thứ hai hàm dưới bên phải",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Lower second molar tooth.r",
+   "triangles": {
+    "low": 452,
+    "medium": 838,
+    "full": 1676
+   },
+   "bbox": {
+    "min": [
+     -0.032137,
+     1.518596,
+     0.037628
+    ],
+    "max": [
+     -0.020321,
+     1.536839,
+     0.053768
+    ]
+   },
+   "center": [
+    -0.026229,
+    1.527717,
+    0.045698
+   ]
+  },
+  {
+   "id": "tooth_35",
+   "class": "teeth_lower",
+   "side": "L",
+   "fdi": 35,
+   "en": "Second premolar, lower left",
+   "vi": "Răng cối nhỏ thứ hai hàm dưới bên trái",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Lower second premolar.l",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1180
+   },
+   "bbox": {
+    "min": [
+     0.015952,
+     1.506997,
+     0.058058
+    ],
+    "max": [
+     0.023906,
+     1.529806,
+     0.071068
+    ]
+   },
+   "center": [
+    0.019929,
+    1.518402,
+    0.064563
+   ]
+  },
+  {
+   "id": "tooth_45",
+   "class": "teeth_lower",
+   "side": "R",
+   "fdi": 45,
+   "en": "Second premolar, lower right",
+   "vi": "Răng cối nhỏ thứ hai hàm dưới bên phải",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Lower second premolar.r",
+   "triangles": {
+    "low": 450,
+    "medium": 764,
+    "full": 1180
+   },
+   "bbox": {
+    "min": [
+     -0.023906,
+     1.506997,
+     0.058058
+    ],
+    "max": [
+     -0.015952,
+     1.529806,
+     0.071068
+    ]
+   },
+   "center": [
+    -0.019929,
+    1.518402,
+    0.064563
+   ]
+  },
+  {
+   "id": "tooth_26",
+   "class": "teeth_upper",
+   "side": "L",
+   "fdi": 26,
+   "en": "First molar, upper left",
+   "vi": "Răng cối lớn thứ nhất hàm trên bên trái",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Upper first molar tooth.l",
+   "triangles": {
+    "low": 588,
+    "medium": 1088,
+    "full": 2176
+   },
+   "bbox": {
+    "min": [
+     0.018494,
+     1.531708,
+     0.053514
+    ],
+    "max": [
+     0.02982,
+     1.555673,
+     0.064772
+    ]
+   },
+   "center": [
+    0.024157,
+    1.543691,
+    0.059143
+   ]
+  },
+  {
+   "id": "tooth_16",
+   "class": "teeth_upper",
+   "side": "R",
+   "fdi": 16,
+   "en": "First molar, upper right",
+   "vi": "Răng cối lớn thứ nhất hàm trên bên phải",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Upper first molar tooth.r",
+   "triangles": {
+    "low": 588,
+    "medium": 1088,
+    "full": 2176
+   },
+   "bbox": {
+    "min": [
+     -0.02982,
+     1.531708,
+     0.053514
+    ],
+    "max": [
+     -0.018494,
+     1.555673,
+     0.064772
+    ]
+   },
+   "center": [
+    -0.024157,
+    1.543691,
+    0.059143
+   ]
+  },
+  {
+   "id": "tooth_24",
+   "class": "teeth_upper",
+   "side": "L",
+   "fdi": 24,
+   "en": "First premolar, upper left",
+   "vi": "Răng cối nhỏ thứ nhất hàm trên bên trái",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Upper first premolar.l",
+   "triangles": {
+    "low": 454,
+    "medium": 842,
+    "full": 1684
+   },
+   "bbox": {
+    "min": [
+     0.015402,
+     1.528716,
+     0.069908
+    ],
+    "max": [
+     0.024711,
+     1.556452,
+     0.077772
+    ]
+   },
+   "center": [
+    0.020057,
+    1.542584,
+    0.07384
+   ]
+  },
+  {
+   "id": "tooth_14",
+   "class": "teeth_upper",
+   "side": "R",
+   "fdi": 14,
+   "en": "First premolar, upper right",
+   "vi": "Răng cối nhỏ thứ nhất hàm trên bên phải",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Upper first premolar.r",
+   "triangles": {
+    "low": 454,
+    "medium": 842,
+    "full": 1684
+   },
+   "bbox": {
+    "min": [
+     -0.024711,
+     1.528716,
+     0.069908
+    ],
+    "max": [
+     -0.015402,
+     1.556452,
+     0.077772
+    ]
+   },
+   "center": [
+    -0.020057,
+    1.542584,
+    0.07384
+   ]
+  },
+  {
+   "id": "tooth_27",
+   "class": "teeth_upper",
+   "side": "L",
+   "fdi": 27,
+   "en": "Second molar, upper left",
+   "vi": "Răng cối lớn thứ hai hàm trên bên trái",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Upper second molar tooth.l",
+   "triangles": {
+    "low": 498,
+    "medium": 922,
+    "full": 1844
+   },
+   "bbox": {
+    "min": [
+     0.017861,
+     1.535191,
+     0.045881
+    ],
+    "max": [
+     0.029501,
+     1.557318,
+     0.055487
+    ]
+   },
+   "center": [
+    0.023681,
+    1.546254,
+    0.050684
+   ]
+  },
+  {
+   "id": "tooth_17",
+   "class": "teeth_upper",
+   "side": "R",
+   "fdi": 17,
+   "en": "Second molar, upper right",
+   "vi": "Răng cối lớn thứ hai hàm trên bên phải",
+   "color": "#BBD7F2",
+   "material": "tooth",
+   "source_object": "Upper second molar tooth.r",
+   "triangles": {
+    "low": 498,
+    "medium": 922,
+    "full": 1844
+   },
+   "bbox": {
+    "min": [
+     -0.029501,
+     1.535191,
+     0.045881
+    ],
+    "max": [
+     -0.017861,
+     1.557318,
+     0.055487
+    ]
+   },
+   "center": [
+    -0.023681,
+    1.546254,
+    0.050684
+   ]
+  },
+  {
+   "id": "tooth_25",
+   "class": "teeth_upper",
+   "side": "L",
+   "fdi": 25,
+   "en": "Second premolar, upper left",
+   "vi": "Răng cối nhỏ thứ hai hàm trên bên trái",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Upper second premolar.l",
+   "triangles": {
+    "low": 448,
+    "medium": 776,
+    "full": 1554
+   },
+   "bbox": {
+    "min": [
+     0.01853,
+     1.529688,
+     0.064133
+    ],
+    "max": [
+     0.02762,
+     1.554996,
+     0.071562
+    ]
+   },
+   "center": [
+    0.023075,
+    1.542342,
+    0.067848
+   ]
+  },
+  {
+   "id": "tooth_15",
+   "class": "teeth_upper",
+   "side": "R",
+   "fdi": 15,
+   "en": "Second premolar, upper right",
+   "vi": "Răng cối nhỏ thứ hai hàm trên bên phải",
+   "color": "#BFE3C6",
+   "material": "tooth",
+   "source_object": "Upper second premolar.r",
+   "triangles": {
+    "low": 448,
+    "medium": 776,
+    "full": 1554
+   },
+   "bbox": {
+    "min": [
+     -0.02762,
+     1.529688,
+     0.064133
+    ],
+    "max": [
+     -0.01853,
+     1.554996,
+     0.071562
+    ]
+   },
+   "center": [
+    -0.023075,
+    1.542342,
+    0.067848
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Anterior cells of ethmoid bone.l",
+   "triangles": 136,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Anterior cells of ethmoid bone.r",
+   "triangles": 136,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Middle cells of ethmoid bone.l",
+   "triangles": 160,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Middle cells of ethmoid bone.r",
+   "triangles": 160,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Posterior cells of ethmoid bone.l",
+   "triangles": 216,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Posterior cells of ethmoid bone.r",
+   "triangles": 216,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Frontalis muscle.or",
+   "triangles": 77,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Frontalis muscle.ol",
+   "triangles": 77,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Procerus muscle.ol",
+   "triangles": 18,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Procerus muscle.or",
+   "triangles": 18,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Sinus of frontal bone",
+   "triangles": 1504,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o1r",
+   "triangles": 94,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o1l",
+   "triangles": 94,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Bucinator.ol",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Depressor septi nasi.ol",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Lateral pterygoid muscle.o1l",
+   "triangles": 27,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Levator anguli oris.ol",
+   "triangles": 20,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Levator labii superioris.ol",
+   "triangles": 69,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Levator nasolabialis.ol",
+   "triangles": 24,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Orbital part of orbicularis oculi.ol",
+   "triangles": 16,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Bucinator.or",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Depressor septi nasi.or",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Lateral pterygoid muscle.o1r",
+   "triangles": 27,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Levator anguli oris.or",
+   "triangles": 20,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Levator labii superioris.or",
+   "triangles": 69,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Levator nasolabialis.or",
+   "triangles": 24,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Orbital part of orbicularis oculi.or",
+   "triangles": 16,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Nasalis muscle.ol",
+   "triangles": 34,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Nasalis muscle.or",
+   "triangles": 34,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Procerus muscle.el",
+   "triangles": 17,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Ascending part of trapezius muscle.el",
+   "triangles": 21,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Ascending part of trapezius muscle.er",
+   "triangles": 21,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Longus capitis muscle.or",
+   "triangles": 8,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Longus capitis muscle.ol",
+   "triangles": 8,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Obliquus superior capitis muscle.ol",
+   "triangles": 38,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Obliquus superior capitis muscle.or",
+   "triangles": 38,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Occipitalis muscle.ol",
+   "triangles": 31,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Occipitalis muscle.or",
+   "triangles": 31,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus anterior capitis muscle.ol",
+   "triangles": 7,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus anterior capitis muscle.or",
+   "triangles": 7,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus lateralis capitis muscle.ol",
+   "triangles": 31,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus lateralis capitis muscle.or",
+   "triangles": 31,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus posterior major capitis muscle.ol",
+   "triangles": 17,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus posterior major capitis muscle.or",
+   "triangles": 17,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus posterior minor capitis muscle.ol",
+   "triangles": 17,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Rectus posterior minor capitis muscle.or",
+   "triangles": 17,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Spinalis capitis muscle.el",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Spinalis capitis muscle.er",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Lateral pterygoid muscle.ol",
+   "triangles": 59,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Lateral pterygoid muscle.or",
+   "triangles": 59,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o2l",
+   "triangles": 232,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o2r",
+   "triangles": 232,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Medial pterygoid muscle.ol",
+   "triangles": 45,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Medial pterygoid muscle.or",
+   "triangles": 45,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Sinus of sphenoid bone",
+   "triangles": 384,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o3l",
+   "triangles": 91,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o3r",
+   "triangles": 91,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Masseter.o1l",
+   "triangles": 70,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Sternocleidomastoid muscle.el",
+   "triangles": 210,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o4l",
+   "triangles": 412,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Masseter.o1r",
+   "triangles": 70,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Sternocleidomastoid muscle.er",
+   "triangles": 210,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Temporalis muscle.o4r",
+   "triangles": 412,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Masseter.ol",
+   "triangles": 92,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Zygomaticus major muscle.ol",
+   "triangles": 8,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Zygomaticus minor muscle.ol",
+   "triangles": 10,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Masseter.or",
+   "triangles": 92,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Zygomaticus major muscle.or",
+   "triangles": 8,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Zygomaticus minor muscle.or",
+   "triangles": 10,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Bones of cranium.g"
+  },
+  {
+   "name": "Geniohyoid muscle.el",
+   "triangles": 39,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Geniohyoid muscle.er",
+   "triangles": 39,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Omohyoid muscle.el",
+   "triangles": 15,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Omohyoid muscle.er",
+   "triangles": 15,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Sternohyoid muscle.el",
+   "triangles": 33,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Sternohyoid muscle.er",
+   "triangles": 33,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Thyrohyoid muscle.ol",
+   "triangles": 34,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Thyrohyoid muscle.or",
+   "triangles": 34,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Anterior belly of digastric muscle.el",
+   "triangles": 15,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Anterior belly of digastric muscle.er",
+   "triangles": 15,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Bucinator.o1r",
+   "triangles": 22,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Bucinator.o1l",
+   "triangles": 22,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Depressor anguli oris.ol",
+   "triangles": 17,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Depressor anguli oris.or",
+   "triangles": 17,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Depressor labii inferioris.ol",
+   "triangles": 23,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Depressor labii inferioris.or",
+   "triangles": 23,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Geniohyoid muscle.or",
+   "triangles": 7,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Geniohyoid muscle.ol",
+   "triangles": 7,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Masseter.el",
+   "triangles": 39,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Masseter.er",
+   "triangles": 39,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Medial pterygoid muscle.el",
+   "triangles": 21,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Medial pterygoid muscle.er",
+   "triangles": 21,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Mentalis muscle.ol",
+   "triangles": 4,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Mentalis muscle.or",
+   "triangles": 4,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Mylohyoid muscle.or",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Mylohyoid muscle.ol",
+   "triangles": 25,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Orbicularis oris muscle.ol",
+   "triangles": 10,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Orbicularis oris muscle.or",
+   "triangles": 10,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Temporalis muscle.er",
+   "triangles": 135,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Temporalis muscle.el",
+   "triangles": 135,
+   "reason": "not a skull bone or tooth (attachment area, cavity or other)",
+   "group": "Extracranial bones of head.g"
+  },
+  {
+   "name": "Ethmoid bone: 12 enclosed inner shell(s)",
+   "triangles": 5088,
+   "reason": "closed shells fully inside the bone's outer surface (invisible): air cells left by the BOOLEAN modifiers",
+   "group": "part ethmoid_bone"
+  },
+  {
+   "name": "Temporal bone.l: 2 enclosed inner shell(s)",
+   "triangles": 6750,
+   "reason": "closed shells fully inside the bone's outer surface (invisible): inner layers (dentine/pulp or inner-ear cavity)",
+   "group": "part temporal_bone_l"
+  },
+  {
+   "name": "Temporal bone.r: 2 enclosed inner shell(s)",
+   "triangles": 6750,
+   "reason": "closed shells fully inside the bone's outer surface (invisible): inner layers (dentine/pulp or inner-ear cavity)",
+   "group": "part temporal_bone_r"
+  },
+  {
+   "name": "Lower first molar tooth.l: 2 enclosed inner shell(s)",
+   "triangles": 2672,
+   "reason": "closed shells fully inside the bone's outer surface (invisible): inner layers (dentine/pulp or inner-ear cavity)",
+   "group": "part tooth_36"
+  },
+  {
+   "name": "Lower first molar tooth.r: 2 enclosed inner shell(s)",
+   "triangles": 2672,
+   "reason": "closed shells fully inside the bone's outer surface (invisible): inner layers (dentine/pulp or inner-ear cavity)",
+   "group": "part tooth_46"
+  }
+ ],
+ "anime_look": {
+  "bone": {
+   "base": "#F1E6CF",
+   "shade": "#D9C3A0",
+   "deep": "#B0916F",
+   "outline": "#3B2B22"
+  },
+  "tooth": {
+   "base": "#FBF8F0",
+   "shade": "#DDD8CB",
+   "deep": "#B9B2A3",
+   "outline": "#4A4038"
+  },
+  "highlight": "#FFD23F",
+  "background_dark": [
+   "#232A36",
+   "#12151B"
+  ],
+  "background_light": [
+   "#F4F6F9",
+   "#DDE3EA"
+  ]
+ },
+ "ui_text": {
+  "title": {
+   "en": "Skull",
+   "vi": "Xương đầu mặt"
+  },
+  "tap_hint": {
+   "en": "Tap a part to see its name",
+   "vi": "Chạm vào một phần để xem tên"
+  },
+  "loading": {
+   "en": "Loading model…",
+   "vi": "Đang tải mô hình…"
+  },
+  "look_natural": {
+   "en": "Natural",
+   "vi": "Màu tự nhiên"
+  },
+  "look_coded": {
+   "en": "Colour by bone",
+   "vi": "Tô màu từng xương"
+  },
+  "detail": {
+   "en": "Detail",
+   "vi": "Độ chi tiết"
+  },
+  "detail_low": {
+   "en": "Low",
+   "vi": "Thấp"
+  },
+  "detail_medium": {
+   "en": "Medium",
+   "vi": "Trung bình"
+  },
+  "detail_full": {
+   "en": "Full",
+   "vi": "Đầy đủ"
+  },
+  "views": {
+   "en": "View",
+   "vi": "Góc nhìn"
+  },
+  "view_front_full": {
+   "en": "Front view",
+   "vi": "Nhìn trước"
+  },
+  "view_back_full": {
+   "en": "Back view",
+   "vi": "Nhìn sau"
+  },
+  "view_right_full": {
+   "en": "Right side view",
+   "vi": "Nhìn bên phải"
+  },
+  "view_left_full": {
+   "en": "Left side view",
+   "vi": "Nhìn bên trái"
+  },
+  "view_top_full": {
+   "en": "View from above",
+   "vi": "Nhìn trên"
+  },
+  "view_below_full": {
+   "en": "View from below",
+   "vi": "Nhìn dưới"
+  },
+  "tip": {
+   "en": "Memory tip",
+   "vi": "Mẹo nhớ"
+  },
+  "more": {
+   "en": "More",
+   "vi": "Xem thêm"
+  },
+  "less": {
+   "en": "Less",
+   "vi": "Thu gọn"
+  },
+  "view_front": {
+   "en": "Front",
+   "vi": "Trước"
+  },
+  "view_back": {
+   "en": "Back",
+   "vi": "Sau"
+  },
+  "view_right": {
+   "en": "Right",
+   "vi": "Phải"
+  },
+  "view_left": {
+   "en": "Left",
+   "vi": "Trái"
+  },
+  "view_top": {
+   "en": "Top",
+   "vi": "Trên"
+  },
+  "view_below": {
+   "en": "Below",
+   "vi": "Dưới"
+  },
+  "reset": {
+   "en": "Reset",
+   "vi": "Đặt lại"
+  },
+  "hide": {
+   "en": "Hide",
+   "vi": "Ẩn"
+  },
+  "isolate": {
+   "en": "Only this",
+   "vi": "Chỉ xem phần này"
+  },
+  "show_all": {
+   "en": "Show all",
+   "vi": "Hiện tất cả"
+  },
+  "parts": {
+   "en": "Parts",
+   "vi": "Các phần"
+  },
+  "outlines": {
+   "en": "Outlines",
+   "vi": "Đường viền"
+  },
+  "background": {
+   "en": "Background",
+   "vi": "Nền"
+  },
+  "dark": {
+   "en": "Dark",
+   "vi": "Tối"
+  },
+  "light": {
+   "en": "Light",
+   "vi": "Sáng"
+  },
+  "speed_test": {
+   "en": "Speed test",
+   "vi": "Đo tốc độ"
+  },
+  "run_speed_test": {
+   "en": "Run speed test",
+   "vi": "Chạy đo tốc độ"
+  },
+  "copy_results": {
+   "en": "Copy results",
+   "vi": "Sao chép kết quả"
+  },
+  "fdi": {
+   "en": "Tooth number (FDI)",
+   "vi": "Ký hiệu răng (FDI)"
+  },
+  "no_3d": {
+   "en": "This device cannot run the 3D model. The app will show pictures instead.",
+   "vi": "Thiết bị này không chạy được mô hình 3D. Ứng dụng sẽ dùng hình ảnh thay thế."
+  }
+ },
+ "vertex_data": {
+  "about": "Extra per-vertex attributes in every mesh of all three levels, computed offline so the page does no smoothing or shadow work at load time. glTF custom attributes (names start with an underscore); three.js GLTFLoader exposes them as geometry attributes '_snormal' and '_aux' (lower case). Float32, not normalized, no colour-space conversion.",
+  "_SNORMAL": {
+   "type": "VEC3 float32, unit length",
+   "meaning": "Shape normal for cel lighting: light and shadow fall in large simple shapes. Use it instead of NORMAL in the lighting term dot(N, L); keep NORMAL for outlines and rim effects.",
+   "definition": "Gaussian-weighted average of the ordinary vertex normals (NORMAL of the full level) of all neighbour vertices within radius R of the vertex, then normalised. Weight exp(-d^2 / (2 sigma^2)) with sigma = R/2; neighbours farther than R are ignored; only neighbours whose normal has a positive dot product with this vertex's own NORMAL count (the two faces of a thin plate never mix).",
+   "neighbour_set_bones": "full-level vertices of all 23 bones together (22 skull bones and the hyoid; teeth excluded so buried roots do not leak into the alveolar bone); no seam at part borders or the midline. The same full-level set is used for all three levels, so they agree.",
+   "neighbour_set_teeth": "full-level vertices of the same tooth only",
+   "radius_bones_mm": 10.0,
+   "radius_teeth_mm": 1.5,
+   "sigma_fraction_of_radius": 0.5,
+   "radius_trials_mm": [
+    4.0,
+    6.0,
+    10.0
+   ],
+   "radius_choice": "10 mm for bones. On the two-tone sheets (light from the upper front left; front, right, below, braincase; low and full) the ordinary normal and R=4 break the shadow into many small jagged islands around the orbits, maxilla, temporal fossa and skull base; R=6 removes about half of them; R=10 gives the fewest, largest shapes while the forms a learner must recognise still read as clean terminator shapes: brow ridge and orbit rims, cheekbone, temporal fossa, mastoid, jaw angle and chin. Larger was not tried because thin parts (zygomatic arch, nasal bones, styloid, hyoid horns) are only 3-8 mm across and would lose their own side planes. Teeth: 1.5 mm on their own tooth. Measured low / medium against full (p95 angle to the nearest same-side full vertex): R=4: 17.5 / 11.0 deg; R=6: 19.8 / 11.9 deg; R=10: 22.6 / 13.6 deg."
+  },
+  "_AUX": {
+   "type": "VEC4 float32, each channel 0..1",
+   "x": {
+    "name": "fine shadow, whole skull",
+    "meaning": "ambient occlusion with a short reach, all 51 parts occluding; 1 = open, 0 = fully hidden. Creases, sockets, foramina, suture grooves.",
+    "reach_mm": 12.0,
+    "curve": "none (raw cosine-weighted unoccluded fraction)"
+   },
+   "y": {
+    "name": "cavity shadow, whole skull",
+    "meaning": "ambient occlusion with a long reach, all 51 parts occluding, then a contrast curve. Low (< 0.25) deep in the orbits, in the nasal cavity and over the whole inside of the braincase; high (> 0.6) on the outside of the vault, the face and the mandible.",
+    "reach_mm": 200.0,
+    "curve": "y = smoothstep(0.2, 0.6, raw)",
+    "crack_closing_mm": 3.0,
+    "crack_closing": "after the curve, a closing (largest, then smallest value over neighbours within 3 mm whose normal agrees) removes dark strips narrower than about 6 mm, such as suture gaps and the slit where one bone laps over another; x keeps those fine cracks."
+   },
+   "z": {
+    "name": "border distance",
+    "meaning": "distance from the vertex to the nearest surface point of any OTHER bone (full-level surfaces; teeth are not counted), clamped at 6 mm and divided by 6 mm: 0 = touching the neighbouring bone, 1 = 6 mm or more away. Teeth store 1. Draw a thin suture line where this is small.",
+    "clamp_mm": 6.0
+   },
+   "w": {
+    "name": "fine shadow, part alone",
+    "meaning": "like x, but only the part itself occludes; use it when a bone is shown on its own.",
+    "reach_mm": 12.0,
+    "curve": "none"
+   },
+   "method": "Cycles ambient-occlusion bake to vertices (512 samples, cosine-weighted hemisphere around NORMAL, binary hit within the reach) on each level's own surfaces. Vertices that lie inside another part (more than half of their rays meet a back face first: suture overlaps, tooth roots in their sockets) are not visible; they take the value of their visible neighbours so that the visible half of a triangle is not smeared dark. For w the same is done with the part alone."
+  },
+  "light_used_for_previews": {
+   "L_gltf": [
+    0.7035,
+    0.5025,
+    0.5025
+   ],
+   "note": "upper front left of the skull (+X is anatomical left, +Y up, +Z front); two tones: light where dot(_SNORMAL, L) > 0"
+  }
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data).",
+ "repairs": {
+  "scene_extras": "removed: only one glTF scene, no scene extras; nodes carry only part_id",
+  "summary": {
+   "low": {
+    "degenerate_before": 5,
+    "degenerate_after": 0,
+    "flipped_before": 66,
+    "flipped_after": 0,
+    "flips": 34,
+    "moved": 11,
+    "reversed": 20,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 3
+   },
+   "medium": {
+    "degenerate_before": 6,
+    "degenerate_after": 0,
+    "flipped_before": 53,
+    "flipped_after": 0,
+    "flips": 29,
+    "moved": 11,
+    "reversed": 13,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 2
+   },
+   "full": {
+    "degenerate_before": 8,
+    "degenerate_after": 0,
+    "flipped_before": 62,
+    "flipped_after": 0,
+    "flips": 41,
+    "moved": 14,
+    "reversed": 9,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 16
+   }
+  }
+ }
+}
