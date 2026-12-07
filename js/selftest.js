@@ -1910,12 +1910,13 @@ export async function runSelfTest( app ) {
       // sample is started (it draws nothing and sets no timer) and the case waits again with
       // `again` (the same time limit as its first wait). Never when the twelve counted starts are
       // used up (thrown samples were counted then, which a case must still show by failing), and
-      // at most two times per case. Returns the learning state just before each fresh budget (one
-      // entry per budget).
+      // at most four times per case (empty frames on three levels, such as 6, 12 and 18 ms, can
+      // leave two budgets in a row without two samples that agree). Returns the learning state
+      // just before each fresh budget (one entry per budget).
       const learnAgain = async ( again ) => {
         const given = [];
         const r2 = ( x ) => x == null ? null : + Number( x ).toFixed( 2 );
-        for ( let L = viewer._learn; given.length < 2 && ! viewer.fpsMeter.learned && L.done === 4 && L.started < 12; L = viewer._learn ) {
+        for ( let L = viewer._learn; given.length < 4 && ! viewer.fpsMeter.learned && L.done === 4 && L.started < 12; L = viewer._learn ) {
           given.push( { started: L.started, done: L.done, thrown: L.thrown || 0, cand: r2( L.cand ), last: r2( L.last ) } );
           freshBudget( L );
           viewer._learnTry();
@@ -1930,12 +1931,15 @@ export async function runSelfTest( app ) {
       //     at rest: wait for it, at most 6 s, drawing a still frame now and then to give it rests).
       //     A crowded machine can use up the visit's samples without two that agree: then the
       //     sampler gets a fresh budget here (test only, said in the message), and again after the
-      //     wait when the four completed samples were used up during it. Skipped only when no
-      //     animation frame at all came during the wait.
+      //     wait when the four completed samples were used up during it. The start budget is also
+      //     given when the visit has room for fewer than five more samples (the self-test's own
+      //     moves throw samples, and each throw counts): samples that do not agree could use up the
+      //     twelve counted starts during the wait, when no budget may be given any more. Skipped
+      //     only when no animation frame at all came during the wait.
       {
         const fm0 = viewer.fpsMeter, L0 = viewer._learn;
         let note = '';
-        if ( ! fm0.learned && ( L0.done >= 4 || L0.started >= 12 ) ) {
+        if ( ! fm0.learned && ( L0.done > 2 || L0.started > 7 ) ) {
           note = 'limits used up (started ' + L0.started + ', done ' + L0.done + '): fresh budget given by the test';
           freshBudget( L0 );
         }
@@ -2010,7 +2014,10 @@ export async function runSelfTest( app ) {
           await idle();
           fresh();
           const proto = Object.getPrototypeOf( viewer );
-          viewer.renderNow = function () { const t0 = performance.now(); while ( performance.now() - t0 < 14 ); return proto.renderNow.call( this ); };
+          // 40 ms of work per moving frame: 0.8 x the frame time (about 32 ms or more) is then above
+          // every level the empty frames come on under load (6, 12, 18 ms), so a late refresh
+          // learned from two samples that agree still passes, and one learned from moving frames fails
+          viewer.renderNow = function () { const t0 = performance.now(); while ( performance.now() - t0 < 40 ); return proto.renderNow.call( this ); };
           let chain = true, last = 0;
           const gaps = [];
           const drive = ( ts ) => { if ( ! chain ) return; if ( last ) gaps.push( ts - last ); last = ts; viewer.requestRender( true ); requestAnimationFrame( drive ); };

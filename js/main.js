@@ -706,7 +706,13 @@ function wirePointer() {
     }
     if ( ! downs.size ) multi = false;
   } );
-  window.addEventListener( 'pointercancel', ( e ) => { penUp( e ); downs.delete( e.pointerId ); if ( ! downs.size ) multi = false; } );
+  // a palm resting on the screen is cancelled by the system, often only after the Pencil has
+  // landed: with only pens left down, the Pencil's tap is a tap again
+  window.addEventListener( 'pointercancel', ( e ) => {
+    penUp( e );
+    downs.delete( e.pointerId );
+    if ( ! downs.size || [ ...downs.values() ].every( ( d ) => d.pen ) ) multi = false;
+  } );
   // no page zoom, no double-tap zoom, no context menu on the model
   document.addEventListener( 'gesturestart', ( e ) => e.preventDefault() );
   document.addEventListener( 'dblclick', ( e ) => e.preventDefault() );

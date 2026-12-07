@@ -1242,9 +1242,15 @@ export class Viewer {
       a: { theta: s0.theta, phi: s0.phi, radius: s0.radius, target: c.target.clone() },
       b: { theta: s0.theta + dTheta, phi: to.phi, radius, target: to.target.clone() },
     };
-    // a flight that starts while a gesture is under way (a resize that frames again) is the one a
-    // tap puts back, not the one it replaced
-    if ( this._held && ! this._held.end ) this._held.tween = this.tween;
+    // a flight that starts while a gesture is under way (a resize that frames again, a key) is the
+    // one a tap puts back, not the one it replaced, and so are its markers (every caller sets them
+    // before it calls flyTo): an arrow key during a press clears them, and the tap must not bring
+    // the old ones back beside the new flight
+    if ( this._held && ! this._held.end ) {
+      this._held.tween = this.tween;
+      this._held.focusId = this.focusId;
+      this._held.framed = this.framed;
+    }
     if ( ms <= 0 ) this._stepTween( Infinity );
     this.requestRender( true );
   }
