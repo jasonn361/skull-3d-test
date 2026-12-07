@@ -102,6 +102,7 @@ uniform float uHollowLit;  // inside hollows: N.L above which a wall is lit
 uniform float uHollowMid;  // inside hollows: 1 = the lit walls take the mid-tone
 uniform float uDeepK;      // the deep tone: this share of the way from the shade to the cavity tone
 uniform float uCavShow;    // 1 = hollows take the deep tone, 0 = no dark spots: the cel bands alone
+uniform float uAoShow;     // 1 = the baked crease shadow shades pits and creases, 0 = off (no brown spots)
 uniform float uVaultOpen;  // 1 = a bone of the vault is not shown: the braincase is open (see frameLook)
 uniform float uSutPx;      // suture line width, CSS px (both sides of the suture together)
 uniform float uSutMinMm;   // suture line at least this wide on the model when zoomed in
@@ -195,7 +196,7 @@ void main() {
   float aot = mix( uAoT, uAoTOpen, smoothstep( 0.6, 0.95, y ) * ( 1.0 - uIso ) );
   aot = mix( aot, uAoTHollow, hollow );
   aot = mix( mix( aot, uIsoAoT, uIso ), uAoTTooth, uGlint );
-  float lit = edgeStep( aot, uAoSoft, fine );
+  float lit = mix( 1.0, edgeStep( aot, uAoSoft, fine ), uAoShow );
 #if STYLE == 1
   lit *= aaStep( uT1, nl - ( 1.0 - fine ) * uAoBias );
 #endif
@@ -250,7 +251,8 @@ void main() {
   col = mix( col, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) );
   // looking into a part from the inside (through an opening): deep; a lighter deep when
   // the part is shown alone, the shade on teeth
-  vec3 back = uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade;
+  // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
+  vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
   col = gl_FrontFacing ? col : back;
 #ifdef DEBUG_CH
   // look development (debug=x|y|z|w): the channel in coloured steps of 0.1, white at 1
@@ -338,6 +340,7 @@ export const shared = {
   uHollowMid: { value: 1 },
   uDeepK: { value: 0.5 },
   uCavShow: { value: 0 },
+  uAoShow: { value: 0 },
   uVaultOpen: { value: 0 },
   uFaceT: { value: 0.55 },
   uSutPx: { value: 1.5 },

@@ -45,13 +45,16 @@ void main() {
   vb.xyz *= 1.0 - uPull;
   vec4 ca = projectionMatrix * va;
   vec4 cb = projectionMatrix * vb;
-  if ( off.w < 0.5 || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 ) {
+  // an end in front of the near plane (the camera close to the model) would blow the line up into
+  // a large quad across the screen: such a line is not drawn
+  if ( off.w < 0.5 || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
     gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); // outside the clip volume: nothing drawn
     return;
   }
   vec2 sa = ca.xy / ca.w * uViewport, sb = cb.xy / cb.w * uViewport; // twice the CSS pixels
   vec2 d = sb - sa;
   float len = length( d );
+  if ( len > 4.0 * max( uViewport.x, uViewport.y ) ) { gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); return; }
   d = len > 1e-6 ? d / len : vec2( 1.0, 0.0 );
   vec2 nrm = vec2( - d.y, d.x );
   // position.x: 0 at a, 1 at b; position.y: -1 or 1 across; the ends reach half a width past the

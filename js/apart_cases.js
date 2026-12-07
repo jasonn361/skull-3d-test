@@ -1324,7 +1324,8 @@ export async function runApartCases( app, h ) {
       }
       const f = o.shading = { opaque, suturePx: sut, sutureGone: sut ? + ( sutGone / sut ).toFixed( 3 ) : 0, finePx: fine, fineShare: + ( fine / opaque ).toFixed( 4 ) };
       check( 'apart: uApart fades the suture lines out (with uApart 1 the suture pixels look as with no lines)', sut > 200 && f.sutureGone > 0.95, J( f ) );
-      check( 'apart: uApart blends the fine shadow to that of the part alone (pixels change where the contact shadow of the whole skull was)', f.fineShare > 0.002, J( f ) );
+      // (only while the baked crease shadow is drawn: with uAoShow 0 there is none to blend)
+      if ( shared.uAoShow.value > 0.5 ) check( 'apart: uApart blends the fine shadow to that of the part alone (pixels change where the contact shadow of the whole skull was)', f.fineShare > 0.002, J( f ) );
     }
 
     // ---- the fallback shader (shader=toon): the parts move; no shading change ----
