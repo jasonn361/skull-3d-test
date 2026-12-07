@@ -272,20 +272,30 @@ export async function runSelfTest( app ) {
     // from a known state (outline=0 in the address starts with them off); the address's setting
     // comes back afterwards
     const outlinesWere = app.state.outlines;
+    // the inner lines (one draw call for the whole skull) are found while nothing moves
+    const inner = viewer.innerLines;
+    for ( let i = 0; i < 100 && inner && ! forcedToon && ! inner.facts[ viewer.level ]; i ++ ) await wait( 50 );
+    const innerOn = () => ( inner && inner.mesh.visible ? 1 : 0 );
     app.setOutlines( true );
     viewer.renderNow();
-    const callsOn = viewer.lastInfo.calls, hullsOn = hulls();
+    const callsOn = viewer.lastInfo.calls, hullsOn = hulls(), linesOn = innerOn();
     app.setOutlines( false );
     viewer.renderNow();
-    const callsOff = viewer.lastInfo.calls, hullsOff = hulls();
+    const callsOff = viewer.lastInfo.calls, hullsOff = hulls(), linesOff = innerOn();
     app.setOutlines( true );
     out.drawCalls = { outlinesOn: callsOn, outlinesOff: callsOff };
+    out.innerLines = inner ? inner.facts : null;
     // exactly the hulls of the parts that are not selected go (103 -> 53 with the mandible
-    // selected); the fallback toon material draws no outlines, so with shader=toon the toggle
-    // changes nothing (an unforced fallback fails here and in 'cel shader in use')
+    // selected), and the inner lines' one call when no part keeps its outline; the fallback toon
+    // material draws no outlines, so with shader=toon the toggle changes nothing (an unforced
+    // fallback fails here and in 'cel shader in use')
     check( 'outlines toggle', forcedToon ? callsOff === callsOn
-      : ( ! viewer.fallback && hullsOff === ( viewer.selected ? 1 : 0 ) && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff ),
-    callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff );
+      : ( ! viewer.fallback && hullsOff === ( viewer.selected ? 1 : 0 ) && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff + linesOn - linesOff ),
+    callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff + ', inner lines ' + linesOn + ' -> ' + linesOff );
+    // inner lines: found for the level on screen, drawn with the outlines, kept with the selected part's outline
+    check( 'inner lines', forcedToon ? linesOn === 0
+      : ( !! inner?.facts[ viewer.level ]?.edges && linesOn === 1 && linesOff === ( viewer.selected ? 1 : 0 ) ),
+    JSON.stringify( inner?.facts[ viewer.level ] || null ) + ', drawn ' + linesOn + ' -> ' + linesOff );
     app.setOutlines( outlinesWere );
 
     stage( 'pen' );

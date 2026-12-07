@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, fadeTones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
+import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
@@ -533,6 +534,7 @@ export class Viewer {
     this.xray.matrixAutoUpdate = false;
     this.xray.visible = false;
     this.root.add( this.xray );
+    this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
 
     canvas.addEventListener( 'webglcontextlost', ( e ) => {
       e.preventDefault();

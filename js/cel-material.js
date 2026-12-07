@@ -11,9 +11,14 @@
 //   c "Hybrid" (the page's look): b plus one flat, light mid-tone on the side away from a
 //     key light fixed to the camera, only on large open surfaces
 // Every tone edge is a hard step, anti-aliased over about one pixel (cel look, no airbrush).
-// In every style: a dark cavity tone in real cavities and on back faces, thin dark
-// suture lines (about 1.5 CSS px, never wider than about 0.5 mm on the model), an
-// inverted-hull outline and an x-ray glow for a selected part where other parts hide it.
+// In every style: the walls of hollows (orbits, nose, fossae, the inside of the braincase) are
+// shaded by the key light like everything else, one step lower (the mid-tone where lit, the
+// shade where not), and only their walls away from the light in real cavities, back faces and
+// the inner face of the closed vault take a deep tone, a light step below the shade (the baked
+// shadows decide where a hollow is, never how dark it is); thin dark suture lines (about 1.5
+// CSS px, never wider than about 0.5 mm on the model), also inside hollows; an inverted-hull
+// outline (with the inner lines of inner-lines.js) and an x-ray glow for a selected part where
+// other parts hide it.
 import * as THREE from 'three';
 
 export const STYLES = {
@@ -92,6 +97,11 @@ uniform float uSoftY;      // style c: cavity shadow below which there is no mid
 uniform float uCavT;       // cavity shadow below which the cavity tone shows
 uniform float uHollowT;    // cavity shadow below which the base tone gives way to the shade tone
 uniform float uHoleT;      // own fine shadow below which a hole shows the cavity tone (alone, mouth open)
+uniform float uAoTHollow;  // fine shadow below which the crease shade shows inside hollows
+uniform float uHollowLit;  // inside hollows: N.L above which a wall is lit
+uniform float uHollowMid;  // inside hollows: 1 = the lit walls take the mid-tone
+uniform float uDeepK;      // the deep tone: this share of the way from the shade to the cavity tone
+uniform float uVaultOpen;  // 1 = a bone of the vault is not shown: the braincase is open (see frameLook)
 uniform float uSutPx;      // suture line width, CSS px (both sides of the suture together)
 uniform float uSutMinMm;   // suture line at least this wide on the model when zoomed in
 uniform float uSutMaxMm;   // and never wider than this (both sides)
@@ -175,17 +185,23 @@ void main() {
   vec3 n = normalize( vN );
   vec3 v = normalize( - vViewPos );
   float nl = dot( n, uLightDir );
+  // the walls of hollows (orbits, nose, fossae, the inside of the braincase)
+  float hollow = ( 1.0 - aaStep( uHollowT, y ) ) * ( 1.0 - uIso ) * uCavK;
   // crease shade: one hard step; on open outer surfaces only the deepest creases and pits
-  // count, so soft dips of the baked shadow never break into small islands
+  // count, so soft dips of the baked shadow never break into small islands; inside hollows only
+  // real crevices (the baked shadow is low all over there, and its blotches hid the forms): the
+  // light makes the hollow's shadow instead
   float aot = mix( uAoT, uAoTOpen, smoothstep( 0.6, 0.95, y ) * ( 1.0 - uIso ) );
+  aot = mix( aot, uAoTHollow, hollow );
   aot = mix( mix( aot, uIsoAoT, uIso ), uAoTTooth, uGlint );
   float lit = edgeStep( aot, uAoSoft, fine );
 #if STYLE == 1
   lit *= aaStep( uT1, nl - ( 1.0 - fine ) * uAoBias );
 #endif
-  // the walls of hollows (orbits, nose, fossae) are never lit: no light islands inside them
-  float hollow = ( 1.0 - aaStep( uHollowT, y ) ) * ( 1.0 - uIso ) * uCavK;
-  lit *= 1.0 - hollow;
+  // inside hollows a wall is lit only where it turns well towards the key light: the hollow
+  // reads as hollow from its light and shade bands, one flat step each (no airbrush)
+  float key = aaStep( uHollowLit, nl );
+  lit *= mix( 1.0, key, hollow );
   vec3 top = uBase;
 #if STYLE == 3
   // one flat mid-tone on the side away from the light; never inside hollows or on small
@@ -194,6 +210,8 @@ void main() {
   d *= mix( aaStep( uSoftY, y ), 1.0, uIso ) * uSoftK * mix( uSoft, uIsoSoft, uIso );
   top = mix( uBase, uMid, d );
 #endif
+  // the lit walls of a hollow take the mid-tone, a step below the open surface
+  top = mix( top, uMid, hollow * uHollowMid );
   vec3 col = mix( uShade, top, lit );
 #if STYLE != 2
   if ( uGlint > 0.5 ) {
@@ -202,10 +220,18 @@ void main() {
     col = mix( col, vec3( 1.0 ), aaStep( uGlintT, s ) * uGlintK * uFx * step( 0.0, nl ) );
   }
 #endif
-  // cavities (orbits, nose, foramen magnum, inside of the braincase): one dark tone
-  float cavT = mix( uCavT, 0.8, uVault * smoothstep( 0.3, 0.6, vInward ) );
-  float cav = max( ( 1.0 - aaStep( cavT, y ) ) * ( 1.0 - uIso ) * uCavK, hole );
-  col = mix( col, uCavity, cav );
+  // deep cavities (orbits, nose, foramen magnum, inside of the braincase): their walls away
+  // from the light take the deep tone, a light step below the shade (uDeepK of the way from the
+  // shade to the cavity tone); their lit walls keep the hollow's light. While spread, faces that
+  // the spread uncovers are no cavities: the light and shade bands alone.
+  vec3 deep = mix( uShade, uCavity, uDeepK );
+  float endo = uVault * smoothstep( 0.3, 0.6, vInward );
+  float cavT = mix( uCavT, 0.8, endo );
+  float cav = max( ( 1.0 - aaStep( cavT, y ) ) * ( 1.0 - uIso ) * uCavK * ( 1.0 - uApart ), hole );
+  // the inner face of the closed vault, seen only through the foramen magnum, the orbits'
+  // fissures and other openings, stays deep even where lit, so an opening reads as an opening
+  // (with a vault bone hidden the braincase is open: its inside takes the light like the rest)
+  col = mix( col, deep, cav * max( 1.0 - lit, endo * ( 1.0 - uVaultOpen ) ) );
   // suture lines where the neighbouring bone is close: each bone draws its own half
   // half the line on each bone, in z units (6 mm): the width from screen pixels, kept
   // between the min and max on the model; neighbouring bones seldom touch exactly (at the
@@ -219,10 +245,11 @@ void main() {
   // neighbour lying under the surface, or one coarse triangle spanning the border)
   // a line would be a broad smudge: none there
   sut *= smoothstep( uSutRise * 0.75, uSutRise, zg / max( mmPx, 1e-6 ) * 6.0 );
-  col = mix( col, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) * ( 1.0 - cav ) );
+  // (inside cavities too: there they show how the walls' bones join)
+  col = mix( col, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) );
   // looking into a part from the inside (through an opening): deep; a lighter deep when
   // the part is shown alone, the shade on teeth
-  vec3 back = uCavK > 0.5 ? mix( uCavity, uShade, 0.45 * uIso ) : uShade;
+  vec3 back = uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade;
   col = gl_FrontFacing ? col : back;
 #ifdef DEBUG_CH
   // look development (debug=x|y|z|w): the channel in coloured steps of 0.1, white at 1
@@ -305,6 +332,11 @@ export const shared = {
   uCavT: { value: 0.48 },
   uHollowT: { value: 0.72 },
   uHoleT: { value: 0.3 },
+  uAoTHollow: { value: 0.45 },
+  uHollowLit: { value: 0.1 },
+  uHollowMid: { value: 1 },
+  uDeepK: { value: 0.35 },
+  uVaultOpen: { value: 0 },
   uFaceT: { value: 0.55 },
   uSutPx: { value: 1.5 },
   uSutMinMm: { value: 0.2 },
@@ -374,6 +406,17 @@ export function makeCelMaterial( isTooth, style, debug ) {
       ...shared,
     },
   } );
+}
+
+// Before each frame (see inner-lines.js, which calls it): look values that follow what is shown.
+const VAULT_IDS = [ 'frontal_bone', 'parietal_bone_l', 'parietal_bone_r', 'occipital_bone' ];
+export function frameLook( viewer ) {
+  let open = 0;
+  for ( const id of VAULT_IDS ) {
+    const p = viewer.parts.get( id );
+    if ( p && ! ( p.mesh && p.mesh.visible ) ) open = 1;
+  }
+  shared.uVaultOpen.value = open;
 }
 
 export function makeHullMaterial() {
