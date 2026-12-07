@@ -220,10 +220,10 @@ void main() {
     col = mix( col, vec3( 1.0 ), aaStep( uGlintT, s ) * uGlintK * uFx * step( 0.0, nl ) );
   }
 #endif
-  // deep cavities (orbits, nose, foramen magnum, inside of the braincase): their walls away
-  // from the light take the deep tone, a light step below the shade (uDeepK of the way from the
-  // shade to the cavity tone); their lit walls keep the hollow's light. While spread, faces that
-  // the spread uncovers are no cavities: the light and shade bands alone.
+  // deep cavities (orbits, nose, foramen magnum, inside of the braincase) take the deep tone,
+  // the old dark cavity tone made lighter (uDeepK of the way from the shade to the cavity
+  // tone), so they still read as dark hollows. While spread, faces that the spread uncovers
+  // are no cavities: the light and shade bands alone.
   vec3 deep = mix( uShade, uCavity, uDeepK );
   float endo = uVault * smoothstep( 0.3, 0.6, vInward );
   float cavT = mix( uCavT, 0.8, endo );
@@ -231,7 +231,7 @@ void main() {
   // the inner face of the closed vault, seen only through the foramen magnum, the orbits'
   // fissures and other openings, stays deep even where lit, so an opening reads as an opening
   // (with a vault bone hidden the braincase is open: its inside takes the light like the rest)
-  col = mix( col, deep, cav * max( 1.0 - lit, endo * ( 1.0 - uVaultOpen ) ) );
+  col = mix( col, deep, cav );
   // suture lines where the neighbouring bone is close: each bone draws its own half
   // half the line on each bone, in z units (6 mm): the width from screen pixels, kept
   // between the min and max on the model; neighbouring bones seldom touch exactly (at the
@@ -335,7 +335,7 @@ export const shared = {
   uAoTHollow: { value: 0.45 },
   uHollowLit: { value: 0.1 },
   uHollowMid: { value: 1 },
-  uDeepK: { value: 0.35 },
+  uDeepK: { value: 0.5 },
   uVaultOpen: { value: 0 },
   uFaceT: { value: 0.55 },
   uSutPx: { value: 1.5 },
