@@ -90,9 +90,12 @@ export async function runSelfTest( app ) {
   const S = window.__skull;
   const out = { ok: true, failures: [], ua: navigator.userAgent, three: THREE.REVISION };
   const pre = document.getElementById( 'selftest' );
-  const stage = ( name ) => { out.stage = name; pre.textContent = JSON.stringify( { running: name, now: Math.round( performance.now() ), date: Date.now() - Math.round( performance.timeOrigin ), frames: viewer.frameCount, trees: viewer.treesReady, level: viewer.level } ); };
+  // every stage starts with the parts unmoved: a spread is switched off at once
+  const stage = ( name ) => { viewer.setApart( false, 0 ); out.stage = name; pre.textContent = JSON.stringify( { running: name, now: Math.round( performance.now() ), date: Date.now() - Math.round( performance.timeOrigin ), frames: viewer.frameCount, trees: viewer.treesReady, level: viewer.level } ); };
   const check = ( name, pass, detail ) => { if ( ! pass ) { out.ok = false; out.failures.push( name + ( detail ? ': ' + detail : '' ) ); } };
   const forcedToon = new URLSearchParams( location.search ).get( 'shader' ) === 'toon';
+  // the sheet's height at the first selection of the visit (checked in the stage 'card')
+  viewer.on( 'select', ( id ) => { if ( id && ! ( 'firstSheet' in out ) ) out.firstSheet = app.sheet.height; } );
   try {
     stage( 'wait first frame' );
     for ( let i = 0; i < 100 && ! viewer.firstFrameAt; i ++ ) await wait( 50 );
@@ -105,7 +108,14 @@ export async function runSelfTest( app ) {
 
     out.style = viewer.style;
     // what the address asked for, as the page took it (option runs read this)
-    out.startState = { query: location.search, lang: app.state.lang, look: app.state.look, theme: app.state.theme, outlines: app.state.outlines, level: viewer.level, fallback: !! viewer.fallback };
+    out.startState = { query: location.search, lang: app.state.lang, look: app.state.look, theme: app.state.theme, outlines: app.state.outlines, level: viewer.level, fallback: !! viewer.fallback,
+      drawer: ! document.getElementById( 'parts-drawer' ).hidden };
+    // how many times the parts tree's rows were built once its file is in (checked in the stage 'layout')
+    await app.treeReady;
+    out.treeBuildsAtStart = app.tree.builds;
+    out.viewNameAtStart = viewer.viewName(); // checked in the stage 'view mark'
+    // the view buttons drawn as pressed at the start (checked in the stage 'layout')
+    out.viewMarkAtStart = [ ...document.querySelectorAll( '#views button' ) ].filter( ( b ) => b.getAttribute( 'aria-pressed' ) === 'true' ).map( ( b ) => b.dataset.view );
     // the crash guard's marker as the page found it (a marker left by an earlier visit stays: the
     // guard is off in the self-test)
     let riskAtStart = null;
@@ -402,53 +412,68 @@ export async function runSelfTest( app ) {
           await nextFrame();
         };
         await still();
-        // layout: the card stays in its column and off the other controls; the button is big enough
+        // layout: the card stays in its place and off the other controls; the button is big enough
         const R = ( id ) => $( id ).getBoundingClientRect();
         const overlap = ( a, b ) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
-        // the card and the parts panel stay in the window, off each other, off the corner row
-        // (credits, frame rate), the view buttons, the tools and the top bar
+        const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
+        // the tab acts like a keyboard press here (a synthetic click has no pointer)
+        const setDrawer = ( open ) => { if ( drawerOpen() !== open ) $( 'parts-tab' ).click(); };
+        // (adapted from the old right column: the card's own place) wide: from 10 px under the top
+        // bar to 12 px above the bottom; upright: the sheet, 36 px above the bottom, its top at most
+        // as high as 140 px under the top bar (tall)
+        const cardPlace = () => {
+          const barB = R( 'topbar' ).bottom, H = innerHeight;
+          return matchMedia( app.WIDE ).matches ? { top: barB + 10, bottom: H - 12 } : { top: barB + 140, bottom: H - 36 };
+        };
+        // the card, the parts drawer (when open) and its tab stay in the window, off each other, off
+        // the corner row (credits, frame rate) and the top bar (the view row is in it)
         const layoutRule = () => {
-          const bad = [], c = R( 'card' ), l = R( 'parts' ), inWin = ( r ) => r.left >= - 0.5 && r.top >= - 0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5;
+          const bad = [], c = R( 'card' ), d = drawerOpen() ? R( 'parts-drawer' ) : null, tb = R( 'parts-tab' );
+          const inWin = ( r ) => r.left >= - 0.5 && r.top >= - 0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5;
           if ( ! inWin( c ) ) bad.push( 'card leaves the window' );
-          if ( ! inWin( l ) ) bad.push( 'list leaves the window' );
-          if ( overlap( c, l ) ) bad.push( 'card over list' );
-          for ( const id of [ 'corner', 'views', 'tools', 'topbar' ] ) {
+          if ( d && ! inWin( d ) ) bad.push( 'drawer leaves the window' );
+          if ( ! inWin( tb ) ) bad.push( 'tab leaves the window' );
+          if ( d && overlap( c, d ) ) bad.push( 'card over drawer' );
+          if ( overlap( c, tb ) ) bad.push( 'card over tab' );
+          for ( const id of [ 'corner', 'topbar' ] ) {
             if ( overlap( c, R( id ) ) ) bad.push( 'card over ' + id );
-            if ( overlap( l, R( id ) ) ) bad.push( 'list over ' + id );
+            if ( d && overlap( d, R( id ) ) ) bad.push( 'drawer over ' + id );
+            if ( overlap( tb, R( id ) ) ) bad.push( 'tab over ' + id );
           }
           return bad;
         };
-        const cr = R( 'card' ), sr = R( 'side' );
-        out.tipLayout = { card: [ Math.round( cr.top ), Math.round( cr.bottom ) ], side: [ Math.round( sr.top ), Math.round( sr.bottom ) ], button: Math.round( toggle.getBoundingClientRect().height ) };
+        const cr = R( 'card' ), sr = cardPlace();
+        out.tipLayout = { card: [ Math.round( cr.top ), Math.round( cr.bottom ) ], place: [ Math.round( sr.top ), Math.round( sr.bottom ) ], button: Math.round( toggle.getBoundingClientRect().height ) };
         check( 'tip button at least 44 px tall', toggle.getBoundingClientRect().height >= 44, String( out.tipLayout.button ) );
-        check( 'card stays in its column', cr.top >= sr.top - 1 && cr.bottom <= sr.bottom + 1, JSON.stringify( out.tipLayout ) );
+        check( 'card stays in its place', cr.top >= sr.top - 1 && cr.bottom <= sr.bottom + 1, JSON.stringify( out.tipLayout ) );
         check( 'card covers no other control', ! layoutRule().length, layoutRule().join( ', ' ) );
-        // with the parts list open too: the card keeps its name, buttons and some of the tip, inside the column
+        // with the parts drawer open too: the card keeps its name, buttons and some of the tip, in its place
         viewer.select( 'sphenoid_bone' ); // the longest "more" text
-        $( 'parts-toggle' ).click();
+        setDrawer( true );
         await still();
-        check( 'card and open list cover nothing', ! layoutRule().length, layoutRule().join( ', ' ) );
+        check( 'card and open drawer cover nothing', ! layoutRule().length, layoutRule().join( ', ' ) );
         {
-          const c2 = R( 'card' ), s2 = R( 'side' ), body = $( 'card-body' ), act = document.querySelector( '#card .card-actions' ).getBoundingClientRect();
-          out.tipLayoutListOpen = { card: [ Math.round( c2.top ), Math.round( c2.bottom ) ], body: body.clientHeight, actionsBottom: Math.round( act.bottom ), side: [ Math.round( s2.top ), Math.round( s2.bottom ) ], parts: Math.round( R( 'parts' ).height ) };
-          check( 'card and open list share the column', c2.bottom <= s2.bottom + 1 && act.bottom <= c2.bottom + 1 && body.clientHeight >= 100 && R( 'parts' ).height >= 150 && R( 'parts' ).bottom <= s2.bottom + 1, JSON.stringify( out.tipLayoutListOpen ) );
+          const c2 = R( 'card' ), s2 = cardPlace(), d2 = R( 'parts-drawer' ), body = $( 'card-body' ), act = document.querySelector( '#card .card-actions' ).getBoundingClientRect();
+          out.tipLayoutDrawerOpen = { card: [ Math.round( c2.left ), Math.round( c2.top ), Math.round( c2.bottom ) ], body: body.clientHeight, actionsBottom: Math.round( act.bottom ), place: [ Math.round( s2.top ), Math.round( s2.bottom ) ], drawer: [ Math.round( d2.right ), Math.round( d2.top ), Math.round( d2.bottom ) ] };
+          // wide: side by side; upright: the drawer stops above the card
+          const apart = matchMedia( app.WIDE ).matches ? d2.right <= c2.left + 1 : d2.bottom <= c2.top + 1;
+          check( 'card and open drawer side by side (wide) or the drawer above the card (upright)', c2.bottom <= s2.bottom + 1 && act.bottom <= c2.bottom + 1 && body.clientHeight >= 100 && d2.height >= 150 && apart, JSON.stringify( out.tipLayoutDrawerOpen ) );
         }
         // the card's buttons and the hint line under them stay in view with the tip open or closed,
-        // in both languages, with the list open or closed; a tip without room scrolls in the card
+        // in both languages, with the drawer open or closed; a tip without room scrolls in the card
         {
           const bad = [];
           out.cardFit = [];
-          const listOpen = () => ! $( 'parts-list' ).hidden;
           for ( const l of [ 'vi', 'en' ] ) {
             langBtn( l );
             for ( const open of [ true, false ] ) {
               if ( ( toggle.getAttribute( 'aria-expanded' ) === 'true' ) !== open ) toggle.click();
               for ( const list of [ true, false ] ) {
-                if ( listOpen() !== list ) $( 'parts-toggle' ).click();
+                setDrawer( list );
                 await nextFrame();
-                const c = R( 'card' ), sd = R( 'side' ), act = document.querySelector( '#card .card-actions' ).getBoundingClientRect(), h = R( 'keep-hint' ), body = $( 'card-body' );
-                const tag = l + ( open ? ' tip open' : ' tip closed' ) + ( list ? ' list open' : ' list closed' );
-                const row = { tag, card: [ c.top, c.bottom ].map( Math.round ), side: [ sd.top, sd.bottom ].map( Math.round ), actions: [ act.top, act.bottom ].map( Math.round ), hint: [ h.top, h.bottom ].map( Math.round ), body: [ body.clientHeight, body.scrollHeight ] };
+                const c = R( 'card' ), sd = cardPlace(), act = document.querySelector( '#card .card-actions' ).getBoundingClientRect(), h = R( 'keep-hint' ), body = $( 'card-body' );
+                const tag = l + ( open ? ' tip open' : ' tip closed' ) + ( list ? ' drawer open' : ' drawer closed' );
+                const row = { tag, card: [ c.top, c.bottom ].map( Math.round ), place: [ sd.top, sd.bottom ].map( Math.round ), actions: [ act.top, act.bottom ].map( Math.round ), hint: [ h.top, h.bottom ].map( Math.round ), body: [ body.clientHeight, body.scrollHeight ] };
                 out.cardFit.push( row );
                 const inCard = ( r ) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1 && r.height > 0;
                 if ( ! inCard( act ) || ! inCard( h ) || c.bottom > sd.bottom + 1 || c.top < sd.top - 1 || h.height < 36 ) bad.push( JSON.stringify( row ) );
@@ -458,18 +483,30 @@ export async function runSelfTest( app ) {
               }
             }
           }
-          check( 'card buttons and hint line in view (tip open / closed, vi / en, list open / closed)', ! bad.length, bad.join( '; ' ) );
+          check( 'card buttons and hint line in view (tip open / closed, vi / en, drawer open / closed)', ! bad.length, bad.join( '; ' ) );
           langBtn( 'vi' );
           if ( toggle.getAttribute( 'aria-expanded' ) !== 'true' ) toggle.click();
-          if ( ! listOpen() ) $( 'parts-toggle' ).click();
+          setDrawer( true );
         }
-        $( 'parts-toggle' ).click();
         toggle.click();
         check( 'Less closes the text', text.hidden && toggle.textContent === tips.more_label.vi );
-        // class tips in the parts list: cranial, facial and the teeth tip once
-        const boxes = [ ...document.querySelectorAll( '#parts-list .tip-list' ) ].filter( ( b ) => ! b.hidden );
+        // class tips in the parts tree: cranial, facial and the teeth tip once, each the first row of
+        // its open group (adapted from the old list, where they sat under the group headings)
+        const boxes = [ ...document.querySelectorAll( '#parts-tree .tip-list' ) ].filter( ( b ) => ! b.hidden );
         out.classTips = boxes.map( ( b ) => b.dataset.tipCls );
-        check( 'class tips in the parts list', out.classTips.join() === 'cranial,facial,teeth', out.classTips.join() );
+        check( 'class tips in the parts tree', out.classTips.join() === 'cranial,facial,teeth', out.classTips.join() );
+        {
+          const T = app.tree.ui, opened = [];
+          for ( const gid of [ 'cranial', 'facial', 'teeth' ] ) if ( ! T.isOpen( gid ) ) { T.root.querySelector( `.tg[data-gid="${ gid }"] > .tr-group .chev` ).click(); opened.push( gid ); }
+          const first = [ 'cranial', 'facial', 'teeth' ].map( ( gid ) => {
+            const kids = T.root.querySelector( `.tg[data-gid="${ gid }"] > .tg-kids` ), f = kids.firstElementChild;
+            return { gid, first: f && f.querySelector( '.tip-list' )?.dataset.tipCls, shown: !! f && f.getClientRects().length > 0 };
+          } );
+          out.classTipRows = first;
+          check( 'class tips: the first row of each open group, shown', first.every( ( x ) => x.first === x.gid && x.shown ), JSON.stringify( first ) );
+          for ( const gid of opened ) T.root.querySelector( `.tg[data-gid="${ gid }"] > .tr-group .chev` ).click();
+        }
+        setDrawer( false );
         const cranial = boxes.find( ( b ) => b.dataset.tipCls === 'cranial' );
         check( 'cranial class hook exact', !! cranial && cranial.querySelector( '.tip-hook' ).textContent === tips.classes.cranial.hook.vi );
         if ( cranial ) {
@@ -486,56 +523,61 @@ export async function runSelfTest( app ) {
     }
 
     stage( 'focus' );
-    // a part picked from the list (or select=) faces the viewer and the whole skull stays inside
-    // the free area (clear of the top bar, the view pill, the card and the list); the card's
-    // middle has no needless scrollbar; the row and the class tip above it are not cut in half
+    // a part picked from the parts tree (or select=) faces the viewer and the whole skull stays
+    // inside the free area (clear of the top bar, the card and the drawer: upright, a framing that
+    // starts with the drawer open frames right of it); the card's middle has no needless
+    // scrollbar; the row and the class tip above it are not cut in half (adapted from the old list:
+    // a real tap on the tree's row, then the flight)
     {
       const $ = ( id ) => document.getElementById( id );
       const closeTip = app.state.tipOpen;
       if ( closeTip ) $( 'card-tip-toggle' ).click();
-      $( 'parts-toggle' ).click();
+      $( 'parts-tab' ).click();
       await nextFrame();
       out.focus = {};
       for ( const id of [ 'tooth_17', 'sphenoid_bone', 'frontal_bone' ] ) {
-        $( 'parts-list' ).scrollTop = 0;
-        viewer.select( id ); // like a pick from the list: the row scrolls into view
-        viewer.focusPart( id, 0 );
+        $( 'parts-tree' ).scrollTop = 0;
+        app.tree.ui.reveal( id, false ); // its groups open, as a search or the user's own taps would
+        document.querySelector( `#parts-tree .tr-part[data-id="${ id }"] .part-name` ).click(); // the row scrolls into view
+        for ( let i = 0; i < 100 && ( viewer.tween || viewer._offT ); i ++ ) await wait( 30 );
         await settle( viewer );
         const b = outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
         const f = out.focus[ id ] = { box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), free: [ ins.left, ins.top, W - ins.right, H - ins.bottom ].map( Math.round ) };
         // the skull's outline lies inside the free rectangle, and that rectangle (canvas px ->
-        // page px) is clear of the card and the open list, whether they stand at the side or below
+        // page px) is clear of the card, the open drawer and its tab, whether they stand at the side or below
         {
           const cv = viewer.canvas.getBoundingClientRect();
           const free = { left: cv.left + ins.left, top: cv.top + ins.top, right: cv.left + W - ins.right, bottom: cv.top + H - ins.bottom };
           const clear = ( el ) => { const r = el.getBoundingClientRect(); return free.right <= r.left + 1 || r.right <= free.left + 1 || free.bottom <= r.top + 1 || r.bottom <= free.top + 1; };
           f.card = [ 'left', 'top', 'right', 'bottom' ].map( ( k ) => Math.round( $( 'card' ).getBoundingClientRect()[ k ] ) );
-          check( 'picked ' + id + ': whole skull inside the free area', b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1
-            && clear( $( 'card' ) ) && clear( $( 'parts' ) ), JSON.stringify( f ) );
+          check( 'picked ' + id + ': whole skull inside the free area', viewer.selected === id && b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1
+            && clear( $( 'card' ) ) && clear( $( 'parts-drawer' ) ) && clear( $( 'parts-tab' ) ), JSON.stringify( f ) );
         }
         {
-          // the card keeps its full height whenever the column has room for it next to the list
-          // at its smallest; only when it has not does the card's middle scroll (list at its minimum)
-          const body = $( 'card-body' ), side = $( 'side' ), parts = $( 'parts' );
-          const natural = $( 'card' ).offsetHeight + body.scrollHeight - body.clientHeight;
-          const partsMin = parseFloat( getComputedStyle( parts ).minHeight ) || 0;
-          const room = side.clientHeight - parseFloat( getComputedStyle( side ).rowGap || '0' ) - partsMin;
-          f.body = { scroll: body.scrollHeight, client: body.clientHeight, cardNatural: natural, room: Math.round( room ), parts: Math.round( parts.offsetHeight ) };
+          // the card keeps its full height whenever its place has room for it; only when it has
+          // not does the card's middle scroll (the card at its greatest height)
+          const body = $( 'card-body' ), card = $( 'card' );
+          const natural = card.offsetHeight + body.scrollHeight - body.clientHeight;
+          // (the sheet, upright: its height now is at most what its height's limit allows)
+          const sheet = app.sheet.height, barB = $( 'topbar' ).getBoundingClientRect().bottom;
+          const room = sheet ? { peek: card.offsetHeight, half: Math.round( 0.46 * innerHeight ), tall: innerHeight - 36 - barB - 140 }[ sheet ] : parseFloat( getComputedStyle( card ).maxHeight ) || Infinity;
+          f.body = { scroll: body.scrollHeight, client: body.clientHeight, cardNatural: natural, room: Math.round( room ), card: card.offsetHeight };
           f.body.fits = natural <= room + 1;
-          check( 'card middle scrolls only when it must (' + id + ', list open, tip closed)', f.body.fits ? body.scrollHeight <= body.clientHeight + 1 : parts.offsetHeight <= partsMin + 1, JSON.stringify( f.body ) );
+          check( 'card middle scrolls only when it must (' + id + ', drawer open, tip closed)', f.body.fits ? body.scrollHeight <= body.clientHeight + 1 : card.offsetHeight >= room - 1, JSON.stringify( f.body ) );
         }
         if ( id === 'tooth_17' ) {
-          const lr = $( 'parts-list' ).getBoundingClientRect();
-          const tr = document.querySelector( '#parts-list .tip-list[data-tip-cls="teeth"]' ).getBoundingClientRect();
-          const rr = document.querySelector( '#parts-list .part-btn[data-id="tooth_17"]' ).getBoundingClientRect();
+          const lr = $( 'parts-tree' ).getBoundingClientRect();
+          const tr = document.querySelector( '#parts-tree .tip-list[data-tip-cls="teeth"]' ).getBoundingClientRect();
+          const rr = document.querySelector( '#parts-tree .tr-part[data-id="tooth_17"]' ).getBoundingClientRect();
           const inside = ( r ) => r.top >= lr.top - 1 && r.bottom <= lr.bottom + 1, outside = ( r ) => r.bottom <= lr.top + 1 || r.top >= lr.bottom - 1;
           f.list = [ lr.top, lr.bottom, tr.top, tr.bottom, rr.top, rr.bottom ].map( Math.round );
           check( 'selected row in view, class tip above it not cut', inside( rr ) && ( inside( tr ) || outside( tr ) ), JSON.stringify( f.list ) );
         }
       }
-      $( 'parts-toggle' ).click();
+      $( 'parts-tab' ).click();
       if ( closeTip ) $( 'card-tip-toggle' ).click();
       viewer.select( null );
+      await settle( viewer );
     }
 
     stage( 'isolate' );
@@ -972,6 +1014,12 @@ export async function runSelfTest( app ) {
         const step = ( n ) => { for ( let i = 0; i < n; i ++ ) { unschedule(); ts += 16.7; viewer._frame( ts ); } unschedule(); };
         const home = async () => { viewer.select( null ); viewer.reset( 0 ); land(); await untilRest( viewer ); };
         const marked = async () => { await home(); app.pickFromList( 'frontal_bone' ); land(); land(); await untilRest( viewer ); };
+        // the open part of the canvas: right of the drawer's tab while the drawer is open, above the
+        // card while it is a sheet (upright)
+        const freeLimits = () => {
+          const tab = $( 'parts-tab' ).getBoundingClientRect(), cd = $( 'card' );
+          return { left: $( 'parts-drawer' ).hidden ? r.left : Math.max( r.left, tab.right ), bottom: ! cd.hidden && ! matchMedia( app.WIDE ).matches ? Math.min( r.bottom, cd.getBoundingClientRect().top ) : r.bottom };
+        };
         try {
           // (a) and (b)
           const landed = async ( prepare ) => {
@@ -986,13 +1034,15 @@ export async function runSelfTest( app ) {
               cv.dispatchEvent( ev( 'pointerup', ex + m, ey + m / 2 ) );
             }
             await prepare();
+            // the spot lies on the open model, not under the drawer and its tab or the sheet
+            const lim = freeLimits();
             let spot = null, tooth = null, apart = - 1;
             for ( const id of [ 'tooth_11', 'tooth_21', 'tooth_12', 'tooth_22', 'tooth_13', 'tooth_23', 'tooth_41', 'tooth_31', 'tooth_42', 'tooth_32' ] ) {
               const p = viewer.toClient( viewer.partCenter( id ) );
               for ( let dy = - 30; dy <= 30; dy += 2 ) {
                 for ( let dx = - 30; dx <= 30; dx += 2 ) {
                   const x = p.x + dx, y = p.y + dy;
-                  if ( x <= r.left + 2 || y <= r.top + 2 || x >= r.right - 10 || y >= r.bottom - 10 || viewer.pick( x, y ) !== id ) continue;
+                  if ( x <= lim.left + 2 || y <= r.top + 2 || x >= r.right - 10 || y >= lim.bottom - 10 || viewer.pick( x, y ) !== id ) continue;
                   let s = 0;
                   for ( const m of [ 4, 7 ] ) {
                     if ( viewer.pick( x + m, y + m / 2 ) !== id ) s ++;
@@ -1022,6 +1072,48 @@ export async function runSelfTest( app ) {
           check( 'a tap with no marker that wobbles 4 or 7 px on a front tooth selects that tooth', !! la.spot && [ 4, 7 ].every( ( m ) => la.wob[ m ].focusId === null && ! la.wob[ m ].framed && ! la.wob[ m ].tween && la.wob[ m ].want === la.tooth && la.wob[ m ].selected === la.tooth ), JSON.stringify( la ) );
           const lb = out.isolate.tapLandedMarked = await landed( marked );
           check( 'a tap with a marker set that wobbles 4 or 7 px on a front tooth selects that tooth', !! lb.spot && [ 4, 7 ].every( ( m ) => lb.wob[ m ].focusId === 'frontal_bone' && ! lb.wob[ m ].tween && lb.wob[ m ].want === lb.tooth && lb.wob[ m ].selected === lb.tooth ), JSON.stringify( lb ) );
+          // the same with the parts drawer open (wide: the model sits right of it), and with the
+          // parts spread apart around a selected mandible (picks hit the parts where they are)
+          const drawerHome = async () => { await home(); app.setDrawerOpen( true ); land(); await untilRest( viewer ); };
+          const lc = out.isolate.tapLandedDrawer = await landed( drawerHome );
+          app.setDrawerOpen( false );
+          check( 'a tap with no marker that wobbles 4 or 7 px on a front tooth selects that tooth (the parts drawer open)', !! lc.spot && [ 4, 7 ].every( ( m ) => lc.wob[ m ].focusId === null && ! lc.wob[ m ].framed && ! lc.wob[ m ].tween && lc.wob[ m ].want === lc.tooth && lc.wob[ m ].selected === lc.tooth ), JSON.stringify( lc ) );
+          const spreadHome = async () => { await home(); viewer.select( 'mandible' ); viewer.setApart( true, 0 ); land(); await untilRest( viewer ); };
+          const ld = out.isolate.tapLandedApart = await landed( spreadHome );
+          ld.apartOn = viewer.apart.on;
+          viewer.setApart( false, 0 );
+          check( 'a tap with no marker that wobbles 4 or 7 px on a front tooth selects that tooth (the parts spread apart)', ld.apartOn && !! ld.spot && [ 4, 7 ].every( ( m ) => ld.wob[ m ].focusId === null && ! ld.wob[ m ].framed && ! ld.wob[ m ].tween && ld.wob[ m ].want === ld.tooth && ld.wob[ m ].selected === ld.tooth ), JSON.stringify( ld ) );
+          // upright, a part selected and its sheet at each of its three heights (the model framed
+          // above it; a long body made up for the test gives the sheet its tall height)
+          if ( ! matchMedia( app.WIDE ).matches ) {
+            const sheetRes = out.isolate.tapLandedSheet = {};
+            const filler = document.createElement( 'div' );
+            filler.style.height = '900px';
+            for ( const hgt of [ 'peek', 'half', 'tall' ] ) {
+              let reached = false;
+              const sheetHome = async () => {
+                await home();
+                viewer.select( 'mandible' );
+                land();
+                if ( hgt === 'tall' && ! filler.isConnected ) { $( 'card-body' ).append( filler ); window.dispatchEvent( new Event( 'resize' ) ); land(); }
+                for ( let k = 0; k < 4 && app.sheet.height !== hgt; k ++ ) { $( 'sheet-handle' ).click(); land(); }
+                reached = app.sheet.height === hgt;
+                viewer.reset( 0 );
+                land();
+                await untilRest( viewer );
+              };
+              await sheetHome();
+              if ( ! reached ) { sheetRes[ hgt ] = 'no such height'; continue; }
+              const ls = sheetRes[ hgt ] = await landed( sheetHome );
+              ls.reached = reached;
+            }
+            filler.remove();
+            window.dispatchEvent( new Event( 'resize' ) );
+            land();
+            const done = Object.values( sheetRes ).filter( ( v ) => typeof v === 'object' );
+            check( 'a tap with no marker that wobbles 4 or 7 px on a front tooth selects that tooth (upright, the sheet at peek, half and tall)', done.length === 3 && done.every( ( ls ) => ls.reached && !! ls.spot && [ 4, 7 ].every( ( m ) => ls.wob[ m ].focusId === null && ! ls.wob[ m ].framed && ! ls.wob[ m ].tween && ls.wob[ m ].want === ls.tooth && ls.wob[ m ].selected === ls.tooth ) ), JSON.stringify( sheetRes ) );
+          }
+          await home();
 
           // (c) and (d) with nothing held: a quick drag to the right, two frames of glide, the
           // pointer down at ( x, y ), two frames, a 4 px wobble, the pointer up, three frames
@@ -1126,13 +1218,20 @@ export async function runSelfTest( app ) {
           const count = ( f ) => { all = 0; inVis = 0; f(); const n = { all, visibility: inVis }; land(); return n; };
           const res = out.isolate.insetsOnVisibility = {};
           res.isolate = count( () => $( 'btn-isolate' ).click() );
-          res.listPick = count( () => app.pickFromList( 'tooth_45' ) );
-          res.listPick2 = count( () => app.pickFromList( 'tooth_46' ) );
+          // (the parts list is the drawer's tree: real taps on its rows)
+          app.setDrawerOpen( true );
+          land();
+          const row = ( id ) => document.querySelector( `#parts-tree .tr-part[data-id="${ id }"] .part-name` );
+          res.listPick = count( () => row( 'tooth_45' ).click() );
+          res.listPick2 = count( () => row( 'tooth_46' ).click() );
           res.shown = viewer.shownCount();
+          res.selected = viewer.selected;
+          app.setDrawerOpen( false );
+          land();
           res.showAll = count( () => $( 'btn-showall' ).click() );
-          check( 'a list pick while parts are kept does not measure the free area from the visibility handler', res.shown === 3 && res.listPick.visibility === 0 && res.listPick2.visibility === 0, JSON.stringify( res ) );
+          check( 'a pick from the parts tree while parts are kept does not measure the free area from the visibility handler', res.shown === 3 && res.selected === 'tooth_46' && res.listPick.visibility === 0 && res.listPick2.visibility === 0, JSON.stringify( res ) );
           check( 'the first "Only this" and "Show all" measure the free area once from the visibility handler', res.isolate.visibility === 1 && res.showAll.visibility === 1, JSON.stringify( res ) );
-        } finally { delete appEl.getBoundingClientRect; delete viewer.emit; }
+        } finally { delete appEl.getBoundingClientRect; delete viewer.emit; if ( ! $( 'parts-drawer' ).hidden ) app.setDrawerOpen( false ); }
         await settle( viewer );
       }
 
@@ -1193,7 +1292,8 @@ export async function runSelfTest( app ) {
       // keeping several parts: "Only this" on a tooth, two more teeth from the list (real rows)
       {
         const { t, fill } = await import( './i18n.js' );
-        const row = ( id ) => document.querySelector( `#parts-list .part-btn[data-id="${ id }"]` );
+        // (adapted from the old list: the tree's rows; the count on the tab reads 51 or 3/51)
+        const row = ( id ) => document.querySelector( `#parts-tree .tr-part[data-id="${ id }"] .part-name` );
         const hint = $( 'keep-hint' ), count = $( 'parts-count' );
         const total = manifest.parts.length;
         viewer.reset( 0 );
@@ -1201,11 +1301,11 @@ export async function runSelfTest( app ) {
         land();
         viewer.select( 'tooth_11' );
         land();
-        check( 'keep hint (all shown)', ! hint.hidden && hint.textContent === fill( t( 'keep_hint' ), { isolate: t( 'isolate' ), parts: t( 'parts' ) } ) && count.textContent === '(' + total + ')', asc( hint.textContent ) + ' ' + count.textContent );
+        check( 'keep hint (all shown)', ! hint.hidden && hint.textContent === fill( t( 'keep_hint' ), { isolate: t( 'isolate' ), parts: t( 'parts' ) } ) && count.textContent === String( total ), asc( hint.textContent ) + ' ' + count.textContent );
         $( 'btn-isolate' ).click();
         await flight();
         check( 'keeping after "Only this"', viewer.keeping === true );
-        if ( $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
+        if ( $( 'parts-drawer' ).hidden ) $( 'parts-tab' ).click();
         row( 'tooth_12' ).click();
         await flight();
         row( 'tooth_21' ).click();
@@ -1224,7 +1324,7 @@ export async function runSelfTest( app ) {
         check( 'keep: the three framed together (centred within 2 px, filling 0.76 to 0.84)', framedWell( f3 ) && viewer.framed, JSON.stringify( k3 ) );
         check( 'keep: the camera turns inside their common box', k3.pivotInside, JSON.stringify( k3 ) );
         check( 'keep: zoom limit from the kept parts', viewer.controls.minDistance < 0.12 && Math.abs( viewer.controls.minDistance - Math.min( 0.12, viewer._shownRadius() + 0.02 ) ) < 1e-9, JSON.stringify( k3 ) );
-        check( 'keep: parts count (3/' + total + ')', count.textContent === '(3/' + total + ')', count.textContent );
+        check( 'keep: parts count (3/' + total + ')', count.textContent === '3/' + total, count.textContent );
         check( 'keep: hint line counts', hint.textContent === fill( t( 'keep_count' ), { n: 3, total, parts: t( 'parts' ) } ), asc( hint.textContent ) );
         // a view button while keeping frames the kept parts from that side
         document.querySelector( '#views button[data-view="left"]' ).click();
@@ -1255,10 +1355,10 @@ export async function runSelfTest( app ) {
           const b = outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
           const fa = out.isolate.keepEnd = { keeping: viewer.keeping, box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), free: [ ins.left, ins.top, W - ins.right, H - ins.bottom ].map( Math.round ), count: count.textContent, hideDisabled: $( 'btn-hide' ).disabled };
           check( 'keep: Show all ends keeping and frames the whole skull', ! viewer.keeping && allShown() && b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1
-            && count.textContent === '(' + total + ')' && ! fa.hideDisabled, JSON.stringify( fa ) );
+            && count.textContent === String( total ) && ! fa.hideDisabled, JSON.stringify( fa ) );
           check( 'keep: hint line back after Show all', hint.textContent === fill( t( 'keep_hint' ), { isolate: t( 'isolate' ), parts: t( 'parts' ) } ), asc( hint.textContent ) );
         }
-        if ( ! $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
+        if ( ! $( 'parts-drawer' ).hidden ) $( 'parts-tab' ).click();
       }
 
       // more of S1 to S3, one short case each (each line says what it guards)
@@ -1301,19 +1401,37 @@ export async function runSelfTest( app ) {
         viewer.reset( 0 );
         land();
         check( 'Reset ends keeping and the framing marker', ! viewer.keeping && ! viewer.framed, JSON.stringify( { keeping: viewer.keeping, framed: viewer.framed } ) );
-        // the hint line opens the parts list at the selected part
+        // the hint line opens the parts drawer at the selected part (every part shown; the tree
+        // scrolled to its top first)
         viewer.select( 'tooth_37' );
         land();
-        if ( ! $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
-        $( 'parts-list' ).scrollTop = 0;
+        if ( ! $( 'parts-drawer' ).hidden ) app.setDrawerOpen( false );
+        $( 'parts-tree' ).scrollTop = 0;
         $( 'keep-hint' ).click();
         await nextFrame();
         {
-          const lr = $( 'parts-list' ).getBoundingClientRect(), rr = document.querySelector( '#parts-list .part-btn[data-id="tooth_37"]' )?.getBoundingClientRect();
-          r.hint = { open: ! $( 'parts-list' ).hidden, list: [ lr.top, lr.bottom ].map( Math.round ), row: rr && [ rr.top, rr.bottom ].map( Math.round ) };
-          check( 'the hint line opens the list with the selected row in view', r.hint.open && !! rr && rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1, JSON.stringify( r.hint ) );
+          const lr = $( 'parts-tree' ).getBoundingClientRect(), rr = document.querySelector( '#parts-tree .tr-part[data-id="tooth_37"]' )?.getBoundingClientRect();
+          r.hint = { open: ! $( 'parts-drawer' ).hidden, list: [ lr.top, lr.bottom ].map( Math.round ), row: rr && [ rr.top, rr.bottom ].map( Math.round ) };
+          check( 'the hint line opens the parts drawer with the selected row in view', r.hint.open && !! rr && rr.height > 0 && rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1, JSON.stringify( r.hint ) );
         }
-        if ( ! $( 'parts-list' ).hidden ) $( 'parts-toggle' ).click();
+        // the drawer already open and its tree scrolled away from the selected row: the hint line
+        // still brings the row into view
+        if ( $( 'parts-drawer' ).hidden ) app.setDrawerOpen( true );
+        await nextFrame();
+        $( 'parts-tree' ).scrollTop = 0;
+        await nextFrame();
+        {
+          const inView = () => {
+            const lr = $( 'parts-tree' ).getBoundingClientRect(), rr = document.querySelector( '#parts-tree .tr-part[data-id="tooth_37"]' )?.getBoundingClientRect();
+            return !! rr && rr.height > 0 && rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1;
+          };
+          const before = inView();
+          $( 'keep-hint' ).click();
+          await nextFrame();
+          r.hintOpen = { before, after: inView(), open: ! $( 'parts-drawer' ).hidden };
+          check( 'the hint line with the drawer already open scrolls the tree to the selected row', ! r.hintOpen.before && r.hintOpen.after && r.hintOpen.open, JSON.stringify( r.hintOpen ) );
+        }
+        if ( ! $( 'parts-drawer' ).hidden ) app.setDrawerOpen( false );
         // on a touch screen the hint line is a full-size target and always underlined
         if ( matchMedia( '(hover: none)' ).matches ) {
           const h = $( 'keep-hint' ), cs = getComputedStyle( h );
@@ -1352,10 +1470,12 @@ export async function runSelfTest( app ) {
           };
           const isPlain = ( f ) => f.base === f.want && f.hull === f.hullWant && f.width === f.normalWidth && ! f.xray;
           alone( 'frontal_bone' );
-          $( 'btn-theme' ).click();
+          // (the theme switch is the Background row of the Display menu)
+          const th0 = app.state.theme;
+          document.querySelector( `#theme-seg button:not([data-theme="${ th0 }"])` ).click();
           r.plainTheme = { theme: app.state.theme, ...plainNow( 'frontal_bone' ) };
-          $( 'btn-theme' ).click();
-          check( 'plain after a theme switch', isPlain( r.plainTheme ), JSON.stringify( r.plainTheme ) );
+          document.querySelector( `#theme-seg button[data-theme="${ th0 }"]` ).click();
+          check( 'plain after a theme switch', r.plainTheme.theme !== th0 && app.state.theme === th0 && isPlain( r.plainTheme ), JSON.stringify( r.plainTheme ) );
           const lv0 = viewer.level, other = [ 'low', 'medium', 'full' ].find( ( l ) => l !== lv0 && viewer.loaded( l ) );
           if ( other ) {
             viewer.show( other );
@@ -1385,6 +1505,78 @@ export async function runSelfTest( app ) {
           } finally { viewer.controls.enabled = true; }
           r.tapSame = { hitHere, selected: viewer.selected, cardHidden: card.hidden };
           check( 'a tap on the part already selected keeps it', hitHere === 'frontal_bone' && viewer.selected === 'frontal_bone' && ! card.hidden, JSON.stringify( r.tapSame ) );
+        }
+        // the same rules with the parts drawer and the Display menu open: Escape ends the selection
+        // after closing what is open (one thing per press: the menu, the drawer, then the card);
+        // the card's X and "Hide" on the selected part close the card and leave the drawer as it
+        // is; a tap on the selected part keeps it (with the menu open the press only closes the menu)
+        {
+          const esc = () => window.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
+          const states = [ [ true, false ], [ false, true ], [ true, true ] ];
+          r.openStates = [];
+          for ( const [ dr, mn ] of states ) {
+            const open = () => { app.setDrawerOpen( dr ); if ( mn ) app.menu.open(); else app.menu.close(); };
+            const f = { drawer: dr, menu: mn };
+            viewer.reset( 0 );
+            viewer.select( 'tooth_11' );
+            land();
+            open();
+            let n = 0;
+            while ( viewer.selected && n < 4 ) { esc(); n ++; }
+            f.esc = { presses: n, selected: viewer.selected, cardHidden: card.hidden, drawer: ! $( 'parts-drawer' ).hidden, menu: app.menu.isOpen };
+            viewer.select( 'tooth_11' );
+            land();
+            open();
+            $( 'card-close' ).click();
+            f.x = { selected: viewer.selected, cardHidden: card.hidden, drawer: ! $( 'parts-drawer' ).hidden };
+            viewer.select( 'frontal_bone' );
+            land();
+            open();
+            $( 'btn-hide' ).click();
+            f.hide = { selected: viewer.selected, cardHidden: card.hidden, hidden: viewer.parts.get( 'frontal_bone' ).hidden, drawer: ! $( 'parts-drawer' ).hidden };
+            viewer.setHidden( [] );
+            viewer.view( 'front', 0 );
+            viewer.select( 'frontal_bone' );
+            land();
+            open();
+            {
+              const s = viewer.toClient( viewer.partCenter( 'frontal_bone' ) );
+              viewer.controls.enabled = false;
+              try {
+                for ( const type of [ 'pointerdown', 'pointerup', 'click' ] ) {
+                  const init = { pointerId: 63, pointerType: 'touch', isPrimary: true, clientX: s.x, clientY: s.y, button: 0, buttons: type === 'pointerdown' ? 1 : 0, bubbles: true, cancelable: true, composed: true };
+                  cv.dispatchEvent( type === 'click' ? new MouseEvent( type, init ) : new PointerEvent( type, init ) );
+                }
+              } finally { viewer.controls.enabled = true; }
+              f.tapSame = { hit: viewer.pick( s.x, s.y ), selected: viewer.selected, cardHidden: card.hidden, menu: app.menu.isOpen };
+            }
+            app.menu.close();
+            app.setDrawerOpen( false );
+            r.openStates.push( f );
+            await wait( 450 ); // the menu's swallowing of the next click ends (400 ms after the press)
+          }
+          check( 'with the drawer or the Display menu open: Escape ends the selection after closing them, one per press',
+            r.openStates.every( ( f ) => f.esc.presses === 1 + f.drawer + f.menu && f.esc.selected === null && f.esc.cardHidden && ! f.esc.drawer && ! f.esc.menu ), JSON.stringify( r.openStates.map( ( f ) => f.esc ) ) );
+          check( 'with the drawer or the Display menu open: the card\'s X and "Hide" on the selected part close the card; the drawer stays as it was',
+            r.openStates.every( ( f ) => f.x.selected === null && f.x.cardHidden && f.x.drawer === f.drawer && f.hide.selected === null && f.hide.cardHidden && f.hide.hidden && f.hide.drawer === f.drawer ), JSON.stringify( r.openStates.map( ( f ) => [ f.x, f.hide ] ) ) );
+          check( 'with the drawer or the Display menu open: a tap on the selected part keeps it and its card',
+            r.openStates.every( ( f ) => f.tapSame.hit === 'frontal_bone' && f.tapSame.selected === 'frontal_bone' && ! f.tapSame.cardHidden && ! f.tapSame.menu ), JSON.stringify( r.openStates.map( ( f ) => f.tapSame ) ) );
+        }
+        // the card's middle keeps the room of its scrollbar whether one shows or not, so its text
+        // never rewraps when one comes or goes (a scrollbar that stayed, with "More" cut)
+        {
+          viewer.reset( 0 );
+          viewer.select( 'sphenoid_bone' );
+          land();
+          const body = $( 'card-body' ), st0 = body.getAttribute( 'style' );
+          body.style.overflowY = 'hidden';
+          const wNone = body.clientWidth;
+          body.style.overflowY = 'auto';
+          body.style.maxHeight = '40px';
+          const wBar = body.clientWidth, over = body.scrollHeight > body.clientHeight, bar = body.offsetWidth - body.clientWidth;
+          if ( st0 === null ) body.removeAttribute( 'style' ); else body.setAttribute( 'style', st0 );
+          r.gutter = { wNone, wBar, over, bar };
+          check( 'the card\'s middle keeps the room of its scrollbar (its text width does not change when a scrollbar comes)', over && wNone === wBar, JSON.stringify( r.gutter ) );
         }
         // the hint line follows a language switch also when its form and count stay the same
         {
@@ -1798,6 +1990,27 @@ export async function runSelfTest( app ) {
       check( 'home view fills about 80 %', fill > 0.76 && fill < 0.84 && Math.abs( dx ) < 0.03 && Math.abs( dy ) < 0.03, JSON.stringify( out.home ) );
     }
 
+    stage( 'view mark' );
+    // the marked view (viewer.viewName) and the batch of eyes (viewer.setPartsHidden)
+    await runViewMarkCases( app, check, out );
+
+    // ---- "Spread apart" (the Spread apart cases, js/apart_cases.js; fetched only when the self-test runs) ----
+    stage( 'apart' );
+    {
+      const { runApartCases } = await import( './apart_cases.js' );
+      await runApartCases( app, { check, out, wait, nextFrame } );
+    }
+    // ---- end of the "Spread apart" lines ----
+
+    stage( 'layout' );
+    // the top bar, the Display menu, the parts tab, drawer and tree, the search (stage 1)
+    await runLayoutCases( app, check, out );
+
+    stage( 'card' );
+    // the card: the side card and its fold (wide), the sheet and its heights (upright), the four
+    // buttons with "Spread apart", the corner strip and the toasts (stage 1, sections 5 to 7)
+    await runCardCases( app, check, out );
+
     stage( 'fps' );
     // the frame-rate readout: the meter fed with made-up frame times, the label on the page, then real frames
     {
@@ -2095,6 +2308,36 @@ export async function runSelfTest( app ) {
           check( 'learn (v): the learning leaves no animation frame, timer or interval behind (two samples, one timer between them)', fmN().learned && L().done >= 2 && ! A.v.thrown
             && n.raf === 8 * all5 && n.timeout === all5 - 1 - given5.length && n.interval === 0 && L().started === L().done && given5.every( ( g ) => g.started === g.done ) && ! A.v.timer,
             budgetsSaid( given5 ) + JSON.stringify( A.v ) );
+
+          // (vi) a sample is thrown away when a frame is drawn, or a movement starts, while it is
+          //     taken. It is the last one allowed (started at 11), so nothing is learned at all: after
+          //     a movement nothing starts any more; a still frame's throw is not counted, and the one
+          //     sample that starts again is only a candidate. The frame or the movement is asked for one animation
+          //     frame after the sample's start; a movement must throw the sample away at its next
+          //     step, before the movement's first frame is drawn.
+          A.vi = {};
+          for ( const kind of [ 'drawn', 'moving' ] ) {
+            await idle();
+            fresh();
+            L().started = 11;
+            let thrown = 0, thrownAt = -1;
+            Object.defineProperty( L(), 'thrown', { configurable: true, enumerable: true, get: () => thrown, set: ( v ) => { thrown = v; thrownAt = viewer.frameCount; } } );
+            const f0 = viewer.frameCount;
+            viewer._learnOnce( 'trees' );
+            const began = L().sampling;
+            await new Promise( ( r ) => requestAnimationFrame( () => { viewer.requestRender( kind === 'moving' ); r(); } ) );
+            await idle();
+            for ( let i = 0; i < 12; i ++ ) await nextFrame();
+            for ( let i = 0; i < 120 && L().sampling; i ++ ) await nextFrame();
+            const R = A.vi[ kind ] = { began, thrown, drawnBeforeThrow: thrownAt - f0, done: L().done, started: L().started, sampling: L().sampling, learned: fmN().learned, refresh: r2( fmN().refresh ), refresh0: r2( new FpsMeter( () => {} ).refresh ),
+              cand: L().cand == null ? null : r2( L().cand ), timer: !! L().timer };
+            // a still frame: the throw is not counted, so a new sample (the last one allowed) starts
+            // at once and completes; one sample is only the candidate, nothing is learned. A
+            // movement: the throw is counted, the limit is reached, nothing starts after it.
+            const after = kind === 'drawn' ? R.done === 1 && R.cand != null : R.done === 0 && R.cand === null;
+            check( 'learn (vi): a sample is thrown away when ' + ( kind === 'drawn' ? 'a frame is drawn' : 'a movement starts (before its first frame)' ) + ' while it is taken; nothing is learned from it',
+              R.began && R.thrown === 1 && after && R.started === 12 && ! R.sampling && ! R.timer && ! R.learned && R.refresh === R.refresh0 && ( kind === 'drawn' || R.drawnBeforeThrow === 0 ), JSON.stringify( R ) );
+          }
         } finally {
           lag.ms = 0;
           delete viewer.renderNow;
@@ -3036,6 +3279,1546 @@ function runGuardCases( check ) {
       differ.push( ...texts.filter( ( t ) => { const a = writeGuard( readGuard( t, now ) ); return writeGuard( readGuard( a, now + 1000 ) ) !== a; } ).map( ( t ) => 'unstable ' + t ) );
     }
     check( '16 the inline script and guard.js write the same text; a text written is not written again', ! differ.length, J( differ ).slice( 0, 600 ) );
+  }
+}
+
+// The marked view (viewer.viewName() and the event 'viewname') and the batch of eyes
+// (viewer.setPartsHidden). check( name, pass, detail ); results go into out.viewMark.
+async function runViewMarkCases( app, check, out ) {
+  const { viewer, manifest } = app;
+  const { VIEWS } = await import( './viewer.js' );
+  const J = JSON.stringify;
+  const r4 = ( x ) => + Number( x ).toFixed( 4 );
+  const $ = ( id ) => document.getElementById( id );
+  const land = () => { viewer._stepTween( Infinity ); viewer._stepOffset( Infinity ); viewer.renderNow(); };
+  const flight = async () => {
+    for ( let i = 0; i < 100 && ( viewer.tween || viewer._offT ); i ++ ) await wait( 30 );
+    await nextFrame();
+  };
+  // a view's camera orientation, worked out here from the view's direction (as lookAt sets it)
+  const viewQ = ( name ) => {
+    const v = VIEWS[ name ], eye = viewer._fromFrame( new THREE.Spherical( 1, v.phi, v.theta ) );
+    return new THREE.Quaternion().setFromRotationMatrix( new THREE.Matrix4().lookAt( eye, new THREE.Vector3(), viewer.camera.up ) );
+  };
+  const off = ( name ) => viewer.camera.quaternion.angleTo( viewQ( name ) );
+  const names = [];
+  let listening = true;
+  viewer.on( 'viewname', ( n ) => { if ( listening ) names.push( n ); } );
+  const take = () => names.splice( 0 );
+  // pointer gestures on the canvas with OrbitControls on (pointer capture stubbed for the
+  // synthetic pointer); button 2 pans
+  const cv = viewer.canvas;
+  const gesture = ( pts, button = 0 ) => {
+    const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 93, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button,
+      buttons: type === 'pointerup' ? 0 : ( button === 2 ? 2 : 1 ), bubbles: true, cancelable: true, composed: true } );
+    cv.setPointerCapture = cv.releasePointerCapture = () => {};
+    try {
+      cv.dispatchEvent( ev( 'pointerdown', pts[ 0 ][ 0 ], pts[ 0 ][ 1 ] ) );
+      for ( const [ x, y ] of pts.slice( 1 ) ) cv.dispatchEvent( ev( 'pointermove', x, y ) );
+      const [ x, y ] = pts[ pts.length - 1 ];
+      cv.dispatchEvent( ev( 'pointerup', x, y ) );
+    } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+  };
+  const cr = cv.getBoundingClientRect();
+  const gx = cr.left + 40, gy = cr.top + cr.height - 40;
+  const o = out.viewMark = {};
+  try {
+    // at the start: nothing marked, or the view= of the address
+    {
+      const v = new URLSearchParams( location.search ).get( 'view' );
+      const want = [ 'front', 'back', 'right', 'left', 'top', 'below' ].includes( v ) ? v : null;
+      o.atStart = { name: out.viewNameAtStart, want };
+      check( 'view mark: none at the start (the view= of the address when given)', out.viewNameAtStart === want, J( o.atStart ) );
+    }
+    // the six view buttons: marked from the press (during the flight too), and when the flight
+    // has ended the camera is within 0.002 rad of the view; one event per change
+    o.buttons = {};
+    for ( const name of [ 'front', 'back', 'right', 'left', 'top', 'below' ] ) {
+      viewer.reset( 0 );
+      land();
+      take();
+      document.querySelector( `#views button[data-view="${ name }"]` ).click();
+      const pressed = viewer.viewName(), flying = !! viewer.tween;
+      await nextFrame();
+      const midFlight = viewer.viewName(), stillFlying = !! viewer.tween;
+      await flight();
+      const f = o.buttons[ name ] = { pressed, flying, midFlight, stillFlying, after: viewer.viewName(), offRad: r4( off( name ) ), events: take() };
+      check( 'view mark: ' + name + ' marked from the press, during the flight and after it; camera within 0.002 rad of the view',
+        pressed === name && flying && midFlight === name && f.after === name && off( name ) <= 0.002 && J( f.events ) === J( [ name ] ), J( f ) );
+    }
+    // Reset and the home view mark nothing
+    {
+      viewer.view( 'front', 0 );
+      land();
+      take();
+      viewer.reset();
+      const now = viewer.viewName();
+      await flight();
+      viewer.view( 'front', 0 );
+      land();
+      viewer.view( 'home', 0 );
+      land();
+      const f = o.reset = { afterReset: now, afterHome: viewer.viewName(), events: take() };
+      check( 'view mark: none after Reset and after the home view', now === null && f.afterHome === null && J( f.events ) === J( [ null, 'front', null ] ), J( f ) );
+    }
+    // kept: a zoom (+ key, wheel), a pan, a tap that moves 2 px, a turn of 0.03 rad
+    {
+      viewer.view( 'front', 0 );
+      land();
+      take();
+      const dist = () => viewer.camera.position.distanceTo( viewer.controls.target );
+      const f = o.kept = {};
+      let d0 = dist();
+      viewer.nudge( 0, 0, 0.85 ); // the + key
+      await flight();
+      f.key = { name: viewer.viewName(), zoomed: r4( dist() / d0 ) };
+      d0 = dist();
+      cv.dispatchEvent( new WheelEvent( 'wheel', { deltaY: - 120, deltaMode: 0, clientX: cr.left + cr.width / 2, clientY: cr.top + cr.height / 2, bubbles: true, cancelable: true } ) );
+      await settle( viewer );
+      f.wheel = { name: viewer.viewName(), zoomed: r4( dist() / d0 ) };
+      const t0 = viewer.controls.target.clone();
+      gesture( [ [ gx, gy ], [ gx + 15, gy - 5 ], [ gx + 30, gy - 10 ], [ gx + 45, gy - 15 ] ], 2 );
+      await settle( viewer );
+      f.pan = { name: viewer.viewName(), movedMm: r4( viewer.controls.target.distanceTo( t0 ) * 1000 ) };
+      gesture( [ [ gx, gy ], [ gx + 1, gy ], [ gx + 2, gy ] ] );
+      await settle( viewer );
+      f.tap2px = { name: viewer.viewName() };
+      viewer.spin( 0.03 );
+      viewer.renderNow();
+      f.turn003 = { name: viewer.viewName(), offRad: r4( off( 'front' ) ) };
+      f.events = take();
+      check( 'view mark: kept after a zoom (+ key, wheel), a pan, a 2 px tap and a turn of 0.03 rad',
+        [ f.key, f.wheel, f.pan, f.tap2px, f.turn003 ].every( ( x ) => x.name === 'front' ) && f.key.zoomed < 0.95 && f.wheel.zoomed < 0.99 && f.pan.movedMm > 0.1
+        && f.turn003.offRad > 0.02 && ! f.events.length, J( f ) );
+    }
+    // gone: a turn of 0.2 rad, and it does not come back when the camera turns back
+    {
+      viewer.view( 'front', 0 );
+      land();
+      take();
+      viewer.spin( 0.2 );
+      viewer.renderNow();
+      const turned = viewer.viewName();
+      viewer.spin( - 0.2 );
+      viewer.renderNow();
+      await settle( viewer );
+      const f = o.turn02 = { turned, back: viewer.viewName(), backOffRad: r4( off( 'front' ) ), events: take() };
+      check( 'view mark: gone after a turn of 0.2 rad, not back when the camera returns', turned === null && f.back === null && off( 'front' ) < 0.002 && J( f.events ) === J( [ null ] ), J( f ) );
+    }
+    // at the top view a spin about the view's own axis counts as a turn (the viewing direction
+    // hardly changes): 0.03 rad keeps the mark, 0.2 rad ends it
+    {
+      const dirOf = () => viewer.camera.getWorldDirection( new THREE.Vector3() );
+      viewer.view( 'top', 0 );
+      land();
+      take();
+      const d0 = dirOf();
+      viewer.spin( 0.03 );
+      viewer.renderNow();
+      const small = viewer.viewName();
+      viewer.view( 'top', 0 );
+      land();
+      viewer.spin( 0.2 );
+      viewer.renderNow();
+      const f = o.topSpin = { small, big: viewer.viewName(), dirRad: r4( dirOf().angleTo( d0 ) ), events: take() };
+      check( 'view mark: at the top view a spin of 0.03 rad keeps it, 0.2 rad ends it (the direction moved under 0.1 rad)',
+        small === 'top' && f.big === null && f.dirRad < 0.1 && J( f.events ) === J( [ null ] ), J( f ) );
+    }
+    // gone: a drag of 80 px, an arrow key, a pick that flies to another side
+    {
+      viewer.view( 'front', 0 );
+      land();
+      take();
+      gesture( [ [ gx, gy ], [ gx + 20, gy ], [ gx + 40, gy ], [ gx + 60, gy ], [ gx + 80, gy ] ] );
+      await settle( viewer );
+      const drag = viewer.viewName();
+      viewer.view( 'front', 0 );
+      land();
+      viewer.nudge( 0.26, 0, 1 ); // an arrow key
+      viewer.renderNow();
+      const arrow = viewer.viewName();
+      await flight();
+      viewer.view( 'front', 0 );
+      land();
+      viewer.focusPart( 'occipital_bone' );
+      viewer.renderNow(); // the first frame of the flight: its end is on the other side
+      const pick = viewer.viewName();
+      await flight();
+      const f = o.gone = { drag, arrow, pick, events: take() };
+      check( 'view mark: gone after a drag of 80 px, an arrow key and a pick seen from another side (at the flight\'s first frame)',
+        drag === null && arrow === null && pick === null && J( f.events ) === J( [ null, 'front', null, 'front', null ] ), J( f ) );
+    }
+    // during a view's flight: a tap that moves 2 px, with frames drawn while the pointer is down,
+    // keeps the mark (the flight is put back); a drag of 40 px ends it
+    {
+      const slow = async ( pts ) => {
+        const ev = ( type, x, y ) => new PointerEvent( type, { pointerId: 94, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0,
+          buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+        cv.setPointerCapture = cv.releasePointerCapture = () => {};
+        try {
+          cv.dispatchEvent( ev( 'pointerdown', pts[ 0 ][ 0 ], pts[ 0 ][ 1 ] ) );
+          for ( const [ x, y ] of pts.slice( 1 ) ) { cv.dispatchEvent( ev( 'pointermove', x, y ) ); await nextFrame(); }
+          const [ x, y ] = pts[ pts.length - 1 ];
+          cv.dispatchEvent( ev( 'pointerup', x, y ) );
+        } finally { delete cv.setPointerCapture; delete cv.releasePointerCapture; }
+      };
+      const run = async ( pts ) => {
+        viewer.view( 'front', 0 );
+        land();
+        take();
+        viewer.view( 'back' );
+        await wait( 80 );
+        const flying = !! viewer.tween, f0 = viewer.frameCount;
+        await slow( pts );
+        const drawn = viewer.frameCount - f0;
+        await flight();
+        await settle( viewer );
+        return { flying, drawn, name: viewer.viewName(), events: take() };
+      };
+      const f = o.inFlight = { tap: await run( [ [ gx, gy ], [ gx + 1, gy ], [ gx + 2, gy ] ] ), drag: await run( [ [ gx, gy ], [ gx + 10, gy ], [ gx + 20, gy ], [ gx + 30, gy ], [ gx + 40, gy ] ] ) };
+      check( 'view mark: a 2 px tap during the flight keeps it (frames drawn while pressed), a 40 px drag during the flight ends it',
+        f.tap.flying && f.tap.drawn >= 1 && f.tap.name === 'back' && J( f.tap.events ) === J( [ 'back' ] ) && f.drag.flying && f.drag.name === null && J( f.drag.events ) === J( [ 'back', null ] ), J( f ) );
+    }
+
+    // ---- setPartsHidden ----
+    const vis = { n: 0 };
+    viewer.on( 'visibility', () => { vis.n ++; } );
+    const counted = ( fn ) => {
+      const av = viewer.applyVisibility, rf = viewer.reframe;
+      const c = { av: 0, reframe: 0, vis: vis.n };
+      viewer.applyVisibility = function () { c.av ++; return av.apply( this, arguments ); };
+      viewer.reframe = function () { c.reframe ++; return rf.apply( this, arguments ); };
+      try { c.ret = fn(); } finally { delete viewer.applyVisibility; delete viewer.reframe; }
+      c.vis = vis.n - c.vis;
+      return c;
+    };
+    const shown = ( id ) => { const p = viewer.parts.get( id ); return ! p.hidden && p.mesh.visible; };
+    const allIds = manifest.parts.map( ( d ) => d.id );
+    {
+      viewer.reset( 0 );
+      viewer.select( null );
+      land();
+      const three = [ 'nasal_bone_l', 'nasal_bone_r', 'vomer' ];
+      const hide = counted( () => viewer.setPartsHidden( three, true ) );
+      const hidden = three.every( ( id ) => ! shown( id ) ) && viewer.shownCount() === allIds.length - 3;
+      const again = counted( () => viewer.setPartsHidden( three, true ) );
+      const show = counted( () => viewer.setPartsHidden( three, false ) );
+      const f = o.batch = { hide, hidden, again, show, back: three.every( shown ) };
+      check( 'setPartsHidden: three parts in one call, one applyVisibility and one visibility event each way; a call that changes nothing returns false',
+        hide.ret === true && hide.av === 1 && hide.vis === 1 && hidden && again.ret === false && again.av === 0 && again.vis === 0
+        && show.ret === true && show.av === 1 && show.vis === 1 && f.back, J( f ) );
+    }
+    {
+      viewer.select( 'tooth_12' );
+      land();
+      const q1 = allIds.filter( ( id ) => /^tooth_1\d$/.test( id ) );
+      const sel = { n: 0 };
+      viewer.on( 'select', () => { sel.n ++; } );
+      const was = sel.n;
+      const c = counted( () => viewer.setPartsHidden( q1, true ) );
+      const f = o.group = { ...c, parts: q1.length, selected: viewer.selected, cardHidden: $( 'card' ).hidden, selectEvents: sel.n - was, hidden: q1.every( ( id ) => ! shown( id ) ) };
+      check( 'setPartsHidden: hiding a group that holds the selected part deselects it (card closed), one batch',
+        c.ret === true && f.selected === null && f.cardHidden && f.selectEvents === 1 && f.hidden && c.av === 1 && c.vis === 1, J( f ) );
+      viewer.setPartsHidden( q1, false );
+    }
+    {
+      const all = counted( () => viewer.setPartsHidden( allIds, true ) );
+      const allState = viewer.shownCount();
+      viewer.setHidden( allIds.filter( ( id ) => id !== 'frontal_bone' ) );
+      const last = counted( () => viewer.setPartsHidden( [ 'frontal_bone', 'vomer' ], true ) );
+      const f = o.empty = { all, allShownAfter: allState, last, frontalShown: shown( 'frontal_bone' ), vomerHidden: viewer.parts.get( 'vomer' ).hidden };
+      check( 'setPartsHidden: a call that would empty the screen returns false and changes nothing',
+        all.ret === false && all.av === 0 && all.vis === 0 && allState === allIds.length && last.ret === false && last.av === 0 && last.vis === 0 && f.frontalShown && f.vomerHidden, J( f ) );
+    }
+    // while parts are kept and the framing marker is set: re-framed once; the part left alone
+    // and selected is drawn plain; the zoom limit follows; not re-framed once the user moved the camera
+    {
+      const partBox = ( id ) => {
+        const pts = viewer._partPoints( id ), cam = viewer.camera, W = viewer.width, H = viewer.height, v = new THREE.Vector3();
+        cam.updateMatrixWorld();
+        cam.updateProjectionMatrix();
+        let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+        for ( let i = 0; i < pts.length; i += 3 ) {
+          v.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( viewer.root.matrixWorld ).project( cam );
+          const px = ( v.x + 1 ) / 2 * W, py = ( 1 - v.y ) / 2 * H;
+          x0 = Math.min( x0, px ); x1 = Math.max( x1, px ); y0 = Math.min( y0, py ); y1 = Math.max( y1, py );
+        }
+        const ins = viewer.insets, fw = W - ins.left - ins.right, fh = H - ins.top - ins.bottom;
+        return { dx: + ( ( x0 + x1 ) / 2 - ( ins.left + fw / 2 ) ).toFixed( 1 ), dy: + ( ( y0 + y1 ) / 2 - ( ins.top + fh / 2 ) ).toFixed( 1 ) };
+      };
+      viewer.reset( 0 );
+      viewer.select( 'tooth_11' );
+      land();
+      viewer.isolate( 'tooth_11' );
+      land();
+      app.pickFromList( 'tooth_12' );
+      land();
+      app.pickFromList( 'tooth_21' );
+      land();
+      viewer.select( 'tooth_11' );
+      land();
+      const before = { keeping: viewer.keeping, framed: viewer.framed, shown: viewer.shownCount() };
+      const p = viewer.parts.get( 'tooth_11' );
+      const c = counted( () => viewer.setPartsHidden( [ 'tooth_12', 'tooth_21' ], true ) );
+      const flying = !! viewer.tween;
+      land();
+      const b = partBox( 'tooth_11' );
+      const plain = p.mat.uniforms.uBase.value.getHexString() === ( app.state.look === 'coded' ? p.coded : p.natural ).base.getHexString()
+        && p.mat.uniforms.uFx.value === 1 && ! viewer.xray.visible && p.mat.stencilRef === 0;
+      const zoomOk = Math.abs( viewer.controls.minDistance - Math.min( 0.12, viewer._shownRadius() + 0.02 ) ) < 1e-9 && viewer.controls.minDistance < 0.12;
+      const f = o.keptFramed = { before, ...c, flying, box: b, alone: viewer._soloPart(), selected: viewer.selected, plain, zoomOk, framed: viewer.framed };
+      check( 'setPartsHidden: while parts are kept and framed, one re-framing; the part left is centred, drawn plain, zoom limit from it',
+        before.keeping && before.framed && before.shown === 3 && c.ret && c.av === 1 && c.vis === 1 && c.reframe === 1 && flying && f.alone === 'tooth_11'
+        && f.selected === 'tooth_11' && Math.abs( b.dx ) <= 2 && Math.abs( b.dy ) <= 2 && plain && zoomOk && viewer.framed, J( f ) );
+      // the user turns the camera: no re-framing any more
+      viewer.setPartsHidden( [ 'tooth_12', 'tooth_21' ], false );
+      land();
+      gesture( [ [ gx, gy ], [ gx + 10, gy ], [ gx + 20, gy ], [ gx + 30, gy ] ] );
+      await settle( viewer );
+      // (the glide of that drag may still turn the camera a little: the point it turns about is compared)
+      const pos = viewer.controls.target.clone();
+      const c2 = counted( () => viewer.setPartsHidden( [ 'tooth_21' ], true ) );
+      const flying2 = !! viewer.tween;
+      await settle( viewer );
+      const g = o.keptMoved = { keeping: viewer.keeping, framed: viewer.framed, ...c2, flying: flying2, targetMovedMm: r4( viewer.controls.target.distanceTo( pos ) * 1000 ) };
+      check( 'setPartsHidden: no re-framing once the user moved the camera', g.keeping && ! g.framed && c2.ret && c2.vis === 1 && c2.reframe === 0 && ! flying2 && g.targetMovedMm < 1e-3, J( g ) );
+    }
+  } finally {
+    listening = false;
+    viewer.reset( 0 );
+    viewer.select( null );
+    land();
+    await settle( viewer );
+  }
+}
+
+// Stage 1 layout cases: the top bar, the view mark on the buttons, the Display menu, the parts tab
+// and drawer, the tree (groups, counts, tips, dots, eyes, remembered open groups, the fallback),
+// the search, the Escape order, the credits link, the 44 px targets and the new strings. Synthetic
+// events only: real touch and mouse input is checked by the 'layoutinput' scenario of
+// tools/cdp_run.py.
+async function runLayoutCases( app, check, out ) {
+  const { viewer, manifest } = app;
+  const { t, fill, textIn } = await import( './i18n.js' );
+  const { fold } = await import( './tree.js' );
+  const J = JSON.stringify;
+  const $ = ( id ) => document.getElementById( id );
+  const ui = app.tree.ui;
+  const o = out.layout = {};
+  const wide = matchMedia( app.WIDE ).matches;
+  o.wide = wide;
+  const land = () => { viewer._stepTween( Infinity ); viewer._stepOffset( Infinity ); viewer.renderNow(); };
+  const flight = async () => {
+    for ( let i = 0; i < 100 && ( viewer.tween || viewer._offT ); i ++ ) await wait( 30 );
+    await nextFrame();
+  };
+  const rect = ( el ) => el.getBoundingClientRect();
+  const visible = ( el ) => !! el && el.getClientRects().length > 0;
+  const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
+  const setDrawer = async ( open ) => { if ( drawerOpen() !== open ) $( 'parts-tab' ).click(); await nextFrame(); };
+  const search = ( text ) => { const f = $( 'parts-search' ); f.value = text; f.dispatchEvent( new Event( 'input', { bubbles: true } ) ); };
+  const shownRows = () => [ ...ui.rows.keys() ].filter( ( id ) => ui.rowVisible( id ) );
+  const vis = { n: 0 };
+  let listening = true;
+  viewer.on( 'visibility', () => { if ( listening ) vis.n ++; } );
+  const lang0 = app.state.lang;
+  const setLangTo = async ( l ) => { document.querySelector( `#lang-seg button[data-lang="${ l }"]` ).click(); await nextFrame(); };
+  const creditsOk = ( where ) => {
+    const a = $( 'credits-link' ), r = rect( a );
+    const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+    const ok = !! hit && a.contains( hit );
+    ( o.credits ||= {} )[ where ] = ok ? 'link' : ( hit ? hit.id || hit.className || hit.tagName : 'none' );
+    return ok;
+  };
+  const raw = await ( await fetch( 'content/skull_tree.json' ) ).json();
+  try {
+    await app.treeReady;
+    viewer.select( null );
+    viewer.showAll?.();
+    viewer.reset( 0 );
+    land();
+    await setDrawer( false );
+    check( 'credits link reachable (nothing open)', creditsOk( 'none' ), J( o.credits ) );
+
+    // ---- the top bar: one row at 810 px and wider in both languages, nothing cut off ----
+    o.topbar = {};
+    for ( const l of [ 'vi', 'en' ] ) {
+      await setLangTo( l );
+      const bar = $( 'topbar' ), W = document.documentElement.clientWidth;
+      const parts = [ document.querySelector( '#topbar .brand' ), $( 'views' ), $( 'btn-display' ), $( 'lang-seg' ) ].map( rect );
+      const btns = [ ...document.querySelectorAll( '#views button' ) ].map( rect );
+      const f = o.topbar[ l ] = {
+        rows: [ Math.round( Math.max( ...parts.map( ( r ) => r.top ) ) ), Math.round( Math.min( ...parts.map( ( r ) => r.bottom ) ) ) ],
+        viewTops: [ ...new Set( btns.map( ( r ) => Math.round( r.top ) ) ) ], right: Math.round( Math.max( ...parts.map( ( r ) => r.right ) ) ), W,
+        overflow: bar.scrollWidth - bar.clientWidth, height: Math.round( rect( bar ).height ),
+      };
+      const oneRow = f.rows[ 0 ] < f.rows[ 1 ] && f.viewTops.length === 1;
+      check( 'top bar: one row (' + l + '), nothing cut off or outside the window', ( W < 810 || oneRow ) && f.right <= W && f.overflow <= 0
+        && document.documentElement.scrollWidth <= W, J( f ) );
+      // Reset's spoken name and tooltip; its word and the Display button's word: shown wide and
+      // upright from 810 px, icons only under that (upright); the developer's read-out never upright
+      const reset = document.querySelector( '#views .reset' ), shown = ( el ) => el.getClientRects().length > 0 && getComputedStyle( el ).display !== 'none';
+      const g = f.words = { aria: reset.getAttribute( 'aria-label' ), title: reset.title, resetWord: shown( reset.querySelector( '.reset-word' ) ), displayWord: shown( $( 'btn-display' ).querySelector( '.display-word' ) ),
+        displayAria: $( 'btn-display' ).getAttribute( 'aria-label' ), triShown: shown( $( 'tri-count' ) ), dev: document.documentElement.classList.contains( 'dev' ) };
+      const words = wide || W >= 810;
+      check( 'top bar (' + l + '): Reset named "' + t( 'reset_full' ) + '"; the words of Reset and Display ' + ( words ? 'shown' : 'hidden (icons only)' ) + '; the developer read-out ' + ( wide ? 'under the title (dev=1)' : 'hidden upright' ),
+        g.aria === t( 'reset_full' ) && g.title === t( 'reset_full' ) && g.displayAria === t( 'display' ) && g.resetWord === words && g.displayWord === words && ( wide ? g.triShown === g.dev : ! g.triShown ), J( g ) );
+    }
+    await setLangTo( lang0 );
+
+    // ---- the drawer starts closed (unless the address opens it); the tab in the middle of the free height ----
+    {
+      const q = new URLSearchParams( location.search ), asked = q.get( 'drawer' ) === '1' || q.get( 'panel' ) === 'parts';
+      const tab = $( 'parts-tab' ), tr = rect( tab ), bar = rect( $( 'topbar' ) ), corner = rect( $( 'corner' ) );
+      const f = o.tabMiddle = { start: out.startState.drawer, asked, compact: tab.classList.contains( 'compact' ), mid: Math.round( tr.top + tr.height / 2 ), want: Math.round( ( bar.bottom + corner.top ) / 2 ) };
+      check( 'drawer: closed at the start (unless drawer=1 or panel=parts); the tab in the middle of the free height', f.start === asked && ( f.compact || Math.abs( ( tr.top + tr.height / 2 ) - ( bar.bottom + corner.top ) / 2 ) <= 1 ), J( f ) );
+      // touch-action of the panels and the model (section 12)
+      const ta = ( id ) => getComputedStyle( $( id ) ).touchAction;
+      const g = o.touchAction = { tree: ta( 'parts-tree' ), body: ta( 'card-body' ), menu: ta( 'display-menu' ), view: ta( 'view' ), tab: ta( 'parts-tab' ), handle: ta( 'sheet-handle' ) };
+      check( 'touch-action: the tree, the card body and the Display menu pan-y; the model and the tab none' + ( wide ? '' : '; the sheet\'s handle none' ),
+        g.tree === 'pan-y' && g.body === 'pan-y' && g.menu === 'pan-y' && g.view === 'none' && g.tab === 'none' && ( wide || g.handle === 'none' ), J( g ) );
+    }
+
+    // ---- the view mark drawn on the buttons (aria-pressed), Reset never ----
+    {
+      const pressed = () => [ ...document.querySelectorAll( '#views button' ) ].filter( ( b ) => b.getAttribute( 'aria-pressed' ) === 'true' ).map( ( b ) => b.dataset.view );
+      const f = o.viewButtons = { atStart: out.viewMarkAtStart, after: {} };
+      const want = out.viewNameAtStart ? [ out.viewNameAtStart ] : [];
+      let ok = J( out.viewMarkAtStart ) === J( want );
+      for ( const name of [ 'front', 'back', 'right', 'left', 'top', 'below' ] ) {
+        document.querySelector( `#views button[data-view="${ name }"]` ).click();
+        const now = pressed();
+        await flight();
+        f.after[ name ] = [ now, pressed() ];
+        ok = ok && J( now ) === J( [ name ] ) && J( pressed() ) === J( [ name ] );
+      }
+      document.querySelector( '#views button.reset' ).click();
+      f.reset = [ pressed(), document.querySelector( '#views button.reset' ).getAttribute( 'aria-pressed' ) ];
+      await flight();
+      f.afterReset = pressed();
+      check( 'view buttons: the marked view pressed (from the press, after the flight; the address view= at the start), Reset never',
+        ok && ! f.reset[ 0 ].length && f.reset[ 1 ] !== 'true' && ! f.afterReset.length, J( f ) );
+    }
+
+    // ---- the Display menu ----
+    {
+      const menu = $( 'display-menu' ), btn = $( 'btn-display' );
+      const f = o.menu = {};
+      btn.click();
+      await nextFrame();
+      const mr = rect( menu ), br = rect( btn ), W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+      f.open = { hidden: menu.hidden, expanded: btn.getAttribute( 'aria-expanded' ), controls: btn.getAttribute( 'aria-controls' ), box: [ mr.left, mr.top, mr.right, mr.bottom ].map( Math.round ), btnRight: Math.round( br.right ) };
+      check( 'menu: the button opens it under itself, right-aligned, at most 320 px wide, on screen', ! menu.hidden && f.open.expanded === 'true' && f.open.controls === 'display-menu'
+        && mr.width <= 320.5 && mr.left >= 0 && mr.right <= W + 0.5 && mr.bottom <= H + 0.5 && mr.top >= br.bottom - 0.5 && ( Math.abs( mr.right - br.right ) <= 1 || mr.right >= W - 9 ), J( f.open ) );
+      // its rows, in order, each at least 44 px; the picture view was dropped, so no row for it
+      const rows = [ ...menu.querySelectorAll( '.menu-row, .menu-link' ) ].filter( visible );
+      f.rows = rows.map( ( r ) => [ r.id || r.className, Math.round( rect( r ).height ) ] );
+      f.pictureRow = !! $( 'menu-pictures' );
+      const targets = [ ...menu.querySelectorAll( 'button, a' ) ].filter( visible );
+      check( 'menu: colouring, outlines, background, credits (no picture row); rows and their controls at least 44 px',
+        rows.length >= 4 && rows.every( ( r ) => rect( r ).height >= 43.5 ) && targets.every( ( b ) => rect( b ).height >= 43.5 )
+        && ! f.pictureRow && $( 'menu-credits' ).getAttribute( 'href' ) === 'credits.html'
+        && menu.getAttribute( 'aria-label' ) === t( 'display_menu' ), J( f ) );
+      check( 'credits link reachable (menu open)', creditsOk( 'menu' ), J( o.credits ) );
+      // each setting changes and the menu stays open
+      const s0 = { look: app.state.look, outlines: app.state.outlines, theme: app.state.theme };
+      document.querySelector( `#look-seg button:not([data-look="${ s0.look }"])` ).click();
+      const look1 = app.state.look, open1 = ! menu.hidden;
+      $( 'btn-outlines' ).click();
+      const out1 = app.state.outlines, open2 = ! menu.hidden;
+      document.querySelector( `#theme-seg button:not([data-theme="${ s0.theme }"])` ).click();
+      const theme1 = app.state.theme, open3 = ! menu.hidden;
+      f.settings = { s0, look1, out1, theme1, open: [ open1, open2, open3 ], saved: JSON.parse( app.savedSettings || '{}' ) };
+      check( 'menu: each setting changes (and is saved as before) and the menu stays open', look1 !== s0.look && out1 !== s0.outlines && theme1 !== s0.theme && open1 && open2 && open3
+        && f.settings.saved.look === look1 && f.settings.saved.outlines === out1 && f.settings.saved.theme === theme1, J( f.settings ) );
+      document.querySelector( `#look-seg button[data-look="${ s0.look }"]` ).click();
+      $( 'btn-outlines' ).click();
+      document.querySelector( `#theme-seg button[data-theme="${ s0.theme }"]` ).click();
+      // Escape closes; the button closes; a change of the window's size closes
+      window.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
+      const esc = menu.hidden && btn.getAttribute( 'aria-expanded' ) === 'false';
+      btn.click();
+      btn.click();
+      const byButton = menu.hidden;
+      btn.click();
+      window.dispatchEvent( new Event( 'resize' ) );
+      const byResize = menu.hidden;
+      f.close = { esc, byButton, byResize };
+      check( 'menu: closed by Escape, by its button and by a change of the window size', esc && byButton && byResize, J( f.close ) );
+
+      // the outside press: closes only (no pick, no turn, no card closed, no control pressed), the
+      // click after it swallowed; the credits link closes it and works
+      viewer.select( 'frontal_bone' );
+      land();
+      await nextFrame();
+      const cv = viewer.canvas, cr = rect( cv );
+      const seen = { canvas: 0, clicks: 0, cardClose: 0 };
+      const onCanvas = () => { seen.canvas ++; };
+      const onClick = () => { seen.clicks ++; };
+      cv.addEventListener( 'pointerdown', onCanvas );
+      window.addEventListener( 'click', onClick );
+      const pe = ( type, x, y ) => new PointerEvent( type, { pointerId: 71, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+      const q0 = viewer.camera.quaternion.clone(), closed0 = app.menu.closedByPress;
+      try {
+        btn.click();
+        seen.clicks = 0; // (the click that opened it)
+        const x = cr.left + cr.width / 2, y = cr.top + cr.height / 2;
+        const down = pe( 'pointerdown', x, y );
+        cv.dispatchEvent( down );
+        cv.dispatchEvent( pe( 'pointerup', x, y ) );
+        cv.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true, clientX: x, clientY: y } ) );
+        await nextFrame();
+        f.outside = { closed: menu.hidden, canvasSaw: seen.canvas, prevented: down.defaultPrevented, clicksSeen: seen.clicks, selected: viewer.selected, card: ! $( 'card' ).hidden,
+          turned: + viewer.camera.quaternion.angleTo( q0 ).toFixed( 5 ), closedByPress: app.menu.closedByPress - closed0 };
+        // on the card's X: the card stays open
+        btn.click();
+        const xr = rect( $( 'card-close' ) );
+        $( 'card-close' ).dispatchEvent( pe( 'pointerdown', xr.left + 5, xr.top + 5 ) );
+        $( 'card-close' ).dispatchEvent( pe( 'pointerup', xr.left + 5, xr.top + 5 ) );
+        $( 'card-close' ).click();
+        f.outsideX = { closed: menu.hidden, selected: viewer.selected, card: ! $( 'card' ).hidden };
+        // on a view button: no flight, no mark
+        btn.click();
+        const vb = document.querySelector( '#views button[data-view="back"]' ), vr = rect( vb );
+        vb.dispatchEvent( pe( 'pointerdown', vr.left + 5, vr.top + 5 ) );
+        vb.dispatchEvent( pe( 'pointerup', vr.left + 5, vr.top + 5 ) );
+        vb.click();
+        f.outsideView = { closed: menu.hidden, flying: !! viewer.tween, pressed: vb.getAttribute( 'aria-pressed' ) };
+        // a press with no click after it: a click 100 ms after its pointerup is still swallowed;
+        // the swallow ends 400 ms after the pointerup: a later click works again
+        const pressOnly = () => {
+          btn.click();
+          cv.dispatchEvent( pe( 'pointerdown', cr.left + 30, cr.top + cr.height - 30 ) );
+          cv.dispatchEvent( pe( 'pointerup', cr.left + 30, cr.top + cr.height - 30 ) );
+        };
+        pressOnly();
+        await wait( 100 );
+        let before = seen.clicks;
+        document.body.click();
+        f.within400 = seen.clicks - before;
+        pressOnly();
+        await wait( 450 );
+        before = seen.clicks;
+        document.body.click();
+        f.afterSwallow = seen.clicks - before;
+        // the next press ends the swallowing at once: a click right after it is not lost
+        pressOnly();
+        document.body.dispatchEvent( pe( 'pointerdown', 5, 5 ) );
+        before = seen.clicks;
+        document.body.click();
+        f.afterNextDown = seen.clicks - before;
+        document.body.dispatchEvent( pe( 'pointerup', 5, 5 ) );
+        // the credits link: closes the menu, the press is not stopped
+        btn.click();
+        const lr = rect( $( 'credits-link' ) );
+        const cd = pe( 'pointerdown', lr.left + 5, lr.top + 5 );
+        $( 'credits-link' ).dispatchEvent( cd );
+        f.credits = { closed: menu.hidden, prevented: cd.defaultPrevented, closedByPress: app.menu.closedByPress - closed0 };
+        $( 'credits-link' ).dispatchEvent( pe( 'pointerup', lr.left + 5, lr.top + 5 ) );
+      } finally {
+        cv.removeEventListener( 'pointerdown', onCanvas );
+        window.removeEventListener( 'click', onClick );
+      }
+      check( 'menu: an outside press on the model only closes it (the model gets no press, no pick, the click swallowed)',
+        f.outside.closed && f.outside.canvasSaw === 0 && f.outside.prevented && f.outside.clicksSeen === 0 && f.outside.selected === 'frontal_bone' && f.outside.card
+        && f.outside.turned === 0 && f.outside.closedByPress === 1, J( f.outside ) );
+      check( 'menu: an outside press on the card\'s X or a view button only closes it', f.outsideX.closed && f.outsideX.selected === 'frontal_bone' && f.outsideX.card
+        && f.outsideView.closed && ! f.outsideView.flying && f.outsideView.pressed !== 'true', J( [ f.outsideX, f.outsideView ] ) );
+      check( 'menu: the swallowed click ends 400 ms after the pointerup, or at once at the next press', f.within400 === 0 && f.afterSwallow === 1 && f.afterNextDown === 1,
+        J( [ f.within400, f.afterSwallow, f.afterNextDown ] ) );
+      check( 'menu: a press on the corner\'s credits link closes it and is not stopped', f.credits.closed && ! f.credits.prevented && f.credits.closedByPress === 6, J( f.credits ) );
+      viewer.select( null );
+      land();
+    }
+
+    // ---- the tab and the drawer ----
+    {
+      const tab = $( 'parts-tab' ), drawer = $( 'parts-drawer' ), f = o.drawer = {};
+      const dw = wide ? ( document.documentElement.clientWidth > 1180 ? 320 : 300 ) : Math.min( 320, Math.floor( document.documentElement.clientWidth * 0.85 ) );
+      viewer.reset( 0 );
+      land();
+      const ins0 = { ...viewer.insets };
+      await setDrawer( true );
+      await flight();
+      const dr = rect( drawer ), tr = rect( tab ), cr = rect( $( 'corner' ) ), br = rect( $( 'topbar' ) );
+      f.open = { width: Math.round( dr.width ), dw, top: Math.round( dr.top ), barB: Math.round( br.bottom ), bottom: Math.round( dr.bottom ), cornerTop: Math.round( cr.top ),
+        tab: [ tr.left, tr.top, tr.width, tr.height ].map( Math.round ), drawerRight: Math.round( dr.right ), expanded: tab.getAttribute( 'aria-expanded' ), controls: tab.getAttribute( 'aria-controls' ),
+        label: tab.getAttribute( 'aria-label' ), left: viewer.insets.left, left0: ins0.left };
+      check( 'drawer: opened by the tab; its width; from under the top bar to 6 px above the corner row; the tab on its right edge',
+        Math.abs( dr.width - dw ) <= 1 && dr.top >= br.bottom - 0.5 && Math.abs( ( cr.top - 6 ) - dr.bottom ) <= 1.5 && Math.abs( tr.left - ( dr.right - 1 ) ) <= 1.5
+        && f.open.expanded === 'true' && f.open.controls === 'parts-drawer' && f.open.label === t( 'parts_close' ), J( f.open ) );
+      // wide: the free area starts right of the drawer and its tab; upright: opening moves nothing
+      check( wide ? 'drawer (wide): left inset = drawer + tab + 6 while open' : 'drawer (upright): opening it moves nothing (left inset 0)',
+        wide ? Math.abs( viewer.insets.left - ( dw + 54 ) ) <= 0.5 && ins0.left === 0 : viewer.insets.left === 0, J( f.open ) );
+      check( 'credits link reachable (drawer open)', creditsOk( 'drawer' ), J( o.credits ) );
+      // upright: a framing that starts while the drawer is open frames right of it, until it closes
+      if ( ! wide ) {
+        document.querySelector( '#views button[data-view="front"]' ).click();
+        const leftAfterView = viewer.insets.left;
+        await flight();
+        f.upright = { leftAfterView };
+        await setDrawer( false );
+        f.upright.leftClosed = viewer.insets.left;
+        check( 'drawer (upright): a view pressed while it is open frames right of it; closed, the inset is 0 again',
+          Math.abs( leftAfterView - ( dw + 54 ) ) <= 0.5 && f.upright.leftClosed === 0, J( f.upright ) );
+        await setDrawer( true );
+      }
+      // wide: a picked part is framed again in the new free area when the drawer opens or closes
+      {
+        await setDrawer( false );
+        app.pickFromList( 'zygomatic_bone_l' );
+        await flight();
+        await settle( viewer );
+        await setDrawer( true );
+        await flight();
+        await settle( viewer );
+        const b = outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
+        f.reframed = { box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), ins: [ ins.left, ins.top, ins.right, ins.bottom ].map( Math.round ), W, H,
+          drawerBottom: Math.round( rect( drawer ).bottom ), cardTop: $( 'card' ).offsetTop + Math.round( rect( $( 'app' ) ).top ) };
+        // upright with the card open, the drawer stops 6 px above the card's top
+        check( 'drawer (upright): with the card open it ends above the card', wide || f.reframed.drawerBottom <= f.reframed.cardTop - 5, J( f.reframed ) );
+        check( 'drawer: a picked part stays framed in the free area when it opens (whole skull inside, clear of the drawer when wide)',
+          b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1 && ( ! wide || ins.left > dw ), J( f.reframed ) );
+        check( 'credits link reachable (drawer and card open)', creditsOk( 'drawerCard' ), J( o.credits ) );
+        viewer.select( null );
+        land();
+      }
+      // the X closes; a drag that starts on the tab does not open it
+      $( 'drawer-close' ).click();
+      const byX = ! drawerOpen();
+      const pe = ( type, x, y ) => new PointerEvent( type, { pointerId: 72, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+      const tr2 = rect( tab ), x = tr2.left + 20, y = tr2.top + 40;
+      tab.dispatchEvent( pe( 'pointerdown', x, y ) );
+      tab.dispatchEvent( pe( 'pointermove', x + 30, y ) );
+      tab.dispatchEvent( pe( 'pointerup', x + 30, y ) );
+      tab.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true, detail: 1, clientX: x + 30, clientY: y } ) );
+      const afterDrag = drawerOpen();
+      tab.dispatchEvent( pe( 'pointerdown', x, y ) );
+      tab.dispatchEvent( pe( 'pointerup', x + 4, y + 3 ) );
+      tab.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true, detail: 1, clientX: x + 4, clientY: y + 3 } ) );
+      const afterTap = drawerOpen();
+      f.closeAndTap = { byX, afterDrag, afterTap, labelClosed: null };
+      await setDrawer( false );
+      f.closeAndTap.labelClosed = tab.getAttribute( 'aria-label' );
+      check( 'drawer: the X closes it; the tab acts on a tap (within 10 px), not on a drag', byX && ! afterDrag && afterTap && f.closeAndTap.labelClosed === t( 'parts_open' ), J( f.closeAndTap ) );
+      // the tab: 48 x 148 (compact 48 x 100 under 172 px of free height), in the middle of the free height
+      const tr3 = rect( tab ), free = rect( $( 'corner' ) ).top - rect( $( 'topbar' ) ).bottom;
+      f.tab = { box: [ tr3.left, tr3.top, tr3.width, tr3.height ].map( Math.round ), free: Math.round( free ), compact: tab.classList.contains( 'compact' ) };
+      check( 'tab: 48 x 148 at the left edge (compact 48 x 100 when the free height is under 172 px), the count "' + manifest.parts.length + '"',
+        tr3.left <= 0.5 && Math.abs( tr3.width - 48 ) <= 1 && Math.abs( tr3.height - ( f.tab.compact ? 100 : 148 ) ) <= 1 && f.tab.compact === ( free < 172 )
+        && $( 'parts-count' ).textContent === String( manifest.parts.length ), J( f.tab ) );
+    }
+
+    // ---- the tree ----
+    {
+      const f = o.tree = {};
+      await setDrawer( true );
+      viewer.select( null );
+      ui.userOpen.clear();
+      ui.autoOpen.clear();
+      ui._applyOpen();
+      const top = [ ...$( 'parts-tree' ).children ].filter( visible ).map( ( e ) => e.dataset.gid || e.dataset.id );
+      const closed = [ ...ui.groups.values() ].every( ( g ) => g.kids.hidden );
+      f.first = { top, closed };
+      check( 'tree: first visit, four rows (cranial, facial, the hyoid as a part row, teeth), every group closed', J( top ) === J( [ 'cranial', 'facial', 'hyoid_bone', 'teeth' ] ) && closed, J( f.first ) );
+      // the rows are built once, when the file arrives (no flat list built first); with drawer=1 or
+      // panel=parts the drawer opens before the file can be in, so twice there
+      {
+        const q = new URLSearchParams( location.search ), asked = q.get( 'drawer' ) === '1' || q.get( 'panel' ) === 'parts';
+        f.builds = { atStart: out.treeBuildsAtStart, asked };
+        check( 'tree: its rows built once on a plain visit (no flat list first)', asked ? f.builds.atStart <= 2 : f.builds.atStart === 1, J( f.builds ) );
+      }
+      const cnt = ( gid ) => ui.groups.get( gid ).cnt.textContent;
+      f.counts = { cranial: cnt( 'cranial' ), facial: cnt( 'facial' ), teeth: cnt( 'teeth' ), q1: cnt( 'teeth_q1' ) };
+      check( 'tree: group counts', J( f.counts ) === J( { cranial: '8', facial: '14', teeth: '28', q1: '7' } ), J( f.counts ) );
+      // colour dots: the part's colour
+      const toRgb = ( c ) => { const d = document.createElement( 'span' ); d.style.color = c; document.body.append( d ); const s = getComputedStyle( d ).color; d.remove(); return s; };
+      const badDots = manifest.parts.filter( ( p ) => getComputedStyle( ui.rows.get( p.id ).el.querySelector( '.dot' ) ).backgroundColor !== toRgb( p.color ) ).map( ( p ) => p.id );
+      check( 'tree: every part row has its colour dot', ! badDots.length, badDots.join( ',' ) );
+      // the user's own tap on a chevron opens a group and is remembered; a selection opens groups but is not remembered
+      ui.groups.get( 'cranial' ).chev.click();
+      const saved1 = JSON.parse( app.savedSettings || '{}' ).open;
+      const tipFirst = ui.groups.get( 'cranial' ).kids.firstElementChild?.classList.contains( 'tr-tip' );
+      const text1 = app.savedSettings;
+      viewer.select( 'tooth_36' );
+      land();
+      const auto = { teeth: ui.isOpen( 'teeth' ), q3: ui.isOpen( 'teeth_q3' ), on: ui.rows.get( 'tooth_36' ).el.classList.contains( 'on' ), pressed: ui.rows.get( 'tooth_36' ).name.getAttribute( 'aria-pressed' ) };
+      f.open = { saved1, tipFirst, auto, unchanged: app.savedSettings === text1 };
+      // the remembered groups come back when the tree is built again (unknown ids left out)
+      ui.build( ui.data, [ 'cranial', 'nope' ] );
+      f.open.rebuilt = [ ...ui.userOpen ];
+      ui.groups.get( 'cranial' ).nm.click();
+      f.open.saved2 = JSON.parse( app.savedSettings || '{}' ).open;
+      check( 'tree: a chevron tap opens the group (its class tip first) and is remembered; the selected row is filled and its groups open, not remembered; unknown ids left out',
+        J( saved1 ) === J( { skull: [ 'cranial' ] } ) && tipFirst && auto.teeth && auto.q3 && auto.on && auto.pressed === 'true' && f.open.unchanged
+        && J( f.open.rebuilt ) === J( [ 'cranial' ] ) && J( f.open.saved2 ) === J( { skull: [] } ), J( f.open ) );
+      viewer.select( null );
+      land();
+      // an eye on a part: one batch, the row struck through, the counts follow; again: shown
+      const row = ui.rows.get( 'nasal_bone_l' );
+      let n0 = vis.n;
+      row.eye.click();
+      const st = getComputedStyle( row.name.querySelector( '.nm' ) );
+      f.eyePart = { events: vis.n - n0, hidden: viewer.parts.get( 'nasal_bone_l' ).hidden, cls: row.el.classList.contains( 'is-hidden' ), strike: st.textDecorationLine,
+        tag: row.name.querySelector( '.tag' ).textContent === t( 'hidden' ), label: row.eye.getAttribute( 'aria-label' ).startsWith( fill( t( 'eye_show' ), { name: '' } ).trim().split( ' ' )[ 0 ] ),
+        state: row.eye.dataset.state, group: cnt( 'facial' ), groupEye: ui.groups.get( 'facial' ).eye.dataset.state, tab: $( 'parts-count' ).textContent };
+      n0 = vis.n;
+      row.eye.click();
+      f.eyePart.back = { events: vis.n - n0, hidden: viewer.parts.get( 'nasal_bone_l' ).hidden, group: cnt( 'facial' ) };
+      const total = manifest.parts.length;
+      check( 'tree: an eye on a part hides it in one batch (struck through, crossed eye, "hidden"), counts 13/14 and ' + ( total - 1 ) + '/' + total + '; again shows it',
+        f.eyePart.events === 1 && f.eyePart.hidden && f.eyePart.cls && /line-through/.test( f.eyePart.strike ) && f.eyePart.tag && f.eyePart.state === 'off'
+        && f.eyePart.group === '13/14' && f.eyePart.groupEye === 'half' && f.eyePart.tab === ( total - 1 ) + '/' + total
+        && f.eyePart.back.events === 1 && ! f.eyePart.back.hidden && f.eyePart.back.group === '14', J( f.eyePart ) );
+      // an eye on a group: the whole group in one batch, then all back
+      const teeth = ui.groups.get( 'teeth' );
+      n0 = vis.n;
+      teeth.eye.click();
+      f.eyeGroup = { events: vis.n - n0, hidden: teeth.parts.filter( ( id ) => viewer.parts.get( id ).hidden ).length, count: cnt( 'teeth' ), state: teeth.eye.dataset.state };
+      n0 = vis.n;
+      teeth.eye.click();
+      f.eyeGroup.back = { events: vis.n - n0, hidden: teeth.parts.filter( ( id ) => viewer.parts.get( id ).hidden ).length, state: teeth.eye.dataset.state };
+      check( 'tree: an eye on a group hides the whole group in one batch (0/28, crossed), again shows it all',
+        f.eyeGroup.events === 1 && f.eyeGroup.hidden === 28 && f.eyeGroup.count === '0/28' && f.eyeGroup.state === 'off'
+        && f.eyeGroup.back.events === 1 && f.eyeGroup.back.hidden === 0 && f.eyeGroup.back.state === 'on', J( f.eyeGroup ) );
+      // the selected part hidden by an eye: its card closes
+      viewer.select( 'vomer' );
+      land();
+      ui.rows.get( 'vomer' ).eye.click();
+      f.eyeSelected = { selected: viewer.selected, card: $( 'card' ).hidden };
+      ui.rows.get( 'vomer' ).eye.click();
+      check( 'tree: hiding the selected part with its eye closes its card', f.eyeSelected.selected === null && f.eyeSelected.card, J( f.eyeSelected ) );
+      // no eye can empty the screen
+      viewer.setHidden( manifest.parts.map( ( p ) => p.id ).filter( ( id ) => id !== 'frontal_bone' ) );
+      ui.refresh();
+      f.lastShown = { part: ui.rows.get( 'frontal_bone' ).eye.disabled, cranial: ui.groups.get( 'cranial' ).eye.disabled, facial: ui.groups.get( 'facial' ).eye.disabled, other: ui.rows.get( 'vomer' ).eye.disabled };
+      n0 = vis.n;
+      ui.rows.get( 'frontal_bone' ).eye.click(); // disabled: nothing happens
+      ui.groups.get( 'cranial' ).eye.click();
+      f.lastShown.events = vis.n - n0;
+      f.lastShown.shown = viewer.shownCount();
+      viewer.setHidden( [] );
+      ui.refresh();
+      check( 'tree: the eye of the last part shown and of a group holding every shown part are disabled (the screen never empties)',
+        f.lastShown.part && f.lastShown.cranial && ! f.lastShown.facial && ! f.lastShown.other && f.lastShown.events === 0 && f.lastShown.shown >= 1, J( f.lastShown ) );
+      // names in the drawer's width (300 or 320 px): with only teeth 35, 36 and 37 kept (every other
+      // row struck through) no part name takes more than 2 lines; a group's tooth range, "(21–27)",
+      // never breaks inside (its own nowrap span, on one line)
+      {
+        const keep = [ 'tooth_35', 'tooth_36', 'tooth_37' ];
+        viewer.setHidden( manifest.parts.map( ( p ) => p.id ).filter( ( id ) => ! keep.includes( id ) ) );
+        ui.refresh();
+        ui.userOpen = new Set( ui.groups.keys() );
+        ui._applyOpen();
+        await nextFrame();
+        const lines = ( el ) => Math.round( rect( el ).height / parseFloat( getComputedStyle( el ).lineHeight ) );
+        const tall = [ ...ui.rows.values() ].filter( ( r ) => visible( r.el ) ).map( ( r ) => [ r.part.id, lines( r.name.querySelector( '.nm' ) ) ] ).filter( ( x ) => x[ 1 ] > 2 );
+        const spans = [ ...$( 'parts-tree' ).querySelectorAll( '.tr-group .nm .nowrap' ) ].filter( visible );
+        const broken = spans.filter( ( s ) => getComputedStyle( s ).whiteSpace !== 'nowrap' || s.getClientRects().length !== 1 || ! /^\([^()]+\)$/.test( s.textContent ) ).map( ( s ) => s.textContent );
+        // the word "hidden" of a struck-through row: spoken (in the row's name), never drawn
+        const hiddenRows = [ ...ui.rows.values() ].filter( ( r ) => visible( r.el ) && ! keep.includes( r.part.id ) );
+        const drawn = hiddenRows.filter( ( r ) => { const b = rect( r.name.querySelector( '.tag' ) ); return b.width > 1 || b.height > 1; } ).map( ( r ) => r.part.id );
+        const unspoken = hiddenRows.filter( ( r ) => r.name.querySelector( '.tag' ).textContent !== t( 'hidden' ) || ! r.name.textContent.includes( t( 'hidden' ) ) ).map( ( r ) => r.part.id );
+        const g = f.names = { drawer: Math.round( rect( $( 'parts-drawer' ) ).width ), rows: [ ...ui.rows.values() ].filter( ( r ) => visible( r.el ) ).length, tall, ranges: spans.length, broken,
+          hiddenRows: hiddenRows.length, drawn: drawn.slice( 0, 5 ), unspoken: unspoken.slice( 0, 5 ) };
+        viewer.setHidden( [] );
+        ui.refresh();
+        ui.userOpen = new Set();
+        ui._applyOpen();
+        check( 'tree: with three teeth kept, no part name over 2 lines; every group\'s tooth range on one line (4 ranges)',
+          g.rows === manifest.parts.length && ! tall.length && g.ranges === 4 && ! broken.length, J( g ) );
+        check( 'tree: the word "' + t( 'hidden' ) + '" of a hidden row is spoken only (in the row\'s name, its box at most 1 x 1 px)',
+          g.hiddenRows === manifest.parts.length - keep.length && ! drawn.length && ! unspoken.length, J( g ) );
+      }
+      // the fallback: a wrong tree file gives one flat group per class, never an empty tree
+      // an unknown id in place of a part (the count of parts is right)
+      // (the page warns on the console for each wrong file: those two warnings are this case's
+      // own, so they are caught here and counted instead of reaching the console)
+      const swapped = JSON.parse( JSON.stringify( raw ).replace( '"frontal_bone"', '"nope"' ) );
+      const warnOwn = console.warn, warned = [];
+      console.warn = ( ...a ) => { warned.push( a.join( ' ' ) ); };
+      let bad;
+      try {
+        f.unknownId = app.tree.build( swapped ).fallback;
+        bad = app.tree.build( { version: 1, section: { id: 'skull' }, nodes: [ { id: 'x', vi: 'a', en: 'b', parts: [ 'frontal_bone', 'nope' ] } ] } );
+      } finally { console.warn = warnOwn; }
+      // a tap on a chevron of the flat list never writes over the remembered open groups
+      {
+        const text0 = app.savedSettings, g0 = [ ...ui.groups.values() ][ 0 ];
+        g0.chev.click();
+        f.fallbackTap = { opened: ui.isOpen( g0.node.id ), saved: app.savedSettings === text0 };
+        g0.chev.click();
+        f.fallbackTap.savedAfterTwo = app.savedSettings === text0;
+        check( 'tree: the flat list (a wrong tree file): a chevron tap opens its group and saves nothing', f.fallbackTap.opened && f.fallbackTap.saved && f.fallbackTap.savedAfterTwo, J( f.fallbackTap ) );
+      }
+      f.warned = warned.length === 2 && warned.every( ( w ) => /^parts tree: the file does not match/.test( w ) );
+      const classes = new Set( manifest.parts.map( ( p ) => p.class ) );
+      f.fallback = { fallback: bad.fallback, groups: bad.groups.length, classes: classes.size, rows: ui.rows.size, flat: bad.groups.every( ( g ) => g.children.every( ( c ) => c.kind === 'part' ) ) };
+      const none = app.tree.build( null );
+      f.fallback.none = none.fallback;
+      const good = app.tree.build( raw );
+      f.fallback.good = ! good.fallback && good.groups.length === 4;
+      check( 'tree: a wrong or missing tree file gives one flat group per class (all parts); the real file builds the tree again',
+        f.unknownId && f.warned && f.fallback.fallback && f.fallback.groups === classes.size && f.fallback.rows === manifest.parts.length && f.fallback.flat && f.fallback.none && f.fallback.good, J( f.fallback ) );
+      // a group the user closed stays closed when the page refreshes the selection quietly (a
+      // language switch), even when it holds the selected part
+      {
+        viewer.select( 'vomer' );
+        land();
+        const opened = ui.isOpen( 'facial' );
+        ui.groups.get( 'facial' ).chev.click();
+        const closed = ui.groups.get( 'facial' ).kids.hidden;
+        await setLangTo( lang0 === 'vi' ? 'en' : 'vi' );
+        const afterLang = ui.groups.get( 'facial' ).kids.hidden;
+        await setLangTo( lang0 );
+        const afterBack = ui.groups.get( 'facial' ).kids.hidden;
+        f.closedByUser = { opened, closed, afterLang, afterBack };
+        check( 'tree: a group closed by the user that holds the selected part stays closed over a language switch', opened && closed && afterLang && afterBack, J( f.closedByUser ) );
+        ui.userOpen = new Set();
+        ui.autoOpen.clear();
+        ui._applyOpen();
+        viewer.select( null );
+        land();
+      }
+      // 44 px targets in the drawer
+      ui.userOpen = new Set( [ 'cranial', 'teeth', 'teeth_q1' ] );
+      ui._applyOpen();
+      const small = [ ...$( 'parts-drawer' ).querySelectorAll( 'button, .tr, input' ) ].filter( visible ).filter( ( e ) => {
+        const r = rect( e );
+        if ( e.matches( '.part-name, .tr' ) ) return r.height < 43.5;
+        if ( e.matches( 'input' ) ) return r.height < 43.5;
+        if ( e.matches( '.tip-toggle' ) ) return false; // the tip's "more" works as in the old list
+        return r.height < 43.5 || r.width < 43.5;
+      } ).map( ( e ) => ( e.className || e.id ) + ' ' + Math.round( rect( e ).width ) + 'x' + Math.round( rect( e ).height ) );
+      check( 'drawer: rows, chevrons, eyes, the X and the field at least 44 px', ! small.length, small.slice( 0, 6 ).join( '; ' ) );
+      ui.userOpen = new Set();
+      ui._applyOpen();
+    }
+
+    // ---- search ----
+    {
+      const f = o.search = {};
+      const field = $( 'parts-search' );
+      const cs = getComputedStyle( field );
+      f.field = { font: parseFloat( cs.fontSize ), inputmode: field.getAttribute( 'inputmode' ), ac: field.getAttribute( 'autocomplete' ), cap: field.getAttribute( 'autocapitalize' ),
+        corr: field.getAttribute( 'autocorrect' ), spell: field.getAttribute( 'spellcheck' ), label: !! document.querySelector( 'label[for="parts-search"]' ), ph: field.placeholder === t( 'search_placeholder' ) };
+      check( 'search field: 16 px or more, a label, inputmode search, no autocomplete, autocapitalize, autocorrect or spellcheck',
+        f.field.font >= 16 && f.field.inputmode === 'search' && f.field.ac === 'off' && f.field.cap === 'off' && f.field.corr === 'off' && f.field.spell === 'false' && f.field.label && f.field.ph, J( f.field ) );
+      const p = manifest.parts.find( ( x ) => x.id === 'frontal_bone' );
+      const withD = manifest.parts.find( ( x ) => /[\u0111\u0110]/.test( x.vi ) );
+      // the name with its tone marks and the d with stroke taken off here, not by the page's own fold
+      const plainD = withD ? withD.vi.normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /[\u0111\u0110]/g, 'd' ) : '';
+      const res = {};
+      const q = ( key, text ) => { search( text ); res[ key ] = shownRows(); return res[ key ]; };
+      q( 'tones', p.vi );
+      q( 'noTones', fold( p.vi ) );
+      q( 'upper', fold( p.vi ).toUpperCase() );
+      if ( withD ) { q( 'd', withD.vi ); q( 'dFolded', plainD ); }
+      const words = p.en.toLowerCase().split( /\s+/ );
+      q( 'twoWords', words.slice().reverse().join( '  ' ) );
+      q( 'plain', p.en.toLowerCase() );
+      q( 'trailing', p.en.toLowerCase() + ' ' );
+      q( 'tooth37', '37' );
+      q( 'digit3', '3' );
+      const want3 = manifest.parts.filter( ( x ) => x.fdi && String( x.fdi ).includes( '3' ) ).map( ( x ) => x.id ).sort();
+      f.res = { tones: res.tones, noTones: res.noTones, upper: res.upper, d: withD ? [ withD.id, res.d, res.dFolded ] : 'no part name with d-stroke', twoWords: res.twoWords, trailing: res.trailing.length, tooth37: res.tooth37, digit3: res.digit3.length };
+      check( 'search: with and without tone marks, any case, the d with stroke', res.tones.includes( 'frontal_bone' ) && J( res.noTones ) === J( res.tones ) && J( res.upper ) === J( res.tones )
+        && ( ! withD || ( res.d.includes( withD.id ) && J( res.dFolded ) === J( res.d ) ) ), J( f.res ) );
+      check( 'search: two words in any order; a trailing space changes nothing', res.twoWords.includes( 'frontal_bone' ) && J( res.trailing ) === J( res.plain ), J( f.res ) );
+      check( 'search: "37" shows tooth 37 alone; "3" every tooth whose number holds a 3', J( res.tooth37 ) === J( [ 'tooth_37' ] ) && J( res.digit3.slice().sort() ) === J( want3 ), J( f.res ) );
+      // a group's name shows all its parts; group rows are plain headings (no eye; a tap does nothing, nothing saved)
+      const teethName = fold( ui.groups.get( 'teeth' ).names.en );
+      // teeth opened by a tap (remembered): a tap while filtering must not close it
+      search( '' );
+      ui.autoOpen.clear();
+      ui.userOpen.delete( 'teeth' );
+      ui._applyOpen();
+      ui.groups.get( 'teeth' ).chev.click();
+      f.teethSaved = JSON.parse( app.savedSettings || '{}' ).open?.skull?.includes( 'teeth' );
+      search( teethName );
+      const savedBefore = app.savedSettings;
+      ui.groups.get( 'teeth' ).chev.click();
+      ui.groups.get( 'teeth_q2' ).nm.click();
+      f.group = { rows: shownRows().length, eyes: [ ...ui.groups.values() ].filter( ( g ) => visible( g.eye ) ).length, open: ui.groups.get( 'teeth_q2' ).kids.hidden === false,
+        saved: app.savedSettings === savedBefore, tips: [ ...$( 'parts-tree' ).querySelectorAll( '.tr-tip' ) ].filter( visible ).length,
+        partEyes: [ ...ui.rows.values() ].filter( ( r ) => visible( r.el ) && visible( r.eye ) ).length };
+      check( 'search: a group name shows all its parts; group rows are plain headings (no eye, a tap does nothing, nothing saved), no tips; part rows keep their eyes',
+        f.teethSaved && f.group.rows === 28 && f.group.eyes === 0 && f.group.open && f.group.saved && f.group.tips === 0 && f.group.partEyes === 28, J( f.group ) );
+      // nothing found
+      search( 'zzqxw' );
+      f.none = { rows: shownRows().length, none: visible( $( 'parts-none' ) ), text: $( 'parts-none' ).textContent === t( 'nothing_found' ) };
+      check( 'search: nothing found', f.none.rows === 0 && f.none.none && f.none.text, J( f.none ) );
+      // a selected part that does not match is not added; cleared: remembered groups, the selected part's groups open, its row in view
+      viewer.select( 'tooth_36' );
+      land();
+      search( p.en.toLowerCase() );
+      f.selNotAdded = ! ui.rowVisible( 'tooth_36' );
+      $( 'search-clear' ).click();
+      await nextFrame();
+      const lr = rect( $( 'parts-tree' ) ), rr = rect( ui.rows.get( 'tooth_36' ).el );
+      f.restore = { value: field.value, clearHidden: $( 'search-clear' ).hidden, rows: shownRows().length, open: [ ...ui.groups.keys() ].filter( ( g ) => ui.isOpen( g ) ),
+        inView: rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1, none: $( 'parts-none' ).hidden, filtering: $( 'parts-tree' ).classList.contains( 'filtering' ) };
+      check( 'search: the selected part is not added to a filter it does not match; clearing shows the groups again, the selected part\'s groups open and its row in view',
+        f.selNotAdded && f.restore.value === '' && f.restore.clearHidden && J( f.restore.open ) === J( [ 'teeth', 'teeth_q3' ] ) && f.restore.inView && f.restore.none && ! f.restore.filtering, J( f.restore ) );
+      // typing never turns the model; Enter takes the focus off the field and keeps the filter; closing the drawer keeps the text
+      field.focus();
+      search( '37' );
+      const q0 = viewer.camera.quaternion.clone();
+      for ( const key of [ 'ArrowLeft', 'ArrowUp', '+', '-' ] ) field.dispatchEvent( new KeyboardEvent( 'keydown', { key, bubbles: true, cancelable: true } ) );
+      await nextFrame();
+      // angleTo() of a quaternion with itself is not 0 when its length is a hair under 1, so the
+      // camera is compared exactly
+      const turned = viewer.camera.quaternion.equals( q0 ) ? 0 : viewer.camera.quaternion.angleTo( q0 ), flying = !! viewer.tween;
+      field.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Enter', bubbles: true, cancelable: true } ) );
+      f.keys = { turned, flying, focused: document.activeElement === field, value: field.value, rows: shownRows().length, selected: viewer.selected };
+      await setDrawer( false );
+      await setDrawer( true );
+      f.keys.kept = field.value === '37' && J( shownRows() ) === J( [ 'tooth_37' ] );
+      check( 'search: keys typed in the field turn nothing; Enter takes the focus off and keeps the filter (selects nothing); the drawer keeps the text when closed',
+        turned === 0 && ! flying && ! f.keys.focused && f.keys.value === '37' && f.keys.rows === 1 && f.keys.selected === 'tooth_36' && f.keys.kept, J( f.keys ) );
+      // a tap on a part row while the field has focus takes the focus off (the filter stays)
+      field.focus();
+      ui.rows.get( 'tooth_37' ).name.click();
+      await flight();
+      f.tapBlur = { focused: document.activeElement === field, value: field.value, selected: viewer.selected };
+      check( 'search: a tap on a part row while the field has focus takes the focus off it; the filter stays', ! f.tapBlur.focused && f.tapBlur.value === '37' && f.tapBlur.selected === 'tooth_37', J( f.tapBlur ) );
+    }
+
+    // ---- Escape closes one thing per press: the menu, the search text, the drawer, the card ----
+    {
+      const esc = () => { const e = new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ); window.dispatchEvent( e ); return e.defaultPrevented; };
+      $( 'btn-display' ).click();
+      const st = () => ( { menu: ! $( 'display-menu' ).hidden, text: $( 'parts-search' ).value, drawer: drawerOpen(), card: ! $( 'card' ).hidden } );
+      const f = o.escape = [ st() ];
+      esc(); f.push( st() );
+      const prevented = esc(); f.push( st() );
+      esc(); f.push( st() );
+      esc(); f.push( st() );
+      await settle( viewer );
+      const J0 = ( s ) => [ s.menu, !! s.text, s.drawer, s.card ].map( Number ).join( '' );
+      check( 'Escape closes one thing per press: the menu, the search text (prevented), the drawer, the card', f.map( J0 ).join( ' ' ) === '1111 0111 0011 0001 0000' && prevented, J( f ) );
+    }
+
+    // ---- the keep-hint line opens the drawer and scrolls the tree to the selected part ----
+    {
+      viewer.select( 'tooth_47' );
+      land();
+      viewer.isolate( 'tooth_47' );
+      land();
+      await nextFrame();
+      $( 'parts-tree' ).scrollTop = 0;
+      const hint = $( 'keep-hint' );
+      const shownHint = visible( hint );
+      hint.click();
+      await nextFrame();
+      const lr = rect( $( 'parts-tree' ) ), rr = rect( ui.rows.get( 'tooth_47' ).el );
+      const f = o.keepHint = { shownHint, drawer: drawerOpen(), inView: rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1, row: [ rr.top, rr.bottom, lr.top, lr.bottom ].map( Math.round ) };
+      check( 'the keep-hint line opens the drawer with the selected part\'s row in view', shownHint && f.drawer && f.inView, J( f ) );
+      viewer.showAll();
+      viewer.select( null );
+      land();
+      await setDrawer( false );
+    }
+
+    // ---- the focus after a close (Enter or Space on the X of the drawer and of the card, on Hide):
+    // never lost to the page; the two X buttons' spoken names; the live regions ----
+    {
+      const keyTap = ( el ) => el.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true, detail: 0 } ) );
+      const lost = () => { const a = document.activeElement; return ! a || a === document.body || a === document.documentElement || ! visible( a ) || !! a.closest( '[hidden]' ); };
+      const where = () => { const a = document.activeElement; return a ? a.id || a.className || a.tagName : null; };
+      const f = o.focus = {};
+      await setDrawer( true );
+      $( 'drawer-close' ).focus();
+      keyTap( $( 'drawer-close' ) );
+      await nextFrame();
+      f.drawerX = { closed: ! drawerOpen(), at: where(), tab: document.activeElement === $( 'parts-tab' ) };
+      for ( const [ name, id, drawer ] of [ [ 'cardX', 'card-close', false ], [ 'cardXDrawer', 'card-close', true ], [ 'hide', 'btn-hide', false ] ] ) {
+        await setDrawer( drawer );
+        viewer.select( 'vomer' );
+        land();
+        await nextFrame();
+        $( id ).focus();
+        const had = document.activeElement === $( id );
+        keyTap( $( id ) );
+        await nextFrame();
+        f[ name ] = { had, closed: $( 'card' ).hidden, at: where(), lost: lost() };
+        viewer.showAll();
+        viewer.select( null );
+        land();
+      }
+      await setDrawer( false );
+      check( 'focus: the drawer\'s X gives it to the tab; the card\'s X (drawer closed and open) and Hide give it to a visible control, never to the page',
+        f.drawerX.closed && f.drawerX.tab && [ 'cardX', 'cardXDrawer', 'hide' ].every( ( k ) => f[ k ].had && f[ k ].closed && ! f[ k ].lost ), J( f ) );
+      const g = o.names = { drawerX: $( 'drawer-close' ).getAttribute( 'aria-label' ), cardX: $( 'card-close' ).getAttribute( 'aria-label' ),
+        hint: [ $( 'hint' ).getAttribute( 'role' ), $( 'hint' ).getAttribute( 'aria-live' ) ], notice: [ $( 'notice' ).getAttribute( 'role' ), $( 'notice' ).getAttribute( 'aria-live' ) ] };
+      check( 'spoken names: the card\'s X "' + t( 'deselect' ) + '", the drawer\'s X "' + t( 'parts_close' ) + '" (two different names)', g.cardX === t( 'deselect' ) && g.drawerX === t( 'parts_close' ) && g.cardX !== g.drawerX, J( g ) );
+      check( 'live regions: the hint and the notice are role=status, polite', J( g.hint ) === J( [ 'status', 'polite' ] ) && J( g.notice ) === J( [ 'status', 'polite' ] ), J( g ) );
+    }
+
+    // ---- 44 px targets in the top bar and on the tab ----
+    {
+      const small = [ ...document.querySelectorAll( '#topbar button, #parts-tab' ) ].filter( visible ).filter( ( e ) => rect( e ).height < 43.5 || rect( e ).width < 43.5 )
+        .map( ( e ) => ( e.id || e.dataset.view || e.dataset.lang || e.className ) + ' ' + Math.round( rect( e ).width ) + 'x' + Math.round( rect( e ).height ) );
+      check( 'top bar buttons and the tab at least 44 x 44', ! small.length, small.join( '; ' ) );
+    }
+
+    // ---- every new string in both languages ----
+    {
+      const keys = [ 'apart', 'card_fold', 'card_unfold', 'credits', 'deselect', 'display', 'display_menu', 'eye_hide', 'eye_show', 'group_close', 'group_open', 'nothing_found', 'parts_close',
+        'parts_open', 'reset_full', 'search_clear', 'search_label', 'search_placeholder', 'sheet_handle', 'slow_model', 'together' ];
+      // read from the table itself, language by language: t() would give the English text for a key
+      // with no Vietnamese one
+      const missing = [];
+      for ( const l of [ 'vi', 'en' ] ) for ( const k of keys ) { const s = textIn( k, l ).trim(); if ( ! s || s === k ) missing.push( l + ':' + k ); }
+      // the two languages differ (a text copied into the other language's place), except for words
+      // that are the same in both
+      const same = keys.filter( ( k ) => textIn( k, 'vi' ) === textIn( k, 'en' ) );
+      check( 'every key of the stage 1 strings exists in both languages (each read on its own, no fall-back), and the two differ', ! missing.length && ! same.length, missing.concat( same.map( ( k ) => 'same:' + k ) ).join( ',' ) );
+    }
+  } finally {
+    listening = false;
+    search( '' );
+    viewer.showAll?.();
+    viewer.select( null );
+    viewer.reset( 0 );
+    land();
+    if ( ! $( 'display-menu' ).hidden ) app.menu.close();
+    await setDrawer( false );
+    await setLangTo( lang0 );
+    await settle( viewer );
+  }
+}
+
+// The card (stage 1, sections 5 to 7.1): the side card and its fold (wide), the sheet and its
+// heights (upright), the four buttons with "Spread apart" and the rows of its table that the page
+// takes part in, the corner strip and the toasts, the page's rules on them. check( name, pass,
+// detail ); results go into out.card. Real input (drags, flicks, pen, the device turned) is in the
+// scenario 'cardinput' of tools/cdp_run.py.
+async function runCardCases( app, check, out ) {
+  const { viewer, manifest } = app;
+  const { t } = await import( './i18n.js' );
+  const ui = await import( './ui.js' );
+  const J = JSON.stringify;
+  const $ = ( id ) => document.getElementById( id );
+  const R = ( el ) => ( typeof el === 'string' ? $( el ) : el ).getBoundingClientRect();
+  const o = out.card = {};
+  const wide = matchMedia( app.WIDE ).matches;
+  o.wide = wide;
+  const card = $( 'card' ), body = $( 'card-body' ), foldBtn = $( 'card-fold' ), handle = $( 'sheet-handle' ), hint = $( 'keep-hint' );
+  const btns = [ ...document.querySelectorAll( '#card .card-actions button' ) ];
+  const ab = $( 'btn-apart' );
+  const land = () => { viewer._stepTween( Infinity ); viewer._stepOffset( Infinity ); viewer._stepApart( Infinity ); viewer.renderNow(); };
+  const flight = async () => {
+    for ( let i = 0; i < 150 && ( viewer.tween || viewer._offT || viewer._ap.anim ); i ++ ) await wait( 30 );
+    await nextFrame();
+  };
+  // the card rises 6 px as it appears and the sheet settles after a drag: measured at rest
+  const still = async () => {
+    await Promise.race( [ Promise.all( card.getAnimations().map( ( a ) => a.finished.catch( () => {} ) ) ), wait( 1500 ) ] );
+    await nextFrame();
+  };
+  const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
+  const setDrawer = async ( open ) => { if ( drawerOpen() !== open ) $( 'parts-tab' ).click(); await nextFrame(); };
+  // Enter or Space on a button: a click without a pointer (detail 0)
+  const keyTap = ( el ) => el.dispatchEvent( new MouseEvent( 'click', { bubbles: true, cancelable: true, detail: 0 } ) );
+  const esc = () => window.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
+  const setLangTo = async ( l ) => { document.querySelector( `#lang-seg button[data-lang="${ l }"]` ).click(); await nextFrame(); };
+  const lang0 = app.state.lang;
+  const tipToggle = $( 'card-tip-toggle' );
+  const tipOpen0 = app.state.tipOpen;
+  const setTip = ( open ) => { if ( app.state.tipOpen !== open ) tipToggle.click(); };
+  const barB = () => R( 'topbar' ).bottom;
+  const overlap = ( a, b ) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+  const inside = ( r, c ) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1 && r.left >= c.left - 1 && r.right <= c.right + 1 && r.height > 0;
+  const visible = ( el ) => !! el && el.getClientRects().length > 0 && R( el ).height > 0;
+  const coarse = matchMedia( '(hover: none), (pointer: coarse)' ).matches;
+  const creditsOk = ( where ) => {
+    const a = $( 'credits-link' ), r = R( a );
+    const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+    const ok = !! hit && a.contains( hit );
+    ( o.credits ||= {} )[ where ] = ok ? 'link' : ( hit ? hit.id || hit.className || hit.tagName : 'none' );
+    return ok;
+  };
+  // the four buttons and the line under them: inside the card and the window, no label cut, no
+  // text under 13 px, 44 px high (the line: 44 px on a touch screen)
+  const controlsBad = () => {
+    const c = R( card ), bad = [];
+    for ( const b of [ ...btns, hint ] ) {
+      const r = R( b );
+      if ( ! inside( r, c ) || r.bottom > innerHeight + 0.5 || r.top < 0 ) bad.push( b.id + ' outside' );
+      if ( b !== hint && b.scrollWidth > b.clientWidth + 0.5 ) bad.push( b.id + ' cut' );
+      if ( parseFloat( getComputedStyle( b ).fontSize ) < 13 ) bad.push( b.id + ' text under 13 px' );
+      if ( r.height < 43.5 && ( b !== hint || coarse ) ) bad.push( b.id + ' under 44 px' );
+    }
+    return bad;
+  };
+  const tapCanvas = ( x, y ) => {
+    for ( const type of [ 'pointerdown', 'pointerup' ] ) {
+      viewer.canvas.dispatchEvent( new PointerEvent( type, { pointerId: 62, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } ) );
+    }
+  };
+  // a spot of the canvas with no part under it, in the free area and clear of every panel
+  const emptySpot = () => {
+    const r = R( viewer.canvas ), ins = viewer.insets;
+    const panels = [ 'card', 'parts-drawer', 'parts-tab', 'topbar', 'corner' ].map( $ ).filter( visible ).map( R );
+    for ( const [ fx, fy ] of [ [ 0.1, 0.1 ], [ 0.9, 0.1 ], [ 0.1, 0.9 ], [ 0.9, 0.9 ], [ 0.5, 0.04 ], [ 0.04, 0.5 ], [ 0.96, 0.5 ] ] ) {
+      const x = r.left + ins.left + fx * ( r.width - ins.left - ins.right ), y = r.top + ins.top + fy * ( r.height - ins.top - ins.bottom );
+      if ( viewer.pick( x, y ) === null && ! panels.some( ( p ) => x >= p.left && x <= p.right && y >= p.top && y <= p.bottom ) ) return [ x, y ];
+    }
+    return null;
+  };
+  const shownBox = () => {
+    const pts = viewer._shownPoints(), cam = viewer.camera, v = new THREE.Vector3();
+    let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+    cam.updateMatrixWorld();
+    cam.updateProjectionMatrix();
+    for ( let i = 0; i < pts.length; i += 3 ) {
+      v.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( viewer.root.matrixWorld ).project( cam );
+      const px = ( v.x + 1 ) / 2 * viewer.width, py = ( 1 - v.y ) / 2 * viewer.height;
+      x0 = Math.min( x0, px ); x1 = Math.max( x1, px ); y0 = Math.min( y0, py ); y1 = Math.max( y1, py );
+    }
+    return { x0, x1, y0, y1 };
+  };
+  const hiddenKey = () => [ ...viewer.parts.values() ].map( ( p ) => ( p.hidden ? 1 : 0 ) ).join( '' );
+  // the page's rule: a tap on empty space changes nothing (selection, card, what is shown, camera,
+  // spread, the sheet's height, the fold, the drawer)
+  const emptyTap = async ( tag ) => {
+    land();
+    const p = emptySpot();
+    if ( ! p ) return tag + ': no empty spot';
+    const snap = () => ( { sel: viewer.selected, card: ! card.hidden, hidden: hiddenKey(), apart: viewer.apart.on, apartId: viewer.apart.id, sheet: app.sheet.height,
+      folded: card.classList.contains( 'folded' ), drawer: drawerOpen(), h: Math.round( card.offsetHeight ) } );
+    const a = snap(), q = viewer.camera.quaternion.clone(), pos = viewer.camera.position.clone();
+    viewer.controls.enabled = false;
+    try { tapCanvas( p[ 0 ], p[ 1 ] ); } finally { viewer.controls.enabled = true; }
+    await nextFrame();
+    const b = snap();
+    const turned = viewer.camera.quaternion.angleTo( q ), moved = viewer.camera.position.distanceTo( pos );
+    return J( a ) === J( b ) && turned < 1e-6 && moved < 1e-7 && ! viewer.tween ? '' : tag + ': ' + J( { a, b, turned, moved } );
+  };
+  // the whole skull's outline (or, shown: the parts shown) inside the free area, and how far its middle is from the free area's
+  const outlineIn = ( shown ) => {
+    const b = shown ? shownBox() : outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
+    return { ok: b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1,
+      box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), ins: [ ins.left, ins.top, ins.right, ins.bottom ].map( Math.round ),
+      dx: Math.round( ( b.x0 + b.x1 ) / 2 - ( ins.left + ( W - ins.left - ins.right ) / 2 ) ), dy: Math.round( ( b.y0 + b.y1 ) / 2 - ( ins.top + ( H - ins.top - ins.bottom ) / 2 ) ) };
+  };
+  // the spread button follows the viewer: pressed and "Put back" while spread, greyed while it cannot spread
+  const apartButton = () => {
+    const on = viewer.apart.on, word = ab.querySelector( '.apart-word' ).textContent;
+    return { on, pressed: ab.getAttribute( 'aria-pressed' ), word: word === t( on ? 'together' : 'apart' ), disabled: ab.disabled, can: viewer.canApart() };
+  };
+  const apartSync = ( s ) => s.pressed === String( s.on ) && s.word && s.disabled === ( ! s.on && ! s.can );
+  const long = document.createElement( 'div' );
+  long.className = 'test-long';
+  long.style.height = '1400px';
+  try {
+    viewer.select( null );
+    viewer.showAll();
+    viewer.reset( 0 );
+    land();
+    await setDrawer( false );
+
+    // ---- the four buttons: Hide, Only this, Spread apart, Show all ----
+    {
+      app.pickFromList( 'frontal_bone' );
+      setTip( false );
+      await flight();
+      await still();
+      const f = o.buttons = { order: btns.map( ( b ) => b.id ), langs: {} };
+      for ( const l of [ 'vi', 'en' ] ) {
+        await setLangTo( l );
+        await still();
+        const tops = [ ...new Set( btns.map( ( b ) => Math.round( R( b ).top ) ) ) ];
+        f.langs[ l ] = { bad: controlsBad(), rows: tops.length, twoRows: document.querySelector( '#card .card-actions' ).classList.contains( 'two-rows' ),
+          widths: btns.map( ( b ) => [ b.scrollWidth, b.clientWidth ] ) };
+      }
+      await setLangTo( lang0 );
+      const rowsOk = ( l ) => ( wide ? f.langs[ l ].rows === 2 : f.langs[ l ].rows === ( f.langs[ l ].twoRows ? 2 : 1 ) );
+      check( 'card: Hide, Only this, Spread apart, Show all (third: spread); every label whole, 13 px or more, 44 px high, inside the card, in both languages; '
+        + ( wide ? 'two rows of two' : 'one row when they fit' ), J( f.order ) === J( [ 'btn-hide', 'btn-isolate', 'btn-apart', 'btn-showall' ] )
+        && ! f.langs.vi.bad.length && ! f.langs.en.bad.length && rowsOk( 'vi' ) && rowsOk( 'en' ) && ( wide || innerWidth < 700 || ! f.langs.vi.twoRows ), J( f ) );
+    }
+
+    if ( wide ) {
+      // ---- wide: the side card, its fold, the auto-fold ----
+      const W = innerWidth, H = innerHeight, cw = Math.min( 440, Math.max( 340, 0.34 * W ) );
+      {
+        const c = R( card );
+        const f = o.side = { card: [ c.left, c.top, c.right, c.bottom, c.width ].map( Math.round ), cw: Math.round( cw ), barB: Math.round( barB() ), ins: { ...viewer.insets } };
+        check( 'side card (wide): from under the top bar to 12 px above the bottom, clamp(340, 34vw, 440) wide; right inset = card + 12',
+          Math.abs( c.width - cw ) <= 1 && Math.abs( c.bottom - ( H - 12 ) ) <= 1 && c.top >= barB() && c.top <= barB() + 12 && Math.abs( c.right - ( W - 12 ) ) <= 1
+          && Math.abs( viewer.insets.right - ( cw + 12 ) ) <= 1.5, J( f ) );
+      }
+      // the user's fold: the chevron; a box of the head, the buttons and the line; the inset 0; framed again
+      {
+        const top0 = R( card ).top;
+        foldBtn.click();
+        await flight();
+        await still();
+        const c = R( card ), hr = R( hint );
+        const f = o.fold = { folded: card.classList.contains( 'folded' ), body: visible( body ), top: [ Math.round( top0 ), Math.round( c.top ) ], bottom: Math.round( c.bottom ), hintBottom: Math.round( hr.bottom ),
+          right: viewer.insets.right, expanded: foldBtn.getAttribute( 'aria-expanded' ), label: foldBtn.getAttribute( 'aria-label' ) === t( 'card_unfold' ), bad: controlsBad(), outline: outlineIn() };
+        check( 'side card: the chevron folds it to its head, buttons and line (at the top, the body gone), right inset 0, the part framed again in the wider area',
+          f.folded && ! f.body && Math.abs( c.top - top0 ) <= 1 && c.bottom - hr.bottom <= 16 && f.right === 0 && f.expanded === 'false' && f.label && ! f.bad.length && f.outline.ok, J( f ) );
+        // the fold is for this visit only: nothing new in the saved settings
+        const savedKeys = Object.keys( JSON.parse( app.savedSettings || '{}' ) );
+        check( 'side card: the fold is not saved (the saved settings hold only lang, look, outlines, theme, tipOpen, open)',
+          savedKeys.every( ( k ) => [ 'lang', 'look', 'outlines', 'theme', 'tipOpen', 'open' ].includes( k ) ), J( savedKeys ) );
+        check( 'credits link reachable (side card folded)', creditsOk( 'folded' ), J( o.credits ) );
+        const e = await emptyTap( 'folded' );
+        check( 'a tap on empty space keeps the folded card folded and everything else', ! e, e );
+        // the user's fold lasts for the visit: another part, the card closed and opened again
+        viewer.select( 'vomer' );
+        land();
+        const a1 = card.classList.contains( 'folded' );
+        viewer.select( null );
+        viewer.select( 'frontal_bone' );
+        land();
+        const a2 = card.classList.contains( 'folded' );
+        // the name opens it again
+        card.querySelector( '.card-title' ).click();
+        await flight();
+        const g = o.unfold = { kept: [ a1, a2 ], folded: card.classList.contains( 'folded' ), right: viewer.insets.right, expanded: foldBtn.getAttribute( 'aria-expanded' ) };
+        check( 'side card: the user\'s fold stays for another part and a card opened again; a tap on the name opens it (inset back)',
+          a1 && a2 && ! g.folded && Math.abs( g.right - ( cw + 12 ) ) <= 1.5 && g.expanded === 'true', J( g ) );
+      }
+      // the auto-fold at this width, from the numbers (free = W - (drawer + 54) - (card + 12))
+      {
+        const dw = W > 1180 ? 320 : 300, free = W - ( dw + 54 ) - ( cw + 12 );
+        await setDrawer( true );
+        await flight();
+        const f = o.autoFold = { W, free: Math.round( free ), folds: free < 340, folded: card.classList.contains( 'folded' ), right: viewer.insets.right };
+        check( 'side card: auto-fold at ' + W + ' px (free width ' + Math.round( free ) + ': ' + ( free < 340 ? 'folded' : 'not folded' ) + ')', f.folded === f.folds, J( f ) );
+        check( 'credits link reachable (drawer and side card open)', creditsOk( 'drawerSide' ), J( o.credits ) );
+        await setDrawer( false );
+      }
+    } else {
+      // ---- upright: the sheet ----
+      const W = innerWidth, H = innerHeight;
+      check( 'sheet: the first selection of the visit opened it at half', out.firstSheet === 'half', J( out.firstSheet ) );
+      const place = ( tag ) => {
+        const c = R( card ), hs = app.sheet.heights(), name = app.sheet.height;
+        return { tag, name, hs, c: [ c.left, c.top, c.right, c.bottom ].map( Math.round ), h: card.offsetHeight, bottomInset: Math.round( viewer.insets.bottom ),
+          ok: Math.abs( c.left - 10 ) <= 1 && Math.abs( c.right - ( W - 10 ) ) <= 1 && Math.abs( c.bottom - ( H - 36 ) ) <= 1 && !! hs && Math.abs( card.offsetHeight - hs[ name ] ) <= 1
+            && Math.abs( viewer.insets.bottom - ( H - c.top + 6 ) ) <= 1.5 };
+      };
+      const corner = () => {
+        const k = R( 'corner' ), c = R( card );
+        return ! overlap( k, c ) && k.bottom <= H + 0.5 && k.top >= c.bottom - 0.5;
+      };
+      // half: content-sized ("at most"), two columns when 700 px wide, the model's bottom inset from it
+      {
+        const p = place( 'half' ), hs = p.hs;
+        const facts = R( 'card-facts' ), tip = R( 'card-tip' );
+        const f = o.half = { ...p, two: card.classList.contains( 'two-col' ), cols: [ Math.round( facts.right ), Math.round( tip.left ) ], scroll: [ body.scrollHeight, body.clientHeight ], half46: Math.round( 0.46 * H ) };
+        card.classList.add( 'measuring' ); // the card's own height, set by its content
+        f.natural = card.offsetHeight;
+        card.classList.remove( 'measuring' );
+        check( 'sheet: at half, 10 px from each side, 36 px above the bottom; the model\'s bottom inset from its settled height', p.name === 'half' && p.ok, J( f ) );
+        check( 'sheet: heights are "at most": half no taller than its content (no scrolling) and than 46 % of the height; no tall with today\'s content',
+          hs.peek < hs.half && hs.half <= f.half46 + 1 && hs.half <= f.natural + 1 && body.scrollHeight <= body.clientHeight + 1 && hs.tall === null, J( f ) );
+        check( 'sheet: two columns (facts left, tip right) when at least 700 px wide', card.offsetWidth < 700 ? ! f.two : f.two && f.cols[ 1 ] > f.cols[ 0 ], J( f ) );
+        check( 'sheet: the corner strip is under the sheet, never under it; credits reachable (half)', corner() && creditsOk( 'half' ), J( o.credits ) );
+        const e = await emptyTap( 'half' );
+        check( 'a tap on empty space with the sheet at half changes nothing', ! e, e );
+      }
+      // peek: the chevron; the body gone, the buttons and the line still there
+      {
+        foldBtn.click();
+        await still();
+        const p = place( 'peek' );
+        const f = o.peek = { ...p, body: visible( body ), bad: controlsBad(), expanded: foldBtn.getAttribute( 'aria-expanded' ), label: foldBtn.getAttribute( 'aria-label' ) === t( 'card_unfold' ) };
+        check( 'sheet: the chevron takes it to peek: no body; the four buttons and the keep-hint line in view', p.name === 'peek' && p.ok && ! f.body && ! f.bad.length && f.expanded === 'false' && f.label, J( f ) );
+        check( 'sheet: the corner strip and credits at peek', corner() && creditsOk( 'peek' ), J( o.credits ) );
+        const e = await emptyTap( 'peek' );
+        check( 'a tap on empty space with the sheet at peek changes nothing', ! e, e );
+        // the height used last is kept for the next part (never taller than half)
+        viewer.select( 'vomer' );
+        land();
+        await still();
+        const next = app.sheet.height;
+        // the handle (keyboard: Enter or Space): the next height up, from the tallest back to peek
+        const seq = [];
+        for ( let i = 0; i < 3; i ++ ) { keyTap( handle ); await nextFrame(); seq.push( app.sheet.height ); }
+        const chevron = [];
+        for ( let i = 0; i < 2; i ++ ) { foldBtn.click(); await nextFrame(); chevron.push( app.sheet.height ); }
+        f.after = { next, seq, chevron };
+        check( 'sheet: the next part opens at the height used last (peek); the handle goes up and from the tallest back to peek; the chevron down to peek and from peek to half',
+          next === 'peek' && J( seq ) === J( [ 'half', 'peek', 'half' ] ) && J( chevron ) === J( [ 'peek', 'half' ] ), J( f.after ) );
+      }
+      // a long body (made up for the test): tall exists; tall's top 140 px under the top bar; the
+      // next part opens no taller than half
+      {
+        body.append( long );
+        window.dispatchEvent( new Event( 'resize' ) );
+        await nextFrame();
+        const hs = app.sheet.heights(), tallWant = Math.round( H - 36 - barB() - 140 );
+        const f = o.long = { hs, half46: Math.round( 0.46 * H ), tallWant, name: app.sheet.height };
+        keyTap( handle );
+        await still();
+        const c = R( card ), tab = $( 'parts-tab' );
+        f.tall = { ...place( 'tall' ), top: Math.round( c.top ), want: Math.round( barB() + 140 ), bad: controlsBad(), scrolls: body.scrollHeight > body.clientHeight + 1, compact: tab.classList.contains( 'compact' ),
+          tabClear: R( tab ).bottom <= c.top + 0.5 };
+        check( 'sheet: with a long body, half is 46 % of the height and tall\'s top 140 px under the top bar; the body scrolls, the buttons and the line stay',
+          Math.abs( hs.half - f.half46 ) <= 1 && Math.abs( hs.tall - tallWant ) <= 1 && f.name === 'half' && f.tall.name === 'tall' && f.tall.ok && Math.abs( c.top - f.tall.want ) <= 1
+          && ! f.tall.bad.length && f.tall.scrolls, J( f ) );
+        check( 'tab: compact (and clear of the sheet) when the sheet is tall', f.tall.compact && f.tall.tabClear, J( f.tall ) );
+        check( 'sheet: the corner strip and credits when tall', corner() && creditsOk( 'tall' ), J( o.credits ) );
+        const e = await emptyTap( 'tall' );
+        check( 'a tap on empty space with the sheet tall changes nothing', ! e, e );
+        viewer.select( 'frontal_bone' );
+        land();
+        await still();
+        f.nextPart = app.sheet.height;
+        check( 'sheet: after tall, the next part opens at half (never taller)', f.nextPart === 'half', J( f.nextPart ) );
+        // the drawer and a tall sheet are never open together
+        keyTap( handle );
+        await nextFrame();
+        const before = app.sheet.height;
+        await setDrawer( true );
+        await still();
+        const withDrawer = app.sheet.height, seq = [];
+        for ( let i = 0; i < 3; i ++ ) { keyTap( handle ); await nextFrame(); seq.push( app.sheet.height ); }
+        const dr = R( 'parts-drawer' );
+        f.drawer = { before, withDrawer, seq, drawerBottom: Math.round( dr.bottom ), sheetTop: Math.round( R( card ).top ) };
+        const e2 = await emptyTap( 'drawer' );
+        await setDrawer( false );
+        f.drawer.closed = app.sheet.height;
+        check( 'sheet: opening the drawer brings a tall sheet down to half; while it is open, no higher than half; the drawer ends above the sheet',
+          before === 'tall' && withDrawer === 'half' && ! seq.includes( 'tall' ) && f.drawer.drawerBottom <= f.drawer.sheetTop + 0.5 && f.drawer.closed !== 'tall', J( f.drawer ) );
+        check( 'a tap on empty space with the drawer and the sheet open changes nothing', ! e2, e2 );
+        // the content shrinks again: tall no longer exists, the sheet snaps to the nearest
+        keyTap( handle ); // (at most half while the drawer was open: now up)
+        await nextFrame();
+        if ( app.sheet.height !== 'tall' ) { keyTap( handle ); await nextFrame(); }
+        const wasTall = app.sheet.height;
+        long.remove();
+        window.dispatchEvent( new Event( 'resize' ) );
+        await nextFrame();
+        f.shrunk = { wasTall, now: app.sheet.height, hs: app.sheet.heights(), ok: place( 'shrunk' ).ok };
+        check( 'sheet: when the content gets shorter, a height that no longer exists snaps to the nearest', wasTall === 'tall' && f.shrunk.now === 'half' && f.shrunk.hs.tall === null && f.shrunk.ok, J( f.shrunk ) );
+      }
+      // "Only this": framed again when the sheet's height changes (the page's own framing); left
+      // alone once the user moved the camera
+      {
+        viewer.isolate( 'frontal_bone' );
+        await flight();
+        const framed = viewer.framed;
+        foldBtn.click(); // half -> peek
+        const flying = !! viewer.tween;
+        await flight();
+        const a = outlineIn( true );
+        viewer.nudge( 0.3, 0, 1 );
+        await flight();
+        const tgt = viewer.controls.target.clone(), q = viewer.camera.quaternion.clone();
+        foldBtn.click(); // peek -> half
+        const flying2 = !! viewer.tween;
+        await flight();
+        const f = o.onlyThis = { framed, flying, outline: a, framedAfterMove: viewer.framed, flying2, targetMm: + ( viewer.controls.target.distanceTo( tgt ) * 1000 ).toFixed( 3 ),
+          turned: + viewer.camera.quaternion.angleTo( q ).toFixed( 6 ) };
+        check( 'sheet: a part framed by "Only this" is framed again when the sheet\'s height changes; left alone after the user moved the camera',
+          framed && flying && a.ok && Math.abs( a.dy ) <= 3 && Math.abs( a.dx ) <= 3 && ! f.framedAfterMove && ! flying2 && f.targetMm < 1e-3 && f.turned < 1e-6, J( f ) );
+        viewer.showAll();
+        await flight();
+      }
+      // the language: the heights worked out again; the buttons fit at peek and half; the handle
+      // ends at least 6 px above the card's X and chevron (a press on the handle never lands on them)
+      {
+        const bad = [], gaps = {};
+        for ( const l of [ 'vi', 'en' ] ) {
+          await setLangTo( l );
+          for ( const want of [ 'peek', 'half' ] ) {
+            if ( app.sheet.height !== want ) { foldBtn.click(); await nextFrame(); }
+            const p = place( l + ' ' + want );
+            if ( ! p.ok || app.sheet.height !== want ) bad.push( J( p ) );
+            const cb = controlsBad();
+            if ( cb.length ) bad.push( l + ' ' + want + ': ' + cb.join( ',' ) );
+            const hb = R( handle ).bottom;
+            gaps[ l + ' ' + want ] = [ R( 'card-close' ).top - hb, R( foldBtn ).top - hb ].map( ( v ) => Math.round( v * 10 ) / 10 );
+          }
+        }
+        await setLangTo( lang0 );
+        check( 'sheet: in both languages the heights fit the content and the buttons and the line fit (peek, half)', ! bad.length, bad.join( '; ' ) );
+        check( 'sheet: the handle ends at least 6 px above the card\'s X and chevron (peek, half, both languages)', Object.values( gaps ).every( ( g ) => g[ 0 ] >= 5.9 && g[ 1 ] >= 5.9 ), J( gaps ) );
+      }
+      // a drag of the handle changes only the transform while it moves: the strip under the sheet
+      // (--sheet-under) is set once, at the press, not at every move
+      {
+        if ( app.sheet.height !== 'half' ) { foldBtn.click(); await nextFrame(); }
+        const style = card.style, own = style.setProperty;
+        let writes = 0;
+        style.setProperty = function ( k, ...a ) { if ( k === '--sheet-under' ) writes ++; return own.call( this, k, ...a ); };
+        const hr = R( handle ), x = hr.left + hr.width / 2, y = hr.top + hr.height / 2;
+        const pe = ( type, yy ) => new PointerEvent( type, { pointerId: 64, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: yy, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, composed: true } );
+        let moved = null;
+        try {
+          handle.dispatchEvent( pe( 'pointerdown', y ) );
+          for ( let i = 1; i <= 10; i ++ ) { handle.dispatchEvent( pe( 'pointermove', y - 3 * i ) ); if ( i === 5 ) moved = card.style.transform; }
+          handle.dispatchEvent( pe( 'pointerup', y - 30 ) );
+        } finally { delete style.setProperty; }
+        await still();
+        const f = o.dragWrites = { writes, moved, after: app.sheet.height, transform: card.style.transform };
+        check( 'sheet: during a drag only the transform changes (the strip under it set once per drag)', writes === 1 && /^translateY\(/.test( moved || '' ) && f.transform === '', J( f ) );
+      }
+    }
+
+    // ---- "Spread apart": the button follows the viewer; the rows of its table ----
+    {
+      const rows = o.apartRows = {};
+      const row = ( name, extra = {} ) => { const s = apartButton(); rows[ name ] = { ...s, ...extra }; return apartSync( s ); };
+      let ok = true;
+      const on = async () => { if ( ! viewer.apart.on ) ab.click(); land(); await nextFrame(); };
+      viewer.reset( 0 );
+      app.pickFromList( 'mandible' );
+      await flight();
+      ok = row( 'selected' ) && rows.selected.on === false && ! rows.selected.disabled && ok;
+      ab.click();
+      await nextFrame();
+      ok = row( 'pressed' ) && rows.pressed.on && ok;
+      const camQ = viewer.camera.quaternion.clone();
+      await flight();
+      const e = await emptyTap( 'spread' );
+      ab.click();
+      await flight();
+      ok = row( 'again', { cam: + viewer.camera.quaternion.angleTo( camQ ).toFixed( 6 ) } ) && ! rows.again.on && rows.again.cam < 1e-6 && ok;
+      check( 'spread button: "Spread apart", pressed and "Put back" while spread, back again; the camera stays', ok, J( rows ) );
+      check( 'a tap on empty space while spread changes nothing', ! e, e );
+      // the card's X, Escape, Hide on the selected part: everything goes back, the card closes
+      const closes = {};
+      for ( const how of [ 'x', 'escape', 'hide' ] ) {
+        viewer.showAll();
+        app.pickFromList( 'mandible' );
+        await flight();
+        await on();
+        if ( how === 'x' ) $( 'card-close' ).click();
+        else if ( how === 'escape' ) esc();
+        else $( 'btn-hide' ).click();
+        closes[ how ] = { on: viewer.apart.on, sel: viewer.selected, card: ! card.hidden, animating: !! viewer._ap.anim };
+      }
+      await flight();
+      check( 'spread: the card\'s X, Escape and Hide on the selected part put everything back (animated) and close the card',
+        Object.values( closes ).every( ( c ) => ! c.on && c.sel === null && ! c.card && c.animating ), J( closes ) );
+      viewer.showAll();
+      // Reset: the selection and the card stay, the button reads "Spread apart"
+      app.pickFromList( 'mandible' );
+      await flight();
+      await on();
+      document.querySelector( '#views button.reset' ).click();
+      const reset = row( 'reset', { sel: viewer.selected, card: ! card.hidden } );
+      await flight();
+      check( 'spread: Reset puts everything back; the selection and the card stay; the button reads "Spread apart"', reset && ! rows.reset.on && rows.reset.sel === 'mandible' && rows.reset.card, J( rows.reset ) );
+      // the eye of another part: the spread stays, nothing re-framed
+      await on();
+      const tgt = viewer.controls.target.clone();
+      app.tree.ui.rows.get( 'vomer' ).eye.click();
+      const eye = row( 'eyeOther', { flying: !! viewer.tween, hidden: viewer.parts.get( 'vomer' ).hidden } );
+      app.tree.ui.rows.get( 'vomer' ).eye.click();
+      check( 'spread: the eye of another part hides and shows it in its spread place; the spread stays, nothing re-framed',
+        eye && rows.eyeOther.on && ! rows.eyeOther.flying && rows.eyeOther.hidden && ! viewer.parts.get( 'vomer' ).hidden && viewer.controls.target.distanceTo( tgt ) < 1e-9, J( rows.eyeOther ) );
+      // fewer than two parts shown: at once off, the button off and greyed
+      {
+        const others = manifest.parts.map( ( p ) => p.id ).filter( ( id ) => id !== 'mandible' && id !== 'vomer' );
+        viewer.setPartsHidden( others, true );
+        land();
+        const two = row( 'twoShown' );
+        app.tree.ui.rows.get( 'vomer' ).eye.click();
+        const one = row( 'oneShown', { t: viewer.apart.t, anim: !! viewer._ap.anim } );
+        check( 'spread: fewer than two parts shown ends it at once; the button off and greyed', two && rows.twoShown.on && one && ! rows.oneShown.on && rows.oneShown.disabled
+          && rows.oneShown.t === 0 && ! rows.oneShown.anim, J( [ rows.twoShown, rows.oneShown ] ) );
+        viewer.showAll();
+        await flight();
+      }
+      // Only this: everything back at once, then "Only this"; the button greyed
+      app.pickFromList( 'mandible' );
+      await flight();
+      await on();
+      $( 'btn-isolate' ).click();
+      const iso = row( 'onlyThis', { t: viewer.apart.t, shown: viewer.shownCount() } );
+      await flight();
+      check( 'spread: "Only this" puts everything back at once; the button greyed', iso && ! rows.onlyThis.on && rows.onlyThis.disabled && rows.onlyThis.t === 0 && rows.onlyThis.shown === 1, J( rows.onlyThis ) );
+      // Show all: the spread stays on
+      $( 'btn-showall' ).click();
+      await flight();
+      await on();
+      viewer.setPartsHidden( [ 'vomer' ], true );
+      $( 'btn-showall' ).click();
+      const sa = row( 'showAll', { vomer: viewer.parts.get( 'vomer' ).hidden } );
+      await flight();
+      check( 'spread: Show all brings hidden parts back; the spread stays on', sa && rows.showAll.on && ! rows.showAll.vomer, J( rows.showAll ) );
+      // a pick on the model (on a moved part): re-centred on it, the camera does not move; a pick in the tree: re-centred
+      {
+        land();
+        const id = [ 'maxilla_r', 'zygomatic_bone_l', 'frontal_bone', 'maxilla_l' ].find( ( x ) => { const s = viewer.toClient( viewer.partCenter( x ) ); return viewer.pick( s.x, s.y ) === x; } );
+        const s = id && viewer.toClient( viewer.partCenter( id ) );
+        const q = viewer.camera.quaternion.clone(), p = viewer.camera.position.clone();
+        if ( s ) { viewer.controls.enabled = false; try { tapCanvas( s.x, s.y ); } finally { viewer.controls.enabled = true; } }
+        const pick = row( 'pickModel', { id, centre: viewer.apart.id, sel: viewer.selected, flying: !! viewer.tween } );
+        await flight();
+        rows.pickModel.moved = + viewer.camera.position.distanceTo( p ).toFixed( 9 ) + viewer.camera.quaternion.angleTo( q );
+        app.tree.ui.rows.get( 'occipital_bone' ).name.click();
+        const tree = row( 'pickTree', { centre: viewer.apart.id, sel: viewer.selected } );
+        await flight();
+        check( 'spread: a tap on a moved part re-centres the spread on it (the camera stays); a pick in the tree re-centres it too',
+          !! id && pick && rows.pickModel.on && rows.pickModel.centre === id && rows.pickModel.sel === id && rows.pickModel.moved < 1e-6
+          && tree && rows.pickTree.on && rows.pickTree.centre === 'occipital_bone', J( [ rows.pickModel, rows.pickTree ] ) );
+      }
+      // a view button, the language: the spread stays
+      document.querySelector( '#views button[data-view="left"]' ).click();
+      await flight();
+      const view = row( 'view' );
+      await setLangTo( lang0 === 'vi' ? 'en' : 'vi' );
+      const lang = row( 'lang' );
+      await setLangTo( lang0 );
+      check( 'spread: a view button and the language change nothing of it (button still "Put back")', view && lang && rows.view.on && rows.lang.on, J( [ rows.view, rows.lang ] ) );
+      check( 'credits link reachable (spread)', creditsOk( 'spread' ), J( o.credits ) );
+      // nothing selected: the button off; greyed with stress copies
+      viewer.select( null );
+      await flight();
+      check( 'spread: off with nothing selected', ! viewer.apart.on && card.hidden, J( apartButton() ) );
+    }
+
+    // ---- the toasts: between the insets, never over a button of the card, the drawer, the corner ----
+    {
+      const bad = [];
+      const look = async ( tag ) => {
+        ui.notice( 'A long notice for the test: it must wrap inside the free width and never cover a button of the card, the drawer or the corner strip, nor the frame-rate readout.', 0 );
+        await nextFrame();
+        const n = R( 'notice' );
+        const targets = [ ...document.querySelectorAll( '#card button, #parts-drawer button, #parts-drawer input, #parts-tab, #corner a, #fps' ) ].filter( visible ).filter( ( e ) => ! e.closest( '[hidden]' ) );
+        const hit = targets.filter( ( e ) => overlap( n, R( e ) ) ).map( ( e ) => e.id || e.className );
+        const s = getComputedStyle( $( 'notice' ) );
+        if ( hit.length || n.right > innerWidth + 0.5 || n.left < -0.5 || s.whiteSpace === 'nowrap' ) bad.push( tag + ': ' + hit.join( ',' ) + ' ' + J( [ n.left, n.top, n.right, n.bottom ].map( Math.round ) ) );
+      };
+      await look( 'nothing open' );
+      app.pickFromList( 'frontal_bone' );
+      await flight();
+      await still();
+      await look( 'card' );
+      await setDrawer( true );
+      await still();
+      await look( 'card and drawer' );
+      await setDrawer( false );
+      if ( ! wide ) { foldBtn.click(); await still(); await look( 'peek' ); foldBtn.click(); await still(); }
+      ui.notice( '', 1 );
+      check( 'toasts never over a button of the card, the drawer, the tab or the corner strip, nor the readout; they wrap', ! bad.length, bad.join( '; ' ) );
+    }
+  } finally {
+    long.remove();
+    ui.notice( '', 1 );
+    viewer.setApart( false, 0 );
+    viewer.showAll();
+    viewer.select( null );
+    viewer.reset( 0 );
+    land();
+    await setDrawer( false );
+    viewer.select( 'frontal_bone' );
+    if ( card.classList.contains( 'folded' ) ) card.querySelector( '.card-title' ).click();
+    setTip( tipOpen0 );
+    viewer.select( null );
+    await setLangTo( lang0 );
+    window.dispatchEvent( new Event( 'resize' ) );
+    await settle( viewer );
   }
 }
 

@@ -78,8 +78,6 @@ button[aria-pressed="true"], button.on {
 }
 button:disabled { opacity: 0.45; cursor: default; }
 .icon { padding: 0; width: 44px; font-size: 16px; display: inline-grid; place-items: center; }
-#btn-theme .sun, :root[data-theme="light"] #btn-theme .moon { display: none; }
-:root[data-theme="light"] #btn-theme .sun { display: block; }
 
 .panel, .seg, .pill {
   background: var(--panel);
@@ -100,48 +98,87 @@ button:disabled { opacity: 0.45; cursor: default; }
 #progress.done { opacity: 0; }
 
 #topbar {
-  position: absolute; z-index: 10;
+  position: absolute; z-index: 14;
   top: calc(var(--safe-t) + 10px); left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px);
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; align-items: center; gap: 10px;
   pointer-events: none;
 }
 #topbar > * { pointer-events: auto; }
-.brand { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 50px; padding: 4px 14px; }
-.brand h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: 0.1px; white-space: nowrap; }
-#tri-count { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bar-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+/* the title gives way first: cut with an ellipsis, never wrapping the controls */
+.brand { flex: 0 1 auto; display: flex; flex-direction: column; justify-content: center; min-width: 72px; min-height: 52px; padding: 4px 14px; }
+.brand h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the developer's read-out (dev=1) never widens the title block: no width of its own */
+#tri-count { display: block; width: 0; min-width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-controls { flex: none; display: flex; gap: 8px; margin-left: auto; }
 
-/* ---- view pill (left edge) ---- */
-#views {
-  position: absolute; z-index: 10;
-  left: calc(var(--safe-l) + 12px); top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; padding: 4px; gap: 2px;
-}
-#views button { min-width: 64px; padding: 0 10px; }
-#views .reset { border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; margin-top: 2px; }
+/* ---- view row (in the top bar, centred): six views, a divider, Reset ---- */
+#views { flex: none; margin: 0 auto; display: inline-flex; align-items: stretch; padding: 3px; gap: 2px; }
+#views button { min-width: 44px; padding: 0 11px; }
+#views .views-sep { flex: none; width: 1px; margin: 7px 3px; background: var(--line); }
+#views .reset { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+#views .reset svg, #btn-display svg { flex: none; }
+#btn-display { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 14px; border-radius: var(--r); }
+#btn-display[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
 
-/* ---- right column: name card and parts list ---- */
-#side {
-  position: absolute; z-index: 10;
-  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 76px);
-  width: 340px; display: flex; flex-direction: column; gap: 10px;
-  pointer-events: none;
+/* ---- Display menu: under its button, right-aligned to it (placed by menu.js) ---- */
+#display-menu {
+  position: absolute; z-index: 30; top: 70px; right: 12px; width: 320px;
+  display: flex; flex-direction: column; gap: 4px; padding: 8px;
+  background: var(--panel-solid); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  animation: rise var(--t) ease-out;
 }
-#side > * { pointer-events: auto; }
-/* the card never grows past its column: its middle (facts and memory tip) scrolls, name and buttons stay */
+.menu-row { display: flex; flex-direction: column; gap: 4px; padding: 4px 2px; }
+.menu-label { padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+#display-menu .seg { display: flex; box-shadow: none; background: var(--hover); white-space: normal; }
+#display-menu .seg button { flex: 1 1 auto; padding: 4px 8px; line-height: 1.25; }
+.menu-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0 8px; text-align: left; }
+.menu-toggle[aria-pressed] { background: transparent; color: inherit; }
+@media (hover: hover) { .menu-toggle:hover { background: var(--hover); } }
+.menu-toggle .switch { flex: none; position: relative; width: 46px; height: 28px; border-radius: 14px; background: var(--hover); border: 1px solid var(--muted); transition: background-color var(--t); }
+.menu-toggle .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform var(--t), background-color var(--t); }
+.menu-toggle[aria-pressed="true"] .switch { background: var(--on-bg); border-color: var(--on-bg); }
+.menu-toggle[aria-pressed="true"] .switch::after { transform: translateX(18px); background: var(--on-text); }
+.menu-link {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border-radius: 10px;
+  font-size: 15px; color: var(--text); text-decoration: none; text-align: left; touch-action: manipulation;
+}
+.menu-link svg { flex: none; color: var(--muted); }
+@media (hover: hover) { .menu-link:hover { background: var(--hover); text-decoration: underline; } }
+.menu-link:focus { outline: none; }
+.menu-link:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+#display-menu .menu-row:last-of-type { padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+
+/* ---- name card: the whole right side (wide), a sheet at the bottom (upright); placed on its own ---- */
+#card {
+  position: absolute; z-index: 10;
+  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 12px);
+  width: clamp(340px, 34vw, 440px);
+}
+/* the card never grows past its place: its middle (facts and memory tip) scrolls, name and buttons stay */
 #card {
   padding: 12px 12px 12px 16px; animation: rise var(--t) ease-out;
-  flex: 0 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+  min-height: 0; overflow: hidden; display: flex; flex-direction: column;
 }
 #card .card-head, #card .card-actions { flex: none; }
 #card-body {
-  flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
   -webkit-overflow-scrolling: touch; margin-right: -6px; padding-right: 6px;
   /* the room of a scrollbar is kept whether one shows or not: the text never rewraps when it
      comes or goes (it stayed, with "More" cut, after the parts list was closed) */
   scrollbar-gutter: stable;
 }
+/* folded (wide): a box of the head, the buttons and the line under them, at the top of the right side */
+#card.folded { bottom: auto; }
+#card.folded #card-body { display: none; }
+/* the handle exists only on the sheet (upright) */
+#sheet-handle { display: none; }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title { flex: 1 1 auto; min-width: 0; cursor: pointer; }
+.card-head .icon { flex: none; }
+/* the fold chevron: points down while the card is open (it folds or lowers it), up while folded */
+.fold-chev { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--t); }
+#card-fold[aria-expanded="false"] .fold-chev { transform: translateY(2px) rotate(-135deg); }
+#card-fold { color: var(--muted); }
 .card-head h2 { margin: 6px 0 2px; font-size: 19px; font-weight: 650; line-height: 1.25; }
 #card-alt { margin: 0 0 6px; font-size: 13.5px; }
 #card-facts, .facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 10px; font-size: 13.5px; }
@@ -153,6 +190,16 @@ button:disabled { opacity: 0.45; cursor: default; }
 /* the gap above the buttons sits outside the scrolling middle, so a card squeezed by a few px
    does not get a scrollbar for nothing but a margin */
 #card .card-actions { margin-top: 10px; }
+/* the four buttons: two rows of two (wide); one row of four on the sheet when they fit (main.js) */
+#card .card-actions { display: grid; grid-template-columns: 1fr 1fr; }
+#card .card-actions button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 4px 8px;
+  line-height: 1.25; white-space: nowrap;
+}
+#card .card-actions button svg { flex: none; }
+/* "Spread apart" on: "Put back", drawn in the selection colour */
+#btn-apart[aria-pressed="true"] { background: rgba(111, 211, 242, 0.16); color: var(--text); box-shadow: inset 0 0 0 2px #6FD3F2; }
+:root[data-theme="light"] #btn-apart[aria-pressed="true"] { background: rgba(10, 120, 170, 0.1); box-shadow: inset 0 0 0 2px #0A78AA; }
 #card-tip { margin-top: 10px; }
 /* the quiet line under the buttons (how to keep several parts; opens the parts list); with the
    buttons, it never scrolls away */
@@ -193,46 +240,90 @@ button:disabled { opacity: 0.45; cursor: default; }
 .card-actions button { background: var(--hover); flex: 1 1 auto; }
 @media (hover: hover) { .card-actions button:hover { background: var(--line); } }
 
-/* the parts list gives way first (large shrink factor), down to its heading, or to a few rows when open */
-#parts { display: flex; flex-direction: column; min-height: 50px; flex: 0 1000 auto; overflow: hidden; }
-#side.parts-open #parts { min-height: min(210px, 32vh); }
-/* open list: no flex basis of its own, it takes the space the card leaves (so the card is never
-   squeezed by a fraction of a pixel, which showed a needless scrollbar in its middle) */
-#side.parts-open #parts { flex: 1 1000 0px; }
-#parts-toggle {
-  width: 100%; display: flex; align-items: center; gap: 6px; text-align: left;
-  padding: 0 14px; min-height: 48px; font-weight: 600; border-radius: var(--r);
+/* ---- parts tab (left edge) and drawer (placed by main.js: --tab-top, --drawer-top ...) ---- */
+#parts-tab {
+  position: absolute; z-index: 13;
+  left: calc(var(--safe-l) + var(--tab-left, 0px)); top: var(--tab-top, calc(50% - 74px));
+  width: 48px; height: 148px; min-width: 48px; padding: 10px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-left: 0; border-radius: 0 14px 14px 0;
+  box-shadow: var(--shadow); touch-action: none;
 }
-#parts-toggle .chev { margin-left: auto; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform var(--t); opacity: 0.7; }
-#parts-toggle[aria-expanded="true"] .chev { transform: rotate(225deg) translate(-2px, -1px); }
-#parts-list {
-  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  padding: 0 6px 8px; border-top: 1px solid var(--line);
-  -webkit-overflow-scrolling: touch;
+#parts-tab.open { background: var(--panel-solid); }
+#parts-tab .tab-ico { flex: none; }
+/* the word reads from bottom to top */
+#parts-tab .tab-word {
+  -webkit-writing-mode: vertical-rl; writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 14.5px; font-weight: 600; white-space: nowrap; line-height: 1;
 }
-.group-title { margin: 12px 10px 4px; font-size: 12px; font-weight: 650; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
-.part-btn {
-  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  padding: 0 10px; min-height: 44px; border-radius: 10px; font-size: 14.5px;
+#parts-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#parts-tab.compact { height: 100px; }
+#parts-tab.compact .tab-word { display: none; }
+#parts-drawer {
+  position: absolute; z-index: 12;
+  left: var(--safe-l); top: var(--drawer-top, 70px); bottom: max(var(--drawer-bottom, 64px), var(--kb, 0px));
+  width: var(--drawer-w, 300px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--panel-solid); border: 1px solid var(--line); border-left: 0; border-radius: 0 14px 14px 0;
+  box-shadow: var(--shadow); touch-action: none;
 }
-.part-btn .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
-.part-btn .nm { flex: 1; min-width: 0; }
-.part-btn .tag { font-size: 12px; color: var(--muted); }
-.part-btn.is-hidden .nm { opacity: 0.45; text-decoration: line-through; }
-.part-btn.on { background: var(--on-bg); color: var(--on-text); }
-.part-btn.on .tag { color: inherit; opacity: 0.75; }
-
-/* ---- tools (bottom right) ---- */
-#tools {
-  position: absolute; z-index: 10;
-  right: calc(var(--safe-r) + 12px); bottom: calc(var(--safe-b) + 12px);
-  display: flex; padding: 4px; gap: 2px;
+.drawer-head { flex: none; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); }
+.drawer-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#drawer-title { margin: 0; font-size: 17px; font-weight: 650; }
+.search {
+  display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-left: 12px; min-height: 46px;
+  border-radius: 10px; background: var(--hover); border: 1px solid var(--line); color: var(--muted);
 }
+.search:focus-within { outline: 2px solid var(--focus); outline-offset: 0; }
+.search svg { flex: none; }
+/* 16 px: a smaller field makes Safari zoom the page when it takes focus */
+#parts-search {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; background: transparent;
+  font: inherit; font-size: 16px; color: var(--text); user-select: text; -webkit-user-select: text; touch-action: manipulation;
+}
+#parts-search::placeholder { color: var(--muted); opacity: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* only the tree scrolls */
+#parts-tree {
+  flex: 1 1 auto; min-height: 0; padding: 4px 6px 10px; overflow-y: auto;
+  overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+}
+#parts-none { flex: none; margin: 8px 16px 16px; font-size: 15px; }
+.tr { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-left: calc(var(--lv, 0) * 16px); border-radius: 10px; }
+.tr .chev { flex: none; width: 44px; min-width: 44px; padding: 0; display: grid; place-items: center; color: var(--muted); }
+.tr .chev-i { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--t); }
+.tr .chev[aria-expanded="true"] .chev-i { transform: translateY(-2px) rotate(45deg); }
+.tr-group .nm { flex: 1; min-width: 0; padding: 11px 0; font-size: 15px; font-weight: 650; line-height: 1.3; overflow-wrap: break-word; cursor: pointer; }
+/* a group's tooth range, "(21–27)", never breaks inside */
+.tr-group .nm .nowrap { white-space: nowrap; }
+.tr .cnt { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tr .eye { flex: none; width: 44px; min-width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: var(--muted); }
+.tr .eye[data-state="off"] { color: var(--text); }
+.tr-part .dot { flex: none; width: 12px; height: 12px; margin-left: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.part-name {
+  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; padding: 10px 6px 10px 16px;
+  text-align: left; font-size: 15px; line-height: 1.3; white-space: normal; overflow-wrap: break-word; position: relative;
+}
+.part-name[aria-pressed] { background: transparent; color: inherit; }
+.part-name .num { flex: none; min-width: 1.4em; font-variant-numeric: tabular-nums; font-weight: 600; }
+.part-name .nm { flex: 1 1 auto; min-width: 0; }
+/* "Hidden" is spoken, not shown: the struck-through muted name and the crossed eye show it */
+.part-name .tag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.tr-part.is-hidden .nm { color: var(--muted); text-decoration: line-through; }
+.tr-part.on { background: var(--on-bg); color: var(--on-text); }
+.tr-part.on .eye { color: inherit; }
+/* the focus ring on the selected row is drawn in the row's own text colour, inside it (the usual
+   ring colour is too close to the row's fill) */
+#parts-tree .tr.on button:focus-visible { outline-color: var(--on-text); outline-offset: -3px; }
+.tr-tip { padding-left: calc(var(--lv, 1) * 16px); }
+.tr-tip.no-tip { display: none; }
+#parts-tree.filtering .tr-group .chev { visibility: hidden; }
+#parts-tree.filtering .tr-group .nm { cursor: default; }
 
 /* ---- speed panel ---- */
 #speed {
   position: absolute; z-index: 20;
-  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 76px);
+  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 12px);
   width: 380px; padding: 10px 12px 12px 16px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
   animation: rise var(--t) ease-out; background: var(--panel-solid);
   user-select: text; -webkit-user-select: text;
@@ -253,14 +344,17 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 /* ---- toasts, loading, errors ---- */
 .toast {
-  position: absolute; z-index: 15; left: 50%; transform: translateX(-50%);
-  bottom: calc(var(--safe-b) + 16px);
-  padding: 10px 16px; border-radius: 999px; font-size: 14px;
+  position: absolute; z-index: 15; left: var(--toast-x, 50%); transform: translateX(-50%);
+  bottom: var(--toast-b, calc(var(--safe-b) + 60px)); width: max-content; max-width: var(--toast-w, calc(100% - 24px));
+  padding: 10px 16px; border-radius: 22px; font-size: 14px; text-align: center;
   background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
-  pointer-events: none; transition: opacity 300ms; white-space: nowrap;
+  pointer-events: none; transition: opacity 300ms;
 }
 .toast.fade { opacity: 0; }
-#notice { bottom: calc(var(--safe-b) + 70px); }
+/* a notice in both languages: one line each */
+#notice .line { display: block; }
+/* the hint goes above a notice shown at the same time */
+#hint:has(~ #notice:not([hidden])) { bottom: calc(var(--toast-b, 60px) + 76px); }
 #notice.has-action { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 16px; }
 #notice.has-action button { background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
 .loading {
@@ -280,53 +374,78 @@ button:disabled { opacity: 0.45; cursor: default; }
 #no3d .no3d-retry { margin-top: 6px; background: var(--on-bg); color: var(--on-text); border-radius: 999px; padding: 0 20px; }
 .no3d-retry-alt { font-weight: normal; opacity: 0.8; }
 .no3d-retry-main { font-weight: 600; }
-html.no3d #topbar, html.no3d #views, html.no3d #side, html.no3d #tools, html.no3d .loading, html.no3d #hint { display: none; }
+html.no3d #topbar, html.no3d #display-menu, html.no3d #parts-tab, html.no3d #parts-drawer, html.no3d #card, html.no3d .loading, html.no3d #hint { display: none; }
 #selftest { position: absolute; left: 0; bottom: 0; max-width: 40vw; max-height: 30vh; overflow: auto; font-size: 10px; z-index: 60; background: var(--panel-solid); margin: 0; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-/* ---- narrow windows ---- */
-@media (max-width: 900px) {
-  .brand h1 { font-size: 18px; }
-  .seg button { padding: 0 10px; }
-}
-/* ---- portrait: views and tools in one row under the top bar, panels as a bottom sheet ---- */
-@media (orientation: portrait) and (max-width: 1100px) {
-  #topbar { align-items: flex-start; }
-  .bar-controls { max-width: calc(100% - 140px); gap: 6px; }
-  .brand { padding: 4px 10px; }
+/* ---- upright: every window that is not wide; wide = (min-width: 900px) and (min-aspect-ratio: 1/1),
+   the same string as WIDE in main.js ---- */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .brand { padding: 4px 10px; min-width: 60px; }
   .brand h1 { font-size: 17px; }
-  .seg button { padding: 0 9px; }
-  #views {
-    top: calc(var(--bar-b, 62px) + 8px); transform: none;
-    flex-direction: row; gap: 2px;
+  #tri-count { display: none; }
+  #views button { padding: 0 9px; }
+  /* under 810 px: icons only; Reset and Display keep their names for screen readers (aria-label).
+     From 810 px (the iPad held upright) both words fit beside their icons in one row, in both
+     languages. */
+  @media (max-width: 809px) {
+    #views .reset-word, #btn-display .display-word { display: none; }
+    #btn-display { padding: 0; width: 52px; justify-content: center; }
   }
-  #views button { min-width: 56px; padding: 0 9px; }
-  #views .reset { border-top: 0; border-left: 1px solid var(--line); border-radius: 0 10px 10px 0; margin: 0 0 0 2px; }
-  #tools { bottom: auto; top: calc(var(--bar-b, 62px) + 8px); right: calc(var(--safe-r) + 12px); }
-  /* the sheet never reaches up to the row of pills */
-  #side {
+  @media (min-width: 810px) { #btn-display { padding: 0 12px; } }
+  .seg button { padding: 0 10px; }
+  /* the card is a sheet at the bottom, 36 px up (the corner strip is under it); main.js sets its
+     height (peek, half, tall: each at most what its content needs) */
+  #card {
     left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); width: auto;
-    top: auto; bottom: calc(var(--safe-b) + 10px); max-height: min(44%, calc(100% - var(--bar-b, 62px) - 140px));
-    flex-direction: column-reverse;
+    top: auto; bottom: calc(var(--safe-b) + 36px); max-height: none;
+    padding: 0 16px 10px; border-radius: 18px 18px 14px 14px; overflow: visible; background: var(--panel-solid);
   }
-  #side.parts-open { height: min(44%, calc(100% - var(--bar-b, 62px) - 140px)); }
-  /* with the name card (and more so with the list as well) a little more room, so the card is seldom squeezed */
-  #side.has-card { max-height: min(48%, calc(100% - var(--bar-b, 62px) - 140px)); }
-  #side.parts-open.has-card { height: min(50%, calc(100% - var(--bar-b, 62px) - 140px)); max-height: none; }
-  #side.parts-open #parts { min-height: min(160px, 18vh); }
-  /* comfortable line length across the wide sheet */
+  /* the grab handle: a short bar in a 44 px strip; the handle and the head move the sheet */
+  #sheet-handle {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    width: 100%; min-height: 44px; height: 44px; padding: 0; border-radius: 14px 14px 0 0;
+    touch-action: none; cursor: grab;
+  }
+  /* 6 px between the handle's strip and the chevron and the X under it */
+  #card .card-head .icon { margin-top: 6px; }
+  #sheet-handle .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--muted); opacity: 0.7; }
+  @media (hover: hover) { #sheet-handle:hover { background: transparent; } }
+  #card .card-head { touch-action: none; }
+  #card .card-head .card-title { cursor: grab; }
+  /* peek: the handle, the head, the buttons and the line under them; no body */
+  #card.peek #card-body { display: none !important; }
+  /* a sheet at least 700 px wide: facts left, memory tip right, scrolling together */
+  #card.two-col #card-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; align-content: start; }
+  #card.two-col #card-tip { margin-top: 6px; }
+  /* sizes for the heights are read with the body at its natural size */
+  #card.measuring { height: auto !important; }
+  #card.measuring #card-body { flex: none; overflow: visible; }
+  /* the four buttons in one row; two rows of two when a label does not fit (main.js) */
+  #card .card-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #card .card-actions.two-rows { grid-template-columns: 1fr 1fr; }
+  /* while it is dragged up, the sheet's colour reaches down to its resting bottom */
+  #card::after {
+    content: ""; display: none; position: absolute; left: -1px; right: -1px; top: calc(100% - 14px);
+    background: var(--panel-solid); border: 1px solid var(--line); border-top: 0; pointer-events: none;
+  }
+  #card.dragging.drag-up::after { display: block; height: calc(var(--sheet-under, 0px) + 14px); }
+  /* (no rule may change the card's animation while it is dragged: when such a rule goes, on the
+     release, the entrance animation starts again from opacity 0 and the sheet blinks) */
+  #card.settling { transition: transform 160ms ease-out; }
+  /* comfortable line length across the wide card */
   .tip-hook, .tip-more { max-width: 62ch; }
-  #speed { left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); width: auto; top: auto; bottom: calc(var(--safe-b) + 10px); max-height: min(52%, calc(100% - var(--bar-b, 62px) - 140px)); }
-  #hint { bottom: calc(var(--safe-b) + 76px); }
+  #speed { left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); width: auto; top: auto; bottom: calc(var(--safe-b) + 36px); max-height: min(52%, calc(100% - var(--bar-b, 62px) - 140px)); }
 }
-@media (max-width: 600px) {
-  .seg button { padding: 0 8px; font-size: 14px; }
-  #views button { min-width: 54px; font-size: 14px; }
+/* phones (not a target): the view row may wrap onto a second line */
+@media (max-width: 699px) {
+  #topbar { flex-wrap: wrap; row-gap: 6px; }
+  #views { order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; margin: 0; }
 }
 
-/* ---- bottom left corner: credits link and frame-rate readout (free of the view pill, the card and the tools) ---- */
+/* ---- bottom left corner: credits link and frame-rate readout ---- */
 #corner {
   position: absolute; z-index: 10;
   left: calc(var(--safe-l) + 12px); bottom: calc(var(--safe-b) + 17px);
@@ -354,12 +473,23 @@ html.no3d #topbar, html.no3d #views, html.no3d #side, html.no3d #tools, html.no3
 }
 #fps.live { color: var(--text); }
 html.no3d #corner { display: none; }
-/* portrait: the bottom sheet rises 24 px to leave a strip for the corner under it */
-@media (orientation: portrait) and (max-width: 1100px) {
+/* upright: a strip at the very bottom, under the card */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
   #corner { bottom: calc(var(--safe-b) + 1px); left: calc(var(--safe-l) + 10px); }
   #credits-link { min-height: 32px; padding: 0 10px; font-size: 13px; }
-  #side { bottom: calc(var(--safe-b) + 34px); }
-  #speed { bottom: calc(var(--safe-b) + 34px); }
-  #hint { bottom: calc(var(--safe-b) + 100px); }
-  #notice { bottom: calc(var(--safe-b) + 94px); }
+}
+
+/* ---- a forced-colours (high contrast) theme: the states drawn only with a background get the
+   system's own colours, and every button a border ---- */
+@media (forced-colors: active) {
+  button { border: 1px solid ButtonText; }
+  button[aria-pressed="true"], button.on, #btn-display[aria-expanded="true"], #parts-tree .tr.on, #parts-tree .tr.on button {
+    forced-color-adjust: none; background: Highlight; color: HighlightText;
+  }
+  .menu-toggle[aria-pressed="true"] { background: Canvas; color: CanvasText; }
+  .menu-toggle .switch { forced-color-adjust: none; background: Canvas; border: 1px solid ButtonText; }
+  .menu-toggle[aria-pressed="true"] .switch { background: Highlight; border-color: Highlight; }
+  .menu-toggle .switch::after { forced-color-adjust: none; background: ButtonText; }
+  .menu-toggle[aria-pressed="true"] .switch::after { background: HighlightText; }
+  #parts-tree .tr.on button:focus-visible { outline-color: HighlightText; }
 }

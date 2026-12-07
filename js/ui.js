@@ -1,6 +1,6 @@
-// DOM helpers: parts list, name card, speed panel, toasts.
+// DOM helpers: name card, class tips, speed panel, toasts (the parts tree is in tree.js).
 import { t, nameOf, getLang, fill } from './i18n.js';
-import { tipsData, tipFor, classTipFor, classTipKey } from './tips.js';
+import { tipsData, tipFor, classTipKey } from './tips.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
@@ -35,8 +35,8 @@ export function orderedGroups( manifest ) {
 }
 
 // A class tip under a group heading of the parts list: hook, then a More / Less button
-// that opens the longer text below it. Filled by refreshPartsList (current language).
-function classTipBlock( cls, onToggle ) {
+// that opens the longer text below it. Filled by the parts tree (tree.js, current language).
+export function classTipBlock( cls, onToggle ) {
   const box = document.createElement( 'div' );
   box.className = 'tip tip-list';
   box.dataset.tipCls = classTipKey( cls );
@@ -68,39 +68,10 @@ function classTipBlock( cls, onToggle ) {
   return box;
 }
 
-function fillToggle( btn, open ) {
+export function fillToggle( btn, open ) {
   const d = tipsData();
   btn.setAttribute( 'aria-expanded', String( open ) );
   btn.querySelector( '.tip-toggle-text' ).textContent = d ? nameOf( open ? d.less_label : d.more_label ) : '';
-}
-
-export function buildPartsList( manifest, onPick ) {
-  const list = $( 'parts-list' );
-  list.textContent = '';
-  const tipShown = new Set();
-  for ( const [ cls, parts ] of orderedGroups( manifest ) ) {
-    const h = document.createElement( 'div' );
-    h.className = 'group-title';
-    h.dataset.cls = cls;
-    list.append( h );
-    // class tip once per tip: the teeth tip (FDI numbers of both jaws) under the first tooth group only
-    const key = classTipKey( cls );
-    if ( [ 'cranial', 'facial', 'teeth' ].includes( key ) && ! tipShown.has( key ) ) {
-      tipShown.add( key );
-      list.append( classTipBlock( cls ) );
-    }
-    for ( const p of parts ) {
-      const b = document.createElement( 'button' );
-      b.type = 'button';
-      b.className = 'part-btn';
-      b.dataset.id = p.id;
-      b.innerHTML = '<span class="dot"></span><span class="nm"></span><span class="tag"></span>';
-      b.querySelector( '.dot' ).style.background = p.color;
-      b.addEventListener( 'click', () => onPick( p.id ) );
-      list.append( b );
-    }
-  }
-  $( 'parts-count' ).textContent = '(' + manifest.parts.length + ')';
 }
 
 // how many parts are shown (not hidden); every part before the model is there
@@ -126,58 +97,6 @@ export function renderKeepHint( manifest, viewer ) {
     : fill( t( 'keep_count' ), { n, total, parts: t( 'parts' ) } );
   if ( el.textContent !== text ) el.textContent = text;
   return changed;
-}
-
-export function refreshPartsList( manifest, viewer ) {
-  const byId = new Map( manifest.parts.map( ( p ) => [ p.id, p ] ) );
-  // the count beside "Parts": (51) with everything shown, (3/51) when not
-  const total = manifest.parts.length, shown = shownParts( manifest, viewer );
-  $( 'parts-count' ).textContent = shown >= total ? '(' + total + ')' : '(' + shown + '/' + total + ')';
-  document.querySelectorAll( '#parts-list .group-title' ).forEach( ( h ) => { h.textContent = nameOf( manifest.classes[ h.dataset.cls ] ) || h.dataset.cls; } );
-  document.querySelectorAll( '#parts-list .tip-list' ).forEach( ( box ) => {
-    const tip = classTipFor( box.dataset.tipCls );
-    box.hidden = ! tip;
-    if ( ! tip ) return;
-    box.querySelector( '.tip-hook span' ).textContent = nameOf( tip.hook );
-    const more = box.querySelector( '.tip-more' );
-    more.textContent = nameOf( tip.more );
-    fillToggle( box.querySelector( '.tip-toggle' ), ! more.hidden );
-  } );
-  document.querySelectorAll( '#parts-list .part-btn' ).forEach( ( b ) => {
-    const p = byId.get( b.dataset.id );
-    const st = viewer?.parts.get( p.id );
-    b.querySelector( '.nm' ).textContent = nameOf( p );
-    const hidden = !! st?.hidden;
-    b.querySelector( '.tag' ).textContent = hidden ? t( 'hidden' ) : ( p.fdi ? String( p.fdi ) : '' );
-    b.classList.toggle( 'is-hidden', hidden );
-    b.classList.toggle( 'on', viewer?.selected === p.id );
-    b.setAttribute( 'aria-pressed', viewer?.selected === p.id ? 'true' : 'false' );
-  } );
-}
-
-export function scrollPartIntoView( id ) {
-  const list = $( 'parts-list' );
-  const b = list.querySelector( `.part-btn[data-id="${ id }"]` );
-  if ( ! b || list.hidden ) return;
-  // scroll the list only (scrollIntoView may also scroll the fixed page when the list is clipped)
-  const lr = list.getBoundingClientRect(), br = b.getBoundingClientRect();
-  const top = lr.top + list.clientTop + 4, bottom = lr.top + list.clientTop + list.clientHeight - 4;
-  // a group heading and class tip right above the row come along, so they are never cut in half
-  const above = [];
-  for ( let e = b.previousElementSibling; e && /\b(group-title|tip-list)\b/.test( e.className ); e = e.previousElementSibling ) {
-    if ( ! e.hidden ) above.push( e.getBoundingClientRect() );
-  }
-  const blockTop = above.length ? above[ above.length - 1 ].top : br.top;
-  let d = 0;
-  if ( br.bottom - blockTop <= bottom - top ) {
-    // the row and what is above it fit: show them in full
-    if ( blockTop < top ) d = blockTop - top;
-    else if ( br.bottom > bottom ) d = br.bottom - bottom;
-  } else if ( br.top < top || br.bottom > bottom || above.some( ( r ) => r.top < top && r.bottom > top ) ) {
-    // they do not fit: the row goes to the top, nothing above it shows cut off
-    d = br.top - top;
-  }
-  if ( d ) list.scrollTop += d;
 }
 
 export function renderCard( manifest, part, open = false ) {
@@ -241,13 +160,25 @@ export function renderResults( results ) {
 }
 
 let toastTimer = 0;
-// A toast; ms = 0 keeps it up. `action` ({ label, fn }) adds a button to it.
+// A toast; ms = 0 keeps it up. `action` ({ label, fn }) adds a button to it. `text` may also be a
+// list of [ text, lang ]: one line each, in that order (a notice in both languages).
 export function notice( text, ms = 3500, action = null ) {
   const n = $( 'notice' );
   n.textContent = '';
-  const s = document.createElement( 'span' );
-  s.textContent = text;
-  n.append( s );
+  if ( Array.isArray( text ) ) {
+    for ( const [ s, l ] of text ) {
+      const line = document.createElement( 'span' );
+      line.className = 'line';
+      line.lang = l;
+      line.textContent = s;
+      n.append( line );
+    }
+    text = text.map( ( x ) => x[ 0 ] ).join( '' );
+  } else {
+    const s = document.createElement( 'span' );
+    s.textContent = text;
+    n.append( s );
+  }
   if ( action ) {
     const b = document.createElement( 'button' );
     b.type = 'button';

@@ -100,6 +100,7 @@ uniform float uSutK;       // suture line strength (alpha)
 uniform float uSutRise;    // z must rise at least this fast (x 1/6 per mm) for a line
 uniform float uPx;         // device pixels per CSS pixel in use
 uniform float uIso;        // 1 = one part shown on its own: own fine shadow, no cavity, no sutures
+uniform float uApart;      // "Spread apart" (0 to 1, follows its animation): own fine shadow, no sutures
 uniform float uGlint;      // 1 on teeth
 uniform float uGlintK;     // glint strength
 uniform float uGlintT;     // glint threshold (closer to 1 = smaller)
@@ -152,7 +153,7 @@ void main() {
   // fine shadow: the part's own when it is shown alone or the mouth is open; next to a suture
   // the narrow crack between two bones is not a shadow worth a shape (the suture line marks it)
   float fineOwn = vAux.w;
-  float fine = mix( vAux.x, fineOwn, own );
+  float fine = mix( vAux.x, fineOwn, max( own, uApart ) );
   // (the parietals: none within 4.5 mm of the sagittal suture, whose serrations interlock
   // in a band that wide and baked a crack shadow along every tooth)
   float ease = smoothstep( 0.08, 0.6, z ) * mix( 1.0, smoothstep( 0.45, 0.75, mid ), uMidBand );
@@ -218,7 +219,7 @@ void main() {
   // neighbour lying under the surface, or one coarse triangle spanning the border)
   // a line would be a broad smudge: none there
   sut *= smoothstep( uSutRise * 0.75, uSutRise, zg / max( mmPx, 1e-6 ) * 6.0 );
-  col = mix( col, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - cav ) );
+  col = mix( col, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) * ( 1.0 - cav ) );
   // looking into a part from the inside (through an opening): deep; a lighter deep when
   // the part is shown alone, the shade on teeth
   vec3 back = uCavK > 0.5 ? mix( uCavity, uShade, 0.45 * uIso ) : uShade;
@@ -315,6 +316,8 @@ export const shared = {
   uGlintT: { value: 0.985 },
   uPx: { value: 1 },
   uIso: { value: 0 },
+  // "Spread apart": the animation value k of the parts' offsets (one value for every part)
+  uApart: { value: 0 },
   uViewport: { value: new THREE.Vector2( 1, 1 ) },
   uDepthPush: { value: 0.00012 },
   uHullSn: { value: 0.75 },

@@ -1,12 +1,14 @@
 // Start-up and wiring between the 3D view and the page controls.
 import { Viewer, THREE } from './viewer.js';
-import { initText, setLang, getLang, t, applyText, nameOf } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
 import { loadTips } from './tips.js';
 import { DetailGovernor } from './detail.js';
 import { Guard, readGuard, offAt, firstLevel } from './guard.js';
+import { PartsTree, checkTree, fallbackTree } from './tree.js';
+import { DisplayMenu } from './menu.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -61,6 +63,7 @@ const prefs = ( () => {
     outlines: s.outlines !== false,
     theme: s.theme === 'light' ? 'light' : 'dark',
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
+    open: readOpen( s.open ), // the parts tree's open groups, per section: { skull: [ group ids ] }
   };
 } )();
 // Automatic detail (see applyDetail): the governor's state from the last visit and what the
@@ -95,7 +98,7 @@ for ( const [ k, v ] of Object.entries( urlOverrides ) ) if ( v !== null ) state
 // pins Medium unless level= says otherwise)
 let auto = ! urlOverrides.level && ! SELFTEST;
 // The crash guard (js/guard.js): a level that ended the page on an earlier visit is left alone
-// for a while. Off, completely, with level= in the address (the owner's level= must always work)
+// for a while. Off, completely, with level= in the address (a level= in the address must always work)
 // and in the self-test (its own cases switch it on through a test hook).
 const storageOf = ( name ) => { try { return window[ name ]; } catch ( e ) { return null; } };
 const guard = new Guard( { on: ! urlOverrides.level && ! SELFTEST, local: storageOf( 'localStorage' ), session: storageOf( 'sessionStorage' ),
@@ -113,23 +116,59 @@ function firstModel( urlLevel, selftest, detailStart, off ) {
 }
 state.level = firstModel( urlOverrides.level, SELFTEST, savedDetail, guard.on ? guard.off : [] );
 const DETAIL_LOG = params.get( 'detail' ) === 'log';
-// Saves only the setting the user just changed (URL presets stay out of storage).
+// Saves only the setting the user just changed (URL presets stay out of storage). The text it
+// writes is noted (skullApp.savedSettings); the self-test stores nothing, it only notes the text.
+let savedSettings = null;
 const save = ( key ) => {
-  if ( SELFTEST || ! key ) return;
+  if ( ! key ) return;
   prefs[ key ] = state[ key ];
-  try { localStorage.setItem( 'skull.settings', JSON.stringify( prefs ) ); } catch ( e ) { /* private mode */ }
+  savedSettings = JSON.stringify( prefs );
+  if ( SELFTEST ) return;
+  try { localStorage.setItem( 'skull.settings', savedSettings ); } catch ( e ) { /* private mode */ }
 };
+// The saved open groups: an object of section id -> list of group ids; anything else is left out,
+// value by value (the ids are checked against the tree when it is built).
+function readOpen( v ) {
+  const out = {};
+  if ( ! v || typeof v !== 'object' || Array.isArray( v ) ) return out;
+  for ( const [ k, list ] of Object.entries( v ) ) {
+    if ( Array.isArray( list ) ) out[ k ] = [ ...new Set( list.filter( ( x ) => typeof x === 'string' && x ) ) ];
+  }
+  return out;
+}
 
 const timings = { moduleStart: performance.now() };
+const SLOW_MODEL_MS = 45000; // the model's notice (slowModel)
+let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
+let tree, menu, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
+let treeBuilds = 0; // how many times its rows were built (the self-test reads it: once on a plain visit)
 const results = [];
 let busy = false;
 
+// A file that did not arrive (the manifest, a module loaded later) is the connection, not the
+// device: the card of kind 'timeout' ("did not load this time ... reload").
+const NET_FAULT = /failed to fetch|load failed|networkerror|dynamically imported module|importing a module script failed/i;
 start().catch( ( e ) => {
   console.error( e );
-  if ( ! viewer ) window.__skullFail?.( 'start failed: ' + ( e && e.message ) );
+  const net = !! e && ( e.net === true || NET_FAULT.test( String( e.message || '' ) ) );
+  if ( ! viewer ) window.__skullFail?.( 'start failed: ' + ( e && e.message ), net ? 'timeout' : undefined );
   else showLoadError( state.level, e );
 } );
+
+// a JSON file of the page; a failure to get it (no answer, an HTTP error, a body cut short) is
+// marked as the connection's (e.net)
+async function fetchJson( url ) {
+  try {
+    const r = await fetch( url );
+    if ( ! r.ok ) throw new Error( url + ': HTTP ' + r.status );
+    return await r.json();
+  } catch ( e ) {
+    const err = e instanceof Error ? e : new Error( String( e ) );
+    err.net = true;
+    throw err;
+  }
+}
 
 async function start() {
   // no level is allowed (the 3D model ended the page on earlier visits): the guard's own card with
@@ -137,6 +176,9 @@ async function start() {
   // anything), and nothing else runs
   if ( ! state.level ) { window.__skullFail?.( 'the 3D model ended the page on earlier visits', 'guard' ); return; }
   if ( S.failed ) return; // the watchdog already showed the "no 3D" card
+  // the model not on screen 45 s after the 3D code started (a model file that is only slow): a calm
+  // notice in both languages, Vietnamese first, that stays until the model arrives
+  setTimeout( slowModel, Math.max( 0, timings.moduleStart + SLOW_MODEL_MS - performance.now() ) );
   // shot=WxH pins the app to a fixed CSS size (headless screenshots resize the
   // viewport just before capture without running scripts, which would stretch the canvas)
   const shot = ( params.get( 'shot' ) || '' ).match( /^(\d+)x(\d+)$/ );
@@ -144,20 +186,26 @@ async function start() {
   const early = S.early;
   // memory tips: fetched alongside, never waited for (the page works without them)
   const tipsLoad = loadTips();
+  // the parts tree: fetched before the manifest is awaited, never waited for. Its rows are built
+  // once, when the file arrives; only when the tree is needed before that (the drawer opens), or
+  // when the file fails, one flat group per class is built instead (see needTree)
+  const treeLoad = loadTreeFile();
   manifest = early ? await early.manifest.catch( () => null ) : null;
-  if ( ! manifest ) manifest = await ( await fetch( 'models/manifest.json' ) ).json();
+  if ( ! manifest ) manifest = await fetchJson( 'models/manifest.json' );
   timings.manifest = performance.now();
   applyPalette( manifest );
   initText( manifest.ui_text );
   setLang( state.lang );
   applyTheme();
   applyText();
-  ui.buildPartsList( manifest, pickFromList );
+  refreshTree(); // the count on the tab (the tree itself comes with its file)
+  treeReady = treeLoad.then( ( d ) => buildTree( d ) );
+  menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), credits: $( 'credits-link' ) } );
   syncControls();
   const tipsReady = tipsLoad.then( ( d ) => {
     if ( ! d ) return null;
-    ui.refreshPartsList( manifest, viewer );
-    if ( viewer?.selected ) { onSelect( viewer.selected, true ); ui.scrollPartIntoView( viewer.selected ); }
+    refreshTree();
+    if ( viewer?.selected ) { onSelect( viewer.selected, true ); if ( drawerOpen() ) tree.scrollTo( viewer.selected ); }
     return d;
   } );
 
@@ -186,6 +234,10 @@ async function start() {
   }
   startGovernor( SELFTEST ? null : savedDetail );
   window.skullApp = { viewer, manifest, state, setLevel, setLook, setOutlines, results, timings, tipsReady, version: VERSION, pickFromList, setPartsOpen,
+    setDrawerOpen: setPartsOpen, menu, treeReady, WIDE,
+    tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
+    get savedSettings() { return savedSettings; },
+    sheet: { get height() { return ! isWide() && ! $( 'card' ).hidden ? cardState.sheet : null; }, heights: () => ( cardState.px ? { ...cardState.px } : null ) },
     detail: { get governor() { return governor; }, get auto() { return auto; }, setAuto, apply: applyDetail, get saved() { return savedKey; },
       restart: ( text ) => { startGovernor( readDetail( text ) ); applyDetail( 'restart' ); return governor.snapshot(); },
       guard: guardHook } };
@@ -195,7 +247,9 @@ async function start() {
   viewer.on( 'select', onSelect );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
-  viewer.on( 'visibility', () => { ui.refreshPartsList( manifest, viewer ); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
+  viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
+  // the marked view button (aria-pressed) follows the viewer
+  viewer.on( 'viewname', syncViewMark );
   wireDetail();
   let lostTimer = 0;
   viewer.on( 'context', ( c ) => {
@@ -211,6 +265,7 @@ async function start() {
   viewer.on( 'fallback', () => { ui.notice( t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
+    slowModelDone();
     $( 'loading' ).hidden = true;
     ui.setProgress( null );
     showHint();
@@ -238,6 +293,7 @@ async function start() {
     await loadLevel( state.level, early );
   } finally { lock( false ); }
   applyViewPresets();
+  syncViewMark( viewer.viewName() );
   applyDetail( 'start' );
 
   if ( SELFTEST ) {
@@ -246,6 +302,20 @@ async function start() {
   } else if ( params.get( 'autotest' ) === '1' ) {
     setTimeout( () => runOne( 1.5, 0.7 ), 300 );
   }
+}
+
+// (SLOW_MODEL_MS and slowNote are declared above start(): it reads them before its first await)
+function slowModel() {
+  // only while a download is really running: after a failed load the error notice with its
+  // Try again button stays
+  if ( timings.firstFrame || S.failed || ! manifest || ! busy ) return;
+  ui.notice( [ [ textIn( 'slow_model', 'vi' ), 'vi' ], [ textIn( 'slow_model', 'en' ), 'en' ] ], 0 );
+  slowNote = $( 'notice' ).firstChild;
+}
+// the model is on screen: the notice goes, unless another one has taken its place
+function slowModelDone() {
+  if ( slowNote?.isConnected ) ui.notice( '', 1 );
+  slowNote = null;
 }
 
 // ---- level loading ----
@@ -543,9 +613,7 @@ function syncControls() {
   ui.setPressed( 'lang-seg', 'lang', state.lang );
   ui.setPressed( 'stress-seg', 'stress', viewer ? viewer.stressCount : 1 );
   $( 'btn-outlines' ).setAttribute( 'aria-pressed', String( state.outlines ) );
-  const bg = t( 'background' ) + ': ' + t( state.theme );
-  $( 'btn-theme' ).setAttribute( 'aria-label', bg );
-  $( 'btn-theme' ).title = bg;
+  ui.setPressed( 'theme-seg', 'theme', state.theme );
   // developer read-out (dev=1): version · auto or pinned · level · triangles · moving picture size
   const tris = viewer?.levelTriangles;
   const loc = getLang() === 'vi' ? 'vi-VN' : 'en-GB';
@@ -554,31 +622,40 @@ function syncControls() {
   if ( tris ) bits.push( t( 'detail_' + state.level ), `${ tris.toLocaleString( loc ) } ${ t( 'triangles' ) }`, 'moving x' + ( viewer?.moveScale ?? 1 ) );
   $( 'tri-count' ).textContent = bits.join( ' · ' );
   document.title = SELFTEST && /SELFTEST/.test( document.title ) ? document.title : t( 'title' );
+  syncApart();
 }
 
 function wireControls() {
   document.querySelectorAll( '#look-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setLook( b.dataset.look ) ) );
   document.querySelectorAll( '#lang-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
     state.lang = b.dataset.lang; setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
-    ui.refreshPartsList( manifest, viewer );
+    refreshTree();
+    syncDrawerLabel();
     onSelect( viewer.selected, true );
     refreshSpeedFacts();
     requestAnimationFrame( () => updateInsets() );
   } ) );
   // the views; "Reset" also brings every hidden part back
   document.querySelectorAll( '#views button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
+    framingStarts();
     if ( b.classList.contains( 'reset' ) ) viewer.reset(); else viewer.view( b.dataset.view );
   } ) );
   $( 'btn-outlines' ).addEventListener( 'click', () => setOutlines( ! state.outlines ) );
-  $( 'btn-theme' ).addEventListener( 'click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save( 'theme' ); syncControls(); } );
+  document.querySelectorAll( '#theme-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
+    state.theme = b.dataset.theme === 'light' ? 'light' : 'dark'; applyTheme(); save( 'theme' ); syncControls();
+  } ) );
   $( 'card-close' ).addEventListener( 'click', () => viewer.select( null ) );
-  $( 'btn-hide' ).addEventListener( 'click', () => viewer.selected && viewer.hide( viewer.selected ) );
-  $( 'btn-isolate' ).addEventListener( 'click', () => viewer.selected && viewer.isolate( viewer.selected ) );
-  $( 'btn-showall' ).addEventListener( 'click', () => viewer.showAll() );
-  // the line under the buttons: opens the parts list at the selected part
+  $( 'btn-hide' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; if ( viewer.keeping && viewer.framed ) framingStarts(); viewer.hide( viewer.selected ); } );
+  $( 'btn-isolate' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; framingStarts(); viewer.isolate( viewer.selected ); } );
+  $( 'btn-showall' ).addEventListener( 'click', () => { framingStarts(); viewer.showAll(); } );
+  $( 'btn-apart' ).addEventListener( 'click', () => { if ( viewer.selected ) viewer.setApart( ! viewer.apart.on ); } );
+  viewer.on( 'apart', syncApart );
+  wireCard();
+  // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
+  // (a search that hides that row stays, and nothing scrolls)
   $( 'keep-hint' ).addEventListener( 'click', () => {
-    if ( $( 'parts-list' ).hidden ) setPartsOpen( true );
-    if ( viewer.selected ) ui.scrollPartIntoView( viewer.selected );
+    if ( ! drawerOpen() ) setPartsOpen( true );
+    if ( viewer.selected ) tree.scrollTo( viewer.selected );
   } );
   // memory tip: More / Less; the choice carries over to the next part (and is saved)
   $( 'card-tip-toggle' ).addEventListener( 'click', () => {
@@ -586,10 +663,10 @@ function wireControls() {
     save( 'tipOpen' );
     ui.renderCardTip( manifest.parts.find( ( p ) => p.id === viewer.selected ), state.tipOpen );
     updateInsets();
-    ui.scrollPartIntoView( viewer.selected ); // the open list may have become shorter
+    if ( drawerOpen() && viewer.selected ) tree.scrollTo( viewer.selected ); // the drawer may have become shorter
   } );
-  $( 'parts-toggle' ).addEventListener( 'click', () => setPartsOpen( $( 'parts-list' ).hidden ) );
-  $( 'btn-speed' ).addEventListener( 'click', () => setSpeedOpen( $( 'speed' ).hidden ) );
+  wireDrawer();
+  $( 'btn-speed' ).addEventListener( 'click', () => { menu.close(); setSpeedOpen( $( 'speed' ).hidden ); } );
   $( 'speed-close' ).addEventListener( 'click', () => setSpeedOpen( false ) );
   $( 'btn-run' ).addEventListener( 'click', () => runOne() );
   $( 'btn-runall' ).addEventListener( 'click', () => runAll() );
@@ -598,8 +675,16 @@ function wireControls() {
     viewer.setStress( Number( b.dataset.stress ) ); syncControls(); refreshSpeedFacts();
   } ) );
   window.addEventListener( 'resize', () => { updateInsets( false ); refreshSpeedFacts(); } );
+  // Escape closes one thing per press: the Display menu, the speed panel, the search text (only
+  // while the drawer is open and the field holds text), the drawer, the card
   window.addEventListener( 'keydown', ( e ) => {
-    if ( e.key === 'Escape' ) { if ( ! $( 'speed' ).hidden ) setSpeedOpen( false ); else viewer.select( null ); }
+    if ( e.key !== 'Escape' ) return;
+    const field = $( 'parts-search' );
+    if ( menu.isOpen ) menu.close();
+    else if ( ! $( 'speed' ).hidden ) setSpeedOpen( false );
+    else if ( drawerOpen() && field.value ) { e.preventDefault(); setSearch( '' ); }
+    else if ( drawerOpen() ) setPartsOpen( false );
+    else viewer.select( null );
   } );
   // keyboard on the focused model: arrows turn it, + and - zoom
   $( 'view' ).addEventListener( 'keydown', ( e ) => {
@@ -612,12 +697,188 @@ function wireControls() {
   } );
 }
 
+// The parts drawer opens or closes (the tab, its X, Escape, the line under the card's buttons,
+// panel=parts and drawer=1 in the address). It always starts closed.
 function setPartsOpen( open ) {
-  $( 'parts-list' ).hidden = ! open;
-  $( 'parts-toggle' ).setAttribute( 'aria-expanded', String( open ) );
-  $( 'side' ).classList.toggle( 'parts-open', open );
-  if ( open ) { ui.refreshPartsList( manifest, viewer ); if ( viewer.selected ) ui.scrollPartIntoView( viewer.selected ); }
+  open = !! open;
+  if ( open === drawerOpen() ) return;
+  const field = $( 'parts-search' ), drawer = $( 'parts-drawer' );
+  // focus inside the closing drawer would be lost: it goes to the tab that opens it
+  const focusBack = ! open && drawer.contains( document.activeElement );
+  if ( ! open && document.activeElement === field ) field.blur();
+  if ( open ) { needTree(); lowerSheetForDrawer(); }
+  drawer.hidden = ! open;
+  $( 'parts-tab' ).setAttribute( 'aria-expanded', String( open ) );
+  $( 'parts-tab' ).classList.toggle( 'open', open );
+  syncDrawerLabel();
+  // upright: the framing inset of a drawer that was open goes when it closes
+  if ( ! open ) uprightInset = false;
   updateInsets();
+  if ( focusBack ) $( 'parts-tab' ).focus( { preventScroll: true } );
+  if ( open ) { refreshTree(); if ( viewer?.selected ) tree.scrollTo( viewer.selected ); }
+}
+
+// Upright in a short window: the drawer opening over a sheet at half (or tall) leaves it too
+// little room above the sheet, so the sheet goes down to peek (not remembered as the user's height). If
+// that is still too little, the drawer reaches down over the sheet (placePanels).
+const DRAWER_ROOM = 220; // px between the top bar and the sheet's top that the drawer wants
+function lowerSheetForDrawer() {
+  const el = $( 'card' );
+  if ( isWide() || el.hidden || ! cardState.px || ! cardState.sheet || cardState.sheet === 'peek' || cardState.drag ) return;
+  // the sheet's top once the drawer is open (a tall sheet comes down to half then)
+  const px = cardState.px, h = cardState.sheet === 'tall' ? px.half || px.peek : px[ cardState.sheet ];
+  const barB = $( 'topbar' ).getBoundingClientRect().bottom;
+  if ( el.getBoundingClientRect().bottom - h - barB < DRAWER_ROOM ) cardState.sheet = 'peek';
+}
+
+// ---- the parts drawer: tab, tree, eyes, search (tree.js holds the tree itself) ----
+// The two layouts: wide is this media query (the style sheet uses the same string), upright is
+// every other window.
+const WIDE = '(min-width: 900px) and (min-aspect-ratio: 1/1)';
+const isWide = () => matchMedia( WIDE ).matches;
+const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
+// upright: a framing that started while the drawer was open frames into the area right of the
+// drawer and its tab, until the drawer closes
+let uprightInset = false;
+
+function loadTreeFile() {
+  return fetch( 'content/skull_tree.json' )
+    .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
+    .catch( ( e ) => { console.warn( 'parts tree not loaded:', e && e.message ); return null; } );
+}
+
+// Builds the tree from the file's data, or (data missing or wrong) one flat group per class. The
+// search text, the open groups and the selection carry over.
+function buildTree( data ) {
+  let checked = data ? checkTree( data, manifest ) : null;
+  if ( data && ! checked ) console.warn( 'parts tree: the file does not match the manifest; one flat group per class is shown' );
+  if ( ! checked ) checked = fallbackTree( manifest );
+  if ( ! tree ) {
+    tree = new PartsTree( { root: $( 'parts-tree' ), none: $( 'parts-none' ), manifest, viewer: () => viewer,
+      onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
+      onTip: () => { if ( viewer?.selected ) tree.scrollTo( viewer.selected ); } } );
+  }
+  const saved = state.open[ checked.section ];
+  tree.build( checked, Array.isArray( saved ) ? saved.slice() : [] );
+  treeBuilds ++;
+  if ( viewer?.selected ) tree.reveal( viewer.selected, drawerOpen() );
+  refreshTree();
+  return tree.data;
+}
+
+// The tree, built now if its file has not arrived yet (one flat group per class until it does).
+function needTree() {
+  if ( ! tree ) buildTree( null );
+  return tree;
+}
+
+// names, counts and eyes of the tree, and the count on the tab ("51", or "3/51")
+function refreshTree() {
+  const total = manifest.parts.length, shown = ui.shownParts( manifest, viewer );
+  const text = shown >= total ? String( total ) : shown + '/' + total;
+  if ( $( 'parts-count' ).textContent !== text ) $( 'parts-count' ).textContent = text;
+  if ( tree ) tree.refresh();
+}
+
+// only the user's own taps on a chevron or a group's name come here; the flat list shown while
+// the tree file is missing never writes over the remembered open groups of the real tree
+function saveOpen( ids ) {
+  if ( tree.data.fallback ) return;
+  state.open = { ...state.open, [ tree.data.section ]: ids };
+  save( 'open' );
+}
+
+function syncDrawerLabel() {
+  const tab = $( 'parts-tab' );
+  tab.dataset.tAria = drawerOpen() ? 'parts_close' : 'parts_open';
+  const s = t( tab.dataset.tAria );
+  tab.setAttribute( 'aria-label', s );
+  tab.title = s;
+}
+
+// a tap on a part row or an eye while the field has focus takes the focus off it (the on-screen
+// keyboard closes); the filter stays
+function blurSearch() {
+  const f = $( 'parts-search' );
+  if ( document.activeElement === f ) f.blur();
+}
+
+function setSearch( text ) {
+  const f = $( 'parts-search' );
+  if ( f.value !== text ) f.value = text;
+  $( 'search-clear' ).hidden = ! f.value;
+  tree.setFilter( f.value );
+}
+
+// A framing is about to start (a pick from the tree, an eye while parts are kept, "Only this", a
+// view button, Reset, "Show all"): upright with the drawer open, it frames into the area right of
+// the drawer and its tab from now on.
+function framingStarts() {
+  if ( isWide() || ! drawerOpen() || uprightInset ) return;
+  uprightInset = true;
+  updateInsets( true, false );
+}
+
+function pickFromTree( id ) {
+  framingStarts();
+  pickFromList( id );
+}
+
+// An eye: shows or hides the part (or the group) without selecting it, in one batch. Hiding the
+// selected part closes its card (the viewer deselects it, as Hide does). The viewer refuses a
+// batch that would leave nothing on screen; the eyes are disabled then anyway.
+function eyeTap( ids, hidden ) {
+  if ( viewer.keeping && viewer.framed ) framingStarts();
+  viewer.setPartsHidden( ids, hidden );
+}
+
+function wireDrawer() {
+  const tab = $( 'parts-tab' ), field = $( 'parts-search' );
+  // the tab acts on a tap only: a press that ends within 10 px of where it began (or the keyboard)
+  let press = null, tapOk = false;
+  tab.addEventListener( 'pointerdown', ( e ) => { press = { x: e.clientX, y: e.clientY }; tapOk = false; } );
+  tab.addEventListener( 'pointerup', ( e ) => { tapOk = !! press && Math.hypot( e.clientX - press.x, e.clientY - press.y ) <= 10; press = null; } );
+  tab.addEventListener( 'pointercancel', () => { press = null; tapOk = false; } );
+  tab.addEventListener( 'click', ( e ) => {
+    const ok = e.detail === 0 || tapOk; // detail 0: Enter or Space
+    tapOk = false;
+    if ( ok ) setPartsOpen( ! drawerOpen() );
+  } );
+  $( 'drawer-close' ).addEventListener( 'click', () => setPartsOpen( false ) );
+  field.addEventListener( 'input', () => setSearch( field.value ) );
+  field.addEventListener( 'keydown', ( e ) => {
+    // Enter (the on-screen keyboard's Search key) takes the focus off the field and keeps the filter
+    if ( e.key === 'Enter' ) { e.preventDefault(); field.blur(); }
+  } );
+  // a change of the window's height skipped while the field had focus (see updateInsets) is
+  // caught up when the focus has left it (after the blur: during it the field may still count as
+  // focused)
+  field.addEventListener( 'blur', () => setTimeout( () => {
+    if ( document.activeElement !== field && lastSize.h !== $( 'app' ).getBoundingClientRect().height ) updateInsets();
+  }, 0 ) );
+  $( 'search-clear' ).addEventListener( 'click', () => { setSearch( '' ); field.focus( { preventScroll: true } ); } );
+  // while the field has focus, the drawer's visible bottom follows the visual viewport (the
+  // on-screen keyboard), so results are not hidden under it
+  const vv = window.visualViewport;
+  if ( vv ) {
+    const follow = () => {
+      const d = $( 'parts-drawer' );
+      const cover = document.activeElement === field ? Math.max( 0, window.innerHeight - vv.offsetTop - vv.height ) : 0;
+      d.style.setProperty( '--kb', cover + 'px' );
+    };
+    vv.addEventListener( 'resize', follow );
+    field.addEventListener( 'focus', follow );
+    field.addEventListener( 'blur', follow );
+  }
+}
+
+// the view buttons: the one of the marked view is pressed (Reset never is)
+function syncViewMark( name ) {
+  document.querySelectorAll( '#views button[data-view]' ).forEach( ( b ) => {
+    if ( b.classList.contains( 'reset' ) ) return;
+    const on = String( b.dataset.view === name );
+    if ( b.getAttribute( 'aria-pressed' ) !== on ) b.setAttribute( 'aria-pressed', on );
+  } );
 }
 
 let factsTimer = 0;
@@ -625,7 +886,7 @@ function setSpeedOpen( open ) {
   $( 'speed' ).hidden = ! open;
   $( 'btn-speed' ).setAttribute( 'aria-expanded', String( open ) );
   $( 'btn-speed' ).classList.toggle( 'on', open );
-  $( 'side' ).style.visibility = open ? 'hidden' : '';
+  $( 'card' ).style.visibility = open ? 'hidden' : '';
   clearInterval( factsTimer );
   if ( open ) { refreshSpeedFacts(); factsTimer = setInterval( refreshSpeedFacts, 700 ); }
   updateInsets();
@@ -642,14 +903,29 @@ function pickFromList( id ) {
   viewer.focusPart( id );
 }
 
+let lastSelected = null; // the part selected before this selection (or none)
 function onSelect( id, quiet ) {
   const part = id ? manifest.parts.find( ( p ) => p.id === id ) : null;
+  const card = $( 'card' ), was = lastSelected;
+  lastSelected = id || null;
+  // focus inside the card when it closes would be lost (see below)
+  const focusBack = ! id && ! card.hidden && card.contains( document.activeElement );
   ui.renderCard( manifest, part, state.tipOpen );
+  if ( id && ! quiet ) cardSelected();
   syncKeep();
-  $( 'side' ).classList.toggle( 'has-card', !! part );
-  ui.refreshPartsList( manifest, viewer );
-  if ( id && ! quiet ) { ui.scrollPartIntoView( id ); hideHint(); }
+  refreshTree();
+  // the groups above a newly selected row open (not remembered); in view when the drawer is
+  // open. A quiet refresh (the language, the tips arriving) opens nothing: a group the user
+  // closed stays closed.
+  if ( id && ! quiet && tree ) tree.reveal( id, false );
   updateInsets();
+  if ( id && ! quiet ) { if ( drawerOpen() ) tree.scrollTo( id ); hideHint(); }
+  // the card closed with the focus in it: the focus goes to the row of the part that was
+  // selected (drawer open), else to the model
+  if ( focusBack ) {
+    const row = drawerOpen() && was && tree?.rowVisible( was ) ? tree.rows.get( was ).name : null;
+    ( row || $( 'view' ) ).focus( { preventScroll: true } );
+  }
 }
 
 // The card's line under the buttons follows what is shown; "Hide" is off while the selected part
@@ -660,7 +936,338 @@ function syncKeep() {
   const formChanged = ui.renderKeepHint( manifest, viewer );
   const sel = viewer.selected;
   $( 'btn-hide' ).disabled = !! sel && ui.shownParts( manifest, viewer ) === 1 && ! viewer.parts.get( sel )?.hidden;
+  syncApart();
   return formChanged;
+}
+
+// ---- "Spread apart": the card's third button follows the viewer (the event 'apart'), whatever
+// changed it: "Put back" and pressed while spread; greyed while fewer than two parts are shown ----
+function syncApart() {
+  const b = $( 'btn-apart' );
+  if ( ! b || ! viewer ) return;
+  const on = viewer.apart.on;
+  const pressed = String( on ), key = on ? 'together' : 'apart', w = b.querySelector( '.apart-word' );
+  if ( b.getAttribute( 'aria-pressed' ) !== pressed ) b.setAttribute( 'aria-pressed', pressed );
+  b.disabled = ! on && ! viewer.canApart();
+  if ( w.dataset.t !== key || w.textContent !== t( key ) ) { w.dataset.t = key; w.textContent = t( key ); }
+}
+
+// ---- the card: the side panel (wide, with its fold) or the bottom sheet (upright) ----
+// Nothing of it is saved: every visit starts unfolded, at half, so the memory tip is in view.
+const SHEET = [ 'peek', 'half', 'tall' ];
+const cardState = {
+  userFold: false, // the user folded the side card (lasts for the visit)
+  autoFold: false, // the page folded it (the drawer open and too little room)
+  keepOpen: false, // the user unfolded a card the page had folded: it stays so until the drawer closes
+  sheet: null, // the sheet's height now, while it is shown
+  last: oneOf( params.get( 'sheet' ), SHEET ) || 'half', // the height used last in this visit
+  // sheet= in the address: that height as soon as it exists (tall needs content: the tips), for
+  // the first selection, until the user changes the height
+  want: oneOf( params.get( 'sheet' ), SHEET ),
+  first: true, // no selection yet in this visit
+  px: null, // the heights in px { peek, half, tall } (null where a height does not exist)
+  wide: null, // the layout the card was placed in last
+  drag: null,
+};
+const cardWidth = ( W ) => Math.min( 440, Math.max( 340, 0.34 * W ) ); // clamp( 340px, 34vw, 440px )
+const lowerOf = ( a, b ) => ( SHEET.indexOf( a ) <= SHEET.indexOf( b ) ? a : b );
+
+// a new part is selected (not a refresh of the card's text): the sheet opens at half the first
+// time in a visit, later at the height used last, never taller than half
+function cardSelected() {
+  if ( ! cardState.first ) cardState.want = null;
+  cardState.sheet = cardState.first ? cardState.last : lowerOf( cardState.last, 'half' );
+  cardState.first = false;
+  $( 'card-body' ).scrollTop = 0;
+}
+
+// The heights a sheet can take now; while the drawer is open the sheet goes no higher than half.
+function sheetNames() {
+  const px = cardState.px || {};
+  return SHEET.filter( ( n ) => px[ n ] && ! ( n === 'tall' && drawerOpen() ) );
+}
+// the height of that name, or the nearest that exists below it (else the lowest)
+function sheetFit( name ) {
+  const list = sheetNames();
+  for ( let i = SHEET.indexOf( name ); i >= 0; i -- ) if ( list.includes( SHEET[ i ] ) ) return SHEET[ i ];
+  return list[ 0 ] || 'peek';
+}
+
+// Places the card for the layout (called by updateInsets before the card is measured): the side
+// card's fold (the user's own, or the page's auto-fold), or the sheet's heights worked out again from
+// its content and the window.
+function placeCard( W, H, barB, wide ) {
+  const el = $( 'card' ), open = ! el.hidden;
+  if ( cardState.wide !== null && cardState.wide !== wide && open && ! wide ) {
+    // the device turned: the side card becomes the sheet at the visit's last height, never taller than half
+    cardState.sheet = lowerOf( cardState.last, 'half' );
+  }
+  cardState.wide = wide;
+  fitButtons( wide );
+  // a drag of the sheet in progress ends when the card stops being a sheet (closed, or the
+  // layout turned wide): nothing of it stays on the card
+  if ( cardState.drag && ( wide || ! open ) ) dropDrag();
+  if ( wide ) {
+    if ( el.style.height ) el.style.height = '';
+    el.classList.remove( 'peek', 'two-col' );
+    cardState.px = null;
+    autoFold( W );
+    const folded = open && ( cardState.userFold || cardState.autoFold );
+    el.classList.toggle( 'folded', folded );
+    syncFoldButton( ! folded );
+    return;
+  }
+  el.classList.remove( 'folded' );
+  if ( ! open ) { cardState.sheet = null; cardState.px = null; return; }
+  if ( cardState.drag ) return; // set on release
+  cardState.px = sheetHeights( H, barB );
+  // sheet= in the address: its height once it exists (once only)
+  const want = cardState.want;
+  if ( want && cardState.sheet && sheetNames().includes( want ) ) { cardState.want = null; cardState.sheet = want; cardState.last = want; }
+  setSheet( sheetFit( cardState.sheet || lowerOf( cardState.last, 'half' ) ) );
+}
+
+// ends a drag of the sheet without a release: the card keeps nothing of it
+function dropDrag() {
+  const el = $( 'card' );
+  cardState.drag = null;
+  el.classList.remove( 'dragging', 'drag-up' );
+  el.style.removeProperty( '--sheet-under' );
+  el.style.transform = '';
+}
+
+// peek: the handle, the head, the buttons and the line under them; half: at most 46 % of the
+// window's height; tall: the top 140 px under the top bar. Each at most what the content needs:
+// a height that adds nothing does not exist.
+function sheetHeights( H, barB ) {
+  const el = $( 'card' );
+  el.classList.toggle( 'two-col', el.offsetWidth >= 700 );
+  el.classList.remove( 'peek' );
+  el.classList.add( 'measuring' );
+  const full = el.offsetHeight;
+  el.classList.add( 'peek' );
+  const peek = el.offsetHeight;
+  el.classList.remove( 'measuring', 'peek' );
+  const half = full > peek + 1 ? Math.min( full, Math.max( peek, Math.round( 0.46 * H ) ) ) : null;
+  const tallCap = H - parseFloat( getComputedStyle( el ).bottom ) - ( barB + 140 );
+  const top = half || peek;
+  const tall = full > top + 1 && tallCap > top + 1 ? Math.min( full, Math.round( tallCap ) ) : null;
+  return { peek, half, tall };
+}
+
+function setSheet( name ) {
+  const el = $( 'card' );
+  cardState.sheet = name;
+  const h = cardState.px[ name ] + 'px';
+  if ( el.style.height !== h ) el.style.height = h;
+  el.classList.toggle( 'peek', name === 'peek' );
+  syncFoldButton( name !== 'peek' );
+}
+
+// the chevron: open (it folds or lowers the card) or folded (it opens it)
+function syncFoldButton( open ) {
+  const b = $( 'card-fold' ), key = open ? 'card_fold' : 'card_unfold';
+  b.setAttribute( 'aria-expanded', String( open ) );
+  if ( b.dataset.tAria !== key ) { b.dataset.tAria = key; b.setAttribute( 'aria-label', t( key ) ); b.title = t( key ); }
+}
+
+// The four buttons in one row on the sheet; two rows of two when a label would not fit (wide:
+// always two rows of two). A label is never cut and never shrunk.
+function fitButtons( wide ) {
+  const row = document.querySelector( '#card .card-actions' );
+  if ( wide || $( 'card' ).hidden ) { row.classList.remove( 'two-rows' ); return; }
+  row.classList.remove( 'two-rows' );
+  const tight = [ ...row.children ].some( ( b ) => b.scrollWidth > b.clientWidth + 0.5 );
+  row.classList.toggle( 'two-rows', tight );
+}
+
+// The page's own fold of the side card, from numbers only: with the drawer open, a card open and
+// a free width (window - left inset - (card + 12)) under 340 px, the page folds the card; when that
+// no longer holds, it unfolds a card it folded itself (never one the user folded). A card the user
+// unfolded stays unfolded until the drawer closes.
+function autoFold( W ) {
+  const open = ! $( 'card' ).hidden, drawer = drawerOpen();
+  if ( ! drawer ) cardState.keepOpen = false;
+  const left = drawer ? drawerWidth( W, true ) + 48 + 6 : 0;
+  const want = drawer && open && W - left - ( cardWidth( W ) + 12 ) < 340;
+  if ( want && ! cardState.autoFold && ! cardState.userFold && ! cardState.keepOpen ) cardState.autoFold = true;
+  else if ( ! want && cardState.autoFold ) cardState.autoFold = false;
+}
+
+// the user's own fold or unfold of the side card (the chevron; the name opens a folded card)
+function setFold( fold ) {
+  if ( fold ) cardState.userFold = true;
+  else {
+    cardState.userFold = false;
+    if ( cardState.autoFold ) { cardState.autoFold = false; if ( drawerOpen() ) cardState.keepOpen = true; }
+  }
+  updateInsets();
+}
+
+// the sheet goes to a height the user chose (a tap, a drag, a flick, the chevron, the keyboard)
+let settleTimer = 0;
+function sheetTo( name, fromTop ) {
+  const el = $( 'card' );
+  // where it was (from the layout: a box still moving is not counted) and where it was seen
+  const top0 = el.offsetTop, seen = fromTop === undefined ? top0 : fromTop;
+  name = sheetFit( name );
+  cardState.want = null;
+  cardState.last = name;
+  setSheet( name );
+  const to = el.offsetTop;
+  // from where the finger left it to its new place (a transition, nothing that runs at rest); the
+  // class goes at the transition's end, or a little later when no transition runs (no distance,
+  // reduced motion)
+  if ( fromTop !== undefined && Math.round( fromTop - to ) !== 0 ) {
+    el.style.transform = 'translateY(' + Math.round( fromTop - to ) + 'px)';
+    void el.offsetHeight;
+    el.classList.add( 'settling' );
+    el.style.transform = '';
+    clearTimeout( settleTimer );
+    settleTimer = setTimeout( () => el.classList.remove( 'settling' ), 260 );
+  }
+  // gone lower (a tap, a drag, the chevron, the keyboard): a second tap of a quick double tap may
+  // land where the sheet was a moment ago; such a tap picks nothing (see inSheetLeft)
+  if ( top0 < to ) {
+    const app = $( 'app' ).getBoundingClientRect();
+    sheetLeft = { at: performance.now(), top: app.top + Math.min( top0, seen ), bottom: app.top + to, left: app.left + el.offsetLeft, right: app.left + el.offsetLeft + el.offsetWidth };
+  }
+  updateInsets();
+}
+
+function sheetNext( from ) {
+  const list = sheetNames(), i = list.indexOf( from );
+  return list[ i + 1 ] || list[ 0 ];
+}
+
+function wireCard() {
+  const el = $( 'card' ), handle = $( 'sheet-handle' ), head = el.querySelector( '.card-head' );
+  $( 'card-fold' ).addEventListener( 'click', () => {
+    if ( isWide() ) setFold( ! el.classList.contains( 'folded' ) );
+    else sheetTo( cardState.sheet === 'peek' ? 'half' : 'peek' );
+  } );
+  // the name opens a folded side card (on the sheet the name is a tap of the drag code below)
+  el.querySelector( '.card-title' ).addEventListener( 'click', () => {
+    if ( isWide() && el.classList.contains( 'folded' ) ) setFold( false );
+  } );
+  // the handle is a button: Enter or Space does what a tap does (a pointer's tap is handled below)
+  handle.addEventListener( 'click', ( e ) => {
+    if ( e.detail === 0 && ! isWide() && cardState.sheet ) sheetTo( sheetNext( cardState.sheet ) );
+  } );
+  const settled = ( e ) => { if ( e.target === el && e.propertyName === 'transform' ) { clearTimeout( settleTimer ); el.classList.remove( 'settling' ); } };
+  el.addEventListener( 'transitionend', settled );
+  el.addEventListener( 'transitioncancel', settled );
+  // A press that begins where the sheet was a moment ago (it has just gone lower) is the second
+  // tap of a double tap on its handle or chevron: its click is swallowed, whatever is there now
+  // (a row or an eye of the parts list uncovered by the lower sheet). On the model, wirePointer
+  // does the same for the tap itself.
+  let leftPressAt = - Infinity;
+  window.addEventListener( 'pointerdown', ( e ) => { leftPressAt = inSheetLeft( e.clientX, e.clientY ) ? performance.now() : - Infinity; }, true );
+  window.addEventListener( 'click', ( e ) => {
+    const left = performance.now() - leftPressAt < 1000;
+    leftPressAt = - Infinity;
+    if ( left && e.detail > 0 ) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true );
+  // The sheet's drag: the handle or the head (not its buttons) moves it with the finger, the pen or
+  // the mouse; on release it snaps to the nearest height, a flick (over 0.5 px/ms in the last
+  // 100 ms) goes one height in its direction; a press under 8 px and 300 ms is a tap. Only the
+  // transform changes during the drag (the strip under a sheet dragged up is sized once, at the
+  // press, and shown by a class while the sheet is above its place); the height and the model's
+  // inset are set on release.
+  const down = ( e ) => {
+    if ( isWide() || cardState.drag || ! cardState.px || ! cardState.sheet || e.button > 0 ) return;
+    if ( e.currentTarget === head && e.target.closest( 'button, a' ) ) return;
+    const names = sheetNames(), px = cardState.px, h0 = px[ cardState.sheet ];
+    el.classList.remove( 'settling' );
+    el.style.transform = '';
+    cardState.drag = { id: e.pointerId, kind: e.pointerType, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, from: cardState.sheet, h0, top0: el.offsetTop,
+      min: h0 - px[ names[ names.length - 1 ] ] - 16, max: h0 - px.peek + 48, dy: 0, up: false, ys: [ [ e.timeStamp, e.clientY ] ],
+      tapTarget: e.currentTarget === handle || !! e.target.closest( '.card-title' ) };
+    el.style.setProperty( '--sheet-under', Math.max( 0, - cardState.drag.min ) + 'px' );
+    try { e.currentTarget.setPointerCapture( e.pointerId ); } catch ( err ) { /* synthetic, or gone */ }
+  };
+  handle.addEventListener( 'pointerdown', down );
+  head.addEventListener( 'pointerdown', down );
+  window.addEventListener( 'pointermove', ( e ) => {
+    const d = cardState.drag;
+    if ( ! d || e.pointerId !== d.id ) return;
+    // a mouse moving with no button held: its release was lost (the window lost the focus
+    // during the drag); the drag ends there, as a cancelled one
+    if ( e.pointerType === 'mouse' && e.buttons === 0 ) { end( e, true ); return; }
+    d.dy = Math.min( d.max, Math.max( d.min, e.clientY - d.y0 ) );
+    d.ys.push( [ e.timeStamp, e.clientY ] );
+    // kept: the samples of the last 100 ms and the one before them (where it was 100 ms ago)
+    while ( d.ys.length > 1 && e.timeStamp - d.ys[ 1 ][ 0 ] >= 100 ) d.ys.shift();
+    el.classList.add( 'dragging' );
+    if ( ( d.dy < 0 ) !== d.up ) { d.up = d.dy < 0; el.classList.toggle( 'drag-up', d.up ); }
+    el.style.transform = 'translateY(' + d.dy + 'px)';
+  } );
+  const end = ( e, cancelled ) => {
+    const d = cardState.drag;
+    if ( ! d || e.pointerId !== d.id ) return;
+    // the card stopped being a sheet during the drag (closed, or the layout turned wide):
+    // nothing of the drag stays, and the visit's last height is left as it was
+    if ( ! cardState.px || el.hidden || isWide() ) { dropDrag(); return; }
+    cardState.drag = null;
+    el.classList.remove( 'dragging', 'drag-up' );
+    const moved = Math.hypot( e.clientX - d.x0, e.clientY - d.y0 ), top = d.top0 + d.dy;
+    let to = d.from;
+    if ( cancelled ) to = d.from;
+    else if ( moved < 8 && e.timeStamp - d.t0 < 300 ) to = d.tapTarget ? sheetNext( d.from ) : d.from;
+    else {
+      const names = sheetNames(), px = cardState.px, bottom = d.top0 + d.h0;
+      // the speed over the last 100 ms (px/ms; down is positive): from where it was 100 ms ago
+      // (a drag shorter than that: from its start)
+      while ( d.ys.length > 1 && e.timeStamp - d.ys[ 1 ][ 0 ] >= 100 ) d.ys.shift();
+      const a = d.ys[ 0 ];
+      const v = e.timeStamp - a[ 0 ] >= 100 ? ( e.clientY - a[ 1 ] ) / 100 : ( e.clientY - d.y0 ) / Math.max( 1, e.timeStamp - d.t0 );
+      if ( Math.abs( v ) > 0.5 ) {
+        // a flick: one height in its direction (down from peek: back to peek; it never closes)
+        const i = names.indexOf( d.from ) + ( v < 0 ? 1 : - 1 );
+        to = names[ Math.max( 0, Math.min( names.length - 1, i ) ) ];
+      } else {
+        to = names.reduce( ( best, n ) => ( Math.abs( bottom - px[ n ] - top ) < Math.abs( bottom - px[ best ] - top ) ? n : best ), names[ 0 ] );
+      }
+    }
+    el.style.removeProperty( '--sheet-under' );
+    sheetTo( to, top );
+    if ( to === d.from ) return;
+    // The height changed under the finger. A touch (or a pen) gets its click after the lift, aimed
+    // at whatever is under it then, which may be a row of the parts list the lower sheet has just
+    // uncovered: that next click is swallowed. (A second tap of a quick double tap, where the
+    // sheet was, picks nothing: sheetTo notes the area it left.)
+    if ( d.kind !== 'mouse' ) swallowNextClick();
+  };
+  window.addEventListener( 'pointerup', ( e ) => end( e, false ) );
+  window.addEventListener( 'pointercancel', ( e ) => end( e, true ) );
+}
+
+// The area the sheet has just left by going lower, and when (for 400 ms a tap that starts there
+// picks nothing).
+let sheetLeft = null;
+const SHEET_LEFT_MS = 400;
+function inSheetLeft( x, y ) {
+  const s = sheetLeft;
+  return !! s && performance.now() - s.at < SHEET_LEFT_MS && x >= s.left && x <= s.right && y >= s.top && y <= s.bottom;
+}
+
+// The next click is swallowed, once: the swallowing ends with that click, at the next press, or
+// 400 ms from now.
+let swallowEnd = null;
+function swallowNextClick() {
+  if ( swallowEnd ) swallowEnd();
+  let timer = 0;
+  const onClick = ( ev ) => { ev.stopImmediatePropagation(); ev.preventDefault(); end(); };
+  const end = () => {
+    clearTimeout( timer );
+    window.removeEventListener( 'click', onClick, true );
+    window.removeEventListener( 'pointerdown', end, true );
+    if ( swallowEnd === end ) swallowEnd = null;
+  };
+  swallowEnd = end;
+  window.addEventListener( 'click', onClick, true );
+  window.addEventListener( 'pointerdown', end, true );
+  timer = setTimeout( end, 400 );
 }
 
 // ---- pointer: tap to select, pen never orbits ----
@@ -687,7 +1294,7 @@ function wirePointer() {
   };
   canvas.addEventListener( 'lostpointercapture', penUp );
   canvas.addEventListener( 'pointerdown', ( e ) => {
-    downs.set( e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp, button: e.button, pen: e.pointerType === 'pen' } );
+    downs.set( e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp, button: e.button, pen: e.pointerType === 'pen', left: inSheetLeft( e.clientX, e.clientY ) } );
     if ( downs.size > 1 ) multi = true;
   } );
   window.addEventListener( 'pointerup', ( e ) => {
@@ -699,9 +1306,11 @@ function wirePointer() {
       // model) keeps the part and its card; the card's X (or Escape) closes it. A tap that moved
       // a pixel or two is still a tap: it picks where it went down, seen as it was then, and the
       // viewer puts back the framing (and a flight) it held. A pen tap has no gesture of its own.
+      // A tap that began where the sheet was a moment ago (it has just gone lower) is the second
+      // tap of a double tap on its handle or its chevron: it picks nothing.
       if ( ! viewer.testing ) {
         const id = viewer.tap( d.x, d.y, d.pen );
-        if ( id ) viewer.select( id );
+        if ( id && ! d.left ) viewer.select( id );
       }
     }
     if ( ! downs.size ) multi = false;
@@ -721,33 +1330,43 @@ function wirePointer() {
 
 // ---- layout: keep the skull in the middle of the free area ----
 const lastSize = { w: 0, h: 0 }; // the app's size at the last call
-function updateInsets( animate = true ) {
+// framing: false when a framing of the page's own follows at once (it is not done twice)
+function updateInsets( animate = true, framing = true ) {
   const app = $( 'app' ).getBoundingClientRect();
   const W = app.width, H = app.height;
   // panels below the top bar start under it, however many rows it takes
   const barB = Math.round( $( 'topbar' ).getBoundingClientRect().bottom - app.top );
   document.documentElement.style.setProperty( '--bar-b', barB + 'px' );
+  // while the search field has focus, a change of the window's height alone (the on-screen
+  // keyboard) moves nothing: no re-framing, no new insets
+  if ( viewer && document.activeElement === $( 'parts-search' ) && W === lastSize.w && H !== lastSize.h ) return;
+  const wide = isWide();
+  placeCard( W, H, barB, wide );
+  const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
+  const speed = rect( $( 'speed' ) );
+  const card = rect( $( 'card' ) );
+  const sheet = wide ? null : [ speed, card ].filter( Boolean ).sort( ( a, b ) => a.top - b.top )[ 0 ] || null;
+  const dw = drawerWidth( W, wide );
+  placePanels( { app, W, H, barB, wide, dw, sheet } );
   if ( ! viewer ) return;
   // the window's resize event comes before the canvas' own resize observer: take the new canvas
   // size first, so a turned iPad is framed for its new shape (returns at once when unchanged)
   viewer.resize();
-  const portrait = matchMedia( '(orientation: portrait) and (max-width: 1100px)' ).matches;
-  const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? el.getBoundingClientRect() : null );
-  const speed = rect( $( 'speed' ) );
-  const card = rect( $( 'card' ) );
-  const list = $( 'parts-list' ).hidden ? null : rect( $( 'parts' ) );
+  const corner = $( 'corner' ).getBoundingClientRect();
   let left = 0, right = 0, top = barB + 6, bottom = 0;
-  if ( portrait ) {
-    // views and tools sit in one row under the top bar; panels form a bottom sheet
-    top = Math.max( $( 'views' ).getBoundingClientRect().bottom, $( 'tools' ).getBoundingClientRect().bottom ) - app.top + 6;
-    const tops = [ speed, card, list ].filter( Boolean ).map( ( r ) => r.top );
-    tops.push( $( 'parts' ).getBoundingClientRect().top );
-    bottom = H - ( Math.min( ...tops ) - app.top ) + 6;
+  if ( wide ) {
+    // the drawer open: the model's centre moves into the free area right of it and its tab
+    if ( drawerOpen() ) left = dw + 48 + 6;
+    // the card: its width plus 12 px while open and unfolded; folded, it does not count
+    const side = card && ! $( 'card' ).classList.contains( 'folded' ) ? W - ( card.left - app.left ) : 0;
+    right = Math.max( speed ? W - ( speed.left - app.left ) + 6 : 0, side );
   } else {
-    left = $( 'views' ).getBoundingClientRect().right - app.left + 6;
-    const lefts = [ speed, card, list ].filter( Boolean ).map( ( r ) => r.left - app.left );
-    right = lefts.length ? W - Math.min( ...lefts ) + 6 : 0;
+    // upright: the drawer floats over the model (see framingStarts); the card or the speed panel
+    // at the bottom, else the corner row
+    if ( drawerOpen() && uprightInset ) left = dw + 48 + 6;
+    bottom = H - ( ( sheet ? sheet.top : corner.top ) - app.top ) + 6;
   }
+  placeToasts( { app, W, H, left, right, bottom, wide, sheet, corner } );
   const prev = viewer.insets;
   viewer.setInsets( { left, right, top, bottom }, animate );
   // a part framed from the list or select=, or the parts shown on their own ("Only this", and the
@@ -757,10 +1376,60 @@ function updateInsets( animate = true ) {
   const resized = W !== lastSize.w || H !== lastSize.h;
   lastSize.w = W; lastSize.h = H;
   const changed = resized || [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( prev[ k ] || 0 ) - viewer.insets[ k ] ) > 0.5 );
-  if ( changed && ! viewer.testing && viewer.level ) {
+  if ( changed && framing && ! viewer.testing && viewer.level ) {
     if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
   }
+}
+
+// A panel's place without its transform (the card and the speed panel rise 6 px as they appear:
+// the free area is worked out from where they come to rest).
+function layoutRect( el, app ) {
+  if ( el.offsetParent !== $( 'app' ) ) return el.getBoundingClientRect();
+  const left = app.left + el.offsetLeft, top = app.top + el.offsetTop;
+  return { left, top, right: left + el.offsetWidth, bottom: top + el.offsetHeight, width: el.offsetWidth, height: el.offsetHeight };
+}
+
+// The drawer: 300 px wide in windows up to 1180 px, 320 px above; upright 320 px, at most 85 % of
+// the width.
+function drawerWidth( W, wide ) {
+  return wide ? ( W > 1180 ? 320 : 300 ) : Math.min( 320, Math.floor( W * 0.85 ) );
+}
+
+// Places the drawer and its tab (measured, not fixed figures): the drawer from under the top bar
+// to 6 px above the corner row (upright with the card open: to the card's top); the tab in the
+// middle of the free height beside it (between the top bar and the corner row, or the card's top
+// upright), compact under 172 px of free height.
+function placePanels( { app, W, H, barB, wide, dw, sheet } ) {
+  const corner = $( 'corner' ).getBoundingClientRect();
+  const low = ( sheet ? sheet.top : corner.top ) - app.top; // the bottom of the free height
+  // upright, the drawer ends at the sheet's top; with under 160 px left for it there, it reaches
+  // down to the corner row, over the sheet
+  const drawerLow = sheet && low - ( barB + 8 ) - 6 < 160 ? corner.top - app.top : low;
+  const root = document.documentElement.style;
+  root.setProperty( '--drawer-w', dw + 'px' );
+  root.setProperty( '--drawer-top', ( barB + 8 ) + 'px' );
+  root.setProperty( '--drawer-bottom', Math.max( 0, H - drawerLow + 6 ) + 'px' );
+  const free = low - barB;
+  const compact = free < 172;
+  const tab = $( 'parts-tab' );
+  tab.classList.toggle( 'compact', compact );
+  const th = compact ? 100 : 148;
+  root.setProperty( '--tab-top', Math.round( compact ? barB + 8 : barB + ( free - th ) / 2 ) + 'px' );
+  root.setProperty( '--tab-left', ( drawerOpen() ? dw - 1 : 0 ) + 'px' );
+}
+
+// The first-visit hint and the notices: centred between the left and right insets (the drawer
+// counts upright too, where it floats), at most the free width less 24 px wide, their bottom 12 px
+// above the highest of the free area's bottom, the corner row (wide, or upright with no card) and
+// the card's top (upright).
+function placeToasts( { app, W, H, left, right, bottom, wide, sheet, corner } ) {
+  const l = drawerOpen() ? Math.max( left, drawerWidth( W, wide ) + 48 + 6 ) : left;
+  const y = Math.min( H - bottom, corner.top - app.top, sheet ? sheet.top - app.top : H );
+  const root = document.documentElement.style;
+  root.setProperty( '--toast-x', Math.round( l + ( W - l - right ) / 2 ) + 'px' );
+  root.setProperty( '--toast-w', Math.max( 120, Math.round( W - l - right - 24 ) ) + 'px' );
+  root.setProperty( '--toast-b', Math.round( H - y + 12 ) + 'px' );
 }
 
 // ---- hint toast ----
@@ -780,7 +1449,8 @@ function hideHint() {
 
 // ---- URL presets for screenshots ----
 function applyPanelPresets() {
-  if ( params.get( 'panel' ) === 'parts' ) setPartsOpen( true );
+  if ( params.get( 'panel' ) === 'parts' || params.get( 'drawer' ) === '1' ) setPartsOpen( true );
+  if ( params.get( 'menu' ) === '1' ) menu.open();
   if ( params.get( 'panel' ) === 'speed' && DEV ) setSpeedOpen( true );
 }
 // Runs once the geometry is installed, before the first frame is drawn.
@@ -811,6 +1481,7 @@ function applyViewPresets() {
     const p = viewer.parts.get( sel );
     if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
     viewer.select( sel );
+    if ( params.get( 'apart' ) === '1' ) viewer.setApart( true, 0 ); // spread around it at once
     // like picking from the list: turn the part towards the viewer (unless a view was asked for)
     if ( ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0 ); }
   }

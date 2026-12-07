@@ -9,6 +9,7 @@ const EXTRA = {
   colouring: { en: 'Colouring', vi: 'Tô màu' },
   language: { en: 'Language', vi: 'Ngôn ngữ' },
   close: { en: 'Close', vi: 'Đóng' },
+  deselect: { en: 'Deselect', vi: 'Bỏ chọn' }, // the card's X: it ends the selection
   hidden: { en: 'Hidden', vi: 'Đang ẩn' },
   run_all: { en: 'Run all', vi: 'Chạy tất cả' },
   stress: { en: 'Stress', vi: 'Thử tải' },
@@ -23,6 +24,29 @@ const EXTRA = {
   // the line under the name card's buttons ({isolate} and {parts} are the real button labels)
   keep_hint: { en: 'To see several parts together: tap “{isolate}”, then add more from the “{parts}” list.', vi: 'Xem nhiều phần cùng lúc: bấm “{isolate}”, rồi chọn thêm trong “{parts}”.' },
   keep_count: { en: 'Showing {n} of {total} parts. Add more from the “{parts}” list.', vi: 'Đang hiện {n}/{total} phần. Chọn thêm trong “{parts}”.' },
+  // stage 1 (from the strings file of the build plan; {name} slots are filled by the page)
+  display: { en: 'Display', vi: 'Hiển thị' },
+  display_menu: { en: 'Display options', vi: 'Tùy chọn hiển thị' },
+  credits: { en: 'Credits', vi: 'Nguồn' },
+  reset_full: { en: 'Reset: show everything, home view', vi: 'Đặt lại: hiện tất cả, về góc nhìn ban đầu' },
+  parts_open: { en: 'Open the parts list', vi: 'Mở danh sách các phần' },
+  parts_close: { en: 'Close the parts list', vi: 'Đóng danh sách các phần' },
+  search_label: { en: 'Find a part', vi: 'Tìm một phần' },
+  search_placeholder: { en: 'Search a name or tooth number', vi: 'Tìm tên hoặc số răng' },
+  search_clear: { en: 'Clear the search', vi: 'Xóa ô tìm kiếm' },
+  nothing_found: { en: 'Nothing found', vi: 'Không tìm thấy' },
+  eye_hide: { en: 'Hide {name}', vi: 'Ẩn {name}' },
+  eye_show: { en: 'Show {name}', vi: 'Hiện {name}' },
+  group_open: { en: 'Open the group {name}', vi: 'Mở nhóm {name}' },
+  group_close: { en: 'Close the group {name}', vi: 'Thu gọn nhóm {name}' },
+  card_fold: { en: 'Fold the card', vi: 'Thu gọn thẻ' },
+  card_unfold: { en: 'Show the whole card', vi: 'Xem cả thẻ' },
+  sheet_handle: { en: 'Change the card\'s height', vi: 'Đổi chiều cao của thẻ' },
+  apart: { en: 'Spread apart', vi: 'Tách ra' },
+  together: { en: 'Put back', vi: 'Ghép lại' },
+  // the notice while the model file is still on its way 45 s after the 3D code started (shown in
+  // both languages, Vietnamese first)
+  slow_model: { en: 'The model is still loading; the connection may be slow.', vi: 'Mô hình vẫn đang tải; có thể kết nối mạng đang chậm.' },
 };
 
 let lang = 'vi';
@@ -35,6 +59,12 @@ export function t( key ) {
   const e = table[ key ];
   if ( ! e ) return key;
   return e[ lang ] ?? e.en ?? key;
+}
+// The text of a key in one language as the table holds it, with no fall-back to the other
+// language ('' when it has none)
+export function textIn( key, l ) {
+  const s = table[ key ]?.[ l ];
+  return typeof s === 'string' ? s : '';
 }
 // Name of a manifest entry ({en, vi}) in the current language.
 export function nameOf( entry ) { return entry ? ( entry[ lang ] || entry.en ) : ''; }
@@ -49,4 +79,5 @@ export function applyText( root = document ) {
     el.setAttribute( 'aria-label', s );
     if ( el.tagName !== 'CANVAS' ) el.title = s;
   } );
+  root.querySelectorAll( '[data-t-ph]' ).forEach( ( el ) => { el.placeholder = t( el.dataset.tPh ); } );
 }

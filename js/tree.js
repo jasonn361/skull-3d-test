@@ -272,7 +272,7 @@ export class PartsTree {
     }
     for ( const g of this.groups.values() ) {
       const nm = nameOf( g.names );
-      if ( g.nm.textContent !== nm ) g.nm.textContent = nm;
+      if ( g.nmText !== nm ) { g.nmText = nm; this._groupName( g.nm, nm ); }
       const total = g.parts.length, shown = g.parts.filter( ( id ) => this._shown( v, id ) ).length;
       g.cnt.textContent = shown >= total ? String( total ) : shown + '/' + total;
       this._setEye( g.eye, shown === 0 ? 'off' : shown < total ? 'half' : 'on', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: nm } ) );
@@ -281,6 +281,17 @@ export class PartsTree {
       g.chev.setAttribute( 'aria-label', fill( t( this.isOpen( g.node.id ) ? 'group_close' : 'group_open' ), { name: nm } ) );
       if ( g.tip ) this._fillTip( g.tip );
     }
+  }
+
+  // A group's name; its bracketed tooth range, "(21–27)", is kept on one line.
+  _groupName( el, nm ) {
+    const m = /^(.*?)(\([^()]*\))\s*$/.exec( nm );
+    el.textContent = m ? m[ 1 ] : nm;
+    if ( ! m ) return;
+    const range = document.createElement( 'span' );
+    range.className = 'nowrap';
+    range.textContent = m[ 2 ];
+    el.append( range );
   }
 
   _setEye( b, state, label ) {

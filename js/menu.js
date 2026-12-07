@@ -1,4 +1,4 @@
-// The Display menu (colouring, outlines, background, the picture view, credits; the speed test
+// The Display menu (colouring, outlines, background, credits; the speed test
 // with dev=1): a small panel under its button in the top bar.
 //
 // While it is open, the first press anywhere outside the menu and its button only closes it: it

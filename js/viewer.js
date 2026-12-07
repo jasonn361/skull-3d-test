@@ -30,6 +30,12 @@ export const VIEWS = {
   top: { theta: PI, phi: POLE }, // from above, face towards the top of the screen
   below: { theta: 0, phi: PI - POLE }, // from below, face towards the top of the screen
 };
+// The six directions a view button can stay marked for (see viewName), and how far (radians)
+// the camera's orientation may be from that view's before the mark goes (about 6 degrees).
+const VIEW_NAMES = [ 'front', 'back', 'right', 'left', 'top', 'below' ];
+const VIEW_MARK_RAD = 0.1;
+const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m4 = new THREE.Matrix4();
+const _v1 = new THREE.Vector3(), _zero = new THREE.Vector3(), _sph = new THREE.Spherical();
 // Parts that sit inside the skull are best seen from a fixed side.
 const PART_VIEW = { sphenoid_bone: 'below', vomer: 'below', palatine_bone_l: 'below', palatine_bone_r: 'below', ethmoid_bone: 'front' };
 
@@ -111,6 +117,127 @@ const HOME_FILL = 0.8; // home view: the skull's outline fills this share of the
 const FOCUS_FILL = 0.9; // a part picked from the list (or select=): the whole skull still fits
 const FOCUS_FILL_SMALL = 0.96; // teeth and other small parts
 const MIN_DISTANCE = 0.12; // metres: how close the camera may come to the point it turns about
+
+// "Spread apart": each way (ms); closer than APART_GAP (metres) the next rule gives the direction;
+// the model's up (manifest "up": Y); the smallest distance a part moves (APART_MIN, metres). The
+// model's midline is the plane x = 0 (the manifest's centres are mirrored in +/- x); a centre
+// further than APART_MID (metres) from it is off the midline.
+// JAW_OF: a tooth's quadrant (the first digit of its number) -> the bone that holds it.
+// APART_BITE: the tooth and jaw-bone pairs that part along the bite instead ("bone|tooth"): every
+// tooth with its own jaw bone. A tooth's centre sits inside its socket, so the nearest wall of
+// the bone points across the socket, and on any direction but the socket's own the root goes
+// into the bone (the teeth-and-jaw check in apart_cases.js fails for each pair taken out of the
+// set, and it fails for the model's up as well: the lower teeth lean 23 to 36 degrees). The bite
+// direction of a pair is therefore the tooth's own long axis (see _toothAxis).
+const APART_MS = 280;
+const APART_GAP = 0.001;
+const APART_MIN = 0.0015;
+const APART_MID = 0.001;
+const APART_UP = new THREE.Vector3( 0, 1, 0 );
+const JAW_OF = { 1: 'maxilla_r', 2: 'maxilla_l', 3: 'mandible', 4: 'mandible' };
+export const APART_BITE = new Set( [ 1, 2, 3, 4 ].flatMap( ( q ) => [ 1, 2, 3, 4, 5, 6, 7, 8 ].map( ( n ) => JAW_OF[ q ] + '|tooth_' + q + n ) ) );
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+// The spread offset of one part (model space, metres). pc: its centre; near: the point of the
+// selected part's surface nearest to pc (null when unknown); sc: the selected part's centre; mc:
+// the model's centre; cap: the largest distance; bite: a unit direction to take instead (a pair
+// of APART_BITE; null: none); inward: how far (metres) a part off the midline may move towards
+// it. Direction from near to pc; under APART_GAP from sc; then from mc; then up. Distance
+// clamp( 0.12 dist, 1.5 mm, cap ), dist the length of the direction before it is made a unit.
+// The midline rule: an offset that would take a part off the midline more than `inward` towards
+// it keeps its length, but its share towards the midline is cut to `inward` and the rest goes to
+// its other two directions (to the model's up when it has none). With 0, the part never moves
+// towards the midline: two mirrored parts pushed inwards pass through each other. Along the bite
+// the two parts touch, so the distance is the smallest, 1.5 mm, and the midline rule is not
+// applied (a tooth follows its socket).
+// Two parts on the midline: when the selected part's centre and pc are both on the midline, the
+// offset has no sideways share (x = 0) and keeps its length, the rest going to its other two
+// directions as above. (The nearest point of a symmetric bone to a point on the midline lies on
+// one side or the other by chance, and the middle bones then slid 3 to 5 mm to different sides.)
+// Returns { v: the offset, path: 'surface' | 'centre' | 'model' | 'up' | 'bite', dist, mid: true
+// when a midline rule changed the offset }.
+export function apartOffset( pc, near, sc, mc, cap, bite = null, inward = 0 ) {
+  const v = new THREE.Vector3();
+  if ( bite ) return { v: v.copy( bite ).multiplyScalar( APART_MIN ), path: 'bite', dist: 0, mid: false };
+  let path = 'surface', mid = false;
+  if ( near ) v.subVectors( pc, near );
+  if ( v.length() < APART_GAP ) { v.subVectors( pc, sc ); path = 'centre'; }
+  if ( v.length() < APART_GAP ) { v.subVectors( pc, mc ); path = 'model'; }
+  const dist = v.length();
+  if ( dist < APART_GAP ) { v.copy( APART_UP ); path = 'up'; } else v.divideScalar( dist );
+  const d = THREE.MathUtils.clamp( 0.12 * dist, APART_MIN, cap );
+  v.multiplyScalar( d );
+  const side = Math.abs( pc.x ) > APART_MID ? Math.sign( pc.x ) : 0;
+  const both = ! side && Math.abs( sc.x ) <= APART_MID && v.x !== 0; // two parts on the midline
+  if ( both || ( side && - v.x * side > inward + 1e-12 ) ) {
+    const x = both ? 0 : - side * inward;
+    const rest = Math.sqrt( Math.max( 0, d * d - x * x ) ), yz = Math.hypot( v.y, v.z );
+    if ( yz < 1e-9 ) v.set( 0, rest, 0 ); else { v.y *= rest / yz; v.z *= rest / yz; }
+    v.x = x;
+    mid = true;
+  }
+  return { v, path, dist, mid };
+}
+
+// The neighbour rule: two parts that lie against each other never get closer along the line
+// between their centres. (Each part leaves the selected one along its own direction, so a thin
+// bone could slide into a neighbour that moved less, or another way.)
+// parts: id -> { v: the offset so far (changed in place), c: the part's centre, dist: as
+// apartOffset gives it (how far the part is from the selected one), fixed: true for a part on
+// the bite (never changed), twin: the id of its mirrored part or null }; pairs: [ id, id ] of
+// parts that lie against each other; midSel: the selected part is on the midline.
+// For each pair, from the selected part outwards: when the nearer part would move further
+// towards the other than the other moves away, the nearer one is held back by the difference
+// (along the line between the two centres); when the nearer one is fixed, the other is pushed
+// on instead. Then the rules that come first are put back: a part on the midline keeps x = 0
+// around a part on the midline, two mirrored parts do not get closer along x, and no part moves
+// less than 1.5 mm (its length is made up in its y and z). Three rounds; what is still left
+// after them (a few tenths of a millimetre at most on this skull) stays.
+// Returns the ids of the parts whose offset it changed.
+export function apartSettle( parts, pairs, midSel ) {
+  const n = new THREE.Vector3(), changed = new Set();
+  const D = ( k ) => parts.get( k ).dist;
+  const list = pairs.filter( ( [ a, b ] ) => parts.has( a ) && parts.has( b ) && ! ( parts.get( a ).fixed && parts.get( b ).fixed ) )
+    .map( ( [ a, b ] ) => ( D( a ) <= D( b ) ? [ a, b ] : [ b, a ] ) ).sort( ( p, q ) => D( p[ 1 ] ) - D( q[ 1 ] ) || D( p[ 0 ] ) - D( q[ 0 ] ) );
+  for ( let round = 0; round < 3; round ++ ) {
+    let any = false;
+    for ( const [ a, b ] of list ) {
+      const A = parts.get( a ), B = parts.get( b );
+      if ( n.subVectors( B.c, A.c ).lengthSq() < 1e-12 ) continue;
+      n.normalize();
+      const closer = ( A.v.x - B.v.x ) * n.x + ( A.v.y - B.v.y ) * n.y + ( A.v.z - B.v.z ) * n.z;
+      if ( closer <= 1e-9 ) continue;
+      if ( A.fixed ) { B.v.addScaledVector( n, closer ); changed.add( b ); } else { A.v.addScaledVector( n, - closer ); changed.add( a ); }
+      any = true;
+    }
+    if ( ! any ) break;
+    for ( const [ k, P ] of parts ) {
+      if ( P.fixed ) continue;
+      const v = P.v, T = P.twin && parts.get( P.twin );
+      if ( Math.abs( P.c.x ) <= APART_MID ) {
+        if ( midSel && v.x !== 0 ) { v.x = 0; changed.add( k ); }
+      } else if ( T && ! T.fixed && P.c.x > 0 && v.x < T.v.x ) {
+        // P is on the +x side: its twin's x may not be above its own
+        if ( v.x < 0 && T.v.x > 0 ) { v.x = T.v.x = 0; changed.add( k ); changed.add( P.twin ); }
+        else if ( v.x < 0 ) { v.x = T.v.x; changed.add( k ); }
+        else { T.v.x = v.x; changed.add( P.twin ); }
+      }
+    }
+    for ( const [ k, P ] of parts ) {
+      const v = P.v;
+      if ( P.fixed || v.length() >= APART_MIN - 1e-12 ) continue;
+      const rest = Math.sqrt( Math.max( 0, APART_MIN * APART_MIN - v.x * v.x ) ), yz = Math.hypot( v.y, v.z );
+      if ( yz < 1e-9 ) { v.y = rest; v.z = 0; } else { v.y *= rest / yz; v.z *= rest / yz; }
+      changed.add( k );
+    }
+  }
+  return changed;
+}
+
+// adds the offset o (or nothing) to the points a[ from .. to ) (x, y, z after each other)
+function addOffset( a, from, to, o ) {
+  if ( ! o ) return;
+  for ( let i = from; i < to; i += 3 ) { a[ i ] += o.x; a[ i + 1 ] += o.y; a[ i + 2 ] += o.z; }
+}
 
 const noRaycast = () => {};
 const ease = ( k ) => ( k < 0.5 ? 4 * k * k * k : 1 - Math.pow( - 2 * k + 2, 3 ) / 2 );
@@ -329,6 +456,7 @@ export class Viewer {
     this.framed = false;
     // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
     this.keeping = false;
+    this._viewName = null; // the marked view (see viewName)
     this.controls = controls;
 
     // state
@@ -373,6 +501,10 @@ export class Viewer {
     // levels kept in memory (option keepLevels): name -> { geoms: id -> geometry, ... }
     this.kept = new Map();
     this.parseCount = 0; // GLB files parsed so far (a test hook: a kept level is never parsed again)
+    // "Spread apart" (see the section of that name): on, the centre part, the target offsets
+    // (part id -> Vector3, model metres; empty while off), the offsets on screen (cur), the
+    // animation in progress and the value k on screen (u, the shading's uApart)
+    this._ap = { on: false, id: null, to: new Map(), cur: new Map(), anim: null, u: 0, paths: new Map(), held: new Set(), computeMs: 0, treeMs: 0 };
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ) };
     for ( const def of manifest.parts ) {
@@ -425,10 +557,18 @@ export class Viewer {
   // the part framed on its own: exactly one part shown and the framing marker set (else null)
   get fitId() { return this.framed ? this._soloPart() : null; }
 
+  // set by the speed test while it runs (the viewer then draws nothing by itself); its start ends
+  // a spread at once
+  get testing() { return this._testing; }
+  set testing( on ) {
+    this._testing = on;
+    if ( on && this._ap ) this._apartAim( null, 0 );
+  }
+
   // while the model moves; moveScale (the detail governor's picture size) makes it smaller still
   get lowRatio() { return Math.min( window.devicePixelRatio || 1, 1 ) * this.moveScale; }
   // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
-  get moving() { return !! ( this._moving || this.tween || this._offT || this._restTimer ); }
+  get moving() { return !! ( this._moving || this.tween || this._offT || this._restTimer || this._ap.anim ); }
   get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
 
   // ---- loading --------------------------------------------------------
@@ -752,6 +892,9 @@ export class Viewer {
     const p = this.selected && this.parts.get( this.selected );
     const show = !! ( p && p.mesh && ! p.hidden && ! p.missing && ! this.fallback && ! this._plain );
     this.xray.visible = show;
+    // the overlay sits where the selected part is drawn (it may be sliding home after a spread)
+    if ( p && p.mesh ) this.xray.matrix.copy( p.mesh.matrix ); else this.xray.matrix.identity();
+    this.xray.matrixWorldNeedsUpdate = true;
     if ( show ) this.xray.geometry = p.mesh.geometry;
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
   }
@@ -783,28 +926,35 @@ export class Viewer {
     }
     this._updateXray();
     if ( this.stressGroups.length ) this.setStress( this.stressCount, false );
+    this._apartShown( shown );
     this._zoomLimit();
   }
 
   // one part on its own, or a few kept parts, may be looked at from much closer than the whole skull
+  // While spread the parts reach further out: the limit grows by the largest target offset of a
+  // part shown (so the near plane cuts nothing), and during the spread's animation it follows it.
   _zoomLimit() {
-    let min = MIN_DISTANCE;
+    const reach = this._apartReach();
+    let min = MIN_DISTANCE + reach;
     if ( this.stressCount === 1 && ( this.keeping || this._soloPart() ) ) {
       const r = this._shownRadius();
-      if ( r ) min = Math.min( MIN_DISTANCE, r + 0.02 );
+      if ( r ) min = Math.min( MIN_DISTANCE + reach, r + 0.02 );
     }
-    this.controls.minDistance = min;
+    const an = this._ap.anim;
+    if ( an ) { if ( an.minFrom === undefined ) an.minFrom = this.controls.minDistance; an.minTo = min; } else this.controls.minDistance = min;
   }
 
   // radius of a sphere around the parts shown (from their bounding spheres); 0 when none
   _shownRadius() {
     let s = null;
-    for ( const p of this.parts.values() ) {
+    for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh || ! p.mesh.visible ) continue;
       const g = p.mesh.geometry;
       if ( ! g.boundingSphere ) g.computeBoundingSphere();
       if ( ! g.boundingSphere || g.boundingSphere.isEmpty() ) continue;
-      if ( s ) s.union( g.boundingSphere ); else s = g.boundingSphere.clone();
+      // while spread: where the part will be when the animation has ended
+      const b = this._apOff( id ) ? g.boundingSphere.clone().translate( this._apOff( id ) ) : g.boundingSphere;
+      if ( s ) s.union( b ); else s = b.clone();
     }
     return s ? s.radius : 0;
   }
@@ -835,6 +985,7 @@ export class Viewer {
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
     this.selected = id;
+    this._apartFollow(); // while spread: re-centred on the new part, or everything goes back
     this.applyColours();
     this.applyVisibility();
     this.requestRender();
@@ -845,12 +996,13 @@ export class Viewer {
   hide( id ) {
     const p = this.parts.get( id );
     if ( ! p ) return;
+    const spread = this._ap.on; // never re-framed while spread (the camera stays)
     p.hidden = true;
     if ( this.selected === id ) this.select( null );
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
-    if ( this.keeping && this.framed && this.shownCount() ) this.reframe();
+    if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
   }
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The
@@ -883,6 +1035,8 @@ export class Viewer {
   }
   // "Reset": every part back and the home view
   reset( ms = 350 ) {
+    // a spread goes back (animated; at once with ms 0); the selection stays
+    this._apartAim( null, ms > 0 ? this._apartMs( APART_MS ) : 0 );
     let any = false;
     for ( const p of this.parts.values() ) if ( p.hidden ) { p.hidden = false; any = true; }
     this.keeping = false;
@@ -984,6 +1138,31 @@ export class Viewer {
   }
   // ids may also name a class of the manifest (cranial, facial, hyoid, teeth_upper, teeth_lower)
   setHidden( ids ) { for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
+  // Hide or show several parts in one batch (an eye in the parts tree): every part named is set,
+  // visibility is applied once, one 'visibility' event, at most one re-framing (as hide(): only
+  // while parts are kept and the camera still sits where a framing put it). A selected part that
+  // gets hidden is deselected, as hide() does. A call that would leave no part on screen changes
+  // nothing and returns false; true when something changed (unknown ids are left out).
+  setPartsHidden( ids, hidden ) {
+    hidden = !! hidden;
+    const list = [ ...new Set( typeof ids === 'string' ? [ ids ] : ids || [] ) ].map( ( id ) => this.parts.get( id ) ).filter( ( p ) => p && p.hidden !== hidden );
+    if ( ! list.length ) return false;
+    if ( hidden ) {
+      const going = new Set( list );
+      let left = 0;
+      for ( const p of this.parts.values() ) if ( ! p.hidden && ! p.missing && ! going.has( p ) ) left ++;
+      if ( ! left ) return false;
+    }
+    const spread = this._ap.on; // never re-framed while spread (the camera stays)
+    for ( const p of list ) p.hidden = hidden;
+    // select( null ) applies the visibility itself (with the new flags): once in either case
+    if ( this.selected && this.parts.get( this.selected ).hidden ) this.select( null );
+    else this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
+    return true;
+  }
   shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible ) n ++; return n; }
   // triangles of the parts shown, per level (from the manifest), for the detail governor
   shownTriangles() {
@@ -1020,7 +1199,264 @@ export class Viewer {
   partCenter( id ) {
     const p = this.parts.get( id );
     const c = new THREE.Vector3().fromArray( p.def.center );
+    if ( this._apOff( id ) ) c.add( this._apOff( id ) ); // while spread: where it will be
     return c.applyMatrix4( this.root.matrixWorld );
+  }
+
+  // ---- spread apart ---------------------------------------------------
+  // The selected part stays; every other part (hidden ones too) slides straight away from it by
+  // a few millimetres. The offset lives only on the matrices of a part's mesh and of its outline
+  // hull (the geometry is never changed, so every level shows the same offsets); back together
+  // both are set to the identity. The animation runs in the frame loop and counts as movement.
+  // Fitting measures the parts where they will be when it has ended (the target offsets).
+
+  // a part is selected and shown, at least one other part is shown, and no stress copies
+  canApart() {
+    const p = this.selected && this.parts.get( this.selected );
+    if ( ! p || ! p.mesh || ! p.mesh.visible || this.stressCount !== 1 ) return false;
+    return this.shownCount() >= 2;
+  }
+
+  // { on, id: the centre part or null, t: the animation value on screen (0 to 1), offsets: part
+  // id -> target offset (Vector3, metres; empty while off) }
+  get apart() { const a = this._ap; return { on: a.on, id: a.id, t: a.u, offsets: a.to }; }
+
+  // Spread on (around the selected part) or off. ms: the animation (0 = at once; "reduce motion"
+  // makes it 0). True when the state changed, false when it could not or did not.
+  setApart( on, ms = APART_MS ) {
+    ms = this._apartMs( ms );
+    if ( on ) {
+      if ( ! this.canApart() || ( this._ap.on && this._ap.id === this.selected ) ) return false;
+      this._apartAim( this.selected, ms );
+      return true;
+    }
+    const was = this._ap.on;
+    this._apartAim( null, ms );
+    return was;
+  }
+
+  _apartMs( ms ) { return ms > 0 && ! reducedMotion() ? ms : 0; }
+
+  // the target offset of a part while spread (null: none)
+  _apOff( id ) { return this._ap.on ? this._ap.to.get( id ) || null : null; }
+
+  // the selection moved while spread: re-centred on the new part (it slides home, the others
+  // from where they are to their new places), or everything goes back when none is left
+  _apartFollow() {
+    if ( ! this._ap.on ) return;
+    this._apartAim( this.canApart() ? this.selected : null, this._apartMs( APART_MS ) );
+  }
+
+  // after visibility is applied: fewer than two parts shown ends a spread at once (also one going
+  // back); a centre part no longer shown sends it back
+  _apartShown( shown ) {
+    const a = this._ap;
+    if ( ! a.on && ! a.anim ) return;
+    if ( shown < 2 ) this._apartAim( null, 0 );
+    else if ( a.on && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+  }
+
+  // Aim the spread at the part id (null: back together), animated over ms from the offsets on
+  // screen, or at once. 'apart' ( { on, id } ) when either changed.
+  _apartAim( id, ms ) {
+    const a = this._ap, on = !! id;
+    if ( ! on && ! a.on ) {
+      if ( ! a.anim && ! a.cur.size && a.u === 0 ) return; // nothing to put back
+      if ( a.anim && ms > 0 ) return; // already on its way back
+    }
+    const changed = on !== a.on || ( on && id !== a.id );
+    a.to = on ? this._apartTargets( id ) : new Map();
+    a.on = on;
+    a.id = on ? id : null;
+    if ( ms > 0 ) {
+      const from = new Map();
+      for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
+      a.anim = { t0: performance.now(), ms, from, u0: a.u };
+      this.requestRender( true );
+    } else {
+      a.anim = null;
+      this._apartShow( 1, a.cur, a.u );
+      this.requestRender();
+    }
+    this._zoomLimit();
+    if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
+  }
+
+  // one step of the animation (in the frame loop); false when it has ended
+  _stepApart( now ) {
+    const a = this._ap, an = a.anim;
+    if ( ! an ) return false;
+    const k = Math.min( 1, ( now - an.t0 ) / an.ms );
+    const e = k >= 1 ? 1 : ease( k );
+    this._apartShow( e, an.from, an.u0 );
+    // the zoom limit follows (a camera closer than the new limit eases back with the parts)
+    if ( an.minTo !== undefined ) this.controls.minDistance = an.minFrom + ( an.minTo - an.minFrom ) * e;
+    if ( k >= 1 ) { a.anim = null; return false; }
+    return true;
+  }
+
+  // the largest target offset of a part shown (metres; 0 while not spread)
+  _apartReach() {
+    if ( ! this._ap.on ) return 0;
+    let m = 0;
+    for ( const [ id, o ] of this._ap.to ) {
+      const p = this.parts.get( id );
+      if ( p.mesh && p.mesh.visible ) m = Math.max( m, o.length() );
+    }
+    return m;
+  }
+
+  // The offsets on screen at the fraction e (eased) of the way from `from` (the offsets on screen
+  // when the animation began; u0 the shading value then) to the targets; at 1 exactly the targets,
+  // and the identity for every part without one. The see-through overlay copies the selected
+  // part's matrix in the same step.
+  _apartShow( e, from, u0 ) {
+    const a = this._ap, done = e >= 1;
+    const next = new Map();
+    for ( const id of new Set( [ ...from.keys(), ...a.to.keys() ] ) ) {
+      const p = this.parts.get( id ), t = a.to.get( id );
+      let v = null;
+      if ( done ) v = t ? t.clone() : null;
+      else v = ( from.get( id ) || new THREE.Vector3() ).clone().lerp( t || _zero, e );
+      if ( v ) next.set( id, v );
+      if ( ! p || ! p.mesh ) continue;
+      if ( v ) p.mesh.matrix.makeTranslation( v.x, v.y, v.z ); else p.mesh.matrix.identity();
+      p.hullMesh.matrix.copy( p.mesh.matrix );
+      p.mesh.matrixWorldNeedsUpdate = p.hullMesh.matrixWorldNeedsUpdate = true;
+    }
+    a.cur = next;
+    const u1 = a.on ? 1 : 0;
+    a.u = done ? u1 : u0 + ( u1 - u0 ) * e;
+    shared.uApart.value = a.u;
+    const s = this.selected && this.parts.get( this.selected );
+    if ( s && s.mesh ) this.xray.matrix.copy( s.mesh.matrix ); else this.xray.matrix.identity();
+    this.xray.matrixWorldNeedsUpdate = true;
+    // picking right after (before the next frame) finds the parts where they are drawn
+    this.root.updateMatrixWorld();
+  }
+
+  // The target offset of every other part (hidden ones too) around the part id, in the model's
+  // own space (metres). Direction: from the point of id's surface nearest to the other part's
+  // centre towards that centre (on the geometry of the level on screen; its bounds tree is built
+  // at once if missing); under APART_GAP: from id's centre; then from the model's centre; then
+  // the model's up. Distance: clamp( 0.12 dist, 1.5 mm, cap ), dist the length of the direction
+  // before it is made a unit, cap = clamp( 0.12 R, 2 mm, 12 mm ), R half the diagonal of id's
+  // bounding box (manifest).
+  // Two mirrored parts (..._l and ..._r) never get closer across the midline: the one that would
+  // move towards the midline moves at most as far towards it as its twin moves away (not at
+  // all when the twin does not move away, as around every part on the midline); see apartOffset.
+  // Around a part on the midline, a part on the midline has no sideways share (apartOffset).
+  // Parts that lie against each other (see _apartPairs) do not get closer along the line between
+  // their centres (apartSettle; the parts it changed are in _ap.held).
+  // The teeth keep their places in the row and stay out of the bone:
+  // - a tooth and its own jaw bone, one of them being id (a pair of APART_BITE), part along the
+  //   bite: 1.5 mm along the tooth's own axis (path 'bite');
+  // - every other tooth takes the offset of its own jaw bone, whatever id is (path 'jaw'): the
+  //   teeth of a jaw move as one with it. (Each tooth for itself, or a quadrant by its own
+  //   centre, takes the roots through the walls of their sockets around nearly every centre.)
+  _apartTargets( id ) {
+    const a = this._ap, S = this.parts.get( id );
+    const t0 = performance.now();
+    const g = S.mesh && ! S.missing ? S.mesh.geometry : null;
+    a.treeMs = 0;
+    if ( g && ! g.boundsTree ) { g.computeBoundsTree(); a.treeMs = performance.now() - t0; }
+    const t1 = performance.now();
+    const b = S.def.bbox;
+    const R = 0.5 * Math.hypot( b.max[ 0 ] - b.min[ 0 ], b.max[ 1 ] - b.min[ 1 ], b.max[ 2 ] - b.min[ 2 ] );
+    const cap = THREE.MathUtils.clamp( 0.12 * R, 0.002, 0.012 );
+    const sc = new THREE.Vector3().fromArray( S.def.center );
+    const out = new Map(), paths = new Map(), hit = {}, pc = new THREE.Vector3();
+    const rule = ( k, inward ) => {
+      pc.fromArray( this.parts.get( k ).def.center );
+      const near = g && g.boundsTree ? g.boundsTree.closestPointToPoint( pc, hit ) : null;
+      return apartOffset( pc, near && near.point, sc, this.center, cap, this._biteDir( id, k ), inward );
+    };
+    // first every part but the teeth that follow their jaw bone, with no midline rule yet
+    const free = new Map();
+    for ( const [ k, P ] of this.parts ) {
+      const jaw = JAW_OF[ Math.floor( ( P.def.fdi || 0 ) / 10 ) ];
+      if ( k !== id && ( ! jaw || jaw === id || ! this.parts.has( jaw ) ) ) free.set( k, rule( k, Infinity ) );
+    }
+    // then the midline rule, pair by pair: how far each twin moves away from the midline
+    const away = ( k ) => { const o = free.get( k ); return o ? Math.max( 0, o.v.x * Math.sign( this.parts.get( k ).def.center[ 0 ] ) ) : 0; };
+    for ( const [ k, o ] of free ) {
+      const x = this.parts.get( k ).def.center[ 0 ], twin = k.replace( /_([lr])$/, ( m, s ) => ( s === 'l' ? '_r' : '_l' ) );
+      if ( o.path === 'bite' || Math.abs( x ) <= APART_MID || o.v.x * x >= 0 ) continue;
+      const inward = twin !== k ? away( twin ) : 0;
+      if ( - o.v.x * Math.sign( x ) > inward ) free.set( k, rule( k, inward ) );
+    }
+    // then the neighbour rule on these parts (the teeth that follow their jaw bone come after)
+    const lay = new Map();
+    for ( const [ k, o ] of free ) {
+      const twin = k.replace( /_([lr])$/, ( m, s ) => ( s === 'l' ? '_r' : '_l' ) );
+      lay.set( k, { v: o.v, c: new THREE.Vector3().fromArray( this.parts.get( k ).def.center ), dist: o.dist, fixed: o.path === 'bite', twin: twin !== k ? twin : null } );
+    }
+    a.held = apartSettle( lay, this._apartPairs(), Math.abs( sc.x ) <= APART_MID );
+    for ( const [ k, P ] of this.parts ) {
+      if ( k === id ) continue;
+      const jaw = JAW_OF[ Math.floor( ( P.def.fdi || 0 ) / 10 ) ];
+      const o = free.get( k ) || free.get( jaw );
+      out.set( k, o.v.clone() );
+      paths.set( k, free.has( k ) ? o.path : 'jaw' );
+    }
+    a.paths = paths;
+    a.computeMs = performance.now() - t1;
+    return out;
+  }
+
+  // The pairs of parts that lie against each other, for the neighbour rule: their boxes (manifest)
+  // are less than APART_GAP apart. Worked out once.
+  _apartPairs() {
+    if ( this._apPairs ) return this._apPairs;
+    const ids = [ ...this.parts.keys() ], box = ( k ) => this.parts.get( k ).def.bbox, out = [];
+    for ( let i = 0; i < ids.length; i ++ ) {
+      for ( let j = i + 1; j < ids.length; j ++ ) {
+        const p = box( ids[ i ] ), q = box( ids[ j ] );
+        if ( [ 0, 1, 2 ].every( ( n ) => p.min[ n ] - APART_GAP <= q.max[ n ] && q.min[ n ] - APART_GAP <= p.max[ n ] ) ) out.push( [ ids[ i ], ids[ j ] ] );
+      }
+    }
+    return ( this._apPairs = out );
+  }
+
+  // The direction (a unit) in which the other part leaves the selected one along the bite, for a
+  // pair of APART_BITE; else null. A tooth leaves its jaw bone along its own axis, out of the
+  // socket; the jaw bone seen from such a tooth goes the other way.
+  _biteDir( sel, other ) {
+    if ( APART_BITE.has( sel + '|' + other ) ) return this._toothAxis( other );
+    if ( APART_BITE.has( other + '|' + sel ) ) return this._toothAxis( sel ).clone().negate();
+    return null;
+  }
+
+  // A tooth's long axis (a unit, model space), pointing out of its socket: up for a lower tooth,
+  // down for an upper one. It is the direction in which the tooth's points spread widest (the
+  // main axis of their covariance, by repeated multiplication), worked out once per tooth from
+  // the geometry on screen and kept; the model's up or down when the tooth has no geometry.
+  _toothAxis( id ) {
+    const P = this.parts.get( id );
+    if ( P.toothAxis ) return P.toothAxis;
+    const s = P.def.class === 'teeth_lower' ? 1 : - 1;
+    const ax = new THREE.Vector3( 0, s, 0 );
+    const pos = P.mesh && ! P.missing ? P.mesh.geometry.getAttribute( 'position' ) : null;
+    if ( ! pos || pos.count < 4 ) return ax;
+    const c = new THREE.Vector3(), p = new THREE.Vector3();
+    for ( let i = 0; i < pos.count; i ++ ) c.add( p.fromBufferAttribute( pos, i ) );
+    c.divideScalar( pos.count );
+    let xx = 0, xy = 0, xz = 0, yy = 0, yz = 0, zz = 0;
+    for ( let i = 0; i < pos.count; i ++ ) {
+      p.fromBufferAttribute( pos, i ).sub( c );
+      xx += p.x * p.x; xy += p.x * p.y; xz += p.x * p.z; yy += p.y * p.y; yz += p.y * p.z; zz += p.z * p.z;
+    }
+    for ( let i = 0; i < 60; i ++ ) ax.set( xx * ax.x + xy * ax.y + xz * ax.z, xy * ax.x + yy * ax.y + yz * ax.z, xz * ax.x + yz * ax.y + zz * ax.z ).normalize();
+    if ( ax.y * s < 0 ) ax.negate();
+    return ( P.toothAxis = ax );
+  }
+
+  // the parts' points (a cache of _outlinePoints) with their target offsets added while spread
+  _movedPoints( fit ) {
+    if ( ! this._ap.on || ! this._ap.to.size ) return fit.pts;
+    const out = fit.pts.slice();
+    for ( const [ id, from, to ] of fit.ranges ) addOffset( out, from, to, this._apOff( id ) );
+    return out;
   }
 
   // ---- camera ---------------------------------------------------------
@@ -1035,6 +1471,7 @@ export class Viewer {
   }
 
   view( name, ms = 350 ) {
+    this._markView( name );
     const v = VIEWS[ name ] || VIEWS.home;
     this.focusId = null;
     // kept parts, or one part shown on its own: the views frame the parts shown
@@ -1048,6 +1485,57 @@ export class Viewer {
     this.flyTo( { theta: v.theta, phi: v.phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
   }
 
+  // The view whose button is marked ('front', 'back', 'right', 'left', 'top', 'below'), else null.
+  // Set by view( name ) for one of those six (the flight it starts counts as being there
+  // already); the home view and Reset give null. It goes when the camera's orientation is more
+  // than VIEW_MARK_RAD away from that view's, measured on drawn frames (renderNow), whatever moved
+  // the camera: a zoom, a pan or a tap keep it, a real turn (by hand, by keys, by a flight to
+  // another side) ends it. It never comes back by itself. 'viewname' ( name or null ) is emitted
+  // only when it changes.
+  viewName() { return this._viewName; }
+
+  _markView( name ) {
+    const n = VIEW_NAMES.includes( name ) ? name : null;
+    if ( n ) this._viewQ = this._orientFor( VIEWS[ n ].theta, VIEWS[ n ].phi, this._viewQ || new THREE.Quaternion() );
+    this._setViewName( n );
+  }
+
+  _setViewName( n ) {
+    if ( n === this._viewName ) return;
+    this._viewName = n;
+    this.emit( 'viewname', n );
+  }
+
+  // the camera's orientation when it looks from (theta, phi) in the Frankfurt frame (as lookAt sets it)
+  _orientFor( theta, phi, out ) {
+    _v1.setFromSpherical( _sph.set( 1, phi, theta ) ).applyQuaternion( this.frameQi );
+    _m4.lookAt( _v1, _zero, this.camera.up );
+    return out.setFromRotationMatrix( _m4 );
+  }
+
+  // How far (radians) the camera's orientation is from the marked view's: at the end of a flight
+  // in progress, else now. A gesture that began during a flight and is still going on (it may yet
+  // prove a tap, which puts the flight back: see tap) counts as the end of that flight plus
+  // what the gesture itself has turned. That turn is measured from the pose the flight last
+  // drew (kept by _stepTween), not from the camera at the press: the flight goes on drawing
+  // between the press and the first movement, and that part of it is not the user's turn (a
+  // tap that slipped 2 px took the mark off although the camera ended exactly at the view).
+  _viewMarkOff() {
+    if ( this.tween ) return this._orientFor( this.tween.b.theta, this.tween.b.phi, _q1 ).angleTo( this._viewQ );
+    const h = this._held;
+    if ( h && ! h.end && h.tween ) {
+      const atEnd = this._orientFor( h.tween.b.theta, h.tween.b.phi, _q1 ).angleTo( this._viewQ );
+      _m4.lookAt( h.markPos || h.pos, h.markTarget || h.target, this.camera.up );
+      return atEnd + _q2.setFromRotationMatrix( _m4 ).angleTo( this.camera.quaternion );
+    }
+    return this.camera.quaternion.angleTo( this._viewQ );
+  }
+
+  // on every drawn frame while a view is marked: the mark goes once the camera has turned away
+  _checkViewName() {
+    if ( this._viewName && this._viewMarkOff() > VIEW_MARK_RAD ) this._setViewName( null );
+  }
+
   homeTarget() { return this.center.clone(); }
 
   // Offset from the target to the camera (world) <-> spherical angles in the Frankfurt frame.
@@ -1055,20 +1543,24 @@ export class Viewer {
   _fromFrame( s ) { return new THREE.Vector3().setFromSpherical( s ).applyQuaternion( this.frameQi ); }
 
   // A few thousand surface points of the whole skull (all parts, hidden ones too), for fitting.
+  // The cache holds the unmoved points, with each part's range in it; while spread the parts'
+  // target offsets are added at fit time (see _movedPoints).
   _outlinePoints() {
-    if ( this._fitPts && this._fitPts.level === this.level ) return this._fitPts.pts;
-    const geoms = [ ...this.parts.values() ].filter( ( p ) => p.mesh && ! p.missing ).map( ( p ) => p.mesh.geometry );
+    if ( this._fitPts && this._fitPts.level === this.level ) return this._movedPoints( this._fitPts );
+    const list = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && ! p.missing );
     let total = 0;
-    for ( const g of geoms ) total += g.getAttribute( 'position' ).count;
+    for ( const [ , p ] of list ) total += p.mesh.geometry.getAttribute( 'position' ).count;
     if ( ! total ) return null;
     const stride = Math.max( 1, Math.floor( total / 6000 ) );
-    const pts = [];
-    for ( const g of geoms ) {
-      const a = g.getAttribute( 'position' ).array;
+    const pts = [], ranges = [];
+    for ( const [ id, p ] of list ) {
+      const a = p.mesh.geometry.getAttribute( 'position' ).array;
+      const from = pts.length;
       for ( let i = 0; i < a.length / 3; i += stride ) pts.push( a[ 3 * i ], a[ 3 * i + 1 ], a[ 3 * i + 2 ] );
+      ranges.push( [ id, from, pts.length ] );
     }
-    this._fitPts = { level: this.level, pts: new Float32Array( pts ) };
-    return this._fitPts.pts;
+    this._fitPts = { level: this.level, pts: new Float32Array( pts ), ranges };
+    return this._movedPoints( this._fitPts );
   }
 
   // the one part shown, if exactly one is (and no stress copies)
@@ -1091,7 +1583,9 @@ export class Viewer {
     const n = a.length / 3, stride = Math.max( 1, Math.floor( n / 3000 ) );
     const pts = [];
     for ( let i = 0; i < n; i += stride ) pts.push( a[ 3 * i ], a[ 3 * i + 1 ], a[ 3 * i + 2 ] );
-    return new Float32Array( pts );
+    const out = new Float32Array( pts );
+    addOffset( out, 0, out.length, this._apOff( id ) ); // while spread: where it will be
+    return out;
   }
 
   // surface points of the parts shown, for framing them together: one part as _partPoints, several
@@ -1103,12 +1597,16 @@ export class Viewer {
     let total = 0;
     for ( const [ , p ] of shown ) total += p.mesh.geometry.getAttribute( 'position' ).count;
     const stride = Math.max( 1, Math.ceil( total / 6000 ) );
-    const pts = [];
-    for ( const [ , p ] of shown ) {
+    const pts = [], ranges = [];
+    for ( const [ id, p ] of shown ) {
       const a = p.mesh.geometry.getAttribute( 'position' ).array;
+      const from = pts.length;
       for ( let i = 0; i < a.length / 3; i += stride ) pts.push( a[ 3 * i ], a[ 3 * i + 1 ], a[ 3 * i + 2 ] );
+      ranges.push( [ id, from, pts.length ] );
     }
-    return new Float32Array( pts );
+    const out = new Float32Array( pts );
+    for ( const [ id, from, to ] of ranges ) addOffset( out, from, to, this._apOff( id ) ); // while spread
+    return out;
   }
 
   // Camera distance and target for which the skull's outline (or that of the points given),
@@ -1250,6 +1748,9 @@ export class Viewer {
       this._held.tween = this.tween;
       this._held.focusId = this.focusId;
       this._held.framed = this.framed;
+      // the pose this flight starts from, until it draws (see _stepTween and _viewMarkOff)
+      this._held.markPos = this.camera.position.clone();
+      this._held.markTarget = c.target.clone();
     }
     if ( ms <= 0 ) this._stepTween( Infinity );
     this.requestRender( true );
@@ -1267,6 +1768,13 @@ export class Viewer {
     this.controls.target.copy( target );
     this.camera.position.copy( this._fromFrame( s ) ).add( target );
     this.camera.lookAt( target );
+    // a gesture that began during this flight and has not moved the camera yet: the pose the
+    // flight last drew is where the gesture's own turn is measured from (see _viewMarkOff)
+    const h = this._held;
+    if ( h && ! h.end && h.tween === tw ) {
+      ( h.markPos || ( h.markPos = new THREE.Vector3() ) ).copy( this.camera.position );
+      ( h.markTarget || ( h.markTarget = new THREE.Vector3() ) ).copy( target );
+    }
     if ( k >= 1 ) {
       this.tween = null;
       this._ownUpdate = true;
@@ -1317,6 +1825,7 @@ export class Viewer {
 
   // Draw n skulls in a grid, sharing geometry and materials.
   setStress( n, moveCamera = true ) {
+    if ( n > 1 ) this._apartAim( null, 0 ); // the copies share no offsets: a spread goes back at once
     for ( const g of this.stressGroups ) this.scene.remove( g );
     this.stressGroups = [];
     this.stressCount = n;
@@ -1416,6 +1925,7 @@ export class Viewer {
     if ( this.tween ) { again = this._stepTween( now ) || again; moving = true; }
     else if ( this.controls.update() ) { again = true; moving = true; }
     if ( this._stepOffset( now ) ) { again = true; moving = true; }
+    if ( this._ap.anim ) { again = this._stepApart( now ) || again; moving = true; }
     if ( moving ) {
       clearTimeout( this._restTimer );
       this._restTimer = setTimeout( () => { this._restTimer = 0; this.requestRender(); }, 150 );
@@ -1442,6 +1952,7 @@ export class Viewer {
   };
 
   renderNow() {
+    if ( this._viewName ) this._checkViewName();
     this.camera.updateProjectionMatrix();
     shared.uPx.value = this.renderer.getPixelRatio(); // suture lines keep their CSS width
     const t0 = performance.now();

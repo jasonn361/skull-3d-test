@@ -12,6 +12,37 @@ visit logs such as IP addresses.)
 
 This is an early test build, not a finished course.
 
+## The layout
+
+- **Top bar:** the views (Front, Back, Right, Left, Top, Below, Reset), the Display menu
+  (colouring, outlines, background, credits) and the language switch.
+- **Parts drawer:** the tab on the left shows how many parts are shown (51, or for example 3/51)
+  and opens a search (names with or without accents, English names, tooth numbers) and the
+  parts tree, with an eye for each part and group; the teeth are grouped by jaw and side.
+- **Card:** a tap on a part opens its card: on the right on wide screens (it can be folded),
+  as a bottom sheet with up to three heights when the screen is held upright. Its buttons:
+  Hide, Only this, Spread apart (moves the other parts a little away from the selected one)
+  and Show all.
+- **Ending a selection:** the card's X, Escape (one thing per press: the menu, the search
+  text, the drawer, the card), Hide, or the eye of the selected part or its group. A tap on
+  empty space changes nothing.
+- **Address options:** `drawer=1` (or `panel=parts`), `menu=1`, `sheet=peek|half|tall`,
+  `apart=1` with `select=PART`.
+- **Stored on the device:** language, colouring, background, outlines, the memory tip left
+  open and the open groups of the parts tree (`skull.settings`, key `open` for the groups),
+  plus the detail level the page settled on (`skull.detail`) and which detail levels worked
+  (`skull.guard`).
+- **A slow or broken connection:** if the page's code has not started after 60 seconds, or
+  one of its code files or its list of parts did not arrive, the page says so in both languages and asks to check the
+  connection and reload. If the model file is still loading 45 seconds after the code
+  started, a notice in both languages says so until the model arrives. If the model file
+  fails to download, a notice says so with a Try again button. A planned picture
+  view was dropped.
+
+Not yet checked on a real iPad (Safari): the upright tab text, the toolbar height, the
+on-screen keyboard over the search, touch scrolling of the panels, and touches when the
+iPad turns.
+
 ## Credits and licences
 
 **3D models** (`models/*.glb`) and the picture in `test-assets/` are derived from
