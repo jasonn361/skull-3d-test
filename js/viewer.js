@@ -101,8 +101,10 @@ const OPEN_OUT = /^(parietal_bone_[lr]|occipital_bone)$/;
 // band a few mm wide): a slightly stricter rise filter keeps the suture a line instead of a row
 // of filled grey shards. (The worst case, the sagittal suture, is now drawn from its curve; a
 // stricter filter and a smaller contact gap at Low also erased most of the squamous suture.)
+// 2026-12-07.9: 0.6 at every level: zoomed in, the looser filter let suture lines spread into dark
+// brown wedges over coarse triangles (the owner's photo); real borders still keep their line
 const LEVEL_TUNING = {
-  uSutRise: { low: 0.25, medium: 0.2, full: 0.2 },
+  uSutRise: { low: 0.6, medium: 0.6, full: 0.6 },
   uSutOffMm: { low: 0.4, medium: 0.4, full: 0.4 },
 };
 

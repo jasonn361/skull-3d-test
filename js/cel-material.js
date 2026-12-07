@@ -348,7 +348,9 @@ export const shared = {
   uSutMaxMm: { value: 0.5 },
   uSutOffMm: { value: 0.4 },
   uSutK: { value: 0.9 },
-  uSutRise: { value: 0.2 },
+  // 0.6: on the coarse levels a suture line inside one large triangle (z rising slowly across
+  // it) spread into a dark brown wedge when zoomed in; only real, steep borders keep a line
+  uSutRise: { value: 0.6 },
   uGlintK: { value: 0.6 },
   uGlintT: { value: 0.985 },
   uPx: { value: 1 },
