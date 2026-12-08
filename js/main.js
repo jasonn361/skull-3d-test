@@ -281,7 +281,7 @@ async function start() {
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
   const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
-    setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE,
+    setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
     get savedSettings() { return savedSettings; },
@@ -289,6 +289,7 @@ async function start() {
     detail: { get governor() { return governor; }, get auto() { return auto; }, setAuto, apply: applyDetail, get saved() { return savedKey; },
       restart: ( text ) => { startGovernor( readDetail( text ) ); applyDetail( 'restart' ); return governor.snapshot(); },
       guard: guardHook } };
+  startPrefetch();
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
   viewer.setOutlines( state.outlines );
@@ -318,6 +319,7 @@ async function start() {
     slowModelDone();
     $( 'loading' ).hidden = true;
     ui.setProgress( null );
+    endCover();
     showHint();
     refreshSpeedFacts();
   } );
@@ -726,15 +728,81 @@ function fitTitle() {
   if ( name.scrollWidth > name.clientWidth + 0.5 ) btn.classList.add( 'tight' );
 }
 
+// The address of the other section: the section and the language, and what the student has open
+// (the Parts panel and its search text, the card's sheet height), so the new page opens the same.
+function switchUrl( entry ) {
+  const p = { section: entry.id, lang: state.lang };
+  if ( drawerOpen() ) {
+    p.panel = 'parts';
+    const find = $( 'parts-search' ).value.slice( 0, 80 );
+    if ( find ) p.find = find;
+  }
+  if ( ! isWide() && ! $( 'card' ).hidden && cardState.sheet ) p.sheet = cardState.sheet;
+  const url = new URL( location.href );
+  url.search = new URLSearchParams( p ).toString();
+  url.hash = '';
+  return url.href;
+}
+
+const reducedMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
+
 function switchSection( entry ) {
   sectionMenu.close();
   if ( entry === section ) return;
   state.section = entry.id;
   save( 'section' );
-  const url = new URL( location.href );
-  url.search = new URLSearchParams( { section: entry.id, lang: state.lang } ).toString();
-  url.hash = '';
-  location.assign( url.href );
+  const href = switchUrl( entry );
+  // a cover over the page (the app's own background and the new section's name) before the old
+  // page goes; the new page paints the same cover at once (index.html) until its first frame
+  const cover = window.__skull?.cover;
+  if ( ! cover ) { location.assign( href ); return; }
+  const fade = ! reducedMotion();
+  cover.show( t( entry.labelKey ), fade, true );
+  setTimeout( () => location.assign( href ), fade ? 140 : 0 );
+}
+
+// The cover goes once the first frame is drawn (and the Parts tree, when the drawer is to be open).
+async function endCover() {
+  const cover = window.__skull?.cover;
+  if ( ! cover?.element() ) return;
+  if ( drawerOpen() && treeReady ) await Promise.race( [ treeReady.catch( () => {} ), new Promise( ( r ) => setTimeout( r, 1500 ) ) ] );
+  await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
+  cover.hide( ! reducedMotion() );
+}
+
+// ---- the other section, in the HTTP cache before the student asks for it ----
+// After the first frame, in idle time, never while she is working, never on a connection that is
+// slow or asked to save data: its manifest, tree, pack and Low model, with a low-priority fetch.
+const prefetch = {
+  started: false, startedAt: null, fetched: [], failed: [],
+  list: ( entry ) => entry ? [ entry.manifestUrl, entry.treeUrl, entry.treeUrl ? entry.treeUrl.replace( /[^/]*$/, 'pack.json' ) : null, entry.levelUrl( 'low' ) ].filter( Boolean ) : [],
+  other: () => SECTIONS.find( ( e ) => e !== section ) || null,
+  // why not (null: go ahead)
+  skip: ( conn = navigator.connection, firstFrame = viewer?.firstFrameAt ) => ! firstFrame ? 'no first frame'
+    : conn?.saveData ? 'save-data' : [ 'slow-2g', '2g' ].includes( conn?.effectiveType ) ? 'slow connection' : null,
+};
+let lastTouch = - 1e9;
+function startPrefetch() {
+  for ( const type of [ 'pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart' ] ) window.addEventListener( type, () => { lastTouch = performance.now(); }, { passive: true, capture: true } );
+  const idle = ( fn ) => ( window.requestIdleCallback ? window.requestIdleCallback( fn, { timeout: 4000 } ) : setTimeout( fn, 300 ) );
+  const pause = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+  const busy = () => document.hidden || performance.now() - lastTouch < 2000;
+  prefetch.run = async () => {
+    if ( prefetch.started || prefetch.skip() ) return false;
+    prefetch.started = true; prefetch.startedAt = performance.now();
+    for ( const url of prefetch.list( prefetch.other() ) ) {
+      for ( let i = 0; i < 20 && busy(); i ++ ) await pause( 1000 );
+      try {
+        const r = await fetch( url, { priority: 'low' } );
+        if ( ! r.ok ) throw new Error( 'HTTP ' + r.status );
+        await r.arrayBuffer(); // read to the end, so that the cache keeps it
+        prefetch.fetched.push( url );
+      } catch ( error ) { prefetch.failed.push( url ); }
+    }
+    return true;
+  };
+  if ( SELFTEST ) return; // the self-test calls run() itself
+  viewer.on( 'firstframe', () => setTimeout( () => idle( () => prefetch.run() ), 2500 ) );
 }
 
 function saveStudySetting( key, value ) {
@@ -1816,6 +1884,9 @@ function hideHint() {
 // ---- URL presets for screenshots ----
 function applyPanelPresets() {
   if ( params.get( 'panel' ) === 'parts' || params.get( 'drawer' ) === '1' ) setPartsOpen( true );
+  // find=<text>: the Parts search text carried over from the other section
+  const find = params.get( 'find' );
+  if ( find && drawerOpen() ) treeReady.then( () => setSearch( find.slice( 0, 80 ) ) );
   if ( params.get( 'menu' ) === '1' ) menu.open();
   if ( params.get( 'panel' ) === 'speed' && DEV ) setSpeedOpen( true );
 }

@@ -432,6 +432,9 @@ html.no3d #topbar, html.no3d #display-menu, html.no3d #parts-tab, html.no3d #par
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* a section switch is a navigation: browsers that can, fade between the two pages themselves (the cover in
+   index.html is the same picture on both sides); the others ignore the rule */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 
 /* ---- upright: every window that is not wide; wide = (min-width: 900px) and (min-aspect-ratio: 1/1),
    the same string as WIDE in main.js ---- */

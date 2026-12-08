@@ -40,6 +40,8 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
     && same( boot.guardKeys, section.guardKeys ) && [ 'low', 'medium', 'full' ].every( ( level ) =>
       boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level ) ), boot );
 
+  await runSwitchCases( app, verify );
+
   const lang = app.state.lang;
   const setLang = ( value ) => document.querySelector( `#lang-seg [data-lang="${ value }"]` ).click();
   result.layouts = {};
@@ -510,4 +512,49 @@ async function runFramingCases( app, verify, stage, result ) {
   viewer.select( null );
   viewer.spreadOnSelect = keep;
   await still();
+}
+
+// The section switch without the lag: the address carries what is open, a cover hides the reload,
+// the other section's files are fetched into the cache in idle time only after the first frame.
+async function runSwitchCases( app, verify ) {
+  const { section } = app;
+  const other = SECTIONS.find( ( item ) => item !== section );
+  const field = $( 'parts-search' );
+  const wasOpen = ! $( 'parts-drawer' ).hidden, wasText = field.value;
+  app.setPartsOpen( false );
+  field.value = '';
+  const closed = new URL( app.switchUrl( other ) ).searchParams;
+  app.setPartsOpen( true );
+  field.value = 'xương đùi & x';
+  const open = new URL( app.switchUrl( other ) ).searchParams;
+  field.value = wasText;
+  app.setPartsOpen( wasOpen );
+  verify( 'switch address: the section and language, and the Parts panel with its search text when it is open',
+    closed.get( 'section' ) === other.id && closed.get( 'lang' ) === app.state.lang && ! closed.has( 'panel' ) && ! closed.has( 'find' )
+    && open.get( 'section' ) === other.id && open.get( 'panel' ) === 'parts' && open.get( 'find' ) === 'xương đùi & x', { closed: closed.toString(), open: open.toString() } );
+
+  // the cover: made by the same code as the old page's click and the new page's boot script, gone after the first frame
+  const cover = window.__skull.cover;
+  const had = !! document.getElementById( 'switch-cover' );
+  cover.show( 'test', false, false );
+  const el = document.getElementById( 'switch-cover' );
+  const shown = !! el && getComputedStyle( el ).position === 'fixed' && el.textContent.includes( 'test' ) && getComputedStyle( el ).opacity === '1';
+  await app.endCover();
+  await wait( 450 );
+  verify( 'switch cover: painted over the page, then removed by the first-frame code', ! had && shown && ! document.getElementById( 'switch-cover' ) && ! cover.element() );
+  verify( 'switch cover: a page that was not reached by a switch has none', ! window.__skull.coverAtBoot );
+
+  // the idle prefetch: the other section's own small files and its Low model; only after the first frame
+  const list = app.prefetch.list( other );
+  const expected = [ other.manifestUrl, other.treeUrl, other.treeUrl && other.treeUrl.replace( /[^/]*$/, 'pack.json' ), other.levelUrl( 'low' ) ].filter( Boolean );
+  verify( 'prefetch list: the other section manifest, tree, pack and Low model (never Medium or Full)',
+    same( list, expected ) && list.length >= 2 && list.some( ( url ) => url.endsWith( '_low.glb' ) )
+    && ! list.some( ( url ) => /_(medium|full)\.glb$/.test( url ) ), list );
+  verify( 'prefetch is held back before the first frame, on Save-Data and on a slow connection',
+    app.prefetch.skip( {}, 0 ) === 'no first frame' && app.prefetch.skip( { saveData: true }, 1 ) === 'save-data'
+    && app.prefetch.skip( { effectiveType: '2g' }, 1 ) === 'slow connection' && app.prefetch.skip( { effectiveType: '4g' }, 1 ) === null );
+  verify( 'prefetch has not started by itself during the self-test', ! app.prefetch.started );
+  const ran = await app.prefetch.run();
+  verify( 'prefetch runs after the first frame and fetches exactly that list', ran === true && app.prefetch.startedAt >= app.viewer.firstFrameAt
+    && same( [ ...app.prefetch.fetched, ...app.prefetch.failed ].sort(), [ ...list ].sort() ) && app.prefetch.failed.length === 0, { fetched: app.prefetch.fetched, failed: app.prefetch.failed } );
 }
