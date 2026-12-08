@@ -1,0 +1,312 @@
+// Shared section checks, plus the model- and content-level checks for new sections.
+import { chooseSection, SECTIONS } from './sections.js';
+import { textIn } from './i18n.js';
+import { RULES } from './spread.js';
+
+const $ = ( id ) => document.getElementById( id );
+const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
+const same = ( a, b ) => JSON.stringify( a ) === JSON.stringify( b );
+const zero = [ 0, 0, 0 ];
+
+async function until( ready, timeout = 12000 ) {
+  const end = performance.now() + timeout;
+  while ( ! ready() && performance.now() < end ) await wait( 40 );
+  return !! ready();
+}
+
+export async function runSectionCases( app, { check, stage, out, readFrame } ) {
+  const { section, viewer, manifest } = app;
+  const result = out.sections = { id: section.id, cases: {} };
+  const verify = ( name, pass, detail ) => {
+    result.cases[ name ] = !! pass;
+    check( name, pass, detail === undefined ? undefined : JSON.stringify( detail ) );
+  };
+  stage( 'sections' );
+  const defaultSection = SECTIONS.find( ( item ) => item.default );
+  const another = SECTIONS.find( ( item ) => item !== defaultSection );
+  const unknown = '$unknown-section';
+  verify( 'section rule: query, saved section, then the default', !! defaultSection && !! another
+    && chooseSection( null, null ) === defaultSection
+    && chooseSection( unknown, unknown ) === defaultSection
+    && chooseSection( unknown, another.id ) === another
+    && chooseSection( defaultSection.id, another.id ) === defaultSection
+    && chooseSection( another.id, defaultSection.id ) === another );
+
+  const boot = window.__skull.sectionBoot;
+  verify( 'section bootstrap and module paths and storage keys agree', boot?.id === section.id
+    && same( boot.ids, SECTIONS.map( ( item ) => item.id ) ) && boot.defaultId === defaultSection?.id
+    && boot.manifestUrl === section.manifestUrl && boot.detailKey === section.detailKey
+    && same( boot.guardKeys, section.guardKeys ) && [ 'low', 'medium', 'full' ].every( ( level ) =>
+      boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level ) ), boot );
+
+  const lang = app.state.lang;
+  const setLang = ( value ) => document.querySelector( `#lang-seg [data-lang="${ value }"]` ).click();
+  result.layouts = {};
+  for ( const value of [ 'vi', 'en' ] ) {
+    setLang( value );
+    await wait( 40 );
+    const bar = $( 'topbar' );
+    const boxes = [ bar.querySelector( '.brand' ), $( 'views' ), $( 'btn-display' ), $( 'lang-seg' ) ].map( ( el ) => el.getBoundingClientRect() );
+    const W = document.documentElement.clientWidth;
+    const fits = boxes.every( ( rect ) => rect.width > 0 && rect.left >= - 0.5 && rect.right <= W + 0.5 );
+    const row = Math.max( ...boxes.map( ( rect ) => rect.top ) ) < Math.min( ...boxes.map( ( rect ) => rect.bottom ) );
+    const noOverlap = boxes.slice( 1 ).every( ( rect, i ) => boxes[ i ].right <= rect.left + 0.5 );
+    const title = $( 'section-btn' );
+    const label = textIn( section.labelKey, value );
+    result.layouts[ value ] = { fits, row, noOverlap, width: W, overflow: bar.scrollWidth - bar.clientWidth };
+    verify( 'section top bar fits (' + value + ')', fits && ( W < 810 || ( row && noOverlap ) ) && bar.scrollWidth <= bar.clientWidth + 1, result.layouts[ value ] );
+    verify( 'section title identifies the current section (' + value + ')', !! title && title.textContent.includes( label ) );
+    const name = title?.querySelector( '.section-name' );
+    verify( 'section title shows the whole name, not cut (' + value + ')', !! name && name.scrollWidth <= name.clientWidth + 0.5,
+      { scroll: name?.scrollWidth, client: name?.clientWidth, tight: title?.classList.contains( 'tight' ) } );
+  }
+  setLang( lang );
+  const trigger = $( 'section-btn' ), list = $( 'section-list' );
+  const before = trigger?.getAttribute( 'aria-expanded' );
+  if ( trigger && list && before !== 'true' ) trigger.click();
+  verify( 'section chooser lists every configured section', !! list && ! list.hidden && trigger?.getAttribute( 'aria-expanded' ) === 'true'
+    && SECTIONS.every( ( item ) => list.textContent.includes( textIn( item.labelKey, lang ) ) ) );
+  if ( trigger && list && before !== 'true' && ! list.hidden ) trigger.click();
+
+  if ( ! section.legacyCases ) {
+    const ids = manifest.parts.map( ( part ) => part.id );
+    stage( 'section model and tree' );
+    const rows = [ ...document.querySelectorAll( '#parts-tree .tr-part[data-id]' ) ].map( ( el ) => el.dataset.id );
+    verify( 'section tree has exactly one home row per model part', same( [ ...rows ].sort(), [ ...ids ].sort() ), { count: rows.length, expected: ids.length } );
+    verify( 'section without tree data uses its flat tree', !! section.treeUrl || app.tree.data.fallback === true );
+    verify( 'section model starts with all parts shown', viewer.shownCount() === ids.length );
+    for ( const name of [ 'front', 'back', 'right', 'left', 'top', 'below' ] ) {
+      viewer.view( name, 0 );
+      verify( 'section view ' + name + ' is marked', viewer.viewName() === name
+        && document.querySelector( `#views [data-view="${ name }"]` )?.getAttribute( 'aria-pressed' ) === 'true' );
+    }
+    viewer.reset( 0 );
+    const pixels = result.pixels = await readFrame( viewer );
+    verify( 'frame not blank', pixels.opaqueFraction > 0.005, pixels );
+    verify( 'frame has several colours', pixels.distinctColours > 1, pixels );
+    runDisplayCases( app, ids[ 0 ], verify );
+    await runCardContentCases( app, verify, stage );
+    await runSpreadCases( app, ids, verify, stage, result );
+    await runFramingCases( app, verify, stage, result );
+  }
+
+  stage( 'section at rest' );
+  const pending = () => ( { moving: viewer.moving, frame: !! viewer._raf, restTimer: !! viewer._restTimer,
+    refreshTimer: !! viewer._learn?.timer, measuringRefresh: !! viewer._learn?.sampling, preparingSpread: !! viewer._solidsBusy } );
+  const quiet = () => ! Object.values( pending() ).some( Boolean );
+  const rested = await until( quiet, 25000 );
+  const beforeCount = viewer.frameCount;
+  await wait( 650 );
+  result.atRest = { beforeCount, afterCount: viewer.frameCount, quiet: quiet(), pending: pending(), hidden: document.hidden };
+  verify( 'section at rest draws no frames and has no render timer', rested && beforeCount === viewer.frameCount && quiet(), result.atRest );
+}
+
+function runDisplayCases( app, id, verify ) {
+  const { viewer } = app;
+  if ( ! id ) return;
+  const look = app.state.look;
+  const colour = ( part ) => part.mat.uniforms.uBase.value.getHexString();
+  const part = viewer.parts.get( id );
+  const originalColour = colour( part );
+  app.setLook( look === 'natural' ? 'coded' : 'natural' );
+  verify( 'colouring switch changes tones', colour( part ) !== originalColour );
+  const before = [ ...viewer.parts.values() ].map( colour );
+  viewer.select( id );
+  verify( 'section selection keeps part colours and adds the amber outline', same( [ ...viewer.parts.values() ].map( colour ), before )
+    && ( viewer.fallback || ( viewer.selLine.visible && viewer.selLine.geometry === part.mesh.geometry
+      && viewer.selLine.material.uniforms.uColor.value.getHexString() === 'ffb000' ) ) );
+  const u = part.mat.uniforms;
+  verify( "section shading retains the owner's settings", u.uCavShow.value === 0 && u.uAoShow.value === 0 && u.uSutRise.value === 0.6 );
+  $( 'btn-isolate' ).click();
+  verify( 'section Only this leaves the selected part visible', viewer.shownCount() === 1 && viewer._soloPart() === id );
+  $( 'btn-showall' ).click();
+  verify( 'section Show all restores all parts', viewer.shownCount() === viewer.parts.size );
+  viewer.select( null );
+  app.setLook( look );
+}
+
+async function readJson( url ) {
+  const response = await fetch( url );
+  if ( ! response.ok ) throw new Error( 'HTTP ' + response.status + ' for ' + url );
+  return response.json();
+}
+
+async function runCardContentCases( app, verify, stage ) {
+  const { section, viewer, manifest } = app;
+  if ( ! section.cardsUrl ) return;
+  stage( 'section overview' );
+  await app.contentReady;
+  // Read expected statuses from the source data, independently of the card's filter.
+  const [ cards, facts, tips ] = await Promise.all( [ section.cardsUrl, section.factsUrl, section.tipsUrl ].map( readJson ) );
+  const factIndex = new Map( facts.facts.map( ( fact ) => [ fact.id, fact ] ) );
+  const tipsIndex = new Map( Object.values( tips.parts ).flatMap( ( part ) => part.tips.map( ( tip ) => [ tip.id, tip ] ) ) );
+  const part = manifest.parts.find( ( item ) => {
+    const id = item.id.replace( /_[rl]$/, '' );
+    const card = cards.cards.find( ( entry ) => entry.id === item.id || entry.id === id );
+    const rows = card?.facts?.map( ( key ) => factIndex.get( key ) ).filter( Boolean ) || [];
+    return card?.text?.extra?.length && rows.some( ( fact ) => fact.status === 'sourced' )
+      && rows.some( ( fact ) => fact.status === 'disputed' )
+      && ( tips.parts[ item.id ] || tips.parts[ id ] )?.tips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' );
+  } );
+  verify( 'section Overview has a fixture with mixed statuses and ratings', !! part );
+  if ( ! part ) return;
+  viewer.select( part.id );
+  const overview = $( 'card-panel-overview' );
+  const tab = $( 'card-tabs' )?.querySelector( '[role="tab"][aria-controls="card-panel-overview"]' );
+  verify( 'section bone opens the Overview tab', !! overview && ! overview.hidden && ! $( 'card' ).hidden
+    && tab?.getAttribute( 'aria-selected' ) === 'true' );
+  const depthButton = ( value ) => $( 'card-depth' )?.querySelector( `[data-depth="${ value }"]` );
+  const crudeButton = () => $( 'card-crude' );
+  const factIds = () => [ ...overview.querySelectorAll( '[data-fact-id]' ) ].map( ( el ) => el.dataset.factId );
+  const tipIds = () => [ ...overview.querySelectorAll( '[data-tip-id]' ) ].map( ( el ) => el.dataset.tipId );
+  if ( ! overview || ! depthButton( 'core' ) || ! depthButton( 'all' ) || ! crudeButton() ) {
+    verify( 'section Overview depth and crude controls exist', false );
+    viewer.select( null );
+    return;
+  }
+  const original = { depth: app.state.depth, crude: app.state.crude };
+  depthButton( 'core' ).click();
+  if ( crudeButton().getAttribute( 'aria-pressed' ) === 'true' ) crudeButton().click();
+  const core = factIds(), clean = tipIds();
+  depthButton( 'all' ).click();
+  const all = factIds();
+  verify( 'section Overview shows only cross-checked or disputed facts', all.length > 0
+    && all.every( ( id ) => [ 'cross_checked', 'disputed' ].includes( factIndex.get( id )?.status ) )
+    && all.some( ( id ) => factIndex.get( id )?.status === 'disputed' ), all );
+  verify( 'section Overview depth switches between core and all', core.length > 0 && core.length < all.length
+    && core.every( ( id ) => all.includes( id ) && factIndex.get( id )?.depth === 'core' )
+    && depthButton( 'all' ).getAttribute( 'aria-pressed' ) === 'true', { core, all } );
+  crudeButton().click();
+  const withCrude = tipIds();
+  verify( 'section Overview shows only checked tips', withCrude.length > 0
+    && withCrude.every( ( id ) => tipsIndex.get( id )?.checked?.status === 'checked' ), withCrude );
+  verify( 'section Overview crude switch reveals checked crude tips', clean.length > 0
+    && clean.every( ( id ) => tipsIndex.get( id )?.rating === 'clean' )
+    && withCrude.some( ( id ) => tipsIndex.get( id )?.rating === 'crude' )
+    && crudeButton().getAttribute( 'aria-pressed' ) === 'true', { clean, withCrude } );
+  if ( ! original.crude ) crudeButton().click();
+  depthButton( original.depth || 'core' ).click();
+  $( 'card-close' ).click();
+  verify( 'the card X clears the selection', viewer.selected === null && $( 'card' ).hidden );
+}
+
+async function runSpreadCases( app, ids, verify, stage, result ) {
+  const { viewer } = app;
+  if ( ids.length < 2 ) return;
+  stage( 'section spread and rails' );
+  await app.spreadReady;
+  verify( 'bounds trees built', await until( () => viewer.treesReady ) );
+  const world = viewer._world();
+  for ( const id of world.missing() ) world.solid( id );
+  const plans = new Map( ids.map( ( id ) => [ id, world.planned( id ) ] ) );
+  const noRails = ids.filter( ( id ) => ! plans.get( id ).rails.some( ( rail ) => rail.len >= RULES.railShort - 1e-9 ) );
+  const collided = ids.filter( ( id ) => plans.get( id ).left.length > 0 );
+  result.spread = { parts: ids.length, noRails, collided };
+  verify( 'section spread gives every part a rail', noRails.length === 0, noRails );
+  verify( 'section spread plans leave no part in another', collided.length === 0, collided );
+
+  const sorted = [ ...plans ].filter( ( [ , plan ] ) => plan.rails.length ).sort( ( a, b ) => b[ 1 ].to.size - a[ 1 ].to.size );
+  if ( sorted.length < 2 ) return;
+  const [ first, second ] = sorted.map( ( [ id ] ) => id );
+  viewer.cancelApartSoon();
+  viewer.setApart( false, 0 );
+  viewer.select( null );
+  viewer.spreadOnSelect = true;
+  viewer.select( first );
+  const started = await until( () => viewer.apart.on && viewer.apart.id === first && viewer.rails.length > 0 );
+  const pad = $( 'btn-apart' );
+  verify( 'section selection automatically spreads', started && pad?.getAttribute( 'aria-pressed' ) === 'true' );
+  if ( started ) {
+    const slipped = viewer.railTo( 0, viewer.rails[ 0 ].len / 3, 0 );
+    const before = new Map( viewer.apart.offsets );
+    verify( 'section selected part can slide on its rail', slipped && ( before.get( first )?.length() || 0 ) > 0 );
+    viewer.select( second );
+    const changed = await until( () => viewer.apart.on && viewer.apart.id === second && viewer.rails.length > 0 );
+    const after = new Map( viewer.apart.offsets );
+    const offsets = ( id ) => after.get( id )?.toArray() || zero;
+    const hits = [];
+    for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) {
+      const a = ids[ i ], b = ids[ j ];
+      const group = world.groupOf.get( a );
+      if ( ( ! group || group !== world.groupOf.get( b ) ) && world.hits( a, offsets( a ), b, offsets( b ) ) ) hits.push( [ a, b ] );
+    }
+    verify( 'section reselection keeps spread offsets without new collisions', changed && [ ...before.keys() ].every( ( id ) => after.has( id ) )
+      && hits.length === 0, { before: before.size, after: after.size, hits } );
+    viewer.select( null );
+    verify( 'section deselection leaves the spread in place', viewer.apart.on && viewer.apart.offsets.size === after.size && viewer.rails.length === 0 );
+    viewer.select( second );
+    pad.click();
+    verify( 'section Put back resets the model with selection kept', ! viewer.apart.on && viewer.apart.offsets.size === 0 && viewer.selected === second );
+  }
+  viewer.cancelApartSoon();
+  viewer.setApart( false, 0 );
+  viewer.select( null );
+  viewer.spreadOnSelect = false;
+}
+
+// A bone picked from the list is framed in the free area (outside the card, the top bar, the
+// drawer): its projected box keeps a margin of at least 8 % of the free width and height on every
+// side, a small bone takes at most 40 % of the free area's smaller side, and its rail arrows stand
+// in the free area, near the bone and clear of the corner row (Credits). Measured on the real
+// vertices with the camera as drawn, after the flight, the spread and keep-in-view have ended.
+async function runFramingCases( app, verify, stage, result ) {
+  const { section, viewer } = app;
+  const ids = ( section.framingCases || [] ).filter( ( id ) => viewer.parts.has( id ) );
+  if ( ! ids.length || ! app.pickFromList ) return;
+  stage( 'section framing' );
+  const keep = viewer.spreadOnSelect;
+  viewer.spreadOnSelect = true;
+  const rect = ( el ) => { const r = el && el.getClientRects().length ? el.getBoundingClientRect() : null; return r && { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+  const box = ( id ) => {
+    const mesh = viewer.parts.get( id ).mesh, cam = viewer.camera;
+    mesh.updateMatrixWorld( true ); cam.updateMatrixWorld();
+    const a = mesh.geometry.getAttribute( 'position' ), q = cam.position.clone();
+    const step = Math.max( 1, Math.floor( a.count / 4000 ) );
+    let l = Infinity, r = - Infinity, t = Infinity, b = - Infinity;
+    for ( let k = 0; k < a.count; k += step ) {
+      q.fromBufferAttribute( a, k ).applyMatrix4( mesh.matrixWorld ).project( cam );
+      const x = ( q.x + 1 ) / 2 * viewer.width, y = ( 1 - q.y ) / 2 * viewer.height;
+      l = Math.min( l, x ); r = Math.max( r, x ); t = Math.min( t, y ); b = Math.max( b, y );
+    }
+    return { l, t, r, b };
+  };
+  const still = async () => {
+    let calm = 0;
+    for ( let i = 0; i < 150 && calm < 8; i ++ ) {
+      await wait( 50 );
+      calm = viewer.moving || viewer._offT || viewer._kivTimer || viewer._apartWait ? 0 : calm + 1;
+    }
+  };
+  const rows = result.framing = [];
+  for ( const id of ids ) {
+    app.pickFromList( id );
+    await until( () => viewer.apart.on && viewer.apart.id === id, 8000 );
+    await still();
+    await wait( 400 );
+    await still();
+    const ins = viewer.insets, W = viewer.width, H = viewer.height;
+    const free = { l: ins.left, t: ins.top, r: W - ins.right, b: H - ins.bottom };
+    const fw = free.r - free.l, fh = free.b - free.t, bx = box( id );
+    const mx = 0.08 * fw, my = 0.08 * fh;
+    const small = section.smallPartRule( viewer.parts.get( id ).def );
+    const size = Math.max( bx.r - bx.l, bx.b - bx.t ) / Math.min( fw, fh );
+    const corner = rect( $( 'corner' ) );
+    const cx = ( bx.l + bx.r ) / 2, cy = ( bx.t + bx.b ) / 2, reach = Math.hypot( bx.r - bx.l, bx.b - bx.t ) / 2 + 90;
+    const arrows = [ ...document.querySelectorAll( '#rails button' ) ].map( rect ).filter( Boolean );
+    const hits = ( a, c ) => !! c && a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t;
+    const arrowsOk = arrows.every( ( a ) => a.l >= free.l && a.r <= free.r && a.t >= free.t && a.b <= free.b && ! hits( a, corner )
+      && Math.hypot( ( a.l + a.r ) / 2 - cx, ( a.t + a.b ) / 2 - cy ) <= reach );
+    const inside = bx.l >= free.l + mx && bx.r <= free.r - mx && bx.t >= free.t + my && bx.b <= free.b - my;
+    const row = { id, box: [ bx.l, bx.t, bx.r, bx.b ].map( Math.round ), free: [ free.l, free.t, free.r, free.b ].map( Math.round ),
+      size: + size.toFixed( 3 ), small, arrows: arrows.map( ( a ) => [ Math.round( a.l ), Math.round( a.t ) ] ), rails: viewer.rails.length,
+      distance: + viewer.camera.position.distanceTo( viewer.controls.target ).toFixed( 3 ) };
+    rows.push( row );
+    verify( 'section framing: ' + id + ' fits the free area with a margin' + ( small ? ', not too large' : '' ) + ', arrows near it and clear of the corner',
+      inside && ( ! small || size <= 0.4 ) && arrowsOk && viewer.rails.length > 0 && arrows.length > 0, row );
+  }
+  viewer.cancelApartSoon();
+  viewer.setApart( false, 0 );
+  viewer.select( null );
+  viewer.spreadOnSelect = keep;
+  await still();
+}

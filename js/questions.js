@@ -1,0 +1,601 @@
+// The question runner (6.1 to 6.4), without any page: no DOM, no three.js, no strings of its
+// own. It takes the section's files (tree.json, cards.json, facts.json, questions.json), the
+// store (store.js) and a clock, and it
+//   - lays the items out in tree order with their kinds (the kind order of 6.3, per mode);
+//   - plans the day (review.js) and hands out the next question of the daily review, of a
+//     card's Questions tab or of a practice station;
+//   - judges an answer exactly as 6.1 and 6.2 say, and writes the event through the store.
+// What the page draws (the prompt's string key, the item to mark on the model, the options with
+// their "why not" facts, the fill's sentence) comes back as plain data; the page turns it into
+// words with its own strings.
+// The clock and the zone come in from outside (now(), zone), so the self-test can drive whole
+// days with a fake clock and the store's memory backend.
+
+import { schedule, answeredOn, kindList, pickKind, planDay, studyDay, MODES } from './review.js';
+
+export const TAP_MM = 8; // a tap this close to a landmark (or to its line anchor) can name it (Q6)
+export const STATION_SIZE = 8;
+export const KINDS = [ 'name_it', 'point_it', 'mcq', 'fill', 'reveal' ];
+const TEMPLATES = [ 'identity', 'orientation', 'attachment', 'articulation', 'number', 'clinical', 'shape', 'name_meaning' ];
+const DETAIL = [ 'attachment', 'articulation', 'number' ]; // the templates "names + detail" adds to the review
+const BLANK = '____';
+
+const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
+const str = ( v ) => typeof v === 'string' ? v : '';
+const isText = ( v ) => isPlain( v ) && !! str( v.vi ) && !! str( v.en ); // { vi, en }, both given
+
+// Typed answers are compared without tone marks and case (the search's rule in tree.js: NFD, the
+// combining marks removed, the d with stroke mapped to d by hand), and with the spaces at the
+// ends dropped and runs of spaces taken as one. A curly apostrophe counts as a straight one and a
+// full stop at the end is dropped (an iPad keyboard makes both on its own: smart punctuation,
+// and a double tap of the space bar).
+export function fold( s ) {
+  return String( s == null ? '' : s ).normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /[\u0111\u0110]/g, 'd' )
+    .replace( /[\u2018\u2019]/g, '\'' ).toLowerCase().replace( /\s+/g, ' ' ).replace( /[\s.]+$/, '' ).trim();
+}
+// The folded form without one leading English article: "the femur" is the femur. Only the plain
+// word "the" before a space counts (looked for before the tone marks go, so a Vietnamese word
+// that folds to "the", such as the word for "body", is never taken for it).
+export function bare( s ) {
+  return fold( String( s == null ? '' : s ).normalize( 'NFC' ).replace( /^\s*the\s+/i, '' ) );
+}
+// The numbers in a text, in order ('2 - 3,5 cm' gives [ 2, 3.5 ]).
+export function numbersIn( s ) {
+  const out = [];
+  const re = /\d+(?:[.,]\d+)?/g;
+  let m;
+  while ( ( m = re.exec( String( s == null ? '' : s ) ) ) ) out.push( Number( m[ 0 ].replace( ',', '.' ) ) );
+  return out;
+}
+
+// A small seeded random source: the same seed gives the same order (an option order that stays
+// put after a reload, a station that the self-test can repeat).
+export function seeded( seed ) {
+  let h = 2166136261;
+  for ( const ch of String( seed ) ) { h ^= ch.codePointAt( 0 ); h = Math.imul( h, 16777619 ); }
+  let a = h >>> 0;
+  return () => {
+    a = ( a + 0x6D2B79F5 ) >>> 0;
+    let t = a;
+    t = Math.imul( t ^ ( t >>> 15 ), t | 1 );
+    t ^= t + Math.imul( t ^ ( t >>> 7 ), t | 61 );
+    return ( ( t ^ ( t >>> 14 ) ) >>> 0 ) / 4294967296;
+  };
+}
+function shuffled( list, random ) {
+  const a = list.slice();
+  for ( let i = a.length - 1; i > 0; i -- ) { const j = Math.floor( random() * ( i + 1 ) ); const x = a[ i ]; a[ i ] = a[ j ]; a[ j ] = x; }
+  return a;
+}
+
+// The slot of a question in its item's kind list: the five kinds of "names only" (a reveal is
+// either the identity reveal or the orientation reveal), else a detail slot 'kind.template'.
+export function slotOf( q ) {
+  if ( q.template === 'orientation' && q.kind === 'reveal' ) return 'orientation';
+  if ( q.template === 'identity' ) return q.kind;
+  return q.kind + '.' + q.template;
+}
+
+// ---- the engine: the files, checked and indexed
+
+// files: { tree, cards, facts, questions } (the parsed JSON files of the section); partNames:
+// { partId: { vi, en, vi_alt } } for parts without a card of their own (the manifest's names). An
+// item's name comes from questions.json's item_names first (the 5 metatarsals as single bones
+// have no card), then from its card, then from partNames. A question that does not fit is left
+// out and named in engine.problems (ASCII), never thrown.
+export function makeEngine( { tree, cards, facts, questions, partNames } ) {
+  return new Engine( tree, cards, facts, questions, partNames );
+}
+
+export class Engine {
+
+  constructor( tree, cards, facts, questions, partNames ) {
+    this.problems = [];
+    this.cards = new Map();
+    for ( const c of ( isPlain( cards ) && Array.isArray( cards.cards ) ? cards.cards : [] ) ) if ( isPlain( c ) && typeof c.id === 'string' ) this.cards.set( c.id, c );
+    this.facts = new Map();
+    this.identity = new Map(); // card id -> its identity fact
+    this.attach = new Map(); // muscle en -> [ attachment facts ]
+    const fx = isPlain( facts ) && Array.isArray( facts.facts ) ? facts.facts : [];
+    for ( const f of fx ) {
+      if ( ! isPlain( f ) || typeof f.id !== 'string' ) continue;
+      this.facts.set( f.id, f );
+      if ( f.kind === 'identity' && ! this.identity.has( f.about ) ) this.identity.set( f.about, f );
+      if ( f.kind === 'attachment' && f.object && typeof f.object.en === 'string' ) {
+        if ( ! this.attach.has( f.object.en ) ) this.attach.set( f.object.en, [] );
+        this.attach.get( f.object.en ).push( f );
+      }
+    }
+    this.muscles = new Map();
+    for ( const m of ( isPlain( facts ) && Array.isArray( facts.muscles ) ? facts.muscles : [] ) ) if ( isPlain( m ) && typeof m.en === 'string' ) this.muscles.set( m.en, m );
+    this.partNames = isPlain( partNames ) ? partNames : {};
+    this.itemNames = isPlain( questions ) && isPlain( questions.item_names ) ? questions.item_names : {};
+    this.groups = isPlain( tree ) && isPlain( tree.groups_of_parts ) ? tree.groups_of_parts : {};
+    this.regions = [];
+    this._questions( isPlain( questions ) && Array.isArray( questions.questions ) ? questions.questions : [] );
+    this._layout( tree );
+  }
+
+  _questions( list ) {
+    this.q = new Map();
+    this.byItem = new Map(); // item -> Map slot -> [ q ]
+    for ( const q of list ) {
+      const why = this._refuse( q );
+      if ( why ) { this.problems.push( 'question ' + ( isPlain( q ) ? str( q.id ) : '?' ) + ': ' + why ); continue; }
+      this.q.set( q.id, q );
+      if ( ! this.byItem.has( q.item ) ) this.byItem.set( q.item, new Map() );
+      const slots = this.byItem.get( q.item );
+      const s = slotOf( q );
+      if ( ! slots.has( s ) ) slots.set( s, [] );
+      slots.get( s ).push( q );
+    }
+  }
+  _refuse( q ) {
+    if ( ! isPlain( q ) || typeof q.id !== 'string' || ! q.id ) return 'no id';
+    if ( this.q.has( q.id ) ) return 'id twice';
+    if ( typeof q.item !== 'string' || ! q.item ) return 'no item';
+    if ( ! KINDS.includes( q.kind ) ) return 'kind';
+    if ( ! TEMPLATES.includes( q.template ) ) return 'template';
+    if ( q.kind === 'mcq' && ! ( Array.isArray( q.options ) && q.options.length >= 2 && q.options.includes( this.answerOf( q ) ) ) ) return 'mcq options';
+    if ( q.kind === 'fill' && ! ( isPlain( q.text ) && str( q.text.vi ).includes( BLANK ) && str( q.text.en ).includes( BLANK ) ) ) return 'fill text';
+    if ( q.kind === 'fill' && q.template === 'number' && numbersIn( q.answer ).length < 1 ) return 'number';
+    if ( q.kind === 'fill' && ( q.template === 'attachment' || q.template === 'articulation' ) && ! ( Array.isArray( q.accept ) && q.accept.length ) ) return 'accept';
+    if ( q.kind === 'point_it' && q.template === 'attachment' ) return 'point_it about a muscle';
+    // a tap on a group is judged against its members: without their list it cannot be judged
+    if ( q.kind === 'point_it' && ( this.cards.get( q.item ) || {} ).type === 'group' && ! ( isPlain( this.groups[ q.item ] ) && Array.isArray( this.groups[ q.item ].parts ) ) ) return 'group parts';
+    if ( q.kind === 'reveal' && q.template !== 'identity' && typeof q.fact !== 'string' ) return 'reveal fact';
+    // the fields shown or accepted in place of the engine's own: a malformed one leaves the
+    // question out (a name she sees, or a typed answer marked right, must come from the file as
+    // the generator wrote it)
+    if ( q.prompt !== undefined && ! isText( q.prompt ) ) return 'prompt';
+    if ( q.option_names !== undefined ) {
+      if ( ! isPlain( q.option_names ) ) return 'option_names';
+      for ( const k of Object.keys( q.option_names ) ) if ( ! ( Array.isArray( q.options ) && q.options.includes( k ) && isText( q.option_names[ k ] ) ) ) return 'option_names ' + k;
+    }
+    // why_text (F5, F13): an option's own "why not" line; accept_names (F6): an accepted place's
+    // name with its bone. Keyed by an option, or by an id of accept, each { vi, en }.
+    for ( const [ f, keys ] of [ [ 'why_text', q.options ], [ 'accept_names', q.accept ] ] ) {
+      if ( q[ f ] === undefined ) continue;
+      if ( ! isPlain( q[ f ] ) ) return f;
+      for ( const k of Object.keys( q[ f ] ) ) if ( ! ( Array.isArray( keys ) && keys.includes( k ) && isText( q[ f ][ k ] ) ) ) return f + ' ' + k;
+    }
+    if ( q.accept_text !== undefined && ! ( Array.isArray( q.accept_text ) && q.accept_text.every( ( x ) => typeof x === 'string' ) ) ) return 'accept_text';
+    if ( q.accept_also !== undefined ) {
+      if ( ! Array.isArray( q.accept_also ) ) return 'accept_also';
+      for ( const id of q.accept_also ) if ( typeof id !== 'string' || ! this._knows( id ) ) return 'accept_also ' + str( id );
+    }
+    return null;
+  }
+  // an item id the engine has a name for (a card, item_names or the part names)
+  _knows( id ) { return this.cards.has( id ) || isPlain( this.itemNames[ id ] ) || isPlain( this.partNames[ id ] ); }
+
+  // Items, their types and the tree order: regions in the file's order; under each region its
+  // home parts; a bone card, then (for a member of a group) the group card, the single
+  // metatarsals and their landmarks, then the part's own landmarks in cards.json order. Items
+  // the walk does not reach come last, in questions.json order.
+  _layout( tree ) {
+    this.items = new Map();
+    for ( const id of this.byItem.keys() ) {
+      const c = this.cards.get( id );
+      let type = null, group = null, regions = [], core = true, part = id;
+      if ( c && c.type === 'landmark' ) { type = 'landmark'; part = c.part; regions = Array.isArray( c.regions ) ? c.regions.slice() : []; core = c.depth === 'core'; } else if ( c && c.type === 'bone' ) { type = 'bone'; regions = c.home ? [ c.home ] : []; } else if ( c && c.type === 'group' ) { type = 'group'; regions = c.home ? [ c.home ] : []; } else if ( ! c && this.groups.metatarsals && Array.isArray( this.groups.metatarsals.parts ) && this.groups.metatarsals.parts.includes( id ) ) { type = 'metatarsal'; group = 'metatarsals'; }
+      if ( ! type ) { this.problems.push( 'item ' + id + ': no card' ); continue; }
+      this.items.set( id, { id, type, part, group, regions, core } );
+    }
+    const homes = new Map(), walk = [];
+    for ( const r of ( isPlain( tree ) && Array.isArray( tree.regions ) ? tree.regions : [] ) ) {
+      if ( ! isPlain( r ) || typeof r.id !== 'string' ) continue;
+      this.regions.push( r.id );
+      for ( const g of Array.isArray( r.groups ) ? r.groups : [] ) for ( const it of ( isPlain( g ) && Array.isArray( g.items ) ? g.items : [] ) ) {
+        if ( isPlain( it ) && it.home && typeof it.part === 'string' && ! homes.has( it.part ) ) { homes.set( it.part, r.id ); walk.push( it.part ); }
+      }
+    }
+    const order = [], done = new Set();
+    const push = ( id ) => { if ( this.items.has( id ) && ! done.has( id ) ) { done.add( id ); order.push( id ); } };
+    const landmarksOf = ( part ) => { for ( const c of this.cards.values() ) if ( c.type === 'landmark' && c.part === part ) push( c.id ); };
+    const groupOf = ( part ) => { for ( const k of Object.keys( this.groups ) ) { const g = this.groups[ k ]; if ( k === part || ( isPlain( g ) && Array.isArray( g.parts ) && g.parts.includes( part ) ) ) return k; } return null; };
+    for ( const part of walk ) {
+      const g = groupOf( part );
+      if ( g && ! done.has( 'group:' + g ) ) {
+        done.add( 'group:' + g );
+        push( g );
+        for ( const m of this.groups[ g ].parts || [] ) { push( m ); landmarksOf( m ); }
+      }
+      push( part );
+      landmarksOf( part );
+      // a part's home region is its items' region when the card names none
+      for ( const id of [ part, g ] ) { const it = id && this.items.get( id ); if ( it && ! it.regions.length ) it.regions = [ homes.get( part ) ]; }
+    }
+    for ( const id of this.byItem.keys() ) push( id );
+    for ( const it of this.items.values() ) if ( it.type === 'metatarsal' ) { const g = this.items.get( it.group ); it.regions = g ? g.regions.slice() : it.regions; if ( ! g ) it.group = null; }
+    this.order = order;
+    this.info = {};
+    for ( const id of order ) { const it = this.items.get( id ); this.info[ id ] = { type: it.type, regions: it.regions, core: it.core, group: it.group }; }
+  }
+
+  item( id ) { return this.items.get( id ) || null; }
+  question( qid ) { return this.q.get( qid ) || null; }
+  // one of the questions this engine holds (only those were checked when the file was read)
+  _held( q ) { return isPlain( q ) && typeof q.id === 'string' && this.q.get( q.id ) === q; }
+  answerOf( q ) { return q.answer !== undefined ? q.answer : q.item; }
+
+  // The kind list of an item in a mode ('names' or 'detail'): what the daily review asks. "Names
+  // + detail" adds only the attachment, articulation and number questions (6.4); the reveals of
+  // clinical, shape and name-meaning facts are never part of the review's rotation.
+  kinds( id, mode ) {
+    const it = this.items.get( id ), slots = this.byItem.get( id );
+    if ( ! it || ! slots ) return [];
+    const base = new Set(), detail = [];
+    for ( const s of slots.keys() ) if ( s.indexOf( '.' ) < 0 ) base.add( s ); else if ( DETAIL.includes( s.slice( s.indexOf( '.' ) + 1 ) ) ) detail.push( s );
+    return kindList( it.type, mode, base, detail );
+  }
+  // Every slot of an item for the card's Questions tab, whatever the mode: the kind list of
+  // "names + detail", then the item's other slots (the clinical, shape and name-meaning reveals,
+  // asked nowhere else) in questions.json order.
+  tabKinds( id ) {
+    const slots = this.byItem.get( id );
+    if ( ! this.items.get( id ) || ! slots ) return [];
+    const list = this.kinds( id, 'detail' );
+    for ( const s of slots.keys() ) if ( ! list.includes( s ) ) list.push( s );
+    return list;
+  }
+  // The question an item brings when it has `counted` counted events.
+  questionFor( id, mode, counted ) {
+    const pick = pickKind( counted, this.kinds( id, mode ) );
+    if ( ! pick ) return null;
+    const qs = this.byItem.get( id ).get( pick.kind );
+    return qs[ pick.turn % qs.length ];
+  }
+  // Every question of an item in a mode, in its kind order; mode 'all': every question of the
+  // item, in the order of tabKinds (the Questions tab).
+  questionsOf( id, mode ) {
+    const out = [];
+    for ( const k of mode === 'all' ? this.tabKinds( id ) : this.kinds( id, mode ) ) for ( const q of this.byItem.get( id ).get( k ) ) out.push( q );
+    return out;
+  }
+  // The items of a card: a bone card, its bone and its landmarks; a group card, the group, its
+  // single bones and their landmarks; a landmark card, the landmark; in tree order.
+  cardItems( cardId ) {
+    const c = this.cards.get( cardId );
+    if ( c && c.type === 'landmark' ) return this.items.has( cardId ) ? [ cardId ] : [];
+    const parts = new Set( [ cardId ] );
+    const g = this.groups[ cardId ];
+    if ( isPlain( g ) && Array.isArray( g.parts ) ) for ( const p of g.parts ) parts.add( p );
+    return this.order.filter( ( id ) => parts.has( id ) || ( this.items.get( id ).type === 'landmark' && parts.has( this.items.get( id ).part ) ) );
+  }
+  // The station's pins: landmarks of the region that have a name_it question, core first, each
+  // part shuffled by the seed; at most STATION_SIZE.
+  stationItems( region, seed ) {
+    const r = seeded( seed );
+    const inR = this.order.filter( ( id ) => { const it = this.items.get( id ); return it.type === 'landmark' && it.regions.includes( region ) && this.byItem.get( id ).has( 'name_it' ); } );
+    const core = shuffled( inR.filter( ( id ) => this.items.get( id ).core ), r );
+    const rest = shuffled( inR.filter( ( id ) => ! this.items.get( id ).core ), r );
+    return core.concat( rest ).slice( 0, STATION_SIZE );
+  }
+
+  // ---- names and "why not"
+
+  names( key ) {
+    if ( isPlain( this.itemNames[ key ] ) ) return this.itemNames[ key ];
+    const c = this.cards.get( key );
+    if ( c && isPlain( c.names ) ) return c.names;
+    if ( isPlain( this.partNames[ key ] ) ) return this.partNames[ key ];
+    const m = this.muscles.get( key );
+    if ( m ) return { vi: m.vi, en: m.en, vi_alt: Array.isArray( m.vi_alt ) ? m.vi_alt : [] };
+    const f = ( this.attach.get( key ) || [] )[ 0 ];
+    return f ? { vi: f.object.vi, en: f.object.en, vi_alt: [] } : null;
+  }
+  // The names of a card or part that a typed answer may be: vi, en, every vi_alt (as written).
+  _forms( key ) {
+    const n = this.names( key );
+    if ( ! n ) return [];
+    return [ n.vi, n.en ].concat( Array.isArray( n.vi_alt ) ? n.vi_alt : [] ).filter( ( x ) => typeof x === 'string' );
+  }
+  // The accepted typed forms of a card or part, folded.
+  accepted( key ) {
+    return [ ...new Set( this._forms( key ).map( fold ).filter( ( x ) => x ) ) ];
+  }
+  shown( f ) { return !! f && f.status === 'cross_checked'; }
+
+  // One option's "why not" (6.2): the fact that says what it is, or for a name whose identity fact
+  // is not cross-checked { fact: null, part } (the page writes "This is {name}, on {bone}").
+  // whyText: the question's own line for the option (why_text) or null; the page shows it in place
+  // of the fact's sentence when it is there.
+  why( q, key ) {
+    return Object.assign( this._why( q, key ), { whyText: this._whyText( q, key ) } );
+  }
+  _why( q, key ) {
+    if ( isPlain( q.why ) && typeof q.why[ key ] === 'string' && this.shown( this.facts.get( q.why[ key ] ) ) ) return { key, fact: q.why[ key ] };
+    if ( q.template === 'attachment' ) {
+      const fs = ( this.attach.get( key ) || [] ).filter( ( f ) => this.shown( f ) );
+      const bone = str( ( this.cards.get( q.item ) || {} ).part );
+      const f = fs.find( ( x ) => x.about === q.item ) || fs.find( ( x ) => bone && str( x.about ).indexOf( bone + '.' ) === 0 ) || fs[ 0 ];
+      return f ? { key, fact: f.id, about: f.about } : { key, fact: null, about: null };
+    }
+    const f = this.identity.get( key );
+    if ( this.shown( f ) ) return { key, fact: f.id };
+    const c = this.cards.get( key );
+    return { key, fact: null, part: c && c.part ? c.part : key };
+  }
+  _whyText( q, key ) {
+    const t = isPlain( q.why_text ) ? q.why_text[ key ] : null;
+    return isText( t ) ? t : null;
+  }
+  // What "Show answer" lists on an attachment fill (F6): one entry per id of accept, in its order,
+  // with the name the file gives it (accept_names: the name with its bone) or else the item's
+  // own names. null for any other question.
+  acceptNames( q ) {
+    if ( ! ( q.kind === 'fill' && q.template === 'attachment' && Array.isArray( q.accept ) ) ) return null;
+    const own = isPlain( q.accept_names ) ? q.accept_names : {};
+    return q.accept.map( ( id ) => ( { id, names: isText( own[ id ] ) ? own[ id ] : this.names( id ) } ) );
+  }
+
+  // ---- what the page shows
+
+  // A question as the page needs it. opts: { typeName, day } (the option order is shuffled by
+  // the question and the day, so it stays the same after a reload). promptText: the question's
+  // own prompt { vi, en } from the file, shown in place of the kind's fixed prompt (the key in
+  // prompt) when it is there. An option's names: its entry in the question's option_names when
+  // there is one (the name with its bone), else the item's names; the option is judged by its key.
+  // An option of an mcq also carries whyText (its why_text entry or null, F5). acceptNames: what
+  // "Show answer" lists on an attachment fill (F6), null on any other question.
+  view( q, opts ) {
+    if ( ! this._held( q ) ) return null;
+    const o = opts || {};
+    const it = this.items.get( q.item );
+    const type = it ? it.type : null;
+    const v = { qid: q.id, item: q.item, itemType: type, kind: q.kind, template: q.template, slot: slotOf( q ),
+      prompt: null, promptText: isText( q.prompt ) ? q.prompt : null, text: isPlain( q.text ) ? q.text : null, mark: null, options: null, typed: false, fact: typeof q.fact === 'string' ? q.fact : null,
+      back: null, names: this.names( q.item ), acceptNames: this.acceptNames( q ) };
+    const members = type === 'group' && isPlain( this.groups[ q.item ] ) && Array.isArray( this.groups[ q.item ].parts ) ? this.groups[ q.item ].parts.slice() : null;
+    v.mark = { type: type === 'metatarsal' ? 'bone' : type, id: q.item, part: it ? it.part : q.item, parts: members || [ it ? it.part : q.item ] };
+    const random = seeded( q.id + '|' + ( o.day || '' ) );
+    if ( q.kind === 'name_it' ) {
+      v.prompt = type === 'group' ? 'q_name_it_group' : type === 'landmark' ? 'q_name_it' : 'q_name_it_bone';
+      const opts4 = this.nameOptions( q );
+      v.typed = !! o.typeName || opts4.length < 2;
+      if ( ! v.typed ) v.options = shuffled( opts4, random ).map( ( key ) => ( { key, names: this._shown( this._nameSource( q ), key ) } ) );
+    } else if ( q.kind === 'mcq' ) {
+      v.prompt = q.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : 'q_name_it_bone' ) : null;
+      v.options = shuffled( q.options, random ).map( ( key ) => ( { key, names: this._shown( q, key ), whyText: this._whyText( q, key ) } ) );
+    } else if ( q.kind === 'point_it' ) {
+      v.prompt = 'q_point_it';
+    } else if ( q.kind === 'fill' ) {
+      v.typed = true;
+    } else if ( q.kind === 'reveal' ) {
+      v.prompt = q.template === 'orientation' ? 'q_orientation' : null;
+      v.back = { card: q.item, facts: q.template === 'identity' ? [] : [ q.fact ], side: q.template === 'orientation' ? 'right' : null };
+    }
+    return v;
+  }
+  // The options of a name_it: its own when the file gives them, else those of the item's
+  // identity mcq.
+  nameOptions( q ) { const s = this._nameSource( q ); return s ? s.options.slice() : []; }
+  // the question whose options a name_it uses (with their option_names), or null
+  _nameSource( q ) {
+    if ( Array.isArray( q.options ) && q.options.includes( q.item ) ) return q;
+    const m = this.byItem.get( q.item ) && this.byItem.get( q.item ).get( 'mcq' );
+    return m && m[ 0 ] && Array.isArray( m[ 0 ].options ) && m[ 0 ].options.includes( q.item ) ? m[ 0 ] : null;
+  }
+  _shown( src, key ) {
+    const o = src && isPlain( src.option_names ) ? src.option_names[ key ] : null;
+    return isText( o ) ? o : this.names( key );
+  }
+  // A typed answer is right when it is a name of one of the keys or one of the question's
+  // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), compared
+  // folded, or folded without a leading "the" on both sides.
+  _typedRight( q, raw, keys ) {
+    const typed = fold( raw ), b = bare( raw );
+    const forms = Array.isArray( q.accept_text ) ? q.accept_text.slice() : [];
+    for ( const key of keys ) forms.push( ...this._forms( key ) );
+    return forms.some( ( x ) => typeof x === 'string' && ( fold( x ) === typed || ( !! bare( x ) && bare( x ) === b ) ) );
+  }
+
+  // an attachment fill's verdict carries the names "Show answer" lists (acceptNames)
+  _withNames( q, v ) { const n = this.acceptNames( q ); if ( n ) v.acceptNames = n; return v; }
+
+  // ---- judging
+
+  // resp, by kind:
+  //   name_it, mcq: { pick: key } (an option) or, typed, { typed: text };
+  //   fill: { typed: text } or { show: true } ("Show answer": counted as not known);
+  //   reveal: { mark: 'remembered' | 'not_yet' };
+  //   point_it: { tap: { part, landmark, dist, anchor, area } }: the part hit (base id; '_r' is
+  //     dropped), the nearest landmark to the hit point (core or all) with its distance and the
+  //     distance to its line anchor in mm (null when it has none), and the area landmark whose
+  //     triangles were hit (or null).
+  // Returns { valid, ok, right: [ keys ], touched, why }: valid false (nothing to record) for an
+  // answer that is not one, such as a reveal without its mark or an empty typed answer. An mcq's
+  // why entries carry whyText; an attachment fill's verdict carries acceptNames (as the view).
+  judge( q, resp ) {
+    const r = isPlain( resp ) ? resp : {};
+    const no = { valid: false, ok: null, right: [], touched: null, why: null };
+    if ( ! this._held( q ) ) return no;
+    const answer = this.answerOf( q );
+    if ( q.kind === 'reveal' ) {
+      if ( r.mark !== 'remembered' && r.mark !== 'not_yet' ) return no;
+      return { valid: true, ok: r.mark === 'remembered', right: [], touched: null, why: null };
+    }
+    if ( q.kind === 'point_it' ) {
+      const t = isPlain( r.tap ) ? r.tap : null;
+      if ( ! t || typeof t.part !== 'string' || ! t.part ) return no;
+      const part = t.part.replace( /_r$/, '' );
+      const it = this.items.get( q.item );
+      const near = typeof t.landmark === 'string' && ( ( typeof t.dist === 'number' && t.dist <= TAP_MM ) || ( typeof t.anchor === 'number' && t.anchor <= TAP_MM ) );
+      let ok, touched;
+      if ( it && it.type === 'landmark' ) {
+        const area = ( this.cards.get( q.item ) || {} ).kind === 'area';
+        ok = ( area && t.area === q.item ) || ( t.landmark === q.item && near );
+        touched = t.area || ( near ? t.landmark : part );
+      } else if ( it && it.type === 'group' ) {
+        ok = ( this.groups[ q.item ].parts || [] ).includes( part );
+        touched = part;
+      } else {
+        ok = part === q.item;
+        touched = part;
+      }
+      return { valid: true, ok: !! ok, right: [ q.item ], touched, why: null };
+    }
+    if ( q.kind === 'fill' ) {
+      // right: what "Show answer" lists (an attachment fill's accept: the muscle's sites only)
+      const right = q.template === 'number' ? [ String( q.answer ) ] : ( Array.isArray( q.accept ) ? q.accept.slice() : [ answer ] );
+      if ( r.show === true ) return this._withNames( q, { valid: true, ok: false, right, touched: null, why: null, shown: true } );
+      if ( typeof r.typed !== 'string' || ! fold( r.typed ) ) return no;
+      let ok;
+      if ( q.template === 'number' ) {
+        const want = numbersIn( q.answer ), got = numbersIn( r.typed );
+        ok = ( want.length === got.length && want.every( ( x, i ) => x === got[ i ] ) ) || this._typedRight( q, r.typed, [] );
+      } else {
+        // an attachment fill also takes the bones its sites lie on (accept_also, B8)
+        const keys = q.template === 'attachment' && Array.isArray( q.accept_also ) ? right.concat( q.accept_also ) : right;
+        ok = this._typedRight( q, r.typed, keys );
+      }
+      return this._withNames( q, { valid: true, ok, right, touched: null, why: null } );
+    }
+    // name_it and mcq
+    const options = q.kind === 'mcq' ? q.options : this.nameOptions( q );
+    let ok;
+    if ( typeof r.pick === 'string' ) {
+      if ( ! options.includes( r.pick ) ) return no;
+      ok = r.pick === answer;
+    } else if ( typeof r.typed === 'string' && fold( r.typed ) && q.kind === 'name_it' ) {
+      ok = this._typedRight( q, r.typed, [ answer ] );
+    } else return no;
+    const why = q.kind === 'mcq' ? options.map( ( key ) => this.why( q, key ) ) : null;
+    return { valid: true, ok, right: [ answer ], touched: null, why };
+  }
+}
+
+// ---- the runner: the engine, the store and the clock together
+
+// opts: { engine, store, now(): epoch ms, zone (null: the device's), mode ('names' default),
+//   typeName (false), region (null), random() for stations (default Math.random) }.
+export class Runner {
+
+  constructor( o ) {
+    this.engine = o.engine;
+    this.store = o.store;
+    this._now = o.now || ( () => Date.now() );
+    this.zone = o.zone || null;
+    this.mode = MODES.includes( o.mode ) ? o.mode : 'names';
+    this.typeName = !! o.typeName;
+    this.region = o.region || null;
+    this._random = o.random || Math.random;
+    this._added = { day: null, ids: [] };
+  }
+  setMode( m ) { if ( MODES.includes( m ) ) this.mode = m; }
+  setTypeName( on ) { this.typeName = !! on; }
+  setRegion( r ) { this.region = r || null; }
+  today() { return studyDay( this._now(), this.zone ); }
+  counted( id ) { return schedule( this.store.eventsOf()( id ), this.zone ).n; }
+
+  // The day's plan (review.js planDay) from the store's events. Call store.flush() first when
+  // the panel opens, so kept events are written and another tab's answers are read.
+  plan() {
+    const e = this.engine;
+    const nt = this.store.newToday();
+    return planDay( { now: this._now(), zone: this.zone, order: e.order, info: e.info, eventsOf: this.store.eventsOf(),
+      newToday: nt, region: this.region, regions: e.regions, added: this._todayAdded() } );
+  }
+  // True when the "Review" button gets its dot: items are due (6.5). New items alone light no
+  // dot (no pressure, Q18).
+  hasWork() { return this.plan().due.length > 0; }
+
+  // "Add to today's review" on a card: its items join today's list after the due items; no due
+  // date moves. Returns the ids added (in memory for this visit only).
+  add( cardId ) {
+    const a = this._todayList();
+    const out = [];
+    for ( const id of this.engine.cardItems( cardId ) ) if ( ! a.includes( id ) ) { a.push( id ); out.push( id ); }
+    return out;
+  }
+  _todayList() {
+    const d = this.today();
+    if ( this._added.day !== d ) this._added = { day: d, ids: [] };
+    return this._added.ids;
+  }
+  _todayAdded() { return this._todayList().slice(); }
+
+  // The daily review: the plan's list, one question per item.
+  review() {
+    const p = this.plan();
+    const fresh = new Set( p.fresh );
+    return new Sequence( this, 'review', p.list.map( ( id ) => ( { id } ) ), { fresh, plan: p } );
+  }
+  // A card's Questions tab: every question of its items, once each, in kind order, whatever the
+  // mode (the mode changes only what the review asks, 6.4). An answer here is stored with src
+  // 'tab'; the first graded event of the day counts, whatever its source.
+  tab( cardId ) {
+    const steps = [];
+    for ( const id of this.engine.cardItems( cardId ) ) for ( const q of this.engine.questionsOf( id, 'all' ) ) steps.push( { id, q } );
+    return new Sequence( this, 'tab', steps, {} );
+  }
+  // A practice station: 8 landmarks of the region, each a name_it (both modes).
+  station( region ) {
+    const ids = this.engine.stationItems( region, region + '|' + this._now() + '|' + this._random() );
+    const steps = ids.map( ( id ) => ( { id, q: this.engine.byItem.get( id ).get( 'name_it' )[ 0 ] } ) );
+    return new Sequence( this, 'station', steps, { region } );
+  }
+}
+
+// One run of questions: current(), answer( resp ), next(). The review's question for an item is
+// chosen when the item comes up (its kind from its counted events); an item answered meanwhile
+// (another tab, the Questions tab) is passed over.
+export class Sequence {
+
+  constructor( runner, src, steps, extra ) {
+    this.runner = runner;
+    this.src = src;
+    this.steps = steps;
+    this.plan = extra.plan || null;
+    this.region = extra.region || null;
+    this._fresh = extra.fresh || new Set();
+    this.index = - 1;
+    this._cur = null;
+    this.next();
+  }
+  get total() { return this.steps.length; }
+  get done() { return this._cur === null; }
+  current() { return this._cur ? this._cur.view : null; }
+
+  // Moves to the next question; returns its view, or null at the end. A question left without an
+  // answer is simply passed (nothing is stored; a due item stays due).
+  next() {
+    const r = this.runner, e = r.engine;
+    this._cur = null;
+    while ( ++ this.index < this.steps.length ) {
+      const st = this.steps[ this.index ];
+      let q = st.q;
+      if ( ! q ) {
+        const evs = r.store.eventsOf()( st.id );
+        if ( answeredOn( evs, r.zone, r.today() ) ) continue; // already answered today
+        const s = schedule( evs, r.zone );
+        q = e.questionFor( st.id, r.mode, s.n );
+        if ( ! q ) continue;
+      }
+      this._cur = { q, id: st.id, verdict: null, view: e.view( q, { typeName: r.typeName, day: r.today() } ) };
+      this._cur.view.src = this.src;
+      this._cur.view.index = this.index;
+      this._cur.view.total = this.steps.length;
+      return this._cur.view;
+    }
+    return null;
+  }
+
+  // Judges the answer and, when it is a real answer, writes it (the first one only: a second
+  // answer to the same question returns the first verdict). Returns the verdict with
+  //   write: the store's promise ({ saved, event, status }), or null when nothing is stored;
+  //   record: what was stored ({ item, q, kind, src, ok, newToday }), or null.
+  answer( resp ) {
+    const c = this._cur;
+    if ( ! c ) return { valid: false, ok: null, right: [], touched: null, why: null, write: null, record: null };
+    if ( c.verdict ) return c.verdict;
+    const r = this.runner;
+    const v = r.engine.judge( c.q, resp );
+    if ( ! v.valid ) return Object.assign( v, { write: null, record: null } );
+    const newToday = this.src === 'review' && this._fresh.has( c.id ) && r.counted( c.id ) === 0;
+    const record = { item: c.id, q: c.q.id, kind: c.q.kind, src: this.src, ok: v.ok, newToday, region: r.region };
+    c.verdict = Object.assign( v, { record, write: r.store.save( record ) } );
+    return c.verdict;
+  }
+}

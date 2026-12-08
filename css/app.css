@@ -530,3 +530,74 @@ html.no3d #corner { display: none; }
   .menu-toggle[aria-pressed="true"] .switch::after { background: HighlightText; }
   #parts-tree .tr.on button:focus-visible { outline-color: HighlightText; }
 }
+
+/* ---- section switch, in the top bar and the parts drawer ---- */
+.brand { min-width: 96px; max-width: 100%; padding: 3px; }
+#section-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; width: 100%; min-width: 0; padding: 0 10px;
+}
+#section-btn:focus-visible { outline-offset: -2px; }
+#section-btn[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
+/* name too long for its room (main.js fitTitle): the chevron goes, the name keeps the space */
+#section-btn.tight { gap: 0; }
+#section-btn.tight .section-chevron { display: none; }
+.section-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.section-chevron {
+  flex: none; width: 8px; height: 8px; margin: -4px 2px 0 0;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+#section-list {
+  position: absolute; z-index: 30; left: calc(var(--safe-l) + 12px); top: 70px;
+  width: min(320px, calc(100% - var(--safe-l) - var(--safe-r) - 24px));
+  display: flex; flex-direction: column; gap: 4px; padding: 8px;
+  background: var(--panel-solid); animation: rise var(--t) ease-out;
+}
+#section-list [aria-current="true"] { font-weight: 650; background: var(--on-bg); color: var(--on-text); }
+#section-list [aria-current="true"]::after { content: "✓"; margin-left: auto; }
+html.no3d #section-list { display: none; }
+#body-switch { margin-top: 6px; }
+#section-seg { display: flex; width: 100%; box-shadow: none; white-space: normal; }
+#section-seg button { flex: 1 1 0; padding: 4px 8px; line-height: 1.25; }
+
+/* ---- optional section Overview, using the same card frame ---- */
+#card-tabs { display: flex; flex: none; gap: 2px; margin-bottom: 8px; }
+#card-tabs button { flex: 1 1 0; min-width: 0; padding: 4px 6px; font-size: 15px; background: var(--hover); }
+#card-tabs button[aria-selected="true"] { background: var(--on-bg); color: var(--on-text); }
+#card.folded #card-tabs, #card.peek #card-tabs { display: none; }
+#card.section-card.two-col #card-body { display: block; }
+#card.two-col .section-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.section-overview h3 { margin: 12px 0 6px; font-size: 15px; }
+#card-depth { margin: 2px 2px 6px; box-shadow: none; }
+.section-overview #card-facts { margin-bottom: 12px; }
+.section-description, .section-fact { margin: 0 0 8px; overflow-wrap: break-word; }
+.section-fact-lines { margin: 10px 0; padding-left: 20px; }
+.section-card-badge, .tree-name-draft {
+  display: inline-block; padding: 1px 6px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+}
+.section-tip { margin: 0 0 8px; padding-bottom: 8px; }
+.section-tip p + p, .section-tip .section-tip-origin { margin-top: 5px; }
+.section-tip .section-card-badge { margin: 4px 6px 2px 0; }
+.section-tip-main { font-weight: 550; }
+.section-tip-detail, .section-tip-origin, .section-tip-rule { font-size: 13px; }
+.section-tip-twin { padding: 0 6px; text-decoration: underline; }
+.section-crude-toggle { margin: 0 0 6px 2px; border: 1px solid var(--line); }
+@media (forced-colors: active) {
+  #section-list [aria-current="true"], #card-tabs button[aria-selected="true"] {
+    forced-color-adjust: none; background: Highlight; color: HighlightText;
+  }
+}
+
+/* ---- region notes and link or card rows in a section tree ---- */
+.tree-region-note { margin: 2px 10px 6px 20px; font-size: 13px; }
+.tr-link .part-name {
+  display: block; padding-left: 12px;
+}
+.tr-link .part-name::before { content: "↗"; margin-right: 7px; color: var(--muted); }
+.tr-link.on { background: var(--on-bg); color: var(--on-text); }
+.tr-link.on .tree-home, .tr-link.on .part-name::before, .tr.on .tree-name-draft { color: inherit; }
+.tree-home { display: block; padding: 3px 0 0 21px; font-size: 13px; }
+.tree-card-row { width: 100%; padding-right: 10px; text-align: left; color: var(--text); }
+.tree-card-row::before { content: "›"; color: var(--muted); margin-left: 12px; }
+.tree-name-draft { flex: none; }

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { runSpeedTest } from './speedtest.js';
 import { tipFor } from './tips.js';
 import { FpsMeter } from './viewer.js';
+import { runSectionCases } from './cases_sections.js';
 import { DetailGovernor, LEVELS, SCALES } from './detail.js';
 import { Guard, readGuard, writeGuard, afterDeath, bannedAt, allowedAt, offAt, firstLevel, GUARD_KEY, RISK_KEY } from './guard.js';
 
@@ -96,7 +97,7 @@ export async function runSelfTest( app ) {
   const pre = document.getElementById( 'selftest' );
   // every stage starts with the parts unmoved: a spread is switched off at once
   const stage = ( name ) => { viewer.setApart( false, 0 ); out.stage = name; pre.textContent = JSON.stringify( { running: name, now: Math.round( performance.now() ), date: Date.now() - Math.round( performance.timeOrigin ), frames: viewer.frameCount, trees: viewer.treesReady, level: viewer.level } ); };
-  const check = ( name, pass, detail ) => { if ( ! pass ) { out.ok = false; out.failures.push( name + ( detail ? ': ' + detail : '' ) ); } };
+  const check = ( name, pass, detail ) => { out.checks = ( out.checks || 0 ) + 1; if ( ! pass ) { out.ok = false; out.failures.push( name + ( detail ? ': ' + detail : '' ) ); } };
   const forcedToon = new URLSearchParams( location.search ).get( 'shader' ) === 'toon';
   // the sheet's height at the first selection of the visit (checked in the stage 'card')
   viewer.on( 'select', ( id ) => { if ( id && ! ( 'firstSheet' in out ) ) out.firstSheet = app.sheet.height; } );
@@ -132,6 +133,10 @@ export async function runSelfTest( app ) {
     check( 'all parts found', viewer.lastLoad.missing.length === 0, viewer.lastLoad.missing.join( ',' ) );
     if ( ! new URLSearchParams( location.search ).has( 'level' ) ) check( 'starts at Medium', viewer.level === 'medium', String( viewer.level ) );
     check( 'triangles match manifest', viewer.levelTriangles === manifest.levels[ viewer.level ].triangles, viewer.levelTriangles + ' vs ' + manifest.levels[ viewer.level ].triangles );
+    if ( ! app.section.legacyCases ) {
+      await sectionCases();
+      return finish();
+    }
 
     stage( 'picks' );
     // 2. pick three parts at the projected centres of their bounding boxes (front view)
@@ -3052,23 +3057,37 @@ export async function runSelfTest( app ) {
     } else out.context = 'WEBGL_lose_context not available';
     out.canvas = viewer.renderer.domElement.width + 'x' + viewer.renderer.domElement.height;
     out.pixelRatio = viewer.renderer.getPixelRatio();
+    await sectionCases();
   } catch ( e ) {
     check( 'exception', false, ( e && e.stack ) ? String( e.stack ).slice( 0, 500 ) : String( e ) );
   }
-  out.shader = viewer.shaderPath;
-  if ( viewer.shaderError ) out.shaderError = viewer.shaderError;
-  // the custom cel shader must be in use, unless shader=toon asked for the fallback (a compile
-  // or link failure switches to the fallback silently, so it is checked here)
-  check( 'cel shader in use', forcedToon ? !! viewer.fallback : ( ! viewer.fallback && ! viewer.shaderError ), asc( viewer.shaderPath + ' ' + ( viewer.shaderError || '' ) ) );
-  out.windowErrors = S.errors.slice();
-  out.consoleErrors = S.consoleErrors.slice();
-  check( 'no window errors', ! out.windowErrors.length );
-  check( 'no console errors', ! out.consoleErrors.length );
-  pre.textContent = JSON.stringify( out );
-  pre.hidden = false;
-  viewer.spreadOnSelect = true;
-  document.title = out.ok ? 'SELFTEST DONE' : 'SELFTEST FAIL';
-  return out;
+  return finish();
+
+  async function sectionCases() {
+    const hooks = { check, stage, out, readFrame };
+    await runSectionCases( app, hooks );
+    for ( const url of app.section.caseModules || [] ) {
+      const { runCases } = await import( url );
+      await runCases( app, hooks );
+    }
+  }
+
+  function finish() {
+    out.shader = viewer.shaderPath;
+    if ( viewer.shaderError ) out.shaderError = viewer.shaderError;
+    // the custom cel shader must be in use, unless shader=toon asked for the fallback (a compile
+    // or link failure switches to the fallback silently, so it is checked here)
+    check( 'cel shader in use', forcedToon ? !! viewer.fallback : ( ! viewer.fallback && ! viewer.shaderError ), asc( viewer.shaderPath + ' ' + ( viewer.shaderError || '' ) ) );
+    out.windowErrors = S.errors.slice();
+    out.consoleErrors = S.consoleErrors.slice();
+    check( 'no window errors', ! out.windowErrors.length );
+    check( 'no console errors', ! out.consoleErrors.length );
+    pre.textContent = JSON.stringify( out );
+    pre.hidden = false;
+    viewer.spreadOnSelect = true;
+    document.title = out.ok ? 'SELFTEST DONE' : 'SELFTEST FAIL';
+    return out;
+  }
 }
 
 // The crash guard's rules (js/guard.js) with hand-made storage, clock and timers: no browser

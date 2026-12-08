@@ -6,10 +6,13 @@ import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
 import { loadTips } from './tips.js';
 import { DetailGovernor } from './detail.js';
-import { Guard, readGuard, offAt, firstLevel } from './guard.js';
+import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guard.js';
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
+import { SECTIONS, chooseSection } from './sections.js';
+import { loadSectionContent } from './content.js';
+import { SectionCard } from './card.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -28,37 +31,29 @@ const oneOf = ( v, list ) => ( list.includes( v ) ? v : null );
 const VERSION = document.querySelector( 'meta[name="skull-version"]' )?.content || '';
 if ( DEV ) document.documentElement.classList.add( 'dev' );
 
-// "Colour by bone" palette, chosen in OKLCH: one lightness for the bones (L 0.80; the
-// frontal, a butter yellow, L 0.855, because a yellow of the same L looks duller) and a
-// moderate chroma (0.085), so no bone shouts louder than another; bones that touch are at
-// least about 50 degrees apart in hue (sphenoid and parietal 70, most 90 or more); no hue
-// between 168 and 272 degrees (clear of the old selection cyan; the selection is now an amber
-// outline, chroma 0.17, twice that of any colour here, see viewer.js SEL_COLOR). Teeth: four
-// soft colours, lighter (L 0.89; incisors near-white ivory, L 0.935), none shared with the
-// bone they sit in. Shade and line tones are derived from each colour; the cavity tone is
-// one shared neutral (see viewer.js).
-const PALETTE = {
-  frontal_bone: '#E6CD8A', parietal_bone: '#BEB4F1', occipital_bone: '#96CEA1', temporal_bone: '#EBAE8D',
-  sphenoid_bone: '#EDA7B9', ethmoid_bone: '#B6C688', zygomatic_bone: '#8DCFAB', maxilla: '#BEB4F1',
-  nasal_bone: '#E6A8CA', lacrimal_bone: '#EEAC94', palatine_bone: '#E7B186', inferior_nasal_concha: '#E8A8C5',
-  vomer: '#96CEA1', mandible: '#E1A9D4', hyoid_bone: '#E7B186',
-};
-const TOOTH_PALETTE = { incisor: '#F0EAD4', canine: '#FFCEAC', premolar: '#BDE8C4', molar: '#DDDFAA' };
+const section = chooseSection( S.section );
+const SETTINGS_KEY = 'skull.settings';
+const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
+
+function readSettings() {
+  try { return objectRecord( JSON.parse( localStorage.getItem( SETTINGS_KEY ) || '{}' ) ); }
+  catch ( e ) { return {}; }
+}
 function applyPalette( manifest ) {
+  if ( ! section.toothPalette ) return;
   for ( const p of manifest.parts ) {
     if ( p.fdi ) {
       const n = p.fdi % 10;
-      p.color = TOOTH_PALETTE[ n <= 2 ? 'incisor' : n === 3 ? 'canine' : n <= 5 ? 'premolar' : 'molar' ];
+      p.color = section.toothPalette[ n <= 2 ? 'incisor' : n === 3 ? 'canine' : n <= 5 ? 'premolar' : 'molar' ];
     } else {
-      p.color = PALETTE[ p.id.replace( /_[lr]$/, '' ) ] || p.color;
+      p.color = section.palette[ p.id.replace( /_[lr]$/, '' ) ] || p.color;
     }
   }
 }
 
 // ---- settings: localStorage, then URL presets (URL presets are not saved) ----
 const prefs = ( () => {
-  let s = {};
-  try { s = JSON.parse( localStorage.getItem( 'skull.settings' ) || '{}' ) || {}; } catch ( e ) { s = {}; }
+  const s = readSettings();
   return {
     lang: s.lang === 'en' ? 'en' : 'vi',
     look: s.look === 'coded' ? 'coded' : 'natural',
@@ -73,7 +68,7 @@ const prefs = ( () => {
 // marks); an older { v: 1, L, s } is still read. The whole state is ignored when L or s is
 // malformed; the governor checks the counts piece by piece. The inline script in index.html
 // reads L the same way.
-const DETAIL_KEY = 'skull.detail';
+const DETAIL_KEY = section.detailKey;
 function readDetail( text ) {
   try {
     const d = JSON.parse( text || 'null' );
@@ -86,7 +81,16 @@ function readDetail( text ) {
   } catch ( e ) { return null; }
 }
 const savedDetail = ( () => { try { return readDetail( localStorage.getItem( DETAIL_KEY ) ); } catch ( e ) { return null; } } )();
-const state = { ...prefs, level: firstModel( null, SELFTEST, savedDetail, [] ) };
+const studySettings = readSettings();
+const state = {
+  ...prefs,
+  section: section.id,
+  ghost: studySettings.ghost === 'off' ? 'off' : 'faint',
+  ghostSide: studySettings.ghostSide === 'right' ? 'right' : 'left',
+  depth: studySettings.depth === 'all' ? 'all' : 'core',
+  crude: studySettings.crude !== false,
+  level: firstModel( null, SELFTEST, savedDetail, [] ),
+};
 const urlOverrides = {
   lang: oneOf( params.get( 'lang' ), [ 'vi', 'en' ] ),
   look: oneOf( params.get( 'look' ), [ 'natural', 'coded' ] ),
@@ -94,6 +98,7 @@ const urlOverrides = {
   outlines: params.has( 'outline' ) ? params.get( 'outline' ) !== '0' : null,
   level: oneOf( params.get( 'level' ), LEVELS ),
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
+  ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
 };
 for ( const [ k, v ] of Object.entries( urlOverrides ) ) if ( v !== null ) state[ k ] = v;
 // automatic detail is on unless level= in the address pins a level, or the self-test runs (it
@@ -103,7 +108,19 @@ let auto = ! urlOverrides.level && ! SELFTEST;
 // for a while. Off, completely, with level= in the address (a level= in the address must always work)
 // and in the self-test (its own cases switch it on through a test hook).
 const storageOf = ( name ) => { try { return window[ name ]; } catch ( e ) { return null; } };
-const guard = new Guard( { on: ! urlOverrides.level && ! SELFTEST, local: storageOf( 'localStorage' ), session: storageOf( 'sessionStorage' ),
+function sectionStorage( name, guardKey, sectionKey ) {
+  const store = storageOf( name );
+  if ( ! store || guardKey === sectionKey ) return store;
+  const keyOf = ( key ) => key === guardKey ? sectionKey : key;
+  return {
+    getItem: ( key ) => store.getItem( keyOf( key ) ),
+    setItem: ( key, value ) => store.setItem( keyOf( key ), value ),
+    removeItem: ( key ) => store.removeItem( keyOf( key ) ),
+  };
+}
+const guard = new Guard( { on: ! urlOverrides.level && ! SELFTEST,
+  local: sectionStorage( 'localStorage', GUARD_KEY, section.guardKeys.guard ),
+  session: sectionStorage( 'sessionStorage', RISK_KEY, section.guardKeys.risk ),
   warn: ( text ) => console.warn( text ) } );
 guard.start();
 // The first model: Low when the device ended at Low last time, else Medium; a level= in the
@@ -124,9 +141,9 @@ let savedSettings = null;
 const save = ( key ) => {
   if ( ! key ) return;
   prefs[ key ] = state[ key ];
-  savedSettings = JSON.stringify( prefs );
+  savedSettings = JSON.stringify( { ...prefs, ...readSettings(), [ key ]: state[ key ] } );
   if ( SELFTEST ) return;
-  try { localStorage.setItem( 'skull.settings', savedSettings ); } catch ( e ) { /* private mode */ }
+  try { localStorage.setItem( SETTINGS_KEY, savedSettings ); } catch ( e ) { /* private mode */ }
 };
 // The saved open groups: an object of section id -> list of group ids; anything else is left out,
 // value by value (the ids are checked against the tree when it is built).
@@ -141,9 +158,10 @@ function readOpen( v ) {
 
 const timings = { moduleStart: performance.now() };
 const SLOW_MODEL_MS = 45000; // the model's notice (slowModel)
+let slowTimer = 0;
 let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
-let tree, menu, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
+let tree, menu, sectionMenu, sectionCard, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
 let railArrows = null; // the spread's arrows (js/rails.js)
 let treeBuilds = 0; // how many times its rows were built (the self-test reads it: once on a plain visit)
 const results = [];
@@ -153,6 +171,7 @@ let busy = false;
 // device: the card of kind 'timeout' ("did not load this time ... reload").
 const NET_FAULT = /failed to fetch|load failed|networkerror|dynamically imported module|importing a module script failed/i;
 start().catch( ( e ) => {
+  clearTimeout( slowTimer );
   console.error( e );
   const net = !! e && ( e.net === true || NET_FAULT.test( String( e.message || '' ) ) );
   if ( ! viewer ) window.__skullFail?.( 'start failed: ' + ( e && e.message ), net ? 'timeout' : undefined );
@@ -181,29 +200,32 @@ async function start() {
   if ( S.failed ) return; // the watchdog already showed the "no 3D" card
   // the model not on screen 45 s after the 3D code started (a model file that is only slow): a calm
   // notice in both languages, Vietnamese first, that stays until the model arrives
-  setTimeout( slowModel, Math.max( 0, timings.moduleStart + SLOW_MODEL_MS - performance.now() ) );
+  slowTimer = setTimeout( slowModel, Math.max( 0, timings.moduleStart + SLOW_MODEL_MS - performance.now() ) );
   // shot=WxH pins the app to a fixed CSS size (headless screenshots resize the
   // viewport just before capture without running scripts, which would stretch the canvas)
   const shot = ( params.get( 'shot' ) || '' ).match( /^(\d+)x(\d+)$/ );
   if ( shot ) Object.assign( $( 'app' ).style, { right: 'auto', bottom: 'auto', width: shot[ 1 ] + 'px', height: shot[ 2 ] + 'px' } );
   const early = S.early;
   // memory tips: fetched alongside, never waited for (the page works without them)
-  const tipsLoad = loadTips();
+  const tipsLoad = section.tipsUrl && ! section.cardsUrl ? loadTips( section.tipsUrl ) : Promise.resolve( null );
   // the parts tree: fetched before the manifest is awaited, never waited for. Its rows are built
   // once, when the file arrives; only when the tree is needed before that (the drawer opens), or
   // when the file fails, one flat group per class is built instead (see needTree)
   const treeLoad = loadTreeFile();
   manifest = early ? await early.manifest.catch( () => null ) : null;
-  if ( ! manifest ) manifest = await fetchJson( 'models/manifest.json' );
+  if ( ! manifest ) manifest = await fetchJson( section.manifestUrl );
   timings.manifest = performance.now();
   applyPalette( manifest );
-  initText( manifest.ui_text );
+  initText( manifest.ui_text, section.modelStrings );
   setLang( state.lang );
   applyTheme();
   applyText();
   refreshTree(); // the count on the tab (the tree itself comes with its file)
   treeReady = treeLoad.then( ( d ) => buildTree( d ) );
-  menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), credits: $( 'credits-link' ) } );
+  menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), credits: $( 'credits-link' ),
+    onChange: ( open ) => { if ( open ) sectionMenu?.close(); } } );
+  wireSectionControls();
+  if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets() } );
   syncControls();
   const tipsReady = tipsLoad.then( ( d ) => {
     if ( ! d ) return null;
@@ -214,11 +236,13 @@ async function start() {
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
+      section,
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
+    if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
   } catch ( e ) {
     window.__skullFail?.( 'WebGL 2 context could not be created: ' + ( e && e.message ) );
     return;
@@ -238,8 +262,20 @@ async function start() {
   startGovernor( SELFTEST ? null : savedDetail );
   // the spread's data: asked for now, used when it is there (a spread that is on is worked out again)
   const spreadReady = loadSpreadFile().then( ( d ) => { if ( d ) viewer.setSpreadData( d ); return d; } );
-  window.skullApp = { viewer, manifest, state, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
-    setDrawerOpen: setPartsOpen, menu, treeReady, WIDE,
+  const contentReady = sectionCard ? new Promise( ( resolve ) => {
+    viewer.on( 'firstframe', () => {
+      // Request study text once a frame has actually been drawn.
+      queueMicrotask( () => loadSectionContent( section ).then( ( content ) => {
+        sectionCard.content = content;
+        onSelect( viewer.selected, true );
+        if ( tree && $( 'parts-search' ).value ) tree.setFilter( $( 'parts-search' ).value );
+        resolve( content );
+      }, ( error ) => { console.warn( 'study content not loaded:', error.message ); resolve( null ); } ) );
+    } );
+  } ) : Promise.resolve( null );
+  window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
+    setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE,
+    topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
     get savedSettings() { return savedSettings; },
     sheet: { get height() { return ! isWide() && ! $( 'card' ).hidden ? cardState.sheet : null; }, heights: () => ( cardState.px ? { ...cardState.px } : null ) },
@@ -270,6 +306,8 @@ async function start() {
   viewer.on( 'fallback', () => { ui.notice( t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
+    clearTimeout( slowTimer );
+    if ( section.ghost && state.ghost === 'faint' ) queueMicrotask( updateGhost );
     slowModelDone();
     $( 'loading' ).hidden = true;
     ui.setProgress( null );
@@ -365,6 +403,7 @@ async function setLevel( level, pin = true ) {
   } finally { lock( false ); }
 }
 function showLoadError( level, e ) {
+  clearTimeout( slowTimer );
   console.warn( 'load failed', e );
   ui.notice( t( 'load_error' ), 0, { label: t( 'retry' ), fn: () => { ui.notice( '', 1 ); setLevel( level, ! auto ); } } );
 }
@@ -613,12 +652,84 @@ function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setO
 function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
 
 // ---- controls ----
+function wireSectionControls() {
+  const button = $( 'section-btn' ), list = $( 'section-list' ), switcher = $( 'section-seg' );
+  sectionMenu = new DisplayMenu( { button, menu: list, credits: $( 'credits-link' ), align: 'left',
+    onChange: ( open ) => { if ( open ) menu.close(); } } );
+  for ( const entry of SECTIONS ) {
+    for ( const parent of [ list, switcher ] ) {
+      const item = document.createElement( 'button' );
+      item.type = 'button';
+      item.dataset.t = entry.labelKey;
+      item.textContent = t( entry.labelKey );
+      if ( parent === list ) {
+        item.className = 'menu-link';
+        if ( entry === section ) item.setAttribute( 'aria-current', 'true' );
+      } else item.setAttribute( 'aria-pressed', String( entry === section ) );
+      item.addEventListener( 'click', () => switchSection( entry ) );
+      parent.append( item );
+    }
+  }
+  $( 'body-switch' ).hidden = SECTIONS.length < 2;
+  $( 'ghost-row' ).hidden = ! section.ghost;
+  $( 'crude-row' ).hidden = $( 'depth-row' ).hidden = ! section.cardsUrl;
+  // the reload button and row are wired in wireControls (07.14's own, kept at the merge)
+}
+
+// When the section's name does not fit the title button (the upright iPad), the chevron goes
+// (the button still opens the list and says so to a screen reader), which gives the name its room.
+function fitTitle() {
+  const btn = $( 'section-btn' ), name = btn?.querySelector( '.section-name' );
+  if ( ! name ) return;
+  btn.classList.remove( 'tight' );
+  if ( name.scrollWidth > name.clientWidth + 0.5 ) btn.classList.add( 'tight' );
+}
+
+function switchSection( entry ) {
+  sectionMenu.close();
+  if ( entry === section ) return;
+  state.section = entry.id;
+  save( 'section' );
+  const url = new URL( location.href );
+  url.search = new URLSearchParams( { section: entry.id, lang: state.lang } ).toString();
+  url.hash = '';
+  location.assign( url.href );
+}
+
+function saveStudySetting( key, value ) {
+  state[ key ] = value;
+  save( key );
+  syncControls();
+}
+
+function setStudySetting( key, value ) {
+  if ( state[ key ] === value ) return;
+  saveStudySetting( key, value );
+  if ( key === 'ghost' ) updateGhost();
+  else {
+    if ( key === 'ghostSide' ) viewer.setGhostSide( value );
+    onSelect( viewer.selected, true );
+  }
+}
+
+function updateGhost() {
+  if ( ! section.ghost || ! viewer.firstFrameAt ) return;
+  viewer.setGhost( state.ghost === 'faint' ).catch( ( error ) => console.warn( 'comparison model not loaded:', error.message ) );
+}
+
 function syncControls() {
   ui.setPressed( 'look-seg', 'look', state.look );
   ui.setPressed( 'lang-seg', 'lang', state.lang );
   ui.setPressed( 'stress-seg', 'stress', viewer ? viewer.stressCount : 1 );
   $( 'btn-outlines' ).setAttribute( 'aria-pressed', String( state.outlines ) );
   ui.setPressed( 'theme-seg', 'theme', state.theme );
+  ui.setPressed( 'ghost-seg', 'ghost', state.ghost );
+  ui.setPressed( 'ghost-side-seg', 'ghostSide', state.ghostSide );
+  ui.setPressed( 'depth-seg', 'depth', state.depth );
+  $( 'btn-crude' ).setAttribute( 'aria-pressed', String( state.crude ) );
+  $( 'section-btn' ).querySelector( '.section-name' ).textContent = t( section.labelKey );
+  S.titleReady = true;
+  fitTitle();
   // developer read-out (dev=1): version · auto or pinned · level · triangles · moving picture size
   const tris = viewer?.levelTriangles;
   const loc = getLang() === 'vi' ? 'vi-VN' : 'en-GB';
@@ -626,14 +737,26 @@ function syncControls() {
   bits.push( auto ? 'auto' : 'pinned' );
   if ( tris ) bits.push( t( 'detail_' + state.level ), `${ tris.toLocaleString( loc ) } ${ t( 'triangles' ) }`, 'moving x' + ( viewer?.moveScale ?? 1 ) );
   $( 'tri-count' ).textContent = bits.join( ' · ' );
-  document.title = SELFTEST && /SELFTEST/.test( document.title ) ? document.title : t( 'title' );
+  document.title = SELFTEST && /SELFTEST/.test( document.title ) ? document.title : t( section.labelKey );
   syncApart();
 }
 
 function wireControls() {
+  document.querySelectorAll( '#ghost-seg button, #ghost-side-seg button, #depth-seg button' ).forEach( ( button ) => {
+    const key = button.dataset.ghost !== undefined ? 'ghost' : button.dataset.ghostSide !== undefined ? 'ghostSide' : 'depth';
+    button.addEventListener( 'click', () => setStudySetting( key, button.dataset[ key ] ) );
+  } );
+  $( 'btn-crude' ).addEventListener( 'click', () => setStudySetting( 'crude', ! state.crude ) );
   document.querySelectorAll( '#look-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setLook( b.dataset.look ) ) );
   document.querySelectorAll( '#lang-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
-    state.lang = b.dataset.lang; setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
+    state.lang = b.dataset.lang;
+    if ( ! SELFTEST && params.has( 'lang' ) ) {
+      params.set( 'lang', state.lang );
+      const url = new URL( location.href );
+      url.searchParams.set( 'lang', state.lang );
+      history.replaceState( history.state, '', url.href );
+    }
+    setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
     refreshTree();
     syncDrawerLabel();
     onSelect( viewer.selected, true );
@@ -649,7 +772,7 @@ function wireControls() {
   document.querySelectorAll( '#theme-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
     state.theme = b.dataset.theme === 'light' ? 'light' : 'dark'; applyTheme(); save( 'theme' ); syncControls();
   } ) );
-  $( 'card-close' ).addEventListener( 'click', () => viewer.select( null ) );
+  $( 'card-close' ).addEventListener( 'click', closeCard );
   $( 'btn-hide' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; if ( viewer.keeping && viewer.framed ) framingStarts(); viewer.hide( viewer.selected ); } );
   $( 'btn-isolate' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; framingStarts(); viewer.isolate( viewer.selected ); } );
   $( 'btn-showall' ).addEventListener( 'click', () => { framingStarts(); viewer.showAll(); } );
@@ -702,6 +825,7 @@ function wireControls() {
   const standalone = params.get( 'standalone' ) === '1' || navigator.standalone === true || ( window.matchMedia && matchMedia( '(display-mode: standalone)' ).matches );
   $( 'btn-reload' ).hidden = ! standalone;
   document.documentElement.classList.toggle( 'standalone', standalone );
+  fitTitle();
   for ( const id of [ 'btn-reload', 'menu-reload' ] ) $( id ).addEventListener( 'click', () => location.reload() );
   $( 'speed-close' ).addEventListener( 'click', () => setSpeedOpen( false ) );
   $( 'btn-run' ).addEventListener( 'click', () => runOne() );
@@ -710,17 +834,18 @@ function wireControls() {
   document.querySelectorAll( '#stress-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
     viewer.setStress( Number( b.dataset.stress ) ); syncControls(); refreshSpeedFacts();
   } ) );
-  window.addEventListener( 'resize', () => { updateInsets( false ); refreshSpeedFacts(); } );
+  window.addEventListener( 'resize', () => { fitTitle(); updateInsets( false ); refreshSpeedFacts(); } );
   // Escape closes one thing per press: the Display menu, the speed panel, the search text (only
   // while the drawer is open and the field holds text), the drawer, the card
   window.addEventListener( 'keydown', ( e ) => {
     if ( e.key !== 'Escape' ) return;
     const field = $( 'parts-search' );
-    if ( menu.isOpen ) menu.close();
+    if ( sectionMenu.isOpen ) sectionMenu.close();
+    else if ( menu.isOpen ) menu.close();
     else if ( ! $( 'speed' ).hidden ) setSpeedOpen( false );
     else if ( drawerOpen() && field.value ) { e.preventDefault(); setSearch( '' ); }
     else if ( drawerOpen() ) setPartsOpen( false );
-    else viewer.select( null );
+    else closeCard();
   } );
   // keyboard on the focused model: arrows turn it, + and - zoom
   $( 'view' ).addEventListener( 'keydown', ( e ) => {
@@ -780,13 +905,15 @@ let uprightInset = false;
 // The region's own description for "Spread apart" (which parts move as one, a part's own way
 // out, the midline). The page works without it: every part is then its own unit.
 function loadSpreadFile() {
-  return fetch( 'content/skull_spread.json', { cache: 'no-cache' } )
+  if ( ! section.spreadUrl ) return Promise.resolve( null );
+  return fetch( section.spreadUrl, { cache: 'no-cache' } )
     .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
     .catch( () => null );
 }
 
 function loadTreeFile() {
-  return fetch( 'content/skull_tree.json', { cache: 'no-cache' } )
+  if ( ! section.treeUrl ) return Promise.resolve( null );
+  return fetch( section.treeUrl, { cache: 'no-cache' } )
     .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
     .catch( ( e ) => { console.warn( 'parts tree not loaded:', e && e.message ); return null; } );
 }
@@ -796,10 +923,18 @@ function loadTreeFile() {
 function buildTree( data ) {
   let checked = data ? checkTree( data, manifest ) : null;
   if ( data && ! checked ) console.warn( 'parts tree: the file does not match the manifest; one flat group per class is shown' );
-  if ( ! checked ) checked = fallbackTree( manifest );
+  if ( ! checked ) checked = fallbackTree( manifest, section );
+  if ( sectionCard ) {
+    sectionCard.groups = checked.groupCards;
+    if ( sectionCard.content ) { sectionCard.refresh(); updateInsets(); }
+  }
   if ( ! tree ) {
     tree = new PartsTree( { root: $( 'parts-tree' ), none: $( 'parts-none' ), manifest, viewer: () => viewer,
       onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
+      content: () => sectionCard?.content, onCard: openGroupCard,
+      onGroupOpen: ( id, ids ) => {
+        if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
+      },
       onTip: () => { if ( viewer?.selected ) tree.scrollTo( viewer.selected ); } } );
   }
   const saved = state.open[ checked.section ];
@@ -828,7 +963,8 @@ function refreshTree() {
 // the tree file is missing never writes over the remembered open groups of the real tree
 function saveOpen( ids ) {
   if ( tree.data.fallback ) return;
-  state.open = { ...state.open, [ tree.data.section ]: ids };
+  const open = SELFTEST ? state.open : { ...state.open, ...readOpen( readSettings().open ) };
+  state.open = { ...open, [ tree.data.section ]: ids };
   save( 'open' );
 }
 
@@ -941,10 +1077,31 @@ function setSpeedOpen( open ) {
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
 // the whole skull in view.
 function pickFromList( id ) {
+  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
   const p = viewer.parts.get( id );
   if ( p?.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
   viewer.select( id );
   viewer.focusPart( id );
+}
+
+function openGroupCard( id ) {
+  if ( ! sectionCard?.openGroup( id, manifest, state ) ) return;
+  cardSelected();
+  updateInsets();
+}
+
+function closeCard() {
+  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+  else viewer.select( null );
+}
+
+let applyingViewPresets = false;
+function rememberSelection( id ) {
+  if ( applyingViewPresets || SELFTEST ) return;
+  state.selected = { ...objectRecord( readSettings().selected ) };
+  if ( id ) state.selected[ section.id ] = id;
+  else delete state.selected[ section.id ];
+  save( 'selected' );
 }
 
 let lastSelected = null; // the part selected before this selection (or none)
@@ -954,8 +1111,15 @@ function onSelect( id, quiet ) {
   lastSelected = id || null;
   // focus inside the card when it closes would be lost (see below)
   const focusBack = ! id && ! card.hidden && card.contains( document.activeElement );
-  ui.renderCard( manifest, part, state.tipOpen );
-  if ( id && ! quiet ) cardSelected();
+  if ( sectionCard ) {
+    if ( ! quiet ) sectionCard.closeGroup();
+    const side = viewer.studySide === 'left' ? 'L' : viewer.studySide === 'right' ? 'R' : part?.side;
+    sectionCard.render( manifest, part, state, side );
+  } else ui.renderCard( manifest, part, state.tipOpen );
+  if ( ! quiet ) {
+    rememberSelection( id );
+    if ( id ) cardSelected();
+  }
   syncKeep();
   refreshTree();
   // the groups above a newly selected row open (not remembered); in view when the drawer is
@@ -1405,7 +1569,10 @@ function wirePointer() {
       // tap of a double tap on its handle or its chevron: it picks nothing.
       if ( ! viewer.testing ) {
         const id = viewer.tap( d.x, d.y, d.pen );
-        if ( id && ! d.left ) viewer.select( id );
+        if ( id && ! d.left ) {
+          if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+          viewer.select( id );
+        }
       }
     }
     if ( ! downs.size ) multi = false;
@@ -1554,41 +1721,50 @@ function applyPanelPresets() {
 }
 // Runs once the geometry is installed, before the first frame is drawn.
 function applyViewPresets() {
-  const hide = params.get( 'hide' );
-  if ( hide ) viewer.setHidden( hide.split( ',' ) );
-  // only=<part id>: that part on its own, like "Only this" on the name card
-  const only = params.get( 'only' );
-  if ( only && viewer.parts.has( only ) ) viewer.isolate( only );
-  const stress = Number( params.get( 'stress' ) );
-  if ( [ 2, 4, 8 ].includes( stress ) ) { viewer.setStress( stress, false ); syncControls(); }
-  updateInsets( false );
-  const v = params.get( 'view' );
-  viewer.view( v || 'home', 0 );
-  const zoom = Number( params.get( 'zoom' ) );
-  const pan = ( params.get( 'pan' ) || '' ).split( ',' ).map( Number );
-  const hasPan = pan.length === 3 && pan.every( Number.isFinite );
-  if ( zoom > 0 || hasPan ) {
-    const c = viewer.controls;
-    const off = viewer.camera.position.clone().sub( c.target ).multiplyScalar( zoom > 0 ? zoom : 1 );
-    if ( hasPan ) c.target.add( new THREE.Vector3( pan[ 0 ], pan[ 1 ], pan[ 2 ] ).multiplyScalar( 0.001 ) );
-    viewer.camera.position.copy( c.target ).add( off );
-    viewer.camera.lookAt( c.target );
-    c.update();
-  }
-  // spread=button: a selection does not spread by itself (the card's button alone does)
-  if ( params.get( 'spread' ) === 'button' ) viewer.spreadOnSelect = false;
-  const sel = params.get( 'select' );
-  if ( sel && viewer.parts.has( sel ) ) {
-    const p = viewer.parts.get( sel );
-    if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
-    viewer.select( sel );
-    // selecting spreads around the part (animated); apart=1: at once, apart=0: not spread
-    if ( params.get( 'apart' ) === '1' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); viewer.setApart( true, 0 ); }
-    else if ( params.get( 'apart' ) === '0' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); }
-    // like picking from the list: turn the part towards the viewer (unless a view was asked for)
-    if ( ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0 ); }
-  }
-  viewer.requestRender();
+  applyingViewPresets = true;
+  try {
+    const hide = params.get( 'hide' );
+    if ( hide ) viewer.setHidden( hide.split( ',' ) );
+    // only=<part id>: that part on its own, like "Only this" on the name card
+    const only = params.get( 'only' );
+    if ( only && viewer.parts.has( only ) ) viewer.isolate( only );
+    const stress = Number( params.get( 'stress' ) );
+    if ( [ 2, 4, 8 ].includes( stress ) ) { viewer.setStress( stress, false ); syncControls(); }
+    updateInsets( false );
+    const v = params.get( 'view' );
+    viewer.view( v || 'home', 0 );
+    const region = params.get( 'region' );
+    if ( region ) treeReady.then( () => {
+      const group = tree?.groups.get( region );
+      if ( group?.node.region && ! viewer.selected ) viewer.frameRegion( group.parts, 0 );
+    } );
+    const zoom = Number( params.get( 'zoom' ) );
+    const pan = ( params.get( 'pan' ) || '' ).split( ',' ).map( Number );
+    const hasPan = pan.length === 3 && pan.every( Number.isFinite );
+    if ( zoom > 0 || hasPan ) {
+      const c = viewer.controls;
+      const off = viewer.camera.position.clone().sub( c.target ).multiplyScalar( zoom > 0 ? zoom : 1 );
+      if ( hasPan ) c.target.add( new THREE.Vector3( pan[ 0 ], pan[ 1 ], pan[ 2 ] ).multiplyScalar( 0.001 ) );
+      viewer.camera.position.copy( c.target ).add( off );
+      viewer.camera.lookAt( c.target );
+      c.update();
+    }
+    // spread=button: a selection does not spread by itself (the card's button alone does)
+    if ( params.get( 'spread' ) === 'button' ) viewer.spreadOnSelect = false;
+    const addressed = params.has( 'select' );
+    const sel = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
+    if ( sel && viewer.parts.has( sel ) ) {
+      const p = viewer.parts.get( sel );
+      if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
+      viewer.select( sel );
+      // selecting spreads around the part (animated); apart=1: at once, apart=0: not spread
+      if ( params.get( 'apart' ) === '1' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); viewer.setApart( true, 0 ); }
+      else if ( params.get( 'apart' ) === '0' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); }
+      // like picking from the list: turn the part towards the viewer (unless a view was asked for)
+      if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0 ); }
+    }
+    viewer.requestRender();
+  } finally { applyingViewPresets = false; }
 }
 
 // ---- speed panel ----

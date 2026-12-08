@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
-<meta name="skull-version" content="2026-12-07.15">
+<meta name="skull-version" content="2026-12-07.16">
 <link rel="icon" href="data:,">
 <meta name="format-detection" content="telephone=no">
 <title>Xương đầu mặt</title>
-<link rel="stylesheet" href="css/app.css?v=2026-12-07.15">
+<link rel="stylesheet" href="css/app.css?v=2026-12-07.16">
 <!-- the import map must come before any module load, modulepreload included -->
 <script type="importmap">
 {
@@ -17,22 +17,29 @@
     "three": "./vendor/three/build/three.module.js",
     "three/addons/": "./vendor/three/addons/",
     "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js",
-    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-07.15",
-    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-07.15",
-    "./js/detail.js": "./js/detail.js?v=2026-12-07.15",
-    "./js/guard.js": "./js/guard.js?v=2026-12-07.15",
-    "./js/i18n.js": "./js/i18n.js?v=2026-12-07.15",
-    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-07.15",
-    "./js/main.js": "./js/main.js?v=2026-12-07.15",
-    "./js/menu.js": "./js/menu.js?v=2026-12-07.15",
-    "./js/rails.js": "./js/rails.js?v=2026-12-07.15",
-    "./js/selftest.js": "./js/selftest.js?v=2026-12-07.15",
-    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-07.15",
-    "./js/spread.js": "./js/spread.js?v=2026-12-07.15",
-    "./js/tips.js": "./js/tips.js?v=2026-12-07.15",
-    "./js/tree.js": "./js/tree.js?v=2026-12-07.15",
-    "./js/ui.js": "./js/ui.js?v=2026-12-07.15",
-    "./js/viewer.js": "./js/viewer.js?v=2026-12-07.15"
+    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-07.16",
+    "./js/card.js": "./js/card.js?v=2026-12-07.16",
+    "./js/cases_sections.js": "./js/cases_sections.js?v=2026-12-07.16",
+    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-07.16",
+    "./js/content.js": "./js/content.js?v=2026-12-07.16",
+    "./js/detail.js": "./js/detail.js?v=2026-12-07.16",
+    "./js/guard.js": "./js/guard.js?v=2026-12-07.16",
+    "./js/i18n.js": "./js/i18n.js?v=2026-12-07.16",
+    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-07.16",
+    "./js/main.js": "./js/main.js?v=2026-12-07.16",
+    "./js/menu.js": "./js/menu.js?v=2026-12-07.16",
+    "./js/questions.js": "./js/questions.js?v=2026-12-07.16",
+    "./js/rails.js": "./js/rails.js?v=2026-12-07.16",
+    "./js/review.js": "./js/review.js?v=2026-12-07.16",
+    "./js/sections.js": "./js/sections.js?v=2026-12-07.16",
+    "./js/selftest.js": "./js/selftest.js?v=2026-12-07.16",
+    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-07.16",
+    "./js/spread.js": "./js/spread.js?v=2026-12-07.16",
+    "./js/store.js": "./js/store.js?v=2026-12-07.16",
+    "./js/tips.js": "./js/tips.js?v=2026-12-07.16",
+    "./js/tree.js": "./js/tree.js?v=2026-12-07.16",
+    "./js/ui.js": "./js/ui.js?v=2026-12-07.16",
+    "./js/viewer.js": "./js/viewer.js?v=2026-12-07.16"
   }
 }
 </script>
@@ -42,16 +49,17 @@
 <link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="vendor/three-mesh-bvh/index.module.js">
-<link rel="modulepreload" href="js/main.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/viewer.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/cel-material.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/ui.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/i18n.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/tips.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/detail.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/guard.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/tree.js?v=2026-12-07.15">
-<link rel="modulepreload" href="js/menu.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/main.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/viewer.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/cel-material.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/ui.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/i18n.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/tips.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/detail.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/guard.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/tree.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/menu.js?v=2026-12-07.16">
+<link rel="modulepreload" href="js/sections.js?v=2026-12-07.16">
 <script>
 // Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
 // missing or the module code does not start in time; also starts the downloads early.
@@ -60,10 +68,26 @@
   try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
   var lang = q.get('lang') || s.lang;
   if (lang !== 'en') lang = 'vi';
+  var ids = ['skull', 'lower_limb'];
+  var defaultId = ids[0], requested = q.get('section');
+  var section = ids.indexOf(requested) >= 0 ? requested : ids.indexOf(s.section) >= 0 ? s.section : defaultId;
+  var skull = section === 'skull', directory = skull ? 'models/' : 'models/' + section + '/';
+  var boot = {
+    id: section, ids: ids, defaultId: defaultId,
+    manifestUrl: directory + 'manifest.json', levelUrl: directory + section + '_{level}.glb',
+    detailKey: section + '.detail', guardKeys: { guard: section + '.guard', risk: section + '.risk' }
+  };
+  var names = {"skull":{"vi":"Xương đầu mặt","en":"Skull"},"lower_limb":{"vi":"Chi dưới","en":"Lower limb"}};
+  var sectionName = (names[section] || { vi: section, en: section })[lang];
+  document.title = sectionName;
+  document.addEventListener('DOMContentLoaded', function () {
+    var label = document.querySelector('#section-btn .section-name');
+    if (label && !W.__skull.titleReady) label.textContent = sectionName;
+  });
   var theme = q.get('bg') || s.theme;
   document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
   document.documentElement.lang = lang;
-  W.__skull = { errors: [], started: false, failed: false };
+  W.__skull = { errors: [], started: false, failed: false, section: section, sectionBoot: boot };
   // previous visit in this tab ended unexpectedly? (flag set on start and on a
   // back-forward return, cleared on pagehide; per tab, so other tabs do not touch it)
   try { W.__skull.prevCrash = sessionStorage.getItem('skull.running') === '1'; sessionStorage.setItem('skull.running', '1'); } catch (e) {}
@@ -215,7 +239,7 @@
     retry: function () {
       if (G.pressed) return;
       G.pressed = true;
-      try { localStorage.setItem('skull.guard', G.endBans(localStorage.getItem('skull.guard'), Date.now())); } catch (e) {}
+      try { localStorage.setItem(boot.guardKeys.guard, G.endBans(localStorage.getItem(boot.guardKeys.guard), Date.now())); } catch (e) {}
       location.reload();
     }
   };
@@ -226,10 +250,10 @@
     // (a ban end that was cut, pieces that were dropped; here too, so that it is stored on a visit
     // whose modules never run): one write at most, with rule 2's own; nothing when nothing is
     // stored
-    var gtext = get('localStorage', 'skull.guard'), g = G.read(gtext, now), dead = false;
-    var died = get('sessionStorage', 'skull.risk');
+    var gtext = get('localStorage', boot.guardKeys.guard), g = G.read(gtext, now), dead = false;
+    var died = get('sessionStorage', boot.guardKeys.risk);
     if (died !== null) {
-      try { sessionStorage.removeItem('skull.risk'); } catch (e) {}
+      try { sessionStorage.removeItem(boot.guardKeys.risk); } catch (e) {}
       if (NAMES.indexOf(died) >= 0) {
         var n = (g.bad[died] ? g.bad[died].n : 0) + 1;
         g.bad[died] = { n: n, until: now + [3, 30, 180][Math.min(n, 3) - 1] * DAY };
@@ -240,16 +264,16 @@
       }
     }
     var gout = G.write(g);
-    if (gout !== gtext && (dead || gtext !== null)) { try { localStorage.setItem('skull.guard', gout); } catch (e) {} }
+    if (gout !== gtext && (dead || gtext !== null)) { try { localStorage.setItem(boot.guardKeys.guard, gout); } catch (e) {} }
   }
   // start the downloads at once, in parallel with the script files (not when no level is allowed:
   // the guard's card, and nothing is requested)
-  var lv = G.pick(lvq, selftest, get('localStorage', 'skull.detail'), get('localStorage', 'skull.guard'), now);
+  var lv = G.pick(lvq, selftest, get('localStorage', boot.detailKey), get('localStorage', boot.guardKeys.guard), now);
   if (!lv) W.__skullFail('the 3D model ended the page on earlier visits', 'guard');
   if (!W.__skull.failed && W.fetch) {
-    var url = 'models/skull_' + lv + '.glb';
+    var url = boot.levelUrl.replace('{level}', lv);
     W.__skull.early = {
-      manifest: fetch('models/manifest.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('manifest HTTP ' + r.status); return r.json(); }),
+      section: section, manifest: fetch(boot.manifestUrl, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('manifest HTTP ' + r.status); return r.json(); }),
       level: lv, url: url, start: performance.now(), response: fetch(url)
     };
     W.__skull.early.manifest.catch(function () {});
@@ -257,7 +281,7 @@
   }
 })();
 </script>
-<script type="module" src="js/main.js?v=2026-12-07.15"></script>
+<script type="module" src="js/main.js?v=2026-12-07.16"></script>
 </head>
 <body>
 <div id="app">
@@ -268,7 +292,7 @@
 
   <header id="topbar">
     <div class="brand panel">
-      <h1 id="title" data-t="title">Xương đầu mặt</h1>
+      <h1 id="title"><button type="button" id="section-btn" aria-haspopup="true" aria-expanded="false" aria-controls="section-list"><span class="section-name">Xương đầu mặt</span><span class="section-chevron" aria-hidden="true"></span></button></h1>
       <span id="tri-count" class="muted dev-only"></span>
     </div>
     <nav id="views" class="seg" data-t-aria="views">
@@ -291,6 +315,8 @@
     </div>
   </header>
 
+  <div id="section-list" class="panel" role="group" data-t-aria="section_choose" hidden></div>
+
   <div id="display-menu" class="panel" role="group" data-t-aria="display_menu" hidden>
     <div class="menu-row">
       <span class="menu-label" data-t="colouring">Tô màu</span>
@@ -309,6 +335,27 @@
         <button type="button" data-theme="light" data-t="light">Sáng</button>
       </div>
     </div>
+    <div id="ghost-row" class="menu-row" hidden>
+      <span class="menu-label" data-t="mirror"></span>
+      <div class="seg" role="group" id="ghost-seg" data-t-aria="mirror">
+        <button type="button" data-ghost="faint" data-t="mirror_faint"></button>
+        <button type="button" data-ghost="off" data-t="mirror_off"></button>
+      </div>
+      <div class="seg" role="group" id="ghost-side-seg" data-t-aria="side">
+        <button type="button" data-ghost-side="left" data-t="side_left"></button>
+        <button type="button" data-ghost-side="right" data-t="side_right"></button>
+      </div>
+    </div>
+    <div id="crude-row" class="menu-row" hidden>
+      <button type="button" id="btn-crude" class="menu-toggle" aria-pressed="true"><span data-t="crude_switch"></span><span class="switch" aria-hidden="true"></span></button>
+    </div>
+    <div id="depth-row" class="menu-row" hidden>
+      <span class="menu-label" data-t="depth_label"></span>
+      <div class="seg" role="group" id="depth-seg" data-t-aria="depth_label">
+        <button type="button" data-depth="core" data-t="depth_core"></button>
+        <button type="button" data-depth="all" data-t="depth_all"></button>
+      </div>
+    </div>
     <a id="menu-credits" class="menu-link" href="credits.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.6"/></g><circle cx="12" cy="7.7" r="1.35" fill="currentColor"/></svg><span data-t="credits">Nguồn</span></a>
     <button type="button" id="menu-reload" class="menu-link"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.6v4.2h-4.2"/></g></svg><span data-t="reload">Tải lại trang</span></button>
     <button type="button" id="btn-speed" class="menu-link dev-only" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3.2-3.2M9.5 2.5h5M12 2.5v3.5"/></g></svg><span data-t="speed_test">Đo tốc độ</span></button>
@@ -325,13 +372,13 @@
         <h2 id="drawer-title" data-t="parts">Các phần</h2>
         <button type="button" id="drawer-close" class="icon" data-t-aria="parts_close"><span aria-hidden="true">&#x2715;</span></button>
       </div>
+      <div id="body-switch" hidden><div id="section-seg" class="seg" role="group" data-t-aria="section_choose"></div></div>
       <div class="search">
         <label for="parts-search" class="sr-only" data-t="search_label">Tìm một phần</label>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></svg>
         <input id="parts-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-t-ph="search_placeholder" placeholder="Tìm tên hoặc số răng">
         <button type="button" id="search-clear" class="icon" hidden data-t-aria="search_clear"><span aria-hidden="true">&#x2715;</span></button>
       </div>
-      <div id="body-switch" hidden></div>
     </div>
     <div id="parts-tree" data-t-aria="parts"></div>
     <p id="parts-none" class="muted" hidden data-t="nothing_found">Không tìm thấy</p>

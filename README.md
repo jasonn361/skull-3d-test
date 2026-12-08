@@ -1,18 +1,12 @@
-# 3D skull study page (test build)
+# 3D anatomy study page
 
-A small web page for learning the bones of the skull in 3D, with a one-button
-device test that measures how smoothly a tablet, phone or laptop can show it.
-Everything runs in the browser. The pages send nothing anywhere; settings and the
-latest device test result stay on the device. (GitHub Pages, the host, keeps ordinary
-visit logs such as IP addresses.)
+This static site has a skull chapter and a right lower-limb chapter. Serve the `site` directory over HTTP and open `index.html`. The title button and the switch in the Parts drawer change chapter. `?section=skull` and `?section=lower_limb` open a specific chapter. The browser opens one model at a time and remembers the last chapter chosen and the last part selected in each. It opens at the chapter’s home angle.
 
-- `index.html` is the skull: 51 parts (22 bones, the hyoid and 28 teeth), in Vietnamese with an English switch.
-- `test.html` is the device test.
-- `credits.html` has the full credits and licences.
+The lower-limb chapter has 32 bones with three detail levels, a searchable regional tree, a bilingual Overview, and the faint mirror setting under Display. Choose Left or Right to place the faint comparison on that side and study the opposite leg. Its tree, bone descriptions, checked facts and tips come from the supplied content pack. The model’s credits are in its manifest.
 
-This is an early test build, not a finished course.
+New chapters are described in `js/sections.js`. The inner-line renderer allocates space for up to 51 parts per section. The lower limb uses 32. `test.html` runs the existing device benchmark.
 
-## The layout
+## Skull controls
 
 - **Top bar:** the views (Front, Back, Right, Left, Top, Below, Reset), the Display menu
   (colouring, outlines, background, credits) and the language switch.
@@ -27,7 +21,8 @@ This is an early test build, not a finished course.
   selected part's way out is moved aside (for an upper tooth, the lower jaw with its teeth).
   While spread, round arrows
   let the selected part slide out along a rail (drag, or tap to step) and "Back in place"
-  brings it home; a part that is closed in on every side gets no arrow. The planning is in
+  brings it home. Selecting a part spreads it automatically. Selecting another part adds to the
+  spread, and Put back reassembles the model. The planning is in
   `js/spread.js` (solids of 2 mm cubes; nothing in it knows the region), the arrows in
   `js/rails.js`. What is special about a region is in `content/skull_spread.json`: the
   midline, the groups that move as one unit (a jaw with its teeth) and a part's own way out

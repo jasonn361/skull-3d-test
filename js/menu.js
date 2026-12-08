@@ -10,9 +10,10 @@
 // that closed the menu. Pointers are not matched by id. One exception: a press on the corner's
 // credits link closes the menu and lets the link work.
 export class DisplayMenu {
-  constructor( { button, menu, credits, onChange } ) {
+  constructor( { button, menu, credits, onChange, align = 'right' } ) {
     this.button = button;
     this.menu = menu;
+    this.align = align;
     this.credits = credits; // the corner's credits link
     this.onChange = onChange || null;
     this._swallow = null;
@@ -52,10 +53,14 @@ export class DisplayMenu {
     const ar = app.getBoundingClientRect(), br = this.button.getBoundingClientRect();
     const W = ar.width, H = ar.height;
     const w = Math.min( 320, W - 16 );
-    let right = W - ( br.right - ar.left );
+    let right = this.align === 'left' ? W - ( br.left - ar.left ) - w : W - ( br.right - ar.left );
     right = Math.max( 8, Math.min( right, W - 8 - w ) );
     const top = br.bottom - ar.top + 8;
     Object.assign( this.menu.style, { width: w + 'px', right: right + 'px', top: top + 'px', maxHeight: Math.max( 120, H - top - 8 ) + 'px' } );
+  }
+
+  addRow( row, before = this.menu.querySelector( '#menu-credits' ) ) {
+    this.menu.insertBefore( row, before );
   }
 
   _down( e ) {

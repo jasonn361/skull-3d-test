@@ -195,6 +195,8 @@ export class InnerLines {
       fragmentShader: LINE_FRAG,
       defines: { NPARTS: n },
       depthWrite: false,
+      // These quads are built in screen space, so their winding stays fixed when a model mirrors.
+      side: viewer.ghostModel ? THREE.DoubleSide : THREE.FrontSide,
       uniforms: {
         uOff: { value: Array.from( { length: n }, () => new THREE.Vector4() ) },
         uInk: { value: Array.from( { length: n }, () => new THREE.Color() ) },

@@ -1833,6 +1833,34 @@ export async function runApartCases( app, h ) {
         res.back.partHome = ( v.apart.offsets.get( P ) || new THREE.Vector3() ).distanceTo( before2.get( P ) || new THREE.Vector3() ) < 1e-12;
         check( 'apart, default: the round "back in place" button acts as if the part had never been moved: it and every part that moved while it was out (here: the spread of another part selected meanwhile) stand exactly where they stood before its slide; a part slid by hand meanwhile stays where she put it',
           shown && moved > 0 && res.back.worstMm === 0 && res.back.rail === - 1 && res.back.handKept === 0 && res.back.partHome, J( res.back ) );
+        // e. the owner's steps (2026-12-07): select A, slide A out, select B, select A again, press
+        // A's round button, select C: A counts as never moved, so the untouched spreads are undone
+        // and every part is exactly home except the own spread of C (its plan from home)
+        {
+          const A = 'vomer', B = 'maxilla_l';
+          const C = [ 'zygomatic_bone_r', 'occipital_bone', 'parietal_bone_r', 'hyoid_bone' ].find( ( k ) => v.parts.has( k ) && ! planAt( k ).has( B ) && ! planAt( k ).has( A ) );
+          const pressHome = async () => { v.renderNow(); const h = $( 'rails' ).querySelector( '.rail-home' ); const ok = !! h && ! h.hidden; if ( ok ) h.click(); else v.railHome( 0 ); await rest(); land(); return ok; };
+          v.setApart( false, 0 ); v.select( null );
+          v.select( A ); await rest(); v.railTo( 0, v.rails[ 0 ].len ); land();
+          v.select( B ); await rest();
+          v.select( A ); await rest();
+          const shown1 = await pressHome();
+          v.select( C ); await rest();
+          res.never = { C, shown: shown1, ...exactlyPlan( C ), aOff: v.apart.offsets.get( A ) ? mm( v.apart.offsets.get( A ).length() ) : 0, on: v.apart.on && v.apart.id === C };
+          // the same with B slid by hand while A was out: B keeps its place
+          v.setApart( false, 0 ); v.select( null );
+          v.select( A ); await rest(); v.railTo( 0, v.rails[ 0 ].len ); land();
+          v.select( B ); await rest(); v.railTo( 0, v.rails[ 0 ].len / 2 ); land();
+          const bAt = v.apart.offsets.get( B ).clone();
+          v.select( A ); await rest();
+          const shown2 = await pressHome();
+          v.select( C ); await rest();
+          const bNow = v.apart.offsets.get( B );
+          res.never.handB = { shown: shown2, keptMm: bNow ? mm( bNow.distanceTo( bAt ) ) : 'home', aSlid: !! v._ap.slid.get( A ) };
+          check( 'apart, default: select A, slide A out, select B, select A again, its round "back in place" button, then C: A counts as never moved, every part is exactly home except the own spread of C (exactly its plan from home); with B slid by hand meanwhile, B keeps its place',
+            !! C && shown1 && res.never.worstMm === 0 && ! res.never.extra.length && res.never.on && shown2 && res.never.handB.keptMm === 0 && ! res.never.handB.aSlid, J( res.never ) );
+          v.setApart( false, 0 ); v.select( null );
+        }
         v.setApart( false, 0 ); v.select( null );
       }
       // 8. the floating "Put back": shown while parts are off home and the card shows no "Put back" of its own

@@ -4,22 +4,14 @@ import { tipsData, tipFor, classTipKey } from './tips.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
-const CLASS_ORDER = [ 'cranial', 'facial', 'hyoid', 'teeth_upper', 'teeth_lower' ];
-const BONE_ORDER = [
-  'frontal_bone', 'parietal_bone_r', 'parietal_bone_l', 'occipital_bone', 'temporal_bone_r', 'temporal_bone_l',
-  'sphenoid_bone', 'ethmoid_bone',
-  'nasal_bone_r', 'nasal_bone_l', 'lacrimal_bone_r', 'lacrimal_bone_l', 'zygomatic_bone_r', 'zygomatic_bone_l',
-  'maxilla_r', 'maxilla_l', 'palatine_bone_r', 'palatine_bone_l', 'inferior_nasal_concha_r', 'inferior_nasal_concha_l',
-  'vomer', 'mandible', 'hyoid_bone',
-];
 // Teeth in arch order as seen from the front: right side back-to-front, then left front-to-back.
 function toothRank( fdi ) {
   const q = Math.floor( fdi / 10 ), n = fdi % 10;
   return ( q === 1 || q === 4 ) ? 10 - n : 10 + n;
 }
 
-export function orderedGroups( manifest ) {
-  const groups = new Map( CLASS_ORDER.map( ( c ) => [ c, [] ] ) );
+export function orderedGroups( manifest, { classOrder = [], boneOrder = [] } = {} ) {
+  const groups = new Map( classOrder.map( ( c ) => [ c, [] ] ) );
   for ( const p of manifest.parts ) {
     if ( ! groups.has( p.class ) ) groups.set( p.class, [] );
     groups.get( p.class ).push( p );
@@ -27,7 +19,7 @@ export function orderedGroups( manifest ) {
   for ( const list of groups.values() ) {
     list.sort( ( a, b ) => {
       if ( a.fdi && b.fdi ) return toothRank( a.fdi ) - toothRank( b.fdi );
-      const ia = BONE_ORDER.indexOf( a.id ), ib = BONE_ORDER.indexOf( b.id );
+      const ia = boneOrder.indexOf( a.id ), ib = boneOrder.indexOf( b.id );
       return ( ia < 0 ? 99 : ia ) - ( ib < 0 ? 99 : ib );
     } );
   }
@@ -99,7 +91,7 @@ export function renderKeepHint( manifest, viewer ) {
   return changed;
 }
 
-export function renderCard( manifest, part, open = false ) {
+export function renderCard( manifest, part, open = false, side = part?.side ) {
   const card = $( 'card' );
   if ( ! part ) { card.hidden = true; return; }
   const other = getLang() === 'vi' ? 'en' : 'vi';
@@ -108,8 +100,8 @@ export function renderCard( manifest, part, open = false ) {
   $( 'card-alt' ).lang = other;
   const facts = [];
   facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
-  const side = part.side === 'L' ? t( 'side_left' ) : part.side === 'R' ? t( 'side_right' ) : t( 'side_mid' );
-  facts.push( [ t( 'side' ), side ] );
+  const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );
+  facts.push( [ t( 'side' ), sideLabel ] );
   if ( part.fdi ) facts.push( [ t( 'fdi' ), String( part.fdi ) ] );
   const dl = $( 'card-facts' );
   dl.textContent = '';

@@ -20,6 +20,7 @@
 // outline (with the inner lines of inner-lines.js; the selected part's is a wider amber one) and
 // a see-through amber x-ray layer for a selected part where other parts hide it.
 import * as THREE from 'three';
+import { SKULL } from './sections.js';
 
 export const STYLES = {
   a: { name: 'Light and shadow', define: 1 },
@@ -348,7 +349,7 @@ export const shared = {
   uSutMinMm: { value: 0.2 },
   uSutMaxMm: { value: 0.5 },
   uSutOffMm: { value: 0.4 },
-  uSutK: { value: 0.9 },
+  uSutK: { value: SKULL.sutK },
   // 0.6: on the coarse levels a suture line inside one large triangle (z rising slowly across
   // it) spread into a dark brown wedge when zoomed in; only real, steep borders keep a line
   uSutRise: { value: 0.6 },
@@ -417,10 +418,9 @@ export function makeCelMaterial( isTooth, style, debug ) {
 }
 
 // Before each frame (see inner-lines.js, which calls it): look values that follow what is shown.
-const VAULT_IDS = [ 'frontal_bone', 'parietal_bone_l', 'parietal_bone_r', 'occipital_bone' ];
 export function frameLook( viewer ) {
   let open = 0;
-  for ( const id of VAULT_IDS ) {
+  for ( const id of viewer.section.vaultIds ) {
     const p = viewer.parts.get( id );
     if ( p && ! ( p.mesh && p.mesh.visible ) ) open = 1;
   }

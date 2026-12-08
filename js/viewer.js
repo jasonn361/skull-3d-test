@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { SpreadWorld, buildSolid } from './spread.js';
+import { SKULL, POLE } from './sections.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
@@ -12,35 +13,13 @@ THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const PI = Math.PI;
-const POLE = 0.02;
-// The model's face is pitched about 5.3 degrees down. Porion (0, 1.579, -0.004) and
-// orbitale (0, 1.5735, 0.055), metres in this file's space, were measured by ray casting
-// (the rendered pictures use the same landmarks). All views are built in the
-// Frankfurt frame: its "up" is the camera's up, so the skull stands upright on screen
-// and turns about its own vertical axis.
-const FRANKFURT_FRONT = new THREE.Vector3( 0, 1.5735 - 1.579, 0.055 + 0.004 ).normalize();
-const FRANKFURT_UP = new THREE.Vector3( 1, 0, 0 ).cross( FRANKFURT_FRONT ).normalize().negate();
-// Camera directions as spherical angles in the Frankfurt frame (theta from anterior
-// towards +X, phi from superior). Anterior is +Z, superior +Y, anatomical right -X.
-export const VIEWS = {
-  // three-quarter view from the front-right, 12 degrees above the Frankfurt horizontal
-  home: { theta: - 0.7, phi: PI / 2 - THREE.MathUtils.degToRad( 12 ) },
-  front: { theta: 0, phi: PI / 2 },
-  back: { theta: PI, phi: PI / 2 },
-  right: { theta: - PI / 2, phi: PI / 2 }, // camera on the skull's own right
-  left: { theta: PI / 2, phi: PI / 2 },
-  top: { theta: PI, phi: POLE }, // from above, face towards the top of the screen
-  below: { theta: 0, phi: PI - POLE }, // from below, face towards the top of the screen
-};
+export const VIEWS = SKULL.views;
 // The six directions a view button can stay marked for (see viewName), and how far (radians)
 // the camera's orientation may be from that view's before the mark goes (about 6 degrees).
 const VIEW_NAMES = [ 'front', 'back', 'right', 'left', 'top', 'below' ];
 const VIEW_MARK_RAD = 0.1;
 const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m4 = new THREE.Matrix4();
 const _v1 = new THREE.Vector3(), _zero = new THREE.Vector3(), _sph = new THREE.Spherical();
-// Parts that sit inside the skull are best seen from a fixed side.
-const PART_VIEW = { sphenoid_bone: 'below', vomer: 'below', palatine_bone_l: 'below', palatine_bone_r: 'below', ethmoid_bone: 'front' };
-
 // Selection (2026-12-07.11, the owner's wish: no blue fill, no greyed-out rest): every part keeps
 // its own colours, the selected one included; the selected part gets a thick amber outline
 // (SEL_WIDTH CSS px) with a thin dark rim outside it (SEL_RIM px more), so it reads on the dark
@@ -73,57 +52,9 @@ function naturalTones( material ) {
 // of an orbit reads as a hollow and not as a dark green or brown stain.
 const CODED_CAVITY = '#4A4250';
 
-// Small parts never take the directional mid-tone (a terminator crawling over a small bone
-// while the model turns only distracts); teeth neither (they have their own glint). The nasal
-// bones do: their shape normal runs on into that of the maxillae beside them, so without it
-// the nose bridge stood out as a stark light patch edged by the bone border.
-const NO_MIDTONE = /^(hyoid_bone|lacrimal_bone_[lr])$/;
-// Paired bones that meet their partner at the midline: that suture is drawn from the exact
-// midline plane (the same at every level), not from the baked distance.
-const MIDLINE = /^(nasal_bone_[lr]|parietal_bone_[lr]|maxilla_[lr]|palatine_bone_[lr])$/;
-// The sagittal suture is serrated and wanders up to about 3 mm off the plane x = 0 (to the
-// right at the front): the parietals draw it along a smooth curve x = c0 + c1 z + c2 z^2
-// (metres, model space), fitted to the outer-surface contact of the two parietals on the full
-// level (the median of every 8 mm, rms 1 mm, the serrations). Their baked z no longer counts
-// the partner, so the coarse levels draw no shards there.
-const MIDLINE_CURVE = { parietal_bone_l: [ - 0.00179, - 0.0525, - 0.364 ], parietal_bone_r: [ - 0.00179, - 0.0525, - 0.364 ] };
-// The front of the face: where the shape normal faces forward it is an outer surface, never a
-// hollow (the cracks between the maxillae below the nose and at the nasion baked low cavity values)
-const FACE = /^(frontal_bone|nasal_bone_[lr]|maxilla_[lr])$/;
-// The bones of the temporal fossa: its outward-facing side above the zygomatic arch is never a hollow.
-const SIDE = /^(frontal_bone|parietal_bone_[lr]|temporal_bone_[lr]|sphenoid_bone|zygomatic_bone_[lr])$/;
-// The temporal squama laps over the parietal and the sphenoid's greater wing: at its visible
-// edge the bones are up to about 0.8 mm apart, so the temporal counts a wider gap as contact.
-const SUT_OFF_K = { temporal_bone_l: 2, temporal_bone_r: 2 };
-// The vault: its inner face reads as the inside of the braincase (cavity tone) everywhere.
-const VAULT = /^(parietal_bone_[lr]|frontal_bone|occipital_bone)$/;
-// and the outer face of the parietals and the occipital is never a hollow
-const OPEN_OUT = /^(parietal_bone_[lr]|occipital_bone)$/;
-
-// At Low one coarse triangle often spans a whole serrated suture (the bones overlap there in a
-// band a few mm wide): a slightly stricter rise filter keeps the suture a line instead of a row
-// of filled grey shards. (The worst case, the sagittal suture, is now drawn from its curve; a
-// stricter filter and a smaller contact gap at Low also erased most of the squamous suture.)
-// 2026-12-07.9: 0.6 at every level: zoomed in, the looser filter let suture lines spread into dark
-// brown wedges over coarse triangles (the owner's photo); real borders still keep their line
-const LEVEL_TUNING = {
-  uSutRise: { low: 0.6, medium: 0.6, full: 0.6 },
-  uSutOffMm: { low: 0.4, medium: 0.4, full: 0.4 },
-};
-
-// parts around the mouth whose baked shadows count on the mandible being there (the palate,
-// and the cranial base round the mandible's fossae and the infratemporal fossae)
-const MOUTH_ROOF = [ 'maxilla_l', 'maxilla_r', 'palatine_bone_l', 'palatine_bone_r', 'vomer',
-  'sphenoid_bone', 'temporal_bone_l', 'temporal_bone_r', 'zygomatic_bone_l', 'zygomatic_bone_r', 'occipital_bone' ];
 const FOV = 28;
-const FIT_RADIUS = 0.112; // metres; half the skull's height plus a small margin
-const FIT_RADIUS_H = 0.092; // half its width as seen from the usual angles
-const FIT_FILL = 0.86; // share of the free area the skull may take
-const HOME_FILL = 0.8; // home view: the skull's outline fills this share of the free area
-const FOCUS_FILL = 0.9; // a part picked from the list (or select=): the whole skull still fits
-const FOCUS_FILL_SMALL = 0.96; // teeth and other small parts
-const MIN_DISTANCE = 0.12; // metres: how close the camera may come to the point it turns about
-
+const GHOST_COLOR = '#96929A';
+const GHOST_OPACITY = 0.25;
 // "Spread apart": each way (ms); a slide of the selected part along a rail, stepped or sent home
 // (ms); a tap on a rail's arrow takes the part this share of the rail further.
 // What moves and where to is worked out in js/spread.js from the parts' shapes and from the
@@ -285,6 +216,8 @@ export class Viewer {
     this.manifest = manifest;
     this.look = manifest.anime_look;
     this.opts = opts;
+    this.section = opts.section || SKULL;
+    const section = this.section;
     this.listeners = {};
 
     // stencil: the x-ray of a selected part shows only where another part is in front of it
@@ -306,19 +239,29 @@ export class Viewer {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera( FOV, 1, 0.01, 20 );
     // before OrbitControls is made: it reads the camera's up once
-    this.camera.up.copy( FRANKFURT_UP );
-    this.frameQ = new THREE.Quaternion().setFromUnitVectors( FRANKFURT_UP, new THREE.Vector3( 0, 1, 0 ) ); // world -> Frankfurt frame
+    this.camera.up.copy( section.frame );
+    this.frameQ = new THREE.Quaternion().setFromUnitVectors( section.frame, new THREE.Vector3( 0, 1, 0 ) ); // world -> section frame
     this.frameQi = this.frameQ.clone().invert();
     this.scene.add( this.camera );
+    const ghost = section.ghost ? manifest.ghost : null;
+    this.ghostModel = ghost?.mirror === 'x' && Number.isFinite( ghost.mirror_x ) ? ghost : null;
+    this.ghostSide = this.ghostModel ? 'left' : null;
+    this.studySide = this.ghostModel ? 'right' : null;
+    this.studyGroup = this.ghostModel ? new THREE.Group() : this.scene;
+    if ( this.ghostModel ) this.scene.add( this.studyGroup );
     this.root = new THREE.Group();
-    this.scene.add( this.root );
+    this.studyGroup.add( this.root );
 
     const bb = manifest.bbox;
     const bmin = new THREE.Vector3().fromArray( bb.min ), bmax = new THREE.Vector3().fromArray( bb.max );
     this.center = bmin.clone().add( bmax ).multiplyScalar( 0.5 );
+    this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
+    this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
+    this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
     // shading style (a testing option): its defaults first, URL tuning may override them later
     this.style = STYLES[ opts.style ] ? opts.style : DEFAULT_STYLE;
     for ( const [ k, v ] of Object.entries( STYLE_DEFAULTS[ this.style ] ) ) shared[ k ].value = v;
+    shared.uSutK.value = section.sutK;
 
     const controls = new OrbitControls( this.camera, canvas );
     controls.enableDamping = true;
@@ -326,8 +269,8 @@ export class Viewer {
     controls.rotateSpeed = 0.9;
     controls.zoomSpeed = 1.1;
     controls.panSpeed = 0.9;
-    controls.minDistance = MIN_DISTANCE;
-    controls.maxDistance = 2.4;
+    controls.minDistance = section.minDistance;
+    controls.maxDistance = section.maxDistance;
     controls.target.copy( this.center );
     // The controls listen for moves and releases on the whole document (from their first press):
     // a second finger resting on a panel (the tab, the card, an arrow being dragged) would be taken
@@ -416,6 +359,10 @@ export class Viewer {
     this.treesReady = false;
     this.stressCount = 1;
     this.stressGroups = [];
+    this.ghostOn = false;
+    this.ghostScene = null;
+    this._ghostLoad = null;
+    this._shownCount = 0;
     this.insets = { left: 0, right: 0, top: 0, bottom: 0 };
     this.offset = { x: 0, y: 0 };
     this.offsetGoal = { x: 0, y: 0 };
@@ -484,15 +431,15 @@ export class Viewer {
     for ( const def of manifest.parts ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
-      if ( NO_MIDTONE.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
-      if ( MIDLINE.test( def.id ) ) mat.uniforms.uMidline.value = 1;
-      if ( MIDLINE_CURVE[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( MIDLINE_CURVE[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
-      if ( FACE.test( def.id ) ) mat.uniforms.uFace.value = 1;
-      if ( SIDE.test( def.id ) ) mat.uniforms.uSide.value = 1;
-      if ( def.id === 'frontal_bone' ) mat.uniforms.uSideF.value = 1;
-      mat.uniforms.uSutOffK.value = SUT_OFF_K[ def.id ] ?? 1;
-      if ( VAULT.test( def.id ) ) mat.uniforms.uVault.value = 1;
-      if ( OPEN_OUT.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
+      if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
+      if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
+      if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
+      if ( section.face.test( def.id ) ) mat.uniforms.uFace.value = 1;
+      if ( section.side.test( def.id ) ) mat.uniforms.uSide.value = 1;
+      if ( def.id === section.sideFront ) mat.uniforms.uSideF.value = 1;
+      mat.uniforms.uSutOffK.value = section.sutureOffset[ def.id ] ?? 1;
+      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
+      if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       const natural = naturalBy[ isTooth ? 'tooth' : 'bone' ];
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
@@ -555,8 +502,7 @@ export class Viewer {
   // the part framed on its own: exactly one part shown and the framing marker set (else null)
   get fitId() { return this.framed ? this._soloPart() : null; }
 
-  // set by the speed test while it runs (the viewer then draws nothing by itself); its start ends
-  // a spread at once
+  // The speed test owns rendering while it runs. It uses the section's spread behavior.
   get testing() { return this._testing; }
   set testing( on ) {
     this._testing = on;
@@ -570,6 +516,80 @@ export class Viewer {
   get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
 
   // ---- loading --------------------------------------------------------
+
+  // The optional comparison is downloaded only once requested and is never a study part.
+  async setGhost( enabled ) {
+    const model = this.ghostModel;
+    if ( ! model ) return false;
+    const changed = this.ghostOn !== !! enabled;
+    this.ghostOn = !! enabled;
+    if ( this.ghostScene && changed ) this.requestRender();
+    if ( ! this.ghostOn || this.ghostScene ) return !! this.ghostScene;
+    if ( ! this._ghostLoad ) {
+      this._ghostLoad = this._loadGhost( model ).catch( () => {
+        console.warn( 'The comparison model could not load.' );
+        return false;
+      } ).finally( () => { this._ghostLoad = null; } );
+    }
+    return this._ghostLoad;
+  }
+
+  async _loadGhost( model ) {
+    const gltf = await new GLTFLoader().loadAsync( model.file );
+    const source = gltf.scene.getObjectByProperty( 'isMesh', true );
+    if ( ! source ) throw new Error( 'Invalid comparison model' );
+    gltf.scene.updateMatrixWorld( true );
+    const geometry = source.geometry.applyMatrix4( source.matrixWorld );
+    const depth = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { colorWrite: false } ) );
+    const color = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( {
+      color: GHOST_COLOR, transparent: true, opacity: GHOST_OPACITY, depthWrite: false, depthFunc: THREE.EqualDepth,
+    } ) );
+    color.renderOrder = 1;
+    const mirror = new THREE.Group();
+    this._setMirror( mirror, this.ghostSide === 'left' );
+    mirror.add( depth, color );
+    this.ghostScene = new THREE.Scene();
+    this.ghostScene.add( mirror );
+    if ( this.ghostOn ) this.requestRender();
+    return true;
+  }
+
+  // Reflect the two assemblies as groups so part IDs, geometry and spread plans stay local.
+  setGhostSide( side ) {
+    if ( ! this.ghostModel || ! [ 'left', 'right' ].includes( side ) || side === this.ghostSide ) return false;
+    this.ghostSide = side;
+    this.studySide = side === 'left' ? 'right' : 'left';
+    this._setMirror( this.studyGroup, this.studySide === 'left' );
+    if ( this.ghostScene ) this._setMirror( this.ghostScene.children[ 0 ], side === 'left' );
+
+    // Keep the same anatomical view, even if a focus flight is still in progress.
+    const controls = this.controls;
+    const reflect = ( point ) => { point.x = this._mirrorX( point.x ); };
+    reflect( controls.target );
+    reflect( this.camera.position );
+    if ( this.tween ) {
+      for ( const pose of [ this.tween.a, this.tween.b ] ) {
+        pose.theta *= - 1;
+        reflect( pose.target );
+      }
+    }
+    this._held = null;
+    controls._sphericalDelta?.set( 0, 0, 0 );
+    controls._panOffset?.set( 0, 0, 0 );
+    this.camera.lookAt( controls.target );
+    this.camera.updateMatrixWorld();
+    this._markView( this._viewName );
+    this.requestRender();
+    return true;
+  }
+
+  _mirrorX( x ) { return 2 * this.ghostModel.mirror_x - x; }
+
+  _setMirror( group, mirrored ) {
+    group.position.x = mirrored ? this._mirrorX( 0 ) : 0;
+    group.scale.x = mirrored ? - 1 : 1;
+    group.updateMatrixWorld( true );
+  }
 
   // Downloads a level. `early` may hold a fetch started by the inline script.
   async download( name, onProgress, early ) {
@@ -832,9 +852,9 @@ export class Viewer {
 
   // ---- looks ----------------------------------------------------------
 
-  // Shading values that depend on the level (see LEVEL_TUNING); a value given in the URL wins.
+  // Shading values that depend on the level (see the section); a value given in the URL wins.
   applyLevelTuning() {
-    for ( const [ k, byLevel ] of Object.entries( LEVEL_TUNING ) ) {
+    for ( const [ k, byLevel ] of Object.entries( this.section.levelTuning ) ) {
       if ( this.pinned?.has( k ) ) continue;
       shared[ k ].value = byLevel[ this.level ] ?? byLevel.medium;
     }
@@ -926,6 +946,7 @@ export class Viewer {
     }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; }
+    this._shownCount = shown;
     // the selected part alone is drawn plain: when that flips, the colours follow
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
@@ -936,9 +957,9 @@ export class Viewer {
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;
     // mandible hidden: the mouth is open, so the palate is no longer a cavity
-    const open = !! this.parts.get( 'mandible' )?.hidden;
+    const open = !! this.parts.get( this.section.mouth )?.hidden;
     for ( const [ id, p ] of this.parts ) {
-      const roof = MOUTH_ROOF.includes( id ) || p.def.material === 'tooth';
+      const roof = this.section.mouthRoof.includes( id ) || p.def.material === 'tooth';
       p.mat.uniforms.uCavFine.value = open && roof ? 1 : 0;
     }
     this._updateXray();
@@ -952,10 +973,10 @@ export class Viewer {
   // part shown (so the near plane cuts nothing), and during the spread's animation it follows it.
   _zoomLimit() {
     const reach = this._apartReach();
-    let min = MIN_DISTANCE + reach;
+    let min = this.section.minDistance + reach;
     if ( this.stressCount === 1 && ( this.keeping || this._soloPart() ) ) {
       const r = this._shownRadius();
-      if ( r ) min = Math.min( MIN_DISTANCE + reach, r + 0.02 );
+      if ( r ) min = Math.min( this.section.minDistance + reach, r + 0.02 );
     }
     const an = this._ap.anim;
     if ( an ) { if ( an.minFrom === undefined ) an.minFrom = this.controls.minDistance; an.minTo = min; } else this.controls.minDistance = min;
@@ -1057,7 +1078,7 @@ export class Viewer {
     this.requestRender();
     this.emit( 'visibility' );
     if ( from && this.level && this.stressCount === 1 ) {
-      const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? FOCUS_FILL : HOME_FILL );
+      const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? this.section.focusFill : this.section.homeFill );
       if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }
     }
   }
@@ -1083,7 +1104,7 @@ export class Viewer {
   _frameShownFrom( theta, phi, ms = 350 ) {
     if ( this.stressCount !== 1 ) return false;
     const pts = this._shownPoints();
-    const fit = pts && this.fitOutline( theta, phi, HOME_FILL, pts );
+    const fit = pts && this.fitOutline( theta, phi, this.section.homeFill, pts );
     if ( ! fit ) return false;
     this.focusId = null;
     this.framed = true;
@@ -1098,6 +1119,26 @@ export class Viewer {
     const d = this._direction();
     return this._frameShownFrom( d.theta, d.phi, ms );
   }
+
+  // Frame the available home bones of a region in the current direction.
+  frameRegion( ids, ms = 350 ) {
+    const chunks = Array.from( ids, ( id ) => this._partPoints( id ) ).filter( Boolean );
+    if ( ! chunks.length ) return false;
+    const points = new Float32Array( chunks.reduce( ( size, chunk ) => size + chunk.length, 0 ) );
+    let offset = 0;
+    for ( const chunk of chunks ) {
+      points.set( chunk, offset );
+      offset += chunk.length;
+    }
+    const { theta, phi } = this._direction();
+    const fit = this.fitOutline( theta, phi, this.section.homeFill, points );
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = false;
+    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms );
+    return true;
+  }
+
   // the free area changed (or a kept part was hidden) while the shown parts are framed: frame them again
   reframe( ms = 350 ) {
     if ( ! this.framed || ! this.level || ! this.shownCount() ) return false;
@@ -1479,7 +1520,7 @@ export class Viewer {
     if ( ! a.hand ) {
       if ( ! a.base ) { const to = this._apartTargets( id ); this._apartFresh( id ); return to; }
       this._apartRestore( a.base );
-    } else a.base = this._apartSnap();
+    } else { const prev = a.base; a.base = this._apartSnap(); a.base.prev = prev; } // (prev: see _forgetHand)
     a.baseId = id; a.hand = false; a.selSeq = ++ a.seq;
     return this._apartMore( id );
   }
@@ -1705,6 +1746,7 @@ export class Viewer {
     a.to = to;
     a.rail = { i: - 1, t: 0, s: this.rails.map( () => 0 ) };
     a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
+    this._forgetHand( id, sb.to.get( id ) );
     a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
     ms = this._apartMs( ms );
     if ( ms > 0 ) {
@@ -1720,6 +1762,22 @@ export class Viewer {
     this._zoomLimit();
     this.emit( 'rails', this.railState );
     return true;
+  }
+
+  // After "Back in place" the part counts as never moved by her (owner, 2026-12-07): every kept
+  // base forgets her moves of it (the part stands there where it stood before her first move of
+  // it: home, the place it slid from), and a base that only her moves of this part had made is
+  // dropped for the one before it (none: home). So the next selection undoes the spreads she did
+  // not touch, as if this part had never been slid; parts she slid by hand keep their places.
+  _forgetHand( id, before ) {
+    const a = this._ap;
+    let b = a.base;
+    while ( b && ! [ ...b.handAt.keys() ].some( ( k ) => k !== id ) ) b = b.prev || null;
+    a.base = b;
+    for ( let s = b; s; s = s.prev || null ) {
+      s.handAt.delete( id ); s.slideBase.delete( id ); s.slid.delete( id );
+      if ( before && before.lengthSq() >= 1e-18 ) s.to.set( id, before.clone() ); else s.to.delete( id );
+    }
   }
 
   // a tap on the arrow: one step further out (a third of the rail), animated
@@ -1828,25 +1886,34 @@ export class Viewer {
     const w = Math.max( 1, this.width - this.insets.left - this.insets.right );
     const h = Math.max( 1, this.height - this.insets.top - this.insets.bottom );
     const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 );
-    const dv = FIT_RADIUS / ( tanV * ( h / this.height ) * FIT_FILL );
-    const dh = FIT_RADIUS_H / ( tanV * this.camera.aspect * ( w / this.width ) * FIT_FILL );
+    const dv = this.fitRadius / ( tanV * ( h / this.height ) * this.section.fitFill );
+    const dh = this.fitRadiusH / ( tanV * this.camera.aspect * ( w / this.width ) * this.section.fitFill );
     return Math.max( dv, dh );
+  }
+
+  _updateMaxDistance() {
+    if ( ! this.fitFromBounds ) return;
+    const factor = this.stressCount > 1 ? this.stressScale * 2 : 1.3;
+    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor );
   }
 
   view( name, ms = 350 ) {
     this._markView( name );
-    const v = VIEWS[ name ] || VIEWS.home;
+    const v = this.section.views[ name ] || this.section.views.home;
+    const theta = this._viewTheta( v ), phi = v.phi;
     this.focusId = null;
     // kept parts, or one part shown on its own: the views frame the parts shown
-    if ( ( this.keeping || this._soloPart() ) && this._frameShownFrom( v.theta, v.phi, ms ) ) return;
+    if ( ( this.keeping || this._soloPart() ) && this._frameShownFrom( theta, phi, ms ) ) return;
     this.framed = false;
-    if ( v === VIEWS.home && this.stressCount === 1 ) {
-      const fit = this.fitOutline( v.theta, v.phi, HOME_FILL );
-      if ( fit ) { this.flyTo( { theta: v.theta, phi: v.phi, radius: fit.radius, target: fit.target }, ms ); return; }
+    if ( v === this.section.views.home && this.stressCount === 1 ) {
+      const fit = this.fitOutline( theta, phi, this.section.homeFill );
+      if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
     }
     const grid = this.stressCount > 1 ? this.stressScale : 1;
-    this.flyTo( { theta: v.theta, phi: v.phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
+    this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
   }
+
+  _viewTheta( view ) { return this.studySide === 'left' ? - view.theta : view.theta; }
 
   // The view whose button is marked ('front', 'back', 'right', 'left', 'top', 'below'), else null.
   // Set by view( name ) for one of those six (the flight it starts counts as being there
@@ -1859,7 +1926,10 @@ export class Viewer {
 
   _markView( name ) {
     const n = VIEW_NAMES.includes( name ) ? name : null;
-    if ( n ) this._viewQ = this._orientFor( VIEWS[ n ].theta, VIEWS[ n ].phi, this._viewQ || new THREE.Quaternion() );
+    if ( n ) {
+      const view = this.section.views[ n ];
+      this._viewQ = this._orientFor( this._viewTheta( view ), view.phi, this._viewQ || new THREE.Quaternion() );
+    }
     this._setViewName( n );
   }
 
@@ -1872,7 +1942,7 @@ export class Viewer {
   // the camera's orientation when it looks from (theta, phi) in the Frankfurt frame (as lookAt sets it)
   _orientFor( theta, phi, out ) {
     _v1.setFromSpherical( _sph.set( 1, phi, theta ) ).applyQuaternion( this.frameQi );
-    _m4.lookAt( _v1, _zero, FRANKFURT_UP );
+    _m4.lookAt( _v1, _zero, this.section.frame );
     return out.setFromRotationMatrix( _m4 );
   }
 
@@ -1899,7 +1969,11 @@ export class Viewer {
     if ( this._viewName && this._viewMarkOff() > VIEW_MARK_RAD ) this._setViewName( null );
   }
 
-  homeTarget() { return this.center.clone(); }
+  homeTarget() {
+    const target = this.center.clone();
+    if ( this.studySide === 'left' ) target.x = this._mirrorX( target.x );
+    return target;
+  }
 
   // Offset from the target to the camera (world) <-> spherical angles in the Frankfurt frame.
   _toFrame( offset ) { return new THREE.Spherical().setFromVector3( offset.clone().applyQuaternion( this.frameQ ) ); }
@@ -1986,7 +2060,7 @@ export class Viewer {
     const one = !! points;
     const m = this.root.matrixWorld;
     const z = this._fromFrame( new THREE.Spherical( 1, phi, theta ) ); // target -> camera
-    const x = new THREE.Vector3().crossVectors( FRANKFURT_UP, z ).normalize(); // (flights end upright)
+    const x = new THREE.Vector3().crossVectors( this.section.frame, z ).normalize(); // (flights end upright)
     const y = new THREE.Vector3().crossVectors( z, x );
     const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
     const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
@@ -2031,7 +2105,8 @@ export class Viewer {
       // the outline shrinks as the camera moves away: halve the interval (camera always outside the
       // skull). Points given: never closer than the zoom limit (the flight would stop there), so
       // the centring below is done for the distance the camera will really use.
-      let lo = one ? Math.max( nearest + 0.02, this.controls.minDistance ) : nearest + 0.01, hi = 4;
+      let lo = one ? Math.max( nearest + 0.02, this.controls.minDistance ) : nearest + 0.01;
+      let hi = this.fitFromBounds ? Math.max( 4, this.controls.maxDistance ) : 4;
       for ( let it = 0; it < 40; it ++ ) {
         const mid = ( lo + hi ) / 2;
         if ( extent( mid ).size > fill ) lo = mid; else hi = mid;
@@ -2045,6 +2120,32 @@ export class Viewer {
     return { radius: d, target };
   }
 
+  // The part's bounding sphere (where it stands or will stand while spread), and the camera
+  // distance at which that sphere takes section.focusSphereFill of the free area's smaller half
+  // size (the view offset puts the free area's middle on the target), clamped to
+  // [ focusMinDistance, focusMaxDistance ] and to the zoom limits (a part smaller than
+  // focusMinRadius counts as that big). Null without points.
+  fitSphere( id ) {
+    const pts = this._partPoints( id );
+    if ( ! pts || ! pts.length ) return null;
+    const m = this.root.matrixWorld, v = new THREE.Vector3(), box = new THREE.Box3();
+    const n = pts.length / 3;
+    for ( let i = 0; i < n; i ++ ) box.expandByPoint( v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ) );
+    const target = box.getCenter( new THREE.Vector3() );
+    let r = 0;
+    for ( let i = 0; i < n; i ++ ) r = Math.max( r, v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ).distanceTo( target ) );
+    const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
+    const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
+    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * this.camera.aspect;
+    const half = Math.atan( Math.min( tanV * fh, tanH * fw ) * this.section.focusSphereFill );
+    const c = this.controls, S = this.section;
+    const lo = Math.max( S.focusMinDistance || 0, c.minDistance, r + 0.02 );
+    const hi = Math.max( lo, Math.min( S.focusMaxDistance || Infinity, c.maxDistance ) );
+    // a small bone is framed as if it were focusMinRadius big, so its neighbours stay in view
+    const rf = Math.max( r, S.focusMinRadius || 0 );
+    return { radius: THREE.MathUtils.clamp( rf / Math.sin( half ), lo, hi ), target, r };
+  }
+
   // Turn the camera so the part faces the viewer.
   focusPart( id, ms = 350 ) {
     const p = this.parts.get( id );
@@ -2056,20 +2157,27 @@ export class Viewer {
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const pc = this.partCenter( id );
     let theta, phi;
-    const fixed = PART_VIEW[ id ];
+    const fixed = this.section.partView[ id ];
     const dir = pc.clone().sub( center );
     if ( fixed || dir.length() < 0.018 ) {
-      ( { theta, phi } = VIEWS[ fixed || 'front' ] );
+      const view = this.section.views[ fixed || 'front' ];
+      theta = this._viewTheta( view );
+      phi = view.phi;
     } else {
       dir.normalize().applyQuaternion( this.frameQ );
       theta = Math.atan2( dir.x, dir.z );
       // from level or a little above: a view from below the jaw is hard to read
-      phi = THREE.MathUtils.clamp( Math.acos( dir.y ), PI / 2 - 0.6, PI / 2 + 0.3 );
+      phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
     }
-    const small = p.def.material === 'tooth' || ( p.def.triangles?.full || 0 ) < 2500;
-    // the whole skull stays inside the free area (clear of the top bar, the view row and the
-    // card, list or sheet), so the rest of it never slides under a control; small parts a little closer
-    const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, small ? FOCUS_FILL_SMALL : FOCUS_FILL ) : null;
+    // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
+    // sphere: a set share of the free area, the distance kept within the section's limits, so a
+    // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
+    const sphere = this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
+    if ( sphere ) { this.flyTo( { theta, phi, radius: sphere.radius, target: sphere.target }, ms ); return; }
+    const small = this.section.smallPartRule( p.def );
+    // A section can keep the full assembly in view or fill the free area with the selected part.
+    const points = this.section.focusFrame === 'part' ? this._partPoints( id ) : null;
+    const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
     if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
     this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) }, ms );
   }
@@ -2078,7 +2186,7 @@ export class Viewer {
   // Frankfurt up), PI turned over.
   rollNow() {
     const cam = this.camera;
-    _m4.lookAt( cam.position, this.controls.target, FRANKFURT_UP );
+    _m4.lookAt( cam.position, this.controls.target, this.section.frame );
     _q2.setFromRotationMatrix( _m4 ).invert().multiply( cam.quaternion );
     const r = 2 * Math.atan2( _q2.z, _q2.w );
     const w = Math.atan2( Math.sin( r ), Math.cos( r ) );
@@ -2117,7 +2225,7 @@ export class Viewer {
       a: { theta: s0.theta, phi: s0.phi, radius: s0.radius, target: c.target.clone() },
       b: { theta: s0.theta + dTheta, phi: to.phi, radius, target: to.target.clone() },
       // the camera's roll about its view axis (0: upright): from now to upright, or kept (keepRoll)
-      roll: { a: roll, b: to.keepRoll ? roll : 0, up: to.keepRoll ? this.camera.up.clone() : FRANKFURT_UP.clone() },
+      roll: { a: roll, b: to.keepRoll ? roll : 0, up: to.keepRoll ? this.camera.up.clone() : this.section.frame.clone() },
     };
     // a flight that starts while a gesture is under way (a resize that frames again, a key) is the
     // one a tap puts back, not the one it replaced, and so are its markers (every caller sets them
@@ -2151,13 +2259,13 @@ export class Viewer {
       // upright, then turned about the view axis by the roll of this moment; the up vector
       // follows the picture (a gesture that stops the flight goes on from it without a jump)
       const r = k >= 1 ? rl.b : lerp( rl.a, rl.b, e );
-      _m4.lookAt( this.camera.position, target, FRANKFURT_UP );
+      _m4.lookAt( this.camera.position, target, this.section.frame );
       this.camera.quaternion.setFromRotationMatrix( _m4 ).multiply( _q1.setFromAxisAngle( _zAxis, r ) );
       if ( k >= 1 ) this.camera.up.copy( rl.up );
       else this.camera.up.set( 0, 1, 0 ).applyQuaternion( this.camera.quaternion );
-      this.flipped = this.camera.up.dot( FRANKFURT_UP ) < 0;
+      this.flipped = this.camera.up.dot( this.section.frame ) < 0;
     } else {
-      if ( this.flipped || this.camera.up.distanceToSquared( FRANKFURT_UP ) > 1e-12 ) { this.camera.up.copy( FRANKFURT_UP ); this.flipped = false; }
+      if ( this.flipped || this.camera.up.distanceToSquared( this.section.frame ) > 1e-12 ) { this.camera.up.copy( this.section.frame ); this.flipped = false; }
       this.camera.lookAt( target );
     }
     // a gesture that began during this flight and has not moved the camera yet: the pose the
@@ -2181,6 +2289,7 @@ export class Viewer {
   // Does nothing (and draws nothing) when the shift does not change.
   setInsets( insets, animate = true ) {
     this.insets = { ...this.insets, ...insets };
+    this._updateMaxDistance();
     const goal = { x: ( this.insets.left - this.insets.right ) / 2, y: ( this.insets.top - this.insets.bottom ) / 2 };
     if ( Math.abs( goal.x - this.offsetGoal.x ) < 0.5 && Math.abs( goal.y - this.offsetGoal.y ) < 0.5 ) return false;
     this.offsetGoal = goal;
@@ -2218,7 +2327,7 @@ export class Viewer {
   // Draw n skulls in a grid, sharing geometry and materials.
   setStress( n, moveCamera = true ) {
     if ( n > 1 ) this._apartAim( null, 0 ); // the copies share no offsets: a spread goes back at once
-    for ( const g of this.stressGroups ) this.scene.remove( g );
+    for ( const g of this.stressGroups ) this.studyGroup.remove( g );
     this.stressGroups = [];
     this.stressCount = n;
     const cols = n <= 2 ? n : n === 4 ? 2 : 4;
@@ -2242,15 +2351,16 @@ export class Viewer {
         }
       }
       g.position.copy( cell( i ) );
-      this.scene.add( g );
+      this.studyGroup.add( g );
       this.stressGroups.push( g );
     }
     this.scene.updateMatrixWorld( true );
     this.stressScale = n > 1 ? Math.max( cols * sx / 0.2, rows * sy / 0.24 ) * 1.05 : 1;
+    this._updateMaxDistance();
     if ( moveCamera ) {
       const s = this._toFrame( this.camera.position.clone().sub( this.controls.target ) );
-      this.flyTo( { theta: s.theta, phi: s.phi, radius: this.fitDistance() * this.stressScale, target: this.center.clone() }, 350 );
-      if ( n > 1 ) this.controls.maxDistance = Math.max( 2.4, this.fitDistance() * this.stressScale * 2 );
+      this.flyTo( { theta: s.theta, phi: s.phi, radius: this.fitDistance() * this.stressScale, target: this.homeTarget() }, 350 );
+      if ( n > 1 ) this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * this.stressScale * 2 );
     }
     // the close limit of a part shown alone does not hold with copies on (and comes back without)
     this._zoomLimit();
@@ -2267,6 +2377,7 @@ export class Viewer {
     if ( w === this.width && h === this.height ) return;
     this.width = w; this.height = h;
     this.camera.aspect = w / h;
+    this._updateMaxDistance();
     shared.uViewport.value.set( w, h );
     this.renderer.setPixelRatio( this._ratioNow() );
     this.renderer.setSize( w, h, false );
@@ -2354,7 +2465,19 @@ export class Viewer {
     this.camera.updateProjectionMatrix();
     shared.uPx.value = this.renderer.getPixelRatio(); // suture lines keep their CSS width
     const t0 = performance.now();
-    this.renderer.render( this.scene, this.camera );
+    const renderer = this.renderer;
+    if ( this.ghostOn && this.ghostScene && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
+      // Clear between passes so even the medial view draws the studied parts over the comparison.
+      this.camera.updateMatrixWorld();
+      renderer.render( this.ghostScene, this.camera );
+      renderer.clearDepth();
+      const autoClear = renderer.autoClear;
+      renderer.autoClear = false;
+      try { renderer.render( this.scene, this.camera ); }
+      finally { renderer.autoClear = autoClear; }
+    } else {
+      renderer.render( this.scene, this.camera );
+    }
     this.lastRenderMs = performance.now() - t0;
     const info = this.renderer.info.render;
     this.lastInfo = { calls: info.calls, triangles: info.triangles };
