@@ -5,7 +5,7 @@
 let data = null;
 
 export function loadTips( url = 'content/skull_tips.json' ) {
-  return fetch( url )
+  return fetch( url, { cache: 'no-cache' } )
     .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
     .then( ( d ) => {
       if ( ! d || ! d.label || ! d.more_label || ! d.less_label || ! d.bones || ! d.teeth || ! d.classes ) throw new Error( 'unexpected content' );

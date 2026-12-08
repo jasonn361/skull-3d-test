@@ -163,7 +163,7 @@ start().catch( ( e ) => {
 // marked as the connection's (e.net)
 async function fetchJson( url ) {
   try {
-    const r = await fetch( url );
+    const r = await fetch( url, { cache: 'no-cache' } );
     if ( ! r.ok ) throw new Error( url + ': HTTP ' + r.status );
     return await r.json();
   } catch ( e ) {
@@ -773,13 +773,13 @@ let uprightInset = false;
 // The region's own description for "Spread apart" (which parts move as one, a part's own way
 // out, the midline). The page works without it: every part is then its own unit.
 function loadSpreadFile() {
-  return fetch( 'content/skull_spread.json' )
+  return fetch( 'content/skull_spread.json', { cache: 'no-cache' } )
     .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
     .catch( () => null );
 }
 
 function loadTreeFile() {
-  return fetch( 'content/skull_tree.json' )
+  return fetch( 'content/skull_tree.json', { cache: 'no-cache' } )
     .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
     .catch( ( e ) => { console.warn( 'parts tree not loaded:', e && e.message ); return null; } );
 }
