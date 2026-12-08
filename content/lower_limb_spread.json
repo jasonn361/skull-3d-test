@@ -1,8 +1,13 @@
 {
  "views": [[-0.63, 0.21, 0.75]],
  "side": {"axis": "x", "at": 0},
- "groups": [
-  {"base": "metatarsal_1_r", "members": ["sesamoids_foot_r"]}
+ "groups": [],
+ "units": [
+  ["metatarsal_1_r", "sesamoids_foot_r", "proximal_phalanx_1_r", "distal_phalanx_1_r"],
+  ["metatarsal_2_r", "proximal_phalanx_2_r", "middle_phalanx_2_r", "distal_phalanx_2_r"],
+  ["metatarsal_3_r", "proximal_phalanx_3_r", "middle_phalanx_3_r", "distal_phalanx_3_r"],
+  ["metatarsal_4_r", "proximal_phalanx_4_r", "middle_phalanx_4_r", "distal_phalanx_4_r"],
+  ["metatarsal_5_r", "proximal_phalanx_5_r", "middle_phalanx_5_r", "distal_phalanx_5_r"]
  ],
- "rules": {"gapK": 0.6, "gapMin": 0.012, "gapMax": 0.035, "railK": 1.5, "railMin": 0.03, "railMax": 0.1, "railShort": 0.01}
+ "rules": {"even": 1, "clear": 1, "gapK": 0.6, "gapMin": 0.012, "gapMax": 0.035, "railK": 1.5, "railMin": 0.03, "railMax": 0.1, "railShort": 0.01}
 }

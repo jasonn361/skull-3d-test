@@ -1389,8 +1389,8 @@ export class Viewer {
     else a.to = new Map();
     if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); this._apartFresh( null ); }
     a.rail = { i: - 1, t: 0 };
-    if ( on && a.back ) { const s = a.back, i = s.findIndex( ( x ) => x > 0 ); a.rail = { i, t: i < 0 ? 0 : s[ i ], s }; }
-    a.back = null;
+    if ( on && a.back && a.backId === id ) { const s = a.back, i = s.findIndex( ( x ) => x > 0 ); a.rail = { i, t: i < 0 ? 0 : s[ i ], s }; }
+    a.back = null; a.backId = null;
     a.on = on;
     a.id = on ? id : null;
     a.settled = false;
@@ -1493,7 +1493,32 @@ export class Viewer {
     a.slid = new Map();
     const out = new Map();
     for ( const [ k, v ] of plan.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
+    // the anchor (plan.shift): the piece that made room stays instead, and every other part,
+    // the selected one too, goes the other way
+    if ( plan.shift ) {
+      const sh = new THREE.Vector3().fromArray( plan.shift );
+      for ( const k of this.parts.keys() ) {
+        const o = ( out.get( k ) || new THREE.Vector3() ).add( sh );
+        if ( o.lengthSq() < 1e-18 ) out.delete( k ); else out.set( k, o );
+      }
+      a.rest.copy( sh );
+    }
+    this._apartPull( id, plan, out );
     return out;
+  }
+
+  // The pull (plan.pull): a part in its socket (a tooth) stands out on its first rail at once,
+  // as far as takes it out of its base: the same place a slide by hand to there would give, so
+  // the arrow at its end sends it back in. Not her own move: nothing is noted as moved by hand.
+  _apartPull( id, plan, out ) {
+    const a = this._ap;
+    a.back = null; a.backId = null;
+    if ( ! ( plan.pull > 0 ) || ! a.rails.length || ! plan.way || a.rails[ 0 ].dir.distanceTo( _v1.fromArray( plan.way.dir ) ) > 1e-6 ) return;
+    const s = a.rails.map( ( r, k ) => ( k === 0 ? Math.min( plan.pull, r.len ) : 0 ) );
+    if ( ! ( s[ 0 ] > 0 ) ) return;
+    out.set( id, a.rest.clone().addScaledVector( a.rails[ 0 ].dir, s[ 0 ] ) );
+    a.back = s; a.backId = id;
+    a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } );
   }
 
   // The same while spread already: the plan around id is added to the offsets the parts have
@@ -1507,13 +1532,19 @@ export class Viewer {
     // A part that was slid out before (_ap.slid: its shares along its rails then) is still on
     // those rails: they are measured from the place it slid from, not from where it stands,
     // so selecting it again never makes a rail longer.
-    const was = a.slid.get( id );
+    let was = a.slid.get( id );
     if ( was ) {
       const p = ( a.to.get( id ) || new THREE.Vector3() ).clone();
       was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
-      if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
+      // (when other parts have come to stand in the place it slid from, that place is no more:
+      // the part counts from where it stands, like any part that is off its home)
+      const others = new Map( pos );
+      others.delete( id );
+      if ( ! W.free( id, p.toArray(), others ) ) { was = null; a.slid.delete( id ); }
+      else if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
     }
-    const r = W.planFrom( id, pos, a.applied.has( id ), new Set( a.handAt.keys() ) ); // her hand moves stay put
+    const again = a.applied.has( id );
+    const r = W.planFrom( id, pos, again, new Set( a.handAt.keys() ) ); // her hand moves stay put
     a.applied.add( id );
     a.computeMs = r.ms;
     a.plan = Object.assign( {}, r.base, { rails: r.rails, left: r.left, from: true, fell: r.fell, more: r.rounds } );
@@ -1522,7 +1553,9 @@ export class Viewer {
     a.rest = new THREE.Vector3().fromArray( r.rest );
     const out = new Map();
     for ( const [ k, v ] of r.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
-    a.back = null;
+    a.back = null; a.backId = null;
+    // (a part in its socket comes out here too, the first time, unless she has put it somewhere)
+    if ( ! was && ! again && ! a.handAt.has( id ) ) this._apartPull( id, r.base, out );
     if ( was ) {
       // back on its rails, each share as it was (no further than the rail is long now)
       const s = a.rails.map( ( x ) => { const j = was.dirs.findIndex( ( d ) => d.distanceTo( x.dir ) < 1e-6 ); return j >= 0 ? Math.min( was.s[ j ], x.len ) : 0; } );
@@ -1531,7 +1564,7 @@ export class Viewer {
       const i = s.findIndex( ( x ) => x > 0 );
       if ( i >= 0 && a.rails[ i ].home && s[ i ] >= a.rails[ i ].len - 1e-9 && s.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 );
       if ( at.lengthSq() < 1e-18 ) out.delete( id ); else out.set( id, at );
-      if ( i >= 0 ) { a.back = s; a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } ); } else a.slid.delete( id );
+      if ( i >= 0 ) { a.back = s; a.backId = id; a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } ); } else a.slid.delete( id );
     }
     return out;
   }

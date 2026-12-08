@@ -4813,6 +4813,7 @@ async function runCardCases( app, check, out ) {
       check( 'spread: Reset puts everything back; the selection and the card stay; the button reads "Spread apart"', reset && ! rows.reset.on && rows.reset.sel === 'mandible' && rows.reset.card, J( rows.reset ) );
       // the eye of another part: the spread stays, nothing re-framed
       await on();
+      await flight(); // (the spread's own framing, where the selected part itself comes to move: the mandible below the cranium that stays)
       const tgt = viewer.controls.target.clone();
       app.tree.ui.rows.get( 'vomer' ).eye.click();
       const eye = row( 'eyeOther', { flying: !! viewer.tween, hidden: viewer.parts.get( 'vomer' ).hidden } );

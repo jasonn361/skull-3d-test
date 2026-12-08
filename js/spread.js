@@ -136,6 +136,28 @@ export function into( A, B, rx, ry, rz, stopAll, stopDeep, stride = 1 ) {
   return false;
 }
 
+// Adds to acc ( x, y, z, count; in cubes ) the cubes of X that lie within three cubes of a cube
+// of Y along x, y or z: the side of X that faces Y.
+const PROBE = [ [ 0, 0, 0 ] ];
+for ( let s = 1; s <= 3; s ++ ) for ( let k = 0; k < 3; k ++ ) for ( const d of [ - s, s ] ) { const o = [ 0, 0, 0 ]; o[ k ] = d; PROBE.push( o ); }
+export function facingSum( X, Y, acc ) {
+  const nx = X.n[ 0 ], nxy = nx * X.n[ 1 ], mx = Y.n[ 0 ], my = Y.n[ 1 ], mz = Y.n[ 2 ], g = Y.solid;
+  const dx = X.lo[ 0 ] - Y.lo[ 0 ], dy = X.lo[ 1 ] - Y.lo[ 1 ], dz = X.lo[ 2 ] - Y.lo[ 2 ];
+  if ( dx > mx + 3 || dx + X.n[ 0 ] < - 3 || dy > my + 3 || dy + X.n[ 1 ] < - 3 || dz > mz + 3 || dz + X.n[ 2 ] < - 3 ) return;
+  const cells = X.cells;
+  for ( let i = 0; i < cells.length; i ++ ) {
+    const q = cells[ i ], iz = Math.floor( q / nxy ), r = q - iz * nxy, iy = Math.floor( r / nx ), ix = r - iy * nx;
+    const jx = ix + dx, jy = iy + dy, jz = iz + dz;
+    if ( jx < - 3 || jx >= mx + 3 || jy < - 3 || jy >= my + 3 || jz < - 3 || jz >= mz + 3 ) continue;
+    for ( let p = 0; p < PROBE.length; p ++ ) {
+      const o = PROBE[ p ], a = jx + o[ 0 ], b = jy + o[ 1 ], c = jz + o[ 2 ];
+      if ( a < 0 || a >= mx || b < 0 || b >= my || c < 0 || c >= mz || ! g[ a + mx * ( b + my * c ) ] ) continue;
+      acc[ 0 ] += X.lo[ 0 ] + ix; acc[ 1 ] += X.lo[ 1 ] + iy; acc[ 2 ] += X.lo[ 2 ] + iz; acc[ 3 ] ++;
+      break;
+    }
+  }
+}
+
 // Two parts touch: at least two surface cubes of one lie in the other where they are, or with
 // one part nudged half a cube along x, y or z (surfaces up to about 1 mm apart).
 export function touching( A, B ) {
@@ -172,9 +194,15 @@ export function touching( A, B ) {
 //   of its lines meet first. look: about how many surface cubes are asked for that.
 // mid: a centre nearer than this to the midline is on it. scan: about how many surface cubes
 //   of the selected part are asked while directions are compared.
-export const RULES = { gapK: 0.5, gapMin: 0.004, gapMax: 0.010, railK: 1.2, railMin: 0.010, railMax: 0.024, railClear: 0.002, railShort: 0.006, railStep: 0.002, railKeep: 0.6,
+// radius: the selected part pushes what lies within radK x its half diagonal of its surface
+//   (between radMin and radMax): a part that touches it by the whole gap, a part further off by
+//   less, evenly down to nothing at the radius.
+// popClear: a part that sits in a socket (a way out and a base in the data) comes out along its
+//   way until none of it is in its base any more, and this much further.
+export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.010, railK: 1.2, railMin: 0.010, railMax: 0.024, railClear: 0.002, railShort: 0.006, railStep: 0.002, railKeep: 0.6,
   tolAbs: 2, tolRel: 0.1, tolCap: 4, mid: 0.001, scan: 400,
-  beyond: 0.25, viewK: 0.03, outK: 0.02, tries: 4, hide0: 0.8, hide1: 0.95, wide: 3, wall: 0.03, look: 240 };
+  beyond: 0.25, viewK: 0.03, outK: 0.02, tries: 4, hide0: 0.8, hide1: 0.95, wide: 3, wall: 0.03, look: 240,
+  radK: 0.15, radMin: 0.002, radMax: 0.006, popClear: 0.002 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -222,6 +250,9 @@ export class SpreadWorld {
     this.mc = mix( lo, hi, 0.5 );
     this.groups = ( data.groups || [] ).map( ( g ) => ( { base: g.base, members: ( g.members || [] ).filter( ( k ) => this.parts.has( k ) ) } ) ).filter( ( g ) => this.parts.has( g.base ) && g.members.length );
     this.groupOf = new Map();
+    // sets of parts that always go as one piece (data.units: a toe's bones with their metatarsal);
+    // without the selected part, what is left of a set goes in the pieces that still hang together
+    this.sets = ( Array.isArray( data.units ) ? data.units : [] ).map( ( u ) => ( Array.isArray( u ) ? u : [] ).filter( ( k ) => this.parts.has( k ) ) ).filter( ( u ) => u.length > 1 );
     for ( const g of this.groups ) for ( const k of [ g.base, ...g.members ] ) this.groupOf.set( k, g );
     this.out = new Map();
     for ( const k of Object.keys( data.out || {} ) ) { const u = Array.isArray( data.out[ k ] ) && unit( data.out[ k ] ); if ( u && this.parts.has( k ) ) this.out.set( k, u ); }
@@ -259,6 +290,8 @@ export class SpreadWorld {
     this._all = null;
     this._home = new Map();
     this._near = new Map();
+    this._con = new Map();
+    this._gap = new Map();
     this._scene = null;
   }
 
@@ -422,10 +455,66 @@ export class SpreadWorld {
     let n = this._near.get( id );
     if ( n ) return n;
     n = [];
-    const A = this.solid( id );
-    if ( A ) for ( const k of this.parts.keys() ) { const B = k !== id && this.solid( k ); if ( B && touching( A, B ) ) n.push( k ); }
+    const A = this.solid( id ), con = new Map();
+    if ( A ) for ( const k of this.parts.keys() ) {
+      const B = k !== id && this.solid( k );
+      if ( B && touching( A, B ) ) { n.push( k ); con.set( k, Math.max( 1, overlap( A, B ) + overlap( B, A ) ) ); }
+    }
     this._near.set( id, n );
+    this._con.set( id, con );
     return n;
+  }
+
+  // how firmly the parts that touch the part id hold it: id -> the surface cubes the two share
+  // at home (at least 1 for a part that touches). The same number both ways.
+  con( id ) { this.near( id ); return this._con.get( id ); }
+
+  // How far apart the surfaces of the parts a and b are at home (metres, between cube centres;
+  // 0 when they touch), as long as that is under lim; Infinity otherwise.
+  apartness( a, b, lim ) {
+    if ( this.near( a ).includes( b ) ) return 0;
+    const key = a < b ? a + '|' + b : b + '|' + a, c = this._gap.get( key );
+    if ( c && c[ 0 ] >= lim ) return c[ 1 ] < lim ? c[ 1 ] : Infinity;
+    let A = this.solid( a ), B = this.solid( b ), d = Infinity;
+    if ( A && B ) {
+      if ( A.m > B.m ) { const t = A; A = B; B = t; }
+      // (of the larger part only the cubes within lim of the smaller part's box)
+      const x0 = A.min[ 0 ] - lim, y0 = A.min[ 1 ] - lim, z0 = A.min[ 2 ] - lim, x1 = A.max[ 0 ] + lim, y1 = A.max[ 1 ] + lim, z1 = A.max[ 2 ] + lim;
+      if ( ! ( B.min[ 0 ] > x1 || B.max[ 0 ] < x0 || B.min[ 1 ] > y1 || B.max[ 1 ] < y0 || B.min[ 2 ] > z1 || B.max[ 2 ] < z0 ) ) {
+        const q = B.pts, in_ = [];
+        for ( let i = 0, e = B.m * 3; i < e; i += 3 ) if ( q[ i ] >= x0 && q[ i ] <= x1 && q[ i + 1 ] >= y0 && q[ i + 1 ] <= y1 && q[ i + 2 ] >= z0 && q[ i + 2 ] <= z1 ) in_.push( i );
+        const p = A.pts, sa = 3 * Math.max( 1, Math.ceil( A.m / 1500 ) ), sb = Math.max( 1, Math.ceil( in_.length / 1500 ) );
+        let dd = Infinity;
+        for ( let i = 0, e = A.m * 3; i < e; i += sa ) for ( let j = 0; j < in_.length; j += sb ) {
+          const k = in_[ j ], dx = p[ i ] - q[ k ], dy = p[ i + 1 ] - q[ k + 1 ], dz = p[ i + 2 ] - q[ k + 2 ], w = dx * dx + dy * dy + dz * dz;
+          if ( w < dd ) dd = w;
+        }
+        d = Math.max( 0, Math.sqrt( dd ) - A.h ); // (between the cubes' faces, about)
+      }
+    }
+    this._gap.set( key, [ lim, d ] );
+    return d < lim ? d : Infinity;
+  }
+
+  // The direction in which the parts ids face away from the part a: from the side of a that faces
+  // them to the side of them that faces a (null when they are not within three cubes of it). For
+  // two long bones side by side this is straight across, wherever their centres lie.
+  facing( a, ids ) {
+    const A = this.solid( a ), mine = [ 0, 0, 0, 0 ], theirs = [ 0, 0, 0, 0 ];
+    if ( ! A ) return null;
+    for ( const k of ids ) { const B = this.solid( k ); if ( B ) { facingSum( B, A, theirs ); facingSum( A, B, mine ); } }
+    if ( ! mine[ 3 ] || ! theirs[ 3 ] ) return null;
+    const w = [ theirs[ 0 ] / theirs[ 3 ] - mine[ 0 ] / mine[ 3 ], theirs[ 1 ] / theirs[ 3 ] - mine[ 1 ] / mine[ 3 ], theirs[ 2 ] / theirs[ 3 ] - mine[ 2 ] / mine[ 3 ] ];
+    return len( w ) < 0.5 ? null : unit( w );
+  }
+
+  // How far the part a goes along dir until none of it is in the part b any more (no more than
+  // two of its surface cubes in a cube of b), in steps of the rail's step, up to most.
+  exit( a, b, dir, most ) {
+    const A = this.solid( a ), B = this.solid( b ), step = this.R.railStep;
+    if ( ! A || ! B ) return 0;
+    for ( let t = 0; t <= most + 1e-9; t += step ) if ( overlap( A, B, dir[ 0 ] * t, dir[ 1 ] * t, dir[ 2 ] * t, 2 ) <= 2 ) return t;
+    return most;
   }
 
   // two units (lists of parts that move as one), moved by vp and vq, collide
@@ -555,8 +644,10 @@ export class SpreadWorld {
       const [ a, b ] = pair, cs = cen( sel );
       const m = held( a ) ? b : held( b ) ? a : len( sub( cen( a ), cs ) ) >= len( sub( cen( b ), cs ) ) ? a : b, o = m === a ? b : a;
       const d1 = unit( sub( cen( m ), cen( o ) ) ) || this.up, d2 = unit( sub( cen( m ), cs ) ) || d1;
-      const g = this.groupOf.get( m ), vm = at( m );
-      const go = g ? [ g.base, ...g.members ].filter( ( k ) => ! held( k ) && same( at( k ), vm ) ) : [ m ];
+      const g = this.groupOf.get( m ), vm = at( m ), bm = bt( m );
+      // (a piece of the plan goes whole: the parts it moved as one and that still stand as one)
+      const go = ! still( bm ) ? ids.filter( ( k ) => ! held( k ) && same( bt( k ), bm ) && same( at( k ), vm ) )
+        : g ? [ g.base, ...g.members ].filter( ( k ) => ! held( k ) && same( at( k ), vm ) ) : [ m ];
       let d = mul( unit( plus( d1, d2 ) ) || d1, step );
       // (never across the side plane: along it instead)
       if ( this.crosses( go, plus( vm, d ) ) ) d = mul( this.flatSide( unit( d ) ) || this.up, step );
@@ -673,6 +764,17 @@ export class SpreadWorld {
       if ( g.base === sel ) continue;
       add( g.base, [ g.base, ...g.members ].filter( ( k ) => k !== sel ) );
     }
+    for ( const set of this.sets ) {
+      const left = set.filter( ( k ) => k !== sel && ! unitOf.has( k ) );
+      while ( left.length ) {
+        const piece = [ left.shift() ];
+        for ( let i = 0; i < piece.length; i ++ ) {
+          const n = this.near( piece[ i ] );
+          for ( let j = left.length - 1; j >= 0; j -- ) if ( n.includes( left[ j ] ) ) piece.push( left.splice( j, 1 )[ 0 ] );
+        }
+        if ( piece.length > 1 ) add( piece[ 0 ], piece );
+      }
+    }
     for ( const k of this.parts.keys() ) if ( ! unitOf.has( k ) ) add( k, [ k ] );
     const A = this.solid( sel );
     if ( ! A ) return { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
@@ -682,6 +784,7 @@ export class SpreadWorld {
     // 2. directions
     const plain = ( U ) => {
       if ( myGroup && myGroup.base === sel && this.groupOf.get( U.key ) === myGroup && this.out.has( U.key ) ) { U.kind = 'out'; return this.out.get( U.key ); }
+      if ( this.R.even ) { const f = this.facing( sel, U.ids ); if ( f ) return f; }
       let bd = Infinity, bi = - 1;
       const p = A.pts, c = U.c;
       for ( let i = 0; i < A.m * 3; i += 3 ) { const dx = p[ i ] - c[ 0 ], dy = p[ i + 1 ] - c[ 1 ], dz = p[ i + 2 ] - c[ 2 ], dd = dx * dx + dy * dy + dz * dz; if ( dd < bd ) { bd = dd; bi = i; } }
@@ -704,20 +807,55 @@ export class SpreadWorld {
         }
       }
       // (a unit that would cross the side plane goes along it instead)
-      if ( U.kind !== 'out' && this.crosses( U.ids, mul( d, this.R.gapMax * this.R.wide ) ) ) d = this.flatSide( d ) || this.up;
+      if ( U.kind !== 'out' && this.crosses( U.ids, mul( d, this.R.even ? 1.5 * wide * clamp( this.R.gapK * S.R, this.R.gapMin, this.R.gapMax ) : this.R.gapMax * this.R.wide ) ) ) d = this.flatSide( d ) || this.up;
       return ( U.dir = d );
     };
     const put = ( U, a ) => { U.a = a; U.v = a > 0 ? mul( U.dir, a ) : [ 0, 0, 0 ]; };
     // 3. the units that touch
     const step = this.R.railStep;
+    const rad = clamp( this.R.radK * S.R, this.R.radMin, this.R.radMax ), pullMost = Math.max( this.R.railMax, 0.03 );
     for ( const k of this.near( sel ) ) {
       const U = unitOf.get( k );
       if ( U === me || U.rank === 1 ) continue;
       if ( myOut ) break; // a part with its own way out comes out along its rail: nothing leaves it
       dirOf( U );
       U.kind = U.kind || 'near'; U.rank = 1;
-      U.gap = Math.round( wide * clamp( this.R.gapK * Math.min( S.R, U.R ), this.R.gapMin, this.R.gapMax ) * 1e6 ) / 1e6;
+      U.gap = Math.round( wide * clamp( this.R.gapK * ( this.R.even ? S.R : Math.min( S.R, U.R ) ), this.R.gapMin, this.R.gapMax ) * 1e6 ) / 1e6;
+      // a member that sits in the selected base (a tooth in its jaw) comes right out of it
+      if ( U.kind === 'out' ) { const x = this.exit( U.key, sel, U.dir, pullMost ); if ( x > 0 ) U.gap = Math.max( U.gap, x + this.R.popClear ); }
       put( U, U.gap );
+    }
+    // Members that would cut into each other on their ways out (two teeth side by side whose axes
+    // lean together) go side by side instead: along the mean of their ways, equally far.
+    {
+      const outs = units.filter( ( U ) => U.kind === 'out' && U.rank === 1 && U.a > 0 ), set = new Map( outs.map( ( U ) => [ U, [ U ] ] ) );
+      for ( let n = 0; n < 60 && outs.length > 1; n ++ ) {
+        let P = null, Q = null;
+        find: for ( let i = 0; i < outs.length; i ++ ) for ( let j = i + 1; j < outs.length; j ++ ) {
+          if ( set.get( outs[ i ] ) !== set.get( outs[ j ] ) && this.unitsHit( outs[ i ], outs[ i ].v, outs[ j ], outs[ j ].v ) ) { P = outs[ i ]; Q = outs[ j ]; break find; }
+        }
+        if ( ! P ) break;
+        const all = [ ...set.get( P ), ...set.get( Q ) ];
+        let m = [ 0, 0, 0 ], far = 0;
+        for ( const U of all ) { const d = this.out.get( U.key ); m = [ m[ 0 ] + d[ 0 ], m[ 1 ] + d[ 1 ], m[ 2 ] + d[ 2 ] ]; far = Math.max( far, U.gap ); }
+        const d = unit( m ) || P.dir;
+        for ( const U of all ) { set.set( U, all ); U.dir = d; U.gap = far; put( U, far ); }
+      }
+    }
+    // The radius: a unit that does not touch the selected part and lies within the radius of its
+    // surface is pushed too, by less the further off it is (weak: only when nothing that moves
+    // holds it, see the tails)
+    const weak = [];
+    if ( ! myOut ) for ( const U of units ) {
+      if ( U === me || U.rank === 1 ) continue;
+      let d = Infinity;
+      for ( const k of U.ids ) d = Math.min( d, this.apartness( sel, k, rad ) );
+      if ( ! ( d < rad ) ) continue;
+      const g = Math.round( wide * clamp( this.R.gapK * ( this.R.even ? S.R : Math.min( S.R, U.R ) ), this.R.gapMin, this.R.gapMax ) * ( 1 - d / rad ) * 1e6 ) / 1e6;
+      if ( g < step ) continue;
+      dirOf( U );
+      U.wgap = g;
+      weak.push( U );
     }
     // around an enclosed part its walls leave too, by the same rule
     if ( wide > 1 ) for ( const [ k, share ] of this.walls( sel ) ) {
@@ -725,7 +863,7 @@ export class SpreadWorld {
       if ( share < this.R.wall || U === me || U.rank === 1 ) continue;
       dirOf( U );
       U.kind = U.kind || 'near'; U.rank = 1; U.wall = true;
-      U.gap = Math.round( wide * clamp( this.R.gapK * Math.min( S.R, U.R ), this.R.gapMin, this.R.gapMax ) * 1e6 ) / 1e6;
+      U.gap = Math.round( wide * clamp( this.R.gapK * ( this.R.even ? S.R : Math.min( S.R, U.R ) ), this.R.gapMin, this.R.gapMax ) * 1e6 ) / 1e6;
       put( U, U.gap );
     }
     if ( mid ) for ( const U of units ) { // mirrored units take the same gap
@@ -764,6 +902,7 @@ export class SpreadWorld {
       const outward = unit( sub( S.c, this.mc ) ) || this.up, list = [];
       let total = 0;
       for ( const U of units ) if ( U !== me ) total += weigh( U );
+      total = total || 1;
       for ( const dir of DIRS ) {
         if ( mid && dir[ this.mid.axis ] !== 0 ) continue;
         const met = this._scan( A, scene, dir, reach, step );
@@ -781,9 +920,9 @@ export class SpreadWorld {
         let view = 0;
         for ( const e of this.eyes ) view = Math.max( view, dot( dir, e ) );
         const out = dot( dir, outward );
-        list.push( { dir, met, free: ! n, out, cost: ( must / total ) * ( reach - first ) / reach + this.R.beyond * far / total - this.R.viewK * view - this.R.outK * out } );
+        list.push( { dir, met, free: ! n, must, out, cost: ( must / total ) * ( reach - first ) / reach + this.R.beyond * far / total - this.R.viewK * view - this.R.outK * out } );
       }
-      return list.sort( ( a, b ) => ( a.free ? 0 : 1 ) - ( b.free ? 0 : 1 ) || ( a.free ? b.out - a.out : a.cost - b.cost ) );
+      return list.sort( ( a, b ) => ( a.free ? 0 : 1 ) - ( b.free ? 0 : 1 ) || ( this.R.clear ? ( a.must ? 1 : 0 ) - ( b.must ? 1 : 0 ) : 0 ) || ( a.free ? b.out - a.out : a.cost - b.cost ) );
     };
     let cands = myOut ? [ { dir: myOut, given: true, met: this._scan( A, scene, myOut, reach, step ) } ] : scored(), all = ! myOut;
     // a mirrored part first tries the mirror image of the way its twin took (the twin on the
@@ -798,8 +937,28 @@ export class SpreadWorld {
     // the units as they stand now: every direction that is tried starts from here
     const start = units.map( ( U ) => ( { v: U.v, a: U.a, dir: U.dir, rank: U.rank, kind: U.kind } ) );
     const ms = { ripple: 0, rails: 0 };
+    // how firmly two units hold each other: the surface cubes their parts share at home
+    units.forEach( ( U, i ) => { U.i = i; } );
+    const links = new Map();
+    const link = ( P, Q ) => {
+      const k = P.i < Q.i ? P.i * 4096 + Q.i : Q.i * 4096 + P.i;
+      let x = links.get( k );
+      if ( x === undefined ) {
+        x = 0;
+        for ( const a of P.ids ) { const c = this.con( a ); if ( c ) for ( const b of Q.ids ) x += c.get( b ) || 0; }
+        links.set( k, x );
+      }
+      return x;
+    };
+    let total = 0;
+    for ( const U of units ) total += weigh( U );
+    // What makes room for a socket (for a tooth that comes out, for the teeth of a selected jaw)
+    // goes straight along the region's up axis, the jaws opening, not along the tooth's own slant
+    // (unless the way out lies more across that axis than along it).
+    const giveOf = ( d ) => { const c = dot( this.up, d ); return Math.abs( c ) >= 0.5 ? mul( this.up, c > 0 ? 1 : - 1 ) : d; };
     const attempt = ( way ) => {
     const T = [ now() ];
+    const gives = way && way.given && myGroup ? giveOf( way.dir ) : null;
     units.forEach( ( U, i ) => { const o = start[ i ]; U.v = o.v.slice(); U.a = o.a; U.dir = o.dir ? o.dir.slice() : null; U.rank = o.rank; U.kind = o.kind; U.joined = 0; } );
     const others = way && ! way.given ? cands.filter( ( t ) => t !== way && t.free && Math.abs( dot( t.dir, way.dir ) ) <= 0.5 + 1e-9 ) : [];
     const blockers = [];
@@ -820,7 +979,8 @@ export class SpreadWorld {
         train.push( U );
       }
       train.sort( ( p, q ) => p.t0 - q.t0 || p.d - q.d );
-      for ( const U of train ) { U.dir = way.dir.slice(); put( U, a ); U.rank = 1; U.kind = 'way'; blockers.push( U.key ); }
+      if ( gives ) a = Math.ceil( a / dot( gives, way.dir ) / step - 1e-9 ) * step;
+      for ( const U of train ) { U.dir = ( gives || way.dir ).slice(); put( U, a ); U.rank = 1; U.kind = 'way'; blockers.push( U.key ); }
     }
     // 5. the ripple, in blocks
     const blocks = [];
@@ -833,8 +993,18 @@ export class SpreadWorld {
       // what the members push together goes no further than they do
       if ( ! B.lead ) for ( const O of blocks ) if ( O.train === B && O.a > 0 ) { O.a = Math.max( 0, O.a - step ); sync( O ); if ( O.a === 0 ) for ( const U of units ) if ( U.b === O ) U.b = null; }
     };
-    const into = ( U, B ) => { if ( B && mid && ! B.fixed && this.onMid( U.key ) ) flatten( B ); if ( B && ! B.fixed && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir ) || this.up; sync( B ); } U.b = B; U.v = B ? B.v : [ 0, 0, 0 ]; U.ver ++; if ( B && U.rank === Infinity ) { U.rank = 2; U.kind = 'pushed'; U.joined = ++ joins; } };
+    const into = ( U, B ) => {
+      const was = U.b;
+      if ( B && mid && ! B.fixed && this.onMid( U.key ) ) flatten( B ); if ( B && ! B.fixed && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir ) || this.up; sync( B ); } U.b = B; U.v = B ? B.v : [ 0, 0, 0 ]; U.ver ++; if ( B && U.rank === Infinity ) { U.rank = 2; U.kind = 'pushed'; U.joined = ++ joins; }
+      // what hangs on it (its tails, still in the block it leaves) goes with it
+      if ( was && was !== B ) for ( const K of U.kids ) if ( K.b === was ) { for ( const x of U.ban ) K.ban.add( x ); if ( U.anchor ) K.anchor = true; into( K, B ); }
+    };
     let joins = 0;
+    // a block with no set way that has come to carry a unit across the side plane goes along the plane
+    const sideFix = ( B ) => {
+      if ( ! this.side || B.fixed ) return;
+      for ( const U of units ) if ( U.b === B && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir ) || this.up; sync( B ); return; }
+    };
     // Around a part on the midline a block that takes in a unit on the midline, or that joins a
     // block led from the midline, keeps to the midline itself, together with its mirrored block.
     const flatten = ( B ) => {
@@ -845,7 +1015,7 @@ export class SpreadWorld {
       sync( B );
       return B;
     };
-    for ( const U of units ) { U.b = null; U.ver = 0; U.anchor = false; U.moves = 0; U.ban = new Set(); }
+    for ( const U of units ) { U.b = null; U.ver = 0; U.anchor = false; U.moves = 0; U.ban = new Set(); U.up = null; U.kids = []; U.cut = false; }
     // A block whose leader has come to run into the selected part (its direction changed when
     // blocks became one) turns, once, to the nearest of the cube's 26 directions in which its
     // leader is clear of the selected part, no more than 75 degrees off; false when there is none.
@@ -859,7 +1029,8 @@ export class SpreadWorld {
     };
     const outs = [];
     // what stands in the way out is one block, led by the unit that is met first
-    if ( train.length && train[ 0 ].a > 0 ) { const B = block( train[ 0 ].dir, train[ 0 ].a, true, train[ 0 ] ); for ( const U of train ) { U.b = B; U.v = B.v; } }
+    let room = null; // the block that makes room for a socket (see the anchor)
+    if ( train.length && train[ 0 ].a > 0 ) { const B = block( train[ 0 ].dir, train[ 0 ].a, true, train[ 0 ] ); for ( const U of train ) { U.b = B; U.v = B.v; } if ( gives ) room = B; }
     for ( const U of units.slice().sort( ( a, b ) => a.d - b.d ) ) {
       if ( U.rank !== 1 || ! ( U.a > 0 ) || U.b ) continue;
       U.b = block( U.dir, U.a, U.kind !== 'near', U );
@@ -870,13 +1041,64 @@ export class SpreadWorld {
       let m = [ 0, 0, 0 ];
       for ( const U of outs ) m = [ m[ 0 ] + U.v[ 0 ] / outs.length, m[ 1 ] + U.v[ 1 ] / outs.length, m[ 2 ] + U.v[ 2 ] / outs.length ];
       if ( mid ) m[ this.mid.axis ] = 0;
-      const C = block( unit( m ) || this.up, len( m ), true, null );
+      // (far enough for each of them: what stands before a member is clear of it all along its way)
+      const cd = giveOf( unit( m ) || this.up );
+      let ca = len( m );
+      for ( const U of outs ) ca = Math.max( ca, U.a / Math.max( 0.5, dot( cd, U.dir ) ) );
+      const C = block( cd, Math.ceil( ( ca + this.R.railClear ) / step - 1e-9 ) * step, true, null );
       for ( const U of outs ) U.b.train = C;
+      room = C;
+    }
+    // The tails. The region keeps together: every unit that would stand still hangs on the unit it
+    // holds most firmly among those that move already or hang on one (the strongest hold first),
+    // and moves with it as one piece; so a bone that leaves takes along what is joined on behind
+    // it. Around a part in its socket its base stays, with what hangs on the base. A unit within
+    // the radius that nothing holds is pushed on its own.
+    const baseU = way && way.given && myGroup ? unitOf.get( myGroup.base ) : null, tree = new Set(), tails = [];
+    for ( const U of units ) if ( U !== me && U.kind !== 'out' && ( U.b || U === baseU ) ) tree.add( U );
+    const grow = () => {
+      for ( ; ; ) {
+        let best = 0, bp = null, bq = null;
+        for ( const Q of units ) {
+          if ( Q === me || Q.kind === 'out' || tree.has( Q ) ) continue;
+          for ( const P of tree ) {
+            let x = link( P, Q );
+            // (where the rule `even` is set, a hold counts for more, up to four times, the more the
+            // unit lies beyond the piece as seen from the selected part: what stands behind a
+            // neighbour goes with that neighbour)
+            if ( x > 0 && this.R.even ) {
+              const r = P.root || P, d = r.b && r.b.a > 0 ? r.b.dir : null, w = d && unit( sub( Q.c, S.c ) );
+              if ( w ) x *= 1 + 3 * Math.max( 0, dot( d, w ) );
+            }
+            if ( x > best ) { best = x; bp = P; bq = Q; }
+          }
+        }
+        if ( ! bq ) return;
+        bq.up = bp; bq.root = bp.root || bp; bp.kids.push( bq ); tree.add( bq ); tails.push( bq );
+      }
+    };
+    grow();
+    for ( const U of weak ) {
+      if ( tree.has( U ) ) continue;
+      U.rank = 1; U.kind = 'near'; U.gap = U.wgap; put( U, U.wgap );
+      U.b = block( U.dir, U.a, false, U ); U.v = U.b.v;
+      tree.add( U );
+      grow();
+    }
+    for ( const Q of tails ) {
+      let r = Q, cut = false;
+      while ( r.up ) { r = r.up; if ( r.cut ) cut = true; }
+      if ( ! r.b || ! ( r.b.a > 0 ) ) continue;
+      // (not across the side plane with a block whose way is set: it stays, with what hangs on it)
+      if ( cut || r.b.fixed && this.crosses( Q.ids, r.b.v ) ) { Q.cut = true; continue; }
+      Q.rank = 2; Q.kind = 'tail';
+      into( Q, r.b );
     }
     const seen = new Map();
     // the members of the selected base leave it along the data's ways: they are not asked against
-    // the base, nor against what they push together (the data vouches for the ways)
-    const kin = ( X, Y ) => ( X === me && Y.kind === 'out' ) || ( Y === me && X.kind === 'out' ) || ( !! X.b && !! Y.b && ( X.b.train && X.b.train === Y.b || Y.b.train && Y.b.train === X.b ) );
+    // the base, nor against each other (neighbours in one row, each along its own axis), nor
+    // against what they push together (the data vouches for the ways)
+    const kin = ( X, Y ) => ( X === me && Y.kind === 'out' ) || ( Y === me && X.kind === 'out' ) || ( X.kind === 'out' && Y.kind === 'out' ) || ( !! X.b && !! Y.b && ( X.b.train && X.b.train === Y.b || Y.b.train && Y.b.train === X.b ) );
     const hit = ( X, Y ) => {
       if ( same( X.v, Y.v ) || kin( X, Y ) ) return false;
       const i = units.indexOf( X ), j = units.indexOf( Y ), k = i < j ? i * 4096 + j : j * 4096 + i, c = seen.get( k );
@@ -904,7 +1126,14 @@ export class SpreadWorld {
       } else if ( ! BY ) {
         const B = BX.train || BX;
         // a unit that stays for good gives way all the same to a block whose way is set
-        if ( Y.ban.has( B ) || Y.anchor && ! B.fixed ) shrink( B ); else into( Y, B );
+        if ( Y.ban.has( B ) || Y.anchor && ! B.fixed ) shrink( B );
+        else {
+          // with what it hangs together with and stands still too, when all of that can go the same way
+          const comp = [ Y ];
+          for ( let i = 0; i < comp.length; i ++ ) for ( const K of [ comp[ i ].up, ...comp[ i ].kids ] ) if ( K && K !== me && ! K.b && ! K.anchor && K.kind !== 'out' && ! K.ban.has( B ) && ! comp.includes( K ) ) comp.push( K );
+          const whole = comp.length > 1 && comp.every( ( U ) => ! this.unitsHit( U, B.v, me, zero ) );
+          for ( const U of whole ? comp : [ Y ] ) if ( ! U.b ) into( U, B );
+        }
       } else {
         // two blocks: the one whose way is set (by the data, or as a way out) is the stronger, then
         // the one that came first. Of the weaker block: a pushed unit changes over to the stronger
@@ -912,13 +1141,31 @@ export class SpreadWorld {
         // own way is not set, and gives way step by step when it is.
         const strong = ( BX.fixed ? 1 : 0 ) >= ( BY.fixed ? 1 : 0 ) ? BX : BY, weak = strong === BX ? BY : BX, W = weak === BY ? Y : X;
         const target = strong.train || strong;
-        if ( weak.lead !== W && ! this.unitsHit( W === Y ? X : Y, ( W === Y ? X : Y ).v, W, zero ) && ! W.ban.has( weak ) ) {
+        // A piece keeps together. Two pieces with no set way that meet through a tail become one
+        // (as two neighbours do, below); a piece with no set way that is met by one whose way is
+        // set goes with it whole, when none of it would run into the selected part there.
+        const tail = weak.lead !== W && W.kind === 'tail';
+        const whole = ! weak.fixed && strong.fixed && target !== weak && units.every( ( U ) => U.b !== weak || ! U.ban.has( target ) && ! this.crosses( U.ids, target.v ) && ! this.unitsHit( U, target.v, me, zero ) );
+        // Two pieces with no set way that go against each other (the neighbours on either side of
+        // the selected part) cannot become one: the tail that was run into changes over to the
+        // piece that ran into it, with what hangs on it (a ray of the foot goes sideways whole).
+        const against = ! weak.fixed && ! strong.fixed && dot( strong.dir, weak.dir ) < - 0.2;
+        const isTail = ( U ) => U.kind === 'tail' && U.b && U.b.lead !== U;
+        const T = against ? ( isTail( W ) ? W : isTail( W === Y ? X : Y ) ? ( W === Y ? X : Y ) : null ) : null;
+        const O = T ? ( T === X ? BY : BX ) : null;
+        if ( T && T.moves < 2 && ! T.ban.has( O ) ) {
+          T.moves ++; T.kind = 'pushed';
+          into( T, O );
+        } else if ( whole ) {
+          for ( const U of units ) if ( U.b === weak ) { U.b = target; U.v = target.v; U.ver ++; }
+          weak.a = 0;
+        } else if ( weak.lead !== W && ! tail && ! this.unitsHit( W === Y ? X : Y, ( W === Y ? X : Y ).v, W, zero ) && ! W.ban.has( weak ) ) {
           // a pushed unit that is clear of the stronger block in its own place goes back there; its
           // old block has to do without it
           W.ban.add( weak ); into( W, null );
-        } else if ( weak.lead !== W ) {
-          if ( ( W.moves < 2 || target.fixed ) && target !== weak && ! W.ban.has( target ) ) { W.moves ++; into( W, target ); } else { into( W, null ); W.anchor = true; }
-        } else if ( weak.fixed ) shrink( weak );
+        } else if ( weak.lead !== W && ! ( tail && ! weak.fixed && ! strong.fixed ) ) {
+          if ( ( W.moves < 2 || target.fixed ) && target !== weak && ! W.ban.has( target ) ) { W.moves ++; if ( W.kind === 'tail' ) W.kind = 'pushed'; into( W, target ); } else { W.anchor = true; into( W, null ); }
+        } else if ( weak.fixed && weak.lead === W ) shrink( weak );
         else if ( ! strong.fixed ) {
           // two neighbours: one block, half way between their directions
           const flat = mid && ( strong.dir[ this.mid.axis ] === 0 || weak.dir[ this.mid.axis ] === 0 || strong.lead && weak.lead && this.twin.get( strong.lead.key ) === weak.lead.key );
@@ -928,6 +1175,7 @@ export class SpreadWorld {
           weak.a = 0;
           if ( flat ) { flatten( weak ); flatten( strong ); }
           sync( strong );
+          sideFix( strong );
         } else for ( const U of units ) if ( U.b === weak ) { U.b = target; U.v = target.v; U.ver ++; }
       }
     }
@@ -935,7 +1183,7 @@ export class SpreadWorld {
     const clear = ( Q ) => { for ( const H of units ) if ( H !== Q && ! kin( H, Q ) && this.unitsHit( H, H.v, Q, Q.v ) ) return false; return true; };
     for ( let again = true, n = 0; again && n < 4; n ++ ) {
       again = false;
-      for ( const Q of units.filter( ( U ) => U.b && U.b.lead !== U && U.joined ).sort( ( a, b ) => b.joined - a.joined ) ) {
+      for ( const Q of units.filter( ( U ) => U.b && U.b.lead !== U && U.joined && ! U.up && ! U.kids.length ).sort( ( a, b ) => b.joined - a.joined ) ) {
         const was = Q.v, B = Q.b;
         Q.v = [ 0, 0, 0 ]; Q.b = null;
         if ( clear( Q ) ) { Q.kind = null; Q.rank = Infinity; again = true; } else { Q.v = was; Q.b = B; }
@@ -965,8 +1213,8 @@ export class SpreadWorld {
       }
       // a mirrored pair that was only pushed, and is clear at home now, goes home together
       for ( const U of units ) {
-        const tk = U.kind === 'pushed' && ! still( U.v ) && this.twin.get( U.key ), W = tk && unitOf.get( tk );
-        if ( ! W || W === U || W.key !== tk || W.kind !== 'pushed' ) continue;
+        const tk = U.kind === 'pushed' && ! still( U.v ) && ! U.up && ! U.kids.length && this.twin.get( U.key ), W = tk && unitOf.get( tk );
+        if ( ! W || W === U || W.key !== tk || W.kind !== 'pushed' || W.up || W.kids.length ) continue;
         const a0 = U.v, b0 = W.v;
         U.v = [ 0, 0, 0 ]; W.v = [ 0, 0, 0 ];
         if ( clear( U ) && clear( W ) ) { U.kind = W.kind = null; U.rank = W.rank = Infinity; } else { U.v = a0; W.v = b0; }
@@ -1002,9 +1250,11 @@ export class SpreadWorld {
     // nothing moved) when one of them would run into the selected part, or is a member that left
     // the selected base.
     const push = ( Q, more ) => {
-      const d = mul( way.dir, more ), plus = ( U ) => [ U.v[ 0 ] + d[ 0 ], U.v[ 1 ] + d[ 1 ], U.v[ 2 ] + d[ 2 ] ];
+      const d = gives ? mul( gives, Math.ceil( more / dot( gives, way.dir ) / step - 1e-9 ) * step ) : mul( way.dir, more ), plus = ( U ) => [ U.v[ 0 ] + d[ 0 ], U.v[ 1 ] + d[ 1 ], U.v[ 2 ] + d[ 2 ] ];
       const go = [ Q ], tk = mid && this.twin.get( Q.key ), W = tk && unitOf.get( tk );
       if ( W && W !== Q && W.key === tk ) go.push( W );
+      // (a piece goes whole: what moves as one with any of them)
+      for ( const X of go.slice() ) if ( X.b ) for ( const U of units ) if ( U.b === X.b && U !== me && ! go.includes( U ) && same( U.v, X.v ) ) go.push( U );
       for ( let i = 0; i < go.length; i ++ ) {
         const X = go[ i ], vx = plus( X );
         if ( X.kind === 'out' || this.crosses( X.ids, vx ) || this.unitsHit( X, vx, me, zero ) ) return false;
@@ -1036,7 +1286,7 @@ export class SpreadWorld {
         for ( let again = true, n = 0; again && n < 3; n ++ ) {
           again = false;
           for ( const Q of units ) {
-            if ( Q === me || Q.kind !== 'pushed' || still( Q.v ) ) continue;
+            if ( Q === me || Q.kind !== 'pushed' || still( Q.v ) || Q.up || Q.kids.length ) continue;
             const was = Q.v;
             Q.v = [ 0, 0, 0 ];
             if ( clear( Q ) && ! inWay( Q ) ) { Q.kind = null; Q.rank = Infinity; Q.b = null; again = true; } else Q.v = was;
@@ -1058,8 +1308,30 @@ export class SpreadWorld {
       if ( U === me || still( U.v ) ) continue;
       for ( const k of U.ids ) { to.set( k, U.v.slice() ); kind.set( k, U.kind ); }
     }
-    return { sel, to, kind, units: units.filter( ( U ) => U !== me ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: U.rank, wall: !! U.wall } ) ), rails,
-      boxed: ! rails.length, way: way ? { dir: way.dir, given: !! way.given, blockers } : null, hidden: hid, wide, stops, pushes, left, rounds };
+    // The anchor. Where a socket is opened (a tooth is selected, or the base of teeth), the piece
+    // that had to make room may be most of the region (the whole cranium above a lower tooth): then
+    // that piece is the one that stays, and everything else, the selected part too, goes the other
+    // way instead (shift: what the page adds to every part; the plan itself stays as worked out
+    // around a selected part that does not move).
+    let shift = null;
+    // (what was carried off by the piece that makes room was pushed by it, whatever it hung on before)
+    if ( room ) for ( const U of units ) if ( U.b === room && U.kind === 'tail' && units.some( ( O ) => O.kind === 'out' && this.unitsHit( O, O.v, U, zero ) ) ) U.kind = 'pushed';
+    if ( room && room.a > 0 ) {
+      // (where it stands in the end: a last push may have sent it further)
+      let H = null, w = 0;
+      for ( const U of units ) if ( U !== me && U.b === room && ! still( U.v ) && ( ! H || weigh( U ) > weigh( H ) ) ) H = U;
+      if ( H ) for ( const U of units ) if ( U !== me && same( U.v, H.v ) ) w += weigh( U );
+      if ( H && w > 0.5 * total ) shift = mul( H.v, - 1 );
+    }
+    // The pull: a part in its socket comes out along its way as far as takes it out of its base
+    // (the page slides it there on its rail).
+    let pull = 0;
+    if ( way && way.given && myGroup && rails.length && rails[ 0 ].dir.every( ( x, k ) => x === way.dir[ k ] ) ) {
+      const x = this.exit( sel, myGroup.base, way.dir, pullMost );
+      if ( x > 0 ) pull = Math.min( rails[ 0 ].len, x + this.R.popClear );
+    }
+    return { sel, to, kind, units: units.filter( ( U ) => U !== me ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: U.rank, wall: !! U.wall, far: U.wgap !== undefined && U.rank === 1 } ) ), rails,
+      boxed: ! rails.length, way: way ? { dir: way.dir, given: !! way.given, blockers } : null, hidden: hid, wide, stops, pushes, left, rounds, shift, pull };
     };
     // one direction after another until one gives a rail; with none, the plain spread
     let got = null, tried = 0;

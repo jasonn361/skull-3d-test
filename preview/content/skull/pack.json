@@ -1,1 +1,0 @@
-{"version":1,"id":"skull","section":"skull","label":{"vi":"Xương đầu mặt","en":"Skull"},"files":{"tree":"tree.json","cards":"cards.json","facts":"facts.json","tips":"tips.json","entities":"entities.json","relations":"relations.json"},"features":{"relations":true},"models":{"manifest":"models/manifest.json"}}

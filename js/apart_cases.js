@@ -281,16 +281,16 @@ export async function runApartCases( app, h ) {
       // a row along x: S (the selected part, a cube of 20 mm), N half a millimetre from it, P 2 mm
       // behind N, Q 14 mm behind P, and F 30 mm away on the other side.
       //   gap = 0.5 x half the diagonal of the smaller box = 0.5 x 0.5 x sqrt( 3 ) x 20 = 8.660 mm
-      //   N leaves S by 8.660 mm along x; it would run into P, so P goes with it; Q (14 mm away)
-      //   and F (touching nothing) stay.
+      //   N leaves S by 8.660 mm along x; P stands within a cube of N (they touch), so it hangs
+      //   on N and goes with it as one piece (its tail); Q (14 mm away) and F (touching nothing) stay.
       //   rail = 1.2 x 17.32 = 20.785 mm, in a direction with nothing in it up to the edge.
       const row = [ box( 'S', - 10, 10, - 10, 10, - 10, 10 ), box( 'N', 10.5, 30.5, - 10, 10, - 10, 10 ), box( 'P', 32.5, 52.5, - 10, 10, - 10, 10 ), box( 'Q', 66.5, 86.5, - 10, 10, - 10, 10 ), box( 'F', - 60, - 40, - 10, 10, - 10, 10 ) ];
       const W1 = world( row, null ), p1 = W1.plan( 'S' );
       const end1 = p1.rails[ 0 ] ? p1.rails[ 0 ].dir.map( ( x ) => x * p1.rails[ 0 ].len ) : [ 0, 0, 0 ];
       const clear1 = [ 'N', 'P', 'Q', 'F' ].map( ( k ) => { const u = p1.to.get( k ) || [ 0, 0, 0 ]; return overlap( W1.solid( 'S' ), W1.solid( k ), end1[ 0 ] - u[ 0 ], end1[ 1 ] - u[ 1 ], end1[ 2 ] - u[ 2 ] ); } );
       f.row = { moved: [ ...p1.to.keys() ].sort(), N: vmm( p1, 'N' ), P: vmm( p1, 'P' ), kinds: [ p1.kind.get( 'N' ), p1.kind.get( 'P' ) ], rails: p1.rails.map( ( r ) => [ r.dir.map( r6 ), mm( r.len ) ] ), boxed: p1.boxed, left: p1.left, atRailEnd: clear1 };
-      check( 'apart: made-up row: only the part that touches the selected one (8.660 mm away from it, the gap worked out by hand) and the part it would run into move; the part 14 mm further and the part on the far side stay; the rail is 20.785 mm long, leads away from them and ends clear of every part',
-        J( f.row.moved ) === J( [ 'N', 'P' ] ) && J( f.row.N ) === J( [ 8.66, 0, 0 ] ) && J( f.row.P ) === J( [ 8.66, 0, 0 ] ) && J( f.row.kinds ) === J( [ 'near', 'pushed' ] ) && ! p1.boxed && ! p1.left.length
+      check( 'apart: made-up row: only the part that touches the selected one (8.660 mm away from it, the gap worked out by hand) and the part that hangs on it (its tail, by the very same offset) move; the part 14 mm further and the part on the far side stay; the rail is 20.785 mm long, leads away from them and ends clear of every part',
+        J( f.row.moved ) === J( [ 'N', 'P' ] ) && J( f.row.N ) === J( [ 8.66, 0, 0 ] ) && J( f.row.P ) === J( [ 8.66, 0, 0 ] ) && J( f.row.kinds ) === J( [ 'near', 'tail' ] ) && ! p1.boxed && ! p1.left.length
         && p1.rails.length >= 1 && p1.rails.length <= 2 && Math.abs( p1.rails[ 0 ].len - 0.0207846 ) < 1e-6 && p1.rails[ 0 ].dir[ 0 ] <= 0 && clear1.every( ( x ) => x === 0 ), J( f.row ) );
 
       // closed in: the same cube inside six plates (4 mm thick, half a millimetre away, the box
@@ -371,7 +371,9 @@ export async function runApartCases( app, h ) {
     const ptsOf = new Map();
     const pts = ( id ) => { if ( ! ptsOf.has( id ) ) ptsOf.set( id, samplePts( id, 200 ) ); return ptsOf.get( id ); };
     // the plan around a part, without switching the spread on
-    const planOf = ( id ) => { const to = v._apartTargets( id ); return { to, plan: v._ap.plan, kind: v._ap.paths }; };
+    // (the offsets as the plan has them, around a selected part that does not move; what the page
+    // adds for a socket, the anchor's shift and the pull, has its own cases)
+    const planOf = ( id ) => { v._apartTargets( id ); const plan = v._ap.plan; return { to: new Map( [ ...plan.to ].map( ( [ k, x ] ) => [ k, new THREE.Vector3().fromArray( x ) ] ) ), plan, kind: v._ap.paths }; };
     const offOf = ( to, k ) => to.get( k ) || none;
     const rel = new THREE.Vector3();
     // the points of A inside B plus those of B inside A, with A moved by oa and B by ob (rays on
@@ -396,8 +398,12 @@ export async function runApartCases( app, h ) {
     // Around every part:
     //  - nothing is left colliding by the plan's own count;
     //  - a part that moves is one that touches the selected part or, around an enclosed part, one
-    //    of its walls ('near', 'out'), one that stands in its way out ('way'), or one that a moving
-    //    part would run into ('pushed'); every other part has no offset at all;
+    //    of its walls ('near', 'out'), one that stands in its way out ('way'), one that a moving
+    //    part would run into ('pushed'), or one that hangs on a moving part ('tail'); every other
+    //    part has no offset at all;
+    //  - 'tail': the pieces keep together. Every set of parts with one offset is joined by
+    //    contact (the planner's own touching) all the way to a part of it that is not a tail: no
+    //    tail moves with a piece it does not hang on;
     //  - 'near' and 'out': the two surfaces are under 4 mm apart at home, measured here on the
     //    meshes (around a part on the midline the mirror image of such a part counts too); a wall
     //    is only taken around a part whose gap is widened, and at least the share RULES.wall of the
@@ -408,15 +414,24 @@ export async function runApartCases( app, h ) {
     //  - a selected part never has an offset of its own.
     {
       const Wd = v._world(), zero = [ 0, 0, 0 ];
-      const bad = [], counts = {}, far = [], idle = [], thin = [];
-      let worstNear = 0, pushed = 0, near = 0, way = 0, walls = 0;
+      const bad = [], counts = {}, far = [], idle = [], thin = [], loose = [];
+      let worstNear = 0, pushed = 0, near = 0, way = 0, walls = 0, tails = 0, most = 0;
       for ( const id of allIds ) {
         const { to, plan, kind } = planOf( id );
         counts[ id ] = to.size;
         if ( plan.left.length ) bad.push( id + ': left ' + J( plan.left.slice( 0, 3 ) ) );
         if ( to.has( id ) ) bad.push( id + ': the selected part moves' );
-        for ( const [ k ] of to ) if ( ! [ 'near', 'out', 'way', 'pushed' ].includes( kind.get( k ) ) ) bad.push( id + '>' + k + ': moves as ' + kind.get( k ) );
+        for ( const [ k ] of to ) if ( ! [ 'near', 'out', 'way', 'pushed', 'tail' ].includes( kind.get( k ) ) ) bad.push( id + '>' + k + ': moves as ' + kind.get( k ) );
         const units = plan.units.filter( ( U ) => U.v.some( ( x ) => x !== 0 ) );
+        // the pieces: by offset; from the parts that are no tails, through contact, every tail is reached
+        const pieces = new Map();
+        for ( const U of units ) { const key = U.v.map( ( x ) => x.toFixed( 6 ) ).join(); if ( ! pieces.has( key ) ) pieces.set( key, [] ); pieces.get( key ).push( U ); }
+        most = Math.max( most, [ ...pieces.values() ].filter( ( P ) => P.some( ( U ) => U.kind !== 'out' ) ).length );
+        for ( const P of pieces.values() ) {
+          const inP = new Set( P.flatMap( ( U ) => U.ids ) ), seen = new Set( P.filter( ( U ) => U.kind !== 'tail' ).flatMap( ( U ) => U.ids ) ), q = [ ...seen ];
+          while ( q.length ) for ( const n of Wd.near( q.pop() ) ) if ( inP.has( n ) && ! seen.has( n ) ) { seen.add( n ); q.push( n ); }
+          for ( const U of P ) if ( U.kind === 'tail' ) { tails ++; if ( ! U.ids.some( ( k ) => seen.has( k ) ) ) loose.push( id + '>' + U.key ); }
+        }
         const me = { ids: [ id ], v: zero };
         const share = new Map( Wd.walls( id ) ), rail = plan.rails[ 0 ];
         for ( const U of units ) {
@@ -431,7 +446,8 @@ export async function runApartCases( app, h ) {
             let d = reach( U.ids );
             if ( d > 0.004 && TU ) d = Math.min( d, reach( TU.ids ) );
             if ( d > worstNear ) worstNear = d;
-            if ( d > 0.004 ) far.push( id + '>' + U.key + ' ' + mm( d ) );
+            // (a unit that does not touch but lies within the radius, pushed on its own: up to the radius)
+            if ( d > ( U.far ? RULES.radMax + 0.002 : 0.004 ) ) far.push( id + '>' + U.key + ' ' + mm( d ) );
           } else if ( U.kind === 'pushed' ) {
             pushed ++;
             // (around a part on the midline a unit may move only to mirror its twin)
@@ -442,36 +458,38 @@ export async function runApartCases( app, h ) {
           } else if ( U.kind === 'way' ) way ++;
         }
       }
-      const f = o.local = { level: v.level, moved: counts, units: { near, walls, way, pushed }, worstNearMm: mm( worstNear ), far, thin, idle: idle.slice( 0, 12 ), idleCount: idle.length, bad: bad.slice( 0, 12 ),
-        fewest: Math.min( ...Object.values( counts ) ), most: Math.max( ...Object.values( counts ) ) };
-      check( 'apart: around every part only these parts move: those that touch it (surfaces under 4 mm apart, measured on the meshes), around an enclosed part its walls too (the parts its lines meet first), those that stand in its way out, and those a moving part or the part on its rail would run into (put back alone, each of them is run into); the plan leaves no collision and the selected part has no offset',
-        ! bad.length && ! far.length && ! thin.length && ! idle.length && near > 60 && pushed > 20 && ( ! allIds.includes( 'vomer' ) || walls > 0 ), J( f ).slice( 0, 1800 ) );
+      const f = o.local = { level: v.level, units: { near, walls, way, pushed, tails }, mostPieces: most, worstNearMm: mm( worstNear ), far, thin, idle: idle.slice( 0, 12 ), idleCount: idle.length, loose: loose.slice( 0, 12 ), looseCount: loose.length, bad: bad.slice( 0, 12 ),
+        fewest: Math.min( ...Object.values( counts ) ), most: Math.max( ...Object.values( counts ) ), moved: counts };
+      check( 'apart: around every part only these parts move: those that touch it (surfaces under 4 mm apart, measured on the meshes), around an enclosed part its walls too (the parts its lines meet first), those that stand in its way out, those a moving part or the part on its rail would run into (put back alone, each of them is run into), and those that hang on one of these (its tails): every piece that moves is joined by contact right up to such a part, in 12 pieces at most; the plan leaves no collision and the selected part has no offset',
+        ! bad.length && ! far.length && ! thin.length && ! idle.length && ! loose.length && near > 60 && tails > 200 && most <= 12 && ( ! allIds.includes( 'vomer' ) || walls > 0 ), J( f ).slice( 0, 1800 ) );
     }
 
     // ---- the rest of the model keeps together ----
-    // The selected part never moves, so what touches it steps back and takes along what it would
-    // run into. That rest is not pulled apart: around every part the parts that move without
-    // touching it do so in a few blocks (at most 8 different offsets, whatever their number), and
-    // no part moves further than the gap (10 mm x the factor of an enclosed part, 30 mm at most),
-    // or than the rail's length and 2 mm to spare (26 mm) where a way out had to be cleared, and
-    // once more that where the way needed its last push. Around the smallest spreads only a
-    // handful move.
+    // What touches the selected part steps back and takes along what hangs on it. That rest is not
+    // pulled apart: around every part all that moves (but the teeth coming out of a selected jaw,
+    // each along its own way) does so in a few pieces (at most 12 different offsets, whatever the
+    // number of parts), and no part moves further than the gap (10 mm x the factor of an enclosed
+    // part, 30 mm at most), or than the rail's length and 2 mm to spare (26 mm) where a way out
+    // had to be cleared, and once more that where the way needed its last push. Where a socket is
+    // opened (a tooth, a jaw with its teeth) what makes room goes straight along the up axis, up
+    // to twice as far as along the slanted way itself: 52 mm at most. Around a part that touches
+    // little, nothing or only a handful of parts move.
     {
       const rows = {}, wrong = [];
       let most = 0, fewest = Infinity, mostBlocks = 0, furthest = 0;
       for ( const id of allIds ) {
         const { to, plan, kind } = planOf( id );
-        const blocks = new Set(), cleared = !! ( plan.way && plan.way.blockers.length );
+        const blocks = new Set(), cleared = !! ( plan.way && plan.way.blockers.length ), socket = !! ( plan.way && plan.way.given ) || [ ...kind.values() ].includes( 'out' );
         let far = 0;
-        for ( const [ k, x ] of to ) { far = Math.max( far, x.length() ); if ( kind.get( k ) === 'pushed' ) blocks.add( x.toArray().map( ( n ) => n.toFixed( 6 ) ).join() ); }
+        for ( const [ k, x ] of to ) { far = Math.max( far, x.length() ); if ( kind.get( k ) !== 'out' ) blocks.add( x.toArray().map( ( n ) => n.toFixed( 6 ) ).join() ); }
         rows[ id ] = [ to.size, blocks.size, mm( far ) ];
         most = Math.max( most, to.size ); fewest = Math.min( fewest, to.size ); mostBlocks = Math.max( mostBlocks, blocks.size ); furthest = Math.max( furthest, far );
-        const limit = Math.max( 0.010 * plan.wide, cleared ? 0.026 : 0 ) + ( plan.pushes.length ? 0.026 : 0 );
-        if ( blocks.size > 8 || far > limit + 1e-6 || plan.wide > RULES.wide + 1e-9 ) wrong.push( id + ' ' + J( rows[ id ] ) + ' limit ' + mm( limit ) );
+        const limit = socket ? 0.052 : Math.max( 0.010 * plan.wide, cleared ? 0.026 : 0 ) + ( plan.pushes.length ? 0.026 : 0 );
+        if ( blocks.size > 12 || far > limit + 1e-6 || plan.wide > RULES.wide + 1e-9 ) wrong.push( id + ' ' + J( rows[ id ] ) + ' limit ' + mm( limit ) );
       }
       o.together = { most, fewest, mostBlocks, furthestMm: mm( furthest ), wrong, rows };
-      check( 'apart: the rest of the model keeps together: around every part the parts that only make room move in 8 blocks or fewer, and no part moves further than the gap (10 mm, up to three times that around an enclosed part), or 26 mm where a way out is cleared, and 26 mm more where the way needed its last push; some spreads move 5 parts or fewer, none moves every part',
-        ! wrong.length && fewest <= 5 && most < allIds.length - 1, J( o.together ).slice( 0, 1800 ) );
+      check( 'apart: the rest of the model keeps together: around every part all that moves (but teeth on their own ways out of a selected jaw) does so in 12 pieces or fewer, and no part moves further than the gap (10 mm, up to three times that around an enclosed part), or 26 mm where a way out is cleared, and 26 mm more where the way needed its last push, or 52 mm where a socket is opened; some spreads move 5 parts or fewer',
+        ! wrong.length && fewest <= 5 && mostBlocks >= 2, J( o.together ).slice( 0, 1800 ) );
     }
 
     // ---- no part ends inside another (measured on the meshes, not with the planner's cubes) ----
@@ -540,26 +558,40 @@ export async function runApartCases( app, h ) {
     // the plan says which). By hand, from the manifest's boxes, around parts that lie open:
     //   frontal_bone (half diagonal 88 mm) and nasal_bone_r (19.3206 mm): 9.660 mm;
     //   temporal_bone_l (68 mm) and zygomatic_bone_l (36.942 mm): 18.5 mm -> 10 mm;
-    //   mandible and tooth_36 (13.5422 mm): 6.771 mm.
+    //   mandible and tooth_36: a member in its socket comes right out of its base instead: as far
+    //   as takes it out (the planner's exit, in 2 mm steps) and 2 mm more, never less than the gap
+    //   (6.771 mm); side by side neighbours that share a way go equally far.
     // A unit goes less far only where it would run into something, and further only where it
-    // stands in the way out or was sent on by the last push.
+    // stands in the way out, was sent on by the last push, or (around a base whose members come
+    // out) went along with what makes room for them.
     {
       const want = ( a, b ) => THREE.MathUtils.clamp( 0.5 * Math.min( halfDiag( a ), halfDiag( b ) ), 0.004, 0.010 );
-      let exact = 0, less = 0, more = 0, smallest = Infinity, all = 0, widened = 0, widest = 1;
-      const over = [], factors = {};
+      let exact = 0, less = 0, more = 0, smallest = Infinity, all = 0, widened = 0, widest = 1, outs = 0;
+      const over = [], factors = {}, short = [];
       for ( const id of allIds ) {
         const { plan } = planOf( id );
         if ( plan.wide > 1 ) { widened ++; factors[ id ] = [ r6( plan.hidden ), r6( plan.wide ) ]; widest = Math.max( widest, plan.wide ); }
         const wantWide = 1 + ( RULES.wide - 1 ) * THREE.MathUtils.clamp( ( plan.hidden - RULES.hide0 ) / ( RULES.hide1 - RULES.hide0 ), 0, 1 );
         if ( Math.abs( plan.wide - wantWide ) > 1e-9 ) over.push( id + ': factor ' + plan.wide + ' for ' + plan.hidden );
-        const plain = ! ( plan.way && plan.way.blockers.length ) && ! plan.pushes.length;
+        const sockets = plan.units.some( ( U ) => U.kind === 'out' );
+        const plain = ! ( plan.way && plan.way.blockers.length ) && ! plan.pushes.length && ! sockets;
+        const Wg = v._world();
         for ( const U of plan.units ) {
           if ( U.kind !== 'near' && U.kind !== 'out' ) continue;
           const d = Math.hypot( ...U.v );
           if ( d === 0 ) continue;
           all ++;
-          const w = Math.round( plan.wide * want( id, U.key ) * 1e6 ) / 1e6;
-          if ( Math.abs( d - w ) < 1e-9 ) exact ++; else if ( d < w ) less ++; else { more ++; if ( plain && d > 0.010 * plan.wide + 1e-9 ) over.push( id + '>' + U.key + ' ' + mm( d ) ); }
+          let w = Math.round( plan.wide * want( id, U.key ) * 1e6 ) / 1e6;
+          if ( U.kind === 'out' ) {
+            // out of its socket: its own exit and 2 mm, or as far as a neighbour that goes the same way
+            const x = Wg.exit( U.key, id, outOf( U.key ).toArray(), 0.03 );
+            w = Math.max( w, x > 0 ? x + RULES.popClear : 0 );
+            if ( d + 1e-9 < w ) short.push( id + '>' + U.key + ' ' + mm( d ) + ' < ' + mm( w ) );
+            if ( d > 0.03 + RULES.popClear + 1e-9 ) over.push( id + '>' + U.key + ' ' + mm( d ) );
+            outs ++;
+            if ( Math.abs( d - w ) < 1e-9 ) exact ++; else more ++;
+          } else if ( U.far ) { if ( d > w + 1e-9 ) over.push( id + '>' + U.key + ' ' + mm( d ) ); less ++; }
+          else if ( Math.abs( d - w ) < 1e-9 ) exact ++; else if ( d < w ) less ++; else { more ++; if ( plain && d > 0.010 * plan.wide + 1e-9 ) over.push( id + '>' + U.key + ' ' + mm( d ) ); }
           smallest = Math.min( smallest, d );
         }
       }
@@ -569,9 +601,9 @@ export async function runApartCases( app, h ) {
         hand.tooth = mm( offOf( planOf( 'mandible' ).to, 'tooth_36' ).length() );
         hand.factors = [ 'frontal_bone', 'temporal_bone_l', 'mandible' ].map( ( k ) => planOf( k ).plan.wide );
       }
-      o.gap = { units: all, exact, less, more, over, smallestMm: mm( smallest ), hand, widened, widest: r6( widest ), factors };
-      check( 'apart: the gap: a part that touches the selected one leaves it by half the half-diagonal of the smaller box, between 4 and 10 mm (by hand: nasal around the frontal 9.660 mm, zygomatic around a temporal 10 mm, a lower molar out of the mandible 6.771 mm), times the selected part\'s factor: 1 for a part that lies open, more for an enclosed one, 3 at most, by the rule from how enclosed it is; most take exactly that, none more unless it stands in the way out',
-        all > 60 && exact >= all * 0.5 && ! over.length && ( ! hand.factors || ( hand.zygomatic === 10 && hand.nasal === 9.66 && hand.tooth === 6.771 && hand.factors.every( ( x ) => x === 1 ) ) )
+      o.gap = { units: all, exact, less, more, outs, over, short, smallestMm: mm( smallest ), hand, widened, widest: r6( widest ), factors };
+      check( 'apart: the gap: a part that touches the selected one leaves it by half the half-diagonal of the smaller box, between 4 and 10 mm (by hand: nasal around the frontal 9.660 mm, zygomatic around a temporal 10 mm), times the selected part\'s factor: 1 for a part that lies open, more for an enclosed one, 3 at most, by the rule from how enclosed it is; most take exactly that, none more unless it stands in the way out or goes with what makes room for a jaw\'s teeth; a tooth leaves its selected jaw by no less than takes it right out of the bone and 2 mm (a lower molar: 12 mm or more, where the gap alone was 6.771 mm), none by more than 32 mm',
+        all > 60 && exact >= all * 0.4 && ! over.length && ! short.length && ( ! groups.length || outs >= 20 ) && ( ! hand.factors || ( hand.zygomatic === 10 && hand.nasal === 9.66 && hand.tooth >= 12 && hand.factors.every( ( x ) => x === 1 ) ) )
         && ( ! allIds.includes( 'vomer' ) || ( widened >= 4 && widest > 2 && factors.vomer && factors.vomer[ 1 ] > 1.5 ) ), J( o.gap ) );
     }
 
@@ -593,9 +625,13 @@ export async function runApartCases( app, h ) {
 
       // (2) the base selected: each member leaves along the data's way out (the tooth's long axis:
       // within 15 degrees of the axis found here another way, from the middle of the half of its
-      // points towards the root to the middle of the half towards the crown), and gains no points
-      // inside the base, 0.3 mm under the surface (limit 3 %)
-      const DEEP = 0.0003, rows = {}, fails = [], offAxis = [], stay = [];
+      // points towards the root to the middle of the half towards the crown; side by side
+      // neighbours whose ways lean together take the mean of their ways, still within 15 degrees
+      // of each one's own), gains no points inside the base, 0.3 mm under the surface (limit 3 %),
+      // and comes right out of its socket: where it ends, none of it is in the base any more (the
+      // planner's cubes: two at most), so the whole root shows
+      const DEEP = 0.0003, rows = {}, fails = [], offAxis = [], stay = [], inSocket = [];
+      let onAxis = 0;
       for ( const g of groups ) {
         const { to, kind } = planOf( g.base );
         rows[ g.base ] = [];
@@ -608,18 +644,26 @@ export async function runApartCases( app, h ) {
           q.forEach( ( p, i ) => ( i < half ? lo : hi ).add( p ) );
           const rough = THREE.MathUtils.radToDeg( hi.divideScalar( q.length - half ).sub( lo.divideScalar( half ) ).normalize().angleTo( want ) );
           const before = insideCount( pts( k ), g.base, none, DEEP ), after = insideCount( pts( k ), g.base, a, DEEP );
-          if ( kind.get( k ) !== 'out' || ang > 1e-3 || rough > 15 ) offAxis.push( k + ' ' + kind.get( k ) + ' ' + ang.toFixed( 3 ) + ' ' + rough.toFixed( 1 ) );
+          if ( kind.get( k ) !== 'out' || ang > 15 || rough > 15 ) offAxis.push( k + ' ' + kind.get( k ) + ' ' + ang.toFixed( 3 ) + ' ' + rough.toFixed( 1 ) );
+          if ( ang <= 1e-3 ) onAxis ++;
           if ( after > before + Math.ceil( 0.03 * pts( k ).length ) ) fails.push( k + ' ' + before + '>' + after );
+          const Wo = v._world(), still = overlap( Wo.solid( k ), Wo.solid( g.base ), a.x, a.y, a.z );
+          if ( still > 2 ) inSocket.push( k + ' ' + still );
           rows[ g.base ].push( [ k, mm( a.length() ), + rough.toFixed( 1 ), before, after ] );
         }
       }
-      o.unitsOut = { level: v.level, fails, offAxis, stay, rows };
-      check( 'apart: a base selected: each of its members leaves it along its own way out from the data (a tooth along its long axis, checked against the axis found from its points) and ends with no more points inside the base than it began with',
-        ! fails.length && ! offAxis.length && stay.length <= 2 && Object.values( rows ).reduce( ( n, r ) => n + r.length, 0 ) >= members.length - 2, J( o.unitsOut ).slice( 0, 1800 ) );
+      o.unitsOut = { level: v.level, fails, offAxis, stay, inSocket, onAxis, rows };
+      check( 'apart: a base selected: each of its members leaves it along its own way out from the data (a tooth along its long axis, checked against the axis found from its points; most exactly, side by side neighbours along the mean of theirs, within 15 degrees), ends with no more points inside the base than it began with, and stands right out of its socket (none of it in the base any more)',
+        ! fails.length && ! offAxis.length && ! stay.length && ! inSocket.length && onAxis >= members.length * 0.5 && Object.values( rows ).reduce( ( n, r ) => n + r.length, 0 ) >= members.length - 2, J( o.unitsOut ).slice( 0, 1800 ) );
 
       // (3) a member selected: its own base does not leave it (it comes out along its rail), the
-      // first rail is the data's way out, and whatever moves stands in that way
-      const wrong = [], noRail = [];
+      // first rail is the data's way out, and whatever moves stands in that way. The plan's pull
+      // takes it right out of its base along that rail (none of it in the base any more, 2 mm to
+      // spare, within the rail), and on the page it stands there at once: at its rest place (the
+      // anchor's shift, none for an upper tooth) and the pull along its way, its base at the rest
+      // place, the rail's state saying so, nothing noted as moved by hand
+      const wrong = [], noRail = [], pulls = [];
+      let shifted = 0;
       for ( const k of members ) {
         const want = outOf( k );
         if ( ! want ) continue;
@@ -628,17 +672,28 @@ export async function runApartCases( app, h ) {
         if ( [ ...kind.values() ].some( ( x ) => x === 'near' || x === 'out' ) ) wrong.push( k + ': a part leaves by the gap' );
         if ( ! plan.way || ! plan.way.given || new THREE.Vector3().fromArray( plan.way.dir ).angleTo( want ) > 1e-6 ) wrong.push( k + ': way' );
         if ( ! plan.rails.length ) noRail.push( k ); else if ( new THREE.Vector3().fromArray( plan.rails[ 0 ].dir ).angleTo( want ) > 1e-6 ) wrong.push( k + ': rail' );
+        if ( ! plan.rails.length ) continue;
+        const Wm = v._world(), pd = want.clone().multiplyScalar( plan.pull || 0 );
+        if ( ! ( plan.pull >= 0.006 ) || plan.pull > plan.rails[ 0 ].len + 1e-9 ) wrong.push( k + ': pull ' + mm( plan.pull || 0 ) );
+        else if ( plan.pull < plan.rails[ 0 ].len - 1e-9 && overlap( Wm.solid( k ), Wm.solid( baseOf.get( k ) ), pd.x, pd.y, pd.z ) > 2 ) wrong.push( k + ': still in its socket' );
+        // on the page
+        const page = v._apartTargets( k ), rest = v._ap.rest.clone(), at = page.get( k ) || none, b = page.get( baseOf.get( k ) ) || none;
+        if ( at.distanceTo( rest.clone().add( pd ) ) > 1e-9 || b.distanceTo( rest ) > 1e-9 || ! v._ap.back || v._ap.backId !== k || Math.abs( v._ap.back[ 0 ] - plan.pull ) > 1e-12 || v._ap.handAt.size ) wrong.push( k + ': on the page' );
+        if ( ( plan.shift ? new THREE.Vector3().fromArray( plan.shift ) : none ).distanceTo( rest ) > 1e-12 ) wrong.push( k + ': rest' );
+        pulls.push( mm( plan.pull || 0 ) );
+        if ( plan.shift ) shifted ++;
       }
-      o.memberSelected = { wrong: wrong.slice( 0, 12 ), noRail };
-      check( 'apart: a member selected (a tooth): its base stays, nothing leaves by the gap, its way out and its first rail are the data\'s; every member has room to come out',
-        ! wrong.length && ! noRail.length, J( o.memberSelected ) );
+      o.memberSelected = { wrong: wrong.slice( 0, 12 ), noRail, pullsMm: pulls, shifted };
+      check( 'apart: a member selected (a tooth): its base stays, nothing leaves by the gap, its way out and its first rail are the data\'s; every member has room to come out, and comes out: pulled along its own axis right out of its socket (6 mm or more, within its rail), standing there at once on the page with its base at its rest place',
+        ! wrong.length && ! noRail.length && pulls.length >= members.length - 2 && Math.min( ...pulls ) >= 6, J( o.memberSelected ) );
     }
 
     // ---- what stands in the way out moves as a whole ----
     // The members whose way out runs into another unit (an upper tooth: the lower jaw with all its
     // teeth stands under it). Around each of them:
-    //  - every part of the unit in the way has one and the same offset, along the way out (the
-    //    mandible keeps its teeth);
+    //  - every part of the unit in the way has one and the same offset (the mandible keeps its
+    //    teeth), straight along the region's up axis (the jaws open; not along the tooth's slant),
+    //    the same way round as the way out;
     //  - sliding the part along its rail, a third at a time, puts none of its points inside any
     //    part of that unit, nor any of theirs inside it;
     //  - with that unit left at home the same slide does (so it had to move).
@@ -654,8 +709,9 @@ export async function runApartCases( app, h ) {
           if ( ! g || U.ids.length < 2 ) continue; // a unit of one part
           tried ++;
           const off = offOf( to, key );
+          const upAxis = new THREE.Vector3( 0, 0, 0 ).setComponent( Math.max( 0, [ 'X', 'Y', 'Z' ].indexOf( manifest.up ) ), 1 );
           const whole = U.ids.length === g.members.length + 1 && U.ids.every( ( x ) => offOf( to, x ).equals( off ) && kind.get( x ) === 'way' ) && off.length() > 0
-            && off.clone().normalize().angleTo( dir ) < 1e-5;
+            && off.clone().normalize().angleTo( dir ) < Math.PI / 3 + 1e-5 && Math.abs( Math.abs( off.clone().normalize().dot( upAxis ) ) - 1 ) < 1e-9;
           let moved = 0, home = 0;
           const slide = new THREE.Vector3();
           for ( const s of [ 1 / 3, 2 / 3, 1 ] ) {
@@ -672,7 +728,7 @@ export async function runApartCases( app, h ) {
       }
       const molars = [ 'tooth_16', 'tooth_17', 'tooth_26', 'tooth_27' ].filter( ( k ) => allIds.includes( k ) );
       o.wayUnit = { tried, needed, wrong, rows };
-      check( 'apart: a part\'s way out is cleared by the whole unit that stands in it: around each upper tooth the mandible and all its teeth move together, by one offset along the way out, and the tooth slides its whole rail without a point inside any of them; left at home, they would be in its way',
+      check( 'apart: a part\'s way out is cleared by the whole unit that stands in it: around each upper tooth the mandible and all its teeth move together, by one offset straight along the up axis (the jaws open), and the tooth slides its whole rail without a point inside any of them; left at home, they would be in its way',
         tried >= 8 && ! wrong.length && needed >= tried * 0.5 && molars.every( ( k ) => rows[ k + '>mandible' ] && rows[ k + '>mandible' ].parts === 15 && rows[ k + '>mandible' ].insideAtHome > 0 && rows[ k + '>mandible' ].railMm >= 10 ), J( o.wayUnit ).slice( 0, 1800 ) );
     }
     clean();
@@ -686,9 +742,12 @@ export async function runApartCases( app, h ) {
     //  - a slide to under half a millimetre is home exactly (no offset, the identity), "back in
     //    place" too; while out on one rail the other rails refuse.
     // Every part has a rail: none is listed as without one.
+    // All of it from the part's rest place: home, but for a part that goes with the anchor's shift
+    // (a lower tooth, the mandible: the cranium stays), which rests where the shift puts it. A
+    // tooth starts pulled out along its first rail; the slides below take it from there.
     {
       const fails = [], wrong = [], none0 = [], lens = {}, homeIn = new Map();
-      let railsAll = 0, most = 0, railEvents = 0;
+      let railsAll = 0, most = 0, railEvents = 0, pulled = 0, rested = 0;
       let counting = true;
       v.on( 'rails', () => { if ( counting ) railEvents ++; } );
       for ( const id of allIds ) {
@@ -699,16 +758,18 @@ export async function runApartCases( app, h ) {
         most = Math.max( most, rails.length );
         if ( ! rails.length ) { none0.push( id + ( plan.boxed ? '' : ' (short)' ) ); continue; }
         lens[ id ] = rails.map( ( r ) => mm( r.len ) );
-        const given = plan.way && plan.way.given, base = baseOf.get( id );
+        const given = plan.way && plan.way.given, base = baseOf.get( id ), rest = v._ap.rest.clone(), atRest = () => ( rest.lengthSq() ? shift( id ).distanceTo( rest ) < 1e-12 && pureMove( id ) : ! v.apart.offsets.has( id ) && ident( id ) );
+        if ( rest.lengthSq() ) rested ++;
+        if ( plan.pull > 0 ) { if ( v.railState.i !== 0 || Math.abs( v.railState.t - plan.pull ) > 1e-12 || shift( id ).distanceTo( rest.clone().addScaledVector( rails[ 0 ].dir, plan.pull ) ) > 1e-12 ) wrong.push( id + ': not pulled out ' + J( v.railState ) ); pulled ++; v.railTo( 0, 0 ); }
         for ( let i = 0; i < rails.length; i ++ ) {
           railsAll ++;
           const r = rails[ i ];
           const ok = v.railTo( i, r.len + 0.05 );
-          const st = v.railState, at = shift( id ), wantAt = r.dir.clone().multiplyScalar( r.len );
+          const st = v.railState, at = shift( id ), wantAt = rest.clone().addScaledVector( r.dir, r.len );
           if ( ! ok || st.i !== i || st.t !== r.len || at.distanceTo( wantAt ) > 1e-12 || ! pureMove( id ) || ! isFinite( r.len ) || r.len < 0.006 - 1e-9 || r.len > 0.024 + 1e-9 ) wrong.push( id + ' rail ' + i + ': end ' + J( st ) );
           if ( rails.length > 1 && v.railTo( 1 - i, 0.004 ) !== false ) wrong.push( id + ' rail ' + i + ': the other rail answers' );
           for ( const s of [ 1, 0.5 ] ) {
-            const slide = r.dir.clone().multiplyScalar( r.len * s );
+            const slide = rest.clone().addScaledVector( r.dir, r.len * s );
             for ( const k of allIds ) {
               if ( k === id ) continue;
               const ob = offOf( to, k );
@@ -721,19 +782,19 @@ export async function runApartCases( app, h ) {
           }
           // under half a millimetre: home, exactly
           v.railTo( i, 0.0004 );
-          if ( v.railState.i !== - 1 || v.railState.t !== 0 || v.apart.offsets.has( id ) || ! ident( id ) || ! isI( v.xray.matrix ) ) wrong.push( id + ' rail ' + i + ': not home ' + J( v.railState ) );
+          if ( v.railState.i !== - 1 || v.railState.t !== 0 || ! atRest() || ! v.xray.matrix.equals( v.parts.get( id ).mesh.matrix ) ) wrong.push( id + ' rail ' + i + ': not home ' + J( v.railState ) );
           v.railTo( i, r.len * 0.5 );
           const out = v.railState.i === i && ! ident( id ) && v.xray.matrix.equals( v.parts.get( id ).mesh.matrix );
           v.railHome( 0 );
-          if ( ! out || v.railState.i !== - 1 || v.apart.offsets.has( id ) || ! ident( id ) ) wrong.push( id + ' rail ' + i + ': back in place' );
+          if ( ! out || v.railState.i !== - 1 || ! atRest() ) wrong.push( id + ' rail ' + i + ': back in place' );
         }
       }
       counting = false;
       v.setApart( false, 0 );
       v.select( null );
-      o.rails = { level: v.level, parts: Object.keys( lens ).length, rails: railsAll, most, none: none0, lensMm: lens, wrong: wrong.slice( 0, 12 ), fails: fails.slice( 0, 12 ), failCount: fails.length, events: railEvents };
-      check( 'apart: rails: every part has a rail; it slides to its end and no further, exactly along the rail; at the end and half way it is inside no other part (3 % of the sampled points at most, on the meshes); under half a millimetre and "back in place" are home exactly; three rails at most, 6 to 24 mm long',
-        railsAll >= allIds.length && ! none0.length && most <= 3 && ! wrong.length && ! fails.length && railEvents > railsAll, J( o.rails ).slice( 0, 1800 ) );
+      o.rails = { level: v.level, parts: Object.keys( lens ).length, rails: railsAll, most, none: none0, pulled, rested, wrong: wrong.slice( 0, 12 ), fails: fails.slice( 0, 12 ), failCount: fails.length, events: railEvents, lensMm: lens };
+      check( 'apart: rails: every part has a rail; it slides to its end and no further, exactly along the rail from its rest place; at the end and half way it is inside no other part (3 % of the sampled points at most, on the meshes); under half a millimetre and "back in place" are the rest place exactly (home, or where the anchor\'s shift puts a lower tooth and the mandible); a tooth starts pulled out on its first rail; three rails at most, 6 to 24 mm long',
+        railsAll >= allIds.length && ! none0.length && most <= 3 && ! wrong.length && ! fails.length && railEvents > railsAll && ( ! groups.length || ( pulled >= 20 && rested >= 10 ) ), J( o.rails ).slice( 0, 1800 ) );
       clean();
     }
 
@@ -943,7 +1004,7 @@ export async function runApartCases( app, h ) {
       let f;
       try {
         const bad = [], counts = {};
-        let givenWays = 0, railParts = 0, apartFromBase = 0;
+        let givenWays = 0, railParts = 0, apartFromBase = 0, pieces = 0;
         for ( const id of allIds ) {
           const { to, plan } = planOf( id );
           counts[ id ] = to.size;
@@ -953,6 +1014,8 @@ export async function runApartCases( app, h ) {
           if ( plan.rails.length ) railParts ++;
           if ( plan.rails.length > 3 ) bad.push( id + ': rails' );
           for ( const [ k, b ] of baseOf ) if ( k !== id && b !== id && ! offOf( to, k ).equals( offOf( to, b ) ) ) { apartFromBase ++; break; }
+          pieces = Math.max( pieces, new Set( [ ...to.values() ].map( ( x ) => x.toArray().map( ( n ) => n.toFixed( 6 ) ).join() ) ).size );
+          if ( plan.shift || plan.pull ) bad.push( id + ': a socket without the description' );
         }
         const centres = [ 'mandible', 'sphenoid_bone', 'frontal_bone', 'zygomatic_bone_r', 'tooth_16', 'tooth_36' ].filter( ( k ) => allIds.includes( k ) ), fails = [];
         const hollow = [];
@@ -975,10 +1038,10 @@ export async function runApartCases( app, h ) {
             }
           }
         }
-        f = o.noData = { moved: counts, most: Math.max( ...Object.values( counts ) ), small: allIds.filter( ( k ) => counts[ k ] <= 15 ).length, bad: bad.slice( 0, 12 ), givenWays, railParts, apartFromBase, measured, fails: fails.slice( 0, 12 ), failCount: fails.length, hollowPairs: hollowAll, hollowInTheWall: hollow.length, hollowFirst: hollow.slice( 0, 6 ) };
+        f = o.noData = { mostPieces: pieces, most: Math.max( ...Object.values( counts ) ), small: allIds.filter( ( k ) => counts[ k ] <= 15 ).length, bad: bad.slice( 0, 12 ), givenWays, railParts, apartFromBase, measured, fails: fails.slice( 0, 12 ), failCount: fails.length, hollowPairs: hollowAll, hollowInTheWall: hollow.length, hollowFirst: hollow.slice( 0, 6 ) };
       } finally { v.setSpreadData( data ); }
-      check( 'apart: with the region\'s description taken away the spread still works by the general rules alone: nothing is left colliding by the plan, 99 in 100 pairs or more gain no points inside each other (six centres, on the meshes; a part in a hollow of another, which only the description can name, counted apart), not every part moves, parts still get rails, no way out is given, and members move free of their base',
-        ! f.bad.length && f.fails.length <= f.measured * 0.01 && f.measured > 100 && f.most < allIds.length - 1 && f.givenWays === 0 && f.railParts >= 10 && f.apartFromBase > 0, J( f ).slice( 0, 1800 ) );
+      check( 'apart: with the region\'s description taken away the spread still works by the general rules alone: nothing is left colliding by the plan, 99 in 100 pairs or more gain no points inside each other (six centres, on the meshes; a part in a hollow of another, which only the description can name, counted apart), what moves keeps together in pieces (24 different offsets at most around any part), parts still get rails, no way out is given, nothing is pulled or shifted, and members move free of their base',
+        ! f.bad.length && f.fails.length <= f.measured * 0.01 && f.measured > 100 && f.mostPieces <= 24 && f.givenWays === 0 && f.railParts >= 10 && f.apartFromBase > 0, J( f ).slice( 0, 1800 ) );
       clean();
     }
 
@@ -1153,7 +1216,7 @@ export async function runApartCases( app, h ) {
 
     // ---- a pick on the model (a tap on a moved part) re-centres; the camera does not move ----
     {
-      v.select( 'mandible' );
+      v.select( allIds.includes( 'sphenoid_bone' ) ? 'sphenoid_bone' : 'mandible' ); // (around the sphenoid the maxilla moves; around the mandible the cranium is the anchor and stays)
       v.setApart( true, 0 );
       v.view( 'front', 0 );
       land();
@@ -1255,7 +1318,7 @@ export async function runApartCases( app, h ) {
       const sameCache = v._fitPts === cache && Float32Array.from( cache.pts ).every( ( x, i ) => x === plain[ i ] );
       // a part's points, the shown points, the shown radius, a part's centre
       const pp = v._partPoints( 'frontal_bone' );
-      const offF = v.apart.offsets.get( 'frontal_bone' );
+      const offF = v.apart.offsets.get( 'frontal_bone' ) || new THREE.Vector3(); // (none: the cranium is the anchor around the mandible)
       const pp0 = v.parts.get( 'frontal_bone' ).mesh.geometry.getAttribute( 'position' ).array;
       const partOk = Math.abs( pp[ 0 ] - pp0[ 0 ] - offF.x ) < 1e-6 && Math.abs( pp[ 1 ] - pp0[ 1 ] - offF.y ) < 1e-6;
       v.setPartsHidden( allIds.filter( ( k ) => ! [ 'mandible', 'frontal_bone' ].includes( k ) ), true );
@@ -1272,14 +1335,16 @@ export async function runApartCases( app, h ) {
         } }
       const radSpread = v._shownRadius();
       const g = v.parts.get( 'frontal_bone' ).mesh.geometry, gm = v.parts.get( 'mandible' ).mesh.geometry;
-      const want = gm.boundingSphere.clone().union( g.boundingSphere.clone().translate( offF ) ).radius;
+      const want = gm.boundingSphere.clone().translate( v.apart.offsets.get( 'mandible' ) || new THREE.Vector3() ).union( g.boundingSphere.clone().translate( offF ) ).radius; // (the mandible with the anchor's shift)
       v.setPartsHidden( allIds, false );
       // in mid-animation the helpers measure the targets, not the offsets on screen
+      // (a part that the spread moves: the frontal bone, or where the cranium is what stays, the first that goes)
+      const mk = [ 'frontal_bone', ...v.apart.offsets.keys() ].find( ( k ) => k !== v.selected && v.apart.offsets.has( k ) && v.apart.offsets.get( k ).lengthSq() > 1e-12 ) || 'frontal_bone';
       v.setApart( false, 0 );
-      const pc0 = v.partCenter( 'frontal_bone' ).clone();
+      const pc0 = v.partCenter( mk ).clone();
       v.setApart( true ); // animated, not one step drawn yet: nothing has moved on screen
-      const offA = v.apart.offsets.get( 'frontal_bone' );
-      const midOk = !! ( v._ap.anim && offA && v.partCenter( 'frontal_bone' ).distanceTo( pc0.clone().add( offA ) ) < 1e-9 );
+      const offA = v.apart.offsets.get( mk );
+      const midOk = !! ( v._ap.anim && offA && offA.lengthSq() > 1e-12 && v.partCenter( mk ).distanceTo( pc0.clone().add( offA ) ) < 1e-9 );
       v.setApart( true, 0 ); // the same part: no change
       v._stepApart( Infinity );
       const f = o.fitting = { points: n / 3, errMm: mm( err ), sameCache, partOk, shownOk: sp.length > 0 && sOk, midOk, radiusMm: [ mm( rad0 ), mm( radSpread ), mm( want ) ] };
@@ -1755,12 +1820,17 @@ export async function runApartCases( app, h ) {
         v.setApart( false, 0 ); v.select( null ); v.spreadOnSelect = true;
         // (each part slid a little by hand: a selection's own spread is undone when nothing was moved)
         const byHand = () => { if ( v.rails.length ) { v.railTo( 0, v.rails[ 0 ].len / 3 ); land(); } };
-        v.select( 'vomer' ); await rest(); v.select( 'sphenoid_bone' ); await rest(); byHand(); v.select( 'maxilla_l' ); await rest(); byHand(); v.select( 'ethmoid_bone' ); await rest(); byHand(); v.select( 'vomer' ); await rest(); v.renderNow();
+        v.select( 'vomer' ); await rest(); v.select( 'sphenoid_bone' ); await rest(); byHand(); v.select( 'maxilla_l' ); await rest(); byHand(); v.select( 'ethmoid_bone' ); await rest(); byHand();
+        // (a part that those spreads left off its home with the way back clear: pieces go whole now,
+        // so the vomer's own place is taken by the piece it went with; the back of the head is free)
+        let backId = null;
+        for ( const k of [ 'vomer', 'occipital_bone', 'temporal_bone_l', 'temporal_bone_r', 'zygomatic_bone_r' ] ) { v.select( k ); await rest(); if ( v.rails.some( ( r ) => r.home ) ) { backId = k; break; } }
+        v.renderNow();
         const hi = v.rails.findIndex( ( r ) => r.home );
-        res.back = { rails: v.rails.length, home: hi, ways: shownArrows().map( ( b ) => b.dataset.way ) };
+        res.back = { id: backId, rails: v.rails.length, home: hi, ways: shownArrows().map( ( b ) => b.dataset.way ) };
         if ( hi >= 0 ) {
           v.railTo( hi, v.rails[ hi ].len ); land(); v.renderNow();
-          res.back.atHome = shownArrows().map( ( b ) => b.dataset.way ); res.back.ident = ident( 'vomer' );
+          res.back.atHome = shownArrows().map( ( b ) => b.dataset.way ); res.back.ident = ident( backId );
           ok = ok && res.back.ways.length === v.rails.length && res.back.ways.every( ( w ) => w === 'out' ) && res.back.atHome.join() === 'back' && res.back.ident;
         } else ok = false;
         o.faces = res;
@@ -1772,8 +1842,9 @@ export async function runApartCases( app, h ) {
       {
         const res = o.temporary = {};
         const planAt = ( id ) => W.planned( id ).to; // the plan laid out from home
-        const exactlyPlan = ( id ) => { const p = planAt( id ); let worst = 0, extra = [];
-          for ( const k of v.parts.keys() ) { const want = p.get( k ) || z, got = at( k ); worst = Math.max( worst, Math.hypot( want[ 0 ] - got[ 0 ], want[ 1 ] - got[ 1 ], want[ 2 ] - got[ 2 ] ) ); if ( ! p.has( k ) && v.apart.offsets.has( k ) ) extra.push( k ); }
+        // (with what the page adds to the plan: the anchor's shift on every part, the pull on a part in its socket)
+        const exactlyPlan = ( id ) => { const P = W.planned( id ), p = P.to, sh = P.shift || z, pl = P.pull > 0 && P.way ? P.way.dir.map( ( x ) => x * P.pull ) : z; let worst = 0, extra = [];
+          for ( const k of v.parts.keys() ) { const q = p.get( k ) || z, e = k === id ? pl : z, want = [ q[ 0 ] + sh[ 0 ] + e[ 0 ], q[ 1 ] + sh[ 1 ] + e[ 1 ], q[ 2 ] + sh[ 2 ] + e[ 2 ] ], got = at( k ); worst = Math.max( worst, Math.hypot( want[ 0 ] - got[ 0 ], want[ 1 ] - got[ 1 ], want[ 2 ] - got[ 2 ] ) ); if ( ! p.has( k ) && ! P.shift && k !== id && v.apart.offsets.has( k ) ) extra.push( k ); }
           return { worstMm: mm( worst ), extra }; };
         // a. A then B with nothing moved, also through the card's X: every part not in B's spread is home, B's spread is its plan from home
         v.setApart( false, 0 ); v.select( null );

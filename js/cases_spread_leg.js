@@ -59,6 +59,54 @@ export async function runCases( app, { check, stage, out } ) {
   const collided = ids.filter( ( id ) => plans.get( id ).left.length );
   check( 'leg spread: no plan leaves a bone in another', ! collided.length, JSON.stringify( collided ) );
   ev.plans = { still, short, across: across.length, collided };
+
+  // ---- the owner's report of 2026-12-08: "the toes bones dont move together ... i select fifth
+  // metatarsal, the fourth, second and first move but the third doesnt same for the bones below
+  // each metatarsal. They dont move together as a group." ----
+  // a. a toe goes as one piece: around every bone, the bones of each ray (the data's units) that
+  // still hang together without the selected one have exactly the same offset
+  const off = ( p, k ) => p.to.get( k ) || [ 0, 0, 0 ];
+  const dist = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] );
+  const sets = W.sets || [], torn = [];
+  for ( const id of ids ) {
+    const p = plans.get( id );
+    for ( const set of sets ) {
+      const left = set.filter( ( k ) => k !== id );
+      while ( left.length ) {
+        const piece = [ left.shift() ];
+        for ( let i = 0; i < piece.length; i ++ ) for ( let j = left.length - 1; j >= 0; j -- ) if ( W.near( piece[ i ] ).includes( left[ j ] ) ) piece.push( left.splice( j, 1 )[ 0 ] );
+        for ( const k of piece ) if ( dist( off( p, k ), off( p, piece[ 0 ] ) ) > 1e-9 ) torn.push( id + ': ' + k + ' leaves ' + piece[ 0 ] );
+      }
+    }
+  }
+  check( 'leg spread: around every bone each toe goes as one piece: its phalanges exactly with their metatarsal (the sesamoids with the first), also the toe of a selected metatarsal',
+    sets.length === 5 && ! torn.length, JSON.stringify( { sets: sets.length, torn: torn.slice( 0, 8 ) } ) );
+  // b. the radius, around the fifth, the first and the third metatarsal: every bone of the foot
+  // moves (none is left standing between two that move); the bones that touch the selected one
+  // move most; no bone moves further than one that is nearer to the selected one (surface to
+  // surface); the selected one stays and stands clear of every other; nothing is in another
+  const foot = ids.filter( ( k ) => /^(talus|calcaneus|navicular|cuboid|(medial|intermediate|lateral)_cuneiform|metatarsal_\d|(proximal|middle|distal)_phalanx_\d|sesamoids_foot)_/.test( k ) );
+  ev.radius = {};
+  for ( const id of [ 'metatarsal_5_r', 'metatarsal_1_r', 'metatarsal_3_r' ] ) {
+    if ( ! viewer.parts.has( id ) ) continue;
+    const p = plans.get( id ), others = foot.filter( ( k ) => k !== id );
+    const amount = new Map( others.map( ( k ) => [ k, Math.hypot( ...off( p, k ) ) ] ) );
+    const gap = new Map( others.map( ( k ) => [ k, W.apartness( id, k, 1 ) ] ) );
+    const stays = others.filter( ( k ) => amount.get( k ) < R.gapMin - 1e-6 );
+    const most = Math.max( ...amount.values() );
+    const touch = others.filter( ( k ) => gap.get( k ) === 0 ), weakTouch = touch.filter( ( k ) => amount.get( k ) < most - 0.001 );
+    const order = others.slice().sort( ( a, b ) => gap.get( a ) - gap.get( b ) ), rising = [];
+    let least = Infinity;
+    for ( const k of order ) { if ( amount.get( k ) > least + 0.001 ) rising.push( k + ' ' + mm( amount.get( k ) ) + ' > ' + mm( least ) ); least = Math.min( least, amount.get( k ) ); }
+    const n = Number( id.match( /_(\d)_/ )[ 1 ] ), ray = [ 'proximal_phalanx_', 'middle_phalanx_', 'distal_phalanx_' ].map( ( s ) => s + n + '_r' ).filter( ( k ) => viewer.parts.has( k ) );
+    const toe = ray.every( ( k ) => dist( off( p, k ), off( p, ray[ 0 ] ) ) < 1e-9 ) && Math.hypot( ...off( p, ray[ 0 ] ) ) >= R.gapMin - 1e-6;
+    const inSel = others.filter( ( k ) => W.hits( id, [ 0, 0, 0 ], k, off( p, k ) ) );
+    const close = touch.filter( ( k ) => W.near( id ).includes( k ) && amount.get( k ) < R.gapMin - 1e-6 );
+    const f = ev.radius[ id ] = { foot: others.length, stays, touch: touch.length, mostMm: mm( most ), weakTouch, rising: rising.slice( 0, 6 ), toe, selMoves: p.to.has( id ), inSel, close, left: p.left.length,
+      pieces: new Set( others.map( ( k ) => off( p, k ).map( ( x ) => x.toFixed( 5 ) ).join() ) ).size };
+    check( 'leg spread: around ' + id.replace( /_r$/, '' ) + ' every bone of the foot moves, the bones that touch it most, none further than a nearer one, its own toe goes as one piece, and it stands clear of all',
+      others.length >= 25 && ! stays.length && touch.length >= 2 && ! weakTouch.length && ! rising.length && toe && ! f.selMoves && ! inSel.length && ! close.length && ! p.left.length && f.pieces <= 5, JSON.stringify( f ) );
+  }
   // a part she slid by hand stays where it is when the spread goes on around another part
   // (SpreadWorld.planFrom's `hold`); without it, 234 of 992 such pairs on the leg moved the slid part
   const held = [];

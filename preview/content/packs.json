@@ -1,1 +1,0 @@
-{"version":1,"about":"The list of content packs. A pack is a folder under content/ with a pack.json; its id is the id of its section (js/sections.js).","packs":[{"id":"lower_limb","url":"content/lower_limb/pack.json"},{"id":"skull","url":"content/skull/pack.json"}]}
