@@ -1,0 +1,412 @@
+// Optional section content is loaded after the model's first frame.
+async function read( url ) {
+  if ( ! url ) return null;
+  try {
+    const response = await fetch( url, { cache: 'no-cache' } );
+    return response.ok ? await response.json() : null;
+  } catch { return null; }
+}
+
+export const contentPartId = ( id ) => id.replace( /_[rl]$/, '' );
+
+export function modelPartId( id, parts ) {
+  if ( parts.has( id ) ) return id;
+  return [ id + '_r', id + '_l' ].find( ( candidate ) => parts.has( candidate ) );
+}
+
+const allowedFact = ( fact ) => fact?.status === 'cross_checked' || fact?.status === 'disputed';
+// Vietnamese page: a mnemonic that only works in English (an English acronym or phrase) is not shown
+const worksIn = ( tip, lang ) => ! ( lang === 'vi' && tip.origin?.type === 'circulating-en' );
+const tipOrder = [ 'rule', 'name', 'analogy', 'do-it', 'clinical' ];
+const indexById = ( rows ) => new Map( Array.isArray( rows ) ? rows.map( ( row ) => [ row.id, row ] ) : [] );
+
+export class SectionContent {
+  constructor( cards, facts, tips, sources ) {
+    this.cards = indexById( cards?.cards );
+    this.sources = indexById( sources?.sources );
+    this.facts = indexById( facts?.facts );
+    this.tips = tips?.parts || {};
+    const muscles = Array.isArray( facts?.muscles ) ? facts.muscles : [];
+    this.muscles = new Map( muscles.map( ( muscle ) => [ muscle.en, muscle ] ) );
+    this.landmarksByPart = new Map();
+    for ( const card of this.cards.values() ) {
+      if ( card.type !== 'landmark' ) continue;
+      if ( ! this.landmarksByPart.has( card.part ) ) this.landmarksByPart.set( card.part, [] );
+      this.landmarksByPart.get( card.part ).push( card );
+    }
+  }
+
+  cardForPart( id, groupCards ) {
+    return this.cards.get( id ) || this.cards.get( contentPartId( id ) ) || this.cards.get( groupCards?.get( id ) );
+  }
+
+  draftName( id, groupCards ) {
+    const card = this.cardForPart( id, groupCards );
+    return card?.type === 'group' ? card.names?.members_vi_draft === true : card?.names?.vi_draft === true;
+  }
+
+  sentences( card, depth ) {
+    const { core = [], extra = [] } = card?.text || {};
+    return ( depth === 'all' ? [ ...core, ...extra ] : core ).filter( ( row ) =>
+      row.facts_in_text?.length && row.facts_in_text.every( ( id ) => allowedFact( this.facts.get( id ) ) ) );
+  }
+
+  factLines( card, depth ) {
+    return ( card?.facts || [] ).map( ( id ) => this.facts.get( id ) ).filter( ( fact ) =>
+      allowedFact( fact ) && ( depth === 'all' || fact.depth === 'core' ) );
+  }
+
+  attachmentFacts( card, depth ) {
+    return this.factLines( card, depth ).filter( ( fact ) => fact.kind === 'attachment' );
+  }
+
+  attachmentNames( card, depth ) {
+    const names = new Set();
+    for ( const { object } of this.attachmentFacts( card, depth ) ) {
+      if ( ! object ) continue;
+      const muscle = this.muscles.get( object.en );
+      for ( const name of [ object.vi, object.en, muscle?.vi, ...( muscle?.vi_alt || [] ) ] ) {
+        if ( name ) names.add( name );
+      }
+    }
+    return [ ...names ];
+  }
+
+  // Keep each verified claim with the named site where it is filed.
+  attachmentSites( cards, depth ) {
+    return cards.filter( ( card ) => depth === 'all' || card.depth !== 'all' )
+      .map( ( card ) => ( { card, facts: this.attachmentFacts( card, depth ) } ) )
+      .filter( ( site ) => site.facts.length );
+  }
+
+  boneAttachments( part, depth ) {
+    const sites = this.landmarksByPart.get( part ) || this.landmarksByPart.get( contentPartId( part ) ) || [];
+    return this.attachmentSites( sites, depth );
+  }
+
+  containedAttachments( card, depth ) {
+    const sites = [], seen = new Set( [ card.id ] );
+    const visit = ( parent ) => {
+      for ( const id of parent.contains || [] ) {
+        if ( seen.has( id ) ) continue;
+        seen.add( id );
+        const child = this.cards.get( id );
+        if ( ! child || ( child.depth === 'all' && depth !== 'all' ) ) continue;
+        sites.push( child );
+        visit( child );
+      }
+    };
+    visit( card );
+    return this.attachmentSites( sites, depth );
+  }
+
+  tipLines( card, crude, lang ) {
+    const entry = card && this.tips[ card.id ];
+    const checked = ( entry?.tips || [] ).filter( ( tip ) => tip.checked?.status === 'checked' && ! tip.fixed_line && worksIn( tip, lang ) &&
+      ( ! lang || ( ( ! tip.langs || tip.langs.includes( lang ) ) && tip.text?.[ lang ]?.trim() ) ) );
+    const clean = checked.filter( ( tip ) => tip.rating === 'clean' );
+    clean.sort( ( a, b ) => tipOrder.indexOf( a.kind ) - tipOrder.indexOf( b.kind ) );
+    const twins = new Set( clean.map( ( tip ) => tip.id ) );
+    // a rude tip shows with the crude switch on: beside its clean twin, or alone when it has none
+    // (a real rude tip with no clean version)
+    const rated = crude ? checked.filter( ( tip ) =>
+      ( tip.rating === 'crude' || tip.rating === 'cheeky' ) && ( tip.twin ? twins.has( tip.twin ) : true ) ) : [];
+    return { noRule: entry?.no_rule_line === true, tips: [ ...clean, ...rated ] };
+  }
+}
+
+export async function loadSectionContent( section ) {
+  // the tips' sources sit beside the section folder (content/sources.json)
+  const sourcesUrl = section.sourcesUrl || section.tipsUrl?.replace( /[^/]+\/[^/]+$/, 'sources.json' );
+  const files = await Promise.all( [ section.cardsUrl, section.factsUrl, section.tipsUrl, sourcesUrl ].map( read ) );
+  return new SectionContent( ...files );
+}
+
+// ---- Relations ("Liên quan"): every part's links to the other layers of the body ----
+// A pack's entities.json and relations.json (content/<pack>/), read after the first frame. One
+// stored row a -> b is filed under both ends and under each end's parents (a landmark's bone, a
+// bone's group), so it shows on both cards. A row lifted from a fact takes the fact's text and
+// status; only cross-checked rows (and disputed ones, marked) are ever listed.
+export const RELATION_GROUPS = [ 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'spaces', 'clinical' ];
+// (a place on the body surface, "Sờ trên cơ thể", is listed with the clinical rows: it is applied anatomy)
+const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments', muscle: 'muscles', nerve: 'nerves',
+  vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
+const shownStatus = ( status ) => status === 'cross_checked' || status === 'disputed';
+
+export class RelationIndex {
+  // types: relation_types.json; entities, relations: the pack's files; cards, facts: Maps of the
+  // section's content (may be empty); parts: the model's part defs (manifest.parts)
+  constructor( { types, entities, relations, cards = new Map(), facts = new Map(), tips = {}, parts = [], packId = null } ) {
+    this.types = types?.types || {};
+    this.layers = types?.layers || [];
+    this.packId = packId;
+    this.facts = facts;
+    this.entities = new Map();
+    this.parents = new Map(); // id -> [ parent ids ] (a landmark's bone, a member's group)
+    const put = ( id, row ) => { this.entities.set( id, { id, ...row } ); };
+    for ( const def of parts ) {
+      const id = contentPartId( def.id );
+      if ( ! this.entities.has( id ) ) put( id, { layer: 'bone', names: { vi: def.vi, en: def.en }, model: true } );
+    }
+    for ( const card of cards.values() ) {
+      if ( card.type === 'bone' || card.type === 'group' ) {
+        put( card.id, { layer: 'bone', names: card.names, model: this.entities.get( card.id )?.model === true, group: card.type === 'group' } );
+      } else if ( card.type === 'landmark' ) {
+        put( card.id, { layer: 'bone', names: card.names, part: card.part, landmark: true, depth: card.depth } );
+      }
+    }
+    for ( const row of entities?.entities || [] ) {
+      if ( row.card ) {
+        const known = this.entities.get( row.id );
+        if ( known ) Object.assign( known, { layer: row.layer || known.layer, members: row.members || known.members } );
+        continue;
+      }
+      put( row.id, { ...row, part: row.part || row.part_of || null, names: row.names || {} } );
+    }
+    for ( const entity of this.entities.values() ) {
+      if ( entity.part ) this.parents.set( entity.id, [ entity.part ] );
+    }
+    for ( const entity of this.entities.values() ) {
+      for ( const member of entity.members || [] ) {
+        this.parents.set( member, [ ...( this.parents.get( member ) || [] ), entity.id ] );
+      }
+    }
+    // A set of places that is not a card (the skull's zygomatic arch: two processes of two bones;
+    // the upper teeth): what is said of the set is listed on the card of every bone it is made of,
+    // at the member on that bone. bone id -> [ { set, member } ]
+    this.sets = new Map();
+    const flat = ( id, seen = new Set() ) => {
+      if ( seen.has( id ) ) return [];
+      seen.add( id );
+      const entity = this.entities.get( id );
+      if ( entity?.members && ! entity.group ) return entity.members.flatMap( ( member ) => flat( member, seen ) );
+      return [ id ];
+    };
+    for ( const entity of this.entities.values() ) {
+      if ( ! entity.members || entity.group || entity.layer !== 'bone' ) continue;
+      for ( const member of flat( entity.id ) ) {
+        const bone = this.entities.get( member )?.part || member;
+        const list = this.sets.get( bone ) || [];
+        if ( ! list.some( ( row ) => row.set === entity.id ) ) list.push( { set: entity.id, member } );
+        this.sets.set( bone, list );
+      }
+    }
+    // tips that cover a relation: a tip's refers_to names the relation or the fact it came from
+    this.tipsByRef = new Map();
+    for ( const [ key, entry ] of Object.entries( tips || {} ) ) {
+      for ( const tip of entry?.tips || [] ) {
+        if ( tip.checked?.status !== 'checked' || tip.fixed_line ) continue;
+        for ( const ref of tip.refers_to || [] ) {
+          if ( ! this.tipsByRef.has( ref ) ) this.tipsByRef.set( ref, [] );
+          this.tipsByRef.get( ref ).push( { ...tip, home: key } );
+        }
+      }
+    }
+    this.rows = [];
+    this.byEntity = new Map();
+    this.byJoint = new Map();
+    for ( const row of relations?.relations || [] ) {
+      const type = this.types[ row.type ];
+      const fact = row.fact ? facts.get( row.fact ) : null;
+      const status = row.fact ? fact?.status : row.status;
+      if ( ! type || ! shownStatus( status ) || ! this.entities.has( row.a ) || ! this.entities.has( row.b ) ) continue;
+      const rel = { ...row, status, text: row.fact ? fact.text : row.text, depth: row.depth === 'core' ? 'core' : 'extra' };
+      this.rows.push( rel );
+      const filed = new Set();
+      for ( const end of [ row.a, row.b ] ) {
+        for ( const id of this.chain( end ) ) {
+          if ( filed.has( id ) ) continue;
+          filed.add( id );
+          if ( ! this.byEntity.has( id ) ) this.byEntity.set( id, [] );
+          this.byEntity.get( id ).push( rel );
+        }
+      }
+      if ( row.type === 'articulates_at' ) {
+        if ( ! this.byJoint.has( row.b ) ) this.byJoint.set( row.b, [] );
+        this.byJoint.get( row.b ).push( rel );
+      }
+    }
+    this.cache = new Map();
+  }
+
+  // an entity and everything it belongs to (a landmark, its bone, the bone's group)
+  chain( id ) {
+    const out = [ id ];
+    for ( let i = 0; i < out.length; i++ ) {
+      for ( const parent of this.parents.get( out[ i ] ) || [] ) if ( ! out.includes( parent ) ) out.push( parent );
+    }
+    return out;
+  }
+
+  entity( id ) { return this.entities.get( id ) || null; }
+
+  // the bone (a part of some model) an entity sits on: itself, or the bone of a landmark
+  boneOf( id ) {
+    const entity = this.entities.get( id );
+    if ( ! entity || entity.layer === 'joint' ) return null;
+    return entity.part || ( entity.layer === 'bone' || entity.landmark ? id : null );
+  }
+
+  name( id, lang ) {
+    const names = this.entities.get( id )?.names || {};
+    return names[ lang ] || names.en || '';
+  }
+
+  // The other members of a joint for one row: the bones the fact names (with), else every
+  // other bone that points at the same joint.
+  others( rel ) {
+    if ( rel.type !== 'articulates_at' ) return [];
+    if ( Array.isArray( rel.with ) ) return rel.with.slice();
+    const mine = this.boneOf( rel.a );
+    const out = [];
+    for ( const other of this.byJoint.get( rel.b ) || [] ) {
+      if ( this.boneOf( other.a ) !== mine && ! out.includes( other.a ) ) out.push( other.a );
+    }
+    return out;
+  }
+
+  // The rows of a card (a bone, a landmark, a group, a muscle ...), one view per stored row:
+  // { rel, side ('a' | 'b'), own (the end on this card), place (own, when it is a part of the
+  //   card and not the card itself), other (the far end), others (for a joint: the facing
+  //   bones), group }. depth 'core' lists core rows only.
+  relationsFor( id, depth = 'all' ) {
+    const key = id + '|' + depth;
+    if ( this.cache.has( key ) ) return this.cache.get( key );
+    const views = [];
+    // a member of a group also lists what is said of the whole group (a fracture of "the toes"),
+    // and a bone what is said of a set it is part of (the zygomatic arch, the upper teeth)
+    const sets = this.sets.get( id ) || [];
+    const groups = [ ...( this.parents.get( id ) || [] ).filter( ( parent ) => this.entities.get( parent )?.group ),
+      ...sets.map( ( row ) => row.set ) ];
+    const rows = [ ...( this.byEntity.get( id ) || [] ) ];
+    for ( const group of groups ) {
+      for ( const rel of this.byEntity.get( group ) || [] ) {
+        if ( ( rel.a === group || rel.b === group ) && ! rows.includes( rel ) ) rows.push( rel );
+      }
+    }
+    for ( const rel of rows ) {
+      if ( depth !== 'all' && rel.depth !== 'core' ) continue;
+      const mine = [ id, ...groups ];
+      const onA = this.chain( rel.a ).some( ( end ) => mine.includes( end ) ), onB = this.chain( rel.b ).some( ( end ) => mine.includes( end ) );
+      // a row inside one card (both ends on it) is listed once, from its a end
+      const side = onA ? 'a' : 'b';
+      if ( ! onA && ! onB ) continue;
+      const own = rel[ side ], other = rel[ side === 'a' ? 'b' : 'a' ];
+      const layer = this.entities.get( other ).layer;
+      const group = GROUP_OF_LAYER[ layer ];
+      if ( ! group ) continue;
+      // a place is a landmark of this card; a member of a group card is a place too; a set's
+      // place is its member on this bone
+      const inSet = sets.find( ( row ) => row.set === own );
+      const place = inSet ? ( inSet.member !== id ? inSet.member : null ) : own !== id && ! groups.includes( own ) ? own : null;
+      views.push( { rel, side, own, place, other, others: side === 'a' ? this.others( rel ) : [], group } );
+    }
+    const merged = this.merge( views );
+    this.cache.set( key, merged );
+    return merged;
+  }
+
+  // One row per thing on a card: a joint reached through several surfaces of the bone is ONE row
+  // that lists the surfaces (places); the same checked sentence (one fact, or one clinical text)
+  // is never shown twice. view.rels holds every stored row the view stands for (the first is
+  // view.rel); view.places every place.
+  merge( views ) {
+    const out = [], byKey = new Map();
+    for ( const view of views ) {
+      view.rels = [ view.rel ];
+      view.places = view.place ? [ view.place ] : [];
+      const { rel } = view;
+      const key = rel.type === 'articulates_at' && view.side === 'a' ? 'joint|' + rel.b
+        : rel.type === 'clinical' ? 'clinical|' + view.other + '|' + ( rel.fact || rel.text?.en || rel.id ) : null;
+      const first = key ? byKey.get( key ) : null;
+      if ( ! first ) {
+        if ( key ) byKey.set( key, view );
+        out.push( view );
+        continue;
+      }
+      first.rels.push( rel );
+      if ( view.place && ! first.places.includes( view.place ) ) first.places.push( view.place );
+      for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
+      if ( ! first.place && first.places.length ) first.place = first.places[ 0 ];
+    }
+    return out;
+  }
+
+  // the tips of every stored row a view stands for
+  tipsForView( view, lang, crude ) {
+    const seen = new Set(), out = [];
+    for ( const rel of view.rels || [ view.rel ] ) {
+      for ( const tip of this.tipsFor( rel, lang, crude ) ) if ( ! seen.has( tip.id ) ) { seen.add( tip.id ); out.push( tip ); }
+    }
+    return out;
+  }
+
+  // { joints: n, ... } and total, for the current depth
+  counts( id, depth ) {
+    const out = { total: 0 };
+    for ( const group of RELATION_GROUPS ) out[ group ] = 0;
+    for ( const view of this.relationsFor( id, depth ) ) { out[ view.group ] ++; out.total ++; }
+    return out;
+  }
+
+  // the bones (content ids) that share a joint with this card
+  articulating( id, depth = 'all' ) {
+    const out = new Set();
+    for ( const view of this.relationsFor( id, depth ) ) {
+      if ( view.rel.type !== 'articulates_at' ) continue;
+      for ( const other of view.side === 'a' ? view.others : [ view.rel.a ] ) {
+        const bone = this.boneOf( other );
+        if ( bone && bone !== id ) out.add( bone );
+      }
+    }
+    return [ ...out ];
+  }
+
+  // every other shown row of the same hub (a muscle's or ligament's other ends, a joint's other bones)
+  siblings( view ) {
+    const hub = view.side === 'b' ? view.rel.a : view.rel.type === 'articulates_at' ? view.rel.b : null;
+    if ( ! hub ) return [];
+    return ( this.byEntity.get( hub ) || [] ).filter( ( rel ) => rel !== view.rel && ( rel.a === hub || rel.b === hub ) );
+  }
+
+  tipsFor( rel, lang, crude ) {
+    const seen = new Set(), tips = [];
+    for ( const ref of [ rel.id, rel.fact, ...( rel.more_facts || [] ) ] ) {
+      for ( const tip of this.tipsByRef.get( ref ) || [] ) {
+        if ( seen.has( tip.id ) ) continue;
+        if ( ! worksIn( tip, lang ) ) continue;
+        if ( lang && ! ( ( ! tip.langs || tip.langs.includes( lang ) ) && tip.text?.[ lang ]?.trim() ) ) continue;
+        seen.add( tip.id );
+        tips.push( tip );
+      }
+    }
+    const clean = tips.filter( ( tip ) => tip.rating === 'clean' );
+    const ids = new Set( clean.map( ( tip ) => tip.id ) );
+    const rated = crude ? tips.filter( ( tip ) => tip.rating !== 'clean' && ids.has( tip.twin ) ) : [];
+    return [ ...clean, ...rated ];
+  }
+}
+
+// packs.json lists the packs; a section whose id is listed has relations. Null when it has none
+// (or a file is missing): the page then works as before.
+export async function loadRelations( section, { content = null, parts = [] } = {} ) {
+  const packs = await read( section.packsUrl || 'content/packs.json' );
+  const entry = packs?.packs?.find( ( pack ) => pack.id === section.id );
+  if ( ! entry?.url ) return null;
+  const base = entry.url.replace( /[^/]+$/, '' );
+  const pack = await read( entry.url );
+  if ( ! pack?.files?.relations || pack.features?.relations !== true ) return null;
+  const want = ( name ) => pack.files[ name ] ? read( base + pack.files[ name ] ) : null;
+  // a section with its own card content has its facts and tips already
+  const [ types, entities, relations, facts, tips, sources ] = await Promise.all( [
+    read( section.relationTypesUrl || 'content/relation_types.json' ), want( 'entities' ), want( 'relations' ),
+    content ? null : want( 'facts' ), content ? null : want( 'tips' ), content ? null : read( 'content/sources.json' ),
+  ] );
+  if ( ! types || ! relations ) return null;
+  const factMap = content?.facts || indexById( facts?.facts );
+  const index = new RelationIndex( { types, entities, relations, cards: content?.cards, facts: factMap,
+    tips: content?.tips || tips?.parts || {}, parts, packId: pack.id } );
+  index.sources = content?.sources || indexById( sources?.sources );
+  index.pack = pack;
+  return index;
+}

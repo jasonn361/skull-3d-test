@@ -1,0 +1,1456 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "lower_limb",
+ "body": "m",
+ "data_version": "2026-12-06.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.148531,
+   0.009203,
+   -0.091556
+  ],
+  "max": [
+   -0.002937,
+   1.01194,
+   0.137308
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/lower_limb/lower_limb_low.glb",
+   "triangles": 9630,
+   "vertices": 4879,
+   "bytes": 388816,
+   "bbox": {
+    "min": [
+     -0.148802,
+     0.009203,
+     -0.091456
+    ],
+    "max": [
+     -0.002937,
+     1.01216,
+     0.137308
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/lower_limb/lower_limb_medium.glb",
+   "triangles": 16704,
+   "vertices": 8416,
+   "bytes": 643636,
+   "bbox": {
+    "min": [
+     -0.148531,
+     0.009203,
+     -0.091556
+    ],
+    "max": [
+     -0.002937,
+     1.01194,
+     0.137308
+    ]
+   }
+  },
+  "full": {
+   "file": "models/lower_limb/lower_limb_full.glb",
+   "triangles": 27378,
+   "vertices": 13753,
+   "bytes": 1027980,
+   "bbox": {
+    "min": [
+     -0.148531,
+     0.009203,
+     -0.091556
+    ],
+    "max": [
+     -0.002937,
+     1.01194,
+     0.137308
+    ]
+   }
+  }
+ },
+ "classes": {
+  "bone": {
+   "en": "Bones",
+   "vi": "Xương"
+  }
+ },
+ "parts": [
+  {
+   "id": "hip_bone_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Hip bone",
+   "vi": "Xương chậu",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Hip bone.r",
+   "triangles": {
+    "low": 1326,
+    "medium": 2400,
+    "full": 3788
+   },
+   "bbox": {
+    "min": [
+     -0.134894,
+     0.79734,
+     -0.086784
+    ],
+    "max": [
+     -0.002937,
+     1.01194,
+     0.056069
+    ]
+   },
+   "center": [
+    -0.068916,
+    0.90464,
+    -0.015357
+   ]
+  },
+  {
+   "id": "femur_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Femur",
+   "vi": "Xương đùi",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Femur.r",
+   "triangles": {
+    "low": 1328,
+    "medium": 2400,
+    "full": 3794
+   },
+   "bbox": {
+    "min": [
+     -0.148531,
+     0.429866,
+     -0.059353
+    ],
+    "max": [
+     -0.031938,
+     0.884305,
+     0.018758
+    ]
+   },
+   "center": [
+    -0.090235,
+    0.657086,
+    -0.020297
+   ]
+  },
+  {
+   "id": "patella_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Patella",
+   "vi": "Xương bánh chè",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Patella.r",
+   "triangles": {
+    "low": 100,
+    "medium": 166,
+    "full": 276
+   },
+   "bbox": {
+    "min": [
+     -0.106037,
+     0.423806,
+     -0.004088
+    ],
+    "max": [
+     -0.062852,
+     0.464728,
+     0.018664
+    ]
+   },
+   "center": [
+    -0.084445,
+    0.444267,
+    0.007288
+   ]
+  },
+  {
+   "id": "tibia_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Tibia",
+   "vi": "Xương chày",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Tibia.r",
+   "triangles": {
+    "low": 584,
+    "medium": 1002,
+    "full": 1670
+   },
+   "bbox": {
+    "min": [
+     -0.115789,
+     0.075218,
+     -0.06296
+    ],
+    "max": [
+     -0.037342,
+     0.433181,
+     0.005063
+    ]
+   },
+   "center": [
+    -0.076566,
+    0.2542,
+    -0.028948
+   ]
+  },
+  {
+   "id": "fibula_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Fibula",
+   "vi": "Xương mác",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Fibula.r",
+   "triangles": {
+    "low": 442,
+    "medium": 758,
+    "full": 1264
+   },
+   "bbox": {
+    "min": [
+     -0.124847,
+     0.055211,
+     -0.059687
+    ],
+    "max": [
+     -0.088624,
+     0.417703,
+     -0.02676
+    ]
+   },
+   "center": [
+    -0.106735,
+    0.236457,
+    -0.043223
+   ]
+  },
+  {
+   "id": "talus_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Talus",
+   "vi": "Xương sên",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Talus.r",
+   "triangles": {
+    "low": 472,
+    "medium": 810,
+    "full": 1350
+   },
+   "bbox": {
+    "min": [
+     -0.095755,
+     0.049863,
+     -0.066105
+    ],
+    "max": [
+     -0.053646,
+     0.085476,
+     -0.007041
+    ]
+   },
+   "center": [
+    -0.074701,
+    0.067669,
+    -0.036573
+   ]
+  },
+  {
+   "id": "calcaneus_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Calcaneus",
+   "vi": "Xương gót",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Calcaneus.r",
+   "triangles": {
+    "low": 506,
+    "medium": 868,
+    "full": 1448
+   },
+   "bbox": {
+    "min": [
+     -0.102227,
+     0.011449,
+     -0.091556
+    ],
+    "max": [
+     -0.054685,
+     0.062557,
+     -0.015868
+    ]
+   },
+   "center": [
+    -0.078456,
+    0.037003,
+    -0.053712
+   ]
+  },
+  {
+   "id": "navicular_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Navicular",
+   "vi": "Xương ghe",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Navicular bone.r",
+   "triangles": {
+    "low": 256,
+    "medium": 438,
+    "full": 732
+   },
+   "bbox": {
+    "min": [
+     -0.093375,
+     0.048459,
+     -0.015108
+    ],
+    "max": [
+     -0.05269,
+     0.075976,
+     0.008928
+    ]
+   },
+   "center": [
+    -0.073033,
+    0.062218,
+    -0.00309
+   ]
+  },
+  {
+   "id": "cuboid_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Cuboid",
+   "vi": "Xương hộp",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Cuboid bone.r",
+   "triangles": {
+    "low": 348,
+    "medium": 598,
+    "full": 998
+   },
+   "bbox": {
+    "min": [
+     -0.111755,
+     0.028904,
+     -0.023473
+    ],
+    "max": [
+     -0.079521,
+     0.059762,
+     0.01072
+    ]
+   },
+   "center": [
+    -0.095638,
+    0.044333,
+    -0.006377
+   ]
+  },
+  {
+   "id": "medial_cuneiform_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Medial cuneiform",
+   "vi": "Xương chêm trong",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Medial cuneiform bone.r",
+   "triangles": {
+    "low": 346,
+    "medium": 594,
+    "full": 992
+   },
+   "bbox": {
+    "min": [
+     -0.083153,
+     0.035435,
+     -0.000997
+    ],
+    "max": [
+     -0.05807,
+     0.067737,
+     0.031962
+    ]
+   },
+   "center": [
+    -0.070612,
+    0.051586,
+    0.015483
+   ]
+  },
+  {
+   "id": "intermediate_cuneiform_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Intermediate cuneiform",
+   "vi": "Xương chêm giữa",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Intermediate cuneiform bone.r",
+   "triangles": {
+    "low": 154,
+    "medium": 266,
+    "full": 444
+   },
+   "bbox": {
+    "min": [
+     -0.093375,
+     0.046678,
+     -0.000219
+    ],
+    "max": [
+     -0.073851,
+     0.070699,
+     0.022743
+    ]
+   },
+   "center": [
+    -0.083613,
+    0.058688,
+    0.011262
+   ]
+  },
+  {
+   "id": "lateral_cuneiform_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Lateral cuneiform",
+   "vi": "Xương chêm ngoài",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Lateral cuneiform bone.r",
+   "triangles": {
+    "low": 222,
+    "medium": 382,
+    "full": 638
+   },
+   "bbox": {
+    "min": [
+     -0.105542,
+     0.040224,
+     -0.006201
+    ],
+    "max": [
+     -0.081315,
+     0.067085,
+     0.02027
+    ]
+   },
+   "center": [
+    -0.093428,
+    0.053655,
+    0.007034
+   ]
+  },
+  {
+   "id": "metatarsal_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "First metatarsal",
+   "vi": "Xương đốt bàn chân I",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "First metatarsal bone.r",
+   "triangles": {
+    "low": 380,
+    "medium": 652,
+    "full": 1088
+   },
+   "bbox": {
+    "min": [
+     -0.082163,
+     0.01464,
+     0.020834
+    ],
+    "max": [
+     -0.060315,
+     0.059534,
+     0.08441
+    ]
+   },
+   "center": [
+    -0.071239,
+    0.037087,
+    0.052622
+   ]
+  },
+  {
+   "id": "metatarsal_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Second metatarsal",
+   "vi": "Xương đốt bàn chân II",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Second metatarsal bone.r",
+   "triangles": {
+    "low": 240,
+    "medium": 414,
+    "full": 690
+   },
+   "bbox": {
+    "min": [
+     -0.098137,
+     0.013529,
+     0.014697
+    ],
+    "max": [
+     -0.080749,
+     0.06344,
+     0.085154
+    ]
+   },
+   "center": [
+    -0.089443,
+    0.038484,
+    0.049926
+   ]
+  },
+  {
+   "id": "metatarsal_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Third metatarsal",
+   "vi": "Xương đốt bàn chân III",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Third metatarsal bone.r",
+   "triangles": {
+    "low": 284,
+    "medium": 488,
+    "full": 814
+   },
+   "bbox": {
+    "min": [
+     -0.112222,
+     0.013419,
+     0.013553
+    ],
+    "max": [
+     -0.089144,
+     0.057861,
+     0.081308
+    ]
+   },
+   "center": [
+    -0.100683,
+    0.03564,
+    0.04743
+   ]
+  },
+  {
+   "id": "metatarsal_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Fourth metatarsal",
+   "vi": "Xương đốt bàn chân IV",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Fourth metatarsal bone.r",
+   "triangles": {
+    "low": 292,
+    "medium": 500,
+    "full": 834
+   },
+   "bbox": {
+    "min": [
+     -0.124221,
+     0.012411,
+     0.003666
+    ],
+    "max": [
+     -0.094349,
+     0.049382,
+     0.072185
+    ]
+   },
+   "center": [
+    -0.109285,
+    0.030897,
+    0.037925
+   ]
+  },
+  {
+   "id": "metatarsal_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Fifth metatarsal",
+   "vi": "Xương đốt bàn chân V",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Fifth metatarsal bone.r",
+   "triangles": {
+    "low": 312,
+    "medium": 536,
+    "full": 894
+   },
+   "bbox": {
+    "min": [
+     -0.137959,
+     0.009887,
+     -0.014038
+    ],
+    "max": [
+     -0.100935,
+     0.041059,
+     0.059695
+    ]
+   },
+   "center": [
+    -0.119447,
+    0.025473,
+    0.022828
+   ]
+  },
+  {
+   "id": "proximal_phalanx_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 1st toe",
+   "vi": "Đốt gần ngón chân I",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Proximal phalanx of first finger of foot.r",
+   "triangles": {
+    "low": 186,
+    "medium": 318,
+    "full": 532
+   },
+   "bbox": {
+    "min": [
+     -0.087038,
+     0.011327,
+     0.079921
+    ],
+    "max": [
+     -0.060892,
+     0.029058,
+     0.114441
+    ]
+   },
+   "center": [
+    -0.073965,
+    0.020192,
+    0.097181
+   ]
+  },
+  {
+   "id": "proximal_phalanx_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 2nd toe",
+   "vi": "Đốt gần ngón chân II",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Proximal phalanx of second finger of foot.r",
+   "triangles": {
+    "low": 148,
+    "medium": 256,
+    "full": 426
+   },
+   "bbox": {
+    "min": [
+     -0.104468,
+     0.013031,
+     0.082446
+    ],
+    "max": [
+     -0.086604,
+     0.025984,
+     0.111827
+    ]
+   },
+   "center": [
+    -0.095536,
+    0.019508,
+    0.097136
+   ]
+  },
+  {
+   "id": "proximal_phalanx_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 3rd toe",
+   "vi": "Đốt gần ngón chân III",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Proximal phalanx of third finger of foot.r",
+   "triangles": {
+    "low": 160,
+    "medium": 276,
+    "full": 460
+   },
+   "bbox": {
+    "min": [
+     -0.118803,
+     0.012157,
+     0.076083
+    ],
+    "max": [
+     -0.10241,
+     0.024134,
+     0.106297
+    ]
+   },
+   "center": [
+    -0.110607,
+    0.018146,
+    0.09119
+   ]
+  },
+  {
+   "id": "proximal_phalanx_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 4th toe",
+   "vi": "Đốt gần ngón chân IV",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Proximal phalanx of fourth finger of foot.r",
+   "triangles": {
+    "low": 160,
+    "medium": 276,
+    "full": 460
+   },
+   "bbox": {
+    "min": [
+     -0.132209,
+     0.009966,
+     0.068461
+    ],
+    "max": [
+     -0.114106,
+     0.023723,
+     0.094455
+    ]
+   },
+   "center": [
+    -0.123158,
+    0.016845,
+    0.081458
+   ]
+  },
+  {
+   "id": "proximal_phalanx_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 5th toe",
+   "vi": "Đốt gần ngón chân V",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Proximal phalanx of fifth finger of foot.r",
+   "triangles": {
+    "low": 180,
+    "medium": 310,
+    "full": 516
+   },
+   "bbox": {
+    "min": [
+     -0.144638,
+     0.0097,
+     0.055017
+    ],
+    "max": [
+     -0.126297,
+     0.020146,
+     0.081799
+    ]
+   },
+   "center": [
+    -0.135468,
+    0.014923,
+    0.068408
+   ]
+  },
+  {
+   "id": "middle_phalanx_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 2nd toe",
+   "vi": "Đốt giữa ngón chân II",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Middle phalanx of second finger of foot.r",
+   "triangles": {
+    "low": 134,
+    "medium": 228,
+    "full": 382
+   },
+   "bbox": {
+    "min": [
+     -0.107161,
+     0.011842,
+     0.108943
+    ],
+    "max": [
+     -0.094835,
+     0.020926,
+     0.12657
+    ]
+   },
+   "center": [
+    -0.100998,
+    0.016384,
+    0.117756
+   ]
+  },
+  {
+   "id": "middle_phalanx_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 3rd toe",
+   "vi": "Đốt giữa ngón chân III",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Middle phalanx of third finger of foot.r",
+   "triangles": {
+    "low": 140,
+    "medium": 240,
+    "full": 400
+   },
+   "bbox": {
+    "min": [
+     -0.121655,
+     0.010966,
+     0.103399
+    ],
+    "max": [
+     -0.110547,
+     0.019265,
+     0.120837
+    ]
+   },
+   "center": [
+    -0.116101,
+    0.015115,
+    0.112118
+   ]
+  },
+  {
+   "id": "middle_phalanx_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 4th toe",
+   "vi": "Đốt giữa ngón chân IV",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Middle phalanx of fourth finger of foot.r",
+   "triangles": {
+    "low": 156,
+    "medium": 268,
+    "full": 448
+   },
+   "bbox": {
+    "min": [
+     -0.135461,
+     0.009819,
+     0.092283
+    ],
+    "max": [
+     -0.12432,
+     0.018156,
+     0.106337
+    ]
+   },
+   "center": [
+    -0.129891,
+    0.013987,
+    0.09931
+   ]
+  },
+  {
+   "id": "middle_phalanx_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 5th toe",
+   "vi": "Đốt giữa ngón chân V",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Middle phalanx of fifth finger of foot.r",
+   "triangles": {
+    "low": 100,
+    "medium": 150,
+    "full": 216
+   },
+   "bbox": {
+    "min": [
+     -0.145424,
+     0.009576,
+     0.079774
+    ],
+    "max": [
+     -0.136828,
+     0.016178,
+     0.087564
+    ]
+   },
+   "center": [
+    -0.141126,
+    0.012877,
+    0.083669
+   ]
+  },
+  {
+   "id": "distal_phalanx_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 1st toe",
+   "vi": "Đốt xa ngón chân I",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Distal phalanx of first finger of foot.r",
+   "triangles": {
+    "low": 162,
+    "medium": 280,
+    "full": 466
+   },
+   "bbox": {
+    "min": [
+     -0.090429,
+     0.009948,
+     0.107711
+    ],
+    "max": [
+     -0.069755,
+     0.021417,
+     0.134622
+    ]
+   },
+   "center": [
+    -0.080092,
+    0.015683,
+    0.121167
+   ]
+  },
+  {
+   "id": "distal_phalanx_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 2nd toe",
+   "vi": "Đốt xa ngón chân II",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Distal phalanx of second finger of foot.r",
+   "triangles": {
+    "low": 100,
+    "medium": 150,
+    "full": 236
+   },
+   "bbox": {
+    "min": [
+     -0.108894,
+     0.009463,
+     0.123641
+    ],
+    "max": [
+     -0.098709,
+     0.017046,
+     0.137308
+    ]
+   },
+   "center": [
+    -0.103802,
+    0.013255,
+    0.130475
+   ]
+  },
+  {
+   "id": "distal_phalanx_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 3rd toe",
+   "vi": "Đốt xa ngón chân III",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Distal phalanx of third finger of foot.r",
+   "triangles": {
+    "low": 110,
+    "medium": 190,
+    "full": 318
+   },
+   "bbox": {
+    "min": [
+     -0.123223,
+     0.009478,
+     0.11828
+    ],
+    "max": [
+     -0.114375,
+     0.015641,
+     0.130275
+    ]
+   },
+   "center": [
+    -0.118799,
+    0.01256,
+    0.124277
+   ]
+  },
+  {
+   "id": "distal_phalanx_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 4th toe",
+   "vi": "Đốt xa ngón chân IV",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Distal phalanx of fourth finger of foot.r",
+   "triangles": {
+    "low": 100,
+    "medium": 166,
+    "full": 278
+   },
+   "bbox": {
+    "min": [
+     -0.136572,
+     0.009239,
+     0.103727
+    ],
+    "max": [
+     -0.127783,
+     0.016572,
+     0.115403
+    ]
+   },
+   "center": [
+    -0.132178,
+    0.012906,
+    0.109565
+   ]
+  },
+  {
+   "id": "distal_phalanx_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 5th toe",
+   "vi": "Đốt xa ngón chân V",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Distal phalanx of fifth finger of foot.r",
+   "triangles": {
+    "low": 100,
+    "medium": 150,
+    "full": 236
+   },
+   "bbox": {
+    "min": [
+     -0.146416,
+     0.009203,
+     0.085585
+    ],
+    "max": [
+     -0.138528,
+     0.014838,
+     0.096513
+    ]
+   },
+   "center": [
+    -0.142472,
+    0.01202,
+    0.091049
+   ]
+  },
+  {
+   "id": "sesamoids_foot_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Sesamoid bones of the foot",
+   "vi": "Các xương vừng bàn chân",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Sesamoid bones of foot.r",
+   "triangles": {
+    "low": 102,
+    "medium": 174,
+    "full": 290
+   },
+   "bbox": {
+    "min": [
+     -0.080376,
+     0.010635,
+     0.063635
+    ],
+    "max": [
+     -0.06302,
+     0.018658,
+     0.077269
+    ]
+   },
+   "center": [
+    -0.071698,
+    0.014646,
+    0.070452
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Sacrum, Coccyx",
+   "triangles": null,
+   "reason": "not studied in stage 1b (decided, Q3)",
+   "group": "pelvis context"
+  },
+  {
+   "name": "Triradiate cartilage.r",
+   "triangles": null,
+   "reason": "a child's growth cartilage",
+   "group": "joints"
+  },
+  {
+   "name": "left lower limb (.l objects)",
+   "triangles": null,
+   "reason": "not exported: the left leg is shown as the mirrored ghost of the right leg's low level (2.2)",
+   "group": "side"
+  }
+ ],
+ "anime_look": {
+  "bone": {
+   "base": "#F1E6CF",
+   "shade": "#D9C3A0",
+   "deep": "#B0916F",
+   "outline": "#3B2B22"
+  },
+  "tooth": {
+   "base": "#FBF8F0",
+   "shade": "#DDD8CB",
+   "deep": "#B9B2A3",
+   "outline": "#4A4038"
+  },
+  "highlight": "#FFD23F",
+  "background_dark": [
+   "#232A36",
+   "#12151B"
+  ],
+  "background_light": [
+   "#F4F6F9",
+   "#DDE3EA"
+  ]
+ },
+ "ui_text": {
+  "title": {
+   "en": "Lower limb",
+   "vi": "Chi dưới"
+  },
+  "tap_hint": {
+   "en": "Tap a part to see its name",
+   "vi": "Chạm vào một phần để xem tên"
+  },
+  "loading": {
+   "en": "Loading model…",
+   "vi": "Đang tải mô hình…"
+  },
+  "look_natural": {
+   "en": "Natural",
+   "vi": "Màu tự nhiên"
+  },
+  "look_coded": {
+   "en": "Colour by bone",
+   "vi": "Tô màu từng xương"
+  },
+  "detail": {
+   "en": "Detail",
+   "vi": "Độ chi tiết"
+  },
+  "detail_low": {
+   "en": "Low",
+   "vi": "Thấp"
+  },
+  "detail_medium": {
+   "en": "Medium",
+   "vi": "Trung bình"
+  },
+  "detail_full": {
+   "en": "Full",
+   "vi": "Đầy đủ"
+  },
+  "views": {
+   "en": "View",
+   "vi": "Góc nhìn"
+  },
+  "view_front_full": {
+   "en": "Front view",
+   "vi": "Nhìn trước"
+  },
+  "view_back_full": {
+   "en": "Back view",
+   "vi": "Nhìn sau"
+  },
+  "view_right_full": {
+   "en": "Lateral view",
+   "vi": "Nhìn phía ngoài"
+  },
+  "view_left_full": {
+   "en": "Medial view",
+   "vi": "Nhìn phía trong"
+  },
+  "view_top_full": {
+   "en": "View from above",
+   "vi": "Nhìn trên"
+  },
+  "view_below_full": {
+   "en": "View from below",
+   "vi": "Nhìn dưới"
+  },
+  "tip": {
+   "en": "Memory tip",
+   "vi": "Mẹo nhớ"
+  },
+  "more": {
+   "en": "More",
+   "vi": "Xem thêm"
+  },
+  "less": {
+   "en": "Less",
+   "vi": "Thu gọn"
+  },
+  "view_front": {
+   "en": "Front",
+   "vi": "Trước"
+  },
+  "view_back": {
+   "en": "Back",
+   "vi": "Sau"
+  },
+  "view_right": {
+   "en": "Lateral",
+   "vi": "Ngoài"
+  },
+  "view_left": {
+   "en": "Medial",
+   "vi": "Trong"
+  },
+  "view_top": {
+   "en": "Top",
+   "vi": "Trên"
+  },
+  "view_below": {
+   "en": "Below",
+   "vi": "Dưới"
+  },
+  "reset": {
+   "en": "Reset",
+   "vi": "Đặt lại"
+  },
+  "hide": {
+   "en": "Hide",
+   "vi": "Ẩn"
+  },
+  "isolate": {
+   "en": "Only this",
+   "vi": "Chỉ xem phần này"
+  },
+  "show_all": {
+   "en": "Show all",
+   "vi": "Hiện tất cả"
+  },
+  "parts": {
+   "en": "Parts",
+   "vi": "Các phần"
+  },
+  "outlines": {
+   "en": "Outlines",
+   "vi": "Đường viền"
+  },
+  "background": {
+   "en": "Background",
+   "vi": "Nền"
+  },
+  "dark": {
+   "en": "Dark",
+   "vi": "Tối"
+  },
+  "light": {
+   "en": "Light",
+   "vi": "Sáng"
+  },
+  "speed_test": {
+   "en": "Speed test",
+   "vi": "Đo tốc độ"
+  },
+  "run_speed_test": {
+   "en": "Run speed test",
+   "vi": "Chạy đo tốc độ"
+  },
+  "copy_results": {
+   "en": "Copy results",
+   "vi": "Sao chép kết quả"
+  },
+  "fdi": {
+   "en": "Tooth number (FDI)",
+   "vi": "Ký hiệu răng (FDI)"
+  },
+  "no_3d": {
+   "en": "This device cannot run the 3D model. The app will show pictures instead.",
+   "vi": "Thiết bị này không chạy được mô hình 3D. Ứng dụng sẽ dùng hình ảnh thay thế."
+  },
+  "region_hip": {
+   "en": "Hip and gluteal region",
+   "vi": "Hông và mông"
+  },
+  "region_thigh": {
+   "en": "Thigh",
+   "vi": "Đùi"
+  },
+  "region_knee": {
+   "en": "Knee",
+   "vi": "Gối"
+  },
+  "region_leg": {
+   "en": "Leg",
+   "vi": "Cẳng chân"
+  },
+  "region_ankle": {
+   "en": "Ankle",
+   "vi": "Cổ chân"
+  },
+  "region_foot": {
+   "en": "Foot",
+   "vi": "Bàn chân"
+  },
+  "group_bones": {
+   "en": "Bones",
+   "vi": "Xương"
+  },
+  "group_tarsals": {
+   "en": "Tarsal bones",
+   "vi": "Xương cổ chân"
+  },
+  "group_metatarsals": {
+   "en": "Metatarsals",
+   "vi": "Xương đốt bàn chân"
+  },
+  "group_phalanges": {
+   "en": "Phalanges of the foot",
+   "vi": "Xương đốt ngón chân"
+  },
+  "region_all": {
+   "en": "Whole limb",
+   "vi": "Cả chân"
+  },
+  "model_label": {
+   "en": "3D lower limb. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom.",
+   "vi": "Chi dưới 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ."
+  }
+ },
+ "vertex_data": {
+  "about": "Extra per-vertex attributes in every mesh of all three levels, computed offline so the page does no smoothing or shadow work at load time. glTF custom attributes (names start with an underscore); three.js GLTFLoader exposes them as geometry attributes '_snormal' and '_aux' (lower case). Float32, not normalized, no colour-space conversion. Same method and numbers as the skull.",
+  "_SNORMAL": {
+   "type": "VEC3 float32, unit length",
+   "meaning": "Shape normal for cel lighting: light and shadow fall in large simple shapes. Use it instead of NORMAL in the lighting term dot(N, L); keep NORMAL for outlines and rim effects.",
+   "definition": "Gaussian-weighted average of the ordinary vertex normals (NORMAL of the full level) of all neighbour vertices within radius R of the vertex, then normalised. Weight exp(-d^2 / (2 sigma^2)) with sigma = R/2; neighbours farther than R are ignored; only neighbours whose normal has a positive dot product with this vertex's own NORMAL count.",
+   "neighbour_set_bones": "full-level vertices of all parts whose bbox diagonal is 30 mm or more, together",
+   "neighbour_set_small_parts": "full-level vertices of the same part only (parts under 30 mm: distal_phalanx_2_r, distal_phalanx_3_r, distal_phalanx_4_r, distal_phalanx_5_r, middle_phalanx_2_r, middle_phalanx_3_r, middle_phalanx_4_r, middle_phalanx_5_r, sesamoids_foot_r)",
+   "radius_bones_mm": 10.0,
+   "radius_small_parts_mm": 3.0,
+   "sigma_fraction_of_radius": 0.5
+  },
+  "_AUX": {
+   "type": "VEC4 float32, each channel 0..1",
+   "x": {
+    "name": "fine shadow, whole leg",
+    "meaning": "ambient occlusion with a short reach, all 32 parts occluding; 1 = open, 0 = fully hidden.",
+    "reach_mm": 12.0,
+    "curve": "none (raw cosine-weighted unoccluded fraction)"
+   },
+   "y": {
+    "name": "cavity shadow, whole leg",
+    "meaning": "ambient occlusion with a long reach, all 32 parts occluding, then a contrast curve.",
+    "reach_mm": 200.0,
+    "curve": "y = smoothstep(0.2, 0.6, raw)",
+    "crack_closing_mm": 3.0
+   },
+   "z": {
+    "name": "border distance",
+    "meaning": "distance from the vertex to the nearest surface point of any OTHER part (full-level surfaces), clamped at 6 mm and divided by 6 mm: 0 = touching, 1 = 6 mm or more away. The lower limb draws no lines from it (sutK 0, 3.5).",
+    "clamp_mm": 6.0
+   },
+   "w": {
+    "name": "fine shadow, part alone",
+    "meaning": "like x, but only the part itself occludes; used when a bone is shown on its own.",
+    "reach_mm": 12.0,
+    "curve": "none"
+   },
+   "method": "Cycles ambient-occlusion bake to vertices (512 samples) on each level's own surfaces; vertices inside another part (or, for w, inside their own part) take the value of their visible neighbours. Low and Medium: x, y and w refitted to Full by tools/fit_shadows_region.py."
+  },
+  "COLOR_0": "grey ambient occlusion for the fallback toon material: 0.2 + 0.8 * clamp(_AUX.x / 0.95, 0, 1)^2 (written before the refit of x)"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data). The right leg only; the left is the ghost (the low level merged, mirrored by the page). Same body frame as the skull: nothing is re-centred.",
+ "repairs": {
+  "scene_extras": "none: only one glTF scene, no scene extras; nodes carry only part_id",
+  "summary": {
+   "low": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 1,
+    "flipped_after": 0,
+    "flips": 1,
+    "moved": 0,
+    "reversed": 0,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "medium": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 0,
+    "flipped_after": 0,
+    "flips": 0,
+    "moved": 0,
+    "reversed": 0,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "full": {
+    "degenerate_before": 3,
+    "degenerate_after": 0,
+    "flipped_before": 7,
+    "flipped_after": 0,
+    "flips": 7,
+    "moved": 1,
+    "reversed": 0,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   }
+  }
+ },
+ "ghost": {
+  "file": "models/lower_limb/lower_limb_ghost.glb",
+  "mirror": "x",
+  "mirror_x": 0.0,
+  "triangles": 9630,
+  "bytes": 175908
+ },
+ "landmarks": {
+  "file": "models/lower_limb/landmarks.json",
+  "count": 216
+ }
+}

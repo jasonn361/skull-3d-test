@@ -1,0 +1,506 @@
+// Pass 2 checks shared by both lower-limb self-test viewports.
+import { Vector3 } from 'three';
+import { fill, getLang, nameOf, t } from './i18n.js';
+import { decodeBytes, decodeRuns } from './regions.js';
+
+const $ = ( id ) => document.getElementById( id );
+const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
+const idOf = ( result ) => typeof result === 'string' ? result : result?.id || null;
+const found = ( ids, id ) => ids.some( ( item ) => idOf( item ) === id );
+const sameIds = ( a, b ) => [ ...a ].sort().join() === [ ...b ].sort().join();
+const depthControl = ( depth ) => document.querySelector( `#depth-seg button[data-depth="${ depth }"]` );
+const distance = ( a, b ) => Math.hypot( a.x - b.x, a.y - b.y );
+const notice = () => $( 'notice' ).firstElementChild;
+const currentCard = () => document.querySelector( '#card-panel-landmarks .landmark-card[data-landmark-id]' );
+
+// the number of landmarks: the length of models/lower_limb/landmarks.json (read once by runCases)
+let LANDMARK_COUNT = 0;
+
+async function until( ready, limit = 8000 ) {
+  const end = performance.now() + limit;
+  while ( ! ready() && performance.now() < end ) await wait( 35 );
+  return !! ready();
+}
+
+export async function runCases( app, { check, stage, out } ) {
+  const { viewer } = app;
+  stage( 'landmark data and controls' );
+  await app.featuresReady;
+  const feature = app.landmarks;
+  const evidence = out.landmarks = { cases: {} };
+  const test = ( name, ok, detail ) => {
+    evidence.cases[ name ] = !! ok;
+    check( name, ok, detail === undefined ? undefined : JSON.stringify( detail ) );
+  };
+  test( 'landmarks: optional lower-limb feature initialises', !! feature );
+  if ( ! feature ) return;
+  try {
+    const file = await fetch( app.section.landmarksUrl, { cache: 'no-cache' } ).then( ( r ) => r.json() );
+    LANDMARK_COUNT = Array.isArray( file?.landmarks ) ? file.landmarks.length : 0;
+  } catch { LANDMARK_COUNT = 0; }
+  test( 'landmarks: models/lower_limb/landmarks.json lists landmarks', LANDMARK_COUNT > 0, { count: LANDMARK_COUNT } );
+  const original = { depth: app.state.depth, global: app.state.landmarks, spreadOnSelect: viewer.spreadOnSelect };
+  const asked = new URLSearchParams( location.search ).get( 'lm' );
+  test( 'landmarks: Show landmarks is on unless it was turned off', asked !== null || app.state.landmarks === true, { state: app.state.landmarks } );
+  viewer.spreadOnSelect = false;
+
+  const reset = () => {
+    viewer.cancelApartSoon();
+    viewer.setApart( false, 0 );
+    viewer.showAll();
+    feature.closeLandmark();
+    viewer.select( null );
+    viewer.reset( 0 );
+    app.setPartsOpen( false );
+  };
+  try {
+    reset();
+    await checkCatalogueAndSearch( app, feature, test, evidence );
+    stage( 'landmark regions: data, painting, names, taps' );
+    await checkRegions( app, feature, test, evidence );
+    stage( 'landmark lists per bone' );
+    reset();
+    await checkLists( app, feature, test, evidence );
+    stage( 'a covered landmark and its notice' );
+    reset();
+    await checkCovered( app, feature, test, evidence );
+    stage( 'landmark attachment and level changes' );
+    reset();
+    await checkAttachmentAndLevels( app, feature, test, evidence );
+  } finally {
+    reset();
+    depthControl( original.depth || 'core' )?.click();
+    const toggle = $( 'show-landmarks' );
+    if ( toggle && Boolean( original.global ) !== ( toggle.getAttribute( 'aria-pressed' ) === 'true' ) ) toggle.click();
+    viewer.spreadOnSelect = original.spreadOnSelect;
+  }
+}
+
+async function checkCatalogueAndSearch( app, feature, test, evidence ) {
+  const { byId, pins } = feature;
+  const cardIds = [ ...byId.values() ].filter( ( item ) => item.card?.type === 'landmark' ).map( ( item ) => item.id );
+  depthControl( 'all' ).click();
+  const tree = app.tree.ui;
+  const rows = [ ...tree.branches.values() ].filter( ( row ) => row.node.kind === 'part' ).flatMap( ( row ) => row.rows.map( idOf ) );
+  const ids = [ ...byId.keys() ];
+  evidence.catalogue = { expected: LANDMARK_COUNT, models: ids.length, cards: cardIds.length, treeRows: rows.length };
+  test( 'landmarks: every landmark of landmarks.json has a card and a home tree row', ids.length === LANDMARK_COUNT && sameIds( ids, cardIds ) && sameIds( ids, rows ), evidence.catalogue );
+  // nothing of the old dots: no point cloud hangs on any bone, the pin helper draws nothing
+  let clouds = 0;
+  for ( const part of app.viewer.parts.values() ) part.mesh?.traverse( ( node ) => { if ( node.isPoints ) clouds ++; } );
+  test( 'landmarks: no dot pins are left (no point cloud on any bone, no pin or tint material)', clouds === 0
+    && ! pins.material && ! pins.tintMaterial && ! pins.points && pins.byId.size === ids.length, { clouds } );
+
+  const part = 'hip_bone_r';
+  const all = feature.treeRows( { part, home: true } );
+  const coreNames = all.filter( ( item ) => byId.get( idOf( item ) ).card.depth === 'core' );
+  depthControl( 'core' ).click();
+  const core = feature.treeRows( { part, home: true } ).filter( ( item ) => item.visible?.() !== false );
+  test( 'landmarks: core depth omits all-only landmarks', all.length > core.length && core.length === coreNames.length
+    && core.every( ( item ) => found( coreNames, idOf( item ) ) ), { core: core.length, all: all.length } );
+
+  app.setPartsOpen( true );
+  const field = $( 'parts-search' );
+  const fovea = byId.get( 'femur.fovea' );
+  const query = fovea.card.names.vi.normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /\u0111/g, 'd' ).replace( /\u0110/g, 'D' );
+  const put = ( value ) => { field.value = value; field.dispatchEvent( new Event( 'input', { bubbles: true } ) ); };
+  put( query );
+  const visible = ( el ) => el.getClientRects().length > 0;
+  const selector = '#parts-tree button[data-landmark-id="femur.fovea"]';
+  const searched = () => [ ...document.querySelectorAll( selector ) ].find( visible );
+  test( 'landmarks: tree search finds a Vietnamese name without tone marks', query !== fovea.card.names.vi && !! searched(), { visible: !! searched() } );
+  test( 'landmarks: a landmark tree row has no eye', !! searched() && ! searched().querySelector( '.eye' ) );
+  put( '' );
+  app.setPartsOpen( false );
+}
+
+const boxesApart = ( a, b ) => a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t;
+
+async function checkRegions( app, feature, test, evidence ) {
+  const { viewer } = app, { byId, regions } = feature;
+  const global = $( 'show-landmarks' );
+  test( 'landmarks: the Display row "Show landmarks" exists', !! global );
+  if ( ! global ) return;
+
+  // every landmark, every level: triangles, and somewhere below zero (inside)
+  const empty = [];
+  for ( const [ id, record ] of regions.byId ) {
+    for ( const level of [ 'full', 'medium', 'low' ] ) {
+      const packed = record.mark[ level ];
+      const tris = packed ? decodeRuns( packed.t ) : [];
+      const inside = packed ? decodeBytes( packed.g ).some( ( value ) => value < 0 ) : false;
+      const limit = app.manifest.levels[ level ].triangles;
+      if ( ! tris.length || ! inside || tris[ tris.length - 1 ] >= limit || tris.some( ( x, i ) => i && x <= tris[ i - 1 ] ) ) empty.push( id + '@' + level );
+    }
+  }
+  evidence.regions = { landmarks: regions.byId.size, empty };
+  test( 'regions: every landmark has a region with an inside at full, medium and low', regions.byId.size === LANDMARK_COUNT && byId.size === LANDMARK_COUNT && ! empty.length, evidence.regions );
+  const colours = [ ...regions.byId.values() ].map( ( record ) => record.colour );
+  test( 'regions: every landmark has a colour of the fixed palette', colours.every( ( c ) => regions.palette.includes( c ) ) && new Set( colours ).size >= 10, { used: new Set( colours ).size } );
+
+  if ( global.getAttribute( 'aria-pressed' ) !== 'true' ) global.click();
+  depthControl( 'core' ).click();
+  test( 'regions: the overview paints nothing', ! regions.overlay && ! $( 'landmark-labels' ).childElementCount );
+  const part = 'hip_bone_r', mesh = viewer.parts.get( part ).mesh;
+  viewer.select( part );
+  feature.sync();
+  const own = feature.byPart.get( part );
+  const core = own.filter( ( item ) => item.card.depth === 'core' );
+  const first = regions.overlay;
+  test( 'regions: a selected bone wears all its core landmarks, as one overlay on its own mesh', !! first && first.part === part
+    && first.mesh.parent === mesh && sameIds( first.shown.map( ( r ) => r.id ), core.map( ( item ) => item.id ) ), { shown: first?.shown.length, core: core.length } );
+  const builds = regions.builds;
+  feature.sync(); feature.sync();
+  viewer.renderNow();
+  test( 'regions: the overlay is built once (a repeated sync builds nothing)', regions.builds === builds && regions.overlay === first );
+  const material = regions.material;
+  test( 'regions: the overlay is depth tested, writes no depth and is offset off the surface', material.depthTest && ! material.depthWrite
+    && material.polygonOffset && material.polygonOffsetFactor === - 1 && material.polygonOffsetUnits === - 1 && first?.mesh.renderOrder === 6 );
+  // neighbours on the bone differ in colour (regions that share a vertex)
+  const marks = first ? first.mesh.geometry.getAttribute( 'mark' ) : null;
+  test( 'regions: core regions are plain, none striped as extra', !! marks && ! Array.from( { length: marks.count }, ( _, i ) => marks.getY( i ) % 2 ).some( Boolean ) );
+
+  depthControl( 'all' ).click();
+
+  feature.sync();
+  const all = regions.overlay;
+  const marksAll = all?.mesh.geometry.getAttribute( 'mark' );
+  const striped = new Set();
+  if ( marksAll ) for ( let i = 0; i < marksAll.count; i++ ) if ( marksAll.getY( i ) % 2 === 1 ) striped.add( marksAll.getX( i ) );
+  const extras = own.filter( ( item ) => item.card.depth !== 'core' );
+  test( 'regions: All adds the extra landmarks of the bone, striped', !! all && all !== first && all.shown.length === own.length
+    && striped.size === extras.length && extras.length > 0 && extras.every( ( item ) => striped.has( all.index.get( item.id ) ) ), { shown: all?.shown.length, striped: striped.size } );
+  test( 'regions: the overlay of the Core set was freed', ! first?.mesh.parent );
+
+  // names: the current language, never overlapping, in every view
+  const names = { overlaps: [], counts: {}, wrong: [] };
+  for ( const view of [ 'front', 'right', 'back', 'left', 'top' ] ) {
+    viewer.view( view, 0 );
+    viewer.focusPart( part, 0 );
+    viewer.view( view, 0 );
+    viewer.renderNow();
+    regions._placeLabels( true );
+    const shown = regions.labels.filter( ( label ) => label.shown );
+    names.counts[ view ] = shown.length;
+    const rects = shown.map( ( label ) => { const r = label.text.getBoundingClientRect(); return { id: label.record.id, l: r.left, t: r.top, r: r.right, b: r.bottom }; } );
+    for ( let i = 0; i < rects.length; i++ ) for ( let j = i + 1; j < rects.length; j++ ) {
+      if ( ! boxesApart( rects[ i ], rects[ j ] ) ) names.overlaps.push( view + ':' + rects[ i ].id + '/' + rects[ j ].id );
+    }
+    for ( const label of shown ) {
+      const want = byId.get( label.record.id ).card.names;
+      if ( label.text.textContent !== ( want[ getLang() ] || want.en ) ) names.wrong.push( label.record.id );
+    }
+  }
+  evidence.names = names;
+  test( 'regions: names are shown from the front, back and both sides, and none overlaps another in any view', [ 'front', 'right', 'back', 'left' ].every( ( view ) => names.counts[ view ] >= 3 ) && ! names.overlaps.length, names );
+  test( 'regions: a name is the landmark name in the current language', ! names.wrong.length, names.wrong );
+  const before = getLang(), other = before === 'vi' ? 'en' : 'vi';
+  document.querySelector( `#lang-seg button[data-lang="${ other }"]` ).click();
+  feature.sync();
+  const swapped = regions.labels.length > 0 && regions.labels.every( ( label ) => {
+    const want = byId.get( label.record.id ).card.names; return label.text.textContent === ( want[ other ] || want.en ); } );
+  document.querySelector( `#lang-seg button[data-lang="${ before }"]` ).click();
+  feature.sync();
+  test( 'regions: the names follow the language switch', swapped && getLang() === before );
+
+  // a name hides when its region faces away
+  viewer.view( 'right', 0 ); viewer.renderNow(); regions._placeLabels( true );
+  const lateral = new Set( regions.labels.filter( ( label ) => label.shown ).map( ( label ) => label.record.id ) );
+  viewer.view( 'left', 0 ); viewer.renderNow(); regions._placeLabels( true );
+  const medial = new Set( regions.labels.filter( ( label ) => label.shown ).map( ( label ) => label.record.id ) );
+  test( 'regions: a region that faces away has no name (the iliac fossa from outside, the acetabulum from inside)',
+    ! lateral.has( 'hip_bone.iliac_fossa' ) && ! medial.has( 'hip_bone.lunate_surface' ) && ! medial.has( 'hip_bone.acetabular_fossa' ), { lateral: lateral.size, medial: medial.size } );
+
+  // taps: on a region, on its name, beside the bone
+  const taps = { region: [], name: [], missed: [] };
+  for ( const view of [ 'right', 'left' ] ) {
+    viewer.view( view, 0 ); viewer.renderNow(); regions._placeLabels( true );
+    const rect = viewer.canvas.getBoundingClientRect();
+    for ( const label of regions.labels.filter( ( item ) => item.shown ) ) {
+      const id = label.record.id;
+      const at = { x: rect.left + label.at.x, y: rect.top + label.at.y };
+      const hit = viewer.pick( at.x, at.y );
+      const got = hit === part ? regions.regionAt( at.x, at.y ) : null;
+      if ( got === id ) taps.region.push( id ); else taps.missed.push( id + '>' + got );
+      const mid = { x: rect.left + ( label.box.l + label.box.r ) / 2, y: rect.top + ( label.box.t + label.box.b ) / 2 };
+      if ( feature.pickAt( mid.x, mid.y, viewer.pick( mid.x, mid.y ) ) === id ) taps.name.push( id );
+    }
+  }
+  evidence.taps = { region: taps.region.length, name: taps.name.length, missed: taps.missed };
+  test( 'regions: the point under a name mark is in that landmark region (the region drawn on top there)', taps.region.length >= 9 && taps.missed.length <= 2, evidence.taps );
+  test( 'regions: a tap on a name picks its landmark', taps.name.length >= taps.region.length && taps.name.length >= 9, evidence.taps );
+  viewer.view( 'right', 0 ); viewer.renderNow(); regions._placeLabels( true );
+  const target = regions.labels.find( ( label ) => label.shown && label.record.id === 'hip_bone.ischial_tuberosity' ) || regions.labels.find( ( label ) => label.shown );
+  const rect = viewer.canvas.getBoundingClientRect();
+  const point = target && { x: rect.left + target.at.x, y: rect.top + target.at.y };
+  const act = point && feature.tapAction( point.x, point.y, viewer.pick( point.x, point.y ) );
+  act?.();
+  const id = target?.record.id;
+  test( 'regions: a tap on a region selects that landmark and opens its card', typeof act === 'function' && feature.active === id
+    && currentCard()?.dataset.landmarkId === id && $( 'card-tab-landmarks' ).getAttribute( 'aria-selected' ) === 'true', { id } );
+  test( 'regions: the selected region is marked for the brighter, outlined drawing and its name is marked', regions.material.uniforms.uSel.value === regions.overlay.index.get( id )
+    && regions.labels.filter( ( label ) => label.node.classList.contains( 'sel' ) ).map( ( label ) => label.record.id ).join() === id );
+  test( 'landmark card: one language only (no second-language name line) and no review tag', ! currentCard()?.querySelector( '.landmark-alt' ) && ! /Đã đối chiếu|Cross-checked|Bản nháp|Draft/.test( currentCard()?.textContent || '' ) );
+  const swatch = currentCard()?.querySelector( '.landmark-title .landmark-icon' );
+  const rgb = ( hex ) => 'rgb(' + [ 1, 3, 5 ].map( ( i ) => parseInt( hex.slice( i, i + 2 ), 16 ) ).join( ', ' ) + ')';
+  test( 'regions: the card title carries the swatch of the region colour', !! swatch && swatch.style.color === rgb( regions.colourOf( id ) ), { colour: regions.colourOf( id ) } );
+  // beside the bone, away from every name: nothing
+  let emptyPick = 'none tried';
+  for ( const [ x, y ] of [ [ rect.left + 70, rect.top + 120 ], [ rect.left + 70, rect.bottom - 80 ], [ rect.right - 380, rect.top + 100 ] ] ) {
+    if ( viewer.pick( x, y ) || regions.labelAt( x, y ) ) continue;
+    emptyPick = feature.pickAt( x, y, null ) || feature.tapEmpty( x, y );
+    break;
+  }
+  test( 'regions: empty space picks nothing', emptyPick === null, { emptyPick } );
+  feature.closeLandmark();
+  test( 'regions: back from the landmark, no region is marked', regions.material.uniforms.uSel.value === - 1 && ! feature.active );
+
+  // the list rows carry the same colours
+  $( 'card-tab-landmarks' ).click();
+  const rows = [ ...document.querySelectorAll( '#card-panel-landmarks .landmark-list .landmark-row' ) ];
+  test( 'regions: every list row has the swatch of its region colour', rows.length === own.length && rows.every( ( row ) =>
+    row.querySelector( '.landmark-icon' ).style.color === rgb( regions.colourOf( row.dataset.landmarkId ) ) ), { rows: rows.length } );
+  test( 'regions: the rows of the extra landmarks have the striped swatch', rows.filter( ( row ) => row.querySelector( '.landmark-icon' ).dataset.swatch === 'extra' ).length === extras.length );
+
+  // Show landmarks off: only an open landmark keeps its region; the Landmarks tab alone turns them on
+  $( 'card-tab-overview' ).click();
+  global.click();
+  feature.sync();
+  const offNone = ! regions.overlay;
+  $( 'card-tab-landmarks' ).click();
+  feature.sync();
+  const tabOn = regions.overlay?.shown.length === own.length;
+  $( 'card-tab-overview' ).click();
+  feature.select( 'hip_bone.ilium', { source: 'pin', ms: 0 } );
+  $( 'card-tab-overview' ).click();
+  feature.sync();
+  const onlyOpen = regions.overlay?.shown.map( ( r ) => r.id ).join() === 'hip_bone.ilium';
+  test( 'regions: with Show landmarks off nothing is painted on Overview, the Landmarks tab paints the bone, an open landmark keeps its own region', offNone && tabOn && onlyOpen, { offNone, tabOn, onlyOpen } );
+  feature.closeLandmark();
+  global.click();
+  viewer.select( null );
+  feature.sync();
+  test( 'regions: deselecting the bone frees the overlay and the names', ! regions.overlay && ! $( 'landmark-labels' ).childElementCount );
+}
+
+async function checkLists( app, feature, test, evidence ) {
+  const { viewer } = app, { byId, byPart } = feature;
+  depthControl( 'all' ).click();
+  const wrong = [], notes = {};
+  const bones = [ ...viewer.parts.keys() ].filter( ( id ) => /metatarsal|phalanx|cuneiform|sesamoid/.test( id ) );
+  for ( const part of bones ) {
+    viewer.select( part );
+    $( 'card-tab-landmarks' ).click();
+    const rows = [ ...document.querySelectorAll( '#card-panel-landmarks .landmark-list .landmark-row' ) ].map( ( row ) => row.dataset.landmarkId );
+    const own = ( byPart.get( part ) || [] ).map( ( item ) => item.id );
+    if ( ! sameIds( rows, own ) || rows.some( ( id ) => byId.get( id ).part !== part ) ) wrong.push( part );
+    const note = document.querySelector( '#card-panel-landmarks .landmark-note' );
+    notes[ part ] = note?.dataset.note || null;
+    if ( ! own.length && ( note?.dataset.note !== 'landmark_none' || note.textContent !== t( 'landmark_none' ) ) ) wrong.push( part + ':note' );
+    if ( document.querySelector( '#card-panel-landmarks' ).textContent.includes( t( 'nothing_found' ) ) ) wrong.push( part + ':nothing_found' );
+  }
+  evidence.lists = { bones: bones.length, wrong };
+  test( 'lists: every metatarsal, phalanx, cuneiform and the sesamoids list their own landmarks only; a bone without any says so', bones.length >= 23 && ! wrong.length, evidence.lists );
+
+  // the switch shows what it changes
+  viewer.select( 'hip_bone_r' );
+  $( 'card-tab-landmarks' ).click();
+  depthControl( 'core' ).click();
+  const count = ( depth ) => document.querySelector( `#landmark-depth button[data-depth="${ depth }"] .landmark-count` )?.textContent;
+  const own = byPart.get( 'hip_bone_r' );
+  const core = own.filter( ( item ) => item.card.depth === 'core' ).length;
+  test( 'lists: the Core | All switch carries the counts of the bone', count( 'core' ) === String( core ) && count( 'all' ) === String( own.length ), { core: count( 'core' ), all: count( 'all' ) } );
+  const coreRows = document.querySelectorAll( '#card-panel-landmarks .landmark-row' ).length;
+  test( 'lists: a bone with extra landmarks has the switch and Core lists fewer rows than All', core < own.length && coreRows === core, { coreRows, core, all: own.length } );
+  document.querySelector( '#landmark-depth button[data-depth="all"]' ).click();
+  const flashed = document.querySelectorAll( '#card-panel-landmarks .landmark-row.lm-new' ).length;
+  const rows = document.querySelectorAll( '#card-panel-landmarks .landmark-row' ).length;
+  test( 'lists: switching to All lists the extra landmarks and flashes just those rows', rows === own.length && flashed === own.length - core && flashed > 0
+    && feature.regions.overlay?.shown.length === own.length, { rows, flashed } );
+  app.sectionCard.refresh?.();
+  $( 'card-tab-overview' ).click(); $( 'card-tab-landmarks' ).click();
+  test( 'lists: the flash is not repeated by a later redraw', document.querySelectorAll( '#card-panel-landmarks .landmark-row.lm-new' ).length === 0 );
+  // a bone whose landmarks are all core has no switch (Core and All are the same there) and lists them all
+  const plain = [ ...byPart ].find( ( [ , items ] ) => items.length && items.every( ( item ) => item.card.depth === 'core' ) )?.[ 0 ];
+  viewer.select( plain );
+  $( 'card-tab-landmarks' ).click();
+  depthControl( 'core' ).click();
+  test( 'lists: a bone whose landmarks are all core has no Core | All switch and lists them all, with no note', !! plain
+    && ! document.querySelector( '#landmark-depth' ) && ! document.querySelector( '#card-panel-landmarks .landmark-note' )
+    && document.querySelectorAll( '#card-panel-landmarks .landmark-row' ).length === byPart.get( plain ).length, { plain } );
+  depthControl( 'all' ).click();
+
+  // a landmark card: what it is first, then the tips; no fact printed twice
+  const order = [], twice = [];
+  for ( const [ id, item ] of byId ) {
+    const sentences = feature.content.sentences( item.card, 'all' );
+    if ( ! sentences.length ) continue;
+    const card = feature.landmarkCard( item );
+    const first = card.querySelector( '.landmark-description' );
+    const tip = card.querySelector( '.landmark-leading-tip, .landmark-tips' );
+    if ( ! first || ( tip && ! ( first.compareDocumentPosition( tip ) & Node.DOCUMENT_POSITION_FOLLOWING ) ) ) order.push( id );
+    const lastSentence = [ ...card.querySelectorAll( '.landmark-description' ) ].pop();
+    const lead = card.querySelector( '.landmark-leading-tip' );
+    if ( lead && ! ( lastSentence.compareDocumentPosition( lead ) & Node.DOCUMENT_POSITION_FOLLOWING ) ) order.push( id + ':lead' );
+    const said = new Set( sentences.flatMap( ( row ) => row.facts_in_text || [] ) );
+    if ( [ ...card.querySelectorAll( 'li[data-fact-id]' ) ].some( ( li ) => said.has( li.dataset.factId ) ) ) twice.push( id );
+  }
+  test( 'lists: on a landmark card the sentences that say what it is come before any tip', ! order.length, order.slice( 0, 6 ) );
+  test( 'lists: a fact a sentence already says is not printed again as a bullet', ! twice.length, twice.slice( 0, 6 ) );
+}
+
+async function checkCovered( app, feature, test, evidence ) {
+  const { viewer } = app;
+  const id = 'femur.fovea', item = feature.byId.get( id );
+  const all = viewer.shownCount();
+  feature.select( id, { source: 'list', ms: 0 } );
+  const isolated = await until( () => viewer.shownCount() === 1 && viewer._soloPart() === item.part );
+  const firstNote = notice();
+  const bone = app.manifest.parts.find( ( part ) => part.id === item.part );
+  const noteText = fill( t( 'landmark_alone' ), { name: nameOf( bone ) } );
+  const noteMatches = !! firstNote && ! $( 'notice' ).hidden && $( 'notice' ).textContent.includes( noteText );
+  const point = feature.pins.project( id );
+  const visible = point && point.x >= 0 && point.x <= viewer.width && point.y >= 0 && point.y <= viewer.height;
+  test( 'landmarks: the covered fovea opens its femur alone and is framed', isolated && visible
+    && feature.active === id && currentCard()?.dataset.landmarkId === id && $( 'card-tab-landmarks' ).getAttribute( 'aria-selected' ) === 'true' );
+  test( 'landmarks: the covered-bone notice appears once', noteMatches );
+  $( 'btn-showall' ).click();
+  const returned = viewer.shownCount() === all;
+  test( 'landmarks: Show all brings back the whole leg', returned, { all, after: viewer.shownCount() } );
+  feature.closeLandmark();
+  viewer.select( null );
+  feature.select( id, { source: 'list', ms: 0 } );
+  await until( () => viewer.shownCount() === 1 );
+  test( 'landmarks: repeated cover does not recreate the notice', noteMatches && notice() === firstNote );
+  evidence.covered = { isolated, noteMatches, returned };
+}
+
+// Compare the tint to canonical GLB triangle indices independently of the viewer's BVH.
+async function sourceFaceSamples( url, part, triangleIds ) {
+  const response = await fetch( url );
+  if ( ! response.ok ) throw new Error( 'test could not load ' + url );
+  const bytes = await response.arrayBuffer();
+  const view = new DataView( bytes );
+  const jsonBytes = view.getUint32( 12, true );
+  const glb = JSON.parse( new TextDecoder().decode( new Uint8Array( bytes, 20, jsonBytes ) ) );
+  const start = 28 + jsonBytes;
+  const node = glb.nodes.find( ( item ) => ( item.extras?.part_id || item.name ) === part );
+  const mesh = glb.meshes[ node.mesh ].primitives[ 0 ];
+  const attr = ( index ) => {
+    const entry = glb.accessors[ index ];
+    const buffer = glb.bufferViews[ entry.bufferView ];
+    return { start: start + ( buffer.byteOffset || 0 ) + ( entry.byteOffset || 0 ), stride: buffer.byteStride, component: entry.componentType };
+  };
+  const index = mesh.indices !== undefined ? attr( mesh.indices ) : null;
+  const positions = attr( mesh.attributes.POSITION );
+  const readIndex = ( i ) => ! index ? i : index.component === 5125
+    ? view.getUint32( index.start + 4 * i, true ) : index.component === 5123
+      ? view.getUint16( index.start + 2 * i, true ) : view.getUint8( index.start + i );
+  if ( positions.component !== 5126 ) throw new Error( 'test expects Float32 landmark source vertices' );
+  return triangleIds.flatMap( ( triangle ) => [ 0, 1, 2 ].flatMap( ( corner ) => {
+    const position = positions.start + ( positions.stride || 12 ) * readIndex( triangle * 3 + corner );
+    return [ 0, 4, 8 ].map( ( delta ) => view.getFloat32( position + delta, true ) );
+  } ) );
+}
+
+async function checkAttachmentAndLevels( app, feature, test, evidence ) {
+  const { viewer } = app, { pins, regions, byId } = feature;
+  const shown = $( 'show-landmarks' );
+  if ( shown.getAttribute( 'aria-pressed' ) !== 'true' ) shown.click();
+  depthControl( 'all' ).click();
+  await app.spreadReady;
+  const id = 'femur.patellar_surface', item = byId.get( id ), bone = item.part;
+  const startLevel = viewer.level;
+  const mesh = () => viewer.parts.get( bone ).mesh;
+  const shiftOf = ( part ) => viewer.parts.get( part ).mesh.getWorldPosition( new Vector3() );
+  viewer.select( bone );
+  feature.sync();
+  const overlay = regions.overlay;
+  const mismatch = () => {   // the largest distance (m) between an overlay vertex and the bone's own vertex it copies
+    const o = regions.overlay, m = mesh();
+    const own = m.geometry.getAttribute( 'position' ), mine = o.mesh.geometry.getAttribute( 'position' );
+    o.mesh.updateWorldMatrix( true, false );
+    let worst = 0, n = 0;
+    const a = new Vector3(), b = new Vector3();
+    for ( const record of o.shown ) {
+      const cut = o.cuts.get( record.id ), start = o.starts.get( record.id );
+      for ( let i = 0; i < cut.corners.length; i += 7 ) {
+        a.fromBufferAttribute( mine, start + i ).applyMatrix4( o.mesh.matrixWorld );
+        b.fromBufferAttribute( own, cut.corners[ i ] ).applyMatrix4( m.matrixWorld );
+        worst = Math.max( worst, a.distanceTo( b ) );
+        n ++;
+      }
+    }
+    return { worst, n };
+  };
+  const still = mismatch();
+  const before = shiftOf( bone ), anchorBefore = regions.worldAnchor( id ).clone(), pinBefore = pins.worldPoint( id ).clone();
+  viewer.setApart( true, 0 );
+  const spread = mismatch();
+  const spreadMoved = [ ...viewer.apart.offsets.keys() ].length > 0;
+  test( 'regions: the regions sit on the bone exactly, at rest and spread apart (0 mm)', !! overlay && still.n > 100 && still.worst < 1e-7 && spreadMoved && spread.worst < 1e-7
+    && regions.overlay === overlay && overlay.mesh.parent === mesh(), { still, spread } );
+  const beforeRail = shiftOf( bone );
+  const went = viewer.rails.length > 0 && viewer.railTo( 0, viewer.rails[ 0 ].len / 2, 0 );
+  const railDelta = shiftOf( bone ).sub( beforeRail );
+  const slid = mismatch();
+  const anchorDelta = regions.worldAnchor( id ).sub( anchorBefore ), boneDelta = shiftOf( bone ).sub( before );
+  const pinDelta = pins.worldPoint( id ).sub( pinBefore );
+  test( 'regions: a rail slide carries the regions, the name marks and the landmark points with the bone (0 mm)', went && railDelta.length() > 0.001
+    && slid.worst < 1e-7 && anchorDelta.distanceTo( boneDelta ) < 1e-7 && pinDelta.distanceTo( boneDelta ) < 1e-7 && regions.overlay === overlay,
+    { travelled: railDelta.length(), slid, error: anchorDelta.distanceTo( boneDelta ) } );
+  viewer.setApart( false, 0 );
+  feature.select( id, { source: 'pin', ms: 0 } );
+  test( 'regions: selecting a landmark keeps the overlay (no rebuild), only the mark changes', regions.overlay === overlay
+    && regions.material.uniforms.uSel.value === overlay.index.get( id ) );
+
+  const levels = {};
+  let previous = null;
+  for ( const level of [ 'low', 'medium', 'full' ] ) {
+    let freed = false;
+    const old = regions.overlay;
+    old?.mesh.geometry.addEventListener( 'dispose', () => { freed = true; } );
+    if ( viewer.level !== level ) await app.setLevel( level );
+    const now = regions.overlay, m = mesh();
+    const cut = now?.cuts.get( id );
+    const given = item.tris[ level ];
+    const has = new Set( cut ? Array.from( cut.tris ) : [] );
+    const total = now ? now.shown.reduce( ( sum, record ) => sum + now.cuts.get( record.id ).tris.length, 0 ) : - 1;
+    levels[ level ] = { region: cut?.tris.length, area: given.length, attached: now?.mesh.parent === m, rebuilt: now !== previous,
+      triangles: now ? now.mesh.geometry.getAttribute( 'position' ).count / 3 : 0, total, freed: viewer.level === startLevel && ! previous ? null : freed };
+    test( 'regions: the overlay is rebuilt for ' + level + ' on that level\'s own mesh, the area keeps every triangle it was given', !! now && now.level === level
+      && now.mesh.parent === m && now !== previous && levels[ level ].triangles === total && given.every( ( tri ) => has.has( tri ) ) && feature.active === id
+      && regions.material.uniforms.uSel.value === now.index.get( id ) && mismatch().worst < 1e-7, levels[ level ] );
+    previous = now;
+    await until( () => !! m.geometry.boundsTree );
+    const sampleIndices = [ 0, Math.floor( cut.tris.length / 2 ), cut.tris.length - 1 ];
+    const fromFile = await sourceFaceSamples( app.manifest.levels[ level ].file, bone, sampleIndices.map( ( i ) => cut.tris[ i ] ) );
+    const position = now.mesh.geometry.getAttribute( 'position' ).array, start = now.starts.get( id );
+    const fromOverlay = sampleIndices.flatMap( ( i ) => Array.from( position.subarray( ( start + i * 3 ) * 3, ( start + i * 3 ) * 3 + 9 ) ) );
+    const exact = fromOverlay.length === fromFile.length && fromOverlay.every( ( value, i ) => Math.abs( value - fromFile[ i ] ) < 1e-7 );
+    levels[ level ].preservedFaceOrder = exact && m.geometry.boundsTree?.indirect === true;
+    test( 'regions: painted triangles agree with the GLB face order after building the BVH at ' + level, levels[ level ].preservedFaceOrder );
+    // a tap in the middle of the patellar surface still finds it at this level
+    const deep = Array.from( cut.tris ).filter( ( tri, i ) => cut.g[ i * 3 ] < 0 && cut.g[ i * 3 + 1 ] < 0 && cut.g[ i * 3 + 2 ] < 0 );
+    const face = deep[ Math.floor( deep.length / 2 ) ];
+    const own = m.geometry.getAttribute( 'position' ), index = m.geometry.index;
+    const centre = new Vector3();
+    for ( let c = 0; c < 3; c++ ) centre.add( new Vector3().fromBufferAttribute( own, index.getX( face * 3 + c ) ) );
+    centre.multiplyScalar( 1 / 3 );
+    const hit = regions.regionOnFace( face, centre );
+    levels[ level ].picked = hit;
+    test( 'regions: a point on the patellar surface is picked as a femur landmark at ' + level, typeof hit === 'string' && hit.startsWith( 'femur.' ), { hit } );
+  }
+  if ( viewer.level !== startLevel ) await app.setLevel( startLevel );
+  const originalSide = viewer.ghostSide;
+  const point = pins.worldPoint( id ).clone();
+  const opposite = originalSide === 'left' ? 'right' : 'left';
+  viewer.setGhostSide( opposite );
+  const mirror = pins.worldPoint( id );
+  const plane = app.manifest.ghost.mirror_x;
+  test( 'regions: the mirror reflects the landmark and its regions with the studied bone', Math.abs( mirror.x + point.x - 2 * plane ) < 1e-7
+    && Math.abs( mirror.y - point.y ) < 1e-7 && Math.abs( mirror.z - point.z ) < 1e-7
+    && regions.overlay?.mesh.parent === viewer.parts.get( bone ).mesh && mismatch().worst < 1e-7 );
+  viewer.setGhostSide( originalSide );
+  evidence.area = levels;
+}

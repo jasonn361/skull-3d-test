@@ -1,0 +1,2707 @@
+// The 3D view: renderer, camera, controls, parts, on-demand drawing, picking.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+import { SpreadWorld, buildSolid } from './spread.js';
+import { SKULL, POLE } from './sections.js';
+import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
+import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
+
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+const PI = Math.PI;
+export const VIEWS = SKULL.views;
+// The six directions a view button can stay marked for (see viewName), and how far (radians)
+// the camera's orientation may be from that view's before the mark goes (about 6 degrees).
+const VIEW_NAMES = [ 'front', 'back', 'right', 'left', 'top', 'below' ];
+const VIEW_MARK_RAD = 0.1;
+const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m4 = new THREE.Matrix4();
+const _v1 = new THREE.Vector3(), _zero = new THREE.Vector3(), _sph = new THREE.Spherical();
+// Selection (2026-12-07.11, the owner's wish: no blue fill, no greyed-out rest): every part keeps
+// its own colours, the selected one included; the selected part gets a thin soft sky blue outline (the owner's wish of 2026-12-08: less obstructive, thinner and lighter)
+// (SEL_WIDTH CSS px) with a thin dark rim outside it (SEL_RIM px more), so it reads on the dark
+// and the light page and next to every bone. The outline goes round the part's whole shape on
+// screen, drawn over its neighbours (a tooth or a nasal bone sits among other parts, where a
+// depth-tested outline hardly showed), and also round the parts of it that others hide. The soft sky blue (#6EC1FF) is more saturated than
+// any colour-by-bone colour (chroma 0.085, see main.js) and was picked to stay clear of them
+// (the bone colours sit between warm and green hues). Where other parts hide the
+// selected one, the x-ray shows it as a see-through soft blue layer. A short soft pulse (outline a
+// little wider, the x-ray a little stronger, SEL_PULSE_MS) marks a new selection; none with
+// prefers-reduced-motion.
+const SEL_COLOR = new THREE.Color( '#6EC1FF' );
+const SEL_RIM_COLOR = new THREE.Color( '#06243D' );
+const SEL_WIDTH = 2.5;
+const SEL_RIM = 1;
+const SEL_XRAY_ALPHA = 0.28;
+const SEL_PULSE_MS = 650;
+const SEL_PULSE_PX = 1.5;
+
+// Natural colouring: warm bone, the shade a little darker and cooler (anime style), a flat
+// light mid-tone between them; teeth clean white with a soft warm-grey shade (only in the
+// gaps between them).
+function naturalTones( material ) {
+  if ( material === 'tooth' ) {
+    return tones( '#FBF9F3', '#FBF9F3', '#D9D6CC', '#B9B4A8', '#6B6358', '#3A332D' );
+  }
+  return deriveTones( '#F0E4CB', { shadeL: 0.84, shadeHue: 26, cavityL: 0.47, mid: '#E2D2B6', line: '#5A4636' } );
+}
+// Colour by bone: every bone's own tones, but one shared neutral cavity tone, so the inside
+// of an orbit reads as a hollow and not as a dark green or brown stain.
+const CODED_CAVITY = '#4A4250';
+
+const FOV = 28;
+const GHOST_COLOR = '#96929A';
+const GHOST_OPACITY = 0.25;
+// "Spread apart": each way (ms); a slide of the selected part along a rail, stepped or sent home
+// (ms); a tap on a rail's arrow takes the part this share of the rail further.
+// What moves and where to is worked out in js/spread.js from the parts' shapes and from the
+// region's own description (setSpreadData); nothing in this file knows which region it shows.
+const APART_MS = 280;
+const RAIL_MS = 180;
+const RAIL_STEP = 1 / 3;
+// free turning: how near a pole the camera may come (radians; the turn goes on past it)
+const FREE_EPS = 1e-4;
+const _zAxis = new THREE.Vector3( 0, 0, 1 );
+// keepInView: the camera's ease (ms), and how far (px) the part's outline and the middle of an
+// arrow stay inside the free area's edge (an arrow is 48 px with 6 px kept clear: 30)
+const KIV_MS = 420;
+const KIV_PART_PX = 12;
+const KIV_ARROW_PX = 30;
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+// adds the offset o (or nothing) to the points a[ from .. to ) (x, y, z after each other)
+function addOffset( a, from, to, o ) {
+  if ( ! o ) return;
+  for ( let i = from; i < to; i += 3 ) { a[ i ] += o.x; a[ i + 1 ] += o.y; a[ i + 2 ] += o.z; }
+}
+
+const noRaycast = () => {};
+const ease = ( k ) => ( k < 0.5 ? 4 * k * k * k : 1 - Math.pow( - 2 * k + 2, 3 ) / 2 );
+
+// Frame rate of motion, for the small readout on the page. The view draws on demand, so the time
+// between two frames is a frame time only when they were drawn back to back: the later one was
+// asked for while the earlier, a moving one, was being drawn, or within about one screen refresh
+// after it was finished (input events arrive about once per refresh, so a zoom by smooth wheel or
+// pinch, which has no glide, still counts). How soon the next frame was asked for is what decides,
+// not how long frames take: so the follow window is the screen's refresh interval, learned once
+// at the start and only ever made shorter. Pauses of the hand, the sharp frame after a movement,
+// frames started by a timer and the separate notches of a notched mouse wheel are left out.
+// Costs a few additions per frame, has no timer of its own, never asks for a frame, and reports
+// about twice a second while the model moves.
+const median = ( a ) => {
+  const s = Array.from( a ).sort( ( x, y ) => x - y ), k = s.length >> 1;
+  return s.length % 2 ? s[ k ] : ( s[ k - 1 ] + s[ k ] ) / 2;
+};
+// The frame rate of a window without its longest tenth of intervals (at least one): a flight
+// often starts with a long frame or two that come from page work (the card, the list), not from
+// drawing; the detail governor must judge sustained speed only. `kept` holds the first intervals
+// of the window (at most 128); when there were more, the mean of the kept ones stands for the rest.
+function steadyRate( kept, n, ms ) {
+  if ( ! n || ! ( ms > 0 ) ) return 0;
+  const k = Math.max( 1, Math.ceil( 0.1 * n ) );
+  if ( k >= n ) return 1000 * n / ms;
+  const all = Array.from( kept );
+  if ( n > all.length && all.length ) {
+    const mean = all.reduce( ( a, b ) => a + b, 0 ) / all.length;
+    for ( let i = all.length; i < n; i ++ ) all.push( mean );
+  }
+  all.sort( ( a, b ) => b - a );
+  let rest = 0;
+  for ( let i = k; i < all.length; i ++ ) rest += all[ i ];
+  return rest > 0 ? 1000 * ( n - k ) / rest : 1000 * n / ms;
+}
+export class FpsMeter {
+
+  constructor( report ) {
+    this.report = report; // ( framesPerSecond, live, fresh, ms, n, steady ) => void
+    this.value = 0; // last reported figure (0: nothing measured yet)
+    this.steady = 0; // the same window without its longest intervals (see steadyRate)
+    this.live = false; // a movement is being measured (the readout is lit)
+    this.last = 0; // animation-frame time of the previous moving frame, ms (0: not known)
+    this.sum = 0; // ms of the intervals counted so far in the open window
+    this.n = 0; // intervals counted so far in the open window
+    this.first = 0; // animation-frame time at which the window's first counted interval began
+    this.dts = new Float32Array( 128 ); // the intervals of the open window (any beyond 128 are not kept)
+    // a fast window only ever lowers the refresh (see _report); the learning sets it to the value
+    // two samples agreed on (afterwards only a shorter sample replaces it), which can be longer
+    // than a value a fast window set before anything was learned
+    this.refresh = 1000 / 60; // the screen's refresh interval, ms (learned by the viewer)
+    this.learned = false;
+    this.period = Math.min( 50, this.refresh ); // follow window: a frame asked for sooner than this (+3 ms) follows
+  }
+
+  // The next frame was asked for `gap` ms after the previous moving frame was finished; ts: its
+  // animation-frame time, endAt: when the previous frame was finished. A frame asked for after
+  // the previous one was finished (by input, not by the movement itself) must also have run at
+  // the first refresh that the work of the previous frame allows: when drawing takes almost a
+  // whole refresh, a separate wheel notch still arrives inside the follow window, but its frame
+  // runs refreshes later than the work explains (it waited for the hand), so it does not follow.
+  // Frames asked for while the one before was being drawn (a drag, a glide, a flight) always
+  // follow, however long they take.
+  follows( gap, ts, endAt ) {
+    if ( ! ( gap < this.period + 3 ) ) return false;
+    if ( gap >= 0 && ts && this.last && endAt > this.last ) {
+      const need = Math.max( 1, Math.ceil( ( endAt - this.last ) / this.refresh - 0.1 ) );
+      if ( Math.round( ( ts - this.last ) / this.refresh ) > need ) return false;
+    }
+    return true;
+  }
+
+  // the refresh interval measured from empty animation frames
+  learn( ms ) {
+    if ( ! ( ms > 3 && ms < 50 ) ) return false;
+    this.refresh = ms;
+    this.period = Math.min( 50, this.refresh );
+    this.learned = true;
+    return true;
+  }
+
+  // A moving frame was drawn. ts: its animation-frame time (nothing when a timer started it);
+  // follows: it was drawn back to back with the moving frame before it.
+  frame( ts, follows ) {
+    if ( ! ts ) { this.last = 0; return; }
+    const dt = ts - this.last;
+    if ( follows && this.last && dt > 0 && dt < 300 ) {
+      if ( ! this.n ) this.first = this.last;
+      if ( this.n < this.dts.length ) this.dts[ this.n ] = dt;
+      this.sum += dt;
+      this.n ++;
+      // half a second of frames, or (slow, jerky drags) 8 frames spread over half a second
+      if ( this.sum >= 500 || ( this.n >= 8 && ts - this.first >= 500 ) ) this._report( true );
+    }
+    this.last = ts;
+  }
+
+  // The movement is over (the sharp frame is drawn, or drawing stopped): the tail of the movement
+  // is reported if it holds 8 intervals or more and either a quarter of a second of them or the
+  // only measure of this movement; anything less is forgotten, so it can never be mixed into the
+  // next movement. The readout dims.
+  settle() {
+    this.last = 0;
+    if ( this.n >= 8 && ( this.sum >= 250 || ! this.live ) ) { this._report( false ); return; }
+    this.sum = 0; this.n = 0;
+    if ( this.live ) { this.live = false; this.report( this.value, false, false, 0, 0, this.steady ); }
+  }
+
+  // A frame that is not part of the movement was drawn: the next interval is not a frame time.
+  skip() { this.last = 0; }
+
+  // Forget the open window without reporting (the figure and the lit state stay); the next
+  // interval is not counted either (what is drawn has just changed).
+  drop() { this.sum = 0; this.n = 0; this.last = 0; }
+
+  _report( live ) {
+    const ms = this.sum, n = this.n;
+    const kept = this.dts.subarray( 0, Math.min( n, this.dts.length ) );
+    // a screen faster than was learned (or than the start value): follow it
+    const med = median( kept );
+    if ( med < 0.75 * this.refresh ) this.refresh = Math.max( 4, med );
+    this.period = Math.min( 50, this.refresh );
+    this.value = 1000 * n / ms;
+    this.steady = steadyRate( kept, n, ms );
+    this.sum = 0; this.n = 0;
+    this.live = live;
+    this.report( this.value, live, true, ms, n, this.steady );
+  }
+
+}
+
+export class Viewer {
+
+  constructor( canvas, manifest, opts = {} ) {
+    this.canvas = canvas;
+    this.manifest = manifest;
+    this.look = manifest.anime_look;
+    this.opts = opts;
+    this.section = opts.section || SKULL;
+    const section = this.section;
+    this.listeners = {};
+
+    // stencil: the x-ray of a selected part shows only where another part is in front of it
+    const renderer = new THREE.WebGLRenderer( { canvas, antialias: opts.antialias !== false, alpha: true, stencil: true, powerPreference: 'high-performance' } );
+    renderer.setClearColor( 0x000000, 0 );
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer = renderer;
+    this.antialias = renderer.getContext().getContextAttributes()?.antialias ?? false;
+    this.shaderPath = 'cel shader';
+    renderer.debug.onShaderError = ( gl, program, vs, fs ) => {
+      const log = ( gl.getShaderInfoLog( vs ) || '' ) + ( gl.getShaderInfoLog( fs ) || '' ) + ( gl.getProgramInfoLog( program ) || '' );
+      this.shaderError = log.slice( 0, 400 );
+      // three.js logs nothing itself while this handler is set: report it (the self-test's
+      // 'no console errors' check and the browser console both see it)
+      console.error( 'cel shader failed to compile or link, using the fallback: ' + this.shaderError );
+      if ( ! this.fallback ) setTimeout( () => this.useFallback( 'shader compile failed' ), 0 );
+    };
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera( FOV, 1, 0.01, 20 );
+    // before OrbitControls is made: it reads the camera's up once
+    this.camera.up.copy( section.frame );
+    this.frameQ = new THREE.Quaternion().setFromUnitVectors( section.frame, new THREE.Vector3( 0, 1, 0 ) ); // world -> section frame
+    this.frameQi = this.frameQ.clone().invert();
+    this.scene.add( this.camera );
+    const ghost = section.ghost ? manifest.ghost : null;
+    this.ghostModel = ghost?.mirror === 'x' && Number.isFinite( ghost.mirror_x ) ? ghost : null;
+    this.ghostSide = this.ghostModel ? 'left' : null;
+    this.studySide = this.ghostModel ? 'right' : null;
+    this.studyGroup = this.ghostModel ? new THREE.Group() : this.scene;
+    if ( this.ghostModel ) this.scene.add( this.studyGroup );
+    this.root = new THREE.Group();
+    this.studyGroup.add( this.root );
+
+    const bb = manifest.bbox;
+    const bmin = new THREE.Vector3().fromArray( bb.min ), bmax = new THREE.Vector3().fromArray( bb.max );
+    this.center = bmin.clone().add( bmax ).multiplyScalar( 0.5 );
+    this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
+    this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
+    this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
+    // shading style (a testing option): its defaults first, URL tuning may override them later
+    this.style = STYLES[ opts.style ] ? opts.style : DEFAULT_STYLE;
+    for ( const [ k, v ] of Object.entries( STYLE_DEFAULTS[ this.style ] ) ) shared[ k ].value = v;
+    shared.uSutK.value = section.sutK;
+
+    const controls = new OrbitControls( this.camera, canvas );
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.14;
+    controls.rotateSpeed = 0.9;
+    controls.zoomSpeed = 1.1;
+    controls.panSpeed = 0.9;
+    controls.minDistance = section.minDistance;
+    controls.maxDistance = section.maxDistance;
+    controls.target.copy( this.center );
+    // The controls listen for moves and releases on the whole document (from their first press):
+    // a second finger resting on a panel (the tab, the card, an arrow being dragged) would be taken
+    // for the camera's own and throw the model round. Only their own pointers reach them.
+    for ( const n of [ '_onPointerMove', '_onPointerUp' ] ) {
+      const f = controls[ n ];
+      controls[ n ] = ( e ) => { if ( controls._pointers.includes( e.pointerId ) ) f( e ); };
+    }
+    // Free turning (owner, 2026-12-07): over the top and under the bottom without a stop. The
+    // controls keep their own turning about the up axis (one finger, damping, the keys); only
+    // their stop at the poles goes: their polar limits are lifted, and their spherical's
+    // makeSafe() takes a turn that goes past a pole to the other side of it (theta + PI, the
+    // distance from the pole mirrored) with the camera's up vector turned over, so the picture
+    // goes on without a jump and the model then shows upside down. While turned over (flipped)
+    // the turns a finger or a key asks for are mirrored, so the model still follows the finger.
+    // A flight (a view button, Reset, a list pick) rolls the camera back upright on its way.
+    controls.minPolarAngle = - Infinity;
+    controls.maxPolarAngle = Infinity;
+    this.flipped = false;
+    const sph = controls._spherical;
+    sph.makeSafe = () => {
+      let over = false;
+      if ( sph.phi < 0 ) { sph.phi = - sph.phi; over = true; } else if ( sph.phi > Math.PI ) { sph.phi = 2 * Math.PI - sph.phi; over = true; }
+      if ( over ) {
+        sph.theta += Math.PI;
+        this.flipped = ! this.flipped;
+        this.camera.up.negate();
+        // what is left of the turn (the glide) goes on the same way on screen
+        controls._sphericalDelta.theta *= - 1;
+        controls._sphericalDelta.phi *= - 1;
+        this.flips = ( this.flips || 0 ) + 1;
+      }
+      sph.phi = Math.max( FREE_EPS, Math.min( Math.PI - FREE_EPS, sph.phi ) );
+      return sph;
+    };
+    for ( const n of [ '_rotateLeft', '_rotateUp' ] ) {
+      const f = controls[ n ].bind( controls );
+      controls[ n ] = ( a ) => f( this.flipped ? - a : a );
+    }
+    // The user takes the camera when a gesture really moves it (a 'change' between the controls'
+    // start and end that the viewer did not cause itself): a flight in progress stops and the
+    // framing markers go. A gesture that moves nothing changes nothing, so a tap during a flight
+    // ("Only this", a list pick) no longer stops it half-way. A tap (the rule of wirePointer in
+    // main.js: at most 8 px within 300 ms; a finger seldom stays on the same pixel) puts back what
+    // a pixel or two of movement took, through tap(), so a part framed on its own is still
+    // framed again when the free area changes; a drag or a wheel step moves the camera and the
+    // markers stay cleared. What the viewer held at the gesture's start is kept until the next start.
+    this._held = null;
+    this._ownUpdate = false; // the viewer itself is calling controls.update()
+    let gesture = false;
+    controls.addEventListener( 'change', () => {
+      if ( gesture && ! this._ownUpdate ) {
+        // the flight keeps the time it stands still from: that of the last frame it drew (its
+        // start when it drew none), not this moment, which can be a frame or more later; a tap
+        // puts it back from where it stood (see tap())
+        if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
+        this.tween = null; this.focusId = null; this.framed = false;
+      }
+      this.requestRender( true );
+    } );
+    controls.addEventListener( 'start', () => {
+      gesture = true;
+      // after a rest the controls still hold the damping of the last sharp frame (worked out from
+      // the long time before it): the first move of a drag turns as at 60 frames a second
+      if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
+      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
+        up: this.camera.up.clone(), flipped: this.flipped };
+    } );
+    controls.addEventListener( 'end', () => { gesture = false; if ( this._held ) this._held.end = performance.now(); } );
+    this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
+    // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
+    // button while keeping), until the user moves the camera; see fitId and reframe()
+    this.framed = false;
+    // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
+    this.keeping = false;
+    this._viewName = null; // the marked view (see viewName)
+    this.controls = controls;
+
+    // state
+    this.parts = new Map(); // id -> { def, mat, hullMat, mesh, hullMesh, hidden, tones }
+    this.lookMode = 'natural';
+    this.theme = 'dark';
+    this.outlines = true;
+    this.selected = null;
+    this.level = null;
+    this.treesReady = false;
+    this.stressCount = 1;
+    this.stressGroups = [];
+    this.ghostOn = false;
+    this.ghostScene = null;
+    this._ghostLoad = null;
+    this._shownCount = 0;
+    this.insets = { left: 0, right: 0, top: 0, bottom: 0 };
+    this.offset = { x: 0, y: 0 };
+    this.offsetGoal = { x: 0, y: 0 };
+    this.frameCount = 0;
+    this.lastRenderMs = 0;
+    this.lastInfo = { calls: 0, triangles: 0 };
+    this.contextLost = 0;
+    this.contextRestored = 0;
+    this.firstFrameAt = 0;
+    this.forcedRatio = 0;
+    this.testing = false;
+    this.pinned = new Set(); // shading uniforms set from the URL (level tuning leaves them alone)
+    this.raycaster = new THREE.Raycaster();
+    this.raycaster.firstHitOnly = true;
+    this._ndc = new THREE.Vector2();
+    this._raf = 0;
+    this._moving = false;
+    this._restTimer = 0;
+    this._wasMoving = false; // the last frame drawn was a moving one
+    this._askedAt = 0; // when the pending frame was asked for, ms
+    this._endAt = 0; // when the last frame was finished, ms
+    this._frameAt = 0; // animation-frame time of the last frame drawn, ms (the glide's clock)
+    this._treesBuilding = false; // bounds trees of the level on screen are being built
+    this._learnFrom = null; // what armed the learning of the refresh: 'trees' or 'timer'
+    this._learn = { started: 0, done: 0, want: false, sampling: false, cand: null, timer: 0 }; // samples of it (see _learnOnce)
+    this._parsing = 0; // model files being parsed now
+    this.fpsMeter = new FpsMeter( ( fps, live, fresh, ms, n, steady ) => this.emit( 'fps', { fps, live, fresh, ms, n, steady } ) );
+    // size of the moving picture, a factor on the moving pixel ratio (the detail governor sets it)
+    this.moveScale = 1;
+    // levels kept in memory (option keepLevels): name -> { geoms: id -> geometry, ... }
+    this.kept = new Map();
+    this.parseCount = 0; // GLB files parsed so far (a test hook: a kept level is never parsed again)
+    // "Spread apart" (see the section of that name): on, the centre part, the target offsets
+    // (part id -> Vector3, model metres; empty while off), the offsets on screen (cur), the
+    // animation in progress and the value k on screen (u, the shading's uApart)
+    this._ap = { on: false, id: null, to: new Map(), cur: new Map(), anim: null, u: 0, paths: new Map(), plan: null, computeMs: 0, solidMs: 0,
+      rails: [], rail: { i: - 1, t: 0 }, settled: false, rest: new THREE.Vector3(), applied: new Set(), slid: new Map(),
+      // her own moves against the automatic spreads (see _apartNext, _railReturn): base: the
+      // state before the selected part's own spread (null: everything home), baseId: that part,
+      // hand: she slid something since it was selected; seq counts events, selSeq: the
+      // selection's; handAt: part -> seq of its last slide by hand; slideBase: part -> { to, seq },
+      // every offset as it stood when that part left its place on its rails
+      base: null, baseId: null, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map() };
+    // the camera eases to keep the selected part and its arrows in view at the end of a spread
+    // or a slide (keepInView; false: never, as some older test cases expect)
+    this.keepView = true;
+    this._fingers = new Set(); // pointers pressed anywhere on the page now (see keepInView)
+    this._kivWant = false;
+    {
+      const down = ( e ) => { if ( e.pointerType !== 'mouse' || e.buttons ) this._fingers.add( e.pointerId ); };
+      const up = ( e ) => {
+        if ( ! this._fingers.delete( e.pointerId ) || this._fingers.size ) return;
+        if ( this._kivWant ) setTimeout( () => this.keepInView(), 60 );
+      };
+      window.addEventListener( 'pointerdown', down, true );
+      for ( const n of [ 'pointerup', 'pointercancel' ] ) window.addEventListener( n, up, true );
+      window.addEventListener( 'blur', () => this._fingers.clear() );
+    }
+    // the region's own description for the spread (setSpreadData) and the solid model made from it
+    this._spreadData = null;
+    this._spreadWorld = null;
+    // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
+    this.spreadOnSelect = true;
+
+    const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ) };
+    for ( const def of manifest.parts ) {
+      const isTooth = def.material === 'tooth';
+      const mat = makeCelMaterial( isTooth, this.style, opts.debug );
+      if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
+      if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
+      if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
+      if ( section.face.test( def.id ) ) mat.uniforms.uFace.value = 1;
+      if ( section.side.test( def.id ) ) mat.uniforms.uSide.value = 1;
+      if ( def.id === section.sideFront ) mat.uniforms.uSideF.value = 1;
+      mat.uniforms.uSutOffK.value = section.sutureOffset[ def.id ] ?? 1;
+      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
+      if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
+      const hullMat = makeHullMaterial();
+      const natural = naturalBy[ isTooth ? 'tooth' : 'bone' ];
+      const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
+      this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
+    }
+    // the selection's look (read by the self-test): its outline colour and width
+    this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
+    this._pulse = null; // { id, t0 }: the soft pulse of a new selection
+    // The blue outline of the selected part and its dark rim: its hull, drawn after the x-ray
+    // without the depth test, only where the stencil does not hold 1. The selected part's own
+    // surface (where it is the nearest) and the x-ray (where others hide it) both mark 1, so
+    // exactly the band round its whole shape on screen is left. The rim first, a little wider;
+    // the blue over it.
+    const selHull = ( color, width, order ) => {
+      const m = new THREE.Mesh( new THREE.BufferGeometry(), makeHullMaterial() );
+      const mat = m.material;
+      mat.uniforms.uColor.value.copy( color );
+      mat.uniforms.uWidth.value = width;
+      Object.assign( mat, { transparent: true, depthTest: false, depthWrite: false, stencilWrite: true, stencilRef: 1,
+        stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp, stencilZPass: THREE.KeepStencilOp } );
+      m.raycast = noRaycast;
+      m.renderOrder = order;
+      m.matrixAutoUpdate = false;
+      m.visible = false;
+      this.root.add( m );
+      return m;
+    };
+    this.selRim = selHull( SEL_RIM_COLOR, SEL_WIDTH + SEL_RIM, 4 );
+    this.selLine = selHull( SEL_COLOR, SEL_WIDTH, 5 );
+    // see-through layer of the selected part where other parts cover it
+    this.xray = new THREE.Mesh( new THREE.BufferGeometry(), makeXrayMaterial( SEL_COLOR ) );
+    this.xray.material.uniforms.uAlpha.value = SEL_XRAY_ALPHA;
+    this.xray.raycast = noRaycast;
+    this.xray.renderOrder = 3;
+    this.xray.matrixAutoUpdate = false;
+    this.xray.visible = false;
+    this.root.add( this.xray );
+    this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
+
+    canvas.addEventListener( 'webglcontextlost', ( e ) => {
+      e.preventDefault();
+      this.contextLost ++;
+      this.emit( 'context', { lost: true } );
+    } );
+    canvas.addEventListener( 'webglcontextrestored', () => {
+      this.contextRestored ++;
+      this.emit( 'context', { lost: false } );
+      this.requestRender();
+    } );
+
+    this.resizeObserver = new ResizeObserver( () => this.resize() );
+    this.resizeObserver.observe( canvas );
+    this.resize();
+    if ( opts.forceToon ) this.useFallback( 'forced by URL' );
+  }
+
+  on( name, fn ) { ( this.listeners[ name ] ||= [] ).push( fn ); }
+  emit( name, data ) { ( this.listeners[ name ] || [] ).forEach( ( fn ) => fn( data ) ); }
+
+  // the part framed on its own: exactly one part shown and the framing marker set (else null)
+  get fitId() { return this.framed ? this._soloPart() : null; }
+
+  // The speed test owns rendering while it runs. It uses the section's spread behavior.
+  get testing() { return this._testing; }
+  set testing( on ) {
+    this._testing = on;
+    if ( on && this._ap ) this._apartAim( null, 0 );
+  }
+
+  // while the model moves; moveScale (the detail governor's picture size) makes it smaller still
+  get lowRatio() { return Math.min( window.devicePixelRatio || 1, 1 ) * this.moveScale; }
+  // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
+  get moving() { return !! ( this._moving || this.tween || this._offT || this._restTimer || this._ap.anim ); }
+  get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
+
+  // ---- loading --------------------------------------------------------
+
+  // The optional comparison is downloaded only once requested and is never a study part.
+  async setGhost( enabled ) {
+    const model = this.ghostModel;
+    if ( ! model ) return false;
+    const changed = this.ghostOn !== !! enabled;
+    this.ghostOn = !! enabled;
+    if ( this.ghostScene && changed ) this.requestRender();
+    if ( ! this.ghostOn || this.ghostScene ) return !! this.ghostScene;
+    if ( ! this._ghostLoad ) {
+      this._ghostLoad = this._loadGhost( model ).catch( () => {
+        console.warn( 'The comparison model could not load.' );
+        return false;
+      } ).finally( () => { this._ghostLoad = null; } );
+    }
+    return this._ghostLoad;
+  }
+
+  async _loadGhost( model ) {
+    const gltf = await new GLTFLoader().loadAsync( model.file );
+    const source = gltf.scene.getObjectByProperty( 'isMesh', true );
+    if ( ! source ) throw new Error( 'Invalid comparison model' );
+    gltf.scene.updateMatrixWorld( true );
+    const geometry = source.geometry.applyMatrix4( source.matrixWorld );
+    const depth = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { colorWrite: false } ) );
+    const color = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( {
+      color: GHOST_COLOR, transparent: true, opacity: GHOST_OPACITY, depthWrite: false, depthFunc: THREE.EqualDepth,
+    } ) );
+    color.renderOrder = 1;
+    const mirror = new THREE.Group();
+    this._setMirror( mirror, this.ghostSide === 'left' );
+    mirror.add( depth, color );
+    this.ghostScene = new THREE.Scene();
+    this.ghostScene.add( mirror );
+    if ( this.ghostOn ) this.requestRender();
+    return true;
+  }
+
+  // Reflect the two assemblies as groups so part IDs, geometry and spread plans stay local.
+  setGhostSide( side ) {
+    if ( ! this.ghostModel || ! [ 'left', 'right' ].includes( side ) || side === this.ghostSide ) return false;
+    this.ghostSide = side;
+    this.studySide = side === 'left' ? 'right' : 'left';
+    this._setMirror( this.studyGroup, this.studySide === 'left' );
+    if ( this.ghostScene ) this._setMirror( this.ghostScene.children[ 0 ], side === 'left' );
+
+    // Keep the same anatomical view, even if a focus flight is still in progress.
+    const controls = this.controls;
+    const reflect = ( point ) => { point.x = this._mirrorX( point.x ); };
+    reflect( controls.target );
+    reflect( this.camera.position );
+    if ( this.tween ) {
+      for ( const pose of [ this.tween.a, this.tween.b ] ) {
+        pose.theta *= - 1;
+        reflect( pose.target );
+      }
+    }
+    this._held = null;
+    controls._sphericalDelta?.set( 0, 0, 0 );
+    controls._panOffset?.set( 0, 0, 0 );
+    this.camera.lookAt( controls.target );
+    this.camera.updateMatrixWorld();
+    this._markView( this._viewName );
+    this.requestRender();
+    return true;
+  }
+
+  _mirrorX( x ) { return 2 * this.ghostModel.mirror_x - x; }
+
+  _setMirror( group, mirrored ) {
+    group.position.x = mirrored ? this._mirrorX( 0 ) : 0;
+    group.scale.x = mirrored ? - 1 : 1;
+    group.updateMatrixWorld( true );
+  }
+
+  // Downloads a level. `early` may hold a fetch started by the inline script.
+  async download( name, onProgress, early ) {
+    const url = this.manifest.levels[ name ].file;
+    const expected = this.manifest.levels[ name ].bytes || 0;
+    let start = performance.now();
+    let resPromise;
+    if ( early && early.level === name && early.response ) {
+      start = early.start;
+      resPromise = early.response;
+    } else {
+      resPromise = fetch( url );
+    }
+    const res = await resPromise;
+    if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
+    // Content-Length is the size on the wire: with gzip or brotli it is smaller
+    // than the file, so it only drives the progress bar, never a buffer size
+    const encoded = !! res.headers.get( 'Content-Encoding' );
+    const total = ( ! encoded && Number( res.headers.get( 'Content-Length' ) ) ) || expected;
+    let buffer;
+    if ( res.body && res.body.getReader && this.opts.stream !== false ) {
+      const reader = res.body.getReader();
+      const chunks = [];
+      let got = 0;
+      for ( ;; ) {
+        const { done, value } = await reader.read();
+        if ( done ) break;
+        chunks.push( value );
+        got += value.length;
+        if ( total ) onProgress?.( Math.min( 0.99, got / total ) );
+      }
+      const out = new Uint8Array( got );
+      let at = 0;
+      for ( const c of chunks ) { out.set( c, at ); at += c.length; }
+      buffer = out.buffer;
+    } else {
+      buffer = await res.arrayBuffer();
+    }
+    onProgress?.( 1 );
+    return { buffer, downloadMs: performance.now() - start, bytes: buffer.byteLength };
+  }
+
+  // Replace the current geometry with a downloaded level. The old geometry stays
+  // on screen until the new one has been parsed and prepared; if that fails,
+  // nothing changes and the error goes to the caller.
+  // With the option keepLevels the old geometry is kept in memory (see show()), and a level that
+  // is already in memory is put on screen without being parsed again.
+  async install( name, dl ) {
+    const keep = !! this.opts.keepLevels;
+    if ( keep && this.loaded( name ) ) { this.show( name ); return this.lastLoad; }
+    const t0 = performance.now();
+    let set = await this._parse( name, dl );
+    if ( keep ) {
+      // parsed twice at the same time (a background load and a pinned one): the first one stays
+      if ( this.kept.has( name ) ) { this._disposeSet( set ); set = this.kept.get( name ); } else this.kept.set( name, set );
+    }
+    this._put( set, ! keep );
+    this.lastLoad = { ...set.load, parseMs: performance.now() - t0 };
+    return this.lastLoad;
+  }
+
+  // Parse a downloaded level and keep it in memory WITHOUT showing it (nothing on screen
+  // changes); its bounds trees are built later, while nothing moves. Does nothing when the level
+  // is already loaded. Returns true when it was parsed.
+  async prepare( name, dl ) {
+    if ( this.loaded( name ) ) return false;
+    const set = await this._parse( name, dl );
+    if ( this.loaded( name ) ) { this._disposeSet( set ); return false; }
+    this.kept.set( name, set );
+    this._keptTreesSoon();
+    return true;
+  }
+
+  // the level is on screen or kept in memory
+  loaded( name ) { return this.level === name || this.kept.has( name ); }
+
+  // Put a kept level on screen at once (synchronously). False when it is not in memory.
+  show( name ) {
+    const set = this.kept.get( name );
+    if ( ! set ) return false;
+    if ( name === this.level ) return true;
+    this._put( set, false );
+    this.lastLoad = { ...set.load, downloadMs: 0, parseMs: 0, fromMemory: true };
+    return true;
+  }
+
+  // Free a kept level that is not on screen (memory; a test hook). False when there was none.
+  forget( name ) {
+    const set = this.kept.get( name );
+    if ( ! set || name === this.level ) return false;
+    this.kept.delete( name );
+    this._disposeSet( set );
+    return true;
+  }
+
+  _disposeSet( set ) {
+    for ( const g of set.geoms.values() ) {
+      if ( g.boundsTree ) g.disposeBoundsTree();
+      g.dispose();
+    }
+    set.empty?.dispose();
+  }
+
+  // GLB -> { name, geoms: part id -> geometry, load: facts }. Nothing on screen changes.
+  async _parse( name, dl ) {
+    const t0 = performance.now();
+    this._parsing ++;
+    let gltf;
+    try { gltf = await new GLTFLoader().parseAsync( dl.buffer, '' ); } finally { this._parsing --; this._learnTry(); }
+    this.parseCount ++;
+    const found = new Map();
+    gltf.scene.traverse( ( o ) => {
+      if ( ! o.isMesh ) return;
+      const id = o.userData.part_id || o.name;
+      found.set( id, o.geometry );
+      const ms = Array.isArray( o.material ) ? o.material : [ o.material ];
+      ms.forEach( ( m ) => m.dispose() );
+    } );
+    const unknown = [ ...found.keys() ].filter( ( id ) => ! this.parts.has( id ) );
+    for ( const id of unknown ) { found.get( id ).dispose(); found.delete( id ); }
+    // the baked shading attributes, on every mesh (no per-vertex work here)
+    const attrs = { meshes: found.size, snormal: 0, aux: 0 };
+    try {
+      for ( const g of found.values() ) {
+        if ( g.getAttribute( '_snormal' )?.itemSize === 3 ) attrs.snormal ++;
+        if ( g.getAttribute( '_aux' )?.itemSize === 4 ) attrs.aux ++;
+        prepGeometry( g );
+      }
+    } catch ( e ) {
+      for ( const g of found.values() ) g.dispose();
+      throw e;
+    }
+    this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
+    let triangles = 0;
+    const missing = [];
+    for ( const id of this.parts.keys() ) {
+      const g = found.get( id );
+      if ( ! g ) { missing.push( id ); continue; }
+      triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3;
+    }
+    return { name, geoms: found, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
+  }
+
+  // Put a parsed level on screen in one go (no await in here): the geometry of every part, the
+  // level and its tuning, visibility, colours, the x-ray's geometry, the stress copies, the
+  // fit-points cache and treesReady. dispose: free the geometry it replaces (without keepLevels).
+  _put( set, dispose ) {
+    const name = set.name;
+    this.suspended = true;
+    try {
+      this.treeToken = ( this.treeToken || 0 ) + 1;
+      this.treesReady = false;
+      const old = [];
+      for ( const [ id, p ] of this.parts ) {
+        const g = set.geoms.get( id );
+        if ( ! g ) {
+          if ( p.mesh ) {
+            old.push( p.mesh.geometry );
+            p.mesh.geometry = p.hullMesh.geometry = dispose ? new THREE.BufferGeometry() : ( set.empty ||= new THREE.BufferGeometry() );
+            p.missing = true;
+          }
+          continue;
+        }
+        if ( ! p.mesh ) {
+          p.mesh = new THREE.Mesh( g, this.fallback ? p.toonMat : p.mat );
+          p.mesh.userData.partId = id;
+          p.mesh.matrixAutoUpdate = false;
+          p.hullMesh = new THREE.Mesh( g, p.hullMat );
+          p.hullMesh.raycast = noRaycast; // never raycast outlines
+          p.hullMesh.renderOrder = 1; // after the surfaces, so early depth test hides most of it
+          p.hullMesh.matrixAutoUpdate = false;
+          this.root.add( p.mesh, p.hullMesh );
+        } else {
+          old.push( p.mesh.geometry );
+          p.mesh.geometry = g;
+          p.hullMesh.geometry = g;
+        }
+        p.missing = false;
+      }
+      if ( dispose ) {
+        for ( const g of old ) {
+          if ( g.boundsTree ) g.disposeBoundsTree();
+          g.dispose();
+        }
+      }
+      this.level = name;
+      this.applyLevelTuning();
+      this.levelTriangles = set.load.triangles;
+      this._fitPts = null;
+      this.applyVisibility();
+      this.applyColours();
+      if ( this.stressCount > 1 ) this.setStress( this.stressCount, false );
+      this.lastLoad = { ...set.load };
+      // a kept level may have its bounds trees already (built while it was on screen, or at rest)
+      const geos = [ ...this.parts.values() ].filter( ( p ) => p.mesh && ! p.missing ).map( ( p ) => p.mesh.geometry );
+      if ( ! dispose && geos.every( ( g ) => g.boundsTree ) ) this.treesReady = true;
+      else this._needTrees = true;
+    } finally {
+      this.suspended = false;
+    }
+    this.requestRender();
+    this.emit( 'level', { level: name } );
+  }
+
+  // Bounds trees of the kept levels that are not on screen, in the same small slices, but only
+  // while nothing moves (a movement pauses it; the next frame at rest goes on), so that a later
+  // show() finds them ready.
+  _keptTreesSoon() {
+    if ( this._keptTrees ) return;
+    this._keptTrees = true;
+    const step = () => {
+      if ( this.moving || this.suspended ) { this._keptTrees = false; this._keptTreesLater = true; this._learnTry(); return; }
+      const s = performance.now();
+      let left = false;
+      for ( const [ name, set ] of this.kept ) {
+        if ( name === this.level ) continue;
+        for ( const g of set.geoms.values() ) {
+          if ( g.boundsTree ) continue;
+          if ( performance.now() - s >= 6 ) { left = true; break; }
+          // Landmark area indices refer to the triangles in the original model order.
+          g.computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
+        }
+        if ( left ) break;
+      }
+      if ( left ) setTimeout( step, 0 );
+      else { this._keptTrees = false; this._learnTry(); }
+    };
+    setTimeout( step, 30 );
+  }
+
+  // Bounds trees in small slices after the frame is on screen; plain raycasting until then.
+  buildTreesSoon() {
+    if ( ! this._needTrees ) return;
+    this._needTrees = false;
+    const token = this.treeToken;
+    const list = [ ...this.parts.values() ].filter( ( p ) => p.mesh && ! p.missing ).map( ( p ) => p.mesh.geometry );
+    let i = 0;
+    const t0 = performance.now();
+    this._treesBuilding = true;
+    const step = () => {
+      if ( token !== this.treeToken ) { this._treesBuilding = false; this._learnTry(); return; }
+      const s = performance.now();
+      while ( i < list.length && performance.now() - s < 6 ) {
+        if ( ! list[ i ].boundsTree ) list[ i ].computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
+        i ++;
+      }
+      if ( i < list.length ) setTimeout( step, 0 );
+      else {
+        this.treesReady = true;
+        this._treesBuilding = false;
+        this.treeMs = performance.now() - t0;
+        this._solidsSoon();
+        this.emit( 'trees', { ms: this.treeMs } );
+        // the busiest part of the start is over: now the screen's refresh can be learned
+        if ( this.firstFrameAt ) this._learnOnce( 'trees' );
+        this._learnTry();
+      }
+    };
+    setTimeout( step, 30 );
+  }
+
+  // ---- looks ----------------------------------------------------------
+
+  // Shading values that depend on the level (see the section); a value given in the URL wins.
+  applyLevelTuning() {
+    for ( const [ k, byLevel ] of Object.entries( this.section.levelTuning ) ) {
+      if ( this.pinned?.has( k ) ) continue;
+      shared[ k ].value = byLevel[ this.level ] ?? byLevel.medium;
+    }
+  }
+
+  setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
+  setOutlines( on ) { this.outlines = !! on; this.applyVisibility(); this.requestRender(); }
+  setTheme( theme ) {
+    this.theme = theme === 'light' ? 'light' : 'dark';
+    this.applyColours();
+    this.requestRender();
+  }
+
+  // "Plain": the selected part is the only part shown. Nothing is there to tell it from, so it
+  // is drawn as every part is (no blue outline, no see-through overlay).
+  _isPlain() { return !! this.selected && this.selected === this._soloPart(); }
+
+  // Tint a set of parts (Relations: the bones that join the selected one). tints: a Map of part
+  // id -> colour, or null to clear. The tones are worked out once per colour; nothing runs per frame.
+  setTints( tints ) {
+    const next = tints && tints.size ? new Map() : null;
+    if ( next ) {
+      this._tintTones = this._tintTones || new Map();
+      for ( const [ id, colour ] of tints ) {
+        if ( ! this.parts.has( id ) ) continue;
+        if ( ! this._tintTones.has( colour ) ) this._tintTones.set( colour, deriveTones( colour, { cavity: CODED_CAVITY } ) );
+        next.set( id, this._tintTones.get( colour ) );
+      }
+    }
+    const key = ( map ) => map ? [ ...map ].map( ( [ id, tone ] ) => id + ':' + tone.base.getHexString() ).sort().join() : '';
+    if ( key( next ) === key( this._tints ) ) return;
+    this._tints = next && next.size ? next : null;
+    this.tinted = this._tints ? [ ...this._tints.keys() ] : [];
+    this.applyColours();
+    this.requestRender();
+  }
+
+  applyColours() {
+    this._plain = this._isPlain();
+    // outline: 2 CSS px at pixel ratio 1, 1.75 on high-density screens (never under 1.5)
+    const width = ( window.devicePixelRatio || 1 ) < 1.5 ? 2 : 1.75;
+    for ( const [ id, p ] of this.parts ) {
+      const sel = id === this.selected && ! this._plain;
+      // every part in its own colours, the selected one too (the outline marks it)
+      const src = this._tints?.get( id ) || ( this.lookMode === 'coded' ? p.coded : p.natural );
+      const u = p.mat.uniforms;
+      u.uBase.value.copy( src.base );
+      u.uMid.value.copy( src.mid );
+      u.uShade.value.copy( src.shade );
+      u.uCavity.value.copy( src.cavity );
+      u.uLine.value.copy( src.line );
+      u.uFx.value = 1;
+      p.mat.stencilRef = sel ? 1 : 0;
+      // its own outline as every part's (the blue one is selLine, drawn round it)
+      const hu = p.hullMat.uniforms;
+      hu.uColor.value.copy( src.outline );
+      hu.uWidth.value = width;
+      if ( p.toonMat ) p.toonMat.color.copy( src.base );
+    }
+    this._updateXray();
+  }
+
+  _updateXray() {
+    const p = this.selected && this.parts.get( this.selected );
+    const show = !! ( p && p.mesh && ! p.hidden && ! p.missing && ! this.fallback && ! this._plain );
+    this.xray.visible = show;
+    // the overlay sits where the selected part is drawn (it may be sliding home after a spread)
+    if ( p && p.mesh ) this.xray.matrix.copy( p.mesh.matrix ); else this.xray.matrix.identity();
+    this.xray.matrixWorldNeedsUpdate = true;
+    if ( show ) this.xray.geometry = p.mesh.geometry;
+    else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
+    // the blue outline and its rim go with the x-ray (they need its stencil marks)
+    for ( const m of [ this.selRim, this.selLine ] ) {
+      m.visible = show;
+      m.matrix.copy( this.xray.matrix );
+      m.matrixWorldNeedsUpdate = true;
+      m.geometry = this.xray.geometry;
+    }
+    if ( ! show ) this._pulseSet( 0 );
+  }
+
+  // the soft pulse of a new selection: 0 -> 1 -> 0 over SEL_PULSE_MS (a smooth bump)
+  _pulseStart() {
+    this._pulseSet( 0 );
+    this._pulse = this.selected && ! this._plain && ! this.fallback && ! this.testing && ! reducedMotion() ? { id: this.selected, t0: performance.now() } : null;
+  }
+  _pulseSet( k ) {
+    this.selRim.material.uniforms.uGrow.value = this.selLine.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
+    this.xray.material.uniforms.uAlpha.value = SEL_XRAY_ALPHA + k * 0.25;
+    if ( ! k ) this._pulse = null;
+  }
+  // one frame of the pulse; true while it goes on
+  _stepPulse( now ) {
+    const pu = this._pulse;
+    if ( ! pu || pu.id !== this.selected ) { this._pulseSet( 0 ); return false; }
+    const e = ( now - pu.t0 ) / SEL_PULSE_MS;
+    if ( e >= 1 ) { this._pulseSet( 0 ); return false; }
+    this._pulseSet( Math.sin( Math.PI * Math.max( 0, e ) ) ** 2 || 1e-6 );
+    return true;
+  }
+
+  applyVisibility() {
+    let shown = 0;
+    for ( const p of this.parts.values() ) {
+      if ( ! p.mesh ) continue;
+      const show = ! p.hidden && ! p.missing;
+      p.mesh.visible = show;
+      if ( show ) shown ++;
+    }
+    // every part back: nothing is kept any more
+    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; }
+    this._shownCount = shown;
+    // the selected part alone is drawn plain: when that flips, the colours follow
+    if ( this._isPlain() !== !! this._plain ) this.applyColours();
+    for ( const [ id, p ] of this.parts ) {
+      if ( ! p.mesh ) continue;
+      // the selected part keeps its outline even with outlines off (not when it is drawn plain)
+      p.hullMesh.visible = p.mesh.visible && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain ) );
+    }
+    // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
+    shared.uIso.value = shown === 1 ? 1 : 0;
+    // mandible hidden: the mouth is open, so the palate is no longer a cavity
+    const open = !! this.parts.get( this.section.mouth )?.hidden;
+    for ( const [ id, p ] of this.parts ) {
+      const roof = this.section.mouthRoof.includes( id ) || p.def.material === 'tooth';
+      p.mat.uniforms.uCavFine.value = open && roof ? 1 : 0;
+    }
+    this._updateXray();
+    if ( this.stressGroups.length ) this.setStress( this.stressCount, false );
+    this._apartShown( shown );
+    this._zoomLimit();
+  }
+
+  // one part on its own, or a few kept parts, may be looked at from much closer than the whole skull
+  // While spread the parts reach further out: the limit grows by the largest target offset of a
+  // part shown (so the near plane cuts nothing), and during the spread's animation it follows it.
+  _zoomLimit() {
+    const reach = this._apartReach();
+    let min = this.section.minDistance + reach;
+    if ( this.stressCount === 1 && ( this.keeping || this._soloPart() ) ) {
+      const r = this._shownRadius();
+      if ( r ) min = Math.min( this.section.minDistance + reach, r + 0.02 );
+    }
+    const an = this._ap.anim;
+    if ( an ) { if ( an.minFrom === undefined ) an.minFrom = this.controls.minDistance; an.minTo = min; } else this.controls.minDistance = min;
+  }
+
+  // radius of a sphere around the parts shown (from their bounding spheres); 0 when none
+  _shownRadius() {
+    let s = null;
+    for ( const [ id, p ] of this.parts ) {
+      if ( ! p.mesh || ! p.mesh.visible ) continue;
+      const g = p.mesh.geometry;
+      if ( ! g.boundingSphere ) g.computeBoundingSphere();
+      if ( ! g.boundingSphere || g.boundingSphere.isEmpty() ) continue;
+      // while spread: where the part will be when the animation has ended
+      const b = this._apOff( id ) ? g.boundingSphere.clone().translate( this._apOff( id ) ) : g.boundingSphere;
+      if ( s ) s.union( b ); else s = b.clone();
+    }
+    return s ? s.radius : 0;
+  }
+
+  useFallback( reason ) {
+    if ( this.fallback ) return;
+    this.fallback = true;
+    this.shaderPath = 'MeshToonMaterial fallback (' + reason + ')';
+    const sun = new THREE.DirectionalLight( 0xffffff, 2.2 );
+    sun.position.set( - 0.55, 0.62, 0.56 );
+    this.camera.add( sun, sun.target );
+    sun.target.position.set( 0, 0, - 1 );
+    this.scene.add( new THREE.AmbientLight( 0xffffff, 0.9 ) );
+    for ( const p of this.parts.values() ) {
+      p.toonMat = makeToonMaterial( p.mat.uniforms.uBase.value.clone() );
+      if ( p.mesh ) p.mesh.material = p.toonMat;
+    }
+    this.applyColours();
+    this.applyVisibility();
+    this.emit( 'fallback', reason );
+    this.requestRender();
+  }
+
+  // ---- parts ----------------------------------------------------------
+
+  select( id ) {
+    if ( id && ! this.parts.has( id ) ) id = null;
+    if ( id === this.selected ) return;
+    if ( id !== this.focusId ) this.focusId = null;
+    this.selected = id;
+    // spreadOnSelect (the default): a part selected is spread around at once; while spread, the
+    // parts stay where they are and the spread goes on around the new part (only "Put back"
+    // sends them home; with no part selected they stay too). Without it: re-centred, or back.
+    if ( ! this.spreadOnSelect ) this._apartFollow();
+    else if ( ! id ) this._apartDrop();
+    this.applyColours();
+    this.applyVisibility();
+    if ( id && this.spreadOnSelect ) {
+      // (before the bounds trees are there, it waits for them and for the preparation)
+      if ( ! this._ap.on ) { if ( this.canApart() ) { if ( this.treesReady ) this.setApartSoon(); else this._apartWait = id; } }
+      else if ( this.canApart() ) this._apartAim( id, this._apartMs( APART_MS ), true );
+      else this._apartDrop();
+    }
+    this._pulseStart();
+    this.requestRender();
+    this.emit( 'select', id );
+  }
+  // While parts are kept, the remaining ones are framed again (if the camera still sits where a
+  // framing put it).
+  hide( id ) {
+    const p = this.parts.get( id );
+    if ( ! p ) return;
+    const spread = this._ap.on; // never re-framed while spread (the camera stays)
+    p.hidden = true;
+    if ( this.selected === id ) this.select( null );
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
+  }
+  // "Only this": the part on its own, in the middle of the free area and filling it, seen from
+  // the side it was seen from; from then on the camera turns about the part's own middle. The
+  // parts shown from now on are kept: a pick from the list adds to them (see frameShown).
+  isolate( id ) {
+    if ( ! this.parts.has( id ) ) return;
+    const dir = this._direction();
+    for ( const [ k, p ] of this.parts ) p.hidden = k !== id;
+    this.keeping = true;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
+  }
+  // every part back; after parts were kept (or one part on its own), the whole skull comes back
+  // into the free area, seen from the same side
+  showAll() {
+    const from = this.keeping || !! this._soloPart();
+    const dir = this._direction();
+    for ( const p of this.parts.values() ) p.hidden = false;
+    this.keeping = false;
+    this.framed = false;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    // a part is selected: the camera stays on it (the owner's wish), only the other parts come back
+    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected ); return; }
+    if ( from && this.level && this.stressCount === 1 ) {
+      const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? this.section.focusFill : this.section.homeFill );
+      if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }
+    }
+  }
+  // "Reset": every part back and the home view
+  reset( ms = 350 ) {
+    // a spread goes back (animated; at once with ms 0); the selection stays
+    this._apartAim( null, ms > 0 ? this._apartMs( APART_MS ) : 0 );
+    let any = false;
+    for ( const p of this.parts.values() ) if ( p.hidden ) { p.hidden = false; any = true; }
+    this.keeping = false;
+    this.framed = false;
+    if ( any ) { this.applyVisibility(); this.emit( 'visibility' ); } else this._zoomLimit();
+    this.view( 'home', ms );
+  }
+  // the side the camera looks from: where a flight in progress will end, else where it is now
+  _direction() {
+    if ( this.tween ) return { theta: this.tween.b.theta, phi: this.tween.b.phi };
+    const s = this._toFrame( this.camera.position.clone().sub( this.controls.target ) );
+    return { theta: s.theta, phi: s.phi };
+  }
+  // fly to the parts shown (one part on its own, or the kept parts) seen from (theta, phi): their
+  // outline in the middle of the free area, filling it; the camera then turns about their middle
+  _frameShownFrom( theta, phi, ms = 350 ) {
+    if ( this.stressCount !== 1 ) return false;
+    const pts = this._shownPoints();
+    const fit = pts && this.fitOutline( theta, phi, this.section.homeFill, pts );
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = true;
+    this.lastFit = { theta, phi, radius: fit.radius, target: fit.target.clone() };
+    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms );
+    return true;
+  }
+  // the parts shown, framed together from the side the camera is on now (a pick from the list
+  // while parts are kept)
+  frameShown( ms = 350 ) {
+    if ( ! this.level ) return false;
+    const d = this._direction();
+    return this._frameShownFrom( d.theta, d.phi, ms );
+  }
+
+  // Frame the available home bones of a region in the current direction.
+  frameRegion( ids, ms = 350 ) {
+    const chunks = Array.from( ids, ( id ) => this._partPoints( id ) ).filter( Boolean );
+    if ( ! chunks.length ) return false;
+    const points = new Float32Array( chunks.reduce( ( size, chunk ) => size + chunk.length, 0 ) );
+    let offset = 0;
+    for ( const chunk of chunks ) {
+      points.set( chunk, offset );
+      offset += chunk.length;
+    }
+    const { theta, phi } = this._direction();
+    const fit = this.fitOutline( theta, phi, this.section.homeFill, points );
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = false;
+    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms );
+    return true;
+  }
+
+  // the free area changed (or a kept part was hidden) while the shown parts are framed: frame them again
+  reframe( ms = 350 ) {
+    if ( ! this.framed || ! this.level || ! this.shownCount() ) return false;
+    const d = this._direction();
+    return this._frameShownFrom( d.theta, d.phi, ms );
+  }
+  // The gesture that has just ended was a tap (main.js, wirePointer: at most 8 px within 300 ms)
+  // that went down at ( x, y ). It picks what was under the pointer when it LANDED, seen from the
+  // camera of that moment and with the picture shifted as it was then (a card that opens or
+  // closes slides it): a finger seldom lifts on the pixel it landed on, one pixel of movement
+  // turns the front of the model by two or three, and a model still gliding after a drag moves
+  // on under a still finger. Then what the movement took is put back: with a framing or a focus
+  // marker held the camera stays where the gesture began (with nothing left to glide) and the
+  // markers come back; a flight that the gesture stopped comes back and goes on from where it
+  // stood (its clock moves on by the time it stood still, so no frame skips that time), and one
+  // that ended by itself during the tap lands where it would have; with nothing held the camera,
+  // its target and the glide are exactly as they were before the pick, so nothing jumps and a
+  // glide goes on. Only right after the controls' end of that gesture: otherwise (a tap not made
+  // through the controls) the pick is made with the camera as it is. A pen has no gesture of its
+  // own (the pen rule switches the controls off for it), so a pen tap always picks with the
+  // camera as it is and leaves what another pointer's gesture held alone. A feature can resolve
+  // a part hit in the same pose. Any selection it returns is applied after the camera is restored.
+  tap( x, y, pen = false, resolve = null ) {
+    const pick = () => {
+      const id = this.pick( x, y );
+      return id && ( resolve?.( x, y, id ) ?? id );
+    };
+    if ( pen ) return pick();
+    const h = this._held;
+    if ( ! h || ! h.end || performance.now() - h.end > 100 ) return pick();
+    this._held = null;
+    const cam = this.camera, c = this.controls;
+    const pos = cam.position.clone(), quat = cam.quaternion.clone(), target = c.target.clone(), up = cam.up.clone(), flipped = this.flipped;
+    // the camera of the gesture's start (set directly: controls.update() would fire the controls'
+    // 'change', which clears the markers and stops a flight)
+    cam.position.copy( h.pos );
+    c.target.copy( h.target );
+    if ( h.up ) { cam.up.copy( h.up ); this.flipped = h.flipped; }
+    cam.lookAt( c.target );
+    // lookAt() leaves the turned rotation in the world matrix, and the ray is cast from that matrix
+    cam.updateMatrixWorld();
+    // and the picture shifted as it was then (the slide of a card lasts 180 ms)
+    const off = this.offset, offMoved = h.off.x !== off.x || h.off.y !== off.y;
+    if ( offMoved ) { this.offset = { ...h.off }; this._applyOffset(); }
+    const id = pick();
+    if ( offMoved ) { this.offset = off; this._applyOffset(); }
+    const marker = !! ( h.framed || h.focusId );
+    if ( h.tween || ! marker ) {
+      // back to the camera of this moment, its world matrix up to date for the next frame and pick
+      cam.position.copy( pos );
+      c.target.copy( target );
+      cam.quaternion.copy( quat );
+      cam.up.copy( up ); this.flipped = flipped;
+      cam.updateMatrixWorld();
+      if ( ! h.tween ) return id;
+    }
+    c._sphericalDelta?.set( 0, 0, 0 );
+    c._panOffset?.set( 0, 0, 0 );
+    let draw;
+    if ( h.tween ) {
+      const tw = h.tween;
+      draw = this.tween !== tw;
+      // the time of its last drawn frame moves on with its clock: a second gesture that stops it
+      // before a frame is drawn must take the pose it stands in now, not the one before this tap
+      if ( draw && tw.stoppedAt ) { const d = performance.now() - tw.stoppedAt; tw.t0 += d; tw.at = tw.stoppedAt + d; }
+      tw.stoppedAt = 0;
+      this.tween = tw;
+    } else draw = ! pos.equals( h.pos ) || ! target.equals( h.target );
+    this.focusId = h.focusId;
+    this.framed = h.framed;
+    if ( draw ) this.requestRender( true );
+    return id;
+  }
+  // ids may also name a class of the manifest (cranial, facial, hyoid, teeth_upper, teeth_lower)
+  setHidden( ids ) { for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
+  // Hide or show several parts in one batch (an eye in the parts tree): every part named is set,
+  // visibility is applied once, one 'visibility' event, at most one re-framing (as hide(): only
+  // while parts are kept and the camera still sits where a framing put it). A selected part that
+  // gets hidden is deselected, as hide() does. A call that would leave no part on screen changes
+  // nothing and returns false; true when something changed (unknown ids are left out).
+  setPartsHidden( ids, hidden ) {
+    hidden = !! hidden;
+    const list = [ ...new Set( typeof ids === 'string' ? [ ids ] : ids || [] ) ].map( ( id ) => this.parts.get( id ) ).filter( ( p ) => p && p.hidden !== hidden );
+    if ( ! list.length ) return false;
+    if ( hidden ) {
+      const going = new Set( list );
+      let left = 0;
+      for ( const p of this.parts.values() ) if ( ! p.hidden && ! p.missing && ! going.has( p ) ) left ++;
+      if ( ! left ) return false;
+    }
+    const spread = this._ap.on; // never re-framed while spread (the camera stays)
+    for ( const p of list ) p.hidden = hidden;
+    // select( null ) applies the visibility itself (with the new flags): once in either case
+    if ( this.selected && this.parts.get( this.selected ).hidden ) this.select( null );
+    else this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
+    return true;
+  }
+  shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible ) n ++; return n; }
+  // triangles of the parts shown, per level (from the manifest), for the detail governor
+  shownTriangles() {
+    const t = { low: 0, medium: 0, full: 0 };
+    for ( const p of this.parts.values() ) {
+      if ( p.hidden ) continue;
+      const d = p.def.triangles || {};
+      for ( const k in t ) t[ k ] += d[ k ] || 0;
+    }
+    return t;
+  }
+
+  pickables() {
+    const out = [];
+    for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible ) out.push( p.mesh );
+    return out;
+  }
+
+  pick( clientX, clientY ) {
+    const r = this.canvas.getBoundingClientRect();
+    this._ndc.set( ( ( clientX - r.left ) / r.width ) * 2 - 1, - ( ( clientY - r.top ) / r.height ) * 2 + 1 );
+    this.raycaster.setFromCamera( this._ndc, this.camera );
+    const hits = this.raycaster.intersectObjects( this.pickables(), false );
+    return hits.length ? hits[ 0 ].object.userData.partId : null;
+  }
+
+  // Screen position (client px) of a world point.
+  toClient( v ) {
+    const p = v.clone().project( this.camera );
+    const r = this.canvas.getBoundingClientRect();
+    return { x: r.left + ( p.x + 1 ) / 2 * r.width, y: r.top + ( 1 - p.y ) / 2 * r.height, inFront: p.z < 1 };
+  }
+
+  partCenter( id ) {
+    const p = this.parts.get( id );
+    const c = new THREE.Vector3().fromArray( p.def.center );
+    if ( this._apOff( id ) ) c.add( this._apOff( id ) ); // while spread: where it will be
+    return c.applyMatrix4( this.root.matrixWorld );
+  }
+
+  // ---- spread apart ---------------------------------------------------
+  // Local: the selected part stays; the parts that touch it step back from it, whatever stands
+  // in its way out moves out of that way, and a part that one of those would run into goes with
+  // it; everything else stays where it is (hidden parts are treated like shown ones, so that
+  // "Show all" brings them back in their spread places). The places come from js/spread.js.
+  // An offset lives only on the matrices of a part's mesh and of its outline hull (the geometry
+  // is never changed, so every level shows the same offsets); back together both are set to the
+  // identity. The animation runs in the frame loop and counts as movement. Fitting measures the
+  // parts where they will be when it has ended (the target offsets).
+  // Rails: while spread and at rest, the selected part may slide along its way out (see rails,
+  // railTo, railMove, railStep, railHome). The slide is one more target offset, that of the
+  // selected part.
+  // spreadOnSelect (the default): a selection spreads by itself, and the spread goes on from
+  // part to part (see select, _apartMore): the offsets stay and add up until "Put back"
+  // (setApart( false )), which alone sends every part home.
+
+  // a part is selected and shown, at least one other part is shown, and no stress copies
+  canApart() {
+    const p = this.selected && this.parts.get( this.selected );
+    if ( ! p || ! p.mesh || ! p.mesh.visible || this.stressCount !== 1 ) return false;
+    return this.shownCount() >= 2;
+  }
+
+  // { on, id: the centre part or null, t: the animation value on screen (0 to 1), offsets: part
+  // id -> target offset (Vector3, metres; empty while off) }
+  get apart() { const a = this._ap; return { on: a.on, id: a.id, t: a.u, offsets: a.to }; }
+
+  // Spread on (around the selected part) or off. ms: the animation (0 = at once; "reduce motion"
+  // makes it 0). True when the state changed, false when it could not or did not.
+  setApart( on, ms = APART_MS ) {
+    ms = this._apartMs( ms );
+    if ( on ) {
+      if ( ! this.canApart() || ( this._ap.on && this._ap.id === this.selected ) ) return false;
+      this._apartAim( this.selected, ms );
+      return true;
+    }
+    const was = this._ap.on;
+    this._apartAim( null, ms );
+    return was;
+  }
+
+  _apartMs( ms ) { return ms > 0 && ! reducedMotion() ? ms : 0; }
+
+  // the target offset of a part while spread (null: none)
+  _apOff( id ) { return this._ap.on ? this._ap.to.get( id ) || null : null; }
+
+  // the selection moved while spread: re-centred on the new part (it slides home, the others
+  // from where they are to their new places), or everything goes back when none is left
+  _apartFollow() {
+    if ( ! this._ap.on ) return;
+    this._apartAim( this.canApart() ? this.selected : null, this._apartMs( APART_MS ) );
+  }
+
+  // after visibility is applied: fewer than two parts shown ends a spread at once (also one going
+  // back); a centre part no longer shown sends it back
+  _apartShown( shown ) {
+    const a = this._ap;
+    if ( ! a.on && ! a.anim ) return;
+    if ( shown < 2 ) this._apartAim( null, 0 );
+    else if ( a.on && a.id && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+  }
+
+  // no part is selected any more while spread: every part stays where it is, without rails
+  _apartDrop() {
+    const a = this._ap;
+    if ( ! a.on || ! a.id ) return;
+    a.id = null; a.rails = []; a.rail = { i: - 1, t: 0 }; a.rest = new THREE.Vector3();
+    this.emit( 'apart', { on: true, id: null } );
+    this.emit( 'rails', this.railState );
+  }
+
+  // Aim the spread at the part id (null: back together), animated over ms from the offsets on
+  // screen, or at once. 'apart' ( { on, id } ) when either changed.
+  _apartAim( id, ms, keep = false ) {
+    const a = this._ap, on = !! id;
+    if ( ! on && ! a.on ) {
+      if ( ! a.anim && ! a.cur.size && a.u === 0 ) return; // nothing to put back
+      if ( a.anim && ms > 0 ) return; // already on its way back
+    }
+    const changed = on !== a.on || ( on && id !== a.id );
+    // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom), after the
+    // last selection's own spread was undone if she moved nothing by hand (_apartNext)
+    if ( on && keep && a.on ) a.to = this._apartNext( id );
+    else if ( on ) { a.to = this._apartTargets( id ); this._apartFresh( id ); }
+    else a.to = new Map();
+    if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); this._apartFresh( null ); }
+    a.rail = { i: - 1, t: 0 };
+    if ( on && a.back && a.backId === id ) { const s = a.back, i = s.findIndex( ( x ) => x > 0 ); a.rail = { i, t: i < 0 ? 0 : s[ i ], s }; }
+    a.back = null; a.backId = null;
+    a.on = on;
+    a.id = on ? id : null;
+    a.settled = false;
+    if ( ms > 0 ) {
+      const from = new Map();
+      for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
+      a.anim = { t0: performance.now(), ms, from, u0: a.u };
+      this.requestRender( true );
+    } else {
+      a.anim = null;
+      this._apartShow( 1, a.cur, a.u );
+      a.settled = on;
+      this.requestRender();
+    }
+    this._zoomLimit();
+    if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
+    this.emit( 'rails', this.railState );
+  }
+
+  // one step of the animation (in the frame loop); false when it has ended
+  _stepApart( now ) {
+    const a = this._ap, an = a.anim;
+    if ( ! an ) return false;
+    const k = Math.min( 1, ( now - an.t0 ) / an.ms );
+    const e = k >= 1 ? 1 : ease( k );
+    this._apartShow( e, an.from, an.u0 );
+    // the zoom limit follows (a camera closer than the new limit eases back with the parts)
+    if ( an.minTo !== undefined ) this.controls.minDistance = an.minFrom + ( an.minTo - an.minFrom ) * e;
+    if ( k >= 1 ) {
+      a.anim = null;
+      if ( a.on && ! a.settled ) { a.settled = true; this.emit( 'rails', this.railState ); }
+      // the end of a spread or of a slide: the camera keeps the part and its arrows in view
+      if ( a.on && a.id ) this._kivSoon( 0 );
+      return false;
+    }
+    return true;
+  }
+
+  // the largest target offset of a part shown (metres; 0 while not spread)
+  _apartReach() {
+    if ( ! this._ap.on ) return 0;
+    let m = 0;
+    for ( const [ id, o ] of this._ap.to ) {
+      const p = this.parts.get( id );
+      if ( p.mesh && p.mesh.visible ) m = Math.max( m, o.length() );
+    }
+    return m;
+  }
+
+  // The offsets on screen at the fraction e (eased) of the way from `from` (the offsets on screen
+  // when the animation began; u0 the shading value then) to the targets; at 1 exactly the targets,
+  // and the identity for every part without one. The see-through overlay copies the selected
+  // part's matrix in the same step.
+  _apartShow( e, from, u0 ) {
+    const a = this._ap, done = e >= 1;
+    const next = new Map();
+    for ( const id of new Set( [ ...from.keys(), ...a.to.keys() ] ) ) {
+      const p = this.parts.get( id ), t = a.to.get( id );
+      let v = null;
+      if ( done ) v = t ? t.clone() : null;
+      else v = ( from.get( id ) || new THREE.Vector3() ).clone().lerp( t || _zero, e );
+      if ( v ) next.set( id, v );
+      if ( ! p || ! p.mesh ) continue;
+      if ( v ) p.mesh.matrix.makeTranslation( v.x, v.y, v.z ); else p.mesh.matrix.identity();
+      p.hullMesh.matrix.copy( p.mesh.matrix );
+      p.mesh.matrixWorldNeedsUpdate = p.hullMesh.matrixWorldNeedsUpdate = true;
+    }
+    a.cur = next;
+    const u1 = a.on ? 1 : 0;
+    a.u = done ? u1 : u0 + ( u1 - u0 ) * e;
+    shared.uApart.value = a.u;
+    const s = this.selected && this.parts.get( this.selected );
+    if ( s && s.mesh ) this.xray.matrix.copy( s.mesh.matrix ); else this.xray.matrix.identity();
+    this.selRim.matrix.copy( this.xray.matrix );
+    this.selLine.matrix.copy( this.xray.matrix );
+    this.xray.matrixWorldNeedsUpdate = this.selRim.matrixWorldNeedsUpdate = this.selLine.matrixWorldNeedsUpdate = true;
+    // picking right after (before the next frame) finds the parts where they are drawn
+    this.root.updateMatrixWorld();
+  }
+
+  // The target offsets around the part id (model space, metres): only of the parts that move.
+  // Worked out by the region's solid model (js/spread.js, SpreadWorld.plan): the parts that touch
+  // id step back by the gap, what stands in id's way out moves out of it, and what those would
+  // run into goes with them. The plan is kept (_ap.plan: units, rails, way out), with each
+  // moved part's kind in _ap.paths ('near', 'out', 'way', 'pushed') and the times in computeMs
+  // (the plan) and solidMs (solids that were not made yet, see _solidsSoon).
+  _apartTargets( id ) {
+    const a = this._ap, W = this._world();
+    const t0 = performance.now();
+    for ( const k of W.missing() ) W.solid( k );
+    const t1 = performance.now();
+    const plan = W.planned( id ); // (kept: made ahead by _solidsSoon, or here the first time)
+    a.solidMs = t1 - t0;
+    a.computeMs = performance.now() - t1;
+    a.plan = plan;
+    a.paths = plan.kind;
+    a.rails = plan.rails.map( ( r ) => ( { dir: new THREE.Vector3().fromArray( r.dir ), len: r.len } ) );
+    a.rest = new THREE.Vector3();
+    a.applied = new Set( [ id ] );
+    a.slid = new Map();
+    const out = new Map();
+    for ( const [ k, v ] of plan.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
+    // the anchor (plan.shift): the piece that made room stays instead, and every other part,
+    // the selected one too, goes the other way
+    if ( plan.shift ) {
+      const sh = new THREE.Vector3().fromArray( plan.shift );
+      for ( const k of this.parts.keys() ) {
+        const o = ( out.get( k ) || new THREE.Vector3() ).add( sh );
+        if ( o.lengthSq() < 1e-18 ) out.delete( k ); else out.set( k, o );
+      }
+      a.rest.copy( sh );
+    }
+    this._apartPull( id, plan, out );
+    return out;
+  }
+
+  // The pull (plan.pull): a part in its socket (a tooth) stands out on its first rail at once,
+  // as far as takes it out of its base: the same place a slide by hand to there would give, so
+  // the arrow at its end sends it back in. Not her own move: nothing is noted as moved by hand.
+  _apartPull( id, plan, out ) {
+    const a = this._ap;
+    a.back = null; a.backId = null;
+    if ( ! ( plan.pull > 0 ) || ! a.rails.length || ! plan.way || a.rails[ 0 ].dir.distanceTo( _v1.fromArray( plan.way.dir ) ) > 1e-6 ) return;
+    const s = a.rails.map( ( r, k ) => ( k === 0 ? Math.min( plan.pull, r.len ) : 0 ) );
+    if ( ! ( s[ 0 ] > 0 ) ) return;
+    out.set( id, a.rest.clone().addScaledVector( a.rails[ 0 ].dir, s[ 0 ] ) );
+    a.back = s; a.backId = id;
+    a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } );
+  }
+
+  // The same while spread already: the plan around id is added to the offsets the parts have
+  // now (once for each part selected until "Put back"), id stays where it stands (also out on
+  // its rail), and what comes to collide is moved on. _ap.more: { left, rounds, fell, ms }.
+  _apartMore( id ) {
+    const a = this._ap, W = this._world();
+    for ( const k of W.missing() ) W.solid( k );
+    const pos = new Map();
+    for ( const [ k, v ] of a.to ) pos.set( k, v.toArray() );
+    // A part that was slid out before (_ap.slid: its shares along its rails then) is still on
+    // those rails: they are measured from the place it slid from, not from where it stands,
+    // so selecting it again never makes a rail longer.
+    let was = a.slid.get( id );
+    if ( was ) {
+      const p = ( a.to.get( id ) || new THREE.Vector3() ).clone();
+      was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
+      // (when other parts have come to stand in the place it slid from, that place is no more:
+      // the part counts from where it stands, like any part that is off its home)
+      const others = new Map( pos );
+      others.delete( id );
+      if ( ! W.free( id, p.toArray(), others ) ) { was = null; a.slid.delete( id ); }
+      else if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
+    }
+    const again = a.applied.has( id );
+    const r = W.planFrom( id, pos, again, new Set( a.handAt.keys() ) ); // her hand moves stay put
+    a.applied.add( id );
+    a.computeMs = r.ms;
+    a.plan = Object.assign( {}, r.base, { rails: r.rails, left: r.left, from: true, fell: r.fell, more: r.rounds } );
+    a.paths = r.base.kind;
+    a.rails = r.rails.map( ( x ) => ( { dir: new THREE.Vector3().fromArray( x.dir ), len: x.len, home: !! x.home } ) );
+    a.rest = new THREE.Vector3().fromArray( r.rest );
+    const out = new Map();
+    for ( const [ k, v ] of r.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
+    a.back = null; a.backId = null;
+    // (a part in its socket comes out here too, the first time, unless she has put it somewhere)
+    if ( ! was && ! again && ! a.handAt.has( id ) ) this._apartPull( id, r.base, out );
+    if ( was ) {
+      // back on its rails, each share as it was (no further than the rail is long now)
+      const s = a.rails.map( ( x ) => { const j = was.dirs.findIndex( ( d ) => d.distanceTo( x.dir ) < 1e-6 ); return j >= 0 ? Math.min( was.s[ j ], x.len ) : 0; } );
+      const at = a.rest.clone();
+      s.forEach( ( x, k ) => at.addScaledVector( a.rails[ k ].dir, x ) );
+      const i = s.findIndex( ( x ) => x > 0 );
+      if ( i >= 0 && a.rails[ i ].home && s[ i ] >= a.rails[ i ].len - 1e-9 && s.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 );
+      if ( at.lengthSq() < 1e-18 ) out.delete( id ); else out.set( id, at );
+      if ( i >= 0 ) { a.back = s; a.backId = id; a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } ); } else a.slid.delete( id );
+    }
+    return out;
+  }
+
+  // A selection's own spread is temporary, her own moves are kept (owner, 2026-12-07): the state
+  // before a selection's spread is kept as its base. When the next part is selected and she slid
+  // nothing since (no rail slide, no plane drag), that spread is undone first (everything back to
+  // the base; with no base, home: the new part's plan is then laid out from home); when she did,
+  // what stands now becomes the next base. The same part selected again (after the card's X)
+  // changes nothing. The id's targets.
+  _apartNext( id ) {
+    const a = this._ap;
+    if ( ! a.hand && a.baseId === id ) return this._apartMore( id );
+    if ( ! a.hand ) {
+      if ( ! a.base ) { const to = this._apartTargets( id ); this._apartFresh( id ); return to; }
+      this._apartRestore( a.base );
+    } else { const prev = a.base; a.base = this._apartSnap(); a.base.prev = prev; } // (prev: see _forgetHand)
+    a.baseId = id; a.hand = false; a.selSeq = ++ a.seq;
+    return this._apartMore( id );
+  }
+
+  // a spread laid out from home around id (null: off): no base, no moves of hers
+  _apartFresh( id ) {
+    const a = this._ap;
+    a.base = null; a.baseId = id; a.hand = false; a.selSeq = ++ a.seq; a.handAt = new Map(); a.slideBase = new Map();
+  }
+
+  // the state of the parts (offsets and what goes with them), and back to it
+  _apartSnap() {
+    const a = this._ap, to = new Map();
+    for ( const [ k, v ] of a.to ) to.set( k, v.clone() );
+    return { to, applied: new Set( a.applied ), slid: new Map( a.slid ), handAt: new Map( a.handAt ), slideBase: new Map( a.slideBase ) };
+  }
+
+  _apartRestore( s ) {
+    const a = this._ap;
+    a.to = new Map(); for ( const [ k, v ] of s.to ) a.to.set( k, v.clone() );
+    a.applied = new Set( s.applied ); a.slid = new Map( s.slid ); a.handAt = new Map( s.handAt ); a.slideBase = new Map( s.slideBase );
+  }
+
+  // The region's own description for the spread: { midline, groups, out } (see js/spread.js;
+  // null: none, every part is then its own unit and nothing has a set way out). A spread that is
+  // on is worked out again at once.
+  setSpreadData( data ) {
+    this._spreadData = data && typeof data === 'object' ? data : null;
+    this._spreadWorld = null;
+    this._prepDone = false;
+    this._plansDone = false;
+    if ( this._ap.on ) this._apartAim( this.canApart() ? this.selected : null, 0 );
+    if ( this.treesReady ) this._solidsSoon(); // the solids are made again, ahead
+  }
+
+  // the region as solids (made on first use; the solids come from the geometry on screen then,
+  // and stay as they are when the level changes)
+  _world() {
+    if ( this._spreadWorld ) return this._spreadWorld;
+    const parts = [ ...this.parts ].map( ( [ id, p ] ) => ( { id, c: p.def.center, min: p.def.bbox.min, max: p.def.bbox.max } ) );
+    const up = [ 0, 0, 0 ];
+    up[ Math.max( 0, [ 'X', 'Y', 'Z' ].indexOf( this.manifest.up ) ) ] = 1;
+    return ( this._spreadWorld = new SpreadWorld( parts, this._spreadData, ( id ) => this._solidOf( id ), up ) );
+  }
+
+  _solidOf( id ) {
+    const p = this.parts.get( id );
+    if ( ! p || ! p.mesh || p.missing ) return null;
+    const g = p.mesh.geometry, pos = g.getAttribute( 'position' );
+    if ( ! pos || pos.count < 3 ) return null;
+    let arr = pos.array;
+    if ( pos.isInterleavedBufferAttribute || pos.normalized || pos.itemSize !== 3 ) {
+      arr = new Float32Array( pos.count * 3 );
+      for ( let i = 0; i < pos.count; i ++ ) { arr[ 3 * i ] = pos.getX( i ); arr[ 3 * i + 1 ] = pos.getY( i ); arr[ 3 * i + 2 ] = pos.getZ( i ); }
+    }
+    return buildSolid( arr, g.index ? g.index.array : null );
+  }
+
+  // The solids, and then each part's list of touching parts, made ahead in small slices while
+  // nothing moves (after the bounds trees), so that the first "Spread apart" finds them ready;
+  // what is still missing then is made at once.
+  // While a "Spread apart" waits for them (setApartSoon), the slices are longer and do not wait
+  // for the movement to stop; the spread starts when they are done.
+  _solidsSoon() {
+    if ( this._solidsBusy ) return;
+    this._solidsBusy = true;
+    const step = () => {
+      const rush = !! this._apartWait, ms = rush ? 12 : 6;
+      if ( ! this.level || this.suspended ) { this._solidsBusy = false; this._apartGo(); return; }
+      if ( this.moving && ! rush ) { setTimeout( step, 300 ); return; }
+      const W = this._world(), s = performance.now(), todo = W.missing();
+      let i = 0;
+      while ( i < todo.length && performance.now() - s < ms ) W.solid( todo[ i ++ ] );
+      // a part with no shape at this level stays missing: stop when a slice made nothing new
+      if ( i < todo.length && W.missing().length < todo.length ) { setTimeout( step, 0 ); return; }
+      // then the lists of touching parts, one part at a time (as many as fit while rushed)
+      const lists = W.unlisted();
+      let j = 0;
+      while ( j < lists.length && performance.now() - s < ms && ( rush || j < 1 ) ) W.near( lists[ j ++ ] );
+      if ( lists.length > j ) { setTimeout( step, 0 ); return; }
+      // then the plans, one part a slice: the one a "Spread apart" waits for first; the others
+      // while nothing moves, so that a selection finds its spread ready
+      this._prepDone = true;
+      this._planOnce( W );
+      const wait = this._apartWait, plans = W.unplanned();
+      if ( wait && plans.includes( wait ) ) { W.planned( wait ); setTimeout( step, 0 ); return; }
+      if ( wait ) setTimeout( () => this._apartGo(), 0 );
+      if ( plans.length ) {
+        if ( this.moving || wait ) { setTimeout( step, wait ? 60 : 300 ); return; }
+        W.planned( plans[ 0 ] );
+        setTimeout( step, 0 );
+        return;
+      }
+      this._solidsBusy = false;
+      this._plansDone = true;
+    };
+    setTimeout( step, this._apartWait ? 0 : 30 );
+  }
+
+  // "Spread apart" from the card: at once when the preparation above is done; pressed before
+  // that (the first seconds), the rest of it is made first in slices of about a frame, and the
+  // spread starts then if the same part is still selected (the page does not freeze for the
+  // whole preparation in one task). True when the spread started or will start.
+  setApartSoon() {
+    if ( this._prepDone || ! this.treesReady || this._ap.on ) return this.setApart( true );
+    if ( ! this.canApart() ) return false;
+    this._apartWait = this.selected;
+    this._solidsSoon();
+    return true;
+  }
+
+  // a "Spread apart" waits for the preparation (the card's button reads "Put back" meanwhile);
+  // cancelApartSoon: pressed again before it started
+  get apartPending() { return !! this._apartWait; }
+
+  cancelApartSoon() { this._apartWait = null; }
+
+  _apartGo() {
+    const id = this._apartWait;
+    this._apartWait = null;
+    if ( id && this.selected === id && ! this._ap.on && this.setApart( true ) ) return;
+    if ( id ) this.emit( 'apart', { on: this._ap.on, id: this._ap.id } ); // (the button reads its state again)
+  }
+
+  // One plan thrown away, around the smallest part (a few milliseconds): the planner's code has
+  // run once and its grid is made before the first real plan is asked for.
+  _planOnce( W ) {
+    if ( W.warmed ) return;
+    W.warmed = true;
+    let best = null, m = Infinity;
+    for ( const id of this.parts.keys() ) { const S = W.solid( id ); if ( S && S.m < m ) { m = S.m; best = id; } }
+    if ( best ) W.plan( best );
+  }
+
+  // ---- rails: the selected part slides along its way out --------------
+  // rails: [ { dir: a unit (model space), len: metres } ], none while not spread, while the
+  // spread's own animation runs, and for a part that is boxed in. railState: { on: rails are
+  // offered, n: how many, i: the rail the part is out on (-1: at home), t: how far (metres) }.
+  get rails() { const a = this._ap; return a.on && a.settled ? a.rails : []; }
+
+  // s: how far along each rail (with two rails the part may stand anywhere in their plane).
+  get railState() { const a = this._ap; return { on: this.rails.length > 0, n: this.rails.length, i: a.rail.i, t: a.rail.t, s: this.rails.map( ( r, k ) => ( a.rail.s && a.rail.s[ k ] ) || 0 ) }; }
+
+  // Slide the selected part to t metres along rail i (clamped to the rail; under half a
+  // millimetre is home, exactly). ms: animated, else at once. False when there is no such rail
+  // or the part is out on another one (it goes home first).
+  railTo( i, t, ms = 0 ) {
+    const a = this._ap, r = this.rails[ i ], s = this.railState.s;
+    // (out on another rail alone: false; out in the plane of both: this rail's share changes)
+    if ( ! r || ( a.rail.i >= 0 && a.rail.i !== i && ! ( s[ i ] > 0 ) ) ) return false;
+    s[ i ] = t;
+    return this.railMove( s, i, ms );
+  }
+
+  // Slide the selected part in the plane of its rails: s[ k ] metres along rail k, each clamped
+  // to its own rail (under half a millimetre is none). With more than one share the part is
+  // asked against the other parts as they stand: when it would be in one, the share of the
+  // other rail (not `lead`, the rail whose arrow is held) gives way, as far as needed. ms:
+  // animated, else at once. False when there are no rails.
+  railMove( s, lead = 0, ms = 0 ) {
+    const a = this._ap, R = this.rails;
+    if ( ! R.length || ! a.id ) return false;
+    const c = R.map( ( r, k ) => { const x = Math.min( r.len, Math.max( 0, + ( s && s[ k ] ) || 0 ) ); return x < 0.0005 ? 0 : x; } );
+    const place = () => { const p = a.rest.clone(); c.forEach( ( x, k ) => { if ( x > 0 ) p.addScaledVector( R[ k ].dir, x ); } ); return p; };
+    if ( c.filter( ( x ) => x > 0 ).length > 1 ) {
+      const W = this._world(), pos = new Map();
+      for ( const [ k, v ] of a.to ) if ( k !== a.id ) pos.set( k, v.toArray() );
+      if ( ! W.free( a.id, place().toArray(), pos ) ) {
+        const k = c.findIndex( ( x, j ) => j !== lead && x > 0 );
+        let lo = 0, hi = c[ k ];
+        for ( let n = 0; n < 5; n ++ ) { c[ k ] = ( lo + hi ) / 2; if ( W.free( a.id, place().toArray(), pos ) ) lo = c[ k ]; else hi = c[ k ]; }
+        c[ k ] = lo < 0.0005 ? 0 : lo;
+      }
+    }
+    // (the part slides from where it stood when it was selected: _ap.rest, its home as a rule)
+    const i = c[ lead ] > 0 ? lead : c.findIndex( ( x ) => x > 0 );
+    // her own move: kept across later selections (see _apartNext); leaving its place, every
+    // offset as it stands is noted for the return button (_railReturn)
+    if ( i >= 0 && a.rail.i < 0 ) a.slideBase.set( a.id, { to: this._apartSnap().to, seq: ++ a.seq } );
+    if ( i < 0 ) a.slideBase.delete( a.id );
+    a.hand = true; a.handAt.set( a.id, ++ a.seq );
+    a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
+    if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
+    const at = place();
+    if ( i >= 0 && R[ i ].home && c[ i ] >= R[ i ].len - 1e-9 && c.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 ); // the rail back ends at home, exactly
+    if ( at.lengthSq() < 1e-18 ) a.to.delete( a.id ); else a.to.set( a.id, at );
+    ms = this._apartMs( ms );
+    if ( ms > 0 ) {
+      const from = new Map();
+      for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
+      a.anim = { t0: performance.now(), ms, from, u0: a.u };
+      this.requestRender( true );
+    } else {
+      a.anim = null;
+      this._apartShow( 1, a.cur, a.u );
+      this.requestRender();
+    }
+    // the part out on its rail reaches further: the zoom limit follows (eased with the slide),
+    // so the near plane never cuts it
+    this._zoomLimit();
+    this.emit( 'rails', this.railState );
+    // a drag (no animation) has its end when it stops: the camera looks then (keepInView)
+    if ( ms <= 0 ) this._kivSoon( 250 );
+    return true;
+  }
+
+  // "Back in place" (the round button, the arrow at the end of its rail): as if the part had
+  // never been moved. It goes back to where it stood before its slide, and every part that
+  // moved since that slide began goes back to where it stood then, except a part she slid by
+  // hand since (kept where it is). With no slide noted (none since the selection), the part
+  // goes back to the place it slid from, as before.
+  _railReturn( ms ) {
+    const a = this._ap, id = a.id, sb = id && a.slideBase.get( id );
+    if ( ! sb ) return this.railMove( [], 0, ms );
+    const to = new Map();
+    for ( const k of new Set( [ ...sb.to.keys(), ...a.to.keys() ] ) ) {
+      let v;
+      if ( k === id ) v = a.rest;
+      else if ( ( a.handAt.get( k ) || 0 ) > sb.seq ) v = a.to.get( k );
+      else v = sb.to.get( k );
+      if ( v && v.lengthSq() >= 1e-18 ) to.set( k, v.clone() );
+    }
+    a.to = to;
+    a.rail = { i: - 1, t: 0, s: this.rails.map( () => 0 ) };
+    a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
+    this._forgetHand( id, sb.to.get( id ) );
+    a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
+    ms = this._apartMs( ms );
+    if ( ms > 0 ) {
+      const from = new Map();
+      for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
+      a.anim = { t0: performance.now(), ms, from, u0: a.u };
+      this.requestRender( true );
+    } else {
+      a.anim = null;
+      this._apartShow( 1, a.cur, a.u );
+      this.requestRender();
+    }
+    this._zoomLimit();
+    this.emit( 'rails', this.railState );
+    return true;
+  }
+
+  // After "Back in place" the part counts as never moved by her (owner, 2026-12-07): every kept
+  // base forgets her moves of it (the part stands there where it stood before her first move of
+  // it: home, the place it slid from), and a base that only her moves of this part had made is
+  // dropped for the one before it (none: home). So the next selection undoes the spreads she did
+  // not touch, as if this part had never been slid; parts she slid by hand keep their places.
+  _forgetHand( id, before ) {
+    const a = this._ap;
+    let b = a.base;
+    while ( b && ! [ ...b.handAt.keys() ].some( ( k ) => k !== id ) ) b = b.prev || null;
+    a.base = b;
+    for ( let s = b; s; s = s.prev || null ) {
+      s.handAt.delete( id ); s.slideBase.delete( id ); s.slid.delete( id );
+      if ( before && before.lengthSq() >= 1e-18 ) s.to.set( id, before.clone() ); else s.to.delete( id );
+    }
+  }
+
+  // a tap on the arrow: one step further out (a third of the rail), animated
+  railStep( i ) {
+    const r = this.rails[ i ];
+    if ( ! r ) return false;
+    return this.railTo( i, this.railState.s[ i ] + r.len * RAIL_STEP, RAIL_MS );
+  }
+
+  // back in place
+  railHome( ms = RAIL_MS ) {
+    const a = this._ap;
+    if ( a.rail.i < 0 ) return false;
+    return this._railReturn( ms );
+  }
+
+  // ---- the camera keeps the spread in view ------------------------------
+  // At the end of a spread's animation and of a slide (not every frame), when the selected part
+  // or the places of its arrows would be outside the free area: the camera eases (its target
+  // and its distance only, never its direction) just as far as brings them in. Never while a
+  // finger (or a pressed mouse button) is on the page: then once it lifts. Not during a flight
+  // (then at its end), not while testing, not with stress copies.
+  _kivSoon( ms ) {
+    if ( ! this.keepView ) return;
+    this._kivWant = true;
+    clearTimeout( this._kivTimer );
+    this._kivTimer = setTimeout( () => this.keepInView(), ms );
+  }
+
+  // The move it would make now: { target, radius, dx, dy, back } (null: none needed or possible).
+  keepInViewMove() {
+    const a = this._ap, id = a.id;
+    if ( ! a.on || ! id || this.stressCount !== 1 || ! this.width ) return null;
+    const pts = this._partPoints( id );
+    if ( ! pts ) return null;
+    const cam = this.camera, c = this.controls, m = this.root.matrixWorld;
+    cam.updateMatrixWorld();
+    const e = cam.matrixWorld.elements;
+    const right = new THREE.Vector3( e[ 0 ], e[ 1 ], e[ 2 ] ).normalize(), up = new THREE.Vector3( e[ 4 ], e[ 5 ], e[ 6 ] ).normalize();
+    const fwd = new THREE.Vector3( - e[ 8 ], - e[ 9 ], - e[ 10 ] ).normalize();
+    const W = this.width, H = this.height, ins = this.insets, off = this.offsetGoal;
+    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * cam.aspect;
+    const kx = W / 2 / tanH, ky = H / 2 / tanV, cx = W / 2 + off.x, cy = H / 2 + off.y;
+    // [ view x, view y, depth, margin px ] of each point
+    const list = [], v = new THREE.Vector3();
+    const add = ( p, px ) => { v.copy( p ).sub( cam.position ); list.push( [ v.dot( right ), v.dot( up ), v.dot( fwd ), px ] ); };
+    const n = pts.length / 3, stride = Math.max( 1, Math.floor( n / 600 ) );
+    for ( let i = 0; i < n; i += stride ) add( _v1.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ), KIV_PART_PX );
+    // the arrows stand at the part's far side along each rail (as js/rails.js places them)
+    const P = this.parts.get( id ), box = P.def.bbox, half = [ 0, 1, 2 ].map( ( k ) => 0.5 * ( box.max[ k ] - box.min[ k ] ) ), here = this.partCenter( id );
+    for ( const r of this.rails ) {
+      const reach = Math.abs( r.dir.x ) * half[ 0 ] + Math.abs( r.dir.y ) * half[ 1 ] + Math.abs( r.dir.z ) * half[ 2 ];
+      add( here.clone().addScaledVector( r.dir.clone().transformDirection( m ), reach + 0.006 ), KIV_ARROW_PX );
+    }
+    if ( list.some( ( q ) => q[ 2 ] <= 0.001 ) ) return null; // behind the camera: not this rule's business
+    const dist = cam.position.distanceTo( c.target );
+    // pan (dx, dy, metres) and step back (back) that bring every point inside: for a given step
+    // back each point allows an interval of pan; the pan nearest to none in all of them
+    const solve = ( back ) => {
+      let x0 = - Infinity, x1 = Infinity, y0 = - Infinity, y1 = Infinity;
+      for ( const [ x, y, z, px ] of list ) {
+        const d = z + back;
+        const ax = ( ins.left + px - cx ) / kx, bx = ( W - ins.right - px - cx ) / kx;
+        const ay = ( cy - ( H - ins.bottom - px ) ) / ky, by = ( cy - ( ins.top + px ) ) / ky;
+        if ( ax > bx || ay > by ) return null;
+        x0 = Math.max( x0, x - bx * d ); x1 = Math.min( x1, x - ax * d );
+        y0 = Math.max( y0, y - by * d ); y1 = Math.min( y1, y - ay * d );
+      }
+      if ( x0 > x1 || y0 > y1 ) return null;
+      return { dx: Math.min( Math.max( 0, x0 ), x1 ), dy: Math.min( Math.max( 0, y0 ), y1 ) };
+    };
+    let back = 0, s = solve( 0 );
+    while ( ! s && dist + back < c.maxDistance ) { back = Math.min( c.maxDistance - dist, back + Math.max( 0.005, 0.08 * ( dist + back ) ) ); s = solve( back ); }
+    if ( ! s ) return null;
+    if ( Math.abs( s.dx ) < 1e-5 && Math.abs( s.dy ) < 1e-5 && back === 0 ) return null;
+    const target = c.target.clone().addScaledVector( right, s.dx ).addScaledVector( up, s.dy );
+    return { target, radius: dist + back, dx: s.dx, dy: s.dy, back };
+  }
+
+  // Ease the camera as keepInViewMove says. True when it started a flight.
+  keepInView( ms = KIV_MS ) {
+    this._kivWant = false;
+    clearTimeout( this._kivTimer );
+    if ( ! this.keepView || this.testing || ! this.level ) return false;
+    if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
+    if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    const mv = this.keepInViewMove();
+    if ( ! mv ) return false;
+    const d = this._direction();
+    this.flyTo( { theta: d.theta, phi: d.phi, radius: mv.radius, target: mv.target, keepRoll: true }, ms );
+    this.kivCount = ( this.kivCount || 0 ) + 1;
+    return true;
+  }
+
+  // the parts' points (a cache of _outlinePoints) with their target offsets added while spread
+  _movedPoints( fit ) {
+    if ( ! this._ap.on || ! this._ap.to.size ) return fit.pts;
+    const out = fit.pts.slice();
+    for ( const [ id, from, to ] of fit.ranges ) addOffset( out, from, to, this._apOff( id ) );
+    return out;
+  }
+
+  // ---- camera ---------------------------------------------------------
+
+  fitDistance() {
+    const w = Math.max( 1, this.width - this.insets.left - this.insets.right );
+    const h = Math.max( 1, this.height - this.insets.top - this.insets.bottom );
+    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 );
+    const dv = this.fitRadius / ( tanV * ( h / this.height ) * this.section.fitFill );
+    const dh = this.fitRadiusH / ( tanV * this.camera.aspect * ( w / this.width ) * this.section.fitFill );
+    return Math.max( dv, dh );
+  }
+
+  _updateMaxDistance() {
+    if ( ! this.fitFromBounds ) return;
+    const factor = this.stressCount > 1 ? this.stressScale * 2 : 1.3;
+    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor );
+  }
+
+  view( name, ms = 350 ) {
+    this._markView( name );
+    const v = this.section.views[ name ] || this.section.views.home;
+    const theta = this._viewTheta( v ), phi = v.phi;
+    this.focusId = null;
+    // kept parts, or one part shown on its own: the views frame the parts shown
+    if ( ( this.keeping || this._soloPart() ) && this._frameShownFrom( theta, phi, ms ) ) return;
+    this.framed = false;
+    if ( v === this.section.views.home && this.stressCount === 1 ) {
+      const fit = this.fitOutline( theta, phi, this.section.homeFill );
+      if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
+    }
+    const grid = this.stressCount > 1 ? this.stressScale : 1;
+    this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
+  }
+
+  _viewTheta( view ) { return this.studySide === 'left' ? - view.theta : view.theta; }
+
+  // The view whose button is marked ('front', 'back', 'right', 'left', 'top', 'below'), else null.
+  // Set by view( name ) for one of those six (the flight it starts counts as being there
+  // already); the home view and Reset give null. It goes when the camera's orientation is more
+  // than VIEW_MARK_RAD away from that view's, measured on drawn frames (renderNow), whatever moved
+  // the camera: a zoom, a pan or a tap keep it, a real turn (by hand, by keys, by a flight to
+  // another side) ends it. It never comes back by itself. 'viewname' ( name or null ) is emitted
+  // only when it changes.
+  viewName() { return this._viewName; }
+
+  _markView( name ) {
+    const n = VIEW_NAMES.includes( name ) ? name : null;
+    if ( n ) {
+      const view = this.section.views[ n ];
+      this._viewQ = this._orientFor( this._viewTheta( view ), view.phi, this._viewQ || new THREE.Quaternion() );
+    }
+    this._setViewName( n );
+  }
+
+  _setViewName( n ) {
+    if ( n === this._viewName ) return;
+    this._viewName = n;
+    this.emit( 'viewname', n );
+  }
+
+  // the camera's orientation when it looks from (theta, phi) in the Frankfurt frame (as lookAt sets it)
+  _orientFor( theta, phi, out ) {
+    _v1.setFromSpherical( _sph.set( 1, phi, theta ) ).applyQuaternion( this.frameQi );
+    _m4.lookAt( _v1, _zero, this.section.frame );
+    return out.setFromRotationMatrix( _m4 );
+  }
+
+  // How far (radians) the camera's orientation is from the marked view's: at the end of a flight
+  // in progress, else now. A gesture that began during a flight and is still going on (it may yet
+  // prove a tap, which puts the flight back: see tap) counts as the end of that flight plus
+  // what the gesture itself has turned. That turn is measured from the pose the flight last
+  // drew (kept by _stepTween), not from the camera at the press: the flight goes on drawing
+  // between the press and the first movement, and that part of it is not the user's turn (a
+  // tap that slipped 2 px took the mark off although the camera ended exactly at the view).
+  _viewMarkOff() {
+    if ( this.tween ) return this._orientFor( this.tween.b.theta, this.tween.b.phi, _q1 ).angleTo( this._viewQ );
+    const h = this._held;
+    if ( h && ! h.end && h.tween ) {
+      const atEnd = this._orientFor( h.tween.b.theta, h.tween.b.phi, _q1 ).angleTo( this._viewQ );
+      _m4.lookAt( h.markPos || h.pos, h.markTarget || h.target, this.camera.up );
+      return atEnd + _q2.setFromRotationMatrix( _m4 ).angleTo( this.camera.quaternion );
+    }
+    return this.camera.quaternion.angleTo( this._viewQ );
+  }
+
+  // on every drawn frame while a view is marked: the mark goes once the camera has turned away
+  _checkViewName() {
+    if ( this._viewName && this._viewMarkOff() > VIEW_MARK_RAD ) this._setViewName( null );
+  }
+
+  homeTarget() {
+    const target = this.center.clone();
+    if ( this.studySide === 'left' ) target.x = this._mirrorX( target.x );
+    return target;
+  }
+
+  // Offset from the target to the camera (world) <-> spherical angles in the Frankfurt frame.
+  _toFrame( offset ) { return new THREE.Spherical().setFromVector3( offset.clone().applyQuaternion( this.frameQ ) ); }
+  _fromFrame( s ) { return new THREE.Vector3().setFromSpherical( s ).applyQuaternion( this.frameQi ); }
+
+  // A few thousand surface points of the whole skull (all parts, hidden ones too), for fitting.
+  // The cache holds the unmoved points, with each part's range in it; while spread the parts'
+  // target offsets are added at fit time (see _movedPoints).
+  _outlinePoints() {
+    if ( this._fitPts && this._fitPts.level === this.level ) return this._movedPoints( this._fitPts );
+    const list = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && ! p.missing );
+    let total = 0;
+    for ( const [ , p ] of list ) total += p.mesh.geometry.getAttribute( 'position' ).count;
+    if ( ! total ) return null;
+    const stride = Math.max( 1, Math.floor( total / 6000 ) );
+    const pts = [], ranges = [];
+    for ( const [ id, p ] of list ) {
+      const a = p.mesh.geometry.getAttribute( 'position' ).array;
+      const from = pts.length;
+      for ( let i = 0; i < a.length / 3; i += stride ) pts.push( a[ 3 * i ], a[ 3 * i + 1 ], a[ 3 * i + 2 ] );
+      ranges.push( [ id, from, pts.length ] );
+    }
+    this._fitPts = { level: this.level, pts: new Float32Array( pts ), ranges };
+    return this._movedPoints( this._fitPts );
+  }
+
+  // the one part shown, if exactly one is (and no stress copies)
+  _soloPart() {
+    if ( this.stressCount !== 1 ) return null;
+    let one = null;
+    for ( const [ k, p ] of this.parts ) {
+      if ( ! p.mesh || ! p.mesh.visible ) continue;
+      if ( one ) return null;
+      one = k;
+    }
+    return one;
+  }
+
+  // up to about 3000 surface points of one part, for framing it on its own
+  _partPoints( id ) {
+    const p = this.parts.get( id );
+    if ( ! p || ! p.mesh || p.missing ) return null;
+    const a = p.mesh.geometry.getAttribute( 'position' ).array;
+    const n = a.length / 3, stride = Math.max( 1, Math.floor( n / 3000 ) );
+    const pts = [];
+    for ( let i = 0; i < n; i += stride ) pts.push( a[ 3 * i ], a[ 3 * i + 1 ], a[ 3 * i + 2 ] );
+    const out = new Float32Array( pts );
+    addOffset( out, 0, out.length, this._apOff( id ) ); // while spread: where it will be
+    return out;
+  }
+
+  // surface points of the parts shown, for framing them together: one part as _partPoints, several
+  // up to about 6000 in all (every part thinned by the same stride, so in proportion to its size)
+  _shownPoints() {
+    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.missing );
+    if ( ! shown.length ) return null;
+    if ( shown.length === 1 ) return this._partPoints( shown[ 0 ][ 0 ] );
+    let total = 0;
+    for ( const [ , p ] of shown ) total += p.mesh.geometry.getAttribute( 'position' ).count;
+    const stride = Math.max( 1, Math.ceil( total / 6000 ) );
+    const pts = [], ranges = [];
+    for ( const [ id, p ] of shown ) {
+      const a = p.mesh.geometry.getAttribute( 'position' ).array;
+      const from = pts.length;
+      for ( let i = 0; i < a.length / 3; i += stride ) pts.push( a[ 3 * i ], a[ 3 * i + 1 ], a[ 3 * i + 2 ] );
+      ranges.push( [ id, from, pts.length ] );
+    }
+    const out = new Float32Array( pts );
+    for ( const [ id, from, to ] of ranges ) addOffset( out, from, to, this._apOff( id ) ); // while spread
+    return out;
+  }
+
+  // Camera distance and target for which the skull's outline (or that of the points given),
+  // seen from (theta, phi), fills `fill` of the free area (the tighter of width and height)
+  // and sits in its middle.
+  // One part (points given) is framed about its own middle: starting from the skull's centre,
+  // a small part far in front of that centre was thrown further off with every re-centring step
+  // (that step is exact only for points in the target's own plane), and the camera then turned
+  // about a point off the part. So the target starts at the middle of the part's own extent
+  // along the view axes, and the step is the exact one for the two extreme points.
+  fitOutline( theta, phi, fill, points ) {
+    const pts = points || this._outlinePoints();
+    if ( ! pts ) return null;
+    const one = !! points;
+    const m = this.root.matrixWorld;
+    const z = this._fromFrame( new THREE.Spherical( 1, phi, theta ) ); // target -> camera
+    const x = new THREE.Vector3().crossVectors( this.section.frame, z ).normalize(); // (flights end upright)
+    const y = new THREE.Vector3().crossVectors( z, x );
+    const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
+    const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
+    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * this.camera.aspect;
+    const target = this.center.clone().applyMatrix4( m );
+    const n = pts.length / 3, A = new Float32Array( n ), B = new Float32Array( n ), C = new Float32Array( n );
+    const v = new THREE.Vector3();
+    if ( one ) {
+      // the middle of the part's own extent along the three view axes
+      let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity, z0 = Infinity, z1 = - Infinity;
+      for ( let i = 0; i < n; i ++ ) {
+        v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m );
+        const a = v.dot( x ), b = v.dot( y ), c = v.dot( z );
+        if ( a < x0 ) x0 = a; if ( a > x1 ) x1 = a;
+        if ( b < y0 ) y0 = b; if ( b > y1 ) y1 = b;
+        if ( c < z0 ) z0 = c; if ( c > z1 ) z1 = c;
+      }
+      target.set( 0, 0, 0 ).addScaledVector( x, ( x0 + x1 ) / 2 ).addScaledVector( y, ( y0 + y1 ) / 2 ).addScaledVector( z, ( z0 + z1 ) / 2 );
+    }
+    // outline extent in free-area units (1 = the free area's half size), and its middle; sx, sy:
+    // the exact step that brings the middle of the two extreme points to the middle of the view
+    const extent = ( d ) => {
+      let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+      let kx0 = 0, kx1 = 0, ky0 = 0, ky1 = 0;
+      for ( let i = 0; i < n; i ++ ) {
+        const k = 1 / ( ( d - C[ i ] ) );
+        const px = A[ i ] * k / tanH, py = B[ i ] * k / tanV;
+        if ( px < x0 ) { x0 = px; kx0 = k; } if ( px > x1 ) { x1 = px; kx1 = k; }
+        if ( py < y0 ) { y0 = py; ky0 = k; } if ( py > y1 ) { y1 = py; ky1 = k; }
+      }
+      return { size: Math.max( ( x1 - x0 ) / 2 / fw, ( y1 - y0 ) / 2 / fh ), cx: ( x0 + x1 ) / 2, cy: ( y0 + y1 ) / 2,
+        sx: ( x0 + x1 ) * tanH / ( kx0 + kx1 ), sy: ( y0 + y1 ) * tanV / ( ky0 + ky1 ) };
+    };
+    let d = this.fitDistance();
+    for ( let pass = 0; pass < ( one ? 6 : 3 ); pass ++ ) {
+      let nearest = 0;
+      for ( let i = 0; i < n; i ++ ) {
+        v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ).sub( target );
+        A[ i ] = v.dot( x ); B[ i ] = v.dot( y ); C[ i ] = v.dot( z );
+        if ( C[ i ] > nearest ) nearest = C[ i ];
+      }
+      // the outline shrinks as the camera moves away: halve the interval (camera always outside the
+      // skull). Points given: never closer than the zoom limit (the flight would stop there), so
+      // the centring below is done for the distance the camera will really use.
+      let lo = one ? Math.max( nearest + 0.02, this.controls.minDistance ) : nearest + 0.01;
+      let hi = this.fitFromBounds ? Math.max( 4, this.controls.maxDistance ) : 4;
+      for ( let it = 0; it < 40; it ++ ) {
+        const mid = ( lo + hi ) / 2;
+        if ( extent( mid ).size > fill ) lo = mid; else hi = mid;
+      }
+      d = hi;
+      // move the target so the outline's middle comes to the middle of the free area
+      const e = extent( d );
+      if ( one ) target.addScaledVector( x, e.sx ).addScaledVector( y, e.sy );
+      else target.addScaledVector( x, e.cx * tanH * d ).addScaledVector( y, e.cy * tanV * d );
+    }
+    return { radius: d, target };
+  }
+
+  // The part's bounding sphere (where it stands or will stand while spread), and the camera
+  // distance at which that sphere takes section.focusSphereFill of the free area's smaller half
+  // size (the view offset puts the free area's middle on the target), clamped to
+  // [ focusMinDistance, focusMaxDistance ] and to the zoom limits (a part smaller than
+  // focusMinRadius counts as that big). Null without points.
+  fitSphere( id ) {
+    const pts = this._partPoints( id );
+    if ( ! pts || ! pts.length ) return null;
+    const m = this.root.matrixWorld, v = new THREE.Vector3(), box = new THREE.Box3();
+    const n = pts.length / 3;
+    for ( let i = 0; i < n; i ++ ) box.expandByPoint( v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ) );
+    const target = box.getCenter( new THREE.Vector3() );
+    let r = 0;
+    for ( let i = 0; i < n; i ++ ) r = Math.max( r, v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ).distanceTo( target ) );
+    const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
+    const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
+    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * this.camera.aspect;
+    const half = Math.atan( Math.min( tanV * fh, tanH * fw ) * this.section.focusSphereFill );
+    const c = this.controls, S = this.section;
+    const lo = Math.max( S.focusMinDistance || 0, c.minDistance, r + 0.02 );
+    const hi = Math.max( lo, Math.min( S.focusMaxDistance || Infinity, c.maxDistance ) );
+    // a small bone is framed as if it were focusMinRadius big, so its neighbours stay in view
+    const rf = Math.max( r, S.focusMinRadius || 0 );
+    return { radius: THREE.MathUtils.clamp( rf / Math.sin( half ), lo, hi ), target, r };
+  }
+
+  // Turn the camera so the part faces the viewer.
+  focusPart( id, ms = 350 ) {
+    const p = this.parts.get( id );
+    if ( ! p ) return;
+    // while parts are kept, the parts shown are framed (the whole skull is not on screen)
+    if ( this.keeping && this.frameShown( ms ) ) return;
+    this.focusId = id;
+    this.framed = false;
+    const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
+    const pc = this.partCenter( id );
+    let theta, phi;
+    const fixed = this.section.partView[ id ];
+    const dir = pc.clone().sub( center );
+    if ( fixed || dir.length() < 0.018 ) {
+      const view = this.section.views[ fixed || 'front' ];
+      theta = this._viewTheta( view );
+      phi = view.phi;
+    } else {
+      dir.normalize().applyQuaternion( this.frameQ );
+      theta = Math.atan2( dir.x, dir.z );
+      // from level or a little above: a view from below the jaw is hard to read
+      phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
+    }
+    // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
+    // sphere: a set share of the free area, the distance kept within the section's limits, so a
+    // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
+    const sphere = this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
+    if ( sphere ) { this.flyTo( { theta, phi, radius: sphere.radius, target: sphere.target }, ms ); return; }
+    const small = this.section.smallPartRule( p.def );
+    // A section can keep the full assembly in view or fill the free area with the selected part.
+    const points = this.section.focusFrame === 'part' ? this._partPoints( id ) : null;
+    const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
+    if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
+    this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) }, ms );
+  }
+
+  // The camera's roll about its view axis (radians, -PI to PI): 0 upright (its up towards the
+  // Frankfurt up), PI turned over.
+  rollNow() {
+    const cam = this.camera;
+    _m4.lookAt( cam.position, this.controls.target, this.section.frame );
+    _q2.setFromRotationMatrix( _m4 ).invert().multiply( cam.quaternion );
+    const r = 2 * Math.atan2( _q2.z, _q2.w );
+    const w = Math.atan2( Math.sin( r ), Math.cos( r ) );
+    return Math.abs( w ) < 1e-6 ? 0 : w;
+  }
+
+  // Keyboard: turn by an angle, or zoom by a factor.
+  nudge( dTheta, dPhi, zoom = 1 ) {
+    const c = this.controls;
+    const s = this._toFrame( this.camera.position.clone().sub( c.target ) );
+    this.focusId = null;
+    this.framed = false;
+    // (turned over: the keys turn the model the way they do upright, and it stays turned over)
+    const f = this.flipped ? - 1 : 1;
+    this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true }, 160 );
+  }
+
+  flyTo( to, ms = 350 ) {
+    const c = this.controls;
+    // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
+    // a part shown alone may just have changed: the camera would jump before it flies). The end
+    // of the flight is clamped below.
+    const lim = [ c.minDistance, c.maxDistance ];
+    c.minDistance = 0; c.maxDistance = Infinity;
+    this._ownUpdate = true; // not the user's gesture (see the controls' 'change')
+    c.enableDamping = false; c.update(); c.enableDamping = true;
+    this._ownUpdate = false;
+    [ c.minDistance, c.maxDistance ] = lim;
+    const s0 = this._toFrame( this.camera.position.clone().sub( c.target ) );
+    let dTheta = to.theta - s0.theta;
+    dTheta = Math.atan2( Math.sin( dTheta ), Math.cos( dTheta ) );
+    const radius = THREE.MathUtils.clamp( to.radius, c.minDistance, c.maxDistance );
+    const roll = this.rollNow();
+    this.tween = {
+      t0: performance.now(), ms: Math.max( 1, ms ),
+      a: { theta: s0.theta, phi: s0.phi, radius: s0.radius, target: c.target.clone() },
+      b: { theta: s0.theta + dTheta, phi: to.phi, radius, target: to.target.clone() },
+      // the camera's roll about its view axis (0: upright): from now to upright, or kept (keepRoll)
+      roll: { a: roll, b: to.keepRoll ? roll : 0, up: to.keepRoll ? this.camera.up.clone() : this.section.frame.clone() },
+    };
+    // a flight that starts while a gesture is under way (a resize that frames again, a key) is the
+    // one a tap puts back, not the one it replaced, and so are its markers (every caller sets them
+    // before it calls flyTo): an arrow key during a press clears them, and the tap must not bring
+    // the old ones back beside the new flight
+    if ( this._held && ! this._held.end ) {
+      this._held.tween = this.tween;
+      this._held.focusId = this.focusId;
+      this._held.framed = this.framed;
+      // the pose this flight starts from, until it draws (see _stepTween and _viewMarkOff)
+      this._held.markPos = this.camera.position.clone();
+      this._held.markTarget = c.target.clone();
+    }
+    if ( ms <= 0 ) this._stepTween( Infinity );
+    this.requestRender( true );
+  }
+
+  _stepTween( now ) {
+    const tw = this.tween;
+    if ( ! tw ) return false;
+    tw.at = now; // where the flight stands is its pose at this time (see the controls' 'change')
+    const k = Math.min( 1, ( now - tw.t0 ) / tw.ms );
+    const e = ease( k );
+    const lerp = THREE.MathUtils.lerp;
+    const s = new THREE.Spherical( lerp( tw.a.radius, tw.b.radius, e ), lerp( tw.a.phi, tw.b.phi, e ), lerp( tw.a.theta, tw.b.theta, e ) );
+    const target = tw.a.target.clone().lerp( tw.b.target, e );
+    this.controls.target.copy( target );
+    this.camera.position.copy( this._fromFrame( s ) ).add( target );
+    const rl = tw.roll;
+    if ( rl && ( rl.a || rl.b ) ) {
+      // upright, then turned about the view axis by the roll of this moment; the up vector
+      // follows the picture (a gesture that stops the flight goes on from it without a jump)
+      const r = k >= 1 ? rl.b : lerp( rl.a, rl.b, e );
+      _m4.lookAt( this.camera.position, target, this.section.frame );
+      this.camera.quaternion.setFromRotationMatrix( _m4 ).multiply( _q1.setFromAxisAngle( _zAxis, r ) );
+      if ( k >= 1 ) this.camera.up.copy( rl.up );
+      else this.camera.up.set( 0, 1, 0 ).applyQuaternion( this.camera.quaternion );
+      this.flipped = this.camera.up.dot( this.section.frame ) < 0;
+    } else {
+      if ( this.flipped || this.camera.up.distanceToSquared( this.section.frame ) > 1e-12 ) { this.camera.up.copy( this.section.frame ); this.flipped = false; }
+      this.camera.lookAt( target );
+    }
+    // a gesture that began during this flight and has not moved the camera yet: the pose the
+    // flight last drew is where the gesture's own turn is measured from (see _viewMarkOff)
+    const h = this._held;
+    if ( h && ! h.end && h.tween === tw ) {
+      ( h.markPos || ( h.markPos = new THREE.Vector3() ) ).copy( this.camera.position );
+      ( h.markTarget || ( h.markTarget = new THREE.Vector3() ) ).copy( target );
+    }
+    if ( k >= 1 ) {
+      this.tween = null;
+      this._ownUpdate = true;
+      this.controls.update();
+      this._ownUpdate = false;
+      return false;
+    }
+    return true;
+  }
+
+  // Shift the picture so the skull sits in the middle of the free area.
+  // Does nothing (and draws nothing) when the shift does not change.
+  setInsets( insets, animate = true ) {
+    this.insets = { ...this.insets, ...insets };
+    this._updateMaxDistance();
+    const goal = { x: ( this.insets.left - this.insets.right ) / 2, y: ( this.insets.top - this.insets.bottom ) / 2 };
+    if ( Math.abs( goal.x - this.offsetGoal.x ) < 0.5 && Math.abs( goal.y - this.offsetGoal.y ) < 0.5 ) return false;
+    this.offsetGoal = goal;
+    if ( animate && this.level ) {
+      this._offT = { t0: performance.now(), from: { ...this.offset } };
+      this.requestRender( true );
+    } else {
+      this._offT = null;
+      this.offset = { ...goal };
+      this._applyOffset();
+      this.requestRender();
+    }
+    return true;
+  }
+
+  _stepOffset( now ) {
+    if ( ! this._offT ) return false;
+    const k = Math.min( 1, ( now - this._offT.t0 ) / 180 );
+    const e = ease( k );
+    this.offset.x = THREE.MathUtils.lerp( this._offT.from.x, this.offsetGoal.x, e );
+    this.offset.y = THREE.MathUtils.lerp( this._offT.from.y, this.offsetGoal.y, e );
+    this._applyOffset();
+    if ( k >= 1 ) { this._offT = null; return false; }
+    return true;
+  }
+
+  _applyOffset() {
+    const w = this.width, h = this.height;
+    if ( Math.abs( this.offset.x ) < 0.5 && Math.abs( this.offset.y ) < 0.5 ) this.camera.clearViewOffset();
+    else this.camera.setViewOffset( w, h, - this.offset.x, - this.offset.y, w, h );
+  }
+
+  // ---- stress copies --------------------------------------------------
+
+  // Draw n skulls in a grid, sharing geometry and materials.
+  setStress( n, moveCamera = true ) {
+    if ( n > 1 ) this._apartAim( null, 0 ); // the copies share no offsets: a spread goes back at once
+    for ( const g of this.stressGroups ) this.studyGroup.remove( g );
+    this.stressGroups = [];
+    this.stressCount = n;
+    const cols = n <= 2 ? n : n === 4 ? 2 : 4;
+    const rows = Math.ceil( n / cols );
+    const sx = 0.17, sy = 0.24;
+    const cell = ( i ) => new THREE.Vector3( ( ( i % cols ) - ( cols - 1 ) / 2 ) * sx, ( ( rows - 1 ) / 2 - Math.floor( i / cols ) ) * sy, 0 );
+    this.root.position.copy( n > 1 ? cell( 0 ) : new THREE.Vector3() );
+    this.root.updateMatrixWorld( true );
+    for ( let i = 1; i < n; i ++ ) {
+      const g = new THREE.Group();
+      for ( const [ id, p ] of this.parts ) {
+        if ( ! p.mesh || ! p.mesh.visible ) continue;
+        const m = new THREE.Mesh( p.mesh.geometry, p.mesh.material );
+        m.raycast = noRaycast;
+        g.add( m );
+        if ( p.hullMesh.visible ) {
+          const h = new THREE.Mesh( p.hullMesh.geometry, p.hullMat );
+          h.raycast = noRaycast;
+          h.renderOrder = 1;
+          g.add( h );
+        }
+      }
+      g.position.copy( cell( i ) );
+      this.studyGroup.add( g );
+      this.stressGroups.push( g );
+    }
+    this.scene.updateMatrixWorld( true );
+    this.stressScale = n > 1 ? Math.max( cols * sx / 0.2, rows * sy / 0.24 ) * 1.05 : 1;
+    this._updateMaxDistance();
+    if ( moveCamera ) {
+      const s = this._toFrame( this.camera.position.clone().sub( this.controls.target ) );
+      this.flyTo( { theta: s.theta, phi: s.phi, radius: this.fitDistance() * this.stressScale, target: this.homeTarget() }, 350 );
+      if ( n > 1 ) this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * this.stressScale * 2 );
+    }
+    // the close limit of a part shown alone does not hold with copies on (and comes back without)
+    this._zoomLimit();
+    // nor is a selected part shown alone drawn plain with copies on: when that flips, the colours
+    // and the outlines follow (applyVisibility calls this again, which then finds nothing to do)
+    if ( this._isPlain() !== !! this._plain ) { this.applyColours(); this.applyVisibility(); }
+    this.requestRender();
+  }
+
+  // ---- drawing --------------------------------------------------------
+
+  resize() {
+    const w = Math.max( 1, this.canvas.clientWidth ), h = Math.max( 1, this.canvas.clientHeight );
+    if ( w === this.width && h === this.height ) return;
+    this.width = w; this.height = h;
+    this.camera.aspect = w / h;
+    this._updateMaxDistance();
+    shared.uViewport.value.set( w, h );
+    this.renderer.setPixelRatio( this._ratioNow() );
+    this.renderer.setSize( w, h, false );
+    this._applyOffset();
+    this.camera.updateProjectionMatrix();
+    // draw at once so the cleared canvas never shows (not while a level is being swapped)
+    if ( this.level && ! this.testing && ! this.suspended ) this.renderNow();
+  }
+
+  _ratioNow() {
+    if ( this.forcedRatio ) return this.forcedRatio;
+    return ( this._moving || this._restTimer ) ? this.lowRatio : this.highRatio;
+  }
+
+  requestRender( moving = false ) {
+    if ( moving ) this._moving = true;
+    if ( this.testing || this._raf ) return;
+    this._askedAt = performance.now();
+    this._raf = requestAnimationFrame( this._frame );
+    // some hosts (headless browsers with virtual time) stall animation frames: draw anyway
+    clearTimeout( this._rafGuard );
+    this._rafGuard = setTimeout( () => {
+      if ( this._raf && ! document.hidden ) { cancelAnimationFrame( this._raf ); this.rafStalls = ( this.rafStalls || 0 ) + 1; this._frame(); }
+    }, 250 );
+  }
+
+  _frame = ( ts ) => {
+    this._raf = 0;
+    clearTimeout( this._rafGuard );
+    // drawn back to back with the moving frame before it (see FpsMeter): asked for while that
+    // one was being drawn, or within about one screen refresh after it was finished
+    const follows = this._wasMoving && this.fpsMeter.follows( this._askedAt - this._endAt, ts, this._endAt );
+    const wasMoving = this._wasMoving;
+    this._wasMoving = false;
+    if ( this.suspended || this.testing || ! this.level ) { this.fpsMeter.settle(); return; }
+    const now = performance.now();
+    // The glide after a drag lasts a fixed time, not a fixed number of frames: the damping of a
+    // frame is what 0.14 per frame at 60 frames a second takes in the time since the frame before
+    // (on a slow page a frame-counted glide went on for seconds, and nothing waiting for rest
+    // could run). The first frame after a rest counts as one at 60 a second, as before.
+    const t = ts || now;
+    const dt = wasMoving && this._frameAt ? Math.min( 250, Math.max( 4, t - this._frameAt ) ) : 16.7;
+    this._frameAt = t;
+    this.controls.dampingFactor = 1 - Math.pow( 0.86, dt / 16.7 );
+    let again = false;
+    let moving = this._moving;
+    this._moving = false;
+    if ( this.tween ) { again = this._stepTween( now ) || again; moving = true; }
+    else if ( this.controls.update() ) { again = true; moving = true; }
+    if ( this._stepOffset( now ) ) { again = true; moving = true; }
+    if ( this._ap.anim ) { again = this._stepApart( now ) || again; moving = true; }
+    // the selection's pulse: drawn sharp (not a movement)
+    const pulsing = !! this._pulse && this._stepPulse( now );
+    if ( moving ) {
+      clearTimeout( this._restTimer );
+      this._restTimer = setTimeout( () => { this._restTimer = 0; this.requestRender(); }, 150 );
+    }
+    const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
+    if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
+    this.renderNow();
+    if ( again ) this.requestRender( true );
+    else if ( pulsing ) this.requestRender();
+    this._wasMoving = moving;
+    this._endAt = performance.now();
+    // frame rate of motion, after the drawing, so that nothing here can cost a drawn frame;
+    // nothing is counted while the context is lost (nothing is drawn then)
+    const meter = this.fpsMeter;
+    if ( this.contextLost > this.contextRestored ) meter.settle();
+    else if ( moving ) meter.frame( ts, follows );
+    else if ( this._restTimer ) meter.skip(); // an odd frame inside a movement (a colour change)
+    else meter.settle(); // the sharp frame: the movement is over
+    // a frame drawn at rest (the sharp frame after a movement included): work that waits for rest
+    // (the pulse's frames: only the first one counts as the frame at rest, as one frame drawn for
+    // a colour change did; the rest of them are quiet frames)
+    if ( ! moving && ! this._restTimer && ! ( pulsing && this._pulse.rested ) ) {
+      if ( pulsing ) this._pulse.rested = true;
+      if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
+      this.emit( 'rest' );
+      this._learnAtRest();
+    }
+  };
+
+  renderNow() {
+    if ( this._viewName ) this._checkViewName();
+    this.camera.updateProjectionMatrix();
+    shared.uPx.value = this.renderer.getPixelRatio(); // suture lines keep their CSS width
+    const t0 = performance.now();
+    const renderer = this.renderer;
+    if ( this.ghostOn && this.ghostScene && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
+      // Clear between passes so even the medial view draws the studied parts over the comparison.
+      this.camera.updateMatrixWorld();
+      renderer.render( this.ghostScene, this.camera );
+      renderer.clearDepth();
+      const autoClear = renderer.autoClear;
+      renderer.autoClear = false;
+      try { renderer.render( this.scene, this.camera ); }
+      finally { renderer.autoClear = autoClear; }
+    } else {
+      renderer.render( this.scene, this.camera );
+    }
+    this.lastRenderMs = performance.now() - t0;
+    const info = this.renderer.info.render;
+    this.lastInfo = { calls: info.calls, triangles: info.triangles };
+    this.frameCount ++;
+    this.emit( 'frame' );
+    if ( ! this.firstFrameAt ) {
+      this.firstFrameAt = performance.now();
+      this.emit( 'firstframe', this.firstFrameAt );
+      // the refresh is learned once the start work is over (see _learnOnce); this timer is only
+      // for a page whose bounds trees are never built (it waits while they are being built)
+      let waits = 0;
+      const later = () => {
+        if ( this._treesBuilding && ++ waits < 4 ) this._learnTimer = setTimeout( later, 5000 );
+        else this._learnOnce( 'timer' );
+      };
+      this._learnTimer = setTimeout( later, 5000 );
+    }
+    if ( this._needTrees ) this.buildTreesSoon();
+    if ( this.afterRender ) { const f = this.afterRender; this.afterRender = null; f(); }
+  }
+
+  // Learning the screen's refresh. At the first frame the page is at its busiest (the bounds
+  // trees are built in slices right after it), and on a slow processor empty frames then come
+  // every second refresh, so twice the real interval was learned (and with it the governor's lines
+  // for a screen of half the rate); in a drag the frames are the drag's own. So the refresh is
+  // learned only from EMPTY frames at rest: a sample is eight animation frames in a row during
+  // which nothing moves, nothing is drawn and no model file is parsed and no bounds trees are
+  // built. The first sample is armed when the bounds trees of the first level are built (from
+  // 'trees'), or by the timer of renderNow when they never are ('timer'); it starts then if the
+  // page is at rest, else at the next rest. Start work the viewer cannot see can still make one
+  // sample two or three times too long, so one sample is not believed: the shortest completed
+  // sample is kept as the candidate, and a value is learned only when a later sample agrees with
+  // it within 10 % (the shorter of the two). Until then the page works with the start value of
+  // 60 a second. The next sample does not start right after the one that completed (the busy
+  // stretch may still run) but at the next frame drawn at rest, at the end of busy work, or by
+  // one one-off timer 1.5 s later (it starts nothing while the model moves or work runs; the
+  // next rest or the end of the work does). Once a value is learned, a later sample replaces it
+  // only when it is shorter (busy work can only make empty frames late, never early), and later
+  // samples start only at later rests. At most 4 completed samples and 12 counted starts per
+  // visit: a sample thrown away only because a frame was drawn at rest is not counted (only a
+  // frame drawn at rest can start a sample, and a sample draws nothing, so this cannot keep
+  // itself going). After the last one nothing of this runs any more; no timer is left once a
+  // value is learned or the limits are reached.
+  _learnOnce( from ) {
+    if ( this._learnFrom ) return;
+    this._learnFrom = from;
+    clearTimeout( this._learnTimer );
+    this._learn.want = true;
+    this._learnTry();
+  }
+
+  // the visit's samples are used up
+  _learnSpent( L ) { return L.done >= 4 || L.started >= 12; }
+
+  // the one-off timer after a sample that left nothing learned (see _learnOnce)
+  _learnWake( L ) {
+    L.timer = 0;
+    if ( this._learn === L ) this._learnTry();
+  }
+
+  // A frame was drawn at rest (see _frame): a sample is owed.
+  _learnAtRest() {
+    const L = this._learn;
+    if ( ! this._learnFrom || L.sampling || this._learnSpent( L ) ) return;
+    L.want = true;
+    this._learnTry();
+  }
+
+  // a model file is being parsed or bounds trees are being built: empty frames come late then
+  _learnBusy() { return !! ( this._parsing || this._treesBuilding || this._keptTrees ); }
+
+  // Starts the sample that is owed, when the page is at rest and not busy; otherwise the next
+  // frame drawn at rest, or the end of the busy work, comes back here.
+  _learnTry() {
+    const L = this._learn;
+    if ( ! this._learnFrom || ! L.want || L.sampling || this._learnSpent( L ) ) return;
+    if ( this.moving || this._learnBusy() ) return;
+    clearTimeout( L.timer );
+    L.timer = 0;
+    L.want = false;
+    L.started ++;
+    L.sampling = true;
+    this._learnPeriod();
+  }
+
+  // One sample: eight empty animation frames; the median of their seven intervals. Thrown away
+  // (not counted as done, nothing of it used) when a frame is drawn, a movement starts or busy
+  // work begins while it is taken.
+  _learnPeriod() {
+    const L = this._learn, f0 = this.frameCount;
+    const times = [];
+    const step = ( t ) => {
+      if ( this.frameCount !== f0 || this.moving || this._learnBusy() ) {
+        L.sampling = false;
+        L.thrown = ( L.thrown || 0 ) + 1;
+        // thrown only by a frame drawn at rest: that start is not counted (see _learnOnce)
+        if ( ! this.moving && ! this._learnBusy() ) L.started --;
+        L.want = true;
+        this._learnTry();
+        return;
+      }
+      times.push( t );
+      if ( times.length < 8 ) { requestAnimationFrame( step ); return; }
+      L.sampling = false;
+      L.done ++;
+      const d = [];
+      for ( let i = 1; i < times.length; i ++ ) d.push( times[ i ] - times[ i - 1 ] );
+      const med = median( d ), m = this.fpsMeter;
+      L.last = med;
+      if ( m.learned ) {
+        if ( med < m.refresh ) m.learn( med );
+      } else if ( L.cand != null && Math.abs( med - L.cand ) <= 0.1 * Math.max( med, L.cand ) && m.learn( Math.min( med, L.cand ) ) ) {
+        L.cand = null;
+      } else {
+        // not believed yet: the shortest so far waits for a sample that agrees
+        L.cand = L.cand == null ? med : Math.min( L.cand, med );
+        L.want = true;
+        if ( ! this._learnSpent( L ) && ! L.timer ) L.timer = setTimeout( () => this._learnWake( L ), 1500 );
+      }
+      if ( m.learned || this._learnSpent( L ) ) {
+        clearTimeout( L.timer );
+        L.timer = 0;
+        if ( ! m.learned ) L.want = false;
+      }
+    };
+    requestAnimationFrame( step );
+  }
+
+  // Turn the camera about the skull's vertical axis through the target (speed test).
+  spin( angle ) {
+    const c = this.controls;
+    const off = this.camera.position.clone().sub( c.target ).applyAxisAngle( this.camera.up, angle );
+    this.camera.position.copy( c.target ).add( off );
+    this.camera.lookAt( c.target );
+  }
+
+  setRatioNow( r ) { if ( this.renderer.getPixelRatio() !== r ) this.renderer.setPixelRatio( r ); }
+
+  gpuString() {
+    const gl = this.renderer.getContext();
+    try {
+      const ext = gl.getExtension( 'WEBGL_debug_renderer_info' );
+      if ( ext ) return gl.getParameter( ext.UNMASKED_RENDERER_WEBGL );
+    } catch ( e ) { /* not revealed */ }
+    return gl.getParameter( gl.RENDERER ) || 'not revealed';
+  }
+}
+
+// The baked attributes come from GLTFLoader as '_snormal' and '_aux' (glTF custom
+// attributes, lower-cased); they are renamed (no copy) to plain shader names. COLOR_0
+// ('color', grey AO) stays for the fallback toon material. Nothing is computed per vertex.
+function prepGeometry( g ) {
+  for ( const [ from, to ] of [ [ '_snormal', 'snormal' ], [ '_aux', 'aux' ] ] ) {
+    const a = g.getAttribute( from );
+    if ( a ) { g.setAttribute( to, a ); g.deleteAttribute( from ); }
+  }
+  if ( ! g.getAttribute( 'normal' ) ) g.computeVertexNormals();
+  // a file without the baked data (should not happen; the self-test checks it): plain stand-ins
+  if ( ! g.getAttribute( 'snormal' ) ) g.setAttribute( 'snormal', g.getAttribute( 'normal' ) );
+  if ( ! g.getAttribute( 'aux' ) ) g.setAttribute( 'aux', new THREE.BufferAttribute( new Float32Array( g.getAttribute( 'position' ).count * 4 ).fill( 1 ), 4 ) );
+  // GLTFLoader sets both from the accessors' min / max
+  if ( ! g.boundingSphere ) g.computeBoundingSphere();
+  if ( ! g.boundingBox ) g.computeBoundingBox();
+}
+
+export { THREE };

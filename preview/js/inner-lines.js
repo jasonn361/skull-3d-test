@@ -1,0 +1,348 @@
+// Inner lines: thin ink lines inside each part where its surface folds sharply (rims, ridges,
+// the edges of holes and of thin plates), next to the outline hull, which draws the outer edge.
+//
+// The lines are crease edges of the mesh itself: an edge shared by two triangles whose faces
+// turn by more than an angle (see CREASE_DEG). They are found once per detail level in memory
+// (a few milliseconds per level, in small slices while nothing moves) and drawn for the whole
+// skull in ONE instanced draw call: one instance per edge, a quad a little over one CSS pixel
+// wide, built in the vertex shader, depth-tested against the surfaces, not writing depth.
+// Each part's offset (Spread apart), visibility and ink colour come from small uniform arrays,
+// so a part hidden, spread or recoloured costs nothing here. An edge is drawn only while at least
+// one of its two faces turns towards the camera, so the far side never shows through.
+import * as THREE from 'three';
+import { shared, frameLook } from './cel-material.js';
+
+// crease angle between the two faces of an edge, degrees: [ ridge, valley ] per material and
+// level. Coarser levels turn by more on the same rounded rim, so they need a larger angle.
+const CREASE_DEG = {
+  bone: { low: [ 50, 70 ], medium: [ 46, 66 ], full: [ 42, 62 ] },
+  tooth: { low: [ 70, 90 ], medium: [ 66, 90 ], full: [ 62, 90 ] },
+};
+// a run of joined crease edges shorter than this (metres) is dropped: kinks of a bumpy surface
+const MIN_RUN = { low: 0.006, medium: 0.005, full: 0.0045 };
+const LINE_VERT = /* glsl */`
+attribute vec3 aA;
+attribute vec3 aB;
+attribute vec3 aN1;
+attribute vec3 aN2;
+attribute float aPart;
+uniform vec4 uOff[ NPARTS ];   // xyz: the part's offset (model space), w: 1 = drawn
+uniform vec3 uInk[ NPARTS ];
+uniform vec2 uViewport;        // canvas size, CSS pixels
+uniform float uLineW;          // line width, CSS pixels
+uniform float uPull;           // share of the distance by which a line comes towards the camera
+varying vec3 vInk;
+void main() {
+  int i = int( aPart + 0.5 );
+  vec4 off = uOff[ i ];
+  vInk = uInk[ i ];
+  vec4 va = modelViewMatrix * vec4( aA + off.xyz, 1.0 );
+  vec4 vb = modelViewMatrix * vec4( aB + off.xyz, 1.0 );
+  // at least one of the two faces turns towards the camera (view space, perspective)
+  vec3 toCam = - 0.5 * ( va.xyz + vb.xyz );
+  float facing = max( dot( normalMatrix * aN1, toCam ), dot( normalMatrix * aN2, toCam ) );
+  va.xyz *= 1.0 - uPull;
+  vb.xyz *= 1.0 - uPull;
+  vec4 ca = projectionMatrix * va;
+  vec4 cb = projectionMatrix * vb;
+  // an end in front of the near plane (the camera close to the model) would blow the line up into
+  // a large quad across the screen: such a line is not drawn
+  if ( off.w < 0.5 || facing <= 0.0 || ca.w <= 1e-4 || cb.w <= 1e-4 || ca.z < - ca.w || cb.z < - cb.w ) {
+    gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); // outside the clip volume: nothing drawn
+    return;
+  }
+  vec2 sa = ca.xy / ca.w * uViewport, sb = cb.xy / cb.w * uViewport; // twice the CSS pixels
+  vec2 d = sb - sa;
+  float len = length( d );
+  if ( len > 4.0 * max( uViewport.x, uViewport.y ) ) { gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); return; }
+  d = len > 1e-6 ? d / len : vec2( 1.0, 0.0 );
+  vec2 nrm = vec2( - d.y, d.x );
+  // position.x: 0 at a, 1 at b; position.y: -1 or 1 across; the ends reach half a width past the
+  // edge's ends, so the edges of a run meet without gaps
+  vec4 c = position.x < 0.5 ? ca : cb;
+  float hw = uLineW * 0.5;
+  vec2 px = nrm * position.y * hw + d * ( position.x < 0.5 ? - hw : hw );
+  c.xy += px * 2.0 / uViewport * c.w;
+  gl_Position = c;
+}`;
+
+const LINE_FRAG = /* glsl */`
+varying vec3 vInk;
+void main() {
+  gl_FragColor = vec4( vInk, 1.0 );
+  #include <colorspace_fragment>
+}`;
+
+// ---- crease edges of one indexed mesh ----------------------------------------------------------
+
+// Returns { n, a, b, n1, n2 } (Float32Arrays, 3 values per edge) for the crease and border edges
+// of geometry g. cosT, cosC: cosines of the crease angle of a ridge and of a valley; minRun:
+// shortest run kept (metres).
+export function findCreases( g, cosT, cosC, minRun ) {
+  const P = g.getAttribute( 'position' );
+  const nv = P.count;
+  const pos = new Float32Array( nv * 3 );
+  for ( let i = 0; i < nv; i ++ ) { pos[ i * 3 ] = P.getX( i ); pos[ i * 3 + 1 ] = P.getY( i ); pos[ i * 3 + 2 ] = P.getZ( i ); }
+  const idx = g.index ? g.index.array : null;
+  const nt = idx ? idx.length / 3 : nv / 3;
+  const vi = ( k ) => ( idx ? idx[ k ] : k );
+  // face normals
+  const fn = new Float32Array( nt * 3 );
+  for ( let t = 0; t < nt; t ++ ) {
+    const a = vi( t * 3 ) * 3, b = vi( t * 3 + 1 ) * 3, c = vi( t * 3 + 2 ) * 3;
+    const ux = pos[ b ] - pos[ a ], uy = pos[ b + 1 ] - pos[ a + 1 ], uz = pos[ b + 2 ] - pos[ a + 2 ];
+    const wx = pos[ c ] - pos[ a ], wy = pos[ c + 1 ] - pos[ a + 1 ], wz = pos[ c + 2 ] - pos[ a + 2 ];
+    let x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx;
+    const l = Math.hypot( x, y, z ) || 1;
+    fn[ t * 3 ] = x / l; fn[ t * 3 + 1 ] = y / l; fn[ t * 3 + 2 ] = z / l;
+  }
+  // edges grouped by their lower vertex (compressed rows): pairs of faces sharing an edge
+  const start = new Uint32Array( nv + 1 );
+  for ( let k = 0; k < nt * 3; k ++ ) {
+    const a = vi( k ), b = vi( k - ( k % 3 ) + ( ( k % 3 ) + 1 ) % 3 );
+    start[ Math.min( a, b ) + 1 ] ++;
+  }
+  for ( let i = 0; i < nv; i ++ ) start[ i + 1 ] += start[ i ];
+  const fill = start.slice( 0, nv );
+  const hi = new Uint32Array( nt * 3 ), face = new Uint32Array( nt * 3 );
+  for ( let k = 0; k < nt * 3; k ++ ) {
+    const a = vi( k ), b = vi( k - ( k % 3 ) + ( ( k % 3 ) + 1 ) % 3 );
+    const s = fill[ Math.min( a, b ) ] ++;
+    hi[ s ] = Math.max( a, b ); face[ s ] = ( k / 3 ) | 0;
+  }
+  // crease edges: lo, hi, face 1, face 2 (face 2 = face 1 on a border edge)
+  const eLo = [], eHi = [], eF1 = [], eF2 = [];
+  const used = new Uint8Array( nt * 3 );
+  for ( let v = 0; v < nv; v ++ ) {
+    for ( let j = start[ v ]; j < start[ v + 1 ]; j ++ ) {
+      if ( used[ j ] ) continue;
+      let pair = - 1;
+      for ( let k = j + 1; k < start[ v + 1 ]; k ++ ) if ( ! used[ k ] && hi[ k ] === hi[ j ] ) { pair = k; break; }
+      const f1 = face[ j ];
+      let f2 = f1;
+      if ( pair >= 0 ) {
+        used[ pair ] = 1;
+        f2 = face[ pair ];
+        const d = fn[ f1 * 3 ] * fn[ f2 * 3 ] + fn[ f1 * 3 + 1 ] * fn[ f2 * 3 + 1 ] + fn[ f1 * 3 + 2 ] * fn[ f2 * 3 + 2 ];
+        if ( d >= cosT ) continue;
+        if ( d >= cosC ) {
+          // a valley (the third corner of the second face lies above the first face) needs the
+          // larger angle: valleys between a bone's processes are mostly gentle, and the
+          // borders with other bones have their own suture lines
+          const a = v * 3, f = f2 * 3;
+          let c = a;
+          for ( let q = 0; q < 3; q ++ ) { const w = vi( f + q ); if ( w !== v && w !== hi[ j ] ) c = w * 3; }
+          const up = fn[ f1 * 3 ] * ( pos[ c ] - pos[ a ] ) + fn[ f1 * 3 + 1 ] * ( pos[ c + 1 ] - pos[ a + 1 ] ) + fn[ f1 * 3 + 2 ] * ( pos[ c + 2 ] - pos[ a + 2 ] );
+          if ( up > 0 ) continue;
+        }
+      }      eLo.push( v ); eHi.push( hi[ j ] ); eF1.push( f1 ); eF2.push( f2 );
+    }
+  }
+  // runs: crease edges joined at shared vertices; a run shorter than minRun is dropped
+  const ne = eLo.length;
+  const parent = new Int32Array( nv ).fill( - 1 );
+  const find = ( x ) => { while ( parent[ x ] >= 0 && parent[ parent[ x ] ] >= 0 ) { parent[ x ] = parent[ parent[ x ] ]; x = parent[ x ]; } return parent[ x ] >= 0 ? parent[ x ] : x; };
+  for ( let e = 0; e < ne; e ++ ) {
+    const ra = find( eLo[ e ] ), rb = find( eHi[ e ] );
+    if ( ra !== rb ) parent[ rb ] = ra;
+  }
+  const len = new Float32Array( ne );
+  const runLen = new Map();
+  for ( let e = 0; e < ne; e ++ ) {
+    const a = eLo[ e ] * 3, b = eHi[ e ] * 3;
+    len[ e ] = Math.hypot( pos[ b ] - pos[ a ], pos[ b + 1 ] - pos[ a + 1 ], pos[ b + 2 ] - pos[ a + 2 ] );
+    const r = find( eLo[ e ] );
+    runLen.set( r, ( runLen.get( r ) || 0 ) + len[ e ] );
+  }
+  const keep = [];
+  for ( let e = 0; e < ne; e ++ ) if ( runLen.get( find( eLo[ e ] ) ) >= minRun ) keep.push( e );
+  const n = keep.length;
+  const A = new Float32Array( n * 3 ), B = new Float32Array( n * 3 ), N1 = new Float32Array( n * 3 ), N2 = new Float32Array( n * 3 );
+  keep.forEach( ( e, i ) => {
+    for ( let c = 0; c < 3; c ++ ) {
+      A[ i * 3 + c ] = pos[ eLo[ e ] * 3 + c ];
+      B[ i * 3 + c ] = pos[ eHi[ e ] * 3 + c ];
+      N1[ i * 3 + c ] = fn[ eF1[ e ] * 3 + c ];
+      N2[ i * 3 + c ] = fn[ eF2[ e ] * 3 + c ];
+    }
+  } );
+  return { n, a: A, b: B, n1: N1, n2: N2 };
+}
+
+// ---- the lines of the whole skull ---------------------------------------------------------------
+
+const SLICE_MS = 6; // longest piece of work in one go while the lines of a level are found
+const QUAD = [ 0, - 1, 0, 0, 1, 0, 1, - 1, 0, 1, 1, 0 ]; // x: 0 at a, 1 at b; y: across
+
+export class InnerLines {
+
+  // viewer: the Viewer (its parts, root, scene, level and kept levels are read, never changed)
+  constructor( viewer ) {
+    this.viewer = viewer;
+    this.ids = [ ...viewer.parts.keys() ];
+    this.slot = new Map( this.ids.map( ( id, i ) => [ id, i ] ) );
+    this.deg = CREASE_DEG;
+    this.minRun = MIN_RUN;
+    this.levels = new Map(); // level -> { geom, src: part geometries it was found on }
+    this.facts = {}; // level -> { edges, ms (time spent finding them), bytes }
+    this._job = null; // the level being worked on: { level, src, i, found, ms }
+    this._timer = 0;
+    this._keptN = 0;
+    const n = this.ids.length;
+    this.material = new THREE.ShaderMaterial( {
+      name: 'innerlines',
+      vertexShader: LINE_VERT,
+      fragmentShader: LINE_FRAG,
+      defines: { NPARTS: n },
+      depthWrite: false,
+      // These quads are built in screen space, so their winding stays fixed when a model mirrors.
+      side: viewer.ghostModel ? THREE.DoubleSide : THREE.FrontSide,
+      uniforms: {
+        uOff: { value: Array.from( { length: n }, () => new THREE.Vector4() ) },
+        uInk: { value: Array.from( { length: n }, () => new THREE.Color() ) },
+        uViewport: shared.uViewport,
+        uLineW: { value: 1.1 },
+        uPull: { value: 0.0015 },
+      },
+    } );
+    this.mesh = new THREE.Mesh( new THREE.InstancedBufferGeometry(), this.material );
+    this.mesh.frustumCulled = false;
+    this.mesh.raycast = () => {};
+    this.mesh.renderOrder = 2; // after the surfaces and the outline hulls
+    this.mesh.matrixAutoUpdate = false;
+    this.mesh.visible = false;
+    viewer.root.add( this.mesh );
+    // before each frame is put together (after the world matrices, before the draw list): the
+    // lines, and the look values that follow what is shown (see frameLook)
+    const prev = viewer.scene.onBeforeRender;
+    viewer.scene.onBeforeRender = ( ...args ) => { prev.apply( viewer.scene, args ); frameLook( viewer ); this.sync(); };
+  }
+
+  // the part geometries of a level (slot -> geometry, null where the part is not in it)
+  _src( level ) {
+    const v = this.viewer, kept = v.kept?.get( level );
+    return this.ids.map( ( id ) => {
+      const p = v.parts.get( id );
+      if ( level === v.level ) return p.mesh && ! p.missing ? p.mesh.geometry : null;
+      return kept ? kept.geoms.get( id ) || null : null;
+    } );
+  }
+
+  _ready( level, src ) {
+    const L = this.levels.get( level );
+    return !! L && L.src.length === src.length && L.src.every( ( g, i ) => g === src[ i ] );
+  }
+
+  // Find the lines of the level on screen (then of the other levels in memory) in small slices,
+  // only while nothing moves; the lines appear when their level is complete.
+  _schedule( delay = 0 ) {
+    if ( this._timer ) return;
+    this._timer = setTimeout( () => { this._timer = 0; this._work(); }, delay );
+  }
+
+  _work() {
+    const v = this.viewer;
+    if ( v.moving || v.suspended ) { this._schedule( 150 ); return; }
+    if ( ! this._job ) {
+      const names = [ v.level, ...( v.kept ? v.kept.keys() : [] ) ].filter( Boolean );
+      const level = names.find( ( name ) => ! this._ready( name, this._src( name ) ) );
+      if ( ! level ) return;
+      this._job = { level, src: this._src( level ), i: 0, found: [], ms: 0 };
+    }
+    const job = this._job, t0 = performance.now();
+    const [ deg, cos ] = [ this.deg, ( x ) => Math.cos( x * Math.PI / 180 ) ];
+    while ( job.i < this.ids.length && performance.now() - t0 < SLICE_MS ) {
+      const g = job.src[ job.i ];
+      if ( g && g.getAttribute( 'position' ) ) {
+        const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
+        job.found.push( [ job.i, findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+      }
+      job.i ++;
+    }
+    job.ms += performance.now() - t0;
+    if ( job.i < this.ids.length ) { this._schedule( 0 ); return; }
+    this._job = null;
+    // the level was replaced meanwhile (forgotten and loaded again): start it over
+    const now = this._src( job.level );
+    if ( job.src.some( ( g, i ) => g !== now[ i ] ) ) { this._schedule( 0 ); return; }
+    const t1 = performance.now();
+    const geom = merge( job.found );
+    this.levels.get( job.level )?.geom.dispose();
+    this.levels.set( job.level, { geom, src: job.src } );
+    const edges = geom.instanceCount;
+    this.facts[ job.level ] = { edges, ms: Math.round( job.ms + performance.now() - t1 ), bytes: edges * BYTES_PER_EDGE };
+    if ( job.level === v.level ) v.requestRender();
+    this._schedule( 0 );
+  }
+
+  // forget every level's lines (after a change of the crease angles); they are found again
+  rebuild() {
+    for ( const L of this.levels.values() ) L.geom.dispose();
+    this.levels.clear();
+    this._job = null;
+    this.viewer.requestRender();
+  }
+
+  // Each frame: the lines of the level on screen (when found), and each part's offset,
+  // visibility and ink. A part's lines are drawn exactly when its outline hull is drawn (so the
+  // Outlines setting, a hidden part and the fallback look need nothing here).
+  sync() {
+    const v = this.viewer;
+    // a level newly kept in memory: its lines are found while nothing moves, before it is shown
+    const keptN = v.kept ? v.kept.size : 0;
+    if ( keptN !== this._keptN ) { this._keptN = keptN; this._schedule( 0 ); }
+    const L = v.level && this.levels.get( v.level );
+    let ready = !! L;
+    for ( let i = 0; ready && i < this.ids.length; i ++ ) {
+      const p = v.parts.get( this.ids[ i ] );
+      ready = L.src[ i ] === ( p.mesh && ! p.missing ? p.mesh.geometry : null );
+    }
+    if ( ! ready ) {
+      this.mesh.visible = false;
+      if ( v.level ) this._schedule( 0 );
+      return;
+    }
+    this.mesh.geometry = L.geom;
+    const u = this.material.uniforms;
+    let any = false;
+    for ( const [ id, p ] of v.parts ) {
+      const s = this.slot.get( id );
+      const o = u.uOff.value[ s ];
+      if ( p.hullMesh && p.hullMesh.visible && p.mesh.visible ) {
+        const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
+        o.set( e[ 12 ], e[ 13 ], e[ 14 ], 1 );
+        // the outline's ink: the part's own, also on the selected part (its blue outline is a
+        // separate mesh, see viewer.js selLine)
+        u.uInk.value[ s ].copy( p.hullMat.uniforms.uColor.value );
+        any = true;
+      } else o.w = 0;
+    }
+    this.mesh.visible = any;
+  }
+}
+
+// a, b: 12 bytes each; the two face normals: 3 bytes each; the part: 1 byte
+const BYTES_PER_EDGE = 31;
+
+// one instanced geometry from the crease edges of every part ([ slot, creases ] pairs)
+function merge( found ) {
+  const n = found.reduce( ( s, [ , c ] ) => s + c.n, 0 );
+  const A = new Float32Array( n * 3 ), B = new Float32Array( n * 3 ), N1 = new Int8Array( n * 3 ), N2 = new Int8Array( n * 3 ), S = new Uint8Array( n );
+  let at = 0;
+  for ( const [ s, c ] of found ) {
+    A.set( c.a, at * 3 ); B.set( c.b, at * 3 );
+    for ( let i = 0; i < c.n * 3; i ++ ) { N1[ at * 3 + i ] = Math.round( c.n1[ i ] * 127 ); N2[ at * 3 + i ] = Math.round( c.n2[ i ] * 127 ); }
+    S.fill( s, at, at + c.n );
+    at += c.n;
+  }
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute( 'position', new THREE.Float32BufferAttribute( QUAD, 3 ) );
+  g.setIndex( [ 0, 2, 1, 1, 2, 3 ] );
+  g.setAttribute( 'aA', new THREE.InstancedBufferAttribute( A, 3 ) );
+  g.setAttribute( 'aB', new THREE.InstancedBufferAttribute( B, 3 ) );
+  g.setAttribute( 'aN1', new THREE.InstancedBufferAttribute( N1, 3, true ) );
+  g.setAttribute( 'aN2', new THREE.InstancedBufferAttribute( N2, 3, true ) );
+  g.setAttribute( 'aPart', new THREE.InstancedBufferAttribute( S, 1, false ) );
+  g.instanceCount = n;
+  return g;
+}
