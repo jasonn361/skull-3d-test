@@ -15,7 +15,8 @@ import { draftBadge, factBadge, tipBox } from './tips_view.js';
 // bones that join the selected one take a warm gold.
 export const RELATION_COLOURS = { insertion: '#1E4FB5', origin: '#B3261E', both: '#6A2C91', joins: '#E9B949' };
 const GROUP_DOT = { joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
-const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', spaces: 'space', clinical: 'clinical' };
+// (no 'spaces': that group also holds glands, so its heading "Khoang, hố, tuyến" is the word used)
+const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', clinical: 'clinical' };
 const TWO_COLUMN_MIN = 700; // CSS px: an upright iPad's sheet; a phone keeps one accordion
 
 function element( tag, className, text ) {
@@ -279,7 +280,9 @@ class RelationsFeature {
       head.append( chev, dot, element( 'span', 'rel-grp-name', t( 'rel_group_' + group ) ) );
       const more = ! total ? t( 'rel_later' ) : total > rows.length ? fill( t( 'rel_more_in_all' ), { n: total - rows.length } ) : '';
       if ( more ) head.append( element( 'span', 'rel-more', more ) );
+      // 0 under Core with more under All: the "+n in All" hint says it; no misleading "0"
       const count = element( 'span', 'rel-count', String( rows.length ) );
+      if ( ! rows.length && total ) count.hidden = true;
       head.append( count );
       box.append( head );
       if ( isOpen && ! two ) box.append( this.rowList( rows, group ) );
@@ -474,7 +477,8 @@ class RelationsFeature {
     const facts = element( 'dl', 'rel-kv' );
     const pair = ( key, value ) => { if ( value ) facts.append( element( 'dt', null, t( key ) ), element( 'dd', null, value ) ); };
     const places = view.places?.length ? view.places : [ view.place || view.own ];
-    pair( 'rel_where', places.map( ( id ) => this.entityName( id ) ).join( ', ' ) );
+    const where = places.map( ( id ) => this.entityName( id ) ).join( ', ' );
+    pair( 'rel_where', where.charAt( 0 ).toLocaleUpperCase( lang ) + where.slice( 1 ) ); // a name that opens the line starts with a capital
     const ends = [];
     const jumps = new Map();
     const note = ( id ) => { const part = this.partOf( id ); if ( part && contentPartId( part ) !== this.cardId && ! jumps.has( part ) ) jumps.set( part, id ); };

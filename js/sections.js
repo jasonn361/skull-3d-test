@@ -198,10 +198,10 @@ export const LOWER_LIMB = createSection( 'lower_limb', {
   ghost: true,
   modelStrings: true,
   // a selected bone is framed by its own bounding sphere: 60 % of the free area's smaller half
-  // size; a bone whose sphere is under 55 mm in radius is framed as if it were that big, so a
-  // tarsal or a toe bone keeps its neighbours and its rail arrows in view; the camera stays
-  // between 0.3 m and 2.4 m
-  focusFit: 'sphere', focusSphereFill: 0.6, focusMinRadius: 0.055, focusMinDistance: 0.3, focusMaxDistance: 2.4,
+  // size; a bone whose sphere is under 40 mm in radius is framed as if it were that big, so a
+  // tarsal or a toe bone keeps its neighbours and its rail arrows in view (55 mm / 0.3 m left a
+  // small bone a speck: the camera did not come in); the camera stays between 0.24 m and 2.4 m
+  focusFit: 'sphere', focusSphereFill: 0.6, focusMinRadius: 0.04, focusMinDistance: 0.24, focusMaxDistance: 2.4,
   // the self-test frames these (a long bone, a tarsal, a toe bone) and measures them on screen
   framingCases: [ 'femur_r', 'navicular_r', 'proximal_phalanx_1_r' ],
 } );
