@@ -37,18 +37,31 @@ function kindIcon( kind, colour, extra ) {
 
 // Read this geometry in parallel with the model. Mount only after the base app
 // has loaded, so a failed optional request leaves the regular bones usable.
-export async function prepareFeature( section ) {
+async function readRegions( url ) {
+  const response = await fetch( url, { cache: 'no-cache' } );
+  if ( ! response.ok ) throw new Error( 'Landmark regions HTTP ' + response.status );
+  const regions = await response.json();
+  if ( regions.version !== 1 || ! regions.marks ) throw new Error( 'Invalid landmark regions' );
+  return regions;
+}
+
+// options.level: the level the page starts with (a section with one regions file per level
+// loads that one first, and the others only when the page changes level)
+export async function prepareFeature( section, options = {} ) {
   const response = await fetch( section.landmarksUrl, { cache: 'no-cache' } );
   if ( ! response.ok ) throw new Error( 'Landmarks HTTP ' + response.status );
   const data = await response.json();
   if ( data.version !== 1 || ! Array.isArray( data.landmarks ) ) throw new Error( 'Invalid landmark data' );
-  // the shaded regions (one file for the three levels), beside the landmark file
-  const regionsUrl = section.landmarksUrl.replace( /[^/]+$/, 'landmark_regions.json' );
-  const regionResponse = await fetch( regionsUrl, { cache: 'no-cache' } );
-  if ( ! regionResponse.ok ) throw new Error( 'Landmark regions HTTP ' + regionResponse.status );
-  const regions = await regionResponse.json();
-  if ( regions.version !== 1 || ! regions.marks ) throw new Error( 'Invalid landmark regions' );
-  data.regions = regions;
+  // the shaded regions, beside the landmark file: one file for the three levels (the lower limb),
+  // or one file per level (regions_files, the skull: only the level in use is downloaded)
+  const beside = ( name ) => section.landmarksUrl.replace( /[^/]+$/, name );
+  const files = data.regions_files;
+  if ( files && typeof files === 'object' ) {
+    const level = files[ options.level ] ? options.level : files.medium ? 'medium' : Object.keys( files )[ 0 ];
+    data.regions = await readRegions( beside( files[ level ] ) );
+    data.regions.loaded = [ level ];
+    data.regions.load = async ( other ) => files[ other ] ? ( await readRegions( beside( files[ other ] ) ) ).marks : null;
+  } else data.regions = await readRegions( beside( 'landmark_regions.json' ) );
   return async ( app, host ) => {
     const content = await app.contentReady;
     if ( ! content ) return null;
@@ -69,13 +82,19 @@ class LandmarkFeature {
     this.content = content;
     this.byId = new Map();
     this.byPart = new Map();
+    // one card may lie on several model parts (a skull suture on each bone it joins, a point on
+    // the left and the right bone): each part has its own entry (its own id), model.card names
+    // the card; without it the entry's id is the card's id (the lower limb)
+    this.byCard = new Map();
     for ( const model of data.landmarks ) {
-      const card = content.cards.get( model.id );
+      const card = content.cards.get( model.card || model.id );
       if ( card?.type !== 'landmark' || ! this.viewer.parts.has( model.part ) || this.byId.has( model.id ) ) continue;
       const entry = { ...model, card };
       this.byId.set( model.id, entry );
       if ( ! this.byPart.has( model.part ) ) this.byPart.set( model.part, [] );
       this.byPart.get( model.part ).push( entry );
+      if ( ! this.byCard.has( card.id ) ) this.byCard.set( card.id, [] );
+      this.byCard.get( card.id ).push( entry );
     }
     this.active = null;
     this.addressed = null;
@@ -130,6 +149,19 @@ class LandmarkFeature {
   }
 
   get depth() { return this.app.state.depth === 'all' ? 'all' : 'core'; }
+
+  // the entry of a card on one part (null when the card does not lie on it)
+  entryFor( cardId, part ) {
+    return ( this.byCard.get( cardId ) || [] ).find( ( entry ) => entry.part === part ) || null;
+  }
+
+  // the region id of a place on a part: the place itself when it is an entry, else the entry of
+  // its card on that part
+  regionFor( id, part ) {
+    if ( this.regions.byId.has( id ) ) return id;
+    const entry = this.entryFor( id, part );
+    return entry && this.regions.byId.has( entry.id ) ? entry.id : null;
+  }
 
   setDepth( value ) {
     if ( ! [ 'core', 'all' ].includes( value ) || this.depth === value ) return;

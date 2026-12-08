@@ -178,7 +178,23 @@ class RelationsFeature {
     return part && ! this.viewer.parts.get( part )?.missing ? part : null;
   }
 
-  hasRegion( id ) { return !! id && !! this.landmarks?.regions.byId.has( id ); }
+  // The painted region of a place on the selected bone: the place itself (the lower limb: one
+  // model entry per card), or its card's entry on that bone (the skull: a suture or a point lies
+  // on several bones, each with its own entry).
+  regionOf( id ) {
+    const lm = this.landmarks;
+    if ( ! id || ! lm ) return null;
+    return lm.regionFor ? lm.regionFor( id, this.viewer.selected ) : lm.regions.byId.has( id ) ? id : null;
+  }
+
+  hasRegion( id ) { return !! this.regionOf( id ); }
+
+  // the place a row lights: its own place, or for a joint row of the bone itself the joint's band
+  // on this bone (a skull suture is a card with a region on each bone it joins)
+  placeOf( view ) {
+    if ( view.place ) return view.place;
+    return view.rel.type === 'articulates_at' && this.hasRegion( view.rel.b ) ? view.rel.b : null;
+  }
 
   // "xương chậu (ổ cối)": a facing landmark is named after its bone
   boneLabel( id, lang = getLang() ) {
@@ -419,7 +435,8 @@ class RelationsFeature {
     item.dataset.type = rel.type;
     item.dataset.depth = rel.depth;
     item.dataset.other = view.other;
-    if ( view.place ) item.dataset.place = view.place;
+    const place = this.placeOf( view );
+    if ( place ) item.dataset.place = place;
     const main = button( '', 'rel-row-main', () => this.selectRow( rel.id ) );
     main.setAttribute( 'aria-expanded', String( rel.id === this.row ) );
     const first = element( 'span', 'rel-row-name', this.title( view ) );
@@ -528,9 +545,10 @@ class RelationsFeature {
     } );
     if ( tip ) box.append( tip );
     const actions = element( 'div', 'rel-actions' );
-    if ( this.hasRegion( view.place ) ) {
-      const show = button( fill( t( 'rel_show_place' ), { name: this.entityName( view.place ) } ), 'rel-action primary', () => this.lightPlace( view.place, true ) );
-      show.dataset.show = view.place;
+    const shown = this.placeOf( view );
+    if ( this.hasRegion( shown ) ) {
+      const show = button( fill( t( 'rel_show_place' ), { name: this.entityName( shown ) } ), 'rel-action primary', () => this.lightPlace( shown, true ) );
+      show.dataset.show = shown;
       actions.append( show );
     }
     for ( const [ part, id ] of jumps ) {
@@ -595,9 +613,10 @@ class RelationsFeature {
   // turn the bone so the place faces the user (the region itself is lit by sync)
   lightPlace( id, always ) {
     const lm = this.landmarks;
-    if ( ! lm || ! this.hasRegion( id ) ) return false;
+    const region = this.regionOf( id );
+    if ( ! lm || ! region ) return false;
     this.sync();
-    const pose = lm.pins.focusPose( id );
+    const pose = lm.pins.focusPose( region );
     if ( pose && ( always || ! matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) {
       this.viewer.focusId = null;
       this.viewer.flyTo( pose, matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 0 : 350 );
@@ -661,15 +680,16 @@ class RelationsFeature {
       const id = contentPartId( part );
       const views = this.index.relationsFor( id, this.depth );
       const open = views.find( ( view ) => view.rel.id === this.row && view.group === this.current );
-      const place = open && this.hasRegion( open.place ) ? open.place : null;
+      const place = open ? this.regionOf( this.placeOf( open ) ) : null;
       if ( this.onModel && this.current === 'joints' ) tints = this.joining( id );
       if ( this.onModel && this.current === 'muscles' && this.landmarks ) {
         const kinds = new Map();
         for ( const view of views ) {
-          if ( view.group !== 'muscles' || ! this.hasRegion( view.place ) ) continue;
+          const region = view.group === 'muscles' ? this.regionOf( view.place ) : null;
+          if ( ! region ) continue;
           if ( view.rel.type !== 'origin' && view.rel.type !== 'insertion' ) continue;
-          const had = kinds.get( view.place );
-          kinds.set( view.place, had && had !== view.rel.type ? 'both' : view.rel.type );
+          const had = kinds.get( region );
+          kinds.set( region, had && had !== view.rel.type ? 'both' : view.rel.type );
         }
         if ( kinds.size ) {
           const colours = new Map( [ ...kinds ].map( ( [ key, kind ] ) => [ key, RELATION_COLOURS[ kind ] ] ) );

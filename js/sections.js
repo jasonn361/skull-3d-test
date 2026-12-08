@@ -116,7 +116,10 @@ export const SKULL = {
   spreadUrl: 'content/skull_spread.json',
   cardsUrl: 'content/skull/cards.json',
   factsUrl: 'content/skull/facts.json',
-  landmarksUrl: null,
+  // the skull's landmarks (step 1, 2026-12-08: the sutures and the suture and skull points); a card
+  // lies on every bone it touches, and the regions are kept one file per level (only the level in
+  // use is read: models/skull/landmark_regions_<level>.json)
+  landmarksUrl: 'models/skull/landmarks.json',
   questionsUrl: null,
   detailKey: 'skull.detail',
   guardKeys: { guard: 'skull.guard', risk: 'skull.risk' },
@@ -150,9 +153,10 @@ export const SKULL = {
   toothPalette: TOOTH_PALETTE,
   levelTuning: LEVEL_TUNING,
   sutK: 0.9,
-  features: [],
+  features: [ 'landmarks' ],
+  featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href ],
   // the skull's Relations cases run only with a pack (content/packs.json lists the section)
-  caseModules: [ new URL( './cases_relations.js', import.meta.url ).href ],
+  caseModules: [ new URL( './cases_landmarks_skull.js', import.meta.url ).href, new URL( './cases_relations.js', import.meta.url ).href ],
   review: { skip_kinds: [], skip_ids: [] },
 };
 

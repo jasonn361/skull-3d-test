@@ -216,7 +216,7 @@ async function start() {
   const early = S.early;
   // Prepare optional data alongside the base model without holding up its first frame.
   const featureLoads = ( section.featureModules || [] ).map( ( url ) => import( url )
-    .then( ( module ) => module.prepareFeature( section ) )
+    .then( ( module ) => module.prepareFeature( section, { level: state.level } ) )
     .catch( ( error ) => { console.warn( 'study feature not loaded:', error.message ); } ) );
   // the parts tree: fetched before the manifest is awaited, never waited for. Its rows are built
   // once, when the file arrives; only when the tree is needed before that (the drawer opens), or

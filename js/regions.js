@@ -3,7 +3,9 @@
 // follows a spread and a rail slide exactly); built once, freed on a level switch or deselection.
 // The data (models/lower_limb/landmark_regions.json, tools/make_landmark_regions.py) gives, per
 // landmark and level, the triangles a region touches and one signed value per vertex: the shader
-// interpolates it and cuts at zero, so an edge is smooth on a coarse mesh.
+// interpolates it and cuts at zero, so an edge is smooth on a coarse mesh. A section may keep one
+// file per level (models/skull/landmark_regions_<level>.json): data.load( level ) reads another
+// level's values when the page changes level, and the overlay is built once they are in.
 import * as THREE from 'three';
 
 export const REGION_OFFSET = - 1;
@@ -97,6 +99,9 @@ export class LandmarkRegions {
     this.viewer = viewer;
     this.nameOf = nameOf;
     this.palette = data.palette;
+    this.load = typeof data.load === 'function' ? data.load : null;
+    this.loaded = new Set( data.loaded || [ 'full', 'medium', 'low' ] );
+    this.loading = new Map();
     this.byId = new Map();
     this.byPart = new Map();
     for ( const entry of entries ) {
@@ -138,12 +143,31 @@ export class LandmarkRegions {
     this.ray = new THREE.Raycaster();
     this.ray.firstHitOnly = true;
     this._occAt = 0;
-    viewer.on( 'level', () => { this._drop(); this._build(); this._labelsSoon(); } );
+    viewer.on( 'level', () => this._level() );
     viewer.on( 'frame', () => this._placeLabels( false ) );
     viewer.on( 'rest', () => this._placeLabels( true ) );
   }
 
   colourOf( id ) { return this.byId.get( id )?.colour || null; }
+
+  // a level change: drawn again on that level's mesh (_build reads its values first when they are
+  // kept per level and not read yet)
+  _level() { this._drop(); this._build(); this._labelsSoon(); }
+
+  // read one level's region values (once; a second call waits for the first)
+  loadLevel( level ) {
+    if ( this.loaded.has( level ) || ! this.load ) return Promise.resolve();
+    if ( ! this.loading.has( level ) ) {
+      this.loading.set( level, this.load( level ).then( ( marks ) => {
+        for ( const [ id, mark ] of Object.entries( marks || {} ) ) {
+          const record = this.byId.get( id );
+          if ( record && mark[ level ] ) record.mark[ level ] = mark[ level ];
+        }
+        this.loaded.add( level );
+      } ).finally( () => this.loading.delete( level ) ) );
+    }
+    return this.loading.get( level );
+  }
 
   // part: the bone whose regions are painted (null: none); ids: the landmarks to paint on it
   // colours (optional): a Map of landmark id -> colour that replaces the landmark's own (the
@@ -198,6 +222,16 @@ export class LandmarkRegions {
   _build() {
     const { part, ids } = this.display;
     const viewer = this.viewer;
+    if ( part && ids.length && this.load && viewer.level && ! this.loaded.has( viewer.level ) ) {
+      const level = viewer.level;
+      this.loadLevel( level ).then( () => {
+        if ( viewer.level !== level || this.overlay || ! this.display.part ) return;
+        this._build();
+        this._labelsSoon();
+        viewer.requestRender();
+      }, ( error ) => console.warn( 'landmark regions not loaded:', error.message ) );
+      return;
+    }
     const mesh = part && viewer.parts.get( part )?.mesh;
     const geometry = mesh?.geometry;
     const position = geometry?.getAttribute( 'position' );

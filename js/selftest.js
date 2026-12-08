@@ -4513,6 +4513,9 @@ async function runCardCases( app, check, out ) {
     // ---- the four buttons: Hide, Only this, Spread apart, Show all ----
     {
       app.pickFromList( 'frontal_bone' );
+      // the cases below measure the Overview; the card keeps its tab from part to part, and an
+      // earlier tap may have opened a landmark (the Landmarks tab) on a section with landmarks
+      app.sectionCard?.showTab?.( 'overview' );
       setTip( false );
       await flight();
       await still();

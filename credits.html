@@ -58,6 +58,9 @@ blockquote {
 blockquote p { margin: 4px 0; }
 ul { margin: 8px 0; padding-left: 1.3em; }
 li { margin: 4px 0; }
+/* the model page fades into this page and back (as css/app.css): without the same rule here the
+   browser aborts the fade and reports "Transition was aborted because of invalid state" */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 </style>
 <script>
 // Optional: use the theme the model page saved (or ?bg=light / ?bg=dark). Without script the
