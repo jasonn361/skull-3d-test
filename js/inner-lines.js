@@ -311,7 +311,7 @@ export class InnerLines {
       if ( p.hullMesh && p.hullMesh.visible && p.mesh.visible ) {
         const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
         o.set( e[ 12 ], e[ 13 ], e[ 14 ], 1 );
-        // the outline's ink: the part's own, also on the selected part (its amber outline is a
+        // the outline's ink: the part's own, also on the selected part (its blue outline is a
         // separate mesh, see viewer.js selLine)
         u.uInk.value[ s ].copy( p.hullMat.uniforms.uColor.value );
         any = true;

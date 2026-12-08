@@ -80,7 +80,7 @@ const MIN_DISTANCE = 0.12; // metres: how close the camera may come to the point
 // frontal, a butter yellow, L 0.855, because a yellow of the same L looks duller) and a
 // moderate chroma (0.085), so no bone shouts louder than another; bones that touch are at
 // least about 50 degrees apart in hue (sphenoid and parietal 70, most 90 or more); no hue
-// between 168 and 272 degrees (clear of the old selection cyan; the selection is now an amber
+// between 168 and 272 degrees (clear of the old selection cyan; the selection is now an blue
 // outline, chroma 0.17, twice that of any colour here, see viewer.js SEL_COLOR). Teeth: four
 // soft colours, lighter (L 0.89; incisors near-white ivory, L 0.935), none shared with the
 // bone they sit in. Shade and line tones are derived from each colour; the cavity tone is

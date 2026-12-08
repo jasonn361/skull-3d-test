@@ -55,8 +55,8 @@ export function renderCard( manifest, part, side = part?.side ) {
   if ( ! part ) { card.hidden = true; return; }
   const other = getLang() === 'vi' ? 'en' : 'vi';
   $( 'card-name' ).textContent = nameOf( part );
-  $( 'card-alt' ).textContent = part[ other ] || '';
-  $( 'card-alt' ).lang = other;
+  $( 'card-alt' ).textContent = '';   // one language only
+  $( 'card-alt' ).hidden = true;
   const facts = [];
   facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
   const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );

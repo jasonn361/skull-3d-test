@@ -136,8 +136,8 @@ export class SectionCard {
       const other = getLang() === 'vi' ? 'en' : 'vi';
       const names = group.names || this.groupNames || { vi: '', en: '' };
       $( 'card-name' ).textContent = nameOf( names );
-      $( 'card-alt' ).textContent = names[ other ] || '';
-      $( 'card-alt' ).lang = other;
+      $( 'card-alt' ).textContent = '';   // one language only: no second name under the title
+      $( 'card-alt' ).hidden = true;
       this.card.hidden = false;
       if ( names.vi_draft ) addDraft( getLang() === 'vi' ? $( 'card-name' ) : $( 'card-alt' ) );
       card = group;
@@ -166,7 +166,7 @@ export class SectionCard {
   changeSetting( key, value ) {
     this.onSetting( key, value );
     this.refresh();
-    const target = key === 'depth' ? this.body.querySelector( `[data-depth="${ value }"]` ) : $( 'card-crude' );
+    const target = $( 'card-crude' );
     target?.focus( { preventScroll: true } );
     this.onLayout?.();
   }
@@ -181,18 +181,9 @@ export class SectionCard {
     panel.append( layout );
     if ( ! card || ! content ) { layout.append( info ); return; }
 
-    const depth = state.depth === 'all' ? 'all' : 'core';
-    const switcher = element( 'div', 'seg' );
-    switcher.id = 'card-depth';
-    switcher.setAttribute( 'role', 'group' );
-    switcher.setAttribute( 'aria-label', t( 'depth_label' ) );
-    for ( const value of [ 'core', 'all' ] ) {
-      const control = button( t( 'depth_' + value ) );
-      control.dataset.depth = value;
-      control.setAttribute( 'aria-pressed', String( depth === value ) );
-      control.addEventListener( 'click', () => { if ( depth !== value ) this.changeSetting( 'depth', value ); } );
-      switcher.append( control );
-    }
+    // the Overview always shows all its text and facts (no Core | All switch here); only the core
+    // landmarks are listed on it, the extra ones belong to the Landmarks tab, which has the switch
+    const depth = 'all';
     // the memory tip first, under the name and its group (as on the skull card)
     const { tips } = content.tipLines( card, state.crude !== false, getLang() );
     const box = tipBox( {
@@ -202,7 +193,6 @@ export class SectionCard {
       onLayout: () => this.onLayout?.(),
     } );
     if ( box ) info.append( box );
-    info.append( switcher );
     // a fact a shown sentence already says is not listed again as a bullet
     const said = new Set();
     for ( const row of content.sentences( card, depth ) ) {
@@ -229,7 +219,7 @@ export class SectionCard {
       const summary = this.relationSummary?.( part, depth );
       if ( summary ) more.append( summary );
       else if ( ! this.relationSummary ) {
-        const sites = content.boneAttachments( part.id, depth );
+        const sites = content.boneAttachments( part.id, depth ).filter( ( site ) => site.card.depth !== 'all' );   // core landmarks only
         if ( sites.length ) more.append( this.attachmentIndex( part, depth, sites, previousIndex ) );
       }
     }

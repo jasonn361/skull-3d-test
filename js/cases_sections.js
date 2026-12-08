@@ -135,9 +135,9 @@ function runDisplayCases( app, id, verify ) {
   verify( 'colouring switch changes tones', colour( part ) !== originalColour );
   const before = [ ...viewer.parts.values() ].map( colour );
   viewer.select( id );
-  verify( 'section selection keeps part colours and adds the amber outline', same( [ ...viewer.parts.values() ].map( colour ), before )
+  verify( 'section selection keeps part colours and adds the blue outline', same( [ ...viewer.parts.values() ].map( colour ), before )
     && ( viewer.fallback || ( viewer.selLine.visible && viewer.selLine.geometry === part.mesh.geometry
-      && viewer.selLine.material.uniforms.uColor.value.getHexString() === 'ffb000' ) ) );
+      && viewer.selLine.material.uniforms.uColor.value.getHexString() === '6ec1ff' ) ) );
   const u = part.mat.uniforms;
   verify( "section shading retains the owner's settings", u.uCavShow.value === 0 && u.uAoShow.value === 0 && u.uSutRise.value === 0.6 );
   $( 'btn-isolate' ).click();
@@ -183,29 +183,36 @@ async function runCardContentCases( app, verify, stage ) {
   const tab = $( 'card-tabs' )?.querySelector( '[role="tab"][aria-controls="card-panel-overview"]' );
   verify( 'section bone opens the Overview tab', !! overview && ! overview.hidden && ! $( 'card' ).hidden
     && tab?.getAttribute( 'aria-selected' ) === 'true' );
-  const depthButton = ( value ) => $( 'card-depth' )?.querySelector( `[data-depth="${ value }"]` );
   const crudeButton = () => $( 'card-crude' );
   // every fact the Overview says: in a sentence, or as a bullet when no sentence says it
   const factIds = () => [ ...new Set( [ ...overview.querySelectorAll( '[data-fact-id]' ) ].map( ( el ) => el.dataset.factId )
     .concat( [ ...overview.querySelectorAll( '.section-description' ) ].flatMap( ( el ) => el.dataset.description.split( ' ' ) ) ) ) ];
   const tipIds = () => [ ...overview.querySelectorAll( '[data-tip-id]' ) ].map( ( el ) => el.dataset.tipId );
-  if ( ! overview || ! depthButton( 'core' ) || ! depthButton( 'all' ) || ( hasCrude && ! crudeButton() ) ) {
-    verify( 'section Overview depth and crude controls exist', false );
+  if ( ! overview || ( hasCrude && ! crudeButton() ) ) {
+    verify( 'section Overview crude control exists', false );
     viewer.select( null );
     return;
   }
   const original = { depth: app.state.depth, crude: app.state.crude };
-  depthButton( 'core' ).click();
+  const storedDepth = JSON.parse( app.savedSettings || '{}' ).depth;
+  verify( 'the depth is Core unless the student stored All (a fresh profile starts on Core)', storedDepth === 'all' ? original.depth === 'all' : original.depth === 'core', { storedDepth, depth: original.depth } );
   if ( crudeButton()?.getAttribute( 'aria-pressed' ) === 'true' ) crudeButton().click();
-  const core = factIds(), clean = tipIds();
-  depthButton( 'all' ).click();
+  verify( 'section card shows one language only: no second name under the title', $( 'card-alt' ).hidden && $( 'card-alt' ).textContent === '' );
+  const clean = tipIds();
   const all = factIds();
   verify( 'section Overview shows only cross-checked or disputed facts', all.length > 0
     && all.every( ( id ) => [ 'cross_checked', 'disputed' ].includes( factIndex.get( id )?.status ) )
     && all.some( ( id ) => factIndex.get( id )?.status === 'disputed' ), all );
-  verify( 'section Overview depth switches between core and all', core.length > 0 && core.length < all.length
-    && core.every( ( id ) => all.includes( id ) && factIndex.get( id )?.depth === 'core' )
-    && depthButton( 'all' ).getAttribute( 'aria-pressed' ) === 'true', { core, all } );
+  // the Overview has no Core | All switch and always shows every row, whatever depth is stored
+  verify( 'section Overview has no Core | All switch and shows all its text and facts, core and extra, at Core depth too',
+    ! $( 'card-depth' ) && original.depth === app.state.depth
+    && all.some( ( id ) => factIndex.get( id )?.depth === 'core' ) && all.some( ( id ) => factIndex.get( id )?.depth !== 'core' ), { depth: app.state.depth, all } );
+  const card = app.sectionCard.content.cardForPart( part.id, app.sectionCard.groups );
+  const extraText = ( card?.text?.extra || [] ).filter( ( row ) => row.facts_in_text?.length && row.facts_in_text.every( ( id ) => all.includes( id ) ) );
+  verify( 'section Overview shows the extra sentences too', ! card?.text?.extra?.length || overview.querySelectorAll( '.section-description' ).length >= ( card.text.core || [] ).length + ( extraText.length ? 1 : 0 ), { extra: extraText.length } );
+  // landmarks named on the Overview are core ones only (the extra ones belong to the Landmarks tab)
+  const listed = [ ...overview.querySelectorAll( '[data-attachment-site], [data-landmark-id]' ) ].map( ( el ) => el.dataset.attachmentSite || el.dataset.landmarkId );
+  verify( 'section Overview lists only core landmarks, never the extra ones', listed.every( ( id ) => app.sectionCard.content.cards.get( id )?.depth !== 'all' ), { listed } );
   if ( hasCrude ) crudeButton().click();
   const withCrude = tipIds();
   verify( 'section Overview shows only checked tips', withCrude.length > 0
@@ -215,7 +222,18 @@ async function runCardContentCases( app, verify, stage ) {
     && ( ! hasCrude || ( withCrude.some( ( id ) => tipsIndex.get( id )?.rating === 'crude' )
     && crudeButton().getAttribute( 'aria-pressed' ) === 'true' ) ), { clean, withCrude, hasCrude } );
   if ( hasCrude && ! original.crude ) crudeButton().click();
-  depthButton( original.depth || 'core' ).click();
+  // "Show all" with a part selected keeps the camera on that part (it does not reframe the whole model)
+  if ( ! viewer.fallback && viewer.level ) {
+    viewer.select( part.id );
+    viewer.isolate( part.id );
+    await wait( 500 );
+    viewer.showAll();
+    await wait( 60 );
+    const aim = viewer.tween ? viewer.tween.b.target : viewer.controls.target;
+    const pc = viewer.partCenter( part.id ), mc = viewer.center.clone().applyMatrix4( viewer.root.matrixWorld );
+    verify( 'Show all with a part selected keeps the camera centred on that part', viewer.selected === part.id && aim.distanceTo( pc ) <= aim.distanceTo( mc ) + 1e-6
+      && [ ...viewer.parts.values() ].every( ( p ) => ! p.hidden ), { toPart: aim.distanceTo( pc ), toModel: aim.distanceTo( mc ) } );
+  }
   $( 'card-close' ).click();
   verify( 'the card X clears the selection', viewer.selected === null && $( 'card' ).hidden );
 }
@@ -232,7 +250,7 @@ async function runTipBoxCases( app, verify, stage ) {
   const tips = await readJson( section.tipsUrl );
   const tipsIndex = new Map( Object.values( tips.parts ).flatMap( ( part ) => part.tips.map( ( tip ) => [ tip.id, tip ] ) ) );
   const setLang = ( value ) => document.querySelector( `#lang-seg [data-lang="${ value }"]` ).click();
-  const startLang = app.state.lang, startCrude = app.state.crude, startDepth = app.state.depth;
+  const startLang = app.state.lang, startCrude = app.state.crude;
   const draftWords = /Bản nháp|Nháp|Draft|Đã đối chiếu|Cross-checked/;
   // one part for each card of its own or of its group
   const byCard = new Map();
@@ -268,7 +286,7 @@ async function runTipBoxCases( app, verify, stage ) {
       else if ( ! await openGroupCard( cardId ) ) { problems.open.push( cardId ); continue; }
       $( 'card-tab-overview' )?.click();
       if ( card.active !== 'overview' ) card.showTab( 'overview' );
-      if ( app.state.depth !== 'all' ) $( 'card-depth' )?.querySelector( '[data-depth="all"]' )?.click();
+      
       if ( app.state.crude === false ) $( 'card-crude' )?.click();
       const panel = $( 'card-panel-overview' );
       const box = panel.querySelector( '.tipbox' );
@@ -285,7 +303,7 @@ async function runTipBoxCases( app, verify, stage ) {
       if ( draftWords.test( $( 'card' ).innerText ) ) problems.draft.push( cardId + ':' + lang );
       const info = panel.querySelector( '.section-overview-info' );
       const order = info ? [ ...info.children ] : [];
-      const boxAt = order.indexOf( box ), firstText = order.findIndex( ( el ) => el.matches( '.section-description, #card-depth' ) );
+      const boxAt = order.indexOf( box ), firstText = order.findIndex( ( el ) => el.matches( '.section-description' ) );
       const own = content.tipLines( content.cards.get( cardId ), true, lang ).tips;
       // the box tip is about the part itself whenever such a tip exists
       const boxId = box?.querySelector( '.tipbox-main' )?.dataset.tipId;
@@ -347,15 +365,28 @@ async function runTipBoxCases( app, verify, stage ) {
     && repeats( 'x “Trên chày, dưới gót, trước ghe”: xương sên khớp', 'Trên chày, dưới gót, trước ghe, / Sên không cơ bám' ),
     { bad: problems.repeat.slice( 0, 8 ), talusVi: boxes[ 'talus:vi' ] } );
   verify( 'tips: no landmark card is left without a line saying what it is', ! problems.empty.length, problems.empty.slice( 0, 8 ) );
+  // the Vietnamese page shows no English-only mnemonic (origin circulating-en); the English page still does
+  {
+    const badVi = [], englishShown = [];
+    let enOnlyTotal = 0, hiddenInVi = 0;
+    for ( const [ key, entry ] of Object.entries( content.tips || {} ) ) {
+      const cardOf = content.cards.get( key );
+      if ( ! cardOf ) continue;
+      const vi = content.tipLines( cardOf, true, 'vi' ).tips, en = content.tipLines( cardOf, true, 'en' ).tips;
+      for ( const tip of vi ) if ( tip.origin?.type === 'circulating-en' ) badVi.push( key + ':' + tip.id );
+      for ( const tip of en ) if ( tip.origin?.type === 'circulating-en' ) englishShown.push( tip.id );
+      const wanted = ( entry.tips || [] ).filter( ( tip ) => tip.origin?.type === 'circulating-en' && tip.checked?.status === 'checked' && ! tip.fixed_line && tip.text?.vi?.trim() );
+      enOnlyTotal += wanted.length;
+      hiddenInVi += wanted.filter( ( tip ) => ! vi.some( ( row ) => row.id === tip.id ) ).length;
+    }
+    verify( 'tips (vi): no English-only (circulating-en) mnemonic is shown on the Vietnamese page, and the English page still shows them',
+      ! badVi.length && ( ! enOnlyTotal || ( hiddenInVi === enOnlyTotal ) ) && ( ! enOnlyTotal || englishShown.length > 0 || ! [ ...Object.values( content.tips || {} ) ].some( ( e ) => ( e.tips || [] ).some( ( tip ) => tip.origin?.type === 'circulating-en' && tip.langs?.includes( 'en' ) !== false ) ) ),
+      { badVi: badVi.slice( 0, 6 ), enOnlyTotal, hiddenInVi, englishShown: englishShown.length } );
+  }
   setLang( startLang );
   if ( ( app.state.crude !== false ) !== ( startCrude !== false ) ) {
     viewer.select( byCard.values().next().value );
     $( 'card-crude' )?.click();
-    viewer.select( null );
-  }
-  if ( ( app.state.depth || 'core' ) !== ( startDepth || 'core' ) ) {
-    viewer.select( byCard.values().next().value );
-    $( 'card-depth' )?.querySelector( `[data-depth="${ startDepth || 'core' }"]` )?.click();
     viewer.select( null );
   }
 }

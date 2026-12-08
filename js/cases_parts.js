@@ -181,10 +181,11 @@ export async function runPartsCases( app, { check, stage, out } ) {
         heads.get( lv ).add( x );
       }
       const other = getLang() === 'vi' ? 'en' : 'vi';
-      const noSecond = [ ...ui.rows.values() ].filter( ( r ) => { const s = r.name.querySelector( '.sub' ); return ! visible( s ) || s.textContent !== ( r.short || r.part )[ other ] || s.lang !== other; } ).map( ( r ) => r.part.id );
-      const noSecondGroup = [ ...ui.groups.values() ].filter( ( g ) => ! visible( g.sub ) || g.sub.textContent !== g.names[ other ] ).map( ( g ) => g.node.id );
+      // one language only: no row or group heading shows the other language's name (the `.sub` line stays empty and hidden)
+      const noSecond = [ ...ui.rows.values() ].filter( ( r ) => { const s = r.name.querySelector( '.sub' ); return visible( s ) && s.textContent !== ''; } ).map( ( r ) => r.part.id );
+      const noSecondGroup = [ ...ui.groups.values() ].filter( ( g ) => visible( g.sub ) && g.sub.textContent !== '' ).map( ( g ) => g.node.id );
       f.columns = { levels: [ ...byLevel ].map( ( [ lv, v ] ) => [ lv, [ ...v.x ], [ ...v.dot ] ] ), heads: [ ...heads ].map( ( [ lv, v ] ) => [ lv, [ ...v ] ] ), withChev, without, noSecond: noSecond.slice( 0, 5 ), noSecondGroup };
-      test( 'at one level every part name and every dot starts at the same x, with or without a chevron; headings too; every row has its second name (the other language)',
+      test( 'at one level every part name and every dot starts at the same x, with or without a chevron; headings too; no row or heading shows a second name (one language only)',
         [ ...byLevel.values() ].every( ( v ) => v.x.size === 1 && v.dot.size === 1 ) && [ ...heads.values() ].every( ( v ) => v.size === 1 ) && ! noSecond.length && ! noSecondGroup.length, f.columns );
     }
 
@@ -261,7 +262,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
       depthBtn( 'core' )?.click();
       await frame();
       const core = [ ...branch.children.children ].filter( visible );
-      const form = core.every( ( b ) => b.matches( 'button.tr.tr-landmark' ) && b.firstElementChild.matches( '.slot' ) && b.querySelector( '.landmark-icon' ) && b.querySelector( '.names .nm' ) && b.querySelector( '.names .sub' ) && ! b.querySelector( '.eye' ) );
+      const form = core.every( ( b ) => b.matches( 'button.tr.tr-landmark' ) && b.firstElementChild.matches( '.slot' ) && b.querySelector( '.landmark-icon' ) && b.querySelector( '.names .nm' ) && ! b.querySelector( '.names .sub' ) && ! b.querySelector( '.eye' ) );
       depthBtn( 'all' )?.click();
       await frame();
       const all = [ ...branch.children.children ].filter( visible );
@@ -276,7 +277,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
       depthBtn( depth0 === 'all' ? 'all' : 'core' )?.click();
       f.landmarks = { part, core: core.length, all: all.length, form, inView: !! rr && rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1, saved: saved.includes( part ), shut,
         noProvider: [ ...ui.rows.keys() ].filter( ( id ) => ! ui.branches.has( id ) ).length };
-      test( 'a part\'s chevron opens its landmarks (rows of the same form: slot, mark, two names, no eye), remembered; Core shows fewer than All; revealChild scrolls to a row',
+      test( 'a part\'s chevron opens its landmarks (rows of the same form: slot, mark, one name in the page language, no eye), remembered; Core shows fewer than All; revealChild scrolls to a row',
         core.length > 0 && all.length > core.length && all.length === branch.rows.length && form && f.landmarks.inView && f.landmarks.saved && shut, f.landmarks );
     } else {
       const chevs = root.querySelectorAll( '.tr-part .chev' ).length, slots = root.querySelectorAll( '.tr-part > .slot' ).length;
@@ -377,8 +378,8 @@ export async function runPartsCases( app, { check, stage, out } ) {
       ui.build( ui.data, [ a, 'nope', 'cranial', '-nope:bone' ] );
       const rebuilt = [ ...ui.userOpen ];
       f.remember = { opened, saved, other, names: [ name1, name2 ], rebuilt };
-      test( 'rows opened by taps are saved and stay open over a language switch (names change, second names swap); unknown and older ids are dropped',
-        opened.length >= 3 && J( opened ) === J( saved ) && J( other ) === J( opened ) && name1 !== name2 && ui.groups.get( a ).sub.textContent === name2 && J( rebuilt ) === J( [ a ] ), f.remember );
+      test( 'rows opened by taps are saved and stay open over a language switch (names change, no second names); unknown and older ids are dropped',
+        opened.length >= 3 && J( opened ) === J( saved ) && J( other ) === J( opened ) && name1 !== name2 && ui.groups.get( a ).sub.textContent === '' && J( rebuilt ) === J( [ a ] ), f.remember );
     }
 
     // 13. the rows were built once, when the file arrived

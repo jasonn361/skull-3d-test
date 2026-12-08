@@ -104,6 +104,7 @@ const SECTION_TEXT = {
   origin_textbook: {"vi": "Ví von trong giáo trình", "en": "Textbook comparison"},
   origin_name: {"vi": "Nghĩa của tên", "en": "What the name means"},
   origin_app: {"vi": "Mẹo của ứng dụng", "en": "The app's own tip"},
+  origin_adapted: {"vi": "Phỏng theo mẹo nhớ quốc tế", "en": "Adapted from an international mnemonic"},
   badge_draft: {"vi": "Nháp", "en": "Draft"},
   badge_sourced: {"vi": "Có nguồn", "en": "Sourced"},
   badge_cross_checked: {"vi": "Đã đối chiếu", "en": "Cross-checked"},

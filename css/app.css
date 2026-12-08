@@ -588,8 +588,8 @@ html.no3d #section-list { display: none; }
 #card.section-card.two-col #card-body { display: block; }
 #card.two-col .section-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .section-overview h3 { margin: 12px 0 6px; font-size: 15px; }
-#card-depth { margin: 2px 2px 6px; box-shadow: none; }
 .section-overview #card-facts { margin-bottom: 12px; }
+#card-depth { margin: 2px 2px 6px; box-shadow: none; }
 .section-description, .section-fact { margin: 0 0 8px; overflow-wrap: break-word; }
 .section-fact-lines { margin: 10px 0; padding-left: 20px; }
 .section-card-badge, .tree-name-draft {

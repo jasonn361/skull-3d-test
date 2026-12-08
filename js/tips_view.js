@@ -4,13 +4,14 @@
 import { fill, getLang, t } from './i18n.js';
 
 // Draft marks and the per-fact check badge are for the authors only (?dev=1).
-export const showDrafts = new URLSearchParams( location.search ).get( 'dev' ) === '1';
+export const showDrafts = false;   // the review status is for the authors; the page never shows it
 
 const ORIGIN = {
   'circulating-vi': 'origin_vi_students',
   'circulating-en': 'origin_international',
   'textbook-simile': 'origin_textbook',
   'name-meaning': 'origin_name',
+  'adapted-vi': 'origin_adapted',
 };
 const CIRCULATING = new Set( [ 'circulating-vi', 'circulating-en' ] );
 
@@ -75,7 +76,10 @@ function pick( clean, lang ) {
 export function bestTip( tips, lang = getLang(), partId = null, facts = null ) {
   const clean = tips.filter( ( tip ) => tip.rating === 'clean' );
   const own = clean.filter( ( tip ) => aboutPart( tip, partId, facts ) );
-  return pick( own.length ? own : clean, lang );
+  const pool = own.length ? own : clean;
+  // a Vietnamese adaptation of an English mnemonic comes first on the Vietnamese page
+  const adapted = lang === 'vi' ? pool.filter( ( tip ) => tip.origin?.type === 'adapted-vi' ) : [];
+  return pick( adapted.length ? adapted : pool, lang );
 }
 
 // Text folded for comparing: Unicode NFC, lower case, quotes and punctuation as spaces.

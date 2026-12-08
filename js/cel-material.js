@@ -17,8 +17,8 @@
 // the inner face of the closed vault take a deep tone, a light step below the shade (the baked
 // shadows decide where a hollow is, never how dark it is); thin dark suture lines (about 1.5
 // CSS px, never wider than about 0.5 mm on the model), also inside hollows; an inverted-hull
-// outline (with the inner lines of inner-lines.js; the selected part's is a wider amber one) and
-// a see-through amber x-ray layer for a selected part where other parts hide it.
+// outline (with the inner lines of inner-lines.js; the selected part's is a wider soft-blue one) and
+// a see-through blue x-ray layer for a selected part where other parts hide it.
 import * as THREE from 'three';
 import { SKULL } from './sections.js';
 

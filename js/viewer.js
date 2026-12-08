@@ -21,23 +21,23 @@ const VIEW_MARK_RAD = 0.1;
 const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m4 = new THREE.Matrix4();
 const _v1 = new THREE.Vector3(), _zero = new THREE.Vector3(), _sph = new THREE.Spherical();
 // Selection (2026-12-07.11, the owner's wish: no blue fill, no greyed-out rest): every part keeps
-// its own colours, the selected one included; the selected part gets a thick amber outline
+// its own colours, the selected one included; the selected part gets a thin soft sky blue outline (the owner's wish of 2026-12-08: less obstructive, thinner and lighter)
 // (SEL_WIDTH CSS px) with a thin dark rim outside it (SEL_RIM px more), so it reads on the dark
 // and the light page and next to every bone. The outline goes round the part's whole shape on
 // screen, drawn over its neighbours (a tooth or a nasal bone sits among other parts, where a
-// depth-tested outline hardly showed), and also round the parts of it that others hide. Amber (OKLCH L 0.81, chroma 0.17, hue 76) is twice
-// as saturated as any colour-by-bone colour (chroma 0.085, see main.js) and at least 0.09 away
-// from each in OKLab (nearest: palatine/hyoid 0.093, frontal 0.095). Where other parts hide the
-// selected one, the x-ray shows it as a see-through amber layer. A short soft pulse (outline a
+// depth-tested outline hardly showed), and also round the parts of it that others hide. The soft sky blue (#6EC1FF) is more saturated than
+// any colour-by-bone colour (chroma 0.085, see main.js) and was picked to stay clear of them
+// (the bone colours sit between warm and green hues). Where other parts hide the
+// selected one, the x-ray shows it as a see-through soft blue layer. A short soft pulse (outline a
 // little wider, the x-ray a little stronger, SEL_PULSE_MS) marks a new selection; none with
 // prefers-reduced-motion.
-const SEL_COLOR = new THREE.Color( '#FFB000' );
-const SEL_RIM_COLOR = new THREE.Color( '#3A2400' );
-const SEL_WIDTH = 3.5;
+const SEL_COLOR = new THREE.Color( '#6EC1FF' );
+const SEL_RIM_COLOR = new THREE.Color( '#06243D' );
+const SEL_WIDTH = 2.5;
 const SEL_RIM = 1;
-const SEL_XRAY_ALPHA = 0.45;
+const SEL_XRAY_ALPHA = 0.28;
 const SEL_PULSE_MS = 650;
-const SEL_PULSE_PX = 2.5;
+const SEL_PULSE_PX = 1.5;
 
 // Natural colouring: warm bone, the shade a little darker and cooler (anime style), a flat
 // light mid-tone between them; teeth clean white with a soft warm-grey shade (only in the
@@ -448,11 +448,11 @@ export class Viewer {
     // the selection's look (read by the self-test): its outline colour and width
     this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
     this._pulse = null; // { id, t0 }: the soft pulse of a new selection
-    // The amber outline of the selected part and its dark rim: its hull, drawn after the x-ray
+    // The blue outline of the selected part and its dark rim: its hull, drawn after the x-ray
     // without the depth test, only where the stencil does not hold 1. The selected part's own
     // surface (where it is the nearest) and the x-ray (where others hide it) both mark 1, so
     // exactly the band round its whole shape on screen is left. The rim first, a little wider;
-    // the amber over it.
+    // the blue over it.
     const selHull = ( color, width, order ) => {
       const m = new THREE.Mesh( new THREE.BufferGeometry(), makeHullMaterial() );
       const mat = m.material;
@@ -870,7 +870,7 @@ export class Viewer {
   }
 
   // "Plain": the selected part is the only part shown. Nothing is there to tell it from, so it
-  // is drawn as every part is (no amber outline, no see-through overlay).
+  // is drawn as every part is (no blue outline, no see-through overlay).
   _isPlain() { return !! this.selected && this.selected === this._soloPart(); }
 
   // Tint a set of parts (Relations: the bones that join the selected one). tints: a Map of part
@@ -909,7 +909,7 @@ export class Viewer {
       u.uLine.value.copy( src.line );
       u.uFx.value = 1;
       p.mat.stencilRef = sel ? 1 : 0;
-      // its own outline as every part's (the amber one is selLine, drawn round it)
+      // its own outline as every part's (the blue one is selLine, drawn round it)
       const hu = p.hullMat.uniforms;
       hu.uColor.value.copy( src.outline );
       hu.uWidth.value = width;
@@ -927,7 +927,7 @@ export class Viewer {
     this.xray.matrixWorldNeedsUpdate = true;
     if ( show ) this.xray.geometry = p.mesh.geometry;
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
-    // the amber outline and its rim go with the x-ray (they need its stencil marks)
+    // the blue outline and its rim go with the x-ray (they need its stencil marks)
     for ( const m of [ this.selRim, this.selLine ] ) {
       m.visible = show;
       m.matrix.copy( this.xray.matrix );
@@ -1098,6 +1098,8 @@ export class Viewer {
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
+    // a part is selected: the camera stays on it (the owner's wish), only the other parts come back
+    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected ); return; }
     if ( from && this.level && this.stressCount === 1 ) {
       const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? this.section.focusFill : this.section.homeFill );
       if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }

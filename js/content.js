@@ -15,6 +15,8 @@ export function modelPartId( id, parts ) {
 }
 
 const allowedFact = ( fact ) => fact?.status === 'cross_checked' || fact?.status === 'disputed';
+// Vietnamese page: a mnemonic that only works in English (an English acronym or phrase) is not shown
+const worksIn = ( tip, lang ) => ! ( lang === 'vi' && tip.origin?.type === 'circulating-en' );
 const tipOrder = [ 'rule', 'name', 'analogy', 'do-it', 'clinical' ];
 const indexById = ( rows ) => new Map( Array.isArray( rows ) ? rows.map( ( row ) => [ row.id, row ] ) : [] );
 
@@ -100,7 +102,7 @@ export class SectionContent {
 
   tipLines( card, crude, lang ) {
     const entry = card && this.tips[ card.id ];
-    const checked = ( entry?.tips || [] ).filter( ( tip ) => tip.checked?.status === 'checked' && ! tip.fixed_line &&
+    const checked = ( entry?.tips || [] ).filter( ( tip ) => tip.checked?.status === 'checked' && ! tip.fixed_line && worksIn( tip, lang ) &&
       ( ! lang || ( ( ! tip.langs || tip.langs.includes( lang ) ) && tip.text?.[ lang ]?.trim() ) ) );
     const clean = checked.filter( ( tip ) => tip.rating === 'clean' );
     clean.sort( ( a, b ) => tipOrder.indexOf( a.kind ) - tipOrder.indexOf( b.kind ) );
@@ -372,6 +374,7 @@ export class RelationIndex {
     for ( const ref of [ rel.id, rel.fact, ...( rel.more_facts || [] ) ] ) {
       for ( const tip of this.tipsByRef.get( ref ) || [] ) {
         if ( seen.has( tip.id ) ) continue;
+        if ( ! worksIn( tip, lang ) ) continue;
         if ( lang && ! ( ( ! tip.langs || tip.langs.includes( lang ) ) && tip.text?.[ lang ]?.trim() ) ) continue;
         seen.add( tip.id );
         tips.push( tip );

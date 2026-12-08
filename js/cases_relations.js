@@ -133,7 +133,7 @@ export async function runCases( app, { check, stage, out } ) {
     if ( feature.card ) {
       feature.card.showTab( 'overview' );
       const line = $( 'relations-summary' );
-      const sameTotal = Number( line?.dataset.total ) === index.counts( top.id, app.state.depth === 'all' ? 'all' : 'core' ).total;
+      const sameTotal = Number( line?.dataset.total ) === index.counts( top.id, 'all' ).total;   // the Overview always counts all
       test( 'relations: the Overview has one summary line in place of the attachment box', !! line && sameTotal && ! $( 'bone-attachments' ), { total: line?.dataset.total } );
       line?.click();
       test( 'relations: a tap on the summary line opens the tab', feature.card.active === 'relations' && ! panel.hidden && !! root() );
@@ -152,13 +152,17 @@ export async function runCases( app, { check, stage, out } ) {
     if ( narrow ) test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
     else test( 'relations: two columns show the first group that has rows', panel.querySelectorAll( '.rel-grp.cur' ).length === 1 && rowsOf( feature.current ).length > 0, { current: feature.current } );
     const depthBad = [];
+    let withSwitch = 0, withoutSwitch = 0, fewerInCore = 0;
     for ( const card of cards.slice( 0, 6 ) ) {
+      const twin = index.counts( card.id, 'core' ).total === index.counts( card.id, 'all' ).total;
       for ( const depth of [ 'core', 'all' ] ) {
         setDepth( depth );
         await show( card.part );
         const counts = index.counts( card.id, depth );
         const pressed = panel.querySelector( '#rel-depth [aria-pressed="true"]' );
-        if ( pressed?.dataset.depth !== depth || Number( pressed.dataset.count ) !== counts.total ) depthBad.push( card.id + ' ' + depth + ' control' );
+        // Core and All the same: no switch, the page just shows the rows; otherwise the switch carries the counts
+        if ( twin ) { if ( panel.querySelector( '#rel-depth' ) ) depthBad.push( card.id + ' ' + depth + ' switch shown though Core = All' ); }
+        else if ( pressed?.dataset.depth !== depth || Number( pressed.dataset.count ) !== counts.total ) depthBad.push( card.id + ' ' + depth + ' control' );
         for ( const group of RELATION_GROUPS ) {
           if ( countOf( group ) !== counts[ group ] ) depthBad.push( card.id + ' ' + depth + ' ' + group + ' count' );
           if ( ! counts[ group ] ) continue;
@@ -171,17 +175,23 @@ export async function runCases( app, { check, stage, out } ) {
           if ( rows.some( ( row ) => ! row.querySelector( '.rel-row-name' )?.textContent.trim() ) ) depthBad.push( card.id + ' ' + group + ' row with no name' );
         }
       }
+      if ( twin ) withoutSwitch ++; else { withSwitch ++; if ( index.counts( card.id, 'core' ).total < index.counts( card.id, 'all' ).total ) fewerInCore ++; }
     }
+    evidence.depthSwitch = { withSwitch, withoutSwitch, fewerInCore };
     test( 'relations: the counts and the rows of every group follow Core | All', ! depthBad.length, depthBad.slice( 0, 8 ) );
+    test( 'relations: a bone whose Core and All differ has the switch and Core lists fewer rows (and one with the same has none)', withSwitch > 0 && fewerInCore === withSwitch, evidence.depthSwitch );
+    // the first card with extra rows: a tap on All switches the depth of the whole card
+    const rich = cards.find( ( card ) => index.counts( card.id, 'core' ).total < index.counts( card.id, 'all' ).total ) || top;
     setDepth( 'core' );
-    await show( top.part );
+    await show( rich.part );
     const allButton = panel.querySelector( '#rel-depth [data-depth="all"]' );
-    const before = Number( panel.querySelector( '#rel-depth [data-depth="core"]' ).dataset.count );
-    allButton.click();
-    test( 'relations: a tap on All switches the depth of the whole card', app.state.depth === 'all' && panel.querySelector( '#rel-depth [aria-pressed="true"]' )?.dataset.depth === 'all' && Number( allButton.dataset.count ) >= before );
+    const before = Number( panel.querySelector( '#rel-depth [data-depth="core"]' )?.dataset.count );
+    allButton?.click();
+    test( 'relations: a tap on All switches the depth of the whole card', !! allButton && app.state.depth === 'all' && panel.querySelector( '#rel-depth [aria-pressed="true"]' )?.dataset.depth === 'all' && Number( allButton.dataset.count ) >= before );
     setDepth( 'core' );
+    await show( rich.part );
     const hinted = all( panel, '.rel-grp' ).filter( ( box ) => {
-      const counts = { core: index.counts( top.id, 'core' )[ box.dataset.group ], all: index.counts( top.id, 'all' )[ box.dataset.group ] };
+      const counts = { core: index.counts( rich.id, 'core' )[ box.dataset.group ], all: index.counts( rich.id, 'all' )[ box.dataset.group ] };
       const more = box.querySelector( '.rel-more' )?.textContent || '';
       return counts.all > counts.core ? ! more.includes( String( counts.all - counts.core ) ) : counts.all === 0 ? more !== t( 'rel_later' ) : !! more;
     } ).map( ( box ) => box.dataset.group );
@@ -215,6 +225,7 @@ export async function runCases( app, { check, stage, out } ) {
       row.querySelector( '.rel-row-main' ).click();
       await until( () => !! panel.querySelector( '.rel-detail' ) );
       const detail = panel.querySelector( '.rel-detail' );
+      test( 'relations: the detail shows one language only (no second-language title) and no review tag', ! detail.querySelector( '.rel-alt' ) && ! /Đã đối chiếu|Cross-checked|Bản nháp|Draft/.test( detail.textContent ) );
       const sentence = detail?.querySelector( '.rel-sentence' );
       test( 'relations: a tap on a row opens its checked sentence under it',
         detail?.dataset.rel === lit.view.rel.id && sentence?.textContent.includes( lit.view.rel.text.vi ) && [ 'cross_checked', 'disputed' ].includes( sentence.dataset.factStatus ), { rel: lit.view.rel.id } );
@@ -395,6 +406,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'relations: every row of every part has a title in both languages', ! nameless.length, nameless.slice( 0, 8 ) );
   } finally {
     setLanguage( original.lang );
+
     host.setSetting( 'depth', original.depth );
     host.setSetting( 'relOnModel', original.onModel );
     feature.open = null;

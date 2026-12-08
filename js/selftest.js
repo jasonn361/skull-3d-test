@@ -201,7 +201,7 @@ export async function runSelfTest( app ) {
 
     stage( 'colour' );
     // 3. colouring; while a part is selected every part keeps its own colours in both colourings
-    // (2026-12-07.11: no blue selection colour and no greyed-out rest; the amber outline marks it)
+    // (2026-12-07.11: no blue selection colour and no greyed-out rest; the blue outline marks it)
     viewer.select( null );
     const before = viewer.parts.get( 'frontal_bone' ).mat.uniforms.uBase.value.getHexString();
     app.setLook( app.state.look === 'coded' ? 'natural' : 'coded' );
@@ -226,13 +226,13 @@ export async function runSelfTest( app ) {
       out.selectedTones = tones;
       const n = tones.natural, c = tones.coded;
       check( 'while a part is selected every part keeps its own colours (both colourings)', n.notOwn.length === 0 && c.notOwn.length === 0 && n.frontal !== c.frontal && n.mandible !== c.mandible, JSON.stringify( tones ) );
-      // the amber outline and its dark rim go round the selected part (and the x-ray), in both colourings
+      // the blue outline and its dark rim go round the selected part (and the x-ray), in both colourings
       const h = viewer.highlight;
       const f = out.selectedLook = { line: viewer.selLine.visible, rim: viewer.selRim.visible, xray: viewer.xray.visible, color: viewer.selLine.material.uniforms.uColor.value.getHexString(),
         want: h.color.getHexString(), width: viewer.selLine.material.uniforms.uWidth.value, rimWidth: viewer.selRim.material.uniforms.uWidth.value, xrayColor: viewer.xray.material.uniforms.uColor.value.getHexString(),
         geom: viewer.selLine.geometry === viewer.parts.get( 'mandible' ).mesh.geometry };
-      check( 'the selected part has the amber outline with its rim, and the amber x-ray', viewer.fallback || ( f.line && f.rim && f.xray && f.geom && f.color === f.want && f.xrayColor === f.want
-        && f.width >= 3 && f.width <= 4 && f.rimWidth > f.width ), JSON.stringify( f ) );
+      check( 'the selected part has the blue outline with its rim, and the blue x-ray', viewer.fallback || ( f.line && f.rim && f.xray && f.geom && f.color === f.want && f.xrayColor === f.want
+        && f.width >= 2 && f.width <= 3 && f.rimWidth > f.width ), JSON.stringify( f ) );
       // a new selection pulses once: the outline a little wider for a moment, then back to its
       // width and nothing left running (none with prefers-reduced-motion)
       {
@@ -461,7 +461,7 @@ export async function runSelfTest( app ) {
               if ( box().querySelector( '.tipbox-main .tip-hook' )?.textContent !== best.text[ l ] ) bad.push( p.id + ' ' + l + ' text' );
             } else without ++;
             for ( const tip of tips ) {
-              const ok = [ 'circulating-en', 'circulating-vi', 'name-meaning', 'textbook-simile' ].includes( tip.origin?.type )
+              const ok = [ 'circulating-en', 'circulating-vi', 'name-meaning', 'textbook-simile', 'adapted-vi' ].includes( tip.origin?.type )
                 && ( tip.origin.sources || [] ).some( ( row ) => content.sources.get( row.ref )?.url );
               if ( ! ok ) real.push( tip.id );
             }
@@ -471,13 +471,15 @@ export async function runSelfTest( app ) {
         check( 'tips: a part shows the tip box exactly when its card has a tip, with the best tip for the language', ! bad.length && withBox > 0, JSON.stringify( out.tips ) );
         check( 'tips: every shown tip is a real one (an origin with a source page)', ! real.length, real.slice( 0, 6 ).join( ',' ) );
         langBtn( 'vi' );
-        viewer.select( 'frontal_bone' );
+        // a part that has a tip in Vietnamese (the English-only mnemonics are not shown in vi)
+        const viPart = app.manifest.parts.find( ( p ) => { const c = content.cardForPart( p.id, app.sectionCard.groups ); return c && ( ( b ) => !! b )( bestTip( content.tipLines( c, app.state.crude !== false, 'vi' ).tips, 'vi', c.id, content.facts ) ); } );
+        viewer.select( viPart ? viPart.id : 'frontal_bone' );
         check( 'card shows the tip box first in the Overview, under the name and its group', ! $( 'card' ).hidden && !! box()
           && box().compareDocumentPosition( $( 'card-facts' ) ) === Node.DOCUMENT_POSITION_PRECEDING );
         if ( toggle()?.getAttribute( 'aria-expanded' ) === 'true' ) toggle().click(); // start closed
-        check( 'tip closed', !! toggle() && text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'false' );
-        toggle().click();
-        check( 'More opens the why line', ! text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'true' && text().textContent.length > 0 );
+        check( 'tip closed (when the tip has a why line)', ! toggle() || ( text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'false' ) );
+        toggle()?.click();
+        check( 'More opens the why line', ! toggle() || ( ! text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'true' && text().textContent.length > 0 ) );
         // layout is measured at rest: the card rises 6 px into place when it appears (a 170 ms
         // animation), and a rectangle read during it is up to 6 px lower than the card's place
         const still = async () => {
@@ -556,7 +558,7 @@ export async function runSelfTest( app ) {
           setDrawer( true );
         }
         toggle()?.click();
-        check( 'Less closes the why line', !! text() && text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'false' );
+        check( 'Less closes the why line', ! toggle() || ( !! text() && text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'false' ) );
         // the class tips: on the region cards the Parts panel links (cranial, facial, teeth)
         {
           const regionBad = [];
@@ -697,6 +699,7 @@ export async function runSelfTest( app ) {
       // "Show all" after the last part on its own: the whole skull back in the free area, same side
       {
         const before = dirNow();
+        viewer.select( null );   // with a part selected Show all keeps the camera on it; with none it frames the whole skull
         $( 'btn-showall' ).click();
         await flight();
         const after = dirNow();
@@ -1301,14 +1304,14 @@ export async function runSelfTest( app ) {
         land();
         const p = viewer.parts.get( 'frontal_bone' ), q = viewer.parts.get( 'parietal_bone_r' );
         const hex = ( c ) => c.getHexString();
-        // (2026-12-07.11) selected: own tones, own thin outline, plus the amber outline (selLine) and the x-ray
+        // (2026-12-07.11) selected: own tones, own thin outline, plus the blue outline (selLine) and the x-ray
         const own = ( x ) => hex( ( app.state.look === 'coded' ? x.coded : x.natural ).base );
-        const amber = () => ( { line: viewer.selLine.visible, rim: viewer.selRim.visible, xray: viewer.xray.visible } );
+        const blue = () => ( { line: viewer.selLine.visible, rim: viewer.selRim.visible, xray: viewer.xray.visible } );
         const selWidth = viewer.highlight.width;
         const normalWidth = q.hullMat.uniforms.uWidth.value;
         {
-          const f = out.isolate.selectedLook = { base: hex( p.mat.uniforms.uBase.value ), want: own( p ), width: p.hullMat.uniforms.uWidth.value, normalWidth, ...amber() };
-          check( 'selected (all parts shown): its own tones and outline, plus the amber outline and x-ray', f.base === f.want && f.width === normalWidth && ( viewer.fallback || ( f.line && f.rim && f.xray ) ), JSON.stringify( f ) );
+          const f = out.isolate.selectedLook = { base: hex( p.mat.uniforms.uBase.value ), want: own( p ), width: p.hullMat.uniforms.uWidth.value, normalWidth, ...blue() };
+          check( 'selected (all parts shown): its own tones and outline, plus the blue outline and x-ray', f.base === f.want && f.width === normalWidth && ( viewer.fallback || ( f.line && f.rim && f.xray ) ), JSON.stringify( f ) );
         }
         $( 'btn-isolate' ).click();
         await flight();
@@ -1319,8 +1322,8 @@ export async function runSelfTest( app ) {
           const src = look === 'coded' ? p.coded : p.natural;
           const u = p.mat.uniforms, h = p.hullMat.uniforms;
           const f = out.isolate[ 'plain_' + look ] = { base: hex( u.uBase.value ), want: hex( src.base ), fx: u.uFx.value, hull: hex( h.uColor.value ), hullWant: hex( src.outline ),
-            width: h.uWidth.value, normalWidth, ...amber(), stencil: p.mat.stencilRef, hullShown: p.hullMesh.visible };
-          check( 'plain (' + look + '): the part alone has its own tones and outline, no amber outline, no overlay', f.base === f.want && f.fx === 1 && f.hull === f.hullWant
+            width: h.uWidth.value, normalWidth, ...blue(), stencil: p.mat.stencilRef, hullShown: p.hullMesh.visible };
+          check( 'plain (' + look + '): the part alone has its own tones and outline, no blue outline, no overlay', f.base === f.want && f.fx === 1 && f.hull === f.hullWant
             && f.width === normalWidth && ! f.line && ! f.rim && ! f.xray && f.stencil === 0 && ( f.hullShown || viewer.fallback || ! app.state.outlines ), JSON.stringify( f ) );
         }
         app.setLook( 'natural' );
@@ -1336,20 +1339,20 @@ export async function runSelfTest( app ) {
           check( 'plain: the part is not drawn blue', px[ 3 ] > 200 && px[ 0 ] > px[ 2 ], JSON.stringify( px ) );
         }
         // stress copies (developer option) on: the part is no longer the only one drawn, so it is
-        // the selection again (amber outline, x-ray); copies off: plain again at once
+        // the selection again (blue outline, x-ray); copies off: plain again at once
         {
           viewer.setStress( 2, false );
-          const on = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, ...amber() };
+          const on = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, ...blue() };
           viewer.setStress( 1, false );
-          const off = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, ...amber() };
+          const off = { base: hex( p.mat.uniforms.uBase.value ), width: p.hullMat.uniforms.uWidth.value, ...blue() };
           const f = out.isolate.plainStress = { on, off, natural: hex( p.natural.base ), selWidth };
           check( 'plain follows the stress copies (on: selected look; off: plain)', on.base === f.natural && on.width === normalWidth && ( viewer.fallback || ( on.line && on.xray ) )
             && off.base === f.natural && off.width === normalWidth && ! off.line && ! off.xray, JSON.stringify( f ) );
         }
-        // a second part back: the amber outline comes back; the other part keeps its own colours
+        // a second part back: the blue outline comes back; the other part keeps its own colours
         viewer.setHidden( manifest.parts.map( ( d ) => d.id ).filter( ( k ) => k !== 'frontal_bone' && k !== 'parietal_bone_r' ) );
-        const f = out.isolate.plainEnds = { base: hex( p.mat.uniforms.uBase.value ), want: own( p ), ...amber(), otherBase: hex( q.mat.uniforms.uBase.value ), otherWant: own( q ), otherFx: q.mat.uniforms.uFx.value };
-        check( 'plain ends when a second part is shown (amber outline back; the other in its own colours)', f.base === f.want && ( viewer.fallback || ( f.line && f.xray ) ) && f.otherBase === f.otherWant && f.otherFx === 1, JSON.stringify( f ) );
+        const f = out.isolate.plainEnds = { base: hex( p.mat.uniforms.uBase.value ), want: own( p ), ...blue(), otherBase: hex( q.mat.uniforms.uBase.value ), otherWant: own( q ), otherFx: q.mat.uniforms.uFx.value };
+        check( 'plain ends when a second part is shown (blue outline back; the other in its own colours)', f.base === f.want && ( viewer.fallback || ( f.line && f.xray ) ) && f.otherBase === f.otherWant && f.otherFx === 1, JSON.stringify( f ) );
         if ( was !== 'natural' ) app.setLook( was );
       }
 
@@ -1383,11 +1386,11 @@ export async function runSelfTest( app ) {
         const k3 = out.isolate.keep3 = { shown: shownIds, selected: viewer.selected, framed: f3, fitId: viewer.fitId, pivotInside: world.containsPoint( viewer.controls.target ),
           selBase: sel.mat.uniforms.uBase.value.getHexString(), otherFx: kept.slice( 0, 2 ).map( ( k ) => viewer.parts.get( k ).mat.uniforms.uFx.value ), count: count.textContent, hint: asc( hint.textContent ),
           ownTones: kept.every( ( k ) => { const x = viewer.parts.get( k ); return x.mat.uniforms.uBase.value.equals( ( app.state.look === 'coded' ? x.coded : x.natural ).base ); } ),
-          amber: { line: viewer.selLine.visible, xray: viewer.xray.visible, on: viewer.selLine.geometry === sel.mesh.geometry },
+          blue: { line: viewer.selLine.visible, xray: viewer.xray.visible, on: viewer.selLine.geometry === sel.mesh.geometry },
           minDistance: + viewer.controls.minDistance.toFixed( 4 ) };
         check( 'keep: three teeth shown, the last picked selected', shownIds.length === 3 && kept.every( ( k ) => shownIds.includes( k ) ) && viewer.selected === 'tooth_21', JSON.stringify( k3 ) );
-        check( 'keep: all three in their own colours, the selected one with the amber outline', k3.ownTones && sel.mat.uniforms.uFx.value === 1 && k3.otherFx.every( ( x ) => x === 1 )
-          && ( viewer.fallback || ( k3.amber.line && k3.amber.xray && k3.amber.on ) ), JSON.stringify( k3 ) );
+        check( 'keep: all three in their own colours, the selected one with the blue outline', k3.ownTones && sel.mat.uniforms.uFx.value === 1 && k3.otherFx.every( ( x ) => x === 1 )
+          && ( viewer.fallback || ( k3.blue.line && k3.blue.xray && k3.blue.on ) ), JSON.stringify( k3 ) );
         check( 'keep: the three framed together (centred within 2 px, filling 0.76 to 0.84)', framedWell( f3 ) && viewer.framed, JSON.stringify( k3 ) );
         check( 'keep: the camera turns inside their common box', k3.pivotInside, JSON.stringify( k3 ) );
         check( 'keep: zoom limit from the kept parts', viewer.controls.minDistance < 0.12 && Math.abs( viewer.controls.minDistance - Math.min( 0.12, viewer._shownRadius() + 0.02 ) ) < 1e-9, JSON.stringify( k3 ) );
@@ -1456,6 +1459,7 @@ export async function runSelfTest( app ) {
         document.querySelector( '#views button[data-view="left"]' ).click();
         land();
         const th0 = theta();
+        viewer.select( null );
         $( 'btn-showall' ).click();
         land();
         r.showAllSide = { before: + th0.toFixed( 3 ), after: + theta().toFixed( 3 ) };

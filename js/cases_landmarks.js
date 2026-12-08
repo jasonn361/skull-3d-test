@@ -8,8 +8,8 @@ const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 const idOf = ( result ) => typeof result === 'string' ? result : result?.id || null;
 const found = ( ids, id ) => ids.some( ( item ) => idOf( item ) === id );
 const sameIds = ( a, b ) => [ ...a ].sort().join() === [ ...b ].sort().join();
-const distance = ( a, b ) => Math.hypot( a.x - b.x, a.y - b.y );
 const depthControl = ( depth ) => document.querySelector( `#depth-seg button[data-depth="${ depth }"]` );
+const distance = ( a, b ) => Math.hypot( a.x - b.x, a.y - b.y );
 const notice = () => $( 'notice' ).firstElementChild;
 const currentCard = () => document.querySelector( '#card-panel-landmarks .landmark-card[data-landmark-id]' );
 
@@ -161,6 +161,7 @@ async function checkRegions( app, feature, test, evidence ) {
   test( 'regions: core regions are plain, none striped as extra', !! marks && ! Array.from( { length: marks.count }, ( _, i ) => marks.getY( i ) % 2 ).some( Boolean ) );
 
   depthControl( 'all' ).click();
+
   feature.sync();
   const all = regions.overlay;
   const marksAll = all?.mesh.geometry.getAttribute( 'mark' );
@@ -239,6 +240,7 @@ async function checkRegions( app, feature, test, evidence ) {
     && currentCard()?.dataset.landmarkId === id && $( 'card-tab-landmarks' ).getAttribute( 'aria-selected' ) === 'true', { id } );
   test( 'regions: the selected region is marked for the brighter, outlined drawing and its name is marked', regions.material.uniforms.uSel.value === regions.overlay.index.get( id )
     && regions.labels.filter( ( label ) => label.node.classList.contains( 'sel' ) ).map( ( label ) => label.record.id ).join() === id );
+  test( 'landmark card: one language only (no second-language name line) and no review tag', ! currentCard()?.querySelector( '.landmark-alt' ) && ! /Đã đối chiếu|Cross-checked|Bản nháp|Draft/.test( currentCard()?.textContent || '' ) );
   const swatch = currentCard()?.querySelector( '.landmark-title .landmark-icon' );
   const rgb = ( hex ) => 'rgb(' + [ 1, 3, 5 ].map( ( i ) => parseInt( hex.slice( i, i + 2 ), 16 ) ).join( ', ' ) + ')';
   test( 'regions: the card title carries the swatch of the region colour', !! swatch && swatch.style.color === rgb( regions.colourOf( id ) ), { colour: regions.colourOf( id ) } );
@@ -308,6 +310,8 @@ async function checkLists( app, feature, test, evidence ) {
   const own = byPart.get( 'hip_bone_r' );
   const core = own.filter( ( item ) => item.card.depth === 'core' ).length;
   test( 'lists: the Core | All switch carries the counts of the bone', count( 'core' ) === String( core ) && count( 'all' ) === String( own.length ), { core: count( 'core' ), all: count( 'all' ) } );
+  const coreRows = document.querySelectorAll( '#card-panel-landmarks .landmark-row' ).length;
+  test( 'lists: a bone with extra landmarks has the switch and Core lists fewer rows than All', core < own.length && coreRows === core, { coreRows, core, all: own.length } );
   document.querySelector( '#landmark-depth button[data-depth="all"]' ).click();
   const flashed = document.querySelectorAll( '#card-panel-landmarks .landmark-row.lm-new' ).length;
   const rows = document.querySelectorAll( '#card-panel-landmarks .landmark-row' ).length;
@@ -316,21 +320,15 @@ async function checkLists( app, feature, test, evidence ) {
   app.sectionCard.refresh?.();
   $( 'card-tab-overview' ).click(); $( 'card-tab-landmarks' ).click();
   test( 'lists: the flash is not repeated by a later redraw', document.querySelectorAll( '#card-panel-landmarks .landmark-row.lm-new' ).length === 0 );
-  // a bone whose landmarks are all core says that All changes nothing there
-  const plain = [ ...byPart ].find( ( [ , items ] ) => items.every( ( item ) => item.card.depth === 'core' ) )?.[ 0 ];
+  // a bone whose landmarks are all core has no switch (Core and All are the same there) and lists them all
+  const plain = [ ...byPart ].find( ( [ , items ] ) => items.length && items.every( ( item ) => item.card.depth === 'core' ) )?.[ 0 ];
   viewer.select( plain );
   $( 'card-tab-landmarks' ).click();
-  const line = document.querySelector( '#card-panel-landmarks .landmark-note' );
-  const both = [ 'vi', 'en' ].map( ( lang ) => {
-    document.querySelector( `#lang-seg button[data-lang="${ lang }"]` ).click();
-    $( 'card-tab-landmarks' ).click();
-    return document.querySelector( '#card-panel-landmarks .landmark-note' )?.textContent;
-  } );
-  const startLang = app.state.lang;
-  test( 'lists: a bone with no extra landmarks says so, in Vietnamese and in English', !! plain && line?.dataset.note === 'landmark_no_extra'
-    && both[ 0 ] && both[ 1 ] && both[ 0 ] !== both[ 1 ] && /mốc mở rộng/.test( both[ 0 ] ) && /no extra landmarks/.test( both[ 1 ] ), { plain, both } );
-  document.querySelector( '#lang-seg button[data-lang="vi"]' ).click();
-  if ( startLang === 'en' ) document.querySelector( '#lang-seg button[data-lang="en"]' ).click();
+  depthControl( 'core' ).click();
+  test( 'lists: a bone whose landmarks are all core has no Core | All switch and lists them all, with no note', !! plain
+    && ! document.querySelector( '#landmark-depth' ) && ! document.querySelector( '#card-panel-landmarks .landmark-note' )
+    && document.querySelectorAll( '#card-panel-landmarks .landmark-row' ).length === byPart.get( plain ).length, { plain } );
+  depthControl( 'all' ).click();
 
   // a landmark card: what it is first, then the tips; no fact printed twice
   const order = [], twice = [];

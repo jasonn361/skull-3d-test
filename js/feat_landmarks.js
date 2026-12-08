@@ -294,17 +294,11 @@ class LandmarkFeature {
         pick: () => this.select( entry.id, { source: 'tree' } ),
         render: ( button ) => {
           this.fillRow( button, entry, 'landmark-tree-row' );
-          // the panel's one row form: the name with the other language small under it
+          // the panel's one row form: the name, in the page language only
           const names = button.lastElementChild, name = element( 'span', 'nm' );
-          const second = getLang() === 'vi' ? 'en' : 'vi';
           name.append( ...names.childNodes );
           names.className = 'names';
           names.append( name );
-          if ( entry.card.names[ second ] ) {
-            const sub = element( 'span', 'sub', entry.card.names[ second ] );
-            sub.lang = second;
-            names.append( sub );
-          }
           button.setAttribute( 'aria-current', String( this.active === entry.id ) );
         },
       } ) );
@@ -333,7 +327,8 @@ class LandmarkFeature {
     const selected = this.byId.get( this.active );
     const own = this.cardRows( part );
     const core = own.filter( ( entry ) => entry.card.depth === 'core' ).length;
-    panel.replaceChildren( this.depthControl( own.length ? { core, all: own.length } : null ) );
+    // the Core | All switch is only there when the bone has extra landmarks; with none, Core is All
+    panel.replaceChildren( ...( core < own.length ? [ this.depthControl( { core, all: own.length } ) ] : [] ) );
     if ( selected && selected.part === part?.id && this.entitled( selected ) ) {
       panel.append( this.landmarkCard( selected ) );
       return;
@@ -349,7 +344,7 @@ class LandmarkFeature {
       list.append( button );
     }
     // say why a list is short or empty, instead of "nothing found"
-    const line = ! own.length ? 'landmark_none' : own.length === core ? 'landmark_no_extra' : ! rows.length ? 'landmark_none_core' : null;
+    const line = ! own.length ? 'landmark_none' : ! rows.length ? 'landmark_none_core' : null;
     if ( line ) {
       const note = element( 'p', 'muted landmark-note', t( line ) );
       note.dataset.note = line;
@@ -389,12 +384,8 @@ class LandmarkFeature {
     const name = element( 'span' );
     appendName( name, entry.card.names );
     title.append( kindIcon( entry.kind, this.regions.colourOf( entry.id ), entry.card.depth !== 'core' ), name );
-    const other = getLang() === 'vi' ? 'en' : 'vi';
-    const alt = element( 'p', 'muted landmark-alt' );
-    alt.lang = other;
-    appendName( alt, entry.card.names, other );
     const metadata = this.metadata( entry );
-    card.append( title, alt, metadata );
+    card.append( title, metadata );
     // what the landmark is comes first (the leading tip goes after it); a fact a sentence
     // already says is not printed again as a bullet
     const said = new Set();

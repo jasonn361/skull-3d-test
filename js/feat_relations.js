@@ -129,7 +129,7 @@ class RelationsFeature {
   afterCard( part ) {
     if ( this.card ) return;
     const card = $( 'card' );
-    const total = part ? this.index.counts( contentPartId( part.id ), 'all' ).total : 0;
+    const total = part ? this.index.counts( contentPartId( part.id ), 'core' ).total : 0;
     this.tabList.hidden = ! total;
     const on = !! total && this.active;
     card.classList.toggle( 'rel-active', on );
@@ -332,7 +332,7 @@ class RelationsFeature {
     const sw = element( 'span', 'switch' );
     sw.setAttribute( 'aria-hidden', 'true' );
     show.append( element( 'span', null, t( 'rel_on_model' ) ), sw );
-    tools.append( seg, show );
+    tools.append( ...( counts.core < counts.all ? [ seg ] : [] ), show );
     return tools;
   }
 
@@ -465,14 +465,12 @@ class RelationsFeature {
 
   detail( view ) {
     const { rel } = view;
-    const lang = getLang(), other = lang === 'vi' ? 'en' : 'vi';
+    const lang = getLang();
     const box = element( 'div', 'rel-detail' );
     box.dataset.rel = rel.id;
     if ( rel.type !== 'clinical' ) {
       const head = element( 'h3', null, this.title( view ) );
-      const alt = element( 'p', 'muted rel-alt', this.title( view, other ) );
-      alt.lang = other;
-      box.append( head, alt );
+      box.append( head );
     }
     const facts = element( 'dl', 'rel-kv' );
     const pair = ( key, value ) => { if ( value ) facts.append( element( 'dt', null, t( key ) ), element( 'dd', null, value ) ); };

@@ -1,6 +1,6 @@
 // The Parts panel's tree: ONE reader and ONE renderer for every section (content/<pack>/tree.json,
 // version 2). Section > region > layer > group > part > landmark. Every row has the same form:
-// [chevron slot][colour dot][number chip] name / small second name (the other language) [count][eye].
+// [chevron slot][colour dot][number chip] name (the page language only) [count][eye].
 // Three drawing rules take the empty levels out (never the file): (1) a region with one layer
 // shows no layer heading; (2) a group that is the only row of its parent is not drawn (its rows
 // move up, its card joins the parent's intro); (3) a region or group of exactly one part, with
@@ -10,7 +10,7 @@ import { t, nameOf, fill, getLang } from './i18n.js';
 import { orderedGroups } from './ui.js';
 import { modelPartId } from './content.js';
 
-const SHOW_DRAFTS = new URLSearchParams( location.search ).get( 'dev' ) === '1';
+const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
 // the layers in their fixed order (their headings come from content/layers.json)
 export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'organ' ];
@@ -430,7 +430,7 @@ export class PartsTree {
       const label = r.short ? nameOf( r.short ) : nameOf( p );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       if ( nm.textContent !== label ) nm.textContent = label;
-      const subText = ( r.short || p )[ second ] || '';
+      const subText = '';   // one language only: no second name
       if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
       r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
       r.el.classList.toggle( 'is-hidden', ! shown );
@@ -449,7 +449,7 @@ export class PartsTree {
       if ( g.node.kind === 'layer' ) g.names = this._layerNames( g.node.layer );
       const nm = nameOf( g.names );
       if ( g.nm.textContent !== nm ) g.nm.textContent = nm;
-      const subText = g.node.kind === 'layer' ? '' : g.names[ second ] || '';
+      const subText = '';   // one language only
       if ( g.sub.textContent !== subText ) { g.sub.textContent = subText; g.sub.lang = second; }
       g.sub.hidden = ! subText || subText === nm;
       const total = g.parts.length, shown = g.parts.filter( ( id ) => this._shown( v, id ) ).length;
