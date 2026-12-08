@@ -223,6 +223,16 @@ button:disabled { opacity: 0.45; cursor: default; }
 #rails .rail-home { cursor: pointer; }
 #rails .rail-home:active { background: rgba(111, 211, 242, 0.3); }
 #rails button[hidden] { display: none; }
+/* the floating "Put back": while parts are off their home and the card shows no "Put back" of its
+   own (placed by main.js, clear of the panels; the arrows keep clear of it) */
+#btn-putback {
+  position: absolute; left: 0; top: 0; z-index: 9; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 16px 0 12px; border-radius: 24px; white-space: nowrap; font-weight: 600;
+  background: var(--panel-solid); color: var(--text); box-shadow: inset 0 0 0 2px #6FD3F2, var(--shadow);
+}
+#btn-putback svg { flex: none; }
+:root[data-theme="light"] #btn-putback { box-shadow: inset 0 0 0 2px #0A78AA, var(--shadow); }
+#btn-putback:active { background: rgba(111, 211, 242, 0.3); }
 #card-tip { margin-top: 10px; }
 /* the quiet line under the buttons (how to keep several parts; opens the parts list); with the
    buttons, it never scrolls away */

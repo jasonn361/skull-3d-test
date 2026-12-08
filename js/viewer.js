@@ -131,6 +131,14 @@ const MIN_DISTANCE = 0.12; // metres: how close the camera may come to the point
 const APART_MS = 280;
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
+// free turning: how near a pole the camera may come (radians; the turn goes on past it)
+const FREE_EPS = 1e-4;
+const _zAxis = new THREE.Vector3( 0, 0, 1 );
+// keepInView: the camera's ease (ms), and how far (px) the part's outline and the middle of an
+// arrow stay inside the free area's edge (an arrow is 48 px with 6 px kept clear: 30)
+const KIV_MS = 420;
+const KIV_PART_PX = 12;
+const KIV_ARROW_PX = 30;
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 // adds the offset o (or nothing) to the points a[ from .. to ) (x, y, z after each other)
@@ -328,6 +336,37 @@ export class Viewer {
       const f = controls[ n ];
       controls[ n ] = ( e ) => { if ( controls._pointers.includes( e.pointerId ) ) f( e ); };
     }
+    // Free turning (owner, 2026-12-07): over the top and under the bottom without a stop. The
+    // controls keep their own turning about the up axis (one finger, damping, the keys); only
+    // their stop at the poles goes: their polar limits are lifted, and their spherical's
+    // makeSafe() takes a turn that goes past a pole to the other side of it (theta + PI, the
+    // distance from the pole mirrored) with the camera's up vector turned over, so the picture
+    // goes on without a jump and the model then shows upside down. While turned over (flipped)
+    // the turns a finger or a key asks for are mirrored, so the model still follows the finger.
+    // A flight (a view button, Reset, a list pick) rolls the camera back upright on its way.
+    controls.minPolarAngle = - Infinity;
+    controls.maxPolarAngle = Infinity;
+    this.flipped = false;
+    const sph = controls._spherical;
+    sph.makeSafe = () => {
+      let over = false;
+      if ( sph.phi < 0 ) { sph.phi = - sph.phi; over = true; } else if ( sph.phi > Math.PI ) { sph.phi = 2 * Math.PI - sph.phi; over = true; }
+      if ( over ) {
+        sph.theta += Math.PI;
+        this.flipped = ! this.flipped;
+        this.camera.up.negate();
+        // what is left of the turn (the glide) goes on the same way on screen
+        controls._sphericalDelta.theta *= - 1;
+        controls._sphericalDelta.phi *= - 1;
+        this.flips = ( this.flips || 0 ) + 1;
+      }
+      sph.phi = Math.max( FREE_EPS, Math.min( Math.PI - FREE_EPS, sph.phi ) );
+      return sph;
+    };
+    for ( const n of [ '_rotateLeft', '_rotateUp' ] ) {
+      const f = controls[ n ].bind( controls );
+      controls[ n ] = ( a ) => f( this.flipped ? - a : a );
+    }
     // The user takes the camera when a gesture really moves it (a 'change' between the controls'
     // start and end that the viewer did not cause itself): a flight in progress stops and the
     // framing markers go. A gesture that moves nothing changes nothing, so a tap during a flight
@@ -354,7 +393,8 @@ export class Viewer {
       // after a rest the controls still hold the damping of the last sharp frame (worked out from
       // the long time before it): the first move of a drag turns as at 60 frames a second
       if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
-      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0 };
+      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
+        up: this.camera.up.clone(), flipped: this.flipped };
     } );
     controls.addEventListener( 'end', () => { gesture = false; if ( this._held ) this._held.end = performance.now(); } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
@@ -412,7 +452,28 @@ export class Viewer {
     // (part id -> Vector3, model metres; empty while off), the offsets on screen (cur), the
     // animation in progress and the value k on screen (u, the shading's uApart)
     this._ap = { on: false, id: null, to: new Map(), cur: new Map(), anim: null, u: 0, paths: new Map(), plan: null, computeMs: 0, solidMs: 0,
-      rails: [], rail: { i: - 1, t: 0 }, settled: false, rest: new THREE.Vector3(), applied: new Set(), slid: new Map() };
+      rails: [], rail: { i: - 1, t: 0 }, settled: false, rest: new THREE.Vector3(), applied: new Set(), slid: new Map(),
+      // her own moves against the automatic spreads (see _apartNext, _railReturn): base: the
+      // state before the selected part's own spread (null: everything home), baseId: that part,
+      // hand: she slid something since it was selected; seq counts events, selSeq: the
+      // selection's; handAt: part -> seq of its last slide by hand; slideBase: part -> { to, seq },
+      // every offset as it stood when that part left its place on its rails
+      base: null, baseId: null, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map() };
+    // the camera eases to keep the selected part and its arrows in view at the end of a spread
+    // or a slide (keepInView; false: never, as some older test cases expect)
+    this.keepView = true;
+    this._fingers = new Set(); // pointers pressed anywhere on the page now (see keepInView)
+    this._kivWant = false;
+    {
+      const down = ( e ) => { if ( e.pointerType !== 'mouse' || e.buttons ) this._fingers.add( e.pointerId ); };
+      const up = ( e ) => {
+        if ( ! this._fingers.delete( e.pointerId ) || this._fingers.size ) return;
+        if ( this._kivWant ) setTimeout( () => this.keepInView(), 60 );
+      };
+      window.addEventListener( 'pointerdown', down, true );
+      for ( const n of [ 'pointerup', 'pointercancel' ] ) window.addEventListener( n, up, true );
+      window.addEventListener( 'blur', () => this._fingers.clear() );
+    }
     // the region's own description for the spread (setSpreadData) and the solid model made from it
     this._spreadData = null;
     this._spreadWorld = null;
@@ -1064,11 +1125,12 @@ export class Viewer {
     if ( ! h || ! h.end || performance.now() - h.end > 100 ) return this.pick( x, y );
     this._held = null;
     const cam = this.camera, c = this.controls;
-    const pos = cam.position.clone(), quat = cam.quaternion.clone(), target = c.target.clone();
+    const pos = cam.position.clone(), quat = cam.quaternion.clone(), target = c.target.clone(), up = cam.up.clone(), flipped = this.flipped;
     // the camera of the gesture's start (set directly: controls.update() would fire the controls'
     // 'change', which clears the markers and stops a flight)
     cam.position.copy( h.pos );
     c.target.copy( h.target );
+    if ( h.up ) { cam.up.copy( h.up ); this.flipped = h.flipped; }
     cam.lookAt( c.target );
     // lookAt() leaves the turned rotation in the world matrix, and the ray is cast from that matrix
     cam.updateMatrixWorld();
@@ -1083,6 +1145,7 @@ export class Viewer {
       cam.position.copy( pos );
       c.target.copy( target );
       cam.quaternion.copy( quat );
+      cam.up.copy( up ); this.flipped = flipped;
       cam.updateMatrixWorld();
       if ( ! h.tween ) return id;
     }
@@ -1250,9 +1313,12 @@ export class Viewer {
       if ( a.anim && ms > 0 ) return; // already on its way back
     }
     const changed = on !== a.on || ( on && id !== a.id );
-    // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom)
-    a.to = on ? ( keep && a.on ? this._apartMore( id ) : this._apartTargets( id ) ) : new Map();
-    if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); }
+    // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom), after the
+    // last selection's own spread was undone if she moved nothing by hand (_apartNext)
+    if ( on && keep && a.on ) a.to = this._apartNext( id );
+    else if ( on ) { a.to = this._apartTargets( id ); this._apartFresh( id ); }
+    else a.to = new Map();
+    if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); this._apartFresh( null ); }
     a.rail = { i: - 1, t: 0 };
     if ( on && a.back ) { const s = a.back, i = s.findIndex( ( x ) => x > 0 ); a.rail = { i, t: i < 0 ? 0 : s[ i ], s }; }
     a.back = null;
@@ -1287,6 +1353,8 @@ export class Viewer {
     if ( k >= 1 ) {
       a.anim = null;
       if ( a.on && ! a.settled ) { a.settled = true; this.emit( 'rails', this.railState ); }
+      // the end of a spread or of a slide: the camera keeps the part and its arrows in view
+      if ( a.on && a.id ) this._kivSoon( 0 );
       return false;
     }
     return true;
@@ -1397,6 +1465,42 @@ export class Viewer {
       if ( i >= 0 ) { a.back = s; a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } ); } else a.slid.delete( id );
     }
     return out;
+  }
+
+  // A selection's own spread is temporary, her own moves are kept (owner, 2026-12-07): the state
+  // before a selection's spread is kept as its base. When the next part is selected and she slid
+  // nothing since (no rail slide, no plane drag), that spread is undone first (everything back to
+  // the base; with no base, home: the new part's plan is then laid out from home); when she did,
+  // what stands now becomes the next base. The same part selected again (after the card's X)
+  // changes nothing. The id's targets.
+  _apartNext( id ) {
+    const a = this._ap;
+    if ( ! a.hand && a.baseId === id ) return this._apartMore( id );
+    if ( ! a.hand ) {
+      if ( ! a.base ) { const to = this._apartTargets( id ); this._apartFresh( id ); return to; }
+      this._apartRestore( a.base );
+    } else a.base = this._apartSnap();
+    a.baseId = id; a.hand = false; a.selSeq = ++ a.seq;
+    return this._apartMore( id );
+  }
+
+  // a spread laid out from home around id (null: off): no base, no moves of hers
+  _apartFresh( id ) {
+    const a = this._ap;
+    a.base = null; a.baseId = id; a.hand = false; a.selSeq = ++ a.seq; a.handAt = new Map(); a.slideBase = new Map();
+  }
+
+  // the state of the parts (offsets and what goes with them), and back to it
+  _apartSnap() {
+    const a = this._ap, to = new Map();
+    for ( const [ k, v ] of a.to ) to.set( k, v.clone() );
+    return { to, applied: new Set( a.applied ), slid: new Map( a.slid ), handAt: new Map( a.handAt ), slideBase: new Map( a.slideBase ) };
+  }
+
+  _apartRestore( s ) {
+    const a = this._ap;
+    a.to = new Map(); for ( const [ k, v ] of s.to ) a.to.set( k, v.clone() );
+    a.applied = new Set( s.applied ); a.slid = new Map( s.slid ); a.handAt = new Map( s.handAt ); a.slideBase = new Map( s.slideBase );
   }
 
   // The region's own description for the spread: { midline, groups, out } (see js/spread.js;
@@ -1552,6 +1656,11 @@ export class Viewer {
     }
     // (the part slides from where it stood when it was selected: _ap.rest, its home as a rule)
     const i = c[ lead ] > 0 ? lead : c.findIndex( ( x ) => x > 0 );
+    // her own move: kept across later selections (see _apartNext); leaving its place, every
+    // offset as it stands is noted for the return button (_railReturn)
+    if ( i >= 0 && a.rail.i < 0 ) a.slideBase.set( a.id, { to: this._apartSnap().to, seq: ++ a.seq } );
+    if ( i < 0 ) a.slideBase.delete( a.id );
+    a.hand = true; a.handAt.set( a.id, ++ a.seq );
     a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
     if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
     const at = place();
@@ -1572,6 +1681,44 @@ export class Viewer {
     // so the near plane never cuts it
     this._zoomLimit();
     this.emit( 'rails', this.railState );
+    // a drag (no animation) has its end when it stops: the camera looks then (keepInView)
+    if ( ms <= 0 ) this._kivSoon( 250 );
+    return true;
+  }
+
+  // "Back in place" (the round button, the arrow at the end of its rail): as if the part had
+  // never been moved. It goes back to where it stood before its slide, and every part that
+  // moved since that slide began goes back to where it stood then, except a part she slid by
+  // hand since (kept where it is). With no slide noted (none since the selection), the part
+  // goes back to the place it slid from, as before.
+  _railReturn( ms ) {
+    const a = this._ap, id = a.id, sb = id && a.slideBase.get( id );
+    if ( ! sb ) return this.railMove( [], 0, ms );
+    const to = new Map();
+    for ( const k of new Set( [ ...sb.to.keys(), ...a.to.keys() ] ) ) {
+      let v;
+      if ( k === id ) v = a.rest;
+      else if ( ( a.handAt.get( k ) || 0 ) > sb.seq ) v = a.to.get( k );
+      else v = sb.to.get( k );
+      if ( v && v.lengthSq() >= 1e-18 ) to.set( k, v.clone() );
+    }
+    a.to = to;
+    a.rail = { i: - 1, t: 0, s: this.rails.map( () => 0 ) };
+    a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
+    a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
+    ms = this._apartMs( ms );
+    if ( ms > 0 ) {
+      const from = new Map();
+      for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
+      a.anim = { t0: performance.now(), ms, from, u0: a.u };
+      this.requestRender( true );
+    } else {
+      a.anim = null;
+      this._apartShow( 1, a.cur, a.u );
+      this.requestRender();
+    }
+    this._zoomLimit();
+    this.emit( 'rails', this.railState );
     return true;
   }
 
@@ -1586,7 +1733,85 @@ export class Viewer {
   railHome( ms = RAIL_MS ) {
     const a = this._ap;
     if ( a.rail.i < 0 ) return false;
-    return this.railMove( [], 0, ms );
+    return this._railReturn( ms );
+  }
+
+  // ---- the camera keeps the spread in view ------------------------------
+  // At the end of a spread's animation and of a slide (not every frame), when the selected part
+  // or the places of its arrows would be outside the free area: the camera eases (its target
+  // and its distance only, never its direction) just as far as brings them in. Never while a
+  // finger (or a pressed mouse button) is on the page: then once it lifts. Not during a flight
+  // (then at its end), not while testing, not with stress copies.
+  _kivSoon( ms ) {
+    if ( ! this.keepView ) return;
+    this._kivWant = true;
+    clearTimeout( this._kivTimer );
+    this._kivTimer = setTimeout( () => this.keepInView(), ms );
+  }
+
+  // The move it would make now: { target, radius, dx, dy, back } (null: none needed or possible).
+  keepInViewMove() {
+    const a = this._ap, id = a.id;
+    if ( ! a.on || ! id || this.stressCount !== 1 || ! this.width ) return null;
+    const pts = this._partPoints( id );
+    if ( ! pts ) return null;
+    const cam = this.camera, c = this.controls, m = this.root.matrixWorld;
+    cam.updateMatrixWorld();
+    const e = cam.matrixWorld.elements;
+    const right = new THREE.Vector3( e[ 0 ], e[ 1 ], e[ 2 ] ).normalize(), up = new THREE.Vector3( e[ 4 ], e[ 5 ], e[ 6 ] ).normalize();
+    const fwd = new THREE.Vector3( - e[ 8 ], - e[ 9 ], - e[ 10 ] ).normalize();
+    const W = this.width, H = this.height, ins = this.insets, off = this.offsetGoal;
+    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * cam.aspect;
+    const kx = W / 2 / tanH, ky = H / 2 / tanV, cx = W / 2 + off.x, cy = H / 2 + off.y;
+    // [ view x, view y, depth, margin px ] of each point
+    const list = [], v = new THREE.Vector3();
+    const add = ( p, px ) => { v.copy( p ).sub( cam.position ); list.push( [ v.dot( right ), v.dot( up ), v.dot( fwd ), px ] ); };
+    const n = pts.length / 3, stride = Math.max( 1, Math.floor( n / 600 ) );
+    for ( let i = 0; i < n; i += stride ) add( _v1.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ), KIV_PART_PX );
+    // the arrows stand at the part's far side along each rail (as js/rails.js places them)
+    const P = this.parts.get( id ), box = P.def.bbox, half = [ 0, 1, 2 ].map( ( k ) => 0.5 * ( box.max[ k ] - box.min[ k ] ) ), here = this.partCenter( id );
+    for ( const r of this.rails ) {
+      const reach = Math.abs( r.dir.x ) * half[ 0 ] + Math.abs( r.dir.y ) * half[ 1 ] + Math.abs( r.dir.z ) * half[ 2 ];
+      add( here.clone().addScaledVector( r.dir.clone().transformDirection( m ), reach + 0.006 ), KIV_ARROW_PX );
+    }
+    if ( list.some( ( q ) => q[ 2 ] <= 0.001 ) ) return null; // behind the camera: not this rule's business
+    const dist = cam.position.distanceTo( c.target );
+    // pan (dx, dy, metres) and step back (back) that bring every point inside: for a given step
+    // back each point allows an interval of pan; the pan nearest to none in all of them
+    const solve = ( back ) => {
+      let x0 = - Infinity, x1 = Infinity, y0 = - Infinity, y1 = Infinity;
+      for ( const [ x, y, z, px ] of list ) {
+        const d = z + back;
+        const ax = ( ins.left + px - cx ) / kx, bx = ( W - ins.right - px - cx ) / kx;
+        const ay = ( cy - ( H - ins.bottom - px ) ) / ky, by = ( cy - ( ins.top + px ) ) / ky;
+        if ( ax > bx || ay > by ) return null;
+        x0 = Math.max( x0, x - bx * d ); x1 = Math.min( x1, x - ax * d );
+        y0 = Math.max( y0, y - by * d ); y1 = Math.min( y1, y - ay * d );
+      }
+      if ( x0 > x1 || y0 > y1 ) return null;
+      return { dx: Math.min( Math.max( 0, x0 ), x1 ), dy: Math.min( Math.max( 0, y0 ), y1 ) };
+    };
+    let back = 0, s = solve( 0 );
+    while ( ! s && dist + back < c.maxDistance ) { back = Math.min( c.maxDistance - dist, back + Math.max( 0.005, 0.08 * ( dist + back ) ) ); s = solve( back ); }
+    if ( ! s ) return null;
+    if ( Math.abs( s.dx ) < 1e-5 && Math.abs( s.dy ) < 1e-5 && back === 0 ) return null;
+    const target = c.target.clone().addScaledVector( right, s.dx ).addScaledVector( up, s.dy );
+    return { target, radius: dist + back, dx: s.dx, dy: s.dy, back };
+  }
+
+  // Ease the camera as keepInViewMove says. True when it started a flight.
+  keepInView( ms = KIV_MS ) {
+    this._kivWant = false;
+    clearTimeout( this._kivTimer );
+    if ( ! this.keepView || this.testing || ! this.level ) return false;
+    if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
+    if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    const mv = this.keepInViewMove();
+    if ( ! mv ) return false;
+    const d = this._direction();
+    this.flyTo( { theta: d.theta, phi: d.phi, radius: mv.radius, target: mv.target, keepRoll: true }, ms );
+    this.kivCount = ( this.kivCount || 0 ) + 1;
+    return true;
   }
 
   // the parts' points (a cache of _outlinePoints) with their target offsets added while spread
@@ -1647,7 +1872,7 @@ export class Viewer {
   // the camera's orientation when it looks from (theta, phi) in the Frankfurt frame (as lookAt sets it)
   _orientFor( theta, phi, out ) {
     _v1.setFromSpherical( _sph.set( 1, phi, theta ) ).applyQuaternion( this.frameQi );
-    _m4.lookAt( _v1, _zero, this.camera.up );
+    _m4.lookAt( _v1, _zero, FRANKFURT_UP );
     return out.setFromRotationMatrix( _m4 );
   }
 
@@ -1761,7 +1986,7 @@ export class Viewer {
     const one = !! points;
     const m = this.root.matrixWorld;
     const z = this._fromFrame( new THREE.Spherical( 1, phi, theta ) ); // target -> camera
-    const x = new THREE.Vector3().crossVectors( this.camera.up, z ).normalize();
+    const x = new THREE.Vector3().crossVectors( FRANKFURT_UP, z ).normalize(); // (flights end upright)
     const y = new THREE.Vector3().crossVectors( z, x );
     const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
     const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
@@ -1849,13 +2074,26 @@ export class Viewer {
     this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) }, ms );
   }
 
+  // The camera's roll about its view axis (radians, -PI to PI): 0 upright (its up towards the
+  // Frankfurt up), PI turned over.
+  rollNow() {
+    const cam = this.camera;
+    _m4.lookAt( cam.position, this.controls.target, FRANKFURT_UP );
+    _q2.setFromRotationMatrix( _m4 ).invert().multiply( cam.quaternion );
+    const r = 2 * Math.atan2( _q2.z, _q2.w );
+    const w = Math.atan2( Math.sin( r ), Math.cos( r ) );
+    return Math.abs( w ) < 1e-6 ? 0 : w;
+  }
+
   // Keyboard: turn by an angle, or zoom by a factor.
   nudge( dTheta, dPhi, zoom = 1 ) {
     const c = this.controls;
     const s = this._toFrame( this.camera.position.clone().sub( c.target ) );
     this.focusId = null;
     this.framed = false;
-    this.flyTo( { theta: s.theta + dTheta, phi: THREE.MathUtils.clamp( s.phi + dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone() }, 160 );
+    // (turned over: the keys turn the model the way they do upright, and it stays turned over)
+    const f = this.flipped ? - 1 : 1;
+    this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true }, 160 );
   }
 
   flyTo( to, ms = 350 ) {
@@ -1873,10 +2111,13 @@ export class Viewer {
     let dTheta = to.theta - s0.theta;
     dTheta = Math.atan2( Math.sin( dTheta ), Math.cos( dTheta ) );
     const radius = THREE.MathUtils.clamp( to.radius, c.minDistance, c.maxDistance );
+    const roll = this.rollNow();
     this.tween = {
       t0: performance.now(), ms: Math.max( 1, ms ),
       a: { theta: s0.theta, phi: s0.phi, radius: s0.radius, target: c.target.clone() },
       b: { theta: s0.theta + dTheta, phi: to.phi, radius, target: to.target.clone() },
+      // the camera's roll about its view axis (0: upright): from now to upright, or kept (keepRoll)
+      roll: { a: roll, b: to.keepRoll ? roll : 0, up: to.keepRoll ? this.camera.up.clone() : FRANKFURT_UP.clone() },
     };
     // a flight that starts while a gesture is under way (a resize that frames again, a key) is the
     // one a tap puts back, not the one it replaced, and so are its markers (every caller sets them
@@ -1905,7 +2146,20 @@ export class Viewer {
     const target = tw.a.target.clone().lerp( tw.b.target, e );
     this.controls.target.copy( target );
     this.camera.position.copy( this._fromFrame( s ) ).add( target );
-    this.camera.lookAt( target );
+    const rl = tw.roll;
+    if ( rl && ( rl.a || rl.b ) ) {
+      // upright, then turned about the view axis by the roll of this moment; the up vector
+      // follows the picture (a gesture that stops the flight goes on from it without a jump)
+      const r = k >= 1 ? rl.b : lerp( rl.a, rl.b, e );
+      _m4.lookAt( this.camera.position, target, FRANKFURT_UP );
+      this.camera.quaternion.setFromRotationMatrix( _m4 ).multiply( _q1.setFromAxisAngle( _zAxis, r ) );
+      if ( k >= 1 ) this.camera.up.copy( rl.up );
+      else this.camera.up.set( 0, 1, 0 ).applyQuaternion( this.camera.quaternion );
+      this.flipped = this.camera.up.dot( FRANKFURT_UP ) < 0;
+    } else {
+      if ( this.flipped || this.camera.up.distanceToSquared( FRANKFURT_UP ) > 1e-12 ) { this.camera.up.copy( FRANKFURT_UP ); this.flipped = false; }
+      this.camera.lookAt( target );
+    }
     // a gesture that began during this flight and has not moved the camera yet: the pose the
     // flight last drew is where the gesture's own turn is measured from (see _viewMarkOff)
     const h = this._held;

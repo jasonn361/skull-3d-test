@@ -67,6 +67,10 @@ export async function runApartCases( app, h ) {
   const onSelectAtStart = v.spreadOnSelect;
   v.cancelApartSoon(); v.setApart( false, 0 );
   v.spreadOnSelect = false; // the cases below spread with the button's call; the default has its own cases at the end
+  // the older cases expect the camera to stay while spread; the camera that keeps the spread in
+  // view (keepInView) has its own cases at the end
+  const keepViewAtStart = v.keepView;
+  v.keepView = false;
   // a tap on the canvas with the page's own rule (pointer down and up at one spot)
   const tap = ( x, y ) => {
     v.controls.enabled = false;
@@ -1678,24 +1682,25 @@ export async function runApartCases( app, h ) {
       }
       // 4. no part selected: everything stays; the same part again adds nothing; "Put back" alone sends all home
       {
-        const before = offsetsCopy();
+        const before = offsetsCopy(), last = v.selected;
         take();
         v.select( null );
         land();
         const kept = sameOffsets( before, v.apart.offsets ), on = v.apart.on, ev = take();
-        v.select( order[ 0 ] ); await rest();
+        v.select( last ); await rest();
         const again = [ ...before ].every( ( [ k, x ] ) => v.apart.offsets.has( k ) && v.apart.offsets.get( k ).distanceTo( x ) < 1e-9 );
         const pressed = btn();
         const off = v.setApart( false, 0 );
         land();
         let home = v.apart.offsets.size === 0 && ! v.apart.on;
         for ( const k of v.parts.keys() ) if ( ! ident( k ) ) home = false;
-        o.none = { kept, on, ev, again, pressed, off, home, selected: v.selected, after: btn() };
+        o.none = { kept, on, ev, again, pressed, off, home, selected: v.selected, last, after: btn() };
         check( 'apart, default: with no part selected every part stays where it is (spread still on, no rails); selecting a part that was selected before moves nothing; only "Put back" sends every part home (exactly), and the part stays selected',
-          kept && on && ev.join() === 'on:null' && again && pressed === 'true' && off && home && v.selected === order[ 0 ] && btn() === 'false', J( o.none ) );
+          kept && on && ev.join() === 'on:null' && again && pressed === 'true' && off && home && v.selected === last && btn() === 'false', J( o.none ) );
         // and the next selection spreads again
-        v.select( order[ 1 ] );
-        const next = v.apart.on && v.apart.id === order[ 1 ];
+        const nx = order.find( ( k ) => k !== last );
+        v.select( nx );
+        const next = v.apart.on && v.apart.id === nx;
         await rest();
         check( 'apart, default: after "Put back" the next selection spreads again, from home (the plan as it is worked out at home)', next && v._ap.plan && ! v._ap.plan.from && hitsNow().length === 0, J( { next } ) );
       }
@@ -1748,7 +1753,9 @@ export async function runApartCases( app, h ) {
         }
         // and a part that stands off its home (the default, going on): the arrow of its rail back points out along it
         v.setApart( false, 0 ); v.select( null ); v.spreadOnSelect = true;
-        v.select( 'vomer' ); await rest(); v.select( 'sphenoid_bone' ); await rest(); v.select( 'maxilla_l' ); await rest(); v.select( 'ethmoid_bone' ); await rest(); v.select( 'vomer' ); await rest(); v.renderNow();
+        // (each part slid a little by hand: a selection's own spread is undone when nothing was moved)
+        const byHand = () => { if ( v.rails.length ) { v.railTo( 0, v.rails[ 0 ].len / 3 ); land(); } };
+        v.select( 'vomer' ); await rest(); v.select( 'sphenoid_bone' ); await rest(); byHand(); v.select( 'maxilla_l' ); await rest(); byHand(); v.select( 'ethmoid_bone' ); await rest(); byHand(); v.select( 'vomer' ); await rest(); v.renderNow();
         const hi = v.rails.findIndex( ( r ) => r.home );
         res.back = { rails: v.rails.length, home: hi, ways: shownArrows().map( ( b ) => b.dataset.way ) };
         if ( hi >= 0 ) {
@@ -1761,12 +1768,181 @@ export async function runApartCases( app, h ) {
           ok, J( res ) );
         v.setApart( false, 0 ); v.select( null );
       }
+      // 7. a selection's own spread is temporary, her own moves are kept (owner, 2026-12-07)
+      {
+        const res = o.temporary = {};
+        const planAt = ( id ) => W.planned( id ).to; // the plan laid out from home
+        const exactlyPlan = ( id ) => { const p = planAt( id ); let worst = 0, extra = [];
+          for ( const k of v.parts.keys() ) { const want = p.get( k ) || z, got = at( k ); worst = Math.max( worst, Math.hypot( want[ 0 ] - got[ 0 ], want[ 1 ] - got[ 1 ], want[ 2 ] - got[ 2 ] ) ); if ( ! p.has( k ) && v.apart.offsets.has( k ) ) extra.push( k ); }
+          return { worstMm: mm( worst ), extra }; };
+        // a. A then B with nothing moved, also through the card's X: every part not in B's spread is home, B's spread is its plan from home
+        v.setApart( false, 0 ); v.select( null );
+        v.select( 'vomer' ); await rest(); v.select( 'sphenoid_bone' ); await rest();
+        res.ab = exactlyPlan( 'sphenoid_bone' );
+        v.select( 'maxilla_l' ); await rest(); v.select( null ); await rest(); v.select( 'tooth_36' ); await rest();
+        res.abX = exactlyPlan( 'tooth_36' );
+        res.abOn = v.apart.on && v.apart.id === 'tooth_36' && v.rails.length > 0;
+        check( 'apart, default: a part selected after another with nothing moved by hand (also after the card\'s X): the first part\'s spread is undone, every part that is not in the new part\'s spread is exactly home, the new spread is exactly its plan from home',
+          res.ab.worstMm === 0 && ! res.ab.extra.length && res.abX.worstMm === 0 && ! res.abX.extra.length && res.abOn, J( { ab: res.ab, abX: res.abX, on: res.abOn } ) );
+        // b. A, slide A, then B: A keeps its slide (B chosen so that its own spread does not move A)
+        v.setApart( false, 0 ); v.select( null );
+        const A = 'tooth_11', B = [ 'occipital_bone', 'temporal_bone_r', 'parietal_bone_r', 'hyoid_bone' ].find( ( k ) => v.parts.has( k ) && ! planAt( k ).has( 'tooth_11' ) );
+        v.select( A ); await rest();
+        v.railTo( 0, v.rails[ 0 ].len / 2 ); land();
+        const slidAt = v.apart.offsets.get( A ).clone(), others = offsetsCopy();
+        v.select( B ); await rest();
+        const nowA = v.apart.offsets.get( A );
+        res.slide = { B, keptMm: nowA ? mm( nowA.distanceTo( slidAt ) ) : 'home', othersKept: [ ...others ].filter( ( [ k ] ) => k !== A && ! planAt( B ).has( k ) ).every( ( [ k, x ] ) => v.apart.offsets.has( k ) ) };
+        // and B untouched, then C: B's spread is undone, A's slide (and the spread it was slid in) stay
+        v.select( 'zygomatic_bone_r' ); await rest();
+        const nowA2 = v.apart.offsets.get( A );
+        res.slide.afterC = nowA2 ? mm( nowA2.distanceTo( slidAt ) ) : 'home';
+        check( 'apart, default: a part slid on its rail by hand keeps its place when other parts are selected later (the spread it was slid in stays too); only "Put back" sends it home',
+          !! B && res.slide.keptMm === 0 && res.slide.othersKept && ( res.slide.afterC === 0 || planAt( 'zygomatic_bone_r' ).has( A ) ), J( res.slide ) );
+        // c. ten alternating selections with nothing moved: no drift
+        v.setApart( false, 0 ); v.select( null );
+        const seen = [], key = () => J( [ ...v.apart.offsets ].map( ( [ k, x ] ) => [ k, x.toArray() ] ).sort() );
+        let drift = 0;
+        for ( let n = 0; n < 10; n ++ ) { v.select( n % 2 ? 'sphenoid_bone' : 'maxilla_l' ); await rest(); const s = key(); if ( n < 2 ) seen.push( s ); else if ( s !== seen[ n % 2 ] ) drift ++; }
+        res.alternate = { drift, last: exactlyPlan( 'sphenoid_bone' ) };
+        check( 'apart, default: ten selections back and forth with nothing moved: the parts stand exactly as after the first two (no drift), and each time exactly as the plan from home', drift === 0 && res.alternate.last.worstMm === 0, J( res.alternate ) );
+        // d. the round "back in place" button: as if the part had never been moved
+        v.setApart( false, 0 ); v.select( null );
+        const P = 'vomer';
+        v.select( P ); await rest();
+        const before = offsetsCopy();
+        v.railTo( 0, v.rails[ 0 ].len ); land();
+        // while it is out: another part selected and slid out and back by hand (its spread stays: her move), then the part again
+        v.select( 'maxilla_l' ); await rest();
+        v.railTo( 0, v.rails[ 0 ].len / 2 ); land(); v.railTo( 0, 0 ); land();
+        const moved = [ ...v.apart.offsets ].filter( ( [ k, x ] ) => k !== P && ! ( before.get( k ) && before.get( k ).equals( x ) ) ).length;
+        v.select( P ); await rest(); v.renderNow();
+        const btn = $( 'rails' ).querySelector( '.rail-home' ), shown = !! btn && ! btn.hidden;
+        if ( shown ) btn.click(); else v.railHome( 0 );
+        await rest();
+        let worst = 0; const off = [];
+        for ( const k of v.parts.keys() ) { const a0 = before.get( k ) || new THREE.Vector3(), b0 = v.apart.offsets.get( k ) || new THREE.Vector3(); const d = a0.distanceTo( b0 ); if ( d > 1e-12 ) off.push( k ); worst = Math.max( worst, d ); }
+        res.back = { shown, moved, worstMm: mm( worst ), off: off.slice( 0, 8 ), rail: v.railState.i };
+        // and a part slid by hand while the first was out stays where she put it
+        v.setApart( false, 0 ); v.select( null );
+        v.select( P ); await rest(); const before2 = offsetsCopy(); v.railTo( 0, v.rails[ 0 ].len ); land();
+        v.select( 'tooth_11' ); await rest(); v.railTo( 0, v.rails[ 0 ].len / 2 ); land();
+        const t11 = v.apart.offsets.get( 'tooth_11' ).clone();
+        v.select( P ); await rest(); v.railHome( 0 ); land();
+        res.back.handKept = v.apart.offsets.get( 'tooth_11' ) ? mm( v.apart.offsets.get( 'tooth_11' ).distanceTo( t11 ) ) : 'home';
+        res.back.partHome = ( v.apart.offsets.get( P ) || new THREE.Vector3() ).distanceTo( before2.get( P ) || new THREE.Vector3() ) < 1e-12;
+        check( 'apart, default: the round "back in place" button acts as if the part had never been moved: it and every part that moved while it was out (here: the spread of another part selected meanwhile) stand exactly where they stood before its slide; a part slid by hand meanwhile stays where she put it',
+          shown && moved > 0 && res.back.worstMm === 0 && res.back.rail === - 1 && res.back.handKept === 0 && res.back.partHome, J( res.back ) );
+        v.setApart( false, 0 ); v.select( null );
+      }
+      // 8. the floating "Put back": shown while parts are off home and the card shows no "Put back" of its own
+      {
+        const res = o.putBack = {}, b = $( 'btn-putback' ), seen = ( el ) => !! el && ! el.hidden && el.getClientRects().length > 0;
+        const boxOf = ( el ) => el.getBoundingClientRect();
+        const apart = ( r, s ) => r.right <= s.left || r.left >= s.right || r.bottom <= s.top || r.top >= s.bottom;
+        v.setApart( false, 0 ); v.select( null ); await rest();
+        res.none = seen( b );
+        v.select( 'zygomatic_bone_l' ); await rest(); land();
+        res.cardOpen = seen( b );
+        v.select( null ); await rest(); land(); await nextFrame();
+        res.closed = seen( b );
+        const r = boxOf( b );
+        res.size = [ Math.round( r.width ), Math.round( r.height ) ];
+        res.inView = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+        res.clear = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'topbar' ].map( $ ).filter( seen ).every( ( el ) => apart( r, boxOf( el ) ) );
+        res.name = b.getAttribute( 'aria-label' ); res.word = b.textContent.trim(); res.focusable = b.tabIndex >= 0 && ! b.disabled;
+        res.nameOk = res.name === t( 'together_all' ) && res.word === t( 'together' ) && res.name.startsWith( res.word );
+        // with a part selected again (the card shows "Put back"): gone; the card closed: back
+        v.select( 'nasal_bone_l' ); await rest(); land();
+        res.withCard = seen( b );
+        const arrows = [ ...$( 'rails' ).querySelectorAll( 'button' ) ].filter( seen );
+        v.select( null ); await rest(); land();
+        b.focus(); res.focused = document.activeElement === b;
+        b.click(); land(); await nextFrame();
+        res.after = { on: v.apart.on, moved: v.apart.offsets.size, shown: seen( b ), focus: document.activeElement && document.activeElement.id };
+        res.home = [ ...v.parts.keys() ].every( ident );
+        o.putBack = res;
+        check( 'put back (floating): shown only while parts are off their home and the card shows no "Put back" (none at rest, none with the card open; there once the card is closed), 44 px or more high, inside the window and clear of the panels, named "' + t( 'together_all' ) + '" with the word "' + t( 'together' ) + '", reachable by keyboard; a press sends every part home exactly, it goes and the focus moves to the model',
+          ! res.none && ! res.cardOpen && res.closed && res.size[ 1 ] >= 44 && res.inView && res.clear && res.nameOk && res.focusable && ! res.withCard && res.focused
+          && ! res.after.on && res.after.moved === 0 && ! res.after.shown && res.after.focus === 'view' && res.home && arrows.length > 0, J( res ) );
+      }
+      // 9. the camera keeps the selected part and its arrows in view: at the end of the spread and of a slide, never while a finger is down
+      {
+        const res = o.keepView = [];
+        v.keepView = true;
+        const closeIn = async ( dt, r ) => {
+          v.setApart( false, 0 ); v.select( null ); v.reset( 0 ); land();
+          const s = v._toFrame( v.camera.position.clone().sub( v.controls.target ) );
+          v.flyTo( { theta: s.theta + dt, phi: s.phi, radius: r, target: v.controls.target.clone() }, 0 ); land();
+        };
+        const restK = async () => { await wait( 60 ); for ( let i = 0; i < 300 && ( v.moving || v.apartPending || v._kivWant ); i ++ ) await wait( 25 ); };
+        for ( const [ id, dt, r ] of [ [ 'mandible', 0.5, 0.2 ], [ 'vomer', 0.5, 0.16 ], [ 'zygomatic_bone_l', 0.5, 0.2 ] ] ) {
+          if ( ! v.parts.has( id ) ) continue;
+          await closeIn( dt, r );
+          const dir0 = v._direction(), k0 = v.kivCount || 0;
+          v.select( id );
+          const atOnce = ( v.kivCount || 0 ) - k0; // nothing during the animation
+          await restK();
+          const k1 = v.kivCount || 0, dir1 = v._direction();
+          const row = { id, atOnce, eased: k1 - k0, left: v.keepInViewMove(), turned: + Math.hypot( dir1.theta - dir0.theta, dir1.phi - dir0.phi ).toFixed( 6 ) };
+          // a slide to the end of the rail while a finger is down: nothing until it lifts
+          v._fingers.add( 9901 );
+          const kd = v.kivCount || 0;
+          v.railTo( 0, v.rails[ 0 ].len, 0 ); await wait( 500 );
+          // (the zoom limit may still move the camera in as the part slides: that is not this rule)
+          row.whileDown = ( v.kivCount || 0 ) === kd && ! v.tween && v._kivWant;
+          const k2 = v.kivCount || 0;
+          window.dispatchEvent( new PointerEvent( 'pointerup', { pointerId: 9901, pointerType: 'touch' } ) );
+          await restK();
+          row.lifted = { eased: ( v.kivCount || 0 ) - k2, left: v.keepInViewMove() };
+          res.push( row );
+        }
+        v.keepView = false;
+        check( 'keep in view: a spread or a slide that takes the selected part or its arrows out of the free area eases the camera (its target and distance only, the direction unchanged) once at the end, so that they are inside it afterwards; nothing during the animation, nothing while a finger is down, once when it lifts',
+          res.length >= 2 && res.every( ( x ) => x.atOnce === 0 && x.eased >= 1 && x.left === null && x.turned < 1e-6 && x.whileDown && x.lifted.left === null ), J( res ) );
+        v.setApart( false, 0 ); v.select( null ); v.reset( 0 ); land();
+      }
+      // 10. free turning: over the top and under the bottom without a stop (the controls' own turn, step by step)
+      {
+        const res = o.freeTurn = {}, c = v.controls, U = v.camera.up.clone();
+        const turn = ( a, n ) => { let worst = 0; for ( let i = 0; i < n; i ++ ) { const q = v.camera.quaternion.clone(), d0 = v.camera.position.clone().sub( c.target ).normalize();
+          c._rotateUp( a ); c.enableDamping = false; c.update(); c.enableDamping = true;
+          worst = Math.max( worst, q.angleTo( v.camera.quaternion ), d0.angleTo( v.camera.position.clone().sub( c.target ).normalize() ) ); } return worst; };
+        v.reset( 0 ); land();
+        const f0 = v.flips || 0, d0 = v.camera.position.clone().sub( c.target ).normalize();
+        res.over = { worstStep: + turn( 0.15, 24 ).toFixed( 4 ), flips: ( v.flips || 0 ) - f0, flipped: v.flipped, roll: + v.rollNow().toFixed( 4 ), dist: + v.camera.position.distanceTo( c.target ).toFixed( 6 ) };
+        // 24 steps of 0.15 rad = 3.6 rad: past the top and on down the back
+        res.over.turned = + d0.angleTo( v.camera.position.clone().sub( c.target ).normalize() ).toFixed( 3 );
+        v.view( 'front', 0 ); land();
+        res.front = { roll: v.rollNow(), flipped: v.flipped, up: + v.camera.up.dot( U ).toFixed( 9 ), view: v.viewName() };
+        turn( - 0.15, 20 );
+        res.under = { flips: ( v.flips || 0 ) - f0, flipped: v.flipped };
+        // the keys and a finger while upside down: a point of the model on the near side of the axis it turns
+        // about moves the same way on screen as upright, and the model stays upside down
+        const nearPt = () => { const d = v.camera.position.clone().sub( c.target ); d.addScaledVector( U, - d.dot( U ) ).setLength( 0.05 ); return c.target.clone().add( d ); };
+        const moveX = ( fn ) => { const p = nearPt(), x0 = v.toClient( p ).x; fn(); land(); v.camera.updateMatrixWorld(); return + ( v.toClient( p ).x - x0 ).toFixed( 1 ); };
+        const finger = () => { c._rotateLeft( 0.1 ); c.enableDamping = false; c.update(); c.enableDamping = true; };
+        res.keys = { dx: moveX( () => v.nudge( 0.26, 0 ) ), fdx: moveX( finger ) };
+        res.keys.flipped = v.flipped; res.keys.roll = + Math.abs( v.rollNow() ).toFixed( 4 );
+        v.reset( 0 ); land();
+        const p1 = v.camera.position.clone();
+        v.view( 'home', 0 ); land();
+        res.reset = { roll: v.rollNow(), flipped: v.flipped, same: v.camera.position.distanceTo( p1 ) < 1e-9 };
+        // upright, the same key turns the model the same way on screen
+        res.keysUpright = { dx: moveX( () => v.nudge( 0.26, 0 ) ), fdx: moveX( finger ) };
+        v.reset( 0 ); land();
+        check( 'free turning: the turn goes on over the top (more than 180 degrees, no step larger than asked, the distance kept), then upside down; a view button and Reset bring the model back upright; under the bottom too; the arrow keys turn the model the same way on screen upside down as upright',
+          res.over.turned > 2.5 && res.over.flips === 1 && res.over.flipped && res.over.worstStep < 0.2 && Math.abs( res.over.roll ) > 3 && res.front.roll === 0 && ! res.front.flipped && res.front.up > 0.999999 && res.front.view === 'front'
+          && res.under.flips >= 2 && res.under.flipped && res.keys.flipped && Math.abs( res.keys.roll - Math.PI ) < 0.01 && res.reset.roll === 0 && ! res.reset.flipped && res.reset.same
+          && Math.sign( res.keys.dx ) === Math.sign( res.keysUpright.dx ) && Math.abs( res.keysUpright.dx ) > 5 && Math.sign( res.keys.fdx ) === Math.sign( res.keysUpright.fdx ) && Math.abs( res.keysUpright.fdx ) > 5, J( res ) );
+      }
       v.spreadOnSelect = false;
       clean();
     }
   } finally {
     listening = false;
     v.spreadOnSelect = onSelectAtStart;
+    v.keepView = keepViewAtStart;
     v.setApart( false, 0 );
     v.select( null );
     v.showAll();

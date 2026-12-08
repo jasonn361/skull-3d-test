@@ -663,15 +663,22 @@ function wireControls() {
     syncApart();
   } );
   viewer.on( 'apart', syncApart );
+  viewer.on( 'rails', placePutBack );
+  // the floating "Put back": every part home (the card's own "Put back" does the same)
+  $( 'btn-putback' ).addEventListener( 'click', () => {
+    viewer.cancelApartSoon();
+    viewer.setApart( false );
+    syncApart();
+  } );
   railArrows = new RailArrows( {
-    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ), $( 'hint' ), $( 'notice' ) ],
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ), $( 'hint' ), $( 'notice' ), $( 'btn-putback' ) ],
     // the arrows went away with the keyboard focus: to the card's spread button, else the model
     focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
     homed: ( r ) => { sheetLeft = { at: performance.now(), top: r.top, bottom: r.bottom, left: r.left, right: r.right }; },
   } );
   // a hint or a notice came or went (no frame is drawn for that): the arrows keep clear of it
-  for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( () => railArrows.layout() ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
+  for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( () => { placePutBack(); railArrows.layout(); } ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
   wireCard();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
   // (a search that hides that row stays, and nothing scrolls)
@@ -987,6 +994,52 @@ function syncApart() {
   if ( b.getAttribute( 'aria-pressed' ) !== pressed ) b.setAttribute( 'aria-pressed', pressed );
   b.disabled = ! on && ! viewer.canApart();
   if ( w.dataset.t !== key || w.textContent !== t( key ) ) { w.dataset.t = key; w.textContent = t( key ); }
+  placePutBack();
+}
+
+// The floating "Put back" (owner, 2026-12-07): shown while any part is off its home and the card
+// does not show its own "Put back" (closed, or that button out of sight: a sheet at its lowest);
+// at a corner of the free area, the first one clear of the parts tab, the drawer, the card or
+// sheet, the hint and notices, the corner row and the Display menu (top right, bottom right,
+// top left, bottom left); the arrows keep clear of it (see RailArrows' avoid). A focus on it
+// when it goes moves to the model.
+const PUTBACK_GAP = 12;
+function placePutBack() {
+  const b = $( 'btn-putback' );
+  if ( ! b || ! viewer ) return;
+  const ap = viewer.apart, off = ap.on && ap.offsets.size > 0;
+  const own = $( 'btn-apart' ), card = $( 'card' );
+  let cardShows = false;
+  if ( off && ! card.hidden && own && own.getClientRects().length && own.getAttribute( 'aria-pressed' ) === 'true' ) {
+    const r = own.getBoundingClientRect(), c = card.getBoundingClientRect();
+    cardShows = r.height > 0 && r.top >= Math.max( 0, c.top ) - 0.5 && r.bottom <= Math.min( window.innerHeight, c.bottom ) + 0.5;
+  }
+  const show = off && ! cardShows;
+  if ( ! show ) {
+    if ( ! b.hidden ) {
+      const had = document.activeElement === b;
+      b.hidden = true;
+      if ( had ) $( 'view' ).focus( { preventScroll: true } );
+      railArrows?.layout();
+    }
+    return;
+  }
+  const was = b.hidden;
+  b.hidden = false;
+  const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
+  const w = b.offsetWidth, h = b.offsetHeight;
+  const boxes = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'display-menu', 'speed', 'topbar' ]
+    .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
+    .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
+    .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
+  const g = PUTBACK_GAP, fl = ins.left, fr = W - ins.right, ft = ins.top, fb = H - ins.bottom;
+  const spots = [ [ fr - g - w, ft + g ], [ fr - g - w, fb - g - h ], [ fl + g, ft + g ], [ fl + g, fb - g - h ] ]
+    .map( ( [ x, y ] ) => [ Math.max( g, Math.min( x, W - g - w ) ), Math.max( g, Math.min( y, H - g - h ) ) ] );
+  const clear = ( [ x, y ] ) => boxes.every( ( r ) => x + w + 6 <= r.l || x - 6 >= r.r || y + h + 6 <= r.t || y - 6 >= r.b );
+  const [ x, y ] = spots.find( clear ) || spots[ 0 ];
+  const tf = `translate(${ Math.round( x ) }px, ${ Math.round( y ) }px)`;
+  if ( b.style.transform !== tf ) b.style.transform = tf;
+  if ( was ) railArrows?.layout();
 }
 
 // ---- the card: the side panel (wide, with its fold) or the bottom sheet (upright) ----
@@ -1423,7 +1476,8 @@ function updateInsets( animate = true, framing = true ) {
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
   }
   // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
-  // the drawer floats over it)
+  // the drawer floats over it); the floating "Put back" first (the arrows keep clear of it)
+  placePutBack();
   if ( railArrows ) railArrows.layout();
 }
 

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
-<meta name="skull-version" content="2026-12-07.14">
+<meta name="skull-version" content="2026-12-07.15">
 <link rel="icon" href="data:,">
 <meta name="format-detection" content="telephone=no">
 <title>Xương đầu mặt</title>
-<link rel="stylesheet" href="css/app.css?v=2026-12-07.14">
+<link rel="stylesheet" href="css/app.css?v=2026-12-07.15">
 <!-- the import map must come before any module load, modulepreload included -->
 <script type="importmap">
 {
@@ -17,22 +17,22 @@
     "three": "./vendor/three/build/three.module.js",
     "three/addons/": "./vendor/three/addons/",
     "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js",
-    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-07.14",
-    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-07.14",
-    "./js/detail.js": "./js/detail.js?v=2026-12-07.14",
-    "./js/guard.js": "./js/guard.js?v=2026-12-07.14",
-    "./js/i18n.js": "./js/i18n.js?v=2026-12-07.14",
-    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-07.14",
-    "./js/main.js": "./js/main.js?v=2026-12-07.14",
-    "./js/menu.js": "./js/menu.js?v=2026-12-07.14",
-    "./js/rails.js": "./js/rails.js?v=2026-12-07.14",
-    "./js/selftest.js": "./js/selftest.js?v=2026-12-07.14",
-    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-07.14",
-    "./js/spread.js": "./js/spread.js?v=2026-12-07.14",
-    "./js/tips.js": "./js/tips.js?v=2026-12-07.14",
-    "./js/tree.js": "./js/tree.js?v=2026-12-07.14",
-    "./js/ui.js": "./js/ui.js?v=2026-12-07.14",
-    "./js/viewer.js": "./js/viewer.js?v=2026-12-07.14"
+    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-07.15",
+    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-07.15",
+    "./js/detail.js": "./js/detail.js?v=2026-12-07.15",
+    "./js/guard.js": "./js/guard.js?v=2026-12-07.15",
+    "./js/i18n.js": "./js/i18n.js?v=2026-12-07.15",
+    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-07.15",
+    "./js/main.js": "./js/main.js?v=2026-12-07.15",
+    "./js/menu.js": "./js/menu.js?v=2026-12-07.15",
+    "./js/rails.js": "./js/rails.js?v=2026-12-07.15",
+    "./js/selftest.js": "./js/selftest.js?v=2026-12-07.15",
+    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-07.15",
+    "./js/spread.js": "./js/spread.js?v=2026-12-07.15",
+    "./js/tips.js": "./js/tips.js?v=2026-12-07.15",
+    "./js/tree.js": "./js/tree.js?v=2026-12-07.15",
+    "./js/ui.js": "./js/ui.js?v=2026-12-07.15",
+    "./js/viewer.js": "./js/viewer.js?v=2026-12-07.15"
   }
 }
 </script>
@@ -42,16 +42,16 @@
 <link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="vendor/three-mesh-bvh/index.module.js">
-<link rel="modulepreload" href="js/main.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/viewer.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/cel-material.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/ui.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/i18n.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/tips.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/detail.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/guard.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/tree.js?v=2026-12-07.14">
-<link rel="modulepreload" href="js/menu.js?v=2026-12-07.14">
+<link rel="modulepreload" href="js/main.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/viewer.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/cel-material.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/ui.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/i18n.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/tips.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/detail.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/guard.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/tree.js?v=2026-12-07.15">
+<link rel="modulepreload" href="js/menu.js?v=2026-12-07.15">
 <script>
 // Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
 // missing or the module code does not start in time; also starts the downloads early.
@@ -257,12 +257,13 @@
   }
 })();
 </script>
-<script type="module" src="js/main.js?v=2026-12-07.14"></script>
+<script type="module" src="js/main.js?v=2026-12-07.15"></script>
 </head>
 <body>
 <div id="app">
   <canvas id="view" tabindex="0" data-t-aria="model_label"></canvas>
   <div id="rails"></div>
+  <button type="button" id="btn-putback" hidden data-t-aria="together_all"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M3.5 3.5 7 7M7 3.5V7H3.5M20.5 3.5 17 7M17 3.5V7h3.5M3.5 20.5 7 17M7 20.5V17H3.5M20.5 20.5 17 17M17 20.5V17h3.5"/></g></svg><span class="putback-word" data-t="together">Ghép lại</span></button>
   <div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progress-fill"></div></div>
 
   <header id="topbar">

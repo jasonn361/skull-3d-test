@@ -45,6 +45,8 @@ const EXTRA = {
   sheet_handle: { en: 'Change the card\'s height', vi: 'Đổi chiều cao của thẻ' },
   apart: { en: 'Spread apart', vi: 'Tách ra' },
   together: { en: 'Put back', vi: 'Ghép lại' },
+  // the floating "Put back" (shown while parts are off their home and the card shows no "Put back")
+  together_all: { en: 'Put back: every part to its place', vi: 'Ghép lại: mọi phần về chỗ cũ' },
   // "Spread apart": the arrow that slides the selected part along its way out, and the button
   // that puts it back
   rail_out: { en: 'Slide out', vi: 'Kéo ra' },
