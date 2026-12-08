@@ -265,11 +265,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 .tip-toggle .chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--t); }
 .tip-toggle[aria-expanded="true"] .chev { transform: rotate(225deg) translate(-1px, -1px); }
 /* in the parts list: smaller, the bulb in front of the hook */
-.tip-list { margin: 2px 4px 6px; padding: 6px 6px 0 10px; }
-.tip-list .tip-hook { display: flex; gap: 7px; font-size: 15px; line-height: 1.4; }
-.tip-list .bulb { width: 16px; height: 16px; margin-top: 2px; }
-.tip-list .tip-more { font-size: 14px; }
-.tip-list .tip-toggle { font-size: 13.5px; }
 .card-actions button { background: var(--hover); flex: 1 1 auto; }
 @media (hover: hover) { .card-actions button:hover { background: var(--line); } }
 
@@ -322,36 +317,61 @@ button:disabled { opacity: 0.45; cursor: default; }
   overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
 }
 #parts-none { flex: none; margin: 8px 16px 16px; font-size: 15px; }
-.tr { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-left: calc(var(--lv, 0) * 16px); border-radius: 10px; }
-.tr .chev { flex: none; width: 44px; min-width: 44px; padding: 0; display: grid; place-items: center; color: var(--muted); }
+/* ONE row for every section and every level:
+   [chevron slot 34][colour dot][number chip] name / small second name [count][eye] */
+.tr { display: flex; align-items: center; min-height: 44px; padding-left: calc(var(--lv, 0) * 12px); border-radius: 10px; }
+/* the slot is always there, so names line up with or without a chevron. A chevron is 44 px wide
+   to the finger and 34 px in the row: its last 10 px lie over what follows */
+.tr .slot { flex: none; width: 34px; height: 44px; }
+.tr .chev { flex: none; position: relative; z-index: 1; width: 44px; min-width: 44px; height: 44px; margin-right: -10px; padding: 0 10px 0 0; display: grid; place-items: center; color: var(--muted); }
+#parts-tree .tr-part > .chev[hidden] { display: grid !important; visibility: hidden; }
 .tr .chev-i { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--t); }
 .tr .chev[aria-expanded="true"] .chev-i { transform: translateY(-2px) rotate(45deg); }
-.tr-group .nm { flex: 1; min-width: 0; padding: 11px 0; font-size: 15px; font-weight: 650; line-height: 1.3; overflow-wrap: break-word; cursor: pointer; }
-/* a group's tooth range, "(21–27)", never breaks inside */
-.tr-group .nm .nowrap { white-space: nowrap; }
-.tr .cnt { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tr .num { flex: none; min-width: 26px; margin-right: 8px; padding: 1px 5px; border-radius: 7px; background: var(--hover); text-align: center; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tr .names { flex: 1 1 auto; min-width: 0; padding: 5px 6px 5px 0; line-height: 1.25; overflow-wrap: break-word; text-align: left; }
+.tr .names .nm { display: block; font-size: 15px; }
+.tr .names .sub { display: block; font-size: 12px; color: var(--muted); }
+.tr-group .names { cursor: pointer; }
+.tr-group .nm { font-weight: 650; }
+.tr-region { margin-top: 2px; }
+.tr-region .names .nm { font-size: 15.5px; font-weight: 700; }
+/* a layer heading (only when its region has two layers or more): small capitals and a rule */
+.tr-layer .names { display: flex; align-items: center; gap: 8px; }
+.tr-layer .names .nm { font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tr-layer .names::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.tr .cnt { flex: none; margin-left: 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tr .eye { flex: none; width: 44px; min-width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: var(--muted); }
 .tr .eye[data-state="off"] { color: var(--text); }
-.tr-part .dot { flex: none; width: 12px; height: 12px; margin-left: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.tr-part .dot { flex: none; width: 12px; height: 12px; margin-right: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
 .part-name {
-  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; padding: 10px 6px 10px 16px;
-  text-align: left; font-size: 15px; line-height: 1.3; white-space: normal; overflow-wrap: break-word; position: relative;
+  flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; padding: 0;
+  text-align: left; font-size: 15px; white-space: normal; position: relative;
 }
 .part-name[aria-pressed] { background: transparent; color: inherit; }
-.part-name .num { flex: none; min-width: 1.4em; font-variant-numeric: tabular-nums; font-weight: 600; }
-.part-name .nm { flex: 1 1 auto; min-width: 0; }
 /* "Hidden" is spoken, not shown: the struck-through muted name and the crossed eye show it */
 .part-name .tag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .tr-part.is-hidden .nm { color: var(--muted); text-decoration: line-through; }
 .tr-part.on { background: var(--on-bg); color: var(--on-text); }
-.tr-part.on .eye { color: inherit; }
+.tr-part.on .eye, .tr-part.on .chev { color: inherit; }
+.tr-part.on .sub { color: inherit; opacity: 0.85; }
+.tr-part.on .num { background: rgba(255, 255, 255, 0.18); }
+.tr-landmark { width: 100%; text-align: left; color: var(--text); }
+.tr-landmark .names .nm { font-size: 14.5px; }
 /* the focus ring on the selected row is drawn in the row's own text colour, inside it (the usual
    ring colour is too close to the row's fill) */
 #parts-tree .tr.on button:focus-visible { outline-color: var(--on-text); outline-offset: -3px; }
-.tr-tip { padding-left: calc(var(--lv, 1) * 16px); }
-.tr-tip.no-tip { display: none; }
+/* the intro: first thing inside an open region or group that has a card. Two lines of the
+   card's own text, then a link to each card (44 px to the finger: it reaches up over the text) */
+.intro { margin: 0 8px 4px calc(var(--lv, 0) * 12px + 34px); padding: 7px 10px 2px; border-radius: 4px 10px 10px 4px; border-left: 3px solid var(--line); background: var(--hover); font-size: 13px; line-height: 1.38; }
+.intro .txt { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.intro .links { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.intro .lk { min-width: 44px; height: 44px; margin-top: -20px; padding: 0 0 7px; display: inline-flex; align-items: flex-end; font-size: 13px; font-weight: 600; color: var(--focus); text-align: left; background: transparent; }
+.intro .txt[hidden] + .links .lk { margin-top: -12px; }
+.intro .lk::after { content: "\00a0\203a"; }
 #parts-tree.filtering .tr-group .chev { visibility: hidden; }
-#parts-tree.filtering .tr-group .nm { cursor: default; }
+#parts-tree.filtering .tr-group .names { cursor: default; }
+/* (the group eyes are away while searching: the count keeps clear of the edge) */
+#parts-tree.filtering .tr-group .cnt { margin-right: 12px; }
 
 /* ---- speed panel ---- */
 #speed {
@@ -609,15 +629,6 @@ html.no3d #section-list { display: none; }
   }
 }
 
-/* ---- region notes and link or card rows in a section tree ---- */
-.tree-region-note { margin: 2px 10px 6px 20px; font-size: 13px; }
-.tr-link .part-name {
-  display: block; padding-left: 12px;
-}
-.tr-link .part-name::before { content: "↗"; margin-right: 7px; color: var(--muted); }
-.tr-link.on { background: var(--on-bg); color: var(--on-text); }
-.tr-link.on .tree-home, .tr-link.on .part-name::before, .tr.on .tree-name-draft { color: inherit; }
-.tree-home { display: block; padding: 3px 0 0 21px; font-size: 13px; }
-.tree-card-row { width: 100%; padding-right: 10px; text-align: left; color: var(--text); }
-.tree-card-row::before { content: "›"; color: var(--muted); margin-left: 12px; }
+/* ---- the Draft mark of a name in the section tree (authors only) ---- */
+.tr.on .tree-name-draft { color: inherit; }
 .tree-name-draft { flex: none; }

@@ -1,0 +1,694 @@
+// The Relations tab ("Liên quan"): how the selected part relates to the other layers of the body.
+// One group per layer, always in the same order, closed until tapped; a row = the other part's
+// name, the relation in two or three words, the place on this bone. A tap on a row lights its
+// place and opens its checked sentence with its memory tip; the arrow jumps to the other part.
+// The content is a pack's entities.json and relations.json (js/content.js, RelationIndex); a
+// section gets the tab when content/packs.json lists it, with no code of its own.
+import { fill, getLang, t, textIn } from './i18n.js';
+import { $ } from './ui.js';
+import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
+import { draftBadge, factBadge, tipBox } from './tips_view.js';
+
+// "Show on model": dark, saturated tones that read on the cream cel bone and are not in the
+// landmark palette (its twelve colours are all light and bright): a navy for insertions, a deep
+// red for origins (the colours of atlas attachment maps), a violet where a site has both; the
+// bones that join the selected one take a warm gold.
+export const RELATION_COLOURS = { insertion: '#1E4FB5', origin: '#B3261E', both: '#6A2C91', joins: '#E9B949' };
+const GROUP_DOT = { joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
+const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', spaces: 'space', clinical: 'clinical' };
+const TWO_COLUMN_MIN = 700; // CSS px: an upright iPad's sheet; a phone keeps one accordion
+
+function element( tag, className, text ) {
+  const node = document.createElement( tag );
+  if ( className ) node.className = className;
+  if ( text ) node.textContent = text;
+  return node;
+}
+
+function button( text, className, run ) {
+  const node = element( 'button', className, text );
+  node.type = 'button';
+  if ( run ) node.addEventListener( 'click', run );
+  return node;
+}
+
+const capital = ( text, lang ) => text ? text.charAt( 0 ).toLocaleUpperCase( lang ) + text.slice( 1 ) : '';
+
+function bulb() {
+  const icon = document.getElementById( 'card-tip' )?.querySelector( '.bulb' );
+  const copy = icon ? icon.cloneNode( true ) : element( 'span' );
+  copy.classList?.add( 'rel-bulb' );
+  return copy;
+}
+
+export function mountRelations( app, host, index ) {
+  const feature = new RelationsFeature( app, host, index );
+  feature.mount();
+  app.relations = feature;
+  return feature;
+}
+
+class RelationsFeature {
+  constructor( app, host, index ) {
+    this.app = app;
+    this.host = host;
+    this.index = index;
+    this.viewer = app.viewer;
+    this.card = app.sectionCard || null;
+    this.open = null;      // the group that is open (null: none; two columns then show the first that has rows)
+    this.row = null;       // the id of the row whose detail is open
+    this.active = false;   // plain card only: the Relations tab is the one shown
+    this.painted = '';
+    this.lastPart = null;
+  }
+
+  get depth() { return this.app.state.depth === 'all' ? 'all' : 'core'; }
+  get onModel() { return this.app.state.relOnModel !== false; }
+  get landmarks() { return this.app.landmarks || null; }
+
+  mount() {
+    const { params, savedSettings } = this.host;
+    const css = element( 'link' );
+    css.rel = 'stylesheet';
+    css.href = new URL( 'css/relations.css' + new URL( import.meta.url ).search, document.baseURI ).href;
+    css.addEventListener( 'load', () => this.host.layout( false, false ), { once: true } );
+    document.head.append( css );
+
+    this.app.state.relOnModel = params.get( 'rshow' ) === '1' || ( params.get( 'rshow' ) !== '0' && savedSettings.relOnModel !== false );
+    if ( this.card ) {
+      this.card.addTab( 'relations', 'tab_relations', ( panel, context ) => this.render( panel, context.part ),
+        { count: ( { part } ) => part ? this.index.counts( contentPartId( part.id ), 'core' ).total : null } );
+      this.card.relationSummary = ( part, depth ) => this.summary( part, depth );
+      this.panel = this.card.tabs.get( 'relations' ).panel;
+    } else this.mountPlain();
+    this.viewer.on( 'select', ( id ) => {
+      if ( id !== this.lastPart ) { this.lastPart = id; this.row = null; }
+      this.sync();
+    } );
+    let two = this.twoColumns();
+    addEventListener( 'resize', () => {
+      if ( two === this.twoColumns() ) return;
+      two = this.twoColumns();
+      if ( this.shown() ) this.host.refreshCard();
+    } );
+
+    // the address can open the tab, a group and a row (links, pictures, the self-test)
+    if ( RELATION_GROUPS.includes( params.get( 'rg' ) ) ) this.open = params.get( 'rg' );
+    if ( params.get( 'rrow' ) ) this.row = params.get( 'rrow' );
+    this.lastPart = this.viewer.selected;
+    if ( params.get( 'tab' ) === 'relations' ) this.showTab();
+    this.host.refreshCard();
+  }
+
+  // ---- a section without the section card (the skull today): two tabs on the plain card ----
+  mountPlain() {
+    const card = $( 'card' ), body = $( 'card-body' );
+    this.tabList = element( 'div' );
+    this.tabList.id = 'card-tabs';
+    this.tabList.setAttribute( 'role', 'tablist' );
+    this.tabList.hidden = true;
+    this.plainTabs = {};
+    for ( const id of [ 'overview', 'relations' ] ) {
+      const tab = button( '', null, () => { this.active = id === 'relations'; this.host.refreshCard(); } );
+      tab.id = 'card-tab-' + id;
+      tab.setAttribute( 'role', 'tab' );
+      this.plainTabs[ id ] = tab;
+      this.tabList.append( tab );
+    }
+    body.before( this.tabList );
+    this.panel = element( 'section' );
+    this.panel.id = 'card-panel-relations';
+    this.panel.setAttribute( 'role', 'tabpanel' );
+    this.panel.hidden = true;
+    body.append( this.panel );
+    card.classList.add( 'rel-plain' );
+  }
+
+  // called by the page after every draw of the card (plain card only)
+  afterCard( part ) {
+    if ( this.card ) return;
+    const card = $( 'card' );
+    const total = part ? this.index.counts( contentPartId( part.id ), 'all' ).total : 0;
+    this.tabList.hidden = ! total;
+    const on = !! total && this.active;
+    card.classList.toggle( 'rel-active', on );
+    this.panel.hidden = ! on;
+    this.tabList.setAttribute( 'aria-label', t( 'tab_relations' ) );
+    for ( const [ id, tab ] of Object.entries( this.plainTabs ) ) {
+      tab.textContent = t( id === 'relations' ? 'tab_relations' : 'tab_overview' );
+      if ( id === 'relations' && part ) tab.append( ' ', element( 'span', 'tab-count', String( this.index.counts( contentPartId( part.id ), 'core' ).total ) ) );
+      tab.setAttribute( 'aria-selected', String( ( id === 'relations' ) === on ) );
+    }
+    if ( on ) this.render( this.panel, part );
+    else this.panel.replaceChildren();
+    this.sync();
+  }
+
+  showTab() {
+    if ( this.card ) this.card.showTab( 'relations' );
+    else { this.active = true; this.host.refreshCard(); }
+  }
+
+  // the tab is the one on screen
+  shown() {
+    const box = $( 'card' );
+    if ( ! this.panel || this.panel.hidden || box.hidden || box.style.visibility === 'hidden' ) return false;
+    if ( box.classList.contains( 'folded' ) || box.classList.contains( 'peek' ) ) return false;
+    return this.card ? this.card.active === 'relations' && ! this.card.group : this.active;
+  }
+
+  twoColumns() {
+    return ! matchMedia( this.app.WIDE ).matches && $( 'app' ).clientWidth >= TWO_COLUMN_MIN;
+  }
+
+  // ---- what a row says ----
+  entityName( id, lang = getLang() ) { return this.index.name( id, lang ); }
+
+  draft( id ) {
+    const entity = this.index.entity( id );
+    if ( getLang() !== 'vi' || ! entity ) return null;
+    return entity.vi_status === 'to_check' || entity.names?.vi_draft === true ? draftBadge() : null;
+  }
+
+  // the model part of an entity's bone, when it is in the 3D model now
+  partOf( id ) {
+    const bone = this.index.boneOf( id );
+    const part = bone && modelPartId( bone, this.viewer.parts );
+    return part && ! this.viewer.parts.get( part )?.missing ? part : null;
+  }
+
+  hasRegion( id ) { return !! id && !! this.landmarks?.regions.byId.has( id ); }
+
+  // "xương chậu (ổ cối)": a facing landmark is named after its bone
+  boneLabel( id, lang = getLang() ) {
+    const bone = this.index.boneOf( id );
+    if ( bone && bone !== id ) return this.entityName( bone, lang ) + ' (' + this.entityName( id, lang ) + ')';
+    return this.entityName( id, lang );
+  }
+
+  title( view, lang = getLang() ) {
+    const { rel, other, side } = view;
+    const entity = this.index.entity( other );
+    if ( rel.type === 'clinical' ) return capital( this.entityName( view.place || view.own, lang ), lang );
+    if ( entity.unnamed || ! this.entityName( other, lang ) ) {
+      // a joint with no checked name of its own is called by the bones on its other side
+      const others = side === 'a' ? view.others : [ rel.a ];
+      // a joint of a bone with its mirror bone (the two nasal bones): named by that bone
+      if ( ! others.length && entity.paired ) return capital( this.entityName( this.index.boneOf( rel.a ) || rel.a, lang ), lang );
+      return capital( others.map( ( id ) => this.entityName( this.index.boneOf( id ) || id, lang ) ).filter( ( name, i, all ) => name && all.indexOf( name ) === i ).join( ', ' ), lang );
+    }
+    return capital( this.entityName( other, lang ), lang );
+  }
+
+  phrase( view, lang = getLang() ) {
+    const { rel, side } = view;
+    const type = this.index.types[ rel.type ];
+    let text = type?.[ side === 'a' ? 'phrase_a' : 'phrase_b' ]?.[ lang ] || '';
+    if ( rel.type === 'articulates_at' && side === 'a' ) {
+      const joint = this.index.entity( rel.b );
+      const names = view.others.map( ( id ) => this.boneLabel( id, lang ) );
+      if ( ! names.length && joint.paired ) names.push( fill( textOf( 'rel_other_side', lang ), { name: this.entityName( this.index.boneOf( rel.a ), lang ) } ) );
+      return fill( text, { others: names.join( ', ' ) } ).trim();
+    }
+    if ( rel.action?.[ lang ] ) text = fill( text, { action: rel.action[ lang ] } );
+    // the far end is the row's own title: its slot is left out of the phrase
+    return text.replace( /\{\w+\}/g, '' ).replace( /\s+/g, ' ' ).replace( /[:\s]+$/, '' ).trim();
+  }
+
+  // the part a row's arrow goes to: the far end's bone (for a joint, the first facing bone in 3D)
+  target( view ) {
+    const ids = view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ];
+    for ( const id of ids ) {
+      const part = this.partOf( id );
+      if ( part && contentPartId( part ) !== this.cardId ) return { id, part };
+    }
+    return null;
+  }
+
+  // a row whose far end is a thing with no 3D yet (a muscle, a nerve, a bone of another region)
+  notIn3d( view ) {
+    if ( view.rel.type === 'clinical' ) return false;
+    if ( view.rel.type === 'articulates_at' && view.side === 'a' ) return view.others.length > 0 && ! view.others.some( ( id ) => this.partOf( id ) );
+    const layer = this.index.entity( view.other ).layer;
+    if ( layer === 'joint' ) return false;
+    return ! this.partOf( view.other );
+  }
+
+  // ---- drawing ----
+  render( panel, part ) {
+    panel.replaceChildren();
+    if ( ! part ) return;
+    const id = this.cardId = contentPartId( part.id );
+    const lang = getLang();
+    const all = this.index.relationsFor( id, 'all' );
+    const views = this.depth === 'all' ? all : all.filter( ( view ) => view.rel.depth === 'core' );
+    const two = this.twoColumns();
+    const root = element( 'div', 'rel ' + ( two ? 'rel-two' : 'rel-one' ) );
+    root.dataset.card = id;
+    root.dataset.layout = two ? 'two' : 'one';
+    const left = element( 'div', 'rel-left' );
+    root.append( left );
+
+    const by = ( list, group ) => list.filter( ( view ) => view.group === group );
+    let current = this.open;
+    if ( two && ( ! current || ! by( views, current ).length ) ) current = RELATION_GROUPS.find( ( group ) => by( views, group ).length ) || current;
+    this.current = current;
+    if ( this.row && ! views.some( ( view ) => view.rel.id === this.row && view.group === current ) ) this.row = null;
+
+    left.append( this.tools( { core: all.filter( ( view ) => view.rel.depth === 'core' ).length, all: all.length } ) );
+    const regions = this.regionsLine( part );
+    if ( regions ) left.append( regions );
+    const legend = this.legend( id, current );
+    if ( legend ) left.append( legend );
+    const groups = element( 'div', 'rel-groups' );
+    left.append( groups );
+    for ( const group of RELATION_GROUPS ) {
+      const rows = by( views, group ), total = by( all, group ).length;
+      const box = element( 'div', 'rel-grp' );
+      box.dataset.group = group;
+      const isOpen = current === group && rows.length > 0;
+      if ( ! rows.length ) box.classList.add( 'empty' );
+      if ( isOpen ) box.classList.add( two ? 'cur' : 'open' );
+      const head = button( '', 'rel-grp-head', () => this.toggleGroup( group ) );
+      head.setAttribute( 'aria-expanded', String( isOpen ) );
+      head.disabled = ! rows.length;
+      const dot = element( 'span', 'rel-dot' );
+      dot.style.background = GROUP_DOT[ group ];
+      const chev = element( 'span', 'rel-chev' );
+      chev.setAttribute( 'aria-hidden', 'true' );
+      head.append( chev, dot, element( 'span', 'rel-grp-name', t( 'rel_group_' + group ) ) );
+      const more = ! total ? t( 'rel_later' ) : total > rows.length ? fill( t( 'rel_more_in_all' ), { n: total - rows.length } ) : '';
+      if ( more ) head.append( element( 'span', 'rel-more', more ) );
+      const count = element( 'span', 'rel-count', String( rows.length ) );
+      head.append( count );
+      box.append( head );
+      if ( isOpen && ! two ) box.append( this.rowList( rows, group ) );
+      groups.append( box );
+    }
+    if ( two ) {
+      const right = element( 'div', 'rel-right' );
+      const rows = current ? by( views, current ) : [];
+      if ( rows.length ) {
+        const title = element( 'p', 'rel-title' );
+        const dot = element( 'span', 'rel-dot' );
+        dot.style.background = GROUP_DOT[ current ];
+        title.append( dot, t( 'rel_group_' + current ) + ' · ' + rows.length );
+        right.append( title, this.rowList( rows, current ) );
+      }
+      root.append( right );
+    }
+    panel.append( root );
+    panel.lang = lang;
+  }
+
+  tools( counts ) {
+    const tools = element( 'div', 'rel-tools' );
+    const seg = element( 'div', 'seg rel-depth' );
+    seg.id = 'rel-depth';
+    seg.setAttribute( 'role', 'group' );
+    seg.setAttribute( 'aria-label', t( 'depth_label' ) );
+    for ( const value of [ 'core', 'all' ] ) {
+      const control = button( t( 'depth_' + value ) + ' · ' + counts[ value ], null, () => {
+        if ( this.depth === value ) return;
+        this.host.setSetting( 'depth', value );
+        this.host.refreshCard();
+        this.panel.querySelector( `#rel-depth [data-depth="${ value }"]` )?.focus( { preventScroll: true } );
+      } );
+      control.dataset.depth = value;
+      control.dataset.count = counts[ value ];
+      control.setAttribute( 'aria-pressed', String( this.depth === value ) );
+      seg.append( control );
+    }
+    const show = button( '', 'menu-toggle rel-onmodel', () => {
+      this.host.setSetting( 'relOnModel', ! this.onModel );
+      this.host.refreshCard();
+      $( 'rel-onmodel' )?.focus( { preventScroll: true } );
+    } );
+    show.id = 'rel-onmodel';
+    show.setAttribute( 'aria-pressed', String( this.onModel ) );
+    const sw = element( 'span', 'switch' );
+    sw.setAttribute( 'aria-hidden', 'true' );
+    show.append( element( 'span', null, t( 'rel_on_model' ) ), sw );
+    tools.append( seg, show );
+    return tools;
+  }
+
+  // The regions the bone takes part in: its main region, then the others (the card's "home" and
+  // "also" in cards.json; the parts tree lists a bone once, under its main region).
+  regionsLine( part ) {
+    const card = this.card?.content?.cardForPart( part.id, this.card.groups );
+    if ( ! card?.home ) return null;
+    const line = element( 'p', 'rel-regions' );
+    line.dataset.home = card.home;
+    line.dataset.also = ( card.also || [] ).join( ' ' );
+    // a region's name: the page's own word, else the region card's name (the skull's cranial, facial, teeth)
+    const regionName = ( id ) => {
+      const key = 'region_' + id, word = t( key );
+      if ( word !== key ) return word;
+      const names = this.card.content.cards.get( id )?.names;
+      return names?.[ getLang() ] || names?.en || id;
+    };
+    line.append( element( 'span', 'rel-region-home', fill( t( 'home_region' ), { region: regionName( card.home ) } ) ) );
+    for ( const id of card.also || [] ) {
+      const chip = element( 'span', 'rel-region', '+ ' + regionName( id ) );
+      chip.dataset.region = id;
+      line.append( ' ', chip );
+    }
+    return line;
+  }
+
+  // what the colours on the model mean (only while they are drawn)
+  legend( id, group ) {
+    if ( ! this.onModel || ( group !== 'joints' && group !== 'muscles' ) ) return null;
+    const rows = group === 'joints' ? ( this.joining( id ).size ? [ [ RELATION_COLOURS.joins, fill( t( 'rel_legend_joins' ), { name: this.entityName( id ) } ) ] ] : [] )
+      : this.landmarks ? [ [ RELATION_COLOURS.insertion, t( 'rel_legend_insertion' ) ], [ RELATION_COLOURS.origin, t( 'rel_legend_origin' ) ] ] : [];
+    if ( ! rows.length ) return null;
+    const legend = element( 'p', 'rel-legend' );
+    legend.dataset.legend = group;
+    for ( const [ colour, text ] of rows ) {
+      const item = element( 'span', 'rel-legend-item' );
+      const swatch = element( 'i' );
+      swatch.style.background = colour;
+      item.append( swatch, text );
+      legend.append( item );
+    }
+    return legend;
+  }
+
+  rowList( views, group ) {
+    const wrap = element( 'div', 'rel-list' );
+    const lists = group === 'muscles'
+      ? [ [ 'insertion', 'rel_insertions' ], [ 'origin', 'rel_origins' ], [ null, null ] ].map( ( [ type, label ] ) =>
+        [ type, label, views.filter( ( view ) => type ? view.rel.type === type : view.rel.type !== 'insertion' && view.rel.type !== 'origin' ) ] )
+      : [ [ null, null, views ] ];
+    for ( const [ type, label, rows ] of lists ) {
+      if ( ! rows.length ) continue;
+      if ( label ) {
+        const sub = element( 'p', 'rel-sub rel-sub-' + type, t( label ) + ' · ' + rows.length );
+        wrap.append( sub );
+      }
+      const list = element( 'ul', 'rel-rows' );
+      for ( const view of rows ) {
+        list.append( this.rowItem( view ) );
+        if ( view.rel.id === this.row ) {
+          const holder = element( 'li', 'rel-detail-holder' );
+          holder.append( this.detail( view ) );
+          list.append( holder );
+        }
+      }
+      wrap.append( list );
+    }
+    return wrap;
+  }
+
+  placeMark( id ) {
+    const place = element( 'span', 'rel-place' + ( this.hasRegion( id ) ? '' : ' notyet' ) );
+    place.dataset.place = id;
+    place.append( this.entityName( id ) );
+    return place;
+  }
+
+  rowItem( view ) {
+    const { rel } = view;
+    const lang = getLang();
+    const item = element( 'li', 'rel-row' + ( rel.id === this.row ? ' sel' : '' ) );
+    item.dataset.rel = rel.id;
+    item.dataset.type = rel.type;
+    item.dataset.depth = rel.depth;
+    item.dataset.other = view.other;
+    if ( view.place ) item.dataset.place = view.place;
+    const main = button( '', 'rel-row-main', () => this.selectRow( rel.id ) );
+    main.setAttribute( 'aria-expanded', String( rel.id === this.row ) );
+    const first = element( 'span', 'rel-row-name', this.title( view ) );
+    const mark = rel.type !== 'clinical' && this.draft( view.other );
+    if ( mark ) first.append( ' ', mark );
+    if ( this.index.tipsForView( view, lang, false ).length ) { first.append( ' ', bulb() ); item.dataset.tip = '1'; }
+    const badge = factBadge( rel.status );
+    if ( badge && rel.status === 'disputed' ) first.append( ' ', badge );
+    const second = element( 'span', 'rel-row-line' );
+    if ( rel.type === 'clinical' ) second.append( element( 'span', 'rel-row-phrase rel-clip', rel.text?.[ lang ] || rel.text?.en || '' ) );
+    else {
+      const phrase = this.phrase( view );
+      const places = view.places || ( view.place ? [ view.place ] : [] );
+      if ( phrase ) second.append( element( 'span', 'rel-row-phrase', phrase + ( places.length ? ' · ' : '' ) ) );
+      // one joint through several surfaces: one row that names them all
+      places.forEach( ( place, i ) => { if ( i ) second.append( ', ' ); second.append( this.placeMark( place ) ); } );
+    }
+    main.append( first, second );
+    item.append( main );
+    const target = this.target( view );
+    if ( target ) {
+      const name = this.entityName( this.index.boneOf( target.id ) );
+      const go = button( '→', 'rel-go', () => this.jump( view, target ) );
+      go.setAttribute( 'aria-label', fill( t( 'rel_go' ), { name } ) );
+      go.title = go.getAttribute( 'aria-label' );
+      go.dataset.to = target.part;
+      item.append( go );
+    } else if ( this.notIn3d( view ) ) {
+      item.dataset.no3d = '1';
+      item.append( element( 'span', 'rel-no3d', t( 'rel_no3d' ) ) );
+    }
+    return item;
+  }
+
+  sentence( fact, id, status, text ) {
+    const line = element( 'p', 'rel-sentence', text );
+    if ( id ) line.dataset.factId = id;
+    line.dataset.factStatus = status;
+    const badge = factBadge( status );
+    if ( badge ) line.append( ' ', badge );
+    return line;
+  }
+
+  detail( view ) {
+    const { rel } = view;
+    const lang = getLang(), other = lang === 'vi' ? 'en' : 'vi';
+    const box = element( 'div', 'rel-detail' );
+    box.dataset.rel = rel.id;
+    if ( rel.type !== 'clinical' ) {
+      const head = element( 'h3', null, this.title( view ) );
+      const alt = element( 'p', 'muted rel-alt', this.title( view, other ) );
+      alt.lang = other;
+      box.append( head, alt );
+    }
+    const facts = element( 'dl', 'rel-kv' );
+    const pair = ( key, value ) => { if ( value ) facts.append( element( 'dt', null, t( key ) ), element( 'dd', null, value ) ); };
+    const places = view.places?.length ? view.places : [ view.place || view.own ];
+    pair( 'rel_where', places.map( ( id ) => this.entityName( id ) ).join( ', ' ) );
+    const ends = [];
+    const jumps = new Map();
+    const note = ( id ) => { const part = this.partOf( id ); if ( part && contentPartId( part ) !== this.cardId && ! jumps.has( part ) ) jumps.set( part, id ); };
+    if ( rel.type === 'articulates_at' && view.side === 'a' ) for ( const id of view.others ) note( id );
+    else if ( rel.type !== 'clinical' ) {
+      note( view.other );
+      // the hub's other ends: a muscle's origin when this is its insertion, a ligament's far end
+      for ( const sibling of this.index.siblings( view ) ) {
+        if ( this.depth !== 'all' && sibling.depth !== 'core' ) continue;
+        const end = sibling.a === view.other ? sibling.b : sibling.a;
+        const kind = this.index.types[ sibling.type ]?.[ sibling.a === view.other ? 'phrase_b' : 'phrase_a' ]?.[ lang ] || '';
+        const label = kind.replace( /\{\w+\}/g, '' ).replace( /\s+/g, ' ' ).replace( /[:\s]+$/, '' ).trim();
+        const text = ( label ? label + ': ' : '' ) + this.boneLabelReverse( end );
+        if ( ! ends.includes( text ) ) ends.push( text );
+        note( end );
+      }
+    }
+    pair( 'rel_other_end', ends.join( '; ' ) );
+    if ( rel.action?.[ lang ] ) pair( 'rel_action', rel.action[ lang ] );
+    if ( facts.childNodes.length ) box.append( facts );
+    // the checked sentences of every stored row this one stands for, each once (by fact, else by text)
+    const said = new Set();
+    const say = ( fact, id, status, text ) => {
+      const key = id || text;
+      if ( ! text || said.has( key ) ) return;
+      said.add( key );
+      box.append( this.sentence( fact, id, status, text ) );
+    };
+    for ( const one of view.rels || [ rel ] ) {
+      say( null, one.fact || null, one.status, one.text?.[ lang ] || one.text?.en || '' );
+      for ( const id of one.more_facts || [] ) {
+        const fact = this.index.facts.get( id );
+        if ( ! fact || ( fact.status !== 'cross_checked' && fact.status !== 'disputed' ) ) continue;
+        if ( this.depth !== 'all' && fact.depth !== 'core' ) continue;
+        say( fact, id, fact.status, fact.text?.[ lang ] || fact.text?.en || '' );
+      }
+    }
+    const crude = this.app.state.crude;
+    const tip = tipBox( {
+      key: 'rel:' + rel.id, partId: null, facts: this.index.facts,
+      tips: this.index.tipsForView( view, lang, crude !== false ), all: this.index.tipsForView( view, lang, true ),
+      crude, crudeId: 'rel-crude', sources: this.index.sources, className: 'rel-tip',
+      onCrude: () => {
+        this.host.setSetting( 'crude', this.app.state.crude === false );
+        this.host.refreshCard();
+        $( 'rel-crude' )?.focus( { preventScroll: true } );
+      },
+      onLayout: () => this.host.layout?.( false, false ),
+    } );
+    if ( tip ) box.append( tip );
+    const actions = element( 'div', 'rel-actions' );
+    if ( this.hasRegion( view.place ) ) {
+      const show = button( fill( t( 'rel_show_place' ), { name: this.entityName( view.place ) } ), 'rel-action primary', () => this.lightPlace( view.place, true ) );
+      show.dataset.show = view.place;
+      actions.append( show );
+    }
+    for ( const [ part, id ] of jumps ) {
+      const name = capital( this.entityName( this.index.boneOf( id ) ), lang );
+      const key = rel.type === 'articulates_at' || rel.type === 'clinical' ? 'rel_jump' : 'rel_jump_other';
+      const go = button( fill( t( key ), { name } ), 'rel-action rel-jump', () => this.jump( view, { id, part } ) );
+      go.dataset.to = part;
+      actions.append( go );
+    }
+    if ( actions.childNodes.length ) box.append( actions );
+    return box;
+  }
+
+  // "mặt ngoài ... (xương chậu)": a far end is named with its bone after it
+  boneLabelReverse( id ) {
+    const bone = this.index.boneOf( id );
+    return bone && bone !== id ? this.entityName( id ) + ' (' + this.entityName( bone ) + ')' : this.entityName( id );
+  }
+
+  // the Overview's one line: "Liên quan: 3 khớp · 8 cơ · 5 dây chằng →"
+  summary( part, depth ) {
+    const counts = this.index.counts( contentPartId( part.id ), depth );
+    if ( ! counts.total ) return null;
+    const lang = getLang();
+    const layers = new Map( ( this.index.layers || [] ).map( ( layer ) => [ layer.id, layer ] ) );
+    const bits = [];
+    for ( const group of RELATION_GROUPS ) {
+      if ( ! counts[ group ] ) continue;
+      const word = ( layers.get( LAYER_OF_GROUP[ group ] )?.[ lang ] || t( 'rel_group_' + group ) ).toLocaleLowerCase( lang );
+      bits.push( lang === 'vi' ? counts[ group ] + ' ' + word : word + ' ' + counts[ group ] );
+    }
+    const line = button( '', 'rel-summary', () => this.showTab() );
+    line.id = 'relations-summary';
+    line.dataset.total = counts.total;
+    line.append( element( 'b', null, t( 'tab_relations' ) + ': ' ), bits.join( ' · ' ) + ' →' );
+    return line;
+  }
+
+  // ---- actions ----
+  toggleGroup( group ) {
+    const two = this.twoColumns();
+    this.open = ! two && this.current === group ? null : group;
+    this.row = null;
+    this.host.refreshCard();
+    this.panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-grp-head` )?.focus( { preventScroll: true } );
+    this.host.layout?.( false, false );
+  }
+
+  selectRow( id ) {
+    this.row = this.row === id ? null : id;
+    this.host.refreshCard();
+    const item = this.rowNode( this.row || id );
+    item?.querySelector( '.rel-row-main' )?.focus( { preventScroll: true } );
+    if ( this.row && item?.dataset.place ) this.lightPlace( item.dataset.place, false );
+    this.host.layout?.( false, false );
+  }
+
+  rowNode( id ) {
+    return [ ...this.panel.querySelectorAll( '.rel-row' ) ].find( ( node ) => node.dataset.rel === id ) || null;
+  }
+
+  // turn the bone so the place faces the user (the region itself is lit by sync)
+  lightPlace( id, always ) {
+    const lm = this.landmarks;
+    if ( ! lm || ! this.hasRegion( id ) ) return false;
+    this.sync();
+    const pose = lm.pins.focusPose( id );
+    if ( pose && ( always || ! matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) {
+      this.viewer.focusId = null;
+      this.viewer.flyTo( pose, matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 0 : 350 );
+    }
+    return true;
+  }
+
+  // the state a "back" returns to
+  snapshot() { return { open: this.open, row: this.row, shown: this.shown() }; }
+
+  restore( state ) {
+    this.open = state?.open || null;
+    this.row = state?.row || null;
+    this.lastPart = this.viewer.selected;
+    if ( state?.shown ) this.showTab();
+    this.host.refreshCard();
+    this.rowNode( this.row )?.scrollIntoView( { block: 'nearest' } );
+  }
+
+  // go to the other part and open its Relations tab on the matching row
+  jump( view, target ) {
+    const from = this.cardId;
+    if ( ! this.host.jumpTo( target.part ) ) return false;
+    const id = contentPartId( target.part );
+    const rows = this.index.relationsFor( id, 'all' );
+    const hub = view.rel.type === 'articulates_at' ? view.rel.b : view.other;
+    const facing = ( row ) => ( row.side === 'a' ? row.others : [ row.rel.a ] ).some( ( end ) => this.index.chain( end ).includes( from ) );
+    const match = rows.find( ( row ) => row.rel.id === view.rel.id && row.own !== view.own )
+      || rows.find( ( row ) => ( row.other === hub || row.rel.b === hub ) && row.own === target.id && facing( row ) )
+      || rows.find( ( row ) => ( row.other === hub || row.rel.b === hub ) && facing( row ) )
+      || rows.find( ( row ) => row.other === hub || row.rel.b === hub ) || null;
+    this.lastPart = this.viewer.selected;
+    this.open = match ? match.group : view.group;
+    this.row = match ? match.rel.id : null;
+    if ( match && match.rel.depth !== 'core' && this.depth !== 'all' ) this.host.setSetting( 'depth', 'all' );
+    this.showTab();
+    this.host.refreshCard();
+    const node = this.rowNode( this.row );
+    node?.scrollIntoView( { block: 'nearest' } );
+    node?.querySelector( '.rel-row-main' )?.focus( { preventScroll: true } );
+    this.sync();
+    return true;
+  }
+
+  // the model parts that share a joint with this card
+  joining( id ) {
+    const out = new Map();
+    for ( const bone of this.index.articulating( id, this.depth ) ) {
+      const part = modelPartId( bone, this.viewer.parts );
+      if ( part && part !== this.viewer.selected ) out.set( part, RELATION_COLOURS.joins );
+    }
+    return out;
+  }
+
+  // Draw the open group on the model: the joining bones tinted, the attachment sites painted by
+  // kind; the open row's place is always lit. Runs when something changed, never per frame.
+  sync() {
+    const part = this.shown() ? this.viewer.selected : null;
+    let tints = null, paint = null;
+    if ( part ) {
+      const id = contentPartId( part );
+      const views = this.index.relationsFor( id, this.depth );
+      const open = views.find( ( view ) => view.rel.id === this.row && view.group === this.current );
+      const place = open && this.hasRegion( open.place ) ? open.place : null;
+      if ( this.onModel && this.current === 'joints' ) tints = this.joining( id );
+      if ( this.onModel && this.current === 'muscles' && this.landmarks ) {
+        const kinds = new Map();
+        for ( const view of views ) {
+          if ( view.group !== 'muscles' || ! this.hasRegion( view.place ) ) continue;
+          if ( view.rel.type !== 'origin' && view.rel.type !== 'insertion' ) continue;
+          const had = kinds.get( view.place );
+          kinds.set( view.place, had && had !== view.rel.type ? 'both' : view.rel.type );
+        }
+        if ( kinds.size ) {
+          const colours = new Map( [ ...kinds ].map( ( [ key, kind ] ) => [ key, RELATION_COLOURS[ kind ] ] ) );
+          const ids = [ ...kinds.keys() ];
+          if ( place && ! kinds.has( place ) ) ids.push( place );
+          paint = { part, ids, colours, selected: place, kinds };
+        }
+      }
+      if ( ! paint && place ) paint = { part, ids: [ place ], colours: null, selected: place, kinds: null };
+    }
+    const key = JSON.stringify( [ part, tints ? [ ...tints.keys() ] : null, paint ? [ paint.ids, paint.selected, paint.colours ? [ ...paint.colours.values() ] : null ] : null ] );
+    if ( key === this.painted ) return;
+    this.painted = key;
+    this.viewer.setTints( tints );
+    this.paint = paint;
+    const lm = this.landmarks;
+    if ( lm ) { lm.relationPaint = paint; lm.sync(); }
+  }
+}
+
+// a label in a given language (a row's title is also drawn in the other language)
+function textOf( key, lang ) {
+  return textIn( key, lang ) || t( key );
+}

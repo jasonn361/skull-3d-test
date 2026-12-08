@@ -1,17 +1,16 @@
 // Start-up and wiring between the 3D view and the page controls.
 import { Viewer, THREE } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, fill } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
-import { loadTips } from './tips.js';
 import { DetailGovernor } from './detail.js';
 import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guard.js';
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
 import { SECTIONS, chooseSection } from './sections.js';
-import { loadSectionContent } from './content.js';
+import { loadRelations, loadSectionContent } from './content.js';
 import { SectionCard } from './card.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
@@ -163,6 +162,7 @@ let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
 let tree, menu, sectionMenu, sectionCard, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
 let railArrows = null; // the spread's arrows (js/rails.js)
+let treeLayers = null; // content/layers.json: null = not asked for, undefined = on its way
 let treeBuilds = 0; // how many times its rows were built (the self-test reads it: once on a plain visit)
 const results = [];
 const featureHandles = [];
@@ -218,8 +218,6 @@ async function start() {
   const featureLoads = ( section.featureModules || [] ).map( ( url ) => import( url )
     .then( ( module ) => module.prepareFeature( section ) )
     .catch( ( error ) => { console.warn( 'study feature not loaded:', error.message ); } ) );
-  // memory tips: fetched alongside, never waited for (the page works without them)
-  const tipsLoad = section.tipsUrl && ! section.cardsUrl ? loadTips( section.tipsUrl ) : Promise.resolve( null );
   // the parts tree: fetched before the manifest is awaited, never waited for. Its rows are built
   // once, when the file arrives; only when the tree is needed before that (the drawer opens), or
   // when the file fails, one flat group per class is built instead (see needTree)
@@ -239,12 +237,6 @@ async function start() {
   wireSectionControls();
   if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets() } );
   syncControls();
-  const tipsReady = tipsLoad.then( ( d ) => {
-    if ( ! d ) return null;
-    refreshTree();
-    if ( viewer?.selected ) { onSelect( viewer.selected, true ); if ( drawerOpen() ) tree.scrollTo( viewer.selected ); }
-    return d;
-  } );
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
@@ -280,11 +272,14 @@ async function start() {
       queueMicrotask( () => loadSectionContent( section ).then( ( content ) => {
         sectionCard.content = content;
         onSelect( viewer.selected, true );
+        refreshTree(); // the intro lines of the Parts panel come from the cards
         if ( tree && $( 'parts-search' ).value ) tree.setFilter( $( 'parts-search' ).value );
         resolve( content );
       }, ( error ) => { console.warn( 'study content not loaded:', error.message ); resolve( null ); } ) );
     } );
   } ) : Promise.resolve( null );
+  // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
+  const tipsReady = contentReady;
   const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
     setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE,
     topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
@@ -351,13 +346,31 @@ async function start() {
   syncViewMark( viewer.viewName() );
   applyDetail( 'start' );
 
+  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo,
+    layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
+    revealCard: () => {
+      if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
+      else if ( ! isWide() && cardState.sheet === 'peek' ) sheetTo( 'half' );
+    } };
+  // Relations ("Liên quan"): a section that content/packs.json lists gets the tab. The list is
+  // asked for after the first frame and the feature's code only when the section is listed, so
+  // a section without a pack downloads one small file and nothing else.
+  app.relationsReady = ( async () => {
+    try {
+      if ( ! viewer.firstFrameAt ) await new Promise( ( resolve ) => viewer.on( 'firstframe', resolve ) );
+      const content = await contentReady;
+      if ( SELFTEST && params.get( 'packs' ) ) section.packsUrl = 'test-assets/' + params.get( 'packs' ).replace( /[^\w-]/g, '' ) + '/packs.json';
+      const index = await loadRelations( section, { content, parts: manifest.parts } );
+      if ( ! index ) return null;
+      await app.featuresReady;
+      const { mountRelations } = await import( './feat_relations.js' );
+      const feature = mountRelations( app, host, index );
+      featureHandles.push( feature );
+      feature.sync();
+      return feature;
+    } catch ( error ) { console.warn( 'relations not loaded:', error.message ); return null; }
+  } )();
   if ( featureLoads.length ) {
-    const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart,
-      layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
-      revealCard: () => {
-        if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
-        else if ( ! isWide() && cardState.sheet === 'peek' ) sheetTo( 'half' );
-      } };
     app.featuresReady = Promise.all( featureLoads.map( async ( load ) => {
       try {
         const mount = await load;
@@ -837,14 +850,6 @@ function wireControls() {
     if ( ! drawerOpen() ) setPartsOpen( true );
     if ( viewer.selected ) tree.scrollTo( viewer.selected );
   } );
-  // memory tip: More / Less; the choice carries over to the next part (and is saved)
-  $( 'card-tip-toggle' ).addEventListener( 'click', () => {
-    state.tipOpen = ! state.tipOpen;
-    save( 'tipOpen' );
-    ui.renderCardTip( manifest.parts.find( ( p ) => p.id === viewer.selected ), state.tipOpen );
-    updateInsets();
-    if ( drawerOpen() && viewer.selected ) tree.scrollTo( viewer.selected ); // the drawer may have become shorter
-  } );
   wireDrawer();
   $( 'btn-speed' ).addEventListener( 'click', () => { menu.close(); setSpeedOpen( $( 'speed' ).hidden ); } );
   // Reload: a row of the Display menu always; a round button in the top bar when the page runs
@@ -959,15 +964,22 @@ function buildTree( data ) {
   if ( ! tree ) {
     tree = new PartsTree( { root: $( 'parts-tree' ), none: $( 'parts-none' ), manifest, viewer: () => viewer,
       onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
-      content: () => sectionCard?.content, depth: () => state.depth, onCard: openGroupCard,
+      content: () => sectionCard?.content, depth: () => state.depth, onCard: openGroupCard, layers: () => treeLayers,
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
-      },
-      onTip: () => { if ( viewer?.selected ) tree.scrollTo( viewer.selected ); } } );
+      } } );
   }
   const saved = state.open[ checked.section ];
   tree.build( checked, Array.isArray( saved ) ? saved.slice() : [] );
   treeBuilds ++;
+  // the layer headings' names: asked for only when a region shows two layers or more
+  if ( treeLayers === null && [ ...tree.groups.values() ].some( ( g ) => g.node.kind === 'layer' ) ) {
+    treeLayers = undefined;
+    fetch( section.layersUrl || 'content/layers.json', { cache: 'no-cache' } )
+      .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
+      .then( ( d ) => { treeLayers = Array.isArray( d?.layers ) ? d.layers : []; refreshTree(); } )
+      .catch( ( e ) => { console.warn( 'layer names not loaded:', e && e.message ); treeLayers = []; } );
+  }
   if ( viewer?.selected ) tree.reveal( viewer.selected, drawerOpen() );
   refreshTree();
   return tree.data;
@@ -1120,8 +1132,53 @@ function selectPart( id, { transient = false } = {} ) {
   return true;
 }
 
-function openGroupCard( id ) {
-  if ( ! sectionCard?.openGroup( id, manifest, state ) ) return;
+// ---- Relations: a jump to another part keeps the way back (up to five steps). The back button
+// sits at the top of the card; any other choice of a part forgets the way back. ----
+const navStack = [];
+let jumping = false;
+function relationsFeature() { return featureHandles.find( ( feature ) => feature.snapshot && feature.restore ) || null; }
+function jumpTo( id ) {
+  const from = viewer.selected;
+  if ( ! viewer.parts.has( id ) || ! from || from === id ) return false;
+  navStack.push( { part: from, tab: sectionCard?.active || null, state: relationsFeature()?.snapshot() || null } );
+  while ( navStack.length > 5 ) navStack.shift();
+  jumping = true;
+  try { if ( selectPart( id ) ) viewer.focusPart( id ); } finally { jumping = false; }
+  syncBack();
+  return true;
+}
+function goBack() {
+  const step = navStack.pop();
+  if ( ! step ) return;
+  jumping = true;
+  try { if ( selectPart( step.part ) ) viewer.focusPart( step.part ); } finally { jumping = false; }
+  if ( step.tab && step.tab !== 'relations' ) sectionCard?.showTab( step.tab );
+  if ( step.state ) relationsFeature()?.restore( step.state );
+  syncBack();
+  $( 'card-back' )?.focus( { preventScroll: true } );
+  if ( ! navStack.length ) $( 'card-close' ).focus( { preventScroll: true } );
+}
+function syncBack() {
+  let back = $( 'card-back' );
+  const step = navStack[ navStack.length - 1 ];
+  if ( ! step ) { if ( back && ! back.hidden ) { back.hidden = true; updateInsets(); } return; }
+  if ( ! back ) {
+    back = document.createElement( 'button' );
+    back.type = 'button';
+    back.id = 'card-back';
+    back.addEventListener( 'click', goBack );
+    $( 'card' ).querySelector( '.card-head' ).before( back );
+  }
+  const text = fill( t( 'rel_back' ), { name: nameOf( viewer.parts.get( step.part )?.def ) } );
+  if ( back.textContent !== text ) back.textContent = text;
+  back.dataset.to = step.part;
+  if ( back.hidden ) { back.hidden = false; updateInsets(); }
+}
+
+// the card of a region or a group (the intro line of the Parts panel); names: the row's own
+// names, for a card that carries none (a region's)
+function openGroupCard( id, names ) {
+  if ( ! sectionCard?.openGroup( id, manifest, state, names ) ) return;
   cardSelected();
   updateInsets();
 }
@@ -1151,7 +1208,10 @@ function onSelect( id, quiet ) {
     if ( ! quiet ) sectionCard.closeGroup();
     const side = viewer.studySide === 'left' ? 'L' : viewer.studySide === 'right' ? 'R' : part?.side;
     sectionCard.render( manifest, part, state, side );
-  } else ui.renderCard( manifest, part, state.tipOpen );
+  } else ui.renderCard( manifest, part );
+  for ( const feature of featureHandles ) feature.afterCard?.( part );
+  if ( ! quiet && ! jumping && navStack.length ) navStack.length = 0;
+  syncBack();
   if ( ! quiet ) {
     rememberSelection( id );
     if ( id ) cardSelected();
@@ -1776,7 +1836,7 @@ function applyViewPresets() {
     const region = params.get( 'region' );
     if ( region ) treeReady.then( () => {
       const group = tree?.groups.get( region );
-      if ( group?.node.region && ! viewer.selected ) viewer.frameRegion( group.parts, 0 );
+      if ( group?.node.kind === 'region' && ! viewer.selected ) viewer.frameRegion( group.parts, 0 );
     } );
     const zoom = Number( params.get( 'zoom' ) );
     const pan = ( params.get( 'pan' ) || '' ).split( ',' ).map( Number );

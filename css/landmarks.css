@@ -150,12 +150,14 @@
   outline-color: var(--on-text);
 }
 
-/* The landmark chevron replaces the extra inset of the bone's colour swatch. */
-#parts-tree .landmark-tree-toggle:not([hidden]) + .dot { margin-left: 0; }
-
+/* A landmark row of the Parts panel has the panel's one row form (css/app.css): the empty
+   chevron slot, the landmark's mark where a part has its dot, the two names. */
 #parts-tree .landmark-tree-row {
-  padding-left: calc(var(--lv, 0) * 16px + 8px);
+  gap: 0;
+  padding: 0 10px 0 calc(var(--lv, 0) * 12px);
 }
+
+#parts-tree .landmark-tree-row .landmark-icon { margin: 0 6px 0 -3px; }
 
 #parts-tree .landmark-tree-row::before { content: none; }
 

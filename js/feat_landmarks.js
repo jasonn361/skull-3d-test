@@ -79,6 +79,7 @@ class LandmarkFeature {
     }
     this.active = null;
     this.addressed = null;
+    this.relationPaint = null;
     this.noticed = false;
     this.provider = ( row ) => this.treeRows( row );
     this.pins = new LandmarkPins( this.viewer, [ ...this.byId.values() ] );
@@ -170,6 +171,13 @@ class LandmarkFeature {
     // The selected bone wears the regions of every landmark the depth allows (Display: Show
     // landmarks, or its Landmarks tab open); with both off, only the landmark that is open.
     const part = this.viewer.selected;
+    // while the Relations tab is shown it says what is painted: the attachment sites by kind,
+    // or the one place of its open row (app.relations sets relationPaint and calls sync)
+    const paint = this.relationPaint;
+    if ( paint && paint.part === part ) {
+      this.regions.setDisplay( { part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours } );
+      return;
+    }
     const own = part && this.byPart.get( part ) || [];
     const ids = global || visible ? own.filter( ( entry ) => this.entitled( entry ) ).map( ( entry ) => entry.id )
       : own.filter( ( entry ) => entry.id === this.active ).map( ( entry ) => entry.id );
@@ -276,9 +284,9 @@ class LandmarkFeature {
     }
   }
 
-  treeRows( { part, region, home } ) {
+  // the rows under a bone in the Parts panel (a part has one row there, so all its landmarks)
+  treeRows( { part } ) {
     return this.sorted( this.byPart.get( part ) || [] )
-      .filter( ( entry ) => home || entry.card.regions.includes( region ) )
       .map( ( entry ) => ( {
         id: entry.id, kind: entry.kind, names: entry.card.names,
         visible: () => this.entitled( entry ),
@@ -286,6 +294,17 @@ class LandmarkFeature {
         pick: () => this.select( entry.id, { source: 'tree' } ),
         render: ( button ) => {
           this.fillRow( button, entry, 'landmark-tree-row' );
+          // the panel's one row form: the name with the other language small under it
+          const names = button.lastElementChild, name = element( 'span', 'nm' );
+          const second = getLang() === 'vi' ? 'en' : 'vi';
+          name.append( ...names.childNodes );
+          names.className = 'names';
+          names.append( name );
+          if ( entry.card.names[ second ] ) {
+            const sub = element( 'span', 'sub', entry.card.names[ second ] );
+            sub.lang = second;
+            names.append( sub );
+          }
           button.setAttribute( 'aria-current', String( this.active === entry.id ) );
         },
       } ) );

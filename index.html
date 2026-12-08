@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
-<meta name="skull-version" content="2026-12-07.18">
+<meta name="skull-version" content="2026-12-08.3">
 <link rel="icon" href="data:,">
 <meta name="format-detection" content="telephone=no">
 <title>Xương đầu mặt</title>
-<link rel="stylesheet" href="css/app.css?v=2026-12-07.18">
+<link rel="stylesheet" href="css/app.css?v=2026-12-08.3">
 <!-- the import map must come before any module load, modulepreload included -->
 <script type="importmap">
 {
@@ -17,34 +17,37 @@
     "three": "./vendor/three/build/three.module.js",
     "three/addons/": "./vendor/three/addons/",
     "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js",
-    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-07.18",
-    "./js/card.js": "./js/card.js?v=2026-12-07.18",
-    "./js/cases_landmarks.js": "./js/cases_landmarks.js?v=2026-12-07.18",
-    "./js/cases_sections.js": "./js/cases_sections.js?v=2026-12-07.18",
-    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-07.18",
-    "./js/content.js": "./js/content.js?v=2026-12-07.18",
-    "./js/detail.js": "./js/detail.js?v=2026-12-07.18",
-    "./js/feat_landmarks.js": "./js/feat_landmarks.js?v=2026-12-07.18",
-    "./js/guard.js": "./js/guard.js?v=2026-12-07.18",
-    "./js/i18n.js": "./js/i18n.js?v=2026-12-07.18",
-    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-07.18",
-    "./js/main.js": "./js/main.js?v=2026-12-07.18",
-    "./js/menu.js": "./js/menu.js?v=2026-12-07.18",
-    "./js/pins.js": "./js/pins.js?v=2026-12-07.18",
-    "./js/questions.js": "./js/questions.js?v=2026-12-07.18",
-    "./js/regions.js": "./js/regions.js?v=2026-12-07.18",
-    "./js/rails.js": "./js/rails.js?v=2026-12-07.18",
-    "./js/review.js": "./js/review.js?v=2026-12-07.18",
-    "./js/sections.js": "./js/sections.js?v=2026-12-07.18",
-    "./js/selftest.js": "./js/selftest.js?v=2026-12-07.18",
-    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-07.18",
-    "./js/spread.js": "./js/spread.js?v=2026-12-07.18",
-    "./js/store.js": "./js/store.js?v=2026-12-07.18",
-    "./js/tips.js": "./js/tips.js?v=2026-12-07.18",
-    "./js/tips_view.js": "./js/tips_view.js?v=2026-12-07.18",
-    "./js/tree.js": "./js/tree.js?v=2026-12-07.18",
-    "./js/ui.js": "./js/ui.js?v=2026-12-07.18",
-    "./js/viewer.js": "./js/viewer.js?v=2026-12-07.18"
+    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-08.3",
+    "./js/card.js": "./js/card.js?v=2026-12-08.3",
+    "./js/cases_landmarks.js": "./js/cases_landmarks.js?v=2026-12-08.3",
+    "./js/cases_parts.js": "./js/cases_parts.js?v=2026-12-08.3",
+    "./js/cases_relations.js": "./js/cases_relations.js?v=2026-12-08.3",
+    "./js/cases_sections.js": "./js/cases_sections.js?v=2026-12-08.3",
+    "./js/cases_spread_leg.js": "./js/cases_spread_leg.js?v=2026-12-08.3",
+    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-08.3",
+    "./js/content.js": "./js/content.js?v=2026-12-08.3",
+    "./js/detail.js": "./js/detail.js?v=2026-12-08.3",
+    "./js/feat_landmarks.js": "./js/feat_landmarks.js?v=2026-12-08.3",
+    "./js/feat_relations.js": "./js/feat_relations.js?v=2026-12-08.3",
+    "./js/guard.js": "./js/guard.js?v=2026-12-08.3",
+    "./js/i18n.js": "./js/i18n.js?v=2026-12-08.3",
+    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-08.3",
+    "./js/main.js": "./js/main.js?v=2026-12-08.3",
+    "./js/menu.js": "./js/menu.js?v=2026-12-08.3",
+    "./js/pins.js": "./js/pins.js?v=2026-12-08.3",
+    "./js/questions.js": "./js/questions.js?v=2026-12-08.3",
+    "./js/regions.js": "./js/regions.js?v=2026-12-08.3",
+    "./js/rails.js": "./js/rails.js?v=2026-12-08.3",
+    "./js/review.js": "./js/review.js?v=2026-12-08.3",
+    "./js/sections.js": "./js/sections.js?v=2026-12-08.3",
+    "./js/selftest.js": "./js/selftest.js?v=2026-12-08.3",
+    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-08.3",
+    "./js/spread.js": "./js/spread.js?v=2026-12-08.3",
+    "./js/store.js": "./js/store.js?v=2026-12-08.3",
+    "./js/tips_view.js": "./js/tips_view.js?v=2026-12-08.3",
+    "./js/tree.js": "./js/tree.js?v=2026-12-08.3",
+    "./js/ui.js": "./js/ui.js?v=2026-12-08.3",
+    "./js/viewer.js": "./js/viewer.js?v=2026-12-08.3"
   }
 }
 </script>
@@ -54,17 +57,16 @@
 <link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="vendor/three-mesh-bvh/index.module.js">
-<link rel="modulepreload" href="js/main.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/viewer.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/cel-material.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/ui.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/i18n.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/tips.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/detail.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/guard.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/tree.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/menu.js?v=2026-12-07.18">
-<link rel="modulepreload" href="js/sections.js?v=2026-12-07.18">
+<link rel="modulepreload" href="js/main.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/viewer.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/cel-material.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/ui.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/i18n.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/detail.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/guard.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/tree.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/menu.js?v=2026-12-08.3">
+<link rel="modulepreload" href="js/sections.js?v=2026-12-08.3">
 <script>
 // Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
 // missing or the module code does not start in time; also starts the downloads early.
@@ -286,7 +288,7 @@
   }
 })();
 </script>
-<script type="module" src="js/main.js?v=2026-12-07.18"></script>
+<script type="module" src="js/main.js?v=2026-12-08.3"></script>
 </head>
 <body>
 <div id="app">
@@ -381,7 +383,7 @@
       <div class="search">
         <label for="parts-search" class="sr-only" data-t="search_label">Tìm một phần</label>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></svg>
-        <input id="parts-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-t-ph="search_placeholder" placeholder="Tìm tên hoặc số răng">
+        <input id="parts-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-t-ph="search_placeholder" placeholder="Tìm tên hoặc số">
         <button type="button" id="search-clear" class="icon" hidden data-t-aria="search_clear"><span aria-hidden="true">&#x2715;</span></button>
       </div>
     </div>
@@ -403,9 +405,6 @@
       <dl id="card-facts"></dl>
       <div id="card-tip" class="tip" hidden>
         <p class="tip-label"><svg class="bulb" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2a7 7 0 0 0-4.1 12.7c.7.5 1.1 1.2 1.1 2v.6h6v-.6c0-.8.4-1.5 1.1-2A7 7 0 0 0 12 2.2z"/><path fill="currentColor" d="M9.2 18.8h5.6v1.3a1.3 1.3 0 0 1-1.3 1.3h-3a1.3 1.3 0 0 1-1.3-1.3z" opacity="0.75"/></svg><span id="card-tip-label"></span></p>
-        <p id="card-tip-hook" class="tip-hook"></p>
-        <button type="button" id="card-tip-toggle" class="tip-toggle" aria-expanded="false" aria-controls="card-tip-text"><span class="tip-toggle-text"></span><span class="chev" aria-hidden="true"></span></button>
-        <p id="card-tip-text" class="tip-more" hidden></p>
       </div>
     </div>
     <div class="card-actions">

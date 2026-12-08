@@ -873,6 +873,26 @@ export class Viewer {
   // is drawn as every part is (no amber outline, no see-through overlay).
   _isPlain() { return !! this.selected && this.selected === this._soloPart(); }
 
+  // Tint a set of parts (Relations: the bones that join the selected one). tints: a Map of part
+  // id -> colour, or null to clear. The tones are worked out once per colour; nothing runs per frame.
+  setTints( tints ) {
+    const next = tints && tints.size ? new Map() : null;
+    if ( next ) {
+      this._tintTones = this._tintTones || new Map();
+      for ( const [ id, colour ] of tints ) {
+        if ( ! this.parts.has( id ) ) continue;
+        if ( ! this._tintTones.has( colour ) ) this._tintTones.set( colour, deriveTones( colour, { cavity: CODED_CAVITY } ) );
+        next.set( id, this._tintTones.get( colour ) );
+      }
+    }
+    const key = ( map ) => map ? [ ...map ].map( ( [ id, tone ] ) => id + ':' + tone.base.getHexString() ).sort().join() : '';
+    if ( key( next ) === key( this._tints ) ) return;
+    this._tints = next && next.size ? next : null;
+    this.tinted = this._tints ? [ ...this._tints.keys() ] : [];
+    this.applyColours();
+    this.requestRender();
+  }
+
   applyColours() {
     this._plain = this._isPlain();
     // outline: 2 CSS px at pixel ratio 1, 1.75 on high-density screens (never under 1.5)
@@ -880,7 +900,7 @@ export class Viewer {
     for ( const [ id, p ] of this.parts ) {
       const sel = id === this.selected && ! this._plain;
       // every part in its own colours, the selected one too (the outline marks it)
-      const src = this.lookMode === 'coded' ? p.coded : p.natural;
+      const src = this._tints?.get( id ) || ( this.lookMode === 'coded' ? p.coded : p.natural );
       const u = p.mat.uniforms;
       u.uBase.value.copy( src.base );
       u.uMid.value.copy( src.mid );
@@ -1491,7 +1511,7 @@ export class Viewer {
       was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
       if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
     }
-    const r = W.planFrom( id, pos, a.applied.has( id ) );
+    const r = W.planFrom( id, pos, a.applied.has( id ), new Set( a.handAt.keys() ) ); // her hand moves stay put
     a.applied.add( id );
     a.computeMs = r.ms;
     a.plan = Object.assign( {}, r.base, { rails: r.rails, left: r.left, from: true, fell: r.fell, more: r.rounds } );

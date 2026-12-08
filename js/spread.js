@@ -197,7 +197,8 @@ for ( let x = - 1; x <= 1; x ++ ) for ( let y = - 1; y <= 1; y ++ ) for ( let z 
 // data: the region's own description, or null. All of it is optional:
 //   { midline: { axis: 'x' | 'y' | 'z', at: number },      the plane of symmetry
 //     groups: [ { base: id, members: [ id, ... ] } ],        parts that move as one unit
-//     out: { id: [ x, y, z ] } }                             a part's own way out (a direction)
+//     out: { id: [ x, y, z ] },                              a part's own way out (a direction)
+//     rules: { gapMax: 0.03, ... } }                         the region's own values of RULES
 //   Without it every part is its own unit, a way out is looked for by trying directions, and
 //   there is no symmetry rule.
 // solidOf( id ): the part's solid (see buildSolid), or null when it has no shape yet.
@@ -210,6 +211,11 @@ export class SpreadWorld {
     this.solidOf = solidOf;
     this.up = up;
     data = data || {};
+    // the region's own lengths (data.rules: any of RULES, e.g. a limb's longer gaps and rails);
+    // what it does not give is read from RULES as it stands (the self-test changes RULES)
+    const over = data.rules && typeof data.rules === 'object' ? Object.fromEntries( Object.entries( data.rules ).filter( ( [ k, x ] ) => k in RULES && typeof x === 'number' && isFinite( x ) ) ) : null;
+    this.over = over && Object.keys( over ).length ? over : null;
+    this.R = this.over ? Object.assign( Object.create( RULES ), this.over ) : RULES;
     const lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
     for ( const p of this.parts.values() ) for ( let k = 0; k < 3; k ++ ) { lo[ k ] = Math.min( lo[ k ], p.min[ k ] ); hi[ k ] = Math.max( hi[ k ], p.max[ k ] ); }
     this.min = lo; this.max = hi;
@@ -221,6 +227,11 @@ export class SpreadWorld {
     for ( const k of Object.keys( data.out || {} ) ) { const u = Array.isArray( data.out[ k ] ) && unit( data.out[ k ] ); if ( u && this.parts.has( k ) ) this.out.set( k, u ); }
     const ax = data.midline ? [ 'x', 'y', 'z' ].indexOf( data.midline.axis ) : - 1;
     this.mid = ax >= 0 ? { axis: ax, at: + data.midline.at || 0 } : null;
+    // one half of a body: its mirror image stands beyond the plane `side` (drawn, but no part of
+    // the region), so no part crosses it while spread (see crosses)
+    const sx = data.side ? [ 'x', 'y', 'z' ].indexOf( data.side.axis ) : - 1;
+    this.side = sx >= 0 ? { axis: sx, at: + data.side.at || 0 } : null;
+    if ( this.side ) this.side.s = this.mc[ sx ] < this.side.at ? 1 : - 1; // the way towards the plane
     // mirrored parts: the centre of one, mirrored in the midline, is the centre of the other
     this.twin = new Map();
     if ( this.mid ) {
@@ -251,7 +262,37 @@ export class SpreadWorld {
     this._scene = null;
   }
 
-  onMid( id ) { return !! this.mid && Math.abs( this.parts.get( id ).c[ this.mid.axis ] - this.mid.at ) <= RULES.mid; }
+  // How far (metres) the parts ids, moved by v, reach beyond the side plane, more than they do
+  // at home (0: not at all, or no plane).
+  crosses( ids, v ) {
+    const sd = this.side;
+    if ( ! sd || ! ( v[ sd.axis ] * sd.s > 0 ) ) return 0;
+    let o = 0;
+    for ( const k of ids ) {
+      const p = this.parts.get( k ), edge = sd.s > 0 ? p.max[ sd.axis ] : - p.min[ sd.axis ], lim = Math.max( edge, sd.s * sd.at );
+      o = Math.max( o, edge + sd.s * v[ sd.axis ] - lim );
+    }
+    return o > 0.0005 ? o : 0;
+  }
+
+  // dir without its share towards the side plane (when it has one; null: nothing left)
+  flatSide( dir ) {
+    const sd = this.side;
+    if ( ! sd || ! ( dir[ sd.axis ] * sd.s > 0 ) ) return dir;
+    const d = dir.slice();
+    d[ sd.axis ] = 0;
+    return unit( d );
+  }
+
+  // how far the part id, standing at offset o, may go along dir before it crosses the side plane
+  sideRoom( id, o, dir ) {
+    const sd = this.side;
+    if ( ! sd || ! ( dir[ sd.axis ] * sd.s > 1e-9 ) ) return Infinity;
+    const p = this.parts.get( id ), edge = sd.s > 0 ? p.max[ sd.axis ] : - p.min[ sd.axis ], lim = Math.max( edge, sd.s * sd.at );
+    return Math.max( 0, ( lim - edge - sd.s * o[ sd.axis ] ) / ( sd.s * dir[ sd.axis ] ) );
+  }
+
+  onMid( id ) { return !! this.mid && Math.abs( this.parts.get( id ).c[ this.mid.axis ] - this.mid.at ) <= this.R.mid; }
 
   // a vector mirrored in the midline (point: a place, not a direction)
   mirror( v, point = false ) {
@@ -270,7 +311,7 @@ export class SpreadWorld {
   // rules have not changed. The viewer makes them ahead, one at a time (unplanned), so that a
   // selection finds its spread ready.
   planned( sel ) {
-    const key = JSON.stringify( RULES );
+    const key = JSON.stringify( RULES ) + JSON.stringify( this.over || null );
     if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._plansKey = key; }
     let p = this._plans.get( sel );
     if ( ! p ) { p = this.plan( sel ); if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p ); }
@@ -316,7 +357,7 @@ export class SpreadWorld {
     if ( ! A || ! A.m ) return 0;
     const first = new Map();
     const { g, lo, n, index } = this._homeGrid(), me = index.get( id ), inv = 1 / VOX, nx = n[ 0 ], ny = n[ 1 ], nz = n[ 2 ], p = A.pts;
-    const d = 3 * Math.max( 1, Math.ceil( A.m / RULES.look ) );
+    const d = 3 * Math.max( 1, Math.ceil( A.m / this.R.look ) );
     let asked = 0, shut = 0;
     for ( let i = 0, e = A.m * 3; i < e; i += d ) {
       const x0 = p[ i ] * inv - lo[ 0 ], y0 = p[ i + 1 ] * inv - lo[ 1 ], z0 = p[ i + 2 ] * inv - lo[ 2 ];
@@ -369,7 +410,7 @@ export class SpreadWorld {
     const h = A.h;
     if ( A.min[ 0 ] + rx - h > B.max[ 0 ] || A.max[ 0 ] + rx + h < B.min[ 0 ] || A.min[ 1 ] + ry - h > B.max[ 1 ] || A.max[ 1 ] + ry + h < B.min[ 1 ]
       || A.min[ 2 ] + rz - h > B.max[ 2 ] || A.max[ 2 ] + rz + h < B.min[ 2 ] ) return false;
-    const tol = ( n ) => n + RULES.tolAbs + Math.min( n * RULES.tolRel, RULES.tolCap );
+    const tol = ( n ) => n + this.R.tolAbs + Math.min( n * this.R.tolRel, this.R.tolCap );
     let hm = this.home( a, b, A.stride );
     if ( into( A, B, rx, ry, rz, tol( hm[ 0 ] ), tol( hm[ 1 ] ), A.stride ) ) return true;
     hm = this.home( b, a, B.stride );
@@ -431,7 +472,7 @@ export class SpreadWorld {
   // out must lead out). A unit is met when more of A's cubes are in it than at the start.
   _scan( A, scene, dir, reach, step ) {
     const { g, lo, n } = scene, inv = 1 / VOX, nx = n[ 0 ], ny = n[ 1 ], nz = n[ 2 ], p = A.pts;
-    const d = 3 * Math.max( 1, Math.ceil( A.m / RULES.scan ) );
+    const d = 3 * Math.max( 1, Math.ceil( A.m / this.R.scan ) );
     const base = new Float32Array( scene.count + 1 ), cnt = new Uint16Array( scene.count + 1 );
     const met = new Map();
     const extent = len( sub( this.max, this.min ) );
@@ -450,7 +491,7 @@ export class SpreadWorld {
         const u = g[ ix + nx * ( iy + ny * iz ) ];
         if ( u ) cnt[ u ] ++;
       }
-      if ( first ) { for ( let u = 1; u <= scene.count; u ++ ) base[ u ] = cnt[ u ] * ( 1 + RULES.tolRel ) + 2; continue; }
+      if ( first ) { for ( let u = 1; u <= scene.count; u ++ ) base[ u ] = cnt[ u ] * ( 1 + this.R.tolRel ) + 2; continue; }
       for ( let u = 1; u <= scene.count; u ++ ) if ( cnt[ u ] > base[ u ] && ! met.has( u - 1 ) ) met.set( u - 1, t - step );
       if ( ! inside ) break;
     }
@@ -471,8 +512,11 @@ export class SpreadWorld {
   // its home, one more straight back to it (`home`: true when the way is clear to the end).
   // Returns { sel, to: id -> offset (every part off its home), rails: [ { dir, len, home? } ],
   //   rest: the offset of sel, left: pairs still colliding, rounds, fell, base: the plan, ms }.
-  planFrom( sel, pos, again = false ) {
-    const t0 = now(), base = this.planned( sel ), step = RULES.railStep, zero = [ 0, 0, 0 ], S = this.parts.get( sel );
+  // hold: ids that stay where they stand, like sel (the parts she moved by hand): the plan is
+  //   not added to them, the other part of a colliding pair gives way, and two held parts are
+  //   not asked against each other (optional; none by default).
+  planFrom( sel, pos, again = false, hold = null ) {
+    const t0 = now(), base = this.planned( sel ), step = this.R.railStep, zero = [ 0, 0, 0 ], S = this.parts.get( sel );
     const ids = [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) );
     const v = new Map(), ver = new Map(), moved = new Set();
     const at = ( k ) => v.get( k ) || zero, bt = ( k ) => ( k === sel ? zero : base.to.get( k ) || zero );
@@ -480,6 +524,7 @@ export class SpreadWorld {
     const set = ( k, o ) => { v.set( k, o ); ver.set( k, ( ver.get( k ) || 0 ) + 1 ); moved.add( k ); };
     for ( const [ k, o ] of pos ) if ( this.parts.has( k ) ) v.set( k, o.slice() );
     const rest = at( sel ).slice();
+    const held = ( k ) => k === sel || !! ( hold && hold.has( k ) && pos.has( k ) );
     // (a unit of the plan goes only as much further as it is not already away from sel along its
     // offset, so that the parts do not wander off as one part after another is selected)
     if ( ! again ) for ( const U of base.units ) {
@@ -488,7 +533,9 @@ export class SpreadWorld {
       let need = 0;
       for ( const k of U.ids ) need = Math.max( need, a - dot( sub( at( k ), rest ), d ) );
       need = Math.min( a, Math.ceil( need / step - 1e-9 ) * step );
-      if ( need > 0 ) for ( const k of U.ids ) if ( k !== sel ) set( k, plus( at( k ), need === a ? U.v : mul( d, need ) ) );
+      let add = need === a ? U.v : mul( d, need );
+      if ( need > 0 && this.crosses( U.ids, plus( at( U.key ), add ) ) ) { const f = this.flatSide( d ); add = f ? mul( f, need * dot( f, d ) ) : zero; }
+      if ( need > 0 ) for ( const k of U.ids ) if ( ! held( k ) ) set( k, plus( at( k ), add ) );
     }
     const cen = ( k ) => plus( this.parts.get( k ).c, at( k ) );
     const vouched = ( a, b ) => len( sub( sub( at( a ), at( b ) ), sub( bt( a ), bt( b ) ) ) ) < 1e-9;
@@ -497,7 +544,7 @@ export class SpreadWorld {
       if ( ! moved.has( a ) && ! moved.has( b ) ) return false;
       const k = a + '|' + b, c = seen.get( k ), va = ver.get( a ) || 0, vb = ver.get( b ) || 0;
       if ( c && c[ 0 ] === va && c[ 1 ] === vb ) return c[ 2 ];
-      const r = ! vouched( a, b ) && this.hits( a, at( a ), b, at( b ) );
+      const r = ! vouched( a, b ) && ! ( held( a ) && held( b ) ) && this.hits( a, at( a ), b, at( b ) );
       seen.set( k, [ va, vb, r ] );
       return r;
     };
@@ -506,10 +553,13 @@ export class SpreadWorld {
     let rounds = 0, fell = false, pair = null;
     for ( ; ( pair = first() ) && rounds < 400; rounds ++ ) {
       const [ a, b ] = pair, cs = cen( sel );
-      const m = a === sel ? b : b === sel ? a : len( sub( cen( a ), cs ) ) >= len( sub( cen( b ), cs ) ) ? a : b, o = m === a ? b : a;
+      const m = held( a ) ? b : held( b ) ? a : len( sub( cen( a ), cs ) ) >= len( sub( cen( b ), cs ) ) ? a : b, o = m === a ? b : a;
       const d1 = unit( sub( cen( m ), cen( o ) ) ) || this.up, d2 = unit( sub( cen( m ), cs ) ) || d1;
-      const d = mul( unit( plus( d1, d2 ) ) || d1, step ), g = this.groupOf.get( m ), vm = at( m );
-      const go = g ? [ g.base, ...g.members ].filter( ( k ) => k !== sel && same( at( k ), vm ) ) : [ m ];
+      const g = this.groupOf.get( m ), vm = at( m );
+      const go = g ? [ g.base, ...g.members ].filter( ( k ) => ! held( k ) && same( at( k ), vm ) ) : [ m ];
+      let d = mul( unit( plus( d1, d2 ) ) || d1, step );
+      // (never across the side plane: along it instead)
+      if ( this.crosses( go, plus( vm, d ) ) ) d = mul( this.flatSide( unit( d ) ) || this.up, step );
       for ( const k of go ) set( k, plus( at( k ), d ) );
       far.set( m, ( far.get( m ) || 0 ) + step );
       if ( far.get( m ) > 0.08 ) { rounds = 400; break; }
@@ -517,14 +567,15 @@ export class SpreadWorld {
     if ( pair && first() ) {
       // afresh, around the place where sel stands
       fell = true;
+      const keep = new Map( ids.filter( ( k ) => k !== sel && held( k ) ).map( ( k ) => [ k, at( k ) ] ) );
       v.clear();
-      for ( const k of ids ) { const o = plus( rest, bt( k ) ); if ( ! still( o ) ) v.set( k, o ); }
+      for ( const k of ids ) { const o = keep.get( k ) || plus( rest, bt( k ) ); if ( ! still( o ) ) v.set( k, o ); }
       for ( const k of ids ) { ver.set( k, ( ver.get( k ) || 0 ) + 1 ); moved.add( k ); }
     }
     const left = [];
     for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) if ( hit( ids[ i ], ids[ j ] ) ) left.push( [ ids[ i ], ids[ j ] ] );
     // the rails, from where sel stands
-    const L = clamp( RULES.railK * S.R, RULES.railMin, RULES.railMax ), myGroup = this.groupOf.get( sel );
+    const L = clamp( this.R.railK * S.R, this.R.railMin, this.R.railMax ), myGroup = this.groupOf.get( sel );
     const slide = ( dir, most, given ) => {
       for ( let t = step; t <= most + 1e-9; t += step ) {
         const o = plus( rest, mul( dir, t ) );
@@ -537,7 +588,7 @@ export class SpreadWorld {
       return Infinity;
     };
     const rails = [];
-    const measure = ( dir, given ) => { const f = slide( dir, L + step, given ) - step; return f >= RULES.railShort - 1e-9 ? { dir: dir.slice(), len: Math.min( L, f ) } : null; };
+    const measure = ( dir, given ) => { const f = Math.min( slide( dir, L + step, given ) - step, this.sideRoom( sel, rest, dir ) ); return f >= this.R.railShort - 1e-9 ? { dir: dir.slice(), len: Math.min( L, f ) } : null; };
     base.rails.forEach( ( r, i ) => { const m = measure( r.dir, i === 0 && base.way && base.way.given ); if ( m ) rails.push( m ); } );
     if ( ! rails.length ) {
       let best = null;
@@ -547,7 +598,7 @@ export class SpreadWorld {
     const back = len( rest );
     if ( back >= 0.0005 ) {
       const dir = mul( rest, - 1 / back ), f = slide( dir, back, false ), n = f === Infinity ? back : f - step;
-      if ( n >= Math.min( back, RULES.railShort ) - 1e-9 && n > 0 ) { rails.length = Math.min( rails.length, 1 ); rails.push( { dir, len: n, home: f === Infinity } ); } // (two arrows at most)
+      if ( n >= Math.min( back, this.R.railShort ) - 1e-9 && n > 0 ) { rails.length = Math.min( rails.length, 1 ); rails.push( { dir, len: n, home: f === Infinity } ); } // (two arrows at most)
     }
     const to = new Map();
     for ( const [ k, o ] of v ) if ( ! still( o ) ) to.set( k, o );
@@ -627,7 +678,7 @@ export class SpreadWorld {
     if ( ! A ) return { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
     const myGroup = this.groupOf.get( sel ), myOut = this.out.get( sel ) || null;
     // the more enclosed, the wider the gap
-    const hid = myOut ? 0 : Math.max( this.hidden( sel ), this.twin.has( sel ) ? this.hidden( this.twin.get( sel ) ) : 0 ), wide = 1 + ( RULES.wide - 1 ) * clamp( ( hid - RULES.hide0 ) / Math.max( 1e-9, RULES.hide1 - RULES.hide0 ), 0, 1 );
+    const hid = myOut ? 0 : Math.max( this.hidden( sel ), this.twin.has( sel ) ? this.hidden( this.twin.get( sel ) ) : 0 ), wide = 1 + ( this.R.wide - 1 ) * clamp( ( hid - this.R.hide0 ) / Math.max( 1e-9, this.R.hide1 - this.R.hide0 ), 0, 1 );
     // 2. directions
     const plain = ( U ) => {
       if ( myGroup && myGroup.base === sel && this.groupOf.get( U.key ) === myGroup && this.out.has( U.key ) ) { U.kind = 'out'; return this.out.get( U.key ); }
@@ -652,27 +703,29 @@ export class SpreadWorld {
           }
         }
       }
+      // (a unit that would cross the side plane goes along it instead)
+      if ( U.kind !== 'out' && this.crosses( U.ids, mul( d, this.R.gapMax * this.R.wide ) ) ) d = this.flatSide( d ) || this.up;
       return ( U.dir = d );
     };
     const put = ( U, a ) => { U.a = a; U.v = a > 0 ? mul( U.dir, a ) : [ 0, 0, 0 ]; };
     // 3. the units that touch
-    const step = RULES.railStep;
+    const step = this.R.railStep;
     for ( const k of this.near( sel ) ) {
       const U = unitOf.get( k );
       if ( U === me || U.rank === 1 ) continue;
       if ( myOut ) break; // a part with its own way out comes out along its rail: nothing leaves it
       dirOf( U );
       U.kind = U.kind || 'near'; U.rank = 1;
-      U.gap = Math.round( wide * clamp( RULES.gapK * Math.min( S.R, U.R ), RULES.gapMin, RULES.gapMax ) * 1e6 ) / 1e6;
+      U.gap = Math.round( wide * clamp( this.R.gapK * Math.min( S.R, U.R ), this.R.gapMin, this.R.gapMax ) * 1e6 ) / 1e6;
       put( U, U.gap );
     }
     // around an enclosed part its walls leave too, by the same rule
     if ( wide > 1 ) for ( const [ k, share ] of this.walls( sel ) ) {
       const U = unitOf.get( k );
-      if ( share < RULES.wall || U === me || U.rank === 1 ) continue;
+      if ( share < this.R.wall || U === me || U.rank === 1 ) continue;
       dirOf( U );
       U.kind = U.kind || 'near'; U.rank = 1; U.wall = true;
-      U.gap = Math.round( wide * clamp( RULES.gapK * Math.min( S.R, U.R ), RULES.gapMin, RULES.gapMax ) * 1e6 ) / 1e6;
+      U.gap = Math.round( wide * clamp( this.R.gapK * Math.min( S.R, U.R ), this.R.gapMin, this.R.gapMax ) * 1e6 ) / 1e6;
       put( U, U.gap );
     }
     if ( mid ) for ( const U of units ) { // mirrored units take the same gap
@@ -695,7 +748,7 @@ export class SpreadWorld {
     }
     T.push( now() );
     // 4. the way out
-    const L = clamp( RULES.railK * S.R, RULES.railMin, RULES.railMax ), reach = L + RULES.railClear;
+    const L = clamp( this.R.railK * S.R, this.R.railMin, this.R.railMax ), reach = L + this.R.railClear;
     // how far sel slides along dir before it meets the unit U standing at v (up to far)
     const firstHit = ( dir, U, v, far ) => {
       for ( let t = step; t <= far + 1e-9; t += step ) if ( this.unitsHit( me, mul( dir, t ), U, v ) ) return t - step;
@@ -724,11 +777,11 @@ export class SpreadWorld {
           n ++;
           if ( t < reach ) { must += weigh( U ); if ( t < first ) first = t; } else far += weigh( U );
         }
-        if ( bad ) continue;
+        if ( bad || this.sideRoom( sel, zero, dir ) < reach ) continue; // (nor across the side plane)
         let view = 0;
         for ( const e of this.eyes ) view = Math.max( view, dot( dir, e ) );
         const out = dot( dir, outward );
-        list.push( { dir, met, free: ! n, out, cost: ( must / total ) * ( reach - first ) / reach + RULES.beyond * far / total - RULES.viewK * view - RULES.outK * out } );
+        list.push( { dir, met, free: ! n, out, cost: ( must / total ) * ( reach - first ) / reach + this.R.beyond * far / total - this.R.viewK * view - this.R.outK * out } );
       }
       return list.sort( ( a, b ) => ( a.free ? 0 : 1 ) - ( b.free ? 0 : 1 ) || ( a.free ? b.out - a.out : a.cost - b.cost ) );
     };
@@ -780,7 +833,7 @@ export class SpreadWorld {
       // what the members push together goes no further than they do
       if ( ! B.lead ) for ( const O of blocks ) if ( O.train === B && O.a > 0 ) { O.a = Math.max( 0, O.a - step ); sync( O ); if ( O.a === 0 ) for ( const U of units ) if ( U.b === O ) U.b = null; }
     };
-    const into = ( U, B ) => { if ( B && mid && ! B.fixed && this.onMid( U.key ) ) flatten( B ); U.b = B; U.v = B ? B.v : [ 0, 0, 0 ]; U.ver ++; if ( B && U.rank === Infinity ) { U.rank = 2; U.kind = 'pushed'; U.joined = ++ joins; } };
+    const into = ( U, B ) => { if ( B && mid && ! B.fixed && this.onMid( U.key ) ) flatten( B ); if ( B && ! B.fixed && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir ) || this.up; sync( B ); } U.b = B; U.v = B ? B.v : [ 0, 0, 0 ]; U.ver ++; if ( B && U.rank === Infinity ) { U.rank = 2; U.kind = 'pushed'; U.joined = ++ joins; } };
     let joins = 0;
     // Around a part on the midline a block that takes in a unit on the midline, or that joins a
     // block led from the midline, keeps to the midline itself, together with its mirrored block.
@@ -920,6 +973,15 @@ export class SpreadWorld {
       }
     }
     T.push( now() );
+    // a unit that still crosses the side plane comes back to it when it is clear there
+    if ( this.side ) for ( const U of units ) {
+      const o = U === me ? 0 : this.crosses( U.ids, U.v );
+      if ( ! o ) continue;
+      const was = U.v, w = U.v.slice();
+      w[ this.side.axis ] -= this.side.s * o;
+      U.v = w;
+      if ( ! clear( U ) ) U.v = was;
+    }
     // 6. the rails
     const rails = [], stops = [], pushes = [];
     // how far sel slides along dir before the first touch, and the unit it touches
@@ -945,7 +1007,7 @@ export class SpreadWorld {
       if ( W && W !== Q && W.key === tk ) go.push( W );
       for ( let i = 0; i < go.length; i ++ ) {
         const X = go[ i ], vx = plus( X );
-        if ( X.kind === 'out' || this.unitsHit( X, vx, me, zero ) ) return false;
+        if ( X.kind === 'out' || this.crosses( X.ids, vx ) || this.unitsHit( X, vx, me, zero ) ) return false;
         for ( const Y of units ) if ( Y !== me && ! go.includes( Y ) && this.unitsHit( X, vx, Y, Y.v ) ) go.push( Y );
       }
       for ( const X of go ) { X.v = plus( X ); if ( ! X.kind ) { X.kind = 'pushed'; X.rank = Math.min( X.rank, 2 ); } }
@@ -953,14 +1015,16 @@ export class SpreadWorld {
       return true;
     };
     const measure = ( dir, mayPush ) => {
-      let m = reachOf( dir );
-      for ( let n = 0; mayPush && n < 6 && m.stop && m.far - step < RULES.railKeep * L - 1e-9; n ++ ) {
+      const room = this.sideRoom( sel, zero, dir ); // (not across the side plane)
+      const reachIn = () => { const r = reachOf( dir ); return room < r.far - step ? { far: room + step, stop: null } : r; };
+      let m = reachIn();
+      for ( let n = 0; mayPush && n < 6 && m.stop && m.far - step < this.R.railKeep * L - 1e-9; n ++ ) {
         if ( ! push( m.stop, Math.ceil( ( L + step - m.far ) / step - 1e-9 ) * step ) ) break;
-        m = reachOf( dir );
+        m = reachIn();
       }
       if ( m.stop ) stops.push( [ m.stop.key, m.far ] );
       const far = m.far - step; // one step short of the first touch
-      if ( far >= RULES.railShort - 1e-9 ) rails.push( { dir: dir.slice(), len: Math.min( L, far ) } );
+      if ( far >= this.R.railShort - 1e-9 ) rails.push( { dir: dir.slice(), len: Math.min( L, far ) } );
     };
     if ( way ) {
       measure( way.dir, true );
@@ -999,7 +1063,7 @@ export class SpreadWorld {
     };
     // one direction after another until one gives a rail; with none, the plain spread
     let got = null, tried = 0;
-    for ( let i = 0; i < RULES.tries && ! got; i ++ ) {
+    for ( let i = 0; i < this.R.tries && ! got; i ++ ) {
       if ( i >= cands.length && ! all ) { cands = cands.concat( scored() ); all = true; }
       if ( i >= cands.length ) break;
       tried ++;

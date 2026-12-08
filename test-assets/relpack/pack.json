@@ -1,0 +1,1 @@
+{"version":1,"id":"skull","section":"skull","about":"Self-test fixture only (index.html?selftest=1&packs=relpack). Not study content: the rows are placeholders that exercise the Relations tab on a section without its own card content.","files":{"entities":"entities.json","relations":"relations.json"},"features":{"relations":true}}

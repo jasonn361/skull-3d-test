@@ -1,0 +1,409 @@
+// Self-test cases of the Relations tab ("Liên quan"). They run in every section: a section
+// without a pack (content/packs.json) must show no trace of the tab; one with a pack is walked
+// through its own data, so a new pack is tested with no change here.
+import { getLang, t, textIn } from './i18n.js';
+import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
+import { RELATION_COLOURS } from './feat_relations.js';
+
+const $ = ( id ) => document.getElementById( id );
+const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
+const all = ( root, selector ) => [ ...root.querySelectorAll( selector ) ];
+
+async function until( ready, limit = 6000 ) {
+  const end = performance.now() + limit;
+  while ( ! ready() && performance.now() < end ) await wait( 30 );
+  return !! ready();
+}
+
+export async function runCases( app, { check, stage, out } ) {
+  stage( 'relations' );
+  const feature = await app.relationsReady;
+  const evidence = out.relations = { cases: {} };
+  const test = ( name, ok, detail ) => {
+    evidence.cases[ name ] = !! ok;
+    check( name, ok, detail === undefined ? undefined : JSON.stringify( detail ).slice( 0, 700 ) );
+  };
+  if ( ! feature ) {
+    const packs = await fetch( app.section.packsUrl || 'content/packs.json', { cache: 'no-cache' } ).then( ( r ) => r.ok ? r.json() : null ).catch( () => null );
+    const listed = !! packs?.packs?.some( ( pack ) => pack.id === app.section.id );
+    evidence.pack = false;
+    test( 'relations: a section with no pack has no Relations tab, summary or back button',
+      ! listed && ! $( 'card-tab-relations' ) && ! $( 'card-panel-relations' ) && ! $( 'relations-summary' ) && ! $( 'card-back' ) && ! app.relations, { listed } );
+    return;
+  }
+  const { viewer } = app;
+  const { index, host } = feature;
+  const panel = feature.panel;
+  const original = { depth: app.state.depth, onModel: app.state.relOnModel, lang: getLang(), spread: viewer.spreadOnSelect, selected: viewer.selected };
+  viewer.spreadOnSelect = false;
+  evidence.pack = index.pack?.id || true;
+  evidence.rows = index.rows.length;
+
+  const setDepth = ( depth ) => { if ( app.state.depth !== depth ) { host.setSetting( 'depth', depth ); host.refreshCard(); } };
+  const setOnModel = ( on ) => { if ( feature.onModel !== on ) { host.setSetting( 'relOnModel', on ); host.refreshCard(); } };
+  const setLanguage = ( lang ) => { if ( getLang() !== lang ) document.querySelector( `#lang-seg button[data-lang="${ lang }"]` ).click(); };
+  const root = () => panel.querySelector( '.rel' );
+  const show = async ( part, group = null, row = null ) => {
+    if ( viewer.selected !== part ) viewer.select( part );
+    host.revealCard();
+    feature.open = group;
+    feature.row = row;
+    feature.showTab();
+    host.refreshCard();
+    await until( () => root()?.dataset.card === contentPartId( part ) );
+    feature.sync();
+    return root();
+  };
+  const rowsOf = ( group ) => {
+    const two = root().dataset.layout === 'two';
+    const box = two ? panel.querySelector( '.rel-right' ) : panel.querySelector( `.rel-grp[data-group="${ group }"]` );
+    return box ? all( box, '.rel-row' ) : [];
+  };
+  const countOf = ( group ) => Number( panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-count` )?.textContent );
+
+  // the parts of this model that have rows, richest first
+  const cards = [ ...viewer.parts.keys() ]
+    .map( ( part ) => ( { part, id: contentPartId( part ), views: index.relationsFor( contentPartId( part ), 'all' ) } ) )
+    .filter( ( card ) => card.views.length && ! viewer.parts.get( card.part )?.missing )
+    .sort( ( a, b ) => b.views.length - a.views.length );
+  evidence.cards = cards.length;
+  test( 'relations: the pack is loaded and parts of the model have rows', index.rows.length > 0 && cards.length > 0, { rows: index.rows.length, cards: cards.length } );
+  if ( ! cards.length ) return;
+
+  try {
+    // ---- the data: stored once, seen from both ends ----
+    stage( 'relations: both ends' );
+    const oneEnd = [];
+    for ( const rel of index.rows ) {
+      // (a view may stand for several stored rows: one joint through several surfaces, one sentence)
+      const has = ( view ) => ( view.rels || [ view.rel ] ).includes( rel );
+      const fromB = index.relationsFor( rel.b, 'all' ).some( ( view ) => has( view ) && view.side === 'b' );
+      const home = index.boneOf( rel.a ) || rel.a;
+      const fromA = index.relationsFor( home, 'all' ).some( ( view ) => has( view ) && view.side === 'a' && ( view.other === rel.b || view.rels?.length > 1 ) );
+      if ( ! fromA || ! fromB ) oneEnd.push( rel.id );
+    }
+    test( 'relations: every relation is listed from both of its ends', ! oneEnd.length, oneEnd.slice( 0, 8 ) );
+    const ids = index.rows.map( ( rel ) => rel.id );
+    test( 'relations: every relation has its own id, a known type and a shown sentence',
+      new Set( ids ).size === ids.length && index.rows.every( ( rel ) => index.types[ rel.type ] && rel.text?.en && rel.text?.vi && ( rel.status === 'cross_checked' || rel.status === 'disputed' ) ) );
+    // a joint named on one bone is reachable from the bone it faces (the arrow), in the model
+    const lost = [];
+    for ( const card of cards ) {
+      for ( const view of card.views ) {
+        if ( view.rel.type !== 'articulates_at' || view.side !== 'a' ) continue;
+        for ( const other of view.others ) if ( ! index.entity( other ) ) lost.push( view.rel.id + ':' + other );
+      }
+    }
+    test( 'relations: every bone a joint row names is a known part', ! lost.length, lost.slice( 0, 8 ) );
+    // one row per thing: a joint reached through several surfaces is one row listing them; the
+    // same checked sentence never twice on a card
+    const twice = [];
+    for ( const card of cards ) {
+      const joints = new Set(), sentences = new Set();
+      for ( const view of card.views ) {
+        if ( view.rel.type === 'articulates_at' && view.side === 'a' ) {
+          if ( joints.has( view.rel.b ) ) twice.push( card.id + ' joint ' + view.rel.b );
+          joints.add( view.rel.b );
+        }
+        for ( const rel of view.rels || [ view.rel ] ) {
+          if ( rel.type !== 'clinical' ) continue;
+          const key = view.other + '|' + ( rel.fact || rel.text?.en );
+          if ( sentences.has( key ) && ! ( view.rels || [] ).slice( 1 ).includes( rel ) ) twice.push( card.id + ' ' + key );
+          sentences.add( key );
+        }
+      }
+    }
+    test( 'relations: one row per joint on a card (its surfaces listed), and no clinical sentence twice on a card', ! twice.length, twice.slice( 0, 8 ) );
+
+    // ---- the tab, its place and its number ----
+    stage( 'relations: the tab' );
+    setLanguage( 'vi' );
+    setDepth( 'core' );
+    const top = cards[ 0 ];
+    viewer.select( top.part );
+    host.revealCard();
+    await until( () => !! $( 'card-tab-relations' ) && ! $( 'card' ).hidden );
+    const tabIds = all( $( 'card-tabs' ), '[role="tab"]' ).filter( ( tab ) => ! tab.hidden ).map( ( tab ) => tab.id.replace( 'card-tab-', '' ) );
+    const want = [ 'overview', 'landmarks', 'relations', 'questions' ].filter( ( id ) => tabIds.includes( id ) );
+    test( 'relations: the tab sits after Overview and Landmarks and before Questions', tabIds.includes( 'relations' ) && tabIds.join() === want.join(), tabIds );
+    const tab = $( 'card-tab-relations' );
+    const coreTotal = index.counts( top.id, 'core' ).total;
+    test( 'relations: the tab is named in the language and carries the Core count',
+      tab.textContent.includes( textIn( 'tab_relations', 'vi' ) ) && Number( tab.querySelector( '.tab-count' )?.textContent ) === coreTotal, { text: tab.textContent, coreTotal } );
+    if ( feature.card ) {
+      feature.card.showTab( 'overview' );
+      const line = $( 'relations-summary' );
+      const sameTotal = Number( line?.dataset.total ) === index.counts( top.id, app.state.depth === 'all' ? 'all' : 'core' ).total;
+      test( 'relations: the Overview has one summary line in place of the attachment box', !! line && sameTotal && ! $( 'bone-attachments' ), { total: line?.dataset.total } );
+      line?.click();
+      test( 'relations: a tap on the summary line opens the tab', feature.card.active === 'relations' && ! panel.hidden && !! root() );
+    }
+
+    // ---- the groups: fixed order, closed, counts follow Core | All ----
+    stage( 'relations: groups and counts' );
+    await show( top.part );
+    const narrow = root().dataset.layout === 'one';
+    evidence.layout = root().dataset.layout;
+    const wide = matchMedia( app.WIDE ).matches;
+    test( 'relations: one accordion on a laptop or a lying iPad, two columns on an upright iPad',
+      root().dataset.layout === ( ! wide && $( 'app' ).clientWidth >= 700 ? 'two' : 'one' ) && !! panel.querySelector( '.rel-right' ) === ! narrow, { layout: root().dataset.layout, wide, width: $( 'app' ).clientWidth } );
+    const order = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
+    test( 'relations: the groups are always the same seven in the same order', order.join() === RELATION_GROUPS.join(), order );
+    if ( narrow ) test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
+    else test( 'relations: two columns show the first group that has rows', panel.querySelectorAll( '.rel-grp.cur' ).length === 1 && rowsOf( feature.current ).length > 0, { current: feature.current } );
+    const depthBad = [];
+    for ( const card of cards.slice( 0, 6 ) ) {
+      for ( const depth of [ 'core', 'all' ] ) {
+        setDepth( depth );
+        await show( card.part );
+        const counts = index.counts( card.id, depth );
+        const pressed = panel.querySelector( '#rel-depth [aria-pressed="true"]' );
+        if ( pressed?.dataset.depth !== depth || Number( pressed.dataset.count ) !== counts.total ) depthBad.push( card.id + ' ' + depth + ' control' );
+        for ( const group of RELATION_GROUPS ) {
+          if ( countOf( group ) !== counts[ group ] ) depthBad.push( card.id + ' ' + depth + ' ' + group + ' count' );
+          if ( ! counts[ group ] ) continue;
+          feature.toggleGroup( group );
+          if ( root().dataset.layout === 'one' && ! panel.querySelector( `.rel-grp[data-group="${ group }"].open` ) ) feature.toggleGroup( group );
+          const rows = rowsOf( group );
+          const wantIds = index.relationsFor( card.id, depth ).filter( ( view ) => view.group === group ).map( ( view ) => view.rel.id ).sort().join();
+          if ( rows.map( ( row ) => row.dataset.rel ).sort().join() !== wantIds ) depthBad.push( card.id + ' ' + depth + ' ' + group + ' rows' );
+          if ( depth === 'core' && rows.some( ( row ) => row.dataset.depth !== 'core' ) ) depthBad.push( card.id + ' ' + group + ' extra row in Core' );
+          if ( rows.some( ( row ) => ! row.querySelector( '.rel-row-name' )?.textContent.trim() ) ) depthBad.push( card.id + ' ' + group + ' row with no name' );
+        }
+      }
+    }
+    test( 'relations: the counts and the rows of every group follow Core | All', ! depthBad.length, depthBad.slice( 0, 8 ) );
+    setDepth( 'core' );
+    await show( top.part );
+    const allButton = panel.querySelector( '#rel-depth [data-depth="all"]' );
+    const before = Number( panel.querySelector( '#rel-depth [data-depth="core"]' ).dataset.count );
+    allButton.click();
+    test( 'relations: a tap on All switches the depth of the whole card', app.state.depth === 'all' && panel.querySelector( '#rel-depth [aria-pressed="true"]' )?.dataset.depth === 'all' && Number( allButton.dataset.count ) >= before );
+    setDepth( 'core' );
+    const hinted = all( panel, '.rel-grp' ).filter( ( box ) => {
+      const counts = { core: index.counts( top.id, 'core' )[ box.dataset.group ], all: index.counts( top.id, 'all' )[ box.dataset.group ] };
+      const more = box.querySelector( '.rel-more' )?.textContent || '';
+      return counts.all > counts.core ? ! more.includes( String( counts.all - counts.core ) ) : counts.all === 0 ? more !== t( 'rel_later' ) : !! more;
+    } ).map( ( box ) => box.dataset.group );
+    test( 'relations: a group says how many more rows All has, and an empty layer says it comes later', ! hinted.length, hinted );
+
+    // ---- the regions a bone takes part in ----
+    if ( app.section.id === 'lower_limb' && viewer.parts.has( 'femur_r' ) ) {
+      await show( 'femur_r' );
+      const line = panel.querySelector( '.rel-regions' );
+      test( 'relations: the femur says its main region and that it takes part in the hip and the knee',
+        line?.dataset.home === 'thigh' && line.dataset.also.split( ' ' ).sort().join() === 'hip,knee' && line.querySelectorAll( '.rel-region' ).length === 2, { home: line?.dataset.home, also: line?.dataset.also } );
+    }
+
+    // ---- a row: it opens its sentence and lights its place ----
+    stage( 'relations: a row and its place' );
+    setDepth( 'all' );
+    const regions = feature.landmarks?.regions || null;
+    let lit = null;
+    if ( regions ) {
+      for ( const card of cards ) {
+        const view = card.views.find( ( item ) => item.place && feature.hasRegion( item.place ) && item.group !== 'muscles' )
+          || card.views.find( ( item ) => item.place && feature.hasRegion( item.place ) );
+        if ( view ) { lit = { card, view }; break; }
+      }
+    }
+    evidence.placeRow = lit ? lit.view.rel.id : null;
+    if ( lit ) {
+      setOnModel( false );
+      await show( lit.card.part, lit.view.group );
+      const row = feature.rowNode( lit.view.rel.id );
+      row.querySelector( '.rel-row-main' ).click();
+      await until( () => !! panel.querySelector( '.rel-detail' ) );
+      const detail = panel.querySelector( '.rel-detail' );
+      const sentence = detail?.querySelector( '.rel-sentence' );
+      test( 'relations: a tap on a row opens its checked sentence under it',
+        detail?.dataset.rel === lit.view.rel.id && sentence?.textContent.includes( lit.view.rel.text.vi ) && [ 'cross_checked', 'disputed' ].includes( sentence.dataset.factStatus ), { rel: lit.view.rel.id } );
+      const display = regions.display;
+      test( 'relations: the row lights its place on the bone',
+        feature.paint?.selected === lit.view.place && display?.part === lit.card.part && display.ids.includes( lit.view.place ) && display.selected === lit.view.place,
+        { paint: feature.paint?.selected, display: display && { part: display.part, ids: display.ids, selected: display.selected } } );
+      feature.rowNode( lit.view.rel.id ).querySelector( '.rel-row-main' ).click();
+      test( 'relations: a second tap closes the row and clears the light', ! panel.querySelector( '.rel-detail' ) && ! feature.paint && feature.landmarks.relationPaint === null );
+    }
+    // a row with a memory tip shows the bulb and the tip
+    let tipped = null;
+    for ( const card of cards ) {
+      const view = card.views.find( ( item ) => index.tipsFor( item.rel, 'vi', false ).length );
+      if ( view ) { tipped = { card, view }; break; }
+    }
+    evidence.tipRow = tipped ? tipped.view.rel.id : null;
+    if ( tipped ) {
+      await show( tipped.card.part, tipped.view.group, tipped.view.rel.id );
+      const row = feature.rowNode( tipped.view.rel.id );
+      test( 'relations: a row with a checked memory tip shows the bulb, and the open row shows the tip',
+        row?.dataset.tip === '1' && !! panel.querySelector( '.rel-detail .rel-tip' ), { row: tipped.view.rel.id } );
+    }
+
+    // ---- rows whose far end is not in the 3D model ----
+    stage( 'relations: not in 3D' );
+    const bad3d = [];
+    let no3d = 0, arrows = 0;
+    for ( const card of cards.slice( 0, 4 ) ) {
+      for ( const group of RELATION_GROUPS ) {
+        if ( ! index.counts( card.id, 'all' )[ group ] ) continue;
+        await show( card.part, group );
+        for ( const row of rowsOf( group ) ) {
+          const go = row.querySelector( '.rel-go' ), mark = row.querySelector( '.rel-no3d' );
+          if ( go ) {
+            arrows ++;
+            if ( ! viewer.parts.has( go.dataset.to ) || go.dataset.to === card.part || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
+          }
+          if ( mark ) {
+            no3d ++;
+            const view = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
+            const ends = view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ];
+            const inModel = ends.some( ( end ) => { const bone = index.boneOf( end ); return bone && modelPartId( bone, viewer.parts ); } );
+            if ( go || inModel || row.dataset.no3d !== '1' || mark.textContent !== t( 'rel_no3d' ) || mark.matches( 'button, a, [tabindex]' ) ) bad3d.push( row.dataset.rel + ' mark' );
+          }
+        }
+      }
+    }
+    evidence.no3d = no3d;
+    evidence.arrows = arrows;
+    test( 'relations: a row whose far end is not in 3D says so and has no arrow; an arrow always leads to a part of the model', ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows } );
+
+    // ---- jump and back ----
+    stage( 'relations: jump and back' );
+    let hop = null;
+    for ( const card of cards ) {
+      const view = card.views.find( ( item ) => item.group === 'joints' && feature.target( ( feature.cardId = card.id, item ) ) );
+      if ( view ) { hop = { card, view }; break; }
+    }
+    evidence.jump = hop ? hop.view.rel.id : null;
+    test( 'relations: some row can jump to another part of the model', !! hop );
+    if ( hop ) {
+      viewer.select( null );
+      await until( () => ! $( 'card-back' ) || $( 'card-back' ).hidden );
+      await show( hop.card.part, 'joints' );
+      const noBack = ! $( 'card-back' ) || $( 'card-back' ).hidden;
+      const go = feature.rowNode( hop.view.rel.id ).querySelector( '.rel-go' );
+      const to = go.dataset.to;
+      go.click();
+      await until( () => viewer.selected === to && root()?.dataset.card === contentPartId( to ) );
+      const back = $( 'card-back' );
+      const landed = viewer.selected === to && feature.shown() && root().dataset.card === contentPartId( to );
+      test( 'relations: the arrow goes to the other part and opens its Relations tab', noBack && landed, { to, selected: viewer.selected, noBack } );
+      test( 'relations: the card head then has a back button that names where it returns to',
+        !! back && ! back.hidden && back.dataset.to === hop.card.part && back.textContent.toLocaleLowerCase( 'vi' ).includes( index.name( hop.card.id, 'vi' ).toLocaleLowerCase( 'vi' ) ) && back.getBoundingClientRect().height >= 40,
+        { to: back?.dataset.to, text: back?.textContent, height: back?.getBoundingClientRect().height } );
+      const opened = feature.row && feature.rowNode( feature.row );
+      test( 'relations: the jump opens the matching row on the other part', !! opened && feature.current === 'joints', { row: feature.row } );
+      back?.click();
+      await until( () => viewer.selected === hop.card.part && root()?.dataset.card === hop.card.id );
+      test( 'relations: Back returns to the first part, its tab and its open group, and the button goes',
+        viewer.selected === hop.card.part && feature.shown() && feature.current === 'joints' && ( ! $( 'card-back' ) || $( 'card-back' ).hidden ),
+        { selected: viewer.selected, current: feature.current } );
+      // a pick by hand forgets the way back
+      feature.rowNode( hop.view.rel.id ).querySelector( '.rel-go' ).click();
+      await until( () => viewer.selected === to );
+      const third = cards.find( ( card ) => card.part !== to && card.part !== hop.card.part );
+      if ( third ) {
+        viewer.select( third.part );
+        await until( () => ! $( 'card-back' ) || $( 'card-back' ).hidden );
+        test( 'relations: choosing a part by hand drops the back button', ! $( 'card-back' ) || $( 'card-back' ).hidden );
+      }
+    }
+
+    // ---- show on model ----
+    stage( 'relations: show on model' );
+    setDepth( 'all' );
+    const jointed = cards.find( ( card ) => { feature.cardId = card.id; return index.articulating( card.id, 'all' ).some( ( bone ) => modelPartId( bone, viewer.parts ) ); } );
+    if ( jointed ) {
+      setOnModel( true );
+      await show( jointed.part, 'joints' );
+      const wantTints = index.articulating( jointed.id, 'all' ).map( ( bone ) => modelPartId( bone, viewer.parts ) ).filter( ( part ) => part && part !== jointed.part ).sort();
+      const tints = viewer._tints ? [ ...viewer._tints.keys() ].sort() : [];
+      const colours = viewer._tints ? [ ...new Set( [ ...viewer._tints.values() ].map( ( tone ) => '#' + ( tone?.base?.getHex ? tone.base.getHex() : Number( tone?.base ?? tone ) ).toString( 16 ).padStart( 6, '0' ).toUpperCase() ) ) ] : [];
+      evidence.tinted = tints.length;
+      test( 'relations: Show on model tints the bones that join the selected one, in one colour, and the legend says which',
+        tints.length > 0 && tints.join() === wantTints.join() && colours.join() === RELATION_COLOURS.joins && ! tints.includes( jointed.part )
+          && panel.querySelector( '.rel-legend' )?.dataset.legend === 'joints' && $( 'rel-onmodel' ).getAttribute( 'aria-pressed' ) === 'true',
+        { tints, wantTints, colours } );
+      $( 'rel-onmodel' ).click();
+      test( 'relations: switching it off clears the tint and the legend', ! viewer._tints && ! panel.querySelector( '.rel-legend' ) && $( 'rel-onmodel' ).getAttribute( 'aria-pressed' ) === 'false' && app.state.relOnModel === false );
+      $( 'rel-onmodel' ).click();
+      const againOn = !! viewer._tints && viewer._tints.size === tints.length;
+      feature.card ? feature.card.showTab( 'overview' ) : ( feature.active = false, host.refreshCard() );
+      feature.sync();
+      const offTab = ! viewer._tints;
+      viewer.select( null );
+      feature.sync();
+      test( 'relations: the tint comes back with the switch and goes when the tab or the card is left', againOn && offTab && ! viewer._tints, { againOn, offTab } );
+    }
+    const muscled = regions && cards.find( ( card ) => card.views.some( ( view ) => view.group === 'muscles' && ( view.rel.type === 'origin' || view.rel.type === 'insertion' ) && feature.hasRegion( view.place ) ) );
+    if ( muscled ) {
+      setOnModel( true );
+      await show( muscled.part, 'muscles' );
+      const kinds = new Map();
+      for ( const view of muscled.views ) {
+        if ( view.group !== 'muscles' || ! feature.hasRegion( view.place ) || ( view.rel.type !== 'origin' && view.rel.type !== 'insertion' ) ) continue;
+        kinds.set( view.place, kinds.has( view.place ) && kinds.get( view.place ) !== view.rel.type ? 'both' : view.rel.type );
+      }
+      const display = regions.display;
+      const right = [ ...kinds ].every( ( [ place, kind ] ) => display?.colours?.get( place ) === RELATION_COLOURS[ kind ] && display.ids.includes( place ) );
+      evidence.painted = kinds.size;
+      test( 'relations: with Muscles open, the attachment sites are painted in two colours (insertion, origin) and the legend names them',
+        right && display.ids.length === kinds.size && panel.querySelectorAll( '.rel-legend-item' ).length === 2, { sites: kinds.size, shown: display?.ids.length } );
+      setOnModel( false );
+      feature.sync();
+      test( 'relations: switching it off takes the paint away and gives the landmarks back their own colours', ! feature.paint && feature.landmarks.relationPaint === null && ! regions.display?.colours );
+      setOnModel( true );
+    }
+
+    // ---- both languages, and no draft marks for the student ----
+    stage( 'relations: languages' );
+    setDepth( 'all' );
+    const langBad = [];
+    const texts = {};
+    for ( const lang of [ 'vi', 'en' ] ) {
+      setLanguage( lang );
+      const firstGroup = RELATION_GROUPS.find( ( group ) => index.counts( top.id, 'all' )[ group ] );
+      await show( top.part, firstGroup );
+      if ( $( 'card-tab-relations' ).firstChild.textContent.trim() !== textIn( 'tab_relations', lang ) ) langBad.push( lang + ' tab' );
+      for ( const group of RELATION_GROUPS ) {
+        const name = panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-grp-name` )?.textContent;
+        if ( name !== textIn( 'rel_group_' + group, lang ) ) langBad.push( lang + ' ' + group );
+      }
+      if ( ! $( 'rel-onmodel' ).textContent.includes( textIn( 'rel_on_model', lang ) ) ) langBad.push( lang + ' switch' );
+      const rows = rowsOf( firstGroup );
+      texts[ lang ] = rows.map( ( row ) => row.querySelector( '.rel-row-name' ).textContent ).join( '|' );
+      for ( const row of rows ) {
+        const view = index.relationsFor( top.id, 'all' ).find( ( item ) => item.rel.id === row.dataset.rel );
+        if ( row.querySelector( '.rel-row-name' ).textContent.trim().toLocaleLowerCase( lang ).indexOf( feature.title( view, lang ).toLocaleLowerCase( lang ) ) !== 0 ) langBad.push( lang + ' ' + row.dataset.rel );
+      }
+      const marks = all( panel, '.badge, .tag' ).filter( ( node ) => /draft|nh[aá]p|to check/i.test( node.textContent ) );
+      const draftWords = [ textIn( 'tag_draft', lang ), textIn( 'badge_cross_checked', lang ), textIn( 'badge_to_check', lang ) ].filter( Boolean );
+      if ( new URLSearchParams( location.search ).get( 'dev' ) !== '1' ) {
+        const text = panel.textContent;
+        if ( marks.length || draftWords.some( ( word ) => text.includes( word ) ) ) langBad.push( lang + ' draft mark' );
+      }
+    }
+    evidence.langBad = langBad;
+    test( 'relations: the tab, the groups, the switch and the rows are in the chosen language', ! langBad.filter( ( item ) => ! item.endsWith( 'draft mark' ) ).length && texts.vi !== texts.en, langBad.slice( 0, 8 ) );
+    test( 'relations: no Draft or checking mark is shown to the student', ! langBad.some( ( item ) => item.endsWith( 'draft mark' ) ), langBad );
+    // every row of every part: a title in both languages
+    const nameless = [];
+    for ( const card of cards ) {
+      feature.cardId = card.id;
+      for ( const view of card.views ) for ( const lang of [ 'vi', 'en' ] ) if ( ! feature.title( view, lang ) ) nameless.push( view.rel.id + ' ' + lang );
+    }
+    test( 'relations: every row of every part has a title in both languages', ! nameless.length, nameless.slice( 0, 8 ) );
+  } finally {
+    setLanguage( original.lang );
+    host.setSetting( 'depth', original.depth );
+    host.setSetting( 'relOnModel', original.onModel );
+    feature.open = null;
+    feature.row = null;
+    if ( feature.card ) feature.card.showTab( 'overview' ); else feature.active = false;
+    viewer.select( original.selected || null );
+    host.refreshCard();
+    feature.sync();
+    viewer.setTints( null );
+    viewer.spreadOnSelect = original.spread;
+  }
+}

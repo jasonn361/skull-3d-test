@@ -146,10 +146,12 @@ export class LandmarkRegions {
   colourOf( id ) { return this.byId.get( id )?.colour || null; }
 
   // part: the bone whose regions are painted (null: none); ids: the landmarks to paint on it
-  setDisplay( { part, ids, selected, lang } ) {
+  // colours (optional): a Map of landmark id -> colour that replaces the landmark's own (the
+  // Relations tab paints attachments by kind); names: false paints without the name labels
+  setDisplay( { part, ids, selected, lang, colours = null, names = true } ) {
     const old = this.display;
-    const key = ( d ) => d.part + '|' + d.ids.join();
-    const next = { part: part && ids.length ? part : null, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, lang };
+    const key = ( d ) => d.part + '|' + d.ids.join() + '|' + ( d.colours ? d.ids.map( ( id ) => d.colours.get( id ) || '' ).join() : '' ) + '|' + ( d.names === false ? 0 : 1 );
+    const next = { part: part && ids.length ? part : null, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, lang, colours, names };
     if ( ! next.ids.length ) next.part = null;
     this.display = next;
     if ( key( old ) !== key( next ) ) {
@@ -220,7 +222,7 @@ export class LandmarkRegions {
     for ( const record of shown ) {
       const cut = cuts.get( record.id );
       if ( ! cut ) continue;
-      colour.set( record.colour );
+      colour.set( this.display.colours?.get( record.id ) || record.colour );
       index.set( record.id, n );
       starts.set( record.id, o );
       for ( let i = 0; i < cut.corners.length; i++, o++ ) {

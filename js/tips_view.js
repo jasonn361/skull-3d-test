@@ -187,8 +187,6 @@ export function tipBox( { key, partId = key, facts, tips, all = tips, crude, onC
     onLayout?.();
   } );
 
-  // said once for the whole list, instead of "the app's own tip" under every tip
-  list.append( element( 'p', 'tipbox-note', t( 'tips_app_note' ) ) );
   if ( crudeExists ) {
     const sw = button( t( 'crude_switch' ), 'section-crude-toggle', onCrude );
     if ( crudeId ) sw.id = crudeId;

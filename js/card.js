@@ -22,11 +22,16 @@ function addDraft( el ) {
   if ( badge ) el.append( ' ', badge );
 }
 
+// the tabs' fixed order, whatever order their features arrive in
+const TAB_ORDER = [ 'overview', 'landmarks', 'relations', 'questions' ];
+
 export class SectionCard {
   constructor( { onSetting, onLayout } ) {
     this.onSetting = onSetting;
     this.onLayout = onLayout;
     this.onAttachmentSite = null;
+    // set by the Relations feature: ( part, depth ) -> the Overview's one-line summary, or null
+    this.relationSummary = null;
     this.groups = new Map();
     this.content = null;
     this.group = null;
@@ -55,7 +60,8 @@ export class SectionCard {
     } );
   }
 
-  addTab( id, labelKey, render ) {
+  // options.count( context ): a small number after the tab's label (null: none)
+  addTab( id, labelKey, render, options = {} ) {
     if ( this.tabs.has( id ) ) return;
     const tab = button();
     const panel = element( 'section' );
@@ -69,7 +75,12 @@ export class SectionCard {
     panel.hidden = true;
     this.tabList.append( tab );
     this.body.append( panel );
-    this.tabs.set( id, { tab, panel, labelKey, render } );
+    this.tabs.set( id, { tab, panel, labelKey, render, count: options.count || null } );
+    // keep the tabs in their fixed order (the arrow keys walk the Map, the eye the DOM)
+    const rank = ( key ) => { const i = TAB_ORDER.indexOf( key ); return i < 0 ? TAB_ORDER.length : i; };
+    const sorted = [ ...this.tabs ].sort( ( a, b ) => rank( a[ 0 ] ) - rank( b[ 0 ] ) );
+    this.tabs = new Map( sorted );
+    for ( const [ , entry ] of sorted ) this.tabList.append( entry.tab );
     if ( id === 'overview' ) panel.append( this.metadata );
     if ( this.context ) this.refresh();
   }
@@ -82,10 +93,12 @@ export class SectionCard {
     this.onLayout?.();
   }
 
-  openGroup( id, manifest, state ) {
+  // the card of a group of parts or of a region; names: shown when the card has none (a region's)
+  openGroup( id, manifest, state, names ) {
     const card = this.content?.cards.get( id );
-    if ( card?.type !== 'group' ) return false;
+    if ( card?.type !== 'group' && card?.type !== 'region' ) return false;
     this.group = id;
+    this.groupNames = card.names || names || null;
     this.render( manifest, this.context?.part, state, this.context?.side );
     this.body.scrollTop = 0;
     return true;
@@ -108,7 +121,7 @@ export class SectionCard {
     const scroll = this.body.scrollTop;
     this.context = { manifest, part, state, side };
     const group = this.group && this.content?.cards.get( this.group );
-    renderCard( manifest, part, false, side );
+    renderCard( manifest, part, side );
     $( 'card-tip' ).hidden = true;
     this.tabList.hidden = ! part || !! group;
     this.actions.hidden = !! group;
@@ -121,11 +134,12 @@ export class SectionCard {
     let card;
     if ( group ) {
       const other = getLang() === 'vi' ? 'en' : 'vi';
-      $( 'card-name' ).textContent = nameOf( group.names );
-      $( 'card-alt' ).textContent = group.names[ other ] || '';
+      const names = group.names || this.groupNames || { vi: '', en: '' };
+      $( 'card-name' ).textContent = nameOf( names );
+      $( 'card-alt' ).textContent = names[ other ] || '';
       $( 'card-alt' ).lang = other;
       this.card.hidden = false;
-      if ( group.names.vi_draft ) addDraft( getLang() === 'vi' ? $( 'card-name' ) : $( 'card-alt' ) );
+      if ( names.vi_draft ) addDraft( getLang() === 'vi' ? $( 'card-name' ) : $( 'card-alt' ) );
       card = group;
     } else {
       card = this.content?.cardForPart( part.id, this.groups );
@@ -133,9 +147,14 @@ export class SectionCard {
     }
     const active = group ? 'overview' : this.active;
     this.tabList.setAttribute( 'aria-label', t( 'card_tabs' ) );
-    for ( const [ id, { tab, panel, labelKey, render } ] of this.tabs ) {
+    for ( const [ id, { tab, panel, labelKey, render, count } ] of this.tabs ) {
       const shown = id === active;
       tab.textContent = t( labelKey );
+      const n = count ? count( { card, manifest, part, state, content: this.content } ) : null;
+      if ( n !== null && n !== undefined ) {
+        const mark = element( 'span', 'tab-count', String( n ) );
+        tab.append( ' ', mark );
+      }
       tab.setAttribute( 'aria-selected', String( shown ) );
       tab.tabIndex = shown ? 0 : -1;
       panel.hidden = ! shown;
@@ -206,8 +225,13 @@ export class SectionCard {
       more.append( list );
     }
     if ( part && ! this.group ) {
-      const sites = content.boneAttachments( part.id, depth );
-      if ( sites.length ) more.append( this.attachmentIndex( part, depth, sites, previousIndex ) );
+      // with the Relations tab, the old attachment box is one line that opens the tab
+      const summary = this.relationSummary?.( part, depth );
+      if ( summary ) more.append( summary );
+      else if ( ! this.relationSummary ) {
+        const sites = content.boneAttachments( part.id, depth );
+        if ( sites.length ) more.append( this.attachmentIndex( part, depth, sites, previousIndex ) );
+      }
     }
     if ( more.childNodes.length ) layout.append( more );
   }

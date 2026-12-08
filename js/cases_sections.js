@@ -74,6 +74,27 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
     stage( 'section model and tree' );
     const rows = [ ...document.querySelectorAll( '#parts-tree .tr-part[data-id]' ) ].map( ( el ) => el.dataset.id );
     verify( 'section tree has exactly one home row per model part', same( [ ...rows ].sort(), [ ...ids ].sort() ), { count: rows.length, expected: ids.length } );
+    const treeData = app.tree.data;
+    const everyNode = ( nodes ) => nodes.flatMap( ( n ) => [ n, ...everyNode( n.children || [] ) ] );
+    verify( 'section tree has no repeated part: no link rows and no part twice', ! everyNode( treeData.nodes || [] ).some( ( n ) => n.kind === 'link' ) && ! document.querySelector( '#parts-tree .tr-link, #parts-tree [data-link]' )
+      && new Set( rows ).size === rows.length, { rows: rows.length, unique: new Set( rows ).size } );
+    if ( section.id === 'lower_limb' && ! treeData.fallback ) {
+      // (the tree file is version 2: region > layer > group > part; the ankle's one group,
+      // "Xương cổ chân", holds the two rows)
+      const regionOf = ( id ) => treeData.nodes.find( ( r ) => r.id === id );
+      const ankle = regionOf( 'ankle' ), foot = regionOf( 'foot' );
+      const bare = ( id ) => id.replace( /_r$/, '' ); // model ids carry the side
+      const partsOf = ( g ) => ( g ? everyNode( [ g ] ).filter( ( c ) => c.kind === 'part' ).map( ( c ) => bare( c.id ) ) : [] );
+      const tarsals = everyNode( ankle ? [ ankle ] : [] ).find( ( n ) => n.id === 'tarsals' );
+      const rowsIn = ( g ) => ( g ? g.children.map( ( sub ) => [ sub.id, partsOf( sub ) ] ) : [] );
+      const back = [ 'talus', 'calcaneus' ], front = [ 'navicular', 'cuboid', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform' ];
+      const got = rowsIn( tarsals );
+      verify( 'lower limb: the seven tarsals sit in the ankle in a back row and a front row',
+        got.length === 2 && got[ 0 ][ 0 ] === 'tarsal_back' && got[ 1 ][ 0 ] === 'tarsal_front'
+        && same( got[ 0 ][ 1 ], back ) && same( got[ 1 ][ 1 ], front ), got );
+      verify( 'lower limb: the foot holds no tarsal bone', ! partsOf( regionOf( 'foot' ) ).some( ( id ) => back.concat( front ).includes( id ) ) && !! foot );
+      verify( 'lower limb: femur, tibia and fibula each appear once', [ 'femur', 'tibia', 'fibula' ].every( ( id ) => rows.filter( ( r ) => bare( r ) === id ).length === 1 ) );
+    }
     verify( 'section without tree data uses its flat tree', !! section.treeUrl || app.tree.data.fallback === true );
     verify( 'section model starts with all parts shown', viewer.shownCount() === ids.length );
     for ( const name of [ 'front', 'back', 'right', 'left', 'top', 'below' ] ) {
@@ -142,14 +163,19 @@ async function runCardContentCases( app, verify, stage ) {
   const [ cards, facts, tips ] = await Promise.all( [ section.cardsUrl, section.factsUrl, section.tipsUrl ].map( readJson ) );
   const factIndex = new Map( facts.facts.map( ( fact ) => [ fact.id, fact ] ) );
   const tipsIndex = new Map( Object.values( tips.parts ).flatMap( ( part ) => part.tips.map( ( tip ) => [ tip.id, tip ] ) ) );
-  const part = manifest.parts.find( ( item ) => {
+  // (real tips only since 2026-12-08: a crude tip is rare, so the part with one is preferred, not required)
+  const fixture = ( needCrude ) => manifest.parts.find( ( item ) => {
     const id = item.id.replace( /_[rl]$/, '' );
     const card = cards.cards.find( ( entry ) => entry.id === item.id || entry.id === id );
     const rows = card?.facts?.map( ( key ) => factIndex.get( key ) ).filter( Boolean ) || [];
+    const partTips = ( tips.parts[ item.id ] || tips.parts[ id ] )?.tips || [];
     return card?.text?.extra?.length && rows.some( ( fact ) => fact.status === 'sourced' )
       && rows.some( ( fact ) => fact.status === 'disputed' )
-      && ( tips.parts[ item.id ] || tips.parts[ id ] )?.tips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' );
+      && partTips.some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' )
+      && ( ! needCrude || partTips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' ) );
   } );
+  const part = fixture( true ) || fixture( false );
+  const hasCrude = !! part && ( tips.parts[ part.id ] || tips.parts[ part.id.replace( /_[rl]$/, '' ) ] ).tips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' );
   verify( 'section Overview has a fixture with mixed statuses and ratings', !! part );
   if ( ! part ) return;
   viewer.select( part.id );
@@ -163,14 +189,14 @@ async function runCardContentCases( app, verify, stage ) {
   const factIds = () => [ ...new Set( [ ...overview.querySelectorAll( '[data-fact-id]' ) ].map( ( el ) => el.dataset.factId )
     .concat( [ ...overview.querySelectorAll( '.section-description' ) ].flatMap( ( el ) => el.dataset.description.split( ' ' ) ) ) ) ];
   const tipIds = () => [ ...overview.querySelectorAll( '[data-tip-id]' ) ].map( ( el ) => el.dataset.tipId );
-  if ( ! overview || ! depthButton( 'core' ) || ! depthButton( 'all' ) || ! crudeButton() ) {
+  if ( ! overview || ! depthButton( 'core' ) || ! depthButton( 'all' ) || ( hasCrude && ! crudeButton() ) ) {
     verify( 'section Overview depth and crude controls exist', false );
     viewer.select( null );
     return;
   }
   const original = { depth: app.state.depth, crude: app.state.crude };
   depthButton( 'core' ).click();
-  if ( crudeButton().getAttribute( 'aria-pressed' ) === 'true' ) crudeButton().click();
+  if ( crudeButton()?.getAttribute( 'aria-pressed' ) === 'true' ) crudeButton().click();
   const core = factIds(), clean = tipIds();
   depthButton( 'all' ).click();
   const all = factIds();
@@ -180,15 +206,15 @@ async function runCardContentCases( app, verify, stage ) {
   verify( 'section Overview depth switches between core and all', core.length > 0 && core.length < all.length
     && core.every( ( id ) => all.includes( id ) && factIndex.get( id )?.depth === 'core' )
     && depthButton( 'all' ).getAttribute( 'aria-pressed' ) === 'true', { core, all } );
-  crudeButton().click();
+  if ( hasCrude ) crudeButton().click();
   const withCrude = tipIds();
   verify( 'section Overview shows only checked tips', withCrude.length > 0
     && withCrude.every( ( id ) => tipsIndex.get( id )?.checked?.status === 'checked' ), withCrude );
-  verify( 'section Overview crude switch reveals checked crude tips', clean.length > 0
+  verify( 'section Overview crude switch reveals checked crude tips (when the part has one)', clean.length > 0
     && clean.every( ( id ) => tipsIndex.get( id )?.rating === 'clean' )
-    && withCrude.some( ( id ) => tipsIndex.get( id )?.rating === 'crude' )
-    && crudeButton().getAttribute( 'aria-pressed' ) === 'true', { clean, withCrude } );
-  if ( ! original.crude ) crudeButton().click();
+    && ( ! hasCrude || ( withCrude.some( ( id ) => tipsIndex.get( id )?.rating === 'crude' )
+    && crudeButton().getAttribute( 'aria-pressed' ) === 'true' ) ), { clean, withCrude, hasCrude } );
+  if ( hasCrude && ! original.crude ) crudeButton().click();
   depthButton( original.depth || 'core' ).click();
   $( 'card-close' ).click();
   verify( 'the card X clears the selection', viewer.selected === null && $( 'card' ).hidden );
@@ -214,15 +240,32 @@ async function runTipBoxCases( app, verify, stage ) {
     const entry = content.cardForPart( part.id, card.groups );
     if ( entry && ! byCard.has( entry.id ) ) byCard.set( entry.id, part.id );
   }
-  const problems = { draft: [], first: [], lang: [], twice: [], twin: [], empty: [], own: [], repeat: [] };
+  const problems = { draft: [], first: [], lang: [], twice: [], twin: [], empty: [], own: [], repeat: [], open: [] };
   const boxes = {};
   const seen = { vi: new Set(), en: new Set() };
   let twinChecked = 0;
+  // the region and class cards with tips of their own (tarsals, metatarsals...): opened from the Parts panel
+  const targets = [ ...byCard ];
+  for ( const id of Object.keys( tips.parts ) ) {
+    if ( ! id.includes( '.' ) && ! byCard.has( id ) && content.cards.has( id ) && tips.parts[ id ].tips.length ) targets.push( [ id, null ] );
+  }
+  const openGroupCard = async ( id ) => {
+    viewer.select( null );
+    const g = [ ...( app.tree?.ui?.groups?.values() || [] ) ].find( ( x ) => x.node.card === id );
+    if ( g?.parts?.[ 0 ] ) app.tree.ui.reveal( g.parts[ 0 ], false );
+    await wait( 40 );
+    const link = document.querySelector( `#parts-tree .intro .lk[data-card="${ id }"]` );
+    if ( ! link ) return false;
+    link.click();
+    await wait( 40 );
+    return card.group === id;
+  };
   for ( const lang of [ 'vi', 'en' ] ) {
     setLang( lang );
     await wait( 40 );
-    for ( const [ cardId, partId ] of byCard ) {
-      viewer.select( partId );
+    for ( const [ cardId, partId ] of targets ) {
+      if ( partId ) viewer.select( partId );
+      else if ( ! await openGroupCard( cardId ) ) { problems.open.push( cardId ); continue; }
       $( 'card-tab-overview' )?.click();
       if ( card.active !== 'overview' ) card.showTab( 'overview' );
       if ( app.state.depth !== 'all' ) $( 'card-depth' )?.querySelector( '[data-depth="all"]' )?.click();
@@ -291,15 +334,17 @@ async function runTipBoxCases( app, verify, stage ) {
   verify( 'tips: the gold tip box comes first on a bone card, right after what a landmark is', ! problems.first.length, problems.first.slice( 0, 8 ) );
   verify( 'tips: a tip shows only in its own languages', ! problems.lang.length, problems.lang.slice( 0, 8 ) );
   verify( 'tips: a Vietnamese-only tip shows in Vietnamese and never in English, and the reverse',
-    viOnly.length > 0 && enOnly.length > 0 && viOnly.some( ( id ) => seen.vi.has( id ) ) && enOnly.some( ( id ) => seen.en.has( id ) )
+    ( ! viOnly.length || viOnly.some( ( id ) => seen.vi.has( id ) ) ) && ( ! enOnly.length || enOnly.some( ( id ) => seen.en.has( id ) ) )
     && ! viOnly.some( ( id ) => seen.en.has( id ) ) && ! enOnly.some( ( id ) => seen.vi.has( id ) ),
     { viOnly: viOnly.length, enOnly: enOnly.length } );
+  verify( 'tips: the class and region cards with tips open from the Parts panel (' + ( targets.length - byCard.size ) + ')', ! problems.open.length, problems.open.slice( 0, 8 ) );
   verify( 'tips: no fact is both in a shown sentence and a bullet', ! problems.twice.length, problems.twice.slice( 0, 8 ) );
-  verify( 'tips: every crude tip opens its clean twin right under it', twinChecked > 0 && ! problems.twin.length, { twinChecked, bad: problems.twin.slice( 0, 8 ) } );
-  verify( 'tips: the box tip is about the part itself when such a tip exists (not LAMP on the femur in English)',
-    ! problems.own.length && !! boxes[ 'femur:en' ] && boxes[ 'femur:en' ] !== 'femur.t14', { bad: problems.own.slice( 0, 8 ), femurEn: boxes[ 'femur:en' ] } );
-  verify( 'tips: no tip in the More list repeats the box tip (talus in Vietnamese)', ! problems.repeat.length
-    && boxes[ 'talus:vi' ] === 'talus.t10' && repeats( 'x “Trên chày, dưới gót, trước ghe”: xương sên khớp', 'Trên chày, dưới gót, trước ghe, / Sên không cơ bám' ),
+  const twins = [ ...tipsIndex.values() ].filter( ( tip ) => tip.twin && tip.checked?.status === 'checked' ).length;
+  verify( 'tips: every crude tip opens its clean twin right under it', ( twinChecked > 0 || ! twins ) && ! problems.twin.length, { twinChecked, twins, bad: problems.twin.slice( 0, 8 ) } );
+  verify( 'tips: the box tip is about the part itself when such a tip exists',
+    ! problems.own.length && !! boxes[ 'femur:en' ], { bad: problems.own.slice( 0, 8 ), femurEn: boxes[ 'femur:en' ] } );
+  verify( 'tips: no tip in the More list repeats the box tip', ! problems.repeat.length
+    && repeats( 'x “Trên chày, dưới gót, trước ghe”: xương sên khớp', 'Trên chày, dưới gót, trước ghe, / Sên không cơ bám' ),
     { bad: problems.repeat.slice( 0, 8 ), talusVi: boxes[ 'talus:vi' ] } );
   verify( 'tips: no landmark card is left without a line saying what it is', ! problems.empty.length, problems.empty.slice( 0, 8 ) );
   setLang( startLang );

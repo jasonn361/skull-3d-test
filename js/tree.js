@@ -1,134 +1,95 @@
-// The parts drawer's tree (content/skull_tree.json): groups that open and close, a part row per
-// part with its colour dot, name and eye, the class memory tips inside their groups, and the
-// search. A missing or wrong tree file gives one flat group per manifest class instead.
+// The Parts panel's tree: ONE reader and ONE renderer for every section (content/<pack>/tree.json,
+// version 2). Section > region > layer > group > part > landmark. Every row has the same form:
+// [chevron slot][colour dot][number chip] name / small second name (the other language) [count][eye].
+// Three drawing rules take the empty levels out (never the file): (1) a region with one layer
+// shows no layer heading; (2) a group that is the only row of its parent is not drawn (its rows
+// move up, its card joins the parent's intro); (3) a region or group of exactly one part, with
+// no card and no tip, is drawn as that part's row. A missing or wrong file gives one region per
+// manifest class instead.
 import { t, nameOf, fill, getLang } from './i18n.js';
-import { classTipFor, classTipKey } from './tips.js';
-import { orderedGroups, classTipBlock, fillToggle } from './ui.js';
+import { orderedGroups } from './ui.js';
 import { modelPartId } from './content.js';
 
 const SHOW_DRAFTS = new URLSearchParams( location.search ).get( 'dev' ) === '1';
-
-// class tips shown in the tree (once each), as in the old parts list
-const TIP_KEYS = [ 'cranial', 'facial', 'teeth' ];
 const DIGITS = /^\d+$/;
+// the layers in their fixed order (their headings come from content/layers.json)
+export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'organ' ];
 
 // Tone marks and case left out, for the search: NFD, the combining marks removed, and the
 // d with stroke (which has no decomposition) mapped to d by hand.
 export function fold( s ) {
-  return String( s || '' ).normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /[\u0111\u0110]/g, 'd' ).toLowerCase();
+  return String( s || '' ).normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).replace( /[đĐ]/g, 'd' ).toLowerCase();
 }
 
 // The tree file checked against the manifest. Returns the tree in the page's own form, or null
-// when anything is wrong: { section, groups: [ node ] } where a node is
-// { kind: 'group', id, cls, names, children } or { kind: 'part', id, short }.
+// when anything is wrong: { section, nodes, groupCards, fallback: false } where a node is
+//   { kind: 'region' | 'group', id, names, card, tip, num, find, children }
+//   { kind: 'layer', id: '<region>:<layer>', layer, children }
+//   { kind: 'part', id (the model's id), num, short, find }
+// groupCards: model part id -> the card of the nearest group above it that has one.
+// (That a card or a tip exists is checked by the content check tool, not here.)
 export function checkTree( data, manifest ) {
   try {
-    if ( ! data || typeof data !== 'object' || data.version !== 1 ) return null;
+    if ( ! data || typeof data !== 'object' || data.version !== 2 ) return null;
     const section = data.section && typeof data.section.id === 'string' && data.section.id ? data.section.id : null;
-    if ( ! section ) return null;
-    if ( Array.isArray( data.regions ) ) return checkRegions( data, manifest, section );
-    if ( ! Array.isArray( data.nodes ) || ! data.nodes.length ) return null;
+    if ( ! section || ! Array.isArray( data.nodes ) || ! data.nodes.length ) return null;
     const known = new Set( manifest.parts.map( ( p ) => p.id ) );
-    const seen = new Set(), ids = new Set();
+    const seen = new Set(), ids = new Set(), groupCards = new Map();
     const str = ( x ) => typeof x === 'string' && x.trim().length > 0;
-    const named = ( n ) => ( n.class !== undefined ? ( str( n.class ) && !! manifest.classes[ n.class ] ) : ( str( n.vi ) && str( n.en ) ) );
-    const node = ( n, depth ) => {
-      if ( ! n || typeof n !== 'object' || ! str( n.id ) || ids.has( n.id ) || ! named( n ) || depth > 3 ) return null;
-      ids.add( n.id );
-      const hasParts = Array.isArray( n.parts ), hasKids = Array.isArray( n.children );
-      if ( hasParts === hasKids ) return null;
-      const g = { kind: 'group', id: n.id, cls: n.class || null, names: n.class ? null : { vi: n.vi, en: n.en }, children: [] };
-      if ( hasParts ) {
-        if ( ! n.parts.length ) return null;
-        for ( const p of n.parts ) {
-          const id = typeof p === 'string' ? p : p && p.id;
-          if ( ! str( id ) || ! known.has( id ) || seen.has( id ) ) return null;
-          if ( typeof p !== 'string' && ! ( str( p.vi ) && str( p.en ) ) ) return null;
-          seen.add( id );
-          g.children.push( { kind: 'part', id, short: typeof p === 'string' ? null : { vi: p.vi, en: p.en } } );
-        }
-      } else {
-        if ( ! n.children.length ) return null;
-        for ( const c of n.children ) {
-          const k = node( c, depth + 1 );
-          if ( ! k ) return null;
-          g.children.push( k );
-        }
-      }
-      return g;
+    const named = ( n ) => str( n.label?.vi ) && str( n.label?.en );
+    const words = ( n ) => {
+      if ( n.find === undefined ) return [];
+      if ( ! Array.isArray( n.find ) || ! n.find.every( str ) ) throw new Error( 'find' );
+      return n.find.slice();
     };
-    const groups = [];
-    for ( const n of data.nodes ) {
-      const g = node( n, 0 );
-      if ( ! g ) return null;
-      groups.push( g );
-    }
+    const opt = ( x ) => { if ( x !== undefined && ! str( x ) ) throw new Error( 'text' ); return x || null; };
+    const node = ( n, where, depth, card ) => {
+      if ( typeof n === 'string' ) n = { part: n };
+      if ( ! n || typeof n !== 'object' ) throw new Error( 'node' );
+      if ( n.part !== undefined ) {
+        const id = str( n.part ) ? modelPartId( n.part, known ) : null;
+        if ( ! id || seen.has( id ) || ( where !== 'layer' && where !== 'group' ) ) throw new Error( 'part' );
+        if ( n.short !== undefined && ! ( str( n.short?.vi ) && str( n.short?.en ) ) ) throw new Error( 'short' );
+        seen.add( id );
+        if ( card ) groupCards.set( id, card );
+        return { kind: 'part', id, num: opt( n.num ), short: n.short ? { vi: n.short.vi, en: n.short.en } : null, find: words( n ) };
+      }
+      if ( ! Array.isArray( n.children ) || ! n.children.length ) throw new Error( 'empty' );
+      if ( n.kind === 'layer' ) {
+        if ( where !== 'region' || ! LAYER_ORDER.includes( n.layer ) ) throw new Error( 'layer' );
+        return { kind: 'layer', layer: n.layer, children: n.children.map( ( c ) => node( c, 'layer', 0, card ) ) };
+      }
+      if ( n.kind !== 'region' && n.kind !== 'group' ) throw new Error( 'kind' );
+      if ( ( n.kind === 'region' ) !== ( where === 'top' ) ) throw new Error( 'place' );
+      if ( n.kind === 'group' && depth >= 2 ) throw new Error( 'depth' );
+      if ( ! str( n.id ) || ! /^[\w-]+$/.test( n.id ) || ids.has( n.id ) || ! named( n ) ) throw new Error( 'id' );
+      ids.add( n.id );
+      const out = { kind: n.kind, id: n.id, names: { vi: n.label.vi, en: n.label.en }, card: opt( n.card ), tip: opt( n.tip ), num: opt( n.num ), find: words( n ) };
+      const below = n.kind === 'group' && out.card ? out.card : card;
+      out.children = n.children.map( ( c ) => node( c, n.kind, n.kind === 'group' ? depth + 1 : 0, below ) );
+      if ( n.kind === 'region' ) {
+        const layers = out.children.map( ( c ) => c.layer );
+        if ( out.children.some( ( c ) => c.kind !== 'layer' ) || new Set( layers ).size !== layers.length
+          || layers.some( ( l, i ) => i && LAYER_ORDER.indexOf( l ) < LAYER_ORDER.indexOf( layers[ i - 1 ] ) ) ) throw new Error( 'layers' );
+        for ( const c of out.children ) c.id = out.id + ':' + c.layer;
+      }
+      return out;
+    };
+    const nodes = data.nodes.map( ( n ) => node( n, 'top', 0, null ) );
     // every part of the manifest exactly once
     if ( seen.size !== known.size ) return null;
-    return { section, groups, fallback: false };
+    return { section, nodes, groupCards, fallback: false };
   } catch ( e ) { return null; }
 }
 
-function checkRegions( data, manifest, section ) {
-  const known = new Set( manifest.parts.map( ( part ) => part.id ) );
-  const validId = ( id ) => typeof id === 'string' && /^[\w-]+$/.test( id );
-  const named = ( item ) => typeof item?.vi === 'string' && !! item.vi.trim() && typeof item.en === 'string' && !! item.en.trim();
-  const paths = new Set(), homes = new Map(), links = [], groupCards = new Map(), cardRows = [];
-  for ( const [ id, entry ] of Object.entries( data.groups_of_parts || {} ) ) {
-    if ( ! validId( id ) || ! named( entry.label ) || ! Array.isArray( entry.parts ) ) return null;
-    const members = new Set();
-    for ( const part of entry.parts ) {
-      const modelId = modelPartId( part, known );
-      if ( ! modelId || groupCards.has( modelId ) ) return null;
-      members.add( modelId );
-      groupCards.set( modelId, id );
-    }
-    for ( const region of entry.card_row_in || [] ) cardRows.push( { id, region, names: entry.label, members } );
-  }
-  function group( id, cls, names, children ) {
-    if ( ! validId( cls ) || ! named( names ) || paths.has( id ) || ! children.length ) throw new Error( 'Invalid group' );
-    paths.add( id );
-    return { kind: 'group', id, cls: null, names, children };
-  }
-  const groups = data.regions.map( ( region ) => {
-    const regions = region.groups.map( ( subgroup ) => {
-      const path = region.id + '/' + subgroup.id;
-      const children = subgroup.items.map( ( item ) => {
-        const id = modelPartId( item.part, known );
-        const rowPath = path + '/' + item.part;
-        if ( ! id || typeof item.home !== 'boolean' || paths.has( rowPath ) ) throw new Error( 'Invalid part row' );
-        paths.add( rowPath );
-        if ( item.home ) {
-          if ( homes.has( id ) ) throw new Error( 'Repeated home row' );
-          homes.set( id, region.label );
-          return { kind: 'part', id, path: rowPath, short: null };
-        }
-        const link = { kind: 'link', id, path: rowPath, short: null };
-        links.push( link );
-        return link;
-      } );
-      for ( const card of cardRows.filter( ( entry ) =>
-        entry.region === region.id && children.some( ( child ) => entry.members.has( child.id ) ) ) ) {
-        children.push( { kind: 'card', id: card.id, path: path + '/~' + card.id, names: card.names } );
-      }
-      return group( path, subgroup.id, subgroup.label, children );
-    } );
-    const node = group( region.id, region.id, region.label, regions );
-    node.region = true;
-    return node;
-  } );
-  if ( ! groups.length || homes.size !== known.size ) return null;
-  for ( const link of links ) link.home = homes.get( link.id );
-  return { section, groups, groupCards, regional: true, fallback: false };
-}
-
-// One flat group per manifest class (the classes' own names), when the tree file is missing,
-// wrong, or not here yet.
+// One region per manifest class (the classes' own names), one layer each, when the tree file is
+// missing, wrong, or not here yet.
 export function fallbackTree( manifest, section ) {
-  const groups = orderedGroups( manifest, section ).map( ( [ cls, parts ] ) => ( {
-    kind: 'group', id: cls, cls, names: null, children: parts.map( ( p ) => ( { kind: 'part', id: p.id, short: null } ) ),
+  const nodes = orderedGroups( manifest, section ).map( ( [ cls, parts ] ) => ( {
+    kind: 'region', id: cls, names: manifest.classes[ cls ], card: null, tip: null, num: null, find: [],
+    children: [ { kind: 'layer', id: cls + ':bone', layer: 'bone', children: parts.map( ( p ) => ( { kind: 'part', id: p.id, num: null, short: null, find: [] } ) ) } ],
   } ) );
-  return { section: section?.id || manifest.section?.id || manifest.section, groups, fallback: true };
+  return { section: section?.id || manifest.section?.id || manifest.section, nodes, groupCards: new Map(), fallback: true };
 }
 
 const EYE = {
@@ -137,123 +98,113 @@ const EYE = {
   half: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><path d="M12 5.5v13C5.6 18.5 2 12 2 12s3.6-6.5 10-6.5z" fill="currentColor" opacity="0.55"/></svg>',
 };
 
+const el = ( tag, cls ) => { const e = document.createElement( tag ); if ( cls ) e.className = cls; return e; };
+const other = () => ( getLang() === 'vi' ? 'en' : 'vi' );
+
 export class PartsTree {
-  // opts: { root, none, manifest, viewer: () => viewer, onPick( id ), onEye( ids, hidden ), onSave( openIds ), beforeTap() }
+  // opts: { root, none, manifest, viewer: () => viewer, onPick( id ), onEye( ids, hidden ), onSave( openIds ), beforeTap(),
+  //   content: () => the section's content or null, depth: () => 'core' | 'all', layers: () => the layer list or null,
+  //   onCard( cardId, names ), onGroupOpen( regionId, partIds ) }
   constructor( opts ) {
     this.o = opts;
     this.root = opts.root;
     this.manifest = opts.manifest;
     this.byId = new Map( opts.manifest.parts.map( ( p ) => [ p.id, p ] ) );
     this.data = null; // the tree in use (checkTree / fallbackTree form)
-    this.userOpen = new Set(); // groups opened by the user's own taps (remembered between visits)
-    this.autoOpen = new Set(); // groups opened for a selection (not remembered)
+    // rows opened by the user's own taps (remembered between visits): region and group ids, a part
+    // id for its landmarks; a layer is open unless '-<region>:<layer>' is here
+    this.userOpen = new Set();
+    this.autoOpen = new Set(); // rows opened for a selection (not remembered)
     this.filter = ''; // the folded words of the search, joined by one space
-    this.groups = new Map(); // group id -> { node, el, row, kids, parts: [ ids ], parent, hay, tip }
-    this.rows = new Map(); // part id -> { el, name, eye, parent, hay, num }
-    this.links = [];
-    this.cardRows = [];
+    this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay, intro, lv }
+    this.rows = new Map(); // part id -> { el, name, eye, parent, hay, num, find, short, part, node }
     this.provider = null;
-    this.branches = new Map();
+    this.branches = new Map(); // part id -> its landmark rows
   }
 
-  // Builds every row (51 parts: all at once). `open`: the remembered open groups (unknown ids are
-  // left out one by one).
+  // The rows a region or group shows, after drawing rules 1 and 2; `cards`: its own card and the
+  // cards of the groups rule 2 took out; `hay`: their names, so the search still finds them.
+  _rowsOf( node ) {
+    let kids = node.children;
+    const cards = node.card ? [ { id: node.card, names: node.names } ] : [];
+    const hidden = [];
+    if ( node.kind === 'region' && kids.length === 1 ) kids = kids[ 0 ].children;
+    while ( kids.length === 1 && kids[ 0 ].kind === 'group' ) {
+      const g = kids[ 0 ];
+      if ( g.card ) cards.push( { id: g.card, names: g.names } );
+      hidden.push( g );
+      kids = g.children;
+    }
+    return { kids, cards, hidden };
+  }
+
+  // Builds every row (all at once). `open`: the remembered open rows (unknown ids are left out
+  // one by one).
   build( tree, open ) {
     const keepOpen = open || [ ...this.userOpen ];
     this.data = tree;
     this.groups.clear();
     this.rows.clear();
-    this.links = [];
-    this.cardRows = [];
     this.branches.clear();
     this.root.textContent = '';
-    const tipShown = new Set();
-    const add = ( node, parentEl, parent, lv ) => {
-      if ( node.kind === 'part' || node.kind === 'link' ) {
-        const row = this._partRow( node, parent, lv );
+    const add = ( node, parentEl, parent, lv, region, extraHay ) => {
+      if ( node.kind === 'part' ) {
+        const row = this._partRow( node, parent, lv, extraHay );
         parentEl.append( row );
-        if ( this.provider ) this._providerRows( node, parent, lv, row, parentEl );
-        return node.kind === 'part' ? [ node.id ] : [];
+        if ( this.provider ) this._providerRows( node, region, lv, row, parentEl );
+        return [ node.id ];
       }
-      if ( node.kind === 'card' ) {
-        parentEl.append( this._cardRow( node, lv ) );
-        return [];
+      const at = node.kind === 'region' ? node.id : region;
+      const { kids, cards, hidden } = this._rowsOf( node );
+      const said = [ node, ...hidden ].flatMap( ( n ) => ( n.names ? [ n.names.vi, n.names.en, ...n.find ] : [] ) );
+      // rule 3: one part, no card, no tip: that part's row at this level
+      if ( node.kind !== 'layer' && kids.length === 1 && kids[ 0 ].kind === 'part' && ! cards.length && ! node.tip ) {
+        return add( kids[ 0 ], parentEl, parent, lv, at, said );
       }
-      // a group of a single part is shown as a part row at the group's level
-      if ( ! tree.regional && node.children.length === 1 && node.children[ 0 ].kind === 'part' ) return add( node.children[ 0 ], parentEl, parent, lv );
-      const g = this._groupRow( node, parent, lv );
+      const g = this._groupRow( node, parent, lv, said );
       parentEl.append( g.el );
-      if ( node.region ) {
-        g.note = document.createElement( 'p' );
-        g.note.className = 'tree-region-note muted';
-        g.note.hidden = true;
-        g.kids.append( g.note );
-      }
-      // the class tip, once, as the first row of its group (top level only)
-      if ( ! tree.regional && lv === 0 ) {
-        const key = this._tipKey( node );
-        if ( key && TIP_KEYS.includes( key ) && ! tipShown.has( key ) ) {
-          tipShown.add( key );
-          const wrap = document.createElement( 'div' );
-          wrap.className = 'tr-tip';
-          wrap.style.setProperty( '--lv', lv + 1 );
-          const box = classTipBlock( key, () => this.o.onTip?.() );
-          box.id = 'tree-tip-' + key;
-          wrap.append( box );
-          g.kids.append( wrap );
-          g.tip = wrap;
-        }
-      }
+      if ( cards.length ) g.intro = this._intro( g, cards, lv );
       const ids = [];
-      for ( const c of node.children ) ids.push( ...add( c, g.kids, g, lv + 1 ) );
+      // a layer's rows are not indented further than its heading
+      const next = node.kind === 'layer' ? lv : lv + 1;
+      for ( const c of kids ) ids.push( ...add( c, g.kids, g, next, at ) );
       g.parts = ids;
       return ids;
     };
-    for ( const n of tree.groups ) add( n, this.root, null, 0 );
-    this.userOpen = new Set( keepOpen.filter( ( id ) => this.groups.has( id ) || this.branches.has( id ) ) );
+    for ( const n of tree.nodes ) add( n, this.root, null, 0, null );
+    this.userOpen = new Set( keepOpen.filter( ( id ) => this.groups.has( id ) || this.branches.has( id )
+      || ( id[ 0 ] === '-' && this.groups.get( id.slice( 1 ) )?.node.kind === 'layer' ) ) );
     this.autoOpen = new Set( [ ...this.autoOpen ].filter( ( id ) => this.groups.has( id ) ) );
     this.refresh();
     this._applyFilter();
   }
 
-  _tipKey( node ) {
-    if ( node.cls ) return classTipKey( node.cls );
-    const keys = new Set();
-    const walk = ( n ) => { if ( n.kind === 'part' ) keys.add( classTipKey( this.byId.get( n.id ).class ) ); else n.children.forEach( walk ); };
-    walk( node );
-    return keys.size === 1 ? [ ...keys ][ 0 ] : null;
-  }
-
-  _groupRow( node, parent, lv ) {
-    const el = document.createElement( 'div' );
-    el.className = 'tg';
-    el.dataset.gid = node.id;
-    const row = document.createElement( 'div' );
-    row.className = 'tr tr-group';
+  // a region, layer or group row, with the box its rows go in
+  _groupRow( node, parent, lv, said ) {
+    const box = el( 'div', 'tg' );
+    box.dataset.gid = node.id;
+    const row = el( 'div', 'tr tr-group tr-' + node.kind );
     row.style.setProperty( '--lv', lv );
-    const chev = document.createElement( 'button' );
+    const chev = el( 'button', 'chev' );
     chev.type = 'button';
-    chev.className = 'chev';
     chev.innerHTML = '<span class="chev-i" aria-hidden="true"></span>';
-    const nm = document.createElement( 'span' );
-    nm.className = 'nm';
-    const cnt = document.createElement( 'span' );
-    cnt.className = 'cnt';
+    row.append( chev );
+    if ( node.num ) { const num = el( 'span', 'num' ); num.textContent = node.num; row.append( num ); }
+    const names = el( 'span', 'names' ), nm = el( 'span', 'nm' ), sub = el( 'span', 'sub' );
+    names.append( nm, sub );
+    const cnt = el( 'span', 'cnt' );
     const eye = this._eye();
-    row.append( chev, nm, cnt, eye );
-    const kids = document.createElement( 'div' );
-    kids.className = 'tg-kids';
-    kids.id = 'tg-kids-' + node.id;
+    row.append( names, cnt, eye );
+    const kids = el( 'div', 'tg-kids' );
+    kids.id = 'tg-kids-' + node.id.replace( ':', '-' );
     chev.setAttribute( 'aria-controls', kids.id );
-    el.append( row, kids );
-    const names = node.cls ? this.manifest.classes[ node.cls ] : node.names;
-    // the bracketed tooth range of a group's name is left out of the search
-    const hay = fold( [ names.vi, names.en ].join( ' | ' ).replace( /\s*\([^)]*\)/g, '' ) );
-    const g = { node, el, row, kids, chev, nm, cnt, eye, parts: [], parent, names, hay, tip: null, lv };
+    box.append( row, kids );
+    const hay = fold( said.join( ' | ' ) );
+    const g = { node, el: box, row, kids, chev, nm, sub, cnt, eye, parts: [], parent, names: node.names || null, hay, intro: null, lv };
     this.groups.set( node.id, g );
     const toggle = () => this.toggleGroup( node.id ); // (does nothing while a filter is active)
     chev.addEventListener( 'click', toggle );
-    nm.addEventListener( 'click', toggle );
+    names.addEventListener( 'click', toggle );
     eye.addEventListener( 'click', () => {
       this.o.beforeTap?.();
       const v = this.o.viewer();
@@ -263,82 +214,87 @@ export class PartsTree {
     return g;
   }
 
-  _partRow( node, parent, lv ) {
-    const p = this.byId.get( node.id );
-    const el = document.createElement( 'div' );
-    const link = node.kind === 'link';
-    el.className = link ? 'tr tr-link' : 'tr tr-part';
-    if ( link ) el.dataset.link = p.id;
-    else el.dataset.id = p.id;
-    if ( node.path ) el.dataset.path = node.path;
-    el.style.setProperty( '--lv', lv );
-    const dot = document.createElement( 'span' );
-    dot.className = 'dot';
-    dot.style.background = p.color;
-    const name = document.createElement( 'button' );
-    name.type = 'button';
-    name.className = 'part-name';
-    name.innerHTML = '<span class="num"></span><span class="nm"></span><span class="tag"></span>';
-    if ( p.fdi ) name.querySelector( '.num' ).textContent = String( p.fdi );
-    else name.querySelector( '.num' ).remove();
-    const eye = link ? null : this._eye();
-    if ( this.data.regional ) {
-      const draft = document.createElement( 'span' );
-      draft.className = 'tree-name-draft';
-      draft.hidden = true;
-      name.querySelector( '.nm' ).after( draft );
+  // The intro of an open region or group: the first core sentence of its card (two lines at
+  // most), then one link per card. Never a memory tip: those are on the cards.
+  _intro( g, cards, lv ) {
+    const box = el( 'div', 'intro' );
+    box.style.setProperty( '--lv', lv );
+    const txt = el( 'p', 'txt' ), links = el( 'div', 'links' );
+    box.append( txt, links );
+    const buttons = cards.map( ( card ) => {
+      const b = el( 'button', 'lk' );
+      b.type = 'button';
+      b.dataset.card = card.id;
+      b.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onCard?.( card.id, card.names ); } );
+      links.append( b );
+      return { b, card };
+    } );
+    g.kids.append( box );
+    return { box, txt, buttons, cards };
+  }
+
+  _fillIntro( g, content ) {
+    const { box, txt, buttons, cards } = g.intro;
+    let text = '', any = false;
+    for ( const { b, card } of buttons ) {
+      const has = !! content?.cards.has( card.id );
+      b.hidden = ! has;
+      any = any || has;
+      const label = fill( t( 'card_link' ), { name: nameOf( card.names ) } );
+      if ( b.textContent !== label ) b.textContent = label;
     }
-    let home;
-    if ( link ) {
-      home = document.createElement( 'span' );
-      home.className = 'tree-home muted';
-      name.append( home );
-      el.append( name );
-    } else el.append( dot, name, eye );
+    for ( const card of cards ) {
+      if ( text ) break;
+      const first = content?.sentences( content.cards.get( card.id ), 'core' )[ 0 ];
+      if ( first ) text = nameOf( first );
+    }
+    if ( txt.textContent !== text ) txt.textContent = text;
+    txt.hidden = ! text;
+    box.hidden = ! any || !! this.filter;
+  }
+
+  _partRow( node, parent, lv, extraHay ) {
+    const p = this.byId.get( node.id );
+    const row = el( 'div', 'tr tr-part' );
+    row.dataset.id = p.id;
+    row.style.setProperty( '--lv', lv );
+    const slot = el( 'span', 'slot' );
+    const dot = el( 'span', 'dot' );
+    dot.style.background = p.color;
+    const name = el( 'button', 'part-name' );
+    name.type = 'button';
+    const num = node.num || ( p.fdi ? String( p.fdi ) : '' );
+    name.innerHTML = ( num ? '<span class="num"></span>' : '' ) + '<span class="names"><span class="nm"></span><span class="sub"></span></span><span class="tree-name-draft" hidden></span><span class="tag"></span>';
+    if ( num ) name.querySelector( '.num' ).textContent = num;
+    const eye = this._eye();
+    row.append( slot, dot, name, eye );
     const short = node.short;
-    const hay = fold( [ short?.vi, short?.en, p.vi, p.en ].filter( Boolean ).join( ' | ' ) );
-    const ray = this.data.regional && /_([1-5])(?:_[rl])?$/.exec( p.id );
-    const r = { el, name, eye, parent, hay, num: p.fdi ? String( p.fdi ) : ray?.[ 1 ] || '', short, part: p, home, node };
-    if ( link ) this.links.push( r );
-    else this.rows.set( p.id, r );
+    const hay = fold( [ short?.vi, short?.en, p.vi, p.en, ...node.find, ...( extraHay || [] ) ].filter( Boolean ).join( ' | ' ) );
+    const r = { el: row, name, eye, slot, parent, hay, num, find: node.find, short, part: p, node };
+    this.rows.set( p.id, r );
     name.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onPick( p.id ); } );
-    eye?.addEventListener( 'click', () => {
+    eye.addEventListener( 'click', () => {
       this.o.beforeTap?.();
       this.o.onEye( [ p.id ], this._shown( this.o.viewer(), p.id ) );
     } );
-    return el;
-  }
-
-  _cardRow( node, lv ) {
-    const row = document.createElement( 'button' );
-    row.className = 'tr tree-card-row';
-    row.type = 'button';
-    row.dataset.groupCard = node.id;
-    row.dataset.path = node.path;
-    row.style.setProperty( '--lv', lv );
-    row.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onCard?.( node.id ); } );
-    this.cardRows.push( { row, node } );
     return row;
   }
 
-  // A feature may supply child rows without changing the section's home-part index.
-  // The provider receives { part, region, home } and returns child records with optional presentation hooks.
+  // A feature may supply child rows of a part (its landmarks). The provider receives
+  // { part, region } and returns child records { id, kind, names, visible(), aliases(), pick(), render( button ) }.
   setChildrenProvider( provider ) {
     this.provider = provider;
     if ( this.data ) this.build( this.data );
   }
 
-  _providerRows( node, parent, lv, row, parentEl ) {
-    const rows = this.provider( {
-      part: node.id, region: parent?.node.id.split( '/' )[ 0 ], home: node.kind === 'part',
-    } );
+  _providerRows( node, region, lv, row, parentEl ) {
+    const rows = this.provider( { part: node.id, region } );
     if ( ! rows?.length ) return;
-    const id = node.path || node.id;
-    const toggle = document.createElement( 'button' );
-    const children = document.createElement( 'div' );
+    const id = node.id;
+    const toggle = el( 'button', 'chev landmark-tree-toggle' );
+    const children = el( 'div', 'tree-children' );
     children.id = 'tree-children-' + id;
     toggle.type = 'button';
-    toggle.className = 'chev landmark-tree-toggle';
     toggle.innerHTML = '<span class="chev-i" aria-hidden="true"></span>';
     toggle.setAttribute( 'aria-controls', children.id );
     const branch = { id, rows, toggle, children, row, node, lv };
@@ -349,7 +305,8 @@ export class PartsTree {
       this._refreshBranch( branch );
       this.o.onSave?.( [ ...this.userOpen ] );
     } );
-    row.prepend( toggle );
+    // the chevron takes the row's empty slot, so the names stay in one column
+    row.querySelector( '.slot' ).replaceWith( toggle );
     parentEl.append( children );
     this.branches.set( id, branch );
   }
@@ -367,6 +324,7 @@ export class PartsTree {
     const shown = words.length ? available.filter( ( child ) => this._childMatches( child, words ) ) : available;
     const open = ! row.hidden && !! shown.length && this.isOpen( id );
     children.hidden = ! open;
+    // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
     toggle.hidden = ! available.length;
     toggle.setAttribute( 'aria-expanded', String( open ) );
     const name = nameOf( this.byId.get( node.id ) );
@@ -377,23 +335,27 @@ export class PartsTree {
     branch.rendered = key;
     children.textContent = '';
     for ( const child of shown ) {
-      const button = document.createElement( 'button' );
+      const button = el( 'button', 'tr tr-landmark' );
       button.type = 'button';
-      button.className = 'tr tree-card-row';
       button.dataset.childId = child.id;
       if ( child.kind ) button.dataset.kind = child.kind;
       button.style.setProperty( '--lv', lv + 1 );
-      button.textContent = nameOf( child.names );
-      child.render?.( button );
+      if ( child.render ) child.render( button );
+      else {
+        const names = el( 'span', 'names' ), nm = el( 'span', 'nm' );
+        nm.textContent = nameOf( child.names );
+        names.append( nm );
+        button.append( names );
+      }
+      button.prepend( el( 'span', 'slot' ) );
       button.addEventListener( 'click', () => { this.o.beforeTap?.(); child.pick(); } );
       children.append( button );
     }
   }
 
   _eye() {
-    const b = document.createElement( 'button' );
+    const b = el( 'button', 'eye' );
     b.type = 'button';
-    b.className = 'eye';
     return b;
   }
 
@@ -403,28 +365,35 @@ export class PartsTree {
     return ! s || ( ! s.hidden && ! s.missing );
   }
 
-  isOpen( gid ) { return !! this.filter || this.userOpen.has( gid ) || this.autoOpen.has( gid ); }
+  isOpen( gid ) {
+    if ( this.filter ) return true;
+    if ( this.groups.get( gid )?.node.kind === 'layer' ) return ! this.userOpen.has( '-' + gid ) || this.autoOpen.has( gid );
+    return this.userOpen.has( gid ) || this.autoOpen.has( gid );
+  }
 
-  // the user's own tap on a chevron or a group's name: the only thing that changes what is remembered
+  // the user's own tap on a chevron or a name: the only thing that changes what is remembered
   toggleGroup( gid ) {
-    if ( ! this.groups.has( gid ) || this.filter ) return;
+    const group = this.groups.get( gid );
+    if ( ! group || this.filter ) return;
     const opening = ! this.isOpen( gid );
-    if ( opening ) this.userOpen.add( gid );
+    if ( group.node.kind === 'layer' ) {
+      if ( opening ) this.userOpen.delete( '-' + gid );
+      else { this.userOpen.add( '-' + gid ); this.autoOpen.delete( gid ); }
+    } else if ( opening ) this.userOpen.add( gid );
     else { this.userOpen.delete( gid ); this.autoOpen.delete( gid ); }
     this._applyOpen();
     this.o.onSave?.( [ ...this.userOpen ] );
-    const group = this.groups.get( gid );
-    if ( opening && group.node.region ) this.o.onGroupOpen?.( gid, group.parts.slice() );
+    if ( opening && group.node.kind === 'region' ) this.o.onGroupOpen?.( gid, group.parts.slice() );
   }
 
-  // the groups above a part, nearest first
+  // the rows above a part, nearest first
   ancestors( id ) {
     const out = [];
     for ( let g = this.rows.get( id )?.parent; g; g = g.parent ) out.push( g.node.id );
     return out;
   }
 
-  // a selection opens the groups above its row (not remembered); scroll: bring the row into view
+  // a selection opens the rows above its row (not remembered); scroll: bring the row into view
   reveal( id, scroll ) {
     if ( ! id || ! this.rows.has( id ) ) return;
     for ( const gid of this.ancestors( id ) ) this.autoOpen.add( gid );
@@ -433,81 +402,80 @@ export class PartsTree {
   }
 
   revealChild( partId, childId, scroll = true ) {
-    const part = this.rows.get( partId );
-    const branch = part && this.branches.get( part.node.path || partId );
+    const branch = this.rows.has( partId ) && this.branches.get( partId );
     if ( ! branch?.rows.some( ( row ) => row.id === childId ) ) return;
     this.autoOpen.add( branch.id );
     this.reveal( partId, false );
-    const row = Array.from( branch.children.children ).find( ( el ) => el.dataset.childId === childId );
+    const row = Array.from( branch.children.children ).find( ( e ) => e.dataset.childId === childId );
     if ( scroll ) this._scrollRow( row );
     return row;
   }
 
-  // Names, counts, eyes, the selected and hidden rows, the tips (current language and state).
+  _layerNames( layer ) {
+    const hit = this.o.layers?.()?.find( ( l ) => l.id === layer );
+    return hit ? { vi: hit.vi, en: hit.en } : { vi: layer, en: layer };
+  }
+
+  // Names, counts, eyes, the selected and hidden rows, the intro lines (current language and state).
   refresh() {
     const v = this.o.viewer();
     const sel = v?.selected || null;
     let shownAll = 0;
     for ( const p of this.manifest.parts ) if ( this._shown( v, p.id ) ) shownAll ++;
     const content = this.o.content?.();
-    for ( const r of this.data?.regional ? [ ...this.rows.values(), ...this.links ] : this.rows.values() ) {
+    const lang = getLang(), second = other();
+    for ( const r of this.rows.values() ) {
       const id = r.part.id;
       const p = r.part, shown = this._shown( v, id );
       const label = r.short ? nameOf( r.short ) : nameOf( p );
-      const nm = r.name.querySelector( '.nm' );
+      const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       if ( nm.textContent !== label ) nm.textContent = label;
+      const subText = ( r.short || p )[ second ] || '';
+      if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
       r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
       r.el.classList.toggle( 'is-hidden', ! shown );
       r.el.classList.toggle( 'on', sel === id );
       r.name.setAttribute( 'aria-pressed', sel === id ? 'true' : 'false' );
       const draft = r.name.querySelector( '.tree-name-draft' );
-      if ( draft ) {
-        // the Draft mark is for the authors only (?dev=1)
-        draft.hidden = ! SHOW_DRAFTS || getLang() !== 'vi' || ! content?.draftName( id, this.data.groupCards );
-        if ( ! draft.hidden ) draft.textContent = t( 'tag_draft' );
-      }
-      if ( r.home ) {
-        r.home.textContent = fill( t( 'home_region' ), { region: nameOf( r.node.home ) } );
-        continue;
-      }
-      const full = ( p.fdi ? p.fdi + ' ' : '' ) + label;
+      // the Draft mark is for the authors only (?dev=1)
+      draft.hidden = ! SHOW_DRAFTS || lang !== 'vi' || ! content?.draftName( id, this.data.groupCards );
+      if ( ! draft.hidden ) draft.textContent = t( 'tag_draft' );
+      const full = ( r.num ? r.num + ' ' : '' ) + label;
       this._setEye( r.eye, shown ? 'on' : 'off', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: full } ) );
       // the last part shown cannot be hidden
       r.eye.disabled = shown && shownAll <= 1;
     }
     for ( const g of this.groups.values() ) {
+      if ( g.node.kind === 'layer' ) g.names = this._layerNames( g.node.layer );
       const nm = nameOf( g.names );
-      if ( g.nmText !== nm ) { g.nmText = nm; this._groupName( g.nm, nm ); }
+      if ( g.nm.textContent !== nm ) g.nm.textContent = nm;
+      const subText = g.node.kind === 'layer' ? '' : g.names[ second ] || '';
+      if ( g.sub.textContent !== subText ) { g.sub.textContent = subText; g.sub.lang = second; }
+      g.sub.hidden = ! subText || subText === nm;
       const total = g.parts.length, shown = g.parts.filter( ( id ) => this._shown( v, id ) ).length;
-      g.cnt.textContent = shown >= total ? String( total ) : shown + '/' + total;
       this._setEye( g.eye, shown === 0 ? 'off' : shown < total ? 'half' : 'on', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: nm } ) );
       // hiding the group would leave no part on screen
       g.eye.disabled = shown > 0 && shown >= shownAll;
       g.chev.setAttribute( 'aria-label', fill( t( this.isOpen( g.node.id ) ? 'group_close' : 'group_open' ), { name: nm } ) );
-      if ( g.tip ) this._fillTip( g.tip );
-      if ( g.note ) {
-        const card = content?.cards.get( 'region.' + g.node.id );
-        const text = content?.sentences( card, 'core' ).map( nameOf ).join( ' ' ) || '';
-        g.note.textContent = text;
-        g.note.hidden = ! text || !! this.filter;
-      }
+      if ( g.intro ) this._fillIntro( g, content );
     }
-    for ( const { row, node } of this.cardRows ) {
-      row.textContent = nameOf( node.names );
-      row.disabled = ! content?.cards.has( node.id );
-    }
+    this._counts();
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
   }
 
-  // A group's name; its bracketed tooth range, "(21–27)", is kept on one line.
-  _groupName( el, nm ) {
-    const m = /^(.*?)(\([^()]*\))\s*$/.exec( nm );
-    el.textContent = m ? m[ 1 ] : nm;
-    if ( ! m ) return;
-    const range = document.createElement( 'span' );
-    range.className = 'nowrap';
-    range.textContent = m[ 2 ];
-    el.append( range );
+  // The count of a region, layer or group: its parts ("7"), "6/7" while some are hidden; while
+  // searching, the number of its parts the search shows.
+  _counts() {
+    const v = this.o.viewer();
+    for ( const g of this.groups.values() ) {
+      let text;
+      if ( this.filter ) text = String( g.parts.filter( ( id ) => ! this.rows.get( id ).el.hidden ).length );
+      else {
+        const total = g.parts.length, shown = g.parts.filter( ( id ) => this._shown( v, id ) ).length;
+        text = shown >= total ? String( total ) : shown + '/' + total;
+      }
+      if ( g.cnt.textContent !== text ) g.cnt.textContent = text;
+    }
   }
 
   _setEye( b, state, label ) {
@@ -515,37 +483,28 @@ export class PartsTree {
     if ( b.getAttribute( 'aria-label' ) !== label ) { b.setAttribute( 'aria-label', label ); b.title = label; }
   }
 
-  _fillTip( wrap ) {
-    const box = wrap.firstElementChild;
-    const tip = classTipFor( box.dataset.tipCls );
-    wrap.classList.toggle( 'no-tip', ! tip );
-    box.hidden = ! tip;
-    if ( ! tip ) return;
-    box.querySelector( '.tip-hook span' ).textContent = nameOf( tip.hook );
-    const more = box.querySelector( '.tip-more' );
-    more.textContent = nameOf( tip.more );
-    fillToggle( box.querySelector( '.tip-toggle' ), ! more.hidden );
-  }
-
   _applyOpen() {
     for ( const g of this.groups.values() ) {
       const open = this.isOpen( g.node.id );
       g.kids.hidden = ! open;
+      g.row.classList.toggle( 'open', open );
       g.chev.setAttribute( 'aria-expanded', String( open ) );
       g.chev.setAttribute( 'aria-label', fill( t( open ? 'group_close' : 'group_open' ), { name: nameOf( g.names ) } ) );
     }
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
   }
 
-  // The search: the text trimmed, its runs of spaces made one, folded. A part matches when every
-  // word is in one of its names (row and manifest, both languages), a word of digits only in its
-  // tooth number; a group by its name (its parts all shown then). Returns the number of parts shown.
+  // The search: the text trimmed, its runs of spaces made one, folded. Every word must match.
+  // A part matches on its names (row and manifest, both languages), its search words (find), its
+  // card's names and attachment names, and its landmarks' names; a word of digits only on its
+  // number chip and its search words. A region or group matches by its name and search words (its
+  // parts all shown then). Returns the number of parts shown.
   setFilter( text ) {
     const f = fold( String( text || '' ).trim().replace( /\s+/g, ' ' ) );
     const was = this.filter;
     this.filter = f;
     const n = this._applyFilter();
-    // cleared: the remembered open groups again, and the selected part's groups opened
+    // cleared: the remembered open rows again, and the selected part's rows opened
     if ( was && ! f ) {
       const sel = this.o.viewer()?.selected;
       const openedChildren = [ ...this.autoOpen ].filter( ( id ) => this.branches.has( id ) );
@@ -562,14 +521,12 @@ export class PartsTree {
     let count = 0;
     if ( ! words.length ) {
       for ( const r of this.rows.values() ) r.el.hidden = false;
-      for ( const r of this.links ) r.el.hidden = false;
-      for ( const { row } of this.cardRows ) row.hidden = false;
       for ( const g of this.groups.values() ) {
         g.el.hidden = false; g.eye.hidden = false;
-        if ( g.tip ) g.tip.hidden = false;
-        if ( g.note ) g.note.hidden = ! g.note.textContent;
+        if ( g.intro ) this._fillIntro( g, this.o.content?.() );
       }
       this._applyOpen();
+      this._counts();
       if ( this.o.none ) this.o.none.hidden = true;
       return this.rows.size;
     }
@@ -579,42 +536,41 @@ export class PartsTree {
       const names = card?.names;
       const attachments = card?.type === 'bone' ? content.attachmentNames( card, this.o.depth?.() ) : [];
       const aliases = names ? fold( [ names.vi, names.en, ...( names.vi_alt || [] ), ...attachments ].join( ' | ' ) ) : '';
-      return words.every( ( w ) => DIGITS.test( w ) ? r.num.includes( w ) : r.hay.includes( w ) || aliases.includes( w ) );
+      return words.every( ( w ) => DIGITS.test( w ) ? r.num.includes( w ) || r.find.includes( w ) : r.hay.includes( w ) || aliases.includes( w ) );
     };
     const groupMatch = ( g ) => words.every( ( w ) => ! DIGITS.test( w ) && g.hay.includes( w ) );
     const vis = new Set();
     const matched = new Set();
-    for ( const g of this.groups.values() ) if ( groupMatch( g ) ) matched.add( g );
+    for ( const g of this.groups.values() ) if ( g.node.kind !== 'layer' && groupMatch( g ) ) matched.add( g );
     const underMatch = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) ) return true; return false; };
     for ( const [ id, r ] of this.rows ) {
-      const branch = this.branches.get( r.node.path || id );
+      const branch = this.branches.get( id );
       const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child, words ) );
       const show = partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch;
       r.el.hidden = ! show;
       if ( show ) { count ++; for ( let g = r.parent; g; g = g.parent ) vis.add( g ); }
     }
-    for ( const r of this.links ) r.el.hidden = true;
-    for ( const { row } of this.cardRows ) row.hidden = true;
     for ( const g of this.groups.values() ) {
       g.el.hidden = ! vis.has( g );
       g.kids.hidden = false;
       g.eye.hidden = true;
+      g.row.classList.add( 'open' );
       g.chev.setAttribute( 'aria-expanded', 'true' );
-      if ( g.tip ) g.tip.hidden = true;
-      if ( g.note ) g.note.hidden = true;
+      if ( g.intro ) g.intro.box.hidden = true;
     }
+    this._counts();
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
     if ( this.o.none ) this.o.none.hidden = count > 0;
     return count;
   }
 
-  // the row on screen (its groups open, not filtered out)
+  // the row on screen (its rows above open, not filtered out)
   rowVisible( id ) {
     const r = this.rows.get( id );
     return !! r && r.el.getClientRects().length > 0;
   }
 
-  // Scrolls the tree (only the tree) so the row is in full view; a group heading or a tip right
+  // Scrolls the tree (only the tree) so the row is in full view; a heading or an intro right
   // above the top edge is never left cut in half.
   scrollTo( id ) {
     this._scrollRow( this.rows.get( id )?.el );
@@ -629,8 +585,8 @@ export class PartsTree {
     let d = 0;
     if ( rr.top < top ) d = rr.top - top;
     else if ( rr.bottom > bottom ) d = rr.bottom - bottom;
-    // the blocks above the row that must not be cut by the top edge: group headings and tips
-    const blocks = [ ...box.querySelectorAll( '.tr-group, .tr-tip, .tree-region-note' ) ].filter( ( e ) => e.getClientRects().length )
+    // the blocks above the row that must not be cut by the top edge: headings and intros
+    const blocks = [ ...box.querySelectorAll( '.tr-group, .intro' ) ].filter( ( e ) => e.getClientRects().length )
       .map( ( e ) => e.getBoundingClientRect() ).filter( ( b ) => b.bottom <= rr.top + 1 );
     const edge = lr.top + box.clientTop; // the tree's real top edge (the 4 px margin is for the row)
     for ( let pass = 0; pass < 3; pass ++ ) {

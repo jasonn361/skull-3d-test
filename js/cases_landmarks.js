@@ -13,6 +13,9 @@ const depthControl = ( depth ) => document.querySelector( `#depth-seg button[dat
 const notice = () => $( 'notice' ).firstElementChild;
 const currentCard = () => document.querySelector( '#card-panel-landmarks .landmark-card[data-landmark-id]' );
 
+// the number of landmarks: the length of models/lower_limb/landmarks.json (read once by runCases)
+let LANDMARK_COUNT = 0;
+
 async function until( ready, limit = 8000 ) {
   const end = performance.now() + limit;
   while ( ! ready() && performance.now() < end ) await wait( 35 );
@@ -31,6 +34,11 @@ export async function runCases( app, { check, stage, out } ) {
   };
   test( 'landmarks: optional lower-limb feature initialises', !! feature );
   if ( ! feature ) return;
+  try {
+    const file = await fetch( app.section.landmarksUrl, { cache: 'no-cache' } ).then( ( r ) => r.json() );
+    LANDMARK_COUNT = Array.isArray( file?.landmarks ) ? file.landmarks.length : 0;
+  } catch { LANDMARK_COUNT = 0; }
+  test( 'landmarks: models/lower_limb/landmarks.json lists landmarks', LANDMARK_COUNT > 0, { count: LANDMARK_COUNT } );
   const original = { depth: app.state.depth, global: app.state.landmarks, spreadOnSelect: viewer.spreadOnSelect };
   const asked = new URLSearchParams( location.search ).get( 'lm' );
   test( 'landmarks: Show landmarks is on unless it was turned off', asked !== null || app.state.landmarks === true, { state: app.state.landmarks } );
@@ -75,8 +83,8 @@ async function checkCatalogueAndSearch( app, feature, test, evidence ) {
   const tree = app.tree.ui;
   const rows = [ ...tree.branches.values() ].filter( ( row ) => row.node.kind === 'part' ).flatMap( ( row ) => row.rows.map( idOf ) );
   const ids = [ ...byId.keys() ];
-  evidence.catalogue = { models: ids.length, cards: cardIds.length, treeRows: rows.length };
-  test( 'landmarks: all 126 have a card and a home tree row', ids.length === 126 && sameIds( ids, cardIds ) && sameIds( ids, rows ), evidence.catalogue );
+  evidence.catalogue = { expected: LANDMARK_COUNT, models: ids.length, cards: cardIds.length, treeRows: rows.length };
+  test( 'landmarks: every landmark of landmarks.json has a card and a home tree row', ids.length === LANDMARK_COUNT && sameIds( ids, cardIds ) && sameIds( ids, rows ), evidence.catalogue );
   // nothing of the old dots: no point cloud hangs on any bone, the pin helper draws nothing
   let clouds = 0;
   for ( const part of app.viewer.parts.values() ) part.mesh?.traverse( ( node ) => { if ( node.isPoints ) clouds ++; } );
@@ -126,7 +134,7 @@ async function checkRegions( app, feature, test, evidence ) {
     }
   }
   evidence.regions = { landmarks: regions.byId.size, empty };
-  test( 'regions: all 126 landmarks have a region with an inside at full, medium and low', regions.byId.size === 126 && byId.size === 126 && ! empty.length, evidence.regions );
+  test( 'regions: every landmark has a region with an inside at full, medium and low', regions.byId.size === LANDMARK_COUNT && byId.size === LANDMARK_COUNT && ! empty.length, evidence.regions );
   const colours = [ ...regions.byId.values() ].map( ( record ) => record.colour );
   test( 'regions: every landmark has a colour of the fixed palette', colours.every( ( c ) => regions.palette.includes( c ) ) && new Set( colours ).size >= 10, { used: new Set( colours ).size } );
 

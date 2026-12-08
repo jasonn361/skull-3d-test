@@ -1,6 +1,5 @@
-// DOM helpers: name card, class tips, speed panel, toasts (the parts tree is in tree.js).
+// DOM helpers: name card, speed panel, toasts (the parts tree is in tree.js).
 import { t, nameOf, getLang, fill } from './i18n.js';
-import { tipsData, tipFor, classTipKey } from './tips.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
@@ -24,46 +23,6 @@ export function orderedGroups( manifest, { classOrder = [], boneOrder = [] } = {
     } );
   }
   return [ ...groups ].filter( ( [ , l ] ) => l.length );
-}
-
-// A class tip under a group heading of the parts list: hook, then a More / Less button
-// that opens the longer text below it. Filled by the parts tree (tree.js, current language).
-export function classTipBlock( cls, onToggle ) {
-  const box = document.createElement( 'div' );
-  box.className = 'tip tip-list';
-  box.dataset.tipCls = classTipKey( cls );
-  box.hidden = true;
-  const hook = document.createElement( 'p' );
-  hook.className = 'tip-hook';
-  hook.append( $( 'card-tip' ).querySelector( '.bulb' ).cloneNode( true ), document.createElement( 'span' ) );
-  const more = document.createElement( 'p' );
-  more.className = 'tip-more';
-  more.id = 'tip-more-' + cls;
-  more.hidden = true;
-  const btn = document.createElement( 'button' );
-  btn.type = 'button';
-  btn.className = 'tip-toggle';
-  btn.setAttribute( 'aria-expanded', 'false' );
-  btn.setAttribute( 'aria-controls', more.id );
-  const bt = document.createElement( 'span' );
-  bt.className = 'tip-toggle-text';
-  const chev = document.createElement( 'span' );
-  chev.className = 'chev';
-  chev.setAttribute( 'aria-hidden', 'true' );
-  btn.append( bt, chev );
-  btn.addEventListener( 'click', () => {
-    more.hidden = ! more.hidden;
-    fillToggle( btn, ! more.hidden );
-    onToggle?.();
-  } );
-  box.append( hook, btn, more );
-  return box;
-}
-
-export function fillToggle( btn, open ) {
-  const d = tipsData();
-  btn.setAttribute( 'aria-expanded', String( open ) );
-  btn.querySelector( '.tip-toggle-text' ).textContent = d ? nameOf( open ? d.less_label : d.more_label ) : '';
 }
 
 // how many parts are shown (not hidden); every part before the model is there
@@ -91,7 +50,7 @@ export function renderKeepHint( manifest, viewer ) {
   return changed;
 }
 
-export function renderCard( manifest, part, open = false, side = part?.side ) {
+export function renderCard( manifest, part, side = part?.side ) {
   const card = $( 'card' );
   if ( ! part ) { card.hidden = true; return; }
   const other = getLang() === 'vi' ? 'en' : 'vi';
@@ -110,22 +69,9 @@ export function renderCard( manifest, part, open = false, side = part?.side ) {
     const dd = document.createElement( 'dd' ); dd.textContent = v;
     dl.append( dt, dd );
   }
-  renderCardTip( part, open );
+  // the memory tip is drawn by the section card (js/tips_view.js); #card-tip only keeps the bulb
+  $( 'card-tip' ).hidden = true;
   card.hidden = false;
-}
-
-// The memory tip on the name card, in the current language; `open` shows the longer text.
-export function renderCardTip( part, open ) {
-  const tip = tipFor( part );
-  const box = $( 'card-tip' );
-  box.hidden = ! tip;
-  if ( ! tip ) return;
-  const d = tipsData();
-  $( 'card-tip-label' ).textContent = nameOf( d.label );
-  $( 'card-tip-hook' ).textContent = nameOf( tip.hook );
-  $( 'card-tip-text' ).textContent = nameOf( tip.more );
-  $( 'card-tip-text' ).hidden = ! open;
-  fillToggle( $( 'card-tip-toggle' ), open );
 }
 
 export function renderFacts( el, rows ) {

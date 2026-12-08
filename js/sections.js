@@ -109,11 +109,13 @@ export const SKULL = {
   classOrder: [ 'cranial', 'facial', 'hyoid', 'teeth_upper', 'teeth_lower' ],
   manifestUrl: 'models/manifest.json',
   levelUrl: ( level ) => 'models/skull_' + level + '.glb',
-  treeUrl: 'content/skull_tree.json',
-  tipsUrl: 'content/skull_tips.json',
+  treeUrl: 'content/skull/tree.json',
+  // the skull pack (content/skull/, listed in content/packs.json): its cards, facts and real
+  // memory tips, drawn by the same section card and tip box as every section (merge3 2026-12-08)
+  tipsUrl: 'content/skull/tips.json',
   spreadUrl: 'content/skull_spread.json',
-  cardsUrl: null,
-  factsUrl: null,
+  cardsUrl: 'content/skull/cards.json',
+  factsUrl: 'content/skull/facts.json',
   landmarksUrl: null,
   questionsUrl: null,
   detailKey: 'skull.detail',
@@ -149,7 +151,8 @@ export const SKULL = {
   levelTuning: LEVEL_TUNING,
   sutK: 0.9,
   features: [],
-  caseModules: [],
+  // the skull's Relations cases run only with a pack (content/packs.json lists the section)
+  caseModules: [ new URL( './cases_relations.js', import.meta.url ).href ],
   review: { skip_kinds: [], skip_ids: [] },
 };
 
@@ -189,7 +192,8 @@ export const LOWER_LIMB = createSection( 'lower_limb', {
   questionsUrl: 'content/lower_limb/questions.json',
   features: [ 'landmarks', 'review' ],
   featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href ],
-  caseModules: [ new URL( './cases_landmarks.js', import.meta.url ).href ],
+  caseModules: [ new URL( './cases_landmarks.js', import.meta.url ).href, new URL( './cases_relations.js', import.meta.url ).href,
+    new URL( './cases_spread_leg.js', import.meta.url ).href ],
   review: { skip_kinds: [ 'mcq.attachment', 'fill.attachment' ], skip_ids: [] },
   ghost: true,
   modelStrings: true,

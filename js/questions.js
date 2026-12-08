@@ -83,6 +83,24 @@ export function slotOf( q ) {
 // item's name comes from questions.json's item_names first (the 5 metatarsals as single bones
 // have no card), then from its card, then from partNames. A question that does not fit is left
 // out and named in engine.problems (ASCII), never thrown.
+// The Parts panel's tree (tree.json version 2: region > layer > group > part) in the form this
+// engine walks: regions > one group > items, and groups_of_parts from the group nodes that carry
+// a card. An older (version 1) tree is returned as it is.
+export function treeForEngine( tree ) {
+  if ( ! isPlain( tree ) || tree.version !== 2 || ! Array.isArray( tree.nodes ) ) return tree;
+  const groups = {};
+  const partsOf = ( n ) => ( typeof n === 'string' ? [ n ] : isPlain( n ) && typeof n.part === 'string' ? [ n.part ]
+    : isPlain( n ) && Array.isArray( n.children ) ? n.children.flatMap( partsOf ) : [] );
+  const walk = ( n ) => {
+    if ( ! isPlain( n ) || ! Array.isArray( n.children ) ) return;
+    if ( n.kind === 'group' && typeof n.card === 'string' ) groups[ n.card ] = { label: n.label, parts: partsOf( n ) };
+    n.children.forEach( walk );
+  };
+  tree.nodes.forEach( walk );
+  return { version: 1, section: tree.section, label: tree.label, groups_of_parts: groups,
+    regions: tree.nodes.filter( isPlain ).map( ( r ) => ( { id: r.id, label: r.label, groups: [ { id: 'bones', items: partsOf( r ).map( ( part ) => ( { part, home: true } ) ) } ] } ) ) };
+}
+
 export function makeEngine( { tree, cards, facts, questions, partNames } ) {
   return new Engine( tree, cards, facts, questions, partNames );
 }
@@ -90,6 +108,7 @@ export function makeEngine( { tree, cards, facts, questions, partNames } ) {
 export class Engine {
 
   constructor( tree, cards, facts, questions, partNames ) {
+    tree = treeForEngine( tree );
     this.problems = [];
     this.cards = new Map();
     for ( const c of ( isPlain( cards ) && Array.isArray( cards.cards ) ? cards.cards : [] ) ) if ( isPlain( c ) && typeof c.id === 'string' ) this.cards.set( c.id, c );

@@ -1,9 +1,9 @@
 // ?selftest=1 : checks the page end to end and writes one JSON object into <pre id="selftest">.
 import * as THREE from 'three';
 import { runSpeedTest } from './speedtest.js';
-import { tipFor } from './tips.js';
 import { FpsMeter } from './viewer.js';
 import { runSectionCases } from './cases_sections.js';
+import { runPartsCases } from './cases_parts.js';
 import { DetailGovernor, LEVELS, SCALES } from './detail.js';
 import { Guard, readGuard, writeGuard, afterDeath, bannedAt, allowedAt, offAt, firstLevel, GUARD_KEY, RISK_KEY } from './guard.js';
 
@@ -429,50 +429,55 @@ export async function runSelfTest( app ) {
     }
 
     stage( 'tips' );
-    // memory tips: file loads, every part resolves, exact texts on the card in both
-    // languages, upper and lower teeth differ, More / Less, class tips in the parts list
+    // memory tips (the skull pack's tips.json, real tips only): the section card's shared tip box
+    // (js/tips_view.js): the gold box first, its "More", "More tips (N)"; a part whose card has
+    // no tip shows no box; every shown tip names where it comes from; the region cards carry the
+    // class tips; the parts tree shows none
     {
       const $ = ( id ) => document.getElementById( id );
-      const tips = await Promise.race( [ app.tipsReady, wait( 8000 ).then( () => null ) ] );
-      check( 'tips file loads', !! tips );
-      if ( tips ) {
-        const missing = [], boneTips = new Set(), toothTips = new Set();
-        let bones = 0, teeth = 0;
-        for ( const p of manifest.parts ) {
-          const tip = tipFor( p );
-          if ( ! ( tip && [ 'vi', 'en' ].every( ( l ) => tip.hook[ l ] && tip.more[ l ] ) ) ) { missing.push( p.id ); continue; }
-          if ( p.fdi ) { teeth ++; toothTips.add( tip ); } else { bones ++; boneTips.add( tip ); }
-        }
-        out.tips = { parts: manifest.parts.length, boneParts: bones, boneTips: boneTips.size, teeth, toothTips: toothTips.size };
-        check( 'every part has a tip', ! missing.length, missing.join( ',' ) );
-        check( 'tip counts (23 bones / 15 tips, 28 teeth / 14 tips)', bones === 23 && boneTips.size === 15 && teeth === 28 && toothTips.size === 14, JSON.stringify( out.tips ) );
-
-        const was = { lang: app.state.lang, open: app.state.tipOpen };
+      const content = await Promise.race( [ app.contentReady, wait( 8000 ).then( () => null ) ] );
+      check( 'tips: the skull pack content loads (cards, facts, tips)', !! content && content.cards.size > 0 && Object.keys( content.tips ).length > 0 );
+      if ( content ) {
+        const { bestTip } = await import( './tips_view.js' );
+        const box = () => document.querySelector( '#card .tipbox' );
+        const toggle = () => document.querySelector( '#card .tipbox-more-toggle' );
+        const text = () => document.querySelector( '#card .tipbox .tip-more' );
         const langBtn = ( l ) => document.querySelector( `#lang-seg button[data-lang="${ l }"]` ).click();
-        const hook = () => $( 'card-tip-hook' ).textContent;
-        const toggle = $( 'card-tip-toggle' ), text = $( 'card-tip-text' );
+        const was = { lang: app.state.lang };
+        // every part: a box exactly when its card has a shown tip in the language
+        const bad = [], real = [];
+        let withBox = 0, without = 0;
+        for ( const l of [ 'vi', 'en' ] ) {
+          langBtn( l );
+          for ( const p of manifest.parts ) {
+            viewer.select( p.id );
+            const card = content.cardForPart( p.id, app.sectionCard.groups );
+            const tips = card ? content.tipLines( card, app.state.crude !== false, l ).tips : [];
+            const shown = !! box();
+            if ( shown !== tips.length > 0 ) bad.push( p.id + ' ' + l );
+            if ( shown ) {
+              withBox ++;
+              const best = bestTip( tips, l, card.id, content.facts );
+              if ( box().querySelector( '.tipbox-main .tip-hook' )?.textContent !== best.text[ l ] ) bad.push( p.id + ' ' + l + ' text' );
+            } else without ++;
+            for ( const tip of tips ) {
+              const ok = [ 'circulating-en', 'circulating-vi', 'name-meaning', 'textbook-simile' ].includes( tip.origin?.type )
+                && ( tip.origin.sources || [] ).some( ( row ) => content.sources.get( row.ref )?.url );
+              if ( ! ok ) real.push( tip.id );
+            }
+          }
+        }
+        out.tips = { withBox, without, bad: bad.slice( 0, 6 ) };
+        check( 'tips: a part shows the tip box exactly when its card has a tip, with the best tip for the language', ! bad.length && withBox > 0, JSON.stringify( out.tips ) );
+        check( 'tips: every shown tip is a real one (an origin with a source page)', ! real.length, real.slice( 0, 6 ).join( ',' ) );
         langBtn( 'vi' );
         viewer.select( 'frontal_bone' );
-        check( 'card shows the tip', ! $( 'card' ).hidden && ! $( 'card-tip' ).hidden );
-        check( 'frontal hook (vi) exact', hook() === tips.bones.frontal_bone.hook.vi, asc( hook() ) );
-        check( 'tip label (vi)', $( 'card-tip-label' ).textContent === tips.label.vi, asc( $( 'card-tip-label' ).textContent ) );
-        langBtn( 'en' );
-        check( 'frontal hook (en) exact', hook() === tips.bones.frontal_bone.hook.en, asc( hook() ) );
-        check( 'tip label (en)', $( 'card-tip-label' ).textContent === tips.label.en, asc( $( 'card-tip-label' ).textContent ) );
-        langBtn( 'vi' );
-        viewer.select( 'tooth_11' );
-        const h11 = hook();
-        viewer.select( 'tooth_41' );
-        const h41 = hook();
-        check( 'tooth_11 hook = teeth 1 upper', h11 === tips.teeth[ '1' ].upper.hook.vi, asc( h11 ) );
-        check( 'tooth_41 hook = teeth 1 lower', h41 === tips.teeth[ '1' ].lower.hook.vi, asc( h41 ) );
-        check( 'upper and lower tooth hooks differ', h11 !== h41 );
-        if ( app.state.tipOpen ) toggle.click(); // start closed
-        check( 'tip closed', text.hidden && toggle.getAttribute( 'aria-expanded' ) === 'false' && toggle.textContent === tips.more_label.vi, asc( toggle.textContent ) );
-        toggle.click();
-        check( 'More opens the text', ! text.hidden && text.textContent === tips.teeth[ '1' ].lower.more.vi && toggle.getAttribute( 'aria-expanded' ) === 'true' && toggle.textContent === tips.less_label.vi, asc( toggle.textContent ) );
-        viewer.select( 'frontal_bone' );
-        check( 'open state carries to the next part', ! text.hidden && text.textContent === tips.bones.frontal_bone.more.vi );
+        check( 'card shows the tip box first in the Overview, under the name and its group', ! $( 'card' ).hidden && !! box()
+          && box().compareDocumentPosition( $( 'card-facts' ) ) === Node.DOCUMENT_POSITION_PRECEDING );
+        if ( toggle()?.getAttribute( 'aria-expanded' ) === 'true' ) toggle().click(); // start closed
+        check( 'tip closed', !! toggle() && text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'false' );
+        toggle().click();
+        check( 'More opens the why line', ! text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'true' && text().textContent.length > 0 );
         // layout is measured at rest: the card rises 6 px into place when it appears (a 170 ms
         // animation), and a rectangle read during it is up to 6 px lower than the card's place
         const still = async () => {
@@ -486,15 +491,10 @@ export async function runSelfTest( app ) {
         const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
         // the tab acts like a keyboard press here (a synthetic click has no pointer)
         const setDrawer = ( open ) => { if ( drawerOpen() !== open ) $( 'parts-tab' ).click(); };
-        // (adapted from the old right column: the card's own place) wide: from 10 px under the top
-        // bar to 12 px above the bottom; upright: the sheet, 36 px above the bottom, its top at most
-        // as high as 140 px under the top bar (tall)
         const cardPlace = () => {
           const barB = R( 'topbar' ).bottom, H = innerHeight;
           return matchMedia( app.WIDE ).matches ? { top: barB + 10, bottom: H - 12 } : { top: barB + 140, bottom: H - 36 };
         };
-        // the card, the parts drawer (when open) and its tab stay in the window, off each other, off
-        // the corner row (credits, frame rate) and the top bar (the view row is in it)
         const layoutRule = () => {
           const bad = [], c = R( 'card' ), d = drawerOpen() ? R( 'parts-drawer' ) : null, tb = R( 'parts-tab' );
           const inWin = ( r ) => r.left >= - 0.5 && r.top >= - 0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5;
@@ -511,31 +511,30 @@ export async function runSelfTest( app ) {
           return bad;
         };
         const cr = R( 'card' ), sr = cardPlace();
-        out.tipLayout = { card: [ Math.round( cr.top ), Math.round( cr.bottom ) ], place: [ Math.round( sr.top ), Math.round( sr.bottom ) ], button: Math.round( toggle.getBoundingClientRect().height ) };
-        check( 'tip button at least 44 px tall', toggle.getBoundingClientRect().height >= 44, String( out.tipLayout.button ) );
+        out.tipLayout = { card: [ Math.round( cr.top ), Math.round( cr.bottom ) ], place: [ Math.round( sr.top ), Math.round( sr.bottom ) ], button: Math.round( toggle().getBoundingClientRect().height ) };
+        check( 'tip button at least 44 px tall', toggle().getBoundingClientRect().height >= 44, String( out.tipLayout.button ) );
         check( 'card stays in its place', cr.top >= sr.top - 1 && cr.bottom <= sr.bottom + 1, JSON.stringify( out.tipLayout ) );
         check( 'card covers no other control', ! layoutRule().length, layoutRule().join( ', ' ) );
         // with the parts drawer open too: the card keeps its name, buttons and some of the tip, in its place
-        viewer.select( 'sphenoid_bone' ); // the longest "more" text
+        viewer.select( 'sphenoid_bone' ); // a long card
         setDrawer( true );
         await still();
         check( 'card and open drawer cover nothing', ! layoutRule().length, layoutRule().join( ', ' ) );
         {
           const c2 = R( 'card' ), s2 = cardPlace(), d2 = R( 'parts-drawer' ), body = $( 'card-body' ), act = document.querySelector( '#card .card-actions' ).getBoundingClientRect();
           out.tipLayoutDrawerOpen = { card: [ Math.round( c2.left ), Math.round( c2.top ), Math.round( c2.bottom ) ], body: body.clientHeight, actionsBottom: Math.round( act.bottom ), place: [ Math.round( s2.top ), Math.round( s2.bottom ) ], drawer: [ Math.round( d2.right ), Math.round( d2.top ), Math.round( d2.bottom ) ] };
-          // wide: side by side; upright: the drawer stops above the card
           const apart = matchMedia( app.WIDE ).matches ? d2.right <= c2.left + 1 : d2.bottom <= c2.top + 1;
           check( 'card and open drawer side by side (wide) or the drawer above the card (upright)', c2.bottom <= s2.bottom + 1 && act.bottom <= c2.bottom + 1 && body.clientHeight >= 100 && d2.height >= 150 && apart, JSON.stringify( out.tipLayoutDrawerOpen ) );
         }
         // the card's buttons and the hint line under them stay in view with the tip open or closed,
-        // in both languages, with the drawer open or closed; a tip without room scrolls in the card
+        // in both languages, with the drawer open or closed; a long card scrolls in its middle
         {
           const bad = [];
           out.cardFit = [];
           for ( const l of [ 'vi', 'en' ] ) {
             langBtn( l );
             for ( const open of [ true, false ] ) {
-              if ( ( toggle.getAttribute( 'aria-expanded' ) === 'true' ) !== open ) toggle.click();
+              if ( toggle() && ( toggle().getAttribute( 'aria-expanded' ) === 'true' ) !== open ) toggle().click();
               for ( const list of [ true, false ] ) {
                 setDrawer( list );
                 await nextFrame();
@@ -545,7 +544,7 @@ export async function runSelfTest( app ) {
                 out.cardFit.push( row );
                 const inCard = ( r ) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1 && r.height > 0;
                 if ( ! inCard( act ) || ! inCard( h ) || c.bottom > sd.bottom + 1 || c.top < sd.top - 1 || h.height < 36 ) bad.push( JSON.stringify( row ) );
-                if ( body.scrollHeight > body.clientHeight + 1 && getComputedStyle( body ).overflowY !== 'auto' ) bad.push( tag + ': tip cut without scrolling' );
+                if ( body.scrollHeight > body.clientHeight + 1 && getComputedStyle( body ).overflowY !== 'auto' ) bad.push( tag + ': card cut without scrolling' );
                 const rule = layoutRule();
                 if ( rule.length ) bad.push( tag + ': ' + rule.join( ', ' ) );
               }
@@ -553,38 +552,31 @@ export async function runSelfTest( app ) {
           }
           check( 'card buttons and hint line in view (tip open / closed, vi / en, drawer open / closed)', ! bad.length, bad.join( '; ' ) );
           langBtn( 'vi' );
-          if ( toggle.getAttribute( 'aria-expanded' ) !== 'true' ) toggle.click();
+          if ( toggle()?.getAttribute( 'aria-expanded' ) !== 'true' ) toggle()?.click();
           setDrawer( true );
         }
-        toggle.click();
-        check( 'Less closes the text', text.hidden && toggle.textContent === tips.more_label.vi );
-        // class tips in the parts tree: cranial, facial and the teeth tip once, each the first row of
-        // its open group (adapted from the old list, where they sat under the group headings)
-        const boxes = [ ...document.querySelectorAll( '#parts-tree .tip-list' ) ].filter( ( b ) => ! b.hidden );
-        out.classTips = boxes.map( ( b ) => b.dataset.tipCls );
-        check( 'class tips in the parts tree', out.classTips.join() === 'cranial,facial,teeth', out.classTips.join() );
+        toggle()?.click();
+        check( 'Less closes the why line', !! text() && text().hidden && toggle().getAttribute( 'aria-expanded' ) === 'false' );
+        // the class tips: on the region cards the Parts panel links (cranial, facial, teeth)
         {
-          const T = app.tree.ui, opened = [];
-          for ( const gid of [ 'cranial', 'facial', 'teeth' ] ) if ( ! T.isOpen( gid ) ) { T.root.querySelector( `.tg[data-gid="${ gid }"] > .tr-group .chev` ).click(); opened.push( gid ); }
-          const first = [ 'cranial', 'facial', 'teeth' ].map( ( gid ) => {
-            const kids = T.root.querySelector( `.tg[data-gid="${ gid }"] > .tg-kids` ), f = kids.firstElementChild;
-            return { gid, first: f && f.querySelector( '.tip-list' )?.dataset.tipCls, shown: !! f && f.getClientRects().length > 0 };
-          } );
-          out.classTipRows = first;
-          check( 'class tips: the first row of each open group, shown', first.every( ( x ) => x.first === x.gid && x.shown ), JSON.stringify( first ) );
-          for ( const gid of opened ) T.root.querySelector( `.tg[data-gid="${ gid }"] > .tr-group .chev` ).click();
+          const regionBad = [];
+          for ( const id of [ 'cranial', 'facial', 'teeth' ] ) {
+            const link = document.querySelector( `#parts-tree .intro .lk[data-card="${ id }"]` );
+            if ( ! link ) { regionBad.push( id + ' no link' ); continue; }
+            app.tree.ui.reveal( [ ...app.tree.ui.groups.values() ].find( ( g ) => g.node.card === id )?.parts[ 0 ], false );
+            link.click();
+            await nextFrame();
+            const tips = content.tipLines( content.cards.get( id ), true, 'vi' ).tips;
+            if ( app.sectionCard.group !== id || ! box() !== ! tips.length ) regionBad.push( id + ' card' );
+            $( 'card-close' ).click();
+            await nextFrame();
+          }
+          check( 'tips: the region cards (cranial, facial, teeth) open from the Parts panel and show their class tips', ! regionBad.length, regionBad.join( ',' ) );
         }
+        // the Parts panel shows no memory tip (tips are on the cards)
+        out.classTips = document.querySelectorAll( '#parts-tree .tip-list, #parts-tree .tr-tip, #parts-tree .tip' ).length;
+        check( 'no memory tip in the parts tree (tips are on the cards)', out.classTips === 0, String( out.classTips ) );
         setDrawer( false );
-        const cranial = boxes.find( ( b ) => b.dataset.tipCls === 'cranial' );
-        check( 'cranial class hook exact', !! cranial && cranial.querySelector( '.tip-hook' ).textContent === tips.classes.cranial.hook.vi );
-        if ( cranial ) {
-          const b = cranial.querySelector( '.tip-toggle' ), m = cranial.querySelector( '.tip-more' );
-          b.click();
-          const opened = ! m.hidden && m.textContent === tips.classes.cranial.more.vi;
-          b.click();
-          check( 'class tip More / Less', opened && m.hidden );
-        }
-        if ( app.state.tipOpen !== was.open ) toggle.click();
         langBtn( was.lang );
         viewer.select( null );
       }
@@ -598,8 +590,6 @@ export async function runSelfTest( app ) {
     // a real tap on the tree's row, then the flight)
     {
       const $ = ( id ) => document.getElementById( id );
-      const closeTip = app.state.tipOpen;
-      if ( closeTip ) $( 'card-tip-toggle' ).click();
       $( 'parts-tab' ).click();
       await nextFrame();
       out.focus = {};
@@ -628,22 +618,21 @@ export async function runSelfTest( app ) {
           const natural = card.offsetHeight + body.scrollHeight - body.clientHeight;
           // (the sheet, upright: its height now is at most what its height's limit allows)
           const sheet = app.sheet.height, barB = $( 'topbar' ).getBoundingClientRect().bottom;
-          const room = sheet ? { peek: card.offsetHeight, half: Math.round( 0.46 * innerHeight ), tall: innerHeight - 36 - barB - 140 }[ sheet ] : parseFloat( getComputedStyle( card ).maxHeight ) || Infinity;
+          const room = sheet ? { peek: card.offsetHeight, half: Math.round( 0.46 * innerHeight ), tall: innerHeight - 36 - barB - 140 }[ sheet ] : parseFloat( getComputedStyle( card ).maxHeight ) || ( innerHeight - 12 - barB - 10 );
           f.body = { scroll: body.scrollHeight, client: body.clientHeight, cardNatural: natural, room: Math.round( room ), card: card.offsetHeight };
           f.body.fits = natural <= room + 1;
           check( 'card middle scrolls only when it must (' + id + ', drawer open, tip closed)', f.body.fits ? body.scrollHeight <= body.clientHeight + 1 : card.offsetHeight >= room - 1, JSON.stringify( f.body ) );
         }
         if ( id === 'tooth_17' ) {
           const lr = $( 'parts-tree' ).getBoundingClientRect();
-          const tr = document.querySelector( '#parts-tree .tip-list[data-tip-cls="teeth"]' ).getBoundingClientRect();
+          const tr = document.querySelector( '#parts-tree .tg[data-gid="teeth_q1"] > .tr-group' ).getBoundingClientRect();
           const rr = document.querySelector( '#parts-tree .tr-part[data-id="tooth_17"]' ).getBoundingClientRect();
           const inside = ( r ) => r.top >= lr.top - 1 && r.bottom <= lr.bottom + 1, outside = ( r ) => r.bottom <= lr.top + 1 || r.top >= lr.bottom - 1;
           f.list = [ lr.top, lr.bottom, tr.top, tr.bottom, rr.top, rr.bottom ].map( Math.round );
-          check( 'selected row in view, class tip above it not cut', inside( rr ) && ( inside( tr ) || outside( tr ) ), JSON.stringify( f.list ) );
+          check( 'selected row in view, the group heading above it not cut', inside( rr ) && ( inside( tr ) || outside( tr ) ), JSON.stringify( f.list ) );
         }
       }
       $( 'parts-tab' ).click();
-      if ( closeTip ) $( 'card-tip-toggle' ).click();
       viewer.select( null );
       await settle( viewer );
     }
@@ -3070,6 +3059,8 @@ export async function runSelfTest( app ) {
       const { runCases } = await import( url );
       await runCases( app, hooks );
     }
+    // the Parts panel's own list, last: it opens cards and rows, which the cases above do not expect
+    await runPartsCases( app, hooks );
   }
 
   function finish() {
@@ -3723,7 +3714,7 @@ async function runLayoutCases( app, check, out ) {
     ( o.credits ||= {} )[ where ] = ok ? 'link' : ( hit ? hit.id || hit.className || hit.tagName : 'none' );
     return ok;
   };
-  const raw = await ( await fetch( 'content/skull_tree.json' ) ).json();
+  const raw = await ( await fetch( 'content/skull/tree.json' ) ).json();
   try {
     await app.treeReady;
     viewer.select( null );
@@ -4013,7 +4004,7 @@ async function runLayoutCases( app, check, out ) {
       const top = [ ...$( 'parts-tree' ).children ].filter( visible ).map( ( e ) => e.dataset.gid || e.dataset.id );
       const closed = [ ...ui.groups.values() ].every( ( g ) => g.kids.hidden );
       f.first = { top, closed };
-      check( 'tree: first visit, four rows (cranial, facial, the hyoid as a part row, teeth), every group closed', J( top ) === J( [ 'cranial', 'facial', 'hyoid_bone', 'teeth' ] ) && closed, J( f.first ) );
+      check( 'tree: first visit, four rows (Sọ não, Sọ mặt, Răng, the hyoid as a part row), every region closed', J( top ) === J( [ 'neurocranium', 'facial_skeleton', 'teeth', 'hyoid_bone' ] ) && closed, J( f.first ) );
       // the rows are built once, when the file arrives (no flat list built first); with drawer=1 or
       // panel=parts the drawer opens before the file can be in, so twice there
       {
@@ -4022,29 +4013,31 @@ async function runLayoutCases( app, check, out ) {
         check( 'tree: its rows built once on a plain visit (no flat list first)', asked ? f.builds.atStart <= 2 : f.builds.atStart === 1, J( f.builds ) );
       }
       const cnt = ( gid ) => ui.groups.get( gid ).cnt.textContent;
-      f.counts = { cranial: cnt( 'cranial' ), facial: cnt( 'facial' ), teeth: cnt( 'teeth' ), q1: cnt( 'teeth_q1' ) };
-      check( 'tree: group counts', J( f.counts ) === J( { cranial: '8', facial: '14', teeth: '28', q1: '7' } ), J( f.counts ) );
+      f.counts = { cranial: cnt( 'neurocranium' ), facial: cnt( 'facial_skeleton' ), teeth: cnt( 'teeth' ), upper: cnt( 'teeth_upper' ), lower: cnt( 'teeth_lower' ), q1: cnt( 'teeth_q1' ) };
+      check( 'tree: region and group counts', J( f.counts ) === J( { cranial: '8', facial: '14', teeth: '28', upper: '14', lower: '14', q1: '7' } ), J( f.counts ) );
       // colour dots: the part's colour
       const toRgb = ( c ) => { const d = document.createElement( 'span' ); d.style.color = c; document.body.append( d ); const s = getComputedStyle( d ).color; d.remove(); return s; };
       const badDots = manifest.parts.filter( ( p ) => getComputedStyle( ui.rows.get( p.id ).el.querySelector( '.dot' ) ).backgroundColor !== toRgb( p.color ) ).map( ( p ) => p.id );
       check( 'tree: every part row has its colour dot', ! badDots.length, badDots.join( ',' ) );
       // the user's own tap on a chevron opens a group and is remembered; a selection opens groups but is not remembered
-      ui.groups.get( 'cranial' ).chev.click();
+      ui.groups.get( 'neurocranium' ).chev.click();
       const saved1 = JSON.parse( app.savedSettings || '{}' ).open;
-      const tipFirst = ui.groups.get( 'cranial' ).kids.firstElementChild?.classList.contains( 'tr-tip' );
+      // (the skull has no cards yet: an open region starts with its first part, no tip box)
+      // (the region's intro, when its card has one, comes first; then its first part)
+      const tipFirst = [ ...ui.groups.get( 'neurocranium' ).kids.children ].find( ( e ) => ! e.classList.contains( 'intro' ) )?.classList.contains( 'tr-part' );
       const text1 = app.savedSettings;
       viewer.select( 'tooth_36' );
       land();
-      const auto = { teeth: ui.isOpen( 'teeth' ), q3: ui.isOpen( 'teeth_q3' ), on: ui.rows.get( 'tooth_36' ).el.classList.contains( 'on' ), pressed: ui.rows.get( 'tooth_36' ).name.getAttribute( 'aria-pressed' ) };
+      const auto = { teeth: ui.isOpen( 'teeth' ) && ui.isOpen( 'teeth_lower' ), q3: ui.isOpen( 'teeth_q3' ), on: ui.rows.get( 'tooth_36' ).el.classList.contains( 'on' ), pressed: ui.rows.get( 'tooth_36' ).name.getAttribute( 'aria-pressed' ) };
       f.open = { saved1, tipFirst, auto, unchanged: app.savedSettings === text1 };
       // the remembered groups come back when the tree is built again (unknown ids left out)
-      ui.build( ui.data, [ 'cranial', 'nope' ] );
+      ui.build( ui.data, [ 'neurocranium', 'nope' ] );
       f.open.rebuilt = [ ...ui.userOpen ];
-      ui.groups.get( 'cranial' ).nm.click();
+      ui.groups.get( 'neurocranium' ).nm.click();
       f.open.saved2 = JSON.parse( app.savedSettings || '{}' ).open;
-      check( 'tree: a chevron tap opens the group (its class tip first) and is remembered; the selected row is filled and its groups open, not remembered; unknown ids left out',
-        J( saved1 ) === J( { skull: [ 'cranial' ] } ) && tipFirst && auto.teeth && auto.q3 && auto.on && auto.pressed === 'true' && f.open.unchanged
-        && J( f.open.rebuilt ) === J( [ 'cranial' ] ) && J( f.open.saved2 ) === J( { skull: [] } ), J( f.open ) );
+      check( 'tree: a chevron tap opens the region (its first part first) and is remembered; the selected row is filled and its groups open, not remembered; unknown ids left out',
+        J( saved1 ) === J( { skull: [ 'neurocranium' ] } ) && tipFirst && auto.teeth && auto.q3 && auto.on && auto.pressed === 'true' && f.open.unchanged
+        && J( f.open.rebuilt ) === J( [ 'neurocranium' ] ) && J( f.open.saved2 ) === J( { skull: [] } ), J( f.open ) );
       viewer.select( null );
       land();
       // an eye on a part: one batch, the row struck through, the counts follow; again: shown
@@ -4054,10 +4047,10 @@ async function runLayoutCases( app, check, out ) {
       const st = getComputedStyle( row.name.querySelector( '.nm' ) );
       f.eyePart = { events: vis.n - n0, hidden: viewer.parts.get( 'nasal_bone_l' ).hidden, cls: row.el.classList.contains( 'is-hidden' ), strike: st.textDecorationLine,
         tag: row.name.querySelector( '.tag' ).textContent === t( 'hidden' ), label: row.eye.getAttribute( 'aria-label' ).startsWith( fill( t( 'eye_show' ), { name: '' } ).trim().split( ' ' )[ 0 ] ),
-        state: row.eye.dataset.state, group: cnt( 'facial' ), groupEye: ui.groups.get( 'facial' ).eye.dataset.state, tab: $( 'parts-count' ).textContent };
+        state: row.eye.dataset.state, group: cnt( 'facial_skeleton' ), groupEye: ui.groups.get( 'facial_skeleton' ).eye.dataset.state, tab: $( 'parts-count' ).textContent };
       n0 = vis.n;
       row.eye.click();
-      f.eyePart.back = { events: vis.n - n0, hidden: viewer.parts.get( 'nasal_bone_l' ).hidden, group: cnt( 'facial' ) };
+      f.eyePart.back = { events: vis.n - n0, hidden: viewer.parts.get( 'nasal_bone_l' ).hidden, group: cnt( 'facial_skeleton' ) };
       const total = manifest.parts.length;
       check( 'tree: an eye on a part hides it in one batch (struck through, crossed eye, "hidden"), counts 13/14 and ' + ( total - 1 ) + '/' + total + '; again shows it',
         f.eyePart.events === 1 && f.eyePart.hidden && f.eyePart.cls && /line-through/.test( f.eyePart.strike ) && f.eyePart.tag && f.eyePart.state === 'off'
@@ -4084,10 +4077,10 @@ async function runLayoutCases( app, check, out ) {
       // no eye can empty the screen
       viewer.setHidden( manifest.parts.map( ( p ) => p.id ).filter( ( id ) => id !== 'frontal_bone' ) );
       ui.refresh();
-      f.lastShown = { part: ui.rows.get( 'frontal_bone' ).eye.disabled, cranial: ui.groups.get( 'cranial' ).eye.disabled, facial: ui.groups.get( 'facial' ).eye.disabled, other: ui.rows.get( 'vomer' ).eye.disabled };
+      f.lastShown = { part: ui.rows.get( 'frontal_bone' ).eye.disabled, cranial: ui.groups.get( 'neurocranium' ).eye.disabled, facial: ui.groups.get( 'facial_skeleton' ).eye.disabled, other: ui.rows.get( 'vomer' ).eye.disabled };
       n0 = vis.n;
       ui.rows.get( 'frontal_bone' ).eye.click(); // disabled: nothing happens
-      ui.groups.get( 'cranial' ).eye.click();
+      ui.groups.get( 'neurocranium' ).eye.click();
       f.lastShown.events = vis.n - n0;
       f.lastShown.shown = viewer.shownCount();
       viewer.setHidden( [] );
@@ -4095,8 +4088,8 @@ async function runLayoutCases( app, check, out ) {
       check( 'tree: the eye of the last part shown and of a group holding every shown part are disabled (the screen never empties)',
         f.lastShown.part && f.lastShown.cranial && ! f.lastShown.facial && ! f.lastShown.other && f.lastShown.events === 0 && f.lastShown.shown >= 1, J( f.lastShown ) );
       // names in the drawer's width (300 or 320 px): with only teeth 35, 36 and 37 kept (every other
-      // row struck through) no part name takes more than 2 lines; a group's tooth range, "(21–27)",
-      // never breaks inside (its own nowrap span, on one line)
+      // row struck through) no part name takes more than 2 lines; a quadrant's FDI digit is a
+      // number chip before its name (the range "(21–27)" left the name)
       {
         const keep = [ 'tooth_35', 'tooth_36', 'tooth_37' ];
         viewer.setHidden( manifest.parts.map( ( p ) => p.id ).filter( ( id ) => ! keep.includes( id ) ) );
@@ -4106,8 +4099,9 @@ async function runLayoutCases( app, check, out ) {
         await nextFrame();
         const lines = ( el ) => Math.round( rect( el ).height / parseFloat( getComputedStyle( el ).lineHeight ) );
         const tall = [ ...ui.rows.values() ].filter( ( r ) => visible( r.el ) ).map( ( r ) => [ r.part.id, lines( r.name.querySelector( '.nm' ) ) ] ).filter( ( x ) => x[ 1 ] > 2 );
-        const spans = [ ...$( 'parts-tree' ).querySelectorAll( '.tr-group .nm .nowrap' ) ].filter( visible );
-        const broken = spans.filter( ( s ) => getComputedStyle( s ).whiteSpace !== 'nowrap' || s.getClientRects().length !== 1 || ! /^\([^()]+\)$/.test( s.textContent ) ).map( ( s ) => s.textContent );
+        const spans = [ ...$( 'parts-tree' ).querySelectorAll( '.tr-group > .num' ) ].filter( visible );
+        const broken = [ ...spans.map( ( s ) => s.textContent ).filter( ( x, i ) => x !== String( i + 1 ) ),
+          ...[ ...ui.groups.values() ].map( ( g ) => g.nm.textContent ).filter( ( x ) => /[()]/.test( x ) ) ];
         // the word "hidden" of a struck-through row: spoken (in the row's name), never drawn
         const hiddenRows = [ ...ui.rows.values() ].filter( ( r ) => visible( r.el ) && ! keep.includes( r.part.id ) );
         const drawn = hiddenRows.filter( ( r ) => { const b = rect( r.name.querySelector( '.tag' ) ); return b.width > 1 || b.height > 1; } ).map( ( r ) => r.part.id );
@@ -4118,7 +4112,7 @@ async function runLayoutCases( app, check, out ) {
         ui.refresh();
         ui.userOpen = new Set();
         ui._applyOpen();
-        check( 'tree: with three teeth kept, no part name over 2 lines; every group\'s tooth range on one line (4 ranges)',
+        check( 'tree: with three teeth kept, no part name over 2 lines; the four quadrants carry their FDI digit as a chip (1 to 4), no range in a name',
           g.rows === manifest.parts.length && ! tall.length && g.ranges === 4 && ! broken.length, J( g ) );
         check( 'tree: the word "' + t( 'hidden' ) + '" of a hidden row is spoken only (in the row\'s name, its box at most 1 x 1 px)',
           g.hiddenRows === manifest.parts.length - keep.length && ! drawn.length && ! unspoken.length, J( g ) );
@@ -4133,7 +4127,7 @@ async function runLayoutCases( app, check, out ) {
       let bad;
       try {
         f.unknownId = app.tree.build( swapped ).fallback;
-        bad = app.tree.build( { version: 1, section: { id: 'skull' }, nodes: [ { id: 'x', vi: 'a', en: 'b', parts: [ 'frontal_bone', 'nope' ] } ] } );
+        bad = app.tree.build( { version: 2, section: { id: 'skull' }, label: { vi: 'a', en: 'b' }, nodes: [ { kind: 'region', id: 'x', label: { vi: 'a', en: 'b' }, children: [ { kind: 'layer', layer: 'bone', children: [ 'frontal_bone', 'nope' ] } ] } ] } );
       } finally { console.warn = warnOwn; }
       // a tap on a chevron of the flat list never writes over the remembered open groups
       {
@@ -4146,25 +4140,26 @@ async function runLayoutCases( app, check, out ) {
       }
       f.warned = warned.length === 2 && warned.every( ( w ) => /^parts tree: the file does not match/.test( w ) );
       const classes = new Set( manifest.parts.map( ( p ) => p.class ) );
-      f.fallback = { fallback: bad.fallback, groups: bad.groups.length, classes: classes.size, rows: ui.rows.size, flat: bad.groups.every( ( g ) => g.children.every( ( c ) => c.kind === 'part' ) ) };
+      f.fallback = { fallback: bad.fallback, groups: bad.nodes.length, classes: classes.size, rows: ui.rows.size,
+        flat: bad.nodes.every( ( g ) => g.kind === 'region' && g.children.length === 1 && g.children[ 0 ].kind === 'layer' && g.children[ 0 ].children.every( ( c ) => c.kind === 'part' ) ) };
       const none = app.tree.build( null );
       f.fallback.none = none.fallback;
       const good = app.tree.build( raw );
-      f.fallback.good = ! good.fallback && good.groups.length === 4;
-      check( 'tree: a wrong or missing tree file gives one flat group per class (all parts); the real file builds the tree again',
+      f.fallback.good = ! good.fallback && good.nodes.length === 4;
+      check( 'tree: a wrong or missing tree file gives one region per class (all parts); the real file builds the tree again',
         f.unknownId && f.warned && f.fallback.fallback && f.fallback.groups === classes.size && f.fallback.rows === manifest.parts.length && f.fallback.flat && f.fallback.none && f.fallback.good, J( f.fallback ) );
       // a group the user closed stays closed when the page refreshes the selection quietly (a
       // language switch), even when it holds the selected part
       {
         viewer.select( 'vomer' );
         land();
-        const opened = ui.isOpen( 'facial' );
-        ui.groups.get( 'facial' ).chev.click();
-        const closed = ui.groups.get( 'facial' ).kids.hidden;
+        const opened = ui.isOpen( 'facial_skeleton' );
+        ui.groups.get( 'facial_skeleton' ).chev.click();
+        const closed = ui.groups.get( 'facial_skeleton' ).kids.hidden;
         await setLangTo( lang0 === 'vi' ? 'en' : 'vi' );
-        const afterLang = ui.groups.get( 'facial' ).kids.hidden;
+        const afterLang = ui.groups.get( 'facial_skeleton' ).kids.hidden;
         await setLangTo( lang0 );
-        const afterBack = ui.groups.get( 'facial' ).kids.hidden;
+        const afterBack = ui.groups.get( 'facial_skeleton' ).kids.hidden;
         f.closedByUser = { opened, closed, afterLang, afterBack };
         check( 'tree: a group closed by the user that holds the selected part stays closed over a language switch', opened && closed && afterLang && afterBack, J( f.closedByUser ) );
         ui.userOpen = new Set();
@@ -4174,13 +4169,12 @@ async function runLayoutCases( app, check, out ) {
         land();
       }
       // 44 px targets in the drawer
-      ui.userOpen = new Set( [ 'cranial', 'teeth', 'teeth_q1' ] );
+      ui.userOpen = new Set( [ 'neurocranium', 'teeth', 'teeth_upper', 'teeth_q1' ] );
       ui._applyOpen();
       const small = [ ...$( 'parts-drawer' ).querySelectorAll( 'button, .tr, input' ) ].filter( visible ).filter( ( e ) => {
         const r = rect( e );
         if ( e.matches( '.part-name, .tr' ) ) return r.height < 43.5;
         if ( e.matches( 'input' ) ) return r.height < 43.5;
-        if ( e.matches( '.tip-toggle' ) ) return false; // the tip's "more" works as in the old list
         return r.height < 43.5 || r.width < 43.5;
       } ).map( ( e ) => ( e.className || e.id ) + ' ' + Math.round( rect( e ).width ) + 'x' + Math.round( rect( e ).height ) );
       check( 'drawer: rows, chevrons, eyes, the X and the field at least 44 px', ! small.length, small.slice( 0, 6 ).join( '; ' ) );
@@ -4233,7 +4227,7 @@ async function runLayoutCases( app, check, out ) {
       ui.groups.get( 'teeth' ).chev.click();
       ui.groups.get( 'teeth_q2' ).nm.click();
       f.group = { rows: shownRows().length, eyes: [ ...ui.groups.values() ].filter( ( g ) => visible( g.eye ) ).length, open: ui.groups.get( 'teeth_q2' ).kids.hidden === false,
-        saved: app.savedSettings === savedBefore, tips: [ ...$( 'parts-tree' ).querySelectorAll( '.tr-tip' ) ].filter( visible ).length,
+        saved: app.savedSettings === savedBefore, tips: [ ...$( 'parts-tree' ).querySelectorAll( '.tr-tip, .tip, .intro' ) ].filter( visible ).length,
         partEyes: [ ...ui.rows.values() ].filter( ( r ) => visible( r.el ) && visible( r.eye ) ).length };
       check( 'search: a group name shows all its parts; group rows are plain headings (no eye, a tap does nothing, nothing saved), no tips; part rows keep their eyes',
         f.teethSaved && f.group.rows === 28 && f.group.eyes === 0 && f.group.open && f.group.saved && f.group.tips === 0 && f.group.partEyes === 28, J( f.group ) );
@@ -4252,7 +4246,7 @@ async function runLayoutCases( app, check, out ) {
       f.restore = { value: field.value, clearHidden: $( 'search-clear' ).hidden, rows: shownRows().length, open: [ ...ui.groups.keys() ].filter( ( g ) => ui.isOpen( g ) ),
         inView: rr.top >= lr.top - 1 && rr.bottom <= lr.bottom + 1, none: $( 'parts-none' ).hidden, filtering: $( 'parts-tree' ).classList.contains( 'filtering' ) };
       check( 'search: the selected part is not added to a filter it does not match; clearing shows the groups again, the selected part\'s groups open and its row in view',
-        f.selNotAdded && f.restore.value === '' && f.restore.clearHidden && J( f.restore.open ) === J( [ 'teeth', 'teeth_q3' ] ) && f.restore.inView && f.restore.none && ! f.restore.filtering, J( f.restore ) );
+        f.selNotAdded && f.restore.value === '' && f.restore.clearHidden && J( f.restore.open ) === J( [ 'teeth', 'teeth_lower', 'teeth_q3' ] ) && f.restore.inView && f.restore.none && ! f.restore.filtering, J( f.restore ) );
       // typing never turns the model; Enter takes the focus off the field and keeps the filter; closing the drawer keeps the text
       field.focus();
       search( '37' );
@@ -4417,9 +4411,9 @@ async function runCardCases( app, check, out ) {
   const esc = () => window.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
   const setLangTo = async ( l ) => { document.querySelector( `#lang-seg button[data-lang="${ l }"]` ).click(); await nextFrame(); };
   const lang0 = app.state.lang;
-  const tipToggle = $( 'card-tip-toggle' );
-  const tipOpen0 = app.state.tipOpen;
-  const setTip = ( open ) => { if ( app.state.tipOpen !== open ) tipToggle.click(); };
+  // the tip box's "More" of the card shown now (js/tips_view.js); it opens and closes per card
+  const tipToggle = () => document.querySelector( '#card .tipbox-more-toggle' );
+  const setTip = ( open ) => { const b = tipToggle(); if ( b && ( b.getAttribute( 'aria-expanded' ) === 'true' ) !== open ) b.click(); };
   const barB = () => R( 'topbar' ).bottom;
   const overlap = ( a, b ) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
   const inside = ( r, c ) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1 && r.left >= c.left - 1 && r.right <= c.right + 1 && r.height > 0;
@@ -4600,18 +4594,24 @@ async function runCardCases( app, check, out ) {
         const k = R( 'corner' ), c = R( card );
         return ! overlap( k, c ) && k.bottom <= H + 0.5 && k.top >= c.bottom - 0.5;
       };
+      let tallNow = false;
       // half: content-sized ("at most"), two columns when 700 px wide, the model's bottom inset from it
       {
         const p = place( 'half' ), hs = p.hs;
-        const facts = R( 'card-facts' ), tip = R( 'card-tip' );
+        // the section card's Overview: its first column (name facts, tip box, sentences), its second (the fact lines)
+        const colA = document.querySelector( '#card .section-overview-info' ), colB = document.querySelector( '#card .section-overview-facts' );
+        const facts = colA ? R( colA ) : R( 'card-facts' ), tip = colB ? R( colB ) : facts;
         const f = o.half = { ...p, two: card.classList.contains( 'two-col' ), cols: [ Math.round( facts.right ), Math.round( tip.left ) ], scroll: [ body.scrollHeight, body.clientHeight ], half46: Math.round( 0.46 * H ) };
         card.classList.add( 'measuring' ); // the card's own height, set by its content
         f.natural = card.offsetHeight;
         card.classList.remove( 'measuring' );
         check( 'sheet: at half, 10 px from each side, 36 px above the bottom; the model\'s bottom inset from its settled height', p.name === 'half' && p.ok, J( f ) );
-        check( 'sheet: heights are "at most": half no taller than its content (no scrolling) and than 46 % of the height; no tall with today\'s content',
-          hs.peek < hs.half && hs.half <= f.half46 + 1 && hs.half <= f.natural + 1 && body.scrollHeight <= body.clientHeight + 1 && hs.tall === null, J( f ) );
-        check( 'sheet: two columns (facts left, tip right) when at least 700 px wide', card.offsetWidth < 700 ? ! f.two : f.two && f.cols[ 1 ] > f.cols[ 0 ], J( f ) );
+        // a card longer than 46 % (the section card's Overview) already has tall; a short one has not
+        tallNow = hs.tall !== null;
+        check( 'sheet: heights are "at most": half no taller than its content and than 46 % of the height; tall only when the content is longer than half (' + ( tallNow ? 'long' : 'short' ) + ' card)',
+          hs.peek < hs.half && hs.half <= f.half46 + 1 && hs.half <= f.natural + 1
+          && ( tallNow ? Math.abs( hs.half - f.half46 ) <= 1 && f.natural > f.half46 : body.scrollHeight <= body.clientHeight + 1 ), J( f ) );
+        check( 'sheet: two columns (the name, tip and sentences left, the fact lines right) when at least 700 px wide', card.offsetWidth < 700 ? ! f.two : f.two && ( ! colB || f.cols[ 1 ] > f.cols[ 0 ] ), J( f ) );
         check( 'sheet: the corner strip is under the sheet, never under it; credits reachable (half)', corner() && creditsOk( 'half' ), J( o.credits ) );
         const e = await emptyTap( 'half' );
         check( 'a tap on empty space with the sheet at half changes nothing', ! e, e );
@@ -4638,7 +4638,8 @@ async function runCardCases( app, check, out ) {
         for ( let i = 0; i < 2; i ++ ) { foldBtn.click(); await nextFrame(); chevron.push( app.sheet.height ); }
         f.after = { next, seq, chevron };
         check( 'sheet: the next part opens at the height used last (peek); the handle goes up and from the tallest back to peek; the chevron down to peek and from peek to half',
-          next === 'peek' && J( seq ) === J( [ 'half', 'peek', 'half' ] ) && J( chevron ) === J( [ 'peek', 'half' ] ), J( f.after ) );
+          next === 'peek' && J( seq ) === J( tallNow ? [ 'half', 'tall', 'peek' ] : [ 'half', 'peek', 'half' ] ) && J( chevron ) === J( tallNow ? [ 'half', 'peek' ] : [ 'peek', 'half' ] ), J( f.after ) );
+        if ( app.sheet.height === 'peek' ) { keyTap( handle ); await still(); }
       }
       // a long body (made up for the test): tall exists; tall's top 140 px under the top bar; the
       // next part opens no taller than half
@@ -4690,7 +4691,9 @@ async function runCardCases( app, check, out ) {
         window.dispatchEvent( new Event( 'resize' ) );
         await nextFrame();
         f.shrunk = { wasTall, now: app.sheet.height, hs: app.sheet.heights(), ok: place( 'shrunk' ).ok };
-        check( 'sheet: when the content gets shorter, a height that no longer exists snaps to the nearest', wasTall === 'tall' && f.shrunk.now === 'half' && f.shrunk.hs.tall === null && f.shrunk.ok, J( f.shrunk ) );
+        if ( tallNow ) check( 'sheet: when the content gets shorter but is still longer than half, tall stays', wasTall === 'tall' && f.shrunk.now === 'tall' && f.shrunk.hs.tall !== null && f.shrunk.ok, J( f.shrunk ) );
+        else check( 'sheet: when the content gets shorter, a height that no longer exists snaps to the nearest', wasTall === 'tall' && f.shrunk.now === 'half' && f.shrunk.hs.tall === null && f.shrunk.ok, J( f.shrunk ) );
+        if ( app.sheet.height === 'tall' ) { foldBtn.click(); await still(); if ( app.sheet.height === 'peek' ) { keyTap( handle ); await still(); } }
       }
       // "Only this": framed again when the sheet's height changes (the page's own framing); left
       // alone once the user moved the camera
@@ -4910,7 +4913,7 @@ async function runCardCases( app, check, out ) {
     await setDrawer( false );
     viewer.select( 'frontal_bone' );
     if ( card.classList.contains( 'folded' ) ) card.querySelector( '.card-title' ).click();
-    setTip( tipOpen0 );
+    setTip( false );
     viewer.select( null );
     await setLangTo( lang0 );
     window.dispatchEvent( new Event( 'resize' ) );
