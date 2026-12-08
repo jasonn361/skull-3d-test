@@ -1,0 +1,129 @@
+// The still of the 3D view for a note page (stage 3a, STAGE3A-SPEC 3.12 and 5.3): takeStill,
+// currentView, showView, canTakeStill, and the model's version. Only public members of the
+// viewer are used; nothing here keeps a canvas (the short-lived one is let go at once).
+import { shared } from './cel-material.js';
+
+export const STILL_LONG = 2048; // the longest side of a still, in pixels
+export const STILL_QUALITY = 0.85;
+
+// false while the 3D view cannot draw: no model yet, the WebGL context lost, or the fallback shader
+export function canTakeStill( app ) {
+  const v = app && app.viewer;
+  return !! ( v && v.level && ! v.fallback && ! ( v.contextLost > v.contextRestored ) );
+}
+
+// the loaded model's version: the manifest's data_version, else (the skull) its Full file's size
+export function modelVersion( app ) {
+  const m = app.manifest || {};
+  if ( m.data_version !== undefined && m.data_version !== null ) return String( m.data_version );
+  const bytes = m.levels && m.levels.full && m.levels.full.bytes;
+  return app.section.id + '-full-' + ( bytes || 0 );
+}
+
+// the view as it is now, by the viewer's own names (stored with a view page)
+export function currentView( app ) {
+  const v = app.viewer, s = app.state;
+  const round = ( a ) => a.map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
+  return {
+    cam: round( v.camera.position.toArray() ), target: round( v.controls.target.toArray() ), fov: v.camera.fov,
+    w: v.width, h: v.height, ratio: v.highRatio, section: app.section.id, level: v.level,
+    hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ), keeping: v.keeping || null,
+    selected: v.selected || null, apart: { on: !! v.apart.on, id: v.apart.id || null },
+    look: { mode: s.look, theme: s.theme, outlines: !! s.outlines },
+    pins: { on: s.landmarks === true, open: ( app.landmarks && app.landmarks.active ) || null },
+    ghost: s.ghost === 'faint' ? 'faint' : 'off',
+  };
+}
+
+// the page's own background behind the model: the theme's two colours top to bottom and the soft
+// patch behind the model (css/app.css)
+function paintBackdrop( ctx, w, h ) {
+  const css = getComputedStyle( document.documentElement );
+  const c1 = css.getPropertyValue( '--bg1' ).trim() || '#232A36', c2 = css.getPropertyValue( '--bg2' ).trim() || '#12151B';
+  const g = ctx.createLinearGradient( 0, 0, 0, h );
+  g.addColorStop( 0, c1 ); g.addColorStop( 1, c2 );
+  ctx.fillStyle = g;
+  ctx.fillRect( 0, 0, w, h );
+  const light = document.documentElement.getAttribute( 'data-theme' ) === 'light';
+  const rgb = light ? '150, 165, 188' : '120, 136, 160', a = light ? 0.26 : 0.32;
+  ctx.save();
+  ctx.translate( w * 0.5, h * 0.48 );
+  ctx.scale( w * 0.6, h * 0.55 );
+  const r = ctx.createRadialGradient( 0, 0, 0, 0, 0, 1 );
+  r.addColorStop( 0, 'rgba(' + rgb + ', ' + a + ')' ); r.addColorStop( 0.7, 'rgba(' + rgb + ', 0)' );
+  ctx.fillStyle = r;
+  ctx.fillRect( - 1, - 1, 2, 2 );
+  ctx.restore();
+}
+
+// One still of the 3D view, in one task: drawn sharp, the model centred in the whole canvas (not
+// beside the card), on the theme's background. size: { w, h } in CSS px, to draw at another size
+// than the canvas has (a stored view); the viewer's own size, ratio and view offset are put back
+// before this returns. Returns { url (a JPEG data URL), w, h } or null.
+export function takeStill( app, size = null ) {
+  if ( ! canTakeStill( app ) ) return null;
+  const v = app.viewer, r = v.renderer, cam = v.camera;
+  const w = Math.max( 1, Math.round( size ? size.w : v.width ) ), h = Math.max( 1, Math.round( size ? size.h : v.height ) );
+  const was = { ratio: r.getPixelRatio(), aspect: cam.aspect, view: cam.view && cam.view.enabled ? { ...cam.view } : null,
+    vw: v.width, vh: v.height, vp: shared.uViewport.value.clone() };
+  const resized = w !== v.width || h !== v.height;
+  const ratio = Math.min( v.highRatio, STILL_LONG / Math.max( w, h ) );
+  let url = null;
+  const c = document.createElement( 'canvas' );
+  try {
+    r.setPixelRatio( ratio );
+    if ( resized ) { r.setSize( w, h, false ); shared.uViewport.value.set( w, h ); }
+    cam.aspect = w / h;
+    cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    v.renderNow();
+    c.width = Math.max( 1, Math.round( w * ratio ) ); c.height = Math.max( 1, Math.round( h * ratio ) );
+    const ctx = c.getContext( '2d' );
+    paintBackdrop( ctx, c.width, c.height );
+    ctx.drawImage( v.canvas, 0, 0, c.width, c.height );
+    url = c.toDataURL( 'image/jpeg', STILL_QUALITY );
+  } catch ( e ) { url = null; } finally {
+    c.width = 1; c.height = 1;
+    r.setPixelRatio( was.ratio );
+    if ( resized ) { r.setSize( was.vw, was.vh, false ); shared.uViewport.value.copy( was.vp ); }
+    cam.aspect = was.aspect;
+    if ( was.view ) cam.setViewOffset( was.view.fullWidth, was.view.fullHeight, was.view.offsetX, was.view.offsetY, was.view.width, was.view.height );
+    cam.updateProjectionMatrix();
+    v.requestRender();
+  }
+  return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w, h } : null;
+}
+
+// "Xoay lại góc này": the live 3D view turned to a stored view (the page's section is the one
+// loaded; the caller checks). The theme is not changed.
+export function showView( app, view ) {
+  if ( ! view || view.section !== app.section.id ) return false;
+  const v = app.viewer;
+  if ( Array.isArray( view.hidden ) ) v.setHidden( view.hidden.filter( ( id ) => v.parts.has( id ) ) );
+  const sel = view.selected && v.parts.has( view.selected ) ? view.selected : null;
+  if ( sel !== ( v.selected || null ) ) v.select( sel );
+  if ( view.apart && !! view.apart.on !== !! v.apart.on ) v.setApart( !! view.apart.on, 0 );
+  if ( view.look ) {
+    if ( view.look.mode && view.look.mode !== app.state.look ) app.setLook( view.look.mode );
+    if ( typeof view.look.outlines === 'boolean' && view.look.outlines !== !! app.state.outlines ) app.setOutlines( view.look.outlines );
+  }
+  if ( Array.isArray( view.cam ) && Array.isArray( view.target ) ) {
+    v.tween = null;
+    v.camera.position.fromArray( view.cam );
+    v.controls.target.fromArray( view.target );
+    v.controls.update();
+  }
+  v.requestRender();
+  return true;
+}
+
+// a JPEG data URL as bytes (for the store), and bytes as a Blob URL (for an <img>)
+export function dataUrlBytes( url ) {
+  const b = atob( String( url ).split( ',' )[ 1 ] || '' );
+  const out = new Uint8Array( b.length );
+  for ( let i = 0; i < b.length; i ++ ) out[ i ] = b.charCodeAt( i );
+  return out;
+}
+export function bytesUrl( bytes, type = 'image/jpeg' ) {
+  return URL.createObjectURL( new Blob( [ bytes ], { type } ) );
+}

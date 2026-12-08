@@ -3063,6 +3063,8 @@ export async function runSelfTest( app ) {
       const { runCases } = await import( url );
       await runCases( app, hooks );
     }
+    // stage 3a: the notes' cases, in every section
+    await ( await import( './notes_cases.js' ) ).runCases( app, hooks );
     // the Parts panel's own list, last: it opens cards and rows, which the cases above do not expect
     await runPartsCases( app, hooks );
   }

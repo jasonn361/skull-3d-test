@@ -1,0 +1,819 @@
+// Her notes on the page (stage 3a, STAGE3A-SPEC 2): the card's Notes tab (the typed note, the
+// other versions, the pages and the deleted list), the note mark of the parts list, My notes, the
+// two file rows of the Display menu and the failure lines. The store is js/notes_store.js; the
+// drawing screen is js/note_page.js. Mounted by main.js after the first frame, as a feature.
+import { openStore, stampOf } from './store.js';
+import { openNotes, parseRenames, mapId, isRetired, shownDeleted, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
+import { compareHlc } from './review.js';
+import { SECTIONS } from './sections.js';
+import { t, fill, nameOf, getLang } from './i18n.js';
+import { notice } from './ui.js';
+import { canTakeStill, bytesUrl } from './still.js';
+import { openNotePage, openPage, livePages, makeThumb, readBlob, el, button, icon } from './note_page.js';
+
+const $ = ( id ) => document.getElementById( id );
+const TYPE_MS = 1000; // a change is never more than this away from a write (2.2)
+const NOTICE_MS = 12000;
+const two = ( n ) => String( n ).padStart( 2, '0' );
+const wallOf = ( hlc ) => { const s = stampOf( hlc ); return s ? s.wall : 0; };
+
+export async function mountNotes( app, host, options = {} ) {
+  if ( ! app.sectionCard ) return null;
+  const feature = new NotesFeature( app, host, options );
+  await feature.mount();
+  return feature;
+}
+
+class NotesFeature {
+  constructor( app, host, options ) {
+    this.app = app; this.host = host; this.options = options;
+    this.card = app.sectionCard;
+    this.viewer = app.viewer;
+    this.notes = null;
+    this.box = null; // the note box's state for the part shown
+    this.thumbs = new Map(); // page id -> { url } (this visit)
+    this.thumbWait = []; // pages whose thumbnail is to be made when the list is idle
+    this.noted = null; // the part ids that have notes (the note mark), worked out when asked
+    this.deletedOpen = false;
+    this.menu = null; // the open background chooser
+    this.my = null; // the open My notes panel
+    this.clock = { now: () => Date.now(), set: ( fn, ms ) => setTimeout( fn, ms ), clear: ( id ) => clearTimeout( id ) };
+  }
+
+  async mount() {
+    const { app, host } = this, memory = !! this.options.selftest;
+    // renames.json is the page's to fetch (the store makes no request); null: could not load
+    let renames = null;
+    try {
+      const r = await fetch( 'content/renames.json', { cache: 'no-cache' } );
+      if ( r.ok ) renames = parseRenames( await r.json() );
+    } catch ( e ) { renames = null; }
+    this.renames = renames;
+    // her progress store first (its device id is the notes' too), then the notes; the self-test
+    // never touches the database
+    this.store = await openStore( memory ? { backend: 'memory' } : {} );
+    this.notes = await openNotes( { store: this.store, backend: memory ? 'memory' : undefined, renames } );
+    this.ctx = { app, host, notes: this.notes };
+    this.build();
+    this.card.addTab( 'notes', 'tab_notes', ( panel, context ) => this.render( panel, context ) );
+    this.panel = this.card.tabs.get( 'notes' ).panel;
+    this.panel.classList.add( 'notes-panel' );
+    // the tab went out of sight (another tab, a group card): what she typed is stored at once
+    new MutationObserver( () => { if ( this.panel.hidden ) this.flushText(); } ).observe( this.panel, { attributes: true, attributeFilter: [ 'hidden' ] } );
+    this.viewer.on( 'select', () => { this.flushText(); this.closeBgMenu(); } );
+    const hide = () => { if ( document.visibilityState === 'hidden' ) this.flushText(); };
+    document.addEventListener( 'visibilitychange', hide );
+    window.addEventListener( 'pagehide', () => this.flushText() );
+    window.addEventListener( 'resize', () => this.closeBgMenu() );
+    this.notes.onChange( ( m ) => this.storeChanged( m ) );
+    this.mountDrawer();
+    this.mountMenu();
+    app.notes = this;
+    host.refreshTree?.();
+    if ( host.params.get( 'tab' ) === 'notes' ) this.card.showTab( 'notes' );
+    host.refreshCard();
+    if ( host.params.get( 'panel' ) === 'mynotes' ) this.openMyNotes();
+    return this;
+  }
+
+  // ---- what the page asks ----
+  // a part has notes: a typed note that is not empty, or a page that is not deleted (2.9)
+  hasNotes( id ) {
+    if ( ! this.noted ) {
+      const set = new Set(), list = this.notes.list();
+      for ( const r of list.notes ) if ( r.text.trim() ) set.add( mapId( r.part, this.renames ) );
+      for ( const h of list.pages ) if ( ! shownDeleted( h ) ) set.add( mapId( h.part, this.renames ) );
+      this.noted = set;
+    }
+    return this.noted.has( id );
+  }
+  // Before the page leaves by itself (the section switch, a My notes row of the other section):
+  // false when nothing of hers is held only in memory. Else every kept write is tried once more
+  // at once; go() runs only if that empties the queue, and the line shows otherwise.
+  holdsUnsaved( go ) {
+    const dirty = !! ( this.box && this.box.dirty );
+    const held = () => { const st = this.notes.status(); return st.pending > 0 || st.notSaved; };
+    if ( ! dirty && ! held() ) return false;
+    Promise.resolve( this.flushText() ).then( () => this.notes.flushKept() ).catch( () => {} ).then( () => {
+      if ( ! held() ) go();
+      else { notice( t( 'notes_not_saved' ), NOTICE_MS ); this.refresh(); }
+    } );
+    return true;
+  }
+  partInfo( part ) {
+    return { id: part.id, name: { vi: part.vi || part.en || part.id, en: part.en || part.vi || part.id }, sec: this.app.section.id };
+  }
+
+  // ---- the Notes tab ----
+  build() {
+    const body = this.body = el( 'div' );
+    body.id = 'notes-body';
+    this.fail = el( 'div', 'notes-fail' );
+    this.fail.setAttribute( 'role', 'status' );
+    this.fail.hidden = true;
+    const ta = this.ta = el( 'textarea' );
+    ta.id = 'note-text';
+    ta.rows = 3;
+    ta.maxLength = TEXT_MAX;
+    ta.setAttribute( 'autocapitalize', 'sentences' );
+    ta.addEventListener( 'input', () => this.typed() );
+    ta.addEventListener( 'blur', () => this.flushText() );
+    ta.addEventListener( 'focus', () => {
+      // upright: the sheet goes tall and the box to the top of the body, clear of the keyboard
+      if ( matchMedia( this.app.WIDE ).matches ) return;
+      this.host.sheetTo?.( 'tall' );
+      const cardBody = $( 'card-body' );
+      cardBody.scrollTop = Math.max( 0, this.ta.offsetTop - cardBody.offsetTop - 4 );
+    } );
+    this.state = el( 'p' );
+    this.state.id = 'note-state';
+    this.state.setAttribute( 'role', 'status' );
+    this.others = el( 'div', 'note-others' );
+    this.pages = el( 'div' );
+    this.pages.id = 'note-pages';
+    this.pageLine = el( 'div', 'note-page-line' );
+    this.pageCount = el( 'span', 'note-page-count' );
+    const add = this.addBtn = button( 'note-add' );
+    add.id = 'note-page-add';
+    add.setAttribute( 'aria-haspopup', 'true' );
+    add.setAttribute( 'aria-expanded', 'false' );
+    add.addEventListener( 'click', () => { if ( this.menu ) this.closeBgMenu( true ); else this.openBgMenu(); } );
+    this.pageLine.append( this.pageCount, add );
+    this.grid = el( 'div', 'note-thumbs' );
+    this.pages.append( this.pageLine, this.grid );
+    this.deleted = el( 'div' );
+    this.deleted.id = 'notes-deleted';
+    body.append( this.fail, ta, this.state, this.others, this.pages, this.deleted );
+    if ( typeof IntersectionObserver === 'function' ) {
+      this.seen = new IntersectionObserver( ( entries ) => {
+        for ( const e of entries ) if ( e.isIntersecting ) { this.seen.unobserve( e.target ); this.loadThumb( e.target ); }
+      }, { rootMargin: '120px' } );
+    }
+  }
+
+  // called by the card each time it draws the tab (a selection, the language, a refresh)
+  render( panel, { part } ) {
+    if ( ! part ) return;
+    if ( this.body.parentNode !== panel ) panel.replaceChildren( this.body );
+    if ( ! this.box || this.box.part.id !== part.id ) {
+      this.flushText();
+      this.closeBgMenu();
+      this.deletedOpen = false;
+      this.box = { part: this.partInfo( part ), base: null, hist: {}, dirty: false, inflight: 0, timer: null, lastKey: 0, stored: false };
+      this.loadBox();
+    }
+    this.refresh();
+  }
+
+  // the stored text, its stamp (the box's base) and its hist into the box
+  loadBox() {
+    const b = this.box, rec = this.notes.noteFor( b.part.id );
+    b.base = rec ? rec.hlc : null;
+    b.hist = rec ? rec.hist : {};
+    const text = rec ? rec.text : '';
+    if ( this.ta.value !== text ) this.ta.value = text;
+    b.stored = false;
+    this.fitBox();
+    this.syncSaved();
+  }
+  fitBox() {
+    const ta = this.ta, cardBody = $( 'card-body' );
+    const max = Math.max( 88, Math.round( ( cardBody ? cardBody.clientHeight : 400 ) / 2 ) );
+    ta.style.height = 'auto';
+    const h = Math.max( 88, Math.min( max, ta.scrollHeight + 2 ) );
+    ta.style.height = h + 'px';
+    if ( h !== this.boxH ) { const first = this.boxH === undefined; this.boxH = h; if ( ! first ) this.layoutSoon(); }
+  }
+  // the sheet's heights follow a body that changed height (the 46 % rule), once per frame at most
+  layoutSoon() {
+    if ( this.layoutDue ) return;
+    this.layoutDue = true;
+    requestAnimationFrame( () => { this.layoutDue = false; if ( ! openPage() ) this.host.layout( false, false ); } );
+  }
+
+  typed() {
+    const b = this.box;
+    if ( ! b ) return;
+    b.dirty = true;
+    b.lastKey = this.clock.now();
+    if ( b.timer === null ) b.timer = this.clock.set( () => { b.timer = null; this.writeText( b ); }, TYPE_MS );
+    this.fitBox();
+    this.syncSaved();
+    this.state.classList.toggle( 'full', this.ta.value.length >= TEXT_MAX );
+    if ( this.ta.value.length >= TEXT_MAX ) { this.state.textContent = t( 'note_full' ); this.state.hidden = false; }
+  }
+  // one write of the box's text; resolves when it is stored or kept
+  writeText( b ) {
+    if ( b.timer !== null ) { this.clock.clear( b.timer ); b.timer = null; }
+    if ( ! b.dirty ) return b.pending || Promise.resolve();
+    b.dirty = false;
+    b.inflight ++;
+    const text = this.box === b ? this.ta.value : b.text;
+    b.pending = this.notes.writeText( b.part.id, text, b.base, b.hist, { name: b.part.name, sec: b.part.sec } ).then( ( r ) => {
+      b.inflight --;
+      if ( r && r.hlc ) { b.base = r.hlc; b.hist = r.hist || {}; }
+      b.stored = !! ( r && r.stored );
+      this.noted = null;
+      if ( this.box === b ) { this.syncSaved(); this.refreshRest(); }
+      this.host.refreshTree?.();
+    }, () => { b.inflight --; } );
+    return b.pending;
+  }
+  // at once: the box lost focus, the tab or the part changed, a page or My notes opens, the page hides
+  flushText() {
+    const b = this.box;
+    if ( ! b ) return Promise.resolve();
+    if ( this.box === b ) b.text = this.ta.value;
+    return b.dirty ? this.writeText( b ) : ( b.pending || Promise.resolve() );
+  }
+  // "Saved on this device": only when everything is stored and her last key is a second old
+  syncSaved() {
+    const b = this.box, st = this.state;
+    if ( ! b ) return;
+    // a full box keeps its line, drawn again here so it follows the language
+    if ( this.ta.value.length >= TEXT_MAX ) { st.classList.add( 'full' ); st.textContent = t( 'note_full' ); st.hidden = false; return; }
+    st.classList.remove( 'full' );
+    this.clock.clear( this.savedTimer );
+    const quiet = this.clock.now() - b.lastKey;
+    const ok = ! b.dirty && b.inflight === 0 && b.stored && ! this.notes.status().notSaved;
+    if ( ok && quiet < TYPE_MS ) this.savedTimer = this.clock.set( () => this.syncSaved(), TYPE_MS - quiet + 10 );
+    const show = ok && quiet >= TYPE_MS;
+    st.textContent = show ? t( 'note_saved' ) : '';
+    st.classList.toggle( 'on', show );
+  }
+
+  storeChanged( m ) {
+    // the store's status changed (notSaved, spaceLow, pending, unreadable, fallback; either way):
+    // the failure lines follow by themselves (2.13)
+    if ( m && m.kind === 'status' ) { if ( this.box ) this.syncFail(); return; }
+    this.noted = null;
+    this.host.refreshTree?.();
+    const b = this.box;
+    // a box with no change of hers takes the stored text at once; one with a change keeps it
+    if ( b && ! b.dirty && b.inflight === 0 && ( ! m || m.kind !== 'page' ) ) {
+      const rec = this.notes.noteFor( b.part.id );
+      if ( ( rec ? rec.hlc : null ) !== b.base ) this.loadBox();
+    }
+    if ( m && m.kind === 'page' && m.id ) this.dropThumb( m.id );
+    if ( m && ( m.kind === 'load' || m.kind === 'all' ) ) for ( const id of [ ...this.thumbs.keys() ] ) this.dropThumb( id );
+    this.refresh();
+    if ( this.my ) this.fillMyNotes();
+  }
+
+  shown() { return !! this.box && ! this.panel.hidden && this.body.isConnected; }
+  refresh() {
+    if ( ! this.box ) return;
+    const b = this.box, name = nameOf( b.part.name );
+    this.ta.placeholder = t( 'note_placeholder' );
+    this.ta.setAttribute( 'aria-label', fill( t( 'note_label' ), { name } ) );
+    this.syncSaved();
+    this.refreshRest();
+  }
+  refreshRest() {
+    if ( ! this.box ) return;
+    this.syncFail();
+    this.fillOthers();
+    this.fillPages();
+    this.fillDeleted();
+    this.layoutSoon();
+  }
+
+  // the failure lines (2.13): never a dialog, nothing asked
+  syncFail() {
+    const st = this.notes.status(), rows = [];
+    if ( st.unreadable ) rows.push( t( 'notes_unreadable' ) );
+    if ( st.notSaved ) { rows.push( t( 'notes_not_saved' ) ); if ( st.spaceLow ) rows.push( t( 'notes_space_low' ) ); }
+    const key = rows.join( '\n' );
+    if ( key === this.failKey ) return;
+    this.failKey = key;
+    this.fail.replaceChildren( ...rows.map( ( text ) => el( 'p', null, text ) ) );
+    this.fail.hidden = ! rows.length;
+  }
+
+  timeOf( hlc ) {
+    const d = new Date( wallOf( hlc ) ), now = new Date( this.clock.now() );
+    const hm = two( d.getHours() ) + ':' + two( d.getMinutes() ), dm = two( d.getDate() ) + '/' + two( d.getMonth() + 1 );
+    return d.toDateString() === now.toDateString() ? hm : fill( t( 'note_other_time' ), { hm, dm } );
+  }
+  dateOf( hlc ) {
+    const d = new Date( wallOf( hlc ) );
+    return two( d.getDate() ) + '/' + two( d.getMonth() + 1 ) + '/' + d.getFullYear();
+  }
+
+  // the other versions of the note, newest first (2.3)
+  fillOthers() {
+    const b = this.box, rec = this.notes.noteFor( b.part.id ), blocks = rec ? otherBlocks( rec ) : [];
+    const key = getLang() + '|' + blocks.map( ( c ) => c.hlc ).join( ',' );
+    if ( key === this.othersKey && this.othersPart === b.part.id ) return;
+    this.othersKey = key; this.othersPart = b.part.id;
+    this.others.replaceChildren( ...blocks.map( ( c ) => {
+      const box = el( 'div', 'note-other' );
+      box.dataset.hlc = c.hlc;
+      const head = el( 'p', 'note-other-head', fill( t( 'note_other_from' ), { device: t( c.dk === 'ipad' ? 'device_ipad' : 'device_laptop' ), time: this.timeOf( c.hlc ) } ) );
+      const text = el( 'p', 'note-other-text', c.text );
+      const row = el( 'div', 'note-other-actions' );
+      const keep = button( 'note-keep' ), drop = button( 'note-dismiss' );
+      keep.textContent = t( 'note_keep' );
+      drop.textContent = t( 'note_dismiss' );
+      // Keep adds the other text to the end of her note; what she typed is stored first
+      keep.addEventListener( 'click', () => { keep.disabled = drop.disabled = true; this.flushText().then( () => this.notes.keepOther( b.part.id, c.hlc ) ).then( () => this.afterOther( b ) ); } );
+      drop.addEventListener( 'click', () => { keep.disabled = drop.disabled = true; this.flushText().then( () => this.notes.dismissOther( b.part.id, c.hlc ) ).then( () => this.afterOther( b ) ); } );
+      row.append( keep, drop );
+      box.append( head, text, row );
+      return box;
+    } ) );
+  }
+  afterOther( b ) {
+    this.noted = null;
+    if ( this.box !== b ) return;
+    if ( ! b.dirty && b.inflight === 0 ) this.loadBox();
+    this.othersKey = null;
+    this.refreshRest();
+    this.host.refreshTree?.();
+  }
+
+  // the count line, "+ Trang" and the thumbnails, oldest first (2.4)
+  fillPages() {
+    const b = this.box, list = livePages( this.notes, b.part.id );
+    this.pageCount.textContent = list.length ? fill( t( 'notes_page_count' ), { n: list.length } ) : '';
+    this.addBtn.textContent = t( 'page_add' );
+    const key = getLang() + '|' + b.part.id + '|' + list.map( ( h ) => h.id ).join( ',' );
+    if ( key !== this.gridKey ) {
+      this.gridKey = key;
+      this.grid.replaceChildren( ...list.map( ( h, i ) => this.thumbButton( h, i + 1, () => this.openPageOf( b.part, { pageId: h.id } ) ) ) );
+      this.grid.hidden = ! list.length;
+    }
+  }
+  thumbButton( h, n, open ) {
+    const btn = button( 'note-thumb', n ? fill( t( 'page_label' ), { n } ) : null );
+    btn.dataset.page = h.id;
+    btn.dataset.kind = ( h.bg && h.bg.kind ) || 'plain';
+    const pic = el( 'span', 'note-thumb-pic' );
+    btn.append( pic );
+    if ( n ) btn.append( el( 'span', 'note-thumb-n', String( n ) ) );
+    btn.addEventListener( 'click', open );
+    const have = this.thumbs.get( h.id );
+    if ( have ) this.showThumb( btn, have.url );
+    else if ( this.seen ) this.seen.observe( btn ); else this.loadThumb( btn );
+    return btn;
+  }
+  showThumb( btn, url ) {
+    const pic = btn.querySelector( '.note-thumb-pic' );
+    let img = pic.querySelector( 'img' );
+    if ( ! img ) { img = el( 'img' ); img.alt = ''; img.draggable = false; pic.append( img ); }
+    if ( img.getAttribute( 'src' ) !== url ) img.src = url;
+  }
+  async loadThumb( btn ) {
+    const id = btn.dataset.page;
+    let have = this.thumbs.get( id );
+    if ( ! have ) {
+      const rec = await readBlob( this.notes, 'thumb:' + id.slice( 5 ) );
+      if ( rec && rec.jpeg instanceof Uint8Array ) { have = this.thumbs.get( id ) || { url: bytesUrl( rec.jpeg ) }; this.thumbs.set( id, have ); }
+    }
+    if ( have ) { this.showThumb( btn, have.url ); return; }
+    // none on this device: a blank, lined or grid page gets one from its ink when the list is idle
+    if ( btn.dataset.kind !== 'view' && ! this.thumbWait.includes( id ) ) { this.thumbWait.push( id ); this.makeThumbsSoon(); }
+  }
+  makeThumbsSoon() {
+    if ( this.thumbBusy ) return;
+    this.thumbBusy = true;
+    const idle = window.requestIdleCallback || ( ( fn ) => setTimeout( fn, 200 ) );
+    idle( async () => {
+      const id = this.thumbWait.shift();
+      try {
+        const bytes = id && ! openPage() ? await makeThumb( this.notes, id ) : null;
+        if ( bytes ) { this.setThumb( id, bytes ); }
+      } catch ( e ) { /* the grey square stays */ }
+      this.thumbBusy = false;
+      if ( this.thumbWait.length && ! openPage() ) this.makeThumbsSoon();
+    } );
+  }
+  setThumb( id, bytes ) {
+    this.dropThumb( id );
+    const have = { url: bytesUrl( bytes ) };
+    this.thumbs.set( id, have );
+    for ( const btn of document.querySelectorAll( '.note-thumb' ) ) if ( btn.dataset.page === id ) this.showThumb( btn, have.url );
+  }
+  dropThumb( id ) {
+    const have = this.thumbs.get( id );
+    if ( ! have ) return;
+    this.thumbs.delete( id );
+    for ( const btn of document.querySelectorAll( '.note-thumb' ) ) if ( btn.dataset.page === id ) { const img = btn.querySelector( 'img' ); if ( img ) img.remove(); if ( this.seen ) this.seen.observe( btn ); }
+    URL.revokeObjectURL( have.url );
+  }
+
+  // the folded row at the foot: her deleted pages and set-aside texts, each with Restore (2.4)
+  fillDeleted() {
+    const b = this.box, rec = this.notes.noteFor( b.part.id );
+    const pages = this.notes.pagesFor( b.part.id ).filter( ( h ) => shownDeleted( h ) ).sort( ( x, y ) => compareHlc( y.st.deleted, x.st.deleted ) );
+    const texts = rec ? deletedList( rec ) : [];
+    const n = pages.length + texts.length;
+    const key = getLang() + '|' + b.part.id + '|' + this.deletedOpen + '|' + pages.map( ( h ) => h.id ).join( ',' ) + '|' + texts.map( ( x ) => x.kind + x.hlc ).join( ',' );
+    if ( key === this.deletedKey ) return;
+    this.deletedKey = key;
+    this.deleted.replaceChildren();
+    this.deleted.hidden = ! n;
+    if ( ! n ) return;
+    const head = button( 'notes-deleted-head' );
+    head.setAttribute( 'aria-expanded', String( this.deletedOpen ) );
+    head.append( el( 'span', 'notes-chev' ), el( 'span', null, fill( t( 'notes_deleted' ), { n } ) ) );
+    head.addEventListener( 'click', () => { this.deletedOpen = ! this.deletedOpen; this.fillDeleted(); this.layoutSoon(); } );
+    this.deleted.append( head );
+    if ( ! this.deletedOpen ) return;
+    const list = el( 'ul', 'notes-deleted-list' );
+    const item = ( lead, label, sub, restore ) => {
+      const li = el( 'li', 'notes-deleted-item' );
+      const words = el( 'div', 'notes-deleted-words' );
+      words.append( el( 'p', 'notes-deleted-label', label ) );
+      if ( sub ) words.append( el( 'p', 'notes-deleted-sub', sub ) );
+      const back = button( 'notes-restore' );
+      back.textContent = t( 'restore' );
+      back.addEventListener( 'click', () => { back.disabled = true; restore(); } );
+      if ( lead ) li.append( lead );
+      li.append( words, back );
+      list.append( li );
+    };
+    for ( const h of pages ) {
+      const lead = el( 'span', 'note-thumb small' );
+      lead.dataset.page = h.id;
+      lead.dataset.kind = ( h.bg && h.bg.kind ) || 'plain';
+      lead.append( el( 'span', 'note-thumb-pic' ) );
+      this.loadThumb( lead );
+      item( lead, fill( t( 'notes_deleted_page' ), { date: this.dateOf( h.st.deleted ) } ), null, () => this.notes.restorePage( h.id ).then( () => this.afterOther( b ) ) );
+    }
+    for ( const x of texts ) {
+      const first = x.text.trim().split( '\n' )[ 0 ];
+      item( null, t( x.kind === 'other' ? 'notes_deleted_other' : 'notes_deleted_text' ), first.length > 80 ? first.slice( 0, 80 ) + '…' : first,
+        () => this.flushText().then( () => this.notes.restoreText( b.part.id, x.hlc ) ).then( () => this.afterOther( b ) ) );
+    }
+    this.deleted.append( list );
+  }
+
+  // ---- the background chooser of "+ Trang" (2.4) ----
+  openBgMenu() {
+    const b = this.box;
+    if ( ! b ) return;
+    this.flushText();
+    const menu = el( 'div', 'panel' );
+    menu.id = 'note-bg-menu';
+    menu.setAttribute( 'role', 'menu' );
+    const can = canTakeStill( this.app );
+    for ( const [ kind, key, ico ] of [ [ 'view', 'bg_view', 'view' ], [ 'plain', 'bg_plain', 'plain' ], [ 'lined', 'bg_lined', 'lined' ], [ 'grid', 'bg_grid', 'grid' ] ] ) {
+      const row = button( 'note-bg-row' );
+      row.setAttribute( 'role', 'menuitem' );
+      row.dataset.bg = kind;
+      const words = el( 'span', 'note-bg-words' );
+      words.append( el( 'span', null, t( key ) ) );
+      if ( kind === 'view' && ! can ) { row.disabled = true; words.append( el( 'span', 'note-bg-off', t( 'bg_view_off' ) ) ); }
+      row.append( icon( ico, 22 ), words );
+      row.addEventListener( 'click', () => { this.closeBgMenu(); this.openPageOf( b.part, { bg: kind } ); } );
+      menu.append( row );
+    }
+    $( 'app' ).append( menu );
+    // under the button, above it when there is no room below; kept inside the window
+    const a = this.addBtn.getBoundingClientRect(), app = $( 'app' ).getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    const below = a.bottom + 6 + h <= app.bottom - 8;
+    menu.style.left = Math.round( Math.max( 8, Math.min( a.right - app.left - w, app.width - w - 8 ) ) ) + 'px';
+    menu.style.top = Math.round( ( below ? a.bottom + 6 : Math.max( 8, a.top - 6 - h ) ) - app.top ) + 'px';
+    this.addBtn.setAttribute( 'aria-expanded', 'true' );
+    this.addBtn.setAttribute( 'aria-controls', menu.id );
+    // the keyboard (a menu): focus on the first row that can be chosen; arrows, Home and End move
+    // round the rows; Escape closes it back to the button; Tab closes it and goes on from the button
+    const rows = () => [ ...menu.querySelectorAll( '.note-bg-row' ) ].filter( ( x ) => ! x.disabled );
+    const out = ( e ) => { if ( ! menu.contains( e.target ) && ! this.addBtn.contains( e.target ) ) this.closeBgMenu(); };
+    const key = ( e ) => {
+      if ( e.key === 'Escape' ) { e.preventDefault(); e.stopImmediatePropagation(); this.closeBgMenu( true ); return; }
+      const list = rows(), i = list.indexOf( document.activeElement ), inMenu = menu.contains( document.activeElement );
+      if ( e.key === 'Tab' ) { if ( inMenu ) this.closeBgMenu( true ); return; } // the browser then moves on from the button
+      if ( ! list.length || ! ( inMenu || document.activeElement === this.addBtn ) ) return;
+      let to = - 1;
+      if ( e.key === 'ArrowDown' ) to = i < 0 ? 0 : ( i + 1 ) % list.length;
+      else if ( e.key === 'ArrowUp' ) to = i < 0 ? list.length - 1 : ( i - 1 + list.length ) % list.length;
+      else if ( e.key === 'Home' ) to = 0;
+      else if ( e.key === 'End' ) to = list.length - 1;
+      if ( to < 0 ) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      list[ to ].focus( { preventScroll: true } );
+    };
+    for ( const r of menu.querySelectorAll( '.note-bg-row' ) ) r.tabIndex = - 1; // one Tab stop: the arrows move inside
+    document.addEventListener( 'pointerdown', out, true );
+    window.addEventListener( 'keydown', key, true );
+    this.menu = { el: menu, off: () => { document.removeEventListener( 'pointerdown', out, true ); window.removeEventListener( 'keydown', key, true ); } };
+    const first = rows()[ 0 ];
+    if ( first ) first.focus( { preventScroll: true } );
+  }
+  closeBgMenu( focusBack ) {
+    const m = this.menu;
+    if ( ! m ) return;
+    this.menu = null;
+    m.off();
+    m.el.remove();
+    this.addBtn.setAttribute( 'aria-expanded', 'false' );
+    if ( focusBack ) this.addBtn.focus( { preventScroll: true } );
+  }
+
+  // ---- opening a note page (a thumbnail, or a row of the chooser) ----
+  async openPageOf( part, o ) {
+    if ( openPage() || this.opening ) return null;
+    this.opening = true;
+    try {
+      await this.flushText();
+      const lm = this.app.landmarks && this.app.landmarks.active;
+      const page = await openNotePage( this.ctx, {
+        part, pageId: o.pageId || null, bg: o.bg || null, retired: !! o.retired,
+        tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
+        needThumb: !! o.pageId && ! this.thumbs.has( o.pageId ),
+        text: () => { const rec = this.notes.noteFor( part.id ); return this.box && this.box.part.id === part.id ? this.ta.value : rec ? rec.text : ''; },
+        onChange: () => { this.noted = null; this.host.refreshTree?.(); this.refresh(); if ( this.my ) this.fillMyNotes(); },
+        onClose: ( r ) => {
+          if ( r.thumb ) this.setThumb( r.pageId, r.thumb );
+          this.noted = null;
+          this.gridKey = null;
+          this.host.refreshTree?.();
+          this.host.layout( false, false );
+          this.refresh();
+          if ( this.my ) this.fillMyNotes();
+          const back = [ ...document.querySelectorAll( '.note-thumb' ) ].find( ( x ) => x.dataset.page === r.pageId && x.tagName === 'BUTTON' ) || this.addBtn;
+          if ( back.isConnected ) back.focus( { preventScroll: true } );
+        },
+      } );
+      if ( ! page && o.bg === 'view' ) notice( t( 'bg_view_off' ), 4000 );
+      return page;
+    } finally { this.opening = false; }
+  }
+
+  // ---- My notes (2.10): the button under the search field, the panel in the card's place ----
+  mountDrawer() {
+    const b = button( 'my-notes-btn' );
+    b.id = 'my-notes-btn';
+    b.setAttribute( 'aria-expanded', 'false' );
+    b.append( icon( 'notes', 20 ), this.myWord = el( 'span', null, t( 'my_notes' ) ), this.myCount = el( 'span', 'my-notes-n' ) );
+    b.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else this.openMyNotes(); } );
+    document.querySelector( '#parts-drawer .drawer-head' ).append( b );
+    this.myBtn = b;
+    new MutationObserver( () => this.relabel() ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
+  }
+  relabel() {
+    this.myWord.textContent = t( 'my_notes' );
+    if ( this.saveWord ) { this.syncSaveRow(); this.loadWord.textContent = t( 'load_file' ); }
+    if ( this.my ) this.fillMyNotes();
+  }
+  // the part ids of each section's tree, top group by top group: { id, names, groups: [ { names, parts } ] }
+  async trees() {
+    if ( this.treeData ) return this.treeData;
+    const out = [];
+    for ( const section of SECTIONS ) {
+      let data = null;
+      try {
+        if ( section.treeUrl ) { const r = await fetch( section.treeUrl, { cache: 'no-cache' } ); if ( r.ok ) data = await r.json(); }
+      } catch ( e ) { data = null; }
+      const groups = [];
+      // a tree names a paired part once ("femur"); the model's ids carry the side ("femur_r")
+      const add = ( id, into ) => into.push( id, id + '_r', id + '_l' );
+      const walk = ( node, into ) => {
+        if ( typeof node === 'string' ) { add( node, into ); return; }
+        if ( ! node || typeof node !== 'object' ) return;
+        if ( typeof node.part === 'string' ) { add( node.part, into ); return; }
+        if ( node.kind === 'part' && typeof node.id === 'string' ) { add( node.id, into ); return; }
+        for ( const c of node.children || node.nodes || [] ) walk( c, into );
+      };
+      if ( data && Array.isArray( data.nodes ) ) {
+        for ( const node of data.nodes ) {
+          const parts = [];
+          walk( node, parts );
+          const label = node && ( node.label || node.names );
+          groups.push( { names: label && typeof label === 'object' ? label : null, key: node && node.id, parts } );
+        }
+      }
+      out.push( { id: section.id, labelKey: section.labelKey, ok: !! data, groups } );
+    }
+    this.treeData = out;
+    return out;
+  }
+  openMyNotes() {
+    if ( this.my ) return;
+    this.flushText();
+    this.closeBgMenu();
+    const panel = el( 'section', 'panel' );
+    panel.id = 'my-notes';
+    panel.setAttribute( 'aria-labelledby', 'my-notes-title' );
+    const head = el( 'div', 'card-head' );
+    const title = el( 'h2', null, t( 'my_notes' ) );
+    title.id = 'my-notes-title';
+    const x = button( 'icon', t( 'close' ) );
+    x.append( el( 'span', null, '✕' ) );
+    x.firstChild.setAttribute( 'aria-hidden', 'true' );
+    x.addEventListener( 'click', () => this.closeMyNotes( true ) );
+    head.append( title, x );
+    const body = el( 'div', 'my-notes-body' );
+    panel.append( head, body );
+    $( 'app' ).append( panel );
+    const key = ( e ) => {
+      if ( e.key !== 'Escape' || openPage() ) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      this.closeMyNotes( true );
+    };
+    window.addEventListener( 'keydown', key, true );
+    this.my = { el: panel, body, title, open: new Set(), off: () => window.removeEventListener( 'keydown', key, true ) };
+    this.myBtn.setAttribute( 'aria-expanded', 'true' );
+    this.fillMyNotes();
+    // upright, the parts list lies over the sheet's place: it closes, as it does for a card
+    if ( this.app.WIDE && ! matchMedia( this.app.WIDE ).matches ) this.app.setDrawerOpen?.( false );
+    panel.tabIndex = - 1;
+    panel.focus( { preventScroll: true } );
+  }
+  closeMyNotes( focusBack ) {
+    const m = this.my;
+    if ( ! m ) return;
+    this.my = null;
+    m.off();
+    m.el.remove();
+    this.myBtn.setAttribute( 'aria-expanded', 'false' );
+    if ( focusBack && this.myBtn.offsetParent ) this.myBtn.focus( { preventScroll: true } );
+  }
+  async fillMyNotes() {
+    const m = this.my;
+    if ( ! m ) return;
+    const gen = m.gen = ( m.gen || 0 ) + 1;
+    const trees = await this.trees();
+    let orphans = [];
+    try { orphans = await this.notes.pagesWithoutHeader(); } catch ( e ) { orphans = []; }
+    if ( this.my !== m || gen !== m.gen ) return;
+    m.title.textContent = t( 'my_notes' );
+    const list = this.notes.list(), st = this.notes.status(), byPart = new Map();
+    const of = ( id ) => { if ( ! byPart.has( id ) ) byPart.set( id, { id, note: null, pages: [], name: null, sec: null } ); return byPart.get( id ); };
+    for ( const r of list.notes ) if ( r.text.trim() ) { const p = of( mapId( r.part, this.renames ) ); p.note = r; p.name = r.name; p.sec = r.sec; }
+    for ( const h of list.pages ) if ( ! shownDeleted( h ) ) { const p = of( mapId( h.part, this.renames ) ); p.pages.push( h ); if ( ! p.name ) { p.name = h.name; p.sec = h.sec; } }
+    for ( const p of byPart.values() ) p.pages.sort( ( a, b ) => compareHlc( a.created, b.created ) );
+    const idLists = trees.map( ( tr ) => ( tr.ok ? tr.groups.flatMap( ( g ) => g.parts ) : null ) );
+    const retired = [ ...byPart.values() ].filter( ( p ) => isRetired( p.id, this.renames || {}, idLists, list.renamesOk ) );
+    const gone = new Set( retired.map( ( p ) => p.id ) );
+    const out = [];
+    const fail = [];
+    if ( st.unreadable ) fail.push( t( 'notes_unreadable' ) );
+    if ( st.notSaved ) fail.push( t( 'notes_not_saved' ) );
+    if ( fail.length ) { const f = el( 'div', 'notes-fail' ); f.append( ...fail.map( ( s ) => el( 'p', null, s ) ) ); out.push( f ); }
+    const placed = new Set();
+    for ( const tr of trees ) {
+      const here = tr.id === this.app.section.id;
+      const rows = [];
+      for ( const g of tr.groups ) {
+        const mine = g.parts.filter( ( id ) => byPart.has( id ) && ! gone.has( id ) && ! placed.has( id ) );
+        if ( ! mine.length ) continue;
+        if ( g.names ) rows.push( el( 'h4', 'my-notes-group', nameOf( g.names ) ) );
+        for ( const id of mine ) { placed.add( id ); rows.push( this.myRow( byPart.get( id ), tr, here ) ); }
+      }
+      // a part with notes whose tree could not be read stays under its own section
+      for ( const p of byPart.values() ) if ( ! placed.has( p.id ) && ! gone.has( p.id ) && p.sec === tr.id ) { placed.add( p.id ); rows.push( this.myRow( p, tr, here ) ); }
+      if ( ! rows.length ) continue;
+      const sec = el( 'section', 'my-notes-sec' );
+      sec.append( el( 'h3', 'my-notes-section', t( tr.labelKey ) ), ...rows );
+      out.push( sec );
+    }
+    const rest = [ ...byPart.values() ].filter( ( p ) => ! placed.has( p.id ) );
+    if ( rest.length || orphans.length ) {
+      const sec = el( 'section', 'my-notes-sec' );
+      sec.append( el( 'h3', 'my-notes-section', t( 'notes_retired' ) ) );
+      for ( const p of rest ) sec.append( this.retiredRow( p ) );
+      if ( orphans.length ) {
+        const grid = el( 'div', 'note-thumbs' );
+        orphans.forEach( ( id, i ) => {
+          const part = { id: 'unknown', name: { vi: fill( t( 'page_label' ), { n: i + 1 } ), en: fill( t( 'page_label' ), { n: i + 1 } ) }, sec: this.app.section.id };
+          grid.append( this.thumbButton( { id, bg: { kind: 'plain' } }, i + 1, () => this.openPageOf( part, { pageId: id, retired: true } ) ) );
+        } );
+        sec.append( grid );
+      }
+      out.push( sec );
+    }
+    if ( ! byPart.size && ! orphans.length && ! st.unreadable ) out.push( el( 'p', 'my-notes-empty', t( 'my_notes_empty' ) ) );
+    m.body.replaceChildren( ...out );
+  }
+  myRow( p, tree, here ) {
+    const part = here ? this.app.manifest.parts.find( ( x ) => x.id === p.id ) : null;
+    const names = part ? { vi: part.vi, en: part.en } : p.name;
+    const row = button( 'my-notes-row' );
+    row.dataset.part = p.id;
+    row.dataset.section = tree.id;
+    const top = el( 'span', 'my-notes-top' );
+    top.append( el( 'span', 'my-notes-name', nameOf( names ) ) );
+    if ( p.pages.length ) top.append( el( 'span', 'my-notes-pages', fill( t( 'my_notes_pages' ), { n: p.pages.length } ) ) );
+    row.append( top );
+    const first = p.note ? p.note.text.trim().split( '\n' )[ 0 ] : '';
+    if ( first ) row.append( el( 'span', 'my-notes-line', first.length > 60 ? first.slice( 0, 60 ) + '…' : first ) );
+    row.addEventListener( 'click', () => this.goToPart( p.id, tree.id ) );
+    return row;
+  }
+  retiredRow( p ) {
+    const m = this.my, box = el( 'div', 'my-notes-retired' ), open = m.open.has( p.id );
+    const row = button( 'my-notes-row' );
+    row.dataset.part = p.id;
+    row.setAttribute( 'aria-expanded', String( open ) );
+    const top = el( 'span', 'my-notes-top' );
+    top.append( el( 'span', 'my-notes-name', nameOf( p.name ) ) );
+    if ( p.pages.length ) top.append( el( 'span', 'my-notes-pages', fill( t( 'my_notes_pages' ), { n: p.pages.length } ) ) );
+    row.append( top );
+    row.addEventListener( 'click', () => { if ( open ) m.open.delete( p.id ); else m.open.add( p.id ); this.fillMyNotes(); } );
+    box.append( row );
+    if ( open ) {
+      if ( p.note ) box.append( el( 'p', 'my-notes-text', p.note.text ) );
+      if ( p.pages.length ) {
+        const grid = el( 'div', 'note-thumbs' );
+        const part = { id: p.id, name: p.name, sec: p.sec };
+        p.pages.forEach( ( h, i ) => grid.append( this.thumbButton( h, i + 1, () => this.openPageOf( part, { pageId: h.id, retired: true } ) ) ) );
+        box.append( grid );
+      }
+    }
+    return box;
+  }
+  goToPart( id, sectionId ) {
+    if ( sectionId === this.app.section.id ) {
+      this.closeMyNotes();
+      if ( this.viewer.parts.has( id ) ) {
+        this.app.pickFromList( id );
+        this.card.showTab( 'notes' );
+        this.host.revealCard();
+        this.host.refreshCard();
+      }
+      return;
+    }
+    // the other section: the page loads it, the part and its Notes tab; never while a note of
+    // hers is held only in memory
+    const go = () => {
+      const url = new URL( location.href );
+      url.search = new URLSearchParams( { section: sectionId, select: id, tab: 'notes', lang: getLang() } ).toString();
+      url.hash = '';
+      location.assign( url.href );
+    };
+    if ( ! this.holdsUnsaved( go ) ) go();
+  }
+
+  // ---- the Display menu: her progress and notes to a file, and back (2.11, 4.8) ----
+  mountMenu() {
+    const menu = $( 'display-menu' ), before = $( 'menu-credits' );
+    const save = this.saveRow = button( 'menu-link' );
+    save.id = 'menu-save';
+    save.append( icon( 'save', 18 ), this.saveWord = el( 'span', null, t( 'save_file' ) ) );
+    const load = this.loadRow = button( 'menu-link' );
+    load.id = 'menu-load';
+    load.append( icon( 'open', 18 ), this.loadWord = el( 'span', null, t( 'load_file' ) ) );
+    const file = this.fileInput = el( 'input' );
+    file.type = 'file';
+    file.accept = '.json,application/json';
+    file.hidden = true;
+    file.id = 'menu-load-file';
+    const group = el( 'div', 'menu-files' );
+    group.append( save, load, file );
+    menu.insertBefore( group, before );
+    save.addEventListener( 'click', () => this.saveTap() );
+    load.addEventListener( 'click', () => { file.value = ''; file.click(); } );
+    file.addEventListener( 'change', () => { const f = file.files && file.files[ 0 ]; if ( f ) this.loadFile( f ); } );
+    // the notes part of the file is built while the menu is open (below 30,000 strokes at once)
+    new MutationObserver( () => {
+      const open = ! menu.hidden;
+      if ( open === this.menuOpen ) return;
+      this.menuOpen = open;
+      this.saveState = 'idle';
+      this.syncSaveRow();
+      if ( open ) this.flushText().then( () => { if ( this.menuOpen ) return this.notes.menuOpened(); } ).catch( () => {} );
+      else this.notes.menuClosed();
+    } ).observe( menu, { attributes: true, attributeFilter: [ 'hidden' ] } );
+    this.saveState = 'idle';
+  }
+  syncSaveRow() {
+    const s = this.saveState;
+    this.saveWord.textContent = t( s === 'preparing' ? 'save_preparing' : s === 'ready' ? 'save_ready' : 'save_file' );
+    this.saveRow.disabled = s === 'preparing';
+  }
+  saveTap() {
+    // nothing is awaited before the share: the share sheet needs the tap
+    const r = this.notes.saveFile( { store: this.store } );
+    r.then( ( out ) => {
+      if ( out.result === 'preparing' ) {
+        this.saveState = 'preparing';
+        this.syncSaveRow();
+        const wait = () => {
+          if ( ! this.menuOpen || this.saveState !== 'preparing' ) return;
+          if ( this.notes.builtReady() ) { this.saveState = 'ready'; this.syncSaveRow(); } else setTimeout( wait, 150 );
+        };
+        wait();
+        return;
+      }
+      this.saveState = 'idle';
+      this.syncSaveRow();
+      if ( out.line ) notice( t( out.line ), NOTICE_MS );
+    } );
+    return r;
+  }
+  async loadFile( file ) {
+    await this.flushText();
+    let out;
+    try { out = await this.notes.loadFile( file, this.store ); } catch ( e ) { out = { ok: false, lines: [ 'load_bad' ] }; }
+    const text = ( out.lines || [] ).map( ( key ) => fill( t( key ), { n: out.n, t: out.t, p: out.p, s: out.s } ) ).join( ' ' );
+    notice( text, NOTICE_MS, { label: '✕', fn: () => notice( '', 1 ) } );
+    const x = $( 'notice' ).querySelector( 'button' );
+    if ( x ) { x.setAttribute( 'aria-label', t( 'close' ) ); x.classList.add( 'notice-x' ); }
+    this.app.menu?.close?.();
+    return out;
+  }
+}

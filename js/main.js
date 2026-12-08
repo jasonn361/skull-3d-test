@@ -350,6 +350,10 @@ async function start() {
 
   const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo,
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
+    // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
+    sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
+    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
+    refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); },
     revealCard: () => {
       if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
       else if ( ! isWide() && cardState.sheet === 'peek' ) sheetTo( 'half' );
@@ -371,6 +375,19 @@ async function start() {
       feature.sync();
       return feature;
     } catch ( error ) { console.warn( 'relations not loaded:', error.message ); return null; }
+  } )();
+  // Her notes (stage 3a): the Notes tab, the note page, My notes. Asked for after the first frame,
+  // as the Relations tab; without it the page is the page it was.
+  app.notesReady = ( async () => {
+    try {
+      if ( ! viewer.firstFrameAt ) await new Promise( ( resolve ) => viewer.on( 'firstframe', resolve ) );
+      await contentReady;
+      await app.relationsReady;
+      const { mountNotes } = await import( './notes_ui.js' );
+      const feature = await mountNotes( app, host, { selftest: SELFTEST } );
+      if ( feature ) featureHandles.push( feature );
+      return feature;
+    } catch ( error ) { console.warn( 'notes not loaded:', error.message ); return null; }
   } )();
   if ( featureLoads.length ) {
     app.featuresReady = Promise.all( featureLoads.map( async ( load ) => {
@@ -543,12 +560,13 @@ let pageGone = false; // between pagehide and pageshow
 // Tells the guard what is on screen: the level, the share of the whole model's triangles shown at
 // that level (none while the WebGL context is lost: nothing is drawn, so nothing is proved; the
 // marker stays), and whether the page can be seen.
+let notePageOpen = false; // stage 3a: a note page covers the window (the 3D view does not draw)
 function syncGuard() {
   if ( ! guard.on || ! viewer ) return;
   const lv = viewer.level || null;
   const total = lv ? manifest.levels[ lv ]?.triangles : 0;
   const drawn = viewer.contextLost <= viewer.contextRestored;
-  guard.screen( lv, total && drawn ? viewer.shownTriangles()[ lv ] / total : 0, ! document.hidden && ! pageGone );
+  guard.screen( lv, total && drawn ? viewer.shownTriangles()[ lv ] / total : 0, ! document.hidden && ! pageGone && ! notePageOpen );
 }
 // For tests: the state ({ ok, bad, risk, ... }), the proving time, the first model the page would
 // choose for given stored texts (the inline script's own choice is window.__skull.guard.pick),
@@ -580,6 +598,7 @@ function preloadFull() {
 // One measured window of real movement goes to the governor, when it can say something about
 // the governor's own state.
 function onWindow( f ) {
+  if ( notePageOpen ) return;
   if ( ! auto || ! governor || ! f.fresh || document.hidden || speedRunning ) return;
   const now = performance.now();
   if ( now < quietUntil || viewer.stressCount !== 1 || ! viewer.treesReady || now - lastShowAt < 800 ) return;
@@ -618,6 +637,7 @@ function saveDetail() {
 // Shows what the governor decided: the moving picture size, and the level wanted for the parts
 // shown (from memory; a level not yet loaded is loaded in the background first).
 function applyDetail( reason ) {
+  if ( notePageOpen ) return;
   if ( ! auto || ! governor || ! viewer?.level || speedRunning ) return;
   if ( viewer.moveScale !== governor.scale ) {
     viewer.moveScale = governor.scale;
@@ -749,6 +769,7 @@ const reducedMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: re
 function switchSection( entry ) {
   sectionMenu.close();
   if ( entry === section ) return;
+  if ( window.skullApp?.notes?.holdsUnsaved( () => switchSection( entry ) ) ) return;
   state.section = entry.id;
   save( 'section' );
   const href = switchUrl( entry );
@@ -1033,6 +1054,7 @@ function buildTree( data ) {
     tree = new PartsTree( { root: $( 'parts-tree' ), none: $( 'parts-none' ), manifest, viewer: () => viewer,
       onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
       content: () => sectionCard?.content, depth: () => state.depth, onCard: openGroupCard, layers: () => treeLayers,
+      hasNotes: ( id ) => !! window.skullApp?.notes?.hasNotes( id ),
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       } } );

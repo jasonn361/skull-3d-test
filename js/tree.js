@@ -264,7 +264,7 @@ export class PartsTree {
     const name = el( 'button', 'part-name' );
     name.type = 'button';
     const num = node.num || ( p.fdi ? String( p.fdi ) : '' );
-    name.innerHTML = ( num ? '<span class="num"></span>' : '' ) + '<span class="names"><span class="nm"></span><span class="sub"></span></span><span class="tree-name-draft" hidden></span><span class="tag"></span>';
+    name.innerHTML = ( num ? '<span class="num"></span>' : '' ) + '<span class="names"><span class="nm"></span><span class="sub"></span></span><span class="tree-name-draft" hidden></span><span class="note-mark" hidden></span><span class="tag"></span>';
     if ( num ) name.querySelector( '.num' ).textContent = num;
     const eye = this._eye();
     row.append( slot, dot, name, eye );
@@ -433,6 +433,10 @@ export class PartsTree {
       const subText = '';   // one language only: no second name
       if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
       r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
+      // stage 3a: the note mark of a part that has notes (the page gives hasNotes; absent: no mark)
+      const mark = r.name.querySelector( '.note-mark' ), noted = !! this.o.hasNotes?.( id );
+      if ( mark.hidden === noted ) { mark.hidden = ! noted; mark.textContent = noted ? t( 'has_notes' ) : ''; }
+      else if ( noted && mark.textContent !== t( 'has_notes' ) ) mark.textContent = t( 'has_notes' );
       r.el.classList.toggle( 'is-hidden', ! shown );
       r.el.classList.toggle( 'on', sel === id );
       r.name.setAttribute( 'aria-pressed', sel === id ? 'true' : 'false' );

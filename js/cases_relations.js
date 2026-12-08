@@ -124,7 +124,7 @@ export async function runCases( app, { check, stage, out } ) {
     host.revealCard();
     await until( () => !! $( 'card-tab-relations' ) && ! $( 'card' ).hidden );
     const tabIds = all( $( 'card-tabs' ), '[role="tab"]' ).filter( ( tab ) => ! tab.hidden ).map( ( tab ) => tab.id.replace( 'card-tab-', '' ) );
-    const want = [ 'overview', 'landmarks', 'relations', 'questions' ].filter( ( id ) => tabIds.includes( id ) );
+    const want = [ 'overview', 'landmarks', 'relations', 'questions', 'notes' ].filter( ( id ) => tabIds.includes( id ) );
     test( 'relations: the tab sits after Overview and Landmarks and before Questions', tabIds.includes( 'relations' ) && tabIds.join() === want.join(), tabIds );
     const tab = $( 'card-tab-relations' );
     const coreTotal = index.counts( top.id, 'core' ).total;
