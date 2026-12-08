@@ -1,14 +1,7 @@
 // The section card reuses the original card frame and part actions.
 import { getLang, nameOf, t } from './i18n.js';
 import { $, renderCard } from './ui.js';
-
-const ORIGIN = {
-  'circulating-vi': 'origin_vi_students',
-  'circulating-en': 'origin_international',
-  'textbook-simile': 'origin_textbook',
-  'name-meaning': 'origin_name',
-  'our-own': 'origin_app',
-};
+import { draftBadge, factBadge, tipBox } from './tips_view.js';
 
 function element( type, className, text ) {
   const el = document.createElement( type );
@@ -23,9 +16,10 @@ function button( text, className ) {
   return el;
 }
 
+// the Draft mark is for the authors (?dev=1); the student never sees it
 function addDraft( el ) {
-  const badge = element( 'span', 'section-card-badge', t( 'tag_draft' ) );
-  el.append( ' ', badge );
+  const badge = draftBadge();
+  if ( badge ) el.append( ' ', badge );
 }
 
 export class SectionCard {
@@ -180,30 +174,42 @@ export class SectionCard {
       control.addEventListener( 'click', () => { if ( depth !== value ) this.changeSetting( 'depth', value ); } );
       switcher.append( control );
     }
-    info.prepend( switcher );
+    // the memory tip first, under the name and its group (as on the skull card)
+    const { tips } = content.tipLines( card, state.crude !== false, getLang() );
+    const box = tipBox( {
+      key: card.id, facts: content.facts, tips, all: content.tipLines( card, true, getLang() ).tips,
+      crude: state.crude, crudeId: 'card-crude', sources: content.sources,
+      onCrude: () => this.changeSetting( 'crude', state.crude === false ),
+      onLayout: () => this.onLayout?.(),
+    } );
+    if ( box ) info.append( box );
+    info.append( switcher );
+    // a fact a shown sentence already says is not listed again as a bullet
+    const said = new Set();
     for ( const row of content.sentences( card, depth ) ) {
       const text = element( 'p', 'section-description', nameOf( row ) );
       text.dataset.description = row.facts_in_text.join( ' ' );
+      for ( const id of row.facts_in_text ) said.add( id );
       info.append( text );
     }
+    layout.append( info );
 
-    const facts = content.factLines( card, depth );
+    const facts = content.factLines( card, depth ).filter( ( fact ) => ! said.has( fact.id ) );
+    const more = element( 'div', 'section-overview-facts' );
     for ( const fact of facts.filter( ( f ) => f.kind === 'orientation' ) ) {
-      info.append( element( 'h3', null, t( 'orientation_label' ) ), this.factLine( fact, 'p' ) );
+      more.append( element( 'h3', null, t( 'orientation_label' ) ), this.factLine( fact, 'p' ) );
     }
     const lines = facts.filter( ( f ) => f.kind !== 'orientation' );
     if ( lines.length ) {
       const list = element( 'ul', 'section-fact-lines' );
       for ( const fact of lines ) list.append( this.factLine( fact, 'li' ) );
-      info.append( list );
+      more.append( list );
     }
     if ( part && ! this.group ) {
       const sites = content.boneAttachments( part.id, depth );
-      if ( sites.length ) info.append( this.attachmentIndex( part, depth, sites, previousIndex ) );
+      if ( sites.length ) more.append( this.attachmentIndex( part, depth, sites, previousIndex ) );
     }
-    layout.append( info );
-    const { noRule, tips } = content.tipLines( card, state.crude !== false, getLang() );
-    if ( noRule || tips.length || content.tips[ card.id ] ) layout.append( this.tipList( state, noRule, tips ) );
+    if ( more.childNodes.length ) layout.append( more );
   }
 
   factLine( fact, type ) {
@@ -211,7 +217,8 @@ export class SectionCard {
     el.dataset.factId = fact.id;
     el.dataset.factStatus = fact.status;
     if ( fact.kind === 'attachment' ) el.dataset.attachmentRelation = fact.relation;
-    el.append( ' ', element( 'span', 'section-card-badge', t( 'badge_' + fact.status ) ) );
+    const badge = factBadge( fact.status );
+    if ( badge ) el.append( ' ', badge );
     return el;
   }
 
@@ -244,43 +251,5 @@ export class SectionCard {
     }
     index.addEventListener( 'toggle', () => { if ( index.isConnected ) this.onLayout?.(); } );
     return index;
-  }
-
-  tipList( state, noRule, tips ) {
-    const lang = getLang();
-    const list = element( 'div', 'section-tips' );
-    list.append( element( 'h3', null, t( 'tip' ) ) );
-    const crude = button( t( 'crude_switch' ), 'section-crude-toggle' );
-    crude.id = 'card-crude';
-    crude.setAttribute( 'aria-pressed', String( state.crude !== false ) );
-    crude.addEventListener( 'click', () => this.changeSetting( 'crude', state.crude === false ) );
-    list.append( crude );
-    if ( noRule ) list.append( element( 'p', 'section-tip-rule', t( 'no_rule_line' ) ) );
-    const entries = new Map();
-    for ( const tip of tips ) {
-      const entry = element( 'article', 'tip section-tip' );
-      entry.tabIndex = -1;
-      entry.lang = lang;
-      entry.dataset.tipId = tip.id;
-      entry.dataset.tipRating = tip.rating;
-      entry.append( element( 'p', 'section-tip-main', tip.text[ lang ] ) );
-      if ( tip.rating !== 'clean' ) entry.append( element( 'span', 'section-card-badge', t( 'tag_' + tip.rating ) ) );
-      if ( ! tip.checked.vi_reader ) entry.append( element( 'span', 'section-card-badge', t( 'tag_draft' ) ) );
-      for ( const row of [ tip.why, tip.caveat ] ) if ( row?.[ lang ] ) entry.append( element( 'p', 'section-tip-detail', row[ lang ] ) );
-      const origin = ORIGIN[ tip.origin?.type ];
-      if ( origin ) entry.append( element( 'p', 'muted section-tip-origin', t( origin ) ) );
-      if ( tip.twin ) {
-        const twin = button( t( 'clean_twin' ), 'section-tip-twin' );
-        twin.addEventListener( 'click', () => {
-          const clean = entries.get( tip.twin );
-          clean?.scrollIntoView( { block: 'nearest' } );
-          clean?.focus( { preventScroll: true } );
-        } );
-        entry.append( twin );
-      }
-      entries.set( tip.id, entry );
-      list.append( entry );
-    }
-    return list;
   }
 }

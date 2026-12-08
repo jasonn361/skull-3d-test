@@ -2,14 +2,8 @@
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { $, notice } from './ui.js';
 import { LandmarkPins } from './pins.js';
-
-const ORIGIN = {
-  'circulating-vi': 'origin_vi_students',
-  'circulating-en': 'origin_international',
-  'textbook-simile': 'origin_textbook',
-  'name-meaning': 'origin_name',
-  'our-own': 'origin_app',
-};
+import { LandmarkRegions } from './regions.js';
+import { draftBadge, factBadge, tipBox } from './tips_view.js';
 
 function element( tag, className, text ) {
   const node = document.createElement( tag );
@@ -25,18 +19,18 @@ function action( text, className, run ) {
   return button;
 }
 
-function badge( key ) {
-  return element( 'span', 'section-card-badge', t( key ) );
-}
-
+// the Draft mark only with ?dev=1
 function appendName( node, names, lang = getLang() ) {
   node.append( names[ lang ] || names.en );
-  if ( lang === 'vi' && names.vi_draft ) node.append( ' ', badge( 'tag_draft' ) );
+  const draft = lang === 'vi' && names.vi_draft && draftBadge();
+  if ( draft ) node.append( ' ', draft );
 }
 
-function kindIcon( kind ) {
+// the mark before a landmark's name: its kind's shape in the colour of its region on the bone
+function kindIcon( kind, colour, extra ) {
   const icon = element( 'span', 'landmark-icon' );
   icon.dataset.kind = kind;
+  if ( colour ) { icon.style.color = colour; icon.dataset.swatch = extra ? 'extra' : 'core'; }
   icon.setAttribute( 'aria-hidden', 'true' );
   return icon;
 }
@@ -48,6 +42,13 @@ export async function prepareFeature( section ) {
   if ( ! response.ok ) throw new Error( 'Landmarks HTTP ' + response.status );
   const data = await response.json();
   if ( data.version !== 1 || ! Array.isArray( data.landmarks ) ) throw new Error( 'Invalid landmark data' );
+  // the shaded regions (one file for the three levels), beside the landmark file
+  const regionsUrl = section.landmarksUrl.replace( /[^/]+$/, 'landmark_regions.json' );
+  const regionResponse = await fetch( regionsUrl, { cache: 'no-cache' } );
+  if ( ! regionResponse.ok ) throw new Error( 'Landmark regions HTTP ' + regionResponse.status );
+  const regions = await regionResponse.json();
+  if ( regions.version !== 1 || ! regions.marks ) throw new Error( 'Invalid landmark regions' );
+  data.regions = regions;
   return async ( app, host ) => {
     const content = await app.contentReady;
     if ( ! content ) return null;
@@ -80,9 +81,11 @@ class LandmarkFeature {
     this.addressed = null;
     this.noticed = false;
     this.provider = ( row ) => this.treeRows( row );
-    this.pins = new LandmarkPins( this.viewer, [ ...this.byId.values() ], {
-      depthOf: ( id ) => this.byId.get( id )?.card.depth || 'core',
-    } );
+    this.pins = new LandmarkPins( this.viewer, [ ...this.byId.values() ] );
+    this.regions = new LandmarkRegions( this.viewer, data.regions,
+      [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth } ) ),
+      { nameOf: ( id ) => { const names = this.byId.get( id ).card.names; return names[ getLang() ] || names.en; } } );
+    this.flash = false;
   }
 
   mount() {
@@ -105,8 +108,9 @@ class LandmarkFeature {
     row.append( this.toggle );
     this.app.menu.addRow( row, $( 'ghost-row' ) );
 
+    // on unless it was turned off (the regions are how a bone's landmarks are read)
     this.app.state.landmarks = params.get( 'lm' ) === '1'
-      || ( params.get( 'lm' ) !== '0' && savedSettings.landmarks === true );
+      || ( params.get( 'lm' ) !== '0' && savedSettings.landmarks !== false );
     this.lastDepth = this.depth;
     this.card.onAttachmentSite = ( id ) => this.select( id );
     this.card.addTab( 'landmarks', 'tab_landmarks', ( panel, context ) => this.render( panel, context ) );
@@ -128,6 +132,7 @@ class LandmarkFeature {
 
   setDepth( value ) {
     if ( ! [ 'core', 'all' ].includes( value ) || this.depth === value ) return;
+    this.flash = value === 'all';   // the rows this adds flash once
     this.host.setSetting( 'depth', value );
     this.sync();
     this.host.refreshCard();
@@ -162,18 +167,32 @@ class LandmarkFeature {
     const box = this.card.card;
     const visible = ! this.panel.hidden && ! box.hidden && box.style.visibility !== 'hidden' &&
       ! box.classList.contains( 'folded' ) && ! box.classList.contains( 'peek' );
-    this.pins.setDisplay( {
-      global, depth: this.depth, part: visible ? this.viewer.selected : null,
-      selected: this.active,
-    } );
+    // The selected bone wears the regions of every landmark the depth allows (Display: Show
+    // landmarks, or its Landmarks tab open); with both off, only the landmark that is open.
+    const part = this.viewer.selected;
+    const own = part && this.byPart.get( part ) || [];
+    const ids = global || visible ? own.filter( ( entry ) => this.entitled( entry ) ).map( ( entry ) => entry.id )
+      : own.filter( ( entry ) => entry.id === this.active ).map( ( entry ) => entry.id );
+    this.regions.setDisplay( { part: ids.length ? part : null, ids, selected: this.active, lang: getLang() } );
   }
 
-  pickAt( x, y, partHit ) { return this.pins.pickAt( x, y, partHit ); }
+  // the landmark under a client point: a name first, then the region painted there
+  pickAt( x, y, partHit ) {
+    const label = this.regions.labelAt( x, y );
+    if ( label ) return label;
+    return partHit && partHit === this.regions.overlay?.part ? this.regions.regionAt( x, y ) : null;
+  }
 
   // Resolve the hit inside the saved tap camera, but change selection and layout
   // only after the viewer restores its current camera.
   tapAction( x, y, partHit ) {
     const id = this.pickAt( x, y, partHit );
+    return id ? () => this.select( id, { source: 'pin' } ) : null;
+  }
+
+  // a tap beside the bone may still be on a name
+  tapEmpty( x, y ) {
+    const id = this.regions.labelAt( x, y );
     return id ? () => this.select( id, { source: 'pin' } ) : null;
   }
 
@@ -276,15 +295,9 @@ class LandmarkFeature {
     return entries.slice().sort( ( a, b ) => Number( a.card.depth !== 'core' ) - Number( b.card.depth !== 'core' ) );
   }
 
-  cardRows( part, card ) {
-    if ( ! part ) return [];
-    const own = this.byPart.get( part.id ) || [];
-    if ( card?.type !== 'group' ) return this.sorted( own );
-    // The teaching example for a group has the three named regions of a
-    // long bone. Add the picked member's own landmarks without duplicates.
-    const example = [ ...this.byPart ].find( ( [ key, entries ] ) => this.card.groups?.get( key ) === card.id &&
-      [ 'base', 'body', 'head' ].every( ( end ) => entries.some( ( entry ) => entry.id.endsWith( '.' + end ) ) ) );
-    return this.sorted( [ ...new Set( [ ...( example?.[ 1 ] || [] ), ...own ] ) ] );
+  // every bone lists its own landmarks and no other bone's
+  cardRows( part ) {
+    return part ? this.sorted( this.byPart.get( part.id ) || [] ) : [];
   }
 
   fillRow( button, entry, className ) {
@@ -294,28 +307,40 @@ class LandmarkFeature {
     button.dataset.depth = entry.card.depth;
     const name = element( 'span' );
     appendName( name, entry.card.names );
-    button.replaceChildren( kindIcon( entry.kind ), name );
+    button.replaceChildren( kindIcon( entry.kind, this.regions.colourOf( entry.id ), entry.card.depth !== 'core' ), name );
   }
 
-  render( panel, { part, card } ) {
+  render( panel, { part } ) {
     const selected = this.byId.get( this.active );
-    panel.replaceChildren( this.depthControl() );
+    const own = this.cardRows( part );
+    const core = own.filter( ( entry ) => entry.card.depth === 'core' ).length;
+    panel.replaceChildren( this.depthControl( own.length ? { core, all: own.length } : null ) );
     if ( selected && selected.part === part?.id && this.entitled( selected ) ) {
       panel.append( this.landmarkCard( selected ) );
       return;
     }
-    const rows = this.cardRows( part, card ).filter( ( entry ) => this.entitled( entry ) );
+    const flash = this.flash && this.depth === 'all';
+    this.flash = false;
+    const rows = own.filter( ( entry ) => this.entitled( entry ) );
     const list = element( 'div', 'landmark-list' );
     for ( const entry of rows ) {
       const button = action( '', 'landmark-row', () => this.select( entry.id ) );
       this.fillRow( button, entry, 'landmark-row' );
+      if ( flash && entry.card.depth !== 'core' ) button.classList.add( 'lm-new' );
       list.append( button );
     }
-    if ( ! rows.length ) list.append( element( 'p', 'muted', t( 'nothing_found' ) ) );
+    // say why a list is short or empty, instead of "nothing found"
+    const line = ! own.length ? 'landmark_none' : own.length === core ? 'landmark_no_extra' : ! rows.length ? 'landmark_none_core' : null;
+    if ( line ) {
+      const note = element( 'p', 'muted landmark-note', t( line ) );
+      note.dataset.note = line;
+      list.append( note );
+    }
     panel.append( list );
   }
 
-  depthControl() {
+  // counts: how many landmarks of this bone each choice lists
+  depthControl( counts ) {
     const control = element( 'div', 'seg landmark-depth' );
     control.id = 'landmark-depth';
     control.setAttribute( 'role', 'group' );
@@ -326,6 +351,10 @@ class LandmarkFeature {
         this.setDepth( value );
         this.panel.querySelector( `#landmark-depth [data-depth="${ value }"]` )?.focus( { preventScroll: true } );
       } );
+      if ( counts ) {
+        const count = element( 'span', 'landmark-count', String( counts[ value ] ) );
+        button.append( ' ', count );
+      }
       button.dataset.depth = value;
       button.setAttribute( 'aria-pressed', String( value === this.depth ) );
       control.append( button );
@@ -340,21 +369,53 @@ class LandmarkFeature {
     const title = element( 'h3', 'landmark-title' );
     const name = element( 'span' );
     appendName( name, entry.card.names );
-    title.append( kindIcon( entry.kind ), name );
+    title.append( kindIcon( entry.kind, this.regions.colourOf( entry.id ), entry.card.depth !== 'core' ), name );
     const other = getLang() === 'vi' ? 'en' : 'vi';
     const alt = element( 'p', 'muted landmark-alt' );
     alt.lang = other;
     appendName( alt, entry.card.names, other );
     const metadata = this.metadata( entry );
     card.append( title, alt, metadata );
+    // what the landmark is comes first (the leading tip goes after it); a fact a sentence
+    // already says is not printed again as a bullet
+    const said = new Set();
+    let last = metadata;
     for ( const sentence of this.content.sentences( entry.card, this.depth ) ) {
-      card.append( element( 'p', 'landmark-description', nameOf( sentence ) ) );
+      for ( const id of sentence.facts_in_text || [] ) said.add( id );
+      last = element( 'p', 'landmark-description', nameOf( sentence ) );
+      card.append( last );
     }
-    const facts = this.content.factLines( entry.card, this.depth );
-    if ( facts.length ) card.append( this.factList( facts ) );
+    const facts = this.content.factLines( entry.card, this.depth ).filter( ( fact ) => ! said.has( fact.id ) );
     const sites = this.content.containedAttachments( entry.card, this.depth );
+    // nothing checked to say yet: name what it is and where, never an empty block
+    if ( last === metadata && ! facts.length && ! sites.length ) {
+      const regions = this.app.tree.ui.groups;
+      const region = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) )
+        .join( ', ' ).toLocaleLowerCase( getLang() );
+      const line = fill( t( region ? 'landmark_plain' : 'landmark_plain_bone' ), {
+        name: nameOf( entry.card.names ), region,
+        bone: nameOf( this.viewer.parts.get( entry.part )?.def ).toLocaleLowerCase( getLang() ),
+      } );
+      last = element( 'p', 'landmark-description landmark-plain', line.charAt( 0 ).toLocaleUpperCase( getLang() ) + line.slice( 1 ) );
+      card.append( last );
+    }
+    // then the memory tip, in the gold box
+    const lang = getLang();
+    const box = tipBox( {
+      key: entry.id, facts: this.content.facts, tips: this.content.tipLines( entry.card, this.app.state.crude !== false, lang ).tips,
+      all: this.content.tipLines( entry.card, true, lang ).tips,
+      crude: this.app.state.crude, crudeId: 'landmark-crude', sources: this.content.sources,
+      className: 'landmark-leading-tip',
+      onCrude: () => {
+        this.host.setSetting( 'crude', this.app.state.crude === false );
+        this.host.refreshCard();
+        $( 'landmark-crude' )?.focus( { preventScroll: true } );
+      },
+      onLayout: () => this.host.layout?.( false, false ),
+    } );
+    if ( box ) card.append( box );
+    if ( facts.length ) card.append( this.factList( facts ) );
     if ( sites.length ) card.append( this.attachmentGroups( sites ) );
-    this.addTips( card, entry, metadata );
     card.append( action( t( 'show_on_model' ), 'landmark-action landmark-show', () => this.select( entry.id, { source: 'show' } ) ) );
     if ( this.card.tabs.has( 'questions' ) ) {
       card.append( action( t( 'questions_on_this' ), 'landmark-action landmark-questions', () => this.card.showTab( 'questions' ) ) );
@@ -369,7 +430,8 @@ class LandmarkFeature {
       line.dataset.factId = fact.id;
       line.dataset.factStatus = fact.status;
       if ( fact.kind === 'attachment' ) line.dataset.attachmentRelation = fact.relation;
-      line.append( ' ', badge( 'badge_' + fact.status ) );
+      const mark = factBadge( fact.status );
+      if ( mark ) line.append( ' ', mark );
       list.append( line );
     }
     return list;
@@ -398,49 +460,5 @@ class LandmarkFeature {
     list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameOf( bone ) ) );
     if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( ' · ' ) ) );
     return list;
-  }
-
-  addTips( card, entry, after ) {
-    const lang = getLang();
-    const { noRule, tips } = this.content.tipLines( entry.card, this.app.state.crude !== false, lang );
-    if ( ! noRule && ! tips.length ) return;
-    const localOrigin = lang === 'vi' ? 'circulating-vi' : 'circulating-en';
-    const cleanTips = tips.filter( ( tip ) => tip.rating === 'clean' );
-    const primary = cleanTips.find( ( tip ) => tip.origin?.type === localOrigin )
-      || cleanTips.find( ( tip ) => tip.kind === 'analogy' ) || cleanTips[ 0 ];
-    const lead = primary && element( 'div', 'landmark-tips landmark-leading-tip' );
-    const list = element( 'div', 'landmark-tips' );
-    ( lead || list ).append( element( 'h4', null, t( 'tip' ) ) );
-    const crude = action( t( 'crude_switch' ), 'section-crude-toggle', () => {
-      this.host.setSetting( 'crude', this.app.state.crude === false );
-      this.host.refreshCard();
-      $( 'landmark-crude' )?.focus( { preventScroll: true } );
-    } );
-    crude.id = 'landmark-crude';
-    crude.setAttribute( 'aria-pressed', String( this.app.state.crude !== false ) );
-    list.append( crude );
-    if ( noRule ) ( lead || list ).append( element( 'p', 'muted', t( 'no_rule_line' ) ) );
-    const byTip = new Map();
-    for ( const tip of tips ) {
-      const block = element( 'article', 'tip landmark-tip' );
-      block.tabIndex = -1;
-      block.lang = lang;
-      block.dataset.tipId = tip.id;
-      block.dataset.tipRating = tip.rating;
-      block.append( element( 'p', null, tip.text[ lang ] ) );
-      if ( tip.rating !== 'clean' ) block.append( badge( 'tag_' + tip.rating ) );
-      if ( ! tip.checked.vi_reader ) block.append( badge( 'tag_draft' ) );
-      for ( const line of [ tip.why, tip.caveat ] ) if ( line?.[ lang ] ) block.append( element( 'p', null, line[ lang ] ) );
-      if ( ORIGIN[ tip.origin?.type ] ) block.append( element( 'p', 'muted', t( ORIGIN[ tip.origin.type ] ) ) );
-      if ( tip.twin ) block.append( action( t( 'clean_twin' ), 'landmark-action', () => {
-        const clean = byTip.get( tip.twin );
-        clean?.scrollIntoView( { block: 'nearest' } );
-        clean?.focus( { preventScroll: true } );
-      } ) );
-      byTip.set( tip.id, block );
-      ( tip === primary ? lead : list ).append( block );
-    }
-    if ( lead ) after.after( lead );
-    card.append( list );
   }
 }

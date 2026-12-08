@@ -583,6 +583,26 @@ html.no3d #section-list { display: none; }
 .section-tip-detail, .section-tip-origin, .section-tip-rule { font-size: 13px; }
 .section-tip-twin { padding: 0 6px; text-decoration: underline; }
 .section-crude-toggle { margin: 0 0 6px 2px; border: 1px solid var(--line); }
+/* the section memory tip: the skull's gold box (.tip), then the other tips in a compact list */
+.tipbox { margin: 0 0 12px; }
+.tipbox-origin { margin-top: 4px !important; font-size: 13px; color: var(--muted); }
+.tipbox-source { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.tipbox .tip-more p + p { margin-top: 6px; }
+.tipbox-list { margin: 0 0 8px; padding-top: 6px; border-top: 1px solid var(--tip-edge); }
+.tipbox-note { font-size: 13px; color: var(--muted); margin-bottom: 8px !important; }
+.tipbox-list .section-crude-toggle { margin: 0 0 10px; background: transparent; }
+.tipbox-list .section-crude-toggle[aria-pressed="true"] { background: var(--tip-tint); border-color: var(--tip-edge); }
+.tipbox-item { padding: 0 0 10px; }
+.tipbox-item + .tipbox-item { padding-top: 10px; border-top: 1px dashed var(--line); }
+.tipbox-text { font-size: 15px; line-height: 1.42; font-weight: 500; }
+.tipbox-text .section-card-badge { margin-right: 2px; vertical-align: 1px; }
+.tipbox-why { margin-top: 4px !important; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.tipbox-twin {
+  min-height: 36px; margin-top: 6px; padding: 2px 12px; border: 1px solid var(--tip-edge); border-radius: 16px;
+  font-size: 13.5px; font-weight: 600; color: var(--tip-ink); background: transparent;
+}
+.tipbox-clean { margin-top: 6px !important; padding-left: 10px; border-left: 2px solid var(--tip-edge); font-size: 14.5px; line-height: 1.42; }
+#card.two-col .section-overview > :only-child { grid-column: 1 / -1; }
 @media (forced-colors: active) {
   #section-list [aria-current="true"], #card-tabs button[aria-selected="true"] {
     forced-color-adjust: none; background: Highlight; color: HighlightText;

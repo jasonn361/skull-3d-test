@@ -19,8 +19,9 @@ const tipOrder = [ 'rule', 'name', 'analogy', 'do-it', 'clinical' ];
 const indexById = ( rows ) => new Map( Array.isArray( rows ) ? rows.map( ( row ) => [ row.id, row ] ) : [] );
 
 export class SectionContent {
-  constructor( cards, facts, tips ) {
+  constructor( cards, facts, tips, sources ) {
     this.cards = indexById( cards?.cards );
+    this.sources = indexById( sources?.sources );
     this.facts = indexById( facts?.facts );
     this.tips = tips?.parts || {};
     const muscles = Array.isArray( facts?.muscles ) ? facts.muscles : [];
@@ -111,6 +112,8 @@ export class SectionContent {
 }
 
 export async function loadSectionContent( section ) {
-  const files = await Promise.all( [ section.cardsUrl, section.factsUrl, section.tipsUrl ].map( read ) );
+  // the tips' sources sit beside the section folder (content/sources.json)
+  const sourcesUrl = section.sourcesUrl || section.tipsUrl?.replace( /[^/]+\/[^/]+$/, 'sources.json' );
+  const files = await Promise.all( [ section.cardsUrl, section.factsUrl, section.tipsUrl, sourcesUrl ].map( read ) );
   return new SectionContent( ...files );
 }

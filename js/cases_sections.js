@@ -2,6 +2,7 @@
 import { chooseSection, SECTIONS } from './sections.js';
 import { textIn } from './i18n.js';
 import { RULES } from './spread.js';
+import { aboutPart, repeats } from './tips_view.js';
 
 const $ = ( id ) => document.getElementById( id );
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -86,6 +87,7 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
     verify( 'frame has several colours', pixels.distinctColours > 1, pixels );
     runDisplayCases( app, ids[ 0 ], verify );
     await runCardContentCases( app, verify, stage );
+    await runTipBoxCases( app, verify, stage );
     await runSpreadCases( app, ids, verify, stage, result );
     await runFramingCases( app, verify, stage, result );
   }
@@ -157,7 +159,9 @@ async function runCardContentCases( app, verify, stage ) {
     && tab?.getAttribute( 'aria-selected' ) === 'true' );
   const depthButton = ( value ) => $( 'card-depth' )?.querySelector( `[data-depth="${ value }"]` );
   const crudeButton = () => $( 'card-crude' );
-  const factIds = () => [ ...overview.querySelectorAll( '[data-fact-id]' ) ].map( ( el ) => el.dataset.factId );
+  // every fact the Overview says: in a sentence, or as a bullet when no sentence says it
+  const factIds = () => [ ...new Set( [ ...overview.querySelectorAll( '[data-fact-id]' ) ].map( ( el ) => el.dataset.factId )
+    .concat( [ ...overview.querySelectorAll( '.section-description' ) ].flatMap( ( el ) => el.dataset.description.split( ' ' ) ) ) ) ];
   const tipIds = () => [ ...overview.querySelectorAll( '[data-tip-id]' ) ].map( ( el ) => el.dataset.tipId );
   if ( ! overview || ! depthButton( 'core' ) || ! depthButton( 'all' ) || ! crudeButton() ) {
     verify( 'section Overview depth and crude controls exist', false );
@@ -188,6 +192,127 @@ async function runCardContentCases( app, verify, stage ) {
   depthButton( original.depth || 'core' ).click();
   $( 'card-close' ).click();
   verify( 'the card X clears the selection', viewer.selected === null && $( 'card' ).hidden );
+}
+
+// The section memory tips as the student meets them: no Draft mark or check badge, the gold box
+// first, each tip only in its own languages, no fact both in a sentence and a bullet, and every
+// crude tip's clean twin one press away.
+async function runTipBoxCases( app, verify, stage ) {
+  const { section, viewer, manifest } = app;
+  const card = app.sectionCard;
+  if ( ! section.cardsUrl || ! card?.content ) return;
+  stage( 'section tip box' );
+  const content = card.content;
+  const tips = await readJson( section.tipsUrl );
+  const tipsIndex = new Map( Object.values( tips.parts ).flatMap( ( part ) => part.tips.map( ( tip ) => [ tip.id, tip ] ) ) );
+  const setLang = ( value ) => document.querySelector( `#lang-seg [data-lang="${ value }"]` ).click();
+  const startLang = app.state.lang, startCrude = app.state.crude, startDepth = app.state.depth;
+  const draftWords = /Bản nháp|Nháp|Draft|Đã đối chiếu|Cross-checked/;
+  // one part for each card of its own or of its group
+  const byCard = new Map();
+  for ( const part of manifest.parts ) {
+    const entry = content.cardForPart( part.id, card.groups );
+    if ( entry && ! byCard.has( entry.id ) ) byCard.set( entry.id, part.id );
+  }
+  const problems = { draft: [], first: [], lang: [], twice: [], twin: [], empty: [], own: [], repeat: [] };
+  const boxes = {};
+  const seen = { vi: new Set(), en: new Set() };
+  let twinChecked = 0;
+  for ( const lang of [ 'vi', 'en' ] ) {
+    setLang( lang );
+    await wait( 40 );
+    for ( const [ cardId, partId ] of byCard ) {
+      viewer.select( partId );
+      $( 'card-tab-overview' )?.click();
+      if ( card.active !== 'overview' ) card.showTab( 'overview' );
+      if ( app.state.depth !== 'all' ) $( 'card-depth' )?.querySelector( '[data-depth="all"]' )?.click();
+      if ( app.state.crude === false ) $( 'card-crude' )?.click();
+      const panel = $( 'card-panel-overview' );
+      const box = panel.querySelector( '.tipbox' );
+      const rest = box?.querySelector( '.tipbox-rest' );
+      if ( rest?.getAttribute( 'aria-expanded' ) === 'false' ) rest.click();
+      for ( const show of panel.querySelectorAll( '.tipbox-twin' ) ) {
+        show.click();
+        const clean = show.nextElementSibling;
+        const twin = tipsIndex.get( clean?.dataset.twinId );
+        twinChecked ++;
+        if ( ! clean || clean.hidden || ! twin || clean.textContent !== twin.text[ lang ] || twin.rating !== 'clean' ) problems.twin.push( cardId + ':' + lang );
+        show.click();
+      }
+      if ( draftWords.test( $( 'card' ).innerText ) ) problems.draft.push( cardId + ':' + lang );
+      const info = panel.querySelector( '.section-overview-info' );
+      const order = info ? [ ...info.children ] : [];
+      const boxAt = order.indexOf( box ), firstText = order.findIndex( ( el ) => el.matches( '.section-description, #card-depth' ) );
+      const own = content.tipLines( content.cards.get( cardId ), true, lang ).tips;
+      // the box tip is about the part itself whenever such a tip exists
+      const boxId = box?.querySelector( '.tipbox-main' )?.dataset.tipId;
+      boxes[ cardId + ':' + lang ] = boxId;
+      const aboutIds = own.filter( ( tip ) => tip.rating === 'clean' && aboutPart( tip, cardId, content.facts ) ).map( ( tip ) => tip.id );
+      if ( boxId && aboutIds.length && ! aboutIds.includes( boxId ) ) problems.own.push( cardId + ':' + lang + ':' + boxId );
+      // no listed tip repeats the box tip
+      const boxText = box?.querySelector( '.tipbox-main .tip-hook' )?.textContent;
+      for ( const item of box?.querySelectorAll( '.tipbox-item' ) || [] ) {
+        if ( repeats( item.querySelector( '.tipbox-text' ).lastChild.textContent, boxText ) ) problems.repeat.push( item.dataset.tipId + ':' + lang );
+      }
+      if ( own.length && ( boxAt < 0 || ( firstText >= 0 && boxAt > firstText ) || ! box.classList.contains( 'tip' ) ) ) problems.first.push( cardId + ':' + lang );
+      for ( const el of panel.querySelectorAll( '[data-tip-id]' ) ) {
+        const tip = tipsIndex.get( el.dataset.tipId );
+        seen[ lang ].add( el.dataset.tipId );
+        if ( ! tip || ( tip.langs && ! tip.langs.includes( lang ) ) ) problems.lang.push( el.dataset.tipId + ':' + lang );
+      }
+      const said = new Set( [ ...panel.querySelectorAll( '.section-description' ) ].flatMap( ( el ) => el.dataset.description.split( ' ' ) ) );
+      for ( const el of panel.querySelectorAll( '.section-overview-facts [data-fact-id]' ) ) {
+        if ( ! el.closest( '#bone-attachments' ) && said.has( el.dataset.factId ) ) problems.twice.push( el.dataset.factId );
+      }
+      if ( rest?.getAttribute( 'aria-expanded' ) === 'true' ) rest.click();
+    }
+    // the landmark cards, built as the Landmarks tab builds them
+    const feature = app.landmarks;
+    for ( const [ id, item ] of feature?.byId || [] ) {
+      const node = feature.landmarkCard( item );
+      if ( draftWords.test( node.textContent ) ) problems.draft.push( id + ':' + lang );
+      const lead = node.querySelector( '.landmark-description' );
+      const box = node.querySelector( '.tipbox' );
+      if ( ! lead ) problems.empty.push( id + ':' + lang );
+      if ( box && lead && ! ( lead.compareDocumentPosition( box ) & Node.DOCUMENT_POSITION_FOLLOWING ) ) problems.first.push( id + ':' + lang );
+      if ( box && node.querySelector( '.landmark-facts' ) && ! ( box.compareDocumentPosition( node.querySelector( '.landmark-facts' ) ) & Node.DOCUMENT_POSITION_FOLLOWING ) ) problems.first.push( id + ':facts:' + lang );
+      for ( const el of node.querySelectorAll( '[data-tip-id]' ) ) {
+        const tip = tipsIndex.get( el.dataset.tipId );
+        seen[ lang ].add( el.dataset.tipId );
+        if ( ! tip || ( tip.langs && ! tip.langs.includes( lang ) ) ) problems.lang.push( el.dataset.tipId + ':' + lang );
+      }
+    }
+    if ( lang === 'vi' && document.querySelector( '#parts-tree .tree-name-draft:not([hidden]), #parts-tree .section-card-badge' ) ) problems.draft.push( 'tree' );
+  }
+  viewer.select( null );
+  const viOnly = [ ...tipsIndex.values() ].filter( ( tip ) => same( tip.langs, [ 'vi' ] ) ).map( ( tip ) => tip.id );
+  const enOnly = [ ...tipsIndex.values() ].filter( ( tip ) => same( tip.langs, [ 'en' ] ) ).map( ( tip ) => tip.id );
+  verify( 'tips: no Draft mark or check badge is visible without dev=1 (cards, landmark cards, tree)', ! problems.draft.length, problems.draft.slice( 0, 8 ) );
+  verify( 'tips: the gold tip box comes first on a bone card, right after what a landmark is', ! problems.first.length, problems.first.slice( 0, 8 ) );
+  verify( 'tips: a tip shows only in its own languages', ! problems.lang.length, problems.lang.slice( 0, 8 ) );
+  verify( 'tips: a Vietnamese-only tip shows in Vietnamese and never in English, and the reverse',
+    viOnly.length > 0 && enOnly.length > 0 && viOnly.some( ( id ) => seen.vi.has( id ) ) && enOnly.some( ( id ) => seen.en.has( id ) )
+    && ! viOnly.some( ( id ) => seen.en.has( id ) ) && ! enOnly.some( ( id ) => seen.vi.has( id ) ),
+    { viOnly: viOnly.length, enOnly: enOnly.length } );
+  verify( 'tips: no fact is both in a shown sentence and a bullet', ! problems.twice.length, problems.twice.slice( 0, 8 ) );
+  verify( 'tips: every crude tip opens its clean twin right under it', twinChecked > 0 && ! problems.twin.length, { twinChecked, bad: problems.twin.slice( 0, 8 ) } );
+  verify( 'tips: the box tip is about the part itself when such a tip exists (not LAMP on the femur in English)',
+    ! problems.own.length && !! boxes[ 'femur:en' ] && boxes[ 'femur:en' ] !== 'femur.t14', { bad: problems.own.slice( 0, 8 ), femurEn: boxes[ 'femur:en' ] } );
+  verify( 'tips: no tip in the More list repeats the box tip (talus in Vietnamese)', ! problems.repeat.length
+    && boxes[ 'talus:vi' ] === 'talus.t10' && repeats( 'x “Trên chày, dưới gót, trước ghe”: xương sên khớp', 'Trên chày, dưới gót, trước ghe, / Sên không cơ bám' ),
+    { bad: problems.repeat.slice( 0, 8 ), talusVi: boxes[ 'talus:vi' ] } );
+  verify( 'tips: no landmark card is left without a line saying what it is', ! problems.empty.length, problems.empty.slice( 0, 8 ) );
+  setLang( startLang );
+  if ( ( app.state.crude !== false ) !== ( startCrude !== false ) ) {
+    viewer.select( byCard.values().next().value );
+    $( 'card-crude' )?.click();
+    viewer.select( null );
+  }
+  if ( ( app.state.depth || 'core' ) !== ( startDepth || 'core' ) ) {
+    viewer.select( byCard.values().next().value );
+    $( 'card-depth' )?.querySelector( `[data-depth="${ startDepth || 'core' }"]` )?.click();
+    viewer.select( null );
+  }
 }
 
 async function runSpreadCases( app, ids, verify, stage, result ) {

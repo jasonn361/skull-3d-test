@@ -6,6 +6,8 @@ import { classTipFor, classTipKey } from './tips.js';
 import { orderedGroups, classTipBlock, fillToggle } from './ui.js';
 import { modelPartId } from './content.js';
 
+const SHOW_DRAFTS = new URLSearchParams( location.search ).get( 'dev' ) === '1';
+
 // class tips shown in the tree (once each), as in the old parts list
 const TIP_KEYS = [ 'cranial', 'facial', 'teeth' ];
 const DIGITS = /^\d+$/;
@@ -460,7 +462,8 @@ export class PartsTree {
       r.name.setAttribute( 'aria-pressed', sel === id ? 'true' : 'false' );
       const draft = r.name.querySelector( '.tree-name-draft' );
       if ( draft ) {
-        draft.hidden = getLang() !== 'vi' || ! content?.draftName( id, this.data.groupCards );
+        // the Draft mark is for the authors only (?dev=1)
+        draft.hidden = ! SHOW_DRAFTS || getLang() !== 'vi' || ! content?.draftName( id, this.data.groupCards );
         if ( ! draft.hidden ) draft.textContent = t( 'tag_draft' );
       }
       if ( r.home ) {

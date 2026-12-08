@@ -1610,6 +1610,8 @@ function wirePointer() {
           if ( typeof pick === 'function' ) pick();
           else { featureAction( 'beforePartPick' ); selectPart( pick ); }
         }
+        // beside the bone, a tap may still be on a landmark's name (a section with landmarks)
+        else if ( ! pick && ! d.left ) featureAction( 'tapEmpty', d.x, d.y )?.();
       }
     }
     if ( ! downs.size ) multi = false;
