@@ -25,6 +25,11 @@ const NEAR = 0.0025; // m
 const SWAP = 12; // px the other side of the arrow must be better by before "back in place" changes sides
 const ARROW = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+// the arrow's other faces: back along the rail (at its end), and both ways (in between)
+const ARROW_BACK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H6M11.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_BOTH = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4.5 12h15M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FACE = { out: ARROW, back: ARROW_BACK, both: ARROW_BOTH };
+
 const RETURN = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 14.5 4.5 10 9 5.5M4.5 10h9.25a5 5 0 0 1 0 10H11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export class RailArrows {
@@ -76,6 +81,7 @@ export class RailArrows {
       b.setAttribute( 'aria-label', t( 'rail_out' ) );
       b.title = t( 'rail_out' );
       b.innerHTML = ARROW;
+      b.dataset.way = 'out';
       b.hidden = true;
       b.addEventListener( 'pointerdown', ( e ) => this._down( n, e ) );
       b.addEventListener( 'pointermove', ( e ) => this._move( e ) );
@@ -256,8 +262,12 @@ export class RailArrows {
       const rot = `rotate(${ ( Math.atan2( ey, ex ) * 180 / Math.PI ).toFixed( 1 ) }deg)`;
       // at the end of its rail the arrow is fainter, and named for what a tap does there
       const end = st.i === i && st.t >= r.len - 1e-6, name = end ? 'rail_home' : 'rail_out';
+      // the ways the part can still go along this rail: out (it is at the rail's start), back
+      // (at its end), or both (in between); the arrow shows them (data-way)
+      const share = st.s[ i ] || 0, way = share <= 0 ? 'out' : share >= r.len - 1e-6 ? 'back' : 'both';
       writes.push( () => {
         this._show( b, true );
+        if ( b.dataset.way !== way ) { b.dataset.way = way; b.innerHTML = FACE[ way ]; }
         this._style( b, tf );
         this._style( b.firstElementChild, rot );
         if ( b.classList.contains( 'end' ) !== end ) b.classList.toggle( 'end', end );

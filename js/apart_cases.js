@@ -1661,7 +1661,8 @@ export async function runApartCases( app, h ) {
         for ( const id of order ) {
           v.select( id ); await rest();
           const i = v.rails.findIndex( ( r ) => r.home );
-          if ( i >= 0 ) { found = { id, i, len: v.rails[ i ].len, off: v.apart.offsets.get( id ) ? v.apart.offsets.get( id ).length() : 0 }; break; }
+          // (a part that was slid out before is back on its rail: first to the place it slid from)
+          if ( i >= 0 ) { v.railHome( 0 ); land(); found = { id, i, len: v.rails[ i ].len, off: v.apart.offsets.get( id ) ? v.apart.offsets.get( id ).length() : 0 }; break; }
         }
         o.back = found;
         let ok = false;
@@ -1697,6 +1698,68 @@ export async function runApartCases( app, h ) {
         const next = v.apart.on && v.apart.id === order[ 1 ];
         await rest();
         check( 'apart, default: after "Put back" the next selection spreads again, from home (the plan as it is worked out at home)', next && v._ap.plan && ! v._ap.plan.from && hitsNow().length === 0, J( { next } ) );
+      }
+      // 5. back and forth between two parts, each slid to the end of its rail every time: no rail grows, no part goes further
+      {
+        v.setApart( false, 0 ); v.select( null );
+        const A = 'vomer', B = 'sphenoid_bone', rounds = [];
+        const end = async ( id ) => {
+          v.select( id ); await rest();
+          const i = v.rails.findIndex( ( r ) => ! r.home ), r = v.rails[ i ];
+          const before = v.railState.s[ i ];
+          v.railTo( i, 1 ); land(); // as far as it goes
+          v.railStep( i ); land(); // and a tap further
+          const st = v.railState, off = v.apart.offsets.get( id );
+          return { len: r.len, was: before, s: st.s[ i ], off: off ? off.length() : 0, at: off ? off.toArray() : [ 0, 0, 0 ], hits: hitsNow().length };
+        };
+        for ( let n = 0; n < 5; n ++ ) rounds.push( { a: await end( A ), b: await end( B ) } );
+        const same = ( x, y ) => Math.hypot( x.at[ 0 ] - y.at[ 0 ], x.at[ 1 ] - y.at[ 1 ], x.at[ 2 ] - y.at[ 2 ] );
+        const grow = Math.max( ...rounds.slice( 2 ).map( ( r ) => Math.max( same( r.a, rounds[ 1 ].a ), same( r.b, rounds[ 1 ].b ) ) ) );
+        const ok = rounds.every( ( r ) => [ r.a, r.b ].every( ( x ) => x.s <= x.len + 1e-12 && x.len <= 0.024 + 1e-9 && x.hits === 0 ) )
+          && rounds.slice( 1 ).every( ( r ) => Math.abs( r.a.was - r.a.len ) < 1e-9 && Math.abs( r.b.was - r.b.len ) < 1e-9 ) && grow < 1e-9
+          && rounds[ 4 ].a.len <= rounds[ 0 ].a.len + 1e-9 && rounds[ 4 ].b.len <= rounds[ 0 ].b.len + 1e-9;
+        o.backForth = { grow, rounds: rounds.map( ( r ) => [ mm( r.a.len ), mm( r.a.was ), mm( r.a.s ), mm( r.a.off ), mm( r.b.len ), mm( r.b.was ), mm( r.b.s ), mm( r.b.off ) ] ) };
+        check( 'apart, default: two parts selected in turn five times, each slid to the end of its rail and a tap further every time: a part selected again is still at the end of the same rail (its share kept, the rail no longer than before, 24 mm at most), from the second round on neither part moves any further (to the nanometre), no collision',
+          ok, J( o.backForth ) );
+        v.setApart( false, 0 ); v.select( null );
+      }
+      // 6. the arrow shows the ways the part can still go: out at the rail's start, both ways in between, back at its end
+      {
+        v.spreadOnSelect = false;
+        const layer = $( 'rails' ), shownArrows = () => [ ...layer.querySelectorAll( '.rail-arrow' ) ].filter( ( b ) => ! b.hidden );
+        const face = ( b ) => ( { way: b.dataset.way, d: b.querySelector( 'path' ).getAttribute( 'd' ) } );
+        const res = {}, heads = ( d ) => ( d.match( /M/g ) || [] ).length - 1; // (the shaft, then one stroke per head)
+        let ok = true;
+        const pick = ( n ) => [ ...v.parts.keys() ].find( ( k ) => { v.setApart( false, 0 ); v.select( k ); return v.setApart( true, 0 ) && v.rails.length === n; } );
+        for ( const n of [ 1, 2 ] ) {
+          const id = pick( n );
+          if ( ! id ) { ok = false; res[ n ] = 'no such part'; continue; }
+          v.setApart( false, 0 ); v.select( id ); v.setApart( true, 0 ); land(); v.renderNow();
+          const r0 = v.rails[ 0 ], home = shownArrows().map( face );
+          v.railTo( 0, r0.len / 2 ); land(); v.renderNow();
+          const mid = shownArrows().map( face );
+          v.railTo( 0, r0.len ); land(); v.renderNow();
+          const endF = shownArrows().map( face );
+          v.railHome( 0 ); land(); v.renderNow();
+          const again = shownArrows().map( face );
+          res[ n ] = { id, home: home.map( ( f ) => f.way ), mid: mid.map( ( f ) => f.way ), end: endF.map( ( f ) => f.way ), again: again.map( ( f ) => f.way ) };
+          ok = ok && home.length === n && home.every( ( f ) => f.way === 'out' && heads( f.d ) === 1 ) && mid.length === 1 && mid[ 0 ].way === 'both' && heads( mid[ 0 ].d ) === 2
+            && endF.length === 1 && endF[ 0 ].way === 'back' && heads( endF[ 0 ].d ) === 1 && endF[ 0 ].d !== home[ 0 ].d && again.length === n && again.every( ( f ) => f.way === 'out' );
+        }
+        // and a part that stands off its home (the default, going on): the arrow of its rail back points out along it
+        v.setApart( false, 0 ); v.select( null ); v.spreadOnSelect = true;
+        v.select( 'vomer' ); await rest(); v.select( 'sphenoid_bone' ); await rest(); v.select( 'maxilla_l' ); await rest(); v.select( 'ethmoid_bone' ); await rest(); v.select( 'vomer' ); await rest(); v.renderNow();
+        const hi = v.rails.findIndex( ( r ) => r.home );
+        res.back = { rails: v.rails.length, home: hi, ways: shownArrows().map( ( b ) => b.dataset.way ) };
+        if ( hi >= 0 ) {
+          v.railTo( hi, v.rails[ hi ].len ); land(); v.renderNow();
+          res.back.atHome = shownArrows().map( ( b ) => b.dataset.way ); res.back.ident = ident( 'vomer' );
+          ok = ok && res.back.ways.length === v.rails.length && res.back.ways.every( ( w ) => w === 'out' ) && res.back.atHome.join() === 'back' && res.back.ident;
+        } else ok = false;
+        o.faces = res;
+        check( 'arrows: the arrow shows the ways the part can still go along its rail: outwards at the start (one head), both ways in between (two heads), back at the rail\'s end (one head, the other way); for a part with one rail and a part with two; a part off its home has an arrow along its rail back, which reads "back" when the part is home',
+          ok, J( res ) );
+        v.setApart( false, 0 ); v.select( null );
       }
       v.spreadOnSelect = false;
       clean();

@@ -97,22 +97,28 @@ button:disabled { opacity: 0.45; cursor: default; }
 #progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 120ms linear; }
 #progress.done { opacity: 0; }
 
+/* three columns: the title, the view row, the controls. The two outer columns are equally wide
+   while there is room, so the view row stands in the middle of the window; when room is short
+   the title's column gives way first and the row stands between the two, never under them */
 #topbar {
   position: absolute; z-index: 14;
   top: calc(var(--safe-t) + 10px); left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px);
-  display: flex; align-items: center; gap: 10px;
+  display: grid; grid-template-columns: minmax(60px, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 10px;
   pointer-events: none;
 }
 #topbar > * { pointer-events: auto; }
 /* the title gives way first: cut with an ellipsis, never wrapping the controls */
-.brand { flex: 0 1 auto; display: flex; flex-direction: column; justify-content: center; min-width: 72px; min-height: 52px; padding: 4px 14px; }
+.brand { justify-self: start; max-width: 100%; flex: 0 1 auto; display: flex; flex-direction: column; justify-content: center; min-width: 72px; min-height: 52px; padding: 4px 14px; }
 .brand h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* the developer's read-out (dev=1) never widens the title block: no width of its own */
 #tri-count { display: block; width: 0; min-width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-controls { flex: none; display: flex; gap: 8px; margin-left: auto; }
+.bar-controls { justify-self: end; flex: none; display: flex; gap: 8px; margin-left: auto; }
+/* reload (shown only when the page runs as a Home Screen app): a round button */
+#btn-reload { width: 52px; min-height: 52px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; }
+#btn-reload[hidden] { display: none; }
 
 /* ---- view row (in the top bar, centred): six views, a divider, Reset ---- */
-#views { flex: none; margin: 0 auto; display: inline-flex; align-items: stretch; padding: 3px; gap: 2px; }
+#views { flex: none; justify-self: center; margin: 0; display: inline-flex; align-items: stretch; padding: 3px; gap: 2px; }
 #views button { min-width: 44px; padding: 0 11px; }
 #views .views-sep { flex: none; width: 1px; margin: 7px 3px; background: var(--line); }
 #views .reset { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
@@ -412,6 +418,10 @@ html.no3d #topbar, html.no3d #display-menu, html.no3d #parts-tab, html.no3d #par
     #btn-display { padding: 0; width: 52px; justify-content: center; }
   }
   @media (min-width: 810px) { #btn-display { padding: 0 12px; } }
+  /* with the reload button in the bar (Home Screen app) Display is an icon here, so the title keeps its room */
+  #btn-reload:not([hidden]) + #btn-display .display-word { display: none; }
+  html.standalone #views button { padding: 0 7px; }
+  #btn-reload:not([hidden]) + #btn-display { padding: 0; width: 52px; justify-content: center; }
   .seg button { padding: 0 10px; }
   /* the card is a sheet at the bottom, 36 px up (the corner strip is under it); main.js sets its
      height (peek, half, tall: each at most what its content needs) */
@@ -458,8 +468,8 @@ html.no3d #topbar, html.no3d #display-menu, html.no3d #parts-tab, html.no3d #par
 }
 /* phones (not a target): the view row may wrap onto a second line */
 @media (max-width: 699px) {
-  #topbar { flex-wrap: wrap; row-gap: 6px; }
-  #views { order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; margin: 0; }
+  #topbar { grid-template-columns: minmax(60px, 1fr) auto; row-gap: 6px; }
+  #views { grid-column: 1 / -1; grid-row: 2; justify-self: center; max-width: 100%; flex-wrap: wrap; justify-content: center; margin: 0; }
 }
 
 /* ---- bottom left corner: credits link and frame-rate readout ---- */

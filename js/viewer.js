@@ -412,7 +412,7 @@ export class Viewer {
     // (part id -> Vector3, model metres; empty while off), the offsets on screen (cur), the
     // animation in progress and the value k on screen (u, the shading's uApart)
     this._ap = { on: false, id: null, to: new Map(), cur: new Map(), anim: null, u: 0, paths: new Map(), plan: null, computeMs: 0, solidMs: 0,
-      rails: [], rail: { i: - 1, t: 0 }, settled: false, rest: new THREE.Vector3(), applied: new Set() };
+      rails: [], rail: { i: - 1, t: 0 }, settled: false, rest: new THREE.Vector3(), applied: new Set(), slid: new Map() };
     // the region's own description for the spread (setSpreadData) and the solid model made from it
     this._spreadData = null;
     this._spreadWorld = null;
@@ -1252,8 +1252,10 @@ export class Viewer {
     const changed = on !== a.on || ( on && id !== a.id );
     // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom)
     a.to = on ? ( keep && a.on ? this._apartMore( id ) : this._apartTargets( id ) ) : new Map();
-    if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); }
+    if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); }
     a.rail = { i: - 1, t: 0 };
+    if ( on && a.back ) { const s = a.back, i = s.findIndex( ( x ) => x > 0 ); a.rail = { i, t: i < 0 ? 0 : s[ i ], s }; }
+    a.back = null;
     a.on = on;
     a.id = on ? id : null;
     a.settled = false;
@@ -1351,6 +1353,7 @@ export class Viewer {
     a.rails = plan.rails.map( ( r ) => ( { dir: new THREE.Vector3().fromArray( r.dir ), len: r.len } ) );
     a.rest = new THREE.Vector3();
     a.applied = new Set( [ id ] );
+    a.slid = new Map();
     const out = new Map();
     for ( const [ k, v ] of plan.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
     return out;
@@ -1364,6 +1367,15 @@ export class Viewer {
     for ( const k of W.missing() ) W.solid( k );
     const pos = new Map();
     for ( const [ k, v ] of a.to ) pos.set( k, v.toArray() );
+    // A part that was slid out before (_ap.slid: its shares along its rails then) is still on
+    // those rails: they are measured from the place it slid from, not from where it stands,
+    // so selecting it again never makes a rail longer.
+    const was = a.slid.get( id );
+    if ( was ) {
+      const p = ( a.to.get( id ) || new THREE.Vector3() ).clone();
+      was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
+      if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
+    }
     const r = W.planFrom( id, pos, a.applied.has( id ) );
     a.applied.add( id );
     a.computeMs = r.ms;
@@ -1373,6 +1385,17 @@ export class Viewer {
     a.rest = new THREE.Vector3().fromArray( r.rest );
     const out = new Map();
     for ( const [ k, v ] of r.to ) out.set( k, new THREE.Vector3().fromArray( v ) );
+    a.back = null;
+    if ( was ) {
+      // back on its rails, each share as it was (no further than the rail is long now)
+      const s = a.rails.map( ( x ) => { const j = was.dirs.findIndex( ( d ) => d.distanceTo( x.dir ) < 1e-6 ); return j >= 0 ? Math.min( was.s[ j ], x.len ) : 0; } );
+      const at = a.rest.clone();
+      s.forEach( ( x, k ) => at.addScaledVector( a.rails[ k ].dir, x ) );
+      const i = s.findIndex( ( x ) => x > 0 );
+      if ( i >= 0 && a.rails[ i ].home && s[ i ] >= a.rails[ i ].len - 1e-9 && s.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 );
+      if ( at.lengthSq() < 1e-18 ) out.delete( id ); else out.set( id, at );
+      if ( i >= 0 ) { a.back = s; a.slid.set( id, { s: s.slice(), dirs: a.rails.map( ( x ) => x.dir.clone() ) } ); } else a.slid.delete( id );
+    }
     return out;
   }
 
@@ -1530,6 +1553,7 @@ export class Viewer {
     // (the part slides from where it stood when it was selected: _ap.rest, its home as a rule)
     const i = c[ lead ] > 0 ? lead : c.findIndex( ( x ) => x > 0 );
     a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
+    if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
     const at = place();
     if ( i >= 0 && R[ i ].home && c[ i ] >= R[ i ].len - 1e-9 && c.every( ( x, k ) => k === i || x === 0 ) ) at.set( 0, 0, 0 ); // the rail back ends at home, exactly
     if ( at.lengthSq() < 1e-18 ) a.to.delete( a.id ); else a.to.set( a.id, at );

@@ -689,6 +689,13 @@ function wireControls() {
   } );
   wireDrawer();
   $( 'btn-speed' ).addEventListener( 'click', () => { menu.close(); setSpeedOpen( $( 'speed' ).hidden ); } );
+  // Reload: a row of the Display menu always; a round button in the top bar when the page runs
+  // as a Home Screen app (no browser button there; standalone=1 in the address shows it too).
+  // What she has saved is in the browser's storage: a reload loses nothing of it.
+  const standalone = params.get( 'standalone' ) === '1' || navigator.standalone === true || ( window.matchMedia && matchMedia( '(display-mode: standalone)' ).matches );
+  $( 'btn-reload' ).hidden = ! standalone;
+  document.documentElement.classList.toggle( 'standalone', standalone );
+  for ( const id of [ 'btn-reload', 'menu-reload' ] ) $( id ).addEventListener( 'click', () => location.reload() );
   $( 'speed-close' ).addEventListener( 'click', () => setSpeedOpen( false ) );
   $( 'btn-run' ).addEventListener( 'click', () => runOne() );
   $( 'btn-runall' ).addEventListener( 'click', () => runAll() );

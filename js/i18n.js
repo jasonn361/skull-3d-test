@@ -28,6 +28,7 @@ const EXTRA = {
   display: { en: 'Display', vi: 'Hiển thị' },
   display_menu: { en: 'Display options', vi: 'Tùy chọn hiển thị' },
   credits: { en: 'Credits', vi: 'Nguồn' },
+  reload: { en: 'Reload page', vi: 'Tải lại trang' },
   reset_full: { en: 'Reset: show everything, home view', vi: 'Đặt lại: hiện tất cả, về góc nhìn ban đầu' },
   parts_open: { en: 'Open the parts list', vi: 'Mở danh sách các phần' },
   parts_close: { en: 'Close the parts list', vi: 'Đóng danh sách các phần' },
