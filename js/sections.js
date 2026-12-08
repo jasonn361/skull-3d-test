@@ -188,6 +188,8 @@ export const LOWER_LIMB = createSection( 'lower_limb', {
   landmarksUrl: 'models/lower_limb/landmarks.json',
   questionsUrl: 'content/lower_limb/questions.json',
   features: [ 'landmarks', 'review' ],
+  featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href ],
+  caseModules: [ new URL( './cases_landmarks.js', import.meta.url ).href ],
   review: { skip_kinds: [ 'mcq.attachment', 'fill.attachment' ], skip_ids: [] },
   ghost: true,
   modelStrings: true,

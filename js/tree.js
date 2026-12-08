@@ -320,7 +320,7 @@ export class PartsTree {
   }
 
   // A feature may supply child rows without changing the section's home-part index.
-  // The provider receives { part, region, home } and returns { id, names, pick } records.
+  // The provider receives { part, region, home } and returns child records with optional presentation hooks.
   setChildrenProvider( provider ) {
     this.provider = provider;
     if ( this.data ) this.build( this.data );
@@ -336,13 +336,13 @@ export class PartsTree {
     const children = document.createElement( 'div' );
     children.id = 'tree-children-' + id;
     toggle.type = 'button';
-    toggle.className = 'chev';
+    toggle.className = 'chev landmark-tree-toggle';
     toggle.innerHTML = '<span class="chev-i" aria-hidden="true"></span>';
     toggle.setAttribute( 'aria-controls', children.id );
     const branch = { id, rows, toggle, children, row, node, lv };
     toggle.addEventListener( 'click', () => {
       if ( this.filter ) return;
-      if ( this.userOpen.has( id ) ) this.userOpen.delete( id );
+      if ( this.isOpen( id ) ) { this.userOpen.delete( id ); this.autoOpen.delete( id ); }
       else this.userOpen.add( id );
       this._refreshBranch( branch );
       this.o.onSave?.( [ ...this.userOpen ] );
@@ -354,16 +354,18 @@ export class PartsTree {
 
   _childMatches( row, words ) {
     const names = row.names;
-    const hay = fold( [ names.vi, names.en, ...( names.vi_alt || [] ) ].join( ' | ' ) );
+    const hay = fold( [ names.vi, names.en, ...( names.vi_alt || [] ), ...( row.aliases?.() || [] ) ].join( ' | ' ) );
     return words.every( ( word ) => hay.includes( word ) );
   }
 
   _refreshBranch( branch ) {
     const { children, row, toggle, id, node, rows, lv } = branch;
     const words = this.filter ? this.filter.split( ' ' ) : [];
-    const shown = words.length ? rows.filter( ( child ) => this._childMatches( child, words ) ) : rows;
-    const open = ! row.hidden && !! shown.length && ( !! this.filter || this.userOpen.has( id ) );
+    const available = rows.filter( ( child ) => child.visible?.() !== false );
+    const shown = words.length ? available.filter( ( child ) => this._childMatches( child, words ) ) : available;
+    const open = ! row.hidden && !! shown.length && this.isOpen( id );
     children.hidden = ! open;
+    toggle.hidden = ! available.length;
     toggle.setAttribute( 'aria-expanded', String( open ) );
     const name = nameOf( this.byId.get( node.id ) );
     toggle.setAttribute( 'aria-label', fill( t( open ? 'landmarks_close' : 'landmarks_open' ), { name } ) );
@@ -376,9 +378,12 @@ export class PartsTree {
       const button = document.createElement( 'button' );
       button.type = 'button';
       button.className = 'tr tree-card-row';
+      button.dataset.childId = child.id;
+      if ( child.kind ) button.dataset.kind = child.kind;
       button.style.setProperty( '--lv', lv + 1 );
       button.textContent = nameOf( child.names );
-      button.addEventListener( 'click', child.pick );
+      child.render?.( button );
+      button.addEventListener( 'click', () => { this.o.beforeTap?.(); child.pick(); } );
       children.append( button );
     }
   }
@@ -423,6 +428,17 @@ export class PartsTree {
     for ( const gid of this.ancestors( id ) ) this.autoOpen.add( gid );
     this._applyOpen();
     if ( scroll ) this.scrollTo( id );
+  }
+
+  revealChild( partId, childId, scroll = true ) {
+    const part = this.rows.get( partId );
+    const branch = part && this.branches.get( part.node.path || partId );
+    if ( ! branch?.rows.some( ( row ) => row.id === childId ) ) return;
+    this.autoOpen.add( branch.id );
+    this.reveal( partId, false );
+    const row = Array.from( branch.children.children ).find( ( el ) => el.dataset.childId === childId );
+    if ( scroll ) this._scrollRow( row );
+    return row;
   }
 
   // Names, counts, eyes, the selected and hidden rows, the tips (current language and state).
@@ -529,7 +545,8 @@ export class PartsTree {
     // cleared: the remembered open groups again, and the selected part's groups opened
     if ( was && ! f ) {
       const sel = this.o.viewer()?.selected;
-      this.autoOpen = new Set( sel ? this.ancestors( sel ) : [] );
+      const openedChildren = [ ...this.autoOpen ].filter( ( id ) => this.branches.has( id ) );
+      this.autoOpen = new Set( [ ...( sel ? this.ancestors( sel ) : [] ), ...openedChildren ] );
       this._applyOpen();
       if ( sel ) this.scrollTo( sel );
     }
@@ -555,8 +572,10 @@ export class PartsTree {
     }
     const content = this.o.content?.();
     const partMatch = ( r ) => {
-      const names = content?.cardForPart( r.part.id, this.data.groupCards )?.names;
-      const aliases = names ? fold( [ names.vi, names.en, ...( names.vi_alt || [] ) ].join( ' | ' ) ) : '';
+      const card = content?.cardForPart( r.part.id, this.data.groupCards );
+      const names = card?.names;
+      const attachments = card?.type === 'bone' ? content.attachmentNames( card, this.o.depth?.() ) : [];
+      const aliases = names ? fold( [ names.vi, names.en, ...( names.vi_alt || [] ), ...attachments ].join( ' | ' ) ) : '';
       return words.every( ( w ) => DIGITS.test( w ) ? r.num.includes( w ) : r.hay.includes( w ) || aliases.includes( w ) );
     };
     const groupMatch = ( g ) => words.every( ( w ) => ! DIGITS.test( w ) && g.hay.includes( w ) );
@@ -566,7 +585,7 @@ export class PartsTree {
     const underMatch = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) ) return true; return false; };
     for ( const [ id, r ] of this.rows ) {
       const branch = this.branches.get( r.node.path || id );
-      const childMatch = branch?.rows.some( ( child ) => this._childMatches( child, words ) );
+      const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child, words ) );
       const show = partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch;
       r.el.hidden = ! show;
       if ( show ) { count ++; for ( let g = r.parent; g; g = g.parent ) vis.add( g ); }
@@ -595,11 +614,15 @@ export class PartsTree {
   // Scrolls the tree (only the tree) so the row is in full view; a group heading or a tip right
   // above the top edge is never left cut in half.
   scrollTo( id ) {
-    const box = this.root, r = this.rows.get( id );
-    if ( ! r || ! this.rowVisible( id ) || ! box.clientHeight ) return;
+    this._scrollRow( this.rows.get( id )?.el );
+  }
+
+  _scrollRow( row ) {
+    const box = this.root;
+    if ( ! row?.getClientRects().length || ! box.clientHeight ) return;
     const lr = box.getBoundingClientRect();
     const top = lr.top + box.clientTop + 4, bottom = lr.top + box.clientTop + box.clientHeight - 4;
-    const rr = r.el.getBoundingClientRect();
+    const rr = row.getBoundingClientRect();
     let d = 0;
     if ( rr.top < top ) d = rr.top - top;
     else if ( rr.bottom > bottom ) d = rr.bottom - bottom;

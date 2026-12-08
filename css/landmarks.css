@@ -1,0 +1,192 @@
+/* The card body provides scrolling in both card layouts. */
+#card-tab-landmarks {
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+#card-panel-landmarks {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.landmark-depth {
+  margin: 2px 2px 8px;
+  max-width: 100%;
+  box-shadow: none;
+  white-space: normal;
+}
+
+.landmark-depth button {
+  padding: 4px 10px;
+  line-height: 1.25;
+}
+
+.landmark-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landmark-row, #parts-tree .landmark-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.landmark-row > :last-child, .landmark-tree-row > :last-child {
+  min-width: 0;
+}
+
+.landmark-row:focus-visible, .landmark-tree-row:focus-visible, .landmark-action:focus-visible {
+  outline-offset: -3px;
+}
+
+.landmark-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.landmark-icon::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.landmark-icon[data-kind="area"]::before {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.landmark-icon[data-kind="line"]::before {
+  width: 13px;
+  height: 2px;
+  border-radius: 1px;
+  transform: rotate(-25deg);
+}
+
+.landmark-card {
+  padding-bottom: 4px;
+}
+
+.landmark-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.landmark-title > :last-child { min-width: 0; }
+
+.landmark-alt {
+  margin: 0 0 8px 24px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.landmark-meta {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 8px 0 12px;
+  font-size: 13.5px;
+}
+
+.landmark-meta dt { color: var(--muted); }
+.landmark-meta dd { margin: 0; }
+
+.landmark-description { margin: 0 0 8px; }
+
+.landmark-facts {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+
+.landmark-facts li + li { margin-top: 6px; }
+.landmark-tips .landmark-tip { margin-bottom: 8px; }
+.landmark-leading-tip { margin-block: 8px 14px; }
+.landmark-leading-tip > h4 { margin: 0 0 6px; }
+
+.landmark-action {
+  max-width: 100%;
+  min-height: 44px;
+  margin: 4px 6px 4px 0;
+  padding: 6px 12px;
+  background: var(--hover);
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.landmark-action.landmark-back {
+  display: block;
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+.landmark-action.landmark-show {
+  background: var(--on-bg);
+  color: var(--on-text);
+}
+
+.landmark-action.landmark-show:focus-visible {
+  outline-color: var(--on-text);
+}
+
+/* The landmark chevron replaces the extra inset of the bone's colour swatch. */
+#parts-tree .landmark-tree-toggle:not([hidden]) + .dot { margin-left: 0; }
+
+#parts-tree .landmark-tree-row {
+  padding-left: calc(var(--lv, 0) * 16px + 8px);
+}
+
+#parts-tree .landmark-tree-row::before { content: none; }
+
+#parts-tree .landmark-tree-row[aria-current="true"] {
+  background: var(--on-bg);
+  color: var(--on-text);
+}
+
+#parts-tree .landmark-tree-row[aria-current="true"] .landmark-icon {
+  color: inherit;
+}
+
+#parts-tree .landmark-tree-row[aria-current="true"]:focus-visible {
+  outline-color: currentColor;
+}
+
+@media (forced-colors: active) {
+  .landmark-icon::before { forced-color-adjust: none; }
+  .landmark-action.landmark-show, #parts-tree .landmark-tree-row[aria-current="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .landmark-action.landmark-show:focus-visible { outline-color: HighlightText; }
+}
+#bone-attachments { margin-top: 12px; border-top: 1px solid var(--line); }
+#bone-attachments > summary { min-height: 44px; padding: 11px 4px; font-weight: 650; cursor: pointer; }
+#bone-attachments > summary:focus-visible, .section-attachment-link:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: -2px;
+}
+.section-attachment-link { padding-inline: 4px; text-align: left; font-weight: 650; }
+.section-attachment-site .section-fact-lines { margin-top: 0; }
+#landmark-attachments { margin: 12px 0; }
+.landmark-attachment-site h5 { margin: 8px 0 4px; font-size: inherit; }

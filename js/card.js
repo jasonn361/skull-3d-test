@@ -32,6 +32,7 @@ export class SectionCard {
   constructor( { onSetting, onLayout } ) {
     this.onSetting = onSetting;
     this.onLayout = onLayout;
+    this.onAttachmentSite = null;
     this.groups = new Map();
     this.content = null;
     this.group = null;
@@ -157,8 +158,9 @@ export class SectionCard {
     this.onLayout?.();
   }
 
-  renderOverview( panel, { card, state, content } ) {
+  renderOverview( panel, { card, part, state, content } ) {
     // Keep the shared fact-list node in the document so the stage 1 card renderer can find it.
+    const previousIndex = panel.querySelector( '#bone-attachments' );
     const layout = element( 'div', 'section-overview' );
     const info = element( 'div', 'section-overview-info' );
     info.append( this.metadata );
@@ -195,8 +197,12 @@ export class SectionCard {
       for ( const fact of lines ) list.append( this.factLine( fact, 'li' ) );
       info.append( list );
     }
+    if ( part && ! this.group ) {
+      const sites = content.boneAttachments( part.id, depth );
+      if ( sites.length ) info.append( this.attachmentIndex( part, depth, sites, previousIndex ) );
+    }
     layout.append( info );
-    const { noRule, tips } = content.tipLines( card, state.crude !== false );
+    const { noRule, tips } = content.tipLines( card, state.crude !== false, getLang() );
     if ( noRule || tips.length || content.tips[ card.id ] ) layout.append( this.tipList( state, noRule, tips ) );
   }
 
@@ -204,11 +210,44 @@ export class SectionCard {
     const el = element( type, 'section-fact', nameOf( fact.text ) );
     el.dataset.factId = fact.id;
     el.dataset.factStatus = fact.status;
+    if ( fact.kind === 'attachment' ) el.dataset.attachmentRelation = fact.relation;
     el.append( ' ', element( 'span', 'section-card-badge', t( 'badge_' + fact.status ) ) );
     return el;
   }
 
+  attachmentIndex( part, depth, sites, previous ) {
+    const index = element( 'details', 'section-attachments' );
+    index.id = 'bone-attachments';
+    index.dataset.part = part.id;
+    index.dataset.depth = depth;
+    index.open = previous?.dataset.part === part.id && previous.dataset.depth === depth ? previous.open : depth === 'all';
+    index.append( element( 'summary', null, t( 'muscle_attachments' ) ) );
+    for ( const { card, facts } of sites ) {
+      const site = element( 'section', 'section-attachment-site' );
+      site.dataset.attachmentSite = card.id;
+      const name = nameOf( card.names );
+      const label = this.onAttachmentSite ? button( name, 'section-attachment-link' ) : element( 'h3', null, name );
+      if ( this.onAttachmentSite ) {
+        label.dataset.landmarkId = card.id;
+        label.addEventListener( 'click', ( event ) => {
+          if ( this.onAttachmentSite( card.id ) && event.detail === 0 ) {
+            this.tabs.get( 'landmarks' )?.tab.focus( { preventScroll: true } );
+          }
+        } );
+      }
+      if ( getLang() === 'vi' && card.names.vi_draft ) addDraft( label );
+      site.append( label );
+      const list = element( 'ul', 'section-fact-lines' );
+      for ( const fact of facts ) list.append( this.factLine( fact, 'li' ) );
+      site.append( list );
+      index.append( site );
+    }
+    index.addEventListener( 'toggle', () => { if ( index.isConnected ) this.onLayout?.(); } );
+    return index;
+  }
+
   tipList( state, noRule, tips ) {
+    const lang = getLang();
     const list = element( 'div', 'section-tips' );
     list.append( element( 'h3', null, t( 'tip' ) ) );
     const crude = button( t( 'crude_switch' ), 'section-crude-toggle' );
@@ -221,12 +260,13 @@ export class SectionCard {
     for ( const tip of tips ) {
       const entry = element( 'article', 'tip section-tip' );
       entry.tabIndex = -1;
+      entry.lang = lang;
       entry.dataset.tipId = tip.id;
       entry.dataset.tipRating = tip.rating;
-      entry.append( element( 'p', 'section-tip-main', nameOf( tip.text ) ) );
+      entry.append( element( 'p', 'section-tip-main', tip.text[ lang ] ) );
       if ( tip.rating !== 'clean' ) entry.append( element( 'span', 'section-card-badge', t( 'tag_' + tip.rating ) ) );
       if ( ! tip.checked.vi_reader ) entry.append( element( 'span', 'section-card-badge', t( 'tag_draft' ) ) );
-      for ( const row of [ tip.why, tip.caveat ] ) if ( nameOf( row ) ) entry.append( element( 'p', 'section-tip-detail', nameOf( row ) ) );
+      for ( const row of [ tip.why, tip.caveat ] ) if ( row?.[ lang ] ) entry.append( element( 'p', 'section-tip-detail', row[ lang ] ) );
       const origin = ORIGIN[ tip.origin?.type ];
       if ( origin ) entry.append( element( 'p', 'muted section-tip-origin', t( origin ) ) );
       if ( tip.twin ) {

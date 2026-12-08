@@ -809,7 +809,8 @@ export class Viewer {
         for ( const g of set.geoms.values() ) {
           if ( g.boundsTree ) continue;
           if ( performance.now() - s >= 6 ) { left = true; break; }
-          g.computeBoundsTree();
+          // Landmark area indices refer to the triangles in the original model order.
+          g.computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
         }
         if ( left ) break;
       }
@@ -832,7 +833,7 @@ export class Viewer {
       if ( token !== this.treeToken ) { this._treesBuilding = false; this._learnTry(); return; }
       const s = performance.now();
       while ( i < list.length && performance.now() - s < 6 ) {
-        if ( ! list[ i ].boundsTree ) list[ i ].computeBoundsTree();
+        if ( ! list[ i ].boundsTree ) list[ i ].computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
         i ++;
       }
       if ( i < list.length ) setTimeout( step, 0 );
@@ -1159,11 +1160,16 @@ export class Viewer {
   // glide goes on. Only right after the controls' end of that gesture: otherwise (a tap not made
   // through the controls) the pick is made with the camera as it is. A pen has no gesture of its
   // own (the pen rule switches the controls off for it), so a pen tap always picks with the
-  // camera as it is and leaves what another pointer's gesture held alone. The part picked, or null.
-  tap( x, y, pen = false ) {
-    if ( pen ) return this.pick( x, y );
+  // camera as it is and leaves what another pointer's gesture held alone. A feature can resolve
+  // a part hit in the same pose. Any selection it returns is applied after the camera is restored.
+  tap( x, y, pen = false, resolve = null ) {
+    const pick = () => {
+      const id = this.pick( x, y );
+      return id && ( resolve?.( x, y, id ) ?? id );
+    };
+    if ( pen ) return pick();
     const h = this._held;
-    if ( ! h || ! h.end || performance.now() - h.end > 100 ) return this.pick( x, y );
+    if ( ! h || ! h.end || performance.now() - h.end > 100 ) return pick();
     this._held = null;
     const cam = this.camera, c = this.controls;
     const pos = cam.position.clone(), quat = cam.quaternion.clone(), target = c.target.clone(), up = cam.up.clone(), flipped = this.flipped;
@@ -1178,7 +1184,7 @@ export class Viewer {
     // and the picture shifted as it was then (the slide of a card lasts 180 ms)
     const off = this.offset, offMoved = h.off.x !== off.x || h.off.y !== off.y;
     if ( offMoved ) { this.offset = { ...h.off }; this._applyOffset(); }
-    const id = this.pick( x, y );
+    const id = pick();
     if ( offMoved ) { this.offset = off; this._applyOffset(); }
     const marker = !! ( h.framed || h.focusId );
     if ( h.tween || ! marker ) {

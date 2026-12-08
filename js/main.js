@@ -165,6 +165,7 @@ let tree, menu, sectionMenu, sectionCard, treeReady; // the parts tree (tree.js)
 let railArrows = null; // the spread's arrows (js/rails.js)
 let treeBuilds = 0; // how many times its rows were built (the self-test reads it: once on a plain visit)
 const results = [];
+const featureHandles = [];
 let busy = false;
 
 // A file that did not arrive (the manifest, a module loaded later) is the connection, not the
@@ -192,6 +193,13 @@ async function fetchJson( url ) {
   }
 }
 
+function featureAction( name, ...args ) {
+  for ( const feature of featureHandles ) {
+    const result = feature[ name ]?.( ...args );
+    if ( result ) return result;
+  }
+}
+
 async function start() {
   // no level is allowed (the 3D model ended the page on earlier visits): the guard's own card with
   // its "Try again now" button (the inline script has shown it already, without downloading
@@ -206,6 +214,10 @@ async function start() {
   const shot = ( params.get( 'shot' ) || '' ).match( /^(\d+)x(\d+)$/ );
   if ( shot ) Object.assign( $( 'app' ).style, { right: 'auto', bottom: 'auto', width: shot[ 1 ] + 'px', height: shot[ 2 ] + 'px' } );
   const early = S.early;
+  // Prepare optional data alongside the base model without holding up its first frame.
+  const featureLoads = ( section.featureModules || [] ).map( ( url ) => import( url )
+    .then( ( module ) => module.prepareFeature( section ) )
+    .catch( ( error ) => { console.warn( 'study feature not loaded:', error.message ); } ) );
   // memory tips: fetched alongside, never waited for (the page works without them)
   const tipsLoad = section.tipsUrl && ! section.cardsUrl ? loadTips( section.tipsUrl ) : Promise.resolve( null );
   // the parts tree: fetched before the manifest is awaited, never waited for. Its rows are built
@@ -273,7 +285,7 @@ async function start() {
       }, ( error ) => { console.warn( 'study content not loaded:', error.message ); resolve( null ); } ) );
     } );
   } ) : Promise.resolve( null );
-  window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
+  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
     setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE,
     topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
@@ -338,6 +350,22 @@ async function start() {
   applyViewPresets();
   syncViewMark( viewer.viewName() );
   applyDetail( 'start' );
+
+  if ( featureLoads.length ) {
+    const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart,
+      layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
+      revealCard: () => {
+        if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
+        else if ( ! isWide() && cardState.sheet === 'peek' ) sheetTo( 'half' );
+      } };
+    app.featuresReady = Promise.all( featureLoads.map( async ( load ) => {
+      try {
+        const mount = await load;
+        const feature = await mount?.( app, host );
+        if ( feature ) { featureHandles.push( feature ); feature.sync?.(); }
+      } catch ( error ) { console.warn( 'study feature not ready:', error.message ); }
+    } ) );
+  }
 
   if ( SELFTEST ) {
     const { runSelfTest } = await import( './selftest.js' );
@@ -845,7 +873,7 @@ function wireControls() {
     else if ( ! $( 'speed' ).hidden ) setSpeedOpen( false );
     else if ( drawerOpen() && field.value ) { e.preventDefault(); setSearch( '' ); }
     else if ( drawerOpen() ) setPartsOpen( false );
-    else closeCard();
+    else if ( ! featureAction( 'closeLandmark' ) ) closeCard();
   } );
   // keyboard on the focused model: arrows turn it, + and - zoom
   $( 'view' ).addEventListener( 'keydown', ( e ) => {
@@ -931,7 +959,7 @@ function buildTree( data ) {
   if ( ! tree ) {
     tree = new PartsTree( { root: $( 'parts-tree' ), none: $( 'parts-none' ), manifest, viewer: () => viewer,
       onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
-      content: () => sectionCard?.content, onCard: openGroupCard,
+      content: () => sectionCard?.content, depth: () => state.depth, onCard: openGroupCard,
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       },
@@ -1077,11 +1105,19 @@ function setSpeedOpen( open ) {
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
 // the whole skull in view.
 function pickFromList( id ) {
-  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+  featureAction( 'beforePartPick' );
+  if ( selectPart( id ) ) viewer.focusPart( id );
+}
+
+function selectPart( id, { transient = false } = {} ) {
   const p = viewer.parts.get( id );
-  if ( p?.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
-  viewer.select( id );
-  viewer.focusPart( id );
+  if ( ! p ) return false;
+  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+  if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
+  const prev = applyingViewPresets;
+  if ( transient ) applyingViewPresets = true;
+  try { viewer.select( id ); } finally { applyingViewPresets = prev; }
+  return true;
 }
 
 function openGroupCard( id ) {
@@ -1568,10 +1604,11 @@ function wirePointer() {
       // A tap that began where the sheet was a moment ago (it has just gone lower) is the second
       // tap of a double tap on its handle or its chevron: it picks nothing.
       if ( ! viewer.testing ) {
-        const id = viewer.tap( d.x, d.y, d.pen );
-        if ( id && ! d.left ) {
-          if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
-          viewer.select( id );
+        const resolve = featureHandles.length && ! d.left ? ( ...hit ) => featureAction( 'tapAction', ...hit ) : null;
+        const pick = viewer.tap( d.x, d.y, d.pen, resolve );
+        if ( pick && ! d.left ) {
+          if ( typeof pick === 'function' ) pick();
+          else { featureAction( 'beforePartPick' ); selectPart( pick ); }
         }
       }
     }
@@ -1646,6 +1683,7 @@ function updateInsets( animate = true, framing = true ) {
   // the drawer floats over it); the floating "Put back" first (the arrows keep clear of it)
   placePutBack();
   if ( railArrows ) railArrows.layout();
+  for ( const feature of featureHandles ) feature.sync?.();
 }
 
 // A panel's place without its transform (the card and the speed panel rise 6 px as they appear:

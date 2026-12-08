@@ -58,6 +58,7 @@ const EXTRA = {
 
 // Section UI translations copied from the supplied strings.
 const SECTION_TEXT = {
+  muscle_attachments: {"vi": "Chỗ bám của cơ", "en": "Muscle attachments"},
   section_skull: {"vi": "Xương đầu mặt", "en": "Skull"},
   section_lower_limb: {"vi": "Chi dưới", "en": "Lower limb"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
