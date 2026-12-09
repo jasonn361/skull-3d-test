@@ -474,6 +474,10 @@ function defaultRandom() {
 }
 const errName = ( e ) => String( e && e.name || e );
 const NOTE_KINDS = [ 'text', 'keep', 'dismiss', 'restore' ];
+// the journal's localStorage keys: this prefix, the database name, '|', the note id (the site's
+// other pages share localStorage); an entry over JOURNAL_MAX characters is not written
+export const JOURNAL_PREFIX = 'anatomy-app.notes-journal.v1|';
+export const JOURNAL_MAX = 262144;
 // after the current task (the page's other listeners of the same event run first)
 function later( fn ) {
   try { if ( typeof globalThis.MessageChannel === 'function' ) { const ch = new globalThis.MessageChannel(); ch.port1.onmessage = () => { ch.port1.close(); fn(); }; ch.port2.postMessage( 0 ); return; } } catch ( e ) { /* below */ }
@@ -598,7 +602,69 @@ export class Notes {
     } else this._b = memoryBackend();
     this._listenAlways();
     this._channel();
+    this._replay();
     this._tell();
+  }
+
+  // ---- the journal (pass 4): one localStorage entry per note with a text write not yet stored
+
+  _ls() {
+    if ( this._lsv !== undefined ) return this._lsv;
+    let ls = null;
+    try { ls = 'localStorage' in this._o ? this._o.localStorage : globalThis.localStorage; } catch ( e ) { ls = null; }
+    this._lsv = ls && typeof ls.setItem === 'function' && typeof ls.getItem === 'function' ? ls : null;
+    return this._lsv;
+  }
+  // one entry per note and per tab (writer): two tabs typing the same note keep both entries
+  _jKey( id ) { return JOURNAL_PREFIX + ( this._o.name || DB_NAME ) + '|' + id + '|' + this.writer; }
+  // the entry is written at once (synchronously); a failure (full, unavailable, too large) is
+  // silent here and shown by status().journal 'off'. Returns the entry's seq (or null).
+  _jPut( d ) {
+    const ls = this._ls();
+    if ( ! ls || this._want === 'memory' ) { if ( this._want !== 'memory' ) this._journalOff = true; return null; }
+    this._jSeq = ( this._jSeq || 0 ) + 1;
+    const seq = this.writer + '#' + this._jSeq;
+    const e = { v: 1, seq, id: d.id, part: d.part, text: d.text, base: d.base, baseHist: d.baseHist, name: d.name, sec: d.sec };
+    let s;
+    try { s = JSON.stringify( e ); } catch ( x ) { s = null; }
+    if ( ! s || s.length > JOURNAL_MAX ) { this._journalOff = true; this._bump( 'left_out' ); return null; }
+    try { ls.setItem( this._jKey( d.id ), s ); this._journalOff = false; return seq; } catch ( x ) {
+      this._journalOff = true;
+      if ( isQuota( x ) ) this._bump( 'space' );
+      return null;
+    }
+  }
+  // the change is stored: its entry goes, unless a newer write of the note wrote it since
+  _jDone( c ) {
+    const ls = this._ls();
+    if ( ! ls || ! c.data || ! c.data.jseq ) return;
+    try {
+      const k = c.data.jkey || this._jKey( c.data.id );
+      const e = JSON.parse( ls.getItem( k ) || 'null' );
+      if ( e && e.seq === c.data.jseq ) ls.removeItem( k );
+    } catch ( x ) { /* left: replayed (and merged) at the next open */ }
+  }
+  // at open: every entry of this database goes through the normal write (merged, never put over
+  // newer text: 4.5 step 4 keeps both). An entry whose exact text is already shown, a block or in
+  // the deleted list is only removed.
+  _replay() {
+    const ls = this._ls();
+    if ( ! ls || this._want === 'memory' ) return;
+    const pre = JOURNAL_PREFIX + ( this._o.name || DB_NAME ) + '|';
+    const keys = [];
+    try { for ( let i = 0; i < ls.length; i ++ ) { const k = ls.key( i ); if ( typeof k === 'string' && k.indexOf( pre ) === 0 ) keys.push( k ); } } catch ( x ) { return; }
+    for ( const k of keys ) {
+      let e = null;
+      try { e = JSON.parse( ls.getItem( k ) ); } catch ( x ) { e = null; }
+      const ok = isPlain( e ) && e.v === 1 && typeof e.text === 'string' && typeof e.part === 'string' && e.part && typeof e.id === 'string';
+      const cur = ok ? this.noteFor( e.part ) : null;
+      const there = ok && cur && [ cur.text, ...otherBlocks( cur ).map( ( c ) => c.text ), ...deletedList( cur ).map( ( x ) => x.text ) ].includes( e.text );
+      if ( ! ok || there || ( ! cur && e.text === '' ) ) { try { ls.removeItem( k ); } catch ( x ) { /* gone */ } continue; }
+      this._bump( 'replayed' );
+      // the entry keeps its own key (each tab's entry apart) and goes when this write is stored
+      this.writeText( e.part, e.text, typeof e.base === 'string' ? e.base : null, isPlain( e.baseHist ) ? e.baseHist : {},
+        { name: e.name, sec: e.sec, replay: { key: k, seq: typeof e.seq === 'string' && e.seq ? e.seq : 'old' } } );
+    }
   }
   // the memory of a fallback: it counts its writes, so the way back knows what landed meanwhile
   _memory() {
@@ -704,7 +770,7 @@ export class Notes {
     const backDue = !! ( this._idbB && this._idbB.needBack && this._idbB.backFails > 0 );
     return { open: ! this._fallback && this._want === 'idb' && !! this._b && this._b.isOpen(), kept,
       notSaved: shown || ( this._fallback && this._held ) || backDue, spaceLow: this._spaceLow && kept > 0, unreadable: this._unreadable,
-      fallback: this._fallback, pending };
+      fallback: this._fallback, pending, journal: this._journalOff ? 'off' : 'ok' };
   }
   // every typed note and page header (copies), for the marks, the counts and My notes
   list() {
@@ -783,9 +849,19 @@ export class Notes {
     // texts are carried into what is written, so a block she could see is never dropped by a
     // write (RT2: a view merged from an old and a new id)
     const view = this.noteFor( partId );
-    return this._enqueue( id, 'text', { id, part: mapId( partId, this._renames ), text: String( text ).normalize( 'NFC' ), base: base || null,
-      baseHist: clone( baseHist || {} ), baseText: was, name: i.name || null, sec: i.sec || null, tried: [], view } );
+    const data = { id, part: mapId( partId, this._renames ), text: String( text ).normalize( 'NFC' ), base: base || null,
+      baseHist: clone( baseHist || {} ), baseText: was, name: i.name || null, sec: i.sec || null, tried: [], view,
+      solo: !! i.replay };
+    // the safety net (pass 4): the text is in localStorage before this returns, so a page that
+    // dies before the transaction commits (reload, back, swipe-away) loses nothing
+    // a replayed entry is not written again: its own key stays until its write is stored
+    if ( i.replay ) { data.jkey = i.replay.key; data.jseq = i.replay.seq; } else data.jseq = this._jPut( data );
+    return this._enqueue( id, 'text', data );
   }
+  // pass 4: for pagehide / visibilitychange hidden. The page hands over the text its typing
+  // timer still holds; the journal entry is written synchronously, then the normal write starts.
+  // Same arguments and answer as writeText.
+  stashPending( partId, text, base, baseHist, info ) { return this.writeText( partId, text, base, baseHist, info ); }
   keepOther( partId, hlc ) { const id = 'note:' + mapId( partId, this._renames ); return this._enqueue( id, 'keep', { id, hlc, info: this.noteFor( partId ) } ); }
   dismissOther( partId, hlc ) { const id = 'note:' + mapId( partId, this._renames ); return this._enqueue( id, 'dismiss', { id, hlc, info: this.noteFor( partId ) } ); }
   // text (optional): which text of the deleted list, when two share a stamp
@@ -845,10 +921,12 @@ export class Notes {
     // kept text writes of one note are joined into one: the newest text
     if ( kind === 'text' ) {
       const tail = q.list[ q.list.length - 1 ];
-      if ( tail && tail.kind === 'text' && tail.kept && tail.data.base === data.base ) {
+      // a replayed journal entry is never joined: two tabs' entries of one note are both kept
+      if ( tail && tail.kind === 'text' && tail.kept && tail.data.base === data.base && ! tail.data.solo && ! data.solo ) {
         // a try of it may be running: ver tells the pump whether that try wrote this text
         tail.data.ver = ( tail.data.ver || 0 ) + 1;
         tail.data.text = data.text;
+        tail.data.jseq = data.jseq; tail.data.jkey = data.jkey;
         if ( data.name ) tail.data.name = data.name;
         if ( data.sec ) tail.data.sec = data.sec;
         this._keptIntoMemory( tail );
@@ -881,9 +959,10 @@ export class Notes {
       while ( q.list.length ) {
         const c = q.list[ 0 ];
         // text writes of one note waiting behind it are joined into it: the newest text (4.9)
-        while ( c.kind === 'text' && q.list.length > 1 && q.list[ 1 ].kind === 'text' && q.list[ 1 ].data.base === c.data.base ) {
+        while ( c.kind === 'text' && q.list.length > 1 && q.list[ 1 ].kind === 'text' && q.list[ 1 ].data.base === c.data.base && ! c.data.solo && ! q.list[ 1 ].data.solo ) {
           const x = q.list.splice( 1, 1 )[ 0 ];
           c.data.text = x.data.text;
+          c.data.jseq = x.data.jseq; c.data.jkey = x.data.jkey;
           if ( x.data.name ) c.data.name = x.data.name;
           if ( x.data.sec ) c.data.sec = x.data.sec;
           for ( const t of x.data.tried ) if ( ! c.data.tried.includes( t ) ) c.data.tried.push( t );
@@ -903,6 +982,7 @@ export class Notes {
         q.list.shift();
         const w = c.waiters; c.waiters = [];
         const stored = ! r.memory;
+        if ( stored && c.kind === 'text' ) this._jDone( c );
         for ( const f of w ) f( Object.assign( { stored, status: this.status() }, r.answer || {} ) );
       }
     } finally {
@@ -980,6 +1060,7 @@ export class Notes {
     if ( i === 0 && c.kept && ! c.busy && ! q.running ) {
       q.list.shift();
       this._settleKept( c );
+      if ( c.kind === 'text' ) this._jDone( c );
       if ( ! q.list.length ) this._q.delete( c.key ); else this._pump( c.key );
       this._tell();
     }
@@ -1105,7 +1186,8 @@ export class Notes {
       if ( S && d.tried.includes( S.hlc ) && S.text === d.text ) { A.done( { note: S, answer: { hlc: S.hlc, hist: clone( S.hist ) }, ver } ); return; }
       // a base this tab already wrote over (a write that waited behind another of the same note)
       let base = d.base, baseHist = d.baseHist, baseText = d.baseText;
-      const rb = this._rebase.get( d.id );
+      // (never for a replayed journal entry: its base is another tab's view, not this tab's typing)
+      const rb = d.solo ? null : this._rebase.get( d.id );
       for ( let i = 0; rb && rb.has( base || '' ) && i < 1000; i ++ ) { const x = rb.get( base || '' ); base = x.hlc; baseHist = x.hist; baseText = x.text; }
       let seen = clone( baseHist );
       for ( const t of d.tried ) seen = histAdd( seen, t );
@@ -1124,10 +1206,14 @@ export class Notes {
       };
       let rec;
       const own = S && ( S.hlc === base || d.tried.slice( 0, - 1 ).includes( S.hlc ) );
+      // no record under this id (renames): the view the write started from is the stored note;
+      // when the view has moved past the write's base (a replayed journal entry, pass 4 RT2 6060),
+      // the write is merged into it like into a newer stored text, never put over it
+      const view0 = ! S && d.view && checkNote( d.view ) ? Object.assign( clone( d.view ), { id: d.id, part: d.part } ) : null;
+      if ( view0 && base && view0.hlc && view0.hlc !== base && ! d.tried.slice( 0, - 1 ).includes( view0.hlc ) ) { this._seeNote( view0 ); S = view0; }
       if ( ( ! S && ! base ) || own ) rec = plain( S ? S.text : '', S, S ? S.hlc : null, S ? S.dk : null );
       else if ( ! S ) {
-        const view = d.view && checkNote( d.view ) ? Object.assign( clone( d.view ), { id: d.id, part: d.part } ) : null;
-        rec = plain( typeof baseText === 'string' ? baseText : '', view, base, null );
+        rec = plain( typeof baseText === 'string' ? baseText : '', view0, base, null );
       }
       else {
         // another tab or a loaded file wrote since: M merged into S (both kept)
@@ -1817,7 +1903,7 @@ export class Notes {
   _tell() {
     if ( ! this._closed ) {
       const s = this.status();
-      const k = [ s.notSaved, s.spaceLow, s.pending > 0, s.unreadable, s.fallback ].join( ',' );
+      const k = [ s.notSaved, s.spaceLow, s.pending > 0, s.unreadable, s.fallback, s.journal ].join( ',' );
       if ( k !== this._lastStatus ) { this._lastStatus = k; this._emit( { kind: 'status', id: null, status: s } ); }
     }
     this._keepTrying();
