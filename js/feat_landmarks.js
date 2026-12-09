@@ -3,6 +3,7 @@ import { fill, getLang, nameOf, t } from './i18n.js';
 import { $, notice } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
+import { LandmarkCurves } from './curves.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 
 function element( tag, className, text ) {
@@ -105,6 +106,12 @@ class LandmarkFeature {
     this.regions = new LandmarkRegions( this.viewer, data.regions,
       [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth } ) ),
       { nameOf: ( id ) => { const names = this.byId.get( id ).card.names; return names[ getLang() ] || names.en; } } );
+    // drawn lines (a smooth tube through the way points of the record, js/curves.js): painted beside the regions
+    this.curves = new LandmarkCurves( this.viewer, [ ...this.byId.values() ], ( id ) => this.regions.colourOf( id ) );
+    if ( this.curves.size ) {
+      const setDisplay = this.regions.setDisplay.bind( this.regions );
+      this.regions.setDisplay = ( display ) => { setDisplay( display ); this.curves.setDisplay( display ); };
+    }
     this.flash = false;
   }
 
@@ -220,6 +227,8 @@ class LandmarkFeature {
   pickAt( x, y, partHit ) {
     const label = this.regions.labelAt( x, y );
     if ( label ) return label;
+    const line = this.curves.size ? this.curves.hit( x, y ) : null;
+    if ( line ) return line;
     return partHit && partHit === this.regions.overlay?.part ? this.regions.regionAt( x, y ) : null;
   }
 
