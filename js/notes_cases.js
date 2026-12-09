@@ -5,7 +5,7 @@ import { getLang, t, textIn } from './i18n.js';
 import { notice } from './ui.js';
 import { openPage, labelEntries } from './note_page.js';
 import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
-import { checkStroke, checkHeader, shownStrokes } from './notes_store.js';
+import { checkStroke, checkHeader, shownStrokes, checkBox } from './notes_store.js';
 import { packPage, unpackPage } from './notes_pack.js';
 import { compareHlc } from './review.js';
 import { canTakeStill } from './still.js';
@@ -35,7 +35,9 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   // the second pass: the one-row bar, tape, label page, lasso, shapes
   + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
   + 'add_leader add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
-  + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide share_more pencil_found_short' ).split( ' ' );
+  + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide share_more pencil_found_short '
+  // the text box (the Chữ tool)
+  + 'tool_text text_box text_placeholder text_size text_small text_medium text_large text_deleted text_clash text_clash_hint' ).split( ' ' );
 
 // one mouse stroke through the open page's own handlers; points in sheet units
 function draw( page, points ) {
@@ -149,8 +151,8 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'the 3D view is hidden while the page is open: only the two drawing canvases show', $( 'view' ).hidden === true && canvases().sort().join() === 'np-ink,np-live', canvases() );
     test( 'the new page is not stored and cannot be shared yet', page && page.stored === false && $( 'np-share' ).disabled === true && notes.list().pages.length === before );
     const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ];
-    test( 'the tools: pen, highlighter, eraser, select, tape, add, undo, redo; each at least 44 px',
-      tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
+    test( 'the tools: pen, highlighter, eraser, select, tape, text, add, undo, redo; each at least 44 px',
+      tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,text,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
     const bar = $( 'np-bar' ).getBoundingClientRect();
     test( 'the bar is one row (64 px) from 760 px of width, with four quick colours', ( window.innerWidth < 760 || Math.round( bar.height ) <= 64 + 50 && $( 'np-tools' ).getBoundingClientRect().top < bar.top + 40 && $( 'np-side' ).getBoundingClientRect().top < bar.top + 40 )
       && document.querySelectorAll( '#np-dots .np-quick' ).length === 4, { h: bar.height, w: window.innerWidth } );
@@ -398,18 +400,213 @@ export async function runCases( app, { check, stage, out } ) {
       pg = await feature.openPageOf( feature.box.part, { pageId: pid } );
       test( 'the page opened again shows the same strokes, the tape covered, the pill there', pg.ink.recs.filter( ( r ) => ! r.erased ).map( ( r ) => r.hlc ).join() === want && pg.ink.tapeStats().n === 1 && pg.ink.tapeStats().open === 0 && ! pg.pill.hidden, { n: pg.ink.recs.length } );
       test( 'the pen comes back as the tool (select and tape are not kept as the tool)', pg.ink.tool === 'eraser' || pg.ink.tool === 'pen', pg.ink.tool );
+      // -- text boxes (the Chữ tool): add, type, edit, move, delete, undo; the picture; two versions
+      {
+        const VI = 'Xương đỉnh – góc chũm';
+        const tap = ( p, [ x, y ], type = 'mouse' ) => {
+          const ink = p.ink, r = ink.host.getBoundingClientRect(), v = ink.view;
+          const event = ( kind, i ) => ( { type: kind, pointerId: 7, pointerType: type, clientX: r.left + v.ox + x * v.s, clientY: r.top + v.oy + y * v.s, pressure: 0.5,
+            timeStamp: performance.now() + i * 8, button: 0, buttons: kind === 'pointerup' ? 0 : 1, width: 0, height: 0, target: ink.host, preventDefault() {} } );
+          ink.dispatch( 'pointerdown', event( 'pointerdown', 0 ) );
+          ink.dispatch( 'pointerup', event( 'pointerup', 1 ) );
+        };
+        const type = ( p, text ) => { p.edit.ta.value = text; p.edit.ta.dispatchEvent( new Event( 'input', { bubbles: true } ) ); };
+        const shown = async ( id ) => ( await notes.listBoxes( id ) );
+        // a new page: a tap opens a box, but only her first letter stores the page
+        await pg.close();
+        await settle();
+        const pagesBefore = notes.list().pages.length;
+        let np = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
+        press( '[data-tool="text"]' );
+        test( 'Text is a tool of the bar; with it on the page shows it', np.ink.tool === 'text' && $( 'note-page' ).classList.contains( 'np-text-on' ) && $( 'np-bar' ).querySelector( '[data-tool="text"]' ).getAttribute( 'aria-pressed' ) === 'true' );
+        tap( np, [ 200, 300 ], 'pen' );
+        test( 'the Pencil does not open a box on an empty place (no keyboard by accident)', np.edit === null && ! document.querySelector( '.np-box-edit' ) );
+        tap( np, [ 200, 300 ] );
+        const ta0 = document.querySelector( '#np-bg textarea.np-box-edit' );
+        test( 'a tap opens a text field there, with the focus, the sizes and Delete over it', !! np.edit && !! ta0 && document.activeElement === ta0 && !! $( 'np-text-bar' ) && $( 'np-text-sizes' ).querySelectorAll( 'button' ).length === 3 && !! $( 'np-text-del' )
+          && Math.abs( np.edit.box.x - 194 ) <= 1 && parseFloat( getComputedStyle( ta0 ).fontSize ) >= 16, ta0 && { x: np.edit.box.x, font: getComputedStyle( ta0 ).fontSize, active: document.activeElement?.tagName } );
+        test( 'the field is hers to type in: text can be chosen in it, and it is the ink\'s no longer', !! ta0 && getComputedStyle( ta0 ).pointerEvents === 'auto' && [ 'text', 'auto' ].includes( getComputedStyle( ta0 ).userSelect || getComputedStyle( ta0 ).webkitUserSelect ) );
+        tap( np, [ 600, 900 ] );
+        await settle();
+        test( 'a tap outside ends it; an empty box on a new page leaves nothing behind', np.edit === null && np.boxes.size === 0 && np.stored === false && notes.list().pages.length === pagesBefore && ! document.querySelector( '.np-box-edit' ) );
+        tap( np, [ 200, 300 ] );
+        type( np, 'a' );
+        await settle();
+        test( 'her first letter stores the page and the box', np.stored === true && np.boxes.size === 1 && ( await shown( np.page.id ) ).length === 1 );
+        const npId = np.page.id;
+        await np.close();
+        await settle();
+        test( 'closing the page keeps what she typed in the open box', ( await shown( npId ) ).map( ( x ) => x.text ).join() === 'a' );
+        await notes.deletePage( npId );
+        await settle();
+        pg = await feature.openPageOf( feature.box.part, { pageId: pid } );
+        // a stored page: the box is stored at the tap, the text a second after the last key
+        press( '[data-tool="text"]' );
+        tap( pg, [ 120, 700 ] );
+        let bx = await shown( pid );
+        const h0 = bx[ 0 ]?.hlc;
+        test( 'on a stored page the box is in the store at the tap, empty', bx.length === 1 && bx[ 0 ].text === '' && bx[ 0 ].prev === null && bx[ 0 ].size === 22 && bx[ 0 ].x === 114, bx[ 0 ] );
+        type( pg, VI );
+        test( 'while she types nothing more is written', ( await shown( pid ) )[ 0 ].hlc === h0 );
+        await wait( 1150 );
+        bx = await shown( pid );
+        test( 'a second after her last key the Vietnamese text is stored, as a new version of the box', bx.length === 1 && bx[ 0 ].text === VI && bx[ 0 ].prev === h0 && bx[ 0 ].hlc !== h0, bx[ 0 ] );
+        tap( pg, [ 600, 1000 ] );
+        await settle();
+        const el1 = document.querySelector( '#np-bg .np-box:not(textarea)' );
+        test( 'a tap outside ends the typing and opens no second box; the text stays on the page', pg.edit === null && pg.boxes.size === 1 && !! el1 && el1.textContent === VI && ! el1.hidden && ! $( 'np-text-bar' ), el1 && el1.textContent );
+        // on ruled paper the line sits on a rule
+        const one = [ ...pg.boxes.values() ][ 0 ];
+        const lineH = parseFloat( getComputedStyle( el1 ).lineHeight );
+        test( 'on ruled paper the lines are one rule apart', lineH === 32, lineH );
+        test( 'undo is offered for the new box', pg.ink.canUndo() );
+        // the picture of the page (the thumbnail, Share) holds the box
+        const withBox = pg.ink.snapshot( 480, 'image/png' );
+        const keep = pg.boxes;
+        pg.boxes = new Map();
+        const without = pg.ink.snapshot( 480, 'image/png' );
+        pg.boxes = keep;
+        test( 'the picture of the page (thumbnail, Share) shows the box', withBox.indexOf( 'data:image/png' ) === 0 && withBox !== without );
+        // edit: a tap on the box (the Pencil may open a box that is there)
+        tap( pg, [ one.x + 30, one.top + 16 ], 'pen' );
+        test( 'a tap on a box opens it with its text', !! pg.edit && pg.edit.ta.value === VI && el1.hidden === true );
+        type( pg, VI + ' (P)' );
+        $( 'np-text-sizes' ).querySelector( '[data-size="2"]' ).click();
+        test( 'a size of the small bar changes the box she types in', pg.edit.box.size === 28 && pg.edit.ta.style.fontSize === '28px' && $( 'np-text-sizes' ).querySelector( '[data-size="2"]' ).getAttribute( 'aria-pressed' ) === 'true' );
+        pg.endEdit();
+        await settle();
+        bx = await shown( pid );
+        const hEdit = bx[ 0 ]?.hlc;
+        test( 'the edited text and size are stored; still one box shows', bx.length === 1 && bx[ 0 ].text === VI + ' (P)' && bx[ 0 ].size === 28 && ( await notes.readPage( pid ) ).allBoxes.length >= 3, bx );
+        press( '[data-tool="undo"]' );
+        await settle();
+        bx = await shown( pid );
+        test( 'undo of the edit shows the text as it was', bx.length === 1 && bx[ 0 ].text === VI && bx[ 0 ].size === 22 && document.querySelector( '#np-bg .np-box:not([hidden])' )?.textContent === VI, bx );
+        press( '[data-tool="redo"]' );
+        await settle();
+        bx = await shown( pid );
+        test( 'redo brings the edit back', bx.length === 1 && bx[ 0 ].hlc === hEdit && bx[ 0 ].text === VI + ' (P)' );
+        // move: a drag on the box with the text tool
+        let b1 = [ ...pg.boxes.values() ][ 0 ];
+        const from = { x: b1.x, y: b1.y };
+        draw( pg, seg( [ b1.x + 30, b1.top + 16 ], [ b1.x + 230, b1.top + 16 + 96 ], 6 ) );
+        await settle();
+        bx = await shown( pid );
+        test( 'a drag on a box moves it (a new version; on ruled paper it sits on a rule again)', bx.length === 1 && bx[ 0 ].x === from.x + 200 && Math.abs( bx[ 0 ].y - from.y - 96 ) <= 1 && bx[ 0 ].prev === hEdit && pg.edit === null, bx[ 0 ] && { x: bx[ 0 ].x, y: bx[ 0 ].y, from } );
+        press( '[data-tool="undo"]' );
+        await settle();
+        bx = await shown( pid );
+        test( 'undo puts it back', bx.length === 1 && bx[ 0 ].hlc === hEdit && bx[ 0 ].x === from.x );
+        // the lasso: move with a stroke, recolour, duplicate, delete
+        press( '[data-tool="select"]' );
+        b1 = [ ...pg.boxes.values() ][ 0 ];
+        const r1 = pg.boxRect( b1 ), cx = ( r1[ 0 ] + r1[ 2 ] ) / 2, cy = ( r1[ 1 ] + r1[ 3 ] ) / 2;
+        draw( pg, ring( cx, cy, ( r1[ 2 ] - r1[ 0 ] ) / 2 + 30, 40 ) );
+        await frames( 2 );
+        let info = pg.ink.selectionInfo();
+        test( 'the lasso chooses a text box inside its loop', !! info && info.boxes.length === 1 && info.boxes[ 0 ] === hEdit && ! $( 'np-sel' ).hidden, info && { n: info.n, boxes: info.boxes } );
+        const strokesBefore = ( await stored( pid ) ).shown.length;
+        draw( pg, seg( [ cx, cy ], [ cx + 40, cy + 50 ], 6 ) );
+        await settle();
+        bx = await shown( pid );
+        const hMoved = bx[ 0 ]?.hlc;
+        test( 'the lasso moves the box with what else is chosen, in one step', bx.length === 1 && bx[ 0 ].x === from.x + 40 && bx[ 0 ].y === from.y + 50 && pg.ink.selectionInfo()?.boxes[ 0 ] === hMoved, bx[ 0 ] && { x: bx[ 0 ].x, y: bx[ 0 ].y } );
+        const dot = [ ...$( 'np-sel' ).querySelectorAll( '.np-quick' ) ].find( ( q ) => Number( q.dataset.colour ) !== bx[ 0 ].colour );
+        dot.click();
+        await settle();
+        bx = await shown( pid );
+        test( 'a colour of the small bar recolours the box', bx.length === 1 && bx[ 0 ].colour === Number( dot.dataset.colour ) && bx[ 0 ].prev === hMoved );
+        $( 'np-dup' ).click();
+        await settle();
+        bx = await shown( pid );
+        test( 'Duplicate adds a second box beside it', bx.length === 2 && bx[ 1 ].text === bx[ 0 ].text && bx[ 1 ].x === bx[ 0 ].x + 24 && document.querySelectorAll( '#np-bg .np-box:not([hidden])' ).length === 2, bx.map( ( x ) => [ x.x, x.y ] ) );
+        $( 'np-del' ).click();
+        await settle();
+        test( 'Delete takes the chosen box away', ( await shown( pid ) ).length === 1 );
+        press( '[data-tool="undo"]' );
+        await settle();
+        test( 'undo of Delete brings it back', ( await shown( pid ) ).length === 2 );
+        press( '[data-tool="undo"]' );
+        press( '[data-tool="undo"]' );
+        press( '[data-tool="undo"]' );
+        await settle();
+        bx = await shown( pid );
+        test( 'undo of Duplicate, of the colour and of the move: the box as it was', bx.length === 1 && bx[ 0 ].hlc === hEdit && ( await stored( pid ) ).shown.length === strokesBefore, bx.map( ( x ) => x.hlc ) );
+        // delete from the box's own bar, with Undo on the notice
+        press( '[data-tool="text"]' );
+        b1 = [ ...pg.boxes.values() ][ 0 ];
+        tap( pg, [ b1.x + 30, b1.top + 16 ] );
+        $( 'np-text-del' ).click();
+        await settle();
+        test( 'Delete of the box\'s bar takes the box away and offers Undo', ( await shown( pid ) ).length === 0 && pg.edit === null && ! document.querySelector( '#np-bg .np-box:not([hidden])' ) && $( 'notice' ).querySelector( 'button' )?.textContent === t( 'undo' ) && $( 'notice' ).textContent.indexOf( t( 'text_deleted' ) ) >= 0 );
+        $( 'notice' ).querySelector( 'button' ).click();
+        await settle();
+        bx = await shown( pid );
+        test( 'Undo brings the deleted box back with its text', bx.length === 1 && bx[ 0 ].hlc === hEdit && bx[ 0 ].text === VI + ' (P)' && document.querySelector( '#np-bg .np-box:not([hidden])' )?.textContent === VI + ' (P)' );
+        // the tool's strip: three sizes and the pen's colours
+        press( '[data-tool="text"]' );
+        test( 'a second tap on Text opens its strip: three sizes and the eight pen colours', !! $( 'np-strip' ) && $( 'np-strip' ).dataset.tool === 'text' && $( 'np-sizes' ).querySelectorAll( 'button' ).length === 3 && $( 'np-colours' ).querySelectorAll( 'button' ).length === 8
+          && [ ...$( 'np-sizes' ).querySelectorAll( 'button' ) ].every( ( q ) => q.offsetWidth >= 44 && q.getAttribute( 'aria-label' ) ) );
+        $( 'np-sizes' ).querySelector( '[data-size="0"]' ).click();
+        $( 'np-colours' ).querySelectorAll( 'button' )[ 1 ].click();
+        test( 'a size and a colour chosen there are for the next box', pg.dev.text.size === 0 && pg.dev.pen.colour === 1 && !! $( 'np-strip' ) );
+        escape();
+        tap( pg, [ 420, 250 ] );
+        type( pg, 'b' );
+        pg.endEdit();
+        await settle();
+        bx = await shown( pid );
+        test( 'the next box has that size and colour', bx.length === 2 && bx[ 1 ].size === 18 && bx[ 1 ].colour === 1 && bx[ 1 ].text === 'b', bx[ 1 ] );
+        // Clear page takes the boxes too; one undo brings all back
+        press( '[data-tool="eraser"]' );
+        press( '[data-tool="eraser"]' );
+        $( 'np-clear' ).click();
+        await settle();
+        test( 'Clear page takes the text boxes with the ink', ( await shown( pid ) ).length === 0 && ( await stored( pid ) ).shown.length === 0 );
+        press( '[data-tool="undo"]' );
+        await settle();
+        test( 'and one undo brings ink and boxes back', ( await shown( pid ) ).length === 2 && ( await stored( pid ) ).shown.length === strokesBefore );
+        // closed and opened again
+        await pg.close();
+        await settle();
+        const rd = await notes.readPage( pid );
+        test( 'the closed page has its boxes in the store and a thumbnail', rd.boxes.length === 2 && !! rd.thumb && rd.allBoxes.every( checkBox ), { n: rd.boxes.length, thumb: !! rd.thumb } );
+        pg = await feature.openPageOf( feature.box.part, { pageId: pid } );
+        test( 'opened again the page shows the same boxes', pg.boxes.size === 2 && [ ...document.querySelectorAll( '#np-bg .np-box:not([hidden])' ) ].map( ( q ) => q.textContent ).sort().join( '|' ) === [ VI + ' (P)', 'b' ].sort().join( '|' ) );
+        // two versions of one box (another tab changed it at the same time): both show, each with its mark
+        const cur = rd.boxes[ 0 ].hlc;
+        notes.editBox( pg.page, cur, { text: 'one' } );
+        notes.editBox( pg.page, cur, { text: 'two' } );
+        await settle();
+        pg.loadBoxes( await notes.readPage( pid ) );
+        const both = [ ...document.querySelectorAll( '#np-bg .np-box.clash' ) ];
+        test( 'two versions of a box both show, one under the other, each marked', both.length === 2 && both.every( ( q ) => q.querySelector( '.np-box-mark' )?.textContent === t( 'text_clash' ) )
+          && parseFloat( both[ 1 ].style.top ) >= parseFloat( both[ 0 ].style.top ) + both[ 0 ].offsetHeight, both.map( ( q ) => [ q.style.top, q.textContent ] ) );
+        const drop = ( await shown( pid ) ).find( ( x ) => x.text === 'two' );
+        notes.deleteBox( pg.page, drop.hlc );
+        await settle();
+        pg.loadBoxes( await notes.readPage( pid ) );
+        test( 'deleting one of the two leaves the other, with no mark', pg.boxes.size === 2 && ! document.querySelector( '#np-bg .np-box.clash' ) && ! document.querySelector( '.np-box-mark' ) );
+        press( '[data-tool="pen"]' );
+        if ( $( 'np-strip' ) ) escape();
+        draw( pg, seg( [ 500, 60 ], [ 560, 62 ], 5 ) );
+        await settle();
+        test( 'with the pen the boxes take no taps: she draws over them', pg.edit === null && ( await stored( pid ) ).shown.length === strokesBefore + 1 );
+        press( '[data-tool="undo"]' );
+        await settle();
+      }
       // -- the pages chip: the page before, the page after
       const others = notes.pagesFor( partA ).filter( ( h ) => ! h.deleted && h.id !== pid ).length;
       $( 'np-place' ).click();
       test( 'the place of the page is a button: before, after, new page', !! $( 'np-pages' ) && $( 'np-page-next' ).disabled === true && $( 'np-page-prev' ).disabled === ( others === 0 ) && !! $( 'np-page-new' ) );
       if ( others > 0 ) {
         $( 'np-page-prev' ).click();
-        await until( () => openPage() && openPage() !== pg && openPage().page.id !== pid );
+        await until( () => openPage() && openPage() !== pg && openPage().page && openPage().ink && openPage().page.id !== pid );
         const prev = openPage();
         test( 'Previous page opens the page before, without the tab', !! prev && prev.page.id !== pid && prev.index === pg.index - 1, prev && { i: prev.index } );
         $( 'np-place' ).click();
         $( 'np-page-next' ).click();
-        await until( () => openPage() && openPage().page.id === pid );
+        await until( () => openPage() && openPage().page && openPage().ink && openPage().page.id === pid );
         pg = openPage();
         test( 'Next page comes back', !! pg && pg.page.id === pid );
       } else escape();

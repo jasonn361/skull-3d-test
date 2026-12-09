@@ -8,15 +8,71 @@ import { compareHlc } from './review.js';
 import { t, fill, nameOf } from './i18n.js';
 import { notice } from './ui.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl } from './still.js';
-import { openShare, makePicture, shareFileName, shareWays } from './notes_share.js';
+import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
 export const ONE_ROW_MIN = 760; // from this window width the header and the tools share one row (the iPad upright: 810)
 const PEN_KEYS = { colours: [ 'colour_black', 'colour_blue', 'colour_red', 'colour_green', 'colour_white', 'colour_orange', 'colour_purple', 'colour_pen_pink' ], widths: [ 'width_fine', 'width_medium', 'width_bold' ] };
-const BASE_TOOLS = [ 'pen', 'highlighter', 'eraser' ], TOOLS = [ 'pen', 'highlighter', 'eraser', 'select', 'tape' ];
+const BASE_TOOLS = [ 'pen', 'highlighter', 'eraser' ], TOOLS = [ 'pen', 'highlighter', 'eraser', 'select', 'tape', 'text' ], STRIP_TOOLS = [ 'pen', 'highlighter', 'eraser', 'text' ];
 const SHAPE_KEYS = { leader: 'add_leader', line: 'shape_line', arrow: 'shape_arrow', ellipse: 'shape_ellipse', box: 'shape_box' };
 const WHITE = 4, QUICK = 4;
 const HL_KEYS = { colours: [ 'colour_yellow', 'colour_hl_green', 'colour_pink' ], widths: [ 'width_hl_narrow', 'width_hl_wide' ] };
+// ---- text boxes (the Chữ tool): three sizes in sheet px (16 at least: Safari zooms into a smaller field),
+// the pen's colours. A box is stored by the notes store (addBox, editBox, moveBox, deleteBox, restoreBox).
+export const TEXT_SIZES = [ 18, 22, 28 ];
+const TEXT_KEYS = [ 'text_small', 'text_medium', 'text_large' ];
+const TEXT_SMALL = 14, TEXT_READ = 17; // text under 14 px on the screen: the view comes closer, to 17 px
+const BOX_PAD = { x: 6, y: 4 }, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
+const BOX_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
+const ruledBg = ( bg ) => !! bg && ( bg.kind === 'lined' || bg.kind === 'grid' );
+// the height of a line: on ruled paper the rule's own step, so typed lines sit on the rules
+export const boxLine = ( size, ruled ) => ( ruled && size <= 28 ? INK.RULE_STEP : Math.round( size * 1.4 ) );
+let measure = null;
+// where the first baseline lies under the top of a line of this size (as the browser lays the line out)
+function boxBase( size, lh ) {
+  let a = size * 0.93, d = size * 0.25;
+  try {
+    if ( ! measure ) measure = document.createElement( 'canvas' ).getContext( '2d' );
+    measure.font = '400 ' + size + 'px ' + BOX_FONT;
+    const m = measure.measureText( 'Hg' );
+    if ( m.fontBoundingBoxAscent > 0 ) { a = m.fontBoundingBoxAscent; d = m.fontBoundingBoxDescent; }
+  } catch ( e ) { /* the usual shape of a font */ }
+  return ( lh - ( a + d ) ) / 2 + a;
+}
+// two versions of one box (two devices changed it at once) lie at one place: the later one is shown under the earlier
+function placeBoxes( list, heightOf ) {
+  const foot = new Map(), at = new Map();
+  for ( const b of list ) {
+    let y = b.y;
+    if ( b.clash && b.prev ) { if ( foot.has( b.prev ) ) y = Math.max( y, foot.get( b.prev ) + 12 ); foot.set( b.prev, y + heightOf( b ) ); }
+    at.set( b, y );
+  }
+  return at;
+}
+const sortBoxes = ( list ) => list.slice().sort( ( a, b ) => compareHlc( a.hlc, b.hlc ) );
+function markClashes( list ) {
+  const n = new Map();
+  for ( const b of list ) if ( b.prev ) n.set( b.prev, ( n.get( b.prev ) || 0 ) + 1 );
+  for ( const b of list ) b.clash = !! b.prev && n.get( b.prev ) > 1;
+}
+// the boxes into a picture of the page (the thumbnail, Share): under the ink, as on the page
+export function paintBoxes( c, boxes, ruled ) {
+  const list = sortBoxes( boxes.filter( ( b ) => b.hlc && b.text && b.text.trim() ) );
+  if ( ! list.length ) return;
+  markClashes( list );
+  c.save();
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  const lines = new Map();
+  for ( const b of list ) { c.font = '400 ' + b.size + 'px ' + BOX_FONT; lines.set( b, wrapText( c, b.text, Math.max( 20, b.w - 2 * BOX_PAD.x ) ) ); }
+  const at = placeBoxes( list, ( b ) => lines.get( b ).length * boxLine( b.size, ruled ) + 2 * BOX_PAD.y );
+  for ( const b of list ) {
+    const lh = boxLine( b.size, ruled ), base = boxBase( b.size, lh );
+    c.font = '400 ' + b.size + 'px ' + BOX_FONT;
+    c.fillStyle = PALETTE.pen.colours[ b.colour ] || PALETTE.pen.colours[ 0 ];
+    lines.get( b ).forEach( ( line, i ) => c.fillText( line, b.x + BOX_PAD.x, at.get( b ) + BOX_PAD.y + i * lh + base ) );
+  }
+  c.restore();
+}
 
 const $ = ( id ) => document.getElementById( id );
 export function el( tag, cls, text ) {
@@ -59,6 +115,7 @@ const ICONS = {
   plus: '<path d="M12 5.5v13M5.5 12h13"/>',
   select: '<path d="M12 5c4.4 0 8 2.5 8 5.6s-3.6 5.6-8 5.6-8-2.5-8-5.6S7.6 5 12 5z" stroke-dasharray="2.6 2.7"/><path d="M8.6 15.9c-.7 1.6.2 3.2 2 3.7"/>',
   tape: '<rect x="3.5" y="8" width="17" height="8" rx="1.5"/><path d="M8 16l3.6-8M12.6 16l3.6-8"/>',
+  text: '<path d="M5.5 7.5V5h13v2.5"/><path d="M12 5v14"/><path d="M9.2 19h5.6"/>',
   add: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
   line: '<path d="M5 19 19 5"/>',
   arrow: '<path d="M5 19 19 5"/><path d="M11.5 5H19v7.5"/>',
@@ -244,6 +301,10 @@ class NotePage {
     this.answers = false;
     this.shape = null; // the shape the next stroke will be
     this.selBar = null;
+    this.boxes = new Map(); // the text boxes shown: stamp -> { hlc, prev, x, y, w, text, colour, size, clash, el }
+    this.boxAll = new Map(); // every version seen this visit (undo brings one back)
+    this.edit = null; // the box being typed in: { box, start, ta, timer, waiting }
+    this.keepT = 0;
     this.rev = 0; // goes up with every change of the page (the prepared share picture is of one rev)
     this.off = [];
     this.opener = document.activeElement !== document.body ? document.activeElement : null;
@@ -251,7 +312,7 @@ class NotePage {
 
   async start() {
     const { app, notes, o } = this;
-    let strokes = [], marks = [], count = 0, background = { kind: 'blank' };
+    let strokes = [], marks = [], count = 0, background = { kind: 'blank' }, boxes = null;
     this.modelChanged = false;
     if ( this.isNew ) {
       const kind = o.bg;
@@ -284,6 +345,7 @@ class NotePage {
       strokes = r.strokes.map( toInk ).filter( ( s ) => s.points.length );
       marks = marksList( r.marks );
       count = r.count;
+      boxes = r;
       background = await this.backgroundOf( r );
     }
     this.count = count;
@@ -296,7 +358,8 @@ class NotePage {
     document.documentElement.classList.add( 'np-open' );
     const dev = notes.device() || {};
     this.dev = { pencil: !! dev.pencil, finger: dev.pencil ? !! dev.finger : true, tool: BASE_TOOLS.includes( dev.tool ) ? dev.tool : 'pen',
-      pen: { colour: dev.pen?.colour ?? 0, width: dev.pen?.width ?? 1 }, hl: { colour: dev.hl?.colour ?? 0, width: dev.hl?.width ?? 0 } };
+      pen: { colour: dev.pen?.colour ?? 0, width: dev.pen?.width ?? 1 }, hl: { colour: dev.hl?.colour ?? 0, width: dev.hl?.width ?? 0 },
+      text: { size: Number.isInteger( dev.text?.size ) && dev.text.size >= 0 && dev.text.size < TEXT_SIZES.length ? dev.text.size : 1 } };
     if ( this.dev.pen.colour >= PALETTE.pen.colours.length ) this.dev.pen.colour = 0;
     // black ink cannot be read on a dark still, nor white on paper: the pen starts with the one
     // that shows (for this visit; her own choice of any other colour is kept as it is)
@@ -320,10 +383,19 @@ class NotePage {
       onPencilSeen: () => this.onPencilSeen(), onFinger: ( on ) => { this.dev.finger = !! on; this.syncTools(); },
       onHistory: () => this.syncTools(), onFull: () => this.syncLines( true ),
       onTapes: () => this.syncPill(), onSelection: ( info ) => this.syncSel( info ), onShape: ( kind ) => { this.shape = kind; this.syncPill(); },
-      onDown: () => { if ( this.selBar ) this.selBar.hidden = true; },
-      decor: ( c ) => this.paintWords( c ),
+      onDown: () => { if ( this.selBar ) this.selBar.hidden = true; this.textDown = !! this.edit; if ( this.edit ) this.endEdit(); },
+      decor: ( c ) => { this.paintWords( c ); paintBoxes( c, [ ...this.boxes.values() ], this.ruled ); },
+      // the text boxes: the editor's own events, the box under a point, the boxes in a lasso, a drag, a change, undo
+      ownsEvent: ( e ) => !! ( this.edit && this.edit.ta.contains( e.target ) ),
+      boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ), boxesIn: ( inside ) => this.boxesIn( inside ),
+      onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy ) => this.onBoxDrag( list, dx, dy ),
+      onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
     } );
     if ( this.label ) this.ink.overlay( this.words() );
+    this.ruled = ruledBg( this.page.bg );
+    this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
+    this.ink.overlay( this.boxLayer );
+    if ( boxes ) this.loadBoxes( boxes );
     this.ink.setTool( { tool: 'highlighter', colour: this.dev.hl.colour, width: this.dev.hl.width }, true );
     this.ink.setTool( { tool: 'pen', colour: this.dev.pen.colour, width: this.dev.pen.width }, true );
     this.ink.setTool( { tool: this.dev.tool }, true );
@@ -437,6 +509,9 @@ class NotePage {
     tools.append( el( 'span', 'np-sep' ) );
     this.b.select = tool( tools, 'select', 'tool_select', 'select', () => this.setTool( 'select' ) );
     this.b.tape = tool( tools, 'tape', 'tool_tape', 'tape', () => this.setTool( 'tape' ) );
+    this.b.text = tool( tools, 'text', 'tool_text', 'text', () => this.setTool( 'text' ) );
+    this.b.text.setAttribute( 'aria-haspopup', 'true' );
+    this.b.text.setAttribute( 'aria-expanded', 'false' );
     tools.append( el( 'span', 'np-sep' ) );
     this.b.add = tool( tools, 'add', 'tool_add', 'add', () => this.toggleAdd() );
     this.b.add.setAttribute( 'aria-haspopup', 'true' );
@@ -492,13 +567,15 @@ class NotePage {
   syncTools() {
     const ink = this.ink, tool = ink.tool;
     for ( const id of TOOLS ) this.b[ id ].setAttribute( 'aria-pressed', String( tool === id ) );
+    this.root.classList.toggle( 'np-text-on', tool === 'text' );
     this.b.undo.disabled = ! ink.canUndo();
     this.b.redo.disabled = ! ink.canRedo();
-    // the four quick colours
-    const key = this.recent.join() + '|' + ( tool === 'pen' ? this.dev.pen.colour : - 1 );
+    // the four quick colours (the pen's; the text tool writes in the pen's colour)
+    const inked = tool === 'pen' || tool === 'text';
+    const key = this.recent.join() + '|' + ( inked ? this.dev.pen.colour : - 1 );
     if ( key !== this.dotsKey ) {
       this.dotsKey = key;
-      this.dots.replaceChildren( ...this.recent.map( ( c ) => this.colourDot( c, tool === 'pen' && this.dev.pen.colour === c, () => this.quickColour( c ) ) ) );
+      this.dots.replaceChildren( ...this.recent.map( ( c ) => this.colourDot( c, inked && this.dev.pen.colour === c, () => this.quickColour( c ) ) ) );
     }
   }
   colourDot( c, on, fn ) {
@@ -519,6 +596,7 @@ class NotePage {
   quickColour( c ) {
     this.closePopup();
     this.cancelShape();
+    if ( this.ink.tool === 'text' ) { this.setTextColour( c ); return; }
     if ( this.ink.tool !== 'pen' ) { this.dev.tool = 'pen'; this.ink.setTool( { tool: 'pen' } ); }
     this.useColour( c );
     this.ink.setTool( { colour: c } );
@@ -620,6 +698,383 @@ class NotePage {
     bar.style.top = Math.round( top ) + 'px';
   }
 
+  // ---- text boxes (the Chữ tool) ----
+  // With the tool on, a finger or mouse tap on the page opens a new box there and a tap on a box
+  // opens that box (the Pencil opens only a box that is there, so it never calls the keyboard by
+  // accident); a drag on a box moves it. She types in a plain text field (the system keyboard, every
+  // accent); the text goes to the store a second after her last key, when the field loses the focus,
+  // and at once when the page is hidden. A tap outside the field ends the typing.
+  shownBoxes() { return sortBoxes( [ ...this.boxes.values() ] ); }
+  loadBoxes( r ) {
+    for ( const b of r.allBoxes || [] ) this.boxAll.set( b.hlc, b );
+    const editing = this.edit && this.edit.box;
+    for ( const b of this.boxes.values() ) if ( b.el && b !== editing ) b.el.remove();
+    this.boxes = new Map();
+    for ( const b of r.boxes || [] ) {
+      if ( editing && editing.hlc === b.hlc ) { this.boxes.set( b.hlc, editing ); continue; }
+      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, clash: false, el: null } );
+    }
+    if ( editing && editing.hlc && ! this.boxes.has( editing.hlc ) ) this.boxes.set( editing.hlc, editing );
+    this.drawBoxes();
+  }
+  styleBox( e, b ) {
+    const lh = boxLine( b.size, this.ruled );
+    e.style.left = b.x + 'px'; e.style.fontSize = b.size + 'px'; e.style.lineHeight = lh + 'px';
+    e.style.color = PALETTE.pen.colours[ b.colour ] || PALETTE.pen.colours[ 0 ];
+  }
+  // the page's boxes as elements on the sheet (under the ink, so a highlighter and a tape lie over them)
+  drawBoxes() {
+    if ( ! this.boxLayer ) return;
+    const list = this.shownBoxes(), editing = this.edit && this.edit.box;
+    markClashes( list );
+    for ( const b of list ) {
+      if ( ! b.el ) {
+        b.el = el( 'div', 'np-box' );
+        b.el.append( el( 'span', 'np-box-text' ) );
+        this.boxLayer.insertBefore( b.el, this.edit ? this.edit.ta : null );
+      }
+      b.el.dataset.box = b.hlc;
+      b.el.firstChild.textContent = b.text;
+      this.styleBox( b.el, b );
+      b.el.style.maxWidth = b.w + 'px';
+      b.el.style.transform = '';
+      b.el.hidden = b === editing || ! b.text.trim();
+      let mark = b.el.querySelector( '.np-box-mark' );
+      if ( b.clash && ! mark ) { mark = el( 'span', 'np-box-mark', t( 'text_clash' ) ); mark.title = t( 'text_clash_hint' ); b.el.append( mark ); }
+      else if ( ! b.clash && mark ) mark.remove();
+      b.el.classList.toggle( 'clash', !! b.clash );
+    }
+    const at = placeBoxes( list, ( b ) => ( b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight ) );
+    for ( const b of list ) { b.top = at.get( b ); b.el.style.top = b.top + 'px'; if ( b === editing ) this.edit.ta.style.top = b.top + 'px'; }
+  }
+  boxRect( b ) {
+    const e = this.edit && this.edit.box === b ? this.edit.ta : b.el, top = b.top ?? b.y;
+    return [ b.x, top, b.x + ( e ? e.offsetWidth : b.w ), top + ( e ? e.offsetHeight : boxLine( b.size, this.ruled ) + 2 * BOX_PAD.y ) ];
+  }
+  boxAt( x, y ) {
+    const list = this.shownBoxes();
+    for ( let i = list.length - 1; i >= 0; i -- ) {
+      const b = list[ i ], r = this.boxRect( b ), m = 4;
+      if ( b.el && ! b.el.hidden && x >= r[ 0 ] - m && x <= r[ 2 ] + m && y >= r[ 1 ] - m && y <= r[ 3 ] + m ) return { id: b.hlc, b: r };
+    }
+    return null;
+  }
+  boxesIn( inside ) {
+    const out = [];
+    for ( const b of this.shownBoxes() ) {
+      if ( ! b.el || b.el.hidden ) continue;
+      const r = this.boxRect( b );
+      if ( inside( ( r[ 0 ] + r[ 2 ] ) / 2, ( r[ 1 ] + r[ 3 ] ) / 2 ) ) out.push( { id: b.hlc, b: r } );
+    }
+    return out;
+  }
+  // a change of the page that the store has taken: the page is stored from its first box on
+  boxStored( r ) {
+    const first = ! this.stored;
+    this.changed = true;
+    this.rev ++;
+    if ( r.box ) { this.boxAll.set( r.box.hlc, r.box ); if ( first ) this.nowStored( r.box.hlc, r.done ); }
+    r.done.then( () => { if ( ! this.closed ) this.syncLines(); } );
+    return r;
+  }
+  // the box takes the new version the store made of it
+  adopt( b, rec ) {
+    if ( b.hlc ) this.boxes.delete( b.hlc );
+    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size } );
+    this.boxes.set( b.hlc, b );
+    return b;
+  }
+  onTextTap( tap ) {
+    if ( this.closed || this.textDown ) { this.textDown = false; return; } // this tap ended the typing in a box
+    const b = tap.hit && this.boxes.get( tap.hit.id );
+    if ( b ) { this.openEdit( b ); return; }
+    if ( tap.type === 'pen' ) return; // the Pencil never opens the keyboard on an empty place
+    const sheet = this.page.sheet, size = TEXT_SIZES[ this.dev.text.size ] || TEXT_SIZES[ 1 ], lh = boxLine( size, this.ruled );
+    const x = Math.round( Math.max( 8, Math.min( tap.x - BOX_PAD.x, sheet.w - BOX_MARGIN - BOX_MIN_W ) ) );
+    let y = tap.y - BOX_PAD.y - lh / 2;
+    if ( this.ruled && lh === INK.RULE_STEP ) {
+      // on ruled paper the line she tapped in: the text sits on its rule
+      const rule = INK.RULE_TOP + Math.max( 0, Math.ceil( ( tap.y - INK.RULE_TOP ) / INK.RULE_STEP ) ) * INK.RULE_STEP;
+      y = rule - BOX_BASE - boxBase( size, lh ) - BOX_PAD.y;
+    }
+    y = Math.round( Math.max( 0, Math.min( y, sheet.h - lh - 2 * BOX_PAD.y ) ) * 4 ) / 4;
+    const box = { hlc: null, prev: null, x, y, w: Math.max( BOX_MIN_W, Math.round( sheet.w - BOX_MARGIN - x ) ), text: '', colour: this.dev.pen.colour, size, clash: false, el: null };
+    // a page that is stored takes the box at once; a new page is stored by her first letter (a page
+    // she never wrote on leaves nothing behind)
+    if ( this.stored ) this.makeBox( box );
+    this.openEdit( box );
+  }
+  makeBox( b ) {
+    const r = this.boxStored( this.notes.addBox( this.page, { x: b.x, y: b.y, w: b.w, text: '', colour: b.colour, size: b.size } ) );
+    this.adopt( b, r.box );
+  }
+  openEdit( b ) {
+    if ( this.edit ) this.endEdit();
+    this.closePopup();
+    this.cancelShape();
+    const ta = el( 'textarea', 'np-box np-box-edit' );
+    ta.rows = 1; ta.maxLength = BOX_MAX_TEXT; ta.value = b.text;
+    ta.setAttribute( 'aria-label', t( 'text_box' ) );
+    ta.placeholder = t( 'text_placeholder' );
+    ta.spellcheck = false; ta.setAttribute( 'autocapitalize', 'sentences' ); ta.setAttribute( 'autocorrect', 'off' ); ta.setAttribute( 'enterkeyhint', 'enter' );
+    const edit = this.edit = { box: b, start: b.hlc && b.text.trim() ? b.hlc : null, ta, timer: null, waiting: false };
+    this.styleBox( ta, b );
+    ta.style.top = ( b.top ?? b.y ) + 'px'; ta.style.width = b.w + 'px';
+    this.boxLayer.append( ta );
+    if ( b.el ) b.el.hidden = true;
+    ta.addEventListener( 'input', () => {
+      if ( this.edit !== edit ) return;
+      if ( ! b.hlc && ta.value ) this.makeBox( b );
+      edit.waiting = true;
+      clearTimeout( edit.timer );
+      edit.timer = setTimeout( () => this.saveEdit(), 1000 );
+      this.growEdit();
+    } );
+    ta.addEventListener( 'blur', () => {
+      if ( this.edit !== edit ) return;
+      this.saveEdit();
+      setTimeout( () => {
+        if ( this.edit !== edit ) return;
+        if ( performance.now() < this.keepT ) { ta.focus( { preventScroll: true } ); return; } // a size or a colour was tapped
+        if ( document.activeElement !== ta && document.hasFocus() ) this.endEdit();
+      }, 0 );
+    } );
+    this.textBar();
+    this.growEdit();
+    this.viewCloser();
+    try { ta.focus(); ta.setSelectionRange( ta.value.length, ta.value.length ); } catch ( e ) { /* the field shows; a tap in it takes the focus */ }
+    this.syncTools();
+  }
+  growEdit() {
+    const e = this.edit;
+    if ( ! e ) return;
+    e.ta.style.height = 'auto';
+    e.ta.style.height = ( e.ta.scrollHeight + 2 ) + 'px';
+    if ( e.box.clash ) this.drawBoxes();
+    this.placeTextBar();
+  }
+  // the text she has typed goes to the store (a new version of the box)
+  saveEdit() {
+    const e = this.edit;
+    if ( ! e ) return;
+    clearTimeout( e.timer );
+    e.timer = null;
+    e.waiting = false;
+    const b = e.box, text = e.ta.value;
+    if ( ! b.hlc ) { if ( ! text ) return; this.makeBox( b ); }
+    if ( text.normalize( 'NFC' ) === b.text ) return;
+    this.adopt( b, this.boxStored( this.notes.editBox( this.page, b.hlc, { text } ) ).box );
+  }
+  // a size or a colour for the box being typed in
+  changeEdit( fields ) {
+    const e = this.edit;
+    if ( ! e ) return;
+    const b = e.box;
+    // on ruled paper a new size keeps the text on its rule
+    if ( fields.size && this.ruled ) fields = { ...fields, y: Math.max( 0, Math.round( ( b.y + boxBase( b.size, boxLine( b.size, true ) ) - boxBase( fields.size, boxLine( fields.size, true ) ) ) * 4 ) / 4 ) };
+    if ( b.hlc ) { clearTimeout( e.timer ); e.timer = null; e.waiting = false; this.adopt( b, this.boxStored( this.notes.editBox( this.page, b.hlc, { text: e.ta.value, ...fields } ) ).box ); }
+    else Object.assign( b, fields );
+    this.styleBox( e.ta, b );
+    b.top = b.y;
+    e.ta.style.top = b.y + 'px';
+    this.growEdit();
+    if ( b.clash ) this.drawBoxes();
+    this.viewCloser();
+  }
+  endEdit() {
+    const e = this.edit;
+    if ( ! e ) return;
+    this.saveEdit();
+    this.edit = null;
+    const b = e.box, had = document.activeElement === e.ta;
+    e.ta.remove();
+    if ( this.textBarEl ) { this.textBarEl.remove(); this.textBarEl = null; }
+    if ( b.hlc && ! b.text.trim() ) {
+      // nothing in it: the box goes (one that had text before: a step that undo takes back)
+      this.boxStored( this.notes.deleteBox( this.page, b.hlc ) );
+      this.boxes.delete( b.hlc );
+      if ( b.el ) b.el.remove();
+      if ( e.start ) this.ink.boxAction( { on: [], off: [ e.start ] } );
+    } else if ( b.hlc && b.hlc !== e.start ) this.ink.boxAction( { on: [ b.hlc ], off: e.start ? [ e.start ] : [] } );
+    this.drawBoxes();
+    this.viewBack( e );
+    if ( had && ! this.closed ) this.root.focus( { preventScroll: true } );
+    // Safari moves the window up for the keyboard: back to its place
+    try { if ( window.scrollY || window.scrollX ) window.scrollTo( 0, 0 ); } catch ( err ) { /* stays */ }
+    if ( ! this.closed ) this.syncTools();
+  }
+  // a page shown small (the laptop, the iPad on its side): the view comes closer while she types,
+  // about the box, and goes back when she is done (unless she moved it herself meanwhile)
+  viewCloser() {
+    const e = this.edit;
+    if ( ! e || e.view ) return;
+    const v = this.ink.getView(), size = e.box.size;
+    if ( size * v.scale >= TEXT_SMALL ) return;
+    const k = Math.min( v.max, TEXT_READ / size ) / v.scale;
+    if ( k < 1.05 ) return;
+    const r = e.ta.getBoundingClientRect(), h = this.area.getBoundingClientRect();
+    this.ink.zoomAt( k, r.left - h.left + 12, r.top - h.top + r.height / 2 );
+    this.ink.settleView();
+    const z = this.ink.getView();
+    e.view = { back: v, at: [ z.scale, z.ox, z.oy ] };
+    requestAnimationFrame( () => requestAnimationFrame( () => this.placeTextBar() ) );
+  }
+  viewBack( e ) {
+    if ( ! e.view || this.closed ) return;
+    const z = this.ink.getView(), a = e.view.at;
+    if ( Math.abs( z.scale - a[ 0 ] ) < 1e-6 && Math.abs( z.ox - a[ 1 ] ) < 0.5 && Math.abs( z.oy - a[ 2 ] ) < 0.5 ) this.ink.setView( e.view.back );
+  }
+  deleteEdit() {
+    const e = this.edit;
+    if ( ! e ) return;
+    this.saveEdit();
+    this.edit = null;
+    const b = e.box;
+    e.ta.remove();
+    if ( this.textBarEl ) { this.textBarEl.remove(); this.textBarEl = null; }
+    if ( b.el ) b.el.remove();
+    if ( b.hlc ) {
+      this.boxStored( this.notes.deleteBox( this.page, b.hlc ) );
+      this.boxes.delete( b.hlc );
+      const off = b.text.trim() ? b.hlc : e.start;
+      if ( off ) {
+        const act = { on: [], off: [ off ] };
+        this.ink.boxAction( act );
+        notice( t( 'text_deleted' ), 6000, { label: t( 'undo' ), fn: () => {
+          notice( '', 1 );
+          const done = this.ink.hist.done;
+          if ( ! this.closed && done.length && done[ done.length - 1 ].box === act ) { this.ink.undo(); this.syncTools(); }
+        } } );
+      }
+    }
+    this.drawBoxes();
+    this.viewBack( e );
+    this.root.focus( { preventScroll: true } );
+    try { if ( window.scrollY || window.scrollX ) window.scrollTo( 0, 0 ); } catch ( err ) { /* stays */ }
+    this.syncTools();
+  }
+  // the three sizes (in the tool's strip, and in the small bar over the box being typed in)
+  sizeGroup( id ) {
+    const g = el( 'div', 'np-strip-group np-sizes' );
+    g.id = id;
+    g.setAttribute( 'role', 'group' );
+    g.setAttribute( 'aria-label', t( 'text_size' ) );
+    TEXT_SIZES.forEach( ( px, i ) => {
+      const b = button( 'np-choice', t( TEXT_KEYS[ i ] ) );
+      b.dataset.size = String( i );
+      const a = el( 'span', 'np-size-a', 'A' );
+      a.style.fontSize = [ 14, 18, 23 ][ i ] + 'px';
+      b.append( a );
+      b.addEventListener( 'click', () => this.setTextSize( i ) );
+      g.append( b );
+    } );
+    this.syncSizes( g );
+    return g;
+  }
+  syncSizes( host ) {
+    const i = this.edit ? TEXT_SIZES.indexOf( this.edit.box.size ) : this.dev.text.size;
+    for ( const b of ( host || this.root ).querySelectorAll( '[data-size]' ) ) b.setAttribute( 'aria-pressed', String( Number( b.dataset.size ) === i ) );
+  }
+  setTextSize( i ) {
+    this.dev.text.size = i;
+    this.saveDevice();
+    if ( this.edit && this.edit.box.size !== TEXT_SIZES[ i ] ) this.changeEdit( { size: TEXT_SIZES[ i ] } );
+    this.syncSizes();
+  }
+  setTextColour( c ) {
+    this.useColour( c );
+    this.ink.setTool( { colour: c } );
+    this.saveDevice();
+    if ( this.edit && this.edit.box.colour !== c ) this.changeEdit( { colour: c } );
+    this.syncTools();
+  }
+  textBar() {
+    const bar = this.textBarEl = el( 'div', 'np-pop' );
+    bar.id = 'np-text-bar';
+    bar.setAttribute( 'role', 'toolbar' );
+    bar.setAttribute( 'aria-label', t( 'tool_text' ) );
+    const del = button( 'np-sel-btn danger' );
+    del.id = 'np-text-del';
+    del.append( icon( 'trash', 18 ), el( 'span', null, t( 'sel_delete' ) ) );
+    del.addEventListener( 'click', () => this.deleteEdit() );
+    bar.append( this.sizeGroup( 'np-text-sizes' ), el( 'span', 'np-sep' ), del );
+    this.keepFocus( bar );
+    this.wrap.append( bar );
+  }
+  // a tap on these keeps the typing open (the field keeps the focus and the keyboard)
+  keepFocus( box ) {
+    box.addEventListener( 'mousedown', ( e ) => { if ( this.edit ) e.preventDefault(); } );
+    box.addEventListener( 'pointerdown', () => { if ( this.edit ) this.keepT = performance.now() + 600; } );
+  }
+  placeTextBar() {
+    const bar = this.textBarEl, e = this.edit;
+    if ( ! bar || ! e ) return;
+    const w = this.wrap.getBoundingClientRect(), r = e.ta.getBoundingClientRect(), bw = bar.offsetWidth, bh = bar.offsetHeight;
+    const left = Math.max( 8, Math.min( r.left - w.left, w.width - bw - 8 ) );
+    let top = r.top - w.top - bh - 10;
+    if ( top < 8 ) top = r.bottom - w.top + 10;
+    bar.style.left = Math.round( left ) + 'px';
+    bar.style.top = Math.round( Math.max( 8, Math.min( top, w.height - bh - 8 ) ) ) + 'px';
+  }
+  // ink.js asks: the boxes follow a drag (the lasso's or the text tool's) ...
+  onBoxDrag( list, dx, dy ) {
+    for ( const h of list ) { const b = this.boxes.get( h.id ); if ( b && b.el ) b.el.style.transform = dx || dy ? 'translate(' + dx + 'px,' + dy + 'px)' : ''; }
+  }
+  // ... and are changed with the chosen strokes. Answers { boxes: the boxes now chosen, act: the undo step } or null.
+  onBoxOp( op, list, a, b ) {
+    if ( this.edit ) this.endEdit();
+    const mine = ( op === 'clear' ? this.shownBoxes() : ( list || [] ).map( ( h ) => this.boxes.get( h.id ) ) ).filter( Boolean );
+    if ( ! mine.length ) return null;
+    const notes = this.notes, page = this.page, on = [], off = [], now = [];
+    if ( op === 'move' || op === 'drag' ) {
+      for ( const x of mine ) {
+        let ny = x.y + b;
+        const lh = boxLine( x.size, this.ruled );
+        if ( op === 'drag' && this.ruled && lh === INK.RULE_STEP ) {
+          // moved alone on ruled paper: its lines sit on the rules again
+          const base = ny + BOX_PAD.y + boxBase( x.size, lh ) + BOX_BASE;
+          ny += INK.RULE_TOP + Math.max( 0, Math.round( ( base - INK.RULE_TOP ) / INK.RULE_STEP ) ) * INK.RULE_STEP - base;
+        }
+        off.push( x.hlc );
+        this.adopt( x, this.boxStored( notes.moveBox( page, x.hlc, Math.max( 0, x.x + a ), Math.max( 0, Math.round( ny * 4 ) / 4 ) ) ).box );
+        on.push( x.hlc ); now.push( x );
+      }
+    } else if ( op === 'recolour' ) {
+      for ( const x of mine ) {
+        if ( x.colour !== a ) { off.push( x.hlc ); this.adopt( x, this.boxStored( notes.editBox( page, x.hlc, { colour: a } ) ).box ); on.push( x.hlc ); }
+        now.push( x );
+      }
+      if ( ! on.length ) return null;
+    } else if ( op === 'duplicate' ) {
+      for ( const x of mine ) {
+        const r = this.boxStored( notes.addBox( page, { x: Math.max( 0, x.x + a ), y: Math.max( 0, x.y + b ), w: x.w, text: x.text, colour: x.colour, size: x.size } ) );
+        const copy = this.adopt( { hlc: null, clash: false, el: null }, r.box );
+        on.push( copy.hlc ); now.push( copy );
+      }
+    } else if ( op === 'delete' || op === 'clear' ) {
+      for ( const x of mine ) { this.boxStored( notes.deleteBox( page, x.hlc ) ); this.boxes.delete( x.hlc ); if ( x.el ) x.el.remove(); off.push( x.hlc ); }
+    } else return null;
+    this.drawBoxes();
+    return { boxes: now.map( ( x ) => ( { id: x.hlc, b: this.boxRect( x ) } ) ), act: { on, off } };
+  }
+  // undo (and redo) of a step with boxes: act.on were shown by the step, act.off hidden by it
+  onBoxAct( act, undo ) {
+    if ( this.edit ) this.endEdit();
+    const hide = undo ? act.on : act.off, show = undo ? act.off : act.on;
+    for ( const h of hide ) {
+      const x = this.boxes.get( h );
+      this.boxStored( this.notes.deleteBox( this.page, h ) );
+      if ( x ) { this.boxes.delete( h ); if ( x.el ) x.el.remove(); }
+    }
+    for ( const h of show ) {
+      const r = this.boxAll.get( h );
+      if ( ! r ) continue;
+      this.boxStored( this.notes.restoreBox( this.page, h ) );
+      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, clash: false, el: null } );
+    }
+    this.drawBoxes();
+  }
+
   // the quiet lines under the header (2.5, 2.13, 4.7)
   syncLines( full ) {
     const st = this.notes.status(), rows = [];
@@ -641,8 +1096,21 @@ class NotePage {
       if ( e.key !== 'Escape' ) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      if ( this.popup ) this.closePopup( true ); else this.close();
+      if ( this.popup ) this.closePopup( ! this.edit ); else if ( this.edit ) this.endEdit(); else this.close();
     }, true );
+    // a tap outside the box being typed in ends the typing (a tap on the page itself: the ink's own
+    // pointerdown does it); the sizes, the colours and the tool's own button keep it open
+    on( document, 'pointerdown', ( e ) => {
+      if ( ! this.edit || ! e.target || ! e.target.closest ) return;
+      if ( e.target.closest( '#np-text-bar, #np-dots, #np-strip[data-tool="text"], .np-tool[data-tool="text"]' ) ) { this.keepT = performance.now() + 600; return; }
+      if ( ! this.area.contains( e.target ) ) this.endEdit();
+    }, true );
+    // the focus did not reach the field inside the tap (an older Safari): the click that follows gives it
+    on( this.area, 'click', () => { const e = this.edit; if ( e && document.activeElement !== e.ta ) { try { e.ta.focus(); } catch ( err ) { /* stays */ } } } );
+    // the page goes to the back or away: the text still waiting is stored before that, in this same turn
+    on( document, 'visibilitychange', () => { if ( document.hidden ) this.saveEdit(); } );
+    on( window, 'pagehide', () => this.saveEdit() );
+    for ( const x of [ this.dots, this.b.text ] ) on( x, 'mousedown', ( e ) => { if ( this.edit ) e.preventDefault(); } );
     // a tap outside an open strip, menu or panel closes it
     on( document, 'pointerdown', ( e ) => {
       const p = this.popup;
@@ -651,7 +1119,7 @@ class NotePage {
     on( window, 'keydown', ( e ) => this.trapTab( e ), true );
     on( window, 'resize', () => this.closePopup() );
     // the selection's bar steps aside while she draws or moves, and comes back where the selection is
-    const again = () => requestAnimationFrame( () => { if ( ! this.closed ) this.syncSel( this.ink.selectionInfo() ); } );
+    const again = () => requestAnimationFrame( () => { if ( ! this.closed ) { this.syncSel( this.ink.selectionInfo() ); this.placeTextBar(); } } );
     on( this.area, 'pointerup', again );
     on( this.area, 'pointercancel', again );
     this.off.push( this.notes.onChange( ( m ) => this.onStoreChange( m ) ) );
@@ -665,19 +1133,22 @@ class NotePage {
     this.rev ++;
     this.lastStamp = s.hlc;
     const p = this.notes.writeStroke( this.page, rec );
-    if ( first ) {
-      this.stored = true;
-      this.page.created = s.hlc;
-      this.syncHead();
-      this.o.onChange?.();
-      // the still of a view page: its own write, after the first stroke is stored
-      if ( this.still ) {
-        const still = this.still;
-        p.then( () => this.notes.writeStill( this.page.id, { w: still.w, h: still.h, model: this.page.bg.model, jpeg: dataUrlBytes( still.url ) } ) );
-      }
+    if ( first ) this.nowStored( s.hlc, p );
+    p.then( () => { if ( ! this.closed ) this.syncLines(); } );
+  }
+  // the page's first stroke or text box stores the page; p: that write
+  nowStored( hlc, p ) {
+    this.stored = true;
+    this.page.created = hlc;
+    this.syncHead();
+    this.o.onChange?.();
+    // the still of a view page: its own write, after the first stroke is stored
+    if ( this.still ) {
+      const still = this.still;
+      p.then( () => this.notes.writeStill( this.page.id, { w: still.w, h: still.h, model: this.page.bg.model, jpeg: dataUrlBytes( still.url ) } ) );
     }
     // the new page is in livePages() only once its header is written: the place (i / n) again then
-    p.then( () => { if ( ! this.closed ) { if ( first ) this.syncHead(); this.syncLines(); } else if ( first ) this.o.onChange?.(); } );
+    p.then( () => { if ( ! this.closed ) this.syncHead(); else this.o.onChange?.(); } );
   }
   onMarks( ms ) {
     if ( ! this.stored ) return;
@@ -703,18 +1174,20 @@ class NotePage {
       if ( this.closed ) return;
       this.rev ++;
       this.ink.setStrokes( r.strokes.map( toInk ).filter( ( s ) => s.points.length ), marksList( r.marks ) );
+      this.loadBoxes( r );
       this.count = r.count;
       this.syncLines();
     } );
   }
   saveDevice() {
     const d = this.dev;
-    this.notes.writeDevice( { pencil: d.pencil, finger: d.finger, tool: BASE_TOOLS.includes( d.tool ) ? d.tool : 'pen', pen: { ...d.pen }, hl: { ...d.hl }, recent: this.recent.slice() } );
+    this.notes.writeDevice( { pencil: d.pencil, finger: d.finger, tool: BASE_TOOLS.includes( d.tool ) ? d.tool : 'pen', pen: { ...d.pen }, hl: { ...d.hl }, text: { ...d.text }, recent: this.recent.slice() } );
   }
 
   setTool( id ) {
     // a second tap on the tool in use: its strip (widths and colours; the eraser's Clear page)
-    if ( this.ink.tool === id && BASE_TOOLS.includes( id ) ) { this.toggleStrip( id ); return; }
+    if ( this.ink.tool === id && STRIP_TOOLS.includes( id ) ) { this.toggleStrip( id ); return; }
+    if ( this.edit ) this.endEdit();
     this.closePopup();
     this.cancelShape();
     this.dev.tool = id;
@@ -743,6 +1216,7 @@ class NotePage {
   // a panel placed just under its button, kept inside the window
   popupAt( anchor, box, kind, close ) {
     this.closePopup();
+    if ( this.edit && anchor !== this.b.text ) this.endEdit();
     this.ink.flush();
     box.classList.add( 'np-pop' );
     this.root.append( box );
@@ -770,13 +1244,13 @@ class NotePage {
       const b = button( 'np-row danger' );
       b.id = 'np-clear';
       b.append( icon( 'trash', 20 ), el( 'span', null, t( 'clear_page' ) ) );
-      b.disabled = ! this.ink.recs.some( ( r ) => ! r.erased );
+      b.disabled = ! this.ink.recs.some( ( r ) => ! r.erased ) && ! this.boxes.size;
       b.addEventListener( 'click', () => { this.closePopup( true ); this.ink.clearAll(); this.syncTools(); } );
       strip.append( b );
       this.popupAt( anchor, strip, 'centre' );
       return;
     }
-    const hl = id === 'highlighter', tab = hl ? PALETTE.highlighter : PALETTE.pen, keys = hl ? HL_KEYS : PEN_KEYS, sel = hl ? this.dev.hl : this.dev.pen;
+    const hl = id === 'highlighter', text = id === 'text', tab = hl ? PALETTE.highlighter : PALETTE.pen, keys = hl ? HL_KEYS : PEN_KEYS, sel = hl ? this.dev.hl : this.dev.pen;
     const group = ( what, gid ) => {
       const g = el( 'div', 'np-strip-group' );
       g.id = gid;
@@ -798,18 +1272,21 @@ class NotePage {
         }
         // the strip stays open: a width and a colour in one visit
         b.addEventListener( 'click', () => {
+          [ ...g.children ].forEach( ( x, j ) => x.setAttribute( 'aria-pressed', String( j === i ) ) );
+          if ( text ) { this.setTextColour( i ); return; }
           sel[ what ] = i;
           if ( what === 'colour' && ! hl ) this.useColour( i );
           this.ink.setTool( what === 'colour' ? { colour: i } : { width: i } );
           this.saveDevice();
-          [ ...g.children ].forEach( ( x, j ) => x.setAttribute( 'aria-pressed', String( j === i ) ) );
           this.syncTools();
         } );
         g.append( b );
       } );
       return g;
     };
-    strip.append( group( 'width', 'np-widths' ), el( 'span', 'np-sep' ), group( 'colour', 'np-colours' ) );
+    // the text tool: its three sizes, and the pen's colours (it writes in the pen's colour)
+    strip.append( text ? this.sizeGroup( 'np-sizes' ) : group( 'width', 'np-widths' ), el( 'span', 'np-sep' ), group( 'colour', 'np-colours' ) );
+    if ( text ) this.keepFocus( strip );
     this.popupAt( anchor, strip, 'centre' );
   }
   menuRow( menu, key, ico, fn, cls ) {
@@ -989,6 +1466,7 @@ class NotePage {
   // ---- leaving: the open stroke is stored, the thumbnail made, the canvases let go, the 3D view back ----
   async close() {
     if ( this.closed ) return;
+    if ( this.edit ) this.endEdit();
     this.closed = true;
     this.closePopup();
     if ( this.selBar ) { this.selBar.remove(); this.selBar = null; }
@@ -1040,7 +1518,8 @@ export async function makeThumb( notes, pageId ) {
   let ink = null, url = null;
   try {
     ink = new Ink( host, { sheet: r.header.sheet, strokes: r.strokes.map( toInk ).filter( ( s ) => s.points.length ), marks: marksList( r.marks ),
-      count: r.count, stamp: () => notes.stamp(), background: { kind: kind === 'lined' || kind === 'grid' ? kind : 'blank' }, pencilSeen: true, finger: false } );
+      count: r.count, stamp: () => notes.stamp(), background: { kind: kind === 'lined' || kind === 'grid' ? kind : 'blank' }, pencilSeen: true, finger: false,
+      decor: ( c ) => paintBoxes( c, r.boxes || [], ruledBg( r.header.bg ) ) } );
     url = ink.snapshot( 480, 'image/jpeg', 0.8 );
   } catch ( e ) { url = null; } finally { try { if ( ink ) { ink.o.onFinger = null; ink.release(); } } catch ( e ) { /* gone */ } }
   if ( ! url || url.indexOf( 'data:image/jpeg' ) !== 0 ) return null;

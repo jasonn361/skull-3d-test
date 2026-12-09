@@ -174,6 +174,13 @@ function boxOf(recs) {
   return [x0, y0, x1, y1];
 }
 
+// the box round the chosen strokes and text boxes
+function selBox(recs, boxes) {
+  const b = recs.length ? boxOf(recs) : [1e9, 1e9, -1e9, -1e9];
+  for (const x of boxes || []) { if (x.b[0] < b[0]) b[0] = x.b[0]; if (x.b[1] < b[1]) b[1] = x.b[1]; if (x.b[2] > b[2]) b[2] = x.b[2]; if (x.b[3] > b[3]) b[3] = x.b[3]; }
+  return b;
+}
+
 // ---------- per visit state: canvases are made once and reused (3.10, DT22) ----------
 const V = { press: { pen: false, mouse: false, touch: false }, ink: null, live: null, bg: null, bgImg: null,
   short: null, shortLive: 0, active: null };
@@ -446,6 +453,7 @@ export class Ink {
   panBy(dx, dy) { this.view.ox += dx; this.view.oy += dy; this._clamp(this.view); this.cssDirty = true; this._sched(); }
   fitView() { this.view = { s: this.fit, ox: 0, oy: 0 }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }
   settleView() { this.redrawDue = true; this._sched(); }   // ask for the full redraw after a script-driven move
+  setView(v) { this.view = { s: v.scale, ox: v.ox, oy: v.oy }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }   // a view of getView() again
   _applyTransform() {
     const v = shared(), a = this.view, b = this.base;
     const k = a.s / b.s, tx = a.ox - b.ox * k, ty = a.oy - b.oy * k;
@@ -692,9 +700,10 @@ export class Ink {
 
   // ----- input: Pointer Events (3.1 to 3.4) -----
   _time(e) { return e && e.timeStamp != null ? e.timeStamp : performance.now(); }
+  _own(e) { return !!(this.o.ownsEvent && e && e.target && this.o.ownsEvent(e)); }   // a text box being typed in
   _touchPrevent(e) {
     const l = e.changedTouches;
-    if (!l) return;
+    if (!l || this._own(e)) return;
     for (let i = 0; i < l.length; i++) if (l[i].touchType === 'stylus') { e.preventDefault(); return; }
   }
   _key(e) {
@@ -711,6 +720,7 @@ export class Ink {
   _live() { return [...this.ptr.values()].filter(p => p.type === 'touch' && (p.role === 'free' || p.role === 'draw')); }
 
   _down(e) {
+    if (this._own(e)) return;
     if (this.o.onDown) this.o.onDown(e);
     const t = this._time(e), type = e.pointerType || 'mouse';
     const r = this.host.getBoundingClientRect(); this.rl = r.left; this.rt = r.top;
@@ -745,7 +755,7 @@ export class Ink {
   _beginStroke(rec, e, t, resume) {
     const eraser = this.tool === 'eraser';
     const idle = rec.type === 'touch' ? 'free' : 'none';
-    if (this.tool === 'select' || this.tool === 'tape') return this._beginTool(rec, e, t);
+    if (this.tool === 'select' || this.tool === 'tape' || this.tool === 'text') return this._beginTool(rec, e, t);
     if (!eraser && this.count >= K.MAX_STROKES) { rec.role = idle; if (!resume && this.o.onFull) this.o.onFull(); return false; }
     const [x, y] = this._toSheet(e.clientX, e.clientY);
     if (!this._inSheet(x, y)) { rec.role = idle; return false; }
@@ -938,7 +948,7 @@ export class Ink {
       else rec.role = 'ignored';
       return;
     }
-    if (this.finger) this._beginStroke(rec, e, t, false);          // stays 'free' when nothing starts
+    if (this.finger || this.tool === 'text') this._beginStroke(rec, e, t, false);   // stays 'free' when nothing starts; a finger always works the text tool
   }
   _touchMove(rec, e, t) {
     if (this.gest && (rec.id === this.gest.a || rec.id === this.gest.b)) return this._gestMove(rec);
@@ -967,6 +977,7 @@ export class Ink {
     const st = this.st; this.st = null;
     if (st && st.kind === 'erase') for (const r of st.hits) r.tmp = false;
     if (st && st.kind === 'move') { for (const r of st.recs) r.tmp = false; this.redrawDue = true; this._sched(); }
+    if (st && st.armed && this.o.onBoxDrag) { const bs = st.kind === 'text' ? (st.hit ? [st.hit] : []) : st.boxes || []; if (bs.length) this.o.onBoxDrag(bs, 0, 0); }
     const lx = this.lx; if (lx) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height); }
     shared().live.style.opacity = '1';
     this._applyTransform();
@@ -1110,6 +1121,8 @@ export class Ink {
     h.redo.length = 0;
     if (this.o.onHistory) this.o.onHistory(this.historyState());
   }
+  // a step of the host's own (a text box added, changed or taken away): one action of the same list
+  boxAction(act) { this._action({ type: 'box', hlcs: [], box: act }); }
   historyState() { return { undo: this.hist.done.length, redo: this.hist.redo.length }; }
   canUndo() { return this.hist.done.length > 0; }
   canRedo() { return this.hist.redo.length > 0; }
@@ -1127,6 +1140,7 @@ export class Ink {
     const ms = [];
     for (const part of a.parts || [a]) for (const id of part.hlcs) if (this.byId.has(id)) ms.push(this._mark(id, part.undoDel));
     this._giveMarks(ms);
+    if (a.box && this.o.onBoxAct) this.o.onBoxAct(a.box, true);
     this.hist.redo.push(a);
     this.redrawDue = true; this._sched();
     if (this.o.onHistory) this.o.onHistory(this.historyState());
@@ -1140,6 +1154,7 @@ export class Ink {
     const ms = [];
     for (const part of a.parts || [a]) for (const id of part.hlcs) if (this.byId.has(id)) ms.push(this._mark(id, !part.undoDel));
     this._giveMarks(ms);
+    if (a.box && this.o.onBoxAct) this.o.onBoxAct(a.box, false);
     this.hist.done.push(a);
     this.redrawDue = true; this._sched();
     if (this.o.onHistory) this.o.onHistory(this.historyState());
@@ -1367,11 +1382,14 @@ export class Ink {
       return false;
     }
     rec.role = 'draw'; rec.resume = false;
-    const st = this.st = { kind: this.tool === 'tape' ? 'tape' : 'lasso', pid: rec.id, type: rec.type, t0: t, lastEv: t, n: 0, s: this.view.s,
-      hits: [], resolved: rec.type !== 'touch', dx: 0, dy: 0, recs: null, armed: false };
+    const st = this.st = { kind: this.tool === 'tape' ? 'tape' : this.tool === 'text' ? 'text' : 'lasso', pid: rec.id, type: rec.type, t0: t, lastEv: t, n: 0, s: this.view.s,
+      hits: [], resolved: rec.type !== 'touch', dx: 0, dy: 0, recs: null, boxes: [], armed: false };
+    // the text tool: a tap is the host's (a new box, or the box under it to edit); a drag that
+    // starts on a box moves that box. The box under the point: { id, b: [x0, y0, x1, y1] } or null.
+    if (st.kind === 'text') st.hit = (this.o.boxAt && this.o.boxAt(x, y)) || null;
     if (st.kind === 'lasso' && this.selection) {
       const b = this.selection.box, m = 12 / this.view.s;
-      if (x >= b[0] - m && x <= b[2] + m && y >= b[1] - m && y <= b[3] + m) { st.kind = 'move'; st.recs = this.selection.recs.slice(); st.box = b.slice(); }
+      if (x >= b[0] - m && x <= b[2] + m && y >= b[1] - m && y <= b[3] + m) { st.kind = 'move'; st.recs = this.selection.recs.slice(); st.boxes = (this.selection.boxes || []).slice(); st.box = b.slice(); }
       else this.clearSelection();
     }
     this._liveUnder(false);
@@ -1390,6 +1408,15 @@ export class Ink {
     if (!lx || !st.dirty) return;
     st.dirty = false;
     const n = st.n, x0 = this.rx[0], y0 = this.ry[0], x1 = this.rx[n - 1], y1 = this.ry[n - 1], v = this.view;
+    if (st.kind === 'text') {
+      const h = st.hit;
+      if (!h) return;
+      if (!st.armed) { if (Math.hypot(x1 - x0, y1 - y0) * v.s < K.TAP_PX) return; st.armed = true; }
+      st.dx = clamp(x1 - x0, Math.min(0, -h.b[0]), Math.max(0, this.sheet.w - h.b[2]));
+      st.dy = clamp(y1 - y0, Math.min(0, -h.b[1]), Math.max(0, this.sheet.h - h.b[3]));
+      if (this.o.onBoxDrag) this.o.onBoxDrag([h], st.dx, st.dy);
+      return;
+    }
     if (st.kind === 'move') {
       let dx = x1 - x0, dy = y1 - y0;
       if (!st.armed) {
@@ -1405,6 +1432,7 @@ export class Ink {
       st.dx = clamp(dx, Math.min(0, -b[0]), Math.max(0, this.sheet.w - b[2]));
       st.dy = clamp(dy, Math.min(0, -b[1]), Math.max(0, this.sheet.h - b[3]));
       this._applyTransform();
+      if (st.boxes.length && this.o.onBoxDrag) this.o.onBoxDrag(st.boxes, st.dx, st.dy);   // the chosen text boxes ride along
       return;
     }
     this._clearLive();
@@ -1430,15 +1458,29 @@ export class Ink {
       this.rx[st.n] = x; this.ry[st.n] = y; this.rp[st.n] = 0.5; st.n++;
     }
     const n = st.n, x0 = this.rx[0], y0 = this.ry[0], x1 = this.rx[n - 1], y1 = this.ry[n - 1];
+    if (st.kind === 'text') {
+      const h = st.hit;
+      if (reason !== 'up') { if (h && st.armed && this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0); return; }
+      st.dirty = true; this._toolFrame(st);
+      if (st.armed) {
+        const dx = q4(st.dx), dy = q4(st.dy);
+        const m = (dx || dy) && this.o.onBoxOp ? this.o.onBoxOp('drag', [h], dx, dy) : null;
+        if (m) this._action({ type: 'box', hlcs: [], box: m.act });
+        else if (this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0);
+      } else if (Math.hypot(x1 - x0, y1 - y0) * st.s < K.TAP_PX && this.o.onTextTap) this.o.onTextTap({ x: x0, y: y0, type: st.type, hit: h });
+      return;
+    }
     if (st.kind === 'move') {
       st.dirty = true; this._toolFrame(st);                 // the last place (and a move quicker than a frame)
       if (st.armed) {
         const dx = q4(st.dx), dy = q4(st.dy);
         for (const r of st.recs) r.tmp = false;
         if (dx || dy) {
-          const fresh = this._replace(st.recs, s => ({ ...s, points: s.points.map(p => ({ x: p.x + dx, y: p.y + dy, p: p.p, t: p.t })) }), 'move');
-          this.selection = { recs: fresh, box: boxOf(fresh) };
-        }
+          const m = st.boxes.length && this.o.onBoxOp ? this.o.onBoxOp('move', st.boxes, dx, dy) : null;
+          const fresh = this._replace(st.recs, s => ({ ...s, points: s.points.map(p => ({ x: p.x + dx, y: p.y + dy, p: p.p, t: p.t })) }), 'move', m && m.act);
+          const boxes = m ? m.boxes : st.boxes;
+          this.selection = { recs: fresh, boxes, box: selBox(fresh, boxes) };
+        } else if (st.boxes.length && this.o.onBoxDrag) this.o.onBoxDrag(st.boxes, 0, 0);
         this.fullRedraw();
       }
       this._selChanged();
@@ -1475,7 +1517,9 @@ export class Ink {
       }
       if (inside) hit.push(r);
     }
-    this._select(hit);
+    // the text boxes whose middle lies inside the loop (the host's: [{ id, b }])
+    const boxes = m >= 3 && this.o.boxesIn ? this.o.boxesIn((x, y) => inPoly(x, y, qx, qy, m)) || [] : [];
+    this._select(hit, boxes);
   }
   // a finished stroke made by a tool: onto the page's layer, to the store, one undo step
   _commit(stroke) {
@@ -1531,7 +1575,7 @@ export class Ink {
   // ----- the selection (the lasso's): move, recolour, duplicate, delete -----
   // A stored stroke is never changed: a changed stroke is written as a new stroke and the old one
   // is marked deleted, both in one undo step.
-  _replace(recs, fn, type) {
+  _replace(recs, fn, type, boxAct) {
     const fresh = [], olds = [];
     for (const r of recs) {
       const o = r.s, s = fn({ tool: o.tool, colour: o.colour, width: o.width, smooth: o.smooth, press: !!o.press, points: o.points });
@@ -1542,11 +1586,14 @@ export class Ink {
       if (this.o.onStroke) this.o.onStroke(s);
     }
     this._giveMarks(olds.map(id => this._mark(id, true)));
-    this._action({ type, hlcs: [], parts: [{ hlcs: fresh.map(r => r.hlc), undoDel: true }, { hlcs: olds, undoDel: false }] });
+    const a = { type, hlcs: [], parts: [{ hlcs: fresh.map(r => r.hlc), undoDel: true }, { hlcs: olds, undoDel: false }] };
+    if (boxAct) a.box = boxAct;
+    this._action(a);
     return fresh;
   }
-  _select(recs) {
-    this.selection = recs && recs.length ? { recs, box: boxOf(recs) } : null;
+  _select(recs, boxes) {
+    recs = recs || []; boxes = boxes || [];
+    this.selection = recs.length || boxes.length ? { recs, boxes, box: selBox(recs, boxes) } : null;
     this._drawSelection();
     this._selChanged();
   }
@@ -1562,7 +1609,8 @@ export class Ink {
     const sel = this.selection;
     if (!sel) return null;
     const r = this.host.getBoundingClientRect(), v = this.view, b = sel.box;
-    return { n: sel.recs.length, pens: sel.recs.filter(x => !x.hl && !x.tape).length, ids: sel.recs.map(x => x.hlc),
+    const nb = (sel.boxes || []).length;
+    return { n: sel.recs.length + nb, pens: sel.recs.filter(x => !x.hl && !x.tape).length + nb, ids: sel.recs.map(x => x.hlc), boxes: (sel.boxes || []).map(x => x.id),
       rect: { l: r.left + v.ox + b[0] * v.s, t: r.top + v.oy + b[1] * v.s, r: r.left + v.ox + b[2] * v.s, b: r.top + v.oy + b[3] * v.s } };
   }
   _drawSelection(withInk) {
@@ -1592,13 +1640,15 @@ export class Ink {
     const sel = this.selection;
     if (!sel || this.st) return 0;
     const pens = sel.recs.filter(r => !r.hl && !r.tape && r.s.colour !== colour);
-    if (!pens.length || PALETTE.pen.colours[colour] == null) return 0;
+    if (PALETTE.pen.colours[colour] == null) return 0;
+    const m = sel.boxes && sel.boxes.length && this.o.onBoxOp ? this.o.onBoxOp('recolour', sel.boxes, colour) : null;
+    if (!pens.length && !m) return 0;
     const rest = sel.recs.filter(r => !pens.includes(r));
-    const fresh = this._replace(pens, s => ({ ...s, colour }), 'recolour');
-    this.selection = { recs: rest.concat(fresh), box: sel.box };
+    const fresh = this._replace(pens, s => ({ ...s, colour }), 'recolour', m && m.act);
+    this.selection = { recs: rest.concat(fresh), boxes: m ? m.boxes : sel.boxes || [], box: sel.box };
     this.fullRedraw();
     this._selChanged();
-    return fresh.length;
+    return fresh.length + (m ? m.boxes.length : 0);
   }
   duplicateSelection() {
     const sel = this.selection;
@@ -1607,6 +1657,7 @@ export class Ink {
     const b = sel.box, d = K.DUP_SHIFT;
     const dx = b[2] + d <= this.sheet.w ? d : -Math.min(d, Math.max(0, b[0])), dy = b[3] + d <= this.sheet.h ? d : -Math.min(d, Math.max(0, b[1]));
     const fresh = [];
+    const m = sel.boxes && sel.boxes.length && this.o.onBoxOp ? this.o.onBoxOp('duplicate', sel.boxes, dx, dy) : null;
     for (const r of sel.recs) {
       const o = r.s, s = { hlc: this.stamp(), tool: o.tool, colour: o.colour, width: o.width, smooth: o.smooth, press: !!o.press,
         points: o.points.map(p => ({ x: p.x + dx, y: p.y + dy, p: p.p, t: p.t })) };
@@ -1615,36 +1666,45 @@ export class Ink {
       if (this.o.onStroke) this.o.onStroke(s);
     }
     this.count += fresh.length;
-    this._action({ type: 'add', hlcs: fresh.map(r => r.hlc), undoDel: true });
+    const a = { type: 'add', hlcs: fresh.map(r => r.hlc), undoDel: true };
+    if (m) a.box = m.act;
+    this._action(a);
     if (this.o.onCount) this.o.onCount(this.count);
-    this.selection = { recs: fresh, box: boxOf(fresh) };
+    const boxes = m ? m.boxes : [];
+    this.selection = fresh.length || boxes.length ? { recs: fresh, boxes, box: selBox(fresh, boxes) } : null;
     this.fullRedraw();
     this._tapesChanged();
     this._selChanged();
-    return fresh.length;
+    return fresh.length + boxes.length;
   }
   deleteSelection() {
     const sel = this.selection;
     if (!sel || this.st) return 0;
     const ids = sel.recs.map(r => r.hlc);
+    const m = sel.boxes && sel.boxes.length && this.o.onBoxOp ? this.o.onBoxOp('delete', sel.boxes) : null;
     this.selection = null;
     this._giveMarks(ids.map(id => this._mark(id, true)));
-    this._action({ type: 'erase', hlcs: ids, undoDel: false });
+    const a = { type: 'erase', hlcs: ids, undoDel: false };
+    if (m) a.box = m.act;
+    this._action(a);
     this.fullRedraw();
     this._clearLive();
     this._selChanged();
-    return ids.length;
+    return ids.length + (m ? m.act.off.length : 0);
   }
   // "Clear page": every stroke that shows is marked deleted, as one undo step
   clearAll() {
     this.endStroke('undo');
     if (this.selection) this.clearSelection();
     const ids = this.recs.filter(r => !r.erased).map(r => r.hlc);
-    if (!ids.length) return 0;
+    const m = this.o.onBoxOp ? this.o.onBoxOp('clear') : null;         // the text boxes go with the ink, in the same step
+    if (!ids.length && !m) return 0;
     this._giveMarks(ids.map(id => this._mark(id, true)));
-    this._action({ type: 'erase', hlcs: ids, undoDel: false });
+    const a = { type: 'erase', hlcs: ids, undoDel: false };
+    if (m) a.box = m.act;
+    this._action(a);
     this.redrawDue = true; this._sched();
-    return ids.length;
+    return ids.length + (m ? m.act.off.length : 0);
   }
 
   // ----- test hooks: only when the address holds inktest=1 (N11) -----

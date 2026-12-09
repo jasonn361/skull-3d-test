@@ -188,7 +188,7 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 /* the iPad upright: Share is its picture alone */
 @media (max-width: 999px) {
   .np-share { padding: 0; background: transparent; } .np-share-word { display: none; }
-  #np-tools, #np-side { gap: 0; } .np-sep { margin: 0 1px; } .np-quick { width: 34px; min-width: 34px; } .np-back { padding-right: 4px; } .np-place { padding: 0 5px; }
+  #np-tools, #np-side { gap: 0; } .np-sep { margin: 0 1px; } .np-quick { width: 32px; min-width: 32px; } .np-back { padding-right: 4px; } .np-place { padding: 0 5px; }
 }
 /* narrower than 760 px (a phone): the header row, then the tool row, both at the top */
 @media (max-width: 759px) {
@@ -250,6 +250,35 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .np-label-title { position: absolute; left: 40px; top: 56px; margin: 0; font-size: 22px; line-height: 28px; font-weight: 650; white-space: nowrap; }
 .np-label-answer { position: absolute; display: none; font-size: 13px; line-height: 16px; color: #5b6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-label.answers .np-label-answer { display: block; }
+/* text boxes (the Chữ tool): on the sheet, under the ink; the sizes are the sheet's own px */
+.np-boxes { position: absolute; inset: 0; pointer-events: none; }
+.np-box {
+  position: absolute; box-sizing: border-box; display: block; width: max-content; margin: 0; padding: 3px 5px;
+  border: 1px dashed transparent; border-radius: 6px; background: transparent;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif; font-weight: 400;
+  letter-spacing: 0; text-align: left; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal;
+}
+.np-box[hidden] { display: none; }
+/* with the tool on, each box shows where a tap opens it */
+#note-page.np-text-on .np-box { border-color: rgba(47, 125, 246, 0.5); }
+#note-page.np-text-on #np-area { cursor: text; }
+#note-page .np-box.clash { border-color: #c98a1b; }
+.np-box-mark {
+  position: absolute; right: 6px; top: -9px; padding: 0 6px; border-radius: 8px; background: #f3d978; color: #4a3a05;
+  font-size: 10.5px; line-height: 15px; font-weight: 650; white-space: nowrap;
+}
+textarea.np-box-edit {
+  resize: none; overflow: hidden; outline: none; pointer-events: auto; touch-action: manipulation;
+  border: 1px solid #2f7df6; background: rgba(255, 255, 255, 0.94); box-shadow: 0 0 0 3px rgba(47, 125, 246, 0.2);
+  caret-color: #2f7df6; -webkit-appearance: none; appearance: none;
+  user-select: text; -webkit-user-select: text; -webkit-touch-callout: default;
+}
+textarea.np-box-edit::placeholder { color: #8a94a6; opacity: 1; }
+.np-boxes.dark textarea.np-box-edit { background: rgba(22, 26, 34, 0.9); }
+.np-boxes.dark textarea.np-box-edit::placeholder { color: #aab3c2; }
+/* the small bar over the box being typed in: the three sizes, Delete */
+#np-text-bar { display: flex; align-items: center; gap: 2px; padding: 4px 6px; z-index: 3; animation: none; }
+.np-size-a { display: block; font-weight: 650; line-height: 1; }
 .np-menu { display: flex; flex-direction: column; gap: 2px; min-width: 256px; padding: 6px; }
 .np-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; text-align: left; font-size: 15px; }
 .np-row .n-ico { color: var(--muted); }

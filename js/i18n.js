@@ -324,6 +324,17 @@ const SECTION_TEXT = {
   label_hide: {"vi": "Ẩn đáp án", "en": "Hide answers"},
   share_more: {"vi": "Cách chia sẻ khác", "en": "Other ways to share"},
   pencil_found_short: {"vi": "Đã nhận Apple Pencil: chỉ Pencil vẽ được, hai ngón tay để di chuyển trang.", "en": "Pencil found: only the Pencil draws; two fingers move the page."},
+  // ---- notes, the text box (the Chữ tool, 2026-12-09). The vi texts are drafts for the Vietnamese reader.
+  tool_text: {"vi": "Chữ", "en": "Text"},
+  text_box: {"vi": "Ô chữ", "en": "Text box"},
+  text_placeholder: {"vi": "Gõ ở đây", "en": "Type here"},
+  text_size: {"vi": "Cỡ chữ", "en": "Text size"},
+  text_small: {"vi": "Nhỏ", "en": "Small"},
+  text_medium: {"vi": "Vừa", "en": "Medium"},
+  text_large: {"vi": "Lớn", "en": "Large"},
+  text_deleted: {"vi": "Đã xóa ô chữ.", "en": "Text box deleted."},
+  text_clash: {"vi": "2 bản", "en": "2 versions"},
+  text_clash_hint: {"vi": "Ô chữ này có hai bản vì được sửa ở hai nơi cùng lúc. Hãy xóa bản không cần.", "en": "This text box has two versions: it was changed in two places at once. Delete the one you do not need."},
   // ---- end of stage 3a
 };
 

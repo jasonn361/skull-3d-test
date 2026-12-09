@@ -133,6 +133,26 @@ const okName = ( n ) => isPlain( n ) && typeof n.vi === 'string' && typeof n.en 
 const okSec = ( s ) => typeof s === 'string' && SEC.test( s );
 export function pageIdOf( pageKey ) { return typeof pageKey === 'string' && PAGE_ID.test( pageKey ) ? pageKey.slice( 5 ) : null; }
 export function strokeKey( pageKey, hlc ) { return 'stroke:' + pageIdOf( pageKey ) + ':' + hlc; }
+// pass 6: a text box on a note page (tool 8, Chữ). A box record never changes: an edit or a move is
+// a new box (prev: the stamp of the box it replaces) plus a del mark on the old one in the page's
+// marks (the same marks as erased strokes); a delete is a del mark alone.
+export function boxKey( pageKey, hlc ) { return 'box:' + pageIdOf( pageKey ) + ':' + hlc; }
+export const BOX_DIM = 10000;
+export function checkBox( b ) {
+  if ( ! isPlain( b ) || b.type !== 'box' || ! okV( b.v ) || pageIdOf( b.page ) === null || ! isStamp( b.hlc ) ) return false;
+  if ( b.id !== boxKey( b.page, b.hlc ) || ! ( b.prev === null || isStamp( b.prev ) ) ) return false;
+  const num = ( x, lo ) => typeof x === 'number' && isFinite( x ) && x >= lo && x <= BOX_DIM;
+  if ( ! num( b.x, 0 ) || ! num( b.y, 0 ) || ! num( b.w, 1 ) || typeof b.text !== 'string' ) return false;
+  return isInt( b.colour ) && b.colour >= 0 && b.colour <= 255 && isInt( b.size ) && b.size >= 1 && b.size <= 255;
+}
+// the boxes shown on a page: every box unless its mark says del: true, oldest first. clash: two
+// shown boxes replace the same box (two tabs or devices edited it at once: both texts are kept)
+export function currentBoxes( boxes, marks ) {
+  const cur = boxes.filter( ( b ) => ! ( marks && marks[ b.hlc ] && marks[ b.hlc ].del === true ) ).sort( ( a, b ) => cmp( a.hlc, b.hlc ) );
+  const n = new Map();
+  for ( const b of cur ) if ( b.prev ) n.set( b.prev, ( n.get( b.prev ) || 0 ) + 1 );
+  return cur.map( ( b ) => Object.assign( clone( b ), { clash: !! b.prev && n.get( b.prev ) > 1 } ) );
+}
 
 export function checkNote( r ) {
   if ( ! isPlain( r ) || r.type !== 'note' || ! okV( r.v ) ) return false;
@@ -201,7 +221,12 @@ export function checkNotesPart( n ) {
   const thumbPages = new Set();
   for ( const t of n.thumbs ) { if ( ! checkThumbEntry( t ) || thumbPages.has( t.page ) ) return bad; thumbPages.add( t.page ); }
   for ( const d of n.diag ) if ( ! checkDiag( d ) ) return bad;
-  return { ok: true, ink };
+  // pass 6: boxes (absent in older files: none)
+  const boxes = n.boxes === undefined ? [] : n.boxes;
+  if ( ! Array.isArray( boxes ) ) return bad;
+  const boxIds = new Set();
+  for ( const b of boxes ) { if ( ! checkBox( b ) || boxIds.has( b.id ) ) return bad; boxIds.add( b.id ); }
+  return { ok: true, ink, boxes };
 }
 
 // ---- merges (4.6), pure
@@ -565,6 +590,7 @@ export class Notes {
     this._headers = new Map(); // 'page:x' -> header
     this._fixed = new Map(); // 'page:x' -> the page's fixed fields, as the page in memory has them
     this._strokes = new Map(); // 'page:x' -> Map( stroke id -> stroke ), pages opened or written this visit
+    this._boxes = new Map(); // 'page:x' -> Map( box id -> box ), as _strokes (pass 6)
     this._device = null;
     this._diag = { id: 'diag:' + dev, v: 1, dev, since: null, c: {} };
     this._diagDirty = false;
@@ -653,7 +679,8 @@ export class Notes {
     if ( ! ls || this._want === 'memory' ) { if ( this._want !== 'memory' ) this._journalOff = true; return null; }
     this._jSeq = ( this._jSeq || 0 ) + 1;
     const seq = this.writer + '#' + this._jSeq;
-    const e = { v: 1, seq, id: d.id, part: d.part, text: d.text, base: d.base, baseHist: d.baseHist, name: d.name, sec: d.sec };
+    const e = d.jkind === 'box' ? { v: 1, kind: 'box', seq, id: d.id, fixed: d.fixed, box: d.box, marks: d.marks }
+      : { v: 1, seq, id: d.id, part: d.part, text: d.text, base: d.base, baseHist: d.baseHist, name: d.name, sec: d.sec };
     let s;
     try { s = JSON.stringify( e ); } catch ( x ) { s = null; }
     if ( ! s || s.length > JOURNAL_MAX ) { this._journalOff = true; this._bump( 'left_out' ); return null; }
@@ -687,6 +714,7 @@ export class Notes {
     for ( const k of keys ) {
       let e = null;
       try { e = JSON.parse( ls.getItem( k ) ); } catch ( x ) { e = null; }
+      if ( isPlain( e ) && e.kind === 'box' ) { this._replayBox( ls, k, e ); continue; }
       const ok = isPlain( e ) && e.v === 1 && typeof e.text === 'string' && typeof e.part === 'string' && e.part && typeof e.id === 'string';
       const cur = ok ? this.noteFor( e.part ) : null;
       const there = ok && cur && [ cur.text, ...otherBlocks( cur ).map( ( c ) => c.text ), ...deletedList( cur ).map( ( x ) => x.text ) ].includes( e.text );
@@ -701,6 +729,26 @@ export class Notes {
       this.writeText( e.part, e.text, typeof e.base === 'string' ? e.base : null, isPlain( e.baseHist ) ? e.baseHist : {},
         { name: e.name, sec: e.sec, replay: { key: k, seq: typeof e.seq === 'string' && e.seq ? e.seq : 'old' } } );
     }
+  }
+  // pass 6: a box entry: the same change again (its box and marks keep their stamps, so a second
+  // replay or a write that did land meanwhile changes nothing: never a second box)
+  _replayBox( ls, k, e ) {
+    const f = e.fixed;
+    const marksOk = Array.isArray( e.marks ) && e.marks.every( ( m ) => isPlain( m ) && isStamp( m.stroke ) && isStamp( m.hlc ) && typeof m.del === 'boolean' );
+    const ok = e.v === 1 && typeof e.id === 'string' && isPlain( f ) && pageIdOf( f.id ) !== null && typeof f.part === 'string' && isStamp( f.created ) &&
+      ( e.box === null || ( checkBox( e.box ) && e.box.page === f.id ) ) && marksOk && ( e.box || e.marks.length );
+    if ( ! ok ) { try { ls.removeItem( k ); } catch ( x ) { /* gone */ } return; }
+    const by = typeof e.seq === 'string' ? e.seq.split( '#' )[ 0 ] : '';
+    if ( this._live( by ) || ( typeof e.by === 'string' && this._live( e.by ) ) ) return;
+    try { e.by = this.writer; ls.setItem( k, JSON.stringify( e ) ); } catch ( x ) { /* replayed anyway: idempotent */ }
+    this._bump( 'replayed' );
+    const fixed = { id: f.id, part: f.part, sec: normSec( f.sec, null ), name: normName( f.name, null ), created: f.created,
+      tags: Array.isArray( f.tags ) ? f.tags.filter( ( t ) => typeof t === 'string' ) : [], bg: normBg( f.bg, f.sec ), sheet: normSheet( f.sheet ) };
+    if ( e.box ) this._see( e.box.hlc );
+    for ( const m of e.marks ) this._see( m.hlc );
+    const data = { id: e.id, jkind: 'box', fixed, box: e.box, marks: e.marks, jkey: k, jseq: typeof e.seq === 'string' && e.seq ? e.seq : 'old', solo: true };
+    this._boxMemory( data );
+    this._enqueue( fixed.id, 'box', data );
   }
   // the memory of a fallback: it counts its writes, so the way back knows what landed meanwhile
   _memory() {
@@ -871,6 +919,59 @@ export class Notes {
     const fixed = this._fixPage( page );
     return this._enqueue( fixed.id, 'marks', { fixed, marks: clone( marks ) } );
   }
+  // ---- pass 6: text boxes. page: as writeStroke's. fields: { x, y, w, text, colour, size }.
+  // add/edit/move answer at once { box, marks, done }: box is the new record (its hlc names it
+  // from now on), done resolves as writeText's ({ stored, status }). The change is in localStorage
+  // before the call returns (the journal), and in memory (listBoxes shows it at once).
+  addBox( page, fields ) { return this._boxWrite( page, null, fields || {} ); }
+  // the box hlc is replaced by a new box (the fields given over the old box's)
+  editBox( page, hlc, fields ) {
+    const old = this._boxOf( page && page.id, hlc );
+    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size } : {}, fields || {} ) );
+  }
+  moveBox( page, hlc, x, y ) { return this.editBox( page, hlc, { x, y } ); }
+  // a del mark on the box (restoreBox: the mark taken back); answers { marks, done }
+  deleteBox( page, hlc ) { return this._boxMark( page, hlc, true ); }
+  restoreBox( page, hlc ) { return this._boxMark( page, hlc, false ); }
+  // the boxes shown on a page now (current versions only, oldest first, each with clash)
+  async listBoxes( pageId ) { return ( await this.readPage( pageId ) ).boxes; }
+  _boxOf( pageId, hlc ) { const m = this._boxes.get( pageId ); return m ? m.get( boxKey( pageId, hlc ) ) || null : null; }
+  _boxWrite( page, prev, f ) {
+    const hlc = this.stamp();
+    const fixed = this._fixPage( page, hlc );
+    const clamp = ( v, lo, d ) => ( typeof v === 'number' && isFinite( v ) ? Math.min( BOX_DIM, Math.max( lo, v ) ) : d );
+    const int = ( v, lo, hi, d ) => ( isInt( v ) && v >= lo && v <= hi ? v : d );
+    const box = { id: boxKey( fixed.id, hlc ), type: 'box', v: 1, page: fixed.id, hlc, prev: isStamp( prev ) ? prev : null,
+      x: clamp( f.x, 0, 0 ), y: clamp( f.y, 0, 0 ), w: clamp( f.w, 1, 300 ), text: String( f.text === undefined || f.text === null ? '' : f.text ).normalize( 'NFC' ),
+      colour: int( f.colour, 0, 255, 0 ), size: int( f.size, 1, 255, 16 ) };
+    const marks = box.prev ? [ { stroke: box.prev, del: true, hlc: this.stamp() } ] : [];
+    return this._boxChange( fixed, box, marks );
+  }
+  _boxMark( page, hlc, del ) {
+    if ( ! isStamp( hlc ) ) return { marks: [], done: Promise.resolve( { stored: false, status: this.status() } ) };
+    const fixed = this._fixPage( page );
+    return this._boxChange( fixed, null, [ { stroke: hlc, del, hlc: this.stamp() } ] );
+  }
+  _boxChange( fixed, box, marks ) {
+    const data = { id: box ? box.id : 'boxmark:' + pageIdOf( fixed.id ) + ':' + marks[ 0 ].stroke, jkind: 'box', fixed: clone( fixed ), box, marks };
+    data.jseq = this._jPut( data );
+    this._boxMemory( data );
+    const done = this._enqueue( fixed.id, 'box', data );
+    return box ? { box: clone( box ), marks: clone( marks ), done } : { marks: clone( marks ), done };
+  }
+  _memBox( b ) {
+    let m = this._boxes.get( b.page );
+    if ( ! m ) { m = new Map(); this._boxes.set( b.page, m ); }
+    if ( ! m.has( b.id ) ) m.set( b.id, clone( b ) );
+  }
+  _boxMemory( d ) {
+    if ( d.box ) this._memBox( d.box );
+    if ( ! this._boxes.has( d.fixed.id ) ) this._boxes.set( d.fixed.id, new Map() );
+    this._memHeader( d.fixed, ( h ) => {
+      for ( const m of d.marks ) if ( ! h.marks[ m.stroke ] || cmp( m.hlc, h.marks[ m.stroke ].hlc ) > 0 ) h.marks[ m.stroke ] = { del: !! m.del, hlc: m.hlc };
+      if ( d.box && cmp( d.box.hlc, h.last ) > 0 ) h.last = d.box.hlc;
+    } );
+  }
   deletePage( id ) { return this._enqueue( id, 'deleted', { id, deleted: true, at: this.stamp(), fixed: this._fixed.get( id ) || null } ); }
   restorePage( id ) { return this._enqueue( id, 'deleted', { id, deleted: false, at: this.stamp(), fixed: this._fixed.get( id ) || null } ); }
   // base: the stamp the box shows (null for a note never written); baseHist its hist. name, sec:
@@ -1018,7 +1119,8 @@ export class Notes {
         q.list.shift();
         const w = c.waiters; c.waiters = [];
         const stored = ! r.memory;
-        if ( stored && c.kind === 'text' ) this._jDone( c );
+        if ( stored && ( c.kind === 'text' || c.kind === 'box' ) ) this._jDone( c );
+        if ( stored && c.kind === 'box' && c.data.solo ) this._emit( { kind: 'page', id: c.key } );
         for ( const f of w ) f( Object.assign( { stored, status: this.status() }, r.answer || {} ) );
       }
     } finally {
@@ -1052,7 +1154,7 @@ export class Notes {
         const res = await this._timed( c, this._b.run( this._names( c.kind ), 'readwrite', ( A ) => this._op( A, c ) ) );
         const answer = this._absorb( c, res );
         if ( ! this._schemaOk && this._b.kind === 'idb' ) this._schemaMark( this._b );
-        this._committed( c.kind === 'stroke' || c.kind === 'marks' || c.kind === 'deleted' ? 'page' : c.kind === 'device' ? 'device' : 'note', c.key );
+        this._committed( c.kind === 'stroke' || c.kind === 'marks' || c.kind === 'deleted' || c.kind === 'box' ? 'page' : c.kind === 'device' ? 'device' : 'note', c.key );
         return { answer, memory: false, ver: res && res.ver };
       } catch ( e ) {
         this._failed( c, e );
@@ -1096,13 +1198,13 @@ export class Notes {
     if ( i === 0 && c.kept && ! c.busy && ! q.running ) {
       q.list.shift();
       this._settleKept( c );
-      if ( c.kind === 'text' ) this._jDone( c );
+      if ( c.kind === 'text' || c.kind === 'box' ) this._jDone( c );
       if ( ! q.list.length ) this._q.delete( c.key ); else this._pump( c.key );
       this._tell();
     }
   }
   _names( kind ) {
-    if ( kind === 'stroke' || kind === 'marks' || kind === 'deleted' ) return [ 'pages', 'blobs', 'meta' ];
+    if ( kind === 'stroke' || kind === 'marks' || kind === 'deleted' || kind === 'box' ) return [ 'pages', 'blobs', 'meta' ];
     if ( kind === 'device' ) return [ 'meta' ];
     return [ 'items', 'meta' ];
   }
@@ -1116,6 +1218,7 @@ export class Notes {
   _intoMemory( c ) {
     try {
       if ( c.kind === 'stroke' ) { this._memStroke( c.data.stroke ); this._memHeader( c.data.fixed, ( h ) => { if ( cmp( c.data.stroke.hlc, h.last ) > 0 ) h.last = c.data.stroke.hlc; } ); return; }
+      if ( c.kind === 'box' ) { this._boxMemory( c.data ); return; }
       if ( c.kind === 'marks' ) { this._memHeader( c.data.fixed, ( h ) => { for ( const m of c.data.marks ) if ( ! h.marks[ m.stroke ] || cmp( m.hlc, h.marks[ m.stroke ].hlc ) > 0 ) h.marks[ m.stroke ] = { del: !! m.del, hlc: m.hlc }; } ); return; }
       if ( c.kind === 'deleted' ) { if ( this._headers.has( c.data.id ) || c.data.fixed ) this._memHeader( c.data.fixed || this._headers.get( c.data.id ), ( h ) => { if ( cmpN( c.data.at, h.st.deleted ) > 0 ) { h.deleted = c.data.deleted; h.st.deleted = c.data.at; } } ); return; }
       if ( c.kind === 'text' || c.kind === 'keep' || c.kind === 'dismiss' || c.kind === 'restore' ) {
@@ -1125,7 +1228,8 @@ export class Notes {
         if ( had ) mem.data.items.set( c.key, clone( had ) );
         // the memory backend applies the change at once: merged into memory's current record
         // (never set over it), so kept changes of one note compose in order (R2)
-        mem.run( [ 'items', 'meta' ], 'readwrite', ( A ) => this._op( A, c ) ).catch( () => {} );
+        this._inMem = true;
+        try { mem.run( [ 'items', 'meta' ], 'readwrite', ( A ) => this._op( A, c ) ).catch( () => {} ); } finally { this._inMem = false; }
         const r = mem.data.items.get( c.key );
         if ( r && checkNote( r ) ) this._notes.set( c.key, mergeNote( this._notes.get( c.key ), r ).record );
       }
@@ -1164,6 +1268,7 @@ export class Notes {
     switch ( c.kind ) {
       case 'stroke': return this._opStroke( A, d );
       case 'marks': return this._opMarks( A, d );
+      case 'box': return this._opBox( A, d );
       case 'deleted': return this._opDeleted( A, d );
       case 'text': return this._opText( A, c );
       case 'keep': case 'dismiss': case 'restore': return this._opOther( A, c );
@@ -1197,6 +1302,28 @@ export class Notes {
       }
       if ( ch ) A.put( 'pages', h );
       A.done( { header: h } );
+    } );
+  }
+  // pass 6: the box (put once: a valid box under its key is this change's earlier try or replay)
+  // and its marks, in one transaction
+  _opBox( A, d ) {
+    const head = () => A.get( 'pages', d.fixed.id, ( hv ) => {
+      const { h, made } = this._headerOr( A, hv, d.fixed );
+      let ch = made;
+      for ( const m of d.marks ) {
+        if ( ! isStamp( m.hlc ) || ! isStamp( m.stroke ) ) continue;
+        const had = h.marks[ m.stroke ];
+        if ( ! had || cmp( m.hlc, had.hlc ) > 0 ) { h.marks[ m.stroke ] = { del: !! m.del, hlc: m.hlc }; ch = true; }
+      }
+      if ( d.box && cmp( d.box.hlc, h.last ) > 0 ) { h.last = d.box.hlc; ch = true; }
+      if ( ch ) A.put( 'pages', h );
+      A.done( { header: h, boxes: d.box ? [ d.box ] : [] } );
+    } );
+    if ( ! d.box ) { head(); return; }
+    A.get( 'blobs', d.box.id, ( have ) => {
+      if ( have === undefined ) A.put( 'blobs', d.box );
+      else if ( ! checkBox( have ) ) { this._damaged( A, d.box.id, have ); A.put( 'blobs', d.box ); }
+      head();
     } );
   }
   _opDeleted( A, d ) {
@@ -1291,7 +1418,11 @@ export class Notes {
       const rec = clone( S );
       const e = rec.conflicts.find( ( x ) => x.hlc === d.hlc );
       if ( c.kind === 'keep' ) {
-        if ( ! e || e.gone === 'keep' ) { A.done( { note: S, answer: { hlc: S.hlc, hist: clone( S.hist ) } } ); return; }
+        // in memory only (pass 6, RT2 6151): a Keep applied to memory again after an older kept write
+        // landed finds its block marked kept but its text displaced (not in the note, not in was: she
+        // did not remove it): appended again, as the database will have it once the Keep is stored
+        const again = this._inMem && e && e.gone === 'keep' && ! textElsewhere( rec, e );
+        if ( ! e || ( e.gone === 'keep' && ! again ) ) { A.done( { note: S, answer: { hlc: S.hlc, hist: clone( S.hist ) } } ); return; }
         const s = this.stamp();
         rec.text = rec.text + '\n\n' + e.text;
         rec.hlc = s; rec.dk = this._dk; rec.hist = histAdd( rec.hist, s );
@@ -1333,6 +1464,7 @@ export class Notes {
     if ( ! res ) return null;
     if ( res.header ) { this._seeHeader( res.header ); this._headers.set( res.header.id, mergeHeader( this._headers.get( res.header.id ), res.header ).record ); }
     if ( res.strokes ) for ( const s of res.strokes ) this._memStroke( s );
+    if ( res.boxes ) for ( const b of res.boxes ) this._memBox( b );
     if ( res.device ) this._device = Object.assign( {}, this._device || {}, res.device, { pencil: !! ( res.device.pencil || ( this._device && this._device.pencil ) ) } );
     if ( res.note ) {
       this._seeNote( res.note );
@@ -1392,9 +1524,12 @@ export class Notes {
     const ink = new Map();
     for ( const [ id, m ] of this._strokes ) ink.set( id, new Map( m ) );
     if ( md ) for ( const s of md.blobs.values() ) if ( checkStroke( s ) ) { let m = ink.get( s.page ); if ( ! m ) { m = new Map(); ink.set( s.page, m ); } if ( ! m.has( s.id ) ) m.set( s.id, s ); }
-    for ( const id of new Set( [ ...heads.keys(), ...ink.keys() ] ) ) {
-      const m = ink.get( id );
-      await this._run( b, [ 'pages', 'blobs', 'meta' ], 'readwrite', ( A ) => this._opMergePage( A, heads.get( id ) || null, m ? [ ...m.values() ] : [], { p: 0, s: 0 } ) );
+    const bx = new Map();
+    for ( const [ id, m ] of this._boxes ) bx.set( id, new Map( m ) );
+    if ( md ) for ( const x of md.blobs.values() ) if ( checkBox( x ) ) { let m = bx.get( x.page ); if ( ! m ) { m = new Map(); bx.set( x.page, m ); } if ( ! m.has( x.id ) ) m.set( x.id, x ); }
+    for ( const id of new Set( [ ...heads.keys(), ...ink.keys(), ...bx.keys() ] ) ) {
+      const m = ink.get( id ), mb = bx.get( id );
+      await this._run( b, [ 'pages', 'blobs', 'meta' ], 'readwrite', ( A ) => this._opMergePage( A, heads.get( id ) || null, m ? [ ...m.values() ] : [], { p: 0, s: 0 }, mb ? [ ...mb.values() ] : [] ) );
     }
     if ( this._device ) await this._run( b, [ 'meta' ], 'readwrite', ( A ) => this._opDevice( A, { rec: this._device } ) );
   }
@@ -1518,9 +1653,10 @@ export class Notes {
       if ( ! this._fallback ) await this._ensureOpen( this._openMs );
       const pid = pageIdOf( id );
       got = await this._run( this._b, [ 'pages', 'blobs' ], 'readonly', ( A ) => {
-        const out = { header: undefined, strokes: [], still: false, thumb: null };
+        const out = { header: undefined, strokes: [], boxes: [], still: false, thumb: null };
         A.get( 'pages', id, ( h ) => { out.header = h; } );
         A.range( 'blobs', 'stroke:' + pid + ':', ( r ) => { out.strokes = r; } );
+        A.range( 'blobs', 'box:' + pid + ':', ( r ) => { out.boxes = r; } );
         A.get( 'blobs', 'still:' + pid, ( r ) => { out.still = !! r; } );
         A.get( 'blobs', 'thumb:' + pid, ( r ) => { out.thumb = r || null; } );
         A.done( out );
@@ -1533,7 +1669,12 @@ export class Notes {
     for ( const s of got.strokes ) { if ( checkStroke( s ) && s.page === id ) { this._see( s.hlc ); this._memStroke( s ); } else this._bump( 'damaged' ); }
     if ( ! this._strokes.has( id ) ) this._strokes.set( id, new Map() );
     const strokes = [ ...this._strokes.get( id ).values() ].sort( ( a, b ) => cmp( a.hlc, b.hlc ) ).map( clone );
-    return { header: clone( header ), strokes, marks: clone( header ? header.marks : {} ), count: strokes.length, hasStill: got.still, thumb: got.thumb, unavailable };
+    for ( const b of got.boxes || [] ) { if ( checkBox( b ) && b.page === id ) { this._see( b.hlc ); this._memBox( b ); } else this._bump( 'damaged' ); }
+    if ( ! this._boxes.has( id ) ) this._boxes.set( id, new Map() );
+    const allBoxes = [ ...this._boxes.get( id ).values() ].sort( ( a, b ) => cmp( a.hlc, b.hlc ) ).map( clone );
+    const marks = clone( header ? header.marks : {} );
+    // boxes: shown now (pass 6); allBoxes: every version kept (history, tests)
+    return { header: clone( header ), strokes, marks, count: strokes.length, boxes: currentBoxes( allBoxes, marks ), allBoxes, hasStill: got.still, thumb: got.thumb, unavailable };
   }
   // a stored still or thumbnail record ('still:<page id>' or 'thumb:<page id>'), or null (absent,
   // another key, or the read failed or ran past its deadline); in the fallback, memory's copy
@@ -1552,9 +1693,10 @@ export class Notes {
     try {
       if ( ! this._fallback ) await this._ensureOpen( this._openMs );
       const keys = await this._run( this._b, [ 'blobs' ], 'readonly', ( A ) => A.keys( 'blobs', ( k ) => A.done( k ) ) );
-      for ( const k of keys ) { const m = /^stroke:([0-9a-z][0-9a-z-]*):/.exec( k ); if ( m ) ids.add( 'page:' + m[ 1 ] ); }
+      for ( const k of keys ) { const m = /^(?:stroke|box):([0-9a-z][0-9a-z-]*):/.exec( k ); if ( m ) ids.add( 'page:' + m[ 1 ] ); }
     } catch ( e ) { /* memory's copy below */ }
     for ( const id of this._strokes.keys() ) if ( this._strokes.get( id ).size ) ids.add( id );
+    for ( const id of this._boxes.keys() ) if ( this._boxes.get( id ).size ) ids.add( id );
     return [ ...ids ].filter( ( id ) => ! this._headers.has( id ) ).sort();
   }
   // the number of stored strokes (Q41: counted over the stroke keys, no ink read)
@@ -1598,16 +1740,17 @@ export class Notes {
     if ( this._menu && this._menuBuild ) this.buildNotesPart();
   }
   async _buildInner() {
-    let got = { notes: [], pages: [], strokes: [], thumbs: [], diag: [] };
+    let got = { notes: [], pages: [], strokes: [], boxes: [], thumbs: [], diag: [] };
     if ( ! this._fallback ) {
       // the database read, tried once more on a reopened connection; failing twice it throws, so
       // the save goes without the notes part (save_notes_left_out), never a part from memory
       // alone that could miss pages not opened in this visit (K13)
       const read = () => this._run( this._b, [ 'items', 'pages', 'blobs', 'meta' ], 'readonly', ( A ) => {
-          const out = { notes: [], pages: [], strokes: [], thumbs: [], diag: [] };
+          const out = { notes: [], pages: [], strokes: [], boxes: [], thumbs: [], diag: [] };
           A.range( 'items', 'note:', ( r ) => { out.notes = r; } );
           A.range( 'pages', 'page:', ( r ) => { out.pages = r; } );
           A.range( 'blobs', 'stroke:', ( r ) => { out.strokes = r; } );
+          A.range( 'blobs', 'box:', ( r ) => { out.boxes = r; } );
           A.range( 'blobs', 'thumb:', ( r ) => { out.thumbs = r; } );
           A.range( 'meta', 'diag:', ( r ) => { out.diag = r; } );
           A.done( out );
@@ -1625,7 +1768,7 @@ export class Notes {
       // the fallback: memory alone (its backend holds everything of the visit)
       const d = this._b.data;
       got = { notes: [ ...d.items.values() ].filter( ( r ) => isPlain( r ) && String( r.id ).indexOf( 'note:' ) === 0 ), pages: [ ...d.pages.values() ],
-        strokes: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'stroke' ), thumbs: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'thumb' ), diag: [] };
+        strokes: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'stroke' ), boxes: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'box' ), thumbs: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'thumb' ), diag: [] };
     }
     let left = 0;
     const notes = new Map();
@@ -1656,6 +1799,10 @@ export class Notes {
       if ( ! back || back.length !== list.length || ! back.every( checkStroke ) ) { left += list.length; continue; }
       inkParts.push( JSON.stringify( { page: pid, b64: toB64( bytes ) } ) );
     }
+    const boxMap = new Map();
+    for ( const b of got.boxes || [] ) { if ( checkBox( b ) ) boxMap.set( b.id, b ); else this._bump( 'damaged' ); }
+    for ( const m of this._boxes.values() ) for ( const b of m.values() ) if ( checkBox( b ) && ! boxMap.has( b.id ) ) boxMap.set( b.id, b );
+    const boxes = [ ...boxMap.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) );
     const thumbs = [];
     for ( const t of got.thumbs ) {
       const h = pages.get( t.page );
@@ -1672,7 +1819,7 @@ export class Notes {
     diags.set( mine.id, mine );
     const parts = [ '{"v":1,"dev":' + JSON.stringify( this.dev ) + ',"texts":' + JSON.stringify( texts ) + ',"pages":' + JSON.stringify( heads ) + ',"ink":[' ];
     inkParts.forEach( ( s, i ) => parts.push( ( i ? ',' : '' ) + s ) );
-    parts.push( '],"thumbs":' + JSON.stringify( thumbs ) + ',"diag":' + JSON.stringify( [ ...diags.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) ) ) + '}' );
+    parts.push( '],"boxes":' + JSON.stringify( boxes ) + ',"thumbs":' + JSON.stringify( thumbs ) + ',"diag":' + JSON.stringify( [ ...diags.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) ) ) + '}' );
     // in the fallback the part holds only what this visit's memory has: the save says so (R13)
     return { parts, left, partial: !! this._fallback };
   }
@@ -1759,7 +1906,7 @@ export class Notes {
     const out = { ok: true, n: pr.added, t: 0, p: 0, s: 0, why: null, lines: [] };
     let partial = false;
     if ( chk ) {
-      try { await this._mergeNotesPart( d.notes, chk.ink, out ); } catch ( e ) { partial = true; out.why = errName( e ); }
+      try { await this._mergeNotesPart( d.notes, chk.ink, out, chk.boxes ); } catch ( e ) { partial = true; out.why = errName( e ); }
     }
     const notesAdded = out.t + out.p + out.s;
     if ( partial ) out.lines = out.n >= 1 ? [ 'load_done', 'load_partial' ] : [ 'load_partial' ];
@@ -1769,7 +1916,9 @@ export class Notes {
     this._emit( { kind: 'load', id: null } );
     return out;
   }
-  async _mergeNotesPart( n, ink, out ) {
+  async _mergeNotesPart( n, ink, out, boxes0 ) {
+    const boxes = boxes0 || [];
+    for ( const b of boxes ) this._see( b.hlc );
     for ( const r of n.texts ) this._seeNote( r );
     for ( const h of n.pages ) this._seeHeader( h );
     for ( const e of ink ) for ( const s of e.strokes ) this._see( s.hlc );
@@ -1787,12 +1936,14 @@ export class Notes {
       for ( const r of res.notes ) this._notes.set( r.id, mergeNote( this._notes.get( r.id ), r ).record );
     }
     const byPage = new Map();
-    for ( const h of n.pages ) byPage.set( h.id, { header: h, strokes: [] } );
-    for ( const e of ink ) { const x = byPage.get( e.page ) || { header: null, strokes: [] }; x.strokes = e.strokes; byPage.set( e.page, x ); }
+    for ( const h of n.pages ) byPage.set( h.id, { header: h, strokes: [], boxes: [] } );
+    for ( const e of ink ) { const x = byPage.get( e.page ) || { header: null, strokes: [], boxes: [] }; x.strokes = e.strokes; byPage.set( e.page, x ); }
+    for ( const b of boxes ) { const x = byPage.get( b.page ) || { header: null, strokes: [], boxes: [] }; x.boxes.push( b ); byPage.set( b.page, x ); }
     for ( const [ id, x ] of byPage ) {
-      const res = await run( [ 'pages', 'blobs', 'meta' ], ( A ) => this._opMergePage( A, x.header, x.strokes, out ) );
+      const res = await run( [ 'pages', 'blobs', 'meta' ], ( A ) => this._opMergePage( A, x.header, x.strokes, out, x.boxes ) );
       if ( res.header ) this._headers.set( id, mergeHeader( this._headers.get( id ), res.header ).record );
       if ( this._strokes.has( id ) ) for ( const s of x.strokes ) this._memStroke( s );
+      if ( this._boxes.has( id ) ) for ( const b of x.boxes ) this._memBox( b );
       if ( this._fallback ) this._held = true;
     }
     for ( const t of n.thumbs ) {
@@ -1831,17 +1982,24 @@ export class Notes {
     }
   }
   // one page whole: its strokes (put before the header), then the header
-  _opMergePage( A, header, strokes, out ) {
+  _opMergePage( A, header, strokes, out, boxes0 ) {
     const res = { header: null };
     A.done( res );
     let top = null;
+    const boxes = boxes0 || [];
+    for ( const b of boxes ) {
+      top = maxN( top, b.hlc );
+      A.get( 'blobs', b.id, ( have ) => {
+        if ( have === undefined ) { A.put( 'blobs', b ); if ( out ) out.s ++; } else if ( ! checkBox( have ) ) { this._damaged( A, b.id, have ); A.put( 'blobs', b ); if ( out ) out.s ++; } else if ( ! same( have, b ) ) { this._bump( 'file_clash' ); }
+      } );
+    }
     for ( const s of strokes ) {
       top = maxN( top, s.hlc );
       A.get( 'blobs', s.id, ( have ) => {
         if ( have === undefined ) { A.put( 'blobs', s ); if ( out ) out.s ++; } else if ( ! checkStroke( have ) ) { this._damaged( A, s.id, have ); A.put( 'blobs', s ); if ( out ) out.s ++; } else if ( ! same( have, s ) ) { this._bump( 'file_clash' ); }
       } );
     }
-    const id = header ? header.id : ( strokes.length ? strokes[ 0 ].page : null );
+    const id = header ? header.id : ( strokes.length ? strokes[ 0 ].page : boxes.length ? boxes[ 0 ].page : null );
     if ( ! id ) return;
     A.get( 'pages', id, ( L0 ) => {
       let L = L0;
