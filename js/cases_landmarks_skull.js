@@ -34,13 +34,16 @@ export async function runCases( app, { check, stage, out } ) {
   // every entry has a card; every landmark card of the skull has an entry
   const cards = app.contentReady ? await app.contentReady : null;
   const noCard = entries.filter( ( entry ) => feature.byId.get( entry.id )?.card?.id !== ( entry.card || entry.id ) ).map( ( entry ) => entry.id );
-  const skullCards = cards ? [ ...cards.cards.values() ].filter( ( card ) => card.type === 'landmark' && /^(joint|point)\./.test( card.id ) ) : [];
+  // (steps 2-3: every landmark card of a skull bone, not only the sutures and points)
+  const onSkull = ( card ) => [ card.part, card.part + '_r', card.part + '_l' ].some( ( id ) => viewer.parts.has( id ) );
+  const skullCards = cards ? [ ...cards.cards.values() ].filter( ( card ) => card.type === 'landmark' && onSkull( card ) ) : [];
   const noEntry = skullCards.filter( ( card ) => ! feature.byCard.has( card.id ) ).map( ( card ) => card.id );
   const joints = skullCards.filter( ( card ) => card.id.startsWith( 'joint.' ) ).length;
   const points = skullCards.filter( ( card ) => card.id.startsWith( 'point.' ) ).length;
-  test( 'skull landmarks: every entry has its card and every suture and point card has an entry', ! noCard.length && ! noEntry.length && skullCards.length > 0,
-    { noCard, noEntry, joints, points } );
-  evidence.counts = { entries: entries.length, cards: skullCards.length, joints, points };
+  const others = skullCards.length - joints - points;
+  test( 'skull landmarks: every entry has its card and every skull landmark card has an entry', ! noCard.length && ! noEntry.length && skullCards.length > 0,
+    { noCard, noEntry, joints, points, others } );
+  evidence.counts = { entries: entries.length, cards: skullCards.length, joints, points, others };
 
   // the colour belongs to the card: its left and right (and every bone's) entries share it
   const split = [];
