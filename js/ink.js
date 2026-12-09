@@ -496,7 +496,9 @@ export class Ink {
   _paintAll(ctx, box, scale) {
     const rs = this.recs;
     const vis = r => !r.erased && !r.tmp && (!box || (r.x1 + r.W >= box[0] && r.x0 - r.W <= box[2] && r.y1 + r.W >= box[1] && r.y0 - r.W <= box[3]));
-    for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (r.hl && vis(r)) this._paint(ctx, r); }
+    // GLITCH FIX 2026-12-08: highlighters newest first, so a newer one lies UNDER the older ones, exactly as
+    // a finished highlighter is put onto the page (destination-over) and as its live stroke shows (under the ink layer)
+    for (let i = rs.length - 1; i >= 0; i--) { const r = rs[i]; if (r.hl && vis(r)) this._paint(ctx, r); }
     this._ruling(ctx, scale);
     for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (!r.hl && vis(r)) this._paint(ctx, r); }
   }
@@ -631,6 +633,13 @@ export class Ink {
     st.W = (hl ? PALETTE.highlighter : PALETTE.pen).widths[sel.w];
     if (st.W == null) st.W = hl ? 14 : 2.5;
     st.col = (hl ? PALETTE.highlighter : PALETTE.pen).colours[sel.c] || (hl ? '#ffd400' : '#1d1d1f');
+    // GLITCH FIX 2026-12-08: a live highlighter is shown UNDER the committed layer (pen ink stays crisp on
+    // top, as after the commit); pen strokes and the eraser circle are shown over it
+    { const v = shared(), h = this.host;
+      if (v.ink.parentNode === h && v.live.parentNode === h) {
+        if (hl && !eraser) { if (v.live.nextSibling !== v.ink) h.insertBefore(v.live, v.ink); }
+        else if (v.ink.nextSibling !== v.live) h.insertBefore(v.live, v.ink.nextSibling);
+      } }
     if (!eraser) {
       const lx = this.lx;
       if (lx) {
@@ -1066,11 +1075,28 @@ export class Ink {
     const t0 = performance.now();
     const n = st.n;
     const sx = this.sx, sy = this.sy, sw = this.sw, pe = this.pe;
+    // GLITCH FIX 2026-12-08: the first pressure stroke of a visit is found out here (the rule endStroke uses),
+    // not only at pen-up: the live line is drawn again once with pressure widths, so the width does not jump at commit
+    if (!st.usePress && !st.hl && n > 0) {
+      if (st.pmn == null) { st.pmn = 9; st.pmx = -9; st.p0 = true; st.p5 = true; st.pi = 0; }
+      for (let i = st.pi; i < n; i++) {
+        const p = this.rp[i]; if (p < st.pmn) st.pmn = p; if (p > st.pmx) st.pmx = p;
+        if (p !== 0) st.p0 = false; if (p !== 0.5) st.p5 = false;
+      }
+      st.pi = n;
+      if (V.press[st.ik] || (!st.p0 && !st.p5 && st.pmx - st.pmn > K.NOPRESS_SPREAD)) {
+        st.usePress = true; V.press[st.ik] = true;
+        st.sm = 0; st.pd = 0; st.tail = null; st.n0dot = false;
+        lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height);
+      }
+    }
     const W = st.W, usePress = st.usePress, thin = this.speedThin && !usePress && !st.hl;
     for (let i = st.sm; i < n; i++) {
       if (i === 0) { sx[0] = this.rx[0]; sy[0] = this.ry[0]; pe[0] = this.rp[0]; this._v = 0; }
       else {
-        sx[i] = sx[i - 1] + K.STREAMLINE * (this.rx[i] - sx[i - 1]); sy[i] = sy[i - 1] + K.STREAMLINE * (this.ry[i] - sy[i - 1]);
+        // GLITCH FIX 2026-12-08: the live line follows the samples themselves, as the finished line does
+        // (REVIEW 2026-12-08 in _geo); the old streamline made it lag and then jump about 1 px at pen-up
+        sx[i] = this.rx[i]; sy[i] = this.ry[i];
         pe[i] = pe[i - 1] + K.PRESSURE_EASE * (this.rp[i] - pe[i - 1]);
         if (thin) {
           const dt = Math.max(1, this.rt_[i] - this.rt_[i - 1]);
@@ -1091,7 +1117,15 @@ export class Ink {
       lx.beginPath(); lx.rect(b[0], b[1], b[2], b[3]); lx.clip();
       lx.clearRect(b[0], b[1], b[2], b[3]);
       this._setT(lx);
-      for (let i = Math.max(1, st.pd - 3); i <= st.pd; i++) this._seg(lx, i);
+      // GLITCH FIX 2026-12-08: every settled segment that reaches into the cleared box is drawn again (not
+      // only the last 3): a wide highlighter, slow drawing or a line crossing its own start lost bites before
+      const bx0 = (b[0] / r - v.ox) / v.s, by0 = (b[1] / r - v.oy) / v.s, bx1 = ((b[0] + b[2]) / r - v.ox) / v.s, by1 = ((b[1] + b[3]) / r - v.oy) / v.s;
+      for (let i = 1; i <= st.pd; i++) {
+        const a = i >= 2 ? i - 2 : 0, h = sw[i >= 2 ? i - 1 : 0] / 2 + 1 / v.s;
+        const x0 = Math.min(sx[a], sx[i - 1], sx[i]) - h, x1 = Math.max(sx[a], sx[i - 1], sx[i]) + h;
+        const y0 = Math.min(sy[a], sy[i - 1], sy[i]) - h, y1 = Math.max(sy[a], sy[i - 1], sy[i]) + h;
+        if (x1 >= bx0 && x0 <= bx1 && y1 >= by0 && y0 <= by1) this._seg(lx, i);
+      }
       if (st.pd === 0 && st.n0dot) { lx.beginPath(); lx.arc(sx[0], sy[0], sw[0] / 2, 0, TAU); lx.fill(); }
       lx.restore();
     }
