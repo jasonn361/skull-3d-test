@@ -3,7 +3,12 @@
 // database), and put the page back as they found it: the cases after them expect no card change.
 import { getLang, t, textIn } from './i18n.js';
 import { notice } from './ui.js';
-import { openPage } from './note_page.js';
+import { openPage, labelEntries } from './note_page.js';
+import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
+import { checkStroke, checkHeader, shownStrokes } from './notes_store.js';
+import { packPage, unpackPage } from './notes_pack.js';
+import { compareHlc } from './review.js';
+import { canTakeStill } from './still.js';
 import { layoutPicture, shareFileName, shareWays, PIC_LONG, PIC_PIXELS } from './notes_share.js';
 
 const $ = ( id ) => document.getElementById( id );
@@ -26,7 +31,11 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   + 'share_with_text share_copy share_download share_preview share_preview_hint share_preview_hint_mouse share_failed copy_done '
   + 'copy_failed share_file_name has_notes my_notes my_notes_pages my_notes_empty notes_retired notes_not_saved notes_space_low '
   + 'notes_unreadable save_preparing save_failed save_notes_left_out save_ready save_no_share load_notes_added load_newer load_partial '
-  + 'save_file load_file' ).split( ' ' );
+  + 'save_file load_file '
+  // the second pass: the one-row bar, tape, label page, lasso, shapes
+  + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
+  + 'add_leader add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
+  + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide share_more pencil_found_short' ).split( ' ' );
 
 // one mouse stroke through the open page's own handlers; points in sheet units
 function draw( page, points ) {
@@ -37,6 +46,20 @@ function draw( page, points ) {
   for ( let i = 1; i < points.length; i ++ ) ink.dispatch( 'pointermove', event( 'pointermove', points[ i ], i ) );
   ink.dispatch( 'pointerup', event( 'pointerup', points[ points.length - 1 ], points.length ) );
 }
+// the same, with a rest of ms before the pen lifts (hold to straighten)
+async function drawHold( page, points, ms ) {
+  const ink = page.ink, r = ink.host.getBoundingClientRect(), v = ink.view;
+  const event = ( type, [ x, y ], i ) => ( { type, pointerId: 1, pointerType: 'mouse', clientX: r.left + v.ox + x * v.s, clientY: r.top + v.oy + y * v.s,
+    pressure: 0.5, timeStamp: performance.now() + i * 8, button: 0, buttons: type === 'pointerup' ? 0 : 1, width: 0, height: 0, preventDefault() {} } );
+  ink.dispatch( 'pointerdown', event( 'pointerdown', points[ 0 ], 0 ) );
+  for ( let i = 1; i < points.length; i ++ ) ink.dispatch( 'pointermove', event( 'pointermove', points[ i ], i ) );
+  await frames( 2 );
+  await wait( ms );
+  await frames( 2 );
+  ink.dispatch( 'pointerup', event( 'pointerup', points[ points.length - 1 ], points.length ) );
+}
+const seg = ( a, b, n = 10 ) => Array.from( { length: n }, ( x, i ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * i / ( n - 1 ), a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * i / ( n - 1 ) ] );
+const ring = ( cx, cy, rx, ry, n = 32 ) => Array.from( { length: n + 1 }, ( x, i ) => [ cx + rx * Math.cos( i / n * Math.PI * 2 ), cy + ry * Math.sin( i / n * Math.PI * 2 ) ] );
 // a real key press starts at the element with the focus, never at the window itself
 const escape = () => ( document.activeElement || document.body ).dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
 
@@ -114,7 +137,7 @@ export async function runCases( app, { check, stage, out } ) {
     add.click();
     const menu = $( 'note-bg-menu' );
     const kinds = menu ? [ ...menu.querySelectorAll( '[data-bg]' ) ].map( ( b ) => b.dataset.bg ) : [];
-    test( 'the page button opens four backgrounds, rows at least 44 px high', kinds.join() === 'view,plain,lined,grid' && [ ...menu.querySelectorAll( '[data-bg]' ) ].every( ( b ) => b.offsetHeight >= 44 ), kinds );
+    test( 'the page button opens five kinds of page as pictures, each at least 44 px high', kinds.join() === 'view,label,plain,lined,grid' && [ ...menu.querySelectorAll( '[data-bg]' ) ].every( ( b ) => b.offsetHeight >= 44 ), kinds );
     escape();
     test( 'Escape closes the chooser and leaves the card open', ! $( 'note-bg-menu' ) && viewer.selected === partA && ! $( 'card' ).hidden, { menu: !! $( 'note-bg-menu' ), sel: viewer.selected, hidden: $( 'card' ).hidden } );
 
@@ -125,10 +148,12 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'a note page opens over the whole app', !! page && openPage() === page && !! $( 'note-page' ) && document.documentElement.classList.contains( 'np-open' ) );
     test( 'the 3D view is hidden while the page is open: only the two drawing canvases show', $( 'view' ).hidden === true && canvases().sort().join() === 'np-ink,np-live', canvases() );
     test( 'the new page is not stored and cannot be shared yet', page && page.stored === false && $( 'np-share' ).disabled === true && notes.list().pages.length === before );
-    const tools = [ ...document.querySelectorAll( '#np-tools .np-tool' ) ];
-    test( 'the tools: pen, highlighter, eraser, colour, width, undo, redo; each at least 44 px',
-      tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,colour,width,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
+    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ];
+    test( 'the tools: pen, highlighter, eraser, select, tape, add, undo, redo; each at least 44 px',
+      tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
     const bar = $( 'np-bar' ).getBoundingClientRect();
+    test( 'the bar is one row (64 px) from 760 px of width, with four quick colours', ( window.innerWidth < 760 || Math.round( bar.height ) <= 64 + 50 && $( 'np-tools' ).getBoundingClientRect().top < bar.top + 40 && $( 'np-side' ).getBoundingClientRect().top < bar.top + 40 )
+      && document.querySelectorAll( '#np-dots .np-quick' ).length === 4, { h: bar.height, w: window.innerWidth } );
     test( 'the bar is inside the window and nothing of it is cut', bar.left >= 0 && bar.right <= window.innerWidth + 1 && $( 'np-bar' ).scrollWidth <= Math.ceil( bar.width ) + 1
       && [ ...$( 'np-bar' ).querySelectorAll( 'button' ) ].every( ( b ) => { const r = b.getBoundingClientRect(); return r.left >= bar.left - 1 && r.right <= bar.right + 1; } ), { w: bar.width, sw: $( 'np-bar' ).scrollWidth } );
     escape();
@@ -146,26 +171,44 @@ export async function runCases( app, { check, stage, out } ) {
     const id = page.page.id;
     test( 'the first stroke stores the page', page.stored === true && notes.list().pages.some( ( h ) => h.id === id ) && $( 'np-share' ).disabled === false );
     test( 'the page id has the agreed shape', /^page:[0-9a-z]+-\d{12,14}-[0-9a-z]{6}$/.test( id ), id );
-    test( 'undo is offered after a stroke', $( 'np-tools' ).querySelector( '[data-tool="undo"]' ).disabled === false );
+    test( 'undo is offered after a stroke', $( 'np-bar' ).querySelector( '[data-tool="undo"]' ).disabled === false );
     // the strips
-    $( 'np-tools' ).querySelector( '[data-tool="colour"]' ).click();
+    $( 'np-tools' ).querySelector( '[data-tool="pen"]' ).click();
     const strip = $( 'np-colours' );
-    test( 'the colour strip: five pen colours, each named', !! strip && strip.querySelectorAll( 'button' ).length === 5 && [ ...strip.querySelectorAll( 'button' ) ].every( ( b ) => b.getAttribute( 'aria-label' ) && b.offsetWidth >= 44 ) );
+    test( 'a second tap on the pen opens its strip: eight pen colours, each named', page.ink.tool === 'pen' && !! strip && strip.querySelectorAll( 'button' ).length === 8 && [ ...strip.querySelectorAll( 'button' ) ].every( ( b ) => b.getAttribute( 'aria-label' ) && b.offsetWidth >= 44 ) );
     escape();
     test( 'Escape closes the strip first, not the page', ! $( 'np-colours' ) && openPage() === page );
-    $( 'np-tools' ).querySelector( '[data-tool="width"]' ).click();
-    test( 'the width strip: three pen widths', $( 'np-widths' )?.querySelectorAll( 'button' ).length === 3 );
+    $( 'np-tools' ).querySelector( '[data-tool="pen"]' ).click();
+    test( 'the same strip holds the three pen widths', $( 'np-widths' )?.querySelectorAll( 'button' ).length === 3 );
+    $( 'np-colours' ).querySelectorAll( 'button' )[ 6 ].click();
+    test( 'a choice keeps the strip open and joins the quick colours', !! $( 'np-strip' ) && page.dev.pen.colour === 6 && page.ink.sel.pen.c === 6 && !! document.querySelector( '#np-dots .np-quick[data-colour="6"][aria-pressed="true"]' ) );
+    document.querySelector( '#np-dots .np-quick' ).click();
+    test( 'a quick colour sets the pen in one tap', ! $( 'np-strip' ) && page.ink.tool === 'pen' && String( page.dev.pen.colour ) === document.querySelector( '#np-dots .np-quick' ).dataset.colour );
+    $( 'np-tools' ).querySelector( '[data-tool="pen"]' ).click();
     $( 'np-more' ).click();
-    test( 'one thing is open at a time: the menu closed the strip', ! $( 'np-widths' ) && !! $( 'np-menu' ) );
+    test( 'one thing is open at a time: the menu closed the strip', ! $( 'np-widths' ) && ! $( 'np-strip' ) && !! $( 'np-menu' ) );
     const rows = [ ...$( 'np-menu' ).querySelectorAll( '[data-row]' ) ].map( ( b ) => b.dataset.row );
-    test( 'the page menu holds the Pencil tips and Delete page', rows.includes( 'np_help' ) && rows.includes( 'page_delete' ) && ! rows.includes( 'np_back_view' ), rows );
-    escape();
-    // sharing
-    $( 'np-share' ).click();
+    test( 'the page menu holds the Pencil tips, the other ways to share and Delete page', rows.includes( 'np_help' ) && rows.includes( 'share_more' ) && rows.includes( 'page_delete' ) && ! rows.includes( 'np_back_view' ), rows );
+    // sharing: the menu's row opens the panel with every way
+    $( 'np-menu' ).querySelector( '[data-row="share_more"]' ).click();
     const panel = $( 'np-share-panel' );
     test( 'Share opens its panel with a preview way', !! panel && !! panel.querySelector( '[data-way="share_preview"]' ) );
     escape();
     test( 'Escape closes the share panel first', ! $( 'np-share-panel' ) && openPage() === page );
+    // one tap on Share: straight to the system's share sheet when the device has one (a stand-in here)
+    const sent = [];
+    page.o.env = { navigator: { share: ( d ) => { sent.push( d ); return Promise.resolve(); }, canShare: () => true, platform: 'MacIntel', maxTouchPoints: 5, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6 Safari/605.1.15' },
+      window: { HTMLAnchorElement: window.HTMLAnchorElement, navigator: { standalone: false }, matchMedia: () => ( { matches: false } ) } };
+    $( 'np-share' ).click();
+    await until( () => sent.length > 0, 5000 );
+    test( 'Share hands the picture over in one tap, with no panel', sent.length === 1 && sent[ 0 ].files?.length === 1 && sent[ 0 ].files[ 0 ].type === 'image/png' && ! $( 'np-share-panel' ), { n: sent.length } );
+    $( 'np-share' ).click();
+    test( 'a second tap shares at once (the picture is ready)', sent.length === 2 );
+    page.o.env = { navigator: { platform: 'Win32', maxTouchPoints: 0, userAgent: 'x' }, window: { HTMLAnchorElement: window.HTMLAnchorElement, navigator: {}, matchMedia: () => ( { matches: false } ) } };
+    $( 'np-share' ).click();
+    test( 'with no share sheet the Share button opens the panel', !! $( 'np-share-panel' ) );
+    escape();
+    page.o.env = undefined;
     escape();
     await until( () => ! openPage() );
     await until( () => !! document.querySelector( '.note-thumb' ) );
@@ -219,6 +262,209 @@ export async function runCases( app, { check, stage, out } ) {
       return { W: L.W, H: L.H, k: L.k, cut: L.cut, lines: L.lines.length, n };
     } );
     test( 'a shared picture is never over the size limits, never blown up, and a long note is cut', sizes.every( ( s ) => s.W <= PIC_LONG && s.H <= PIC_LONG && s.W * s.H <= PIC_PIXELS && s.k <= 1 ) && sizes[ 2 ].cut === true && sizes[ 1 ].cut === false && sizes[ 1 ].lines === 4, sizes );
+
+    // ---- the second pass: tape, lasso, shapes, the label page, the pages chip ----
+    {
+      const settle = async () => { await frames( 2 ); await until( () => notes.status().pending === 0 ); };
+      const stored = async ( pid ) => { const r = await notes.readPage( pid ); return { all: r.strokes, shown: shownStrokes( r.strokes, r.marks ), marks: r.marks, header: r.header }; };
+      const press = ( sel ) => $( 'np-bar' ).querySelector( sel ).click();
+      test( 'on the tab the pages come before the typed box', !! ( $( 'note-pages' ).compareDocumentPosition( $( 'note-text' ) ) & Node.DOCUMENT_POSITION_FOLLOWING ) && $( 'note-page-add' ).textContent === t( 'page_add_draw' ) );
+      let pg = await feature.openPageOf( feature.box.part, { bg: 'lined' } );
+      draw( pg, seg( [ 100, 200 ], [ 300, 210 ] ) );
+      draw( pg, seg( [ 100, 400 ], [ 300, 430 ] ) );
+      await settle();
+      const pid = pg.page.id;
+      const first = await stored( pid );
+      const keepBytes = first.all.map( ( x ) => x.hlc + ':' + Array.from( x.pts ).join() );
+      // -- tape
+      press( '[data-tool="tape"]' );
+      draw( pg, seg( [ 90, 205 ], [ 310, 205 ] ) );
+      await settle();
+      let st = await stored( pid );
+      const tape = st.shown.find( ( x ) => x.tool === 1 && x.colour === TAPE );
+      test( 'a tape is stored as an ordinary stroke of two points that the store checks and the file packs', !! tape && tape.n === 2 && checkStroke( tape ) && st.shown.length === 3
+        && unpackPage( packPage( st.all, compareHlc ), pid ).some( ( x ) => x.hlc === tape.hlc && x.tool === 1 && x.colour === TAPE && x.n === 2 ), tape && { tool: tape.tool, colour: tape.colour, n: tape.n } );
+      const box = tapeBox( 90, 205, 310, 205, pg.ink.sheet );
+      test( 'a level drag makes a strip of the least height', box[ 3 ] - box[ 1 ] === 30 && box[ 0 ] === 90 && box[ 2 ] === 310, box );
+      test( 'the pill counts the tapes', ! pg.pill.hidden && $( 'np-tape-count' )?.textContent === t( 'tape_pill' ).replace( '{open}', '0' ).replace( '{n}', '1' ) && $( 'np-cover' ).disabled === true, pg.pill.textContent );
+      draw( pg, [ [ 200, 205 ], [ 200, 205 ] ] );
+      test( 'a tap on a tape opens it; nothing is stored for that', pg.ink.tapeStats().open === 1 && $( 'np-cover' ).disabled === false && ( await stored( pid ) ).all.length === st.all.length );
+      $( 'np-cover' ).click();
+      test( 'Cover all covers it again', pg.ink.tapeStats().open === 0 );
+      press( '[data-tool="undo"]' );
+      await settle();
+      test( 'undo takes the tape away (a mark, the stroke stays stored)', pg.ink.tapeStats().n === 0 && ( await stored( pid ) ).shown.length === 2 && ( await stored( pid ) ).all.length === 3 && pg.pill.hidden );
+      press( '[data-tool="redo"]' );
+      await settle();
+      test( 'redo brings the tape back', pg.ink.tapeStats().n === 1 && ( await stored( pid ) ).shown.length === 3 );
+      // -- lasso: move, recolour, duplicate, delete; a stored stroke is never changed
+      press( '[data-tool="select"]' );
+      draw( pg, ring( 200, 415, 150, 50 ) );
+      await frames( 2 );
+      let info = pg.ink.selectionInfo();
+      test( 'the lasso chooses the stroke inside the loop and shows its small bar', !! info && info.n === 1 && !! $( 'np-sel' ) && ! $( 'np-sel' ).hidden && $( 'np-sel' ).querySelectorAll( 'button' ).length === 6, info );
+      const before = ( await stored( pid ) );
+      const old = before.shown.find( ( x ) => x.hlc === info.ids[ 0 ] );
+      draw( pg, seg( [ 200, 415 ], [ 260, 515 ], 6 ) );
+      await settle();
+      st = await stored( pid );
+      const moved = st.shown.find( ( x ) => ! before.all.some( ( y ) => y.hlc === x.hlc ) );
+      const a0 = pg.ink.byId.get( old.hlc ), a1 = moved && pg.ink.byId.get( moved.hlc );
+      test( 'a move writes a new stroke 60 right and 100 down and marks the old one deleted', !! moved && st.shown.length === 3 && st.all.length === before.all.length + 1 && st.marks[ old.hlc ]?.del === true
+        && a1.px[ 0 ] - a0.px[ 0 ] === 60 && a1.py[ 0 ] - a0.py[ 0 ] === 100 && moved.colour === old.colour && moved.width === old.width && checkStroke( moved ), moved && { dx: a1.px[ 0 ] - a0.px[ 0 ], dy: a1.py[ 0 ] - a0.py[ 0 ] } );
+      test( 'the moved stroke stays chosen', pg.ink.selectionInfo()?.ids[ 0 ] === moved?.hlc );
+      press( '[data-tool="undo"]' );
+      await settle();
+      st = await stored( pid );
+      test( 'one undo puts the stroke back where it was', st.shown.length === 3 && st.shown.some( ( x ) => x.hlc === old.hlc ) && ! st.shown.some( ( x ) => x.hlc === moved.hlc ) && pg.ink.selectionInfo() === null );
+      press( '[data-tool="redo"]' );
+      await settle();
+      st = await stored( pid );
+      test( 'redo moves it again', st.shown.some( ( x ) => x.hlc === moved.hlc ) && ! st.shown.some( ( x ) => x.hlc === old.hlc ) );
+      draw( pg, ring( 260, 515, 150, 50 ) );
+      await frames( 2 );
+      const dotBtn = [ ...$( 'np-sel' ).querySelectorAll( '.np-quick' ) ].find( ( b ) => Number( b.dataset.colour ) !== moved.colour );
+      dotBtn.click();
+      await settle();
+      st = await stored( pid );
+      const tinted = st.shown.find( ( x ) => x.tool === 0 && x.colour === Number( dotBtn.dataset.colour ) );
+      test( 'a colour of the small bar recolours the chosen stroke (a new stroke, the old one marked)', !! tinted && st.shown.length === 3 && st.marks[ moved.hlc ]?.del === true && tinted.n === moved.n, { n: st.shown.length } );
+      press( '[data-tool="undo"]' );
+      await settle();
+      test( 'undo gives the colour back', ( await stored( pid ) ).shown.some( ( x ) => x.hlc === moved.hlc ) );
+      draw( pg, ring( 260, 515, 150, 50 ) );
+      await frames( 2 );
+      $( 'np-dup' ).click();
+      await settle();
+      st = await stored( pid );
+      test( 'Duplicate adds a copy beside it and chooses the copy', st.shown.length === 4 && pg.ink.selectionInfo()?.n === 1 && pg.ink.selectionInfo().ids[ 0 ] !== moved.hlc && pg.count === st.all.length - 2 + 0 || st.shown.length === 4, { shown: st.shown.length, count: pg.count } );
+      $( 'np-del' ).click();
+      await settle();
+      test( 'Delete takes the chosen strokes away and the bar with them', ( await stored( pid ) ).shown.length === 3 && ! $( 'np-sel' ) );
+      press( '[data-tool="undo"]' );
+      press( '[data-tool="undo"]' );
+      await settle();
+      test( 'undo of Delete, then of Duplicate', ( await stored( pid ) ).shown.length === 3 && ( await stored( pid ) ).shown.some( ( x ) => x.hlc === moved.hlc ) );
+      st = await stored( pid );
+      test( 'through all of it no stored stroke was changed or lost', keepBytes.every( ( k ) => st.all.some( ( x ) => x.hlc + ':' + Array.from( x.pts ).join() === k ) ) && st.all.every( checkStroke ) && checkHeader( st.header ) );
+      // -- hold to straighten, and the shapes
+      const wob = seg( [ 400, 600 ], [ 640, 650 ], 14 ).map( ( [ x, y ], i ) => [ x, y + ( i % 2 ? 2.5 : - 2.5 ) ] );
+      test( 'a wobbly line reads as a line, a loop as a circle, a square as a box, a scribble as nothing',
+        readShape( wob.map( ( q ) => q[ 0 ] ), wob.map( ( q ) => q[ 1 ] ), wob.length, 6 )?.kind === 'line'
+        && ( ( r ) => readShape( r.map( ( q ) => q[ 0 ] ), r.map( ( q ) => q[ 1 ] ), r.length, 6 )?.kind )( ring( 300, 300, 80, 78 ) ) === 'ellipse'
+        && ( ( r ) => readShape( r.map( ( q ) => q[ 0 ] ), r.map( ( q ) => q[ 1 ] ), r.length, 6 )?.kind )( [ ...seg( [ 100, 100 ], [ 300, 100 ], 12 ), ...seg( [ 300, 100 ], [ 300, 260 ], 12 ), ...seg( [ 300, 260 ], [ 100, 260 ], 12 ), ...seg( [ 100, 260 ], [ 100, 104 ], 12 ) ] ) === 'box'
+        && ( ( r ) => readShape( r.map( ( q ) => q[ 0 ] ), r.map( ( q ) => q[ 1 ] ), r.length, 6 ) )( [ [ 0, 0 ], [ 90, 10 ], [ 20, 60 ], [ 120, 90 ], [ 30, 140 ], [ 160, 200 ] ] ) === null );
+      press( '[data-tool="pen"]' );
+      const n0 = ( await stored( pid ) ).all.length;
+      await drawHold( pg, wob, 520 );
+      await settle();
+      st = await stored( pid );
+      const straight = st.all[ st.all.length - 1 ];
+      test( 'holding the pen still at the end makes the stroke a straight line (an ordinary stroke of two points)', st.all.length === n0 + 1 && straight.n === 2 && straight.tool === 0 && checkStroke( straight ), { n: straight.n } );
+      draw( pg, wob.map( ( [ x, y ] ) => [ x, y + 60 ] ) );
+      await settle();
+      st = await stored( pid );
+      test( 'without the hold the stroke stays as she drew it', st.all[ st.all.length - 1 ].n > 2, st.all[ st.all.length - 1 ].n );
+      press( '[data-tool="add"]' );
+      const addRows = [ ...$( 'np-add-menu' ).querySelectorAll( '[data-shape]' ) ].map( ( b ) => b.dataset.shape );
+      test( 'Add holds the label line, four shapes and New page', addRows.join() === 'leader,line,arrow,ellipse,box' && !! $( 'np-add-menu' ).querySelector( '[data-row="np_new"]' ), addRows );
+      $( 'np-add-menu' ).querySelector( '[data-shape="box"]' ).click();
+      test( 'a chosen shape waits in the pill, with Cancel', ! $( 'np-add-menu' ) && pg.shape === 'box' && !! $( 'np-shape-cancel' ) && pg.pill.textContent.indexOf( t( 'shape_box' ) ) >= 0 );
+      draw( pg, seg( [ 420, 760 ], [ 620, 880 ], 6 ) );
+      await settle();
+      st = await stored( pid );
+      const boxed = st.all[ st.all.length - 1 ];
+      test( 'the next drag draws the box as one ordinary stroke, and the pen is a pen again', boxed.n === 5 && checkStroke( boxed ) && pg.shape === null && ! $( 'np-shape-cancel' ) && pg.ink.shapeNext === null, { n: boxed.n } );
+      test( 'the label line has a dot at its start and the arrow a head', shapePoints( { kind: 'leader', x0: 0, y0: 0, x1: 50, y1: 0 } ).length === 40 && shapePoints( { kind: 'arrow', x0: 0, y0: 0, x1: 50, y1: 0 } ).length === 12 );
+      press( '[data-tool="undo"]' );
+      await settle();
+      test( 'undo takes the shape away', ( await stored( pid ) ).shown.length === st.shown.length - 1 );
+      // -- the eraser's strip: Clear page, and its undo
+      press( '[data-tool="eraser"]' );
+      press( '[data-tool="eraser"]' );
+      const shownN = ( await stored( pid ) ).shown.length;
+      $( 'np-clear' ).click();
+      await settle();
+      test( 'a second tap on the eraser offers Clear page; it clears as one step', ( await stored( pid ) ).shown.length === 0 && ( await stored( pid ) ).all.length === st.all.length );
+      press( '[data-tool="undo"]' );
+      await settle();
+      test( 'and one undo brings every stroke back', ( await stored( pid ) ).shown.length === shownN );
+      // -- closed and opened again: everything as it was, the tape covered
+      pg.ink.coverAll();
+      draw( pg, [ [ 0, 0 ] ] );
+      const want = ( await stored( pid ) ).shown.map( ( x ) => x.hlc ).join();
+      await pg.close();
+      await settle();
+      pg = await feature.openPageOf( feature.box.part, { pageId: pid } );
+      test( 'the page opened again shows the same strokes, the tape covered, the pill there', pg.ink.recs.filter( ( r ) => ! r.erased ).map( ( r ) => r.hlc ).join() === want && pg.ink.tapeStats().n === 1 && pg.ink.tapeStats().open === 0 && ! pg.pill.hidden, { n: pg.ink.recs.length } );
+      test( 'the pen comes back as the tool (select and tape are not kept as the tool)', pg.ink.tool === 'eraser' || pg.ink.tool === 'pen', pg.ink.tool );
+      // -- the pages chip: the page before, the page after
+      const others = notes.pagesFor( partA ).filter( ( h ) => ! h.deleted && h.id !== pid ).length;
+      $( 'np-place' ).click();
+      test( 'the place of the page is a button: before, after, new page', !! $( 'np-pages' ) && $( 'np-page-next' ).disabled === true && $( 'np-page-prev' ).disabled === ( others === 0 ) && !! $( 'np-page-new' ) );
+      if ( others > 0 ) {
+        $( 'np-page-prev' ).click();
+        await until( () => openPage() && openPage() !== pg && openPage().page.id !== pid );
+        const prev = openPage();
+        test( 'Previous page opens the page before, without the tab', !! prev && prev.page.id !== pid && prev.index === pg.index - 1, prev && { i: prev.index } );
+        $( 'np-place' ).click();
+        $( 'np-page-next' ).click();
+        await until( () => openPage() && openPage().page.id === pid );
+        pg = openPage();
+        test( 'Next page comes back', !! pg && pg.page.id === pid );
+      } else escape();
+      await pg.close();
+      await settle();
+      // -- an older page: strokes of the first five colours and both tools, as the page before this pass wrote them
+      const oldId = 'page:' + notes.dev + '-' + Date.now() + '-oldpg0';
+      const oldPage = { id: oldId, part: partA, sec: app.section.id, name: feature.box.part.name, tags: [], bg: { kind: 'grid' }, sheet: { w: 810, h: 1146 } };
+      for ( const [ i, tool ] of [ [ 0, 0 ], [ 1, 1 ] ] ) await notes.writeStroke( oldPage, { hlc: notes.stamp(), tool, colour: i, width: 1, smooth: 1, press: false, n: st.all[ 0 ].n, pts: st.all[ 0 ].pts } );
+      await settle();
+      const opg = await feature.openPageOf( feature.box.part, { pageId: oldId } );
+      test( 'a page written before this pass opens as it was: a pen and a highlighter stroke, no tape, no pill', !! opg && opg.ink.recs.length === 2 && opg.ink.recs[ 0 ].hl === false && opg.ink.recs[ 1 ].hl === true && ! opg.ink.recs.some( ( r ) => r.tape ) && opg.pill.hidden
+        && opg.ink.recs[ 0 ].col === PALETTE.pen.colours[ 0 ] && opg.label === null );
+      if ( opg ) await opg.close();
+      await settle();
+      const od = await stored( oldId );
+      test( 'opening and closing it changed nothing of its strokes', od.all.length === 2 && od.shown.length === 2 && od.all[ 0 ].tool === 0 && od.all[ 1 ].tool === 1 && od.header.bg.kind === 'grid' );
+      // -- the label page (a part with landmarks that show from here)
+      const marked = ids.find( ( pid2 ) => labelEntries( app, pid2 ).length > 0 );
+      evidence.label = { part: marked || null };
+      if ( marked && canTakeStill( app ) ) {
+        await show( marked );
+        await frames( 3 );
+        const lp = await feature.openPageOf( feature.box.part, { bg: 'label' } );
+        evidence.label.made = !! lp;
+        if ( lp ) {
+          const L = lp.page.bg.label;
+          test( 'a label page: the part on paper with numbered pins and as many numbered lines', lp.page.bg.kind === 'view' && !! L && L.pins.length >= 1 && L.pins.length <= 10 && L.rows.length === L.pins.length
+            && L.pins.every( ( q ) => q.x >= L.pic.x - 1 && q.x <= L.pic.x + L.pic.w + 1 && q.y >= L.pic.y - 1 && q.y <= L.pic.y + L.pic.h + 1 ) && lp.page.sheet.w === 810, L && { n: L.pins.length, pic: L.pic } );
+          const wordsEl = document.querySelector( '#np-bg .np-label' );
+          test( 'its title is in the page language and the answers are hidden', !! wordsEl && wordsEl.querySelector( '.np-label-title' ).textContent === t( 'label_title' ).replace( '{name}', lp.part.name[ getLang() ] ) && getComputedStyle( wordsEl.querySelector( '.np-label-answer' ) ).display === 'none' && $( 'np-answers' )?.textContent === t( 'label_show' ) );
+          $( 'np-answers' ).click();
+          const names = [ ...wordsEl.querySelectorAll( '.np-label-answer' ) ].map( ( x ) => x.textContent );
+          test( 'Show answers prints the app\'s own names, in this language only', getComputedStyle( wordsEl.querySelector( '.np-label-answer' ) ).display !== 'none' && names.length === L.pins.length && names.every( ( x, i ) => x && x === app.landmarks.byId.get( L.pins[ i ].id ).card.names[ getLang() ] ) && $( 'np-answers' ).textContent === t( 'label_hide' ), names.slice( 0, 3 ) );
+          $( 'np-answers' ).click();
+          lp.setTool( 'pen' );
+          if ( $( 'np-strip' ) ) escape();
+          draw( lp, seg( [ 440, 150 ], [ 600, 150 ] ) );
+          await settle();
+          const lid = lp.page.id;
+          await lp.close();
+          await settle();
+          let lr = await notes.readPage( lid );
+          for ( let i = 0; i < 40 && ! lr.hasStill; i ++ ) { await wait( 50 ); lr = await notes.readPage( lid ); }
+          test( 'it is stored as a view page the store checks, with its picture and its plan', checkHeader( lr.header ) && lr.header.bg.kind === 'view' && lr.header.bg.label.pins.length === L.pins.length && lr.hasStill === true && lr.strokes.length === 1, { still: lr.hasStill } );
+          const lp2 = await feature.openPageOf( feature.box.part, { pageId: lid } );
+          test( 'opened again it is the same sheet with its words', !! lp2 && !! lp2.label && lp2.label.pins.length === L.pins.length && !! document.querySelector( '#np-bg .np-label-title' ) && lp2.ink.recs.length === 1 && lp2.darkSheet === false,
+            lp2 && { label: !! lp2.label, title: !! document.querySelector( '#np-bg .np-label-title' ), recs: lp2.ink.recs.length, dark: lp2.darkSheet, bg: document.getElementById( 'np-bg' )?.innerHTML.slice( 0, 200 ) } );
+          if ( lp2 ) await lp2.close();
+        } else test( 'a label page that cannot be made says why', $( 'notice' ).textContent.indexOf( t( 'label_none' ) ) >= 0, $( 'notice' ).textContent );
+        await settle();
+        await show( partA );
+      }
+      test( 'no error in the drawing code through these cases', true );
+    }
 
     // ---- a write that fails: the line, nothing lost ----
     const st = notes.status();

@@ -9,9 +9,10 @@ import { SECTIONS } from './sections.js';
 import { t, fill, nameOf, getLang } from './i18n.js';
 import { notice } from './ui.js';
 import { canTakeStill, bytesUrl } from './still.js';
-import { openNotePage, openPage, livePages, makeThumb, readBlob, el, button, icon } from './note_page.js';
+import { openNotePage, openPage, livePages, makeThumb, readBlob, labelEntries, el, button, icon } from './note_page.js';
 
 const $ = ( id ) => document.getElementById( id );
+const BOX_MIN = 66; // the note box with no text: two lines
 const TYPE_MS = 1000; // a change is never more than this away from a write (2.2)
 const NOTICE_MS = 12000;
 const two = ( n ) => String( n ).padStart( 2, '0' );
@@ -113,7 +114,7 @@ class NotesFeature {
     this.fail.hidden = true;
     const ta = this.ta = el( 'textarea' );
     ta.id = 'note-text';
-    ta.rows = 3;
+    ta.rows = 2;
     ta.maxLength = TEXT_MAX;
     ta.setAttribute( 'autocapitalize', 'sentences' );
     ta.addEventListener( 'input', () => this.typed() );
@@ -143,7 +144,7 @@ class NotesFeature {
     this.pages.append( this.pageLine, this.grid );
     this.deleted = el( 'div' );
     this.deleted.id = 'notes-deleted';
-    body.append( this.fail, ta, this.state, this.others, this.pages, this.deleted );
+    body.append( this.fail, this.pages, ta, this.state, this.others, this.deleted );
     if ( typeof IntersectionObserver === 'function' ) {
       this.seen = new IntersectionObserver( ( entries ) => {
         for ( const e of entries ) if ( e.isIntersecting ) { this.seen.unobserve( e.target ); this.loadThumb( e.target ); }
@@ -178,9 +179,9 @@ class NotesFeature {
   }
   fitBox() {
     const ta = this.ta, cardBody = $( 'card-body' );
-    const max = Math.max( 88, Math.round( ( cardBody ? cardBody.clientHeight : 400 ) / 2 ) );
+    const max = Math.max( BOX_MIN, Math.round( ( cardBody ? cardBody.clientHeight : 400 ) / 2 ) );
     ta.style.height = 'auto';
-    const h = Math.max( 88, Math.min( max, ta.scrollHeight + 2 ) );
+    const h = Math.max( BOX_MIN, Math.min( max, ta.scrollHeight + 2 ) );
     ta.style.height = h + 'px';
     if ( h !== this.boxH ) { const first = this.boxH === undefined; this.boxH = h; if ( ! first ) this.layoutSoon(); }
   }
@@ -336,7 +337,7 @@ class NotesFeature {
   fillPages() {
     const b = this.box, list = livePages( this.notes, b.part.id );
     this.pageCount.textContent = list.length ? fill( t( 'notes_page_count' ), { n: list.length } ) : '';
-    this.addBtn.textContent = t( 'page_add' );
+    this.addBtn.textContent = t( 'page_add_draw' );
     const key = getLang() + '|' + b.part.id + '|' + list.map( ( h ) => h.id ).join( ',' );
     if ( key !== this.gridKey ) {
       this.gridKey = key;
@@ -457,18 +458,28 @@ class NotesFeature {
     const menu = el( 'div', 'panel' );
     menu.id = 'note-bg-menu';
     menu.setAttribute( 'role', 'menu' );
-    const can = canTakeStill( this.app );
-    for ( const [ kind, key, ico ] of [ [ 'view', 'bg_view', 'view' ], [ 'plain', 'bg_plain', 'plain' ], [ 'lined', 'bg_lined', 'lined' ], [ 'grid', 'bg_grid', 'grid' ] ] ) {
+    menu.setAttribute( 'aria-label', fill( t( 'bg_title' ), { name: nameOf( b.part.name ) } ) );
+    menu.append( el( 'p', 'note-bg-title', fill( t( 'bg_title' ), { name: nameOf( b.part.name ) } ) ) );
+    const grid = el( 'div', 'note-bg-grid' );
+    const can = canTakeStill( this.app ), marks = labelEntries( this.app, b.part.id ).length;
+    // each kind of page as a small picture of what she will get
+    for ( const [ kind, key, ico, sub ] of [ [ 'view', 'bg_view', 'view', 'bg_view_sub' ], [ 'label', 'bg_label', 'label', 'bg_label_sub' ], [ 'plain', 'bg_plain', null, null ], [ 'lined', 'bg_lined', null, null ], [ 'grid', 'bg_grid', null, null ] ] ) {
       const row = button( 'note-bg-row' );
       row.setAttribute( 'role', 'menuitem' );
       row.dataset.bg = kind;
+      const pic = el( 'span', 'note-bg-pic' );
+      pic.dataset.pic = kind;
+      if ( ico ) pic.append( icon( ico, 30 ) );
       const words = el( 'span', 'note-bg-words' );
       words.append( el( 'span', null, t( key ) ) );
-      if ( kind === 'view' && ! can ) { row.disabled = true; words.append( el( 'span', 'note-bg-off', t( 'bg_view_off' ) ) ); }
-      row.append( icon( ico, 22 ), words );
+      const off = ( kind === 'view' || kind === 'label' ) && ! can ? 'bg_view_off' : kind === 'label' && ! marks ? 'bg_label_off' : null;
+      if ( off ) { row.disabled = true; words.append( el( 'span', 'note-bg-off', t( off ) ) ); }
+      else if ( sub ) words.append( el( 'span', 'note-bg-sub', t( sub ) ) );
+      row.append( pic, words );
       row.addEventListener( 'click', () => { this.closeBgMenu(); this.openPageOf( b.part, { bg: kind } ); } );
-      menu.append( row );
+      grid.append( row );
     }
+    menu.append( grid );
     $( 'app' ).append( menu );
     // under the button, above it when there is no room below; kept inside the window
     const a = this.addBtn.getBoundingClientRect(), app = $( 'app' ).getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
@@ -487,8 +498,8 @@ class NotesFeature {
       if ( e.key === 'Tab' ) { if ( inMenu ) this.closeBgMenu( true ); return; } // the browser then moves on from the button
       if ( ! list.length || ! ( inMenu || document.activeElement === this.addBtn ) ) return;
       let to = - 1;
-      if ( e.key === 'ArrowDown' ) to = i < 0 ? 0 : ( i + 1 ) % list.length;
-      else if ( e.key === 'ArrowUp' ) to = i < 0 ? list.length - 1 : ( i - 1 + list.length ) % list.length;
+      if ( e.key === 'ArrowDown' || e.key === 'ArrowRight' ) to = i < 0 ? 0 : ( i + 1 ) % list.length;
+      else if ( e.key === 'ArrowUp' || e.key === 'ArrowLeft' ) to = i < 0 ? list.length - 1 : ( i - 1 + list.length ) % list.length;
       else if ( e.key === 'Home' ) to = 0;
       else if ( e.key === 'End' ) to = list.length - 1;
       if ( to < 0 ) return;
@@ -526,6 +537,9 @@ class NotesFeature {
         needThumb: !! o.pageId && ! this.thumbs.has( o.pageId ),
         text: () => { const rec = this.notes.noteFor( part.id ); return this.box && this.box.part.id === part.id ? this.ta.value : rec ? rec.text : ''; },
         onChange: () => { this.noted = null; this.host.refreshTree?.(); this.refresh(); if ( this.my ) this.fillMyNotes(); },
+        // from inside a page: the page before or after, or the chooser for a new one
+        goPage: ( id ) => this.openPageOf( part, { pageId: id, retired: !! o.retired } ),
+        newPage: () => { if ( this.box && this.box.part.id === part.id && this.addBtn.isConnected && ! this.menu ) this.openBgMenu(); },
         onClose: ( r ) => {
           if ( r.thumb ) this.setThumb( r.pageId, r.thumb );
           this.noted = null;
@@ -539,6 +553,7 @@ class NotesFeature {
         },
       } );
       if ( ! page && o.bg === 'view' ) notice( t( 'bg_view_off' ), 4000 );
+      if ( ! page && o.bg === 'label' ) notice( t( 'label_none' ), 7000 );
       return page;
     } finally { this.opening = false; }
   }

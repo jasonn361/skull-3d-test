@@ -60,7 +60,8 @@ function paintBackdrop( ctx, w, h ) {
 // beside the card), on the theme's background. size: { w, h } in CSS px, to draw at another size
 // than the canvas has (a stored view); the viewer's own size, ratio and view offset are put back
 // before this returns. Returns { url (a JPEG data URL), w, h } or null.
-export function takeStill( app, size = null ) {
+// use( canvas, w, h, ratio ): given the drawn 3D canvas instead of making the JPEG; its result is returned.
+export function takeStill( app, size = null, use = null ) {
   if ( ! canTakeStill( app ) ) return null;
   const v = app.viewer, r = v.renderer, cam = v.camera;
   const w = Math.max( 1, Math.round( size ? size.w : v.width ) ), h = Math.max( 1, Math.round( size ? size.h : v.height ) );
@@ -68,7 +69,7 @@ export function takeStill( app, size = null ) {
     vw: v.width, vh: v.height, vp: shared.uViewport.value.clone() };
   const resized = w !== v.width || h !== v.height;
   const ratio = Math.min( v.highRatio, STILL_LONG / Math.max( w, h ) );
-  let url = null;
+  let url = null, out = null;
   const c = document.createElement( 'canvas' );
   try {
     r.setPixelRatio( ratio );
@@ -77,12 +78,15 @@ export function takeStill( app, size = null ) {
     cam.clearViewOffset();
     cam.updateProjectionMatrix();
     v.renderNow();
+    if ( use ) out = use( v.canvas, w, h, ratio );
+    else {
     c.width = Math.max( 1, Math.round( w * ratio ) ); c.height = Math.max( 1, Math.round( h * ratio ) );
     const ctx = c.getContext( '2d' );
     paintBackdrop( ctx, c.width, c.height );
     ctx.drawImage( v.canvas, 0, 0, c.width, c.height );
     url = c.toDataURL( 'image/jpeg', STILL_QUALITY );
-  } catch ( e ) { url = null; } finally {
+    }
+  } catch ( e ) { url = null; out = null; } finally {
     c.width = 1; c.height = 1;
     r.setPixelRatio( was.ratio );
     if ( resized ) { r.setSize( was.vw, was.vh, false ); shared.uViewport.value.copy( was.vp ); }
@@ -91,6 +95,7 @@ export function takeStill( app, size = null ) {
     cam.updateProjectionMatrix();
     v.requestRender();
   }
+  if ( use ) return out;
   return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w, h } : null;
 }
 

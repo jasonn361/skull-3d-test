@@ -7,10 +7,14 @@
 //   ink.setStrokes(strokes, marks); ink.setTool({tool,colour,width}); ink.undo(); ink.redo(); ink.release();
 
 export const PALETTE = {
-  pen: { colours: ['#1d1d1f', '#1a5fd6', '#d12a2a', '#18864b', '#ffffff'], widths: [1.5, 2.5, 5] },
+  pen: { colours: ['#1d1d1f', '#1a5fd6', '#d12a2a', '#18864b', '#ffffff', '#e8830c', '#7b4fd1', '#d6479b'], widths: [1.5, 2.5, 5] },
   highlighter: { colours: ['#ffd400', '#5fe07a', '#ff7ac8'], widths: [14, 28] },
 };
+// A tape (the cover-up strip) is stored as a highlighter stroke whose colour byte is TAPE: two points,
+// the opposite corners of its box. A reader that does not know it draws a plain highlighter line.
+export const TAPE = 250;
 export const K = {
+  TAPE_MIN: 30, TAPE_FILL: '#f3d978', TAPE_LINE: '#d9b94a', HOLD_MS: 400, HOLD_PX: 4, TAP_PX: 8, TAP_MS: 400, SEL: '#2f7df6', DUP_SHIFT: 24,
   STREAMLINE: 0.5, PRESSURE_EASE: 0.5, SPEED_EASE: 0.3, MIN_GAP: 1, P_LOW: 0.35, P_SPAN: 0.65,
   NOPRESS_SPREAD: 0.02, THIN_MAX: 0.45, V_REF: 1.2, SMOOTH: 1,
   CORNER_DEV: 1, JOIN_TURN: 0.9,
@@ -76,6 +80,84 @@ function pSeg2(px, py, ax, ay, bx, by) {
   const ex = ax + t * dx - px, ey = ay + t * dy - py;
   return ex * ex + ey * ey;
 }
+// the box of a tape from the two ends of its drag: never thinner than K.TAPE_MIN, kept on the sheet
+export function tapeBox(ax, ay, bx, by, sheet) {
+  let x0 = Math.min(ax, bx), x1 = Math.max(ax, bx), y0 = Math.min(ay, by), y1 = Math.max(ay, by);
+  const m = K.TAPE_MIN;
+  if (x1 - x0 < m) { const c = (x0 + x1) / 2; x0 = c - m / 2; x1 = c + m / 2; }
+  if (y1 - y0 < m) { const c = (y0 + y1) / 2; y0 = c - m / 2; y1 = c + m / 2; }
+  if (sheet) {
+    if (x0 < 0) { x1 -= x0; x0 = 0; } if (y0 < 0) { y1 -= y0; y0 = 0; }
+    if (x1 > sheet.w) { x0 = Math.max(0, x0 - (x1 - sheet.w)); x1 = sheet.w; }
+    if (y1 > sheet.h) { y0 = Math.max(0, y0 - (y1 - sheet.h)); y1 = sheet.h; }
+  }
+  return [x0, y0, x1, y1];
+}
+function inPoly(x, y, px, py, n) {
+  let c = false;
+  for (let i = 0, j = n - 1; i < n; j = i++) {
+    if (((py[i] > y) !== (py[j] > y)) && (x < (px[j] - px[i]) * (y - py[i]) / (py[j] - py[i]) + px[i])) c = !c;
+  }
+  return c;
+}
+// A hand-drawn stroke read as a shape (hold to straighten): a line, an ellipse or a box, else null.
+// x, y: the samples; tol: the least deviation allowed, in sheet units.
+export function readShape(x, y, n, tol) {
+  if (n < 4) return null;
+  let L = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i < n; i++) {
+    if (i) L += Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
+    if (x[i] < x0) x0 = x[i]; if (x[i] > x1) x1 = x[i]; if (y[i] < y0) y0 = y[i]; if (y[i] > y1) y1 = y[i];
+  }
+  const ax = x[0], ay = y[0], bx = x[n - 1], by = y[n - 1], d = Math.hypot(bx - ax, by - ay);
+  const w = x1 - x0, h = y1 - y0, diag = Math.hypot(w, h);
+  if (d > 0.8 * L && d > 0) {
+    let dev = 0;
+    for (let i = 1; i < n - 1; i++) { const q = Math.sqrt(pSeg2(x[i], y[i], ax, ay, bx, by)); if (q > dev) dev = q; }
+    if (dev > Math.max(tol, 0.08 * d)) return null;
+    const s = { kind: 'line', x0: ax, y0: ay, x1: bx, y1: by };
+    levelLine(s);
+    return s;
+  }
+  if (d < 0.3 * diag && L > 2 * diag && w > 4 * tol && h > 4 * tol) {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    let sum = 0, len = 0;
+    for (let i = 1; i < n; i++) {
+      const l = Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
+      const u = ((x[i] + x[i - 1]) / 2 - cx) / (w / 2), v = ((y[i] + y[i - 1]) / 2 - cy) / (h / 2);
+      sum += (u * u + v * v) * l; len += l;
+    }
+    const mean = len ? sum / len : 1;
+    let rx = w / 2, ry = h / 2;
+    if (Math.abs(rx - ry) / Math.max(rx, ry) < 0.12) rx = ry = (rx + ry) / 2;
+    return mean < 1.17 ? { kind: 'ellipse', x0: cx - rx, y0: cy - ry, x1: cx + rx, y1: cy + ry } : { kind: 'box', x0: cx - rx, y0: cy - ry, x1: cx + rx, y1: cy + ry };
+  }
+  return null;
+}
+// a line within 3 degrees of level or upright is made exactly so
+function levelLine(s) {
+  const dx = s.x1 - s.x0, dy = s.y1 - s.y0, a = Math.abs(Math.atan2(dy, dx)), lim = 3 * Math.PI / 180;
+  if (a < lim || Math.PI - a < lim) s.y1 = s.y0;
+  else if (Math.abs(a - Math.PI / 2) < lim) s.x1 = s.x0;
+}
+// the points of a shape, as one ordinary stroke: [x, y, x, y, ...]
+export function shapePoints(s) {
+  const out = [], { x0, y0, x1, y1 } = s;
+  if (s.kind === 'line') out.push(x0, y0, x1, y1);
+  else if (s.kind === 'leader') {                         // a dot at the start, then the line
+    for (const r of [3, 1.3]) for (let i = 0; i <= 8; i++) { const a = TAU * i / 8; out.push(x0 + r * Math.cos(a), y0 + r * Math.sin(a)); }
+    out.push(x0, y0, x1, y1);
+  } else if (s.kind === 'arrow') {
+    const len = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0), hl = clamp(0.18 * len, 10, 22);
+    out.push(x0, y0, x1, y1);
+    for (const k of [1, -1]) out.push(x1 + hl * Math.cos(a + k * 2.62), y1 + hl * Math.sin(a + k * 2.62), x1, y1);
+  } else if (s.kind === 'box') out.push(x0, y0, x1, y0, x1, y1, x0, y1, x0, y0);
+  else if (s.kind === 'ellipse') {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = Math.abs(x1 - x0) / 2, ry = Math.abs(y1 - y0) / 2;
+    for (let i = 0; i <= 48; i++) { const a = TAU * i / 48; out.push(cx + rx * Math.cos(a), cy + ry * Math.sin(a)); }
+  }
+  return out;
+}
 function orient(ax, ay, bx, by, cx, cy) { return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); }
 function segSeg2(ax, ay, bx, by, cx, cy, dx, dy) {
   const o1 = orient(ax, ay, bx, by, cx, cy), o2 = orient(ax, ay, bx, by, dx, dy);
@@ -83,6 +165,13 @@ function segSeg2(ax, ay, bx, by, cx, cy, dx, dy) {
   if (((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0)) && ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0))) return 0;
   return Math.min(pSeg2(ax, ay, cx, cy, dx, dy), pSeg2(bx, by, cx, cy, dx, dy),
     pSeg2(cx, cy, ax, ay, bx, by), pSeg2(dx, dy, ax, ay, bx, by));
+}
+
+// the box round some strokes (their widths included), in sheet units
+function boxOf(recs) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const r of recs) { const h = r.W / 2; if (r.x0 - h < x0) x0 = r.x0 - h; if (r.y0 - h < y0) y0 = r.y0 - h; if (r.x1 + h > x1) x1 = r.x1 + h; if (r.y1 + h > y1) y1 = r.y1 + h; }
+  return [x0, y0, x1, y1];
 }
 
 // ---------- per visit state: canvases are made once and reused (3.10, DT22) ----------
@@ -135,6 +224,7 @@ export class Ink {
     this.cx = null; this.lx = null; this.dead = false;
     this.redrawDue = false; this.cssDirty = false; this.raf = 0; this.wheelTimer = 0; this.stall = 0;
     this.eraseBox = null; this.circle = null;
+    this.selection = null; this.shapeNext = null; this.tapeKey = ''; this.toolBox = null;
     this.lastLiveMs = 0; this.lastEndMs = 0; this.lastEraseMs = 0; this.lastEraseFrameMs = 0; this.lastRedrawMs = 0;
     this.lastRaw = 0; this.lastKept = 0;
     this.bgState = { kind: 'blank' };
@@ -250,6 +340,8 @@ export class Ink {
     const v = shared();
     release1(v.ink); release1(v.live);
     for (const e of [v.ink, v.live, v.bg]) { e.style.transform = ''; if (e.parentNode) e.parentNode.removeChild(e); }
+    while (v.bg.lastChild && v.bg.lastChild !== v.bgImg) v.bg.removeChild(v.bg.lastChild);
+    this.selection = null;
     this._clearBgImg();
     this.cx = this.lx = null;
     if (V.active === this) V.active = null;
@@ -265,10 +357,12 @@ export class Ink {
       const p = pts[i]; px[i] = p.x; py[i] = p.y; pp[i] = p.p; pt[i] = p.t;
       if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y;
     }
+    const tape = s.tool === 'tape';
     const hl = s.tool === 'highlighter', tab = hl ? PALETTE.highlighter : PALETTE.pen;
-    const W = tab.widths[s.width] != null ? tab.widths[s.width] : tab.widths[hl ? 0 : 1];
+    let W = tab.widths[s.width] != null ? tab.widths[s.width] : tab.widths[hl ? 0 : 1];
     const col = tab.colours[s.colour] != null ? tab.colours[s.colour] : tab.colours[0];
-    return { s, hlc: s.hlc, n, px, py, pp, pt, W, col, hl, press: !!s.press && !hl, x0, y0, x1, y1, geo: null, geoKey: 0,
+    if (tape) { W = 0; [x0, y0, x1, y1] = tapeBox(px[0], py[0], px[n - 1], py[n - 1], this.sheet); }
+    return { s, hlc: s.hlc, n, px, py, pp, pt, W, col, hl, tape, peek: false, press: !!s.press && !hl && !tape, x0, y0, x1, y1, geo: null, geoKey: 0,
       erased: false, tmp: false };
   }
   _insert(rec) {
@@ -282,13 +376,20 @@ export class Ink {
     this.byId.set(rec.hlc, rec);
   }
   setStrokes(strokes, marks, quiet) {
+    if (this.st && this.st.kind !== 'draw' && this.st.kind !== 'erase') this._dropStroke();
+    const open = new Set(); for (const r of this.recs) if (r.tape && r.peek) open.add(r.hlc);
+    this.selection = null;
     this.recs = []; this.byId = new Map(); this.marks = new Map();
     for (const s of strokes) if (s && s.points && s.points.length) this._insert(this._mkRec(s));
     for (const m of marks || []) this._applyMark(m);
+    for (const id of open) { const r = this.byId.get(id); if (r && r.tape) r.peek = true; }
     this.count = (quiet && this.o.count != null) ? this.o.count : strokes.length;
     if (!quiet) { this.redrawDue = true; this._sched(); }
     else if (this.cx) this.fullRedraw();
+    if (!quiet) { this._selChanged(); this._tapesChanged(); }
   }
+  // a piece of the page laid over the sheet's background, under the ink (a label page's words)
+  overlay(el) { const v = shared(); if (el && this.host.contains(v.bg)) v.bg.appendChild(el); }
   _applyMark(m) {
     const cur = this.marks.get(m.stroke);
     if (!cur || cmpStamp(m.hlc, cur.hlc) > 0) this.marks.set(m.stroke, { del: !!m.del, hlc: m.hlc });
@@ -299,7 +400,7 @@ export class Ink {
 
   setTool(t, quiet) {
     if (!quiet) this.endStroke('tool');
-    if (t.tool) this.tool = t.tool;
+    if (t.tool && t.tool !== this.tool) { if (this.selection) this.clearSelection(); this.tool = t.tool; }
     const k = this.tool === 'highlighter' ? 'highlighter' : 'pen';
     if (t.colour != null) this.sel[k].c = t.colour;
     if (t.width != null) this.sel[k].w = t.width;
@@ -349,7 +450,9 @@ export class Ink {
     const v = shared(), a = this.view, b = this.base;
     const k = a.s / b.s, tx = a.ox - b.ox * k, ty = a.oy - b.oy * k;
     const tr = (Math.abs(k - 1) < 1e-9 && Math.abs(tx) < 1e-6 && Math.abs(ty) < 1e-6) ? '' : 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
-    v.ink.style.transform = tr; v.live.style.transform = tr;
+    v.ink.style.transform = tr;
+    const mv = this.st && this.st.kind === 'move' ? this.st : null;
+    v.live.style.transform = mv && (mv.dx || mv.dy) ? 'translate(' + (tx + mv.dx * a.s) + 'px,' + (ty + mv.dy * a.s) + 'px) scale(' + k + ')' : tr;
     v.bg.style.transform = 'translate(' + a.ox + 'px,' + a.oy + 'px) scale(' + a.s + ')';
     this.cssDirty = false;
   }
@@ -366,8 +469,9 @@ export class Ink {
     try {
       if (this.stall) { const e = performance.now() + this.stall; while (performance.now() < e) { /* busy */ } }
       const st = this.st;
-      if (st && st.kind === 'draw') this._liveFrame();
+      if (st && st.kind === 'draw') { this._holdCheck(st); if (st.shape) this._shapeFrame(st); else this._liveFrame(); }
       else if (st && st.kind === 'erase') this._eraseFrame();
+      else if (st) this._toolFrame(st);
       if (this.cssDirty) this._applyTransform();
       if (this.redrawDue && !this.st && !this.gest && !this.pdrag && !this.wheelTimer) this.fullRedraw();
     } catch (e) { this.diag.errors++; this.lastError = String(e && e.stack || e); }
@@ -472,7 +576,24 @@ export class Ink {
     // and at each sharp corner: a round join (REVIEW 2026-12-08)
     for (let k = 0; k < jx.length; k++) { ctx.moveTo(jx[k] + jw[k] / 2, jy[k]); ctx.arc(jx[k], jy[k], jw[k] / 2, 0, TAU, true); }
   }
+  _paintTape(ctx, r) {
+    const x = r.x0, y = r.y0, w = r.x1 - r.x0, h = r.y1 - r.y0;
+    ctx.save();
+    if (r.peek && !this._flat) {                          // opened: only its edge shows
+      ctx.strokeStyle = K.TAPE_LINE; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+      ctx.strokeRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5);
+    } else {
+      ctx.fillStyle = K.TAPE_FILL; ctx.fillRect(x, y, w, h);
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.strokeStyle = K.TAPE_LINE; ctx.lineWidth = 3; ctx.globalAlpha = 0.5;
+      ctx.beginPath();
+      for (let d = -h; d < w; d += 14) { ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   _paint(ctx, rec) {
+    if (rec.tape) { this._paintTape(ctx, rec); return; }
     const g = this._geo(rec);
     ctx.fillStyle = rec.col;
     ctx.globalAlpha = rec.hl ? K.HL_ALPHA : 1;
@@ -500,7 +621,10 @@ export class Ink {
     // a finished highlighter is put onto the page (destination-over) and as its live stroke shows (under the ink layer)
     for (let i = rs.length - 1; i >= 0; i--) { const r = rs[i]; if (r.hl && vis(r)) this._paint(ctx, r); }
     this._ruling(ctx, scale);
-    for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (!r.hl && vis(r)) this._paint(ctx, r); }
+    let tapes = 0;
+    for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (r.tape) tapes++; else if (!r.hl && vis(r)) this._paint(ctx, r); }
+    // the tapes lie over all ink
+    if (tapes) for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (r.tape && vis(r)) this._paintTape(ctx, r); }
   }
   _viewBox() {
     const v = this.view;
@@ -522,6 +646,7 @@ export class Ink {
       cx.restore();
     }
     this._applyTransform();
+    if (this.selection && !this.st) { this._drawSelection(); this._selChanged(); }
     this.lastRedrawMs = performance.now() - t0;
   }
   // redraw one box (sheet units): clip, clear, draw again what crosses it (3.7)
@@ -551,7 +676,9 @@ export class Ink {
       c.fillStyle = K.PAPER; c.fillRect(0, 0, w, h);
       if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) c.drawImage(v.bgImg, 0, 0, w, h);
       c.setTransform(k, 0, 0, k, 0, 0);
-      this._paintAll(c, null, k);
+      if (this.o.decor) { c.save(); try { this.o.decor(c, k); } catch (e) { /* the page without its words */ } c.restore(); }
+      this._flat = true;                                   // a picture never shows what a tape covers
+      try { this._paintAll(c, null, k); } finally { this._flat = false; }
       url = v.short.toDataURL(type || 'image/jpeg', quality == null ? 0.8 : quality);
     } finally { release1(v.short); v.shortLive = 0; }
     return url;
@@ -573,6 +700,7 @@ export class Ink {
   _key(e) {
     const t = e.target, tag = t && t.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if ((e.key === 'Delete' || e.key === 'Backspace') && this.selection) { e.preventDefault(); this.deleteSelection(); return; }
     if (!(e.ctrlKey || e.metaKey)) return;
     const k = (e.key || '').toLowerCase();
     if (k === 'z' && !e.shiftKey) { e.preventDefault(); this.undo(); }
@@ -617,6 +745,7 @@ export class Ink {
   _beginStroke(rec, e, t, resume) {
     const eraser = this.tool === 'eraser';
     const idle = rec.type === 'touch' ? 'free' : 'none';
+    if (this.tool === 'select' || this.tool === 'tape') return this._beginTool(rec, e, t);
     if (!eraser && this.count >= K.MAX_STROKES) { rec.role = idle; if (!resume && this.o.onFull) this.o.onFull(); return false; }
     const [x, y] = this._toSheet(e.clientX, e.clientY);
     if (!this._inSheet(x, y)) { rec.role = idle; return false; }
@@ -628,18 +757,15 @@ export class Ink {
       kind: eraser ? 'erase' : 'draw', pid: rec.id, type: rec.type, ik: kind, t0: t, lastEv: t, n: 0,
       s: this.view.s, ox: this.view.ox, oy: this.view.oy, tool: eraser ? 'eraser' : this.tool,
       colour: sel.c, width: sel.w, hl, pred: null, pd: 0, sm: 0, tail: null, eDone: 0, hits: [], resolved: rec.type !== 'touch',
-      usePress: !hl && V.press[kind], W: 0,
+      usePress: !hl && V.press[kind], W: 0, hx: x, hy: y, ht: performance.now(), shape: null,
     };
+    if (!eraser && this.shapeNext) { st.shape = { kind: this.shapeNext, x0: x, y0: y, x1: x, y1: y, drag: true }; st.usePress = false; }
     st.W = (hl ? PALETTE.highlighter : PALETTE.pen).widths[sel.w];
     if (st.W == null) st.W = hl ? 14 : 2.5;
     st.col = (hl ? PALETTE.highlighter : PALETTE.pen).colours[sel.c] || (hl ? '#ffd400' : '#1d1d1f');
     // GLITCH FIX 2026-12-08: a live highlighter is shown UNDER the committed layer (pen ink stays crisp on
     // top, as after the commit); pen strokes and the eraser circle are shown over it
-    { const v = shared(), h = this.host;
-      if (v.ink.parentNode === h && v.live.parentNode === h) {
-        if (hl && !eraser) { if (v.live.nextSibling !== v.ink) h.insertBefore(v.live, v.ink); }
-        else if (v.ink.nextSibling !== v.live) h.insertBefore(v.live, v.ink.nextSibling);
-      } }
+    this._liveUnder(hl && !eraser);
     if (!eraser) {
       const lx = this.lx;
       if (lx) {
@@ -656,6 +782,12 @@ export class Ink {
     return true;
   }
 
+  _liveUnder(under) {
+    const v = shared(), h = this.host;
+    if (v.ink.parentNode !== h || v.live.parentNode !== h) return;
+    if (under) { if (v.live.nextSibling !== v.ink) h.insertBefore(v.live, v.ink); }
+    else if (v.ink.nextSibling !== v.live) h.insertBefore(v.live, v.ink.nextSibling);
+  }
   _addSample(st, x, y, p, ts) {
     const i = st.n;
     this.rx[i] = x; this.ry[i] = y; this.rp[i] = p; this.rt_[i] = ts;
@@ -723,6 +855,9 @@ export class Ink {
       }
     }
     if (st.kind === 'draw') {
+      const j = st.n - 1, hxy = Math.hypot(this.rx[j] - st.hx, this.ry[j] - st.hy) * v.s;
+      if (hxy > K.HOLD_PX) { st.hx = this.rx[j]; st.hy = this.ry[j]; st.ht = performance.now(); }
+      if (st.shape && (st.shape.drag || st.shape.kind === 'line')) { st.shape.x1 = this.rx[j]; st.shape.y1 = this.ry[j]; }
       st.pred = null;
       if (typeof e.getPredictedEvents === 'function') {
         try {
@@ -730,7 +865,7 @@ export class Ink {
           if (pl && pl.length) { const a = []; for (const c of pl) a.push((c.clientX - rl - v.ox) * ix, (c.clientY - rt - v.oy) * ix); st.pred = a; }
         } catch (x) { st.pred = null; }
       }
-    } else {
+    } else if (st.kind === 'erase') {
       const last = this.st; last.cur = [(e.clientX - rl - v.ox) * ix, (e.clientY - rt - v.oy) * ix];
       const t0 = performance.now();
       this._eraseFeed(last, false);
@@ -774,7 +909,7 @@ export class Ink {
 
   // ----- touch (fingers) -----
   _touchDown(e, t) {
-    const rec = { id: e.pointerId, type: 'touch', cx: e.clientX, cy: e.clientY, w: e.width || 0, h: e.height || 0, t0: t, role: 'free' };
+    const rec = { id: e.pointerId, type: 'touch', cx: e.clientX, cy: e.clientY, x0: e.clientX, y0: e.clientY, w: e.width || 0, h: e.height || 0, t0: t, role: 'free' };
     this.ptr.set(e.pointerId, rec);
     // a pen stroke that has had no event for 300 ms has lost its pointerup (3.4)
     if (this.st && this.st.type !== 'touch' && t - this.st.lastEv >= K.PALM_MS) {
@@ -816,6 +951,9 @@ export class Ink {
   }
   _touchEnd(rec, e, t, up) {
     if (this.st && this.st.pid === rec.id) { if (!up) this.diag.cancel++; this.endStroke(up ? 'up' : 'cancel', e, t); }
+    else if (up && rec.role === 'free' && !this.st && t - rec.t0 < K.TAP_MS && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX) {
+      const [x, y] = this._toSheet(e.clientX, e.clientY); this._peekAt(x, y);   // a finger tap opens or covers a tape
+    }
     const g = this.gest;
     if (g && (rec.id === g.a || rec.id === g.b)) {
       const otherId = rec.id === g.a ? g.b : g.a, o = this.ptr.get(otherId);
@@ -828,8 +966,11 @@ export class Ink {
   _dropStroke() {
     const st = this.st; this.st = null;
     if (st && st.kind === 'erase') for (const r of st.hits) r.tmp = false;
+    if (st && st.kind === 'move') { for (const r of st.recs) r.tmp = false; this.redrawDue = true; this._sched(); }
     const lx = this.lx; if (lx) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height); }
     shared().live.style.opacity = '1';
+    this._applyTransform();
+    if (this.selection) this._drawSelection();
     if (st && st.hits && st.hits.length) { this.redrawDue = true; this._sched(); }
   }
   _startGesture(a, b) {
@@ -887,6 +1028,7 @@ export class Ink {
       if (rec && rec.type === 'touch') rec.role = 'ignored';
     }
     if (st.kind === 'erase') { this._endErase(st, reason, e); this.lastEndMs = performance.now() - t0; return; }
+    if (st.kind !== 'draw') { this._endTool(st, reason, e); this.lastEndMs = performance.now() - t0; return; }
     // 1. the true last point: the pointerup position, with the pressure of the sample before it [R5]
     if (reason === 'up' && e && st.n > 0) {
       const [x, y] = this._toSheet(e.clientX, e.clientY), i = st.n - 1;
@@ -897,8 +1039,23 @@ export class Ink {
     }
     const n = st.n;
     this.lastRaw = n;
-    // pressure decision, per visit and per input kind (3.5 step 0)
     let press = !!st.usePress;
+    const pts = [];
+    if (st.shape) {
+      // a shape (held still, or chosen): its own points, as one ordinary stroke
+      const sh = st.shape, lx0 = this.lx;
+      if (sh.drag) { this.shapeNext = null; if (this.o.onShape) this.o.onShape(null); }
+      if (sh.drag && Math.hypot(sh.x1 - sh.x0, sh.y1 - sh.y0) * st.s < K.TAP_PX) {   // a tap: no shape
+        if (lx0) { lx0.setTransform(1, 0, 0, 1, 0, 0); lx0.clearRect(0, 0, lx0.canvas.width, lx0.canvas.height); }
+        shared().live.style.opacity = '1';
+        return;
+      }
+      if (sh.kind === 'line') levelLine(sh);
+      const a = shapePoints(sh);
+      press = false;
+      for (let i = 0; i < a.length; i += 2) pts.push({ x: q4(clamp(a[i], 0, this.sheet.w)), y: q4(clamp(a[i + 1], 0, this.sheet.h)), p: 0.5, t: i });
+    } else {
+    // pressure decision, per visit and per input kind (3.5 step 0)
     if (!st.hl && !press) {
       if (V.press[st.ik]) press = true;
       else {
@@ -910,13 +1067,13 @@ export class Ink {
     if (st.hl) press = false;
     // 2. thinning at 0.5 px on screen at the zoom she drew at, then the pressure pass
     const keep = thinIdx(this.rx, this.ry, this.rp, n, K.RDP_PX / st.s);
-    const pts = [];
     let pt = 0;
     const T0 = this.rt_[0];
     for (let j = 0; j < keep.length; j++) {
       const i = keep[j];
       let tt = Math.round(this.rt_[i] - T0); if (tt < pt) tt = pt; pt = tt;
       pts.push({ x: q4(this.rx[i]), y: q4(this.ry[i]), p: clamp(Math.round(clamp(this.rp[i], 0, 1) * 255), 0, 255) / 255, t: tt });
+    }
     }
     this.lastKept = pts.length;
     const stroke = { hlc: this.stamp(), tool: st.tool, colour: st.colour, width: st.width, smooth: K.SMOOTH, press, points: pts };
@@ -960,12 +1117,15 @@ export class Ink {
   _giveMarks(ms) {
     for (const m of ms) this._applyMark(m);
     if (ms.length && this.o.onMarks) this.o.onMarks(ms);
+    this._tapesChanged();
   }
   undo() {
     this.endStroke('undo');
     const a = this.hist.done.pop();
     if (!a) return false;
-    const ms = a.hlcs.filter(id => this.byId.has(id)).map(id => this._mark(id, a.undoDel));
+    if (this.selection) this.clearSelection();
+    const ms = [];
+    for (const part of a.parts || [a]) for (const id of part.hlcs) if (this.byId.has(id)) ms.push(this._mark(id, part.undoDel));
     this._giveMarks(ms);
     this.hist.redo.push(a);
     this.redrawDue = true; this._sched();
@@ -976,7 +1136,9 @@ export class Ink {
     this.endStroke('undo');
     const a = this.hist.redo.pop();
     if (!a) return false;
-    const ms = a.hlcs.filter(id => this.byId.has(id)).map(id => this._mark(id, !a.undoDel));
+    if (this.selection) this.clearSelection();
+    const ms = [];
+    for (const part of a.parts || [a]) for (const id of part.hlcs) if (this.byId.has(id)) ms.push(this._mark(id, !part.undoDel));
     this._giveMarks(ms);
     this.hist.done.push(a);
     this.redrawDue = true; this._sched();
@@ -986,6 +1148,7 @@ export class Ink {
   hasErased() { for (const r of this.recs) if (r.erased) return true; return false; }
   restoreErased() {                                                 // Q39 (b): one action, itself undoable
     this.endStroke('undo');
+    if (this.selection) this.clearSelection();
     const ids = this.recs.filter(r => r.erased).map(r => r.hlc);
     if (!ids.length) return 0;
     this._giveMarks(ids.map(id => this._mark(id, false)));
@@ -1023,7 +1186,10 @@ export class Ink {
       if (rec.x1 + h < x0 || rec.x0 - h > x1 || rec.y1 + h < y0 || rec.y0 - h > y1) continue;
       const lim = (r + h) * (r + h), n = rec.n, px = rec.px, py = rec.py;
       let hit = false;
-      if (n === 1) hit = pSeg2(px[0], py[0], ax, ay, bx, by) <= lim;
+      if (rec.tape) {
+        const inb = (x, y) => x >= rec.x0 - r && x <= rec.x1 + r && y >= rec.y0 - r && y <= rec.y1 + r;
+        hit = inb(ax, ay) || inb(bx, by) || segSeg2(ax, ay, bx, by, rec.x0, rec.y0, rec.x1, rec.y1) <= r * r || segSeg2(ax, ay, bx, by, rec.x0, rec.y1, rec.x1, rec.y0) <= r * r;
+      } else if (n === 1) hit = pSeg2(px[0], py[0], ax, ay, bx, by) <= lim;
       else for (let j = 1; j < n; j++) {
         const sx0 = px[j - 1], sy0 = py[j - 1], sx1 = px[j], sy1 = py[j];
         if (Math.max(sx0, sx1) + h < x0 || Math.min(sx0, sx1) - h > x1 || Math.max(sy0, sy1) + h < y0 || Math.min(sy0, sy1) - h > y1) continue;
@@ -1166,6 +1332,319 @@ export class Ink {
       lx.quadraticCurveTo(sx[i - 1], sy[i - 1], (sx[i - 1] + sx[i]) / 2, (sy[i - 1] + sy[i]) / 2);
     }
     lx.stroke();
+  }
+
+  // ----- hold to straighten, and the chosen shapes: the stroke stays an ordinary stroke -----
+  setShape(kind) { this.endStroke('tool'); this.shapeNext = kind || null; }
+  _holdCheck(st) {
+    if (st.shape || st.holdOff === st.n || st.n < 6) return;
+    if (st.type === 'touch' && !st.resolved) return;
+    if (performance.now() - st.ht < K.HOLD_MS) return;
+    st.holdOff = st.n;
+    const sh = readShape(this.rx, this.ry, st.n, 6 / st.s);
+    if (!sh || Math.hypot(sh.x1 - sh.x0, sh.y1 - sh.y0) * st.s < 24) return;
+    st.shape = sh; st.usePress = false; st.dirty = true; st.pred = null;
+  }
+  _shapeFrame(st) {
+    const lx = this.lx;
+    if (!lx || !st.dirty) return;
+    st.dirty = false;
+    lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height);
+    this._setT(lx);
+    lx.lineCap = 'round'; lx.lineJoin = 'round'; lx.strokeStyle = st.col; lx.lineWidth = st.W;
+    const a = shapePoints(st.shape);
+    lx.beginPath(); lx.moveTo(a[0], a[1]);
+    for (let i = 2; i < a.length; i += 2) lx.lineTo(a[i], a[i + 1]);
+    lx.stroke();
+  }
+
+  // ----- the tape and the lasso: their own strokes on the live layer (same sample buffers) -----
+  _beginTool(rec, e, t) {
+    const [x, y] = this._toSheet(e.clientX, e.clientY);
+    if (!this._inSheet(x, y)) {
+      rec.role = rec.type === 'touch' ? 'free' : 'none';
+      if (this.selection) this.clearSelection();
+      return false;
+    }
+    rec.role = 'draw'; rec.resume = false;
+    const st = this.st = { kind: this.tool === 'tape' ? 'tape' : 'lasso', pid: rec.id, type: rec.type, t0: t, lastEv: t, n: 0, s: this.view.s,
+      hits: [], resolved: rec.type !== 'touch', dx: 0, dy: 0, recs: null, armed: false };
+    if (st.kind === 'lasso' && this.selection) {
+      const b = this.selection.box, m = 12 / this.view.s;
+      if (x >= b[0] - m && x <= b[2] + m && y >= b[1] - m && y <= b[3] + m) { st.kind = 'move'; st.recs = this.selection.recs.slice(); st.box = b.slice(); }
+      else this.clearSelection();
+    }
+    this._liveUnder(false);
+    shared().live.style.opacity = '1';
+    this._addSample(st, x, y, 0.5, e.timeStamp != null ? e.timeStamp : t);
+    st.dirty = true;
+    this._sched();
+    return true;
+  }
+  _clearLive() {
+    const lx = this.lx;
+    if (lx) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lx.canvas.width, lx.canvas.height); }
+  }
+  _toolFrame(st) {
+    const lx = this.lx;
+    if (!lx || !st.dirty) return;
+    st.dirty = false;
+    const n = st.n, x0 = this.rx[0], y0 = this.ry[0], x1 = this.rx[n - 1], y1 = this.ry[n - 1], v = this.view;
+    if (st.kind === 'move') {
+      let dx = x1 - x0, dy = y1 - y0;
+      if (!st.armed) {
+        if (Math.hypot(dx, dy) * v.s < 3) return;
+        // the chosen strokes leave the page's layer and ride on the live one until the pen lifts
+        st.armed = true;
+        for (const r of st.recs) r.tmp = true;
+        const b = st.box, m = 4 / v.s;
+        this._redrawBox([b[0] - m, b[1] - m, b[2] + m, b[3] + m]);
+        this._drawSelection(st.recs);
+      }
+      const b = st.box;
+      st.dx = clamp(dx, Math.min(0, -b[0]), Math.max(0, this.sheet.w - b[2]));
+      st.dy = clamp(dy, Math.min(0, -b[1]), Math.max(0, this.sheet.h - b[3]));
+      this._applyTransform();
+      return;
+    }
+    this._clearLive();
+    this._setT(lx);
+    lx.save();
+    if (st.kind === 'tape') {
+      if (Math.hypot(x1 - x0, y1 - y0) * v.s >= K.TAP_PX) {
+        const b = tapeBox(x0, y0, x1, y1, this.sheet);
+        lx.globalAlpha = 0.85; lx.fillStyle = K.TAPE_FILL; lx.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
+      }
+    } else {
+      lx.strokeStyle = K.SEL; lx.lineWidth = 1.6 / v.s; lx.setLineDash([6 / v.s, 4 / v.s]); lx.lineJoin = 'round';
+      lx.beginPath(); lx.moveTo(x0, y0);
+      for (let i = 1; i < n; i++) lx.lineTo(this.rx[i], this.ry[i]);
+      lx.stroke();
+      lx.globalAlpha = 0.45; lx.beginPath(); lx.moveTo(x1, y1); lx.lineTo(x0, y0); lx.stroke();
+    }
+    lx.restore();
+  }
+  _endTool(st, reason, e) {
+    if (reason === 'up' && e && st.n > 0 && st.n < MAXN - 1) {
+      const [x, y] = this._toSheet(e.clientX, e.clientY);
+      this.rx[st.n] = x; this.ry[st.n] = y; this.rp[st.n] = 0.5; st.n++;
+    }
+    const n = st.n, x0 = this.rx[0], y0 = this.ry[0], x1 = this.rx[n - 1], y1 = this.ry[n - 1];
+    if (st.kind === 'move') {
+      st.dirty = true; this._toolFrame(st);                 // the last place (and a move quicker than a frame)
+      if (st.armed) {
+        const dx = q4(st.dx), dy = q4(st.dy);
+        for (const r of st.recs) r.tmp = false;
+        if (dx || dy) {
+          const fresh = this._replace(st.recs, s => ({ ...s, points: s.points.map(p => ({ x: p.x + dx, y: p.y + dy, p: p.p, t: p.t })) }), 'move');
+          this.selection = { recs: fresh, box: boxOf(fresh) };
+        }
+        this.fullRedraw();
+      }
+      this._selChanged();
+      return;
+    }
+    this._clearLive();
+    if (st.kind === 'tape') {
+      if (Math.hypot(x1 - x0, y1 - y0) * st.s < K.TAP_PX) { if (reason === 'up') this._peekAt(x1, y1); return; }
+      if (this.count >= K.MAX_STROKES) { if (this.o.onFull) this.o.onFull(); return; }
+      const cl = (v, hi) => q4(clamp(v, 0, hi));
+      this._commit({ hlc: this.stamp(), tool: 'tape', colour: TAPE, width: 0, smooth: K.SMOOTH, press: false,
+        points: [{ x: cl(x0, this.sheet.w), y: cl(y0, this.sheet.h), p: 0.5, t: 0 }, { x: cl(x1, this.sheet.w), y: cl(y1, this.sheet.h), p: 0.5, t: 1 }] });
+      return;
+    }
+    // the lasso: the strokes that lie (mostly) inside the loop
+    if (n < 3) return;
+    const keep = thinIdx(this.rx, this.ry, this.rp, n, 1.5 / st.s, 9);
+    const m = keep.length, qx = new Float64Array(m), qy = new Float64Array(m);
+    let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+    for (let j = 0; j < m; j++) {
+      const x = qx[j] = this.rx[keep[j]], y = qy[j] = this.ry[keep[j]];
+      if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y;
+    }
+    const hit = [];
+    if (m >= 3) for (const r of this.recs) {
+      if (r.erased || r.x1 < bx0 || r.x0 > bx1 || r.y1 < by0 || r.y0 > by1) continue;
+      let inside;
+      if (r.tape) inside = inPoly((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, qx, qy, m);
+      else {
+        const step = Math.max(1, Math.floor(r.n / 24));
+        let c = 0, k = 0;
+        for (let i = 0; i < r.n; i += step) { k++; if (inPoly(r.px[i], r.py[i], qx, qy, m)) c++; }
+        inside = c >= 0.6 * k;
+      }
+      if (inside) hit.push(r);
+    }
+    this._select(hit);
+  }
+  // a finished stroke made by a tool: onto the page's layer, to the store, one undo step
+  _commit(stroke) {
+    const rec = this._mkRec(stroke), cx = this.cx;
+    this._insert(rec);
+    if (cx) {
+      try {
+        cx.save(); this._setT(cx);
+        cx.beginPath(); cx.rect(0, 0, this.sheet.w, this.sheet.h); cx.clip();
+        this._paint(cx, rec);
+        cx.restore();
+      } catch (x) { this.diag.errors++; try { cx.restore(); } catch (y) { /* none */ } }
+    }
+    this.count++;
+    this._action({ type: 'add', hlcs: [stroke.hlc], undoDel: true });
+    if (this.o.onStroke) this.o.onStroke(stroke);
+    if (this.o.onCount) this.o.onCount(this.count);
+    this._tapesChanged();
+    return rec;
+  }
+
+  // ----- tapes: opened and covered (never stored) -----
+  _peekAt(x, y) {
+    const rs = this.recs;
+    for (let i = rs.length - 1; i >= 0; i--) {
+      const r = rs[i];
+      if (!r.tape || r.erased || x < r.x0 || x > r.x1 || y < r.y0 || y > r.y1) continue;
+      r.peek = !r.peek;
+      this._redrawBox([r.x0 - 2, r.y0 - 2, r.x1 + 2, r.y1 + 2]);
+      this._tapesChanged();
+      return true;
+    }
+    return false;
+  }
+  coverAll() {
+    let n = 0;
+    for (const r of this.recs) if (r.tape && r.peek) { r.peek = false; n++; }
+    if (n) { this.redrawDue = true; this._sched(); this._tapesChanged(); }
+    return n;
+  }
+  tapeStats() {
+    let n = 0, open = 0;
+    for (const r of this.recs) if (r.tape && !r.erased) { n++; if (r.peek) open++; }
+    return { n, open };
+  }
+  _tapesChanged() {
+    const s = this.tapeStats(), key = s.n + '/' + s.open;
+    if (key === this.tapeKey) return;
+    this.tapeKey = key;
+    if (this.o.onTapes) this.o.onTapes(s);
+  }
+
+  // ----- the selection (the lasso's): move, recolour, duplicate, delete -----
+  // A stored stroke is never changed: a changed stroke is written as a new stroke and the old one
+  // is marked deleted, both in one undo step.
+  _replace(recs, fn, type) {
+    const fresh = [], olds = [];
+    for (const r of recs) {
+      const o = r.s, s = fn({ tool: o.tool, colour: o.colour, width: o.width, smooth: o.smooth, press: !!o.press, points: o.points });
+      s.hlc = this.stamp();
+      const nr = this._mkRec(s);
+      nr.peek = r.peek;
+      this._insert(nr); fresh.push(nr); olds.push(r.hlc);
+      if (this.o.onStroke) this.o.onStroke(s);
+    }
+    this._giveMarks(olds.map(id => this._mark(id, true)));
+    this._action({ type, hlcs: [], parts: [{ hlcs: fresh.map(r => r.hlc), undoDel: true }, { hlcs: olds, undoDel: false }] });
+    return fresh;
+  }
+  _select(recs) {
+    this.selection = recs && recs.length ? { recs, box: boxOf(recs) } : null;
+    this._drawSelection();
+    this._selChanged();
+  }
+  clearSelection() {
+    if (!this.selection) return;
+    this.selection = null;
+    if (!this.st) this._clearLive();
+    this._selChanged();
+  }
+  _selChanged() { if (this.o.onSelection) this.o.onSelection(this.selectionInfo()); }
+  // { n, pens, rect: the box in window coordinates } or null
+  selectionInfo() {
+    const sel = this.selection;
+    if (!sel) return null;
+    const r = this.host.getBoundingClientRect(), v = this.view, b = sel.box;
+    return { n: sel.recs.length, pens: sel.recs.filter(x => !x.hl && !x.tape).length, ids: sel.recs.map(x => x.hlc),
+      rect: { l: r.left + v.ox + b[0] * v.s, t: r.top + v.oy + b[1] * v.s, r: r.left + v.ox + b[2] * v.s, b: r.top + v.oy + b[3] * v.s } };
+  }
+  _drawSelection(withInk) {
+    const lx = this.lx, sel = this.selection;
+    if (!lx) return;
+    this._liveUnder(false);
+    shared().live.style.opacity = '1';
+    this._clearLive();
+    if (!sel) return;
+    this._setT(lx);
+    if (withInk) {
+      for (let i = withInk.length - 1; i >= 0; i--) if (withInk[i].hl) this._paint(lx, withInk[i]);
+      for (const r of withInk) if (!r.hl && !r.tape) this._paint(lx, r);
+      for (const r of withInk) if (r.tape) this._paint(lx, r);
+    }
+    const s = this.view.s, m = 6 / s, b = sel.box;
+    lx.save();
+    lx.strokeStyle = K.SEL; lx.lineWidth = 1.5 / s; lx.setLineDash([6 / s, 4 / s]);
+    lx.strokeRect(b[0] - m, b[1] - m, b[2] - b[0] + 2 * m, b[3] - b[1] + 2 * m);
+    lx.setLineDash([]); lx.fillStyle = '#ffffff';
+    for (const [x, y] of [[b[0] - m, b[1] - m], [b[2] + m, b[1] - m], [b[0] - m, b[3] + m], [b[2] + m, b[3] + m]]) {
+      lx.beginPath(); lx.arc(x, y, 3.5 / s, 0, TAU); lx.fill(); lx.stroke();
+    }
+    lx.restore();
+  }
+  recolourSelection(colour) {
+    const sel = this.selection;
+    if (!sel || this.st) return 0;
+    const pens = sel.recs.filter(r => !r.hl && !r.tape && r.s.colour !== colour);
+    if (!pens.length || PALETTE.pen.colours[colour] == null) return 0;
+    const rest = sel.recs.filter(r => !pens.includes(r));
+    const fresh = this._replace(pens, s => ({ ...s, colour }), 'recolour');
+    this.selection = { recs: rest.concat(fresh), box: sel.box };
+    this.fullRedraw();
+    this._selChanged();
+    return fresh.length;
+  }
+  duplicateSelection() {
+    const sel = this.selection;
+    if (!sel || this.st) return 0;
+    if (this.count + sel.recs.length > K.MAX_STROKES) { if (this.o.onFull) this.o.onFull(); return 0; }
+    const b = sel.box, d = K.DUP_SHIFT;
+    const dx = b[2] + d <= this.sheet.w ? d : -Math.min(d, Math.max(0, b[0])), dy = b[3] + d <= this.sheet.h ? d : -Math.min(d, Math.max(0, b[1]));
+    const fresh = [];
+    for (const r of sel.recs) {
+      const o = r.s, s = { hlc: this.stamp(), tool: o.tool, colour: o.colour, width: o.width, smooth: o.smooth, press: !!o.press,
+        points: o.points.map(p => ({ x: p.x + dx, y: p.y + dy, p: p.p, t: p.t })) };
+      const nr = this._mkRec(s);
+      this._insert(nr); fresh.push(nr);
+      if (this.o.onStroke) this.o.onStroke(s);
+    }
+    this.count += fresh.length;
+    this._action({ type: 'add', hlcs: fresh.map(r => r.hlc), undoDel: true });
+    if (this.o.onCount) this.o.onCount(this.count);
+    this.selection = { recs: fresh, box: boxOf(fresh) };
+    this.fullRedraw();
+    this._tapesChanged();
+    this._selChanged();
+    return fresh.length;
+  }
+  deleteSelection() {
+    const sel = this.selection;
+    if (!sel || this.st) return 0;
+    const ids = sel.recs.map(r => r.hlc);
+    this.selection = null;
+    this._giveMarks(ids.map(id => this._mark(id, true)));
+    this._action({ type: 'erase', hlcs: ids, undoDel: false });
+    this.fullRedraw();
+    this._clearLive();
+    this._selChanged();
+    return ids.length;
+  }
+  // "Clear page": every stroke that shows is marked deleted, as one undo step
+  clearAll() {
+    this.endStroke('undo');
+    if (this.selection) this.clearSelection();
+    const ids = this.recs.filter(r => !r.erased).map(r => r.hlc);
+    if (!ids.length) return 0;
+    this._giveMarks(ids.map(id => this._mark(id, true)));
+    this._action({ type: 'erase', hlcs: ids, undoDel: false });
+    this.redrawDue = true; this._sched();
+    return ids.length;
   }
 
   // ----- test hooks: only when the address holds inktest=1 (N11) -----
