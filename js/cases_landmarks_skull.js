@@ -2,6 +2,7 @@
 // on several bones (model.card); these check the data, the colours, the regions at each level,
 // a tap on a suture, the names in both languages and the level change that reads a regions file.
 import { decodeBytes, decodeRuns } from './regions.js';
+import { t } from './i18n.js';
 
 const $ = ( id ) => document.getElementById( id );
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -52,6 +53,19 @@ export async function runCases( app, { check, stage, out } ) {
     if ( colours.size !== 1 || colours.has( null ) ) split.push( id );
   }
   test( 'skull landmarks: every entry of a card (left, right, each bone) has the same colour', ! split.length, { split } );
+
+  // step 5: a drawn opening (no hole in the model) says so on its card; a few other cards do not
+  const drawnCards = skullCards.filter( ( card ) => card.drawn );
+  const plainCards = skullCards.filter( ( card ) => ! card.drawn ).slice( 0, 6 );
+  const wrongDrawn = [];
+  for ( const card of [ ...drawnCards, ...plainCards ] ) {
+    const entry = feature.byCard.get( card.id )?.[ 0 ];
+    if ( ! entry ) continue;
+    const line = feature.landmarkCard( entry ).querySelector( '.landmark-drawn' );
+    if ( !! line !== !! card.drawn || ( line && line.textContent !== t( 'landmark_drawn' ) ) ) wrongDrawn.push( card.id );
+  }
+  test( 'skull landmarks: every drawn opening says so on its card, and other cards do not', drawnCards.length > 0 && ! wrongDrawn.length,
+    { drawn: drawnCards.map( ( card ) => card.id ), wrong: wrongDrawn } );
 
   // the joint cards are relation entities; each bone an articulates_at row names wears that seam
   stage( 'skull landmarks: seams and relations' );

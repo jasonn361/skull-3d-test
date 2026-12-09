@@ -418,6 +418,8 @@ class LandmarkFeature {
     title.append( kindIcon( entry.kind, this.regions.colourOf( entry.id ), entry.card.depth !== 'core' ), name );
     const metadata = this.metadata( entry );
     card.append( title, metadata );
+    // a drawn opening (spec 2.3): the model has no hole there, the ring only marks the place
+    if ( entry.card.drawn ) card.append( element( 'p', 'landmark-description landmark-drawn', t( 'landmark_drawn' ) ) );
     // what the landmark is comes first (the leading tip goes after it); a fact a sentence
     // already says is not printed again as a bullet
     const said = new Set();
