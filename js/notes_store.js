@@ -293,6 +293,8 @@ export function shownStrokes( strokes, marks ) {
   return strokes.filter( ( s ) => ! ( marks && marks[ s.hlc ] && marks[ s.hlc ].del === true ) );
 }
 
+// a text that can be reached in the note: shown, a block, or in the deleted list (pass 5)
+function reachable( r, t ) { return [ r.text, ...otherBlocks( r ).map( ( c ) => c.text ), ...deletedList( r ).map( ( x ) => x.text ) ].includes( t ); }
 // the other-version blocks under the box (2.3): entries with gone false that are not the shown
 // text, newest first
 export function otherBlocks( rec ) {
@@ -478,6 +480,11 @@ const NOTE_KINDS = [ 'text', 'keep', 'dismiss', 'restore' ];
 // other pages share localStorage); an entry over JOURNAL_MAX characters is not written
 export const JOURNAL_PREFIX = 'anatomy-app.notes-journal.v1|';
 export const JOURNAL_MAX = 262144;
+// pass 5: every open tab keeps a lease (its writer's last beat); an entry of a tab whose lease is
+// live is never replayed by another tab
+export const LEASE_PREFIX = 'anatomy-app.notes-lease.v1|';
+export const LEASE_MS = 20000;
+export const BEAT_MS = 5000;
 // after the current task (the page's other listeners of the same event run first)
 function later( fn ) {
   try { if ( typeof globalThis.MessageChannel === 'function' ) { const ch = new globalThis.MessageChannel(); ch.port1.onmessage = () => { ch.port1.close(); fn(); }; ch.port2.postMessage( 0 ); return; } } catch ( e ) { /* below */ }
@@ -562,6 +569,7 @@ export class Notes {
     this._diag = { id: 'diag:' + dev, v: 1, dev, since: null, c: {} };
     this._diagDirty = false;
     this._diagTimer = null;
+    this._beatTimer = null;
     this._q = new Map(); // record key -> { list: [ change ], running }
     this._rebase = new Map(); // 'note:x' -> Map( base -> { hlc, hist } ): a write that started from a base this tab already wrote over
     this._timer = null;
@@ -602,7 +610,7 @@ export class Notes {
     } else this._b = memoryBackend();
     this._listenAlways();
     this._channel();
-    this._replay();
+    this._beat();
     this._tell();
   }
 
@@ -616,6 +624,27 @@ export class Notes {
     return this._lsv;
   }
   // one entry per note and per tab (writer): two tabs typing the same note keep both entries
+  _lKey( w ) { return LEASE_PREFIX + ( this._o.name || DB_NAME ) + '|' + w; }
+  // a writer is alive while its lease is fresh (this tab always is)
+  _live( w ) {
+    if ( ! w || w === this.writer ) return !! w;
+    const ls = this._ls();
+    let v = NaN;
+    try { v = Number( ls.getItem( this._lKey( w ) ) ); } catch ( x ) { return false; }
+    const age = this._now() - v;
+    return isFinite( v ) && age < LEASE_MS && age > - LEASE_MS;
+  }
+  // the lease is renewed and the journal looked at (a tab that died meanwhile is replayed here)
+  _beat() {
+    this._beatTimer = null;
+    if ( this._closed ) return;
+    const ls = this._ls();
+    if ( ! ls || this._want === 'memory' ) return;
+    try { ls.setItem( this._lKey( this.writer ), String( this._now() ) ); } catch ( x ) { /* full: the entries stay, replayed later */ }
+    this._replay();
+    try { this._beatTimer = this._setT( () => this._beat(), BEAT_MS ); } catch ( x ) { this._beatTimer = null; }
+  }
+  _leaseGone() { const ls = this._ls(); if ( ls ) { try { ls.removeItem( this._lKey( this.writer ) ); } catch ( x ) { /* gone */ } } }
   _jKey( id ) { return JOURNAL_PREFIX + ( this._o.name || DB_NAME ) + '|' + id + '|' + this.writer; }
   // the entry is written at once (synchronously); a failure (full, unavailable, too large) is
   // silent here and shown by status().journal 'off'. Returns the entry's seq (or null).
@@ -650,9 +679,11 @@ export class Notes {
   _replay() {
     const ls = this._ls();
     if ( ! ls || this._want === 'memory' ) return;
-    const pre = JOURNAL_PREFIX + ( this._o.name || DB_NAME ) + '|';
-    const keys = [];
-    try { for ( let i = 0; i < ls.length; i ++ ) { const k = ls.key( i ); if ( typeof k === 'string' && k.indexOf( pre ) === 0 ) keys.push( k ); } } catch ( x ) { return; }
+    const pre = JOURNAL_PREFIX + ( this._o.name || DB_NAME ) + '|', lpre = this._lKey( '' );
+    const keys = [], leases = [];
+    try { for ( let i = 0; i < ls.length; i ++ ) { const k = ls.key( i ); if ( typeof k === 'string' && k.indexOf( pre ) === 0 ) keys.push( k ); else if ( typeof k === 'string' && k.indexOf( lpre ) === 0 ) leases.push( k ); } } catch ( x ) { return; }
+    // a lease of a tab gone long ago is only litter
+    for ( const k of leases ) if ( ! this._live( k.slice( lpre.length ) ) ) { try { ls.removeItem( k ); } catch ( x ) { /* gone */ } }
     for ( const k of keys ) {
       let e = null;
       try { e = JSON.parse( ls.getItem( k ) ); } catch ( x ) { e = null; }
@@ -660,6 +691,11 @@ export class Notes {
       const cur = ok ? this.noteFor( e.part ) : null;
       const there = ok && cur && [ cur.text, ...otherBlocks( cur ).map( ( c ) => c.text ), ...deletedList( cur ).map( ( x ) => x.text ) ].includes( e.text );
       if ( ! ok || there || ( ! cur && e.text === '' ) ) { try { ls.removeItem( k ); } catch ( x ) { /* gone */ } continue; }
+      // a living tab's entry (its own write still on the way) or one another living tab replays:
+      // left alone (pass 5); this tab claims the entry it replays
+      const by = typeof e.seq === 'string' ? e.seq.split( '#' )[ 0 ] : '';
+      if ( this._live( by ) || ( typeof e.by === 'string' && this._live( e.by ) ) ) continue;
+      try { e.by = this.writer; ls.setItem( k, JSON.stringify( e ) ); } catch ( x ) { /* replayed anyway: the write is idempotent */ }
       this._bump( 'replayed' );
       // the entry keeps its own key (each tab's entry apart) and goes when this write is stored
       this.writeText( e.part, e.text, typeof e.base === 'string' ? e.base : null, isPlain( e.baseHist ) ? e.baseHist : {},
@@ -1211,6 +1247,9 @@ export class Notes {
       // the write is merged into it like into a newer stored text, never put over it
       const view0 = ! S && d.view && checkNote( d.view ) ? Object.assign( clone( d.view ), { id: d.id, part: d.part } ) : null;
       if ( view0 && base && view0.hlc && view0.hlc !== base && ! d.tried.slice( 0, - 1 ).includes( view0.hlc ) ) { this._seeNote( view0 ); S = view0; }
+      // a replayed entry whose exact text is already there (the living tab's own write, or an
+      // earlier replay of it) is done: never added again as a block (pass 5)
+      if ( d.solo && ( S || view0 ) && reachable( S || view0, d.text ) ) { A.done( S ? { note: S, answer: { hlc: S.hlc, hist: clone( S.hist ) }, ver } : {} ); return; }
       if ( ( ! S && ! base ) || own ) rec = plain( S ? S.text : '', S, S ? S.hlc : null, S ? S.dk : null );
       else if ( ! S ) {
         rec = plain( typeof baseText === 'string' ? baseText : '', view0, base, null );
@@ -1882,6 +1921,7 @@ export class Notes {
       if ( ! hidden ) { try { hidden = !! doc && doc.visibilityState === 'hidden'; } catch ( e ) { hidden = false; } }
       // the counters wait for the end of this task: a stroke ended by the same hide makes its
       // transaction first (they share meta; K20)
+      if ( ev && ev.type === 'pagehide' ) this._leaseGone();
       if ( hidden ) { this._lostCheck(); later( () => this.writeDiag() ); return; }
       if ( ! this._bc && ev && ev.type === 'visibilitychange' ) this._reread( { kind: 'all', id: null } );
     };
@@ -1947,6 +1987,8 @@ export class Notes {
     this._closed = true;
     this._keepTrying();
     if ( this._diagTimer !== null ) { try { this._clearT( this._diagTimer ); } catch ( e ) { /* gone */ } this._diagTimer = null; }
+    if ( this._beatTimer !== null ) { try { this._clearT( this._beatTimer ); } catch ( e ) { /* gone */ } this._beatTimer = null; }
+    this._leaseGone();
     try { if ( this._doc && this._doc.removeEventListener ) this._doc.removeEventListener( 'visibilitychange', this._always ); } catch ( e ) { /* no page */ }
     try { if ( this._win && this._win.removeEventListener ) this._win.removeEventListener( 'pagehide', this._always ); } catch ( e ) { /* no page */ }
     if ( this._bc ) { try { this._bc.close(); } catch ( e ) { /* gone */ } this._bc = null; }
