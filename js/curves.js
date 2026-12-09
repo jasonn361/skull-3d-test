@@ -62,15 +62,17 @@ export class LandmarkCurves {
       group.name = 'landmark curve ' + id;
       const mat = new THREE.MeshBasicMaterial( { toneMapped: false } );
       const ink = new THREE.MeshBasicMaterial( { toneMapped: false, depthWrite: false } );   // drawn first and writing no depth: a dark rim round the tube, not a lid over it
-      const picks = [];
+      const picks = [], marks = [];
       for ( const line of lines ) {
-        const curve = new THREE.CatmullRomCurve3( line.map( ( p ) => new THREE.Vector3( p[ 0 ], p[ 1 ], p[ 2 ] ) ), false, 'centripetal' );
+        const curve = new THREE.CatmullRomCurve3( line.map( ( p ) => new THREE.Vector3( p[ 0 ], p[ 1 ], p[ 2 ] ) ), !! record.closed, 'centripetal' );
+        const r = record.curve_r || RADIUS, r2 = r * INK / RADIUS;   // a record may ask for a thinner tube (the teeth: 0.4 mm)
         const n = segmentsFor( curve );
-        const inkMesh = new THREE.Mesh( new THREE.TubeGeometry( curve, n, INK, RADIAL, false ), ink );
-        const tube = new THREE.Mesh( new THREE.TubeGeometry( curve, n, RADIUS, RADIAL, false ), mat );
+        const inkMesh = new THREE.Mesh( new THREE.TubeGeometry( curve, n, r2, RADIAL, !! record.closed ), ink );
+        const tube = new THREE.Mesh( new THREE.TubeGeometry( curve, n, r, RADIAL, !! record.closed ), mat );
         inkMesh.renderOrder = 7; tube.renderOrder = 8;
+        marks.push( { ink: inkMesh, tube } );
         inkMesh.raycast = noRaycast; tube.raycast = noRaycast;
-        const pick = new THREE.Mesh( new THREE.TubeGeometry( curve, Math.round( n / 2 ), PICK, 4, false ), mat );
+        const pick = new THREE.Mesh( new THREE.TubeGeometry( curve, Math.round( n / 2 ), Math.max( PICK * r / RADIUS, 0.0015 ), 4, !! record.closed ), mat );
         pick.visible = false;
         pick.userData.curveId = id;
         picks.push( pick );
@@ -78,7 +80,7 @@ export class LandmarkCurves {
       }
       group.userData.landmarkCurve = id;
       mesh.add( group );
-      this.shown.set( id, { group, mat, ink, level, picks } );
+      this.shown.set( id, { group, mat, ink, level, picks, marks } );
     }
     this._paint();
     this.viewer.requestRender?.();
@@ -93,6 +95,7 @@ export class LandmarkCurves {
       if ( selected ) {
         if ( sel ) c.lerp( new THREE.Color( 1, 1, 1 ), 0.1 ); else c.lerp( PALE, 0.4 );
       }
+      for ( const m of item.marks ) { m.ink.renderOrder = sel ? 10 : 7; m.tube.renderOrder = sel ? 11 : 8; }   // the selected curve over the other curves and over the regions
       item.mat.color.copy( c );
       item.ink.color.copy( sel ? new THREE.Color( 0.015, 0.012, 0.02 ) : c.clone().multiplyScalar( 0.5 ) );
     }

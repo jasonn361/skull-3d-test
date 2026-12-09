@@ -6,6 +6,9 @@ import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 
+// the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
+const FAMILIES = [ 'zones', 'surfaces', 'crown_thirds', 'root_thirds', 'points' ];
+
 function element( tag, className, text ) {
   const node = document.createElement( tag );
   if ( className ) node.className = className;
@@ -98,6 +101,7 @@ class LandmarkFeature {
       this.byCard.get( card.id ).push( entry );
     }
     this.active = null;
+    this.family = null;   // the family of a tooth's landmarks that is shown while no landmark is open (null: the main parts)
     this.addressed = null;
     this.relationPaint = null;
     this.noticed = false;
@@ -145,6 +149,7 @@ class LandmarkFeature {
     this.app.tree.ui.setChildrenProvider( this.provider );
     this.viewer.on( 'select', ( part ) => {
       if ( this.byId.get( this.active )?.part !== part ) this.clearSelection();
+      this.family = null;
       this.sync();
     } );
 
@@ -218,9 +223,26 @@ class LandmarkFeature {
       return;
     }
     const own = part && this.byPart.get( part ) || [];
-    const ids = global || visible ? own.filter( ( entry ) => this.entitled( entry ) ).map( ( entry ) => entry.id )
+    let ids = global || visible ? own.filter( ( entry ) => this.entitled( entry ) ).map( ( entry ) => entry.id )
       : own.filter( ( entry ) => entry.id === this.active ).map( ( entry ) => entry.id );
+    // a tooth shows ONE family of its landmarks (records with a group): the open landmark's, else the one chosen in the list, else the main parts
+    const family = this.toothFamily( part );
+    if ( family ) ids = ids.filter( ( id ) => this.byId.get( id ).group === family );
     this.regions.setDisplay( { part: ids.length ? part : null, ids, selected: this.active, lang: getLang() } );
+  }
+
+  toothFamily( part ) {
+    if ( ! ( this.byPart.get( part ) || [] ).some( ( entry ) => entry.group ) ) return null;
+    const open = this.byId.get( this.active );
+    return open && open.part === part && open.group ? open.group : this.family || FAMILIES[ 0 ];
+  }
+
+  // a heading of the list was tapped: show that family and no single landmark
+  showFamily( group ) {
+    this.clearSelection();
+    this.family = group;
+    this.sync();
+    this.host.refreshCard();
   }
 
   // the landmark under a client point: a name first, then the region painted there
@@ -378,7 +400,18 @@ class LandmarkFeature {
     this.flash = false;
     const rows = own.filter( ( entry ) => this.entitled( entry ) );
     const list = element( 'div', 'landmark-list' );
-    for ( const entry of rows ) {
+    const grouped = rows.some( ( entry ) => entry.group );   // a tooth: five small headings, each a family
+    const shown = grouped ? this.toothFamily( part?.id ) : null;
+    const ordered = grouped ? FAMILIES.flatMap( ( g ) => rows.filter( ( entry ) => entry.group === g ) ) : rows;
+    let heading = null;
+    for ( const entry of ordered ) {
+      if ( grouped && entry.group !== heading ) {
+        heading = entry.group;
+        const head = action( t( 'lmgroup_' + heading ), 'landmark-group', ( ( g ) => () => this.showFamily( g ) )( heading ) );
+        head.dataset.group = heading;
+        head.setAttribute( 'aria-pressed', String( heading === shown ) );
+        list.append( head );
+      }
       const button = action( '', 'landmark-row', () => this.select( entry.id ) );
       this.fillRow( button, entry, 'landmark-row' );
       if ( flash && entry.card.depth !== 'core' ) button.classList.add( 'lm-new' );

@@ -179,6 +179,60 @@ export async function runCases( app, { check, stage, out } ) {
     const reads = performance.getEntriesByType( 'resource' ).filter( ( item ) => /landmark_regions_/.test( item.name ) )
       .map( ( item ) => ( { file: item.name.split( '/' ).pop().split( '?' )[ 0 ], ms: Math.round( item.duration ), bytes: item.encodedBodySize || item.transferSize || 0 } ) );
     evidence.reads = reads;
+
+    // the selected landmark's region is drawn over every region that overlaps it, and goes back to its place when deselected
+    stage( 'skull landmarks: the selected region lies on top' );
+    {
+      const regions = feature.regions;
+      const rows = [];
+      let proven = 0;
+      for ( const bone of [ 'tooth_16', 'tooth_11', 'frontal_bone', 'parietal_bone_l', 'occipital_bone', 'sphenoid_bone', 'maxilla_r', 'mandible' ] ) {
+        if ( ! viewer.parts.has( bone ) ) continue;
+        reset();
+        viewer.select( bone );
+        await wait( 150 );
+        feature.clearSelection();
+        feature.family = null;
+        feature.sync();
+        const o = regions.overlay;
+        if ( ! o ) continue;
+        // a pair that overlaps: the one drawn first (lower z) is the one that must come out on top
+        let pair = null;
+        const shown = o.shown;
+        for ( let i = 0; i < shown.length && ! pair; i++ ) {
+          for ( let j = i + 1; j < shown.length && ! pair; j++ ) {
+            const a = o.cuts.get( shown[ i ].id ), b = o.cuts.get( shown[ j ].id );
+            if ( a && b && [ ...a.at.keys() ].some( ( face ) => b.at.has( face ) ) ) pair = [ shown[ i ].id, shown[ j ].id ];
+          }
+        }
+        if ( ! pair ) {
+          // teeth show one family at a time: the thirds of the crown overlap by a triangle
+          const fam = feature.byId.get( 'tooth.middle_third@' + bone ) ? [ 'tooth.cervical_third@' + bone, 'tooth.middle_third@' + bone ] : null;
+          if ( fam ) { feature.family = 'crown_thirds'; feature.sync(); pair = fam; }
+        }
+        const none = regions.overlay;
+        const before = { groups: none.mesh.geometry.groups.length, last: none.last };
+        if ( ! pair || ! none.index.has( pair[ 0 ] ) ) { rows.push( { bone, pair: null } ); continue; }
+        feature.select( pair[ 0 ], { source: 'url', ms: 0 } );
+        viewer.renderNow();
+        const on = regions.overlay, groups = on.mesh.geometry.groups;
+        const total = on.mesh.geometry.getAttribute( 'position' ).count;
+        const from = on.starts.get( pair[ 0 ] ), length = on.cuts.get( pair[ 0 ] ).corners.length;
+        const last = groups[ groups.length - 1 ];
+        const covers = groups.reduce( ( n, g ) => n + g.count, 0 ) === total;
+        const other = on.index.has( pair[ 1 ] ) ? on.starts.get( pair[ 1 ] ) : null;
+        const topmost = on.last === pair[ 0 ] && last.start === from && last.count === length && covers
+          && ( other === null || groups.findIndex( ( g ) => other >= g.start && other < g.start + g.count ) < groups.length - 1 );
+        feature.clearSelection();
+        feature.sync();
+        const back = regions.overlay;
+        const normal = back.last === null && back.mesh.geometry.groups.length === 1 && back.mesh.renderOrder === 6;
+        rows.push( { bone, pair, topmost, normal, before } );
+        if ( topmost && normal ) proven++;
+      }
+      test( 'regions: a selected landmark is drawn last, over a region that overlaps it (its triangles are the last group of the one overlay mesh, same buffers), and deselected the order is the normal one again; shown for a tooth and for other bones',
+        rows.some( ( r ) => r.pair && r.bone.startsWith( 'tooth' ) ) && proven >= 1 && rows.every( ( r ) => ! r.pair || ( r.topmost && r.normal ) ), rows );
+    }
   } finally {
     // the card's tab is kept from part to part: back to the Overview for the cases that follow
     if ( ! viewer.selected ) viewer.select( 'parietal_bone_l' );

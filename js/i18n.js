@@ -84,6 +84,12 @@ const SECTION_TEXT = {
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},
+  // the five headings of a tooth's landmark list (2026-12-09): the vi texts are drafts for the Vietnamese reader
+  lmgroup_zones: {"vi": "Vùng chính", "en": "Main parts"},
+  lmgroup_surfaces: {"vi": "Các mặt", "en": "Surfaces"},
+  lmgroup_crown_thirds: {"vi": "Phần ba thân răng", "en": "Crown thirds"},
+  lmgroup_root_thirds: {"vi": "Phần ba chân răng", "en": "Root thirds"},
+  lmgroup_points: {"vi": "Điểm", "en": "Points"},
   show_landmarks: {"vi": "Hiện mốc", "en": "Show landmarks"},
   landmark_none: {"vi": "Xương này chưa có mốc nào được đặt tên.", "en": "This bone has no named landmarks yet."},
   landmark_none_core: {"vi": "Xương này không có mốc cốt lõi; chọn Tất cả để xem các mốc mở rộng.", "en": "This bone has no core landmarks; choose All to see the extra ones."},

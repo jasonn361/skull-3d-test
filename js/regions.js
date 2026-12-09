@@ -275,7 +275,7 @@ export class LandmarkRegions {
     overlay.setAttribute( 'tint', new THREE.BufferAttribute( C, 3 ) );
     overlay.setAttribute( 'g', new THREE.BufferAttribute( G, 1 ) );
     overlay.setAttribute( 'mark', new THREE.BufferAttribute( M, 2 ) );
-    const paint = new THREE.Mesh( overlay, this.material );
+    const paint = new THREE.Mesh( overlay, [ this.material ] );   // groups, so the selected region can be drawn last (see _order)
     paint.renderOrder = 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkRegions: part, level: viewer.level };
@@ -291,6 +291,23 @@ export class LandmarkRegions {
     const o = this.overlay;
     this.material.uniforms.uSel.value = o && o.index.has( this.display.selected ) ? o.index.get( this.display.selected ) : - 1;
     for ( const label of this.labels ) label.node.classList.toggle( 'sel', label.record.id === this.display.selected );
+    if ( o ) this._order( o );
+  }
+
+  // The regions of a bone are one mesh drawn in order, the later over the earlier. The selected landmark's triangles go last (the
+  // same buffers cut into groups, drawn in the order of the list: no new geometry), so its region and its outline lie over every
+  // region that overlaps it; with none selected the order is the normal one (by z).
+  _order( o ) {
+    const geometry = o.mesh.geometry, total = geometry.getAttribute( 'position' ).count;
+    const id = o.index.has( this.display.selected ) ? this.display.selected : null;
+    geometry.clearGroups();
+    if ( id !== null ) {
+      const from = o.starts.get( id ), length = o.cuts.get( id ).corners.length;
+      if ( from > 0 ) geometry.addGroup( 0, from, 0 );
+      if ( from + length < total ) geometry.addGroup( from + length, total - from - length, 0 );
+      geometry.addGroup( from, length, 0 );
+    } else geometry.addGroup( 0, total, 0 );
+    o.last = id;   // the landmark drawn last (null: none selected)
   }
 
   // ---- names
@@ -350,7 +367,9 @@ export class LandmarkRegions {
     for ( const label of order ) {
       const record = label.record;
       // the spot that looks at the viewer most (the one in use is kept unless another is clearly better)
-      let spot = null, best = 0.12;
+      // the selected landmark's name always shows: any spot will do, and nothing in front hides it
+      const isSel = record.id === selected;
+      let spot = null, best = isSel ? - Infinity : 0.12;
       for ( const s of record.spots ) {
         world.copy( s.at ).applyMatrix4( mesh.matrixWorld );
         dir.copy( eye ).sub( world );
@@ -376,7 +395,7 @@ export class LandmarkRegions {
         this.ray.far = distance - OCCLUSION_MARGIN;
         label.covered = this.ray.intersectObjects( pickables || viewer.pickables(), false ).length > 0;
       }
-      if ( label.covered ) { this._hide( label ); continue; }
+      if ( label.covered && ! isSel ) { this._hide( label ); continue; }
       // beside the mark: the side away from the middle of the bone first, the last side kept if it still fits
       const w = label.w, h = label.h, gap = LABEL_GAP;
       const out = x >= cx ? 1 : - 1;

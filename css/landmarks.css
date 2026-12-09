@@ -29,6 +29,25 @@
   list-style: none;
 }
 
+.landmark-group {
+  display: block;
+  width: 100%;
+  margin: 10px 0 2px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  min-height: 36px;
+}
+.landmark-group[aria-pressed="true"], button.landmark-group[aria-pressed="true"] { opacity: 1; background: none; color: inherit; box-shadow: inset 3px 0 0 currentColor; }
+.landmark-group:first-child { margin-top: 2px; }
+
 .landmark-row, #parts-tree .landmark-tree-row {
   display: flex;
   align-items: center;
@@ -211,6 +230,7 @@
 }
 
 .lm-label.on { visibility: visible; }
+.lm-label.sel { z-index: 3; }   /* the selected name over the others */
 
 .lm-label > span {
   display: block;
