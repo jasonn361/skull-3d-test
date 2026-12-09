@@ -61,24 +61,31 @@ function paintBackdrop( ctx, w, h ) {
 // than the canvas has (a stored view); the viewer's own size, ratio and view offset are put back
 // before this returns. Returns { url (a JPEG data URL), w, h } or null.
 // use( canvas, w, h, ratio ): given the drawn 3D canvas instead of making the JPEG; its result is returned.
-export function takeStill( app, size = null, use = null ) {
+// part: { crop: [ u0, v0, u1, v1 ] (of the whole view; may reach past its edges), w, h (CSS px), ratio }: only that
+// piece of the view is drawn, w x h large at that ratio, whatever the zoom is (a label page's picture).
+export function takeStill( app, size = null, use = null, part = null ) {
   if ( ! canTakeStill( app ) ) return null;
   const v = app.viewer, r = v.renderer, cam = v.camera;
   const w = Math.max( 1, Math.round( size ? size.w : v.width ) ), h = Math.max( 1, Math.round( size ? size.h : v.height ) );
   const was = { ratio: r.getPixelRatio(), aspect: cam.aspect, view: cam.view && cam.view.enabled ? { ...cam.view } : null,
     vw: v.width, vh: v.height, vp: shared.uViewport.value.clone() };
-  const resized = w !== v.width || h !== v.height;
-  const ratio = Math.min( v.highRatio, STILL_LONG / Math.max( w, h ) );
+  const dw = part ? Math.max( 1, Math.round( part.w ) ) : w, dh = part ? Math.max( 1, Math.round( part.h ) ) : h; // the size drawn
+  const resized = dw !== v.width || dh !== v.height;
+  const ratio = part ? Math.min( part.ratio, STILL_LONG / Math.max( dw, dh ) ) : Math.min( v.highRatio, STILL_LONG / Math.max( w, h ) );
   let url = null, out = null;
   const c = document.createElement( 'canvas' );
   try {
     r.setPixelRatio( ratio );
-    if ( resized ) { r.setSize( w, h, false ); shared.uViewport.value.set( w, h ); }
+    if ( resized ) { r.setSize( dw, dh, false ); shared.uViewport.value.set( dw, dh ); }
     cam.aspect = w / h;
     cam.clearViewOffset();
+    if ( part ) {
+      const [ u0, v0, u1, v1 ] = part.crop, fw = dw / ( u1 - u0 ), fh = dh / ( v1 - v0 );
+      cam.setViewOffset( fw, fh, u0 * fw, v0 * fh, dw, dh );
+    }
     cam.updateProjectionMatrix();
     v.renderNow();
-    if ( use ) out = use( v.canvas, w, h, ratio );
+    if ( use ) out = use( v.canvas, dw, dh, ratio );
     else {
     c.width = Math.max( 1, Math.round( w * ratio ) ); c.height = Math.max( 1, Math.round( h * ratio ) );
     const ctx = c.getContext( '2d' );
@@ -91,6 +98,7 @@ export function takeStill( app, size = null, use = null ) {
     r.setPixelRatio( was.ratio );
     if ( resized ) { r.setSize( was.vw, was.vh, false ); shared.uViewport.value.copy( was.vp ); }
     cam.aspect = was.aspect;
+    cam.clearViewOffset();
     if ( was.view ) cam.setViewOffset( was.view.fullWidth, was.view.fullHeight, was.view.offsetX, was.view.offsetY, was.view.width, was.view.height );
     cam.updateProjectionMatrix();
     v.requestRender();

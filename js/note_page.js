@@ -127,20 +127,26 @@ function planLabel( app, part, sheet ) {
   const w = v.width, h = v.height, cam = v.camera.clone();
   cam.aspect = w / h; cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
   const proj = ( p ) => { const c = p.clone().project( cam ); return Number.isFinite( c.z ) && Math.abs( c.z ) <= 1 ? { u: ( c.x + 1 ) / 2, v: ( 1 - c.y ) / 2 } : null; };
-  // the part's box on the screen, with a margin: the picture's crop
+  // the part's box in the view, with a margin: the picture's crop. It follows the part, not her zoom:
+  // far away it is a small piece of the view, close up it may reach past the view's edges (the
+  // picture is drawn for the crop alone, paintLabel)
   const g = mesh.geometry;
   if ( ! g.boundingBox ) g.computeBoundingBox();
   mesh.updateWorldMatrix( true, false );
   const bb = g.boundingBox, tmp = cam.position.clone();
-  let u0 = 1, v0 = 1, u1 = 0, v1 = 0;
+  let u0 = Infinity, v0 = Infinity, u1 = - Infinity, v1 = - Infinity, cut = false;
   for ( const x of [ bb.min.x, bb.max.x ] ) for ( const y of [ bb.min.y, bb.max.y ] ) for ( const z of [ bb.min.z, bb.max.z ] ) {
     const q = proj( tmp.set( x, y, z ).applyMatrix4( mesh.matrixWorld ) );
-    if ( ! q ) continue;
+    if ( ! q ) { cut = true; continue; }
     u0 = Math.min( u0, q.u ); u1 = Math.max( u1, q.u ); v0 = Math.min( v0, q.v ); v1 = Math.max( v1, q.v );
   }
-  const mu = Math.max( 0.02, ( u1 - u0 ) * 0.08 ), mv = Math.max( 0.02, ( v1 - v0 ) * 0.06 );
-  u0 = Math.max( 0, u0 - mu ); u1 = Math.min( 1, u1 + mu ); v0 = Math.max( 0, v0 - mv ); v1 = Math.min( 1, v1 + mv );
-  if ( u1 - u0 < 0.02 || v1 - v0 < 0.02 ) return null;
+  if ( ! ( u1 > u0 && v1 > v0 ) ) return null;
+  const mu = ( u1 - u0 ) * 0.08, mv = ( v1 - v0 ) * 0.06;
+  u0 -= mu; u1 += mu; v0 -= mv; v1 += mv;
+  // a corner behind the eye (she is inside the part): keep to the view itself; and never a crop of no size or a huge one
+  const lo = cut ? 0 : - 2, hi = cut ? 1 : 3;
+  u0 = Math.max( lo, u0 ); u1 = Math.min( hi, u1 ); v0 = Math.max( lo, v0 ); v1 = Math.min( hi, v1 );
+  if ( u1 - u0 < 0.0005 || v1 - v0 < 0.0005 ) return null;
   // the landmarks that show from here (inside the crop, not behind a bone)
   const eye = cam.getWorldPosition( cam.position.clone() ), meshes = typeof v.pickables === 'function' ? v.pickables() : [];
   let seen = [];
@@ -158,7 +164,7 @@ function planLabel( app, part, sheet ) {
   const k = Math.min( box.w / cw, box.h / ch ), pw = cw * k, ph = ch * k;
   const pic = { x: Math.round( box.x + ( box.w - pw ) / 2 ), y: box.y, w: Math.round( pw ), h: Math.round( ph ) };
   const pins = seen.map( ( s ) => ( { id: s.id, x: Math.round( pic.x + ( s.u - u0 ) * w * k ), y: Math.round( pic.y + ( s.v - v0 ) * h * k ) } ) ).sort( ( a, b ) => a.y - b.y || a.x - b.x );
-  const r5 = ( x ) => Math.round( x * 1e5 ) / 1e5;
+  const r5 = ( x ) => Math.round( x * 1e7 ) / 1e7;
   return { layout: below ? 'below' : 'side', crop: [ r5( u0 ), r5( v0 ), r5( u1 ), r5( v1 ) ], pic, pins, rows: labelRows( sheet, pins.length, below, pic.y + pic.h ) };
 }
 const dot = ( c, x, y, n, r ) => {
@@ -167,9 +173,13 @@ const dot = ( c, x, y, n, r ) => {
   c.fillText( String( n ), x, y + 0.5 );
 };
 // the picture of a label page (no words: the page prints them in her language): { url, w, h } or null
+// The part is drawn for the picture box alone, at the box's size times the screen's ratio (the sheet's
+// long side at most LABEL_LONG px), so it is as sharp zoomed far out as close up.
+const LABEL_LONG = 2048;
 function paintLabel( app, label, sheet, size ) {
+  const k = Math.min( Math.max( 1.6, app.viewer.highRatio || 1 ), LABEL_LONG / Math.max( sheet.w, sheet.h ) );
   return takeStill( app, size, ( view ) => {
-    const k = 1.6, c = document.createElement( 'canvas' );
+    const c = document.createElement( 'canvas' );
     let url = null;
     try {
       c.width = Math.round( sheet.w * k ); c.height = Math.round( sheet.h * k );
@@ -183,7 +193,7 @@ function paintLabel( app, label, sheet, size ) {
       if ( x.roundRect ) x.roundRect( p.x, p.y, p.w, p.h, 12 ); else x.rect( p.x, p.y, p.w, p.h );
       x.fill();
       x.save(); x.clip();
-      x.drawImage( view, u0 * view.width, v0 * view.height, ( u1 - u0 ) * view.width, ( v1 - v0 ) * view.height, p.x, p.y, p.w, p.h );
+      x.drawImage( view, 0, 0, view.width, view.height, p.x, p.y, p.w, p.h );
       x.restore();
       x.strokeStyle = INK.RULE; x.lineWidth = 1;
       label.rows.forEach( ( r, i ) => {
@@ -194,7 +204,7 @@ function paintLabel( app, label, sheet, size ) {
       url = c.toDataURL( 'image/jpeg', 0.85 );
     } finally { c.width = 1; c.height = 1; }
     return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w: sheet.w, h: sheet.h } : null;
-  } );
+  }, { crop: label.crop, w: label.pic.w, h: label.pic.h, ratio: k } );
 }
 const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins ) && Array.isArray( l.rows ) && Array.isArray( l.crop ) && l.crop.length === 4 && !! l.pic && l.rows.length >= l.pins.length;
 
@@ -667,7 +677,7 @@ class NotePage {
       }
     }
     // the new page is in livePages() only once its header is written: the place (i / n) again then
-    p.then( () => { if ( ! this.closed ) { if ( first ) this.syncHead(); this.syncLines(); } } );
+    p.then( () => { if ( ! this.closed ) { if ( first ) this.syncHead(); this.syncLines(); } else if ( first ) this.o.onChange?.(); } );
   }
   onMarks( ms ) {
     if ( ! this.stored ) return;
