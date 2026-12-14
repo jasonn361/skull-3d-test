@@ -217,15 +217,52 @@ function planLabel( app, part, sheet ) {
   seen = seen.slice( 0, LABEL_MAX );
   if ( ! seen.length ) return null;
   const cw = ( u1 - u0 ) * w, ch = ( v1 - v0 ) * h, below = cw / ch > 0.9;
-  const box = below ? { x: 40, y: 118, w: sheet.w - 80, h: 430 } : { x: 40, y: 118, w: 320, h: sheet.h - 118 - 60 };
+  // a gutter of TAG_GUTTER on each side of the picture for the numbered tags (labelTags)
+  const box = below ? { x: 40 + TAG_GUTTER, y: 118, w: sheet.w - 80 - 2 * TAG_GUTTER, h: 430 } : { x: 40 + TAG_GUTTER, y: 118, w: 320 - 2 * TAG_GUTTER, h: sheet.h - 118 - 60 };
   const k = Math.min( box.w / cw, box.h / ch ), pw = cw * k, ph = ch * k;
   const pic = { x: Math.round( box.x + ( box.w - pw ) / 2 ), y: box.y, w: Math.round( pw ), h: Math.round( ph ) };
-  const pins = seen.map( ( s ) => ( { id: s.id, x: Math.round( pic.x + ( s.u - u0 ) * w * k ), y: Math.round( pic.y + ( s.v - v0 ) * h * k ) } ) ).sort( ( a, b ) => a.y - b.y || a.x - b.x );
+  let pins = seen.map( ( s ) => ( { id: s.id, x: Math.round( pic.x + ( s.u - u0 ) * w * k ), y: Math.round( pic.y + ( s.v - v0 ) * h * k ) } ) ).sort( ( a, b ) => a.y - b.y || a.x - b.x );
+  // numbered the way the tags read: the left column top to bottom, then the right column
+  const tags = labelTags( { pic, pins } ), rank = ( i ) => ( tags[ i ].side === 'left' ? 0 : 1e6 ) + tags[ i ].y;
+  pins = pins.map( ( q, i ) => [ q, rank( i ) ] ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] ).map( ( a ) => a[ 0 ] );
   const r5 = ( x ) => Math.round( x * 1e7 ) / 1e7;
   return { layout: below ? 'below' : 'side', crop: [ r5( u0 ), r5( v0 ), r5( u1 ), r5( v1 ) ], pic, pins, rows: labelRows( sheet, pins.length, below, pic.y + pic.h ) };
 }
-const dot = ( c, x, y, n, r ) => {
-  c.beginPath(); c.arc( x, y, r, 0, Math.PI * 2 ); c.fillStyle = '#1d1d1f'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke();
+// ---- the tags of a label page: each landmark gets its own colour (its patch on the bone, its leader
+// line, its numbered tag and its numbered line all wear it) and a numbered tag in a column beside the
+// picture, joined to the landmark by a leader line, so no number sits on the bone or on another number
+export const LABEL_COLOURS = [ '#d1343a', '#2266c4', '#1d8a4a', '#d9780f', '#7d4cc2', '#8a5a2b', '#c23f8f', '#0f8a9a', '#6b7a12', '#3a4596' ];
+export const labelColour = ( i ) => LABEL_COLOURS[ i % LABEL_COLOURS.length ];
+export const TAG_R = 11; // a tag's radius (sheet units)
+const TAG_GAP = 2 * TAG_R + 5, TAG_GUTTER = 32;
+// label: { pic, pins } -> per pin, in pin order: { x, y, side: 'left' | 'right' } (sheet units).
+// A pin goes to the column on its own side of the picture; a column with more tags than fit gives its
+// pins nearest the middle to the other one. In a column the tags keep their pins' order from top to
+// bottom, as near their pins' heights as the spacing allows, so the leader lines do not cross.
+export function labelTags( label ) {
+  const p = label.pic, pins = label.pins, mid = p.x + p.w / 2;
+  const top = p.y + TAG_R, bottom = Math.max( top, p.y + p.h - TAG_R ), fit = Math.floor( ( bottom - top ) / TAG_GAP ) + 1;
+  const left = [], right = [];
+  pins.forEach( ( q, i ) => ( q.x < mid ? left : right ).push( i ) );
+  const byX = ( a, b ) => pins[ a ].x - pins[ b ].x || a - b;
+  while ( left.length > fit && right.length < left.length - 1 ) { left.sort( byX ); right.push( left.pop() ); }
+  while ( right.length > fit && left.length < right.length - 1 ) { right.sort( byX ); left.push( right.shift() ); }
+  const out = new Array( pins.length );
+  for ( const [ col, side ] of [ [ left, 'left' ], [ right, 'right' ] ] ) {
+    if ( ! col.length ) continue;
+    col.sort( ( a, b ) => pins[ a ].y - pins[ b ].y || pins[ a ].x - pins[ b ].x || a - b );
+    const gap = col.length > 1 ? Math.min( TAG_GAP, ( bottom - top ) / ( col.length - 1 ) ) : TAG_GAP;
+    const ys = col.map( ( i ) => Math.min( bottom, Math.max( top, pins[ i ].y ) ) );
+    for ( let j = 1; j < ys.length; j ++ ) ys[ j ] = Math.max( ys[ j ], ys[ j - 1 ] + gap );
+    if ( ys[ ys.length - 1 ] > bottom ) ys[ ys.length - 1 ] = bottom;
+    for ( let j = ys.length - 2; j >= 0; j -- ) ys[ j ] = Math.min( ys[ j ], ys[ j + 1 ] - gap );
+    const x = side === 'left' ? p.x - TAG_GUTTER / 2 - 2 : p.x + p.w + TAG_GUTTER / 2 + 2;
+    col.forEach( ( i, j ) => { out[ i ] = { x: Math.round( x ), y: Math.round( Math.max( top - TAG_R, ys[ j ] ) * 10 ) / 10, side }; } );
+  }
+  return out;
+}
+const dot = ( c, x, y, n, r, colour = '#1d1d1f' ) => {
+  c.beginPath(); c.arc( x, y, r, 0, Math.PI * 2 ); c.fillStyle = colour; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke();
   c.fillStyle = '#ffffff'; c.font = '700 ' + Math.round( r * 1.25 ) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText( String( n ), x, y + 0.5 );
 };
@@ -235,6 +272,22 @@ const dot = ( c, x, y, n, r ) => {
 const LABEL_LONG = 2048;
 function paintLabel( app, label, sheet, size ) {
   const k = Math.min( Math.max( 1.6, app.viewer.highRatio || 1 ), LABEL_LONG / Math.max( sheet.w, sheet.h ) );
+  // the bone's patches for these landmarks only, each in its label colour, while the picture is drawn
+  const regions = app.landmarks && app.landmarks.regions, rec0 = regions && regions.byId && regions.byId.get( label.pins[ 0 ]?.id );
+  const was = regions && rec0 && typeof regions.setDisplay === 'function' ? regions.display : null;
+  if ( was ) {
+    try {
+      regions.setDisplay( { part: rec0.part, ids: label.pins.map( ( q ) => q.id ), selected: null, lang: was.lang, names: false,
+        colours: new Map( label.pins.map( ( q, i ) => [ q.id, labelColour( i ) ] ) ) } );
+    } catch ( e ) { /* the picture without the patches */ }
+  }
+  try {
+    return paintLabelNow( app, label, sheet, size, k );
+  } finally {
+    if ( was ) { try { regions.setDisplay( was ); } catch ( e ) { /* the next sync puts it right */ } }
+  }
+}
+function paintLabelNow( app, label, sheet, size, k ) {
   return takeStill( app, size, ( view ) => {
     const c = document.createElement( 'canvas' );
     let url = null;
@@ -255,9 +308,23 @@ function paintLabel( app, label, sheet, size ) {
       x.strokeStyle = INK.RULE; x.lineWidth = 1;
       label.rows.forEach( ( r, i ) => {
         x.beginPath(); x.moveTo( r.x + 30, r.y + 16.5 ); x.lineTo( r.x + r.w, r.y + 16.5 ); x.stroke();
-        dot( x, r.x + 11, r.y, i + 1, 10 );
+        if ( i < label.pins.length ) dot( x, r.x + 11, r.y, i + 1, 10, labelColour( i ) );
       } );
-      label.pins.forEach( ( q, i ) => dot( x, q.x, q.y, i + 1, 10 ) );
+      // leader lines (a white edge under each, so they show on the bone and on each other), the
+      // landmark's point, then the numbered tags on top
+      const tags = labelTags( label );
+      x.lineCap = 'round';
+      label.pins.forEach( ( q, i ) => {
+        const g2 = tags[ i ], dx = q.x - g2.x, dy = q.y - g2.y, d = Math.hypot( dx, dy ) || 1;
+        const sx = g2.x + dx / d * TAG_R, sy = g2.y + dy / d * TAG_R;
+        for ( const [ wd, col ] of [ [ 4, 'rgba(255,255,255,0.9)' ], [ 1.8, labelColour( i ) ] ] ) {
+          x.beginPath(); x.moveTo( sx, sy ); x.lineTo( q.x, q.y ); x.lineWidth = wd; x.strokeStyle = col; x.stroke();
+        }
+      } );
+      label.pins.forEach( ( q, i ) => {
+        x.beginPath(); x.arc( q.x, q.y, 4, 0, Math.PI * 2 ); x.fillStyle = labelColour( i ); x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#ffffff'; x.stroke();
+      } );
+      label.pins.forEach( ( q, i ) => dot( x, tags[ i ].x, tags[ i ].y, i + 1, TAG_R, labelColour( i ) ) );
       url = c.toDataURL( 'image/jpeg', 0.85 );
     } finally { c.width = 1; c.height = 1; }
     return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w: sheet.w, h: sheet.h } : null;
@@ -647,6 +714,7 @@ class NotePage {
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
       const a = el( 'span', 'np-label-answer', names[ i ] );
+      a.style.color = labelColour( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
     } );
@@ -668,7 +736,7 @@ class NotePage {
     if ( ! this.answers || this.closed ) return;
     c.fillStyle = '#5b6b82'; c.font = '400 13px ' + font;
     const names = this.answerNames();
-    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => c.fillText( names[ i ], r.x + 30, r.y + 33 ) );
+    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => { c.fillStyle = labelColour( i ); c.fillText( names[ i ], r.x + 30, r.y + 33 ); } );
   }
   syncSel( info ) {
     if ( this.closed ) return;
