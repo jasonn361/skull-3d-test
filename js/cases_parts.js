@@ -253,7 +253,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
     // 9. landmarks under their part
     if ( ui.branches.size ) {
       setOpen( [] );
-      const part = ids.find( ( id ) => /^femur/.test( id ) ) || [ ...ui.branches.keys() ][ 0 ];
+      const part = ids.find( ( id ) => /^hip_bone/.test( id ) ) || [ ...ui.branches.keys() ][ 0 ];   // the hip bone keeps All-only landmarks (the iliac crest lips); every femur landmark is Core since 26-core-landmarks-2
       const branch = ui.branches.get( part ), depth0 = app.state.depth;
       const depthBtn = ( d ) => document.querySelector( `#depth-seg button[data-depth="${ d }"]` );
       ui.reveal( part, false );
