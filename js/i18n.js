@@ -81,6 +81,7 @@ const SECTION_TEXT = {
   kind_area: {"vi": "Vùng", "en": "Area"},
   kind_line: {"vi": "Gờ / đường", "en": "Ridge / line"},
   show_on_model: {"vi": "Xem trên mô hình", "en": "Show on model"},
+  show_all_landmarks: {"vi": "Hiện lại mọi mốc", "en": "Show all landmarks"},
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},

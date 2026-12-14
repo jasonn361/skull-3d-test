@@ -301,3 +301,8 @@
 @media (prefers-reduced-motion: reduce) {
   .landmark-row.lm-new { animation: none; box-shadow: inset 3px 0 0 #F3A21B; }
 }
+
+/* the tab's top row: Core | All, then the "Show on model" switch (laid out as on Relations) */
+.landmark-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 0 0 6px; }
+.landmark-tools .landmark-depth { margin: 0; }
+.landmark-onmodel.menu-toggle { width: auto; min-height: 44px; gap: 8px; padding: 0 4px 0 8px; font-size: 14px; margin-left: auto; }

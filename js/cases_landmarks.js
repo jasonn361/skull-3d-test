@@ -262,22 +262,30 @@ async function checkRegions( app, feature, test, evidence ) {
     row.querySelector( '.landmark-icon' ).style.color === rgb( regions.colourOf( row.dataset.landmarkId ) ) ), { rows: rows.length } );
   test( 'regions: the rows of the extra landmarks have the striped swatch', rows.filter( ( row ) => row.querySelector( '.landmark-icon' ).dataset.swatch === 'extra' ).length === extras.length );
 
-  // Show landmarks off: only an open landmark keeps its region; the Landmarks tab alone turns them on
+  // Show landmarks off (Display, or the Landmarks tab's "Show on model" switch): nothing is painted,
+  // on any tab and with a landmark open; the landmark's own "Show on model" paints it alone
   $( 'card-tab-overview' ).click();
   global.click();
   feature.sync();
   const offNone = ! regions.overlay;
   $( 'card-tab-landmarks' ).click();
   feature.sync();
-  const tabOn = regions.overlay?.shown.length === own.length;
-  $( 'card-tab-overview' ).click();
+  const tabSwitch = $( 'landmark-onmodel' );
+  const tabOff = ! regions.overlay && tabSwitch?.getAttribute( 'aria-pressed' ) === 'false';
   feature.select( 'hip_bone.ilium', { source: 'pin', ms: 0 } );
-  $( 'card-tab-overview' ).click();
   feature.sync();
-  const onlyOpen = regions.overlay?.shown.map( ( r ) => r.id ).join() === 'hip_bone.ilium';
-  test( 'regions: with Show landmarks off nothing is painted on Overview, the Landmarks tab paints the bone, an open landmark keeps its own region', offNone && tabOn && onlyOpen, { offNone, tabOn, onlyOpen } );
+  const openOff = ! regions.overlay;
+  feature.showOnModel( 'hip_bone.ilium' );
+  const onlyOpen = regions.overlay?.shown.map( ( r ) => r.id ).join() === 'hip_bone.ilium'
+    && document.querySelector( '#card-panel-landmarks .landmark-show' )?.getAttribute( 'aria-pressed' ) === 'true';
+  feature.showOnModel( 'hip_bone.ilium' );
+  const backOff = ! regions.overlay;
+  test( 'regions: with Show landmarks off nothing is painted (Overview, Landmarks tab, an open landmark); Show on model paints the open landmark alone and a second press takes it off', offNone && tabOff && openOff && onlyOpen && backOff, { offNone, tabOff, openOff, onlyOpen, backOff } );
   feature.closeLandmark();
-  global.click();
+  $( 'card-tab-landmarks' ).click();
+  $( 'landmark-onmodel' )?.click();
+  const tabOn = global.getAttribute( 'aria-pressed' ) === 'true' && regions.overlay?.shown.length === own.length;
+  test( 'regions: the Landmarks tab switch turns them all back on, and Display: Show landmarks with it', tabOn, { tabOn } );
   viewer.select( null );
   feature.sync();
   test( 'regions: deselecting the bone frees the overlay and the names', ! regions.overlay && ! $( 'landmark-labels' ).childElementCount );

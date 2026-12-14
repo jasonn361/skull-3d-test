@@ -104,6 +104,7 @@ class LandmarkFeature {
     this.family = null;   // the family of a tooth's landmarks that is shown while no landmark is open (null: the main parts)
     this.addressed = null;
     this.relationPaint = null;
+    this.solo = false;          // "Show on model" pressed on a landmark: only it is coloured on the bone
     this.noticed = false;
     this.provider = ( row ) => this.treeRows( row );
     this.pins = new LandmarkPins( this.viewer, [ ...this.byId.values() ] );
@@ -206,14 +207,12 @@ class LandmarkFeature {
       this.markTreeSelection();
     }
     const global = this.app.state.landmarks === true;
-    if ( this.toggle.getAttribute( 'aria-pressed' ) !== String( global ) ) {
-      this.toggle.setAttribute( 'aria-pressed', String( global ) );
+    for ( const toggle of [ this.toggle, $( 'landmark-onmodel' ) ] ) {
+      if ( toggle && toggle.getAttribute( 'aria-pressed' ) !== String( global ) ) toggle.setAttribute( 'aria-pressed', String( global ) );
     }
-    const box = this.card.card;
-    const visible = ! this.panel.hidden && ! box.hidden && box.style.visibility !== 'hidden' &&
-      ! box.classList.contains( 'folded' ) && ! box.classList.contains( 'peek' );
-    // The selected bone wears the regions of every landmark the depth allows (Display: Show
-    // landmarks, or its Landmarks tab open); with both off, only the landmark that is open.
+    // The selected bone wears the regions of every landmark the depth allows while "Show on model"
+    // is on (the Landmarks tab's switch, the same setting as Display: Show landmarks); off, none,
+    // whatever tab is open. A landmark's own "Show on model" button leaves only it coloured.
     const part = this.viewer.selected;
     // while the Relations tab is shown it says what is painted: the attachment sites by kind,
     // or the one place of its open row (app.relations sets relationPaint and calls sync)
@@ -223,8 +222,8 @@ class LandmarkFeature {
       return;
     }
     const own = part && this.byPart.get( part ) || [];
-    let ids = global || visible ? own.filter( ( entry ) => this.entitled( entry ) ).map( ( entry ) => entry.id )
-      : own.filter( ( entry ) => entry.id === this.active ).map( ( entry ) => entry.id );
+    const solo = this.solo && own.some( ( entry ) => entry.id === this.active );
+    let ids = solo ? [ this.active ] : global ? own.filter( ( entry ) => this.entitled( entry ) ).map( ( entry ) => entry.id ) : [];
     // a tooth shows ONE family of its landmarks (records with a group): the open landmark's, else the one chosen in the list, else the main parts
     const family = this.toothFamily( part );
     if ( family ) ids = ids.filter( ( id ) => this.byId.get( id ).group === family );
@@ -310,9 +309,24 @@ class LandmarkFeature {
     return true;
   }
 
+  // a landmark's "Show on model": turn to it and leave only it coloured on the bone (shown even
+  // with the colours switched off); pressed again, the bone's other landmarks come back
+  showOnModel( id ) {
+    if ( this.solo && this.active === id ) {
+      this.solo = false;
+      this.host.refreshCard();
+      this.sync();
+    } else {
+      this.solo = true;
+      if ( ! this.select( id, { source: 'show' } ) ) this.solo = false;
+    }
+    this.panel.querySelector( '.landmark-show' )?.focus( { preventScroll: true } );
+  }
+
   clearSelection() {
     if ( ! this.active ) return false;
     this.active = null;
+    this.solo = false;
     if ( this.addressed ) {
       this.addressed = null;
       this.refreshTree();
@@ -391,7 +405,10 @@ class LandmarkFeature {
     const own = this.cardRows( part );
     const core = own.filter( ( entry ) => entry.card.depth === 'core' ).length;
     // the Core | All switch is only there when the bone has extra landmarks; with none, Core is All
-    panel.replaceChildren( ...( core < own.length ? [ this.depthControl( { core, all: own.length } ) ] : [] ) );
+    const tools = element( 'div', 'landmark-tools' );
+    if ( core < own.length ) tools.append( this.depthControl( { core, all: own.length } ) );
+    tools.append( this.onModelSwitch() );
+    panel.replaceChildren( tools );
     if ( selected && selected.part === part?.id && this.entitled( selected ) ) {
       panel.append( this.landmarkCard( selected ) );
       return;
@@ -425,6 +442,21 @@ class LandmarkFeature {
       list.append( note );
     }
     panel.append( list );
+  }
+
+  // the tab's "Show on model" switch (as on the Relations tab): every landmark's colour on the
+  // model on or off; the same setting as Display: Show landmarks
+  onModelSwitch() {
+    const show = action( '', 'menu-toggle landmark-onmodel', () => {
+      this.setGlobal( ! this.app.state.landmarks );
+      $( 'landmark-onmodel' )?.focus( { preventScroll: true } );
+    } );
+    show.id = 'landmark-onmodel';
+    show.setAttribute( 'aria-pressed', String( this.app.state.landmarks === true ) );
+    const sw = element( 'span', 'switch' );
+    sw.setAttribute( 'aria-hidden', 'true' );
+    show.append( element( 'span', null, t( 'show_on_model' ) ), sw );
+    return show;
   }
 
   // counts: how many landmarks of this bone each choice lists
@@ -502,7 +534,10 @@ class LandmarkFeature {
     if ( box ) card.append( box );
     if ( facts.length ) card.append( this.factList( facts ) );
     if ( sites.length ) card.append( this.attachmentGroups( sites ) );
-    card.append( action( t( 'show_on_model' ), 'landmark-action landmark-show', () => this.select( entry.id, { source: 'show' } ) ) );
+    const solo = this.solo && this.active === entry.id;
+    const show = action( t( solo ? 'show_all_landmarks' : 'show_on_model' ), 'landmark-action landmark-show', () => this.showOnModel( entry.id ) );
+    show.setAttribute( 'aria-pressed', String( solo ) );
+    card.append( show );
     if ( this.card.tabs.has( 'questions' ) ) {
       card.append( action( t( 'questions_on_this' ), 'landmark-action landmark-questions', () => this.card.showTab( 'questions' ) ) );
     }
