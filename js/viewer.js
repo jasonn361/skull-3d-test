@@ -6,6 +6,7 @@ import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-
 import { SpreadWorld, buildSolid } from './spread.js';
 import { SKULL, POLE } from './sections.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
+import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
 import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -232,6 +233,13 @@ export class Viewer {
       this.shaderError = log.slice( 0, 400 );
       // three.js logs nothing itself while this handler is set: report it (the self-test's
       // 'no console errors' check and the browser console both see it)
+      // the ink outlines' own shaders: the hull outlines take over, the cel look stays
+      if ( ( gl.getShaderSource( fs ) || '' ).includes( '// edge-ink' ) ) {
+        console.error( 'ink outline shader failed, using the hull outlines: ' + this.shaderError );
+        if ( this.ink ) this.ink.failed = true;
+        setTimeout( () => this.requestRender(), 0 );
+        return;
+      }
       console.error( 'cel shader failed to compile or link, using the fallback: ' + this.shaderError );
       if ( ! this.fallback ) setTimeout( () => this.useFallback( 'shader compile failed' ), 0 );
     };
@@ -478,6 +486,10 @@ export class Viewer {
     this.xray.visible = false;
     this.root.add( this.xray );
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
+    // the ink outlines: drawn from what is on screen, so a line holds where parts touch or overlap;
+    // while they are drawn the hulls are not (the hulls' 'visible' still says which parts have an outline)
+    this.ink = new EdgeInk( this );
+    this._slots = new Map( [ ...this.parts.keys() ].map( ( id, i ) => [ id, i ] ) );
 
     canvas.addEventListener( 'webglcontextlost', ( e ) => {
       e.preventDefault();
@@ -757,7 +769,10 @@ export class Viewer {
           p.mesh = new THREE.Mesh( g, this.fallback ? p.toonMat : p.mat );
           p.mesh.userData.partId = id;
           p.mesh.matrixAutoUpdate = false;
+          p.mesh.userData.idMat = this.ink.idMaterial( this._slots.get( id ), p.def.material === 'tooth' );
+          p.mesh.layers.enable( ID_LAYER );
           p.hullMesh = new THREE.Mesh( g, p.hullMat );
+          p.hullMesh.layers.set( HULL_LAYER );
           p.hullMesh.raycast = noRaycast; // never raycast outlines
           p.hullMesh.renderOrder = 1; // after the surfaces, so early depth test hides most of it
           p.hullMesh.matrixAutoUpdate = false;
@@ -913,6 +928,7 @@ export class Viewer {
       const hu = p.hullMat.uniforms;
       hu.uColor.value.copy( src.outline );
       hu.uWidth.value = width;
+      if ( ! this._slots.get( id ) ) this.ink.material.uniforms.uInk.value.copy( src.outline );
       if ( p.toonMat ) p.toonMat.color.copy( src.base );
     }
     this._updateXray();
@@ -2403,11 +2419,14 @@ export class Viewer {
         if ( ! p.mesh || ! p.mesh.visible ) continue;
         const m = new THREE.Mesh( p.mesh.geometry, p.mesh.material );
         m.raycast = noRaycast;
+        m.userData.idMat = p.mesh.userData.idMat;
+        m.layers.enable( ID_LAYER );
         g.add( m );
         if ( p.hullMesh.visible ) {
           const h = new THREE.Mesh( p.hullMesh.geometry, p.hullMat );
           h.raycast = noRaycast;
           h.renderOrder = 1;
+          h.layers.set( HULL_LAYER );
           g.add( h );
         }
       }
@@ -2521,12 +2540,30 @@ export class Viewer {
     }
   };
 
+  // every surface mesh drawn: the parts', and their copies (see setStress)
+  _surfaces() {
+    const out = [];
+    for ( const p of this.parts.values() ) if ( p.mesh ) out.push( p.mesh );
+    for ( const g of this.stressGroups ) for ( const m of g.children ) if ( m.userData.idMat ) out.push( m );
+    return out;
+  }
+
   renderNow() {
     if ( this._viewName ) this._checkViewName();
     this.camera.updateProjectionMatrix();
     shared.uPx.value = this.renderer.getPixelRatio(); // suture lines keep their CSS width
     const t0 = performance.now();
     const renderer = this.renderer;
+    // the ink outlines: the parts' off-screen picture first; the hulls only when the ink is off
+    const ink = this.ink;
+    let inkOn = ink.active;
+    if ( inkOn ) {
+      try { ink.prepass( this._surfaces() ); }
+      catch ( e ) { ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) ); }
+    }
+    ink.mesh.visible = inkOn;
+    this.camera.layers.set( 0 );
+    if ( ! inkOn ) this.camera.layers.enable( HULL_LAYER );
     if ( this.ghostOn && this.ghostScene && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
       // Clear between passes so even the medial view draws the studied parts over the comparison.
       this.camera.updateMatrixWorld();
@@ -2541,7 +2578,8 @@ export class Viewer {
     }
     this.lastRenderMs = performance.now() - t0;
     const info = this.renderer.info.render;
-    this.lastInfo = { calls: info.calls, triangles: info.triangles };
+    // (the off-screen picture of the ink outlines counts: it is drawn for every frame)
+    this.lastInfo = { calls: info.calls + ( inkOn ? ink.lastCalls : 0 ), triangles: info.triangles + ( inkOn ? ink.lastTriangles : 0 ) };
     this.frameCount ++;
     this.emit( 'frame' );
     if ( ! this.firstFrameAt ) {

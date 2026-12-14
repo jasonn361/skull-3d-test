@@ -324,9 +324,14 @@ export async function runSelfTest( app ) {
     app.setOutlines( true );
     viewer.renderNow();
     const callsOn = viewer.lastInfo.calls, hullsOn = hulls(), linesOn = innerOn();
+    // the ink outlines (edge-ink.js): one full-screen pass, and the parts drawn once more off
+    // screen in place of the hulls (as many draws as there were hulls)
+    const ink = viewer.ink, inkOn = ink && ink.mesh.visible ? 1 : 0;
+    const inkFacts = ink ? ink.facts() : null, buf = viewer.renderer.getDrawingBufferSize( viewer.camera.position.clone() );
     app.setOutlines( false );
     viewer.renderNow();
     const callsOff = viewer.lastInfo.calls, hullsOff = hulls(), linesOff = innerOn();
+    const inkOff = ink && ink.mesh.visible ? 1 : 0;
     app.setOutlines( true );
     out.drawCalls = { outlinesOn: callsOn, outlinesOff: callsOff };
     out.innerLines = inner ? inner.facts : null;
@@ -335,8 +340,14 @@ export async function runSelfTest( app ) {
     // material draws no outlines, so with shader=toon the toggle changes nothing (an unforced
     // fallback fails here and in 'cel shader in use')
     check( 'outlines toggle', forcedToon ? callsOff === callsOn
-      : ( ! viewer.fallback && hullsOff === ( viewer.selected ? 1 : 0 ) && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff + linesOn - linesOff ),
-    callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff + ', inner lines ' + linesOn + ' -> ' + linesOff );
+      : ( ! viewer.fallback && hullsOff === ( viewer.selected ? 1 : 0 ) && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff + linesOn - linesOff + inkOn - inkOff ),
+    callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff + ', inner lines ' + linesOn + ' -> ' + linesOff + ', ink ' + inkOn + ' -> ' + inkOff );
+    // ink outlines: on with the outlines (not with the fallback look or ink=0), their off-screen
+    // picture as large as the frame, every shown part drawn into it; off with the outlines
+    out.ink = inkFacts;
+    check( 'ink outlines', forcedToon || ( ink && ! ink.enabled ) ? inkOn === 0 && inkOff === 0
+      : ( inkOn === 1 && inkOff === 0 && ! inkFacts.failed && inkFacts.w === buf.x && inkFacts.h === buf.y && inkFacts.calls === hullsOn ),
+    JSON.stringify( inkFacts ) + ', frame ' + buf.x + ' x ' + buf.y + ', parts ' + hullsOn );
     // inner lines: found for the level on screen, drawn with the outlines, kept with the selected part's outline
     check( 'inner lines', forcedToon ? linesOn === 0
       : ( !! inner?.facts[ viewer.level ]?.edges && linesOn === 1 && linesOff === ( viewer.selected ? 1 : 0 ) ),

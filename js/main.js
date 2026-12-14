@@ -241,7 +241,7 @@ async function start() {
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
       section,
-      antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon',
+      antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
