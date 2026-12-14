@@ -312,7 +312,7 @@ const SECTION_TEXT = {
   page_prev: {"vi": "Trang trước", "en": "Previous page"},
   page_next: {"vi": "Trang sau", "en": "Next page"},
   np_pages: {"vi": "Chuyển trang", "en": "Change page"},
-  page_add_draw: {"vi": "+ Trang vẽ", "en": "+ Drawing page"},
+  page_add_draw: {"vi": "+ Trang ghi chú mới", "en": "+ New note page"},
   bg_title: {"vi": "Trang ghi chú mới · {name}", "en": "New note page · {name}"},
   bg_view_sub: {"vi": "vẽ lên hình đang xem", "en": "draw on the view you see"},
   bg_label: {"vi": "Điền chú thích", "en": "Label the diagram"},

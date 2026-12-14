@@ -480,12 +480,11 @@ class NotesFeature {
       grid.append( row );
     }
     menu.append( grid );
-    $( 'app' ).append( menu );
-    // under the button, above it when there is no room below; kept inside the window
-    const a = this.addBtn.getBoundingClientRect(), app = $( 'app' ).getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
-    const below = a.bottom + 6 + h <= app.bottom - 8;
-    menu.style.left = Math.round( Math.max( 8, Math.min( a.right - app.left - w, app.width - w - 8 ) ) ) + 'px';
-    menu.style.top = Math.round( ( below ? a.bottom + 6 : Math.max( 8, a.top - 6 - h ) ) - app.top ) + 'px';
+    // a row inside the Notes tab, under the page line (audit idea 4: it no longer opens over the
+    // card's title and tabs, nor sticks out of the card on a laptop)
+    menu.classList.add( 'inline' );
+    this.pageLine.after( menu );
+    menu.scrollIntoView?.( { block: 'nearest' } );
     this.addBtn.setAttribute( 'aria-expanded', 'true' );
     this.addBtn.setAttribute( 'aria-controls', menu.id );
     // the keyboard (a menu): focus on the first row that can be chosen; arrows, Home and End move

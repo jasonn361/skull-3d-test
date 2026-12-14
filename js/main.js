@@ -932,7 +932,14 @@ function wireControls() {
     homed: ( r ) => { sheetLeft = { at: performance.now(), top: r.top, bottom: r.bottom, left: r.left, right: r.right }; },
   } );
   // the landmark names keep clear of the arrows (regions.js reads this when it places them)
-  viewer.labelAvoid = () => railArrows.boxes || [];
+  // the landmark names keep clear of the arrow buttons and, wide, of a folded side card (the model
+  // then uses the whole width, so a name could slide under it: audit row 6)
+  viewer.labelAvoid = () => {
+    const boxes = railArrows.boxes || [], card = $( 'card' );
+    if ( ! isWide() || card.hidden || ! card.classList.contains( 'folded' ) ) return boxes;
+    const c = $( 'view' ).getBoundingClientRect(), r = card.getBoundingClientRect();
+    return boxes.concat( [ { l: r.left - c.left - 8, t: r.top - c.top - 8, r: r.right - c.left + 8, b: r.bottom - c.top + 8 } ] );
+  };
   // a hint or a notice came or went (no frame is drawn for that): the arrows keep clear of it
   for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( () => { placePutBack(); railArrows.layout(); } ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
   wireCard();
@@ -1491,7 +1498,9 @@ function sheetHeights( H, barB ) {
   el.classList.add( 'peek' );
   const peek = el.offsetHeight;
   el.classList.remove( 'measuring', 'peek' );
-  const half = full > peek + 1 ? Math.min( full, Math.max( peek, Math.round( 0.46 * H ) ) ) : null;
+  // (audit idea 3: half is 46 % of the height whatever the tab holds, so the model stays still
+  // from tab to tab; it no longer shrinks to a short tab's content)
+  const half = full > peek + 1 ? Math.max( peek, Math.round( 0.46 * H ) ) : null;
   const tallCap = H - parseFloat( getComputedStyle( el ).bottom ) - ( barB + 140 );
   const top = half || peek;
   const tall = full > top + 1 && tallCap > top + 1 ? Math.min( full, Math.round( tallCap ) ) : null;
@@ -1868,7 +1877,8 @@ function placePanels( { app, W, H, barB, wide, dw, sheet } ) {
   const root = document.documentElement.style;
   root.setProperty( '--drawer-w', dw + 'px' );
   root.setProperty( '--drawer-top', ( barB + 8 ) + 'px' );
-  root.setProperty( '--drawer-bottom', Math.max( 0, H - drawerLow + 6 ) + 'px' );
+  // (8 px above the corner strip, the edge used everywhere else: audit row 4)
+  root.setProperty( '--drawer-bottom', Math.max( 0, H - drawerLow + 8 ) + 'px' );
   const free = low - barB;
   const compact = free < 172;
   const tab = $( 'parts-tab' );

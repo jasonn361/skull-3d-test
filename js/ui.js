@@ -37,6 +37,8 @@ export function shownParts( manifest, viewer ) {
 // True when the line changed its form (no line, the hint, the count): only that can change its
 // height, so only then must the free area be measured again (a count from 3 to 4 cannot).
 let keepForm = null;
+const HINT_KEY = 'skull.keepHintVisits';
+let hintSeen = 0, hintVisits = 0;
 export function renderKeepHint( manifest, viewer ) {
   const el = $( 'keep-hint' );
   const total = manifest.parts.length, n = shownParts( manifest, viewer );
@@ -47,6 +49,12 @@ export function renderKeepHint( manifest, viewer ) {
   const text = n >= total ? fill( t( 'keep_hint' ), { isolate: t( 'isolate' ), parts: t( 'parts' ) } )
     : fill( t( 'keep_count' ), { n, total, parts: t( 'parts' ) } );
   if ( el.textContent !== text ) el.textContent = text;
+  // the how-to line is shown on the first few visits only (a count of the parts shown always is)
+  if ( changed && form === 'hint' ) hintSeen += 1;
+  if ( changed && form === 'hint' && hintSeen === 1 ) {
+    try { hintVisits = ( parseInt( localStorage.getItem( HINT_KEY ), 10 ) || 0 ) + 1; localStorage.setItem( HINT_KEY, String( hintVisits ) ); } catch ( e ) { hintVisits = 1; }
+  }
+  el.classList.toggle( 'learnt', form === 'hint' && hintVisits > 3 );
   return changed;
 }
 

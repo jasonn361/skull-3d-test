@@ -56,7 +56,15 @@ export class DisplayMenu {
     let right = this.align === 'left' ? W - ( br.left - ar.left ) - w : W - ( br.right - ar.left );
     right = Math.max( 8, Math.min( right, W - 8 - w ) );
     const top = br.bottom - ar.top + 8;
-    Object.assign( this.menu.style, { width: w + 'px', right: right + 'px', top: top + 'px', maxHeight: Math.max( 120, H - top - 8 ) + 'px' } );
+    // an open card under it (the sheet, upright): the menu ends 8 px above it and scrolls, rather
+    // than hang over the card (audit row 7); with under 240 px left it may still reach down
+    let bottom = H - 8;
+    const card = document.getElementById( 'card' );
+    if ( card && ! card.hidden ) {
+      const cr = card.getBoundingClientRect();
+      if ( cr.left - ar.left < W / 2 && cr.right - ar.left > W / 2 && cr.top - ar.top - 8 - top >= 240 ) bottom = cr.top - ar.top - 8;
+    }
+    Object.assign( this.menu.style, { width: w + 'px', right: right + 'px', top: top + 'px', maxHeight: Math.max( 120, bottom - top ) + 'px' } );
   }
 
   addRow( row, before = this.menu.querySelector( '#menu-credits' ) ) {

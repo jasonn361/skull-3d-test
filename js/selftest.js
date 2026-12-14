@@ -4007,8 +4007,8 @@ async function runLayoutCases( app, check, out ) {
       f.open = { width: Math.round( dr.width ), dw, top: Math.round( dr.top ), barB: Math.round( br.bottom ), bottom: Math.round( dr.bottom ), cornerTop: Math.round( cr.top ),
         tab: [ tr.left, tr.top, tr.width, tr.height ].map( Math.round ), drawerRight: Math.round( dr.right ), expanded: tab.getAttribute( 'aria-expanded' ), controls: tab.getAttribute( 'aria-controls' ),
         label: tab.getAttribute( 'aria-label' ), left: viewer.insets.left, left0: ins0.left };
-      check( 'drawer: opened by the tab; its width; from under the top bar to 6 px above the corner row; the tab on its right edge',
-        Math.abs( dr.width - dw ) <= 1 && dr.top >= br.bottom - 0.5 && Math.abs( ( cr.top - 6 ) - dr.bottom ) <= 1.5 && Math.abs( tr.left - ( dr.right - 1 ) ) <= 1.5
+      check( 'drawer: opened by the tab; its width; from under the top bar to 8 px above the corner row; the tab on its right edge',
+        Math.abs( dr.width - dw ) <= 1 && dr.top >= br.bottom - 0.5 && Math.abs( ( cr.top - 8 ) - dr.bottom ) <= 1.5 && Math.abs( tr.left - ( dr.right - 1 ) ) <= 1.5
         && f.open.expanded === 'true' && f.open.controls === 'parts-drawer' && f.open.label === t( 'parts_close' ), J( f.open ) );
       // wide: the free area starts right of the drawer and its tab; upright: opening moves nothing
       check( wide ? 'drawer (wide): left inset = drawer + tab + 6 while open' : 'drawer (upright): opening it moves nothing (left inset 0)',
@@ -4713,6 +4713,9 @@ async function runCardCases( app, check, out ) {
         land();
         await still();
         const next = app.sheet.height;
+        // (this part's own card: tall exists only when its content is longer than half, which is
+        // now a fixed 46 % of the height: audit idea 3)
+        const tallNext = app.sheet.heights().tall !== null;
         // the handle (keyboard: Enter or Space): the next height up, from the tallest back to peek
         const seq = [];
         for ( let i = 0; i < 3; i ++ ) { keyTap( handle ); await nextFrame(); seq.push( app.sheet.height ); }
@@ -4720,7 +4723,7 @@ async function runCardCases( app, check, out ) {
         for ( let i = 0; i < 2; i ++ ) { foldBtn.click(); await nextFrame(); chevron.push( app.sheet.height ); }
         f.after = { next, seq, chevron };
         check( 'sheet: the next part opens at the height used last (peek); the handle goes up and from the tallest back to peek; the chevron down to peek and from peek to half',
-          next === 'peek' && J( seq ) === J( tallNow ? [ 'half', 'tall', 'peek' ] : [ 'half', 'peek', 'half' ] ) && J( chevron ) === J( tallNow ? [ 'half', 'peek' ] : [ 'peek', 'half' ] ), J( f.after ) );
+          next === 'peek' && J( seq ) === J( tallNext ? [ 'half', 'tall', 'peek' ] : [ 'half', 'peek', 'half' ] ) && J( chevron ) === J( tallNext ? [ 'half', 'peek' ] : [ 'peek', 'half' ] ), J( f.after ) );
         if ( app.sheet.height === 'peek' ) { keyTap( handle ); await still(); }
       }
       // a long body (made up for the test): tall exists; tall's top 140 px under the top bar; the

@@ -1093,6 +1093,15 @@ class NotePage {
       onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
     } );
     if ( this.label ) this.ink.overlay( this.words() );
+    // audit idea 2: on a wide, short screen (a laptop, an iPad turned sideways) the upright label
+    // page fitted to the height was a narrow strip with tiny number badges: it opens fitted to the
+    // width instead (at most 900 px), from its top, and scrolls (wheel, two fingers, a drag of the
+    // hand tool); pinching out still shows it whole
+    if ( this.label ) {
+      const v = this.ink.getView(), sw = this.page.sheet.w;
+      const want = Math.min( this.area.clientWidth - 32, 900 ) / sw;
+      if ( this.area.clientWidth >= 900 && want > v.fit * 1.15 ) this.ink.setView( { scale: Math.min( want, v.max ), ox: ( this.area.clientWidth - sw * want ) / 2, oy: 0 } );
+    }
     this.ruled = ruledBg( this.page.bg );
     this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
     this.ink.overlay( this.boxLayer );

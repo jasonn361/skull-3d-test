@@ -306,7 +306,8 @@ html.np-open #notice {
   left: auto; right: calc(var(--safe-r) + 12px); bottom: auto; top: calc(var(--safe-t) + 76px); transform: none;
   max-width: min(440px, calc(100% - 24px)); text-align: left; border-radius: 14px; background: var(--panel-solid);
 }
-@media (max-width: 759px) { html.np-open #notice { top: calc(var(--safe-t) + 140px); } }
+/* (under 1000 px the bar has two rows: audit idea 5) */
+@media (max-width: 999px) { html.np-open #notice { top: calc(var(--safe-t) + 140px); } }
 html.np-open #hint { display: none; }
 
 /* upright: My notes is a sheet at the bottom, where the card's sheet is */

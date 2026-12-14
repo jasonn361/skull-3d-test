@@ -1,0 +1,27 @@
+/* ================= UI audit fixes and ideas (2026-12-14) =================
+   On top of the live look. Each block names the audit row or idea it answers. */
+
+/* idea 1 (part kept): the how-to line under the four buttons shows only on the first three
+   visits (ui.js); the buttons stay in their own row under the body, as live (his word, 2026-12-14) */
+html #keep-hint.learnt { display: none; }
+
+/* idea 5: the notes page bar. Under 1000 px the tools get a row of their own, so the bone's name
+   is not cut, and each colour dot is 44 px to the finger */
+@media (max-width: 999px) {
+  html #np-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 64px; row-gap: 0; }
+  html #np-head { grid-column: 1; grid-row: 1; }
+  html #np-side { grid-column: 2; grid-row: 1; }
+  html #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -4px; border-top: 1px solid var(--line); gap: 2px; }
+  html .np-quick { width: 44px; min-width: 44px; }
+  html .np-back { max-width: none; }
+}
+@media (max-width: 519px) { html .np-quick { width: 36px; min-width: 36px; } }
+
+/* idea 4: the page-kind chooser is a row inside the Notes tab, under "+ page" */
+html #note-bg-menu.inline { position: static; z-index: auto; width: auto; max-width: none; margin: 8px 0 4px; box-shadow: none; border: 1px solid var(--line); background: var(--hover); }
+
+/* row 11: on a wide screen the first-screen hint stands at the bottom left, over the Credits strip,
+   not over the foot of the leg in the middle */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  html #hint { left: calc(var(--safe-l) + 12px); right: auto; transform: none; bottom: calc(var(--safe-b) + 64px); }
+}
