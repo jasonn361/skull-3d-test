@@ -434,6 +434,11 @@ export class Viewer {
     this._spreadWorld = null;
     // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
     this.spreadOnSelect = true;
+    // the selected part is the camera's pivot: the view glides to centre on it and turning goes
+    // round it (also as it moves out when spread) until it is deselected; then the pivot glides
+    // back to the middle of the model (the page's default; false: the camera stays where it is)
+    this.pivotOnSelect = true;
+    this._pivotBack = false;
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ) };
     for ( const def of manifest.parts ) {
@@ -2507,6 +2512,7 @@ export class Viewer {
     this._moving = false;
     if ( this.tween ) { again = this._stepTween( now ) || again; moving = true; }
     else if ( this.controls.update() ) { again = true; moving = true; }
+    if ( ! this.tween && this._stepPivot( dt ) ) { again = true; moving = true; }
     if ( this._stepOffset( now ) ) { again = true; moving = true; }
     if ( this._ap.anim ) { again = this._stepApart( now ) || again; moving = true; }
     // the selection's pulse: drawn sharp (not a movement)
@@ -2539,6 +2545,29 @@ export class Viewer {
       this._learnAtRest();
     }
   };
+
+  // The pivot (pivotOnSelect): each frame the orbit's target and the camera move together (a
+  // glide of the view, its direction and distance kept) a share of the way to the selected part's
+  // centre (where it stands or will stand when spread), so turning goes round the part. After a
+  // deselection the same glide takes the target back to the middle of the model, once. Nothing
+  // while a flight runs (the flight sets the target; the glide finishes the centring after it).
+  _stepPivot( dt ) {
+    if ( ! this.pivotOnSelect ) { this._pivotBack = false; return false; }
+    const id = this.selected, p = id && this.parts.get( id );
+    let want = null;
+    if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this.partCenter( id ); this._pivotBack = true; }
+    else if ( ! id && this._pivotBack ) want = this.center.clone().applyMatrix4( this.root.matrixWorld );
+    if ( ! want ) return false;
+    const target = this.controls.target, d = want.sub( target ), far = d.length();
+    if ( far < 1e-5 ) { if ( ! id ) this._pivotBack = false; return false; }
+    // about 90 % of the way in a quarter of a second, whatever the frame rate; the last tenth of a
+    // millimetre at once
+    const k = far < 1e-4 ? 1 : 1 - Math.pow( 0.1, dt / 250 );
+    d.multiplyScalar( k );
+    target.add( d );
+    this.camera.position.add( d ); // the same step for both: the camera's direction is kept as it is
+    return true;
+  }
 
   // every surface mesh drawn: the parts', and their copies (see setStress)
   _surfaces() {

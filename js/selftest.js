@@ -93,6 +93,8 @@ export async function runSelfTest( app ) {
   // Spread apart cases check the default themselves, and it is back at the end
   viewer.cancelApartSoon(); viewer.setApart( false, 0 );
   viewer.spreadOnSelect = false;
+  // the stages expect the camera to stay at a selection; the pivot has its own cases at the end
+  viewer.pivotOnSelect = false;
   const out = { ok: true, failures: [], ua: navigator.userAgent, three: THREE.REVISION };
   const pre = document.getElementById( 'selftest' );
   // every stage starts with the parts unmoved: a spread is switched off at once
@@ -3078,6 +3080,47 @@ export async function runSelfTest( app ) {
     await ( await import( './notes_cases.js' ) ).runCases( app, hooks );
     // the Parts panel's own list, last: it opens cards and rows, which the cases above do not expect
     await runPartsCases( app, hooks );
+    // the pivot (the page's default), last
+    await pivotCases();
+  }
+
+  // The selected part is the camera's pivot: a selection (here by the viewer's own call, as a tap
+  // on the model makes it) glides the view to centre on the part, a turn of the camera then keeps
+  // the part where it stands on screen, a pick from the list centres too, and after the
+  // deselection the pivot glides back to the middle of the model. Two parts far from the middle.
+  async function pivotCases() {
+    const v = viewer, f = {}, testing = v.testing;
+    const pause = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+    try {
+      v.testing = false;
+      v.showAll(); v.select( null ); v.reset( 0 );
+      v.pivotOnSelect = true;
+      const mid = v.center.clone().applyMatrix4( v.root.matrixWorld );
+      const far = manifest.parts.map( ( d ) => d.id ).filter( ( id ) => v.parts.get( id )?.mesh )
+        .sort( ( a, b ) => v.partCenter( b ).distanceTo( mid ) - v.partCenter( a ).distanceTo( mid ) );
+      const [ a, b ] = [ far[ 0 ], far.find( ( id ) => v.partCenter( id ).distanceTo( v.partCenter( far[ 0 ] ) ) > 0.05 ) || far[ 1 ] ];
+      const gap = ( id ) => + ( v.controls.target.distanceTo( v.partCenter( id ) ) * 1000 ).toFixed( 3 );
+      const at = ( id ) => { const q = v.partCenter( id ).project( v.camera ); return [ ( q.x + 1 ) * v.width / 2, ( 1 - q.y ) * v.height / 2 ]; };
+      const settle = async () => { for ( let i = 0; i < 60; i ++ ) { await pause( 50 ); if ( ! v.tween && ! v._ap.anim && ! v._moving && ! v._restTimer ) break; } };
+      f.ids = [ a, b ];
+      f.startGap = gap( a );
+      v.select( a ); await pause( 600 ); await settle();
+      f.tap = gap( a );
+      const dir0 = v.camera.position.clone().sub( v.controls.target ).normalize();
+      const s0 = at( a );
+      v.nudge( 0.6, 0.1 ); v.requestRender( true ); await pause( 600 ); await settle();
+      const s1 = at( a );
+      f.turn = { gap: gap( a ), moved: + Math.hypot( s1[ 0 ] - s0[ 0 ], s1[ 1 ] - s0[ 1 ] ).toFixed( 2 ), turned: + dir0.angleTo( v.camera.position.clone().sub( v.controls.target ).normalize() ).toFixed( 3 ) };
+      app.pickFromList( b ); await pause( 600 ); await settle();
+      f.list = gap( b );
+      v.select( null ); await pause( 600 ); await settle();
+      f.back = + ( v.controls.target.distanceTo( mid ) * 1000 ).toFixed( 3 );
+      check( 'pivot: a selection centres the view on the part, a turn goes round it (it stays put on screen), a list pick centres too, and after the deselection the pivot is back in the middle of the model',
+        f.startGap > 5 && f.tap < 0.2 && f.turn.gap < 0.2 && f.turn.moved < 2 && f.turn.turned > 0.3 && f.list < 0.2 && f.back < 0.2, JSON.stringify( f ) );
+    } finally {
+      v.select( null ); v.reset( 0 );
+      v.testing = testing;
+    }
   }
 
   function finish() {
