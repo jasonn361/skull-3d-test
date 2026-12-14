@@ -236,8 +236,8 @@ export class EdgeInk {
         uReach: { value: 2.3 },
         uThin: { value: 0.25 },
         uCreaseR: { value: 5 },
-        uGroove: { value: new THREE.Vector2( 0.95, 0.3 ) },
-        uRidge: { value: new THREE.Vector2( 1.3, 0.8 ) },
+        uGroove: { value: new THREE.Vector2( 99, 0.3 ) },   // bones: off, the model facets drew stray strokes
+        uRidge: { value: new THREE.Vector2( 99, 0.8 ) },
         uCreaseMm: { value: new THREE.Vector2( 3, 1.3 ) },
         uCrease: { value: 0.9 },
         uFine: { value: 0.12 },
