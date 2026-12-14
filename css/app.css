@@ -173,6 +173,8 @@ button:disabled { opacity: 0.45; cursor: default; }
      comes or goes (it stayed, with "More" cut, after the parts list was closed) */
   scrollbar-gutter: stable;
 }
+/* a slim scrollbar in the panels on a laptop (touch screens draw their own; older Safari ignores this) */
+#card-body, #display-menu, #parts-tree, .my-notes-body, #speed { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
 /* folded (wide): a box of the head, the buttons and the line under them, at the top of the right side */
 #card.folded { bottom: auto; }
 #card.folded #card-body { display: none; }

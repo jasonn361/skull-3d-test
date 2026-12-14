@@ -363,6 +363,8 @@ export class LandmarkRegions {
       Number( b.record.id === selected ) - Number( a.record.id === selected )
       || Number( a.record.extra ) - Number( b.record.extra ) || b.record.size - a.record.size );
     const taken = [];
+    // the round arrows of "Spread apart" (rails.js): a name goes to a side clear of them when one is free
+    const arrows = viewer.labelAvoid ? viewer.labelAvoid() : [];
     const world = new THREE.Vector3(), facing = new THREE.Vector3(), clip = new THREE.Vector3(), dir = new THREE.Vector3();
     for ( const label of order ) {
       const record = label.record;
@@ -402,14 +404,29 @@ export class LandmarkRegions {
       const sides = [ [ out, 0 ], [ - out, 0 ], [ 0, - 1 ], [ 0, 1 ] ];
       if ( label.side ) sides.unshift( sides.splice( label.side - 1, 1 )[ 0 ] );
       let placed = null;
+      const fits = ( box ) => ! ( box.l < free.l || box.r > free.r || box.t < free.t || box.b > free.b )
+        && ! taken.some( ( k ) => box.l < k.r + 2 && box.r > k.l - 2 && box.t < k.b + 2 && box.b > k.t - 2 );
+      const onArrow = ( box ) => arrows.some( ( k ) => box.l < k.r + 2 && box.r > k.l - 2 && box.t < k.b + 2 && box.b > k.t - 2 );
       for ( const [ sx, sy ] of sides ) {
         const left = sx > 0 ? x + gap : sx < 0 ? x - gap - w : x - w / 2;
         const top = sy > 0 ? y + gap : sy < 0 ? y - gap - h : y - h / 2;
         const box = { l: left, t: top, r: left + w, b: top + h };
-        if ( box.l < free.l || box.r > free.r || box.t < free.t || box.b > free.b ) continue;
-        if ( taken.some( ( k ) => box.l < k.r + 2 && box.r > k.l - 2 && box.t < k.b + 2 && box.b > k.t - 2 ) ) continue;
+        if ( ! fits( box ) || onArrow( box ) ) continue;
         placed = { box, sx, sy };
         break;
+      }
+      // every side is under an arrow of "Spread apart": the selected name stands right beside that
+      // arrow (it always shows); another name is left out until the view or the arrow moves
+      if ( ! placed && isSel && arrows.length ) {
+        for ( const k of arrows ) {
+          for ( const [ left, top ] of [ [ k.l - 4 - w, y - h / 2 ], [ k.r + 4, y - h / 2 ], [ x - w / 2, k.t - 4 - h ], [ x - w / 2, k.b + 4 ] ] ) {
+            const box = { l: left, t: top, r: left + w, b: top + h };
+            if ( ! fits( box ) || onArrow( box ) ) continue;
+            placed = { box, sx: 0, sy: 0 };
+            break;
+          }
+          if ( placed ) break;
+        }
       }
       const markBox = { l: x - 4, t: y - 4, r: x + 4, b: y + 4 };
       if ( ! placed || taken.some( ( k ) => markBox.l < k.r && markBox.r > k.l && markBox.t < k.b && markBox.b > k.t ) ) { this._hide( label ); continue; }

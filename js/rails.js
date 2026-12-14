@@ -182,6 +182,7 @@ export class RailArrows {
     const focused = document.activeElement, had = focused && focused !== this.layer && this.layer.contains( focused );
     if ( ! rails.length || ! P || ! P.mesh ) {
       this.geo = [];
+      this.boxes = [];
       if ( this.drag ) this._drop();
       if ( ! this._on ) return; // nothing shown: nothing to do
       this._on = false;
@@ -276,6 +277,9 @@ export class RailArrows {
       geo[ i ] = { ex, ey, pxPerM, x, y };
     }
     this.geo = geo;
+    // where the shown buttons stand, in the canvas's own box: the landmark names keep clear of them (regions.js)
+    const boxes = geo.filter( ( g ) => g && ! g.away ).map( ( g ) => ( { l: g.x - C.left - SIZE / 2, t: g.y - C.top - SIZE / 2, r: g.x - C.left + SIZE / 2, b: g.y - C.top + SIZE / 2 } ) );
+    this.boxes = boxes;
     for ( const w of writes ) w();
     this._on = true;
     // back in place: right beside the arrow, across the rail; on the side it stood on before,
@@ -293,6 +297,7 @@ export class RailArrows {
         if ( best.off < 1 ) break;
       }
       this._side = best.side;
+      boxes.push( { l: best.x - C.left - SIZE / 2, t: best.y - C.top - SIZE / 2, r: best.x - C.left + SIZE / 2, b: best.y - C.top + SIZE / 2 } );
       this._show( this.home, true );
       this._style( this.home, `translate(${ ( best.x - L.left - SIZE / 2 ).toFixed( 1 ) }px, ${ ( best.y - L.top - SIZE / 2 ).toFixed( 1 ) }px)` );
     }

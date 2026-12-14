@@ -930,6 +930,8 @@ function wireControls() {
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
     homed: ( r ) => { sheetLeft = { at: performance.now(), top: r.top, bottom: r.bottom, left: r.left, right: r.right }; },
   } );
+  // the landmark names keep clear of the arrows (regions.js reads this when it places them)
+  viewer.labelAvoid = () => railArrows.boxes || [];
   // a hint or a notice came or went (no frame is drawn for that): the arrows keep clear of it
   for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( () => { placePutBack(); railArrows.layout(); } ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
   wireCard();
