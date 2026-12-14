@@ -1,6 +1,7 @@
 // The note page (stage 3a, STAGE3A-SPEC 2.5): the drawing screen over the whole window. It hosts
 // ink.js, hands every stroke and mark to the notes store at once, and hides the 3D view while it
 // is open. One page is open at a time.
+import * as THREE from 'three';
 import { Ink, PALETTE, TAPE, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
 import { PAGE_SOON, PAGE_FULL, shownDeleted } from './notes_store.js';
@@ -177,6 +178,154 @@ export function labelEntries( app, partId ) {
   if ( ! lm || typeof lm.cardRows !== 'function' ) return [];
   try { return lm.cardRows( { id: partId } ).filter( ( e ) => lm.entitled( e ) ); } catch ( e ) { return []; }
 }
+// ---- where a label line ends. A line must end on its landmark as the picture shows it: on the
+// coloured patch of a region (its middle as seen from here, not the stored pin, which can sit on the
+// patch's far edge or round the side of the bone), or on what shows of a drawn line. A landmark that
+// shows too little from here (seen edge on, behind the bone, or under another patch) is not asked for.
+const LABEL_LIFT = 0.0015;    // m: a sample is lifted this far off the bone for the cover test (as a pin)
+const LABEL_FACING = 0.3;     // a piece of a region that faces the eye less than this is seen edge on: not counted
+const LABEL_AREA = 150;       // sheet units squared: an area landmark that shows less than this is not asked for
+const LABEL_ZONE = 450;       // the same for a zone (a pale wash, so it must show more to be seen)
+const LABEL_LENGTH = 24;      // sheet units: the same for a drawn line
+const LABEL_SAMPLES = 360;    // the most pieces of one region looked at
+function labelSamples( app, id, c ) {
+  const lm = app.landmarks, regions = lm.regions, curves = lm.curves, mesh = c.mesh;
+  const level = app.viewer.level || 'full';
+  const inCrop = ( q ) => q && q.u >= c.crop.u0 && q.u <= c.crop.u1 && q.v >= c.crop.v0 && q.v <= c.crop.v1;
+  const blocked = ( p ) => { try { return !! lm.pins._blocked( c.eye, p, c.meshes ); } catch ( e ) { return false; } };
+  const px = ( q ) => [ q.u * c.w, q.v * c.h ];
+  mesh.updateWorldMatrix( true, false );
+  // a drawn line (the temporal and nuchal lines): points along it, lifted off the bone already
+  const line = curves && curves.byId && curves.byId.get( id );
+  if ( line && line.curve ) {
+    let best = null;
+    for ( const way of line.curve[ level ] || line.curve.full || [] ) {
+      let run = [], len = 0;
+      const end = () => { if ( run.length && ( ! best || len > best.len ) ) best = { run, len }; run = []; len = 0; };
+      for ( let i = 0; i < way.length; i ++ ) {
+        for ( let f = 0; f < ( i < way.length - 1 ? 4 : 1 ); f ++ ) {
+          const a = way[ i ], b = way[ Math.min( i + 1, way.length - 1 ) ], t = f / 4;
+          const p = new THREE.Vector3( a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ).applyMatrix4( mesh.matrixWorld );
+          const q = c.proj( p );
+          if ( ! inCrop( q ) || blocked( p ) ) { end(); continue; }
+          if ( run.length ) { const [ x0, y0 ] = px( run[ run.length - 1 ] ), [ x1, y1 ] = px( q ); len += Math.hypot( x1 - x0, y1 - y0 ); }
+          q.at = len; run.push( q );
+        }
+      }
+      end();
+    }
+    if ( ! best ) return null;
+    const mid = best.run.reduce( ( m, q ) => Math.abs( q.at - best.len / 2 ) < Math.abs( m.at - best.len / 2 ) ? q : m );
+    return { kind: 'line', u: mid.u, v: mid.v, len: best.len };
+  }
+  // a region: the pieces (triangles) of its patch that face the eye, lie in the picture and are not behind a bone
+  const rec = regions && regions.byId && regions.byId.get( id );
+  if ( ! rec ) return null;
+  const cut = typeof regions._cut === 'function' ? regions._cut( rec, level, mesh.geometry ) : null;
+  const list = regions.byPart && regions.byPart.get( rec.part ) || [];
+  const out = { kind: 'region', point: ( lm.byId && lm.byId.get( id ) && lm.byId.get( id ).kind ) === 'point', zone: !! rec.zone, order: list.indexOf( rec ), cut, samples: [] };
+  const nm = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld );
+  const look = ( p, n ) => { const d = c.eye.clone().sub( p ), l = d.length() || 1; return n.dot( d ) / l; };
+  if ( cut && cut.tris.length ) {
+    const pos = mesh.geometry.getAttribute( 'position' ), nor = mesh.geometry.getAttribute( 'normal' );
+    const n = cut.tris.length, step = Math.max( 1, Math.ceil( n / LABEL_SAMPLES ) );
+    const gOf = ( i ) => ( cut.g[ i * 3 ] + cut.g[ i * 3 + 1 ] + cut.g[ i * 3 + 2 ] ) / 3;
+    let idx = [];
+    for ( let i = 0; i < n; i += step ) if ( gOf( i ) < 0 ) idx.push( i );
+    // a small patch (a point) may have no piece wholly inside it: its most inside piece stands for it
+    if ( ! idx.length ) { let m = 0; for ( let i = 1; i < n; i ++ ) if ( gOf( i ) < gOf( m ) ) m = i; idx = [ m ]; }
+    const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3(), V = new THREE.Vector3();
+    for ( const i of idx ) {
+      const ia = cut.corners[ i * 3 ], ib = cut.corners[ i * 3 + 1 ], ic = cut.corners[ i * 3 + 2 ];
+      A.fromBufferAttribute( pos, ia ).applyMatrix4( mesh.matrixWorld );
+      B.fromBufferAttribute( pos, ib ).applyMatrix4( mesh.matrixWorld );
+      C.fromBufferAttribute( pos, ic ).applyMatrix4( mesh.matrixWorld );
+      N.copy( B ).sub( A ).cross( V.copy( C ).sub( A ) );
+      if ( N.lengthSq() < 1e-20 ) continue;
+      N.normalize();
+      if ( nor ) {   // the face's side: the way its corners' normals point
+        V.fromBufferAttribute( nor, ia ).add( C.clone().fromBufferAttribute( nor, ib ) ).add( C.clone().fromBufferAttribute( nor, ic ) ).applyMatrix3( nm );
+        if ( V.dot( N ) < 0 ) N.negate();
+      }
+      const P = A.clone().add( B ).add( C ).divideScalar( 3 );
+      if ( look( P, N ) < LABEL_FACING ) continue;
+      const q = c.proj( P );
+      if ( ! inCrop( q ) || blocked( P.clone().addScaledVector( N, LABEL_LIFT ) ) ) continue;
+      const qa = c.proj( A ), qb = c.proj( B ), qc = c.proj( C );
+      const area = qa && qb && qc ? Math.abs( ( qb.u - qa.u ) * c.w * ( qc.v - qa.v ) * c.h - ( qc.u - qa.u ) * c.w * ( qb.v - qa.v ) * c.h ) / 2 : 0;
+      out.samples.push( { u: q.u, v: q.v, area: area * step, face: cut.tris[ i ] } );
+    }
+  }
+  // no piece of it shows: its name spots, then its pin, for a point (a tiny patch)
+  if ( ! out.samples.length && out.point ) {
+    for ( const s of rec.spots || [] ) {
+      const P = s.at.clone().applyMatrix4( mesh.matrixWorld ), N = s.normal.clone().applyMatrix3( nm ).normalize();
+      if ( look( P, N ) < LABEL_FACING ) continue;
+      const q = c.proj( P );
+      if ( inCrop( q ) && ! blocked( P.clone().addScaledVector( N, LABEL_LIFT ) ) ) { out.samples.push( { u: q.u, v: q.v, area: 0 } ); break; }
+    }
+  }
+  return out.samples.length ? out : null;
+}
+// the landmarks of a label page (at most LABEL_MAX, in the card's order) and where each one's line ends
+function labelPick( app, entries, c ) {
+  const pool = [];
+  for ( const e of entries ) {
+    let s = null;
+    try { s = labelSamples( app, e.id, c ); } catch ( err ) { s = null; }
+    if ( s ) { s.id = e.id; s.left = s.samples; pool.push( s ); }
+  }
+  const shows = ( s ) => s.kind === 'line' ? s.len * c.k >= LABEL_LENGTH
+    : s.left.length > 0 && ( s.point || s.left.reduce( ( a, x ) => a + x.area, 0 ) * c.k * c.k >= ( s.zone ? LABEL_ZONE : LABEL_AREA ) );
+  // Patches that share a place on the bone: a plain patch drawn over a zone (a wash under the others)
+  // shows clearly there and hides that piece of the zone. Any other pair (two zones, two plain patches)
+  // mixes or hides one another, so a landmark that would share more than a fifth of what shows of it,
+  // or of one already taken, is not taken (the teeth: the crown and the thirds are not asked together).
+  const insideOf = ( s ) => {
+    if ( s.inside ) return s.inside;
+    const set = new Set(), cut = s.cut;
+    if ( cut ) for ( let i = 0; i < cut.tris.length; i ++ ) if ( cut.g[ i * 3 ] + cut.g[ i * 3 + 1 ] + cut.g[ i * 3 + 2 ] < 0 ) set.add( cut.tris[ i ] );
+    return ( s.inside = set );
+  };
+  const over = ( a, b ) => b.zone && ! a.zone && a.order > b.order;   // a is drawn clearly over b
+  const area = ( list ) => list.reduce( ( t, x ) => t + x.area, 0 ) + 1e-9;
+  const take = [];
+  for ( const s of pool ) {
+    if ( take.length >= LABEL_MAX ) break;
+    if ( ! shows( s ) ) continue;
+    if ( s.kind === 'line' ) { take.push( s ); continue; }
+    let ok = true, left = s.left;
+    const lose = new Map();
+    for ( const a of take ) {
+      if ( a.kind !== 'region' ) continue;
+      const aIn = insideOf( a ), sIn = insideOf( s );
+      const sHit = left.filter( ( x ) => aIn.has( x.face ) ), aHit = a.left.filter( ( x ) => sIn.has( x.face ) );
+      if ( ! sHit.length && ! aHit.length ) continue;
+      if ( over( s, a ) ) { lose.set( a, aHit ); continue; }
+      if ( over( a, s ) ) { left = left.filter( ( x ) => ! aIn.has( x.face ) ); continue; }
+      if ( area( sHit ) > 0.2 * area( left ) || area( aHit ) > 0.2 * area( a.left ) ) { ok = false; break; }
+      left = left.filter( ( x ) => ! aIn.has( x.face ) );
+      lose.set( a, aHit );
+    }
+    if ( ! ok || ! shows( { ...s, left } ) ) continue;
+    let fine = true;
+    for ( const [ a, hit ] of lose ) if ( ! shows( { ...a, left: a.left.filter( ( x ) => ! hit.includes( x ) ) } ) ) { fine = false; break; }
+    if ( ! fine ) continue;
+    for ( const [ a, hit ] of lose ) a.left = a.left.filter( ( x ) => ! hit.includes( x ) );
+    s.left = left;
+    take.push( s );
+  }
+  // a region's line ends on the piece nearest the middle of what shows of it
+  return take.map( ( s ) => {
+    if ( s.kind === 'line' ) return { id: s.id, u: s.u, v: s.v };
+    let W = 0, mu = 0, mv = 0;
+    for ( const x of s.left ) { const a = x.area + 1e-9; W += a; mu += x.u * a; mv += x.v * a; }
+    mu /= W; mv /= W;
+    const d = ( x ) => Math.hypot( ( x.u - mu ) * c.w, ( x.v - mv ) * c.h );
+    const at = s.left.reduce( ( m, x ) => d( x ) < d( m ) ? x : m );
+    return { id: s.id, u: at.u, v: at.v };
+  } );
+}
 function planLabel( app, part, sheet ) {
   const lm = app.landmarks, v = app.viewer, entries = labelEntries( app, part.id );
   const P = v.parts.get( part.id ), mesh = P && P.mesh;
@@ -204,18 +353,6 @@ function planLabel( app, part, sheet ) {
   const lo = cut ? 0 : - 2, hi = cut ? 1 : 3;
   u0 = Math.max( lo, u0 ); u1 = Math.min( hi, u1 ); v0 = Math.max( lo, v0 ); v1 = Math.min( hi, v1 );
   if ( u1 - u0 < 0.0005 || v1 - v0 < 0.0005 ) return null;
-  // the landmarks that show from here (inside the crop, not behind a bone)
-  const eye = cam.getWorldPosition( cam.position.clone() ), meshes = typeof v.pickables === 'function' ? v.pickables() : [];
-  let seen = [];
-  for ( const e of entries ) {
-    const p = lm.pins && lm.pins.worldPoint( e.id ), q = p && proj( p );
-    if ( ! q || q.u < u0 || q.u > u1 || q.v < v0 || q.v > v1 ) continue;
-    let hidden = false;
-    try { hidden = !! lm.pins._blocked( eye.clone(), p, meshes ); } catch ( err ) { hidden = false; }
-    if ( ! hidden ) seen.push( { id: e.id, u: q.u, v: q.v } );
-  }
-  seen = seen.slice( 0, LABEL_MAX );
-  if ( ! seen.length ) return null;
   const cw = ( u1 - u0 ) * w, ch = ( v1 - v0 ) * h;
   // a gutter of TAG_GUTTER on each side of the picture for the numbered tags (labelTags). Two layouts:
   // the picture on top with the lines below it, or the picture at the left with the lines beside it.
@@ -223,6 +360,10 @@ function planLabel( app, part, sheet ) {
   const boxBelow = { x: 40 + TAG_GUTTER, y: 118, w: sheet.w - 80 - 2 * TAG_GUTTER, h: 430 }, boxSide = { x: 40 + TAG_GUTTER, y: 118, w: 320 - 2 * TAG_GUTTER, h: sheet.h - 118 - 60 };
   const fit = ( b ) => Math.min( b.w / cw, b.h / ch ), below = fit( boxBelow ) >= fit( boxSide ), box = below ? boxBelow : boxSide;
   const k = fit( box ), pw = cw * k, ph = ch * k;
+  // the landmarks that show from here, each with the point of it its line ends on (labelPick)
+  const eye = cam.getWorldPosition( cam.position.clone() ), meshes = typeof v.pickables === 'function' ? v.pickables() : [];
+  const seen = labelPick( app, entries, { proj, eye, meshes, mesh, w, h, k, crop: { u0, v0, u1, v1 } } );
+  if ( ! seen.length ) return null;
   const pic = { x: Math.round( box.x + ( box.w - pw ) / 2 ), y: box.y, w: Math.round( pw ), h: Math.round( ph ) };
   let pins = seen.map( ( s ) => ( { id: s.id, x: Math.round( pic.x + ( s.u - u0 ) * w * k ), y: Math.round( pic.y + ( s.v - v0 ) * h * k ) } ) ).sort( ( a, b ) => a.y - b.y || a.x - b.x );
   // numbered the way the tags read: the left column top to bottom, then the right column
@@ -411,6 +552,8 @@ class NotePage {
       const kind = o.bg;
       let sheet = { ...BLANK_SHEET }, bg = { kind };
       if ( kind === 'label' ) {
+        // the patches of this level must be in before the picture is drawn (they are read once per level)
+        try { await app.landmarks?.regions?.loadLevel?.( app.viewer.level ); } catch ( e ) { /* drawn without them */ }
         const label = planLabel( app, this.part, sheet );
         const view = label && currentView( app );
         const still = label && paintLabel( app, label, sheet, null );
