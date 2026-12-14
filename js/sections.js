@@ -193,6 +193,7 @@ export const LOWER_LIMB = createSection( 'lower_limb', {
   cardsUrl: 'content/lower_limb/cards.json',
   factsUrl: 'content/lower_limb/facts.json',
   landmarksUrl: 'models/lower_limb/landmarks.json',
+  namedLinesUrl: 'models/lower_limb/named_lines.json', // named anatomy lines drawn in ink (inner-lines.js)
   questionsUrl: 'content/lower_limb/questions.json',
   features: [ 'landmarks', 'review' ],
   featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href ],

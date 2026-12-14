@@ -212,6 +212,31 @@ export class InnerLines {
     this.mesh.matrixAutoUpdate = false;
     this.mesh.visible = false;
     viewer.root.add( this.mesh );
+    // Named anatomy lines (the linea aspera, the soleal line...): polylines from a data file, the
+    // same for every level, laid on the level's surface when its search trees are ready and
+    // drawn like the crease lines, a little heavier. A smooth model has no crease there to find.
+    this.named = null;      // part id -> [ polyline (array of [ x, y, z ]) ]
+    this.namedFor = null;   // the part geometries the lines were laid on
+    this.namedFacts = null;
+    this.namedMaterial = this.material.clone();
+    for ( const k of [ 'uOff', 'uInk', 'uViewport' ] ) this.namedMaterial.uniforms[ k ] = this.material.uniforms[ k ];
+    this.namedMaterial.uniforms.uLineW.value = 1.6;
+    this.namedMaterial.uniforms.uPull.value = 0.002;
+    this.namedMesh = new THREE.Mesh( new THREE.InstancedBufferGeometry(), this.namedMaterial );
+    this.namedMesh.frustumCulled = false;
+    this.namedMesh.raycast = () => {};
+    this.namedMesh.renderOrder = 2;
+    this.namedMesh.matrixAutoUpdate = false;
+    this.namedMesh.visible = false;
+    viewer.root.add( this.namedMesh );
+    const url = viewer.section.namedLinesUrl;
+    if ( url ) fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( d ) => {
+      if ( ! d || ! Array.isArray( d.lines ) ) return;
+      const by = new Map();
+      for ( const l of d.lines ) if ( this.slot.has( l.part ) && Array.isArray( l.points ) && l.points.length > 1 ) ( by.get( l.part ) || by.set( l.part, [] ).get( l.part ) ).push( l.points );
+      this.named = by;
+      viewer.requestRender();
+    } ).catch( () => {} );
     // before each frame is put together (after the world matrices, before the draw list): the
     // lines, and the look values that follow what is shown (see frameLook)
     const prev = viewer.scene.onBeforeRender;
@@ -275,6 +300,66 @@ export class InnerLines {
     this._schedule( 0 );
   }
 
+  // Lay the named lines on the surfaces of the level on screen: every 2.5 mm a point, moved to the
+  // nearest point of the part's surface (its search tree), with that face's normal (a line is
+  // drawn only where the surface under it turns to the camera). Waits for the trees.
+  _layNamed() {
+    const v = this.viewer;
+    if ( ! this.named ) return;
+    const later = () => { if ( ! this._namedTimer ) this._namedTimer = setTimeout( () => { this._namedTimer = 0; this._layNamed(); }, 400 ); };
+    if ( v.moving || v.suspended ) { later(); return; }
+    const src = [], found = [];
+    for ( const [ id ] of this.named ) {
+      const p = v.parts.get( id ), g = p && p.mesh && ! p.missing ? p.mesh.geometry : null;
+      if ( g && ! g.boundsTree ) { later(); return; } // not yet: the trees are built after the first frames
+      src.push( g );
+    }
+    const t0 = performance.now(), STEP = 0.0025, FAR = 0.004;
+    const q = new THREE.Vector3(), hit = { point: new THREE.Vector3(), distance: 0, faceIndex: - 1 };
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+    let k = 0, edges = 0;
+    for ( const [ id, lines ] of this.named ) {
+      const g = src[ k ++ ];
+      if ( ! g ) continue;
+      const P = g.getAttribute( 'position' ), ix = g.index, A = [], B = [], N1 = [], N2 = [];
+      for ( const pts of lines ) {
+        let prev = null;
+        for ( let i = 0; i + 1 < pts.length; i ++ ) {
+          a.fromArray( pts[ i ] ); b.fromArray( pts[ i + 1 ] );
+          const steps = Math.max( 1, Math.ceil( a.distanceTo( b ) / STEP ) );
+          for ( let s = i ? 1 : 0; s <= steps; s ++ ) {
+            q.lerpVectors( a, b, s / steps );
+            const h = g.boundsTree.closestPointToPoint( q, hit );
+            if ( ! h || h.distance > FAR || h.faceIndex < 0 ) { prev = null; continue; }
+            const f = h.faceIndex * 3, i0 = ix ? ix.getX( f ) : f, i1 = ix ? ix.getX( f + 1 ) : f + 1, i2 = ix ? ix.getX( f + 2 ) : f + 2;
+            n.fromBufferAttribute( P, i1 ).sub( c.fromBufferAttribute( P, i0 ) ).cross( q.fromBufferAttribute( P, i2 ).sub( c ) ).normalize();
+            const cur = [ h.point.x, h.point.y, h.point.z, n.x, n.y, n.z ];
+            if ( prev ) { A.push( prev[ 0 ], prev[ 1 ], prev[ 2 ] ); B.push( cur[ 0 ], cur[ 1 ], cur[ 2 ] ); N1.push( prev[ 3 ], prev[ 4 ], prev[ 5 ] ); N2.push( cur[ 3 ], cur[ 4 ], cur[ 5 ] ); }
+            prev = cur;
+          }
+        }
+      }
+      const m = A.length / 3;
+      edges += m;
+      found.push( [ this.slot.get( id ), { n: m, a: A, b: B, n1: N1, n2: N2 } ] );
+    }
+    this.namedMesh.geometry.dispose();
+    this.namedMesh.geometry = merge( found );
+    this.namedFor = src;
+    this.namedFacts = { level: v.level, edges, ms: Math.round( performance.now() - t0 ) };
+    v.requestRender();
+  }
+
+  _namedReady() {
+    if ( ! this.named || ! this.namedFor ) return false;
+    let k = 0;
+    for ( const [ id ] of this.named ) {
+      const p = this.viewer.parts.get( id ), g = p && p.mesh && ! p.missing ? p.mesh.geometry : null;
+      if ( this.namedFor[ k ++ ] !== g ) return false;
+    }
+    return true;
+  }
+
   // forget every level's lines (after a change of the crease angles); they are found again
   rebuild() {
     for ( const L of this.levels.values() ) L.geom.dispose();
@@ -297,6 +382,10 @@ export class InnerLines {
       const p = v.parts.get( this.ids[ i ] );
       ready = L.src[ i ] === ( p.mesh && ! p.missing ? p.mesh.geometry : null );
     }
+    // the named lines: laid again when the level on screen changed (not while anything moves)
+    const namedOk = this._namedReady();
+    if ( this.named && ! namedOk && ! this._namedTimer ) this._namedTimer = setTimeout( () => { this._namedTimer = 0; this._layNamed(); }, 60 );
+    this.namedMesh.visible = false;
     if ( ! ready ) {
       this.mesh.visible = false;
       if ( v.level ) this._schedule( 0 );
@@ -318,6 +407,7 @@ export class InnerLines {
       } else o.w = 0;
     }
     this.mesh.visible = any;
+    this.namedMesh.visible = any && namedOk;
   }
 }
 

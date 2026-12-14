@@ -322,10 +322,15 @@ export async function runSelfTest( app ) {
     // the inner lines (one draw call for the whole skull) are found while nothing moves
     const inner = viewer.innerLines;
     for ( let i = 0; i < 100 && inner && ! forcedToon && ! inner.facts[ viewer.level ]; i ++ ) await wait( 50 );
-    const innerOn = () => ( inner && inner.mesh.visible ? 1 : 0 );
+    // the named anatomy lines (a section with namedLinesUrl): one more draw call, laid on the
+    // level's surfaces once their search trees are there
+    const wantNamed = !! viewer.section.namedLinesUrl && ! forcedToon;
+    for ( let i = 0; i < 160 && wantNamed && inner && ! ( inner.namedFacts && inner._namedReady() ); i ++ ) { viewer.requestRender(); await wait( 50 ); }
+    const innerOn = () => ( inner && inner.mesh.visible ? 1 : 0 ) + ( inner && inner.namedMesh.visible ? 1 : 0 );
+    const named1 = () => ( inner && inner.namedMesh.visible ? 1 : 0 );
     app.setOutlines( true );
     viewer.renderNow();
-    const callsOn = viewer.lastInfo.calls, hullsOn = hulls(), linesOn = innerOn();
+    const callsOn = viewer.lastInfo.calls, hullsOn = hulls(), linesOn = innerOn(), namedOn = named1();
     // the ink outlines (edge-ink.js): one full-screen pass, and the parts drawn once more off
     // screen in place of the hulls (as many draws as there were hulls)
     const ink = viewer.ink, inkOn = ink && ink.mesh.visible ? 1 : 0;
@@ -352,8 +357,11 @@ export async function runSelfTest( app ) {
     JSON.stringify( inkFacts ) + ', frame ' + buf.x + ' x ' + buf.y + ', parts ' + hullsOn );
     // inner lines: found for the level on screen, drawn with the outlines, kept with the selected part's outline
     check( 'inner lines', forcedToon ? linesOn === 0
-      : ( !! inner?.facts[ viewer.level ]?.edges && linesOn === 1 && linesOff === ( viewer.selected ? 1 : 0 ) ),
+      : ( !! inner?.facts[ viewer.level ]?.edges && linesOn === 1 + namedOn && linesOff === ( viewer.selected ? 1 + namedOn : 0 ) ),
     JSON.stringify( inner?.facts[ viewer.level ] || null ) + ', drawn ' + linesOn + ' -> ' + linesOff );
+    out.namedLines = inner ? inner.namedFacts : null;
+    if ( wantNamed ) check( 'named anatomy lines: read, laid on the level on screen and drawn with the outlines',
+      namedOn === 1 && inner.namedFacts.level === viewer.level && inner.namedFacts.edges > 200, JSON.stringify( inner.namedFacts ) + ', drawn ' + namedOn );
     app.setOutlines( outlinesWere );
 
     stage( 'pen' );
