@@ -3113,10 +3113,21 @@ export async function runSelfTest( app ) {
       f.turn = { gap: gap( a ), moved: + Math.hypot( s1[ 0 ] - s0[ 0 ], s1[ 1 ] - s0[ 1 ] ).toFixed( 2 ), turned: + dir0.angleTo( v.camera.position.clone().sub( v.controls.target ).normalize() ).toFixed( 3 ) };
       app.pickFromList( b ); await pause( 600 ); await settle();
       f.list = gap( b );
+      // a sideways move of hers (the controls' own events around a move of target and camera, as a
+      // two-finger drag gives): the view stays where she put it, also once the drag is over
+      {
+        const c = v.controls, side = new THREE.Vector3( 0.03, 0.01, 0 );
+        c.dispatchEvent( { type: 'start' } );
+        c.target.add( side ); v.camera.position.add( side ); c.dispatchEvent( { type: 'change' } );
+        c.dispatchEvent( { type: 'end' } );
+        const moved = c.target.clone();
+        v.requestRender( true ); await pause( 700 ); await settle();
+        f.pan = { gap: gap( b ), kept: + ( c.target.distanceTo( moved ) * 1000 ).toFixed( 3 ) };
+      }
       v.select( null ); await pause( 600 ); await settle();
       f.back = + ( v.controls.target.distanceTo( mid ) * 1000 ).toFixed( 3 );
-      check( 'pivot: a selection centres the view on the part, a turn goes round it (it stays put on screen), a list pick centres too, and after the deselection the pivot is back in the middle of the model',
-        f.startGap > 5 && f.tap < 0.2 && f.turn.gap < 0.2 && f.turn.moved < 2 && f.turn.turned > 0.3 && f.list < 0.2 && f.back < 0.2, JSON.stringify( f ) );
+      check( 'pivot: a selection centres the view on the part, a turn goes round it (it stays put on screen), a list pick centres too, a sideways move of hers stays where she put it, and after the deselection the pivot is back in the middle of the model',
+        f.startGap > 5 && f.tap < 0.2 && f.turn.gap < 0.2 && f.turn.moved < 2 && f.turn.turned > 0.3 && f.list < 0.2 && f.pan.gap > 20 && f.pan.kept < 0.01 && f.back < 0.2, JSON.stringify( f ) );
     } finally {
       v.select( null ); v.reset( 0 );
       v.testing = testing;

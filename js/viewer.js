@@ -336,6 +336,8 @@ export class Viewer {
         // puts it back from where it stood (see tap())
         if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
         this.tween = null; this.focusId = null; this.framed = false;
+        // a sideways move by her while a part is selected: the pivot lets the view be at once
+        if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
       }
       this.requestRender( true );
     } );
@@ -347,7 +349,13 @@ export class Viewer {
       this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
         up: this.camera.up.clone(), flipped: this.flipped };
     } );
-    controls.addEventListener( 'end', () => { gesture = false; if ( this._held ) this._held.end = performance.now(); } );
+    controls.addEventListener( 'end', () => {
+      gesture = false;
+      if ( this._held ) this._held.end = performance.now();
+      // she moved the view sideways (the target moved): the view stays where she put it, the
+      // pivot no longer pulls it back to the selected part (until another part is selected)
+      if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
+    } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
@@ -439,6 +447,7 @@ export class Viewer {
     // back to the middle of the model (the page's default; false: the camera stays where it is)
     this.pivotOnSelect = true;
     this._pivotBack = false;
+    this._pivotHold = null; // the selected part whose view she moved sideways (see the controls' 'end')
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ) };
     for ( const def of manifest.parts ) {
@@ -2554,6 +2563,7 @@ export class Viewer {
   _stepPivot( dt ) {
     if ( ! this.pivotOnSelect ) { this._pivotBack = false; return false; }
     const id = this.selected, p = id && this.parts.get( id );
+    if ( id && this._pivotHold === id ) return false; // moved sideways by her: left where she put it
     let want = null;
     if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this.partCenter( id ); this._pivotBack = true; }
     else if ( ! id && this._pivotBack ) want = this.center.clone().applyMatrix4( this.root.matrixWorld );
@@ -2566,6 +2576,7 @@ export class Viewer {
     d.multiplyScalar( k );
     target.add( d );
     this.camera.position.add( d ); // the same step for both: the camera's direction is kept as it is
+    if ( this._held ) this._held.target.add( d ); // (the glide's own step is not a sideways move of hers)
     return true;
   }
 
