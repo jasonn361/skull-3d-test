@@ -8,6 +8,7 @@ import { PAGE_SOON, PAGE_FULL, shownDeleted } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { t, fill, nameOf } from './i18n.js';
 import { notice } from './ui.js';
+import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 
@@ -228,7 +229,7 @@ function labelSamples( app, id, c ) {
   const look = ( p, n ) => { const d = c.eye.clone().sub( p ), l = d.length() || 1; return n.dot( d ) / l; };
   if ( cut && cut.tris.length ) {
     const pos = mesh.geometry.getAttribute( 'position' ), nor = mesh.geometry.getAttribute( 'normal' );
-    const n = cut.tris.length, step = Math.max( 1, Math.ceil( n / LABEL_SAMPLES ) );
+    const n = cut.tris.length, step = Math.max( 1, Math.ceil( n / ( c.maxSamples || LABEL_SAMPLES ) ) );
     const gOf = ( i ) => ( cut.g[ i * 3 ] + cut.g[ i * 3 + 1 ] + cut.g[ i * 3 + 2 ] ) / 3;
     let idx = [];
     for ( let i = 0; i < n; i += step ) if ( gOf( i ) < 0 ) idx.push( i );
@@ -291,7 +292,7 @@ function labelPick( app, entries, c ) {
   const area = ( list ) => list.reduce( ( t, x ) => t + x.area, 0 ) + 1e-9;
   const take = [];
   for ( const s of pool ) {
-    if ( take.length >= LABEL_MAX ) break;
+    if ( take.length >= ( c.max || LABEL_MAX ) ) break;
     if ( ! shows( s ) ) continue;
     if ( s.kind === 'line' ) { take.push( s ); continue; }
     let ok = true, left = s.left;
@@ -318,6 +319,7 @@ function labelPick( app, entries, c ) {
   // a region's line ends on the piece nearest the middle of what shows of it
   return take.map( ( s ) => {
     if ( s.kind === 'line' ) return { id: s.id, u: s.u, v: s.v };
+    if ( ! s.left.length ) return { id: s.id, u: s.samples[ 0 ].u, v: s.samples[ 0 ].v };
     let W = 0, mu = 0, mv = 0;
     for ( const x of s.left ) { const a = x.area + 1e-9; W += a; mu += x.u * a; mv += x.v * a; }
     mu /= W; mv /= W;
@@ -378,7 +380,8 @@ function planLabel( app, part, sheet ) {
 // ---- the tags of a label page: each landmark gets its own colour (its patch on the bone, its leader
 // line, its numbered tag and its numbered line all wear it) and a numbered tag in a column beside the
 // picture, joined to the landmark by a leader line, so no number sits on the bone or on another number
-export const LABEL_COLOURS = [ '#d1343a', '#2266c4', '#1d8a4a', '#d9780f', '#7d4cc2', '#8a5a2b', '#c23f8f', '#0f8a9a', '#6b7a12', '#3a4596' ];
+export const LABEL_COLOURS = [ '#d1343a', '#2266c4', '#1d8a4a', '#d9780f', '#7d4cc2', '#8a5a2b', '#c23f8f', '#0f8a9a', '#6b7a12', '#3a4596',
+  '#e0a000', '#ad1457', '#455a64', '#0288d1', '#7cb342', '#f06050' ]; // 16: a page of figures asks at most 16
 export const labelColour = ( i ) => LABEL_COLOURS[ i % LABEL_COLOURS.length ];
 export const TAG_R = 11; // a tag's radius (sheet units)
 const TAG_GAP = 2 * TAG_R + 5, TAG_GUTTER = 32;
@@ -387,6 +390,15 @@ const TAG_GAP = 2 * TAG_R + 5, TAG_GUTTER = 32;
 // pins nearest the middle to the other one. In a column the tags keep their pins' order from top to
 // bottom, as near their pins' heights as the spacing allows, so the leader lines do not cross.
 export function labelTags( label ) {
+  if ( Array.isArray( label.figs ) && label.figs.length ) {
+    const out = new Array( label.pins.length );
+    label.figs.forEach( ( fig, fi ) => {
+      const idx = label.pins.map( ( q, i ) => i ).filter( ( i ) => ( label.pins[ i ].f | 0 ) === fi );
+      const sub = labelTags( { pic: fig.pic, pins: idx.map( ( i ) => label.pins[ i ] ) } );
+      idx.forEach( ( i, j ) => { out[ i ] = sub[ j ]; } );
+    } );
+    return out;
+  }
   const p = label.pic, pins = label.pins, mid = p.x + p.w / 2;
   const top = p.y + TAG_R, bottom = Math.max( top, p.y + p.h - TAG_R ), fit = Math.floor( ( bottom - top ) / TAG_GAP ) + 1;
   const left = [], right = [];
@@ -472,32 +484,484 @@ function paintLabelNow( app, label, sheet, size, k ) {
       x.save(); x.clip();
       x.drawImage( view, 0, 0, view.width, view.height, p.x, p.y, p.w, p.h );
       x.restore();
-      x.strokeStyle = INK.RULE; x.lineWidth = 1;
-      label.rows.forEach( ( r, i ) => {
-        x.beginPath(); x.moveTo( r.x + 30, r.y + 16.5 ); x.lineTo( r.x + r.w, r.y + 16.5 ); x.stroke();
-        if ( i < label.pins.length ) dot( x, r.x + 11, r.y, i + 1, 10, labelColour( i ) );
-      } );
-      // leader lines (a white edge under each, so they show on the bone and on each other), the
-      // landmark's point, then the numbered tags on top
-      const tags = labelTags( label );
-      x.lineCap = 'round';
-      label.pins.forEach( ( q, i ) => {
-        const g2 = tags[ i ], dx = q.x - g2.x, dy = q.y - g2.y, d = Math.hypot( dx, dy ) || 1;
-        const sx = g2.x + dx / d * TAG_R, sy = g2.y + dy / d * TAG_R;
-        for ( const [ wd, col ] of [ [ 4, 'rgba(255,255,255,0.9)' ], [ 1.8, labelColour( i ) ] ] ) {
-          x.beginPath(); x.moveTo( sx, sy ); x.lineTo( q.x, q.y ); x.lineWidth = wd; x.strokeStyle = col; x.stroke();
-        }
-      } );
-      label.pins.forEach( ( q, i ) => {
-        x.beginPath(); x.arc( q.x, q.y, 4, 0, Math.PI * 2 ); x.fillStyle = labelColour( i ); x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#ffffff'; x.stroke();
-      } );
-      label.pins.forEach( ( q, i ) => dot( x, tags[ i ].x, tags[ i ].y, i + 1, TAG_R, labelColour( i ) ) );
+      paintLabelMarks( x, label );
       url = c.toDataURL( 'image/jpeg', 0.85 );
     } finally { c.width = 1; c.height = 1; }
     return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w: sheet.w, h: sheet.h } : null;
   }, { crop: label.crop, w: label.pic.w, h: label.pic.h, ratio: k } );
 }
-const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins ) && Array.isArray( l.rows ) && Array.isArray( l.crop ) && l.crop.length === 4 && !! l.pic && l.rows.length >= l.pins.length;
+// the numbered lines, the leader lines, the landmarks' points and the numbered tags of a label page
+function paintLabelMarks( x, label ) {
+  x.strokeStyle = INK.RULE; x.lineWidth = 1;
+  label.rows.forEach( ( r, i ) => {
+    x.beginPath(); x.moveTo( r.x + 30, r.y + 16.5 ); x.lineTo( r.x + r.w, r.y + 16.5 ); x.stroke();
+    if ( i < label.pins.length ) dot( x, r.x + 11, r.y, i + 1, 10, labelColour( i ) );
+  } );
+  // leader lines (a white edge under each, so they show on the bone and on each other), the
+  // landmark's point, then the numbered tags on top
+  const tags = labelTags( label );
+  x.lineCap = 'round';
+  label.pins.forEach( ( q, i ) => {
+    const g2 = tags[ i ], dx = q.x - g2.x, dy = q.y - g2.y, d = Math.hypot( dx, dy ) || 1;
+    const sx = g2.x + dx / d * TAG_R, sy = g2.y + dy / d * TAG_R;
+    for ( const [ wd, col ] of [ [ 4, 'rgba(255,255,255,0.9)' ], [ 1.8, labelColour( i ) ] ] ) {
+      x.beginPath(); x.moveTo( sx, sy ); x.lineTo( q.x, q.y ); x.lineWidth = wd; x.strokeStyle = col; x.stroke();
+    }
+  } );
+  label.pins.forEach( ( q, i ) => {
+    x.beginPath(); x.arc( q.x, q.y, 4, 0, Math.PI * 2 ); x.fillStyle = labelColour( i ); x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#ffffff'; x.stroke();
+  } );
+  label.pins.forEach( ( q, i ) => dot( x, tags[ i ].x, tags[ i ].y, i + 1, TAG_R, labelColour( i ) ) );
+}
+// ---- the label page's own figures (2026-12-14). The picture is not the 3D view as she left it: the
+// part is drawn on its own, off screen, from angles chosen so that every landmark asked for shows
+// clearly in one of them. Core: as many angles as the core landmarks need. All: the core landmarks'
+// figures first, then figures of the other landmarks (never mixed on one page, so no figure is
+// crowded). A page holds up to SHEET_FIGS figures and FIG_MAX landmarks in each; a part with more
+// gets more pages (the pill's "next" button opens the next one). Landmarks that share a spot are never
+// asked in the same figure (labelPick's clash rule): each goes to the angle that shows it best.
+const FIG_MAX = 8;            // landmarks in one figure
+const SHEET_FIGS = 4;         // figures on one page
+const SHEET_PINS = 16;        // landmarks on one page
+const FIG_VIEW = 1000;        // the square view (CSS px) a figure is planned and drawn in
+const FIG_CLEAR = 0.45;
+const FIG_MERGE = 0.3;        // two small figures may share an angle that shows each of their landmarks this well       // a view shows a landmark clearly when it shows at least this share of its best view
+const FIG_NOMINAL = 330;      // sheet units: a figure's long side, for the "shows enough" tests while planning
+const FIG_SCORE_SAMPLES = 120; // pieces of a region looked at while the angles are compared
+const DEG = Math.PI / 180;
+// the angles tried, in the section's frame: theta from the front towards +X (the model's left), phi from above
+const FIG_ANGLES = ( () => {
+  const out = [];
+  for ( const t of [ 0, 180, - 90, 90, 45, - 45, 135, - 135 ] ) out.push( { theta: t * DEG, phi: 90 * DEG, bonus: t % 90 === 0 ? 1.6 : 1 } );
+  out.push( { theta: 180 * DEG, phi: 0.02, bonus: 1 }, { theta: 0, phi: Math.PI - 0.02, bonus: 1 } );
+  for ( const t of [ 0, 180, - 90, 90 ] ) out.push( { theta: t * DEG, phi: 45 * DEG, bonus: 1 }, { theta: t * DEG, phi: 135 * DEG, bonus: 1 } );
+  return out;
+} )();
+// bonus: the plain views (front, back, sides) win a near tie: a textbook's angles; above and below are
+// used only where they show a landmark much better (the inset keeps her bearings there)
+// one view of the part alone: its camera, its projection, the part's box in it (the crop)
+function figView( app, mesh, angle ) {
+  const v = app.viewer, frame = v.section.frame;
+  const g = mesh.geometry;
+  if ( ! g.boundingSphere ) g.computeBoundingSphere();
+  mesh.updateWorldMatrix( true, false );
+  const sph = g.boundingSphere.clone().applyMatrix4( mesh.matrixWorld ), r = Math.max( sph.radius, 1e-4 );
+  const dir = new THREE.Vector3().setFromSpherical( new THREE.Spherical( 1, angle.phi, angle.theta ) ).applyQuaternion( v.frameQi );
+  const fov = v.camera.fov || 40, dist = r / Math.sin( fov / 2 * DEG ) * 1.02;
+  const cam = new THREE.PerspectiveCamera( fov, 1, Math.max( 1e-4, dist - r * 1.6 ), dist + r * 1.6 );
+  cam.up.copy( frame );
+  cam.position.copy( sph.center ).addScaledVector( dir, dist );
+  cam.lookAt( sph.center );
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+  const proj = ( p ) => { const c = p.clone().project( cam ); return Number.isFinite( c.z ) && Math.abs( c.z ) <= 1 ? { u: ( c.x + 1 ) / 2, v: ( 1 - c.y ) / 2 } : null; };
+  // the crop: the part's own outline as seen from here (its points, not its box), with a margin
+  const pos = g.getAttribute( 'position' ), step = Math.max( 1, Math.floor( pos.count / 4000 ) ), P = new THREE.Vector3();
+  let u0 = Infinity, v0 = Infinity, u1 = - Infinity, v1 = - Infinity;
+  for ( let i = 0; i < pos.count; i += step ) {
+    const q = proj( P.fromBufferAttribute( pos, i ).applyMatrix4( mesh.matrixWorld ) );
+    if ( ! q ) continue;
+    u0 = Math.min( u0, q.u ); u1 = Math.max( u1, q.u ); v0 = Math.min( v0, q.v ); v1 = Math.max( v1, q.v );
+  }
+  if ( ! ( u1 > u0 && v1 > v0 ) ) return null;
+  const mu = ( u1 - u0 ) * 0.05, mv = ( v1 - v0 ) * 0.05;
+  u0 = Math.max( 0, u0 - mu ); u1 = Math.min( 1, u1 + mu ); v0 = Math.max( 0, v0 - mv ); v1 = Math.min( 1, v1 + mv );
+  const cw = ( u1 - u0 ) * FIG_VIEW, ch = ( v1 - v0 ) * FIG_VIEW;
+  const c = { proj, eye: cam.position.clone(), meshes: [ mesh ], mesh, w: FIG_VIEW, h: FIG_VIEW, k: FIG_NOMINAL / Math.max( cw, ch ), crop: { u0, v0, u1, v1 } };
+  return { angle, cam, c, cw, ch };
+}
+// how clearly a view shows a landmark: what shows of it, as a share of the part's picture
+function figScore( s, view ) {
+  if ( ! s ) return 0;
+  if ( s.kind === 'line' ) return s.len * view.c.k >= LABEL_LENGTH ? s.len / Math.hypot( view.cw, view.ch ) : 0;
+  const a = s.samples.reduce( ( t, x ) => t + x.area, 0 );
+  if ( ! s.point && a * view.c.k * view.c.k < ( s.zone ? LABEL_ZONE : LABEL_AREA ) ) return 0;
+  return Math.max( a, s.point ? 1 : 0 ) / ( view.cw * view.ch );
+}
+// the figures of one tier (entries in the card's order): [ { view, pins: [ { id, u, v } ] } ], and the
+// landmarks no angle shows
+function figPlan( app, mesh, entries, views ) {
+  const sc = new Map(), best = new Map();
+  for ( const e of entries ) {
+    const row = views.map( ( view ) => { let s = null; try { s = labelSamples( app, e.id, { ...view.c, maxSamples: FIG_SCORE_SAMPLES } ); } catch ( err ) { s = null; } return figScore( s, view ) * view.angle.bonus; } );
+    sc.set( e.id, row );
+    best.set( e.id, Math.max( 0, ...row ) );
+  }
+  const order = new Map( entries.map( ( e, i ) => [ e.id, i ] ) );
+  let pool = entries.filter( ( e ) => best.get( e.id ) > 0 );
+  const missing = entries.filter( ( e ) => ! ( best.get( e.id ) > 0 ) ).map( ( e ) => e.id );
+  const banned = new Map(); // id -> the views where it clashed with a landmark taken there
+  const figs = [];
+  for ( let pass = 0; pass < 2 && pool.length; pass ++ ) {
+    const clear = pass === 0 ? FIG_CLEAR : 1e-9; // a landmark no clear view could take: any view that shows it
+    for ( let guard = 0; pool.length && guard < 40; guard ++ ) {
+      let pick = - 1, pickList = null, pickValue = 0;
+      views.forEach( ( view, vi ) => {
+        const list = pool.filter( ( e ) => ! banned.get( e.id )?.has( vi ) && sc.get( e.id )[ vi ] >= clear * best.get( e.id ) && sc.get( e.id )[ vi ] > 0 );
+        if ( ! list.length ) return;
+        const value = Math.min( list.length, FIG_MAX ) + list.reduce( ( t, e ) => t + sc.get( e.id )[ vi ] / best.get( e.id ), 0 ) / ( FIG_MAX + 1 ) / FIG_MAX;
+        if ( value > pickValue ) { pick = vi; pickList = list; pickValue = value; }
+      } );
+      if ( pick < 0 ) break;
+      const view = views[ pick ];
+      // the ones this view shows best first, then in the card's order
+      const ask = pickList.slice().sort( ( a, b ) => sc.get( b.id )[ pick ] / best.get( b.id ) - sc.get( a.id )[ pick ] / best.get( a.id ) ).slice( 0, FIG_MAX * 2 )
+        .sort( ( a, b ) => order.get( a.id ) - order.get( b.id ) );
+      let pins = [];
+      try { pins = labelPick( app, ask, { ...view.c, max: FIG_MAX } ); } catch ( err ) { pins = []; }
+      const got = new Set( pins.map( ( q ) => q.id ) );
+      // a landmark that clashed here (it shares a spot with one taken) waits for the next figure, from
+      // this angle or another; one that no figure from here could take is not tried here again
+      if ( ! pins.length ) { for ( const e of ask ) { if ( ! banned.has( e.id ) ) banned.set( e.id, new Set() ); banned.get( e.id ).add( pick ); } continue; }
+      figs.push( { view, pins } );
+      pool = pool.filter( ( e ) => ! got.has( e.id ) );
+    }
+  }
+  for ( const e of pool ) missing.push( e.id );
+  // a figure with few landmarks joins another one: both drawn from one angle (either's or another)
+  // that shows all of them well enough, when none of them clashes there (fewer pictures, each clear)
+  const byId = new Map( entries.map( ( e ) => [ e.id, e ] ) );
+  for ( let merged = true; merged; ) {
+    merged = false;
+    const small = figs.slice().sort( ( a, b ) => a.pins.length - b.pins.length );
+    outer: for ( const a of small ) {
+      if ( a.pins.length > FIG_MAX / 2 ) break;
+      for ( const b of figs.slice().sort( ( x, y ) => x.pins.length - y.pins.length ) ) {
+        if ( a === b || a.pins.length + b.pins.length > FIG_MAX ) continue;
+        const ids = [ ...b.pins, ...a.pins ].map( ( q ) => q.id );
+        // the angles that show every one of them, the best (the weakest one shown best) first
+        const ok = views.map( ( view, vi ) => [ vi, Math.min( ...ids.map( ( id ) => sc.get( id )[ vi ] / best.get( id ) ) ) ] )
+          .filter( ( [ , m ] ) => m >= FIG_MERGE ).sort( ( x, y ) => y[ 1 ] - x[ 1 ] ).slice( 0, 3 );
+        for ( const [ vi ] of ok ) {
+          const ask = ids.map( ( id ) => byId.get( id ) ).sort( ( x, y ) => order.get( x.id ) - order.get( y.id ) );
+          let pins = [];
+          try { pins = labelPick( app, ask, { ...views[ vi ].c, max: FIG_MAX } ); } catch ( err ) { pins = []; }
+          if ( pins.length !== ask.length ) continue;
+          b.view = views[ vi ]; b.pins = pins;
+          figs.splice( figs.indexOf( a ), 1 );
+          merged = true;
+          break outer;
+        }
+      }
+    }
+  }
+  figs.sort( ( a, b ) => b.pins.length - a.pins.length );
+  return { figs, missing };
+}
+// the words of a figure's angle (the caption): front, back, her right or left (on a paired part: lateral
+// or medial), above, below, and the angles between
+function figAngleName( angle, partId ) {
+  const side = /_r$/.test( partId ) ? 'r' : /_l$/.test( partId ) ? 'l' : null;
+  if ( angle.phi < 0.1 ) return { key: 'fig_above' };
+  if ( angle.phi > Math.PI - 0.1 ) return { key: 'fig_below' };
+  const t = Math.round( angle.theta / DEG );
+  // theta -90 is the camera on the model's own right
+  const lr = ( deg ) => deg < 0 ? ( side === 'r' ? 'lat' : side === 'l' ? 'med' : 'right' ) : ( side === 'l' ? 'lat' : side === 'r' ? 'med' : 'left' );
+  const h = t === 0 ? 'front' : Math.abs( t ) === 180 ? 'back' : Math.abs( t ) === 90 ? lr( t ) : ( Math.abs( t ) < 90 ? 'front_' : 'back_' ) + lr( t );
+  const tilt = angle.phi < 80 * DEG ? '_up' : angle.phi > 100 * DEG ? '_down' : '';
+  return { key: 'fig_' + h + tilt };
+}
+// all the pages of a part's label: [ { tier, figs } ] (at most SHEET_FIGS figures each, tiers never mixed)
+function figSheets( app, part ) {
+  const v = app.viewer, P = v.parts.get( part.id ), mesh = P && P.mesh;
+  const entries = labelEntries( app, part.id );
+  if ( ! entries.length || ! mesh || ! canTakeStill( app ) ) return [];
+  const views = FIG_ANGLES.map( ( a ) => figView( app, mesh, a ) ).filter( Boolean );
+  const lm = app.landmarks, all = lm && lm.depth === 'all';
+  const core = entries.filter( ( e ) => e.card && e.card.depth === 'core' ), more = entries.filter( ( e ) => ! core.includes( e ) );
+  const tiers = all ? [ [ 'core', core ], [ 'more', more ] ] : [ [ 'core', entries ] ];
+  const sheets = [];
+  for ( const [ tier, list ] of tiers ) {
+    if ( ! list.length ) continue;
+    const plan = figPlan( app, mesh, list, views );
+    if ( plan.missing.length ) console.info( '[fig] ' + part.id + ' ' + tier + ': not shown by any angle: ' + plan.missing.join( ', ' ) );
+    if ( app.figDebug ) console.info( '[fig] ' + tier + ' ' + plan.figs.map( ( f ) => figAngleName( f.view.angle, part.id ).key + ': ' + f.pins.map( ( q ) => q.id ).join( ' ' ) ).join( ' | ' ) );
+    // the pages: as few as the limits allow, the figures shared out so no page is nearly empty
+    const total = plan.figs.reduce( ( t, f ) => t + f.pins.length, 0 );
+    let count = Math.max( Math.ceil( total / SHEET_PINS ), Math.ceil( plan.figs.length / SHEET_FIGS ) ), pages;
+    for ( ; ; count ++ ) {
+      pages = Array.from( { length: count }, () => ( { tier, figs: [], n: 0 } ) );
+      let fits = true;
+      for ( const f of plan.figs ) {   // biggest first, each to the emptiest page it fits on
+        const to = pages.filter( ( pg ) => pg.figs.length < SHEET_FIGS && pg.n + f.pins.length <= SHEET_PINS ).sort( ( a, b ) => a.n - b.n || a.figs.length - b.figs.length )[ 0 ];
+        if ( ! to ) { fits = false; break; }
+        to.figs.push( f ); to.n += f.pins.length;
+      }
+      if ( fits ) break;
+    }
+    sheets.push( ...pages.filter( ( pg ) => pg.figs.length ) );
+  }
+  return sheets;
+}
+// one page laid out: the figures on top (side by side or one above the other, whichever shows them
+// larger), the numbered lines below in two columns
+const FIG_TOP = 112, FIG_CAP = 26, ROW_STEP = 58, ROW_STEP_TIGHT = 46;
+function figLayout( app, part, sheetPlan, index, count, sheet ) {
+  const figs = sheetPlan.figs, n = figs.reduce( ( t, f ) => t + f.pins.length, 0 ), per = Math.ceil( n / 2 );
+  const step = per > 4 ? ROW_STEP_TIGHT : ROW_STEP;
+  const rowsTop = sheet.h - 46 - per * step, y1 = rowsTop - 18, G = TAG_GUTTER, W = sheet.w - 80;
+  // the figures in rows (in their order, 1 to 4 a row); in a row they share one height, so each is
+  // as wide as its shape asks. Of every way to make the rows, the one whose smallest figure is the
+  // largest; the block is centred in the room above the lines.
+  const asp = figs.map( ( f ) => f.view.cw / f.view.ch ), H = y1 - FIG_TOP, comps = [];
+  const split = ( left, acc ) => { if ( ! left ) { comps.push( acc ); return; } for ( let m = 1; m <= Math.min( 4, left ); m ++ ) split( left - m, [ ...acc, m ] ); };
+  split( figs.length, [] );
+  let bs = null, bestSize = - 1;
+  for ( const comp of comps ) {
+    let i = 0;
+    const rows = comp.map( ( m ) => { const idx = []; for ( let j = 0; j < m; j ++ ) idx.push( i ++ ); return { idx, h: ( W - 2 * G * m - 24 * ( m - 1 ) ) / idx.reduce( ( t, j ) => t + asp[ j ], 0 ) }; } );
+    // a row as tall as its width allows, up to a common cap: the largest cap that fits the room
+    const words = rows.length * FIG_CAP + ( rows.length - 1 ) * 14, room = H - words;
+    let lo = 0, hi = room;
+    for ( let it = 0; it < 30; it ++ ) { const cap = ( lo + hi ) / 2; if ( rows.reduce( ( t, r ) => t + Math.min( r.h, cap ), 0 ) <= room ) lo = cap; else hi = cap; }
+    for ( const r of rows ) r.h = Math.min( r.h, lo );
+    const f = 1, used = words + rows.reduce( ( t, r ) => t + r.h, 0 );
+    let y = FIG_TOP + Math.max( 0, ( H - used ) / 2 ), size = Infinity;
+    const out = [];
+    for ( const r of rows ) {
+      const h = r.h * f, widths = r.idx.map( ( j ) => h * asp[ j ] + 2 * G );
+      let x = 40 + ( W - widths.reduce( ( t, w ) => t + w, 0 ) - 24 * ( r.idx.length - 1 ) ) / 2;
+      y += FIG_CAP;
+      r.idx.forEach( ( j, k ) => { out[ j ] = { x: x + G, y, w: widths[ k ] - 2 * G, h }; x += widths[ k ] + 24; size = Math.min( size, h * Math.max( asp[ j ], 1 ) ); } );
+      y += h + 14;
+    }
+    if ( size > bestSize ) { bestSize = size; bs = out; }
+  }
+  const fitOf = ( b, f ) => Math.min( b.w / f.view.cw, b.h / f.view.ch );
+  const r5 = ( x ) => Math.round( x * 1e7 ) / 1e7, r4 = ( a ) => a.map( ( x ) => Math.round( x * 1e6 ) / 1e6 );
+  const out = { v: 2, tier: sheetPlan.tier, sheet: index, of: count, layout: 'figs', figs: [], pins: [] };
+  figs.forEach( ( f, fi ) => {
+    const b = bs[ fi ], k = fitOf( b, f ), pw = f.view.cw * k, ph = f.view.ch * k, cr = f.view.c.crop;
+    const pic = { x: Math.round( b.x + ( b.w - pw ) / 2 ), y: Math.round( b.y + ( b.h - ph ) / 2 ), w: Math.round( pw ), h: Math.round( ph ) };
+    let pins = f.pins.map( ( s ) => ( { id: s.id, x: Math.round( pic.x + ( s.u - cr.u0 ) * FIG_VIEW * k ), y: Math.round( pic.y + ( s.v - cr.v0 ) * FIG_VIEW * k ), f: fi } ) ).sort( ( a, b2 ) => a.y - b2.y || a.x - b2.x );
+    for ( let go = 0; go < 2; go ++ ) {
+      const tags = labelTags( { pic, pins } ), rank = ( i ) => ( tags[ i ].side === 'left' ? 0 : 1e6 ) + tags[ i ].y;
+      pins = pins.map( ( q, i ) => [ q, rank( i ) ] ).sort( ( a, b2 ) => a[ 1 ] - b2[ 1 ] ).map( ( a ) => a[ 0 ] );
+    }
+    const cam = f.view.cam;
+    out.figs.push( { pic, crop: [ r5( cr.u0 ), r5( cr.v0 ), r5( cr.u1 ), r5( cr.v1 ) ], angle: { theta: r5( f.view.angle.theta ), phi: r5( f.view.angle.phi ) },
+      name: figAngleName( f.view.angle, part.id ).key,
+      cam: { p: r4( cam.position.toArray() ), q: r4( cam.quaternion.toArray() ), fov: cam.fov, near: cam.near, far: cam.far } } );
+    out.pins.push( ...pins );
+  } );
+  // the lines: two columns under the figures, numbered as the pins are
+  const w = ( W - 30 ) / 2;
+  out.rows = out.pins.map( ( q, i ) => ( { x: 40 + ( i < per ? 0 : w + 30 ), y: Math.round( rowsTop + ( i % per ) * step ), w } ) );
+  // the older fields, for a reader that knows only one picture
+  out.pic = out.figs[ 0 ].pic; out.crop = out.figs[ 0 ].crop;
+  return out;
+}
+function planFigures( app, part, sheet, index = 0 ) {
+  const t0 = performance.now();
+  const sheets = figSheets( app, part );
+  if ( ! sheets.length ) return null;
+  const i = Math.max( 0, Math.min( sheets.length - 1, index | 0 ) );
+  const label = figLayout( app, part, sheets[ i ], i, sheets.length, sheet );
+  console.info( '[fig] ' + part.id + ': ' + sheets.length + ' page(s), ' + sheets.map( ( s ) => s.tier + ' ' + s.figs.map( ( f ) => f.pins.length ).join( '+' ) ).join( ', ' ) + ' (' + Math.round( performance.now() - t0 ) + ' ms)' );
+  return label;
+}
+// the part alone, drawn from a figure's camera; everything is put back after
+function withFigure( app, partId, fig, fn ) {
+  const v = app.viewer, cam = v.camera;
+  const was = { p: cam.position.clone(), q: cam.quaternion.clone(), up: cam.up.clone(), fov: cam.fov, near: cam.near, far: cam.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, vis: [] };
+  try {
+    for ( const [ id, p ] of v.parts ) {
+      if ( ! p.mesh ) continue;
+      was.vis.push( [ p, p.mesh.visible, p.hullMesh ? p.hullMesh.visible : null ] );
+      // the others hidden; the part's own selection outline off (the ink outline draws its edge)
+      if ( id !== partId ) p.mesh.visible = false;
+      if ( p.hullMesh && ( id !== partId || ! v.outlines ) ) p.hullMesh.visible = false;
+    }
+    // the selected part's blue outline and x-ray overlay: not in a figure
+    for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
+    v._viewName = null; v.ghostOn = false; shared.uIso.value = 1;
+    cam.position.fromArray( fig.cam.p ); cam.quaternion.fromArray( fig.cam.q );
+    cam.fov = fig.cam.fov; cam.near = fig.cam.near; cam.far = fig.cam.far;
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+    return fn();
+  } finally {
+    for ( const [ p, m, h ] of was.vis ) { if ( ! p ) { m.visible = h; continue; } p.mesh.visible = m; if ( p.hullMesh && h !== null ) p.hullMesh.visible = h; }
+    v._viewName = was.viewName; v.ghostOn = was.ghost; shared.uIso.value = was.iso;
+    cam.position.copy( was.p ); cam.quaternion.copy( was.q ); cam.up.copy( was.up );
+    cam.fov = was.fov; cam.near = was.near; cam.far = was.far;
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+    v.requestRender();
+  }
+}
+// ---- the bearings inset of a figure: the whole model, small, from the same angle, with this part in a
+// strong colour, so an angle from above or below (or between) can be read at once
+const INSET_TINT = '#2f6fde';
+function withWhole( app, partId, fig, fn ) {
+  const v = app.viewer, cam = v.camera;
+  let sph = null;
+  for ( const p of v.parts.values() ) {
+    if ( ! p.mesh || p.missing ) continue;
+    const g = p.mesh.geometry;
+    if ( ! g.boundingSphere ) g.computeBoundingSphere();
+    p.mesh.updateWorldMatrix( true, false );
+    const b = g.boundingSphere.clone().applyMatrix4( p.mesh.matrixWorld );
+    if ( sph ) sph.union( b ); else sph = b;
+  }
+  if ( ! sph ) return null;
+  const r = Math.max( sph.radius, 1e-4 ), fov = fig.cam.fov || 40, dist = r / Math.sin( fov / 2 * DEG ) * 1.02;
+  // a figure from level (front, back, the sides and between): the whole model from that same angle. One
+  // from above or below (or tilted): the whole model from the side, with an arrow for where the figure
+  // looks from, since the model seen end on (a leg from above is a foot) says little
+  const level = Math.abs( fig.angle.phi - Math.PI / 2 ) < 10 * DEG;
+  const eyeDir = new THREE.Vector3().setFromSpherical( new THREE.Spherical( 1, fig.angle.phi, fig.angle.theta ) ).applyQuaternion( v.frameQi );
+  const side = Math.abs( fig.angle.phi - Math.PI / 2 ) > 80 * DEG ? 0 : fig.angle.theta + Math.PI / 2;
+  const dir = level ? eyeDir : new THREE.Vector3().setFromSpherical( new THREE.Spherical( 1, Math.PI / 2, side ) ).applyQuaternion( v.frameQi );
+  const look = new THREE.PerspectiveCamera( fov, 1, Math.max( 1e-4, dist - r * 1.6 ), dist + r * 1.6 );
+  look.up.copy( v.section.frame );
+  look.position.copy( sph.center ).addScaledVector( dir, dist );
+  look.lookAt( sph.center );
+  look.updateProjectionMatrix(); look.updateMatrixWorld( true );
+  // the crop: the whole model's box as seen from here
+  let u0 = 1, v0 = 1, u1 = 0, v1 = 0;
+  const P = new THREE.Vector3();
+  for ( const p of v.parts.values() ) {
+    if ( ! p.mesh || p.missing ) continue;
+    const bb = p.mesh.geometry.boundingBox || ( p.mesh.geometry.computeBoundingBox(), p.mesh.geometry.boundingBox );
+    for ( const a of [ bb.min.x, bb.max.x ] ) for ( const b of [ bb.min.y, bb.max.y ] ) for ( const c of [ bb.min.z, bb.max.z ] ) {
+      P.set( a, b, c ).applyMatrix4( p.mesh.matrixWorld ).project( look );
+      const u = ( P.x + 1 ) / 2, w = ( 1 - P.y ) / 2;
+      u0 = Math.min( u0, u ); u1 = Math.max( u1, u ); v0 = Math.min( v0, w ); v1 = Math.max( v1, w );
+    }
+  }
+  // the arrow: from beside the part, on the figure's eye's side, to the part
+  let arrow = null;
+  if ( ! level ) {
+    const P0 = v.parts.get( partId )?.mesh;
+    if ( P0 ) {
+      const g = P0.geometry; if ( ! g.boundingSphere ) g.computeBoundingSphere();
+      const ps = g.boundingSphere.clone().applyMatrix4( P0.matrixWorld );
+      const from = ps.center.clone().addScaledVector( eyeDir, ps.radius + r * 0.35 ).project( look ), to = ps.center.clone().addScaledVector( eyeDir, ps.radius * 0.9 ).project( look );
+      arrow = [ ( from.x + 1 ) / 2, ( 1 - from.y ) / 2, ( to.x + 1 ) / 2, ( 1 - to.y ) / 2 ];
+      u0 = Math.min( u0, arrow[ 0 ] ); u1 = Math.max( u1, arrow[ 0 ] ); v0 = Math.min( v0, arrow[ 1 ] ); v1 = Math.max( v1, arrow[ 1 ] );
+    }
+  }
+  const crop = [ Math.max( 0, u0 - 0.03 ), Math.max( 0, v0 - 0.03 ), Math.min( 1, u1 + 0.03 ), Math.min( 1, v1 + 0.03 ) ];
+  if ( ! ( crop[ 2 ] > crop[ 0 ] && crop[ 3 ] > crop[ 1 ] ) ) return null;
+  const was = { p: cam.position.clone(), q: cam.quaternion.clone(), fov: cam.fov, near: cam.near, far: cam.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, tinted: v.tinted, vis: [] };
+  try {
+    for ( const [ id, p ] of v.parts ) {
+      if ( ! p.mesh ) continue;
+      was.vis.push( [ p, p.mesh.visible, p.hullMesh ? p.hullMesh.visible : null ] );
+      p.mesh.visible = ! p.missing;
+      if ( p.hullMesh ) p.hullMesh.visible = false;
+    }
+    for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
+    v._viewName = null; v.ghostOn = false; shared.uIso.value = 0;
+    v.setTints( new Map( [ [ partId, INSET_TINT ] ] ) );
+    cam.position.copy( look.position ); cam.quaternion.copy( look.quaternion );
+    cam.fov = look.fov; cam.near = look.near; cam.far = look.far;
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+    return fn( crop, arrow );
+  } finally {
+    for ( const [ p, m, h ] of was.vis ) { if ( ! p ) { m.visible = h; continue; } p.mesh.visible = m; if ( p.hullMesh && h !== null ) p.hullMesh.visible = h; }
+    v._tints = was.tints; v.tinted = was.tinted; v.applyColours();
+    v._viewName = was.viewName; v.ghostOn = was.ghost; shared.uIso.value = was.iso;
+    cam.position.copy( was.p ); cam.quaternion.copy( was.q );
+    cam.fov = was.fov; cam.near = was.near; cam.far = was.far;
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+    v.requestRender();
+  }
+}
+// where the inset goes: the corner of the figure's picture with the least of the part drawn in it and
+// no landmark's point (read from the picture just drawn)
+function insetSpot( x, k, fig, pins ) {
+  const p = fig.pic, s = Math.round( Math.max( 80, Math.min( 150, Math.min( p.w, p.h ) * 0.42 ) ) ), m = 6;
+  const spots = [ [ p.x + m, p.y + p.h - s - m, 0, 1 ], [ p.x + m, p.y + m, 0, 0 ], [ p.x + p.w - s - m, p.y + p.h - s - m, 1, 1 ], [ p.x + p.w - s - m, p.y + m, 1, 0 ] ];
+  let best = null;
+  for ( const [ sx, sy, right, bottom ] of spots ) {
+    let used = 0;
+    try {
+      const d = x.getImageData( Math.round( sx * k ), Math.round( sy * k ), Math.max( 1, Math.round( s * k ) ), Math.max( 1, Math.round( s * k ) ) ).data;
+      for ( let i = 0; i < d.length; i += 16 ) { const r = d[ i ], g = d[ i + 1 ], b = d[ i + 2 ]; if ( ! ( b - r >= 2 && r + g + b > 615 ) ) used ++; }
+      used /= d.length / 16;
+    } catch ( e ) { used = 0; }
+    const hit = pins.filter( ( q ) => q.x > sx - 8 && q.x < sx + s + 8 && q.y > sy - 8 && q.y < sy + s + 8 ).length;
+    const cost = used + hit;
+    if ( ! best || cost < best.cost ) best = { x: sx, y: sy, s, cost, right: !! right, bottom: !! bottom };
+  }
+  return best;
+}
+// the picture of a page of figures: { url, w, h } or null
+function paintFigures( app, label, sheet, partId ) {
+  const k = Math.min( Math.max( 1.6, app.viewer.highRatio || 1 ), LABEL_LONG / Math.max( sheet.w, sheet.h ) );
+  const regions = app.landmarks && app.landmarks.regions, rec0 = regions && regions.byId && regions.byId.get( label.pins[ 0 ]?.id );
+  const was = regions && typeof regions.setDisplay === 'function' ? regions.display : null;
+  const c = document.createElement( 'canvas' );
+  let url = null;
+  try {
+    c.width = Math.round( sheet.w * k ); c.height = Math.round( sheet.h * k );
+    // read back by insetSpot (getImageData), so ask for a readable canvas (no Canvas2D readback warning)
+    const x = c.getContext( '2d', { willReadFrequently: true } );
+    x.setTransform( k, 0, 0, k, 0, 0 );
+    x.fillStyle = INK.PAPER; x.fillRect( 0, 0, sheet.w, sheet.h );
+    for ( let fi = 0; fi < label.figs.length; fi ++ ) {
+      const fig = label.figs[ fi ], p = fig.pic;
+      // this figure's patches only, each in its landmark's colour
+      if ( was ) {
+        const mine = label.pins.map( ( q, i ) => [ q, i ] ).filter( ( [ q ] ) => q.f === fi );
+        const rec = regions.byId.get( mine[ 0 ]?.[ 0 ].id ) || rec0;
+        try {
+          regions.setDisplay( { part: rec ? rec.part : partId, ids: mine.map( ( [ q ] ) => q.id ), selected: null, lang: was.lang, names: false,
+            colours: new Map( mine.map( ( [ q, i ] ) => [ q.id, labelColour( i ) ] ) ) } );
+        } catch ( e ) { /* the figure without the patches */ }
+      }
+      const g = x.createLinearGradient( 0, p.y, 0, p.y + p.h );
+      g.addColorStop( 0, '#eef1f6' ); g.addColorStop( 1, '#dde3ec' );
+      x.fillStyle = g;
+      x.beginPath();
+      if ( x.roundRect ) x.roundRect( p.x, p.y, p.w, p.h, 12 ); else x.rect( p.x, p.y, p.w, p.h );
+      x.fill();
+      const ok = withFigure( app, partId, fig, () => takeStill( app, { w: FIG_VIEW, h: FIG_VIEW }, ( view ) => {
+        x.save(); x.clip();
+        x.drawImage( view, 0, 0, view.width, view.height, p.x, p.y, p.w, p.h );
+        x.restore();
+        return true;
+      }, { crop: fig.crop, w: p.w, h: p.h, ratio: k } ) );
+      if ( ! ok ) return null;
+      // the bearings inset: the whole model from this angle, the part in colour, in the emptiest corner
+      const spot = fig.angle && insetSpot( x, k, fig, label.pins.filter( ( q ) => q.f === fi ) );
+      if ( spot ) {
+        if ( was ) { try { regions.setDisplay( { part: rec0 ? rec0.part : partId, ids: [], selected: null, lang: was.lang, names: false, colours: new Map() } ); } catch ( e ) { /* no patches */ } }
+        withWhole( app, partId, fig, ( crop, arrow ) => {
+          const a = ( crop[ 2 ] - crop[ 0 ] ) / ( crop[ 3 ] - crop[ 1 ] ), w = Math.round( a >= 1 ? spot.s : Math.max( 28, spot.s * a ) ), h = Math.round( a >= 1 ? Math.max( 28, spot.s / a ) : spot.s );
+          const ix = spot.x + ( spot.right ? spot.s - w : 0 ), iy = spot.y + ( spot.bottom ? spot.s - h : 0 );
+          x.save();
+          x.beginPath();
+          if ( x.roundRect ) x.roundRect( ix - 3, iy - 3, w + 6, h + 6, 7 ); else x.rect( ix - 3, iy - 3, w + 6, h + 6 );
+          x.fillStyle = 'rgba(255,255,255,0.94)'; x.fill();
+          x.lineWidth = 1; x.strokeStyle = '#b9c2cf'; x.stroke();
+          x.clip();
+          const r = takeStill( app, { w: FIG_VIEW, h: FIG_VIEW }, ( view ) => { x.drawImage( view, 0, 0, view.width, view.height, ix, iy, w, h ); return true; }, { crop, w, h, ratio: k } );
+          if ( arrow ) {
+            const at = ( u, vv ) => [ ix + ( u - crop[ 0 ] ) / ( crop[ 2 ] - crop[ 0 ] ) * w, iy + ( vv - crop[ 1 ] ) / ( crop[ 3 ] - crop[ 1 ] ) * h ];
+            const [ ax, ay ] = at( arrow[ 0 ], arrow[ 1 ] ), [ bx, by ] = at( arrow[ 2 ], arrow[ 3 ] ), an = Math.atan2( by - ay, bx - ax ), hl = 7;
+            x.lineCap = 'round'; x.lineJoin = 'round';
+            for ( const [ lw, col ] of [ [ 5, '#ffffff' ], [ 2.4, '#d1343a' ] ] ) {
+              x.beginPath(); x.moveTo( ax, ay ); x.lineTo( bx, by );
+              x.moveTo( bx - hl * Math.cos( an - 0.5 ), by - hl * Math.sin( an - 0.5 ) ); x.lineTo( bx, by ); x.lineTo( bx - hl * Math.cos( an + 0.5 ), by - hl * Math.sin( an + 0.5 ) );
+              x.lineWidth = lw; x.strokeStyle = col; x.stroke();
+            }
+            x.beginPath(); x.arc( ax, ay, 4.5, 0, Math.PI * 2 ); x.fillStyle = '#d1343a'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#fff'; x.stroke();
+          }
+          x.restore();
+          return r;
+        } );
+      }
+    }
+    paintLabelMarks( x, label );
+    url = c.toDataURL( 'image/jpeg', 0.85 );
+  } finally {
+    c.width = 1; c.height = 1;
+    if ( was ) { try { regions.setDisplay( was ); } catch ( e ) { /* the next sync puts it right */ } }
+  }
+  return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w: sheet.w, h: sheet.h } : null;
+}
+const okFigs = ( l ) => l.v !== 2 || ( Array.isArray( l.figs ) && l.figs.length > 0 && l.figs.every( ( f ) => f && f.pic && f.cam && Array.isArray( f.cam.p ) && Array.isArray( f.cam.q ) && Array.isArray( f.crop ) && f.crop.length === 4 ) );
+const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins ) && Array.isArray( l.rows ) && Array.isArray( l.crop ) && l.crop.length === 4 && !! l.pic && l.rows.length >= l.pins.length && okFigs( l );
 
 let current = null; // the open note page
 const undoLists = new Map(); // page id -> the undo list of this visit (3.8: the host's)
@@ -554,9 +1018,9 @@ class NotePage {
       if ( kind === 'label' ) {
         // the patches of this level must be in before the picture is drawn (they are read once per level)
         try { await app.landmarks?.regions?.loadLevel?.( app.viewer.level ); } catch ( e ) { /* drawn without them */ }
-        const label = planLabel( app, this.part, sheet );
+        const label = planFigures( app, this.part, sheet, o.labelSheet || 0 );
         const view = label && currentView( app );
-        const still = label && paintLabel( app, label, sheet, null );
+        const still = label && paintFigures( app, label, sheet, this.part.id );
         if ( ! still ) return false;
         this.still = still;
         bg = { kind: 'view', view, model: modelVersion( app ), label };
@@ -582,6 +1046,7 @@ class NotePage {
       marks = marksList( r.marks );
       count = r.count;
       boxes = r;
+      this.label = okLabel( this.page.bg && this.page.bg.label ) ? this.page.bg.label : null;
       background = await this.backgroundOf( r );
     }
     this.count = count;
@@ -683,7 +1148,13 @@ class NotePage {
       const rec = await readBlob( notes, 'still:' + this.page.id.slice( 5 ) );
       if ( rec && rec.jpeg instanceof Uint8Array ) return { kind: 'img', url: bytesUrl( rec.jpeg ), revoke: true };
     }
-    if ( here && ! this.modelChanged && ! this.o.retired && canTakeStill( app ) ) {
+    if ( here && ! this.modelChanged && ! this.o.retired && canTakeStill( app ) && this.label && this.label.v === 2 ) {
+      const still = paintFigures( app, this.label, this.page.sheet, this.page.part );
+      if ( still ) {
+        notes.writeStill( this.page.id, { w: still.w, h: still.h, model: bg.model, jpeg: dataUrlBytes( still.url ) } );
+        return { kind: 'img', url: still.url };
+      }
+    } else if ( here && ! this.modelChanged && ! this.o.retired && canTakeStill( app ) ) {
       const v = app.viewer, was = currentView( app ), spread = v.spreadOnSelect;
       let still = null;
       v.spreadOnSelect = false;
@@ -846,7 +1317,11 @@ class NotePage {
     const parts = [], seg = ( ...kids ) => { const s = el( 'div', 'np-pill-seg' ); s.append( ...kids ); parts.push( s ); };
     const act = ( id, key, fn ) => { const b = button( 'np-pill-btn' ); b.id = id; b.textContent = t( key ); b.addEventListener( 'click', fn ); return b; };
     if ( this.shape ) seg( el( 'span', null, fill( t( 'shape_hint' ), { name: t( SHAPE_KEYS[ this.shape ] ) } ) ), act( 'np-shape-cancel', 'shape_cancel', () => this.cancelShape() ) );
-    if ( this.label ) seg( el( 'span', null, fill( t( 'label_sub' ), { n: this.label.pins.length } ) ), act( 'np-answers', this.answers ? 'label_hide' : 'label_show', () => this.setAnswers( ! this.answers ) ) );
+    if ( this.label ) {
+      const L = this.label, more = L.v === 2 && L.sheet + 1 < L.of && typeof this.o.labelNext === 'function';
+      seg( el( 'span', null, fill( t( 'label_sub' ), { n: L.pins.length } ) ), act( 'np-answers', this.answers ? 'label_hide' : 'label_show', () => this.setAnswers( ! this.answers ) ),
+        ...( more ? [ act( 'np-label-next', 'label_next', () => this.nextFigures() ) ] : [] ) );
+    }
     const ts = this.ink ? this.ink.tapeStats() : { n: 0, open: 0 };
     if ( ts.n ) {
       const count = el( 'span', null, fill( t( 'tape_pill' ), { open: ts.open, n: ts.n } ) );
@@ -880,6 +1355,12 @@ class NotePage {
   words() {
     const L = this.label, box = this.wordsEl = el( 'div', 'np-label' );
     box.append( el( 'p', 'np-label-title', fill( t( 'label_title' ), { name: nameOf( this.part.name ) } ) ) );
+    for ( const w of this.figureWords() ) {
+      const p = el( 'p', w.cls, w.text );
+      p.style.left = w.x + 'px'; p.style.top = w.y + 'px';
+      if ( w.w ) p.style.width = w.w + 'px';
+      box.append( p );
+    }
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
       const a = el( 'span', 'np-label-answer', names[ i ] );
@@ -888,6 +1369,15 @@ class NotePage {
       box.append( a );
     } );
     return box;
+  }
+  // a page of figures: the line under the title (which landmarks, which page) and each figure's caption
+  figureWords() {
+    const L = this.label;
+    if ( ! L || L.v !== 2 ) return [];
+    const out = [ { cls: 'np-label-sub', x: 40, y: 88, text: fill( t( L.tier === 'more' ? 'label_more' : 'label_core' ), { i: ( L.sheet | 0 ) + 1, n: L.of | 0 } ) } ];
+    L.figs.forEach( ( f, i ) => out.push( { cls: 'np-label-fig', x: f.pic.x - TAG_GUTTER, y: f.pic.y - 22, w: f.pic.w + 2 * TAG_GUTTER,
+      text: String.fromCharCode( 65 + i ) + ' · ' + t( f.name || 'fig_front' ) } ) );
+    return out;
   }
   setAnswers( on ) {
     this.answers = !! on;
@@ -902,6 +1392,13 @@ class NotePage {
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
     c.fillStyle = '#1d1d1f'; c.font = '650 22px ' + font;
     c.fillText( fill( t( 'label_title' ), { name: nameOf( this.part.name ) } ), 40, 78 );
+    for ( const w of this.figureWords() ) {
+      c.fillStyle = w.cls === 'np-label-sub' ? '#5b6b82' : '#1d1d1f';
+      c.font = ( w.cls === 'np-label-sub' ? '500 14px ' : '600 14px ' ) + font;
+      c.textAlign = w.w ? 'center' : 'left';
+      c.fillText( w.text, w.w ? w.x + w.w / 2 : w.x, w.y + 15 );
+    }
+    c.textAlign = 'left';
     if ( ! this.answers || this.closed ) return;
     c.fillStyle = '#5b6b82'; c.font = '400 13px ' + font;
     const names = this.answerNames();
@@ -1613,6 +2110,8 @@ class NotePage {
   }
   goPage( id ) { const o = this.o; return this.close().then( () => o.goPage?.( id ) ); }
   newPage() { const o = this.o; return this.close().then( () => o.newPage?.() ); }
+  // a label page of figures: the part's next page of figures (a new label page)
+  nextFigures() { const o = this.o, next = ( this.label.sheet | 0 ) + 1; return this.close().then( () => o.labelNext?.( next ) ); }
   openHelp() {
     const box = el( 'div', 'np-panel' );
     box.id = 'np-help';

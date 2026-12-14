@@ -35,7 +35,7 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   // the second pass: the one-row bar, tape, label page, lasso, shapes
   + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
   + 'add_leader add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
-  + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide share_more pencil_found_short '
+  + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide label_next label_core label_more fig_front fig_back fig_lat fig_med fig_above fig_below share_more pencil_found_short '
   // the text box (the Chữ tool)
   + 'tool_text text_box text_placeholder text_size text_small text_medium text_large text_deleted text_clash text_clash_hint' ).split( ' ' );
 
@@ -654,11 +654,16 @@ export async function runCases( app, { check, stage, out } ) {
         evidence.label.made = !! lp;
         if ( lp ) {
           const L = lp.page.bg.label;
-          test( 'a label page: the part on paper with numbered pins and as many numbered lines', lp.page.bg.kind === 'view' && !! L && L.pins.length >= 1 && L.pins.length <= 10 && L.rows.length === L.pins.length
-            && L.pins.every( ( q ) => q.x >= L.pic.x - 1 && q.x <= L.pic.x + L.pic.w + 1 && q.y >= L.pic.y - 1 && q.y <= L.pic.y + L.pic.h + 1 ) && lp.page.sheet.w === 810, L && { n: L.pins.length, pic: L.pic } );
+          const picOf = ( q ) => ( L.figs ? L.figs[ q.f | 0 ].pic : L.pic );
+          test( 'a label page: the part on paper with numbered pins and as many numbered lines', lp.page.bg.kind === 'view' && !! L && L.pins.length >= 1 && L.pins.length <= 16 && L.rows.length === L.pins.length
+            && L.pins.every( ( q ) => { const P = picOf( q ); return q.x >= P.x - 1 && q.x <= P.x + P.w + 1 && q.y >= P.y - 1 && q.y <= P.y + P.h + 1; } ) && lp.page.sheet.w === 810, L && { n: L.pins.length, pic: L.pic } );
+          test( 'its figures are drawn from their own angles (not the 3D view): at most four, each with its camera and caption, at most eight landmarks each',
+            L.v === 2 && L.figs.length >= 1 && L.figs.length <= 4 && L.figs.every( ( f, i ) => f.cam && f.cam.p.length === 3 && f.cam.q.length === 4 && L.pins.filter( ( q ) => q.f === i ).length >= 1 && L.pins.filter( ( q ) => q.f === i ).length <= 8 )
+            && document.querySelectorAll( '#np-bg .np-label-fig' ).length === L.figs.length, L && { figs: L.figs?.map( ( f ) => f.name ) } );
           const tags = labelTags( L ), apart = ( T ) => T.every( ( a, i ) => T.every( ( b, j ) => j <= i || Math.hypot( a.x - b.x, a.y - b.y ) >= 2 * TAG_R - 0.01 ) );
           test( 'its numbered tags sit beside the picture, one per landmark, none over another, joined by lines in order', tags.length === L.pins.length && apart( tags )
-            && tags.every( ( g ) => g.x < L.pic.x || g.x > L.pic.x + L.pic.w ) && L.pins.every( ( q, i ) => i === 0 || ( tags[ i - 1 ].side === tags[ i ].side ? tags[ i - 1 ].y < tags[ i ].y : tags[ i - 1 ].side === 'left' ) ), { tags } );
+            && tags.every( ( g, i ) => g.x < picOf( L.pins[ i ] ).x || g.x > picOf( L.pins[ i ] ).x + picOf( L.pins[ i ] ).w )
+            && L.pins.every( ( q, i ) => i === 0 || ( q.f | 0 ) !== ( L.pins[ i - 1 ].f | 0 ) || ( tags[ i - 1 ].side === tags[ i ].side ? tags[ i - 1 ].y < tags[ i ].y : tags[ i - 1 ].side === 'left' ) ), { tags } );
           test( 'its leader lines do not cross', labelCrossings( L ) === 0, { n: labelCrossings( L ) } );
           test( 'each landmark has its own colour', new Set( L.pins.map( ( q, i ) => labelColour( i ) ) ).size === L.pins.length && LABEL_COLOURS.length >= 10 );
           const wordsEl = document.querySelector( '#np-bg .np-label' );

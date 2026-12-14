@@ -248,6 +248,8 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 /* a label page's words lie on its paper (always light) */
 .np-label { position: absolute; inset: 0; pointer-events: none; color: #1d1d1f; }
 .np-label-title { position: absolute; left: 40px; top: 56px; margin: 0; font-size: 22px; line-height: 28px; font-weight: 650; white-space: nowrap; }
+.np-label-sub { position: absolute; margin: 0; font-size: 14px; line-height: 18px; font-weight: 500; color: #5b6b82; white-space: nowrap; }
+.np-label-fig { position: absolute; margin: 0; font-size: 14px; line-height: 18px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-label-answer { position: absolute; display: none; font-size: 13px; line-height: 16px; color: #5b6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-label.answers .np-label-answer { display: block; }
 /* text boxes (the Chữ tool): on the sheet, under the ink; the sizes are the sheet's own px */

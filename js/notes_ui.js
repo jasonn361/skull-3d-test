@@ -533,6 +533,8 @@ class NotesFeature {
       const lm = this.app.landmarks && this.app.landmarks.active;
       const page = await openNotePage( this.ctx, {
         part, pageId: o.pageId || null, bg: o.bg || null, retired: !! o.retired,
+        labelSheet: o.labelSheet || 0,
+        labelNext: ( i ) => this.openPageOf( part, { bg: 'label', labelSheet: i } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
         needThumb: !! o.pageId && ! this.thumbs.has( o.pageId ),
         text: () => { const rec = this.notes.noteFor( part.id ); return this.box && this.box.part.id === part.id ? this.ta.value : rec ? rec.text : ''; },
