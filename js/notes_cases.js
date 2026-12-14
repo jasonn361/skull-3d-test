@@ -3,7 +3,7 @@
 // database), and put the page back as they found it: the cases after them expect no card change.
 import { getLang, t, textIn } from './i18n.js';
 import { notice } from './ui.js';
-import { openPage, labelEntries, labelTags, labelColour, LABEL_COLOURS, TAG_R } from './note_page.js';
+import { openPage, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R } from './note_page.js';
 import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
 import { checkStroke, checkHeader, shownStrokes, checkBox } from './notes_store.js';
 import { packPage, unpackPage } from './notes_pack.js';
@@ -631,6 +631,19 @@ export async function runCases( app, { check, stage, out } ) {
         test( 'bunched landmarks still get tags that do not overlap, shared between both sides of the picture', apart && T.filter( ( g ) => g.side === 'left' ).length >= 3 && T.filter( ( g ) => g.side === 'right' ).length >= 3
           && T.every( ( g ) => g.y >= pic.y && g.y <= pic.y + pic.h ), T );
       }
+      // -- leader lines never cross: scattered landmarks (a fixed pseudo-random spread), in any order given
+      {
+        const pic = { x: 104, y: 118, w: 600, h: 430 };
+        let seed = 7, worst = 0, same = true;
+        const rnd = () => ( seed = ( seed * 1103515245 + 12345 ) % 2147483648 ) / 2147483648;
+        for ( let round = 0; round < 60; round ++ ) {
+          const pins = Array.from( { length: 3 + round % 8 }, () => ( { x: Math.round( pic.x + rnd() * pic.w ), y: Math.round( pic.y + rnd() * pic.h ) } ) );
+          const T = labelTags( { pic, pins } ), back = pins.slice().reverse(), T2 = labelTags( { pic, pins: back } ).reverse();
+          worst = Math.max( worst, labelCrossings( { pic, pins }, T ) );
+          same = same && T.every( ( g, i ) => g.x === T2[ i ].x && g.y === T2[ i ].y );
+        }
+        test( 'leader lines do not cross on 60 scattered sets of landmarks, and the tags do not depend on the order given', worst === 0 && same, { worst, same } );
+      }
       // -- the label page (a part with landmarks that show from here)
       const marked = ids.find( ( pid2 ) => labelEntries( app, pid2 ).length > 0 );
       evidence.label = { part: marked || null };
@@ -646,6 +659,7 @@ export async function runCases( app, { check, stage, out } ) {
           const tags = labelTags( L ), apart = ( T ) => T.every( ( a, i ) => T.every( ( b, j ) => j <= i || Math.hypot( a.x - b.x, a.y - b.y ) >= 2 * TAG_R - 0.01 ) );
           test( 'its numbered tags sit beside the picture, one per landmark, none over another, joined by lines in order', tags.length === L.pins.length && apart( tags )
             && tags.every( ( g ) => g.x < L.pic.x || g.x > L.pic.x + L.pic.w ) && L.pins.every( ( q, i ) => i === 0 || ( tags[ i - 1 ].side === tags[ i ].side ? tags[ i - 1 ].y < tags[ i ].y : tags[ i - 1 ].side === 'left' ) ), { tags } );
+          test( 'its leader lines do not cross', labelCrossings( L ) === 0, { n: labelCrossings( L ) } );
           test( 'each landmark has its own colour', new Set( L.pins.map( ( q, i ) => labelColour( i ) ) ).size === L.pins.length && LABEL_COLOURS.length >= 10 );
           const wordsEl = document.querySelector( '#np-bg .np-label' );
           test( 'its title is in the page language and the answers are hidden', !! wordsEl && wordsEl.querySelector( '.np-label-title' ).textContent === t( 'label_title' ).replace( '{name}', lp.part.name[ getLang() ] ) && getComputedStyle( wordsEl.querySelector( '.np-label-answer' ) ).display === 'none' && $( 'np-answers' )?.textContent === t( 'label_show' ) );

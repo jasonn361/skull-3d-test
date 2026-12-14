@@ -216,15 +216,21 @@ function planLabel( app, part, sheet ) {
   }
   seen = seen.slice( 0, LABEL_MAX );
   if ( ! seen.length ) return null;
-  const cw = ( u1 - u0 ) * w, ch = ( v1 - v0 ) * h, below = cw / ch > 0.9;
-  // a gutter of TAG_GUTTER on each side of the picture for the numbered tags (labelTags)
-  const box = below ? { x: 40 + TAG_GUTTER, y: 118, w: sheet.w - 80 - 2 * TAG_GUTTER, h: 430 } : { x: 40 + TAG_GUTTER, y: 118, w: 320 - 2 * TAG_GUTTER, h: sheet.h - 118 - 60 };
-  const k = Math.min( box.w / cw, box.h / ch ), pw = cw * k, ph = ch * k;
+  const cw = ( u1 - u0 ) * w, ch = ( v1 - v0 ) * h;
+  // a gutter of TAG_GUTTER on each side of the picture for the numbered tags (labelTags). Two layouts:
+  // the picture on top with the lines below it, or the picture at the left with the lines beside it.
+  // The one that shows the part larger is used (a tall narrow bone goes beside, the rest on top).
+  const boxBelow = { x: 40 + TAG_GUTTER, y: 118, w: sheet.w - 80 - 2 * TAG_GUTTER, h: 430 }, boxSide = { x: 40 + TAG_GUTTER, y: 118, w: 320 - 2 * TAG_GUTTER, h: sheet.h - 118 - 60 };
+  const fit = ( b ) => Math.min( b.w / cw, b.h / ch ), below = fit( boxBelow ) >= fit( boxSide ), box = below ? boxBelow : boxSide;
+  const k = fit( box ), pw = cw * k, ph = ch * k;
   const pic = { x: Math.round( box.x + ( box.w - pw ) / 2 ), y: box.y, w: Math.round( pw ), h: Math.round( ph ) };
   let pins = seen.map( ( s ) => ( { id: s.id, x: Math.round( pic.x + ( s.u - u0 ) * w * k ), y: Math.round( pic.y + ( s.v - v0 ) * h * k ) } ) ).sort( ( a, b ) => a.y - b.y || a.x - b.x );
   // numbered the way the tags read: the left column top to bottom, then the right column
-  const tags = labelTags( { pic, pins } ), rank = ( i ) => ( tags[ i ].side === 'left' ? 0 : 1e6 ) + tags[ i ].y;
-  pins = pins.map( ( q, i ) => [ q, rank( i ) ] ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] ).map( ( a ) => a[ 0 ] );
+  // (twice: landmarks on the very same spot settle into their tags' order on the second go)
+  for ( let go = 0; go < 2; go ++ ) {
+    const tags = labelTags( { pic, pins } ), rank = ( i ) => ( tags[ i ].side === 'left' ? 0 : 1e6 ) + tags[ i ].y;
+    pins = pins.map( ( q, i ) => [ q, rank( i ) ] ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] ).map( ( a ) => a[ 0 ] );
+  }
   const r5 = ( x ) => Math.round( x * 1e7 ) / 1e7;
   return { layout: below ? 'below' : 'side', crop: [ r5( u0 ), r5( v0 ), r5( u1 ), r5( v1 ) ], pic, pins, rows: labelRows( sheet, pins.length, below, pic.y + pic.h ) };
 }
@@ -259,7 +265,27 @@ export function labelTags( label ) {
     const x = side === 'left' ? p.x - TAG_GUTTER / 2 - 2 : p.x + p.w + TAG_GUTTER / 2 + 2;
     col.forEach( ( i, j ) => { out[ i ] = { x: Math.round( x ), y: Math.round( Math.max( top - TAG_R, ys[ j ] ) * 10 ) / 10, side }; } );
   }
+  // no leader line crosses another: while two cross, their landmarks swap tags. Each swap makes the two
+  // lines shorter together, so it ends. The landmarks are walked in a fixed order (top to bottom), so
+  // the same landmarks get the same tags whatever order they are given in.
+  const turn = ( a, b, c ) => Math.sign( ( b.x - a.x ) * ( c.y - a.y ) - ( b.y - a.y ) * ( c.x - a.x ) );
+  const far = ( a, b ) => Math.hypot( a.x - b.x, a.y - b.y );
+  const walk = pins.map( ( q, i ) => i ).sort( ( a, b ) => pins[ a ].y - pins[ b ].y || pins[ a ].x - pins[ b ].x || a - b );
+  for ( let pass = 0, moved = true; moved && pass < 40; pass ++ ) {
+    moved = false;
+    for ( let m = 0; m < walk.length; m ++ ) for ( let n = m + 1; n < walk.length; n ++ ) {
+      const i = walk[ m ], j = walk[ n ], a = pins[ i ], b = pins[ j ], s = out[ i ], u = out[ j ];
+      if ( turn( a, s, b ) * turn( a, s, u ) < 0 && turn( b, u, a ) * turn( b, u, s ) < 0 && far( a, u ) + far( b, s ) < far( a, s ) + far( b, u ) - 1e-6 ) { out[ i ] = u; out[ j ] = s; moved = true; }
+    }
+  }
   return out;
+}
+// true when two of a label's leader lines cross (the checks use it)
+export function labelCrossings( label, tags = labelTags( label ) ) {
+  const turn = ( a, b, c ) => Math.sign( ( b.x - a.x ) * ( c.y - a.y ) - ( b.y - a.y ) * ( c.x - a.x ) ), P = label.pins;
+  let n = 0;
+  for ( let i = 0; i < P.length; i ++ ) for ( let j = i + 1; j < P.length; j ++ ) if ( turn( P[ i ], tags[ i ], P[ j ] ) * turn( P[ i ], tags[ i ], tags[ j ] ) < 0 && turn( P[ j ], tags[ j ], P[ i ] ) * turn( P[ j ], tags[ j ], tags[ i ] ) < 0 ) n ++;
+  return n;
 }
 const dot = ( c, x, y, n, r, colour = '#1d1d1f' ) => {
   c.beginPath(); c.arc( x, y, r, 0, Math.PI * 2 ); c.fillStyle = colour; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke();
