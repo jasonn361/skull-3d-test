@@ -166,18 +166,22 @@ async function runCardContentCases( app, verify, stage ) {
   const factIndex = new Map( facts.facts.map( ( fact ) => [ fact.id, fact ] ) );
   const tipsIndex = new Map( Object.values( tips.parts ).flatMap( ( part ) => part.tips.map( ( tip ) => [ tip.id, tip ] ) ) );
   // (real tips only since 2026-12-08: a crude tip is rare, so the part with one is preferred, not required)
-  const fixture = ( needCrude ) => manifest.parts.find( ( item ) => {
+  // (2026-12-14: tips sit on the card they are about, so the femur, the leg's only bone with mixed facts,
+  // has no tip of its own; the fixture prefers a part with tips and falls back to one without)
+  const fixture = ( needCrude, needTip = true ) => manifest.parts.find( ( item ) => {
     const id = item.id.replace( /_[rl]$/, '' );
     const card = cards.cards.find( ( entry ) => entry.id === item.id || entry.id === id );
     const rows = card?.facts?.map( ( key ) => factIndex.get( key ) ).filter( Boolean ) || [];
     const partTips = ( tips.parts[ item.id ] || tips.parts[ id ] )?.tips || [];
     return card?.text?.extra?.length && rows.some( ( fact ) => fact.status === 'sourced' )
       && rows.some( ( fact ) => fact.status === 'disputed' )
-      && partTips.some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' )
+      && ( ! needTip || partTips.some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' ) )
       && ( ! needCrude || partTips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' ) );
   } );
-  const part = fixture( true ) || fixture( false );
-  const hasCrude = !! part && ( tips.parts[ part.id ] || tips.parts[ part.id.replace( /_[rl]$/, '' ) ] ).tips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' );
+  const part = fixture( true ) || fixture( false ) || fixture( false, false );
+  const partTipsOf = ( item ) => ( tips.parts[ item.id ] || tips.parts[ item.id.replace( /_[rl]$/, '' ) ] )?.tips || [];
+  const hasTips = !! part && partTipsOf( part ).some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' );
+  const hasCrude = !! part && partTipsOf( part ).some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' );
   verify( 'section Overview has a fixture with mixed statuses and ratings', !! part );
   if ( ! part ) return;
   viewer.select( part.id );
@@ -217,9 +221,9 @@ async function runCardContentCases( app, verify, stage ) {
   verify( 'section Overview lists only core landmarks, never the extra ones', listed.every( ( id ) => app.sectionCard.content.cards.get( id )?.depth !== 'all' ), { listed } );
   if ( hasCrude ) crudeButton().click();
   const withCrude = tipIds();
-  verify( 'section Overview shows only checked tips', withCrude.length > 0
+  if ( hasTips ) verify( 'section Overview shows only checked tips', withCrude.length > 0
     && withCrude.every( ( id ) => tipsIndex.get( id )?.checked?.status === 'checked' ), withCrude );
-  verify( 'section Overview crude switch reveals checked crude tips (when the part has one)', clean.length > 0
+  if ( hasTips ) verify( 'section Overview crude switch reveals checked crude tips (when the part has one)', clean.length > 0
     && clean.every( ( id ) => tipsIndex.get( id )?.rating === 'clean' )
     && ( ! hasCrude || ( withCrude.some( ( id ) => tipsIndex.get( id )?.rating === 'crude' )
     && crudeButton().getAttribute( 'aria-pressed' ) === 'true' ) ), { clean, withCrude, hasCrude } );
@@ -362,7 +366,7 @@ async function runTipBoxCases( app, verify, stage ) {
   const twins = [ ...tipsIndex.values() ].filter( ( tip ) => tip.twin && tip.checked?.status === 'checked' ).length;
   verify( 'tips: every crude tip opens its clean twin right under it', ( twinChecked > 0 || ! twins ) && ! problems.twin.length, { twinChecked, twins, bad: problems.twin.slice( 0, 8 ) } );
   verify( 'tips: the box tip is about the part itself when such a tip exists',
-    ! problems.own.length && !! boxes[ 'femur:en' ], { bad: problems.own.slice( 0, 8 ), femurEn: boxes[ 'femur:en' ] } );
+    ! problems.own.length && Object.keys( boxes ).some( ( key ) => key.endsWith( ':en' ) && boxes[ key ] ), { bad: problems.own.slice( 0, 8 ), hipBoneEn: boxes[ 'hip_bone:en' ] } );
   verify( 'tips: no tip in the More list repeats the box tip', ! problems.repeat.length
     && repeats( 'x “Trên chày, dưới gót, trước ghe”: xương sên khớp', 'Trên chày, dưới gót, trước ghe, / Sên không cơ bám' ),
     { bad: problems.repeat.slice( 0, 8 ), talusVi: boxes[ 'talus:vi' ] } );
