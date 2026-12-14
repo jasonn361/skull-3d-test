@@ -446,7 +446,8 @@ class RelationsFeature {
     const badge = factBadge( rel.status );
     if ( badge && rel.status === 'disputed' ) first.append( ' ', badge );
     const second = element( 'span', 'rel-row-line' );
-    if ( rel.type === 'clinical' ) second.append( element( 'span', 'rel-row-phrase rel-clip', rel.text?.[ lang ] || rel.text?.en || '' ) );
+    // a clinical row: the start of its notes (one row may hold several notes at one place)
+    if ( rel.type === 'clinical' ) second.append( element( 'span', 'rel-row-phrase rel-clip', ( view.rels || [ rel ] ).map( ( one ) => one.text?.[ lang ] || one.text?.en || '' ).filter( ( text, i, all ) => text && all.indexOf( text ) === i ).join( ' ' ) ) );
     else {
       const phrase = this.phrase( view );
       const places = view.places || ( view.place ? [ view.place ] : [] );

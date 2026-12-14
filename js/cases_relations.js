@@ -114,6 +114,25 @@ export async function runCases( app, { check, stage, out } ) {
       }
     }
     test( 'relations: one row per joint on a card (its surfaces listed), and no clinical sentence twice on a card', ! twice.length, twice.slice( 0, 8 ) );
+    // one heading once: the Clinical list of a card (bones, landmarks and group cards such as the
+    // tarsals) never shows one heading twice, in Vietnamese or English; the notes at one place are
+    // one row that keeps every note
+    const heads = [];
+    const headCards = [ ...new Set( [ ...cards.map( ( card ) => card.id ), ...[ ...index.entities.values() ].filter( ( entity ) => entity.layer === 'bone' ).map( ( entity ) => entity.id ) ] ) ];
+    for ( const id of headCards ) {
+      for ( const depth of [ 'core', 'all' ] ) {
+        const views = index.relationsFor( id, depth ).filter( ( view ) => view.rel.type === 'clinical' );
+        for ( const lang of [ 'vi', 'en' ] ) {
+          const seen = new Set();
+          for ( const view of views ) {
+            const head = feature.title( view, lang ).trim().toLocaleLowerCase( lang );
+            if ( seen.has( head ) ) heads.push( id + ' ' + depth + ' ' + lang + ' "' + head + '"' );
+            seen.add( head );
+          }
+        }
+      }
+    }
+    test( 'relations: no Clinical heading twice on a card (vi and en)', ! heads.length, heads.slice( 0, 8 ) );
 
     // ---- the tab, its place and its number ----
     stage( 'relations: the tab' );

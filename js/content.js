@@ -308,8 +308,8 @@ export class RelationIndex {
 
   // One row per thing on a card: a joint reached through several surfaces of the bone is ONE row
   // that lists the surfaces (places); the same checked sentence (one fact, or one clinical text)
-  // is never shown twice. view.rels holds every stored row the view stands for (the first is
-  // view.rel); view.places every place.
+  // is never shown twice; one clinical heading (place) is one row. view.rels holds every stored
+  // row the view stands for (the first is view.rel); view.places every place.
   merge( views ) {
     const out = [], byKey = new Map();
     for ( const view of views ) {
@@ -329,7 +329,23 @@ export class RelationIndex {
       for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
       if ( ! first.place && first.places.length ) first.place = first.places[ 0 ];
     }
-    return out;
+    // one heading once: the clinical rows on a card are headed by their place, so every clinical
+    // note at one place (a fracture of the neck of the femur, and the same in the elderly) is ONE
+    // row under that place's name; each note is kept as its own checked sentence (view.rels)
+    const rows = [], byPlace = new Map();
+    for ( const view of out ) {
+      const key = view.rel.type === 'clinical' && view.side === 'b' ? view.place || view.own : null;
+      const first = key ? byPlace.get( key ) : null;
+      if ( ! first ) {
+        if ( key ) byPlace.set( key, view );
+        rows.push( view );
+        continue;
+      }
+      for ( const rel of view.rels ) if ( ! first.rels.includes( rel ) ) first.rels.push( rel );
+      for ( const place of view.places ) if ( ! first.places.includes( place ) ) first.places.push( place );
+      for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
+    }
+    return rows;
   }
 
   // the tips of every stored row a view stands for
