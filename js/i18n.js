@@ -390,4 +390,5 @@ export function applyText( root = document ) {
     if ( el.tagName !== 'CANVAS' ) el.title = s;
   } );
   root.querySelectorAll( '[data-t-ph]' ).forEach( ( el ) => { el.placeholder = t( el.dataset.tPh ); } );
+  document.documentElement.classList.remove( 't-wait' );
 }

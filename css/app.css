@@ -397,6 +397,9 @@ button:disabled { opacity: 0.45; cursor: default; }
 #speed .note { font-size: 12px; color: var(--muted); margin: 8px 0; }
 #speed-report { width: 100%; font: 11.5px/1.35 ui-monospace, Consolas, Menlo, monospace; color: var(--text); background: var(--hover); border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; }
 
+/* the English page before its words are filled (index.html sets t-wait, i18n.js takes it away) */
+html.t-wait [data-t] { visibility: hidden; }
+
 /* ---- toasts, loading, errors ---- */
 .toast {
   position: absolute; z-index: 15; left: var(--toast-x, 50%); transform: translateX(-50%);

@@ -61,6 +61,9 @@ li { margin: 4px 0; }
 /* the model page fades into this page and back (as css/app.css): without the same rule here the
    browser aborts the fade and reports "Transition was aborted because of invalid state" */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* the English page: English only (set by the script below from the saved language) */
+html.en-only section[lang="vi"], html.en-only .vi-only { display: none; }
+html.en-only .back-en { color: inherit; }
 </style>
 <script>
 // Optional: use the theme the model page saved (or ?bg=light / ?bg=dark). Without script the
@@ -71,13 +74,15 @@ li { margin: 4px 0; }
     try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
     var th = q.get('bg') || s.theme;
     if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
+    // the English page (the language the model page saved, or ?lang=en): English only
+    if ((q.get('lang') || s.lang) === 'en') { document.documentElement.lang = 'en'; document.documentElement.className += ' en-only'; document.title = 'Credits and licences'; }
   } catch (e) {}
 })();
 </script>
 </head>
 <body>
 <main>
-  <a class="back" href="index.html">&larr; Quay lại mô hình <span class="muted">/ Back to the model</span></a>
+  <a class="back" href="index.html">&larr; <span class="vi-only">Quay lại mô hình </span><span class="muted back-en"><span class="vi-only">/ </span>Back to the model</span></a>
 
   <section lang="vi">
     <h1>Nguồn và giấy phép</h1>
@@ -141,7 +146,7 @@ li { margin: 4px 0; }
     <p>These pages do not collect your data and send nothing anywhere. A few choices (for example the language and the light or dark background) and the latest device test result are kept on your own device only; a test result reaches someone only if you send it yourself (a screenshot, the &ldquo;Share&rdquo; button or &ldquo;Copy the result&rdquo;). GitHub, which hosts these pages, keeps ordinary visit logs (such as IP addresses), as any web host does.</p>
   </section>
 
-  <p><a class="back" href="index.html">&larr; Quay lại mô hình <span class="muted">/ Back to the model</span></a></p>
+  <p><a class="back" href="index.html">&larr; <span class="vi-only">Quay lại mô hình </span><span class="muted back-en"><span class="vi-only">/ </span>Back to the model</span></a></p>
 </main>
 </body>
 </html>
