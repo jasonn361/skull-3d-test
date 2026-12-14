@@ -201,7 +201,7 @@ async function runCardContentCases( app, verify, stage ) {
   }
   const original = { depth: app.state.depth, crude: app.state.crude };
   const storedDepth = JSON.parse( app.savedSettings || '{}' ).depth;
-  verify( 'the depth is Core unless the student stored All (a fresh profile starts on Core)', storedDepth === 'all' ? original.depth === 'all' : original.depth === 'core', { storedDepth, depth: original.depth } );
+  verify( 'the depth is Core unless the student chose All in this visit (every load starts on Core, a stored All is not carried over)', storedDepth === 'all' ? original.depth === 'all' : original.depth === 'core', { storedDepth, depth: original.depth } );
   if ( crudeButton()?.getAttribute( 'aria-pressed' ) === 'true' ) crudeButton().click();
   verify( 'section card shows one language only: no second name under the title', $( 'card-alt' ).hidden && $( 'card-alt' ).textContent === '' );
   const clean = tipIds();

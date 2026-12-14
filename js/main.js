@@ -86,7 +86,8 @@ const state = {
   section: section.id,
   ghost: studySettings.ghost === 'off' ? 'off' : 'faint',
   ghostSide: studySettings.ghostSide === 'right' ? 'right' : 'left',
-  depth: studySettings.depth === 'all' ? 'all' : 'core',
+  // every visit opens on Core (the textbook landmarks); All lasts only for the visit it was chosen in
+  depth: 'core',
   crude: studySettings.crude !== false,
   level: firstModel( null, SELFTEST, savedDetail, [] ),
 };
