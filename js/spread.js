@@ -202,7 +202,10 @@ export function touching( A, B ) {
 export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.010, railK: 1.2, railMin: 0.010, railMax: 0.024, railClear: 0.002, railShort: 0.006, railStep: 0.002, railKeep: 0.6,
   tolAbs: 2, tolRel: 0.1, tolCap: 4, mid: 0.001, scan: 400,
   beyond: 0.25, viewK: 0.03, outK: 0.02, tries: 4, hide0: 0.8, hide1: 0.95, wide: 3, wall: 0.03, look: 240,
-  radK: 0.15, radMin: 0.002, radMax: 0.006, popClear: 0.002 };
+  radK: 0.15, radMin: 0.002, radMax: 0.006, popClear: 0.002,
+  // popOut: a region may have every selected part come out on its first rail at once, this far
+  // at most (0: only a part in its socket does, as far as takes it out of its base)
+  popOut: 0 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -1330,6 +1333,8 @@ export class SpreadWorld {
       const x = this.exit( sel, myGroup.base, way.dir, pullMost );
       if ( x > 0 ) pull = Math.min( rails[ 0 ].len, x + this.R.popClear );
     }
+    // the region's popOut: the selected part comes out of the model on its first rail at once
+    if ( this.R.popOut > 0 && rails.length ) pull = Math.max( pull, Math.min( rails[ 0 ].len, this.R.popOut ) );
     return { sel, to, kind, units: units.filter( ( U ) => U !== me ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: U.rank, wall: !! U.wall, far: U.wgap !== undefined && U.rank === 1 } ) ), rails,
       boxed: ! rails.length, way: way ? { dir: way.dir, given: !! way.given, blockers } : null, hidden: hid, wide, stops, pushes, left, rounds, shift, pull };
     };

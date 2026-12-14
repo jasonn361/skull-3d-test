@@ -71,6 +71,14 @@ export async function runApartCases( app, h ) {
   // view (keepInView) has its own cases at the end
   const keepViewAtStart = v.keepView;
   v.keepView = false;
+  // the region's popOut (every selected part comes out on its first rail at once, with longer
+  // rails): the cases below were written for the plain rule (a part starts home, a tooth pulled
+  // out), so they run with the region's description without popOut and its rail length; the
+  // popOut itself has its own case at the end, with the description as the page has it
+  const regionData = app.spreadReady ? await app.spreadReady : null;
+  const plainData = regionData && regionData.rules && regionData.rules.popOut > 0
+    ? { ...regionData, rules: Object.fromEntries( Object.entries( regionData.rules ).filter( ( [ k ] ) => k !== 'popOut' && k !== 'railMax' ) ) } : regionData;
+  if ( plainData !== regionData ) v.setSpreadData( plainData );
   // a tap on the canvas with the page's own rule (pointer down and up at one spot)
   const tap = ( x, y ) => {
     v.controls.enabled = false;
@@ -113,7 +121,7 @@ export async function runApartCases( app, h ) {
   };
   const cardHidden = () => { const c = $( 'card' ); return ! c || c.hidden; };
   // the part that moves furthest when the parts are spread around sel
-  const furthest = ( sel ) => { let best = null, d = 0; for ( const [ k, x ] of v._apartTargets( sel ) ) if ( x.length() > d ) { d = x.length(); best = k; } return best; };
+  const furthest = ( sel ) => { let best = null, d = 0; for ( const [ k, x ] of v._apartTargets( sel ) ) if ( k !== sel && x.length() > d ) { d = x.length(); best = k; } return best; };
   // ---- measuring whether one part lies inside another (sampled points) ----
   const none = new THREE.Vector3();
   const geo = ( id ) => {
@@ -361,7 +369,7 @@ export async function runApartCases( app, h ) {
     }
 
     // ---- the spread on this region: local, collision-free, symmetric ----
-    const data = app.spreadReady ? await app.spreadReady : null; // the region's own description (null: none)
+    const data = plainData; // the region's own description (null: none; without popOut, see above)
     const groups = ( data && data.groups || [] ).filter( ( g ) => allIds.includes( g.base ) );
     const baseOf = new Map();
     for ( const g of groups ) for ( const k of g.members ) baseOf.set( k, g.base );
@@ -2038,7 +2046,30 @@ export async function runApartCases( app, h ) {
       v.spreadOnSelect = false;
       clean();
     }
+
+    // ---- the region's popOut: a selected part comes out of the model on its first rail at once ----
+    if ( plainData !== regionData ) {
+      v.setSpreadData( regionData );
+      v.spreadOnSelect = true;
+      const pop = regionData.rules.popOut, f = {};
+      for ( const id of [ 'frontal_bone', 'parietal_bone_l', 'occipital_bone' ].filter( ( k ) => v.parts.has( k ) ) ) {
+        v.select( id );
+        for ( let i = 0; i < 100 && ! ( v._ap.on && v._ap.rails.length && ! v._ap.anim ); i ++ ) { await wait( 50 ); land(); }
+        land();
+        const at = v._ap.cur.get( id ), r = v._ap.rails[ 0 ], s0 = v.railState && v.railState.s ? v.railState.s[ 0 ] : null;
+        const want = r ? Math.min( pop, r.len ) : 0;
+        f[ id ] = { mm: at ? mm( at.length() ) : 0, wantMm: mm( want ), railMm: r ? mm( r.len ) : 0, s0: s0 === null ? null : mm( s0 ),
+          along: at && r ? r6( at.clone().normalize().dot( r.dir ) ) : 0 };
+        v.setApart( false, 0 ); v.select( null ); land();
+      }
+      v.spreadOnSelect = false;
+      v.setSpreadData( plainData );
+      clean();
+      check( 'apart, popOut: a selected cap bone (frontal, left parietal, occipital) comes out of the skull at once on its first rail, as far as the region\'s popOut (40 mm) or its rail, whichever is less, standing at that point of its rail',
+        Object.keys( f ).length === 3 && Object.values( f ).every( ( x ) => x.wantMm >= 30 && Math.abs( x.mm - x.wantMm ) < 0.01 && Math.abs( x.s0 - x.wantMm ) < 0.01 && x.along > 0.999 ), J( f ) );
+    }
   } finally {
+    if ( plainData !== regionData ) v.setSpreadData( regionData );
     listening = false;
     v.spreadOnSelect = onSelectAtStart;
     v.keepView = keepViewAtStart;

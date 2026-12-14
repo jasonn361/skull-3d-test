@@ -1513,7 +1513,7 @@ export class Viewer {
   _apartPull( id, plan, out ) {
     const a = this._ap;
     a.back = null; a.backId = null;
-    if ( ! ( plan.pull > 0 ) || ! a.rails.length || ! plan.way || a.rails[ 0 ].dir.distanceTo( _v1.fromArray( plan.way.dir ) ) > 1e-6 ) return;
+    if ( ! ( plan.pull > 0 ) || ! a.rails.length || ! plan.rails.length || a.rails[ 0 ].dir.distanceTo( _v1.fromArray( plan.rails[ 0 ].dir ) ) > 1e-6 ) return;
     const s = a.rails.map( ( r, k ) => ( k === 0 ? Math.min( plan.pull, r.len ) : 0 ) );
     if ( ! ( s[ 0 ] > 0 ) ) return;
     out.set( id, a.rest.clone().addScaledVector( a.rails[ 0 ].dir, s[ 0 ] ) );
