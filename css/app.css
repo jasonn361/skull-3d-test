@@ -640,3 +640,41 @@ html.no3d #section-list { display: none; }
 /* ---- the Draft mark of a name in the section tree (authors only) ---- */
 .tr.on .tree-name-draft { color: inherit; }
 .tree-name-draft { flex: none; }
+
+/* ---- layout pass (2026-12-14): one 12 px edge, centred rows, roomier card ---- */
+/* the card's head: the name and its two buttons on one centre line */
+.card-head { align-items: center; min-height: 44px; }
+.card-head h2 { margin: 0; }
+#card-tabs { gap: 6px; margin-bottom: 10px; }
+/* wide: the card starts level with the parts list */
+#card { top: calc(var(--bar-b, 62px) + 8px); }
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  /* the sheet and the corner strip keep the top bar's 12 px edge */
+  #card { left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); top: auto; bottom: calc(var(--safe-b) + 41px); }
+  #corner { left: calc(var(--safe-l) + 12px); }
+  /* a shorter grab strip (the head under it moves the sheet too), no step between it and the head */
+  #sheet-handle { min-height: 28px; height: 28px; }
+  #card .card-head .icon { margin-top: 0; }
+  /* 6 px between the grab strip and the X and chevron: a press on the strip never lands on them */
+  #card .card-head { padding-top: 6px; }
+  /* Display is an icon up to 900 px: both sides of the bar are then equally wide and the view row
+     stands in the middle of the screen */
+  #views .reset-word, #btn-display .display-word { display: none; }
+  #btn-display { padding: 0; width: 52px; justify-content: center; }
+  #topbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  #views .reset { min-width: 44px; padding: 0; }
+}
+/* a phone: the view row is one full row of seven equal places, never two lines; the card's
+   buttons are words only so all four fit; the parts list lies over the card */
+@media (max-width: 699px) {
+  #topbar { grid-template-columns: minmax(0, 1fr) auto; }
+  #views { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100%; flex-wrap: nowrap; }
+  #views .views-sep { display: none; }
+  #views button { min-width: 0; padding: 0; font-size: 14px; }
+  #card { padding: 0 12px 10px; }
+  #card .card-actions button { padding: 4px 2px; font-size: 14px; }
+  #card .card-actions button svg { display: none; }
+  #keep-hint { display: none; }
+  #card-tabs button { font-size: 14px; padding: 4px 2px; }
+  #parts-drawer { bottom: max(44px, var(--kb, 0px)); }
+}

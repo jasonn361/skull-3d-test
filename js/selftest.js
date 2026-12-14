@@ -495,7 +495,7 @@ export async function runSelfTest( app ) {
         const setDrawer = ( open ) => { if ( drawerOpen() !== open ) $( 'parts-tab' ).click(); };
         const cardPlace = () => {
           const barB = R( 'topbar' ).bottom, H = innerHeight;
-          return matchMedia( app.WIDE ).matches ? { top: barB + 10, bottom: H - 12 } : { top: barB + 140, bottom: H - 36 };
+          return matchMedia( app.WIDE ).matches ? { top: barB + 8, bottom: H - 12 } : { top: barB + 140, bottom: H - 41 };
         };
         const layoutRule = () => {
           const bad = [], c = R( 'card' ), d = drawerOpen() ? R( 'parts-drawer' ) : null, tb = R( 'parts-tab' );
@@ -620,7 +620,7 @@ export async function runSelfTest( app ) {
           const natural = card.offsetHeight + body.scrollHeight - body.clientHeight;
           // (the sheet, upright: its height now is at most what its height's limit allows)
           const sheet = app.sheet.height, barB = $( 'topbar' ).getBoundingClientRect().bottom;
-          const room = sheet ? { peek: card.offsetHeight, half: Math.round( 0.46 * innerHeight ), tall: innerHeight - 36 - barB - 140 }[ sheet ] : parseFloat( getComputedStyle( card ).maxHeight ) || ( innerHeight - 12 - barB - 10 );
+          const room = sheet ? { peek: card.offsetHeight, half: Math.round( 0.46 * innerHeight ), tall: innerHeight - 41 - barB - 140 }[ sheet ] : parseFloat( getComputedStyle( card ).maxHeight ) || ( innerHeight - 12 - barB - 8 );
           f.body = { scroll: body.scrollHeight, client: body.clientHeight, cardNatural: natural, room: Math.round( room ), card: card.offsetHeight };
           f.body.fits = natural <= room + 1;
           check( 'card middle scrolls only when it must (' + id + ', drawer open, tip closed)', f.body.fits ? body.scrollHeight <= body.clientHeight + 1 : card.offsetHeight >= room - 1, JSON.stringify( f.body ) );
@@ -3750,7 +3750,7 @@ async function runLayoutCases( app, check, out ) {
       const reset = document.querySelector( '#views .reset' ), shown = ( el ) => el.getClientRects().length > 0 && getComputedStyle( el ).display !== 'none';
       const g = f.words = { aria: reset.getAttribute( 'aria-label' ), title: reset.title, resetWord: shown( reset.querySelector( '.reset-word' ) ), displayWord: shown( $( 'btn-display' ).querySelector( '.display-word' ) ),
         displayAria: $( 'btn-display' ).getAttribute( 'aria-label' ), triShown: shown( $( 'tri-count' ) ), dev: document.documentElement.classList.contains( 'dev' ) };
-      const words = wide || W >= 810;
+      const words = wide;
       check( 'top bar (' + l + '): Reset named "' + t( 'reset_full' ) + '"; the words of Reset and Display ' + ( words ? 'shown' : 'hidden (icons only)' ) + '; the developer read-out ' + ( wide ? 'under the title (dev=1)' : 'hidden upright' ),
         g.aria === t( 'reset_full' ) && g.title === t( 'reset_full' ) && g.displayAria === t( 'display' ) && g.resetWord === words && g.displayWord === words && ( wide ? g.triShown === g.dev : ! g.triShown ), J( g ) );
     }
@@ -4596,7 +4596,7 @@ async function runCardCases( app, check, out ) {
       const place = ( tag ) => {
         const c = R( card ), hs = app.sheet.heights(), name = app.sheet.height;
         return { tag, name, hs, c: [ c.left, c.top, c.right, c.bottom ].map( Math.round ), h: card.offsetHeight, bottomInset: Math.round( viewer.insets.bottom ),
-          ok: Math.abs( c.left - 10 ) <= 1 && Math.abs( c.right - ( W - 10 ) ) <= 1 && Math.abs( c.bottom - ( H - 36 ) ) <= 1 && !! hs && Math.abs( card.offsetHeight - hs[ name ] ) <= 1
+          ok: Math.abs( c.left - 12 ) <= 1 && Math.abs( c.right - ( W - 12 ) ) <= 1 && Math.abs( c.bottom - ( H - 41 ) ) <= 1 && !! hs && Math.abs( card.offsetHeight - hs[ name ] ) <= 1
             && Math.abs( viewer.insets.bottom - ( H - c.top + 6 ) ) <= 1.5 };
       };
       const corner = () => {
@@ -4614,7 +4614,7 @@ async function runCardCases( app, check, out ) {
         card.classList.add( 'measuring' ); // the card's own height, set by its content
         f.natural = card.offsetHeight;
         card.classList.remove( 'measuring' );
-        check( 'sheet: at half, 10 px from each side, 36 px above the bottom; the model\'s bottom inset from its settled height', p.name === 'half' && p.ok, J( f ) );
+        check( 'sheet: at half, 12 px from each side, 41 px above the bottom; the model\'s bottom inset from its settled height', p.name === 'half' && p.ok, J( f ) );
         // a card longer than 46 % (the section card's Overview) already has tall; a short one has not
         tallNow = hs.tall !== null;
         check( 'sheet: heights are "at most": half no taller than its content and than 46 % of the height; tall only when the content is longer than half (' + ( tallNow ? 'long' : 'short' ) + ' card)',
@@ -4656,7 +4656,7 @@ async function runCardCases( app, check, out ) {
         body.append( long );
         window.dispatchEvent( new Event( 'resize' ) );
         await nextFrame();
-        const hs = app.sheet.heights(), tallWant = Math.round( H - 36 - barB() - 140 );
+        const hs = app.sheet.heights(), tallWant = Math.round( H - 41 - barB() - 140 );
         const f = o.long = { hs, half46: Math.round( 0.46 * H ), tallWant, name: app.sheet.height };
         keyTap( handle );
         await still();
