@@ -371,6 +371,8 @@ export class LandmarkRegions {
       // the spot that looks at the viewer most (the one in use is kept unless another is clearly better)
       // the selected landmark's name always shows: any spot will do, and nothing in front hides it
       const isSel = record.id === selected;
+      // while a landmark is selected, only its own name shows on the model (the others' names go)
+      if ( selected && ! isSel ) { this._hide( label ); continue; }
       let spot = null, best = isSel ? - Infinity : 0.12;
       for ( const s of record.spots ) {
         world.copy( s.at ).applyMatrix4( mesh.matrixWorld );
