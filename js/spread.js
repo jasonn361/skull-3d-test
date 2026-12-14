@@ -350,8 +350,33 @@ export class SpreadWorld {
     const key = JSON.stringify( RULES ) + JSON.stringify( this.over || null );
     if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._plansKey = key; }
     let p = this._plans.get( sel );
-    if ( ! p ) { p = this.plan( sel ); if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p ); }
+    if ( ! p ) {
+      // a mirrored part on the midline's near side takes its twin's plan in the mirror (the twin
+      // on the far side is worked out on its own), so a pair spreads as mirror images of each
+      // other: worked out apart, the small differences of the two meshes sent their neighbours
+      // different ways (the right inferior nasal concha moved the right maxilla sideways where
+      // the left one moved the left maxilla forward)
+      const tw = this.twin.get( sel );
+      p = tw && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at ? this.mirrorPlan( this.planned( tw ) ) : this.plan( sel );
+      if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p );
+    }
     return p;
+  }
+
+  // A plan in the mirror of the midline: every part named by its twin (a part with none, on the
+  // midline, by itself), every direction and offset mirrored, the lengths as they are.
+  mirrorPlan( P ) {
+    const id = ( k ) => this.twin.get( k ) || k, M = ( v ) => ( v ? this.mirror( v ) : v );
+    const map = ( m ) => new Map( [ ...m ].map( ( [ k, x ] ) => [ id( k ), Array.isArray( x ) ? M( x ) : x ] ) );
+    return {
+      ...P, sel: id( P.sel ), to: map( P.to ), kind: map( P.kind ),
+      units: P.units.map( ( U ) => ( { ...U, key: id( U.key ), ids: U.ids.map( id ), v: M( U.v ) } ) ),
+      rails: P.rails.map( ( r ) => ( { ...r, dir: M( r.dir ) } ) ),
+      way: P.way ? { ...P.way, dir: M( P.way.dir ), blockers: ( P.way.blockers || [] ).map( id ) } : null,
+      stops: ( P.stops || [] ).map( ( [ k, f ] ) => [ id( k ), f ] ),
+      pushes: ( P.pushes || [] ).map( ( [ k, ...r ] ) => [ id( k ), ...r ] ),
+      left: ( P.left || [] ).map( ( pair ) => pair.map( id ) ),
+      shift: M( P.shift ), mirrored: true };
   }
 
   unplanned() { return this.missing().length ? [] : [ ...this.parts.keys() ].filter( ( k ) => ! this._plans.has( k ) ); }

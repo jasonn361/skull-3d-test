@@ -816,7 +816,7 @@ export async function runApartCases( app, h ) {
     //    third, two thirds and the whole rail gains no pair more than 3 % of its points;
     //  - what stood in the way moved along the way out, all of it by one offset.
     // On the page such a part, selected and spread, shows its arrow, and the rail calls answer.
-    // A mirrored pair takes mirrored ways (one pair may differ: the two sides are not exact copies).
+    // A mirrored pair spreads as mirror images: the same rails mirrored, every part's offset mirrored (the near side takes its twin's plan in the mirror).
     {
       const Wd = v._world();
       const boxed = [], rows = {}, wrong = [], enclosed = [];
@@ -848,9 +848,12 @@ export async function runApartCases( app, h ) {
       const pairs = [ ...Wd.twin ].filter( ( [ a, b ] ) => a < b ), uneven = [];
       for ( const [ a, b ] of pairs ) {
         const pa = planOf( a ).plan, pb = planOf( b ).plan;
-        if ( ! pa.way || pa.way.given || ! pa.rails.length || ! pb.rails.length ) continue;
-        const da = pa.rails[ 0 ].dir, db = Wd.mirror( pb.rails[ 0 ].dir );
-        if ( Math.hypot( da[ 0 ] - db[ 0 ], da[ 1 ] - db[ 1 ], da[ 2 ] - db[ 2 ] ) > 1e-6 ) uneven.push( a );
+        // the rails, and every part's offset: the twin's, mirrored (a part on the midline its own)
+        const gap3 = ( x, y ) => Math.hypot( x[ 0 ] - y[ 0 ], x[ 1 ] - y[ 1 ], x[ 2 ] - y[ 2 ] );
+        if ( pa.rails.length !== pb.rails.length || pa.rails.some( ( r, i ) => gap3( r.dir, Wd.mirror( pb.rails[ i ].dir ) ) > 1e-6 || Math.abs( r.len - pb.rails[ i ].len ) > 1e-6 ) ) { uneven.push( a + ' rails' ); continue; }
+        const tw = ( k ) => Wd.twin.get( k ) || k;
+        const keys = new Set( [ ...pa.to.keys(), ...[ ...pb.to.keys() ].map( tw ) ] );
+        for ( const k of keys ) { const x = pa.to.get( k ) || [ 0, 0, 0 ], y = pb.to.get( tw( k ) ); if ( gap3( x, y ? Wd.mirror( y ) : [ 0, 0, 0 ] ) > 1e-6 ) { uneven.push( a + ' ' + k ); break; } }
       }
       // on the page
       const shown = () => [ ...document.querySelectorAll( '#rails .rail-arrow' ) ].filter( ( b ) => ! b.hidden ).length;
@@ -868,8 +871,8 @@ export async function runApartCases( app, h ) {
         page = { id, n, arrows, state: v.railState, stepped, third: Math.abs( t1 - len / 3 ) < 1e-9, moved, to, end: end === len, home, ident: ident( id ) };
       }
       o.wayOut = { level: v.level, boxed, enclosed, probe, hadToMove, rows, wrong: wrong.slice( 0, 12 ), pairs: pairs.length, uneven, page };
-      check( 'apart: every part has a way out: none is boxed in; an enclosed part (the sphenoid, the ethmoid, the vomer, a palatine and the others whose gap is widened) slides its whole rail with no pair gaining points inside each other (on the meshes), while with everything at home the same slide runs into its neighbours; what stood in the way moved along the way; on the page its arrow is shown and the rail calls answer; mirrored parts take mirrored ways (one pair may differ)',
-        ! boxed.length && ! wrong.length && ( ! allIds.includes( 'sphenoid_bone' ) || ( probe.length >= 4 && hadToMove >= probe.length - 2 ) ) && uneven.length <= 1
+      check( 'apart: every part has a way out: none is boxed in; an enclosed part (the sphenoid, the ethmoid, the vomer, a palatine and the others whose gap is widened) slides its whole rail with no pair gaining points inside each other (on the meshes), while with everything at home the same slide runs into its neighbours; what stood in the way moved along the way; on the page its arrow is shown and the rail calls answer; mirrored parts spread as exact mirror images (rails and every offset)',
+        ! boxed.length && ! wrong.length && ( ! allIds.includes( 'sphenoid_bone' ) || ( probe.length >= 4 && hadToMove >= probe.length - 2 ) ) && ! uneven.length
         && ( ! page || ( page.n >= 1 && page.arrows === page.n && page.stepped && page.third && page.moved && page.to && page.end && page.home && page.ident && page.state.i === - 1 ) ), J( o.wayOut ).slice( 0, 2400 ) );
       // the plans are kept: asked for again, the same plan comes back; a changed rule makes them anew
       {
