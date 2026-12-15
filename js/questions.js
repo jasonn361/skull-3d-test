@@ -533,6 +533,8 @@ export class Engine {
       return { valid: true, ok, right: q.right.slice(), touched: null, why: null };
     }
     if ( q.kind === 'point_it' ) {
+      // "I don't know, show me": counted as not known, the right place shown
+      if ( r.show === true ) return { valid: true, ok: false, right: [ q.item ], touched: null, why: null, shown: true };
       const t = isPlain( r.tap ) ? r.tap : null;
       if ( ! t || typeof t.part !== 'string' || ! t.part ) return no;
       const part = t.part.replace( /_r$/, '' );

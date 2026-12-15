@@ -111,6 +111,8 @@ body.reviewing #hint { display: none; }
 .rv-misses li { padding: 8px 0; border-top: 1px solid var(--line); }
 .rv-misses p { margin: 2px 0; }
 .rv-miss-a { color: var(--muted); }
+.rv-miss-said { color: var(--muted); font-style: italic; }
+.rv-dunno { margin-top: 8px; }
 @media (forced-colors: active) { .rv-option.chosen { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 
 /* true/false and "choose all" (2026-12-15) */

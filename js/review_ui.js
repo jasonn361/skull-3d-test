@@ -11,6 +11,15 @@ export function el( tag, className, text ) {
   if ( text != null && text !== '' ) node.textContent = text;
   return node;
 }
+// after an answer each option says what it was, for a screen reader (its colour alone says
+// nothing to one): right answer, her wrong pick, a right one she missed, or (exam) her pick
+function sayStates( list ) {
+  for ( const x of list.children ) {
+    const st = [ 'right', 'wrong', 'missed', 'chosen' ].find( ( c ) => x.classList.contains( c ) );
+    if ( st ) x.setAttribute( 'aria-label', x.textContent + ', ' + t( 'q_opt_' + st ) );
+  }
+}
+
 export function btn( text, className, run ) {
   const b = el( 'button', className, text );
   b.type = 'button';
@@ -138,12 +147,17 @@ export function questionView( view, ctx ) {
   const hide = exam && ctx.feedback === false;
   const verdictLine = ( ok ) => {
     if ( hide ) {
-      const r = el( 'p', 'rv-recorded', t( 'exam_recorded' ) );
+      const r = el( 'p', 'rv-recorded' );
       r.setAttribute( 'role', 'status' );
+      setTimeout( () => { r.textContent = t( 'exam_recorded' ); }, 60 );
       return r;
     }
-    const p = el( 'p', 'rv-verdict ' + ( ok ? 'ok' : 'no' ), t( ok ? 'q_right' : 'q_wrong' ) );
+    // made empty, its words added a moment later: a status that has its words when it appears is
+    // often not read out by a screen reader (F58)
+    const p = el( 'p', 'rv-verdict ' + ( ok ? 'ok' : 'no' ) );
     p.setAttribute( 'role', 'status' );
+    p.dataset.say = t( ok ? 'q_right' : 'q_wrong' );
+    setTimeout( () => { p.textContent = p.dataset.say; }, 60 );
     return p;
   };
   const skip = exam ? btn( t( 'exam_skip' ), 'rv-btn rv-skip', () => ctx.onNext() ) : null;
@@ -156,6 +170,7 @@ export function questionView( view, ctx ) {
       if ( v.right.includes( x.dataset.key ) ) x.classList.add( 'right' );
       else if ( x.dataset.key === key ) x.classList.add( 'wrong' );
     }
+    sayStates( list );
   };
 
   if ( view.kind === 'reveal' ) {
@@ -256,10 +271,25 @@ export function questionView( view, ctx ) {
     box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } ) ) );
     const hint = el( 'p', 'rv-note rv-tap-hint', t( 'q_tap_hint' ) );
     box.append( hint );
+    // she may not know where it is: the place is shown and it counts as not known (F55)
+    let gaveUp = false;
+    const dunno = btn( t( 'q_tap_dunno' ), 'rv-btn rv-dunno', () => {
+      if ( gaveUp ) return;
+      const v = ctx.answer( { show: true } );
+      if ( ! v.valid ) return;
+      gaveUp = true;
+      hint.remove(); dunno.remove();
+      after.append( verdictLine( false ) );
+      if ( hide ) { finish(); return; }
+      ctx.onRight && ctx.onRight();
+      finish();
+    } );
+    box.append( dunno );
     box.tapAnswer = ( tap ) => {
+      if ( gaveUp ) return true;
       const v = ctx.answer( { tap } );
       if ( ! v.valid ) return false;
-      hint.remove();
+      hint.remove(); dunno.remove();
       after.append( verdictLine( v.ok ) );
       if ( hide ) { finish(); return true; }
       if ( ! v.ok && v.touched && nameOf( engine.names( v.touched ) ) ) after.append( el( 'p', 'rv-fact', fill( t( 'q_touched' ), { name: nameOf( engine.names( v.touched ) ) } ) ) );
@@ -284,6 +314,7 @@ export function questionView( view, ctx ) {
           if ( x.dataset.key === String( v.claimTrue ) ) x.classList.add( 'right' );
           else if ( mine ) x.classList.add( 'wrong' );
         }
+        sayStates( list );
         after.append( verdictLine( v.ok ) );
         if ( hide ) { finish(); return; }
         const rightName = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' );
@@ -324,6 +355,7 @@ export function questionView( view, ctx ) {
         else if ( on ) x.classList.add( 'wrong' );
         else if ( right ) x.classList.add( 'missed' );
       }
+      if ( ! hide ) sayStates( list );
       after.append( verdictLine( v.ok ) );
       if ( hide ) { finish(); return; }
       if ( ! v.ok ) after.append( el( 'p', 'rv-answer', v.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) ) );

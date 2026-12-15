@@ -57,6 +57,8 @@ body {
   touch-action: none; outline: none; cursor: grab;
 }
 #view:active { cursor: grabbing; }
+/* keyboard users see where focus is (a tap or click draws no ring) */
+#view:focus-visible { outline: 3px solid var(--accent, #ff5a1f); outline-offset: -3px; }
 .muted { color: var(--muted); }
 [hidden] { display: none !important; }
 /* developer items (triangle count, speed test) only with ?dev=1 */

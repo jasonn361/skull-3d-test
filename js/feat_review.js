@@ -25,6 +25,27 @@ export async function prepareFeature( section ) {
   };
 }
 
+// Replaces a container's content and keeps keyboard focus inside it (F56, F57). Focus that was in
+// the old content (now gone) goes to the same control drawn again (same id or same text), else to
+// the new content's score or question (made focusable, read first by a screen reader), else to its
+// first button. Focus that was elsewhere stays there (a tap on the model is never pulled away),
+// unless focusNext is set (the panel just opened).
+let focusNext = false;
+function swap( root, ...nodes ) {
+  const was = document.activeElement;
+  const had = focusNext || ( was && was !== document.body && root.contains( was ) );
+  const wasId = was && was.id, wasText = was && was.tagName === 'BUTTON' ? was.textContent : null;
+  focusNext = false;
+  root.replaceChildren( ...nodes );
+  if ( ! had || ( document.activeElement && root.contains( document.activeElement ) ) ) return;
+  let to = wasId ? root.querySelector( '#' + CSS.escape( wasId ) ) : null;
+  if ( ! to && wasText ) to = [ ...root.querySelectorAll( 'button' ) ].find( ( b ) => b.textContent === wasText && ! b.hidden && ! b.disabled ) || null;
+  if ( ! to ) to = root.querySelector( '.rv-score, .rv-prompt, h2, h3, .rv-note' );
+  if ( to && ! to.matches( 'button, input, select, textarea, a[href], [tabindex]' ) ) to.tabIndex = -1;
+  if ( ! to ) to = root.querySelector( 'button:not([hidden]):not([disabled])' );
+  if ( to ) to.focus( { preventScroll: true } );
+}
+
 class ReviewFeature {
   constructor( app, host, section ) {
     this.app = app;
@@ -190,6 +211,7 @@ class ReviewFeature {
     this.button.setAttribute( 'aria-expanded', 'true' );
     this.app.closeMenus?.();
     this.seq = null;
+    focusNext = true;
     this.renderStart();
     // kept events are written and another tab's answers read; the page never waits for it (note 6)
     this.store.flush().then( () => { if ( this.open && ! this.seq && ! this.result ) this.renderStart(); this.refreshDot(); }, () => {} );
@@ -217,7 +239,7 @@ class ReviewFeature {
     this.unmark();
     let plan = null;
     try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
-    this.body.replaceChildren( startPage( {
+    swap( this.body, startPage( {
       plan, mode: this.runner.mode, notSaved: this.status().notSaved,
       onMode: ( m ) => { this.runner.setMode( m ); this.saved.mode = m; this.writeSettings(); this.renderStart(); },
       typeName: this.saved.typeName,
@@ -249,7 +271,7 @@ class ReviewFeature {
   }
   showResult() {
     const r = this.result;
-    this.body.replaceChildren( examResult( {
+    swap( this.body, examResult( {
       engine: this.engine, rows: r.rows, timeUp: r.timeUp,
       onAgain: () => { this.result = null; this.beginExam(); },
       onBack: () => this.renderStart(),
@@ -317,7 +339,7 @@ class ReviewFeature {
           const line = document.getElementById( 'rv-live' );
           if ( line ) line.textContent = fill( t( 'q_live' ), { right: live.right, n: live.n } );
         }
-        if ( exam && v.valid && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: v } );
+        if ( exam && v.valid && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: v, resp } );
         return v;
       },
       onNext: () => {
@@ -336,8 +358,8 @@ class ReviewFeature {
     // between two questions the old paint is not rebuilt away first (a whole bone's regions, the
     // most costly step on an old iPad): the next question paints over it, or it is cleared after
     this.unmark( true );
-    if ( exam ) this.body.replaceChildren( examHead( { left: exam.ends - Date.now(), onFinish: () => this.finishExam( false ) } ), node );
-    else this.body.replaceChildren( node );
+    if ( exam ) swap( this.body, examHead( { left: exam.ends - Date.now(), onFinish: () => this.finishExam( false ) } ), node );
+    else swap( this.body, node );
     this.body.scrollTop = 0;
     this.mark( view );
     if ( this.stalePaint && ! this.painted ) this.clearPaint();
@@ -355,7 +377,7 @@ class ReviewFeature {
     // the day's score first, then when she is next due
     if ( this.live && this.live.n ) box.append( el( 'p', 'rv-score', fill( t( 'q_live' ), { right: this.live.right, n: this.live.n } ) ) );
     box.append( el( 'p', 'rv-done', doneLine( plan ) ) );
-    this.body.replaceChildren( box );
+    swap( this.body, box );
     this.syncStorageLine();
     this.refreshDot();
   }
@@ -530,7 +552,7 @@ class ReviewFeature {
     }
     if ( ! this.open ) this.unmark();
     const id = this.cardId( context );
-    if ( ! this.engine || ! id ) { panel.replaceChildren(); return; }
+    if ( ! this.engine || ! id ) { swap( panel ); return; }
     if ( this.tabCard !== id || ! this.tabSeq ) { this.tabCard = id; this.tabSeq = this.runner.tab( id ); }
     this.drawTab( panel );
   }
@@ -542,7 +564,7 @@ class ReviewFeature {
       const box = el( 'div', 'rv-tab-end' );
       box.append( el( 'p', 'rv-note', t( seq.total ? 'q_tab_done' : 'q_none' ) ) );
       if ( seq.total ) box.append( btn( t( 'q_again' ), 'rv-btn', () => { this.tabSeq = this.runner.tab( this.tabCard ); this.drawTab( panel ); } ) );
-      panel.replaceChildren( box );
+      swap( panel, box );
       return;
     }
     if ( ! this.open ) {
@@ -555,7 +577,7 @@ class ReviewFeature {
     // again it would take a second answer the engine ignores
     const kept = this.tabNode;
     if ( kept && kept.seq === seq && kept.view === view && seq._cur && seq._cur.verdict ) {
-      panel.replaceChildren( kept.node );
+      swap( panel, kept.node );
       this.syncStorageLine();
       return;
     }
@@ -568,7 +590,7 @@ class ReviewFeature {
       onRight: () => this.showRight( view ),
     } );
     this.tabNode = { seq, view, node };
-    panel.replaceChildren( node );
+    swap( panel, node );
     this.waitTap( node );
     this.syncStorageLine();
   }

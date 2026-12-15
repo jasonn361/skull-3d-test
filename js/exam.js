@@ -129,6 +129,20 @@ function answerLine( engine, view, verdict ) {
   return right.map( ( k ) => ( view.template === 'number' ? k : nameOf( engine.names( k ) ) || k ) ).join( ', ' );
 }
 
+// What she answered, in words (F60): null when she gave none
+function saidLine( engine, view, verdict, resp ) {
+  if ( ! verdict || ! resp || typeof resp !== 'object' ) return null;
+  const nm = ( k ) => nameOf( engine.names( k ) ) || k;
+  let what = null;
+  if ( resp.show === true ) return t( 'exam_you_asked' );
+  if ( typeof resp.pick === 'boolean' ) what = t( resp.pick ? 'q_true' : 'q_false' );
+  else if ( typeof resp.pick === 'string' ) what = view.template === 'number' ? resp.pick : nm( resp.pick );
+  else if ( typeof resp.typed === 'string' ) what = resp.typed.trim();
+  else if ( Array.isArray( resp.picks ) ) what = resp.picks.map( nm ).join( ', ' );
+  else if ( resp.tap ) what = verdict.touched ? nm( verdict.touched ) : null;
+  return what ? t( 'exam_you_said' ) + ' ' + what : null;
+}
+
 // The end: the score, and every miss and unanswered question with its answer.
 // rows: [ { view, verdict or null } ] in the order asked; timeUp: the time ended it.
 export function examResult( { engine, rows, timeUp, onAgain, onBack } ) {
@@ -149,6 +163,8 @@ export function examResult( { engine, rows, timeUp, onAgain, onBack } ) {
       const a = el( 'p', 'rv-miss-a' );
       a.append( el( 'b', null, ( r.verdict ? '' : t( 'exam_unanswered' ) + ' · ' ) + t( 'exam_answer_was' ) + ' ' ), answerLine( engine, r.view, r.verdict ) );
       li.append( a );
+      const said = saidLine( engine, r.view, r.verdict, r.resp );
+      if ( said ) li.append( el( 'p', 'rv-miss-said', said ) );
       ul.append( li );
     }
     box.append( ul );

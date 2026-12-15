@@ -119,6 +119,7 @@ export async function runCases( app, { check, stage, out } ) {
     await until( () => vis( document.getElementById( 'review-start' ) ) );
     const panel = document.getElementById( 'review-panel' );
     check( 'review: the button opens the panel in the card\'s place', vis( panel ) && f.button.getAttribute( 'aria-expanded' ) === 'true' );
+    check( 'review: opening the panel moves keyboard focus into it', panel.contains( document.activeElement ), document.activeElement && ( document.activeElement.id || document.activeElement.className ) );
     check( 'review: the start line says what is due and what is new', panel.querySelector( '.rv-today' )?.textContent.includes( '10' ) );
     check( 'review: the mode switch shows names only by default', panel.querySelector( '.rv-seg-btn[data-mode="names"]' )?.getAttribute( 'aria-pressed' ) === 'true' );
     click( document.getElementById( 'review-start' ) );
@@ -150,19 +151,38 @@ export async function runCases( app, { check, stage, out } ) {
     click( document.getElementById( 'review-start' ) );
     let n2 = 0;
     const kinds2 = new Set();
+    let dunno = null, focusLost = 0;
     for ( let i = 0; i < 40 && f.seq; i ++ ) {
       const q = panel.querySelector( '.rv-q' );
       if ( ! q ) break;
       kinds2.add( q.dataset.kind );
       if ( q.dataset.kind === 'fill' ) q.querySelector( '.rv-show' ).click();
+      else if ( q.dataset.kind === 'point_it' && ! dunno ) {
+        // "I don't know, show me" (F55): counted wrong, the place shown, Next offered
+        const b = q.querySelector( '.rv-dunno' );
+        dunno = { button: !! b };
+        if ( b ) {
+          b.click();
+          await wait( 100 );
+          const vd = q.querySelector( '.rv-verdict' );
+          dunno.verdict = vd && vd.className; dunno.text = vd && vd.textContent; dunno.gone = ! q.querySelector( '.rv-dunno' );
+          dunno.wrong = f.seq && f.seq._cur && f.seq._cur.verdict ? f.seq._cur.verdict.ok === false : null;
+        }
+      }
       else answerBox( q );
       n2 ++;
       const next = q.querySelector( '.rv-next' );
       if ( next.hidden ) break;
+      // a keyboard user presses Next: focus stays in the panel, on the next question (F56)
+      next.focus();
       next.click();
       await wait( 20 );
+      if ( f.seq && ! panel.contains( document.activeElement ) ) focusLost ++;
     }
-    res.day2 = { n2, kinds: [ ...kinds2 ] };
+    res.day2 = { n2, kinds: [ ...kinds2 ], dunno, focusLost };
+    check( 'review: "I don\'t know, show me" on a tap-it question counts as wrong and shows the answer',
+      !! dunno && dunno.button && /\bno\b/.test( dunno.verdict || '' ) && dunno.text === t( 'q_wrong' ) && dunno.gone && dunno.wrong === true, JSON.stringify( dunno ) );
+    check( 'review: keyboard focus stays in the panel from one question to the next', focusLost === 0, focusLost );
     check( 'review: day 2: twenty questions in more than one kind', n2 === 20 && kinds2.size > 1, JSON.stringify( res.day2 ) );
     await f.refreshDot();
     check( 'review: day 2 done: the dot goes', f.dot.hidden === true );
