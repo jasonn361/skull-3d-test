@@ -476,6 +476,10 @@ const SECTION_TEXT = {
   label_tag_go: {"vi": "Mốc số {n}: xem trên mô hình 3D", "en": "Landmark {n}: show on the 3D model"},
   label_tag_go_short: {"vi": "Xem trên mô hình 3D", "en": "Show on the 3D model"},
   add_pic: {"vi": "Hình phần này", "en": "Picture of this part"},
+  // pictures in notes, 2026-12-15 (his ask): the vi text is a draft for the Vietnamese reader (brief 13)
+  add_view_pic: {"vi": "Ảnh khung nhìn 3D", "en": "Picture of the 3D view"},
+  add_photo: {"vi": "Chụp ảnh hoặc chọn ảnh", "en": "Take or choose a photo"},
+  np_photo_failed: {"vi": "Không mở được ảnh này.", "en": "This photo could not be opened."},
   np_pic_full: {"vi": "Trang đã có đủ 3 hình", "en": "This page has 3 pictures already"},
   np_pic_max: {"vi": "Mỗi trang tối đa {n} hình", "en": "At most {n} pictures a page"},
   np_pic_failed: {"vi": "Chưa thêm được hình. Thử lại sau.", "en": "The picture could not be added. Try again later."},

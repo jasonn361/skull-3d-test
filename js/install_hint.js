@@ -193,6 +193,7 @@ const CSS = `
   background: var(--on-bg); color: var(--on-text); font: inherit; font-weight: 600; cursor: pointer; }
 #install-hint .ih-install { background: #6EC1FF; color: #10202c; }
 body:has(#install-hint) #hint { visibility: hidden; }
+html.np-open #install-hint { display: none; }
 #install-hint:has(~ #notice:not([hidden])), #notice:not([hidden]) ~ #install-hint { display: none; }
 @media (forced-colors: active) { #install-hint .ih-ok, #install-hint .ih-pic { border: 1px solid ButtonText; } }
 `;
@@ -241,6 +242,7 @@ export function startInstallHint( { win = window, storage, now = Date.now(), on 
   win.setTimeout( () => {
     const n = win.document.getElementById( 'notice' );
     if ( n && ! n.hidden ) return; // another notice is up: the hint waits for the next visit
+    if ( win.document.documentElement.classList.contains( 'np-open' ) ) return; // a note page is open: next visit
     writeState( storage, { day: today( now ) } );
     showHint( { win, storage } );
   }, delay );

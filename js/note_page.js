@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { Ink, PALETTE, TAPE, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
-import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, shownDeleted } from './notes_store.js';
+import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { t, fill, nameOf } from './i18n.js';
 import { notice } from './ui.js';
@@ -138,6 +138,8 @@ const ICONS = {
   next: '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
   label: '<rect x="4" y="4.5" width="7" height="15" rx="1.5"/><path d="M14 8h6M14 12h6M14 16h6"/>',
   image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5l5-4.5 3.5 3 3-2.5 4.5 4"/>',
+  camera: '<path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/>',
+  view: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M12 8l4 2.2v4.6L12 17l-4-2.2v-4.6zM12 12.4l4-2.2M12 12.4L8 10.2M12 12.4V17"/>',
 };
 export function icon( name, size = 22 ) {
   const s = el( 'span', 'n-ico' );
@@ -1957,13 +1959,23 @@ class NotePage {
     const v = this.app.viewer;
     return ! this.o.retired && ! this.label && ! this.headless && !! v && !! v.parts && v.parts.has( this.page.part ) && canTakeStill( this.app );
   }
-  async addPicture() {
+  // 2026-12-15 (his ask "In notes allow users to take pictures"): besides the part, the whole 3D view as
+  // she has it posed (kind 'view'), and a photo from the camera or the photo library (addPhoto)
+  canAddView() {
+    return ! this.o.retired && ! this.label && ! this.headless && canTakeStill( this.app );
+  }
+  canAddPhoto() {
+    return ! this.o.retired && ! this.label && ! this.headless;
+  }
+  async addPicture( kind = 'part', given = null ) {
     this.closePopup();
     if ( this.edit ) this.endEdit();
     this.cancelShape();
     if ( this.picCount() >= PIC_PER_PAGE ) { notice( fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
-    let shot = null;
-    try { shot = partPicture( this.app, this.page.part, this.viewSize ); } catch ( e ) { shot = null; }
+    let shot = given;
+    if ( ! shot ) {
+      try { shot = kind === 'view' ? viewPicture( this.app, this.viewSize ) : partPicture( this.app, this.page.part, this.viewSize ); } catch ( e ) { shot = null; }
+    }
     if ( ! shot ) { notice( t( 'np_pic_failed' ), 3500 ); return false; }
     if ( this.picBusy ) return false;
     this.picBusy = true;
@@ -1995,6 +2007,29 @@ class NotePage {
     this.syncTools();
     return true;
   }
+  // a photo: the system's own chooser (on the iPad: Take Photo, Photo Library or Choose File)
+  addPhoto() {
+    this.closePopup();
+    if ( this.picCount() >= PIC_PER_PAGE ) { notice( fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    const input = document.createElement( 'input' );
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.id = 'np-photo-input';
+    input.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+    input.addEventListener( 'change', async () => {
+      const f = input.files && input.files[ 0 ];
+      input.remove();
+      if ( ! f || this.closed ) return;
+      let shot = null;
+      try { shot = await photoPicture( f ); } catch ( e ) { shot = null; }
+      if ( this.closed ) return;
+      if ( ! shot ) { notice( t( 'np_photo_failed' ), 4000 ); return; }
+      await this.addPicture( 'photo', shot );
+    } );
+    document.body.append( input );
+    input.click();
+    return true;
+  }
   drawPic( b ) {
     if ( ! b.el ) {
       b.el = el( 'div', 'np-box np-pic' );
@@ -2002,7 +2037,9 @@ class NotePage {
       img.alt = t( 'np_pic_alt' );
       img.draggable = false;
       b.el.append( img );
-      this.boxLayer.insertBefore( b.el, this.boxLayer.firstChild );
+      // pictures stay under the text; a newer picture lies on top of the older ones
+      const pics = this.boxLayer.querySelectorAll( ':scope > .np-pic' ), last = pics[ pics.length - 1 ];
+      this.boxLayer.insertBefore( b.el, last ? last.nextSibling : this.boxLayer.firstChild );
     }
     b.el.dataset.box = b.hlc;
     b.el.hidden = false;
@@ -2442,6 +2479,18 @@ class NotePage {
       pr.id = 'np-add-pic';
       if ( full ) pr.setAttribute( 'aria-disabled', 'true' );
     }
+    if ( this.canAddView() ) {
+      const full = this.picCount() >= PIC_PER_PAGE;
+      const vr = this.menuRow( menu, full ? 'np_pic_full' : 'add_view_pic', 'view', () => { if ( ! full ) this.addPicture( 'view' ); } );
+      vr.id = 'np-add-view';
+      if ( full ) vr.setAttribute( 'aria-disabled', 'true' );
+    }
+    if ( this.canAddPhoto() ) {
+      const full = this.picCount() >= PIC_PER_PAGE;
+      const fr = this.menuRow( menu, full ? 'np_pic_full' : 'add_photo', 'camera', () => { if ( ! full ) this.addPhoto(); } );
+      fr.id = 'np-add-photo';
+      if ( full ) fr.setAttribute( 'aria-disabled', 'true' );
+    }
     this.menuRow( menu, 'add_leader', 'leader', () => this.startShape( 'leader' ) ).dataset.shape = 'leader';
     const shapes = el( 'div', 'np-shapes' );
     shapes.setAttribute( 'role', 'group' );
@@ -2663,6 +2712,101 @@ export function partPicture( app, partId, size = null ) {
   if ( ! url || url.indexOf( 'data:image/jpeg' ) !== 0 ) return null;
   const jpeg = dataUrlBytes( url );
   return { jpeg, w: Math.round( pw * Math.min( PIC_RATIO, 2048 / Math.max( pw, ph ) ) ), h: Math.round( ph * Math.min( PIC_RATIO, 2048 / Math.max( pw, ph ) ) ) };
+}
+// a JPEG of at most PIC_MAX_BYTES from a canvas: lower quality first, then smaller
+function canvasJpeg( c ) {
+  let src = c;
+  for ( let round = 0; round < 6; round ++ ) {
+    for ( const q of [ 0.85, 0.75, 0.65 ] ) {
+      const url = src.toDataURL( 'image/jpeg', q );
+      if ( url.indexOf( 'data:image/jpeg' ) !== 0 ) return null;
+      const jpeg = dataUrlBytes( url );
+      if ( jpeg.length <= PIC_MAX_BYTES ) return { jpeg, w: src.width, h: src.height };
+    }
+    const n = document.createElement( 'canvas' );
+    n.width = Math.max( 24, Math.round( src.width * 0.8 ) ); n.height = Math.max( 24, Math.round( src.height * 0.8 ) );
+    n.getContext( '2d' ).drawImage( src, 0, 0, n.width, n.height );
+    if ( src !== c ) { src.width = 1; src.height = 1; }
+    src = n;
+  }
+  return null;
+}
+// 2026-12-15: the whole 3D view as she has it now (her angle, hidden parts, spread), on a light ground
+const VIEW_LONG = 1280;
+export function viewPicture( app, size = null ) {
+  const v = app.viewer;
+  const w = size ? size.w : v && v.width, h = size ? size.h : v && v.height;
+  if ( ! v || ! canTakeStill( app ) || ! ( w > 8 && h > 8 ) ) return null;
+  // cut to what is on screen (every shown part's box, with a margin), so the bones fill the picture
+  const cam = v.camera.clone();
+  cam.aspect = w / h; cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+  const q = new THREE.Vector3();
+  let u0 = Infinity, v0 = Infinity, u1 = - Infinity, v1 = - Infinity;
+  for ( const P of ( v.parts ? v.parts.values() : [] ) ) {
+    const mesh = P && P.mesh;
+    if ( ! mesh || P.hidden || ! mesh.visible ) continue;
+    let o = mesh, shown = true;
+    while ( o ) { if ( o.visible === false ) { shown = false; break; } o = o.parent; }
+    if ( ! shown ) continue;
+    const g = mesh.geometry;
+    if ( ! g ) continue;
+    if ( ! g.boundingBox ) g.computeBoundingBox();
+    mesh.updateWorldMatrix( true, false );
+    const bb = g.boundingBox;
+    for ( const x of [ bb.min.x, bb.max.x ] ) for ( const y of [ bb.min.y, bb.max.y ] ) for ( const z of [ bb.min.z, bb.max.z ] ) {
+      const c = q.set( x, y, z ).applyMatrix4( mesh.matrixWorld ).project( cam );
+      if ( ! ( Number.isFinite( c.z ) && Math.abs( c.z ) <= 1 ) ) continue;
+      const u = ( c.x + 1 ) / 2, vv = ( 1 - c.y ) / 2;
+      u0 = Math.min( u0, u ); u1 = Math.max( u1, u ); v0 = Math.min( v0, vv ); v1 = Math.max( v1, vv );
+    }
+  }
+  let crop = null;
+  if ( u1 > u0 && v1 > v0 ) {
+    const mu = ( u1 - u0 ) * 0.06, mv = ( v1 - v0 ) * 0.06;
+    u0 = Math.max( 0, u0 - mu ); u1 = Math.min( 1, u1 + mu ); v0 = Math.max( 0, v0 - mv ); v1 = Math.min( 1, v1 + mv );
+    const cw = ( u1 - u0 ) * w, ch = ( v1 - v0 ) * h;
+    if ( cw > 24 && ch > 24 && ch / cw > 0.06 && ch / cw < 16 && ( u1 - u0 ) * ( v1 - v0 ) < 0.9 ) {
+      const kk = VIEW_LONG / 1.5 / Math.max( cw, ch );
+      crop = { crop: [ u0, v0, u1, v1 ], w: Math.max( 24, Math.round( cw * kk ) ), h: Math.max( 24, Math.round( ch * kk ) ), ratio: 1.5 };
+    }
+  }
+  let out = null;
+  takeStill( app, { w, h }, ( view ) => {
+    const k = Math.min( 1, VIEW_LONG / Math.max( view.width, view.height ) );
+    const c = document.createElement( 'canvas' );
+    try {
+      c.width = Math.max( 24, Math.round( view.width * k ) ); c.height = Math.max( 24, Math.round( view.height * k ) );
+      const x = c.getContext( '2d' ), gr = x.createLinearGradient( 0, 0, 0, c.height );
+      gr.addColorStop( 0, '#eef1f6' ); gr.addColorStop( 1, '#dde3ec' );
+      x.fillStyle = gr; x.fillRect( 0, 0, c.width, c.height );
+      x.drawImage( view, 0, 0, view.width, view.height, 0, 0, c.width, c.height );
+      out = canvasJpeg( c );
+      return 'data:image/jpeg;base64,';
+    } finally { c.width = 1; c.height = 1; }
+  }, crop );
+  return out;
+}
+// 2026-12-15: a photo from the camera or the library, made a JPEG no longer than PHOTO_LONG on its long side
+const PHOTO_LONG = 1600;
+export async function photoPicture( file ) {
+  if ( ! file || ! /^image\//.test( file.type || 'image/' ) ) return null;
+  const url = URL.createObjectURL( file );
+  const img = new Image();
+  try {
+    img.src = url;
+    if ( img.decode ) await img.decode(); else await new Promise( ( ok, no ) => { img.onload = ok; img.onerror = no; } );
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if ( ! ( iw > 8 && ih > 8 ) || ih / iw > 16 || iw / ih > 16 ) return null;
+    const k = Math.min( 1, PHOTO_LONG / Math.max( iw, ih ) );
+    const c = document.createElement( 'canvas' );
+    c.width = Math.max( 24, Math.round( iw * k ) ); c.height = Math.max( 24, Math.round( ih * k ) );
+    const x = c.getContext( '2d' );
+    x.fillStyle = '#ffffff'; x.fillRect( 0, 0, c.width, c.height ); // a see-through picture on white
+    x.drawImage( img, 0, 0, c.width, c.height );
+    const r = canvasJpeg( c );
+    c.width = 1; c.height = 1;
+    return r;
+  } finally { URL.revokeObjectURL( url ); }
 }
 // the pictures of a page's boxes, read and decoded (for a picture of the page): id -> image
 export async function picImages( notes, boxes ) {

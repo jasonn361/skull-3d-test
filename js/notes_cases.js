@@ -3,7 +3,8 @@
 // database), and put the page back as they found it: the cases after them expect no card change.
 import { fill, getLang, t, textIn } from './i18n.js';
 import { notice } from './ui.js';
-import { openPage, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R } from './note_page.js';
+import { openPage, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R, viewPicture, photoPicture } from './note_page.js';
+import { PIC_MAX_BYTES } from './notes_store.js';
 import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
 import { checkStroke, checkHeader, shownStrokes, checkBox } from './notes_store.js';
 import { packPage, unpackPage } from './notes_pack.js';
@@ -602,6 +603,23 @@ export async function runCases( app, { check, stage, out } ) {
         pg.b.add.click();
         const row = $( 'np-add-pic' );
         test( 'Thêm offers "Picture of this part" first, 44 px tall', !! row && row.textContent.indexOf( t( 'add_pic' ) ) >= 0 && row.offsetHeight >= 44 && row.getAttribute( 'aria-disabled' ) !== 'true' );
+        // 2026-12-15: the whole 3D view as posed, and a photo from the camera or the library
+        const rv = $( 'np-add-view' ), rp = $( 'np-add-photo' );
+        test( 'Thêm also offers "Picture of the 3D view" and "Take or choose a photo", 44 px tall', !! rv && !! rp && rv.textContent.indexOf( t( 'add_view_pic' ) ) >= 0 && rp.textContent.indexOf( t( 'add_photo' ) ) >= 0 && rv.offsetHeight >= 44 && rp.offsetHeight >= 44 );
+        const vp = viewPicture( app, pg.viewSize );
+        test( 'a picture of the 3D view is a JPEG within the size limit', !! vp && vp.jpeg[ 0 ] === 0xFF && vp.jpeg[ 1 ] === 0xD8 && vp.jpeg.length <= PIC_MAX_BYTES && vp.w > 24 && vp.h > 24, vp && { w: vp.w, h: vp.h, bytes: vp.jpeg.length } );
+        {
+          const c = document.createElement( 'canvas' );
+          c.width = 3000; c.height = 2000;
+          const x = c.getContext( '2d' );
+          for ( let i = 0; i < 3000; i += 5 ) { x.fillStyle = 'hsl(' + ( i % 360 ) + ',70%,' + ( 30 + ( i * 13 ) % 50 ) + '%)'; x.fillRect( i, 0, 5, 2000 ); }
+          const blob = await new Promise( ( ok ) => c.toBlob( ok, 'image/png' ) );
+          c.width = 1; c.height = 1;
+          const ph = blob && await photoPicture( new File( [ blob ], 'p.png', { type: 'image/png' } ) );
+          let bad = 'none';
+          try { bad = await photoPicture( new File( [ new Uint8Array( [ 1, 2, 3 ] ) ], 'x.jpg', { type: 'image/jpeg' } ) ); } catch ( e ) { bad = 'refused'; }
+          test( 'a big photo becomes a JPEG at most 1600 px long within the size limit; a broken file is refused', !! ph && Math.max( ph.w, ph.h ) <= 1600 && ph.jpeg.length <= PIC_MAX_BYTES && ph.jpeg[ 0 ] === 0xFF && ( bad === 'refused' || bad === null ), ph && { w: ph.w, h: ph.h, bytes: ph.jpeg.length, bad: String( bad ) } );
+        }
         row.click();
         await until( () => pics().length === 1 );
         await settle();
