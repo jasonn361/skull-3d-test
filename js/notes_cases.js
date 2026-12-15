@@ -595,6 +595,40 @@ export async function runCases( app, { check, stage, out } ) {
         press( '[data-tool="undo"]' );
         await settle();
       }
+      // -- brief 12 item 9: a picture of this part on the page (Thêm > Picture of this part)
+      if ( pg.canAddPic() ) {
+        const pics = () => [ ...pg.boxes.values() ].filter( ( b ) => b.pic );
+        const n0 = pg.boxes.size;
+        pg.b.add.click();
+        const row = $( 'np-add-pic' );
+        test( 'Thêm offers "Picture of this part" first, 44 px tall', !! row && row.textContent.indexOf( t( 'add_pic' ) ) >= 0 && row.offsetHeight >= 44 && row.getAttribute( 'aria-disabled' ) !== 'true' );
+        row.click();
+        await until( () => pics().length === 1 );
+        await settle();
+        const p1 = pics()[ 0 ];
+        const img = p1 && p1.el && p1.el.querySelector( 'img' );
+        await until( () => !! img && img.complete && img.naturalWidth > 0 );
+        const rd1 = await notes.readPage( pid );
+        const sp = rd1.boxes.find( ( b ) => b.pic );
+        const blob = sp && await notes.readBlob( sp.pic.id );
+        test( 'the picture is on the page, chosen, and stored (its box and its JPEG)', !! p1 && !! img && img.naturalWidth > 0 && !! document.querySelector( '.np-pic-sel' ) && !! sp && !! blob && blob.jpeg[ 0 ] === 0xFF && blob.jpeg[ 1 ] === 0xD8,
+          { w: p1 && p1.w, blob: !! blob } );
+        const grip = document.querySelector( '.np-pic-grip' ), del = document.querySelector( '.np-pic-del' );
+        test( 'its corner handle and its delete button are 44 px or more', !! grip && !! del && grip.getBoundingClientRect().width >= 44 && del.getBoundingClientRect().width >= 44 );
+        const w0 = p1.w;
+        grip.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'ArrowRight', bubbles: true } ) );
+        await settle();
+        test( 'the handle makes it bigger, keeping its shape', pics()[ 0 ].w > w0 && pics()[ 0 ].pic.ar === p1.pic.ar, [ w0, pics()[ 0 ].w ] );
+        press( '[data-tool="undo"]' );
+        await settle();
+        test( 'undo puts its size back', pics().length === 1 && pics()[ 0 ].w === w0 );
+        const holes = pg.ink.o.ruleHoles();
+        test( 'the page\'s rules leave the picture clear', ! pg.ruled || ( holes.length === 1 && holes[ 0 ][ 0 ] === pics()[ 0 ].x ) );
+        pg.choosePic( pics()[ 0 ] );
+        document.querySelector( '.np-pic-del' ).click();
+        await settle();
+        test( 'its delete button takes it away (the page as before)', pics().length === 0 && pg.boxes.size === n0 && ! document.querySelector( '.np-pic' ) && ( await notes.listBoxes( pid ) ).every( ( b ) => ! b.pic ) );
+      }
       // -- the pages chip: the page before, the page after
       const others = notes.pagesFor( partA ).filter( ( h ) => ! h.deleted && h.id !== pid ).length;
       $( 'np-place' ).click();

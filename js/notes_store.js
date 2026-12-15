@@ -124,9 +124,33 @@ export function strokeKey( pageKey, hlc ) { return 'stroke:' + pageIdOf( pageKey
 // marks (the same marks as erased strokes); a delete is a del mark alone.
 export function boxKey( pageKey, hlc ) { return 'box:' + pageIdOf( pageKey ) + ':' + hlc; }
 export const BOX_DIM = 10000;
+// brief 12 item 9: a picture on a note page is a box with pic: { id, ar } and no text: id names its
+// JPEG (one 'pic' record in blobs, written once before the box and never changed; a move or a resize is a
+// new box version with the same pic.id), ar its height over its width. An older version of the app
+// takes such a box for an empty text box and shows nothing of it.
+export const PIC_MAX_BYTES = 600000, PIC_MAX_PX = 2048, PIC_PER_PAGE = 3;
+export function picKey( pageKey, hlc ) { return 'pic:' + pageIdOf( pageKey ) + ':' + hlc; }
+export function okPicRef( p, pageKey ) {
+  if ( ! isPlain( p ) || typeof p.id !== 'string' || pageIdOf( pageKey ) === null ) return false;
+  const head = 'pic:' + pageIdOf( pageKey ) + ':';
+  return p.id.indexOf( head ) === 0 && isStamp( p.id.slice( head.length ) ) && typeof p.ar === 'number' && isFinite( p.ar ) && p.ar >= 0.05 && p.ar <= 20;
+}
+export function checkPic( r ) {
+  if ( ! isPlain( r ) || r.type !== 'pic' || ! okV( r.v ) || pageIdOf( r.page ) === null || ! isStamp( r.hlc ) || r.id !== picKey( r.page, r.hlc ) ) return false;
+  if ( ! isInt( r.w ) || ! isInt( r.h ) || r.w < 1 || r.h < 1 || r.w > PIC_MAX_PX || r.h > PIC_MAX_PX ) return false;
+  const j = r.jpeg;
+  return j instanceof Uint8Array && j.length >= 4 && j.length <= PIC_MAX_BYTES && j[ 0 ] === 0xFF && j[ 1 ] === 0xD8;
+}
+// a picture in a save file: { id, page, hlc, w, h, b64 }
+export function checkPicEntry( e ) {
+  if ( ! isPlain( e ) || typeof e.b64 !== 'string' ) return null;
+  const rec = { id: e.id, type: 'pic', v: 1, page: e.page, hlc: e.hlc, w: e.w, h: e.h, jpeg: fromB64( e.b64 ) };
+  return checkPic( rec ) ? rec : null;
+}
 export function checkBox( b ) {
   if ( ! isPlain( b ) || b.type !== 'box' || ! okV( b.v ) || pageIdOf( b.page ) === null || ! isStamp( b.hlc ) ) return false;
   if ( b.id !== boxKey( b.page, b.hlc ) || ! ( b.prev === null || isStamp( b.prev ) ) ) return false;
+  if ( b.pic !== undefined && ( ! okPicRef( b.pic, b.page ) || b.text !== '' ) ) return false;
   const num = ( x, lo ) => typeof x === 'number' && isFinite( x ) && x >= lo && x <= BOX_DIM;
   if ( ! num( b.x, 0 ) || ! num( b.y, 0 ) || ! num( b.w, 1 ) || typeof b.text !== 'string' ) return false;
   return isInt( b.colour ) && b.colour >= 0 && b.colour <= 255 && isInt( b.size ) && b.size >= 1 && b.size <= 255;
@@ -212,7 +236,12 @@ export function checkNotesPart( n ) {
   if ( ! Array.isArray( boxes ) ) return bad;
   const boxIds = new Set();
   for ( const b of boxes ) { if ( ! checkBox( b ) || boxIds.has( b.id ) ) return bad; boxIds.add( b.id ); }
-  return { ok: true, ink, boxes };
+  // brief 12 item 9: pictures (absent in older files: none)
+  const picList = n.pics === undefined ? [] : n.pics;
+  if ( ! Array.isArray( picList ) ) return bad;
+  const pics = [], picIds = new Set();
+  for ( const e of picList ) { const r = checkPicEntry( e ); if ( ! r || picIds.has( r.id ) ) return bad; picIds.add( r.id ); pics.push( r ); }
+  return { ok: true, ink, boxes, pics };
 }
 
 // ---- merges (4.6), pure
@@ -577,6 +606,7 @@ export class Notes {
     this._fixed = new Map(); // 'page:x' -> the page's fixed fields, as the page in memory has them
     this._strokes = new Map(); // 'page:x' -> Map( stroke id -> stroke ), pages opened or written this visit
     this._boxes = new Map(); // 'page:x' -> Map( box id -> box ), as _strokes (pass 6)
+    this._pics = new Map(); // picture id -> its record, the pictures written or read this visit (brief 12 item 9)
     this._device = null;
     this._diag = { id: 'diag:' + dev, v: 1, dev, since: null, c: {} };
     this._diagDirty = false;
@@ -913,7 +943,7 @@ export class Notes {
   // the box hlc is replaced by a new box (the fields given over the old box's)
   editBox( page, hlc, fields ) {
     const old = this._boxOf( page && page.id, hlc );
-    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size } : {}, fields || {} ) );
+    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic } : {}, fields || {} ) );
   }
   moveBox( page, hlc, x, y ) { return this.editBox( page, hlc, { x, y } ); }
   // a del mark on the box (restoreBox: the mark taken back); answers { marks, done }
@@ -930,6 +960,7 @@ export class Notes {
     const box = { id: boxKey( fixed.id, hlc ), type: 'box', v: 1, page: fixed.id, hlc, prev: isStamp( prev ) ? prev : null,
       x: clamp( f.x, 0, 0 ), y: clamp( f.y, 0, 0 ), w: clamp( f.w, 1, 300 ), text: String( f.text === undefined || f.text === null ? '' : f.text ).normalize( 'NFC' ),
       colour: int( f.colour, 0, 255, 0 ), size: int( f.size, 1, 255, 16 ) };
+    if ( okPicRef( f.pic, fixed.id ) ) { box.pic = { id: f.pic.id, ar: f.pic.ar }; box.text = ''; }
     const marks = box.prev ? [ { stroke: box.prev, del: true, hlc: this.stamp() } ] : [];
     return this._boxChange( fixed, box, marks );
   }
@@ -1001,6 +1032,24 @@ export class Notes {
   }
   // the still of a view page: written once, after the first stroke is stored; a failure is
   // counted and the still is made again when the page next opens (readPage's hasStill)
+  // brief 12 item 9: a picture's JPEG, before its box. p: { jpeg (Uint8Array), w, h } (pixels).
+  // Resolves { stored: true, id } once it is in the database (then addBox with pic: { id, ar }), or
+  // { stored: false, space } (nothing to add: the page says it was not saved). Never kept for a retry:
+  // a picture that did not go in is taken again by her.
+  async writePic( page, p ) {
+    const hlc = this.stamp(), fixed = this._fixPage( page, hlc );
+    const rec = { id: picKey( fixed.id, hlc ), type: 'pic', v: 1, page: fixed.id, hlc, w: p && p.w, h: p && p.h, jpeg: p && p.jpeg };
+    if ( ! checkPic( rec ) ) return { stored: false, space: false };
+    try {
+      await this._direct( 'pic', [ 'blobs' ], ( A ) => { A.put( 'blobs', rec ); A.done( {} ); } );
+    } catch ( e ) {
+      this._bump( isQuota( e ) ? 'space' : 'pic_fail' );
+      return { stored: false, space: isQuota( e ) };
+    }
+    this._pics.set( rec.id, rec );
+    this._stale();
+    return { stored: true, id: rec.id };
+  }
   writeStill( pageId, still ) {
     const s = Object.assign( { id: 'still:' + pageIdOf( pageId ), type: 'still', v: 1, page: pageId }, still );
     return this._direct( 'still', [ 'blobs' ], ( A ) => { A.put( 'blobs', s ); A.done( {} ); } )
@@ -1665,12 +1714,17 @@ export class Notes {
   // a stored still or thumbnail record ('still:<page id>' or 'thumb:<page id>'), or null (absent,
   // another key, or the read failed or ran past its deadline); in the fallback, memory's copy
   async readBlob( key ) {
-    if ( typeof key !== 'string' || ! /^(still|thumb):/.test( key ) ) return null;
+    if ( typeof key !== 'string' || ! /^(still|thumb|pic):/.test( key ) ) return null;
     try {
       if ( ! this._fallback ) await this._ensureOpen( this._openMs );
       const r = await this._run( this._b, [ 'blobs' ], 'readonly', ( A ) => A.get( 'blobs', key, ( x ) => A.done( x ) ), this._openMs );
+      if ( key.indexOf( 'pic:' ) === 0 ) {
+        if ( checkPic( r ) ) { this._pics.set( r.id, r ); return r; }
+        if ( r !== undefined && r !== null ) this._bump( 'damaged' );
+        return this._pics.get( key ) || null;
+      }
       return isPlain( r ) ? r : null;
-    } catch ( e ) { return null; }
+    } catch ( e ) { return key.indexOf( 'pic:' ) === 0 ? this._pics.get( key ) || null : null; }
   }
   // the pages that have stored strokes but no valid header (damaged or never arrived): My notes
   // lists them under the retired parts as page_label, on a plain background (2.10, 4.8, 4.9)
@@ -1726,18 +1780,19 @@ export class Notes {
     if ( this._menu && this._menuBuild ) this.buildNotesPart();
   }
   async _buildInner() {
-    let got = { notes: [], pages: [], strokes: [], boxes: [], thumbs: [], diag: [] };
+    let got = { notes: [], pages: [], strokes: [], boxes: [], thumbs: [], pics: [], diag: [] };
     if ( ! this._fallback ) {
       // the database read, tried once more on a reopened connection; failing twice it throws, so
       // the save goes without the notes part (save_notes_left_out), never a part from memory
       // alone that could miss pages not opened in this visit (K13)
       const read = () => this._run( this._b, [ 'items', 'pages', 'blobs', 'meta' ], 'readonly', ( A ) => {
-          const out = { notes: [], pages: [], strokes: [], boxes: [], thumbs: [], diag: [] };
+          const out = { notes: [], pages: [], strokes: [], boxes: [], thumbs: [], pics: [], diag: [] };
           A.range( 'items', 'note:', ( r ) => { out.notes = r; } );
           A.range( 'pages', 'page:', ( r ) => { out.pages = r; } );
           A.range( 'blobs', 'stroke:', ( r ) => { out.strokes = r; } );
           A.range( 'blobs', 'box:', ( r ) => { out.boxes = r; } );
           A.range( 'blobs', 'thumb:', ( r ) => { out.thumbs = r; } );
+          A.range( 'blobs', 'pic:', ( r ) => { out.pics = r; } );
           A.range( 'meta', 'diag:', ( r ) => { out.diag = r; } );
           A.done( out );
         } );
@@ -1754,7 +1809,8 @@ export class Notes {
       // the fallback: memory alone (its backend holds everything of the visit)
       const d = this._b.data;
       got = { notes: [ ...d.items.values() ].filter( ( r ) => isPlain( r ) && String( r.id ).indexOf( 'note:' ) === 0 ), pages: [ ...d.pages.values() ],
-        strokes: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'stroke' ), boxes: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'box' ), thumbs: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'thumb' ), diag: [] };
+        strokes: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'stroke' ), boxes: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'box' ), thumbs: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'thumb' ),
+        pics: [ ...d.blobs.values() ].filter( ( r ) => isPlain( r ) && r.type === 'pic' ), diag: [] };
     }
     let left = 0;
     const notes = new Map();
@@ -1789,6 +1845,15 @@ export class Notes {
     for ( const b of got.boxes || [] ) { if ( checkBox( b ) ) boxMap.set( b.id, b ); else this._bump( 'damaged' ); }
     for ( const m of this._boxes.values() ) for ( const b of m.values() ) if ( checkBox( b ) && ! boxMap.has( b.id ) ) boxMap.set( b.id, b );
     const boxes = [ ...boxMap.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) );
+    // the pictures: every one stored (a deleted picture's box can come back), read back through its check
+    const picMap = new Map();
+    for ( const r of got.pics || [] ) { if ( checkPic( r ) ) picMap.set( r.id, r ); else this._bump( 'damaged' ); }
+    for ( const r of this._pics.values() ) if ( checkPic( r ) && ! picMap.has( r.id ) ) picMap.set( r.id, r );
+    const pics = [];
+    for ( const r of [ ...picMap.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) ) ) {
+      const e = { id: r.id, page: r.page, hlc: r.hlc, w: r.w, h: r.h, b64: toB64( r.jpeg ) };
+      if ( checkPicEntry( e ) ) pics.push( e ); else left ++;
+    }
     const thumbs = [];
     for ( const t of got.thumbs ) {
       const h = pages.get( t.page );
@@ -1805,7 +1870,7 @@ export class Notes {
     diags.set( mine.id, mine );
     const parts = [ '{"v":1,"dev":' + JSON.stringify( this.dev ) + ',"texts":' + JSON.stringify( texts ) + ',"pages":' + JSON.stringify( heads ) + ',"ink":[' ];
     inkParts.forEach( ( s, i ) => parts.push( ( i ? ',' : '' ) + s ) );
-    parts.push( '],"boxes":' + JSON.stringify( boxes ) + ',"thumbs":' + JSON.stringify( thumbs ) + ',"diag":' + JSON.stringify( [ ...diags.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) ) ) + '}' );
+    parts.push( '],"boxes":' + JSON.stringify( boxes ) + ',"thumbs":' + JSON.stringify( thumbs ) + ( pics.length ? ',"pics":' + JSON.stringify( pics ) : '' ) + ',"diag":' + JSON.stringify( [ ...diags.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) ) ) + '}' );
     // in the fallback the part holds only what this visit's memory has: the save says so (R13)
     return { parts, left, partial: !! this._fallback };
   }
@@ -1892,7 +1957,7 @@ export class Notes {
     const out = { ok: true, n: pr.added, t: 0, p: 0, s: 0, why: null, lines: [] };
     let partial = false;
     if ( chk ) {
-      try { await this._mergeNotesPart( d.notes, chk.ink, out, chk.boxes ); } catch ( e ) { partial = true; out.why = errName( e ); }
+      try { await this._mergeNotesPart( d.notes, chk.ink, out, chk.boxes, chk.pics ); } catch ( e ) { partial = true; out.why = errName( e ); }
     }
     const notesAdded = out.t + out.p + out.s;
     if ( partial ) out.lines = out.n >= 1 ? [ 'load_done', 'load_partial' ] : [ 'load_partial' ];
@@ -1902,8 +1967,9 @@ export class Notes {
     this._emit( { kind: 'load', id: null } );
     return out;
   }
-  async _mergeNotesPart( n, ink, out, boxes0 ) {
-    const boxes = boxes0 || [];
+  async _mergeNotesPart( n, ink, out, boxes0, pics0 ) {
+    const boxes = boxes0 || [], pics = pics0 || [];
+    for ( const r of pics ) this._see( r.hlc );
     for ( const b of boxes ) this._see( b.hlc );
     for ( const r of n.texts ) this._seeNote( r );
     for ( const h of n.pages ) this._seeHeader( h );
@@ -1920,6 +1986,18 @@ export class Notes {
     for ( let i = 0; i < n.texts.length; i += LOAD_BATCH ) {
       const res = await run( [ 'items', 'meta' ], ( A ) => this._opMergeNotes( A, n.texts.slice( i, i + LOAD_BATCH ), out ) );
       for ( const r of res.notes ) this._notes.set( r.id, mergeNote( this._notes.get( r.id ), r ).record );
+    }
+    // the pictures before the boxes that show them (one at a time: each may be large)
+    for ( const r of pics ) {
+      await run( [ 'blobs' ], ( A ) => {
+        A.get( 'blobs', r.id, ( have ) => {
+          if ( have === undefined ) { A.put( 'blobs', r ); if ( out ) out.s ++; }
+          else if ( ! checkPic( have ) ) { this._damaged( A, r.id, have ); A.put( 'blobs', r ); if ( out ) out.s ++; }
+          else if ( ! same( have, r ) ) this._bump( 'file_clash' );
+          A.done( {} );
+        } );
+      } );
+      if ( ! this._pics.has( r.id ) ) this._pics.set( r.id, r );
     }
     const byPage = new Map();
     for ( const h of n.pages ) byPage.set( h.id, { header: h, strokes: [], boxes: [] } );

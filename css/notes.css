@@ -296,6 +296,21 @@ textarea.np-box-edit::placeholder { color: #8a94a6; opacity: 1; }
 .np-box-grip { position: absolute; pointer-events: auto; touch-action: none; cursor: ew-resize; display: flex; align-items: center; justify-content: center; z-index: 2; }
 .np-box-grip-bar { display: block; width: 6px; height: 60%; min-height: 18px; max-height: 40px; border-radius: 3px; background: #2f7df6; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
 .np-box-grip.on .np-box-grip-bar, .np-box-grip:hover .np-box-grip-bar { background: #1a5fd0; }
+/* brief 12 item 9: a picture of the part on the page (a box with a picture), under the ink */
+.np-box.np-pic { padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #e3e8ef; white-space: normal; }
+.np-pic-img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.np-box.np-pic.missing .np-pic-img { visibility: hidden; }
+#note-page.np-text-on .np-box.np-pic { outline: 1px dashed rgba(47, 125, 246, 0.6); outline-offset: 2px; }
+.np-pic-sel { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.np-pic-frame { position: absolute; box-sizing: border-box; border: 2px solid #2f7df6; border-radius: 9px; box-shadow: 0 0 0 3px rgba(47, 125, 246, 0.2); pointer-events: none; }
+.np-pic-grip, .np-pic-del { position: absolute; box-sizing: border-box; pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0; min-width: 0; min-height: 0; max-width: none; border-radius: 50%; }
+.np-pic-grip { cursor: nwse-resize; }
+.np-pic-grip::after { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: #2f7df6; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95); }
+.np-pic-grip.on::after { background: #1a5fd0; }
+.np-pic-del { background: transparent; border: 0; color: #fff; cursor: pointer; }
+.np-pic-del .n-ico { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #c2412d; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95); }
+.np-pic-grip:focus-visible, .np-pic-del:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.np-row[aria-disabled="true"] { opacity: 0.55; }
 /* the small bar over the box being typed in: the three sizes, Delete */
 #np-text-bar { display: flex; align-items: center; gap: 2px; padding: 4px 6px; z-index: 3; animation: none; }
 .np-size-a { display: block; font-weight: 650; line-height: 1; }

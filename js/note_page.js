@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { Ink, PALETTE, TAPE, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
-import { PAGE_SOON, PAGE_FULL, shownDeleted } from './notes_store.js';
+import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, shownDeleted } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { t, fill, nameOf } from './i18n.js';
 import { notice } from './ui.js';
@@ -24,6 +24,7 @@ const HL_KEYS = { colours: [ 'colour_yellow', 'colour_hl_green', 'colour_pink' ]
 export const TEXT_SIZES = [ 18, 22, 28 ];
 const TEXT_KEYS = [ 'text_small', 'text_medium', 'text_large' ];
 const TEXT_SMALL = 14, TEXT_READ = 17; // text under 14 px on the screen: the view comes closer, to 17 px
+const PIC_MIN_W = 80; // a picture is never made narrower (sheet px)
 const BOX_PAD = { x: 6, y: 4 }, BOX_GRIP_MIN = 60, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
 const BOX_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
 const ruledBg = ( bg ) => !! bg && ( bg.kind === 'lined' || bg.kind === 'grid' );
@@ -58,8 +59,18 @@ function markClashes( list ) {
   for ( const b of list ) b.clash = !! b.prev && n.get( b.prev ) > 1;
 }
 // the boxes into a picture of the page (the thumbnail, Share): under the ink, as on the page
-export function paintBoxes( c, boxes, ruled ) {
-  const list = sortBoxes( boxes.filter( ( b ) => b.hlc && b.text && b.text.trim() ) );
+export function paintBoxes( c, boxes, ruled, pics ) {
+  // the pictures first (brief 12 item 9): under the typed text, as on the page; one not read yet: its place
+  for ( const b of sortBoxes( boxes.filter( ( b ) => b.hlc && b.pic ) ) ) {
+    const img = pics && pics.get( b.pic.id ), h = b.w * b.pic.ar;
+    c.save();
+    try {
+      if ( img && img.complete && img.naturalWidth ) c.drawImage( img, b.x, b.y, b.w, h );
+      else { c.fillStyle = '#e3e8ef'; c.fillRect( b.x, b.y, b.w, h ); }
+    } catch ( e ) { /* the page without this picture */ }
+    c.restore();
+  }
+  const list = sortBoxes( boxes.filter( ( b ) => b.hlc && ! b.pic && b.text && b.text.trim() ) );
   if ( ! list.length ) return;
   markClashes( list );
   c.save();
@@ -126,6 +137,7 @@ const ICONS = {
   leader: '<circle cx="6" cy="18" r="2.2" fill="currentColor"/><path d="M7.5 16.5 19 5"/>',
   next: '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
   label: '<rect x="4" y="4.5" width="7" height="15" rx="1.5"/><path d="M14 8h6M14 12h6M14 16h6"/>',
+  image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5l5-4.5 3.5 3 3-2.5 4.5 4"/>',
 };
 export function icon( name, size = 22 ) {
   const s = el( 'span', 'n-ico' );
@@ -999,6 +1011,9 @@ class NotePage {
     this.answers = false;
     this.shape = null; // the shape the next stroke will be
     this.selBar = null;
+    this.picImgs = new Map(); // brief 12 item 9: picture id -> its image (read once a visit; the page's pictures)
+    this.picReads = new Map(); // picture id -> the promise of its blob URL
+    this.picSel = null; // the picture chosen with the text tool
     this.boxes = new Map(); // the text boxes shown: stamp -> { hlc, prev, x, y, w, text, colour, size, clash, el }
     this.boxAll = new Map(); // every version seen this visit (undo brings one back)
     this.edit = null; // the box being typed in: { box, start, ta, timer, waiting }
@@ -1054,6 +1069,8 @@ class NotePage {
     this.build();
     // the 3D view stops drawing (after the still): hidden, the governor quiet, the guard told
     this.host.closeMenus?.();
+    // the 3D view's size as she saw it (hidden, the viewer goes down to nothing): a picture of the part keeps its shape
+    this.viewSize = { w: this.app.viewer.width, h: this.app.viewer.height };
     $( 'view' ).hidden = true;
     this.host.setNotePage?.( true );
     document.documentElement.classList.add( 'np-open' );
@@ -1085,9 +1102,10 @@ class NotePage {
       onHistory: () => this.syncTools(), onFull: () => this.syncLines( true ),
       onTapes: () => this.syncPill(), onSelection: ( info ) => this.syncSel( info ), onShape: ( kind ) => { this.shape = kind; this.syncPill(); },
       onDown: () => { if ( this.selBar ) this.selBar.hidden = true; this.textDown = !! this.edit; if ( this.edit ) this.endEdit(); },
-      decor: ( c ) => { this.paintWords( c ); paintBoxes( c, [ ...this.boxes.values() ], this.ruled ); },
+      decor: ( c ) => { this.paintWords( c ); paintBoxes( c, [ ...this.boxes.values() ], this.ruled, this.picImgs ); },
+      ruleHoles: () => picHoles( this.boxes.values() ),
       // the text boxes: the editor's own events, the box under a point, the boxes in a lasso, a drag, a change, undo
-      ownsEvent: ( e ) => !! ( ( this.edit && this.edit.ta.contains( e.target ) ) || ( this.tagLayer && this.tagLayer.contains( e.target ) ) ),
+      ownsEvent: ( e ) => !! ( ( this.edit && this.edit.ta.contains( e.target ) ) || ( this.tagLayer && this.tagLayer.contains( e.target ) ) || ( this.picSel && this.picSel.layer.contains( e.target ) ) ),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ), boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy ) => this.onBoxDrag( list, dx, dy ),
       onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
@@ -1515,7 +1533,7 @@ class NotePage {
     this.boxes = new Map();
     for ( const b of r.boxes || [] ) {
       if ( editing && editing.hlc === b.hlc ) { this.boxes.set( b.hlc, editing ); continue; }
-      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, clash: false, el: null } );
+      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, clash: false, el: null } );
     }
     if ( editing && editing.hlc && ! this.boxes.has( editing.hlc ) ) this.boxes.set( editing.hlc, editing );
     this.drawBoxes();
@@ -1531,6 +1549,7 @@ class NotePage {
     const list = this.shownBoxes(), editing = this.edit && this.edit.box;
     markClashes( list );
     for ( const b of list ) {
+      if ( b.pic ) { this.drawPic( b ); continue; }
       if ( ! b.el ) {
         b.el = el( 'div', 'np-box' );
         b.el.append( el( 'span', 'np-box-text' ) );
@@ -1549,6 +1568,10 @@ class NotePage {
     }
     const at = placeBoxes( list, ( b ) => ( b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight ) );
     for ( const b of list ) { b.top = at.get( b ); b.el.style.top = b.top + 'px'; if ( b === editing ) this.edit.ta.style.top = b.top + 'px'; }
+    if ( this.picSel ) { if ( this.boxes.get( this.picSel.box.hlc ) === this.picSel.box ) this.placePicSel(); else this.unchoosePic(); }
+    // the rules under the pictures: drawn again when a picture came, went, moved or changed its size
+    const holes = JSON.stringify( picHoles( list ) );
+    if ( holes !== ( this.holesWere || '[]' ) ) { this.holesWere = holes; if ( this.ruled && this.ink && this.ink.cx ) this.ink.fullRedraw(); }
   }
   boxRect( b ) {
     const e = this.edit && this.edit.box === b ? this.edit.ta : b.el, top = b.top ?? b.y;
@@ -1583,13 +1606,15 @@ class NotePage {
   // the box takes the new version the store made of it
   adopt( b, rec ) {
     if ( b.hlc ) this.boxes.delete( b.hlc );
-    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size } );
+    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic } );
     this.boxes.set( b.hlc, b );
     return b;
   }
   onTextTap( tap ) {
     if ( this.closed || this.textDown ) { this.textDown = false; return; } // this tap ended the typing in a box
     const b = tap.hit && this.boxes.get( tap.hit.id );
+    if ( b && b.pic ) { this.choosePic( this.picSel && this.picSel.box === b ? null : b ); return; }
+    if ( this.picSel ) { this.unchoosePic(); return; }
     if ( b ) { this.openEdit( b ); return; }
     if ( tap.type === 'pen' ) return; // the Pencil never opens the keyboard on an empty place
     const sheet = this.page.sheet, size = TEXT_SIZES[ this.dev.text.size ] || TEXT_SIZES[ 1 ], lh = boxLine( size, this.ruled );
@@ -1613,6 +1638,7 @@ class NotePage {
   }
   openEdit( b ) {
     if ( this.edit ) this.endEdit();
+    this.unchoosePic();
     this.closePopup();
     this.cancelShape();
     const ta = el( 'textarea', 'np-box np-box-edit' );
@@ -1878,7 +1904,11 @@ class NotePage {
   }
   // ink.js asks: the boxes follow a drag (the lasso's or the text tool's) ...
   onBoxDrag( list, dx, dy ) {
-    for ( const h of list ) { const b = this.boxes.get( h.id ); if ( b && b.el ) b.el.style.transform = dx || dy ? 'translate(' + dx + 'px,' + dy + 'px)' : ''; }
+    for ( const h of list ) {
+      const b = this.boxes.get( h.id );
+      if ( b && b.el ) b.el.style.transform = dx || dy ? 'translate(' + dx + 'px,' + dy + 'px)' : '';
+      if ( b && this.picSel && this.picSel.box === b ) this.picSel.layer.style.transform = dx || dy ? 'translate(' + dx + 'px,' + dy + 'px)' : '';
+    }
   }
   // ... and are changed with the chosen strokes. Answers { boxes: the boxes now chosen, act: the undo step } or null.
   onBoxOp( op, list, a, b ) {
@@ -1890,7 +1920,7 @@ class NotePage {
       for ( const x of mine ) {
         let ny = x.y + b;
         const lh = boxLine( x.size, this.ruled );
-        if ( op === 'drag' && this.ruled && lh === INK.RULE_STEP ) {
+        if ( op === 'drag' && this.ruled && lh === INK.RULE_STEP && ! x.pic ) {
           // moved alone on ruled paper: its lines sit on the rules again
           const base = ny + BOX_PAD.y + boxBase( x.size, lh ) + BOX_BASE;
           ny += INK.RULE_TOP + Math.max( 0, Math.round( ( base - INK.RULE_TOP ) / INK.RULE_STEP ) ) * INK.RULE_STEP - base;
@@ -1901,13 +1931,13 @@ class NotePage {
       }
     } else if ( op === 'recolour' ) {
       for ( const x of mine ) {
-        if ( x.colour !== a ) { off.push( x.hlc ); this.adopt( x, this.boxStored( notes.editBox( page, x.hlc, { colour: a } ) ).box ); on.push( x.hlc ); }
+        if ( x.colour !== a && ! x.pic ) { off.push( x.hlc ); this.adopt( x, this.boxStored( notes.editBox( page, x.hlc, { colour: a } ) ).box ); on.push( x.hlc ); }
         now.push( x );
       }
       if ( ! on.length ) return null;
     } else if ( op === 'duplicate' ) {
       for ( const x of mine ) {
-        const r = this.boxStored( notes.addBox( page, { x: Math.max( 0, x.x + a ), y: Math.max( 0, x.y + b ), w: x.w, text: x.text, colour: x.colour, size: x.size } ) );
+        const r = this.boxStored( notes.addBox( page, { x: Math.max( 0, x.x + a ), y: Math.max( 0, x.y + b ), w: x.w, text: x.text, colour: x.colour, size: x.size, pic: x.pic } ) );
         const copy = this.adopt( { hlc: null, clash: false, el: null }, r.box );
         on.push( copy.hlc ); now.push( copy );
       }
@@ -1917,6 +1947,196 @@ class NotePage {
     this.drawBoxes();
     return { boxes: now.map( ( x ) => ( { id: x.hlc, b: this.boxRect( x ) } ) ), act: { on, off } };
   }
+  // ---- pictures (brief 12 item 9) ----
+  // "Hình phần này" (Thêm) puts the page's part on the page, as the 3D view shows it now. A picture is a
+  // box with pic: { id, ar }: the text tool and the lasso move it, a tap with the text tool chooses it
+  // (a handle at its corner makes it larger or smaller, a button deletes it), undo takes each step back,
+  // "restore erased" brings a deleted one back. At most PIC_PER_PAGE on a page.
+  picCount() { let n = 0; for ( const b of this.boxes.values() ) if ( b.pic ) n ++; return n; }
+  canAddPic() {
+    const v = this.app.viewer;
+    return ! this.o.retired && ! this.label && ! this.headless && !! v && !! v.parts && v.parts.has( this.page.part ) && canTakeStill( this.app );
+  }
+  async addPicture() {
+    this.closePopup();
+    if ( this.edit ) this.endEdit();
+    this.cancelShape();
+    if ( this.picCount() >= PIC_PER_PAGE ) { notice( fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    let shot = null;
+    try { shot = partPicture( this.app, this.page.part, this.viewSize ); } catch ( e ) { shot = null; }
+    if ( ! shot ) { notice( t( 'np_pic_failed' ), 3500 ); return false; }
+    if ( this.picBusy ) return false;
+    this.picBusy = true;
+    let r;
+    try { r = await this.notes.writePic( this.page, shot ); } finally { this.picBusy = false; }
+    if ( this.closed ) return false;
+    if ( ! r || ! r.stored ) { notice( t( r && r.space ? 'notes_space_low' : 'np_pic_failed' ), 4000 ); this.syncLines(); return false; }
+    // about half the page's width, never more than 60 % of its height (a long bone stands narrow)
+    const sheet = this.page.sheet, ar = Math.round( shot.h / shot.w * 1e4 ) / 1e4;
+    const w = Math.round( Math.max( PIC_MIN_W, Math.min( 360, sheet.w * 0.5, sheet.h * 0.6 / ar ) ) ), h = w * ar;
+    const v = this.ink.getView(), s = v.scale || 1;
+    const cx = ( this.area.clientWidth / 2 - ( v.ox || 0 ) ) / s, cy = ( this.area.clientHeight / 2 - ( v.oy || 0 ) ) / s;
+    let x = Math.round( Math.max( 0, Math.min( sheet.w - w, cx - w / 2 ) ) ), y = Math.round( Math.max( 0, Math.min( sheet.h - h, cy - h / 2 ) ) * 4 ) / 4;
+    // a new picture never lands right on top of one already there: step it down and right (back to the corner at the edge)
+    const near = () => [ ...this.boxes.values() ].some( o => o.pic && ! o.erased && Math.abs( o.x - x ) < 24 && Math.abs( o.y - y ) < 24 );
+    for ( let i = 0; i < 8 && near(); i++ ) {
+      x += 40; y += 40;
+      if ( x > sheet.w - w ) x = 0;
+      if ( y > sheet.h - h ) y = 0;
+    }
+    const res = this.boxStored( this.notes.addBox( this.page, { x, y, w, text: '', colour: 0, size: 16, pic: { id: r.id, ar } } ) );
+    if ( ! res.box || ! res.box.pic ) return false;
+    const b = this.adopt( { hlc: null, clash: false, el: null }, res.box );
+    this.drawBoxes();
+    this.ink.boxAction( { on: [ b.hlc ], off: [] } );
+    // the text tool, so a drag moves it at once; the picture is chosen (its handle and Delete)
+    if ( this.ink.tool !== 'text' ) { this.dev.tool = 'text'; this.ink.setTool( { tool: 'text' } ); this.saveDevice(); }
+    this.choosePic( b );
+    this.syncTools();
+    return true;
+  }
+  drawPic( b ) {
+    if ( ! b.el ) {
+      b.el = el( 'div', 'np-box np-pic' );
+      const img = el( 'img', 'np-pic-img' );
+      img.alt = t( 'np_pic_alt' );
+      img.draggable = false;
+      b.el.append( img );
+      this.boxLayer.insertBefore( b.el, this.boxLayer.firstChild );
+    }
+    b.el.dataset.box = b.hlc;
+    b.el.hidden = false;
+    b.el.style.left = b.x + 'px';
+    b.el.style.width = b.w + 'px';
+    b.el.style.height = Math.round( b.w * b.pic.ar ) + 'px';
+    b.el.style.transform = '';
+    const img = b.el.firstChild, id = b.pic.id;
+    if ( img.dataset.pic === id ) return;
+    img.dataset.pic = id;
+    this.picUrl( id ).then( ( url ) => {
+      if ( img.dataset.pic !== id ) return;
+      if ( url ) { img.src = url; b.el.classList.remove( 'missing' ); } else { b.el.classList.add( 'missing' ); b.el.title = t( 'np_pic_missing' ); }
+    } );
+  }
+  picUrl( id ) {
+    let p = this.picReads.get( id );
+    if ( ! p ) {
+      p = this.notes.readBlob( id ).then( ( r ) => {
+        if ( ! r || ! ( r.jpeg instanceof Uint8Array ) ) return null;
+        const url = bytesUrl( r.jpeg ), img = new Image();
+        img.src = url;
+        img.dataset.url = url;
+        this.picImgs.set( id, img );
+        if ( this.closed ) { URL.revokeObjectURL( url ); return null; }
+        return url;
+      }, () => null );
+      this.picReads.set( id, p );
+    }
+    return p;
+  }
+  choosePic( b ) {
+    this.unchoosePic();
+    if ( ! b || ! b.el || this.closed ) return;
+    const layer = el( 'div', 'np-pic-sel' ), frame = el( 'div', 'np-pic-frame' ), grip = el( 'div', 'np-pic-grip' ), del = button( 'np-pic-del' );
+    grip.setAttribute( 'role', 'slider' );
+    grip.setAttribute( 'aria-label', t( 'np_pic_size' ) );
+    grip.tabIndex = 0;
+    del.setAttribute( 'aria-label', t( 'np_pic_delete' ) );
+    del.title = t( 'np_pic_delete' );
+    del.append( icon( 'trash', 20 ) );
+    layer.append( frame, grip, del );
+    this.boxLayer.append( layer );
+    const sel = this.picSel = { box: b, layer, frame, grip, del };
+    b.el.classList.add( 'chosen' );
+    // a drag on the handle: the picture's width (its shape kept), stored once at the drop
+    let drag = null;
+    const stop = ( ev ) => { ev.stopPropagation(); if ( ev.cancelable ) ev.preventDefault(); };
+    const widthAt = ( ev ) => {
+      const most = Math.max( PIC_MIN_W, Math.floor( Math.min( this.page.sheet.w - b.x, ( this.page.sheet.h - b.y ) / b.pic.ar ) ) );
+      return Math.round( Math.max( PIC_MIN_W, Math.min( most, drag.w0 + ( ev.clientX - drag.x ) / drag.s ) ) );
+    };
+    grip.addEventListener( 'pointerdown', ( ev ) => {
+      if ( this.picSel !== sel || ev.button > 0 ) return;
+      stop( ev );
+      drag = { id: ev.pointerId, x: ev.clientX, w0: b.w, w: b.w, s: this.ink.getView().scale || 1 };
+      try { grip.setPointerCapture( ev.pointerId ); } catch ( err ) { /* the moves still come while over it */ }
+      grip.classList.add( 'on' );
+    } );
+    grip.addEventListener( 'pointermove', ( ev ) => {
+      if ( ! drag || ev.pointerId !== drag.id ) return;
+      stop( ev );
+      drag.w = widthAt( ev );
+      b.el.style.width = drag.w + 'px'; b.el.style.height = Math.round( drag.w * b.pic.ar ) + 'px';
+      this.placePicSel( drag.w );
+    } );
+    const end = ( ev ) => {
+      if ( ! drag || ev.pointerId !== drag.id ) return;
+      stop( ev );
+      const w = drag.w;
+      drag = null;
+      grip.classList.remove( 'on' );
+      this.resizePic( b, w );
+    };
+    grip.addEventListener( 'pointerup', end );
+    grip.addEventListener( 'pointercancel', end );
+    grip.addEventListener( 'keydown', ( ev ) => {
+      const step = ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 20 : ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' ? - 20 : 0;
+      if ( ! step ) return;
+      ev.preventDefault();
+      const most = Math.max( PIC_MIN_W, Math.floor( Math.min( this.page.sheet.w - b.x, ( this.page.sheet.h - b.y ) / b.pic.ar ) ) );
+      this.resizePic( b, Math.max( PIC_MIN_W, Math.min( most, b.w + step ) ) );
+    } );
+    // Delete: a touch's click is held back by the ink, so the tap is read from the pointer itself
+    let down = null;
+    del.addEventListener( 'pointerdown', ( ev ) => { ev.stopPropagation(); down = { id: ev.pointerId, x: ev.clientX, y: ev.clientY }; } );
+    del.addEventListener( 'pointerup', ( ev ) => {
+      const d = down; down = null;
+      if ( ! d || d.id !== ev.pointerId || Math.hypot( ev.clientX - d.x, ev.clientY - d.y ) > 12 ) return;
+      ev.preventDefault();
+      this.picTapT = performance.now();
+      this.deletePic( b );
+    } );
+    del.addEventListener( 'click', () => { if ( performance.now() - ( this.picTapT || 0 ) > 500 ) this.deletePic( b ); } );
+    this.placePicSel();
+  }
+  placePicSel( w0 ) {
+    const sel = this.picSel;
+    if ( ! sel ) return;
+    sel.layer.style.transform = '';
+    const b = sel.box, s = this.ink.getView().scale || 1, w = w0 || b.w, h = Math.round( w * b.pic.ar ), top = b.top ?? b.y, hit = Math.max( 24, 48 / s ); // 48 screen px (44 or more after rounding)
+    Object.assign( sel.frame.style, { left: b.x + 'px', top: top + 'px', width: w + 'px', height: h + 'px' } );
+    Object.assign( sel.grip.style, { left: ( b.x + w - hit / 2 ) + 'px', top: ( top + h - hit / 2 ) + 'px', width: hit + 'px', height: hit + 'px' } );
+    Object.assign( sel.del.style, { left: ( b.x + w - hit / 2 ) + 'px', top: ( top - hit / 2 ) + 'px', width: hit + 'px', height: hit + 'px' } );
+    sel.grip.setAttribute( 'aria-valuenow', String( w ) );
+  }
+  unchoosePic() {
+    const sel = this.picSel;
+    if ( ! sel ) return;
+    this.picSel = null;
+    sel.layer.remove();
+    if ( sel.box.el ) sel.box.el.classList.remove( 'chosen' );
+  }
+  resizePic( b, w ) {
+    if ( this.closed ) return;
+    if ( w === b.w || ! b.hlc ) { this.drawBoxes(); return; }
+    const old = b.hlc;
+    this.adopt( b, this.boxStored( this.notes.editBox( this.page, b.hlc, { w } ) ).box );
+    this.ink.boxAction( { on: [ b.hlc ], off: [ old ] } );
+    this.drawBoxes();
+    if ( this.picSel && this.picSel.box === b ) this.placePicSel();
+  }
+  deletePic( b ) {
+    if ( this.closed || ! b.hlc ) return;
+    const old = b.hlc;
+    this.unchoosePic();
+    this.boxStored( this.notes.deleteBox( this.page, old ) );
+    this.boxes.delete( old );
+    if ( b.el ) b.el.remove();
+    this.ink.boxAction( { on: [], off: [ old ] } );
+    this.drawBoxes();
+    this.syncTools();
+  }
+
   // brief 12 B: the boxes she deleted on this page, offered by "restore erased" with the strokes.
   // A box is one chain of versions (each edit a new version whose prev is the one before). A chain
   // with a version shown is not erased (an older version of an edited box never comes back as
@@ -1928,7 +2148,7 @@ class NotePage {
     const later = new Set( [ ...all.values() ].map( ( x ) => x.prev ).filter( Boolean ) );
     if ( this.edit && this.edit.box.hlc ) shown.add( root( this.edit.box.hlc ) );
     const out = [];
-    for ( const x of all.values() ) if ( ! this.boxes.has( x.hlc ) && ! later.has( x.hlc ) && typeof x.text === 'string' && x.text.trim() && ! shown.has( root( x.hlc ) ) ) out.push( x.hlc );
+    for ( const x of all.values() ) if ( ! this.boxes.has( x.hlc ) && ! later.has( x.hlc ) && ( x.pic || ( typeof x.text === 'string' && x.text.trim() ) ) && ! shown.has( root( x.hlc ) ) ) out.push( x.hlc );
     return out;
   }
   // erased strokes and deleted boxes back in one step (one undo takes them all away again)
@@ -1951,7 +2171,7 @@ class NotePage {
       const r = this.boxAll.get( h );
       if ( ! r ) continue;
       this.boxStored( this.notes.restoreBox( this.page, h ) );
-      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, clash: false, el: null } );
+      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, pic: r.pic, clash: false, el: null } );
     }
     this.drawBoxes();
   }
@@ -2069,6 +2289,7 @@ class NotePage {
     // a second tap on the tool in use: its strip (widths and colours; the eraser's Clear page)
     if ( this.ink.tool === id && STRIP_TOOLS.includes( id ) ) { this.toggleStrip( id ); return; }
     if ( this.edit ) this.endEdit();
+    this.unchoosePic();
     this.closePopup();
     this.cancelShape();
     this.dev.tool = id;
@@ -2214,6 +2435,13 @@ class NotePage {
     const menu = el( 'div', 'np-menu' );
     menu.id = 'np-add-menu';
     menu.setAttribute( 'role', 'menu' );
+    // brief 12 item 9: the part as the 3D view shows it now (at most PIC_PER_PAGE a page)
+    if ( this.canAddPic() ) {
+      const full = this.picCount() >= PIC_PER_PAGE;
+      const pr = this.menuRow( menu, full ? 'np_pic_full' : 'add_pic', 'image', () => { if ( ! full ) this.addPicture(); } );
+      pr.id = 'np-add-pic';
+      if ( full ) pr.setAttribute( 'aria-disabled', 'true' );
+    }
     this.menuRow( menu, 'add_leader', 'leader', () => this.startShape( 'leader' ) ).dataset.shape = 'leader';
     const shapes = el( 'div', 'np-shapes' );
     shapes.setAttribute( 'role', 'group' );
@@ -2373,6 +2601,9 @@ class NotePage {
     this.o.onClose?.( { pageId: this.page.id, stored: this.stored, thumb } );
   }
   teardown() {
+    this.unchoosePic();
+    for ( const img of this.picImgs.values() ) { try { URL.revokeObjectURL( img.dataset.url || img.src ); } catch ( e ) { /* gone */ } }
+    this.picImgs.clear();
     for ( const f of this.off ) { try { f(); } catch ( e ) { /* gone */ } }
     this.off = [];
     this.modal( false );
@@ -2391,21 +2622,87 @@ class NotePage {
   }
 }
 
+// brief 12 item 9: the part as the 3D view shows it now, cut to the part's box with a margin (as a
+// label page's picture is, planLabel), on a light ground: { jpeg (bytes), w, h } in pixels, or null
+const PIC_LONG = 480, PIC_RATIO = 1.5;
+export function partPicture( app, partId, size = null ) {
+  const v = app.viewer, P = v && v.parts && v.parts.get( partId ), mesh = P && P.mesh;
+  const w = size ? size.w : v && v.width, h = size ? size.h : v && v.height;
+  if ( ! mesh || ! canTakeStill( app ) || ! ( w > 8 && h > 8 ) ) return null;
+  const cam = v.camera.clone();
+  cam.aspect = w / h; cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
+  const g = mesh.geometry;
+  if ( ! g.boundingBox ) g.computeBoundingBox();
+  mesh.updateWorldMatrix( true, false );
+  const bb = g.boundingBox, q = new THREE.Vector3();
+  let u0 = Infinity, v0 = Infinity, u1 = - Infinity, v1 = - Infinity, cut = false;
+  for ( const x of [ bb.min.x, bb.max.x ] ) for ( const y of [ bb.min.y, bb.max.y ] ) for ( const z of [ bb.min.z, bb.max.z ] ) {
+    const c = q.set( x, y, z ).applyMatrix4( mesh.matrixWorld ).project( cam );
+    if ( ! ( Number.isFinite( c.z ) && Math.abs( c.z ) <= 1 ) ) { cut = true; continue; }
+    const u = ( c.x + 1 ) / 2, vv = ( 1 - c.y ) / 2;
+    u0 = Math.min( u0, u ); u1 = Math.max( u1, u ); v0 = Math.min( v0, vv ); v1 = Math.max( v1, vv );
+  }
+  if ( ! ( u1 > u0 && v1 > v0 ) ) return null;
+  const mu = ( u1 - u0 ) * 0.08, mv = ( v1 - v0 ) * 0.08;
+  const lo = cut ? 0 : - 2, hi = cut ? 1 : 3;
+  u0 = Math.max( lo, u0 - mu ); u1 = Math.min( hi, u1 + mu ); v0 = Math.max( lo, v0 - mv ); v1 = Math.min( hi, v1 + mv );
+  const cw = ( u1 - u0 ) * w, ch = ( v1 - v0 ) * h;
+  if ( cw < 1 || ch < 1 || ch / cw < 0.06 || ch / cw > 16 ) return null;
+  const k = PIC_LONG / Math.max( cw, ch ), pw = Math.max( 24, Math.round( cw * k ) ), ph = Math.max( 24, Math.round( ch * k ) );
+  const url = takeStill( app, { w, h }, ( view, dw, dh, ratio ) => {
+    const c = document.createElement( 'canvas' );
+    try {
+      c.width = Math.round( dw * ratio ); c.height = Math.round( dh * ratio );
+      const x = c.getContext( '2d' ), gr = x.createLinearGradient( 0, 0, 0, c.height );
+      gr.addColorStop( 0, '#eef1f6' ); gr.addColorStop( 1, '#dde3ec' );
+      x.fillStyle = gr; x.fillRect( 0, 0, c.width, c.height );
+      x.drawImage( view, 0, 0, view.width, view.height, 0, 0, c.width, c.height );
+      return c.toDataURL( 'image/jpeg', 0.85 );
+    } finally { c.width = 1; c.height = 1; }
+  }, { crop: [ u0, v0, u1, v1 ], w: pw, h: ph, ratio: PIC_RATIO } );
+  if ( ! url || url.indexOf( 'data:image/jpeg' ) !== 0 ) return null;
+  const jpeg = dataUrlBytes( url );
+  return { jpeg, w: Math.round( pw * Math.min( PIC_RATIO, 2048 / Math.max( pw, ph ) ) ), h: Math.round( ph * Math.min( PIC_RATIO, 2048 / Math.max( pw, ph ) ) ) };
+}
+// the pictures of a page's boxes, read and decoded (for a picture of the page): id -> image
+export async function picImages( notes, boxes ) {
+  const out = new Map();
+  for ( const b of boxes || [] ) {
+    if ( ! b.pic || out.has( b.pic.id ) ) continue;
+    const r = await notes.readBlob( b.pic.id );
+    if ( ! r || ! r.jpeg ) continue;
+    const url = bytesUrl( r.jpeg ), img = new Image();
+    img.src = url;
+    try { if ( img.decode ) await img.decode(); else await new Promise( ( ok, no ) => { img.onload = ok; img.onerror = no; } ); out.set( b.pic.id, img ); } catch ( e ) { /* left out */ }
+    img.dataset.url = url;
+  }
+  return out;
+}
+// the places of a page's pictures (sheet px), where the rules are not drawn
+export function picHoles( boxes ) {
+  const out = [];
+  for ( const b of boxes ) if ( b && b.hlc && b.pic ) { const y = b.top ?? b.y; out.push( [ b.x, y, b.x + b.w, y + b.w * b.pic.ar ] ); }
+  return out;
+}
+const dropImages = ( m ) => { for ( const img of m.values() ) { try { URL.revokeObjectURL( img.dataset.url || img.src ); } catch ( e ) { /* gone */ } } };
+
 // One thumbnail of a stored page that has none (a blank, lined or grid page), made from its ink
 // without opening it. Only while no note page is open (the two canvases are shared).
 export async function makeThumb( notes, pageId ) {
   if ( current ) return null;
   const r = await notes.readPage( pageId );
   if ( current || ! r.header || r.header.bg.kind === 'view' ) return null;
+  const pics = await picImages( notes, r.boxes || [] );
+  if ( current ) { dropImages( pics ); return null; }
   const host = el( 'div' );
   const kind = r.header.bg.kind;
   let ink = null, url = null;
   try {
     ink = new Ink( host, { sheet: r.header.sheet, strokes: r.strokes.map( toInk ).filter( ( s ) => s.points.length ), marks: marksList( r.marks ),
       count: r.count, stamp: () => notes.stamp(), background: { kind: kind === 'lined' || kind === 'grid' ? kind : 'blank' }, pencilSeen: true, finger: false,
-      decor: ( c ) => paintBoxes( c, r.boxes || [], ruledBg( r.header.bg ) ) } );
+      decor: ( c ) => paintBoxes( c, r.boxes || [], ruledBg( r.header.bg ), pics ), ruleHoles: () => picHoles( r.boxes || [] ) } );
     url = ink.snapshot( 480, 'image/jpeg', 0.8 );
-  } catch ( e ) { url = null; } finally { try { if ( ink ) { ink.o.onFinger = null; ink.release(); } } catch ( e ) { /* gone */ } }
+  } catch ( e ) { url = null; } finally { try { if ( ink ) { ink.o.onFinger = null; ink.release(); } } catch ( e ) { /* gone */ } dropImages( pics ); }
   if ( ! url || url.indexOf( 'data:image/jpeg' ) !== 0 ) return null;
   const bytes = dataUrlBytes( url );
   notes.writeThumb( pageId, notes.stamp(), bytes );

@@ -614,10 +614,22 @@ export class Ink {
     if (k !== 'lined' && k !== 'grid') return;
     const w = this.sheet.w, h = this.sheet.h;
     ctx.save();
+    // a picture on the page covers the rules under it (the host's ruleHoles: [ [ x0, y0, x1, y1 ], ... ]);
+    // each rule is drawn in the pieces no picture covers (pictures may overlap one another)
+    const holes = this.o.ruleHoles ? this.o.ruleHoles() || [] : [];
+    const line = ( at, len, across ) => {
+      // across(r) -> [ lo, hi ] of the hole along the line, or null when the hole misses it
+      const cut = [];
+      for ( const r of holes ) { const c = across( r ); if ( c ) cut.push( c ); }
+      cut.sort( ( a, b ) => a[0] - b[0] );
+      let from = 0;
+      for ( const c of cut ) { if ( c[0] > from ) at( from, c[0] ); from = Math.max( from, c[1] ); }
+      if ( from < len ) at( from, len );
+    };
     ctx.strokeStyle = K.RULE; ctx.lineWidth = 1 / scale;
     ctx.beginPath();
-    for (let y = K.RULE_TOP; y <= h; y += K.RULE_STEP) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
-    if (k === 'grid') for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+    for (let y = K.RULE_TOP; y <= h; y += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(a, y); ctx.lineTo(b, y); }, w, ( r ) => ( y >= r[1] && y <= r[3] ? [ r[0], r[2] ] : null ) );
+    if (k === 'grid') for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(x, a); ctx.lineTo(x, b); }, h, ( r ) => ( x >= r[0] && x <= r[2] ? [ r[1], r[3] ] : null ) );
     ctx.stroke();
     ctx.restore();
   }
