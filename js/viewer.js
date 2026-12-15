@@ -1412,6 +1412,7 @@ export class Viewer {
       if ( a.anim && ms > 0 ) return; // already on its way back
     }
     const changed = on !== a.on || ( on && id !== a.id );
+    if ( on ) this._world().look( this._eyeDir() ); // (the others go aside for this view)
     // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom), after the
     // last selection's own spread was undone if she moved nothing by hand (_apartNext)
     if ( on && keep && a.on ) a.to = this._apartNext( id );
@@ -1438,6 +1439,31 @@ export class Viewer {
     this._zoomLimit();
     if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
     this.emit( 'rails', this.railState );
+  }
+
+  // the direction from the model to the eye (model space), at the end of a flight that runs
+  _eyeDir() {
+    const d = this._direction(), s = Math.sin( d.phi );
+    const v = new THREE.Vector3( s * Math.sin( d.theta ), Math.cos( d.phi ), s * Math.cos( d.theta ) );
+    return v.applyQuaternion( this.frameQ.clone().invert() ).transformDirection( this.root.matrixWorld.clone().invert() ).toArray();
+  }
+
+  // The camera was turned to the selected part right after it was selected (a pick from the
+  // list): the others go aside for that view, unless she has moved something by hand since.
+  // turned: she turned the model herself and it came to rest; the others go aside again only
+  // when they cover more than a little (seeAgain) of the selected part from there.
+  _apartLook( turned = false ) {
+    const a = this._ap, W = this._spreadWorld;
+    if ( ! a.on || ! a.id || a.hand || a.base || ! a.plan || ! a.plan.aside ) return;
+    const dir = this._eyeDir();
+    if ( turned ) {
+      if ( a.anim || this.tween ) return;
+      const pos = new Map( [ ...a.to ].map( ( [ k, v ] ) => [ k, v.toArray() ] ) );
+      if ( W.covered( a.id, dir, pos, ( k ) => { const m = this.parts.get( k ).mesh; return ! m || ! m.visible; } ) <= W.R.seeAgain + ( a.plan.over || 0 ) ) return;
+    }
+    if ( ! W.look( dir ) ) return;
+    const ms = a.anim ? a.anim.ms : this._apartMs( APART_MS );
+    this._apartAim( a.id, ms );
   }
 
   // one step of the animation (in the frame loop); false when it has ended
@@ -1654,7 +1680,9 @@ export class Viewer {
     const parts = [ ...this.parts ].map( ( [ id, p ] ) => ( { id, c: p.def.center, min: p.def.bbox.min, max: p.def.bbox.max } ) );
     const up = [ 0, 0, 0 ];
     up[ Math.max( 0, [ 'X', 'Y', 'Z' ].indexOf( this.manifest.up ) ) ] = 1;
-    return ( this._spreadWorld = new SpreadWorld( parts, this._spreadData, ( id ) => this._solidOf( id ), up ) );
+    // (every region with a description has its parts go aside for the view, unless its rules say aside: 0)
+    const data = this._spreadData && { ...this._spreadData, rules: { aside: 1, ...this._spreadData.rules } };
+    return ( this._spreadWorld = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up ) );
   }
 
   _solidOf( id ) {
@@ -2242,6 +2270,11 @@ export class Viewer {
 
   // Turn the camera so the part faces the viewer.
   focusPart( id, ms = 350 ) {
+    this._focusPart( id, ms );
+    if ( id === this.selected ) this._apartLook();
+  }
+
+  _focusPart( id, ms ) {
     const p = this.parts.get( id );
     if ( ! p ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
@@ -2554,6 +2587,7 @@ export class Viewer {
       if ( pulsing ) this._pulse.rested = true;
       if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
       this.emit( 'rest' );
+      this._apartLook( true );
       this._learnAtRest();
     }
   };

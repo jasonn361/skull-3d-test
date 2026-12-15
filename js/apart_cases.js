@@ -71,13 +71,12 @@ export async function runApartCases( app, h ) {
   // view (keepInView) has its own cases at the end
   const keepViewAtStart = v.keepView;
   v.keepView = false;
-  // the region's popOut (every selected part comes out on its first rail at once, with longer
-  // rails): the cases below were written for the plain rule (a part starts home, a tooth pulled
-  // out), so they run with the region's description without popOut and its rail length; the
-  // popOut itself has its own case at the end, with the description as the page has it
+  // the region's `aside` (the others go aside for the camera's view, see SpreadWorld.aside): the
+  // cases below were written for the plain rule, so they run with the region's description
+  // without it; aside has its own cases at the end, with the description as the page has it
   const regionData = app.spreadReady ? await app.spreadReady : null;
-  const plainData = regionData && regionData.rules && regionData.rules.popOut > 0
-    ? { ...regionData, rules: Object.fromEntries( Object.entries( regionData.rules ).filter( ( [ k ] ) => k !== 'popOut' && k !== 'railMax' ) ) } : regionData;
+  const plainData = regionData && regionData.rules && regionData.rules.aside > 0
+    ? { ...regionData, rules: { ...regionData.rules, aside: 0 } } : regionData;
   if ( plainData !== regionData ) v.setSpreadData( plainData );
   // a tap on the canvas with the page's own rule (pointer down and up at one spot)
   const tap = ( x, y ) => {
@@ -2052,26 +2051,59 @@ export async function runApartCases( app, h ) {
       clean();
     }
 
-    // ---- the region's popOut: a selected part comes out of the model on its first rail at once ----
+    // ---- aside: the selected part stays, every other part goes back on its own line until the view is clear ----
     if ( plainData !== regionData ) {
       v.setSpreadData( regionData );
-      v.spreadOnSelect = true;
-      const pop = regionData.rules.popOut, f = {};
-      for ( const id of [ 'frontal_bone', 'parietal_bone_l', 'occipital_bone' ].filter( ( k ) => v.parts.has( k ) ) ) {
-        v.select( id );
-        for ( let i = 0; i < 100 && ! ( v._ap.on && v._ap.rails.length && ! v._ap.anim ); i ++ ) { await wait( 50 ); land(); }
-        land();
-        const at = v._ap.cur.get( id ), r = v._ap.rails[ 0 ], s0 = v.railState && v.railState.s ? v.railState.s[ 0 ] : null;
-        const want = r ? Math.min( pop, r.len ) : 0;
-        f[ id ] = { mm: at ? mm( at.length() ) : 0, wantMm: mm( want ), railMm: r ? mm( r.len ) : 0, s0: s0 === null ? null : mm( s0 ),
-          along: at && r ? r6( at.clone().normalize().dot( r.dir ) ) : 0 };
-        v.setApart( false, 0 ); v.select( null ); land();
+      const W = v._world(), f = { moved: [], covered: [], least: [], twins: [], torn: [], left: [], pieces: 0, slow: 0 }, zero = [ 0, 0, 0 ];
+      for ( const k of W.missing() ) W.solid( k );
+      const eyes = [ [ 0, 0, 1 ], [ - 0.63, 0.21, 0.75 ], [ 1, 0, 0 ], [ 0, 0, - 1 ] ];
+      for ( const e of eyes ) {
+        W.look( e );
+        for ( const id of allIds ) {
+          if ( ! W.solid( id ) ) continue;
+          const t0 = performance.now(), p = W.planned( id );
+          f.slow = Math.max( f.slow, performance.now() - t0 );
+          if ( p.to.has( id ) || p.pull > 0 ) f.moved.push( id );
+          const c = W.covered( id, W.eye, p.to );
+          if ( c > ( W.groups.some( ( g ) => g.base === id ) ? 0.27 : 0.15 ) ) f.covered.push( id + ' ' + e.join() + ' ' + r6( c ) );
+          // the parts of a group have one offset; nothing is left in another part
+          for ( const g of p.pieces || [] ) if ( g.some( ( k ) => ! p.to.has( k ) || p.to.get( k ).some( ( x, i ) => x !== p.to.get( g[ 0 ] )[ i ] ) ) ) f.torn.push( id + ':' + g[ 0 ] );
+          f.pieces = Math.max( f.pieces, ( p.pieces || [] ).length );
+          if ( p.left.length ) f.left.push( id + ' ' + p.left[ 0 ].join( '|' ) );
+          // what touches the selected part has left it
+          for ( const k of W.near( id ) ) if ( ! p.to.has( k ) ) f.least.push( id + '|' + k + ' ' + e.join() );
+          const tw = W.twin.get( id );
+          if ( tw ) {
+            // (a part on the outside is cleared from the side it is seen from: its twin from the mirrored one)
+            if ( W.outer( id ) ) W.look( W.mirror( e ) );
+            const q = W.planned( tw );
+            W.look( e );
+            for ( const [ k, o ] of p.to ) { const m = W.mirror( q.to.get( W.twin.get( k ) || k ) || zero ); if ( Math.hypot( m[ 0 ] - o[ 0 ], m[ 1 ] - o[ 1 ], m[ 2 ] - o[ 2 ] ) > 1e-9 ) f.twins.push( id + ':' + k ); }
+          }
+        }
       }
+      f.slow = r6( f.slow );
+      o.aside = f;
+      check( 'apart, aside: whichever part is selected, from the front, the side, behind and half way: it stays where it is, what touches it leaves it, the others cover no more than 15 % of it from there (a jaw with its row of teeth lifted out: 27 %), the parts of a group move by one offset, nothing is pushed into another part, and a left and a right part spread as exact mirror images',
+        ! f.moved.length && ! f.covered.length && ! f.least.length && ! f.twins.length && ! f.torn.length && ! f.left.length, J( { ...f, covered: f.covered.slice( 0, 12 ), least: f.least.slice( 0, 12 ), twins: f.twins.slice( 0, 6 ) } ) );
+      // turned until the others cover it: they go aside again for the new view; a small turn moves nothing
+      v.spreadOnSelect = true; v.view( 'front', 0 ); land();
+      const id = allIds.includes( 'inferior_nasal_concha_l' ) ? 'inferior_nasal_concha_l' : 'fibula_r';
+      v.select( id );
+      for ( let i = 0; i < 100 && ! ( v._ap.on && ! v._ap.anim ); i ++ ) { await wait( 50 ); land(); }
+      const first = offsetsCopy();
+      v._apartLook( true ); land();
+      const stays = sameOffsets( first, v.apart.offsets );
+      v.nudge( allIds.includes( 'fibula_r' ) ? Math.PI / 2 : - Math.PI / 2, 0 ); land();
+      const cov = () => W.covered( id, v._eyeDir(), new Map( [ ...v.apart.offsets ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) ) );
+      const before = cov();
+      v._apartLook( true ); land();
+      const after = cov();
+      check( 'apart, aside: at rest nothing moves again while the selected part is in view; turned until others cover it, they go aside for the new view',
+        stays && after <= 0.15 && ( before <= 0.15 || after < before ), J( { id, stays, before, after } ) );
       v.spreadOnSelect = false;
       v.setSpreadData( plainData );
       clean();
-      check( 'apart, popOut: a selected cap bone (frontal, left parietal, occipital) comes out of the skull at once on its first rail, as far as the region\'s popOut (40 mm) or its rail, whichever is less, standing at that point of its rail',
-        Object.keys( f ).length === 3 && Object.values( f ).every( ( x ) => x.wantMm >= 30 && Math.abs( x.mm - x.wantMm ) < 0.01 && Math.abs( x.s0 - x.wantMm ) < 0.01 && x.along > 0.999 ), J( f ) );
     }
   } finally {
     if ( plainData !== regionData ) v.setSpreadData( regionData );

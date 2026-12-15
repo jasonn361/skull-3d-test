@@ -231,12 +231,16 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   radK: 0.15, radMin: 0.002, radMax: 0.006, popClear: 0.002,
   // popOut: a region may have every selected part come out on its first rail at once, this far
   // at most (0: only a part in its socket does, as far as takes it out of its base)
-  popOut: 0 };
+  popOut: 0,
+  // aside: 1: the selected part stays and the others go aside, each on its own line away from
+  // it, until none covers it from where the camera looks (see aside); the figures below are its own
+  aside: 0, seeCell: 0.003, seeEdge: 0.004, seeLeft: 0.02, seeStep: 0.004, seeTurn: 1, seeThrough: 8, seePush: 1.5, seeAgain: 0.15, seeGroup: 0.7, seeRow: 12, seeFurther: 0.02, seeGapK: 0.4, seeGapMin: 0.006, seeGapMax: 0.028 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
 const mul = ( a, k ) => [ a[ 0 ] * k, a[ 1 ] * k, a[ 2 ] * k ];
 const dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ];
+const cross = ( a, b ) => [ a[ 1 ] * b[ 2 ] - a[ 2 ] * b[ 1 ], a[ 2 ] * b[ 0 ] - a[ 0 ] * b[ 2 ], a[ 0 ] * b[ 1 ] - a[ 1 ] * b[ 0 ] ];
 const len = ( a ) => Math.sqrt( dot( a, a ) );
 const unit = ( a ) => { const l = len( a ); return l > 1e-12 ? mul( a, 1 / l ) : null; };
 const clamp = ( x, a, b ) => Math.min( b, Math.max( a, x ) );
@@ -314,6 +318,8 @@ export class SpreadWorld {
     }
     this._solid = new Map();
     this._plans = new Map();
+    this._views = new Map(); // what a part shows to an eye (see _seen)
+    this.eye = null; this._eyeKey = '';
     this._hidden = new Map();
     this._walls = new Map();
     this._all = null;
@@ -373,10 +379,16 @@ export class SpreadWorld {
   // rules have not changed. The viewer makes them ahead, one at a time (unplanned), so that a
   // selection finds its spread ready.
   planned( sel ) {
-    const key = JSON.stringify( RULES ) + JSON.stringify( this.over || null );
+    const key = JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 ? this._eyeKey : '' );
     if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._plansKey = key; }
     let p = this._plans.get( sel );
-    if ( ! p ) {
+    if ( ! p && this.R.aside > 0 ) {
+      // (a mirrored pair: one side is worked out, the other is its mirror image)
+      const tw = this.twin.get( sel ), other = tw && this.solid( tw ) && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at;
+      const eye = this.eye || this.eyes[ 0 ] || [ 0, 0, 1 ], out = this.outer( sel );
+      p = other ? this.mirrorPlan( this.aside( tw, out ? this.mirror( eye ) : eye ) ) : this.aside( sel, eye );
+      if ( this.solid( sel ) && ! this.missing().length ) { this._plans.set( sel, p ); if ( tw && this.solid( tw ) && ! out ) this._plans.set( tw, this.mirrorPlan( p ) ); }
+    } else if ( ! p ) {
       // A mirrored pair spreads as mirror images of each other: both sides are worked out on
       // their own (the small differences of the two meshes can send their neighbours different
       // ways), and the side whose spread moves its neighbours further (the one that shows more)
@@ -386,42 +398,334 @@ export class SpreadWorld {
       if ( tw && ! this._pairing ) {
         this._pairing = true;
         let a, b;
-        try { a = this.buried( this.plan( sel ) ); b = this.buried( this.plan( tw ) ); } finally { this._pairing = false; }
+        try { a = this.plan( sel ); b = this.plan( tw ); } finally { this._pairing = false; }
         const far = ( P ) => { let n = 0; for ( const [ k, x ] of P.to ) if ( k !== P.sel ) n += len( x ); return n; };
         const fa = far( a ), fb = far( b );
         const keepA = fa > fb + 1e-6 || ( Math.abs( fa - fb ) <= 1e-6 && this.parts.get( sel ).c[ this.mid.axis ] >= this.mid.at );
         p = keepA ? a : this.mirrorPlan( b );
         if ( this.solid( tw ) && ! this.missing().length ) this._plans.set( tw, keepA ? this.mirrorPlan( a ) : b );
-      } else p = this.buried( this.plan( sel ) );
+      } else p = this.plan( sel );
       if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p );
     }
     return p;
   }
 
-  // A part buried inside the model (wide 2 or more: the inferior nasal conchae, the vomer, the
-  // ethmoid, the palatines ...) with the region's popOut comes straight out on its own: nothing
-  // else moves, and it goes out to the front (a way that faces one of the region's views) to the
-  // first place where it is clear of every part, and popClear plus its own half size (15 mm at
-  // least) beyond, so it stands visibly apart, through what is
-  // in front of it on the way. Of those ways, the shortest. (Spread like the others, it either
-  // stayed inside or, sent further, pushed the jaw, the maxillae and the palatines apart, or came
-  // out through the palate among the teeth.)
-  buried( P ) {
-    if ( ! ( this.R.popOut > 0 ) || ! ( P.wide >= 2 ) || ! this.eyes.length ) return P;
-    const sel = P.sel, zero = [ 0, 0, 0 ], step = this.R.railStep, most = 2 * this.R.railMax, extra = this.R.popClear + Math.max( 0.015, this.parts.get( P.sel ).R );
-    const others = [ ...this.parts.keys() ].filter( ( k ) => k !== sel && this.solid( k ) );
-    let best = null;
-    for ( const d of DIRS ) {
-      if ( Math.max( ...this.eyes.map( ( e ) => dot( d, e ) ) ) < 0.7 ) continue;
-      let last = - 1;
-      for ( let t = 0; t <= most + 1e-9; t += step ) if ( others.some( ( k ) => this.hits( sel, mul( d, t ), k, zero ) ) ) last = t;
-      if ( last + step > most ) continue; // not out within reach
-      const e = Math.round( ( Math.max( 0, last ) + step + extra ) * 1e6 ) / 1e6;
-      if ( ! best || e < best.e - 1e-9 ) best = { d: d.slice(), e };
+  // Where the camera looks from (a direction from the model to the eye, model space), in steps of
+  // about ten degrees: the plans of aside are made for it. True when that is a new direction.
+  look( dir ) {
+    const u = dir && unit( dir );
+    if ( ! u ) return false;
+    const q = unit( u.map( ( x ) => Math.round( x * 5 ) / 5 ) ), key = q.map( ( x ) => x.toFixed( 2 ) ).join();
+    if ( key === this._eyeKey ) return false;
+    this.eye = q; this._eyeKey = key;
+    return true;
+  }
+
+  // What the parts ids show to the eye e: their surface cubes on a grid square to e, for every
+  // square the depth of the cube nearest to the eye. axes: the grid's two directions.
+  _seen( ids, e, axes ) {
+    const key = ids.join() + '|' + e.map( ( x ) => x.toFixed( 4 ) ).join();
+    let r = this._views.get( key );
+    if ( r ) return r;
+    const c = this.R.seeCell, m = new Map(), [ u, w ] = axes;
+    for ( const k of ids ) {
+      const A = this.solid( k );
+      if ( ! A ) continue;
+      for ( let i = 0, n = A.m * 3, p = A.pts; i < n; i += 3 ) {
+        const x = p[ i ], y = p[ i + 1 ], z = p[ i + 2 ];
+        const q = ( Math.round( ( x * u[ 0 ] + y * u[ 1 ] + z * u[ 2 ] ) / c ) + 4096 ) * 8192 + Math.round( ( x * w[ 0 ] + y * w[ 1 ] + z * w[ 2 ] ) / c ) + 4096;
+        const d = x * e[ 0 ] + y * e[ 1 ] + z * e[ 2 ], was = m.get( q );
+        if ( was === undefined || d > was ) m.set( q, d );
+      }
     }
-    if ( ! best ) return P;
-    return { ...P, to: new Map(), kind: new Map(), units: [], rails: [ { dir: best.d, len: best.e, through: true } ],
-      boxed: false, way: { dir: best.d, given: false, blockers: [], tried: 1 }, stops: [], pushes: [], left: [], shift: null, pull: best.e, buried: true };
+    r = { n: m.size, q: Int32Array.from( m.keys() ), d: Float32Array.from( m.values() ), m };
+    if ( this._views.size > 600 ) this._views.clear();
+    this._views.set( key, r );
+    return r;
+  }
+
+  // the two ways along the part's length (its points' main axis); none for a part about as wide
+  longWays( id ) {
+    const A = this.solid( id ), m = [ 0, 0, 0, 0, 0, 0 ];
+    if ( ! A || A.m < 4 ) return [];
+    for ( let i = 0, p = A.pts; i < A.m * 3; i += 3 ) {
+      const x = p[ i ] - A.c[ 0 ], y = p[ i + 1 ] - A.c[ 1 ], z = p[ i + 2 ] - A.c[ 2 ];
+      m[ 0 ] += x * x; m[ 1 ] += x * y; m[ 2 ] += x * z; m[ 3 ] += y * y; m[ 4 ] += y * z; m[ 5 ] += z * z;
+    }
+    let d = [ 0.3, 0.9, 0.2 ];
+    for ( let i = 0; i < 40; i ++ ) d = unit( [ m[ 0 ] * d[ 0 ] + m[ 1 ] * d[ 1 ] + m[ 2 ] * d[ 2 ], m[ 1 ] * d[ 0 ] + m[ 3 ] * d[ 1 ] + m[ 4 ] * d[ 2 ], m[ 2 ] * d[ 0 ] + m[ 4 ] * d[ 1 ] + m[ 5 ] * d[ 2 ] ] ) || d;
+    const along = m[ 0 ] * d[ 0 ] * d[ 0 ] + m[ 3 ] * d[ 1 ] * d[ 1 ] + m[ 5 ] * d[ 2 ] * d[ 2 ] + 2 * ( m[ 1 ] * d[ 0 ] * d[ 1 ] + m[ 2 ] * d[ 0 ] * d[ 2 ] + m[ 4 ] * d[ 1 ] * d[ 2 ] );
+    return along > 0.5 * ( m[ 0 ] + m[ 3 ] + m[ 5 ] ) ? [ d, mul( d, - 1 ) ] : [];
+  }
+
+  // a part of a pair that stands on the outside of the body, not near the midline
+  outer( id ) { const m = this.mid; return !! m && Math.abs( this.parts.get( id ).c[ m.axis ] - m.at ) > 0.2 * ( this.max[ m.axis ] - this.min[ m.axis ] ); }
+
+  // the two directions of the grid square to the eye e
+  _axes( e ) { const u = unit( cross( Math.abs( dot( e, this.up ) ) > 0.95 ? [ 1, 0, 0 ] : this.up, e ) ); return [ u, cross( e, u ) ]; }
+
+  // The share (0 to 1) of what the part sel shows to the eye that other parts cover, as they
+  // stand (pos: id -> offset; skip( id ): a part that is not drawn).
+  covered( sel, dir, pos, skip = () => false ) {
+    const e = unit( dir ), axes = this._axes( e ), c = this.R.seeCell, zero = [ 0, 0, 0 ], own = this._seen( [ sel ], e, axes ), over = new Set(), at = pos.get( sel ) || zero;
+    for ( const k of this.parts.keys() ) {
+      if ( k === sel || skip( k ) ) continue;
+      const v = sub( pos.get( k ) || zero, at ), P = this._seen( [ k ], e, axes ), by = Math.round( dot( v, axes[ 0 ] ) / c ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / c ), dd = dot( v, e );
+      for ( let i = 0; i < P.n; i ++ ) { const d = own.m.get( P.q[ i ] + by ); if ( d !== undefined && P.d[ i ] + dd > d + 2 * VOX ) over.add( P.q[ i ] + by ); }
+    }
+    return own.n ? over.size / own.n : 0;
+  }
+
+  // The other parts go aside. The selected part stays where it is. Every other part (a group of
+  // the data as one) has its own line: from the centre of the selected part through its own
+  // centre. It goes back along that line until
+  //   - it does not cover the selected part from where the camera looks (and from the mirrored
+  //     side, so that the two halves of the body spread alike),
+  //   - it stands off the selected part by the gap, when it touches it, and
+  //   - it is in none of the parts nearer to the selected part, which have gone before it.
+  // A part that does none of this at home stays there. When a part's line points at the eye (it
+  // would come nearer and still cover), or leads through the selected part, the line is turned
+  // to the nearest of the cube's directions that clears it sooner. Only shapes, places and the
+  // eye are used: nothing in here knows a part.
+  aside( sel, from = this.eye ) {
+    const t0 = now(), S = this.parts.get( sel ), A = this.solid( sel ), zero = [ 0, 0, 0 ], R = this.R, mid = this.onMid( sel );
+    const none = { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, shift: null, pull: 0, aside: true, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
+    if ( ! A ) return none;
+    const eye = from || this.eyes[ 0 ] || [ 0, 0, 1 ], eyes = [ eye ];
+    // (the mirrored side too, but not for a part on the outside of the body seen from its own
+    // side: through the whole model from the other side, its neighbours would have to go far)
+    const facing = this.outer( sel ) && eye[ this.mid.axis ] * ( S.c[ this.mid.axis ] - this.mid.at ) > 0;
+    if ( this.mid && ! facing && Math.abs( eye[ this.mid.axis ] ) > 1e-6 ) eyes.push( this.mirror( eye ) );
+    // the selected part as each eye sees it, with an edge around it that is kept clear too
+    const views = eyes.map( ( e ) => {
+      const axes = this._axes( e ), [ u, w ] = axes;
+      const own = this._seen( [ sel ], e, axes ), r = Math.round( R.seeEdge / R.seeCell ), m = new Map();
+      let u0 = Infinity, u1 = - Infinity, w0 = Infinity, w1 = - Infinity;
+      for ( const [ q, d ] of own.m ) for ( let i = - r; i <= r; i ++ ) for ( let j = - r; j <= r; j ++ ) {
+        const k = q + i * 8192 + j, was = m.get( k );
+        if ( was === undefined || d > was ) m.set( k, d );
+        const a = k >> 13, b = k & 8191;
+        if ( a < u0 ) u0 = a; if ( a > u1 ) u1 = a; if ( b < w0 ) w0 = b; if ( b > w1 ) w1 = b;
+      }
+      const W = w1 - w0 + 1, grid = new Float32Array( ( u1 - u0 + 1 ) * W ).fill( Infinity );
+      for ( const [ k, d ] of m ) grid[ ( ( k >> 13 ) - u0 ) * W + ( k & 8191 ) - w0 ] = d + 2 * VOX;
+      return { e, u, w, axes, grid, u0, u1, w0, w1, W, most: Math.max( 2, Math.floor( R.seeLeft * own.n ) ) };
+    } );
+    // the parts ids, moved by v, cover more than a trace of the selected part
+    const covers = ( ids, v, share = 1 ) => {
+      for ( const V of views ) {
+        const P = this._seen( ids, V.e, V.axes ), du = Math.round( dot( v, V.u ) / R.seeCell ), dw = Math.round( dot( v, V.w ) / R.seeCell ), dd = dot( v, V.e );
+        let n = 0;
+        for ( let i = 0; i < P.n; i ++ ) {
+          const q = P.q[ i ], a = ( q >> 13 ) + du, b = ( q & 8191 ) + dw;
+          if ( a < V.u0 || a > V.u1 || b < V.w0 || b > V.w1 ) continue;
+          if ( P.d[ i ] + dd > V.grid[ ( a - V.u0 ) * V.W + b - V.w0 ] && ++ n > V.most * share ) return true;
+        }
+      }
+      return false;
+    };
+    // the units, the nearest to the selected part first
+    const units = [], used = new Set( [ sel ] ), near = this.near( sel );
+    const add = ( key, ids ) => {
+      ids = ids.filter( ( k ) => ! used.has( k ) && this.solid( k ) );
+      if ( ! ids.length ) return;
+      for ( const k of ids ) used.add( k );
+      const lead = this.parts.get( ids.includes( key ) ? key : ids[ 0 ] );
+      units.push( { key: lead.id, ids, c: lead.c, R: lead.R, v: zero, kind: null, d: len( sub( lead.c, S.c ) ) } );
+    };
+    for ( const g of this.groups ) if ( g.base !== sel ) add( g.base, [ g.base, ...g.members ] );
+    // (the members of the selected base, a jaw's teeth, leave it as one row, along the mean of
+    // their ways out; the row may stand in front of a little more of its base than other parts)
+    for ( const g of this.groups ) if ( g.base === sel ) {
+      const n = units.length;
+      add( g.members[ 0 ], g.members );
+      const U = units[ n ];
+      if ( ! U ) continue;
+      let c = zero, o = zero;
+      for ( const k of U.ids ) { const p = this.parts.get( k ).c, w = this.out.get( k ) || zero; c = c.map( ( x, i ) => x + p[ i ] / U.ids.length ); o = o.map( ( x, i ) => x + w[ i ] ); }
+      U.c = c; U.d = len( sub( c, S.c ) ); U.way = unit( o ); U.row = true;
+    }
+    // (a set without the selected part: the pieces of it that still hang together)
+    for ( const set of this.sets ) {
+      const rest = set.filter( ( k ) => k !== sel );
+      while ( rest.length ) {
+        const piece = [ rest.shift() ];
+        for ( let i = 0; i < piece.length; i ++ ) { const n = this.near( piece[ i ] ); for ( let j = rest.length - 1; j >= 0; j -- ) if ( n.includes( rest[ j ] ) ) piece.push( rest.splice( j, 1 )[ 0 ] ); }
+        add( piece[ 0 ], piece );
+      }
+    }
+    for ( const k of this.parts.keys() ) add( k, [ k ] );
+    units.sort( ( a, b ) => a.d - b.d || ( a.key < b.key ? - 1 : 1 ) );
+    const unitOf = new Map();
+    for ( const U of units ) for ( const k of U.ids ) unitOf.set( k, U );
+    const placed = [], step = R.seeStep;
+    const inSel = ( U, v ) => U.ids.some( ( k ) => this.hits( k, v, sel, zero ) );
+    // none of it is left in the selected part (a tooth in its socket: out of it altogether)
+    const out = ( U, v ) => ! U.touch || ! U.ids.some( ( k ) => overlap( this.solid( k ), A, v[ 0 ], v[ 1 ], v[ 2 ], 2 ) > 2 );
+    const inside = ( U, v ) => U.ids.reduce( ( n, k ) => n + overlap( this.solid( k ), A, v[ 0 ], v[ 1 ], v[ 2 ] ), 0 );
+    // (what stands beyond a row leaves a visible gap to it: it is clear a little nearer too)
+    const short = ( v ) => { const l = len( v ); return l > R.seeGapMin ? mul( v, 1 - R.seeGapMin / l ) : zero; };
+    const free = ( U, v ) => ! placed.some( ( Q ) => ! same( Q.v, v ) && this.unitsHit( U, v, Q, Q.v ) || Q.row && ! still( v ) && this.unitsHit( U, short( v ), Q, Q.v ) );
+    for ( const U of units ) {
+      if ( U.done ) continue;
+      const T = mid && ! U.row ? unitOf.get( this.twin.get( U.key ) ) : null, pair = T && T !== U && T.ids.length === U.ids.length ? T : null;
+      const touch = U.touch = U.ids.some( ( k ) => near.includes( k ) );
+      if ( pair ) pair.touch = touch;
+      // (a region with `even`, a foot: what stands around goes too, so that no bone is left
+      // standing between two that move)
+      const gap = touch || R.even > 0 && U.ids.some( ( k ) => this.apartness( sel, k, 4 * S.R ) < 4 * S.R ) ? clamp( R.seeGapK * Math.min( S.R, U.R ), R.seeGapMin, R.seeGapMax ) : 0;
+      // (a mirrored pair goes as mirror images: a place is right when it is right for both)
+      const ok1 = ( X, v ) => ! inSel( X, v ) && out( X, v ) && free( X, v ) && ! covers( X.ids, v, X.row ? R.seeRow : 1 );
+      const ok = ( v ) => ok1( U, v ) && ! ( pair && ( ! ok1( pair, still( v ) ? zero : this.mirror( v ) ) || ! still( v ) && this.unitsHit( U, v, pair, this.mirror( v ) ) ) );
+      U.gap = gap; if ( pair ) pair.gap = gap;
+      if ( gap > 0 || ! ok( zero ) ) {
+        // its own line, and the directions near it
+        let own = unit( sub( U.c, S.c ) ) || unit( sub( U.c, this.mc ) ) || this.up;
+        const flat = ( d ) => { if ( d && mid && ! pair && ( U.row || this.onMid( U.key ) ) ) { d = d.slice(); d[ this.mid.axis ] = 0; d = unit( d ); } return d && this.flatSide( d ); };
+        own = flat( U.way || own ) || this.up;
+        const ways = [ own ];
+        for ( const x of [ ...eyes.map( ( e ) => unit( sub( own, mul( e, dot( own, e ) ) ) ) ), ...( touch ? this.longWays( U.key ) : [] ), ...DIRS ] ) { const d = flat( x ); if ( d && ! ways.some( ( y ) => dot( y, d ) > 0.995 ) ) ways.push( d ); }
+        const cost = ( d ) => 1 + R.seeTurn * ( 1 - dot( d, own ) );
+        ways.sort( ( a, b ) => cost( a ) - cost( b ) );
+        const most = 1.5 * ( S.R + U.R ) + 0.1, home = touch ? inside( U, zero ) : 0;
+        let best = null;
+        for ( const d of ways ) {
+          const f = cost( d );
+          let through = 0, push = 0;
+          for ( let t = gap; t <= most; t += step ) {
+            if ( best && ( t + R.seeThrough * through + R.seePush * push ) * f >= best.f ) break;
+            const v = mul( d, t );
+            if ( touch && inside( U, v ) > 1.3 * home + 4 || inSel( U, v ) ) { through += step; if ( inSel( U, v ) ) continue; }
+            if ( U.ids.some( ( k ) => this.crosses( [ k ], v ) ) ) break;
+            if ( ok( v ) ) { best = { v, f: ( t + R.seeThrough * through + R.seePush * push ) * f }; break; }
+            // (a way through parts that have not gone yet would push them all: a free way is better)
+            if ( units.some( ( Q ) => ! Q.done && Q !== U && Q !== pair && this.unitsHit( U, v, Q, zero ) ) ) push += step;
+          }
+        }
+        if ( best ) { U.v = best.v; U.kind = touch ? 'near' : 'out'; }
+        else if ( gap > 0 && ! inSel( U, mul( own, gap ) ) && free( U, mul( own, gap ) ) ) { U.v = mul( own, gap ); U.kind = 'near'; }
+      }
+      U.done = true; placed.push( U );
+      if ( pair && ! pair.done ) { pair.v = still( U.v ) ? zero : this.mirror( U.v ); pair.kind = U.kind; pair.done = true; placed.push( pair ); }
+    }
+    // The groups: parts that touch each other and go much the same way go as one piece, by one
+    // offset (the line from the selected part to the middle of the group first, then the mean of
+    // their own offsets, then the longest). Two pieces become one, the most alike first, when the
+    // whole piece still clears the selected part and everything around it, and none of its parts
+    // goes off its own line by more than about 45 degrees (seeGroup: the cosine) or much further
+    // than it had to. Around a part on the midline the mirrored pieces are joined together.
+    let blocks = units.filter( ( U ) => ! still( U.v ) ).map( ( U ) => ( { us: [ U ], v: U.v } ) );
+    const own = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B.v ] ) ), blockOf = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B ] ) );
+    const mate = ( U ) => ( mid ? unitOf.get( this.twin.get( U.key ) ) || U : U );
+    const pairs = [], plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
+    for ( let i = 0; i < blocks.length; i ++ ) for ( let j = i + 1; j < blocks.length; j ++ ) {
+      const P = blocks[ i ].us[ 0 ], Q = blocks[ j ].us[ 0 ];
+      if ( P.row || Q.row ) continue; // (a row stays a piece of its own)
+      if ( dot( unit( P.v ), unit( Q.v ) ) >= 0.3 && P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) ) ) pairs.push( [ P, Q ] );
+    }
+    const apart = ( [ P, Q ] ) => len( sub( blockOf.get( P ).v, blockOf.get( Q ).v ) );
+    // the piece us goes by v: every part of it is clear of the selected part, the view and the rest
+    const fits = ( us, v, others ) => us.every( ( U ) => {
+      const o = own.get( U ), a = len( v ), b = len( o );
+      return dot( v, o ) >= R.seeGroup * a * b && a <= 1.5 * b + R.seeFurther && a >= U.gap - 1e-9 && ! U.ids.some( ( k ) => this.crosses( [ k ], v ) )
+        && ! inSel( U, v ) && out( U, v ) && ! covers( U.ids, v, U.row ? R.seeRow : 1 ) && ! others.some( ( [ X, w ] ) => ! same( w, v ) && this.unitsHit( U, v, X, w ) || X.row && this.unitsHit( U, short( v ), X, w ) );
+    } );
+    for ( let again = true; again; ) {
+      again = false;
+      pairs.sort( ( a, b ) => apart( a ) - apart( b ) );
+      for ( let i = 0; i < pairs.length; i ++ ) {
+        const A1 = blockOf.get( pairs[ i ][ 0 ] ), B1 = blockOf.get( pairs[ i ][ 1 ] );
+        if ( A1 === B1 ) { pairs.splice( i --, 1 ); continue; }
+        let us = [ ...A1.us, ...B1.us ], ms = us.map( mate );
+        const both = mid && ms.some( ( U ) => us.includes( U ) ); // (the piece reaches over the midline)
+        if ( both ) { us = [ ...new Set( [ ...us, ...ms ].flatMap( ( U ) => ( blockOf.get( U ) ? blockOf.get( U ).us : [ U ] ) ) ) ]; ms = null; } else if ( ! mid ) ms = null;
+        if ( us.some( ( U ) => ! own.has( U ) ) || ms && ms.some( ( U ) => ! own.has( U ) ) ) continue;
+        const flat = ( x ) => { const d = x.slice(); if ( both ) d[ this.mid.axis ] = 0; return unit( d ); };
+        let c = zero, m = zero, far = zero, w = 0;
+        for ( const U of us ) { c = plus( c, mul( U.c, U.R ) ); w += U.R; m = plus( m, own.get( U ) ); if ( len( blockOf.get( U ).v ) > len( far ) ) far = blockOf.get( U ).v; }
+        const set = new Set( ms ? [ ...us, ...ms ] : us ), others = units.filter( ( U ) => ! set.has( U ) ).map( ( U ) => [ U, U.v ] );
+        let v = null;
+        for ( const d of [ flat( sub( mul( c, 1 / w ), S.c ) ), flat( m ), flat( far ) ] ) {
+          for ( const f of d ? [ 1, 1.25, 1.5 ] : [] ) {
+            const x = mul( d, len( far ) * f );
+            if ( fits( us, x, ms ? [ ...others, ...ms.map( ( U ) => [ U, this.mirror( x ) ] ) ] : others ) && ( ! ms || fits( ms, this.mirror( x ), others ) ) ) { v = x; break; }
+          }
+          if ( v ) break;
+        }
+        if ( ! v ) continue;
+        const join = ( list, x ) => { const B = { us: list, v: x }; for ( const U of list ) { U.v = x; blockOf.set( U, B ); } };
+        join( us, v );
+        if ( ms ) join( ms, this.mirror( v ) );
+        again = true;
+        break;
+      }
+    }
+    // What hangs on a larger piece goes with it: a piece (or parts still at home that hang
+    // together) that does not touch the selected part, beside a moved piece at least twice its
+    // size, takes that piece's offset when it is clear of everything there. So a foot is not
+    // torn because only some of its bones stood in the way.
+    const size = ( us ) => us.reduce( ( n, U ) => n + U.ids.reduce( ( x, k ) => x + this.solid( k ).m, 0 ), 0 );
+    const meets = ( P, Q ) => P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) );
+    for ( let again = true, n = 0; again && n < 100; n ++ ) {
+      again = false;
+      const all = [ ...new Set( blockOf.values() ) ], home = units.filter( ( U ) => still( U.v ) );
+      while ( home.length ) {
+        const us = [ home.shift() ];
+        for ( let i = 0; i < us.length; i ++ ) for ( let j = home.length - 1; j >= 0; j -- ) if ( meets( us[ i ], home[ j ] ) ) us.push( home.splice( j, 1 )[ 0 ] );
+        all.push( { us, v: zero } );
+      }
+      for ( const B of all ) B.n = size( B.us );
+      all.sort( ( a, b ) => a.n - b.n );
+      for ( const B of all ) {
+        if ( B.us.some( ( U ) => U.touch ) ) continue;
+        const ms = mid ? B.us.map( mate ) : null, both = ms && ms.some( ( U ) => B.us.includes( U ) );
+        for ( const Q of all.filter( ( x ) => x.n >= 2 * B.n && ! still( x.v ) && x.us.some( ( X ) => B.us.some( ( U ) => meets( U, X ) ) ) ).sort( ( a, b ) => b.n - a.n ) ) {
+          const v = Q.v;
+          if ( same( v, B.v ) || both && Math.abs( v[ this.mid.axis ] ) > 1e-9 || dot( v, B.v ) < 0 ) continue;
+          const set = new Set( both || ! ms ? B.us : [ ...B.us, ...ms ] ), others = units.filter( ( U ) => ! set.has( U ) ).map( ( U ) => [ U, U.v ] );
+          const clear = ( us, x, o ) => us.every( ( U ) => ! inSel( U, x ) && ! covers( U.ids, x ) && ! U.ids.some( ( k ) => this.crosses( [ k ], x ) ) && ! o.some( ( [ X, w ] ) => ! same( w, x ) && this.unitsHit( U, x, X, w ) ) );
+          const two = ms && ! both, mv = two && this.mirror( v );
+          if ( ! clear( B.us, v, two ? [ ...others, ...ms.map( ( U ) => [ U, mv ] ) ] : others ) || two && ! clear( ms, mv, others ) ) continue;
+          const take = ( us, x, P ) => { for ( const U of us ) { U.v = x; U.kind = U.kind || 'pushed'; blockOf.set( U, P ); } P.us.push( ...us ); };
+          take( B.us, v, Q );
+          if ( two ) take( ms, mv, all.find( ( x ) => x.us.includes( mate( Q.us[ 0 ] ) ) ) );
+          again = true;
+          break;
+        }
+        if ( again ) break;
+      }
+    }
+    blocks = [ ...new Set( blockOf.values() ) ];
+    const t1 = now(), to = new Map(), kind = new Map();
+    for ( const U of units ) if ( ! still( U.v ) ) for ( const k of U.ids ) { to.set( k, U.v.slice() ); kind.set( k, U.kind ); }
+    const left = [];
+    for ( let i = 0; i < units.length; i ++ ) for ( let j = i + 1; j < units.length; j ++ ) if ( this.unitsHit( units[ i ], units[ i ].v, units[ j ], units[ j ].v ) ) left.push( [ units[ i ].key, units[ j ].key ] );
+    // the rail: the free way of the selected part, for her own hand (its set way out, else the
+    // longest, towards the eye first)
+    const L = clamp( R.railK * S.R, R.railMin, R.railMax ), given = this.out.get( sel ) || null, rails = [];
+    const front = mid && this.mid ? unit( eye.map( ( x, k ) => ( k === this.mid.axis ? 0 : x ) ) ) || eye : eye;
+    const free1 = ( d ) => {
+      const most = Math.min( L, this.sideRoom( sel, zero, d ) );
+      let t = 0;
+      while ( t + R.railStep <= most + 1e-9 ) {
+        const v = mul( d, t + R.railStep );
+        let hit = false;
+        for ( const k of this.parts.keys() ) if ( k !== sel && this.solid( k ) && this.hits( sel, v, k, to.get( k ) || zero ) ) { hit = true; break; }
+        if ( hit ) break;
+        t += R.railStep;
+      }
+      return t >= most - R.railStep ? most : t;
+    };
+    let rail = null;
+    for ( const d of [ ...( given ? [ given ] : [] ), ...DIRS.filter( ( x ) => ! mid || Math.abs( x[ this.mid.axis ] ) < 1e-9 ).sort( ( a, b ) => dot( b, front ) - dot( a, front ) ) ] ) {
+      const n = free1( d );
+      if ( n >= R.railShort - 1e-9 && ( ! rail || n > rail.len + 1e-9 ) ) rail = { dir: d.slice(), len: n };
+      if ( rail && rail.len >= L - 1e-9 ) break;
+    }
+    if ( rail ) rails.push( rail );
+    return { ...none, to, kind, units: units.filter( ( U ) => ! still( U.v ) ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: 1, wall: false, far: false } ) ),
+      rails, boxed: ! rails.length, way: rail ? { dir: rail.dir, given: rail.dir.every( ( x, k ) => !! given && x === given[ k ] ), blockers: [], tried: 1 } : null, left, eye: eye.slice(), over: this.covered( sel, eye, to ), pieces: blocks.map( ( B ) => B.us.flatMap( ( U ) => U.ids ) ),
+      ms: { near: t1 - t0, way: 0, ripple: 0, rails: now() - t1 } };
   }
 
   // A plan in the mirror of the midline: every part named by its twin (a part with none, on the
@@ -437,7 +741,7 @@ export class SpreadWorld {
       stops: ( P.stops || [] ).map( ( [ k, f ] ) => [ id( k ), f ] ),
       pushes: ( P.pushes || [] ).map( ( [ k, ...r ] ) => [ id( k ), ...r ] ),
       left: ( P.left || [] ).map( ( pair ) => pair.map( id ) ),
-      shift: M( P.shift ), mirrored: true };
+      shift: M( P.shift ), pieces: P.pieces && P.pieces.map( ( g ) => g.map( id ) ), mirrored: true };
   }
 
   unplanned() { return this.missing().length ? [] : [ ...this.parts.keys() ].filter( ( k ) => ! this._plans.has( k ) ); }
