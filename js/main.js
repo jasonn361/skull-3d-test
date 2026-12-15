@@ -742,11 +742,22 @@ function wireSectionControls() {
 
 // When the section's name does not fit the title button (the upright iPad), the chevron goes
 // (the button still opens the list and says so to a screen reader), which gives the name its room.
+// Still too long: the My notes button beside it goes too (brief 12; My notes stays in the parts list).
 function fitTitle() {
   const btn = $( 'section-btn' ), name = btn?.querySelector( '.section-name' );
   if ( ! name ) return;
+  const brand = btn.closest( '.brand' );
+  if ( brand && ! brand.dataset.fitWatch ) {
+    // measured again when the button comes in, when the fonts arrive and when the name's room changes
+    brand.dataset.fitWatch = '1';
+    if ( typeof MutationObserver === 'function' ) new MutationObserver( () => fitTitle() ).observe( brand, { childList: true } );
+    if ( typeof ResizeObserver === 'function' ) new ResizeObserver( () => requestAnimationFrame( fitTitle ) ).observe( name );
+    document.fonts?.ready?.then( () => fitTitle(), () => {} );
+  }
   btn.classList.remove( 'tight' );
+  brand?.classList.remove( 'no-quick' );
   if ( name.scrollWidth > name.clientWidth + 0.5 ) btn.classList.add( 'tight' );
+  if ( brand?.querySelector( '.my-notes-quick' ) && name.scrollWidth > name.clientWidth + 0.5 ) brand.classList.add( 'no-quick' );
 }
 
 // The address of the other section: the section and the language, and what the student has open

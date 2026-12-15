@@ -24,7 +24,7 @@ const HL_KEYS = { colours: [ 'colour_yellow', 'colour_hl_green', 'colour_pink' ]
 export const TEXT_SIZES = [ 18, 22, 28 ];
 const TEXT_KEYS = [ 'text_small', 'text_medium', 'text_large' ];
 const TEXT_SMALL = 14, TEXT_READ = 17; // text under 14 px on the screen: the view comes closer, to 17 px
-const BOX_PAD = { x: 6, y: 4 }, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
+const BOX_PAD = { x: 6, y: 4 }, BOX_GRIP_MIN = 60, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
 const BOX_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
 const ruledBg = ( bg ) => !! bg && ( bg.kind === 'lined' || bg.kind === 'grid' );
 // the height of a line: on ruled paper the rule's own step, so typed lines sit on the rules
@@ -1564,6 +1564,7 @@ class NotePage {
     this.styleBox( ta, b );
     ta.style.top = ( b.top ?? b.y ) + 'px'; ta.style.width = b.w + 'px';
     this.boxLayer.append( ta );
+    edit.grip = this.makeGrip( edit );
     if ( b.el ) b.el.hidden = true;
     ta.addEventListener( 'input', () => {
       if ( this.edit !== edit ) return;
@@ -1594,7 +1595,61 @@ class NotePage {
     e.ta.style.height = 'auto';
     e.ta.style.height = ( e.ta.scrollHeight + 2 ) + 'px';
     if ( e.box.clash ) this.drawBoxes();
+    this.placeGrip();
     this.placeTextBar();
+  }
+  // brief 12 A: the handle on the right edge of the box being typed in. A drag makes the box
+  // wider or narrower (its text wraps again); the width is stored once, at the drop (one editBox,
+  // as a move stores once), and the field keeps the focus and the keyboard.
+  makeGrip( edit ) {
+    const g = el( 'div', 'np-box-grip' );
+    g.setAttribute( 'aria-hidden', 'true' );
+    g.append( el( 'span', 'np-box-grip-bar' ) );
+    this.keepFocus( g );
+    let drag = null;
+    const stop = ( ev ) => { ev.stopPropagation(); if ( ev.cancelable ) ev.preventDefault(); };
+    g.addEventListener( 'pointerdown', ( ev ) => {
+      if ( this.edit !== edit || ev.button > 0 ) return;
+      stop( ev );
+      this.keepT = performance.now() + 60000;
+      drag = { id: ev.pointerId, x: ev.clientX, w0: edit.ta.offsetWidth || edit.box.w, w: edit.box.w, s: this.ink.getView().scale || 1 };
+      try { g.setPointerCapture( ev.pointerId ); } catch ( err ) { /* the moves still come while over the handle */ }
+      g.classList.add( 'on' );
+    } );
+    g.addEventListener( 'pointermove', ( ev ) => {
+      if ( ! drag || ev.pointerId !== drag.id ) return;
+      stop( ev );
+      const b = edit.box, most = Math.max( BOX_GRIP_MIN, Math.floor( this.page.sheet.w - b.x ) );
+      drag.w = Math.round( Math.max( BOX_GRIP_MIN, Math.min( most, drag.w0 + ( ev.clientX - drag.x ) / drag.s ) ) );
+      edit.ta.style.width = drag.w + 'px';
+      this.growEdit();
+    } );
+    const end = ( ev ) => {
+      if ( ! drag || ev.pointerId !== drag.id ) return;
+      stop( ev );
+      const w = drag.w;
+      drag = null;
+      g.classList.remove( 'on' );
+      this.keepT = performance.now() + 600;
+      if ( this.edit !== edit ) return;
+      if ( w !== edit.box.w ) this.changeEdit( { w } );
+      edit.ta.style.width = edit.box.w + 'px';
+      this.growEdit();
+      try { edit.ta.focus( { preventScroll: true } ); } catch ( err ) { /* stays */ }
+    };
+    g.addEventListener( 'pointerup', end );
+    g.addEventListener( 'pointercancel', end );
+    this.boxLayer.append( g );
+    return g;
+  }
+  placeGrip() {
+    const e = this.edit;
+    if ( ! e || ! e.grip ) return;
+    // at least 44 screen px to touch, however small the page is shown
+    const s = this.ink.getView().scale || 1, gw = Math.max( 22, 44 / s ), b = e.box;
+    const r = [ b.x, b.top ?? b.y, b.x + e.ta.offsetWidth, ( b.top ?? b.y ) + e.ta.offsetHeight ];
+    const h = Math.max( r[ 3 ] - r[ 1 ], gw );
+    Object.assign( e.grip.style, { left: ( r[ 2 ] - gw / 2 ) + 'px', top: ( ( r[ 1 ] + r[ 3 ] ) / 2 - h / 2 ) + 'px', width: gw + 'px', height: h + 'px' } );
   }
   // the text she has typed goes to the store (a new version of the box)
   saveEdit() {
@@ -1631,6 +1686,7 @@ class NotePage {
     this.edit = null;
     const b = e.box, had = document.activeElement === e.ta;
     e.ta.remove();
+    if ( e.grip ) e.grip.remove();
     if ( this.textBarEl ) { this.textBarEl.remove(); this.textBarEl = null; }
     if ( b.hlc && ! b.text.trim() ) {
       // nothing in it: the box goes (one that had text before: a step that undo takes back)
@@ -1674,6 +1730,7 @@ class NotePage {
     this.edit = null;
     const b = e.box;
     e.ta.remove();
+    if ( e.grip ) e.grip.remove();
     if ( this.textBarEl ) { this.textBarEl.remove(); this.textBarEl = null; }
     if ( b.el ) b.el.remove();
     if ( b.hlc ) {
@@ -1799,6 +1856,27 @@ class NotePage {
     } else return null;
     this.drawBoxes();
     return { boxes: now.map( ( x ) => ( { id: x.hlc, b: this.boxRect( x ) } ) ), act: { on, off } };
+  }
+  // brief 12 B: the boxes she deleted on this page, offered by "restore erased" with the strokes.
+  // A box is one chain of versions (each edit a new version whose prev is the one before). A chain
+  // with a version shown is not erased (an older version of an edited box never comes back as
+  // erased, nor one an undo put back); of an erased chain only its last version comes back, and only
+  // when it has text (an emptied box went as empty).
+  erasedBoxes() {
+    const all = this.boxAll, root = ( h ) => { let x = all.get( h ), n = 0; while ( x && x.prev && all.has( x.prev ) && n ++ < 10000 ) x = all.get( x.prev ); return x ? x.hlc : h; };
+    const shown = new Set( [ ...this.boxes.keys() ].map( root ) );
+    const later = new Set( [ ...all.values() ].map( ( x ) => x.prev ).filter( Boolean ) );
+    if ( this.edit && this.edit.box.hlc ) shown.add( root( this.edit.box.hlc ) );
+    const out = [];
+    for ( const x of all.values() ) if ( ! this.boxes.has( x.hlc ) && ! later.has( x.hlc ) && typeof x.text === 'string' && x.text.trim() && ! shown.has( root( x.hlc ) ) ) out.push( x.hlc );
+    return out;
+  }
+  // erased strokes and deleted boxes back in one step (one undo takes them all away again)
+  restoreErased() {
+    if ( this.edit ) this.endEdit();
+    const on = this.erasedBoxes(), act = on.length ? { on, off: [] } : null;
+    if ( act ) this.onBoxAct( act, false );
+    return this.ink.restoreErased( act );
   }
   // undo (and redo) of a step with boxes: act.on were shown by the step, act.off hidden by it
   onBoxAct( act, undo ) {
@@ -2063,7 +2141,8 @@ class NotePage {
     if ( bg.kind === 'view' && bg.view && bg.view.section === this.app.section.id && ! this.o.retired ) {
       row( 'np_back_view', 'view', () => { const view = bg.view; this.close().then( () => { showView( this.app, view ); this.host.layout?.(); } ); } );
     }
-    if ( this.ink.hasErased() ) row( 'np_restore_erased', 'restore', () => { this.closePopup(); this.ink.restoreErased(); this.syncTools(); } );
+    const gone = this.erasedBoxes();
+    if ( this.ink.hasErased() || gone.length ) row( gone.length ? 'np_restore_erased_text' : 'np_restore_erased', 'restore', () => { this.closePopup(); this.restoreErased(); this.syncTools(); } );
     if ( this.stored ) row( 'share_more', 'share', () => this.openSharePanel( this.moreBtn ) );
     if ( this.stored && ! this.headless ) row( 'page_delete', 'trash', () => this.deletePage(), 'danger' );
     this.popupAt( this.moreBtn, menu, 'right' );

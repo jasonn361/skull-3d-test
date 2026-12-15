@@ -6,6 +6,7 @@ import { openStore, stampOf } from './store.js';
 import { openNotes, parseRenames, mapId, isRetired, shownDeleted, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { SECTIONS } from './sections.js';
+import { fold } from './tree.js';
 import { t, fill, nameOf, getLang } from './i18n.js';
 import { notice } from './ui.js';
 import { canTakeStill, bytesUrl } from './still.js';
@@ -568,10 +569,23 @@ class NotesFeature {
     b.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else this.openMyNotes(); } );
     document.querySelector( '#parts-drawer .drawer-head' ).append( b );
     this.myBtn = b;
+    // brief 12 C: My notes beside the section name too (2 taps to a note, was 4)
+    const brand = document.querySelector( '#topbar .brand' );
+    if ( brand ) {
+      const q = button( 'icon my-notes-quick', t( 'my_notes' ) );
+      q.id = 'my-notes-quick';
+      q.setAttribute( 'aria-expanded', 'false' );
+      q.append( icon( 'notes', 20 ) );
+      q.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else { this.openMyNotes( q ); } } );
+      brand.querySelector( '#title' )?.after( q );
+      brand.classList.add( 'has-quick' );
+      this.myQuick = q;
+    }
     new MutationObserver( () => this.relabel() ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
   }
   relabel() {
     this.myWord.textContent = t( 'my_notes' );
+    if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); }
     if ( this.saveWord ) { this.syncSaveRow(); this.loadWord.textContent = t( 'load_file' ); }
     if ( this.my ) this.fillMyNotes();
   }
@@ -607,7 +621,7 @@ class NotesFeature {
     this.treeData = out;
     return out;
   }
-  openMyNotes() {
+  openMyNotes( from ) {
     if ( this.my ) return;
     this.flushText();
     this.closeBgMenu();
@@ -622,8 +636,17 @@ class NotesFeature {
     x.firstChild.setAttribute( 'aria-hidden', 'true' );
     x.addEventListener( 'click', () => this.closeMyNotes( true ) );
     head.append( title, x );
+    // brief 12 C: a search over her typed notes and the part names (no tone marks needed, like the
+    // parts search)
+    const find = el( 'input', 'my-notes-find' );
+    find.type = 'search';
+    find.id = 'my-notes-find';
+    find.placeholder = t( 'my_notes_find' );
+    find.setAttribute( 'aria-label', t( 'my_notes_find' ) );
+    find.autocomplete = 'off'; find.spellcheck = false; find.setAttribute( 'autocorrect', 'off' ); find.setAttribute( 'autocapitalize', 'off' );
+    find.addEventListener( 'input', () => this.applyFind() );
     const body = el( 'div', 'my-notes-body' );
-    panel.append( head, body );
+    panel.append( head, find, body );
     $( 'app' ).append( panel );
     const key = ( e ) => {
       if ( e.key !== 'Escape' || openPage() ) return;
@@ -631,8 +654,9 @@ class NotesFeature {
       this.closeMyNotes( true );
     };
     window.addEventListener( 'keydown', key, true );
-    this.my = { el: panel, body, title, open: new Set(), off: () => window.removeEventListener( 'keydown', key, true ) };
+    this.my = { el: panel, body, title, find, from: from || this.myBtn, open: new Set(), off: () => window.removeEventListener( 'keydown', key, true ) };
     this.myBtn.setAttribute( 'aria-expanded', 'true' );
+    if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'true' );
     this.fillMyNotes();
     // upright, the parts list lies over the sheet's place: it closes, as it does for a card
     if ( this.app.WIDE && ! matchMedia( this.app.WIDE ).matches ) this.app.setDrawerOpen?.( false );
@@ -646,7 +670,9 @@ class NotesFeature {
     m.off();
     m.el.remove();
     this.myBtn.setAttribute( 'aria-expanded', 'false' );
-    if ( focusBack && this.myBtn.offsetParent ) this.myBtn.focus( { preventScroll: true } );
+    if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'false' );
+    const back = m.from && m.from.offsetParent ? m.from : this.myBtn;
+    if ( focusBack && back.offsetParent ) back.focus( { preventScroll: true } );
   }
   async fillMyNotes() {
     const m = this.my;
@@ -657,6 +683,8 @@ class NotesFeature {
     try { orphans = await this.notes.pagesWithoutHeader(); } catch ( e ) { orphans = []; }
     if ( this.my !== m || gen !== m.gen ) return;
     m.title.textContent = t( 'my_notes' );
+    m.find.placeholder = t( 'my_notes_find' );
+    m.find.setAttribute( 'aria-label', t( 'my_notes_find' ) );
     const list = this.notes.list(), st = this.notes.status(), byPart = new Map();
     const of = ( id ) => { if ( ! byPart.has( id ) ) byPart.set( id, { id, note: null, pages: [], name: null, sec: null } ); return byPart.get( id ); };
     for ( const r of list.notes ) if ( r.text.trim() ) { const p = of( mapId( r.part, this.renames ) ); p.note = r; p.name = r.name; p.sec = r.sec; }
@@ -703,7 +731,48 @@ class NotesFeature {
       out.push( sec );
     }
     if ( ! byPart.size && ! orphans.length && ! st.unreadable ) out.push( el( 'p', 'my-notes-empty', t( 'my_notes_empty' ) ) );
+    m.find.hidden = ! byPart.size;
     m.body.replaceChildren( ...out );
+    this.applyFind();
+  }
+  // the rows whose part name (both languages) or typed note holds what she typed; a group heading
+  // or a section with no row left goes too
+  applyFind() {
+    const m = this.my;
+    if ( ! m ) return;
+    const q = fold( m.find.value || '' ).trim();
+    let any = 0;
+    for ( const r of m.body.querySelectorAll( '.my-notes-row' ) ) {
+      const hit = ! q || ( r.dataset.find || '' ).includes( q );
+      const box = r.parentElement && r.parentElement.classList.contains( 'my-notes-retired' ) ? r.parentElement : r;
+      box.hidden = ! hit;
+      if ( hit ) any ++;
+    }
+    for ( const g of m.body.querySelectorAll( '.my-notes-sec > .note-thumbs' ) ) g.hidden = !! q;
+    for ( const sec of m.body.querySelectorAll( '.my-notes-sec' ) ) {
+      let head = null, seen = false;
+      for ( const c of sec.children ) {
+        if ( c.classList.contains( 'my-notes-group' ) ) { if ( head ) head.hidden = ! seen; head = c; seen = false; }
+        else if ( ! c.classList.contains( 'my-notes-section' ) && ! c.hidden ) seen = true;
+      }
+      if ( head ) head.hidden = ! seen;
+      sec.hidden = ! [ ...sec.children ].some( ( c ) => ! c.hidden && ! c.classList.contains( 'my-notes-section' ) && ! c.classList.contains( 'my-notes-group' ) );
+    }
+    let none = m.body.querySelector( '.my-notes-none' );
+    if ( q && ! any ) { if ( ! none ) { none = el( 'p', 'my-notes-empty my-notes-none' ); m.body.append( none ); } none.textContent = t( 'my_notes_no_match' ); }
+    else if ( none ) none.remove();
+  }
+  // the first page's small picture on a part's row (made lazily, as the tab's: the iPad has little memory)
+  rowThumb( h ) {
+    const th = el( 'span', 'note-thumb small my-notes-thumb' );
+    th.dataset.page = h.id;
+    th.dataset.kind = ( h.bg && h.bg.kind ) || 'plain';
+    th.setAttribute( 'aria-hidden', 'true' );
+    th.append( el( 'span', 'note-thumb-pic' ) );
+    const have = this.thumbs.get( h.id );
+    if ( have ) this.showThumb( th, have.url );
+    else if ( this.seen ) this.seen.observe( th ); else this.loadThumb( th );
+    return th;
   }
   myRow( p, tree, here ) {
     const part = here ? this.app.manifest.parts.find( ( x ) => x.id === p.id ) : null;
@@ -711,12 +780,16 @@ class NotesFeature {
     const row = button( 'my-notes-row' );
     row.dataset.part = p.id;
     row.dataset.section = tree.id;
+    row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text ].filter( Boolean ).join( ' ' ) );
     const top = el( 'span', 'my-notes-top' );
     top.append( el( 'span', 'my-notes-name', nameOf( names ) ) );
     if ( p.pages.length ) top.append( el( 'span', 'my-notes-pages', fill( t( 'my_notes_pages' ), { n: p.pages.length } ) ) );
-    row.append( top );
+    const main = el( 'span', 'my-notes-main' );
+    main.append( top );
     const first = p.note ? p.note.text.trim().split( '\n' )[ 0 ] : '';
-    if ( first ) row.append( el( 'span', 'my-notes-line', first.length > 60 ? first.slice( 0, 60 ) + '…' : first ) );
+    if ( first ) main.append( el( 'span', 'my-notes-line', first.length > 60 ? first.slice( 0, 60 ) + '…' : first ) );
+    if ( p.pages.length ) { row.classList.add( 'has-thumb' ); row.append( this.rowThumb( p.pages[ 0 ] ), main ); }
+    else row.append( main );
     row.addEventListener( 'click', () => this.goToPart( p.id, tree.id ) );
     return row;
   }
@@ -724,6 +797,7 @@ class NotesFeature {
     const m = this.my, box = el( 'div', 'my-notes-retired' ), open = m.open.has( p.id );
     const row = button( 'my-notes-row' );
     row.dataset.part = p.id;
+    row.dataset.find = fold( [ p.name && p.name.vi, p.name && p.name.en, p.note && p.note.text ].filter( Boolean ).join( ' ' ) );
     row.setAttribute( 'aria-expanded', String( open ) );
     const top = el( 'span', 'my-notes-top' );
     top.append( el( 'span', 'my-notes-name', nameOf( p.name ) ) );

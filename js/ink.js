@@ -1161,15 +1161,18 @@ export class Ink {
     return true;
   }
   hasErased() { for (const r of this.recs) if (r.erased) return true; return false; }
-  restoreErased() {                                                 // Q39 (b): one action, itself undoable
+  // box: the host's step for the boxes it put back with the strokes (brief 12 B), in the same action
+  restoreErased(box) {                                              // Q39 (b): one action, itself undoable
     this.endStroke('undo');
     if (this.selection) this.clearSelection();
     const ids = this.recs.filter(r => r.erased).map(r => r.hlc);
-    if (!ids.length) return 0;
-    this._giveMarks(ids.map(id => this._mark(id, false)));
-    this._action({ type: 'restore', hlcs: ids, undoDel: true });
+    if (!ids.length && !box) return 0;
+    if (ids.length) this._giveMarks(ids.map(id => this._mark(id, false)));
+    const a = { type: 'restore', hlcs: ids, undoDel: true };
+    if (box) a.box = box;
+    this._action(a);
     this.redrawDue = true; this._sched();
-    return ids.length;
+    return ids.length + (box ? box.on.length : 0);
   }
 
   // ----- the eraser: whole strokes (3.7) -----

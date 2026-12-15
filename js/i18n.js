@@ -426,6 +426,10 @@ const SECTION_TEXT = {
   text_deleted: {"vi": "Đã xóa ô chữ.", "en": "Text box deleted."},
   text_clash: {"vi": "2 bản", "en": "2 versions"},
   text_clash_hint: {"vi": "Ô chữ này có hai bản vì được sửa ở hai nơi cùng lúc. Hãy xóa bản không cần.", "en": "This text box has two versions: it was changed in two places at once. Delete the one you do not need."},
+  // brief 12 (2026-12-15): resize handle, deleted boxes restored, My notes search. The vi texts are drafts for the Vietnamese reader (brief 13).
+  np_restore_erased_text: {"vi": "Khôi phục nét và ô chữ đã xóa", "en": "Restore erased strokes and text"},
+  my_notes_find: {"vi": "Tìm trong ghi chú", "en": "Search notes"},
+  my_notes_no_match: {"vi": "Không có ghi chú nào khớp.", "en": "No notes match."},
   // ---- end of stage 3a
 };
 

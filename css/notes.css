@@ -142,6 +142,20 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .my-notes-pages { flex: none; padding: 1px 8px; border-radius: 10px; background: var(--hover); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .my-notes-line { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .my-notes-empty { margin: 18px 4px; color: var(--muted); }
+/* brief 12 C: the search field, a part's first page beside its row, the button beside the section name */
+.my-notes-find {
+  flex: none; display: block; width: 100%; min-height: 44px; margin: 0 0 8px; padding: 8px 12px; font: inherit; font-size: 16px;
+  color: var(--text); background: var(--hover); border: 1px solid var(--line); border-radius: 10px; outline: none;
+  user-select: text; -webkit-user-select: text;
+}
+.my-notes-find:focus-visible { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus); }
+.my-notes-find[hidden] { display: none; }
+.my-notes-row.has-thumb { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; }
+.my-notes-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.my-notes-row[hidden], .my-notes-retired[hidden], .my-notes-sec[hidden], .my-notes-group[hidden], .my-notes-sec > .note-thumbs[hidden] { display: none; }
+#topbar .brand.has-quick { flex-direction: row; align-items: center; gap: 2px; }
+#topbar .brand .my-notes-quick { flex: none; width: 44px; height: 44px; }
+#my-notes-quick[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
 .my-notes-retired .note-thumbs, .my-notes-sec > .note-thumbs { margin: 6px 10px 8px; }
 .my-notes-text {
   margin: 2px 10px 8px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.45;
@@ -278,6 +292,10 @@ textarea.np-box-edit {
 textarea.np-box-edit::placeholder { color: #8a94a6; opacity: 1; }
 .np-boxes.dark textarea.np-box-edit { background: rgba(22, 26, 34, 0.9); }
 .np-boxes.dark textarea.np-box-edit::placeholder { color: #aab3c2; }
+/* brief 12 A: the handle on the right edge of the box being typed in (a drag sets its width) */
+.np-box-grip { position: absolute; pointer-events: auto; touch-action: none; cursor: ew-resize; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.np-box-grip-bar { display: block; width: 6px; height: 60%; min-height: 18px; max-height: 40px; border-radius: 3px; background: #2f7df6; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
+.np-box-grip.on .np-box-grip-bar, .np-box-grip:hover .np-box-grip-bar { background: #1a5fd0; }
 /* the small bar over the box being typed in: the three sizes, Delete */
 #np-text-bar { display: flex; align-items: center; gap: 2px; padding: 4px 6px; z-index: 3; animation: none; }
 .np-size-a { display: block; font-weight: 650; line-height: 1; }
@@ -322,3 +340,15 @@ html.np-open #hint { display: none; }
   .np-dot, .note-bg-pic { forced-color-adjust: none; }
   .part-name .note-mark { forced-color-adjust: none; background: CanvasText; }
 }
+#topbar .brand.has-quick #title { flex: 1 1 auto; min-width: 0; }
+/* upright: the parts handle stays out of the My notes sheet (as for the review sheet) */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  body:has(#my-notes) #parts-tab { visibility: hidden; }
+}
+/* a phone: the section name keeps the room (My notes stays in the parts list) */
+@media (max-width: 479px) {
+  #topbar .brand .my-notes-quick { display: none; }
+}
+/* the section name did not fit beside it (main.js fitTitle): the name keeps the room */
+#topbar .brand.no-quick .my-notes-quick { display: none; }
+#topbar .brand.no-quick { flex-direction: column; }
