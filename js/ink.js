@@ -228,6 +228,7 @@ export class Ink {
     this.lastPenEnd = -1e9; this.palmLock = false;
     this.view = { s: 1, ox: 0, oy: 0 }; this.base = { s: 1, ox: 0, oy: 0 };
     this.aw = 1; this.ah = 1; this.fit = 1; this.ratio = 1; this.rl = 0; this.rt = 0;
+    this.room = { top: 0, bottom: 0 }; this.pull = 0; this.pullTimer = 0; this.wheelAt = -1e9; this.wheelArm = false;
     this.cx = null; this.lx = null; this.dead = false;
     this.redrawDue = false; this.cssDirty = false; this.raf = 0; this.wheelTimer = 0; this.stall = 0;
     this.eraseBox = null; this.circle = null;
@@ -341,7 +342,7 @@ export class Ink {
     this.endStroke('release');
     this.dead = true;
     if (this.raf) { (window.cancelAnimationFrame || clearTimeout)(this.raf); this.raf = 0; }
-    clearTimeout(this.wheelTimer);
+    clearTimeout(this.wheelTimer); clearTimeout(this.pullTimer); this.pull = 0;
     for (const f of this.off || []) f();
     if (this.ro) this.ro.disconnect();
     const v = shared();
@@ -440,7 +441,46 @@ export class Ink {
     v.s = clamp(v.s, this.fit, this.fit * K.ZOOM_MAX);
     const shw = this.sheet.w * v.s, shh = this.sheet.h * v.s;
     v.ox = shw >= this.aw ? clamp(v.ox, this.aw - shw, 0) : (this.aw - shw) / 2;
-    v.oy = shh >= this.ah ? clamp(v.oy, this.ah - shh, 0) : (this.ah - shh) / 2;
+    // brief 38: the room above and below the sheet (the note page's "page before" and "next page"
+    // bands lie there); a sheet that fits with its room stays centred
+    const rt = this.room.top, rb = this.room.bottom;
+    if (rt || rb) v.oy = shh + rt + rb > this.ah ? clamp(v.oy, this.ah - shh - rb, rt) : (this.ah - shh) / 2;
+    else v.oy = shh >= this.ah ? clamp(v.oy, this.ah - shh, 0) : (this.ah - shh) / 2;
+  }
+  // brief 38: the room in area pixels ({ top, bottom }); 0 is the sheet alone, as before
+  setRoom(r) {
+    this.room = { top: Math.max(0, +(r && r.top) || 0), bottom: Math.max(0, +(r && r.bottom) || 0) };
+    this._clamp(this.view); this.cssDirty = true; this._sched();
+  }
+  // a pull past the sheet's end and its room: only at the fit (not zoomed in past the width) and
+  // never while a stroke or a tool is open; the host may say no (a popup, typing)
+  _canPull() {
+    return !this.st && this.view.s <= (this.aw / this.sheet.w) * 1.02 + 1e-9 && (!this.o.canPull || !!this.o.canPull());
+  }
+  // a vertical move of the view by dy; the part the clamp stops goes to the pull (when allow);
+  // a move back takes the pull back first
+  _panY(dy, allow) {
+    let p = this.pull;
+    if (p && dy && Math.sign(dy) !== Math.sign(p)) { const c = Math.sign(dy) * Math.min(Math.abs(dy), Math.abs(p)); p += c; dy -= c; }
+    const before = this.view.oy;
+    this.view.oy += dy; this._clamp(this.view);
+    const extra = dy - (this.view.oy - before);
+    if (!this._canPull()) p = 0; else if (allow) p += extra;
+    this._setPull(p);
+  }
+  _setPull(p) {
+    p = clamp(p, -400, 400);
+    if (p === this.pull) return;
+    this.pull = p;
+    if (this.o.onPull) this.o.onPull(p, false, false);
+  }
+  // the fingers, the wheel or the mouse let go: the host opens the page or springs back
+  _endPull(cancel) {
+    const p = this.pull;
+    clearTimeout(this.pullTimer); this.pullTimer = 0;
+    if (!p) return;
+    this.pull = 0;
+    if (this.o.onPull) this.o.onPull(cancel || !this._canPull() ? 0 : p, true, !!cancel);
   }
   getView() { return { scale: this.view.s, ox: this.view.ox, oy: this.view.oy, fit: this.fit, max: this.fit * K.ZOOM_MAX, ratio: this.ratio }; }
   zoomAt(factor, ax, ay) {            // ax, ay in area coordinates
@@ -463,6 +503,7 @@ export class Ink {
     v.live.style.transform = mv && (mv.dx || mv.dy) ? 'translate(' + (tx + mv.dx * a.s) + 'px,' + (ty + mv.dy * a.s) + 'px) scale(' + k + ')' : tr;
     v.bg.style.transform = 'translate(' + a.ox + 'px,' + a.oy + 'px) scale(' + a.s + ')';
     this.cssDirty = false;
+    if (this.o.onView) this.o.onView({ s: a.s, ox: a.ox, oy: a.oy, w: this.sheet.w * a.s, h: this.sheet.h * a.s, aw: this.aw, ah: this.ah });
   }
 
   // ----- the frame loop: all drawing happens here, once per animation frame (3.1) -----
@@ -831,9 +872,9 @@ export class Ink {
   _move(e) {
     const t = this._time(e), type = e.pointerType || 'mouse';
     if (this.pdrag && this.pdrag.id === e.pointerId) {
-      this.view.ox += e.clientX - this.pdrag.x; this.view.oy += e.clientY - this.pdrag.y;
+      this.view.ox += e.clientX - this.pdrag.x; const dy = e.clientY - this.pdrag.y;
       this.pdrag.x = e.clientX; this.pdrag.y = e.clientY;
-      this._clamp(this.view); this.cssDirty = true; this._sched(); return;
+      this._panY(dy, true); this.cssDirty = true; this._sched(); return;
     }
     let rec = this.ptr.get(e.pointerId);
     if (!rec) {
@@ -899,7 +940,7 @@ export class Ink {
 
   _up(e) {
     const t = this._time(e), type = e.pointerType || 'mouse';
-    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this.redrawDue = true; this._sched(); return; }
+    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this._endPull(false); this.redrawDue = true; this._sched(); return; }
     const rec = this.ptr.get(e.pointerId);
     if (!rec) return;
     this.ptr.delete(e.pointerId);
@@ -910,7 +951,7 @@ export class Ink {
   }
   _cancel(e) {
     const t = this._time(e), type = e.pointerType || 'mouse';
-    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this.redrawDue = true; this._sched(); return; }
+    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this._endPull(true); this.redrawDue = true; this._sched(); return; }
     const rec = this.ptr.get(e.pointerId);
     if (!rec) return;
     this.ptr.delete(e.pointerId);
@@ -920,7 +961,7 @@ export class Ink {
   }
   _lost(e) {
     const t = this._time(e);
-    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this.redrawDue = true; this._sched(); return; }
+    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this._endPull(true); this.redrawDue = true; this._sched(); return; }
     const st = this.st;
     if (st && st.pid === e.pointerId && st.type !== 'touch') {
       const rec = this.ptr.get(e.pointerId); this.ptr.delete(e.pointerId);
@@ -1001,6 +1042,7 @@ export class Ink {
     const dx = b.cx - a.cx, dy = b.cy - a.cy;
     const m = [(a.cx + b.cx) / 2 - this.rl, (a.cy + b.cy) / 2 - this.rt];
     this.gest = { a: a.id, b: b.id, mode: 'pinch', d0: Math.max(1, Math.hypot(dx, dy)), m0: m, v0: { ...this.view } };
+    this._setPull(0);
     this._sched();
   }
   _gestMove(rec) {
@@ -1013,15 +1055,19 @@ export class Ink {
       const v0 = g.v0, s = clamp(v0.s * d / g.d0, this.fit, this.fit * K.ZOOM_MAX);
       const px = (g.m0[0] - v0.ox) / v0.s, py = (g.m0[1] - v0.oy) / v0.s;
       v.s = s; v.ox = m[0] - s * px; v.oy = m[1] - s * py;
+      const want = v.oy;
       this._clamp(v);
+      // brief 38: two fingers moving the sheet past its end (not zooming) pull to the next page
+      this._setPull(Math.abs(s / v0.s - 1) < 0.06 && this._canPull() ? want - v.oy : 0);
     } else if (rec.id === g.id) {
-      v.ox += rec.cx - g.lx; v.oy += rec.cy - g.ly; g.lx = rec.cx; g.ly = rec.cy;
-      this._clamp(v);
+      v.ox += rec.cx - g.lx; const dy = rec.cy - g.ly; g.lx = rec.cx; g.ly = rec.cy;
+      this._panY(dy, true);
     }
     this.cssDirty = true; this._sched();
   }
   _endGesture(byPen) {
     const g = this.gest; this.gest = null;
+    this._endPull(!!byPen);
     if (byPen && g) for (const id of [g.a, g.b]) { const p = this.ptr.get(id); if (p) p.role = 'ignored'; }
     this.redrawDue = true; this._sched();
   }
@@ -1033,7 +1079,22 @@ export class Ink {
     const mul = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.ah : 1;
     let dx = (e.deltaX || 0) * mul, dy = (e.deltaY || 0) * mul;
     if (e.ctrlKey) this.zoomAt(Math.pow(1.0015, -dy), e.clientX - this.rl, e.clientY - this.rt);
-    else { if (e.shiftKey && !dx) { dx = dy; dy = 0; } this.panBy(-dx, -dy); }
+    else {
+      if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+      // brief 38: a wheel burst that starts with the sheet already at its end (and its room) pulls;
+      // one that only reached the end on its way (a flick, a trackpad's glide) does not
+      const now = performance.now();
+      if (now - this.wheelAt > 220) {
+        const probe = { ...this.view }; probe.oy -= dy; this._clamp(probe);
+        this.wheelArm = !!dy && Math.abs(probe.oy - this.view.oy) < 0.5;
+      }
+      this.wheelAt = now;
+      this.view.ox -= dx;
+      this._panY(-dy, this.wheelArm);
+      this.cssDirty = true; this._sched();
+      clearTimeout(this.pullTimer);
+      if (this.pull) this.pullTimer = setTimeout(() => { this.pullTimer = 0; this._endPull(false); }, 240);
+    }
     clearTimeout(this.wheelTimer);
     this.wheelTimer = setTimeout(() => { this.wheelTimer = 0; this.redrawDue = true; this._sched(); }, 150);
   }

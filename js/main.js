@@ -768,10 +768,12 @@ function fitTitle() {
 
 // The address of the other section: the section and the language, and what the student has open
 // (the Parts panel and its search text, the card's sheet height), so the new page opens the same.
-function switchUrl( entry, select = null ) {
+function switchUrl( entry, select = null, extra = null ) {
   const p = { section: entry.id, lang: state.lang };
   // a part found in another region (the search's "In other regions"): the new page opens it
   if ( select ) p.select = select;
+  // brief 38: a note page's band of the other region: its Notes tab and that page (tab, notes)
+  if ( extra ) for ( const k of [ 'tab', 'notes' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
@@ -786,13 +788,13 @@ function switchUrl( entry, select = null ) {
 
 const reducedMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
 
-function switchSection( entry, select = null ) {
+function switchSection( entry, select = null, extra = null ) {
   sectionMenu.close();
   if ( entry === section ) return;
-  if ( window.skullApp?.notes?.holdsUnsaved( () => switchSection( entry, select ) ) ) return;
+  if ( window.skullApp?.notes?.holdsUnsaved( () => switchSection( entry, select, extra ) ) ) return;
   state.section = entry.id;
   save( 'section' );
-  const href = switchUrl( entry, select );
+  const href = switchUrl( entry, select, extra );
   // the self-test sets skullApp.navigate to see the address without leaving the page
   const go = ( url ) => ( window.skullApp?.navigate ? window.skullApp.navigate( url ) : location.assign( url ) );
   // a cover over the page (the app's own background and the new section's name) before the old

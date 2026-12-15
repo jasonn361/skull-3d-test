@@ -88,6 +88,19 @@ export function paintBoxes( c, boxes, ruled, pics ) {
 }
 
 const $ = ( id ) => document.getElementById( id );
+// brief 38: the bands over and under the sheet (the page before, the next page): the room they lie
+// in (area px) and how far past it she pulls to go there
+export const GO_ROOM = 84, GO_PULL = 110;
+// the words of a band: { kind: "Trang tiếp", where: "Trang 2 · Xương trán", text } for a target
+// { kind: 'page' | 'part' | 'region', i, name: { vi, en }, labelKey }
+export function goLabel( dir, tg ) {
+  const page = fill( t( 'page_label' ), { n: tg.i } ), part = nameOf( tg.name );
+  const kind = t( 'np_go_' + ( dir === 'prev' ? 'prev' : 'next' ) + '_' + tg.kind );
+  const where = tg.kind === 'page' ? page + ' · ' + part : tg.kind === 'part' ? part + ' · ' + page : t( tg.labelKey ) + ' · ' + part + ' · ' + page;
+  return { kind, where, text: kind + ': ' + where };
+}
+const ARROW = { next: '<path d="M7 10l5 5 5-5"/>', prev: '<path d="M7 14l5-5 5 5"/>' };
+const reduceMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
 export function el( tag, cls, text ) {
   const e = document.createElement( tag );
   if ( cls ) e.className = cls;
@@ -1107,12 +1120,16 @@ class NotePage {
       decor: ( c ) => { this.paintWords( c ); paintBoxes( c, [ ...this.boxes.values() ], this.ruled, this.picImgs ); },
       ruleHoles: () => picHoles( this.boxes.values() ),
       // the text boxes: the editor's own events, the box under a point, the boxes in a lasso, a drag, a change, undo
-      ownsEvent: ( e ) => !! ( ( this.edit && this.edit.ta.contains( e.target ) ) || ( this.tagLayer && this.tagLayer.contains( e.target ) ) || ( this.picSel && this.picSel.layer.contains( e.target ) ) ),
+      ownsEvent: ( e ) => !! ( ( this.edit && this.edit.ta.contains( e.target ) ) || ( this.tagLayer && this.tagLayer.contains( e.target ) ) || ( this.picSel && this.picSel.layer.contains( e.target ) )
+        // the bands are buttons for the mouse and the Pencil; fingers on them still move the sheet
+        || ( e.pointerType !== 'touch' && e.target && e.target.closest && e.target.closest( '.np-go-band' ) ) ),
+      onPull: ( p, end, cancel ) => this.onPull( p, end, cancel ), onView: ( v ) => this.placeGo( v ), canPull: () => this.canPull(),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ), boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy ) => this.onBoxDrag( list, dx, dy ),
       onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
     } );
     if ( this.label ) this.ink.overlay( this.words() );
+    this.startGo();
     // audit idea 2: on a wide, short screen (a laptop, an iPad turned sideways) the upright label
     // page fitted to the height was a narrow strip with tiny number badges: it opens fitted to the
     // width instead (at most 900 px), from its top, and scrolls (wheel, two fingers, a drag of the
@@ -1210,6 +1227,11 @@ class NotePage {
     const name = nameOf( this.part.name );
     const root = this.root = el( 'section' );
     root.id = 'note-page';
+    // brief 38: come in from the side she went (the next page from below, the page before from above)
+    if ( ( this.o.enter === 'next' || this.o.enter === 'prev' ) && ! reduceMotion() ) {
+      root.classList.add( 'np-enter-' + this.o.enter );
+      setTimeout( () => root.classList.remove( 'np-enter-' + this.o.enter ), 400 );
+    }
     root.tabIndex = - 1;
     root.setAttribute( 'role', 'dialog' );
     root.setAttribute( 'aria-label', fill( t( 'np_title' ), { name } ) );
@@ -2286,7 +2308,7 @@ class NotePage {
       p.then( () => this.notes.writeStill( this.page.id, { w: still.w, h: still.h, model: this.page.bg.model, jpeg: dataUrlBytes( still.url ) } ) );
     }
     // the new page is in livePages() only once its header is written: the place (i / n) again then
-    p.then( () => { if ( ! this.closed ) this.syncHead(); else this.o.onChange?.(); } );
+    p.then( () => { if ( ! this.closed ) { this.syncHead(); this.refreshGo(); } else this.o.onChange?.(); } );
   }
   onMarks( ms ) {
     if ( ! this.stored ) return;
@@ -2534,6 +2556,151 @@ class NotePage {
     this.popupAt( anchor, box, 'left' );
   }
   goPage( id ) { const o = this.o; return this.close().then( () => o.goPage?.( id ) ); }
+
+  // ---- brief 38: past the sheet's end, the next note page; over its top, the page before. One
+  // order of all her pages (region, part, page: as My notes lists them). Each band is a button;
+  // pulling on past the band fills its ring and, let go past GO_PULL, opens that page.
+  startGo() {
+    if ( typeof this.o.neighbours !== 'function' ) return;
+    const make = ( dir ) => {
+      const band = el( 'div', 'np-go-band np-go-' + dir );
+      band.dataset.dir = dir;
+      band.hidden = true;
+      this.area.append( band );
+      return band;
+    };
+    this.goBand = { prev: make( 'prev' ), next: make( 'next' ) };
+    // a band reached with the Tab key: the sheet moves to show it (the area itself never scrolls)
+    for ( const dir of [ 'prev', 'next' ] ) {
+      this.goBand[ dir ].addEventListener( 'focusin', () => {
+        const v = this.ink.getView();
+        this.ink.setView( { scale: v.scale, ox: v.ox, oy: dir === 'next' ? - 1e6 : 1e6 } );
+      } );
+    }
+    const still = () => { if ( this.area.scrollTop || this.area.scrollLeft ) { this.area.scrollTop = 0; this.area.scrollLeft = 0; } };
+    this.area.addEventListener( 'scroll', still );
+    this.go = null;
+    this.goAsk = 0;
+    this.goPull = { prev: 0, next: 0 };
+    this.refreshGo();
+  }
+  refreshGo() {
+    if ( ! this.goBand || this.closed ) return;
+    const ask = ++ this.goAsk;
+    const cur = { id: this.page.id, part: this.part.id, sec: this.page.sec || this.part.sec, stored: this.stored, name: this.part.name, retired: !! this.o.retired };
+    Promise.resolve().then( () => this.o.neighbours( cur ) ).then( ( go ) => {
+      if ( this.closed || ask !== this.goAsk ) return;
+      this.go = go || null;
+      this.drawGo();
+    }, () => {} );
+  }
+  drawGo() {
+    const go = this.go;
+    // a page outside the order (a part no longer in the app, a page with no header): no bands
+    this.ink.setRoom( go ? { top: GO_ROOM, bottom: GO_ROOM } : null );
+    for ( const dir of [ 'prev', 'next' ] ) {
+      const band = this.goBand[ dir ], tg = go && go[ dir ];
+      band.hidden = ! go;
+      if ( ! go ) { band.replaceChildren(); continue; }
+      if ( tg ) {
+        const w = goLabel( dir, tg );
+        const b = button( 'np-go' );
+        b.id = 'np-go-' + dir;
+        b.dataset.kind = tg.kind;
+        b.dataset.page = tg.page;
+        const ring = el( 'span', 'np-go-ring' );
+        ring.setAttribute( 'aria-hidden', 'true' );
+        ring.innerHTML = '<svg viewBox="0 0 40 40" width="40" height="40"><circle class="np-go-track" cx="20" cy="20" r="17"/><circle class="np-go-fill" cx="20" cy="20" r="17" pathLength="100"/></svg>'
+          + '<svg class="np-go-arrow" viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ARROW[ dir ] + '</g></svg>';
+        const words = el( 'span', 'np-go-words' );
+        const main = el( 'span', 'np-go-main' );
+        main.append( el( 'span', 'np-go-kind', w.kind + ': ' ), el( 'span', 'np-go-where', w.where ) );
+        const sub = el( 'span', 'np-go-sub', t( 'np_go_hint' ) );
+        words.append( main, sub );
+        b.append( ring, words );
+        b.setAttribute( 'aria-label', w.text );
+        b.addEventListener( 'click', () => this.goTo( dir ) );
+        band.replaceChildren( b );
+      } else {
+        // the first or the last of her note pages
+        const end = el( 'div', 'np-go np-go-end' );
+        end.id = 'np-go-' + dir;
+        end.append( el( 'span', 'np-go-endword', t( dir === 'next' ? 'np_go_last' : 'np_go_first' ) ) );
+        if ( dir === 'next' ) {
+          const add = button( 'np-go-new' );
+          add.id = 'np-go-new';
+          add.append( icon( 'plus', 18 ), el( 'span', null, t( 'np_new' ) ) );
+          add.addEventListener( 'click', () => this.newPage() );
+          end.append( add );
+        }
+        band.replaceChildren( end );
+      }
+      this.pullLook( dir, 0 );
+    }
+    if ( this.goView ) this.placeGo( this.goView );
+  }
+  // the bands follow the sheet: the one before just over its top, the next one just under its foot;
+  // the pill and the quiet lines step out of a band that shows
+  placeGo( v ) {
+    this.goView = v;
+    if ( ! this.goBand || ! this.wrap ) return;
+    this.goBand.prev.style.transform = 'translateY(' + Math.round( v.oy - GO_ROOM ) + 'px)';
+    this.goBand.next.style.transform = 'translateY(' + Math.round( v.oy + v.h ) + 'px)';
+    const on = !! this.go, top = on ? Math.max( 0, Math.min( GO_ROOM, v.oy ) ) : 0, foot = on ? Math.max( 0, Math.min( GO_ROOM, v.ah - ( v.oy + v.h ) ) ) : 0;
+    this.wrap.style.setProperty( '--np-go-t', Math.round( top ) + 'px' );
+    this.wrap.style.setProperty( '--np-go-b', Math.round( foot ) + 'px' );
+  }
+  canPull() {
+    return ! this.closed && ! this.going && ! this.popup && ! this.edit && ! this.picSel && !! this.go;
+  }
+  // f: 0 at rest, 1 at GO_PULL (and on): the ring fills, the band leans in, "let go to open"
+  pullLook( dir, f ) {
+    const band = this.goBand && this.goBand[ dir ];
+    if ( ! band ) return;
+    f = Math.max( 0, f );
+    this.goPull[ dir ] = f;
+    band.style.setProperty( '--p', String( Math.min( 1, f ) ) );
+    band.style.setProperty( '--lean', ( Math.min( 1.3, f ) * 14 * ( dir === 'next' ? - 1 : 1 ) ).toFixed( 1 ) + 'px' );
+    band.classList.toggle( 'pulling', f > 0 );
+    band.classList.toggle( 'ready', f >= 1 );
+    const sub = band.querySelector( '.np-go-sub' );
+    if ( sub ) sub.textContent = t( f >= 1 ? 'np_go_release' : 'np_go_hint' );
+  }
+  onPull( p, end, cancel ) {
+    if ( ! this.goBand ) return;
+    const dir = p < 0 ? 'next' : 'prev', tg = this.go && this.go[ dir ];
+    this.pullLook( dir === 'next' ? 'prev' : 'next', 0 );
+    if ( ! end ) { this.pullLook( dir, tg && p ? Math.abs( p ) / GO_PULL : 0 ); return; }
+    if ( ! cancel && tg && Math.abs( p ) >= GO_PULL && this.canPull() ) { this.goTo( dir ); return; }
+    this.pullLook( 'prev', 0 );
+    this.pullLook( 'next', 0 );
+  }
+  // to the band's page: a quick slide, then the page closes (a cover keeps the 3D view out of
+  // sight between the two pages) and the next one opens
+  async goTo( dir ) {
+    const tg = this.go && this.go[ dir ];
+    if ( ! tg || this.going || this.closed ) return;
+    this.going = true;
+    this.closePopup();
+    this.pullLook( dir, 1 );
+    if ( ! reduceMotion() ) {
+      this.root.classList.add( 'np-leave-' + dir );
+      await new Promise( ( r ) => setTimeout( r, 170 ) );
+    }
+    const cover = el( 'div' );
+    cover.id = 'np-cover';
+    $( 'app' ).append( cover );
+    const drop = () => cover.remove();
+    setTimeout( drop, 4000 );
+    const o = this.o;
+    try {
+      await this.close();
+      await o.goTo?.( tg, dir );
+    } finally {
+      // a switch of region reloads the app: its own cover takes over
+      if ( tg.kind === 'region' ) setTimeout( drop, 500 ); else drop();
+    }
+  }
   newPage() { const o = this.o; return this.close().then( () => o.newPage?.() ); }
   // a label page of figures: the part's next page of figures (a new label page)
   nextFigures() { const o = this.o, next = ( this.label.sheet | 0 ) + 1; return this.close().then( () => o.labelNext?.( next ) ); }

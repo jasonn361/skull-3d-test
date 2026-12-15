@@ -489,6 +489,18 @@ const SECTION_TEXT = {
   np_pic_delete: {"vi": "Xóa hình", "en": "Delete the picture"},
   notes_lm_pages: {"vi": "{n} trang có mốc này", "en": "{n} with this landmark"},
   notes_lm_page: {"vi": "có mốc đang chọn", "en": "has the chosen landmark"},
+  // brief 38 (2026-12-15, his ask): from one note page to the next, under and over the sheet.
+  // The vi texts are drafts for the Vietnamese reader (brief 13).
+  np_go_next_page: {"vi": "Trang tiếp", "en": "Next page"},
+  np_go_next_part: {"vi": "Phần tiếp", "en": "Next part"},
+  np_go_next_region: {"vi": "Vùng tiếp", "en": "Next region"},
+  np_go_prev_page: {"vi": "Trang trước", "en": "Previous page"},
+  np_go_prev_part: {"vi": "Phần trước", "en": "Previous part"},
+  np_go_prev_region: {"vi": "Vùng trước", "en": "Previous region"},
+  np_go_hint: {"vi": "Kéo tiếp hoặc chạm để mở", "en": "Keep pulling, or tap, to open"},
+  np_go_release: {"vi": "Thả tay để mở", "en": "Let go to open"},
+  np_go_last: {"vi": "Đây là trang ghi chú cuối cùng", "en": "This is your last note page"},
+  np_go_first: {"vi": "Đây là trang ghi chú đầu tiên", "en": "This is your first note page"},
   // ---- end of stage 3a
 };
 

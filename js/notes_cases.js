@@ -3,7 +3,9 @@
 // database), and put the page back as they found it: the cases after them expect no card change.
 import { fill, getLang, t, textIn } from './i18n.js';
 import { notice } from './ui.js';
-import { openPage, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R, viewPicture, photoPicture } from './note_page.js';
+import { notesOrder } from './notes_ui.js';
+import { packPoints } from './notes_pack.js';
+import { openPage, goLabel, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R, viewPicture, photoPicture } from './note_page.js';
 import { PIC_MAX_BYTES } from './notes_store.js';
 import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
 import { checkStroke, checkHeader, shownStrokes, checkBox } from './notes_store.js';
@@ -771,6 +773,198 @@ export async function runCases( app, { check, stage, out } ) {
         await show( partA );
       }
       test( 'no error in the drawing code through these cases', true );
+    }
+
+    // ---- brief 38: from one note page to the next (the bands under and over the sheet) ----
+    {
+      const settle = async () => { await frames( 2 ); await until( () => notes.status().pending === 0 ); };
+      const opened = async ( id ) => { await until( () => openPage() && openPage().page && openPage().page.id === id && openPage().ink && openPage().go !== undefined && openPage().go !== null, 6000 ); await wait( 320 ); return openPage(); };
+      // the order helper alone: region, then part (the tree's order), then the part's pages oldest first
+      {
+        const s = [ notes.stamp(), notes.stamp(), notes.stamp(), notes.stamp() ];
+        const H = ( id, part, sec, created ) => ( { id, part, sec, name: { vi: part, en: part }, created } );
+        const trees = [ { id: 's1', labelKey: 'section_skull', ok: true, groups: [ { names: { vi: 'G', en: 'G' }, parts: [ 'a', 'b' ] } ] },
+          { id: 's2', labelKey: 'section_lower_limb', ok: true, groups: [ { names: null, parts: [ 'c' ] } ] } ];
+        const list = { notes: [ { part: 'c', text: 'x', name: { vi: 'c', en: 'c' }, sec: 's2' } ], renamesOk: true,
+          pages: [ H( 'p1', 'b', 's1', s[ 0 ] ), H( 'p2', 'a', 's1', s[ 2 ] ), H( 'p3', 'a', 's1', s[ 1 ] ), H( 'p4', 'c', 's2', s[ 3 ] ), H( 'p5', 'zz', 's1', s[ 0 ] ) ] };
+        const O = notesOrder( trees, list, {} );
+        const flat = O.flat.map( ( e ) => e.id + ':' + e.part + ':' + e.sec + ':' + e.i + '/' + e.n ).join();
+        const O2 = notesOrder( trees, list, {}, { id: 'new', part: 'b', sec: 's1', name: { vi: 'b', en: 'b' }, created: null } );
+        test( 'the one order of her pages: region by region, part by part as the tree lists them, each part\'s pages oldest first; a part no longer in the app is left out; a page not stored yet comes last in its part',
+          flat === 'p3:a:s1:1/2,p2:a:s1:2/2,p1:b:s1:1/1,p4:c:s2:1/1' && O.rest.map( ( p ) => p.id ).join() === 'zz'
+          && O2.flat.map( ( e ) => e.id ).join() === 'p3,p2,p1,new,p4', { flat, rest: O.rest.map( ( p ) => p.id ), also: O2.flat.map( ( e ) => e.id ) } );
+      }
+      // her pages: two in part 1, one in part 2 (the tree's order), one in a part of the other region
+      for ( const h of notes.list().pages ) if ( ! h.deleted ) await notes.deletePage( h.id );
+      await settle();
+      const trees = await feature.trees(), here = app.section.id;
+      const mine = trees.find( ( tr ) => tr.id === here ), other = trees.find( ( tr ) => tr.id !== here && tr.ok );
+      const treeIds = mine ? mine.groups.flatMap( ( g ) => g.parts ) : [];
+      const inApp = treeIds.filter( ( id, i ) => treeIds.indexOf( id ) === i && app.manifest.parts.some( ( p ) => p.id === id ) );
+      const P1 = inApp[ 0 ], P2 = inApp[ 1 ], Q = other && other.groups.flatMap( ( g ) => g.parts )[ 0 ];
+      evidence.go = { P1, P2, Q, other: other && other.id };
+      if ( P1 && P2 ) {
+        const info = ( id ) => feature.partInfo( app.manifest.parts.find( ( p ) => p.id === id ) );
+        const pts = packPoints( [ { x: 120, y: 140, p: 0.5, t: 0 }, { x: 300, y: 180, p: 0.5, t: 16 } ] );
+        let k = 0;
+        const mk = async ( part, sec, name ) => {
+          k ++;
+          const id = 'page:' + notes.dev + '-' + ( Date.now() + k ) + '-go38p' + k;
+          await notes.writeStroke( { id, part, sec, name, tags: [], bg: { kind: 'lined' }, sheet: { w: 810, h: 1146 } }, { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts } );
+          return id;
+        };
+        const pa1 = await mk( P1, here, info( P1 ).name ), pa2 = await mk( P1, here, info( P1 ).name ), pb1 = await mk( P2, here, info( P2 ).name );
+        const pq1 = Q ? await mk( Q, other.id, { vi: 'Q', en: 'Q' } ) : null;
+        await settle();
+        feature.noted = null;
+        // My notes lists the parts in the same order
+        feature.openMyNotes();
+        await until( () => document.querySelectorAll( '#my-notes .my-notes-row' ).length >= ( Q ? 3 : 2 ) );
+        const rowsSeen = [ ...document.querySelectorAll( '#my-notes .my-notes-row' ) ].map( ( r ) => r.dataset.part );
+        const O = notesOrder( trees, notes.list(), feature.renames );
+        const want = O.sections.flatMap( ( s ) => s.groups.flatMap( ( g ) => g.parts.map( ( p ) => p.id ) ) );
+        test( 'My notes lists the parts in the same one order', rowsSeen.join() === want.join() && O.flat.filter( ( e ) => [ pa1, pa2, pb1, pq1 ].includes( e.id ) ).length === ( Q ? 4 : 3 ), { rowsSeen, want } );
+        feature.closeMyNotes();
+        const flatIds = O.flat.map( ( e ) => e.id );
+        // the band under the sheet: the next page of the same part
+        await feature.openPageOf( info( P1 ), { pageId: pa1 } );
+        let pg = await opened( pa1 );
+        const nb = $( 'np-go-next' ), want1 = goLabel( 'next', { kind: 'page', i: 2, name: info( P1 ).name } );
+        test( 'under the sheet: a band names the next page of the same part ("' + t( 'np_go_next_page' ) + ': ' + fill( t( 'page_label' ), { n: 2 } ) + ' · ...")',
+          !! pg && !! nb && nb.tagName === 'BUTTON' && nb.dataset.page === pa2 && nb.getAttribute( 'aria-label' ) === want1.text && want1.text.indexOf( t( 'np_go_next_page' ) + ': ' + fill( t( 'page_label' ), { n: 2 } ) + ' · ' ) === 0
+          && nb.textContent.includes( want1.where ), { label: nb && nb.getAttribute( 'aria-label' ), want: want1.text } );
+        // panned to the sheet's end, the band shows under it; a short pull fills part of the ring and springs back
+        const v0 = pg.ink.getView();
+        pg.ink.setView( { scale: v0.fit, ox: v0.ox, oy: - 1e6 } );
+        await frames( 3 );
+        const ar = pg.area.getBoundingClientRect(), br = nb.getBoundingClientRect(), sheetFoot = ar.top + pg.ink.view.oy + pg.ink.sheet.h * pg.ink.view.s;
+        test( 'at the end of the sheet the band shows under it, inside the page, at least 44 px high', br.top >= sheetFoot - 1 && br.bottom <= ar.bottom + 1 && br.height >= 44 && br.width >= 200, { br: [ br.top, br.bottom, br.height ], foot: sheetFoot, area: [ ar.top, ar.bottom ] } );
+        const twoFingers = ( p, dy ) => {
+          const ink = p.ink, r = ink.host.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, T = performance.now();
+          const ev = ( type, id, x, y, ms ) => ( { type, pointerId: id, pointerType: 'touch', clientX: x, clientY: y, pressure: 0.5, timeStamp: T + ms, button: 0, buttons: type === 'pointerup' ? 0 : 1, width: 12, height: 12, preventDefault() {} } );
+          ink.dispatch( 'pointerdown', ev( 'pointerdown', 71, x0 - 60, y0, 0 ) );
+          ink.dispatch( 'pointerdown', ev( 'pointerdown', 72, x0 + 60, y0, 5 ) );
+          for ( let i = 1; i <= 8; i ++ ) {
+            const y = y0 + dy * i / 8;
+            ink.dispatch( 'pointermove', ev( 'pointermove', 71, x0 - 60, y, 10 + i * 16 ) );
+            ink.dispatch( 'pointermove', ev( 'pointermove', 72, x0 + 60, y, 12 + i * 16 ) );
+          }
+          return () => { ink.dispatch( 'pointerup', ev( 'pointerup', 71, x0 - 60, y0 + dy, 200 ) ); ink.dispatch( 'pointerup', ev( 'pointerup', 72, x0 + 60, y0 + dy, 205 ) ); };
+        };
+        let up = twoFingers( pg, - 60 );
+        await frames( 2 );
+        const mid = { f: pg.goPull.next, pulling: pg.goBand.next.classList.contains( 'pulling' ), ready: pg.goBand.next.classList.contains( 'ready' ) };
+        up();
+        await wait( 250 );
+        test( 'a short pull past the end fills part of the ring; let go, it springs back and the page stays',
+          mid.f > 0.3 && mid.f < 0.9 && mid.pulling && ! mid.ready && openPage() === pg && pg.goPull.next === 0 && ! pg.goBand.next.classList.contains( 'pulling' ), mid );
+        // a pull past the threshold opens the next page with a slide
+        up = twoFingers( pg, - 220 );
+        await frames( 2 );
+        const midLong = { f: pg.goPull.next, ready: pg.goBand.next.classList.contains( 'ready' ), sub: pg.goBand.next.querySelector( '.np-go-sub' )?.textContent };
+        up();
+        pg = await opened( pa2 );
+        test( 'pulled past the threshold the ring is full ("' + t( 'np_go_release' ) + '"); let go, the next page opens',
+          midLong.f >= 1 && midLong.ready && midLong.sub === t( 'np_go_release' ) && !! pg && pg.page.id === pa2 && ! $( 'np-cover' ), midLong );
+        // the band over the sheet goes back
+        const pb = $( 'np-go-prev' );
+        test( 'over the sheet: a band names the page before ("' + t( 'np_go_prev_page' ) + '")', !! pb && pb.dataset.page === pa1 && pb.getAttribute( 'aria-label' ) === goLabel( 'prev', { kind: 'page', i: 1, name: info( P1 ).name } ).text );
+        pg.ink.setView( { scale: pg.ink.getView().fit, ox: 0, oy: 1e6 } );
+        await frames( 2 );
+        up = twoFingers( pg, 220 );
+        up();
+        pg = await opened( pa1 );
+        test( 'pulling down past the top opens the page before', !! pg && pg.page.id === pa1 );
+        // never while drawing: a stroke is open, the wheel and two fingers do not pull
+        pg.ink.setView( { scale: pg.ink.getView().fit, ox: 0, oy: - 1e6 } );
+        await frames( 2 );
+        {
+          const ink = pg.ink, r = ink.host.getBoundingClientRect(), v = ink.view;
+          const at = ( x, y ) => [ r.left + v.ox + x * v.s, r.top + v.oy + y * v.s ];
+          const pe = ( type, [ x, y ], ms ) => ( { type, pointerId: 5, pointerType: 'mouse', clientX: x, clientY: y, pressure: 0.5, timeStamp: performance.now() + ms, button: 0, buttons: type === 'pointerup' ? 0 : 1, width: 0, height: 0, preventDefault() {} } );
+          ink.dispatch( 'pointerdown', pe( 'pointerdown', at( 200, 900 ), 0 ) );
+          ink.dispatch( 'pointermove', pe( 'pointermove', at( 260, 920 ), 8 ) );
+          for ( let i = 0; i < 4; i ++ ) ink.dispatch( 'wheel', { type: 'wheel', deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: false, shiftKey: false, clientX: r.left + 100, clientY: r.top + 100, preventDefault() {} } );
+          const upT = twoFingers( pg, - 260 );
+          const during = pg.goPull.next;
+          upT();
+          ink.dispatch( 'pointerup', pe( 'pointerup', at( 300, 930 ), 30 ) );
+          await wait( 500 );
+          test( 'nothing pulls while she draws with the pen (the wheel and two fingers are ignored mid-stroke)', during === 0 && openPage() === pg && pg.goPull.next === 0, { during } );
+          // a popup open: no pull either; zoomed in past the width: no pull
+          $( 'np-more' ).click();
+          const upM = twoFingers( pg, - 260 );
+          const duringMenu = pg.goPull.next;
+          upM();
+          await wait( 400 );
+          const menuStayed = openPage() === pg;
+          escape();
+          const vz = pg.ink.getView();
+          pg.ink.setView( { scale: Math.min( vz.max, pg.area.clientWidth / pg.ink.sheet.w * 1.5 ), ox: 0, oy: - 1e6 } );
+          await frames( 2 );
+          const upZ = twoFingers( pg, - 260 );
+          const duringZoom = pg.goPull.next;
+          upZ();
+          await wait( 400 );
+          test( 'no pull while a menu is open or while the sheet is zoomed in past its width', duringMenu === 0 && menuStayed && duringZoom === 0 && openPage() === pg, { duringMenu, duringZoom } );
+          pg.ink.setView( { scale: vz.fit, ox: 0, oy: - 1e6 } );
+          await frames( 2 );
+        }
+        // the wheel (a mouse or a trackpad): a burst that starts at the end pulls; let go, the next page opens
+        {
+          await wait( 300 );
+          const r = pg.ink.host.getBoundingClientRect();
+          for ( let i = 0; i < 2; i ++ ) pg.ink.dispatch( 'wheel', { type: 'wheel', deltaX: 0, deltaY: 90, deltaMode: 0, ctrlKey: false, shiftKey: false, clientX: r.left + 100, clientY: r.top + 100, preventDefault() {} } );
+          const f = pg.goPull.next;
+          pg = await opened( pa2 );
+          test( 'the mouse wheel pulls too: two notches at the end open the next page', f >= 1 && !! pg && pg.page.id === pa2, { f } );
+        }
+        // the next part: the band says so; a tap goes there and chooses that part (the 3D view behind follows)
+        const np2 = $( 'np-go-next' ), wantP = goLabel( 'next', { kind: 'part', i: 1, name: info( P2 ).name } );
+        test( 'at the last page of a part the band names the next part ("' + t( 'np_go_next_part' ) + ': ...")', !! np2 && np2.dataset.kind === 'part' && np2.getAttribute( 'aria-label' ) === wantP.text && wantP.text.indexOf( t( 'np_go_next_part' ) + ': ' ) === 0, { label: np2 && np2.getAttribute( 'aria-label' ), want: wantP.text } );
+        np2.click();
+        pg = await opened( pb1 );
+        test( 'its band opens the next part\'s page directly, with that part chosen behind it', !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { sel: viewer.selected, tab: card.active } );
+        // the other region: the band names the region; a tap switches region the usual way, with the page in the address
+        if ( pq1 ) {
+          const iq = flatIds.indexOf( pq1 ), dir = iq === 0 ? 'prev' : 'next', from = dir === 'prev' ? pa1 : pb1;
+          if ( from !== pb1 ) { await pg.close(); await feature.openPageOf( info( P1 ), { pageId: pa1 } ); pg = await opened( pa1 ); }
+          const rb = $( 'np-go-' + dir ), wantR = goLabel( dir, { kind: 'region', i: 1, name: { vi: 'Q', en: 'Q' }, labelKey: other.labelKey } );
+          test( 'next to a page of another region the band names the region ("' + t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ...")',
+            !! rb && rb.dataset.kind === 'region' && rb.getAttribute( 'aria-label' ) === wantR.text && wantR.text.indexOf( t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0, { label: rb && rb.getAttribute( 'aria-label' ), want: wantR.text } );
+          const went = [], hadNavigate = app.navigate, cover = window.__skull?.cover;
+          app.navigate = ( url ) => { went.push( url ); };
+          try {
+            rb.click();
+            await until( () => went.length > 0, 4000 );
+            await wait( 650 );
+            const u = went[ 0 ] ? new URL( went[ 0 ] ) : null;
+            test( 'its band switches region the usual way, the page named in the address (section, select, tab=notes, notes=<page>)',
+              !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes' && u.searchParams.get( 'notes' ) === pq1 && ! openPage() && ! $( 'np-cover' ), { url: went[ 0 ] } );
+          } finally {
+            app.navigate = hadNavigate;
+            cover?.hide( false );
+            app.state.section = here;
+          }
+          // arriving with notes=<page>: the page opens once the notes are read
+          const arrive = await feature.openFromAddress( pa2 );
+          pg = await opened( pa2 );
+          test( 'an address with notes=<page> opens that page, its part chosen', !! arrive && !! pg && pg.page.id === pa2 && viewer.selected === P1 );
+          await pg.close();
+          await notes.deletePage( pq1 );
+          await settle();
+          await feature.openPageOf( info( P2 ), { pageId: pb1 } );
+          pg = await opened( pb1 );
+        }
+        // the last page: the band says so and offers a new page
+        const last = $( 'np-go-next' ), add = $( 'np-go-new' );
+        test( 'after the last note page the band says it is the last and offers "+ ' + t( 'np_new' ) + '" (44 px)', !! last && last.tagName !== 'BUTTON' && last.textContent.includes( t( 'np_go_last' ) ) && !! add && add.offsetHeight >= 44 && add.textContent.includes( t( 'np_new' ) ) );
+        if ( pg ) await pg.close();
+        await settle();
+        for ( const id of [ pa1, pa2, pb1 ] ) await notes.deletePage( id );
+        await settle();
+        await show( partA );
+      }
     }
 
     // ---- a write that fails: the line, nothing lost ----

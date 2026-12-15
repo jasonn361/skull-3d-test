@@ -20,6 +20,48 @@ const NOTICE_MS = 12000;
 const two = ( n ) => String( n ).padStart( 2, '0' );
 const wallOf = ( hlc ) => { const s = stampOf( hlc ); return s ? s.wall : 0; };
 
+// brief 38: one order of all her notes. Region by region in the registry's order (trees: the
+// sections' parts trees, NotesFeature.trees()), part by part in the tree's order (a part whose tree
+// could not be read stays under its own region, after the tree's parts), each part's pages oldest
+// first. My notes lists the parts in this order and a note page's bands ("Trang tiếp", "Trang
+// trước") follow it. list: notes.list(). also: the header of a page not stored yet (the page open
+// now), put after its part's pages. Returns { byPart, sections: [ { tree, groups: [ { names, parts } ] } ],
+// rest (parts no longer in the app), flat: [ { id, part, sec, labelKey, name, i, n } ] (the pages) }.
+export function notesOrder( trees, list, renames, also = null ) {
+  const byPart = new Map();
+  const of = ( id ) => { if ( ! byPart.has( id ) ) byPart.set( id, { id, note: null, pages: [], name: null, sec: null } ); return byPart.get( id ); };
+  for ( const r of list.notes ) if ( r.text.trim() ) { const p = of( mapId( r.part, renames ) ); p.note = r; p.name = r.name; p.sec = r.sec; }
+  for ( const h of list.pages ) if ( ! shownDeleted( h ) ) { const p = of( mapId( h.part, renames ) ); p.pages.push( h ); if ( ! p.name ) { p.name = h.name; p.sec = h.sec; } }
+  for ( const p of byPart.values() ) p.pages.sort( ( a, b ) => compareHlc( a.created, b.created ) );
+  if ( also && ! list.pages.some( ( h ) => h.id === also.id ) ) {
+    const p = of( mapId( also.part, renames ) );
+    p.pages.push( also );
+    if ( ! p.name ) { p.name = also.name; p.sec = also.sec; }
+  }
+  const idLists = trees.map( ( tr ) => ( tr.ok ? tr.groups.flatMap( ( g ) => g.parts ) : null ) );
+  const gone = new Set( [ ...byPart.values() ].filter( ( p ) => isRetired( p.id, renames || {}, idLists, list.renamesOk ) ).map( ( p ) => p.id ) );
+  const placed = new Set(), sections = [];
+  for ( const tree of trees ) {
+    const groups = [];
+    for ( const g of tree.groups ) {
+      const mine = g.parts.filter( ( id ) => byPart.has( id ) && ! gone.has( id ) && ! placed.has( id ) );
+      if ( ! mine.length ) continue;
+      for ( const id of mine ) placed.add( id );
+      groups.push( { names: g.names, parts: mine.map( ( id ) => byPart.get( id ) ) } );
+    }
+    const loose = [];
+    for ( const p of byPart.values() ) if ( ! placed.has( p.id ) && ! gone.has( p.id ) && p.sec === tree.id ) { placed.add( p.id ); loose.push( p ); }
+    if ( loose.length ) groups.push( { names: null, parts: loose } );
+    sections.push( { tree, groups } );
+  }
+  const rest = [ ...byPart.values() ].filter( ( p ) => ! placed.has( p.id ) );
+  const flat = [];
+  for ( const { tree, groups } of sections ) for ( const g of groups ) for ( const p of g.parts ) {
+    p.pages.forEach( ( h, i ) => flat.push( { id: h.id, part: p.id, sec: tree.id, labelKey: tree.labelKey, name: p.name, i: i + 1, n: p.pages.length } ) );
+  }
+  return { byPart, sections, rest, flat };
+}
+
 export async function mountNotes( app, host, options = {} ) {
   if ( ! app.sectionCard ) return null;
   const feature = new NotesFeature( app, host, options );
@@ -73,6 +115,9 @@ class NotesFeature {
     if ( host.params.get( 'tab' ) === 'notes' ) this.card.showTab( 'notes' );
     host.refreshCard();
     if ( host.params.get( 'panel' ) === 'mynotes' ) this.openMyNotes();
+    // brief 38: a band of the other region sent her here to a page
+    const want = host.params.get( 'notes' );
+    if ( want && /^page:[\w.-]+$/.test( want ) ) this.openFromAddress( want ).catch( () => {} );
     return this;
   }
 
@@ -543,7 +588,10 @@ class NotesFeature {
       await this.flushText();
       const lm = this.app.landmarks && this.app.landmarks.active;
       const page = await openNotePage( this.ctx, {
-        part, pageId: o.pageId || null, bg: o.bg || null, retired: !! o.retired,
+        part, pageId: o.pageId || null, bg: o.bg || null, retired: !! o.retired, enter: o.enter || null,
+        // brief 38: the bands over and under the sheet
+        neighbours: ( cur ) => this.neighbours( cur ),
+        goTo: ( tg, dir ) => this.goTo( tg, dir ),
         labelSheet: o.labelSheet || 0,
         labelNext: ( i ) => this.openPageOf( part, { bg: 'label', labelSheet: i } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
@@ -569,6 +617,65 @@ class NotesFeature {
       if ( ! page && o.bg === 'label' ) notice( t( 'label_none' ), 7000 );
       return page;
     } finally { this.opening = false; }
+  }
+
+  // ---- brief 38: from one note page to the next, across parts and regions ----
+  // the page before and the next page of the open page in the one order (notesOrder):
+  // { prev, next } with each { page, part, sec, kind: 'page' | 'part' | 'region', i, n, name, labelKey }
+  // or null (the first or the last page); null when the page is not in the order (a retired part)
+  async neighbours( cur ) {
+    if ( cur.retired ) return null;
+    const trees = await this.trees();
+    const here = this.app.section.id;
+    const also = cur.stored ? null : { id: cur.id, part: cur.part, sec: cur.sec || here, name: cur.name, created: null };
+    const { flat } = notesOrder( trees, this.notes.list(), this.renames, also );
+    const i = flat.findIndex( ( e ) => e.id === cur.id );
+    if ( i < 0 ) return null;
+    const me = flat[ i ];
+    const target = ( e ) => {
+      if ( ! e ) return null;
+      // the names of a part of this region as its card has them; else as the page keeps them
+      const mp = e.sec === here ? this.app.manifest.parts.find( ( x ) => x.id === e.part ) : null;
+      const name = mp ? { vi: mp.vi || mp.en || mp.id, en: mp.en || mp.vi || mp.id } : e.name || { vi: e.part, en: e.part };
+      return { page: e.id, part: e.part, sec: e.sec, labelKey: e.labelKey, i: e.i, n: e.n, name,
+        kind: e.sec !== me.sec ? 'region' : e.part !== me.part ? 'part' : 'page' };
+    };
+    return { prev: target( flat[ i - 1 ] ), next: target( flat[ i + 1 ] ) };
+  }
+  // open a band's page (the page it came from is closed): its part is chosen as a tap on its card
+  // would (the 3D view behind shows that part); another region is opened the usual way, and
+  // the page opens there once its notes are read (the address's notes=)
+  async goTo( tg, dir ) {
+    if ( tg.sec !== this.app.section.id ) {
+      const entry = SECTIONS.find( ( s ) => s.id === tg.sec );
+      if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
+      return null;
+    }
+    const mp = this.app.manifest.parts.find( ( x ) => x.id === tg.part );
+    if ( ! mp ) return null;
+    this.showPart( tg.part );
+    return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, enter: dir } );
+  }
+  showPart( id ) {
+    this.closeMyNotes();
+    if ( this.viewer.selected !== id && this.viewer.parts.has( id ) ) this.app.pickFromList( id );
+    this.card.showTab( 'notes' );
+    this.host.revealCard?.();
+    this.host.refreshCard();
+  }
+  // the address names a page (notes=<page id>, from a band of the other region): it opens once,
+  // and the address forgets it (a reload does not open it again)
+  async openFromAddress( id ) {
+    try {
+      const url = new URL( location.href );
+      if ( url.searchParams.has( 'notes' ) ) { url.searchParams.delete( 'notes' ); history.replaceState( history.state, '', url.href ); }
+    } catch ( e ) { /* the address stays */ }
+    const h = this.notes.list().pages.find( ( x ) => x.id === id && ! shownDeleted( x ) );
+    if ( ! h ) return null;
+    const pid = mapId( h.part, this.renames ), mp = this.app.manifest.parts.find( ( x ) => x.id === pid );
+    if ( ! mp ) return null;
+    this.showPart( pid );
+    return this.openPageOf( this.partInfo( mp ), { pageId: id, enter: 'next' } );
   }
 
   // ---- My notes (2.10): the button under the search field, the panel in the card's place ----
@@ -696,37 +803,27 @@ class NotesFeature {
     m.title.textContent = t( 'my_notes' );
     m.find.placeholder = t( 'my_notes_find' );
     m.find.setAttribute( 'aria-label', t( 'my_notes_find' ) );
-    const list = this.notes.list(), st = this.notes.status(), byPart = new Map();
-    const of = ( id ) => { if ( ! byPart.has( id ) ) byPart.set( id, { id, note: null, pages: [], name: null, sec: null } ); return byPart.get( id ); };
-    for ( const r of list.notes ) if ( r.text.trim() ) { const p = of( mapId( r.part, this.renames ) ); p.note = r; p.name = r.name; p.sec = r.sec; }
-    for ( const h of list.pages ) if ( ! shownDeleted( h ) ) { const p = of( mapId( h.part, this.renames ) ); p.pages.push( h ); if ( ! p.name ) { p.name = h.name; p.sec = h.sec; } }
-    for ( const p of byPart.values() ) p.pages.sort( ( a, b ) => compareHlc( a.created, b.created ) );
-    const idLists = trees.map( ( tr ) => ( tr.ok ? tr.groups.flatMap( ( g ) => g.parts ) : null ) );
-    const retired = [ ...byPart.values() ].filter( ( p ) => isRetired( p.id, this.renames || {}, idLists, list.renamesOk ) );
-    const gone = new Set( retired.map( ( p ) => p.id ) );
+    const list = this.notes.list(), st = this.notes.status();
+    // the one order (brief 38): the note page's next and previous bands follow the same
+    const { byPart, sections, rest } = notesOrder( trees, list, this.renames );
     const out = [];
     const fail = [];
     if ( st.unreadable ) fail.push( t( 'notes_unreadable' ) );
     if ( st.notSaved ) fail.push( t( 'notes_not_saved' ) );
     if ( fail.length ) { const f = el( 'div', 'notes-fail' ); f.append( ...fail.map( ( s ) => el( 'p', null, s ) ) ); out.push( f ); }
-    const placed = new Set();
-    for ( const tr of trees ) {
+    for ( const { tree: tr, groups } of sections ) {
       const here = tr.id === this.app.section.id;
       const rows = [];
-      for ( const g of tr.groups ) {
-        const mine = g.parts.filter( ( id ) => byPart.has( id ) && ! gone.has( id ) && ! placed.has( id ) );
-        if ( ! mine.length ) continue;
+      for ( const g of groups ) {
+        // (a part with notes whose tree could not be read stays under its own section, with no heading)
         if ( g.names ) rows.push( el( 'h4', 'my-notes-group', nameOf( g.names ) ) );
-        for ( const id of mine ) { placed.add( id ); rows.push( this.myRow( byPart.get( id ), tr, here ) ); }
+        for ( const p of g.parts ) rows.push( this.myRow( p, tr, here ) );
       }
-      // a part with notes whose tree could not be read stays under its own section
-      for ( const p of byPart.values() ) if ( ! placed.has( p.id ) && ! gone.has( p.id ) && p.sec === tr.id ) { placed.add( p.id ); rows.push( this.myRow( p, tr, here ) ); }
       if ( ! rows.length ) continue;
       const sec = el( 'section', 'my-notes-sec' );
       sec.append( el( 'h3', 'my-notes-section', t( tr.labelKey ) ), ...rows );
       out.push( sec );
     }
-    const rest = [ ...byPart.values() ].filter( ( p ) => ! placed.has( p.id ) );
     if ( rest.length || orphans.length ) {
       const sec = el( 'section', 'my-notes-sec' );
       sec.append( el( 'h3', 'my-notes-section', t( 'notes_retired' ) ) );
