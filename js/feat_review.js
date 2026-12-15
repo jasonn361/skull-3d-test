@@ -242,6 +242,7 @@ class ReviewFeature {
     if ( ! steps.length ) return;
     this.stopExam();
     this.seq = new Sequence( this.runner, 'exam', steps, {} );
+    this.live = { right: 0, n: 0, seen: new Set() };
     this.exam = { ends: Date.now() + steps.length * SECONDS_PER_QUESTION * 1000, rows: [], timer: 0 };
     this.exam.timer = setInterval( () => this.tickExam(), 1000 );
     this.showCurrent();
@@ -292,6 +293,7 @@ class ReviewFeature {
 
   begin() {
     this.result = null;
+    this.live = { right: 0, n: 0, seen: new Set() };
     this.seq = this.runner.review();
     this.showCurrent();
   }
@@ -308,6 +310,13 @@ class ReviewFeature {
       exam: !! exam,
       answer: ( resp ) => {
         const v = this.answer( seq, resp );
+        // the live score: each question counted once, at its first answer
+        const live = this.live;
+        if ( live && v.valid && ! live.seen.has( view.index ) ) {
+          live.seen.add( view.index ); live.n ++; if ( v.ok ) live.right ++;
+          const line = document.getElementById( 'rv-live' );
+          if ( line ) line.textContent = fill( t( 'q_live' ), { right: live.right, n: live.n } );
+        }
         if ( exam && v.valid && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: v } );
         return v;
       },
@@ -315,13 +324,24 @@ class ReviewFeature {
         if ( exam && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: null } );
         seq.next(); this.showCurrent();
       },
-      onRight: exam ? null : () => this.showRight( view ),
+      onRight: () => this.showRight( view ),
     } );
-    this.unmark();
+    // the live score above the question (the daily review and the mock exam)
+    if ( this.live ) {
+      const line = el( 'p', 'rv-live', fill( t( 'q_live' ), { right: this.live.right, n: this.live.n } ) );
+      line.id = 'rv-live';
+      line.setAttribute( 'aria-live', 'polite' );
+      node.prepend( line );
+    }
+    // between two questions the old paint is not rebuilt away first (a whole bone's regions, the
+    // most costly step on an old iPad): the next question paints over it, or it is cleared after
+    this.unmark( true );
     if ( exam ) this.body.replaceChildren( examHead( { left: exam.ends - Date.now(), onFinish: () => this.finishExam( false ) } ), node );
     else this.body.replaceChildren( node );
     this.body.scrollTop = 0;
     this.mark( view );
+    if ( this.stalePaint && ! this.painted ) this.clearPaint();
+    this.stalePaint = false;
     this.waitTap( node );
     this.syncStorageLine();
   }
@@ -332,6 +352,8 @@ class ReviewFeature {
     let plan = null;
     try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
     const box = el( 'div', 'rv-end' );
+    // the day's score first, then when she is next due
+    if ( this.live && this.live.n ) box.append( el( 'p', 'rv-score', fill( t( 'q_live' ), { right: this.live.right, n: this.live.n } ) ) );
     box.append( el( 'p', 'rv-done', doneLine( plan ) ) );
     this.body.replaceChildren( box );
     this.syncStorageLine();
@@ -450,7 +472,8 @@ class ReviewFeature {
     if ( ! parts.length ) return;
     if ( m.type !== 'landmark' ) { this.viewer.setTints( new Map( parts.map( ( id ) => [ id, '#ff5a1f' ] ) ) ); return; }
     this.host.selectPart( parts[ 0 ] );
-    this.paint( view, { fly: false } );
+    // turned to face it: a right place on the far side was not seen
+    this.paint( view, { fly: true } );
   }
   // the tap socket of feat_landmarks.js: on while a "tap it" question waits for its tap
   claimTaps( on ) {
@@ -469,14 +492,20 @@ class ReviewFeature {
     const seq = this.open ? this.seq : this.tabSeq;
     return seq ? seq.current() : null;
   }
-  unmark() {
+  // keep: another question follows at once (showCurrent clears the paint itself if it paints none)
+  unmark( keep = false ) {
     this.pendingTap = null;
     this.claimTaps( false );
     this.model.endQuestion();
     this.model.clearTints();
     document.body.classList.remove( 'rv-hide-names' );
-    if ( ! this.painted ) return;
+    if ( ! this.painted && ! this.stalePaint ) return;
     this.painted = false;
+    if ( keep ) { this.stalePaint = true; return; }
+    this.stalePaint = false;
+    this.clearPaint();
+  }
+  clearPaint() {
     const lm = this.app.landmarks;
     if ( lm && lm.relationPaint && lm.relationPaint.review ) { lm.relationPaint = null; lm.sync(); }
   }

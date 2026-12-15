@@ -5,7 +5,7 @@ import { fold } from './questions.js';
 import { openStore } from './store.js';
 import { filterQuestions, shortDate } from './progress.js';
 import { addDays } from './review.js';
-import { t } from './i18n.js';
+import { fill, t } from './i18n.js';
 
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 async function until( ready, limit = 8000 ) {
@@ -290,6 +290,26 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: the progress store was left as it was after pass 4', f.store === original && app.notes.store === original );
   await passExam( app, f, original, { check, stage, out: res } );
   check( 'review: the progress store was left as it was after the mock exam', f.store === original && app.notes.store === original );
+  // a landmark open on its card before the panel is open again after it
+  stage( 'review: an open landmark comes back' );
+  const lmId = 'femur.greater_trochanter';
+  const mem2 = await openStore( { backend: 'memory', now: clock().now } );
+  f.useStore( mem2 );
+  try {
+    if ( app.landmarks.select( lmId, { source: 'list' } ) ) {
+      await settled( app.viewer );
+      f.openPanel();
+      f.begin();
+      await wait( 300 );
+      answerBox( document.querySelector( '#review-panel .rv-q' ) );
+      f.close();
+      await wait( 100 );
+      check( 'review: closing the panel opens the landmark she had open', app.landmarks.active === lmId && app.viewer.selected === app.landmarks.byId.get( lmId ).part, app.landmarks.active );
+    } else check( 'review: the greater trochanter can be opened', false );
+  } finally {
+    if ( f.open ) f.close();
+    f.useStore( original );
+  }
 }
 
 // ---- the mock exam (exam.js): every kind mixed, no answer shown, answers stored as 'exam',
@@ -319,6 +339,7 @@ async function passExam( app, f, original, { check, stage, out } ) {
       const q = document.querySelector( P + '.rv-q' );
       if ( ! q ) break;
       const k = q.dataset.kind;
+      if ( q.querySelector( '.rv-verdict, .rv-answer, .rv-why, .rv-fact, .right, .wrong' ) ) leaks.push( k + ' shows an answer before it is answered' );
       if ( i % 5 === 4 ) { click( q.querySelector( '.rv-skip' ) ); skipped ++; await wait( 20 ); continue; }
       if ( k === 'reveal' ) {
         leaks.push( 'a reveal is asked' );
@@ -339,15 +360,17 @@ async function passExam( app, f, original, { check, stage, out } ) {
       if ( k !== 'name_it' && k !== 'point_it' && f.engine.question( q.dataset.qid )?.template !== 'identity' && ( app.landmarks.relationPaint?.review || app.viewer.selected ) ) leaks.push( k + ' marks its part on the model' );
       answered ++;
       await wait( 20 );
-      if ( q.querySelector( '.rv-verdict, .rv-answer, .rv-why, .rv-fact, .right, .wrong' ) ) leaks.push( k + ' shows right or wrong' );
-      if ( ! q.querySelector( '.rv-recorded' ) ) leaks.push( k + ' has no "recorded" line' );
+      // right or wrong at once after the answer (his word, 2026-12-15), and the live score counts it
+      if ( ! q.querySelector( '.rv-verdict' ) ) leaks.push( k + ' shows no right or wrong after the answer' );
+      const liveWant = fill( t( 'q_live' ), { right: f.live.right, n: answered } );
+      if ( document.getElementById( 'rv-live' )?.textContent !== liveWant || f.live.n !== answered ) leaks.push( k + ' live score ' + document.getElementById( 'rv-live' )?.textContent + ' / ' + liveWant );
       const n = q.querySelector( '.rv-next' );
       if ( n.hidden ) { leaks.push( k + ' stuck' ); break; }
       click( n );
       await wait( 20 );
     }
     res.leaks = leaks;
-    check( 'exam: no answer, verdict or hint is shown while it runs; each answer says it was recorded', ! leaks.length, JSON.stringify( leaks ) );
+    check( 'exam: no answer or hint before an answer; right or wrong at once after it, with the live score', ! leaks.length, JSON.stringify( leaks ) );
     const result = document.getElementById( 'exam-result' );
     const score = document.getElementById( 'exam-score' )?.textContent || '';
     const rows = result ? result.querySelectorAll( '.rv-misses li' ).length : 0;

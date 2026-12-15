@@ -198,7 +198,16 @@ export class LandmarkRegions {
   }
 
   // The values of one region at the corners of its triangles, read against this level's own index.
+  // kept per geometry, region and level: a bone's regions are cut once, not at every repaint
   _cut( record, level, geometry ) {
+    if ( ! this._cuts ) this._cuts = new WeakMap();
+    let m = this._cuts.get( geometry );
+    if ( ! m ) { m = new Map(); this._cuts.set( geometry, m ); }
+    const key = record.id + '|' + level;
+    if ( ! m.has( key ) ) m.set( key, this._cutNow( record, level, geometry ) );
+    return m.get( key );
+  }
+  _cutNow( record, level, geometry ) {
     const packed = record.mark[ level ];
     if ( ! packed ) return null;
     const index = geometry.index;

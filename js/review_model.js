@@ -35,6 +35,8 @@ export class ReviewModel {
     const v = this.viewer;
     this.saved = {
       part: v.selected,
+      // the landmark she had open on its card (put back when the panel closes)
+      landmark: this.app.landmarks && this.app.landmarks.active || null,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ),
       // a spread still being prepared counts as on (it would start under the questions)
       apart: v.apart.on || v.apartPending,
@@ -62,6 +64,8 @@ export class ReviewModel {
       else v.select( null );
     }
     v.spreadOnSelect = s.spreadOnSelect;
+    const lm = this.app.landmarks;
+    if ( lm && s.landmark && s.part && v.selected === s.part && lm.active !== s.landmark ) lm.select( s.landmark, { source: 'pin', ms: 0 } );
     // the spread put back at once; if the viewer cannot yet (its preparation still running), the
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
@@ -72,6 +76,9 @@ export class ReviewModel {
   // parts shown for one question are hidden again when it ends
   endQuestion() {
     const v = this.viewer;
+    // the "shown alone" notice belongs to its question
+    const n = document.getElementById( 'notice' );
+    if ( this.alone && n ) n.hidden = true;
     if ( this.alone ) { v.setPartsHidden( this.alone, false ); this.alone = null; }
   }
 
@@ -95,7 +102,7 @@ export class ReviewModel {
     this.alone = others;
     if ( ! this.noticed ) {
       this.noticed = true;
-      notice( fill( t( 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 12000 );
+      notice( fill( t( 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
     }
     return true;
   }
@@ -121,6 +128,15 @@ export class ReviewModel {
     v.flyTo( { theta: was.theta, phi: was.phi, radius: was.radius, target: wasTarget }, 0 );
     // a small bone is asked with its neighbours in view (a selection frames it closer)
     const radius = Math.max( usual.radius, SEEN_MIN_DISTANCE );
+    // the side found once per part and level is kept (the rays are the costly part on an old iPad)
+    if ( ! this.seenCache ) this.seenCache = new Map();
+    const key = id + '|' + v.level;
+    const known = this.seenCache.get( key );
+    if ( known ) {
+      this.lastFrame = known;
+      v.flyTo( { theta: known.theta, phi: known.phi, radius, target }, ms );
+      return;
+    }
     const seen = ( theta, phi ) => this.seenShare( id, target, v._fromFrame( new THREE.Spherical( radius, phi, theta ) ).add( target ) );
     let best = { theta: usual.theta, phi: usual.phi, share: seen( usual.theta, usual.phi ) };
     if ( best.share < 0.5 ) {
@@ -129,8 +145,10 @@ export class ReviewModel {
         if ( ! view ) continue;
         const theta = v._viewTheta( view ), share = seen( theta, view.phi );
         if ( share > best.share + 0.05 ) best = { theta, phi: view.phi, share };
+        if ( best.share >= 0.5 ) break;
       }
     }
+    this.seenCache.set( key, best );
     this.lastFrame = best;
     v.flyTo( { theta: best.theta, phi: best.phi, radius, target }, ms );
   }

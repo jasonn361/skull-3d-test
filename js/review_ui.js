@@ -133,8 +133,11 @@ export function questionView( view, ctx ) {
   const next = btn( t( 'review_next' ), 'rv-primary rv-next', () => ctx.onNext() );
   next.hidden = true;
   const exam = !! ctx.exam;
+  // the mock exam shows right or wrong and the answer at once (his word, 2026-12-15) unless
+  // ctx.feedback is false: then only "Answer recorded" until the end
+  const hide = exam && ctx.feedback === false;
   const verdictLine = ( ok ) => {
-    if ( exam ) {
+    if ( hide ) {
       const r = el( 'p', 'rv-recorded', t( 'exam_recorded' ) );
       r.setAttribute( 'role', 'status' );
       return r;
@@ -149,7 +152,7 @@ export function questionView( view, ctx ) {
   const marked = ( list, v, key ) => {
     for ( const x of list.children ) {
       x.disabled = true;
-      if ( exam ) { if ( x.dataset.key === key ) x.classList.add( 'chosen' ); continue; }
+      if ( hide ) { if ( x.dataset.key === key ) x.classList.add( 'chosen' ); continue; }
       if ( v.right.includes( x.dataset.key ) ) x.classList.add( 'right' );
       else if ( x.dataset.key === key ) x.classList.add( 'wrong' );
     }
@@ -168,7 +171,7 @@ export function questionView( view, ctx ) {
       if ( ! v.valid ) return;
       for ( const b of marks.children ) b.disabled = true;
       marks.querySelector( '[data-mark="' + m + '"]' ).classList.add( 'chosen' );
-      if ( exam ) after.append( verdictLine( v.ok ) );
+      if ( hide ) after.append( verdictLine( v.ok ) );
       finish();
     };
     const yes = btn( t( 'q_remembered' ), 'rv-btn', () => mark( 'remembered' ) );
@@ -196,7 +199,7 @@ export function questionView( view, ctx ) {
         if ( ! v.valid ) return;
         marked( list, v, o.key );
         after.append( verdictLine( v.ok ) );
-        if ( exam ) { finish(); return; }
+        if ( hide ) { finish(); return; }
         const right = ( v.why || [] ).find( ( w ) => v.right.includes( w.key ) );
         const rightText = right && ( textOf( right.whyText ) || factText( engine, right.fact ) );
         if ( rightText ) after.append( el( 'p', 'rv-fact', rightText ) );
@@ -226,7 +229,7 @@ export function questionView( view, ctx ) {
     box.append( el( 'p', 'rv-prompt', view.prompt ? t( view.prompt ) : '' ) );
     const settle = ( v, list ) => {
       after.append( verdictLine( v.ok ) );
-      if ( exam ) { finish(); return; }
+      if ( hide ) { finish(); return; }
       const names = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).filter( Boolean );
       if ( names.length ) after.append( el( 'p', 'rv-answer', names.join( ', ' ) ) );
       finish();
@@ -258,8 +261,8 @@ export function questionView( view, ctx ) {
       if ( ! v.valid ) return false;
       hint.remove();
       after.append( verdictLine( v.ok ) );
-      if ( exam ) { finish(); return true; }
-      if ( ! v.ok && v.touched ) after.append( el( 'p', 'rv-fact', fill( t( 'q_touched' ), { name: nameOf( engine.names( v.touched ) ) || v.touched } ) ) );
+      if ( hide ) { finish(); return true; }
+      if ( ! v.ok && v.touched && nameOf( engine.names( v.touched ) ) ) after.append( el( 'p', 'rv-fact', fill( t( 'q_touched' ), { name: nameOf( engine.names( v.touched ) ) } ) ) );
       ctx.onRight && ctx.onRight();
       finish();
       return true;
@@ -277,12 +280,12 @@ export function questionView( view, ctx ) {
         for ( const x of list.children ) {
           x.disabled = true;
           const mine = x.dataset.key === String( val );
-          if ( exam ) { if ( mine ) x.classList.add( 'chosen' ); continue; }
+          if ( hide ) { if ( mine ) x.classList.add( 'chosen' ); continue; }
           if ( x.dataset.key === String( v.claimTrue ) ) x.classList.add( 'right' );
           else if ( mine ) x.classList.add( 'wrong' );
         }
         after.append( verdictLine( v.ok ) );
-        if ( exam ) { finish(); return; }
+        if ( hide ) { finish(); return; }
         const rightName = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' );
         after.append( el( 'p', 'rv-answer', v.claimTrue ? t( 'q_tf_was_true' ) : fill( t( 'q_tf_was_false' ), { name: rightName } ) ) );
         finish();
@@ -315,14 +318,14 @@ export function questionView( view, ctx ) {
       check.disabled = true;
       for ( const x of list.children ) {
         x.disabled = true;
-        if ( exam ) continue;
+        if ( hide ) continue;
         const on = x.getAttribute( 'aria-pressed' ) === 'true', right = v.right.includes( x.dataset.key );
         if ( right && on ) x.classList.add( 'right' );
         else if ( on ) x.classList.add( 'wrong' );
         else if ( right ) x.classList.add( 'missed' );
       }
       after.append( verdictLine( v.ok ) );
-      if ( exam ) { finish(); return; }
+      if ( hide ) { finish(); return; }
       if ( ! v.ok ) after.append( el( 'p', 'rv-answer', v.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) ) );
       finish();
     } );
@@ -349,7 +352,7 @@ export function questionView( view, ctx ) {
     const settle = ( v ) => {
       input.disabled = check.disabled = show.disabled = true;
       after.append( verdictLine( v.ok ) );
-      if ( exam ) { finish(); return; }
+      if ( hide ) { finish(); return; }
       const names = ( v.right || [] ).map( ( k ) => ( view.template === 'number' ? k : nameOf( engine.names( k ) ) || k ) ).filter( Boolean );
       if ( names.length ) after.append( el( 'p', 'rv-answer', names.join( ', ' ) ) );
       finish();

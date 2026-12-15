@@ -4,7 +4,8 @@
 //   true/false, choose all that fit, fill in, name it, tap it; never a "Remembered / Not yet"
 //   reveal, his word 2026-12-15), one question per item, with
 //   a set time (45 s a question: 15, 30 or 45 minutes);
-// - no hint and no answer until the end (review_ui.js questionView, ctx.exam);
+// - no hint before an answer; right or wrong and the right answer at once after it, with a live
+//   score (his word, 2026-12-15; review_ui.js questionView, ctx.exam);
 // - each answer is stored like a review answer (src 'exam'), so a miss comes back in the daily
 //   review; a question skipped or left when the time ends stores nothing;
 // - at the end: the score, and the list of misses and unanswered questions with their answers.

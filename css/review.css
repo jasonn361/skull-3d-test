@@ -124,3 +124,12 @@ body.reviewing #hint { display: none; }
 .rv-option.missed { border-color: #4CC38A; border-style: dashed; }
 :root[data-theme="light"] .rv-option.missed { border-color: #1E8A55; }
 .rv-multi + .rv-check { margin-top: 8px; width: 100%; min-height: 46px; }
+/* five card tabs (with Questions): a smaller gap, so the row fits a 1024 px laptop in English */
+#card-tabs:has(> button:nth-child(5)) { gap: 3px; }
+#card-tabs:has(> button:nth-child(5)) > button:nth-child(n) { padding-left: 2px; padding-right: 2px; }
+/* the live score above a question */
+.rv-live { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+/* upright: the parts handle stays out of the review sheet's head */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  body.reviewing #parts-tab { visibility: hidden; }
+}

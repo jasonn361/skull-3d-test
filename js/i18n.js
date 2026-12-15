@@ -145,6 +145,7 @@ const SECTION_TEXT = {
   orientation_label: {"vi": "Định hướng", "en": "How to hold it"},
   back_to_review: {"vi": "‹ Ôn tập", "en": "‹ Review"},
   // true/false and "choose all" (2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
+  q_live: {"vi": "Đúng {right}/{n}", "en": "{right} of {n} right"},
   q_tf_claim: {"vi": "Đáp án đưa ra: {name}", "en": "Proposed answer: {name}"},
   q_tf_ask: {"vi": "Đúng hay sai?", "en": "True or false?"},
   q_true: {"vi": "Đúng", "en": "True"},
@@ -156,7 +157,7 @@ const SECTION_TEXT = {
   q_choose_missed: {"vi": "Còn thiếu: {names}", "en": "Also right: {names}"},
   // the mock exam (2026-12-14, ROADMAP A2): the vi texts are drafts for the Vietnamese reader (brief 13)
   exam_title: {"vi": "Thi thử", "en": "Mock exam"},
-  exam_intro: {"vi": "Câu hỏi trộn đủ các dạng, có tính giờ ({min} phút). Không có gợi ý hay đáp án cho đến khi nộp bài.", "en": "Every kind of question, mixed and timed ({min} minutes). No hints or answers until you hand in."},
+  exam_intro: {"vi": "Câu hỏi trộn đủ các dạng, có tính giờ ({min} phút). Mỗi câu cho biết ngay đúng hay sai và đáp án đúng.", "en": "Every kind of question, mixed and timed ({min} minutes). Each answer shows at once whether it was right, and the right answer."},
   exam_count: {"vi": "Số câu", "en": "Number of questions"},
   exam_n: {"vi": "{n} câu", "en": "{n} questions"},
   exam_start: {"vi": "Bắt đầu thi thử", "en": "Start the mock exam"},

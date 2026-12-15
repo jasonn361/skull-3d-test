@@ -160,8 +160,10 @@ export class Engine {
       const answer = this.answerOf( q );
       const others = q.options.filter( ( k ) => k !== answer );
       if ( ! others.length ) continue;
-      const wrong = others[ seeded( q.id )() * others.length | 0 ];
-      for ( const claim of [ answer, wrong ] ) {
+      const r = seeded( q.id );
+      const wrong = others[ r() * others.length | 0 ];
+      // which comes first is drawn too (true was always first: a pattern she could learn)
+      for ( const claim of r() < 0.5 ? [ answer, wrong ] : [ wrong, answer ] ) {
         add( { id: 'tf:' + q.id + ':' + claim, item: q.item, depth: q.depth, kind: 'true_false', template: q.template,
           base: q.id, claim, answer: claim === answer, fact: q.fact, facts: Array.isArray( q.facts ) ? q.facts.slice() : [] } );
       }
@@ -178,6 +180,7 @@ export class Engine {
       const w = fold( x ).replace( /^(xuong|cac xuong|nhom xuong) /, '' ).replace( /^the /, '' );
       if ( w.length >= 3 ) { boneWords.add( w ); boneWords.add( w.replace( /s$/, '' ) ); }
     }
+    const words = [ ...boneWords ].map( ( w ) => w );
     const GENERIC = new Set( [ 'the', 'of', 'anterior', 'posterior', 'medial', 'lateral', 'superior', 'inferior', 'border', 'surface', 'body', 'head', 'neck', 'base', 'shaft', 'margin', 'area', 'line', 'crest', 'tubercle', 'tuberosity', 'process', 'notch', 'facet', 'apex' ] );
     const plain = ( id ) => {
       const n = this.names( id );
@@ -186,7 +189,7 @@ export class Engine {
       if ( forms.some( ( f ) => ( nameCount.get( f ) || 0 ) > 1 ) ) return false;
       // a name of position words only ("anterior border") could be on any bone
       if ( fold( n.en ).split( ' ' ).every( ( w ) => GENERIC.has( w ) ) ) return false;
-      return ! forms.some( ( f ) => [ ...boneWords ].some( ( w ) => ( ' ' + f + ' ' ).includes( ' ' + w + ' ' ) ) );
+      return ! forms.some( ( f ) => words.some( ( w ) => ( ' ' + f + ' ' ).includes( ' ' + w + ' ' ) ) );
     };
     const byBone = new Map();
     for ( const [ id, it ] of lms ) if ( it.part && plain( id ) ) {
