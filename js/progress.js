@@ -4,7 +4,7 @@ import { makeEngine, Runner } from './questions.js';
 import { studyDay } from './review.js';
 
 // the kinds the panel can show; pass 4 adds name_it and point_it (questions on the model)
-export const ASK_KINDS = [ 'reveal', 'mcq', 'fill' ];
+export const ASK_KINDS = [ 'reveal', 'mcq', 'fill', 'name_it', 'point_it' ];
 
 const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
 

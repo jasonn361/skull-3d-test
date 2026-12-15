@@ -43,6 +43,10 @@ body.reviewing #landmark-labels, body.rv-hide-names #landmark-labels { display: 
 .rv-label { margin: 0 0 6px; font-size: 13px; color: var(--muted, inherit); }
 .rv-seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 8px; background: var(--hover); }
 .rv-seg-btn[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+/* "Gõ tên": one switch, the same look as a chosen segment when on */
+.rv-toggle { display: block; width: 100%; min-height: 44px; margin: 0 0 14px; padding: 6px 8px; background: var(--hover); }
+.rv-toggle[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+.rv-tap-hint { margin-top: 6px; }
 .rv-primary { display: block; width: 100%; min-height: 48px; margin: 8px 0; border-radius: 12px; background: var(--on-bg); color: var(--on-text); font-weight: 600; }
 .rv-primary:disabled { opacity: 0.45; }
 .rv-btn { min-height: 44px; padding: 6px 14px; white-space: nowrap; border-radius: 12px; background: var(--hover); }
@@ -80,7 +84,7 @@ body.reviewing #landmark-labels, body.rv-hide-names #landmark-labels { display: 
 .rv-next[hidden], .rv-show[hidden], .rv-back[hidden], .rv-row[hidden] { display: none; }
 .rv-tab .rv-q, .rv-tab .rv-tab-end { padding-top: 2px; }
 @media (forced-colors: active) {
-  .rv-seg-btn[aria-pressed="true"], .rv-btn.chosen { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .rv-seg-btn[aria-pressed="true"], .rv-toggle[aria-pressed="true"], .rv-btn.chosen { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .rv-dot { forced-color-adjust: none; background: Highlight; }
 }
 .rv-name::first-letter, .rv-answer::first-letter { text-transform: uppercase; }

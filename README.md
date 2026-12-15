@@ -2,9 +2,22 @@
 
 This static site has a skull chapter and a right lower-limb chapter. Serve the `site` directory over HTTP and open `index.html`. The title button and the switch in the Parts drawer change chapter. `?section=skull` and `?section=lower_limb` open a specific chapter. The browser opens one model at a time and remembers the last chapter chosen and the last part selected in each. It opens at the chapter’s home angle.
 
-The lower-limb chapter has 32 bones with three detail levels, a searchable regional tree, a bilingual Overview, and the faint mirror setting under Display. Choose Left or Right to place the faint comparison on that side and study the opposite leg. Its tree, bone descriptions, checked facts and tips come from the supplied content pack. The model’s credits are in its manifest.
+The lower-limb chapter has 32 bones with three detail levels, a searchable regional tree, and the faint mirror setting under Display. Choose Left or Right to place the faint comparison on that side and study the opposite leg. A bone's card has the tabs Overview, Landmarks, Relations, Questions and Notes. Its tree, bone descriptions, checked facts, tips and questions come from the content pack in `content/lower_limb/`. The model's credits are in its manifest and in [credits.html](credits.html).
 
-New chapters are described in `js/sections.js`. The inner-line renderer allocates space for up to 51 parts per section. The lower limb uses 32. `test.html` runs the existing device benchmark.
+## Adding a chapter
+
+A chapter is data. `js/sections.js` has one object per chapter and the list `SECTIONS`; `createSection( id, options )` gives a new chapter the shared defaults. A new chapter needs its object in `SECTIONS`, its name under `section_<id>` in `js/i18n.js`, its id and name in the inline script of `index.html`, and `models/<id>/manifest.json` with its models `models/<id>/<id>_<level>.glb`; with only these it loads, shows a flat parts list and spreads. The rest is optional and named in its object: the tree, tips, cards, facts, landmarks and questions (`content/<id>/*.json`, `models/<id>/landmarks.json`), the spread rules (`content/<id>_spread.json`), and its features (`features: [ 'landmarks', 'review' ]`). Its stored settings use the keys `<id>.detail`, `<id>.guard` and `<id>.risk`, and `<id>.review` when it has questions. The self-test checks that the inline script of `index.html` agrees with `sections.js`. `test.html` runs the device benchmark.
+
+## Review (lower limb)
+
+The Review button in the top bar opens a panel of questions on the bones and landmarks of the chapter; a dot on it shows when some are due again. A day's review asks at most 40 items due again, plus up to 10 new ones; when more than 40 were due at the start of the day, new items pause for that day. The Questions tab of a card asks the same kinds about that bone only. The kinds:
+
+- **Recall:** the question, then Show answer, and "Remembered" or "Not yet".
+- **Choice and fill in:** four answers to pick from, or a sentence with a blank to type.
+- **Name it:** a landmark is lit in orange on the model, or a bone is tinted blue, and its name is picked from four (or typed, with the `Gõ tên` / Type the name switch; tone marks are not needed). Meanwhile the landmark labels are hidden, and a bone asked by name is not selected, so neither the card nor the tree shows its name; while the panel is open the card is hidden.
+- **Tap it:** the name is given and the answer is a tap on the model. A tap is right on the landmark's painted area, or when the landmark nearest the tap is the one asked and the tap is within 8 mm of it. A landmark hidden by another bone is asked on its bone alone.
+
+During a question the asked part is shown even if it was hidden, and the spread is off. When the panel closes, the hidden parts, the spread, the selection and the camera come back as they were. Core asks only the main landmarks; Full detail asks them all. Progress is stored in the browser's own storage on this device (IndexedDB) and nothing is sent anywhere.
 
 ## Skull controls
 
@@ -54,7 +67,7 @@ iPad turns.
 
 ## Credits and licences
 
-**3D models** (`models/*.glb`) and the picture in `test-assets/` are derived from
+**3D models** (`models/*.glb` and `models/lower_limb/*.glb`) and the picture in `test-assets/` are derived from
 [Z-Anatomy](https://z-anatomy.com), an open 3D atlas of anatomy shared under CC BY-SA 4.0,
 which is built on the BodyParts3D data. The credit lines the licences ask for:
 
@@ -64,12 +77,16 @@ which is built on the BodyParts3D data. The credit lines the licences ask for:
 >
 > "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
 
-What was changed here: only the skull was taken (22 bones, the hyoid and 28 teeth); the model was
-simplified into three detail levels, small faults in its surfaces were repaired and shading data was added.
+What was changed here: two parts were taken, the skull (22 bones, the hyoid and 28 teeth) and the
+right lower limb (32 bones, with the hip bone); each was simplified into three detail levels, small faults in its
+surfaces were repaired and shading data was added. The left leg is drawn from one more file,
+`models/lower_limb/lower_limb_ghost.glb` (the right leg's low level in one piece), mirrored by the page as a faint copy.
 These modified models and the picture are shared under the same licence,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Full credits, with links to the BodyParts3D terms and to Z-Anatomy's licence file, are in [credits.html](credits.html).
 
 **Libraries** in `vendor/`: three.js and three-mesh-bvh, both under the MIT licence (texts in `licenses/`).
 
-**Memory tips** in `content/` are drafts written for this project. They are not official course-book text.
+**Memory tips** in `content/`: each tip says where it comes from (an international mnemonic, with a link to
+where it was found; one adapted from it; what the name means; or a textbook comparison). They are not official
+course-book text.

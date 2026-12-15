@@ -7,6 +7,7 @@ import { $ } from './ui.js';
 import { openStore } from './store.js';
 import { ASK_KINDS, makeReview } from './progress.js';
 import { btn, doneLine, el, questionView, startPage, storageLine } from './review_ui.js';
+import { ReviewModel } from './review_model.js';
 
 // the asked landmark in one strong colour, clear on the light bone whatever its own palette colour
 const ASKED_COLOUR = '#ff5a1f';
@@ -38,15 +39,16 @@ class ReviewFeature {
     this.open = false;
     this.persistAsked = false;
     this.saved = this.readSettings();
-    this.before = null;       // what the view showed before the panel opened
+    this.model = new ReviewModel( app, host );   // the model during the review (pass 4)
+    this.pendingTap = null;   // the open "tap it" question's answer function
     this.ready = this.start();
   }
 
   readSettings() {
     try {
       const d = JSON.parse( localStorage.getItem( SETTINGS_KEY( this.section ) ) || 'null' );
-      return { mode: d && d.mode === 'detail' ? 'detail' : 'names', landmarks: d && d.landmarks === 'all' ? 'all' : 'core' };
-    } catch ( e ) { return { mode: 'names', landmarks: 'core' }; }
+      return { mode: d && d.mode === 'detail' ? 'detail' : 'names', landmarks: d && d.landmarks === 'all' ? 'all' : 'core', typeName: !! ( d && d.typeName === true ) };
+    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false }; }
   }
   writeSettings() {
     try { localStorage.setItem( SETTINGS_KEY( this.section ), JSON.stringify( this.saved ) ); } catch ( e ) { /* private mode: the switch still works this visit */ }
@@ -134,7 +136,7 @@ class ReviewFeature {
   useStore( store, { now } = {} ) {
     this.store = store;
     const r = makeReview( { tree: this.treeData, content: this.content, questions: this.questionsData, manifest: this.app.manifest,
-      section: this.section, store, now, zone: null, mode: this.saved.mode, askKinds: ASK_KINDS, landmarks: this.landmarks() } );
+      section: this.section, store, now, zone: null, mode: this.saved.mode, typeName: this.saved.typeName, askKinds: ASK_KINDS, landmarks: this.landmarks() } );
     this.engine = r.engine;
     this.runner = r.runner;
     this.dropped = r.dropped;
@@ -172,7 +174,7 @@ class ReviewFeature {
   openPanel() {
     if ( ! this.runner ) return;
     this.open = true;
-    this.before = { part: this.viewer.selected };
+    this.model.save();
     this.panel.hidden = false;
     document.body.classList.add( 'reviewing' );
     this.button.setAttribute( 'aria-expanded', 'true' );
@@ -191,12 +193,8 @@ class ReviewFeature {
     document.body.classList.remove( 'reviewing' );
     this.button.setAttribute( 'aria-expanded', 'false' );
     this.unmark();
-    const prev = this.before && this.before.part;
-    if ( prev !== this.viewer.selected ) {
-      if ( prev ) this.host.selectPart( prev );
-      else this.viewer.select( null );
-    }
-    this.before = null;
+    // hidden parts, the spread, the camera and the selection as they were
+    this.model.restore();
     clearTimeout( this.storageTimer );
     this.refreshDot();
     this.button.focus( { preventScroll: true } );
@@ -209,6 +207,8 @@ class ReviewFeature {
     this.body.replaceChildren( startPage( {
       plan, mode: this.runner.mode, notSaved: this.status().notSaved,
       onMode: ( m ) => { this.runner.setMode( m ); this.saved.mode = m; this.writeSettings(); this.renderStart(); },
+      typeName: this.saved.typeName,
+      onTypeName: ( on ) => { this.saved.typeName = !! on; this.runner.setTypeName( !! on ); this.writeSettings(); this.renderStart(); },
       landmarks: this.landmarks(),
       onLandmarks: ( d ) => { if ( d === this.landmarks() ) return; this.saved.landmarks = d; this.writeSettings(); this.useStore( this.store ); this.renderStart(); },
       onStart: () => this.begin(),
@@ -231,10 +231,13 @@ class ReviewFeature {
       counter: ( view.index + 1 ) + ' / ' + view.total,
       answer: ( resp ) => this.answer( seq, resp ),
       onNext: () => { seq.next(); this.showCurrent(); },
+      onRight: () => this.showRight( view ),
     } );
+    this.unmark();
     this.body.replaceChildren( node );
     this.body.scrollTop = 0;
     this.mark( view );
+    this.waitTap( node );
     this.syncStorageLine();
   }
 
@@ -301,7 +304,7 @@ class ReviewFeature {
     return true;
   }
   hideNames( view ) {
-    document.body.classList.toggle( 'rv-hide-names', !! view && ( view.kind === 'mcq' || view.kind === 'fill' || view.kind === 'name_it' ) );
+    document.body.classList.toggle( 'rv-hide-names', !! view && ( view.kind === 'mcq' || view.kind === 'fill' || view.kind === 'name_it' || view.kind === 'point_it' ) );
   }
 
   mark( view ) {
@@ -309,9 +312,14 @@ class ReviewFeature {
     if ( ! m ) return;
     const parts = ( m.parts || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
     if ( ! parts.length ) return;
+    // pass 4: a "tap it" question shows the part bare; a bone or group asked by name is tinted
+    if ( view.kind === 'point_it' ) { this.model.bare( parts ); if ( m.type === 'landmark' ) this.alone( view ); return; }
+    if ( view.kind === 'name_it' && m.type !== 'landmark' ) { this.model.tintParts( parts ); return; }
+    this.model.showParts( parts );
     const fresh = this.viewer.selected !== parts[ 0 ];
     if ( fresh ) this.host.selectPart( parts[ 0 ] );
     if ( this.paint( view, { fly: ! fresh } ) ) {
+      if ( view.kind === 'name_it' ) this.alone( view );
       // a bone just selected flies to its own framing first; the turn to the landmark comes after
       // it, or that flight would replace it
       if ( fresh ) this.flyAfterSelect( view );
@@ -332,7 +340,49 @@ class ReviewFeature {
     };
     requestAnimationFrame( step );
   }
+  // a "tap it" question waits for a tap on the model (the view gives its answer function)
+  waitTap( node ) {
+    this.pendingTap = typeof node.tapAnswer === 'function' ? ( tap ) => { if ( node.tapAnswer( tap ) ) { this.pendingTap = null; this.claimTaps( false ); } } : null;
+    this.claimTaps( !! this.pendingTap );
+  }
+  // a landmark another bone covers: its bone alone for this question
+  alone( view ) {
+    const lm = this.app.landmarks;
+    const entry = lm && ( lm.byId.get( view.item ) || ( lm.byCard.get( view.item ) || [] )[ 0 ] );
+    if ( entry ) this.model.aloneIfCovered( entry );
+  }
+  // after a "tap it" answer: the right place shown (in the panel; the tab's card stays as it is)
+  showRight( view ) {
+    if ( ! this.open ) { this.paint( view, { fly: false } ); return; }
+    const m = view.mark;
+    const parts = ( m.parts || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
+    if ( ! parts.length ) return;
+    if ( m.type !== 'landmark' ) { this.viewer.setTints( new Map( parts.map( ( id ) => [ id, '#ff5a1f' ] ) ) ); return; }
+    this.host.selectPart( parts[ 0 ] );
+    this.paint( view, { fly: false } );
+  }
+  // the tap socket of feat_landmarks.js: on while a "tap it" question waits for its tap
+  claimTaps( on ) {
+    const lm = this.app.landmarks;
+    if ( ! lm ) return;
+    lm.tapClaim = on ? ( x, y ) => {
+      const fn = this.pendingTap;
+      if ( ! fn ) return () => {};
+      const target = this.currentView()?.item;
+      const tap = this.model.tapAt( x, y, target );
+      // the answer is given after the viewer puts its camera back (main.js tap())
+      return () => { if ( tap ) fn( tap ); };
+    } : null;
+  }
+  currentView() {
+    const seq = this.open ? this.seq : this.tabSeq;
+    return seq ? seq.current() : null;
+  }
   unmark() {
+    this.pendingTap = null;
+    this.claimTaps( false );
+    this.model.endQuestion();
+    this.model.clearTints();
     document.body.classList.remove( 'rv-hide-names' );
     if ( ! this.painted ) return;
     this.painted = false;
@@ -377,7 +427,8 @@ class ReviewFeature {
     }
     if ( ! this.open ) {
       this.unmark();
-      this.paint( view, { fly: false } );
+      // a "tap it" landmark is not painted before the tap: the paint would be its answer
+      if ( view.kind !== 'point_it' ) this.paint( view, { fly: false } );
       this.hideNames( view );
     }
     // an answered question is kept as it is on a card redraw (a language switch, a refresh): drawn
@@ -394,9 +445,11 @@ class ReviewFeature {
       counter: ( view.index + 1 ) + ' / ' + view.total,
       answer: ( resp ) => { const v = this.answer( seq, resp ); this.syncStorageLine(); return v; },
       onNext: () => { seq.next(); this.drawTab( panel ); },
+      onRight: () => this.showRight( view ),
     } );
     this.tabNode = { seq, view, node };
     panel.replaceChildren( node );
+    this.waitTap( node );
     this.syncStorageLine();
   }
 

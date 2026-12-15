@@ -26,7 +26,31 @@ function factText( engine, id ) {
 }
 
 // The start page: what is due, Start, the mode switch. plan: Runner.plan().
-export function startPage( { plan, mode, onMode, onStart, notSaved, landmarks, onLandmarks } ) {
+// a typed answer: an input and "Kiểm tra" (no tone marks needed); answer( text ) -> verdict
+function typedForm( box, after, answer, settle ) {
+  const form = el( 'form', 'rv-form' );
+  const input = el( 'input', 'rv-input' );
+  input.type = 'text';
+  input.autocomplete = 'off';
+  input.setAttribute( 'autocapitalize', 'off' );
+  input.spellcheck = false;
+  input.setAttribute( 'aria-label', t( 'q_type_answer' ) );
+  const check = btn( t( 'q_check' ), 'rv-btn rv-check' );
+  check.type = 'submit';
+  form.append( input, check );
+  form.addEventListener( 'submit', ( e ) => {
+    e.preventDefault();
+    if ( input.disabled ) return;
+    const v = answer( input.value );
+    if ( ! v.valid ) return;
+    input.disabled = check.disabled = true;
+    settle( v );
+  } );
+  box.append( form );
+  return input;
+}
+
+export function startPage( { plan, mode, onMode, onStart, notSaved, landmarks, onLandmarks, typeName, onTypeName } ) {
   const box = el( 'div', 'rv-start' );
   const due = plan ? plan.remaining : 0, fresh = plan ? plan.fresh.length : 0;
   box.append( el( 'p', 'rv-today', fill( t( 'review_today' ), { due, new: fresh } ) ) );
@@ -40,6 +64,13 @@ export function startPage( { plan, mode, onMode, onStart, notSaved, landmarks, o
     seg.append( b );
   }
   box.append( seg );
+  // "Gõ tên": a name question is answered by typing the name instead of picking one of four
+  if ( onTypeName ) {
+    const tn = btn( t( 'q_type_name' ), 'rv-toggle', () => onTypeName( ! typeName ) );
+    tn.id = 'review-type-name';
+    tn.setAttribute( 'aria-pressed', String( !! typeName ) );
+    box.append( tn );
+  }
   // which landmarks are asked: the Core set, or every landmark (the card's own switch words)
   if ( onLandmarks ) {
     box.append( el( 'p', 'rv-label', t( 'review_landmarks' ) ) );
@@ -158,6 +189,50 @@ export function questionView( view, ctx ) {
       list.append( b );
     }
     box.append( list );
+  } else if ( view.kind === 'name_it' ) {
+    // the item is shown on the model; she picks its name from four, or types it
+    box.append( el( 'p', 'rv-prompt', view.prompt ? t( view.prompt ) : '' ) );
+    const settle = ( v, list ) => {
+      after.append( verdictLine( v.ok ) );
+      const names = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).filter( Boolean );
+      if ( names.length ) after.append( el( 'p', 'rv-answer', names.join( ', ' ) ) );
+      finish();
+    };
+    if ( view.typed || ! view.options ) {
+      typedForm( box, after, ( text ) => ctx.answer( { typed: text } ), settle );
+    } else {
+      const list = el( 'div', 'rv-options' );
+      for ( const o of view.options ) {
+        const b = btn( nameOf( o.names ) || o.key, 'rv-option', () => {
+          const v = ctx.answer( { pick: o.key } );
+          if ( ! v.valid ) return;
+          for ( const x of list.children ) {
+            x.disabled = true;
+            if ( v.right.includes( x.dataset.key ) ) x.classList.add( 'right' );
+            else if ( x.dataset.key === o.key ) x.classList.add( 'wrong' );
+          }
+          settle( v );
+        } );
+        b.dataset.key = o.key;
+        list.append( b );
+      }
+      box.append( list );
+    }
+  } else if ( view.kind === 'point_it' ) {
+    // the name is shown; she taps the model (the feature hands the tap to box.tapAnswer)
+    box.append( el( 'p', 'rv-prompt', fill( t( 'q_point_it' ), { name: nameOf( view.names ) } ) ) );
+    const hint = el( 'p', 'rv-note rv-tap-hint', t( 'q_tap_hint' ) );
+    box.append( hint );
+    box.tapAnswer = ( tap ) => {
+      const v = ctx.answer( { tap } );
+      if ( ! v.valid ) return false;
+      hint.remove();
+      after.append( verdictLine( v.ok ) );
+      if ( ! v.ok && v.touched ) after.append( el( 'p', 'rv-fact', fill( t( 'q_touched' ), { name: nameOf( engine.names( v.touched ) ) || v.touched } ) ) );
+      ctx.onRight && ctx.onRight();
+      finish();
+      return true;
+    };
   } else if ( view.kind === 'fill' ) {
     const text = textOf( view.text );
     const p = el( 'p', 'rv-prompt rv-fill' );

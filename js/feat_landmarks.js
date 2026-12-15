@@ -256,12 +256,16 @@ class LandmarkFeature {
   // Resolve the hit inside the saved tap camera, but change selection and layout
   // only after the viewer restores its current camera.
   tapAction( x, y, partHit ) {
+    // the one socket for the review (pass 4): while a "tap it" question waits, a tap on the
+    // model is its answer, never a selection
+    if ( this.tapClaim ) return this.tapClaim( x, y, partHit );
     const id = this.pickAt( x, y, partHit );
     return id ? () => this.select( id, { source: 'pin' } ) : null;
   }
 
   // a tap beside the bone may still be on a name
   tapEmpty( x, y ) {
+    if ( this.tapClaim ) return null;
     const id = this.regions.labelAt( x, y );
     return id ? () => this.select( id, { source: 'pin' } ) : null;
   }

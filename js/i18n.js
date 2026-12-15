@@ -146,6 +146,7 @@ const SECTION_TEXT = {
   back_to_review: {"vi": "‹ Ôn tập", "en": "‹ Review"},
   // the daily review's own words (brief 03, 2026-12-14): the vi texts are drafts for the Vietnamese reader (V1)
   q_check: {"vi": "Kiểm tra", "en": "Check"},
+  q_tap_hint: {"vi": "Chạm lên mô hình để trả lời.", "en": "Tap the model to answer."},
   review_landmarks: {"vi": "Mốc được hỏi", "en": "Landmarks asked"},
   q_type_answer: {"vi": "Gõ câu trả lời", "en": "Type the answer"},
   q_none: {"vi": "Thẻ này chưa có câu hỏi.", "en": "This card has no questions yet."},
