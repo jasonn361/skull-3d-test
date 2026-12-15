@@ -49,6 +49,8 @@ export async function runCases( app, { check, stage, out } ) {
   let attach = 0;
   for ( const q of f.engine.q.values() ) if ( skip.has( q.kind + '.' + q.template ) ) attach ++;
   check( 'review: no skipped kind (the attachment questions) is held by the engine', attach === 0, attach );
+  const skipIds = app.section.review.skip_ids || [];
+  check( 'review: every question on the skip list is in the file and none is asked', f.dropped.id === skipIds.length && skipIds.every( ( id ) => ! f.engine.q.has( id ) ), [ f.dropped.id, skipIds.length ] );
   // the filter is what keeps them out: without it the same file holds them
   const raw = f.questionsData.questions.filter( ( q ) => skip.has( q.kind + '.' + q.template ) ).length;
   const off = filterQuestions( f.questionsData, { skipKinds: [], facts: f.content.facts } );
@@ -62,8 +64,8 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: every fact a question shows is cross-checked', hidden === 0, hidden );
   // Core landmarks first: a landmark outside the Core set is asked only with "Full detail"
   const outside = ( q ) => { const c = f.content.cards.get( q.item ); return !! c && c.type === 'landmark' && c.depth !== 'core'; };
-  const core = filterQuestions( f.questionsData, { skipKinds: app.section.review.skip_kinds, facts: f.content.facts, landmarks: 'core', cards: f.content.cards } );
-  const full = filterQuestions( f.questionsData, { skipKinds: app.section.review.skip_kinds, facts: f.content.facts, landmarks: 'all', cards: f.content.cards } );
+  const core = filterQuestions( f.questionsData, { skipKinds: app.section.review.skip_kinds, skipIds: app.section.review.skip_ids, facts: f.content.facts, landmarks: 'core', cards: f.content.cards } );
+  const full = filterQuestions( f.questionsData, { skipKinds: app.section.review.skip_kinds, skipIds: app.section.review.skip_ids, facts: f.content.facts, landmarks: 'all', cards: f.content.cards } );
   check( 'review: Core asks no landmark outside the Core set; Full detail asks them too',
     f.landmarks() === 'core' && f.count === core.data.questions.length && ! [ ...f.engine.q.values() ].some( outside ) &&
     full.data.questions.length > core.data.questions.length && full.data.questions.some( outside ), [ f.landmarks(), core.data.questions.length, full.data.questions.length ] );
