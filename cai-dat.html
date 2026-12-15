@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Giải phẫu 3D">
+<title>Cách cài ứng dụng Giải phẫu 3D</title>
+<!-- made by tools/make_install_page.py from js/i18n.js: edit the strings there, then run it again -->
+<style>
+:root {
+  --bg1: #232A36; --bg2: #12151B; --panel: #1C222C; --line: rgba(255, 255, 255, 0.09);
+  --text: #E9EDF3; --muted: #A3AEBC; --link: #7CC4FF; --accent: #FFD23F; --quote: rgba(255, 210, 63, 0.08);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg1: #F4F6F9; --bg2: #DDE3EA; --panel: #FFFFFF; --line: rgba(20, 30, 45, 0.1);
+    --text: #18202B; --muted: #566170; --link: #0A64C2; --accent: #BE8700; --quote: rgba(214, 160, 0, 0.1);
+    color-scheme: light;
+  }
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] {
+  --bg1: #F4F6F9; --bg2: #DDE3EA; --panel: #FFFFFF; --line: rgba(20, 30, 45, 0.1);
+  --text: #18202B; --muted: #566170; --link: #0A64C2; --accent: #BE8700; --quote: rgba(214, 160, 0, 0.1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%) fixed;
+  background-color: var(--bg2);
+}
+main { max-width: 44rem; margin: 0 auto; padding: 12px 16px 48px; }
+h1 { margin: 12px 0 8px; font-size: 24px; line-height: 1.25; font-weight: 650; }
+h2 { margin: 26px 0 6px; font-size: 17px; line-height: 1.3; font-weight: 650; }
+p { margin: 8px 0; }
+a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+.back { display: inline-block; padding: 10px 0; min-height: 44px; font-weight: 600; }
+.warn { margin: 14px 0; padding: 10px 14px; background: var(--quote); border-left: 3px solid var(--accent); border-radius: 4px 10px 10px 4px; font-weight: 600; }
+.lang { display: flex; justify-content: flex-end; gap: 4px; }
+.lang button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px;
+  background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--bg2); }
+@media (forced-colors: active) { .lang button[aria-pressed="true"] { outline: 2px solid CanvasText; } }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+html:not(.en-only) [lang="en"] { display: none; }
+html.en-only [lang="vi"] { display: none; }
+</style>
+<script>
+(function () {
+  var root = document.documentElement, titles = {"vi": "Cách cài ứng dụng Giải phẫu 3D", "en": "How to install Giải phẫu 3D"};
+  function set(lang) {
+    root.lang = lang;
+    root.classList.toggle('en-only', lang === 'en');
+    document.title = titles[lang];
+    var b = document.querySelectorAll('.lang button');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang') === lang));
+  }
+  try {
+    var s = {}, q = new URLSearchParams(location.search);
+    try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
+    var th = q.get('bg') || s.theme;
+    if (th === 'light' || th === 'dark') root.setAttribute('data-theme', th);
+    var lang = (q.get('lang') || s.lang) === 'en' ? 'en' : 'vi';
+    document.addEventListener('DOMContentLoaded', function () {
+      set(lang);
+      var b = document.querySelectorAll('.lang button');
+      for (var i = 0; i < b.length; i++) b[i].addEventListener('click', function () { set(this.getAttribute('data-lang')); });
+    });
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<main>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <section lang="vi">
+    <h1>Cách cài ứng dụng Giải phẫu 3D</h1>
+    <p class="warn">Lưu ý: trên iPad, biểu tượng trên Màn hình chính và tab Safari giữ tiến độ học RIÊNG, không chia sẻ cho nhau. Hãy chọn một nơi và chỉ học ở đó.</p>
+    <h2>Trên iPad</h2>
+    <p>Trong Safari, mở trang mô hình 3D (liên kết “← Quay lại mô hình” ở cuối trang này). Chạm Chia sẻ &gt; Thêm vào MH chính (Add to Home Screen) &gt; Thêm. Trên iPadOS 26 trở lên, mục này có tên Thêm vào Màn hình chính; nếu chưa thấy, chạm nút xem thêm trong bảng Chia sẻ trước. Từ đó luôn mở bằng biểu tượng mới trên Màn hình chính.</p>
+    <h2>Trên máy tính xách tay</h2>
+    <p>Trong Edge hoặc Chrome, mở trang mô hình 3D (liên kết “← Quay lại mô hình” ở cuối trang này). Bấm nút ba chấm ở góc trên bên phải của trình duyệt. Trong Edge: Ứng dụng (Apps) &gt; Cài đặt site này dưới dạng ứng dụng (Install this site as an app); mục Ứng dụng có thể nằm trong Các công cụ khác (More tools). Trong Chrome: Truyền, lưu và chia sẻ (Cast, save, and share) &gt; Cài đặt trang dưới dạng ứng dụng... (Install page as app...). Rồi xác nhận. Từ đó mở bằng biểu tượng của ứng dụng.</p>
+    <h2>Chuyển tiến độ từ tab Safari sang biểu tượng (chỉ khi cần)</h2>
+    <p>Trên iPad, tab Safari và biểu tượng giữ tiến độ riêng. Nếu đã học trong tab Safari: trong tab đó, chạm Hiển thị &gt; Lưu tiến độ và ghi chú ra tệp và lưu vào ứng dụng Tệp. Rồi mở ứng dụng từ biểu tượng, chạm Hiển thị &gt; Mở tệp tiến độ và ghi chú và chọn tệp vừa lưu. Tiến độ được gộp lại, không mất gì.</p>
+    <p><a class="back" href="index.html">← Quay lại mô hình</a></p>
+  </section>
+  <section lang="en">
+    <h1>How to install Giải phẫu 3D</h1>
+    <p class="warn">Please note: on the iPad, the Home Screen icon and a Safari tab keep SEPARATE progress; they do not share it. Choose one and study only there.</p>
+    <h2>On the iPad</h2>
+    <p>In Safari, open the page with the 3D model (the “← Back to the model” link at the foot of this page). Tap Share &gt; Add to Home Screen &gt; Add. On iPadOS 26 and later, if Add to Home Screen is not shown, first tap the button for more options in the Share sheet. From then on, always open it from the new icon on the Home Screen.</p>
+    <h2>On the laptop</h2>
+    <p>In Edge or Chrome, open the page with the 3D model (the “← Back to the model” link at the foot of this page). Click the three dots at the top right of the browser. In Edge: Apps &gt; Install this site as an app; Apps may be inside More tools. In Chrome: Cast, save, and share &gt; Install page as app... Then confirm. From then on, open it from the app's icon.</p>
+    <h2>Moving progress from a Safari tab to the icon (only if needed)</h2>
+    <p>On the iPad, a Safari tab and the icon keep separate progress. If there is progress in a Safari tab: in that tab, tap Display &gt; Save progress and notes to a file and save it in the Files app. Then open the app from the icon, tap Display &gt; Open a progress and notes file and choose that file. The progress is merged; nothing is lost.</p>
+    <p><a class="back" href="index.html">← Back to the model</a></p>
+  </section>
+</main>
+</body>
+</html>
