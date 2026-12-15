@@ -351,13 +351,22 @@ export class SpreadWorld {
     if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._plansKey = key; }
     let p = this._plans.get( sel );
     if ( ! p ) {
-      // a mirrored part on the midline's near side takes its twin's plan in the mirror (the twin
-      // on the far side is worked out on its own), so a pair spreads as mirror images of each
-      // other: worked out apart, the small differences of the two meshes sent their neighbours
-      // different ways (the right inferior nasal concha moved the right maxilla sideways where
-      // the left one moved the left maxilla forward)
+      // A mirrored pair spreads as mirror images of each other: both sides are worked out on
+      // their own (the small differences of the two meshes can send their neighbours different
+      // ways), and the side whose spread moves its neighbours further (the one that shows more)
+      // is kept; the other side takes it in the mirror. (The inferior nasal conchae: one side
+      // moved its maxilla 30 mm outwards, the other only 22 mm forwards, towards the eye.)
       const tw = this.twin.get( sel );
-      p = tw && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at ? this.mirrorPlan( this.planned( tw ) ) : this.plan( sel );
+      if ( tw && ! this._pairing ) {
+        this._pairing = true;
+        let a, b;
+        try { a = this.plan( sel ); b = this.plan( tw ); } finally { this._pairing = false; }
+        const far = ( P ) => { let n = 0; for ( const [ k, x ] of P.to ) if ( k !== P.sel ) n += len( x ); return n; };
+        const fa = far( a ), fb = far( b );
+        const keepA = fa > fb + 1e-6 || ( Math.abs( fa - fb ) <= 1e-6 && this.parts.get( sel ).c[ this.mid.axis ] >= this.mid.at );
+        p = keepA ? a : this.mirrorPlan( b );
+        if ( this.solid( tw ) && ! this.missing().length ) this._plans.set( tw, keepA ? this.mirrorPlan( a ) : b );
+      } else p = this.plan( sel );
       if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p );
     }
     return p;
@@ -955,7 +964,7 @@ export class SpreadWorld {
     let cands = myOut ? [ { dir: myOut, given: true, met: this._scan( A, scene, myOut, reach, step ) } ] : scored(), all = ! myOut;
     // a mirrored part first tries the mirror image of the way its twin took (the twin on the
     // midline's far side is worked out on its own)
-    const tw = ! myOut && this.twin.get( sel );
+    const tw = ! myOut && ! this._pairing && this.twin.get( sel );
     if ( tw && S.c[ this.mid.axis ] < this.mid.at ) {
       const other = this.planned( tw ), d = other.way && ! other.boxed ? this.mirror( other.way.dir ) : null;
       const i = d ? cands.findIndex( ( c ) => len( sub( c.dir, d ) ) < 1e-6 ) : - 1;

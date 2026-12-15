@@ -441,7 +441,9 @@ export async function runApartCases( app, h ) {
           for ( const U of P ) if ( U.kind === 'tail' ) { tails ++; if ( ! U.ids.some( ( k ) => seen.has( k ) ) ) loose.push( id + '>' + U.key ); }
         }
         const me = { ids: [ id ], v: zero };
-        const share = new Map( Wd.walls( id ) ), rail = plan.rails[ 0 ];
+        // (a plan taken in the mirror from the twin: its walls are the twin's, mirrored)
+        const twinOf = ( k ) => Wd.twin.get( k ) || k;
+        const share = plan.mirrored ? new Map( [ ...Wd.walls( twinOf( id ) ) ].map( ( [ k, x ] ) => [ twinOf( k ), x ] ) ) : new Map( Wd.walls( id ) ), rail = plan.rails[ 0 ];
         for ( const U of units ) {
           const tw = Wd.twin.get( U.key ), TU = Wd.onMid( id ) && tw && plan.units.find( ( X ) => X.key === tw );
           if ( U.wall ) {
