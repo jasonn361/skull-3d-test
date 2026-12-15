@@ -10,7 +10,7 @@ import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
 import { SECTIONS, chooseSection } from './sections.js';
-import { loadRelations, loadSectionContent } from './content.js';
+import { loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
@@ -31,6 +31,8 @@ const VERSION = document.querySelector( 'meta[name="skull-version"]' )?.content 
 if ( DEV ) document.documentElement.classList.add( 'dev' );
 
 const section = chooseSection( S.section );
+// renames.json (tools/ID-RULES.md), early: a saved selection or a select= link may name a retired id
+loadRenames();
 const SETTINGS_KEY = 'skull.settings';
 const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
 
@@ -1969,7 +1971,9 @@ function applyViewPresets() {
     // spread=button: a selection does not spread by itself (the card's button alone does)
     if ( params.get( 'spread' ) === 'button' ) viewer.spreadOnSelect = false;
     const addressed = params.has( 'select' );
-    const sel = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
+    const asked = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
+    // through renames.json (loaded long before the model; not yet loaded: the id as it is)
+    const sel = asked ? mapId( asked, contentLoaded.renames ) : asked;
     if ( sel && viewer.parts.has( sel ) ) {
       const p = viewer.parts.get( sel );
       if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }

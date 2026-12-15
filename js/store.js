@@ -27,6 +27,7 @@
 // the self-test.
 
 import { storedSched, compareEvents, studyDay } from './review.js';
+import { mapId } from './content.js';
 
 export const DB_NAME = 'study';
 export const DB_VERSION = 1; // the version this page creates; a newer database is used as it is
@@ -727,7 +728,31 @@ export class Store {
   }
   // The events of an item (copies, in hlc order); [] for an item never seen.
   events( item ) { const r = this._cache.get( itemKey( item ) ); return r ? clone( r.events ) : []; }
-  eventsOf() { return ( item ) => { const r = this._cache.get( itemKey( item ) ); return r ? r.events : []; }; }
+  // an item's events are its own and those stored under any old id that content/renames.json
+  // renames to it (tools/ID-RULES.md); her records are never rewritten, new answers go under the new id
+  eventsOf() {
+    const from = this._renamedFrom;
+    return ( item ) => {
+      const r = this._cache.get( itemKey( item ) );
+      let evs = r ? r.events : [];
+      for ( const old of ( from && from.get( item ) ) || [] ) {
+        const o = this._cache.get( itemKey( old ) );
+        if ( o ) evs = evs.concat( o.events );
+      }
+      return evs;
+    };
+  }
+  // the renames table (content.js parseRenames), or null: nothing is renamed
+  setRenames( table ) {
+    const from = new Map();
+    if ( table && typeof table === 'object' ) {
+      for ( const old of Object.keys( table ) ) {
+        const now = mapId( old, table );
+        if ( now !== old ) { if ( ! from.has( now ) ) from.set( now, [] ); from.get( now ).push( old ); }
+      }
+    }
+    this._renamedFrom = from.size ? from : null;
+  }
   record( item ) { const r = this._cache.get( itemKey( item ) ); return r ? clone( r ) : null; }
   all() { return [ ...this._cache.values() ].map( clone ); }
   meta( id ) { return clone( this._meta.get( id ) || null ); }

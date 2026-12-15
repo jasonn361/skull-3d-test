@@ -94,10 +94,9 @@ const PALETTE = {
 const TOOTH_PALETTE = { incisor: '#F0EAD4', canine: '#FFCEAC', premolar: '#BDE8C4', molar: '#DDDFAA' };
 const VAULT_IDS = [ 'frontal_bone', 'parietal_bone_l', 'parietal_bone_r', 'occipital_bone' ];
 
-export const SKULL = {
-  id: 'skull',
-  labelKey: 'section_skull',
-  default: true,
+// The skull's own code (brief 06 B1: profile "skull" in content/registry.json): its frame, views,
+// shading rules and colours. Where its files are, its features and its cases come from the registry.
+const SKULL_PROFILE = {
   legacyCases: true,
   boneOrder: [
     'frontal_bone', 'parietal_bone_r', 'parietal_bone_l', 'occipital_bone', 'temporal_bone_r', 'temporal_bone_l',
@@ -107,22 +106,6 @@ export const SKULL = {
     'vomer', 'mandible', 'hyoid_bone',
   ],
   classOrder: [ 'cranial', 'facial', 'hyoid', 'teeth_upper', 'teeth_lower' ],
-  manifestUrl: 'models/manifest.json',
-  levelUrl: ( level ) => 'models/skull_' + level + '.glb',
-  treeUrl: 'content/skull/tree.json',
-  // the skull pack (content/skull/, listed in content/packs.json): its cards, facts and real
-  // memory tips, drawn by the same section card and tip box as every section (merge3 2026-12-08)
-  tipsUrl: 'content/skull/tips.json',
-  spreadUrl: 'content/skull_spread.json',
-  cardsUrl: 'content/skull/cards.json',
-  factsUrl: 'content/skull/facts.json',
-  // the skull's landmarks (step 1, 2026-12-08: the sutures and the suture and skull points); a card
-  // lies on every bone it touches, and the regions are kept one file per level (only the level in
-  // use is read: models/skull/landmark_regions_<level>.json)
-  landmarksUrl: 'models/skull/landmarks.json',
-  questionsUrl: null,
-  detailKey: 'skull.detail',
-  guardKeys: { guard: 'skull.guard', risk: 'skull.risk' },
   frame: FRANKFURT_UP,
   views: VIEWS,
   fitRadius: FIT_RADIUS,
@@ -153,13 +136,25 @@ export const SKULL = {
   toothPalette: TOOTH_PALETTE,
   levelTuning: LEVEL_TUNING,
   sutK: 0.9,
-  features: [ 'landmarks' ],
-  featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href ],
-  // the skull's Relations cases run only with a pack (content/packs.json lists the section)
-  caseModules: [ new URL( './cases_landmarks_skull.js', import.meta.url ).href, new URL( './cases_relations.js', import.meta.url ).href,
-    new URL( './cases_review.js', import.meta.url ).href ],
-  review: { skip_kinds: [], skip_ids: [] },
 };
+
+// The fixed tables a region names in the registry. A new region needs a new line here only
+// when it brings a new kind of feature, case file or shading.
+const PROFILES = { skull: SKULL_PROFILE };
+const FEATURE_MODULES = {
+  landmarks: new URL( './feat_landmarks.js', import.meta.url ).href,
+  review: new URL( './feat_review.js', import.meta.url ).href,
+};
+const CASE_MODULES = {
+  landmarks_skull: new URL( './cases_landmarks_skull.js', import.meta.url ).href,
+  landmarks: new URL( './cases_landmarks.js', import.meta.url ).href,
+  relations: new URL( './cases_relations.js', import.meta.url ).href,
+  spread_leg: new URL( './cases_spread_leg.js', import.meta.url ).href,
+  review: new URL( './cases_review.js', import.meta.url ).href,
+};
+// the numbers and lists a registry region may set under view (anything else there is ignored)
+const VIEW_KEYS = [ 'fitRadius', 'fitRadiusH', 'fitFill', 'homeFill', 'focusFill', 'focusFillSmall', 'minDistance', 'maxDistance',
+  'focusFrame', 'focusFit', 'focusSphereFill', 'focusMinRadius', 'focusMinDistance', 'focusMaxDistance', 'framingCases' ];
 
 const NO_PARTS = /(?!)/;
 
@@ -177,7 +172,7 @@ export function createSection( id, options = {} ) {
     homeFill: HOME_FILL, focusFill: FOCUS_FILL, focusFillSmall: FOCUS_FILL_SMALL,
     minDistance: MIN_DISTANCE, maxDistance: 2.4,
     smallPartRule: ( part ) => part.bbox && Math.hypot( ...part.bbox.max.map( ( max, i ) => max - part.bbox.min[ i ] ) ) < 0.06,
-    focusFrame: 'part', phiClamp: SKULL.phiClamp, partView: {},
+    focusFrame: 'part', phiClamp: SKULL_PROFILE.phiClamp, partView: {},
     focusFit: null, focusSphereFill: 0.6, focusMinRadius: 0, focusMinDistance: 0, focusMaxDistance: Infinity, framingCases: [],
     noMidtone: NO_PARTS, midline: NO_PARTS, midlineCurve: {}, face: NO_PARTS, side: NO_PARTS,
     sideFront: null, vault: NO_PARTS, vaultIds: [], openOut: NO_PARTS, mouth: null, mouthRoof: [], sutureOffset: {},
@@ -187,59 +182,38 @@ export function createSection( id, options = {} ) {
   };
 }
 
-export const LOWER_LIMB = createSection( 'lower_limb', {
-  treeUrl: 'content/lower_limb/tree.json',
-  tipsUrl: 'content/lower_limb/tips.json',
-  spreadUrl: 'content/lower_limb_spread.json',
-  cardsUrl: 'content/lower_limb/cards.json',
-  factsUrl: 'content/lower_limb/facts.json',
-  landmarksUrl: 'models/lower_limb/landmarks.json',
-  namedLinesUrl: 'models/lower_limb/named_lines.json', // named anatomy lines drawn in ink (inner-lines.js)
-  questionsUrl: 'content/lower_limb/questions.json',
-  features: [ 'landmarks', 'review' ],
-  featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href, new URL( './feat_review.js', import.meta.url ).href ],
-  caseModules: [ new URL( './cases_landmarks.js', import.meta.url ).href, new URL( './cases_relations.js', import.meta.url ).href,
-    new URL( './cases_spread_leg.js', import.meta.url ).href, new URL( './cases_review.js', import.meta.url ).href ],
-  // skip_ids: questions two readers flagged on 2026-12-14 (a distractor that is part of the answer,
-  // or a fill whose sentence names the blank); brief 03 step 9
-  review: { skip_kinds: [ 'mcq.attachment', 'fill.attachment' ], skip_ids: [
-      'mcq.identity:hip_bone.iliac_crest_outer_lip',
-      'mcq.identity:hip_bone.iliac_crest_inner_lip',
-      'mcq.identity:femur.linea_aspera',
-      'mcq.identity:femur.linea_aspera_lateral_lip',
-      'fill.identity:hip_bone.ischiopubic_ramus',
-      'fill.identity:hip_bone.iliopubic_eminence',
-      'fill.identity:hip_bone.anterior_gluteal_line',
-      'fill.identity:patella.anterior_surface',
-      'mcq.identity:talus.trochlea',
-      'mcq.identity:talus.medial_malleolar_facet',
-      'mcq.identity:talus.lateral_malleolar_facet',
-      'fill.identity:tibia.medial_intercondylar_tubercle',
-      'fill.identity:tibia.lateral_intercondylar_tubercle',
-      'fill.identity:tibia.anterior_intercondylar_area',
-      'fill.identity:tibia.posterior_intercondylar_area',
-      'fill.identity:tibia.medial_border',
-      'fill.identity:tibia.inferior_articular_surface',
-      'fill.identity:tibia.malleolar_groove',
-      'fill.identity:fibula.head_articular_facet',
-      'fill.identity:fibula.malleolar_articular_facet',
-      'fill.identity:talus.medial_malleolar_facet',
-      'fill.identity:talus.lateral_malleolar_facet',
-      'fill.identity:talus.navicular_articular_surface',
-      'fill.identity:talus.talar_sulcus',
-      'fill.identity:calcaneus.calcaneal_sulcus' ] },
-  ghost: true,
-  modelStrings: true,
-  // a selected bone is framed by its own bounding sphere: 60 % of the free area's smaller half
-  // size; a bone whose sphere is under 40 mm in radius is framed as if it were that big, so a
-  // tarsal or a toe bone keeps its neighbours and its rail arrows in view (55 mm / 0.3 m left a
-  // small bone a speck: the camera did not come in); the camera stays between 0.24 m and 2.4 m
-  focusFit: 'sphere', focusSphereFill: 0.6, focusMinRadius: 0.04, focusMinDistance: 0.24, focusMaxDistance: 2.4,
-  // the self-test frames these (a long bone, a tarsal, a toe bone) and measures them on screen
-  framingCases: [ 'femur_r', 'navicular_r', 'proximal_phalanx_1_r' ],
-} );
+// One region of content/registry.json as a section: the rule paths unless the region names its own.
+export function sectionFromRegion( region ) {
+  const id = region.id, content = `content/${ id }/`;
+  const options = { ...( PROFILES[ region.profile ] || {} ) };
+  const read = region.read || [];
+  for ( const name of [ 'tree', 'tips', 'cards', 'facts', 'questions' ] ) if ( read.includes( name ) ) options[ name + 'Url' ] = content + name + '.json';
+  if ( region.manifest ) options.manifestUrl = region.manifest;
+  if ( region.levels ) options.levelUrl = ( level ) => region.levels.replace( '{level}', level );
+  if ( region.spread ) options.spreadUrl = `content/${ id }_spread.json`;
+  if ( region.landmarks ) options.landmarksUrl = `models/${ id }/landmarks.json`;
+  if ( region.named_lines ) options.namedLinesUrl = `models/${ id }/named_lines.json`;
+  options.features = [ ...( region.features || [] ) ];
+  options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
+  options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
+  if ( region.review ) options.review = { skip_kinds: [ ...( region.review.skip_kinds || [] ) ], skip_ids: [ ...( region.review.skip_ids || [] ) ] };
+  if ( region.ghost ) options.ghost = true;
+  if ( region.model_strings ) options.modelStrings = true;
+  for ( const key of VIEW_KEYS ) if ( region.view && key in region.view ) options[ key ] = region.view[ key ];
+  const section = createSection( id, options );
+  section.default = !! region.default;
+  section.status = region.status;
+  section.label = region.label;
+  return section;
+}
 
-export const SECTIONS = [ SKULL, LOWER_LIMB ];
+// The registry as the boot script in index.html read it (the block tools/make_registry_block.py writes).
+export const REGISTRY = ( typeof window !== 'undefined' && window.__skull?.registry ) || { regions: [] };
+
+export const SECTIONS = REGISTRY.regions.filter( ( region ) => region.status === 'ready' ).map( sectionFromRegion );
+
+// The skull: the registry's when the page has one, else its profile alone (the device test page).
+export const SKULL = SECTIONS.find( ( section ) => section.id === 'skull' ) || createSection( 'skull', { ...SKULL_PROFILE, default: true } );
 
 // The classic bootstrap in index.html uses the same precedence before starting downloads.
 export function chooseSection( requested, saved, sections = SECTIONS ) {

@@ -38,7 +38,9 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
     && same( boot.ids, SECTIONS.map( ( item ) => item.id ) ) && boot.defaultId === defaultSection?.id
     && boot.manifestUrl === section.manifestUrl && boot.detailKey === section.detailKey
     && same( boot.guardKeys, section.guardKeys ) && [ 'low', 'medium', 'full' ].every( ( level ) =>
-      boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level ) ), boot );
+      boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level ) )
+    // the registry's names (content/registry.json, in the boot) are the page's own names of each section
+    && SECTIONS.every( ( item ) => [ 'vi', 'en' ].every( ( l ) => item.label?.[ l ] === textIn( item.labelKey, l ) ) ), boot );
 
   await runSwitchCases( app, verify );
 

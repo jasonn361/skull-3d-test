@@ -20,6 +20,8 @@
 import { stampOf, deviceHint, isStandalone, readFileText, parseFile, fileName } from './store.js';
 import { compareHlc, studyDay } from './review.js';
 import { packPage, unpackPage, unpackPoints, toB64, fromB64 } from './notes_pack.js';
+import { parseRenames, mapId } from './content.js';
+export { parseRenames, mapId };
 
 export const DB_NAME = 'study';
 export const NOTES_STORES = [ 'pages', 'blobs', 'pagesnaps' ];
@@ -99,24 +101,8 @@ export function histUnion( a, b ) {
 
 // ---- renames (4.6)
 
-// { v: 1, renames: { old: new } } -> the table (an object), or null for anything else
-export function parseRenames( d ) {
-  if ( ! isPlain( d ) || d.v !== 1 || ! isPlain( d.renames ) ) return null;
-  const t = {};
-  for ( const k of Object.keys( d.renames ) ) if ( typeof d.renames[ k ] === 'string' && d.renames[ k ] ) t[ k ] = d.renames[ k ];
-  return t;
-}
-// a part id through the table, chains followed; a chain longer than 20 steps (or a loop) leaves
-// the id as it is
-export function mapId( id, table ) {
-  if ( ! isPlain( table ) ) return id;
-  let x = id;
-  for ( let i = 0; i < 20; i ++ ) {
-    if ( ! Object.prototype.hasOwnProperty.call( table, x ) ) return x;
-    x = table[ x ];
-  }
-  return Object.prototype.hasOwnProperty.call( table, x ) ? id : x;
-}
+// parseRenames and mapId live in content.js (brief 06 B2: every reader of stored ids uses them)
+
 // retired: a part id that, after renames, is in no tree. trees: arrays of the part ids of each
 // section's tree, or null for a tree that could not be read (then nothing is retired); renamesOk
 // false (renames.json could not be loaded): nothing is retired in this visit (4.6)

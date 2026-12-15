@@ -5,6 +5,7 @@
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { $ } from './ui.js';
 import { openStore } from './store.js';
+import { loadRenames } from './content.js';
 import { ASK_KINDS, makeReview } from './progress.js';
 import { btn, doneLine, el, questionView, startPage, storageLine, studyBlock } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
@@ -141,6 +142,7 @@ class ReviewFeature {
       // her one progress store is the notes' (they share its device id); without the notes the
       // review opens its own, so her answers are still kept
       const store = notes && notes.store ? notes.store : await openStore( new URLSearchParams( location.search ).get( 'selftest' ) === '1' ? { backend: 'memory' } : {} );
+      if ( store !== notes?.store ) store.setRenames?.( await loadRenames() );
       this.useStore( store );
       if ( notes && typeof notes.loadFile === 'function' ) {
         // after a file load the plan and the dot are worked out again (S6)

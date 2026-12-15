@@ -7,6 +7,42 @@ async function read( url ) {
   } catch { return null; }
 }
 
+// ---- renames (tools/ID-RULES.md, brief 06 B2) ----
+// content/renames.json maps a retired or corrected id to the id now in use. Every reader of a stored
+// id passes it through mapId: her notes (notes_store.js), her progress (store.js setRenames), the
+// saved selection and select= links (main.js).
+const isPlainObj = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v ) && ! ( v instanceof Uint8Array );
+// { v: 1, renames: { old: new } } -> the table (an object), or null for anything else
+export function parseRenames( d ) {
+  if ( ! isPlainObj( d ) || d.v !== 1 || ! isPlainObj( d.renames ) ) return null;
+  const t = {};
+  for ( const k of Object.keys( d.renames ) ) if ( typeof d.renames[ k ] === 'string' && d.renames[ k ] ) t[ k ] = d.renames[ k ];
+  return t;
+}
+// a part id through the table, chains followed; a chain longer than 20 steps (or a loop) leaves
+// the id as it is
+export function mapId( id, table ) {
+  if ( ! isPlainObj( table ) ) return id;
+  let x = id;
+  for ( let i = 0; i < 20; i ++ ) {
+    if ( ! Object.prototype.hasOwnProperty.call( table, x ) ) return x;
+    x = table[ x ];
+  }
+  return Object.prototype.hasOwnProperty.call( table, x ) ? id : x;
+}
+// the table, fetched once per page; null when it could not be loaded (then nothing is renamed)
+let renamesLoad = null;
+export function loadRenames( url = 'content/renames.json' ) {
+  if ( ! renamesLoad ) {
+    renamesLoad = fetch( url, { cache: 'no-cache' } ).then( ( r ) => r.ok ? r.json() : null ).then( parseRenames, () => null );
+    loaded.renames = undefined;
+    renamesLoad.then( ( table ) => { loaded.renames = table; } );
+  }
+  return renamesLoad;
+}
+// the table once loaded (undefined before, null when it could not be loaded)
+export const loaded = { renames: undefined };
+
 export const contentPartId = ( id ) => id.replace( /_[rl]$/, '' );
 
 export function modelPartId( id, parts ) {

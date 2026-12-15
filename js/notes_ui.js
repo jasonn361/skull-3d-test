@@ -3,7 +3,8 @@
 // two file rows of the Display menu and the failure lines. The store is js/notes_store.js; the
 // drawing screen is js/note_page.js. Mounted by main.js after the first frame, as a feature.
 import { openStore, stampOf } from './store.js';
-import { openNotes, parseRenames, mapId, isRetired, shownDeleted, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
+import { loadRenames } from './content.js';
+import { openNotes, mapId, isRetired, shownDeleted, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { SECTIONS } from './sections.js';
 import { fold } from './tree.js';
@@ -45,15 +46,12 @@ class NotesFeature {
   async mount() {
     const { app, host } = this, memory = !! this.options.selftest;
     // renames.json is the page's to fetch (the store makes no request); null: could not load
-    let renames = null;
-    try {
-      const r = await fetch( 'content/renames.json', { cache: 'no-cache' } );
-      if ( r.ok ) renames = parseRenames( await r.json() );
-    } catch ( e ) { renames = null; }
+    const renames = await loadRenames();
     this.renames = renames;
     // her progress store first (its device id is the notes' too), then the notes; the self-test
     // never touches the database
     this.store = await openStore( memory ? { backend: 'memory' } : {} );
+    this.store.setRenames?.( renames );
     this.notes = await openNotes( { store: this.store, backend: memory ? 'memory' : undefined, renames } );
     this.ctx = { app, host, notes: this.notes };
     this.build();
