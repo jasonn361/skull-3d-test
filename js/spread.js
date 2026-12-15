@@ -89,6 +89,32 @@ export function buildSolid( pos, index, h = VOX ) {
   return { h, lo, n, solid: g, cells, pts, m, min: [ x0, y0, z0 ], max: [ x1, y1, z1 ], c, stride: Math.max( 1, Math.ceil( m / THIN ) ) };
 }
 
+// A solid made ahead and stored as runs (the region's spread file, `solids`): the same record as
+// buildSolid gives. d: { lo, n, min, max, runs: "<3 x length + value, base 36> ..." }, h: the side.
+// With it a spread is the same at every level of detail, whatever triangles are drawn.
+export function solidFromRuns( d, h ) {
+  const lo = d.lo, n = d.n, nx = n[ 0 ], nxy = nx * n[ 1 ], size = nxy * n[ 2 ], g = new Uint8Array( size );
+  let at = 0, m = 0, filled = 0;
+  for ( const t of d.runs.split( ' ' ) ) {
+    const x = parseInt( t, 36 ), s = x % 3, l = ( x - s ) / 3;
+    if ( s ) { g.fill( s, at, at + l ); filled += l; if ( s === 1 ) m += l; }
+    at += l;
+  }
+  if ( at !== size ) return null;
+  const pts = new Float32Array( m * 3 ), cells = new Int32Array( filled );
+  let w = 0, k = 0, cx = 0, cy = 0, cz = 0;
+  for ( let q = 0; q < size; q ++ ) {
+    if ( ! g[ q ] ) continue;
+    cells[ k ++ ] = q;
+    if ( g[ q ] !== 1 ) continue;
+    const iz = Math.floor( q / nxy ), r = q - iz * nxy, iy = Math.floor( r / nx ), ix = r - iy * nx;
+    const x = ( lo[ 0 ] + ix + 0.5 ) * h, y = ( lo[ 1 ] + iy + 0.5 ) * h, z = ( lo[ 2 ] + iz + 0.5 ) * h;
+    pts[ w ++ ] = x; pts[ w ++ ] = y; pts[ w ++ ] = z;
+    cx += x; cy += y; cz += z;
+  }
+  return { h, lo, n, solid: g, cells, pts, m, min: d.min, max: d.max, c: m ? [ cx / m, cy / m, cz / m ] : [ 0, 0, 0 ], stride: Math.max( 1, Math.ceil( m / THIN ) ) };
+}
+
 // How many of A's surface cubes, with A moved by ( rx, ry, rz ) against B, have their centre in
 // a cube of B. Stops counting above `stop` (the answer is then just more than stop). stride: only
 // every so-many-th cube of A is asked (a quick look). least: 1 counts any cube of B, 2 only the

@@ -23,9 +23,9 @@
  "levels": {
   "low": {
    "file": "models/skull_low.glb",
-   "triangles": 39657,
-   "vertices": 19849,
-   "bytes": 1489620,
+   "triangles": 39933,
+   "vertices": 19987,
+   "bytes": 1499544,
    "bbox": {
     "min": [
      -0.074316,
@@ -41,9 +41,9 @@
   },
   "medium": {
    "file": "models/skull_medium.glb",
-   "triangles": 71594,
-   "vertices": 35830,
-   "bytes": 2640252,
+   "triangles": 72138,
+   "vertices": 36102,
+   "bytes": 2659844,
    "bbox": {
     "min": [
      -0.074338,
@@ -846,7 +846,7 @@
    "material": "tooth",
    "source_object": "Lower canine.l",
    "triangles": {
-    "low": 450,
+    "low": 492,
     "medium": 764,
     "full": 1276
    },
@@ -879,7 +879,7 @@
    "material": "tooth",
    "source_object": "Lower canine.r",
    "triangles": {
-    "low": 450,
+    "low": 492,
     "medium": 764,
     "full": 1276
    },
@@ -913,7 +913,7 @@
    "source_object": "Lower lateral incisor.l",
    "triangles": {
     "low": 450,
-    "medium": 764,
+    "medium": 752,
     "full": 1040
    },
    "bbox": {
@@ -946,7 +946,7 @@
    "source_object": "Lower lateral incisor.r",
    "triangles": {
     "low": 450,
-    "medium": 764,
+    "medium": 752,
     "full": 1040
    },
    "bbox": {
@@ -978,8 +978,8 @@
    "material": "tooth",
    "source_object": "Lower medial incisor.r",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 472,
+    "medium": 800,
     "full": 984
    },
    "bbox": {
@@ -1011,8 +1011,8 @@
    "material": "tooth",
    "source_object": "Lower medial incisor.l",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 472,
+    "medium": 800,
     "full": 984
    },
    "bbox": {
@@ -1044,8 +1044,8 @@
    "material": "tooth",
    "source_object": "Upper canine.l",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 470,
+    "medium": 796,
     "full": 1470
    },
    "bbox": {
@@ -1077,8 +1077,8 @@
    "material": "tooth",
    "source_object": "Upper canine.r",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 470,
+    "medium": 796,
     "full": 1470
    },
    "bbox": {
@@ -1110,8 +1110,8 @@
    "material": "tooth",
    "source_object": "Upper lateral incisor.l",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 434,
+    "medium": 806,
     "full": 1454
    },
    "bbox": {
@@ -1143,8 +1143,8 @@
    "material": "tooth",
    "source_object": "Upper lateral incisor.r",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 434,
+    "medium": 806,
     "full": 1454
    },
    "bbox": {
@@ -1176,8 +1176,8 @@
    "material": "tooth",
    "source_object": "Upper medial incisor.l",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 456,
+    "medium": 802,
     "full": 1368
    },
    "bbox": {
@@ -1209,8 +1209,8 @@
    "material": "tooth",
    "source_object": "Upper medial incisor.r",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 456,
+    "medium": 802,
     "full": 1368
    },
    "bbox": {
@@ -1242,8 +1242,8 @@
    "material": "tooth",
    "source_object": "Lower first molar tooth.l",
    "triangles": {
-    "low": 496,
-    "medium": 918,
+    "low": 502,
+    "medium": 938,
     "full": 1836
    },
    "bbox": {
@@ -1275,8 +1275,8 @@
    "material": "tooth",
    "source_object": "Lower first molar tooth.r",
    "triangles": {
-    "low": 496,
-    "medium": 918,
+    "low": 502,
+    "medium": 938,
     "full": 1836
    },
    "bbox": {
@@ -1308,8 +1308,8 @@
    "material": "tooth",
    "source_object": "Lower first premolar.l",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 486,
+    "medium": 786,
     "full": 1222
    },
    "bbox": {
@@ -1341,8 +1341,8 @@
    "material": "tooth",
    "source_object": "Lower first premolar.r",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 486,
+    "medium": 786,
     "full": 1222
    },
    "bbox": {
@@ -1374,8 +1374,8 @@
    "material": "tooth",
    "source_object": "Lower second molar tooth.l",
    "triangles": {
-    "low": 452,
-    "medium": 838,
+    "low": 464,
+    "medium": 834,
     "full": 1676
    },
    "bbox": {
@@ -1407,8 +1407,8 @@
    "material": "tooth",
    "source_object": "Lower second molar tooth.r",
    "triangles": {
-    "low": 452,
-    "medium": 838,
+    "low": 464,
+    "medium": 834,
     "full": 1676
    },
    "bbox": {
@@ -1440,8 +1440,8 @@
    "material": "tooth",
    "source_object": "Lower second premolar.l",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 468,
+    "medium": 796,
     "full": 1180
    },
    "bbox": {
@@ -1473,8 +1473,8 @@
    "material": "tooth",
    "source_object": "Lower second premolar.r",
    "triangles": {
-    "low": 450,
-    "medium": 764,
+    "low": 468,
+    "medium": 796,
     "full": 1180
    },
    "bbox": {
@@ -1506,8 +1506,8 @@
    "material": "tooth",
    "source_object": "Upper first molar tooth.l",
    "triangles": {
-    "low": 588,
-    "medium": 1088,
+    "low": 600,
+    "medium": 1112,
     "full": 2176
    },
    "bbox": {
@@ -1539,8 +1539,8 @@
    "material": "tooth",
    "source_object": "Upper first molar tooth.r",
    "triangles": {
-    "low": 588,
-    "medium": 1088,
+    "low": 600,
+    "medium": 1112,
     "full": 2176
    },
    "bbox": {
@@ -1572,8 +1572,8 @@
    "material": "tooth",
    "source_object": "Upper first premolar.l",
    "triangles": {
-    "low": 454,
-    "medium": 842,
+    "low": 438,
+    "medium": 870,
     "full": 1684
    },
    "bbox": {
@@ -1605,8 +1605,8 @@
    "material": "tooth",
    "source_object": "Upper first premolar.r",
    "triangles": {
-    "low": 454,
-    "medium": 842,
+    "low": 438,
+    "medium": 870,
     "full": 1684
    },
    "bbox": {
@@ -1639,7 +1639,7 @@
    "source_object": "Upper second molar tooth.l",
    "triangles": {
     "low": 498,
-    "medium": 922,
+    "medium": 896,
     "full": 1844
    },
    "bbox": {
@@ -1672,7 +1672,7 @@
    "source_object": "Upper second molar tooth.r",
    "triangles": {
     "low": 498,
-    "medium": 922,
+    "medium": 896,
     "full": 1844
    },
    "bbox": {
@@ -1704,8 +1704,8 @@
    "material": "tooth",
    "source_object": "Upper second premolar.l",
    "triangles": {
-    "low": 448,
-    "medium": 776,
+    "low": 444,
+    "medium": 816,
     "full": 1554
    },
    "bbox": {
@@ -1737,8 +1737,8 @@
    "material": "tooth",
    "source_object": "Upper second premolar.r",
    "triangles": {
-    "low": 448,
-    "medium": 776,
+    "low": 444,
+    "medium": 816,
     "full": 1554
    },
    "bbox": {

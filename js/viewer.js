@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-import { SpreadWorld, buildSolid } from './spread.js';
+import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
 import { SKULL, POLE } from './sections.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
@@ -1660,6 +1660,9 @@ export class Viewer {
   _solidOf( id ) {
     const p = this.parts.get( id );
     if ( ! p || ! p.mesh || p.missing ) return null;
+    const kept = this._spreadData && this._spreadData.solids, rec = kept && kept.parts && kept.parts[ id ];
+    const made = rec ? solidFromRuns( rec, kept.h ) : null; // the region's stored shape; else the mesh on screen
+    if ( made ) return made;
     const g = p.mesh.geometry, pos = g.getAttribute( 'position' );
     if ( ! pos || pos.count < 3 ) return null;
     let arr = pos.array;
