@@ -1,0 +1,77 @@
+// The daily review's model (lean 1b plan, pass 3): the section's questions filtered, the study
+// engine (questions.js) and the runner on her progress store (store.js). No DOM here.
+import { makeEngine, Runner } from './questions.js';
+import { studyDay } from './review.js';
+
+// the kinds the panel can show; pass 4 adds name_it and point_it (questions on the model)
+export const ASK_KINDS = [ 'reveal', 'mcq', 'fill' ];
+
+const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
+
+// A question is asked only when every fact it would show is cross-checked (the fact rule: a fact
+// is shown only when two publishers of different classes agree). The engine does not look at a
+// fact's status, so the page does it here. A reveal of a part's identity shows no fact of its own.
+export function factsShown( q, facts ) {
+  const ids = new Set();
+  if ( typeof q.fact === 'string' ) ids.add( q.fact );
+  if ( Array.isArray( q.facts ) && ! ( q.kind === 'reveal' && q.template === 'identity' ) ) for ( const f of q.facts ) ids.add( f );
+  if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) ids.add( f );
+  for ( const id of ids ) if ( facts.get( id )?.status !== 'cross_checked' ) return false;
+  return true;
+}
+
+// The section's filter, before makeEngine (the engine applies none): review.skip_kinds
+// ('kind.template'), review.skip_ids, the kinds the panel shows, and the fact rule.
+// Returns { data, dropped: { kind, id, kinds, facts } }.
+// landmarks 'core': a question about a landmark outside the Core set is left out (cards: the
+// section's cards by id; a landmark card has depth 'core' or another depth).
+export function filterQuestions( data, { skipKinds = [], skipIds = [], askKinds = ASK_KINDS, facts = new Map(), landmarks = 'all', cards = new Map() } = {} ) {
+  const kinds = new Set( skipKinds ), ids = new Set( skipIds ), ask = new Set( askKinds );
+  const dropped = { kind: 0, id: 0, kinds: 0, facts: 0, depth: 0 };
+  const outsideCore = ( q ) => { const c = cards.get( q.item ); return landmarks === 'core' && !! c && c.type === 'landmark' && c.depth !== 'core'; };
+  const list = [];
+  for ( const q of isPlain( data ) && Array.isArray( data.questions ) ? data.questions : [] ) {
+    if ( ! isPlain( q ) ) continue;
+    if ( kinds.has( q.kind + '.' + q.template ) ) dropped.kind ++;
+    else if ( ids.has( q.id ) ) dropped.id ++;
+    else if ( ! ask.has( q.kind ) ) dropped.kinds ++;
+    else if ( ! factsShown( q, facts ) ) dropped.facts ++;
+    else if ( outsideCore( q ) ) dropped.depth ++;
+    else list.push( q );
+  }
+  return { data: Object.assign( {}, data, { questions: list } ), dropped };
+}
+
+// partNames for the engine: the manifest's parts without the side ('femur_r' -> 'femur').
+export function partNamesOf( manifest ) {
+  const out = {};
+  for ( const p of manifest?.parts || [] ) {
+    if ( ! p || typeof p.id !== 'string' ) continue;
+    const id = p.id.replace( /_[rl]$/, '' );
+    if ( ! out[ id ] && p.vi && p.en ) out[ id ] = { vi: p.vi, en: p.en };
+  }
+  return out;
+}
+
+// The engine and its runner. content: the section's SectionContent (cards, facts, muscles).
+export function makeReview( { tree, content, questions, manifest, section, store, now, zone = null, mode, typeName, askKinds = ASK_KINDS, landmarks = 'all' } ) {
+  const review = section.review || {};
+  const f = filterQuestions( questions, { skipKinds: review.skip_kinds, skipIds: review.skip_ids, askKinds, facts: content.facts, landmarks, cards: content.cards } );
+  const engine = makeEngine( {
+    tree,
+    cards: { cards: [ ...content.cards.values() ] },
+    facts: { facts: [ ...content.facts.values() ], muscles: [ ...content.muscles.values() ] },
+    questions: f.data,
+    partNames: partNamesOf( manifest ),
+  } );
+  const runner = new Runner( { engine, store, now, zone, mode, typeName } );
+  return { engine, runner, dropped: f.dropped, count: f.data.questions.length };
+}
+
+// review_done's date: day/month without leading zeros (8/12), the same in both languages.
+export function shortDate( day ) {
+  const m = typeof day === 'string' && day.match( /^(\d{4})-(\d{2})-(\d{2})$/ );
+  return m ? Number( m[ 3 ] ) + '/' + Number( m[ 2 ] ) : '';
+}
+
+export { studyDay };

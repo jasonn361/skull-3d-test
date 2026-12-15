@@ -28,10 +28,13 @@ const isText = ( v ) => isPlain( v ) && !! str( v.vi ) && !! str( v.en ); // { v
 // combining marks removed, the d with stroke mapped to d by hand), and with the spaces at the
 // ends dropped and runs of spaces taken as one. A curly apostrophe counts as a straight one and a
 // full stop at the end is dropped (an iPad keyboard makes both on its own: smart punctuation,
-// and a double tap of the space bar).
+// and a double tap of the space bar). A hyphen or en dash between words is a space.
 export function fold( s ) {
   return String( s == null ? '' : s ).normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /[\u0111\u0110]/g, 'd' )
-    .replace( /[\u2018\u2019]/g, '\'' ).toLowerCase().replace( /\s+/g, ' ' ).replace( /[\s.]+$/, '' ).trim();
+    .replace( /[\u2018\u2019]/g, '\'' ).toLowerCase()
+    // a hyphen or dash between two words counts as a space ('gai chau truoc-tren', lean 1b plan 2.3)
+    .replace( /([a-z0-9])\s*[-\u2010\u2011\u2013]\s*(?=[a-z0-9])/g, '$1 ' )
+    .replace( /\s+/g, ' ' ).replace( /[\s.]+$/, '' ).trim();
 }
 // The folded form without one leading English article: "the femur" is the femur. Only the plain
 // word "the" before a space counts (looked for before the tone marks go, so a Vietnamese word

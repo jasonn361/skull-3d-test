@@ -156,7 +156,8 @@ export const SKULL = {
   features: [ 'landmarks' ],
   featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href ],
   // the skull's Relations cases run only with a pack (content/packs.json lists the section)
-  caseModules: [ new URL( './cases_landmarks_skull.js', import.meta.url ).href, new URL( './cases_relations.js', import.meta.url ).href ],
+  caseModules: [ new URL( './cases_landmarks_skull.js', import.meta.url ).href, new URL( './cases_relations.js', import.meta.url ).href,
+    new URL( './cases_review.js', import.meta.url ).href ],
   review: { skip_kinds: [], skip_ids: [] },
 };
 
@@ -196,9 +197,9 @@ export const LOWER_LIMB = createSection( 'lower_limb', {
   namedLinesUrl: 'models/lower_limb/named_lines.json', // named anatomy lines drawn in ink (inner-lines.js)
   questionsUrl: 'content/lower_limb/questions.json',
   features: [ 'landmarks', 'review' ],
-  featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href ],
+  featureModules: [ new URL( './feat_landmarks.js', import.meta.url ).href, new URL( './feat_review.js', import.meta.url ).href ],
   caseModules: [ new URL( './cases_landmarks.js', import.meta.url ).href, new URL( './cases_relations.js', import.meta.url ).href,
-    new URL( './cases_spread_leg.js', import.meta.url ).href ],
+    new URL( './cases_spread_leg.js', import.meta.url ).href, new URL( './cases_review.js', import.meta.url ).href ],
   review: { skip_kinds: [ 'mcq.attachment', 'fill.attachment' ], skip_ids: [] },
   ghost: true,
   modelStrings: true,

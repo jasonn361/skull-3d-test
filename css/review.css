@@ -1,0 +1,86 @@
+/* The daily review "Ôn tập" (js/feat_review.js) and the card's Questions tab: the same panel,
+   buttons and type as the card. */
+.rv-button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 14px; border-radius: var(--r); }
+.rv-button[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
+.rv-dot { position: absolute; top: 9px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--panel-solid); }
+.rv-dot[hidden] { display: none; }
+.rv-button svg { flex: none; }
+/* upright and under 900 px: the icon only, as the Display button (the bar stays one row at 810 px) */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .rv-button { padding: 0; width: 52px; justify-content: center; }
+  .rv-button .rv-word { display: none; }
+}
+/* upright from 700 px: with the review button the right side needs a little more than half of the
+   room the view row leaves, so it may take it (the view row then sits a few pixels left of the
+   middle) and the bar keeps one row at 810 px in both languages */
+@media (min-width: 700px) and (not ((min-width: 900px) and (min-aspect-ratio: 1/1))) {
+  #topbar:has(#btn-review:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); }
+}
+
+/* the panel takes the card's place (the card is hidden while it is open) */
+#review-panel {
+  position: absolute; z-index: 11;
+  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 8px); bottom: calc(var(--safe-b) + 12px);
+  width: clamp(340px, 34vw, 440px);
+  padding: 12px 12px 14px 16px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  animation: rise var(--t) ease-out;
+}
+#review-panel[hidden] { display: none; }
+body.reviewing #card { visibility: hidden; }
+/* the asked landmark is painted on its bone without its name (the name would be the answer) */
+body.reviewing #landmark-labels, body.rv-hide-names #landmark-labels { display: none; }
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  #review-panel { left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); top: auto; width: auto; max-height: min(62%, 560px); }
+}
+.rv-head { display: flex; align-items: center; gap: 8px; flex: none; margin-bottom: 8px; }
+.rv-title { flex: 1 1 auto; margin: 0; font-size: 19px; }
+.rv-x { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 18px; }
+.rv-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+
+.rv-today { margin: 4px 0 12px; font-size: 17px; }
+.rv-note { margin: 0 0 12px; color: var(--muted); }
+.rv-seg { display: flex; gap: 2px; margin: 0 0 14px; }
+.rv-label { margin: 0 0 6px; font-size: 13px; color: var(--muted, inherit); }
+.rv-seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 8px; background: var(--hover); }
+.rv-seg-btn[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+.rv-primary { display: block; width: 100%; min-height: 48px; margin: 8px 0; border-radius: 12px; background: var(--on-bg); color: var(--on-text); font-weight: 600; }
+.rv-primary:disabled { opacity: 0.45; }
+.rv-btn { min-height: 44px; padding: 6px 14px; white-space: nowrap; border-radius: 12px; background: var(--hover); }
+.rv-btn.chosen { background: var(--on-bg); color: var(--on-text); }
+.rv-row { display: flex; gap: 8px; margin: 10px 0; }
+.rv-row .rv-btn { flex: 1 1 0; }
+.rv-done { margin: 12px 0; font-size: 17px; }
+.rv-warn { margin: 12px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(255, 210, 63, 0.14); border: 1px solid rgba(255, 210, 63, 0.5); font-size: 14px; }
+
+.rv-count { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.rv-name { margin: 4px 0 8px; font-size: 20px; }
+.rv-prompt { margin: 4px 0 12px; font-size: 17px; line-height: 1.4; }
+.rv-blank { display: inline-block; min-width: 3.5em; border-bottom: 2px solid currentColor; margin: 0 2px; }
+.rv-fact { margin: 8px 0; line-height: 1.45; overflow-wrap: break-word; }
+.rv-options { display: flex; flex-direction: column; gap: 6px; }
+.rv-option { min-height: 46px; padding: 8px 12px; text-align: left; border-radius: 12px; background: var(--hover); border: 2px solid transparent; }
+.rv-option.right { border-color: #4CC38A; }
+.rv-option.wrong { border-color: #F07A6A; }
+.rv-option:disabled { opacity: 1; cursor: default; }
+.rv-verdict { margin: 12px 0 4px; font-weight: 600; }
+.rv-verdict.ok { color: #4CC38A; }
+.rv-verdict.no { color: #F07A6A; }
+:root[data-theme="light"] .rv-verdict.ok { color: #1E8A55; }
+:root[data-theme="light"] .rv-verdict.no { color: #B83A2B; }
+:root[data-theme="light"] .rv-option.right { border-color: #1E8A55; }
+:root[data-theme="light"] .rv-option.wrong { border-color: #B83A2B; }
+.rv-why-head { margin: 12px 0 4px; color: var(--muted); }
+.rv-why { margin: 0; padding-left: 20px; }
+.rv-why li { margin: 4px 0; line-height: 1.4; }
+.rv-answer { margin: 4px 0; font-weight: 600; }
+.rv-form { display: flex; gap: 8px; margin: 4px 0 8px; }
+.rv-input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-solid); color: var(--text); font: inherit; font-size: 17px; }
+.rv-show { margin: 0 0 4px; }
+.rv-next { margin-top: 14px; }
+.rv-next[hidden], .rv-show[hidden], .rv-back[hidden], .rv-row[hidden] { display: none; }
+.rv-tab .rv-q, .rv-tab .rv-tab-end { padding-top: 2px; }
+@media (forced-colors: active) {
+  .rv-seg-btn[aria-pressed="true"], .rv-btn.chosen { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .rv-dot { forced-color-adjust: none; background: Highlight; }
+}
+.rv-name::first-letter, .rv-answer::first-letter { text-transform: uppercase; }
