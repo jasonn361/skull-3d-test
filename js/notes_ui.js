@@ -339,11 +339,24 @@ class NotesFeature {
     const b = this.box, list = livePages( this.notes, b.part.id );
     this.pageCount.textContent = list.length ? fill( t( 'notes_page_count' ), { n: list.length } ) : '';
     this.addBtn.textContent = t( 'page_add_draw' );
-    const key = getLang() + '|' + b.part.id + '|' + list.map( ( h ) => h.id ).join( ',' );
+    // brief 12 F: with one of this part's landmarks chosen, its pages are marked (a page made while
+    // it was chosen, or a label page that asks for it)
+    const lm = this.app.landmarks && this.app.landmarks.active && this.viewer.selected === b.part.id ? String( this.app.landmarks.active ) : '';
+    const hasLm = ( h ) => !! lm && ( ( h.tags || [] ).includes( lm ) || !! ( h.bg && h.bg.label && Array.isArray( h.bg.label.pins ) && h.bg.label.pins.some( ( q ) => q && q.id === lm ) ) );
+    const key = getLang() + '|' + b.part.id + '|' + lm + '|' + list.map( ( h ) => h.id ).join( ',' );
     if ( key !== this.gridKey ) {
       this.gridKey = key;
-      this.grid.replaceChildren( ...list.map( ( h, i ) => this.thumbButton( h, i + 1, () => this.openPageOf( b.part, { pageId: h.id } ) ) ) );
+      this.grid.replaceChildren( ...list.map( ( h, i ) => {
+        const btn = this.thumbButton( h, i + 1, () => this.openPageOf( b.part, { pageId: h.id } ) );
+        if ( hasLm( h ) ) { btn.classList.add( 'has-lm' ); btn.setAttribute( 'aria-label', fill( t( 'page_label' ), { n: i + 1 } ) + ', ' + t( 'notes_lm_page' ) ); }
+        return btn;
+      } ) );
       this.grid.hidden = ! list.length;
+      const n = list.filter( hasLm ).length;
+      if ( n ) this.pageCount.textContent += ' · ' + fill( t( 'notes_lm_pages' ), { n } );
+    } else if ( lm ) {
+      const n = list.filter( hasLm ).length;
+      if ( n ) this.pageCount.textContent += ' · ' + fill( t( 'notes_lm_pages' ), { n } );
     }
   }
   thumbButton( h, n, open ) {

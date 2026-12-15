@@ -430,6 +430,12 @@ const SECTION_TEXT = {
   np_restore_erased_text: {"vi": "Khôi phục nét và ô chữ đã xóa", "en": "Restore erased strokes and text"},
   my_notes_find: {"vi": "Tìm trong ghi chú", "en": "Search notes"},
   my_notes_no_match: {"vi": "Không có ghi chú nào khớp.", "en": "No notes match."},
+  // brief 12 F (2026-12-15): a label page's tag opens its landmark on the model. The vi texts are drafts for the Vietnamese reader (brief 13).
+  label_tag_n: {"vi": "Mốc số {n}", "en": "Landmark {n}"},
+  label_tag_go: {"vi": "Mốc số {n}: xem trên mô hình 3D", "en": "Landmark {n}: show on the 3D model"},
+  label_tag_go_short: {"vi": "Xem trên mô hình 3D", "en": "Show on the 3D model"},
+  notes_lm_pages: {"vi": "{n} trang có mốc này", "en": "{n} with this landmark"},
+  notes_lm_page: {"vi": "có mốc đang chọn", "en": "has the chosen landmark"},
   // ---- end of stage 3a
 };
 

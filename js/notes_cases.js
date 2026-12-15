@@ -1,7 +1,7 @@
 // Self-test cases of stage 3a (her notes): the Notes tab, the note page, sharing and My notes.
 // They run in every section, on the memory backend (nothing of the self-test reaches the device's
 // database), and put the page back as they found it: the cases after them expect no card change.
-import { getLang, t, textIn } from './i18n.js';
+import { fill, getLang, t, textIn } from './i18n.js';
 import { notice } from './ui.js';
 import { openPage, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R } from './note_page.js';
 import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
@@ -685,7 +685,35 @@ export async function runCases( app, { check, stage, out } ) {
           const lp2 = await feature.openPageOf( feature.box.part, { pageId: lid } );
           test( 'opened again it is the same sheet with its words', !! lp2 && !! lp2.label && lp2.label.pins.length === L.pins.length && !! document.querySelector( '#np-bg .np-label-title' ) && lp2.ink.recs.length === 1 && lp2.darkSheet === false,
             lp2 && { label: !! lp2.label, title: !! document.querySelector( '#np-bg .np-label-title' ), recs: lp2.ink.recs.length, dark: lp2.darkSheet, bg: document.getElementById( 'np-bg' )?.innerHTML.slice( 0, 200 ) } );
-          if ( lp2 ) await lp2.close();
+          if ( lp2 ) {
+            // brief 12 F: a tap on a numbered tag offers its landmark on the model (by number, never by name)
+            await settle(); // the sheet's own view (a wide screen fits a label page to its width) is drawn
+            const hits = [ ...document.querySelectorAll( '#np-bg .np-tag-hit' ) ], T2 = labelTags( lp2.label );
+            const placed = hits.length === L.pins.length && hits.every( ( h, i ) => { const r = h.getBoundingClientRect(), v = lp2.ink.view, hr = lp2.ink.host.getBoundingClientRect();
+              const cx = hr.left + v.ox + T2[ i ].x * v.s, cy = hr.top + v.oy + T2[ i ].y * v.s; return Math.abs( ( r.left + r.right ) / 2 - cx ) <= 1.5 && Math.abs( ( r.top + r.bottom ) / 2 - cy ) <= 1.5 && h.dataset.pin === L.pins[ i ].id; } );
+            const miss = hits.slice( 0, 2 ).map( ( h, i ) => { const r = h.getBoundingClientRect(), v = lp2.ink.view, hr = lp2.ink.host.getBoundingClientRect(); return { r: [ r.left, r.top, r.width ], c: [ hr.left + v.ox + T2[ i ].x * v.s, hr.top + v.oy + T2[ i ].y * v.s ], v: [ v.s, v.ox, v.oy ], t: [ T2[ i ].x, T2[ i ].y ], st: [ h.style.left, h.style.width ] }; } );
+            test( 'a label page has a button over each numbered tag, on the tag', placed, { hits: hits.length, pins: L.pins.length, miss } );
+            const first = hits[ 0 ];
+            if ( first ) first.click();
+            await settle();
+            const menu = $( 'np-tag-menu' ), lmName = app.landmarks.byId.get( L.pins[ 0 ].id ).card.names;
+            test( 'a tap on tag 1 offers "show on the 3D model" by its number, without the landmark name (the page asks for it)', !! menu && menu.textContent.includes( fill( t( 'label_tag_n' ), { n: 1 } ) ) && ! menu.textContent.includes( lmName.vi ) && ! menu.textContent.includes( lmName.en ), menu && menu.textContent );
+            const n0 = lp2.ink.recs.length;
+            const go = menu && menu.querySelector( '[data-pin]' );
+            if ( go ) go.click();
+            for ( let i = 0; i < 60 && openPage(); i ++ ) await wait( 50 );
+            await settle();
+            const want = L.pins[ 0 ].id, entry = app.landmarks.byId.get( want );
+            test( 'choosing it closes the page and shows that landmark on the model, its card on Landmarks', ! openPage() && app.landmarks.active === want && app.viewer.selected === entry.part && n0 === 1,
+              { active: app.landmarks.active, selected: app.viewer.selected, want, open: !! openPage() } );
+            // the Notes tab of that bone marks the label page as one with the chosen landmark
+            card.showTab( 'notes' );
+            host.refreshCard?.();
+            await settle();
+            const th = document.querySelector( '.note-thumb[data-page="' + lid + '"]' );
+            test( 'the bone\'s Notes tab marks the page that has the chosen landmark', !! th && th.classList.contains( 'has-lm' ) && ( document.querySelector( '.note-page-count' )?.textContent || '' ).includes( fill( t( 'notes_lm_pages' ), { n: 1 } ) ),
+              { th: !! th, cls: th && th.className, count: document.querySelector( '.note-page-count' )?.textContent } );
+          }
         } else test( 'a label page that cannot be made says why', $( 'notice' ).textContent.indexOf( t( 'label_none' ) ) >= 0, $( 'notice' ).textContent );
         await settle();
         await show( partA );

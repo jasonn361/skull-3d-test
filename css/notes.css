@@ -352,3 +352,11 @@ html.np-open #hint { display: none; }
 /* the section name did not fit beside it (main.js fitTitle): the name keeps the room */
 #topbar .brand.no-quick .my-notes-quick { display: none; }
 #topbar .brand.no-quick { flex-direction: column; }
+/* brief 12 F: the buttons over a label page's numbered tags (the tags themselves are drawn in the page) */
+.np-tag-hits { position: absolute; inset: 0; pointer-events: none; }
+.np-tag-hit { position: absolute; box-sizing: border-box; pointer-events: auto; touch-action: none; padding: 0; margin: 0; min-height: 0; min-width: 0; max-width: none; border-radius: 50%; background: transparent; border: 0; cursor: pointer; }
+.np-tag-hit:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+@media (hover: hover) { .np-tag-hit:hover { background: rgba(47, 125, 246, 0.14); } }
+.np-menu-head { margin: 4px 10px 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
+/* a page with the chosen landmark: a ring in the accent colour */
+.note-thumb.has-lm .note-thumb-pic { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }

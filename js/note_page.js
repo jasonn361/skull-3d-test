@@ -1087,7 +1087,7 @@ class NotePage {
       onDown: () => { if ( this.selBar ) this.selBar.hidden = true; this.textDown = !! this.edit; if ( this.edit ) this.endEdit(); },
       decor: ( c ) => { this.paintWords( c ); paintBoxes( c, [ ...this.boxes.values() ], this.ruled ); },
       // the text boxes: the editor's own events, the box under a point, the boxes in a lasso, a drag, a change, undo
-      ownsEvent: ( e ) => !! ( this.edit && this.edit.ta.contains( e.target ) ),
+      ownsEvent: ( e ) => !! ( ( this.edit && this.edit.ta.contains( e.target ) ) || ( this.tagLayer && this.tagLayer.contains( e.target ) ) ),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ), boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy ) => this.onBoxDrag( list, dx, dy ),
       onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
@@ -1106,6 +1106,7 @@ class NotePage {
     this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
     this.ink.overlay( this.boxLayer );
     if ( boxes ) this.loadBoxes( boxes );
+    if ( this.label && ! this.o.retired ) this.makeTagHits();
     this.ink.setTool( { tool: 'highlighter', colour: this.dev.hl.colour, width: this.dev.hl.width }, true );
     this.ink.setTool( { tool: 'pen', colour: this.dev.pen.colour, width: this.dev.pen.width }, true );
     this.ink.setTool( { tool: this.dev.tool }, true );
@@ -1439,6 +1440,65 @@ class NotePage {
     top = Math.max( 8, Math.min( top, w.height - bh - 8 ) );
     bar.style.left = Math.round( left ) + 'px';
     bar.style.top = Math.round( top ) + 'px';
+  }
+
+  // ---- brief 12 F (proposal item 12): a tap on a numbered tag of a label page offers its landmark
+  // on the 3D model. The tags are drawn into the page; a button lies over each one (the ink never
+  // takes a touch that starts on it: ownsEvent). The offer names the number only, never the
+  // landmark: the page asks for the names.
+  makeTagHits() {
+    const lm = this.app.landmarks, label = this.label;
+    if ( ! lm || ! lm.byId || ! Array.isArray( label.pins ) || ! label.pins.length ) return;
+    let tags;
+    try { tags = labelTags( label ); } catch ( e ) { return; }
+    // at least 44 screen px at the page's fitted size, never so large that two tags' buttons overlap
+    let near = Infinity;
+    for ( let i = 0; i < tags.length; i ++ ) for ( let j = i + 1; j < tags.length; j ++ ) near = Math.min( near, Math.hypot( tags[ i ].x - tags[ j ].x, tags[ i ].y - tags[ j ].y ) );
+    const v = this.ink.getView(), size = Math.max( 2 * TAG_R + 6, Math.min( 44 / ( v.fit || v.scale || 1 ), near - 2 ) );
+    const layer = this.tagLayer = el( 'div', 'np-tag-hits' );
+    label.pins.forEach( ( q, i ) => {
+      const g = tags[ i ];
+      if ( ! g || ! lm.byId.get( q.id ) ) return;
+      const b = button( 'np-tag-hit' );
+      b.dataset.pin = q.id;
+      b.dataset.n = String( i + 1 );
+      b.setAttribute( 'aria-label', fill( t( 'label_tag_go' ), { n: i + 1 } ) );
+      Object.assign( b.style, { left: ( g.x - size / 2 ) + 'px', top: ( g.y - size / 2 ) + 'px', width: size + 'px', height: size + 'px' } );
+      // a touch: the ink prevents its click, so the tap is read from the pointer itself
+      let down = null;
+      b.addEventListener( 'pointerdown', ( e ) => { down = { id: e.pointerId, x: e.clientX, y: e.clientY }; } );
+      b.addEventListener( 'pointerup', ( e ) => {
+        const d = down; down = null;
+        if ( ! d || d.id !== e.pointerId || Math.hypot( e.clientX - d.x, e.clientY - d.y ) > 12 ) return;
+        e.preventDefault();
+        this.tagTapT = performance.now();
+        this.offerTag( i, b );
+      } );
+      b.addEventListener( 'click', () => { if ( performance.now() - ( this.tagTapT || 0 ) > 500 ) this.offerTag( i, b ); } );
+      layer.append( b );
+    } );
+    this.ink.overlay( layer );
+  }
+  offerTag( i, anchor ) {
+    if ( this.closed ) return;
+    if ( this.popup && this.popup.anchor === anchor ) { this.closePopup(); return; }
+    const id = this.label.pins[ i ].id, menu = el( 'div', 'np-menu' );
+    menu.id = 'np-tag-menu';
+    menu.append( el( 'p', 'np-menu-head', fill( t( 'label_tag_n' ), { n: i + 1 } ) ) );
+    const row = this.menuRow( menu, 'label_tag_go_short', 'view', () => this.goToLandmark( id ) );
+    row.dataset.pin = id;
+    this.popupAt( anchor, menu );
+    row.focus( { preventScroll: true } );
+  }
+  // the page closes (stored as any close stores it), then the landmark is chosen on the model:
+  // its bone selected, the camera on it, its card open on Landmarks
+  goToLandmark( id ) {
+    this.closePopup();
+    const app = this.app;
+    this.close().then( () => {
+      try { app.landmarks && app.landmarks.select( id, { source: 'list' } ); } catch ( e ) { /* the page is closed; the model stays */ }
+      this.host.layout?.();
+    } );
   }
 
   // ---- text boxes (the Chữ tool) ----
