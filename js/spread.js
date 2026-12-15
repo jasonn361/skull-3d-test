@@ -386,16 +386,42 @@ export class SpreadWorld {
       if ( tw && ! this._pairing ) {
         this._pairing = true;
         let a, b;
-        try { a = this.plan( sel ); b = this.plan( tw ); } finally { this._pairing = false; }
+        try { a = this.buried( this.plan( sel ) ); b = this.buried( this.plan( tw ) ); } finally { this._pairing = false; }
         const far = ( P ) => { let n = 0; for ( const [ k, x ] of P.to ) if ( k !== P.sel ) n += len( x ); return n; };
         const fa = far( a ), fb = far( b );
         const keepA = fa > fb + 1e-6 || ( Math.abs( fa - fb ) <= 1e-6 && this.parts.get( sel ).c[ this.mid.axis ] >= this.mid.at );
         p = keepA ? a : this.mirrorPlan( b );
         if ( this.solid( tw ) && ! this.missing().length ) this._plans.set( tw, keepA ? this.mirrorPlan( a ) : b );
-      } else p = this.plan( sel );
+      } else p = this.buried( this.plan( sel ) );
       if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p );
     }
     return p;
+  }
+
+  // A part buried inside the model (wide 2 or more: the inferior nasal conchae, the vomer, the
+  // ethmoid, the palatines ...) with the region's popOut comes straight out on its own: nothing
+  // else moves, and it goes out to the front (a way that faces one of the region's views) to the
+  // first place where it is clear of every part, and popClear plus its own half size (15 mm at
+  // least) beyond, so it stands visibly apart, through what is
+  // in front of it on the way. Of those ways, the shortest. (Spread like the others, it either
+  // stayed inside or, sent further, pushed the jaw, the maxillae and the palatines apart, or came
+  // out through the palate among the teeth.)
+  buried( P ) {
+    if ( ! ( this.R.popOut > 0 ) || ! ( P.wide >= 2 ) || ! this.eyes.length ) return P;
+    const sel = P.sel, zero = [ 0, 0, 0 ], step = this.R.railStep, most = 2 * this.R.railMax, extra = this.R.popClear + Math.max( 0.015, this.parts.get( P.sel ).R );
+    const others = [ ...this.parts.keys() ].filter( ( k ) => k !== sel && this.solid( k ) );
+    let best = null;
+    for ( const d of DIRS ) {
+      if ( Math.max( ...this.eyes.map( ( e ) => dot( d, e ) ) ) < 0.7 ) continue;
+      let last = - 1;
+      for ( let t = 0; t <= most + 1e-9; t += step ) if ( others.some( ( k ) => this.hits( sel, mul( d, t ), k, zero ) ) ) last = t;
+      if ( last + step > most ) continue; // not out within reach
+      const e = Math.round( ( Math.max( 0, last ) + step + extra ) * 1e6 ) / 1e6;
+      if ( ! best || e < best.e - 1e-9 ) best = { d: d.slice(), e };
+    }
+    if ( ! best ) return P;
+    return { ...P, to: new Map(), kind: new Map(), units: [], rails: [ { dir: best.d, len: best.e, through: true } ],
+      boxed: false, way: { dir: best.d, given: false, blockers: [], tried: 1 }, stops: [], pushes: [], left: [], shift: null, pull: best.e, buried: true };
   }
 
   // A plan in the mirror of the midline: every part named by its twin (a part with none, on the
@@ -1397,18 +1423,6 @@ export class SpreadWorld {
     }
     // the region's popOut: the selected part comes out of the model on its first rail at once
     if ( this.R.popOut > 0 && rails.length ) pull = Math.max( pull, Math.min( rails[ 0 ].len, this.R.popOut ) );
-    // A part buried inside the model (wide 2 or more: the inferior nasal conchae, the vomer, the
-    // ethmoid ...) with the region's popOut: it alone goes on along its way, through what stands
-    // beyond its rail, to the first place where it is clear of every part as the plan leaves
-    // them (twice railMax at most), and stands out there; nothing else is pushed further for it.
-    // (A longer way cleared for it pushed the jaw, the maxillae and the palatines 60-80 mm.)
-    if ( this.R.popOut > 0 && wide >= 2 && rails.length ) {
-      const d = rails[ 0 ].dir, most = 2 * this.R.railMax, others = units.filter( ( U ) => U !== me );
-      let last = - 1;
-      for ( let t = rails[ 0 ].len; t <= most + 1e-9; t += step ) if ( others.some( ( U ) => this.unitsHit( me, mul( d, t ), U, U.v ) ) ) last = t;
-      const e = Math.round( ( last + step + this.R.popClear ) * 1e6 ) / 1e6;
-      if ( last >= 0 && e <= most ) { rails[ 0 ] = { ...rails[ 0 ], len: e, through: true }; pull = e; }
-    }
     return { sel, to, kind, units: units.filter( ( U ) => U !== me ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: U.rank, wall: !! U.wall, far: U.wgap !== undefined && U.rank === 1 } ) ), rails,
       boxed: ! rails.length, way: way ? { dir: way.dir, given: !! way.given, blockers } : null, hidden: hid, wide, stops, pushes, left, rounds, shift, pull };
     };
