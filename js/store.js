@@ -41,7 +41,7 @@ const RETRY_MS = 2000;
 // While an event is kept unwritten the store tries again by itself this often (D21): the line
 // storage_none promises that it keeps trying, also when she stops answering.
 const KEEP_TRYING_MS = 30000;
-const SOURCES = [ 'review', 'tab', 'station', 'exam' ]; // exam: the mock exam (exam.js)
+const SOURCES = [ 'review', 'tab', 'station', 'exam', 'study' ]; // exam: the mock exam (exam.js); study: "Study one part"
 // An event's time must have a study day of the form YYYY-MM-DD (the years 100 to 9891): outside
 // that range the day arithmetic would throw or count the years from 1900.
 const T_MIN = - 5.9e13;

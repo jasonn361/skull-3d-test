@@ -98,6 +98,13 @@ body.reviewing #hint { display: none; }
 
 /* the mock exam (exam.js) */
 .rv-exam { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* "Study one part" (2026-12-15) */
+.rv-part { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.rv-select { display: block; width: 100%; min-height: 44px; margin: 6px 0; padding: 8px 10px; font: inherit; font-size: 16px;
+  color: var(--text); background: var(--panel-solid); border: 1px solid var(--line); border-radius: 10px; }
+.rv-part-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.rv-part-row .rv-btn { flex: 1 1 140px; }
+.rv-part-row .rv-btn:disabled { opacity: 0.5; }
 .rv-exam-title { margin: 0 0 4px; font-size: 16px; font-weight: 650; }
 .rv-exam-start { display: block; width: 100%; margin: 8px 0 0; }
 .rv-exam-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; }

@@ -369,6 +369,29 @@ export class Engine {
     return core.concat( rest ).slice( 0, STATION_SIZE );
   }
 
+  // The items of one part, for "Study one part" in the Review panel: focus 'region:<id>' (every
+  // item placed in the region) or 'bone:<id>' (a bone and its landmarks; a group card with its
+  // bones and their landmarks); tree order; [] for a focus that names nothing
+  partItems( focus ) {
+    const m = /^(region|bone):(.+)$/.exec( String( focus || '' ) );
+    if ( ! m ) return [];
+    const id = m[ 2 ];
+    if ( m[ 1 ] === 'region' ) return this.order.filter( ( k ) => this.items.get( k ).regions.includes( id ) );
+    const top = this.items.get( id );
+    if ( ! top || ( top.type !== 'bone' && top.type !== 'group' ) ) return [];
+    const parts = new Set( [ id ] );
+    if ( top.type === 'group' ) for ( const p of ( this.groups[ id ] && this.groups[ id ].parts ) || [] ) parts.add( p );
+    return this.order.filter( ( k ) => { const it = this.items.get( k ); return parts.has( k ) || ( it.type === 'landmark' && parts.has( it.part ) ); } );
+  }
+  // The parts she can pick: the regions that hold items, then every bone and group card, in tree
+  // order (a bone of a group, such as one metatarsal, is studied with its group)
+  studyParts() {
+    const out = [];
+    for ( const r of this.regions ) if ( this.partItems( 'region:' + r ).length ) out.push( { focus: 'region:' + r, kind: 'region', id: r } );
+    for ( const k of this.order ) { const it = this.items.get( k ); if ( it.type === 'bone' || it.type === 'group' ) out.push( { focus: 'bone:' + k, kind: 'bone', id: k } ); }
+    return out;
+  }
+
   // ---- names and "why not"
 
   names( key ) {
@@ -589,6 +612,9 @@ export class Engine {
 
 // opts: { engine, store, now(): epoch ms, zone (null: the device's), mode ('names' default),
 //   typeName (false), region (null), random() for stations (default Math.random) }.
+// the most questions of one "Study one part" round
+export const STUDY_MAX = 20;
+
 export class Runner {
 
   constructor( o ) {
@@ -649,6 +675,25 @@ export class Runner {
     for ( const id of this.engine.cardItems( cardId ) ) for ( const q of this.engine.questionsOf( id, 'all' ) ) steps.push( { id, q } );
     return new Sequence( this, 'tab', steps, {} );
   }
+  // "Study one part": the part's items, due ones first (earliest due first), then those never
+  // seen, then the rest, least known first; at most STUDY_MAX, one question each, its kind the
+  // review's next one (one turn on when it was already answered today, so a second round the same
+  // day asks it another way). Stored with src 'study': the first graded event of a day counts,
+  // whatever its source, so the daily review and the part's study move on together.
+  study( focus ) {
+    const e = this.engine, evOf = this.store.eventsOf(), today = this.today();
+    const rows = e.partItems( focus ).map( ( id, i ) => { const ev = evOf( id ); return { id, i, s: schedule( ev, this.zone ), done: answeredOn( ev, this.zone, today ) }; } );
+    const due = rows.filter( ( x ) => x.s.s > 0 && x.s.due <= today ).sort( ( a, b ) => ( a.s.due < b.s.due ? - 1 : a.s.due > b.s.due ? 1 : a.i - b.i ) );
+    const fresh = rows.filter( ( x ) => x.s.s === 0 );
+    const rest = rows.filter( ( x ) => x.s.s > 0 && x.s.due > today ).sort( ( a, b ) => ( a.s.s - b.s.s ) || ( a.i - b.i ) );
+    const steps = [];
+    for ( const x of due.concat( fresh, rest ) ) {
+      if ( steps.length >= STUDY_MAX ) break;
+      const q = e.questionFor( x.id, this.mode, x.s.n + ( x.done ? 1 : 0 ) );
+      if ( q ) steps.push( { id: x.id, q } );
+    }
+    return new Sequence( this, 'study', steps, { focus } );
+  }
   // A practice station: 8 landmarks of the region, each a name_it (both modes).
   station( region ) {
     const ids = this.engine.stationItems( region, region + '|' + this._now() + '|' + this._random() );
@@ -668,6 +713,7 @@ export class Sequence {
     this.steps = steps;
     this.plan = extra.plan || null;
     this.region = extra.region || null;
+    this.focus = extra.focus || null;
     this._fresh = extra.fresh || new Set();
     this.index = - 1;
     this._cur = null;

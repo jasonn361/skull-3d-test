@@ -426,6 +426,50 @@ async function passExam( app, f, original, { check, stage, out } ) {
     await wait( 30 );
     f.close();
     check( 'exam: closing the panel stops the exam', ! f.exam && ! f.seq );
+    // ---- "Study one part" (his word, 2026-12-15): a region or one bone, studied or tested alone ----
+    stage( 'review: study one part' );
+    f.openPanel();
+    await wait( 30 );
+    const pick = document.getElementById( 'part-pick' );
+    check( 'part: the start page offers regions and bones to pick, none picked at first', !! pick && pick.querySelectorAll( 'optgroup' ).length === 2 && pick.value === '' && document.getElementById( 'part-study' )?.disabled === true && document.getElementById( 'part-test' )?.disabled === true, pick && pick.options.length );
+    pick.value = 'bone:femur';
+    pick.dispatchEvent( new Event( 'change' ) );
+    await wait( 20 );
+    const fem = new Set( f.engine.partItems( 'bone:femur' ) );
+    const counts = document.getElementById( 'part-counts' )?.textContent || '';
+    check( 'part: picking the femur shows its counts and keeps the choice', counts.startsWith( String( fem.size ) ) && f.saved.focus === 'bone:femur' && document.getElementById( 'part-pick' ).value === 'bone:femur', counts );
+    click( document.getElementById( 'part-study' ) );
+    await wait( 30 );
+    let outside = 0, asked = 0;
+    for ( let i = 0; i < 25 && f.seq; i ++ ) {
+      const q = document.querySelector( P + '.rv-q' );
+      if ( ! q ) break;
+      if ( ! fem.has( f.seq.current().item ) ) outside ++;
+      answerBox( q );
+      asked ++;
+      await wait( 20 );
+      const n = q.querySelector( '.rv-next' );
+      if ( ! n || n.hidden ) break;
+      click( n );
+      await wait( 20 );
+    }
+    res.part = { asked, outside };
+    check( 'part: a study round asks only the femur, then shows its score and "study again"', asked > 0 && ! outside && ! f.seq && !! document.getElementById( 'part-again' ) && !! f.body.querySelector( '.rv-end .rv-score' ), JSON.stringify( res.part ) );
+    const srcs2 = new Set();
+    for ( const r of mem.all() ) for ( const e of r.events || [] ) srcs2.add( e.src );
+    check( 'part: its answers are stored with src study', srcs2.has( 'study' ), [ ...srcs2 ].join() );
+    f.renderStart();
+    click( document.getElementById( 'part-test' ) );
+    await wait( 30 );
+    check( 'part: the test on one part asks only its items, timed like the mock exam', !! f.exam && f.seq.src === 'exam' && f.seq.total > 0 && f.seq.steps.every( ( x ) => fem.has( x.id ) ) && !! document.getElementById( 'exam-clock' ), f.seq && f.seq.total );
+    f.finishExam( false );
+    await wait( 30 );
+    click( document.getElementById( 'exam-again' ) );
+    await wait( 30 );
+    check( 'part: "take another" tests the same part again', !! f.exam && f.seq.steps.every( ( x ) => fem.has( x.id ) ) );
+    f.close();
+    f.saved.focus = null;
+    f.writeSettings();
   } finally {
     if ( f.open ) f.close();
     f.useStore( original );

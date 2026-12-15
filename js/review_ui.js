@@ -104,6 +104,43 @@ export function startPage( { plan, mode, onMode, onStart, notSaved, landmarks, o
   return box;
 }
 
+// "Study one part" (his word, 2026-12-15: a comprehensive review and one she picks): a region or
+// one bone, studied on its own or tested on its own. parts: engine.studyParts(); labelOf( part ).
+export function studyBlock( { parts, focus, labelOf, counts, onFocus, onStudy, onTest } ) {
+  const box = el( 'div', 'rv-part' );
+  box.append( el( 'h3', 'rv-exam-title', t( 'part_title' ) ) );
+  box.append( el( 'p', 'rv-note', t( 'part_intro' ) ) );
+  const sel = document.createElement( 'select' );
+  sel.id = 'part-pick';
+  sel.className = 'rv-select';
+  sel.setAttribute( 'aria-label', t( 'part_pick' ) );
+  sel.append( new Option( t( 'part_choose' ), '' ) );
+  for ( const [ kind, label ] of [ [ 'region', 'part_regions' ], [ 'bone', 'part_bones' ] ] ) {
+    const g = document.createElement( 'optgroup' );
+    g.label = t( label );
+    for ( const p of parts ) if ( p.kind === kind ) g.append( new Option( labelOf( p ), p.focus ) );
+    if ( g.children.length ) sel.append( g );
+  }
+  sel.value = focus || '';
+  sel.addEventListener( 'change', () => onFocus( sel.value || null ) );
+  box.append( sel );
+  if ( focus && counts ) {
+    const line = el( 'p', 'rv-today rv-part-counts', fill( t( 'part_counts' ), counts ) );
+    line.id = 'part-counts';
+    box.append( line );
+  }
+  const row = el( 'div', 'rv-row rv-part-row' );
+  const study = btn( t( 'part_study' ), 'rv-btn rv-primary-alt', onStudy );
+  study.id = 'part-study';
+  study.disabled = ! focus;
+  const test = btn( t( 'part_test' ), 'rv-btn', onTest );
+  test.id = 'part-test';
+  test.disabled = ! focus;
+  row.append( study, test );
+  box.append( row );
+  return box;
+}
+
 export function doneLine( plan ) {
   const day = plan && plan.nextReview;
   const text = t( 'review_done' );

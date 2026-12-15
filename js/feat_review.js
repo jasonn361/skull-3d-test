@@ -2,13 +2,14 @@
 // feature: prepareFeature( section ) returns mount( app, host ). The questions file is asked for
 // after the first frame; her progress store is the one the notes opened (app.notes.store), taken
 // in the background, never awaited inside mount (notesReady waits for the features: a deadlock).
-import { fill, getLang, t } from './i18n.js';
+import { fill, getLang, nameOf, t } from './i18n.js';
 import { $ } from './ui.js';
 import { openStore } from './store.js';
 import { ASK_KINDS, makeReview } from './progress.js';
-import { btn, doneLine, el, questionView, startPage, storageLine } from './review_ui.js';
+import { btn, doneLine, el, questionView, startPage, storageLine, studyBlock } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
 import { Sequence } from './questions.js';
+import { schedule } from './review.js';
 import { EXAM_COUNTS, SECONDS_PER_QUESTION, clock, examBlock, examHead, examResult, pickExam } from './exam.js';
 
 // the asked landmark in one strong colour, clear on the light bone whatever its own palette colour
@@ -72,8 +73,9 @@ class ReviewFeature {
     try {
       const d = JSON.parse( localStorage.getItem( SETTINGS_KEY( this.section ) ) || 'null' );
       return { mode: d && d.mode === 'detail' ? 'detail' : 'names', landmarks: d && d.landmarks === 'all' ? 'all' : 'core', typeName: !! ( d && d.typeName === true ),
-        examCount: d && EXAM_COUNTS.includes( d.examCount ) ? d.examCount : EXAM_COUNTS[ 0 ] };
-    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ] }; }
+        examCount: d && EXAM_COUNTS.includes( d.examCount ) ? d.examCount : EXAM_COUNTS[ 0 ],
+        focus: d && typeof d.focus === 'string' ? d.focus : null };
+    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ], focus: null }; }
   }
   writeSettings() {
     try { localStorage.setItem( SETTINGS_KEY( this.section ), JSON.stringify( this.saved ) ); } catch ( e ) { /* private mode: the switch still works this visit */ }
@@ -248,7 +250,19 @@ class ReviewFeature {
       onLandmarks: ( d ) => { if ( d === this.landmarks() ) return; this.saved.landmarks = d; this.writeSettings(); this.useStore( this.store ); this.renderStart(); },
       onStart: () => this.begin(),
     } ) );
-    // the mock exam, below the daily review
+    // one part on its own (a region or a bone), below the daily review
+    const parts = this.engine ? this.engine.studyParts() : [];
+    if ( parts.length ) {
+      const focus = parts.some( ( p ) => p.focus === this.saved.focus ) ? this.saved.focus : null;
+      this.body.append( studyBlock( {
+        parts, focus, counts: focus ? this.partCounts( focus ) : null,
+        labelOf: ( p ) => ( p.kind === 'region' ? t( 'region_' + p.id ) : nameOf( this.engine.names( p.id ) ) || p.id ),
+        onFocus: ( f ) => { this.saved.focus = f; this.writeSettings(); this.renderStart(); },
+        onStudy: () => this.beginStudy( focus ),
+        onTest: () => this.beginExam( this.saved.examCount, focus ),
+      } ) );
+    }
+    // the mock exam of the whole course, below
     this.body.append( examBlock( {
       count: this.saved.examCount,
       onCount: ( c ) => { this.saved.examCount = c; this.writeSettings(); this.renderStart(); },
@@ -258,11 +272,32 @@ class ReviewFeature {
     this.syncStorageLine();
   }
 
+  // the line under the picked part: its items, how many are due, how many never studied
+  partCounts( focus ) {
+    const ids = this.engine.partItems( focus );
+    let due = 0, fresh = 0;
+    try {
+      const today = this.runner.today(), evOf = this.store.eventsOf();
+      for ( const id of ids ) { const s = schedule( evOf( id ), this.runner.zone ); if ( ! s.s ) fresh ++; else if ( s.due <= today ) due ++; }
+    } catch ( e ) { /* counts are a help only */ }
+    return { n: ids.length, due, fresh };
+  }
+  // "Study this part": one round of the part's items (Runner.study), scored like the daily review
+  beginStudy( focus ) {
+    if ( ! focus || ! this.engine.partItems( focus ).length ) return;
+    this.result = null;
+    this.live = { right: 0, n: 0, seen: new Set() };
+    this.seq = this.runner.study( focus );
+    this.showCurrent();
+  }
+
   // ---- the mock exam (exam.js) ----
-  beginExam( n = this.saved.examCount ) {
-    const steps = pickExam( this.engine, n );
+  // focus: a test on one part only (null: the whole course)
+  beginExam( n = this.saved.examCount, focus = null ) {
+    const steps = pickExam( this.engine, n, Math.random, focus ? new Set( this.engine.partItems( focus ) ) : null );
     if ( ! steps.length ) return;
     this.stopExam();
+    this.examFocus = focus;
     this.seq = new Sequence( this.runner, 'exam', steps, {} );
     this.live = { right: 0, n: 0, seen: new Set() };
     this.exam = { ends: Date.now() + steps.length * SECONDS_PER_QUESTION * 1000, rows: [], timer: 0 };
@@ -273,7 +308,7 @@ class ReviewFeature {
     const r = this.result;
     swap( this.body, examResult( {
       engine: this.engine, rows: r.rows, timeUp: r.timeUp,
-      onAgain: () => { this.result = null; this.beginExam(); },
+      onAgain: () => { this.result = null; this.beginExam( this.saved.examCount, this.examFocus || null ); },
       onBack: () => this.renderStart(),
     } ) );
   }
@@ -369,8 +404,24 @@ class ReviewFeature {
   }
 
   end() {
+    const study = this.seq && this.seq.src === 'study' ? this.seq : null;
     this.seq = null;
     this.unmark();
+    if ( study ) {
+      // the end of one part: its score, then study it again or go back
+      const box = el( 'div', 'rv-end' );
+      box.append( el( 'p', 'rv-score', fill( t( 'q_live' ), { right: this.live ? this.live.right : 0, n: this.live ? this.live.n : 0 } ) ) );
+      box.append( el( 'p', 'rv-done', t( 'part_done' ) ) );
+      const row = el( 'div', 'rv-row' );
+      const again = btn( t( 'part_again' ), 'rv-btn', () => this.beginStudy( study.focus ) );
+      again.id = 'part-again';
+      row.append( again, btn( t( 'exam_back' ), 'rv-btn', () => this.renderStart() ) );
+      box.append( row );
+      swap( this.body, box );
+      this.syncStorageLine();
+      this.refreshDot();
+      return;
+    }
     let plan = null;
     try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
     const box = el( 'div', 'rv-end' );

@@ -28,29 +28,45 @@ function shuffle( a, random ) {
 // The exam's questions: n of them, the kinds as even as the pool allows, never two on one item,
 // in a shuffled order. engine: the review's engine (its questions are the asked ones only).
 // Returns Sequence steps [ { id, q } ].
-export function pickExam( engine, n, random = Math.random ) {
+export function pickExam( engine, n, random = Math.random, only = null ) {
+  // only: a Set of item ids (a test on one part). A part has few items: a second question on an
+  // item, of another kind, is taken once every item has one, never one made from a question
+  // already taken (a true/false from a taken multiple choice would give its answer away)
   const byKind = new Map( KINDS.map( ( k ) => [ k, [] ] ) );
-  for ( const q of engine.q.values() ) if ( byKind.has( q.kind ) ) byKind.get( q.kind ).push( q );
+  for ( const q of engine.q.values() ) if ( byKind.has( q.kind ) && ( ! only || only.has( q.item ) ) ) byKind.get( q.kind ).push( q );
   for ( const list of byKind.values() ) shuffle( list, random );
-  const used = new Set(), out = [];
-  // round robin over the kinds: one of each in turn, so the mix stays even
-  let progress = true;
-  while ( out.length < n && progress ) {
-    progress = false;
-    for ( const k of shuffle( KINDS.slice(), random ) ) {
-      if ( out.length >= n ) break;
-      const list = byKind.get( k );
-      while ( list.length ) {
-        const q = list.pop();
-        if ( used.has( q.item ) ) continue;
-        used.add( q.item );
-        out.push( { id: q.item, q } );
-        progress = true;
-        break;
+  const per = new Map(), kindsOf = new Map(), taken = new Set(), out = [];
+  const related = ( q ) => taken.has( q.base ) || [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base === q.id; } ) ||
+    [ ...taken ].some( ( id ) => { const o = engine.question( id ); return o && o.base && o.base === q.base; } );
+  for ( const limit of only ? [ 1, 2 ] : [ 1 ] ) {
+    // round robin over the kinds: one of each in turn, so the mix stays even
+    let progress = true;
+    while ( out.length < n && progress ) {
+      progress = false;
+      for ( const k of shuffle( KINDS.slice(), random ) ) {
+        if ( out.length >= n ) break;
+        const list = byKind.get( k );
+        for ( let i = list.length - 1; i >= 0; i -- ) {
+          const q = list[ i ];
+          const c = per.get( q.item ) || 0;
+          if ( c >= limit ) continue;
+          if ( c && ( ( kindsOf.get( q.item ) || new Set() ).has( q.kind ) || related( q ) ) ) continue;
+          list.splice( i, 1 );
+          per.set( q.item, c + 1 );
+          if ( ! kindsOf.has( q.item ) ) kindsOf.set( q.item, new Set() );
+          kindsOf.get( q.item ).add( q.kind );
+          taken.add( q.id );
+          out.push( { id: q.item, q } );
+          progress = true;
+          break;
+        }
       }
     }
   }
-  return shuffle( out, random );
+  // two questions on one item are never next to each other
+  shuffle( out, random );
+  for ( let i = 1; i < out.length; i ++ ) if ( out[ i ].id === out[ i - 1 ].id ) { const j = out.findIndex( ( x, k ) => k > i && x.id !== out[ i ].id && ( k + 1 >= out.length || out[ k + 1 ].id !== out[ i ].id ) && out[ k - 1 ].id !== out[ i ].id ); if ( j > 0 ) [ out[ i ], out[ j ] ] = [ out[ j ], out[ i ] ]; }
+  return out;
 }
 
 export function clock( ms ) {
