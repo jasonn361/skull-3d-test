@@ -703,7 +703,7 @@ export class SpreadWorld {
     const left = [];
     for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) if ( hit( ids[ i ], ids[ j ] ) ) left.push( [ ids[ i ], ids[ j ] ] );
     // the rails, from where sel stands
-    const L = clamp( this.R.railK * S.R, this.R.railMin, this.R.railMax ), myGroup = this.groupOf.get( sel );
+    const L0 = clamp( this.R.railK * S.R, this.R.railMin, this.R.railMax ), L = this.R.popOut > 0 && base.wide >= 2 ? Math.min( L0 * base.wide, 2 * this.R.railMax ) : L0, myGroup = this.groupOf.get( sel );
     const slide = ( dir, most, given ) => {
       for ( let t = step; t <= most + 1e-9; t += step ) {
         const o = plus( rest, mul( dir, t ) );
@@ -923,7 +923,10 @@ export class SpreadWorld {
     }
     T.push( now() );
     // 4. the way out
-    const L = clamp( this.R.railK * S.R, this.R.railMin, this.R.railMax ), reach = L + this.R.railClear;
+    // the rail of a part mostly hidden inside the model (wide 2 or more) with the region's popOut: as many times
+    // longer as its gap is widened, and its way out cleared that far, so it can come all the way
+    // out (the inferior nasal concha: 26 mm left it inside the nose)
+    const L0 = clamp( this.R.railK * S.R, this.R.railMin, this.R.railMax ), Lr = this.R.popOut > 0 && wide >= 2 ? Math.min( L0 * wide, 2 * this.R.railMax ) : L0, L = Lr, reach = L + this.R.railClear;
     // how far sel slides along dir before it meets the unit U standing at v (up to far)
     const firstHit = ( dir, U, v, far ) => {
       for ( let t = step; t <= far + 1e-9; t += step ) if ( this.unitsHit( me, mul( dir, t ), U, v ) ) return t - step;
@@ -1271,7 +1274,7 @@ export class SpreadWorld {
     const rails = [], stops = [], pushes = [];
     // how far sel slides along dir before the first touch, and the unit it touches
     const reachOf = ( dir ) => {
-      let far = L + step, stop = null;
+      let far = Lr + step, stop = null;
       for ( const U of units ) {
         // along a way out given in the data the part's own unit is not asked: the data vouches
         // for it; nor is a member that left the selected base, when the way leads away from it
@@ -1311,7 +1314,7 @@ export class SpreadWorld {
       }
       if ( m.stop ) stops.push( [ m.stop.key, m.far ] );
       const far = m.far - step; // one step short of the first touch
-      if ( far >= this.R.railShort - 1e-9 ) rails.push( { dir: dir.slice(), len: Math.min( L, far ) } );
+      if ( far >= this.R.railShort - 1e-9 ) rails.push( { dir: dir.slice(), len: Math.min( Lr, far ) } );
     };
     if ( way ) {
       measure( way.dir, true );
@@ -1368,7 +1371,7 @@ export class SpreadWorld {
       if ( x > 0 ) pull = Math.min( rails[ 0 ].len, x + this.R.popClear );
     }
     // the region's popOut: the selected part comes out of the model on its first rail at once
-    if ( this.R.popOut > 0 && rails.length ) pull = Math.max( pull, Math.min( rails[ 0 ].len, this.R.popOut ) );
+    if ( this.R.popOut > 0 && rails.length ) pull = Math.max( pull, Math.min( rails[ 0 ].len, this.R.popOut * ( wide >= 2 ? wide : 1 ) ) );
     return { sel, to, kind, units: units.filter( ( U ) => U !== me ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: U.rank, wall: !! U.wall, far: U.wgap !== undefined && U.rank === 1 } ) ), rails,
       boxed: ! rails.length, way: way ? { dir: way.dir, given: !! way.given, blockers } : null, hidden: hid, wide, stops, pushes, left, rounds, shift, pull };
     };
