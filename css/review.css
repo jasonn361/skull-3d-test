@@ -30,8 +30,15 @@ body.reviewing #card { visibility: hidden; }
 /* the asked landmark is painted on its bone without its name (the name would be the answer) */
 body.reviewing #landmark-labels, body.rv-hide-names #landmark-labels { display: none; }
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  #review-panel { left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); top: auto; width: auto; max-height: min(62%, 560px); }
+  /* a sheet like the card: solid, and 36 px up so the corner strip (Credits, fps) stays clear */
+  #review-panel { left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); top: auto; bottom: calc(var(--safe-b) + 36px); width: auto; max-height: min(62%, 560px); background: var(--panel-solid); }
 }
+/* the "tap a part" hint is not for the panel's time (it covered the Start button) */
+body.reviewing #hint { display: none; }
+/* a chosen mark or option reads as chosen, not as disabled */
+.rv-btn.chosen:disabled { opacity: 1; }
+/* room for an overlay scrollbar beside the answer boxes */
+.rv-body { padding-right: 6px; }
 .rv-head { display: flex; align-items: center; gap: 8px; flex: none; margin-bottom: 8px; }
 .rv-title { flex: 1 1 auto; margin: 0; font-size: 19px; }
 .rv-x { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 18px; }
@@ -105,3 +112,15 @@ body.reviewing #landmark-labels, body.rv-hide-names #landmark-labels { display: 
 .rv-misses p { margin: 2px 0; }
 .rv-miss-a { color: var(--muted); }
 @media (forced-colors: active) { .rv-option.chosen { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+
+/* true/false and "choose all" (2026-12-15) */
+.rv-claim { font-weight: 600; margin: 6px 0 2px; }
+.rv-tf { display: flex; gap: 8px; }
+.rv-tf .rv-option { flex: 1; text-align: center; }
+.rv-multi .rv-option { position: relative; padding-left: 40px; }
+.rv-multi .rv-option::before { content: ""; position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border: 2px solid currentColor; border-radius: 5px; opacity: .7; }
+.rv-multi .rv-option[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+.rv-multi .rv-option[aria-pressed="true"]::before { background: currentColor; box-shadow: inset 0 0 0 3px var(--on-bg); opacity: 1; }
+.rv-option.missed { border-color: #4CC38A; border-style: dashed; }
+:root[data-theme="light"] .rv-option.missed { border-color: #1E8A55; }
+.rv-multi + .rv-check { margin-top: 8px; width: 100%; min-height: 46px; }

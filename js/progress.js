@@ -4,7 +4,9 @@ import { makeEngine, Runner } from './questions.js';
 import { studyDay } from './review.js';
 
 // the kinds the panel can show; pass 4 adds name_it and point_it (questions on the model)
-export const ASK_KINDS = [ 'reveal', 'mcq', 'fill', 'name_it', 'point_it' ];
+// No "Remembered / Not yet" reveal is asked (his word, 2026-12-15): every question tests her. The
+// true/false and "choose all" questions are made by the engine from the multiple choice ones.
+export const ASK_KINDS = [ 'mcq', 'fill', 'name_it', 'point_it' ];
 
 const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
 
@@ -63,6 +65,7 @@ export function makeReview( { tree, content, questions, manifest, section, store
     facts: { facts: [ ...content.facts.values() ], muscles: [ ...content.muscles.values() ] },
     questions: f.data,
     partNames: partNamesOf( manifest ),
+    derive: true,
   } );
   const runner = new Runner( { engine, store, now, zone, mode, typeName } );
   return { engine, runner, dropped: f.dropped, count: f.data.questions.length };

@@ -35,6 +35,7 @@ function typedForm( box, after, answer, settle, exam = false ) {
   input.setAttribute( 'autocapitalize', 'off' );
   input.spellcheck = false;
   input.setAttribute( 'aria-label', t( 'q_type_answer' ) );
+  input.placeholder = t( 'q_type_answer' );
   const check = btn( t( exam ? 'exam_answer' : 'q_check' ), 'rv-btn rv-check' );
   check.type = 'submit';
   form.append( input, check );
@@ -115,6 +116,16 @@ export function storageLine() {
 export function questionView( view, ctx ) {
   const { engine } = ctx;
   const box = el( 'div', 'rv-q' );
+  // a double tap must not answer the question that just took the place of the last one (the
+  // second tap lands on whatever is now under the finger): a real tap in its first 400 ms is
+  // ignored, and so is one on Next in the 400 ms after it appears
+  const born = performance.now();
+  let nextAt = 0;
+  box.addEventListener( 'click', ( e ) => {
+    if ( ! e.isTrusted || ! e.target.closest( 'button' ) ) return;
+    const now = performance.now(), onNext = !! e.target.closest( '.rv-next' );
+    if ( now - born < 400 || ( onNext && now - nextAt < 400 ) ) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true );
   box.dataset.kind = view.kind;
   box.dataset.qid = view.qid;
   if ( ctx.counter ) box.append( el( 'p', 'rv-count', ctx.counter ) );
@@ -133,7 +144,7 @@ export function questionView( view, ctx ) {
     return p;
   };
   const skip = exam ? btn( t( 'exam_skip' ), 'rv-btn rv-skip', () => ctx.onNext() ) : null;
-  const finish = () => { next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
+  const finish = () => { nextAt = performance.now(); next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
   // in the exam a pick shows only which one she chose
   const marked = ( list, v, key ) => {
     for ( const x of list.children ) {
@@ -189,7 +200,9 @@ export function questionView( view, ctx ) {
         const right = ( v.why || [] ).find( ( w ) => v.right.includes( w.key ) );
         const rightText = right && ( textOf( right.whyText ) || factText( engine, right.fact ) );
         if ( rightText ) after.append( el( 'p', 'rv-fact', rightText ) );
-        const others = ( v.why || [] ).filter( ( w ) => ! v.right.includes( w.key ) )
+        // a "which is this?" question's why lines only say where each other name is: left out,
+        // they read as if the shown one were wrong
+        const others = view.template === 'identity' ? [] : ( v.why || [] ).filter( ( w ) => ! v.right.includes( w.key ) )
           .map( ( w ) => [ w, textOf( w.whyText ) || factText( engine, w.fact ) ] ).filter( ( x ) => x[ 1 ] );
         if ( others.length ) {
           after.append( el( 'p', 'rv-why-head', t( 'q_why_not' ) ) );
@@ -236,7 +249,8 @@ export function questionView( view, ctx ) {
     }
   } else if ( view.kind === 'point_it' ) {
     // the name is shown; she taps the model (the feature hands the tap to box.tapAnswer)
-    box.append( el( 'p', 'rv-prompt', fill( t( 'q_point_it' ), { name: nameOf( view.names ) } ) ) );
+    // the question's own prompt names the bone too ("Tap: base (proximal phalanx I)")
+    box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } ) ) );
     const hint = el( 'p', 'rv-note rv-tap-hint', t( 'q_tap_hint' ) );
     box.append( hint );
     box.tapAnswer = ( tap ) => {
@@ -250,6 +264,70 @@ export function questionView( view, ctx ) {
       finish();
       return true;
     };
+  } else if ( view.kind === 'true_false' ) {
+    // a multiple choice question with one proposed answer: true or false
+    box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) );
+    box.append( el( 'p', 'rv-claim', fill( t( 'q_tf_claim' ), { name: nameOf( view.claimNames ) || view.claim } ) ) );
+    box.append( el( 'p', 'rv-note', t( 'q_tf_ask' ) ) );
+    const list = el( 'div', 'rv-row rv-tf' );
+    for ( const val of [ true, false ] ) {
+      const b = btn( t( val ? 'q_true' : 'q_false' ), 'rv-btn rv-option', () => {
+        const v = ctx.answer( { pick: val } );
+        if ( ! v.valid ) return;
+        for ( const x of list.children ) {
+          x.disabled = true;
+          const mine = x.dataset.key === String( val );
+          if ( exam ) { if ( mine ) x.classList.add( 'chosen' ); continue; }
+          if ( x.dataset.key === String( v.claimTrue ) ) x.classList.add( 'right' );
+          else if ( mine ) x.classList.add( 'wrong' );
+        }
+        after.append( verdictLine( v.ok ) );
+        if ( exam ) { finish(); return; }
+        const rightName = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' );
+        after.append( el( 'p', 'rv-answer', v.claimTrue ? t( 'q_tf_was_true' ) : fill( t( 'q_tf_was_false' ), { name: rightName } ) ) );
+        finish();
+      } );
+      b.dataset.key = String( val );
+      list.append( b );
+    }
+    box.append( list );
+  } else if ( view.kind === 'choose_all' ) {
+    // every right option is to be chosen; Check judges the set
+    box.append( el( 'p', 'rv-prompt', fill( t( view.prompt ), { name: nameOf( view.names ) } ) ) );
+    box.append( el( 'p', 'rv-note', t( 'q_choose_hint' ) ) );
+    const list = el( 'div', 'rv-options rv-multi' );
+    const check = btn( t( exam ? 'exam_answer' : 'q_check' ), 'rv-btn rv-check' );
+    check.disabled = true;
+    const picked = () => [ ...list.children ].filter( ( x ) => x.getAttribute( 'aria-pressed' ) === 'true' ).map( ( x ) => x.dataset.key );
+    for ( const o of view.options ) {
+      const b = btn( nameOf( o.names ) || o.key, 'rv-option', () => {
+        if ( b.disabled ) return;
+        b.setAttribute( 'aria-pressed', String( b.getAttribute( 'aria-pressed' ) !== 'true' ) );
+        check.disabled = ! picked().length;
+      } );
+      b.dataset.key = o.key;
+      b.setAttribute( 'aria-pressed', 'false' );
+      list.append( b );
+    }
+    check.addEventListener( 'click', () => {
+      const v = ctx.answer( { picks: picked() } );
+      if ( ! v.valid ) return;
+      check.disabled = true;
+      for ( const x of list.children ) {
+        x.disabled = true;
+        if ( exam ) continue;
+        const on = x.getAttribute( 'aria-pressed' ) === 'true', right = v.right.includes( x.dataset.key );
+        if ( right && on ) x.classList.add( 'right' );
+        else if ( on ) x.classList.add( 'wrong' );
+        else if ( right ) x.classList.add( 'missed' );
+      }
+      after.append( verdictLine( v.ok ) );
+      if ( exam ) { finish(); return; }
+      if ( ! v.ok ) after.append( el( 'p', 'rv-answer', v.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) ) );
+      finish();
+    } );
+    check.hidden = false;
+    box.append( list, check );
   } else if ( view.kind === 'fill' ) {
     const text = textOf( view.text );
     const p = el( 'p', 'rv-prompt rv-fill' );
@@ -263,6 +341,7 @@ export function questionView( view, ctx ) {
     input.setAttribute( 'autocapitalize', 'off' );
     input.spellcheck = false;
     input.setAttribute( 'aria-label', t( 'q_type_answer' ) );
+  input.placeholder = t( 'q_type_answer' );
     const check = btn( t( exam ? 'exam_answer' : 'q_check' ), 'rv-btn rv-check' );
     check.type = 'submit';
     const show = btn( t( 'q_show_answer' ), 'rv-btn rv-show' );

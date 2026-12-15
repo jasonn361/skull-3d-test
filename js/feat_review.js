@@ -59,6 +59,10 @@ class ReviewFeature {
   }
 
   mount() {
+    // the card closed (nothing selected) while a Questions tab question waited: its tap claim and
+    // hidden names go with it, or her next tap on a bone would be taken as its answer (the card
+    // never hides its tab panel when it closes)
+    this.viewer.on( 'select', ( part ) => { if ( ! part && ! this.open ) this.unmark(); } );
     const css = el( 'link' );
     css.rel = 'stylesheet';
     css.href = new URL( 'css/review.css' + new URL( import.meta.url ).search, document.baseURI ).href;
@@ -93,7 +97,8 @@ class ReviewFeature {
     this.body = el( 'div', 'rv-body' );
     p.append( head, this.body );
     $( 'card' ).after( p );
-    document.addEventListener( 'keydown', ( e ) => { if ( e.key === 'Escape' && this.open && ! e.defaultPrevented ) this.close(); } );
+    // Escape closes the panel only (the page's own Escape would also close the card)
+    document.addEventListener( 'keydown', ( e ) => { if ( e.key === 'Escape' && this.open && ! e.defaultPrevented ) { e.preventDefault(); e.stopPropagation(); this.close(); } } );
     // the card's Questions tab
     // (no count after its label: with five tabs the row must fit the 337 px card at 1080x810)
     this.card.addTab( 'questions', 'tab_questions', ( panel, context ) => this.renderTab( panel, context ) );
@@ -166,7 +171,7 @@ class ReviewFeature {
     // another tab's answers are read by the flush: the start page shows the plan as it is now
     // (only on the start page: the end page and the exam's result stay)
     if ( this.open && ! this.seq && ! this.result && this.body.querySelector( '.rv-start' ) ) this.renderStart();
-    this.button.setAttribute( 'aria-label', t( 'review_button' ) + ( this.dot.hidden ? '' : ': ' + t( 'review_due' ) ) );
+    this.button.setAttribute( 'aria-label', ( this.dot.hidden ? t( 'review_button' ) : t( 'review_due' ) ) );
   }
 
   afterLoad() {
@@ -384,7 +389,7 @@ class ReviewFeature {
     return true;
   }
   hideNames( view ) {
-    document.body.classList.toggle( 'rv-hide-names', !! view && ( view.kind === 'mcq' || view.kind === 'fill' || view.kind === 'name_it' || view.kind === 'point_it' ) );
+    document.body.classList.toggle( 'rv-hide-names', !! view && ( view.kind === 'mcq' || view.kind === 'fill' || view.kind === 'name_it' || view.kind === 'point_it' || view.kind === 'true_false' || view.kind === 'choose_all' ) );
   }
 
   mark( view ) {
@@ -426,7 +431,9 @@ class ReviewFeature {
   }
   // a "tap it" question waits for a tap on the model (the view gives its answer function)
   waitTap( node ) {
-    this.pendingTap = typeof node.tapAnswer === 'function' ? ( tap ) => { if ( node.tapAnswer( tap ) ) { this.pendingTap = null; this.claimTaps( false ); } } : null;
+    // after the answer the claim stays (a tap does nothing) until the next question: a quick second
+    // tap must not select a part and lose the answer shown
+    this.pendingTap = typeof node.tapAnswer === 'function' ? ( tap ) => { if ( node.tapAnswer( tap ) ) this.pendingTap = null; } : null;
     this.claimTaps( !! this.pendingTap );
   }
   // a landmark another bone covers: its bone alone for this question
@@ -549,7 +556,7 @@ class ReviewFeature {
     this.word.textContent = t( 'review_button' );
     this.panel.setAttribute( 'aria-label', t( 'review_button' ) );
     this.panel.querySelector( '.rv-x' )?.setAttribute( 'aria-label', t( 'close' ) );
-    this.button.setAttribute( 'aria-label', t( 'review_button' ) + ( this.dot.hidden ? '' : ': ' + t( 'review_due' ) ) );
+    this.button.setAttribute( 'aria-label', ( this.dot.hidden ? t( 'review_button' ) : t( 'review_due' ) ) );
     if ( ! this.open ) return;
     if ( ! this.seq ) { if ( this.result ) this.showResult(); else if ( this.body.querySelector( '.rv-end' ) ) this.end(); else this.renderStart(); return; }
     if ( ! ( this.seq._cur && this.seq._cur.verdict ) ) this.showCurrent();

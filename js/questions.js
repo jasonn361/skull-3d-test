@@ -104,8 +104,12 @@ export function treeForEngine( tree ) {
     regions: tree.nodes.filter( isPlain ).map( ( r ) => ( { id: r.id, label: r.label, groups: [ { id: 'bones', items: partsOf( r ).map( ( part ) => ( { part, home: true } ) ) } ] } ) ) };
 }
 
-export function makeEngine( { tree, cards, facts, questions, partNames } ) {
-  return new Engine( tree, cards, facts, questions, partNames );
+// derive: also make the true/false and "choose all that fit" questions from the file's multiple
+// choice questions (the page does; the engine tests leave it off unless a case asks)
+export function makeEngine( { tree, cards, facts, questions, partNames, derive } ) {
+  const e = new Engine( tree, cards, facts, questions, partNames );
+  if ( derive ) e.derive();
+  return e;
 }
 
 export class Engine {
@@ -136,6 +140,73 @@ export class Engine {
     this.regions = [];
     this._questions( isPlain( questions ) && Array.isArray( questions.questions ) ? questions.questions : [] );
     this._layout( tree );
+  }
+
+  // ---- questions made from the file's multiple choice questions (no new facts, no new prose):
+  // - true_false: the mcq's own question with one of its options as the proposed answer; true
+  //   when it is the mcq's answer. Two from each mcq: its answer and one of its other options.
+  // - choose_all: "choose every landmark on this bone" (below).
+  derive() {
+    const add = ( q ) => {
+      if ( this.q.has( q.id ) ) return;
+      this.q.set( q.id, q );
+      if ( ! this.byItem.has( q.item ) ) this.byItem.set( q.item, new Map() );
+      const slots = this.byItem.get( q.item ), sl = slotOf( q );
+      if ( ! slots.has( sl ) ) slots.set( sl, [] );
+      slots.get( sl ).push( q );
+    };
+    const mcqs = [ ...this.q.values() ].filter( ( q ) => q.kind === 'mcq' );
+    for ( const q of mcqs ) {
+      const answer = this.answerOf( q );
+      const others = q.options.filter( ( k ) => k !== answer );
+      if ( ! others.length ) continue;
+      const wrong = others[ seeded( q.id )() * others.length | 0 ];
+      for ( const claim of [ answer, wrong ] ) {
+        add( { id: 'tf:' + q.id + ':' + claim, item: q.item, depth: q.depth, kind: 'true_false', template: q.template,
+          base: q.id, claim, answer: claim === answer, fact: q.fact, facts: Array.isArray( q.facts ) ? q.facts.slice() : [] } );
+      }
+    }
+    // choose_all: "choose every landmark on this bone", for a bone with two or more asked
+    // landmarks. Only names that say nothing of their bone are offered (not "head of femur", and
+    // not a name that two landmarks share, like "base"); the wrong ones are landmarks of other bones.
+    const lms = [ ...this.items.entries() ].filter( ( [ id, it ] ) => it.type === 'landmark' && this.byItem.has( id ) );
+    const nameCount = new Map();
+    // counted over every landmark card, asked or not (Core leaves some out)
+    for ( const [ id, c ] of this.cards ) if ( c.type === 'landmark' ) for ( const x of this._forms( id ) ) nameCount.set( fold( x ), ( nameCount.get( fold( x ) ) || 0 ) + 1 );
+    const boneWords = new Set();
+    for ( const [ id, it ] of this.items ) if ( it.type !== 'landmark' ) for ( const x of this._forms( id ) ) {
+      const w = fold( x ).replace( /^(xuong|cac xuong|nhom xuong) /, '' ).replace( /^the /, '' );
+      if ( w.length >= 3 ) { boneWords.add( w ); boneWords.add( w.replace( /s$/, '' ) ); }
+    }
+    const GENERIC = new Set( [ 'the', 'of', 'anterior', 'posterior', 'medial', 'lateral', 'superior', 'inferior', 'border', 'surface', 'body', 'head', 'neck', 'base', 'shaft', 'margin', 'area', 'line', 'crest', 'tubercle', 'tuberosity', 'process', 'notch', 'facet', 'apex' ] );
+    const plain = ( id ) => {
+      const n = this.names( id );
+      if ( ! n || ! n.vi || ! n.en ) return false;
+      const forms = [ n.vi, n.en ].map( fold );
+      if ( forms.some( ( f ) => ( nameCount.get( f ) || 0 ) > 1 ) ) return false;
+      // a name of position words only ("anterior border") could be on any bone
+      if ( fold( n.en ).split( ' ' ).every( ( w ) => GENERIC.has( w ) ) ) return false;
+      return ! forms.some( ( f ) => [ ...boneWords ].some( ( w ) => ( ' ' + f + ' ' ).includes( ' ' + w + ' ' ) ) );
+    };
+    const byBone = new Map();
+    for ( const [ id, it ] of lms ) if ( it.part && plain( id ) ) {
+      if ( ! byBone.has( it.part ) ) byBone.set( it.part, [] );
+      byBone.get( it.part ).push( id );
+    }
+    for ( const [ bone, own ] of byBone ) {
+      const it = this.items.get( bone );
+      if ( ! it || it.type !== 'bone' || ! this.byItem.has( bone ) || own.length < 2 ) continue;
+      const r = seeded( 'all:' + bone );
+      const right = shuffled( own.slice(), r ).slice( 0, 3 );
+      const others = [ ...byBone.entries() ].filter( ( [ b ] ) => b !== bone ).flatMap( ( [ , l ] ) => l );
+      const wrong = shuffled( others, r ).slice( 0, 3 );
+      if ( wrong.length < 2 ) continue;
+      // nor when an option repeats a word of the bone's own name ("medial sesamoid")
+      const own4 = this._forms( bone ).flatMap( ( x ) => fold( x ).split( ' ' ) ).filter( ( w ) => w.length >= 4 && ! [ 'xuong', 'bone', 'bones', 'foot', 'chan', 'cua' ].includes( w ) ).map( ( w ) => w.replace( /s$/, '' ) );
+      if ( right.concat( wrong ).some( ( k ) => this._forms( k ).some( ( x ) => own4.some( ( w ) => fold( x ).includes( w ) ) ) ) ) continue;
+      add( { id: 'all:' + bone + ':landmarks', item: bone, depth: 'core', kind: 'choose_all', template: 'identity',
+        options: right.concat( wrong ), right, facts: [] } );
+    }
   }
 
   _questions( list ) {
@@ -380,6 +451,15 @@ export class Engine {
     } else if ( q.kind === 'mcq' ) {
       v.prompt = q.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : 'q_name_it_bone' ) : null;
       v.options = shuffled( q.options, random ).map( ( key ) => ( { key, names: this._shown( q, key ), whyText: this._whyText( q, key ) } ) );
+    } else if ( q.kind === 'true_false' ) {
+      const base = this.q.get( q.base );
+      v.prompt = base && base.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : 'q_name_it_bone' ) : null;
+      v.promptText = base && isText( base.prompt ) ? base.prompt : null;
+      v.claim = q.claim;
+      v.claimNames = this._shown( base, q.claim );
+    } else if ( q.kind === 'choose_all' ) {
+      v.prompt = 'q_choose_all_landmarks';
+      v.options = shuffled( q.options, random ).map( ( key ) => ( { key, names: this._shown( q, key ) } ) );
     } else if ( q.kind === 'point_it' ) {
       v.prompt = 'q_point_it';
     } else if ( q.kind === 'fill' ) {
@@ -438,6 +518,17 @@ export class Engine {
       if ( r.mark !== 'remembered' && r.mark !== 'not_yet' ) return no;
       return { valid: true, ok: r.mark === 'remembered', right: [], touched: null, why: null };
     }
+    if ( q.kind === 'true_false' ) {
+      if ( typeof r.pick !== 'boolean' ) return no;
+      const base = this.q.get( q.base );
+      return { valid: true, ok: r.pick === q.answer, right: [ base ? this.answerOf( base ) : q.claim ], claimTrue: q.answer, touched: null, why: null };
+    }
+    if ( q.kind === 'choose_all' ) {
+      if ( ! Array.isArray( r.picks ) || ! r.picks.length || ! r.picks.every( ( k ) => q.options.includes( k ) ) ) return no;
+      const got = new Set( r.picks );
+      const ok = got.size === q.right.length && q.right.every( ( k ) => got.has( k ) );
+      return { valid: true, ok, right: q.right.slice(), touched: null, why: null };
+    }
     if ( q.kind === 'point_it' ) {
       const t = isPlain( r.tap ) ? r.tap : null;
       if ( ! t || typeof t.part !== 'string' || ! t.part ) return no;
@@ -446,8 +537,9 @@ export class Engine {
       const near = typeof t.landmark === 'string' && ( ( typeof t.dist === 'number' && t.dist <= TAP_MM ) || ( typeof t.anchor === 'number' && t.anchor <= TAP_MM ) );
       let ok, touched;
       if ( it && it.type === 'landmark' ) {
-        const area = ( this.cards.get( q.item ) || {} ).kind === 'area';
-        ok = ( area && t.area === q.item ) || ( t.landmark === q.item && near );
+        // a tap on the landmark's own painted region is right, whatever its card kind (a point
+        // landmark painted over a wide surface, like the femur's body, was judged by its pin only)
+        ok = t.area === q.item || ( t.landmark === q.item && near );
         touched = t.area || ( near ? t.landmark : part );
       } else if ( it && it.type === 'group' ) {
         ok = ( this.groups[ q.item ].parts || [] ).includes( part );

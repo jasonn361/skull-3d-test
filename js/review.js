@@ -19,9 +19,9 @@ export const MODES = [ 'names', 'detail' ];
 // is left out. The first is a reveal wherever the item has one, so a new item is shown before
 // it is asked. In "names + detail" the item's detail kinds follow (questions.js finds them).
 export const KIND_ORDER = {
-  landmark: [ 'reveal', 'name_it', 'mcq', 'point_it', 'fill' ],
-  bone: [ 'reveal', 'orientation', 'name_it', 'point_it' ],
-  group: [ 'reveal', 'name_it', 'point_it' ],
+  landmark: [ 'reveal', 'name_it', 'true_false', 'mcq', 'point_it', 'fill' ],
+  bone: [ 'reveal', 'orientation', 'name_it', 'true_false', 'choose_all', 'point_it' ],
+  group: [ 'reveal', 'name_it', 'true_false', 'point_it' ],
   metatarsal: [ 'name_it', 'point_it' ],
 };
 // Only landmarks and bones have detail questions (6.3).

@@ -12,14 +12,17 @@ A chapter is data. `js/sections.js` has one object per chapter and the list `SEC
 
 The Review button in the top bar opens a panel of questions on the bones and landmarks of the chapter; a dot on it shows when some are due again. A day's review asks at most 40 items due again, plus up to 10 new ones; when more than 40 were due at the start of the day, new items pause for that day. The Questions tab of a card asks the same kinds about that bone only. The kinds:
 
-- **Recall:** the question, then Show answer, and "Remembered" or "Not yet".
 - **Choice and fill in:** four answers to pick from, or a sentence with a blank to type.
+- **True or false:** a choice question with one proposed answer; True or False.
+- **Choose all:** "choose every landmark on this bone" from six names; only names that do not give their bone away are offered, and the wrong ones are landmarks of other bones.
 - **Name it:** a landmark is lit in orange on the model, or a bone is tinted blue, and its name is picked from four (or typed, with the `Gõ tên` / Type the name switch; tone marks are not needed). Meanwhile the landmark labels are hidden, and a bone asked by name is not selected, so neither the card nor the tree shows its name; while the panel is open the card is hidden.
 - **Tap it:** the name is given and the answer is a tap on the model. A tap is right on the landmark's painted area, or when the landmark nearest the tap is the one asked and the tap is within 8 mm of it. A landmark hidden by another bone is asked on its bone alone.
 
 During a question the asked part is shown even if it was hidden, and the spread is off. When the panel closes, the hidden parts, the spread, the selection and the camera come back as they were. Core asks only the main landmarks; Full detail asks them all. Progress is stored in the browser's own storage on this device (IndexedDB) and nothing is sent anywhere.
 
 The start page of the panel also offers a timed mock exam (Thi thử) of 20, 40 or 60 questions, mixing every kind, one question per item, with 45 seconds a question (15, 30 or 45 minutes). No answer or right-or-wrong is shown until the end; Skip leaves a question unanswered, and Hand in (tapped twice) or the end of the time finishes it. The end shows the score and every miss or unanswered question with its answer. Answers are stored like review answers, so a miss comes back in the daily review; a skipped question stores nothing.
+
+No question is answered by "Remembered" or "Not yet": every question in the review, the Questions tab and the mock exam is one she answers. The true/false and choose-all questions are made on the device from the choice questions and the landmark cards (js/questions.js `derive`); they add no fact and no wording of their own.
 
 ## Skull controls
 

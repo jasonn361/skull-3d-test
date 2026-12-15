@@ -1,6 +1,8 @@
 // The timed mock exam "Thi thử" (ROADMAP A2, approved 2026-12-14). It runs inside the review panel
 // on the same engine and the same progress store as the daily review:
-// - a set number of questions (20, 40 or 60) mixing every asked kind, one question per item, with
+// - a set number of questions (20, 40 or 60) mixing the kinds that test her (multiple choice,
+//   true/false, choose all that fit, fill in, name it, tap it; never a "Remembered / Not yet"
+//   reveal, his word 2026-12-15), one question per item, with
 //   a set time (45 s a question: 15, 30 or 45 minutes);
 // - no hint and no answer until the end (review_ui.js questionView, ctx.exam);
 // - each answer is stored like a review answer (src 'exam'), so a miss comes back in the daily
@@ -12,7 +14,7 @@ import { btn, el } from './review_ui.js';
 
 export const EXAM_COUNTS = [ 20, 40, 60 ];
 export const SECONDS_PER_QUESTION = 45;
-const KINDS = [ 'reveal', 'mcq', 'fill', 'name_it', 'point_it' ];
+const KINDS = [ 'mcq', 'true_false', 'choose_all', 'fill', 'name_it', 'point_it' ];
 
 function shuffle( a, random ) {
   for ( let i = a.length - 1; i > 0; i -- ) {
@@ -98,7 +100,9 @@ export function examHead( { left, onFinish } ) {
 function askedLine( engine, view ) {
   const textOf = ( v ) => ( v && typeof v === 'object' ? ( v[ getLang() ] || v.en || '' ) : '' );
   if ( view.kind === 'fill' ) return textOf( view.text ).replace( /____/g, '…' );
-  if ( view.kind === 'point_it' ) return fill( t( 'q_point_it' ), { name: nameOf( view.names ) } );
+  if ( view.kind === 'point_it' ) return textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } );
+  if ( view.kind === 'true_false' ) return ( textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) + ' ' + fill( t( 'q_tf_claim' ), { name: nameOf( view.claimNames ) || view.claim } );
+  if ( view.kind === 'choose_all' ) return fill( t( view.prompt ), { name: nameOf( view.names ) } );
   if ( view.kind === 'name_it' ) return t( view.prompt || 'q_name_it' );
   if ( view.kind === 'reveal' && view.template === 'identity' ) return nameOf( view.names ) || nameOf( engine.names( view.item ) );
   return textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' );
@@ -109,6 +113,16 @@ function answerLine( engine, view, verdict ) {
     const f = view.fact && engine.facts.get( view.fact );
     const text = f && engine.shown( f ) ? f.text : ( engine.identity.get( view.item ) && engine.facts.get( engine.identity.get( view.item ).id )?.text );
     return text ? ( text[ getLang() ] || text.en || '' ) : nameOf( engine.names( view.item ) );
+  }
+  if ( view.kind === 'true_false' ) {
+    const q = engine.question( view.qid );
+    const base = q && engine.question( q.base );
+    const name = base ? ( nameOf( engine.names( engine.answerOf( base ) ) ) || engine.answerOf( base ) ) : '';
+    return q && q.answer ? t( 'q_true' ) : t( 'q_false' ) + ( name ? ' (' + name + ')' : '' );
+  }
+  if ( view.kind === 'choose_all' ) {
+    const q = engine.question( view.qid );
+    return q ? q.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) : '';
   }
   const right = verdict && verdict.right && verdict.right.length ? verdict.right : [ view.answer || view.item ].filter( Boolean );
   return right.map( ( k ) => ( view.template === 'number' ? k : nameOf( engine.names( k ) ) || k ) ).join( ', ' );

@@ -22,6 +22,28 @@ function clock() {
 }
 const vis = ( e ) => !! e && e.getClientRects().length > 0 && getComputedStyle( e ).visibility !== 'hidden';
 const click = ( e ) => { e.click(); };
+// an answer to any asked kind, through the question's own box (the first option, a typed 'x', a
+// miss tap); true when one was given
+const MISS = { part: 'none', landmark: null, dist: null, anchor: null, area: null };
+function answerBox( q ) {
+  const k = q.dataset.kind;
+  if ( k === 'point_it' ) { q.tapAnswer( MISS ); return true; }
+  if ( k === 'choose_all' ) { q.querySelector( '.rv-multi .rv-option' ).click(); q.querySelector( '.rv-check' ).click(); return true; }
+  const b = q.querySelector( '.rv-option' );
+  if ( b ) { b.click(); return true; }
+  const form = q.querySelector( '.rv-form' );
+  if ( form ) { form.querySelector( '.rv-input' ).value = 'x'; form.requestSubmit(); return true; }
+  return false;
+}
+// the same through the engine: a response for a view of any asked kind
+function respFor( v ) {
+  if ( v.kind === 'fill' ) return { show: true };
+  if ( v.kind === 'point_it' ) return { tap: MISS };
+  if ( v.kind === 'true_false' ) return { pick: true };
+  if ( v.kind === 'choose_all' ) return { picks: [ v.options[ 0 ].key ] };
+  if ( v.options ) return { pick: v.options[ 0 ].key };
+  return { typed: 'x' };
+}
 
 export async function runCases( app, { check, stage, out } ) {
   const res = out.review = {};
@@ -70,8 +92,17 @@ export async function runCases( app, { check, stage, out } ) {
     f.landmarks() === 'core' && f.count === core.data.questions.length && ! [ ...f.engine.q.values() ].some( outside ) &&
     full.data.questions.length > core.data.questions.length && full.data.questions.some( outside ), [ f.landmarks(), core.data.questions.length, full.data.questions.length ] );
   const asked = new Set( [ ...f.engine.q.values() ].map( ( q ) => q.kind ) );
-  check( 'review: the five kinds are asked (name it and tap it since pass 4)',
-    [ 'reveal', 'mcq', 'fill', 'name_it', 'point_it' ].every( ( k ) => asked.has( k ) ) && asked.size === 5, [ ...asked ] );
+  // no "Remembered / Not yet" reveal (his word, 2026-12-15): six kinds that test her, true/false
+  // and "choose all" made from the file's questions
+  check( 'review: the six kinds are asked and no reveal',
+    [ 'mcq', 'fill', 'name_it', 'point_it', 'true_false', 'choose_all' ].every( ( k ) => asked.has( k ) ) && asked.size === 6, [ ...asked ] );
+  const tfs = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'true_false' );
+  check( 'review: each true/false is its multiple choice question with one of its options, true only for its answer',
+    tfs.length > 100 && tfs.every( ( q ) => { const b = f.engine.question( q.base ); return !! b && b.options.includes( q.claim ) && q.answer === ( q.claim === f.engine.answerOf( b ) ); } ), tfs.length );
+  const alls = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'choose_all' );
+  const onBone = ( k, bone ) => f.engine.item( k )?.part === bone;
+  check( 'review: each "choose all" offers landmarks of its bone as right and of other bones as wrong',
+    alls.length >= 3 && alls.every( ( q ) => q.right.length >= 2 && q.options.every( ( k ) => q.right.includes( k ) === onBone( k, q.item ) ) ), alls.length );
   check( 'review: a hyphen between words counts as a space', fold( 'gai chậu trước-trên' ) === fold( 'gai chậu trước trên' ) && fold( 'gai chau truoc–tren' ) === 'gai chau truoc tren' );
 
   // ---- a full day, by the panel, on a fresh store and a fake clock ----
@@ -96,17 +127,14 @@ export async function runCases( app, { check, stage, out } ) {
       const q = panel.querySelector( '.rv-q' );
       if ( ! q ) break;
       kinds.add( q.dataset.kind );
-      const show = q.querySelector( '.rv-show:not([hidden])' );
-      if ( show && q.dataset.kind === 'reveal' ) show.click();
-      const b = q.querySelector( '[data-mark="remembered"]' ) || q.querySelector( '.rv-option' );
-      if ( b ) { b.click(); answered ++; }
+      if ( answerBox( q ) ) answered ++;
       const next = q.querySelector( '.rv-next' );
       if ( ! next || next.hidden ) break;
       next.click();
       await wait( 20 );
     }
     res.day1 = { answered, kinds: [ ...kinds ] };
-    check( 'review: day 1: the ten new items are shown first (reveal)', answered === 10 && kinds.size === 1 && kinds.has( 'reveal' ), JSON.stringify( res.day1 ) );
+    check( 'review: day 1: the ten new items are asked, never with a reveal', answered === 10 && ! kinds.has( 'reveal' ), JSON.stringify( res.day1 ) );
     const done = panel.querySelector( '.rv-done' );
     const tomorrow = shortDate( addDays( f.runner.today(), 1 ) );
     check( 'review: the end line gives the next review day as day/month', !! done && done.textContent.endsWith( ': ' + tomorrow ) && /^\d{1,2}\/\d{1,2}$/.test( tomorrow ), done && done.textContent );
@@ -126,19 +154,8 @@ export async function runCases( app, { check, stage, out } ) {
       const q = panel.querySelector( '.rv-q' );
       if ( ! q ) break;
       kinds2.add( q.dataset.kind );
-      if ( q.dataset.kind === 'fill' ) {
-        q.querySelector( '.rv-show' ).click();
-      } else if ( q.dataset.kind === 'point_it' ) {
-        // a tap on the model, handed to the question as the feature does (here a miss)
-        q.tapAnswer( { part: 'none', landmark: null, dist: null, anchor: null, area: null } );
-      } else {
-        const show = q.querySelector( '.rv-show:not([hidden])' );
-        if ( show ) show.click();
-        const b = q.querySelector( '[data-mark="remembered"]' ) || q.querySelector( '.rv-option' );
-        const form = ! b && q.querySelector( '.rv-form' );
-        if ( b ) b.click();
-        else if ( form ) { form.querySelector( '.rv-input' ).value = 'x'; form.requestSubmit(); }
-      }
+      if ( q.dataset.kind === 'fill' ) q.querySelector( '.rv-show' ).click();
+      else answerBox( q );
       n2 ++;
       const next = q.querySelector( '.rv-next' );
       if ( next.hidden ) break;
@@ -146,7 +163,7 @@ export async function runCases( app, { check, stage, out } ) {
       await wait( 20 );
     }
     res.day2 = { n2, kinds: [ ...kinds2 ] };
-    check( 'review: day 2: twenty questions, and the due items come in a kind other than reveal', n2 === 20 && kinds2.size > 1, JSON.stringify( res.day2 ) );
+    check( 'review: day 2: twenty questions in more than one kind', n2 === 20 && kinds2.size > 1, JSON.stringify( res.day2 ) );
     await f.refreshDot();
     check( 'review: day 2 done: the dot goes', f.dot.hidden === true );
     check( 'review: a question\'s landmark names are hidden while the panel is open', getComputedStyle( document.getElementById( 'landmark-labels' ) || document.body ).display === 'none' || ! document.getElementById( 'landmark-labels' ) );
@@ -154,7 +171,7 @@ export async function runCases( app, { check, stage, out } ) {
     c.t += 30 * DAY;
     for ( let d = 0; d < 6; d ++ ) {
       const s = f.runner.review();
-      while ( s.current() ) { const v = s.current(); s.answer( v.kind === 'fill' ? { show: true } : v.kind === 'mcq' ? { pick: v.options[ 0 ].key } : { mark: 'remembered' } ); s.next(); }
+      while ( s.current() ) { const v = s.current(); s.answer( respFor( v ) ); s.next(); }
       c.t += DAY;
     }
     await mem.flush();
@@ -204,7 +221,7 @@ export async function runCases( app, { check, stage, out } ) {
     await until( () => vis( document.getElementById( 'review-start' ) ) );
     click( document.getElementById( 'review-start' ) );
     const panel = document.getElementById( 'review-panel' );
-    panel.querySelector( '[data-mark="remembered"]' )?.click();
+    answerBox( panel.querySelector( '.rv-q' ) );
     await until( () => weak.status().notSaved );
     f.syncStorageLine();
     check( 'review: storage_none shows while her answer is not on the device', vis( document.getElementById( 'review-storage-none' ) ) && document.getElementById( 'review-storage-none' ).textContent === t( 'storage_none' ) );
@@ -237,7 +254,7 @@ export async function runCases( app, { check, stage, out } ) {
   f.useStore( s1, { now: c3.now } );
   try {
     const seq = f.runner.review();
-    for ( let i = 0; i < 3 && seq.current(); i ++ ) { const w = seq.answer( { mark: 'remembered' } ).write; if ( w ) await w; seq.next(); }
+    for ( let i = 0; i < 3 && seq.current(); i ++ ) { const w = seq.answer( respFor( seq.current() ) ).write; if ( w ) await w; seq.next(); }
     const before = JSON.stringify( f.runner.plan().due ) + s1.all().length;
     s1.close();
     const s2 = await openStore( { name: name2, now: c3.now } );
@@ -260,6 +277,7 @@ export async function runCases( app, { check, stage, out } ) {
   await until( () => tabPanel.querySelector( '.rv-q' ) );
   check( 'review: the femur\'s Questions tab shows its first question with a count', !! tabPanel.querySelector( '.rv-q' ) && /^1 \/ \d+$/.test( tabPanel.querySelector( '.rv-count' )?.textContent || '' ) );
   app.sectionCard.showTab( 'overview' );
+  await wait( 0 );
   check( 'review: leaving the tab gives the landmark names back', ! document.body.classList.contains( 'rv-hide-names' ) );
   const menu = document.getElementById( 'display-menu' );
   app.menu.open?.();
@@ -294,7 +312,7 @@ async function passExam( app, f, original, { check, stage, out } ) {
     for ( const st of f.seq.steps ) kinds[ st.q.kind ] = ( kinds[ st.q.kind ] || 0 ) + 1;
     const items = new Set( f.seq.steps.map( ( st ) => st.id ) );
     res.kinds = kinds;
-    check( 'exam: 20 questions, all five kinds, never two on one item', f.seq.total === 20 && Object.keys( kinds ).length === 5 && items.size === 20, JSON.stringify( kinds ) );
+    check( 'exam: 20 questions, all six kinds and no reveal, never two on one item', f.seq.total === 20 && Object.keys( kinds ).length === 6 && ! kinds.reveal && items.size === 20, JSON.stringify( kinds ) );
     check( 'exam: the time left shows (15 minutes for 20)', /1[45]:\d\d/.test( document.getElementById( 'exam-clock' )?.textContent || '' ), document.getElementById( 'exam-clock' )?.textContent );
     let leaks = [], answered = 0, skipped = 0;
     for ( let i = 0; i < 25 && f.seq; i ++ ) {
@@ -303,8 +321,12 @@ async function passExam( app, f, original, { check, stage, out } ) {
       const k = q.dataset.kind;
       if ( i % 5 === 4 ) { click( q.querySelector( '.rv-skip' ) ); skipped ++; await wait( 20 ); continue; }
       if ( k === 'reveal' ) {
-        if ( q.querySelector( '.rv-show' ) || q.querySelector( '.rv-fact' ) ) leaks.push( 'reveal shows its answer' );
-        click( q.querySelector( '[data-mark="not_yet"]' ) );
+        leaks.push( 'a reveal is asked' );
+        break;
+      } else if ( k === 'true_false' ) {
+        click( q.querySelector( '.rv-tf .rv-option' ) );
+      } else if ( k === 'choose_all' ) {
+        click( q.querySelector( '.rv-multi .rv-option' ) ); click( q.querySelector( '.rv-check' ) );
       } else if ( k === 'mcq' || k === 'name_it' ) {
         const o = q.querySelector( '.rv-option' );
         if ( o ) click( o ); else { q.querySelector( '.rv-input' ).value = 'x'; q.querySelector( '.rv-form' ).requestSubmit(); }
@@ -445,7 +467,7 @@ async function pass4( app, f, original, { check, stage, out } ) {
         if ( typeof fn === 'function' ) fn();
         const verdict = q.querySelector( '.rv-verdict' );
         check( 'review pass 4: ' + item + ': a ' + ( want ? 'right' : 'wrong' ) + ' tap is judged ' + ( want ? 'right' : 'wrong' ),
-          !! verdict && verdict.classList.contains( want ? 'ok' : 'no' ) && ( want || !! q.querySelector( '.rv-fact' ) ) && ! app.landmarks.tapClaim,
+          !! verdict && verdict.classList.contains( want ? 'ok' : 'no' ) && ( want || !! q.querySelector( '.rv-fact' ) ) && ! f.pendingTap && typeof app.landmarks.tapClaim === 'function',
           JSON.stringify( { tap: pt.tap, verdict: verdict?.className } ) );
         res[ item + ( want ? ':right' : ':wrong' ) ] = { tap: pt.tap, alone };
       }
@@ -506,6 +528,15 @@ async function pass4( app, f, original, { check, stage, out } ) {
       app.sectionCard.showTab( 'overview' );
       await wait( 100 );
       check( 'review pass 4: leaving the tab releases the tap and gives the names back', ! app.landmarks.tapClaim && ! document.body.classList.contains( 'rv-hide-names' ) );
+      // closing the card (nothing selected) with a tap question waiting releases it too
+      app.sectionCard.showTab( 'questions' );
+      f.tabSeq = ts;
+      f.drawTab( f.tabPanel );
+      await wait( 100 );
+      const held = typeof app.landmarks.tapClaim === 'function';
+      v.select( null );
+      await wait( 100 );
+      check( 'review pass 4: closing the card with a tap question waiting releases the tap and gives the names back', held && ! app.landmarks.tapClaim && ! document.body.classList.contains( 'rv-hide-names' ) );
     } else check( 'review pass 4: the femur tab has a tap question on the greater trochanter', false );
   } finally {
     if ( f.open ) f.close();

@@ -144,6 +144,16 @@ const SECTION_TEXT = {
   q_orientation: {"vi": "Định hướng xương này thế nào? Đây là xương bên nào?", "en": "How do you hold this bone the right way up, and which side is it?"},
   orientation_label: {"vi": "Định hướng", "en": "How to hold it"},
   back_to_review: {"vi": "‹ Ôn tập", "en": "‹ Review"},
+  // true/false and "choose all" (2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
+  q_tf_claim: {"vi": "Đáp án đưa ra: {name}", "en": "Proposed answer: {name}"},
+  q_tf_ask: {"vi": "Đúng hay sai?", "en": "True or false?"},
+  q_true: {"vi": "Đúng", "en": "True"},
+  q_false: {"vi": "Sai", "en": "False"},
+  q_tf_was_true: {"vi": "Đáp án đưa ra là đúng.", "en": "The proposed answer is right."},
+  q_tf_was_false: {"vi": "Đáp án đưa ra là sai. Đáp án đúng: {name}", "en": "The proposed answer is wrong. The right one: {name}"},
+  q_choose_all_landmarks: {"vi": "Chọn tất cả các mốc thuộc {name}.", "en": "Choose every landmark on the {name}."},
+  q_choose_hint: {"vi": "Có thể có nhiều đáp án đúng.", "en": "More than one can be right."},
+  q_choose_missed: {"vi": "Còn thiếu: {names}", "en": "Also right: {names}"},
   // the mock exam (2026-12-14, ROADMAP A2): the vi texts are drafts for the Vietnamese reader (brief 13)
   exam_title: {"vi": "Thi thử", "en": "Mock exam"},
   exam_intro: {"vi": "Câu hỏi trộn đủ các dạng, có tính giờ ({min} phút). Không có gợi ý hay đáp án cho đến khi nộp bài.", "en": "Every kind of question, mixed and timed ({min} minutes). No hints or answers until you hand in."},
@@ -162,7 +172,7 @@ const SECTION_TEXT = {
   exam_unanswered: {"vi": "Chưa làm", "en": "Not answered"},
   exam_answer_was: {"vi": "Đáp án:", "en": "Answer:"},
   exam_review_note: {"vi": "Các câu sai sẽ quay lại trong phần Ôn tập.", "en": "The missed items come back in the daily review."},
-  exam_again: {"vi": "Thi lần nữa", "en": "Take another"},
+  exam_again: {"vi": "Thi lần nữa", "en": "Take another mock exam"},
   exam_back: {"vi": "Về trang Ôn tập", "en": "Back to the review"},
   // the daily review's own words (brief 03, 2026-12-14): the vi texts are drafts for the Vietnamese reader (V1)
   q_check: {"vi": "Kiểm tra", "en": "Check"},

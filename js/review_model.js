@@ -36,12 +36,14 @@ export class ReviewModel {
     this.saved = {
       part: v.selected,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ),
-      apart: v.apart.on,
+      // a spread still being prepared counts as on (it would start under the questions)
+      apart: v.apart.on || v.apartPending,
       spreadOnSelect: v.spreadOnSelect,
       pos: v.camera.position.clone(), target: v.controls.target.clone(),
     };
     this.shown = new Set();
     v.spreadOnSelect = false;
+    if ( v.apartPending ) v.cancelApartSoon();
     if ( v.apart.on ) v.setApart( false, 0 );
   }
   restore() {
@@ -51,13 +53,15 @@ export class ReviewModel {
     if ( ! s ) return;
     this.saved = null;
     v.setTints( null );
-    v.spreadOnSelect = s.spreadOnSelect;
     if ( this.shown.size ) v.setPartsHidden( [ ...this.shown ], true );
     this.shown = new Set();
+    // the selection comes back without spreading by itself: the spread is put back below only if
+    // it was on ("Put back" before the panel stays put back)
     if ( s.part !== v.selected ) {
       if ( s.part && ! v.parts.get( s.part )?.hidden ) this.host.selectPart( s.part );
       else v.select( null );
     }
+    v.spreadOnSelect = s.spreadOnSelect;
     // the spread put back at once; if the viewer cannot yet (its preparation still running), the
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
