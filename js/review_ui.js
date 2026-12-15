@@ -27,7 +27,7 @@ function factText( engine, id ) {
 
 // The start page: what is due, Start, the mode switch. plan: Runner.plan().
 // a typed answer: an input and "Kiểm tra" (no tone marks needed); answer( text ) -> verdict
-function typedForm( box, after, answer, settle ) {
+function typedForm( box, after, answer, settle, exam = false ) {
   const form = el( 'form', 'rv-form' );
   const input = el( 'input', 'rv-input' );
   input.type = 'text';
@@ -35,7 +35,7 @@ function typedForm( box, after, answer, settle ) {
   input.setAttribute( 'autocapitalize', 'off' );
   input.spellcheck = false;
   input.setAttribute( 'aria-label', t( 'q_type_answer' ) );
-  const check = btn( t( 'q_check' ), 'rv-btn rv-check' );
+  const check = btn( t( exam ? 'exam_answer' : 'q_check' ), 'rv-btn rv-check' );
   check.type = 'submit';
   form.append( input, check );
   form.addEventListener( 'submit', ( e ) => {
@@ -108,7 +108,10 @@ export function storageLine() {
   return p;
 }
 
-// One question. ctx: { engine, answer( resp ) -> verdict, onNext(), last, counter }
+// One question. ctx: { engine, answer( resp ) -> verdict, onNext(), last, counter, exam }
+// exam (the mock exam): no hint and no answer until the end. A reveal is marked without its answer,
+// a fill has no "Show answer", a pick is only marked as chosen, a tap paints nothing; each answer
+// gets "Answer recorded" instead of right or wrong; "Skip" leaves a question unanswered.
 export function questionView( view, ctx ) {
   const { engine } = ctx;
   const box = el( 'div', 'rv-q' );
@@ -118,12 +121,28 @@ export function questionView( view, ctx ) {
   const after = el( 'div', 'rv-after' );
   const next = btn( t( 'review_next' ), 'rv-primary rv-next', () => ctx.onNext() );
   next.hidden = true;
+  const exam = !! ctx.exam;
   const verdictLine = ( ok ) => {
+    if ( exam ) {
+      const r = el( 'p', 'rv-recorded', t( 'exam_recorded' ) );
+      r.setAttribute( 'role', 'status' );
+      return r;
+    }
     const p = el( 'p', 'rv-verdict ' + ( ok ? 'ok' : 'no' ), t( ok ? 'q_right' : 'q_wrong' ) );
     p.setAttribute( 'role', 'status' );
     return p;
   };
-  const finish = () => { next.hidden = false; next.focus( { preventScroll: true } ); };
+  const skip = exam ? btn( t( 'exam_skip' ), 'rv-btn rv-skip', () => ctx.onNext() ) : null;
+  const finish = () => { next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
+  // in the exam a pick shows only which one she chose
+  const marked = ( list, v, key ) => {
+    for ( const x of list.children ) {
+      x.disabled = true;
+      if ( exam ) { if ( x.dataset.key === key ) x.classList.add( 'chosen' ); continue; }
+      if ( v.right.includes( x.dataset.key ) ) x.classList.add( 'right' );
+      else if ( x.dataset.key === key ) x.classList.add( 'wrong' );
+    }
+  };
 
   if ( view.kind === 'reveal' ) {
     const identity = view.template === 'identity';
@@ -138,6 +157,7 @@ export function questionView( view, ctx ) {
       if ( ! v.valid ) return;
       for ( const b of marks.children ) b.disabled = true;
       marks.querySelector( '[data-mark="' + m + '"]' ).classList.add( 'chosen' );
+      if ( exam ) after.append( verdictLine( v.ok ) );
       finish();
     };
     const yes = btn( t( 'q_remembered' ), 'rv-btn', () => mark( 'remembered' ) );
@@ -145,7 +165,9 @@ export function questionView( view, ctx ) {
     const no = btn( t( 'q_not_yet' ), 'rv-btn', () => mark( 'not_yet' ) );
     no.dataset.mark = 'not_yet';
     marks.append( yes, no );
-    if ( identity ) {
+    if ( exam ) {
+      box.append( marks );
+    } else if ( identity ) {
       box.append( back, marks );
     } else {
       // the answer is hidden until she asks for it
@@ -161,12 +183,9 @@ export function questionView( view, ctx ) {
       const b = btn( nameOf( o.names ) || o.key, 'rv-option', () => {
         const v = ctx.answer( { pick: o.key } );
         if ( ! v.valid ) return;
-        for ( const x of list.children ) {
-          x.disabled = true;
-          if ( v.right.includes( x.dataset.key ) ) x.classList.add( 'right' );
-          else if ( x.dataset.key === o.key ) x.classList.add( 'wrong' );
-        }
+        marked( list, v, o.key );
         after.append( verdictLine( v.ok ) );
+        if ( exam ) { finish(); return; }
         const right = ( v.why || [] ).find( ( w ) => v.right.includes( w.key ) );
         const rightText = right && ( textOf( right.whyText ) || factText( engine, right.fact ) );
         if ( rightText ) after.append( el( 'p', 'rv-fact', rightText ) );
@@ -194,23 +213,20 @@ export function questionView( view, ctx ) {
     box.append( el( 'p', 'rv-prompt', view.prompt ? t( view.prompt ) : '' ) );
     const settle = ( v, list ) => {
       after.append( verdictLine( v.ok ) );
+      if ( exam ) { finish(); return; }
       const names = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).filter( Boolean );
       if ( names.length ) after.append( el( 'p', 'rv-answer', names.join( ', ' ) ) );
       finish();
     };
     if ( view.typed || ! view.options ) {
-      typedForm( box, after, ( text ) => ctx.answer( { typed: text } ), settle );
+      typedForm( box, after, ( text ) => ctx.answer( { typed: text } ), settle, exam );
     } else {
       const list = el( 'div', 'rv-options' );
       for ( const o of view.options ) {
         const b = btn( nameOf( o.names ) || o.key, 'rv-option', () => {
           const v = ctx.answer( { pick: o.key } );
           if ( ! v.valid ) return;
-          for ( const x of list.children ) {
-            x.disabled = true;
-            if ( v.right.includes( x.dataset.key ) ) x.classList.add( 'right' );
-            else if ( x.dataset.key === o.key ) x.classList.add( 'wrong' );
-          }
+          marked( list, v, o.key );
           settle( v );
         } );
         b.dataset.key = o.key;
@@ -228,6 +244,7 @@ export function questionView( view, ctx ) {
       if ( ! v.valid ) return false;
       hint.remove();
       after.append( verdictLine( v.ok ) );
+      if ( exam ) { finish(); return true; }
       if ( ! v.ok && v.touched ) after.append( el( 'p', 'rv-fact', fill( t( 'q_touched' ), { name: nameOf( engine.names( v.touched ) ) || v.touched } ) ) );
       ctx.onRight && ctx.onRight();
       finish();
@@ -246,13 +263,14 @@ export function questionView( view, ctx ) {
     input.setAttribute( 'autocapitalize', 'off' );
     input.spellcheck = false;
     input.setAttribute( 'aria-label', t( 'q_type_answer' ) );
-    const check = btn( t( 'q_check' ), 'rv-btn rv-check' );
+    const check = btn( t( exam ? 'exam_answer' : 'q_check' ), 'rv-btn rv-check' );
     check.type = 'submit';
     const show = btn( t( 'q_show_answer' ), 'rv-btn rv-show' );
     form.append( input, check );
     const settle = ( v ) => {
       input.disabled = check.disabled = show.disabled = true;
       after.append( verdictLine( v.ok ) );
+      if ( exam ) { finish(); return; }
       const names = ( v.right || [] ).map( ( k ) => ( view.template === 'number' ? k : nameOf( engine.names( k ) ) || k ) ).filter( Boolean );
       if ( names.length ) after.append( el( 'p', 'rv-answer', names.join( ', ' ) ) );
       finish();
@@ -264,8 +282,10 @@ export function questionView( view, ctx ) {
       if ( v.valid ) settle( v );
     } );
     show.addEventListener( 'click', () => { const v = ctx.answer( { show: true } ); if ( v.valid ) settle( v ); } );
-    box.append( form, show );
+    box.append( form );
+    if ( ! exam ) box.append( show );
   }
+  if ( skip ) box.append( skip );
   box.append( after, next );
   return box;
 }

@@ -19,6 +19,8 @@ The Review button in the top bar opens a panel of questions on the bones and lan
 
 During a question the asked part is shown even if it was hidden, and the spread is off. When the panel closes, the hidden parts, the spread, the selection and the camera come back as they were. Core asks only the main landmarks; Full detail asks them all. Progress is stored in the browser's own storage on this device (IndexedDB) and nothing is sent anywhere.
 
+The start page of the panel also offers a timed mock exam (Thi thử) of 20, 40 or 60 questions, mixing every kind, one question per item, with 45 seconds a question (15, 30 or 45 minutes). No answer or right-or-wrong is shown until the end; Skip leaves a question unanswered, and Hand in (tapped twice) or the end of the time finishes it. The end shows the score and every miss or unanswered question with its answer. Answers are stored like review answers, so a miss comes back in the daily review; a skipped question stores nothing.
+
 ## Skull controls
 
 - **Top bar:** the views (Front, Back, Right, Left, Top, Below, Reset), the Display menu

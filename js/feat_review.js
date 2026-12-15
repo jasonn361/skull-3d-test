@@ -2,12 +2,14 @@
 // feature: prepareFeature( section ) returns mount( app, host ). The questions file is asked for
 // after the first frame; her progress store is the one the notes opened (app.notes.store), taken
 // in the background, never awaited inside mount (notesReady waits for the features: a deadlock).
-import { getLang, t } from './i18n.js';
+import { fill, getLang, t } from './i18n.js';
 import { $ } from './ui.js';
 import { openStore } from './store.js';
 import { ASK_KINDS, makeReview } from './progress.js';
 import { btn, doneLine, el, questionView, startPage, storageLine } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
+import { Sequence } from './questions.js';
+import { EXAM_COUNTS, SECONDS_PER_QUESTION, clock, examBlock, examHead, examResult, pickExam } from './exam.js';
 
 // the asked landmark in one strong colour, clear on the light bone whatever its own palette colour
 const ASKED_COLOUR = '#ff5a1f';
@@ -41,14 +43,16 @@ class ReviewFeature {
     this.saved = this.readSettings();
     this.model = new ReviewModel( app, host );   // the model during the review (pass 4)
     this.pendingTap = null;   // the open "tap it" question's answer function
+    this.exam = null;         // the running mock exam: { ends, rows, timer }
     this.ready = this.start();
   }
 
   readSettings() {
     try {
       const d = JSON.parse( localStorage.getItem( SETTINGS_KEY( this.section ) ) || 'null' );
-      return { mode: d && d.mode === 'detail' ? 'detail' : 'names', landmarks: d && d.landmarks === 'all' ? 'all' : 'core', typeName: !! ( d && d.typeName === true ) };
-    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false }; }
+      return { mode: d && d.mode === 'detail' ? 'detail' : 'names', landmarks: d && d.landmarks === 'all' ? 'all' : 'core', typeName: !! ( d && d.typeName === true ),
+        examCount: d && EXAM_COUNTS.includes( d.examCount ) ? d.examCount : EXAM_COUNTS[ 0 ] };
+    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ] }; }
   }
   writeSettings() {
     try { localStorage.setItem( SETTINGS_KEY( this.section ), JSON.stringify( this.saved ) ); } catch ( e ) { /* private mode: the switch still works this visit */ }
@@ -160,13 +164,14 @@ class ReviewFeature {
     try { await this.store.flush(); } catch ( e ) { /* the store retries by itself */ }
     this.dot.hidden = ! has();
     // another tab's answers are read by the flush: the start page shows the plan as it is now
-    if ( this.open && ! this.seq ) this.renderStart();
+    // (only on the start page: the end page and the exam's result stay)
+    if ( this.open && ! this.seq && ! this.result && this.body.querySelector( '.rv-start' ) ) this.renderStart();
     this.button.setAttribute( 'aria-label', t( 'review_button' ) + ( this.dot.hidden ? '' : ': ' + t( 'review_due' ) ) );
   }
 
   afterLoad() {
     this.refreshDot();
-    if ( this.open && ! this.seq ) this.renderStart();
+    if ( this.open && ! this.seq && ! this.result ) this.renderStart();
     this.syncStorageLine();
   }
 
@@ -182,12 +187,14 @@ class ReviewFeature {
     this.seq = null;
     this.renderStart();
     // kept events are written and another tab's answers read; the page never waits for it (note 6)
-    this.store.flush().then( () => { if ( this.open && ! this.seq ) this.renderStart(); this.refreshDot(); }, () => {} );
+    this.store.flush().then( () => { if ( this.open && ! this.seq && ! this.result ) this.renderStart(); this.refreshDot(); }, () => {} );
   }
 
   close() {
     if ( ! this.open ) return;
     this.open = false;
+    this.stopExam();
+    this.result = null;
     this.seq = null;
     this.panel.hidden = true;
     document.body.classList.remove( 'reviewing' );
@@ -201,6 +208,7 @@ class ReviewFeature {
   }
 
   renderStart() {
+    this.result = null;
     this.unmark();
     let plan = null;
     try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
@@ -213,10 +221,72 @@ class ReviewFeature {
       onLandmarks: ( d ) => { if ( d === this.landmarks() ) return; this.saved.landmarks = d; this.writeSettings(); this.useStore( this.store ); this.renderStart(); },
       onStart: () => this.begin(),
     } ) );
+    // the mock exam, below the daily review
+    this.body.append( examBlock( {
+      count: this.saved.examCount,
+      onCount: ( c ) => { this.saved.examCount = c; this.writeSettings(); this.renderStart(); },
+      onStart: () => this.beginExam(),
+      disabled: ! this.engine || ! this.engine.q.size,
+    } ) );
     this.syncStorageLine();
   }
 
+  // ---- the mock exam (exam.js) ----
+  beginExam( n = this.saved.examCount ) {
+    const steps = pickExam( this.engine, n );
+    if ( ! steps.length ) return;
+    this.stopExam();
+    this.seq = new Sequence( this.runner, 'exam', steps, {} );
+    this.exam = { ends: Date.now() + steps.length * SECONDS_PER_QUESTION * 1000, rows: [], timer: 0 };
+    this.exam.timer = setInterval( () => this.tickExam(), 1000 );
+    this.showCurrent();
+  }
+  showResult() {
+    const r = this.result;
+    this.body.replaceChildren( examResult( {
+      engine: this.engine, rows: r.rows, timeUp: r.timeUp,
+      onAgain: () => { this.result = null; this.beginExam(); },
+      onBack: () => this.renderStart(),
+    } ) );
+  }
+  tickExam() {
+    const x = this.exam;
+    if ( ! x ) return;
+    const left = x.ends - Date.now();
+    const c = document.getElementById( 'exam-clock' );
+    if ( c ) c.textContent = fill( t( 'exam_left' ), { time: clock( left ) } );
+    if ( left <= 0 ) this.finishExam( true );
+  }
+  stopExam() {
+    if ( this.exam ) clearInterval( this.exam.timer );
+    this.exam = null;
+  }
+  // the end: every question asked so far, answered or not, then the ones never reached
+  finishExam( timeUp ) {
+    const x = this.exam, seq = this.seq;
+    if ( ! x || ! seq ) return;
+    const rows = x.rows.slice();
+    const seen = new Set( rows.map( ( r ) => r.index ) );
+    const cur = seq.current();
+    if ( cur && ! seen.has( cur.index ) ) { rows.push( { index: cur.index, view: cur, verdict: null } ); seen.add( cur.index ); }
+    for ( let i = 0; i < seq.steps.length; i ++ ) {
+      if ( seen.has( i ) ) continue;
+      const st = seq.steps[ i ];
+      rows.push( { index: i, view: this.engine.view( st.q, { typeName: this.runner.typeName, day: this.runner.today() } ), verdict: null } );
+    }
+    rows.sort( ( a, b ) => a.index - b.index );
+    this.stopExam();
+    this.seq = null;
+    this.unmark();
+    this.result = { rows, timeUp };
+    this.showResult();
+    this.body.scrollTop = 0;
+    this.syncStorageLine();
+    this.refreshDot();
+  }
+
   begin() {
+    this.result = null;
     this.seq = this.runner.review();
     this.showCurrent();
   }
@@ -224,17 +294,27 @@ class ReviewFeature {
   showCurrent() {
     const seq = this.seq;
     const view = seq && seq.current();
-    if ( ! view ) { this.end(); return; }
+    const exam = this.exam && seq && seq.src === 'exam' ? this.exam : null;
+    if ( ! view ) { if ( exam ) this.finishExam( false ); else this.end(); return; }
     const node = questionView( view, {
       engine: this.engine,
       titleOf: ( v ) => this.content.cards.get( v.item )?.names || null,
       counter: ( view.index + 1 ) + ' / ' + view.total,
-      answer: ( resp ) => this.answer( seq, resp ),
-      onNext: () => { seq.next(); this.showCurrent(); },
-      onRight: () => this.showRight( view ),
+      exam: !! exam,
+      answer: ( resp ) => {
+        const v = this.answer( seq, resp );
+        if ( exam && v.valid && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: v } );
+        return v;
+      },
+      onNext: () => {
+        if ( exam && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: null } );
+        seq.next(); this.showCurrent();
+      },
+      onRight: exam ? null : () => this.showRight( view ),
     } );
     this.unmark();
-    this.body.replaceChildren( node );
+    if ( exam ) this.body.replaceChildren( examHead( { left: exam.ends - Date.now(), onFinish: () => this.finishExam( false ) } ), node );
+    else this.body.replaceChildren( node );
     this.body.scrollTop = 0;
     this.mark( view );
     this.waitTap( node );
@@ -310,6 +390,10 @@ class ReviewFeature {
   mark( view ) {
     const m = view && view.mark;
     if ( ! m ) return;
+    // the mock exam gives no hint: the model shows the asked part only when the question is the
+    // part itself (name it, tap it, "which is this?"); a fill or a question about a part would
+    // show its answer
+    if ( this.open && this.exam && this.seq && this.seq.src === 'exam' && ! ( view.kind === 'name_it' || view.kind === 'point_it' || view.template === 'identity' ) ) { this.model.deselect(); return; }
     const parts = ( m.parts || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
     if ( ! parts.length ) return;
     // pass 4: a "tap it" question shows the part bare; a bone or group asked by name is tinted
@@ -467,7 +551,7 @@ class ReviewFeature {
     this.panel.querySelector( '.rv-x' )?.setAttribute( 'aria-label', t( 'close' ) );
     this.button.setAttribute( 'aria-label', t( 'review_button' ) + ( this.dot.hidden ? '' : ': ' + t( 'review_due' ) ) );
     if ( ! this.open ) return;
-    if ( ! this.seq ) { if ( this.body.querySelector( '.rv-end' ) ) this.end(); else this.renderStart(); return; }
+    if ( ! this.seq ) { if ( this.result ) this.showResult(); else if ( this.body.querySelector( '.rv-end' ) ) this.end(); else this.renderStart(); return; }
     if ( ! ( this.seq._cur && this.seq._cur.verdict ) ) this.showCurrent();
   }
 }

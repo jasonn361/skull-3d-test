@@ -270,6 +270,101 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: the progress store was left as it was', f.store === original && app.notes.store === original );
   await pass4( app, f, original, { check, stage, out: res } );
   check( 'review: the progress store was left as it was after pass 4', f.store === original && app.notes.store === original );
+  await passExam( app, f, original, { check, stage, out: res } );
+  check( 'review: the progress store was left as it was after the mock exam', f.store === original && app.notes.store === original );
+}
+
+// ---- the mock exam (exam.js): every kind mixed, no answer shown, answers stored as 'exam',
+// a score and the misses at the end, the time limit ----
+async function passExam( app, f, original, { check, stage, out } ) {
+  stage( 'review: the mock exam' );
+  const res = out.exam = {};
+  const c = clock();
+  const P = '#review-panel ';
+  const mem = await openStore( { backend: 'memory', now: c.now } );
+  f.useStore( mem, { now: c.now } );
+  try {
+    if ( ! f.open ) f.openPanel();
+    f.renderStart();
+    const startBtn = document.getElementById( 'exam-start' );
+    check( 'exam: the start page offers the mock exam (20, 40 or 60 questions)', !! startBtn && ! startBtn.disabled && document.querySelectorAll( P + '.rv-exam [data-count]' ).length === 3 );
+    click( startBtn );
+    await wait( 50 );
+    const kinds = {};
+    for ( const st of f.seq.steps ) kinds[ st.q.kind ] = ( kinds[ st.q.kind ] || 0 ) + 1;
+    const items = new Set( f.seq.steps.map( ( st ) => st.id ) );
+    res.kinds = kinds;
+    check( 'exam: 20 questions, all five kinds, never two on one item', f.seq.total === 20 && Object.keys( kinds ).length === 5 && items.size === 20, JSON.stringify( kinds ) );
+    check( 'exam: the time left shows (15 minutes for 20)', /1[45]:\d\d/.test( document.getElementById( 'exam-clock' )?.textContent || '' ), document.getElementById( 'exam-clock' )?.textContent );
+    let leaks = [], answered = 0, skipped = 0;
+    for ( let i = 0; i < 25 && f.seq; i ++ ) {
+      const q = document.querySelector( P + '.rv-q' );
+      if ( ! q ) break;
+      const k = q.dataset.kind;
+      if ( i % 5 === 4 ) { click( q.querySelector( '.rv-skip' ) ); skipped ++; await wait( 20 ); continue; }
+      if ( k === 'reveal' ) {
+        if ( q.querySelector( '.rv-show' ) || q.querySelector( '.rv-fact' ) ) leaks.push( 'reveal shows its answer' );
+        click( q.querySelector( '[data-mark="not_yet"]' ) );
+      } else if ( k === 'mcq' || k === 'name_it' ) {
+        const o = q.querySelector( '.rv-option' );
+        if ( o ) click( o ); else { q.querySelector( '.rv-input' ).value = 'x'; q.querySelector( '.rv-form' ).requestSubmit(); }
+      } else if ( k === 'fill' ) {
+        if ( q.querySelector( '.rv-show' ) ) leaks.push( 'fill has Show answer' );
+        q.querySelector( '.rv-input' ).value = 'abc'; q.querySelector( '.rv-form' ).requestSubmit();
+      } else if ( k === 'point_it' ) {
+        q.tapAnswer( { part: 'none', landmark: null, dist: null, anchor: null, area: null } );
+      }
+      if ( k !== 'name_it' && k !== 'point_it' && f.engine.question( q.dataset.qid )?.template !== 'identity' && ( app.landmarks.relationPaint?.review || app.viewer.selected ) ) leaks.push( k + ' marks its part on the model' );
+      answered ++;
+      await wait( 20 );
+      if ( q.querySelector( '.rv-verdict, .rv-answer, .rv-why, .rv-fact, .right, .wrong' ) ) leaks.push( k + ' shows right or wrong' );
+      if ( ! q.querySelector( '.rv-recorded' ) ) leaks.push( k + ' has no "recorded" line' );
+      const n = q.querySelector( '.rv-next' );
+      if ( n.hidden ) { leaks.push( k + ' stuck' ); break; }
+      click( n );
+      await wait( 20 );
+    }
+    res.leaks = leaks;
+    check( 'exam: no answer, verdict or hint is shown while it runs; each answer says it was recorded', ! leaks.length, JSON.stringify( leaks ) );
+    const result = document.getElementById( 'exam-result' );
+    const score = document.getElementById( 'exam-score' )?.textContent || '';
+    const rows = result ? result.querySelectorAll( '.rv-misses li' ).length : 0;
+    const right = Number( ( score.match( /\d+/ ) || [ - 1 ] )[ 0 ] );
+    res.end = { score, rows, answered, skipped };
+    check( 'exam: at the end a score and the list of misses and unanswered questions', !! result && rows === 20 - right && result.querySelectorAll( '.rv-misses li.skipped' ).length === skipped, JSON.stringify( res.end ) );
+    const srcs = {};
+    for ( const r of mem.all() ) for ( const e of r.events || [] ) srcs[ e.src ] = ( srcs[ e.src ] || 0 ) + 1;
+    check( 'exam: each answer is stored with src exam, a skipped question stores nothing', srcs.exam === answered && Object.keys( srcs ).length === 1, JSON.stringify( srcs ) );
+    // the result stays up when the store is flushed or the dot refreshed
+    await f.refreshDot();
+    check( 'exam: the result stays on the panel after the dot refreshes', !! document.getElementById( 'exam-result' ) );
+    // the daily review's end page stays too (it was replaced by the start page after the flush)
+    f.end();
+    await f.refreshDot();
+    check( 'review: the end page stays after the dot refreshes', !! f.body.querySelector( '.rv-end' ) );
+    f.renderStart();
+    const backStart = document.getElementById( 'exam-start' );
+    click( backStart );
+    await wait( 30 );
+    f.finishExam( false );
+    await wait( 30 );
+    // the time limit: a new exam whose time is over hands itself in
+    click( document.getElementById( 'exam-again' ) );
+    await wait( 30 );
+    f.exam.ends = Date.now() - 1;
+    f.tickExam();
+    await wait( 30 );
+    const up = document.getElementById( 'exam-result' );
+    check( 'exam: when the time is over it hands itself in, every question listed as unanswered', !! up && up.querySelectorAll( '.rv-misses li.skipped' ).length === 20 && ! f.exam, up && up.textContent.slice( 0, 60 ) );
+    // closing the panel mid-exam stops its clock
+    click( document.getElementById( 'exam-again' ) );
+    await wait( 30 );
+    f.close();
+    check( 'exam: closing the panel stops the exam', ! f.exam && ! f.seq );
+  } finally {
+    if ( f.open ) f.close();
+    f.useStore( original );
+  }
 }
 
 // ---- pass 4: name it and tap it on the model, and the view put back ----
