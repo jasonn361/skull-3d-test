@@ -1,5 +1,5 @@
-// The first-run install hint card (brief 04 Part B). Built, and OFF until
-// the owner answers Q3 (the hint card now, or with 3b): HINT_ON is the one switch.
+// The first-run install hint card (brief 04 Part B). ON since 2026-12-15 (the owner's
+// answer to Q3: live now, never when opened from the Home Screen icon): HINT_ON is the one switch.
 // - Only in a browser tab: never when opened from the Home Screen icon or as an installed app.
 // - At most once a day; after "Đã hiểu" (or a tap on the guide link) never again on this device.
 //   Stored in localStorage as `install_hint`: { ok: true } once dismissed, else { day: 'YYYY-MM-DD' }.
@@ -11,7 +11,7 @@
 import { t, getLang } from './i18n.js';
 import { deviceHint, isStandalone } from './store.js';
 
-export const HINT_ON = false;
+export const HINT_ON = true;
 const KEY = 'install_hint';
 const DELAY_MS = 4000;
 
