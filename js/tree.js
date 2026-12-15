@@ -516,6 +516,8 @@ export class PartsTree {
       this._applyOpen();
       if ( sel ) this.scrollTo( sel );
     }
+    // the search in the other regions (region_picker.js OtherRegions) follows every new text
+    this.o.onFilter?.( text, n );
     return n;
   }
 

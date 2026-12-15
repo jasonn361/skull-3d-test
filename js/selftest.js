@@ -3080,6 +3080,8 @@ export async function runSelfTest( app ) {
   async function sectionCases() {
     const hooks = { check, stage, out, readFrame };
     await runSectionCases( app, hooks );
+    // brief 06 B4: the region picker, the Region line, the layer buttons, the search in other regions
+    await ( await import( './cases_regions.js' ) ).runCases( app, hooks );
     for ( const url of app.section.caseModules || [] ) {
       const { runCases } = await import( url );
       await runCases( app, hooks );

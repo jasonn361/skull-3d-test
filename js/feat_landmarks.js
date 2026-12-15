@@ -154,7 +154,9 @@ class LandmarkFeature {
       this.sync();
     } );
 
-    const target = params.get( 'select' );
+    // select= names an entry, or a card (a part found from another region: index.json holds card ids)
+    const asked = params.get( 'select' );
+    const target = this.byId.has( asked ) ? asked : this.byCard.get( asked )?.[ 0 ]?.id || asked;
     if ( ! this.select( target, { source: 'url', ms: 0 } ) && params.get( 'tab' ) === 'landmarks' ) {
       this.card.showTab( 'landmarks' );
     }

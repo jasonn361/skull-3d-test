@@ -285,6 +285,20 @@ const SECTION_TEXT = {
   rel_legend_origin: {"vi": "nguyên ủy", "en": "origin"},
   rel_legend_joins: {"vi": "xương khớp với {name}", "en": "bones that join the {name}"},
   rel_other_side: {"vi": "{name} bên kia", "en": "the other {name}"},
+  // the region picker, the region line and layer buttons of the Parts panel, search in other regions
+  // (brief 06 B4, approved 2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
+  picker_title: {"vi": "Chọn vùng", "en": "Choose a region"},
+  picker_hint: {"vi": "Chạm vào hình hoặc chọn trong danh sách", "en": "Tap the figure or choose from the list"},
+  picker_soon: {"vi": "Sắp có", "en": "Coming soon"},
+  picker_male: {"vi": "Mô hình là cơ thể nam. Mô hình nữ sẽ có sau.", "en": "This model is a male body. A female model will come later."},
+  picker_soon_said: {"vi": "{name}: sắp có", "en": "{name}: coming soon"},
+  picker_current: {"vi": "đang mở", "en": "open now"},
+  picker_group_head: {"vi": "Đầu", "en": "Head"},
+  picker_group_trunk: {"vi": "Thân", "en": "Trunk"},
+  picker_group_limbs: {"vi": "Chi", "en": "Limbs"},
+  picker_region: {"vi": "Vùng", "en": "Region"},
+  picker_layers: {"vi": "Lớp", "en": "Layers"},
+  picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
   // ---- stage 3a (her notes): copied by script from stage3a_strings.json, never by hand
   tab_notes: {"vi": "Ghi chú", "en": "Notes"},
   note_placeholder: {"vi": "Gõ ghi chú về phần này", "en": "Type your note on this part"},

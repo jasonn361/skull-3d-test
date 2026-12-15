@@ -10,8 +10,9 @@
 // that closed the menu. Pointers are not matched by id. One exception: a press on the corner's
 // credits link closes the menu and lets the link work.
 export class DisplayMenu {
-  constructor( { button, menu, credits, onChange, align = 'right' } ) {
+  constructor( { button, menu, credits, onChange, align = 'right', maxWidth = 320 } ) {
     this.button = button;
+    this.maxWidth = maxWidth; // the region picker is wider (600)
     this.menu = menu;
     this.align = align;
     this.credits = credits; // the corner's credits link
@@ -47,12 +48,12 @@ export class DisplayMenu {
     this.onChange?.( false );
   }
 
-  // under the button, right-aligned to it, at most 320 px wide, never off screen
+  // under the button, right-aligned to it (or left-aligned), at most 320 px wide (or maxWidth), never off screen
   place() {
     const app = this.menu.offsetParent || document.documentElement;
     const ar = app.getBoundingClientRect(), br = this.button.getBoundingClientRect();
     const W = ar.width, H = ar.height;
-    const w = Math.min( 320, W - 16 );
+    const w = Math.min( this.maxWidth, W - 16 );
     let right = this.align === 'left' ? W - ( br.left - ar.left ) - w : W - ( br.right - ar.left );
     right = Math.max( 8, Math.min( right, W - 8 - w ) );
     const top = br.bottom - ar.top + 8;

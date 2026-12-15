@@ -9,7 +9,8 @@ import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guar
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
-import { SECTIONS, chooseSection } from './sections.js';
+import { SECTIONS, REGISTRY, chooseSection } from './sections.js';
+import { RegionPicker, LayerChips, OtherRegions, layerOf } from './region_picker.js';
 import { loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 
@@ -166,6 +167,8 @@ let manifest, viewer, governor;
 let tree, menu, sectionMenu, sectionCard, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
 let railArrows = null; // the spread's arrows (js/rails.js)
 let treeLayers = null; // content/layers.json: null = not asked for, undefined = on its way
+let layersLoad = null; // its promise (the tree's layer headings, the picker's and the layer buttons' names)
+let picker, chips, others; // the region picker, the layer buttons, the search in other regions (region_picker.js)
 let treeBuilds = 0; // how many times its rows were built (the self-test reads it: once on a plain visit)
 const results = [];
 const featureHandles = [];
@@ -285,6 +288,7 @@ async function start() {
   const tipsReady = contentReady;
   const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
     setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
+    switchSection, regions: () => ( { picker, chips, others } ),
     topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
     get savedSettings() { return savedSettings; },
@@ -719,24 +723,24 @@ function applyTheme() { document.documentElement.setAttribute( 'data-theme', sta
 
 // ---- controls ----
 function wireSectionControls() {
-  const button = $( 'section-btn' ), list = $( 'section-list' ), switcher = $( 'section-seg' );
-  sectionMenu = new DisplayMenu( { button, menu: list, credits: $( 'credits-link' ), align: 'left',
-    onChange: ( open ) => { if ( open ) menu.close(); } } );
-  for ( const entry of SECTIONS ) {
-    for ( const parent of [ list, switcher ] ) {
-      const item = document.createElement( 'button' );
-      item.type = 'button';
-      item.dataset.t = entry.labelKey;
-      item.textContent = t( entry.labelKey );
-      if ( parent === list ) {
-        item.className = 'menu-link';
-        if ( entry === section ) item.setAttribute( 'aria-current', 'true' );
-      } else item.setAttribute( 'aria-pressed', String( entry === section ) );
-      item.addEventListener( 'click', () => switchSection( entry ) );
-      parent.append( item );
-    }
-  }
-  $( 'body-switch' ).hidden = SECTIONS.length < 2;
+  const button = $( 'section-btn' ), list = $( 'section-list' ), row = $( 'region-row' );
+  // the region picker (brief 06 B4): every region of the registry, the coming ones faint
+  sectionMenu = new DisplayMenu( { button, menu: list, credits: $( 'credits-link' ), align: 'left', maxWidth: 600,
+    onChange: ( open ) => {
+      row.setAttribute( 'aria-expanded', String( open ) );
+      if ( open ) { menu.close(); loadLayers(); } else picker?.unsay();
+    } } );
+  picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName,
+    onPick: ( region ) => { const entry = SECTIONS.find( ( e ) => e.id === region.id ); if ( entry ) switchSection( entry ); },
+    onClose: () => sectionMenu.close() } );
+  // the "Region" line of the Parts panel opens the same picker
+  row.querySelector( '.region-row-v' ).textContent = t( section.labelKey );
+  row.hidden = REGISTRY.regions.length < 2;
+  row.addEventListener( 'click', () => sectionMenu.toggle() );
+  // the search also lists parts of the other ready regions; a tap switches there and opens the part
+  others = new OtherRegions( { box: $( 'parts-other' ), none: $( 'parts-none' ), drawer: $( 'parts-drawer' ), current: section.id,
+    regions: REGISTRY.regions, onGo: ( region, id ) => { const entry = SECTIONS.find( ( e ) => e.id === region.id ); if ( entry ) switchSection( entry, id ); } } );
+  wireLayerChips();
   $( 'ghost-row' ).hidden = ! section.ghost;
   $( 'crude-row' ).hidden = $( 'depth-row' ).hidden = ! section.cardsUrl;
   // the reload button and row are wired in wireControls (07.14's own, kept at the merge)
@@ -764,8 +768,10 @@ function fitTitle() {
 
 // The address of the other section: the section and the language, and what the student has open
 // (the Parts panel and its search text, the card's sheet height), so the new page opens the same.
-function switchUrl( entry ) {
+function switchUrl( entry, select = null ) {
   const p = { section: entry.id, lang: state.lang };
+  // a part found in another region (the search's "In other regions"): the new page opens it
+  if ( select ) p.select = select;
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
@@ -780,20 +786,45 @@ function switchUrl( entry ) {
 
 const reducedMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
 
-function switchSection( entry ) {
+function switchSection( entry, select = null ) {
   sectionMenu.close();
   if ( entry === section ) return;
-  if ( window.skullApp?.notes?.holdsUnsaved( () => switchSection( entry ) ) ) return;
+  if ( window.skullApp?.notes?.holdsUnsaved( () => switchSection( entry, select ) ) ) return;
   state.section = entry.id;
   save( 'section' );
-  const href = switchUrl( entry );
+  const href = switchUrl( entry, select );
+  // the self-test sets skullApp.navigate to see the address without leaving the page
+  const go = ( url ) => ( window.skullApp?.navigate ? window.skullApp.navigate( url ) : location.assign( url ) );
   // a cover over the page (the app's own background and the new section's name) before the old
   // page goes; the new page paints the same cover at once (index.html) until its first frame
   const cover = window.__skull?.cover;
-  if ( ! cover ) { location.assign( href ); return; }
+  if ( ! cover ) { go( href ); return; }
   const fade = ! reducedMotion();
   cover.show( t( entry.labelKey ), fade, true );
-  setTimeout( () => location.assign( href ), fade ? 140 : 0 );
+  setTimeout( () => go( href ), fade ? 140 : 0 );
+}
+
+// content/layers.json, once: the names of the layers (tree headings, picker rows, layer buttons)
+function loadLayers() {
+  if ( ! layersLoad ) {
+    treeLayers = undefined;
+    layersLoad = fetch( section.layersUrl || 'content/layers.json', { cache: 'no-cache' } )
+      .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
+      .then( ( d ) => { treeLayers = Array.isArray( d?.layers ) ? d.layers : []; } )
+      .catch( ( e ) => { console.warn( 'layer names not loaded:', e && e.message ); treeLayers = []; } )
+      .then( () => { refreshTree(); picker?.refresh(); chips?.sync(); } );
+  }
+  return layersLoad;
+}
+const layerName = ( id ) => nameOf( ( Array.isArray( treeLayers ) ? treeLayers : [] ).find( ( l ) => l.id === id ) );
+
+// The layer buttons (two layers or more in the region): hide or show a whole layer, as its eyes do
+function wireLayerChips() {
+  const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
+  chips = new LayerChips( { box: $( 'layer-chips' ), layers: section.layers, parts: partsOf, layerName,
+    isHidden: ( id ) => !! viewer?.parts.get( id )?.hidden,
+    setHidden: ( ids, hidden ) => { if ( viewer ) { blurSearch(); eyeTap( ids, hidden ); } } } );
+  if ( chips.shown ) loadLayers();
 }
 
 // The cover goes once the first frame is drawn (and the Parts tree, when the drawer is to be open).
@@ -902,6 +933,9 @@ function wireControls() {
     }
     setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
     refreshTree();
+    picker?.refresh();
+    $( 'region-row' ).querySelector( '.region-row-v' ).textContent = t( section.labelKey );
+    if ( others?.hits.length ) others.update( $( 'parts-search' ).value );
     syncDrawerLabel();
     onSelect( viewer.selected, true );
     refreshSpeedFacts();
@@ -1078,6 +1112,7 @@ function buildTree( data ) {
       onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
       content: () => sectionCard?.content, depth: () => state.depth, onCard: openGroupCard, layers: () => treeLayers,
       hasNotes: ( id ) => !! window.skullApp?.notes?.hasNotes( id ),
+      onFilter: ( text ) => others?.update( text ),
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       } } );
@@ -1086,13 +1121,7 @@ function buildTree( data ) {
   tree.build( checked, Array.isArray( saved ) ? saved.slice() : [] );
   treeBuilds ++;
   // the layer headings' names: asked for only when a region shows two layers or more
-  if ( treeLayers === null && [ ...tree.groups.values() ].some( ( g ) => g.node.kind === 'layer' ) ) {
-    treeLayers = undefined;
-    fetch( section.layersUrl || 'content/layers.json', { cache: 'no-cache' } )
-      .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
-      .then( ( d ) => { treeLayers = Array.isArray( d?.layers ) ? d.layers : []; refreshTree(); } )
-      .catch( ( e ) => { console.warn( 'layer names not loaded:', e && e.message ); treeLayers = []; } );
-  }
+  if ( treeLayers === null && [ ...tree.groups.values() ].some( ( g ) => g.node.kind === 'layer' ) ) loadLayers();
   if ( viewer?.selected ) tree.reveal( viewer.selected, drawerOpen() );
   refreshTree();
   return tree.data;
@@ -1110,6 +1139,7 @@ function refreshTree() {
   const text = shown >= total ? String( total ) : shown + '/' + total;
   if ( $( 'parts-count' ).textContent !== text ) $( 'parts-count' ).textContent = text;
   if ( tree ) tree.refresh();
+  chips?.sync();
 }
 
 // only the user's own taps on a chevron or a group's name come here; the flat list shown while
@@ -1973,7 +2003,7 @@ function applyViewPresets() {
     const addressed = params.has( 'select' );
     const asked = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
     // through renames.json (loaded long before the model; not yet loaded: the id as it is)
-    const sel = asked ? mapId( asked, contentLoaded.renames ) : asked;
+    const sel = partFor( asked ? mapId( asked, contentLoaded.renames ) : asked );
     if ( sel && viewer.parts.has( sel ) ) {
       const p = viewer.parts.get( sel );
       if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
@@ -1986,6 +2016,17 @@ function applyViewPresets() {
     }
     viewer.requestRender();
   } finally { applyingViewPresets = false; }
+}
+
+// A select= id as a model part: the part itself, else the part of that entity id (a pair: the right
+// one, as the leg is the right leg), else a landmark's bone (<part>.<landmark>; feat_landmarks.js
+// then opens the landmark itself)
+function partFor( id ) {
+  if ( ! id || viewer.parts.has( id ) ) return id;
+  for ( const base of [ id, id.split( '.' )[ 0 ] ] ) {
+    for ( const c of [ base, base + '_r', base + '_l' ] ) if ( viewer.parts.has( c ) ) return c;
+  }
+  return id;
 }
 
 // ---- speed panel ----

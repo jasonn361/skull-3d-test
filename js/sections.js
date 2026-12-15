@@ -177,7 +177,7 @@ export function createSection( id, options = {} ) {
     noMidtone: NO_PARTS, midline: NO_PARTS, midlineCurve: {}, face: NO_PARTS, side: NO_PARTS,
     sideFront: null, vault: NO_PARTS, vaultIds: [], openOut: NO_PARTS, mouth: null, mouthRoof: [], sutureOffset: {},
     palette: {}, toothPalette: null, levelTuning: LEVEL_TUNING, sutK: 0,
-    features: [], caseModules: [], review: { skip_kinds: [], skip_ids: [] },
+    features: [], caseModules: [], review: { skip_kinds: [], skip_ids: [] }, layers: [ 'bone' ],
     ...options,
   };
 }
@@ -199,6 +199,8 @@ export function sectionFromRegion( region ) {
   if ( region.review ) options.review = { skip_kinds: [ ...( region.review.skip_kinds || [] ) ], skip_ids: [ ...( region.review.skip_ids || [] ) ] };
   if ( region.ghost ) options.ghost = true;
   if ( region.model_strings ) options.modelStrings = true;
+  // its layers (content/layers.json ids): two or more give the Parts panel its layer buttons
+  if ( Array.isArray( region.layers ) && region.layers.length ) options.layers = [ ...region.layers ];
   for ( const key of VIEW_KEYS ) if ( region.view && key in region.view ) options[ key ] = region.view[ key ];
   const section = createSection( id, options );
   section.default = !! region.default;

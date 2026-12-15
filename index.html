@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
-<meta name="skull-version" content="2026-12-08.67">
+<meta name="skull-version" content="2026-12-08.68">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="apple-mobile-web-app-title" content="Giải phẫu 3D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,9 +14,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="format-detection" content="telephone=no">
 <title>Xương đầu mặt</title>
-<link rel="stylesheet" href="css/app.css?v=2026-12-08.67">
-<link rel="stylesheet" href="css/notes.css?v=2026-12-08.67">
-<link rel="stylesheet" href="css/audit.css?v=2026-12-08.67">
+<link rel="stylesheet" href="css/app.css?v=2026-12-08.68">
+<link rel="stylesheet" href="css/notes.css?v=2026-12-08.68">
+<link rel="stylesheet" href="css/audit.css?v=2026-12-08.68">
 <!-- the import map must come before any module load, modulepreload included -->
 <script type="importmap">
 {
@@ -24,54 +24,56 @@
     "three": "./vendor/three/build/three.module.js",
     "three/addons/": "./vendor/three/addons/",
     "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js",
-    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-08.67",
-    "./js/card.js": "./js/card.js?v=2026-12-08.67",
-    "./js/cases_landmarks.js": "./js/cases_landmarks.js?v=2026-12-08.67",
-    "./js/cases_parts.js": "./js/cases_parts.js?v=2026-12-08.67",
-    "./js/cases_relations.js": "./js/cases_relations.js?v=2026-12-08.67",
-    "./js/cases_review.js": "./js/cases_review.js?v=2026-12-08.67",
-    "./js/cases_sections.js": "./js/cases_sections.js?v=2026-12-08.67",
-    "./js/cases_spread_leg.js": "./js/cases_spread_leg.js?v=2026-12-08.67",
-    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-08.67",
-    "./js/content.js": "./js/content.js?v=2026-12-08.67",
-    "./js/detail.js": "./js/detail.js?v=2026-12-08.67",
-    "./js/curves.js": "./js/curves.js?v=2026-12-08.67",
-    "./js/feat_landmarks.js": "./js/feat_landmarks.js?v=2026-12-08.67",
-    "./js/feat_relations.js": "./js/feat_relations.js?v=2026-12-08.67",
-    "./js/feat_review.js": "./js/feat_review.js?v=2026-12-08.67",
-    "./js/exam.js": "./js/exam.js?v=2026-12-08.67",
-    "./js/install_hint.js": "./js/install_hint.js?v=2026-12-08.67",
-    "./js/guard.js": "./js/guard.js?v=2026-12-08.67",
-    "./js/i18n.js": "./js/i18n.js?v=2026-12-08.67",
-    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-08.67",
-    "./js/edge-ink.js": "./js/edge-ink.js?v=2026-12-08.67",
-    "./js/main.js": "./js/main.js?v=2026-12-08.67",
-    "./js/menu.js": "./js/menu.js?v=2026-12-08.67",
-    "./js/ink.js": "./js/ink.js?v=2026-12-08.67",
-    "./js/note_page.js": "./js/note_page.js?v=2026-12-08.67",
-    "./js/notes_cases.js": "./js/notes_cases.js?v=2026-12-08.67",
-    "./js/notes_pack.js": "./js/notes_pack.js?v=2026-12-08.67",
-    "./js/notes_share.js": "./js/notes_share.js?v=2026-12-08.67",
-    "./js/notes_store.js": "./js/notes_store.js?v=2026-12-08.67",
-    "./js/notes_ui.js": "./js/notes_ui.js?v=2026-12-08.67",
-    "./js/pins.js": "./js/pins.js?v=2026-12-08.67",
-    "./js/progress.js": "./js/progress.js?v=2026-12-08.67",
-    "./js/questions.js": "./js/questions.js?v=2026-12-08.67",
-    "./js/regions.js": "./js/regions.js?v=2026-12-08.67",
-    "./js/review_model.js": "./js/review_model.js?v=2026-12-08.67",
-    "./js/review_ui.js": "./js/review_ui.js?v=2026-12-08.67",
-    "./js/rails.js": "./js/rails.js?v=2026-12-08.67",
-    "./js/review.js": "./js/review.js?v=2026-12-08.67",
-    "./js/sections.js": "./js/sections.js?v=2026-12-08.67",
-    "./js/selftest.js": "./js/selftest.js?v=2026-12-08.67",
-    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-08.67",
-    "./js/still.js": "./js/still.js?v=2026-12-08.67",
-    "./js/spread.js": "./js/spread.js?v=2026-12-08.67",
-    "./js/store.js": "./js/store.js?v=2026-12-08.67",
-    "./js/tips_view.js": "./js/tips_view.js?v=2026-12-08.67",
-    "./js/tree.js": "./js/tree.js?v=2026-12-08.67",
-    "./js/ui.js": "./js/ui.js?v=2026-12-08.67",
-    "./js/viewer.js": "./js/viewer.js?v=2026-12-08.67"
+    "./js/apart_cases.js": "./js/apart_cases.js?v=2026-12-08.68",
+    "./js/card.js": "./js/card.js?v=2026-12-08.68",
+    "./js/cases_landmarks.js": "./js/cases_landmarks.js?v=2026-12-08.68",
+    "./js/cases_parts.js": "./js/cases_parts.js?v=2026-12-08.68",
+    "./js/cases_regions.js": "./js/cases_regions.js?v=2026-12-08.68",
+    "./js/cases_relations.js": "./js/cases_relations.js?v=2026-12-08.68",
+    "./js/cases_review.js": "./js/cases_review.js?v=2026-12-08.68",
+    "./js/cases_sections.js": "./js/cases_sections.js?v=2026-12-08.68",
+    "./js/cases_spread_leg.js": "./js/cases_spread_leg.js?v=2026-12-08.68",
+    "./js/cel-material.js": "./js/cel-material.js?v=2026-12-08.68",
+    "./js/content.js": "./js/content.js?v=2026-12-08.68",
+    "./js/detail.js": "./js/detail.js?v=2026-12-08.68",
+    "./js/curves.js": "./js/curves.js?v=2026-12-08.68",
+    "./js/feat_landmarks.js": "./js/feat_landmarks.js?v=2026-12-08.68",
+    "./js/feat_relations.js": "./js/feat_relations.js?v=2026-12-08.68",
+    "./js/feat_review.js": "./js/feat_review.js?v=2026-12-08.68",
+    "./js/exam.js": "./js/exam.js?v=2026-12-08.68",
+    "./js/install_hint.js": "./js/install_hint.js?v=2026-12-08.68",
+    "./js/guard.js": "./js/guard.js?v=2026-12-08.68",
+    "./js/i18n.js": "./js/i18n.js?v=2026-12-08.68",
+    "./js/inner-lines.js": "./js/inner-lines.js?v=2026-12-08.68",
+    "./js/edge-ink.js": "./js/edge-ink.js?v=2026-12-08.68",
+    "./js/main.js": "./js/main.js?v=2026-12-08.68",
+    "./js/menu.js": "./js/menu.js?v=2026-12-08.68",
+    "./js/ink.js": "./js/ink.js?v=2026-12-08.68",
+    "./js/note_page.js": "./js/note_page.js?v=2026-12-08.68",
+    "./js/notes_cases.js": "./js/notes_cases.js?v=2026-12-08.68",
+    "./js/notes_pack.js": "./js/notes_pack.js?v=2026-12-08.68",
+    "./js/notes_share.js": "./js/notes_share.js?v=2026-12-08.68",
+    "./js/notes_store.js": "./js/notes_store.js?v=2026-12-08.68",
+    "./js/notes_ui.js": "./js/notes_ui.js?v=2026-12-08.68",
+    "./js/pins.js": "./js/pins.js?v=2026-12-08.68",
+    "./js/progress.js": "./js/progress.js?v=2026-12-08.68",
+    "./js/questions.js": "./js/questions.js?v=2026-12-08.68",
+    "./js/region_picker.js": "./js/region_picker.js?v=2026-12-08.68",
+    "./js/regions.js": "./js/regions.js?v=2026-12-08.68",
+    "./js/review_model.js": "./js/review_model.js?v=2026-12-08.68",
+    "./js/review_ui.js": "./js/review_ui.js?v=2026-12-08.68",
+    "./js/rails.js": "./js/rails.js?v=2026-12-08.68",
+    "./js/review.js": "./js/review.js?v=2026-12-08.68",
+    "./js/sections.js": "./js/sections.js?v=2026-12-08.68",
+    "./js/selftest.js": "./js/selftest.js?v=2026-12-08.68",
+    "./js/speedtest.js": "./js/speedtest.js?v=2026-12-08.68",
+    "./js/still.js": "./js/still.js?v=2026-12-08.68",
+    "./js/spread.js": "./js/spread.js?v=2026-12-08.68",
+    "./js/store.js": "./js/store.js?v=2026-12-08.68",
+    "./js/tips_view.js": "./js/tips_view.js?v=2026-12-08.68",
+    "./js/tree.js": "./js/tree.js?v=2026-12-08.68",
+    "./js/ui.js": "./js/ui.js?v=2026-12-08.68",
+    "./js/viewer.js": "./js/viewer.js?v=2026-12-08.68"
   }
 }
 </script>
@@ -81,16 +83,17 @@
 <link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="vendor/three-mesh-bvh/index.module.js">
-<link rel="modulepreload" href="js/main.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/viewer.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/cel-material.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/ui.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/i18n.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/detail.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/guard.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/tree.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/menu.js?v=2026-12-08.67">
-<link rel="modulepreload" href="js/sections.js?v=2026-12-08.67">
+<link rel="modulepreload" href="js/main.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/viewer.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/cel-material.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/ui.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/i18n.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/detail.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/guard.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/tree.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/menu.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/sections.js?v=2026-12-08.68">
+<link rel="modulepreload" href="js/region_picker.js?v=2026-12-08.68">
 <script>
 // Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
 // missing or the module code does not start in time; also starts the downloads early.
@@ -100,7 +103,7 @@
   var lang = q.get('lang') || s.lang;
   if (lang !== 'en') lang = 'vi';
   // the regions (content/registry.json; the one place a region is declared): only those ready are in the app
-  var REG = {"version":1,"layers":"content/layers.json","regions":[{"id":"skull","default":true,"status":"ready","label":{"vi":"Xương đầu mặt","en":"Skull"},"pack":"content/skull/pack.json","manifest":"models/manifest.json","levels":"models/skull_{level}.glb","read":["tree","tips","cards","facts"],"spread":true,"landmarks":true,"features":["landmarks"],"cases":["landmarks_skull","relations","review"],"profile":"skull","review":{"skip_kinds":[],"skip_ids":[]}},{"id":"lower_limb","status":"ready","label":{"vi":"Chi dưới","en":"Lower limb"},"pack":"content/lower_limb/pack.json","read":["tree","tips","cards","facts","questions"],"spread":true,"landmarks":true,"named_lines":true,"features":["landmarks","review"],"cases":["landmarks","relations","spread_leg","review"],"ghost":true,"model_strings":true,"view":{"focusFit":"sphere","focusSphereFill":0.6,"focusMinRadius":0.04,"focusMinDistance":0.24,"focusMaxDistance":2.4,"framingCases":["femur_r","navicular_r","proximal_phalanx_1_r"]},"review":{"skip_kinds":["mcq.attachment","fill.attachment"],"skip_ids":["mcq.identity:hip_bone.iliac_crest_outer_lip","mcq.identity:hip_bone.iliac_crest_inner_lip","mcq.identity:femur.linea_aspera","mcq.identity:femur.linea_aspera_lateral_lip","fill.identity:hip_bone.ischiopubic_ramus","fill.identity:hip_bone.iliopubic_eminence","fill.identity:hip_bone.anterior_gluteal_line","fill.identity:patella.anterior_surface","mcq.identity:talus.trochlea","mcq.identity:talus.medial_malleolar_facet","mcq.identity:talus.lateral_malleolar_facet","fill.identity:tibia.medial_intercondylar_tubercle","fill.identity:tibia.lateral_intercondylar_tubercle","fill.identity:tibia.anterior_intercondylar_area","fill.identity:tibia.posterior_intercondylar_area","fill.identity:tibia.medial_border","fill.identity:tibia.inferior_articular_surface","fill.identity:tibia.malleolar_groove","fill.identity:fibula.head_articular_facet","fill.identity:fibula.malleolar_articular_facet","fill.identity:talus.medial_malleolar_facet","fill.identity:talus.lateral_malleolar_facet","fill.identity:talus.navicular_articular_surface","fill.identity:talus.talar_sulcus","fill.identity:calcaneus.calcaneal_sulcus"]}}]}; // registry (tools/make_registry_block.py)
+  var REG = {"version":1,"layers":"content/layers.json","groups":["head","trunk","limbs"],"regions":[{"id":"skull","default":true,"status":"ready","label":{"vi":"Xương đầu mặt","en":"Skull"},"group":"head","map":"head","layers":["bone","tooth"],"pack":"content/skull/pack.json","manifest":"models/manifest.json","levels":"models/skull_{level}.glb","read":["tree","tips","cards","facts"],"spread":true,"landmarks":true,"features":["landmarks"],"cases":["landmarks_skull","relations","review"],"profile":"skull","review":{"skip_kinds":[],"skip_ids":[]}},{"id":"vertebral_column","status":"coming","label":{"vi":"Cột sống","en":"Vertebral column"},"vi_draft":true,"group":"trunk","map":"spine"},{"id":"pelvis","status":"coming","label":{"vi":"Khung chậu","en":"Pelvis"},"vi_draft":true,"group":"trunk","map":"pelvis"},{"id":"thorax","status":"coming","label":{"vi":"Lồng ngực","en":"Thorax"},"vi_draft":true,"group":"trunk","map":"ribcage"},{"id":"upper_limb","status":"coming","label":{"vi":"Chi trên","en":"Upper limb"},"vi_draft":true,"group":"limbs","map":"arms"},{"id":"lower_limb","status":"ready","label":{"vi":"Chi dưới","en":"Lower limb"},"group":"limbs","map":"legs","layers":["bone"],"pack":"content/lower_limb/pack.json","read":["tree","tips","cards","facts","questions"],"spread":true,"landmarks":true,"named_lines":true,"features":["landmarks","review"],"cases":["landmarks","relations","spread_leg","review"],"ghost":true,"model_strings":true,"view":{"focusFit":"sphere","focusSphereFill":0.6,"focusMinRadius":0.04,"focusMinDistance":0.24,"focusMaxDistance":2.4,"framingCases":["femur_r","navicular_r","proximal_phalanx_1_r"]},"review":{"skip_kinds":["mcq.attachment","fill.attachment"],"skip_ids":["mcq.identity:hip_bone.iliac_crest_outer_lip","mcq.identity:hip_bone.iliac_crest_inner_lip","mcq.identity:femur.linea_aspera","mcq.identity:femur.linea_aspera_lateral_lip","fill.identity:hip_bone.ischiopubic_ramus","fill.identity:hip_bone.iliopubic_eminence","fill.identity:hip_bone.anterior_gluteal_line","fill.identity:patella.anterior_surface","mcq.identity:talus.trochlea","mcq.identity:talus.medial_malleolar_facet","mcq.identity:talus.lateral_malleolar_facet","fill.identity:tibia.medial_intercondylar_tubercle","fill.identity:tibia.lateral_intercondylar_tubercle","fill.identity:tibia.anterior_intercondylar_area","fill.identity:tibia.posterior_intercondylar_area","fill.identity:tibia.medial_border","fill.identity:tibia.inferior_articular_surface","fill.identity:tibia.malleolar_groove","fill.identity:fibula.head_articular_facet","fill.identity:fibula.malleolar_articular_facet","fill.identity:talus.medial_malleolar_facet","fill.identity:talus.lateral_malleolar_facet","fill.identity:talus.navicular_articular_surface","fill.identity:talus.talar_sulcus","fill.identity:calcaneus.calcaneal_sulcus"]}}]}; // registry (tools/make_registry_block.py)
   var ready = [], ids = [], names = {}, i;
   for (i = 0; i < REG.regions.length; i++) if (REG.regions[i].status === 'ready') ready.push(REG.regions[i]);
   for (i = 0; i < ready.length; i++) { ids.push(ready[i].id); names[ready[i].id] = ready[i].label; }
@@ -382,7 +385,7 @@
   }
 })();
 </script>
-<script type="module" src="js/main.js?v=2026-12-08.67"></script>
+<script type="module" src="js/main.js?v=2026-12-08.68"></script>
 </head>
 <body>
 <div id="app">
@@ -416,7 +419,7 @@
     </div>
   </header>
 
-  <div id="section-list" class="panel" role="group" data-t-aria="section_choose" hidden></div>
+  <div id="section-list" class="panel" role="dialog" data-t-aria="picker_title" hidden></div>
 
   <div id="display-menu" class="panel" role="group" data-t-aria="display_menu" hidden>
     <div class="menu-row">
@@ -473,16 +476,18 @@
         <h2 id="drawer-title" data-t="parts">Các phần</h2>
         <button type="button" id="drawer-close" class="icon" data-t-aria="parts_close"><span aria-hidden="true">&#x2715;</span></button>
       </div>
-      <div id="body-switch" hidden><div id="section-seg" class="seg" role="group" data-t-aria="section_choose"></div></div>
+      <button type="button" id="region-row" hidden aria-haspopup="dialog" aria-controls="section-list" aria-expanded="false"><span class="region-row-k" data-t="picker_region">Vùng</span><span class="region-row-v"></span><span class="region-row-c" aria-hidden="true">›</span></button>
       <div class="search">
         <label for="parts-search" class="sr-only" data-t="search_label">Tìm một phần</label>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></svg>
         <input id="parts-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-t-ph="search_placeholder" placeholder="Tìm tên hoặc số">
         <button type="button" id="search-clear" class="icon" hidden data-t-aria="search_clear"><span aria-hidden="true">&#x2715;</span></button>
       </div>
+      <div id="layer-chips" role="group" data-t-aria="picker_layers" hidden></div>
     </div>
     <div id="parts-tree" data-t-aria="parts"></div>
     <p id="parts-none" class="muted" hidden data-t="nothing_found">Không tìm thấy</p>
+    <div id="parts-other" hidden></div>
   </aside>
 
   <section id="card" class="panel" hidden aria-live="polite">

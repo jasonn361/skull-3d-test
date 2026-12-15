@@ -1,0 +1,295 @@
+// The region picker, the layer buttons and the search in other regions (brief 06 B4, SCALE-DESIGN
+// 1.3; approved by the owner on 2026-12-15 from the mock pictures).
+// - The picker opens from the title button (and the "Region" line of the Parts panel): a small body
+//   figure beside a list grouped Head / Trunk / Limbs. Every row and every shape comes from
+//   content/registry.json (the block in index.html): a region that is ready can be chosen; a region
+//   that is coming is shown faint and only says so. The current region is drawn in the selection blue.
+// - The layer buttons (Bones, Teeth ...) show only when the region has two layers or more.
+// - A search also looks in content/index.json for parts of the other ready regions.
+import { t, fill, nameOf, getLang } from './i18n.js';
+import { fold } from './tree.js';
+
+const el = ( tag, cls, text ) => {
+  const e = document.createElement( tag );
+  if ( cls ) e.className = cls;
+  if ( text != null ) e.textContent = text;
+  return e;
+};
+
+// The body figure: one shape per map name (a region names its own in the registry, field "map").
+// A new region needs a new line here only when no shape stands for it yet. viewBox 0 0 160 352.
+export const FIGURE = {
+  head: [ 'M80 6 C92 6 97 16 96 28 C95 38 90 48 80 49 C70 48 65 38 64 28 C63 16 68 6 80 6 Z' ],
+  pelvis: [ 'M61 123 Q80 118 99 123 Q103 131 101 139 Q91 145 80 142 Q69 145 59 139 Q57 131 61 123 Z' ],
+  ribcage: [ 'M60 66 Q80 60 100 66 Q103 84 100 104 Q92 118 80 120 Q68 118 60 104 Q57 84 60 66 Z' ],
+  spine: [ 'M80 50 L80 148' ],
+  arms: [
+    'M57 63 Q48 64 46 76 Q44 98 42 118 Q40 138 37 156 Q33 166 35 176 Q38 182 42 178 Q44 172 44 164 Q46 160 47 156 Q50 138 52 120 Q55 100 56 84 Z',
+    'M103 63 Q112 64 114 76 Q116 98 118 118 Q120 138 123 156 Q127 166 125 176 Q122 182 118 178 Q116 172 116 164 Q114 160 113 156 Q110 138 108 120 Q105 100 104 84 Z',
+  ],
+  legs: [ 'M60 128 Q80 122 100 128 Q103 140 102 156 Q101 200 96 240 Q99 262 96 290 Q94 310 94 326 Q101 336 104 341 Q104 345 98 345 L86 345 Q84 336 85 326 Q84 300 85 272 Q84 252 84 240 Q83 210 81 186 L80 180 L79 186 Q77 210 76 240 Q76 252 75 272 Q76 300 75 326 Q76 336 74 345 L62 345 Q56 345 56 341 Q59 336 66 326 Q66 310 64 290 Q61 262 64 240 Q59 200 58 156 Q57 140 60 128 Z' ],
+};
+// the outline of the body that stands for no region, and the order the shapes are drawn in
+const BODY = 'M73 44 L87 44 L88 56 Q96 60 104 63 Q108 66 106 76 L102 80 Q100 105 98 130 Q99 140 101 150 L59 150 Q61 140 62 130 Q60 105 58 80 L54 76 Q52 66 56 63 Q64 60 72 56 Z';
+// the pelvis lies over the top of the legs (the hip): a tap there is the pelvis, anywhere lower on the legs the lower limb
+const DRAW_ORDER = [ 'legs', 'pelvis', 'ribcage', 'arms', 'spine', 'head' ];
+const LINES = new Set( [ 'spine' ] ); // drawn as a line, not filled
+
+// A part's layer: its own field (a later manifest), else the material (teeth), else bone.
+export function layerOf( part ) {
+  return part?.layer || ( part?.material === 'tooth' ? 'tooth' : 'bone' );
+}
+
+export class RegionPicker {
+  // panel: the picker's element (#section-list); registry: the boot's block; current: the region id;
+  // layerName(id): a layer's name or ''; onPick(region): a ready region was chosen; onClose()
+  constructor( { panel, registry, current, layerName, onPick, onClose } ) {
+    this.panel = panel;
+    this.registry = registry || { regions: [] };
+    this.current = current;
+    this.layerName = layerName || ( () => '' );
+    this.onPick = onPick;
+    this.onClose = onClose;
+    this.saidTimer = 0;
+    this.build();
+  }
+
+  get regions() { return ( this.registry.regions || [] ).filter( ( r ) => r && typeof r.id === 'string' && r.label ); }
+  ready( r ) { return r.status === 'ready'; }
+  byId( id ) { return this.regions.find( ( r ) => r.id === id ) || null; }
+
+  // the groups in the registry's order, each with its regions; a region in no known group goes last
+  groups() {
+    const ids = [ ...( this.registry.groups || [] ) ];
+    for ( const r of this.regions ) if ( ! ids.includes( r.group || '' ) ) ids.push( r.group || '' );
+    return ids.map( ( id ) => ( { id, regions: this.regions.filter( ( r ) => ( r.group || '' ) === id ) } ) ).filter( ( g ) => g.regions.length );
+  }
+
+  build() {
+    const p = this.panel;
+    p.textContent = '';
+    p.classList.add( 'picker' );
+    const head = el( 'div', 'picker-head' );
+    const title = el( 'h2', 'picker-title', t( 'picker_title' ) );
+    title.id = 'picker-title';
+    const x = el( 'button', 'icon picker-x' );
+    x.type = 'button';
+    x.setAttribute( 'aria-label', t( 'close' ) );
+    x.title = t( 'close' );
+    x.innerHTML = '<span aria-hidden="true">&#x2715;</span>';
+    x.addEventListener( 'click', () => this.onClose?.() );
+    head.append( title, x );
+    const body = el( 'div', 'picker-body' );
+    const fig = el( 'div', 'picker-fig' );
+    fig.append( this.figure() );
+    this.hint = el( 'p', 'picker-hint', t( 'picker_hint' ) );
+    this.hint.setAttribute( 'aria-live', 'polite' );
+    fig.append( this.hint );
+    // the model is a male body (the owner's ask, 2026-12-15): said once, under the hint
+    fig.append( el( 'p', 'picker-male', t( 'picker_male' ) ) );
+    const list = el( 'div', 'picker-list' );
+    for ( const g of this.groups() ) {
+      if ( g.id ) list.append( el( 'div', 'picker-group', t( 'picker_group_' + g.id ) ) );
+      for ( const r of g.regions ) list.append( this.row( r ) );
+    }
+    body.append( fig, list );
+    p.append( head, body );
+    p.setAttribute( 'aria-labelledby', 'picker-title' );
+  }
+
+  figure() {
+    // the SVG from markup (the parser gives it its namespace); shapes are added the same way
+    const box = document.createElement( 'div' );
+    box.innerHTML = '<svg viewBox="0 0 160 352" class="picker-svg" aria-hidden="true"></svg>';
+    const svg = box.firstChild;
+    const group = ( cls, paths ) => {
+      svg.insertAdjacentHTML( 'beforeend', '<g class="' + cls + '">' + paths.map( ( d ) => '<path d="' + d + '"/>' ).join( '' ) + '</g>' );
+      return svg.lastChild;
+    };
+    group( 'rg base', [ BODY ] );
+    const byMap = new Map();
+    for ( const r of this.regions ) if ( FIGURE[ r.map ] && ! byMap.has( r.map ) ) byMap.set( r.map, r );
+    const order = [ ...DRAW_ORDER, ...[ ...byMap.keys() ].filter( ( m ) => ! DRAW_ORDER.includes( m ) ) ];
+    for ( const map of order ) {
+      const r = byMap.get( map );
+      if ( ! r ) continue;
+      const cls = 'rg ' + ( this.ready( r ) ? 'ready' : 'soon' ) + ( r.id === this.current ? ' cur' : '' ) + ( LINES.has( map ) ? ' line' : '' );
+      const g = group( cls, FIGURE[ map ] );
+      g.dataset.region = r.id;
+      g.addEventListener( 'click', () => this.choose( r ) );
+    }
+    return svg;
+  }
+
+  row( r ) {
+    const ready = this.ready( r ), cur = r.id === this.current;
+    const b = el( 'button', 'picker-row' + ( cur ? ' cur' : '' ) + ( ready ? '' : ' soon' ) );
+    b.type = 'button';
+    b.dataset.region = r.id;
+    b.append( el( 'span', 'picker-name', nameOf( r.label ) ) );
+    const tags = el( 'span', 'picker-tags' );
+    if ( ready ) for ( const id of r.layers || [] ) { const n = this.layerName( id ); if ( n ) tags.append( el( 'span', 'picker-tag', n ) ); }
+    else tags.append( el( 'span', 'picker-tag soon', t( 'picker_soon' ) ) );
+    b.append( tags );
+    if ( cur ) {
+      b.setAttribute( 'aria-current', 'true' );
+      const mark = el( 'span', 'picker-check', '✓' );
+      mark.setAttribute( 'aria-hidden', 'true' );
+      b.append( mark );
+    }
+    if ( ! ready ) b.setAttribute( 'aria-disabled', 'true' );
+    b.addEventListener( 'click', () => this.choose( r ) );
+    return b;
+  }
+
+  // a ready region switches (the current one only closes the picker); a coming one only says so
+  choose( r ) {
+    if ( this.ready( r ) ) { this.onPick?.( r ); return; }
+    this.said = r.id;
+    this.hint.textContent = fill( t( 'picker_soon_said' ), { name: nameOf( r.label ) } );
+    this.hint.classList.add( 'said' );
+    this.panel.querySelectorAll( '.picker-row.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
+    this.panel.querySelector( `.picker-row[data-region="${ r.id }"]` )?.classList.add( 'said' );
+    clearTimeout( this.saidTimer );
+    this.saidTimer = setTimeout( () => this.unsay(), 2200 );
+  }
+
+  unsay() {
+    clearTimeout( this.saidTimer );
+    this.said = null;
+    if ( ! this.hint ) return;
+    this.hint.textContent = t( 'picker_hint' );
+    this.hint.classList.remove( 'said' );
+    this.panel.querySelectorAll( '.picker-row.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
+  }
+
+  // the words again (the language changed, the layer names arrived)
+  refresh() { clearTimeout( this.saidTimer ); this.said = null; this.build(); }
+}
+
+// The layer buttons of the Parts panel: one per layer of the region, only when it has two or more.
+// A button is on (every part of the layer shown), off (all hidden) or "some" (aria-pressed mixed).
+export class LayerChips {
+  // box: #layer-chips; layers: the region's layer ids; parts(id): the model ids of a layer;
+  // isHidden(id): whether a part is hidden; setHidden(ids, hidden); layerName(id)
+  constructor( { box, layers, parts, isHidden, setHidden, layerName } ) {
+    Object.assign( this, { box, layers: layers || [], parts, isHidden, setHidden, layerName } );
+    this.build();
+  }
+
+  get shown() { return this.layers.filter( ( id ) => this.parts( id ).length ).length >= 2; }
+
+  build() {
+    const box = this.box;
+    box.textContent = '';
+    box.hidden = ! this.shown;
+    if ( box.hidden ) return;
+    for ( const id of this.layers ) {
+      if ( ! this.parts( id ).length ) continue;
+      const c = el( 'button', 'layer-chip' );
+      c.type = 'button';
+      c.dataset.layer = id;
+      c.append( el( 'span', 'layer-dot' ), el( 'span', 'layer-name', this.layerName( id ) || id ) );
+      c.addEventListener( 'click', () => this.toggle( id ) );
+      box.append( c );
+    }
+    this.sync();
+  }
+
+  stateOf( id ) {
+    const ids = this.parts( id );
+    const hidden = ids.filter( ( p ) => this.isHidden( p ) ).length;
+    return hidden === 0 ? 'on' : hidden === ids.length ? 'off' : 'some';
+  }
+
+  // on: hide the whole layer; off or some: show all of it
+  toggle( id ) {
+    this.setHidden( this.parts( id ), this.stateOf( id ) === 'on' );
+    this.sync();
+  }
+
+  sync() {
+    for ( const c of this.box.querySelectorAll( '.layer-chip' ) ) {
+      const s = this.stateOf( c.dataset.layer );
+      c.classList.toggle( 'on', s === 'on' );
+      c.classList.toggle( 'some', s === 'some' );
+      c.setAttribute( 'aria-pressed', s === 'on' ? 'true' : s === 'some' ? 'mixed' : 'false' );
+      const name = c.querySelector( '.layer-name' );
+      const n = this.layerName( c.dataset.layer );
+      if ( n && name.textContent !== n ) name.textContent = n;
+    }
+  }
+}
+
+// The search in the other ready regions: the entities of content/index.json shown in 3D, matched
+// on their names in both languages (every word, tone marks left out, as the tree's own search).
+export class OtherRegions {
+  // box: #parts-other; none: #parts-none; drawer: #parts-drawer; current: the region id;
+  // regions: the registry's regions; onGo(region, id): switch there and open that part
+  constructor( { box, none, drawer, current, regions, onGo, url = 'content/index.json', limit = 8 } ) {
+    Object.assign( this, { box, none, drawer, current, regions, onGo, url, limit } );
+    this.entries = null;
+    this.loading = null;
+    this.token = 0;
+    this.text = '';
+    this.hits = [];
+  }
+
+  load() {
+    if ( ! this.loading ) {
+      this.loading = fetch( this.url )
+        .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
+        .then( ( d ) => {
+          const ready = new Set( this.regions.filter( ( r ) => r.status === 'ready' && r.id !== this.current ).map( ( r ) => r.id ) );
+          this.entries = Object.entries( d?.entities || {} )
+            .filter( ( [ , e ] ) => e && e.in3d && ready.has( e.pack ) && ( e.vi || e.en ) )
+            .map( ( [ id, e ], i ) => ( { id, e, i, hay: fold( [ e.vi, e.en ].filter( Boolean ).join( ' | ' ) ) } ) );
+        } )
+        .catch( ( e ) => { console.warn( 'other regions not searched:', e && e.message ); this.entries = []; } );
+    }
+    return this.loading;
+  }
+
+  // the tree's filter changed: text as typed, count = the parts the tree shows
+  async update( text ) {
+    const token = ++ this.token;
+    const words = fold( String( text || '' ).trim().replace( /\s+/g, ' ' ) ).split( ' ' ).filter( Boolean );
+    this.text = text;
+    if ( ! words.length || words.join( '' ).length < 2 || ! this.regions.some( ( r ) => r.status === 'ready' && r.id !== this.current ) ) { this.show( [] ); return; }
+    if ( ! this.entries ) await this.load();
+    if ( token !== this.token ) return;
+    const starts = ( x ) => words.some( ( w ) => x.hay.startsWith( w ) || x.hay.includes( ' ' + w ) ) ? 0 : 1;
+    const hits = this.entries.filter( ( x ) => words.every( ( w ) => x.hay.includes( w ) ) )
+      .sort( ( a, b ) => ( a.e.part ? 1 : 0 ) - ( b.e.part ? 1 : 0 ) || starts( a ) - starts( b ) || a.i - b.i )
+      .slice( 0, this.limit );
+    this.show( hits );
+  }
+
+  show( hits ) {
+    this.hits = hits;
+    const box = this.box;
+    box.textContent = '';
+    box.hidden = ! hits.length;
+    this.drawer?.classList.toggle( 'has-other', !! hits.length );
+    if ( ! hits.length ) return;
+    const head = el( 'div', 'other-head', t( 'picker_other' ) );
+    head.setAttribute( 'role', 'heading' );
+    head.setAttribute( 'aria-level', '3' );
+    box.append( head );
+    for ( const { id, e } of hits ) {
+      const region = this.regions.find( ( r ) => r.id === e.pack );
+      const b = el( 'button', 'other-hit' );
+      b.type = 'button';
+      b.dataset.id = id;
+      b.dataset.region = e.pack;
+      const n = ( getLang() === 'en' ? e.en : e.vi ) || e.en || e.vi;
+      b.append( el( 'span', 'other-name', n.charAt( 0 ).toUpperCase() + n.slice( 1 ) ), el( 'span', 'other-where', nameOf( region.label ) ) );
+      const c = el( 'span', 'other-go', '›' );
+      c.setAttribute( 'aria-hidden', 'true' );
+      b.append( c );
+      b.addEventListener( 'click', () => this.onGo?.( region, id ) );
+      box.append( b );
+    }
+    if ( this.none ) this.none.hidden = true;
+  }
+}
