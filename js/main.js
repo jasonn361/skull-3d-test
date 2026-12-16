@@ -421,7 +421,9 @@ function slowModel() {
   // only while a download is really running: after a failed load the error notice with its
   // Try again button stays
   if ( timings.firstFrame || S.failed || ! manifest || ! busy ) return;
-  ui.notice( () => getLang() === 'en' ? [ [ textIn( 'slow_model', 'en' ), 'en' ] ] : [ [ textIn( 'slow_model', 'vi' ), 'vi' ], [ textIn( 'slow_model', 'en' ), 'en' ] ], 0 );
+  // one language at a time (brief 55): the notice is in the page's language only
+  // (state.lang, not getLang(): the page may not have set its language yet while the model is late)
+  ui.notice( () => [ [ textIn( 'slow_model', state.lang ), state.lang ] ], 0 );
   slowNote = $( 'notice' ).firstChild;
 }
 // the model is on screen: the notice goes, unless another one has taken its place

@@ -60,11 +60,14 @@ html.en-only [lang="vi"] { display: none; }
 </style>
 <script>
 (function () {
-  var root = document.documentElement, titles = {"vi": "Cách cài ứng dụng Giải phẫu 3D", "en": "How to install Giải phẫu 3D"};
+  var root = document.documentElement, titles = {"vi": "Cách cài ứng dụng Giải phẫu 3D", "en": "How to install Giải phẫu 3D"}, labels = {"vi": "Ngôn ngữ", "en": "Language"};
   function set(lang) {
     root.lang = lang;
     root.classList.toggle('en-only', lang === 'en');
     document.title = titles[lang];
+    // one language at a time (brief 55): the switch's own label too
+    var g = document.querySelector('.lang');
+    if (g) g.setAttribute('aria-label', labels[lang]);
     var b = document.querySelectorAll('.lang button');
     for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang') === lang));
   }
@@ -85,7 +88,7 @@ html.en-only [lang="vi"] { display: none; }
 </head>
 <body>
 <main>
-  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+  <div class="lang" role="group" aria-label="Ngôn ngữ">
     <button type="button" data-lang="vi" aria-pressed="true">VI</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>

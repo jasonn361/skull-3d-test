@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Nguồn và giấy phép | Credits and licences</title>
+<title>Nguồn và giấy phép</title>
 <style>
 /* Same fonts and colours as the model page (css/app.css). Dark by default; the light colours
    follow the device setting, or the choice saved by the model page (the small script below). */
@@ -65,6 +65,9 @@ li { margin: 4px 0; }
 /* the English page: English only (set by the script below from the saved language) */
 html.en-only section[lang="vi"], html.en-only .vi-only { display: none; }
 html.en-only .back-en { color: inherit; }
+/* the Vietnamese page: Vietnamese only (brief 55, one language at a time); the licence lines
+   quoted in English inside the Vietnamese section stay, as the licences ask */
+html:not(.en-only) section[lang="en"], html:not(.en-only) .back-en { display: none; }
 </style>
 <script>
 // Optional: use the theme the model page saved (or ?bg=light / ?bg=dark). Without script the

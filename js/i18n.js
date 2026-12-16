@@ -52,8 +52,8 @@ const EXTRA = {
   // that puts it back
   rail_out: { en: 'Slide out', vi: 'Kéo ra' },
   rail_home: { en: 'Back in place', vi: 'Về chỗ cũ' },
-  // the notice while the model file is still on its way 45 s after the 3D code started (shown in
-  // both languages, Vietnamese first)
+  // the notice while the model file is still on its way 45 s after the 3D code started (in the
+  // page's language only: brief 55, one language at a time)
   slow_model: { en: 'The model is still loading; the connection may be slow.', vi: 'Mô hình vẫn đang tải; có thể kết nối mạng đang chậm.' },
 };
 
@@ -332,7 +332,8 @@ const SECTION_TEXT = {
   note_other_from: {"vi": "Bản khác (từ {device}, {time})", "en": "Other version (from {device}, {time})"},
   note_other_time: {"vi": "{hm} ngày {dm}", "en": "{hm}, {dm}"},
   device_ipad: {"vi": "iPad", "en": "iPad"},
-  device_laptop: {"vi": "laptop", "en": "laptop"},
+  // brief 55 (one language at a time): the vi text is a draft for the Vietnamese reader (brief 13), the words of guide_laptop_head
+  device_laptop: {"vi": "máy tính xách tay", "en": "laptop"},
   note_keep: {"vi": "Giữ cả hai", "en": "Keep"},
   note_dismiss: {"vi": "Xóa", "en": "Delete"},
   np_title: {"vi": "Trang ghi chú của {name}", "en": "Note page of {name}"},
