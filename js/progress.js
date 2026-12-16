@@ -2,6 +2,10 @@
 // engine (questions.js) and the runner on her progress store (store.js). No DOM here.
 import { makeEngine, Runner } from './questions.js';
 import { studyDay } from './review.js';
+import { getLang } from './i18n.js';
+
+// a row, fact or question with a langs list belongs to those languages' pages only
+const langOk = ( row, lang ) => ! row?.langs || ! lang || row.langs.includes( lang );
 
 // the kinds the panel can show; pass 4 adds name_it and point_it (questions on the model)
 // No "Remembered / Not yet" reveal is asked (his word, 2026-12-15): every question tests her. The
@@ -13,12 +17,12 @@ const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
 // A question is asked only when every fact it would show is cross-checked (the fact rule: a fact
 // is shown only when two publishers of different classes agree). The engine does not look at a
 // fact's status, so the page does it here. A reveal of a part's identity shows no fact of its own.
-export function factsShown( q, facts ) {
+export function factsShown( q, facts, lang = getLang() ) {
   const ids = new Set();
   if ( typeof q.fact === 'string' ) ids.add( q.fact );
   if ( Array.isArray( q.facts ) && ! ( q.kind === 'reveal' && q.template === 'identity' ) ) for ( const f of q.facts ) ids.add( f );
   if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) ids.add( f );
-  for ( const id of ids ) if ( facts.get( id )?.status !== 'cross_checked' ) return false;
+  for ( const id of ids ) if ( facts.get( id )?.status !== 'cross_checked' || ! langOk( facts.get( id ), lang ) ) return false;
   return true;
 }
 
@@ -27,7 +31,7 @@ export function factsShown( q, facts ) {
 // Returns { data, dropped: { kind, id, kinds, facts } }.
 // landmarks 'core': a question about a landmark outside the Core set is left out (cards: the
 // section's cards by id; a landmark card has depth 'core' or another depth).
-export function filterQuestions( data, { skipKinds = [], skipIds = [], askKinds = ASK_KINDS, facts = new Map(), landmarks = 'all', cards = new Map() } = {} ) {
+export function filterQuestions( data, { skipKinds = [], skipIds = [], askKinds = ASK_KINDS, facts = new Map(), landmarks = 'all', cards = new Map(), lang = getLang() } = {} ) {
   const kinds = new Set( skipKinds ), ids = new Set( skipIds ), ask = new Set( askKinds );
   const dropped = { kind: 0, id: 0, kinds: 0, facts: 0, depth: 0 };
   const outsideCore = ( q ) => { const c = cards.get( q.item ); return landmarks === 'core' && !! c && c.type === 'landmark' && c.depth !== 'core'; };
@@ -37,7 +41,7 @@ export function filterQuestions( data, { skipKinds = [], skipIds = [], askKinds 
     if ( kinds.has( q.kind + '.' + q.template ) ) dropped.kind ++;
     else if ( ids.has( q.id ) ) dropped.id ++;
     else if ( ! ask.has( q.kind ) ) dropped.kinds ++;
-    else if ( ! factsShown( q, facts ) ) dropped.facts ++;
+    else if ( ! langOk( q, lang ) || ! factsShown( q, facts, lang ) ) dropped.facts ++;
     else if ( outsideCore( q ) ) dropped.depth ++;
     else list.push( q );
   }
@@ -58,11 +62,11 @@ export function partNamesOf( manifest ) {
 // The engine and its runner. content: the section's SectionContent (cards, facts, muscles).
 export function makeReview( { tree, content, questions, manifest, section, store, now, zone = null, mode, typeName, askKinds = ASK_KINDS, landmarks = 'all' } ) {
   const review = section.review || {};
-  const f = filterQuestions( questions, { skipKinds: review.skip_kinds, skipIds: review.skip_ids, askKinds, facts: content.facts, landmarks, cards: content.cards } );
+  const f = filterQuestions( questions, { skipKinds: review.skip_kinds, skipIds: review.skip_ids, askKinds, facts: content.facts, landmarks, cards: content.cards, lang: getLang() } );
   const engine = makeEngine( {
     tree,
     cards: { cards: [ ...content.cards.values() ] },
-    facts: { facts: [ ...content.facts.values() ], muscles: [ ...content.muscles.values() ] },
+    facts: { facts: [ ...content.facts.values() ].filter( ( fact ) => langOk( fact, getLang() ) ), muscles: [ ...content.muscles.values() ] },
     questions: f.data,
     partNames: partNamesOf( manifest ),
     derive: true,

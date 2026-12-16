@@ -186,6 +186,8 @@ async function runCardContentCases( app, verify, stage ) {
   // (real tips only since 2026-12-08: a crude tip is rare, so the part with one is preferred, not required)
   // (2026-12-14: tips sit on the card they are about, so the femur, the leg's only bone with mixed facts,
   // has no tip of its own; the fixture prefers a part with tips and falls back to one without)
+  // a tip counts for the fixture only when the page language shows it (langs, and no English-only mnemonic on the Vietnamese page)
+  const tipIn = ( tip ) => ( ! tip.langs || tip.langs.includes( app.state.lang ) ) && ! ( app.state.lang === 'vi' && tip.origin?.type === 'circulating-en' );
   const fixture = ( needCrude, needTip = true, needDisputed = true ) => manifest.parts.find( ( item ) => {
     const id = item.id.replace( /_[rl]$/, '' );
     const card = cards.cards.find( ( entry ) => entry.id === item.id || entry.id === id );
@@ -193,15 +195,15 @@ async function runCardContentCases( app, verify, stage ) {
     const partTips = ( tips.parts[ item.id ] || tips.parts[ id ] )?.tips || [];
     return card?.text?.extra?.length && rows.some( ( fact ) => fact.status === 'sourced' )
       && ( ! needDisputed || rows.some( ( fact ) => fact.status === 'disputed' ) )
-      && ( ! needTip || partTips.some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' ) )
-      && ( ! needCrude || partTips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' ) );
+      && ( ! needTip || partTips.some( ( tip ) => tipIn( tip ) && tip.rating === 'clean' && tip.checked?.status === 'checked' ) )
+      && ( ! needCrude || partTips.some( ( tip ) => tipIn( tip ) && tip.rating === 'crude' && tip.checked?.status === 'checked' ) );
   } );
   // (brief 41: a region with no disputed fact on any bone card, the arm today, takes a bone with a hidden fact)
   const disputedNowhere = ! cards.cards.some( ( c ) => c.type === 'bone' && ( c.facts || [] ).some( ( key ) => factIndex.get( key )?.status === 'disputed' ) );
   const part = fixture( true ) || fixture( false ) || fixture( false, false ) || ( disputedNowhere ? fixture( false, false, false ) : undefined );
   const partTipsOf = ( item ) => ( tips.parts[ item.id ] || tips.parts[ item.id.replace( /_[rl]$/, '' ) ] )?.tips || [];
-  const hasTips = !! part && partTipsOf( part ).some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' );
-  const hasCrude = !! part && partTipsOf( part ).some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' );
+  const hasTips = !! part && partTipsOf( part ).some( ( tip ) => tipIn( tip ) && tip.rating === 'clean' && tip.checked?.status === 'checked' );
+  const hasCrude = !! part && partTipsOf( part ).some( ( tip ) => tipIn( tip ) && tip.rating === 'crude' && tip.checked?.status === 'checked' );
   verify( 'section Overview has a fixture with mixed statuses and ratings', !! part );
   if ( ! part ) return;
   viewer.select( part.id );
@@ -284,7 +286,8 @@ async function runTipBoxCases( app, verify, stage ) {
     const entry = content.cardForPart( part.id, card.groups );
     if ( entry && ! byCard.has( entry.id ) ) byCard.set( entry.id, part.id );
   }
-  const problems = { draft: [], first: [], lang: [], twice: [], twin: [], empty: [], own: [], repeat: [], open: [] };
+  const problems = { draft: [], first: [], lang: [], twice: [], twin: [], empty: [], own: [], repeat: [], open: [], shown: [], langRows: [] };
+  let tipCards = 0;
   const boxes = {};
   const seen = { vi: new Set(), en: new Set() };
   let twinChecked = 0;
@@ -331,6 +334,13 @@ async function runTipBoxCases( app, verify, stage ) {
       const order = info ? [ ...info.children ] : [];
       const boxAt = order.indexOf( box ), firstText = order.findIndex( ( el ) => el.matches( '.section-description' ) );
       const own = content.tipLines( content.cards.get( cardId ), true, lang ).tips;
+      // a card with checked tips shows its tip box, with a tip filed under its own id (group cards too)
+      if ( own.length && own.some( ( tip ) => tip.rating === 'clean' ) ) {
+        tipCards ++;
+        const shownId = box?.querySelector( '.tipbox-main' )?.dataset.tipId;
+        const shownTip = own.find( ( tip ) => tip.id === shownId );
+        if ( ! box || box.dataset.tipBox !== cardId || ! shownTip || box.querySelector( '.tipbox-main .tip-hook' )?.textContent !== shownTip.text[ lang ] ) problems.shown.push( cardId + ':' + lang );
+      }
       // the box tip is about the part itself whenever such a tip exists
       const boxId = box?.querySelector( '.tipbox-main' )?.dataset.tipId;
       boxes[ cardId + ':' + lang ] = boxId;
@@ -347,6 +357,13 @@ async function runTipBoxCases( app, verify, stage ) {
         seen[ lang ].add( el.dataset.tipId );
         if ( ! tip || ( tip.langs && ! tip.langs.includes( lang ) ) ) problems.lang.push( el.dataset.tipId + ':' + lang );
       }
+      // no fact or sentence shown is for the other language only (a fact or card row with langs)
+      for ( const el of panel.querySelectorAll( '[data-fact-id], .section-description[data-description]' ) ) {
+        for ( const fid of ( el.dataset.factId || el.dataset.description || '' ).split( ' ' ).filter( Boolean ) ) {
+          const fl = content.facts.get( fid )?.langs;
+          if ( fl && ! fl.includes( lang ) ) problems.langRows.push( cardId + ':' + lang + ':' + fid );
+        }
+      }
       const said = new Set( [ ...panel.querySelectorAll( '.section-description' ) ].flatMap( ( el ) => el.dataset.description.split( ' ' ) ) );
       for ( const el of panel.querySelectorAll( '.section-overview-facts [data-fact-id]' ) ) {
         if ( ! el.closest( '#bone-attachments' ) && said.has( el.dataset.factId ) ) problems.twice.push( el.dataset.factId );
@@ -361,6 +378,12 @@ async function runTipBoxCases( app, verify, stage ) {
       const lead = node.querySelector( '.landmark-description' );
       const box = node.querySelector( '.tipbox' );
       if ( ! lead ) problems.empty.push( id + ':' + lang );
+      const landmarkTips = content.tipLines( item.card, true, lang ).tips.filter( ( tip ) => tip.rating === 'clean' );
+      if ( landmarkTips.length ) {
+        tipCards ++;
+        const shownTip = landmarkTips.find( ( tip ) => tip.id === box?.querySelector( '.tipbox-main' )?.dataset.tipId );
+        if ( ! box || box.dataset.tipBox !== id || ! shownTip || box.querySelector( '.tipbox-main .tip-hook' )?.textContent !== shownTip.text[ lang ] ) problems.shown.push( id + ':' + lang );
+      }
       if ( box && lead && ! ( lead.compareDocumentPosition( box ) & Node.DOCUMENT_POSITION_FOLLOWING ) ) problems.first.push( id + ':' + lang );
       if ( box && node.querySelector( '.landmark-facts' ) && ! ( box.compareDocumentPosition( node.querySelector( '.landmark-facts' ) ) & Node.DOCUMENT_POSITION_FOLLOWING ) ) problems.first.push( id + ':facts:' + lang );
       for ( const el of node.querySelectorAll( '[data-tip-id]' ) ) {
@@ -381,6 +404,9 @@ async function runTipBoxCases( app, verify, stage ) {
     ( ! viOnly.length || viOnly.some( ( id ) => seen.vi.has( id ) ) ) && ( ! enOnly.length || enOnly.some( ( id ) => seen.en.has( id ) ) )
     && ! viOnly.some( ( id ) => seen.en.has( id ) ) && ! enOnly.some( ( id ) => seen.vi.has( id ) ),
     { viOnly: viOnly.length, enOnly: enOnly.length } );
+  verify( 'tips: a tip whose langs leave a language out (an English-only mnemonic) never shows on that language\'s page, on any card',
+    [ 'vi', 'en' ].every( ( l ) => ! [ ...tipsIndex.values() ].some( ( tip ) => tip.langs && ! tip.langs.includes( l ) && seen[ l ].has( tip.id ) ) ),
+    { enOnlyHiddenInVi: [ ...tipsIndex.values() ].filter( ( tip ) => same( tip.langs, [ 'en' ] ) ).length } );
   verify( 'tips: the class and region cards with tips open from the Parts panel (' + ( targets.length - byCard.size ) + ')', ! problems.open.length, problems.open.slice( 0, 8 ) );
   verify( 'tips: no fact is both in a shown sentence and a bullet', ! problems.twice.length, problems.twice.slice( 0, 8 ) );
   const twins = [ ...tipsIndex.values() ].filter( ( tip ) => tip.twin && tip.checked?.status === 'checked' ).length;
@@ -390,6 +416,23 @@ async function runTipBoxCases( app, verify, stage ) {
   verify( 'tips: no tip in the More list repeats the box tip', ! problems.repeat.length
     && repeats( 'x “Trên chày, dưới gót, trước ghe”: xương sên khớp', 'Trên chày, dưới gót, trước ghe, / Sên không cơ bám' ),
     { bad: problems.repeat.slice( 0, 8 ), talusVi: boxes[ 'talus:vi' ] } );
+  verify( 'tips: every bone, landmark and group card with checked tips opens with a tip box showing one of its own tips (' + tipCards + ' cards)', tipCards > 0 && ! problems.shown.length, problems.shown.slice( 0, 8 ) );
+  // content-level: for every card the rows and facts the page can show honour langs, in both languages
+  {
+    const leaks = [];
+    let restricted = 0;
+    for ( const l of [ 'vi', 'en' ] ) for ( const c of content.cards.values() ) {
+      for ( const row of content.sentences( c, 'all', l ) ) {
+        if ( row.langs && ! row.langs.includes( l ) ) leaks.push( c.id + ':' + l + ':row' );
+        for ( const fid of row.facts_in_text || [] ) if ( content.facts.get( fid )?.langs && ! content.facts.get( fid ).langs.includes( l ) ) leaks.push( c.id + ':' + l + ':' + fid );
+      }
+      for ( const f of content.factLines( c, 'all', l ) ) if ( f.langs && ! f.langs.includes( l ) ) leaks.push( c.id + ':' + l + ':' + f.id );
+    }
+    for ( const c of content.cards.values() ) for ( const row of [ ...( c.text?.core || [] ), ...( c.text?.extra || [] ) ] ) if ( row.langs ) restricted ++;
+    for ( const f of content.facts.values() ) if ( f.langs ) restricted ++;
+    verify( 'langs: no English-only fact, card row or tip is shown in Vietnamese and no Vietnamese-only one in English (cards, landmark cards, groups; ' + restricted + ' restricted rows and facts, ' + [ ...tipsIndex.values() ].filter( ( tip ) => tip.langs ).length + ' restricted tips)',
+      ! leaks.length && ! problems.langRows.length, { leaks: leaks.slice( 0, 6 ), shown: problems.langRows.slice( 0, 6 ) } );
+  }
   verify( 'tips: no landmark card is left without a line saying what it is', ! problems.empty.length, problems.empty.slice( 0, 8 ) );
   // the Vietnamese page shows no English-only mnemonic (origin circulating-en); the English page still does
   {

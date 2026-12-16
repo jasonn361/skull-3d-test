@@ -1,3 +1,8 @@
+import { getLang } from './i18n.js';
+
+// A row, fact or tip with a langs list is shown only on a page in one of those languages (none = both).
+export const langOk = ( row, lang = getLang() ) => ! row?.langs || ! lang || row.langs.includes( lang );
+
 // Optional section content is loaded after the model's first frame.
 async function read( url ) {
   if ( ! url ) return null;
@@ -81,15 +86,15 @@ export class SectionContent {
     return card?.type === 'group' ? card.names?.members_vi_draft === true : card?.names?.vi_draft === true;
   }
 
-  sentences( card, depth ) {
+  sentences( card, depth, lang = getLang() ) {
     const { core = [], extra = [] } = card?.text || {};
-    return ( depth === 'all' ? [ ...core, ...extra ] : core ).filter( ( row ) =>
-      row.facts_in_text?.length && row.facts_in_text.every( ( id ) => allowedFact( this.facts.get( id ) ) ) );
+    return ( depth === 'all' ? [ ...core, ...extra ] : core ).filter( ( row ) => langOk( row, lang ) &&
+      row.facts_in_text?.length && row.facts_in_text.every( ( id ) => allowedFact( this.facts.get( id ) ) && langOk( this.facts.get( id ), lang ) ) );
   }
 
-  factLines( card, depth ) {
+  factLines( card, depth, lang = getLang() ) {
     return ( card?.facts || [] ).map( ( id ) => this.facts.get( id ) ).filter( ( fact ) =>
-      allowedFact( fact ) && ( depth === 'all' || fact.depth === 'core' ) );
+      allowedFact( fact ) && langOk( fact, lang ) && ( depth === 'all' || fact.depth === 'core' ) );
   }
 
   attachmentFacts( card, depth ) {
@@ -247,6 +252,8 @@ export class RelationIndex {
       const status = row.fact ? fact?.status : row.status;
       if ( ! type || ! shownStatus( status ) || ! this.entities.has( row.a ) || ! this.entities.has( row.b ) ) continue;
       const rel = { ...row, status, text: row.fact ? fact.text : row.text, depth: row.depth === 'core' ? 'core' : 'extra' };
+      // a row lifted from an English-only (or Vietnamese-only) fact is shown on that page only
+      if ( row.fact && fact?.langs && ! row.langs ) rel.langs = fact.langs;
       this.rows.push( rel );
       const filed = new Set();
       for ( const end of [ row.a, row.b ] ) {
@@ -306,7 +313,8 @@ export class RelationIndex {
   //   card and not the card itself), other (the far end), others (for a joint: the facing
   //   bones), group }. depth 'core' lists core rows only.
   relationsFor( id, depth = 'all' ) {
-    const key = id + '|' + depth;
+    const lang = getLang();
+    const key = id + '|' + depth + '|' + lang;
     if ( this.cache.has( key ) ) return this.cache.get( key );
     const views = [];
     // a member of a group also lists what is said of the whole group (a fracture of "the toes"),
@@ -322,6 +330,7 @@ export class RelationIndex {
     }
     for ( const rel of rows ) {
       if ( depth !== 'all' && rel.depth !== 'core' ) continue;
+      if ( ! langOk( rel, lang ) ) continue;
       const mine = [ id, ...groups ];
       const onA = this.chain( rel.a ).some( ( end ) => mine.includes( end ) ), onB = this.chain( rel.b ).some( ( end ) => mine.includes( end ) );
       // a row inside one card (both ends on it) is listed once, from its a end

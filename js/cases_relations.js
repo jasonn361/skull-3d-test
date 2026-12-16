@@ -75,6 +75,7 @@ export async function runCases( app, { check, stage, out } ) {
     stage( 'relations: both ends' );
     const oneEnd = [];
     for ( const rel of index.rows ) {
+      if ( rel.langs && ! rel.langs.includes( getLang() ) ) continue;   // a row for the other language's page only is not listed here
       // (a view may stand for several stored rows: one joint through several surfaces, one sentence)
       const has = ( view ) => ( view.rels || [ view.rel ] ).includes( rel );
       const fromB = index.relationsFor( rel.b, 'all' ).some( ( view ) => has( view ) && view.side === 'b' );
