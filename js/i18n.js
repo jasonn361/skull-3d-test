@@ -625,6 +625,24 @@ const SECTION_TEXT = {
   np_go_release: {"vi": "Thả tay để mở", "en": "Let go to open"},
   np_go_last: {"vi": "Đây là trang ghi chú cuối cùng", "en": "This is your last note page"},
   np_go_first: {"vi": "Đây là trang ghi chú đầu tiên", "en": "This is your first note page"},
+  // 2026-12-15 (his asks): a 3D picture's view changed in place, and a new page made from inside a
+  // note page. The vi texts are drafts for the Vietnamese reader (brief 13).
+  np_new_after: {"vi": "Trang mới sau trang này", "en": "New page after this one"},
+  np_view_edit: {"vi": "Đổi góc nhìn", "en": "Change view"},
+  np_view_hint: {"vi": "Một ngón: xoay · Hai ngón: thu phóng, di chuyển", "en": "One finger: turn · Two fingers: zoom, move"},
+  np_view_done: {"vi": "Xong", "en": "Done"},
+  np_view_cancel: {"vi": "Hủy", "en": "Cancel"},
+  np_view_label: {"vi": "Khung nhìn 3D của hình: kéo để xoay", "en": "The picture's 3D view: drag to turn"},
+  np_view_old: {"vi": "Hình này được chụp trước khi có thể đổi góc nhìn.", "en": "This picture was taken before its view could be changed."},
+  np_view_other: {"vi": "Hình này thuộc vùng khác. Mở vùng đó để đổi góc nhìn.", "en": "This picture is of another region. Open that region to change its view."},
+  np_view_off: {"vi": "Chưa mở được khung nhìn 3D. Thử lại sau.", "en": "The 3D view could not open. Try again later."},
+  np_lm_label: {"vi": "Mốc số {n} trên mô hình 3D: kéo để xoay", "en": "Landmark {n} on the 3D model: drag to turn"},
+  // 2026-12-16 (his asks): the Pencil turns "Draw with finger" off; a page deleted with a hold on its
+  // thumbnail. The vi texts are drafts for the Vietnamese reader (brief 13).
+  finger_off_pen: {"vi": "Đã nhận bút: tắt “Vẽ bằng ngón tay”. Một ngón tay giờ dùng để cuộn trang.", "en": "Pen found: “Draw with finger” is off. One finger now scrolls the page."},
+  page_hold_menu: {"vi": "Tùy chọn trang {n}", "en": "Page {n} options"},
+  page_delete_ask: {"vi": "Xóa trang này? Bạn có thể khôi phục trong mục Đã xóa.", "en": "Delete this page? You can restore it from Deleted."},
+  page_delete_no: {"vi": "Giữ lại", "en": "Keep it"},
   // ---- end of stage 3a
 };
 

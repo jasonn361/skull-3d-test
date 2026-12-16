@@ -423,3 +423,76 @@ html.np-open #hint { display: none; }
 .np-menu-head { margin: 4px 10px 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
 /* a page with the chosen landmark: a ring in the accent colour */
 .note-thumb.has-lm .note-thumb-pic { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+/* 2026-12-15 (his ask): "+ Trang mới" in the page's bar, its chooser */
+.np-newpage { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; margin-left: 4px; padding: 0 12px 0 8px; border-radius: 12px; background: var(--hover); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.np-newpage[aria-expanded="true"] { background: var(--line); }
+@media (hover: hover) { .np-newpage:hover { background: var(--line); } }
+/* one row with the tools on a narrow screen (an iPad on its side): its picture alone */
+@media (min-width: 1000px) and (max-width: 1239px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
+@media (max-width: 519px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
+.np-new-title { margin: 4px 10px 4px; font-size: 13px; font-weight: 650; color: var(--muted); }
+/* 2026-12-15 (his ask): a 3D picture's view changed in place */
+.np-pic-view { position: absolute; box-sizing: border-box; pointer-events: auto; touch-action: none; display: inline-flex; align-items: center; margin: 0; min-width: 0; min-height: 0; max-width: none;
+  white-space: nowrap; border: 0; background: #2f7df6; color: #fff; font-weight: 650; line-height: 1; cursor: pointer; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 2px 8px rgba(0, 0, 0, 0.25); }
+.np-pic-view[hidden] { display: none; }
+.np-pic-view .n-ico, .np-pic-view .n-ico svg { width: 1.35em; height: 1.35em; }
+.np-pic-view .n-ico { display: inline-flex; }
+@media (hover: hover) { .np-pic-view:hover { background: #1a5fd0; } }
+.np-pic-view:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.np-view-edit { position: absolute; box-sizing: border-box; z-index: 3; pointer-events: auto; touch-action: none; border-radius: 9px; overflow: hidden; background: #e3e8ef;
+  box-shadow: 0 0 0 3px #2f7df6, 0 0 0 7px rgba(47, 125, 246, 0.25), 0 6px 24px rgba(0, 0, 0, 0.3); }
+.np-view-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.np-view-canvas:active { cursor: grabbing; }
+.np-view-edit.saving .np-view-canvas { opacity: 0.8; }
+#np-view-bar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6; box-sizing: border-box; display: flex; align-items: center; gap: 10px;
+  max-width: calc(100% - 16px); padding: 6px 6px 6px 14px; border-radius: 16px; background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3); }
+#np-view-bar > .n-ico { color: #2f7df6; flex: none; }
+.np-view-words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.np-view-title { font-size: 15px; font-weight: 650; white-space: nowrap; }
+.np-view-hint { font-size: 12.5px; color: var(--muted); }
+.np-view-cancel, .np-view-done { flex: none; min-width: 72px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 650; }
+.np-view-cancel { background: var(--hover); }
+.np-view-done { background: #2f7df6; color: #fff; }
+@media (hover: hover) { .np-view-done:hover { background: #1a5fd0; } }
+#note-page.np-view-on #np-bar { opacity: 0.45; }
+#note-page.np-view-on .np-go-band { opacity: 0.4; }
+@media (max-width: 519px) { .np-view-hint { display: none; } }
+/* 2026-12-15 (his ask): a label page's landmark shown in place, right beside its number */
+.np-lm-view { padding: 6px 10px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: calc(100% - 16px); }
+.np-lm-head { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.np-lm-title { margin: 0; font-size: 15px; font-weight: 650; }
+.np-lm-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+.np-lm-canvas { display: block; border-radius: 10px; touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab; }
+.np-lm-hint { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; max-width: 300px; }
+.np-lm-name { margin: 2px 0 0; font-size: 15px; font-weight: 650; text-align: center; max-width: 300px; }
+/* brief 48: her note pages as one book: the page before over the sheet, the next page under it,
+   with a labelled join between two pages (js/notes_book.js) */
+.nb-leaf { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; will-change: transform; overflow: visible; }
+.nb-leaf[hidden] { display: none; }
+.nb-sheet { display: block; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.3); background: #fff; }
+.nb-freeze { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; }
+.nb-leaf { cursor: pointer; }
+.nb-join { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; box-sizing: border-box; pointer-events: none; }
+.nb-join-text { font-size: 13px; color: var(--muted); }
+.nb-join-page::before, .nb-join-page::after { content: ''; flex: 1 1 0; max-width: 160px; height: 1px; background: var(--line); }
+.nb-join-head {
+  max-width: min(620px, 100%); padding: 8px 18px; border-radius: 22px; background: var(--panel-solid); border: 1px solid var(--line);
+  box-shadow: var(--shadow); font-size: 15px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nb-join-kind { font-weight: 700; color: var(--np-go-ring); }
+.nb-join-where { font-weight: 600; color: var(--text); }
+#note-page.np-other #np-place { color: var(--np-go-ring); }
+@media (max-width: 519px) { .nb-join-head { font-size: 14px; } }
+
+/* 2026-12-16 (his ask): a hold on a page's thumbnail opens a small menu (Delete page, then a confirm) */
+.note-thumb { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.note-hold {
+  position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 2px; min-width: 220px; max-width: calc(100vw - 16px);
+  padding: 6px; border-radius: var(--r); background: var(--panel-solid); color: var(--text); border: 1px solid var(--line);
+  box-shadow: var(--shadow); animation: rise var(--t) ease-out;
+}
+.note-hold.ask { width: 300px; }
+.note-hold-ask { margin: 6px 8px 4px; font-size: 15px; line-height: 1.45; }
+.note-hold-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; text-align: left; font-size: 15px; border-radius: 8px; background: transparent; }
+.note-hold-row.danger { color: var(--note-warn); }
+@media (hover: hover) { .note-hold-row:hover { background: var(--hover); } }

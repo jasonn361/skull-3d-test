@@ -1998,7 +1998,9 @@ export class Viewer {
   // The move it would make now: { target, radius, dx, dy, back } (null: none needed or possible).
   keepInViewMove() {
     const a = this._ap, id = a.id;
-    if ( ! a.on || ! id || this.stressCount !== 1 || ! this.width ) return null;
+    // (not in a view of a few pixels: a note page over the window shrinks it to 1 x 1, where no
+    // move can ever keep the part in view and the camera would be moved again and again)
+    if ( ! a.on || ! id || this.stressCount !== 1 || this.width < 8 || this.height < 8 ) return null;
     const pts = this._partPoints( id );
     if ( ! pts ) return null;
     const cam = this.camera, c = this.controls, m = this.root.matrixWorld;

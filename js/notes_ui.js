@@ -4,12 +4,13 @@
 // drawing screen is js/note_page.js. Mounted by main.js after the first frame, as a feature.
 import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
-import { openNotes, mapId, isRetired, shownDeleted, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
+import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { SECTIONS } from './sections.js';
 import { fold } from './tree.js';
 import { t, fill, nameOf, getLang } from './i18n.js';
 import { notice } from './ui.js';
+const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
 import { openNotePage, openPage, livePages, makeThumb, readBlob, labelEntries, el, button, icon } from './note_page.js';
 
@@ -32,12 +33,13 @@ export function notesOrder( trees, list, renames, also = null ) {
   const of = ( id ) => { if ( ! byPart.has( id ) ) byPart.set( id, { id, note: null, pages: [], name: null, sec: null } ); return byPart.get( id ); };
   for ( const r of list.notes ) if ( r.text.trim() ) { const p = of( mapId( r.part, renames ) ); p.note = r; p.name = r.name; p.sec = r.sec; }
   for ( const h of list.pages ) if ( ! shownDeleted( h ) ) { const p = of( mapId( h.part, renames ) ); p.pages.push( h ); if ( ! p.name ) { p.name = h.name; p.sec = h.sec; } }
-  for ( const p of byPart.values() ) p.pages.sort( ( a, b ) => compareHlc( a.created, b.created ) );
   if ( also && ! list.pages.some( ( h ) => h.id === also.id ) ) {
     const p = of( mapId( also.part, renames ) );
     p.pages.push( also );
     if ( ! p.name ) { p.name = also.name; p.sec = also.sec; }
   }
+  // her order of a part's pages (2026-12-15: a page made from inside another sits right after it)
+  for ( const p of byPart.values() ) p.pages.sort( pageOrder );
   const idLists = trees.map( ( tr ) => ( tr.ok ? tr.groups.flatMap( ( g ) => g.parts ) : null ) );
   const gone = new Set( [ ...byPart.values() ].filter( ( p ) => isRetired( p.id, renames || {}, idLists, list.renamesOk ) ).map( ( p ) => p.id ) );
   const placed = new Set(), sections = [];
@@ -409,11 +411,114 @@ class NotesFeature {
     const pic = el( 'span', 'note-thumb-pic' );
     btn.append( pic );
     if ( n ) btn.append( el( 'span', 'note-thumb-n', String( n ) ) );
-    btn.addEventListener( 'click', open );
+    btn.addEventListener( 'click', ( e ) => {
+      // a hold opened the page's menu: the click that ends it opens nothing
+      if ( btn.dataset.held ) { delete btn.dataset.held; e.preventDefault(); return; }
+      open( e );
+    } );
+    this.holdable( btn, n );
     const have = this.thumbs.get( h.id );
     if ( have ) this.showThumb( btn, have.url );
     else if ( this.seen ) this.seen.observe( btn ); else this.loadThumb( btn );
     return btn;
+  }
+  // 2026-12-16 (his ask): a hold on a page's thumbnail (about half a second, the finger still), or a
+  // right click, opens a small menu with "Delete page"; deleting asks first and then goes the usual
+  // way (the deleted list, the notice with Undo): never gone for good. A tap still opens the page; a
+  // move (the list scrolled) is no hold.
+  holdable( btn, n ) {
+    let timer = 0, x0 = 0, y0 = 0;
+    const stop = () => { clearTimeout( timer ); timer = 0; };
+    btn.addEventListener( 'pointerdown', ( e ) => {
+      if ( e.button !== 0 ) return;
+      stop();
+      x0 = e.clientX; y0 = e.clientY;
+      timer = setTimeout( () => { timer = 0; btn.dataset.held = '1'; this.openHoldMenu( btn, n ); }, HOLD_MS );
+    } );
+    btn.addEventListener( 'pointermove', ( e ) => { if ( timer && Math.hypot( e.clientX - x0, e.clientY - y0 ) > HOLD_PX ) stop(); } );
+    for ( const ev of [ 'pointerup', 'pointercancel', 'pointerleave' ] ) btn.addEventListener( ev, stop );
+    btn.addEventListener( 'contextmenu', ( e ) => {
+      e.preventDefault();
+      stop();
+      if ( ! this.hold || this.hold.btn !== btn ) this.openHoldMenu( btn, n );
+    } );
+  }
+  openHoldMenu( btn, n ) {
+    this.closeHoldMenu();
+    const id = btn.dataset.page;
+    if ( ! id || ! btn.isConnected || openPage() ) return;
+    const menu = el( 'div', 'note-hold' );
+    menu.id = 'note-hold-menu';
+    menu.setAttribute( 'role', 'menu' );
+    menu.setAttribute( 'aria-label', fill( t( 'page_hold_menu' ), { n: n || '' } ).trim() );
+    const del = button( 'note-hold-row danger' );
+    del.setAttribute( 'role', 'menuitem' );
+    del.dataset.act = 'delete';
+    del.append( icon( 'trash', 20 ), el( 'span', null, t( 'page_delete' ) ) );
+    del.addEventListener( 'click', () => this.askDelete( id ) );
+    menu.append( del );
+    document.body.append( menu );
+    // under the thumbnail, else over it; always inside the window (placed again when it grows)
+    const place = () => {
+      const r = btn.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
+      const left = Math.max( 8, Math.min( innerWidth - mw - 8, r.left + r.width / 2 - mw / 2 ) );
+      const top = r.bottom + 6 + mh <= innerHeight - 8 ? r.bottom + 6 : Math.max( 8, Math.min( innerHeight - 8 - mh, r.top - 6 - mh ) );
+      menu.style.left = Math.round( left ) + 'px';
+      menu.style.top = Math.round( top ) + 'px';
+    };
+    place();
+    const outside = ( e ) => { if ( ! menu.contains( e.target ) && e.target !== btn ) this.closeHoldMenu(); };
+    const key = ( e ) => { if ( e.key === 'Escape' ) { e.preventDefault(); e.stopPropagation(); this.closeHoldMenu( true ); } };
+    // (a frame later: the pointer that opened it is not its outside tap)
+    const arm = requestAnimationFrame( () => document.addEventListener( 'pointerdown', outside, true ) );
+    document.addEventListener( 'keydown', key, true );
+    this.hold = { btn, menu, id, place, off: () => { cancelAnimationFrame( arm ); document.removeEventListener( 'pointerdown', outside, true ); document.removeEventListener( 'keydown', key, true ); } };
+    del.focus( { preventScroll: true } );
+  }
+  closeHoldMenu( focusBack ) {
+    const h = this.hold;
+    if ( ! h ) return;
+    this.hold = null;
+    h.off();
+    h.menu.remove();
+    // (the click that ends a hold is skipped once; a menu closed another way leaves no skip behind)
+    setTimeout( () => { if ( h.btn ) delete h.btn.dataset.held; }, 400 );
+    if ( focusBack && h.btn.isConnected ) h.btn.focus( { preventScroll: true } );
+  }
+  // the confirm: the same small box asks first
+  askDelete( id ) {
+    const h = this.hold;
+    if ( ! h || h.id !== id ) return;
+    const m = h.menu;
+    m.setAttribute( 'role', 'alertdialog' );
+    m.classList.add( 'ask' );
+    const q = el( 'p', 'note-hold-ask', t( 'page_delete_ask' ) );
+    q.id = 'note-hold-q';
+    m.setAttribute( 'aria-labelledby', q.id );
+    const yes = button( 'note-hold-row danger' );
+    yes.dataset.act = 'confirm';
+    yes.append( icon( 'trash', 20 ), el( 'span', null, t( 'page_delete' ) ) );
+    const no = button( 'note-hold-row' );
+    no.dataset.act = 'keep';
+    no.append( el( 'span', null, t( 'page_delete_no' ) ) );
+    no.addEventListener( 'click', () => this.closeHoldMenu( true ) );
+    yes.addEventListener( 'click', () => { this.closeHoldMenu(); this.deleteFromList( id ); } );
+    m.replaceChildren( q, yes, no );
+    h.place();
+    no.focus( { preventScroll: true } );
+  }
+  async deleteFromList( id ) {
+    const changed = () => { this.noted = null; this.gridKey = null; this.host.refreshTree?.(); this.refresh(); if ( this.my ) this.fillMyNotes(); };
+    try { await this.notes.deletePage( id ); } catch ( e ) { /* the lists show what the store holds */ }
+    changed();
+    notice( () => t( 'page_deleted' ), 12000, { label: () => t( 'undo' ), fn: () => {
+      notice( '', 1 );
+      Promise.resolve( this.notes.restorePage( id ) ).catch( () => {} ).then( () => {
+        changed();
+        const to = [ ...document.querySelectorAll( '.note-thumb' ) ].find( ( x ) => x.dataset.page === id && x.tagName === 'BUTTON' );
+        if ( to && to.getClientRects().length ) to.focus( { preventScroll: true } );
+      } );
+    } } );
   }
   showThumb( btn, url ) {
     const pic = btn.querySelector( '.note-thumb-pic' );
@@ -463,7 +568,7 @@ class NotesFeature {
   // the folded row at the foot: her deleted pages and set-aside texts, each with Restore (2.4)
   fillDeleted() {
     const b = this.box, rec = this.notes.noteFor( b.part.id );
-    const pages = this.notes.pagesFor( b.part.id ).filter( ( h ) => shownDeleted( h ) ).sort( ( x, y ) => compareHlc( y.st.deleted, x.st.deleted ) );
+    const pages = this.notes.pagesFor( b.part.id ).filter( ( h ) => shownDeleted( h ) ).sort( pageOrder ); // brief 48: page order, not the date deleted
     const texts = rec ? deletedList( rec ) : [];
     const n = pages.length + texts.length;
     const key = getLang() + '|' + b.part.id + '|' + this.deletedOpen + '|' + pages.map( ( h ) => h.id ).join( ',' ) + '|' + texts.map( ( x ) => x.kind + x.hlc ).join( ',' );
@@ -541,7 +646,15 @@ class NotesFeature {
     // card's title and tabs, nor sticks out of the card on a laptop)
     menu.classList.add( 'inline' );
     this.pageLine.after( menu );
+    // upright, the sheet is a third of the height (2026-12-16): the chooser needs it tall to be seen
+    // (the sheet cannot be tall while the parts list is open: the list closes first, as it would
+    // be covered by the note page she is about to open anyway)
+    if ( ! matchMedia( this.app.WIDE ).matches ) {
+      if ( ! $( 'parts-drawer' )?.hidden ) this.app.setPartsOpen?.( false );
+      this.host.sheetTo?.( 'tall' );
+    }
     menu.scrollIntoView?.( { block: 'nearest' } );
+    requestAnimationFrame( () => { if ( this.menu && this.menu.el === menu ) menu.scrollIntoView?.( { block: 'nearest' } ); } );
     this.addBtn.setAttribute( 'aria-expanded', 'true' );
     this.addBtn.setAttribute( 'aria-controls', menu.id );
     // the keyboard (a menu): focus on the first row that can be chosen; arrows, Home and End move
@@ -589,9 +702,12 @@ class NotesFeature {
       const lm = this.app.landmarks && this.app.landmarks.active;
       const page = await openNotePage( this.ctx, {
         part, pageId: o.pageId || null, bg: o.bg || null, retired: !! o.retired, enter: o.enter || null,
+        order: typeof o.order === 'number' && isFinite( o.order ) ? o.order : null,
+        // brief 48: a page turned to in the book: where it lies on the screen, and the page she left as a picture
+        startView: o.startView || null, carry: o.carry || null,
         // brief 38: the bands over and under the sheet
         neighbours: ( cur ) => this.neighbours( cur ),
-        goTo: ( tg, dir ) => this.goTo( tg, dir ),
+        goTo: ( tg, dir, extra ) => this.goTo( tg, dir, extra ),
         labelSheet: o.labelSheet || 0,
         labelNext: ( i ) => this.openPageOf( part, { bg: 'label', labelSheet: i } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
@@ -601,11 +717,15 @@ class NotesFeature {
         // from inside a page: the page before or after, or the chooser for a new one
         goPage: ( id ) => this.openPageOf( part, { pageId: id, retired: !! o.retired } ),
         newPage: () => { if ( this.box && this.box.part.id === part.id && this.addBtn.isConnected && ! this.menu ) this.openBgMenu(); },
+        // 2026-12-15: a page of the kind she chose inside the page, right after it, opened at once
+        newPageOf: ( x ) => this.openPageOf( part, { bg: x.bg, order: x.order, enter: x.enter, retired: !! o.retired } ),
         onClose: ( r ) => {
           if ( r.thumb ) this.setThumb( r.pageId, r.thumb );
           this.noted = null;
           this.gridKey = null;
           this.host.refreshTree?.();
+          // brief 48: a turn of the book: the next page opens at once (no layout, no focus between)
+          if ( r.handoff ) { this.refresh(); if ( this.my ) this.fillMyNotes(); return; }
           this.host.layout( false, false );
           this.refresh();
           if ( this.my ) this.fillMyNotes();
@@ -627,7 +747,7 @@ class NotesFeature {
     if ( cur.retired ) return null;
     const trees = await this.trees();
     const here = this.app.section.id;
-    const also = cur.stored ? null : { id: cur.id, part: cur.part, sec: cur.sec || here, name: cur.name, created: null };
+    const also = cur.stored ? null : { id: cur.id, part: cur.part, sec: cur.sec || here, name: cur.name, created: null, order: typeof cur.order === 'number' ? cur.order : null };
     const { flat } = notesOrder( trees, this.notes.list(), this.renames, also );
     const i = flat.findIndex( ( e ) => e.id === cur.id );
     if ( i < 0 ) return null;
@@ -645,7 +765,8 @@ class NotesFeature {
   // open a band's page (the page it came from is closed): its part is chosen as a tap on its card
   // would (the 3D view behind shows that part); another region is opened the usual way, and
   // the page opens there once its notes are read (the address's notes=)
-  async goTo( tg, dir ) {
+  // brief 48 (extra.book): a turn of the book, the page opens where it lies (extra.startView)
+  async goTo( tg, dir, extra ) {
     if ( tg.sec !== this.app.section.id ) {
       const entry = SECTIONS.find( ( s ) => s.id === tg.sec );
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
@@ -654,6 +775,7 @@ class NotesFeature {
     const mp = this.app.manifest.parts.find( ( x ) => x.id === tg.part );
     if ( ! mp ) return null;
     this.showPart( tg.part );
+    if ( extra && extra.book ) return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, startView: extra.startView, carry: extra.carry } );
     return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, enter: dir } );
   }
   showPart( id ) {

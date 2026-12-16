@@ -353,7 +353,7 @@ export class Ink {
     this._clearBgImg();
     this.cx = this.lx = null;
     if (V.active === this) V.active = null;
-    if (this.pencilSeen && this.finger) { this.finger = false; if (this.o.onFinger) this.o.onFinger(false); }   // Q43 (a)
+    // (Q43 (a) turned finger drawing off when a page closed; 2026-12-16 his ask: it is kept for every page)
   }
 
   // ----- strokes and marks -----
@@ -413,7 +413,9 @@ export class Ink {
     if (t.colour != null) this.sel[k].c = t.colour;
     if (t.width != null) this.sel[k].w = t.width;
   }
-  setFinger(on) { this.finger = !!on; }     // an open stroke is not changed by it (3.2)
+  setFinger(on, byHand) { this.finger = !!on; this.fingerHand = !!on && !!byHand; }     // an open stroke is not changed by it (3.2)
+  // 2026-12-16 (his ask): a pen turns finger drawing off (not when she turned it on by hand on this page)
+  _penOffFinger() { if (this.finger && !this.fingerHand) { this.finger = false; if (this.o.onFinger) this.o.onFinger(false); } }
   setBackground(b) {
     this.bgState = b || { kind: 'blank' };
     this._applyBg();
@@ -451,6 +453,20 @@ export class Ink {
   setRoom(r) {
     this.room = { top: Math.max(0, +(r && r.top) || 0), bottom: Math.max(0, +(r && r.bottom) || 0) };
     this._clamp(this.view); this.cssDirty = true; this._sched();
+  }
+  // brief 48: the view came to rest after a move of hers (fingers up, the wheel quiet, the mouse up)
+  _settle() { if (!this.dead && this.o.onSettle) { try { this.o.onSettle(); } catch (e) { this.diag.errors++; } } }
+  // brief 48: the sheet as it looks, into ctx at k device px per sheet unit (a still copy of the page)
+  paintInto(ctx, k) {
+    const v = shared(), w = this.sheet.w, h = this.sheet.h;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = K.PAPER; ctx.fillRect(0, 0, w * k, h * k);
+    if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) { try { ctx.drawImage(v.bgImg, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    if (this.o.decor) { ctx.save(); try { this.o.decor(ctx, k); } catch (e) { /* the page without its words */ } ctx.restore(); }
+    this._paintAll(ctx, null, k);
+    ctx.restore();
   }
   // a pull past the sheet's end and its room: only at the fit (not zoomed in past the width) and
   // never while a stroke or a tool is open; the host may say no (a popup, typing)
@@ -795,7 +811,7 @@ export class Ink {
     if (type === 'pen' && !this.pencilSeen) {
       this.pencilSeen = true; this.finger = false;
       if (this.o.onPencilSeen) this.o.onPencilSeen({ finger: false });
-    }
+    } else if (type === 'pen') this._penOffFinger();
     if (type === 'pen' && this._anyTouch()) this.diag.touch_at_pen++;
     try { this.host.setPointerCapture(e.pointerId); } catch (x) { /* none */ }
     const rec = { id: e.pointerId, type, cx: e.clientX, cy: e.clientY, w: 0, h: 0, t0: t, role: 'none' };
@@ -882,6 +898,7 @@ export class Ink {
       if (type === 'pen' && (e.buttons & 1) && !this.st) {
         const r = this.host.getBoundingClientRect(); this.rl = r.left; this.rt = r.top;
         if (!this.pencilSeen) { this.pencilSeen = true; this.finger = false; if (this.o.onPencilSeen) this.o.onPencilSeen({ finger: false }); }
+        else this._penOffFinger();
         rec = { id: e.pointerId, type, cx: e.clientX, cy: e.clientY, w: 0, h: 0, t0: t, role: 'none' };
         this.ptr.set(e.pointerId, rec);
         this.diag.lost_down++;
@@ -940,7 +957,7 @@ export class Ink {
 
   _up(e) {
     const t = this._time(e), type = e.pointerType || 'mouse';
-    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this._endPull(false); this.redrawDue = true; this._sched(); return; }
+    if (this.pdrag && this.pdrag.id === e.pointerId) { this.pdrag = null; this._endPull(false); this.redrawDue = true; this._sched(); this._settle(); return; }
     const rec = this.ptr.get(e.pointerId);
     if (!rec) return;
     this.ptr.delete(e.pointerId);
@@ -991,6 +1008,8 @@ export class Ink {
       if (this.st && this.st.type === 'touch') this._dropStroke();
       this.palmLock = true; return;
     }
+    // a second finger while one finger scrolls the page (finger drawing off): the two then zoom and move
+    if (this.gest && this.gest.solo) { const s = this.ptr.get(this.gest.id); this.gest = null; if (s) s.role = 'free'; }
     if (this.gest) { rec.role = 'ignored'; return; }
     const other = live[0];
     if (other) {
@@ -1005,6 +1024,14 @@ export class Ink {
   }
   _touchMove(rec, e, t) {
     if (this.gest && (rec.id === this.gest.a || rec.id === this.gest.b)) return this._gestMove(rec);
+    // 2026-12-16 (his ask): with finger drawing off, one finger moves the page (as two do; the pull to
+    // the next page and the settle included); a tap stays a tap until it moves
+    if (!this.gest && rec.role === 'free' && !this.st && !this.finger && this.tool !== 'text' && Math.hypot(rec.cx - rec.x0, rec.cy - rec.y0) >= K.TAP_PX) {
+      rec.role = 'gesture';
+      this.gest = { a: rec.id, b: rec.id, mode: 'pan1', solo: true, id: rec.id, lx: rec.x0, ly: rec.y0, v0: { ...this.view } };
+      this._setPull(0);
+      return this._gestMove(rec);
+    }
     if (rec.role === 'draw' && this.st && this.st.pid === rec.id) {
       this._samples(this.st, e, t);
       if (this.st && !this.st.resolved && t - this.st.t0 >= K.TENTATIVE_MS) this.st.resolved = true;
@@ -1070,6 +1097,7 @@ export class Ink {
     this._endPull(!!byPen);
     if (byPen && g) for (const id of [g.a, g.b]) { const p = this.ptr.get(id); if (p) p.role = 'ignored'; }
     this.redrawDue = true; this._sched();
+    if (!byPen) this._settle();
   }
 
   _wheel(e) {
@@ -1096,7 +1124,7 @@ export class Ink {
       if (this.pull) this.pullTimer = setTimeout(() => { this.pullTimer = 0; this._endPull(false); }, 240);
     }
     clearTimeout(this.wheelTimer);
-    this.wheelTimer = setTimeout(() => { this.wheelTimer = 0; this.redrawDue = true; this._sched(); }, 150);
+    this.wheelTimer = setTimeout(() => { this.wheelTimer = 0; this.redrawDue = true; this._sched(); this._settle(); }, 150);
   }
 
   // ----- ending a stroke -----
@@ -1801,4 +1829,25 @@ export class Ink {
     };
     V.active = this;
   }
+}
+
+// brief 48: a page that is not open, drawn into ctx at k device px per sheet unit (the pages over and
+// under the open one). o: { sheet, strokes (as Ink takes them), marks, kind ('lined' | 'grid' |
+// 'blank'), img (a drawable: a view page's still), holes (picture boxes), decor(ctx) }. A tape is
+// drawn closed, as on a picture of the page.
+export function paintSheet(ctx, o) {
+  const p = Object.create(Ink.prototype);
+  p.sheet = o.sheet; p.speedThin = false; p.recs = []; p.byId = new Map(); p.marks = new Map();
+  p.bgState = { kind: o.kind || 'blank' }; p.o = { ruleHoles: () => o.holes || [] }; p._flat = true;
+  for (const s of o.strokes || []) if (s && s.points && s.points.length) p._insert(p._mkRec(s));
+  for (const m of o.marks || []) p._applyMark(m);
+  const k = o.k, w = o.sheet.w, h = o.sheet.h;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = K.PAPER; ctx.fillRect(0, 0, w * k, h * k);
+  if (o.img) { try { ctx.drawImage(o.img, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  if (o.decor) { ctx.save(); try { o.decor(ctx); } catch (e) { /* without */ } ctx.restore(); }
+  p._paintAll(ctx, null, k);
+  ctx.restore();
 }

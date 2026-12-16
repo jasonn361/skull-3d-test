@@ -1,12 +1,13 @@
 // Self-test cases of stage 3a (her notes): the Notes tab, the note page, sharing and My notes.
 // They run in every section, on the memory backend (nothing of the self-test reaches the device's
 // database), and put the page back as they found it: the cases after them expect no card change.
-import { fill, getLang, t, textIn } from './i18n.js';
+import { fill, getLang, t, textIn, nameOf } from './i18n.js';
 import { notice } from './ui.js';
 import { notesOrder } from './notes_ui.js';
 import { packPoints } from './notes_pack.js';
-import { openPage, goLabel, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R, viewPicture, photoPicture } from './note_page.js';
-import { PIC_MAX_BYTES } from './notes_store.js';
+import * as THREE from 'three';
+import { openPage, livePages, goLabel, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R, viewPicture, photoPicture, partPicture, picMeta } from './note_page.js';
+import { PIC_MAX_BYTES, okPicView, pagePlace } from './notes_store.js';
 import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
 import { checkStroke, checkHeader, shownStrokes, checkBox } from './notes_store.js';
 import { packPage, unpackPage } from './notes_pack.js';
@@ -236,6 +237,62 @@ export async function runCases( app, { check, stage, out } ) {
     $( 'notice' ).querySelector( 'button' ).click();
     await until( () => !! document.querySelector( 'button.note-thumb' ) );
     test( 'Undo brings the page back', document.querySelector( 'button.note-thumb' )?.dataset.page === id );
+
+    // ---- 2026-12-16 (his ask): a hold on a page's thumbnail opens a small menu with Delete page; it
+    // asks first; the page goes to the deleted list with Undo; a tap still opens the page ----
+    {
+      const th = () => [ ...document.querySelectorAll( 'button.note-thumb' ) ].find( ( b ) => b.dataset.page === id );
+      const press = async ( b, { move = 0, ms = 650, click = true } = {} ) => {
+        const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const pe = ( type, dx ) => b.dispatchEvent( new PointerEvent( type, { pointerId: 31, pointerType: 'touch', isPrimary: true, clientX: x + dx, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true } ) );
+        pe( 'pointerdown', 0 );
+        if ( move ) { await wait( 60 ); pe( 'pointermove', move ); }
+        await wait( ms );
+        pe( 'pointerup', move );
+        if ( click ) b.click(); // the click a real press ends with
+        await frames( 2 );
+      };
+      const menu = () => $( 'note-hold-menu' );
+      const live = () => livePages( notes, partA ).some( ( h ) => h.id === id );
+      await press( th(), { move: 24, click: false } );
+      test( 'hold: a finger that moves (the list scrolled) opens no menu and no page', ! menu() && ! openPage() );
+      await press( th() );
+      const m1 = menu(), del = m1 && m1.querySelector( '[data-act="delete"]' );
+      test( 'hold: half a second on a thumbnail opens the small menu with "' + t( 'page_delete' ) + '" (48 px), and the page does not open',
+        !! m1 && ! openPage() && !! del && del.textContent === t( 'page_delete' ) && del.offsetHeight >= 44, { menu: !! m1, open: !! openPage(), h: del && del.offsetHeight } );
+      del.click();
+      await frames( 1 );
+      const ask = menu(), yes = ask && ask.querySelector( '[data-act="confirm"]' ), no = ask && ask.querySelector( '[data-act="keep"]' );
+      test( 'hold: Delete page asks first ("' + t( 'page_delete_ask' ) + '"), with Delete and Keep it, each 44 px at least',
+        !! ask && ask.getAttribute( 'role' ) === 'alertdialog' && ask.querySelector( '.note-hold-ask' )?.textContent === t( 'page_delete_ask' ) && !! yes && !! no && yes.offsetHeight >= 44 && no.offsetHeight >= 44 && live() );
+      no.click();
+      await frames( 2 );
+      test( 'hold: Keep it closes the menu and the page stays', ! menu() && live() && !! th() );
+      th().dispatchEvent( new MouseEvent( 'contextmenu', { bubbles: true, cancelable: true, button: 2 } ) );
+      await frames( 1 );
+      test( 'hold: a right click (a mouse) opens the same menu', !! menu() && ! openPage() );
+      escape();
+      await frames( 1 );
+      test( 'hold: Escape closes it, the focus back on the thumbnail', ! menu() && document.activeElement === th() );
+      await press( th() );
+      menu().querySelector( '[data-act="delete"]' ).click();
+      await frames( 1 );
+      menu().querySelector( '[data-act="confirm"]' ).click();
+      await until( () => ! th() && !! $( 'notice' ).querySelector( 'button' ), 3000 );
+      const rec = notes.list().pages.find( ( h ) => h.id === id );
+      test( 'hold: Delete confirmed: the page goes to the deleted list (kept, not gone for good) and the notice offers Undo',
+        ! th() && ! live() && !! rec && !! rec.deleted && ! $( 'notes-deleted' ).hidden && $( 'notice' ).querySelector( 'button' )?.textContent === t( 'undo' ), { rec: rec && { d: rec.deleted } } );
+      $( 'notice' ).querySelector( 'button' ).click();
+      await until( () => !! th(), 3000 );
+      test( 'hold: Undo brings the page back', !! th() && live() );
+      th().click();
+      await until( () => !! openPage(), 4000 );
+      test( 'hold: a tap still opens the page', !! openPage() && openPage().page.id === id );
+      escape();
+      await until( () => ! openPage() );
+      await until( () => !! th() );
+      await frames( 2 );
+    }
 
     // ---- the note mark of the list, My notes ----
     host.refreshTree?.();
@@ -610,6 +667,32 @@ export async function runCases( app, { check, stage, out } ) {
         test( 'Thêm also offers "Picture of the 3D view" and "Take or choose a photo", 44 px tall', !! rv && !! rp && rv.textContent.indexOf( t( 'add_view_pic' ) ) >= 0 && rp.textContent.indexOf( t( 'add_photo' ) ) >= 0 && rv.offsetHeight >= 44 && rp.offsetHeight >= 44 );
         const vp = viewPicture( app, pg.viewSize );
         test( 'a picture of the 3D view is a JPEG within the size limit', !! vp && vp.jpeg[ 0 ] === 0xFF && vp.jpeg[ 1 ] === 0xD8 && vp.jpeg.length <= PIC_MAX_BYTES && vp.w > 24 && vp.h > 24, vp && { w: vp.w, h: vp.h, bytes: vp.jpeg.length } );
+        // 2026-12-15 (his ask): "Picture of this part" and "Picture of the 3D view" are never alike: the
+        // part alone at a fixed textbook angle from the data, the view exactly as she has it posed
+        {
+          const vw = app.viewer, part = pg.page.part;
+          const camA = vw.camera.position.toArray().concat( vw.controls.target.toArray() );
+          const qA = vw.camera.quaternion.clone();
+          const pp1 = partPicture( app, part, pg.viewSize ), mp1 = pp1 && picMeta( app, 'part', part, pp1 ), mv1 = picMeta( app, 'view', part, vp );
+          // her camera turned: the part picture does not follow it; the view picture does
+          vw.tween = null;
+          vw.camera.position.copy( vw.controls.target.clone().add( vw.camera.position.clone().sub( vw.controls.target ).applyAxisAngle( vw.camera.up.clone().normalize(), 0.9 ) ) );
+          vw.camera.lookAt( vw.controls.target ); vw.camera.updateMatrixWorld( true );
+          const pp2 = partPicture( app, part, pg.viewSize ), mp2 = pp2 && picMeta( app, 'part', part, pp2 );
+          const vp2 = viewPicture( app, pg.viewSize ), mv2 = vp2 && picMeta( app, 'view', part, vp2 );
+          const same = ( a, b, e = 1e-4 ) => a.length === b.length && a.every( ( x, k ) => Math.abs( x - b[ k ] ) < e );
+          const camOf = ( m ) => m.cam.p.concat( m.cam.t );
+          test( 'the part picture is the part alone at a fixed angle from the data: the same picture and camera after her view is turned; the view picture follows her camera',
+            !! mp1 && !! mp2 && mp1.solo === part && same( camOf( mp1 ), camOf( mp2 ) ) && pp1.jpeg.length === pp2.jpeg.length && pp1.jpeg.every( ( x, k ) => x === pp2.jpeg[ k ] )
+            && !! mv1 && !! mv2 && ! mv1.solo && ! same( camOf( mv1 ), camOf( mv2 ), 1e-3 ),
+            { mp1: mp1 && mp1.cam, mp2: mp2 && mp2.cam, solo: mp1 && mp1.solo, mv1: mv1 && mv1.cam, mv2: mv2 && mv2.cam } );
+          test( 'for the same state the two pictures differ: other cameras, and the part picture has the other parts hidden',
+            !! mp2 && !! mv2 && ! same( camOf( mp2 ), camOf( mv2 ), 1e-3 ) && mp2.solo === part && ! mv2.solo && ( pp2.jpeg.length !== vp2.jpeg.length || pp2.w !== vp2.w || pp2.h !== vp2.h ),
+            { part: mp2 && mp2.cam, view: mv2 && mv2.cam, sizes: [ pp2 && pp2.w, pp2 && pp2.h, vp2 && vp2.w, vp2 && vp2.h ] } );
+          // her view back as it was
+          vw.camera.position.fromArray( camA.slice( 0, 3 ) ); vw.controls.target.fromArray( camA.slice( 3 ) );
+          vw.camera.quaternion.copy( qA ); vw.camera.updateMatrixWorld( true ); vw.requestRender();
+        }
         {
           const c = document.createElement( 'canvas' );
           c.width = 3000; c.height = 2000;
@@ -648,6 +731,105 @@ export async function runCases( app, { check, stage, out } ) {
         document.querySelector( '.np-pic-del' ).click();
         await settle();
         test( 'its delete button takes it away (the page as before)', pics().length === 0 && pg.boxes.size === n0 && ! document.querySelector( '.np-pic' ) && ( await notes.listBoxes( pid ) ).every( ( b ) => ! b.pic ) );
+        // -- 2026-12-15 (his ask): a 3D picture keeps how it was drawn; its view is changed in place
+        {
+          const v = app.viewer, r3 = v.renderer;
+          await pg.addPicture( 'part' );
+          await until( () => pics().length === 1 );
+          await settle();
+          const q = pics()[ 0 ], rec = q && await notes.readBlob( q.pic.id ), m = rec && rec.view;
+          test( 'a 3D picture is stored with how it was drawn: section, part, chosen part, hidden parts, spread, look and camera',
+            !! m && okPicView( m ) && m.kind === 'part' && m.section === app.section.id && m.part === pg.page.part && Array.isArray( m.hidden ) && !! m.apart && !! m.look && typeof m.look.mode === 'string'
+            && m.cam.p.length === 3 && m.cam.t.length === 3 && m.cam.up.length === 3 && m.cam.fov > 1 && Math.abs( m.cam.aspect - 1 / q.pic.ar ) < 0.05, m && { kind: m.kind, sec: m.section, cam: m.cam, ar: q.pic.ar } );
+          // a picture without it (made before this, or a photo): no change of view offered, the page as before
+          await pg.addPicture( 'photo', { jpeg: rec.jpeg, w: rec.w, h: rec.h } );
+          await until( () => pics().length === 2 );
+          await settle();
+          const old = pics().find( ( x ) => x !== q ), oldRec = old && await notes.readBlob( old.pic.id );
+          pg.choosePic( old );
+          await wait( 250 );
+          const vb0 = document.querySelector( '.np-pic-view' );
+          const tried = await pg.editView( old );
+          test( 'a picture with no record of its view shows no "' + t( 'np_view_edit' ) + '" and opens no 3D view (it stays as it is)', !! oldRec && ! oldRec.view && !! vb0 && vb0.hidden && tried === false && ! pg.viewEdit && ! document.querySelector( '.np-view-edit' ) && !! old.el.querySelector( 'img' ) );
+          pg.deletePic( old );
+          await settle();
+          // lazy: nothing of the 3D view is done before the tap
+          const cam0 = v.camera.position.toArray(), tgt0 = v.controls.target.toArray(), size0 = r3.getSize( new THREE.Vector2() ).toArray(), ratio0 = r3.getPixelRatio();
+          const f0 = v.frameCount;
+          pg.choosePic( q );
+          await until( () => { const b = document.querySelector( '.np-pic-view' ); return !! b && ! b.hidden; } );
+          await wait( 300 );
+          const vb = document.querySelector( '.np-pic-view' ), vr = vb && vb.getBoundingClientRect();
+          test( 'the chosen 3D picture offers "' + t( 'np_view_edit' ) + '" (icon and words, 44 px or more); nothing of the 3D view is drawn or opened before it is tapped',
+            !! vb && ! vb.hidden && vb.textContent.includes( t( 'np_view_edit' ) ) && !! vb.querySelector( 'svg' ) && vr.height >= 44 && v.frameCount === f0 && ! pg.viewEdit && ! document.querySelector( '.np-view-edit' ),
+            { h: vr && vr.height, frames: v.frameCount - f0 } );
+          vb.click();
+          await until( () => pg.viewEdit && pg.viewEdit.session );
+          await frames( 2 );
+          const ed = pg.viewEdit, cv = document.querySelector( '.np-view-edit canvas' ), fr = document.querySelector( '.np-view-edit' );
+          const box0 = { x: q.x, y: q.y, w: q.w, hlc: q.hlc, id: q.pic.id };
+          test( 'a tap opens the 3D view in the picture\'s frame, set as the picture was drawn, with "' + t( 'np_view_cancel' ) + '" and "' + t( 'np_view_done' ) + '" (44 px)',
+            !! ed && !! cv && cv.width > 0 && v.frameCount > f0 && ed.session.frames > 0 && !! fr && Math.abs( parseFloat( fr.style.left ) - q.x ) < 0.5 && Math.abs( parseFloat( fr.style.width ) - q.w ) < 0.5
+            && JSON.stringify( ed.session.cam.p ) === JSON.stringify( m.cam.p ) && $( 'np-view-done' ).offsetHeight >= 44 && $( 'np-view-cancel' ).offsetHeight >= 44, { frames: ed && ed.session.frames } );
+          // while it is open: the frame stays put, no handle, no ink, no scrolling or pulling
+          const strokes0 = ( await stored( pid ) ).all.length, view0 = pg.ink.getView();
+          // real pointer events: a drag on the frame (with the text tool, which moves a picture) and one beside it
+          const pe = ( target, type, x, y ) => target.dispatchEvent( new PointerEvent( type, { pointerId: 9, pointerType: 'mouse', clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true, pressure: 0.5 } ) );
+          const strokeOn = ( target, x0, y0, x1, y1 ) => { pe( target, 'pointerdown', x0, y0 ); for ( let i = 1; i <= 6; i ++ ) pe( target, 'pointermove', x0 + ( x1 - x0 ) * i / 6, y0 + ( y1 - y0 ) * i / 6 ); pe( target, 'pointerup', x1, y1 ); };
+          const cr = cv.getBoundingClientRect(), ar0 = pg.area.getBoundingClientRect();
+          const toolNow = pg.ink.tool;
+          strokeOn( cv, cr.left + 10, cr.top + 10, cr.left + 90, cr.top + 40 );
+          pg.setTool( 'pen' );
+          strokeOn( pg.area, ar0.left + 40, ar0.bottom - 70, ar0.left + 220, ar0.bottom - 50 );
+          cv.dispatchEvent( new WheelEvent( 'wheel', { deltaY: 120, clientX: cr.left + 20, clientY: cr.top + 20, bubbles: true, cancelable: true } ) );
+          await settle();
+          const v1 = pg.ink.getView();
+          test( 'while the view is changed the frame cannot be moved or sized and nothing is drawn; the page does not scroll or pull; the bar waits',
+            ! document.querySelector( '.np-pic-sel' ) && ( await stored( pid ) ).all.length === strokes0 && q.x === box0.x && q.y === box0.y && q.w === box0.w && q.hlc === box0.hlc
+            && v1.oy === view0.oy && v1.scale === view0.scale && pg.canPull() === false && pg.bar.inert === true && getComputedStyle( cv ).touchAction === 'none'
+            && JSON.stringify( ed.session.cam.p ) !== JSON.stringify( m.cam.p ), { strokes: [ strokes0, ( await stored( pid ) ).all.length ], oy: [ view0.oy, v1.oy ] } );
+          pg.setTool( toolNow );
+          // Cancel: the picture as it was, the 3D view behind as it was
+          ed.session.turn( 120, 40 );
+          $( 'np-view-cancel' ).click();
+          await until( () => ! pg.viewEdit );
+          await settle();
+          const same = ( a, b ) => a.every( ( x, i ) => Math.abs( x - b[ i ] ) < 1e-4 );
+          test( '"' + t( 'np_view_cancel' ) + '" leaves the picture as it was and gives the 3D view behind its camera, size and sharpness back',
+            q.pic.id === box0.id && q.hlc === box0.hlc && ! document.querySelector( '.np-view-edit' ) && ! $( 'np-view-bar' ) && pg.bar.inert === false
+            && same( v.camera.position.toArray(), cam0 ) && same( v.controls.target.toArray(), tgt0 ) && same( r3.getSize( new THREE.Vector2() ).toArray(), size0 ) && r3.getPixelRatio() === ratio0 && v.suspended !== true,
+            { cam: [ cam0, v.camera.position.toArray() ] } );
+          // Escape is Cancel (it does not close the page)
+          await pg.editView( q );
+          await until( () => pg.viewEdit && pg.viewEdit.session );
+          escape();
+          await until( () => ! pg.viewEdit );
+          await settle();
+          test( 'Escape while the view is changed is Cancel: the page stays open, the picture as it was', openPage() === pg && ! pg.closed && q.pic.id === box0.id && ! document.querySelector( '.np-view-edit' ) );
+          // Done: a new still and its view, the box in the same place; undo takes it back
+          await pg.editView( q );
+          await until( () => pg.viewEdit && pg.viewEdit.session );
+          pg.viewEdit.session.turn( 140, 50 );
+          pg.viewEdit.session.zoom( 0.9 );
+          await frames( 2 );
+          const camNew = pg.viewEdit.session.cam;
+          $( 'np-view-done' ).click();
+          await until( () => ! pg.viewEdit );
+          await settle();
+          const rec2 = await notes.readBlob( q.pic.id ), sb = ( await notes.listBoxes( pid ) ).find( ( x ) => x.pic );
+          test( '"' + t( 'np_view_done' ) + '" stores a new still with its new view; the frame keeps its place and size',
+            q.pic.id !== box0.id && !! rec2 && rec2.jpeg[ 0 ] === 0xFF && rec2.jpeg[ 1 ] === 0xD8 && rec2.jpeg.length <= PIC_MAX_BYTES && okPicView( rec2.view ) && JSON.stringify( rec2.view.cam.p ) === JSON.stringify( camNew.p )
+            && JSON.stringify( rec2.view.cam.p ) !== JSON.stringify( m.cam.p ) && rec2.view.part === m.part && q.x === box0.x && q.y === box0.y && q.w === box0.w && !! sb && sb.pic.id === q.pic.id && Math.abs( sb.pic.ar - m.cam.aspect ** - 1 ) < 0.05
+            && same( v.camera.position.toArray(), cam0 ) && same( r3.getSize( new THREE.Vector2() ).toArray(), size0 ), { bytes: rec2 && rec2.jpeg.length } );
+          press( '[data-tool="undo"]' );
+          await settle();
+          test( 'undo brings the picture of the first view back', pics().length === 1 && pics()[ 0 ].pic.id === box0.id );
+          press( '[data-tool="redo"]' );
+          await settle();
+          pg.choosePic( pics()[ 0 ] );
+          document.querySelector( '.np-pic-del' ).click();
+          await settle();
+        }
       }
       // -- the pages chip: the page before, the page after
       const others = notes.pagesFor( partA ).filter( ( h ) => ! h.deleted && h.id !== pid ).length;
@@ -752,13 +934,80 @@ export async function runCases( app, { check, stage, out } ) {
             await settle();
             const menu = $( 'np-tag-menu' ), lmName = app.landmarks.byId.get( L.pins[ 0 ].id ).card.names;
             test( 'a tap on tag 1 offers "show on the 3D model" by its number, without the landmark name (the page asks for it)', !! menu && menu.textContent.includes( fill( t( 'label_tag_n' ), { n: 1 } ) ) && ! menu.textContent.includes( lmName.vi ) && ! menu.textContent.includes( lmName.en ), menu && menu.textContent );
-            const n0 = lp2.ink.recs.length;
+            // 2026-12-15 (his ask): "show on the 3D model" stays on the page, right beside the number,
+            // and names nothing until the answers are shown
+            const fr = first.getBoundingClientRect();
+            const gapTo = ( r ) => Math.max( 0, r.left - fr.right, fr.left - r.right, r.top - fr.bottom, fr.top - r.bottom );
+            const inScreen = ( r ) => r.left >= - 0.5 && r.top >= - 0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5;
+            const mr = menu && menu.getBoundingClientRect();
+            test( 'the offer opens right beside the tapped number (not under the top bar), inside the screen', !! mr && gapTo( mr ) <= 24 && inScreen( mr ),
+              mr && { gap: gapTo( mr ), menu: [ mr.left, mr.top, mr.width, mr.height ], tag: [ fr.left, fr.top, fr.width ] } );
+            const v = app.viewer, sel0 = v.selected, act0 = app.landmarks.active, page0 = openPage(), n0 = lp2.ink.recs.length;
+            const cam0 = v.camera.position.toArray().concat( v.controls.target.toArray() ), vis0 = [ ...v.parts.values() ].map( ( p ) => p.mesh ? p.mesh.visible : null ).join();
+            const ink0 = JSON.stringify( lp2.ink.getView() ), disp0 = JSON.stringify( { ...app.landmarks.regions.display, colours: null } );
             const go = menu && menu.querySelector( '[data-pin]' );
             if ( go ) go.click();
+            await until( () => lp2.lmView || ! openPage(), 8000 );
+            await frames( 4 );
+            const lv = $( 'np-lm-view' ), cv = lv && lv.querySelector( 'canvas' );
+            test( 'choosing it opens a small 3D view on the page itself: the page stays open, the main 3D view stays hidden, nothing is chosen on the model',
+              !! lv && !! cv && cv.width > 0 && openPage() === page0 && ! lp2.closed && $( 'view' ).hidden && v.selected === sel0 && app.landmarks.active === act0 && lp2.lmView.session.frames > 0,
+              { lv: !! lv, open: openPage() === page0, hidden: $( 'view' ).hidden, sel: v.selected, sel0, act: app.landmarks.active, frames: lp2.lmView && lp2.lmView.session.frames } );
+            const lr2 = lv && lv.getBoundingClientRect();
+            test( 'the 3D view sits right beside the number, inside the screen, its close button at least 44 px', !! lr2 && gapTo( lr2 ) <= 24 && inScreen( lr2 )
+              && $( 'np-lm-close' ).getBoundingClientRect().width >= 43.5 && $( 'np-lm-close' ).getBoundingClientRect().height >= 43.5,
+              lr2 && { gap: gapTo( lr2 ), box: [ lr2.left, lr2.top, lr2.width, lr2.height ], tag: [ fr.left, fr.top, fr.width, fr.height ], win: [ innerWidth, innerHeight ], close: ( () => { const q = $( 'np-lm-close' ).getBoundingClientRect(); return [ q.width, q.height ]; } )() } );
+            const names = [ lmName.vi, lmName.en ].filter( ( x ) => x && x.length > 1 );
+            const said = () => {
+              const words = [ lp2.root.innerText ];
+              for ( const e of lp2.root.querySelectorAll( '[aria-label],[title],[alt],[aria-description]' ) ) words.push( e.getAttribute( 'aria-label' ) || '', e.getAttribute( 'title' ) || '', e.getAttribute( 'alt' ) || '', e.getAttribute( 'aria-description' ) || '' );
+              const R = app.landmarks.regions;
+              words.push( R.layer ? R.layer.innerText || '' : '', ( R.labels || [] ).length ? 'labels' : '' );
+              const all = words.join( '|' );
+              return names.filter( ( n ) => all.includes( n ) );
+            };
+            const R = app.landmarks.regions;
+            test( 'before the answers are shown it names nothing: not in its words, its labels, the page, nor on the model (its region painted, no name label)',
+              said().length === 0 && R.display.names === false && R.display.ids.length === 1 && R.display.ids[ 0 ] === L.pins[ 0 ].id && ! lv.querySelector( '.np-lm-name' ),
+              { said: said(), names: R.display.names, ids: R.display.ids } );
+            // one finger turns it; nothing is drawn on the page
+            const c0 = JSON.stringify( lp2.lmView.session.cam ), cr = cv.getBoundingClientRect(), x0 = cr.left + cr.width / 2, y0 = cr.top + cr.height / 2;
+            const pe = ( type, x, y ) => cv.dispatchEvent( new PointerEvent( type, { pointerId: 11, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true } ) );
+            pe( 'pointerdown', x0, y0 );
+            for ( let k = 1; k <= 6; k ++ ) { pe( 'pointermove', x0 + k * 12, y0 + k * 4 ); await frames( 1 ); }
+            pe( 'pointerup', x0 + 72, y0 + 24 );
+            await frames( 3 );
+            test( 'a finger on it turns the bone in place; the page gets no ink and does not move', JSON.stringify( lp2.lmView.session.cam ) !== c0 && lp2.ink.recs.length === n0 && JSON.stringify( lp2.ink.getView() ) === ink0 && ! lp2.canPull(),
+              { turned: JSON.stringify( lp2.lmView.session.cam ) !== c0, recs: lp2.ink.recs.length, n0 } );
+            lp2.setAnswers( true );
+            await frames( 2 );
+            const nm = lv.querySelector( '.np-lm-name' ), want0 = lp2.answerNames()[ 0 ];
+            test( 'with the answers shown, its name shows under it, in its label colour', !! nm && !! want0 && nm.textContent === want0, { name: nm && nm.textContent, want0 } );
+            lp2.setAnswers( false );
+            await frames( 2 );
+            test( 'answers hidden again: the name goes', ! lv.querySelector( '.np-lm-name' ) && said().length === 0, said() );
+            $( 'np-lm-close' ).click();
+            await frames( 3 );
+            const cam1 = v.camera.position.toArray().concat( v.controls.target.toArray() );
+            test( 'Close leaves the page as it was: the same page open, its view, the model\'s camera, shown parts and landmark patches as before',
+              ! $( 'np-lm-view' ) && ! lp2.lmView && openPage() === page0 && JSON.stringify( lp2.ink.getView() ) === ink0 && cam1.every( ( x, k ) => Math.abs( x - cam0[ k ] ) < 1e-4 )
+              && [ ...v.parts.values() ].map( ( p ) => p.mesh ? p.mesh.visible : null ).join() === vis0 && JSON.stringify( { ...R.display, colours: null } ) === disp0 && $( 'view' ).hidden,
+              { open: openPage() === page0, cam: cam1.every( ( x, k ) => Math.abs( x - cam0[ k ] ) < 1e-4 ), vis: [ ...v.parts.values() ].map( ( p ) => p.mesh ? p.mesh.visible : null ).join() === vis0, disp: JSON.stringify( { ...R.display, colours: null } ) === disp0 } );
+            // Escape closes it too, and only it
+            await lp2.showLandmark( 0, first );
+            await frames( 2 );
+            const had = !! $( 'np-lm-view' );
+            window.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
+            await frames( 2 );
+            test( 'Escape closes the 3D view and leaves the page open', had && ! $( 'np-lm-view' ) && openPage() === page0, { had, open: openPage() === page0 } );
+            // the landmark chosen on the model from its card (as before): the Notes tab marks the page
+            await lp2.close();
             for ( let i = 0; i < 60 && openPage(); i ++ ) await wait( 50 );
-            await settle();
             const want = L.pins[ 0 ].id, entry = app.landmarks.byId.get( want );
-            test( 'choosing it closes the page and shows that landmark on the model, its card on Landmarks', ! openPage() && app.landmarks.active === want && app.viewer.selected === entry.part && n0 === 1,
+            try { app.landmarks.select( want, { source: 'list' } ); } catch ( e ) { /* tested below */ }
+            host.layout?.();
+            await settle();
+            test( 'the landmark chosen on the model: its bone selected, its card on Landmarks', ! openPage() && app.landmarks.active === want && app.viewer.selected === entry.part && n0 === 1,
               { active: app.landmarks.active, selected: app.viewer.selected, want, open: !! openPage() } );
             // the Notes tab of that bone marks the label page as one with the chosen landmark
             card.showTab( 'notes' );
@@ -775,7 +1024,177 @@ export async function runCases( app, { check, stage, out } ) {
       test( 'no error in the drawing code through these cases', true );
     }
 
-    // ---- brief 38: from one note page to the next (the bands under and over the sheet) ----
+    // ---- 2026-12-15 (his ask): "Lưu tiến độ và ghi chú ra tệp" and back: everything returns, in the
+    // same page order, and stays editable (a box moved and sized, a stroke erased, the text edited, the
+    // 3D picture re-angled, undo). Loaded into an EMPTY store (a new memory store, as on a cleared
+    // device); the feature uses it while these cases run, then gets its own store back.
+    {
+      const settle = async () => { await frames( 2 ); await until( () => feature.notes.status().pending === 0 ); };
+      const opened = async ( id ) => { await until( () => openPage() && openPage().page && openPage().page.id === id && openPage().ink && openPage().stored !== undefined, 8000 ); await wait( 300 ); return openPage(); };
+      const pi = feature.box && feature.box.part, pid = pi && pi.id;
+      const can3d = canTakeStill( app );
+      if ( pi ) {
+        if ( openPage() ) { await openPage().close(); await settle(); }
+        // page A: ink, a text box, a photo, a 3D picture
+        let pg = await feature.openPageOf( pi, { bg: 'lined' } );
+        await until( () => openPage() === pg && pg.ink );
+        await wait( 200 );
+        draw( pg, seg( [ 100, 250 ], [ 400, 262 ], 8 ) );
+        draw( pg, seg( [ 100, 330 ], [ 400, 342 ], 8 ) );
+        await settle();
+        pg.boxStored( notes.addBox( pg.page, { x: 90, y: 420, w: 260, text: 'RT text', colour: 0, size: 16 } ) );
+        await settle();
+        const c = document.createElement( 'canvas' );
+        c.width = 400; c.height = 300;
+        const x = c.getContext( '2d' );
+        x.fillStyle = '#3a7'; x.fillRect( 0, 0, 400, 300 ); x.fillStyle = '#fff'; x.fillRect( 60, 60, 120, 90 );
+        const blob = await new Promise( ( ok ) => c.toBlob( ok, 'image/png' ) );
+        const ph = blob && await photoPicture( new File( [ blob ], 'p.png', { type: 'image/png' } ) );
+        if ( ph ) await pg.addPicture( 'photo', ph );
+        await settle();
+        if ( can3d ) await pg.addPicture( 'part' );
+        await settle();
+        const idA = pg.page.id;
+        await pg.close();
+        await settle();
+        // page B, then page C made from inside A (its place: between A and B)
+        pg = await feature.openPageOf( pi, { bg: 'grid' } );
+        await until( () => openPage() === pg && pg.ink );
+        await wait( 200 );
+        draw( pg, seg( [ 120, 300 ], [ 380, 300 ], 6 ) );
+        await settle();
+        const idB = pg.page.id;
+        await pg.close();
+        await settle();
+        await feature.openPageOf( pi, { pageId: idA } );
+        pg = await opened( idA );
+        pg.makePage( 'plain' );
+        await until( () => openPage() && openPage() !== pg && openPage().ink && openPage().isNew );
+        const pc = openPage();
+        await wait( 300 );
+        draw( pc, seg( [ 140, 200 ], [ 340, 220 ], 6 ) );
+        await settle();
+        await until( () => pc.stored );
+        const idC = pc.page.id;
+        await pc.close();
+        await settle();
+        const order0 = livePages( notes, pid ).map( ( h ) => h.id );
+        const rdA = await notes.readPage( idA );
+        const pics0 = rdA.boxes.filter( ( b ) => b.pic );
+        const recs0 = await Promise.all( pics0.map( ( b ) => notes.readBlob( b.pic.id ) ) );
+        const view0 = recs0.map( ( r ) => r && r.view ? JSON.stringify( r.view ) : null );
+        test( 'the page to save holds ink, a text box, a photo and a 3D picture with how it was drawn; C sits between A and B',
+          rdA.strokes.length === 2 && rdA.boxes.some( ( b ) => b.text === 'RT text' ) && pics0.length === ( can3d ? 2 : 1 ) && ( ! can3d || view0.filter( Boolean ).length === 1 )
+          && order0.indexOf( idC ) === order0.indexOf( idA ) + 1 && order0.indexOf( idB ) === order0.indexOf( idC ) + 1, { strokes: rdA.strokes.length, pics: pics0.length, views: view0.filter( Boolean ).length, order0, idA, idB, idC } );
+        // the file, as the save row makes it: the progress, then the notes part
+        const built = await notes.buildNotesPart();
+        const prog = feature.store.exportFile().text;
+        const text = prog.slice( 0, - 1 ) + ',"notes":' + ( built.parts || [] ).join( '' ) + '}';
+        const parsed = JSON.parse( text );
+        const filePics = ( parsed.notes && parsed.notes.pics ) || [];
+        test( 'the save file carries the pages, the ink, the boxes and both pictures, the 3D one with its view',
+          ! built.failed && filePics.filter( ( e ) => pics0.some( ( b ) => b.pic.id === e.id ) ).length === pics0.length
+          && ( ! can3d || filePics.some( ( e ) => e.view && JSON.stringify( e.view ) === view0.find( Boolean ) ) ) && [ idA, idB, idC ].every( ( id ) => parsed.notes.pages.some( ( h ) => h.id === id ) ),
+          { failed: built.failed, pics: filePics.length } );
+        // an empty store (a cleared device), the file loaded into it
+        const { openStore } = await import( './store.js' );
+        const { openNotes } = await import( './notes_store.js' );
+        const keep = { notes: feature.notes, ctx: feature.ctx };
+        const prog2 = await openStore( { backend: 'memory' } );
+        const fresh = await openNotes( { store: prog2, backend: 'memory', renames: feature.renames } );
+        let lr = null;
+        try {
+          test( 'the empty store has none of these pages', livePages( fresh, pid ).length === 0 );
+          lr = await fresh.loadText( text, prog2 );
+          await until( () => fresh.status().pending === 0 );
+          const order1 = livePages( fresh, pid ).map( ( h ) => h.id );
+          test( 'loaded, every page is back in the same order (the page made from inside still right after its page)', !! lr && lr.ok && order1.join() === order0.join(), { lr, order0, order1 } );
+          const rd1 = await fresh.readPage( idA );
+          const pics1 = rd1.boxes.filter( ( b ) => b.pic ), recs1 = await Promise.all( pics1.map( ( b ) => fresh.readBlob( b.pic.id ) ) );
+          test( 'page A is back whole: its strokes, its text box, its two pictures (the JPEGs) and the 3D picture\'s view',
+            rd1.strokes.length === 2 && rd1.boxes.some( ( b ) => b.text === 'RT text' ) && pics1.length === pics0.length && recs1.every( ( r ) => r && r.jpeg && r.jpeg[ 0 ] === 0xFF )
+            && JSON.stringify( recs1.map( ( r ) => r && r.view ? JSON.stringify( r.view ) : null ).sort() ) === JSON.stringify( view0.slice().sort() ), { strokes: rd1.strokes.length, boxes: rd1.boxes.length } );
+          // the feature on the loaded store: the page opens and every part of it can be changed
+          feature.notes = fresh;
+          feature.ctx = { ...feature.ctx, notes: fresh };
+          await feature.openPageOf( pi, { pageId: idA } );
+          pg = await opened( idA );
+          await until( () => [ ...pg.boxes.values() ].filter( ( b ) => b.pic ).every( ( b ) => b.el && b.el.querySelector( 'img' ) && b.el.querySelector( 'img' ).naturalWidth > 0 ) );
+          test( 'it opens from the loaded store, nothing read-only (not retired, tools on, pictures shown)', !! pg && pg.notes === fresh && ! pg.o.retired && ! pg.headless && pg.canAddPic() && pg.ink.recs.filter( ( r ) => ! r.erased ).length === 2,
+            pg && { retired: pg.o.retired, recs: pg.ink.recs.length } );
+          // the text edited
+          const tb = [ ...pg.boxes.values() ].find( ( b ) => ! b.pic && b.text === 'RT text' );
+          pg.openEdit( tb );
+          await frames( 2 );
+          if ( pg.edit ) { pg.edit.ta.value = 'RT text edited'; pg.edit.ta.dispatchEvent( new Event( 'input', { bubbles: true } ) ); }
+          pg.endEdit();
+          await until( () => fresh.status().pending === 0 );
+          // the box moved (a drag with the text tool)
+          pg.setTool( 'text' );
+          const tb2 = [ ...pg.boxes.values() ].find( ( b ) => ! b.pic && /RT text/.test( b.text ) ), from = { x: tb2.x, y: tb2.y };
+          draw( pg, seg( [ tb2.x + 30, tb2.top + 12 ], [ tb2.x + 130, tb2.top + 12 + 64 ], 6 ) );
+          await until( () => fresh.status().pending === 0 );
+          await frames( 2 );
+          // the photo made bigger (its handle)
+          const photo = [ ...pg.boxes.values() ].find( ( b ) => b.pic && ! pg.picView( b ) ), pw0 = photo && photo.w;
+          if ( photo ) { pg.choosePic( photo ); await frames( 2 ); document.querySelector( '.np-pic-grip' )?.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'ArrowRight', bubbles: true } ) ); pg.unchoosePic(); }
+          await until( () => fresh.status().pending === 0 );
+          // a stroke erased (the eraser drawn over it)
+          pg.setTool( 'eraser' );
+          draw( pg, seg( [ 250, 225 ], [ 250, 285 ], 8 ) );
+          await until( () => fresh.status().pending === 0 );
+          pg.setTool( 'pen' );
+          const st2 = await fresh.readPage( idA );
+          const tb3 = st2.boxes.find( ( b ) => ! b.pic && /RT text/.test( b.text ) ), ph3 = st2.boxes.find( ( b ) => b.pic && photo && b.pic.id === photo.pic.id );
+          test( 'on the loaded page the text can be edited, the box moved and the photo sized, and the stored page says so',
+            !! tb3 && tb3.text === 'RT text edited' && tb3.x === from.x + 100 && !! ph3 && ph3.w > pw0, { text: tb3 && tb3.text, x: tb3 && tb3.x, from, pw: [ pw0, ph3 && ph3.w ] } );
+          test( 'a stroke of the loaded page can be erased', pg.ink.recs.filter( ( r ) => ! r.erased ).length === 1 && shownStrokes( st2.strokes, st2.marks ).length === 1,
+            { stored: st2.strokes.length, shown: pg.ink.recs.filter( ( r ) => ! r.erased ).length } );
+          // the 3D picture re-angled, then undo
+          if ( can3d ) {
+            const b3 = [ ...pg.boxes.values() ].find( ( b ) => b.pic && pg.picView( b ) ), id0 = b3 && b3.pic.id;
+            const okOpen = b3 ? await pg.editView( b3 ) : false;
+            const ses = pg.viewEdit && pg.viewEdit.session;
+            if ( ses ) { ses.turn( - 80, 25 ); await frames( 3 ); }
+            const saved = ses ? await pg.endViewEdit( true ) : false;
+            await until( () => fresh.status().pending === 0 );
+            const id1 = b3 && b3.pic.id, rec1 = id1 && await fresh.readBlob( id1 );
+            test( 'the loaded 3D picture can be re-angled: a new still with its new view on the same frame', okOpen !== false && !! saved && id1 !== id0 && !! rec1 && !! rec1.view && JSON.stringify( rec1.view.cam ) !== JSON.stringify( JSON.parse( view0.find( Boolean ) ).cam ),
+              { okOpen, saved, id0, id1 } );
+            pg.ink.undo();
+            pg.syncTools?.();
+            await until( () => fresh.status().pending === 0 );
+            await frames( 2 );
+            await until( () => [ ...pg.boxes.values() ].filter( ( b ) => b.pic ).every( ( b ) => b.el && b.el.querySelector( 'img' ) && b.el.querySelector( 'img' ).complete && b.el.querySelector( 'img' ).naturalWidth > 0 ) );
+            await wait( 200 );
+            const st3 = await fresh.readPage( idA );
+            test( 'undo brings the loaded picture back', st3.boxes.some( ( b ) => b.pic && b.pic.id === id0 ) && ! st3.boxes.some( ( b ) => b.pic && b.pic.id === id1 ), { ids: st3.boxes.filter( ( b ) => b.pic ).map( ( b ) => b.pic.id ), id0 } );
+          }
+          await pg.close();
+          await until( () => fresh.status().pending === 0 );
+          // a file from before this pass (no view on its pictures) still loads; its 3D picture simply has no "change view"
+          const old = JSON.parse( text );
+          for ( const e of ( old.notes && old.notes.pics ) || [] ) delete e.view;
+          const prog3 = await openStore( { backend: 'memory' } );
+          const fresh3 = await openNotes( { store: prog3, backend: 'memory', renames: feature.renames } );
+          const lr3 = await fresh3.loadText( JSON.stringify( old ), prog3 );
+          await until( () => fresh3.status().pending === 0 );
+          const rd3 = await fresh3.readPage( idA ), p3 = rd3.boxes.filter( ( b ) => b.pic ), r3 = await Promise.all( p3.map( ( b ) => fresh3.readBlob( b.pic.id ) ) );
+          test( 'an older save file (pictures without their view) still loads whole; those pictures have no view', !! lr3 && lr3.ok && p3.length === pics0.length && r3.every( ( r ) => r && r.jpeg && ! r.view )
+            && livePages( fresh3, pid ).map( ( h ) => h.id ).join() === order0.join(), { lr3, pics: p3.length } );
+          try { fresh3.close(); } catch ( e ) { /* memory */ }
+        } finally {
+          if ( openPage() ) { try { await openPage().close(); } catch ( e ) { /* closed */ } }
+          feature.notes = keep.notes;
+          feature.ctx = keep.ctx;
+          try { fresh.close(); } catch ( e ) { /* memory */ }
+        }
+        for ( const id of [ idA, idB, idC ] ) await notes.deletePage( id );
+        await settle();
+      }
+    }
+
+    // ---- brief 38 and 48: from one note page to the next (one book of her pages) ----
     {
       const settle = async () => { await frames( 2 ); await until( () => notes.status().pending === 0 ); };
       const opened = async ( id ) => { await until( () => openPage() && openPage().page && openPage().page.id === id && openPage().ink && openPage().go !== undefined && openPage().go !== null, 6000 ); await wait( 320 ); return openPage(); };
@@ -826,121 +1245,192 @@ export async function runCases( app, { check, stage, out } ) {
         test( 'My notes lists the parts in the same one order', rowsSeen.join() === want.join() && O.flat.filter( ( e ) => [ pa1, pa2, pb1, pq1 ].includes( e.id ) ).length === ( Q ? 4 : 3 ), { rowsSeen, want } );
         feature.closeMyNotes();
         const flatIds = O.flat.map( ( e ) => e.id );
-        // the band under the sheet: the next page of the same part
-        await feature.openPageOf( info( P1 ), { pageId: pa1 } );
-        let pg = await opened( pa1 );
-        const nb = $( 'np-go-next' ), want1 = goLabel( 'next', { kind: 'page', i: 2, name: info( P1 ).name } );
-        test( 'under the sheet: a band names the next page of the same part ("' + t( 'np_go_next_page' ) + ': ' + fill( t( 'page_label' ), { n: 2 } ) + ' · ...")',
-          !! pg && !! nb && nb.tagName === 'BUTTON' && nb.dataset.page === pa2 && nb.getAttribute( 'aria-label' ) === want1.text && want1.text.indexOf( t( 'np_go_next_page' ) + ': ' + fill( t( 'page_label' ), { n: 2 } ) + ' · ' ) === 0
-          && nb.textContent.includes( want1.where ), { label: nb && nb.getAttribute( 'aria-label' ), want: want1.text } );
-        // panned to the sheet's end, the band shows under it; a short pull fills part of the ring and springs back
-        const v0 = pg.ink.getView();
-        pg.ink.setView( { scale: v0.fit, ox: v0.ox, oy: - 1e6 } );
-        await frames( 3 );
-        const ar = pg.area.getBoundingClientRect(), br = nb.getBoundingClientRect(), sheetFoot = ar.top + pg.ink.view.oy + pg.ink.sheet.h * pg.ink.view.s;
-        test( 'at the end of the sheet the band shows under it, inside the page, at least 44 px high', br.top >= sheetFoot - 1 && br.bottom <= ar.bottom + 1 && br.height >= 44 && br.width >= 200, { br: [ br.top, br.bottom, br.height ], foot: sheetFoot, area: [ ar.top, ar.bottom ] } );
-        const twoFingers = ( p, dy ) => {
+        // ---- brief 48: her pages as one book: the next page lies under the sheet, the page before
+        // over it; scrolled on and let go, the page mostly in view is the open one ----
+        const ready = async ( p ) => { await until( () => p && p.book && p.book.go && [ 'prev', 'next' ].every( ( d ) => ! p.book.leaf[ d ] || p.book.leaf[ d ].ready ), 6000 ); await frames( 2 ); return p; };
+        const geo = ( p ) => { const v = p.ink.getView(), ah = p.area.clientHeight; return { v, ah, H: p.page.sheet.h * v.scale }; };
+        const headNow = () => ( document.querySelector( '#np-head .np-name' )?.textContent || '' ) + '|' + ( $( 'np-place' )?.textContent || '' );
+        // the next page's top at y (area px): the open page scrolled so far
+        const nextAt = ( p, y ) => { const { v, H } = geo( p ), L = p.book.leaf.next; p.ink.setView( { scale: v.scale, ox: v.ox, oy: y - L.join - H } ); };
+        const twoFingers = ( p, dy, spread = 0 ) => {
           const ink = p.ink, r = ink.host.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, T = performance.now();
           const ev = ( type, id, x, y, ms ) => ( { type, pointerId: id, pointerType: 'touch', clientX: x, clientY: y, pressure: 0.5, timeStamp: T + ms, button: 0, buttons: type === 'pointerup' ? 0 : 1, width: 12, height: 12, preventDefault() {} } );
           ink.dispatch( 'pointerdown', ev( 'pointerdown', 71, x0 - 60, y0, 0 ) );
           ink.dispatch( 'pointerdown', ev( 'pointerdown', 72, x0 + 60, y0, 5 ) );
           for ( let i = 1; i <= 8; i ++ ) {
-            const y = y0 + dy * i / 8;
-            ink.dispatch( 'pointermove', ev( 'pointermove', 71, x0 - 60, y, 10 + i * 16 ) );
-            ink.dispatch( 'pointermove', ev( 'pointermove', 72, x0 + 60, y, 12 + i * 16 ) );
+            const y = y0 + dy * i / 8, s = spread * i / 8;
+            ink.dispatch( 'pointermove', ev( 'pointermove', 71, x0 - 60 - s, y, 10 + i * 16 ) );
+            ink.dispatch( 'pointermove', ev( 'pointermove', 72, x0 + 60 + s, y, 12 + i * 16 ) );
           }
-          return () => { ink.dispatch( 'pointerup', ev( 'pointerup', 71, x0 - 60, y0 + dy, 200 ) ); ink.dispatch( 'pointerup', ev( 'pointerup', 72, x0 + 60, y0 + dy, 205 ) ); };
+          return () => { ink.dispatch( 'pointerup', ev( 'pointerup', 71, x0 - 60 - spread, y0 + dy, 200 ) ); ink.dispatch( 'pointerup', ev( 'pointerup', 72, x0 + 60 + spread, y0 + dy, 205 ) ); };
         };
-        let up = twoFingers( pg, - 60 );
-        await frames( 2 );
-        const mid = { f: pg.goPull.next, pulling: pg.goBand.next.classList.contains( 'pulling' ), ready: pg.goBand.next.classList.contains( 'ready' ) };
-        up();
-        await wait( 250 );
-        test( 'a short pull past the end fills part of the ring; let go, it springs back and the page stays',
-          mid.f > 0.3 && mid.f < 0.9 && mid.pulling && ! mid.ready && openPage() === pg && pg.goPull.next === 0 && ! pg.goBand.next.classList.contains( 'pulling' ), mid );
-        // a pull past the threshold opens the next page with a slide
-        up = twoFingers( pg, - 220 );
-        await frames( 2 );
-        const midLong = { f: pg.goPull.next, ready: pg.goBand.next.classList.contains( 'ready' ), sub: pg.goBand.next.querySelector( '.np-go-sub' )?.textContent };
-        up();
-        pg = await opened( pa2 );
-        test( 'pulled past the threshold the ring is full ("' + t( 'np_go_release' ) + '"); let go, the next page opens',
-          midLong.f >= 1 && midLong.ready && midLong.sub === t( 'np_go_release' ) && !! pg && pg.page.id === pa2 && ! $( 'np-cover' ), midLong );
-        // the band over the sheet goes back
-        const pb = $( 'np-go-prev' );
-        test( 'over the sheet: a band names the page before ("' + t( 'np_go_prev_page' ) + '")', !! pb && pb.dataset.page === pa1 && pb.getAttribute( 'aria-label' ) === goLabel( 'prev', { kind: 'page', i: 1, name: info( P1 ).name } ).text );
-        pg.ink.setView( { scale: pg.ink.getView().fit, ox: 0, oy: 1e6 } );
-        await frames( 2 );
-        up = twoFingers( pg, 220 );
-        up();
-        pg = await opened( pa1 );
-        test( 'pulling down past the top opens the page before', !! pg && pg.page.id === pa1 );
-        // never while drawing: a stroke is open, the wheel and two fingers do not pull
-        pg.ink.setView( { scale: pg.ink.getView().fit, ox: 0, oy: - 1e6 } );
-        await frames( 2 );
+        await feature.openPageOf( info( P1 ), { pageId: pa1 } );
+        let pg = await ready( await opened( pa1 ) );
+        const L1 = pg.book.leaf.next, want1 = goLabel( 'next', { kind: 'page', i: 2, name: info( P1 ).name } );
+        test( 'under the sheet lies the next page itself, kept as an image (the page holds only its two drawing canvases; no button, no pull): the same part\'s page 2, with a join "' + fill( t( 'page_label' ), { n: 2 } ) + ' · ..."',
+          !! pg && !! L1 && L1.ready && L1.el.dataset.page === pa2 && ! $( 'np-go-next' ) && L1.el.querySelector( '.nb-join' ).textContent === want1.where && L1.canvas.tagName === 'IMG' && L1.px[ 0 ] > 1 && L1.px[ 0 ] * L1.px[ 1 ] <= 2600001 && ! document.querySelector( '#note-page .nb-leaf canvas' ),
+          { page: L1 && L1.el.dataset.page, join: L1 && L1.el.querySelector( '.nb-join' )?.textContent, want: want1.where, px: L1 && L1.px, tag: L1 && L1.canvas && L1.canvas.tagName } );
+        // two fingers scroll on: the next page comes up under the sheet; the head names the page mostly in view
+        {
+          const { ah } = geo( pg );
+          nextAt( pg, ah * 0.5 + 40 );
+          await frames( 2 );
+          const head0 = headNow(), lr = L1.canvas.getBoundingClientRect(), ar = pg.area.getBoundingClientRect();
+          const up = twoFingers( pg, - 140 );
+          await frames( 2 );
+          const mid = { head: headNow(), open: openPage() === pg };
+          const expectTop = geo( pg ).v.oy + geo( pg ).H + L1.join;
+          up();
+          const pg2 = await ready( await opened( pa2 ) );
+          test( 'the next page shows under the sheet as she scrolls, and the head names the page mostly in view (' + fill( t( 'np_place' ), { i: 2, n: 2 } ) + ') before she lets go',
+            Math.abs( lr.top - ( ar.top + ah * 0.5 + 40 ) ) < 2 && head0.endsWith( '|' + fill( t( 'np_place' ), { i: 1, n: 2 } ) ) && mid.open && mid.head.endsWith( '|' + fill( t( 'np_place' ), { i: 2, n: 2 } ) ), { head0, mid, lr: lr.top, want: ar.top + ah * 0.5 + 40 } );
+          test( 'let go with the next page mostly in view: it is the open page, at the same place on the screen (no jump, no slide), the page before now over it',
+            !! pg2 && pg2.page.id === pa2 && Math.abs( pg2.ink.getView().oy - expectTop ) < 2 && pg2.book.leaf.prev && pg2.book.leaf.prev.el.dataset.page === pa1 && ! $( 'np-cover' ) && ! document.querySelector( '#note-page ~ #note-page' ),
+            { id: pg2 && pg2.page.id, oy: pg2 && pg2.ink.getView().oy, expectTop, prev: pg2 && pg2.book.leaf.prev && pg2.book.leaf.prev.el.dataset.page } );
+          pg = pg2;
+          // the page she left soon becomes an image too: the page holds only its two drawing canvases
+          const big = () => [ ...document.querySelectorAll( '#note-page canvas' ) ].filter( ( c ) => c.width > 1 || c.height > 1 ).length;
+          await until( () => big() === 2, 3000 );
+          test( 'after the turn the page holds only its two drawing canvases again (the pages around it are images)', big() === 2 && pg.book.leaf.prev.canvas.tagName === 'IMG', { big: big() } );
+        }
+        // undo and the tools belong to the page being written on
         {
           const ink = pg.ink, r = ink.host.getBoundingClientRect(), v = ink.view;
+          const at = ( x, y ) => [ r.left + v.ox + x * v.s, r.top + v.oy + y * v.s ];
+          const pe = ( type, [ x, y ], ms ) => ( { type, pointerId: 5, pointerType: 'mouse', clientX: x, clientY: y, pressure: 0.5, timeStamp: performance.now() + ms, button: 0, buttons: type === 'pointerup' ? 0 : 1, width: 0, height: 0, preventDefault() {} } );
+          const undo0 = ink.canUndo();
+          ink.dispatch( 'pointerdown', pe( 'pointerdown', at( 200, 400 ), 0 ) );
+          ink.dispatch( 'pointermove', pe( 'pointermove', at( 260, 420 ), 8 ) );
+          ink.dispatch( 'pointermove', pe( 'pointermove', at( 320, 430 ), 16 ) );
+          ink.dispatch( 'pointerup', pe( 'pointerup', at( 330, 430 ), 24 ) );
+          await settle();
+          const count = async ( id ) => { const rr = await notes.readPage( id ); return shownStrokes( rr.strokes || [], rr.marks ).length; };
+          const drew = await count( pa2 );
+          ink.undo();
+          pg.syncTools?.();
+          await settle();
+          test( 'after the turn, undo and the tools work on the page being written on (the page before is untouched)',
+            undo0 === false && drew === 2 && await count( pa2 ) === 1 && await count( pa1 ) === 1, { undo0, drew } );
+        }
+        // back up: the wheel (a mouse, a trackpad) scrolls up past the top; quiet, the page before is the open one
+        {
+          const { v, ah } = geo( pg ), P = pg.book.leaf.prev;
+          pg.ink.setView( { scale: v.scale, ox: v.ox, oy: ah * 0.5 - 60 + P.join } );
+          await frames( 2 );
+          const r = pg.ink.host.getBoundingClientRect();
+          for ( let i = 0; i < 2; i ++ ) pg.ink.dispatch( 'wheel', { type: 'wheel', deltaX: 0, deltaY: - 60, deltaMode: 0, ctrlKey: false, shiftKey: false, clientX: r.left + 100, clientY: r.top + 100, preventDefault() {} } );
+          const still = openPage() === pg;
+          pg = await ready( await opened( pa1 ) );
+          test( 'scrolling up goes back the same way (the wheel: the page before opens once the wheel is quiet)', still && !! pg && pg.page.id === pa1 && pg.book.leaf.next && pg.book.leaf.next.el.dataset.page === pa2 );
+        }
+        // never while drawing, while a menu is open, or zoomed in: no turn; a pinch still zooms
+        {
+          const { ah } = geo( pg );
+          nextAt( pg, ah * 0.6 );
+          await frames( 2 );
+          const ink = pg.ink, r = ink.host.getBoundingClientRect(), v = ink.view, oy0 = v.oy;
           const at = ( x, y ) => [ r.left + v.ox + x * v.s, r.top + v.oy + y * v.s ];
           const pe = ( type, [ x, y ], ms ) => ( { type, pointerId: 5, pointerType: 'mouse', clientX: x, clientY: y, pressure: 0.5, timeStamp: performance.now() + ms, button: 0, buttons: type === 'pointerup' ? 0 : 1, width: 0, height: 0, preventDefault() {} } );
           ink.dispatch( 'pointerdown', pe( 'pointerdown', at( 200, 900 ), 0 ) );
           ink.dispatch( 'pointermove', pe( 'pointermove', at( 260, 920 ), 8 ) );
           for ( let i = 0; i < 4; i ++ ) ink.dispatch( 'wheel', { type: 'wheel', deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: false, shiftKey: false, clientX: r.left + 100, clientY: r.top + 100, preventDefault() {} } );
-          const upT = twoFingers( pg, - 260 );
-          const during = pg.goPull.next;
+          const upT = twoFingers( pg, - 300 );
+          const moved = ink.view.oy - oy0;
           upT();
           ink.dispatch( 'pointerup', pe( 'pointerup', at( 300, 930 ), 30 ) );
           await wait( 500 );
-          test( 'nothing pulls while she draws with the pen (the wheel and two fingers are ignored mid-stroke)', during === 0 && openPage() === pg && pg.goPull.next === 0, { during } );
-          // a popup open: no pull either; zoomed in past the width: no pull
+          test( 'nothing scrolls or turns while she draws with the pen (the wheel and two fingers are ignored mid-stroke)', moved === 0 && openPage() === pg && pg.page.id === pa1, { moved } );
+          await settle();
+          // her stroke stays on this page; it goes again (the cases after count one stroke)
+          pg.ink.undo();
+          await settle();
+          nextAt( pg, ah * 0.6 );
           $( 'np-more' ).click();
-          const upM = twoFingers( pg, - 260 );
-          const duringMenu = pg.goPull.next;
+          const upM = twoFingers( pg, - 300 );
           upM();
-          await wait( 400 );
-          const menuStayed = openPage() === pg;
+          await wait( 500 );
+          const menuStayed = openPage() === pg && pg.page.id === pa1;
           escape();
-          const vz = pg.ink.getView();
-          pg.ink.setView( { scale: Math.min( vz.max, pg.area.clientWidth / pg.ink.sheet.w * 1.5 ), ox: 0, oy: - 1e6 } );
           await frames( 2 );
-          const upZ = twoFingers( pg, - 260 );
-          const duringZoom = pg.goPull.next;
-          upZ();
+          // a pinch zooms the sheet; zoomed in, the book rests (no pages around, no turn)
+          nextAt( pg, ah * 0.6 );
+          await frames( 2 );
+          const s0 = pg.ink.getView().scale;
+          const upP = twoFingers( pg, 0, 160 );
+          await frames( 2 );
+          const s1 = pg.ink.getView().scale;
+          upP();
           await wait( 400 );
-          test( 'no pull while a menu is open or while the sheet is zoomed in past its width', duringMenu === 0 && menuStayed && duringZoom === 0 && openPage() === pg, { duringMenu, duringZoom } );
-          pg.ink.setView( { scale: vz.fit, ox: 0, oy: - 1e6 } );
-          await frames( 2 );
+          const zoomed = { s0, s1, leafHidden: pg.book.leaf.next.el.hidden, on: pg.book.on, open: openPage() === pg && pg.page.id === pa1 };
+          test( 'no turn while a menu is open; a pinch still zooms the page, and zoomed in the pages around it rest', menuStayed && s1 > s0 * 1.2 && zoomed.leafHidden && ! zoomed.on && zoomed.open, zoomed );
+          const vf = pg.ink.getView();
+          pg.ink.setView( { scale: vf.fit, ox: 0, oy: 0 } );
+          await frames( 3 );
+          test( 'back at the page\'s own size the pages around it are there again', pg.book.on && ! pg.book.leaf.next.el.hidden );
         }
-        // the wheel (a mouse or a trackpad): a burst that starts at the end pulls; let go, the next page opens
+        // a Pencil (or the mouse) on the next page: that page opens to write on
         {
-          await wait( 300 );
-          const r = pg.ink.host.getBoundingClientRect();
-          for ( let i = 0; i < 2; i ++ ) pg.ink.dispatch( 'wheel', { type: 'wheel', deltaX: 0, deltaY: 90, deltaMode: 0, ctrlKey: false, shiftKey: false, clientX: r.left + 100, clientY: r.top + 100, preventDefault() {} } );
-          const f = pg.goPull.next;
-          pg = await opened( pa2 );
-          test( 'the mouse wheel pulls too: two notches at the end open the next page', f >= 1 && !! pg && pg.page.id === pa2, { f } );
+          const { ah } = geo( pg );
+          nextAt( pg, ah * 0.7 );
+          await frames( 2 );
+          const leaf = pg.book.leaf.next.el, lr = leaf.getBoundingClientRect();
+          leaf.dispatchEvent( new PointerEvent( 'pointerdown', { bubbles: true, cancelable: true, pointerType: 'pen', pointerId: 9, clientX: lr.left + lr.width / 2, clientY: lr.top + 80, button: 0, buttons: 1 } ) );
+          pg = await ready( await opened( pa2 ) );
+          test( 'a Pencil on the next page opens it to write on', !! pg && pg.page.id === pa2 );
         }
-        // the next part: the band says so; a tap goes there and chooses that part (the 3D view behind follows)
-        const np2 = $( 'np-go-next' ), wantP = goLabel( 'next', { kind: 'part', i: 1, name: info( P2 ).name } );
-        test( 'at the last page of a part the band names the next part ("' + t( 'np_go_next_part' ) + ': ...")', !! np2 && np2.dataset.kind === 'part' && np2.getAttribute( 'aria-label' ) === wantP.text && wantP.text.indexOf( t( 'np_go_next_part' ) + ': ' ) === 0, { label: np2 && np2.getAttribute( 'aria-label' ), want: wantP.text } );
-        np2.click();
-        pg = await opened( pb1 );
-        test( 'its band opens the next part\'s page directly, with that part chosen behind it', !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { sel: viewer.selected, tab: card.active } );
-        // the other region: the band names the region; a tap switches region the usual way, with the page in the address
+        // the next part: a clear join names it; the part behind follows only when she lets go there
+        {
+          const L2 = pg.book.leaf.next, wantP = goLabel( 'next', { kind: 'part', i: 1, name: info( P2 ).name } );
+          test( 'at the last page of a part the next part\'s page follows, its join a clear heading ("' + t( 'np_go_next_part' ) + ': ...")',
+            !! L2 && L2.el.dataset.page === pb1 && L2.join >= 64 && L2.el.querySelector( '.nb-join' ).textContent === wantP.kind + ': ' + wantP.where && wantP.kind === t( 'np_go_next_part' ),
+            { join: L2 && L2.el.querySelector( '.nb-join' )?.textContent, want: wantP.kind + ': ' + wantP.where } );
+          const { ah } = geo( pg );
+          nextAt( pg, ah * 0.5 + 40 );
+          const up = twoFingers( pg, - 140 );
+          await frames( 3 );
+          const mid = { sel: viewer.selected, head: headNow() };
+          up();
+          pg = await ready( await opened( pb1 ) );
+          test( 'scrolled into the next part the head names it at once, but the 3D view behind chooses it only when she lets go there',
+            mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { mid, sel: viewer.selected, tab: card.active } );
+        }
+        // the other region: a stop, not a page (the switch reloads the app): one more pull, or a tap
         if ( pq1 ) {
           const iq = flatIds.indexOf( pq1 ), dir = iq === 0 ? 'prev' : 'next', from = dir === 'prev' ? pa1 : pb1;
-          if ( from !== pb1 ) { await pg.close(); await feature.openPageOf( info( P1 ), { pageId: pa1 } ); pg = await opened( pa1 ); }
+          const reopen = async () => { if ( openPage() ) await openPage().close(); await feature.openPageOf( info( from === pa1 ? P1 : P2 ), { pageId: from } ); return ready( await opened( from ) ); };
+          if ( from !== pb1 ) pg = await reopen();
           const rb = $( 'np-go-' + dir ), wantR = goLabel( dir, { kind: 'region', i: 1, name: { vi: 'Q', en: 'Q' }, labelKey: other.labelKey } );
-          test( 'next to a page of another region the band names the region ("' + t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ...")',
-            !! rb && rb.dataset.kind === 'region' && rb.getAttribute( 'aria-label' ) === wantR.text && wantR.text.indexOf( t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0, { label: rb && rb.getAttribute( 'aria-label' ), want: wantR.text } );
+          test( 'next to a page of another region the book stops: a clear stop names the region ("' + t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ...")',
+            !! rb && rb.dataset.kind === 'region' && rb.getAttribute( 'aria-label' ) === wantR.text && ! pg.book.leaf[ dir ] && wantR.text.indexOf( t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0, { label: rb && rb.getAttribute( 'aria-label' ), want: wantR.text } );
           const went = [], hadNavigate = app.navigate, cover = window.__skull?.cover;
           app.navigate = ( url ) => { went.push( url ); };
+          const urlOk = ( s ) => { const u = s ? new URL( s ) : null; return !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes' && u.searchParams.get( 'notes' ) === pq1; };
           try {
-            rb.click();
+            // scrolled to the stop and let go there: it stays (the region opens only on purpose)
+            const v = pg.ink.getView();
+            pg.ink.setView( { scale: v.scale, ox: v.ox, oy: dir === 'next' ? - 1e6 : 1e6 } );
+            await frames( 2 );
+            pg.onSettle();
+            await wait( 300 );
+            const stays = openPage() === pg && ! went.length;
+            // one more pull past the stop: the region opens the usual way, the page named in the address
+            const up = twoFingers( pg, dir === 'next' ? - 220 : 220 );
+            await frames( 2 );
+            const ready1 = $( 'np-go-' + dir )?.closest( '.np-go-band' )?.classList.contains( 'ready' );
+            up();
             await until( () => went.length > 0, 4000 );
             await wait( 650 );
-            const u = went[ 0 ] ? new URL( went[ 0 ] ) : null;
-            test( 'its band switches region the usual way, the page named in the address (section, select, tab=notes, notes=<page>)',
-              !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes' && u.searchParams.get( 'notes' ) === pq1 && ! openPage() && ! $( 'np-cover' ), { url: went[ 0 ] } );
+            test( 'the stop holds when she lets go on it; one more pull past it switches region the usual way (section, select, tab=notes, notes=<page>)',
+              stays && ready1 && urlOk( went[ 0 ] ) && ! openPage() && ! $( 'np-cover' ), { stays, ready1, url: went[ 0 ] } );
+            cover?.hide( false );
+            app.state.section = here;
+            // or a tap on the stop
+            pg = await reopen();
+            went.length = 0;
+            $( 'np-go-' + dir ).click();
+            await until( () => went.length > 0, 4000 );
+            await wait( 650 );
+            test( 'a tap on the stop switches region too', urlOk( went[ 0 ] ) && ! openPage() && ! $( 'np-cover' ), { url: went[ 0 ] } );
           } finally {
             app.navigate = hadNavigate;
             cover?.hide( false );
@@ -954,11 +1444,69 @@ export async function runCases( app, { check, stage, out } ) {
           await notes.deletePage( pq1 );
           await settle();
           await feature.openPageOf( info( P2 ), { pageId: pb1 } );
+          pg = await ready( await opened( pb1 ) );
+        }
+        // 2026-12-15 (his ask "create new pages from within the notes page"): "+ Trang mới" in the bar
+        // makes a page right after this one and opens it; the page counter and undo stay right
+        {
+          if ( pg ) await pg.close();
+          await settle();
+          const mk2 = async ( tag ) => {
+            await wait( 6 );
+            const id = 'page:' + notes.dev + '-' + Date.now() + '-np46' + tag;
+            await notes.writeStroke( { id, part: P1, sec: here, name: info( P1 ).name, tags: [], bg: { kind: 'lined' }, sheet: { w: 810, h: 1146 } }, { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts } );
+            await wait( 6 );
+            return id;
+          };
+          const pc1 = await mk2( 'a' ), pc2 = await mk2( 'b' );
+          await settle();
+          const list0 = livePages( notes, P1 ).map( ( h ) => h.id ), i1 = list0.indexOf( pc1 );
+          await feature.openPageOf( info( P1 ), { pageId: pc1 } );
+          pg = await opened( pc1 );
+          draw( pg, seg( [ 100, 300 ], [ 300, 320 ], 6 ) );
+          await settle();
+          const nb2 = $( 'np-new' ), nr = nb2 && nb2.getBoundingClientRect();
+          test( 'the page\'s bar always holds "+ ' + t( 'np_new' ) + '" (44 px, inside the window)', !! nb2 && nb2.textContent.includes( t( 'np_new' ) ) && nr.height >= 44 && nr.width >= 44 && nr.right <= innerWidth && !! nb2.querySelector( 'svg' ) );
+          $( 'np-more' ).click();
+          test( 'the page\'s menu (...) holds "' + t( 'np_new' ) + '" too', !! $( 'np-menu-new' ) && $( 'np-menu-new' ).offsetHeight >= 44 );
+          escape();
+          nb2.click();
+          const rowsN = [ ...document.querySelectorAll( '#np-new-menu [data-bg]' ) ];
+          test( 'it offers the five kinds of page, each 44 px or more', rowsN.map( ( r ) => r.dataset.bg ).join() === 'view,label,plain,lined,grid' && rowsN.every( ( r ) => r.offsetHeight >= 44 ), rowsN.map( ( r ) => r.dataset.bg ) );
+          document.querySelector( '#np-new-menu [data-bg="lined"]' ).click();
+          await until( () => openPage() && openPage() !== pg && openPage().ink && openPage().isNew );
+          const np = openPage();
+          await wait( 300 );
+          test( 'a lined page opens at once, for the same part, its place right after the page it was made from, with nothing to undo',
+            !! np && np.part.id === P1 && np.page.bg.kind === 'lined' && typeof np.page.order === 'number' && np.page.order > pagePlace( notes.pagesFor( P1 ).find( ( h ) => h.id === pc1 ) )
+            && np.page.order < pagePlace( notes.pagesFor( P1 ).find( ( h ) => h.id === pc2 ) ) && np.ink.canUndo() === false && np.index === i1 + 2, np && { order: np.page.order, index: np.index, want: i1 + 2 } );
+          draw( np, seg( [ 120, 200 ], [ 320, 220 ], 6 ) );
+          await settle();
+          await until( () => np.stored && /\//.test( np.place.textContent ) );
+          const list1 = livePages( notes, P1 ).map( ( h ) => h.id );
+          test( 'stored, it sits right after that page (before the one that came after it) and the counter says ' + fill( t( 'np_place' ), { i: i1 + 2, n: list0.length + 1 } ),
+            list1.length === list0.length + 1 && list1[ i1 ] === pc1 && list1[ i1 + 1 ] === np.page.id && list1[ i1 + 2 ] === pc2 && np.place.textContent === fill( t( 'np_place' ), { i: i1 + 2, n: list0.length + 1 } ),
+            { list1, place: np.place.textContent } );
+          const flatO = notesOrder( await feature.trees(), notes.list(), feature.renames ).flat.map( ( e ) => e.id );
+          test( 'the bands and My notes follow the same order', flatO.indexOf( np.page.id ) === flatO.indexOf( pc1 ) + 1 && flatO.indexOf( pc2 ) === flatO.indexOf( np.page.id ) + 1 );
+          test( 'undo on the new page takes back its own stroke only', np.ink.canUndo() === true );
+          $( 'np-place' ).click();
+          $( 'np-page-prev' ).click();
+          pg = await opened( pc1 );
+          test( 'back on the page before, its own undo is still there and its counter is ' + fill( t( 'np_place' ), { i: i1 + 1, n: list0.length + 1 } ),
+            !! pg && pg.ink.canUndo() === true && pg.place.textContent === fill( t( 'np_place' ), { i: i1 + 1, n: list0.length + 1 } ), pg && { place: pg.place.textContent } );
+          await pg.close();
+          await settle();
+          for ( const id of [ pc1, pc2, np.page.id ] ) await notes.deletePage( id );
+          await settle();
+          await feature.openPageOf( info( P2 ), { pageId: pb1 } );
           pg = await opened( pb1 );
         }
         // the last page: the band says so and offers a new page
         const last = $( 'np-go-next' ), add = $( 'np-go-new' );
         test( 'after the last note page the band says it is the last and offers "+ ' + t( 'np_new' ) + '" (44 px)', !! last && last.tagName !== 'BUTTON' && last.textContent.includes( t( 'np_go_last' ) ) && !! add && add.offsetHeight >= 44 && add.textContent.includes( t( 'np_new' ) ) );
+        // only the pages next to the open one are drawn (the old iPad's memory)
+        test( 'only the two pages next to the open one are drawn', document.querySelectorAll( '#note-page .nb-leaf' ).length <= 2 && document.querySelectorAll( '#note-page' ).length === 1 );
         if ( pg ) await pg.close();
         await settle();
         for ( const id of [ pa1, pa2, pb1 ] ) await notes.deletePage( id );
@@ -967,6 +1515,198 @@ export async function runCases( app, { check, stage, out } ) {
       }
     }
 
+    // ---- brief 48: every list of her notes in the one order (region, part as the tree lists them,
+    // pages oldest first), never the most recent first ----
+    {
+      const settle = async () => { await frames( 2 ); await until( () => notes.status().pending === 0 ); };
+      for ( const h of notes.list().pages ) if ( ! h.deleted ) await notes.deletePage( h.id );
+      await settle();
+      const trees = await feature.trees(), here = app.section.id, mine = trees.find( ( tr ) => tr.id === here );
+      const treeIds = mine ? mine.groups.flatMap( ( g ) => g.parts ) : [];
+      const inApp = treeIds.filter( ( id, i ) => treeIds.indexOf( id ) === i && app.manifest.parts.some( ( p ) => p.id === id ) );
+      const P1 = inApp[ 0 ], P2 = inApp[ 1 ];
+      if ( P1 && P2 ) {
+        const info = ( id ) => feature.partInfo( app.manifest.parts.find( ( p ) => p.id === id ) );
+        const pts = packPoints( [ { x: 120, y: 140, p: 0.5, t: 0 }, { x: 300, y: 180, p: 0.5, t: 16 } ] );
+        let k = 0;
+        const mk = async ( part ) => {
+          k ++;
+          const id = 'page:' + notes.dev + '-' + ( Date.now() + k ) + '-ord48p' + k;
+          await notes.writeStroke( { id, part, sec: here, name: info( part ).name, tags: [], bg: { kind: 'lined' }, sheet: { w: 810, h: 1146 } }, { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts } );
+          return id;
+        };
+        // made in this order: the first part's two pages, then the second part's page (the most recent);
+        // then the first page written on again (the most recently changed)
+        const a1 = await mk( P1 ), a2 = await mk( P1 ), b1 = await mk( P2 );
+        await notes.writeStroke( notes.list().pages.find( ( h ) => h.id === a1 ), { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts } );
+        await settle();
+        feature.noted = null;
+        const O = notesOrder( trees, notes.list(), feature.renames );
+        const flat = O.flat.map( ( e ) => e.id );
+        // My notes: the rows by part order, each row's picture its first page; a search keeps the order
+        feature.openMyNotes();
+        await until( () => document.querySelectorAll( '#my-notes .my-notes-row' ).length >= 2 );
+        const rows = [ ...document.querySelectorAll( '#my-notes .my-notes-row' ) ], want0 = O.sections.flatMap( ( s ) => s.groups.flatMap( ( g ) => g.parts.map( ( p ) => p.id ) ) );
+        const rowParts = rows.map( ( r ) => r.dataset.part ), rowPic = rows.map( ( r ) => r.querySelector( '.my-notes-thumb' )?.dataset.page );
+        const find = $( 'my-notes-find' );
+        find.value = 'o';
+        feature.applyFind();
+        const found = rows.filter( ( r ) => ! r.hidden ).map( ( r ) => r.dataset.part ), foundWant = rows.filter( ( r ) => ( r.dataset.find || '' ).includes( 'o' ) ).map( ( r ) => r.dataset.part ).sort( ( x, y ) => want0.indexOf( x ) - want0.indexOf( y ) );
+        find.value = '';
+        feature.applyFind();
+        feature.closeMyNotes();
+        // the part's Notes tab: its pages, and the deleted ones, in page order
+        await show( P1 );
+        card.showTab( 'notes' );
+        host.refreshCard?.();
+        await settle();
+        const thumbs = [ ...feature.grid.querySelectorAll( '.note-thumb' ) ].map( ( b ) => b.dataset.page );
+        const live = livePages( notes, P1 ).map( ( h ) => h.id );
+        await notes.deletePage( a1 );
+        await notes.deletePage( a2 ); // deleted last: a list by the date deleted would show it first
+        await settle();
+        feature.deletedOpen = true;
+        feature.deletedKey = null;
+        feature.fillDeleted();
+        const gone = [ ...feature.deleted.querySelectorAll( '.note-thumb' ) ].map( ( x ) => x.dataset.page ).filter( ( id ) => id === a1 || id === a2 );
+        const got = { flat, rowParts, rowPic, found, thumbs, live, gone };
+        // (the rows of parts with only a typed note, from the cases before, stay in their places of the order)
+        const orderParts = O.sections.flatMap( ( s ) => s.groups.flatMap( ( g ) => g.parts.map( ( p ) => p.id ) ) );
+        const want = { flat: [ a1, a2, b1 ], rows: orderParts, pics: [ a1, b1 ], pages: [ a1, a2 ] };
+        const same = ( x, y ) => x.join() === y.join();
+        test( 'every list of her notes is in the one order (part by part as the tree lists them, pages oldest first), never most recent first: the order itself, My notes and its search, the row pictures, the Notes tab, the page chooser and the deleted pages',
+          same( flat, want.flat ) && same( rowParts, want.rows ) && same( rowPic.filter( Boolean ), want.pics ) && rowParts.indexOf( P1 ) < rowParts.indexOf( P2 ) && found.length > 0 && same( found, foundWant ) && same( thumbs, want.pages ) && same( live, want.pages ) && same( gone, want.pages ), { got, want } );
+        feature.deletedOpen = false;
+        feature.deletedKey = null;
+        await notes.deletePage( b1 );
+        await settle();
+        await show( partA );
+      }
+    }
+
+    // ---- 2026-12-16 (his asks): "Draw with finger" is one setting kept for every page (opened, turned
+    // to, made, a reload); with it off one finger scrolls the page and turns it; a pen turns it off;
+    // a new page made inside a page opens with no 3D view between ----
+    {
+      const settle = async () => { await frames( 2 ); await until( () => notes.status().pending === 0 ); };
+      const dev0 = notes.device() || {};
+      for ( const h of notes.list().pages ) if ( ! h.deleted ) await notes.deletePage( h.id );
+      await settle();
+      const trees = await feature.trees(), here = app.section.id, mine = trees.find( ( tr ) => tr.id === here );
+      const treeIds = mine ? mine.groups.flatMap( ( g ) => g.parts ) : [];
+      const P = treeIds.find( ( id ) => app.manifest.parts.some( ( p ) => p.id === id ) );
+      if ( P ) {
+        const info = feature.partInfo( app.manifest.parts.find( ( p ) => p.id === P ) );
+        const pts = packPoints( [ { x: 120, y: 140, p: 0.5, t: 0 }, { x: 300, y: 180, p: 0.5, t: 16 } ] );
+        let k = 0;
+        const mk = async () => {
+          k ++;
+          const id = 'page:' + notes.dev + '-' + ( Date.now() + k ) + '-fing' + k;
+          await notes.writeStroke( { id, part: P, sec: here, name: info.name, tags: [], bg: { kind: 'lined' }, sheet: { w: 810, h: 1146 } }, { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts } );
+          return id;
+        };
+        const q1 = await mk(), q2 = await mk(), q3 = await mk();
+        await settle();
+        const opened = async ( id ) => { await until( () => openPage() && openPage().page && openPage().page.id === id && openPage().ink, 8000 ); await wait( 320 ); return openPage(); };
+        const ready = async ( p ) => { await until( () => p && p.book && p.book.go && [ 'prev', 'next' ].every( ( d ) => ! p.book.leaf[ d ] || p.book.leaf[ d ].ready ), 6000 ); await frames( 2 ); return p; };
+        const ptr = ( p, type, id, kind, x, y, ms ) => p.ink.dispatch( type, { type, pointerId: id, pointerType: kind, clientX: x, clientY: y, pressure: 0.5, timeStamp: performance.now() + ms, button: 0, buttons: type === 'pointerup' ? 0 : 1, width: kind === 'touch' ? 12 : 0, height: kind === 'touch' ? 12 : 0, target: p.ink.host, preventDefault() {} } );
+        const oneFinger = ( p, dy ) => {
+          const r = p.ink.host.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+          ptr( p, 'pointerdown', 81, 'touch', x0, y0, 0 );
+          for ( let i = 1; i <= 8; i ++ ) ptr( p, 'pointermove', 81, 'touch', x0, y0 + dy * i / 8, i * 16 );
+          return () => ptr( p, 'pointerup', 81, 'touch', x0, y0 + dy, 160 );
+        };
+        // on by hand on one page: on when the next page is opened, and stored once for the device
+        await feature.openPageOf( info, { pageId: q1 } );
+        let pg = await opened( q1 );
+        pg.setFinger( true );
+        await pg.close();
+        await settle();
+        await feature.openPageOf( info, { pageId: q2 } );
+        pg = await ready( await opened( q2 ) );
+        test( 'finger: "' + t( 'finger_switch' ) + '" turned on on one page is on when another page opens (one setting, stored for the device)',
+          pg.dev.finger === true && pg.ink.finger === true && ( notes.device() || {} ).finger === true, { dev: pg.dev.finger, ink: pg.ink.finger, stored: ( notes.device() || {} ).finger } );
+        // off: one finger moves the page and draws nothing
+        pg.setFinger( false );
+        const n0 = pg.ink.recs.length, v0 = pg.ink.getView().oy;
+        const up0 = oneFinger( pg, - 120 );
+        await frames( 2 );
+        const v1 = pg.ink.getView().oy;
+        up0();
+        await frames( 2 );
+        test( 'finger off: one finger moves the page (as two do) and draws nothing',
+          pg.ink.recs.length === n0 && Math.abs( v1 - v0 ) > 20 && ! pg.ink.st, { n0, n: pg.ink.recs.length, v0, v1 } );
+        // one finger scrolled on to the next page and let go: it turns, and the setting stays off
+        {
+          await ready( pg );
+          const L = pg.book.leaf.next;
+          if ( L ) {
+            const v = pg.ink.getView(), ah = pg.area.clientHeight, H = pg.page.sheet.h * v.scale;
+            pg.ink.setView( { scale: v.scale, ox: v.ox, oy: ah * 0.5 + 40 - L.join - H } );
+            await frames( 2 );
+            const up = oneFinger( pg, - 140 );
+            await frames( 2 );
+            up();
+            const pg3 = await ready( await opened( q3 ) );
+            test( 'finger off: one finger scrolled to the next page and let go turns the page; the setting is still off there',
+              !! pg3 && pg3.page.id === q3 && pg3.dev.finger === false && pg3.ink.finger === false && ( notes.device() || {} ).finger === false, { id: pg3 && pg3.page.id, dev: pg3 && pg3.dev.finger } );
+            pg = pg3;
+          } else test( 'finger off: the next page lies under the sheet', false );
+        }
+        // a pen turns it off (it was on when the page opened); turned on again by hand, the pen leaves it on
+        pg.setFinger( true );
+        await pg.close();
+        await settle();
+        await feature.openPageOf( info, { pageId: q3 } );
+        pg = await opened( q3 );
+        const on0 = pg.ink.finger;
+        {
+          const r = pg.ink.host.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3;
+          ptr( pg, 'pointerdown', 82, 'pen', x, y, 0 );
+          ptr( pg, 'pointermove', 82, 'pen', x + 30, y + 10, 16 );
+          ptr( pg, 'pointerup', 82, 'pen', x + 30, y + 10, 32 );
+        }
+        await frames( 2 );
+        test( 'pen: a stroke of the pen turns "' + t( 'finger_switch' ) + '" off (stored) and says so: "' + t( 'finger_off_pen' ) + '"',
+          on0 === true && pg.ink.finger === false && pg.dev.finger === false && ( notes.device() || {} ).finger === false && ( $( 'notice' ).textContent.includes( t( 'finger_off_pen' ) ) || $( 'notice' ).textContent.includes( t( 'pencil_found_short' ) ) ), { on0, ink: pg.ink.finger, notice: $( 'notice' ).textContent } );
+        pg.setFinger( true );
+        {
+          const r = pg.ink.host.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          ptr( pg, 'pointerdown', 83, 'pen', x, y, 0 );
+          ptr( pg, 'pointermove', 83, 'pen', x + 30, y + 10, 16 );
+          ptr( pg, 'pointerup', 83, 'pen', x + 30, y + 10, 32 );
+        }
+        await frames( 2 );
+        test( 'pen: turned on again by hand, the pen leaves it on (her choice wins on this page)', pg.ink.finger === true && pg.dev.finger === true );
+        // a new page made inside: the note page never leaves the screen, the 3D view never shows
+        for ( const kind of canTakeStill( app ) ? [ 'plain', 'view' ] : [ 'plain' ] ) {
+          const seen = { none: 0, view: 0, out: 0 };
+          const look = () => { if ( ! document.querySelector( '#note-page' ) ) seen.none ++; if ( ! document.documentElement.classList.contains( 'np-open' ) ) seen.out ++; };
+          const mo = new MutationObserver( look );
+          mo.observe( document.body, { childList: true, subtree: true } );
+          mo.observe( document.documentElement, { attributes: true, attributeFilter: [ 'class' ] } );
+          const old = pg;
+          old.makePage( kind );
+          await until( () => openPage() && openPage() !== old && openPage().ink && openPage().isNew, 8000 );
+          await frames( 2 );
+          look();
+          mo.disconnect();
+          const np = openPage();
+          test( 'new page (' + kind + ') made inside a page: it opens in the note pages; the note page never left the screen and the 3D view never came back between',
+            !! np && np !== old && seen.none === 0 && seen.out === 0 && $( 'view' ).hidden && document.querySelectorAll( '#note-page' ).length === 1, { seen, hidden: $( 'view' ).hidden, n: document.querySelectorAll( '#note-page' ).length, bg: np && np.page.bg && np.page.bg.kind } );
+          pg = np;
+          await wait( 200 );
+        }
+        test( 'finger: the new page has the setting as she left it (on)', pg.ink.finger === true && pg.dev.finger === true );
+        await pg.close();
+        await settle();
+        for ( const id of [ q1, q2, q3 ] ) await notes.deletePage( id );
+        for ( const h of notes.list().pages ) if ( ! h.deleted ) await notes.deletePage( h.id );
+        await settle();
+      }
+      notes.writeDevice( dev0 );
+      await settle();
+    }
     // ---- a write that fails: the line, nothing lost ----
     const st = notes.status();
     test( 'nothing is held unsaved at the end', st.notSaved === false && st.kept === 0 && feature.holdsUnsaved( () => {} ) === false, st );

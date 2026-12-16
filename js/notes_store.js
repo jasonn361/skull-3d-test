@@ -141,12 +141,37 @@ export function checkPic( r ) {
   const j = r.jpeg;
   return j instanceof Uint8Array && j.length >= 4 && j.length <= PIC_MAX_BYTES && j[ 0 ] === 0xFF && j[ 1 ] === 0xD8;
 }
-// a picture in a save file: { id, page, hlc, w, h, b64 }
+// 2026-12-15 (his ask): a 3D picture keeps how it was drawn, so its view can be changed later on the
+// page (js/pic_view.js): view: { v: 1, kind: 'part' | 'view', section, part, selected, hidden, apart,
+// look, cam: { p, t, up, fov, aspect } } on its record (a picture made before has none: no change of
+// view is offered). An older app keeps the field and does not read it.
+const PIC_VIEW_MAX = 24000; // characters of its JSON
+const arr3 = ( a ) => Array.isArray( a ) && a.length === 3 && a.every( ( x ) => typeof x === 'number' && isFinite( x ) );
+export function okPicView( m ) {
+  if ( ! isPlain( m ) || ( m.kind !== 'part' && m.kind !== 'view' ) || typeof m.section !== 'string' || ! isPlain( m.cam ) ) return false;
+  const c = m.cam;
+  if ( ! arr3( c.p ) || ! arr3( c.t ) || ! arr3( c.up ) || typeof c.fov !== 'number' || ! ( c.fov > 1 && c.fov < 170 ) ) return false;
+  if ( m.hidden !== undefined && ! ( Array.isArray( m.hidden ) && m.hidden.every( ( x ) => typeof x === 'string' ) ) ) return false;
+  try { return JSON.stringify( m ).length <= PIC_VIEW_MAX; } catch ( e ) { return false; }
+}
+// a picture in a save file: { id, page, hlc, w, h, b64, view? }
 export function checkPicEntry( e ) {
   if ( ! isPlain( e ) || typeof e.b64 !== 'string' ) return null;
   const rec = { id: e.id, type: 'pic', v: 1, page: e.page, hlc: e.hlc, w: e.w, h: e.h, jpeg: fromB64( e.b64 ) };
+  if ( okPicView( e.view ) ) rec.view = clone( e.view );
   return checkPic( rec ) ? rec : null;
 }
+// 2026-12-15 (his ask "create new pages from within the notes page"): the pages of a part in her
+// order. A page made from inside a page goes right after it: its header's order is a number between
+// the two pages' places (a page's place: its order, else the time it was made, in ms). Equal places:
+// oldest first. A page not stored yet (no created) goes last unless it has an order.
+export function pagePlace( h ) {
+  if ( h && typeof h.order === 'number' && isFinite( h.order ) ) return h.order;
+  const w = h && typeof h.created === 'string' ? Number( h.created.split( ':' )[ 0 ] ) : NaN;
+  return isFinite( w ) ? w : Infinity;
+}
+// (the same as pageOrder, brief 48)
+export function comparePages( a, b ) { return pageOrder( a, b ); }
 export function checkBox( b ) {
   if ( ! isPlain( b ) || b.type !== 'box' || ! okV( b.v ) || pageIdOf( b.page ) === null || ! isStamp( b.hlc ) ) return false;
   if ( b.id !== boxKey( b.page, b.hlc ) || ! ( b.prev === null || isStamp( b.prev ) ) ) return false;
@@ -321,6 +346,17 @@ export function mergeHeader( L, R ) {
   return { record: out, changed: ! same( out, L ), clash };
 }
 // shown as deleted: deleted true AND st.deleted above every other st stamp, every mark and last
+// brief 48: a part's pages in page order (the order they were made, a page not stored yet last);
+// every list and view of her pages uses it, never the date of a change
+// 2026-12-15 (brief 46, merged): a page made from inside another has an order (pagePlace), which
+// puts it right after that page; every other page's place is the time it was made
+export function pageOrder( a, b ) {
+  const x = pagePlace( a ), y = pagePlace( b );
+  if ( x !== y ) return x < y ? - 1 : 1;
+  const ca = a && a.created, cb = b && b.created;
+  if ( ! ca !== ! cb ) return ca ? - 1 : 1;
+  return ( ca ? cmp( ca, cb ) : 0 ) || ( a.id < b.id ? - 1 : a.id > b.id ? 1 : 0 );
+}
 export function shownDeleted( h ) {
   if ( ! isPlain( h ) || h.deleted !== true || ! h.st || ! isStamp( h.st.deleted ) ) return false;
   const d = h.st.deleted;
@@ -1039,6 +1075,7 @@ export class Notes {
   async writePic( page, p ) {
     const hlc = this.stamp(), fixed = this._fixPage( page, hlc );
     const rec = { id: picKey( fixed.id, hlc ), type: 'pic', v: 1, page: fixed.id, hlc, w: p && p.w, h: p && p.h, jpeg: p && p.jpeg };
+    if ( p && okPicView( p.view ) ) rec.view = clone( p.view );
     if ( ! checkPic( rec ) ) return { stored: false, space: false };
     try {
       await this._direct( 'pic', [ 'blobs' ], ( A ) => { A.put( 'blobs', rec ); A.done( {} ); } );
@@ -1067,6 +1104,8 @@ export class Notes {
     const f = { id, part, sec: normSec( page.sec, null ), name: normName( page.name, null ),
       created: [ page.created, h && h.created, firstHlc ].find( isStamp ) || this.stamp(),
       tags: Array.isArray( page.tags ) ? page.tags.filter( ( t ) => typeof t === 'string' ) : [], bg: normBg( page.bg, page.sec ), sheet: normSheet( page.sheet ) };
+    // a page made from inside another goes right after it (comparePages)
+    if ( typeof page.order === 'number' && isFinite( page.order ) ) f.order = page.order;
     if ( h ) for ( const k of [ 'part', 'sec', 'name', 'created', 'tags', 'bg', 'sheet' ] ) f[ k ] = clone( h[ k ] );
     this._fixed.set( id, f );
     return f;
@@ -1278,8 +1317,8 @@ export class Notes {
   }
   _makeHeader( f ) {
     return { id: f.id, type: 'page', v: 1, part: f.part, sec: f.sec, name: clone( f.name ), created: f.created, tags: clone( f.tags || [] ),
-      bg: clone( f.bg ), sheet: clone( f.sheet ), title: '', order: null, deleted: false, last: f.created,
-      st: { title: null, order: null, tags: null, deleted: null }, marks: {} };
+      bg: clone( f.bg ), sheet: clone( f.sheet ), title: '', order: typeof f.order === 'number' ? f.order : null, deleted: false, last: f.created,
+      st: { title: null, order: typeof f.order === 'number' ? f.created : null, tags: null, deleted: null }, marks: {} };
   }
 
   // ---- the operations, each inside one transaction (only its own requests)
@@ -1852,6 +1891,7 @@ export class Notes {
     const pics = [];
     for ( const r of [ ...picMap.values() ].sort( ( a, b ) => ( a.id < b.id ? - 1 : 1 ) ) ) {
       const e = { id: r.id, page: r.page, hlc: r.hlc, w: r.w, h: r.h, b64: toB64( r.jpeg ) };
+      if ( okPicView( r.view ) ) e.view = r.view;
       if ( checkPicEntry( e ) ) pics.push( e ); else left ++;
     }
     const thumbs = [];

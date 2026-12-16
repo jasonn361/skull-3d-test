@@ -1,0 +1,405 @@
+// Her note pages as one book (brief 48, his ask 2026-12-15: "the next page on notes should be a
+// continuous scroll seamless ... Kind of like scrolling thru a book"). The open page (js/note_page.js)
+// is the one she writes on; the page before it lies just over its top and the next page just under
+// its foot, drawn as still pictures (js/ink.js paintSheet) with a labelled join between them
+// ("Trang 2 · Xương trán", "Phần tiếp: Xương đỉnh · Trang 1"). The sheet scrolls on into them (the
+// drawing area's room, Ink.setRoom). When she lets go with another page mostly in view, that page
+// becomes the open one in place: the same spot on the screen, no slide, no button. Only the two
+// pages next to the open one are drawn (memory: an old iPad); the rest are read when they come next.
+// Another region is a stop ("Vùng tiếp: ..."): the switch reloads the app, so it waits for one more
+// pull past it, or a tap. The order is notesOrder() of js/notes_ui.js (region, part, page).
+import { paintSheet } from './ink.js';
+import { t, fill, nameOf } from './i18n.js';
+import { openPage, toInk, paintBoxes, picHoles, readBlob, goLabel, GO_ROOM, GO_PULL, el, button, icon, BLANK_SHEET } from './note_page.js';
+
+const $ = ( id ) => document.getElementById( id );
+// the joins between two pages (css px): pages of one part, a new part
+export const JOIN = { page: 44, part: 76 };
+const STOP = 96; // the region stop (and the first / last page's band: GO_ROOM)
+const MAX_PIX = 2600000; // device pixels of one page picture at most
+const ARROW = { next: '<path d="M7 10l5 5 5-5"/>', prev: '<path d="M7 14l5-5 5 5"/>' };
+const reduceMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
+
+// the scale a page opens at in an area of aw x ah: the whole sheet; a label page on a wide screen
+// fitted to the width (at most 900 px), as note_page.js opens it
+export function openScale( sheet, aw, ah, label ) {
+  const fit = Math.min( aw / sheet.w, ah / sheet.h );
+  if ( label && aw >= 900 ) { const want = Math.min( aw - 32, 900 ) / sheet.w; if ( want > fit * 1.15 ) return Math.min( want, fit * 4 ); }
+  return fit;
+}
+const marksOf = ( marks ) => Object.keys( marks || {} ).map( ( k ) => ( { stroke: k, del: !! marks[ k ].del, hlc: marks[ k ].hlc } ) );
+// a page's picture is kept as an image, not a canvas: the iPad's canvas memory is small and the
+// note page holds only its two drawing canvases (check_notes_page PC7); a canvas is let go at once
+const free = ( X ) => {
+  if ( ! X ) return;
+  if ( X.tagName === 'CANVAS' ) { X.width = 1; X.height = 1; }
+  else if ( X.dataset && X.dataset.url ) { const u = X.dataset.url; delete X.dataset.url; X.removeAttribute( 'src' ); URL.revokeObjectURL( u ); }
+};
+async function toPicture( canvas ) {
+  const blob = await new Promise( ( r ) => { try { canvas.toBlob( r, 'image/jpeg', 0.9 ); } catch ( e ) { r( null ); } } );
+  if ( ! blob ) return null;
+  const url = URL.createObjectURL( blob ), img = new Image();
+  img.dataset.url = url;
+  img.alt = '';
+  img.draggable = false;
+  img.src = url;
+  try { await img.decode(); } catch ( e ) { URL.revokeObjectURL( url ); return null; }
+  return img;
+}
+const isLabel = ( bg ) => !! ( bg && bg.label && Array.isArray( bg.label.pins ) );
+
+export class Book {
+  constructor( pg ) {
+    this.pg = pg;
+    this.go = null; // { prev, next } targets (notes_ui neighbours)
+    this.leaf = { prev: null, next: null }; // a page drawn next to the open one: { tg, el, canvas, sheet, s, w, h, join, ready }
+    this.band = { prev: null, next: null }; // a stop (another region) or an end (no page): its element
+    this.room = null;
+    this.on = false; // the book scrolls only at the page's own scale (a pinch zoom is the page alone)
+    this.inView = null; // the page mostly in view when it is not the open one: 'prev' | 'next' | null
+    this.ask = 0;
+    this.pullF = { prev: 0, next: 0 };
+    this.carry = pg.o.carry || null; // the page she came from, as a picture: { dir, page, canvas, sheet, s, join }
+    // it shows at once where it was, and the sheet has room for it (the order is read after)
+    const c = this.carry;
+    if ( c && pg.ink ) {
+      pg.area.append( c.canvas );
+      const size = c.join + c.sheet.h * c.s;
+      this.on = true;
+      this.roomKey = 'carry';
+      pg.ink.setRoom( { top: c.dir === 'prev' ? size : GO_ROOM, bottom: c.dir === 'next' ? size : GO_ROOM } );
+    }
+    this.refresh();
+  }
+  scale0( v ) {
+    const pg = this.pg;
+    return openScale( pg.page.sheet, v ? v.aw : pg.area.clientWidth, v ? v.ah : pg.area.clientHeight, !! pg.label );
+  }
+  refresh() {
+    const pg = this.pg;
+    if ( pg.closed ) return;
+    const ask = ++ this.ask;
+    const cur = { id: pg.page.id, part: pg.part.id, sec: pg.page.sec || pg.part.sec, stored: pg.stored, name: pg.part.name, retired: !! pg.o.retired, order: pg.page.order ?? null };
+    Promise.resolve().then( () => pg.o.neighbours( cur ) ).then( ( go ) => {
+      if ( pg.closed || ask !== this.ask ) return;
+      this.go = go || null;
+      this.build();
+    }, () => {} );
+  }
+  // ---- the pages and bands around the open page ----
+  build() {
+    const pg = this.pg, go = this.go;
+    if ( ! go && this.roomKey === 'carry' ) this.roomKey = '';
+    for ( const dir of [ 'prev', 'next' ] ) {
+      const tg = go && go[ dir ], had = this.leaf[ dir ];
+      if ( had && ( ! tg || had.tg.page !== tg.page || had.tg.kind !== tg.kind ) ) { this.dropLeaf( dir ); }
+      if ( this.band[ dir ] ) { this.band[ dir ].remove(); this.band[ dir ] = null; }
+      if ( ! go ) continue;
+      if ( tg && ( tg.kind === 'page' || tg.kind === 'part' ) ) {
+        if ( ! this.leaf[ dir ] ) this.makeLeaf( dir, tg );
+        else this.leaf[ dir ].tg = tg;
+      } else this.band[ dir ] = this.makeBand( dir, tg );
+    }
+    if ( this.carry ) { const c = this.carry; this.carry = null; if ( ! this.leaf[ c.dir ] || this.leaf[ c.dir ].tg.page !== c.page ) { c.canvas.remove(); free( c.canvas ); } }
+    this.syncRoom( true );
+    if ( pg.goView ) this.place( pg.goView );
+  }
+  // the join over a page: what it is, from the page over it ("Trang 2 · Xương trán" in one part,
+  // "Phần tiếp: Xương đỉnh · Trang 1" at a new part)
+  joinEl( kind, tg ) {
+    const j = el( 'div', 'nb-join nb-join-' + kind );
+    j.style.height = JOIN[ kind ] + 'px';
+    const w = goLabel( 'next', tg );
+    if ( kind === 'part' ) {
+      const head = el( 'div', 'nb-join-head' );
+      head.append( el( 'span', 'nb-join-kind', w.kind + ': ' ), el( 'span', 'nb-join-where', w.where ) );
+      j.append( head );
+    } else j.append( el( 'span', 'nb-join-text', w.where ) );
+    j.setAttribute( 'aria-hidden', 'true' );
+    return j;
+  }
+  makeLeaf( dir, tg ) {
+    const pg = this.pg, box = el( 'div', 'nb-leaf nb-leaf-' + dir );
+    box.dataset.dir = dir;
+    box.dataset.page = tg.page;
+    // the join lies between the two pages: over the next page, under the page before
+    const kind = tg.kind;
+    const join = dir === 'next' ? this.joinEl( kind, tg ) : this.joinEl( kind, { kind, i: pg.index || 1, name: pg.part.name } );
+    const L = { tg, el: box, canvas: null, sheet: null, s: 0, w: 0, h: 0, join: JOIN[ kind ], joinEl: join, ready: false };
+    this.leaf[ dir ] = L;
+    // a Pencil or a mouse on the next page: that page opens (she meant to write there)
+    box.addEventListener( 'pointerdown', ( e ) => { if ( e.pointerType !== 'touch' && L.ready ) { e.preventDefault(); this.turn( dir ); } } );
+    const c = this.carry;
+    if ( c && c.dir === dir && c.page === tg.page ) {
+      this.carry = null;
+      this.fillLeaf( L, c.sheet, c.s, c.canvas );
+    } else this.loadLeaf( L ).catch( () => {} );
+    pg.area.append( box );
+    return L;
+  }
+  fillLeaf( L, sheet, s, canvas ) {
+    L.sheet = sheet; L.s = s; L.w = sheet.w * s; L.h = sheet.h * s;
+    if ( canvas.tagName === 'CANVAS' ) {
+      L.px = [ canvas.width, canvas.height ];
+      // the page she left, still a canvas: it becomes an image as soon as it is made
+      toPicture( canvas ).then( ( img ) => {
+        if ( ! img ) return;
+        if ( L.canvas !== canvas || ( this.leaf.prev !== L && this.leaf.next !== L ) ) { free( img ); return; }
+        img.className = 'nb-sheet';
+        img.style.cssText = canvas.style.cssText;
+        canvas.replaceWith( img );
+        L.canvas = img;
+        free( canvas );
+      } );
+    }
+    canvas.classList.add( 'nb-sheet' );
+    canvas.classList.remove( 'nb-freeze' );
+    canvas.style.width = L.w + 'px'; canvas.style.height = L.h + 'px';
+    canvas.style.left = ''; canvas.style.top = ''; canvas.style.transform = '';
+    L.canvas = canvas;
+    const dir = L.el.dataset.dir;
+    L.el.replaceChildren( ...( dir === 'next' ? [ L.joinEl, canvas ] : [ canvas, L.joinEl ] ) );
+    L.ready = true;
+    this.syncRoom( true );
+    if ( this.pg.goView ) this.place( this.pg.goView );
+  }
+  // read the page and draw it once, at the scale it opens at (lined, grid, its still, its text
+  // boxes; its pictures as their places)
+  async loadLeaf( L ) {
+    const pg = this.pg, notes = pg.notes;
+    const r = await notes.readPage( L.tg.page );
+    if ( this.leaf.prev !== L && this.leaf.next !== L ) return;
+    const h = r.header || {}, sheet = h.sheet && h.sheet.w > 0 && h.sheet.h > 0 ? h.sheet : { ...BLANK_SHEET }, bg = h.bg || { kind: 'plain' };
+    const s = openScale( sheet, pg.area.clientWidth, pg.area.clientHeight, isLabel( bg ) );
+    let img = null;
+    if ( bg.kind === 'view' ) {
+      let bytes = null;
+      if ( r.hasStill ) { const rec = await readBlob( notes, 'still:' + L.tg.page.slice( 5 ) ); if ( rec && rec.jpeg instanceof Uint8Array ) bytes = rec.jpeg; }
+      if ( ! bytes && r.thumb && r.thumb.jpeg instanceof Uint8Array ) bytes = r.thumb.jpeg;
+      if ( bytes ) { try { img = await createImageBitmap( new Blob( [ bytes ], { type: 'image/jpeg' } ) ); } catch ( e ) { img = null; } }
+    }
+    if ( this.leaf.prev !== L && this.leaf.next !== L ) { if ( img && img.close ) img.close(); return; }
+    const kind = bg.kind === 'lined' || bg.kind === 'grid' ? bg.kind : 'blank';
+    const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, clash: false } ) );
+    const css = { w: sheet.w * s, h: sheet.h * s };
+    let ratio = Math.min( window.devicePixelRatio || 1, 2 );
+    if ( css.w * css.h * ratio * ratio > MAX_PIX ) ratio = Math.sqrt( MAX_PIX / ( css.w * css.h ) );
+    const canvas = document.createElement( 'canvas' );
+    canvas.width = Math.max( 1, Math.round( css.w * ratio ) ); canvas.height = Math.max( 1, Math.round( css.h * ratio ) );
+    const ctx = canvas.getContext( '2d' );
+    if ( ctx ) {
+      paintSheet( ctx, { sheet, strokes: ( r.strokes || [] ).map( toInk ).filter( ( x ) => x.points.length ), marks: marksOf( r.marks ), kind, img,
+        holes: picHoles( boxes ), k: s * ratio, decor: boxes.length ? ( c ) => paintBoxes( c, boxes, kind !== 'blank', null ) : null } );
+    }
+    if ( img && img.close ) img.close();
+    const px = [ canvas.width, canvas.height ];
+    const pic = await toPicture( canvas );
+    if ( pic ) free( canvas );
+    if ( this.leaf.prev !== L && this.leaf.next !== L ) { free( pic || canvas ); return; }
+    this.fillLeaf( L, sheet, s, pic || canvas );
+    L.px = px;
+  }
+  dropLeaf( dir ) {
+    const L = this.leaf[ dir ];
+    if ( ! L ) return;
+    this.leaf[ dir ] = null;
+    free( L.canvas );
+    L.el.remove();
+  }
+  // a stop (another region: one more pull, or a tap, switches) or an end (no page that way)
+  makeBand( dir, tg ) {
+    const pg = this.pg, band = el( 'div', 'np-go-band np-go-' + dir );
+    band.dataset.dir = dir;
+    band.style.height = ( tg ? STOP : GO_ROOM ) + 'px';
+    if ( tg ) {
+      const w = goLabel( dir, tg );
+      const b = button( 'np-go nb-stop' );
+      b.id = 'np-go-' + dir;
+      b.dataset.kind = tg.kind;
+      b.dataset.page = tg.page;
+      const ring = el( 'span', 'np-go-ring' );
+      ring.setAttribute( 'aria-hidden', 'true' );
+      ring.innerHTML = '<svg viewBox="0 0 40 40" width="40" height="40"><circle class="np-go-track" cx="20" cy="20" r="17"/><circle class="np-go-fill" cx="20" cy="20" r="17" pathLength="100"/></svg>'
+        + '<svg class="np-go-arrow" viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ARROW[ dir ] + '</g></svg>';
+      const words = el( 'span', 'np-go-words' );
+      const main = el( 'span', 'np-go-main' );
+      main.append( el( 'span', 'np-go-kind', w.kind + ': ' ), el( 'span', 'np-go-where', w.where ) );
+      words.append( main, el( 'span', 'np-go-sub', t( 'np_go_hint' ) ) );
+      b.append( ring, words );
+      b.setAttribute( 'aria-label', w.text );
+      b.addEventListener( 'click', () => this.jump( dir ) );
+      band.append( b );
+    } else {
+      const end = el( 'div', 'np-go np-go-end' );
+      end.id = 'np-go-' + dir;
+      end.append( el( 'span', 'np-go-endword', t( dir === 'next' ? 'np_go_last' : 'np_go_first' ) ) );
+      if ( dir === 'next' ) {
+        const add = button( 'np-go-new' );
+        add.id = 'np-go-new';
+        add.append( icon( 'plus', 18 ), el( 'span', null, t( 'np_new' ) ) );
+        add.addEventListener( 'click', () => pg.newPage() );
+        end.append( add );
+      }
+      band.append( end );
+    }
+    // a band reached with the Tab key: the sheet moves to show it (the area itself never scrolls)
+    band.addEventListener( 'focusin', () => { const v = pg.ink.getView(); pg.ink.setView( { scale: v.scale, ox: v.ox, oy: dir === 'next' ? - 1e6 : 1e6 } ); } );
+    pg.area.append( band );
+    return band;
+  }
+  sizeOf( dir ) {
+    const L = this.leaf[ dir ];
+    if ( L ) return L.ready ? L.join + L.h : L.join;
+    const b = this.band[ dir ];
+    return b ? parseFloat( b.style.height ) || GO_ROOM : 0;
+  }
+  // the room over and under the sheet: the next page and its join; none while zoomed in
+  syncRoom( force, pv ) {
+    const pg = this.pg;
+    if ( ! pg.ink || pg.closed ) return;
+    if ( ! this.go && this.roomKey === 'carry' ) return; // the order is still being read
+    const v = pg.ink.getView(), on = !! this.go && Math.abs( v.scale / this.scale0( pv ) - 1 ) < 0.03;
+    const room = on ? { top: this.sizeOf( 'prev' ), bottom: this.sizeOf( 'next' ) } : null;
+    const key = room ? room.top + '|' + room.bottom : '';
+    if ( on === this.on && key === this.roomKey && ! force ) return;
+    this.on = on; this.roomKey = key;
+    pg.ink.setRoom( room );
+  }
+  // every view of the sheet: the pages and bands follow it; the head names the page mostly in view
+  place( v ) {
+    const pg = this.pg;
+    this.syncRoom( false, v );
+    const on = this.on;
+    for ( const dir of [ 'prev', 'next' ] ) {
+      const L = this.leaf[ dir ], b = this.band[ dir ], size = this.sizeOf( dir );
+      const y = dir === 'next' ? v.oy + v.h : v.oy - size;
+      if ( L ) {
+        L.el.hidden = ! on;
+        L.el.style.transform = 'translateY(' + Math.round( y ) + 'px)';
+        L.el.style.height = size + 'px';
+        if ( L.canvas ) L.canvas.style.marginLeft = Math.round( ( v.aw - L.w ) / 2 ) + 'px';
+      }
+      if ( b ) { b.hidden = ! on; b.style.transform = 'translateY(' + Math.round( y ) + 'px)'; }
+    }
+    // the pill and the quiet lines step out of a band that shows
+    const vis = ( dir ) => ( this.band[ dir ] && on ? Math.max( 0, Math.min( this.sizeOf( dir ), dir === 'next' ? v.ah - ( v.oy + v.h ) : v.oy ) ) : 0 );
+    pg.wrap?.style.setProperty( '--np-go-t', Math.round( vis( 'prev' ) ) + 'px' );
+    pg.wrap?.style.setProperty( '--np-go-b', Math.round( vis( 'next' ) ) + 'px' );
+    // the page mostly in view
+    const over = ( a, b ) => Math.max( 0, Math.min( b, v.ah ) - Math.max( a, 0 ) );
+    let best = null, most = over( v.oy, v.oy + v.h );
+    for ( const dir of [ 'prev', 'next' ] ) {
+      const L = this.leaf[ dir ];
+      if ( ! L || ! L.ready || ! on ) continue;
+      const top = dir === 'next' ? v.oy + v.h + L.join : v.oy - L.join - L.h;
+      const seen = over( top, top + L.h );
+      if ( seen > most ) { most = seen; best = dir; }
+    }
+    if ( best !== this.inView ) {
+      this.inView = best;
+      const L = best && this.leaf[ best ];
+      if ( L ) pg.showHead?.( nameOf( L.tg.name ), fill( t( 'np_place' ), { i: L.tg.i, n: L.tg.n } ) );
+      else pg.showHead?.( null );
+    }
+  }
+  // she let go: a page mostly in view becomes the open page
+  settle() {
+    const pg = this.pg;
+    if ( ! this.on || ! pg.canPull() || pg.going ) return;
+    const v = pg.ink.getView(), ah = pg.area.clientHeight, H = pg.page.sheet.h * v.scale;
+    const n = this.leaf.next, p = this.leaf.prev;
+    if ( n && n.ready && v.oy + H + n.join < ah / 2 ) this.turn( 'next' );
+    else if ( p && p.ready && v.oy - p.join > ah / 2 ) this.turn( 'prev' );
+  }
+  // the page drawn next to the open one becomes the open one, at the same place on the screen; the
+  // page she leaves stays where it is, as a picture (it is the page next to the new one)
+  async turn( dir ) {
+    const pg = this.pg, L = this.leaf[ dir ], tg = this.go && this.go[ dir ];
+    if ( ! L || ! L.ready || ! tg || pg.going || pg.closed || ! pg.canPull() ) return false;
+    pg.going = true;
+    const v = pg.ink.getView(), sheet = pg.page.sheet, H = sheet.h * v.scale, aw = pg.area.clientWidth;
+    const top = dir === 'next' ? v.oy + H + L.join : v.oy - L.join - L.h;
+    const startView = { scale: L.s, ox: ( aw - L.w ) / 2, oy: top };
+    // the page she leaves, drawn as it is now, at its place (it shows while the next one opens)
+    let canvas = null;
+    try {
+      let ratio = Math.min( window.devicePixelRatio || 1, 2 );
+      const cw = sheet.w * v.scale, ch = H;
+      if ( cw * ch * ratio * ratio > MAX_PIX ) ratio = Math.sqrt( MAX_PIX / ( cw * ch ) );
+      canvas = document.createElement( 'canvas' );
+      canvas.width = Math.max( 1, Math.round( cw * ratio ) ); canvas.height = Math.max( 1, Math.round( ch * ratio ) );
+      pg.ink.flush();
+      pg.ink.paintInto( canvas.getContext( '2d' ), v.scale * ratio );
+      canvas.className = 'nb-sheet nb-freeze';
+      canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
+      canvas.style.transform = 'translate(' + Math.round( v.ox ) + 'px,' + Math.round( v.oy ) + 'px)';
+      pg.area.append( canvas );
+    } catch ( e ) { canvas = null; }
+    const carry = canvas ? { dir: dir === 'next' ? 'prev' : 'next', page: pg.page.id, canvas, sheet: { w: sheet.w, h: sheet.h }, s: v.scale, join: L.join } : null;
+    const old = pg.root, o = pg.o;
+    pg.handoff = true;
+    let opened = null;
+    try {
+      await pg.close();
+      opened = await o.goTo?.( tg, dir, { book: true, startView, carry } );
+    } finally {
+      old.remove();
+      if ( ! openPage() ) pg.endHandoff?.();
+      // the pictures left behind are let go at once (the old iPad's memory)
+      for ( const X of [ canvas, this.leaf.prev && this.leaf.prev.canvas, this.leaf.next && this.leaf.next.canvas ] ) {
+        if ( X && ! X.isConnected ) free( X );
+      }
+    }
+    return !! opened;
+  }
+  // a stop of another region (or the end): a pull past it switches (as a tap does)
+  pull( p, end, cancel ) {
+    const dir = p < 0 ? 'next' : 'prev';
+    const look = ( d, f ) => {
+      const band = this.band[ d ];
+      this.pullF[ d ] = f;
+      if ( ! band ) return;
+      band.style.setProperty( '--p', String( Math.min( 1, f ) ) );
+      band.style.setProperty( '--lean', ( Math.min( 1.3, f ) * 14 * ( d === 'next' ? - 1 : 1 ) ).toFixed( 1 ) + 'px' );
+      band.classList.toggle( 'pulling', f > 0 );
+      band.classList.toggle( 'ready', f >= 1 );
+      const sub = band.querySelector( '.np-go-sub' );
+      if ( sub ) sub.textContent = t( f >= 1 ? 'np_go_release' : 'np_go_hint' );
+    };
+    const stop = this.go && this.go[ dir ] && this.band[ dir ] ? this.go[ dir ] : null;
+    look( dir === 'next' ? 'prev' : 'next', 0 );
+    if ( ! end ) { look( dir, stop && p ? Math.abs( p ) / GO_PULL : 0 ); return; }
+    if ( ! cancel && stop && Math.abs( p ) >= GO_PULL && this.pg.canPull() ) { look( dir, 1 ); this.jump( dir ); return; }
+    look( 'prev', 0 ); look( 'next', 0 );
+  }
+  // to another region: a quick slide, the page closes (a cover keeps the 3D view out of sight) and
+  // the region opens the usual way, with this page named in the address
+  async jump( dir ) {
+    const pg = this.pg, tg = this.go && this.go[ dir ];
+    if ( ! tg || pg.going || pg.closed ) return;
+    if ( this.leaf[ dir ] ) { this.turn( dir ); return; }
+    pg.going = true;
+    pg.closePopup?.();
+    if ( ! reduceMotion() ) {
+      pg.root.classList.add( 'np-leave-' + dir );
+      await new Promise( ( r ) => setTimeout( r, 170 ) );
+    }
+    const cover = el( 'div' );
+    cover.id = 'np-cover';
+    $( 'app' ).append( cover );
+    const drop = () => cover.remove();
+    setTimeout( drop, 4000 );
+    const o = pg.o;
+    try {
+      await pg.close();
+      await o.goTo?.( tg, dir );
+    } finally {
+      if ( tg.kind === 'region' ) setTimeout( drop, 500 ); else drop();
+    }
+  }
+  release() {
+    this.ask ++;
+    for ( const dir of [ 'prev', 'next' ] ) { if ( ! this.pg.handoff ) this.dropLeaf( dir ); }
+    if ( this.carry ) { this.carry.canvas.remove(); free( this.carry.canvas ); this.carry = null; }
+  }
+}

@@ -1,0 +1,279 @@
+// 2026-12-15 (his ask): the view of a 3D picture on a note page changed in place. Loaded only when
+// "Đổi góc nhìn" is tapped (note_page.js imports it then). Nothing here makes a second WebGL context
+// (an old iPad has room for few): the app's own viewer draws, at the picture's size, while the note
+// page hides it, and each frame is copied into a plain 2D canvas inside the picture's frame. When the
+// edit ends, the viewer gets back its camera, size, scene (hidden parts, selection, spread) and look.
+//
+// meta (stored with the picture's JPEG, note_page.js picMeta): { v: 1, kind: 'part' | 'view', section,
+// part, selected, hidden, apart: { on, id }, look: { mode, theme, outlines },
+// cam: { p, t, up (3 numbers each), fov (degrees), aspect } }: a camera with no view offset whose whole
+// picture at that aspect is the stored still.
+import * as THREE from 'three';
+import { shared } from './cel-material.js';
+import { canTakeStill, currentView, showView } from './still.js';
+import { okPicView as okMeta } from './notes_store.js';
+
+const DEG = Math.PI / 180;
+
+// One edit. canvas: the 2D canvas in the frame (its pixel size is set here). aspect: the frame's
+// width over its height. Returns the session, or null when the 3D view cannot draw now.
+export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
+  if ( ! okMeta( meta ) || ! canTakeStill( app ) || meta.section !== app.section.id ) return null;
+  const v = app.viewer, r = v.renderer, cam = v.camera, ctl = v.controls;
+  const size = new THREE.Vector2();
+  r.getSize( size );
+  const was = {
+    ratio: r.getPixelRatio(), w: size.x, h: size.y, vp: shared.uViewport.value.clone(),
+    pos: cam.position.clone(), quat: cam.quaternion.clone(), up: cam.up.clone(), fov: cam.fov, aspect: cam.aspect,
+    view: cam.view && cam.view.enabled ? { ...cam.view } : null, target: ctl.target.clone(),
+    scene: currentView( app ), spread: v.spreadOnSelect, suspended: v.suspended, theme: v.theme, look: v.lookMode, outlines: v.outlines,
+  };
+  // the viewer's own frames stop (its orbit, pivot and damping would move this camera)
+  v.suspended = true;
+  clearTimeout( v._restTimer ); clearTimeout( v._rafGuard );
+  if ( v._raf ) { cancelAnimationFrame( v._raf ); v._raf = 0; }
+  const finish = () => { try { if ( v._ap && v._ap.anim ) v._stepApart( performance.now() + 1e6 ); } catch ( e ) { /* as it is */ } };
+  // the scene as it was when the picture was taken (no spread starts by itself meanwhile)
+  v.spreadOnSelect = false;
+  try {
+    // keep: the scene as it is now (a landmark of a label page shown in place)
+    if ( ! meta.keep ) showView( app, { section: meta.section, hidden: Array.isArray( meta.hidden ) ? meta.hidden : [], selected: meta.selected || null,
+      apart: meta.apart || { on: false }, look: null } );
+    finish();
+    const look = meta.look || {};
+    if ( look.mode && look.mode !== v.lookMode ) v.setLook( look.mode );
+    if ( typeof look.outlines === 'boolean' && look.outlines !== !! v.outlines ) v.setOutlines( look.outlines );
+    if ( look.theme && look.theme !== v.theme ) v.setTheme( look.theme );
+  } catch ( e ) { /* drawn as the scene is */ }
+  // solo: that part alone (no other part, no selection outline or x-ray, no comparison model), as a
+  // part picture is drawn (note_page.js withFigure); lm: { id, colour }: that landmark's region painted
+  // on it in that colour, with no name
+  const solo = [];
+  let soloWas = null;
+  if ( meta.solo && v.parts.has( meta.solo ) ) {
+    soloWas = { ghost: v.ghostOn, iso: shared.uIso.value, viewName: v._viewName };
+    for ( const [ id, p ] of v.parts ) {
+      if ( ! p.mesh ) continue;
+      solo.push( [ p.mesh, p.mesh.visible ] );
+      if ( p.hullMesh ) solo.push( [ p.hullMesh, p.hullMesh.visible ] );
+      if ( id !== meta.solo ) p.mesh.visible = false;
+      if ( p.hullMesh && ( id !== meta.solo || ! v.outlines ) ) p.hullMesh.visible = false;
+    }
+    for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { solo.push( [ m, m.visible ] ); m.visible = false; }
+    v.ghostOn = false; shared.uIso.value = 1; v._viewName = null;
+  }
+  const regions = app.landmarks && app.landmarks.regions;
+  let lmWas = null;
+  const lmPart = meta.lm && meta.lm.id && ( ( regions && regions.byId && regions.byId.get( meta.lm.id ) || {} ).part || meta.solo || meta.part );
+  if ( lmPart && regions && typeof regions.setDisplay === 'function' ) {
+    lmWas = regions.display;
+    try {
+      regions.setDisplay( { part: lmPart, ids: [ meta.lm.id ], selected: null, lang: lmWas && lmWas.lang, names: false,
+        colours: new Map( [ [ meta.lm.id, meta.lm.colour || '#d1343a' ] ] ) } );
+    } catch ( e ) { lmWas = null; }
+  }
+  // the camera of the picture
+  const st = {
+    p: new THREE.Vector3().fromArray( meta.cam.p ), t: new THREE.Vector3().fromArray( meta.cam.t ),
+    up: new THREE.Vector3().fromArray( meta.cam.up ).normalize(), fov: meta.cam.fov,
+  };
+  const d0 = st.p.distanceTo( st.t ) || 0.3;
+  const near = Math.max( ctl.minDistance * 0.5 || 0, d0 / 12, 0.02 ), far = Math.min( Math.max( d0 * 6, ( ctl.maxDistance || 2 ) ), 9 );
+  // the live size: drawn as the still is (its CSS size, long px on its long side, so the lines have
+  // the still's weight), with as many pixels as the frame has on the screen, but not past what an old
+  // iPad keeps up with (1100 on the long side)
+  const cw = aspect >= 1 ? long : Math.max( 24, Math.round( long * aspect ) ), ch = aspect >= 1 ? Math.max( 24, Math.round( long / aspect ) ) : long;
+  const px = Math.min( 1100, Math.max( cssSize.w, cssSize.h ) * Math.min( window.devicePixelRatio || 1, 2 ) );
+  const ratio = Math.max( 0.25, Math.min( 2, px / Math.max( cw, ch ) ) );
+  canvas.width = Math.round( cw * ratio ); canvas.height = Math.round( ch * ratio );
+  const ctx = canvas.getContext( '2d' );
+  let raf = 0, closed = false, frames = 0;
+  const place = ( w, h, k ) => {
+    r.setPixelRatio( k );
+    r.setSize( w, h, false );
+    shared.uViewport.value.set( w, h );
+  };
+  const aim = ( asp ) => {
+    // the up is kept square to the line of sight (a turn over the top goes on: no pole stops it)
+    const f = st.t.clone().sub( st.p ).normalize();
+    const right = f.clone().cross( st.up );
+    if ( right.lengthSq() < 1e-10 ) right.set( 1, 0, 0 );
+    right.normalize();
+    st.up.copy( right.clone().cross( f ).normalize() );
+    cam.position.copy( st.p );
+    cam.up.copy( st.up );
+    cam.lookAt( st.t );
+    cam.fov = st.fov;
+    cam.aspect = asp;
+    cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld( true );
+    ctl.target.copy( st.t );
+  };
+  const paint = ( c2, w, h ) => {
+    const g = c2.createLinearGradient( 0, 0, 0, h );
+    g.addColorStop( 0, '#eef1f6' ); g.addColorStop( 1, '#dde3ec' );
+    c2.fillStyle = g; c2.fillRect( 0, 0, w, h );
+  };
+  const draw = () => {
+    raf = 0;
+    if ( closed ) return;
+    if ( ! canTakeStill( app ) ) return;
+    try {
+      const s = new THREE.Vector2();
+      r.getSize( s );
+      if ( s.x !== cw || s.y !== ch || r.getPixelRatio() !== ratio ) place( cw, ch, ratio );
+      aim( cw / ch );
+      v.renderNow();
+      paint( ctx, canvas.width, canvas.height );
+      ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
+      frames ++;
+    } catch ( e ) { /* the next frame tries again */ }
+  };
+  const ask = () => { if ( ! raf && ! closed ) raf = requestAnimationFrame( draw ); };
+  // ---- the moves: one finger turns round the picture's centre, two fingers zoom and move it
+  const turn = ( dx, dy ) => {
+    const off = st.p.clone().sub( st.t );
+    const f = off.clone().negate().normalize();
+    const right = f.clone().cross( st.up ).normalize();
+    const a = - dx * 2 * Math.PI / Math.max( 200, cw ) * 0.9, b = - dy * Math.PI / Math.max( 200, ch ) * 0.9;
+    const q = new THREE.Quaternion().setFromAxisAngle( st.up, a ).multiply( new THREE.Quaternion().setFromAxisAngle( right, b ) );
+    off.applyQuaternion( q );
+    st.up.applyQuaternion( q ).normalize();
+    st.p.copy( st.t ).add( off );
+    ask();
+  };
+  const zoom = ( k ) => {
+    const off = st.p.clone().sub( st.t ), d = off.length();
+    const nd = Math.max( near, Math.min( far, d * k ) );
+    st.p.copy( st.t ).add( off.multiplyScalar( nd / d ) );
+    ask();
+  };
+  const pan = ( dx, dy ) => {
+    const d = st.p.distanceTo( st.t ), hh = 2 * d * Math.tan( st.fov * DEG / 2 ), k = hh / ch;
+    const f = st.t.clone().sub( st.p ).normalize(), right = f.clone().cross( st.up ).normalize();
+    const m = right.multiplyScalar( - dx * k ).add( st.up.clone().multiplyScalar( dy * k ) );
+    st.p.add( m ); st.t.add( m );
+    ask();
+  };
+  // pointers on the frame (the note page does not take them: no ink, no move of the page)
+  const pts = new Map();
+  let pinch = null;
+  const two = () => { const [ a, b ] = [ ...pts.values() ]; return { d: Math.hypot( a.x - b.x, a.y - b.y ), x: ( a.x + b.x ) / 2, y: ( a.y + b.y ) / 2 }; };
+  const scaleOf = () => { const q = canvas.getBoundingClientRect(); return q.width > 0 ? cw / q.width : 1; }; // screen px to frame px
+  const stop = ( e ) => { e.stopPropagation(); if ( e.cancelable ) e.preventDefault(); };
+  const down = ( e ) => {
+    stop( e );
+    if ( closed ) return;
+    try { canvas.setPointerCapture( e.pointerId ); } catch ( err ) { /* the moves come while over it */ }
+    pts.set( e.pointerId, { x: e.clientX, y: e.clientY, pan: e.pointerType === 'mouse' && ( e.button === 2 || e.button === 1 || e.shiftKey ) } );
+    if ( pts.size === 2 ) pinch = two();
+    try { canvas.focus( { preventScroll: true } ); } catch ( err ) { /* no focus */ }
+  };
+  const move = ( e ) => {
+    const p = pts.get( e.pointerId );
+    if ( ! p ) return;
+    stop( e );
+    const k = scaleOf();
+    if ( pts.size >= 2 ) {
+      p.x = e.clientX; p.y = e.clientY;
+      const n = two();
+      if ( pinch && n.d > 4 && pinch.d > 4 ) zoom( pinch.d / n.d );
+      if ( pinch ) pan( ( n.x - pinch.x ) * k, ( n.y - pinch.y ) * k );
+      pinch = n;
+      return;
+    }
+    const dx = ( e.clientX - p.x ) * k, dy = ( e.clientY - p.y ) * k;
+    p.x = e.clientX; p.y = e.clientY;
+    if ( p.pan ) pan( dx, dy ); else turn( dx, dy );
+  };
+  const up = ( e ) => {
+    if ( ! pts.has( e.pointerId ) ) return;
+    stop( e );
+    pts.delete( e.pointerId );
+    pinch = pts.size === 2 ? two() : null;
+  };
+  const wheel = ( e ) => {
+    stop( e );
+    if ( e.ctrlKey || e.metaKey || ! e.shiftKey ) zoom( Math.exp( Math.max( - 60, Math.min( 60, e.deltaY ) ) * ( e.ctrlKey ? 0.01 : 0.0025 ) ) );
+    else pan( - e.deltaX * scaleOf(), - e.deltaY * scaleOf() );
+  };
+  const key = ( e ) => {
+    const s = 24;
+    const map = { ArrowLeft: [ - s, 0 ], ArrowRight: [ s, 0 ], ArrowUp: [ 0, - s ], ArrowDown: [ 0, s ] };
+    if ( map[ e.key ] ) { stop( e ); turn( ...map[ e.key ] ); }
+    else if ( e.key === '+' || e.key === '=' ) { stop( e ); zoom( 0.85 ); }
+    else if ( e.key === '-' || e.key === '_' ) { stop( e ); zoom( 1 / 0.85 ); }
+  };
+  const gesture = ( e ) => { e.preventDefault(); e.stopPropagation(); };
+  const touch = ( e ) => { e.stopPropagation(); if ( e.cancelable ) e.preventDefault(); };
+  const ons = [ [ 'pointerdown', down ], [ 'pointermove', move ], [ 'pointerup', up ], [ 'pointercancel', up ], [ 'lostpointercapture', up ],
+    [ 'wheel', wheel ], [ 'keydown', key ], [ 'contextmenu', gesture ], [ 'gesturestart', gesture ], [ 'gesturechange', gesture ],
+    [ 'touchstart', touch ], [ 'touchmove', touch ] ];
+  for ( const [ n, f ] of ons ) canvas.addEventListener( n, f, { passive: false } );
+  place( cw, ch, ratio );
+  draw();
+  // the landmark's patches come in once they are built: a few more frames at the start
+  const later = [ 120, 400, 900, 1600 ].map( ( ms ) => setTimeout( () => { if ( ! closed ) ask(); }, ms ) );
+  return {
+    get frames() { return frames; },
+    get cam() {
+      const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
+      return { p: r5( st.p ), t: r5( st.t ), up: r5( st.up ), fov: Math.round( st.fov * 1e3 ) / 1e3, aspect: Math.round( aspect * 1e4 ) / 1e4 };
+    },
+    turn, zoom, pan,
+    // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes
+    // the JPEG and lets the canvas go)
+    still( long, k ) {
+      const w = aspect >= 1 ? long : Math.max( 24, Math.round( long * aspect ) ), h = aspect >= 1 ? Math.max( 24, Math.round( long / aspect ) ) : long;
+      const out = document.createElement( 'canvas' );
+      try {
+        place( w, h, k );
+        aim( w / h );
+        v.renderNow();
+        out.width = Math.round( w * k ); out.height = Math.round( h * k );
+        const x = out.getContext( '2d' );
+        paint( x, out.width, out.height );
+        x.drawImage( v.canvas, 0, 0, out.width, out.height );
+      } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { place( cw, ch, ratio ); }
+      return out;
+    },
+    // the viewer as it was: camera, size, scene, look; its own frames again
+    close() {
+      if ( closed ) return;
+      closed = true;
+      if ( raf ) cancelAnimationFrame( raf );
+      for ( const t of later ) clearTimeout( t );
+      if ( lmWas ) { try { regions.setDisplay( lmWas ); } catch ( e ) { /* the next sync puts it right */ } }
+      for ( let i = solo.length - 1; i >= 0; i -- ) solo[ i ][ 0 ].visible = solo[ i ][ 1 ];
+      if ( soloWas ) { v.ghostOn = soloWas.ghost; shared.uIso.value = soloWas.iso; v._viewName = soloWas.viewName; }
+      for ( const [ n, f ] of ons ) canvas.removeEventListener( n, f, { passive: false } );
+      try {
+        r.setPixelRatio( was.ratio );
+        r.setSize( was.w, was.h, false );
+        shared.uViewport.value.copy( was.vp );
+        cam.position.copy( was.pos ); cam.quaternion.copy( was.quat ); cam.up.copy( was.up );
+        cam.fov = was.fov; cam.aspect = was.aspect;
+        cam.clearViewOffset();
+        if ( was.view ) cam.setViewOffset( was.view.fullWidth, was.view.fullHeight, was.view.offsetX, was.view.offsetY, was.view.width, was.view.height );
+        cam.updateProjectionMatrix();
+        cam.updateMatrixWorld( true );
+        ctl.target.copy( was.target );
+        if ( ! meta.keep ) showView( app, { ...was.scene, cam: null, target: null, look: null } );
+        finish();
+        if ( was.look !== v.lookMode ) v.setLook( was.look );
+        if ( !! was.outlines !== !! v.outlines ) v.setOutlines( was.outlines );
+        if ( was.theme !== v.theme ) v.setTheme( was.theme );
+      } catch ( e ) { /* as much as could be put back */ } finally {
+        v.spreadOnSelect = was.spread;
+        v.suspended = was.suspended;
+        // the camera exactly as it was (showView's tween stopped; nothing moved it)
+        cam.position.copy( was.pos ); cam.quaternion.copy( was.quat ); cam.up.copy( was.up );
+        ctl.target.copy( was.target );
+        cam.updateMatrixWorld( true );
+        v.requestRender();
+      }
+    },
+  };
+}
+
