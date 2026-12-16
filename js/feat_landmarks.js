@@ -66,6 +66,15 @@ export async function prepareFeature( section, options = {} ) {
     data.regions.loaded = [ level ];
     data.regions.load = async ( other ) => files[ other ] ? ( await readRegions( beside( files[ other ] ) ) ).marks : null;
   } else data.regions = await readRegions( beside( 'landmark_regions.json' ) );
+  // brief 56: the patches of the typical areas (a landmark whose place varies), beside the landmark file
+  data.regions.patches = null;
+  if ( data.landmarks.some( ( model ) => model.typical_area === true ) ) {
+    try {
+      const response = await fetch( beside( 'typical_area_patches.json' ), { cache: 'no-cache' } );
+      const patches = response.ok ? await response.json() : null;
+      if ( patches?.version === 1 && patches.marks ) data.regions.patches = patches;
+    } catch { data.regions.patches = null; }   // without them a typical area keeps its plain region
+  }
   return async ( app, host ) => {
     const content = await app.contentReady;
     if ( ! content ) return null;
@@ -109,8 +118,9 @@ class LandmarkFeature {
     this.provider = ( row ) => this.treeRows( row );
     this.pins = new LandmarkPins( this.viewer, [ ...this.byId.values() ] );
     this.regions = new LandmarkRegions( this.viewer, data.regions,
-      [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth } ) ),
-      { nameOf: ( id ) => { const names = this.byId.get( id ).card.names; return names[ getLang() ] || names.en; } } );
+      [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth, typical: entry.typical_area === true } ) ),
+      { nameOf: ( id ) => { const names = this.byId.get( id ).card.names; return names[ getLang() ] || names.en; },
+        noteOf: ( id ) => this.noteOf( this.byId.get( id ) ) } );
     // drawn lines (a smooth tube through the way points of the record, js/curves.js): painted beside the regions
     this.curves = new LandmarkCurves( this.viewer, [ ...this.byId.values() ], ( id ) => this.regions.colourOf( id ) );
     if ( this.curves.size ) {
@@ -488,6 +498,12 @@ class LandmarkFeature {
     return control;
   }
 
+  // a typical area's note (its place varies from person to person), in the page language only
+  noteOf( entry ) {
+    const note = entry?.typical_area === true ? entry.note : null;
+    return note && typeof note[ getLang() ] === 'string' ? note[ getLang() ] : null;
+  }
+
   landmarkCard( entry ) {
     const card = element( 'article', 'landmark-card' );
     card.dataset.landmarkId = entry.id;
@@ -498,6 +514,12 @@ class LandmarkFeature {
     title.append( kindIcon( entry.kind, this.regions.colourOf( entry.id ), entry.card.depth !== 'core' ), name );
     const metadata = this.metadata( entry );
     card.append( title, metadata );
+    const note = this.noteOf( entry );
+    if ( note ) {
+      const line = element( 'p', 'landmark-description landmark-typical', note );
+      line.dataset.typicalArea = 'true';
+      card.append( line );
+    }
     // a drawn opening (spec 2.3): the model has no hole there, the ring only marks the place
     if ( entry.card.drawn ) card.append( element( 'p', 'landmark-description landmark-drawn', t( 'landmark_drawn' ) ) );
     // what the landmark is comes first (the leading tip goes after it); a fact a sentence

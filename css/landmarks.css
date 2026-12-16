@@ -133,6 +133,12 @@
 .landmark-meta dd { margin: 0; }
 
 .landmark-description { margin: 0 0 8px; }
+.landmark-typical {   /* brief 56: "the position varies": a dashed note like the area on the model */
+  padding: 6px 10px;
+  border: 1.5px dashed rgba(30, 27, 36, 0.35);
+  border-radius: 8px;
+  font-style: italic;
+}
 
 .landmark-facts {
   margin: 8px 0 12px;
@@ -247,6 +253,15 @@
 }
 
 .lm-label.extra > span { border-style: dashed; font-weight: 500; }
+
+/* brief 56: a typical area's note under its name, only while it is selected */
+.lm-label.sel > span[data-note]::after {
+  content: attr(data-note);
+  display: block;
+  font-size: 10.5px;
+  font-weight: 400;
+  opacity: 0.9;
+}
 
 .lm-label.sel > span {
   border-color: #1e1b24;

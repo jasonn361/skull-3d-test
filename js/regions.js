@@ -15,6 +15,11 @@ export const LABEL_MIN_EXTRA = 24;
 const OCCLUSION_MARGIN = 0.0015;
 const OCCLUSION_EVERY = 140;      // ms between cover checks while the picture moves
 const PALE = '#EDE5D6';
+// brief 56: a typical area (its place varies from person to person) is drawn from its patch,
+// lifted this far along its normal (m) and offset in depth; its stored region only takes taps
+export const SOFT_LIFT = 0.0003;
+export const SOFT_RENDER_ORDER = 7;
+const SOFT_TAP = 1.15;            // a tap counts inside the area's ellipse times this
 
 const VERTEX = /* glsl */ `
 attribute float g;
@@ -49,6 +54,7 @@ void main() {
   float px = - vG / w;                       // device pixels inside the region's edge
   float alpha = clamp( px + 0.5, 0.0, 1.0 );
   if ( alpha <= 0.0 ) discard;
+  if ( vMark.y > 3.5 ) discard;              // a typical area: drawn soft by its own patch, this region only takes taps
   bool sel = abs( vMark.x - uSel ) < 0.5;
   vec3 c = vTint;
   float kind = vMark.y;                      // 1: an extra landmark, 2: a zone under the others
@@ -67,6 +73,54 @@ void main() {
   c = mix( c, inkColour, ink * ( sel ? 1.0 : ( uSel >= 0.0 ? 0.35 : 0.8 ) ) );
   // a zone (a whole part of the bone) is a wash the bone's own shading shows through
   gl_FragColor = vec4( c, alpha * ( zone && ! sel ? 0.5 : 1.0 ) );
+  #include <colorspace_fragment>
+}`;
+
+// A typical area, soft: a pale fill, a dashed outline and a pin at its centre, all in one draw.
+// vR: 0 at the centre, 1 on the outline ring; vT: the point in the area's own plane (mm).
+const SOFT_VERTEX = /* glsl */ `
+attribute float r;
+attribute vec2 tp;
+varying float vR;
+varying vec2 vT;
+void main() {
+  vR = r;
+  vT = tp;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+}`;
+
+const SOFT_FRAGMENT = /* glsl */ `
+uniform vec3 uTint;
+uniform float uState;                        // 0: shown, 1: selected, 2: another landmark selected
+uniform float uPx;
+uniform vec2 uAB;                            // half sizes (mm)
+varying float vR;
+varying vec2 vT;
+void main() {
+  float px = ( 1.0 - vR ) / max( fwidth( vR ), 1e-6 );   // device pixels inside the outline
+  float alpha = clamp( px + 0.5, 0.0, 1.0 );
+  if ( alpha <= 0.0 ) discard;
+  bool sel = uState > 0.5 && uState < 1.5;
+  bool dim = uState > 1.5;
+  vec3 c = mix( uTint, vec3( 1.0 ), sel ? 0.3 : 0.5 );
+  float a = sel ? 0.6 : dim ? 0.2 : 0.4;
+  float lw = ( sel ? 2.0 : 1.5 ) * uPx;
+  float band = 1.0 - smoothstep( lw - 0.5, lw + 0.5, px );
+  float turn = atan( vT.y / uAB.y, vT.x / uAB.x ) / 6.2831853;
+  float dash = step( 0.42, fract( turn * 22.0 ) );
+  vec3 ink = sel ? vec3( 0.015, 0.012, 0.02 ) : uTint * 0.5;
+  c = mix( c, ink, band * dash );
+  a = mix( a, dim ? 0.45 : 1.0, band * dash );
+  // the pin: a dot of a fixed size on screen, white rim
+  float mmPerPx = max( length( fwidth( vT ) ) * 0.7071, 1e-6 );
+  float d = length( vT ) / mmPerPx;
+  float rp = ( sel ? 4.0 : 3.0 ) * uPx, rim = 1.4 * uPx;
+  float pin = 1.0 - smoothstep( rp - 0.5, rp + 0.5, d );
+  float ring = 1.0 - smoothstep( rp + rim - 0.5, rp + rim + 0.5, d );
+  c = mix( c, vec3( 1.0 ), ring );
+  c = mix( c, sel ? ink : uTint * 0.62, pin );
+  a = max( a, ring * ( dim ? 0.5 : 1.0 ) );
+  gl_FragColor = vec4( c, a * alpha );
   #include <colorspace_fragment>
 }`;
 
@@ -94,10 +148,15 @@ const noRaycast = () => {};
 
 export class LandmarkRegions {
 
-  // entries: [ { id, part, kind, depth } ]; nameOf( id ) gives the name in the current language
-  constructor( viewer, data, entries, { nameOf } ) {
+  // entries: [ { id, part, kind, depth, typical } ]; nameOf( id ) gives the name in the current language,
+  // noteOf( id ) a landmark's note in it (or null); data.patches: typical_area_patches.json (or null)
+  constructor( viewer, data, entries, { nameOf, noteOf = () => null } ) {
     this.viewer = viewer;
     this.nameOf = nameOf;
+    this.noteOf = noteOf;
+    this.patches = data.patches?.marks || {};
+    this.patchSegs = data.patches?.segs || 32;
+    this.softGeometry = new Map();   // id|level -> the patch's geometry (kept: 129 points each)
     this.palette = data.palette;
     this.load = typeof data.load === 'function' ? data.load : null;
     this.loaded = new Set( data.loaded || [ 'full', 'medium', 'low' ] );
@@ -110,6 +169,8 @@ export class LandmarkRegions {
       const record = {
         id: entry.id, part: entry.part, extra: entry.depth !== 'core', zone: mark.k <= 0, mark, z: mark.z, size: mark.mm2 || 0,
         colour: this.palette[ mark.c % this.palette.length ],
+        // a typical area with a patch for every level: drawn soft (its stored region only takes taps)
+        soft: entry.typical === true && [ 'full', 'medium', 'low' ].every( ( level ) => this.patches[ entry.id ]?.[ level ]?.v?.length >= 3 ),
         // places for its name, the best first: a point well inside what shows of it, and its normal
         spots: mark.a.map( ( a ) => ( { at: new THREE.Vector3( a[ 0 ], a[ 1 ], a[ 2 ] ), normal: new THREE.Vector3( a[ 3 ], a[ 4 ], a[ 5 ] ).normalize() } ) ),
       };
@@ -192,6 +253,7 @@ export class LandmarkRegions {
     if ( ! o ) return;
     o.mesh.removeFromParent();
     o.mesh.geometry.dispose();
+    for ( const soft of o.soft ) { soft.mesh.removeFromParent(); soft.material.dispose(); }
     this.overlay = null;
     this.layer.replaceChildren();
     this.labels = [];
@@ -274,7 +336,7 @@ export class LandmarkRegions {
         if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
         C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
         G[ o ] = cut.g[ i ];
-        M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 );
+        M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 ) + ( record.soft ? 4 : 0 );
       }
       n ++;
     }
@@ -290,7 +352,32 @@ export class LandmarkRegions {
     paint.userData = { landmarkRegions: part, level: viewer.level };
     paint.onBeforeRender = ( renderer ) => { this.material.uniforms.uPx.value = renderer.getPixelRatio(); };
     mesh.add( paint );
-    this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts };
+    // the typical areas of this bone, each its own small mesh over the regions
+    const soft = [];
+    for ( const record of shown ) {
+      if ( ! record.soft || ! cuts.has( record.id ) ) continue;
+      const geometry = this._softGeometry( record, viewer.level );
+      const material = new THREE.ShaderMaterial( {
+        name: 'typical area',
+        uniforms: {
+          uTint: { value: new THREE.Color( this.display.colours?.get( record.id ) || record.colour ) },
+          uState: { value: 0 }, uPx: { value: 1 },
+          uAB: { value: new THREE.Vector2( geometry.userData.a[ 0 ] * 1000, geometry.userData.a[ 1 ] * 1000 ) },
+        },
+        vertexShader: SOFT_VERTEX, fragmentShader: SOFT_FRAGMENT,
+        transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
+        polygonOffset: true, polygonOffsetFactor: REGION_OFFSET * 2, polygonOffsetUnits: REGION_OFFSET * 2,
+        toneMapped: false,
+      } );
+      const patch = new THREE.Mesh( geometry, material );
+      patch.renderOrder = SOFT_RENDER_ORDER;
+      patch.raycast = noRaycast;
+      patch.userData = { typicalArea: record.id, level: viewer.level };
+      patch.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); };
+      mesh.add( patch );
+      soft.push( { id: record.id, mesh: patch, material } );
+    }
+    this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, soft };
     this.builds ++;
     this._buildLabels();
     this._syncSelected();
@@ -299,9 +386,57 @@ export class LandmarkRegions {
   _syncSelected() {
     const o = this.overlay;
     this.material.uniforms.uSel.value = o && o.index.has( this.display.selected ) ? o.index.get( this.display.selected ) : - 1;
-    for ( const label of this.labels ) label.node.classList.toggle( 'sel', label.record.id === this.display.selected );
+    for ( const soft of o?.soft || [] ) soft.material.uniforms.uState.value = ! o.index.has( this.display.selected ) ? 0 : soft.id === this.display.selected ? 1 : 2;
+    for ( const label of this.labels ) {
+      label.node.classList.toggle( 'sel', label.record.id === this.display.selected );
+      // a name with a note (shown only while selected) has another size then
+      if ( label.note ) { label.w = label.text.offsetWidth; label.h = label.text.offsetHeight; }
+    }
     if ( o ) this._order( o );
   }
+
+  // A typical area's patch on one level: the centre and RINGS rings of SEGS points of
+  // typical_area_patches.json, lifted SOFT_LIFT along its normal; r runs 0 (centre) to 1 (the
+  // outline), tp is the point in the area's own plane in mm (along, across)
+  _softGeometry( record, level ) {
+    const key = record.id + '|' + level;
+    if ( this.softGeometry.has( key ) ) return this.softGeometry.get( key );
+    const patch = this.patches[ record.id ];
+    const v = patch[ level ].v, count = v.length / 3;
+    const segs = this.patchSegs, rings = ( count - 1 ) / segs;
+    const n = new THREE.Vector3().fromArray( patch.n ).normalize();
+    const along = new THREE.Vector3().fromArray( patch.along ).normalize();
+    const across = new THREE.Vector3().crossVectors( n, along ).normalize();
+    const P = new Float32Array( count * 3 ), T = new Float32Array( count * 2 ), Rr = new Float32Array( count );
+    const centre = new THREE.Vector3( v[ 0 ], v[ 1 ], v[ 2 ] ), at = new THREE.Vector3(), d = new THREE.Vector3();
+    for ( let i = 0; i < count; i++ ) {
+      at.set( v[ i * 3 ], v[ i * 3 + 1 ], v[ i * 3 + 2 ] );
+      d.copy( at ).sub( centre );
+      T[ i * 2 ] = d.dot( along ) * 1000; T[ i * 2 + 1 ] = d.dot( across ) * 1000;
+      at.addScaledVector( n, SOFT_LIFT );
+      P[ i * 3 ] = at.x; P[ i * 3 + 1 ] = at.y; P[ i * 3 + 2 ] = at.z;
+      Rr[ i ] = i ? Math.floor( ( i - 1 ) / segs + 1 ) / rings : 0;
+    }
+    const index = [];
+    for ( let s = 0; s < segs; s++ ) index.push( 0, 1 + s, 1 + ( s + 1 ) % segs );
+    for ( let k = 0; k < rings - 1; k++ ) {
+      for ( let s = 0; s < segs; s++ ) {
+        const a = 1 + k * segs + s, b = 1 + k * segs + ( s + 1 ) % segs, c = a + segs, e = b + segs;
+        index.push( a, c, e, a, e, b );
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute( 'position', new THREE.BufferAttribute( P, 3 ) );
+    geometry.setAttribute( 'tp', new THREE.BufferAttribute( T, 2 ) );
+    geometry.setAttribute( 'r', new THREE.BufferAttribute( Rr, 1 ) );
+    geometry.setIndex( index );
+    geometry.userData = { a: patch.a, centre, n, along, across };
+    this.softGeometry.set( key, geometry );
+    return geometry;
+  }
+
+  // the ids drawn soft now (the self-test reads it)
+  softShown() { return ( this.overlay?.soft || [] ).map( ( soft ) => soft.id ); }
 
   // The regions of a bone are one mesh drawn in order, the later over the earlier. The selected landmark's triangles go last (the
   // same buffers cut into groups, drawn in the order of the list: no new geometry), so its region and its outline lie over every
@@ -333,9 +468,13 @@ export class LandmarkRegions {
       const dot = document.createElement( 'i' );
       const text = document.createElement( 'span' );
       text.textContent = this.nameOf( record.id );
+      // a typical area's note, under its name while it is selected (the page language only)
+      const note = this.noteOf( record.id );
+      // (drawn by css as a second line, so the name's own text stays the name)
+      if ( note ) text.dataset.note = note;
       node.append( dot, text );
       this.layer.append( node );
-      this.labels.push( { record, node, text, w: 0, h: 0, shown: false, side: 0, box: null, covered: false, spot: null, fresh: false } );
+      this.labels.push( { record, node, text, note: !! note, w: 0, h: 0, shown: false, side: 0, box: null, covered: false, spot: null, fresh: false } );
     }
     for ( const label of this.labels ) { label.w = label.text.offsetWidth; label.h = label.text.offsetHeight; }
     this._syncSelected();
@@ -500,9 +639,17 @@ export class LandmarkRegions {
       c.fromBufferAttribute( position, cut.corners[ n * 3 + 2 ] );
       THREE.Triangle.getBarycoord( local, a, b, c, bary );
       const g = bary.x * cut.g[ n * 3 ] + bary.y * cut.g[ n * 3 + 1 ] + bary.z * cut.g[ n * 3 + 2 ];
+      // a typical area takes a tap only inside the area that is drawn (its stored region can be larger)
+      if ( g < 0 && o.shown[ i ].soft && ! this._inSoft( o.shown[ i ], o.level, local ) ) continue;
       if ( g < 0 ) return o.shown[ i ].id;
     }
     return null;
+  }
+
+  _inSoft( record, level, local ) {
+    const { a, centre, along, across } = this._softGeometry( record, level ).userData;
+    const d = local.clone().sub( centre );
+    return ( d.dot( along ) / a[ 0 ] ) ** 2 + ( d.dot( across ) / a[ 1 ] ) ** 2 <= SOFT_TAP * SOFT_TAP;
   }
 
   // a point of the region's visible centre, in the world (it moves with the bone)

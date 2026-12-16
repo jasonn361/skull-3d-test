@@ -90,6 +90,9 @@ export async function runCases( app, { check, stage, out } ) {
     stage( 'landmark attachment and level changes' );
     reset();
     await checkAttachmentAndLevels( app, feature, test, evidence );
+    stage( 'typical areas (a place that varies)' );
+    reset();
+    await checkTypicalAreas( app, feature, test, evidence );
   } finally {
     reset();
     depthControl( original.depth || 'core' )?.click();
@@ -138,6 +141,87 @@ async function checkCatalogueAndSearch( app, feature, test, evidence ) {
 }
 
 const boxesApart = ( a, b ) => a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t;
+
+// brief 56: a landmark whose place varies (landmarks.json typical_area true) has a note in both
+// languages and a patch at full, medium and low; it is drawn soft (its own pale, dashed patch over
+// the bone; its stored region only takes taps), the note shows on its card and under its selected
+// name in the page language only, and no question asks for its place as if it were exact
+const byIdName = ( feature, id ) => { const n = feature.byId.get( id ).card.names; return n[ getLang() ] || n.en; };
+
+async function checkTypicalAreas( app, feature, test, evidence ) {
+  const { viewer } = app, { regions } = feature;
+  let file = null, questions = null;
+  try { file = await fetch( app.section.landmarksUrl, { cache: 'no-cache' } ).then( ( r ) => r.json() ); } catch { file = null; }
+  const typical = ( file?.landmarks || [] ).filter( ( m ) => m.typical_area === true );
+  const ev = evidence.typical = { ids: typical.map( ( m ) => m.id ) };
+  if ( ! typical.length ) return;   // a section without typical areas has nothing to check here
+  const levels = [ 'full', 'medium', 'low' ];
+  const noNote = typical.filter( ( m ) => ! ( typeof m.note?.vi === 'string' && m.note.vi.trim() && typeof m.note?.en === 'string' && m.note.en.trim() && m.note.vi !== m.note.en ) ).map( ( m ) => m.id );
+  const segs = regions.patchSegs;
+  const noPatch = [];
+  for ( const m of typical ) {
+    const record = regions.byId.get( m.id ), patch = regions.patches[ m.id ];
+    for ( const level of levels ) {
+      const v = patch?.[ level ]?.v;
+      const geometry = record?.soft && v ? regions._softGeometry( record, level ) : null;
+      const pos = geometry?.getAttribute( 'position' );
+      const ok = !! pos && pos.count === v.length / 3 && ( pos.count - 1 ) % segs === 0 && pos.count > segs
+        && Array.from( pos.array ).every( Number.isFinite ) && patch.part === m.part;
+      if ( ! ok ) noPatch.push( m.id + '@' + level );
+    }
+  }
+  Object.assign( ev, { noNote, noPatch } );
+  test( 'typical areas: every typical-area landmark has a note in Vietnamese and in English', ! noNote.length, { count: typical.length, noNote } );
+  test( 'typical areas: every typical-area landmark has a patch at full, medium and low (drawn soft)', ! noPatch.length
+    && typical.every( ( m ) => regions.byId.get( m.id )?.soft === true ), { noPatch } );
+
+  // drawn soft: on its bone, its own patch (transparent, no depth write, offset and lifted off the
+  // surface, drawn after the regions); its stored region is in the overlay for taps but never drawn
+  const toggle = $( 'show-landmarks' );
+  if ( toggle && toggle.getAttribute( 'aria-pressed' ) !== 'true' ) toggle.click();
+  depthControl( 'all' ).click();
+  const soft = [], cards = [], names = [];
+  for ( const m of typical ) {
+    feature.select( m.id, { source: 'list', ms: 0 } );
+    feature.sync();
+    viewer.renderNow();
+    const o = regions.overlay, bone = viewer.parts.get( m.part ).mesh;
+    const patch = o?.soft.find( ( x ) => x.id === m.id );
+    const marks = o?.mesh.geometry.getAttribute( 'mark' );
+    let hidden = !! marks && o.index.has( m.id );
+    if ( hidden ) {
+      const from = o.starts.get( m.id ), length = o.cuts.get( m.id ).corners.length;
+      for ( let i = from; i < from + length; i++ ) if ( marks.getY( i ) < 4 ) { hidden = false; break; }
+    }
+    const mat = patch?.material, geo = patch?.mesh.geometry;
+    const lift = geo ? new Vector3().fromBufferAttribute( geo.getAttribute( 'position' ), 0 ).distanceTo( new Vector3().fromArray( m.p ) ) : - 1;
+    soft.push( { id: m.id, patch: !! patch, onBone: patch?.mesh.parent === bone, level: patch?.mesh.userData.level === viewer.level,
+      soft: !! mat && mat.transparent && ! mat.depthWrite && mat.depthTest && mat.polygonOffset && patch.mesh.renderOrder > o.mesh.renderOrder,
+      selected: mat?.uniforms.uState.value === 1, lift: Math.round( lift * 1e5 ) / 1e5, storedHidden: hidden } );
+    // the note: on the card and under the selected name, in the page language only
+    const lang = getLang(), other = lang === 'vi' ? 'en' : 'vi';
+    const line = currentCard()?.querySelector( '.landmark-typical' );
+    cards.push( { id: m.id, lang, card: line?.textContent === m.note[ lang ] && ! currentCard().textContent.includes( m.note[ other ] ) } );
+    const label = regions.labels.find( ( x ) => x.record.id === m.id );
+    const span = label?.text, after = span ? getComputedStyle( span, '::after' ) : null;
+    names.push( { id: m.id, name: !! span && span.dataset.note === m.note[ lang ] && label.node.classList.contains( 'sel' )
+      && after.display === 'block' && after.content === JSON.stringify( m.note[ lang ] ) && span.textContent === ( byIdName( feature, m.id ) ) } );
+  }
+  Object.assign( ev, { soft, cards, names } );
+  test( 'typical areas: each is drawn soft on its bone (own patch: transparent, no depth write, offset, lifted 0.3 mm, over the regions; the stored region only takes taps)',
+    soft.every( ( x ) => x.patch && x.onBone && x.level && x.soft && x.selected && x.storedHidden && Math.abs( x.lift - 0.0003 ) < 0.00002 ), soft );
+  test( 'typical areas: the note shows on the landmark card in the page language only', cards.every( ( x ) => x.card ), cards );
+  test( 'typical areas: the note shows under the selected name on the model', names.every( ( x ) => x.name ), names );
+
+  // the questions: none asks for its place as if it were exact
+  try { questions = app.section.questionsUrl ? await fetch( app.section.questionsUrl, { cache: 'no-cache' } ).then( ( r ) => r.json() ) : null; } catch { questions = null; }
+  const ids = new Set( typical.map( ( m ) => m.id ) );
+  const placeAsked = ( q ) => q.kind === 'name_it' || q.kind === 'point_it' || ( q.kind === 'mcq' && q.template === 'identity' );
+  const asked = ( questions?.questions || [] ).filter( ( q ) => ids.has( q.item ) && placeAsked( q ) ).map( ( q ) => q.id );
+  const offered = ( questions?.questions || [] ).filter( ( q ) => placeAsked( q ) && ( q.options || [] ).some( ( k ) => ids.has( k ) ) ).map( ( q ) => q.id );
+  Object.assign( ev, { asked, offered } );
+  test( 'typical areas: no question asks to name or tap one on the model, nor offers one as a name there', !! questions && ! asked.length && ! offered.length, { asked, offered } );
+}
 
 async function checkRegions( app, feature, test, evidence ) {
   const { viewer } = app, { byId, regions } = feature;
