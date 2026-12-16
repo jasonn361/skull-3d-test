@@ -59,7 +59,21 @@ const RV_IDS = {
     covered: 'ulna.radial_notch', coveredWords: 'the radial notch (covered by the head of the radius)', tapWords: 'one on the wrist, one covered',
     named: 'clavicle', namedVi: 'xương đòn', namedWords: 'the clavicle asked by name is seen, not hidden behind other bones',
   },
+  // the spine (lead integration 2026-12-15). Its bones have no name question yet (their Vietnamese names are drafts:
+  // make_questions F4 holds a typed bone name), so the bone-by-name case is skipped there and says so.
+  vertebral_column: {
+    // (a vertebra has no question of its own, only its landmarks: the sacrum is the bone a part round can pick)
+    // Asked kinds: no fill (none made: the Vietnamese names are drafts, make_questions F4) and no "choose all" (the
+    // vertebrae share their landmark names, so no name says which bone it is on: questions.js derive)
+    kinds: [ 'mcq', 'name_it', 'point_it', 'true_false' ],
+    bone: 'sacrum', lm: 'sacrum.promontory', lmWords: 'the promontory', sel: 'vertebra_l5', hide: 'coccyx',
+    targets: [ [ 'atlas', 'atlas.facet_for_dens' ], [ 'sacrum', 'sacrum.apex' ], [ 'vertebra_l3', 'vertebra_l3.transverse_process' ] ],
+    covered: 'atlas.facet_for_dens', coveredWords: 'the facet for the dens (covered by the dens of the axis)', tapWords: 'one on the sacrum, one covered',
+    named: null,
+  },
 };
+// a model part of a content bone: the bone itself (a midline part such as a vertebra) or its side twin (femur_r)
+const ofBone = ( id, bone ) => id === bone || id.startsWith( bone + '_' );
 let RV = RV_IDS.lower_limb;
 
 export async function runCases( app, { check, stage, out } ) {
@@ -115,15 +129,16 @@ export async function runCases( app, { check, stage, out } ) {
   const asked = new Set( [ ...f.engine.q.values() ].map( ( q ) => q.kind ) );
   // no "Remembered / Not yet" reveal (his word, 2026-12-15): six kinds that test her, true/false
   // and "choose all" made from the file's questions
-  check( 'review: the six kinds are asked and no reveal',
-    [ 'mcq', 'fill', 'name_it', 'point_it', 'true_false', 'choose_all' ].every( ( k ) => asked.has( k ) ) && asked.size === 6, [ ...asked ] );
+  const KINDS = RV.kinds || [ 'mcq', 'fill', 'name_it', 'point_it', 'true_false', 'choose_all' ];
+  check( 'review: the ' + ( KINDS.length === 6 ? 'six' : 'region\'s ' + KINDS.length ) + ' kinds are asked and no reveal',
+    KINDS.every( ( k ) => asked.has( k ) ) && asked.size === KINDS.length, [ ...asked ] );
   const tfs = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'true_false' );
   check( 'review: each true/false is its multiple choice question with one of its options, true only for its answer',
     tfs.length > 100 && tfs.every( ( q ) => { const b = f.engine.question( q.base ); return !! b && b.options.includes( q.claim ) && q.answer === ( q.claim === f.engine.answerOf( b ) ); } ), tfs.length );
   const alls = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'choose_all' );
   const onBone = ( k, bone ) => f.engine.item( k )?.part === bone;
   check( 'review: each "choose all" offers landmarks of its bone as right and of other bones as wrong',
-    alls.length >= ( app.section.id === 'lower_limb' ? 3 : 2 ) && alls.every( ( q ) => q.right.length >= 2 && q.options.every( ( k ) => q.right.includes( k ) === onBone( k, q.item ) ) ), alls.length );
+    ( RV.kinds && ! RV.kinds.includes( 'choose_all' ) ? alls.length === 0 : alls.length >= ( app.section.id === 'lower_limb' ? 3 : 2 ) ) && alls.every( ( q ) => q.right.length >= 2 && q.options.every( ( k ) => q.right.includes( k ) === onBone( k, q.item ) ) ), alls.length );
   check( 'review: a hyphen between words counts as a space', fold( 'gai chậu trước-trên' ) === fold( 'gai chậu trước trên' ) && fold( 'gai chau truoc–tren' ) === 'gai chau truoc tren' );
 
   // ---- a full day, by the panel, on a fresh store and a fake clock ----
@@ -310,7 +325,7 @@ export async function runCases( app, { check, stage, out } ) {
 
   // ---- the Questions tab and the Display menu ----
   stage( 'review: the Questions tab' );
-  const part = [ ...app.viewer.parts.keys() ].find( ( id ) => id.startsWith( RV.bone + '_' ) );
+  const part = [ ...app.viewer.parts.keys() ].find( ( id ) => ofBone( id, RV.bone ) );
   app.pickFromList( part );
   await until( () => document.getElementById( 'card-tab-questions' ) && vis( document.getElementById( 'card-tab-questions' ) ) );
   app.sectionCard.showTab( 'questions' );
@@ -374,7 +389,7 @@ async function passExam( app, f, original, { check, stage, out } ) {
     for ( const st of f.seq.steps ) kinds[ st.q.kind ] = ( kinds[ st.q.kind ] || 0 ) + 1;
     const items = new Set( f.seq.steps.map( ( st ) => st.id ) );
     res.kinds = kinds;
-    check( 'exam: 20 questions, all six kinds and no reveal, never two on one item', f.seq.total === 20 && Object.keys( kinds ).length === 6 && ! kinds.reveal && items.size === 20, JSON.stringify( kinds ) );
+    check( 'exam: 20 questions, all ' + ( RV.kinds ? RV.kinds.length : 'six' ) + ' kinds and no reveal, never two on one item', f.seq.total === 20 && Object.keys( kinds ).length === ( RV.kinds ? RV.kinds.length : 6 ) && ! kinds.reveal && items.size === 20, JSON.stringify( kinds ) );
     check( 'exam: the time left shows (15 minutes for 20)', /1[45]:\d\d/.test( document.getElementById( 'exam-clock' )?.textContent || '' ), document.getElementById( 'exam-clock' )?.textContent );
     let leaks = [], answered = 0, skipped = 0;
     for ( let i = 0; i < 25 && f.seq; i ++ ) {
@@ -597,8 +612,8 @@ async function pass4( app, f, original, { check, stage, out } ) {
   // the view before: a part selected and spread, another hidden (with the panel closed, as she
   // would leave it)
   if ( f.open ) { f.close(); await settled( v ); }
-  const sel = [ ...v.parts.keys() ].find( ( id ) => id.startsWith( RV.sel + '_' ) );
-  const hide = [ ...v.parts.keys() ].find( ( id ) => id.startsWith( RV.hide + '_' ) );
+  const sel = [ ...v.parts.keys() ].find( ( id ) => ofBone( id, RV.sel ) );
+  const hide = [ ...v.parts.keys() ].find( ( id ) => ofBone( id, RV.hide ) );
   app.pickFromList( sel );
   await settled( v );
   v.setPartsHidden( [ hide ], true );
@@ -650,13 +665,14 @@ async function pass4( app, f, original, { check, stage, out } ) {
       check( 'review pass 4: a landmark asked by name: painted, no name label, no card',
         app.landmarks.relationPaint?.ids?.[ 0 ] === RV.lm && ( ! labels || getComputedStyle( labels ).display === 'none' ) && ! vis( card ) );
     } else check( 'review pass 4: ' + RV.lmWords + ' has a name question', false );
-    const bv = await askItem( f, RV.named, RV.named, 'name_it' );
-    if ( bv ) {
+    const bv = RV.named ? await askItem( f, RV.named, RV.named, 'name_it' ) : null;
+    if ( ! RV.named ) check( 'review pass 4: this region has no bone name question yet (its Vietnamese bone names are drafts): the bone-by-name case is skipped', true );
+    else if ( bv ) {
       const tree = document.getElementById( 'parts-drawer' );
       const selRow = tree && tree.querySelector( '[aria-selected="true"], .selected, .sel' );
       const leak = name( RV.named ).some( ( n ) => ( selRow?.textContent || '' ).toLowerCase().includes( n.toLowerCase() ) ) || document.title.toLowerCase().includes( RV.namedVi );
       check( 'review pass 4: a bone asked by name: tinted, nothing selected, its name nowhere but in the options',
-        ! v.selected && v.tinted.some( ( id ) => id.startsWith( RV.named + '_' ) ) && ! leak, JSON.stringify( { sel: v.selected, tinted: v.tinted } ) );
+        ! v.selected && v.tinted.some( ( id ) => ofBone( id, RV.named ) ) && ! leak, JSON.stringify( { sel: v.selected, tinted: v.tinted } ) );
       const seen = f.model.seenShare( f.modelPart( RV.named ), v.controls.target, v.camera.position );
       check( 'review pass 4: ' + RV.namedWords, seen >= 0.5, seen );
     } else check( 'review pass 4: the ' + RV.named + ' has a name question', false );

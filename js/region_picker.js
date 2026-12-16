@@ -22,7 +22,8 @@ export const FIGURE = {
   head: [ 'M80 6 C92 6 97 16 96 28 C95 38 90 48 80 49 C70 48 65 38 64 28 C63 16 68 6 80 6 Z' ],
   pelvis: [ 'M61 123 Q80 118 99 123 Q103 131 101 139 Q91 145 80 142 Q69 145 59 139 Q57 131 61 123 Z' ],
   ribcage: [ 'M60 66 Q80 60 100 66 Q103 84 100 104 Q92 118 80 120 Q68 118 60 104 Q57 84 60 66 Z' ],
-  spine: [ 'M80 50 L80 148' ],
+  // (lead integration of the spine, 2026-12-15: a narrow filled column, so a tap on it lands; it was a 2.5-wide line)
+  spine: [ 'M76 50 Q80 48 84 50 L84 148 Q80 150 76 148 Z' ],
   arms: [
     'M57 63 Q48 64 46 76 Q44 98 42 118 Q40 138 37 156 Q33 166 35 176 Q38 182 42 178 Q44 172 44 164 Q46 160 47 156 Q50 138 52 120 Q55 100 56 84 Z',
     'M103 63 Q112 64 114 76 Q116 98 118 118 Q120 138 123 156 Q127 166 125 176 Q122 182 118 178 Q116 172 116 164 Q114 160 113 156 Q110 138 108 120 Q105 100 104 84 Z',
@@ -33,7 +34,7 @@ export const FIGURE = {
 const BODY = 'M73 44 L87 44 L88 56 Q96 60 104 63 Q108 66 106 76 L102 80 Q100 105 98 130 Q99 140 101 150 L59 150 Q61 140 62 130 Q60 105 58 80 L54 76 Q52 66 56 63 Q64 60 72 56 Z';
 // the pelvis lies over the top of the legs (the hip): a tap there is the pelvis, anywhere lower on the legs the lower limb
 const DRAW_ORDER = [ 'legs', 'pelvis', 'ribcage', 'arms', 'spine', 'head' ];
-const LINES = new Set( [ 'spine' ] ); // drawn as a line, not filled
+const LINES = new Set( [] ); // drawn as a line, not filled (none since the spine is a ready region with its own column)
 
 // A part's layer: its own field (a later manifest), else the material (teeth), else bone.
 export function layerOf( part ) {

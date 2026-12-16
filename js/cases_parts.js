@@ -35,6 +35,16 @@ const WANT = {
     notDrawn: [ 'carpals' ], loose: null, taps: [ 'humerus_r', 'lunate_r', 'distal_phalanx_hand_3_r' ],
     chips: {},
   },
+  // the spine (lead integration 2026-12-15)
+  vertebral_column: {
+    parts: 26, top: [ 'vertebrae', 'sacrum_coccyx' ],
+    counts: { vertebrae: '24', sacrum_coccyx: '2', cervical_vertebrae: '7', thoracic_vertebrae: '12', lumbar_vertebrae: '5' },
+    hide: { part: 'vertebra_c4', group: 'cervical_vertebrae', count: '6/7' },
+    notDrawn: [], loose: null, taps: [ 'vertebra_l3', 'atlas', 'sacrum' ],
+    openMin: 2, // two levels only: region > group > part
+    eyesBack: 5, // after a search is cleared the first region is open again: its three groups show their eyes too
+    chips: {},
+  },
 };
 
 export async function runPartsCases( app, { check, stage, out } ) {
@@ -134,11 +144,14 @@ export async function runPartsCases( app, { check, stage, out } ) {
       g?.chev.click();
       const lv = ( e ) => e.style.getPropertyValue( '--lv' );
       const flatIndent = !! g && [ ...g.kids.children ].every( ( e ) => ( e.matches( '.tr' ) ? lv( e ) : lv( e.firstElementChild ) ) === lv( g.row ) );
+      // (the parts under the first row and under the rest: one and the others where the rows are parts; the spine's rows are groups)
+      const leaves = ( n ) => typeof n === 'string' || n.part ? 1 : ( n.children || [] ).reduce( ( k, c ) => k + leaves( c ), 0 );
+      const firstN = leaves( kids[ 0 ] ), restN = kids.slice( 1 ).reduce( ( k, c ) => k + leaves( c ), 0 );
       const wrongOrder = JSON.parse( J( sample ) );
       wrongOrder.nodes.find( ( n ) => n.id === region.id ).children.reverse();
       f.layers = { region: region.id, heads: heads.length, names, wantNames, counts: [ b?.cnt.textContent, g?.cnt.textContent ], openFirst, closed, flatIndent, list: layers.map( ( l ) => l.id ), wrongOrder: checkTree( wrongOrder, manifest ) };
       test( 'a region with two layers shows both headings (names of content/layers.json, their own counts, open at first, rows not indented further); layers out of order are refused',
-        !! checked && heads.length === 2 && J( names ) === J( wantNames ) && f.layers.counts[ 0 ] === '1' && f.layers.counts[ 1 ] === String( kids.length - 1 ) && openFirst && closed && flatIndent
+        !! checked && heads.length === 2 && J( names ) === J( wantNames ) && f.layers.counts[ 0 ] === String( firstN ) && f.layers.counts[ 1 ] === String( restN ) && openFirst && closed && flatIndent
         && J( f.layers.list ) === J( LAYER_ORDER ) && layers.every( ( l ) => l.vi && l.en ) && f.layers.wrongOrder === null, f.layers );
     }
 
@@ -334,6 +347,16 @@ export async function runPartsCases( app, { check, stage, out } ) {
         f.search = { placeholders, thuyen: bare( res.thuyen ), capitate: bare( res.capitate ), culon: bare( res.culon ), three: bare( res.three ) };
         ok = ok && J( bare( res.thuyen ) ) === J( [ 'scaphoid' ] ) && J( bare( res.capitate ) ) === J( [ 'capitate' ] ) && J( bare( res.culon ) ) === J( [ 'humerus' ] )
           && same( bare( res.three ), [ 'metacarpal_3', 'proximal_phalanx_hand_3', 'middle_phalanx_hand_3', 'distal_phalanx_hand_3' ] );
+      } else if ( section.id === 'vertebral_column' ) {
+        // the spine: a name without tone marks, an English name, a vertebra's short name, a number on the chips
+        q( 'truc', 'dot truc' );
+        q( 'atlas', 'atlas' );
+        q( 't8', 't8' );
+        q( 'five', '5' );
+        q( 'cung', 'sacrum' );
+        f.search = { placeholders, truc: res.truc, atlas: res.atlas, t8: res.t8, five: res.five, cung: res.cung };
+        ok = ok && J( res.truc ) === J( [ 'axis' ] ) && J( res.atlas ) === J( [ 'atlas' ] ) && J( res.t8 ) === J( [ 'vertebra_t8' ] )
+          && same( res.five, [ 'vertebra_c5', 'vertebra_t5', 'vertebra_l5' ] ) && res.cung.includes( 'sacrum' ) && res.cung.every( ( id ) => [ 'sacrum', 'coccyx' ].includes( id ) ); // (the coccyx may come too: its search words name the sacrum)
       } else {
         q( 'sixteen', '16' );
         q( 'three', '3' );
@@ -357,7 +380,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
       f.search.none = none;
       f.search.back = back;
       test( 'one search box ("a name or a number" in both languages); names without tone marks, numbers on the chip and the search words, the file\'s extra words, counts of matches; group eyes, chevrons and intros hidden meanwhile; clearing restores the open rows',
-        ok && placeholders[ 0 ] !== placeholders[ 1 ] && placeholders.every( ( p ) => p && ! /răng|tooth/i.test( p ) ) && none && J( back.open ) === J( [ want.top[ 0 ] ] ) && back.eyes === want.top.length - ( want.loose ? 1 : 0 ) && ! back.filtering && back.none, f.search );
+        ok && placeholders[ 0 ] !== placeholders[ 1 ] && placeholders.every( ( p ) => p && ! /răng|tooth/i.test( p ) ) && none && J( back.open ) === J( [ want.top[ 0 ] ] ) && back.eyes === ( want.eyesBack ?? want.top.length - ( want.loose ? 1 : 0 ) ) && ! back.filtering && back.none, f.search );
     }
 
     // 10. the row's selector of the older cases still works: a tap on the name selects the part
@@ -382,8 +405,10 @@ export async function runPartsCases( app, { check, stage, out } ) {
       setOpen( [] );
       const a = want.top[ 0 ], b = Object.keys( want.counts ).find( ( id ) => ui.groups.get( id ).node.kind === 'group' );
       ui.groups.get( a ).chev.click();
-      ui.groups.get( ui.groups.get( b ).parent.node.id ).chev.click();
-      if ( ui.groups.get( b ).parent.parent ) ui.groups.get( ui.groups.get( b ).parent.parent.node.id ).chev.click();
+      // (a row already open is not tapped again: on the spine the group's parent is the region opened just above)
+      const tapOpen = ( id ) => { if ( ! ui.isOpen( id ) ) ui.groups.get( id ).chev.click(); };
+      tapOpen( ui.groups.get( b ).parent.node.id );
+      if ( ui.groups.get( b ).parent.parent ) tapOpen( ui.groups.get( b ).parent.parent.node.id );
       ui.groups.get( b ).names && ui.groups.get( b ).nm.click();
       const opened = [ ...ui.userOpen ].sort();
       const saved = ( JSON.parse( app.savedSettings || '{}' ).open?.[ section.id ] || [] ).slice().sort();
@@ -396,7 +421,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
       const rebuilt = [ ...ui.userOpen ];
       f.remember = { opened, saved, other, names: [ name1, name2 ], rebuilt };
       test( 'rows opened by taps are saved and stay open over a language switch (names change, no second names); unknown and older ids are dropped',
-        opened.length >= 3 && J( opened ) === J( saved ) && J( other ) === J( opened ) && name1 !== name2 && ui.groups.get( a ).sub.textContent === '' && J( rebuilt ) === J( [ a ] ), f.remember );
+        opened.length >= ( want.openMin || 3 ) && J( opened ) === J( saved ) && J( other ) === J( opened ) && name1 !== name2 && ui.groups.get( a ).sub.textContent === '' && J( rebuilt ) === J( [ a ] ), f.remember );
     }
 
     // 13. the rows were built once, when the file arrived

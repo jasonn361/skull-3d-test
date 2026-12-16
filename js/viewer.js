@@ -277,8 +277,10 @@ export class Viewer {
     this.scene.add( this.camera );
     const ghost = section.ghost ? manifest.ghost : null;
     this.ghostModel = ghost?.mirror === 'x' && Number.isFinite( ghost.mirror_x ) ? ghost : null;
-    this.ghostSide = this.ghostModel ? 'left' : null;
-    this.studySide = this.ghostModel ? 'right' : null;
+    // a ghost of neighbouring bones (the spine's ribs, hip bones, occipital bone) is drawn as it stands: no side, no mirror
+    this.ghostFixed = !! this.ghostModel && section.ghost === 'neighbours';
+    this.ghostSide = this.ghostModel && ! this.ghostFixed ? 'left' : null;
+    this.studySide = this.ghostModel && ! this.ghostFixed ? 'right' : null;
     this.studyGroup = this.ghostModel ? new THREE.Group() : this.scene;
     if ( this.ghostModel ) this.scene.add( this.studyGroup );
     this.root = new THREE.Group();
@@ -612,7 +614,7 @@ export class Viewer {
 
   // Reflect the two assemblies as groups so part IDs, geometry and spread plans stay local.
   setGhostSide( side ) {
-    if ( ! this.ghostModel || ! [ 'left', 'right' ].includes( side ) || side === this.ghostSide ) return false;
+    if ( ! this.ghostModel || this.ghostFixed || ! [ 'left', 'right' ].includes( side ) || side === this.ghostSide ) return false;
     this.ghostSide = side;
     this.studySide = side === 'left' ? 'right' : 'left';
     this._setMirror( this.studyGroup, this.studySide === 'left' );

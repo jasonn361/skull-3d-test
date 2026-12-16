@@ -115,6 +115,15 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
       verify( 'upper limb: the hand holds no carpal bone', !! hand && ! partsOf( hand ).some( ( id ) => prox.concat( dist ).includes( id ) ) );
       verify( 'upper limb: humerus, radius and ulna each appear once', [ 'humerus', 'radius', 'ulna' ].every( ( id ) => rows.filter( ( r ) => bare( r ) === id ).length === 1 ) );
     }
+    if ( section.id === 'vertebral_column' && ! treeData.fallback ) {
+      // the spine (lead integration 2026-12-15): region > layer > group > part; the vertebrae in three groups from the top down
+      const regionOf = ( id ) => treeData.nodes.find( ( r ) => r.id === id );
+      const partsOf = ( g ) => ( g ? everyNode( [ g ] ).filter( ( c ) => c.kind === 'part' ).map( ( c ) => c.id ) : [] );
+      const groups = everyNode( regionOf( 'vertebrae' ) ? [ regionOf( 'vertebrae' ) ] : [] ).filter( ( n ) => n.kind === 'group' ).map( ( g ) => [ g.id, partsOf( g ).length ] );
+      verify( 'spine: the vertebrae sit in three groups from the top down: 7 cervical, 12 thoracic, 5 lumbar', JSON.stringify( groups ) === JSON.stringify( [ [ 'cervical_vertebrae', 7 ], [ 'thoracic_vertebrae', 12 ], [ 'lumbar_vertebrae', 5 ] ] ), groups );
+      verify( 'spine: the sacrum and the coccyx sit in their own region, and the atlas, axis and sacrum each appear once', same( partsOf( regionOf( 'sacrum_coccyx' ) ), [ 'sacrum', 'coccyx' ] )
+        && [ 'atlas', 'axis', 'sacrum' ].every( ( id ) => rows.filter( ( r ) => r === id ).length === 1 ) );
+    }
     verify( 'section without tree data uses its flat tree', !! section.treeUrl || app.tree.data.fallback === true );
     verify( 'section model starts with all parts shown', viewer.shownCount() === ids.length );
     for ( const name of [ 'front', 'back', 'right', 'left', 'top', 'below' ] ) {
@@ -188,19 +197,22 @@ async function runCardContentCases( app, verify, stage ) {
   // has no tip of its own; the fixture prefers a part with tips and falls back to one without)
   // a tip counts for the fixture only when the page language shows it (langs, and no English-only mnemonic on the Vietnamese page)
   const tipIn = ( tip ) => ( ! tip.langs || tip.langs.includes( app.state.lang ) ) && ! ( app.state.lang === 'vi' && tip.origin?.type === 'circulating-en' );
-  const fixture = ( needCrude, needTip = true, needDisputed = true ) => manifest.parts.find( ( item ) => {
+  const fixture = ( needCrude, needTip = true, needDisputed = true, needSourced = true ) => manifest.parts.find( ( item ) => {
     const id = item.id.replace( /_[rl]$/, '' );
     const card = cards.cards.find( ( entry ) => entry.id === item.id || entry.id === id );
     const rows = card?.facts?.map( ( key ) => factIndex.get( key ) ).filter( Boolean ) || [];
     const partTips = ( tips.parts[ item.id ] || tips.parts[ id ] )?.tips || [];
-    return card?.text?.extra?.length && rows.some( ( fact ) => fact.status === 'sourced' )
+    return card?.text?.extra?.length && ( ! needSourced || rows.some( ( fact ) => fact.status === 'sourced' ) )
       && ( ! needDisputed || rows.some( ( fact ) => fact.status === 'disputed' ) )
       && ( ! needTip || partTips.some( ( tip ) => tipIn( tip ) && tip.rating === 'clean' && tip.checked?.status === 'checked' ) )
       && ( ! needCrude || partTips.some( ( tip ) => tipIn( tip ) && tip.rating === 'crude' && tip.checked?.status === 'checked' ) );
   } );
   // (brief 41: a region with no disputed fact on any bone card, the arm today, takes a bone with a hidden fact)
   const disputedNowhere = ! cards.cards.some( ( c ) => c.type === 'bone' && ( c.facts || [] ).some( ( key ) => factIndex.get( key )?.status === 'disputed' ) );
-  const part = fixture( true ) || fixture( false ) || fixture( false, false ) || ( disputedNowhere ? fixture( false, false, false ) : undefined );
+  // (the spine, 2026-12-15: every fact its cards show is cross-checked, so no bone has a sourced fact; it takes a bone with extra text)
+  const sourcedNowhere = ! facts.facts.some( ( fact ) => fact.status === 'sourced' );
+  const part = fixture( true ) || fixture( false ) || fixture( false, false ) || ( disputedNowhere ? fixture( false, false, false ) : undefined )
+    || ( disputedNowhere && sourcedNowhere ? fixture( false, false, false, false ) : undefined );
   const partTipsOf = ( item ) => ( tips.parts[ item.id ] || tips.parts[ item.id.replace( /_[rl]$/, '' ) ] )?.tips || [];
   const hasTips = !! part && partTipsOf( part ).some( ( tip ) => tipIn( tip ) && tip.rating === 'clean' && tip.checked?.status === 'checked' );
   const hasCrude = !! part && partTipsOf( part ).some( ( tip ) => tipIn( tip ) && tip.rating === 'crude' && tip.checked?.status === 'checked' );

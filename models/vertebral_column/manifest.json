@@ -1,0 +1,1255 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "vertebral_column",
+ "body": "m",
+ "data_version": "2026-12-15.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.061504,
+   0.830297,
+   -0.100921
+  ],
+  "max": [
+   0.061426,
+   1.552756,
+   0.019305
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/vertebral_column/vertebral_column_low.glb",
+   "triangles": 25871,
+   "vertices": 12892,
+   "bytes": 959632,
+   "bbox": {
+    "min": [
+     -0.061561,
+     0.830286,
+     -0.10097
+    ],
+    "max": [
+     0.061483,
+     1.55284,
+     0.019391
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/vertebral_column/vertebral_column_medium.glb",
+   "triangles": 38597,
+   "vertices": 19255,
+   "bytes": 1417832,
+   "bbox": {
+    "min": [
+     -0.061561,
+     0.830286,
+     -0.100921
+    ],
+    "max": [
+     0.061483,
+     1.552756,
+     0.019348
+    ]
+   }
+  },
+  "full": {
+   "file": "models/vertebral_column/vertebral_column_full.glb",
+   "triangles": 63318,
+   "vertices": 31619,
+   "bytes": 2308248,
+   "bbox": {
+    "min": [
+     -0.061504,
+     0.830297,
+     -0.100921
+    ],
+    "max": [
+     0.061426,
+     1.552756,
+     0.019305
+    ]
+   }
+  }
+ },
+ "classes": {
+  "bone": {
+   "en": "Bones",
+   "vi": "Xương"
+  }
+ },
+ "parts": [
+  {
+   "id": "atlas",
+   "class": "bone",
+   "side": "none",
+   "en": "Atlas (C1)",
+   "vi": "Đốt đội",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Atlas (C1)",
+   "triangles": {
+    "low": 724,
+    "medium": 1316,
+    "full": 2194
+   },
+   "bbox": {
+    "min": [
+     -0.043028,
+     1.533108,
+     -0.045953
+    ],
+    "max": [
+     0.043036,
+     1.552756,
+     0.003114
+    ]
+   },
+   "center": [
+    4e-06,
+    1.542932,
+    -0.02142
+   ]
+  },
+  {
+   "id": "axis",
+   "class": "bone",
+   "side": "none",
+   "en": "Axis (C2)",
+   "vi": "Đốt trục",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Axis (C2)",
+   "triangles": {
+    "low": 770,
+    "medium": 1400,
+    "full": 2334
+   },
+   "bbox": {
+    "min": [
+     -0.026785,
+     1.508525,
+     -0.052382
+    ],
+    "max": [
+     0.026816,
+     1.551435,
+     0.000357
+    ]
+   },
+   "center": [
+    1.6e-05,
+    1.52998,
+    -0.026013
+   ]
+  },
+  {
+   "id": "vertebra_c3",
+   "class": "bone",
+   "side": "none",
+   "en": "Cervical vertebra C3",
+   "vi": "Đốt sống cổ III",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Vertebra C3",
+   "triangles": {
+    "low": 804,
+    "medium": 1464,
+    "full": 2440
+   },
+   "bbox": {
+    "min": [
+     -0.028261,
+     1.493055,
+     -0.053981
+    ],
+    "max": [
+     0.028261,
+     1.519706,
+     0.000201
+    ]
+   },
+   "center": [
+    -0.0,
+    1.50638,
+    -0.02689
+   ]
+  },
+  {
+   "id": "vertebra_c4",
+   "class": "bone",
+   "side": "none",
+   "en": "Cervical vertebra C4",
+   "vi": "Đốt sống cổ IV",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Vertebra C4",
+   "triangles": {
+    "low": 830,
+    "medium": 1164,
+    "full": 1940
+   },
+   "bbox": {
+    "min": [
+     -0.028904,
+     1.480555,
+     -0.052648
+    ],
+    "max": [
+     0.029055,
+     1.505595,
+     -0.000292
+    ]
+   },
+   "center": [
+    7.5e-05,
+    1.493075,
+    -0.02647
+   ]
+  },
+  {
+   "id": "vertebra_c5",
+   "class": "bone",
+   "side": "none",
+   "en": "Cervical vertebra C5",
+   "vi": "Đốt sống cổ V",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Vertebra C5",
+   "triangles": {
+    "low": 770,
+    "medium": 1402,
+    "full": 2336
+   },
+   "bbox": {
+    "min": [
+     -0.030716,
+     1.468895,
+     -0.057997
+    ],
+    "max": [
+     0.030716,
+     1.491394,
+     -0.001556
+    ]
+   },
+   "center": [
+    -0.0,
+    1.480145,
+    -0.029777
+   ]
+  },
+  {
+   "id": "vertebra_c6",
+   "class": "bone",
+   "side": "none",
+   "en": "Cervical vertebra C6",
+   "vi": "Đốt sống cổ VI",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Vertebra C6",
+   "triangles": {
+    "low": 760,
+    "medium": 1382,
+    "full": 2304
+   },
+   "bbox": {
+    "min": [
+     -0.030631,
+     1.453726,
+     -0.066768
+    ],
+    "max": [
+     0.030631,
+     1.478326,
+     -0.003145
+    ]
+   },
+   "center": [
+    0.0,
+    1.466026,
+    -0.034956
+   ]
+  },
+  {
+   "id": "vertebra_c7",
+   "class": "bone",
+   "side": "none",
+   "en": "Cervical vertebra C7",
+   "vi": "Đốt sống cổ VII",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Vertebra C7",
+   "triangles": {
+    "low": 714,
+    "medium": 1298,
+    "full": 2164
+   },
+   "bbox": {
+    "min": [
+     -0.03561,
+     1.438514,
+     -0.077226
+    ],
+    "max": [
+     0.03561,
+     1.465527,
+     -0.00692
+    ]
+   },
+   "center": [
+    -0.0,
+    1.452021,
+    -0.042073
+   ]
+  },
+  {
+   "id": "vertebra_t1",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T1",
+   "vi": "Đốt sống ngực I",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Vertebra T1",
+   "triangles": {
+    "low": 642,
+    "medium": 1168,
+    "full": 1946
+   },
+   "bbox": {
+    "min": [
+     -0.038845,
+     1.422607,
+     -0.083444
+    ],
+    "max": [
+     0.038845,
+     1.45338,
+     -0.011262
+    ]
+   },
+   "center": [
+    0.0,
+    1.437993,
+    -0.047353
+   ]
+  },
+  {
+   "id": "vertebra_t2",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T2",
+   "vi": "Đốt sống ngực II",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Vertebra T2",
+   "triangles": {
+    "low": 706,
+    "medium": 1284,
+    "full": 2142
+   },
+   "bbox": {
+    "min": [
+     -0.037551,
+     1.402554,
+     -0.089248
+    ],
+    "max": [
+     0.037551,
+     1.437572,
+     -0.016283
+    ]
+   },
+   "center": [
+    0.0,
+    1.420063,
+    -0.052766
+   ]
+  },
+  {
+   "id": "vertebra_t3",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T3",
+   "vi": "Đốt sống ngực III",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Vertebra T3",
+   "triangles": {
+    "low": 1000,
+    "medium": 1406,
+    "full": 2344
+   },
+   "bbox": {
+    "min": [
+     -0.034427,
+     1.378168,
+     -0.100401
+    ],
+    "max": [
+     0.034427,
+     1.419436,
+     -0.022558
+    ]
+   },
+   "center": [
+    -0.0,
+    1.398802,
+    -0.06148
+   ]
+  },
+  {
+   "id": "vertebra_t4",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T4",
+   "vi": "Đốt sống ngực IV",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Vertebra T4",
+   "triangles": {
+    "low": 730,
+    "medium": 1330,
+    "full": 2216
+   },
+   "bbox": {
+    "min": [
+     -0.035436,
+     1.353684,
+     -0.100921
+    ],
+    "max": [
+     0.035436,
+     1.39676,
+     -0.02959
+    ]
+   },
+   "center": [
+    0.0,
+    1.375222,
+    -0.065256
+   ]
+  },
+  {
+   "id": "vertebra_t5",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T5",
+   "vi": "Đốt sống ngực V",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Vertebra T5",
+   "triangles": {
+    "low": 1098,
+    "medium": 1290,
+    "full": 2152
+   },
+   "bbox": {
+    "min": [
+     -0.037709,
+     1.320579,
+     -0.099343
+    ],
+    "max": [
+     0.037709,
+     1.373929,
+     -0.032791
+    ]
+   },
+   "center": [
+    0.0,
+    1.347254,
+    -0.066067
+   ]
+  },
+  {
+   "id": "vertebra_t6",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T6",
+   "vi": "Đốt sống ngực VI",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Vertebra T6",
+   "triangles": {
+    "low": 1000,
+    "medium": 1068,
+    "full": 1780
+   },
+   "bbox": {
+    "min": [
+     -0.037973,
+     1.283199,
+     -0.100135
+    ],
+    "max": [
+     0.037973,
+     1.345282,
+     -0.033373
+    ]
+   },
+   "center": [
+    0.0,
+    1.31424,
+    -0.066754
+   ]
+  },
+  {
+   "id": "vertebra_t7",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T7",
+   "vi": "Đốt sống ngực VII",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Vertebra T7",
+   "triangles": {
+    "low": 920,
+    "medium": 1676,
+    "full": 2794
+   },
+   "bbox": {
+    "min": [
+     -0.038297,
+     1.255128,
+     -0.098251
+    ],
+    "max": [
+     0.038297,
+     1.316953,
+     -0.03165
+    ]
+   },
+   "center": [
+    0.0,
+    1.286041,
+    -0.064951
+   ]
+  },
+  {
+   "id": "vertebra_t8",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T8",
+   "vi": "Đốt sống ngực VIII",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Vertebra T8",
+   "triangles": {
+    "low": 1300,
+    "medium": 1300,
+    "full": 1649
+   },
+   "bbox": {
+    "min": [
+     -0.035097,
+     1.225764,
+     -0.100269
+    ],
+    "max": [
+     0.035097,
+     1.285947,
+     -0.026566
+    ]
+   },
+   "center": [
+    0.0,
+    1.255856,
+    -0.063418
+   ]
+  },
+  {
+   "id": "vertebra_t9",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T9",
+   "vi": "Đốt sống ngực IX",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Vertebra T9",
+   "triangles": {
+    "low": 982,
+    "medium": 1786,
+    "full": 2978
+   },
+   "bbox": {
+    "min": [
+     -0.036141,
+     1.200161,
+     -0.096436
+    ],
+    "max": [
+     0.036141,
+     1.2568,
+     -0.020759
+    ]
+   },
+   "center": [
+    0.0,
+    1.228481,
+    -0.058597
+   ]
+  },
+  {
+   "id": "vertebra_t10",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T10",
+   "vi": "Đốt sống ngực X",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Vertebra T10",
+   "triangles": {
+    "low": 1008,
+    "medium": 1834,
+    "full": 3058
+   },
+   "bbox": {
+    "min": [
+     -0.03755,
+     1.167846,
+     -0.092028
+    ],
+    "max": [
+     0.037669,
+     1.227171,
+     -0.014319
+    ]
+   },
+   "center": [
+    5.9e-05,
+    1.197509,
+    -0.053174
+   ]
+  },
+  {
+   "id": "vertebra_t11",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T11",
+   "vi": "Đốt sống ngực XI",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Vertebra T11",
+   "triangles": {
+    "low": 950,
+    "medium": 1078,
+    "full": 1798
+   },
+   "bbox": {
+    "min": [
+     -0.029035,
+     1.141815,
+     -0.084401
+    ],
+    "max": [
+     0.029035,
+     1.196816,
+     -0.005755
+    ]
+   },
+   "center": [
+    0.0,
+    1.169316,
+    -0.045078
+   ]
+  },
+  {
+   "id": "vertebra_t12",
+   "class": "bone",
+   "side": "none",
+   "en": "Thoracic vertebra T12",
+   "vi": "Đốt sống ngực XII",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Vertebra T12",
+   "triangles": {
+    "low": 852,
+    "medium": 1552,
+    "full": 2586
+   },
+   "bbox": {
+    "min": [
+     -0.023342,
+     1.112053,
+     -0.077084
+    ],
+    "max": [
+     0.023342,
+     1.166101,
+     0.003621
+    ]
+   },
+   "center": [
+    -0.0,
+    1.139077,
+    -0.036731
+   ]
+  },
+  {
+   "id": "vertebra_l1",
+   "class": "bone",
+   "side": "none",
+   "en": "Lumbar vertebra L1",
+   "vi": "Đốt sống thắt lưng I",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Vertebra L1",
+   "triangles": {
+    "low": 792,
+    "medium": 1440,
+    "full": 2400
+   },
+   "bbox": {
+    "min": [
+     -0.037206,
+     1.07426,
+     -0.070764
+    ],
+    "max": [
+     0.037206,
+     1.133543,
+     0.012313
+    ]
+   },
+   "center": [
+    0.0,
+    1.103902,
+    -0.029225
+   ]
+  },
+  {
+   "id": "vertebra_l2",
+   "class": "bone",
+   "side": "none",
+   "en": "Lumbar vertebra L2",
+   "vi": "Đốt sống thắt lưng II",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Vertebra L2",
+   "triangles": {
+    "low": 1200,
+    "medium": 1440,
+    "full": 2400
+   },
+   "bbox": {
+    "min": [
+     -0.04191,
+     1.050028,
+     -0.065653
+    ],
+    "max": [
+     0.04191,
+     1.099779,
+     0.017446
+    ]
+   },
+   "center": [
+    0.0,
+    1.074903,
+    -0.024103
+   ]
+  },
+  {
+   "id": "vertebra_l3",
+   "class": "bone",
+   "side": "none",
+   "en": "Lumbar vertebra L3",
+   "vi": "Đốt sống thắt lưng III",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Vertebra L3",
+   "triangles": {
+    "low": 792,
+    "medium": 1440,
+    "full": 2400
+   },
+   "bbox": {
+    "min": [
+     -0.041704,
+     1.020963,
+     -0.065642
+    ],
+    "max": [
+     0.041725,
+     1.065721,
+     0.019305
+    ]
+   },
+   "center": [
+    1e-05,
+    1.043342,
+    -0.023168
+   ]
+  },
+  {
+   "id": "vertebra_l4",
+   "class": "bone",
+   "side": "none",
+   "en": "Lumbar vertebra L4",
+   "vi": "Đốt sống thắt lưng IV",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Vertebra L4",
+   "triangles": {
+    "low": 1151,
+    "medium": 1439,
+    "full": 2399
+   },
+   "bbox": {
+    "min": [
+     -0.044418,
+     0.993561,
+     -0.06613
+    ],
+    "max": [
+     0.044418,
+     1.036493,
+     0.018112
+    ]
+   },
+   "center": [
+    0.0,
+    1.015027,
+    -0.024009
+   ]
+  },
+  {
+   "id": "vertebra_l5",
+   "class": "bone",
+   "side": "none",
+   "en": "Lumbar vertebra L5",
+   "vi": "Đốt sống thắt lưng V",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Vertebra L5",
+   "triangles": {
+    "low": 792,
+    "medium": 1440,
+    "full": 2400
+   },
+   "bbox": {
+    "min": [
+     -0.052915,
+     0.957524,
+     -0.070485
+    ],
+    "max": [
+     0.052915,
+     1.008009,
+     0.012234
+    ]
+   },
+   "center": [
+    -0.0,
+    0.982767,
+    -0.029125
+   ]
+  },
+  {
+   "id": "sacrum",
+   "class": "bone",
+   "side": "none",
+   "en": "Sacrum",
+   "vi": "Xương cùng",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Sacrum",
+   "triangles": {
+    "low": 4200,
+    "medium": 4500,
+    "full": 6998
+   },
+   "bbox": {
+    "min": [
+     -0.061504,
+     0.865754,
+     -0.095003
+    ],
+    "max": [
+     0.061426,
+     0.980838,
+     -0.003626
+    ]
+   },
+   "center": [
+    -3.9e-05,
+    0.923296,
+    -0.049314
+   ]
+  },
+  {
+   "id": "coccyx",
+   "class": "bone",
+   "side": "none",
+   "en": "Coccyx",
+   "vi": "Xương cụt",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Coccyx",
+   "triangles": {
+    "low": 384,
+    "medium": 700,
+    "full": 1166
+   },
+   "bbox": {
+    "min": [
+     -0.016741,
+     0.830297,
+     -0.086369
+    ],
+    "max": [
+     0.016764,
+     0.861126,
+     -0.066644
+    ]
+   },
+   "center": [
+    1.1e-05,
+    0.845711,
+    -0.076506
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "intervertebral discs",
+   "triangles": null,
+   "reason": "not bone: they come with the joints layer (bones only here)",
+   "group": "joints"
+  },
+  {
+   "name": "ribs, hip bones, occipital bone",
+   "triangles": null,
+   "reason": "not studied here (their own regions); only a faint outline of them is in the ghost (3.5)",
+   "group": "neighbours"
+  }
+ ],
+ "anime_look": {
+  "bone": {
+   "base": "#F1E6CF",
+   "shade": "#D9C3A0",
+   "deep": "#B0916F",
+   "outline": "#3B2B22"
+  },
+  "tooth": {
+   "base": "#FBF8F0",
+   "shade": "#DDD8CB",
+   "deep": "#B9B2A3",
+   "outline": "#4A4038"
+  },
+  "highlight": "#FFD23F",
+  "background_dark": [
+   "#232A36",
+   "#12151B"
+  ],
+  "background_light": [
+   "#F4F6F9",
+   "#DDE3EA"
+  ]
+ },
+ "ui_text": {
+  "tap_hint": {
+   "en": "Tap a part to see its name",
+   "vi": "Chạm vào một phần để xem tên"
+  },
+  "loading": {
+   "en": "Loading model…",
+   "vi": "Đang tải mô hình…"
+  },
+  "look_natural": {
+   "en": "Natural",
+   "vi": "Màu tự nhiên"
+  },
+  "look_coded": {
+   "en": "Colour by bone",
+   "vi": "Tô màu từng xương"
+  },
+  "detail": {
+   "en": "Detail",
+   "vi": "Độ chi tiết"
+  },
+  "detail_low": {
+   "en": "Low",
+   "vi": "Thấp"
+  },
+  "detail_medium": {
+   "en": "Medium",
+   "vi": "Trung bình"
+  },
+  "detail_full": {
+   "en": "Full",
+   "vi": "Đầy đủ"
+  },
+  "views": {
+   "en": "View",
+   "vi": "Góc nhìn"
+  },
+  "view_front_full": {
+   "en": "Front view",
+   "vi": "Nhìn trước"
+  },
+  "view_back_full": {
+   "en": "Back view",
+   "vi": "Nhìn sau"
+  },
+  "view_right_full": {
+   "en": "Right side view",
+   "vi": "Nhìn bên phải"
+  },
+  "view_left_full": {
+   "en": "Left side view",
+   "vi": "Nhìn bên trái"
+  },
+  "view_top_full": {
+   "en": "View from above",
+   "vi": "Nhìn trên"
+  },
+  "view_below_full": {
+   "en": "View from below",
+   "vi": "Nhìn dưới"
+  },
+  "tip": {
+   "en": "Memory tip",
+   "vi": "Mẹo nhớ"
+  },
+  "more": {
+   "en": "More",
+   "vi": "Xem thêm"
+  },
+  "less": {
+   "en": "Less",
+   "vi": "Thu gọn"
+  },
+  "view_front": {
+   "en": "Front",
+   "vi": "Trước"
+  },
+  "view_back": {
+   "en": "Back",
+   "vi": "Sau"
+  },
+  "view_right": {
+   "en": "Right",
+   "vi": "Phải"
+  },
+  "view_left": {
+   "en": "Left",
+   "vi": "Trái"
+  },
+  "view_top": {
+   "en": "Top",
+   "vi": "Trên"
+  },
+  "view_below": {
+   "en": "Below",
+   "vi": "Dưới"
+  },
+  "reset": {
+   "en": "Reset",
+   "vi": "Đặt lại"
+  },
+  "hide": {
+   "en": "Hide",
+   "vi": "Ẩn"
+  },
+  "isolate": {
+   "en": "Only this",
+   "vi": "Chỉ xem phần này"
+  },
+  "show_all": {
+   "en": "Show all",
+   "vi": "Hiện tất cả"
+  },
+  "parts": {
+   "en": "Parts",
+   "vi": "Các phần"
+  },
+  "outlines": {
+   "en": "Outlines",
+   "vi": "Đường viền"
+  },
+  "background": {
+   "en": "Background",
+   "vi": "Nền"
+  },
+  "dark": {
+   "en": "Dark",
+   "vi": "Tối"
+  },
+  "light": {
+   "en": "Light",
+   "vi": "Sáng"
+  },
+  "speed_test": {
+   "en": "Speed test",
+   "vi": "Đo tốc độ"
+  },
+  "run_speed_test": {
+   "en": "Run speed test",
+   "vi": "Chạy đo tốc độ"
+  },
+  "copy_results": {
+   "en": "Copy results",
+   "vi": "Sao chép kết quả"
+  },
+  "fdi": {
+   "en": "Tooth number (FDI)",
+   "vi": "Ký hiệu răng (FDI)"
+  },
+  "no_3d": {
+   "en": "This device cannot run the 3D model. The app will show pictures instead.",
+   "vi": "Thiết bị này không chạy được mô hình 3D. Ứng dụng sẽ dùng hình ảnh thay thế."
+  },
+  "group_bones": {
+   "en": "Bones",
+   "vi": "Xương"
+  },
+  "title": {
+   "en": "Vertebral column",
+   "vi": "Cột sống"
+  },
+  "region_cervical": {
+   "en": "Cervical spine",
+   "vi": "Đoạn cổ"
+  },
+  "region_thoracic": {
+   "en": "Thoracic spine",
+   "vi": "Đoạn ngực"
+  },
+  "region_lumbar": {
+   "en": "Lumbar spine",
+   "vi": "Đoạn thắt lưng"
+  },
+  "region_sacrococcygeal": {
+   "en": "Sacrum and coccyx",
+   "vi": "Đoạn cùng cụt"
+  },
+  "group_cervical_vertebrae": {
+   "en": "Cervical vertebrae",
+   "vi": "Các đốt sống cổ"
+  },
+  "group_thoracic_vertebrae": {
+   "en": "Thoracic vertebrae",
+   "vi": "Các đốt sống ngực"
+  },
+  "group_lumbar_vertebrae": {
+   "en": "Lumbar vertebrae",
+   "vi": "Các đốt sống thắt lưng"
+  },
+  "group_sacrum_coccyx": {
+   "en": "Sacrum and coccyx",
+   "vi": "Xương cùng và xương cụt"
+  },
+  "region_all": {
+   "en": "Whole column",
+   "vi": "Cả cột sống"
+  },
+  "model_label": {
+   "en": "3D vertebral column. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom.",
+   "vi": "Cột sống 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ."
+  }
+ },
+ "vertex_data": {
+  "about": "Extra per-vertex attributes in every mesh of all three levels, computed offline so the page does no smoothing or shadow work at load time. glTF custom attributes (names start with an underscore); three.js GLTFLoader exposes them as geometry attributes '_snormal' and '_aux' (lower case). Float32, not normalized, no colour-space conversion. Same method and numbers as the skull.",
+  "_SNORMAL": {
+   "type": "VEC3 float32, unit length",
+   "meaning": "Shape normal for cel lighting: light and shadow fall in large simple shapes. Use it instead of NORMAL in the lighting term dot(N, L); keep NORMAL for outlines and rim effects.",
+   "definition": "Gaussian-weighted average of the ordinary vertex normals (NORMAL of the full level) of all neighbour vertices within radius R of the vertex, then normalised. Weight exp(-d^2 / (2 sigma^2)) with sigma = R/2; neighbours farther than R are ignored; only neighbours whose normal has a positive dot product with this vertex's own NORMAL count.",
+   "neighbour_set_bones": "full-level vertices of all parts whose bbox diagonal is 30 mm or more, together",
+   "neighbour_set_small_parts": "full-level vertices of the same part only (parts under 30 mm: )",
+   "radius_bones_mm": 10.0,
+   "radius_small_parts_mm": 3.0,
+   "sigma_fraction_of_radius": 0.5
+  },
+  "_AUX": {
+   "type": "VEC4 float32, each channel 0..1",
+   "x": {
+    "name": "fine shadow, whole column",
+    "meaning": "ambient occlusion with a short reach, all 26 parts occluding; 1 = open, 0 = fully hidden.",
+    "reach_mm": 12.0,
+    "curve": "none (raw cosine-weighted unoccluded fraction)"
+   },
+   "y": {
+    "name": "cavity shadow, whole column",
+    "meaning": "ambient occlusion with a long reach, all 26 parts occluding, then a contrast curve.",
+    "reach_mm": 200.0,
+    "curve": "y = smoothstep(0.2, 0.6, raw)",
+    "crack_closing_mm": 3.0
+   },
+   "z": {
+    "name": "border distance",
+    "meaning": "distance from the vertex to the nearest surface point of any OTHER part (full-level surfaces), clamped at 6 mm and divided by 6 mm: 0 = touching, 1 = 6 mm or more away. The vertebral column draws no lines from it (sutK 0, 3.5).",
+    "clamp_mm": 6.0
+   },
+   "w": {
+    "name": "fine shadow, part alone",
+    "meaning": "like x, but only the part itself occludes; used when a bone is shown on its own.",
+    "reach_mm": 12.0,
+    "curve": "none"
+   },
+   "method": "Cycles ambient-occlusion bake to vertices (512 samples) on each level's own surfaces; vertices inside another part (or, for w, inside their own part) take the value of their visible neighbours. Low and Medium: x, y and w refitted to Full by tools/fit_shadows_region.py."
+  },
+  "COLOR_0": "grey ambient occlusion for the fallback toon material: 0.2 + 0.8 * clamp(_AUX.x / 0.95, 0, 1)^2 (written before the refit of x)"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data). The whole column (midline, both halves real); the ghost holds faint neighbours only (ribs, both hip bones, the occipital bone). Same body frame as the skull and the leg: nothing is re-centred.",
+ "repairs": {
+  "scene_extras": "none: only one glTF scene, no scene extras; nodes carry only part_id",
+  "summary": {
+   "low": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 16,
+    "flipped_after": 0,
+    "flips": 2,
+    "moved": 3,
+    "reversed": 11,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "medium": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 14,
+    "flipped_after": 0,
+    "flips": 0,
+    "moved": 3,
+    "reversed": 11,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "full": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 21,
+    "flipped_after": 0,
+    "flips": 4,
+    "moved": 6,
+    "reversed": 10,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   }
+  }
+ },
+ "ghost": {
+  "file": "models/vertebral_column/vertebral_column_ghost.glb",
+  "mirror": "x",
+  "mirror_x": 0.0,
+  "triangles": 4965,
+  "bytes": 91296,
+  "extra_triangles": 4965
+ },
+ "landmarks": {
+  "file": "models/vertebral_column/landmarks.json",
+  "count": 327
+ }
+}

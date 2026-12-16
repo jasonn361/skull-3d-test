@@ -150,6 +150,7 @@ const CASE_MODULES = {
   landmarks: new URL( './cases_landmarks.js', import.meta.url ).href,
   relations: new URL( './cases_relations.js', import.meta.url ).href,
   spread_leg: new URL( './cases_spread_leg.js', import.meta.url ).href,
+  spread_spine: new URL( './cases_spread_spine.js', import.meta.url ).href,
   review: new URL( './cases_review.js', import.meta.url ).href,
 };
 // the numbers and lists a registry region may set under view (anything else there is ignored)
@@ -201,7 +202,8 @@ export function sectionFromRegion( region ) {
   options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
   options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
   if ( region.review ) options.review = { skip_kinds: [ ...( region.review.skip_kinds || [] ) ], skip_ids: [ ...( region.review.skip_ids || [] ) ] };
-  if ( region.ghost ) options.ghost = true;
+  // (the spine: "neighbours" = the ghost file holds the neighbouring bones as they stand, not a mirror of the region)
+  if ( region.ghost ) options.ghost = region.ghost === 'neighbours' ? 'neighbours' : true;
   // brief 07: the region's models also come packed (.mo.glb beside each .glb); ?models=plain keeps the plain ones
   if ( region.packed ) {
     options.packed = true;

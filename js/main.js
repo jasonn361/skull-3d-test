@@ -746,6 +746,10 @@ function wireSectionControls() {
     regions: REGISTRY.regions, onGo: ( region, id ) => { const entry = SECTIONS.find( ( e ) => e.id === region.id ); if ( entry ) switchSection( entry, id ); } } );
   wireLayerChips();
   $( 'ghost-row' ).hidden = ! section.ghost;
+  // the spine's ghost is its neighbouring bones: named so, and no side to choose
+  { const nb = section.ghost === 'neighbours', label = $( 'ghost-row' ).querySelector( '.menu-label' );
+    $( 'ghost-side-seg' ).hidden = nb;
+    if ( label ) { label.dataset.t = nb ? 'ghost_neighbours' : 'mirror'; label.textContent = t( label.dataset.t ); } }
   $( 'crude-row' ).hidden = $( 'depth-row' ).hidden = ! section.cardsUrl;
   // the reload button and row are wired in wireControls (07.14's own, kept at the merge)
 }

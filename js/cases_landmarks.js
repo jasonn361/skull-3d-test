@@ -35,6 +35,17 @@ const REGION_IDS = {
     covered: 'ulna.radial_notch', coveredWords: 'the covered radial notch opens its ulna alone', whole: 'arm',
     area: 'humerus.trochlea', areaWords: 'the trochlea', areaBone: 'humerus',
   },
+  // the spine (lead integration 2026-12-15): the example lumbar vertebra; a paired feature has one pin, on the right
+  vertebral_column: {
+    part: 'vertebra_l3', search: 'vertebra_l3.mammillary_process', tap: 'vertebra_l3.spinous_process', onModel: 'vertebra_l3.body',
+    away: { lateral: [], medial: [ 'vertebra_l3.mammillary_process', 'vertebra_l3.accessory_process' ] },
+    awayWords: 'the right mammillary and accessory processes from the left',
+    lists: /^(atlas|axis|vertebra_[ctl]\d+|sacrum|coccyx)$/, listsMin: 26, listsWords: 'every vertebra, the sacrum and the coccyx',
+    covered: 'atlas.facet_for_dens', coveredWords: 'the covered facet for the dens opens its atlas alone', whole: 'column', solo: true,
+    // a short vertebra with its paired features pinned on the right only: fewer names fit per view than on a long limb bone
+    namesMin: 1, namesTotal: 8, tapsMin: 4,
+    area: 'vertebra_l3.body', areaWords: 'the body of L3', areaBone: 'vertebra_l3',
+  },
 };
 let IDS = REGION_IDS.lower_limb;
 
@@ -280,6 +291,9 @@ async function checkRegions( app, feature, test, evidence ) {
   test( 'regions: the overlay of the Core set was freed', ! first?.mesh.parent );
 
   // names: the current language, never overlapping, in every view
+  // (the spine: its neighbours above and below cover a vertebra in every view, so the vertebra is shown alone here,
+  // as "Show only this part" or the spread on select do for her)
+  if ( IDS.solo ) viewer.isolate( part );
   const names = { overlaps: [], counts: {}, wrong: [] };
   for ( const view of [ 'front', 'right', 'back', 'left', 'top' ] ) {
     viewer.view( view, 0 );
@@ -299,7 +313,9 @@ async function checkRegions( app, feature, test, evidence ) {
     }
   }
   evidence.names = names;
-  test( 'regions: names are shown from the front, back and both sides, and none overlaps another in any view', [ 'front', 'right', 'back', 'left' ].every( ( view ) => names.counts[ view ] >= 3 ) && ! names.overlaps.length, names );
+  const nMin = IDS.namesMin || 3, nTotal = IDS.namesTotal || 0, four = [ 'front', 'right', 'back', 'left' ];
+  test( 'regions: names are shown from the front, back and both sides, and none overlaps another in any view', four.every( ( view ) => names.counts[ view ] >= nMin )
+    && four.reduce( ( n, view ) => n + names.counts[ view ], 0 ) >= nTotal && ! names.overlaps.length, names );
   test( 'regions: a name is the landmark name in the current language', ! names.wrong.length, names.wrong );
   const before = getLang(), other = before === 'vi' ? 'en' : 'vi';
   document.querySelector( `#lang-seg button[data-lang="${ other }"]` ).click();
@@ -334,8 +350,9 @@ async function checkRegions( app, feature, test, evidence ) {
     }
   }
   evidence.taps = { region: taps.region.length, name: taps.name.length, missed: taps.missed };
-  test( 'regions: the point under a name mark is in that landmark region (the region drawn on top there)', taps.region.length >= 9 && taps.missed.length <= 2, evidence.taps );
-  test( 'regions: a tap on a name picks its landmark', taps.name.length >= taps.region.length && taps.name.length >= 9, evidence.taps );
+  const tMin = IDS.tapsMin || 9;
+  test( 'regions: the point under a name mark is in that landmark region (the region drawn on top there)', taps.region.length >= tMin && taps.missed.length <= 2, evidence.taps );
+  test( 'regions: a tap on a name picks its landmark', taps.name.length >= taps.region.length && taps.name.length >= tMin, evidence.taps );
   viewer.view( 'right', 0 ); viewer.renderNow(); regions._placeLabels( true );
   const target = regions.labels.find( ( label ) => label.shown && label.record.id === IDS.tap ) || regions.labels.find( ( label ) => label.shown );
   const rect = viewer.canvas.getBoundingClientRect();
@@ -578,13 +595,14 @@ async function checkAttachmentAndLevels( app, feature, test, evidence ) {
     if ( viewer.level !== level ) await app.setLevel( level );
     const now = regions.overlay, m = mesh();
     const cut = now?.cuts.get( id );
-    const given = item.tris[ level ];
+    // (an area landmark carries its own triangles; a point landmark such as the spine's L3 body has only its region)
+    const given = item.tris ? item.tris[ level ] : null;
     const has = new Set( cut ? Array.from( cut.tris ) : [] );
     const total = now ? now.shown.reduce( ( sum, record ) => sum + now.cuts.get( record.id ).tris.length, 0 ) : - 1;
-    levels[ level ] = { region: cut?.tris.length, area: given.length, attached: now?.mesh.parent === m, rebuilt: now !== previous,
+    levels[ level ] = { region: cut?.tris.length, area: given ? given.length : 'point', attached: now?.mesh.parent === m, rebuilt: now !== previous,
       triangles: now ? now.mesh.geometry.getAttribute( 'position' ).count / 3 : 0, total, freed: viewer.level === startLevel && ! previous ? null : freed };
     test( 'regions: the overlay is rebuilt for ' + level + ' on that level\'s own mesh, the area keeps every triangle it was given', !! now && now.level === level
-      && now.mesh.parent === m && now !== previous && levels[ level ].triangles === total && given.every( ( tri ) => has.has( tri ) ) && feature.active === id
+      && now.mesh.parent === m && now !== previous && levels[ level ].triangles === total && ( given ? given.every( ( tri ) => has.has( tri ) ) : has.size > 0 ) && feature.active === id
       && regions.material.uniforms.uSel.value === now.index.get( id ) && mismatch().worst < 1e-7, levels[ level ] );
     previous = now;
     await until( () => !! m.geometry.boundsTree );
@@ -609,6 +627,15 @@ async function checkAttachmentAndLevels( app, feature, test, evidence ) {
     test( 'regions: a point on ' + IDS.areaWords + ' is picked as a ' + IDS.areaBone + ' landmark at ' + level, typeof hit === 'string' && hit.startsWith( IDS.areaBone + '.' ), { hit } );
   }
   if ( viewer.level !== startLevel ) await app.setLevel( startLevel );
+  if ( viewer.ghostFixed ) {
+    // the spine's ghost is its neighbouring bones as they stand: there is no side to switch
+    const at = pins.worldPoint( id ).clone();
+    const refused = viewer.setGhostSide( 'right' ) === false && viewer.setGhostSide( 'left' ) === false;
+    test( 'regions: the neighbours ghost has no side: a side switch is refused and the landmark stays where it is', refused
+      && pins.worldPoint( id ).distanceTo( at ) < 1e-9 && viewer.studySide === null && $( 'ghost-side-seg' ).hidden );
+    evidence.area = levels;
+    return;
+  }
   const originalSide = viewer.ghostSide;
   const point = pins.worldPoint( id ).clone();
   const opposite = originalSide === 'left' ? 'right' : 'left';
