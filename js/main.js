@@ -13,6 +13,7 @@ import { SECTIONS, REGISTRY, chooseSection } from './sections.js';
 import { RegionPicker, LayerChips, OtherRegions, layerOf } from './region_picker.js';
 import { loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
+import { readJson, joinManifests, allUrls } from './joined.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -229,7 +230,9 @@ async function start() {
   // when the file fails, one flat group per class is built instead (see needTree)
   const treeLoad = loadTreeFile();
   manifest = early ? await early.manifest.catch( () => null ) : null;
-  if ( ! manifest ) manifest = await fetchJson( section.manifestUrl );
+  // (a region made of other regions, brief 64: its members' lists joined)
+  if ( ! manifest ) manifest = Array.isArray( section.manifestUrl )
+    ? joinManifests( section, await Promise.all( section.manifestUrl.map( fetchJson ) ) ) : await fetchJson( section.manifestUrl );
   timings.manifest = performance.now();
   applyPalette( manifest );
   initText( manifest.ui_text, section.modelStrings );
@@ -851,7 +854,7 @@ async function endCover() {
 // slow or asked to save data: its manifest, tree, pack and Low model, with a low-priority fetch.
 const prefetch = {
   started: false, startedAt: null, fetched: [], failed: [],
-  list: ( entry ) => entry ? [ entry.manifestUrl, entry.treeUrl, entry.treeUrl ? entry.treeUrl.replace( /[^/]*$/, 'pack.json' ) : null, entry.levelUrl( 'low' ) ].filter( Boolean ) : [],
+  list: ( entry ) => entry ? [ ...allUrls( entry.manifestUrl ), ...allUrls( entry.treeUrl ), ...allUrls( entry.treeUrl ).map( ( u ) => u.replace( /[^/]*$/, 'pack.json' ) ), ...allUrls( entry.levelUrl( 'low' ) ) ].filter( Boolean ) : [],
   other: () => SECTIONS.find( ( e ) => e !== section ) || null,
   // why not (null: go ahead)
   skip: ( conn = navigator.connection, firstFrame = viewer?.firstFrameAt ) => ! firstFrame ? 'no first frame'
@@ -912,7 +915,7 @@ function syncControls() {
   ui.setPressed( 'ghost-side-seg', 'ghostSide', state.ghostSide );
   ui.setPressed( 'depth-seg', 'depth', state.depth );
   $( 'btn-crude' ).setAttribute( 'aria-pressed', String( state.crude ) );
-  $( 'section-btn' ).querySelector( '.section-name' ).textContent = t( section.labelKey );
+  $( 'section-btn' ).querySelector( '.section-name' ).textContent = t( section.titleKey || section.labelKey );
   S.titleReady = true;
   fitTitle();
   // developer read-out (dev=1): version · auto or pinned · level · triangles · moving picture size
@@ -1097,15 +1100,14 @@ let uprightInset = false;
 // out, the midline). The page works without it: every part is then its own unit.
 function loadSpreadFile() {
   if ( ! section.spreadUrl ) return Promise.resolve( null );
-  return fetch( section.spreadUrl, { cache: 'no-cache' } )
-    .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
-    .catch( () => null );
+  return readJson( section.spreadUrl ).catch( () => null );
 }
 
 function loadTreeFile() {
   if ( ! section.treeUrl ) return Promise.resolve( null );
-  return fetch( section.treeUrl, { cache: 'no-cache' } )
-    .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
+  // (a region with members: their trees one after the other, each member a group of its own)
+  return readJson( section.treeUrl )
+    .then( ( d ) => ( d && section.members ? { ...d, section: { id: section.id }, label: section.label || d.label } : d ) )
     .catch( ( e ) => { console.warn( 'parts tree not loaded:', e && e.message ); return null; } );
 }
 

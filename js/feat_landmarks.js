@@ -5,6 +5,7 @@ import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
+import { readJson, besideAll } from './joined.js';
 
 // the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
 // (brief 14: the surface anatomy families come after the surfaces; an entry may have no region yet, its card is still listed)
@@ -42,10 +43,15 @@ function kindIcon( kind, colour, extra ) {
 
 // Read this geometry in parallel with the model. Mount only after the base app
 // has loaded, so a failed optional request leaves the regular bones usable.
+// (brief 64: a list of files, a region made of other regions: their areas together)
 async function readRegions( url ) {
-  const response = await fetch( url, { cache: 'no-cache' } );
-  if ( ! response.ok ) throw new Error( 'Landmark regions HTTP ' + response.status );
-  const regions = await response.json();
+  let regions;
+  if ( Array.isArray( url ) ) regions = await readJson( url );
+  else {
+    const response = await fetch( url, { cache: 'no-cache' } );
+    if ( ! response.ok ) throw new Error( 'Landmark regions HTTP ' + response.status );
+    regions = await response.json();
+  }
   if ( regions.version !== 1 || ! regions.marks ) throw new Error( 'Invalid landmark regions' );
   return regions;
 }
@@ -53,13 +59,11 @@ async function readRegions( url ) {
 // options.level: the level the page starts with (a section with one regions file per level
 // loads that one first, and the others only when the page changes level)
 export async function prepareFeature( section, options = {} ) {
-  const response = await fetch( section.landmarksUrl, { cache: 'no-cache' } );
-  if ( ! response.ok ) throw new Error( 'Landmarks HTTP ' + response.status );
-  const data = await response.json();
+  const data = await readJson( section.landmarksUrl ).catch( ( e ) => { throw new Error( 'Landmarks: ' + e.message ); } );
   if ( data.version !== 1 || ! Array.isArray( data.landmarks ) ) throw new Error( 'Invalid landmark data' );
   // the shaded regions, beside the landmark file: one file for the three levels (the lower limb),
   // or one file per level (regions_files, the skull: only the level in use is downloaded)
-  const beside = ( name ) => section.landmarksUrl.replace( /[^/]+$/, name );
+  const beside = ( name ) => besideAll( section.landmarksUrl, name );
   const files = data.regions_files;
   if ( files && typeof files === 'object' ) {
     const level = files[ options.level ] ? options.level : files.medium ? 'medium' : Object.keys( files )[ 0 ];
@@ -71,8 +75,9 @@ export async function prepareFeature( section, options = {} ) {
   data.regions.patches = null;
   if ( data.landmarks.some( ( model ) => model.typical_area === true ) ) {
     try {
-      const response = await fetch( beside( 'typical_area_patches.json' ), { cache: 'no-cache' } );
-      const patches = response.ok ? await response.json() : null;
+      const url = beside( 'typical_area_patches.json' );
+      const response = Array.isArray( url ) ? null : await fetch( url, { cache: 'no-cache' } );
+      const patches = Array.isArray( url ) ? await readJson( url ) : response.ok ? await response.json() : null;
       if ( patches?.version === 1 && patches.marks ) data.regions.patches = patches;
     } catch { data.regions.patches = null; }   // without them a typical area keeps its plain region
   }

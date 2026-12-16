@@ -311,6 +311,7 @@ class ReviewFeature {
   }
   async fetchJson( url ) {
     if ( ! url ) return null;
+    if ( Array.isArray( url ) ) return ( await import( './joined.js' ) ).readJson( url ).catch( () => null ); // brief 64: a region with members
     const r = await fetch( url, { cache: 'no-cache' } );
     return r.ok ? r.json() : null;
   }

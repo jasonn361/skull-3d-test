@@ -1,0 +1,75 @@
+// Brief 64: a region made of other regions (content/registry.json "members"; the trunk view = the spine
+// and the ribcage). It stores nothing of its own but a small ghost file: its models, parts tree, cards,
+// facts, tips, questions, landmarks, landmark areas and spread are its members' files, read here and
+// joined in the page. A file address of such a region is a list of its members' addresses.
+//
+// The join of two JSON values: objects key by key (a key in both is joined again), lists one after the
+// other (an entry equal to one already there is not added twice: the shared views and palettes), and for
+// anything else the first member's value.
+
+function joinTwo( a, b ) {
+  if ( Array.isArray( a ) && Array.isArray( b ) ) {
+    const seen = new Set( a.map( ( x ) => JSON.stringify( x ) ) );
+    const out = a.slice();
+    for ( const x of b ) { const k = JSON.stringify( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); } }
+    return out;
+  }
+  if ( a && b && typeof a === 'object' && typeof b === 'object' && ! Array.isArray( a ) && ! Array.isArray( b ) ) {
+    const out = { ...a };
+    for ( const k of Object.keys( b ) ) out[ k ] = k in a ? joinTwo( a[ k ], b[ k ] ) : b[ k ];
+    return out;
+  }
+  return a;
+}
+
+export function joinJson( list ) {
+  const xs = list.filter( ( x ) => x != null );
+  return xs.length ? xs.reduce( joinTwo ) : null;
+}
+
+export const isJoined = ( url ) => Array.isArray( url );
+
+// One JSON file, or the join of a list of them (null when any of them cannot be read: a part of a
+// region is never shown as if it were the whole). init: fetch options.
+export async function readJson( url, init = { cache: 'no-cache' } ) {
+  if ( ! url ) return null;
+  const one = async ( u ) => {
+    const r = await fetch( u, init );
+    if ( ! r.ok ) throw new Error( u + ': HTTP ' + r.status );
+    return r.json();
+  };
+  if ( ! Array.isArray( url ) ) return one( url );
+  return joinJson( await Promise.all( url.map( one ) ) );
+}
+
+// the file beside each address of a list (a landmark file's areas)
+export const besideAll = ( url, name ) => ( Array.isArray( url ) ? url.map( ( u ) => u.replace( /[^/]+$/, name ) ) : url.replace( /[^/]+$/, name ) );
+
+// every address in a value that may be a list (the prefetch)
+export const allUrls = ( url ) => ( Array.isArray( url ) ? url : url ? [ url ] : [] );
+
+// The joined models file list (manifest.json) of a region with members: its members' parts one after
+// the other, each level a list of its members' files (the viewer loads them all and takes every part),
+// the bounds of them all, and the region's own ghost (the neighbours of the whole, not of each member).
+export function joinManifests( section, list ) {
+  const m = joinJson( list );
+  m.section = section.id;
+  m.levels = {};
+  for ( const name of Object.keys( list[ 0 ].levels || {} ) ) {
+    const ls = list.map( ( x ) => x.levels?.[ name ] );
+    if ( ls.some( ( l ) => ! l ) ) continue;
+    const sum = ( key ) => ls.reduce( ( s, l ) => s + ( l[ key ] || 0 ), 0 );
+    m.levels[ name ] = { file: ls[ 0 ].file, files: ls.map( ( l ) => l.file ), triangles: sum( 'triangles' ), vertices: sum( 'vertices' ), bytes: sum( 'bytes' ), bbox: box( ls.map( ( l ) => l.bbox ) ) };
+  }
+  m.bbox = box( list.map( ( x ) => x.bbox ) );
+  m.members = list.map( ( x, i ) => ( { id: section.members[ i ].id, parts: ( x.parts || [] ).map( ( p ) => p.id ) } ) );
+  if ( section.ghostModel ) m.ghost = { ...section.ghostModel };
+  else delete m.ghost;
+  return m;
+}
+
+function box( bs ) {
+  const ok = bs.filter( ( b ) => b?.min && b?.max );
+  if ( ! ok.length ) return undefined;
+  return { min: [ 0, 1, 2 ].map( ( i ) => Math.min( ...ok.map( ( b ) => b.min[ i ] ) ) ), max: [ 0, 1, 2 ].map( ( i ) => Math.max( ...ok.map( ( b ) => b.max[ i ] ) ) ) };
+}

@@ -1,5 +1,6 @@
 // Pass 2 checks shared by both lower-limb self-test viewports.
 import { Vector3 } from 'three';
+import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { decodeBytes, decodeRuns } from './regions.js';
 
@@ -61,6 +62,17 @@ const REGION_IDS = {
     missMax: 3,
     area: 'rib_6_r.body', areaWords: 'the body of the sixth rib', areaBone: 'rib_6_r',
   },
+  // the trunk view (brief 64): the spine and the ribcage together; the ribcage's example rib, every bone of both in the lists
+  trunk_view: {
+    part: 'rib_6_r', search: 'rib_6_r.costal_groove', tap: 'rib_6_r.angle', onModel: 'rib_6_r.tubercle',
+    away: { lateral: [], medial: [] },
+    awayWords: 'none asked on a curved rib (its faces turn with the view)',
+    lists: /^(atlas|axis|vertebra_[ctl]\d+|sacrum|coccyx|rib_\d+_[rl]|manubrium|sternum_body|xiphoid_process)$/, listsMin: 53,
+    listsWords: 'every vertebra, the sacrum, the coccyx, every rib and each part of the sternum',
+    covered: 'rib_6_r.head', coveredWords: 'the covered head of the sixth rib opens its rib alone', whole: 'trunk', solo: true,
+    namesMin: 1, namesTotal: 8, tapsMin: 4, missMax: 3,
+    area: 'rib_6_r.body', areaWords: 'the body of the sixth rib', areaBone: 'rib_6_r',
+  },
 };
 let IDS = REGION_IDS.lower_limb;
 
@@ -84,7 +96,7 @@ export async function runCases( app, { check, stage, out } ) {
   test( 'landmarks: optional lower-limb feature initialises', !! feature );
   if ( ! feature ) return;
   try {
-    const file = await fetch( app.section.landmarksUrl, { cache: 'no-cache' } ).then( ( r ) => r.json() );
+    const file = await joinedJson( app.section.landmarksUrl );
     LANDMARK_COUNT = Array.isArray( file?.landmarks ) ? file.landmarks.length : 0;
   } catch { LANDMARK_COUNT = 0; }
   test( 'landmarks: models/' + app.section.id + '/landmarks.json lists landmarks', LANDMARK_COUNT > 0, { count: LANDMARK_COUNT } );
@@ -177,7 +189,7 @@ const byIdName = ( feature, id ) => { const n = feature.byId.get( id ).card.name
 async function checkTypicalAreas( app, feature, test, evidence ) {
   const { viewer } = app, { regions } = feature;
   let file = null, questions = null;
-  try { file = await fetch( app.section.landmarksUrl, { cache: 'no-cache' } ).then( ( r ) => r.json() ); } catch { file = null; }
+  try { file = await joinedJson( app.section.landmarksUrl ); } catch { file = null; }
   const typical = ( file?.landmarks || [] ).filter( ( m ) => m.typical_area === true );
   const ev = evidence.typical = { ids: typical.map( ( m ) => m.id ) };
   if ( ! typical.length ) return;   // a section without typical areas has nothing to check here
@@ -240,7 +252,7 @@ async function checkTypicalAreas( app, feature, test, evidence ) {
   test( 'typical areas: the note shows under the selected name on the model', names.every( ( x ) => x.name ), names );
 
   // the questions: none asks for its place as if it were exact
-  try { questions = app.section.questionsUrl ? await fetch( app.section.questionsUrl, { cache: 'no-cache' } ).then( ( r ) => r.json() ) : null; } catch { questions = null; }
+  try { questions = app.section.questionsUrl ? await joinedJson( app.section.questionsUrl ) : null; } catch { questions = null; }
   const ids = new Set( typical.map( ( m ) => m.id ) );
   const placeAsked = ( q ) => q.kind === 'name_it' || q.kind === 'point_it' || ( q.kind === 'mcq' && q.template === 'identity' );
   const asked = ( questions?.questions || [] ).filter( ( q ) => ids.has( q.item ) && placeAsked( q ) ).map( ( q ) => q.id );
@@ -622,7 +634,9 @@ async function checkAttachmentAndLevels( app, feature, test, evidence ) {
     previous = now;
     await until( () => !! m.geometry.boundsTree );
     const sampleIndices = [ 0, Math.floor( cut.tris.length / 2 ), cut.tris.length - 1 ];
-    const fromFile = await sourceFaceSamples( app.manifest.levels[ level ].file, bone, sampleIndices.map( ( i ) => cut.tris[ i ] ) );
+    // (brief 64: a level of a region made of other regions is one file per member: the bone's own member's)
+    const lv = app.manifest.levels[ level ], mi = ( app.manifest.members || [] ).findIndex( ( mb ) => mb.parts.includes( bone ) );
+    const fromFile = await sourceFaceSamples( mi >= 0 && lv.files ? lv.files[ mi ] : lv.file, bone, sampleIndices.map( ( i ) => cut.tris[ i ] ) );
     const position = now.mesh.geometry.getAttribute( 'position' ).array, start = now.starts.get( id );
     const fromOverlay = sampleIndices.flatMap( ( i ) => Array.from( position.subarray( ( start + i * 3 ) * 3, ( start + i * 3 ) * 3 + 9 ) ) );
     // packed models (brief 07) keep the order but round each value by up to 0.0000077: a wrong face order differs by millimetres

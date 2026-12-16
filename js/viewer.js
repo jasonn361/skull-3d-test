@@ -651,6 +651,9 @@ export class Viewer {
 
   // Downloads a level. `early` may hold a fetch started by the inline script.
   async download( name, onProgress, early, plain ) {
+    // brief 64: a region made of other regions has one file per member at each level (joined manifest)
+    const files = this.manifest.levels[ name ].files;
+    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain );
     // brief 07: a packed region's level comes as its .mo.glb twin, unless that could not be read before
     const file = this.manifest.levels[ name ].file, packed = !! this.section.packed && ! this.meshoptOff && ! plain && packedName( file ) !== file;
     const url = packed ? packedName( file ) : file;
@@ -691,6 +694,34 @@ export class Viewer {
     }
     onProgress?.( 1 );
     return { buffer, downloadMs: performance.now() - start, bytes: buffer.byteLength, packed, url };
+  }
+
+  // every member's file of a level, at once; the progress counts the bytes of them all
+  async _downloadAll( name, files, onProgress, plain ) {
+    const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
+    const urls = files.map( ( f ) => ( packed ? packedName( f ) : f ) );
+    const expected = this.manifest.levels[ name ].bytes || 0;
+    const start = performance.now();
+    let got = 0;
+    const buffers = await Promise.all( urls.map( async ( url ) => {
+      const res = await fetch( url );
+      if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
+      if ( ! res.body?.getReader || this.opts.stream === false ) { const b = await res.arrayBuffer(); got += b.byteLength; return b; }
+      const reader = res.body.getReader(), chunks = [];
+      let n = 0;
+      for ( ;; ) {
+        const { done, value } = await reader.read();
+        if ( done ) break;
+        chunks.push( value ); n += value.length; got += value.length;
+        if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) );
+      }
+      const out = new Uint8Array( n );
+      let at = 0;
+      for ( const c of chunks ) { out.set( c, at ); at += c.length; }
+      return out.buffer;
+    } ) );
+    onProgress?.( 1 );
+    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + b.byteLength, 0 ), packed, url: urls.join( ' + ' ) };
   }
 
   // Replace the current geometry with a downloaded level. The old geometry stays
@@ -758,9 +789,11 @@ export class Viewer {
   async _parse( name, dl ) {
     const t0 = performance.now();
     this._parsing ++;
-    let gltf, failed = null;
+    const gltfs = [];
+    let failed = null;
     try {
-      gltf = await ( await loaderFor( dl.buffer ) ).parseAsync( dl.buffer, '' );
+      // (brief 64: a level of a region with members is one file per member)
+      for ( const b of dl.buffers || [ dl.buffer ] ) gltfs.push( await ( await loaderFor( b ) ).parseAsync( b, '' ) );
     } catch ( e ) { failed = e; } finally { this._parsing --; this._learnTry(); }
     if ( failed ) {
       // brief 07: a packed file that cannot be read (no decoder, no WebAssembly): the plain twin, for the rest of the visit
@@ -770,7 +803,7 @@ export class Viewer {
     }
     this.parseCount ++;
     const found = new Map();
-    gltf.scene.traverse( ( o ) => {
+    for ( const gltf of gltfs ) gltf.scene.traverse( ( o ) => {
       if ( ! o.isMesh ) return;
       const id = o.userData.part_id || o.name;
       found.set( id, o.geometry );

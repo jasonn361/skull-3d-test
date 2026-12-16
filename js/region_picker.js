@@ -114,7 +114,9 @@ export class RegionPicker {
     for ( const map of order ) {
       const r = byMap.get( map );
       if ( ! r ) continue;
-      const cls = 'rg ' + ( this.ready( r ) ? 'ready' : 'soon' ) + ( r.id === this.current ? ' cur' : '' ) + ( LINES.has( map ) ? ' line' : '' );
+      // (brief 64: a region made of other regions has no shape of its own: its members' shapes are drawn as current)
+      const cur = r.id === this.current || !! this.byId( this.current )?.members?.includes( r.id );
+      const cls = 'rg ' + ( this.ready( r ) ? 'ready' : 'soon' ) + ( cur ? ' cur' : '' ) + ( LINES.has( map ) ? ' line' : '' );
       const g = group( cls, FIGURE[ map ] );
       g.dataset.region = r.id;
       g.addEventListener( 'click', () => this.choose( r ) );
@@ -229,6 +231,8 @@ export class OtherRegions {
   // regions: the registry's regions; onGo(region, id): switch there and open that part
   constructor( { box, none, drawer, current, regions, onGo, url = 'content/index.json', limit = 8 } ) {
     Object.assign( this, { box, none, drawer, current, regions, onGo, url, limit } );
+    // the regions shown here: the current one and, for a region made of other regions (brief 64), its members
+    this.here = new Set( [ current, ...( ( regions || [] ).find( ( r ) => r.id === current )?.members || [] ) ] );
     this.entries = null;
     this.loading = null;
     this.token = 0;
@@ -241,7 +245,7 @@ export class OtherRegions {
       this.loading = fetch( this.url )
         .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
         .then( ( d ) => {
-          const ready = new Set( this.regions.filter( ( r ) => r.status === 'ready' && r.id !== this.current ).map( ( r ) => r.id ) );
+          const ready = new Set( this.regions.filter( ( r ) => r.status === 'ready' && ! this.here.has( r.id ) ).map( ( r ) => r.id ) );
           this.entries = Object.entries( d?.entities || {} )
             .filter( ( [ , e ] ) => e && e.in3d && ready.has( e.pack ) && ( e.vi || e.en ) )
             .map( ( [ id, e ], i ) => ( { id, e, i, hay: fold( [ e.vi, e.en ].filter( Boolean ).join( ' | ' ) ) } ) );
@@ -256,7 +260,7 @@ export class OtherRegions {
     const token = ++ this.token;
     const words = fold( String( text || '' ).trim().replace( /\s+/g, ' ' ) ).split( ' ' ).filter( Boolean );
     this.text = text;
-    if ( ! words.length || words.join( '' ).length < 2 || ! this.regions.some( ( r ) => r.status === 'ready' && r.id !== this.current ) ) { this.show( [] ); return; }
+    if ( ! words.length || words.join( '' ).length < 2 || ! this.regions.some( ( r ) => r.status === 'ready' && ! this.here.has( r.id ) ) ) { this.show( [] ); return; }
     if ( ! this.entries ) await this.load();
     if ( token !== this.token ) return;
     const starts = ( x ) => words.some( ( w ) => x.hay.startsWith( w ) || x.hay.includes( ' ' + w ) ) ? 0 : 1;

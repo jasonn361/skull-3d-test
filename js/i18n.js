@@ -69,12 +69,19 @@ const SECTION_TEXT = {
   ghost_neighbours: {"vi": "Xương lân cận", "en": "Neighbouring bones"},
   // brief 62 (the ribcage goes live, 2026-12-16): the vi text is a draft for the Vietnamese reader (brief 13)
   section_thorax: {"vi": "Lồng ngực", "en": "Thorax"},
+  // brief 64 (the trunk view: the spine and the ribcage together): the vi text is a draft for the Vietnamese reader (brief 13)
+  section_trunk_view: {"vi": "Thân mình (cột sống + lồng ngực)", "en": "Trunk (spine + ribcage)"},
+  // its short name on the title button (the long one does not fit there on an iPad held upright)
+  section_trunk_view_short: {"vi": "Thân mình", "en": "Trunk"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
   depth_label: {"vi": "Nội dung thẻ", "en": "Card content"},
   pictures_no_review: {"vi": "Câu hỏi và phần ôn tập hằng ngày chỉ có trong mô hình 3D.", "en": "Questions and the daily review are only in the 3D model."},
   home_region: {"vi": "Vùng chính: {region}", "en": "Main region: {region}"},
+  // brief 64 fix: the hyoid's main region (its card's "home" is "hyoid"; the tree has no region by that id).
+  // The vi text is a draft for the Vietnamese reader (brief 13).
+  region_hyoid: {"vi": "Xương móng", "en": "Hyoid bone"},
   tab_overview: {"vi": "Tổng quan", "en": "Overview"},
   tab_landmarks: {"vi": "Mốc", "en": "Landmarks"},
   tab_questions: {"vi": "Câu hỏi", "en": "Questions"},

@@ -927,7 +927,7 @@
    "group": "joints"
   },
   {
-   "name": "ribs, hip bones, occipital bone",
+   "name": "ribs, sternum, costal cartilages, hip bones, occipital bone",
    "triangles": null,
    "reason": "not studied here (their own regions); only a faint outline of them is in the ghost (3.5)",
    "group": "neighbours"
@@ -1201,7 +1201,7 @@
   "COLOR_0": "grey ambient occlusion for the fallback toon material: 0.2 + 0.8 * clamp(_AUX.x / 0.95, 0, 1)^2 (written before the refit of x)"
  },
  "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
- "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data). The whole column (midline, both halves real); the ghost holds faint neighbours only (ribs, both hip bones, the occipital bone). Same body frame as the skull and the leg: nothing is re-centred.",
+ "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data). The whole column (midline, both halves real); the ghost holds faint neighbours only (ribs, sternum and costal cartilages, both hip bones, the occipital bone; sternum and cartilages added 2026-12-16). Same body frame as the skull and the leg: nothing is re-centred.",
  "repairs": {
   "scene_extras": "none: only one glTF scene, no scene extras; nodes carry only part_id",
   "summary": {
@@ -1244,9 +1244,9 @@
   "file": "models/vertebral_column/vertebral_column_ghost.glb",
   "mirror": "x",
   "mirror_x": 0.0,
-  "triangles": 4965,
-  "bytes": 91296,
-  "extra_triangles": 4965
+  "triangles": 6584,
+  "bytes": 121508,
+  "extra_triangles": 6584
  },
  "landmarks": {
   "file": "models/vertebral_column/landmarks.json",

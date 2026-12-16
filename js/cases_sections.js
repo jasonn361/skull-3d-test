@@ -1,4 +1,5 @@
 // Shared section checks, plus the model- and content-level checks for new sections.
+import { readJson as joinedJson } from './joined.js';
 import { chooseSection, SECTIONS } from './sections.js';
 import { textIn } from './i18n.js';
 import { RULES } from './spread.js';
@@ -34,11 +35,13 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
     && chooseSection( another.id, defaultSection.id ) === another );
 
   const boot = window.__skull.sectionBoot;
+  // (brief 64: a region made of other regions asks for its members' files itself: the boot only knows it is joined)
   verify( 'section bootstrap and module paths and storage keys agree', boot?.id === section.id
     && same( boot.ids, SECTIONS.map( ( item ) => item.id ) ) && boot.defaultId === defaultSection?.id
-    && boot.manifestUrl === section.manifestUrl && boot.detailKey === section.detailKey
-    && same( boot.guardKeys, section.guardKeys ) && [ 'low', 'medium', 'full' ].every( ( level ) =>
-      boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level ) )
+    && ( section.members ? boot.joined === true && Array.isArray( section.manifestUrl ) && section.manifestUrl.length === section.members.length
+      : ! boot.joined && boot.manifestUrl === section.manifestUrl && [ 'low', 'medium', 'full' ].every( ( level ) =>
+      boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level ) ) )
+    && boot.detailKey === section.detailKey && same( boot.guardKeys, section.guardKeys )
     // the registry's names (content/registry.json, in the boot) are the page's own names of each section
     && SECTIONS.every( ( item ) => [ 'vi', 'en' ].every( ( l ) => item.label?.[ l ] === textIn( item.labelKey, l ) ) ), boot );
 
@@ -57,7 +60,7 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
     const row = Math.max( ...boxes.map( ( rect ) => rect.top ) ) < Math.min( ...boxes.map( ( rect ) => rect.bottom ) );
     const noOverlap = boxes.slice( 1 ).every( ( rect, i ) => boxes[ i ].right <= rect.left + 0.5 );
     const title = $( 'section-btn' );
-    const label = textIn( section.labelKey, value );
+    const label = textIn( section.titleKey || section.labelKey, value ); // (brief 64: a long name has a short one on the button)
     result.layouts[ value ] = { fits, row, noOverlap, width: W, overflow: bar.scrollWidth - bar.clientWidth };
     verify( 'section top bar fits (' + value + ')', fits && ( W < 810 || ( row && noOverlap ) ) && bar.scrollWidth <= bar.clientWidth + 1, result.layouts[ value ] );
     verify( 'section title identifies the current section (' + value + ')', !! title && title.textContent.includes( label ) );
@@ -178,6 +181,7 @@ function runDisplayCases( app, id, verify ) {
 }
 
 async function readJson( url ) {
+  if ( Array.isArray( url ) ) return joinedJson( url, {} ); // brief 64: a region made of other regions
   const response = await fetch( url );
   if ( ! response.ok ) throw new Error( 'HTTP ' + response.status + ' for ' + url );
   return response.json();

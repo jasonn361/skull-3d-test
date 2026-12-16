@@ -357,19 +357,28 @@ class RelationsFeature {
   regionsLine( part ) {
     const card = this.card?.content?.cardForPart( part.id, this.card.groups );
     if ( ! card?.home ) return null;
-    const line = element( 'p', 'rel-regions' );
-    line.dataset.home = card.home;
-    line.dataset.also = ( card.also || [] ).join( ' ' );
-    // a region's name: the page's own word, else the region card's name (the skull's cranial, facial, teeth)
+    // a region's name: the page's own word, else the parts tree's region name (the spine's vertebrae,
+    // the ribcage's thoracic cage, the arm's regions), else the region card's name (the skull's cranial,
+    // facial, teeth). Never the raw id: a region with no name is left out (brief 64 fix).
     const regionName = ( id ) => {
       const key = 'region_' + id, word = t( key );
       if ( word !== key ) return word;
-      const names = this.card.content.cards.get( id )?.names;
-      return names?.[ getLang() ] || names?.en || id;
+      let names = null;
+      try { names = this.app.tree?.ui?.groups?.get( id )?.names || null; } catch { names = null; }
+      names = names || this.card.content.cards.get( id )?.names || null;
+      const name = names?.[ getLang() ] || names?.en || '';
+      return name && name !== id ? name : null;
     };
-    line.append( element( 'span', 'rel-region-home', fill( t( 'home_region' ), { region: regionName( card.home ) } ) ) );
+    const home = regionName( card.home );
+    if ( ! home ) return null;
+    const line = element( 'p', 'rel-regions' );
+    line.dataset.home = card.home;
+    line.dataset.also = ( card.also || [] ).join( ' ' );
+    line.append( element( 'span', 'rel-region-home', fill( t( 'home_region' ), { region: home } ) ) );
     for ( const id of card.also || [] ) {
-      const chip = element( 'span', 'rel-region', '+ ' + regionName( id ) );
+      const name = regionName( id );
+      if ( ! name ) continue;
+      const chip = element( 'span', 'rel-region', '+ ' + name );
       chip.dataset.region = id;
       line.append( ' ', chip );
     }

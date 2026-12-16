@@ -82,6 +82,17 @@ const RV_IDS = {
     minCount: 80, lmNamed: false, allsMin: 1,
     kinds: [ 'name_it', 'point_it', 'choose_all' ],
   },
+  // the trunk view (brief 64): the spine's and the ribcage's questions together (the union of both files)
+  // (the targets are landmarks no bone of either member covers: with the column in place the tubercle of a rib lies
+  // against its vertebra's transverse process, so the review rightly asks it on its rib alone; the spine's landmark
+  // has the name question the ribcage's do not have yet; the ribcage alone makes "choose all": one)
+  trunk_view: {
+    bone: 'sacrum', lm: 'sacrum.promontory', lmWords: 'the promontory', sel: 'sternum_body', hide: 'xiphoid_process',
+    targets: [ [ 'sacrum', 'sacrum.apex' ], [ 'atlas', 'atlas.facet_for_dens' ], [ 'rib_1', 'rib_1.scalene_tubercle' ] ],
+    covered: 'atlas.facet_for_dens', coveredWords: 'the facet for the dens (covered by the dens of the axis)', tapWords: 'one on the sacrum, one covered, one on a rib',
+    named: null, allsMin: 1,
+    kinds: [ 'mcq', 'name_it', 'point_it', 'true_false', 'choose_all' ],
+  },
 };
 // a model part of a content bone: the bone itself (a midline part such as a vertebra) or its side twin (femur_r)
 const ofBone = ( id, bone ) => id === bone || id.startsWith( bone + '_' );

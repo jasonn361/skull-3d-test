@@ -2,6 +2,7 @@
 // without a pack (content/packs.json) must show no trace of the tab; one with a pack is walked
 // through its own data, so a new pack is tested with no change here.
 import { getLang, t, textIn } from './i18n.js';
+import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
 import { RELATION_COLOURS } from './feat_relations.js';
 
@@ -74,9 +75,9 @@ export async function runCases( app, { check, stage, out } ) {
     // ---- brief 57: nothing from a disputed fact is shown, and no "Sources differ" badge ----
     stage( 'relations: disputed facts hidden' );
     {
-      const base = ( app.section.factsUrl || '' ).replace( /facts\.json$/, '' );
-      const factsDoc = await fetch( base + 'facts.json' ).then( ( r ) => r.json() );
-      const relsDoc = await fetch( base + 'relations.json' ).then( ( r ) => r.json() );
+      const fu = app.section.factsUrl || '', bases = ( Array.isArray( fu ) ? fu : [ fu ] ).map( ( u ) => u.replace( /facts\.json$/, '' ) );
+      const factsDoc = await joinedJson( bases.map( ( b ) => b + 'facts.json' ) );
+      const relsDoc = await joinedJson( bases.map( ( b ) => b + 'relations.json' ) );
       const disputed = factsDoc.facts.filter( ( f ) => f.status === 'disputed' );
       const dIds = new Set( disputed.map( ( f ) => f.id ) );
       const banned = disputed.flatMap( ( f ) => [ f.text?.vi, f.text?.en ] ).filter( Boolean );
@@ -125,7 +126,7 @@ export async function runCases( app, { check, stage, out } ) {
       // questions: the stored file (when there is one) holds none, and the engine shows only cross-checked facts
       const qUrl = app.section.questionsUrl;
       if ( qUrl ) {
-        const qs = await fetch( qUrl ).then( ( r ) => r.json() );
+        const qs = await joinedJson( qUrl );
         const bad = ( qs.questions || [] ).filter( ( q ) => [ q.fact, ...( q.facts || [] ), ...Object.values( q.why || {} ) ].some( ( id ) => dIds.has( id ) ) );
         test( 'disputed: no stored question rests on a disputed fact', bad.length === 0, bad.slice( 0, 4 ).map( ( q ) => q.id ) );
       }
@@ -289,6 +290,36 @@ export async function runCases( app, { check, stage, out } ) {
       const line = panel.querySelector( '.rel-regions' );
       test( 'relations: the humerus says its main region and that it takes part in the shoulder',
         line?.dataset.home === 'arm' && line.dataset.also === 'shoulder' && line.querySelectorAll( '.rel-region' ).length === 1, { home: line?.dataset.home, also: line?.dataset.also } );
+    }
+    // brief 64 fix: the main-region line names the region in the page's language and never shows a
+    // raw id ("vertebrae", "thoracic_cage"): one part for every distinct home of the cards, in vi and en
+    {
+      const content = feature.card?.content, groups = feature.card?.groups;
+      const byHome = new Map();
+      for ( const part of viewer.parts.keys() ) {
+        if ( viewer.parts.get( part )?.missing ) continue;
+        const card = content?.cardForPart( contentPartId( part ), groups );
+        if ( card?.home && ! byHome.has( card.home ) ) byHome.set( card.home, { part, also: card.also || [] } );
+      }
+      const ids = new Set( [ ...byHome.keys() ] );
+      for ( const { also } of byHome.values() ) for ( const id of also ) ids.add( id );
+      const idLike = ( text ) => /[a-z0-9]+_[a-z0-9_]+/.test( text ) || [ ...ids ].some( ( id ) => new RegExp( '(^|[^\\p{L}])' + id + '($|[^\\p{L}])', 'u' ).test( text ) );
+      const bad = [], seen = [];
+      for ( const lang of [ 'vi', 'en' ] ) {
+        setLanguage( lang );
+        for ( const [ home, { part } ] of byHome ) {
+          await show( part );
+          const line = panel.querySelector( '.rel-regions' );
+          const texts = line ? [ line.querySelector( '.rel-region-home' )?.textContent || '', ...all( line, '.rel-region' ).map( ( chip ) => chip.textContent ) ] : [];
+          const word = ( texts[ 0 ] || '' ).replace( /^[^:]*:\s*/, '' );
+          seen.push( lang + ' ' + home + ': ' + ( texts[ 0 ] || '(hidden)' ) );
+          if ( ! line ) bad.push( lang + ' ' + home + ': no main-region line' );
+          else if ( ! word.trim() || texts.some( idLike ) ) bad.push( lang + ' ' + home + ': ' + texts.join( ' | ' ) );
+        }
+      }
+      setLanguage( original.lang );
+      evidence.homeRegions = seen;
+      test( 'relations: the main-region line names every home region in vi and en, with no raw id', byHome.size > 0 && ! bad.length, { bad: bad.slice( 0, 8 ), homes: [ ...byHome.keys() ] } );
     }
 
     // ---- a row: it opens its sentence and lights its place ----

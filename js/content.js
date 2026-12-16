@@ -1,12 +1,15 @@
 import { getLang } from './i18n.js';
+import { readJson } from './joined.js';
 
 // A row, fact or tip with a langs list is shown only on a page in one of those languages (none = both).
 export const langOk = ( row, lang = getLang() ) => ! row?.langs || ! lang || row.langs.includes( lang );
 
 // Optional section content is loaded after the model's first frame.
+// (a list of addresses: a region made of other regions, brief 64; its members' files joined)
 async function read( url ) {
   if ( ! url ) return null;
   try {
+    if ( Array.isArray( url ) ) return await readJson( url );
     const response = await fetch( url, { cache: 'no-cache' } );
     return response.ok ? await response.json() : null;
   } catch { return null; }
@@ -453,6 +456,7 @@ export class RelationIndex {
 // (or a file is missing): the page then works as before.
 export async function loadRelations( section, { content = null, parts = [] } = {} ) {
   const packs = await read( section.packsUrl || 'content/packs.json' );
+  if ( section.members ) return loadJoinedRelations( section, packs, { content, parts } );
   const entry = packs?.packs?.find( ( pack ) => pack.id === section.id );
   if ( ! entry?.url ) return null;
   const base = entry.url.replace( /[^/]+$/, '' );
@@ -470,5 +474,36 @@ export async function loadRelations( section, { content = null, parts = [] } = {
     tips: content?.tips || tips?.parts || {}, parts, packId: pack.id } );
   index.sources = content?.sources || indexById( sources?.sources );
   index.pack = pack;
+  return index;
+}
+
+// Brief 64: a region made of other regions has its members' relations together. An entity one pack
+// names as another pack's (external: true, the ribcage's costovertebral joints owned by the spine)
+// yields to that pack's own row; rows are listed once. Its card content is always its own (joined).
+async function loadJoinedRelations( section, packs, { content, parts } ) {
+  const rows = { entities: [], relations: [] };
+  let first = null;
+  for ( const member of section.members ) {
+    const entry = packs?.packs?.find( ( pack ) => pack.id === member.id );
+    if ( ! entry?.url ) continue;
+    const pack = await read( entry.url );
+    if ( ! pack?.files?.relations || pack.features?.relations !== true ) continue;
+    const base = entry.url.replace( /[^/]+$/, '' );
+    const [ entities, relations ] = await Promise.all( [ pack.files.entities ? read( base + pack.files.entities ) : null, read( base + pack.files.relations ) ] );
+    first = first || pack;
+    rows.entities.push( ...( entities?.entities || [] ) );
+    rows.relations.push( ...( relations?.relations || [] ) );
+  }
+  const types = await read( section.relationTypesUrl || 'content/relation_types.json' );
+  if ( ! first || ! types ) return null;
+  const own = new Set( rows.entities.filter( ( e ) => e.external !== true ).map( ( e ) => e.id ) );
+  const seen = new Set();
+  const entities = { entities: rows.entities.filter( ( e ) => ! ( e.external === true && own.has( e.id ) ) && ! seen.has( e.id ) && seen.add( e.id ) ) };
+  const rseen = new Set();
+  const relations = { relations: rows.relations.filter( ( r ) => ! rseen.has( r.id ) && rseen.add( r.id ) ) };
+  const index = new RelationIndex( { types, entities, relations, cards: content?.cards, facts: content?.facts || new Map(),
+    tips: content?.tips || {}, parts, packId: section.id } );
+  index.sources = content?.sources || new Map();
+  index.pack = { ...first, id: section.id, section: section.id, label: section.label };
   return index;
 }

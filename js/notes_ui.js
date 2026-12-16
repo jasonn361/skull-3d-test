@@ -6,7 +6,7 @@ import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
 import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
 import { compareHlc } from './review.js';
-import { SECTIONS } from './sections.js';
+import { SECTIONS, homeOf, holds } from './sections.js';
 import { fold } from './tree.js';
 import { t, fill, nameOf, getLang } from './i18n.js';
 import { notice } from './ui.js';
@@ -148,7 +148,8 @@ class NotesFeature {
     return true;
   }
   partInfo( part ) {
-    return { id: part.id, name: { vi: part.vi || part.en || part.id, en: part.en || part.vi || part.id }, sec: this.app.section.id };
+    // (brief 64: in a region made of other regions a note belongs to the part's own region, as if made there)
+    return { id: part.id, name: { vi: part.vi || part.en || part.id, en: part.en || part.vi || part.id }, sec: homeOf( this.app.section, part.id, this.app.manifest ) };
   }
 
   // ---- the Notes tab ----
@@ -746,7 +747,7 @@ class NotesFeature {
   async neighbours( cur ) {
     if ( cur.retired ) return null;
     const trees = await this.trees();
-    const here = this.app.section.id;
+    const here = homeOf( this.app.section, cur.part, this.app.manifest );
     const also = cur.stored ? null : { id: cur.id, part: cur.part, sec: cur.sec || here, name: cur.name, created: null, order: typeof cur.order === 'number' ? cur.order : null };
     const { flat } = notesOrder( trees, this.notes.list(), this.renames, also );
     const i = flat.findIndex( ( e ) => e.id === cur.id );
@@ -755,7 +756,7 @@ class NotesFeature {
     const target = ( e ) => {
       if ( ! e ) return null;
       // the names of a part of this region as its card has them; else as the page keeps them
-      const mp = e.sec === here ? this.app.manifest.parts.find( ( x ) => x.id === e.part ) : null;
+      const mp = holds( this.app.section, e.sec ) ? this.app.manifest.parts.find( ( x ) => x.id === e.part ) : null;
       const name = mp ? { vi: mp.vi || mp.en || mp.id, en: mp.en || mp.vi || mp.id } : e.name || { vi: e.part, en: e.part };
       return { page: e.id, part: e.part, sec: e.sec, labelKey: e.labelKey, i: e.i, n: e.n, name,
         kind: e.sec !== me.sec ? 'region' : e.part !== me.part ? 'part' : 'page' };
@@ -767,7 +768,7 @@ class NotesFeature {
   // the page opens there once its notes are read (the address's notes=)
   // brief 48 (extra.book): a turn of the book, the page opens where it lies (extra.startView)
   async goTo( tg, dir, extra ) {
-    if ( tg.sec !== this.app.section.id ) {
+    if ( ! holds( this.app.section, tg.sec ) ) {
       const entry = SECTIONS.find( ( s ) => s.id === tg.sec );
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
       return null;
@@ -834,7 +835,8 @@ class NotesFeature {
   async trees() {
     if ( this.treeData ) return this.treeData;
     const out = [];
-    for ( const section of SECTIONS ) {
+    // (a region made of other regions has no notes of its own: its members' are theirs)
+    for ( const section of SECTIONS.filter( ( s ) => ! s.members ) ) {
       let data = null;
       try {
         if ( section.treeUrl ) { const r = await fetch( section.treeUrl, { cache: 'no-cache' } ); if ( r.ok ) data = await r.json(); }
@@ -935,7 +937,7 @@ class NotesFeature {
     if ( st.notSaved ) fail.push( t( 'notes_not_saved' ) );
     if ( fail.length ) { const f = el( 'div', 'notes-fail' ); f.append( ...fail.map( ( s ) => el( 'p', null, s ) ) ); out.push( f ); }
     for ( const { tree: tr, groups } of sections ) {
-      const here = tr.id === this.app.section.id;
+      const here = holds( this.app.section, tr.id );
       const rows = [];
       for ( const g of groups ) {
         // (a part with notes whose tree could not be read stays under its own section, with no heading)
@@ -1048,7 +1050,7 @@ class NotesFeature {
     return box;
   }
   goToPart( id, sectionId ) {
-    if ( sectionId === this.app.section.id ) {
+    if ( holds( this.app.section, sectionId ) ) {
       this.closeMyNotes();
       if ( this.viewer.parts.has( id ) ) {
         this.app.pickFromList( id );

@@ -52,7 +52,9 @@ export async function runCases( app, { check, stage, out } ) {
       small: rows.filter( ( r ) => ! tall( r ) ).map( ( r ) => r.dataset.region ), title: panel.querySelector( '.picker-title' )?.textContent };
     test( 'the title button opens the picker: every registry region as a row (44 px or more), grouped, the current one marked, a figure shape for each',
       visible( panel ) && f.open.expanded === 'true' && JSON.stringify( [ ...f.open.rows ].sort() ) === JSON.stringify( regions.map( ( r ) => r.id ).sort() )
-      && f.open.cur === section.id && curShape?.dataset.region === section.id && f.open.small.length === 0
+      // (brief 64: a region made of other regions has no shape of its own: its members' shapes are marked current)
+      && f.open.cur === section.id && ( section.members ? section.members.every( ( m ) => panel.querySelector( `.picker-svg g.cur[data-region="${ m.id }"]` ) )
+        && panel.querySelectorAll( '.picker-svg g.cur' ).length === section.members.length : curShape?.dataset.region === section.id ) && f.open.small.length === 0
       && regions.every( ( r ) => ! r.map || f.open.shapes.includes( r.id ) )
       && f.open.groups.length === ( REGISTRY.groups || [] ).length && f.open.title === t( 'picker_title' )
       && ready.every( ( r ) => ! panel.querySelector( `.picker-row[data-region="${ r.id }"]` ).classList.contains( 'soon' ) )

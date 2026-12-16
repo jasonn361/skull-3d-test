@@ -152,6 +152,7 @@ const CASE_MODULES = {
   spread_leg: new URL( './cases_spread_leg.js', import.meta.url ).href,
   spread_spine: new URL( './cases_spread_spine.js', import.meta.url ).href,
   spread_thorax: new URL( './cases_spread_thorax.js', import.meta.url ).href,
+  spread_trunk: new URL( './cases_spread_trunk.js', import.meta.url ).href,
   review: new URL( './cases_review.js', import.meta.url ).href,
 };
 // the numbers and lists a registry region may set under view (anything else there is ignored)
@@ -189,7 +190,9 @@ export const plainModels = () => typeof location !== 'undefined' && new URLSearc
 export const packedName = ( url ) => ( plainModels() ? url : url.replace( /\.glb$/, '.mo.glb' ) );
 
 // One region of content/registry.json as a section: the rule paths unless the region names its own.
-export function sectionFromRegion( region ) {
+// regions: the registry's regions (a region with members finds them there).
+export function sectionFromRegion( region, regions = REGISTRY.regions ) {
+  if ( Array.isArray( region.members ) && region.members.length ) return joinedSection( region, regions );
   const id = region.id, content = `content/${ id }/`;
   const options = { ...( PROFILES[ region.profile ] || {} ) };
   const read = region.read || [];
@@ -223,10 +226,46 @@ export function sectionFromRegion( region ) {
   return section;
 }
 
+// Brief 64: a region made of other ready regions (registry "members": the trunk view = the spine and the
+// ribcage). Every file address is the list of its members' addresses (js/joined.js joins them in the page);
+// its own is only its ghost (ghost_model: the neighbours of the whole, so nothing is drawn twice). Its
+// features, cases, view and review come from its own registry entry, as any region's.
+function joinedSection( region, regions ) {
+  const members = region.members.map( ( id ) => regions.find( ( r ) => r.id === id && r.status === 'ready' && ! r.members ) )
+    .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
+  const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
+  const options = { members };
+  options.manifestUrl = members.map( ( s ) => s.manifestUrl );
+  options.levelUrl = ( level ) => members.map( ( s ) => s.levelUrl( level ) );
+  for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );
+  options.sourcesUrl = 'content/sources.json';
+  options.packed = members.every( ( s ) => s.packed );
+  options.features = [ ...( region.features || [] ) ];
+  options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
+  options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
+  if ( region.review ) options.review = { skip_kinds: [ ...( region.review.skip_kinds || [] ) ], skip_ids: [ ...( region.review.skip_ids || [] ) ] };
+  if ( region.ghost_model?.file ) { options.ghost = 'neighbours'; options.ghostModel = { mirror: 'x', mirror_x: 0, ...region.ghost_model }; }
+  if ( Array.isArray( region.layers ) && region.layers.length ) options.layers = [ ...region.layers ];
+  for ( const key of VIEW_KEYS ) if ( region.view && key in region.view ) options[ key ] = region.view[ key ];
+  const section = createSection( region.id, options );
+  section.status = region.status;
+  section.label = region.label;
+  section.titleKey = section.labelKey + '_short'; // the title button's short name (js/i18n.js)
+  return section;
+}
+
+// the region a part of a section belongs to (a member's id in a region with members; the manifest's
+// joined members list says which); and whether a section shows a region's parts (itself or a member)
+export function homeOf( section, partId, manifest ) {
+  for ( const m of manifest?.members || [] ) if ( m.parts.includes( partId ) ) return m.id;
+  return section.id;
+}
+export const holds = ( section, id ) => id === section.id || ( section.members || [] ).some( ( m ) => m.id === id );
+
 // The registry as the boot script in index.html read it (the block tools/make_registry_block.py writes).
 export const REGISTRY = ( typeof window !== 'undefined' && window.__skull?.registry ) || { regions: [] };
 
-export const SECTIONS = REGISTRY.regions.filter( ( region ) => region.status === 'ready' ).map( sectionFromRegion );
+export const SECTIONS = REGISTRY.regions.filter( ( region ) => region.status === 'ready' ).map( ( region ) => sectionFromRegion( region ) );
 
 // The skull: the registry's when the page has one, else its profile alone (the device test page).
 export const SKULL = SECTIONS.find( ( section ) => section.id === 'skull' ) || createSection( 'skull', { ...SKULL_PROFILE, default: true } );

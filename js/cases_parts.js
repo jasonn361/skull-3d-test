@@ -2,6 +2,7 @@
 // must hold", 1 to 13): one tree schema, one row form, the three drawing rules, the intro lines,
 // the search and its extra words, what is open at first, the eyes of groups.
 import { PartsTree, checkTree, fallbackTree, fold, LAYER_ORDER } from './tree.js';
+import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { getLang, nameOf } from './i18n.js';
 
 const $ = ( id ) => document.getElementById( id );
@@ -54,6 +55,16 @@ const WANT = {
     notDrawn: [], loose: null, taps: [ 'rib_6_r', 'sternum_body', 'cartilage.costal_3_l' ],
     chips: {},
   },
+  // the trunk view (brief 64): the spine's two regions, then the ribcage's, each as in its own section
+  trunk_view: {
+    parts: 73, top: [ 'vertebrae', 'sacrum_coccyx', 'thoracic_cage' ],
+    counts: { vertebrae: '24', sacrum_coccyx: '2', cervical_vertebrae: '7', thoracic_vertebrae: '12', lumbar_vertebrae: '5',
+      thoracic_cage: '47', ribs_true: '14', ribs: '24', sternum: '3', ribs_false: '6', ribs_floating: '4', costal_cartilages: '20' },
+    hide: { part: 'vertebra_c4', group: 'cervical_vertebrae', count: '6/7' },
+    notDrawn: [], loose: null, taps: [ 'vertebra_l3', 'rib_6_r', 'sternum_body' ],
+    openMin: 2, eyesBack: 6, // after a search is cleared the first region is open again: the three regions' eyes and its three groups'
+    chips: {},
+  },
 };
 
 export async function runPartsCases( app, { check, stage, out } ) {
@@ -68,7 +79,8 @@ export async function runPartsCases( app, { check, stage, out } ) {
   const test = ( name, ok, detail ) => check( 'parts panel: ' + name, !! ok, detail === undefined ? undefined : typeof detail === 'string' ? detail : J( detail ) );
   if ( ! section.treeUrl ) { test( 'a section without a tree file shows one region per class', ui.data.fallback === true ); return; }
   if ( ! want ) { test( 'the section has its list of expected rows in cases_parts.js', false, section.id ); return; }
-  const raw = await ( await fetch( section.treeUrl, { cache: 'no-cache' } ) ).json();
+  const raw0 = await joinedJson( section.treeUrl );
+  const raw = section.members ? { ...raw0, section: { id: section.id }, label: section.label || raw0.label } : raw0;
   const layers = ( await ( await fetch( 'content/layers.json', { cache: 'no-cache' } ) ).json() ).layers;
   const ids = manifest.parts.map( ( p ) => p.id );
   const search = ( text ) => { field.value = text; field.dispatchEvent( new Event( 'input', { bubbles: true } ) ); };
@@ -366,6 +378,14 @@ export async function runPartsCases( app, { check, stage, out } ) {
         f.search = { placeholders, truc: res.truc, atlas: res.atlas, t8: res.t8, five: res.five, cung: res.cung };
         ok = ok && J( res.truc ) === J( [ 'axis' ] ) && J( res.atlas ) === J( [ 'atlas' ] ) && J( res.t8 ) === J( [ 'vertebra_t8' ] )
           && same( res.five, [ 'vertebra_c5', 'vertebra_t5', 'vertebra_l5' ] ) && res.cung.includes( 'sacrum' ) && res.cung.every( ( id ) => [ 'sacrum', 'coccyx' ].includes( id ) ); // (the coccyx may come too: its search words name the sacrum)
+      } else if ( section.id === 'trunk_view' ) {
+        // the trunk view (brief 64): the spine's and the ribcage's searches in one list
+        q( 't8', 't8' );
+        q( 'kiem', 'mom mui kiem' );
+        q( 'six', '6' );
+        f.search = { placeholders, t8: res.t8, kiem: res.kiem, six: res.six };
+        ok = ok && J( res.t8 ) === J( [ 'vertebra_t8' ] ) && J( res.kiem ) === J( [ 'xiphoid_process' ] )
+          && same( res.six, [ 'vertebra_c6', 'vertebra_t6', 'rib_6_r', 'rib_6_l', 'cartilage.costal_6_r', 'cartilage.costal_6_l' ] );
       } else if ( section.id === 'thorax' ) {
         // the ribcage (brief 62): a name without tone marks, an English name, a number on the chips (both sides)
         q( 'kiem', 'mom mui kiem' );
