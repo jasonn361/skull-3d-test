@@ -12,6 +12,12 @@ import { ReviewModel } from './review_model.js';
 import { Sequence } from './questions.js';
 import { schedule } from './review.js';
 import { EXAM_COUNTS, SECONDS_PER_QUESTION, clock, examBlock, examHead, examResult, pickExam } from './exam.js';
+import { DASH_KINDS, activity, addHistory, focusOf, makeStats, overview, packTest, progressTree, readHistory, weakItems, wrongItems } from './dash.js';
+import { activityBars, answerReview, dashNav, topIn, historyList, itemList, kindChips, legend, progressTree as treeView, section, seg, tiles, tool } from './dash_ui.js';
+
+// a quick quiz: this many questions, untimed
+const QUICK_N = 10;
+const HISTORY_KEY = ( section ) => section.id + '.tests';
 
 // the asked landmark in one strong colour, clear on the light bone whatever its own palette colour
 const ASKED_COLOUR = '#ff5a1f';
@@ -75,8 +81,10 @@ class ReviewFeature {
       const d = JSON.parse( localStorage.getItem( SETTINGS_KEY( this.section ) ) || 'null' );
       return { mode: d && d.mode === 'detail' ? 'detail' : 'names', landmarks: d && d.landmarks === 'all' ? 'all' : 'core', typeName: !! ( d && d.typeName === true ),
         examCount: d && EXAM_COUNTS.includes( d.examCount ) ? d.examCount : EXAM_COUNTS[ 0 ],
-        focus: d && typeof d.focus === 'string' ? d.focus : null };
-    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ], focus: null }; }
+        focus: d && typeof d.focus === 'string' ? d.focus : null,
+        kinds: d && Array.isArray( d.kinds ) && d.kinds.some( ( k ) => DASH_KINDS.includes( k ) ) ? DASH_KINDS.filter( ( k ) => d.kinds.includes( k ) ) : DASH_KINDS.slice(),
+        timed: ! ( d && d.timed === false ) };
+    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ], focus: null, kinds: DASH_KINDS.slice(), timed: true }; }
   }
   writeSettings() {
     try { localStorage.setItem( SETTINGS_KEY( this.section ), JSON.stringify( this.saved ) ); } catch ( e ) { /* private mode: the switch still works this visit */ }
@@ -127,6 +135,52 @@ class ReviewFeature {
     // (no count after its label: with five tabs the row must fit the 337 px card at 1080x810)
     this.card.addTab( 'questions', 'tab_questions', ( panel, context ) => this.renderTab( panel, context ) );
     document.addEventListener( 'visibilitychange', () => { if ( document.visibilityState === 'visible' ) this.refreshDot(); } );
+    // the model keeps the free 2/3 beside (or above) the panel: its size and place set the insets
+    if ( typeof ResizeObserver === 'function' ) {
+      let last = '';
+      new ResizeObserver( () => {
+        if ( ! this.open ) return;
+        const r = this.panel.getBoundingClientRect(), key = Math.round( r.width ) + 'x' + Math.round( r.height ) + '@' + Math.round( r.top );
+        if ( key !== last ) { last = key; this.host.layout?.( true, true ); }
+      } ).observe( this.panel );
+    }
+    // "Ôn phần này" on the part's card: the review opens on that part (coordinator's suggestion,
+    // in the dashboard ask of 2026-12-15)
+    const rp = this.partButton = btn( t( 'dash_card_review' ), 'card-review-part', () => this.reviewPart() );
+    rp.id = 'card-review-part';
+    rp.hidden = true;
+    rp.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg>' );
+    const title = document.querySelector( '#card .card-title' );
+    if ( title ) {
+      title.append( rp );
+      const name = document.getElementById( 'card-name' );
+      if ( name ) new MutationObserver( () => this.syncPartButton() ).observe( name, { childList: true, characterData: true, subtree: true } );
+      this.viewer.on( 'select', () => this.syncPartButton() );
+    }
+  }
+
+  // the study part of the open card (a bone, its group, or a landmark's bone), or null
+  cardFocus() {
+    if ( ! this.engine ) return null;
+    const id = this.card.group || this.cardId( this.card.context );
+    return focusOf( this.engine, id );
+  }
+  syncPartButton() {
+    const b = this.partButton;
+    if ( ! b ) return;
+    const want = !! this.cardFocus() && ! this.open;
+    if ( b.hidden === ! want ) return;
+    b.hidden = ! want;
+    if ( want ) b.lastChild.textContent = t( 'dash_card_review' );
+  }
+  reviewPart() {
+    const f = this.cardFocus();
+    if ( ! f ) return;
+    this.saved.focus = f;
+    this.writeSettings();
+    if ( ! this.open ) this.openPanel(); else this.renderStart();
+    // the part's questions start at once (his word 2026-12-16: picking a part should let her review it)
+    this.beginStudy( f );
   }
 
   // after the first frame: the questions, the content, the store
@@ -153,6 +207,7 @@ class ReviewFeature {
       this.host.layout?.( false, false );
       // a part selected before the questions were ready gets its Questions tab and count now
       if ( this.viewer.selected ) this.host.refreshCard?.();
+      this.syncPartButton();
       this.refreshDot();
       return true;
     } catch ( e ) {
@@ -217,6 +272,8 @@ class ReviewFeature {
     this.seq = null;
     focusNext = true;
     this.renderStart();
+    this.syncPartButton();
+    this.host.layout?.( true, true );
     // kept events are written and another tab's answers read; the page never waits for it (note 6)
     this.store.flush().then( () => { if ( this.open && ! this.seq && ! this.result ) this.renderStart(); this.refreshDot(); }, () => {} );
   }
@@ -228,50 +285,177 @@ class ReviewFeature {
     this.result = null;
     this.seq = null;
     this.panel.hidden = true;
-    document.body.classList.remove( 'reviewing' );
+    document.body.classList.remove( 'reviewing', 'rv-asking' );
+    this.areview = null;
+    this.shownView = null;
     this.button.setAttribute( 'aria-expanded', 'false' );
     this.unmark();
     // hidden parts, the spread, the camera and the selection as they were
     this.model.restore();
+    this.host.layout?.( true, false );
+    this.syncPartButton();
     clearTimeout( this.storageTimer );
     this.refreshDot();
     this.button.focus( { preventScroll: true } );
   }
 
+  // The dashboard (his ask, 2026-12-15): one page with a jump bar. Today (tiles, the daily review,
+  // weak spots), Practice (scope, filters, tools), Mock exam, Progress (regions, bones, landmarks,
+  // the last 14 days, her last tests). Every control keeps its old id.
   renderStart() {
     this.result = null;
+    this.areview = null;
     this.unmark();
+    document.body.classList.remove( 'rv-asking' );
     let plan = null;
     try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
-    swap( this.body, startPage( {
-      plan, mode: this.runner.mode, notSaved: this.status().notSaved,
-      onMode: ( m ) => { this.runner.setMode( m ); this.saved.mode = m; this.writeSettings(); this.renderStart(); },
-      typeName: this.saved.typeName,
-      onTypeName: ( on ) => { this.saved.typeName = !! on; this.runner.setTypeName( !! on ); this.writeSettings(); this.renderStart(); },
-      landmarks: this.landmarks(),
-      onLandmarks: ( d ) => { if ( d === this.landmarks() ) return; this.saved.landmarks = d; this.writeSettings(); this.useStore( this.store ); this.renderStart(); },
-      onStart: () => this.begin(),
-    } ) );
-    // one part on its own (a region or a bone), below the daily review
+    const keepScroll = this.body.querySelector( '.dash' ) ? this.body.scrollTop : 0;
+    const zone = this.runner.zone, today = this.runner.today();
+    const stats = this.stats = makeStats( this.engine, this.store, zone );
+    let ov = null;
+    try { ov = overview( stats, today, zone, this.store.all ? this.store.all() : [] ); } catch ( e ) { ov = null; }
+    const nameOfItem = ( id ) => nameOf( this.engine.names( id ) ) || id;
     const parts = this.engine ? this.engine.studyParts() : [];
-    if ( parts.length ) {
-      const focus = parts.some( ( p ) => p.focus === this.saved.focus ) ? this.saved.focus : null;
-      this.body.append( studyBlock( {
-        parts, focus, counts: focus ? this.partCounts( focus ) : null,
-        labelOf: ( p ) => ( p.kind === 'region' ? t( 'region_' + p.id ) : nameOf( this.engine.names( p.id ) ) || p.id ),
-        onFocus: ( f ) => { this.saved.focus = f; this.writeSettings(); this.renderStart(); },
-        onStudy: () => this.beginStudy( focus ),
-        onTest: () => this.beginExam( this.saved.examCount, focus ),
-      } ) );
+    const focus = parts.some( ( p ) => p.focus === this.saved.focus ) ? this.saved.focus : null;
+    const only = focus ? new Set( this.engine.partItems( focus ) ) : null;
+    const wrong = wrongItems( stats, only ), weak = weakItems( stats, only );
+    const scopeName = focus ? this.focusLabel( focus ) : t( 'dash_scope_all' );
+
+    const dash = el( 'div', 'dash' );
+    const nav = dashNav( [ [ 'dash-today', 'dash_sec_today' ], [ 'dash-practice', 'dash_sec_practice' ], [ 'dash-exam', 'dash_sec_exam' ], [ 'dash-progress', 'dash_sec_progress' ] ], this.body );
+
+    // ---- today: the tiles, the daily review, the weak spots
+    const st = section( 'dash-today' );
+    st.classList.add( 'rv-start' );
+    if ( ov ) st.append( tiles( ov ) );
+    const daily = el( 'div', 'dash-card dash-daily' );
+    // one framed block that starts a review: what it holds in plain words, and one big button
+    // (his words, 2026-12-16: "0 to review, 10 new" meant nothing, and the switches around Start
+    // read as the way to start). The switches live in the Practice section's folded filters.
+    daily.append( el( 'h3', 'dash-h', t( 'dash_daily' ) ) );
+    const due = plan ? plan.remaining : 0, fresh = plan ? plan.fresh.length : 0;
+    const total = plan ? plan.list.length : 0;
+    daily.append( el( 'p', 'rv-today', total ? fill( t( due && fresh ? 'dash_daily_both' : due ? 'dash_daily_due' : 'dash_daily_new' ), { due, new: fresh } ) : t( 'dash_daily_none' ) ) );
+    if ( plan && plan.paused ) daily.append( el( 'p', 'rv-note', t( 'review_only_today' ) ) );
+    const start = btn( total ? fill( t( 'dash_start_n' ), { n: total } ) : fill( t( 'dash_start_more' ), { n: QUICK_N } ), 'rv-primary', () => ( total ? this.begin() : this.beginQuiz( 'quick' ) ) );
+    start.id = 'review-start';
+    start.disabled = ! plan || ( ! total && ! ( this.engine && this.engine.q.size ) );
+    daily.append( start );
+    if ( plan && ! total ) daily.append( el( 'p', 'rv-done', doneLine( plan ) ) );
+    st.append( daily );
+    if ( weak.length ) {
+      const w = el( 'div', 'dash-card' );
+      w.append( el( 'h3', 'dash-h', fill( t( 'dash_weak_title' ), { n: weak.length } ) ) );
+      w.append( itemList( weak, { nameOf: nameOfItem, statOf: stats.statOf, onShow: ( id ) => this.showItem( id ), max: 3, id: 'dash-weak-list' } ) );
+      st.append( w );
     }
-    // the mock exam of the whole course, below
-    this.body.append( examBlock( {
+    dash.append( st );
+
+    // ---- practice: the scope, the filters, the tools
+    const sp = section( 'dash-practice', 'dash_sec_practice' );
+    sp.classList.add( 'rv-part' );
+    const sel = document.createElement( 'select' );
+    sel.id = 'part-pick';
+    sel.className = 'rv-select';
+    sel.setAttribute( 'aria-label', t( 'part_pick' ) );
+    sel.append( new Option( t( 'dash_scope_all' ), '' ) );
+    for ( const [ kind, label ] of [ [ 'region', 'part_regions' ], [ 'bone', 'part_bones' ] ] ) {
+      const g = document.createElement( 'optgroup' );
+      g.label = t( label );
+      for ( const p of parts ) if ( p.kind === kind ) g.append( new Option( this.focusLabel( p.focus ), p.focus ) );
+      if ( g.children.length ) sel.append( g );
+    }
+    sel.value = focus || '';
+    sel.addEventListener( 'change', () => { this.saved.focus = sel.value || null; this.writeSettings(); this.renderStart(); } );
+    sp.append( el( 'p', 'rv-label', t( 'dash_scope' ) ), sel );
+    if ( focus ) {
+      const c = this.partCounts( focus );
+      const line = el( 'p', 'rv-today rv-part-counts', fill( t( 'part_counts' ), c ) );
+      line.id = 'part-counts';
+      sp.append( line );
+    }
+    const tools = el( 'div', 'dash-tools' );
+    tools.append(
+      tool( { id: 'part-study', icon: 'study', title: t( 'part_study' ), line: focus ? scopeName : t( 'dash_pick_first' ), disabled: ! focus, onRun: () => this.beginStudy( focus ) } ),
+      tool( { id: 'dash-quick', icon: 'quick', title: t( 'dash_quick' ), line: fill( t( 'dash_quick_line' ), { n: QUICK_N, scope: scopeName } ), onRun: () => this.beginQuiz( 'quick' ) } ),
+      tool( { id: 'dash-retry', icon: 'retry', title: t( 'dash_retry' ), line: wrong.length ? t( 'dash_retry_line' ) : t( 'dash_retry_none' ), count: wrong.length, disabled: ! wrong.length, onRun: () => this.beginQuiz( 'retry' ) } ),
+      tool( { id: 'dash-weak', icon: 'weak', title: t( 'dash_weak' ), line: weak.length ? t( 'dash_weak_line' ) : t( 'dash_weak_none' ), count: weak.length, disabled: ! weak.length, onRun: () => this.beginQuiz( 'weak' ) } ),
+      tool( { id: 'part-test', icon: 'test', title: t( 'part_test' ), line: focus ? fill( t( 'dash_test_line' ), { scope: scopeName } ) : t( 'dash_pick_first' ), disabled: ! focus, onRun: () => this.beginExam( this.saved.examCount, focus ) } ),
+    );
+    sp.append( tools );
+    // the filters: what is asked
+    const filters = el( 'details', 'dash-filters' );
+    filters.id = 'dash-filters';
+    if ( this.filtersOpen ) filters.open = true;
+    filters.addEventListener( 'toggle', () => { this.filtersOpen = filters.open; } );
+    const sum = el( 'summary', 'dash-h' );
+    sum.append( t( 'dash_filters' ), el( 'span', 'dash-sum-line', this.filterLine() ) );
+    filters.append( sum );
+    filters.append( seg( t( 'dash_depth' ), [ [ 'names', 'mode_names' ], [ 'detail', 'mode_detail' ] ], this.runner.mode, ( m ) => { this.runner.setMode( m ); this.saved.mode = m; this.writeSettings(); this.renderStart(); }, 'mode' ) );
+    filters.append( seg( t( 'review_landmarks' ), [ [ 'core', 'depth_core' ], [ 'all', 'depth_all' ] ], this.landmarks(), ( d ) => { if ( d === this.landmarks() ) return; this.saved.landmarks = d; this.writeSettings(); this.useStore( this.store ); this.renderStart(); }, 'landmarks' ) );
+    const tn = btn( t( 'dash_type_toggle' ), 'rv-toggle', () => { this.saved.typeName = ! this.saved.typeName; this.runner.setTypeName( this.saved.typeName ); this.writeSettings(); this.renderStart(); } );
+    tn.id = 'review-type-name';
+    tn.setAttribute( 'aria-pressed', String( !! this.saved.typeName ) );
+    filters.append( tn );
+    filters.append( el( 'p', 'rv-label', t( 'dash_kinds' ) ), kindChips( this.saved.kinds, ( k ) => { this.saved.kinds = k; this.writeSettings(); this.renderStart(); } ) );
+    filters.append( el( 'p', 'rv-note dash-fnote', t( 'dash_filters_note' ) ) );
+    sp.append( filters );
+    dash.append( sp );
+
+    // ---- the mock exam (the whole course), timed or not
+    const se = section( 'dash-exam' );
+    const exam = examBlock( {
       count: this.saved.examCount,
       onCount: ( c ) => { this.saved.examCount = c; this.writeSettings(); this.renderStart(); },
       onStart: () => this.beginExam(),
       disabled: ! this.engine || ! this.engine.q.size,
+    } );
+    exam.querySelector( '.rv-exam-start' ).before( seg( null, [ [ true, 'dash_timed' ], [ false, 'dash_untimed' ] ], this.saved.timed, ( v ) => { this.saved.timed = v; this.writeSettings(); this.renderStart(); }, 'timed' ) );
+    se.append( exam );
+    dash.append( se );
+
+    // ---- progress: regions, bones, landmarks; the last 14 days; her last tests
+    const pr = section( 'dash-progress', 'dash_sec_progress' );
+    pr.append( legend() );
+    pr.append( treeView( progressTree( this.engine, stats ), {
+      labelOf: ( r ) => t( 'region_' + r.id ), nameOf: nameOfItem, statOf: stats.statOf,
+      onStudy: ( f ) => this.beginStudy( f ), onShow: ( id ) => this.showItem( id ),
     } ) );
+    pr.append( el( 'h3', 'dash-h', t( 'dash_activity' ) ), activityBars( activity( stats, today, zone ) ) );
+    const hist = readHistory( HISTORY_KEY( this.section ) );
+    pr.append( el( 'h3', 'dash-h', t( 'dash_history' ) ) );
+    if ( hist.length ) pr.append( historyList( hist, { onOpen: ( i ) => this.openHistory( i ) } ) );
+    else pr.append( el( 'p', 'rv-note', t( 'dash_history_none' ) ) );
+    dash.append( pr );
+
+    swap( this.body, nav, dash );
+    this.body.onscroll = nav.spy;
+    if ( keepScroll ) this.body.scrollTop = keepScroll;
+    nav.spy();
     this.syncStorageLine();
+  }
+  focusLabel( f ) {
+    const m = /^(region|bone):(.+)$/.exec( f || '' );
+    if ( ! m ) return '';
+    return m[ 1 ] === 'region' ? t( 'region_' + m[ 2 ] ) : nameOf( this.engine.names( m[ 2 ] ) ) || m[ 2 ];
+  }
+  // the filters in one line (shown while they are folded)
+  filterLine() {
+    const k = this.saved.kinds.length === DASH_KINDS.length ? t( 'dash_kinds_all' ) : this.saved.kinds.map( ( x ) => t( 'kind_' + x ) ).join( ', ' );
+    return t( this.runner.mode === 'detail' ? 'mode_detail' : 'mode_names' ) + ' · ' + t( this.landmarks() === 'all' ? 'depth_all' : 'depth_core' ) + ' · ' + k;
+  }
+  // a quiz from the tools: quick (10 of the scope), retry (the scope's items last answered wrong),
+  // weak (the scope's weak spots); untimed, one question an item where it can
+  beginQuiz( kind, items = null ) {
+    const stats = this.stats || makeStats( this.engine, this.store, this.runner.zone );
+    const focus = this.saved.focus && this.engine.partItems( this.saved.focus ).length ? this.saved.focus : null;
+    const only = focus ? new Set( this.engine.partItems( focus ) ) : null;
+    let ids = items;
+    if ( ! ids && kind === 'retry' ) ids = wrongItems( stats, only );
+    if ( ! ids && kind === 'weak' ) ids = weakItems( stats, only ).slice( 0, 20 );
+    const set = ids ? new Set( ids ) : only;
+    const n = ids ? Math.min( 20, ids.length ) : QUICK_N;
+    this.beginExam( n, null, { only: set, kind, timed: false, label: t( 'dash_test_' + kind ) } );
   }
 
   // the line under the picked part: its items, how many are due, how many never studied
@@ -293,34 +477,61 @@ class ReviewFeature {
     this.showCurrent();
   }
 
-  // ---- the mock exam (exam.js) ----
-  // focus: a test on one part only (null: the whole course)
-  beginExam( n = this.saved.examCount, focus = null ) {
-    const steps = pickExam( this.engine, n, Math.random, focus ? new Set( this.engine.partItems( focus ) ) : null );
+  // ---- the mock exam and the quizzes (exam.js) ----
+  // focus: a test on one part only (null: the whole course). o: { only: a Set of items, kind
+  // ('exam', 'part', 'quick', 'retry', 'weak'), timed, label }
+  beginExam( n = this.saved.examCount, focus = null, o = {} ) {
+    const only = o.only || ( focus ? new Set( this.engine.partItems( focus ) ) : null );
+    const steps = pickExam( this.engine, n, Math.random, only, this.saved.kinds );
     if ( ! steps.length ) return;
     this.stopExam();
     this.examFocus = focus;
     this.seq = new Sequence( this.runner, 'exam', steps, {} );
     this.live = { right: 0, n: 0, seen: new Set() };
-    this.exam = { ends: Date.now() + steps.length * SECONDS_PER_QUESTION * 1000, rows: [], timer: 0 };
-    this.exam.timer = setInterval( () => this.tickExam(), 1000 );
+    const timed = o.timed !== undefined ? !! o.timed : this.saved.timed !== false;
+    const kind = o.kind || ( focus ? 'part' : 'exam' );
+    const label = o.label || ( focus ? this.focusLabel( focus ) : t( 'exam_title' ) );
+    this.exam = { started: Date.now(), limit: timed ? steps.length * SECONDS_PER_QUESTION * 1000 : null, ends: timed ? Date.now() + steps.length * SECONDS_PER_QUESTION * 1000 : null, rows: [], timer: 0, kind, label, only, n, focus, again: [ n, focus, o ] };
+    if ( timed ) this.exam.timer = setInterval( () => this.tickExam(), 1000 );
     this.showCurrent();
   }
   showResult() {
     const r = this.result;
+    document.body.classList.remove( 'rv-asking' );
+    this.unmark();
     swap( this.body, examResult( {
-      engine: this.engine, rows: r.rows, timeUp: r.timeUp,
-      onAgain: () => { this.result = null; this.beginExam( this.saved.examCount, this.examFocus || null ); },
+      engine: this.engine, rows: r.rows, timeUp: r.timeUp, title: r.label, took: r.took, limit: r.limit, over: r.over,
+      onAgain: () => { this.result = null; const [ n, f, o ] = r.again || [ this.saved.examCount, this.examFocus || null, {} ]; this.beginExam( n, f, o ); },
       onBack: () => this.renderStart(),
+      onReview: () => this.openReview( r.rows.map( ( x ) => ( { view: x.view, verdict: x.verdict, resp: x.resp || null, ok: !! ( x.verdict && x.verdict.ok ) } ) ), r.label, () => this.showResult() ),
+      onRetry: () => {
+        const ids = [ ...new Set( r.rows.filter( ( x ) => ! x.verdict || ! x.verdict.ok ).map( ( x ) => x.view.item ) ) ];
+        this.result = null;
+        this.beginQuiz( 'retry', ids );
+      },
     } ) );
   }
   tickExam() {
     const x = this.exam;
-    if ( ! x ) return;
+    if ( ! x || x.ends == null ) return;
     const left = x.ends - Date.now();
     const c = document.getElementById( 'exam-clock' );
-    if ( c ) c.textContent = fill( t( 'exam_left' ), { time: clock( left ) } );
-    if ( left <= 0 ) this.finishExam( true );
+    // past the time she may go on (his word, 2026-12-16): the clock counts the time over, a notice
+    // says the time is up, and the answers given after it are marked in the result
+    if ( c ) c.textContent = left > 0 ? fill( t( 'exam_left' ), { time: clock( left ) } ) : fill( t( 'exam_over' ), { time: clock( - left ) } );
+    if ( c ) c.classList.toggle( 'over', left <= 0 );
+    if ( left <= 0 && ! x.over ) { x.over = true; this.showOverNotice(); }
+  }
+  // the "time is up" notice above the question (once; it stays while she goes on)
+  showOverNotice() {
+    if ( ! this.exam || ! this.exam.over || document.getElementById( 'exam-over' ) ) return;
+    const head = this.body.querySelector( '.rv-exam-head' );
+    if ( ! head ) return;
+    const p = el( 'p', 'rv-over' );
+    p.id = 'exam-over';
+    p.setAttribute( 'role', 'alert' );
+    p.textContent = t( 'exam_over_note' );
+    head.after( p );
   }
   stopExam() {
     if ( this.exam ) clearInterval( this.exam.timer );
@@ -343,11 +554,85 @@ class ReviewFeature {
     this.stopExam();
     this.seq = null;
     this.unmark();
-    this.result = { rows, timeUp };
+    // her time is kept, also past the limit (his word, 2026-12-16)
+    const now = Date.now(), took = Math.max( 0, now - x.started );
+    // the time past the limit: from the moment the limit fell (ends), not from took - limit
+    const over = x.ends != null && now > x.ends ? now - x.ends : 0;
+    this.result = { rows, timeUp: timeUp || !! x.over, label: x.label, again: x.again, took, limit: x.limit, over };
+    // kept for answer review later (her last tests, on the dashboard)
+    try { addHistory( HISTORY_KEY( this.section ), packTest( { kind: x.kind, label: x.label, rows, timeUp: this.result.timeUp, took, limit: x.limit, over } ) ); } catch ( e ) { /* a help only */ }
     this.showResult();
     this.body.scrollTop = 0;
     this.syncStorageLine();
     this.refreshDot();
+  }
+
+  // ---- answer review: one question at a time, her answer and the right one, the model beside ----
+  openReview( rows, title, back ) {
+    this.areview = { rows, i: 0, filter: rows.some( ( r ) => ! r.ok ) ? 'wrong' : 'all', title, back };
+    const first = rows.findIndex( ( r ) => this.areview.filter === 'all' || ! r.ok );
+    this.areview.i = Math.max( 0, first );
+    this.drawReview();
+  }
+  drawReview() {
+    const a = this.areview;
+    if ( ! a ) return;
+    document.body.classList.add( 'rv-asking' );
+    const node = answerReview( {
+      engine: this.engine, rows: a.rows, i: a.i, filter: a.filter, title: a.title,
+      onGo: ( k ) => { if ( k == null ) return; a.i = k; this.drawReview(); },
+      onFilter: ( f ) => { a.filter = f; const k = a.rows.findIndex( ( r ) => f === 'all' || ! r.ok ); a.i = Math.max( 0, k ); this.drawReview(); },
+      onBack: () => { this.areview = null; ( a.back || ( () => this.renderStart() ) )(); },
+    } );
+    swap( this.body, node );
+    this.body.scrollTop = 0;
+    const row = a.rows[ node.shownIndex ];
+    if ( row ) this.showOnModel( row.view ); else this.unmark();
+    this.syncStorageLine();
+  }
+  // a test from her list: its rows drawn again from the questions (a question gone since is left out)
+  openHistory( i ) {
+    const x = readHistory( HISTORY_KEY( this.section ) )[ i ];
+    if ( ! x ) return;
+    const day = this.runner.today();
+    const rows = [];
+    for ( const r of x.rows ) {
+      const q = r && this.engine.question( r.q );
+      const view = q && this.engine.view( q, { typeName: this.saved.typeName, day } );
+      if ( view ) rows.push( { view, verdict: null, resp: r.resp || null, ok: r.ok === true } );
+    }
+    if ( ! rows.length ) return;
+    this.openReview( rows, x.label || t( 'dash_test_' + x.kind ), () => this.renderStart() );
+  }
+  // the model during answer review and from the dashboard's lists: the item shown, painted, framed
+  showOnModel( view ) {
+    this.unmark( true );
+    const m = view && view.mark;
+    const parts = ( ( m && m.parts ) || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
+    if ( ! parts.length ) { if ( this.stalePaint ) this.clearPaint(); this.stalePaint = false; return; }
+    this.model.showParts( parts );
+    const fresh = this.viewer.selected !== parts[ 0 ];
+    if ( fresh ) this.host.selectPart( parts[ 0 ] );
+    if ( m.type === 'landmark' ) {
+      if ( this.paint( view, { fly: ! fresh } ) ) {
+        this.alone( view );
+        if ( fresh ) this.flyAfterSelect( view, () => this.shownView === view );
+      }
+    } else {
+      this.viewer.setTints( new Map( parts.map( ( id ) => [ id, ASKED_COLOUR ] ) ) );
+    }
+    if ( this.stalePaint && ! this.painted ) this.clearPaint();
+    this.stalePaint = false;
+    this.shownView = view;
+  }
+  // an item of the dashboard's lists on the model (in the panel's free 2/3)
+  showItem( id ) {
+    const it = this.engine.items.get( id );
+    if ( ! it ) return;
+    const group = this.engine.groups && this.engine.groups[ id ];
+    const type = it.type === 'metatarsal' ? 'bone' : it.type;
+    const parts = it.type === 'group' && group && Array.isArray( group.parts ) ? group.parts.slice() : [ it.type === 'landmark' ? it.part : id ];
+    this.showOnModel( { item: id, mark: { type, id, part: it.part || id, parts } } );
   }
 
   begin() {
@@ -376,7 +661,7 @@ class ReviewFeature {
           const line = document.getElementById( 'rv-live' );
           if ( line ) line.textContent = fill( t( 'q_live' ), { right: live.right, n: live.n } );
         }
-        if ( exam && v.valid && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: v, resp } );
+        if ( exam && v.valid && ! exam.rows.some( ( r ) => r.index === view.index ) ) exam.rows.push( { index: view.index, view, verdict: v, resp, late: !! exam.over } );
         return v;
       },
       onNext: () => {
@@ -395,7 +680,8 @@ class ReviewFeature {
     // between two questions the old paint is not rebuilt away first (a whole bone's regions, the
     // most costly step on an old iPad): the next question paints over it, or it is cleared after
     this.unmark( true );
-    if ( exam ) swap( this.body, examHead( { left: exam.ends - Date.now(), onFinish: () => this.finishExam( false ) } ), node );
+    document.body.classList.add( 'rv-asking' );
+    if ( exam ) { swap( this.body, examHead( { left: exam.ends == null ? null : exam.ends - Date.now(), label: exam.label, onFinish: () => this.finishExam( false ) } ), node ); this.tickExam(); this.showOverNotice(); }
     else swap( this.body, node );
     this.body.scrollTop = 0;
     this.mark( view );
@@ -406,6 +692,7 @@ class ReviewFeature {
   }
 
   end() {
+    document.body.classList.remove( 'rv-asking' );
     const study = this.seq && this.seq.src === 'study' ? this.seq : null;
     this.seq = null;
     this.unmark();
@@ -513,13 +800,13 @@ class ReviewFeature {
     }
     this.unmark();
   }
-  flyAfterSelect( view ) {
+  flyAfterSelect( view, still = null ) {
     const token = this.flyToken = ( this.flyToken || 0 ) + 1;
     const begun = performance.now();
     const step = () => {
       if ( token !== this.flyToken || ! this.painted ) return;
       const seq = this.open ? this.seq : this.tabSeq;
-      if ( ! seq || seq.current() !== view ) return;
+      if ( still ? ! still() : ( ! seq || seq.current() !== view ) ) return;
       const waited = performance.now() - begun;
       if ( ( this.viewer.tween || waited < 120 ) && waited < 2000 ) { requestAnimationFrame( step ); return; }
       this.paint( view, { fly: true } );
@@ -569,6 +856,7 @@ class ReviewFeature {
   }
   // keep: another question follows at once (showCurrent clears the paint itself if it paints none)
   unmark( keep = false ) {
+    this.shownView = null;
     this.pendingTap = null;
     this.claimTaps( false );
     this.model.endQuestion();
@@ -661,8 +949,9 @@ class ReviewFeature {
     this.panel.setAttribute( 'aria-label', t( 'review_button' ) );
     this.panel.querySelector( '.rv-x' )?.setAttribute( 'aria-label', t( 'close' ) );
     this.button.setAttribute( 'aria-label', ( this.dot.hidden ? t( 'review_button' ) : t( 'review_due' ) ) );
+    if ( this.partButton ) this.partButton.lastChild.textContent = t( 'dash_card_review' );
     if ( ! this.open ) return;
-    if ( ! this.seq ) { if ( this.result ) this.showResult(); else if ( this.body.querySelector( '.rv-end' ) ) this.end(); else this.renderStart(); return; }
+    if ( ! this.seq ) { if ( this.areview ) this.drawReview(); else if ( this.result ) this.showResult(); else if ( this.body.querySelector( '.rv-end' ) ) this.end(); else this.renderStart(); return; }
     if ( ! ( this.seq._cur && this.seq._cur.verdict ) ) this.showCurrent();
   }
 }

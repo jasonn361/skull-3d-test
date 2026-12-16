@@ -28,11 +28,13 @@ function shuffle( a, random ) {
 // The exam's questions: n of them, the kinds as even as the pool allows, never two on one item,
 // in a shuffled order. engine: the review's engine (its questions are the asked ones only).
 // Returns Sequence steps [ { id, q } ].
-export function pickExam( engine, n, random = Math.random, only = null ) {
+export function pickExam( engine, n, random = Math.random, only = null, kinds = null ) {
+  // kinds: the kinds she chose in the dashboard's filter (null: every kind)
+  const use = kinds && kinds.length ? KINDS.filter( ( k ) => kinds.includes( k ) ) : KINDS;
   // only: a Set of item ids (a test on one part). A part has few items: a second question on an
   // item, of another kind, is taken once every item has one, never one made from a question
   // already taken (a true/false from a taken multiple choice would give its answer away)
-  const byKind = new Map( KINDS.map( ( k ) => [ k, [] ] ) );
+  const byKind = new Map( use.map( ( k ) => [ k, [] ] ) );
   for ( const q of engine.q.values() ) if ( byKind.has( q.kind ) && ( ! only || only.has( q.item ) ) ) byKind.get( q.kind ).push( q );
   for ( const list of byKind.values() ) shuffle( list, random );
   const per = new Map(), kindsOf = new Map(), taken = new Set(), out = [];
@@ -43,7 +45,7 @@ export function pickExam( engine, n, random = Math.random, only = null ) {
     let progress = true;
     while ( out.length < n && progress ) {
       progress = false;
-      for ( const k of shuffle( KINDS.slice(), random ) ) {
+      for ( const k of shuffle( use.slice(), random ) ) {
         if ( out.length >= n ) break;
         const list = byKind.get( k );
         for ( let i = list.length - 1; i >= 0; i -- ) {
@@ -97,11 +99,12 @@ export function examBlock( { count, onCount, onStart, disabled } ) {
 }
 
 // The line above each exam question: the time left and "Hand in" (a second tap hands in)
-export function examHead( { left, onFinish } ) {
+export function examHead( { left, onFinish, label = null } ) {
   const head = el( 'div', 'rv-exam-head' );
-  const time = el( 'p', 'rv-clock', fill( t( 'exam_left' ), { time: clock( left ) } ) );
+  // an untimed quiz (left null) names itself where the clock would be
+  const time = el( 'p', 'rv-clock', left == null ? ( label || '' ) : fill( t( 'exam_left' ), { time: clock( left ) } ) );
   time.id = 'exam-clock';
-  time.setAttribute( 'role', 'timer' );
+  if ( left != null ) time.setAttribute( 'role', 'timer' );
   const end = btn( t( 'exam_finish' ), 'rv-btn rv-exam-finish' );
   end.id = 'exam-finish';
   end.addEventListener( 'click', () => {
@@ -114,7 +117,7 @@ export function examHead( { left, onFinish } ) {
 }
 
 // What a question asked, in one line, for the list at the end
-function askedLine( engine, view ) {
+export function askedLine( engine, view ) {
   const textOf = ( v ) => ( v && typeof v === 'object' ? ( v[ getLang() ] || v.en || '' ) : '' );
   if ( view.kind === 'fill' ) return textOf( view.text ).replace( /____/g, '…' );
   if ( view.kind === 'point_it' ) return textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } );
@@ -125,7 +128,7 @@ function askedLine( engine, view ) {
   return textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' );
 }
 // Its answer, in words
-function answerLine( engine, view, verdict ) {
+export function answerLine( engine, view, verdict ) {
   if ( view.kind === 'reveal' ) {
     const f = view.fact && engine.facts.get( view.fact );
     const text = f && engine.shown( f ) ? f.text : ( engine.identity.get( view.item ) && engine.facts.get( engine.identity.get( view.item ).id )?.text );
@@ -146,7 +149,7 @@ function answerLine( engine, view, verdict ) {
 }
 
 // What she answered, in words (F60): null when she gave none
-function saidLine( engine, view, verdict, resp ) {
+export function saidLine( engine, view, verdict, resp ) {
   if ( ! verdict || ! resp || typeof resp !== 'object' ) return null;
   const nm = ( k ) => nameOf( engine.names( k ) ) || k;
   let what = null;
@@ -161,14 +164,36 @@ function saidLine( engine, view, verdict, resp ) {
 
 // The end: the score, and every miss and unanswered question with its answer.
 // rows: [ { view, verdict or null } ] in the order asked; timeUp: the time ended it.
-export function examResult( { engine, rows, timeUp, onAgain, onBack } ) {
+export function examResult( { engine, rows, timeUp, onAgain, onBack, onReview = null, onRetry = null, title = null, took = null, limit = null, over: overMs = 0 } ) {
   const box = el( 'div', 'rv-exam-end' );
   box.id = 'exam-result';
   const n = rows.length, right = rows.filter( ( r ) => r.verdict && r.verdict.ok ).length;
-  if ( timeUp ) box.append( el( 'p', 'rv-note', t( 'exam_time_up' ) ) );
+  if ( title ) box.append( el( 'h3', 'rv-exam-title', title ) );
+  const lateN = rows.filter( ( r ) => r.late ).length;
+  if ( timeUp ) box.append( el( 'p', 'rv-note', lateN ? fill( t( 'exam_time_up_late' ), { n: lateN } ) : t( 'exam_time_up' ) ) );
   const score = el( 'p', 'rv-score', fill( t( 'exam_score' ), { right, n } ) );
   score.id = 'exam-score';
   box.append( score );
+  // the time she took, and how far past the limit (his word, 2026-12-16)
+  if ( took != null ) {
+    const over = overMs || 0;
+    const tl = el( 'p', 'rv-took' + ( over ? ' over' : '' ), over ? fill( t( 'exam_took_over' ), { time: clock( took ), over: clock( over ) } ) : limit != null ? fill( t( 'exam_took_of' ), { time: clock( took ), limit: clock( limit ) } ) : fill( t( 'exam_took' ), { time: clock( took ) } ) );
+    tl.id = 'exam-took';
+    box.append( tl );
+  }
+  if ( lateN ) {
+    const inTime = rows.filter( ( r ) => ! r.late && r.verdict && r.verdict.ok ).length;
+    const s2 = el( 'p', 'rv-note rv-in-time', fill( t( 'exam_in_time' ), { right: inTime, n } ) );
+    s2.id = 'exam-in-time';
+    box.append( s2 );
+  }
+  // answer review: every question again, one at a time, with the model beside it; then the misses
+  // asked again (dashboard, 2026-12-15)
+  const tools = el( 'div', 'rv-row rv-result-tools' );
+  if ( onReview && n ) { const b = btn( t( 'dash_review_answers' ), 'rv-btn rv-primary-alt', onReview ); b.id = 'exam-review'; tools.append( b ); }
+  const wrongN = rows.filter( ( r ) => ! r.verdict || ! r.verdict.ok ).length;
+  if ( onRetry && wrongN ) { const b = btn( fill( t( 'dash_retry_these' ), { n: wrongN } ), 'rv-btn', onRetry ); b.id = 'exam-retry'; tools.append( b ); }
+  if ( tools.children.length ) box.append( tools );
   const missed = rows.filter( ( r ) => ! r.verdict || ! r.verdict.ok );
   if ( missed.length ) {
     box.append( el( 'h3', 'rv-exam-title', t( 'exam_misses' ) ) );
@@ -176,6 +201,7 @@ export function examResult( { engine, rows, timeUp, onAgain, onBack } ) {
     for ( const r of missed ) {
       const li = el( 'li', r.verdict ? 'miss' : 'skipped' );
       li.append( el( 'p', 'rv-miss-q', askedLine( engine, r.view ) ) );
+      if ( r.late ) li.append( el( 'p', 'rv-late', t( 'exam_late' ) ) );
       const a = el( 'p', 'rv-miss-a' );
       a.append( el( 'b', null, ( r.verdict ? '' : t( 'exam_unanswered' ) + ' · ' ) + t( 'exam_answer_was' ) + ' ' ), answerLine( engine, r.view, r.verdict ) );
       li.append( a );

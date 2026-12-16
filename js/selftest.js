@@ -642,7 +642,7 @@ export async function runSelfTest( app ) {
           const natural = card.offsetHeight + body.scrollHeight - body.clientHeight;
           // (the sheet, upright: its height now is at most what its height's limit allows)
           const sheet = app.sheet.height, barB = $( 'topbar' ).getBoundingClientRect().bottom;
-          const room = sheet ? { peek: card.offsetHeight, half: Math.round( 0.46 * innerHeight ), tall: innerHeight - 41 - barB - 140 }[ sheet ] : parseFloat( getComputedStyle( card ).maxHeight ) || ( innerHeight - 12 - barB - 8 );
+          const room = sheet ? { peek: card.offsetHeight, half: Math.round( innerHeight / 3 ), tall: innerHeight - 41 - barB - 140 }[ sheet ] : parseFloat( getComputedStyle( card ).maxHeight ) || ( innerHeight - 12 - barB - 8 );
           f.body = { scroll: body.scrollHeight, client: body.clientHeight, cardNatural: natural, room: Math.round( room ), card: card.offsetHeight };
           f.body.fits = natural <= room + 1;
           check( 'card middle scrolls only when it must (' + id + ', drawer open, tip closed)', f.body.fits ? body.scrollHeight <= body.clientHeight + 1 : card.offsetHeight >= room - 1, JSON.stringify( f.body ) );
@@ -4688,14 +4688,14 @@ async function runCardCases( app, check, out ) {
         // the section card's Overview: its first column (name facts, tip box, sentences), its second (the fact lines)
         const colA = document.querySelector( '#card .section-overview-info' ), colB = document.querySelector( '#card .section-overview-facts' );
         const facts = colA ? R( colA ) : R( 'card-facts' ), tip = colB ? R( colB ) : facts;
-        const f = o.half = { ...p, two: card.classList.contains( 'two-col' ), cols: [ Math.round( facts.right ), Math.round( tip.left ) ], scroll: [ body.scrollHeight, body.clientHeight ], half46: Math.round( 0.46 * H ) };
+        const f = o.half = { ...p, two: card.classList.contains( 'two-col' ), cols: [ Math.round( facts.right ), Math.round( tip.left ) ], scroll: [ body.scrollHeight, body.clientHeight ], half46: Math.round( H / 3 ) };
         card.classList.add( 'measuring' ); // the card's own height, set by its content
         f.natural = card.offsetHeight;
         card.classList.remove( 'measuring' );
         check( 'sheet: at half, 12 px from each side, 41 px above the bottom; the model\'s bottom inset from its settled height', p.name === 'half' && p.ok, J( f ) );
         // a card longer than 46 % (the section card's Overview) already has tall; a short one has not
         tallNow = hs.tall !== null;
-        check( 'sheet: heights are "at most": half no taller than its content and than 46 % of the height; tall only when the content is longer than half (' + ( tallNow ? 'long' : 'short' ) + ' card)',
+        check( 'sheet: heights are "at most": half no taller than its content and than a third of the height; tall only when the content is longer than half (' + ( tallNow ? 'long' : 'short' ) + ' card)',
           hs.peek < hs.half && hs.half <= f.half46 + 1 && hs.half <= f.natural + 1
           && ( tallNow ? Math.abs( hs.half - f.half46 ) <= 1 && f.natural > f.half46 : body.scrollHeight <= body.clientHeight + 1 ), J( f ) );
         check( 'sheet: two columns (the name, tip and sentences left, the fact lines right) when at least 700 px wide', card.offsetWidth < 700 ? ! f.two : f.two && ( ! colB || f.cols[ 1 ] > f.cols[ 0 ] ), J( f ) );
@@ -4738,13 +4738,13 @@ async function runCardCases( app, check, out ) {
         window.dispatchEvent( new Event( 'resize' ) );
         await nextFrame();
         const hs = app.sheet.heights(), tallWant = Math.round( H - 41 - barB() - 140 );
-        const f = o.long = { hs, half46: Math.round( 0.46 * H ), tallWant, name: app.sheet.height };
+        const f = o.long = { hs, half46: Math.round( H / 3 ), tallWant, name: app.sheet.height };
         keyTap( handle );
         await still();
         const c = R( card ), tab = $( 'parts-tab' );
         f.tall = { ...place( 'tall' ), top: Math.round( c.top ), want: Math.round( barB() + 140 ), bad: controlsBad(), scrolls: body.scrollHeight > body.clientHeight + 1, compact: tab.classList.contains( 'compact' ),
           tabClear: R( tab ).bottom <= c.top + 0.5 };
-        check( 'sheet: with a long body, half is 46 % of the height and tall\'s top 140 px under the top bar; the body scrolls, the buttons and the line stay',
+        check( 'sheet: with a long body, half is a third of the height and tall\'s top 140 px under the top bar; the body scrolls, the buttons and the line stay',
           Math.abs( hs.half - f.half46 ) <= 1 && Math.abs( hs.tall - tallWant ) <= 1 && f.name === 'half' && f.tall.name === 'tall' && f.tall.ok && Math.abs( c.top - f.tall.want ) <= 1
           && ! f.tall.bad.length && f.tall.scrolls, J( f ) );
         check( 'tab: compact (and clear of the sheet) when the sheet is tall', f.tall.compact && f.tall.tabClear, J( f.tall ) );

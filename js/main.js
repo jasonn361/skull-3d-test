@@ -1551,7 +1551,8 @@ function sheetHeights( H, barB ) {
   el.classList.remove( 'measuring', 'peek' );
   // (audit idea 3: half is 46 % of the height whatever the tab holds, so the model stays still
   // from tab to tab; it no longer shrinks to a short tab's content)
-  const half = full > peek + 1 ? Math.max( peek, Math.round( 0.46 * H ) ) : null;
+  // a third of the height, like the review panel (his ask, 2026-12-16; was 46 %)
+  const half = full > peek + 1 ? Math.max( peek, Math.round( H / 3 ) ) : null;
   const tallCap = H - parseFloat( getComputedStyle( el ).bottom ) - ( barB + 140 );
   const top = half || peek;
   const tall = full > top + 1 && tallCap > top + 1 ? Math.min( full, Math.round( tallCap ) ) : null;
@@ -1858,7 +1859,10 @@ function updateInsets( animate = true, framing = true ) {
   placeCard( W, H, barB, wide );
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
   const speed = rect( $( 'speed' ) );
-  const card = rect( $( 'card' ) );
+  // while the review panel is open it takes the card's place: the model keeps the free 2/3 beside
+  // it (wide) or above it (upright) (review dashboard, 2026-12-15)
+  const reviewPanel = document.body.classList.contains( 'reviewing' ) ? rect( $( 'review-panel' ) ) : null;
+  const card = reviewPanel || rect( $( 'card' ) );
   const sheet = wide ? null : [ speed, card ].filter( Boolean ).sort( ( a, b ) => a.top - b.top )[ 0 ] || null;
   const dw = drawerWidth( W, wide );
   placePanels( { app, W, H, barB, wide, dw, sheet } );
@@ -1872,7 +1876,7 @@ function updateInsets( animate = true, framing = true ) {
     // the drawer open: the model's centre moves into the free area right of it and its tab
     if ( drawerOpen() ) left = dw + 48 + 6;
     // the card: its width plus 12 px while open and unfolded; folded, it does not count
-    const side = card && ! $( 'card' ).classList.contains( 'folded' ) ? W - ( card.left - app.left ) : 0;
+    const side = card && ( reviewPanel || ! $( 'card' ).classList.contains( 'folded' ) ) ? W - ( card.left - app.left ) : 0;
     right = Math.max( speed ? W - ( speed.left - app.left ) + 6 : 0, side );
   } else {
     // upright: the drawer floats over the model (see framingStarts); the card or the speed panel

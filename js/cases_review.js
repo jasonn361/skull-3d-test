@@ -435,14 +435,18 @@ async function passExam( app, f, original, { check, stage, out } ) {
     await wait( 30 );
     f.finishExam( false );
     await wait( 30 );
-    // the time limit: a new exam whose time is over hands itself in
+    // the time limit (his word, 2026-12-16): past the time the exam goes on, says the time is up and
+    // counts the time over; handed in, it lists every question as unanswered and says the time ran out
     click( document.getElementById( 'exam-again' ) );
     await wait( 30 );
     f.exam.ends = Date.now() - 1;
     f.tickExam();
     await wait( 30 );
+    check( 'exam: past the time it goes on, with a time-up notice and the time over counted', !! f.exam && !! document.getElementById( 'exam-over' ) && document.getElementById( 'exam-clock' )?.classList.contains( 'over' ), document.getElementById( 'exam-clock' )?.textContent );
+    f.finishExam( false );
+    await wait( 30 );
     const up = document.getElementById( 'exam-result' );
-    check( 'exam: when the time is over it hands itself in, every question listed as unanswered', !! up && up.querySelectorAll( '.rv-misses li.skipped' ).length === 20 && ! f.exam, up && up.textContent.slice( 0, 60 ) );
+    check( 'exam: handed in after the time, every question listed as unanswered and the time-up line shown', !! up && up.querySelectorAll( '.rv-misses li.skipped' ).length === 20 && ! f.exam && up.textContent.includes( t( 'exam_time_up' ) ), up && up.textContent.slice( 0, 60 ) );
     // closing the panel mid-exam stops its clock
     click( document.getElementById( 'exam-again' ) );
     await wait( 30 );

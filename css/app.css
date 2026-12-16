@@ -160,7 +160,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 #card {
   position: absolute; z-index: 10;
   right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 12px);
-  width: clamp(340px, 34vw, 440px);
+  /* a third of the screen, like the review panel (his ask, 2026-12-16): the model keeps the other two thirds */
+  width: max(320px, calc((100vw - var(--safe-l) - var(--safe-r)) / 3 - 12px));
 }
 /* the card never grows past its place: its middle (facts and memory tip) scrolls, name and buttons stay */
 #card {
