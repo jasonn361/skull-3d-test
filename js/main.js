@@ -11,7 +11,7 @@ import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
 import { SECTIONS, REGISTRY, chooseSection } from './sections.js';
 import { RegionPicker, LayerChips, OtherRegions, layerOf } from './region_picker.js';
-import { loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
+import { loadAltNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 import { readJson, joinManifests, allUrls } from './joined.js';
 
@@ -35,6 +35,8 @@ if ( DEV ) document.documentElement.classList.add( 'dev' );
 const section = chooseSection( S.section );
 // renames.json (tools/ID-RULES.md), early: a saved selection or a select= link may name a retired id
 loadRenames();
+// alt_names.json: the "còn gọi: …" line under a Vietnamese name; a card drawn before it arrived is redrawn
+loadAltNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
 const SETTINGS_KEY = 'skull.settings';
 const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
 

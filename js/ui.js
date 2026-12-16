@@ -1,5 +1,6 @@
 // DOM helpers: name card, speed panel, toasts (the parts tree is in tree.js).
 import { t, nameOf, getLang, fill } from './i18n.js';
+import { renderAka } from './content.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
@@ -63,8 +64,8 @@ export function renderCard( manifest, part, side = part?.side ) {
   if ( ! part ) { card.hidden = true; return; }
   const other = getLang() === 'vi' ? 'en' : 'vi';
   $( 'card-name' ).textContent = nameOf( part );
-  $( 'card-alt' ).textContent = '';   // one language only
-  $( 'card-alt' ).hidden = true;
+  // one language only: the line under the name holds only other Vietnamese names ("còn gọi: …"), VI page only
+  renderAka( $( 'card-alt' ), part.id, t( 'aka' ) );
   const facts = [];
   facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
   const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );

@@ -6,6 +6,7 @@ import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { readJson, besideAll } from './joined.js';
+import { renderAka } from './content.js';
 
 // the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
 // (brief 14: the surface anatomy families come after the surfaces; an entry may have no region yet, its card is still listed)
@@ -519,7 +520,10 @@ class LandmarkFeature {
     appendName( name, entry.card.names );
     title.append( kindIcon( entry.kind, this.regions.colourOf( entry.id ), entry.card.depth !== 'core' ), name );
     const metadata = this.metadata( entry );
-    card.append( title, metadata );
+    // other Vietnamese names of the landmark ("còn gọi: …"), Vietnamese page only
+    const aka = element( 'p', 'landmark-aka muted' );
+    renderAka( aka, entry.id, t( 'aka' ) );
+    card.append( title, ...( aka.hidden ? [] : [ aka ] ), metadata );
     const note = this.noteOf( entry );
     if ( note ) {
       const line = element( 'p', 'landmark-description landmark-typical', note );
