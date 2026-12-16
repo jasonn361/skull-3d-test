@@ -175,7 +175,7 @@ export async function answerStep( page, modelBox ) {
     return 'tap the model';
   }
   const inp = await visible( page, root + ' input.rv-input, ' + root + ' input[type=text]' );
-  if ( inp && await inp.isEditable() && ! ( await inp.inputValue() ) ) { await inp.tap(); await inp.fill( 'xương' ); await page.keyboard.press( 'Enter' ); return 'typed'; }
+  if ( inp && await inp.isEditable() && ! ( await inp.inputValue() ) ) { await inp.tap(); await inp.fill( ( await page.getAttribute( 'html', 'lang' ) ) === 'en' ? 'bone' : 'xương' ); await page.keyboard.press( 'Enter' ); return 'typed'; }
   const check = await visible( page, root + ' .rv-check:not([disabled])' );
   if ( check ) {
     const picked = await page.locator( root + ' .rv-option[aria-pressed="true"]' ).count();

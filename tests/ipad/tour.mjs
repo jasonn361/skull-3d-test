@@ -22,36 +22,38 @@ const opt = ( n, d ) => { const i = args.indexOf( '--' + n ); return i < 0 ? d :
 const site = path.resolve( opt( 'site', path.join( HERE, '..', '..' ) ) );
 const out = path.resolve( opt( 'out', path.join( HERE, 'results', 'tour-' + new Date().toISOString().replace( /[:.]/g, '-' ).slice( 0, 19 ) ) ) );
 const orients = opt( 'orient' ) ? [ opt( 'orient' ) ] : [ 'portrait', 'landscape' ];
+// tap the copy of an element that is on screen (a page can hold hidden twins of a button)
+const tap = async ( p, sel ) => { const e = await L.visible( p, sel ); if ( ! e ) throw new Error( 'not on screen: ' + sel ); await e.tap(); };
 const rx = ( vi, en ) => new RegExp( vi + '|' + en, 'i' );
 
 // Each step brings the app to a state; the tour photographs and measures it after each step.
 // A step that cannot be done is noted (that is itself a finding) and the tour goes on.
 const STEPS = [
   [ 'main', 'Main view', async () => {} ],
-  [ 'regions', 'Region picker', async ( p ) => { await p.tap( '#section-btn' ); }, async ( p ) => { await p.keyboard.press( 'Escape' ); await p.tap( '#section-btn' ).catch( () => {} ); } ],
-  [ 'display', 'Display menu', async ( p ) => { await p.tap( '#btn-display' ); }, async ( p ) => { await p.tap( '#btn-display' ); } ],
-  [ 'parts', 'Parts drawer', async ( p ) => { await p.tap( '#parts-tab' ); }, async ( p ) => { await p.tap( '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) ); } ],
+  [ 'regions', 'Region picker', async ( p ) => { await tap( p, '#section-btn' ); }, async ( p ) => { await p.keyboard.press( 'Escape' ); await tap( p, '#section-btn' ).catch( () => {} ); } ],
+  [ 'display', 'Display menu', async ( p ) => { await tap( p, '#btn-display' ); }, async ( p ) => { await tap( p, '#btn-display' ); } ],
+  [ 'parts', 'Parts drawer', async ( p ) => { await tap( p, '#parts-tab' ); }, async ( p ) => { await tap( p, '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) ); } ],
   [ 'card', 'Part card: overview', async ( p, t ) => { await t.tapBone(); } ],
-  [ 'card-landmarks', 'Part card: landmarks', async ( p ) => { await p.tap( '#card-tab-landmarks' ); } ],
-  [ 'card-relations', 'Part card: relations', async ( p ) => { await p.tap( '#card-tab-relations' ); } ],
-  [ 'card-questions', 'Part card: questions', async ( p ) => { await p.tap( '#card-tab-questions' ); } ],
-  [ 'card-notes', 'Part card: notes', async ( p ) => { await p.tap( '#card-tab-notes' ); } ],
-  [ 'page-kinds', 'New page: kinds', async ( p ) => { await p.tap( '#note-page-add' ); } ],
+  [ 'card-landmarks', 'Part card: landmarks', async ( p ) => { await tap( p, '#card-tab-landmarks' ); } ],
+  [ 'card-relations', 'Part card: relations', async ( p ) => { await tap( p, '#card-tab-relations' ); } ],
+  [ 'card-questions', 'Part card: questions', async ( p ) => { await tap( p, '#card-tab-questions' ); } ],
+  [ 'card-notes', 'Part card: notes', async ( p ) => { await tap( p, '#card-tab-notes' ); } ],
+  [ 'page-kinds', 'New page: kinds', async ( p ) => { await tap( p, '#note-page-add' ); } ],
   [ 'note-page', 'Lined note page and toolbar', async ( p ) => { await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); } ],
   [ 'note-add', 'Note page: + menu', async ( p ) => { await p.locator( '.np-tool[aria-label="Thêm"], .np-tool[aria-label="Add"]' ).first().tap(); }, async ( p ) => { await p.keyboard.press( 'Escape' ); } ],
-  [ 'note-more', 'Note page: ⋯ menu', async ( p ) => { await p.tap( '#np-more' ); }, async ( p ) => { await p.keyboard.press( 'Escape' ); } ],
-  [ 'label-chooser', 'Fill-in page: chooser', async ( p ) => { await p.tap( '#np-back' ); await p.waitForTimeout( 600 ); await p.tap( '#card-tab-notes' ).catch( () => {} ); await p.tap( '#note-page-add' ); await p.waitForTimeout( 400 ); await p.locator( '.note-bg-row', { hasText: rx( 'Điền chú thích', 'Fill in|Label' ) } ).first().tap(); } ],
-  [ 'label-page', 'Fill-in page', async ( p ) => { await p.tap( '.lg-go' ); await p.waitForSelector( '.np-label-fig', { timeout: 90000 } ); await p.waitForTimeout( 1500 ); } ],
-  [ 'label-answers', 'Fill-in page: answers shown', async ( p ) => { await p.tap( '#np-answers' ); } ],
-  [ 'my-notes', 'My notes', async ( p ) => { await p.tap( '#np-back' ); await p.waitForTimeout( 600 ); await p.tap( '#card-close' ).catch( () => {} ); await p.tap( '#my-notes-quick' ); } ],
-  [ 'dash-today', 'Review: today', async ( p ) => { await p.keyboard.press( 'Escape' ); await p.reload(); await L.waitReady( p ); await L.dismissHints( p ); await p.tap( '#btn-review' ); } ],
+  [ 'note-more', 'Note page: ⋯ menu', async ( p ) => { await tap( p, '#np-more' ); }, async ( p ) => { await p.keyboard.press( 'Escape' ); } ],
+  [ 'label-chooser', 'Fill-in page: chooser', async ( p ) => { await tap( p, '#np-back' ); await p.waitForTimeout( 600 ); await tap( p, '#card-tab-notes' ).catch( () => {} ); await tap( p, '#note-page-add' ); await p.waitForTimeout( 400 ); await p.locator( '.note-bg-row', { hasText: rx( 'Điền chú thích', 'Fill in|Label' ) } ).first().tap(); } ],
+  [ 'label-page', 'Fill-in page', async ( p ) => { await tap( p, '.lg-go' ); await p.waitForSelector( '.np-label-fig', { timeout: 90000 } ); await p.waitForTimeout( 1500 ); } ],
+  [ 'label-answers', 'Fill-in page: answers shown', async ( p ) => { await tap( p, '#np-answers' ); } ],
+  [ 'my-notes', 'My notes', async ( p ) => { await tap( p, '#np-back' ); await p.waitForTimeout( 600 ); await tap( p, '#card-close' ).catch( () => {} ); await tap( p, '#my-notes-quick' ); } ],
+  [ 'dash-today', 'Review: today', async ( p ) => { await p.keyboard.press( 'Escape' ); await p.reload(); await L.waitReady( p ); await L.dismissHints( p ); await tap( p, '#btn-review' ); } ],
   [ 'dash-practice', 'Review: practice', async ( p ) => { await p.locator( '.dash-nav-btn' ).nth( 1 ).tap(); } ],
   [ 'dash-exam', 'Review: mock exam setup', async ( p ) => { await p.locator( '.dash-nav-btn' ).nth( 2 ).tap(); } ],
   [ 'dash-progress', 'Review: progress', async ( p ) => { await p.locator( '.dash-nav-btn' ).nth( 3 ).tap(); } ],
-  [ 'question', 'Review question', async ( p ) => { await p.locator( '.dash-nav-btn' ).nth( 0 ).tap(); await p.waitForTimeout( 400 ); await p.tap( '#review-start' ); } ],
+  [ 'question', 'Review question', async ( p ) => { await p.locator( '.dash-nav-btn' ).nth( 0 ).tap(); await p.waitForTimeout( 400 ); await tap( p, '#review-start' ); } ],
   [ 'answered', 'Review question answered', async ( p, t ) => { await L.answerStep( p, await t.free() ); } ],
-  [ 'exam', 'Mock exam question', async ( p ) => { await p.tap( '#review-panel .rv-x' ); await p.waitForTimeout( 500 ); await p.tap( '#btn-review' ); await p.waitForTimeout( 800 ); await p.locator( '.dash-nav-btn' ).nth( 2 ).tap(); await p.tap( '#exam-start' ); } ],
-  [ 'exam-result', 'Mock exam result', async ( p, t ) => { for ( let i = 0; i < 6; i ++ ) { if ( ! await L.answerStep( p, await t.free() ) ) break; await p.waitForTimeout( 300 ); } await p.tap( '#exam-finish' ); await p.waitForTimeout( 400 ); const f = await L.visible( p, '#exam-finish' ); if ( f ) await f.tap(); } ],
+  [ 'exam', 'Mock exam question', async ( p ) => { await tap( p, '#review-panel .rv-x' ); await p.waitForTimeout( 500 ); await tap( p, '#btn-review' ); await p.waitForTimeout( 800 ); await p.locator( '.dash-nav-btn' ).nth( 2 ).tap(); await tap( p, '#exam-start' ); } ],
+  [ 'exam-result', 'Mock exam result', async ( p, t ) => { for ( let i = 0; i < 6; i ++ ) { if ( ! await L.answerStep( p, await t.free() ) ) break; await p.waitForTimeout( 300 ); } await tap( p, '#exam-finish' ); await p.waitForTimeout( 400 ); const f = await L.visible( p, '#exam-finish' ); if ( f ) await f.tap(); } ],
 ];
 
 // what a picky reviewer checks on one screen, measured in the page
@@ -66,6 +68,7 @@ function measure() {
     if ( ! shown( e ) ) continue;
     const text = ( e.innerText || e.value || e.placeholder || '' ).trim();
     const s = getComputedStyle( e );
+    if ( /vertical|sideways/.test( s.writingMode ) || e.closest( '[style*=vertical], #parts-tab' ) ) continue; // upright tab text: lines run the other way
     const lh = parseFloat( s.lineHeight ) || parseFloat( s.fontSize ) * 1.25;
     const own = [ ...e.childNodes ].some( ( n ) => n.nodeType === 3 && n.textContent.trim() );
     if ( text && ( own || /BUTTON|INPUT|TEXTAREA/.test( e.tagName ) ) ) {
