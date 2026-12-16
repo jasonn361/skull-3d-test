@@ -12,6 +12,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book } from './notes_book.js';
+import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
 export const ONE_ROW_MIN = 760; // from this window width the header and the tools share one row (the iPad upright: 810)
@@ -218,7 +219,8 @@ const LABEL_ZONE = 450;       // the same for a zone (a pale wash, so it must sh
 const LABEL_LENGTH = 24;      // sheet units: the same for a drawn line
 const LABEL_SAMPLES = 360;    // the most pieces of one region looked at
 function labelSamples( app, id, c ) {
-  const lm = app.landmarks, regions = lm.regions, curves = lm.curves, mesh = c.mesh;
+  // c.meshOf (a group's label page, label_group.js): each landmark on its own part's mesh
+  const lm = app.landmarks, regions = lm.regions, curves = lm.curves, mesh = ( c.meshOf && c.meshOf( id ) ) || c.mesh;
   const level = app.viewer.level || 'full';
   const inCrop = ( q ) => q && q.u >= c.crop.u0 && q.u <= c.crop.u1 && q.v >= c.crop.v0 && q.v <= c.crop.v1;
   const blocked = ( p ) => { try { return !! lm.pins._blocked( c.eye, p, c.meshes ); } catch ( e ) { return false; } };
@@ -723,6 +725,9 @@ function figSheets( app, part ) {
 // one page laid out: the figures on top (side by side or one above the other, whichever shows them
 // larger), the numbered lines below in two columns
 const FIG_TOP = 112, FIG_CAP = 26, ROW_STEP = 58, ROW_STEP_TIGHT = 46;
+// the bearings inset sits OUTSIDE its figure, right of the right tag column (owner 2026-12-16: an inset
+// in a corner covered what she was labelling): each figure's box keeps INSET_ROOM on its right for it
+const INSET_S = 88, INSET_ROOM = INSET_S + 8;
 function figLayout( app, part, sheetPlan, index, count, sheet ) {
   const figs = sheetPlan.figs, n = figs.reduce( ( t, f ) => t + f.pins.length, 0 ), per = Math.ceil( n / 2 );
   const step = per > 4 ? ROW_STEP_TIGHT : ROW_STEP;
@@ -736,7 +741,7 @@ function figLayout( app, part, sheetPlan, index, count, sheet ) {
   let bs = null, bestSize = - 1;
   for ( const comp of comps ) {
     let i = 0;
-    const rows = comp.map( ( m ) => { const idx = []; for ( let j = 0; j < m; j ++ ) idx.push( i ++ ); return { idx, h: ( W - 2 * G * m - 24 * ( m - 1 ) ) / idx.reduce( ( t, j ) => t + asp[ j ], 0 ) }; } );
+    const rows = comp.map( ( m ) => { const idx = []; for ( let j = 0; j < m; j ++ ) idx.push( i ++ ); return { idx, h: ( W - ( 2 * G + INSET_ROOM ) * m - 24 * ( m - 1 ) ) / idx.reduce( ( t, j ) => t + asp[ j ], 0 ) }; } );
     // a row as tall as its width allows, up to a common cap: the largest cap that fits the room
     const words = rows.length * FIG_CAP + ( rows.length - 1 ) * 14, room = H - words;
     let lo = 0, hi = room;
@@ -746,10 +751,10 @@ function figLayout( app, part, sheetPlan, index, count, sheet ) {
     let y = FIG_TOP + Math.max( 0, ( H - used ) / 2 ), size = Infinity;
     const out = [];
     for ( const r of rows ) {
-      const h = r.h * f, widths = r.idx.map( ( j ) => h * asp[ j ] + 2 * G );
+      const h = r.h * f, widths = r.idx.map( ( j ) => h * asp[ j ] + 2 * G + INSET_ROOM );
       let x = 40 + ( W - widths.reduce( ( t, w ) => t + w, 0 ) - 24 * ( r.idx.length - 1 ) ) / 2;
       y += FIG_CAP;
-      r.idx.forEach( ( j, k ) => { out[ j ] = { x: x + G, y, w: widths[ k ] - 2 * G, h }; x += widths[ k ] + 24; size = Math.min( size, h * Math.max( asp[ j ], 1 ) ); } );
+      r.idx.forEach( ( j, k ) => { out[ j ] = { x: x + G, y, w: widths[ k ] - 2 * G - INSET_ROOM, h }; x += widths[ k ] + 24; size = Math.min( size, h * Math.max( asp[ j ], 1 ) ); } );
       y += h + 14;
     }
     if ( size > bestSize ) { bestSize = size; bs = out; }
@@ -766,7 +771,10 @@ function figLayout( app, part, sheetPlan, index, count, sheet ) {
       pins = pins.map( ( q, i ) => [ q, rank( i ) ] ).sort( ( a, b2 ) => a[ 1 ] - b2[ 1 ] ).map( ( a ) => a[ 0 ] );
     }
     const cam = f.view.cam;
-    out.figs.push( { pic, crop: [ r5( cr.u0 ), r5( cr.v0 ), r5( cr.u1 ), r5( cr.v1 ) ], angle: { theta: r5( f.view.angle.theta ), phi: r5( f.view.angle.phi ) },
+    // the inset's place: beside the picture, right of its tag column, level with its top
+    const s = Math.round( Math.max( 56, Math.min( INSET_S, pic.h ) ) );
+    const inset = { x: pic.x + pic.w + G + 4, y: pic.y, s };
+    out.figs.push( { pic, inset, crop: [ r5( cr.u0 ), r5( cr.v0 ), r5( cr.u1 ), r5( cr.v1 ) ], angle: { theta: r5( f.view.angle.theta ), phi: r5( f.view.angle.phi ) },
       name: figAngleName( f.view.angle, part.id ).key,
       cam: { p: r4( cam.position.toArray() ), q: r4( cam.quaternion.toArray() ), fov: cam.fov, near: cam.near, far: cam.far } } );
     out.pins.push( ...pins );
@@ -897,6 +905,8 @@ function withWhole( app, partId, fig, fn ) {
 // where the inset goes: the corner of the figure's picture with the least of the part drawn in it and
 // no landmark's point (read from the picture just drawn)
 function insetSpot( x, k, fig, pins ) {
+  // a page laid out since 2026-12-16 keeps a place for it outside the picture
+  if ( fig.inset && fig.inset.s > 0 ) return { x: fig.inset.x, y: fig.inset.y, s: fig.inset.s, cost: 0, right: false, bottom: false };
   const p = fig.pic, s = Math.round( Math.max( 80, Math.min( 150, Math.min( p.w, p.h ) * 0.42 ) ) ), m = 6;
   const spots = [ [ p.x + m, p.y + p.h - s - m, 0, 1 ], [ p.x + m, p.y + m, 0, 0 ], [ p.x + p.w - s - m, p.y + p.h - s - m, 1, 1 ], [ p.x + p.w - s - m, p.y + m, 1, 0 ] ];
   let best = null;
@@ -954,7 +964,8 @@ function paintFigures( app, label, sheet, partId ) {
       const spot = fig.angle && insetSpot( x, k, fig, label.pins.filter( ( q ) => q.f === fi ) );
       if ( spot ) {
         if ( was ) { try { regions.setDisplay( { part: rec0 ? rec0.part : partId, ids: [], selected: null, lang: was.lang, names: false, colours: new Map() } ); } catch ( e ) { /* no patches */ } }
-        withWhole( app, partId, fig, ( crop, arrow ) => {
+        // every part at home (label_group.js withRest): a spread model in the inset shows teeth out of their sockets
+        withRest( app, [ ...app.viewer.parts.keys() ], () => withWhole( app, partId, fig, ( crop, arrow ) => {
           const a = ( crop[ 2 ] - crop[ 0 ] ) / ( crop[ 3 ] - crop[ 1 ] ), w = Math.round( a >= 1 ? spot.s : Math.max( 28, spot.s * a ) ), h = Math.round( a >= 1 ? Math.max( 28, spot.s / a ) : spot.s );
           const ix = spot.x + ( spot.right ? spot.s - w : 0 ), iy = spot.y + ( spot.bottom ? spot.s - h : 0 );
           x.save();
@@ -977,7 +988,7 @@ function paintFigures( app, label, sheet, partId ) {
           }
           x.restore();
           return r;
-        } );
+        } ) );
       }
     }
     paintLabelMarks( x, label );
@@ -988,8 +999,12 @@ function paintFigures( app, label, sheet, partId ) {
   }
   return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w: sheet.w, h: sheet.h } : null;
 }
-const okFigs = ( l ) => l.v !== 2 || ( Array.isArray( l.figs ) && l.figs.length > 0 && l.figs.every( ( f ) => f && f.pic && f.cam && Array.isArray( f.cam.p ) && Array.isArray( f.cam.q ) && Array.isArray( f.crop ) && f.crop.length === 4 ) );
+const okFigs = ( l ) => ( l.v !== 2 && l.v !== 3 ) || ( Array.isArray( l.figs ) && l.figs.length > 0 && l.figs.every( ( f ) => f && f.pic && f.cam && Array.isArray( f.cam.p ) && Array.isArray( f.cam.q ) && Array.isArray( f.crop ) && f.crop.length === 4 ) );
 const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins ) && Array.isArray( l.rows ) && Array.isArray( l.crop ) && l.crop.length === 4 && !! l.pic && l.rows.length >= l.pins.length && okFigs( l );
+
+// what label_group.js (a label page of several parts, 2026-12-15) uses of the label page's own code
+export const labelKit = { figView, figPlan, figScore, figLayout, figAngleName, labelPick, labelSamples, labelEntries, paintLabelMarks, insetSpot,
+  FIG_ANGLES, FIG_VIEW, FIG_CLEAR, FIG_MAX, SHEET_FIGS, SHEET_PINS, LABEL_LONG, LABEL_AREA, INSET_TINT };
 
 let current = null; // the open note page
 const undoLists = new Map(); // page id -> the undo list of this visit (3.8: the host's)
@@ -1053,9 +1068,10 @@ class NotePage {
       if ( kind === 'label' ) {
         // the patches of this level must be in before the picture is drawn (they are read once per level)
         try { await app.landmarks?.regions?.loadLevel?.( app.viewer.level ); } catch ( e ) { /* drawn without them */ }
-        const label = planFigures( app, this.part, sheet, o.labelSheet || 0 );
+        // a label page of several parts (the label chooser's group): label_group.js plans and draws it
+        const label = o.group ? await planGroup( app, o.group, sheet, o.labelSheet || 0 ) : planFigures( app, this.part, sheet, o.labelSheet || 0 );
         const view = label && currentView( app );
-        const still = label && paintFigures( app, label, sheet, this.part.id );
+        const still = label && ( label.v === 3 ? paintGroup( app, label, sheet ) : paintFigures( app, label, sheet, this.part.id ) );
         if ( ! still ) return false;
         this.still = still;
         bg = { kind: 'view', view, model: modelVersion( app ), label };
@@ -1207,8 +1223,8 @@ class NotePage {
       const rec = await readBlob( notes, 'still:' + this.page.id.slice( 5 ) );
       if ( rec && rec.jpeg instanceof Uint8Array ) return { kind: 'img', url: bytesUrl( rec.jpeg ), revoke: true };
     }
-    if ( here && ! this.modelChanged && ! this.o.retired && canTakeStill( app ) && this.label && this.label.v === 2 ) {
-      const still = paintFigures( app, this.label, this.page.sheet, this.page.part );
+    if ( here && ! this.modelChanged && ! this.o.retired && canTakeStill( app ) && this.label && this.label.v >= 2 ) {
+      const still = this.label.v === 3 ? paintGroup( app, this.label, this.page.sheet ) : paintFigures( app, this.label, this.page.sheet, this.page.part );
       if ( still ) {
         notes.writeStill( this.page.id, { w: still.w, h: still.h, model: bg.model, jpeg: dataUrlBytes( still.url ) } );
         return { kind: 'img', url: still.url };
@@ -1393,8 +1409,8 @@ class NotePage {
     const act = ( id, key, fn ) => { const b = button( 'np-pill-btn' ); b.id = id; b.textContent = t( key ); b.addEventListener( 'click', fn ); return b; };
     if ( this.shape ) seg( el( 'span', null, fill( t( 'shape_hint' ), { name: t( SHAPE_KEYS[ this.shape ] ) } ) ), act( 'np-shape-cancel', 'shape_cancel', () => this.cancelShape() ) );
     if ( this.label ) {
-      const L = this.label, more = L.v === 2 && L.sheet + 1 < L.of && typeof this.o.labelNext === 'function';
-      seg( el( 'span', null, fill( t( 'label_sub' ), { n: L.pins.length } ) ), act( 'np-answers', this.answers ? 'label_hide' : 'label_show', () => this.setAnswers( ! this.answers ) ),
+      const L = this.label, more = L.v >= 2 && L.sheet + 1 < L.of && typeof this.o.labelNext === 'function';
+      seg( el( 'span', null, fill( t( L.tier === 'names' ? 'label_sub_names' : 'label_sub' ), { n: L.pins.length } ) ), act( 'np-answers', this.answers ? 'label_hide' : 'label_show', () => this.setAnswers( ! this.answers ) ),
         ...( more ? [ act( 'np-label-next', 'label_next', () => this.nextFigures() ) ] : [] ) );
     }
     const ts = this.ink ? this.ink.tapeStats() : { n: 0, open: 0 };
@@ -1425,11 +1441,12 @@ class NotePage {
   // the names of a label page's landmarks, in the page's language now
   answerNames() {
     const lm = this.app.landmarks;
-    return this.label.pins.map( ( p ) => { const e = lm && lm.byId && lm.byId.get( p.id ); return e && e.card && e.card.names ? nameOf( e.card.names ) : ''; } );
+    const own = this.label.names || {}; // a group page's part and series names (label_group.js)
+    return this.label.pins.map( ( p ) => { if ( own[ p.id ] ) return nameOf( own[ p.id ] ); const e = lm && lm.byId && lm.byId.get( p.id ); return e && e.card && e.card.names ? nameOf( e.card.names ) : ''; } );
   }
   words() {
     const L = this.label, box = this.wordsEl = el( 'div', 'np-label' );
-    box.append( el( 'p', 'np-label-title', fill( t( 'label_title' ), { name: nameOf( this.part.name ) } ) ) );
+    box.append( el( 'p', 'np-label-title', fill( t( 'label_title' ), { name: nameOf( L.group ? L.group.names : this.part.name ) } ) ) );
     for ( const w of this.figureWords() ) {
       const p = el( 'p', w.cls, w.text );
       p.style.left = w.x + 'px'; p.style.top = w.y + 'px';
@@ -1448,10 +1465,10 @@ class NotePage {
   // a page of figures: the line under the title (which landmarks, which page) and each figure's caption
   figureWords() {
     const L = this.label;
-    if ( ! L || L.v !== 2 ) return [];
-    const out = [ { cls: 'np-label-sub', x: 40, y: 88, text: fill( t( L.tier === 'more' ? 'label_more' : 'label_core' ), { i: ( L.sheet | 0 ) + 1, n: L.of | 0 } ) } ];
+    if ( ! L || ( L.v !== 2 && L.v !== 3 ) ) return [];
+    const out = [ { cls: 'np-label-sub', x: 40, y: 88, text: fill( t( L.tier === 'more' ? 'label_more' : L.tier === 'names' ? 'label_names' : 'label_core' ), { i: ( L.sheet | 0 ) + 1, n: L.of | 0 } ) } ];
     L.figs.forEach( ( f, i ) => out.push( { cls: 'np-label-fig', x: f.pic.x - TAG_GUTTER, y: f.pic.y - 22, w: f.pic.w + 2 * TAG_GUTTER,
-      text: String.fromCharCode( 65 + i ) + ' · ' + t( f.name || 'fig_front' ) } ) );
+      text: String.fromCharCode( 65 + i ) + ' · ' + ( f.part ? nameOf( f.part ) + ' · ' : '' ) + t( f.name || 'fig_front' ) } ) );
     return out;
   }
   setAnswers( on ) {
@@ -1467,7 +1484,7 @@ class NotePage {
     const font = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
     c.fillStyle = '#1d1d1f'; c.font = '650 22px ' + font;
-    c.fillText( fill( t( 'label_title' ), { name: nameOf( this.part.name ) } ), 40, 78 );
+    c.fillText( fill( t( 'label_title' ), { name: nameOf( L.group ? L.group.names : this.part.name ) } ), 40, 78 );
     for ( const w of this.figureWords() ) {
       c.fillStyle = w.cls === 'np-label-sub' ? '#5b6b82' : '#1d1d1f';
       c.font = ( w.cls === 'np-label-sub' ? '500 14px ' : '600 14px ' ) + font;
@@ -1524,7 +1541,7 @@ class NotePage {
     const layer = this.tagLayer = el( 'div', 'np-tag-hits' );
     label.pins.forEach( ( q, i ) => {
       const g = tags[ i ];
-      if ( ! g || ! lm.byId.get( q.id ) ) return;
+      if ( ! g || ! ( lm.byId.get( q.id ) || isGroupPin( q.id ) ) ) return;
       const b = button( 'np-tag-hit' );
       b.dataset.pin = q.id;
       b.dataset.n = String( i + 1 );
@@ -1550,8 +1567,9 @@ class NotePage {
     if ( this.popup && this.popup.anchor === anchor ) { this.closePopup(); return; }
     const id = this.label.pins[ i ].id, menu = el( 'div', 'np-menu' );
     menu.id = 'np-tag-menu';
-    menu.append( el( 'p', 'np-menu-head', fill( t( 'label_tag_n' ), { n: i + 1 } ) ) );
-    const row = this.menuRow( menu, 'label_tag_go_short', 'view', () => this.showLandmark( i, anchor ) );
+    menu.append( el( 'p', 'np-menu-head', fill( t( isGroupPin( id ) ? 'label_tag_part' : 'label_tag_n' ), { n: i + 1 } ) ) );
+    // a name pin of a group page (no landmark to show in place) goes to its part on the model
+    const row = this.menuRow( menu, 'label_tag_go_short', 'view', () => isGroupPin( id ) ? this.goToLandmark( id ) : this.showLandmark( i, anchor ) );
     row.dataset.pin = id;
     this.popupAt( anchor, menu, 'beside' );
     row.focus( { preventScroll: true } );
@@ -1657,7 +1675,7 @@ class NotePage {
     this.closePopup();
     const app = this.app;
     this.close().then( () => {
-      try { app.landmarks && app.landmarks.select( id, { source: 'list' } ); } catch ( e ) { /* the page is closed; the model stays */ }
+      try { if ( isGroupPin( id ) ) goToGroupPin( app, id, this.label ); else app.landmarks && app.landmarks.select( id, { source: 'list' } ); } catch ( e ) { /* the page is closed; the model stays */ }
       this.host.layout?.();
     } );
   }
@@ -2939,7 +2957,7 @@ class NotePage {
     return opened;
   }
   // a label page of figures: the part's next page of figures (a new label page)
-  nextFigures() { const o = this.o, next = ( this.label.sheet | 0 ) + 1; return this.close().then( () => o.labelNext?.( next ) ); }
+  nextFigures() { const o = this.o, next = ( this.label.sheet | 0 ) + 1, group = this.label.group || null; return this.close().then( () => o.labelNext?.( next, group ) ); }
   openHelp() {
     const box = el( 'div', 'np-panel' );
     box.id = 'np-help';

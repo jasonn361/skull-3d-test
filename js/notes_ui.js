@@ -13,6 +13,7 @@ import { notice } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
 import { openNotePage, openPage, livePages, makeThumb, readBlob, labelEntries, el, button, icon } from './note_page.js';
+import { openLabelChooser } from './label_group.js';
 
 const $ = ( id ) => document.getElementById( id );
 const BOX_MIN = 66; // the note box with no text: two lines
@@ -624,7 +625,7 @@ class NotesFeature {
     menu.setAttribute( 'aria-label', fill( t( 'bg_title' ), { name: nameOf( b.part.name ) } ) );
     menu.append( el( 'p', 'note-bg-title', fill( t( 'bg_title' ), { name: nameOf( b.part.name ) } ) ) );
     const grid = el( 'div', 'note-bg-grid' );
-    const can = canTakeStill( this.app ), marks = labelEntries( this.app, b.part.id ).length;
+    const can = canTakeStill( this.app );
     // each kind of page as a small picture of what she will get
     for ( const [ kind, key, ico, sub ] of [ [ 'view', 'bg_view', 'view', 'bg_view_sub' ], [ 'label', 'bg_label', 'label', 'bg_label_sub' ], [ 'plain', 'bg_plain', null, null ], [ 'lined', 'bg_lined', null, null ], [ 'grid', 'bg_grid', null, null ] ] ) {
       const row = button( 'note-bg-row' );
@@ -635,11 +636,17 @@ class NotesFeature {
       if ( ico ) pic.append( icon( ico, 30 ) );
       const words = el( 'span', 'note-bg-words' );
       words.append( el( 'span', null, t( key ) ) );
-      const off = ( kind === 'view' || kind === 'label' ) && ! can ? 'bg_view_off' : kind === 'label' && ! marks ? 'bg_label_off' : null;
+      // a part with no landmarks of its own can still be labelled with its group (label_group.js)
+      const off = ( kind === 'view' || kind === 'label' ) && ! can ? 'bg_view_off' : null;
       if ( off ) { row.disabled = true; words.append( el( 'span', 'note-bg-off', t( off ) ) ); }
       else if ( sub ) words.append( el( 'span', 'note-bg-sub', t( sub ) ) );
       row.append( pic, words );
-      row.addEventListener( 'click', () => { this.closeBgMenu(); this.openPageOf( b.part, { bg: kind } ); } );
+      // "label the diagram": first the chooser of what to label (this part, its group, a whole region,
+      // several parts) and with what (part names, core or all landmarks): label_group.js
+      if ( kind === 'label' ) row.addEventListener( 'click', () => openLabelChooser( this.app, b.part, menu, {
+        start: ( group ) => { this.closeBgMenu(); this.openPageOf( b.part, { bg: 'label', group } ); },
+        back: () => { this.closeBgMenu(); this.openBgMenu(); } } ) );
+      else row.addEventListener( 'click', () => { this.closeBgMenu(); this.openPageOf( b.part, { bg: kind } ); } );
       grid.append( row );
     }
     menu.append( grid );
@@ -709,8 +716,8 @@ class NotesFeature {
         // brief 38: the bands over and under the sheet
         neighbours: ( cur ) => this.neighbours( cur ),
         goTo: ( tg, dir, extra ) => this.goTo( tg, dir, extra ),
-        labelSheet: o.labelSheet || 0,
-        labelNext: ( i ) => this.openPageOf( part, { bg: 'label', labelSheet: i } ),
+        labelSheet: o.labelSheet || 0, group: o.group || null,
+        labelNext: ( i, group ) => this.openPageOf( part, { bg: 'label', labelSheet: i, group: group || null } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
         needThumb: !! o.pageId && ! this.thumbs.has( o.pageId ),
         text: () => { const rec = this.notes.noteFor( part.id ); return this.box && this.box.part.id === part.id ? this.ta.value : rec ? rec.text : ''; },
