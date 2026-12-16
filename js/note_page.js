@@ -1103,6 +1103,14 @@ class NotePage {
           }
         }
         background = { kind: 'img', url: still.url };
+      } else if ( kind === 'view' && ! o.flatView ) {
+        // 2026-12-16 (his ask: "This view" and the 3D picture are one): a 3D page is a plain page
+        // whose top holds a 3D picture of the view, page-wide, that turns on the page ("Đổi góc
+        // nhìn" on the picture) and can be drawn over; no trip back to the 3D view
+        if ( ! canTakeStill( app ) ) return false;
+        bg = { kind: 'plain' };
+        background = { kind: 'blank' };
+        this.firstPic = 'view';
       } else if ( kind === 'view' ) {
         const still = takeStill( app );
         if ( ! still ) return false;
@@ -1212,6 +1220,11 @@ class NotePage {
     this.modal( true );
     this.root.focus( { preventScroll: true } );
     if ( this.isNew ) this.keepNew();
+    if ( this.firstPic ) {
+      const k = this.firstPic, was = this.dev.tool;
+      this.firstPic = null;
+      this.addPicture( k, null, true ).then( ( ok ) => { if ( ok && ! this.closed ) { this.unchoosePic(); if ( was !== 'text' ) this.setTool( was ); } } );
+    }
     return true;
   }
   // 2026-12-16 (his ask): a new page is stored as soon as it opens, so leaving it untouched (back to
@@ -2307,7 +2320,7 @@ class NotePage {
   canAddPhoto() {
     return ! this.o.retired && ! this.label && ! this.headless;
   }
-  async addPicture( kind = 'part', given = null ) {
+  async addPicture( kind = 'part', given = null, wide = false ) {
     this.closePopup();
     if ( this.edit ) this.endEdit();
     this.cancelShape();
@@ -2327,10 +2340,12 @@ class NotePage {
     if ( ! r || ! r.stored ) { notice( () => t( r && r.space ? 'notes_space_low' : 'np_pic_failed' ), 4000 ); this.syncLines(); return false; }
     // about half the page's width, never more than 60 % of its height (a long bone stands narrow)
     const sheet = this.page.sheet, ar = Math.round( shot.h / shot.w * 1e4 ) / 1e4;
-    const w = Math.round( Math.max( PIC_MIN_W, Math.min( 360, sheet.w * 0.5, sheet.h * 0.6 / ar ) ) ), h = w * ar;
+    let w = Math.round( Math.max( PIC_MIN_W, Math.min( 360, sheet.w * 0.5, sheet.h * 0.6 / ar ) ) ), h = w * ar;
     const v = this.ink.getView(), s = v.scale || 1;
     const cx = ( this.area.clientWidth / 2 - ( v.ox || 0 ) ) / s, cy = ( this.area.clientHeight / 2 - ( v.oy || 0 ) ) / s;
     let x = Math.round( Math.max( 0, Math.min( sheet.w - w, cx - w / 2 ) ) ), y = Math.round( Math.max( 0, Math.min( sheet.h - h, cy - h / 2 ) ) * 4 ) / 4;
+    // a 3D page's own picture: page-wide at the top (two thirds of the page at most)
+    if ( wide ) { w = Math.round( Math.min( sheet.w - 48, sheet.h * 0.66 / ar ) ); h = w * ar; x = Math.round( ( sheet.w - w ) / 2 ); y = 24; }
     // a new picture never lands right on top of one already there: step it down and right (back to the corner at the edge)
     const near = () => [ ...this.boxes.values() ].some( o => o.pic && ! o.erased && Math.abs( o.x - x ) < 24 && Math.abs( o.y - y ) < 24 );
     for ( let i = 0; i < 8 && near(); i++ ) {
