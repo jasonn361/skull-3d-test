@@ -11,7 +11,7 @@
 // - at the end: the score, and the list of misses and unanswered questions with their answers.
 // The scope is the open section (only the lower limb has questions so far).
 import { fill, getLang, nameOf, t } from './i18n.js';
-import { btn, el } from './review_ui.js';
+import { btn, dashBack, el } from './review_ui.js';
 
 export const EXAM_COUNTS = [ 20, 40, 60 ];
 export const SECONDS_PER_QUESTION = 45;
@@ -164,7 +164,7 @@ export function saidLine( engine, view, verdict, resp ) {
 
 // The end: the score, and every miss and unanswered question with its answer.
 // rows: [ { view, verdict or null } ] in the order asked; timeUp: the time ended it.
-export function examResult( { engine, rows, timeUp, onAgain, onBack, onReview = null, onRetry = null, title = null, took = null, limit = null, over: overMs = 0 } ) {
+export function examResult( { engine, rows, timeUp, onAgain, onBack, onDash = null, onReview = null, onRetry = null, title = null, took = null, limit = null, over: overMs = 0 } ) {
   const box = el( 'div', 'rv-exam-end' );
   box.id = 'exam-result';
   const n = rows.length, right = rows.filter( ( r ) => r.verdict && r.verdict.ok ).length;
@@ -194,6 +194,8 @@ export function examResult( { engine, rows, timeUp, onAgain, onBack, onReview = 
   const wrongN = rows.filter( ( r ) => ! r.verdict || ! r.verdict.ok ).length;
   if ( onRetry && wrongN ) { const b = btn( fill( t( 'dash_retry_these' ), { n: wrongN } ), 'rv-btn', onRetry ); b.id = 'exam-retry'; tools.append( b ); }
   if ( tools.children.length ) box.append( tools );
+  // the way back to the dashboard, at once under the score (his ask, 2026-12-16, brief 63)
+  box.append( dashBack( onDash || onBack, 'dash-back' ) );
   const missed = rows.filter( ( r ) => ! r.verdict || ! r.verdict.ok );
   if ( missed.length ) {
     box.append( el( 'h3', 'rv-exam-title', t( 'exam_misses' ) ) );
@@ -215,7 +217,7 @@ export function examResult( { engine, rows, timeUp, onAgain, onBack, onReview = 
   const row = el( 'div', 'rv-row' );
   const again = btn( t( 'exam_again' ), 'rv-btn', onAgain );
   again.id = 'exam-again';
-  row.append( again, btn( t( 'exam_back' ), 'rv-btn', onBack ) );
+  row.append( again, dashBack( onDash || onBack, 'dash-back-end' ) );
   box.append( row );
   return box;
 }

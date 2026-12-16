@@ -359,6 +359,8 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: the progress store was left as it was after pass 4', f.store === original && app.notes.store === original );
   await passExam( app, f, original, { check, stage, out: res } );
   check( 'review: the progress store was left as it was after the mock exam', f.store === original && app.notes.store === original );
+  await passDashBack( app, f, original, { check, stage, out: res } );
+  check( 'review: the progress store was left as it was after the dashboard return cases', f.store === original && app.notes.store === original );
   // a landmark open on its card before the panel is open again after it
   stage( 'review: an open landmark comes back' );
   // (brief 62: a side part's landmark: the card's content id opens the right side's entry)
@@ -737,6 +739,233 @@ async function pass4( app, f, original, { check, stage, out } ) {
   } finally {
     if ( f.open ) f.close();
     v.setPartsHidden( [ hide ], false );
+    f.useStore( original );
+  }
+}
+
+// ---- brief 63 (his asks 2026-12-16): "Back to dashboard" on every finished screen, and the card and
+// the panel never fight: the one used last is in front ----
+const todayN = () => Number( document.querySelector( '#review-panel .dash-tile.today .dash-big' )?.textContent || -1 );
+const onDash = ( f ) => !! f.body.querySelector( '.dash #dash-today' ) && ! f.seq && ! f.result && ! f.areview && f.body.scrollTop === 0 && ! document.body.classList.contains( 'rv-asking' );
+// answer every question of the running sequence through its boxes; the number answered
+async function answerAll( f, max = 70 ) {
+  let n = 0;
+  for ( let i = 0; i < max && f.seq; i ++ ) {
+    const q = document.querySelector( '#review-panel .rv-q' );
+    if ( ! q ) break;
+    if ( answerBox( q ) ) n ++;
+    await wait( 15 );
+    const next = q.querySelector( '.rv-next' );
+    if ( ! next || next.hidden ) break;
+    next.click();
+    await wait( 15 );
+  }
+  return n;
+}
+// her own pick: a pointer down outside the panel (as a tap on the model or the parts list), then the list's pick
+async function herPick( app, id ) {
+  document.body.dispatchEvent( new PointerEvent( 'pointerdown', { bubbles: true } ) );
+  app.pickFromList( id );
+  await wait( 60 );
+}
+const inFront = ( f ) => ( { card: vis( document.getElementById( 'card' ) ) && getComputedStyle( document.getElementById( 'card' ) ).visibility !== 'hidden', panel: vis( f.panel ) } );
+
+async function passDashBack( app, f, original, { check, stage, out } ) {
+  stage( 'review: back to the dashboard from every finished screen (brief 63)' );
+  const res = out.dashBack = {};
+  const c = clock();
+  const mem = await openStore( { backend: 'memory', now: c.now } );
+  f.useStore( mem, { now: c.now } );
+  const wide = matchMedia( '(min-width: 900px) and (min-aspect-ratio: 1/1)' ).matches;
+  try {
+    if ( ! f.open ) f.openPanel();
+    f.renderStart();
+    await wait( 30 );
+    const dashH = f.panel.getBoundingClientRect().height;
+    // the daily review, finished
+    click( document.getElementById( 'review-start' ) );
+    await wait( 30 );
+    const askH = f.panel.getBoundingClientRect().height;
+    const n1 = await answerAll( f );
+    const b1 = document.getElementById( 'dash-back' );
+    check( 'dash back: the finished daily review shows "Back to dashboard"', !! b1 && vis( b1 ) && !! f.body.querySelector( '.rv-end' ) && b1.textContent.trim() === t( 'dash_back_dash' ), n1 );
+    click( b1 );
+    await wait( 60 );
+    res.daily = { n1, today: todayN() };
+    check( 'dash back: it lands on the dashboard (Today, at the top) with today\'s answers counted', onDash( f ) && todayN() === n1, JSON.stringify( res.daily ) );
+    if ( ! wide ) {
+      const backH = f.panel.getBoundingClientRect().height;
+      res.heights = { dashH, askH, backH };
+      check( 'dash back: upright, the sheet is back to its dashboard height (taller than during questions)', backH > askH + 20 && Math.abs( backH - dashH ) < 2, JSON.stringify( res.heights ) );
+    }
+    let before = todayN();
+    // the quick quiz, finished; answer review from its result, then back
+    click( document.getElementById( 'dash-quick' ) );
+    await wait( 30 );
+    const n2 = await answerAll( f );
+    check( 'dash back: the quick quiz result shows "Back to dashboard" beside Review answers and Retry', !! document.getElementById( 'exam-result' ) && vis( document.getElementById( 'dash-back' ) ) && !! document.getElementById( 'dash-back-end' ) && !! document.getElementById( 'exam-review' ) );
+    click( document.getElementById( 'exam-review' ) );
+    await wait( 60 );
+    check( 'dash back: answer review offers "Back to dashboard" too', !! document.getElementById( 'answer-review' ) && vis( document.getElementById( 'areview-dash' ) ) && !! document.getElementById( 'areview-back' ) );
+    click( document.getElementById( 'areview-dash' ) );
+    await wait( 60 );
+    res.quick = { n2, before, today: todayN() };
+    check( 'dash back: from answer review it lands on the dashboard with the quiz counted', onDash( f ) && todayN() === before + n2, JSON.stringify( res.quick ) );
+    // retry wrong answers (from the dashboard's tool), finished
+    before = todayN();
+    const retry = document.getElementById( 'dash-retry' );
+    if ( retry && ! retry.disabled ) {
+      click( retry );
+      await wait( 30 );
+      const n3 = await answerAll( f );
+      check( 'dash back: the "Retry wrong answers" result shows it', vis( document.getElementById( 'dash-back' ) ) && f.exam === null );
+      click( document.getElementById( 'dash-back' ) );
+      await wait( 60 );
+      res.retry = { n3, before, today: todayN() };
+      check( 'dash back: back from the retry, counted', onDash( f ) && todayN() === before + n3, JSON.stringify( res.retry ) );
+    } else check( 'dash back: the retry tool has wrong answers to retry', false, 'disabled' );
+    // weak spots: the quiz of the weak items (the tool when it has some, else the same quiz by hand)
+    before = todayN();
+    const weakB = document.getElementById( 'dash-weak' );
+    if ( weakB && ! weakB.disabled ) click( weakB ); else f.beginQuiz( 'weak', f.engine.order.slice( 0, 5 ) );
+    await wait( 30 );
+    const n4 = await answerAll( f );
+    check( 'dash back: the "Weak spots" result shows it', vis( document.getElementById( 'dash-back' ) ) );
+    click( document.getElementById( 'dash-back-end' ) );
+    await wait( 60 );
+    res.weak = { n4, before, today: todayN(), tool: !! ( weakB && ! weakB.disabled ) };
+    check( 'dash back: back from weak spots (the lower button), counted', onDash( f ) && todayN() === before + n4, JSON.stringify( res.weak ) );
+    // test this part, handed in half way
+    f.saved.focus = 'bone:' + RV.bone;
+    f.renderStart();
+    before = todayN();
+    click( document.getElementById( 'part-test' ) );
+    await wait( 30 );
+    let n5 = 0;
+    for ( let i = 0; i < 3 && f.seq; i ++ ) { const q = document.querySelector( '#review-panel .rv-q' ); if ( q && answerBox( q ) ) n5 ++; await wait( 15 ); q?.querySelector( '.rv-next' )?.click(); await wait( 15 ); }
+    f.finishExam( false );
+    await wait( 30 );
+    check( 'dash back: the "Test this part" result shows it', vis( document.getElementById( 'dash-back' ) ) );
+    click( document.getElementById( 'dash-back' ) );
+    await wait( 60 );
+    res.part = { n5, before, today: todayN() };
+    check( 'dash back: back from the part test, its clock stopped, counted', onDash( f ) && ! f.exam && todayN() === before + n5, JSON.stringify( res.part ) );
+    // a study round of the part, finished
+    click( document.getElementById( 'part-study' ) );
+    await wait( 30 );
+    await answerAll( f );
+    check( 'dash back: the end of "Study this part" shows it', vis( document.getElementById( 'dash-back' ) ) && !! document.getElementById( 'part-again' ) );
+    click( document.getElementById( 'dash-back' ) );
+    await wait( 60 );
+    check( 'dash back: back from a study round', onDash( f ) );
+    f.saved.focus = null;
+    f.renderStart();
+    // the mock exam, handed in; then answer review, then back
+    before = todayN();
+    click( document.getElementById( 'exam-start' ) );
+    await wait( 30 );
+    let n6 = 0;
+    for ( let i = 0; i < 4 && f.seq; i ++ ) { const q = document.querySelector( '#review-panel .rv-q' ); if ( q && answerBox( q ) ) n6 ++; await wait( 15 ); q?.querySelector( '.rv-next' )?.click(); await wait( 15 ); }
+    f.finishExam( false );
+    await wait( 30 );
+    check( 'dash back: the mock exam result shows it with Review answers and Retry the missed', vis( document.getElementById( 'dash-back' ) ) && !! document.getElementById( 'exam-review' ) && !! document.getElementById( 'exam-retry' ) );
+    click( document.getElementById( 'exam-review' ) );
+    await wait( 60 );
+    click( document.getElementById( 'areview-back' ) );
+    await wait( 60 );
+    check( 'dash back: "Back" from answer review still returns to the result', !! document.getElementById( 'exam-result' ) );
+    // scrolled down the result, the dashboard still opens at the top
+    f.body.scrollTop = 9999;
+    click( document.getElementById( 'dash-back' ) );
+    await wait( 60 );
+    res.exam = { n6, before, today: todayN(), hist: f.body.querySelectorAll( '#dash-progress .dash-hist li, #dash-progress li' ).length };
+    check( 'dash back: back from the mock exam, at the top, counted', onDash( f ) && todayN() === before + n6, JSON.stringify( res.exam ) );
+    // a test opened from her list keeps its one Back (to the dashboard)
+    f.openHistory( 0 );
+    await wait( 60 );
+    check( 'dash back: a test opened from her list has Back only (it already goes to the dashboard)', !! document.getElementById( 'answer-review' ) && ! document.getElementById( 'areview-dash' ) );
+    click( document.getElementById( 'areview-back' ) );
+    await wait( 60 );
+    check( 'dash back: and Back lands on the dashboard', !! f.body.querySelector( '.dash' ) );
+
+    // ---- the card and the panel: the one used last is in front ----
+    stage( 'review: the card and the panel take turns in front (brief 63)' );
+    const parts = [ ...app.viewer.parts.keys() ];
+    const pA = parts.find( ( id ) => ofBone( id, RV.sel ) ), pB = parts.find( ( id ) => ofBone( id, RV.bone ) );
+    f.userAt = -1e9;
+    f.renderStart();
+    const dashScroll = ( f.body.scrollTop = 120, f.body.scrollTop );
+    await herPick( app, pA );
+    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
+    const s1 = inFront( f );
+    const cr = document.getElementById( 'card' ).getBoundingClientRect(), ar = document.getElementById( 'app' ).getBoundingClientRect();
+    await wait( 400 );
+    const ins = app.viewer.insets;
+    const insetOk = wide ? Math.abs( ins.right - ( ar.right - cr.left ) ) < 40 : Math.abs( ins.bottom - ( ar.bottom - cr.top + 6 ) ) < 40;
+    res.front1 = { s1, ins: { right: Math.round( ins.right ), bottom: Math.round( ins.bottom ) }, card: { left: Math.round( cr.left ), top: Math.round( cr.top ) } };
+    check( 'front: a part she picks with the panel open shows its card in front, the panel kept behind', s1.card && ! s1.panel && f.open && app.viewer.selected === pA && vis( document.getElementById( 'card-back-review' ) ), JSON.stringify( res.front1 ) );
+    check( 'front: the model\'s free area follows the card in front', insetOk, JSON.stringify( res.front1 ) );
+    click( document.getElementById( 'card-back-review' ) );
+    await wait( 60 );
+    const s2 = inFront( f );
+    check( 'front: one tap on the card\'s pill brings the review back as it was (same page, same place)', s2.panel && ! s2.card && !! f.body.querySelector( '.dash' ) && f.body.scrollTop === dashScroll && f.button.getAttribute( 'aria-expanded' ) === 'true', JSON.stringify( { s2, top: f.body.scrollTop, dashScroll } ) );
+    // the Review button does the same (it no longer closes the panel while the card is in front)
+    await herPick( app, pB );
+    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
+    click( f.button );
+    await wait( 60 );
+    check( 'front: with the card in front the Review button brings the panel back (it does not close it)', f.open && inFront( f ).panel && ! inFront( f ).card );
+    // the card closed while in front: the panel comes back
+    await herPick( app, pA );
+    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
+    app.viewer.select( null );
+    await wait( 60 );
+    check( 'front: closing the card in front brings the panel back', f.open && inFront( f ).panel && ! document.body.classList.contains( 'rv-card-front' ) );
+    // the part the review itself shows (already selected) picked by her: its card comes in front too
+    f.showItem( RV.bone );
+    await wait( 60 );
+    const shownSel = app.viewer.selected;
+    const ownFront = document.body.classList.contains( 'rv-card-front' );
+    await herPick( app, shownSel );
+    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
+    check( 'front: picking the part the review already shows brings its card in front (and the review\'s own showing did not)', !! shownSel && ! ownFront && inFront( f ).card && ! inFront( f ).panel, JSON.stringify( { shownSel, ownFront } ) );
+    click( document.getElementById( 'card-back-review' ) );
+    await wait( 60 );
+    // the review's own selections (a question's part) never bring the card in front
+    f.userAt = -1e9;
+    click( document.getElementById( 'review-start' ) );
+    await wait( 30 );
+    await answerAll( f, 6 );
+    check( 'front: the review\'s own selections keep the panel in front', ! document.body.classList.contains( 'rv-card-front' ) && inFront( f ).panel );
+    // during a timed mock exam: the card in front, the clock still running and shown on its pill;
+    // back, the same question waits
+    f.backToDash();
+    click( document.getElementById( 'exam-start' ) );
+    await until( () => f.exam && f.seq && f.seq.current(), 3000 );
+    const qBefore = f.seq.current().index;
+    const exBefore = { exam: !! f.exam, src: f.seq && f.seq.src, sel: app.viewer.selected, front: document.body.classList.contains( 'rv-card-front' ) };
+    await herPick( app, pB );
+    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
+    const pill = document.getElementById( 'card-back-review' );
+    res.examPill = { pill: pill && pill.textContent, exBefore, exam: !! f.exam, src: f.seq && f.seq.src, sel: app.viewer.selected };
+    check( 'front: during a timed test the card comes in front, the clock runs on and shows on the card\'s pill', inFront( f ).card && !! f.exam && f.exam.timer && /\d+:\d\d/.test( pill?.textContent || '' ), JSON.stringify( res.examPill ) );
+    click( f.button );
+    await wait( 60 );
+    check( 'front: back to the test, the same question waits, unanswered', inFront( f ).panel && !! f.exam && f.seq.current().index === qBefore && !! document.querySelector( '#review-panel .rv-q' ) && ! document.querySelector( '#review-panel .rv-verdict' ) );
+    f.finishExam( false );
+    await wait( 30 );
+    f.close();
+    await wait( 60 );
+    // the other way: a card open, then Review: the panel in front
+    await herPick( app, pA );
+    await until( () => vis( document.getElementById( 'card' ) ), 2000 );
+    click( f.button );
+    await wait( 60 );
+    check( 'front: opening Review while a card is open brings the panel in front', f.open && inFront( f ).panel && ! inFront( f ).card && ! document.body.classList.contains( 'rv-card-front' ) );
+  } finally {
+    if ( f.open ) f.close();
+    f.saved.focus = null;
+    f.writeSettings();
     f.useStore( original );
   }
 }

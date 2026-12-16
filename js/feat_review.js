@@ -7,7 +7,7 @@ import { $ } from './ui.js';
 import { openStore } from './store.js';
 import { loadRenames } from './content.js';
 import { ASK_KINDS, makeReview } from './progress.js';
-import { btn, doneLine, el, questionView, startPage, storageLine, studyBlock } from './review_ui.js';
+import { btn, dashBack, doneLine, el, questionView, startPage, storageLine, studyBlock } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
 import { Sequence } from './questions.js';
 import { schedule } from './review.js';
@@ -57,7 +57,10 @@ function swap( root, ...nodes ) {
 class ReviewFeature {
   constructor( app, host, section ) {
     this.app = app;
-    this.host = host;
+    // the review's own selections (a question's part, the view put back) go through this host, so
+    // they are told apart from a part she picks herself (brief 63: that one brings its card in front)
+    this.owning = 0;
+    this.host = Object.assign( Object.create( host ), { selectPart: ( ...a ) => this.own( () => host.selectPart( ...a ) ) } );
     this.section = section;
     this.viewer = app.viewer;
     this.card = app.sectionCard;
@@ -70,9 +73,11 @@ class ReviewFeature {
     this.open = false;
     this.persistAsked = false;
     this.saved = this.readSettings();
-    this.model = new ReviewModel( app, host );   // the model during the review (pass 4)
+    this.model = new ReviewModel( app, this.host );   // the model during the review (pass 4)
     this.pendingTap = null;   // the open "tap it" question's answer function
     this.exam = null;         // the running mock exam: { ends, rows, timer }
+    this.cardIsFront = false; // the part's card in front of the open panel (brief 63)
+    this.userAt = -1e9;       // her last tap or key outside the panel (performance.now())
     this.ready = this.start();
   }
 
@@ -86,6 +91,7 @@ class ReviewFeature {
         timed: ! ( d && d.timed === false ) };
     } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ], focus: null, kinds: DASH_KINDS.slice(), timed: true }; }
   }
+  own( run ) { this.owning ++; try { return run(); } finally { this.owning --; } }
   writeSettings() {
     try { localStorage.setItem( SETTINGS_KEY( this.section ), JSON.stringify( this.saved ) ); } catch ( e ) { /* private mode: the switch still works this visit */ }
   }
@@ -114,7 +120,8 @@ class ReviewFeature {
     // a stack of cards with a tick (the same 20 px line icons as the Display button)
     b.insertAdjacentHTML( 'afterbegin', '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg>' );
     b.append( this.word, this.dot );
-    b.addEventListener( 'click', () => ( this.open ? this.close() : this.openPanel() ) );
+    // open: the button closes the panel; with the part's card in front it brings the panel back
+    b.addEventListener( 'click', () => ( this.open ? ( this.cardIsFront ? this.reviewFront() : this.close() ) : this.openPanel() ) );
     this.app.topbar.addButton( b );
     // the panel, in the card's place
     const p = this.panel = el( 'section', 'panel rv-panel' );
@@ -130,9 +137,18 @@ class ReviewFeature {
     p.append( head, this.body );
     $( 'card' ).after( p );
     // Escape closes the panel only (the page's own Escape would also close the card)
-    document.addEventListener( 'keydown', ( e ) => { if ( e.key === 'Escape' && this.open && ! e.defaultPrevented ) { e.preventDefault(); e.stopPropagation(); this.close(); } } );
+    // (with the part's card in front, Escape is the page's: it closes the card, and the panel comes back)
+    document.addEventListener( 'keydown', ( e ) => { if ( e.key === 'Escape' && this.open && ! this.cardIsFront && ! e.defaultPrevented ) { e.preventDefault(); e.stopPropagation(); this.close(); } } );
     // the card's Questions tab
     // (no count after its label: with five tabs the row must fit the 337 px card at 1080x810)
+    // The card and the panel share one place (his words 2026-12-16: "selecting another part doesnt
+    // show its info box"): the one used last is in front. A part she picks (a tap on the model, a row
+    // of the parts list) while the panel is open brings its card in front; the panel keeps its page
+    // and comes back with the Review button, the card's "back" pill, or when the card closes.
+    const userInput = ( e ) => { if ( ! this.panel.contains( e.target ) && ! this.button.contains( e.target ) ) this.userAt = performance.now(); };
+    document.addEventListener( 'pointerdown', userInput, true );
+    document.addEventListener( 'keydown', userInput, true );
+    this.viewer.on( 'select', ( part ) => this.picked( part ) );
     this.card.addTab( 'questions', 'tab_questions', ( panel, context ) => this.renderTab( panel, context ) );
     document.addEventListener( 'visibilitychange', () => { if ( document.visibilityState === 'visible' ) this.refreshDot(); } );
     // the model keeps the free 2/3 beside (or above) the panel: its size and place set the insets
@@ -150,9 +166,15 @@ class ReviewFeature {
     rp.id = 'card-review-part';
     rp.hidden = true;
     rp.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg>' );
+    // with the card in front of the open panel: one tap back to the review (or the running test, its clock in the pill)
+    const bp = this.backPill = btn( '', 'card-review-part card-back-review', () => this.reviewFront() );
+    bp.id = 'card-back-review';
+    bp.hidden = true;
+    bp.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6"/><path d="M4 12h16"/></g></svg>' );
+    bp.append( el( 'span', null, '' ) );
     const title = document.querySelector( '#card .card-title' );
     if ( title ) {
-      title.append( rp );
+      title.append( rp, bp );
       const name = document.getElementById( 'card-name' );
       if ( name ) new MutationObserver( () => this.syncPartButton() ).observe( name, { childList: true, characterData: true, subtree: true } );
       this.viewer.on( 'select', () => this.syncPartButton() );
@@ -168,10 +190,82 @@ class ReviewFeature {
   syncPartButton() {
     const b = this.partButton;
     if ( ! b ) return;
+    this.syncBackPill();
     const want = !! this.cardFocus() && ! this.open;
     if ( b.hidden === ! want ) return;
     b.hidden = ! want;
     if ( want ) b.lastChild.textContent = t( 'dash_card_review' );
+  }
+  syncBackPill() {
+    const p = this.backPill;
+    if ( ! p ) return;
+    const want = this.open && this.cardIsFront;
+    p.hidden = ! want;
+    if ( ! want ) return;
+    const x = this.exam;
+    const text = x ? ( x.ends == null ? fill( t( 'dash_back_quiz' ), { name: x.label } ) : fill( t( 'dash_back_test' ), { time: x.ends - Date.now() > 0 ? clock( x.ends - Date.now() ) : '-' + clock( Date.now() - x.ends ) } ) ) : t( 'dash_back_review' );
+    if ( p.lastChild.textContent !== text ) p.lastChild.textContent = text;
+    p.classList.toggle( 'over', !! ( x && x.ends != null && Date.now() > x.ends ) );
+  }
+  // a part she picked herself while the panel is open: its card in front; the card closed (or no
+  // part left): the panel back in front. The review's own selections never move anything.
+  picked( part ) {
+    if ( ! this.open || this.owning ) return;
+    if ( part ) { if ( performance.now() - this.userAt < 2500 ) this.cardFront(); }
+    else if ( this.cardIsFront ) this.reviewFront();
+  }
+  // main.js asks this before any part she picks (a tap on the model, a row of the parts list), also
+  // when that part is the one already selected (the review's own): its card comes in front after it
+  beforePartPick() {
+    if ( ! this.open ) return;
+    this.userAt = performance.now();
+    queueMicrotask( () => { if ( this.open && this.viewer.selected ) this.cardFront(); } );
+  }
+  cardFront() {
+    if ( ! this.open ) return;
+    if ( ! this.cardIsFront ) {
+      this.cardIsFront = true;
+      document.body.classList.add( 'rv-card-front' );
+      // her taps on the model are hers while the card is in front (a waiting "tap it" keeps its
+      // answer function and gets its claim back with the panel); the names show as on any card
+      this.claimTaps( false );
+      document.body.classList.remove( 'rv-hide-names' );
+      this.button.setAttribute( 'aria-expanded', 'false' );
+      this.host.layout?.( true, true );
+    }
+    this.syncPartButton();
+  }
+  reviewFront() {
+    if ( ! this.open || ! this.cardIsFront ) return;
+    this.cardIsFront = false;
+    document.body.classList.remove( 'rv-card-front' );
+    this.button.setAttribute( 'aria-expanded', 'true' );
+    this.syncPartButton();
+    // the page as she left it: a question's part shown again on the model, its tap claim back;
+    // answer review shows its item again
+    const view = this.seq ? this.seq.current() : null;
+    if ( view ) {
+      const tap = this.pendingTap;
+      this.mark( view );
+      this.pendingTap = tap;
+      this.claimTaps( !! tap );
+    } else if ( this.areview ) this.drawReview();
+    this.host.layout?.( true, true );
+    const to = this.body.querySelector( 'button:not([hidden]):not([disabled])' );
+    if ( to && ! this.body.contains( document.activeElement ) ) to.focus( { preventScroll: true } );
+  }
+  // every finished screen's "Back to the dashboard" (brief 63): the dashboard's Today section at the
+  // top, its trackers worked out again with the answers just given (and again once the store is flushed)
+  backToDash() {
+    this.stopExam();
+    this.seq = null;
+    this.result = null;
+    this.areview = null;
+    this.renderStart();
+    this.body.scrollTop = 0;
+    this.body.onscroll?.();
+    this.refreshDot();
+    this.store.flush().then( () => { if ( this.open && ! this.seq && ! this.result && ! this.areview && this.body.querySelector( '.rv-start' ) ) this.renderStart(); }, () => {} );
   }
   reviewPart() {
     const f = this.cardFocus();
@@ -264,6 +358,8 @@ class ReviewFeature {
   openPanel() {
     if ( ! this.runner ) return;
     this.open = true;
+    this.cardIsFront = false;
+    document.body.classList.remove( 'rv-card-front' );
     this.model.save();
     this.panel.hidden = false;
     document.body.classList.add( 'reviewing' );
@@ -281,6 +377,8 @@ class ReviewFeature {
   close() {
     if ( ! this.open ) return;
     this.open = false;
+    this.cardIsFront = false;
+    document.body.classList.remove( 'rv-card-front' );
     this.stopExam();
     this.result = null;
     this.seq = null;
@@ -502,7 +600,8 @@ class ReviewFeature {
     swap( this.body, examResult( {
       engine: this.engine, rows: r.rows, timeUp: r.timeUp, title: r.label, took: r.took, limit: r.limit, over: r.over,
       onAgain: () => { this.result = null; const [ n, f, o ] = r.again || [ this.saved.examCount, this.examFocus || null, {} ]; this.beginExam( n, f, o ); },
-      onBack: () => this.renderStart(),
+      onBack: () => this.backToDash(),
+      onDash: () => this.backToDash(),
       onReview: () => this.openReview( r.rows.map( ( x ) => ( { view: x.view, verdict: x.verdict, resp: x.resp || null, ok: !! ( x.verdict && x.verdict.ok ) } ) ), r.label, () => this.showResult() ),
       onRetry: () => {
         const ids = [ ...new Set( r.rows.filter( ( x ) => ! x.verdict || ! x.verdict.ok ).map( ( x ) => x.view.item ) ) ];
@@ -521,6 +620,7 @@ class ReviewFeature {
     if ( c ) c.textContent = left > 0 ? fill( t( 'exam_left' ), { time: clock( left ) } ) : fill( t( 'exam_over' ), { time: clock( - left ) } );
     if ( c ) c.classList.toggle( 'over', left <= 0 );
     if ( left <= 0 && ! x.over ) { x.over = true; this.showOverNotice(); }
+    if ( this.cardIsFront ) this.syncBackPill();
   }
   // the "time is up" notice above the question (once; it stays while she goes on)
   showOverNotice() {
@@ -568,8 +668,10 @@ class ReviewFeature {
   }
 
   // ---- answer review: one question at a time, her answer and the right one, the model beside ----
-  openReview( rows, title, back ) {
-    this.areview = { rows, i: 0, filter: rows.some( ( r ) => ! r.ok ) ? 'wrong' : 'all', title, back };
+  // dash: also offer "Back to the dashboard" (a review opened from a result; one opened from her list
+  // of tests goes back to the dashboard with its own Back already)
+  openReview( rows, title, back, dash = true ) {
+    this.areview = { rows, i: 0, filter: rows.some( ( r ) => ! r.ok ) ? 'wrong' : 'all', title, back, dash };
     const first = rows.findIndex( ( r ) => this.areview.filter === 'all' || ! r.ok );
     this.areview.i = Math.max( 0, first );
     this.drawReview();
@@ -583,6 +685,7 @@ class ReviewFeature {
       onGo: ( k ) => { if ( k == null ) return; a.i = k; this.drawReview(); },
       onFilter: ( f ) => { a.filter = f; const k = a.rows.findIndex( ( r ) => f === 'all' || ! r.ok ); a.i = Math.max( 0, k ); this.drawReview(); },
       onBack: () => { this.areview = null; ( a.back || ( () => this.renderStart() ) )(); },
+      onDash: a.dash ? () => this.backToDash() : null,
     } );
     swap( this.body, node );
     this.body.scrollTop = 0;
@@ -602,7 +705,7 @@ class ReviewFeature {
       if ( view ) rows.push( { view, verdict: null, resp: r.resp || null, ok: r.ok === true } );
     }
     if ( ! rows.length ) return;
-    this.openReview( rows, x.label || t( 'dash_test_' + x.kind ), () => this.renderStart() );
+    this.openReview( rows, x.label || t( 'dash_test_' + x.kind ), () => this.renderStart(), false );
   }
   // the model during answer review and from the dashboard's lists: the item shown, painted, framed
   showOnModel( view ) {
@@ -704,8 +807,8 @@ class ReviewFeature {
       const row = el( 'div', 'rv-row' );
       const again = btn( t( 'part_again' ), 'rv-btn', () => this.beginStudy( study.focus ) );
       again.id = 'part-again';
-      row.append( again, btn( t( 'exam_back' ), 'rv-btn', () => this.renderStart() ) );
-      box.append( row );
+      row.append( again );
+      box.append( row, dashBack( () => this.backToDash() ) );
       swap( this.body, box );
       this.syncStorageLine();
       this.refreshDot();
@@ -717,6 +820,7 @@ class ReviewFeature {
     // the day's score first, then when she is next due
     if ( this.live && this.live.n ) box.append( el( 'p', 'rv-score', fill( t( 'q_live' ), { right: this.live.right, n: this.live.n } ) ) );
     box.append( el( 'p', 'rv-done', doneLine( plan ) ) );
+    box.append( dashBack( () => this.backToDash() ) );
     swap( this.body, box );
     this.syncStorageLine();
     this.refreshDot();

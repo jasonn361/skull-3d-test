@@ -28,6 +28,15 @@ export function btn( text, className, run ) {
 }
 const textOf = ( v ) => ( v && typeof v === 'object' ? ( v[ getLang() ] || v.en || '' ) : '' );
 
+// "Back to the dashboard" on every finished screen (his ask, 2026-12-16, brief 63): a wide button
+// with a small grid icon, so it reads as the way home from a result
+export function dashBack( run, id = 'dash-back' ) {
+  const b = btn( t( 'dash_back_dash' ), 'rv-btn rv-dash-back', run );
+  b.id = id;
+  b.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g></svg>' );
+  return b;
+}
+
 // the shown sentence of a fact (only cross-checked facts reach a question: progress.js)
 function factText( engine, id ) {
   const f = id && engine.facts.get( id );

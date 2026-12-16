@@ -27,14 +27,17 @@
 }
 #review-panel[hidden] { display: none; }
 body.reviewing #card { visibility: hidden; }
+/* the card in front of the open panel (brief 63: the one used last is in front); the panel keeps its page */
+body.reviewing.rv-card-front #card { visibility: visible; }
+body.reviewing.rv-card-front #review-panel { display: none; }
 /* the asked landmark is painted on its bone without its name (the name would be the answer) */
-body.reviewing #landmark-labels, body.rv-hide-names #landmark-labels { display: none; }
+body.reviewing:not(.rv-card-front) #landmark-labels, body.rv-hide-names #landmark-labels { display: none; }
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
   /* a sheet like the card: solid, and 36 px up so the corner strip (Credits, fps) stays clear */
   #review-panel { left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); top: auto; bottom: calc(var(--safe-b) + 36px); width: auto; max-height: min(62%, 560px); background: var(--panel-solid); }
 }
 /* the "tap a part" hint is not for the panel's time (it covered the Start button) */
-body.reviewing #hint { display: none; }
+body.reviewing:not(.rv-card-front) #hint { display: none; }
 /* a chosen mark or option reads as chosen, not as disabled */
 .rv-btn.chosen:disabled { opacity: 1; }
 /* room for an overlay scrollbar beside the answer boxes */
@@ -140,7 +143,7 @@ body.reviewing #hint { display: none; }
 .rv-live { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
 /* upright: the parts handle stays out of the review sheet's head */
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  body.reviewing #parts-tab { visibility: hidden; }
+  body.reviewing:not(.rv-card-front) #parts-tab { visibility: hidden; }
 }
 
 /* ---- the review dashboard (2026-12-15, his ask): the panel is a third of the screen, the model
@@ -266,3 +269,12 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 .rv-took { margin: -6px 0 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rv-took.over, .dash-when.over { color: #F07A6A; }
 :root[data-theme="light"] .rv-took.over, :root[data-theme="light"] .dash-when.over { color: #B83A2B; }
+
+/* "Back to the dashboard" on every finished screen (brief 63) */
+.rv-dash-back { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 10px 0; border: 2px solid var(--accent); font-weight: 600; }
+.rv-row .rv-dash-back { margin: 0; }
+.rv-dash-back svg { flex: none; }
+/* the card's pill back to the open review or test; red past a test's time */
+.card-back-review { border-color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.card-back-review.over { color: #F07A6A; }
+:root[data-theme="light"] .card-back-review.over { color: #B83A2B; }

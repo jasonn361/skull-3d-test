@@ -264,6 +264,12 @@ const SECTION_TEXT = {
   dash_on_model: {"vi": "Phần được hỏi đang hiện trên mô hình.", "en": "The asked part is shown on the model."},
   dash_prev: {"vi": "Câu trước", "en": "Previous"},
   dash_next: {"vi": "Câu sau", "en": "Next"},
+  // brief 63 (2026-12-16, his ask): back to the dashboard from every finished screen; the card in front of the
+  // open review. DRAFT vi for brief 13 (naturalness review)
+  dash_back_dash: {"vi": "Về bảng ôn tập", "en": "Back to dashboard"},
+  dash_back_review: {"vi": "Quay lại Ôn tập", "en": "Back to Review"},
+  dash_back_test: {"vi": "Quay lại bài thi · {time}", "en": "Back to the test · {time}"},
+  dash_back_quiz: {"vi": "Quay lại: {name}", "en": "Back to: {name}"},
   dash_retry_these: {"vi": "Làm lại {n} câu chưa đúng", "en": "Retry the {n} not right"},
   dash_daily: {"vi": "Ôn tập hằng ngày", "en": "Daily review"},
   dash_weak_title: {"vi": "Điểm yếu ({n})", "en": "Weak spots ({n})"},

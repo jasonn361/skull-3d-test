@@ -3,7 +3,7 @@
 // time with her answer and the right one, the model beside it). Drawn by feat_review.js; the
 // numbers come from dash.js. One language at a time.
 import { fill, getLang, nameOf, t } from './i18n.js';
-import { btn, el } from './review_ui.js';
+import { btn, dashBack, el } from './review_ui.js';
 import { DASH_KINDS } from './dash.js';
 import { answerLine, askedLine, saidLine } from './exam.js';
 
@@ -263,7 +263,7 @@ export function historyList( list, { onOpen } ) {
 
 // ---- answer review: one question again, as she saw it, with her answer and the right one ----
 // rows: [ { view, verdict|null, resp|null, ok } ]; i: the shown one; filter 'all' | 'wrong'
-export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack, title } ) {
+export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack, onDash = null, title } ) {
   const box = el( 'div', 'rv-areview' );
   box.id = 'answer-review';
   const head = el( 'div', 'rv-exam-head' );
@@ -276,7 +276,8 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
   box.append( seg( null, [ [ 'all', 'dash_f_all' ], [ 'wrong', 'dash_f_wrong' ] ], filter, onFilter, 'filter' ) );
   box.lastChild.querySelector( '[data-filter="wrong"]' ).textContent = fill( t( 'dash_f_wrong_n' ), { n: wrongN } );
   const shown = rows.map( ( r, k ) => k ).filter( ( k ) => filter === 'all' || ! rows[ k ].ok );
-  if ( ! shown.length ) { box.append( el( 'p', 'rv-done', t( 'dash_none_wrong' ) ) ); return box; }
+  // after answer review the dashboard is one tap away too (brief 63)
+  if ( ! shown.length ) { box.append( el( 'p', 'rv-done', t( 'dash_none_wrong' ) ) ); if ( onDash ) box.append( dashBack( onDash, 'areview-dash' ) ); return box; }
   const at = Math.max( 0, shown.indexOf( i ) );
   const k = shown[ at ];
   const r = rows[ k ];
@@ -326,6 +327,7 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
   next.disabled = at >= shown.length - 1;
   nav.append( prev, next );
   box.append( nav );
+  if ( onDash ) box.append( dashBack( onDash, 'areview-dash' ) );
   box.shownIndex = k;
   return box;
 }
