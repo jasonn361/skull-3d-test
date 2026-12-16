@@ -212,7 +212,10 @@ async function runCardContentCases( app, verify, stage ) {
   // (the spine, 2026-12-15: every fact its cards show is cross-checked, so no bone has a sourced fact; it takes a bone with extra text)
   const sourcedNowhere = ! facts.facts.some( ( fact ) => fact.status === 'sourced' );
   const part = fixture( true ) || fixture( false ) || fixture( false, false ) || ( disputedNowhere ? fixture( false, false, false ) : undefined )
-    || ( disputedNowhere && sourcedNowhere ? fixture( false, false, false, false ) : undefined );
+    || ( disputedNowhere && sourcedNowhere ? fixture( false, false, false, false ) : undefined )
+    // (brief 59: second sources made the femur's hidden facts cross-checked, so no leg bone has both a hidden and a
+    // disputed fact any more; it takes a bone with a disputed fact, which the Overview must still hide)
+    || ( ! disputedNowhere ? fixture( false, false, true, false ) : undefined );
   const partTipsOf = ( item ) => ( tips.parts[ item.id ] || tips.parts[ item.id.replace( /_[rl]$/, '' ) ] )?.tips || [];
   const hasTips = !! part && partTipsOf( part ).some( ( tip ) => tipIn( tip ) && tip.rating === 'clean' && tip.checked?.status === 'checked' );
   const hasCrude = !! part && partTipsOf( part ).some( ( tip ) => tipIn( tip ) && tip.rating === 'crude' && tip.checked?.status === 'checked' );
