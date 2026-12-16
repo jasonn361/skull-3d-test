@@ -5,7 +5,7 @@ import { fold } from './questions.js';
 import { openStore } from './store.js';
 import { filterQuestions, shortDate } from './progress.js';
 import { addDays } from './review.js';
-import { fill, t } from './i18n.js';
+import { fill, t, textIn } from './i18n.js';
 
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 async function until( ready, limit = 8000 ) {
@@ -327,6 +327,7 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: the Display menu fits or scrolls', fits, menu.scrollHeight + ' / ' + menu.clientHeight );
   app.menu.close?.();
   check( 'review: the progress store was left as it was', f.store === original && app.notes.store === original );
+  await namedHighlight( app, f, { check, stage, out: res } );
   await pass4( app, f, original, { check, stage, out: res } );
   check( 'review: the progress store was left as it was after pass 4', f.store === original && app.notes.store === original );
   await passExam( app, f, original, { check, stage, out: res } );
@@ -530,6 +531,59 @@ async function askItem( f, bone, item, kind ) {
   f.showCurrent();
   await settled( f.viewer );
   return seq.current();
+}
+// ---- a "name it" question says it asks about the HIGHLIGHTED area, and the highlight shows ----
+// every name-it prompt key (and the identity prompts that reuse them) names the highlight in both
+// languages; every landmark asked by name has its region painted on the model and the camera
+// frames it. A landmark with no region would be asked with nothing to look at: none must exist.
+async function namedHighlight( app, f, { check, stage, out } ) {
+  stage( 'review: name it says highlighted, and the highlight shows' );
+  const keys = [ 'q_name_it', 'q_name_it_bone', 'q_name_it_group' ];
+  const bad = [];
+  for ( const k of keys ) {
+    if ( ! /tô sáng/i.test( textIn( k, 'vi' ) ) ) bad.push( k + ' vi' );
+    if ( ! /highlighted/i.test( textIn( k, 'en' ) ) ) bad.push( k + ' en' );
+  }
+  const used = new Set();
+  for ( const q of f.engine.q.values() ) { const v = f.engine.view( q, {} ); if ( v && v.prompt && /^q_name_it/.test( v.prompt ) ) used.add( v.prompt ); }
+  for ( const k of used ) if ( ! keys.includes( k ) ) bad.push( 'unchecked prompt ' + k );
+  check( 'name it: every name-it prompt (landmark, bone, group) says highlighted, in Vietnamese and English', ! bad.length && used.size > 0, JSON.stringify( { bad, used: [ ...used ] } ) );
+  const lm = app.landmarks;
+  if ( ! lm ) return;
+  const v = f.viewer;
+  const asked = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'name_it' && f.engine.items.get( q.item )?.type === 'landmark' );
+  const noEntry = [], noRegion = [], offscreen = [], notHighlighted = [];
+  let n = 0;
+  for ( const q of asked ) {
+    const entry = lm.byId.get( q.item ) || ( lm.byCard.get( q.item ) || [] )[ 0 ];
+    if ( ! entry ) { noEntry.push( q.item ); continue; }
+    const seq = f.runner.tab( f.engine.items.get( q.item ).part );
+    let i = 0;
+    while ( seq.current() && ! ( seq.current().kind === 'name_it' && seq.current().item === q.item ) && i < 600 ) { seq.next(); i ++; }
+    if ( ! seq.current() ) { notHighlighted.push( q.item + ' (not in tab)' ); continue; }
+    // as the card's Questions tab shows it: the bone selected, its sequence held, the tab drawn
+    if ( v.selected !== entry.part ) { app.pickFromList( entry.part ); await until( () => v.selected === entry.part && ! v.tween, 3000 ); }
+    f.tabCard = f.engine.items.get( q.item ).part; f.tabSeq = seq; f.seq = seq;
+    f.drawTab( f.tabPanel );
+    await until( () => ! v.tween, 3000 );
+    await until( () => lm.relationPaint && lm.relationPaint.review && lm.relationPaint.ids.includes( entry.id ) && ! v.tween, 3000 );
+    await wait( 60 );
+    n ++;
+    const rp = lm.relationPaint;
+    const cut = lm.regions.overlay && lm.regions.overlay.part === entry.part && lm.regions.overlay.cuts.get( entry.id );
+    if ( ! ( rp && rp.review && rp.ids.includes( entry.id ) ) ) { notHighlighted.push( q.item ); if ( ! out.dbg ) out.dbg = { sel: v.selected, part: entry.part, painted: f.painted, rp: rp ? { part: rp.part, ids: rp.ids, review: !! rp.review } : null, open: f.open, tab: !! f.tabSeq, tabpanel: !! f.tabPanel }; }
+    else if ( ! cut ) noRegion.push( q.item );
+    else {
+      const a = lm.regions.worldAnchor( entry.id );
+      if ( a ) {
+        const p = a.clone().project( v.camera );
+        if ( ! ( Math.abs( p.x ) <= 1 && Math.abs( p.y ) <= 1 && p.z < 1 ) ) offscreen.push( q.item );
+      }
+    }
+  }
+  out.nameHighlight = { asked: asked.length, shownChecked: n, noEntry, noRegion, notHighlighted, offscreen };
+  check( 'name it: every landmark asked by name has its region painted on the model, framed on screen',
+    asked.length > 0 && ! noEntry.length && ! noRegion.length && ! notHighlighted.length && ! offscreen.length, JSON.stringify( out.nameHighlight ).slice( 0, 700 ) );
 }
 async function pass4( app, f, original, { check, stage, out } ) {
   const v = app.viewer;

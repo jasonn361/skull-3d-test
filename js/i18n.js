@@ -128,9 +128,10 @@ const SECTION_TEXT = {
   review_open_card: {"vi": "Xem thẻ", "en": "Open card"},
   review_done: {"vi": "Xong phần ôn hôm nay. Lần ôn tới: {date}", "en": "Today's review is done. Next review: {date}"},
   add_to_review: {"vi": "Thêm vào ôn tập hôm nay", "en": "Add to today's review"},
-  q_name_it: {"vi": "Đây là mốc nào?", "en": "Which landmark is this?"},
-  q_name_it_bone: {"vi": "Đây là xương nào?", "en": "Which bone is this?"},
-  q_name_it_group: {"vi": "Đây là những xương nào?", "en": "Which bones are these?"},
+  // DRAFT vi for brief 13 (naturalness review): q_name_it, q_name_it_bone, q_name_it_group (2026-12-15, "highlighted area" wording)
+  q_name_it: {"vi": "Vùng được tô sáng là mốc giải phẫu nào?", "en": "Which landmark is in the highlighted area?"},
+  q_name_it_bone: {"vi": "Xương được tô sáng là xương nào?", "en": "Which bone is highlighted?"},
+  q_name_it_group: {"vi": "Những xương được tô sáng là xương nào?", "en": "Which bones are highlighted?"},
   q_right: {"vi": "Đúng", "en": "Correct"},
   q_wrong: {"vi": "Chưa đúng", "en": "Not quite"},
   q_opt_right: {"vi": "đáp án đúng", "en": "right answer"},
