@@ -223,6 +223,13 @@ export async function runCases( app, { check, stage, out } ) {
       test( 'relations: the femur says its main region and that it takes part in the hip and the knee',
         line?.dataset.home === 'thigh' && line.dataset.also.split( ' ' ).sort().join() === 'hip,knee' && line.querySelectorAll( '.rel-region' ).length === 2, { home: line?.dataset.home, also: line?.dataset.also } );
     }
+    if ( app.section.id === 'upper_limb' && viewer.parts.has( 'humerus_r' ) ) {
+      // brief 41: the arm's bone that belongs to two regions
+      await show( 'humerus_r' );
+      const line = panel.querySelector( '.rel-regions' );
+      test( 'relations: the humerus says its main region and that it takes part in the shoulder',
+        line?.dataset.home === 'arm' && line.dataset.also === 'shoulder' && line.querySelectorAll( '.rel-region' ).length === 1, { home: line?.dataset.home, also: line?.dataset.also } );
+    }
 
     // ---- a row: it opens its sentence and lights its place ----
     stage( 'relations: a row and its place' );

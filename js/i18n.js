@@ -62,6 +62,8 @@ const SECTION_TEXT = {
   muscle_attachments: {"vi": "Chỗ bám của cơ", "en": "Muscle attachments"},
   section_skull: {"vi": "Xương đầu mặt", "en": "Skull"},
   section_lower_limb: {"vi": "Chi dưới", "en": "Lower limb"},
+  // brief 41 (the arm goes live, 2026-12-15): the vi text is a draft for the Vietnamese reader (brief 13)
+  section_upper_limb: {"vi": "Chi trên", "en": "Upper limb"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
@@ -516,18 +518,23 @@ const MODEL_TEXT = {
   group_metatarsals: {"vi": "Xương đốt bàn chân", "en": "Metatarsals"},
   group_phalanges: {"vi": "Xương đốt ngón chân", "en": "Phalanges of the foot"},
   region_all: {"vi": "Cả chân", "en": "Whole limb"},
+  model_label: {"vi": "Chi dưới 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ.", "en": "3D lower limb. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom."},
+};
+
+// the view names of a right limb (camera on its right = its lateral side): the leg's and the arm's
+// (a region's model_strings: true = these and MODEL_TEXT, "views" = these alone)
+const LIMB_VIEW_TEXT = {
   view_right: {"vi": "Ngoài", "en": "Lateral"},
   view_left: {"vi": "Trong", "en": "Medial"},
   view_right_full: {"vi": "Nhìn phía ngoài", "en": "Lateral view"},
   view_left_full: {"vi": "Nhìn phía trong", "en": "Medial view"},
-  model_label: {"vi": "Chi dưới 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ.", "en": "3D lower limb. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom."},
 };
 
 let lang = 'vi';
 let table = {};
 
 export function initText( uiText, modelStrings = false ) {
-  table = { ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings ? MODEL_TEXT : {} ) };
+  table = { ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ), ...( modelStrings ? LIMB_VIEW_TEXT : {} ) };
 }
 export function setLang( l ) { lang = l === 'en' ? 'en' : 'vi'; document.documentElement.lang = lang; }
 export function getLang() { return lang; }

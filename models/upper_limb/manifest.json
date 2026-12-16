@@ -1,0 +1,1461 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "upper_limb",
+ "body": "m",
+ "data_version": "2026-12-15.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.334625,
+   0.698686,
+   -0.112815
+  ],
+  "max": [
+   -0.011215,
+   1.425215,
+   0.097031
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/upper_limb/upper_limb_low.glb",
+   "triangles": 12686,
+   "vertices": 6408,
+   "bytes": 498864,
+   "bbox": {
+    "min": [
+     -0.334647,
+     0.698686,
+     -0.112824
+    ],
+    "max": [
+     -0.011281,
+     1.425233,
+     0.09702
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/upper_limb/upper_limb_medium.glb",
+   "triangles": 20880,
+   "vertices": 10505,
+   "bytes": 793992,
+   "bbox": {
+    "min": [
+     -0.334647,
+     0.698686,
+     -0.112824
+    ],
+    "max": [
+     -0.011281,
+     1.425215,
+     0.09702
+    ]
+   }
+  },
+  "full": {
+   "file": "models/upper_limb/upper_limb_full.glb",
+   "triangles": 34032,
+   "vertices": 17081,
+   "bytes": 1267636,
+   "bbox": {
+    "min": [
+     -0.334625,
+     0.698686,
+     -0.112815
+    ],
+    "max": [
+     -0.011215,
+     1.425215,
+     0.097031
+    ]
+   }
+  }
+ },
+ "classes": {
+  "bone": {
+   "en": "Bones",
+   "vi": "Xương"
+  }
+ },
+ "parts": [
+  {
+   "id": "clavicle_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Clavicle",
+   "vi": "Xương đòn",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Clavicle.r",
+   "triangles": {
+    "low": 542,
+    "medium": 930,
+    "full": 1550
+   },
+   "bbox": {
+    "min": [
+     -0.154331,
+     1.389112,
+     -0.052262
+    ],
+    "max": [
+     -0.011215,
+     1.425215,
+     0.05051
+    ]
+   },
+   "center": [
+    -0.082773,
+    1.407164,
+    -0.000876
+   ]
+  },
+  {
+   "id": "scapula_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Scapula",
+   "vi": "Xương vai",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Scapula.r",
+   "triangles": {
+    "low": 4374,
+    "medium": 7500,
+    "full": 12500
+   },
+   "bbox": {
+    "min": [
+     -0.173564,
+     1.254269,
+     -0.112815
+    ],
+    "max": [
+     -0.060608,
+     1.417863,
+     0.001285
+    ]
+   },
+   "center": [
+    -0.117086,
+    1.336066,
+    -0.055765
+   ]
+  },
+  {
+   "id": "humerus_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Humerus",
+   "vi": "Xương cánh tay",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Humerus.r",
+   "triangles": {
+    "low": 1498,
+    "medium": 2568,
+    "full": 4280
+   },
+   "bbox": {
+    "min": [
+     -0.248833,
+     1.087022,
+     -0.053626
+    ],
+    "max": [
+     -0.144607,
+     1.404604,
+     -0.001259
+    ]
+   },
+   "center": [
+    -0.19672,
+    1.245813,
+    -0.027443
+   ]
+  },
+  {
+   "id": "radius_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Radius",
+   "vi": "Xương quay",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Radius.r",
+   "triangles": {
+    "low": 420,
+    "medium": 600,
+    "full": 784
+   },
+   "bbox": {
+    "min": [
+     -0.288667,
+     0.856324,
+     -0.041941
+    ],
+    "max": [
+     -0.226877,
+     1.093331,
+     0.02673
+    ]
+   },
+   "center": [
+    -0.257772,
+    0.974827,
+    -0.007605
+   ]
+  },
+  {
+   "id": "ulna_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Ulna",
+   "vi": "Xương trụ",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Ulna.r",
+   "triangles": {
+    "low": 480,
+    "medium": 700,
+    "full": 904
+   },
+   "bbox": {
+    "min": [
+     -0.25563,
+     0.85558,
+     -0.060388
+    ],
+    "max": [
+     -0.203237,
+     1.11102,
+     0.022851
+    ]
+   },
+   "center": [
+    -0.229434,
+    0.9833,
+    -0.018768
+   ]
+  },
+  {
+   "id": "scaphoid_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Scaphoid",
+   "vi": "Xương thuyền",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Scaphoid bone.r",
+   "triangles": {
+    "low": 136,
+    "medium": 234,
+    "full": 390
+   },
+   "bbox": {
+    "min": [
+     -0.282088,
+     0.8465,
+     0.010126
+    ],
+    "max": [
+     -0.257529,
+     0.862708,
+     0.026014
+    ]
+   },
+   "center": [
+    -0.269809,
+    0.854604,
+    0.01807
+   ]
+  },
+  {
+   "id": "lunate_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Lunate",
+   "vi": "Xương nguyệt",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Lunate bone.r",
+   "triangles": {
+    "low": 730,
+    "medium": 1252,
+    "full": 2088
+   },
+   "bbox": {
+    "min": [
+     -0.261054,
+     0.847782,
+     0.009509
+    ],
+    "max": [
+     -0.243957,
+     0.860521,
+     0.026116
+    ]
+   },
+   "center": [
+    -0.252505,
+    0.854152,
+    0.017813
+   ]
+  },
+  {
+   "id": "triquetrum_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Triquetrum",
+   "vi": "Xương tháp",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Triquetrum bone.r",
+   "triangles": {
+    "low": 100,
+    "medium": 150,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     -0.250792,
+     0.838875,
+     0.013433
+    ],
+    "max": [
+     -0.239692,
+     0.853152,
+     0.029363
+    ]
+   },
+   "center": [
+    -0.245242,
+    0.846014,
+    0.021398
+   ]
+  },
+  {
+   "id": "pisiform_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Pisiform",
+   "vi": "Xương đậu",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Pisiform bone.r",
+   "triangles": {
+    "low": 584,
+    "medium": 1000,
+    "full": 1668
+   },
+   "bbox": {
+    "min": [
+     -0.248086,
+     0.839777,
+     0.026879
+    ],
+    "max": [
+     -0.239623,
+     0.851868,
+     0.037299
+    ]
+   },
+   "center": [
+    -0.243855,
+    0.845822,
+    0.032089
+   ]
+  },
+  {
+   "id": "trapezium_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Trapezium",
+   "vi": "Xương thang",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Trapezium bone.r",
+   "triangles": {
+    "low": 220,
+    "medium": 300,
+    "full": 500
+   },
+   "bbox": {
+    "min": [
+     -0.291059,
+     0.835679,
+     0.016678
+    ],
+    "max": [
+     -0.273388,
+     0.856477,
+     0.034203
+    ]
+   },
+   "center": [
+    -0.282223,
+    0.846078,
+    0.02544
+   ]
+  },
+  {
+   "id": "trapezoid_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Trapezoid",
+   "vi": "Xương thê",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Trapezoid bone.r",
+   "triangles": {
+    "low": 126,
+    "medium": 218,
+    "full": 364
+   },
+   "bbox": {
+    "min": [
+     -0.282372,
+     0.832556,
+     0.012277
+    ],
+    "max": [
+     -0.270657,
+     0.845692,
+     0.027822
+    ]
+   },
+   "center": [
+    -0.276515,
+    0.839124,
+    0.02005
+   ]
+  },
+  {
+   "id": "capitate_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Capitate",
+   "vi": "Xương cả",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Capitate bone.r",
+   "triangles": {
+    "low": 164,
+    "medium": 282,
+    "full": 472
+   },
+   "bbox": {
+    "min": [
+     -0.27316,
+     0.83188,
+     0.008971
+    ],
+    "max": [
+     -0.256549,
+     0.85529,
+     0.026945
+    ]
+   },
+   "center": [
+    -0.264855,
+    0.843585,
+    0.017958
+   ]
+  },
+  {
+   "id": "hamate_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Hamate",
+   "vi": "Xương móc",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Hamate bone.r",
+   "triangles": {
+    "low": 188,
+    "medium": 322,
+    "full": 536
+   },
+   "bbox": {
+    "min": [
+     -0.260334,
+     0.83094,
+     0.010051
+    ],
+    "max": [
+     -0.244235,
+     0.851142,
+     0.033461
+    ]
+   },
+   "center": [
+    -0.252284,
+    0.841041,
+    0.021756
+   ]
+  },
+  {
+   "id": "metacarpal_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "First metacarpal",
+   "vi": "Xương đốt bàn tay I",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "First metacarpal bone.r",
+   "triangles": {
+    "low": 238,
+    "medium": 408,
+    "full": 682
+   },
+   "bbox": {
+    "min": [
+     -0.319844,
+     0.809367,
+     0.022561
+    ],
+    "max": [
+     -0.28118,
+     0.847746,
+     0.05404
+    ]
+   },
+   "center": [
+    -0.300512,
+    0.828556,
+    0.0383
+   ]
+  },
+  {
+   "id": "metacarpal_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Second metacarpal",
+   "vi": "Xương đốt bàn tay II",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Second metacarpal bone.r",
+   "triangles": {
+    "low": 266,
+    "medium": 458,
+    "full": 764
+   },
+   "bbox": {
+    "min": [
+     -0.302353,
+     0.766547,
+     0.015932
+    ],
+    "max": [
+     -0.27026,
+     0.837078,
+     0.042632
+    ]
+   },
+   "center": [
+    -0.286306,
+    0.801812,
+    0.029282
+   ]
+  },
+  {
+   "id": "metacarpal_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Third metacarpal",
+   "vi": "Xương đốt bàn tay III",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Third metacarpal bone.r",
+   "triangles": {
+    "low": 248,
+    "medium": 424,
+    "full": 708
+   },
+   "bbox": {
+    "min": [
+     -0.281412,
+     0.768587,
+     0.011006
+    ],
+    "max": [
+     -0.260623,
+     0.835275,
+     0.04272
+    ]
+   },
+   "center": [
+    -0.271018,
+    0.801931,
+    0.026863
+   ]
+  },
+  {
+   "id": "metacarpal_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Fourth metacarpal",
+   "vi": "Xương đốt bàn tay IV",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Fourth metacarpal bone.r",
+   "triangles": {
+    "low": 224,
+    "medium": 384,
+    "full": 642
+   },
+   "bbox": {
+    "min": [
+     -0.262273,
+     0.773124,
+     0.014743
+    ],
+    "max": [
+     -0.249183,
+     0.835192,
+     0.041885
+    ]
+   },
+   "center": [
+    -0.255728,
+    0.804158,
+    0.028314
+   ]
+  },
+  {
+   "id": "metacarpal_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Fifth metacarpal",
+   "vi": "Xương đốt bàn tay V",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Fifth metacarpal bone.r",
+   "triangles": {
+    "low": 178,
+    "medium": 306,
+    "full": 512
+   },
+   "bbox": {
+    "min": [
+     -0.253433,
+     0.780127,
+     0.018938
+    ],
+    "max": [
+     -0.232518,
+     0.837085,
+     0.044446
+    ]
+   },
+   "center": [
+    -0.242976,
+    0.808606,
+    0.031692
+   ]
+  },
+  {
+   "id": "proximal_phalanx_hand_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the thumb",
+   "vi": "Đốt gần ngón tay I",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Proximal phalanx of first finger of hand.r",
+   "triangles": {
+    "low": 160,
+    "medium": 196,
+    "full": 328
+   },
+   "bbox": {
+    "min": [
+     -0.329288,
+     0.783941,
+     0.04234
+    ],
+    "max": [
+     -0.308361,
+     0.816477,
+     0.065368
+    ]
+   },
+   "center": [
+    -0.318825,
+    0.800209,
+    0.053854
+   ]
+  },
+  {
+   "id": "proximal_phalanx_hand_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 2nd finger",
+   "vi": "Đốt gần ngón tay II",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Proximal phalanx of second finger of hand.r",
+   "triangles": {
+    "low": 144,
+    "medium": 248,
+    "full": 414
+   },
+   "bbox": {
+    "min": [
+     -0.312721,
+     0.732386,
+     0.033466
+    ],
+    "max": [
+     -0.289973,
+     0.771296,
+     0.057177
+    ]
+   },
+   "center": [
+    -0.301347,
+    0.751841,
+    0.045321
+   ]
+  },
+  {
+   "id": "proximal_phalanx_hand_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 3rd finger",
+   "vi": "Đốt gần ngón tay III",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Proximal phalanx of third finger of hand.r",
+   "triangles": {
+    "low": 154,
+    "medium": 264,
+    "full": 440
+   },
+   "bbox": {
+    "min": [
+     -0.286611,
+     0.730848,
+     0.034583
+    ],
+    "max": [
+     -0.267655,
+     0.772997,
+     0.064752
+    ]
+   },
+   "center": [
+    -0.277133,
+    0.751923,
+    0.049668
+   ]
+  },
+  {
+   "id": "proximal_phalanx_hand_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 4th finger",
+   "vi": "Đốt gần ngón tay IV",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Proximal phalanx of fourth finger of hand.r",
+   "triangles": {
+    "low": 128,
+    "medium": 220,
+    "full": 368
+   },
+   "bbox": {
+    "min": [
+     -0.26217,
+     0.736689,
+     0.035101
+    ],
+    "max": [
+     -0.24822,
+     0.777122,
+     0.062374
+    ]
+   },
+   "center": [
+    -0.255195,
+    0.756905,
+    0.048737
+   ]
+  },
+  {
+   "id": "proximal_phalanx_hand_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Proximal phalanx of the 5th finger",
+   "vi": "Đốt gần ngón tay V",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Proximal phalanx of fifth finger of hand.r",
+   "triangles": {
+    "low": 196,
+    "medium": 336,
+    "full": 560
+   },
+   "bbox": {
+    "min": [
+     -0.244215,
+     0.750538,
+     0.03821
+    ],
+    "max": [
+     -0.229377,
+     0.784344,
+     0.059847
+    ]
+   },
+   "center": [
+    -0.236796,
+    0.767441,
+    0.049028
+   ]
+  },
+  {
+   "id": "middle_phalanx_hand_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 2nd finger",
+   "vi": "Đốt giữa ngón tay II",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Middle phalanx of second finger of hand.r",
+   "triangles": {
+    "low": 110,
+    "medium": 188,
+    "full": 314
+   },
+   "bbox": {
+    "min": [
+     -0.319175,
+     0.717067,
+     0.051227
+    ],
+    "max": [
+     -0.304046,
+     0.738383,
+     0.072848
+    ]
+   },
+   "center": [
+    -0.311611,
+    0.727725,
+    0.062038
+   ]
+  },
+  {
+   "id": "middle_phalanx_hand_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 3rd finger",
+   "vi": "Đốt giữa ngón tay III",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Middle phalanx of third finger of hand.r",
+   "triangles": {
+    "low": 126,
+    "medium": 216,
+    "full": 360
+   },
+   "bbox": {
+    "min": [
+     -0.289477,
+     0.708252,
+     0.058019
+    ],
+    "max": [
+     -0.275259,
+     0.734511,
+     0.081834
+    ]
+   },
+   "center": [
+    -0.282368,
+    0.721381,
+    0.069927
+   ]
+  },
+  {
+   "id": "middle_phalanx_hand_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 4th finger",
+   "vi": "Đốt giữa ngón tay IV",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Middle phalanx of fourth finger of hand.r",
+   "triangles": {
+    "low": 156,
+    "medium": 268,
+    "full": 446
+   },
+   "bbox": {
+    "min": [
+     -0.263073,
+     0.715859,
+     0.056638
+    ],
+    "max": [
+     -0.25051,
+     0.7407,
+     0.08169
+    ]
+   },
+   "center": [
+    -0.256792,
+    0.728279,
+    0.069164
+   ]
+  },
+  {
+   "id": "middle_phalanx_hand_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Middle phalanx of the 5th finger",
+   "vi": "Đốt giữa ngón tay V",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Middle phalanx of fifth finger of hand.r",
+   "triangles": {
+    "low": 102,
+    "medium": 174,
+    "full": 292
+   },
+   "bbox": {
+    "min": [
+     -0.238128,
+     0.734195,
+     0.054928
+    ],
+    "max": [
+     -0.226076,
+     0.754647,
+     0.072214
+    ]
+   },
+   "center": [
+    -0.232102,
+    0.744421,
+    0.063571
+   ]
+  },
+  {
+   "id": "distal_phalanx_hand_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the thumb",
+   "vi": "Đốt xa ngón tay I",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Distal phalanx of first finger of hand.r",
+   "triangles": {
+    "low": 140,
+    "medium": 150,
+    "full": 222
+   },
+   "bbox": {
+    "min": [
+     -0.334625,
+     0.766856,
+     0.057376
+    ],
+    "max": [
+     -0.320613,
+     0.790985,
+     0.074134
+    ]
+   },
+   "center": [
+    -0.327619,
+    0.778921,
+    0.065755
+   ]
+  },
+  {
+   "id": "distal_phalanx_hand_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 2nd finger",
+   "vi": "Đốt xa ngón tay II",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Distal phalanx of second finger of hand.r",
+   "triangles": {
+    "low": 140,
+    "medium": 150,
+    "full": 250
+   },
+   "bbox": {
+    "min": [
+     -0.321574,
+     0.707791,
+     0.070285
+    ],
+    "max": [
+     -0.311138,
+     0.722091,
+     0.08793
+    ]
+   },
+   "center": [
+    -0.316356,
+    0.714941,
+    0.079108
+   ]
+  },
+  {
+   "id": "distal_phalanx_hand_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 3rd finger",
+   "vi": "Đốt xa ngón tay III",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Distal phalanx of third finger of hand.r",
+   "triangles": {
+    "low": 140,
+    "medium": 150,
+    "full": 192
+   },
+   "bbox": {
+    "min": [
+     -0.290111,
+     0.698686,
+     0.07913
+    ],
+    "max": [
+     -0.280249,
+     0.712594,
+     0.097031
+    ]
+   },
+   "center": [
+    -0.28518,
+    0.70564,
+    0.08808
+   ]
+  },
+  {
+   "id": "distal_phalanx_hand_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 4th finger",
+   "vi": "Đốt xa ngón tay IV",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Distal phalanx of fourth finger of hand.r",
+   "triangles": {
+    "low": 134,
+    "medium": 134,
+    "full": 134
+   },
+   "bbox": {
+    "min": [
+     -0.261946,
+     0.71076,
+     0.07967
+    ],
+    "max": [
+     -0.253338,
+     0.720367,
+     0.09585
+    ]
+   },
+   "center": [
+    -0.257642,
+    0.715564,
+    0.08776
+   ]
+  },
+  {
+   "id": "distal_phalanx_hand_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Distal phalanx of the 5th finger",
+   "vi": "Đốt xa ngón tay V",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Distal phalanx of fifth finger of hand.r",
+   "triangles": {
+    "low": 140,
+    "medium": 150,
+    "full": 192
+   },
+   "bbox": {
+    "min": [
+     -0.234668,
+     0.722951,
+     0.068765
+    ],
+    "max": [
+     -0.226085,
+     0.736083,
+     0.083564
+    ]
+   },
+   "center": [
+    -0.230377,
+    0.729517,
+    0.076165
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "left upper limb (.l objects)",
+   "triangles": null,
+   "reason": "not exported: the left arm is shown as the mirrored ghost of the right arm's low level (3.3)",
+   "group": "side"
+  },
+  {
+   "name": "ribs, sternum and vertebrae",
+   "triangles": null,
+   "reason": "not studied here (their own regions); only a faint outline of them is in the ghost (3.5)",
+   "group": "trunk context"
+  },
+  {
+   "name": "sesamoid bones of the hand",
+   "triangles": null,
+   "reason": "not in the source (card only, plan 5.4)",
+   "group": "hand"
+  }
+ ],
+ "anime_look": {
+  "bone": {
+   "base": "#F1E6CF",
+   "shade": "#D9C3A0",
+   "deep": "#B0916F",
+   "outline": "#3B2B22"
+  },
+  "tooth": {
+   "base": "#FBF8F0",
+   "shade": "#DDD8CB",
+   "deep": "#B9B2A3",
+   "outline": "#4A4038"
+  },
+  "highlight": "#FFD23F",
+  "background_dark": [
+   "#232A36",
+   "#12151B"
+  ],
+  "background_light": [
+   "#F4F6F9",
+   "#DDE3EA"
+  ]
+ },
+ "ui_text": {
+  "tap_hint": {
+   "en": "Tap a part to see its name",
+   "vi": "Chạm vào một phần để xem tên"
+  },
+  "loading": {
+   "en": "Loading model…",
+   "vi": "Đang tải mô hình…"
+  },
+  "look_natural": {
+   "en": "Natural",
+   "vi": "Màu tự nhiên"
+  },
+  "look_coded": {
+   "en": "Colour by bone",
+   "vi": "Tô màu từng xương"
+  },
+  "detail": {
+   "en": "Detail",
+   "vi": "Độ chi tiết"
+  },
+  "detail_low": {
+   "en": "Low",
+   "vi": "Thấp"
+  },
+  "detail_medium": {
+   "en": "Medium",
+   "vi": "Trung bình"
+  },
+  "detail_full": {
+   "en": "Full",
+   "vi": "Đầy đủ"
+  },
+  "views": {
+   "en": "View",
+   "vi": "Góc nhìn"
+  },
+  "view_front_full": {
+   "en": "Front view",
+   "vi": "Nhìn trước"
+  },
+  "view_back_full": {
+   "en": "Back view",
+   "vi": "Nhìn sau"
+  },
+  "view_right_full": {
+   "en": "Lateral view",
+   "vi": "Nhìn phía ngoài"
+  },
+  "view_left_full": {
+   "en": "Medial view",
+   "vi": "Nhìn phía trong"
+  },
+  "view_top_full": {
+   "en": "View from above",
+   "vi": "Nhìn trên"
+  },
+  "view_below_full": {
+   "en": "View from below",
+   "vi": "Nhìn dưới"
+  },
+  "tip": {
+   "en": "Memory tip",
+   "vi": "Mẹo nhớ"
+  },
+  "more": {
+   "en": "More",
+   "vi": "Xem thêm"
+  },
+  "less": {
+   "en": "Less",
+   "vi": "Thu gọn"
+  },
+  "view_front": {
+   "en": "Front",
+   "vi": "Trước"
+  },
+  "view_back": {
+   "en": "Back",
+   "vi": "Sau"
+  },
+  "view_right": {
+   "en": "Lateral",
+   "vi": "Ngoài"
+  },
+  "view_left": {
+   "en": "Medial",
+   "vi": "Trong"
+  },
+  "view_top": {
+   "en": "Top",
+   "vi": "Trên"
+  },
+  "view_below": {
+   "en": "Below",
+   "vi": "Dưới"
+  },
+  "reset": {
+   "en": "Reset",
+   "vi": "Đặt lại"
+  },
+  "hide": {
+   "en": "Hide",
+   "vi": "Ẩn"
+  },
+  "isolate": {
+   "en": "Only this",
+   "vi": "Chỉ xem phần này"
+  },
+  "show_all": {
+   "en": "Show all",
+   "vi": "Hiện tất cả"
+  },
+  "parts": {
+   "en": "Parts",
+   "vi": "Các phần"
+  },
+  "outlines": {
+   "en": "Outlines",
+   "vi": "Đường viền"
+  },
+  "background": {
+   "en": "Background",
+   "vi": "Nền"
+  },
+  "dark": {
+   "en": "Dark",
+   "vi": "Tối"
+  },
+  "light": {
+   "en": "Light",
+   "vi": "Sáng"
+  },
+  "speed_test": {
+   "en": "Speed test",
+   "vi": "Đo tốc độ"
+  },
+  "run_speed_test": {
+   "en": "Run speed test",
+   "vi": "Chạy đo tốc độ"
+  },
+  "copy_results": {
+   "en": "Copy results",
+   "vi": "Sao chép kết quả"
+  },
+  "fdi": {
+   "en": "Tooth number (FDI)",
+   "vi": "Ký hiệu răng (FDI)"
+  },
+  "no_3d": {
+   "en": "This device cannot run the 3D model. The app will show pictures instead.",
+   "vi": "Thiết bị này không chạy được mô hình 3D. Ứng dụng sẽ dùng hình ảnh thay thế."
+  },
+  "group_bones": {
+   "en": "Bones",
+   "vi": "Xương"
+  },
+  "title": {
+   "en": "Upper limb",
+   "vi": "Chi trên"
+  },
+  "region_shoulder": {
+   "en": "Shoulder",
+   "vi": "Vai"
+  },
+  "region_arm": {
+   "en": "Arm",
+   "vi": "Cánh tay"
+  },
+  "region_elbow": {
+   "en": "Elbow",
+   "vi": "Khuỷu"
+  },
+  "region_forearm": {
+   "en": "Forearm",
+   "vi": "Cẳng tay"
+  },
+  "region_wrist": {
+   "en": "Wrist",
+   "vi": "Cổ tay"
+  },
+  "region_hand": {
+   "en": "Hand",
+   "vi": "Bàn tay"
+  },
+  "group_shoulder_girdle": {
+   "en": "Shoulder girdle",
+   "vi": "Đai vai"
+  },
+  "group_carpals": {
+   "en": "Carpal bones",
+   "vi": "Xương cổ tay"
+  },
+  "group_metacarpals": {
+   "en": "Metacarpals",
+   "vi": "Xương đốt bàn tay"
+  },
+  "group_phalanges": {
+   "en": "Phalanges of the hand",
+   "vi": "Xương đốt ngón tay"
+  },
+  "region_all": {
+   "en": "Whole limb",
+   "vi": "Cả tay"
+  },
+  "model_label": {
+   "en": "3D upper limb. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom.",
+   "vi": "Chi trên 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ."
+  }
+ },
+ "vertex_data": {
+  "about": "Extra per-vertex attributes in every mesh of all three levels, computed offline so the page does no smoothing or shadow work at load time. glTF custom attributes (names start with an underscore); three.js GLTFLoader exposes them as geometry attributes '_snormal' and '_aux' (lower case). Float32, not normalized, no colour-space conversion. Same method and numbers as the skull.",
+  "_SNORMAL": {
+   "type": "VEC3 float32, unit length",
+   "meaning": "Shape normal for cel lighting: light and shadow fall in large simple shapes. Use it instead of NORMAL in the lighting term dot(N, L); keep NORMAL for outlines and rim effects.",
+   "definition": "Gaussian-weighted average of the ordinary vertex normals (NORMAL of the full level) of all neighbour vertices within radius R of the vertex, then normalised. Weight exp(-d^2 / (2 sigma^2)) with sigma = R/2; neighbours farther than R are ignored; only neighbours whose normal has a positive dot product with this vertex's own NORMAL count.",
+   "neighbour_set_bones": "full-level vertices of all parts whose bbox diagonal is 30 mm or more, together",
+   "neighbour_set_small_parts": "full-level vertices of the same part only (parts under 30 mm: distal_phalanx_hand_2_r, distal_phalanx_hand_3_r, distal_phalanx_hand_4_r, distal_phalanx_hand_5_r, lunate_r, middle_phalanx_hand_5_r, pisiform_r, trapezoid_r, triquetrum_r)",
+   "radius_bones_mm": 10.0,
+   "radius_small_parts_mm": 3.0,
+   "sigma_fraction_of_radius": 0.5
+  },
+  "_AUX": {
+   "type": "VEC4 float32, each channel 0..1",
+   "x": {
+    "name": "fine shadow, whole arm",
+    "meaning": "ambient occlusion with a short reach, all 32 parts occluding; 1 = open, 0 = fully hidden.",
+    "reach_mm": 12.0,
+    "curve": "none (raw cosine-weighted unoccluded fraction)"
+   },
+   "y": {
+    "name": "cavity shadow, whole arm",
+    "meaning": "ambient occlusion with a long reach, all 32 parts occluding, then a contrast curve.",
+    "reach_mm": 200.0,
+    "curve": "y = smoothstep(0.2, 0.6, raw)",
+    "crack_closing_mm": 3.0
+   },
+   "z": {
+    "name": "border distance",
+    "meaning": "distance from the vertex to the nearest surface point of any OTHER part (full-level surfaces), clamped at 6 mm and divided by 6 mm: 0 = touching, 1 = 6 mm or more away. The upper limb draws no lines from it (sutK 0, 3.5).",
+    "clamp_mm": 6.0
+   },
+   "w": {
+    "name": "fine shadow, part alone",
+    "meaning": "like x, but only the part itself occludes; used when a bone is shown on its own.",
+    "reach_mm": 12.0,
+    "curve": "none"
+   },
+   "method": "Cycles ambient-occlusion bake to vertices (512 samples) on each level's own surfaces; vertices inside another part (or, for w, inside their own part) take the value of their visible neighbours. Low and Medium: x, y and w refitted to Full by tools/fit_shadows_region.py."
+  },
+  "COLOR_0": "grey ambient occlusion for the fallback toon material: 0.2 + 0.8 * clamp(_AUX.x / 0.95, 0, 1)^2 (written before the refit of x)"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data). The right arm only; the left is the ghost (the low level merged, mirrored by the page), with a faint trunk outline. Same body frame as the skull and the leg: nothing is re-centred.",
+ "repairs": {
+  "scene_extras": "none: only one glTF scene, no scene extras; nodes carry only part_id",
+  "summary": {
+   "low": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 2,
+    "flipped_after": 0,
+    "flips": 2,
+    "moved": 0,
+    "reversed": 0,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "medium": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 2,
+    "flipped_after": 0,
+    "flips": 2,
+    "moved": 0,
+    "reversed": 0,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "full": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 3,
+    "flipped_after": 0,
+    "flips": 3,
+    "moved": 0,
+    "reversed": 0,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   }
+  }
+ },
+ "ghost": {
+  "file": "models/upper_limb/upper_limb_ghost.glb",
+  "mirror": "x",
+  "mirror_x": 0.0,
+  "triangles": 16087,
+  "bytes": 292696,
+  "extra_triangles": 3401
+ },
+ "landmarks": {
+  "file": "models/upper_limb/landmarks.json",
+  "count": 157
+ }
+}

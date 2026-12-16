@@ -45,7 +45,25 @@ function respFor( v ) {
   return { typed: 'x' };
 }
 
+// brief 41: the ids each region's review cases use (the arm runs the leg's cases on its own bones)
+const RV_IDS = {
+  lower_limb: {
+    bone: 'femur', lm: 'femur.greater_trochanter', lmWords: 'the greater trochanter', sel: 'tibia', hide: 'calcaneus',
+    targets: [ [ 'femur', 'femur.head' ], [ 'calcaneus', 'calcaneus.tuberosity' ], [ 'tibia', 'tibia.tibial_tuberosity' ] ],
+    covered: 'femur.head', coveredWords: 'the femoral head (covered by the hip bone)', tapWords: 'one on the heel, one covered',
+    named: 'patella', namedVi: 'bánh chè', namedWords: 'the patella asked by name is seen, not hidden behind the femur and tibia',
+  },
+  upper_limb: {
+    bone: 'humerus', lm: 'humerus.greater_tubercle', lmWords: 'the greater tubercle', sel: 'radius', hide: 'scaphoid',
+    targets: [ [ 'ulna', 'ulna.radial_notch' ], [ 'scaphoid', 'scaphoid.tubercle' ], [ 'radius', 'radius.styloid_process' ] ],
+    covered: 'ulna.radial_notch', coveredWords: 'the radial notch (covered by the head of the radius)', tapWords: 'one on the wrist, one covered',
+    named: 'clavicle', namedVi: 'xương đòn', namedWords: 'the clavicle asked by name is seen, not hidden behind other bones',
+  },
+};
+let RV = RV_IDS.lower_limb;
+
 export async function runCases( app, { check, stage, out } ) {
+  RV = RV_IDS[ app.section.id ] || RV_IDS.lower_limb;
   const res = out.review = {};
   // ---- the skull: the file rows of the Display menu, and no review ----
   if ( ! app.section.questionsUrl ) {
@@ -66,7 +84,8 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: the engine reports no problem on the filtered real questions', f.engine.problems.length === 0, JSON.stringify( f.engine.problems.slice( 0, 5 ) ) );
   res.count = f.count;
   res.dropped = f.dropped;
-  check( 'review: hundreds of questions remain to ask', f.count > 300, f.count );
+  // (brief 41: the arm has fewer questions than the leg today, 273 at Core)
+  check( 'review: hundreds of questions remain to ask', f.count > ( app.section.id === 'lower_limb' ? 300 : 200 ), f.count );
   const skip = new Set( app.section.review.skip_kinds );
   let attach = 0;
   for ( const q of f.engine.q.values() ) if ( skip.has( q.kind + '.' + q.template ) ) attach ++;
@@ -76,7 +95,9 @@ export async function runCases( app, { check, stage, out } ) {
   // the filter is what keeps them out: without it the same file holds them
   const raw = f.questionsData.questions.filter( ( q ) => skip.has( q.kind + '.' + q.template ) ).length;
   const off = filterQuestions( f.questionsData, { skipKinds: [], facts: f.content.facts } );
-  check( 'review: the file holds attachment questions, so the filter matters', raw > 50 && off.data.questions.some( ( q ) => skip.has( q.kind + '.' + q.template ) ), raw );
+  if ( app.section.id === 'lower_limb' ) check( 'review: the file holds attachment questions, so the filter matters', raw > 50 && off.data.questions.some( ( q ) => skip.has( q.kind + '.' + q.template ) ), raw );
+  // (brief 41: the arm's file was made with no attachment question at all, PLAN 5.5)
+  else check( 'review: the file holds no attachment question (none were made for this region)', raw === 0 && ! off.data.questions.some( ( q ) => skip.has( q.kind + '.' + q.template ) ), raw );
   let hidden = 0;
   for ( const q of f.engine.q.values() ) {
     for ( const id of [ q.fact, ...( q.kind === 'reveal' && q.template === 'identity' ? [] : q.facts || [] ), ...Object.values( q.why || {} ) ] ) {
@@ -102,7 +123,7 @@ export async function runCases( app, { check, stage, out } ) {
   const alls = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'choose_all' );
   const onBone = ( k, bone ) => f.engine.item( k )?.part === bone;
   check( 'review: each "choose all" offers landmarks of its bone as right and of other bones as wrong',
-    alls.length >= 3 && alls.every( ( q ) => q.right.length >= 2 && q.options.every( ( k ) => q.right.includes( k ) === onBone( k, q.item ) ) ), alls.length );
+    alls.length >= ( app.section.id === 'lower_limb' ? 3 : 2 ) && alls.every( ( q ) => q.right.length >= 2 && q.options.every( ( k ) => q.right.includes( k ) === onBone( k, q.item ) ) ), alls.length );
   check( 'review: a hyphen between words counts as a space', fold( 'gai chậu trước-trên' ) === fold( 'gai chậu trước trên' ) && fold( 'gai chau truoc–tren' ) === 'gai chau truoc tren' );
 
   // ---- a full day, by the panel, on a fresh store and a fake clock ----
@@ -289,13 +310,13 @@ export async function runCases( app, { check, stage, out } ) {
 
   // ---- the Questions tab and the Display menu ----
   stage( 'review: the Questions tab' );
-  const part = [ ...app.viewer.parts.keys() ].find( ( id ) => /^femur/.test( id ) );
+  const part = [ ...app.viewer.parts.keys() ].find( ( id ) => id.startsWith( RV.bone + '_' ) );
   app.pickFromList( part );
   await until( () => document.getElementById( 'card-tab-questions' ) && vis( document.getElementById( 'card-tab-questions' ) ) );
   app.sectionCard.showTab( 'questions' );
   const tabPanel = document.getElementById( 'card-panel-questions' );
   await until( () => tabPanel.querySelector( '.rv-q' ) );
-  check( 'review: the femur\'s Questions tab shows its first question with a count', !! tabPanel.querySelector( '.rv-q' ) && /^1 \/ \d+$/.test( tabPanel.querySelector( '.rv-count' )?.textContent || '' ) );
+  check( 'review: the ' + RV.bone + '\'s Questions tab shows its first question with a count', !! tabPanel.querySelector( '.rv-q' ) && /^1 \/ \d+$/.test( tabPanel.querySelector( '.rv-count' )?.textContent || '' ) );
   app.sectionCard.showTab( 'overview' );
   await wait( 0 );
   check( 'review: leaving the tab gives the landmark names back', ! document.body.classList.contains( 'rv-hide-names' ) );
@@ -312,7 +333,7 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: the progress store was left as it was after the mock exam', f.store === original && app.notes.store === original );
   // a landmark open on its card before the panel is open again after it
   stage( 'review: an open landmark comes back' );
-  const lmId = 'femur.greater_trochanter';
+  const lmId = RV.lm;
   const mem2 = await openStore( { backend: 'memory', now: clock().now } );
   f.useStore( mem2 );
   try {
@@ -325,7 +346,7 @@ export async function runCases( app, { check, stage, out } ) {
       f.close();
       await wait( 100 );
       check( 'review: closing the panel opens the landmark she had open', app.landmarks.active === lmId && app.viewer.selected === app.landmarks.byId.get( lmId ).part, app.landmarks.active );
-    } else check( 'review: the greater trochanter can be opened', false );
+    } else check( 'review: ' + RV.lmWords + ' can be opened', false );
   } finally {
     if ( f.open ) f.close();
     f.useStore( original );
@@ -432,12 +453,12 @@ async function passExam( app, f, original, { check, stage, out } ) {
     await wait( 30 );
     const pick = document.getElementById( 'part-pick' );
     check( 'part: the start page offers regions and bones to pick, none picked at first', !! pick && pick.querySelectorAll( 'optgroup' ).length === 2 && pick.value === '' && document.getElementById( 'part-study' )?.disabled === true && document.getElementById( 'part-test' )?.disabled === true, pick && pick.options.length );
-    pick.value = 'bone:femur';
+    pick.value = 'bone:' + RV.bone;
     pick.dispatchEvent( new Event( 'change' ) );
     await wait( 20 );
-    const fem = new Set( f.engine.partItems( 'bone:femur' ) );
+    const fem = new Set( f.engine.partItems( 'bone:' + RV.bone ) );
     const counts = document.getElementById( 'part-counts' )?.textContent || '';
-    check( 'part: picking the femur shows its counts and keeps the choice', counts.startsWith( String( fem.size ) ) && f.saved.focus === 'bone:femur' && document.getElementById( 'part-pick' ).value === 'bone:femur', counts );
+    check( 'part: picking the ' + RV.bone + ' shows its counts and keeps the choice', counts.startsWith( String( fem.size ) ) && f.saved.focus === 'bone:' + RV.bone && document.getElementById( 'part-pick' ).value === 'bone:' + RV.bone, counts );
     click( document.getElementById( 'part-study' ) );
     await wait( 30 );
     let outside = 0, asked = 0;
@@ -454,7 +475,7 @@ async function passExam( app, f, original, { check, stage, out } ) {
       await wait( 20 );
     }
     res.part = { asked, outside };
-    check( 'part: a study round asks only the femur, then shows its score and "study again"', asked > 0 && ! outside && ! f.seq && !! document.getElementById( 'part-again' ) && !! f.body.querySelector( '.rv-end .rv-score' ), JSON.stringify( res.part ) );
+    check( 'part: a study round asks only the ' + RV.bone + ', then shows its score and "study again"', asked > 0 && ! outside && ! f.seq && !! document.getElementById( 'part-again' ) && !! f.body.querySelector( '.rv-end .rv-score' ), JSON.stringify( res.part ) );
     const srcs2 = new Set();
     for ( const r of mem.all() ) for ( const e of r.events || [] ) srcs2.add( e.src );
     check( 'part: its answers are stored with src study', srcs2.has( 'study' ), [ ...srcs2 ].join() );
@@ -514,21 +535,21 @@ async function pass4( app, f, original, { check, stage, out } ) {
   const v = app.viewer;
   const c = clock();
   const res = out.pass4 = {};
-  stage( 'review pass 4: tap it on three landmarks (one on the heel, one covered)' );
+  stage( 'review pass 4: tap it on three landmarks (' + RV.tapWords + ')' );
   // the view before: a part selected and spread, another hidden (with the panel closed, as she
   // would leave it)
   if ( f.open ) { f.close(); await settled( v ); }
-  const sel = [ ...v.parts.keys() ].find( ( id ) => /^tibia/.test( id ) );
-  const hide = [ ...v.parts.keys() ].find( ( id ) => /^calcaneus/.test( id ) );
+  const sel = [ ...v.parts.keys() ].find( ( id ) => id.startsWith( RV.sel + '_' ) );
+  const hide = [ ...v.parts.keys() ].find( ( id ) => id.startsWith( RV.hide + '_' ) );
   app.pickFromList( sel );
   await settled( v );
   v.setPartsHidden( [ hide ], true );
   await settled( v );
   // the spread on, whatever "spread on select" is set to, so its putting back is checked
   if ( ! v.apart.on && v.setApart( true, 0 ) ) await settled( v );
-  check( 'review pass 4: the view before: the tibia selected and spread', v.apart.on === true, v.apart.on );
+  check( 'review pass 4: the view before: the ' + RV.sel + ' selected and spread', v.apart.on === true, v.apart.on );
   const before = { sel: v.selected, apart: v.apart.on, sos: v.spreadOnSelect, pos: v.camera.position.clone(), target: v.controls.target.clone() };
-  const targets = [ [ 'femur', 'femur.head' ], [ 'calcaneus', 'calcaneus.tuberosity' ], [ 'tibia', 'tibia.tibial_tuberosity' ] ];
+  const targets = RV.targets;
   try {
     for ( const [ bone, item ] of targets ) {
       for ( const want of [ false, true ] ) {
@@ -539,7 +560,7 @@ async function pass4( app, f, original, { check, stage, out } ) {
         if ( ! view ) { check( 'review pass 4: ' + item + ' has a tap question', false ); continue; }
         const q = document.querySelector( '#review-panel .rv-q' );
         const alone = !! f.model.alone;
-        if ( item === 'femur.head' ) check( 'review pass 4: the femoral head (covered by the hip bone) is asked on its bone alone', alone && v.shownCount() === 1, v.shownCount() );
+        if ( item === RV.covered ) check( 'review pass 4: ' + RV.coveredWords + ' is asked on its bone alone', alone && v.shownCount() === 1, v.shownCount() );
         else check( 'review pass 4: ' + item + ': not covered, so the other bones stay', ! alone );
         check( 'review pass 4: ' + item + ': the part shown, nothing selected or painted, a tap waits',
           !! v.parts.get( f.modelPart( bone ) )?.mesh?.visible && ! v.selected && ! app.landmarks.relationPaint && typeof app.landmarks.tapClaim === 'function' && v.apart.on === false,
@@ -563,27 +584,27 @@ async function pass4( app, f, original, { check, stage, out } ) {
     stage( 'review pass 4: name it shows no answer' );
     const mem = await openStore( { backend: 'memory', now: c.now } );
     f.useStore( mem, { now: c.now } );
-    const lv = await askItem( f, 'femur', 'femur.greater_trochanter', 'name_it' );
+    const lv = await askItem( f, RV.bone, RV.lm, 'name_it' );
     const name = ( it ) => [ f.engine.names( it )?.vi, f.engine.names( it )?.en ].filter( Boolean );
     if ( lv ) {
       const labels = document.getElementById( 'landmark-labels' );
       const card = document.getElementById( 'card' );
       check( 'review pass 4: a landmark asked by name: painted, no name label, no card',
-        app.landmarks.relationPaint?.ids?.[ 0 ] === 'femur.greater_trochanter' && ( ! labels || getComputedStyle( labels ).display === 'none' ) && ! vis( card ) );
-    } else check( 'review pass 4: the greater trochanter has a name question', false );
-    const bv = await askItem( f, 'patella', 'patella', 'name_it' );
+        app.landmarks.relationPaint?.ids?.[ 0 ] === RV.lm && ( ! labels || getComputedStyle( labels ).display === 'none' ) && ! vis( card ) );
+    } else check( 'review pass 4: ' + RV.lmWords + ' has a name question', false );
+    const bv = await askItem( f, RV.named, RV.named, 'name_it' );
     if ( bv ) {
       const tree = document.getElementById( 'parts-drawer' );
       const selRow = tree && tree.querySelector( '[aria-selected="true"], .selected, .sel' );
-      const leak = name( 'patella' ).some( ( n ) => ( selRow?.textContent || '' ).toLowerCase().includes( n.toLowerCase() ) ) || document.title.toLowerCase().includes( 'bánh chè' );
+      const leak = name( RV.named ).some( ( n ) => ( selRow?.textContent || '' ).toLowerCase().includes( n.toLowerCase() ) ) || document.title.toLowerCase().includes( RV.namedVi );
       check( 'review pass 4: a bone asked by name: tinted, nothing selected, its name nowhere but in the options',
-        ! v.selected && v.tinted.some( ( id ) => /^patella/.test( id ) ) && ! leak, JSON.stringify( { sel: v.selected, tinted: v.tinted } ) );
-      const seen = f.model.seenShare( f.modelPart( 'patella' ), v.controls.target, v.camera.position );
-      check( 'review pass 4: the patella asked by name is seen, not hidden behind the femur and tibia', seen >= 0.5, seen );
-    } else check( 'review pass 4: the patella has a name question', false );
+        ! v.selected && v.tinted.some( ( id ) => id.startsWith( RV.named + '_' ) ) && ! leak, JSON.stringify( { sel: v.selected, tinted: v.tinted } ) );
+      const seen = f.model.seenShare( f.modelPart( RV.named ), v.controls.target, v.camera.position );
+      check( 'review pass 4: ' + RV.namedWords, seen >= 0.5, seen );
+    } else check( 'review pass 4: the ' + RV.named + ' has a name question', false );
     // the view put back when the panel closes
     stage( 'review pass 4: the view put back' );
-    const hv = await askItem( f, 'calcaneus', 'calcaneus', 'point_it' );
+    const hv = await askItem( f, RV.hide, RV.hide, 'point_it' );
     check( 'review pass 4: a part she had hidden is shown when asked', !! hv && ! v.parts.get( hide ).hidden );
     f.close();
     await settled( v );
@@ -597,13 +618,13 @@ async function pass4( app, f, original, { check, stage, out } ) {
       [ v.controls.target.distanceTo( before.target ), v.camera.position.distanceTo( before.pos ) ] );
     // the card's Questions tab: a "tap it" landmark is not painted, the names are hidden, a tap waits
     stage( 'review pass 4: tap it in the Questions tab' );
-    app.pickFromList( f.modelPart( 'femur' ) );
+    app.pickFromList( f.modelPart( RV.bone ) );
     await until( () => document.getElementById( 'card-tab-questions' ) && vis( document.getElementById( 'card-tab-questions' ) ) );
     app.sectionCard.showTab( 'questions' );
     await until( () => f.tabPanel && f.tabPanel.querySelector( '.rv-q' ) );
-    const ts = f.runner.tab( 'femur' );
+    const ts = f.runner.tab( RV.bone );
     let k = 0;
-    while ( ts.current() && ! ( ts.current().kind === 'point_it' && ts.current().item === 'femur.greater_trochanter' ) && k < 400 ) { ts.next(); k ++; }
+    while ( ts.current() && ! ( ts.current().kind === 'point_it' && ts.current().item === RV.lm ) && k < 400 ) { ts.next(); k ++; }
     if ( ts.current() ) {
       f.tabSeq = ts;
       f.drawTab( f.tabPanel );
@@ -624,7 +645,7 @@ async function pass4( app, f, original, { check, stage, out } ) {
       v.select( null );
       await wait( 100 );
       check( 'review pass 4: closing the card with a tap question waiting releases the tap and gives the names back', held && ! app.landmarks.tapClaim && ! document.body.classList.contains( 'rv-hide-names' ) );
-    } else check( 'review pass 4: the femur tab has a tap question on the greater trochanter', false );
+    } else check( 'review pass 4: the ' + RV.bone + ' tab has a tap question on ' + RV.lmWords, false );
   } finally {
     if ( f.open ) f.close();
     v.setPartsHidden( [ hide ], false );

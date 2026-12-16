@@ -27,6 +27,14 @@ const WANT = {
     notDrawn: [ 'tarsals' ], loose: null, taps: [ 'femur_r', 'talus_r', 'distal_phalanx_3_r' ],
     chips: {},
   },
+  // brief 41: the arm
+  upper_limb: {
+    parts: 32, top: [ 'shoulder', 'arm', 'forearm', 'wrist', 'hand' ],
+    counts: { shoulder: '2', arm: '1', forearm: '2', wrist: '8', hand: '19', carpal_proximal_row: '4', carpal_distal_row: '4', metacarpals: '5', phalanges_hand: '14', phalanges_hand_proximal: '5', phalanges_hand_middle: '4', phalanges_hand_distal: '5' },
+    hide: { part: 'capitate_r', group: 'wrist', count: '7/8' },
+    notDrawn: [ 'carpals' ], loose: null, taps: [ 'humerus_r', 'lunate_r', 'distal_phalanx_hand_3_r' ],
+    chips: {},
+  },
 };
 
 export async function runPartsCases( app, { check, stage, out } ) {
@@ -317,6 +325,15 @@ export async function runPartsCases( app, { check, stage, out } ) {
           && res.sen.includes( 'talus_r' ) && talusRows.length > 0 && talusRows.some( ( x ) => x.includes( 'sen' ) )
           && Object.keys( alias ).length >= 3 && Object.entries( alias ).every( ( [ w, list ] ) => list.includes( fold( w ) === 'mong' ? 'hip_bone' : 'navicular' ) )
           && Object.keys( phal ).length === 3 && Object.values( phal ).every( Boolean ) && ui.groups.get( 'ankle' ).parts.every( ( id ) => res.tarsals.includes( id ) );
+      } else if ( section.id === 'upper_limb' ) {
+        // brief 41: the arm, searched without tone marks and in English, by a landmark, by a finger's number
+        q( 'thuyen', 'xuong thuyen' );
+        q( 'capitate', 'capitate' );
+        q( 'culon', 'cu lon' );
+        q( 'three', '3' );
+        f.search = { placeholders, thuyen: bare( res.thuyen ), capitate: bare( res.capitate ), culon: bare( res.culon ), three: bare( res.three ) };
+        ok = ok && J( bare( res.thuyen ) ) === J( [ 'scaphoid' ] ) && J( bare( res.capitate ) ) === J( [ 'capitate' ] ) && J( bare( res.culon ) ) === J( [ 'humerus' ] )
+          && same( bare( res.three ), [ 'metacarpal_3', 'proximal_phalanx_hand_3', 'middle_phalanx_hand_3', 'distal_phalanx_hand_3' ] );
       } else {
         q( 'sixteen', '16' );
         q( 'three', '3' );

@@ -165,6 +165,7 @@ export async function runSelfTest( app ) {
     for ( let i = 0; i < 100 && ! viewer.treesReady; i ++ ) await wait( 50 );
     check( 'bounds trees built', viewer.treesReady );
     out.treeMs = Math.round( viewer.treeMs || 0 );
+    out.treeWay = viewer.treeWay; out.treeLongestMs = Math.round( ( viewer.treeLongestMs || 0 ) * 10 ) / 10; // brief 07
     out.picks = targets.map( pickAt );
     const good = out.picks.filter( ( p ) => p.hit === p.want ).length;
     check( 'picks hit the expected parts', good >= 2, good + ' of 3' );

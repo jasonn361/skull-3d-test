@@ -3,11 +3,35 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+import { buildTrees, treeWorkerState } from './tree_worker.js'; // brief 07: the pick trees in a worker
 import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
-import { SKULL, POLE } from './sections.js';
+import { SKULL, POLE, packedName } from './sections.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
 import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
+
+// brief 07: models packed with EXT_meshopt_compression (tools/meshopt_pack.py: lossless codecs, positions and
+// normals kept as float32 to 0.00001) need three's meshopt decoder; it is fetched only when a model needs it.
+// If it cannot start, the viewer takes the plain twin of the file instead (Viewer.meshoptOff).
+let meshoptDecoder = null;
+const MESHOPT_URL = new URL( '../vendor/three/addons/libs/meshopt_' + ( new URLSearchParams( location.search ).get( 'models' ) === 'broken' ? 'missing' : 'decoder' ) + '.module.js', import.meta.url ).href; // ?models=broken: a missing file, to test the fallback
+function glbNeedsMeshopt( buffer ) {
+  try {
+    const v = new DataView( buffer );
+    if ( v.getUint32( 0, true ) !== 0x46546C67 ) return false;
+    const len = v.getUint32( 12, true );
+    return new TextDecoder().decode( new Uint8Array( buffer, 20, len ) ).indexOf( '"EXT_meshopt_compression"' ) >= 0;
+  } catch ( e ) { return false; }
+}
+async function loaderFor( buffer ) {
+  const loader = new GLTFLoader();
+  if ( glbNeedsMeshopt( buffer ) ) {
+    meshoptDecoder = meshoptDecoder || import( MESHOPT_URL ).then( async ( m ) => { await m.MeshoptDecoder.ready; return m.MeshoptDecoder; } );
+    meshoptDecoder.catch( () => { meshoptDecoder = null; } );
+    loader.setMeshoptDecoder( await meshoptDecoder );
+  }
+  return loader;
+}
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
@@ -561,7 +585,13 @@ export class Viewer {
   }
 
   async _loadGhost( model ) {
-    const gltf = await new GLTFLoader().loadAsync( model.file );
+    // brief 07: the packed twin first, the plain file when it cannot be read
+    const get = async ( url ) => { const r = await fetch( url ); if ( ! r.ok ) throw new Error( 'HTTP ' + r.status + ' for ' + url ); const b = await r.arrayBuffer(); return ( await loaderFor( b ) ).parseAsync( b, '' ); };
+    let gltf;
+    if ( this.section.packed && ! this.meshoptOff ) {
+      try { gltf = await get( packedName( model.file ) ); } catch ( e ) { this.meshoptOff = true; }
+    }
+    if ( ! gltf ) gltf = await get( model.file );
     const source = gltf.scene.getObjectByProperty( 'isMesh', true );
     if ( ! source ) throw new Error( 'Invalid comparison model' );
     gltf.scene.updateMatrixWorld( true );
@@ -618,8 +648,11 @@ export class Viewer {
   }
 
   // Downloads a level. `early` may hold a fetch started by the inline script.
-  async download( name, onProgress, early ) {
-    const url = this.manifest.levels[ name ].file;
+  async download( name, onProgress, early, plain ) {
+    // brief 07: a packed region's level comes as its .mo.glb twin, unless that could not be read before
+    const file = this.manifest.levels[ name ].file, packed = !! this.section.packed && ! this.meshoptOff && ! plain && packedName( file ) !== file;
+    const url = packed ? packedName( file ) : file;
+    if ( early && early.url && early.url !== url ) early = null;
     const expected = this.manifest.levels[ name ].bytes || 0;
     let start = performance.now();
     let resPromise;
@@ -655,7 +688,7 @@ export class Viewer {
       buffer = await res.arrayBuffer();
     }
     onProgress?.( 1 );
-    return { buffer, downloadMs: performance.now() - start, bytes: buffer.byteLength };
+    return { buffer, downloadMs: performance.now() - start, bytes: buffer.byteLength, packed, url };
   }
 
   // Replace the current geometry with a downloaded level. The old geometry stays
@@ -723,8 +756,16 @@ export class Viewer {
   async _parse( name, dl ) {
     const t0 = performance.now();
     this._parsing ++;
-    let gltf;
-    try { gltf = await new GLTFLoader().parseAsync( dl.buffer, '' ); } finally { this._parsing --; this._learnTry(); }
+    let gltf, failed = null;
+    try {
+      gltf = await ( await loaderFor( dl.buffer ) ).parseAsync( dl.buffer, '' );
+    } catch ( e ) { failed = e; } finally { this._parsing --; this._learnTry(); }
+    if ( failed ) {
+      // brief 07: a packed file that cannot be read (no decoder, no WebAssembly): the plain twin, for the rest of the visit
+      if ( ! dl.packed ) throw failed;
+      this.meshoptOff = true;
+      return this._parse( name, await this.download( name, null, null, true ) );
+    }
     this.parseCount ++;
     const found = new Map();
     gltf.scene.traverse( ( o ) => {
@@ -829,6 +870,17 @@ export class Viewer {
   _keptTreesSoon() {
     if ( this._keptTrees ) return;
     this._keptTrees = true;
+    // brief 07: in the worker (the page does not stop, so movement need not wait); on the page as before when it says no
+    const kept = [];
+    for ( const [ name, set ] of this.kept ) if ( name !== this.level ) for ( const g of set.geoms.values() ) if ( ! g.boundsTree ) kept.push( g );
+    if ( ! kept.length ) { this._keptTrees = false; return; }
+    if ( treeWorkerState() !== 'main' && treeWorkerState() !== 'fallback' ) {
+      buildTrees( kept, this.section.landmarksUrl ? { indirect: true } : {}, () => false ).then( ( r ) => {
+        this._keptTrees = false;
+        if ( r.ok ) this._learnTry(); else this._keptTreesSoon();
+      } );
+      return;
+    }
     const step = () => {
       if ( this.moving || this.suspended ) { this._keptTrees = false; this._keptTreesLater = true; this._learnTry(); return; }
       const s = performance.now();
@@ -858,17 +910,23 @@ export class Viewer {
     let i = 0;
     const t0 = performance.now();
     this._treesBuilding = true;
+    this.treeLongestMs = 0; // the longest the page stopped for one part's tree (brief 07)
     const step = () => {
       if ( token !== this.treeToken ) { this._treesBuilding = false; this._learnTry(); return; }
       const s = performance.now();
       while ( i < list.length && performance.now() - s < 6 ) {
-        if ( ! list[ i ].boundsTree ) list[ i ].computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
+        if ( ! list[ i ].boundsTree ) {
+          const a = performance.now();
+          list[ i ].computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
+          this.treeLongestMs = Math.max( this.treeLongestMs, performance.now() - a );
+        }
         i ++;
       }
       if ( i < list.length ) setTimeout( step, 0 );
       else {
         this.treesReady = true;
         this._treesBuilding = false;
+        this.treeWay = treeWorkerState() === 'worker' ? 'worker' : 'page';
         this.treeMs = performance.now() - t0;
         this._solidsSoon();
         this.emit( 'trees', { ms: this.treeMs } );
@@ -877,7 +935,13 @@ export class Viewer {
         this._learnTry();
       }
     };
-    setTimeout( step, 30 );
+    // brief 07: the worker first; whatever it leaves (it said no, or failed) the slices above build
+    if ( treeWorkerState() === 'main' || treeWorkerState() === 'fallback' ) { setTimeout( step, 30 ); return; }
+    buildTrees( list, this.section.landmarksUrl ? { indirect: true } : {}, () => token !== this.treeToken ).then( ( r ) => {
+      this.treeLongestMs = Math.max( this.treeLongestMs, r.longest || 0 );
+      if ( r.stopped || token !== this.treeToken ) { this._treesBuilding = false; this._learnTry(); return; }
+      setTimeout( step, 0 ); // all built: step only finishes; else it builds the rest on the page
+    } );
   }
 
   // ---- looks ----------------------------------------------------------

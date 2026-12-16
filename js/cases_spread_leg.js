@@ -19,9 +19,38 @@ async function until( ready, limit = 8000 ) {
 }
 const mm = ( x ) => Math.round( x * 10000 ) / 10;
 
+// brief 41: the same cases on the arm, with its own bones (the leg's names and ids are unchanged)
+const LIMBS = {
+  lower_limb: {
+    word: 'leg', big: [ 'femur_r', 'tibia_r', 'hip_bone_r' ], bigWords: 'the long bones and the hip',
+    distal: /^(talus|calcaneus|navicular|cuboid|(medial|intermediate|lateral)_cuneiform|metatarsal_\d|(proximal|middle|distal)_phalanx_\d|sesamoids_foot)_/,
+    distalWord: 'foot', digit: 'toe', rays: [ 'metatarsal_5_r', 'metatarsal_1_r', 'metatarsal_3_r' ],
+    ray: ( n ) => [ 'proximal_phalanx_', 'middle_phalanx_', 'distal_phalanx_' ].map( ( s ) => s + n + '_r' ),
+    unitsWords: 'each toe goes as one piece: its phalanges exactly with their metatarsal (the sesamoids with the first), also the toe of a selected metatarsal',
+    held: [ [ 'femur_r', 'hip_bone_r' ], [ 'tibia_r', 'talus_r' ], [ 'patella_r', 'femur_r' ], [ 'tibia_r', 'fibula_r' ] ],
+    pair: [ 'femur_r', 'tibia_r' ], pairNames: [ 'femur', 'tibia' ],
+    small: [ 'navicular_r', 'cuboid_r', 'medial_cuneiform_r' ], next: 'talus_r',
+    slid: [ 'tibia_r', 'talus_r' ], slidWords: 'the tibia slid by hand stays put when the talus is selected',
+    run: [ 'hip_bone_r', 'talus_r', 'metatarsal_5_r', 'proximal_phalanx_1_r', 'fibula_r', 'patella_r', 'distal_phalanx_5_r', 'calcaneus_r' ],
+  },
+  upper_limb: {
+    word: 'arm', big: [ 'humerus_r', 'radius_r', 'ulna_r' ], bigWords: 'the long bones',
+    distal: /^(scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal_\d|(proximal|middle|distal)_phalanx_hand_\d)_/,
+    distalWord: 'hand', digit: 'finger', rays: [ 'metacarpal_5_r', 'metacarpal_1_r', 'metacarpal_3_r' ],
+    ray: ( n ) => [ 'proximal_phalanx_hand_', 'middle_phalanx_hand_', 'distal_phalanx_hand_' ].map( ( s ) => s + n + '_r' ),
+    unitsWords: 'each finger goes as one piece: its phalanges exactly with their metacarpal, also the finger of a selected metacarpal',
+    held: [ [ 'humerus_r', 'scapula_r' ], [ 'radius_r', 'scaphoid_r' ], [ 'ulna_r', 'humerus_r' ], [ 'radius_r', 'ulna_r' ] ],
+    pair: [ 'humerus_r', 'radius_r' ], pairNames: [ 'humerus', 'radius' ],
+    small: [ 'lunate_r', 'capitate_r', 'trapezoid_r' ], next: 'scaphoid_r',
+    slid: [ 'radius_r', 'scaphoid_r' ], slidWords: 'the radius slid by hand stays put when the scaphoid is selected',
+    run: [ 'scapula_r', 'lunate_r', 'metacarpal_5_r', 'proximal_phalanx_hand_1_r', 'ulna_r', 'clavicle_r', 'distal_phalanx_hand_5_r', 'hamate_r' ],
+  },
+};
+
 export async function runCases( app, { check, stage, out } ) {
   const { viewer } = app;
-  stage( 'leg spread: lengths, ways, the midline' );
+  const L = LIMBS[ app.section.id ] || LIMBS.lower_limb, SP = L.word + ' spread: ';
+  stage( SP + 'lengths, ways, the midline' );
   await app.spreadReady;
   await until( () => viewer.treesReady, 20000 );
   const W = viewer._world();
@@ -38,17 +67,17 @@ export async function runCases( app, { check, stage, out } ) {
 
   // every selection moves something, by at least the smallest gap
   const still = ids.filter( ( id ) => { const p = plans.get( id ); return ! [ ...p.to.values() ].some( ( v ) => Math.hypot( ...v ) >= R.gapMin - 1e-6 ); } );
-  check( 'leg spread: selecting any bone moves its neighbours by a visible gap', ! still.length, JSON.stringify( still ) );
+  check( SP + 'selecting any bone moves its neighbours by a visible gap', ! still.length, JSON.stringify( still ) );
   // the region's own lengths are in use (the skull's would cap a rail at 24 mm)
-  check( 'leg spread: the region gives its own lengths', R.railMax >= 0.06 && R.gapMin >= 0.006, JSON.stringify( { railMax: R.railMax, gapMin: R.gapMin } ) );
+  check( SP + 'the region gives its own lengths', R.railMax >= 0.06 && R.gapMin >= 0.006, JSON.stringify( { railMax: R.railMax, gapMin: R.gapMin } ) );
   // a rail as long as the bone's size asks (at least 60 % of it): a femur slides far enough to see
   const short = ids.filter( ( id ) => {
     const p = plans.get( id ), L = Math.min( R.railMax, Math.max( R.railMin, R.railK * W.parts.get( id ).R ) );
     return ! p.rails.some( ( r ) => r.len >= 0.6 * L - 1e-9 );
   } ).map( ( id ) => id + ' ' + plans.get( id ).rails.map( ( r ) => mm( r.len ) ).join( '/' ) );
-  check( 'leg spread: every bone has a rail at least 60 % of its full length', ! short.length, JSON.stringify( short ) );
-  const big = [ 'femur_r', 'tibia_r', 'hip_bone_r' ].filter( ( id ) => viewer.parts.has( id ) && ! plans.get( id ).rails.some( ( r ) => r.len >= 0.05 ) );
-  check( 'leg spread: the long bones and the hip slide at least 50 mm', ! big.length, JSON.stringify( big ) );
+  check( SP + 'every bone has a rail at least 60 % of its full length', ! short.length, JSON.stringify( short ) );
+  const big = L.big.filter( ( id ) => viewer.parts.has( id ) && ! plans.get( id ).rails.some( ( r ) => r.len >= 0.05 ) );
+  check( SP + L.bigWords + ' slide at least 50 mm', ! big.length, JSON.stringify( big ) );
   // nothing crosses the midline into the mirror leg: no rail, no spread
   const across = [];
   for ( const id of ids ) {
@@ -56,9 +85,9 @@ export async function runCases( app, { check, stage, out } ) {
     for ( const [ k, v ] of p.to ) if ( crosses( k, v ) ) across.push( id + ':' + k );
     for ( const r of p.rails ) if ( room( id, r.dir ) < r.len - 1e-6 ) across.push( id + ':rail' );
   }
-  check( 'leg spread: no part and no rail crosses the midline into the mirror leg', ! across.length, JSON.stringify( across.slice( 0, 10 ) ) );
+  check( SP + 'no part and no rail crosses the midline into the mirror ' + L.word, ! across.length, JSON.stringify( across.slice( 0, 10 ) ) );
   const collided = ids.filter( ( id ) => plans.get( id ).left.length );
-  check( 'leg spread: no plan leaves a bone in another', ! collided.length, JSON.stringify( collided ) );
+  check( SP + 'no plan leaves a bone in another', ! collided.length, JSON.stringify( collided ) );
   ev.plans = { still, short, across: across.length, collided };
 
   // ---- the owner's report of 2026-12-08: "the toes bones dont move together ... i select fifth
@@ -80,14 +109,14 @@ export async function runCases( app, { check, stage, out } ) {
       }
     }
   }
-  check( 'leg spread: around every bone each toe goes as one piece: its phalanges exactly with their metatarsal (the sesamoids with the first), also the toe of a selected metatarsal',
+  check( SP + 'around every bone ' + L.unitsWords,
     sets.length === 5 && ! torn.length, JSON.stringify( { sets: sets.length, torn: torn.slice( 0, 8 ) } ) );
   // b. the radius, around the fifth, the first and the third metatarsal: every bone of the foot
   // moves (none is left standing between two that move); each moves by the smallest gap or
   // more, further when it would cover the selected one from where the camera looks; the selected one stays and stands clear of every other; nothing is in another
-  const foot = ids.filter( ( k ) => /^(talus|calcaneus|navicular|cuboid|(medial|intermediate|lateral)_cuneiform|metatarsal_\d|(proximal|middle|distal)_phalanx_\d|sesamoids_foot)_/.test( k ) );
+  const foot = ids.filter( ( k ) => L.distal.test( k ) );
   ev.radius = {};
-  for ( const id of [ 'metatarsal_5_r', 'metatarsal_1_r', 'metatarsal_3_r' ] ) {
+  for ( const id of L.rays ) {
     if ( ! viewer.parts.has( id ) ) continue;
     const p = plans.get( id ), others = foot.filter( ( k ) => k !== id );
     const amount = new Map( others.map( ( k ) => [ k, Math.hypot( ...off( p, k ) ) ] ) );
@@ -98,29 +127,29 @@ export async function runCases( app, { check, stage, out } ) {
     const order = others.slice().sort( ( a, b ) => gap.get( a ) - gap.get( b ) ), rising = [];
     let least = Infinity;
     for ( const k of order ) { if ( amount.get( k ) > least + 0.001 ) rising.push( k + ' ' + mm( amount.get( k ) ) + ' > ' + mm( least ) ); least = Math.min( least, amount.get( k ) ); }
-    const n = Number( id.match( /_(\d)_/ )[ 1 ] ), ray = [ 'proximal_phalanx_', 'middle_phalanx_', 'distal_phalanx_' ].map( ( s ) => s + n + '_r' ).filter( ( k ) => viewer.parts.has( k ) );
+    const n = Number( id.match( /_(\d)_/ )[ 1 ] ), ray = L.ray( n ).filter( ( k ) => viewer.parts.has( k ) );
     const toe = ray.every( ( k ) => dist( off( p, k ), off( p, ray[ 0 ] ) ) < 1e-9 ) && Math.hypot( ...off( p, ray[ 0 ] ) ) >= R.gapMin - 1e-6;
     const inSel = others.filter( ( k ) => W.hits( id, [ 0, 0, 0 ], k, off( p, k ) ) );
     const close = touch.filter( ( k ) => W.near( id ).includes( k ) && amount.get( k ) < R.gapMin - 1e-6 );
     const f = ev.radius[ id ] = { foot: others.length, stays, touch: touch.length, mostMm: mm( most ), weakTouch, rising: rising.slice( 0, 6 ), toe, selMoves: p.to.has( id ), inSel, close, left: p.left.length,
       pieces: new Set( others.map( ( k ) => off( p, k ).map( ( x ) => x.toFixed( 5 ) ).join() ) ).size };
-    check( 'leg spread: around ' + id.replace( /_r$/, '' ) + ' every bone of the foot moves, by the smallest gap or more (further where it would cover the selected one), its own toe goes as one piece, and it stands clear of all',
+    check( SP + 'around ' + id.replace( /_r$/, '' ) + ' every bone of the ' + L.distalWord + ' moves, by the smallest gap or more (further where it would cover the selected one), its own ' + L.digit + ' goes as one piece, and it stands clear of all',
 others.length >= 25 && ! stays.length && touch.length >= 2 && toe && ! f.selMoves && ! inSel.length && ! close.length && ! p.left.length, JSON.stringify( f ) );
   }
   // a part she slid by hand stays where it is when the spread goes on around another part
   // (SpreadWorld.planFrom's `hold`); without it, 234 of 992 such pairs on the leg moved the slid part
   const held = [];
-  for ( const [ A, B ] of [ [ 'femur_r', 'hip_bone_r' ], [ 'tibia_r', 'talus_r' ], [ 'patella_r', 'femur_r' ], [ 'tibia_r', 'fibula_r' ] ] ) {
+  for ( const [ A, B ] of L.held ) {
     if ( ! viewer.parts.has( A ) || ! viewer.parts.has( B ) || ! plans.get( A ).rails.length ) continue;
     const p = plans.get( A ), r = p.rails[ 0 ], pos = new Map( [ ...p.to ].map( ( [ k, o ] ) => [ k, o.slice() ] ) );
     pos.set( A, r.dir.map( ( x ) => x * r.len ) );
     const q = W.planFrom( B, pos, false, new Set( [ A ] ) ), o = q.to.get( A ) || [ 0, 0, 0 ], w = pos.get( A );
     if ( Math.hypot( o[ 0 ] - w[ 0 ], o[ 1 ] - w[ 1 ], o[ 2 ] - w[ 2 ] ) > 1e-6 || q.left.length ) held.push( A + '>' + B );
   }
-  check( 'leg spread: a part slid by hand and held stays put when the spread goes on around another', ! held.length, JSON.stringify( held ) );
+  check( SP + 'a part slid by hand and held stays put when the spread goes on around another', ! held.length, JSON.stringify( held ) );
 
   // ---- the owner's rules in sequences, as on the skull ----
-  stage( 'leg spread: sequences' );
+  stage( SP + 'sequences' );
   const keep = { spreadOnSelect: viewer.spreadOnSelect, keepView: viewer.keepView };
   viewer.spreadOnSelect = true;
   const reset = () => { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); viewer.select( null ); };
@@ -136,72 +165,73 @@ others.length >= 25 && ! stays.length && touch.length >= 2 && toe && ! f.selMove
   };
   const has = ( ...k ) => k.every( ( id ) => viewer.parts.has( id ) );
   try {
-    if ( has( 'femur_r', 'tibia_r' ) ) {
+    const [ A1, B1 ] = L.pair, [ a1, b1 ] = L.pairNames, [ S1, S2, S3 ] = L.small;
+    if ( has( A1, B1 ) ) {
       reset();
-      await pick( 'femur_r' );
+      await pick( A1 );
       const f1 = snap();
-      check( 'leg spread: femur spreads on select as its plan says', sameMap( f1, fresh( 'femur_r' ) ) );
-      await pick( 'tibia_r' );
-      check( 'leg spread: femur then tibia: the femur\'s own spread goes back (moved by no hand)', sameMap( snap(), fresh( 'tibia_r' ) ) );
-      await pick( 'femur_r' );
-      check( 'leg spread: femur, tibia, femur: the same as the femur alone', sameMap( snap(), f1 ) );
+      check( SP + a1 + ' spreads on select as its plan says', sameMap( f1, fresh( A1 ) ) );
+      await pick( B1 );
+      check( SP + a1 + ' then ' + b1 + ': the ' + a1 + '\'s own spread goes back (moved by no hand)', sameMap( snap(), fresh( B1 ) ) );
+      await pick( A1 );
+      check( SP + a1 + ', ' + b1 + ', ' + a1 + ': the same as the ' + a1 + ' alone', sameMap( snap(), f1 ) );
     }
-    if ( has( 'navicular_r', 'cuboid_r', 'medial_cuneiform_r' ) ) {
+    if ( has( S1, S2, S3 ) ) {
       reset();
-      await pick( 'navicular_r' );
-      await pick( 'cuboid_r' );
-      check( 'leg spread: one foot bone then another: as the second alone', sameMap( snap(), fresh( 'cuboid_r' ) ) );
-      check( 'leg spread: foot bones do not overlap after a switch', ! anyHit().length, JSON.stringify( anyHit().slice( 0, 6 ) ) );
+      await pick( S1 );
+      await pick( S2 );
+      check( SP + 'one ' + L.distalWord + ' bone then another: as the second alone', sameMap( snap(), fresh( S2 ) ) );
+      check( SP + L.distalWord + ' bones do not overlap after a switch', ! anyHit().length, JSON.stringify( anyHit().slice( 0, 6 ) ) );
       // a hand move is kept when another bone is selected
       const r = viewer.rails[ 0 ];
       viewer.railTo( 0, r.len / 2, 0 );
-      const moved = viewer.apart.offsets.get( 'cuboid_r' ).clone();
-      await pick( 'medial_cuneiform_r' );
-      const kept = viewer.apart.offsets.get( 'cuboid_r' );
+      const moved = viewer.apart.offsets.get( S2 ).clone();
+      await pick( S3 );
+      const kept = viewer.apart.offsets.get( S2 );
       // (the viewer hands her moves to planFrom as `hold` once js/viewer.js passes them: see the
       // spread repair's report; until then this sequence is only noted)
       const passes = /planFrom\([^;]*handAt/.test( String( viewer._apartMore ) );
       const keptOk = !! kept && kept.distanceTo( moved ) < 1e-6;
       ev.handKept = { passes, keptOk };
-      if ( passes ) check( 'leg spread: a bone slid by hand keeps its place when another is selected', keptOk, JSON.stringify( { moved: moved.toArray(), kept: kept && kept.toArray() } ) );
-      check( 'leg spread: no overlap after a slide and a switch', ! anyHit().length, JSON.stringify( anyHit().slice( 0, 6 ) ) );
+      if ( passes ) check( SP + 'a bone slid by hand keeps its place when another is selected', keptOk, JSON.stringify( { moved: moved.toArray(), kept: kept && kept.toArray() } ) );
+      check( SP + 'no overlap after a slide and a switch', ! anyHit().length, JSON.stringify( anyHit().slice( 0, 6 ) ) );
       // back to the slid bone, its return button: as if never moved
-      await pick( 'cuboid_r' );
+      await pick( S2 );
       const st = viewer.railState;
-      check( 'leg spread: back on the slid bone, it is still out on its rail', st.i >= 0 && st.t > 0, JSON.stringify( st ) );
+      check( SP + 'back on the slid bone, it is still out on its rail', st.i >= 0 && st.t > 0, JSON.stringify( st ) );
       viewer.railHome( 0 );
-      check( 'leg spread: the return button sends the bone back where it slid from', ! viewer.apart.offsets.get( 'cuboid_r' ) || viewer.apart.offsets.get( 'cuboid_r' ).length() < 1e-6 || viewer.railState.i < 0 );
-      await pick( 'talus_r' );
-      check( 'leg spread: after the return button the next bone spreads as if nothing was moved', sameMap( snap(), fresh( 'talus_r' ) ) );
+      check( SP + 'the return button sends the bone back where it slid from', ! viewer.apart.offsets.get( S2 ) || viewer.apart.offsets.get( S2 ).length() < 1e-6 || viewer.railState.i < 0 );
+      await pick( L.next );
+      check( SP + 'after the return button the next bone spreads as if nothing was moved', sameMap( snap(), fresh( L.next ) ) );
       // rails: never past their ends, both ways, and back home exactly
-      const L = viewer.rails[ 0 ].len;
-      viewer.railTo( 0, L * 5, 0 );
+      const RL = viewer.rails[ 0 ].len;
+      viewer.railTo( 0, RL * 5, 0 );
       const far = viewer.railState.t;
       viewer.railTo( 0, - 1, 0 );
       const back = viewer.railState;
-      check( 'leg spread: a rail stops at its end and at its start', Math.abs( far - L ) < 1e-9 && back.i < 0 && ! viewer.apart.offsets.get( 'talus_r' ), JSON.stringify( { far, L, back } ) );
+      check( SP + 'a rail stops at its end and at its start', Math.abs( far - RL ) < 1e-9 && back.i < 0 && ! viewer.apart.offsets.get( L.next ), JSON.stringify( { far, L: RL, back } ) );
       // a step out and a step back: arrows both ways in between
       viewer.railStep( 0 );
       await until( () => ! viewer._ap.anim );
       await wait( 50 );
       const way = document.querySelector( '#rails .rail-arrow:not([hidden])' )?.dataset.way;
-      check( 'leg spread: half way along a rail its arrow shows both ways', way === 'both', way );
+      check( SP + 'half way along a rail its arrow shows both ways', way === 'both', way );
       viewer.setApart( false, 0 );
-      check( 'leg spread: Put back sends every bone home', ! viewer.apart.on && viewer.apart.offsets.size === 0 );
+      check( SP + 'Put back sends every bone home', ! viewer.apart.on && viewer.apart.offsets.size === 0 );
     }
     // the same with a long bone slid to the end of its rail and a tarsal next (the pair moved it before)
-    if ( has( 'tibia_r', 'talus_r' ) && /planFrom\([^;]*handAt/.test( String( viewer._apartMore ) ) ) {
+    if ( has( ...L.slid ) && /planFrom\([^;]*handAt/.test( String( viewer._apartMore ) ) ) {
       reset();
-      await pick( 'tibia_r' );
+      await pick( L.slid[ 0 ] );
       viewer.railTo( 0, viewer.rails[ 0 ].len, 0 );
-      const was = viewer.apart.offsets.get( 'tibia_r' ).clone();
-      await pick( 'talus_r' );
-      const now = viewer.apart.offsets.get( 'tibia_r' );
-      check( 'leg spread: the tibia slid by hand stays put when the talus is selected', !! now && now.distanceTo( was ) < 1e-6 && ! anyHit().length, JSON.stringify( { was: was.toArray(), now: now && now.toArray(), hits: anyHit().slice( 0, 3 ) } ) );
+      const was = viewer.apart.offsets.get( L.slid[ 0 ] ).clone();
+      await pick( L.slid[ 1 ] );
+      const now = viewer.apart.offsets.get( L.slid[ 0 ] );
+      check( SP + L.slidWords, !! now && now.distanceTo( was ) < 1e-6 && ! anyHit().length, JSON.stringify( { was: was.toArray(), now: now && now.toArray(), hits: anyHit().slice( 0, 3 ) } ) );
     }
     // a run of selections across the whole leg leaves nothing inside another and nothing across the midline
     reset();
-    const run = [ 'hip_bone_r', 'talus_r', 'metatarsal_5_r', 'proximal_phalanx_1_r', 'fibula_r', 'patella_r', 'distal_phalanx_5_r', 'calcaneus_r' ].filter( ( id ) => viewer.parts.has( id ) );
+    const run = L.run.filter( ( id ) => viewer.parts.has( id ) );
     const bad = [];
     for ( const id of run ) {
       await pick( id );
@@ -210,10 +240,12 @@ others.length >= 25 && ! stays.length && touch.length >= 2 && toe && ! f.selMove
       if ( h.length ) bad.push( id + ' ' + h.slice( 0, 3 ).join( ',' ) );
       for ( const [ k, v ] of viewer.apart.offsets ) if ( crosses( k, v.toArray() ) ) bad.push( id + ' across ' + k );
     }
-    check( 'leg spread: eight selections with slides: no overlap, nothing across the midline', ! bad.length, JSON.stringify( bad.slice( 0, 6 ) ) );
-    // (the general rule of the skull's cases: a mid-foot bone selected, no bone passes through it on its way)
-    reset();
-    await asideWhole( app, { check, out, wait } );
+    check( SP + 'eight selections with slides: no overlap, nothing across the midline', ! bad.length, JSON.stringify( bad.slice( 0, 6 ) ) );
+    // (the general rule of the skull's cases: a mid-foot bone selected, no bone passes through it on its way; its picks are the leg's)
+    if ( app.section.id === 'lower_limb' ) {
+      reset();
+      await asideWhole( app, { check, out, wait } );
+    }
   } finally {
     reset();
     viewer.spreadOnSelect = keep.spreadOnSelect;

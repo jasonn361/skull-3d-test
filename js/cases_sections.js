@@ -99,6 +99,22 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
       verify( 'lower limb: the foot holds no tarsal bone', ! partsOf( regionOf( 'foot' ) ).some( ( id ) => back.concat( front ).includes( id ) ) && !! foot );
       verify( 'lower limb: femur, tibia and fibula each appear once', [ 'femur', 'tibia', 'fibula' ].every( ( id ) => rows.filter( ( r ) => bare( r ) === id ).length === 1 ) );
     }
+    if ( section.id === 'upper_limb' && ! treeData.fallback ) {
+      // brief 41: the arm's tree (region > layer > group > part): the wrist's one group holds the two carpal rows
+      const regionOf = ( id ) => treeData.nodes.find( ( r ) => r.id === id );
+      const wrist = regionOf( 'wrist' ), hand = regionOf( 'hand' );
+      const bare = ( id ) => id.replace( /_r$/, '' );
+      const partsOf = ( g ) => ( g ? everyNode( [ g ] ).filter( ( c ) => c.kind === 'part' ).map( ( c ) => bare( c.id ) ) : [] );
+      const carpals = everyNode( wrist ? [ wrist ] : [] ).find( ( n ) => n.id === 'carpals' );
+      const rowsIn = ( g ) => ( g ? g.children.map( ( sub ) => [ sub.id, partsOf( sub ) ] ) : [] );
+      const prox = [ 'scaphoid', 'lunate', 'triquetrum', 'pisiform' ], dist = [ 'trapezium', 'trapezoid', 'capitate', 'hamate' ];
+      const got = rowsIn( carpals );
+      verify( 'upper limb: the eight carpals sit in the wrist in a proximal row and a distal row',
+        got.length === 2 && got[ 0 ][ 0 ] === 'carpal_proximal_row' && got[ 1 ][ 0 ] === 'carpal_distal_row'
+        && same( got[ 0 ][ 1 ], prox ) && same( got[ 1 ][ 1 ], dist ), got );
+      verify( 'upper limb: the hand holds no carpal bone', !! hand && ! partsOf( hand ).some( ( id ) => prox.concat( dist ).includes( id ) ) );
+      verify( 'upper limb: humerus, radius and ulna each appear once', [ 'humerus', 'radius', 'ulna' ].every( ( id ) => rows.filter( ( r ) => bare( r ) === id ).length === 1 ) );
+    }
     verify( 'section without tree data uses its flat tree', !! section.treeUrl || app.tree.data.fallback === true );
     verify( 'section model starts with all parts shown', viewer.shownCount() === ids.length );
     for ( const name of [ 'front', 'back', 'right', 'left', 'top', 'below' ] ) {
@@ -170,17 +186,19 @@ async function runCardContentCases( app, verify, stage ) {
   // (real tips only since 2026-12-08: a crude tip is rare, so the part with one is preferred, not required)
   // (2026-12-14: tips sit on the card they are about, so the femur, the leg's only bone with mixed facts,
   // has no tip of its own; the fixture prefers a part with tips and falls back to one without)
-  const fixture = ( needCrude, needTip = true ) => manifest.parts.find( ( item ) => {
+  const fixture = ( needCrude, needTip = true, needDisputed = true ) => manifest.parts.find( ( item ) => {
     const id = item.id.replace( /_[rl]$/, '' );
     const card = cards.cards.find( ( entry ) => entry.id === item.id || entry.id === id );
     const rows = card?.facts?.map( ( key ) => factIndex.get( key ) ).filter( Boolean ) || [];
     const partTips = ( tips.parts[ item.id ] || tips.parts[ id ] )?.tips || [];
     return card?.text?.extra?.length && rows.some( ( fact ) => fact.status === 'sourced' )
-      && rows.some( ( fact ) => fact.status === 'disputed' )
+      && ( ! needDisputed || rows.some( ( fact ) => fact.status === 'disputed' ) )
       && ( ! needTip || partTips.some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' ) )
       && ( ! needCrude || partTips.some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' ) );
   } );
-  const part = fixture( true ) || fixture( false ) || fixture( false, false );
+  // (brief 41: a region with no disputed fact on any bone card, the arm today, takes a bone with a hidden fact)
+  const disputedNowhere = ! cards.cards.some( ( c ) => c.type === 'bone' && ( c.facts || [] ).some( ( key ) => factIndex.get( key )?.status === 'disputed' ) );
+  const part = fixture( true ) || fixture( false ) || fixture( false, false ) || ( disputedNowhere ? fixture( false, false, false ) : undefined );
   const partTipsOf = ( item ) => ( tips.parts[ item.id ] || tips.parts[ item.id.replace( /_[rl]$/, '' ) ] )?.tips || [];
   const hasTips = !! part && partTipsOf( part ).some( ( tip ) => tip.rating === 'clean' && tip.checked?.status === 'checked' );
   const hasCrude = !! part && partTipsOf( part ).some( ( tip ) => tip.rating === 'crude' && tip.checked?.status === 'checked' );
@@ -210,7 +228,7 @@ async function runCardContentCases( app, verify, stage ) {
   const all = factIds();
   verify( 'section Overview shows only cross-checked or disputed facts', all.length > 0
     && all.every( ( id ) => [ 'cross_checked', 'disputed' ].includes( factIndex.get( id )?.status ) )
-    && all.some( ( id ) => factIndex.get( id )?.status === 'disputed' ), all );
+    && ( disputedNowhere || all.some( ( id ) => factIndex.get( id )?.status === 'disputed' ) ), all );
   // the Overview has no Core | All switch and always shows every row, whatever depth is stored
   verify( 'section Overview has no Core | All switch and shows all its text and facts, core and extra, at Core depth too',
     ! $( 'card-depth' ) && original.depth === app.state.depth
@@ -554,8 +572,8 @@ async function runSwitchCases( app, verify ) {
   const list = app.prefetch.list( other );
   const expected = [ other.manifestUrl, other.treeUrl, other.treeUrl && other.treeUrl.replace( /[^/]*$/, 'pack.json' ), other.levelUrl( 'low' ) ].filter( Boolean );
   verify( 'prefetch list: the other section manifest, tree, pack and Low model (never Medium or Full)',
-    same( list, expected ) && list.length >= 2 && list.some( ( url ) => url.endsWith( '_low.glb' ) )
-    && ! list.some( ( url ) => /_(medium|full)\.glb$/.test( url ) ), list );
+    same( list, expected ) && list.length >= 2 && list.some( ( url ) => /_low(\.mo)?\.glb$/.test( url ) )
+    && ! list.some( ( url ) => /_(medium|full)(\.mo)?\.glb$/.test( url ) ), list );
   verify( 'prefetch is held back before the first frame, on Save-Data and on a slow connection',
     app.prefetch.skip( {}, 0 ) === 'no first frame' && app.prefetch.skip( { saveData: true }, 1 ) === 'save-data'
     && app.prefetch.skip( { effectiveType: '2g' }, 1 ) === 'slow connection' && app.prefetch.skip( { effectiveType: '4g' }, 1 ) === null );

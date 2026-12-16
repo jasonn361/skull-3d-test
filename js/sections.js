@@ -182,6 +182,10 @@ export function createSection( id, options = {} ) {
   };
 }
 
+// brief 07: the packed twin of a model file, unless the address asks for the plain ones
+export const plainModels = () => typeof location !== 'undefined' && new URLSearchParams( location.search ).get( 'models' ) === 'plain';
+export const packedName = ( url ) => ( plainModels() ? url : url.replace( /\.glb$/, '.mo.glb' ) );
+
 // One region of content/registry.json as a section: the rule paths unless the region names its own.
 export function sectionFromRegion( region ) {
   const id = region.id, content = `content/${ id }/`;
@@ -198,7 +202,14 @@ export function sectionFromRegion( region ) {
   options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
   if ( region.review ) options.review = { skip_kinds: [ ...( region.review.skip_kinds || [] ) ], skip_ids: [ ...( region.review.skip_ids || [] ) ] };
   if ( region.ghost ) options.ghost = true;
-  if ( region.model_strings ) options.modelStrings = true;
+  // brief 07: the region's models also come packed (.mo.glb beside each .glb); ?models=plain keeps the plain ones
+  if ( region.packed ) {
+    options.packed = true;
+    const plainUrl = options.levelUrl || ( ( level ) => `models/${ id }/${ id }_${ level }.glb` );
+    options.levelUrl = ( level ) => packedName( plainUrl( level ) );
+  }
+  // the leg's own texts (true) or only a limb's view names ("views": the arm)
+  if ( region.model_strings ) options.modelStrings = region.model_strings === 'views' ? 'views' : true;
   // its layers (content/layers.json ids): two or more give the Parts panel its layer buttons
   if ( Array.isArray( region.layers ) && region.layers.length ) options.layers = [ ...region.layers ];
   for ( const key of VIEW_KEYS ) if ( region.view && key in region.view ) options[ key ] = region.view[ key ];
