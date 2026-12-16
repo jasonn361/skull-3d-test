@@ -771,10 +771,14 @@ function fitTitle() {
     if ( typeof ResizeObserver === 'function' ) new ResizeObserver( () => requestAnimationFrame( fitTitle ) ).observe( name );
     document.fonts?.ready?.then( () => fitTitle(), () => {} );
   }
-  btn.classList.remove( 'tight' );
+  btn.classList.remove( 'tight', 'two' );
   brand?.classList.remove( 'no-quick' );
-  if ( name.scrollWidth > name.clientWidth + 0.5 ) btn.classList.add( 'tight' );
-  if ( brand?.querySelector( '.my-notes-quick' ) && name.scrollWidth > name.clientWidth + 0.5 ) brand.classList.add( 'no-quick' );
+  const over = () => name.scrollWidth > name.clientWidth + 0.5 || name.scrollHeight > name.clientHeight + 1;
+  // 2026-12-16 (audit: the chevron and My notes went from the upright iPad's bar): the name takes
+  // two lines first; only a name too long even then loses the chevron, then My notes
+  if ( over() ) btn.classList.add( 'two' );
+  if ( over() ) btn.classList.add( 'tight' );
+  if ( brand?.querySelector( '.my-notes-quick' ) && over() ) brand.classList.add( 'no-quick' );
 }
 
 // The address of the other section: the section and the language, and what the student has open

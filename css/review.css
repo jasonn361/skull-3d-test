@@ -2,7 +2,7 @@
    buttons and type as the card. */
 .rv-button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 14px; border-radius: var(--r); }
 .rv-button[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
-.rv-dot { position: absolute; top: 9px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--panel-solid); }
+.rv-dot { position: absolute; top: 9px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 2px var(--panel-solid); }
 .rv-dot[hidden] { display: none; }
 .rv-button svg { flex: none; }
 /* upright and under 900 px: the icon only, as the Display button (the bar stays one row at 810 px) */
@@ -159,8 +159,8 @@ body.reviewing:not(.rv-card-front) #hint { display: none; }
 .rv-primary-alt:disabled { opacity: 0.45; }
 
 .dash-nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 2px; margin: 0 0 10px; padding: 0 0 6px; background: var(--panel-solid); }
-.dash-nav-btn { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 4px 4px; font-size: 14px; border-radius: 10px; background: var(--hover); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dash-nav-btn[aria-current="true"] { background: var(--on-bg); color: var(--on-text); }
+.dash-nav-btn { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 4px 4px; font-size: 14px; border-radius: 10px; background: var(--hover); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dash-nav-btn[aria-current="true"] { background: var(--hl); color: #fff; font-weight: 600; transition: none; } /* the blue of a choice, white words (never white on white) */
 .dash-sec { padding: 4px 0 10px; }
 .dash-sec + .dash-sec { border-top: 1px solid var(--line); padding-top: 12px; }
 .dash-h { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
@@ -258,7 +258,7 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 .card-review-part[hidden] { display: none; }
 .dash-name::first-letter, .dash-row-name::first-letter, .rv-areview .rv-option::first-letter, .rv-miss-a::first-letter { text-transform: uppercase; }
 .dash-row-name { display: block; }
-.dash-daily { border: 2px solid var(--accent); background: transparent; }
+.dash-daily { border: 2px solid var(--hl); background: transparent; }
 .dash-daily .rv-today { font-size: 16px; }
 /* past the time of a mock exam (2026-12-16) */
 .rv-clock.over { color: #F07A6A; }
@@ -271,10 +271,10 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 :root[data-theme="light"] .rv-took.over, :root[data-theme="light"] .dash-when.over { color: #B83A2B; }
 
 /* "Back to the dashboard" on every finished screen (brief 63) */
-.rv-dash-back { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 10px 0; border: 2px solid var(--accent); font-weight: 600; }
+.rv-dash-back { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 10px 0; border: 2px solid var(--hl); font-weight: 600; }
 .rv-row .rv-dash-back { margin: 0; }
 .rv-dash-back svg { flex: none; }
 /* the card's pill back to the open review or test; red past a test's time */
-.card-back-review { border-color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.card-back-review { border-color: var(--hl); font-weight: 600; font-variant-numeric: tabular-nums; }
 .card-back-review.over { color: #F07A6A; }
 :root[data-theme="light"] .card-back-review.over { color: #B83A2B; }

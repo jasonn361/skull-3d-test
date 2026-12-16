@@ -200,12 +200,14 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .np-share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; min-width: 44px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 12px; background: var(--hover); font-weight: 600; }
 @media (hover: hover) { .np-share:hover { background: var(--line); } }
 /* the iPad upright: Share is its picture alone */
-@media (max-width: 999px) {
+/* (to 1199 px since 2026-12-16: an iPad held sideways cut the page's name and title box) */
+@media (max-width: 1199px) {
   .np-share { padding: 0; background: transparent; } .np-share-word { display: none; }
   #np-tools, #np-side { gap: 0; } .np-sep { margin: 0 1px; } .np-quick { width: 32px; min-width: 32px; } .np-back { padding-right: 4px; } .np-place { padding: 0 5px; }
 }
-/* narrower than 760 px (a phone): the header row, then the tool row, both at the top */
-@media (max-width: 759px) {
+/* narrower than 1200 px (a phone, an iPad either way; 2026-12-16 audit: one row cut the page's name and
+   title on an iPad held sideways): the header row, then the tool row, both at the top */
+@media (max-width: 1199px) {
   #np-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 64px; row-gap: 0; }
   #np-head { grid-column: 1; grid-row: 1; }
   #np-side { grid-column: 2; grid-row: 1; }
@@ -502,8 +504,6 @@ html.np-open #hint { display: none; }
 
 /* 2026-12-16 (his ask): choices are marked in the app's selection blue, never the yellow accent (white
    words on yellow could not be read); --hl-ink: blue words that read on each theme's panel */
-:root { --hl: #2f6fdf; --hl-ink: #8db8ff; }
-:root[data-theme="light"] { --hl-ink: #1f56c4; }
 /* "Điền chú thích" of several parts (js/label_group.js, 2026-12-15): what to label, what the lines ask */
 #note-bg-menu.lg-menu { gap: 8px; }
 .lg-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
