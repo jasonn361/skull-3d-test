@@ -579,15 +579,20 @@ export class Ink {
   // its end reaches the next page, and the book turns to it on letting go as after any scroll.
   // Its own pointers never reach the drawing (stopped on the bar).
   _makeBar(on, wrap) {
-    const bar = document.createElement('div'), thumb = document.createElement('div'), grip = document.createElement('div');
-    bar.className = 'ink-scroll'; thumb.className = 'ink-scroll-thumb'; grip.className = 'ink-scroll-grip';
+    // his ask 2026-12-16: "a circle on a line" so it is plainly something to drag: a thin track the
+    // height of the area, and a round knob (with up and down marks) on it
+    const bar = document.createElement('div'), line = document.createElement('div'), thumb = document.createElement('div'), grip = document.createElement('div');
+    bar.className = 'ink-scroll'; line.className = 'ink-scroll-line'; thumb.className = 'ink-scroll-thumb'; grip.className = 'ink-scroll-grip';
     bar.setAttribute('aria-hidden', 'true');
-    Object.assign(bar.style, { position: 'absolute', top: '8px', bottom: '8px', right: '0', width: '40px', zIndex: '6', touchAction: 'none', display: 'none' });
-    Object.assign(thumb.style, { position: 'absolute', right: '0', width: '40px', top: '0', height: '44px', display: 'flex', justifyContent: 'flex-end', cursor: 'grab' });
-    Object.assign(grip.style, { width: '10px', margin: '2px 5px', borderRadius: '6px', background: 'rgba(120,136,162,0.92)', boxShadow: '0 0 0 1.5px rgba(255,255,255,0.9), 0 1px 4px rgba(0,0,0,0.35)', transition: 'width 0.12s, background-color 0.12s' });
-    thumb.appendChild(grip); bar.appendChild(thumb);
+    Object.assign(bar.style, { position: 'absolute', top: '8px', bottom: '8px', right: '0', width: '48px', zIndex: '6', touchAction: 'none', display: 'none' });
+    Object.assign(line.style, { position: 'absolute', top: '0', bottom: '0', right: '22px', width: '4px', borderRadius: '2px', background: 'rgba(120,136,162,0.55)', boxShadow: '0 0 0 1px rgba(255,255,255,0.6)' });
+    Object.assign(thumb.style, { position: 'absolute', right: '0', width: '48px', top: '0', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', cursor: 'grab' });
+    Object.assign(grip.style, { width: '34px', height: '34px', marginRight: '7px', borderRadius: '50%', background: '#2f6fdf', boxShadow: '0 0 0 2.5px #fff, 0 2px 8px rgba(0,0,0,0.4)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.12s' });
+    grip.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 9.5 12 5l4.5 4.5M7.5 14.5 12 19l4.5-4.5"/></svg>';
+    thumb.appendChild(grip); bar.appendChild(line); bar.appendChild(thumb);
     this.host.appendChild(bar);
-    this.sb = { bar, thumb, grip, drag: null, top: 0, h: 44, track: 0 };
+    this.sb = { bar, thumb, grip, drag: null, top: 0, h: 48, track: 0 };
     const stop = e => { e.stopPropagation(); };
     on(bar, 'pointerdown', wrap(e => {
       stop(e); e.preventDefault();
@@ -597,7 +602,7 @@ export class Ink {
       if (y >= S.top && y <= S.top + S.h) {
         S.drag = { id: e.pointerId, y: e.clientY };
         try { bar.setPointerCapture(e.pointerId); } catch (x) { /* none */ }
-        grip.style.width = '14px'; grip.style.background = 'rgba(70,110,190,0.95)';
+        grip.style.transform = 'scale(1.15)';
       } else {   // a tap on the track: a screen toward it
         this.view.oy += (y < S.top ? 1 : -1) * this.ah * 0.85; this._clamp(this.view);
         this.cssDirty = true; this.redrawDue = true; this._sched(); this._settle();
@@ -616,7 +621,7 @@ export class Ink {
       stop(e);
       const S = this.sb;
       if (!S.drag || S.drag.id !== e.pointerId) return;
-      S.drag = null; grip.style.width = '10px'; grip.style.background = 'rgba(120,136,162,0.92)';
+      S.drag = null; grip.style.transform = '';
       this.redrawDue = true; this._sched(); this._settle();
     });
     for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) on(bar, k, end);
@@ -633,8 +638,8 @@ export class Ink {
     const r = this.finger ? this._barRange() : null;
     S.bar.style.display = r ? '' : 'none';
     if (!r) return;
-    const track = Math.max(0, this.ah - 16), whole = this.sheet.h * this.view.s + this.room.top + this.room.bottom;
-    const h = Math.min(track, Math.max(44, track * this.ah / whole));
+    const track = Math.max(0, this.ah - 16);
+    const h = Math.min(track, 48);   // the knob: one size, wherever the page is
     const f = clamp((r.max - this.view.oy) / (r.max - r.min), 0, 1);
     S.track = track; S.h = h; S.top = f * (track - h);
     S.thumb.style.height = h + 'px';
