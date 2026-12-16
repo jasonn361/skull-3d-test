@@ -167,7 +167,7 @@ export const CHECKS = [
       }
       // leave, reload: everything is still there (notes are never lost)
       const kept = await L.notesStore( p );
-      await p.tap( '#np-back' ).catch( () => {} ); await p.waitForTimeout( 800 );
+      await p.tap( '.np-back' ).catch( () => {} ); await p.waitForTimeout( 800 );
       await p.reload(); await L.waitReady( p );
       const after = await L.notesStore( p );
       const lost = kept.blobs.filter( ( b ) => ! b.deleted && ! after.blobs.some( ( a ) => a.id === b.id && ! a.deleted ) );

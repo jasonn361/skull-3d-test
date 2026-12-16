@@ -61,7 +61,10 @@ export async function openApp( browser, base, query, orient ) {
 export async function waitReady( page ) {
   await page.waitForFunction( () => { const l = document.getElementById( 'loading' ); return l && l.hidden; }, null, { timeout: 120000 } );
   await page.waitForFunction( () => ! window.__skull || ! window.__skull.failed, null, { timeout: 5000 } ).catch( () => {} );
-  await page.waitForTimeout( 2500 ); // features (review, notes, relations) mount after the first frame
+  // features (review, notes, relations) mount after the first frame: wait for the Review button where the region has one
+  const hasReview = await page.evaluate( () => { const s = window.__skull; const r = s && s.registry && s.registry.regions.find( ( x ) => x.id === s.section ); return !! ( r && r.features && r.features.includes( 'review' ) ); } ).catch( () => false );
+  if ( hasReview ) await page.waitForFunction( () => { const b = document.getElementById( 'btn-review' ); return b && b.offsetParent; }, null, { timeout: 30000 } ).catch( () => {} );
+  await page.waitForTimeout( 2000 );
 }
 
 // The "add to Home Screen" hint is a real first-visit card; a user taps "Got it".
