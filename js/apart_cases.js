@@ -2151,7 +2151,7 @@ export async function asideWhole( app, { check, out, wait } ) {
       hm = W.home( b, a, Q.stride );
       return into( Q, P, - va[ 0 ], - va[ 1 ], - va[ 2 ], tol( hm[ 0 ] ), hm[ 1 ] + sw, Q.stride );
     };
-    const sels = [ 'parietal_bone_l', 'maxilla_l', 'frontal_bone', 'mandible', 'tooth_41', 'tooth_36', 'tooth_46', 'tooth_21', 'tooth_26', 'intermediate_cuneiform_r', 'navicular_r', 'metatarsal_3_r', 'vertebra_t8', 'vertebra_l3', 'axis', 'sacrum' ].filter( ( k ) => allIds.includes( k ) && W.solid( k ) );
+    const sels = [ 'parietal_bone_l', 'maxilla_l', 'frontal_bone', 'mandible', 'tooth_41', 'tooth_36', 'tooth_46', 'tooth_21', 'tooth_26', 'intermediate_cuneiform_r', 'navicular_r', 'metatarsal_3_r', 'vertebra_t8', 'vertebra_l3', 'axis', 'sacrum', 'rib_6_r', 'rib_1_l', 'sternum_body', 'cartilage.costal_7_r' ].filter( ( k ) => allIds.includes( k ) && W.solid( k ) );
     const g = { sels, through: [], torn: [], tornOnWay: [], rowAngle: [], tried: 0 };
     for ( const e of [ [ - 0.63, 0.21, 0.75 ], [ 0, 0, 1 ] ] ) {
       W.look( e );

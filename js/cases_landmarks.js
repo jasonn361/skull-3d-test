@@ -46,6 +46,21 @@ const REGION_IDS = {
     namesMin: 1, namesTotal: 8, tapsMin: 4,
     area: 'vertebra_l3.body', areaWords: 'the body of L3', areaBone: 'vertebra_l3',
   },
+  // the ribcage (brief 62, 2026-12-16): the labelled example rib, the right sixth; both sides are real parts, so a
+  // landmark id carries its side (rib_6_r.tubercle) and its card the content id (rib_6.tubercle)
+  thorax: {
+    part: 'rib_6_r', search: 'rib_6_r.costal_groove', tap: 'rib_6_r.angle', onModel: 'rib_6_r.tubercle',
+    away: { lateral: [], medial: [] },
+    awayWords: 'none asked on a curved rib (its faces turn with the view)',
+    lists: /^(rib_\d+_[rl]|manubrium|sternum_body|xiphoid_process)$/, listsMin: 27, listsWords: 'every rib and each part of the sternum',
+    covered: 'rib_6_r.head', coveredWords: 'the covered head of the sixth rib opens its rib alone', whole: 'cage', solo: true,
+    // a thin rib: fewer names fit per view than on a long limb bone
+    namesMin: 1, namesTotal: 8, tapsMin: 4,
+    // the costal groove lies on the lower inner face: seen from the side its mark sits on the rib's rim, where a
+    // ray can pass beside the thin rib (the tap on its name still picks it: next case)
+    missMax: 3,
+    area: 'rib_6_r.body', areaWords: 'the body of the sixth rib', areaBone: 'rib_6_r',
+  },
 };
 let IDS = REGION_IDS.lower_limb;
 
@@ -351,7 +366,7 @@ async function checkRegions( app, feature, test, evidence ) {
   }
   evidence.taps = { region: taps.region.length, name: taps.name.length, missed: taps.missed };
   const tMin = IDS.tapsMin || 9;
-  test( 'regions: the point under a name mark is in that landmark region (the region drawn on top there)', taps.region.length >= tMin && taps.missed.length <= 2, evidence.taps );
+  test( 'regions: the point under a name mark is in that landmark region (the region drawn on top there)', taps.region.length >= tMin && taps.missed.length <= ( IDS.missMax || 2 ), evidence.taps );
   test( 'regions: a tap on a name picks its landmark', taps.name.length >= taps.region.length && taps.name.length >= tMin, evidence.taps );
   viewer.view( 'right', 0 ); viewer.renderNow(); regions._placeLabels( true );
   const target = regions.labels.find( ( label ) => label.shown && label.record.id === IDS.tap ) || regions.labels.find( ( label ) => label.shown );

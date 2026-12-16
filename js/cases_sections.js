@@ -302,6 +302,7 @@ async function runTipBoxCases( app, verify, stage ) {
   }
   const problems = { draft: [], first: [], lang: [], twice: [], twin: [], empty: [], own: [], repeat: [], open: [], shown: [], langRows: [] };
   let tipCards = 0;
+  let ownTipCards = 0; // brief 62: bone and group cards with a checked clean tip of their own (the ribcage has none yet)
   const boxes = {};
   const seen = { vi: new Set(), en: new Set() };
   let twinChecked = 0;
@@ -351,6 +352,7 @@ async function runTipBoxCases( app, verify, stage ) {
       // a card with checked tips shows its tip box, with a tip filed under its own id (group cards too)
       if ( own.length && own.some( ( tip ) => tip.rating === 'clean' ) ) {
         tipCards ++;
+        ownTipCards ++;
         const shownId = box?.querySelector( '.tipbox-main' )?.dataset.tipId;
         const shownTip = own.find( ( tip ) => tip.id === shownId );
         if ( ! box || box.dataset.tipBox !== cardId || ! shownTip || box.querySelector( '.tipbox-main .tip-hook' )?.textContent !== shownTip.text[ lang ] ) problems.shown.push( cardId + ':' + lang );
@@ -426,7 +428,7 @@ async function runTipBoxCases( app, verify, stage ) {
   const twins = [ ...tipsIndex.values() ].filter( ( tip ) => tip.twin && tip.checked?.status === 'checked' ).length;
   verify( 'tips: every crude tip opens its clean twin right under it', ( twinChecked > 0 || ! twins ) && ! problems.twin.length, { twinChecked, twins, bad: problems.twin.slice( 0, 8 ) } );
   verify( 'tips: the box tip is about the part itself when such a tip exists',
-    ! problems.own.length && Object.keys( boxes ).some( ( key ) => key.endsWith( ':en' ) && boxes[ key ] ), { bad: problems.own.slice( 0, 8 ), hipBoneEn: boxes[ 'hip_bone:en' ] } );
+    ! problems.own.length && ( Object.keys( boxes ).some( ( key ) => key.endsWith( ':en' ) && boxes[ key ] ) || ! ownTipCards ), { bad: problems.own.slice( 0, 8 ), hipBoneEn: boxes[ 'hip_bone:en' ], ownTipCards } );
   verify( 'tips: no tip in the More list repeats the box tip', ! problems.repeat.length
     && repeats( 'x “Trên chày, dưới gót, trước ghe”: xương sên khớp', 'Trên chày, dưới gót, trước ghe, / Sên không cơ bám' ),
     { bad: problems.repeat.slice( 0, 8 ), talusVi: boxes[ 'talus:vi' ] } );

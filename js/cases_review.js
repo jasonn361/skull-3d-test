@@ -71,6 +71,17 @@ const RV_IDS = {
     covered: 'atlas.facet_for_dens', coveredWords: 'the facet for the dens (covered by the dens of the axis)', tapWords: 'one on the sacrum, one covered',
     named: null,
   },
+  // the ribcage (brief 62): no bone name question yet (its Vietnamese names are drafts), so as on the spine
+  thorax: {
+    bone: 'rib_1', lm: 'rib_1.scalene_tubercle', lmWords: 'the scalene tubercle', sel: 'sternum_body', hide: 'xiphoid_process',
+    targets: [ [ 'rib_6', 'rib_6.tubercle' ], [ 'rib_1', 'rib_1.scalene_tubercle' ], [ 'manubrium', 'manubrium.jugular_notch' ] ],
+    covered: 'rib_6.head', coveredWords: 'the head of the sixth rib (covered by the cage in front)', tapWords: 'one on the first rib, one covered',
+    named: null,
+    // its file: 208 questions, 85 asked at Core; no landmark name question and one "choose all" (make_questions
+    // finds too few same-rib distractors and refuses typed answers while the Vietnamese names are drafts)
+    minCount: 80, lmNamed: false, allsMin: 1,
+    kinds: [ 'name_it', 'point_it', 'choose_all' ],
+  },
 };
 // a model part of a content bone: the bone itself (a midline part such as a vertebra) or its side twin (femur_r)
 const ofBone = ( id, bone ) => id === bone || id.startsWith( bone + '_' );
@@ -99,7 +110,8 @@ export async function runCases( app, { check, stage, out } ) {
   res.count = f.count;
   res.dropped = f.dropped;
   // (brief 41: the arm has fewer questions than the leg today, 273 at Core)
-  check( 'review: hundreds of questions remain to ask', f.count > ( app.section.id === 'lower_limb' ? 300 : 200 ), f.count );
+  // (brief 62: the ribcage's file is smaller, RV.minCount)
+  check( 'review: hundreds of questions remain to ask', f.count > ( RV.minCount ?? ( app.section.id === 'lower_limb' ? 300 : 200 ) ), f.count );
   const skip = new Set( app.section.review.skip_kinds );
   let attach = 0;
   for ( const q of f.engine.q.values() ) if ( skip.has( q.kind + '.' + q.template ) ) attach ++;
@@ -134,11 +146,11 @@ export async function runCases( app, { check, stage, out } ) {
     KINDS.every( ( k ) => asked.has( k ) ) && asked.size === KINDS.length, [ ...asked ] );
   const tfs = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'true_false' );
   check( 'review: each true/false is its multiple choice question with one of its options, true only for its answer',
-    tfs.length > 100 && tfs.every( ( q ) => { const b = f.engine.question( q.base ); return !! b && b.options.includes( q.claim ) && q.answer === ( q.claim === f.engine.answerOf( b ) ); } ), tfs.length );
+    ( RV.kinds && ! RV.kinds.includes( 'true_false' ) ? tfs.length === 0 : tfs.length > 100 ) && tfs.every( ( q ) => { const b = f.engine.question( q.base ); return !! b && b.options.includes( q.claim ) && q.answer === ( q.claim === f.engine.answerOf( b ) ); } ), tfs.length );
   const alls = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'choose_all' );
   const onBone = ( k, bone ) => f.engine.item( k )?.part === bone;
   check( 'review: each "choose all" offers landmarks of its bone as right and of other bones as wrong',
-    ( RV.kinds && ! RV.kinds.includes( 'choose_all' ) ? alls.length === 0 : alls.length >= ( app.section.id === 'lower_limb' ? 3 : 2 ) ) && alls.every( ( q ) => q.right.length >= 2 && q.options.every( ( k ) => q.right.includes( k ) === onBone( k, q.item ) ) ), alls.length );
+    ( RV.kinds && ! RV.kinds.includes( 'choose_all' ) ? alls.length === 0 : alls.length >= ( RV.allsMin ?? ( app.section.id === 'lower_limb' ? 3 : 2 ) ) ) && alls.every( ( q ) => q.right.length >= 2 && q.options.every( ( k ) => q.right.includes( k ) === onBone( k, q.item ) ) ), alls.length );
   check( 'review: a hyphen between words counts as a space', fold( 'gai chậu trước-trên' ) === fold( 'gai chậu trước trên' ) && fold( 'gai chau truoc–tren' ) === 'gai chau truoc tren' );
 
   // ---- a full day, by the panel, on a fresh store and a fake clock ----
@@ -349,7 +361,8 @@ export async function runCases( app, { check, stage, out } ) {
   check( 'review: the progress store was left as it was after the mock exam', f.store === original && app.notes.store === original );
   // a landmark open on its card before the panel is open again after it
   stage( 'review: an open landmark comes back' );
-  const lmId = RV.lm;
+  // (brief 62: a side part's landmark: the card's content id opens the right side's entry)
+  const lmId = app.landmarks.byId.has( RV.lm ) ? RV.lm : ( app.landmarks.byCard.get( RV.lm ) || [] )[ 0 ]?.id;
   const mem2 = await openStore( { backend: 'memory', now: clock().now } );
   f.useStore( mem2 );
   try {
@@ -602,7 +615,7 @@ async function namedHighlight( app, f, { check, stage, out } ) {
   }
   out.nameHighlight = { asked: asked.length, shownChecked: n, noEntry, noRegion, notHighlighted, offscreen };
   check( 'name it: every landmark asked by name has its region painted on the model, framed on screen',
-    asked.length > 0 && ! noEntry.length && ! noRegion.length && ! notHighlighted.length && ! offscreen.length, JSON.stringify( out.nameHighlight ).slice( 0, 700 ) );
+    ( asked.length > 0 || RV.lmNamed === false ) && ! noEntry.length && ! noRegion.length && ! notHighlighted.length && ! offscreen.length, JSON.stringify( out.nameHighlight ).slice( 0, 700 ) );
 }
 async function pass4( app, f, original, { check, stage, out } ) {
   const v = app.viewer;
@@ -657,14 +670,15 @@ async function pass4( app, f, original, { check, stage, out } ) {
     stage( 'review pass 4: name it shows no answer' );
     const mem = await openStore( { backend: 'memory', now: c.now } );
     f.useStore( mem, { now: c.now } );
-    const lv = await askItem( f, RV.bone, RV.lm, 'name_it' );
+    const lv = RV.lmNamed === false ? null : await askItem( f, RV.bone, RV.lm, 'name_it' );
     const name = ( it ) => [ f.engine.names( it )?.vi, f.engine.names( it )?.en ].filter( Boolean );
     if ( lv ) {
       const labels = document.getElementById( 'landmark-labels' );
       const card = document.getElementById( 'card' );
       check( 'review pass 4: a landmark asked by name: painted, no name label, no card',
         app.landmarks.relationPaint?.ids?.[ 0 ] === RV.lm && ( ! labels || getComputedStyle( labels ).display === 'none' ) && ! vis( card ) );
-    } else check( 'review pass 4: ' + RV.lmWords + ' has a name question', false );
+    } else if ( RV.lmNamed === false ) check( 'review pass 4: this region has no landmark name question yet (make_questions: too few distractors on a rib, drafts not typed): the landmark-by-name case is skipped', true );
+    else check( 'review pass 4: ' + RV.lmWords + ' has a name question', false );
     const bv = RV.named ? await askItem( f, RV.named, RV.named, 'name_it' ) : null;
     if ( ! RV.named ) check( 'review pass 4: this region has no bone name question yet (its Vietnamese bone names are drafts): the bone-by-name case is skipped', true );
     else if ( bv ) {

@@ -1,0 +1,1972 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "thorax",
+ "body": "m",
+ "data_version": "2026-12-15.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.141658,
+   1.056442,
+   -0.097371
+  ],
+  "max": [
+   0.141658,
+   1.446535,
+   0.112823
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax/thorax_low.glb",
+   "triangles": 35516,
+   "vertices": 17852,
+   "bytes": 1340232,
+   "bbox": {
+    "min": [
+     -0.141687,
+     1.056438,
+     -0.097378
+    ],
+    "max": [
+     0.141687,
+     1.446535,
+     0.112842
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax/thorax_medium.glb",
+   "triangles": 55176,
+   "vertices": 27682,
+   "bytes": 2048112,
+   "bbox": {
+    "min": [
+     -0.14169,
+     1.056449,
+     -0.097376
+    ],
+    "max": [
+     0.14169,
+     1.446535,
+     0.112823
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax/thorax_full.glb",
+   "triangles": 85289,
+   "vertices": 42739,
+   "bytes": 3132536,
+   "bbox": {
+    "min": [
+     -0.141658,
+     1.056442,
+     -0.097371
+    ],
+    "max": [
+     0.141658,
+     1.446535,
+     0.112823
+    ]
+   }
+  }
+ },
+ "classes": {
+  "bone": {
+   "en": "Bones",
+   "vi": "Xương"
+  }
+ },
+ "parts": [
+  {
+   "id": "manubrium",
+   "class": "bone",
+   "side": "none",
+   "en": "Manubrium",
+   "vi": "Cán ức",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Manubrium of sternum",
+   "triangles": {
+    "low": 878,
+    "medium": 1596,
+    "full": 2662
+   },
+   "bbox": {
+    "min": [
+     -0.028659,
+     1.349936,
+     0.031602
+    ],
+    "max": [
+     0.028399,
+     1.403921,
+     0.083832
+    ]
+   },
+   "center": [
+    -0.00013,
+    1.376928,
+    0.057717
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "sternum_body",
+   "class": "bone",
+   "side": "none",
+   "en": "Body of the sternum",
+   "vi": "Thân ức",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Body of sternum",
+   "triangles": {
+    "low": 1472,
+    "medium": 2680,
+    "full": 4466
+   },
+   "bbox": {
+    "min": [
+     -0.024674,
+     1.239592,
+     0.069136
+    ],
+    "max": [
+     0.024674,
+     1.358944,
+     0.112184
+    ]
+   },
+   "center": [
+    0.0,
+    1.299268,
+    0.09066
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "xiphoid_process",
+   "class": "bone",
+   "side": "none",
+   "en": "Xiphoid process",
+   "vi": "Mỏm mũi kiếm",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Xiphoid process",
+   "triangles": {
+    "low": 550,
+    "medium": 548,
+    "full": 913
+   },
+   "bbox": {
+    "min": [
+     -0.01085,
+     1.220905,
+     0.095888
+    ],
+    "max": [
+     0.01085,
+     1.24359,
+     0.111247
+    ]
+   },
+   "center": [
+    -0.0,
+    1.232248,
+    0.103567
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "First rib (right)",
+   "vi": "Xương sườn I (phải)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "First rib.r",
+   "triangles": {
+    "low": 1500,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.07116,
+     1.387145,
+     -0.033544
+    ],
+    "max": [
+     -0.016282,
+     1.446535,
+     0.037137
+    ]
+   },
+   "center": [
+    -0.043721,
+    1.41684,
+    0.001796
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_1_l",
+   "class": "bone",
+   "side": "L",
+   "en": "First rib (left)",
+   "vi": "Xương sườn I (trái)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "First rib.l",
+   "triangles": {
+    "low": 1500,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.016282,
+     1.387145,
+     -0.033544
+    ],
+    "max": [
+     0.07116,
+     1.446535,
+     0.037137
+    ]
+   },
+   "center": [
+    0.043721,
+    1.41684,
+    0.001796
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Second rib (right)",
+   "vi": "Xương sườn II (phải)",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Second rib.r",
+   "triangles": {
+    "low": 824,
+    "medium": 1498,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.099409,
+     1.345075,
+     -0.045283
+    ],
+    "max": [
+     -0.017264,
+     1.436375,
+     0.066677
+    ]
+   },
+   "center": [
+    -0.058337,
+    1.390725,
+    0.010697
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_2_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Second rib (left)",
+   "vi": "Xương sườn II (trái)",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Second rib.l",
+   "triangles": {
+    "low": 824,
+    "medium": 1498,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.017264,
+     1.345075,
+     -0.045283
+    ],
+    "max": [
+     0.099409,
+     1.436375,
+     0.066677
+    ]
+   },
+   "center": [
+    0.058337,
+    1.390725,
+    0.010697
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Third rib (right)",
+   "vi": "Xương sườn III (phải)",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Third rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.112558,
+     1.310707,
+     -0.062773
+    ],
+    "max": [
+     -0.017044,
+     1.416494,
+     0.076434
+    ]
+   },
+   "center": [
+    -0.064801,
+    1.3636,
+    0.00683
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_3_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Third rib (left)",
+   "vi": "Xương sườn III (trái)",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Third rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.017044,
+     1.310707,
+     -0.062773
+    ],
+    "max": [
+     0.112558,
+     1.416494,
+     0.076434
+    ]
+   },
+   "center": [
+    0.064801,
+    1.3636,
+    0.00683
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Fourth rib (right)",
+   "vi": "Xương sườn IV (phải)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Fourth rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.125383,
+     1.277496,
+     -0.077029
+    ],
+    "max": [
+     -0.015832,
+     1.394615,
+     0.092814
+    ]
+   },
+   "center": [
+    -0.070607,
+    1.336056,
+    0.007893
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_4_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Fourth rib (left)",
+   "vi": "Xương sườn IV (trái)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Fourth rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.015832,
+     1.277496,
+     -0.077029
+    ],
+    "max": [
+     0.125383,
+     1.394615,
+     0.092814
+    ]
+   },
+   "center": [
+    0.070607,
+    1.336056,
+    0.007893
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Fifth rib (right)",
+   "vi": "Xương sườn V (phải)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Fifth rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.13131,
+     1.241283,
+     -0.087215
+    ],
+    "max": [
+     -0.015503,
+     1.367311,
+     0.102118
+    ]
+   },
+   "center": [
+    -0.073407,
+    1.304297,
+    0.007451
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_5_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Fifth rib (left)",
+   "vi": "Xương sườn V (trái)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Fifth rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.015503,
+     1.241283,
+     -0.087215
+    ],
+    "max": [
+     0.13131,
+     1.367311,
+     0.102118
+    ]
+   },
+   "center": [
+    0.073407,
+    1.304297,
+    0.007451
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_6_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Sixth rib (right)",
+   "vi": "Xương sườn VI (phải)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Sixth rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.138813,
+     1.205799,
+     -0.097371
+    ],
+    "max": [
+     -0.015743,
+     1.344441,
+     0.098862
+    ]
+   },
+   "center": [
+    -0.077278,
+    1.27512,
+    0.000746
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_6_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Sixth rib (left)",
+   "vi": "Xương sườn VI (trái)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Sixth rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.015743,
+     1.205799,
+     -0.097371
+    ],
+    "max": [
+     0.138813,
+     1.344441,
+     0.098862
+    ]
+   },
+   "center": [
+    0.077278,
+    1.27512,
+    0.000746
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_7_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Seventh rib (right)",
+   "vi": "Xương sườn VII (phải)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Seventh rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.141658,
+     1.171441,
+     -0.096483
+    ],
+    "max": [
+     -0.016444,
+     1.315801,
+     0.08517
+    ]
+   },
+   "center": [
+    -0.079051,
+    1.243621,
+    -0.005656
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_7_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Seventh rib (left)",
+   "vi": "Xương sườn VII (trái)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Seventh rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.016444,
+     1.171441,
+     -0.096483
+    ],
+    "max": [
+     0.141658,
+     1.315805,
+     0.08517
+    ]
+   },
+   "center": [
+    0.079051,
+    1.243623,
+    -0.005656
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_8_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Eighth rib (right)",
+   "vi": "Xương sườn VIII (phải)",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Eighth rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.135284,
+     1.135275,
+     -0.096393
+    ],
+    "max": [
+     -0.017442,
+     1.286834,
+     0.067075
+    ]
+   },
+   "center": [
+    -0.076363,
+    1.211054,
+    -0.014659
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_8_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Eighth rib (left)",
+   "vi": "Xương sườn VIII (trái)",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Eighth rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.017442,
+     1.135275,
+     -0.096393
+    ],
+    "max": [
+     0.135284,
+     1.286834,
+     0.067075
+    ]
+   },
+   "center": [
+    0.076363,
+    1.211055,
+    -0.014659
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_9_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Ninth rib (right)",
+   "vi": "Xương sườn IX (phải)",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Ninth rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.133408,
+     1.103834,
+     -0.093312
+    ],
+    "max": [
+     -0.018168,
+     1.258934,
+     0.039071
+    ]
+   },
+   "center": [
+    -0.075788,
+    1.181384,
+    -0.027121
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_9_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Ninth rib (left)",
+   "vi": "Xương sườn IX (trái)",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Ninth rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.018168,
+     1.103834,
+     -0.093312
+    ],
+    "max": [
+     0.133408,
+     1.258934,
+     0.039071
+    ]
+   },
+   "center": [
+    0.075788,
+    1.181384,
+    -0.027121
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_10_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Tenth rib (right)",
+   "vi": "Xương sườn X (phải)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Tenth rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.131443,
+     1.072412,
+     -0.085246
+    ],
+    "max": [
+     -0.01851,
+     1.229269,
+     0.024197
+    ]
+   },
+   "center": [
+    -0.074977,
+    1.150841,
+    -0.030524
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_10_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Tenth rib (left)",
+   "vi": "Xương sườn X (trái)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Tenth rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.01851,
+     1.072412,
+     -0.085246
+    ],
+    "max": [
+     0.131443,
+     1.229269,
+     0.024197
+    ]
+   },
+   "center": [
+    0.074977,
+    1.15084,
+    -0.030524
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_11_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Eleventh rib (right)",
+   "vi": "Xương sườn XI (phải)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Eleventh rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.119732,
+     1.059044,
+     -0.078255
+    ],
+    "max": [
+     -0.019891,
+     1.191088,
+     0.002932
+    ]
+   },
+   "center": [
+    -0.069812,
+    1.125066,
+    -0.037661
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_11_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Eleventh rib (left)",
+   "vi": "Xương sườn XI (trái)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Eleventh rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.019891,
+     1.059044,
+     -0.078255
+    ],
+    "max": [
+     0.119732,
+     1.191088,
+     0.002932
+    ]
+   },
+   "center": [
+    0.069812,
+    1.125066,
+    -0.037661
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_12_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Twelfth rib (right)",
+   "vi": "Xương sườn XII (phải)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Twelfth rib.r",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     -0.085437,
+     1.056442,
+     -0.068114
+    ],
+    "max": [
+     -0.019428,
+     1.154333,
+     -0.023724
+    ]
+   },
+   "center": [
+    -0.052432,
+    1.105388,
+    -0.045919
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "rib_12_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Twelfth rib (left)",
+   "vi": "Xương sườn XII (trái)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Twelfth rib.l",
+   "triangles": {
+    "low": 890,
+    "medium": 1500,
+    "full": 2500
+   },
+   "bbox": {
+    "min": [
+     0.019428,
+     1.056442,
+     -0.068114
+    ],
+    "max": [
+     0.085437,
+     1.154333,
+     -0.023724
+    ]
+   },
+   "center": [
+    0.052432,
+    1.105388,
+    -0.045919
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "cartilage.costal_1_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 1 (right)",
+   "vi": "Sụn sườn I (phải)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Costal cartilage of first rib.r",
+   "triangles": {
+    "low": 462,
+    "medium": 462,
+    "full": 462
+   },
+   "bbox": {
+    "min": [
+     -0.054097,
+     1.378594,
+     0.027596
+    ],
+    "max": [
+     -0.023549,
+     1.397596,
+     0.051678
+    ]
+   },
+   "center": [
+    -0.038823,
+    1.388095,
+    0.039637
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_1_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 1 (left)",
+   "vi": "Sụn sườn I (trái)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Costal cartilage of first rib.l",
+   "triangles": {
+    "low": 462,
+    "medium": 462,
+    "full": 462
+   },
+   "bbox": {
+    "min": [
+     0.023549,
+     1.378609,
+     0.027596
+    ],
+    "max": [
+     0.054097,
+     1.397596,
+     0.051674
+    ]
+   },
+   "center": [
+    0.038823,
+    1.388102,
+    0.039635
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_2_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 2 (right)",
+   "vi": "Sụn sườn II (phải)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Costal cartilage of second rib.r",
+   "triangles": {
+    "low": 338,
+    "medium": 568,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     -0.045956,
+     1.343058,
+     0.057429
+    ],
+    "max": [
+     -0.012641,
+     1.359834,
+     0.081781
+    ]
+   },
+   "center": [
+    -0.029298,
+    1.351446,
+    0.069605
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_2_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 2 (left)",
+   "vi": "Sụn sườn II (trái)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Costal cartilage of second rib.l",
+   "triangles": {
+    "low": 338,
+    "medium": 568,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     0.012641,
+     1.343058,
+     0.057429
+    ],
+    "max": [
+     0.045956,
+     1.359834,
+     0.081757
+    ]
+   },
+   "center": [
+    0.029298,
+    1.351446,
+    0.069593
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_3_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 3 (right)",
+   "vi": "Sụn sườn III (phải)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Costal cartilage of third rib.r",
+   "triangles": {
+    "low": 356,
+    "medium": 600,
+    "full": 600
+   },
+   "bbox": {
+    "min": [
+     -0.052697,
+     1.310496,
+     0.068816
+    ],
+    "max": [
+     -0.015358,
+     1.329875,
+     0.091118
+    ]
+   },
+   "center": [
+    -0.034028,
+    1.320185,
+    0.079967
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_3_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 3 (left)",
+   "vi": "Sụn sườn III (trái)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Costal cartilage of third rib.l",
+   "triangles": {
+    "low": 356,
+    "medium": 600,
+    "full": 600
+   },
+   "bbox": {
+    "min": [
+     0.015358,
+     1.310496,
+     0.068816
+    ],
+    "max": [
+     0.052697,
+     1.329875,
+     0.091118
+    ]
+   },
+   "center": [
+    0.034028,
+    1.320185,
+    0.079967
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_4_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 4 (right)",
+   "vi": "Sụn sườn IV (phải)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Costal cartilage of fourth rib.r",
+   "triangles": {
+    "low": 746,
+    "medium": 746,
+    "full": 746
+   },
+   "bbox": {
+    "min": [
+     -0.070703,
+     1.277027,
+     0.084771
+    ],
+    "max": [
+     -0.016208,
+     1.305983,
+     0.097352
+    ]
+   },
+   "center": [
+    -0.043456,
+    1.291505,
+    0.091061
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_4_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 4 (left)",
+   "vi": "Sụn sườn IV (trái)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Costal cartilage of fourth rib.l",
+   "triangles": {
+    "low": 746,
+    "medium": 746,
+    "full": 746
+   },
+   "bbox": {
+    "min": [
+     0.016208,
+     1.277027,
+     0.084771
+    ],
+    "max": [
+     0.070703,
+     1.305983,
+     0.097352
+    ]
+   },
+   "center": [
+    0.043456,
+    1.291505,
+    0.091061
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_5_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 5 (right)",
+   "vi": "Sụn sườn V (phải)",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Costal cartilage of fifth rib.r",
+   "triangles": {
+    "low": 646,
+    "medium": 1082,
+    "full": 1082
+   },
+   "bbox": {
+    "min": [
+     -0.084677,
+     1.240648,
+     0.093336
+    ],
+    "max": [
+     -0.019046,
+     1.280052,
+     0.109688
+    ]
+   },
+   "center": [
+    -0.051861,
+    1.26035,
+    0.101512
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_5_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 5 (left)",
+   "vi": "Sụn sườn V (trái)",
+   "color": "#88D0B0",
+   "material": "bone",
+   "source_object": "Costal cartilage of fifth rib.l",
+   "triangles": {
+    "low": 646,
+    "medium": 1082,
+    "full": 1082
+   },
+   "bbox": {
+    "min": [
+     0.019046,
+     1.240653,
+     0.093336
+    ],
+    "max": [
+     0.084677,
+     1.280052,
+     0.109688
+    ]
+   },
+   "center": [
+    0.051861,
+    1.260353,
+    0.101512
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_6_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 6 (right)",
+   "vi": "Sụn sườn VI (phải)",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Costal cartilage of sixth rib.r",
+   "triangles": {
+    "low": 808,
+    "medium": 1354,
+    "full": 1354
+   },
+   "bbox": {
+    "min": [
+     -0.096298,
+     1.205712,
+     0.090161
+    ],
+    "max": [
+     -0.013711,
+     1.261455,
+     0.112823
+    ]
+   },
+   "center": [
+    -0.055004,
+    1.233584,
+    0.101492
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_6_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 6 (left)",
+   "vi": "Sụn sườn VI (trái)",
+   "color": "#BCC585",
+   "material": "bone",
+   "source_object": "Costal cartilage of sixth rib.l",
+   "triangles": {
+    "low": 808,
+    "medium": 1354,
+    "full": 1354
+   },
+   "bbox": {
+    "min": [
+     0.013711,
+     1.205726,
+     0.090161
+    ],
+    "max": [
+     0.096298,
+     1.261455,
+     0.112823
+    ]
+   },
+   "center": [
+    0.055004,
+    1.23359,
+    0.101492
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_7_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 7 (right)",
+   "vi": "Sụn sườn VII (phải)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Costal cartilage of seventh rib.r",
+   "triangles": {
+    "low": 756,
+    "medium": 1376,
+    "full": 2294
+   },
+   "bbox": {
+    "min": [
+     -0.114343,
+     1.168816,
+     0.075255
+    ],
+    "max": [
+     -0.006277,
+     1.244352,
+     0.111955
+    ]
+   },
+   "center": [
+    -0.06031,
+    1.206584,
+    0.093605
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_7_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 7 (left)",
+   "vi": "Sụn sườn VII (trái)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Costal cartilage of seventh rib.l",
+   "triangles": {
+    "low": 756,
+    "medium": 1376,
+    "full": 2294
+   },
+   "bbox": {
+    "min": [
+     0.006268,
+     1.168816,
+     0.075255
+    ],
+    "max": [
+     0.114343,
+     1.244328,
+     0.111955
+    ]
+   },
+   "center": [
+    0.060306,
+    1.206572,
+    0.093605
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_8_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 8 (right)",
+   "vi": "Sụn sườn VIII (phải)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Costal cartilage of eighth rib.r",
+   "triangles": {
+    "low": 392,
+    "medium": 390,
+    "full": 652
+   },
+   "bbox": {
+    "min": [
+     -0.118633,
+     1.130034,
+     0.058256
+    ],
+    "max": [
+     -0.037301,
+     1.192351,
+     0.108446
+    ]
+   },
+   "center": [
+    -0.077967,
+    1.161193,
+    0.083351
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_8_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 8 (left)",
+   "vi": "Sụn sườn VIII (trái)",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Costal cartilage of eighth rib.l",
+   "triangles": {
+    "low": 392,
+    "medium": 390,
+    "full": 652
+   },
+   "bbox": {
+    "min": [
+     0.037301,
+     1.130034,
+     0.058256
+    ],
+    "max": [
+     0.118633,
+     1.192351,
+     0.108446
+    ]
+   },
+   "center": [
+    0.077967,
+    1.161193,
+    0.083351
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_9_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 9 (right)",
+   "vi": "Sụn sườn IX (phải)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Costal cartilage of ninth rib.r",
+   "triangles": {
+    "low": 320,
+    "medium": 300,
+    "full": 488
+   },
+   "bbox": {
+    "min": [
+     -0.126927,
+     1.095357,
+     0.030181
+    ],
+    "max": [
+     -0.065452,
+     1.134408,
+     0.09687
+    ]
+   },
+   "center": [
+    -0.09619,
+    1.114882,
+    0.063526
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_9_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 9 (left)",
+   "vi": "Sụn sườn IX (trái)",
+   "color": "#DAABDC",
+   "material": "bone",
+   "source_object": "Costal cartilage of ninth rib.l",
+   "triangles": {
+    "low": 320,
+    "medium": 300,
+    "full": 488
+   },
+   "bbox": {
+    "min": [
+     0.065452,
+     1.095357,
+     0.030181
+    ],
+    "max": [
+     0.126927,
+     1.134408,
+     0.09687
+    ]
+   },
+   "center": [
+    0.09619,
+    1.114882,
+    0.063526
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_10_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Costal cartilage 10 (right)",
+   "vi": "Sụn sườn X (phải)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Costal cartilage of tenth rib.r",
+   "triangles": {
+    "low": 260,
+    "medium": 300,
+    "full": 378
+   },
+   "bbox": {
+    "min": [
+     -0.127632,
+     1.062943,
+     0.016279
+    ],
+    "max": [
+     -0.080497,
+     1.098765,
+     0.083472
+    ]
+   },
+   "center": [
+    -0.104064,
+    1.080854,
+    0.049875
+   ],
+   "layer": "cartilage"
+  },
+  {
+   "id": "cartilage.costal_10_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Costal cartilage 10 (left)",
+   "vi": "Sụn sườn X (trái)",
+   "color": "#EFA8AC",
+   "material": "bone",
+   "source_object": "Costal cartilage of tenth rib.l",
+   "triangles": {
+    "low": 260,
+    "medium": 300,
+    "full": 378
+   },
+   "bbox": {
+    "min": [
+     0.080497,
+     1.062943,
+     0.016279
+    ],
+    "max": [
+     0.127632,
+     1.098765,
+     0.083472
+    ]
+   },
+   "center": [
+    0.104064,
+    1.080854,
+    0.049875
+   ],
+   "layer": "cartilage"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "T1-T12",
+   "triangles": null,
+   "reason": "guests from the vertebral column (plan 2.1); the guest feature is not built (plan 6), so they are part of the ghost outline here, not solid parts",
+   "group": "guests"
+  },
+  {
+   "name": "intercostal muscles and membranes, ligaments of the ribs' joints",
+   "triangles": null,
+   "reason": "not bone or cartilage: they come with their own layers",
+   "group": "other layers"
+  },
+  {
+   "name": "clavicles, scapulae, cervical and lumbar vertebrae, sacrum, coccyx",
+   "triangles": null,
+   "reason": "not studied here (their own regions); only a faint outline of them is in the ghost (3.5)",
+   "group": "neighbours"
+  }
+ ],
+ "anime_look": {
+  "bone": {
+   "base": "#F1E6CF",
+   "shade": "#D9C3A0",
+   "deep": "#B0916F",
+   "outline": "#3B2B22"
+  },
+  "tooth": {
+   "base": "#FBF8F0",
+   "shade": "#DDD8CB",
+   "deep": "#B9B2A3",
+   "outline": "#4A4038"
+  },
+  "highlight": "#FFD23F",
+  "background_dark": [
+   "#232A36",
+   "#12151B"
+  ],
+  "background_light": [
+   "#F4F6F9",
+   "#DDE3EA"
+  ]
+ },
+ "ui_text": {
+  "tap_hint": {
+   "en": "Tap a part to see its name",
+   "vi": "Chạm vào một phần để xem tên"
+  },
+  "loading": {
+   "en": "Loading model…",
+   "vi": "Đang tải mô hình…"
+  },
+  "look_natural": {
+   "en": "Natural",
+   "vi": "Màu tự nhiên"
+  },
+  "look_coded": {
+   "en": "Colour by bone",
+   "vi": "Tô màu từng xương"
+  },
+  "detail": {
+   "en": "Detail",
+   "vi": "Độ chi tiết"
+  },
+  "detail_low": {
+   "en": "Low",
+   "vi": "Thấp"
+  },
+  "detail_medium": {
+   "en": "Medium",
+   "vi": "Trung bình"
+  },
+  "detail_full": {
+   "en": "Full",
+   "vi": "Đầy đủ"
+  },
+  "views": {
+   "en": "View",
+   "vi": "Góc nhìn"
+  },
+  "view_front_full": {
+   "en": "Front view",
+   "vi": "Nhìn trước"
+  },
+  "view_back_full": {
+   "en": "Back view",
+   "vi": "Nhìn sau"
+  },
+  "view_right_full": {
+   "en": "Right side view",
+   "vi": "Nhìn bên phải"
+  },
+  "view_left_full": {
+   "en": "Left side view",
+   "vi": "Nhìn bên trái"
+  },
+  "view_top_full": {
+   "en": "View from above",
+   "vi": "Nhìn trên"
+  },
+  "view_below_full": {
+   "en": "View from below",
+   "vi": "Nhìn dưới"
+  },
+  "tip": {
+   "en": "Memory tip",
+   "vi": "Mẹo nhớ"
+  },
+  "more": {
+   "en": "More",
+   "vi": "Xem thêm"
+  },
+  "less": {
+   "en": "Less",
+   "vi": "Thu gọn"
+  },
+  "view_front": {
+   "en": "Front",
+   "vi": "Trước"
+  },
+  "view_back": {
+   "en": "Back",
+   "vi": "Sau"
+  },
+  "view_right": {
+   "en": "Right",
+   "vi": "Phải"
+  },
+  "view_left": {
+   "en": "Left",
+   "vi": "Trái"
+  },
+  "view_top": {
+   "en": "Top",
+   "vi": "Trên"
+  },
+  "view_below": {
+   "en": "Below",
+   "vi": "Dưới"
+  },
+  "reset": {
+   "en": "Reset",
+   "vi": "Đặt lại"
+  },
+  "hide": {
+   "en": "Hide",
+   "vi": "Ẩn"
+  },
+  "isolate": {
+   "en": "Only this",
+   "vi": "Chỉ xem phần này"
+  },
+  "show_all": {
+   "en": "Show all",
+   "vi": "Hiện tất cả"
+  },
+  "parts": {
+   "en": "Parts",
+   "vi": "Các phần"
+  },
+  "outlines": {
+   "en": "Outlines",
+   "vi": "Đường viền"
+  },
+  "background": {
+   "en": "Background",
+   "vi": "Nền"
+  },
+  "dark": {
+   "en": "Dark",
+   "vi": "Tối"
+  },
+  "light": {
+   "en": "Light",
+   "vi": "Sáng"
+  },
+  "speed_test": {
+   "en": "Speed test",
+   "vi": "Đo tốc độ"
+  },
+  "run_speed_test": {
+   "en": "Run speed test",
+   "vi": "Chạy đo tốc độ"
+  },
+  "copy_results": {
+   "en": "Copy results",
+   "vi": "Sao chép kết quả"
+  },
+  "fdi": {
+   "en": "Tooth number (FDI)",
+   "vi": "Ký hiệu răng (FDI)"
+  },
+  "no_3d": {
+   "en": "This device cannot run the 3D model. The app will show pictures instead.",
+   "vi": "Thiết bị này không chạy được mô hình 3D. Ứng dụng sẽ dùng hình ảnh thay thế."
+  },
+  "group_bones": {
+   "en": "Bones",
+   "vi": "Xương"
+  },
+  "title": {
+   "en": "Thorax",
+   "vi": "Lồng ngực"
+  },
+  "region_thoracic_cage": {
+   "en": "Thoracic cage",
+   "vi": "Khung xương lồng ngực"
+  },
+  "group_sternum": {
+   "en": "Sternum",
+   "vi": "Xương ức"
+  },
+  "group_ribs_true": {
+   "en": "True ribs",
+   "vi": "Xương sườn thật"
+  },
+  "group_ribs_false": {
+   "en": "False ribs",
+   "vi": "Xương sườn giả"
+  },
+  "group_ribs_floating": {
+   "en": "Floating ribs",
+   "vi": "Xương sườn cụt"
+  },
+  "group_costal_cartilages": {
+   "en": "Costal cartilages",
+   "vi": "Sụn sườn"
+  },
+  "region_all": {
+   "en": "Whole cage",
+   "vi": "Cả lồng ngực"
+  },
+  "model_label": {
+   "en": "3D ribcage. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom.",
+   "vi": "Lồng ngực 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ."
+  }
+ },
+ "vertex_data": {
+  "about": "Extra per-vertex attributes in every mesh of all three levels, computed offline so the page does no smoothing or shadow work at load time. glTF custom attributes (names start with an underscore); three.js GLTFLoader exposes them as geometry attributes '_snormal' and '_aux' (lower case). Float32, not normalized, no colour-space conversion. Same method and numbers as the skull.",
+  "_SNORMAL": {
+   "type": "VEC3 float32, unit length",
+   "meaning": "Shape normal for cel lighting: light and shadow fall in large simple shapes. Use it instead of NORMAL in the lighting term dot(N, L); keep NORMAL for outlines and rim effects.",
+   "definition": "Gaussian-weighted average of the ordinary vertex normals (NORMAL of the full level) of all neighbour vertices within radius R of the vertex, then normalised. Weight exp(-d^2 / (2 sigma^2)) with sigma = R/2; neighbours farther than R are ignored; only neighbours whose normal has a positive dot product with this vertex's own NORMAL count.",
+   "neighbour_set_bones": "full-level vertices of all parts whose bbox diagonal is 30 mm or more, together",
+   "neighbour_set_small_parts": "full-level vertices of the same part only (parts under 30 mm: )",
+   "radius_bones_mm": 10.0,
+   "radius_small_parts_mm": 3.0,
+   "sigma_fraction_of_radius": 0.5
+  },
+  "_AUX": {
+   "type": "VEC4 float32, each channel 0..1",
+   "x": {
+    "name": "fine shadow, whole cage",
+    "meaning": "ambient occlusion with a short reach, all 47 parts occluding; 1 = open, 0 = fully hidden.",
+    "reach_mm": 12.0,
+    "curve": "none (raw cosine-weighted unoccluded fraction)"
+   },
+   "y": {
+    "name": "cavity shadow, whole cage",
+    "meaning": "ambient occlusion with a long reach, all 47 parts occluding, then a contrast curve.",
+    "reach_mm": 200.0,
+    "curve": "y = smoothstep(0.2, 0.6, raw)",
+    "crack_closing_mm": 3.0
+   },
+   "z": {
+    "name": "border distance",
+    "meaning": "distance from the vertex to the nearest surface point of any OTHER part (full-level surfaces), clamped at 6 mm and divided by 6 mm: 0 = touching, 1 = 6 mm or more away. The ribcage draws no lines from it (sutK 0, 3.5).",
+    "clamp_mm": 6.0
+   },
+   "w": {
+    "name": "fine shadow, part alone",
+    "meaning": "like x, but only the part itself occludes; used when a bone is shown on its own.",
+    "reach_mm": 12.0,
+    "curve": "none"
+   },
+   "method": "Cycles ambient-occlusion bake to vertices (512 samples) on each level's own surfaces; vertices inside another part (or, for w, inside their own part) take the value of their visible neighbours. Low and Medium: x, y and w refitted to Full by tools/fit_shadows_region.py."
+  },
+  "COLOR_0": "grey ambient occlusion for the fallback toon material: 0.2 + 0.8 * clamp(_AUX.x / 0.95, 0, 1)^2 (written before the refit of x)"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data). The whole cage, both sides real (24 ribs, 20 costal cartilages of layer 'cartilage', the three parts of the sternum); the ghost holds faint neighbours only (T1-T12 and the rest of the spine, both clavicles and scapulae). Same body frame as the skull and the leg: nothing is re-centred.",
+ "repairs": {
+  "scene_extras": "none: only one glTF scene, no scene extras; nodes carry only part_id",
+  "summary": {
+   "low": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 14,
+    "flipped_after": 0,
+    "flips": 11,
+    "moved": 2,
+    "reversed": 1,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "medium": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 8,
+    "flipped_after": 0,
+    "flips": 5,
+    "moved": 2,
+    "reversed": 1,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   },
+   "full": {
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "flipped_before": 11,
+    "flipped_after": 0,
+    "flips": 8,
+    "moved": 1,
+    "reversed": 1,
+    "micro_collapsed": 0,
+    "unified_normal_clusters": 0
+   }
+  }
+ },
+ "ghost": {
+  "file": "models/thorax/thorax_ghost.glb",
+  "mirror": "x",
+  "mirror_x": 0.0,
+  "triangles": 6455,
+  "bytes": 116020,
+  "extra_triangles": 6455
+ },
+ "landmarks": {
+  "file": "models/thorax/landmarks.json",
+  "count": 146
+ }
+}

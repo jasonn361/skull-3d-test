@@ -16,6 +16,15 @@ import { notice } from './ui.js';
 export const BLUE = '#6EC1FF';      // the viewer's selection blue
 const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model
 export const TAP_UNIT_MM = 1000;    // the model is in metres; the engine judges taps in mm
+// brief 62 (the ribcage: both sides are real parts): a landmark of a side part carries its side in its id
+// (rib_6_r.tubercle) while its card and its questions use the content id (rib_6.tubercle). The tap answers
+// with the content id, and the asked content id finds the region of the tapped side. Only the side is
+// mapped: a pin copied from another bone (the spine's T5 pins on the T8 card) keeps its own id.
+const cardOfSide = ( id ) => id.replace( /^([^.]+)_[rl]\./, '$1.' );
+const sideIdOf = ( target, part ) => {
+  const dot = target.indexOf( '.' );
+  return dot > 0 && part.replace( /_[rl]$/, '' ) === target.slice( 0, dot ) && part !== target.slice( 0, dot ) ? part + target.slice( dot ) : null;
+};
 
 export class ReviewModel {
   constructor( app, host ) {
@@ -222,6 +231,7 @@ export class ReviewModel {
         dist = best * TAP_UNIT_MM;
         const rec = lm.regions.byId.get( landmark );
         anchor = rec ? rec.anchor.distanceTo( local ) * TAP_UNIT_MM : null;
+        landmark = cardOfSide( landmark );
       }
       area = this.areaHit( target, part, mesh, hit.faceIndex, local );
     }
@@ -231,7 +241,7 @@ export class ReviewModel {
   // the asked area landmark when the tap is on its triangles (inside its painted edge), else null
   areaHit( target, part, mesh, face, local ) {
     const lm = this.app.landmarks;
-    const rec = target && lm.regions.byId.get( target );
+    const rec = target && ( lm.regions.byId.get( target ) || lm.regions.byId.get( sideIdOf( target, part ) ) );
     if ( ! rec || rec.part !== part || ! Number.isInteger( face ) || ! this.viewer.level ) return null;
     const cut = lm.regions._cut( rec, this.viewer.level, mesh.geometry );
     const n = cut && cut.at.get( face );

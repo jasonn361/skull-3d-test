@@ -45,6 +45,15 @@ const WANT = {
     eyesBack: 5, // after a search is cleared the first region is open again: its three groups show their eyes too
     chips: {},
   },
+  // the ribcage (brief 62): one region; both sides of each rib and cartilage are rows of their own (right, then left)
+  thorax: {
+    parts: 47, top: [ 'thoracic_cage' ],
+    counts: { thoracic_cage: '47', ribs_true: '14', ribs: '24', sternum: '3', ribs_false: '6', ribs_floating: '4', costal_cartilages: '20' },
+    eyesBack: 4, // after a search is cleared the region is open again: its eye and those of its three groups (sternum, ribs, cartilages)
+    hide: { part: 'manubrium', group: 'sternum', count: '2/3' },
+    notDrawn: [], loose: null, taps: [ 'rib_6_r', 'sternum_body', 'cartilage.costal_3_l' ],
+    chips: {},
+  },
 };
 
 export async function runPartsCases( app, { check, stage, out } ) {
@@ -357,6 +366,14 @@ export async function runPartsCases( app, { check, stage, out } ) {
         f.search = { placeholders, truc: res.truc, atlas: res.atlas, t8: res.t8, five: res.five, cung: res.cung };
         ok = ok && J( res.truc ) === J( [ 'axis' ] ) && J( res.atlas ) === J( [ 'atlas' ] ) && J( res.t8 ) === J( [ 'vertebra_t8' ] )
           && same( res.five, [ 'vertebra_c5', 'vertebra_t5', 'vertebra_l5' ] ) && res.cung.includes( 'sacrum' ) && res.cung.every( ( id ) => [ 'sacrum', 'coccyx' ].includes( id ) ); // (the coccyx may come too: its search words name the sacrum)
+      } else if ( section.id === 'thorax' ) {
+        // the ribcage (brief 62): a name without tone marks, an English name, a number on the chips (both sides)
+        q( 'kiem', 'mom mui kiem' );
+        q( 'manubrium', 'manubrium' );
+        q( 'six', '6' );
+        f.search = { placeholders, kiem: res.kiem, manubrium: res.manubrium, six: res.six };
+        ok = ok && J( res.kiem ) === J( [ 'xiphoid_process' ] ) && J( res.manubrium ) === J( [ 'manubrium' ] )
+          && same( res.six, [ 'rib_6_r', 'rib_6_l', 'cartilage.costal_6_r', 'cartilage.costal_6_l' ] );
       } else {
         q( 'sixteen', '16' );
         q( 'three', '3' );

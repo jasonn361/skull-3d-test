@@ -151,6 +151,7 @@ const CASE_MODULES = {
   relations: new URL( './cases_relations.js', import.meta.url ).href,
   spread_leg: new URL( './cases_spread_leg.js', import.meta.url ).href,
   spread_spine: new URL( './cases_spread_spine.js', import.meta.url ).href,
+  spread_thorax: new URL( './cases_spread_thorax.js', import.meta.url ).href,
   review: new URL( './cases_review.js', import.meta.url ).href,
 };
 // the numbers and lists a registry region may set under view (anything else there is ignored)

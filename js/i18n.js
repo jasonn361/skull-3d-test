@@ -67,6 +67,8 @@ const SECTION_TEXT = {
   // lead integration of the spine (2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
   section_vertebral_column: {"vi": "Cột sống", "en": "Vertebral column"},
   ghost_neighbours: {"vi": "Xương lân cận", "en": "Neighbouring bones"},
+  // brief 62 (the ribcage goes live, 2026-12-16): the vi text is a draft for the Vietnamese reader (brief 13)
+  section_thorax: {"vi": "Lồng ngực", "en": "Thorax"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
