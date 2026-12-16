@@ -931,6 +931,8 @@ class NotesFeature {
     const trees = await this.trees();
     let orphans = [];
     try { orphans = await this.notes.pagesWithoutHeader(); } catch ( e ) { orphans = []; }
+    // 2026-12-16 (his ask): the search also finds page titles and the words of text boxes and sticky notes
+    try { this.boxWords = typeof this.notes.boxWords === 'function' ? await this.notes.boxWords() : {}; } catch ( e ) { this.boxWords = {}; }
     if ( this.my !== m || gen !== m.gen ) return;
     m.title.textContent = t( 'my_notes' );
     m.find.placeholder = t( 'my_notes_find' );
@@ -950,8 +952,9 @@ class NotesFeature {
       const grid = el( 'div', 'note-thumbs' );
       for ( const h of marked ) {
         const b = this.thumbButton( h, 0, () => this.openMarked( h ) );
-        b.setAttribute( 'aria-label', nameOf( h.name ) );
-        b.append( el( 'span', 'note-thumb-name', nameOf( h.name ) ) );
+        const label = h.title ? h.title : nameOf( h.name );
+        b.setAttribute( 'aria-label', h.title ? h.title + ' · ' + nameOf( h.name ) : label );
+        b.append( el( 'span', 'note-thumb-name', label ) );
         grid.append( b );
       }
       sec.append( el( 'h3', 'my-notes-section', '★ ' + t( 'my_notes_marked' ) ), grid );
@@ -1034,7 +1037,8 @@ class NotesFeature {
     const row = button( 'my-notes-row' );
     row.dataset.part = p.id;
     row.dataset.section = tree.id;
-    row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text ].filter( Boolean ).join( ' ' ) );
+    const words = this.boxWords || {};
+    row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text, ...p.pages.map( ( h ) => h.title ), ...p.pages.map( ( h ) => words[ h.id ] ) ].filter( Boolean ).join( ' ' ) );
     const top = el( 'span', 'my-notes-top' );
     top.append( el( 'span', 'my-notes-name', nameOf( names ) ) );
     if ( p.pages.length ) top.append( el( 'span', 'my-notes-pages', fill( t( 'my_notes_pages' ), { n: p.pages.length } ) ) );

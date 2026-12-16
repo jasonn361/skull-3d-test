@@ -546,3 +546,7 @@ html.np-open #hint { display: none; }
 .np-papers { display: flex; gap: 6px; align-items: center; }
 .np-paper { width: 34px; height: 34px; min-width: 34px; min-height: 34px; padding: 0; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.18); }
 .np-paper[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--on-bg, #2f6fdf); }
+/* 2026-12-16: the page's own title, in the bar */
+.np-title { flex: 0 1 11em; min-width: 5em; height: 40px; margin: 0 4px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--hover); color: var(--text); font: inherit; font-size: 15px; }
+.np-title::placeholder { color: var(--muted); }
+.np-title:disabled { opacity: 0.45; }

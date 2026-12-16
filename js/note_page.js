@@ -28,6 +28,7 @@ const TEXT_KEYS = [ 'text_small', 'text_medium', 'text_large' ];
 const TEXT_SMALL = 14, TEXT_READ = 17; // text under 14 px on the screen: the view comes closer, to 17 px
 const PIC_MIN_W = 80; // a picture is never made narrower (sheet px)
 // a sticky note's papers (note: 1 to 5): yellow, pink, blue, green, orange
+const CHECK_OFF = '☐ '; // a checklist item (ticked: '☑ ')
 const STICKY = [ null, '#fff1a1', '#ffd3e1', '#cfe8ff', '#d4f5c9', '#ffdcb0' ];
 const STICKY_KEYS = [ null, 'sticky_yellow', 'sticky_pink', 'sticky_blue', 'sticky_green', 'sticky_orange' ];
 const BOX_PAD = { x: 6, y: 4 }, BOX_GRIP_MIN = 60, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
@@ -156,6 +157,7 @@ const ICONS = {
   arrow: '<path d="M5 19 19 5"/><path d="M11.5 5H19v7.5"/>',
   ellipse: '<circle cx="12" cy="12" r="7.5"/>',
   box: '<rect x="4.5" y="6" width="15" height="12" rx="1"/>',
+  checklist: '<rect x="4" y="5" width="5" height="5" rx="1"/><path d="M5 15.5l1.5 1.5 2.5-3"/><path d="M12 7.5h8M12 16h8"/>',
   star: '<path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/>',
   sticky: '<path d="M5.5 4.5h13v9.5l-4.5 4.5h-8.5z"/><path d="M18.5 14h-4.5v4.5"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/>',
   leader: '<circle cx="6" cy="18" r="2.2" fill="currentColor"/><path d="M7.5 16.5 19 5"/>',
@@ -1117,7 +1119,7 @@ class NotePage {
       const r = await notes.readPage( o.pageId );
       const h = r.header;
       // a page whose header is missing or damaged: its ink on a plain sheet (4.9)
-      this.page = h ? { id: h.id, part: h.part, sec: h.sec, name: h.name, created: h.created, tags: h.tags, bg: h.bg, sheet: h.sheet }
+      this.page = h ? { id: h.id, part: h.part, sec: h.sec, name: h.name, created: h.created, tags: h.tags, bg: h.bg, sheet: h.sheet, title: h.title || '' }
         : { id: o.pageId, part: this.part.id, sec: this.part.sec, name: this.part.name, tags: [], bg: { kind: 'plain' }, sheet: { ...BLANK_SHEET } };
       this.headless = ! h;
       strokes = r.strokes.map( toInk ).filter( ( s ) => s.points.length );
@@ -1202,6 +1204,7 @@ class NotePage {
     this.ink.setTool( { tool: this.dev.tool }, true );
     this.dev.finger = this.ink.finger;
     this.syncHead();
+    if ( this.titleIn ) this.titleIn.value = this.page.title || '';
     this.syncTools();
     this.syncLines();
     this.syncPill();
@@ -1333,7 +1336,16 @@ class NotePage {
     star.id = 'np-star';
     star.append( icon( 'star', 22 ) );
     star.addEventListener( 'click', () => this.toggleBookmark() );
-    head.append( back, place, star, nb );
+    // 2026-12-16 (his ask: more note tools): her own title for the page, in the bar
+    const ti = this.titleIn = el( 'input', 'np-title' );
+    ti.type = 'text'; ti.id = 'np-title'; ti.maxLength = 80; ti.spellcheck = false;
+    ti.placeholder = t( 'np_title_ph' );
+    ti.setAttribute( 'aria-label', t( 'np_title_label' ) );
+    ti.setAttribute( 'enterkeyhint', 'done' );
+    ti.addEventListener( 'keydown', ( e ) => { e.stopPropagation(); if ( e.key === 'Enter' || e.key === 'Escape' ) { e.preventDefault(); if ( e.key === 'Escape' ) ti.value = this.page.title || ''; ti.blur(); } } );
+    ti.addEventListener( 'change', () => this.saveTitle() );
+    ti.addEventListener( 'blur', () => this.saveTitle() );
+    head.append( back, place, star, ti, nb );
     // the tool bar: one row
     const tools = this.tools = el( 'div' );
     tools.id = 'np-tools';
@@ -1860,10 +1872,65 @@ class NotePage {
     const w = Math.min( 220, sheet.w - 16 );
     const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
     const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
-    const y = Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) );
+    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) ), w, 3 * size + 16 );
     const box = { hlc: null, prev: null, x, y, w, text: '', colour: 0, size, note: 1, clash: false, el: null };
     this.makeBox( box );
     this.openEdit( box );
+  }
+  // a new box's top: the first place from y down that no box of the page covers (a new sticky
+  // note or checklist is not put over one already there)
+  freeY( x, y, w, h ) {
+    const rs = this.shownBoxes().filter( ( b ) => b.el && ! b.el.hidden ).map( ( b ) => this.boxRect( b ) );
+    const max = this.page.sheet.h - h - 8;
+    for ( let k = 0; k < 40 && y < max; k ++ ) {
+      const hit = rs.find( ( r ) => x < r[ 2 ] + 8 && x + w > r[ 0 ] - 8 && y < r[ 3 ] + 8 && y + h > r[ 1 ] - 8 );
+      if ( ! hit ) return y;
+      y = Math.round( hit[ 3 ] + 12 );
+    }
+    return Math.min( y, Math.max( 8, max ) );
+  }
+  saveTitle() {
+    if ( ! this.titleIn || ! this.stored || this.headless || this.closed ) return;
+    const v = this.titleIn.value.replace( /\s+/g, ' ' ).trim().slice( 0, 80 );
+    this.titleIn.value = v;
+    if ( v === ( this.page.title || '' ) ) return;
+    this.page.title = v;
+    this.notes.setTitle( this.page.id, v ).then( () => this.o.onChange?.() );
+  }
+  // 2026-12-16 (his ask: more note tools): a checklist: a text box whose lines start with a tick
+  // box ("☐ "); Enter starts the next item (Enter on an empty item ends the list); a tap on a tick
+  // box while typing ticks it ("☑ ") or unticks it
+  addChecklist() {
+    this.closePopup();
+    const sheet = this.page.sheet, v = this.ink.getView(), size = TEXT_SIZES[ this.dev.text.size ] || TEXT_SIZES[ 1 ];
+    const w = Math.min( 320, sheet.w - 16 );
+    const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
+    const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
+    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) ), w, 3 * size + 16 );
+    const box = { hlc: null, prev: null, x, y, w, text: '', colour: this.darkSheet ? WHITE : 0, size, clash: false, el: null };
+    this.makeBox( box );
+    this.openEdit( box );
+    const e = this.edit;
+    if ( e && e.box === box ) { e.ta.value = CHECK_OFF; e.ta.setSelectionRange( 2, 2 ); e.ta.dispatchEvent( new Event( 'input' ) ); }
+  }
+  checkKeys( e, ev ) {
+    const ta = e.ta, v = ta.value, i = ta.selectionStart, j = ta.selectionEnd;
+    const ls = v.lastIndexOf( '\n', i - 1 ) + 1;
+    const line = v.slice( ls, ( v.indexOf( '\n', i ) + 1 || v.length + 1 ) - 1 );
+    if ( ev.type === 'keydown' ) {
+      if ( ev.key !== 'Enter' || ev.shiftKey || ! /^[☐☑] /.test( line ) || i !== j ) return;
+      ev.preventDefault();
+      if ( line.trim().length <= 1 ) { ta.value = v.slice( 0, ls ) + v.slice( ls + line.length ); ta.setSelectionRange( ls, ls ); }   // an empty item ends the list
+      else { ta.value = v.slice( 0, i ) + '\n' + CHECK_OFF + v.slice( i ); ta.setSelectionRange( i + 3, i + 3 ); }
+      ta.dispatchEvent( new Event( 'input' ) );
+      return;
+    }
+    // a tap: on the tick box of a line (the caret just before or after it)
+    if ( i !== j || i - ls > 1 || ! /^[☐☑]/.test( line ) ) return;
+    const on = line[ 0 ] === '☐';
+    ta.value = v.slice( 0, ls ) + ( on ? '☑' : '☐' ) + v.slice( ls + 1 );
+    ta.setSelectionRange( ls + 2, ls + 2 );
+    ta.dispatchEvent( new Event( 'input' ) );
   }
   get bookmarked() { return ( this.page.tags || [] ).includes( BOOKMARK ); }
   syncStar() {
@@ -1872,6 +1939,7 @@ class NotePage {
     this.starBtn.setAttribute( 'aria-pressed', String( on ) );
     this.starBtn.title = t( on ? 'np_bookmarked' : 'np_bookmark' );
     this.starBtn.disabled = ! this.stored || !! this.headless || !! this.o.retired;
+    if ( this.titleIn ) this.titleIn.disabled = ! this.stored || !! this.headless || !! this.o.retired;
   }
   toggleBookmark() {
     if ( ! this.stored || this.headless ) return;
@@ -1910,6 +1978,8 @@ class NotePage {
       edit.timer = setTimeout( () => this.saveEdit(), 1000 );
       this.growEdit();
     } );
+    ta.addEventListener( 'keydown', ( ev ) => { if ( this.edit === edit ) this.checkKeys( edit, ev ); } );
+    ta.addEventListener( 'click', ( ev ) => { if ( this.edit === edit ) this.checkKeys( edit, ev ); } );
     ta.addEventListener( 'blur', () => {
       if ( this.edit !== edit ) return;
       this.saveEdit();
@@ -2932,6 +3002,7 @@ class NotePage {
     }
     // 2026-12-16 (his ask: more note tools): a sticky note in the middle of what she sees
     if ( ! this.o.retired ) this.menuRow( menu, 'add_sticky', 'sticky', () => this.addSticky() ).id = 'np-add-sticky';
+    if ( ! this.o.retired ) this.menuRow( menu, 'add_checklist', 'checklist', () => this.addChecklist() ).id = 'np-add-checklist';
     this.menuRow( menu, 'add_leader', 'leader', () => this.startShape( 'leader' ) ).dataset.shape = 'leader';
     const shapes = el( 'div', 'np-shapes' );
     shapes.setAttribute( 'role', 'group' );

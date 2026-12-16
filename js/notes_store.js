@@ -1037,6 +1037,11 @@ export class Notes {
     const value = ( Array.isArray( tags ) ? tags : [] ).filter( ( x ) => typeof x === 'string' );
     return this._enqueue( id, 'head', { id, field: 'tags', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );
   }
+  // 2026-12-16 (his ask: more note tools): her own name for a page ('' takes it away)
+  setTitle( id, title ) {
+    const value = String( title == null ? '' : title ).normalize( 'NFC' ).replace( /\s+/g, ' ' ).trim().slice( 0, 80 );
+    return this._enqueue( id, 'head', { id, field: 'title', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );
+  }
   restorePage( id ) { return this._enqueue( id, 'deleted', { id, deleted: false, at: this.stamp(), fixed: this._fixed.get( id ) || null } ); }
   // base: the stamp the box shows (null for a note never written); baseHist its hist. name, sec:
   // the part's name and section now (for the record; 2.10)
@@ -1788,6 +1793,22 @@ export class Notes {
       }
       return isPlain( r ) ? r : null;
     } catch ( e ) { return key.indexOf( 'pic:' ) === 0 ? this._pics.get( key ) || null : null; }
+  }
+  // 2026-12-16 (his ask: search inside notes): the words of every text box and sticky note shown
+  // now, by page id ({ 'page:x': 'words ...' }); memory's copy when the store cannot be read
+  async boxWords() {
+    try {
+      if ( ! this._fallback ) await this._ensureOpen( this._openMs );
+      const all = await this._run( this._b, [ 'blobs' ], 'readonly', ( A ) => A.range( 'blobs', 'box:', ( r ) => A.done( r ) ), this._openMs );
+      for ( const b of all || [] ) if ( checkBox( b ) ) { this._see( b.hlc ); this._memBox( b ); }
+    } catch ( e ) { /* memory's copy */ }
+    const out = {};
+    for ( const [ id, m ] of this._boxes ) {
+      const h = this._headers.get( id );
+      const words = currentBoxes( [ ...m.values() ], h ? h.marks : {} ).map( ( b ) => b.text || '' ).filter( ( x ) => x.trim() ).join( ' ' );
+      if ( words ) out[ id ] = words;
+    }
+    return out;
   }
   // the pages that have stored strokes but no valid header (damaged or never arrived): My notes
   // lists them under the retired parts as page_label, on a plain background (2.10, 4.8, 4.9)
