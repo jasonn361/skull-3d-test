@@ -280,3 +280,6 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 :root[data-theme="light"] .card-back-review.over { color: #B83A2B; }
 /* the notice that part cards stay shut during a test: calm, not the red of "time is up" */
 .rv-no-card { background: rgba(120, 160, 230, 0.14); border-color: rgba(120, 160, 230, 0.55); }
+/* the question (or heading) the panel moves focus to after each step is a reading point for screen
+   readers, not a control: no focus ring around it (it showed as a white box around the question) */
+#review-panel [tabindex="-1"]:focus { outline: none; }
