@@ -1234,7 +1234,7 @@ class NotePage {
     this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
     this.ink.overlay( this.boxLayer );
     if ( boxes ) this.loadBoxes( boxes );
-    if ( this.label && ! this.o.retired ) this.makeTagHits();
+    if ( this.label && ! this.offModel ) this.makeTagHits();
     this.ink.setTool( { tool: 'highlighter', colour: this.dev.hl.colour, width: this.dev.hl.width }, true );
     this.ink.setTool( { tool: 'pen', colour: this.dev.pen.colour, width: this.dev.pen.width }, true );
     this.ink.setTool( { tool: this.dev.tool }, true );
@@ -1311,13 +1311,13 @@ class NotePage {
       const rec = await readBlob( notes, 'still:' + this.page.id.slice( 5 ) );
       if ( rec && rec.jpeg instanceof Uint8Array ) return { kind: 'img', url: bytesUrl( rec.jpeg ), revoke: true };
     }
-    if ( here && ! this.modelChanged && ! this.o.retired && canTakeStill( app ) && this.label && this.label.v >= 2 ) {
+    if ( here && ! this.modelChanged && ! this.offModel && canTakeStill( app ) && this.label && this.label.v >= 2 ) {
       const still = this.label.v === 3 ? paintGroup( app, this.label, this.page.sheet ) : paintFigures( app, this.label, this.page.sheet, this.page.part );
       if ( still ) {
         notes.writeStill( this.page.id, { w: still.w, h: still.h, model: bg.model, jpeg: dataUrlBytes( still.url ) } );
         return { kind: 'img', url: still.url };
       }
-    } else if ( here && ! this.modelChanged && ! this.o.retired && canTakeStill( app ) ) {
+    } else if ( here && ! this.modelChanged && ! this.offModel && canTakeStill( app ) ) {
       const v = app.viewer, was = currentView( app ), spread = v.spreadOnSelect;
       let still = null;
       v.spreadOnSelect = false;
@@ -1339,8 +1339,10 @@ class NotePage {
   }
 
   // ---- the screen ----
+  // the name in the head: a label diagram of several parts is named by what it covers (2026-12-16)
+  headNames() { const g = this.label && this.label.group; return g && Array.isArray( g.parts ) && g.parts.length > 1 && g.names ? g.names : this.part.name; }
   build() {
-    const name = nameOf( this.part.name );
+    const name = nameOf( this.headNames() );
     const root = this.root = el( 'section' );
     root.id = 'note-page';
     // brief 38: come in from the side she went (the next page from below, the page before from above)
@@ -1859,6 +1861,9 @@ class NotePage {
   // at: { box, p, n }; its dot sits on the spot of the part as the picture shows it now and its words
   // beside the dot, so when the picture is turned (Đổi góc nhìn) the pins go round with the model; on
   // the far side they fade. "Ẩn ghi chú 3D" hides them all (kept for every page).
+  // a page of a part this 3D view does not hold (a retired part, or another region's page turned to in
+  // the book): nothing that needs the part's model (labels re-made, pictures, the model beside)
+  get offModel() { return !! ( this.o.retired || this.o.away ); }
   // ---- 2026-12-16 (his ask): the model beside the notes. Notes only: a small live model of the
   // page's part in the corner (a drag turns it, a tap opens the 3D view at the part, ◧ splits the
   // screen). Split (a wide screen held sideways): the whole 3D view on the left, live, with the part's
@@ -2541,12 +2546,12 @@ class NotePage {
   picCount() { let n = 0; for ( const b of this.boxes.values() ) if ( b.pic ) n ++; return n; }
   canAddPic() {
     const v = this.app.viewer;
-    return ! this.o.retired && ! this.label && ! this.headless && !! v && !! v.parts && v.parts.has( this.page.part ) && canTakeStill( this.app );
+    return ! this.offModel && ! this.label && ! this.headless && !! v && !! v.parts && v.parts.has( this.page.part ) && canTakeStill( this.app );
   }
   // 2026-12-15 (his ask "In notes allow users to take pictures"): besides the part, the whole 3D view as
   // she has it posed (kind 'view'), and a photo from the camera or the photo library (addPhoto)
   canAddView() {
-    return ! this.o.retired && ! this.label && ! this.headless && canTakeStill( this.app );
+    return ! this.offModel && ! this.label && ! this.headless && canTakeStill( this.app );
   }
   canAddPhoto() {
     return ! this.o.retired && ! this.label && ! this.headless;
@@ -3227,7 +3232,7 @@ class NotePage {
     // new page is the bar's "New page" (and Add's)
     row( 'np_help', 'help', () => this.openHelp() );
     const bg = this.page.bg || {};
-    if ( bg.kind === 'view' && bg.view && bg.view.section === this.app.section.id && ! this.o.retired ) {
+    if ( bg.kind === 'view' && bg.view && bg.view.section === this.app.section.id && ! this.offModel ) {
       row( 'np_back_view', 'view', () => { const view = bg.view; this.close().then( () => { showView( this.app, view ); this.host.layout?.(); } ); } );
     }
     const gone = this.erasedBoxes();
@@ -3330,7 +3335,7 @@ class NotePage {
   showHead( name, place ) {
     const n = this.backBtn && this.backBtn.querySelector( '.np-name' );
     if ( ! n || this.closed ) return;
-    if ( name == null ) { n.textContent = nameOf( this.part.name ); this.syncHead(); this.root.classList.remove( 'np-other' ); return; }
+    if ( name == null ) { n.textContent = nameOf( this.headNames() ); this.syncHead(); this.root.classList.remove( 'np-other' ); return; }
     n.textContent = name;
     this.place.textContent = place;
     this.root.classList.add( 'np-other' );
@@ -3354,7 +3359,7 @@ class NotePage {
     menu.setAttribute( 'role', 'menu' );
     menu.setAttribute( 'aria-label', t( 'np_new_after' ) );
     menu.append( el( 'p', 'np-new-title', t( 'np_new_after' ) ) );
-    const can = ! this.o.retired && canTakeStill( this.app ), marks = can ? labelEntries( this.app, this.part.id ).length : 0;
+    const can = ! this.offModel && canTakeStill( this.app ), marks = can ? labelEntries( this.app, this.part.id ).length : 0;
     for ( const [ kind, key, ico ] of [ [ 'view', 'bg_view', 'view' ], [ 'label', 'bg_label', 'label' ], [ 'plain', 'bg_plain', 'plain' ], [ 'lined', 'bg_lined', 'lined' ], [ 'grid', 'bg_grid', 'grid' ] ] ) {
       const off = ( kind === 'view' || kind === 'label' ) && ! can || ( kind === 'label' && ! marks );
       const r = this.menuRow( menu, key, ico, () => { if ( ! off ) this.makePage( kind ); } );

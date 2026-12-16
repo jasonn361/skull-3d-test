@@ -425,7 +425,7 @@ html.np-open #hint { display: none; }
 @media (hover: hover) { .np-tag-hit:hover { background: rgba(47, 125, 246, 0.14); } }
 .np-menu-head { margin: 4px 10px 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
 /* a page with the chosen landmark: a ring in the accent colour */
-.note-thumb.has-lm .note-thumb-pic { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.note-thumb.has-lm .note-thumb-pic { border-color: var(--hl); box-shadow: 0 0 0 2px var(--hl); }
 /* 2026-12-15 (his ask): "+ Trang mới" in the page's bar, its chooser */
 .np-newpage { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; margin-left: 4px; padding: 0 12px 0 8px; border-radius: 12px; background: var(--hover); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .np-newpage[aria-expanded="true"] { background: var(--line); }
@@ -500,31 +500,35 @@ html.np-open #hint { display: none; }
 .note-hold-row.danger { color: var(--note-warn); }
 @media (hover: hover) { .note-hold-row:hover { background: var(--hover); } }
 
+/* 2026-12-16 (his ask): choices are marked in the app's selection blue, never the yellow accent (white
+   words on yellow could not be read); --hl-ink: blue words that read on each theme's panel */
+:root { --hl: #2f6fdf; --hl-ink: #8db8ff; }
+:root[data-theme="light"] { --hl-ink: #1f56c4; }
 /* "Điền chú thích" of several parts (js/label_group.js, 2026-12-15): what to label, what the lines ask */
 #note-bg-menu.lg-menu { gap: 8px; }
 .lg-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.lg-back { min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; color: var(--accent); white-space: nowrap; }
+.lg-back { min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; color: var(--hl-ink); white-space: nowrap; }
 .lg-q { margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
 .lg-list { display: flex; flex-direction: column; gap: 4px; }
 .lg-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; border-radius: 12px; text-align: left; border: 1px solid transparent; }
-.lg-row.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text); }
+.lg-row.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 14%, transparent); color: var(--text); }
 .lg-row { color: var(--text); }
 .lg-radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); }
-.lg-row.on .lg-radio { border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--panel-solid); background: var(--accent); }
+.lg-row.on .lg-radio { border-color: var(--hl); box-shadow: inset 0 0 0 4px var(--panel-solid); background: var(--hl); }
 .lg-row-words { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; font-size: 15px; }
 .lg-row-name { min-width: 0; overflow-wrap: anywhere; }
 .lg-row-n { flex: none; font-size: 12.5px; color: var(--muted); }
-.lg-many { color: var(--accent); }
+.lg-many { color: var(--hl-ink); }
 .lg-plus { flex: none; width: 20px; text-align: center; font-size: 20px; line-height: 1; }
 .lg-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); }
 .lg-seg-btn { min-height: 44px; padding: 3px 4px; border-radius: 9px; font-size: 13px; line-height: 1.15; }
-.lg-seg-btn.on { background: var(--accent); color: #fff; font-weight: 600; }
+.lg-seg-btn.on { background: var(--hl); color: #fff; font-weight: 600; }
 .lg-seg-btn:disabled { opacity: 0.45; }
 .lg-foot { position: sticky; bottom: -12px; display: flex; align-items: center; gap: 8px; margin: 4px -12px -12px; padding: 8px 12px 12px; background: var(--panel-solid); border-top: 1px solid var(--line); }
 .lg-foot .lg-seg { flex: 1; min-width: 0; }
 .lg-note { margin: 2px 2px 0; font-size: 12.5px; color: var(--muted); }
 .lg-note:empty { display: none; }
-.lg-go { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 650; }
+.lg-go { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--hl); color: #fff; font-size: 15px; font-weight: 650; }
 .lg-go:disabled { opacity: 0.5; }
 .lg-row:focus-visible, .lg-seg-btn:focus-visible, .lg-go:focus-visible, .lg-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .lg-picker { display: flex; flex-direction: column; gap: 6px; }
@@ -532,7 +536,7 @@ html.np-open #hint { display: none; }
 .lg-picker-n { flex: 1; text-align: center; font-size: 14px; font-weight: 600; }
 .lg-picker-list { display: flex; flex-direction: column; max-height: min(52vh, 460px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
 .lg-check { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border-radius: 9px; font-size: 14.5px; }
-.lg-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.lg-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--hl); }
 .lg-check span:first-of-type { flex: 1; min-width: 0; }
 .lg-check.lg-node { font-weight: 600; }
 .lg-d1 { padding-left: 30px; } .lg-d2 { padding-left: 50px; } .lg-d3 { padding-left: 70px; }
@@ -578,7 +582,7 @@ textarea.np-box.np-pin { z-index: 5; }
 html.np-split #app { right: 50%; }
 html.np-split #note-page { position: fixed; left: 50%; top: 0; right: 0; bottom: 0; border-left: 2px solid var(--line); box-shadow: -6px 0 20px rgba(0,0,0,.25); }
 html.np-split #notice { left: 0; right: 50%; }
-#np-split[aria-pressed="true"] { background: var(--accent, #2f6fdf); color: #fff; }
+#np-split[aria-pressed="true"] { background: var(--hl); color: #fff; }
 /* split: the page is as narrow as a phone's (its header row, then its tool row); the card a little narrower */
 html.np-split #np-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 56px; row-gap: 0; }
 html.np-split #np-head { grid-column: 1; grid-row: 1; }

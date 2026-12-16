@@ -14,7 +14,7 @@ import { openPage, toInk, paintBoxes, picHoles, readBlob, goLabel, GO_ROOM, GO_P
 
 const $ = ( id ) => document.getElementById( id );
 // the joins between two pages (css px): pages of one part, a new part
-export const JOIN = { page: 44, part: 76 };
+export const JOIN = { page: 44, part: 76, region: 76 };
 const STOP = 96; // the region stop (and the first / last page's band: GO_ROOM)
 const MAX_PIX = 2600000; // device pixels of one page picture at most
 const ARROW = { next: '<path d="M7 10l5 5 5-5"/>', prev: '<path d="M7 14l5-5 5 5"/>' };
@@ -95,7 +95,8 @@ export class Book {
       if ( had && ( ! tg || had.tg.page !== tg.page || had.tg.kind !== tg.kind ) ) { this.dropLeaf( dir ); }
       if ( this.band[ dir ] ) { this.band[ dir ].remove(); this.band[ dir ] = null; }
       if ( ! go ) continue;
-      if ( tg && ( tg.kind === 'page' || tg.kind === 'part' ) ) {
+      // 2026-12-16 (his ask): the pages of another region are in the book too (no stop, no reload)
+      if ( tg && ( tg.kind === 'page' || tg.kind === 'part' || tg.kind === 'region' ) ) {
         if ( ! this.leaf[ dir ] ) this.makeLeaf( dir, tg );
         else this.leaf[ dir ].tg = tg;
       } else this.band[ dir ] = this.makeBand( dir, tg );
@@ -110,7 +111,7 @@ export class Book {
     const j = el( 'div', 'nb-join nb-join-' + kind );
     j.style.height = JOIN[ kind ] + 'px';
     const w = goLabel( 'next', tg );
-    if ( kind === 'part' ) {
+    if ( kind === 'part' || kind === 'region' ) {
       const head = el( 'div', 'nb-join-head' );
       head.append( el( 'span', 'nb-join-kind', w.kind + ': ' ), el( 'span', 'nb-join-where', w.where ) );
       j.append( head );
@@ -124,7 +125,7 @@ export class Book {
     box.dataset.page = tg.page;
     // the join lies between the two pages: over the next page, under the page before
     const kind = tg.kind;
-    const join = dir === 'next' ? this.joinEl( kind, tg ) : this.joinEl( kind, { kind, i: pg.index || 1, name: pg.part.name } );
+    const join = dir === 'next' ? this.joinEl( kind, tg ) : this.joinEl( kind, { kind, i: pg.index || 1, name: pg.part.name, labelKey: this.go && this.go.here && this.go.here.labelKey } );
     const L = { tg, el: box, canvas: null, sheet: null, s: 0, w: 0, h: 0, join: JOIN[ kind ], joinEl: join, ready: false };
     this.leaf[ dir ] = L;
     // a Pencil or a mouse on the next page: that page opens (she meant to write there)
