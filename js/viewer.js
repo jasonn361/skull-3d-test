@@ -608,7 +608,7 @@ export class Viewer {
   // while the model moves; moveScale (the detail governor's picture size) makes it smaller still
   get lowRatio() { return Math.min( window.devicePixelRatio || 1, 1 ) * this.moveScale; }
   // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
-  get moving() { return !! ( this._moving || this.tween || this._offT || this._restTimer || this._ap.anim ); }
+  get moving() { return !! ( this._moving || this._glide || this.tween || this._offT || this._restTimer || this._ap.anim ); }
   get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
 
   // ---- loading --------------------------------------------------------

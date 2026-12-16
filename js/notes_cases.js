@@ -12,7 +12,7 @@ import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
 import { checkStroke, checkHeader, shownStrokes, checkBox } from './notes_store.js';
 import { packPage, unpackPage } from './notes_pack.js';
 import { compareHlc } from './review.js';
-import { canTakeStill } from './still.js';
+import { canTakeStill, takeStill } from './still.js';
 import { layoutPicture, shareFileName, shareWays, PIC_LONG, PIC_PIXELS } from './notes_share.js';
 
 const $ = ( id ) => document.getElementById( id );
@@ -100,6 +100,10 @@ export async function runCases( app, { check, stage, out } ) {
     await until( () => feature.box && feature.box.part.id === id && ! feature.panel.hidden );
   };
 
+  // the corner model (2026-12-16) borrows the 3D view while a page is open: the cases about the 3D
+  // view run without it, and it has cases of its own at the end
+  let miniWas = null;
+  try { miniWas = localStorage.getItem( 'skull.notes.mini' ); localStorage.setItem( 'skull.notes.mini', '0' ); } catch ( e ) { /* no storage */ }
   try {
     // ---- texts and the page's parts ----
     const missing = KEYS.filter( ( k ) => ! textIn( k, 'vi' ) || ! textIn( k, 'en' ) );
@@ -1395,43 +1399,28 @@ export async function runCases( app, { check, stage, out } ) {
           test( 'scrolled into the next part the head names it at once, but the 3D view behind chooses it only when she lets go there',
             mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { mid, sel: viewer.selected, tab: card.active } );
         }
-        // the other region: a stop, not a page (the switch reloads the app): one more pull, or a tap
+        // 2026-12-16 (his ask: "seamlessly scroll"): the other region's page lies in the book too, under
+        // a join naming the region; it opens in place (no reload); leaving it opens that region
         if ( pq1 ) {
           const iq = flatIds.indexOf( pq1 ), dir = iq === 0 ? 'prev' : 'next', from = dir === 'prev' ? pa1 : pb1;
           const reopen = async () => { if ( openPage() ) await openPage().close(); await feature.openPageOf( info( from === pa1 ? P1 : P2 ), { pageId: from } ); return ready( await opened( from ) ); };
           if ( from !== pb1 ) pg = await reopen();
-          const rb = $( 'np-go-' + dir ), wantR = goLabel( dir, { kind: 'region', i: 1, name: { vi: 'Q', en: 'Q' }, labelKey: other.labelKey } );
-          test( 'next to a page of another region the book stops: a clear stop names the region ("' + t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ...")',
-            !! rb && rb.dataset.kind === 'region' && rb.getAttribute( 'aria-label' ) === wantR.text && ! pg.book.leaf[ dir ] && wantR.text.indexOf( t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0, { label: rb && rb.getAttribute( 'aria-label' ), want: wantR.text } );
+          await until( () => !! ( pg.book.leaf[ dir ] && pg.book.leaf[ dir ].ready ), 4000 );
+          const LR = pg.book.leaf[ dir ], wantR = goLabel( 'next', { kind: 'region', i: 1, name: { vi: 'Q', en: 'Q' }, labelKey: other.labelKey } );
+          const joinR = LR && LR.el.querySelector( '.nb-join' )?.textContent;
+          test( 'next to a page of another region the book goes on: its page follows under a join naming the region ("' + t( 'np_go_next_region' ) + ': ' + t( other.labelKey ) + ' · ...")',
+            !! LR && LR.el.dataset.page === pq1 && LR.tg.kind === 'region' && ! $( 'np-go-' + dir ) && ( dir === 'prev' || ( joinR || '' ).indexOf( t( 'np_go_next_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0 ), { join: joinR, want: wantR.text } );
           const went = [], hadNavigate = app.navigate, cover = window.__skull?.cover;
           app.navigate = ( url ) => { went.push( url ); };
-          const urlOk = ( s ) => { const u = s ? new URL( s ) : null; return !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes' && u.searchParams.get( 'notes' ) === pq1; };
+          const urlOk = ( x ) => { const u = x ? new URL( x ) : null; return !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes'; };
           try {
-            // scrolled to the stop and let go there: it stays (the region opens only on purpose)
-            const v = pg.ink.getView();
-            pg.ink.setView( { scale: v.scale, ox: v.ox, oy: dir === 'next' ? - 1e6 : 1e6 } );
-            await frames( 2 );
-            pg.onSettle();
-            await wait( 300 );
-            const stays = openPage() === pg && ! went.length;
-            // one more pull past the stop: the region opens the usual way, the page named in the address
-            const up = twoFingers( pg, dir === 'next' ? - 220 : 220 );
-            await frames( 2 );
-            const ready1 = $( 'np-go-' + dir )?.closest( '.np-go-band' )?.classList.contains( 'ready' );
-            up();
+            await pg.book.turn( dir );
+            const pq = await opened( pq1 );
+            test( 'turned to, the other region\'s page opens in place: no reload, the 3D view stays on this region', !! pq && pq.page.id === pq1 && ! went.length && app.section.id === here && !! pq.o.away, { page: pq && pq.page.id, went: went.length } );
+            await pq.close();
             await until( () => went.length > 0, 4000 );
             await wait( 650 );
-            test( 'the stop holds when she lets go on it; one more pull past it switches region the usual way (section, select, tab=notes, notes=<page>)',
-              stays && ready1 && urlOk( went[ 0 ] ) && ! openPage() && ! $( 'np-cover' ), { stays, ready1, url: went[ 0 ] } );
-            cover?.hide( false );
-            app.state.section = here;
-            // or a tap on the stop
-            pg = await reopen();
-            went.length = 0;
-            $( 'np-go-' + dir ).click();
-            await until( () => went.length > 0, 4000 );
-            await wait( 650 );
-            test( 'a tap on the stop switches region too', urlOk( went[ 0 ] ) && ! openPage() && ! $( 'np-cover' ), { url: went[ 0 ] } );
+            test( 'leaving that page opens its region the usual way (section, select, tab=notes)', urlOk( went[ 0 ] ) && ! openPage(), { url: went[ 0 ] } );
           } finally {
             app.navigate = hadNavigate;
             cover?.hide( false );
@@ -1708,6 +1697,21 @@ export async function runCases( app, { check, stage, out } ) {
       notes.writeDevice( dev0 );
       await settle();
     }
+    // ---- 2026-12-16 (his ask): the part's small live model in the page's corner ----
+    {
+      try { localStorage.setItem( 'skull.notes.mini', '1' ); } catch ( e ) { /* no storage */ }
+      if ( openPage() ) await openPage().close();
+      await show( partA );
+      const mp = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
+      await until( () => !! ( mp && mp.mini && mp.mini.session.frames > 0 ), 5000 );
+      const mini = $( 'np-mini' ), mr = mini && mini.getBoundingClientRect();
+      test( 'a note page shows its part\'s live model in the corner, inside the window, with open and hide buttons', !! mini && mr.right <= innerWidth && mr.bottom <= innerHeight && !! $( 'np-mini-open' ) && !! $( 'np-mini-hide' ) && viewer.suspended === true );
+      const shot = takeStill( app );
+      test( 'a still taken while it runs takes the 3D view back first (the corner model goes, comes back later)', !! shot && ! mp.mini && viewer.suspended === false );
+      await mp.close();
+      test( 'the page closed: the 3D view is its own again', ! $( 'np-mini' ) && viewer.suspended === false && ! app.viewLease );
+      await until( () => ! feature.holdsUnsaved( () => {} ) && notes.status().kept === 0, 5000 ); // its thumbnail written
+    }
     // ---- a write that fails: the line, nothing lost ----
     const st = notes.status();
     test( 'nothing is held unsaved at the end', st.notSaved === false && st.kept === 0 && feature.holdsUnsaved( () => {} ) === false, st );
@@ -1715,6 +1719,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'the cases ran to their end', false, String( error && error.stack || error ).slice( 0, 500 ) );
   } finally {
     // the page as it was found
+    try { if ( miniWas === null ) localStorage.removeItem( 'skull.notes.mini' ); else localStorage.setItem( 'skull.notes.mini', miniWas ); } catch ( e ) { /* no storage */ }
     try { const p = openPage(); if ( p ) await p.close(); } catch ( e ) { /* closed */ }
     feature.closeBgMenu();
     feature.closeMyNotes();
