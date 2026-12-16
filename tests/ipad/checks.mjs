@@ -253,8 +253,9 @@ export const CHECKS = [
       const leaked = await cardShown( p );
       t.ok( ! leaked, 'tapping the model during the exam does not open a part card' );
       if ( leaked ) await t.shot( 'card-over-exam' );
-      const covered = await p.evaluate( () => [ ...document.querySelectorAll( '#review-panel .rv-option, #review-panel .rv-btn' ) ].filter( ( b ) => b.offsetParent ).some( ( b ) => { const r = b.getBoundingClientRect(); const e = document.elementFromPoint( r.x + r.width / 2, r.y + r.height / 2 ); return e && ! b.contains( e ) && ! e.contains( b ); } ) );
-      t.ok( ! covered, 'the exam\'s answer buttons are not covered by anything' );
+      const covered = await p.evaluate( () => [ ...document.querySelectorAll( '#review-panel .rv-option, #review-panel .rv-btn' ) ].filter( ( b ) => b.offsetParent ).map( ( b ) => { const r = b.getBoundingClientRect(); const pr = b.closest( '#review-panel' ).getBoundingClientRect(); let clip = pr; for ( let x = b.parentElement; x && x.id !== 'review-panel'; x = x.parentElement ) if ( /auto|scroll|hidden/.test( getComputedStyle( x ).overflowY ) ) { clip = x.getBoundingClientRect(); break; } const cy = r.y + r.height / 2; if ( cy < clip.top || cy > clip.bottom ) return null; /* scrolled out of its panel, not covered */ const e = document.elementFromPoint( r.x + r.width / 2, r.y + r.height / 2 ); return e && ! b.contains( e ) && ! e.contains( b ) ? b.textContent.trim().slice( 0, 20 ) + ' under ' + e.tagName.toLowerCase() + ( e.id ? '#' + e.id : '' ) + ( e.className ? '.' + String( e.className ).split( ' ' )[ 0 ] : '' ) + ' "' + ( e.textContent || '' ).trim().slice( 0, 40 ) + '"' : null; } ).filter( Boolean ) );
+      t.ok( ! covered.length, 'the exam\'s answer buttons are not covered by anything', covered.slice( 0, 3 ).join( ' | ' ) );
+      if ( covered.length ) await t.shot( 'answers-covered' );
       for ( let i = 0; i < 12; i ++ ) { if ( ! await L.answerStep( p, await freeBox( p ) ) ) break; await p.waitForTimeout( 400 ); }
       await t.shot( 'exam-question' );
       const fin = await L.visible( p, '#exam-finish' );
