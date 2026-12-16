@@ -305,6 +305,16 @@ export class Viewer {
     controls.panSpeed = 0.9;
     controls.minDistance = section.minDistance;
     controls.maxDistance = section.maxDistance;
+    // A camera standing exactly at the nearest or farthest distance (a step back by keepInView
+    // stops at maxDistance) reads back from its position a hair beyond it (2.4000000000000004 for
+    // 2.4); the controls then clamp it, call that a zoom and ask for a frame, the next frame reads
+    // it back beyond again, and the view never rests (an idle redraw every rest timer: battery).
+    // A clamp of less than a billionth is no move: the distance is left as it is.
+    const clampDistance = controls._clampDistance.bind( controls );
+    controls._clampDistance = ( dist ) => {
+      const r = clampDistance( dist );
+      return Math.abs( r - dist ) <= 1e-9 * Math.max( 1, Math.abs( dist ) ) ? dist : r;
+    };
     controls.target.copy( this.center );
     // The controls listen for moves and releases on the whole document (from their first press):
     // a second finger resting on a panel (the tab, the card, an arrow being dragged) would be taken
