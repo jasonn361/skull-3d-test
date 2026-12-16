@@ -278,6 +278,8 @@ export class LandmarkRegions {
     viewer.on( 'level', () => this._level() );
     viewer.on( 'frame', () => this._placeLabels( false ) );
     viewer.on( 'rest', () => this._placeLabels( true ) );
+    // the names shown, in the canvas's own box: the round buttons of "Spread apart" keep clear of them (rails.js, brief 58)
+    viewer.labelBoxes = () => this.labels.filter( ( label ) => label.shown && label.box ).map( ( label ) => label.box );
   }
 
   colourOf( id ) { return this.byId.get( id )?.colour || null; }

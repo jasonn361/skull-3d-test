@@ -9,7 +9,7 @@
 //   was pushed across the midline by spreads around the foot.
 import { Vector3 } from 'three';
 import { RULES } from './spread.js';
-import { asideWhole } from './apart_cases.js';
+import { asideWhole, railButtonsClear } from './apart_cases.js';
 
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 async function until( ready, limit = 8000 ) {
@@ -246,6 +246,8 @@ others.length >= 25 && ! stays.length && touch.length >= 2 && toe && ! f.selMove
       reset();
       await asideWhole( app, { check, out, wait } );
     }
+    reset();
+    await railButtonsClear( app, { check, out, wait, ids: [ 'femur_r', 'navicular_r', 'patella_r', 'tibia_r', 'humerus_r', 'lunate_r', 'scapula_r', 'radius_r' ] } );
   } finally {
     reset();
     viewer.spreadOnSelect = keep.spreadOnSelect;

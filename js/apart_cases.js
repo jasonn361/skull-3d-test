@@ -2087,6 +2087,8 @@ export async function runApartCases( app, h ) {
       check( 'apart, aside: whichever part is selected, from the front, the side, behind and half way: it stays where it is, what touches it leaves it, the others cover no more than 15 % of it from there (a jaw with its row of teeth lifted out: 27 %), the parts of a group move by one offset, nothing is pushed into another part, and a left and a right part spread as exact mirror images',
         ! f.moved.length && ! f.covered.length && ! f.least.length && ! f.twins.length && ! f.torn.length && ! f.left.length, J( { ...f, covered: f.covered.slice( 0, 12 ), least: f.least.slice( 0, 12 ), twins: f.twins.slice( 0, 6 ) } ) );
       await asideWhole( app, { check, out: h.out, wait } );
+      await railButtonsClear( app, { check, out: h.out, wait, ids: [ 'maxilla_l', 'frontal_bone', 'mandible', 'tooth_36' ] } );
+      land();
       // turned until the others cover it: they go aside again for the new view; a small turn moves nothing
       v.spreadOnSelect = true; v.view( 'front', 0 ); land();
       const id = allIds.includes( 'inferior_nasal_concha_l' ) ? 'inferior_nasal_concha_l' : 'fibula_r';
@@ -2205,4 +2207,61 @@ export async function asideWhole( app, { check, out, wait } ) {
     check( 'apart, aside: a group of the region (the lower teeth with the jaw, the upper teeth with their maxilla) moves as one piece, in every frame on the way and at the end, when another part is selected (a skull bone, the jaw, a tooth; in the leg a mid-foot bone); on the straight way from home no part passes through the selected part (a jaw does not slide through its tooth: it draws back along the tooth\'s way out); a selected jaw or maxilla lets its teeth go within about 20 degrees of their way out in the data, not forward through it',
       g.tried > 0 && ! g.through.length && ! g.torn.length && ! g.tornOnWay.length && ! g.rowAngle.length, J( { ...g, through: g.through.slice( 0, 12 ) } ) );
   }
+}
+
+// Brief 58: the round buttons of "Spread apart" (the arrow and "back in place") never sit on the
+// selected part: for a few parts of the region, selected (spread on select, the card's Landmarks
+// tab open so the names show) and slid half way out, each shown button is clear of the part's box
+// on screen (its eight corners where it stands; its drawn regions lie inside it) and of every
+// landmark name shown, inside the view and 44 px or more each way. Used by the skull's cases,
+// the leg's and the arm's (js/cases_spread_leg.js) and the spine's (js/cases_spread_spine.js).
+export async function railButtonsClear( app, { check, out, wait, ids } ) {
+  const v = app.viewer, allIds = [ ...v.parts.keys() ], $ = ( id ) => document.getElementById( id );
+  const land = () => { v._stepTween( Infinity ); v._stepOffset( Infinity ); v._stepApart( Infinity ); v.renderNow(); };
+  const keep = { on: v.spreadOnSelect };
+  const picks = ( ids || [] ).filter( ( k ) => allIds.includes( k ) ).slice( 0, 4 );
+  const rows = [], bad = [];
+  const over = ( a, b ) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
+  const R = ( r ) => [ r.left, r.top, r.right, r.bottom ].map( Math.round );
+  try {
+    v.spreadOnSelect = true;
+    for ( const id of picks ) {
+      v.cancelApartSoon?.(); v.setApart( false, 0 ); v.select( null ); v.view( 'home', 0 ); land();
+      v.select( id );
+      for ( let i = 0; i < 150 && ! ( v.apart.on && v.apart.id === id && v.rails.length && ! v._ap.anim ); i ++ ) { await wait( 30 ); land(); }
+      if ( ! v.rails.length ) { rows.push( { id, rails: 0 } ); continue; }
+      const tab = $( 'card-tab-landmarks' );
+      if ( tab && ! tab.hidden && tab.getClientRects().length ) tab.click();
+      v.railTo( 0, v.rails[ 0 ].len / 2, 0 );
+      land();
+      for ( let i = 0; i < 40 && v.moving; i ++ ) await wait( 30 );
+      await wait( 250 ); v.renderNow(); await wait( 30 );
+      const C = v.canvas.getBoundingClientRect(), P = v.parts.get( id ), box = P.def.bbox;
+      const off = new THREE.Vector3().setFromMatrixPosition( P.mesh.matrix );
+      const pb = { left: Infinity, right: - Infinity, top: Infinity, bottom: - Infinity }, c = new THREE.Vector3();
+      for ( let k = 0; k < 8; k ++ ) {
+        c.set( k & 1 ? box.max[ 0 ] : box.min[ 0 ], k & 2 ? box.max[ 1 ] : box.min[ 1 ], k & 4 ? box.max[ 2 ] : box.min[ 2 ] ).add( off ).applyMatrix4( v.root.matrixWorld ).project( v.camera );
+        const x = C.left + ( c.x + 1 ) / 2 * C.width, y = C.top + ( 1 - c.y ) / 2 * C.height;
+        pb.left = Math.min( pb.left, x ); pb.right = Math.max( pb.right, x ); pb.top = Math.min( pb.top, y ); pb.bottom = Math.max( pb.bottom, y );
+      }
+      const names = [ ...document.querySelectorAll( '#landmark-labels .lm-label.on' ) ].map( ( e ) => e.getBoundingClientRect() ).filter( ( r ) => r.width > 0 );
+      const buttons = [ ...document.querySelectorAll( '#rails .rail-arrow, #rails .rail-home' ) ].filter( ( b ) => ! b.hidden ).map( ( b ) => ( { kind: b.classList.contains( 'rail-home' ) ? 'home' : 'arrow', r: b.getBoundingClientRect() } ) );
+      const row = { id, part: R( pb ), names: names.length, buttons: buttons.map( ( b ) => b.kind + ':' + R( b.r ).join( ',' ) ) };
+      for ( const b of buttons ) {
+        const r = b.r;
+        if ( r.width < 44 || r.height < 44 ) bad.push( id + ' ' + b.kind + ' small' );
+        if ( r.left < C.left - 1 || r.right > C.right + 1 || r.top < C.top - 1 || r.bottom > C.bottom + 1 ) bad.push( id + ' ' + b.kind + ' outside the view' );
+        if ( over( r, pb ) ) bad.push( id + ' ' + b.kind + ' on the part ' + R( r ) + ' / ' + R( pb ) );
+        for ( const n of names ) if ( over( r, n ) ) bad.push( id + ' ' + b.kind + ' on a name ' + R( n ) );
+      }
+      if ( buttons.length < 2 ) bad.push( id + ' buttons shown: ' + buttons.length );
+      rows.push( row );
+    }
+  } finally {
+    v.cancelApartSoon?.(); v.setApart( false, 0 ); v.select( null ); land();
+    v.spreadOnSelect = keep.on;
+  }
+  ( out.apart = out.apart || {} ).buttonsClear = { rows, bad };
+  check( 'apart, buttons (brief 58): for ' + picks.length + ' parts of the region, selected, spread and slid half way out, the round arrow and "back in place" are each clear of the selected part\'s box on screen (so of its drawn landmark regions) and of every landmark name shown, inside the view, 44 px or more',
+    picks.length > 0 && rows.length === picks.length && ! bad.length, J( { bad: bad.slice( 0, 10 ), rows } ) );
 }

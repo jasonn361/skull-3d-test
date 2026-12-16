@@ -11,7 +11,13 @@
 // across the rail. The buttons follow the camera (they are placed after every drawn frame, and again
 // through layout() when the panels change without one), stay inside the free area of the view,
 // keep clear of the boxes given in `avoid` (the card, the parts tab, the drawer) and of each
-// other. While no button is shown a drawn frame costs nothing here, and a button is written to
+// other, and (brief 58) never sit on the selected part itself: not on its box on screen (its
+// drawn landmark regions lie inside it) nor on the landmark names shown (viewer.labelBoxes,
+// js/regions.js). The arrow goes out along the part's move line to just past that box; when no
+// such place is free (the part fills the view) it keeps clear of the names and panels at least.
+// The part's box costs eight projected corners a frame; the names' boxes are numbers regions.js
+// keeps (no page reads); when the view comes to rest the buttons are placed once more after the
+// names (they are placed again then). While no button is shown a drawn frame costs nothing here, and a button is written to
 // only when its place, turn or state changed.
 import { t } from './i18n.js';
 
@@ -67,6 +73,8 @@ export class RailArrows {
     layer.appendChild( this.home );
     viewer.on( 'rails', () => this.place() );
     viewer.on( 'frame', () => this.place() );
+    // at rest the names are placed once more (regions.js): the buttons after them
+    viewer.on( 'rest', () => queueMicrotask( () => this.place() ) );
     // a mouse released where the page does not hear it (another window took the focus)
     window.addEventListener( 'blur', () => this._drop() );
   }
@@ -205,22 +213,40 @@ export class RailArrows {
     // px per metre at a point, across the view
     const across = cam.matrixWorld.elements.slice( 0, 3 ), ac = here.clone().set( across[ 0 ], across[ 1 ], across[ 2 ] ).multiplyScalar( 0.02 );
     const pxPer = ( at, pc ) => { const ps = toClient( at.clone().add( ac ) ); return Math.max( 1, Math.hypot( ps.x - pc.x, ps.y - pc.y ) / 0.02 ); };
+    // the selected part's box on screen (its eight corners where it is going), and the names shown
+    const pbox = { left: Infinity, right: - Infinity, top: Infinity, bottom: - Infinity };
+    {
+      const off = v._apOff ? v._apOff( id ) : null, c = here.clone();
+      for ( let k = 0; k < 8; k ++ ) {
+        c.set( k & 1 ? box.max[ 0 ] : box.min[ 0 ], k & 2 ? box.max[ 1 ] : box.min[ 1 ], k & 4 ? box.max[ 2 ] : box.min[ 2 ] );
+        if ( off ) c.add( off );
+        c.applyMatrix4( v.root.matrixWorld ).project( cam );
+        if ( c.z > 1 ) { pbox.left = Infinity; break; } // a corner behind the eye: no box (zoomed into the part)
+        const x = C.left + ( c.x + 1 ) / 2 * C.width, y = C.top + ( 1 - c.y ) / 2 * C.height;
+        pbox.left = Math.min( pbox.left, x ); pbox.right = Math.max( pbox.right, x ); pbox.top = Math.min( pbox.top, y ); pbox.bottom = Math.max( pbox.bottom, y );
+      }
+    }
+    const names = ( v.labelBoxes ? v.labelBoxes() : [] ).map( ( r ) => ( { left: C.left + r.l, right: C.left + r.r, top: C.top + r.t, bottom: C.top + r.b } ) );
+    const soft = keep.concat( names ); // the panels and the names
+    if ( pbox.left < Infinity ) keep.push( pbox );
+    keep.push( ...names );
+    this.partBox = pbox.left < Infinity ? pbox : null;
     const hits = ( x, y, w, h, r ) => ! ( x + w / 2 + EDGE <= r.left || x - w / 2 - EDGE >= r.right || y + h / 2 + EDGE <= r.top || y - h / 2 - EDGE >= r.bottom );
-    const settle = ( x, y, w, h ) => {
+    const settle = ( x, y, w, h, list = keep ) => {
       // inside the free area, then out of every box to keep clear of: the nearest place clear of
       // all of them that is reached by stepping out of one box after another (three steps at most;
       // none: the first way out, as before)
       x = Math.min( Math.max( x, free.l + EDGE + w / 2 ), Math.max( free.l + EDGE + w / 2, free.r - EDGE - w / 2 ) );
       y = Math.min( Math.max( y, free.t + EDGE + h / 2 ), Math.max( free.t + EDGE + h / 2, free.b - EDGE - h / 2 ) );
-      const clear = ( p ) => keep.every( ( r ) => ! hits( p[ 0 ], p[ 1 ], w, h, r ) );
-      if ( clear( [ x, y ] ) ) return [ x, y ];
+      const clear = ( p ) => list.every( ( r ) => ! hits( p[ 0 ], p[ 1 ], w, h, r ) );
+      if ( clear( [ x, y ] ) ) return [ x, y, true ];
       const inside = ( [ a, b ] ) => a - w / 2 >= C.left && a + w / 2 <= C.right && b - h / 2 >= C.top && b + h / 2 <= C.bottom;
       const far = ( p ) => Math.hypot( p[ 0 ] - x, p[ 1 ] - y );
       let front = [ [ x, y ] ], best = null, first = null;
       for ( let step = 0; step < 3 && front.length; step ++ ) {
         const next = [];
         for ( const [ px, py ] of front ) {
-          for ( const r of keep ) {
+          for ( const r of list ) {
             if ( ! hits( px, py, w, h, r ) ) continue;
             for ( const p of [ [ r.left - EDGE - w / 2, py ], [ r.right + EDGE + w / 2, py ], [ px, r.top - EDGE - h / 2 ], [ px, r.bottom + EDGE + h / 2 ] ] ) if ( inside( p ) ) next.push( p );
           }
@@ -230,9 +256,16 @@ export class RailArrows {
         for ( const p of next ) if ( clear( p ) && ( ! best || far( p ) < far( best ) ) ) { best = p; break; }
         front = next.slice( 0, 24 );
       }
-      return best || first || [ x, y ];
+      return best ? [ best[ 0 ], best[ 1 ], true ] : first || [ x, y ];
     };
-    const geo = [], writes = [];
+    // clear of everything if it can be; else clear of the panels and the names (and of the other button)
+    const spot = ( x, y, more ) => {
+      const a = settle( x, y, SIZE, SIZE, more ? keep.concat( more ) : keep );
+      if ( a[ 2 ] ) return a;
+      const b = settle( x, y, SIZE, SIZE, more ? soft.concat( more ) : soft );
+      return b[ 2 ] ? b : a;
+    };
+    const geo = [], writes = [], others = [];
     // the part's place before any slide (the rails start there)
     const origin = here.clone();
     st.s.forEach( ( x, k ) => { if ( x > 0 && rails[ k ] ) origin.addScaledVector( rails[ k ].dir.clone().transformDirection( v.root.matrixWorld ), - x ); } );
@@ -256,9 +289,15 @@ export class RailArrows {
       // not on top of the part's middle: at least a button's width from it along the rail
       let x = pa.x, y = pa.y;
       if ( Math.hypot( x - p0.x, y - p0.y ) < SIZE ) { x = p0.x + ex * SIZE; y = p0.y + ey * SIZE; }
-      [ x, y ] = settle( x, y, SIZE, SIZE );
+      // on the part's box: out along the move line (from the part's middle) to just past it
+      if ( this.partBox && hits( x, y, SIZE, SIZE, pbox ) ) {
+        const m = SIZE / 2 + EDGE + 1, kx = ex > 0 ? ( pbox.right + m - p0.x ) / ex : ex < 0 ? ( pbox.left - m - p0.x ) / ex : Infinity,
+          ky = ey > 0 ? ( pbox.bottom + m - p0.y ) / ey : ey < 0 ? ( pbox.top - m - p0.y ) / ey : Infinity, k = Math.max( 0, Math.min( kx, ky ) );
+        x = p0.x + ex * k; y = p0.y + ey * k;
+      }
+      [ x, y ] = spot( x, y, others );
       // the next button keeps clear of this one
-      keep.push( { left: x - SIZE / 2, right: x + SIZE / 2, top: y - SIZE / 2, bottom: y + SIZE / 2 } );
+      others.push( { left: x - SIZE / 2, right: x + SIZE / 2, top: y - SIZE / 2, bottom: y + SIZE / 2 } );
       const tf = `translate(${ ( x - L.left - SIZE / 2 ).toFixed( 1 ) }px, ${ ( y - L.top - SIZE / 2 ).toFixed( 1 ) }px)`;
       const rot = `rotate(${ ( Math.atan2( ey, ex ) * 180 / Math.PI ).toFixed( 1 ) }deg)`;
       // at the end of its rail the arrow is fainter, and named for what a tap does there
@@ -292,9 +331,14 @@ export class RailArrows {
       const mid = ( ( free.l + free.r ) / 2 - g.x ) * px + ( ( free.t + free.b ) / 2 - g.y ) * py >= 0 ? 1 : - 1;
       let best = null;
       for ( const side of this._side ? [ this._side, - this._side ] : [ mid, - mid ] ) {
-        const ix = g.x + side * px * BESIDE, iy = g.y + side * py * BESIDE, [ x, y ] = settle( ix, iy, SIZE, SIZE ), off = Math.hypot( x - ix, y - iy );
+        const ix = g.x + side * px * BESIDE, iy = g.y + side * py * BESIDE, [ x, y, ok ] = spot( ix, iy, others ), off = Math.hypot( x - ix, y - iy ) + ( ok ? 0 : 1e4 );
         if ( ! best || off < best.off - SWAP ) best = { x, y, off, side };
         if ( best.off < 1 ) break;
+      }
+      // both sides pushed far (against the part, a name or a panel): just past the arrow along the rail, when that is nearer
+      if ( best.off > SIZE ) {
+        const ix = g.x + g.ex * BESIDE, iy = g.y + g.ey * BESIDE, [ x, y, ok ] = spot( ix, iy, others ), off = Math.hypot( x - g.x, y - g.y ) - BESIDE + ( ok ? 0 : 1e4 );
+        if ( off < best.off - SWAP ) best = { x, y, off, side: best.side };
       }
       this._side = best.side;
       boxes.push( { l: best.x - C.left - SIZE / 2, t: best.y - C.top - SIZE / 2, r: best.x - C.left + SIZE / 2, b: best.y - C.top + SIZE / 2 } );

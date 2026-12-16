@@ -6,7 +6,7 @@
 // are replaced by: nothing passes through the selected part and nothing is left inside another.
 import { Vector3 } from 'three';
 import { RULES } from './spread.js';
-import { asideWhole } from './apart_cases.js';
+import { asideWhole, railButtonsClear } from './apart_cases.js';
 
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 async function until( ready, limit = 8000 ) {
@@ -125,6 +125,8 @@ export async function runCases( app, { check, stage, out } ) {
     // the general rule of the skull's cases: on the straight way from home no part passes through the selected one
     reset();
     await asideWhole( app, { check, out, wait } );
+    reset();
+    await railButtonsClear( app, { check, out, wait, ids: [ 'vertebra_t8', 'vertebra_l3', 'atlas', 'sacrum' ] } );
   } finally {
     reset();
     viewer.spreadOnSelect = keep.spreadOnSelect;
