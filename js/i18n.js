@@ -303,7 +303,7 @@ const SECTION_TEXT = {
   dash_card_review: {"vi": "Ôn phần này", "en": "Review this part"},
   exam_over: {"vi": "Hết giờ · quá {time}", "en": "Time is up · {time} over"},
   exam_over_note: {"vi": "Đã hết giờ. Bạn vẫn có thể làm tiếp; các câu trả lời sau giờ sẽ được đánh dấu.", "en": "Time is up. You can keep going; answers given after the time are marked."},
-  exam_no_card: {"vi": "Trong khi làm bài, bạn vẫn xoay, di chuyển, phóng to và tách rời được mô hình, nhưng không chọn được phần nào. Thẻ thông tin mở lại khi bạn làm xong.", "en": "While you answer, you can still turn, move, zoom and spread the model, but you can't select a part. Cards open again once you finish."},
+  exam_no_card: {"vi": "Trong khi làm bài, bạn vẫn xoay, di chuyển, phóng to và tách rời được mô hình, nhưng không chọn được phần nào.", "en": "While you answer, you can still turn, move, zoom and spread the model, but you can't select a part."},
   exam_time_up_late: {"vi": "Hết giờ. {n} câu được trả lời sau giờ.", "en": "Time ran out. {n} answers were given after the time."},
   exam_in_time: {"vi": "Trong giờ: đúng {right} / {n} câu", "en": "Within the time: {right} of {n} right"},
   exam_late: {"vi": "Trả lời sau giờ", "en": "Answered after the time"},

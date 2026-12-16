@@ -149,7 +149,8 @@ class ReviewFeature {
     document.addEventListener( 'pointerdown', userInput, true );
     document.addEventListener( 'keydown', userInput, true );
     this.viewer.on( 'select', ( part ) => this.picked( part ) );
-    this.card.addTab( 'questions', 'tab_questions', ( panel, context ) => this.renderTab( panel, context ) );
+    // (no Questions tab on the part card since 2026-12-16, his word: questions are asked only in the
+    // Review panel, where the model is locked; renderTab/drawTab are kept unused for now)
     document.addEventListener( 'visibilitychange', () => { if ( document.visibilityState === 'visible' ) this.refreshDot(); } );
     // the model keeps the free 2/3 beside (or above) the panel: its size and place set the insets
     if ( typeof ResizeObserver === 'function' ) {
@@ -211,7 +212,7 @@ class ReviewFeature {
   // part left): the panel back in front. The review's own selections never move anything.
   picked( part ) {
     if ( ! this.open || this.owning ) return;
-    if ( part ) { if ( performance.now() - this.userAt < 2500 ) this.cardFront(); }
+    if ( part ) { if ( performance.now() - this.userAt < 2500 ) this.pickTarget(); }
     else if ( this.cardIsFront ) this.reviewFront();
   }
   // main.js asks this before any part she picks (a tap on the model, a row of the parts list), also
@@ -219,7 +220,7 @@ class ReviewFeature {
   beforePartPick() {
     if ( ! this.open ) return;
     this.userAt = performance.now();
-    queueMicrotask( () => { if ( this.open && this.viewer.selected ) this.cardFront(); } );
+    queueMicrotask( () => { if ( this.open && this.viewer.selected ) this.pickTarget(); } );
   }
   // a mock exam or a quiz is running (not its result page): no part card may open, so an answer
   // cannot be looked up (his word 2026-12-16, "block them")
@@ -240,6 +241,23 @@ class ReviewFeature {
     if ( on === document.body.classList.contains( 'rv-locked' ) ) return;
     document.body.classList.toggle( 'rv-locked', on );
     if ( on ) this.app.setPartsOpen?.( false );
+  }
+  // a part she taps (or picks from the list) with the panel open opens no card (his word 2026-12-16):
+  // it becomes the target of the part tests (Practice: study this part, test this part, the
+  // quizzes' scope); its card opens when she closes the panel
+  pickTarget() {
+    if ( ! this.open || this.locked() ) return;
+    const id = this.viewer.selected;
+    const f = id && this.engine ? focusOf( this.engine, this.cardId( { part: id } ) ) : null;
+    if ( ! f ) return;
+    this.tappedPart = id;
+    if ( this.saved.focus !== f ) { this.saved.focus = f; this.writeSettings(); }
+    if ( this.seq || this.result || this.areview || ! this.body.querySelector( '.dash' ) ) return;
+    this.renderStart();
+    const pick = document.getElementById( 'part-pick' );
+    pick?.closest( 'section' )?.scrollIntoView( { block: 'start', behavior: 'auto' } );
+    const line = document.getElementById( 'part-counts' );
+    if ( line ) { line.classList.add( 'rv-flash' ); setTimeout( () => line.classList.remove( 'rv-flash' ), 900 ); }
   }
   cardFront() {
     if ( ! this.open ) return;
@@ -406,6 +424,7 @@ class ReviewFeature {
   openPanel() {
     if ( ! this.runner ) return;
     this.open = true;
+    this.tappedPart = null;
     this.cardIsFront = false;
     document.body.classList.remove( 'rv-card-front' );
     this.model.save();
@@ -436,8 +455,12 @@ class ReviewFeature {
     this.shownView = null;
     this.button.setAttribute( 'aria-expanded', 'false' );
     this.unmark();
-    // hidden parts, the spread, the camera and the selection as they were
+    // hidden parts, the spread, the camera and the selection as they were; a part she tapped while
+    // the panel was open is selected after it, so its card opens now
     this.model.restore();
+    const tapped = this.tappedPart;
+    this.tappedPart = null;
+    if ( tapped && this.viewer.parts.has( tapped ) && this.viewer.selected !== tapped ) this.host.selectPart( tapped );
     this.host.layout?.( true, false );
     this.syncPartButton();
     clearTimeout( this.storageTimer );

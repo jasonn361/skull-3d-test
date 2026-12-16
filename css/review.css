@@ -285,3 +285,6 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 #review-panel [tabindex="-1"]:focus { outline: none; }
 /* questions running: the parts list is put away (picking from it is refused too) */
 body.rv-locked #parts-tab, body.rv-locked #parts-drawer { visibility: hidden; }
+/* the Practice target line, just changed by a tap on the model */
+.rv-flash { animation: rv-flash 0.9s ease-out; }
+@keyframes rv-flash { from { background: rgba(120, 160, 230, 0.35); } to { background: transparent; } }
