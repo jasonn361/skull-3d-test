@@ -1967,8 +1967,18 @@ let hintTimer = 0;
 function showHint() {
   const h = $( 'hint' );
   if ( SELFTEST ) { h.hidden = true; return; }
+  // 2026-12-16 (his ask): right under the view buttons (Front, Back, ... Below), where it is seen,
+  // not in the corner among the toasts
+  placeHint( h );
   h.hidden = false;
-  hintTimer = setTimeout( hideHint, 5000 );
+  hintTimer = setTimeout( hideHint, 6000 );
+}
+function placeHint( h ) {
+  const v = $( 'views' ), r = v && v.getClientRects().length ? v.getBoundingClientRect() : null;
+  if ( ! r ) { h.classList.remove( 'under-views' ); return; }
+  h.classList.add( 'under-views' );
+  h.style.setProperty( '--hint-top', Math.round( r.bottom + 10 ) + 'px' );
+  h.style.setProperty( '--hint-x', Math.round( r.left + r.width / 2 ) + 'px' );
 }
 function hideHint() {
   clearTimeout( hintTimer );

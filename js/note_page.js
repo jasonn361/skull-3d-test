@@ -1069,12 +1069,27 @@ class NotePage {
         // the patches of this level must be in before the picture is drawn (they are read once per level)
         try { await app.landmarks?.regions?.loadLevel?.( app.viewer.level ); } catch ( e ) { /* drawn without them */ }
         // a label page of several parts (the label chooser's group): label_group.js plans and draws it
-        const label = o.group ? await planGroup( app, o.group, sheet, o.labelSheet || 0 ) : planFigures( app, this.part, sheet, o.labelSheet || 0 );
-        const view = label && currentView( app );
-        const still = label && ( label.v === 3 ? paintGroup( app, label, sheet ) : paintFigures( app, label, sheet, this.part.id ) );
-        if ( ! still ) return false;
+        const plan = async ( i ) => {
+          const label = o.group ? await planGroup( app, o.group, sheet, i ) : planFigures( app, this.part, sheet, i );
+          const view = label && currentView( app );
+          const still = label && ( label.v === 3 ? paintGroup( app, label, sheet ) : paintFigures( app, label, sheet, this.part.id ) );
+          return still ? { label, view, still } : null;
+        };
+        const first = await plan( o.labelSheet || 0 );
+        if ( ! first ) return false;
+        const { label, view, still } = first;
         this.still = still;
         bg = { kind: 'view', view, model: modelVersion( app ), label };
+        // 2026-12-16 (his ask): every page of figures is made at once, so the book scrolls on through
+        // them (no "Next figures" button); they are stored right after this page (see keepNew)
+        this.moreSheets = [];
+        if ( label.v >= 2 && ! ( o.labelSheet > 0 ) ) {
+          for ( let i = 1; i < ( label.of | 0 ) && i < 12; i ++ ) {
+            let more = null;
+            try { more = await plan( i ); } catch ( e ) { more = null; }
+            if ( more ) this.moreSheets.push( more );
+          }
+        }
         background = { kind: 'img', url: still.url };
       } else if ( kind === 'view' ) {
         const still = takeStill( app );
@@ -1183,7 +1198,26 @@ class NotePage {
     this.listen();
     this.modal( true );
     this.root.focus( { preventScroll: true } );
+    if ( this.isNew ) this.keepNew();
     return true;
+  }
+  // 2026-12-16 (his ask): a new page is stored as soon as it opens, so leaving it untouched (back to
+  // the 3D view, the book, the menu) keeps it; a label page's other pages of figures are stored
+  // right after it (same place in the order, later stamps)
+  keepNew() {
+    const notes = this.notes, hlc = notes.stamp();
+    this.page.created = hlc;
+    this.changed = true; // its thumbnail is made at the close
+    this.nowStored( hlc, notes.writeMarks( this.page, [] ) );
+    for ( const m of this.moreSheets || [] ) {
+      const id = 'page:' + notes.dev + '-' + Math.floor( Date.now() ) + '-' + Math.random().toString( 36 ).slice( 2, 8 ).padEnd( 6, '0' );
+      const page = { id, part: this.page.part, sec: this.page.sec, name: { ...this.page.name }, tags: [], created: notes.stamp(),
+        bg: { kind: 'view', view: m.view, model: this.page.bg.model, label: m.label }, sheet: { ...this.page.sheet } };
+      if ( typeof this.page.order === 'number' ) page.order = this.page.order;
+      notes.writeMarks( page, [] ).then( () => notes.writeStill( id, { w: m.still.w, h: m.still.h, model: page.bg.model, jpeg: dataUrlBytes( m.still.url ) } ) )
+        .then( () => { if ( ! this.closed ) this.refreshGo(); this.o.onChange?.(); } ).catch( () => {} );
+    }
+    this.moreSheets = null;
   }
 
   // a modal dialog: everything behind it is inert (no focus, no taps, out of the reading order);
@@ -1409,9 +1443,9 @@ class NotePage {
     const act = ( id, key, fn ) => { const b = button( 'np-pill-btn' ); b.id = id; b.textContent = t( key ); b.addEventListener( 'click', fn ); return b; };
     if ( this.shape ) seg( el( 'span', null, fill( t( 'shape_hint' ), { name: t( SHAPE_KEYS[ this.shape ] ) } ) ), act( 'np-shape-cancel', 'shape_cancel', () => this.cancelShape() ) );
     if ( this.label ) {
-      const L = this.label, more = L.v >= 2 && L.sheet + 1 < L.of && typeof this.o.labelNext === 'function';
-      seg( el( 'span', null, fill( t( L.tier === 'names' ? 'label_sub_names' : 'label_sub' ), { n: L.pins.length } ) ), act( 'np-answers', this.answers ? 'label_hide' : 'label_show', () => this.setAnswers( ! this.answers ) ),
-        ...( more ? [ act( 'np-label-next', 'label_next', () => this.nextFigures() ) ] : [] ) );
+      // 2026-12-16 (his ask): no "Next figures" button: the pages of figures follow in the book
+      const L = this.label;
+      seg( el( 'span', null, fill( t( L.tier === 'names' ? 'label_sub_names' : 'label_sub' ), { n: L.pins.length } ) ), act( 'np-answers', this.answers ? 'label_hide' : 'label_show', () => this.setAnswers( ! this.answers ) ) );
     }
     const ts = this.ink ? this.ink.tapeStats() : { n: 0, open: 0 };
     if ( ts.n ) {

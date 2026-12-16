@@ -416,6 +416,9 @@ html.t-wait [data-t] { visibility: hidden; }
 #notice .line { display: block; }
 /* the hint goes above a notice shown at the same time */
 #hint:has(~ #notice:not([hidden])) { bottom: calc(var(--toast-b, 60px) + 76px); }
+/* 2026-12-16 (his ask): the first hint sits under the view buttons, larger */
+#hint.under-views { top: var(--hint-top); bottom: auto; left: var(--hint-x); font-size: 16px; font-weight: 600; padding: 12px 20px; }
+#hint.under-views:has(~ #notice:not([hidden])) { bottom: auto; }
 #notice.has-action { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 16px; }
 #notice.has-action button { background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
 .loading {

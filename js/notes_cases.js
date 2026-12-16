@@ -147,13 +147,13 @@ export async function runCases( app, { check, stage, out } ) {
     escape();
     test( 'Escape closes the chooser and leaves the card open', ! $( 'note-bg-menu' ) && viewer.selected === partA && ! $( 'card' ).hidden, { menu: !! $( 'note-bg-menu' ), sel: viewer.selected, hidden: $( 'card' ).hidden } );
 
-    // ---- a page that is never drawn on leaves nothing ----
+    // ---- a new page is kept even if it is never drawn on (his ask 2026-12-16) ----
     const before = notes.list().pages.length;
     let page = await feature.openPageOf( feature.box.part, { bg: 'lined' } );
     const canvases = () => [ ...document.querySelectorAll( 'canvas' ) ].filter( ( c ) => c.isConnected && ! c.hidden && c.offsetParent !== null ).map( ( c ) => c.id );
     test( 'a note page opens over the whole app', !! page && openPage() === page && !! $( 'note-page' ) && document.documentElement.classList.contains( 'np-open' ) );
     test( 'the 3D view is hidden while the page is open: only the two drawing canvases show', $( 'view' ).hidden === true && canvases().sort().join() === 'np-ink,np-live', canvases() );
-    test( 'the new page is not stored and cannot be shared yet', page && page.stored === false && $( 'np-share' ).disabled === true && notes.list().pages.length === before );
+    test( 'the new page is stored as it opens and can be shared', page && page.stored === true && $( 'np-share' ).disabled === false && notes.list().pages.length === before + 1 );
     const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ];
     test( 'the tools: pen, highlighter, eraser, select, tape, text, add, undo, redo; each at least 44 px',
       tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,text,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
@@ -165,7 +165,7 @@ export async function runCases( app, { check, stage, out } ) {
     escape();
     await until( () => ! openPage() );
     await frames( 2 );
-    test( 'Escape closes the page; the empty page left nothing behind', ! $( 'note-page' ) && notes.list().pages.length === before && ! document.querySelector( '.note-thumb' ) );
+    test( 'Escape closes the page; the untouched page is kept', ! $( 'note-page' ) && notes.list().pages.length === before + 1 );
     test( 'the 3D view is back, the drawing canvases are gone', $( 'view' ).hidden === false && ! $( 'np-ink' )?.isConnected && ! $( 'np-live' )?.isConnected && ! document.documentElement.classList.contains( 'np-open' ) );
     test( 'the card is still open on the same part after the page', viewer.selected === partA && card.active === 'notes', { sel: viewer.selected, tab: card.active } );
 
@@ -173,9 +173,9 @@ export async function runCases( app, { check, stage, out } ) {
     page = await feature.openPageOf( feature.box.part, { bg: 'grid' } );
     draw( page, [ [ 100, 120 ], [ 180, 150 ], [ 260, 130 ], [ 340, 170 ] ] );
     await frames( 3 );
-    await until( () => notes.list().pages.length === before + 1 );
+    await until( () => notes.list().pages.length === before + 2 );
     const id = page.page.id;
-    test( 'the first stroke stores the page', page.stored === true && notes.list().pages.some( ( h ) => h.id === id ) && $( 'np-share' ).disabled === false );
+    test( 'the page with a stroke is stored', page.stored === true && notes.list().pages.some( ( h ) => h.id === id ) && $( 'np-share' ).disabled === false );
     test( 'the page id has the agreed shape', /^page:[0-9a-z]+-\d{12,14}-[0-9a-z]{6}$/.test( id ), id );
     test( 'undo is offered after a stroke', $( 'np-bar' ).querySelector( '[data-tool="undo"]' ).disabled === false );
     // the strips
@@ -488,11 +488,11 @@ export async function runCases( app, { check, stage, out } ) {
         test( 'the field is hers to type in: text can be chosen in it, and it is the ink\'s no longer', !! ta0 && getComputedStyle( ta0 ).pointerEvents === 'auto' && [ 'text', 'auto' ].includes( getComputedStyle( ta0 ).userSelect || getComputedStyle( ta0 ).webkitUserSelect ) );
         tap( np, [ 600, 900 ] );
         await settle();
-        test( 'a tap outside ends it; an empty box on a new page leaves nothing behind', np.edit === null && np.boxes.size === 0 && np.stored === false && notes.list().pages.length === pagesBefore && ! document.querySelector( '.np-box-edit' ) );
+        test( 'a tap outside ends it; an empty box leaves no box (the new page itself is kept)', np.edit === null && np.boxes.size === 0 && np.stored === true && notes.list().pages.length === pagesBefore + 1 && ! document.querySelector( '.np-box-edit' ) );
         tap( np, [ 200, 300 ] );
         type( np, 'a' );
         await settle();
-        test( 'her first letter stores the page and the box', np.stored === true && np.boxes.size === 1 && ( await shown( np.page.id ) ).length === 1 );
+        test( 'her first letter stores the box', np.stored === true && np.boxes.size === 1 && ( await shown( np.page.id ) ).length === 1 );
         const npId = np.page.id;
         await np.close();
         await settle();

@@ -14,6 +14,9 @@ import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMa
 // normals kept as float32 to 0.00001) need three's meshopt decoder; it is fetched only when a model needs it.
 // If it cannot start, the viewer takes the plain twin of the file instead (Viewer.meshoptOff).
 let meshoptDecoder = null;
+
+// the glide after a flick (see the controls' 'end'): speeds in screen px per ms, times in ms
+const GLIDE = { tau: 260, tauZoom: 200, start: 0.25, stop: 0.02, max: 4, lastMs: 60, windowMs: 100, minTravel: 12 };
 const MESHOPT_URL = new URL( '../vendor/three/addons/libs/meshopt_' + ( new URLSearchParams( location.search ).get( 'models' ) === 'broken' ? 'missing' : 'decoder' ) + '.module.js', import.meta.url ).href; // ?models=broken: a missing file, to test the fallback
 function glbNeedsMeshopt( buffer ) {
   try {
@@ -354,6 +357,33 @@ export class Viewer {
       const f = controls[ n ].bind( controls );
       controls[ n ] = ( a ) => f( this.flipped ? - a : a );
     }
+    // Momentum (his ask 2026-12-16: "preserved momentum ... with viewport interactions"): a flick
+    // of the model goes on turning (or moving, or zooming) after the fingers let go and slows to a
+    // stop, as a flicked page does on the iPad. What the fingers asked of the controls in their
+    // last tenth of a second gives the speed (only the moves of fingers: keys, the wheel, flights
+    // and the self-test are not logged); _stepGlide() feeds that speed back, falling away by
+    // e^(-t/GLIDE.tau), until it is below a third of a pixel a frame. It then ends by itself, so
+    // the view still comes to rest and stops drawing (the 2026-12-08.92 battery fix). A finger on
+    // the model, a flight or a tap stops it at once.
+    this._glide = null;
+    this._flick = { log: [], dist: 0 };
+    const logged = ( n, k, get ) => {
+      const f = controls[ n ].bind( controls );
+      controls[ n ] = ( ...a ) => {
+        if ( controls._pointers.length && ! this._ownUpdate ) {
+          const v = get( ...a ), F = this._flick, t = performance.now();
+          F.log.push( { t, n: controls._pointers.length, k, v } );
+          F.dist += Math.abs( this._glidePx( k, v ) );
+          while ( F.log.length > 64 ) F.log.shift();
+        }
+        return f( ...a );
+      };
+    };
+    logged( '_rotateLeft', 'l', ( a ) => a );
+    logged( '_rotateUp', 'u', ( a ) => a );
+    logged( '_pan', 'p', ( x, y ) => [ x, y ] );
+    logged( '_dollyIn', 'z', ( s ) => Math.log( s ) );
+    logged( '_dollyOut', 'z', ( s ) => - Math.log( s ) );
     // The user takes the camera when a gesture really moves it (a 'change' between the controls'
     // start and end that the viewer did not cause itself): a flight in progress stops and the
     // framing markers go. A gesture that moves nothing changes nothing, so a tap during a flight
@@ -379,6 +409,8 @@ export class Viewer {
     } );
     controls.addEventListener( 'start', () => {
       gesture = true;
+      this._glide = null; // a finger on the model catches a glide
+      this._flick = { log: [], dist: 0 };
       // after a rest the controls still hold the damping of the last sharp frame (worked out from
       // the long time before it): the first move of a drag turns as at 60 frames a second
       if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
@@ -387,6 +419,8 @@ export class Viewer {
     } );
     controls.addEventListener( 'end', () => {
       gesture = false;
+      this._glide = this._flickOf();
+      if ( this._glide ) this.requestRender( true );
       if ( this._held ) this._held.end = performance.now();
       // she moved the view sideways (the target moved): the view stays where she put it, the
       // pivot no longer pulls it back to the selected part (until another part is selected)
@@ -1328,6 +1362,7 @@ export class Viewer {
       const id = this.pick( x, y );
       return id && ( resolve?.( x, y, id ) ?? id );
     };
+    this._glide = null;
     if ( pen ) return pick();
     const h = this._held;
     if ( ! h || ! h.end || performance.now() - h.end > 100 ) return pick();
@@ -2633,6 +2668,62 @@ export class Viewer {
     return ( this._moving || this._restTimer ) ? this.lowRatio : this.highRatio;
   }
 
+  // a logged move in screen pixels (about): a turn by its finger travel, a zoom as a pinch of two
+  // fingers 300 px apart
+  _glidePx( k, v ) {
+    const h = this.controls.domElement.clientHeight || 1;
+    if ( k === 'p' ) return Math.hypot( v[ 0 ], v[ 1 ] );
+    if ( k === 'z' ) return v * 300;
+    return v * h / ( 2 * Math.PI );
+  }
+  // the speed of the fingers as they let go (per ms), or null: no flick (they stopped first, a
+  // tap, too slow)
+  _flickOf() {
+    const F = this._flick, log = F.log, now = performance.now();
+    this._flick = { log: [], dist: 0 };
+    if ( this.testing || log.length < 2 || F.dist < GLIDE.minTravel ) return null;
+    const last = log[ log.length - 1 ];
+    // a slow page (an old iPad drawing at 15 frames a second) gets its moves further apart: the
+    // limits grow with the time between the last moves
+    const ts = [ ...new Set( log.map( ( e ) => e.t ) ) ].slice( - 4 );
+    const gap = ts.length > 1 ? ( ts[ ts.length - 1 ] - ts[ 0 ] ) / ( ts.length - 1 ) : 16;
+    if ( now - last.t > Math.max( GLIDE.lastMs, 1.5 * gap ) ) return null;
+    // the moves since the fingers last changed (two to one finger), in the last window
+    const win = Math.max( GLIDE.windowMs, 2.5 * gap );
+    let i = log.length - 1;
+    while ( i > 0 && log[ i - 1 ].n === last.n && last.t - log[ i - 1 ].t <= win ) i --;
+    if ( log.length - i < 2 ) return null;
+    const g = { l: 0, u: 0, px: 0, py: 0, z: 0 };
+    // the first move of the window is the step into it: left out
+    for ( let j = i + 1; j < log.length; j ++ ) {
+      const e = log[ j ];
+      if ( e.t === log[ i ].t ) continue;
+      if ( e.k === 'p' ) { g.px += e.v[ 0 ]; g.py += e.v[ 1 ]; } else g[ e.k ] += e.v;
+    }
+    const dt = Math.max( 16, last.t - log[ i ].t );
+    for ( const k in g ) g[ k ] /= dt;
+    const speed = this._glideSpeed( g );
+    if ( speed < GLIDE.start ) return null;
+    if ( speed > GLIDE.max ) for ( const k in g ) g[ k ] *= GLIDE.max / speed;
+    return g;
+  }
+  _glideSpeed( g ) {
+    return Math.max( Math.hypot( this._glidePx( 'l', g.l ), this._glidePx( 'u', g.u ) ), Math.hypot( g.px, g.py ), Math.abs( this._glidePx( 'z', g.z ) ) );
+  }
+  // one frame of the glide: what the speed covers in dt as it falls away; false once it is over
+  _stepGlide( dt ) {
+    const g = this._glide, c = this.controls;
+    const k = Math.exp( - dt / GLIDE.tau ), m = GLIDE.tau * ( 1 - k );
+    const kz = Math.exp( - dt / GLIDE.tauZoom ), mz = GLIDE.tauZoom * ( 1 - kz );
+    if ( g.l ) c._rotateLeft( g.l * m );
+    if ( g.u ) c._rotateUp( g.u * m );
+    if ( g.px || g.py ) c._pan( g.px * m, g.py * m );
+    if ( g.z ) c._dollyIn( Math.exp( g.z * mz ) );
+    g.l *= k; g.u *= k; g.px *= k; g.py *= k; g.z *= kz;
+    if ( this._glideSpeed( g ) < GLIDE.stop ) this._glide = null;
+    return true;
+  }
+
   requestRender( moving = false ) {
     if ( moving ) this._moving = true;
     if ( this.testing || this._raf ) return;
@@ -2666,8 +2757,11 @@ export class Viewer {
     let again = false;
     let moving = this._moving;
     this._moving = false;
-    if ( this.tween ) { again = this._stepTween( now ) || again; moving = true; }
-    else if ( this.controls.update() ) { again = true; moving = true; }
+    if ( this.tween ) { this._glide = null; again = this._stepTween( now ) || again; moving = true; }
+    else {
+      if ( this._glide && this._stepGlide( dt ) ) { again = true; moving = true; }
+      if ( this.controls.update() ) { again = true; moving = true; }
+    }
     if ( ! this.tween && this._stepPivot( dt ) ) { again = true; moving = true; }
     if ( this._stepOffset( now ) ) { again = true; moving = true; }
     if ( this._ap.anim ) { again = this._stepApart( now ) || again; moving = true; }

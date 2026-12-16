@@ -21,6 +21,9 @@ export const K = {
   RDP_PX: 0.5, PRESS_ADD: 0.08, MAX_SAMPLES: 20000, MAX_STROKES: 6000, UNDO_MAX: 100,
   TENTATIVE_MS: 150, PALM_MS: 300, PALM_PX: 80, ERASER_PX: 10, HL_ALPHA: 0.35,
   PAPER: '#fbfaf6', RULE: '#c8d0dc', RULE_STEP: 32, RULE_TOP: 96, MAX_PIXELS: 3500000, ZOOM_MAX: 4,
+  // the glide after a finger flick (his ask 2026-12-16): px per ms; the speed falls by GLIDE_DECAY each
+  // ms (0.998: the iPad's own page scrolling); only a move within GLIDE_LAST ms of letting go counts
+  GLIDE_DECAY: 0.998, GLIDE_START: 0.2, GLIDE_STOP: 0.02, GLIDE_MAX: 6, GLIDE_LAST: 60, GLIDE_WIN: 100,
 };
 const TAU = Math.PI * 2;
 const MAXN = K.MAX_SAMPLES + 16;
@@ -229,6 +232,7 @@ export class Ink {
     this.view = { s: 1, ox: 0, oy: 0 }; this.base = { s: 1, ox: 0, oy: 0 };
     this.aw = 1; this.ah = 1; this.fit = 1; this.ratio = 1; this.rl = 0; this.rt = 0;
     this.room = { top: 0, bottom: 0 }; this.pull = 0; this.pullTimer = 0; this.wheelAt = -1e9; this.wheelArm = false;
+    this.glide = null; this.vel = null; this.caught = null;   // the glide after a flick (see _flick)
     this.cx = null; this.lx = null; this.dead = false;
     this.redrawDue = false; this.cssDirty = false; this.raf = 0; this.wheelTimer = 0; this.stall = 0;
     this.eraseBox = null; this.circle = null;
@@ -258,6 +262,7 @@ export class Ink {
     h.appendChild(v.bg); h.appendChild(v.ink); h.appendChild(v.live);
     const on = (t, ev, fn, opt) => { t.addEventListener(ev, fn, opt); (this.off = this.off || []).push(() => t.removeEventListener(ev, fn, opt)); };
     const wrap = fn => e => { try { fn.call(this, e); } catch (err) { this.diag.errors++; this.lastError = String(err && err.stack || err); } };
+    this._makeBar(on, wrap);
     this._h = {
       pointerdown: wrap(this._down), pointermove: wrap(this._move), pointerup: wrap(this._up),
       pointercancel: wrap(this._cancel), lostpointercapture: wrap(this._lost),
@@ -325,6 +330,7 @@ export class Ink {
     const cxs = this.aw ? ((this.aw / 2 - ov.ox) / ov.s) : 0, cys = ((this.ah / 2 - ov.oy) / ov.s);
     const m = this._measure();
     if (!m.changed) return;
+    this._glideEnd(false);
     // a size change ends her stroke (3.4); the same pointer's next move starts a new one
     this.endStroke('resize');
     const rel = ov.s / oldFit;
@@ -340,10 +346,12 @@ export class Ink {
   release() {
     if (this.dead) return;
     this.endStroke('release');
+    this.glide = null;
     this.dead = true;
     if (this.raf) { (window.cancelAnimationFrame || clearTimeout)(this.raf); this.raf = 0; }
     clearTimeout(this.wheelTimer); clearTimeout(this.pullTimer); this.pull = 0;
     for (const f of this.off || []) f();
+    if (this.sb && this.sb.bar.parentNode) this.sb.bar.parentNode.removeChild(this.sb.bar);
     if (this.ro) this.ro.disconnect();
     const v = shared();
     release1(v.ink); release1(v.live);
@@ -413,9 +421,9 @@ export class Ink {
     if (t.colour != null) this.sel[k].c = t.colour;
     if (t.width != null) this.sel[k].w = t.width;
   }
-  setFinger(on, byHand) { this.finger = !!on; this.fingerHand = !!on && !!byHand; }     // an open stroke is not changed by it (3.2)
+  setFinger(on, byHand) { this.finger = !!on; this.fingerHand = !!on && !!byHand; this._syncBar(); }     // an open stroke is not changed by it (3.2)
   // 2026-12-16 (his ask): a pen turns finger drawing off (not when she turned it on by hand on this page)
-  _penOffFinger() { if (this.finger && !this.fingerHand) { this.finger = false; if (this.o.onFinger) this.o.onFinger(false); } }
+  _penOffFinger() { if (this.finger && !this.fingerHand) { this.finger = false; this._syncBar(); if (this.o.onFinger) this.o.onFinger(false); } }
   setBackground(b) {
     this.bgState = b || { kind: 'blank' };
     this._applyBg();
@@ -500,16 +508,138 @@ export class Ink {
   }
   getView() { return { scale: this.view.s, ox: this.view.ox, oy: this.view.oy, fit: this.fit, max: this.fit * K.ZOOM_MAX, ratio: this.ratio }; }
   zoomAt(factor, ax, ay) {            // ax, ay in area coordinates
+    this._glideEnd(false);
     const v = this.view, s0 = v.s;
     v.s = s0 * factor; this._clamp(v);
     const k = v.s / s0;
     v.ox = ax - (ax - v.ox) * k; v.oy = ay - (ay - v.oy) * k;
     this._clamp(v); this.cssDirty = true; this._sched();
   }
-  panBy(dx, dy) { this.view.ox += dx; this.view.oy += dy; this._clamp(this.view); this.cssDirty = true; this._sched(); }
-  fitView() { this.view = { s: this.fit, ox: 0, oy: 0 }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }
+  panBy(dx, dy) { this._glideEnd(false); this.view.ox += dx; this.view.oy += dy; this._clamp(this.view); this.cssDirty = true; this._sched(); }
+  fitView() { this._glideEnd(false); this.view = { s: this.fit, ox: 0, oy: 0 }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }
   settleView() { this.redrawDue = true; this._sched(); }   // ask for the full redraw after a script-driven move
-  setView(v) { this.view = { s: v.scale, ox: v.ox, oy: v.oy }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }   // a view of getView() again
+  setView(v) { this._glideEnd(false); this.view = { s: v.scale, ox: v.ox, oy: v.oy }; this._clamp(this.view); this.cssDirty = true; this.redrawDue = true; this._sched(); }   // a view of getView() again
+  // ----- the glide (his ask 2026-12-16: "preserved momentum" for the page scroll) -----
+  // A flick of one or two fingers lets the page go on scrolling and slow down, as the iPad's own
+  // pages do. _track() keeps where the view stood at each finger move (a pinch that zooms gives no
+  // glide); _flick() at the fingers' release starts the glide from their last tenth of a second;
+  // _glideFrame() moves the view each frame, and the glide ends at the sheet's end, when it is
+  // slow, or when anything else touches the view (a finger, the pen, the wheel). A glide never
+  // pulls to the next page (as a wheel burst that only reached the end on its way does not); the
+  // full redraw and the settle (the book's turn to a page mostly in view) wait for its end.
+  _track(fresh) {
+    const now = performance.now(), v = this.view;
+    if (fresh || !this.vel) this.vel = [];
+    const a = this.vel;
+    a.push({ t: now, ox: v.ox, oy: v.oy, s: v.s });
+    while (a.length > 2 && now - a[0].t > K.GLIDE_WIN * 1.5) a.shift();
+  }
+  _flick() {
+    const a = this.vel; this.vel = null;
+    if (!a || a.length < 2) return false;
+    const now = performance.now(), last = a[a.length - 1];
+    if (now - last.t > K.GLIDE_LAST) return false;              // the fingers stopped before letting go
+    let i = 0; while (i < a.length - 2 && last.t - a[i].t > K.GLIDE_WIN) i++;
+    const f = a[i], dt = Math.max(16, now - f.t);
+    if (Math.abs(last.s / f.s - 1) > 0.005) return false;       // a pinch that zooms: no glide
+    let vx = (last.ox - f.ox) / dt, vy = (last.oy - f.oy) / dt;
+    const sp = Math.hypot(vx, vy);
+    if (sp < K.GLIDE_START) return false;
+    if (sp > K.GLIDE_MAX) { vx *= K.GLIDE_MAX / sp; vy *= K.GLIDE_MAX / sp; }
+    this.glide = { vx, vy, t: now };
+    this._sched();
+    return true;
+  }
+  _glideFrame() {
+    const g = this.glide, v = this.view, now = performance.now();
+    const dt = Math.min(64, Math.max(0, now - g.t)); g.t = now;
+    const k = Math.pow(K.GLIDE_DECAY, dt), m = (k - 1) / Math.log(K.GLIDE_DECAY);   // the distance the falling speed covers in dt
+    const wx = g.vx * m, wy = g.vy * m, ox = v.ox, oy = v.oy;
+    v.ox += wx; this._clamp(v);
+    this._panY(wy, false);
+    // the sheet's end (or its side) stops the glide that way
+    if (Math.abs(wx) > 0.05 && Math.abs(v.ox - ox) < 0.01) g.vx = 0;
+    if (Math.abs(wy) > 0.05 && Math.abs(v.oy - oy) < 0.01) g.vy = 0;
+    g.vx *= k; g.vy *= k;
+    this.cssDirty = true;
+    if (Math.hypot(g.vx, g.vy) < K.GLIDE_STOP) this._glideEnd(true);
+  }
+  // the glide is over (settle: it ran out by itself, the view is at rest); true if there was one
+  _glideEnd(settle) {
+    if (!this.glide) return false;
+    this.glide = null;
+    this.redrawDue = true; this._sched();
+    if (settle) this._settle();
+    return true;
+  }
+  // ----- the scroll bar (his ask 2026-12-16: "when using draw with finger add a scroll wheel you can
+  // interact with, the scroll with two fingers suck"): while one finger draws, a handle on the right
+  // edge moves the page up and down (a drag of the handle; a tap above or below it: one screen).
+  // It spans the sheet and its room (the page before and the next page of the book), so a drag to
+  // its end reaches the next page, and the book turns to it on letting go as after any scroll.
+  // Its own pointers never reach the drawing (stopped on the bar).
+  _makeBar(on, wrap) {
+    const bar = document.createElement('div'), thumb = document.createElement('div'), grip = document.createElement('div');
+    bar.className = 'ink-scroll'; thumb.className = 'ink-scroll-thumb'; grip.className = 'ink-scroll-grip';
+    bar.setAttribute('aria-hidden', 'true');
+    Object.assign(bar.style, { position: 'absolute', top: '8px', bottom: '8px', right: '0', width: '40px', zIndex: '6', touchAction: 'none', display: 'none' });
+    Object.assign(thumb.style, { position: 'absolute', right: '0', width: '40px', top: '0', height: '44px', display: 'flex', justifyContent: 'flex-end', cursor: 'grab' });
+    Object.assign(grip.style, { width: '10px', margin: '2px 5px', borderRadius: '6px', background: 'rgba(120,136,162,0.92)', boxShadow: '0 0 0 1.5px rgba(255,255,255,0.9), 0 1px 4px rgba(0,0,0,0.35)', transition: 'width 0.12s, background-color 0.12s' });
+    thumb.appendChild(grip); bar.appendChild(thumb);
+    this.host.appendChild(bar);
+    this.sb = { bar, thumb, grip, drag: null, top: 0, h: 44, track: 0 };
+    const stop = e => { e.stopPropagation(); };
+    on(bar, 'pointerdown', wrap(e => {
+      stop(e); e.preventDefault();
+      if (this.st || this.gest) return;
+      this._glideEnd(false);
+      const S = this.sb, r = bar.getBoundingClientRect(), y = e.clientY - r.top;
+      if (y >= S.top && y <= S.top + S.h) {
+        S.drag = { id: e.pointerId, y: e.clientY };
+        try { bar.setPointerCapture(e.pointerId); } catch (x) { /* none */ }
+        grip.style.width = '14px'; grip.style.background = 'rgba(70,110,190,0.95)';
+      } else {   // a tap on the track: a screen toward it
+        this.view.oy += (y < S.top ? 1 : -1) * this.ah * 0.85; this._clamp(this.view);
+        this.cssDirty = true; this.redrawDue = true; this._sched(); this._settle();
+      }
+    }));
+    on(bar, 'pointermove', wrap(e => {
+      stop(e);
+      const S = this.sb, d = S.drag;
+      if (!d || d.id !== e.pointerId) return;
+      const r = this._barRange(), free = S.track - S.h;
+      if (!r || free <= 0) return;
+      this.view.oy -= (e.clientY - d.y) * (r.max - r.min) / free; d.y = e.clientY;
+      this._clamp(this.view); this.cssDirty = true; this._sched();
+    }));
+    const end = wrap(e => {
+      stop(e);
+      const S = this.sb;
+      if (!S.drag || S.drag.id !== e.pointerId) return;
+      S.drag = null; grip.style.width = '10px'; grip.style.background = 'rgba(120,136,162,0.92)';
+      this.redrawDue = true; this._sched(); this._settle();
+    });
+    for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) on(bar, k, end);
+  }
+  // the view's top (oy) at the top of the sheet's room and at its foot; null when all of it fits
+  _barRange() {
+    const shh = this.sheet.h * this.view.s, rt = this.room.top, rb = this.room.bottom;
+    if (shh + rt + rb <= this.ah + 0.5) return null;
+    return { min: this.ah - shh - rb, max: rt };
+  }
+  _syncBar() {
+    const S = this.sb;
+    if (!S) return;
+    const r = this.finger ? this._barRange() : null;
+    S.bar.style.display = r ? '' : 'none';
+    if (!r) return;
+    const track = Math.max(0, this.ah - 16), whole = this.sheet.h * this.view.s + this.room.top + this.room.bottom;
+    const h = Math.min(track, Math.max(44, track * this.ah / whole));
+    const f = clamp((r.max - this.view.oy) / (r.max - r.min), 0, 1);
+    S.track = track; S.h = h; S.top = f * (track - h);
+    S.thumb.style.height = h + 'px';
+    S.thumb.style.transform = 'translateY(' + S.top + 'px)';
+  }
   _applyTransform() {
     const v = shared(), a = this.view, b = this.base;
     const k = a.s / b.s, tx = a.ox - b.ox * k, ty = a.oy - b.oy * k;
@@ -519,6 +649,7 @@ export class Ink {
     v.live.style.transform = mv && (mv.dx || mv.dy) ? 'translate(' + (tx + mv.dx * a.s) + 'px,' + (ty + mv.dy * a.s) + 'px) scale(' + k + ')' : tr;
     v.bg.style.transform = 'translate(' + a.ox + 'px,' + a.oy + 'px) scale(' + a.s + ')';
     this.cssDirty = false;
+    this._syncBar();
     if (this.o.onView) this.o.onView({ s: a.s, ox: a.ox, oy: a.oy, w: this.sheet.w * a.s, h: this.sheet.h * a.s, aw: this.aw, ah: this.ah });
   }
 
@@ -537,10 +668,11 @@ export class Ink {
       if (st && st.kind === 'draw') { this._holdCheck(st); if (st.shape) this._shapeFrame(st); else this._liveFrame(); }
       else if (st && st.kind === 'erase') this._eraseFrame();
       else if (st) this._toolFrame(st);
+      if (this.glide && !this.st && !this.gest) this._glideFrame();
       if (this.cssDirty) this._applyTransform();
-      if (this.redrawDue && !this.st && !this.gest && !this.pdrag && !this.wheelTimer) this.fullRedraw();
+      if (this.redrawDue && !this.st && !this.gest && !this.pdrag && !this.wheelTimer && !this.glide) this.fullRedraw();
     } catch (e) { this.diag.errors++; this.lastError = String(e && e.stack || e); }
-    if (this.st || this.gest || this.redrawDue || this.cssDirty) this._sched();
+    if (this.st || this.gest || this.redrawDue || this.cssDirty || this.glide) this._sched();
   }
 
   // ----- geometry of a finished stroke (3.5), cached per stroke -----
@@ -789,6 +921,8 @@ export class Ink {
   _live() { return [...this.ptr.values()].filter(p => p.type === 'touch' && (p.role === 'free' || p.role === 'draw')); }
 
   _down(e) {
+    // a finger, the pen or the mouse on the page catches a glide (a finger that catches it is no tap)
+    if (this._glideEnd(false) && (e.pointerType || 'mouse') === 'touch') this.caught = e.pointerId;
     if (this._own(e)) return;
     if (this.o.onDown) this.o.onDown(e);
     const t = this._time(e), type = e.pointerType || 'mouse';
@@ -809,7 +943,7 @@ export class Ink {
     if (this.st) { this.diag.lost_up++; this.endStroke('down'); }  // [R3]
     if (this.gest) this._endGesture(true);
     if (type === 'pen' && !this.pencilSeen) {
-      this.pencilSeen = true; this.finger = false;
+      this.pencilSeen = true; this.finger = false; this._syncBar();
       if (this.o.onPencilSeen) this.o.onPencilSeen({ finger: false });
     } else if (type === 'pen') this._penOffFinger();
     if (type === 'pen' && this._anyTouch()) this.diag.touch_at_pen++;
@@ -1030,6 +1164,7 @@ export class Ink {
       rec.role = 'gesture';
       this.gest = { a: rec.id, b: rec.id, mode: 'pan1', solo: true, id: rec.id, lx: rec.x0, ly: rec.y0, v0: { ...this.view } };
       this._setPull(0);
+      this._track(true);
       return this._gestMove(rec);
     }
     if (rec.role === 'draw' && this.st && this.st.pid === rec.id) {
@@ -1041,13 +1176,13 @@ export class Ink {
   }
   _touchEnd(rec, e, t, up) {
     if (this.st && this.st.pid === rec.id) { if (!up) this.diag.cancel++; this.endStroke(up ? 'up' : 'cancel', e, t); }
-    else if (up && rec.role === 'free' && !this.st && t - rec.t0 < K.TAP_MS && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX) {
+    else if (up && rec.role === 'free' && !this.st && this.caught !== rec.id && t - rec.t0 < K.TAP_MS && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX) {
       const [x, y] = this._toSheet(e.clientX, e.clientY); this._peekAt(x, y);   // a finger tap opens or covers a tape
     }
     const g = this.gest;
     if (g && (rec.id === g.a || rec.id === g.b)) {
       const otherId = rec.id === g.a ? g.b : g.a, o = this.ptr.get(otherId);
-      if (g.mode === 'pinch' && o) { g.mode = 'pan1'; g.id = otherId; g.lx = o.cx; g.ly = o.cy; }
+      if (g.mode === 'pinch' && o) { g.mode = 'pan1'; g.id = otherId; g.lx = o.cx; g.ly = o.cy; this._track(true); }
       else this._endGesture(false);
     }
     if (!this._anyTouchLive()) this.palmLock = false;
@@ -1070,6 +1205,7 @@ export class Ink {
     const m = [(a.cx + b.cx) / 2 - this.rl, (a.cy + b.cy) / 2 - this.rt];
     this.gest = { a: a.id, b: b.id, mode: 'pinch', d0: Math.max(1, Math.hypot(dx, dy)), m0: m, v0: { ...this.view } };
     this._setPull(0);
+    this._track(true);
     this._sched();
   }
   _gestMove(rec) {
@@ -1090,18 +1226,21 @@ export class Ink {
       v.ox += rec.cx - g.lx; const dy = rec.cy - g.ly; g.lx = rec.cx; g.ly = rec.cy;
       this._panY(dy, true);
     }
+    this._track(false);
     this.cssDirty = true; this._sched();
   }
   _endGesture(byPen) {
     const g = this.gest; this.gest = null;
+    const pulled = !!this.pull;                                    // a pull lets go to its page: no glide
     this._endPull(!!byPen);
     if (byPen && g) for (const id of [g.a, g.b]) { const p = this.ptr.get(id); if (p) p.role = 'ignored'; }
     this.redrawDue = true; this._sched();
-    if (!byPen) this._settle();
+    if (byPen || pulled || !this._flick()) { this.vel = null; if (!byPen) this._settle(); }
   }
 
   _wheel(e) {
     e.preventDefault();
+    this._glideEnd(false);
     if (this.st) return;
     const r = this.host.getBoundingClientRect(); this.rl = r.left; this.rt = r.top;
     const mul = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.ah : 1;
