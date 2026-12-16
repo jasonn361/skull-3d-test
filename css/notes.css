@@ -327,6 +327,9 @@ button.np-go { cursor: pointer; }
 #note-page.np-text-on .np-box { border-color: rgba(47, 125, 246, 0.5); }
 #note-page.np-text-on #np-area { cursor: text; }
 #note-page .np-box.clash { border-color: #c98a1b; }
+/* 2026-12-16: a sticky note: yellow paper, black words, a soft shadow (the textarea too while typing) */
+.np-box.np-sticky { background-color: #fff1a1; border: 0; border-radius: 3px; box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.18); min-height: 3em; color: #222 !important; }
+#note-page.np-text-on .np-box.np-sticky { outline: 1px dashed rgba(47, 125, 246, 0.6); outline-offset: 2px; }
 .np-box-mark {
   position: absolute; right: 6px; top: -9px; padding: 0 6px; border-radius: 8px; background: #f3d978; color: #4a3a05;
   font-size: 10.5px; line-height: 15px; font-weight: 650; white-space: nowrap;
@@ -533,3 +536,13 @@ html.np-open #hint { display: none; }
 .lg-check span:first-of-type { flex: 1; min-width: 0; }
 .lg-check.lg-node { font-weight: 600; }
 .lg-d1 { padding-left: 30px; } .lg-d2 { padding-left: 50px; } .lg-d3 { padding-left: 70px; }
+/* 2026-12-16: the page's star (a bookmark), and a starred page's name under its picture in My notes */
+.np-star[aria-pressed="true"] { color: #d39b00; }
+.np-star[aria-pressed="true"] svg g { fill: #f5c218; }
+.np-star:disabled { opacity: 0.4; }
+.note-thumb .note-thumb-name { font-size: 11px; line-height: 1.2; padding: 2px 4px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9); color: #1d2533; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+/* a sticky note's paper colours, in its text bar */
+.np-papers { display: flex; gap: 6px; align-items: center; }
+.np-paper { width: 34px; height: 34px; min-width: 34px; min-height: 34px; padding: 0; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.18); }
+.np-paper[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--on-bg, #2f6fdf); }

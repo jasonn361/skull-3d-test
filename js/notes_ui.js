@@ -4,7 +4,7 @@
 // drawing screen is js/note_page.js. Mounted by main.js after the first frame, as a feature.
 import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
-import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
+import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { SECTIONS, homeOf, holds } from './sections.js';
 import { fold } from './tree.js';
@@ -943,6 +943,20 @@ class NotesFeature {
     if ( st.unreadable ) fail.push( t( 'notes_unreadable' ) );
     if ( st.notSaved ) fail.push( t( 'notes_not_saved' ) );
     if ( fail.length ) { const f = el( 'div', 'notes-fail' ); f.append( ...fail.map( ( s ) => el( 'p', null, s ) ) ); out.push( f ); }
+    // 2026-12-16 (his ask: bookmarks): her starred pages first, each one tap from opening
+    const marked = list.pages.filter( ( h ) => ! shownDeleted( h ) && ( h.tags || [] ).includes( BOOKMARK ) ).sort( pageOrder );
+    if ( marked.length ) {
+      const sec = el( 'section', 'my-notes-sec my-notes-marked' );
+      const grid = el( 'div', 'note-thumbs' );
+      for ( const h of marked ) {
+        const b = this.thumbButton( h, 0, () => this.openMarked( h ) );
+        b.setAttribute( 'aria-label', nameOf( h.name ) );
+        b.append( el( 'span', 'note-thumb-name', nameOf( h.name ) ) );
+        grid.append( b );
+      }
+      sec.append( el( 'h3', 'my-notes-section', '★ ' + t( 'my_notes_marked' ) ), grid );
+      out.push( sec );
+    }
     for ( const { tree: tr, groups } of sections ) {
       const here = holds( this.app.section, tr.id );
       const rows = [];
@@ -1055,6 +1069,15 @@ class NotesFeature {
       }
     }
     return box;
+  }
+  // a starred page from My notes: here, its part's card and the page itself; in another region, that
+  // region opens on the part's notes (the page is one tap away there)
+  openMarked( h ) {
+    const sec = h.sec || this.app.section.id;
+    if ( ! holds( this.app.section, sec ) || ! this.viewer.parts.has( h.part ) ) { this.goToPart( h.part, sec ); return; }
+    this.goToPart( h.part, sec );
+    const info = { id: h.part, name: h.name, sec };
+    requestAnimationFrame( () => this.openPageOf( this.box && this.box.part.id === h.part ? this.box.part : info, { pageId: h.id } ) );
   }
   goToPart( id, sectionId ) {
     if ( holds( this.app.section, sectionId ) ) {

@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { Ink, PALETTE, TAPE, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
-import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOrder, pagePlace, okPicView } from './notes_store.js';
+import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOrder, pagePlace, okPicView, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { t, fill, nameOf } from './i18n.js';
 import { notice } from './ui.js';
@@ -27,6 +27,9 @@ export const TEXT_SIZES = [ 18, 22, 28 ];
 const TEXT_KEYS = [ 'text_small', 'text_medium', 'text_large' ];
 const TEXT_SMALL = 14, TEXT_READ = 17; // text under 14 px on the screen: the view comes closer, to 17 px
 const PIC_MIN_W = 80; // a picture is never made narrower (sheet px)
+// a sticky note's papers (note: 1 to 5): yellow, pink, blue, green, orange
+const STICKY = [ null, '#fff1a1', '#ffd3e1', '#cfe8ff', '#d4f5c9', '#ffdcb0' ];
+const STICKY_KEYS = [ null, 'sticky_yellow', 'sticky_pink', 'sticky_blue', 'sticky_green', 'sticky_orange' ];
 const BOX_PAD = { x: 6, y: 4 }, BOX_GRIP_MIN = 60, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
 const BOX_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
 const ruledBg = ( bg ) => !! bg && ( bg.kind === 'lined' || bg.kind === 'grid' );
@@ -82,6 +85,11 @@ export function paintBoxes( c, boxes, ruled, pics ) {
   const at = placeBoxes( list, ( b ) => lines.get( b ).length * boxLine( b.size, ruled ) + 2 * BOX_PAD.y );
   for ( const b of list ) {
     const lh = boxLine( b.size, ruled ), base = boxBase( b.size, lh );
+    if ( b.note ) {   // a sticky note: its yellow paper under the words
+      const h = Math.max( lines.get( b ).length * lh + 2 * BOX_PAD.y, 3 * b.size );
+      c.fillStyle = 'rgba(0,0,0,0.12)'; c.fillRect( b.x + 2, at.get( b ) + 3, b.w, h );
+      c.fillStyle = STICKY[ b.note ] || STICKY[ 1 ]; c.fillRect( b.x, at.get( b ), b.w, h );
+    }
     c.font = '400 ' + b.size + 'px ' + BOX_FONT;
     c.fillStyle = PALETTE.pen.colours[ b.colour ] || PALETTE.pen.colours[ 0 ];
     lines.get( b ).forEach( ( line, i ) => c.fillText( line, b.x + BOX_PAD.x, at.get( b ) + BOX_PAD.y + i * lh + base ) );
@@ -148,6 +156,8 @@ const ICONS = {
   arrow: '<path d="M5 19 19 5"/><path d="M11.5 5H19v7.5"/>',
   ellipse: '<circle cx="12" cy="12" r="7.5"/>',
   box: '<rect x="4.5" y="6" width="15" height="12" rx="1"/>',
+  star: '<path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/>',
+  sticky: '<path d="M5.5 4.5h13v9.5l-4.5 4.5h-8.5z"/><path d="M18.5 14h-4.5v4.5"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/>',
   leader: '<circle cx="6" cy="18" r="2.2" fill="currentColor"/><path d="M7.5 16.5 19 5"/>',
   next: '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
   label: '<rect x="4" y="4.5" width="7" height="15" rx="1.5"/><path d="M14 8h6M14 12h6M14 16h6"/>',
@@ -1318,7 +1328,12 @@ class NotePage {
     nb.setAttribute( 'aria-expanded', 'false' );
     nb.append( icon( 'plus', 20 ), el( 'span', 'np-newpage-word', t( 'np_new' ) ) );
     nb.addEventListener( 'click', () => this.newPage() );
-    head.append( back, place, nb );
+    // 2026-12-16 (his ask: bookmarks): a star marks the page; starred pages lead My notes
+    const star = this.starBtn = button( 'np-icon np-star', t( 'np_bookmark' ) );
+    star.id = 'np-star';
+    star.append( icon( 'star', 22 ) );
+    star.addEventListener( 'click', () => this.toggleBookmark() );
+    head.append( back, place, star, nb );
     // the tool bar: one row
     const tools = this.tools = el( 'div' );
     tools.id = 'np-tools';
@@ -1345,6 +1360,13 @@ class NotePage {
     this.b.add = tool( tools, 'add', 'tool_add', 'add', () => this.toggleAdd() );
     this.b.add.setAttribute( 'aria-haspopup', 'true' );
     this.b.add.setAttribute( 'aria-expanded', 'false' );
+    // 2026-12-16 (his ask: "don't hide critical options inside the 3 dots menu"): "Draw with finger"
+    // is a button of the bar (on a device with touch), pressed while a finger draws
+    if ( ( navigator.maxTouchPoints || 0 ) > 0 ) {
+      const f = this.b.finger = tool( tools, 'finger', 'finger_switch', 'finger', () => this.setFinger( ! this.dev.finger ) );
+      f.id = 'np-finger';
+      f.classList.add( 'np-finger-btn' );
+    }
     tools.append( el( 'span', 'np-sep' ) );
     this.dots = el( 'div' );
     this.dots.id = 'np-dots';
@@ -1394,11 +1416,13 @@ class NotePage {
     if ( i < 0 ) this.index = at + 1;
     this.place.textContent = ! this.stored ? t( 'np_new' ) : fill( t( 'np_place' ), i >= 0 ? { i: i + 1, n: list.length } : { i: at + 1, n: list.length + 1 } );
     this.shareBtn.disabled = ! this.stored;
+    this.syncStar();
   }
 
   syncTools() {
     const ink = this.ink, tool = ink.tool;
     for ( const id of TOOLS ) this.b[ id ].setAttribute( 'aria-pressed', String( tool === id ) );
+    if ( this.b.finger ) this.b.finger.setAttribute( 'aria-pressed', String( !! this.dev.finger ) );
     this.root.classList.toggle( 'np-text-on', tool === 'text' );
     this.b.undo.disabled = ! ink.canUndo();
     this.b.redo.disabled = ! ink.canRedo();
@@ -1728,7 +1752,7 @@ class NotePage {
     this.boxes = new Map();
     for ( const b of r.boxes || [] ) {
       if ( editing && editing.hlc === b.hlc ) { this.boxes.set( b.hlc, editing ); continue; }
-      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, clash: false, el: null } );
+      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, clash: false, el: null } );
     }
     if ( editing && editing.hlc && ! this.boxes.has( editing.hlc ) ) this.boxes.set( editing.hlc, editing );
     this.drawBoxes();
@@ -1737,6 +1761,8 @@ class NotePage {
     const lh = boxLine( b.size, this.ruled );
     e.style.left = b.x + 'px'; e.style.fontSize = b.size + 'px'; e.style.lineHeight = lh + 'px';
     e.style.color = PALETTE.pen.colours[ b.colour ] || PALETTE.pen.colours[ 0 ];
+    e.classList.toggle( 'np-sticky', !! b.note );
+    if ( b.note ) { e.style.width = b.w + 'px'; e.style.backgroundColor = STICKY[ b.note ] || STICKY[ 1 ]; }
   }
   // the page's boxes as elements on the sheet (under the ink, so a highlighter and a tape lie over them)
   drawBoxes() {
@@ -1762,7 +1788,7 @@ class NotePage {
       b.el.classList.toggle( 'clash', !! b.clash );
     }
     const at = placeBoxes( list, ( b ) => ( b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight ) );
-    for ( const b of list ) { b.top = at.get( b ); b.el.style.top = b.top + 'px'; if ( b === editing ) this.edit.ta.style.top = b.top + 'px'; }
+    for ( const b of list ) { b.top = at.get( b ); b.el.style.top = b.top + 'px'; if ( b === editing ) this.edit.ta.style.top = b.top + 'px'; if ( b.note ) b.hh = b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight; }
     if ( this.picSel ) { if ( this.boxes.get( this.picSel.box.hlc ) === this.picSel.box ) this.placePicSel(); else this.unchoosePic(); }
     // the rules under the pictures: drawn again when a picture came, went, moved or changed its size
     const holes = JSON.stringify( picHoles( list ) );
@@ -1801,7 +1827,7 @@ class NotePage {
   // the box takes the new version the store made of it
   adopt( b, rec ) {
     if ( b.hlc ) this.boxes.delete( b.hlc );
-    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic } );
+    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic, note: rec.note } );
     this.boxes.set( b.hlc, b );
     return b;
   }
@@ -1827,8 +1853,37 @@ class NotePage {
     if ( this.stored ) this.makeBox( box );
     this.openEdit( box );
   }
+  // a sticky note: a yellow text box (black words), 220 wide, in the middle of what she sees; typed in at once
+  addSticky() {
+    this.closePopup();
+    const sheet = this.page.sheet, v = this.ink.getView(), size = TEXT_SIZES[ this.dev.text.size ] || TEXT_SIZES[ 1 ];
+    const w = Math.min( 220, sheet.w - 16 );
+    const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
+    const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
+    const y = Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) );
+    const box = { hlc: null, prev: null, x, y, w, text: '', colour: 0, size, note: 1, clash: false, el: null };
+    this.makeBox( box );
+    this.openEdit( box );
+  }
+  get bookmarked() { return ( this.page.tags || [] ).includes( BOOKMARK ); }
+  syncStar() {
+    if ( ! this.starBtn ) return;
+    const on = this.bookmarked;
+    this.starBtn.setAttribute( 'aria-pressed', String( on ) );
+    this.starBtn.title = t( on ? 'np_bookmarked' : 'np_bookmark' );
+    this.starBtn.disabled = ! this.stored || !! this.headless || !! this.o.retired;
+  }
+  toggleBookmark() {
+    if ( ! this.stored || this.headless ) return;
+    const tags = ( this.page.tags || [] ).filter( ( x ) => x !== BOOKMARK );
+    if ( ! this.bookmarked ) tags.push( BOOKMARK );
+    this.page.tags = tags;
+    this.syncStar();
+    this.notes.setTags( this.page.id, tags ).then( () => this.o.onChange?.() );
+    notice( () => t( this.bookmarked ? 'np_bookmarked' : 'np_unbookmarked' ), 2500 );
+  }
   makeBox( b ) {
-    const r = this.boxStored( this.notes.addBox( this.page, { x: b.x, y: b.y, w: b.w, text: '', colour: b.colour, size: b.size } ) );
+    const r = this.boxStored( this.notes.addBox( this.page, { x: b.x, y: b.y, w: b.w, text: '', colour: b.colour, size: b.size, note: b.note ? 1 : undefined } ) );
     this.adopt( b, r.box );
   }
   openEdit( b ) {
@@ -2078,7 +2133,29 @@ class NotePage {
     del.id = 'np-text-del';
     del.append( icon( 'trash', 18 ), el( 'span', null, t( 'sel_delete' ) ) );
     del.addEventListener( 'click', () => this.deleteEdit() );
-    bar.append( this.sizeGroup( 'np-text-sizes' ), el( 'span', 'np-sep' ), del );
+    bar.append( this.sizeGroup( 'np-text-sizes' ), el( 'span', 'np-sep' ) );
+    // a sticky note: its paper's colour (five)
+    const e = this.edit;
+    if ( e && e.box.note ) {
+      const g = el( 'div', 'np-papers' );
+      g.id = 'np-papers';
+      g.setAttribute( 'role', 'group' );
+      g.setAttribute( 'aria-label', t( 'sticky_colour' ) );
+      for ( let k = 1; k < STICKY.length; k ++ ) {
+        const b = button( 'np-paper', t( STICKY_KEYS[ k ] ) );
+        b.dataset.note = String( k );
+        b.style.background = STICKY[ k ];
+        b.setAttribute( 'aria-pressed', String( e.box.note === k ) );
+        b.addEventListener( 'click', () => {
+          if ( this.edit !== e || e.box.note === k ) return;
+          this.changeEdit( { note: k } );
+          for ( const x of g.children ) x.setAttribute( 'aria-pressed', String( x.dataset.note === String( k ) ) );
+        } );
+        g.append( b );
+      }
+      bar.append( g, el( 'span', 'np-sep' ) );
+    }
+    bar.append( del );
     this.keepFocus( bar );
     this.wrap.append( bar );
   }
@@ -2814,18 +2891,8 @@ class NotePage {
     menu.id = 'np-menu';
     menu.setAttribute( 'role', 'menu' );
     const row = ( key, ico, fn, cls ) => this.menuRow( menu, key, ico, fn, cls );
-    // the switch shows its word; only on a device with touch
-    if ( ( navigator.maxTouchPoints || 0 ) > 0 ) {
-      const f = row( 'finger_switch', 'finger', () => { const on = ! this.dev.finger; this.setFinger( on, true ); f.setAttribute( 'aria-pressed', String( on ) ); f.setAttribute( 'aria-checked', String( on ) ); }, 'np-finger' );
-      f.id = 'np-finger';
-      f.setAttribute( 'role', 'menuitemcheckbox' );
-      f.setAttribute( 'aria-pressed', String( !! this.dev.finger ) );
-      f.setAttribute( 'aria-checked', String( !! this.dev.finger ) );
-      const sw = el( 'span', 'switch' );
-      sw.setAttribute( 'aria-hidden', 'true' );
-      f.append( sw );
-    }
-    row( 'np_new', 'plus', () => this.newPage() ).id = 'np-menu-new';
+    // 2026-12-16 (his ask): the menu holds the extras only; "Draw with finger" is on the bar and a
+    // new page is the bar's "New page" (and Add's)
     row( 'np_help', 'help', () => this.openHelp() );
     const bg = this.page.bg || {};
     if ( bg.kind === 'view' && bg.view && bg.view.section === this.app.section.id && ! this.o.retired ) {
@@ -2863,6 +2930,8 @@ class NotePage {
       fr.id = 'np-add-photo';
       if ( full ) fr.setAttribute( 'aria-disabled', 'true' );
     }
+    // 2026-12-16 (his ask: more note tools): a sticky note in the middle of what she sees
+    if ( ! this.o.retired ) this.menuRow( menu, 'add_sticky', 'sticky', () => this.addSticky() ).id = 'np-add-sticky';
     this.menuRow( menu, 'add_leader', 'leader', () => this.startShape( 'leader' ) ).dataset.shape = 'leader';
     const shapes = el( 'div', 'np-shapes' );
     shapes.setAttribute( 'role', 'group' );
@@ -3383,7 +3452,11 @@ export async function picImages( notes, boxes ) {
 // the places of a page's pictures (sheet px), where the rules are not drawn
 export function picHoles( boxes ) {
   const out = [];
-  for ( const b of boxes ) if ( b && b.hlc && b.pic ) { const y = b.top ?? b.y; out.push( [ b.x, y, b.x + b.w, y + b.w * b.pic.ar ] ); }
+  for ( const b of boxes ) {
+    if ( b && b.hlc && b.pic ) { const y = b.top ?? b.y; out.push( [ b.x, y, b.x + b.w, y + b.w * b.pic.ar ] ); }
+    // a sticky note's paper hides the rules under it
+    else if ( b && b.hlc && b.note && b.text && b.text.trim() ) { const y = b.top ?? b.y; out.push( [ b.x, y, b.x + b.w, y + ( b.hh || 3 * b.size ) ] ); }
+  }
   return out;
 }
 const dropImages = ( m ) => { for ( const img of m.values() ) { const u = img.dataset.url || img.src; img.removeAttribute( 'src' ); try { URL.revokeObjectURL( u ); } catch ( e ) { /* gone */ } } };
