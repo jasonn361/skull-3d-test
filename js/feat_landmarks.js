@@ -7,7 +7,8 @@ import { LandmarkCurves } from './curves.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 
 // the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
-const FAMILIES = [ 'zones', 'surfaces', 'crown_thirds', 'root_thirds', 'points' ];
+// (brief 14: the surface anatomy families come after the surfaces; an entry may have no region yet, its card is still listed)
+const FAMILIES = [ 'zones', 'surfaces', 'cusps', 'ridges', 'fossae', 'grooves', 'spaces', 'crown_thirds', 'root_thirds', 'points' ];
 
 function element( tag, className, text ) {
   const node = document.createElement( tag );
@@ -522,6 +523,14 @@ class LandmarkFeature {
     }
     // a drawn opening (spec 2.3): the model has no hole there, the ring only marks the place
     if ( entry.card.drawn ) card.append( element( 'p', 'landmark-description landmark-drawn', t( 'landmark_drawn' ) ) );
+    // how the model shows it (tooth surface anatomy): not coloured yet, not on this model, or a place only marked
+    const painted = this.regions.byId.has( entry.id );
+    const onModel = [ 'later', 'absent', 'placed' ].includes( entry.card.on_model ) ? entry.card.on_model : null;
+    if ( onModel && ( onModel === 'placed' ) === painted ) {
+      const line = element( 'p', 'landmark-description landmark-onmodel muted', t( 'landmark_onmodel_' + onModel ) );
+      line.dataset.onModel = onModel;
+      card.append( line );
+    }
     // what the landmark is comes first (the leading tip goes after it); a fact a sentence
     // already says is not printed again as a bullet
     const said = new Set();
@@ -563,9 +572,12 @@ class LandmarkFeature {
     if ( facts.length ) card.append( this.factList( facts ) );
     if ( sites.length ) card.append( this.attachmentGroups( sites ) );
     const solo = this.solo && this.active === entry.id;
-    const show = action( t( solo ? 'show_all_landmarks' : 'show_on_model' ), 'landmark-action landmark-show', () => this.showOnModel( entry.id ) );
-    show.setAttribute( 'aria-pressed', String( solo ) );
-    card.append( show );
+    // "Show on model" only for a landmark that has a region to show
+    if ( entry.region !== false ) {
+      const show = action( t( solo ? 'show_all_landmarks' : 'show_on_model' ), 'landmark-action landmark-show', () => this.showOnModel( entry.id ) );
+      show.setAttribute( 'aria-pressed', String( solo ) );
+      card.append( show );
+    }
     if ( this.card.tabs.has( 'questions' ) ) {
       card.append( action( t( 'questions_on_this' ), 'landmark-action landmark-questions', () => this.card.showTab( 'questions' ) ) );
     }

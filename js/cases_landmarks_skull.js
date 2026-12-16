@@ -101,6 +101,14 @@ export async function runCases( app, { check, stage, out } ) {
     const limit = app.manifest.levels[ level ].triangles;
     for ( const entry of entries ) {
       const packed = data.marks?.[ entry.id ]?.[ level ];
+      if ( entry.region === 'line' ) {   // a drawn landmark: lines of points (six numbers each) and a half width, no triangles
+        const lists = packed ? ( packed.l || packed.d ) : null;
+        const fine = packed && packed.w > 0 && Array.isArray( lists ) && lists.length > 0 && ! packed.t && ! ( packed.l && packed.d )
+          && lists.every( ( flat ) => flat.length >= 6 && flat.length % 6 === 0 && flat.every( Number.isFinite ) );
+        if ( ! fine ) empty.push( entry.id + '@' + level + ' (drawn)' );
+        continue;
+      }
+      if ( packed?.l || packed?.d ) { empty.push( entry.id + '@' + level + ' (lines without region: line)' ); continue; }
       const tris = packed ? decodeRuns( packed.t ) : [];
       const inside = packed ? decodeBytes( packed.g ).some( ( value ) => value < 0 ) : false;
       if ( ! tris.length || ! inside || tris[ tris.length - 1 ] >= limit ) empty.push( entry.id + '@' + level );

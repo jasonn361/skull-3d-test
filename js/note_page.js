@@ -285,7 +285,7 @@ function labelSamples( app, id, c ) {
     }
   }
   // no piece of it shows: its name spots, then its pin, for a point (a tiny patch)
-  if ( ! out.samples.length && out.point ) {
+  if ( ! out.samples.length && ( out.point || ( cut && cut.ribbon ) ) ) {   // (or a drawn landmark: a ribbon, no pieces of the bone)
     for ( const s of rec.spots || [] ) {
       const P = s.at.clone().applyMatrix4( mesh.matrixWorld ), N = s.normal.clone().applyMatrix3( nm ).normalize();
       if ( look( P, N ) < LABEL_FACING ) continue;

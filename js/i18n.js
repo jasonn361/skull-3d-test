@@ -96,6 +96,16 @@ const SECTION_TEXT = {
   lmgroup_crown_thirds: {"vi": "Phần ba thân răng", "en": "Crown thirds"},
   lmgroup_root_thirds: {"vi": "Phần ba chân răng", "en": "Root thirds"},
   lmgroup_points: {"vi": "Điểm", "en": "Points"},
+  // tooth surface anatomy (brief 14, 2026-12-15): five more headings and the line that says how the model shows a landmark;
+  // the vi texts are drafts for the Vietnamese reader
+  lmgroup_cusps: {"vi": "Múi", "en": "Cusps"},
+  lmgroup_ridges: {"vi": "Gờ", "en": "Ridges"},
+  lmgroup_fossae: {"vi": "Trũng và hố", "en": "Fossae and pits"},
+  lmgroup_grooves: {"vi": "Rãnh", "en": "Grooves"},
+  lmgroup_spaces: {"vi": "Khoang tiếp cận và góc", "en": "Embrasures and angles"},
+  landmark_onmodel_later: {"vi": "Mốc này chưa được tô màu trên mô hình.", "en": "This landmark is not coloured on the model yet."},
+  landmark_onmodel_absent: {"vi": "Mô hình này không thể hiện chi tiết này.", "en": "This model does not show this detail."},
+  landmark_onmodel_placed: {"vi": "Mô hình không tạc rõ chi tiết này; vùng tô màu chỉ đánh dấu vị trí của nó.", "en": "The model does not sculpt this detail clearly; the coloured area only marks its place."},
   show_landmarks: {"vi": "Hiện mốc", "en": "Show landmarks"},
   landmark_none: {"vi": "Xương này chưa có mốc nào được đặt tên.", "en": "This bone has no named landmarks yet."},
   landmark_none_core: {"vi": "Xương này không có mốc cốt lõi; chọn Đầy đủ để xem các mốc mở rộng.", "en": "This bone has no core landmarks; choose Full detail to see the extra ones."},

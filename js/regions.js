@@ -137,6 +137,77 @@ export function decodeRuns( runs ) {
   return out;
 }
 
+// A drawn landmark (a groove, a ridge crest, a pit: thinner than the mesh can paint). Its record of a
+// level holds l: lines, each a flat list x, y, z, nx, ny, nz ... of points on that level's surface, and
+// w: the half width in mm. Each line becomes a ribbon of triangles just above the surface, a line of one
+// dot (d: a centre and its rim) a fan; the value g runs from - w on the middle line to + m on the rim, so the regions'
+// own shader cuts the edge at w, smooths it and inks it like any region.
+export const RIBBON_LIFT = 0.00006;
+export function ribbonOf( packed ) {
+  const w = ( packed.w || 0.3 ) / 1000, m = Math.max( w * 0.6, 0.0001 ), out = w + m;
+  const P = [], N = [], G = [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), ab = new THREE.Vector3(), ac = new THREE.Vector3();
+  const tri = ( pa, pb, pc, ga, gb, gc, n ) => {
+    a.copy( pa ); b.copy( pb ); c.copy( pc );
+    const flip = ab.subVectors( b, a ).cross( ac.subVectors( c, a ) ).dot( n ) < 0;   // every triangle faces out
+    const list = flip ? [ [ a, ga ], [ c, gc ], [ b, gb ] ] : [ [ a, ga ], [ b, gb ], [ c, gc ] ];
+    for ( const [ q, g ] of list ) { P.push( q.x, q.y, q.z ); N.push( n.x, n.y, n.z ); G.push( g ); }
+  };
+  // a fan round a point: from angle a0 to a1 in the plane of n, the angle 0 along the unit vector x
+  const fan = ( at, n, x, a0, a1, steps ) => {
+    const y = new THREE.Vector3().crossVectors( n, x ).normalize();
+    let last = null;
+    for ( let k = 0; k <= steps; k++ ) {
+      const t = a0 + ( a1 - a0 ) * k / steps;
+      const q = at.clone().addScaledVector( x, Math.cos( t ) * out ).addScaledVector( y, Math.sin( t ) * out );
+      if ( last ) tri( at, last, q, - w, m, m, n );
+      last = q;
+    }
+  };
+  // a dot: its centre, then the points of its rim on the surface (at 1.6 w, as the generator's DOT_OUT)
+  for ( const flat of packed.d || [] ) {
+    const q = [];
+    for ( let i = 0; i + 5 < flat.length; i += 6 ) {
+      const n = new THREE.Vector3( flat[ i + 3 ], flat[ i + 4 ], flat[ i + 5 ] ).normalize();
+      q.push( { n, at: new THREE.Vector3( flat[ i ], flat[ i + 1 ], flat[ i + 2 ] ).addScaledVector( n, RIBBON_LIFT ) } );
+    }
+    for ( let k = 1; k < q.length; k++ ) tri( q[ 0 ].at, q[ k ].at, q[ k === q.length - 1 ? 1 : k + 1 ].at, - w, m, m, q[ 0 ].n );
+  }
+  for ( const flat of packed.l || [] ) {
+    const pts = [];
+    for ( let i = 0; i + 5 < flat.length; i += 6 ) {
+      const n = new THREE.Vector3( flat[ i + 3 ], flat[ i + 4 ], flat[ i + 5 ] ).normalize();
+      pts.push( { n, at: new THREE.Vector3( flat[ i ], flat[ i + 1 ], flat[ i + 2 ] ).addScaledVector( n, RIBBON_LIFT ) } );
+    }
+    if ( ! pts.length ) continue;
+    if ( pts.length === 1 ) {
+      const n = pts[ 0 ].n;
+      const x = new THREE.Vector3( 1, 0, 0 ).cross( n ).lengthSq() > 0.01 ? new THREE.Vector3( 1, 0, 0 ).cross( n ).normalize() : new THREE.Vector3( 0, 1, 0 ).cross( n ).normalize();
+      fan( pts[ 0 ].at, n, x, 0, Math.PI * 2, 14 );
+      continue;
+    }
+    // the side of each point: across the line, in the surface
+    const dir = new THREE.Vector3();
+    pts.forEach( ( q, i ) => {
+      dir.subVectors( pts[ Math.min( i + 1, pts.length - 1 ) ].at, pts[ Math.max( i - 1, 0 ) ].at );
+      q.t = dir.clone().addScaledVector( q.n, - dir.dot( q.n ) ).normalize();
+      q.s = new THREE.Vector3().crossVectors( q.n, q.t ).normalize();
+      q.l = q.at.clone().addScaledVector( q.s, out );
+      q.r = q.at.clone().addScaledVector( q.s, - out );
+    } );
+    for ( let i = 0; i + 1 < pts.length; i++ ) {
+      const p = pts[ i ], q = pts[ i + 1 ];
+      tri( p.l, p.at, q.at, m, - w, - w, p.n ); tri( p.l, q.at, q.l, m, - w, m, q.n );
+      tri( p.at, p.r, q.r, - w, m, m, p.n ); tri( p.at, q.r, q.at, - w, m, - w, q.n );
+    }
+    // round ends
+    const first = pts[ 0 ], last = pts[ pts.length - 1 ];
+    fan( first.at, first.n, first.s, 0, Math.PI, 6 );
+    fan( last.at, last.n, last.s, Math.PI, Math.PI * 2, 6 );
+  }
+  return { P: Float32Array.from( P ), N: Float32Array.from( N ), G: Float32Array.from( G ), count: G.length };
+}
+
 export function decodeBytes( text ) {
   const raw = atob( text );
   const out = new Int8Array( raw.length );
@@ -272,6 +343,7 @@ export class LandmarkRegions {
   _cutNow( record, level, geometry ) {
     const packed = record.mark[ level ];
     if ( ! packed ) return null;
+    if ( packed.l || packed.d ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), ribbon: ribbonOf( packed ) };
     const index = geometry.index;
     const count = Math.floor( ( index ? index.count : geometry.getAttribute( 'position' ).count ) / 3 );
     const tris = decodeRuns( packed.t ).filter( ( t ) => t < count );
@@ -314,9 +386,9 @@ export class LandmarkRegions {
     let total = 0;
     for ( const record of shown ) {
       const cut = this._cut( record, viewer.level, geometry );
-      if ( ! cut?.tris.length ) continue;
+      if ( ! cut || ! ( cut.tris.length || cut.ribbon?.count ) ) continue;
       cuts.set( record.id, cut );
-      total += cut.corners.length;
+      total += cut.ribbon ? cut.ribbon.count : cut.corners.length;
     }
     if ( ! total ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
@@ -330,6 +402,14 @@ export class LandmarkRegions {
       colour.set( this.display.colours?.get( record.id ) || record.colour );
       index.set( record.id, n );
       starts.set( record.id, o );
+      // a drawn landmark: its own triangles (a ribbon on the surface), not the bone's
+      for ( let i = 0; cut.ribbon && i < cut.ribbon.count; i++, o++ ) {
+        P.set( cut.ribbon.P.subarray( i * 3, i * 3 + 3 ), o * 3 );
+        N.set( cut.ribbon.N.subarray( i * 3, i * 3 + 3 ), o * 3 );
+        C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
+        G[ o ] = cut.ribbon.G[ i ];
+        M[ o * 2 ] = n; M[ o * 2 + 1 ] = record.extra ? 1 : 0;
+      }
       for ( let i = 0; i < cut.corners.length; i++, o++ ) {
         const v = cut.corners[ i ];
         P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v );
@@ -446,7 +526,8 @@ export class LandmarkRegions {
     const id = o.index.has( this.display.selected ) ? this.display.selected : null;
     geometry.clearGroups();
     if ( id !== null ) {
-      const from = o.starts.get( id ), length = o.cuts.get( id ).corners.length;
+      const own = o.cuts.get( id );
+      const from = o.starts.get( id ), length = own.ribbon ? own.ribbon.count : own.corners.length;
       if ( from > 0 ) geometry.addGroup( 0, from, 0 );
       if ( from + length < total ) geometry.addGroup( from + length, total - from - length, 0 );
       geometry.addGroup( from, length, 0 );
