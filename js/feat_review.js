@@ -248,7 +248,8 @@ class ReviewFeature {
   pickTarget() {
     if ( ! this.open || this.locked() ) return;
     const id = this.viewer.selected;
-    const f = id && this.engine ? focusOf( this.engine, this.cardId( { part: id } ) ) : null;
+    // the part's own item, else its card's, else its group's (L5 is asked with the lumbar vertebrae)
+    const f = id && this.engine ? focusOf( this.engine, this.cardId( { part: id } ) ) || focusOf( this.engine, this.content?.cardForPart( id, this.card.groups )?.id ) || focusOf( this.engine, this.card.groups?.get?.( id ) ) : null;
     if ( ! f ) return;
     this.tappedPart = id;
     if ( this.saved.focus !== f ) { this.saved.focus = f; this.writeSettings(); }

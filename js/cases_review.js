@@ -606,6 +606,9 @@ async function namedHighlight( app, f, { check, stage, out } ) {
     f.showCurrent();
     await until( () => ! v.tween, 3000 );
     await until( () => lm.relationPaint && lm.relationPaint.review && lm.relationPaint.ids.includes( entry.id ) && ! v.tween, 3000 );
+    // the panel's question flies to the landmark after the bone's own framing: let it land
+    await wait( 200 );
+    await until( () => ! v.tween, 3000 );
     await wait( 60 );
     n ++;
     const rp = lm.relationPaint;
@@ -877,10 +880,11 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     const s1 = inFront( f );
     res.target1 = { s1, focus: f.saved.focus, pick: document.getElementById( 'part-pick' )?.value };
     check( 'target: a part she picks with the panel open opens no card; the panel stays in front', s1.panel && ! s1.card && ! document.body.classList.contains( 'rv-card-front' ) && f.open, JSON.stringify( res.target1 ) );
-    check( 'target: it becomes the Practice target (the picker shows it, the part tools are on)', f.saved.focus === 'bone:' + RV.sel && document.getElementById( 'part-pick' )?.value === 'bone:' + RV.sel && ! document.getElementById( 'part-study' )?.disabled && ! document.getElementById( 'part-test' )?.disabled, JSON.stringify( res.target1 ) );
+    const focusA = f.saved.focus;
+    check( 'target: it becomes the Practice target (the picker shows it, the part tools are on)', /^bone:/.test( focusA || '' ) && document.getElementById( 'part-pick' )?.value === focusA && ! document.getElementById( 'part-study' )?.disabled && ! document.getElementById( 'part-test' )?.disabled, JSON.stringify( res.target1 ) );
     await herPick( app, pB );
     await wait( 60 );
-    check( 'target: another part picked replaces the target', f.saved.focus === 'bone:' + RV.bone && document.getElementById( 'part-pick' )?.value === 'bone:' + RV.bone && inFront( f ).panel && ! inFront( f ).card, f.saved.focus );
+    check( 'target: another part picked replaces the target', /^bone:/.test( f.saved.focus || '' ) && f.saved.focus !== focusA && document.getElementById( 'part-pick' )?.value === f.saved.focus && inFront( f ).panel && ! inFront( f ).card, f.saved.focus );
     f.close();
     await until( () => vis( document.getElementById( 'card' ) ), 2000 );
     check( 'target: closing the panel opens the card of the part picked last', ! f.open && app.viewer.selected === pB && vis( document.getElementById( 'card' ) ) && getComputedStyle( document.getElementById( 'card' ) ).visibility !== 'hidden', app.viewer.selected );
@@ -911,7 +915,7 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     await wait( 30 );
     await herPick( app, pA );
     await wait( 60 );
-    check( 'exam: on the result page (handed in) the lock is off: a picked part becomes the target, no card', ! document.body.classList.contains( 'rv-locked' ) && f.saved.focus === 'bone:' + RV.sel && inFront( f ).panel && ! inFront( f ).card && !! document.getElementById( 'exam-result' ) );
+    check( 'exam: on the result page (handed in) the lock is off: a picked part becomes the target, no card', ! document.body.classList.contains( 'rv-locked' ) && f.saved.focus === focusA && inFront( f ).panel && ! inFront( f ).card && !! document.getElementById( 'exam-result' ) );
     f.finishExam( false );
     await wait( 30 );
     f.close();
