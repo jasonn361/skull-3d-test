@@ -303,6 +303,7 @@ const SECTION_TEXT = {
   dash_card_review: {"vi": "Ôn phần này", "en": "Review this part"},
   exam_over: {"vi": "Hết giờ · quá {time}", "en": "Time is up · {time} over"},
   exam_over_note: {"vi": "Đã hết giờ. Bạn vẫn có thể làm tiếp; các câu trả lời sau giờ sẽ được đánh dấu.", "en": "Time is up. You can keep going; answers given after the time are marked."},
+  exam_no_card: {"vi": "Trong khi làm bài, thẻ thông tin của các phần không mở được. Thẻ mở lại khi bạn nộp bài.", "en": "Part cards stay closed while you take the test. They open again once you hand it in."},
   exam_time_up_late: {"vi": "Hết giờ. {n} câu được trả lời sau giờ.", "en": "Time ran out. {n} answers were given after the time."},
   exam_in_time: {"vi": "Trong giờ: đúng {right} / {n} câu", "en": "Within the time: {right} of {n} right"},
   exam_late: {"vi": "Trả lời sau giờ", "en": "Answered after the time"},

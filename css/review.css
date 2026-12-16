@@ -278,3 +278,5 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 .card-back-review { border-color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .card-back-review.over { color: #F07A6A; }
 :root[data-theme="light"] .card-back-review.over { color: #B83A2B; }
+/* the notice that part cards stay shut during a test: calm, not the red of "time is up" */
+.rv-no-card { background: rgba(120, 160, 230, 0.14); border-color: rgba(120, 160, 230, 0.55); }

@@ -221,8 +221,12 @@ class ReviewFeature {
     this.userAt = performance.now();
     queueMicrotask( () => { if ( this.open && this.viewer.selected ) this.cardFront(); } );
   }
+  // a mock exam or a quiz is running (not its result page): no part card may open, so an answer
+  // cannot be looked up (his word 2026-12-16, "block them")
+  examRunning() { return !! ( this.open && this.exam && this.seq && this.seq.src === 'exam' ); }
   cardFront() {
     if ( ! this.open ) return;
+    if ( this.examRunning() ) { this.cardBlocked(); return; }
     if ( ! this.cardIsFront ) {
       this.cardIsFront = true;
       document.body.classList.add( 'rv-card-front' );
@@ -234,6 +238,29 @@ class ReviewFeature {
       this.host.layout?.( true, true );
     }
     this.syncPartButton();
+  }
+  // a part she picked during a test: the card stays shut, the question's model comes back as it
+  // was (her pick may have changed the selection), and a short notice says why (it goes after 5 s)
+  cardBlocked() {
+    const view = this.seq ? this.seq.current() : null;
+    if ( view ) {
+      const tap = this.pendingTap;
+      this.mark( view );
+      this.pendingTap = tap;
+      this.claimTaps( !! tap );
+    }
+    let p = document.getElementById( 'exam-no-card' );
+    if ( ! p ) {
+      const head = this.body.querySelector( '.rv-exam-head' );
+      if ( ! head ) return;
+      p = el( 'p', 'rv-over rv-no-card' );
+      p.id = 'exam-no-card';
+      p.setAttribute( 'role', 'status' );
+      p.textContent = t( 'exam_no_card' );
+      head.after( p );
+    }
+    clearTimeout( this.noCardTimer );
+    this.noCardTimer = setTimeout( () => document.getElementById( 'exam-no-card' )?.remove(), 5000 );
   }
   reviewFront() {
     if ( ! this.open || ! this.cardIsFront ) return;

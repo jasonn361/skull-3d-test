@@ -948,21 +948,27 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     await wait( 30 );
     await answerAll( f, 6 );
     check( 'front: the review\'s own selections keep the panel in front', ! document.body.classList.contains( 'rv-card-front' ) && inFront( f ).panel );
-    // during a timed mock exam: the card in front, the clock still running and shown on its pill;
-    // back, the same question waits
+    // during a timed mock exam: a part she picks opens no card (his word 2026-12-16, "block them"):
+    // the panel stays in front with a short notice in her language, the clock runs on, the same
+    // question waits; after Hand in, cards open again
     f.backToDash();
     click( document.getElementById( 'exam-start' ) );
     await until( () => f.exam && f.seq && f.seq.current(), 3000 );
     const qBefore = f.seq.current().index;
-    const exBefore = { exam: !! f.exam, src: f.seq && f.seq.src, sel: app.viewer.selected, front: document.body.classList.contains( 'rv-card-front' ) };
     await herPick( app, pB );
-    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
-    const pill = document.getElementById( 'card-back-review' );
-    res.examPill = { pill: pill && pill.textContent, exBefore, exam: !! f.exam, src: f.seq && f.seq.src, sel: app.viewer.selected };
-    check( 'front: during a timed test the card comes in front, the clock runs on and shows on the card\'s pill', inFront( f ).card && !! f.exam && f.exam.timer && /\d+:\d\d/.test( pill?.textContent || '' ), JSON.stringify( res.examPill ) );
-    click( f.button );
+    await until( () => !! document.getElementById( 'exam-no-card' ), 2000 );
     await wait( 60 );
-    check( 'front: back to the test, the same question waits, unanswered', inFront( f ).panel && !! f.exam && f.seq.current().index === qBefore && !! document.querySelector( '#review-panel .rv-q' ) && ! document.querySelector( '#review-panel .rv-verdict' ) );
+    const note = document.getElementById( 'exam-no-card' );
+    res.examBlock = { front: document.body.classList.contains( 'rv-card-front' ), note: note && note.textContent, exam: !! f.exam, timer: !! ( f.exam && f.exam.timer ) };
+    check( 'exam: a part picked during a timed test opens no card; the panel stays in front with a notice', ! document.body.classList.contains( 'rv-card-front' ) && inFront( f ).panel && ! inFront( f ).card && !! note && note.textContent === t( 'exam_no_card' ), JSON.stringify( res.examBlock ) );
+    check( 'exam: the clock runs on and the same question waits, unanswered', !! f.exam && f.exam.timer && f.seq.current().index === qBefore && !! document.querySelector( '#review-panel .rv-q' ) && ! document.querySelector( '#review-panel .rv-verdict' ) );
+    f.finishExam( false );
+    await wait( 30 );
+    await herPick( app, pA );
+    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
+    check( 'exam: on the result page (handed in) a picked part\'s card opens again', inFront( f ).card );
+    click( document.getElementById( 'card-back-review' ) );
+    await wait( 60 );
     f.finishExam( false );
     await wait( 30 );
     f.close();
