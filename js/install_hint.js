@@ -215,21 +215,33 @@ export function showHint( { win = window, storage = win.localStorage, found, pro
   card.lang = getLang();
   const done = () => { writeState( storage, { ok: true } ); card.remove(); };
   if ( prompt === undefined ) prompt = win.__installPrompt;
-  card.append( hintContent( found || detectBrowser( win.navigator ), prompt, done ) );
-  const foot = doc.createElement( 'div' );
-  foot.className = 'ih-foot';
-  const more = doc.createElement( 'a' );
-  more.className = 'ih-link';
-  more.href = 'cai-dat.html';
-  more.textContent = t( 'itip_more' );
-  more.addEventListener( 'click', () => writeState( storage, { ok: true } ) );
-  const ok = doc.createElement( 'button' );
-  ok.type = 'button';
-  ok.className = 'ih-ok';
-  ok.textContent = t( 'hint_ok' );
-  ok.addEventListener( 'click', done );
-  foot.append( more, ok );
-  card.append( foot );
+  const kind = found || detectBrowser( win.navigator );
+  // (re)written in the current language: at the start and whenever <html lang> changes, so a card
+  // that is open follows the VI/EN switch (the same hook as the notes panel: main.js setLang)
+  const write = () => {
+    card.lang = getLang();
+    card.textContent = '';
+    card.append( hintContent( kind, prompt, done ) );
+    const foot = doc.createElement( 'div' );
+    foot.className = 'ih-foot';
+    const more = doc.createElement( 'a' );
+    more.className = 'ih-link';
+    more.href = 'cai-dat.html';
+    more.textContent = t( 'itip_more' );
+    more.addEventListener( 'click', () => writeState( storage, { ok: true } ) );
+    const ok = doc.createElement( 'button' );
+    ok.type = 'button';
+    ok.className = 'ih-ok';
+    ok.textContent = t( 'hint_ok' );
+    ok.addEventListener( 'click', done );
+    foot.append( more, ok );
+    card.append( foot );
+  };
+  write();
+  if ( win.MutationObserver ) {
+    const mo = new win.MutationObserver( () => { if ( ! card.isConnected ) { mo.disconnect(); return; } if ( card.lang !== getLang() ) write(); } );
+    mo.observe( doc.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
+  }
   const notice = doc.getElementById( 'notice' );
   ( notice?.parentNode || doc.body ).insertBefore( card, notice || null );
   return card;

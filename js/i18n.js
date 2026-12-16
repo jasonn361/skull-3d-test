@@ -223,8 +223,13 @@ const SECTION_TEXT = {
   hint_home_screen: {"vi": "Thêm vào Màn hình chính để mở nhanh hơn. Biểu tượng giữ tiến độ riêng với tab Safari, nên chỉ học ở một nơi. Chia sẻ > Thêm vào MH chính > mở từ biểu tượng.", "en": "Add to Home Screen to open faster. The icon keeps its own progress, apart from Safari tabs, so study in one place only. Share > Add to Home Screen > open from the icon."},
   hint_install_laptop: {"vi": "Có thể cài ứng dụng để mở nhanh hơn: xem “Hướng dẫn cài đặt”.", "en": "The app can be installed to open faster: see “How to install”."},
   hint_ok: {"vi": "Đã hiểu", "en": "Got it"},
+  // the new-version banner (2026-12-15, his ask): the vi texts are drafts for the Vietnamese reader (brief 13)
+  update_new: {"vi": "Có phiên bản mới", "en": "A new version is available"},
+  update_reload: {"vi": "Tải lại", "en": "Reload"},
   // the install tip with pictures (2026-12-15, his ask): the vi text is a draft for the Vietnamese reader (brief 13)
-  itip_title: {"vi": "Cài ứng dụng để mở nhanh hơn:", "en": "Install the app to open it faster:"},
+  // itip_title, guide_recommend: vi is a DRAFT for brief 13 (owner ask 2026-12-16: recommend the Home Screen app so notes are not lost)
+  itip_title: {"vi": "Nên cài ứng dụng vào Màn hình chính để không bị mất ghi chú:", "en": "Recommended: add the app to your Home Screen so you don’t lose your notes:"},
+  guide_recommend: {"vi": "Nên cài ứng dụng vào Màn hình chính (hoặc cài thành ứng dụng trên máy tính) để không bị mất ghi chú và tiến độ học.", "en": "Recommended: add the app to your Home Screen (or install it as an app on a computer) so you don’t lose your notes and progress."},
   itip_share: {"vi": "Chạm Chia sẻ", "en": "Tap Share"},
   itip_share_26: {"vi": "Chạm Chia sẻ (không thấy? chạm ••• rồi Chia sẻ)", "en": "Tap Share (not there? tap ••• then Share)"},
   itip_share_chrome: {"vi": "Chạm Chia sẻ ở thanh địa chỉ", "en": "Tap Share in the address bar"},
@@ -550,6 +555,8 @@ export function textIn( key, l ) {
   const s = table[ key ]?.[ l ];
   return typeof s === 'string' ? s : '';
 }
+// Every key of the table (the self-test's language sweep)
+export function textKeys() { return Object.keys( table ); }
 // Name of a manifest entry ({en, vi}) in the current language.
 export function nameOf( entry ) { return entry ? ( entry[ lang ] || entry.en ) : ''; }
 // A text with {name} slots filled from `values` (unknown slots stay as they are).

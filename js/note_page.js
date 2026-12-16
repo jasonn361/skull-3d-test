@@ -1850,7 +1850,7 @@ class NotePage {
       if ( off ) {
         const act = { on: [], off: [ off ] };
         this.ink.boxAction( act );
-        notice( t( 'text_deleted' ), 6000, { label: t( 'undo' ), fn: () => {
+        notice( () => t( 'text_deleted' ), 6000, { label: () => t( 'undo' ), fn: () => {
           notice( '', 1 );
           const done = this.ink.hist.done;
           if ( ! this.closed && done.length && done[ done.length - 1 ].box === act ) { this.ink.undo(); this.syncTools(); }
@@ -1993,18 +1993,18 @@ class NotePage {
     this.closePopup();
     if ( this.edit ) this.endEdit();
     this.cancelShape();
-    if ( this.picCount() >= PIC_PER_PAGE ) { notice( fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    if ( this.picCount() >= PIC_PER_PAGE ) { notice( () => fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
     let shot = given;
     if ( ! shot ) {
       try { shot = kind === 'view' ? viewPicture( this.app, this.viewSize ) : partPicture( this.app, this.page.part, this.viewSize ); } catch ( e ) { shot = null; }
     }
-    if ( ! shot ) { notice( t( 'np_pic_failed' ), 3500 ); return false; }
+    if ( ! shot ) { notice( () => t( 'np_pic_failed' ), 3500 ); return false; }
     if ( this.picBusy ) return false;
     this.picBusy = true;
     let r;
     try { r = await this.notes.writePic( this.page, shot ); } finally { this.picBusy = false; }
     if ( this.closed ) return false;
-    if ( ! r || ! r.stored ) { notice( t( r && r.space ? 'notes_space_low' : 'np_pic_failed' ), 4000 ); this.syncLines(); return false; }
+    if ( ! r || ! r.stored ) { notice( () => t( r && r.space ? 'notes_space_low' : 'np_pic_failed' ), 4000 ); this.syncLines(); return false; }
     // about half the page's width, never more than 60 % of its height (a long bone stands narrow)
     const sheet = this.page.sheet, ar = Math.round( shot.h / shot.w * 1e4 ) / 1e4;
     const w = Math.round( Math.max( PIC_MIN_W, Math.min( 360, sheet.w * 0.5, sheet.h * 0.6 / ar ) ) ), h = w * ar;
@@ -2032,7 +2032,7 @@ class NotePage {
   // a photo: the system's own chooser (on the iPad: Take Photo, Photo Library or Choose File)
   addPhoto() {
     this.closePopup();
-    if ( this.picCount() >= PIC_PER_PAGE ) { notice( fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    if ( this.picCount() >= PIC_PER_PAGE ) { notice( () => fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
     const input = document.createElement( 'input' );
     input.type = 'file';
     input.accept = 'image/*';
@@ -2045,7 +2045,7 @@ class NotePage {
       let shot = null;
       try { shot = await photoPicture( f ); } catch ( e ) { shot = null; }
       if ( this.closed ) return;
-      if ( ! shot ) { notice( t( 'np_photo_failed' ), 4000 ); return; }
+      if ( ! shot ) { notice( () => t( 'np_photo_failed' ), 4000 ); return; }
       await this.addPicture( 'photo', shot );
     } );
     document.body.append( input );
@@ -2322,7 +2322,7 @@ class NotePage {
     this.dev.finger = false;
     this.saveDevice();
     this.syncTools();
-    if ( first ) notice( t( 'pencil_found_short' ), 4000 );
+    if ( first ) notice( () => t( 'pencil_found_short' ), 4000 );
   }
   onStoreChange( m ) {
     if ( this.closed ) return;
@@ -2774,7 +2774,7 @@ class NotePage {
     };
     this.close().then( () => done ).then( () => {
       o.onChange?.();
-      notice( t( 'page_deleted' ), 12000, { label: t( 'undo' ), fn: () => {
+      notice( () => t( 'page_deleted' ), 12000, { label: () => t( 'undo' ), fn: () => {
         notice( '', 1 );
         Promise.resolve( notes.restorePage( id ) ).catch( () => {} ).then( () => { o.onChange?.(); home(); } );
       } } );

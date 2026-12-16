@@ -309,7 +309,7 @@ class LandmarkFeature {
     }
     if ( covered && ! this.noticed ) {
       this.noticed = true;
-      notice( fill( t( 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
+      notice( () => fill( t( 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
     }
     this.sync();
     return true;

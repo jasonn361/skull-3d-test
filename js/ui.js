@@ -108,9 +108,13 @@ export function renderResults( results ) {
 let toastTimer = 0;
 // A toast; ms = 0 keeps it up. `action` ({ label, fn }) adds a button to it. `text` may also be a
 // list of [ text, lang ]: one line each, in that order (a notice in both languages).
-export function notice( text, ms = 3500, action = null ) {
-  const n = $( 'notice' );
+// A notice. `text` is a string, a list of [ line, lang ] pairs, or a function returning either (so
+// the notice can be written again in the new language: refreshNotice, called on a language switch).
+// `action.label` may be a function too.
+let noticeNow = null; // { text, action } while a notice is up
+function noticeDraw( n, text, action ) {
   n.textContent = '';
+  if ( typeof text === 'function' ) text = text();
   if ( Array.isArray( text ) ) {
     for ( const [ s, l ] of text ) {
       const line = document.createElement( 'span' );
@@ -128,15 +132,29 @@ export function notice( text, ms = 3500, action = null ) {
   if ( action ) {
     const b = document.createElement( 'button' );
     b.type = 'button';
-    b.textContent = action.label;
+    b.textContent = typeof action.label === 'function' ? action.label() : action.label;
+    if ( action.aria ) b.setAttribute( 'aria-label', typeof action.aria === 'function' ? action.aria() : action.aria );
+    if ( action.cls ) b.classList.add( action.cls );
     b.addEventListener( 'click', action.fn );
     n.append( b );
   }
+  return text;
+}
+export function notice( text, ms = 3500, action = null ) {
+  const n = $( 'notice' );
+  noticeNow = typeof text === 'function' || typeof action?.label === 'function' ? { text, action } : null;
+  text = noticeDraw( n, text, action );
   n.classList.toggle( 'has-action', !! action );
   n.hidden = ! text;
   n.classList.remove( 'fade' );
   clearTimeout( toastTimer );
   if ( ms && text ) toastTimer = setTimeout( () => { n.classList.add( 'fade' ); setTimeout( () => { n.hidden = true; }, 320 ); }, ms );
+}
+// The language changed: a notice that is up is written again (its time on screen is not changed)
+export function refreshNotice() {
+  const n = $( 'notice' );
+  if ( ! noticeNow || n.hidden ) return;
+  noticeDraw( n, noticeNow.text, noticeNow.action );
 }
 
 export function setPressed( groupId, attr, value ) {

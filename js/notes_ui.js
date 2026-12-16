@@ -141,7 +141,7 @@ class NotesFeature {
     if ( ! dirty && ! held() ) return false;
     Promise.resolve( this.flushText() ).then( () => this.notes.flushKept() ).catch( () => {} ).then( () => {
       if ( ! held() ) go();
-      else { notice( t( 'notes_not_saved' ), NOTICE_MS ); this.refresh(); }
+      else { notice( () => t( 'notes_not_saved' ), NOTICE_MS ); this.refresh(); }
     } );
     return true;
   }
@@ -613,8 +613,8 @@ class NotesFeature {
           if ( back.isConnected ) back.focus( { preventScroll: true } );
         },
       } );
-      if ( ! page && o.bg === 'view' ) notice( t( 'bg_view_off' ), 4000 );
-      if ( ! page && o.bg === 'label' ) notice( t( 'label_none' ), 7000 );
+      if ( ! page && o.bg === 'view' ) notice( () => t( 'bg_view_off' ), 4000 );
+      if ( ! page && o.bg === 'label' ) notice( () => t( 'label_none' ), 7000 );
       return page;
     } finally { this.opening = false; }
   }
@@ -704,6 +704,7 @@ class NotesFeature {
   relabel() {
     this.myWord.textContent = t( 'my_notes' );
     if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); }
+    this.failKey = null; if ( this.fail ) this.syncFail();
     if ( this.saveWord ) { this.syncSaveRow(); this.loadWord.textContent = t( 'load_file' ); }
     if ( this.my ) this.fillMyNotes();
   }
@@ -999,7 +1000,7 @@ class NotesFeature {
       }
       this.saveState = 'idle';
       this.syncSaveRow();
-      if ( out.line ) notice( t( out.line ), NOTICE_MS );
+      if ( out.line ) notice( () => t( out.line ), NOTICE_MS );
     } );
     return r;
   }
@@ -1007,10 +1008,8 @@ class NotesFeature {
     await this.flushText();
     let out;
     try { out = await this.notes.loadFile( file, this.store ); } catch ( e ) { out = { ok: false, lines: [ 'load_bad' ] }; }
-    const text = ( out.lines || [] ).map( ( key ) => fill( t( key ), { n: out.n, t: out.t, p: out.p, s: out.s } ) ).join( ' ' );
-    notice( text, NOTICE_MS, { label: '✕', fn: () => notice( '', 1 ) } );
-    const x = $( 'notice' ).querySelector( 'button' );
-    if ( x ) { x.setAttribute( 'aria-label', t( 'close' ) ); x.classList.add( 'notice-x' ); }
+    const text = () => ( out.lines || [] ).map( ( key ) => fill( t( key ), { n: out.n, t: out.t, p: out.p, s: out.s } ) ).join( ' ' );
+    notice( text, NOTICE_MS, { label: () => '✕', aria: () => t( 'close' ), cls: 'notice-x', fn: () => notice( '', 1 ) } );
     this.app.menu?.close?.();
     return out;
   }

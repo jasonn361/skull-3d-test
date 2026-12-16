@@ -718,6 +718,8 @@ html.no3d #section-list { display: none; }
 .card-head { align-items: center; min-height: 44px; }
 .card-head h2 { margin: 0; }
 #card-tabs { gap: 6px; margin-bottom: 10px; }
+/* clear space between the name block and the tab row (the owner's ask, 2026-12-15) */
+#card-tabs { margin-top: 14px; }
 /* wide: the card starts level with the parts list */
 #card { top: calc(var(--bar-b, 62px) + 8px); }
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {

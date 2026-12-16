@@ -3083,6 +3083,8 @@ export async function runSelfTest( app ) {
     await runSectionCases( app, hooks );
     // brief 06 B4: the region picker, the Region line, the layer buttons, the search in other regions
     await ( await import( './cases_regions.js' ) ).runCases( app, hooks );
+    // 2026-12-15: disclaimers, hints, notices and the update banner follow the VI/EN switch, open or not
+    await ( await import( './cases_language.js' ) ).runCases( app, hooks );
     for ( const url of app.section.caseModules || [] ) {
       const { runCases } = await import( url );
       await runCases( app, hooks );

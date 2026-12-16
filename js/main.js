@@ -311,14 +311,14 @@ async function start() {
   viewer.on( 'context', ( c ) => {
     clearTimeout( lostTimer );
     if ( c.lost ) {
-      ui.notice( t( 'context_lost' ), 0 );
+      ui.notice( () => t( 'context_lost' ), 0 );
       // iOS often never gives the context back: offer a reload
-      lostTimer = setTimeout( () => ui.notice( t( 'context_failed' ), 0, { label: t( 'reload' ), fn: () => location.reload() } ), 6000 );
-    } else ui.notice( t( 'context_restored' ), 2500 );
+      lostTimer = setTimeout( () => ui.notice( () => t( 'context_failed' ), 0, { label: () => t( 'reload' ), fn: () => location.reload() } ), 6000 );
+    } else ui.notice( () => t( 'context_restored' ), 2500 );
     refreshSpeedFacts();
     syncGuard(); // nothing is drawn while the context is lost: the proving waits for it
   } );
-  viewer.on( 'fallback', () => { ui.notice( t( 'fallback_note' ) ); refreshSpeedFacts(); } );
+  viewer.on( 'fallback', () => { ui.notice( () => t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
     clearTimeout( slowTimer );
@@ -406,6 +406,8 @@ async function start() {
     } ) );
   }
 
+  // the new-version banner: a check on focus and every ten minutes (the self-test only gets the hooks)
+  import( './update_check.js' ).then( ( m ) => { app.update = m.startUpdateCheck( { current: VERSION, auto: ! SELFTEST } ); } ).catch( ( e ) => console.warn( 'update check not loaded:', e.message ) );
   if ( SELFTEST ) {
     const { runSelfTest } = await import( './selftest.js' );
     runSelfTest( window.skullApp );
@@ -419,7 +421,7 @@ function slowModel() {
   // only while a download is really running: after a failed load the error notice with its
   // Try again button stays
   if ( timings.firstFrame || S.failed || ! manifest || ! busy ) return;
-  ui.notice( getLang() === 'en' ? [ [ textIn( 'slow_model', 'en' ), 'en' ] ] : [ [ textIn( 'slow_model', 'vi' ), 'vi' ], [ textIn( 'slow_model', 'en' ), 'en' ] ], 0 );
+  ui.notice( () => getLang() === 'en' ? [ [ textIn( 'slow_model', 'en' ), 'en' ] ] : [ [ textIn( 'slow_model', 'vi' ), 'vi' ], [ textIn( 'slow_model', 'en' ), 'en' ] ], 0 );
   slowNote = $( 'notice' ).firstChild;
 }
 // the model is on screen: the notice goes, unless another one has taken its place
@@ -472,7 +474,7 @@ async function setLevel( level, pin = true ) {
 function showLoadError( level, e ) {
   clearTimeout( slowTimer );
   console.warn( 'load failed', e );
-  ui.notice( t( 'load_error' ), 0, { label: t( 'retry' ), fn: () => { ui.notice( '', 1 ); setLevel( level, ! auto ); } } );
+  ui.notice( () => t( 'load_error' ), 0, { label: () => t( 'retry' ), fn: () => { ui.notice( '', 1 ); setLevel( level, ! auto ); } } );
 }
 function lock( on ) {
   busy = on;
@@ -934,6 +936,8 @@ function wireControls() {
       history.replaceState( history.state, '', url.href );
     }
     setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
+    // a notice that is up is written again (the slow-model note keeps its mark: it goes when the model arrives)
+    { const was = slowNote?.isConnected; ui.refreshNotice(); if ( was ) slowNote = $( 'notice' ).firstChild; }
     refreshTree();
     picker?.refresh();
     $( 'region-row' ).querySelector( '.region-row-v' ).textContent = t( section.labelKey );

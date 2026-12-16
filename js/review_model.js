@@ -102,7 +102,7 @@ export class ReviewModel {
     this.alone = others;
     if ( ! this.noticed ) {
       this.noticed = true;
-      notice( fill( t( 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
+      notice( () => fill( t( 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
     }
     return true;
   }
