@@ -63,7 +63,17 @@ function paintBackdrop( ctx, w, h ) {
 // use( canvas, w, h, ratio ): given the drawn 3D canvas instead of making the JPEG; its result is returned.
 // part: { crop: [ u0, v0, u1, v1 ] (of the whole view; may reach past its edges), w, h (CSS px), ratio }: only that
 // piece of the view is drawn, w x h large at that ratio, whatever the zoom is (a label page's picture).
+// 2026-12-16 (his ask: the model beside the notes): the small model in a note page's corner borrows
+// the 3D view's renderer; anything else that draws with it (a still, a picture turned in place, a
+// view shown) first takes it back (the corner model comes again a little later)
+export function freeViewer( app ) {
+  const f = app && app.viewLease;
+  if ( ! f ) return;
+  app.viewLease = null;
+  try { f(); } catch ( e ) { /* given back as far as it could be */ }
+}
 export function takeStill( app, size = null, use = null, part = null ) {
+  freeViewer( app );
   if ( ! canTakeStill( app ) ) return null;
   const v = app.viewer, r = v.renderer, cam = v.camera;
   const w = Math.max( 1, Math.round( size ? size.w : v.width ) ), h = Math.max( 1, Math.round( size ? size.h : v.height ) );
@@ -110,6 +120,7 @@ export function takeStill( app, size = null, use = null, part = null ) {
 // "Xoay lại góc này": the live 3D view turned to a stored view (the page's section is the one
 // loaded; the caller checks). The theme is not changed.
 export function showView( app, view ) {
+  freeViewer( app );
   if ( ! view || view.section !== app.section.id ) return false;
   const v = app.viewer;
   if ( Array.isArray( view.hidden ) ) v.setHidden( view.hidden.filter( ( id ) => v.parts.has( id ) ) );

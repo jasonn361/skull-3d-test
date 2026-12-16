@@ -172,6 +172,7 @@ export function pagePlace( h ) {
 }
 // (the same as pageOrder, brief 48)
 export function comparePages( a, b ) { return pageOrder( a, b ); }
+const okAt = ( a ) => isPlain( a ) && isStamp( a.box ) && [ a.p, a.n ].every( ( v ) => Array.isArray( v ) && v.length === 3 && v.every( ( x ) => typeof x === 'number' && isFinite( x ) && Math.abs( x ) < 1e4 ) );
 export function checkBox( b ) {
   if ( ! isPlain( b ) || b.type !== 'box' || ! okV( b.v ) || pageIdOf( b.page ) === null || ! isStamp( b.hlc ) ) return false;
   if ( b.id !== boxKey( b.page, b.hlc ) || ! ( b.prev === null || isStamp( b.prev ) ) ) return false;
@@ -980,7 +981,7 @@ export class Notes {
   // the box hlc is replaced by a new box (the fields given over the old box's)
   editBox( page, hlc, fields ) {
     const old = this._boxOf( page && page.id, hlc );
-    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic, note: old.note } : {}, fields || {} ) );
+    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic, note: old.note, at: old.at } : {}, fields || {} ) );
   }
   moveBox( page, hlc, x, y ) { return this.editBox( page, hlc, { x, y } ); }
   // a del mark on the box (restoreBox: the mark taken back); answers { marks, done }
@@ -1002,6 +1003,10 @@ export class Notes {
     // "allow the user to change the sticky note color"); an older app shows it as a text box
     else if ( f.note === true ) box.note = 1;
     else if ( isInt( f.note ) && f.note >= 1 && f.note <= 5 ) box.note = f.note;
+    // 2026-12-16 (his ask: notes that stay on the model in 3D): a note pinned to a spot of the page's
+    // own part in a 3D picture; at.box: the first version of that picture's box, p: the spot and n: the
+    // way the surface faces there (the picture's scene). An older app shows it as a text box.
+    if ( ! box.pic && okAt( f.at ) ) box.at = { box: f.at.box, p: f.at.p.slice( 0, 3 ), n: f.at.n.slice( 0, 3 ) };
     const marks = box.prev ? [ { stroke: box.prev, del: true, hlc: this.stamp() } ] : [];
     return this._boxChange( fixed, box, marks );
   }

@@ -9,7 +9,7 @@ import { compareHlc } from './review.js';
 import { t, fill, nameOf } from './i18n.js';
 import { notice } from './ui.js';
 import { shared } from './cel-material.js';
-import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl } from './still.js';
+import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book } from './notes_book.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
@@ -30,6 +30,23 @@ const PIC_MIN_W = 80; // a picture is never made narrower (sheet px)
 // a sticky note's papers (note: 1 to 5): yellow, pink, blue, green, orange
 const CHECK_OFF = '☐ '; // a checklist item (ticked: '☑ ')
 const STICKY = [ null, '#fff1a1', '#ffd3e1', '#cfe8ff', '#d4f5c9', '#ffdcb0' ];
+// 2026-12-16 (his ask: notes that stay on the model in 3D): a spot of a 3D picture's scene on the
+// picture, x and y from 0 to 1 across its frame (null: behind the camera); back: the surface there
+// faces away (the far side: the pin fades). cam: { p, t, up, fov (degrees), aspect (w / h) }
+function camSpot( cam, p, n ) {
+  const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ], dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ];
+  const cross = ( a, b ) => [ a[ 1 ] * b[ 2 ] - a[ 2 ] * b[ 1 ], a[ 2 ] * b[ 0 ] - a[ 0 ] * b[ 2 ], a[ 0 ] * b[ 1 ] - a[ 1 ] * b[ 0 ] ];
+  const unit = ( a ) => { const l = Math.hypot( a[ 0 ], a[ 1 ], a[ 2 ] ) || 1; return [ a[ 0 ] / l, a[ 1 ] / l, a[ 2 ] / l ]; };
+  if ( ! cam || ! Array.isArray( cam.p ) || ! Array.isArray( cam.t ) || ! Array.isArray( cam.up ) ) return null;
+  const f = unit( sub( cam.t, cam.p ) ), r = unit( cross( f, cam.up ) ), u = cross( r, f ), d = sub( p, cam.p ), z = dot( d, f );
+  if ( z <= 1e-6 ) return null;
+  const k = Math.tan( ( cam.fov || 30 ) * Math.PI / 360 ), asp = cam.aspect || 1;
+  return { x: 0.5 + dot( d, r ) / ( z * k * asp ) / 2, y: 0.5 - dot( d, u ) / ( z * k ) / 2, back: dot( n, sub( cam.p, p ) ) < 0 };
+}
+const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini';
+const keyOn = ( k, d ) => { try { const x = localStorage.getItem( k ); return x === null ? d : x === '1'; } catch ( e ) { return d; } };
+const keySet = ( k, on ) => { try { localStorage.setItem( k, on ? '1' : '0' ); } catch ( e ) { /* this visit only */ } };
+const pinsShown = () => { try { return localStorage.getItem( PINS_KEY ) !== '0'; } catch ( e ) { return true; } };
 const STICKY_KEYS = [ null, 'sticky_yellow', 'sticky_pink', 'sticky_blue', 'sticky_green', 'sticky_orange' ];
 const BOX_PAD = { x: 6, y: 4 }, BOX_GRIP_MIN = 60, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
 const BOX_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
@@ -159,6 +176,11 @@ const ICONS = {
   box: '<rect x="4.5" y="6" width="15" height="12" rx="1"/>',
   checklist: '<rect x="4" y="5" width="5" height="5" rx="1"/><path d="M5 15.5l1.5 1.5 2.5-3"/><path d="M12 7.5h8M12 16h8"/>',
   star: '<path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/>',
+  split: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v14"/>',
+  expand: '<path d="M14 4.5h5.5V10M10 19.5H4.5V14M19.5 4.5 13.5 10.5M4.5 19.5l6-6"/>',
+  minus: '<path d="M6 12h12"/>',
+  cube: '<path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9"/>',
+  pin: '<path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
   sticky: '<path d="M5.5 4.5h13v9.5l-4.5 4.5h-8.5z"/><path d="M18.5 14h-4.5v4.5"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/>',
   leader: '<circle cx="6" cy="18" r="2.2" fill="currentColor"/><path d="M7.5 16.5 19 5"/>',
   next: '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
@@ -371,6 +393,7 @@ function labelPick( app, entries, c ) {
   } );
 }
 function planLabel( app, part, sheet ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const lm = app.landmarks, v = app.viewer, entries = labelEntries( app, part.id );
   const P = v.parts.get( part.id ), mesh = P && P.mesh;
   if ( ! entries.length || ! mesh || ! canTakeStill( app ) ) return null;
@@ -492,6 +515,7 @@ const dot = ( c, x, y, n, r, colour = '#1d1d1f' ) => {
 // long side at most LABEL_LONG px), so it is as sharp zoomed far out as close up.
 const LABEL_LONG = 2048;
 function paintLabel( app, label, sheet, size ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const k = Math.min( Math.max( 1.6, app.viewer.highRatio || 1 ), LABEL_LONG / Math.max( sheet.w, sheet.h ) );
   // the bone's patches for these landmarks only, each in its label colour, while the picture is drawn
   const regions = app.landmarks && app.landmarks.regions, rec0 = regions && regions.byId && regions.byId.get( label.pins[ 0 ]?.id );
@@ -704,6 +728,7 @@ function figAngleName( angle, partId ) {
 }
 // all the pages of a part's label: [ { tier, figs } ] (at most SHEET_FIGS figures each, tiers never mixed)
 function figSheets( app, part ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const v = app.viewer, P = v.parts.get( part.id ), mesh = P && P.mesh;
   const entries = labelEntries( app, part.id );
   if ( ! entries.length || ! mesh || ! canTakeStill( app ) ) return [];
@@ -799,6 +824,7 @@ function figLayout( app, part, sheetPlan, index, count, sheet ) {
   return out;
 }
 function planFigures( app, part, sheet, index = 0 ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const t0 = performance.now();
   const sheets = figSheets( app, part );
   if ( ! sheets.length ) return null;
@@ -809,6 +835,7 @@ function planFigures( app, part, sheet, index = 0 ) {
 }
 // the part alone, drawn from a figure's camera; everything is put back after
 function withFigure( app, partId, fig, fn ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const v = app.viewer, cam = v.camera;
   const was = { p: cam.position.clone(), q: cam.quaternion.clone(), up: cam.up.clone(), fov: cam.fov, near: cam.near, far: cam.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, vis: [] };
   try {
@@ -839,6 +866,7 @@ function withFigure( app, partId, fig, fn ) {
 // strong colour, so an angle from above or below (or between) can be read at once
 const INSET_TINT = '#2f6fde';
 function withWhole( app, partId, fig, fn ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const v = app.viewer, cam = v.camera;
   let sph = null;
   for ( const p of v.parts.values() ) {
@@ -1223,8 +1251,8 @@ class NotePage {
     if ( this.firstPic ) {
       const k = this.firstPic, was = this.dev.tool;
       this.firstPic = null;
-      this.addPicture( k, null, true ).then( ( ok ) => { if ( ok && ! this.closed ) { this.unchoosePic(); if ( was !== 'text' ) this.setTool( was ); } } );
-    }
+      this.addPicture( k, null, true ).then( ( ok ) => { if ( ok && ! this.closed ) { this.unchoosePic(); if ( was !== 'text' ) this.setTool( was ); } this.startModel(); } );
+    } else this.startModel();
     return true;
   }
   // 2026-12-16 (his ask): a new page is stored as soon as it opens, so leaving it untouched (back to
@@ -1260,7 +1288,7 @@ class NotePage {
   }
   // Tab and Shift+Tab go round the page's own controls (the open strip or panel included)
   trapTab( e ) {
-    if ( e.key !== 'Tab' || e.defaultPrevented ) return;
+    if ( e.key !== 'Tab' || e.defaultPrevented || this.split ) return; // split: Tab goes on into the 3D view's side
     const list = [ ...this.root.querySelectorAll( 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])' ) ]
       .filter( ( x ) => ! x.disabled && ! x.closest( '[inert], [hidden]' ) && x.getClientRects().length > 0 );
     const a = document.activeElement, i = list.indexOf( a );
@@ -1392,6 +1420,11 @@ class NotePage {
       f.id = 'np-finger';
       f.classList.add( 'np-finger-btn' );
     }
+    // 2026-12-16 (his ask): the live 3D model beside the notes (a wide screen held sideways)
+    const sp = this.b.split = tool( tools, 'split', 'np_split', 'split', () => this.setSplit( ! this.split ) );
+    sp.id = 'np-split';
+    sp.setAttribute( 'aria-pressed', 'false' );
+    sp.hidden = ! this.canSplit();
     tools.append( el( 'span', 'np-sep' ) );
     this.dots = el( 'div' );
     this.dots.id = 'np-dots';
@@ -1746,6 +1779,7 @@ class NotePage {
     document.removeEventListener( 'pointerdown', V.outside, true );
     try { V.session.close(); } catch ( e ) { /* the viewer puts itself right at its next frame */ }
     V.box.remove();
+    this.laterMini();
     if ( V.anchor ) {
       V.anchor.setAttribute( 'aria-expanded', 'false' );
       if ( focusBack && V.anchor.isConnected ) V.anchor.focus( { preventScroll: true } );
@@ -1777,16 +1811,17 @@ class NotePage {
     this.boxes = new Map();
     for ( const b of r.boxes || [] ) {
       if ( editing && editing.hlc === b.hlc ) { this.boxes.set( b.hlc, editing ); continue; }
-      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, clash: false, el: null } );
+      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, clash: false, el: null } );
     }
     if ( editing && editing.hlc && ! this.boxes.has( editing.hlc ) ) this.boxes.set( editing.hlc, editing );
     this.drawBoxes();
   }
   styleBox( e, b ) {
     const lh = boxLine( b.size, this.ruled );
-    e.style.left = b.x + 'px'; e.style.fontSize = b.size + 'px'; e.style.lineHeight = lh + 'px';
+    e.style.left = ( b.lx ?? b.x ) + 'px'; e.style.fontSize = b.size + 'px'; e.style.lineHeight = lh + 'px';
     e.style.color = PALETTE.pen.colours[ b.colour ] || PALETTE.pen.colours[ 0 ];
     e.classList.toggle( 'np-sticky', !! b.note );
+    e.classList.toggle( 'np-pin', !! b.at );
     if ( b.note ) { e.style.width = b.w + 'px'; e.style.backgroundColor = STICKY[ b.note ] || STICKY[ 1 ]; }
   }
   // the page's boxes as elements on the sheet (under the ink, so a highlighter and a tape lie over them)
@@ -1814,14 +1849,210 @@ class NotePage {
     }
     const at = placeBoxes( list, ( b ) => ( b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight ) );
     for ( const b of list ) { b.top = at.get( b ); b.el.style.top = b.top + 'px'; if ( b === editing ) this.edit.ta.style.top = b.top + 'px'; if ( b.note ) b.hh = b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight; }
+    this.placePins();
     if ( this.picSel ) { if ( this.boxes.get( this.picSel.box.hlc ) === this.picSel.box ) this.placePicSel(); else this.unchoosePic(); }
     // the rules under the pictures: drawn again when a picture came, went, moved or changed its size
     const holes = JSON.stringify( picHoles( list ) );
     if ( holes !== ( this.holesWere || '[]' ) ) { this.holesWere = holes; if ( this.ruled && this.ink && this.ink.cx ) this.ink.fullRedraw(); }
   }
+  // ---- 2026-12-16 (his ask): notes pinned to the model on a 3D picture. A pin is a text box with
+  // at: { box, p, n }; its dot sits on the spot of the part as the picture shows it now and its words
+  // beside the dot, so when the picture is turned (Đổi góc nhìn) the pins go round with the model; on
+  // the far side they fade. "Ẩn ghi chú 3D" hides them all (kept for every page).
+  // ---- 2026-12-16 (his ask): the model beside the notes. Notes only: a small live model of the
+  // page's part in the corner (a drag turns it, a tap opens the 3D view at the part, ◧ splits the
+  // screen). Split (a wide screen held sideways): the whole 3D view on the left, live, with the part's
+  // card; the page on the right. The choice is kept for every page.
+  canSplit() { return window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.05; }
+  startModel() {
+    if ( this.closed ) return;
+    const sync = () => { if ( this.b && this.b.split ) this.b.split.hidden = ! this.canSplit(); this.setSplit( keyOn( SPLIT_KEY, false ), true ); };
+    window.addEventListener( 'resize', sync );
+    this.off.push( () => window.removeEventListener( 'resize', sync ) );
+    sync();
+  }
+  setSplit( on, keep ) {
+    if ( ! keep ) keySet( SPLIT_KEY, on );
+    on = !! on && this.canSplit() && ! this.closed;
+    if ( this.b && this.b.split ) this.b.split.setAttribute( 'aria-pressed', String( on ) );
+    if ( !! this.split === on ) { this.laterMini( 0 ); return; }
+    this.closeMini();
+    this.closePopup();
+    this.split = on;
+    document.documentElement.classList.toggle( 'np-split', on );
+    if ( on ) document.body.append( this.root ); else $( 'app' ).append( this.root );
+    this.modal( ! on ); // split: the 3D view and its card take taps too
+    $( 'view' ).hidden = ! on;
+    this.host.setNotePage?.( ! on );
+    this.app.viewer.resize();
+    this.app.viewer.requestRender();
+    this.host.layout?.();
+    try { this.ink.resize(); } catch ( e ) { /* sized at its next frame */ }
+    this.root.focus( { preventScroll: true } );
+    this.laterMini( 0 );
+  }
+  laterMini( ms = 1200 ) {
+    clearTimeout( this.miniT );
+    this.miniT = setTimeout( () => this.openMini(), ms );
+  }
+  closeMini() {
+    const m = this.mini;
+    if ( ! m ) return;
+    this.mini = null;
+    if ( this.app.viewLease === m.lease ) this.app.viewLease = null;
+    if ( m.session ) { try { m.session.close(); } catch ( e ) { /* given back */ } }
+    m.el.remove();
+  }
+  async openMini() {
+    if ( this.closed || this.split || this.mini || this.viewEdit || this.lmView || this.miniOpening ) return;
+    const shown = keyOn( MINI_KEY, true );
+    let pill = this.root.querySelector( '#np-mini-pill' );
+    if ( ! shown ) {
+      if ( ! pill ) {
+        pill = button( 'np-mini-pill', t( 'np_mini_show' ) );
+        pill.id = 'np-mini-pill';
+        pill.append( icon( 'cube', 20 ), el( 'span', null, t( 'np_mini' ) ) );
+        pill.addEventListener( 'click', () => { keySet( MINI_KEY, true ); pill.remove(); this.openMini(); } );
+        this.root.append( pill );
+      }
+      return;
+    }
+    if ( pill ) pill.remove();
+    if ( ! canTakeStill( this.app ) ) return;
+    this.miniOpening = true;
+    let mod = null;
+    try { mod = await import( './pic_view.js' ); } catch ( e ) { mod = null; }
+    this.miniOpening = false;
+    if ( ! mod || this.closed || this.split || this.mini || this.viewEdit || this.lmView ) return;
+    const meta = mod.partMeta( this.app, this.part.id );
+    if ( ! meta ) return;
+    const box = el( 'div', 'np-mini' );
+    box.id = 'np-mini';
+    const canvas = el( 'canvas', 'np-mini-canvas' );
+    canvas.setAttribute( 'role', 'img' );
+    canvas.setAttribute( 'aria-label', t( 'np_mini_label' ) );
+    canvas.title = t( 'np_mini_hint' );
+    const row = el( 'div', 'np-mini-row' );
+    const go = button( 'np-mini-btn', t( 'np_mini_open' ) );
+    go.id = 'np-mini-open';
+    go.append( icon( 'expand', 18 ) );
+    go.addEventListener( 'click', () => this.toModel() );
+    const sp = button( 'np-mini-btn', t( 'np_split' ) );
+    sp.id = 'np-mini-split';
+    sp.append( icon( 'split', 18 ) );
+    sp.hidden = ! this.canSplit();
+    sp.addEventListener( 'click', () => this.setSplit( true ) );
+    const hide = button( 'np-mini-btn', t( 'np_mini_hide' ) );
+    hide.id = 'np-mini-hide';
+    hide.append( icon( 'minus', 18 ) );
+    hide.addEventListener( 'click', () => { keySet( MINI_KEY, false ); this.closeMini(); this.openMini(); } );
+    row.append( el( 'span', 'np-mini-word', t( 'np_mini_hint' ) ), go, sp, hide );
+    box.append( canvas, row );
+    for ( const n of [ 'pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel' ] ) box.addEventListener( n, ( e ) => e.stopPropagation() );
+    this.root.append( box );
+    const size = canvas.getBoundingClientRect();
+    let session = null;
+    try { session = mod.openViewEdit( this.app, meta, canvas, 1, { w: size.width || 168, h: size.height || 168 }, 320, { onTap: () => this.toModel() } ); } catch ( e ) { session = null; }
+    if ( ! session ) { box.remove(); return; }
+    const m = this.mini = { el: box, session, lease: null };
+    m.lease = () => { if ( this.mini === m ) { this.mini = null; try { session.close(); } catch ( e ) { /* given back */ } box.remove(); this.laterMini(); } };
+    this.app.viewLease = m.lease;
+  }
+  // the corner model's tap: the 3D view at the page's part (the page is kept, as Back keeps it)
+  toModel() {
+    const id = this.part.id, app = this.app;
+    this.close().then( () => { try { if ( app.state && app.state.selected !== id ) app.pickFromList?.( id ); } catch ( e ) { /* the view as it is */ } this.host.layout?.(); } );
+  }
+  rootOf( h ) {
+    const all = this.boxAll;
+    let x = all.get( h ), n = 0;
+    while ( x && x.prev && all.has( x.prev ) && n ++ < 10000 ) x = all.get( x.prev );
+    return x ? x.hlc : h;
+  }
+  picOfPin( b ) {
+    if ( ! b.at ) return null;
+    for ( const x of this.boxes.values() ) if ( x.pic && this.rootOf( x.hlc ) === b.at.box ) return x;
+    return null;
+  }
+  pinsOf( pic ) { const r = this.rootOf( pic.hlc ); return [ ...this.boxes.values() ].filter( ( b ) => b.at && b.at.box === r ); }
+  // cam: the live camera while the picture is being turned (else the one it was drawn with)
+  placePins( pic, cam ) {
+    const shown = pinsShown();
+    if ( this.root ) this.root.classList.toggle( 'np-pins-off', ! shown );
+    const editing = this.edit && this.edit.box;
+    for ( const b of this.boxes.values() ) {
+      if ( ! b.at || ( pic && b.at.box !== this.rootOf( pic.hlc ) ) ) continue;
+      const p = pic || this.picOfPin( b ), meta = p && this.picView( p ), c = cam || ( meta && meta.cam );
+      const e = b === editing ? this.edit.ta : b.el;
+      if ( ! b.dot ) { b.dot = el( 'span', 'np-pin-dot' ); b.dot.setAttribute( 'aria-hidden', 'true' ); this.boxLayer.append( b.dot ); }
+      const sp = p && c && camSpot( c, b.at.p, b.at.n );
+      const ph = p ? p.w * p.pic.ar : 0, top = p ? ( p.top ?? p.y ) : 0;
+      const inside = sp && sp.x >= 0 && sp.x <= 1 && sp.y >= 0 && sp.y <= 1;
+      if ( ! inside ) { b.dot.hidden = true; if ( b.el ) b.el.classList.add( 'np-pin-lost' ); b.lx = undefined; continue; }
+      const x = p.x + sp.x * p.w, y = top + sp.y * ph, w = e ? e.offsetWidth : b.w, h = e ? e.offsetHeight : 28;
+      const left = x + 14 + w > Math.min( this.page.sheet.w, p.x + p.w + 120 ) ? x - 14 - w : x + 14;
+      b.lx = Math.round( Math.max( 0, left ) ); b.top = Math.round( Math.max( 0, y - h / 2 ) );
+      for ( const q of [ b.el, b === editing ? this.edit.ta : null ] ) if ( q ) { q.style.left = b.lx + 'px'; q.style.top = b.top + 'px'; q.classList.toggle( 'np-pin-back', sp.back ); q.classList.remove( 'np-pin-lost' ); }
+      b.dot.hidden = false;
+      b.dot.style.left = x + 'px'; b.dot.style.top = y + 'px';
+      b.dot.classList.toggle( 'np-pin-back', sp.back );
+    }
+    for ( const x of this.boxLayer ? this.boxLayer.querySelectorAll( '.np-pin-dot' ) : [] ) if ( ! [ ...this.boxes.values() ].some( ( b ) => b.dot === x ) ) x.remove();
+    this.syncPinSwitch();
+  }
+  // the switch on a 3D picture with pins: shows or hides the pins of every page
+  syncPinSwitch() {
+    if ( ! this.boxLayer ) return;
+    const pics = [ ...this.boxes.values() ].filter( ( b ) => b.pic && b.el && this.pinsOf( b ).length );
+    for ( const sw of this.boxLayer.querySelectorAll( '.np-pin-switch' ) ) if ( ! pics.some( ( b ) => b.pinSw === sw ) ) sw.remove();
+    const on = pinsShown();
+    for ( const b of pics ) {
+      let sw = b.pinSw;
+      if ( ! sw || ! sw.isConnected ) {
+        sw = b.pinSw = button( 'np-pin-switch' );
+        sw.append( icon( 'pin', 18 ), el( 'span', 'np-pin-switch-word' ) );
+        let down = null;
+        sw.addEventListener( 'pointerdown', ( ev ) => { ev.stopPropagation(); down = { id: ev.pointerId, x: ev.clientX, y: ev.clientY }; } );
+        sw.addEventListener( 'pointerup', ( ev ) => {
+          const d = down; down = null;
+          if ( ! d || d.id !== ev.pointerId || Math.hypot( ev.clientX - d.x, ev.clientY - d.y ) > 12 ) return;
+          ev.preventDefault(); this.pinTapT = performance.now(); this.togglePins();
+        } );
+        sw.addEventListener( 'click', () => { if ( performance.now() - ( this.pinTapT || 0 ) > 500 ) this.togglePins(); } );
+        this.boxLayer.append( sw );
+      }
+      const n = this.pinsOf( b ).length;
+      sw.setAttribute( 'aria-pressed', String( on ) );
+      sw.lastChild.textContent = t( on ? 'np_pins_hide' : 'np_pins_show' ) + ' (' + n + ')';
+      sw.style.left = ( b.x + 8 ) + 'px'; sw.style.top = ( ( b.top ?? b.y ) + 8 ) + 'px';
+    }
+  }
+  togglePins() {
+    const on = ! pinsShown();
+    try { localStorage.setItem( PINS_KEY, on ? '1' : '0' ); } catch ( e ) { /* this visit only */ }
+    this.placePins();
+  }
+  // a tap on the own part while pinning: the picture keeps the view it has now, and a note opens there
+  async pinNote( hit ) {
+    const ed = this.viewEdit;
+    if ( ! ed ) return;
+    if ( ! hit ) { notice( t( 'np_pin_miss' ).replace( '{part}', nameOf( this.part.name ) ), 3000 ); return; }
+    const pic = ed.box;
+    await this.endViewEdit( true, true );
+    if ( this.closed || ! pic.hlc || this.boxes.get( pic.hlc ) !== pic ) return;
+    const meta = this.picView( pic ), sp = meta && camSpot( meta.cam, hit.p, hit.n );
+    const size = TEXT_SIZES[ this.dev.text.size ] || TEXT_SIZES[ 1 ], top = pic.top ?? pic.y;
+    const x = Math.round( pic.x + ( sp ? sp.x : 0.5 ) * pic.w + 14 ), y = Math.round( top + ( sp ? sp.y : 0.5 ) * pic.w * pic.pic.ar );
+    const box = { hlc: null, prev: null, x: Math.min( x, this.page.sheet.w - 60 ), y, w: 200, text: '', colour: this.dev.pen.colour, size,
+      at: { box: this.rootOf( pic.hlc ), p: hit.p, n: hit.n }, clash: false, el: null };
+    const r = this.boxStored( this.notes.addBox( this.page, { x: box.x, y: box.y, w: box.w, text: '', colour: box.colour, size, at: box.at } ) );
+    this.adopt( box, r.box );
+    this.openEdit( box );
+    this.placePins();
+  }
   boxRect( b ) {
-    const e = this.edit && this.edit.box === b ? this.edit.ta : b.el, top = b.top ?? b.y;
-    return [ b.x, top, b.x + ( e ? e.offsetWidth : b.w ), top + ( e ? e.offsetHeight : boxLine( b.size, this.ruled ) + 2 * BOX_PAD.y ) ];
+    const e = this.edit && this.edit.box === b ? this.edit.ta : b.el, top = b.top ?? b.y, x = b.lx ?? b.x;
+    return [ x, top, x + ( e ? e.offsetWidth : b.w ), top + ( e ? e.offsetHeight : boxLine( b.size, this.ruled ) + 2 * BOX_PAD.y ) ];
   }
   boxAt( x, y ) {
     const list = this.shownBoxes();
@@ -1852,7 +2083,7 @@ class NotePage {
   // the box takes the new version the store made of it
   adopt( b, rec ) {
     if ( b.hlc ) this.boxes.delete( b.hlc );
-    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic, note: rec.note } );
+    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic, note: rec.note, at: rec.at } );
     this.boxes.set( b.hlc, b );
     return b;
   }
@@ -2579,6 +2810,8 @@ class NotePage {
     this.cancelShape();
     this.ink.flush();
     const ed = this.viewEdit = { box: b, meta, session: null, layer: null, bar: null, off: [] };
+    this.closeMini();
+    if ( this.split ) $( 'view' ).style.visibility = 'hidden';
     this.unchoosePic();
     this.root.classList.add( 'np-view-on' );
     this.bar.inert = true;
@@ -2603,7 +2836,18 @@ class NotePage {
     done.append( el( 'span', null, t( 'np_view_done' ) ) );
     cancel.addEventListener( 'click', () => this.endViewEdit( false ) );
     done.addEventListener( 'click', () => this.endViewEdit( true ) );
-    bar.append( icon( 'view', 22 ), words, cancel, done );
+    // 2026-12-16 (his ask): a note pinned on the model; only the page's own part takes one
+    const pin = button( 'np-view-pin' );
+    pin.id = 'np-view-pin';
+    pin.setAttribute( 'aria-pressed', 'false' );
+    pin.append( icon( 'pin', 20 ), el( 'span', null, t( 'np_pin' ) ) );
+    pin.addEventListener( 'click', () => {
+      if ( ! ed.session ) return;
+      ed.session.pinning = ! ed.session.pinning;
+      pin.setAttribute( 'aria-pressed', String( ed.session.pinning ) );
+      words.lastChild.textContent = ed.session.pinning ? t( 'np_pin_hint' ).replace( '{part}', nameOf( this.part.name ) ) : t( 'np_view_hint' );
+    } );
+    bar.append( icon( 'view', 22 ), words, pin, cancel, done );
     this.wrap.append( bar );
     const v0 = this.ink.getView(), s0 = v0.scale || 1, barH = bar.offsetHeight + 12, ah = this.area.clientHeight;
     const sy = v0.oy + top * s0, sh = b.w * ar * s0;
@@ -2622,7 +2866,8 @@ class NotePage {
     this.boxLayer.append( layer );
     let session = null;
     const long = meta.kind === 'view' ? Math.round( VIEW_LONG / 1.5 ) : PIC_LONG;
-    try { session = mod.openViewEdit( this.app, meta, canvas, 1 / ar, { w: b.w * s, h: b.w * ar * s }, long ); } catch ( e ) { session = null; }
+    const opts = { pinPart: this.part.id, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) this.placePins( b, cam ); } };
+    try { session = mod.openViewEdit( this.app, meta, canvas, 1 / ar, { w: b.w * s, h: b.w * ar * s }, long, opts ); } catch ( e ) { session = null; }
     if ( this.closed || this.viewEdit !== ed ) { if ( session ) session.close(); return false; }
     if ( ! session ) { this.endViewEdit( false, true ); notice( t( 'np_view_off' ), 4000 ); return false; }
     ed.session = session;
@@ -2678,6 +2923,8 @@ class NotePage {
     }
     if ( ed.layer ) ed.layer.remove();
     if ( this.viewEdit === ed ) this.viewEdit = null;
+    $( 'view' ).style.visibility = '';
+    this.laterMini();
     if ( this.root ) this.root.classList.remove( 'np-view-on' );
     if ( this.bar ) this.bar.inert = false;
     if ( this.goBand ) { this.goBand.prev.inert = false; this.goBand.next.inert = false; }
@@ -2722,7 +2969,7 @@ class NotePage {
       const r = this.boxAll.get( h );
       if ( ! r ) continue;
       this.boxStored( this.notes.restoreBox( this.page, h ) );
-      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, pic: r.pic, clash: false, el: null } );
+      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, pic: r.pic, note: r.note, at: r.at, clash: false, el: null } );
     }
     this.drawBoxes();
   }
@@ -3260,6 +3507,9 @@ class NotePage {
     this.o.onClose?.( { pageId: this.page.id, stored: this.stored, thumb, handoff: !! this.handoff } );
   }
   teardown() {
+    this.closeMini();
+    clearTimeout( this.miniT );
+    if ( this.split ) { this.split = false; document.documentElement.classList.remove( 'np-split' ); if ( this.root && ! this.handoff ) $( 'app' ).append( this.root ); }
     if ( this.viewEdit ) this.endViewEdit( false, true );
     this.endLmView();
     this.unchoosePic();
@@ -3297,6 +3547,7 @@ class NotePage {
 const PIC_LONG = 480, PIC_RATIO = 1.5;
 const PIC_FRONT_WINS = 1.25;  // a side or back view must show the part this much larger to beat the front
 export function partPicture( app, partId, size = null ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const v = app.viewer, P = v && v.parts && v.parts.get( partId ), mesh = P && P.mesh;
   if ( ! mesh || ! canTakeStill( app ) || ! v.section || ! v.frameQi ) return null;
   // the open landmark, when it is on this part
@@ -3446,6 +3697,7 @@ function canvasJpeg( c ) {
 // 2026-12-15: the whole 3D view as she has it now (her angle, hidden parts, spread), on a light ground
 const VIEW_LONG = 1280;
 export function viewPicture( app, size = null ) {
+  freeViewer( app ); // the corner model gives the 3D view back first
   const v = app.viewer;
   const w = size ? size.w : v && v.width, h = size ? size.h : v && v.height;
   if ( ! v || ! canTakeStill( app ) || ! ( w > 8 && h > 8 ) ) return null;

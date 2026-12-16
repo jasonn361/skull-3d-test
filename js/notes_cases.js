@@ -38,7 +38,7 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   + 'save_file load_file '
   // the second pass: the one-row bar, tape, label page, lasso, shapes
   + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
-  + 'add_leader add_checklist np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
+  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_open np_mini_hide np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
   + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide label_next label_core label_more fig_front fig_back fig_lat fig_med fig_above fig_below share_more pencil_found_short '
   // the text box (the Chữ tool)
   + 'tool_text text_box text_placeholder text_size text_small text_medium text_large text_deleted text_clash text_clash_hint' ).split( ' ' );
@@ -150,11 +150,11 @@ export async function runCases( app, { check, stage, out } ) {
     // ---- a new page is kept even if it is never drawn on (his ask 2026-12-16) ----
     const before = notes.list().pages.length;
     let page = await feature.openPageOf( feature.box.part, { bg: 'lined' } );
-    const canvases = () => [ ...document.querySelectorAll( 'canvas' ) ].filter( ( c ) => c.isConnected && ! c.hidden && c.offsetParent !== null ).map( ( c ) => c.id );
+    const canvases = () => [ ...document.querySelectorAll( 'canvas' ) ].filter( ( c ) => c.isConnected && ! c.hidden && c.offsetParent !== null && ! c.closest( '#np-mini' ) ).map( ( c ) => c.id ); // (the corner model is a plain 2D copy)
     test( 'a note page opens over the whole app', !! page && openPage() === page && !! $( 'note-page' ) && document.documentElement.classList.contains( 'np-open' ) );
     test( 'the 3D view is hidden while the page is open: only the two drawing canvases show', $( 'view' ).hidden === true && canvases().sort().join() === 'np-ink,np-live', canvases() );
     test( 'the new page is stored as it opens and can be shared', page && page.stored === true && $( 'np-share' ).disabled === false && notes.list().pages.length === before + 1 );
-    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ];
+    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ].filter( ( b ) => ! [ 'finger', 'split' ].includes( b.dataset.tool ) ); // (the two switches are not tools)
     test( 'the tools: pen, highlighter, eraser, select, tape, text, add, undo, redo; each at least 44 px',
       tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,text,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
     const bar = $( 'np-bar' ).getBoundingClientRect();
@@ -219,7 +219,7 @@ export async function runCases( app, { check, stage, out } ) {
     await until( () => ! openPage() );
     await until( () => !! document.querySelector( '.note-thumb' ) );
     await frames( 2 );
-    const thumb = document.querySelector( 'button.note-thumb' );
+    const thumb = document.querySelector( 'button.note-thumb[data-page="' + id + '"]' ); // (the untouched page above is kept too)
     test( 'the closed page shows as a thumbnail of the tab, at least 44 px', !! thumb && thumb.dataset.page === id && thumb.offsetWidth >= 44 && thumb.offsetHeight >= 44, thumb && { page: thumb.dataset.page, id, w: thumb.offsetWidth, h: thumb.offsetHeight } );
     const read = await notes.readPage( id );
     test( 'the stroke and the thumbnail are in the store', read.count === 1 && read.strokes.length === 1 && !! read.thumb, { count: read.count, thumb: !! read.thumb } );
@@ -231,12 +231,13 @@ export async function runCases( app, { check, stage, out } ) {
     $( 'np-more' ).click();
     $( 'np-menu' ).querySelector( '[data-row="page_delete"]' ).click();
     await until( () => ! openPage() && !! $( 'notice' ).querySelector( 'button' ) );
-    await until( () => ! document.querySelector( 'button.note-thumb' ), 2000 );
-    test( 'Delete page closes it and offers Undo', ! openPage() && ! document.querySelector( 'button.note-thumb' ) && $( 'notice' ).querySelector( 'button' )?.textContent === t( 'undo' ), { open: !! openPage(), thumb: !! document.querySelector( 'button.note-thumb' ), notice: $( 'notice' ).textContent } );
+    const thumbOf = () => document.querySelector( 'button.note-thumb[data-page="' + id + '"]' );
+    await until( () => ! thumbOf(), 2000 );
+    test( 'Delete page closes it and offers Undo', ! openPage() && ! thumbOf() && $( 'notice' ).querySelector( 'button' )?.textContent === t( 'undo' ), { open: !! openPage(), thumb: !! thumbOf(), notice: $( 'notice' ).textContent } );
     test( 'the deleted page is listed under "deleted"', ! $( 'notes-deleted' ).hidden && $( 'notes-deleted' ).textContent.trim().length > 0, { hidden: $( 'notes-deleted' ).hidden, text: $( 'notes-deleted' ).textContent, pages: notes.pagesFor( partA ).map( ( h ) => ( { d: h.deleted, last: h.last, del: h.st.deleted, marks: h.marks } ) ) } );
     $( 'notice' ).querySelector( 'button' ).click();
-    await until( () => !! document.querySelector( 'button.note-thumb' ) );
-    test( 'Undo brings the page back', document.querySelector( 'button.note-thumb' )?.dataset.page === id );
+    await until( () => !! document.querySelector( 'button.note-thumb[data-page="' + id + '"]' ) );
+    test( 'Undo brings the page back', document.querySelector( 'button.note-thumb[data-page="' + id + '"]' )?.dataset.page === id );
 
     // ---- 2026-12-16 (his ask): a hold on a page's thumbnail opens a small menu with Delete page; it
     // asks first; the page goes to the deleted list with Undo; a tap still opens the page ----
@@ -1468,7 +1469,7 @@ export async function runCases( app, { check, stage, out } ) {
           const nb2 = $( 'np-new' ), nr = nb2 && nb2.getBoundingClientRect();
           test( 'the page\'s bar always holds "+ ' + t( 'np_new' ) + '" (44 px, inside the window)', !! nb2 && nb2.textContent.includes( t( 'np_new' ) ) && nr.height >= 44 && nr.width >= 44 && nr.right <= innerWidth && !! nb2.querySelector( 'svg' ) );
           $( 'np-more' ).click();
-          test( 'the page\'s menu (...) holds extras only: no "' + t( 'np_new' ) + '", no "' + t( 'finger_switch' ) + '" (on the bar)', ! $( 'np-menu-new' ) && ! $( 'np-menu' ).querySelector( '#np-finger' ) );
+          test( 'the page\'s menu (...) holds extras only: no "' + t( 'np_new' ) + '", no "' + t( 'finger_switch' ) + '" (on the bar)', !! $( 'np-menu' ) && ! $( 'np-menu-new' ) && ! $( 'np-menu' ).querySelector( '#np-finger, [data-row="np_new"], [data-row="finger_switch"]' ), { menu: !! $( 'np-menu' ), rows: $( 'np-menu' ) && [ ...$( 'np-menu' ).querySelectorAll( '[data-row]' ) ].map( ( x ) => x.dataset.row ) } );
           escape();
           nb2.click();
           const rowsN = [ ...document.querySelectorAll( '#np-new-menu [data-bg]' ) ];

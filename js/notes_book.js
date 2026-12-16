@@ -180,7 +180,7 @@ export class Book {
     }
     if ( this.leaf.prev !== L && this.leaf.next !== L ) { if ( img && img.close ) img.close(); return; }
     const kind = bg.kind === 'lined' || bg.kind === 'grid' ? bg.kind : 'blank';
-    const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, clash: false } ) );
+    const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, clash: false } ) );
     const css = { w: sheet.w * s, h: sheet.h * s };
     let ratio = Math.min( window.devicePixelRatio || 1, 2 );
     if ( css.w * css.h * ratio * ratio > MAX_PIX ) ratio = Math.sqrt( MAX_PIX / ( css.w * css.h ) );
