@@ -234,7 +234,13 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   popOut: 0,
   // aside: 1: the selected part stays and the others go aside, each on its own line away from
   // it, until none covers it from where the camera looks (see aside); the figures below are its own
-  aside: 0, seeCell: 0.003, seeEdge: 0.004, seeLeft: 0.02, seeStep: 0.004, seeTurn: 1, seeThrough: 8, seePush: 1.5, seeAgain: 0.15, seeGroup: 0.7, seeRow: 12, seeFurther: 0.02, seeGapK: 0.4, seeGapMin: 0.006, seeGapMax: 0.028 };
+  aside: 0, seeCell: 0.003, seeEdge: 0.004, seeLeft: 0.02, seeStep: 0.004, seeTurn: 1, seeThrough: 8, seePush: 1.5, seeAgain: 0.15, seeGroup: 0.7, seeRow: 12, seeFurther: 0.02, seeGapK: 0.4, seeGapMin: 0.006, seeGapMax: 0.028,
+  // seeSweep: on the way from home a part may have this many more of its cubes inside the selected
+  // part than at home (a tooth drawn out of its socket brushes the wall cube by cube) before it
+  // counts as passing through it (see SpreadWorld.sweeps)
+  seeSweep: 6,
+  // seeRowCone: the members of a selected base leave it within this cosine (about 20 degrees) of their way out
+  seeRowCone: 0.94 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -560,6 +566,11 @@ export class SpreadWorld {
     for ( const U of units ) for ( const k of U.ids ) unitOf.set( k, U );
     const placed = [], step = R.seeStep;
     const inSel = ( U, v ) => U.ids.some( ( k ) => this.hits( k, v, sel, zero ) );
+    // the straight way from home to v (the animation's) does not pass through the selected part:
+    // asked every cube's length on the way
+    const path = ( U, v ) => { const n = Math.ceil( len( v ) / VOX ); for ( let i = 1; i < n; i ++ ) { const x = mul( v, i / n ); if ( U.ids.some( ( k ) => this.sweeps( k, x, sel ) ) ) return false; } return true; };
+    const selOut = this.out.get( sel ) || null;
+    const selGroup = this.groupOf.get( sel ), selBase = selGroup && selGroup.base !== sel ? selGroup.base : null;
     // none of it is left in the selected part (a tooth in its socket: out of it altogether)
     const out = ( U, v ) => ! U.touch || ! U.ids.some( ( k ) => overlap( this.solid( k ), A, v[ 0 ], v[ 1 ], v[ 2 ], 2 ) > 2 );
     const inside = ( U, v ) => U.ids.reduce( ( n, k ) => n + overlap( this.solid( k ), A, v[ 0 ], v[ 1 ], v[ 2 ] ), 0 );
@@ -588,19 +599,51 @@ export class SpreadWorld {
         const cost = ( d ) => 1 + R.seeTurn * ( 1 - dot( d, own ) );
         ways.sort( ( a, b ) => cost( a ) - cost( b ) );
         const most = 1.5 * ( S.R + U.R ) + 0.1, home = touch ? inside( U, zero ) : 0;
+        // (the selected part's own way out, the other way round: what holds it, a jaw around its
+        // tooth, lets it go by drawing back along that way)
+        if ( touch && selOut ) { const d = flat( mul( selOut, - 1 ) ); if ( d && ! ways.some( ( y ) => dot( y, d ) > 0.995 ) ) ways.push( d ); }
+        ways.sort( ( a, b ) => cost( a ) - cost( b ) );
         let best = null;
-        for ( const d of ways ) {
-          const f = cost( d );
-          let through = 0, push = 0;
-          for ( let t = gap; t <= most; t += step ) {
-            if ( best && ( t + R.seeThrough * through + R.seePush * push ) * f >= best.f ) break;
-            const v = mul( d, t );
-            if ( touch && inside( U, v ) > 1.3 * home + 4 || inSel( U, v ) ) { through += step; if ( inSel( U, v ) ) continue; }
-            if ( U.ids.some( ( k ) => this.crosses( [ k ], v ) ) ) break;
-            if ( ok( v ) ) { best = { v, f: ( t + R.seeThrough * through + R.seePush * push ) * f }; break; }
-            // (a way through parts that have not gone yet would push them all: a free way is better)
-            if ( units.some( ( Q ) => ! Q.done && Q !== U && Q !== pair && this.unitsHit( U, v, Q, zero ) ) ) push += step;
+        // A part moves to its place on a straight line from home (the animation): first only the
+        // ways on which it never passes through the selected part on the way (a jaw does not
+        // slide through its tooth, nor the teeth through their jaw); only when there is none, as
+        // before, also the ways that pass through and come out beyond.
+        // A part in a socket (a member of a group of the data, with its own way out: a tooth) is
+        // let go by what holds it, the group's base, drawing back along that way, or near it
+        // (sock); first so that nothing of the unit passes through it, then so that at least the
+        // base does not (the teeth beside it may brush it).
+        const sock = selBase && selOut && U.ids.includes( selBase ) ? flat( mul( selOut, - 1 ) ) : null;
+        // The members of a selected base (a jaw's teeth, a row) leave it along their own way out
+        // (the mean of the data's ways out: straight out of their sockets), within about 20
+        // degrees of it (row), the way itself first by far, never a way that scores better only
+        // because it is shorter; only when none of those is clear, the other ways as before.
+        const rowWay = ! sock && U.row && U.way ? flat( U.way ) : null, axis = sock || rowWay;
+        const cone = axis ? [ axis ] : [];
+        if ( axis ) {
+          for ( const k of sock ? [ 0.35, 0.7 ] : [ 0.12, 0.24, 0.36 ] ) for ( const e of DIRS ) { const d = flat( [ axis[ 0 ] + k * e[ 0 ], axis[ 1 ] + k * e[ 1 ], axis[ 2 ] + k * e[ 2 ] ] ); if ( d && dot( d, axis ) >= ( sock ? 0 : R.seeRowCone ) && ! cone.some( ( y ) => dot( y, d ) > 0.995 ) ) cone.push( d ); }
+          cone.sort( ( a, b ) => dot( b, axis ) - dot( a, axis ) );
+        }
+        for ( const mode of sock ? [ 'sock', 'sockBase', 'strict', 'loose' ] : rowWay ? [ 'row', 'strict', 'loose' ] : [ 'strict', 'loose' ] ) {
+          const strict = mode !== 'loose', only = mode === 'sockBase' ? [ selBase ] : U.ids, inCone = mode !== 'strict' && mode !== 'loose';
+          const pathOk = ( X, v ) => { const n = Math.ceil( len( v ) / VOX ); for ( let i = 1; i < n; i ++ ) { const x = mul( v, i / n ); if ( X.ids.some( ( k ) => only.includes( k ) && this.sweeps( k, x, sel ) ) ) return false; } return true; };
+          for ( const d of inCone ? cone : ways ) {
+            if ( best && mode === 'row' ) break; // (the way nearest the way out wins, however far it has to go)
+            const f = inCone ? 1 + ( mode === 'row' ? 10 : R.seeTurn ) * ( 1 - dot( d, axis ) ) : cost( d );
+            let through = 0, push = 0;
+            for ( let t = gap; t <= most; t += step ) {
+              if ( best && ( t + R.seeThrough * through + R.seePush * push ) * f >= best.f ) break;
+              const v = mul( d, t );
+              if ( touch && inside( U, v ) > 1.3 * home + 4 || inSel( U, v ) ) { if ( strict && only.some( ( k ) => U.ids.includes( k ) && this.sweeps( k, v, sel ) ) ) break; through += step; if ( inSel( U, v ) ) continue; }
+              if ( U.ids.some( ( k ) => this.crosses( [ k ], v ) ) ) break;
+              if ( ok( v ) ) {
+                if ( strict && ! ( pathOk( U, v ) && ( ! pair || path( pair, this.mirror( v ) ) ) ) ) break; // (the way in between runs through it: so does every longer one)
+                best = { v, f: ( t + R.seeThrough * through + R.seePush * push ) * f }; break;
+              }
+              // (a way through parts that have not gone yet would push them all: a free way is better)
+              if ( units.some( ( Q ) => ! Q.done && Q !== U && Q !== pair && this.unitsHit( U, v, Q, zero ) ) ) push += step;
+            }
           }
+          if ( best ) break;
         }
         if ( best ) { U.v = best.v; U.kind = touch ? 'near' : 'out'; }
         else if ( gap > 0 && ! inSel( U, mul( own, gap ) ) && free( U, mul( own, gap ) ) ) { U.v = mul( own, gap ); U.kind = 'near'; }
@@ -616,6 +659,8 @@ export class SpreadWorld {
     // than it had to. Around a part on the midline the mirrored pieces are joined together.
     let blocks = units.filter( ( U ) => ! still( U.v ) ).map( ( U ) => ( { us: [ U ], v: U.v } ) );
     const own = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B.v ] ) ), blockOf = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B ] ) );
+    // (a part whose own way did not pass through the selected part keeps to such ways in a piece too)
+    const keeps = ( U, x ) => { if ( U.clean === undefined ) U.clean = ! own.has( U ) || path( U, own.get( U ) ); return ! U.clean || path( U, x ); };
     const mate = ( U ) => ( mid ? unitOf.get( this.twin.get( U.key ) ) || U : U );
     const pairs = [], plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
     for ( let i = 0; i < blocks.length; i ++ ) for ( let j = i + 1; j < blocks.length; j ++ ) {
@@ -628,7 +673,7 @@ export class SpreadWorld {
     const fits = ( us, v, others ) => us.every( ( U ) => {
       const o = own.get( U ), a = len( v ), b = len( o );
       return dot( v, o ) >= R.seeGroup * a * b && a <= 1.5 * b + R.seeFurther && a >= U.gap - 1e-9 && ! U.ids.some( ( k ) => this.crosses( [ k ], v ) )
-        && ! inSel( U, v ) && out( U, v ) && ! covers( U.ids, v, U.row ? R.seeRow : 1 ) && ! others.some( ( [ X, w ] ) => ! same( w, v ) && this.unitsHit( U, v, X, w ) || X.row && this.unitsHit( U, short( v ), X, w ) );
+        && ! inSel( U, v ) && out( U, v ) && keeps( U, v ) && ! covers( U.ids, v, U.row ? R.seeRow : 1 ) && ! others.some( ( [ X, w ] ) => ! same( w, v ) && this.unitsHit( U, v, X, w ) || X.row && this.unitsHit( U, short( v ), X, w ) );
     } );
     for ( let again = true; again; ) {
       again = false;
@@ -683,7 +728,7 @@ export class SpreadWorld {
           const v = Q.v;
           if ( same( v, B.v ) || both && Math.abs( v[ this.mid.axis ] ) > 1e-9 || dot( v, B.v ) < 0 ) continue;
           const set = new Set( both || ! ms ? B.us : [ ...B.us, ...ms ] ), others = units.filter( ( U ) => ! set.has( U ) ).map( ( U ) => [ U, U.v ] );
-          const clear = ( us, x, o ) => us.every( ( U ) => ! inSel( U, x ) && ! covers( U.ids, x ) && ! U.ids.some( ( k ) => this.crosses( [ k ], x ) ) && ! o.some( ( [ X, w ] ) => ! same( w, x ) && this.unitsHit( U, x, X, w ) ) );
+          const clear = ( us, x, o ) => us.every( ( U ) => ! inSel( U, x ) && keeps( U, x ) && ! covers( U.ids, x ) && ! U.ids.some( ( k ) => this.crosses( [ k ], x ) ) && ! o.some( ( [ X, w ] ) => ! same( w, x ) && this.unitsHit( U, x, X, w ) ) );
           const two = ms && ! both, mv = two && this.mirror( v );
           if ( ! clear( B.us, v, two ? [ ...others, ...ms.map( ( U ) => [ U, mv ] ) ] : others ) || two && ! clear( ms, mv, others ) ) continue;
           const take = ( us, x, P ) => { for ( const U of us ) { U.v = x; U.kind = U.kind || 'pushed'; blockOf.set( U, P ); } P.us.push( ...us ); };
@@ -841,6 +886,23 @@ export class SpreadWorld {
     if ( into( A, B, rx, ry, rz, tol( hm[ 0 ] ), tol( hm[ 1 ] ), A.stride ) ) return true;
     hm = this.home( b, a, B.stride );
     return into( B, A, - rx, - ry, - rz, tol( hm[ 0 ] ), tol( hm[ 1 ] ), B.stride );
+  }
+
+  // part a moved by va passes through part b (at home) there: more of their cubes in each other
+  // than at home (the tolerance of hits), or more cubes inside the other than seeSweep beyond
+  // those at home. Looser than hits about the cubes inside, so that a part drawn straight out of
+  // its socket, which brushes the wall on the way, does not count; one that cuts through it does.
+  sweeps( a, va, b ) {
+    const A = this.solid( a ), B = this.solid( b );
+    if ( ! A || ! B || still( va ) ) return false;
+    const [ rx, ry, rz ] = va, h = A.h;
+    if ( A.min[ 0 ] + rx - h > B.max[ 0 ] || A.max[ 0 ] + rx + h < B.min[ 0 ] || A.min[ 1 ] + ry - h > B.max[ 1 ] || A.max[ 1 ] + ry + h < B.min[ 1 ]
+      || A.min[ 2 ] + rz - h > B.max[ 2 ] || A.max[ 2 ] + rz + h < B.min[ 2 ] ) return false;
+    const tol = ( n ) => n + this.R.tolAbs + Math.min( n * this.R.tolRel, this.R.tolCap );
+    let hm = this.home( a, b, A.stride );
+    if ( into( A, B, rx, ry, rz, tol( hm[ 0 ] ) + this.R.seeSweep, hm[ 1 ] + this.R.seeSweep, A.stride ) ) return true;
+    hm = this.home( b, a, B.stride );
+    return into( B, A, - rx, - ry, - rz, tol( hm[ 0 ] ) + this.R.seeSweep, hm[ 1 ] + this.R.seeSweep, B.stride );
   }
 
   // the parts that touch the part id

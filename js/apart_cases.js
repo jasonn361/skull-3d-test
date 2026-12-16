@@ -16,7 +16,7 @@
 // It ends with the spread off, nothing selected, every part shown, the home view and the level
 // (and the automatic detail) it found.
 import * as THREE from 'three';
-import { SpreadWorld, RULES, buildSolid, overlap, touching } from './spread.js';
+import { SpreadWorld, RULES, buildSolid, overlap, touching, into } from './spread.js';
 import { t } from './i18n.js';
 import { shared } from './cel-material.js';
 import { runSpeedTest } from './speedtest.js';
@@ -2086,6 +2086,7 @@ export async function runApartCases( app, h ) {
       o.aside = f;
       check( 'apart, aside: whichever part is selected, from the front, the side, behind and half way: it stays where it is, what touches it leaves it, the others cover no more than 15 % of it from there (a jaw with its row of teeth lifted out: 27 %), the parts of a group move by one offset, nothing is pushed into another part, and a left and a right part spread as exact mirror images',
         ! f.moved.length && ! f.covered.length && ! f.least.length && ! f.twins.length && ! f.torn.length && ! f.left.length, J( { ...f, covered: f.covered.slice( 0, 12 ), least: f.least.slice( 0, 12 ), twins: f.twins.slice( 0, 6 ) } ) );
+      await asideWhole( app, { check, out: h.out, wait } );
       // turned until the others cover it: they go aside again for the new view; a small turn moves nothing
       v.spreadOnSelect = true; v.view( 'front', 0 ); land();
       const id = allIds.includes( 'inferior_nasal_concha_l' ) ? 'inferior_nasal_concha_l' : 'fibula_r';
@@ -2118,5 +2119,90 @@ export async function runApartCases( app, h ) {
     v.reset( 0 );
     land();
     await settle();
+  }
+}
+
+// A group of the data moves as one piece, also on the way, and no part passes through the
+// selected part on its straight way from home (see the comment inside). Used by the skull's
+// cases above and by the leg's (js/cases_spread_leg.js). The spread data must be the page's own.
+export async function asideWhole( app, { check, out, wait } ) {
+  const v = app.viewer, W = v._world(), zero = [ 0, 0, 0 ], allIds = [ ...v.parts.keys() ];
+  for ( const k of W.missing() ) W.solid( k );
+  const land = () => { v._stepTween( Infinity ); v._stepOffset( Infinity ); v._stepApart( Infinity ); v.renderNow(); };
+  const shift = ( id ) => new THREE.Vector3().setFromMatrixPosition( v.parts.get( id ).mesh.matrix );
+  const keep = { on: v.spreadOnSelect, view: v.keepView };
+  const o = out.apart = out.apart || {};
+  // A group of the data moves as one piece, also on the way (the lower teeth with their jaw,
+  // the upper teeth with their maxilla, when another part is selected), and on the straight
+  // way from home no part passes through the selected part: a jaw does not slide through its
+  // selected tooth, a selected jaw's teeth leave their sockets without cutting through it.
+  // (Passing through: more cubes in each other than at home, by the tolerance of hits, or
+  // more cubes inside than seeSweep beyond those at home.) Examples: a cranial bone, a
+  // maxilla, the frontal bone, the jaw, lower and upper teeth; in the leg a mid-foot bone.
+  {
+    const R = W.R || RULES, sw = R.seeSweep || 6, tol = ( n ) => n + R.tolAbs + Math.min( n * R.tolRel, R.tolCap ) + sw;
+    const sweeps = ( a, va, b ) => {
+      const P = W.solid( a ), Q = W.solid( b );
+      if ( ! P || ! Q ) return false;
+      let hm = W.home( a, b, P.stride );
+      if ( into( P, Q, va[ 0 ], va[ 1 ], va[ 2 ], tol( hm[ 0 ] ), hm[ 1 ] + sw, P.stride ) ) return true;
+      hm = W.home( b, a, Q.stride );
+      return into( Q, P, - va[ 0 ], - va[ 1 ], - va[ 2 ], tol( hm[ 0 ] ), hm[ 1 ] + sw, Q.stride );
+    };
+    const sels = [ 'parietal_bone_l', 'maxilla_l', 'frontal_bone', 'mandible', 'tooth_41', 'tooth_36', 'tooth_46', 'tooth_21', 'tooth_26', 'intermediate_cuneiform_r', 'navicular_r', 'metatarsal_3_r' ].filter( ( k ) => allIds.includes( k ) && W.solid( k ) );
+    const g = { sels, through: [], torn: [], tornOnWay: [], rowAngle: [], tried: 0 };
+    for ( const e of [ [ - 0.63, 0.21, 0.75 ], [ 0, 0, 1 ] ] ) {
+      W.look( e );
+      for ( const id of sels ) {
+        const p = W.planned( id ), vs = p.to.get( id ) || zero;
+        for ( const [ k, x ] of p.to ) {
+          if ( k === id ) continue;
+          const d = x.map( ( y, i ) => y - vs[ i ] ), n = Math.ceil( Math.hypot( ...d ) / 0.002 );
+          for ( let i = 1; i < n; i ++ ) if ( sweeps( k, d.map( ( y ) => y * i / n ), id ) ) { g.through.push( id + '>' + k + '@' + ( i / n ).toFixed( 2 ) + ' ' + e.join() ); break; }
+        }
+        // a selected base: its members (the teeth) leave it within about 20 degrees of their
+        // way out in the data (the mean of theirs; on the midline without its sideways share)
+        for ( const G of W.groups ) if ( G.base === id ) {
+          let m = zero;
+          for ( const k of G.members ) { const u = W.out.get( k ); if ( u ) m = m.map( ( y, i ) => y + u[ i ] ); }
+          if ( W.mid && W.onMid( id ) ) m[ W.mid.axis ] = 0;
+          const ml = Math.hypot( ...m );
+          for ( const k of G.members ) {
+            const x = ( p.to.get( k ) || zero ).map( ( y, i ) => y - vs[ i ] ), xl = Math.hypot( ...x );
+            const c = ml && xl ? x.reduce( ( n, y, i ) => n + y * m[ i ], 0 ) / ( ml * xl ) : 1;
+            if ( xl && c < 0.94 ) { g.rowAngle.push( id + ':' + k + ' ' + Math.round( Math.acos( Math.min( 1, c ) ) * 180 / Math.PI ) + 'deg ' + e.join() ); break; }
+          }
+        }
+        for ( const G of W.groups ) {
+          if ( G.base === id ) continue;
+          const b = p.to.get( G.base ) || zero;
+          for ( const m of G.members ) if ( m !== id && ( p.to.get( m ) || zero ).some( ( y, i ) => Math.abs( y - b[ i ] ) > 1e-12 ) ) g.torn.push( id + ':' + G.base + '/' + m );
+        }
+        g.tried ++;
+      }
+    }
+    // on the page, on the way: the teeth keep their offset to their base in every frame
+    v.spreadOnSelect = true; v.keepView = false;
+    for ( const id of sels.filter( ( k ) => ! W.groups.some( ( G ) => G.base === k ) ) ) {
+      v.setApart( false, 0 ); v.select( null ); v.view( 'home', 0 ); land();
+      v.select( id );
+      for ( let i = 0; i < 100 && ! v._ap.anim && ! v._ap.on; i ++ ) await wait( 20 );
+      const an = v._ap.anim;
+      if ( ! an ) continue;
+      for ( const k of [ 0.2, 0.5, 0.8, 1 ] ) {
+        v._stepApart( an.t0 + an.ms * k );
+        if ( k < 1 ) v._ap.anim = an;
+        for ( const G of W.groups ) {
+          if ( G.base === id ) continue;
+          const b = shift( G.base );
+          for ( const m of G.members ) if ( m !== id && shift( m ).distanceTo( b ) > 1e-9 ) { g.tornOnWay.push( id + ':' + G.base + '/' + m + '@' + k ); break; }
+        }
+      }
+      v._ap.anim = null; land();
+    }
+    v.spreadOnSelect = false; v.setApart( false, 0 ); v.select( null ); land();
+    o.asideWhole = g;
+    check( 'apart, aside: a group of the region (the lower teeth with the jaw, the upper teeth with their maxilla) moves as one piece, in every frame on the way and at the end, when another part is selected (a skull bone, the jaw, a tooth; in the leg a mid-foot bone); on the straight way from home no part passes through the selected part (a jaw does not slide through its tooth: it draws back along the tooth\'s way out); a selected jaw or maxilla lets its teeth go within about 20 degrees of their way out in the data, not forward through it',
+      g.tried > 0 && ! g.through.length && ! g.torn.length && ! g.tornOnWay.length && ! g.rowAngle.length, J( { ...g, through: g.through.slice( 0, 12 ) } ) );
   }
 }

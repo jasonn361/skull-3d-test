@@ -9,6 +9,7 @@
 //   was pushed across the midline by spreads around the foot.
 import { Vector3 } from 'three';
 import { RULES } from './spread.js';
+import { asideWhole } from './apart_cases.js';
 
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 async function until( ready, limit = 8000 ) {
@@ -210,6 +211,9 @@ others.length >= 25 && ! stays.length && touch.length >= 2 && toe && ! f.selMove
       for ( const [ k, v ] of viewer.apart.offsets ) if ( crosses( k, v.toArray() ) ) bad.push( id + ' across ' + k );
     }
     check( 'leg spread: eight selections with slides: no overlap, nothing across the midline', ! bad.length, JSON.stringify( bad.slice( 0, 6 ) ) );
+    // (the general rule of the skull's cases: a mid-foot bone selected, no bone passes through it on its way)
+    reset();
+    await asideWhole( app, { check, out, wait } );
   } finally {
     reset();
     viewer.spreadOnSelect = keep.spreadOnSelect;
