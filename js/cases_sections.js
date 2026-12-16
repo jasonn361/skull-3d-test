@@ -228,9 +228,8 @@ async function runCardContentCases( app, verify, stage ) {
   verify( 'section card shows one language only: no second name under the title', $( 'card-alt' ).hidden && $( 'card-alt' ).textContent === '' );
   const clean = tipIds();
   const all = factIds();
-  verify( 'section Overview shows only cross-checked or disputed facts', all.length > 0
-    && all.every( ( id ) => [ 'cross_checked', 'disputed' ].includes( factIndex.get( id )?.status ) )
-    && ( disputedNowhere || all.some( ( id ) => factIndex.get( id )?.status === 'disputed' ) ), all );
+  verify( 'section Overview shows only cross-checked facts (never a disputed one, brief 57)', all.length > 0
+    && all.every( ( id ) => factIndex.get( id )?.status === 'cross_checked' ), all );
   // the Overview has no Core | All switch and always shows every row, whatever depth is stored
   verify( 'section Overview has no Core | All switch and shows all its text and facts, core and extra, at Core depth too',
     ! $( 'card-depth' ) && original.depth === app.state.depth

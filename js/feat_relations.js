@@ -527,7 +527,7 @@ class RelationsFeature {
       say( null, one.fact || null, one.status, one.text?.[ lang ] || one.text?.en || '' );
       for ( const id of one.more_facts || [] ) {
         const fact = this.index.facts.get( id );
-        if ( ! fact || ( fact.status !== 'cross_checked' && fact.status !== 'disputed' ) ) continue;
+        if ( ! fact || fact.status !== 'cross_checked' ) continue;
         if ( this.depth !== 'all' && fact.depth !== 'core' ) continue;
         say( fact, id, fact.status, fact.text?.[ lang ] || fact.text?.en || '' );
       }

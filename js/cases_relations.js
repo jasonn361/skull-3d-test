@@ -71,6 +71,65 @@ export async function runCases( app, { check, stage, out } ) {
   if ( ! cards.length ) return;
 
   try {
+    // ---- brief 57: nothing from a disputed fact is shown, and no "Sources differ" badge ----
+    stage( 'relations: disputed facts hidden' );
+    {
+      const base = ( app.section.factsUrl || '' ).replace( /facts\.json$/, '' );
+      const factsDoc = await fetch( base + 'facts.json' ).then( ( r ) => r.json() );
+      const relsDoc = await fetch( base + 'relations.json' ).then( ( r ) => r.json() );
+      const disputed = factsDoc.facts.filter( ( f ) => f.status === 'disputed' );
+      const dIds = new Set( disputed.map( ( f ) => f.id ) );
+      const banned = disputed.flatMap( ( f ) => [ f.text?.vi, f.text?.en ] ).filter( Boolean );
+      const mDisputed = ( factsDoc.muscles || [] ).filter( ( m ) => m.disputed );
+      for ( const m of mDisputed ) banned.push( m.disputed.vi, m.disputed.en );
+      const dRels = relsDoc.relations.filter( ( r ) => r.status === 'disputed' || dIds.has( r.fact ) );
+      evidence.disputed = { facts: disputed.length, relations: dRels.length, muscles: mDisputed.length };
+      const rowIds = new Set( index.rows.map( ( r ) => r.id ) );
+      test( 'disputed: no relation resting on a disputed fact is in the relation index', dRels.every( ( r ) => ! rowIds.has( r.id ) ), dRels.map( ( r ) => r.id ) );
+      test( 'disputed: no shown relation has a status other than cross-checked', index.rows.every( ( r ) => r.status === 'cross_checked' ) );
+      const content = app.sectionCard?.content;
+      if ( content ) test( 'disputed: no card sentence or fact line of the content layer is a disputed one',
+        [ ...content.cards.values() ].every( ( c ) => content.factLines( c, 'all' ).every( ( f ) => ! dIds.has( f.id ) )
+          && content.sentences( c, 'all' ).every( ( row ) => ! ( row.facts_in_text || [] ).some( ( id ) => dIds.has( id ) ) ) ) );
+      const partsToOpen = new Set();
+      for ( const c of content ? content.cards.values() : [] ) {
+        if ( ! ( c.facts || [] ).some( ( id ) => dIds.has( id ) ) ) continue;
+        const key = c.type === 'landmark' ? c.part : c.id;
+        const part = modelPartId( key, viewer.parts );
+        if ( part && ! viewer.parts.get( part )?.missing ) partsToOpen.add( part );
+      }
+      for ( const r of dRels ) for ( const end of [ r.a, r.b ] ) {
+        const part = modelPartId( contentPartId( index.boneOf( end ) || end ), viewer.parts );
+        if ( part && ! viewer.parts.get( part )?.missing ) partsToOpen.add( part );
+      }
+      if ( mDisputed.length && modelPartId( 'metacarpal_1', viewer.parts ) ) partsToOpen.add( modelPartId( 'metacarpal_1', viewer.parts ) );
+      const leaks = [];
+      for ( const lang of [ 'vi', 'en' ] ) {
+        setLanguage( lang );
+        for ( const part of [ ...partsToOpen ].slice( 0, 24 ) ) {
+          for ( const depth of [ 'core', 'all' ] ) {
+            setDepth( depth );
+            await show( part );
+            const card = $( 'card' );
+            const text = card.textContent;
+            for ( const b of banned ) if ( b && text.includes( b ) ) leaks.push( lang + ':' + part + ':' + b.slice( 0, 30 ) );
+            if ( card.querySelector( '[data-fact-status="disputed"]' ) ) leaks.push( lang + ':' + part + ':disputed element' );
+            if ( text.includes( textIn( 'badge_disputed', lang ) ) ) leaks.push( lang + ':' + part + ':badge' );
+          }
+        }
+      }
+      setLanguage( original.lang );
+      setDepth( original.depth );
+      evidence.disputed.opened = partsToOpen.size;
+      test( 'disputed: no opened card or Relations view shows a disputed fact\'s text or the Sources differ badge', leaks.length === 0, leaks.slice( 0, 6 ) );
+      // questions: the stored file (when there is one) holds none, and the engine shows only cross-checked facts
+      const qUrl = app.section.questionsUrl;
+      if ( qUrl ) {
+        const qs = await fetch( qUrl ).then( ( r ) => r.json() );
+        const bad = ( qs.questions || [] ).filter( ( q ) => [ q.fact, ...( q.facts || [] ), ...Object.values( q.why || {} ) ].some( ( id ) => dIds.has( id ) ) );
+        test( 'disputed: no stored question rests on a disputed fact', bad.length === 0, bad.slice( 0, 4 ).map( ( q ) => q.id ) );
+      }
+    }
     // ---- the data: stored once, seen from both ends ----
     stage( 'relations: both ends' );
     const oneEnd = [];
@@ -86,7 +145,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'relations: every relation is listed from both of its ends', ! oneEnd.length, oneEnd.slice( 0, 8 ) );
     const ids = index.rows.map( ( rel ) => rel.id );
     test( 'relations: every relation has its own id, a known type and a shown sentence',
-      new Set( ids ).size === ids.length && index.rows.every( ( rel ) => index.types[ rel.type ] && rel.text?.en && rel.text?.vi && ( rel.status === 'cross_checked' || rel.status === 'disputed' ) ) );
+      new Set( ids ).size === ids.length && index.rows.every( ( rel ) => index.types[ rel.type ] && rel.text?.en && rel.text?.vi && rel.status === 'cross_checked' ) );
     // a joint named on one bone is reachable from the bone it faces (the arrow), in the model
     const lost = [];
     for ( const card of cards ) {
@@ -255,7 +314,7 @@ export async function runCases( app, { check, stage, out } ) {
       test( 'relations: the detail shows one language only (no second-language title) and no review tag', ! detail.querySelector( '.rel-alt' ) && ! /Đã đối chiếu|Cross-checked|Bản nháp|Draft/.test( detail.textContent ) );
       const sentence = detail?.querySelector( '.rel-sentence' );
       test( 'relations: a tap on a row opens its checked sentence under it',
-        detail?.dataset.rel === lit.view.rel.id && sentence?.textContent.includes( lit.view.rel.text.vi ) && [ 'cross_checked', 'disputed' ].includes( sentence.dataset.factStatus ), { rel: lit.view.rel.id } );
+        detail?.dataset.rel === lit.view.rel.id && sentence?.textContent.includes( lit.view.rel.text.vi ) && sentence.dataset.factStatus === 'cross_checked', { rel: lit.view.rel.id } );
       const display = regions.display;
       test( 'relations: the row lights its place on the bone',
         feature.paint?.selected === lit.view.place && display?.part === lit.card.part && display.ids.includes( lit.view.place ) && display.selected === lit.view.place,

@@ -55,7 +55,7 @@ export function modelPartId( id, parts ) {
   return [ id + '_r', id + '_l' ].find( ( candidate ) => parts.has( candidate ) );
 }
 
-const allowedFact = ( fact ) => fact?.status === 'cross_checked' || fact?.status === 'disputed';
+const allowedFact = ( fact ) => fact?.status === 'cross_checked';
 // Vietnamese page: a mnemonic that only works in English (an English acronym or phrase) is not shown
 const worksIn = ( tip, lang ) => ! ( lang === 'vi' && tip.origin?.type === 'circulating-en' );
 const tipOrder = [ 'rule', 'name', 'analogy', 'do-it', 'clinical' ];
@@ -68,7 +68,8 @@ export class SectionContent {
     this.facts = indexById( facts?.facts );
     this.tips = tips?.parts || {};
     const muscles = Array.isArray( facts?.muscles ) ? facts.muscles : [];
-    this.muscles = new Map( muscles.map( ( muscle ) => [ muscle.en, muscle ] ) );
+    // (brief 57: a muscle's "disputed" note is never carried to the page)
+    this.muscles = new Map( muscles.map( ( { disputed, ...muscle } ) => [ muscle.en, muscle ] ) );
     this.landmarksByPart = new Map();
     for ( const card of this.cards.values() ) {
       if ( card.type !== 'landmark' ) continue;
@@ -167,12 +168,12 @@ export async function loadSectionContent( section ) {
 // A pack's entities.json and relations.json (content/<pack>/), read after the first frame. One
 // stored row a -> b is filed under both ends and under each end's parents (a landmark's bone, a
 // bone's group), so it shows on both cards. A row lifted from a fact takes the fact's text and
-// status; only cross-checked rows (and disputed ones, marked) are ever listed.
+// status; only cross-checked rows are ever listed (disputed ones are hidden, brief 57).
 export const RELATION_GROUPS = [ 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'spaces', 'clinical' ];
 // (a place on the body surface, "Sờ trên cơ thể", is listed with the clinical rows: it is applied anatomy)
 const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments', muscle: 'muscles', nerve: 'nerves',
   vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
-const shownStatus = ( status ) => status === 'cross_checked' || status === 'disputed';
+const shownStatus = ( status ) => status === 'cross_checked';
 
 export class RelationIndex {
   // types: relation_types.json; entities, relations: the pack's files; cards, facts: Maps of the
