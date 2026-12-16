@@ -961,6 +961,7 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     const note = document.getElementById( 'exam-no-card' );
     res.examBlock = { front: document.body.classList.contains( 'rv-card-front' ), note: note && note.textContent, exam: !! f.exam, timer: !! ( f.exam && f.exam.timer ) };
     check( 'exam: a part picked during a timed test opens no card; the panel stays in front with a notice', ! document.body.classList.contains( 'rv-card-front' ) && inFront( f ).panel && ! inFront( f ).card && !! note && note.textContent === t( 'exam_no_card' ), JSON.stringify( res.examBlock ) );
+    check( 'exam: the model is locked (no pick from the list, parts list put away)', document.body.classList.contains( 'rv-locked' ) && app.viewer.selected !== pB && getComputedStyle( document.getElementById( 'parts-tab' ) ).visibility === 'hidden' );
     check( 'exam: the clock runs on and the same question waits, unanswered', !! f.exam && f.exam.timer && f.seq.current().index === qBefore && !! document.querySelector( '#review-panel .rv-q' ) && ! document.querySelector( '#review-panel .rv-verdict' ) );
     f.finishExam( false );
     await wait( 30 );

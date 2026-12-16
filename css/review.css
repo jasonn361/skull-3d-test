@@ -283,3 +283,5 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 /* the question (or heading) the panel moves focus to after each step is a reading point for screen
    readers, not a control: no focus ring around it (it showed as a white box around the question) */
 #review-panel [tabindex="-1"]:focus { outline: none; }
+/* questions running: the parts list is put away (picking from it is refused too) */
+body.rv-locked #parts-tab, body.rv-locked #parts-drawer { visibility: hidden; }

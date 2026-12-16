@@ -224,6 +224,23 @@ class ReviewFeature {
   // a mock exam or a quiz is running (not its result page): no part card may open, so an answer
   // cannot be looked up (his word 2026-12-16, "block them")
   examRunning() { return !! ( this.open && this.exam && this.seq && this.seq.src === 'exam' ); }
+  // while questions run (the daily review, a part's review, a quiz, the mock exam), the model is
+  // part of the question (his word 2026-12-16): she may turn, move, zoom and spread it, but no part
+  // or landmark can be selected, and the parts list is put away. A "tap it" question still takes
+  // its tap as the answer. The result page and the answer review are not locked.
+  locked() { return !! ( this.open && this.seq && ! this.areview && ! this.result ); }
+  // main.js asks this before a pick from the parts list or a region's card: true = refused
+  blockPartPick() {
+    if ( ! this.locked() ) return false;
+    this.showLockNote();
+    return true;
+  }
+  syncLock() {
+    const on = this.locked();
+    if ( on === document.body.classList.contains( 'rv-locked' ) ) return;
+    document.body.classList.toggle( 'rv-locked', on );
+    if ( on ) this.app.setPartsOpen?.( false );
+  }
   cardFront() {
     if ( ! this.open ) return;
     if ( this.examRunning() ) { this.cardBlocked(); return; }
@@ -249,15 +266,18 @@ class ReviewFeature {
       this.pendingTap = tap;
       this.claimTaps( !! tap );
     }
+    this.showLockNote();
+  }
+  // the short notice above the question (after the exam's clock line), gone after 5 s
+  showLockNote() {
     let p = document.getElementById( 'exam-no-card' );
     if ( ! p ) {
-      const head = this.body.querySelector( '.rv-exam-head' );
-      if ( ! head ) return;
       p = el( 'p', 'rv-over rv-no-card' );
       p.id = 'exam-no-card';
       p.setAttribute( 'role', 'status' );
       p.textContent = t( 'exam_no_card' );
-      head.after( p );
+      const head = this.body.querySelector( '.rv-exam-head' );
+      if ( head ) head.after( p ); else this.body.prepend( p );
     }
     clearTimeout( this.noCardTimer );
     this.noCardTimer = setTimeout( () => document.getElementById( 'exam-no-card' )?.remove(), 5000 );
@@ -971,11 +991,13 @@ class ReviewFeature {
   }
   // the tap socket of feat_landmarks.js: on while a "tap it" question waits for its tap
   claimTaps( on ) {
+    this.syncLock();
     const lm = this.app.landmarks;
     if ( ! lm ) return;
-    lm.tapClaim = on ? ( x, y ) => {
+    // while locked the claim stays: a tap that answers nothing selects nothing either
+    lm.tapClaim = on || this.locked() ? ( x, y ) => {
       const fn = this.pendingTap;
-      if ( ! fn ) return () => {};
+      if ( ! fn ) { if ( this.locked() ) this.showLockNote(); return this.locked() || on ? () => {} : null; }
       const target = this.currentView()?.item;
       const tap = this.model.tapAt( x, y, target );
       // the answer is given after the viewer puts its camera back (main.js tap())

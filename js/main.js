@@ -1274,6 +1274,8 @@ function setSpeedOpen( open ) {
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
 // the whole skull in view.
 function pickFromList( id ) {
+  // a review or a test running: the model is part of the question, nothing is picked (feat_review.js)
+  if ( featureAction( 'blockPartPick' ) ) return;
   featureAction( 'beforePartPick' );
   if ( selectPart( id ) ) viewer.focusPart( id );
 }
@@ -1335,6 +1337,7 @@ function syncBack() {
 // the card of a region or a group (the intro line of the Parts panel); names: the row's own
 // names, for a card that carries none (a region's)
 function openGroupCard( id, names ) {
+  if ( featureAction( 'blockPartPick' ) ) return;
   if ( ! sectionCard?.openGroup( id, manifest, state, names ) ) return;
   cardSelected();
   updateInsets();
@@ -1828,7 +1831,7 @@ function wirePointer() {
         const pick = viewer.tap( d.x, d.y, d.pen, resolve );
         if ( pick && ! d.left ) {
           if ( typeof pick === 'function' ) pick();
-          else { featureAction( 'beforePartPick' ); selectPart( pick ); }
+          else if ( ! featureAction( 'blockPartPick' ) ) { featureAction( 'beforePartPick' ); selectPart( pick ); }
         }
         // beside the bone, a tap may still be on a landmark's name (a section with landmarks)
         else if ( ! pick && ! d.left ) featureAction( 'tapEmpty', d.x, d.y )?.();
