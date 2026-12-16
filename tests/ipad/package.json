@@ -1,0 +1,8 @@
+{
+  "name": "ipad-release-tests",
+  "private": true,
+  "type": "module",
+  "description": "Taps through the app on an iPad-sized touch browser before every release",
+  "scripts": { "test": "node run.mjs" },
+  "devDependencies": { "playwright": "^1.49.0" }
+}

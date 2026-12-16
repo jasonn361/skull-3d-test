@@ -1,0 +1,207 @@
+// Helpers for the iPad release tests: a static server for the site, an iPad-sized touch browser,
+// finger gestures, picture checks done inside the browser (no image library needed) and the
+// notes store read straight from the page's IndexedDB.
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire( import.meta.url );
+export function loadPlaywright() {
+  for ( const name of [ 'playwright', '@playwright/test', 'playwright-core' ] ) {
+    try { return require( name ); } catch ( e ) { /* next */ }
+  }
+  throw new Error( 'Playwright is not installed. Run: npm install (in tests/ipad) and npx playwright install chromium' );
+}
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
+  '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2', '.ktx2': 'application/octet-stream' };
+
+// Serves `root` on a free port of 127.0.0.1. Returns { url, close }.
+export function serve( root ) {
+  root = path.resolve( root );
+  const server = http.createServer( ( req, res ) => {
+    let p = decodeURIComponent( new URL( req.url, 'http://x' ).pathname );
+    if ( p.endsWith( '/' ) ) p += 'index.html';
+    const file = path.join( root, p );
+    if ( ! file.startsWith( root ) ) { res.writeHead( 403 ); res.end(); return; }
+    fs.stat( file, ( err, st ) => {
+      if ( err || ! st.isFile() ) { res.writeHead( 404 ); res.end( 'not found' ); return; }
+      res.writeHead( 200, { 'Content-Type': TYPES[ path.extname( file ).toLowerCase() ] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': 'no-store' } );
+      fs.createReadStream( file ).pipe( res );
+    } );
+  } );
+  return new Promise( ( resolve ) => server.listen( 0, '127.0.0.1', () => resolve( { url: 'http://127.0.0.1:' + server.address().port + '/', close: () => new Promise( ( r ) => server.close( r ) ) } ) ) );
+}
+
+export const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 } };
+// GPU-less machines (the cloud) draw WebGL with SwiftShader; a real GPU can be used with --gpu
+export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ];
+
+const IGNORED_CONSOLE = [ /GL Driver Message/i, /GPU stall/i, /WebGL.*performance/i, /Automatic fallback to software WebGL/i ];
+
+// A fresh iPad tab (own storage) on the app. Collects page errors, console errors and failed requests.
+export async function openApp( browser, base, query, orient ) {
+  const ctx = await browser.newContext( { viewport: ORIENTATIONS[ orient ], hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: IPAD_UA, locale: 'vi-VN' } );
+  const page = await ctx.newPage();
+  page.problems = [];
+  page.on( 'pageerror', ( e ) => page.problems.push( 'page error: ' + e.message ) );
+  page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
+  page.on( 'response', ( r ) => { if ( r.url().startsWith( base ) && r.status() >= 400 ) page.problems.push( 'HTTP ' + r.status() + ' ' + r.url().slice( base.length ) ); } );
+  page.on( 'requestfailed', ( r ) => { if ( r.url().startsWith( base ) ) page.problems.push( 'request failed: ' + r.url().slice( base.length ) + ' ' + ( r.failure()?.errorText || '' ) ); } );
+  await page.goto( base + ( query || '' ) );
+  await waitReady( page );
+  return { ctx, page };
+}
+
+export async function waitReady( page ) {
+  await page.waitForFunction( () => { const l = document.getElementById( 'loading' ); return l && l.hidden; }, null, { timeout: 120000 } );
+  await page.waitForFunction( () => ! window.__skull || ! window.__skull.failed, null, { timeout: 5000 } ).catch( () => {} );
+  await page.waitForTimeout( 2500 ); // features (review, notes, relations) mount after the first frame
+}
+
+// The "add to Home Screen" hint is a real first-visit card; a user taps "Got it".
+export async function dismissHints( page ) {
+  for ( const sel of [ '.ih-ok' ] ) {
+    const l = page.locator( sel );
+    for ( let i = 0; i < await l.count(); i ++ ) if ( await l.nth( i ).isVisible() ) { await l.nth( i ).tap().catch( () => {} ); await page.waitForTimeout( 300 ); }
+  }
+}
+
+export async function visible( page, sel ) {
+  const l = page.locator( sel ), n = await l.count();
+  for ( let i = 0; i < n; i ++ ) if ( await l.nth( i ).isVisible().catch( () => false ) ) return l.nth( i );
+  return null;
+}
+
+// ---- touch gestures (Chrome DevTools touch events: real touchstart/move/end and pointer events)
+async function cdp( page ) { return page._cdp || ( page._cdp = await page.context().newCDPSession( page ) ); }
+// The touches are sent on a clock, without waiting for each to be handled: a software-drawn page
+// (no GPU) takes far longer per frame than an iPad, and waiting would stretch a quick flick into a
+// slow drag. The page then sees moves about a frame apart and the lift right after the last one.
+export async function fingerPath( page, pts, stepMs = 16, holdMs = 0 ) {
+  const c = await cdp( page );
+  const tp = ( [ x, y ] ) => [ { x, y, id: 1, radiusX: 6, radiusY: 6, force: 1 } ];
+  const sent = [];
+  const at = ( ms, ev ) => sent.push( new Promise( ( r ) => setTimeout( () => c.send( 'Input.dispatchTouchEvent', ev ).then( r, r ), ms ) ) );
+  at( 0, { type: 'touchStart', touchPoints: tp( pts[ 0 ] ) } );
+  pts.slice( 1 ).forEach( ( q, i ) => at( stepMs * ( i + 1 ), { type: 'touchMove', touchPoints: tp( q ) } ) );
+  at( stepMs * pts.length + holdMs, { type: 'touchEnd', touchPoints: [] } );
+  await Promise.all( sent );
+  await page.waitForTimeout( 50 );
+}
+export const line = ( x0, y0, x1, y1, n = 14 ) => Array.from( { length: n + 1 }, ( _, i ) => [ x0 + ( x1 - x0 ) * i / n, y0 + ( y1 - y0 ) * i / n ] );
+// a slow drag (the picture follows and stops) and a quick flick (it should keep gliding)
+export const slowDrag = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 20 ), 30, 400 );
+export const flick = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 10 ), 16, 0 );
+// how far the camera turns (degrees) in `ms` from now: the one look inside the app the tests take
+export async function turnDuring( page, ms ) {
+  const cam = () => page.evaluate( () => { const v = window.skullApp && window.skullApp.viewer; if ( ! v ) return null; const c = v.camera.position, t = v.controls ? v.controls.target : { x: 0, y: 0, z: 0 }; return [ c.x - t.x, c.y - t.y, c.z - t.z ]; } );
+  const a = await cam(); await page.waitForTimeout( ms ); const b = await cam();
+  if ( ! a || ! b ) return null;
+  const d = Math.hypot( ...a ) * Math.hypot( ...b );
+  return Math.acos( Math.min( 1, ( a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) / d ) ) * 180 / Math.PI;
+}
+
+// ---- pictures, analysed inside the page (decoded by the browser itself)
+export async function shot( page, clip ) { return ( await page.screenshot( clip ? { clip } : {} ) ).toString( 'base64' ); }
+// share of pixels that differ clearly between two screenshots of the same size
+export async function diff( page, a, b ) {
+  return page.evaluate( async ( [ a, b ] ) => {
+    const load = ( s ) => new Promise( ( ok, bad ) => { const i = new Image(); i.onload = () => ok( i ); i.onerror = bad; i.src = 'data:image/png;base64,' + s; } );
+    const [ A, B ] = await Promise.all( [ load( a ), load( b ) ] );
+    const px = ( im ) => { const c = document.createElement( 'canvas' ); c.width = im.width; c.height = im.height; const x = c.getContext( '2d' ); x.drawImage( im, 0, 0 ); return x.getImageData( 0, 0, im.width, im.height ).data; };
+    const da = px( A ), db = px( B );
+    let n = 0;
+    for ( let i = 0; i < da.length; i += 4 ) if ( Math.abs( da[ i ] - db[ i ] ) + Math.abs( da[ i + 1 ] - db[ i + 1 ] ) + Math.abs( da[ i + 2 ] - db[ i + 2 ] ) > 40 ) n ++;
+    return n / ( da.length / 4 );
+  }, [ a, b ] );
+}
+// a point on the bone (cream coloured, not the grey mirror), well inside it, within `box`
+export async function bonePoint( page, box ) {
+  const vp = page.viewportSize();
+  box = box || { x: 0, y: 0, width: vp.width, height: vp.height };
+  const s = await shot( page );
+  return page.evaluate( async ( [ s, box ] ) => {
+    const im = await new Promise( ( ok ) => { const i = new Image(); i.onload = () => ok( i ); i.src = 'data:image/png;base64,' + s; } );
+    const c = document.createElement( 'canvas' ); c.width = im.width; c.height = im.height; const x = c.getContext( '2d' ); x.drawImage( im, 0, 0 );
+    const d = x.getImageData( 0, 0, im.width, im.height ).data, W = im.width;
+    const bone = ( px, py ) => { if ( px < box.x || py < box.y || px >= box.x + box.width || py >= box.y + box.height ) return false; const i = ( py * W + px ) * 4, r = d[ i ], g = d[ i + 1 ], b = d[ i + 2 ]; return r > 185 && g > 160 && r - b > 25 && r >= g - 5; };
+    // ignore the UI: anything over the canvas that is not the canvas
+    const canvas = document.querySelector( '#view canvas' ) || document.querySelector( 'canvas' );
+    const free = ( px, py ) => { const e = document.elementFromPoint( px, py ); return e === canvas || ( e && e.id === 'view' ); };
+    let best = null, bestScore = 0;
+    for ( let py = box.y + 8; py < box.y + box.height - 8; py += 6 ) for ( let px = box.x + 8; px < box.x + box.width - 8; px += 6 ) {
+      if ( ! bone( px, py ) ) continue;
+      let k = 0;
+      for ( let r = 3; r <= 12; r += 3 ) for ( const [ dx, dy ] of [ [ r, 0 ], [ - r, 0 ], [ 0, r ], [ 0, - r ], [ r, r ], [ - r, - r ], [ r, - r ], [ - r, r ] ] ) if ( bone( px + dx, py + dy ) ) k ++;
+      if ( k > bestScore && free( px, py ) ) { bestScore = k; best = { x: px, y: py }; }
+      if ( bestScore === 32 ) break;
+    }
+    return best;
+  }, [ s, box ] );
+}
+
+// ---- the notes store (IndexedDB "study"): pages and their ink, boxes and sticky notes
+export function notesStore( page ) {
+  return page.evaluate( () => new Promise( ( resolve ) => {
+    const r = indexedDB.open( 'study' );
+    r.onerror = () => resolve( { pages: [], blobs: [] } );
+    r.onsuccess = async () => {
+      const db = r.result, out = {};
+      for ( const s of [ 'pages', 'blobs' ] ) {
+        if ( ! db.objectStoreNames.contains( s ) ) { out[ s ] = []; continue; }
+        out[ s ] = await new Promise( ( ok ) => { const q = db.transaction( s ).objectStore( s ).getAll(); q.onsuccess = () => ok( q.result ); q.onerror = () => ok( [] ); } );
+      }
+      db.close();
+      resolve( { pages: out.pages.map( ( p ) => ( { id: p.id, part: p.part, sec: p.sec, kind: p.bg && p.bg.kind, deleted: !! p.deleted } ) ),
+        blobs: out.blobs.map( ( b ) => ( { id: b.id, type: b.type, page: b.page, note: b.note || 0, deleted: !! b.deleted } ) ) } );
+    };
+  } ) );
+}
+
+// ---- review and exam: answer whatever question is showing, like a student who guesses
+export async function answerStep( page, modelBox ) {
+  const root = '#review-panel';
+  const tapHint = await visible( page, root + ' .rv-tap-hint' );
+  if ( tapHint ) {
+    const pt = await bonePoint( page, modelBox );
+    if ( pt ) { await page.touchscreen.tap( pt.x, pt.y ); await page.waitForTimeout( 600 ); }
+    if ( await visible( page, root + ' .rv-tap-hint' ) ) { const d = await visible( page, root + ' .rv-dunno' ); if ( d ) await d.tap(); }
+    return 'tap the model';
+  }
+  const inp = await visible( page, root + ' input.rv-input, ' + root + ' input[type=text]' );
+  if ( inp && await inp.isEditable() && ! ( await inp.inputValue() ) ) { await inp.tap(); await inp.fill( 'xương' ); await page.keyboard.press( 'Enter' ); return 'typed'; }
+  const check = await visible( page, root + ' .rv-check:not([disabled])' );
+  if ( check ) {
+    const picked = await page.locator( root + ' .rv-option[aria-pressed="true"]' ).count();
+    if ( ! picked ) { const o = await visible( page, root + ' .rv-option' ); if ( o ) { await o.tap(); return 'chose one'; } }
+    await check.tap(); return 'checked';
+  }
+  const opt = await visible( page, root + ' .rv-option:not([disabled]):not(.right):not(.wrong):not(.missed)' );
+  if ( opt && ! ( await visible( page, root + ' .rv-after .rv-primary, ' + root + ' .rv-next' ) ) ) { const t = ( await opt.textContent() ).trim().slice( 0, 30 ); await opt.tap(); return 'picked ' + t; }
+  const next = await visible( page, root + ' .rv-primary:not([disabled])' ) || await visible( page, root + ' .rv-btn:not([disabled]):not(.rv-skip):not(.rv-exam-finish)' );
+  if ( next ) { const t = ( await next.textContent() ).trim().slice( 0, 30 ); await next.tap(); return 'next: ' + t; }
+  return null;
+}
+
+// visible text and labels that contain Vietnamese letters (for the English view)
+const VI_LETTERS = '[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]';
+export function vietnameseOnScreen( page ) {
+  return page.evaluate( ( src ) => {
+    const re = new RegExp( src, 'i' ), out = new Set();
+    const shown = ( e ) => { if ( ! e ) return false; const r = e.getBoundingClientRect(); if ( ! r.width || ! r.height || r.bottom < 0 || r.top > innerHeight ) return false; const s = getComputedStyle( e ); return s.visibility !== 'hidden' && s.display !== 'none' && + s.opacity !== 0; };
+    const w = document.createTreeWalker( document.body, NodeFilter.SHOW_TEXT );
+    let n;
+    while ( ( n = w.nextNode() ) ) if ( re.test( n.textContent ) && shown( n.parentElement ) ) out.add( n.textContent.trim().slice( 0, 80 ) );
+    for ( const e of document.querySelectorAll( '[aria-label],[title],[placeholder]' ) ) {
+      if ( ! shown( e ) ) continue;
+      for ( const a of [ 'aria-label', 'title', 'placeholder' ] ) { const v = e.getAttribute( a ); if ( v && re.test( v ) ) out.add( a + ': ' + v.slice( 0, 80 ) ); }
+    }
+    return [ ...out ];
+  }, VI_LETTERS );
+}
