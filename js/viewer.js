@@ -534,7 +534,8 @@ export class Viewer {
       if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
-      const natural = naturalBy[ isTooth ? 'tooth' : 'bone' ];
+      // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
+      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : 'bone' ];
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
     }

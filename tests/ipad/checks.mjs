@@ -464,7 +464,8 @@ export const CHECKS = [
     // and the spread slider moves the others further while the selected part still stays put.
     id: 'spread', title: 'Spread: selected part stays put and in view, groups move together, slider', orientations: [ 'portrait' ],
     async run( t ) {
-      const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
+      // (a region marked spread_off has no spread at all: the inside of bone, whose layers sit one inside the other)
+      const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' && ! r.spread_off ).map( ( r ) => r.id ) );
       t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
       let shot = 0;
       for ( const id of ids ) {
