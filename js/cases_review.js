@@ -606,10 +606,11 @@ async function namedHighlight( app, f, { check, stage, out } ) {
     f.showCurrent();
     await until( () => ! v.tween, 3000 );
     await until( () => lm.relationPaint && lm.relationPaint.review && lm.relationPaint.ids.includes( entry.id ) && ! v.tween, 3000 );
-    // the panel's question flies to the landmark after the bone's own framing: let it land
-    await wait( 200 );
+    // the panel's question flies to the landmark after the bone's own framing (up to 2 s later on a
+    // slow device): let both flights land before measuring
+    await settled( v );
     await until( () => ! v.tween, 3000 );
-    await wait( 60 );
+    await settled( v );
     n ++;
     const rp = lm.relationPaint;
     const cut = lm.regions.overlay && lm.regions.overlay.part === entry.part && lm.regions.overlay.cuts.get( entry.id );
