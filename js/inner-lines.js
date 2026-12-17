@@ -11,6 +11,7 @@
 // one of its two faces turns towards the camera, so the far side never shows through.
 import * as THREE from 'three';
 import { shared, frameLook } from './cel-material.js';
+import { readJson } from './joined.js';
 
 // crease angle between the two faces of an edge, degrees: [ ridge, valley ] per material and
 // level. Coarser levels turn by more on the same rounded rim, so they need a larger angle.
@@ -230,7 +231,7 @@ export class InnerLines {
     this.namedMesh.visible = false;
     viewer.root.add( this.namedMesh );
     const url = viewer.section.namedLinesUrl;
-    if ( url ) fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( d ) => {
+    if ( url ) readJson( url ).then( ( d ) => {   // (a region with members: the list of its members' files, joined)
       if ( ! d || ! Array.isArray( d.lines ) ) return;
       const by = new Map();
       for ( const l of d.lines ) if ( this.slot.has( l.part ) && Array.isArray( l.points ) && l.points.length > 1 ) ( by.get( l.part ) || by.set( l.part, [] ).get( l.part ) ).push( l.points );

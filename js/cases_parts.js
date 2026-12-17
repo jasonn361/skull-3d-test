@@ -63,6 +63,17 @@ const WANT = {
     openMin: 2, eyesBack: 3, // after a search is cleared the region is open again: its eye and its two groups'
     chips: {},
   },
+  // the leg + pelvis view (2026-12-17): the pelvis region (both hip bones, sacrum, coccyx), then the leg's regions
+  // without its "hip" (the hip bone is the pelvis region's)
+  leg_pelvis_view: {
+    parts: 35, top: [ 'pelvis', 'thigh', 'knee', 'leg', 'ankle', 'foot' ],
+    counts: { pelvis: '4', hip_bones: '2', sacrum_coccyx: '2', thigh: '1', knee: '1', leg: '2', ankle: '7', foot: '20', tarsal_back: '2', tarsal_front: '5', metatarsals: '5', phalanges: '14', phalanges_proximal: '5', phalanges_middle: '4', phalanges_distal: '5' },
+    hide: { part: 'cuboid_r', group: 'ankle', count: '6/7' },
+    notDrawn: [ 'tarsals' ], loose: null, taps: [ 'hip_bone_l', 'femur_r', 'talus_r' ],
+    openMin: 2, eyesBack: 8, // after a search is cleared the first region is open again: the six regions' eyes and its two groups'
+    unlinked: [ 'region.hip' ], // the leg's hip region card: its region is the pelvis region here (it holds only the hip bone)
+    chips: {},
+  },
   // the trunk view (brief 64): the spine's two regions, then the ribcage's, each as in its own section
   trunk_view: {
     parts: 73, top: [ 'vertebrae', 'sacrum_coccyx', 'thoracic_cage' ],
@@ -285,7 +296,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
           $( 'card-close' ).click();
           await frame();
         }
-        const cardsOfType = [ ...content.cards.values() ].filter( ( c ) => c.type === 'region' || c.type === 'group' ).map( ( c ) => c.id );
+        const cardsOfType = [ ...content.cards.values() ].filter( ( c ) => ( c.type === 'region' || c.type === 'group' ) && ! ( want.unlinked || [] ).includes( c.id ) ).map( ( c ) => c.id );
         f.intro = { tipBoxes, intros: intros.map( ( g ) => g.node.id ), bad, ankle: linkIds( 'ankle' ), opens, closed: $( 'card' ).hidden, cardsOfType };
         test( 'every region with a card opens with its intro (the card\'s first core sentence, two lines at most, first in the box); the ankle links its two cards; every region and group card is linked once and each link opens its card; no tip box',
           tipBoxes === 0 && regions.length > 0 && regions.every( ( id ) => ui.groups.get( id )?.intro ) && ! bad.length
@@ -395,6 +406,14 @@ export async function runPartsCases( app, { check, stage, out } ) {
         f.search = { placeholders, t8: res.t8, kiem: res.kiem, six: res.six };
         ok = ok && J( res.t8 ) === J( [ 'vertebra_t8' ] ) && J( res.kiem ) === J( [ 'xiphoid_process' ] )
           && same( res.six, [ 'vertebra_c6', 'vertebra_t6', 'rib_6_r', 'rib_6_l', 'cartilage.costal_6_r', 'cartilage.costal_6_l' ] );
+      } else if ( section.id === 'leg_pelvis_view' ) {
+        // the leg + pelvis view: both hip bones by name (once each), the leg's cuneiforms, the coccyx
+        q( 'chau', 'xuong chau' );
+        q( 'chem', 'chem' );
+        q( 'cut', 'xuong cut' );
+        f.search = { placeholders, chau: res.chau, chem: bare( res.chem ), cut: res.cut };
+        ok = ok && same( res.chau, [ 'hip_bone_r', 'hip_bone_l' ] ) && J( bare( res.chem ) ) === J( [ 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform' ] )
+          && res.cut.includes( 'coccyx' ) && res.cut.every( ( id ) => [ 'sacrum', 'coccyx' ].includes( id ) );
       } else if ( section.id === 'pelvis' ) {
         // the pelvis view: a name without tone marks finds both hip bones; an English name; the coccyx
         q( 'chau', 'xuong chau' );
