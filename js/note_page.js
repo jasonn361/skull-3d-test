@@ -1604,7 +1604,10 @@ class NotePage {
     more.append( icon( 'more' ) );
     more.addEventListener( 'click', () => this.toggleMenu() );
     side.append( share, more );
-    bar.append( head, tools, side );
+    // 2026-12-17 (his ask: the name at the foot covered the page): the part's name and the page's title
+    // sit in the top row's middle, between the page buttons and Undo / Share (the buttons never move:
+    // the name takes the room that is left and is cut short with "…")
+    bar.append( head, this.pageHead, tools, side );
     // 2026-12-17 (his ask): what changes text (its size, a sticky note's paper, delete) is a second row
     // of the bar, shown while the text tool is on or a box is typed in (over the page: the page stays put)
     const tr = this.textRow = el( 'div' );
@@ -1626,7 +1629,7 @@ class NotePage {
     wrap.id = 'np-wrap';
     this.area = el( 'div' );
     this.area.id = 'np-area';
-    wrap.append( this.area, this.lines, this.pill, this.pageHead );
+    wrap.append( this.area, this.lines, this.pill );
     root.append( bar, wrap );
     $( 'app' ).append( root );
   }
