@@ -405,7 +405,7 @@ export class Book {
     pg.going = true;
     const v = pg.ink.getView(), sheet = pg.page.sheet, H = sheet.h * v.scale, aw = pg.area.clientWidth;
     const top = dir === 'next' ? v.oy + H + L.join : v.oy - L.join - L.h;
-    const startView = { scale: L.s, ox: ( aw - L.w ) / 2, oy: top, glide: gliding ? pg.ink.glideNow() : null };
+    const startView = { scale: L.s, ox: ( aw - L.w ) / 2, oy: top, glide: gliding ? pg.ink.holdGlide() : null };
     // the page she leaves, drawn as it is now, at its place (it shows while the next one opens)
     let canvas = null;
     try {

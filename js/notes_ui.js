@@ -831,14 +831,17 @@ class NotesFeature {
           if ( r.thumb ) this.setThumb( r.pageId, r.thumb );
           this.noted = null;
           this.gridKey = null;
+          // brief 48: a turn of the book: the next page opens at once (no layout, no focus between); the
+          // lists under the page (parts tree, Notes tab, My notes) are hidden and are filled again when
+          // the notes close (2026-12-17: not on every turn, which held up the glide)
+          if ( r.handoff ) return;
           this.host.refreshTree?.();
-          // brief 48: a turn of the book: the next page opens at once (no layout, no focus between)
-          if ( r.handoff ) { this.refresh(); if ( this.my ) this.fillMyNotes(); return; }
           // a page of another region left: that region opens at the page's part (the Notes tab)
           if ( o.away ) {
             const entry = SECTIONS.find( ( s ) => s.id === part.sec );
             if ( entry && this.app.switchSection ) { this.app.switchSection( entry, part.id, { tab: 'notes' } ); return; }
           }
+          if ( this.pendingShow ) { const id = this.pendingShow; this.pendingShow = null; if ( id === part.id ) this.showPart( id ); }
           this.host.layout( false, false );
           this.refresh();
           if ( this.my ) this.fillMyNotes();
@@ -920,19 +923,15 @@ class NotesFeature {
     this.showPart( tg.part );
     return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, enter: dir } );
   }
+  // (his report: scrolling lagged at each new part) a turn of the book does not stop for the 3D view and
+  // the card behind the notes: picking the part there takes a moment (its spread), so it waits until
+  // the notes close (2026-12-17; the 3D window in the notes is its own view, it needs no pick)
   showLater( id ) {
-    clearTimeout( this.showT );
-    const go = () => {
-      const pg = openPage();
-      if ( pg && ( pg.going || ( pg.ink && pg.ink.glideNow && pg.ink.glideNow() ) ) ) { this.showT = setTimeout( go, 250 ); return; }
-      this.showT = 0;
-      if ( pg && pg.part && pg.part.id !== id ) return; // she went on to another part
-      this.showPart( id );
-    };
-    this.showT = setTimeout( go, 400 );
+    clearTimeout( this.showT ); this.showT = 0;
+    this.pendingShow = id;
   }
   showPart( id ) {
-    clearTimeout( this.showT ); this.showT = 0;
+    clearTimeout( this.showT ); this.showT = 0; this.pendingShow = null;
     this.closeMyNotes();
     if ( this.viewer.selected !== id && this.viewer.parts.has( id ) ) this.app.pickFromList( id );
     this.card.showTab( 'notes' );

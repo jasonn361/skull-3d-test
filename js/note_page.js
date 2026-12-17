@@ -1478,6 +1478,10 @@ class NotePage {
       root.classList.add( 'np-enter-' + this.o.enter );
       setTimeout( () => root.classList.remove( 'np-enter-' + this.o.enter ), 400 );
     }
+    // (2026-12-17, the flash at a page turn) the new page's buttons show their state at once: no fade
+    // of the pressed tool or the greyed undo from the plain look in the first frames
+    root.classList.add( 'np-instant' );
+    requestAnimationFrame( () => requestAnimationFrame( () => root.classList.remove( 'np-instant' ) ) );
     root.tabIndex = - 1;
     root.setAttribute( 'role', 'dialog' );
     root.setAttribute( 'aria-label', fill( t( 'np_title' ), { name } ) );
@@ -2089,7 +2093,7 @@ class NotePage {
     if ( this.closed ) return;
     let v = this.offModel ? 'off' : viewWant();
     if ( v === 'split' && ! this.canSplit() ) v = 'mini';
-    if ( v === 'mini' ) { if ( this.full ) this.closeFull( true ); this.laterMini( 0 ); }
+    if ( v === 'mini' ) { if ( this.full ) this.closeFull( true ); clearTimeout( this.miniT ); if ( miniCarry ) this.openMini(); else this.laterMini( 0 ); } // (the page before's model is taken in the same frame: no blink)
     else if ( v === 'split' || v === 'full' ) { clearTimeout( this.miniT ); this.closeMini(); if ( ! this.full || this.full.kind !== v ) { if ( this.full ) this.closeFull( true ); this.openFull( v ); } }
     else { clearTimeout( this.miniT ); this.closeMini(); if ( this.full ) this.closeFull( true ); }
     this.syncModes();
@@ -2527,11 +2531,15 @@ class NotePage {
     const key = ( e ) => { if ( this.full === f && e.key === 'Escape' && f.kind === 'full' ) { e.preventDefault(); e.stopImmediatePropagation(); this.setMode( viewGet( VIEW_BACK, 'off' ) ); } };
     window.addEventListener( 'keydown', key, true );
     f.off.push( () => window.removeEventListener( 'keydown', key, true ) );
-    f.session.redraw();
+    // (a view taken over from the page before shows the same model as it was: its picture is kept, no
+    // redraw at a page turn, which held up the scroll)
+    if ( ! f.adopted ) f.session.redraw();
+    else { f.inkKey = null; this.fullInk( f ); } // (this page's own strokes on it)
+    f.adopted = false;
     this.syncModes();
   }
   adoptFull( c ) {
-    const f = this.full = { el: c.el, session: c.session, lease: null, meta: c.meta, off: [], kind: c.kind, part: c.part, ink: c.el.querySelector( '.np-full-ink' ) };
+    const f = this.full = { el: c.el, session: c.session, lease: null, meta: c.meta, off: [], kind: c.kind, part: c.part, ink: c.el.querySelector( '.np-full-ink' ), adopted: true };
     c.el.id = 'np-full';
     this.root.append( c.el );
     this.placeFull( f );

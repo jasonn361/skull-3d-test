@@ -587,9 +587,13 @@ export class Ink {
   }
   // the glide running now ({ vx, vy } area px per ms) or null; glideFrom: a glide carried over from the page before
   glideNow() { return this.glide ? { vx: this.glide.vx, vy: this.glide.vy } : null; }
+  // (holdGlide: the page is being left; its glide stops where it is, with no redraw, and the next page
+  // carries it on from the same place, the time between counted: no step back at the turn)
+  holdGlide() { const g = this.glide; this.glide = null; return g ? { vx: g.vx, vy: g.vy, t: performance.now() } : null; }
   glideFrom(g) {
     if (!g || !isFinite(g.vx) || !isFinite(g.vy) || Math.hypot(g.vx, g.vy) < K.GLIDE_STOP) return;
-    this.glide = { vx: g.vx, vy: g.vy, t: performance.now() };
+    const now = performance.now();
+    this.glide = { vx: g.vx, vy: g.vy, t: isFinite(g.t) && g.t <= now ? g.t : now };
     this._sched();
   }
   // the glide is over (settle: it ran out by itself, the view is at rest); true if there was one
@@ -977,6 +981,7 @@ export class Ink {
   _live() { return [...this.ptr.values()].filter(p => p.type === 'touch' && (p.role === 'free' || p.role === 'draw')); }
 
   _down(e) {
+    this.lastTouch = performance.now(); // (the host waits for a quiet moment for its slower work)
     // a finger, the pen or the mouse on the page catches a glide (a finger that catches it is no tap)
     const byTouch = (e.pointerType || 'mouse') === 'touch';
     if (this._glideEnd(false, byTouch) && byTouch) this.caught = e.pointerId;

@@ -776,3 +776,6 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
   #np-text-row .np-sep { margin: 0 2px; }
 }
 @media (max-width: 1000px) and (min-width: 700px) { #np-text-row { justify-content: center; } }
+
+/* a page that just opened: its buttons show their state at once (no fade at a page turn) */
+#note-page.np-instant, #note-page.np-instant * { transition: none !important; }
