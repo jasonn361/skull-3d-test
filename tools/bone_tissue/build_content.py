@@ -105,6 +105,7 @@ SCALE_NOTE = {
     'bc_compact_bone_model': BLOCK, 'bc_flat_bone_model': VAULT,
 }
 # parts best seen on the block's top face (the cross-section of the osteons)
+PROXIMAL_FRAME = ['bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line', 'bc_articular_cartilage']
 TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
             'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels'}
 # a research fact reworded to leave out a thing the model does not draw (the cut keeps what both sources say)
@@ -275,11 +276,13 @@ def main():
     reg = json.loads(mt.group(1))
     entry = {'id': SEC, 'status': 'ready', 'label': LABEL, 'vi_draft': True, 'group': 'tissue', 'layers': ['bone'],
              'pack': f'content/{SEC}/pack.json', 'read': ['tree', 'tips', 'cards', 'facts', 'questions'],
-             'features': ['review'], 'cases': ['review'], 'spread_off': True,
-             'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'focusMaxDistance': 2.4,
+             'features': ['review'], 'cases': ['review'], 'spread_off': True, 'select_focus': True,
+             'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'minDistance': 0.03, 'focusMaxDistance': 2.4,
                       'framingCases': ['bc_compact_bone', 'bc_osteon', 'bc_nutrient_foramen'],
                       # a picked layer is seen from where its cut face shows (the bone and the vault from the front, the block from its corner)
-                      'partView': {p: ('top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items()}},
+                      # parts spread over the pieces: framed on the femur's upper end, where they show best
+                      'partBox': {p: [-0.05, 0.34, -0.09, 0.05, 0.46, 0.01] for p in PROXIMAL_FRAME},
+                      'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items()}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs

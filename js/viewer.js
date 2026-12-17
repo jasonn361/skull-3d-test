@@ -64,6 +64,7 @@ const SEL_RIM_COLOR = new THREE.Color( '#06243D' );
 const SEL_WIDTH = 2.5;
 const SEL_RIM = 1;
 const SEL_XRAY_ALPHA = 0.28;
+const SEL_XRAY_FOCUS_ALPHA = 0.12; // selectFocus sections: the rest is greyed, so a fainter see-through layer
 const SEL_PULSE_MS = 650;
 const SEL_PULSE_PX = 1.5;
 
@@ -1070,6 +1071,11 @@ export class Viewer {
     if ( ! this._grey ) this._grey = deriveTones( '#b9bec6', { cavity: CODED_CAVITY } );
     return this._grey;
   }
+  // the rest of a selectFocus section while a part is picked: a dark grey that steps back
+  _dimTone() {
+    if ( ! this._dim ) this._dim = deriveTones( '#767c86', { cavity: CODED_CAVITY } );
+    return this._dim;
+  }
   setTints( tints ) {
     const next = tints && tints.size ? new Map() : null;
     if ( next ) {
@@ -1092,10 +1098,12 @@ export class Viewer {
     this._plain = this._isPlain();
     // outline: 2 CSS px at pixel ratio 1, 1.75 on high-density screens (never under 1.5)
     const width = ( window.devicePixelRatio || 1 ) < 1.5 ? 2 : 1.75;
+    // a section whose parts lie inside one another (selectFocus): the picked part in its colours, the rest grey
+    const focus = this._focus || ( this.section.selectFocus && this.selected && ! this._plain ? new Set( [ this.selected ] ) : null );
     for ( const [ id, p ] of this.parts ) {
       const sel = id === this.selected && ! this._plain;
       // every part in its own colours, the selected one too (the outline marks it)
-      const src = this._tints?.get( id ) || ( this._focus && ! this._focus.has( id ) ? this._greyTone() : this.lookMode === 'coded' ? p.coded : p.natural );
+      const src = this._tints?.get( id ) || ( focus && ! focus.has( id ) ? ( this._focus ? this._greyTone() : this._dimTone() ) : this.lookMode === 'coded' ? p.coded : p.natural );
       const u = p.mat.uniforms;
       u.uBase.value.copy( src.base );
       u.uMid.value.copy( src.mid );
@@ -1118,6 +1126,12 @@ export class Viewer {
     const p = this.selected && this.parts.get( this.selected );
     const show = !! ( p && p.mesh && ! p.hidden && ! p.missing && ! this.fallback && ! this._plain );
     this.xray.visible = show;
+    // parts inside one another (selectFocus): a faint see-through layer, the rest is grey already
+    this.xray.material.uniforms.uAlpha.value = this.section.selectFocus ? SEL_XRAY_FOCUS_ALPHA : SEL_XRAY_ALPHA;
+    // cut-open shells (the periosteum of a halved bone) show their inside: both faces mark the
+    // stencil, or the blue outline's hull would fill the open shell
+    const side = this.section.selectFocus ? THREE.DoubleSide : THREE.FrontSide;
+    if ( this.xray.material.side !== side ) { this.xray.material.side = side; this.xray.material.needsUpdate = true; }
     // the overlay sits where the selected part is drawn (it may be sliding home after a spread)
     if ( p && p.mesh ) this.xray.matrix.copy( p.mesh.matrix ); else this.xray.matrix.identity();
     this.xray.matrixWorldNeedsUpdate = true;
@@ -2487,9 +2501,25 @@ export class Viewer {
     const m = this.root.matrixWorld, v = new THREE.Vector3(), box = new THREE.Box3();
     const n = pts.length / 3;
     for ( let i = 0; i < n; i ++ ) box.expandByPoint( v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ) );
+    // a part spread over several pieces (inside bone: spongy bone at both ends of the femur and in
+    // the block) can be framed on one place of it: view.partBox[ id ], [ x0, y0, z0, x1, y1, z1 ] in model space
+    const pb = this.section.partBox?.[ id ];
+    const inBox = ( i ) => ! pb || ( pts[ 3 * i ] >= pb[ 0 ] && pts[ 3 * i ] <= pb[ 3 ] && pts[ 3 * i + 1 ] >= pb[ 1 ] && pts[ 3 * i + 1 ] <= pb[ 4 ] && pts[ 3 * i + 2 ] >= pb[ 2 ] && pts[ 3 * i + 2 ] <= pb[ 5 ] );
+    if ( pb ) {
+      box.makeEmpty();
+      for ( let i = 0; i < n; i ++ ) if ( inBox( i ) ) box.expandByPoint( v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ) );
+      if ( box.isEmpty() ) return null;
+    }
     const target = box.getCenter( new THREE.Vector3() );
     let r = 0;
-    for ( let i = 0; i < n; i ++ ) r = Math.max( r, v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ).distanceTo( target ) );
+    for ( let i = 0; i < n; i ++ ) if ( inBox( i ) ) r = Math.max( r, v.set( pts[ 3 * i ], pts[ 3 * i + 1 ], pts[ 3 * i + 2 ] ).applyMatrix4( m ).distanceTo( target ) );
+    // the whole place is framed (the part may fill only some of it: red marrow in the neck)
+    if ( pb ) {
+      const pbox = new THREE.Box3( new THREE.Vector3( pb[ 0 ], pb[ 1 ], pb[ 2 ] ), new THREE.Vector3( pb[ 3 ], pb[ 4 ], pb[ 5 ] ) ).applyMatrix4( m );
+      pbox.getCenter( target );
+      const sz = pbox.getSize( v );
+      r = Math.hypot( sz.x, sz.y ) / 2;
+    }
     const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
     const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
     const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * this.camera.aspect;
@@ -2890,12 +2920,20 @@ export class Viewer {
   // centre (where it stands or will stand when spread), so turning goes round the part. After a
   // deselection the same glide takes the target back to the middle of the model, once. Nothing
   // while a flight runs (the flight sets the target; the glide finishes the centring after it).
+  // the point turned round for the selected part: its centre, or the middle of its framed place
+  // (view.partBox: a part spread over several pieces), worked out once per part
+  _pivotPoint( id ) {
+    if ( ! this.section.partBox?.[ id ] ) return this.partCenter( id );
+    if ( this._pbPivot?.id !== id ) this._pbPivot = { id, at: this.fitSphere( id )?.target || null };
+    return this._pbPivot.at ? this._pbPivot.at.clone() : this.partCenter( id );
+  }
+
   _stepPivot( dt ) {
     if ( ! this.pivotOnSelect ) { this._pivotBack = false; return false; }
     const id = this.selected, p = id && this.parts.get( id );
     if ( id && this._pivotHold === id ) return false; // moved sideways by her: left where she put it
     let want = null;
-    if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this.partCenter( id ); this._pivotBack = true; }
+    if ( p && p.mesh && ! p.hidden && this.stressCount === 1 ) { want = this._pivotPoint( id ); this._pivotBack = true; }
     else if ( ! id && this._pivotBack ) want = this.center.clone().applyMatrix4( this.root.matrixWorld );
     if ( ! want ) return false;
     const target = this.controls.target, d = want.sub( target ), far = d.length();
