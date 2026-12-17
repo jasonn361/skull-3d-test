@@ -118,7 +118,20 @@ def lm_card(cid, kind, depth, vi, vi_alt, en, facts_core, facts_extra=(), part='
             "facts": list(facts_core) + list(facts_extra)}
     if on_model:
         card['on_model'] = on_model
+    if cid in VIEWS:
+        card['view'] = list(VIEWS[cid])
     return card
+
+
+# the side a pelvis-wide item is seen from when it is picked: [theta, phi] in the viewer's frame (front 0, pi/2;
+# back pi; the right side -pi/2; phi 0 from above, pi from below)
+VIEWS = {
+    'pelvis.pelvic_inlet': (0, 0.6), 'pelvis.lesser_pelvis': (0, 0.6), 'pelvis.linea_terminalis': (0, 0.6),
+    'pelvis.greater_pelvis': (0, 1.05), 'pelvis.pelvic_outlet': (0, 2.6), 'pelvis.pubic_arch': (0, 2.05),
+    'pelvis.subpubic_angle': (0, 2.05), 'joint.pubic_symphysis': (0, 1.75), 'joint.sacroiliac': (3.1416, 1.2),
+    'space.greater_sciatic_foramen': (-2.2, 1.6), 'space.lesser_sciatic_foramen': (-2.2, 1.75),
+    'joint.sacrococcygeal': (3.1416, 1.75),
+}
 
 
 # the bony pelvis as a whole: a group card over the four bones (tree group "bony_pelvis")
