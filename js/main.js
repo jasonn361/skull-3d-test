@@ -29,7 +29,8 @@ const DEV = params.get( 'dev' ) === '1' || SELFTEST;
 const LEVELS = [ 'low', 'medium', 'full' ];
 const oneOf = ( v, list ) => ( list.includes( v ) ? v : null );
 // the version mark of this page (a meta tag in index.html)
-const VERSION = document.querySelector( 'meta[name="skull-version"]' )?.content || '';
+// the release number MAJOR.MINOR.PATCH (VERSIONING.md); builds before 9.0.0 only had the skull-version stamp
+const VERSION = document.querySelector( 'meta[name="app-version"]' )?.content || document.querySelector( 'meta[name="skull-version"]' )?.content || '';
 if ( DEV ) document.documentElement.classList.add( 'dev' );
 
 const section = chooseSection( S.section );
@@ -946,6 +947,8 @@ function syncControls() {
   bits.push( auto ? 'auto' : 'pinned' );
   if ( tris ) bits.push( t( 'detail_' + state.level ), `${ tris.toLocaleString( loc ) } ${ t( 'triangles' ) }`, 'moving x' + ( viewer?.moveScale ?? 1 ) );
   $( 'tri-count' ).textContent = bits.join( ' · ' );
+  const ver = $( 'menu-version' );
+  if ( ver ) { ver.textContent = VERSION ? t( 'app_version' ).replace( '{v}', VERSION ) : ''; ver.hidden = ! VERSION; }
   document.title = SELFTEST && /SELFTEST/.test( document.title ) ? document.title : t( section.labelKey );
   syncApart();
 }
