@@ -34,7 +34,7 @@ CONFIRMED = {'góc ức', 'mỏm mũi kiếm', 'sụn sườn', 'ụ nhô', 'eo 
              'rãnh sườn', 'củ cơ bậc thang trước', 'rãnh tĩnh mạch dưới đòn', 'rãnh động mạch dưới đòn', 'lồi củ cơ răng trước',
              'ụ đỉnh', 'đường thái dương trên', 'đường thái dương dưới', 'lỗ đỉnh', 'góc bướm', 'góc chũm', 'móc chân bướm',
              'đầu sườn', 'mào đầu sườn', 'mỏm sườn', 'hố sườn', 'hố sườn trên', 'hố sườn dưới', 'hố sườn ngang', 'hố khớp trên',
-             'diện khớp trước', 'diện khớp sau'}
+             'diện khớp trước', 'diện khớp sau', 'khớp đầu sườn'}
 ROMAN = __import__('re').compile(r'\s+(?:[IVX]+|đốt (?:đội|trục)|răng đốt trục|đốt sống [a-zà-ỹ ]+|xương [a-zà-ỹ ]+)$')
 PACKS = ('vertebral_column', 'thorax', 'pelvis', 'lower_limb', 'leg_pelvis_view', 'upper_limb')
 
