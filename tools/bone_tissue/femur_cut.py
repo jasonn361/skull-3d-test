@@ -18,8 +18,8 @@ from shapely.ops import polygonize, unary_union
 
 from geom import Mesh, merge, prism, tube
 
-PERI, CART, ENDO = 0.0009, 0.0028, 0.0007
-T_SHAFT, T_END = 0.0058, 0.0012
+# periosteum and endosteum are drawn thicker than real (real: about 0.1 mm; one cell layer) so they can be seen
+PERI, ENDO = 0.00035, 0.0003
 
 
 def read_part(path, name):
@@ -172,115 +172,301 @@ def femur_cut(lv, rng, glb_path):
     sol = np.linalg.lstsq(A, (top ** 2).sum(1), rcond=None)[0]
     hc = sol[:3]
     hr = math.sqrt(sol[3] + hc @ hc)
-    # joint surfaces: the head, and the lower end where the surface faces down or back (the condyles)
-    def articular(p, n):
-        if np.linalg.norm(p - hc) < hr + 0.003 and p[1] > hc[1] - hr * 0.55:
-            return True
-        return p[1] < 0.042 and (n[1] < -0.35 or n[2] < -0.55) and abs(n[0]) < 0.75
-    art_v = np.array([articular(p, n) for p, n in zip(P, N)])
+    # the neck's axis, from the middle of the neck section to the head's centre (2D, in the cut plane)
+    neck_mid = P[(P[:, 1] > 0.885 * L) & (P[:, 1] < 0.905 * L) & (P[:, 0] > hc[0] - 0.045) & (P[:, 0] < hc[0] - 0.012)]
+    nm = neck_mid[:, :2].mean(0) if len(neck_mid) else np.array([hc[0] - 0.03, 0.89 * L])
+    neck_dir = np.array([hc[0], hc[1]]) - nm
+    neck_dir /= np.linalg.norm(neck_dir)
+    perp = np.array([-neck_dir[1], neck_dir[0]])
+    nd3 = np.array([neck_dir[0], neck_dir[1], 0.0])
+    # fovea capitis: a pit just below and behind the head's apex, bare of cartilage (the ligament of the head)
+    fov = nd3 + np.array([0, -0.35, -0.25])
+    fov /= np.linalg.norm(fov)
+
+    def smooth(e0, e1, x):
+        t = min(1.0, max(0.0, (x - e0) / (e1 - e0)))
+        return t * t * (3 - 2 * t)
+
+    # joint cartilage thickness (m) at a surface point; 0 = no cartilage. Head: thickest on the upper dome
+    # (about 2.5 mm), thinning to nothing at the head-neck junction; none in the fovea. Condyles: about 2.2 mm in
+    # the middle, thinning to their edges; none in the intercondylar notch.
+    def cart_t(p, n):
+        v = p - hc
+        dist = np.linalg.norm(v)
+        if dist < hr + 0.004:
+            d = (v @ nd3) / hr
+            if d < -0.45:
+                return 0.0
+            if math.acos(max(-1, min(1, (v / dist) @ fov))) < 0.2:
+                return 0.0
+            up = max(0.0, v[1] / hr)
+            return 0.0025 * smooth(-0.45, 0.05, d) * (0.65 + 0.35 * up)
+        if p[1] < 0.045:
+            face = max(-n[1], -n[2])
+            if abs(n[0]) > 0.75 or face < 0.35:
+                return 0.0
+            if n[1] < -0.35 and p[1] > 0.02 and n[2] > -0.55:
+                return 0.0          # roof of the intercondylar notch
+            return 0.0022 * smooth(0.35, 0.8, face)
+        return 0.0
+    ct = np.array([cart_t(p, n) for p, n in zip(P, N)])
+    art_v = ct > 0.00015
 
     pos, nrm, tri, src = clip_back(P, N, I)
+    # thickness at the new (cut) vertices: from the nearest original vertex of the same triangle
+    ctp = np.zeros(len(pos))
+    ctp[:len(P)] = ct
+    for t_, s_ in zip(tri, src):
+        for v_ in t_:
+            if v_ >= len(P):
+                ctp[v_] = max(ctp[v_], ct[I[s_]].mean())
     art_t = art_v[I[src]].sum(1) >= 2
-    surf = lambda sel, off: Mesh(np.where(np.isclose(pos[:, 2], 0)[:, None], pos + nrm * off * np.array([1, 1, 0]), pos + nrm * off), nrm, tri[sel])
+    flat = np.isclose(pos[:, 2], 0)[:, None]
+    def surf(sel, off):
+        off = np.asarray(off)[:, None] if np.ndim(off) else off
+        return Mesh(np.where(flat, pos + nrm * off * np.array([1, 1, 0]), pos + nrm * off), nrm, tri[sel])
     parts = {}
     parts['bc_compact_bone'] = [surf(np.ones(len(tri), bool), 0.0)]
-    parts['bc_periosteum'] = [surf(~art_t, PERI)]
-    parts['bc_articular_cartilage'] = [surf(art_t, CART)]
+    # the fovea has no periosteum either (the ligament of the head attaches there)
+    fov_t = np.array([np.linalg.norm(pos[t_].mean(0) - hc) < hr + 0.004 and
+                      math.acos(max(-1, min(1, ((pos[t_].mean(0) - hc) / (np.linalg.norm(pos[t_].mean(0) - hc) + 1e-12)) @ fov))) < 0.2
+                      for t_ in tri])
+    parts['bc_periosteum'] = [surf(~art_t & ~fov_t, PERI)]
+    parts['bc_articular_cartilage'] = [surf(art_t, np.maximum(ctp, 0.0002))]
 
     # 2D layers on the cut face
-    xs = np.array(outline.exterior.coords)
-    art_pts = [Point(p[0], p[1]) for p, a in zip(P, art_v) if a and abs(p[2]) < 0.006]
-    art_zone = unary_union([p.buffer(0.005) for p in art_pts]) if art_pts else Polygon()
     ring_out = outline.buffer(PERI, join_style=1).difference(outline)
-    cart_ring = outline.buffer(CART, join_style=1).difference(outline).intersection(art_zone)
-    peri_ring = ring_out.difference(art_zone.buffer(0.0005))
+    ext = np.array(outline.exterior.coords)
+    dense = LineString(ext).segmentize(0.0006)
+    circles, near_art = [], []
+    for q in np.array(dense.coords):
+        p3 = np.array([q[0], q[1], 0.0])
+        # the surface normal in the plane: pointing out of the outline
+        nn = np.array([0.0, 0.0, 0.0])
+        t = cart_t(p3, _plane_normal(outline, q))
+        if t > 0.00015:
+            circles.append(Point(q).buffer(t, quad_segs=3))
+            near_art.append(Point(q).buffer(0.0012, quad_segs=2))
+    cart_ring = unary_union(circles).difference(outline) if circles else Polygon()
+    art_zone = unary_union(near_art) if near_art else Polygon()
+    peri_ring = ring_out.difference(art_zone)
 
-    # where the shaft is: below the lesser trochanter, above the condyles (fractions of the length)
-    y_s0, y_s1 = 0.20 * L, 0.70 * L
-    bands = []
-    for k in range(24):
-        ya, yb = L * k / 24, L * (k + 1) / 24
-        ym = (ya + yb) / 2
-        if ym < y_s0:
-            s = max(0.0, (ym - 0.08 * L) / (y_s0 - 0.08 * L))
-        elif ym > y_s1:
-            s = max(0.0, 1 - (ym - y_s1) / (0.80 * L - y_s1))
-        else:
-            s = 1.0
-        s = s * s * (3 - 2 * s)
-        t = T_END + (T_SHAFT - T_END) * s
-        bands.append(outline.buffer(-t, join_style=1).intersection(box(-1, ya - 1e-4, 1, yb + 1e-4)))
-    inner = smooth_outline(unary_union(bands), 0.0015)
+    # wall (compact bone) thickness round the cut outline
+    y_s0, y_s1 = 0.19 * L, 0.81 * L       # the shaft: above the condyles' flare, up to the lesser trochanter
+    def wall_t(q):
+        x, y = q
+        v = np.array([x - hc[0], y - hc[1]])
+        if np.linalg.norm(v) < hr * 1.02 and (v @ neck_dir) > -0.45 * hr:
+            return 0.0007                             # thin shell over the head
+        medial = x > 0.006
+        t_mid = 0.0070 if medial else 0.0065
+        if y < y_s0:
+            return 0.0007 + (t_mid - 0.0007) * smooth(0.06 * L, y_s0 + 0.03 * L, y)
+        if y <= y_s1:
+            return t_mid * (1 - 0.15 * smooth(0.55 * L, y_s1, y) * (0 if medial else 1))
+        # above the shaft: the medial wall stays thick up the lower side of the neck (calcar); the lateral wall
+        # thins into the greater trochanter; the upper side of the neck and the trochanter's top are thin
+        below_axis = (neck_dir[0] * v[1] - neck_dir[1] * v[0]) < 0
+        if below_axis and medial:
+            return 0.0045 + (0.0060 - 0.0045) * (1 - smooth(y_s1, 0.86 * L, y))
+        if below_axis:
+            return 0.0010 + (t_mid * 0.85 - 0.0010) * (1 - smooth(y_s1, 0.86 * L, y))
+        return 0.0010
+    inn = []
+    for q in np.array(dense.coords)[:-1]:
+        nrm2 = _plane_normal(outline, q)
+        inn.append(q - nrm2[:2] * wall_t(q))
+    inner = Polygon(inn).buffer(0)
+    inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
+    inner = smooth_outline(inner.intersection(outline.buffer(-0.0006)), 0.0008)
+    inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
     compact_face = outline.difference(inner)
-    cav_box = box(-1, y_s0 + 0.01, 1, y_s1 - 0.01)
-    cavity = outline.buffer(-T_SHAFT - ENDO, join_style=1).intersection(cav_box)
-    cavity = cavity.buffer(-0.004, join_style=1).buffer(0.004, join_style=1)
+
+    # marrow cavity: the shaft's canal, ends ragged where the spongy bone of the metaphyses begins
+    xb = outline.bounds
+    top_edge = [(x, y_s1 + 0.004 * math.sin(x * 420) + 0.002 * math.sin(x * 1300)) for x in np.linspace(xb[0], xb[2], 30)]
+    bot_edge = [(x, y_s0 + 0.004 * math.sin(x * 380 + 1) + 0.002 * math.sin(x * 1100)) for x in np.linspace(xb[2], xb[0], 30)]
+    cav_box = Polygon(bot_edge[::-1] + top_edge[::-1]).buffer(0)
+    cav_box = Polygon(top_edge + [(xb[2], y_s0)] + bot_edge + [(xb[0], y_s1)]).buffer(0) if cav_box.is_empty else cav_box
+    cav_box = Polygon(list(bot_edge[::-1]) + list(top_edge[::-1])).buffer(0)
+    cavity = inner.buffer(-ENDO, join_style=1).intersection(cav_box)
+    cavity = cavity.buffer(-0.002, join_style=1).buffer(0.002, join_style=1)
     cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
     endo = cavity.buffer(ENDO, join_style=1).difference(cavity).intersection(inner)
 
-    # epiphyseal lines: across the base of the head (square to the neck) and across the lower end
-    neck_dir = np.array([hc[0], hc[1]]) - np.array(inner.intersection(box(-1, L - 0.11, 1, L - 0.06)).centroid.coords[0])
-    neck_dir /= np.linalg.norm(neck_dir)
-    perp = np.array([-neck_dir[1], neck_dir[0]])
-    base = np.array([hc[0], hc[1]]) - neck_dir * hr * 0.55
-    pts = [base + perp * u + neck_dir * 0.0015 * math.sin(u * 700) for u in np.linspace(-hr * 1.3, hr * 1.3, 40)]
-    line_head = LineString(pts).buffer(0.0007, cap_style=2)
+    # epiphyseal lines (adult scars of the growth plates), about 0.5 mm wide:
+    # head: a smooth cap-shaped curve across the base of the head (the neck's end bulges into the head);
+    # greater trochanter: an oblique line across its base; lower end: an undulating line at the adductor
+    # tubercle's level, rising to a peak in the middle and cupping a little at the sides.
+    base = np.array([hc[0], hc[1]]) - neck_dir * hr * 0.62
+    pts = [base + perp * u + neck_dir * 0.0035 * (1 - (u / (hr * 1.1)) ** 2) for u in np.linspace(-hr * 1.1, hr * 1.1, 40)]
+    line_head = LineString(pts).buffer(0.0004, cap_style=2)
+    # trochanter: from the lateral wall at 0.865 L to the notch between trochanter and neck
+    tops = []
+    for x in np.linspace(xb[0] + 0.012, hc[0] - 0.02, 40):
+        col = outline.intersection(LineString([(x, 0.80 * L), (x, L + 0.01)]))
+        if not col.is_empty:
+            tops.append((x, col.bounds[3]))
+    notch = min(tops, key=lambda t: t[1]) if tops else (xb[0] + 0.02, 0.92 * L)
+    tr0 = (xb[0], 0.862 * L)
+    line_tr = LineString([tr0, ((tr0[0] + notch[0]) / 2 + 0.002, (tr0[1] + notch[1]) / 2 - 0.003), (notch[0], notch[1] - 0.004)])
+    line_tr = LineString(_spline(np.array(line_tr.coords), 20)).buffer(0.0004, cap_style=2)
     y_d = 0.034
-    xb = outline.bounds
-    pts = [(x, y_d + 0.002 * math.sin((x - xb[0]) * 160) + 0.0008 * math.sin(x * 900)) for x in np.linspace(xb[0], xb[2], 50)]
-    line_low = LineString(pts).buffer(0.0007, cap_style=2)
-    eline = unary_union([line_head, line_low]).intersection(inner)
+    xc_d = (xb[0] + xb[2]) / 2
+    hw = (xb[2] - xb[0]) / 2
+    pts = [(x, y_d + 0.004 * math.exp(-((x - xc_d) / 0.009) ** 2) - 0.0015 * math.exp(-((abs(x - xc_d) - 0.016) / 0.006) ** 2)
+            + 0.003 * ((x - xc_d) / hw) ** 4) for x in np.linspace(xb[0], xb[2], 60)]
+    line_low = LineString(pts).buffer(0.0004, cap_style=2)
+    eline = unary_union([line_head, line_tr, line_low]).intersection(inner)
     spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline.buffer(0.0002))
 
-    holes = trabecular_holes(spongy, lv['trab'], lv['strut'], 1.9, rng)
+    # trabeculae: the real proximal-femur systems (principal compressive and tensile, secondary compressive and
+    # tensile, greater-trochanter group, Ward's triangle left sparse between them), vertical plates with
+    # cross-ties in the lower end, and a sparse background network of cross-ties. Struts are drawn about 2.5 times
+    # thicker and further apart than real (real: about 0.2 mm thick, 0.6-0.8 mm apart) so they can be seen (about 3x).
+    sp = lv['trab_sp']
+    st = lv['trab_st']
+    curves = []
+    def inner_pts(x0, x1, y0, y1, n, side):
+        out = []
+        for yy in np.linspace(y0, y1, n):
+            row = inner.intersection(LineString([(x0, yy), (x1, yy)]))
+            if row.is_empty:
+                continue
+            bx = row.bounds
+            out.append(np.array([bx[2] if side > 0 else bx[0], yy]))
+        return out
+    def fan(starts, ends, bend):
+        for p0, p1 in zip(starts, ends):
+            mid = (p0 + p1) / 2 + bend(p0, p1)
+            curves.append(_spline([p0, mid, p1], 24)[:, :2])
+    hcv = np.array([hc[0], hc[1]])
+    # principal compressive: medial (lower) neck wall up to the upper dome of the head
+    y_lo, y_hi = 0.835 * L, hc[1] - hr * 0.55
+    ncomp = max(6, int((y_hi - y_lo) / sp * 0.9))
+    starts = inner_pts(hc[0] - 0.03, xb[2] + 0.01, y_lo, y_hi, ncomp, +1)
+    ends = [hcv + hr * 0.93 * np.array([math.cos(a), math.sin(a)]) for a in np.linspace(math.radians(40), math.radians(125), len(starts))]
+    fan(starts, ends, lambda a, b: np.array([0.002, 0.0]))
+    # principal tensile: lateral wall below the greater trochanter, arching over the upper neck to the lower head
+    ntens = max(5, int(0.045 / sp))
+    starts = inner_pts(xb[0] - 0.01, xc_d, 0.80 * L, 0.855 * L, ntens, -1)
+    ends = [hcv + hr * 0.85 * np.array([math.cos(a), math.sin(a)]) for a in np.linspace(math.radians(-75), math.radians(-10), len(starts))]
+    fan(starts, ends, lambda a, b: np.array([0.0, 0.018 + 0.1 * (b[0] - a[0]) * 0.0]))
+    # secondary compressive: medial wall at the lesser trochanter, fanning up and out to the greater trochanter
+    nsc = max(5, int(0.035 / sp))
+    starts = inner_pts(xc_d - 0.005, xb[2] + 0.01, 0.76 * L, 0.83 * L, nsc, +1)
+    ends = [np.array([x, y]) for x, y in zip(np.linspace(xb[0] + 0.006, xc_d - 0.004, len(starts)), np.linspace(0.90 * L, 0.875 * L, len(starts)))]
+    fan(starts, ends, lambda a, b: np.array([0.0, -0.004]))
+    # secondary tensile: lower lateral wall, arching up and medially, ending past the middle of the bone
+    nst = max(4, int(0.03 / sp))
+    starts = inner_pts(xb[0] - 0.01, xc_d, 0.72 * L, 0.79 * L, nst, -1)
+    ends = [np.array([x, y]) for x, y in zip(np.linspace(xc_d + 0.004, xc_d + 0.012, len(starts)), np.linspace(0.83 * L, 0.86 * L, len(starts)))]
+    fan(starts, ends, lambda a, b: np.array([-0.002, 0.006]))
+    # greater trochanter: thin lines up through the trochanter
+    for x in np.arange(xb[0] + 0.003, notch[0] - 0.002, sp * 1.3):
+        curves.append(np.array([[x + 0.002, 0.855 * L], [x + 0.001, 0.90 * L], [x - 0.001, L]]))
+    # lower end: vertical plates, square to the joint surface, fading out up into the shaft's canal
+    for x in np.arange(xb[0] + sp * 0.5, xb[2], sp * 1.8):
+        ytop = y_s0 + rng.uniform(-0.03, 0.05) * L
+        curves.append(np.array([[x + rng.uniform(-0.0004, 0.0004), 0.0], [x, ytop * 0.5], [x + rng.uniform(-0.0006, 0.0006), ytop]]))
+    struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
+    # cross-ties and background network: a sparse Voronoi lattice of thinner struts
+    bg_zone = spongy.intersection(box(-1, y_s0 + 0.04 * L, 1, L + 0.1))
+    bg_holes = trabecular_holes(bg_zone, sp * 2.6, st * 0.7, 1.0, rng)
+    struts = unary_union([struts.intersection(spongy), bg_zone.difference(bg_holes)])
+    # lower-end horizontal ties between the plates
+    ties = []
+    for x in np.arange(xb[0] + sp * 0.5, xb[2] - sp, sp * 1.8):
+        for yy in np.arange(0.004, y_s0 + 0.02 * L, sp * 2.2):
+            if rng.uniform() < 0.6:
+                y0 = yy + rng.uniform(-0.6, 0.6) * sp
+                ties.append(LineString([(x, y0), (x + sp * 1.8, y0 + rng.uniform(-0.3, 0.3) * sp)]).buffer(st * 0.4, quad_segs=1))
+    if ties:
+        struts = unary_union([struts, unary_union(ties).intersection(spongy)])
+    struts = struts.intersection(spongy)
+    holes = spongy.difference(struts)
+    holes = unary_union([g for g in (holes.geoms if hasattr(holes, 'geoms') else [holes]) if g.area > (st * 0.8) ** 2])
     spongy_face = spongy.difference(holes)
+
+    # marrow in the spaces (adult): red in the neck and between the trochanters (proximal metaphysis);
+    # yellow (fatty) in the head (epiphysis), the greater trochanter (apophysis), the shaft and the whole lower end.
+    head_side = Polygon([tuple(base + perp * 0.08), tuple(base + perp * 0.08 + neck_dir * 0.08),
+                         tuple(base - perp * 0.08 + neck_dir * 0.08), tuple(base - perp * 0.08)])
+    tr_side = Polygon([tr0, (notch[0], notch[1] - 0.004), (notch[0], L + 0.02), (xb[0] - 0.02, L + 0.02), (xb[0] - 0.02, tr0[1])])
+    red_zone = box(-1, 0.70 * L, 1, L + 0.1).difference(head_side).difference(tr_side)
+    red_holes = holes.intersection(red_zone)
+    yellow_holes = holes.difference(red_zone)
     D = 0.0018
     S = lambda g: g.simplify(lv['tol'] * 0.5, preserve_topology=True)
     parts['bc_periosteum'].append(prism(S(peri_ring), -D, 0.0))
     parts['bc_articular_cartilage'].append(prism(S(cart_ring), -D, 0.0))
     parts['bc_compact_bone'].append(prism(S(compact_face), -D, 0.0))
     parts['bc_spongy_bone'] = [prism(S(spongy_face), -D, 0.0, bottom=False)]
-    parts['bc_red_marrow'] = [prism(holes, -D, -0.0006, bottom=False, walls=False)]
+    parts['bc_red_marrow'] = [prism(red_holes, -D, -0.0006, bottom=False, walls=False)]
     parts['bc_endosteum'] = [prism(S(endo), -D, 0.0)]
-    parts['bc_yellow_marrow'] = [prism(S(cavity), -D, -0.0002)]
+    parts['bc_yellow_marrow'] = [prism(S(cavity), -D, -0.0002), prism(yellow_holes, -D, -0.0006, bottom=False, walls=False)]
     parts['bc_epiphyseal_line'] = [prism(S(eline), -D, 0.0)]
 
     # nutrient foramen on the back of the shaft (linea aspera), a little above the middle; the artery comes
     # from behind, runs up through the wall and splits in the marrow cavity into a branch up and one down
-    y_f = 0.55 * L
+    y_f = 0.60 * L
     back = [(i, p) for i, p in enumerate(pos) if abs(p[1] - y_f) < 0.01 and p[2] < -0.005]
     i_f = min(back, key=lambda ip: ip[1][2])[0]
     f, fn = pos[i_f], nrm[i_f]
     u = np.cross(fn, [0, 1.0, 0])
     u /= np.linalg.norm(u)
     v = np.cross(fn, u)
-    ring = [f + fn * (PERI + 0.0003) + (u * math.cos(a) + v * math.sin(a) * 1.4) * 0.0014 for a in np.linspace(0, 2 * math.pi, lv['ring'] // 2)]
+    ring = [f + fn * (PERI + 0.0003) + (u * math.cos(a) + v * math.sin(a) * 1.3) * 0.0008 for a in np.linspace(0, 2 * math.pi, lv['ring'] // 2)]
     ring.append(ring[0])
-    parts['bc_nutrient_foramen'] = [tube(ring, 0.00045, lv['tsides'], caps=False)]
+    parts['bc_nutrient_foramen'] = [tube(ring, 0.0003, lv['tsides'], caps=False)]
     cav_x = cavity.intersection(box(-1, y_f + 0.012, 1, y_f + 0.0125)).centroid.x
     entry = np.array([cav_x, y_f + 0.012, 0.0004])
     path = [f + fn * 0.03 + [0, -0.02, 0], f + fn * 0.012 + [0, -0.004, 0], f, f + (entry - f) * 0.5, entry]
     art = [tube(_spline(path, 28), 0.0008, lv['tsides'])]
+    # In the marrow cavity the artery splits into an ascending and a descending branch. They run lengthwise near
+    # the middle of the cavity (only gently curved), give off small side branches to the inner surface of the
+    # wall all along, and near the ends of the shaft (metaphyses) break up into fine end branches.
     cb = cavity.bounds
+    Z = 0.0004
+    def row_at(yy):
+        r = cavity.intersection(box(-1, yy, 1, yy + 0.0005))
+        return None if r.is_empty else r.bounds
     for sgn in (1, -1):
+        y_end = (cb[3] - 0.004) if sgn > 0 else (cb[1] + 0.004)
+        n = max(3, int(abs(y_end - entry[1]) / 0.006))
         pts = [entry]
-        for k in range(1, 13):
-            yy = entry[1] + sgn * k * 0.0085
-            if not (cb[1] + 0.006 < yy < cb[3] - 0.006):
+        for k in range(1, n + 1):
+            yy = entry[1] + (y_end - entry[1]) * k / n
+            rb = row_at(yy)
+            if rb is None:
                 break
-            row = cavity.intersection(box(-1, yy, 1, yy + 0.0005))
-            if row.is_empty:
-                break
-            rx = row.centroid.x + 0.0025 * math.sin(k * 1.3 + sgn)
-            pts.append([rx, yy, 0.0004])
-        if len(pts) > 2:
-            art.append(tube(_spline(pts, 30), np.linspace(0.0006, 0.0003, 30), lv['tsides']))
+            mid = (rb[0] + rb[2]) / 2
+            pts.append([mid + 0.0007 * math.sin(k * 0.9 + sgn), yy, Z])
+        if len(pts) < 3:
+            continue
+        trunk = _spline(pts, 40)
+        art.append(tube(trunk, np.linspace(0.00062, 0.00034, len(trunk)), lv['tsides']))
+        # side branches to the wall (endosteal surface), alternating left and right, slanting the way blood flows
+        for j, i in enumerate(range(5, len(trunk) - 4, 4)):
+            p0 = trunk[i]
+            rb = row_at(p0[1])
+            if rb is None:
+                continue
+            side = rb[0] + 0.0004 if j % 2 == 0 else rb[2] - 0.0004
+            p2 = np.array([side, p0[1] + sgn * 0.0035, Z])
+            p1 = (p0 + p2) / 2 + [0, sgn * 0.0006, 0]
+            art.append(tube(_spline([p0, p1, p2], 10), np.linspace(0.00026, 0.00016, 10), max(4, lv['tsides'] - 2)))
+        # end branches fanning into the metaphysis
+        tip = trunk[-1]
+        for dx in (-0.0045, 0.0, 0.0045):
+            p2 = tip + [dx, sgn * 0.009, 0]
+            p1 = tip + [dx * 0.4, sgn * 0.004, 0]
+            art.append(tube(_spline([tip, p1, p2], 10), np.linspace(0.0003, 0.00015, 10), max(4, lv['tsides'] - 2)))
     parts['bc_nutrient_artery'] = art
 
     # brackets beside the bone: the zones (lateral side) and the marrow cavity (medial side)
     xl = outline.bounds[0] - 0.012
     xm = outline.bounds[2] + 0.012
-    y_head_line = max(c[1] for c in line_head.exterior.coords) if not line_head.is_empty else L - 0.05
     y_head_line = base[1]
     def bracket(y0, y1, x, tick):
         pts = [[x + tick, y0, 0.0], [x, y0, 0.0], [x, y1, 0.0], [x + tick, y1, 0.0]]
@@ -301,6 +487,19 @@ def femur_cut(lv, rng, glb_path):
     for m in out.values():
         m.pos[:, 0] -= cx
     return out
+
+
+def _plane_normal(poly, q, h=0.0008):
+    # outward normal of a polygon's boundary at point q (2D, returned as 3D with z = 0)
+    b = poly.exterior
+    d = b.project(Point(q))
+    a, c = np.array(b.interpolate(max(0, d - h)).coords[0]), np.array(b.interpolate(min(b.length, d + h)).coords[0])
+    t = c - a
+    n = np.array([t[1], -t[0]])
+    n /= np.linalg.norm(n) + 1e-15
+    if poly.contains(Point(q[0] + n[0] * 0.0003, q[1] + n[1] * 0.0003)):
+        n = -n
+    return np.array([n[0], n[1], 0.0])
 
 
 def _spline(pts, n):
