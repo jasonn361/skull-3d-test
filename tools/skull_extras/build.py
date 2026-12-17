@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 from sk import ROOT, LEVELS, load, region_from_field, region_area_mm2, r5, unit  # noqa: E402
 import paint  # noqa: E402
 
-BATCHES = ['mandible', 'face', 'base', 'fossa']
+BATCHES = ['mandible', 'face', 'base', 'fossa', 'orbit']
 # made once, then dropped: hypophysial fossa = the live card sphenoid_bone.sella_turcica (same VI name)
 DROPPED = {'sphenoid_bone.hypophysial_fossa'}
 LABEL = 'made by tools/skull_extras/build.py'
