@@ -21,6 +21,13 @@ export const TAP_UNIT_MM = 1000;    // the model is in metres; the engine judges
 // with the content id, and the asked content id finds the region of the tapped side. Only the side is
 // mapped: a pin copied from another bone (the spine's T5 pins on the T8 card) keeps its own id.
 const cardOfSide = ( id ) => id.replace( /^([^.]+)_[rl]\./, '$1.' );
+// an entry that names its card ('tooth.crown@tooth_11', a suture on each bone, the left hip's copy):
+// that card, when the entry lies on the card's own part or its side twin (a crown of another tooth is
+// not the asked tooth's crown); null for an entry that is its own card
+const cardOn = ( lm, id, part ) => {
+  const c = lm.byId.get( id )?.card;
+  return c && c.id !== id && part.replace( /_[rl]$/, '' ) === c.part ? c.id : null;
+};
 const sideIdOf = ( target, part ) => {
   const dot = target.indexOf( '.' );
   return dot > 0 && part.replace( /_[rl]$/, '' ) === target.slice( 0, dot ) && part !== target.slice( 0, dot ) ? part + target.slice( dot ) : null;
@@ -108,7 +115,7 @@ export class ReviewModel {
     const v = this.viewer;
     const others = [ ...v.parts ].filter( ( [ id, p ] ) => id !== entry.part && ! p.hidden && p.mesh ).map( ( [ id ] ) => id );
     if ( ! others.length || ! v.setPartsHidden( others, true ) ) return false;
-    this.alone = others;
+    this.alone = ( this.alone || [] ).concat( others );
     if ( ! this.noticed ) {
       this.noticed = true;
       notice( () => fill( t( 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
@@ -144,6 +151,7 @@ export class ReviewModel {
     if ( known ) {
       this.lastFrame = known;
       v.flyTo( { theta: known.theta, phi: known.phi, radius, target }, ms );
+      if ( known.share < 0.5 ) this.unblock( id, target, v._fromFrame( new THREE.Spherical( radius, known.phi, known.theta ) ).add( target ) );
       return;
     }
     const seen = ( theta, phi ) => this.seenShare( id, target, v._fromFrame( new THREE.Spherical( radius, phi, theta ) ).add( target ) );
@@ -160,6 +168,9 @@ export class ReviewModel {
     this.seenCache.set( key, best );
     this.lastFrame = best;
     v.flyTo( { theta: best.theta, phi: best.phi, radius, target }, ms );
+    // still mostly hidden from every side (a lower molar behind the upper teeth, 2026-12-17): the
+    // parts in front of it from that side are hidden for this question, as a covered landmark's are
+    if ( best.share < 0.5 ) this.unblock( id, target, v._fromFrame( new THREE.Spherical( radius, best.phi, best.theta ) ).add( target ) );
   }
   // the share of the part's surface points (about 60) that a ray from the camera point reaches first
   seenShare( id, target, eye ) {
@@ -183,6 +194,27 @@ export class ReviewModel {
       if ( first && first.object.userData.partId === id ) hit ++;
     }
     return n ? hit / n : 1;
+  }
+  // the parts that first meet the rays from the eye to the asked part, hidden until the question ends
+  unblock( id, target, eye ) {
+    const v = this.viewer;
+    const p = v.parts.get( id );
+    const pos = p && p.mesh && p.mesh.geometry.getAttribute( 'position' );
+    if ( ! pos ) return;
+    const meshes = v.pickables();
+    const step = Math.max( 1, Math.floor( pos.count / 120 ) );
+    const pt = new THREE.Vector3(), dir = new THREE.Vector3(), hits = new Set();
+    for ( let i = 0; i < pos.count; i += step ) {
+      pt.fromBufferAttribute( pos, i ).applyMatrix4( p.mesh.matrixWorld );
+      dir.copy( pt ).sub( eye );
+      const len = dir.length();
+      this.ray.set( eye, dir.divideScalar( len ) );
+      this.ray.near = 0; this.ray.far = len + 0.001;
+      for ( const h of this.ray.intersectObjects( meshes, false ) ) { const pid = h.object.userData.partId; if ( pid === id ) break; if ( pid ) hits.add( pid ); }
+    }
+    const others = [ ...hits ].filter( ( k ) => ! v.parts.get( k )?.hidden );
+    if ( ! others.length || ! v.setPartsHidden( others, true ) ) return;
+    this.alone = ( this.alone || [] ).concat( others );
   }
   // the part shown and framed, nothing painted or selected (a "tap it" question)
   bare( parts ) {
@@ -231,7 +263,7 @@ export class ReviewModel {
         dist = best * TAP_UNIT_MM;
         const rec = lm.regions.byId.get( landmark );
         anchor = rec ? rec.anchor.distanceTo( local ) * TAP_UNIT_MM : null;
-        landmark = cardOfSide( landmark );
+        landmark = cardOn( lm, landmark, part ) || cardOfSide( landmark );
       }
       area = this.areaHit( target, part, mesh, hit.faceIndex, local );
     }
@@ -241,7 +273,9 @@ export class ReviewModel {
   // the asked area landmark when the tap is on its triangles (inside its painted edge), else null
   areaHit( target, part, mesh, face, local ) {
     const lm = this.app.landmarks;
-    const rec = target && ( lm.regions.byId.get( target ) || lm.regions.byId.get( sideIdOf( target, part ) ) );
+    const own = target && lm.entryFor?.( target, part );
+    const rec = target && ( lm.regions.byId.get( target ) || lm.regions.byId.get( sideIdOf( target, part ) )
+      || ( own && own.card?.part === part.replace( /_[rl]$/, '' ) ? lm.regions.byId.get( own.id ) : null ) );
     if ( ! rec || rec.part !== part || ! Number.isInteger( face ) || ! this.viewer.level ) return null;
     const cut = lm.regions._cut( rec, this.viewer.level, mesh.geometry );
     const n = cut && cut.at.get( face );

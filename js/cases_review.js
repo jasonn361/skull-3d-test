@@ -59,10 +59,18 @@ const RV_IDS = {
     covered: 'ulna.radial_notch', coveredWords: 'the radial notch (covered by the head of the radius)', tapWords: 'one on the wrist, one covered',
     named: 'clavicle', namedVi: 'xương đòn', namedWords: 'the clavicle asked by name is seen, not hidden behind other bones',
   },
+  // the skull (2026-12-17: its first practice questions, tools/skull_questions/build.py)
+  skull: {
+    bone: 'mandible', lm: 'mandible.mental_foramen', lmWords: 'the mental foramen', sel: 'maxilla', hide: 'hyoid_bone',
+    targets: [ [ 'mandible', 'mandible.mental_foramen' ], [ 'occipital_bone', 'occipital_bone.external_occipital_protuberance' ], [ 'sphenoid_bone', 'sphenoid_bone.sella_turcica' ] ],
+    covered: 'sphenoid_bone.sella_turcica', coveredWords: 'the sella turcica (inside the skull)', tapWords: 'one on the jaw, one at the back, one inside',
+    named: 'mandible', namedVi: 'hàm dưới', namedWords: 'the mandible asked by name is seen, not hidden behind other bones',
+    dunnoLater: true,
+  },
   // the spine (lead integration 2026-12-15). Its bones have no name question yet (their Vietnamese names are drafts:
   // make_questions F4 holds a typed bone name), so the bone-by-name case is skipped there and says so.
   vertebral_column: {
-    // (a vertebra has no question of its own, only its landmarks: the sacrum is the bone a part round can pick)
+    // (2026-12-17: each vertebra has tap it and name it, its neighbours as the choices: tools/practice_gaps)
     // Asked kinds: no fill (none made: the Vietnamese names are drafts, make_questions F4) and no "choose all" (the
     // vertebrae share their landmark names, so no name says which bone it is on: questions.js derive)
     kinds: [ 'mcq', 'name_it', 'point_it', 'true_false' ],
@@ -77,10 +85,10 @@ const RV_IDS = {
     targets: [ [ 'rib_6', 'rib_6.tubercle' ], [ 'rib_1', 'rib_1.scalene_tubercle' ], [ 'manubrium', 'manubrium.jugular_notch' ] ],
     covered: 'rib_6.head', coveredWords: 'the head of the sixth rib (covered by the cage in front)', tapWords: 'one on the first rib, one covered',
     named: null,
-    // its file: 208 questions, 85 asked at Core; no landmark name question and one "choose all" (make_questions
-    // finds too few same-rib distractors and refuses typed answers while the Vietnamese names are drafts)
-    minCount: 80, lmNamed: false, allsMin: 1,
-    kinds: [ 'name_it', 'point_it', 'choose_all' ],
+    // 2026-12-17 (tools/practice_gaps): every landmark has "which is highlighted" and name it (choices, never typed),
+    // and the rib groups and the sternum have tap it and name it; one "choose all"
+    minCount: 80, allsMin: 1, tfMin: 60,
+    kinds: [ 'mcq', 'name_it', 'point_it', 'true_false', 'choose_all' ],
   },
   // the pelvis view (2026-12-17): the hip bone's, the sacrum's and the coccyx's questions from their homes, and the
   // pelvis-wide items' own (tap it, which one is highlighted); no bone name question (its options were leg bones)
@@ -166,7 +174,7 @@ export async function runCases( app, { check, stage, out } ) {
     KINDS.every( ( k ) => asked.has( k ) ) && asked.size === KINDS.length, [ ...asked ] );
   const tfs = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'true_false' );
   check( 'review: each true/false is its multiple choice question with one of its options, true only for its answer',
-    ( RV.kinds && ! RV.kinds.includes( 'true_false' ) ? tfs.length === 0 : tfs.length > 100 ) && tfs.every( ( q ) => { const b = f.engine.question( q.base ); return !! b && b.options.includes( q.claim ) && q.answer === ( q.claim === f.engine.answerOf( b ) ); } ), tfs.length );
+    ( RV.kinds && ! RV.kinds.includes( 'true_false' ) ? tfs.length === 0 : tfs.length > ( RV.tfMin ?? 100 ) ) && tfs.every( ( q ) => { const b = f.engine.question( q.base ); return !! b && b.options.includes( q.claim ) && q.answer === ( q.claim === f.engine.answerOf( b ) ); } ), tfs.length );
   const alls = [ ...f.engine.q.values() ].filter( ( q ) => q.kind === 'choose_all' );
   const onBone = ( k, bone ) => f.engine.item( k )?.part === bone;
   check( 'review: each "choose all" offers landmarks of its bone as right and of other bones as wrong',
@@ -248,7 +256,13 @@ export async function runCases( app, { check, stage, out } ) {
       if ( f.seq && ! panel.contains( document.activeElement ) ) focusLost ++;
     }
     res.day2 = { n2, kinds: [ ...kinds2 ], dunno, focusLost };
-    check( 'review: "I don\'t know, show me" on a tap-it question counts as wrong and shows the answer',
+    // the skull: every landmark has a name question first, so day 2's twenty hold no tap-it yet; there the
+    // engine's own verdict for "show me" is checked instead
+    if ( ! dunno && RV.dunnoLater ) {
+      const pq = [ ...f.engine.q.values() ].find( ( q ) => q.kind === 'point_it' );
+      const vd = pq && f.engine.judge( pq, { show: true } );
+      check( 'review: "I don\'t know, show me" on a tap-it question counts as wrong and shows the answer (engine; none asked on day 2 here)', !! vd && vd.valid && vd.ok === false && vd.shown === true, JSON.stringify( vd ) );
+    } else check( 'review: "I don\'t know, show me" on a tap-it question counts as wrong and shows the answer',
       !! dunno && dunno.button && /\bno\b/.test( dunno.verdict || '' ) && dunno.text === t( 'q_wrong' ) && dunno.gone && dunno.wrong === true, JSON.stringify( dunno ) );
     check( 'review: keyboard focus stays in the panel from one question to the next', focusLost === 0, focusLost );
     check( 'review: day 2: twenty questions in more than one kind', n2 === 20 && kinds2.size > 1, JSON.stringify( res.day2 ) );
@@ -606,7 +620,8 @@ async function namedHighlight( app, f, { check, stage, out } ) {
   const noEntry = [], noRegion = [], offscreen = [], notHighlighted = [];
   let n = 0;
   for ( const q of asked ) {
-    const entry = lm.byId.get( q.item ) || ( lm.byCard.get( q.item ) || [] )[ 0 ];
+    // the entry the panel asks on (a card on several parts: the one on its own bone)
+    const entry = f.lmEntry( q.item );
     if ( ! entry ) { noEntry.push( q.item ); continue; }
     const seq = f.runner.tab( f.engine.items.get( q.item ).part );
     let i = 0;
@@ -704,7 +719,7 @@ async function pass4( app, f, original, { check, stage, out } ) {
       const labels = document.getElementById( 'landmark-labels' );
       const card = document.getElementById( 'card' );
       check( 'review pass 4: a landmark asked by name: painted, no name label, no card',
-        app.landmarks.relationPaint?.ids?.[ 0 ] === RV.lm && ( ! labels || getComputedStyle( labels ).display === 'none' ) && ! vis( card ) );
+        app.landmarks.relationPaint?.ids?.[ 0 ] === f.lmEntry( RV.lm )?.id && ( ! labels || getComputedStyle( labels ).display === 'none' ) && ! vis( card ) );
     } else if ( RV.lmNamed === false ) check( 'review pass 4: this region has no landmark name question yet (make_questions: too few distractors on a rib, drafts not typed): the landmark-by-name case is skipped', true );
     else check( 'review pass 4: ' + RV.lmWords + ' has a name question', false );
     const bv = RV.named ? await askItem( f, RV.named, RV.named, 'name_it' ) : null;

@@ -62,7 +62,7 @@ async function main() {
         async open( query ) { const o = await L.openApp( browser, base, query, orient ); contexts.push( o.ctx ); return o; },
       };
       try {
-        const { page } = await t.open( check.query || '?section=lower_limb' );
+        const { page } = await t.open( check.query || '?section=' + opt( 'section', 'lower_limb' ) );
         t.page = page;
         await check.run( t );
         t.ok( ! page.problems.length, 'no errors on the page', page.problems.slice( 0, 8 ).join( ' | ' ) );
