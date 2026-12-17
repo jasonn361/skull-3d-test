@@ -215,6 +215,22 @@ def main():
     L = read('models/lower_limb/landmarks.json')
     R = read('models/lower_limb/landmark_regions.json')
     lms = [l for l in L['landmarks'] if l['id'] not in ITEMS]
+    # the obturator crest runs into the pubic tubercle and the obturator groove: drawn under them, so their
+    # name points stay theirs (z just under the groove's; the marks at or above it move up one)
+    others = {k: m for k, m in R['marks'].items() if k not in ITEMS}
+    had = R['marks'].get('hip_bone.obturator_crest')
+    if had and had['z'] < others['hip_bone.obturator_groove']['z']:
+        zg = had['z']  # slotted by an earlier run
+    else:
+        zg = others['hip_bone.obturator_groove']['z']
+        for m in others.values():
+            if m['z'] >= zg:
+                m['z'] += 1
+    STYLE['hip_bone.obturator_crest'] = (zg, 3, 5)
+    top = max(m['z'] for m in others.values())
+    for cid in STYLE:
+        if cid != 'hip_bone.obturator_crest':
+            STYLE[cid] = (max(STYLE[cid][0], top + 1 + list(STYLE).index(cid)),) + STYLE[cid][1:]
     for cid, (part, mk, p, n, note) in geo.items():
         z, k, c = STYLE[cid]
         mk.update({'z': z, 'k': k, 'c': c})
