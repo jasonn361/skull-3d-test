@@ -500,10 +500,12 @@ async function passExam( app, f, original, { check, stage, out } ) {
     stage( 'review: study one part' );
     f.openPanel();
     await wait( 30 );
+    click( f.body.querySelector( '[data-scope="custom"]' ) );
+    await wait( 20 );
     const pick = document.getElementById( 'part-pick' );
-    check( 'part: the start page offers regions and bones to pick, none picked at first', !! pick && pick.querySelectorAll( 'optgroup' ).length === 2 && pick.value === '' && document.getElementById( 'part-study' )?.disabled === true && document.getElementById( 'part-test' )?.disabled === true, pick && pick.options.length );
-    pick.value = 'bone:' + RV.bone;
-    pick.dispatchEvent( new Event( 'change' ) );
+    check( 'part: Custom offers the region\'s groups to tick, none picked at first', !! pick && pick.querySelectorAll( '.rv-pick-group' ).length > 0 && pick.value === '' && document.getElementById( 'part-study' )?.disabled === true && document.getElementById( 'part-test' )?.disabled === true, pick && pick.querySelectorAll( '.rv-pick-group' ).length );
+    f.setCustom( [ 'bone:' + RV.bone ] );
+    f.renderStart();
     await wait( 20 );
     const fem = new Set( f.engine.partItems( 'bone:' + RV.bone ) );
     const counts = document.getElementById( 'part-counts' )?.textContent || '';
@@ -539,6 +541,7 @@ async function passExam( app, f, original, { check, stage, out } ) {
     check( 'part: "take another" tests the same part again', !! f.exam && f.seq.steps.every( ( x ) => fem.has( x.id ) ) );
     f.close();
     f.saved.focus = null;
+    f.saved.scope = 'section';
     f.writeSettings();
   } finally {
     if ( f.open ) f.close();
@@ -669,9 +672,13 @@ async function pass4( app, f, original, { check, stage, out } ) {
         const alone = !! f.model.alone;
         if ( item === RV.covered ) check( 'review pass 4: ' + RV.coveredWords + ' is asked on its bone alone', alone && v.shownCount() === 1, v.shownCount() );
         else check( 'review pass 4: ' + item + ': not covered, so the other bones stay', ! alone );
-        check( 'review pass 4: ' + item + ': the part shown, nothing selected or painted, a tap waits',
-          !! v.parts.get( f.modelPart( bone ) )?.mesh?.visible && ! v.selected && ! app.landmarks.relationPaint && typeof app.landmarks.tapClaim === 'function' && v.apart.on === false,
-          JSON.stringify( { sel: v.selected, paint: !! app.landmarks.relationPaint, apart: v.apart.on } ) );
+        // (2026-12-17, his word "show what regions are selectable": the places she may tap are painted,
+        // all in the same soft blues and without names; the asked one is never singled out)
+        const rp = app.landmarks.relationPaint;
+        const candidates = ! rp || ( rp.free === true && rp.names === false && rp.ids.length > 1 && ! rp.selected && rp.colours.get( rp.ids.find( ( id ) => app.landmarks.byId.get( id )?.card?.id === item ) || rp.ids[ 0 ] ) !== '#ff5a1f' );
+        check( 'review pass 4: ' + item + ': the part shown, nothing selected, only the places to tap painted (no names), a tap waits',
+          !! v.parts.get( f.modelPart( bone ) )?.mesh?.visible && ! v.selected && candidates && typeof app.landmarks.tapClaim === 'function' && v.apart.on === false,
+          JSON.stringify( { sel: v.selected, paint: rp ? rp.ids.length : 0, apart: v.apart.on } ) );
         // she turns the model to look for it: here, straight to the side it faces
         const pose = app.landmarks.pins.focusPose( item );
         if ( pose ) { v.flyTo( pose, 0 ); await settled( v ); }
@@ -826,6 +833,7 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     check( 'dash back: back from weak spots (the lower button), counted', onDash( f ) && todayN() === before + n4, JSON.stringify( res.weak ) );
     // test this part, handed in half way
     f.saved.focus = 'bone:' + RV.bone;
+    f.saved.scope = 'custom';
     f.renderStart();
     before = todayN();
     click( document.getElementById( 'part-test' ) );

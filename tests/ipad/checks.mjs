@@ -385,4 +385,70 @@ export const CHECKS = [
       }
     },
   },
+  {
+    // the person (2026-12-17): the Practice scope showed raw ids ("region_sacrum_coccyx"), mixed
+    // capitals, a group filed as a region and left out whole regions. Every scope (All regions, This
+    // region, Custom) in both languages: no text with an id in it; All regions lists every region of
+    // the region picker (a combined view by its members); Custom lists every group of the open region.
+    // And a "tap it" landmark question shows the places that can be tapped (more than the asked one).
+    id: 'scope', title: 'Practice scope: real names only, every region and group listed, tap-it places shown', orientations: [ 'portrait' ],
+    async run( t ) {
+      const RAW = /[A-Za-z0-9]_[A-Za-z0-9]|\b[a-z]+\.[a-z_]*[a-z]\b|\b(region|bone|set):\S|\b(dash|part|exam|region|review)_[a-z]/;
+      for ( const [ id, lang ] of [ [ 'trunk_view', 'vi' ], [ 'trunk_view', 'en' ], [ 'lower_limb', 'vi' ], [ 'upper_limb', 'en' ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + id + '&lang=' + lang );
+        await p.waitForFunction( () => window.skullApp?.review?.runner && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
+        await L.dismissHints( p );
+        await p.tap( '#btn-review' ); await p.waitForTimeout( 1200 );
+        const bad = new Set();
+        const scan = async () => { for ( const line of ( await p.innerText( '#review-panel' ).catch( () => '' ) ).split( '\n' ) ) if ( RAW.test( line ) ) bad.add( line.trim().slice( 0, 60 ) ); };
+        await scan();
+        for ( const scope of [ 'all', 'section', 'custom' ] ) {
+          const b = p.locator( `[data-scope="${ scope }"]` );
+          t.ok( await b.count() === 1, id + ' ' + lang + ': the scope offers "' + scope + '"' );
+          if ( ! await b.count() ) continue;
+          await b.tap(); await p.waitForTimeout( 900 );
+          if ( scope === 'custom' ) { await p.evaluate( () => document.querySelectorAll( '.rv-pick-more[aria-expanded="false"]' ).forEach( ( x ) => x.click() ) ); await p.waitForTimeout( 600 ); }
+          await scan();
+          if ( scope === 'all' ) {
+            const r = await p.evaluate( () => {
+              const regs = ( window.__skull?.registry?.regions || [] ).filter( ( x ) => x.status === 'ready' );
+              const listed = new Set( [ ...document.querySelectorAll( '#scope-regions [data-region]' ) ].map( ( li ) => li.dataset.region ) );
+              const missing = regs.filter( ( x ) => ! listed.has( x.id ) && ! ( x.members || [] ).length || ( x.members || [] ).some( ( m ) => ! listed.has( m ) ) ).map( ( x ) => x.id );
+              return { missing, n: listed.size };
+            } );
+            t.ok( r.n > 0 && ! r.missing.length, id + ' ' + lang + ': All regions lists every region of the picker (' + r.n + ' listed)', r.missing.join( ', ' ) );
+            await t.shot( 'scope-all-' + id + '-' + lang, p );
+          }
+          if ( scope === 'custom' ) {
+            const r = await p.evaluate( () => {
+              const tr = window.skullApp.review.treeData;
+              const groups = ( tr?.nodes || tr?.regions || [] ).map( ( n ) => n.id );
+              const shown = new Set( [ ...document.querySelectorAll( '#part-pick .rv-pick-group' ) ].map( ( g ) => g.dataset.region ) );
+              return { missing: groups.filter( ( g ) => ! shown.has( g ) ), n: shown.size, boxes: document.querySelectorAll( '#part-pick input[type=checkbox]' ).length };
+            } );
+            t.ok( r.n > 0 && ! r.missing.length, id + ' ' + lang + ': Custom lists every group of the region with its parts (' + r.n + ' groups, ' + r.boxes + ' boxes)', r.missing.join( ', ' ) );
+            await t.shot( 'scope-custom-' + id + '-' + lang, p );
+          }
+        }
+        t.ok( ! bad.size, id + ' ' + lang + ': no raw ids or keys in the review panel', [ ...bad ].slice( 0, 8 ).join( ' | ' ) );
+        if ( id === 'upper_limb' ) {
+          const r = await p.evaluate( async () => {
+            const f = window.skullApp.review, lm = window.skullApp.landmarks;
+            const kinds = f.saved.kinds;
+            f.saved.kinds = [ 'point_it' ];
+            f.saved.scope = 'custom'; f.saved.focus = 'bone:humerus';
+            f.beginQuiz( 'quick' );
+            f.saved.kinds = kinds;
+            const v = f.seq?.current();
+            await new Promise( ( ok ) => setTimeout( ok, 1500 ) );
+            const d = lm.regions.display;
+            return { kind: v?.kind, type: v?.mark?.type, ids: d.ids.length, names: d.names, part: d.part };
+          } );
+          t.ok( r.kind === 'point_it' && r.type === 'landmark' && r.ids > 1 && r.names === false, 'a "tap it" landmark question shows the places that can be tapped, without names (' + r.ids + ' on ' + r.part + ')' );
+          await t.shot( 'tap-it-places', p );
+        }
+        await ctx.close();
+      }
+    },
+  },
 ];

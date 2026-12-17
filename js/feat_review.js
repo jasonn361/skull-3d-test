@@ -3,6 +3,7 @@
 // after the first frame; her progress store is the one the notes opened (app.notes.store), taken
 // in the background, never awaited inside mount (notesReady waits for the features: a deadlock).
 import { fill, getLang, nameOf, t } from './i18n.js';
+import { REGISTRY, SECTIONS } from './sections.js';
 import { $ } from './ui.js';
 import { openStore } from './store.js';
 import { loadRenames } from './content.js';
@@ -22,6 +23,34 @@ const HISTORY_KEY = ( section ) => section.id + '.tests';
 // the asked landmark in one strong colour, clear on the light bone whatever its own palette colour
 const ASKED_COLOUR = '#ff5a1f';
 const SETTINGS_KEY = ( section ) => section.id + '.review';
+// Practice > All regions (his word 2026-12-17): a test that walks every region, a few questions in
+// each (the page of each region is opened in turn); kept for this tab only
+const TOUR_KEY = 'skull.review.tour';
+const NEXT_KEY = 'skull.review.next';
+const TOUR_PER = 4;
+// the places she may tap: three soft blues in turn, so two places side by side are told apart
+const CANDIDATE_COLOURS = [ '#7fb0e0', '#4f86c6', '#b3d0ee' ];
+// a name as the first word of a list row: its first letter capital (Vietnamese part names are lower case)
+const cap = ( s ) => ( s ? s.charAt( 0 ).toLocaleUpperCase( getLang() ) + s.slice( 1 ) : '' );
+const readSession = ( key ) => { try { return JSON.parse( sessionStorage.getItem( key ) || 'null' ); } catch ( e ) { return null; } };
+const writeSession = ( key, v ) => { try { if ( v == null ) sessionStorage.removeItem( key ); else sessionStorage.setItem( key, JSON.stringify( v ) ); } catch ( e ) { /* private mode */ } };
+// the regions of the region picker that stand on their own (a combined view, such as the trunk, is
+// its members); review: the region has questions
+export function practiceRegions( registry = REGISTRY ) {
+  return ( registry.regions || [] ).filter( ( r ) => r && r.status === 'ready' && ! ( Array.isArray( r.members ) && r.members.length ) )
+    .map( ( r ) => ( { id: r.id, label: r.label, review: ( r.features || [] ).includes( 'review' ) && ( r.read || [] ).includes( 'questions' ) } ) );
+}
+// the group names of a region (its tree.json), fetched once
+const groupCache = new Map();
+function groupNamesOf( id ) {
+  if ( ! groupCache.has( id ) ) {
+    groupCache.set( id, fetch( `content/${ id }/tree.json`, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( tr ) => {
+      const list = tr && ( Array.isArray( tr.nodes ) ? tr.nodes : Array.isArray( tr.regions ) ? tr.regions : [] );
+      return ( list || [] ).filter( ( n ) => n && n.label ).map( ( n ) => n.label );
+    } ).catch( () => [] ) );
+  }
+  return groupCache.get( id );
+}
 
 export async function prepareFeature( section ) {
   if ( ! section.questionsUrl ) return null;
@@ -87,9 +116,35 @@ class ReviewFeature {
       return { mode: d && d.mode === 'detail' ? 'detail' : 'names', landmarks: d && d.landmarks === 'all' ? 'all' : 'core', typeName: !! ( d && d.typeName === true ),
         examCount: d && EXAM_COUNTS.includes( d.examCount ) ? d.examCount : EXAM_COUNTS[ 0 ],
         focus: d && typeof d.focus === 'string' ? d.focus : null,
+        scope: d && [ 'all', 'section', 'custom' ].includes( d.scope ) ? d.scope : d && typeof d.focus === 'string' ? 'custom' : 'section',
         kinds: d && Array.isArray( d.kinds ) && d.kinds.some( ( k ) => DASH_KINDS.includes( k ) ) ? DASH_KINDS.filter( ( k ) => d.kinds.includes( k ) ) : DASH_KINDS.slice(),
         timed: ! ( d && d.timed === false ) };
-    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ], focus: null, kinds: DASH_KINDS.slice(), timed: true }; }
+    } catch ( e ) { return { mode: 'names', landmarks: 'core', typeName: false, examCount: EXAM_COUNTS[ 0 ], focus: null, scope: 'section', kinds: DASH_KINDS.slice(), timed: true }; }
+  }
+  // Practice's scope (his word 2026-12-17): 'all' (every region, one after another), 'section' (the
+  // open region), 'custom' (the groups and bones she picks: saved.focus, one part or 'set:' a list)
+  customList() {
+    const f = this.saved.focus || '';
+    return f.startsWith( 'set:' ) ? f.slice( 4 ).split( ',' ).filter( Boolean ) : f ? [ f ] : [];
+  }
+  setCustom( list ) {
+    const l = [ ...new Set( list ) ];
+    this.saved.focus = l.length > 1 ? 'set:' + l.join( ',' ) : l[ 0 ] || null;
+    this.saved.scope = 'custom';
+    this.writeSettings();
+  }
+  // the part the tools work on: the custom pick (null: the whole region)
+  scopeFocus() {
+    const f = this.saved.scope === 'custom' ? this.saved.focus : null;
+    return f && this.engine && this.engine.partItems( f ).length ? f : null;
+  }
+  sectionName() { return cap( nameOf( this.section.label ) ) || t( this.section.labelKey ); }
+  // a group of the region (tree.json's own name; never its id)
+  regionLabel( id ) {
+    const tr = this.treeData;
+    const list = tr && ( Array.isArray( tr.nodes ) ? tr.nodes : Array.isArray( tr.regions ) ? tr.regions : [] );
+    const n = ( list || [] ).find( ( x ) => x && x.id === id && x.label );
+    return n ? cap( nameOf( n.label ) ) : t( 'region_' + id ) !== 'region_' + id ? cap( t( 'region_' + id ) ) : this.sectionName();
   }
   own( run ) { this.owning ++; try { return run(); } finally { this.owning --; } }
   writeSettings() {
@@ -252,7 +307,7 @@ class ReviewFeature {
     const f = id && this.engine ? focusOf( this.engine, this.cardId( { part: id } ) ) || focusOf( this.engine, this.content?.cardForPart( id, this.card.groups )?.id ) || focusOf( this.engine, this.card.groups?.get?.( id ) ) : null;
     if ( ! f ) return;
     this.tappedPart = id;
-    if ( this.saved.focus !== f ) { this.saved.focus = f; this.writeSettings(); }
+    if ( this.saved.focus !== f || this.saved.scope !== 'custom' ) this.setCustom( [ f ] );
     if ( this.seq || this.result || this.areview || ! this.body.querySelector( '.dash' ) ) return;
     this.renderStart();
     const pick = document.getElementById( 'part-pick' );
@@ -336,8 +391,7 @@ class ReviewFeature {
   reviewPart() {
     const f = this.cardFocus();
     if ( ! f ) return;
-    this.saved.focus = f;
-    this.writeSettings();
+    this.setCustom( [ f ] );
     if ( ! this.open ) this.openPanel(); else this.renderStart();
     // the part's questions start at once (his word 2026-12-16: picking a part should let her review it)
     this.beginStudy( f );
@@ -369,6 +423,7 @@ class ReviewFeature {
       if ( this.viewer.selected ) this.host.refreshCard?.();
       this.syncPartButton();
       this.refreshDot();
+      setTimeout( () => this.resume(), 0 );
       return true;
     } catch ( e ) {
       console.warn( 'review not loaded:', e.message );
@@ -485,11 +540,10 @@ class ReviewFeature {
     let ov = null;
     try { ov = overview( stats, today, zone, this.store.all ? this.store.all() : [] ); } catch ( e ) { ov = null; }
     const nameOfItem = ( id ) => nameOf( this.engine.names( id ) ) || id;
-    const parts = this.engine ? this.engine.studyParts() : [];
-    const focus = parts.some( ( p ) => p.focus === this.saved.focus ) ? this.saved.focus : null;
+    const focus = this.scopeFocus();
     const only = focus ? new Set( this.engine.partItems( focus ) ) : null;
     const wrong = wrongItems( stats, only ), weak = weakItems( stats, only );
-    const scopeName = focus ? this.focusLabel( focus ) : t( 'dash_scope_all' );
+    const scopeName = focus ? this.focusLabel( focus ) : this.sectionName();
 
     const dash = el( 'div', 'dash' );
     const nav = dashNav( [ [ 'dash-today', 'dash_sec_today' ], [ 'dash-practice', 'dash_sec_practice' ], [ 'dash-exam', 'dash_sec_exam' ], [ 'dash-progress', 'dash_sec_progress' ] ], this.body );
@@ -521,37 +575,35 @@ class ReviewFeature {
     }
     dash.append( st );
 
-    // ---- practice: the scope, the filters, the tools
+    // ---- practice: the scope (all regions, this region, her own pick), the tools, the filters
     const sp = section( 'dash-practice', 'dash_sec_practice' );
     sp.classList.add( 'rv-part' );
-    const sel = document.createElement( 'select' );
-    sel.id = 'part-pick';
-    sel.className = 'rv-select';
-    sel.setAttribute( 'aria-label', t( 'part_pick' ) );
-    sel.append( new Option( t( 'dash_scope_all' ), '' ) );
-    for ( const [ kind, label ] of [ [ 'region', 'part_regions' ], [ 'bone', 'part_bones' ] ] ) {
-      const g = document.createElement( 'optgroup' );
-      g.label = t( label );
-      for ( const p of parts ) if ( p.kind === kind ) g.append( new Option( this.focusLabel( p.focus ), p.focus ) );
-      if ( g.children.length ) sel.append( g );
-    }
-    sel.value = focus || '';
-    sel.addEventListener( 'change', () => { this.saved.focus = sel.value || null; this.writeSettings(); this.renderStart(); } );
-    sp.append( el( 'p', 'rv-label', t( 'dash_scope' ) ), sel );
-    if ( focus ) {
-      const c = this.partCounts( focus );
-      const line = el( 'p', 'rv-today rv-part-counts', fill( t( 'part_counts' ), c ) );
-      line.id = 'part-counts';
-      sp.append( line );
-    }
+    const scope = this.saved.scope;
+    sp.append( seg( t( 'dash_scope' ), [ [ 'all', 'dash_scope_every' ], [ 'section', 'dash_scope_here' ], [ 'custom', 'dash_scope_custom' ] ], scope, ( v ) => { this.saved.scope = v; this.writeSettings(); this.renderStart(); }, 'scope' ) );
     const tools = el( 'div', 'dash-tools' );
-    tools.append(
-      tool( { id: 'part-study', icon: 'study', title: t( 'part_study' ), line: focus ? scopeName : t( 'dash_pick_first' ), disabled: ! focus, onRun: () => this.beginStudy( focus ) } ),
-      tool( { id: 'dash-quick', icon: 'quick', title: t( 'dash_quick' ), line: fill( t( 'dash_quick_line' ), { n: QUICK_N, scope: scopeName } ), onRun: () => this.beginQuiz( 'quick' ) } ),
-      tool( { id: 'dash-retry', icon: 'retry', title: t( 'dash_retry' ), line: wrong.length ? t( 'dash_retry_line' ) : t( 'dash_retry_none' ), count: wrong.length, disabled: ! wrong.length, onRun: () => this.beginQuiz( 'retry' ) } ),
-      tool( { id: 'dash-weak', icon: 'weak', title: t( 'dash_weak' ), line: weak.length ? t( 'dash_weak_line' ) : t( 'dash_weak_none' ), count: weak.length, disabled: ! weak.length, onRun: () => this.beginQuiz( 'weak' ) } ),
-      tool( { id: 'part-test', icon: 'test', title: t( 'part_test' ), line: focus ? fill( t( 'dash_test_line' ), { scope: scopeName } ) : t( 'dash_pick_first' ), disabled: ! focus, onRun: () => this.beginExam( this.saved.examCount, focus ) } ),
-    );
+    if ( scope === 'all' ) {
+      sp.append( el( 'p', 'rv-note dash-scope-note', t( 'dash_scope_every_note' ) ), this.regionList() );
+      const k = practiceRegions().filter( ( r ) => r.review ).length;
+      tools.append( tool( { id: 'tour-start', icon: 'test', title: t( 'dash_tour' ), line: fill( t( 'dash_tour_line' ), { n: k * TOUR_PER, k } ), disabled: ! k, onRun: () => this.startTour() } ) );
+    } else {
+      const custom = scope === 'custom';
+      if ( custom ) sp.append( el( 'p', 'rv-note dash-scope-note', t( 'dash_scope_custom_note' ) ), this.customPicker() );
+      else sp.append( el( 'p', 'rv-note dash-scope-note', fill( t( 'dash_scope_here_note' ), { name: this.sectionName() } ) ) );
+      if ( focus ) {
+        const line = el( 'p', 'rv-today rv-part-counts', fill( t( 'part_counts' ), this.partCounts( focus ) ) );
+        line.id = 'part-counts';
+        sp.append( line );
+      }
+      const none = custom && ! focus;
+      const pickFirst = t( 'dash_pick_first' );
+      if ( custom ) tools.append( tool( { id: 'part-study', icon: 'study', title: t( 'part_study' ), line: focus ? scopeName : pickFirst, disabled: ! focus, onRun: () => this.beginStudy( focus ) } ) );
+      tools.append(
+        tool( { id: 'dash-quick', icon: 'quick', title: t( 'dash_quick' ), line: none ? pickFirst : fill( t( 'dash_quick_line' ), { n: QUICK_N, scope: scopeName } ), disabled: none, onRun: () => this.beginQuiz( 'quick' ) } ),
+        tool( { id: 'dash-retry', icon: 'retry', title: t( 'dash_retry' ), line: none ? pickFirst : wrong.length ? t( 'dash_retry_line' ) : t( 'dash_retry_none' ), count: none ? null : wrong.length, disabled: none || ! wrong.length, onRun: () => this.beginQuiz( 'retry' ) } ),
+        tool( { id: 'dash-weak', icon: 'weak', title: t( 'dash_weak' ), line: none ? pickFirst : weak.length ? t( 'dash_weak_line' ) : t( 'dash_weak_none' ), count: none ? null : weak.length, disabled: none || ! weak.length, onRun: () => this.beginQuiz( 'weak' ) } ),
+      );
+      if ( custom ) tools.append( tool( { id: 'part-test', icon: 'test', title: t( 'part_test' ), line: focus ? fill( t( 'dash_test_line' ), { scope: scopeName } ) : pickFirst, disabled: ! focus, onRun: () => this.beginExam( this.saved.examCount, focus ) } ) );
+    }
     sp.append( tools );
     // the filters: what is asked
     const filters = el( 'details', 'dash-filters' );
@@ -588,7 +640,7 @@ class ReviewFeature {
     const pr = section( 'dash-progress', 'dash_sec_progress' );
     pr.append( legend() );
     pr.append( treeView( progressTree( this.engine, stats ), {
-      labelOf: ( r ) => t( 'region_' + r.id ), nameOf: nameOfItem, statOf: stats.statOf,
+      labelOf: ( r ) => this.regionLabel( r.id ), nameOf: ( id ) => cap( nameOfItem( id ) ), statOf: stats.statOf,
       onStudy: ( f ) => this.beginStudy( f ), onShow: ( id ) => this.showItem( id ),
     } ) );
     pr.append( el( 'h3', 'dash-h', t( 'dash_activity' ) ), activityBars( activity( stats, today, zone ) ) );
@@ -605,9 +657,174 @@ class ReviewFeature {
     this.syncStorageLine();
   }
   focusLabel( f ) {
-    const m = /^(region|bone):(.+)$/.exec( f || '' );
+    const s = String( f || '' );
+    if ( s.startsWith( 'set:' ) ) {
+      const list = s.slice( 4 ).split( ',' ).filter( Boolean );
+      return list.length === 1 ? this.focusLabel( list[ 0 ] ) : fill( t( 'dash_custom_n' ), { n: list.length } );
+    }
+    const m = /^(region|bone):(.+)$/.exec( s );
     if ( ! m ) return '';
-    return m[ 1 ] === 'region' ? t( 'region_' + m[ 2 ] ) : nameOf( this.engine.names( m[ 2 ] ) ) || m[ 2 ];
+    return m[ 1 ] === 'region' ? this.regionLabel( m[ 2 ] ) : cap( nameOf( this.engine.names( m[ 2 ] ) ) );
+  }
+  // Custom: every group of the region with its bones, each one a box to tick (a group ticked holds its bones)
+  customPicker() {
+    const picked = new Set( this.customList() );
+    const box = el( 'div', 'rv-pick' );
+    box.id = 'part-pick';
+    box.dataset.value = this.saved.focus || '';
+    Object.defineProperty( box, 'value', { get: () => this.saved.focus || '' } ); // (as the old list's value: the self-test reads it)
+    box.setAttribute( 'role', 'group' );
+    box.setAttribute( 'aria-label', t( 'part_pick' ) );
+    this.openGroups = this.openGroups || new Set();
+    const tree = progressTree( this.engine, this.stats || makeStats( this.engine, this.store, this.runner.zone ) );
+    const toggle = ( f, on, members = [] ) => {
+      let list = this.customList().filter( ( x ) => x !== f );
+      if ( on ) { const drop = new Set( members ); list = list.filter( ( x ) => ! drop.has( x ) ); list.push( f ); }
+      this.setCustom( list );
+      this.renderStart();
+    };
+    const row = ( f, name, on, cls, onChange, locked = false ) => {
+      const lab = el( 'label', cls );
+      const cb = document.createElement( 'input' );
+      cb.type = 'checkbox';
+      cb.checked = on;
+      cb.disabled = locked;
+      cb.dataset.focus = f;
+      cb.addEventListener( 'change', () => onChange( cb.checked ) );
+      lab.append( cb, el( 'span', 'rv-pick-name', name ) );
+      return lab;
+    };
+    for ( const r of tree ) {
+      const bones = r.bones.filter( ( b ) => this.focusLabel( b.focus ) );
+      const g = el( 'div', 'rv-pick-group' );
+      g.dataset.region = r.id;
+      const whole = picked.has( r.focus );
+      const head = el( 'div', 'rv-pick-head' );
+      head.append( row( r.focus, this.regionLabel( r.id ), whole, 'rv-pick-row', ( on ) => toggle( r.focus, on, bones.map( ( b ) => b.focus ) ) ) );
+      const some = bones.filter( ( b ) => picked.has( b.focus ) ).length;
+      const open = this.openGroups.has( r.id ) || ( some > 0 && ! whole );
+      if ( bones.length ) {
+        const more = btn( fill( t( some && ! whole ? 'dash_pick_some' : 'dash_pick_bones' ), { n: bones.length, k: some } ), 'rv-pick-more', () => { if ( open ) this.openGroups.delete( r.id ); else this.openGroups.add( r.id ); this.renderStart(); } );
+        more.setAttribute( 'aria-expanded', String( open ) );
+        head.append( more );
+      }
+      g.append( head );
+      if ( open && bones.length ) {
+        const items = el( 'div', 'rv-pick-items' );
+        for ( const b of bones ) items.append( row( b.focus, this.focusLabel( b.focus ), whole || picked.has( b.focus ), 'rv-pick-row', ( on ) => toggle( b.focus, on ), whole ) );
+        g.append( items );
+      }
+      box.append( g );
+    }
+    if ( picked.size ) {
+      const clear = btn( t( 'dash_custom_clear' ), 'rv-btn rv-pick-clear', () => { this.setCustom( [] ); this.renderStart(); } );
+      clear.id = 'part-pick-clear';
+      box.append( clear );
+    }
+    return box;
+  }
+  // All regions: every region of the region picker with its groups; a region with questions opens
+  // on its own Practice ("This region")
+  regionList() {
+    const ul = el( 'ul', 'rv-regions' );
+    ul.id = 'scope-regions';
+    const here = new Set( [ this.section.id, ...( this.section.members || [] ).map( ( m ) => m.id ) ] );
+    for ( const r of practiceRegions() ) {
+      const li = el( 'li', 'rv-region' + ( r.review ? '' : ' off' ) );
+      li.dataset.region = r.id;
+      const name = el( 'span', 'rv-region-name', cap( nameOf( r.label ) ) );
+      if ( here.has( r.id ) ) name.append( el( 'span', 'rv-region-here', t( 'dash_region_here' ) ) );
+      const groups = el( 'span', 'rv-region-groups', '' );
+      groupNamesOf( r.id ).then( ( labels ) => {
+        const names = labels.map( ( l ) => cap( nameOf( l ) ) );
+        // one group named as the region itself (the pelvis) says nothing more
+        groups.textContent = names.length === 1 && names[ 0 ] === cap( nameOf( r.label ) ) ? '' : names.join( ' · ' );
+        groups.hidden = ! groups.textContent;
+      } );
+      const words = el( 'span', 'rv-region-words' );
+      words.append( name, groups );
+      if ( ! r.review ) words.append( el( 'span', 'rv-region-none', t( 'dash_no_questions' ) ) );
+      if ( r.review ) {
+        const b = btn( '', 'rv-region-go', () => this.goPractice( r.id ) );
+        b.append( words, el( 'span', 'rv-region-cta', t( 'dash_region_go' ) ) );
+        li.append( b );
+      } else li.append( words );
+      ul.append( li );
+    }
+    return ul;
+  }
+  // a region's own Practice: here at once, else its page is opened with the review open on it
+  goPractice( id ) {
+    if ( id === this.section.id || ( this.section.members || [] ).some( ( m ) => m.id === id ) ) {
+      this.saved.scope = 'section';
+      this.writeSettings();
+      this.renderStart();
+      document.getElementById( 'dash-practice' )?.scrollIntoView( { block: 'start' } );
+      return;
+    }
+    this.goRegion( id, {} );
+  }
+  goRegion( id, extra ) {
+    const entry = SECTIONS.find( ( e ) => e.id === id );
+    if ( ! entry || ! this.app.switchSection ) return;
+    writeSession( NEXT_KEY, { section: id, ...extra } );
+    this.app.switchSection( entry );
+  }
+  // a page opened from another region's review: the review open on its Practice, or the tour's next step
+  resume() {
+    const next = readSession( NEXT_KEY );
+    if ( ! next || next.section !== this.section.id || ! this.runner ) return;
+    writeSession( NEXT_KEY, null );
+    if ( next.tour ) {
+      const tour = readSession( TOUR_KEY );
+      if ( ! tour || tour.ids[ tour.at ] !== this.section.id ) return;
+      if ( ! this.open ) this.openPanel();
+      this.tourStep( tour );
+      return;
+    }
+    this.saved.scope = 'section';
+    this.writeSettings();
+    if ( ! this.open ) this.openPanel();
+    document.getElementById( 'dash-practice' )?.scrollIntoView( { block: 'start' } );
+  }
+  startTour() {
+    const ids = practiceRegions().filter( ( r ) => r.review ).map( ( r ) => r.id );
+    const at = ids.indexOf( this.section.id );
+    if ( at > 0 ) ids.unshift( ids.splice( at, 1 )[ 0 ] );
+    if ( ! ids.length ) return;
+    const tour = { v: 1, ids, at: 0, per: TOUR_PER, done: [] };
+    writeSession( TOUR_KEY, tour );
+    if ( ids[ 0 ] === this.section.id ) this.tourStep( tour );
+    else this.goRegion( ids[ 0 ], { tour: true } );
+  }
+  tourStep( tour ) {
+    this.beginExam( tour.per, null, { kind: 'tour', timed: false, label: fill( t( 'dash_tour_label' ), { name: this.sectionName(), i: tour.at + 1, k: tour.ids.length } ) } );
+  }
+  regionName( id ) {
+    const r = ( REGISTRY.regions || [] ).find( ( x ) => x.id === id );
+    return r ? cap( nameOf( r.label ) ) : '';
+  }
+  // the tour's block on a result page: the next region, or every region's score at the end
+  tourBlock( tour ) {
+    const box = el( 'div', 'dash-card rv-tour' );
+    box.id = 'tour-step';
+    if ( tour.at < tour.ids.length ) {
+      box.append( el( 'p', 'rv-today', fill( t( 'dash_tour_step' ), { i: tour.at, k: tour.ids.length } ) ) );
+      const id = tour.ids[ tour.at ];
+      const b = btn( fill( t( 'dash_tour_next' ), { name: this.regionName( id ) } ), 'rv-primary', () => this.goRegion( id, { tour: true } ) );
+      b.id = 'tour-next';
+      box.append( b );
+      return box;
+    }
+    box.append( el( 'h3', 'dash-h', t( 'dash_tour_done' ) ) );
+    const ul = el( 'ul', 'rv-tour-list' );
+    let right = 0, n = 0;
+    for ( const d of tour.done ) {
+      right += d.right; n += d.n;
+      ul.append( el( 'li', null, this.regionName( d.id ) + ': ' + fill( t( 'exam_score' ), { right: d.right, n: d.n } ) ) );
+    }
+    box.append( ul, el( 'p', 'rv-today', fill( t( 'dash_tour_total' ), { right, n } ) ) );
+    return box;
   }
   // the filters in one line (shown while they are folded)
   filterLine() {
@@ -618,7 +835,7 @@ class ReviewFeature {
   // weak (the scope's weak spots); untimed, one question an item where it can
   beginQuiz( kind, items = null ) {
     const stats = this.stats || makeStats( this.engine, this.store, this.runner.zone );
-    const focus = this.saved.focus && this.engine.partItems( this.saved.focus ).length ? this.saved.focus : null;
+    const focus = this.scopeFocus();
     const only = focus ? new Set( this.engine.partItems( focus ) ) : null;
     let ids = items;
     if ( ! ids && kind === 'retry' ) ids = wrongItems( stats, only );
@@ -681,6 +898,10 @@ class ReviewFeature {
         this.beginQuiz( 'retry', ids );
       },
     } ) );
+    if ( r.tour ) {
+      const at = document.getElementById( 'exam-took' ) || document.getElementById( 'exam-score' );
+      at?.after( this.tourBlock( r.tour ) );
+    }
   }
   tickExam() {
     const x = this.exam;
@@ -731,6 +952,15 @@ class ReviewFeature {
     // the time past the limit: from the moment the limit fell (ends), not from took - limit
     const over = x.ends != null && now > x.ends ? now - x.ends : 0;
     this.result = { rows, timeUp: timeUp || !! x.over, label: x.label, again: x.again, took, limit: x.limit, over };
+    if ( x.kind === 'tour' ) {
+      const tour = readSession( TOUR_KEY );
+      if ( tour && tour.ids[ tour.at ] === this.section.id ) {
+        tour.done.push( { id: this.section.id, right: rows.filter( ( r ) => r.verdict && r.verdict.ok ).length, n: rows.length } );
+        tour.at ++;
+        writeSession( TOUR_KEY, tour.at < tour.ids.length ? tour : null );
+        this.result.tour = tour;
+      }
+    }
     // kept for answer review later (her last tests, on the dashboard)
     try { addHistory( HISTORY_KEY( this.section ), packTest( { kind: x.kind, label: x.label, rows, timeUp: this.result.timeUp, took, limit: x.limit, over } ) ); } catch ( e ) { /* a help only */ }
     this.showResult();
@@ -948,6 +1178,21 @@ class ReviewFeature {
     this.painted = true;
     return true;
   }
+  // a "tap it" landmark (his word 2026-12-17: show what can be picked): every landmark of the bone
+  // that the review asks at this depth, in soft blues and without names, so the places
+  // she may tap are seen and the asked one is not told apart
+  paintCandidates( view ) {
+    const lm = this.app.landmarks;
+    const entry = lm && ( lm.byId.get( view.item ) || ( lm.byCard.get( view.item ) || [] )[ 0 ] );
+    if ( ! entry ) return false;
+    const core = this.landmarks() === 'core';
+    const ids = ( lm.byPart.get( entry.part ) || [] ).filter( ( e ) => e.id === entry.id || ! core || e.card?.depth === 'core' ).map( ( e ) => e.id );
+    if ( ids.length < 2 ) return false;
+    lm.relationPaint = { part: entry.part, ids, selected: null, colours: new Map( ids.map( ( id, i ) => [ id, CANDIDATE_COLOURS[ i % CANDIDATE_COLOURS.length ] ] ) ), review: true, free: true, names: false };
+    lm.sync();
+    this.painted = true;
+    return true;
+  }
   hideNames( view ) {
     document.body.classList.toggle( 'rv-hide-names', !! view && ( view.kind === 'mcq' || view.kind === 'fill' || view.kind === 'name_it' || view.kind === 'point_it' || view.kind === 'true_false' || view.kind === 'choose_all' ) );
   }
@@ -962,7 +1207,7 @@ class ReviewFeature {
     const parts = ( m.parts || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
     if ( ! parts.length ) return;
     // pass 4: a "tap it" question shows the part bare; a bone or group asked by name is tinted
-    if ( view.kind === 'point_it' ) { this.model.bare( parts ); if ( m.type === 'landmark' ) this.alone( view ); return; }
+    if ( view.kind === 'point_it' ) { this.model.bare( parts ); if ( m.type === 'landmark' ) { this.alone( view ); this.paintCandidates( view ); } return; }
     if ( view.kind === 'name_it' && m.type !== 'landmark' ) { this.model.tintParts( parts ); return; }
     this.model.showParts( parts );
     const fresh = this.viewer.selected !== parts[ 0 ];

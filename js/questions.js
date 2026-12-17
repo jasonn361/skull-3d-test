@@ -373,6 +373,11 @@ export class Engine {
   // item placed in the region) or 'bone:<id>' (a bone and its landmarks; a group card with its
   // bones and their landmarks); tree order; [] for a focus that names nothing
   partItems( focus ) {
+    // a custom pick (Practice > Custom): 'set:' and the parts joined by ',' (every item once, tree order)
+    if ( String( focus || '' ).startsWith( 'set:' ) ) {
+      const want = new Set( String( focus ).slice( 4 ).split( ',' ).flatMap( ( f ) => ( /^set:/.test( f ) ? [] : this.partItems( f ) ) ) );
+      return this.order.filter( ( k ) => want.has( k ) );
+    }
     const m = /^(region|bone):(.+)$/.exec( String( focus || '' ) );
     if ( ! m ) return [];
     const id = m[ 2 ];
