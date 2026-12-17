@@ -587,7 +587,7 @@ class ReviewFeature {
       tools.append( tool( { id: 'tour-start', icon: 'test', title: t( 'dash_tour' ), line: fill( t( 'dash_tour_line' ), { n: k * TOUR_PER, k } ), disabled: ! k, onRun: () => this.startTour() } ) );
     } else {
       const custom = scope === 'custom';
-      if ( custom ) sp.append( el( 'p', 'rv-note dash-scope-note', t( 'dash_scope_custom_note' ) ), this.customPicker() );
+      if ( custom ) sp.append( el( 'p', 'rv-note dash-scope-note', t( this.app.section?.id === 'skull' ? 'dash_scope_custom_note_teeth' : 'dash_scope_custom_note' ) ), this.customPicker() );
       else sp.append( el( 'p', 'rv-note dash-scope-note', fill( t( 'dash_scope_here_note' ), { name: this.sectionName() } ) ) );
       if ( focus ) {
         const line = el( 'p', 'rv-today rv-part-counts', fill( t( 'part_counts' ), this.partCounts( focus ) ) );
@@ -595,7 +595,8 @@ class ReviewFeature {
         sp.append( line );
       }
       const none = custom && ! focus;
-      const pickFirst = t( 'dash_pick_first' );
+      const teethHere = this.app.section?.id === 'skull';
+      const pickFirst = t( teethHere ? 'dash_pick_first_teeth' : 'dash_pick_first' );
       if ( custom ) tools.append( tool( { id: 'part-study', icon: 'study', title: t( 'part_study' ), line: focus ? scopeName : pickFirst, disabled: ! focus, onRun: () => this.beginStudy( focus ) } ) );
       tools.append(
         tool( { id: 'dash-quick', icon: 'quick', title: t( 'dash_quick' ), line: none ? pickFirst : fill( t( 'dash_quick_line' ), { n: QUICK_N, scope: scopeName } ), disabled: none, onRun: () => this.beginQuiz( 'quick' ) } ),

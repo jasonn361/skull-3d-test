@@ -326,7 +326,7 @@ export class LandmarkRegions {
     if ( ! o ) return;
     o.mesh.removeFromParent();
     o.mesh.geometry.dispose();
-    for ( const soft of o.soft ) { soft.mesh.removeFromParent(); soft.material.dispose(); }
+    for ( const soft of o.soft ) { soft.mesh.removeFromParent(); soft.material.dispose(); if ( soft.tube && ! soft.mesh.userData.seeThrough ) soft.mesh.geometry.dispose(); }
     this.overlay = null;
     this.layer.replaceChildren();
     this.labels = [];
@@ -346,6 +346,8 @@ export class LandmarkRegions {
     const packed = record.mark[ level ];
     if ( ! packed ) return null;
     if ( packed.l || packed.d ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), ribbon: ribbonOf( packed ) };
+    // a canal inside the bone (tube: its true course, x y z per point; r: radius mm): drawn as a tube seen through the bone
+    if ( packed.tube && ! packed.t ) return { tris: new Int32Array( 0 ), corners: new Int32Array( 0 ), g: new Float32Array( 0 ), at: new Map(), tube: packed };
     const index = geometry.index;
     const count = Math.floor( ( index ? index.count : geometry.getAttribute( 'position' ).count ) / 3 );
     const tris = decodeRuns( packed.t ).filter( ( t ) => t < count );
@@ -361,7 +363,7 @@ export class LandmarkRegions {
     for ( let i = 0; i < corners.length; i++ ) g[ i ] = ( values[ where.get( corners[ i ] ) ] ?? 127 ) / 127;
     const at = new Map();
     tris.forEach( ( t, i ) => at.set( t, i ) );
-    return { tris, corners, g, at };
+    return { tris, corners, g, at, tube: packed.tube ? packed : undefined };
   }
 
   _build() {
@@ -388,11 +390,11 @@ export class LandmarkRegions {
     let total = 0;
     for ( const record of shown ) {
       const cut = this._cut( record, viewer.level, geometry );
-      if ( ! cut || ! ( cut.tris.length || cut.ribbon?.count ) ) continue;
+      if ( ! cut || ! ( cut.tris.length || cut.ribbon?.count || cut.tube ) ) continue;
       cuts.set( record.id, cut );
       total += cut.ribbon ? cut.ribbon.count : cut.corners.length;
     }
-    if ( ! total ) return;
+    if ( ! cuts.size ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
     const G = new Float32Array( total ), M = new Float32Array( total * 2 );
     const colour = new THREE.Color();
@@ -459,6 +461,29 @@ export class LandmarkRegions {
       mesh.add( patch );
       soft.push( { id: record.id, mesh: patch, material } );
     }
+    // the canals inside the bone: a tube on their true course, drawn twice: plain where nothing covers it, and
+    // see-through (paler) where the bone in front hides it, so its place inside the bone shows from any side
+    for ( const record of shown ) {
+      const tube = cuts.get( record.id )?.tube;
+      if ( ! tube ) continue;
+      const tint = new THREE.Color( this.display.colours?.get( record.id ) || record.colour );
+      for ( const flat of tube.tube ) {   // one course per side
+      const pts = [];
+      for ( let i = 0; i + 2 < flat.length; i += 3 ) pts.push( new THREE.Vector3( flat[ i ], flat[ i + 1 ], flat[ i + 2 ] ) );
+      if ( pts.length < 2 ) continue;
+      const geometry = new THREE.TubeGeometry( new THREE.CatmullRomCurve3( pts ), pts.length * 4, ( tube.r || 1 ) / 1000, 10, false );
+      for ( const [ hidden, opacity ] of [ [ false, 1 ], [ true, 0.45 ] ] ) {
+        const material = new THREE.MeshBasicMaterial( { color: tint, transparent: hidden, opacity, toneMapped: false,
+          depthTest: ! hidden, depthWrite: false, depthFunc: THREE.LessEqualDepth } );
+        const pipe = new THREE.Mesh( geometry, material );
+        pipe.renderOrder = hidden ? SOFT_RENDER_ORDER + 1 : 6;
+        pipe.raycast = noRaycast;
+        pipe.userData = { innerCanal: record.id, level: viewer.level, seeThrough: hidden };
+        mesh.add( pipe );
+        soft.push( { id: record.id, mesh: pipe, material, tube: true } );
+      }
+      }
+    }
     this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, soft };
     this.builds ++;
     this._buildLabels();
@@ -468,7 +493,7 @@ export class LandmarkRegions {
   _syncSelected() {
     const o = this.overlay;
     this.material.uniforms.uSel.value = o && o.index.has( this.display.selected ) ? o.index.get( this.display.selected ) : - 1;
-    for ( const soft of o?.soft || [] ) soft.material.uniforms.uState.value = ! o.index.has( this.display.selected ) ? 0 : soft.id === this.display.selected ? 1 : 2;
+    for ( const soft of o?.soft || [] ) if ( ! soft.tube ) soft.material.uniforms.uState.value = ! o.index.has( this.display.selected ) ? 0 : soft.id === this.display.selected ? 1 : 2;
     for ( const label of this.labels ) {
       label.node.classList.toggle( 'sel', label.record.id === this.display.selected );
       // a name with a note (shown only while selected) has another size then
@@ -518,7 +543,7 @@ export class LandmarkRegions {
   }
 
   // the ids drawn soft now (the self-test reads it)
-  softShown() { return ( this.overlay?.soft || [] ).map( ( soft ) => soft.id ); }
+  softShown() { return ( this.overlay?.soft || [] ).filter( ( soft ) => ! soft.tube ).map( ( soft ) => soft.id ); }
 
   // The regions of a bone are one mesh drawn in order, the later over the earlier. The selected landmark's triangles go last (the
   // same buffers cut into groups, drawn in the order of the list: no new geometry), so its region and its outline lie over every
