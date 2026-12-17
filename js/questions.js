@@ -314,6 +314,13 @@ export class Engine {
   // one of the questions this engine holds (only those were checked when the file was read)
   _held( q ) { return isPlain( q ) && typeof q.id === 'string' && this.q.get( q.id ) === q; }
   answerOf( q ) { return q.answer !== undefined ? q.answer : q.item; }
+  // An answer key's names as the question shows them (its option_names, as on its buttons; a true/false
+  // question: its multiple choice's), else the item's names. Used where the right answer is written out.
+  answerName( qid, key ) {
+    const q = this.q.get( qid );
+    const src = q && q.kind === 'true_false' ? this.q.get( q.base ) : q;
+    return src ? this._shown( src, key ) : this.names( key );
+  }
 
   // The kind list of an item in a mode ('names' or 'detail'): what the daily review asks. "Names
   // + detail" adds only the attachment, articulation and number questions (6.4); the reveals of
@@ -429,6 +436,8 @@ export class Engine {
     return Object.assign( this._why( q, key ), { whyText: this._whyText( q, key ) } );
   }
   _why( q, key ) {
+    // null: the question gives this option no "why not" line (its key is a part the option does not name)
+    if ( isPlain( q.why ) && q.why[ key ] === null ) return { key, fact: null };
     if ( isPlain( q.why ) && typeof q.why[ key ] === 'string' && this.shown( this.facts.get( q.why[ key ] ) ) ) return { key, fact: q.why[ key ] };
     if ( q.template === 'attachment' ) {
       const fs = ( this.attach.get( key ) || [] ).filter( ( f ) => this.shown( f ) );

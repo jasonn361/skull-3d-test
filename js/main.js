@@ -1453,6 +1453,8 @@ function syncKeep() {
 function syncApart() {
   const b = $( 'btn-apart' );
   if ( ! b || ! viewer ) return;
+  // a region with no spread (the inside of bone): no button
+  if ( section.noSpread ) { if ( ! b.hidden ) b.hidden = true; return; }
   const on = viewer.apart.on || viewer.apartPending;
   const pressed = String( on ), key = on ? 'together' : 'apart', w = b.querySelector( '.apart-word' );
   if ( b.getAttribute( 'aria-pressed' ) !== pressed ) b.setAttribute( 'aria-pressed', pressed );
@@ -2084,7 +2086,7 @@ function applyViewPresets() {
       c.update();
     }
     // spread=button: a selection does not spread by itself (the card's button alone does)
-    if ( params.get( 'spread' ) === 'button' ) viewer.spreadOnSelect = false;
+    if ( params.get( 'spread' ) === 'button' || section.noSpread ) viewer.spreadOnSelect = false;
     const addressed = params.has( 'select' );
     const asked = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
     // through renames.json (loaded long before the model; not yet loaded: the id as it is)
