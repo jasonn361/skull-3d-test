@@ -90,6 +90,8 @@ def main():
         spaced = ', ' in s[:200] and '": ' in s[:200]
         with open(f, 'w', encoding='utf-8') as fh:
             json.dump(o, fh, ensure_ascii=False, separators=(', ', ': ') if spaced else (',', ':'))
+            if s.endswith('\n'):
+                fh.write('\n')
     I = json.load(open(os.path.join(ROOT, 'content/index.json'), encoding='utf-8'))
     for k, e in I['entities'].items():
         if isinstance(e.get('vi'), str):
