@@ -6,7 +6,7 @@ import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { installTwins } from './twins.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
-import { readJson, besideAll } from './joined.js';
+import { readJson, besideAll, joinJson } from './joined.js';
 import { renderAka } from './content.js';
 
 // the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
@@ -79,7 +79,10 @@ export async function prepareFeature( section, options = {} ) {
     try {
       const url = beside( 'typical_area_patches.json' );
       const response = Array.isArray( url ) ? null : await fetch( url, { cache: 'no-cache' } );
-      const patches = Array.isArray( url ) ? await readJson( url ) : response.ok ? await response.json() : null;
+      // (a region with members: each member's file that exists; the pelvis has no typical areas, the leg has)
+      const patches = Array.isArray( url )
+        ? joinJson( await Promise.all( url.map( ( u ) => readJson( u ).catch( () => null ) ) ) )
+        : response.ok ? await response.json() : null;
       if ( patches?.version === 1 && patches.marks ) data.regions.patches = patches;
     } catch { data.regions.patches = null; }   // without them a typical area keeps its plain region
   }

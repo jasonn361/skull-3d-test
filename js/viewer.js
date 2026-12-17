@@ -851,7 +851,9 @@ export class Viewer {
     for ( const gltf of gltfs ) gltf.scene.traverse( ( o ) => {
       if ( ! o.isMesh ) return;
       const id = o.userData.part_id || o.name;
-      found.set( id, o.geometry );
+      // (a part two members share, the leg + pelvis view's right hip bone: the first member's mesh)
+      if ( found.has( id ) ) o.geometry.dispose();
+      else found.set( id, o.geometry );
       const ms = Array.isArray( o.material ) ? o.material : [ o.material ];
       ms.forEach( ( m ) => m.dispose() );
     } );

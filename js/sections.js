@@ -238,6 +238,13 @@ function joinedSection( region, regions ) {
   options.manifestUrl = members.map( ( s ) => s.manifestUrl );
   options.levelUrl = ( level ) => members.map( ( s ) => s.levelUrl( level ) );
   for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );
+  // the leg + pelvis view (2026-12-17): the named lines of the members that have them; the leg's own texts; and
+  // its own parts tree where the members' trees would show a shared bone twice
+  const lines = members.filter( ( s ) => s.namedLinesUrl ).map( ( s ) => s.namedLinesUrl );
+  if ( lines.length ) options.namedLinesUrl = lines.length > 1 ? lines : lines[ 0 ];
+  const strings = members.find( ( s ) => s.modelStrings )?.modelStrings;
+  if ( strings ) options.modelStrings = strings;
+  if ( region.tree ) options.treeUrl = region.tree;
   options.sourcesUrl = 'content/sources.json';
   options.packed = members.every( ( s ) => s.packed );
   options.features = [ ...( region.features || [] ) ];
