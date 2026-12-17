@@ -4,14 +4,18 @@
 // joined in the page. A file address of such a region is a list of its members' addresses.
 //
 // The join of two JSON values: objects key by key (a key in both is joined again), lists one after the
-// other (an entry equal to one already there is not added twice: the shared views and palettes), and for
+// other (an entry equal to one already there, or with the same "id", is not added twice: the shared views,
+// palettes and the shared hip bone), and for
 // anything else the first member's value.
 
 function joinTwo( a, b ) {
   if ( Array.isArray( a ) && Array.isArray( b ) ) {
-    const seen = new Set( a.map( ( x ) => JSON.stringify( x ) ) );
+    // (the leg + pelvis view, 2026-12-17: two members share the right hip bone; an entry with an "id" that an
+    // earlier member already has is that member's thing shown twice: the first member's one is kept)
+    const key = ( x ) => ( x && typeof x === 'object' && typeof x.id === 'string' ? 'id:' + x.id : JSON.stringify( x ) );
+    const seen = new Set( a.map( key ) );
     const out = a.slice();
-    for ( const x of b ) { const k = JSON.stringify( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); } }
+    for ( const x of b ) { const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); } }
     return out;
   }
   if ( a && b && typeof a === 'object' && typeof b === 'object' && ! Array.isArray( a ) && ! Array.isArray( b ) ) {
@@ -59,7 +63,10 @@ export function joinManifests( section, list ) {
     const ls = list.map( ( x ) => x.levels?.[ name ] );
     if ( ls.some( ( l ) => ! l ) ) continue;
     const sum = ( key ) => ls.reduce( ( s, l ) => s + ( l[ key ] || 0 ), 0 );
-    m.levels[ name ] = { file: ls[ 0 ].file, files: ls.map( ( l ) => l.file ), triangles: sum( 'triangles' ), vertices: sum( 'vertices' ), bytes: sum( 'bytes' ), bbox: box( ls.map( ( l ) => l.bbox ) ) };
+    // (a part two members share is drawn once: its triangles count once)
+    const twice = list.slice( 1 ).flatMap( ( x, i ) => ( x.parts || [] ).filter( ( p ) => list.slice( 0, i + 1 ).some( ( y ) => ( y.parts || [] ).some( ( q ) => q.id === p.id ) ) ) );
+    const extra = twice.reduce( ( s, p ) => s + ( p.triangles?.[ name ] || 0 ), 0 );
+    m.levels[ name ] = { file: ls[ 0 ].file, files: ls.map( ( l ) => l.file ), triangles: sum( 'triangles' ) - extra, vertices: sum( 'vertices' ), bytes: sum( 'bytes' ), bbox: box( ls.map( ( l ) => l.bbox ) ) };
   }
   m.bbox = box( list.map( ( x ) => x.bbox ) );
   m.members = list.map( ( x, i ) => ( { id: section.members[ i ].id, parts: ( x.parts || [] ).map( ( p ) => p.id ) } ) );

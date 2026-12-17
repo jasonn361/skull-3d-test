@@ -352,6 +352,12 @@ textarea.np-box-edit::placeholder { color: #8a94a6; opacity: 1; }
 .np-box-grip { position: absolute; pointer-events: auto; touch-action: none; cursor: ew-resize; display: flex; align-items: center; justify-content: center; z-index: 2; }
 .np-box-grip-bar { display: block; width: 6px; height: 60%; min-height: 18px; max-height: 40px; border-radius: 3px; background: #2f7df6; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
 .np-box-grip.on .np-box-grip-bar, .np-box-grip:hover .np-box-grip-bar { background: #1a5fd0; }
+/* 2026-12-17: the bottom edge (height) and the corner (both) */
+.np-box-grips { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.np-box-grip.np-grip-s { cursor: ns-resize; }
+.np-box-grip.np-grip-s .np-box-grip-bar { width: 60%; height: 6px; min-width: 18px; max-width: 40px; min-height: 0; max-height: none; }
+.np-box-grip.np-grip-se { cursor: nwse-resize; z-index: 3; }
+.np-box-grip.np-grip-se .np-box-grip-bar { width: 14px; height: 14px; min-height: 0; border-radius: 50%; border: 0; }
 /* brief 12 item 9: a picture of the part on the page (a box with a picture), under the ink */
 .np-box.np-pic { padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #e3e8ef; white-space: normal; }
 .np-pic-img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -452,6 +458,7 @@ html.np-open #hint { display: none; }
 .np-view-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .np-view-canvas:active { cursor: grabbing; }
 .np-view-edit.saving .np-view-canvas { opacity: 0.8; }
+.np-view-ink { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 #np-view-bar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6; box-sizing: border-box; display: flex; align-items: center; gap: 10px;
   max-width: calc(100% - 16px); padding: 6px 6px 6px 14px; border-radius: 16px; background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3); }
 #np-view-bar > .n-ico { color: #2f7df6; flex: none; }
@@ -560,7 +567,7 @@ html.np-open #hint { display: none; }
 
 /* 2026-12-16 (his ask): notes pinned on the model of a 3D picture; they turn with it, the far side fades */
 .np-box.np-pin { background: #fff; border: 1.5px solid #2f6fdf; border-radius: 10px; padding: 2px 8px; box-shadow: 0 2px 6px rgba(20,40,80,.18); max-width: 200px; z-index: 4; transition: opacity .2s; }
-textarea.np-box.np-pin { z-index: 5; }
+textarea.np-box.np-pin { z-index: 5; max-width: none; }
 .np-pin-dot { position: absolute; width: 12px; height: 12px; margin: -8px 0 0 -8px; border-radius: 50%; background: #2f6fdf; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(20,40,80,.35); pointer-events: none; z-index: 4; transition: opacity .2s; }
 .np-pin-back { opacity: .28; }
 .np-box.np-pin.np-pin-lost { border-style: dashed; }
@@ -665,3 +672,8 @@ html.np-split.np-split-v #card.peek #card-body { display: block !important; }
 html.np-split.np-split-v #card.two-col #card-body { display: block; }
 html.np-split.np-split-v #card .card-actions { grid-template-columns: 1fr 1fr; }
 html.np-split.np-split-v #card.folded { bottom: auto; }
+/* the corner model's row: modes, camera and hide all fit at its smallest size */
+.np-mini-row { gap: 2px; }
+.np-mini-row .np-modes.small { padding: 2px; gap: 0; }
+.np-mini-row .np-mode { min-width: 32px; height: 32px; padding: 0 4px; }
+.np-mini-row .np-mini-btn { width: 32px; height: 32px; flex: none; }

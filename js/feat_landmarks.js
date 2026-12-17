@@ -6,7 +6,7 @@ import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { installTwins } from './twins.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
-import { readJson, besideAll } from './joined.js';
+import { readJson, besideAll, joinJson } from './joined.js';
 import { renderAka } from './content.js';
 
 // the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
@@ -79,7 +79,10 @@ export async function prepareFeature( section, options = {} ) {
     try {
       const url = beside( 'typical_area_patches.json' );
       const response = Array.isArray( url ) ? null : await fetch( url, { cache: 'no-cache' } );
-      const patches = Array.isArray( url ) ? await readJson( url ) : response.ok ? await response.json() : null;
+      // (a region with members: each member's file that exists; the pelvis has no typical areas, the leg has)
+      const patches = Array.isArray( url )
+        ? joinJson( await Promise.all( url.map( ( u ) => readJson( u ).catch( () => null ) ) ) )
+        : response.ok ? await response.json() : null;
       if ( patches?.version === 1 && patches.marks ) data.regions.patches = patches;
     } catch { data.regions.patches = null; }   // without them a typical area keeps its plain region
   }
@@ -239,8 +242,9 @@ class LandmarkFeature {
     // while the Relations tab is shown it says what is painted: the attachment sites by kind,
     // or the one place of its open row (app.relations sets relationPaint and calls sync)
     const paint = this.relationPaint;
-    if ( paint && paint.part === part ) {
-      this.regions.setDisplay( { part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours } );
+    // (free: the review's "tap it" candidates, painted on a bone that is not selected, without names)
+    if ( paint && ( paint.part === part || paint.free ) ) {
+      this.regions.setDisplay( { part: paint.part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours, names: paint.names !== false } );
       return;
     }
     const own = part && this.byPart.get( part ) || [];

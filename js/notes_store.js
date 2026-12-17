@@ -981,7 +981,7 @@ export class Notes {
   // the box hlc is replaced by a new box (the fields given over the old box's)
   editBox( page, hlc, fields ) {
     const old = this._boxOf( page && page.id, hlc );
-    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic, note: old.note, at: old.at } : {}, fields || {} ) );
+    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic, note: old.note, at: old.at, h: old.h } : {}, fields || {} ) );
   }
   moveBox( page, hlc, x, y ) { return this.editBox( page, hlc, { x, y } ); }
   // a del mark on the box (restoreBox: the mark taken back); answers { marks, done }
@@ -1007,6 +1007,9 @@ export class Notes {
     // own part in a 3D picture; at.box: the first version of that picture's box, p: the spot and n: the
     // way the surface faces there (the picture's scene). An older app shows it as a text box.
     if ( ! box.pic && okAt( f.at ) ) box.at = { box: f.at.box, p: f.at.p.slice( 0, 3 ), n: f.at.n.slice( 0, 3 ) };
+    // 2026-12-17 (his ask: notes resized up and down too): the least height of a text box or a sticky
+    // note (its words may make it taller); an older app keeps it and shows the box as before
+    if ( ! box.pic && typeof f.h === 'number' && isFinite( f.h ) && f.h >= 1 ) box.h = Math.round( Math.min( BOX_DIM, f.h ) );
     const marks = box.prev ? [ { stroke: box.prev, del: true, hlc: this.stamp() } ] : [];
     return this._boxChange( fixed, box, marks );
   }

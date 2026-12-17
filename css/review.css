@@ -288,3 +288,28 @@ body.rv-locked #parts-tab, body.rv-locked #parts-drawer { visibility: hidden; }
 /* the Practice target line, just changed by a tap on the model */
 .rv-flash { animation: rv-flash 0.9s ease-out; }
 @keyframes rv-flash { from { background: rgba(120, 160, 230, 0.35); } to { background: transparent; } }
+
+/* Practice scope (2026-12-17): All regions / This region / Custom */
+.dash-scope-note { font-size: 13.5px; margin: 0 0 8px; }
+.rv-regions { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rv-region-go, .rv-region.off > .rv-region-words { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 12px; text-align: left; border-radius: 12px; background: var(--hover); }
+.rv-region.off > .rv-region-words { background: transparent; border: 1px dashed var(--line); align-items: flex-start; text-align: left; }
+.rv-region-words { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rv-region-name { font-weight: 600; }
+.rv-region-here { font-weight: 400; color: var(--muted); }
+.rv-region-groups, .rv-region-none { font-size: 13px; color: var(--muted); }
+.rv-region-cta { flex: none; font-size: 13px; font-weight: 600; }
+.rv-pick { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; }
+.rv-pick-group { border: 1px solid var(--line); border-radius: 12px; padding: 2px 4px; }
+.rv-pick-head { display: flex; align-items: center; gap: 6px; }
+.rv-pick-head > .rv-pick-row { flex: 1 1 auto; font-weight: 600; }
+.rv-pick-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; cursor: pointer; }
+.rv-pick-row input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--on-bg); }
+.rv-pick-row input:disabled + .rv-pick-name { opacity: 0.6; }
+.rv-pick-more { flex: none; min-height: 40px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: var(--hover); }
+.rv-pick-more::after { content: " ▾"; }
+.rv-pick-more[aria-expanded="true"]::after { content: " ▴"; }
+.rv-pick-items { padding: 0 0 4px 26px; border-top: 1px solid var(--line); }
+.rv-pick-clear { align-self: flex-start; margin-top: 4px; }
+.rv-tour { margin: 6px 0 12px; }
+.rv-tour-list { margin: 4px 0 6px; padding-left: 18px; }

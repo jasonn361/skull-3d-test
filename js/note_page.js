@@ -43,6 +43,16 @@ function camSpot( cam, p, n ) {
   const k = Math.tan( ( cam.fov || 30 ) * Math.PI / 360 ), asp = cam.aspect || 1;
   return { x: 0.5 + dot( d, r ) / ( z * k * asp ) / 2, y: 0.5 - dot( d, u ) / ( z * k ) / 2, back: dot( n, sub( cam.p, p ) ) < 0 };
 }
+// the camera's line of sight, and how far a point lies along it
+function camAxis( cam ) {
+  if ( ! cam || ! Array.isArray( cam.p ) || ! Array.isArray( cam.t ) ) return null;
+  const f = [ cam.t[ 0 ] - cam.p[ 0 ], cam.t[ 1 ] - cam.p[ 1 ], cam.t[ 2 ] - cam.p[ 2 ] ], l = Math.hypot( ...f ) || 1;
+  return [ f[ 0 ] / l, f[ 1 ] / l, f[ 2 ] / l ];
+}
+function camDepth( cam, p ) {
+  const f = camAxis( cam );
+  return f ? ( p[ 0 ] - cam.p[ 0 ] ) * f[ 0 ] + ( p[ 1 ] - cam.p[ 1 ] ) * f[ 1 ] + ( p[ 2 ] - cam.p[ 2 ] ) * f[ 2 ] : 0;
+}
 const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini', MINI_SIZE_KEY = 'skull.notes.miniSize', MINI_MIN = 140;
 // 2026-12-17 (his ask): the notes' 3D window is off until she turns it on (the 3D button of the bar: a tap
 // turns it on or off, a hold picks Mini, Split or Full); then it stays as she left it, page after page
@@ -55,6 +65,7 @@ const keyOn = ( k, d ) => { try { const x = localStorage.getItem( k ); return x 
 const keySet = ( k, on ) => { try { localStorage.setItem( k, on ? '1' : '0' ); } catch ( e ) { /* this visit only */ } };
 const pinsShown = () => { try { return localStorage.getItem( PINS_KEY ) !== '0'; } catch ( e ) { return true; } };
 const STICKY_KEYS = [ null, 'sticky_yellow', 'sticky_pink', 'sticky_blue', 'sticky_green', 'sticky_orange' ];
+const STICKY_H = 140;   // a new sticky note's height: room to write in by hand
 const BOX_PAD = { x: 6, y: 4 }, BOX_GRIP_MIN = 60, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
 const BOX_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
 const ruledBg = ( bg ) => !! bg && ( bg.kind === 'lined' || bg.kind === 'grid' );
@@ -83,6 +94,8 @@ function placeBoxes( list, heightOf ) {
   return at;
 }
 const sortBoxes = ( list ) => list.slice().sort( ( a, b ) => compareHlc( a.hlc, b.hlc ) );
+// a box with words, or a sticky or pinned note kept for the ink written on it (2026-12-17)
+export const boxShown = ( b ) => !! ( b.text && b.text.trim() ) || ( ! b.pic && !! ( b.note || b.at ) );
 function markClashes( list ) {
   const n = new Map();
   for ( const b of list ) if ( b.prev ) n.set( b.prev, ( n.get( b.prev ) || 0 ) + 1 );
@@ -100,18 +113,18 @@ export function paintBoxes( c, boxes, ruled, pics ) {
     } catch ( e ) { /* the page without this picture */ }
     c.restore();
   }
-  const list = sortBoxes( boxes.filter( ( b ) => b.hlc && ! b.pic && b.text && b.text.trim() ) );
+  const list = sortBoxes( boxes.filter( ( b ) => b.hlc && ! b.pic && boxShown( b ) ) );
   if ( ! list.length ) return;
   markClashes( list );
   c.save();
   c.textAlign = 'left'; c.textBaseline = 'alphabetic';
   const lines = new Map();
-  for ( const b of list ) { c.font = '400 ' + b.size + 'px ' + BOX_FONT; lines.set( b, wrapText( c, b.text, Math.max( 20, b.w - 2 * BOX_PAD.x ) ) ); }
-  const at = placeBoxes( list, ( b ) => lines.get( b ).length * boxLine( b.size, ruled ) + 2 * BOX_PAD.y );
+  for ( const b of list ) { c.font = '400 ' + b.size + 'px ' + BOX_FONT; lines.set( b, b.text.trim() ? wrapText( c, b.text, Math.max( 20, b.w - 2 * BOX_PAD.x ) ) : [] ); }
+  const at = placeBoxes( list, ( b ) => Math.max( lines.get( b ).length * boxLine( b.size, ruled ) + 2 * BOX_PAD.y, b.h || 0 ) );
   for ( const b of list ) {
     const lh = boxLine( b.size, ruled ), base = boxBase( b.size, lh );
     if ( b.note ) {   // a sticky note: its yellow paper under the words
-      const h = Math.max( lines.get( b ).length * lh + 2 * BOX_PAD.y, 3 * b.size );
+      const h = Math.max( lines.get( b ).length * lh + 2 * BOX_PAD.y, 3 * b.size, b.h || 0 );
       c.fillStyle = 'rgba(0,0,0,0.12)'; c.fillRect( b.x + 2, at.get( b ) + 3, b.w, h );
       c.fillStyle = STICKY[ b.note ] || STICKY[ 1 ]; c.fillRect( b.x, at.get( b ), b.w, h );
     }
@@ -1227,7 +1240,7 @@ class NotePage {
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ), boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy, out ) => this.onBoxDrag( list, dx, dy, out ),
       boxOut: () => this.boxOut(),
-      grabAt: ( x, y ) => { const sel = this.picSel && this.picSel.box; if ( ! sel || this.viewEdit || this.full ) return null; const h = this.boxAt( x, y ); return h && h.id === sel.hlc ? h : null; }, onBoxOut: ( h, dx, dy, dir ) => this.onBoxOut( h, dx, dy, dir ),
+      grabAt: ( x, y ) => { const sel = this.picSel && this.picSel.box; if ( ! sel || this.viewEdit || this.full ) return null; const h = this.boxAt( x, y ); return h && h.id === sel.hlc ? h : null; }, onBoxOut: ( h, dx, dy, dir, carry ) => this.onBoxOut( h, dx, dy, dir, carry ),
       onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
     } );
     if ( this.label ) this.ink.overlay( this.words() );
@@ -1833,7 +1846,7 @@ class NotePage {
     this.boxes = new Map();
     for ( const b of r.boxes || [] ) {
       if ( editing && editing.hlc === b.hlc ) { this.boxes.set( b.hlc, editing ); continue; }
-      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, clash: false, el: null } );
+      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, h: b.h, clash: false, el: null } );
     }
     if ( editing && editing.hlc && ! this.boxes.has( editing.hlc ) ) this.boxes.set( editing.hlc, editing );
     this.drawBoxes();
@@ -1845,6 +1858,10 @@ class NotePage {
     e.classList.toggle( 'np-sticky', !! b.note );
     e.classList.toggle( 'np-pin', !! b.at );
     if ( b.note ) { e.style.width = b.w + 'px'; e.style.backgroundColor = STICKY[ b.note ] || STICKY[ 1 ]; }
+    // a box made taller by hand (2026-12-17): its least height (the field being typed in: growEdit's)
+    if ( e.tagName !== 'TEXTAREA' ) e.style.minHeight = b.h ? b.h + 'px' : '';
+    // a box sized by hand is that wide however few its words (room to write in by hand)
+    if ( ! b.note && e.tagName !== 'TEXTAREA' ) e.style.width = b.h ? b.w + 'px' : '';
   }
   // the page's boxes as elements on the sheet (under the ink, so a highlighter and a tape lie over them)
   drawBoxes() {
@@ -1863,7 +1880,7 @@ class NotePage {
       this.styleBox( b.el, b );
       b.el.style.maxWidth = b.w + 'px';
       b.el.style.transform = '';
-      b.el.hidden = b === editing || ! b.text.trim();
+      b.el.hidden = b === editing || ! boxShown( b );
       let mark = b.el.querySelector( '.np-box-mark' );
       if ( b.clash && ! mark ) { mark = el( 'span', 'np-box-mark', t( 'text_clash' ) ); mark.title = t( 'text_clash_hint' ); b.el.append( mark ); }
       else if ( ! b.clash && mark ) mark.remove();
@@ -2526,7 +2543,7 @@ class NotePage {
   // the box takes the new version the store made of it
   adopt( b, rec ) {
     if ( b.hlc ) this.boxes.delete( b.hlc );
-    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic, note: rec.note, at: rec.at } );
+    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic, note: rec.note, at: rec.at, h: rec.h } );
     this.boxes.set( b.hlc, b );
     return b;
   }
@@ -2587,10 +2604,12 @@ class NotePage {
     const w = Math.min( 220, sheet.w - 16 );
     const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
     const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
-    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) ), w, 3 * size + 16 );
-    const box = { hlc: null, prev: null, x, y, w, text: '', colour: 0, size, note: 1, clash: false, el: null };
+    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - STICKY_H - 8 ) ) ), w, STICKY_H + 16 );
+    const box = { hlc: null, prev: null, x, y, w, text: '', colour: 0, size, note: 1, h: STICKY_H, clash: false, el: null };
     this.makeBox( box );
     this.openEdit( box );
+    // it is new: undo takes it away (not back to an empty note)
+    if ( this.edit && this.edit.box === box ) this.edit.start = null;
   }
   // a new box's top: the first place from y down that no box of the page covers (a new sticky
   // note or checklist is not put over one already there)
@@ -2666,7 +2685,7 @@ class NotePage {
     notice( () => t( this.bookmarked ? 'np_bookmarked' : 'np_unbookmarked' ), 2500 );
   }
   makeBox( b ) {
-    const r = this.boxStored( this.notes.addBox( this.page, { x: b.x, y: b.y, w: b.w, text: '', colour: b.colour, size: b.size, note: b.note ? 1 : undefined } ) );
+    const r = this.boxStored( this.notes.addBox( this.page, { x: b.x, y: b.y, w: b.w, text: '', colour: b.colour, size: b.size, note: b.note ? 1 : undefined, h: b.h } ) );
     this.adopt( b, r.box );
   }
   openEdit( b ) {
@@ -2679,7 +2698,7 @@ class NotePage {
     ta.setAttribute( 'aria-label', t( 'text_box' ) );
     ta.placeholder = t( 'text_placeholder' );
     ta.spellcheck = false; ta.setAttribute( 'autocapitalize', 'sentences' ); ta.setAttribute( 'autocorrect', 'off' ); ta.setAttribute( 'enterkeyhint', 'enter' );
-    const edit = this.edit = { box: b, start: b.hlc && b.text.trim() ? b.hlc : null, ta, timer: null, waiting: false };
+    const edit = this.edit = { box: b, start: b.hlc && this.keepsBox( b ) ? b.hlc : null, ta, timer: null, waiting: false };
     this.styleBox( ta, b );
     ta.style.top = ( b.top ?? b.y ) + 'px'; ta.style.width = b.w + 'px';
     this.boxLayer.append( ta );
@@ -2710,67 +2729,104 @@ class NotePage {
     try { ta.focus(); ta.setSelectionRange( ta.value.length, ta.value.length ); } catch ( e ) { /* the field shows; a tap in it takes the focus */ }
     this.syncTools();
   }
+  // a box worth keeping: words in it, or a sticky or pinned note with ink written on it
+  keepsBox( b ) {
+    if ( b.text && b.text.trim() ) return true;
+    if ( b.note && ! b.pic ) return true;   // a sticky note stays until deleted (she may write on it by hand)
+    if ( b.pic || ! b.at || ! this.ink || ! this.ink.inkIn ) return false;
+    return this.ink.inkIn( this.boxRect( b ) ) > 0;
+  }
   growEdit() {
     const e = this.edit;
     if ( ! e ) return;
     e.ta.style.height = 'auto';
-    e.ta.style.height = ( e.ta.scrollHeight + 2 ) + 'px';
+    const least = e.dragH != null ? e.dragH : e.box.h || 0;
+    e.ta.style.height = Math.max( least, e.ta.scrollHeight + 2 ) + 'px';
     if ( e.box.clash ) this.drawBoxes();
     this.placeGrip();
     this.placeTextBar();
   }
-  // brief 12 A: the handle on the right edge of the box being typed in. A drag makes the box
-  // wider or narrower (its text wraps again); the width is stored once, at the drop (one editBox,
-  // as a move stores once), and the field keeps the focus and the keyboard.
+  // brief 12 A: the handles of the box being typed in. 2026-12-17 (his ask: "vertically and diagonally
+  // as well"): the right edge sets its width, the bottom edge its height (the least: more words still make
+  // it taller), the corner both. Stored once, at the drop (one editBox, as a move stores once); the field
+  // keeps the focus and the keyboard. Ink written inside the box is stretched with it.
   makeGrip( edit ) {
-    const g = el( 'div', 'np-box-grip' );
-    g.setAttribute( 'aria-hidden', 'true' );
-    g.append( el( 'span', 'np-box-grip-bar' ) );
-    this.keepFocus( g );
-    let drag = null;
-    const stop = ( ev ) => { ev.stopPropagation(); if ( ev.cancelable ) ev.preventDefault(); };
-    g.addEventListener( 'pointerdown', ( ev ) => {
-      if ( this.edit !== edit || ev.button > 0 ) return;
-      stop( ev );
-      this.keepT = performance.now() + 60000;
-      drag = { id: ev.pointerId, x: ev.clientX, w0: edit.ta.offsetWidth || edit.box.w, w: edit.box.w, s: this.ink.getView().scale || 1 };
-      try { g.setPointerCapture( ev.pointerId ); } catch ( err ) { /* the moves still come while over the handle */ }
-      g.classList.add( 'on' );
-    } );
-    g.addEventListener( 'pointermove', ( ev ) => {
-      if ( ! drag || ev.pointerId !== drag.id ) return;
-      stop( ev );
-      const b = edit.box, most = Math.max( BOX_GRIP_MIN, Math.floor( this.page.sheet.w - b.x ) );
-      drag.w = Math.round( Math.max( BOX_GRIP_MIN, Math.min( most, drag.w0 + ( ev.clientX - drag.x ) / drag.s ) ) );
-      edit.ta.style.width = drag.w + 'px';
-      this.growEdit();
-    } );
-    const end = ( ev ) => {
-      if ( ! drag || ev.pointerId !== drag.id ) return;
-      stop( ev );
-      const w = drag.w;
-      drag = null;
-      g.classList.remove( 'on' );
-      this.keepT = performance.now() + 600;
-      if ( this.edit !== edit ) return;
-      if ( w !== edit.box.w ) this.changeEdit( { w } );
-      edit.ta.style.width = edit.box.w + 'px';
-      this.growEdit();
-      try { edit.ta.focus( { preventScroll: true } ); } catch ( err ) { /* stays */ }
-    };
-    g.addEventListener( 'pointerup', end );
-    g.addEventListener( 'pointercancel', end );
-    this.boxLayer.append( g );
-    return g;
+    const wrap = el( 'div', 'np-box-grips' );
+    wrap.setAttribute( 'aria-hidden', 'true' );
+    edit.grips = {};
+    for ( const side of [ 'e', 's', 'se' ] ) {
+      const g = el( 'div', 'np-box-grip np-grip-' + side );
+      g.dataset.side = side;
+      g.append( el( 'span', 'np-box-grip-bar' ) );
+      this.keepFocus( g );
+      edit.grips[ side ] = g;
+      wrap.append( g );
+      let drag = null;
+      const stop = ( ev ) => { ev.stopPropagation(); if ( ev.cancelable ) ev.preventDefault(); };
+      g.addEventListener( 'pointerdown', ( ev ) => {
+        if ( this.edit !== edit || ev.button > 0 ) return;
+        stop( ev );
+        this.keepT = performance.now() + 60000;
+        const b = edit.box, w0 = edit.ta.offsetWidth || b.w, h0 = edit.ta.offsetHeight || ( b.h || 0 );
+        drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, w0, h0, w: b.w, h: b.h || 0, s: this.ink.getView().scale || 1,
+          from: [ b.lx ?? b.x, b.top ?? b.y, ( b.lx ?? b.x ) + w0, ( b.top ?? b.y ) + h0 ] };
+        try { g.setPointerCapture( ev.pointerId ); } catch ( err ) { /* the moves still come while over the handle */ }
+        g.classList.add( 'on' );
+      } );
+      g.addEventListener( 'pointermove', ( ev ) => {
+        if ( ! drag || ev.pointerId !== drag.id ) return;
+        stop( ev );
+        const b = edit.box, top = b.top ?? b.y;
+        if ( side !== 's' ) {
+          const most = Math.max( BOX_GRIP_MIN, Math.floor( this.page.sheet.w - ( b.lx ?? b.x ) ) );
+          drag.w = Math.round( Math.max( BOX_GRIP_MIN, Math.min( most, drag.w0 + ( ev.clientX - drag.x ) / drag.s ) ) );
+          edit.ta.style.width = drag.w + 'px';
+        }
+        if ( side !== 'e' ) {
+          const most = Math.max( BOX_GRIP_MIN / 2, Math.floor( this.page.sheet.h - top ) );
+          drag.h = Math.round( Math.max( 2 * BOX_PAD.y + b.size, Math.min( most, drag.h0 + ( ev.clientY - drag.y ) / drag.s ) ) );
+          edit.dragH = drag.h;
+        }
+        this.growEdit();
+      } );
+      const end = ( ev ) => {
+        if ( ! drag || ev.pointerId !== drag.id ) return;
+        stop( ev );
+        const d = drag;
+        drag = null;
+        edit.dragH = null;
+        g.classList.remove( 'on' );
+        this.keepT = performance.now() + 600;
+        if ( this.edit !== edit ) return;
+        const b = edit.box, f = {};
+        if ( side !== 's' && d.w !== b.w ) f.w = d.w;
+        if ( side !== 'e' && d.h !== ( b.h || 0 ) ) f.h = d.h;
+        if ( f.w || f.h ) this.changeEdit( f );
+        edit.ta.style.width = edit.box.w + 'px';
+        this.growEdit();
+        // the ink inside the box: stretched to its new size
+        const to = [ d.from[ 0 ], d.from[ 1 ], d.from[ 0 ] + edit.ta.offsetWidth, d.from[ 1 ] + edit.ta.offsetHeight ];
+        if ( ( f.w || f.h ) && this.ink.reshape ) this.ink.reshape( d.from, to );
+        try { edit.ta.focus( { preventScroll: true } ); } catch ( err ) { /* stays */ }
+      };
+      g.addEventListener( 'pointerup', end );
+      g.addEventListener( 'pointercancel', end );
+    }
+    this.boxLayer.append( wrap );
+    return wrap;
   }
   placeGrip() {
     const e = this.edit;
-    if ( ! e || ! e.grip ) return;
+    if ( ! e || ! e.grip || ! e.grips ) return;
     // at least 44 screen px to touch, however small the page is shown
     const s = this.ink.getView().scale || 1, gw = Math.max( 22, 44 / s ), b = e.box;
-    const r = [ b.x, b.top ?? b.y, b.x + e.ta.offsetWidth, ( b.top ?? b.y ) + e.ta.offsetHeight ];
-    const h = Math.max( r[ 3 ] - r[ 1 ], gw );
-    Object.assign( e.grip.style, { left: ( r[ 2 ] - gw / 2 ) + 'px', top: ( ( r[ 1 ] + r[ 3 ] ) / 2 - h / 2 ) + 'px', width: gw + 'px', height: h + 'px' } );
+    const x = b.lx ?? b.x, r = [ x, b.top ?? b.y, x + e.ta.offsetWidth, ( b.top ?? b.y ) + e.ta.offsetHeight ];
+    const w = r[ 2 ] - r[ 0 ], h = r[ 3 ] - r[ 1 ];
+    const eh = Math.max( gw, h - gw ), sw = Math.max( gw, w - gw );
+    const put = ( g, l, tp, ww, hh ) => Object.assign( g.style, { left: l + 'px', top: tp + 'px', width: ww + 'px', height: hh + 'px' } );
+    put( e.grips.e, r[ 2 ] - gw / 2, ( r[ 1 ] + r[ 3 ] ) / 2 - eh / 2 - ( h > 2 * gw ? gw / 4 : 0 ), gw, eh );
+    put( e.grips.s, ( r[ 0 ] + r[ 2 ] ) / 2 - sw / 2 - ( w > 2 * gw ? gw / 4 : 0 ), r[ 3 ] - gw / 2, sw, gw );
+    put( e.grips.se, r[ 2 ] - gw / 2, r[ 3 ] - gw / 2, gw, gw );
   }
   // the text she has typed goes to the store (a new version of the box)
   saveEdit() {
@@ -2804,12 +2860,12 @@ class NotePage {
     const e = this.edit;
     if ( ! e ) return;
     this.saveEdit();
+    const b = e.box, had = document.activeElement === e.ta, keep = this.keepsBox( b );
     this.edit = null;
-    const b = e.box, had = document.activeElement === e.ta;
     e.ta.remove();
     if ( e.grip ) e.grip.remove();
     if ( this.textBarEl ) { this.textBarEl.remove(); this.textBarEl = null; }
-    if ( b.hlc && ! b.text.trim() ) {
+    if ( b.hlc && ! keep ) {
       // nothing in it: the box goes (one that had text before: a step that undo takes back)
       this.boxStored( this.notes.deleteBox( this.page, b.hlc ) );
       this.boxes.delete( b.hlc );
@@ -3010,9 +3066,9 @@ class NotePage {
     if ( ! this.book || ! this.book.on || ! this.stored || this.label || this.o.retired ) return null;
     return { prev: this.sameDir( 'prev' ), next: true };
   }
-  async onBoxOut( h, dx, dy, dir ) {
+  async onBoxOut( h, dx, dy, dir, carry ) {
     const b = this.boxes.get( h.id ), bk = this.book;
-    const back = () => { this.onBoxDrag( [ h ], 0, 0, null ); };
+    const back = () => { this.onBoxDrag( [ h ], 0, 0, null ); if ( carry ) carry.done( false ); };
     if ( ! b || ! bk || this.closed || this.going ) { back(); return; }
     const v = this.ink.getView(), H = this.page.sheet.h;
     const L = this.sameDir( dir ) ? bk.leaf[ dir ] : null;
@@ -3046,6 +3102,7 @@ class NotePage {
     const fields = { x, y: Math.round( y * 4 ) / 4, w: b.w, text: b.text, colour: b.colour, size: b.size };
     if ( b.note ) fields.note = b.note;
     if ( b.at ) fields.at = b.at;
+    if ( b.h ) fields.h = b.h;
     // the box stays where she let go while it is written on the other page (its picture first)
     if ( b.pic ) {
       let rec = null, r = null;
@@ -3056,11 +3113,20 @@ class NotePage {
     }
     const added = this.notes.addBox( target, fields );
     if ( ! added || ! added.box ) { back(); notice( () => t( 'np_drop_failed' ), 3500 ); return; }
+    // the ink written on it goes along (where it lay on the box)
+    if ( carry ) {
+      const ox = fields.x - b.x, oy = fields.y - ( b.top ?? b.y );
+      for ( const st of carry.strokes ) {
+        const s = { ...st, hlc: this.notes.stamp(), points: st.points.map( ( p ) => ( { x: Math.round( ( p.x + ox ) * 4 ) / 4, y: Math.round( ( p.y + oy ) * 4 ) / 4, p: p.p, t: p.t } ) ) };
+        try { this.notes.writeStroke( target, toStore( s ) ); } catch ( e ) { /* the box goes without that stroke */ }
+      }
+    }
     // then it leaves this page (no undo step here: it lives on the other page now)
     if ( this.picSel && this.picSel.box === b ) this.unchoosePic();
     this.boxStored( this.notes.deleteBox( this.page, b.hlc ) );
     this.boxes.delete( b.hlc );
     if ( b.el ) b.el.remove();
+    if ( carry ) carry.done( true );
     this.onBoxDrag( [], 0, 0, null );
     this.drawBoxes();
     this.ink.fullRedraw?.();
@@ -3110,7 +3176,7 @@ class NotePage {
       if ( ! on.length ) return null;
     } else if ( op === 'duplicate' ) {
       for ( const x of mine ) {
-        const r = this.boxStored( notes.addBox( page, { x: Math.max( 0, x.x + a ), y: Math.max( 0, x.y + b ), w: x.w, text: x.text, colour: x.colour, size: x.size, pic: x.pic } ) );
+        const r = this.boxStored( notes.addBox( page, { x: Math.max( 0, x.x + a ), y: Math.max( 0, x.y + b ), w: x.w, text: x.text, colour: x.colour, size: x.size, pic: x.pic, note: x.note, h: x.h } ) );
         const copy = this.adopt( { hlc: null, clash: false, el: null }, r.box );
         on.push( copy.hlc ); now.push( copy );
       }
@@ -3374,9 +3440,11 @@ class NotePage {
   resizePic( b, w ) {
     if ( this.closed ) return;
     if ( w === b.w || ! b.hlc ) { this.drawBoxes(); return; }
-    const old = b.hlc;
+    const old = b.hlc, top = b.top ?? b.y, from = [ b.x, top, b.x + b.w, top + b.w * b.pic.ar ];
     this.adopt( b, this.boxStored( this.notes.editBox( this.page, b.hlc, { w } ) ).box );
-    this.ink.boxAction( { on: [ b.hlc ], off: [ old ] } );
+    // 2026-12-17: the ink written on the picture is stretched with it (in the same undo step)
+    const act = { on: [ b.hlc ], off: [ old ] };
+    if ( this.ink.reshape ) this.ink.reshape( from, [ b.x, top, b.x + w, top + w * b.pic.ar ], act ); else this.ink.boxAction( act );
     this.drawBoxes();
     if ( this.picSel && this.picSel.box === b ) this.placePicSel();
   }
@@ -3470,11 +3538,12 @@ class NotePage {
     this.boxLayer.append( layer );
     let session = null;
     const long = meta.kind === 'view' ? Math.round( VIEW_LONG / 1.5 ) : PIC_LONG;
-    const opts = { pinPart: this.partIds, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) this.placePins( b, cam ); } };
+    const opts = { pinPart: this.partIds, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) { this.placePins( b, cam ); this.drawRiders( ed, cam ); } } };
     try { session = mod.openViewEdit( this.app, meta, canvas, 1 / ar, { w: b.w * s, h: b.w * ar * s }, long, opts ); } catch ( e ) { session = null; }
     if ( this.closed || this.viewEdit !== ed ) { if ( session ) session.close(); return false; }
     if ( ! session ) { this.endViewEdit( false, true ); notice( t( 'np_view_off' ), 4000 ); return false; }
     ed.session = session;
+    this.liftRiders( ed, layer, s );
     // Escape cancels, Enter keeps; undo and redo wait (the bar's own keys)
     const key = ( e ) => {
       if ( this.viewEdit !== ed ) return;
@@ -3487,6 +3556,66 @@ class NotePage {
     ed.off.push( () => window.removeEventListener( 'keydown', key, true ) );
     try { canvas.focus( { preventScroll: true } ); } catch ( e ) { /* no focus */ }
     return true;
+  }
+  // 2026-12-17 (his ask: what she drew on the 3D picture moves, turns and zooms with the model): while the
+  // picture is turned, the strokes on it are lifted off the page and drawn over the live frame, each at
+  // the spot of the model under its middle (a stroke off the model: on the plane through the middle of
+  // the view), larger or smaller as that spot comes nearer or goes away, faint while the spot faces away.
+  // Done puts them where they are now (with the new picture, one undo step); Cancel as they were.
+  liftRiders( ed, layer, s ) {
+    const b = ed.box, top = b.top ?? b.y, H = b.w * b.pic.ar, sess = ed.session;
+    if ( ! this.ink.lift || ! sess || ! sess.anchorAt ) return;
+    const recs = this.ink.lift( [ b.x, top, b.x + b.w, top + H ] );
+    if ( ! recs.length ) return;
+    const cam = sess.cam, f = camAxis( cam );
+    ed.riders = recs.map( ( rec ) => {
+      const cx = ( rec.x0 + rec.x1 ) / 2, cy = ( rec.y0 + rec.y1 ) / 2;
+      let a = null;
+      try { a = sess.anchorAt( ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
+      const z0 = a && f ? camDepth( cam, a.p ) : 0;
+      return { rec, cx, cy, a, z0, now: null };
+    } );
+    ed.riderRecs = recs;
+    const c = el( 'canvas', 'np-view-ink' );
+    const S = s * Math.min( 2, window.devicePixelRatio || 1 );
+    c.width = Math.max( 1, Math.round( b.w * S ) ); c.height = Math.max( 1, Math.round( H * S ) );
+    layer.append( c );
+    ed.inkCanvas = c; ed.inkS = S;
+    this.drawRiders( ed, cam );
+  }
+  drawRiders( ed, cam ) {
+    const c = ed.inkCanvas;
+    if ( ! c || ! ed.riders ) return;
+    const b = ed.box, top = b.top ?? b.y, H = b.w * b.pic.ar, S = ed.inkS, x = c.getContext( '2d' );
+    x.setTransform( 1, 0, 0, 1, 0, 0 );
+    x.clearRect( 0, 0, c.width, c.height );
+    for ( const R of ed.riders ) {
+      let nx = R.cx, ny = R.cy, k = 1, back = false;
+      const sp = R.a && camSpot( cam, R.a.p, R.a.n ), z1 = R.a ? camDepth( cam, R.a.p ) : 0;
+      if ( sp && R.z0 > 0 && z1 > 0 ) {
+        nx = b.x + sp.x * b.w; ny = top + sp.y * H;
+        k = Math.max( 0.2, Math.min( 5, R.z0 / z1 ) );
+        back = R.a.on && sp.back;
+      }
+      R.now = { nx, ny, k };
+      x.setTransform( k * S, 0, 0, k * S, ( nx - R.cx * k - b.x ) * S, ( ny - R.cy * k - top ) * S );
+      this.ink.paintRec( x, R.rec, back ? 0.28 : 1 );
+    }
+  }
+  // act: the picture's own step (Done) or null (Cancel: as they were)
+  landRiders( ed, act ) {
+    const recs = ed.riderRecs;
+    ed.riderRecs = null;
+    if ( ! recs ) { if ( act ) this.ink.boxAction( act ); return; }
+    if ( ! act ) { this.ink.drop( recs ); return; }
+    const sheet = this.page.sheet;
+    const fns = ed.riders.map( ( R ) => {
+      const n = R.now;
+      if ( ! n ) return ( p ) => p;
+      const ox = Math.max( - R.cx, Math.min( sheet.w - R.cx, n.nx - R.cx ) ), oy = Math.max( - R.cy, Math.min( sheet.h - R.cy, n.ny - R.cy ) );
+      return ( p ) => ( { x: R.cx + ox + ( p.x - R.cx ) * n.k, y: R.cy + oy + ( p.y - R.cy ) * n.k } );
+    } );
+    this.ink.land( recs, fns, act );
   }
   // save: a new still and view for the picture; quiet: no picture chosen after (the page is leaving)
   async endViewEdit( save, quiet = false ) {
@@ -3515,7 +3644,7 @@ class NotePage {
         const old = b.hlc;
         this.picViews.set( r.id, okPicView( shot.view ) ? shot.view : null );
         this.adopt( b, this.boxStored( this.notes.editBox( this.page, b.hlc, { pic: { id: r.id, ar: b.pic.ar } } ) ).box );
-        this.ink.boxAction( { on: [ b.hlc ], off: [ old ] } );
+        this.landRiders( ed, { on: [ b.hlc ], off: [ old ] } );
         ok = true;
       } else if ( ! this.closed ) notice( t( r && r.space ? 'notes_space_low' : 'np_pic_failed' ), 4000 );
     } else if ( save && ! this.closed ) notice( t( 'np_pic_failed' ), 4000 );
@@ -3525,6 +3654,7 @@ class NotePage {
       this.drawBoxes();
       if ( img ) await Promise.race( [ new Promise( ( res ) => { if ( img.complete && img.dataset.pic === b.pic.id && img.naturalWidth ) res(); else { img.addEventListener( 'load', res, { once: true } ); img.addEventListener( 'error', res, { once: true } ); } } ), new Promise( ( res ) => setTimeout( res, 800 ) ) ] );
     }
+    if ( ! ok ) this.landRiders( ed, null );
     if ( ed.layer ) ed.layer.remove();
     if ( this.viewEdit === ed ) this.viewEdit = null;
     $( 'view' ).style.visibility = '';
@@ -3573,7 +3703,7 @@ class NotePage {
       const r = this.boxAll.get( h );
       if ( ! r ) continue;
       this.boxStored( this.notes.restoreBox( this.page, h ) );
-      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, pic: r.pic, note: r.note, at: r.at, clash: false, el: null } );
+      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, pic: r.pic, note: r.note, at: r.at, h: r.h, clash: false, el: null } );
     }
     this.drawBoxes();
   }
@@ -4389,7 +4519,7 @@ export function picHoles( boxes ) {
   for ( const b of boxes ) {
     if ( b && b.hlc && b.pic ) { const y = b.top ?? b.y; out.push( [ b.x, y, b.x + b.w, y + b.w * b.pic.ar ] ); }
     // a sticky note's paper hides the rules under it
-    else if ( b && b.hlc && b.note && b.text && b.text.trim() ) { const y = b.top ?? b.y; out.push( [ b.x, y, b.x + b.w, y + ( b.hh || 3 * b.size ) ] ); }
+    else if ( b && b.hlc && b.note && boxShown( b ) ) { const y = b.top ?? b.y; out.push( [ b.x, y, b.x + b.w, y + Math.max( b.hh || 3 * b.size, b.h || 0 ) ] ); }
   }
   return out;
 }
