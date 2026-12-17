@@ -1,0 +1,1514 @@
+{
+ "low": {
+  "bytes": 2377256,
+  "parts": {
+   "bc_articular_cartilage": {
+    "triangles": 816,
+    "vertices": 940,
+    "bbox": {
+     "min": [
+      -0.035306,
+      -0.002598,
+      -0.035306
+     ],
+     "max": [
+      0.035306,
+      0.402598,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_periosteum": {
+    "triangles": 1048,
+    "vertices": 1200,
+    "bbox": {
+     "min": [
+      -0.192315,
+      0.02448,
+      -0.081
+     ],
+     "max": [
+      0.132076,
+      0.37552,
+      0.002408
+     ]
+    },
+    "pieces": [
+     "block",
+     "bone",
+     "vault"
+    ]
+   },
+   "bc_compact_bone": {
+    "triangles": 1747,
+    "vertices": 1935,
+    "bbox": {
+     "min": [
+      -0.033,
+      0.0,
+      -0.033
+     ],
+     "max": [
+      0.033,
+      0.4,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_spongy_bone": {
+    "triangles": 9594,
+    "vertices": 15480,
+    "bbox": {
+     "min": [
+      -0.0319,
+      0.0,
+      -0.031869
+     ],
+     "max": [
+      0.0319,
+      0.4,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_red_marrow": {
+    "triangles": 1565,
+    "vertices": 1801,
+    "bbox": {
+     "min": [
+      -0.188451,
+      0.000922,
+      -0.00054
+     ],
+     "max": [
+      0.0311,
+      0.397277,
+      -0.0005
+     ]
+    },
+    "pieces": [
+     "bone",
+     "vault"
+    ]
+   },
+   "bc_epiphyseal_line": {
+    "triangles": 514,
+    "vertices": 624,
+    "bbox": {
+     "min": [
+      -0.030271,
+      0.03979,
+      -0.030271
+     ],
+     "max": [
+      0.030271,
+      0.360211,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_endosteum": {
+    "triangles": 224,
+    "vertices": 298,
+    "bbox": {
+     "min": [
+      -0.00801,
+      0.080037,
+      -0.029952
+     ],
+     "max": [
+      0.199241,
+      0.319999,
+      0.026925
+     ]
+    },
+    "pieces": [
+     "block",
+     "bone"
+    ]
+   },
+   "bc_yellow_marrow": {
+    "triangles": 140,
+    "vertices": 178,
+    "bbox": {
+     "min": [
+      -0.007335,
+      0.0807,
+      -0.007335
+     ],
+     "max": [
+      0.007335,
+      0.3193,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_nutrient_foramen": {
+    "triangles": 110,
+    "vertices": 67,
+    "bbox": {
+     "min": [
+      0.014172,
+      0.213041,
+      -0.003004
+     ],
+     "max": [
+      0.015028,
+      0.216959,
+      -0.001122
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_nutrient_artery": {
+    "triangles": 840,
+    "vertices": 456,
+    "bbox": {
+     "min": [
+      0.002065,
+      0.122477,
+      -0.030396
+     ],
+     "max": [
+      0.0441,
+      0.287519,
+      0.000633
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_epiphysis": {
+    "triangles": 320,
+    "vertices": 184,
+    "bbox": {
+     "min": [
+      -0.046133,
+      0.000867,
+      -0.001331
+     ],
+     "max": [
+      -0.039,
+      0.399133,
+      0.001331
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_metaphysis": {
+    "triangles": 320,
+    "vertices": 184,
+    "bbox": {
+     "min": [
+      -0.046133,
+      0.041117,
+      -0.001331
+     ],
+     "max": [
+      -0.039,
+      0.358883,
+      0.001331
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_diaphysis": {
+    "triangles": 160,
+    "vertices": 92,
+    "bbox": {
+     "min": [
+      -0.046133,
+      0.113117,
+      -0.001331
+     ],
+     "max": [
+      -0.039,
+      0.286883,
+      0.001331
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_marrow_cavity": {
+    "triangles": 160,
+    "vertices": 92,
+    "bbox": {
+     "min": [
+      0.043,
+      0.0893,
+      -0.001331
+     ],
+     "max": [
+      0.0504,
+      0.3107,
+      0.001331
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_osteon": {
+    "triangles": 6060,
+    "vertices": 9180,
+    "bbox": {
+     "min": [
+      0.120108,
+      0.17,
+      -0.043026
+     ],
+     "max": [
+      0.185854,
+      0.2407,
+      0.024647
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_concentric_lamellae": {
+    "triangles": 800,
+    "vertices": 1200,
+    "bbox": {
+     "min": [
+      0.150089,
+      0.17,
+      -0.023576
+     ],
+     "max": [
+      0.167018,
+      0.27,
+      -0.006647
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_central_canal": {
+    "triangles": 1372,
+    "vertices": 2076,
+    "bbox": {
+     "min": [
+      0.12654,
+      0.17,
+      -0.036211
+     ],
+     "max": [
+      0.178165,
+      0.2702,
+      0.022041
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_perforating_canal": {
+    "triangles": 180,
+    "vertices": 162,
+    "bbox": {
+     "min": [
+      0.108891,
+      0.192206,
+      0.000758
+     ],
+     "max": [
+      0.164055,
+      0.220928,
+      0.022283
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_osteocyte": {
+    "triangles": 5304,
+    "vertices": 5304,
+    "bbox": {
+     "min": [
+      0.122052,
+      0.23965,
+      -0.042297
+     ],
+     "max": [
+      0.185052,
+      0.24105,
+      0.021816
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_interstitial_lamellae": {
+    "triangles": 2784,
+    "vertices": 4140,
+    "bbox": {
+     "min": [
+      0.119956,
+      0.17,
+      -0.050868
+     ],
+     "max": [
+      0.197832,
+      0.2397,
+      0.026411
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_outer_circumferential_lamellae": {
+    "triangles": 36,
+    "vertices": 72,
+    "bbox": {
+     "min": [
+      0.111502,
+      0.17,
+      -0.053954
+     ],
+     "max": [
+      0.14053,
+      0.2407,
+      0.005494
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_sharpey_fibres": {
+    "triangles": 384,
+    "vertices": 432,
+    "bbox": {
+     "min": [
+      0.109138,
+      0.173212,
+      -0.04105
+     ],
+     "max": [
+      0.130877,
+      0.230288,
+      0.003639
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_trabecula": {
+    "triangles": 1048,
+    "vertices": 1494,
+    "bbox": {
+     "min": [
+      0.178667,
+      0.17,
+      -0.029437
+     ],
+     "max": [
+      0.222256,
+      0.2274,
+      0.035326
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_outer_table": {
+    "triangles": 156,
+    "vertices": 240,
+    "bbox": {
+     "min": [
+      -0.191843,
+      0.22252,
+      -0.081
+     ],
+     "max": [
+      -0.078157,
+      0.236709,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   },
+   "bc_diploe": {
+    "triangles": 2188,
+    "vertices": 2994,
+    "bbox": {
+     "min": [
+      -0.190562,
+      0.216512,
+      -0.081
+     ],
+     "max": [
+      -0.079438,
+      0.23329,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   },
+   "bc_inner_table": {
+    "triangles": 156,
+    "vertices": 240,
+    "bbox": {
+     "min": [
+      -0.188134,
+      0.213841,
+      -0.081
+     ],
+     "max": [
+      -0.081866,
+      0.226811,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   }
+  },
+  "triangles": 38026
+ },
+ "medium": {
+  "bytes": 3011024,
+  "parts": {
+   "bc_articular_cartilage": {
+    "triangles": 1550,
+    "vertices": 1720,
+    "bbox": {
+     "min": [
+      -0.035307,
+      -0.002598,
+      -0.035307
+     ],
+     "max": [
+      0.035307,
+      0.402598,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_periosteum": {
+    "triangles": 1978,
+    "vertices": 2180,
+    "bbox": {
+     "min": [
+      -0.192315,
+      0.02448,
+      -0.081
+     ],
+     "max": [
+      0.132076,
+      0.37552,
+      0.002408
+     ]
+    },
+    "pieces": [
+     "block",
+     "bone",
+     "vault"
+    ]
+   },
+   "bc_compact_bone": {
+    "triangles": 3186,
+    "vertices": 3430,
+    "bbox": {
+     "min": [
+      -0.033,
+      0.0,
+      -0.033
+     ],
+     "max": [
+      0.033,
+      0.4,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_spongy_bone": {
+    "triangles": 12120,
+    "vertices": 19368,
+    "bbox": {
+     "min": [
+      -0.0319,
+      0.0,
+      -0.031869
+     ],
+     "max": [
+      0.0319,
+      0.4,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_red_marrow": {
+    "triangles": 2143,
+    "vertices": 2405,
+    "bbox": {
+     "min": [
+      -0.188451,
+      0.000922,
+      -0.00054
+     ],
+     "max": [
+      0.0311,
+      0.398702,
+      -0.0005
+     ]
+    },
+    "pieces": [
+     "bone",
+     "vault"
+    ]
+   },
+   "bc_epiphyseal_line": {
+    "triangles": 716,
+    "vertices": 840,
+    "bbox": {
+     "min": [
+      -0.030287,
+      0.03979,
+      -0.030287
+     ],
+     "max": [
+      0.030287,
+      0.360211,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_endosteum": {
+    "triangles": 374,
+    "vertices": 466,
+    "bbox": {
+     "min": [
+      -0.008025,
+      0.080022,
+      -0.029952
+     ],
+     "max": [
+      0.199241,
+      0.319999,
+      0.026925
+     ]
+    },
+    "pieces": [
+     "block",
+     "bone"
+    ]
+   },
+   "bc_yellow_marrow": {
+    "triangles": 216,
+    "vertices": 262,
+    "bbox": {
+     "min": [
+      -0.007325,
+      0.0807,
+      -0.007325
+     ],
+     "max": [
+      0.007325,
+      0.3193,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_nutrient_foramen": {
+    "triangles": 180,
+    "vertices": 104,
+    "bbox": {
+     "min": [
+      0.01421,
+      0.212953,
+      -0.00309
+     ],
+     "max": [
+      0.01499,
+      0.217047,
+      -0.001144
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_nutrient_artery": {
+    "triangles": 1008,
+    "vertices": 546,
+    "bbox": {
+     "min": [
+      0.002065,
+      0.122477,
+      -0.030361
+     ],
+     "max": [
+      0.044039,
+      0.287523,
+      0.000589
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_epiphysis": {
+    "triangles": 384,
+    "vertices": 220,
+    "bbox": {
+     "min": [
+      -0.0464,
+      0.0006,
+      -0.001212
+     ],
+     "max": [
+      -0.039,
+      0.3994,
+      0.001212
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_metaphysis": {
+    "triangles": 384,
+    "vertices": 220,
+    "bbox": {
+     "min": [
+      -0.0464,
+      0.04085,
+      -0.001212
+     ],
+     "max": [
+      -0.039,
+      0.35915,
+      0.001212
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_diaphysis": {
+    "triangles": 192,
+    "vertices": 110,
+    "bbox": {
+     "min": [
+      -0.0464,
+      0.11285,
+      -0.001212
+     ],
+     "max": [
+      -0.039,
+      0.28715,
+      0.001212
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_marrow_cavity": {
+    "triangles": 192,
+    "vertices": 110,
+    "bbox": {
+     "min": [
+      0.043,
+      0.0893,
+      -0.001212
+     ],
+     "max": [
+      0.0504,
+      0.3107,
+      0.001212
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_osteon": {
+    "triangles": 8460,
+    "vertices": 12780,
+    "bbox": {
+     "min": [
+      0.120108,
+      0.17,
+      -0.04299
+     ],
+     "max": [
+      0.185815,
+      0.2407,
+      0.024647
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_concentric_lamellae": {
+    "triangles": 1120,
+    "vertices": 1680,
+    "bbox": {
+     "min": [
+      0.150125,
+      0.17,
+      -0.02354
+     ],
+     "max": [
+      0.166982,
+      0.27,
+      -0.006683
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_central_canal": {
+    "triangles": 1916,
+    "vertices": 2892,
+    "bbox": {
+     "min": [
+      0.12654,
+      0.17,
+      -0.036204
+     ],
+     "max": [
+      0.178158,
+      0.2702,
+      0.022041
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_perforating_canal": {
+    "triangles": 216,
+    "vertices": 192,
+    "bbox": {
+     "min": [
+      0.108836,
+      0.192206,
+      0.0008
+     ],
+     "max": [
+      0.164106,
+      0.2211,
+      0.022245
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_osteocyte": {
+    "triangles": 5304,
+    "vertices": 5304,
+    "bbox": {
+     "min": [
+      0.122052,
+      0.23965,
+      -0.042297
+     ],
+     "max": [
+      0.185052,
+      0.24105,
+      0.021816
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_interstitial_lamellae": {
+    "triangles": 2932,
+    "vertices": 4362,
+    "bbox": {
+     "min": [
+      0.119956,
+      0.17,
+      -0.050868
+     ],
+     "max": [
+      0.197832,
+      0.2397,
+      0.026411
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_outer_circumferential_lamellae": {
+    "triangles": 36,
+    "vertices": 72,
+    "bbox": {
+     "min": [
+      0.111502,
+      0.17,
+      -0.053954
+     ],
+     "max": [
+      0.14053,
+      0.2407,
+      0.005494
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_sharpey_fibres": {
+    "triangles": 384,
+    "vertices": 432,
+    "bbox": {
+     "min": [
+      0.109138,
+      0.173212,
+      -0.04105
+     ],
+     "max": [
+      0.130877,
+      0.230288,
+      0.003639
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_trabecula": {
+    "triangles": 1048,
+    "vertices": 1494,
+    "bbox": {
+     "min": [
+      0.178667,
+      0.17,
+      -0.029437
+     ],
+     "max": [
+      0.222256,
+      0.2274,
+      0.035326
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_outer_table": {
+    "triangles": 220,
+    "vertices": 336,
+    "bbox": {
+     "min": [
+      -0.191843,
+      0.22252,
+      -0.081
+     ],
+     "max": [
+      -0.078157,
+      0.236725,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   },
+   "bc_diploe": {
+    "triangles": 2340,
+    "vertices": 3222,
+    "bbox": {
+     "min": [
+      -0.190562,
+      0.216512,
+      -0.081
+     ],
+     "max": [
+      -0.079438,
+      0.233305,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   },
+   "bc_inner_table": {
+    "triangles": 220,
+    "vertices": 336,
+    "bbox": {
+     "min": [
+      -0.188134,
+      0.213841,
+      -0.081
+     ],
+     "max": [
+      -0.081866,
+      0.226826,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   }
+  },
+  "triangles": 48819
+ },
+ "full": {
+  "bytes": 3774456,
+  "parts": {
+   "bc_articular_cartilage": {
+    "triangles": 2368,
+    "vertices": 2588,
+    "bbox": {
+     "min": [
+      -0.035306,
+      -0.002598,
+      -0.035306
+     ],
+     "max": [
+      0.035306,
+      0.402598,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_periosteum": {
+    "triangles": 3400,
+    "vertices": 3648,
+    "bbox": {
+     "min": [
+      -0.192315,
+      0.02448,
+      -0.081
+     ],
+     "max": [
+      0.132076,
+      0.37552,
+      0.002408
+     ]
+    },
+    "pieces": [
+     "block",
+     "bone",
+     "vault"
+    ]
+   },
+   "bc_compact_bone": {
+    "triangles": 5562,
+    "vertices": 5878,
+    "bbox": {
+     "min": [
+      -0.032995,
+      0.0,
+      -0.032995
+     ],
+     "max": [
+      0.032995,
+      0.4,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_spongy_bone": {
+    "triangles": 14864,
+    "vertices": 23322,
+    "bbox": {
+     "min": [
+      -0.0319,
+      0.0,
+      -0.031869
+     ],
+     "max": [
+      0.0319,
+      0.4,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_red_marrow": {
+    "triangles": 2583,
+    "vertices": 2905,
+    "bbox": {
+     "min": [
+      -0.188451,
+      0.000922,
+      -0.00054
+     ],
+     "max": [
+      0.031096,
+      0.397616,
+      -0.0005
+     ]
+    },
+    "pieces": [
+     "bone",
+     "vault"
+    ]
+   },
+   "bc_epiphyseal_line": {
+    "triangles": 1294,
+    "vertices": 1464,
+    "bbox": {
+     "min": [
+      -0.030289,
+      0.03979,
+      -0.030289
+     ],
+     "max": [
+      0.030289,
+      0.360211,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_endosteum": {
+    "triangles": 608,
+    "vertices": 722,
+    "bbox": {
+     "min": [
+      -0.008035,
+      0.080012,
+      -0.029952
+     ],
+     "max": [
+      0.199241,
+      0.319999,
+      0.026925
+     ]
+    },
+    "pieces": [
+     "block",
+     "bone"
+    ]
+   },
+   "bc_yellow_marrow": {
+    "triangles": 352,
+    "vertices": 410,
+    "bbox": {
+     "min": [
+      -0.007335,
+      0.0807,
+      -0.007335
+     ],
+     "max": [
+      0.007335,
+      0.3193,
+      0.0
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_nutrient_foramen": {
+    "triangles": 304,
+    "vertices": 170,
+    "bbox": {
+     "min": [
+      0.01415,
+      0.212952,
+      -0.00309
+     ],
+     "max": [
+      0.01505,
+      0.217048,
+      -0.001156
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_nutrient_artery": {
+    "triangles": 1344,
+    "vertices": 726,
+    "bbox": {
+     "min": [
+      0.002065,
+      0.122477,
+      -0.030417
+     ],
+     "max": [
+      0.044078,
+      0.287523,
+      0.000658
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_epiphysis": {
+    "triangles": 512,
+    "vertices": 292,
+    "bbox": {
+     "min": [
+      -0.0464,
+      0.0006,
+      -0.0014
+     ],
+     "max": [
+      -0.039,
+      0.3994,
+      0.0014
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_metaphysis": {
+    "triangles": 512,
+    "vertices": 292,
+    "bbox": {
+     "min": [
+      -0.0464,
+      0.04085,
+      -0.0014
+     ],
+     "max": [
+      -0.039,
+      0.35915,
+      0.0014
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_diaphysis": {
+    "triangles": 256,
+    "vertices": 146,
+    "bbox": {
+     "min": [
+      -0.0464,
+      0.11285,
+      -0.0014
+     ],
+     "max": [
+      -0.039,
+      0.28715,
+      0.0014
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_marrow_cavity": {
+    "triangles": 256,
+    "vertices": 146,
+    "bbox": {
+     "min": [
+      0.043,
+      0.0893,
+      -0.0014
+     ],
+     "max": [
+      0.0504,
+      0.3107,
+      0.0014
+     ]
+    },
+    "pieces": [
+     "bone"
+    ]
+   },
+   "bc_osteon": {
+    "triangles": 10860,
+    "vertices": 16380,
+    "bbox": {
+     "min": [
+      0.120108,
+      0.17,
+      -0.043031
+     ],
+     "max": [
+      0.18586,
+      0.2407,
+      0.024647
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_concentric_lamellae": {
+    "triangles": 1440,
+    "vertices": 2160,
+    "bbox": {
+     "min": [
+      0.150083,
+      0.17,
+      -0.023581
+     ],
+     "max": [
+      0.167023,
+      0.27,
+      -0.006642
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_central_canal": {
+    "triangles": 2460,
+    "vertices": 3708,
+    "bbox": {
+     "min": [
+      0.12654,
+      0.17,
+      -0.036212
+     ],
+     "max": [
+      0.178166,
+      0.2702,
+      0.022041
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_perforating_canal": {
+    "triangles": 288,
+    "vertices": 252,
+    "bbox": {
+     "min": [
+      0.108845,
+      0.192206,
+      0.000705
+     ],
+     "max": [
+      0.164091,
+      0.2211,
+      0.022337
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_osteocyte": {
+    "triangles": 5304,
+    "vertices": 5304,
+    "bbox": {
+     "min": [
+      0.122052,
+      0.23965,
+      -0.042297
+     ],
+     "max": [
+      0.185052,
+      0.24105,
+      0.021816
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_interstitial_lamellae": {
+    "triangles": 3724,
+    "vertices": 5550,
+    "bbox": {
+     "min": [
+      0.119956,
+      0.17,
+      -0.050868
+     ],
+     "max": [
+      0.197832,
+      0.2397,
+      0.026411
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_outer_circumferential_lamellae": {
+    "triangles": 36,
+    "vertices": 72,
+    "bbox": {
+     "min": [
+      0.111502,
+      0.17,
+      -0.053954
+     ],
+     "max": [
+      0.14053,
+      0.2407,
+      0.005494
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_sharpey_fibres": {
+    "triangles": 576,
+    "vertices": 624,
+    "bbox": {
+     "min": [
+      0.109127,
+      0.173212,
+      -0.04104
+     ],
+     "max": [
+      0.130887,
+      0.230288,
+      0.003629
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_trabecula": {
+    "triangles": 1048,
+    "vertices": 1494,
+    "bbox": {
+     "min": [
+      0.178667,
+      0.17,
+      -0.029437
+     ],
+     "max": [
+      0.222256,
+      0.2274,
+      0.035326
+     ]
+    },
+    "pieces": [
+     "block"
+    ]
+   },
+   "bc_outer_table": {
+    "triangles": 284,
+    "vertices": 432,
+    "bbox": {
+     "min": [
+      -0.191843,
+      0.22252,
+      -0.081
+     ],
+     "max": [
+      -0.078157,
+      0.236731,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   },
+   "bc_diploe": {
+    "triangles": 2468,
+    "vertices": 3414,
+    "bbox": {
+     "min": [
+      -0.190562,
+      0.216512,
+      -0.081
+     ],
+     "max": [
+      -0.079438,
+      0.233311,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   },
+   "bc_inner_table": {
+    "triangles": 284,
+    "vertices": 432,
+    "bbox": {
+     "min": [
+      -0.188134,
+      0.213841,
+      -0.081
+     ],
+     "max": [
+      -0.081866,
+      0.226831,
+      0.0
+     ]
+    },
+    "pieces": [
+     "vault"
+    ]
+   }
+  },
+  "triangles": 62987
+ }
+}
