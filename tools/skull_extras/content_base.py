@@ -19,19 +19,14 @@ SOURCES = [
 
 N = 'neurocranium'
 ITEMS = {
-    'sphenoid_bone.hypophysial_fossa': ('core',
-        {'vi': 'hố tuyến yên', 'vi_alt': [], 'en': 'hypophysial fossa', 'la': 'fossa hypophysialis', 'vi_draft': False},
-        [('identity', 'Hố tuyến yên là phần sâu nhất của yên bướm; tuyến yên nằm ở đây.',
-          'The hypophysial fossa is the deepest part of the sella turcica; the pituitary gland lies in it.',
-          ['tma-sphenoid-bone', 'wp-sella-turcica', 'tyh-xuong-khop-dau'])]),
     'sphenoid_bone.chiasmatic_sulcus': ('extra',
         {'vi': 'rãnh trước giao thoa', 'vi_alt': [], 'en': 'chiasmatic sulcus', 'la': 'sulcus prechiasmaticus', 'vi_draft': False},
         [('identity', 'Rãnh trước giao thoa là rãnh ngang ở mặt trên thân xương bướm, ở phía trước củ yên và hố tuyến yên.',
-          'The chiasmatic sulcus is a groove running across the top of the body of the sphenoid, in front of the tuberculum sellae and the hypophysial fossa.',
+          'The chiasmatic sulcus is a groove running across the top of the body of the sphenoid, in front of the tuberculum sellae and the sella turcica.',
           ['wp-chiasmatic-groove', 'tyh-xuong-khop-dau'])]),
     'sphenoid_bone.anterior_clinoid_process': ('core',
         {'vi': 'mỏm yên trước', 'vi_alt': [], 'en': 'anterior clinoid process', 'la': 'processus clinoideus anterior', 'vi_draft': False},
-        [('identity', 'Mỏm yên trước là đầu trong của cánh nhỏ xương bướm, nhô ra sau ở hai bên yên bướm.',
+        [('identity', 'Mỏm yên trước là đầu trong của cánh nhỏ xương bướm, nhô ra sau ở hai bên hố tuyến yên.',
           'The anterior clinoid process is the inner end of the lesser wing of the sphenoid, jutting backwards beside the sella turcica.',
           ['tma-sphenoid-bone', 'wp-sphenoid-bone', 'tyh-xuong-khop-dau'])]),
     'sphenoid_bone.posterior_clinoid_process': ('core',

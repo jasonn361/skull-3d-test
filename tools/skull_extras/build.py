@@ -13,6 +13,8 @@ from sk import ROOT, LEVELS, load, region_from_field, region_area_mm2, r5, unit 
 import paint  # noqa: E402
 
 BATCHES = ['mandible', 'face', 'base']
+# made once, then dropped: hypophysial fossa = the live card sphenoid_bone.sella_turcica (same VI name)
+DROPPED = {'sphenoid_bone.hypophysial_fossa'}
 LABEL = 'made by tools/skull_extras/build.py'
 # drawing order (z, higher on top) and kind of mark (k: 4 spot, 3 line, 0 area wash) per landmark kind
 ZK = {'area': (-0.62, 1), 'point': (-0.42, 4), 'line': (-0.05, 3)}
@@ -57,9 +59,10 @@ def main():
     M = load()
     shapes, content, sources, region = gather()
     ids = set(shapes)
+    rm = ids | DROPPED
     L = read('models/skull/landmarks.json')
     R = {lv: read(f'models/skull/landmark_regions_{lv}.json') for lv in LEVELS}
-    old = [l for l in L['landmarks'] if l['card'] not in ids]
+    old = [l for l in L['landmarks'] if l['card'] not in rm]
     new = []
     grown = []
     made = set()
@@ -97,7 +100,7 @@ def main():
             made.add(eid)
     for lv in LEVELS:
         for k in list(R[lv]['marks']):
-            if k.split('@')[0] in ids and k not in made:
+            if k.split('@')[0] in rm and k not in made:
                 del R[lv]['marks'][k]
     # the skull's own entries first, then the teeth (as before)
     cut = next(i for i, l in enumerate(old) if l['part'].startswith('tooth_'))
@@ -117,8 +120,8 @@ def main():
     E = read('content/skull/entities.json')
     I = read('content/index.json')
     A = read('content/alt_names.json')
-    F['facts'] = [f for f in F['facts'] if f['about'] not in ids or not f['id'].startswith('f.x.')]
-    C['cards'] = [c for c in C['cards'] if c['id'] not in ids]
+    F['facts'] = [f for f in F['facts'] if f['about'] not in rm or not f['id'].startswith('f.x.')]
+    C['cards'] = [c for c in C['cards'] if c['id'] not in rm]
     ent = {e['id']: e for e in E['entities']}
     for cid, (depth, names, facts) in content.items():
         part = shapes[cid]['part']
@@ -141,6 +144,10 @@ def main():
         I['entities'][cid] = {'pack': 'skull', 'layer': 'bone', 'vi': names['vi'], 'en': names['en'], 'in3d': True, 'part': base_of(part), 'region': True}
         if names['vi_alt']:
             A['names'].setdefault(cid, {})['vi'] = list(names['vi_alt'])
+    for cid in DROPPED:   # made by an earlier run, then dropped (a duplicate of a live card)
+        E['entities'] = [e for e in E['entities'] if e['id'] != cid]
+        I['entities'].pop(cid, None)
+        A['names'].pop(cid, None)
     write(F, 'content/skull/facts.json')
     write(C, 'content/skull/cards.json')
     write(E, 'content/skull/entities.json')

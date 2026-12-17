@@ -1,4 +1,4 @@
-"""Batch 3 (skull base, inside): the clinoid processes, hypophysial fossa, chiasmatic and carotid sulci, the
+"""Batch 3 (skull base, inside): the clinoid processes, chiasmatic and carotid sulci, the
 internal occipital protuberance and crest, the pharyngeal and jugular tubercles, the arcuate eminence, tegmen
 tympani, trigeminal impression and the suprameatal triangle."""
 import numpy as np
@@ -15,9 +15,7 @@ def shapes():
     M = load()
     S = {}
     sp = 'sphenoid_bone'
-    c, n = outward(M, sp, P(0, 1588, 17), [0, 1, 0.1], reach=0.015)
-    S['sphenoid_bone.hypophysial_fossa'] = {'part': sp, 'kind': 'area', 'ellipse': [c, n, [0, 0, 1], 0.005, 0.0045],
-                                            'view': unit([0, 1, -0.5]), 'facing': 0.3}
+    # (the hypophysial fossa is the live card sphenoid_bone.sella_turcica)
     c, n = outward(M, sp, P(0, 1600, 31), [0, 1, 0.2], reach=0.012)
     S['sphenoid_bone.chiasmatic_sulcus'] = {'part': sp, 'kind': 'line', 'ellipse': [c, n, [1, 0, 0], 0.007, 0.0025],
                                             'view': unit([0, 1, -0.4]), 'facing': 0.3}

@@ -1,6 +1,6 @@
 """Turn shapes into per-level fields (both sides for paired items on one midline part)."""
 import numpy as np
-from sk import load, ellipse_field, band_field, MIR, unit, snap
+from sk import load, ellipse_field, band_field, zy_field, MIR, unit, snap
 
 
 def sides(spec):
@@ -51,6 +51,8 @@ def _field(spec, lv):
         if 'band' in s:
             poly, half = s['band']
             f = np.minimum(f, band_field(m, poly, half))
+        if 'zy' in s:
+            f = np.minimum(f, zy_field(m, s['zy'], s.get('side', (-1,))))
     return f
 
 
@@ -115,6 +117,9 @@ def drawn(spec, lv, rim=1.6, steps=24):
 
 def expected_mm2(spec):
     """the shape's own area (both sides), mm2"""
+    if 'zy' in spec:   # an outline on the surface: its painted area on the full level
+        from sk import region_area_mm2
+        return region_area_mm2(load()['full'][spec['part']], _field(spec, 'full'))
     tot = 0.0
     for sd in sides(spec):
         if 'ellipse' in sd:
@@ -143,6 +148,8 @@ def mirror_to(spec, part):
         L['anchor'] = (snap(M, part, np.asarray(p) * MIR)[0], unit(np.asarray(n) * MIR))
     if 'view' in spec:
         L['view'] = unit(np.asarray(spec['view']) * MIR)
+    if 'zy' in spec:
+        L['side'] = tuple(-s for s in spec.get('side', (-1,)))
     return L
 
 

@@ -102,3 +102,21 @@ def smooth(pts, rounds=4):
         q[1:-1] = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4
         p = q
     return p
+
+
+def zy_field(m, zy, side=(-1,), lateral=0.03, facing=0.2):
+    """< 0 inside a closed outline drawn in the side view (z, y; metres) on the outer side surface of the head:
+    vertices on the given side(s) (x sign), at least `lateral` out from the midline, facing out that side"""
+    from matplotlib.path import Path
+    v, n = m['v'], unit(m['n'])
+    poly = np.asarray(zy, float)
+    ring = np.vstack([poly, poly[:1]])
+    zyv = v[:, [2, 1]]
+    d = dist_to_polyline(zyv, ring)
+    ins = Path(ring).contains_points(zyv)
+    f = np.where(ins, -d, d)
+    ok = np.zeros(len(v), bool)
+    for s in side:
+        ok |= (v[:, 0] * s > lateral) & (n[:, 0] * s > facing)
+    f[~ok] = np.maximum(f[~ok], 0.004)
+    return f
