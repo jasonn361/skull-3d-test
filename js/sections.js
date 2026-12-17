@@ -1,5 +1,6 @@
 // Section files and model-specific view and shading parameters.
 import * as THREE from 'three';
+import { addSectionText } from './i18n.js';
 
 const PI = Math.PI;
 export const POLE = 0.02;
@@ -269,6 +270,8 @@ function joinedSection( region, regions ) {
   section.status = region.status;
   section.label = region.label;
   section.titleKey = section.labelKey + '_short'; // the title button's short name (js/i18n.js)
+  // a choice of the region and layer picker (js/mix.js): its name is made from its regions and layers
+  if ( region.mix ) { section.mix = true; addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.label ); }
   return section;
 }
 

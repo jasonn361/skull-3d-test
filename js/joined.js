@@ -13,9 +13,16 @@ function joinTwo( a, b ) {
     // (the leg + pelvis view, 2026-12-17: two members share the right hip bone; an entry with an "id" that an
     // earlier member already has is that member's thing shown twice: the first member's one is kept)
     const key = ( x ) => ( x && typeof x === 'object' && typeof x.id === 'string' ? 'id:' + x.id : JSON.stringify( x ) );
+    // (the region and layer picker, 2026-12-17: two members' tree headings with the same name are one heading,
+    // its layers one under the other: the leg's "Đùi" bones and the thigh muscles under one "Đùi")
+    const head = ( x ) => ( x && x.kind === 'region' && x.label && Array.isArray( x.children ) ? 'region:' + JSON.stringify( x.label ) : null );
     const seen = new Set( a.map( key ) );
     const out = a.slice();
-    for ( const x of b ) { const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); } }
+    for ( const x of b ) {
+      const h = head( x ), at = h ? out.findIndex( ( y ) => head( y ) === h ) : - 1;
+      if ( at >= 0 ) { out[ at ] = { ...out[ at ], children: joinTwo( out[ at ].children, x.children ) }; continue; }
+      const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); }
+    }
     return out;
   }
   if ( a && b && typeof a === 'object' && typeof b === 'object' && ! Array.isArray( a ) && ! Array.isArray( b ) ) {

@@ -21,10 +21,13 @@ export async function runCases( app, { check, stage, out } ) {
   const f = out.regionPicker = { section: section.id };
   const test = ( name, ok, detail ) => check( 'region picker: ' + name, !! ok, detail === undefined ? undefined : JSON.stringify( detail ) );
   stage( 'region picker' );
-  const regions = REGISTRY.regions || [];
+  // (the region and layer picker, 2026-12-17: the rows are the regions not made of other regions; a joined
+  // view is what ticking its regions and layers opens)
+  const regions = ( REGISTRY.regions || [] ).filter( ( r ) => r.label && ! ( r.members && r.members.length ) && ! r.mix && r.status !== 'member' );
+  const choice = window.SkullMix?.selectionOf( REGISTRY, section.id ) || { regions: [ section.id ], layers: [ 'bone' ] };
   const ready = regions.filter( ( r ) => r.status === 'ready' );
   const coming = regions.filter( ( r ) => r.status !== 'ready' );
-  const other = SECTIONS.find( ( s ) => s.id !== section.id );
+  const other = SECTIONS.find( ( s ) => s.id !== section.id && ! s.members && ! choice.regions.includes( s.id ) );
   const lang = getLang();
   const button = $( 'section-btn' ), panel = $( 'section-list' );
 
@@ -44,17 +47,17 @@ export async function runCases( app, { check, stage, out } ) {
     button.click();
     await wait( 60 );
     const rows = [ ...panel.querySelectorAll( '.picker-row' ) ];
-    const cur = panel.querySelector( '.picker-row[aria-current="true"]' );
+    const ticked = [ ...panel.querySelectorAll( '.picker-row[aria-checked="true"]' ) ].map( ( r ) => r.dataset.region );
     const shapes = [ ...panel.querySelectorAll( '.picker-svg g[data-region]' ) ];
     const curShape = panel.querySelector( '.picker-svg g.cur' );
-    f.open = { rows: rows.map( ( r ) => r.dataset.region ), cur: cur?.dataset.region, shapes: shapes.map( ( g ) => g.dataset.region ),
+    f.open = { rows: rows.map( ( r ) => r.dataset.region ), ticked, shapes: shapes.map( ( g ) => g.dataset.region ),
       groups: [ ...panel.querySelectorAll( '.picker-group' ) ].map( ( g ) => g.textContent ), expanded: button.getAttribute( 'aria-expanded' ),
       small: rows.filter( ( r ) => ! tall( r ) ).map( ( r ) => r.dataset.region ), title: panel.querySelector( '.picker-title' )?.textContent };
-    test( 'the title button opens the picker: every registry region as a row (44 px or more), grouped, the current one marked, a figure shape for each',
+    test( 'the title button opens the picker: every region as a row (44 px or more), grouped, the regions shown now ticked (rows and figure shapes), a figure shape for each',
       visible( panel ) && f.open.expanded === 'true' && JSON.stringify( [ ...f.open.rows ].sort() ) === JSON.stringify( regions.map( ( r ) => r.id ).sort() )
-      // (brief 64: a region made of other regions has no shape of its own: its members' shapes are marked current)
-      && f.open.cur === section.id && ( section.members ? section.members.every( ( m ) => panel.querySelector( `.picker-svg g.cur[data-region="${ m.id }"]` ) )
-        && panel.querySelectorAll( '.picker-svg g.cur' ).length === section.members.length : curShape?.dataset.region === section.id ) && f.open.small.length === 0
+      && JSON.stringify( [ ...ticked ].sort() ) === JSON.stringify( [ ...choice.regions ].sort() )
+      && choice.regions.every( ( id ) => ! regions.find( ( r ) => r.id === id )?.map || panel.querySelector( `.picker-svg g.cur[data-region="${ id }"]` ) )
+      && panel.querySelectorAll( '.picker-svg g.cur' ).length === choice.regions.filter( ( id ) => regions.find( ( r ) => r.id === id )?.map ).length && f.open.small.length === 0
       && regions.every( ( r ) => ! r.map || f.open.shapes.includes( r.id ) )
       && f.open.groups.length === ( REGISTRY.groups || [] ).length && f.open.title === t( 'picker_title' )
       && ready.every( ( r ) => ! panel.querySelector( `.picker-row[data-region="${ r.id }"]` ).classList.contains( 'soon' ) )
@@ -98,27 +101,33 @@ export async function runCases( app, { check, stage, out } ) {
         went.length === 0 && app.sectionMenu.isOpen && hint.includes( nameOf( c.label ) ) && hint.includes( textIn( 'picker_soon_said', lang ).replace( '{name}', '' ).replace( ':', '' ).trim() ), f.coming );
     } else test( 'a coming region does nothing (none in the registry)', true );
 
-    // 3. a tap on the current region only closes the picker
-    panel.querySelector( `.picker-row[data-region="${ section.id }"]` ).click();
+    // 3. "Show" with the choice as it is only closes the picker
+    panel.querySelector( '.picker-go' ).click();
     await wait( 200 );
-    test( 'the current region only closes the picker', went.length === 0 && ! app.sectionMenu.isOpen );
+    test( 'the current choice only closes the picker', went.length === 0 && ! app.sectionMenu.isOpen );
 
     // 4. the other ready region: the row switches to it (the skull's run to the leg, the leg's back)
     if ( other ) {
       button.click();
       await wait( 40 );
+      // (the regions shown now unticked, the other one ticked, then "Show")
+      for ( const id of choice.regions ) panel.querySelector( `.picker-row[data-region="${ id }"][aria-checked="true"]` )?.click();
       panel.querySelector( `.picker-row[data-region="${ other.id }"]` ).click();
+      f.goTarget = panel.querySelector( '.picker-go' ).dataset.target;
+      panel.querySelector( '.picker-go' ).click();
       await settle( 1 );
       const u = went[ 0 ] ? new URL( went[ 0 ] ) : null;
       f.switchRow = { url: went[ 0 ] || null, open: app.sectionMenu.isOpen };
-      test( 'a ready region\'s row switches to it (' + section.id + ' to ' + other.id + ') with the language, and closes the picker',
+      test( 'ticking a ready region\'s row and "Show" switch to it (' + section.id + ' to ' + other.id + ') with the language, and close the picker',
         !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'lang' ) === lang && ! app.sectionMenu.isOpen, f.switchRow );
       button.click();
       await wait( 40 );
+      for ( const id of choice.regions ) panel.querySelector( `.picker-svg g.cur[data-region="${ id }"]` )?.dispatchEvent( new MouseEvent( 'click', { bubbles: true } ) );
       panel.querySelector( `.picker-svg g[data-region="${ other.id }"]` )?.dispatchEvent( new MouseEvent( 'click', { bubbles: true } ) );
+      panel.querySelector( '.picker-go' ).click();
       await settle( 2 );
       const u2 = went[ 1 ] ? new URL( went[ 1 ] ) : null;
-      test( 'a ready region\'s shape on the figure switches to it too', !! u2 && u2.searchParams.get( 'section' ) === other.id, { url: went[ 1 ] || null } );
+      test( 'a ready region\'s shape on the figure ticks it too', !! u2 && u2.searchParams.get( 'section' ) === other.id, { url: went[ 1 ] || null } );
     }
     await close();
 
@@ -134,7 +143,8 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'the Parts panel\'s "Region" line names the region (44 px), opens the picker; the old switch is gone',
       f.row.shown && f.row.tall && f.row.text.includes( t( section.labelKey ) ) && f.row.text.includes( t( 'picker_region' ) ) && f.row.opens && ! f.row.seg, f.row );
 
-    // 6. the layer buttons: only with two layers or more; a button hides and shows its whole layer
+    // 6. the layer buttons (Parts panel) and the layer bar: only with two layers or more; a layer off is not drawn
+    // and stays off whatever else shows parts ("Show all" too: only the toggles hide a layer); on shows it again
     const box = $( 'layer-chips' );
     const layers = ( section.layers || [] ).filter( ( id ) => manifest.parts.some( ( p ) => layerOf( p ) === id ) );
     if ( layers.length >= 2 ) {
@@ -143,25 +153,24 @@ export async function runCases( app, { check, stage, out } ) {
       const last = layers[ layers.length - 1 ];
       const ids = manifest.parts.filter( ( p ) => layerOf( p ) === last ).map( ( p ) => p.id );
       const rest = manifest.parts.filter( ( p ) => layerOf( p ) !== last ).map( ( p ) => p.id );
-      const hidden = ( list ) => list.filter( ( id ) => viewer.parts.get( id )?.hidden ).length;
+      const drawn = ( list ) => list.filter( ( id ) => viewer.parts.get( id )?.mesh?.visible ).length;
       const chip = box.querySelector( `.layer-chip[data-layer="${ last }"]` );
-      f.chips = { shown: visible( box ), count: chips.length, names: chips.map( ( c ) => c.textContent ), tall: chips.every( tall ), before: chip?.getAttribute( 'aria-pressed' ) };
+      const barChip = $( 'layer-bar' ).querySelector( `.layer-bar-chip[data-layer="${ last }"]` );
+      f.chips = { shown: visible( box ), count: chips.length, names: chips.map( ( c ) => c.textContent ), tall: chips.every( tall ), before: chip?.getAttribute( 'aria-pressed' ),
+        bar: visible( $( 'layer-bar' ) ), barBefore: barChip?.getAttribute( 'aria-pressed' ), barTall: [ ...$( 'layer-bar' ).querySelectorAll( '.layer-bar-chip' ) ].every( tall ) };
       chip.click();
       await wait( 120 );
-      f.chips.off = { pressed: chip.getAttribute( 'aria-pressed' ), hidden: hidden( ids ), of: ids.length, others: hidden( rest ), tab: $( 'parts-count' ).textContent };
-      chip.click();
+      f.chips.off = { pressed: chip.getAttribute( 'aria-pressed' ), bar: barChip?.getAttribute( 'aria-pressed' ), drawn: drawn( ids ), others: drawn( rest ), of: rest.length };
+      viewer.showAll();
+      await wait( 80 );
+      f.chips.afterShowAll = drawn( ids );
+      ( barChip || chip ).click();
       await wait( 120 );
-      f.chips.on = { pressed: chip.getAttribute( 'aria-pressed' ), hidden: hidden( ids ) };
-      test( 'layer buttons: one per layer (' + layers.join( ', ' ) + '), 44 px; "' + last + '" off hides that whole layer and nothing else, on shows it again',
-        f.chips.shown && f.chips.count === layers.length && f.chips.tall && f.chips.before === 'true'
-        && f.chips.off.pressed === 'false' && f.chips.off.hidden === ids.length && f.chips.off.others === 0 && f.chips.off.tab === rest.length + '/' + manifest.parts.length
-        && f.chips.on.pressed === 'true' && f.chips.on.hidden === 0, f.chips );
-      // a part of the layer hidden by its own eye: the button shows "some"
-      viewer.setPartsHidden( [ ids[ 0 ] ], true );
-      await wait( 60 );
-      f.chips.some = chip.getAttribute( 'aria-pressed' );
-      viewer.setPartsHidden( [ ids[ 0 ] ], false );
-      test( 'a layer button shows "some hidden" when an eye hid one of its parts', f.chips.some === 'mixed', f.chips );
+      f.chips.on = { pressed: chip.getAttribute( 'aria-pressed' ), drawn: drawn( ids ), of: ids.length };
+      test( 'layer buttons and bar: one per layer (' + layers.join( ', ' ) + '), 44 px; "' + last + '" off stops drawing that whole layer and nothing else, "Show all" leaves it off, on draws it again',
+        f.chips.shown && f.chips.count === layers.length && f.chips.tall && f.chips.before === 'true' && f.chips.bar && f.chips.barBefore === 'true' && f.chips.barTall
+        && f.chips.off.pressed === 'false' && f.chips.off.bar === 'false' && f.chips.off.drawn === 0 && f.chips.off.others === rest.length
+        && f.chips.afterShowAll === 0 && f.chips.on.pressed === 'true' && f.chips.on.drawn === ids.length, f.chips );
     } else {
       f.chips = { shown: visible( box ), layers };
       test( 'a region with one layer shows no layer buttons', ! f.chips.shown, f.chips );

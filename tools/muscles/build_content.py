@@ -205,7 +205,9 @@ reg = json.loads(m.group(1))
 legr = next(r for r in reg['regions'] if r['id'] == 'lower_limb')
 member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['muscle'], 'pack': f'content/{MID}/pack.json',
           'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
-          'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True}
+          'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True,
+          # (the region and layer picker, js/mix.js: the leg's layer of muscles, and their actions)
+          'layer_of': ['lower_limb'], 'motions': f'content/{MID}/motions.json'}
 view = {'id': VIEW, 'status': 'ready', 'label': vtree['label'], 'vi_draft': True, 'group': 'limbs',
         'members': ['lower_limb', MID], 'tree': f'content/{VIEW}/tree.json', 'layers': ['bone', 'muscle'],
         'ghost_model': {'file': f'models/{VIEW}/{VIEW}_ghost.glb', 'triangles': leg_man['ghost'].get('triangles'), 'bytes': os.path.getsize(os.path.join(ROOT, f'models/{VIEW}/{VIEW}_ghost.glb'))},

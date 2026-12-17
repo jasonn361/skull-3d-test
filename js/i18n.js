@@ -465,8 +465,12 @@ const SECTION_TEXT = {
   rel_other_side: {"vi": "{name} bên kia", "en": "the other {name}"},
   // the region picker, the region line and layer buttons of the Parts panel, search in other regions
   // (brief 06 B4, approved 2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
-  picker_title: {"vi": "Chọn vùng", "en": "Choose a region"},
-  picker_hint: {"vi": "Chạm vào hình hoặc chọn trong danh sách", "en": "Tap the figure or choose from the list"},
+  picker_title: {"vi": "Chọn vùng và lớp", "en": "Choose regions and layers"},
+  picker_hint: {"vi": "Chạm vào hình hoặc danh sách để chọn một hay nhiều vùng", "en": "Tap the figure or the list to pick one or more regions"},
+  picker_show: {"vi": "Xem", "en": "Show"},
+  picker_sum: {"vi": "{r} vùng · {l} lớp", "en": "Regions: {r} · layers: {l}"},
+  picker_none: {"vi": "Chưa chọn vùng nào", "en": "No region picked"},
+  picker_layer_only: {"vi": "{layer} hiện chỉ có ở {regions}.", "en": "{layer}: only in the {regions} so far."},
   picker_soon: {"vi": "Sắp có", "en": "Coming soon"},
   picker_male: {"vi": "Mô hình là cơ thể nam. Mô hình nữ sẽ có sau.", "en": "This model is a male body. A female model will come later."},
   picker_soon_said: {"vi": "{name}: sắp có", "en": "{name}: coming soon"},
@@ -831,6 +835,8 @@ let table = {};
 export function initText( uiText, modelStrings = false ) {
   table = { ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ), ...( modelStrings ? LIMB_VIEW_TEXT : {} ) };
 }
+// a section's name made in the page (the region and layer picker's choices, js/mix.js): kept with the others
+export function addSectionText( key, entry ) { SECTION_TEXT[ key ] = entry; table[ key ] = entry; }
 export function setLang( l ) { lang = l === 'en' ? 'en' : 'vi'; document.documentElement.lang = lang; }
 export function getLang() { return lang; }
 export function t( key ) {
