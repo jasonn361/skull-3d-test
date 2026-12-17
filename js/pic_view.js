@@ -247,6 +247,26 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     if ( n.dot( st.p.clone().sub( hit.point ) ) < 0 ) n.negate();
     return { p: r5( hit.point ), n: r5( n ) };
   };
+  // 2026-12-17 (his ask: what she drew on the 3D picture turns with the model): the spot of the model
+  // under a point of the frame (fx, fy: 0..1); a point off the model: on the plane through the middle of
+  // the view, facing her. { p, n, on } in the picture's scene
+  const anchorAt = ( fx, fy ) => {
+    aim( cw / ch );
+    const ids = soloIds.length ? soloIds : ( Array.isArray( opts.pinPart ) ? opts.pinPart : [ opts.pinPart ] );
+    let meshes = ids.map( ( id ) => id && v.parts.get( id )?.mesh ).filter( ( m ) => m && m.visible );
+    if ( ! meshes.length ) meshes = [ ...v.parts.values() ].map( ( x ) => x.mesh ).filter( ( m ) => m && m.visible );
+    const rc = new THREE.Raycaster();
+    rc.setFromCamera( new THREE.Vector2( fx * 2 - 1, - fy * 2 + 1 ), cam );
+    const hit = meshes.length ? rc.intersectObjects( meshes, false )[ 0 ] : null;
+    if ( hit ) {
+      const n = hit.face ? hit.face.normal.clone().transformDirection( hit.object.matrixWorld ) : st.p.clone().sub( hit.point ).normalize();
+      if ( n.dot( st.p.clone().sub( hit.point ) ) < 0 ) n.negate();
+      return { p: r5( hit.point ), n: r5( n ), on: true };
+    }
+    const f = st.t.clone().sub( st.p ).normalize(), o = rc.ray.origin, d = rc.ray.direction;
+    const k = st.t.clone().sub( o ).dot( f ) / ( d.dot( f ) || 1 );
+    return { p: r5( o.clone().add( d.clone().multiplyScalar( k ) ) ), n: r5( f.clone().negate() ), on: false };
+  };
   // pointers on the frame (the note page does not take them: no ink, no move of the page)
   const pts = new Map();
   let pinch = null;
@@ -319,7 +339,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     get cam() { return camNow(); },
     get pinning() { return pinning; },
     set pinning( on ) { pinning = !! on; canvas.classList.toggle( 'pinning', pinning ); },
-    pinAt,
+    pinAt, anchorAt,
     turn, zoom, pan,
     redraw() { ask(); },
     // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes

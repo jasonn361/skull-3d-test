@@ -660,7 +660,7 @@ export class Ink {
     const k = a.s / b.s, tx = a.ox - b.ox * k, ty = a.oy - b.oy * k;
     const tr = (Math.abs(k - 1) < 1e-9 && Math.abs(tx) < 1e-6 && Math.abs(ty) < 1e-6) ? '' : 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
     v.ink.style.transform = tr;
-    const mv = this.st && this.st.kind === 'move' ? this.st : null;
+    const mv = this.st && (this.st.kind === 'move' || (this.st.kind === 'text' && this.st.recs && this.st.recs.length)) ? this.st : null;
     v.live.style.transform = mv && (mv.dx || mv.dy) ? 'translate(' + (tx + mv.dx * a.s) + 'px,' + (ty + mv.dy * a.s) + 'px) scale(' + k + ')' : tr;
     v.bg.style.transform = 'translate(' + a.ox + 'px,' + a.oy + 'px) scale(' + a.s + ')';
     this.cssDirty = false;
@@ -870,6 +870,7 @@ export class Ink {
       cx.restore();
     }
     this._applyTransform();
+    if (this.st && this.st.kind === 'text' && this.st.recs && this.st.recs.length) this._drawRiders(this.st.recs);
     if (this.selection && !this.st) { this._drawSelection(); this._selChanged(); }
     this.lastRedrawMs = performance.now() - t0;
   }
@@ -1692,7 +1693,7 @@ export class Ink {
     if (st.kind === 'text') {
       const h = st.hit;
       if (!h) return;
-      if (!st.armed) { if (Math.hypot(x1 - x0, y1 - y0) * v.s < K.TAP_PX) return; st.armed = true; }
+      if (!st.armed) { if (Math.hypot(x1 - x0, y1 - y0) * v.s < K.TAP_PX) return; st.armed = true; this._ride(st, h.b); }
       // 2026-12-17 (his ask): a box can be carried onto the page before or after (the page says which
       // ways it may go: its own part's pages, or a new page at the end)
       const out = this.o.boxOut ? this.o.boxOut() : null;
@@ -1701,6 +1702,7 @@ export class Ink {
       const mid = (h.b[1] + h.b[3]) / 2 + st.dy;
       st.out = mid > this.sheet.h ? 'next' : mid < 0 ? 'prev' : null;
       if (this.o.onBoxDrag) this.o.onBoxDrag([h], st.dx, st.dy, st.out);
+      if (st.recs && st.recs.length) this._applyTransform();
       if (out) this._edgeScroll(st);
       return;
     }
@@ -1747,15 +1749,37 @@ export class Ink {
     const n = st.n, x0 = this.rx[0], y0 = this.ry[0], x1 = this.rx[n - 1], y1 = this.ry[n - 1];
     if (st.kind === 'text') {
       const h = st.hit;
-      if (reason !== 'up') { if (h && st.armed && this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0); return; }
+      if (reason !== 'up') { if (h && st.armed && this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0); this._unride(st); return; }
       st.dirty = true; this._toolFrame(st);
       if (st.armed && st.out && this.o.onBoxOut) {
-        // onto another page: the page moves it there (or puts it back where it was)
-        this.o.onBoxOut(h, q4(st.dx), q4(st.dy), st.out);
+        // onto another page: the page moves it there (or puts it back where it was); the ink on it goes too
+        const recs = st.recs && st.recs.length ? st.recs : null;
+        const carry = recs ? { strokes: recs.map(r => ({ tool: r.s.tool, colour: r.s.colour, width: r.s.width, smooth: r.s.smooth, press: !!r.s.press, points: r.s.points })),
+          done: ok => {
+            if (this.dead) return;
+            for (const r of recs) r.tmp = false;
+            if (ok) this._giveMarks(recs.map(r => this._mark(r.hlc, true)));
+            this._clearLive();
+            this.fullRedraw();
+          } } : null;
+        if (recs) { st.recs = null; this._applyTransform(); this._clearLive(); for (const r of recs) r.tmp = true; }
+        this.o.onBoxOut(h, q4(st.dx), q4(st.dy), st.out, carry);
       } else if (st.armed) {
         const dx = q4(st.dx), dy = q4(st.dy);
         const m = (dx || dy) && this.o.onBoxOp ? this.o.onBoxOp('drag', [h], dx, dy) : null;
-        if (m) this._action({ type: 'box', hlcs: [], box: m.act });
+        const recs = st.recs && st.recs.length ? st.recs : null;
+        if (recs) {
+          // the strokes go where the box went (on ruled paper it may sit a little off the drop: its rule)
+          const nb = m && m.boxes && m.boxes[0] && m.boxes[0].b, ax = nb ? q4(nb[0] - h.b[0]) : 0, ay = nb ? q4(nb[1] - h.b[1]) : 0;
+          for (const r of recs) r.tmp = false;
+          st.recs = null;
+          this._clearLive();
+          if (m && (ax || ay)) this._replace(recs, s => ({ ...s, points: s.points.map(p => ({ x: q4(p.x + ax), y: q4(p.y + ay), p: p.p, t: p.t })) }), 'move', m.act);
+          else if (m) this._action({ type: 'box', hlcs: [], box: m.act });
+          else if (this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0);
+          this.fullRedraw();
+        }
+        else if (m) this._action({ type: 'box', hlcs: [], box: m.act });
         else if (this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0);
       } else if (st.grab) { if (this.o.onFingerTap) this.o.onFingerTap(x0, y0); }
       else if (Math.hypot(x1 - x0, y1 - y0) * st.s < K.TAP_PX && this.o.onTextTap) this.o.onTextTap({ x: x0, y: y0, type: st.type, hit: h });
@@ -1866,6 +1890,78 @@ export class Ink {
   // ----- the selection (the lasso's): move, recolour, duplicate, delete -----
   // A stored stroke is never changed: a changed stroke is written as a new stroke and the old one
   // is marked deleted, both in one undo step.
+  // 2026-12-17 (his ask: what is written on a note moves with it): the strokes that lie inside a
+  // box [x0, y0, x1, y1] (sheet units) ride with it when it is moved, stretched or carried away
+  _inside(b) {
+    const m = 3;
+    return this.recs.filter(r => !r.erased && !r.tmp && !r.tape && r.x0 >= b[0] - m && r.x1 <= b[2] + m && r.y0 >= b[1] - m && r.y1 <= b[3] + m);
+  }
+  inkIn(b) { return b ? this._inside(b).length : 0; }
+  // the box from was made the size of to: the strokes inside it are stretched with it (one undo step)
+  reshape(from, to, boxAct) {
+    const recs = this._inside(from);
+    if (!recs.length) { if (boxAct) this.boxAction(boxAct); return false; }
+    const kx = (to[2] - to[0]) / Math.max(1, from[2] - from[0]), ky = (to[3] - to[1]) / Math.max(1, from[3] - from[1]);
+    const f = p => ({ x: q4(to[0] + (p.x - from[0]) * kx), y: q4(to[1] + (p.y - from[1]) * ky), p: p.p, t: p.t });
+    this._replace(recs, s => ({ ...s, points: s.points.map(f) }), 'move', boxAct);
+    this.fullRedraw();
+    return true;
+  }
+  // 2026-12-17: strokes lifted off the page while the host shows them elsewhere (a 3D picture being
+  // turned: they turn with the model), then put back as they were (drop) or where they went (land)
+  lift(b) {
+    const recs = this._inside(b);
+    if (!recs.length) return recs;
+    for (const r of recs) r.tmp = true;
+    const m = 4 / this.view.s;
+    this._redrawBox([b[0] - m, b[1] - m, b[2] + m, b[3] + m]);
+    return recs;
+  }
+  drop(recs) { if (!recs || !recs.length) return; for (const r of recs) r.tmp = false; this.fullRedraw(); }
+  // fns[i]({ x, y }) -> { x, y }: where each stroke's points went; one undo step with the host's boxAct
+  land(recs, fns, boxAct) {
+    if (!recs || !recs.length) { if (boxAct) this.boxAction(boxAct); return; }
+    for (const r of recs) r.tmp = false;
+    let i = 0;
+    this._replace(recs, s => { const f = fns[i++] || (p => p); return { ...s, points: s.points.map(p => { const q = f(p); return { x: q4(q.x), y: q4(q.y), p: p.p, t: p.t }; }) }; }, 'move', boxAct);
+    this.fullRedraw();
+  }
+  paintRec(ctx, rec, alpha = 1) {
+    if (rec.tape) return;
+    const g = this._geo(rec);
+    ctx.fillStyle = rec.col;
+    ctx.globalAlpha = (rec.hl ? K.HL_ALPHA : 1) * alpha;
+    this._path(ctx, g);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  // the riding strokes leave the page's layer for the live one (moved there by the view's transform)
+  _ride(st, b) {
+    st.recs = this._inside(b);
+    if (!st.recs.length) return;
+    for (const r of st.recs) r.tmp = true;
+    const m = 4 / this.view.s;
+    this._redrawBox([b[0] - m, b[1] - m, b[2] + m, b[3] + m]);
+    this._drawRiders(st.recs);
+  }
+  _drawRiders(recs) {
+    const lx = this.lx;
+    if (!lx) return;
+    this._liveUnder(false);
+    shared().live.style.opacity = '1';
+    this._clearLive();
+    this._setT(lx);
+    for (let i = recs.length - 1; i >= 0; i--) if (recs[i].hl) this._paint(lx, recs[i]);
+    for (const r of recs) if (!r.hl) this._paint(lx, r);
+  }
+  // the ride ends: the strokes back on the page's layer as they were
+  _unride(st) {
+    if (!st.recs || !st.recs.length) return;
+    for (const r of st.recs) r.tmp = false;
+    st.recs = null;
+    this._clearLive();
+    this.fullRedraw();
+  }
   _replace(recs, fn, type, boxAct) {
     const fresh = [], olds = [];
     for (const r of recs) {
