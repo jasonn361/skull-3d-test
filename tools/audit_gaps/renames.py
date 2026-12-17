@@ -112,9 +112,39 @@ def main():
         e['vi'] = vi
     with open(os.path.join(ROOT, 'content/alt_names.json'), 'w', encoding='utf-8') as fh:
         json.dump(A, fh, ensure_ascii=False)
+        fh.write('\n')
     print('draft mark removed:', len(set(UNDRAFTED)), sorted(set(UNDRAFTED))[:40])
     print('renamed', len(changed), 'cards:', ', '.join(sorted(changed)[:12]), '...')
 
 
+def lower_skull_groups():
+    """names are lower case like every other card name (the person, 2026-12-17: sentence case; the UI capitalises
+    where a heading needs it): the skull's three group cards had capitals"""
+    ids = {'cranial', 'facial', 'teeth'}
+    for path in ('content/skull/cards.json', 'content/skull/entities.json', 'content/index.json'):
+        fp = os.path.join(ROOT, path)
+        raw = open(fp, encoding='utf-8').read()
+        D = json.loads(raw)
+        rows = D['cards'] if 'cards' in D else D['entities']
+        items = rows.items() if isinstance(rows, dict) else [(r['id'], r) for r in rows]
+        n = 0
+        for k, r in items:
+            if k not in ids:
+                continue
+            names = r.get('names', r)
+            for lang in ('vi', 'en'):
+                if isinstance(names.get(lang), str) and names[lang][:1].isupper():
+                    names[lang] = names[lang][0].lower() + names[lang][1:]
+                    n += 1
+        if n:
+            sep = (', ', ': ') if raw.startswith('{"version": ') or ', "' in raw[:200] else (',', ':')
+            with open(fp, 'w', encoding='utf-8') as fh:
+                json.dump(D, fh, ensure_ascii=False, separators=sep)
+                if raw.endswith('\n'):
+                    fh.write('\n')
+            print('lower case:', path, n)
+
+
 if __name__ == '__main__':
     main()
+    lower_skull_groups()

@@ -148,23 +148,24 @@ def lerp_angles(way, n=14):
     return out
 
 
-def band_pieces(path_pts, half, centre, parts, min_mm2=8.0, view=None):
-    """a band along a path on the inner surface, cut into one piece per part it crosses"""
-    poly = smooth(np.array([p for _, p, _ in path_pts]), 3)
+def band_pieces(paths, half, centre, parts, view=None):
+    """a band along each path (a list of hits) on the inner surface, cut into one piece per part it crosses"""
+    polys = [smooth(np.array([p for _, p, _ in path]), 3) for path in paths if len(path) > 1]
+    hits = [h for path in paths for h in path]
     out = []
     for part in parts:
-        own = [(p, n) for q, p, n in path_pts if q == part]
-        if not own:
+        own = [(p, n) for q, p, n in hits if q == part]
+        if len(own) < 2:
             continue
 
-        def fld(m, poly=poly):
-            f = dist_to_polyline(m['v'], poly) - half
+        def fld(m, polys=polys):
+            f = np.min([dist_to_polyline(m['v'], poly) for poly in polys], axis=0) - half
             f[~inner(m, centre, 0.1)] = OUT
             return f
-        if len(own) < 2 or region_from_field(load()['full'][part], fld(load()['full'][part])) is None:
+        if region_from_field(load()['full'][part], fld(load()['full'][part])) is None:
             continue
         p, n = own[len(own) // 2]
-        out.append({'part': part, 'f': fld, 'anchor': (p, -unit(p - np.asarray(centre))), 'view': view if view is not None else unit(np.asarray(centre) - p) * -1})
+        out.append({'part': part, 'f': fld, 'anchor': (p, -unit(p - np.asarray(centre))), 'view': view if view is not None else unit(np.asarray(centre) - p)})
     return out
 
 
@@ -231,7 +232,7 @@ def shapes():
         a_az = np.degrees(np.arctan2(abs(ast[0]), ast[2] - CT[2]))
         t_dirs = [azel(s, 180 - a, -2 - 4 * (a / (180 - a_az))) for a in np.linspace(4, 180 - a_az + 6, 26)]
         tpath = ray_path(M, vault, CT, t_dirs)
-        tr += tpath
+        tr.append(tpath)
         # sigmoid: from the end of the transverse groove, down and forward to the jugular foramen, on the inner wall
         start = tpath[-1][1]
         CS = np.array([s * 0.012, 1.585, -0.02])
@@ -240,11 +241,11 @@ def shapes():
         for k, p in enumerate(pts):
             bulge = np.array([s * 0.008, 0, -0.012]) * np.sin(np.pi * k / 15)   # the S bends back and out
             sdirs.append(unit(p + bulge - CS))
-        sg += ray_path(M, ['temporal_bone_' + side, 'occipital_bone', 'parietal_bone_' + side], CS, sdirs)
+        sg.append(ray_path(M, ['temporal_bone_' + side, 'occipital_bone', 'parietal_bone_' + side], CS, sdirs))
     S['occipital_bone.groove_transverse_sinus'] = {'kind': 'line', 'k': 1,
-        'pieces': band_pieces(tr, 0.0035, CT, ['occipital_bone', 'parietal_bone_r', 'parietal_bone_l', 'temporal_bone_r', 'temporal_bone_l'], view=None)}
+        'pieces': band_pieces(tr, 0.005, CT, ['occipital_bone', 'parietal_bone_r', 'parietal_bone_l', 'temporal_bone_r', 'temporal_bone_l'], view=None)}
     S['temporal_bone.groove_sigmoid_sinus'] = {'kind': 'line', 'k': 1,
-        'pieces': band_pieces(sg, 0.0035, np.array([0, 1.59, -0.02]), ['temporal_bone_r', 'temporal_bone_l', 'occipital_bone', 'parietal_bone_r', 'parietal_bone_l'])}
+        'pieces': band_pieces(sg, 0.0045, np.array([0, 1.59, -0.02]), ['temporal_bone_r', 'temporal_bone_l', 'occipital_bone', 'parietal_bone_r', 'parietal_bone_l'])}
 
     # middle meningeal grooves: from the foramen spinosum out over the floor of the middle fossa, then a frontal
     # branch up behind the pterion and a parietal branch back over the squama (their exact course varies)
@@ -252,9 +253,9 @@ def shapes():
     walls = ['sphenoid_bone', 'temporal_bone_r', 'temporal_bone_l', 'parietal_bone_r', 'parietal_bone_l', 'frontal_bone']
     mg = []
     for s in (-1, 1):
-        mg += ray_path(M, walls, CM, [azel(s, a, e) for a, e in lerp_angles([(78, -36), (82, -22), (78, -8), (70, 8), (66, 25), (68, 45), (72, 60)])])
-        mg += ray_path(M, walls, CM, [azel(s, a, e) for a, e in lerp_angles([(82, -18), (96, -8), (112, 4), (128, 16), (140, 30)])])
-    S['grooves_middle_meningeal_artery'] = {'kind': 'line', 'k': 1, 'pieces': band_pieces(mg, 0.0018, CM, walls, min_mm2=4.0)}
+        mg.append(ray_path(M, walls, CM, [azel(s, a, e) for a, e in lerp_angles([(78, -36), (82, -22), (78, -8), (70, 8), (66, 25), (68, 45), (72, 60)])]))
+        mg.append(ray_path(M, walls, CM, [azel(s, a, e) for a, e in lerp_angles([(82, -18), (96, -8), (112, 4), (128, 16), (140, 30)])]))
+    S['grooves_middle_meningeal_artery'] = {'kind': 'line', 'k': 1, 'pieces': band_pieces(mg, 0.0022, CM, walls)}
 
     # petrous ridge: the top of the petrous part, bin by bin along its long axis
     pcs = []
