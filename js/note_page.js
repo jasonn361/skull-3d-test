@@ -43,7 +43,7 @@ function camSpot( cam, p, n ) {
   const k = Math.tan( ( cam.fov || 30 ) * Math.PI / 360 ), asp = cam.aspect || 1;
   return { x: 0.5 + dot( d, r ) / ( z * k * asp ) / 2, y: 0.5 - dot( d, u ) / ( z * k ) / 2, back: dot( n, sub( cam.p, p ) ) < 0 };
 }
-const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini';
+const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini', MINI_SIZE_KEY = 'skull.notes.miniSize', MINI_MIN = 140;
 const keyOn = ( k, d ) => { try { const x = localStorage.getItem( k ); return x === null ? d : x === '1'; } catch ( e ) { return d; } };
 const keySet = ( k, on ) => { try { localStorage.setItem( k, on ? '1' : '0' ); } catch ( e ) { /* this visit only */ } };
 const pinsShown = () => { try { return localStorage.getItem( PINS_KEY ) !== '0'; } catch ( e ) { return true; } };
@@ -1047,6 +1047,8 @@ export const labelKit = { figView, figPlan, figScore, figLayout, figAngleName, l
   FIG_ANGLES, FIG_VIEW, FIG_CLEAR, FIG_MAX, SHEET_FIGS, SHEET_PINS, LABEL_LONG, LABEL_AREA, INSET_TINT };
 
 let current = null; // the open note page
+// 2026-12-17 (his ask): the corner model handed from a page to the next in the book: { el, session, part, px, lease }
+let miniCarry = null;
 const undoLists = new Map(); // page id -> the undo list of this visit (3.8: the host's)
 export function openPage() { return current; }
 
@@ -1212,7 +1214,7 @@ class NotePage {
         // the bands are buttons for the mouse and the Pencil; fingers on them still move the sheet
         || ( e.pointerType !== 'touch' && e.target && e.target.closest && e.target.closest( '.np-go-band, .nb-leaf' ) ) ),
       onPull: ( p, end, cancel ) => this.onPull( p, end, cancel ), onView: ( v ) => this.placeGo( v ), canPull: () => this.canPull(),
-      onSettle: () => this.onSettle(),
+      onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ), boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy ) => this.onBoxDrag( list, dx, dy ),
       onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
@@ -1229,7 +1231,7 @@ class NotePage {
       if ( this.area.clientWidth >= 900 && want > v.fit * 1.15 ) this.ink.setView( { scale: Math.min( want, v.max ), ox: ( this.area.clientWidth - sw * want ) / 2, oy: 0 } );
     }
     // brief 48: a page turned to in the book opens where it was on the screen
-    if ( this.o.startView ) this.ink.setView( this.o.startView );
+    if ( this.o.startView ) { this.ink.setView( this.o.startView ); if ( this.o.startView.glide ) this.ink.glideFrom( this.o.startView.glide ); }
     this.ruled = ruledBg( this.page.bg );
     this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
     this.ink.overlay( this.boxLayer );
@@ -1871,16 +1873,24 @@ class NotePage {
   canSplit() { return window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.05; }
   startModel() {
     if ( this.closed ) return;
-    const sync = () => { if ( this.b && this.b.split ) this.b.split.hidden = ! this.canSplit(); this.setSplit( keyOn( SPLIT_KEY, false ), true ); };
+    // 2026-12-17 (his ask): the model in notes is the page's part alone; another part is not chosen
+    // (main.js selectPart) until the notes close
+    if ( ! this.offModel ) this.app.partLock = this.part.id;
+    const sync = () => {
+      if ( this.b && this.b.split ) this.b.split.hidden = ! this.canSplit();
+      if ( this.full ) { this.closeFull( true ); this.openFull( this.fullFrom ); return; }
+      this.setSplit( keyOn( SPLIT_KEY, false ), true );
+      this.syncModes();
+    };
     window.addEventListener( 'resize', sync );
     this.off.push( () => window.removeEventListener( 'resize', sync ) );
     sync();
   }
   setSplit( on, keep ) {
     if ( ! keep ) keySet( SPLIT_KEY, on );
-    on = !! on && this.canSplit() && ! this.closed;
+    on = !! on && this.canSplit() && ! this.closed && ! this.full;
     if ( this.b && this.b.split ) this.b.split.setAttribute( 'aria-pressed', String( on ) );
-    if ( !! this.split === on ) { this.laterMini( 0 ); return; }
+    if ( !! this.split === on ) { this.syncModes(); this.laterMini( 0 ); return; }
     this.closeMini();
     this.closePopup();
     this.split = on;
@@ -1894,7 +1904,50 @@ class NotePage {
     this.host.layout?.();
     try { this.ink.resize(); } catch ( e ) { /* sized at its next frame */ }
     this.root.focus( { preventScroll: true } );
+    this.syncModes();
     this.laterMini( 0 );
+  }
+  // ---- 2026-12-17 (his ask): one switch on the model window: the corner model (Thu nhỏ), split
+  // (Chia đôi) and a light full-screen 3D of the part inside the notes (Toàn màn hình), where she
+  // turns it and snaps the angle onto the page; the main 3D view is not opened from the notes
+  modeNow() { return this.full ? 'full' : this.split ? 'split' : 'mini'; }
+  modeSwitch( small ) {
+    const box = el( 'div', 'np-modes' + ( small ? ' small' : '' ) );
+    box.setAttribute( 'role', 'group' );
+    box.setAttribute( 'aria-label', t( 'np_mode' ) );
+    for ( const [ m, ico ] of [ [ 'mini', 'cube' ], [ 'split', 'split' ], [ 'full', 'expand' ] ] ) {
+      const b = button( 'np-mode', t( 'np_mode_' + m ) );
+      b.dataset.mode = m;
+      b.append( icon( ico, 18 ) );
+      if ( ! small ) b.append( el( 'span', 'np-mode-word', t( 'np_mode_' + m ) ) );
+      b.addEventListener( 'click', () => this.setMode( m ) );
+      box.append( b );
+    }
+    this.syncModes( box );
+    return box;
+  }
+  syncModes( only ) {
+    const now = this.modeNow(), can = this.canSplit();
+    const all = only ? [ only ] : document.querySelectorAll( '.np-modes' );
+    for ( const g of all ) for ( const b of g.querySelectorAll( '.np-mode' ) ) {
+      b.setAttribute( 'aria-pressed', String( b.dataset.mode === now ) );
+      if ( b.dataset.mode === 'split' ) b.hidden = ! can;
+    }
+    if ( only ) return;
+    // split: the switch floats over the 3D view's corner
+    let fl = document.getElementById( 'np-modes-split' );
+    if ( this.split && ! this.closed ) {
+      if ( ! fl ) { fl = this.modeSwitch( true ); fl.id = 'np-modes-split'; document.body.append( fl ); }
+    } else if ( fl ) fl.remove();
+  }
+  setMode( m ) {
+    if ( this.closed ) return;
+    if ( m === this.modeNow() ) return;
+    if ( m === 'full' ) { this.openFull(); return; }
+    if ( this.full ) this.closeFull( true );
+    if ( m === 'mini' ) keySet( MINI_KEY, true );
+    this.setSplit( m === 'split' );
+    if ( m === 'mini' && ! this.split ) this.laterMini( 0 );
   }
   laterMini( ms = 1200 ) {
     clearTimeout( this.miniT );
@@ -1908,8 +1961,18 @@ class NotePage {
     if ( m.session ) { try { m.session.close(); } catch ( e ) { /* given back */ } }
     m.el.remove();
   }
+  // the corner model's size (CSS px of its square), kept for every page; a drag on its grip changes it
+  miniSize() {
+    let n = 184;
+    try { n = +localStorage.getItem( MINI_SIZE_KEY ) || 184; } catch ( e ) { n = 184; }
+    return Math.round( Math.max( MINI_MIN, Math.min( this.miniMost(), n ) ) );
+  }
+  miniMost() {
+    const r = this.area ? this.area.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+    return Math.max( MINI_MIN, Math.min( 480, Math.floor( Math.min( r.width - 96, r.height - 80 ) * 0.6 ) ) );
+  }
   async openMini() {
-    if ( this.closed || this.split || this.mini || this.viewEdit || this.lmView || this.miniOpening ) return;
+    if ( this.closed || this.split || this.full || this.mini || this.viewEdit || this.lmView || this.miniOpening ) return;
     const shown = keyOn( MINI_KEY, true );
     let pill = this.root.querySelector( '#np-mini-pill' );
     if ( ! shown ) {
@@ -1923,50 +1986,240 @@ class NotePage {
       return;
     }
     if ( pill ) pill.remove();
-    if ( ! canTakeStill( this.app ) ) return;
+    // the model of the page before: the same part goes on as it is (no new model, the same angle);
+    // another part's stays on top as a still until the new one is drawn, then fades away
+    let old = null;
+    const c = miniCarry;
+    if ( c ) {
+      miniCarry = null;
+      if ( this.app.viewLease === c.lease ) this.app.viewLease = null;
+      if ( c.part === this.part.id && c.px === this.miniSize() && c.session && ! c.session.closed ) { this.adoptMini( c ); return; }
+      try { c.session.close(); } catch ( e ) { /* given back */ }
+      old = c.el;
+      old.classList.add( 'np-mini-old' );
+      old.id = '';
+      this.root.append( old );
+    }
+    const fadeOld = () => { if ( ! old ) return; const o = old; old = null; o.classList.add( 'gone' ); setTimeout( () => o.remove(), 260 ); };
+    if ( ! canTakeStill( this.app ) ) { fadeOld(); return; }
     this.miniOpening = true;
     let mod = null;
     try { mod = await import( './pic_view.js' ); } catch ( e ) { mod = null; }
     this.miniOpening = false;
-    if ( ! mod || this.closed || this.split || this.mini || this.viewEdit || this.lmView ) return;
+    if ( ! mod || this.closed || this.split || this.full || this.mini || this.viewEdit || this.lmView ) { fadeOld(); return; }
     const meta = mod.partMeta( this.app, this.part.id );
-    if ( ! meta ) return;
+    if ( ! meta ) { fadeOld(); return; }
+    const px = this.miniSize();
     const box = el( 'div', 'np-mini' );
     box.id = 'np-mini';
+    box.style.width = px + 'px';
     const canvas = el( 'canvas', 'np-mini-canvas' );
+    canvas.style.width = canvas.style.height = px + 'px';
     canvas.setAttribute( 'role', 'img' );
     canvas.setAttribute( 'aria-label', t( 'np_mini_label' ) );
     canvas.title = t( 'np_mini_hint' );
+    // the grip at its top left corner (the corner away from the screen's edge)
+    box.append( canvas );
+    for ( const n of [ 'pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel' ] ) box.addEventListener( n, ( e ) => e.stopPropagation() );
+    this.miniChrome( box, canvas );
+    if ( old ) this.root.insertBefore( box, old ); else this.root.append( box );
+    let session = null;
+    // (the tap opens full on the page open then: the model may have been handed on to the next page)
+    try { session = mod.openViewEdit( this.app, meta, canvas, 1, { w: px, h: px }, Math.max( 320, px ), { onTap: () => ( openPage() || this ).openFull() } ); } catch ( e ) { session = null; }
+    if ( ! session ) { box.remove(); fadeOld(); return; }
+    this.holdMini( { el: box, session, lease: null, px } );
+    if ( old ) { const t0 = performance.now(), wait = () => { if ( ! old ) return; if ( session.frames > 0 || performance.now() - t0 > 600 ) fadeOld(); else requestAnimationFrame( wait ); }; requestAnimationFrame( wait ); }
+  }
+  // the row (mode switch, hide) and the grip, made for this page (a model handed on gets new ones)
+  miniChrome( box, canvas ) {
+    for ( const x of box.querySelectorAll( '.np-mini-row, .np-mini-grip' ) ) x.remove();
+    const grip = el( 'div', 'np-mini-grip' );
+    grip.id = 'np-mini-grip';
+    grip.setAttribute( 'role', 'slider' );
+    grip.setAttribute( 'aria-label', t( 'np_mini_size' ) );
+    grip.title = t( 'np_mini_size' );
+    grip.tabIndex = 0;
     const row = el( 'div', 'np-mini-row' );
-    const go = button( 'np-mini-btn', t( 'np_mini_open' ) );
-    go.id = 'np-mini-open';
-    go.append( icon( 'expand', 18 ) );
-    go.addEventListener( 'click', () => this.toModel() );
-    const sp = button( 'np-mini-btn', t( 'np_split' ) );
-    sp.id = 'np-mini-split';
-    sp.append( icon( 'split', 18 ) );
-    sp.hidden = ! this.canSplit();
-    sp.addEventListener( 'click', () => this.setSplit( true ) );
     const hide = button( 'np-mini-btn', t( 'np_mini_hide' ) );
     hide.id = 'np-mini-hide';
     hide.append( icon( 'minus', 18 ) );
     hide.addEventListener( 'click', () => { keySet( MINI_KEY, false ); this.closeMini(); this.openMini(); } );
-    row.append( el( 'span', 'np-mini-word', t( 'np_mini_hint' ) ), go, sp, hide );
-    box.append( canvas, row );
-    for ( const n of [ 'pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel' ] ) box.addEventListener( n, ( e ) => e.stopPropagation() );
-    this.root.append( box );
-    const size = canvas.getBoundingClientRect();
-    let session = null;
-    try { session = mod.openViewEdit( this.app, meta, canvas, 1, { w: size.width || 168, h: size.height || 168 }, 320, { onTap: () => this.toModel() } ); } catch ( e ) { session = null; }
-    if ( ! session ) { box.remove(); return; }
-    const m = this.mini = { el: box, session, lease: null };
-    m.lease = () => { if ( this.mini === m ) { this.mini = null; try { session.close(); } catch ( e ) { /* given back */ } box.remove(); this.laterMini(); } };
+    row.append( this.modeSwitch( true ), hide );
+    box.append( row, grip );
+    this.gripMini( grip, box, canvas );
+  }
+  holdMini( m ) {
+    this.mini = m;
+    m.lease = () => { if ( this.mini === m ) { this.mini = null; try { m.session.close(); } catch ( e ) { /* given back */ } m.el.remove(); this.laterMini(); } };
     this.app.viewLease = m.lease;
   }
-  // the corner model's tap: the 3D view at the page's part (the page is kept, as Back keeps it)
-  toModel() {
-    const id = this.part.id, app = this.app;
-    this.close().then( () => { try { if ( app.state && app.state.selected !== id ) app.pickFromList?.( id ); } catch ( e ) { /* the view as it is */ } this.host.layout?.(); } );
+  adoptMini( c ) {
+    const box = c.el, canvas = box.querySelector( 'canvas' );
+    box.id = 'np-mini';
+    this.root.append( box );
+    this.miniChrome( box, canvas );
+    this.holdMini( { el: box, session: c.session, lease: null, px: c.px } );
+  }
+  // the page goes and the book's next page comes: the corner model waits for it (no new model, no blink)
+  passMini() {
+    const m = this.mini;
+    if ( ! m ) return false;
+    this.mini = null;
+    const c = { el: m.el, session: m.session, part: this.part.id, px: m.px, lease: null };
+    c.lease = () => { if ( miniCarry === c ) miniCarry = null; try { c.session.close(); } catch ( e ) { /* given back */ } c.el.remove(); };
+    if ( miniCarry && miniCarry !== c ) miniCarry.lease();
+    miniCarry = c;
+    this.app.viewLease = c.lease;
+    // not taken within a moment (the next page has no model): let go
+    setTimeout( () => { if ( miniCarry === c ) { if ( this.app.viewLease === c.lease ) this.app.viewLease = null; c.lease(); } }, 4000 );
+    return true;
+  }
+  // a drag on the grip: the square grows up and to the left (its bottom right corner stays); kept at the drop
+  gripMini( grip, box, canvas ) {
+    let d = null;
+    const size = ( ev ) => Math.round( Math.max( MINI_MIN, Math.min( d.most, d.s0 + Math.max( d.x - ev.clientX, d.y - ev.clientY ) ) ) );
+    const show = ( n ) => { box.style.width = n + 'px'; canvas.style.width = canvas.style.height = n + 'px'; };
+    grip.addEventListener( 'pointerdown', ( ev ) => {
+      ev.stopPropagation(); ev.preventDefault();
+      d = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, s0: canvas.getBoundingClientRect().width, most: this.miniMost() };
+      try { grip.setPointerCapture( ev.pointerId ); } catch ( e ) { /* the box's own moves */ }
+      box.classList.add( 'sizing' );
+    } );
+    grip.addEventListener( 'pointermove', ( ev ) => { if ( d && ev.pointerId === d.id ) { ev.stopPropagation(); show( size( ev ) ); } } );
+    const end = ( ev ) => {
+      if ( ! d || ev.pointerId !== d.id ) return;
+      const n = size( ev );
+      d = null;
+      box.classList.remove( 'sizing' );
+      try { localStorage.setItem( MINI_SIZE_KEY, String( n ) ); } catch ( e ) { /* this time only */ }
+      // drawn again at its new size
+      this.closeMini();
+      this.openMini();
+    };
+    grip.addEventListener( 'pointerup', end );
+    grip.addEventListener( 'pointercancel', end );
+    grip.addEventListener( 'keydown', ( ev ) => {
+      const k = ev.key === 'ArrowUp' || ev.key === 'ArrowLeft' ? 24 : ev.key === 'ArrowDown' || ev.key === 'ArrowRight' ? -24 : 0;
+      if ( ! k ) return;
+      ev.preventDefault();
+      const n = Math.max( MINI_MIN, Math.min( this.miniMost(), this.miniSize() + k ) );
+      try { localStorage.setItem( MINI_SIZE_KEY, String( n ) ); } catch ( e ) { /* this time only */ }
+      this.closeMini();
+      this.openMini().then( () => this.root?.querySelector( '#np-mini-grip' )?.focus( { preventScroll: true } ) );
+    } );
+  }
+  // full: the part alone over the page (the bar stays on top and waits); one finger turns it, two zoom
+  // and move; "Chụp vào trang" puts the angle she has on the page as a 3D picture (turned again there
+  // with Đổi góc nhìn), drawn on with the tool she had. Closing goes back to the corner or the split.
+  async openFull( from ) {
+    if ( this.closed || this.full || this.viewEdit || this.lmView || this.fullOpening || this.offModel ) return false;
+    if ( ! canTakeStill( this.app ) ) { notice( t( 'np_view_off' ), 4000 ); return false; }
+    this.closePopup();
+    if ( this.edit ) this.endEdit();
+    this.cancelShape();
+    this.unchoosePic();
+    this.fullOpening = true;
+    let mod = null;
+    try { mod = await import( './pic_view.js' ); } catch ( e ) { mod = null; }
+    this.fullOpening = false;
+    if ( ! mod || this.closed || this.full || this.viewEdit ) return false;
+    const meta = mod.partMeta( this.app, this.part.id );
+    if ( ! meta ) { notice( t( 'np_view_off' ), 4000 ); return false; }
+    this.fullFrom = from || ( this.split ? 'split' : 'mini' );
+    const f = this.full = { el: null, session: null, lease: null, meta, off: [] };
+    clearTimeout( this.miniT );
+    this.closeMini();
+    if ( this.split ) this.setSplit( false, true );
+    this.ink.flush();
+    const layer = f.el = el( 'div', 'np-full' );
+    layer.id = 'np-full';
+    layer.style.top = ( this.bar ? this.bar.offsetHeight : 0 ) + 'px';
+    const head = el( 'div', 'np-full-head' );
+    const words = el( 'div', 'np-full-words' );
+    words.append( el( 'span', 'np-full-title', nameOf( this.part.name ) ), el( 'span', 'np-full-hint', t( 'np_view_hint' ) ) );
+    const snap = button( 'np-full-snap' );
+    snap.id = 'np-full-snap';
+    snap.append( icon( 'camera', 20 ), el( 'span', null, t( 'np_full_snap' ) ) );
+    snap.addEventListener( 'click', () => this.snapFull() );
+    // 2026-12-17 (his ask: the floating 3D notes were hard to find): "Ghim ghi chú" in plain sight; a
+    // tap on the part then snaps the angle onto the page and a note pinned at that spot is typed
+    const pin = button( 'np-full-pin' );
+    pin.id = 'np-full-pin';
+    pin.setAttribute( 'aria-pressed', 'false' );
+    pin.append( icon( 'pin', 20 ), el( 'span', null, t( 'np_pin' ) ) );
+    pin.addEventListener( 'click', () => {
+      if ( ! f.session ) return;
+      f.session.pinning = ! f.session.pinning;
+      pin.setAttribute( 'aria-pressed', String( f.session.pinning ) );
+      words.lastChild.textContent = f.session.pinning ? t( 'np_pin_hint' ).replace( '{part}', nameOf( this.part.name ) ) : t( 'np_view_hint' );
+    } );
+    const shut = button( 'np-full-close', t( 'np_full_close' ) );
+    shut.id = 'np-full-close';
+    shut.append( icon( 'close', 20 ) );
+    shut.addEventListener( 'click', () => this.closeFull() );
+    head.append( this.modeSwitch( false ), words, pin, snap, shut );
+    const canvas = el( 'canvas', 'np-full-canvas' );
+    canvas.tabIndex = 0;
+    canvas.setAttribute( 'role', 'img' );
+    canvas.setAttribute( 'aria-label', t( 'np_full_label' ) );
+    layer.append( canvas, head );
+    for ( const n of [ 'pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel' ] ) layer.addEventListener( n, ( e ) => e.stopPropagation() );
+    this.root.append( layer );
+    this.root.classList.add( 'np-full-on' );
+    if ( this.bar ) this.bar.inert = true;
+    const r = canvas.getBoundingClientRect(), w = Math.max( 120, r.width ), h = Math.max( 120, r.height );
+    let session = null;
+    const opts = { pinPart: this.part.id, onPin: ( hit ) => {
+      if ( this.full !== f ) return;
+      if ( ! hit ) { notice( t( 'np_pin_miss' ).replace( '{part}', nameOf( this.part.name ) ), 3000 ); return; }
+      this.snapFull().then( ( pic ) => { if ( pic ) this.pinOn( pic, hit ); } );
+    } };
+    try { session = mod.openViewEdit( this.app, meta, canvas, w / h, { w, h }, Math.min( 900, Math.round( Math.max( w, h ) ) ), opts ); } catch ( e ) { session = null; }
+    if ( this.full !== f ) { if ( session ) session.close(); return false; }
+    if ( ! session ) { this.closeFull(); notice( t( 'np_view_off' ), 4000 ); return false; }
+    f.session = session;
+    f.lease = () => { if ( this.full === f ) this.closeFull(); };
+    this.app.viewLease = f.lease;
+    const key = ( e ) => { if ( this.full === f && e.key === 'Escape' ) { e.preventDefault(); e.stopImmediatePropagation(); this.closeFull(); } };
+    window.addEventListener( 'keydown', key, true );
+    f.off.push( () => window.removeEventListener( 'keydown', key, true ) );
+    this.syncModes();
+    try { canvas.focus( { preventScroll: true } ); } catch ( e ) { /* no focus */ }
+    return true;
+  }
+  // stay: the window is being laid out again (the mode it came from is not put back yet)
+  closeFull( stay = false ) {
+    const f = this.full;
+    if ( ! f ) return;
+    this.full = null;
+    if ( this.app.viewLease === f.lease ) this.app.viewLease = null;
+    if ( f.session ) { try { f.session.close(); } catch ( e ) { /* given back */ } }
+    for ( const x of f.off ) { try { x(); } catch ( e ) { /* gone */ } }
+    if ( f.el ) f.el.remove();
+    if ( this.root ) this.root.classList.remove( 'np-full-on' );
+    if ( this.bar ) this.bar.inert = false;
+    if ( stay || this.closed ) return;
+    if ( this.fullFrom === 'split' && this.canSplit() ) this.setSplit( true, true );
+    else { this.syncModes(); this.laterMini( 0 ); }
+    this.root?.focus( { preventScroll: true } );
+  }
+  async snapFull() {
+    const f = this.full;
+    if ( ! f || ! f.session || f.snapping ) return false;
+    f.snapping = true;
+    let shot = null;
+    try {
+      const c = f.session.still( PIC_LONG, PIC_RATIO );
+      if ( c ) { shot = canvasJpeg( c ); c.width = 1; c.height = 1; }
+      if ( shot ) shot.view = { ...f.meta, cam: f.session.cam };
+    } catch ( e ) { shot = null; }
+    f.snapping = false;
+    if ( ! shot ) { notice( t( 'np_pic_failed' ), 4000 ); return false; }
+    this.closeFull();
+    // the picture lands chosen (moved by a drag, its handle and Delete), as any new picture does
+    const ok = await this.addPicture( 'part', shot );
+    const pic = ok && this.picSel ? this.picSel.box : null;
+    return pic || ok;
   }
   rootOf( h ) {
     const all = this.boxAll;
@@ -2044,7 +2297,11 @@ class NotePage {
     if ( ! hit ) { notice( t( 'np_pin_miss' ).replace( '{part}', nameOf( this.part.name ) ), 3000 ); return; }
     const pic = ed.box;
     await this.endViewEdit( true, true );
-    if ( this.closed || ! pic.hlc || this.boxes.get( pic.hlc ) !== pic ) return;
+    this.pinOn( pic, hit );
+  }
+  // a note pinned at hit ({ p, n } on the part) of the 3D picture pic: its words beside the spot, typed at once
+  pinOn( pic, hit ) {
+    if ( this.closed || ! pic || ! pic.hlc || this.boxes.get( pic.hlc ) !== pic ) return;
     const meta = this.picView( pic ), sp = meta && camSpot( meta.cam, hit.p, hit.n );
     const size = TEXT_SIZES[ this.dev.text.size ] || TEXT_SIZES[ 1 ], top = pic.top ?? pic.y;
     const x = Math.round( pic.x + ( sp ? sp.x : 0.5 ) * pic.w + 14 ), y = Math.round( top + ( sp ? sp.y : 0.5 ) * pic.w * pic.pic.ar );
@@ -2092,8 +2349,36 @@ class NotePage {
     this.boxes.set( b.hlc, b );
     return b;
   }
+  // 2026-12-17 (his report: "I can no longer change the angle of the 3D images, delete or move them"):
+  // with the pen (the Pencil draws, a finger scrolls) a finger tap on a picture chooses it too: its
+  // handle, Delete and Đổi góc nhìn, without going to the text tool first
+  onFingerTap( x, y ) {
+    if ( this.closed || this.viewEdit || this.full || this.edit ) return;
+    if ( this.leafTap( x, y ) || this.ink.tool === 'text' ) return;
+    const h = this.boxAt( x, y ), b = h && this.boxes.get( h.id );
+    if ( b && b.pic ) this.choosePic( this.picSel && this.picSel.box === b ? null : b );
+    else if ( this.picSel ) this.unchoosePic();
+  }
+  // (his report: after scrolling away and back a 3D picture could not be chosen: the page in view was
+  // still the book's picture of it) a tap on the page before or after: that page opens where it lies,
+  // and a picture under the tap is chosen there
+  leafTap( x, y ) {
+    const sh = this.page.sheet;
+    if ( ! this.book || ( y >= 0 && y <= sh.h ) ) return false;
+    const dir = y < 0 ? 'prev' : 'next', L = this.book.leaf[ dir ];
+    if ( ! L || ! L.ready ) return false;
+    const v = this.ink.getView(), ax = v.ox + x * v.scale, ay = v.oy + y * v.scale;
+    this.book.turn( dir ).then( ( ok ) => setTimeout( () => {
+      const pg = openPage();
+      if ( ! ok || ! pg || pg.closed || pg === this ) return;
+      const w = pg.ink.getView(), h = pg.boxAt( ( ax - w.ox ) / w.scale, ( ay - w.oy ) / w.scale ), b = h && pg.boxes.get( h.id );
+      if ( b && b.pic ) pg.choosePic( b );
+    }, 250 ) );
+    return true;
+  }
   onTextTap( tap ) {
     if ( this.closed || this.textDown ) { this.textDown = false; return; } // this tap ended the typing in a box
+    if ( this.leafTap( tap.x, tap.y ) ) return;
     const b = tap.hit && this.boxes.get( tap.hit.id );
     if ( b && b.pic ) { this.choosePic( this.picSel && this.picSel.box === b ? null : b ); return; }
     if ( this.picSel ) { this.unchoosePic(); return; }
@@ -3248,18 +3533,13 @@ class NotePage {
     const menu = el( 'div', 'np-menu' );
     menu.id = 'np-add-menu';
     menu.setAttribute( 'role', 'menu' );
-    // brief 12 item 9: the part as the 3D view shows it now (at most PIC_PER_PAGE a page)
+    // 2026-12-17 (his ask): "Picture of this part" and "Picture of the 3D view" are one: the part's
+    // light 3D over the page, turned as she likes, and "Chụp vào trang" puts that angle on the page
     if ( this.canAddPic() ) {
       const full = this.picCount() >= PIC_PER_PAGE;
-      const pr = this.menuRow( menu, full ? 'np_pic_full' : 'add_pic', 'image', () => { if ( ! full ) this.addPicture(); } );
-      pr.id = 'np-add-pic';
+      const pr = this.menuRow( menu, full ? 'np_pic_full' : 'add_3d', 'cube', () => { if ( ! full ) this.openFull(); } );
+      pr.id = 'np-add-3d';
       if ( full ) pr.setAttribute( 'aria-disabled', 'true' );
-    }
-    if ( this.canAddView() ) {
-      const full = this.picCount() >= PIC_PER_PAGE;
-      const vr = this.menuRow( menu, full ? 'np_pic_full' : 'add_view_pic', 'view', () => { if ( ! full ) this.addPicture( 'view' ); } );
-      vr.id = 'np-add-view';
-      if ( full ) vr.setAttribute( 'aria-disabled', 'true' );
     }
     if ( this.canAddPhoto() ) {
       const full = this.picCount() >= PIC_PER_PAGE;
@@ -3512,7 +3792,10 @@ class NotePage {
     this.o.onClose?.( { pageId: this.page.id, stored: this.stored, thumb, handoff: !! this.handoff } );
   }
   teardown() {
-    this.closeMini();
+    if ( ! ( this.handoff && ! this.split && this.passMini() ) ) this.closeMini();
+    this.closeFull( true );
+    document.getElementById( 'np-modes-split' )?.remove();
+    if ( this.app.partLock === this.part.id ) this.app.partLock = null;
     clearTimeout( this.miniT );
     if ( this.split ) { this.split = false; document.documentElement.classList.remove( 'np-split' ); if ( this.root && ! this.handoff ) $( 'app' ).append( this.root ); }
     if ( this.viewEdit ) this.endViewEdit( false, true );

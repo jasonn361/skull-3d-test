@@ -264,6 +264,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   const later = [ 120, 400, 900, 1600 ].map( ( ms ) => setTimeout( () => { if ( ! closed ) ask(); }, ms ) );
   return {
     get frames() { return frames; },
+    get closed() { return closed; },
     get cam() { return camNow(); },
     get pinning() { return pinning; },
     set pinning( on ) { pinning = !! on; canvas.classList.toggle( 'pinning', pinning ); },

@@ -289,6 +289,9 @@ button.np-go { cursor: pointer; }
 .np-go-band.ready .np-go-sub { color: var(--np-go-ring); font-weight: 600; }
 .np-go-end { padding: 6px 6px 6px 18px; gap: 12px; }
 .np-go-endword { font-size: 14px; color: var(--muted); }
+.np-go-end.first { background: none; border: 0; box-shadow: none; }
+.np-go-first { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.np-go-first .nb-join-head { font-size: 16px; }
 .np-go-new { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; background: var(--hover); font-size: 14px; font-weight: 600; }
 .np-go-prev .np-go-end { padding-right: 18px; }
 @media (hover: hover) { button.np-go:hover { border-color: var(--muted); } .np-go-new:hover { background: var(--line); } }
@@ -570,7 +573,7 @@ textarea.np-box.np-pin { z-index: 5; }
 .np-view-canvas.pinning { cursor: crosshair; }
 
 /* 2026-12-16 (his ask): the model beside the notes: a small live model in the corner, or split screen */
-#np-mini { position: absolute; right: calc(var(--safe-r) + 64px); bottom: calc(var(--safe-b, 0px) + 16px); z-index: 6; width: 184px; border-radius: 16px; overflow: hidden;
+#np-mini, .np-mini-old { position: absolute; right: calc(var(--safe-r) + 64px); bottom: calc(var(--safe-b, 0px) + 16px); z-index: 6; width: 184px; border-radius: 16px; overflow: hidden;
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0,0,0,.28); }
 .np-mini-canvas { display: block; width: 184px; height: 184px; touch-action: none; cursor: grab; background: #e3e8ef; }
 .np-mini-row { display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 10px; }
@@ -579,6 +582,33 @@ textarea.np-box.np-pin { z-index: 5; }
 .np-mini-btn:hover { background: var(--hover); }
 #np-mini-pill { position: absolute; right: calc(var(--safe-r) + 64px); bottom: calc(var(--safe-b, 0px) + 16px); z-index: 6; display: flex; align-items: center; gap: 6px;
   padding: 10px 14px; border-radius: 22px; background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.22); font-weight: 650; }
+/* 2026-12-17 (his ask): the corner model resized from its top left grip; one switch for mini, split, full */
+.np-mini-old { z-index: 7; pointer-events: none; transition: opacity .24s ease; }
+.np-mini-old.gone { opacity: 0; }
+#np-mini.sizing { box-shadow: 0 0 0 3px var(--hl), 0 6px 22px rgba(0,0,0,.28); }
+.np-mini-grip { position: absolute; left: 0; top: 0; width: 40px; height: 40px; z-index: 1; cursor: nwse-resize; touch-action: none; }
+.np-mini-grip::before { content: ""; position: absolute; left: 7px; top: 7px; width: 14px; height: 14px; border-left: 3px solid #4a5568; border-top: 3px solid #4a5568; border-top-left-radius: 6px; opacity: .8; }
+.np-mini-grip:focus-visible { outline: 2px solid var(--hl); outline-offset: -2px; border-radius: 12px; }
+.np-mini-row { justify-content: space-between; padding: 4px; }
+.np-modes { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: var(--hover); }
+.np-mode { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.np-mode[aria-pressed="true"] { background: var(--hl); color: #fff; }
+@media (hover: hover) { .np-mode:not([aria-pressed="true"]):hover { background: var(--panel-solid); } }
+#np-modes-split { position: fixed; z-index: 40; left: calc(var(--safe-l, 0px) + 12px); bottom: calc(var(--safe-b, 0px) + 12px); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+html.np-split #parts-tab { visibility: hidden; }
+#np-full { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: #e3e8ef; }
+.np-full-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.np-full-head { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px; border-radius: 16px;
+  background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+.np-full-words { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.np-full-title { font-size: 15px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-full-hint { font-size: 12.5px; color: var(--muted); }
+.np-full-snap { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 650; background: var(--hl); color: #fff; }
+@media (hover: hover) { .np-full-snap:hover { background: #1f56c4; } }
+.np-full-pin { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 650; border: 1.5px solid var(--hl); color: var(--hl-ink); }
+.np-full-pin[aria-pressed="true"] { background: var(--hl); color: #fff; }
+.np-full-close { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 0; }
+@media (hover: hover) { .np-full-close:hover { background: var(--hover); } }
 html.np-split #app { right: 50%; }
 html.np-split #note-page { position: fixed; left: 50%; top: 0; right: 0; bottom: 0; border-left: 2px solid var(--line); box-shadow: -6px 0 20px rgba(0,0,0,.25); }
 html.np-split #notice { left: 0; right: 50%; }
@@ -593,3 +623,6 @@ html.np-split .np-sep { margin: 0 1px; } html.np-split .np-quick { width: 30px; 
 html.np-split #card { width: 270px; }
 html.np-split #title, html.np-split .app-title { display: none; }
 html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap; } html.np-split #card-tabs button { flex: 1 1 40%; font-size: 14px; }
+/* the full view's head: switch, name and close on top; Pin and Snapshot share a second row when narrow */
+.np-full-head > .np-modes { order: 1; } .np-full-words { order: 2; } .np-full-close { order: 3; } .np-full-pin { order: 4; } .np-full-snap { order: 5; }
+@media (max-width: 1000px) { .np-full-pin, .np-full-snap { flex: 1 1 40%; justify-content: center; } }
