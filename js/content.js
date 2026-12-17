@@ -214,7 +214,7 @@ export async function loadSectionContent( section ) {
 // stored row a -> b is filed under both ends and under each end's parents (a landmark's bone, a
 // bone's group), so it shows on both cards. A row lifted from a fact takes the fact's text and
 // status; only cross-checked rows are ever listed (disputed ones are hidden, brief 57).
-export const RELATION_GROUPS = [ 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'spaces', 'clinical' ];
+export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'spaces', 'clinical' ];
 // (a place on the body surface, "Sờ trên cơ thể", is listed with the clinical rows: it is applied anatomy)
 const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments', muscle: 'muscles', nerve: 'nerves',
   vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
@@ -384,7 +384,8 @@ export class RelationIndex {
       if ( ! onA && ! onB ) continue;
       const own = rel[ side ], other = rel[ side === 'a' ? 'b' : 'a' ];
       const layer = this.entities.get( other ).layer;
-      const group = GROUP_OF_LAYER[ layer ];
+      // a muscle's own card lists the bone places it is attached to as its attachments, not as "joints"
+      const group = layer === 'bone' && this.entities.get( id )?.layer === 'muscle' ? 'attachments' : GROUP_OF_LAYER[ layer ];
       if ( ! group ) continue;
       // a place is a landmark of this card; a member of a group card is a place too; a set's
       // place is its member on this bone

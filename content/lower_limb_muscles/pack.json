@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "lower_limb_muscles",
+ "section": "lower_limb_muscles",
+ "label": {
+  "vi": "Cơ chi dưới",
+  "en": "Muscles of the lower limb"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/lower_limb_muscles/manifest.json",
+  "landmarks": "models/lower_limb_muscles/landmarks.json",
+  "regions": "models/lower_limb_muscles/landmark_regions.json"
+ },
+ "vi_draft": true
+}

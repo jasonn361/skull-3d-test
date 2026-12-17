@@ -202,6 +202,8 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   if ( region.spread ) options.spreadUrl = `content/${ id }_spread.json`;
   if ( region.landmarks ) options.landmarksUrl = `models/${ id }/landmarks.json`;
   if ( region.named_lines ) options.namedLinesUrl = `models/${ id }/named_lines.json`;
+  // inner lines baked from the detailed model (tools/baked_lines/bake.py), the same on every level
+  if ( region.baked_lines ) options.bakedLinesUrl = `models/${ id }/baked_lines.json`;
   options.features = [ ...( region.features || [] ) ];
   options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
   options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
@@ -229,12 +231,14 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   return section;
 }
 
+// (2026-12-17, soft tissue: a member may also be a region with status "member": shown only inside a view, never in
+// the picker; the leg's muscles inside "Chi dưới + cơ")
 // Brief 64: a region made of other ready regions (registry "members": the trunk view = the spine and the
 // ribcage). Every file address is the list of its members' addresses (js/joined.js joins them in the page);
 // its own is only its ghost (ghost_model: the neighbours of the whole, so nothing is drawn twice). Its
 // features, cases, view and review come from its own registry entry, as any region's.
 function joinedSection( region, regions ) {
-  const members = region.members.map( ( id ) => regions.find( ( r ) => r.id === id && r.status === 'ready' && ! r.members ) )
+  const members = region.members.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
     .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
   const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
   const options = { members };
@@ -245,6 +249,8 @@ function joinedSection( region, regions ) {
   // its own parts tree where the members' trees would show a shared bone twice
   const lines = members.filter( ( s ) => s.namedLinesUrl ).map( ( s ) => s.namedLinesUrl );
   if ( lines.length ) options.namedLinesUrl = lines.length > 1 ? lines : lines[ 0 ];
+  const baked = members.filter( ( s ) => s.bakedLinesUrl ).map( ( s ) => s.bakedLinesUrl );
+  if ( baked.length ) options.bakedLinesUrl = baked.length > 1 ? baked : baked[ 0 ];
   const strings = members.find( ( s ) => s.modelStrings )?.modelStrings;
   if ( strings ) options.modelStrings = strings;
   if ( region.tree ) options.treeUrl = region.tree;

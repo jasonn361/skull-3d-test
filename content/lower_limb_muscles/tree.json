@@ -1,0 +1,229 @@
+{
+ "version": 2,
+ "section": {
+  "id": "lower_limb_muscles"
+ },
+ "label": {
+  "vi": "Cơ chi dưới",
+  "en": "Muscles of the lower limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "m_hip",
+   "label": {
+    "vi": "Hông và mông",
+    "en": "Hip and gluteal region"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_gluteal",
+       "label": {
+        "vi": "Các cơ vùng mông",
+        "en": "Gluteal muscles"
+       },
+       "children": [
+        "muscle.gluteus_maximus",
+        "muscle.gluteus_medius",
+        "muscle.gluteus_minimus",
+        "muscle.tensor_fasciae_latae",
+        "muscle.piriformis",
+        "muscle.superior_gemellus",
+        "muscle.obturator_internus",
+        "muscle.inferior_gemellus",
+        "muscle.quadratus_femoris"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_iliopsoas",
+       "label": {
+        "vi": "Cơ thắt lưng chậu",
+        "en": "Iliopsoas"
+       },
+       "children": [
+        "muscle.psoas_major",
+        "muscle.iliacus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "m_thigh",
+   "label": {
+    "vi": "Đùi",
+    "en": "Thigh"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_thigh_ant",
+       "label": {
+        "vi": "Các cơ vùng đùi trước",
+        "en": "Muscles of the anterior thigh"
+       },
+       "children": [
+        "muscle.sartorius",
+        "muscle.rectus_femoris",
+        "muscle.vastus_lateralis",
+        "muscle.vastus_intermedius",
+        "muscle.vastus_medialis"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_thigh_med",
+       "label": {
+        "vi": "Các cơ khu đùi trong",
+        "en": "Muscles of the medial thigh"
+       },
+       "children": [
+        "muscle.pectineus",
+        "muscle.adductor_longus",
+        "muscle.adductor_brevis",
+        "muscle.adductor_magnus",
+        "muscle.gracilis",
+        "muscle.obturator_externus"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_thigh_post",
+       "label": {
+        "vi": "Các cơ vùng đùi sau",
+        "en": "Muscles of the posterior thigh"
+       },
+       "children": [
+        "muscle.biceps_femoris",
+        "muscle.short_head_of_biceps_femoris",
+        "muscle.semitendinosus",
+        "muscle.semimembranosus"
+       ]
+      },
+      "muscle.iliotibial_tract"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "m_leg",
+   "label": {
+    "vi": "Cẳng chân",
+    "en": "Leg"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_leg_ant",
+       "label": {
+        "vi": "Các cơ khu cẳng chân trước",
+        "en": "Muscles of the anterior leg"
+       },
+       "children": [
+        "muscle.tibialis_anterior",
+        "muscle.extensor_hallucis_longus",
+        "muscle.extensor_digitorum_longus",
+        "muscle.fibularis_tertius"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_leg_lat",
+       "label": {
+        "vi": "Các cơ khu cẳng chân ngoài",
+        "en": "Muscles of the lateral leg"
+       },
+       "children": [
+        "muscle.fibularis_longus",
+        "muscle.fibularis_brevis"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_leg_post",
+       "label": {
+        "vi": "Các cơ vùng cẳng chân sau",
+        "en": "Muscles of the posterior leg"
+       },
+       "children": [
+        "muscle.gastrocnemius",
+        "muscle.soleus",
+        "muscle.plantaris",
+        "muscle.calcaneal_tendon",
+        "muscle.popliteus",
+        "muscle.tibialis_posterior",
+        "muscle.flexor_digitorum_longus",
+        "muscle.flexor_hallucis_longus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "m_foot",
+   "label": {
+    "vi": "Bàn chân",
+    "en": "Foot"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_dorsum",
+       "label": {
+        "vi": "Các cơ mu chân",
+        "en": "Muscles of the dorsum of the foot"
+       },
+       "children": [
+        "muscle.extensor_digitorum_brevis",
+        "muscle.extensor_hallucis_brevis"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_sole",
+       "label": {
+        "vi": "Các cơ gan chân",
+        "en": "Muscles of the sole of the foot"
+       },
+       "children": [
+        "muscle.abductor_hallucis",
+        "muscle.flexor_digitorum_brevis",
+        "muscle.abductor_digiti_minimi",
+        "muscle.quadratus_plantae",
+        "muscle.lumbricals",
+        "muscle.flexor_hallucis_brevis",
+        "muscle.adductor_hallucis",
+        "muscle.flexor_digiti_minimi_brevis",
+        "muscle.plantar_interossei",
+        "muscle.dorsal_interossei"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

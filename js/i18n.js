@@ -82,6 +82,9 @@ const SECTION_TEXT = {
   // the leg + pelvis view (2026-12-17, tools/leg_pelvis_view: the pelvis and the lower limb together, like the trunk view)
   section_leg_pelvis_view: {"vi": "Chi dưới + khung chậu", "en": "Lower limb + pelvis"},
   section_leg_pelvis_view_short: {"vi": "Chi dưới + chậu", "en": "Leg + pelvis"},
+  // the leg with its muscles (soft tissue, 2026-12-17, tools/muscles)
+  section_leg_muscles_view: {"vi": "Chi dưới + cơ", "en": "Lower limb + muscles"},
+  section_leg_muscles_view_short: {"vi": "Chi dưới + cơ", "en": "Leg + muscles"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
@@ -107,7 +110,7 @@ const SECTION_TEXT = {
   show_all_landmarks: {"vi": "Hiện lại mọi mốc", "en": "Show all landmarks"},
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
-  aka: {"vi": "còn gọi", "en": "also called"},
+  aka: {"vi": "Còn gọi", "en": "Also called"},
   tooth_universal: {"vi": "Ký hiệu răng (Universal)", "en": "Tooth number (Universal)"},
   tooth_palmer: {"vi": "Ký hiệu răng (Palmer)", "en": "Tooth number (Palmer)"},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},
@@ -382,6 +385,8 @@ const SECTION_TEXT = {
   // the new-version banner (2026-12-15, his ask): the vi texts are drafts for the Vietnamese reader (brief 13)
   update_new: {"vi": "Có phiên bản mới", "en": "A new version is available"},
   update_reload: {"vi": "Tải lại", "en": "Reload"},
+  // the release number at the foot of the Display menu (2026-12-17, "Lets do versioning please")
+  app_version: {"vi": "Phiên bản {v}", "en": "Version {v}"},
   // the install tip with pictures (2026-12-15, his ask): the vi text is a draft for the Vietnamese reader (brief 13)
   // itip_title, guide_recommend: vi is a DRAFT for brief 13 (owner ask 2026-12-16: recommend the Home Screen app so notes are not lost)
   itip_title: {"vi": "Nên cài ứng dụng vào Màn hình chính để không bị mất ghi chú:", "en": "Recommended: add the app to your Home Screen so you don’t lose your notes:"},
@@ -424,6 +429,7 @@ const SECTION_TEXT = {
   guide_back: {"vi": "← Quay lại mô hình", "en": "← Back to the model"},
   // Relations tab ("Liên quan"): the Vietnamese labels are the approved mockup's, copied by script
   tab_relations: {"vi": "Liên quan", "en": "Relations"},
+  rel_group_attachments: {"vi": "Chỗ bám", "en": "Attachments"},
   rel_group_joints: {"vi": "Khớp và xương kề bên", "en": "Joints and neighbouring bones"},
   rel_group_ligaments: {"vi": "Dây chằng", "en": "Ligaments"},
   rel_group_muscles: {"vi": "Cơ bám", "en": "Muscles attached"},

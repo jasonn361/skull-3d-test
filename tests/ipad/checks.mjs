@@ -330,6 +330,9 @@ export const CHECKS = [
           t.ok( has, lang + ': the Teeth row links to ' + id );
           if ( ! has ) continue;
           await link.tap(); await p.waitForTimeout( 2500 );
+          // the names come back once the flight ends and the covered test has run again (a slow
+          // cloud frame rate can leave them hidden at 2.5 s: seen 2026-12-17 on main)
+          await p.waitForFunction( async () => { const m = await window.skullApp.dentalReady; return ! window.skullApp.viewer.tween && m.labels.some( ( l ) => ! l.el.hidden ); }, null, { timeout: 8000, polling: 250 } ).catch( () => {} );
           const r = await p.evaluate( async () => {
             const m = await window.skullApp.dentalReady, v = window.skullApp.viewer;
             return { card: m.cardId, objects: m.objects.length, labels: m.labels.length, shown: m.labels.filter( ( l ) => ! l.el.hidden ).map( ( l ) => l.el.textContent ),
@@ -473,7 +476,9 @@ export const CHECKS = [
             const r = await p.evaluate( () => {
               const regs = ( window.__skull?.registry?.regions || [] ).filter( ( x ) => x.status === 'ready' );
               const listed = new Set( [ ...document.querySelectorAll( '#scope-regions [data-region]' ) ].map( ( li ) => li.dataset.region ) );
-              const missing = regs.filter( ( x ) => ! listed.has( x.id ) && ! ( x.members || [] ).length || ( x.members || [] ).some( ( m ) => ! listed.has( m ) ) ).map( ( x ) => x.id );
+              // (a member with status "member", the leg's muscles inside "Chi dưới + cơ", is no region of its own and has no questions yet)
+              const own = new Set( regs.map( ( x ) => x.id ) );
+              const missing = regs.filter( ( x ) => ! listed.has( x.id ) && ! ( x.members || [] ).length || ( x.members || [] ).some( ( m ) => own.has( m ) && ! listed.has( m ) ) ).map( ( x ) => x.id );
               return { missing, n: listed.size };
             } );
             t.ok( r.n > 0 && ! r.missing.length, id + ' ' + lang + ': All regions lists every region of the picker (' + r.n + ' listed)', r.missing.join( ', ' ) );
@@ -580,13 +585,19 @@ export const CHECKS = [
           // every part, from the region's usual view and from the front: nothing left inside
           // anything else (the plans only, no drawing; 2026-12-17: the vomer was left in the
           // sphenoid with tooth 23 or 13 selected, seen from the skull's usual view)
-          const W = v._world(), clash = [];
-          const keep = W.eye, eyes = [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ];
-          for ( const e of eyes ) {
-            W.look( e );
-            for ( const k of all ) { const P = W.planned( k ); if ( P?.left?.length ) clash.push( k + ' [' + e.map( ( x ) => x.toFixed( 1 ) ).join() + ']: ' + P.left.map( ( x ) => x.join( '+' ) ).join( ', ' ) ); }
+          // (soft tissue, 2026-12-17: a view with muscles spreads one kind at a time, the bones or the muscles, and
+          // the other kind is not drawn meanwhile; so each kind is its own world here)
+          const clash = [];
+          const kinds = v._spreadKinds && v._spreadKinds.size > 1 ? [ ...v._spreadKinds ] : [ null ];
+          for ( const kind of kinds ) {
+            const W = v._world( kind );
+            const keep = W.eye, eyes = [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ];
+            for ( const e of eyes ) {
+              W.look( e );
+              for ( const k of all ) { if ( ! W.parts.has( k ) ) continue; const P = W.planned( k ); if ( P?.left?.length ) clash.push( k + ' [' + e.map( ( x ) => x.toFixed( 1 ) ).join() + ']: ' + P.left.map( ( x ) => x.join( '+' ) ).join( ', ' ) ); }
+            }
+            if ( keep ) W.look( keep );
           }
-          if ( keep ) W.look( keep );
           return { list: out, parts: all.length, clash };
         } );
         t.ok( ! r.clash.length, id + ': no part left inside another, for any selected part, from the usual view and the front (' + r.clash.length + ')', r.clash.slice( 0, 6 ).join( '; ' ) );

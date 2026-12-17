@@ -61,7 +61,7 @@ export async function runCases( app, { check, stage, out } ) {
       live( app.version );
       await u.check();
       test( 'the same version shows nothing', u.banner.hidden );
-      live( '9999-01-01.1' );
+      live( '99.0.0' );
       await u.check();
       const text = () => u.banner.querySelector( '.ub-text' )?.textContent;
       const go = () => u.banner.querySelector( '.ub-go' )?.textContent;
@@ -79,10 +79,21 @@ export async function runCases( app, { check, stage, out } ) {
       u.banner.querySelector( '.ub-x' ).click();
       await u.check();
       test( 'closed: it stays closed for the same version', u.banner.hidden );
-      live( '9999-01-01.2' );
+      live( '99.0.1' );
       await u.check();
       test( 'a still newer version brings it back', visible( u.banner ) );
       u.banner.querySelector( '.ub-x' ).click();
+      // release numbers (VERSIONING.md, 2026-12-17): MAJOR.MINOR.PATCH, newer than every old date stamp; the
+      // old-style stamp still written into index.html is newer than every old build's, so those builds update
+      const { isNewer, versionOf } = await import( './update_check.js' );
+      test( 'release numbers compare as numbers', isNewer( '9.0.10', '9.0.9' ) && isNewer( '10.0.0', '9.12.3' ) && isNewer( 'v9.1.0', '9.0.5' ) && ! isNewer( '9.0.0', '9.0.0' ) && ! isNewer( '9.0.0', '9.0.1' ) );
+      test( 'a release number is newer than any old stamp', isNewer( '9.0.0', '2026-12-08.999' ) && ! isNewer( '2026-12-08.999', '9.0.0' ) );
+      const legacy = document.querySelector( 'meta[name="skull-version"]' )?.content;
+      test( 'the old-style stamp still updates builds before 9.0.0', isNewer( legacy, '2026-12-08.999' ), { legacy } );
+      test( 'the page names its release number', app.version === document.querySelector( 'meta[name="app-version"]' )?.content && /^\d+\.\d+\.\d+$/.test( app.version )
+        && versionOf( '<meta name="skull-version" content="2026-12-09.1"><meta name="app-version" content="9.2.0">' ) === '9.2.0', { v: app.version } );
+      const mv = $( 'menu-version' );
+      test( 'the Display menu shows the release number in the chosen language', !! mv && mv.textContent === textIn( 'app_version', 'en' ).replace( '{v}', app.version ), { t: mv?.textContent } );
       await setTo( 'vi' );
     }
     window.fetch = realFetch;
