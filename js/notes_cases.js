@@ -38,7 +38,7 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   + 'save_file load_file '
   // the second pass: the one-row bar, tape, label page, lasso, shapes
   + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
-  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_hide np_mini_size np_mode np_mode_mini np_mode_split np_mode_full np_full_label np_full_snap np_full_close np_lock add_3d np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
+  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_hide np_mini_size np_mode np_mode_mini np_mode_split np_mode_full np_full_label np_full_snap np_full_close np_lock add_3d np_lm np_lm_off np_lm_core np_lm_all np_view3d np_view3d_tip np_view3d_off np_drop_new np_drop_done np_drop_failed group_notes group_notes_open group_notes_new group_notes_hint np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
   + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide label_next label_core label_more fig_front fig_back fig_lat fig_med fig_above fig_below share_more pencil_found_short '
   // the text box (the Chữ tool)
   + 'tool_text text_box text_placeholder text_size text_small text_medium text_large text_deleted text_clash text_clash_hint' ).split( ' ' );
@@ -103,7 +103,7 @@ export async function runCases( app, { check, stage, out } ) {
   // the corner model (2026-12-16) borrows the 3D view while a page is open: the cases about the 3D
   // view run without it, and it has cases of its own at the end
   let miniWas = null;
-  try { miniWas = localStorage.getItem( 'skull.notes.mini' ); localStorage.setItem( 'skull.notes.mini', '0' ); } catch ( e ) { /* no storage */ }
+  try { miniWas = localStorage.getItem( 'skull.notes.view3d' ); localStorage.setItem( 'skull.notes.view3d', 'off' ); } catch ( e ) { /* no storage */ }
   try {
     // ---- texts and the page's parts ----
     const missing = KEYS.filter( ( k ) => ! textIn( k, 'vi' ) || ! textIn( k, 'en' ) );
@@ -158,7 +158,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'a note page opens over the whole app', !! page && openPage() === page && !! $( 'note-page' ) && document.documentElement.classList.contains( 'np-open' ) );
     test( 'the 3D view is hidden while the page is open: only the two drawing canvases show', $( 'view' ).hidden === true && canvases().sort().join() === 'np-ink,np-live', canvases() );
     test( 'the new page is stored as it opens and can be shared', page && page.stored === true && $( 'np-share' ).disabled === false && notes.list().pages.length === before + 1 );
-    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ].filter( ( b ) => ! [ 'finger', 'split' ].includes( b.dataset.tool ) ); // (the two switches are not tools)
+    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ].filter( ( b ) => ! [ 'finger', 'split', 'view3d' ].includes( b.dataset.tool ) ); // (the two switches are not tools)
     test( 'the tools: pen, highlighter, eraser, select, tape, text, add, undo, redo; each at least 44 px',
       tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,text,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
     const bar = $( 'np-bar' ).getBoundingClientRect();
@@ -434,7 +434,7 @@ export async function runCases( app, { check, stage, out } ) {
       test( 'without the hold the stroke stays as she drew it', st.all[ st.all.length - 1 ].n > 2, st.all[ st.all.length - 1 ].n );
       press( '[data-tool="add"]' );
       const addRows = [ ...$( 'np-add-menu' ).querySelectorAll( '[data-shape]' ) ].map( ( b ) => b.dataset.shape );
-      test( 'Add holds the label line, four shapes and New page', addRows.join() === 'leader,line,arrow,ellipse,box' && !! $( 'np-add-menu' ).querySelector( '[data-row="np_new"]' ), addRows );
+      test( 'Add holds the label line and four shapes; New page is on the bar only', addRows.join() === 'leader,line,arrow,ellipse,box' && ! $( 'np-add-menu' ).querySelector( '[data-row="np_new"]' ), addRows );
       $( 'np-add-menu' ).querySelector( '[data-shape="box"]' ).click();
       test( 'a chosen shape waits in the pill, with Cancel', ! $( 'np-add-menu' ) && pg.shape === 'box' && !! $( 'np-shape-cancel' ) && pg.pill.textContent.indexOf( t( 'shape_box' ) ) >= 0 );
       draw( pg, seg( [ 420, 760 ], [ 620, 880 ], 6 ) );
@@ -665,10 +665,10 @@ export async function runCases( app, { check, stage, out } ) {
         const pics = () => [ ...pg.boxes.values() ].filter( ( b ) => b.pic );
         const n0 = pg.boxes.size;
         pg.b.add.click();
-        const row = $( 'np-add-3d' );
-        // 2026-12-17 (his ask): one 3D entry (the part's light 3D, snapped onto the page) and the photo
+        // 2026-12-17 (his ask): no 3D entry in Thêm (the bar's 3D button and its camera); the photo stays
+        const row = { click: () => { pg.closePopup(); pg.setMode( 'full' ); } };
         const rp = $( 'np-add-photo' );
-        test( 'Thêm offers "3D model of this part" first and "Take or choose a photo", 44 px tall; no separate part or view picture', !! row && row.textContent.indexOf( t( 'add_3d' ) ) >= 0 && row.offsetHeight >= 44 && row.getAttribute( 'aria-disabled' ) !== 'true'
+        test( 'Thêm offers "Take or choose a photo", 44 px tall; no 3D, part or view picture there', ! $( 'np-add-3d' )
           && !! rp && rp.textContent.indexOf( t( 'add_photo' ) ) >= 0 && rp.offsetHeight >= 44 && ! $( 'np-add-pic' ) && ! $( 'np-add-view' ) );
         const vp = viewPicture( app, pg.viewSize );
         test( 'a picture of the 3D view is a JPEG within the size limit', !! vp && vp.jpeg[ 0 ] === 0xFF && vp.jpeg[ 1 ] === 0xD8 && vp.jpeg.length <= PIC_MAX_BYTES && vp.w > 24 && vp.h > 24, vp && { w: vp.w, h: vp.h, bytes: vp.jpeg.length } );
@@ -1401,6 +1401,8 @@ export async function runCases( app, { check, stage, out } ) {
           const mid = { sel: viewer.selected, head: headNow() };
           up();
           pg = await ready( await opened( pb1 ) );
+          // (2026-12-17: it follows once the scroll is at rest, so a fast scroll does not stop for it)
+          await until( () => viewer.selected === P2, 4000 );
           test( 'scrolled into the next part the head names it at once, but the 3D view behind chooses it only when she lets go there',
             mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { mid, sel: viewer.selected, tab: card.active } );
         }
@@ -1704,7 +1706,7 @@ export async function runCases( app, { check, stage, out } ) {
     }
     // ---- 2026-12-16 (his ask): the part's small live model in the page's corner ----
     {
-      try { localStorage.setItem( 'skull.notes.mini', '1' ); } catch ( e ) { /* no storage */ }
+      try { localStorage.setItem( 'skull.notes.view3d', 'mini' ); } catch ( e ) { /* no storage */ }
       if ( openPage() ) await openPage().close();
       await show( partA );
       const mp = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
@@ -1714,6 +1716,7 @@ export async function runCases( app, { check, stage, out } ) {
       const shot = takeStill( app );
       test( 'a still taken while it runs takes the 3D view back first (the corner model goes, comes back later)', !! shot && ! mp.mini && viewer.suspended === false );
       await mp.close();
+      try { localStorage.setItem( 'skull.notes.view3d', 'off' ); } catch ( e ) { /* no storage */ }
       test( 'the page closed: the 3D view is its own again', ! $( 'np-mini' ) && viewer.suspended === false && ! app.viewLease );
       await until( () => ! feature.holdsUnsaved( () => {} ) && notes.status().kept === 0, 5000 ); // its thumbnail written
     }
@@ -1759,7 +1762,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'the cases ran to their end', false, String( error && error.stack || error ).slice( 0, 500 ) );
   } finally {
     // the page as it was found
-    try { if ( miniWas === null ) localStorage.removeItem( 'skull.notes.mini' ); else localStorage.setItem( 'skull.notes.mini', miniWas ); } catch ( e ) { /* no storage */ }
+    try { if ( miniWas === null ) localStorage.removeItem( 'skull.notes.view3d' ); else localStorage.setItem( 'skull.notes.view3d', miniWas ); } catch ( e ) { /* no storage */ }
     try { const p = openPage(); if ( p ) await p.close(); } catch ( e ) { /* closed */ }
     feature.closeBgMenu();
     feature.closeMyNotes();

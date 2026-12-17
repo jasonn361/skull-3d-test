@@ -19,18 +19,21 @@ const DEG = Math.PI / 180;
 // width over its height. Returns the session, or null when the 3D view cannot draw now.
 // 2026-12-16 (his ask: the model beside the notes): a view of one part alone, from the way the 3D
 // view looks at it now, the part filling the frame (the small model in a note page's corner)
-export function partMeta( app, partId ) {
-  const v = app.viewer, part = v && v.parts.get( partId );
-  if ( ! part || ! part.mesh ) return null;
-  const box = new THREE.Box3().setFromObject( part.mesh ), sphere = box.getBoundingSphere( new THREE.Sphere() );
+// ids: a part, or the parts of a preset group (2026-12-17): shown together, alone, round all of them
+export function partMeta( app, ids ) {
+  const v = app.viewer, list = ( Array.isArray( ids ) ? ids : [ ids ] ).filter( ( id ) => v && v.parts.get( id )?.mesh );
+  if ( ! list.length ) return null;
+  const box = new THREE.Box3();
+  for ( const id of list ) box.expandByObject( v.parts.get( id ).mesh );
+  const sphere = box.getBoundingSphere( new THREE.Sphere() );
   if ( ! isFinite( sphere.radius ) || sphere.radius <= 0 ) return null;
   const cam = v.camera, dir = cam.position.clone().sub( v.controls.target ).normalize();
   const fov = 30, dist = sphere.radius / Math.sin( fov * DEG / 2 ) * 1.08;
   const p = sphere.center.clone().add( dir.multiplyScalar( dist ) );
   const cv = currentView( app );
   const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
-  return { v: 1, kind: 'part', section: app.section.id, part: partId, selected: cv.selected || null, hidden: cv.hidden || [],
-    apart: { on: !! ( cv.apart && cv.apart.on ), id: ( cv.apart && cv.apart.id ) || null }, look: cv.look || null, solo: partId, keep: true,
+  return { v: 1, kind: 'part', section: app.section.id, part: list[ 0 ], selected: cv.selected || null, hidden: cv.hidden || [],
+    apart: { on: !! ( cv.apart && cv.apart.on ), id: ( cv.apart && cv.apart.id ) || null }, look: cv.look || null, solo: list[ 0 ], ...( list.length > 1 ? { soloParts: list } : {} ), keep: true,
     cam: { p: r5( p ), t: r5( sphere.center ), up: r5( cam.up ), fov, aspect: 1 } };
 }
 // opts (2026-12-16, notes pinned in 3D): onFrame( cam ) after each frame (the page moves its pins);
@@ -72,12 +75,14 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   let soloWas = null;
   if ( meta.solo && v.parts.has( meta.solo ) ) {
     soloWas = { ghost: v.ghostOn, iso: shared.uIso.value, viewName: v._viewName };
+    const keepIds = new Set( Array.isArray( meta.soloParts ) ? meta.soloParts : [ meta.solo ] );
     for ( const [ id, p ] of v.parts ) {
       if ( ! p.mesh ) continue;
       solo.push( [ p.mesh, p.mesh.visible ] );
       if ( p.hullMesh ) solo.push( [ p.hullMesh, p.hullMesh.visible ] );
-      if ( id !== meta.solo ) p.mesh.visible = false;
-      if ( p.hullMesh && ( id !== meta.solo || ! v.outlines ) ) p.hullMesh.visible = false;
+      if ( ! keepIds.has( id ) ) p.mesh.visible = false;
+      else if ( keepIds.size > 1 ) p.mesh.visible = true;
+      if ( p.hullMesh && ( ! keepIds.has( id ) || ! v.outlines ) ) p.hullMesh.visible = false;
     }
     for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { solo.push( [ m, m.visible ] ); m.visible = false; }
     v.ghostOn = false; shared.uIso.value = 1; v._viewName = null;
@@ -135,6 +140,20 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     g.addColorStop( 0, '#eef1f6' ); g.addColorStop( 1, '#dde3ec' );
     c2.fillStyle = g; c2.fillRect( 0, 0, w, h );
   };
+  // 2026-12-17 (his ask): the notes' own 3D view (corner, split, full) has the main 3D view's background,
+  // read from the page's colours each frame (a theme change follows); a picture taken stays on paper
+  const appBg = () => {
+    const cs = getComputedStyle( document.documentElement );
+    return [ cs.getPropertyValue( '--bg1' ).trim() || '#1d222b', cs.getPropertyValue( '--bg2' ).trim() || '#11151b' ];
+  };
+  const paintLive = opts.bg === 'app' ? ( c2, w, h ) => {
+    const [ a, b ] = appBg(), g = c2.createLinearGradient( 0, 0, 0, h );
+    g.addColorStop( 0, a ); g.addColorStop( 1, b );
+    c2.fillStyle = g; c2.fillRect( 0, 0, w, h );
+    const s = c2.createRadialGradient( w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max( w, h ) * 0.6 );
+    s.addColorStop( 0, 'rgba(120,136,160,0.30)' ); s.addColorStop( 0.7, 'rgba(120,136,160,0)' );
+    c2.fillStyle = s; c2.fillRect( 0, 0, w, h );
+  } : paint;
   const draw = () => {
     raf = 0;
     if ( closed ) return;
@@ -145,7 +164,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       if ( s.x !== cw || s.y !== ch || r.getPixelRatio() !== ratio ) place( cw, ch, ratio );
       aim( cw / ch );
       v.renderNow();
-      paint( ctx, canvas.width, canvas.height );
+      paintLive( ctx, canvas.width, canvas.height );
       ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
       frames ++;
       if ( opts.onFrame ) opts.onFrame( camNow() );
@@ -153,6 +172,35 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   };
   const ask = () => { if ( ! raf && ! closed ) raf = requestAnimationFrame( draw ); };
   // ---- the moves: one finger turns round the picture's centre, two fingers zoom and move it
+  // 2026-12-17 (his ask: "the part gets cropped inside of that picture frame" when it is turned): while
+  // she only turns (no zoom or move of her own yet), the part alone is framed again at each step, round
+  // its box's centre and as close as it fits, so no side of it leaves the frame at any angle
+  const soloIds = ( Array.isArray( meta.soloParts ) ? meta.soloParts : meta.solo ? [ meta.solo ] : [] ).filter( ( id ) => v.parts.get( id )?.mesh );
+  let fitting = soloIds.length > 0;
+  const corners = () => {
+    const box = new THREE.Box3();
+    for ( const id of soloIds ) box.expandByObject( v.parts.get( id ).mesh );
+    if ( box.isEmpty() ) return null;
+    const c = box.getCenter( new THREE.Vector3() ), out = [];
+    for ( const x of [ box.min.x, box.max.x ] ) for ( const y of [ box.min.y, box.max.y ] ) for ( const z of [ box.min.z, box.max.z ] ) out.push( new THREE.Vector3( x, y, z ).sub( c ) );
+    return { c, out };
+  };
+  let box0 = null;
+  const fit = () => {
+    if ( ! fitting ) return;
+    box0 = box0 || corners();
+    if ( ! box0 ) { fitting = false; return; }
+    const f = st.t.clone().sub( st.p ).normalize(), u = st.up.clone().normalize(), rt = f.clone().cross( u ).normalize();
+    const tv = Math.tan( st.fov * DEG / 2 ) * 0.9, th = tv * ( cw / ch );
+    let d = 0;
+    for ( const q of box0.out ) {
+      const x = Math.abs( q.dot( rt ) ), y = Math.abs( q.dot( u ) ), z = q.dot( f );
+      d = Math.max( d, x / th - z, y / tv - z );
+    }
+    d = Math.max( near * 1.5, Math.min( far * 0.9, d ) );
+    st.t.copy( box0.c );
+    st.p.copy( box0.c ).sub( f.multiplyScalar( d ) );
+  };
   const turn = ( dx, dy ) => {
     const off = st.p.clone().sub( st.t );
     const f = off.clone().negate().normalize();
@@ -162,15 +210,18 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     off.applyQuaternion( q );
     st.up.applyQuaternion( q ).normalize();
     st.p.copy( st.t ).add( off );
+    fit();
     ask();
   };
   const zoom = ( k ) => {
+    fitting = false;
     const off = st.p.clone().sub( st.t ), d = off.length();
     const nd = Math.max( near, Math.min( far, d * k ) );
     st.p.copy( st.t ).add( off.multiplyScalar( nd / d ) );
     ask();
   };
   const pan = ( dx, dy ) => {
+    fitting = false;
     const d = st.p.distanceTo( st.t ), hh = 2 * d * Math.tan( st.fov * DEG / 2 ), k = hh / ch;
     const f = st.t.clone().sub( st.p ).normalize(), right = f.clone().cross( st.up ).normalize();
     const m = right.multiplyScalar( - dx * k ).add( st.up.clone().multiplyScalar( dy * k ) );
@@ -183,14 +234,14 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   // way its surface faces, in the picture's scene
   let pinning = false, tapAt = null;
   const pinAt = ( cx, cy ) => {
-    const part = opts.pinPart && v.parts.get( opts.pinPart );
-    if ( ! part || ! part.mesh || ! part.mesh.visible ) return null;
+    const meshes = ( Array.isArray( opts.pinPart ) ? opts.pinPart : [ opts.pinPart ] ).map( ( id ) => id && v.parts.get( id )?.mesh ).filter( ( m ) => m && m.visible );
+    if ( ! meshes.length ) return null;
     const q = canvas.getBoundingClientRect();
     if ( ! q.width || ! q.height ) return null;
     aim( cw / ch );
     const rc = new THREE.Raycaster();
     rc.setFromCamera( new THREE.Vector2( ( cx - q.left ) / q.width * 2 - 1, - ( cy - q.top ) / q.height * 2 + 1 ), cam );
-    const hit = rc.intersectObject( part.mesh, false )[ 0 ];
+    const hit = rc.intersectObjects( meshes, false )[ 0 ];
     if ( ! hit ) return null;
     const n = hit.face ? hit.face.normal.clone().transformDirection( hit.object.matrixWorld ) : st.p.clone().sub( hit.point ).normalize();
     if ( n.dot( st.p.clone().sub( hit.point ) ) < 0 ) n.negate();
@@ -270,6 +321,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     set pinning( on ) { pinning = !! on; canvas.classList.toggle( 'pinning', pinning ); },
     pinAt,
     turn, zoom, pan,
+    redraw() { ask(); },
     // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes
     // the JPEG and lets the canvas go)
     still( long, k ) {
