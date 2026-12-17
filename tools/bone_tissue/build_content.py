@@ -35,6 +35,10 @@ def vi(s):
 
 
 # id: (vi, en, vi other names, en other names, natural colour, coded colour, group, one VI source only)
+# VI names (owner, 2026-12-17: the Võ Trường Toản book decides, else agreement of other sources; nothing is flagged for
+# the friend): the Võ Trường Toản lecture's general bone chapter could not be read here; names agreed by HMU (stage-1c
+# term research) and a Vietnamese anatomy study handout (docs.google.com 1UyL1z_B4wvU-beBczLLD_ZGSOi5Wznrf) are taken as
+# they are; where they differ (marrow cavity: ổ tủy / ống tủy; Vinmec: khoang tủy) the HMU name leads and the others are "còn gọi".
 PARTS = {
     'bc_articular_cartilage': ('sụn khớp', 'articular cartilage', [], ['joint cartilage'], '#D3E6EE', '#9FD0E6', 'long', False),
     'bc_periosteum': ('màng xương', 'periosteum', ['màng ngoài xương', 'ngoại cốt mạc'], [], '#E3A49B', '#E79AA0', 'long', False),
@@ -44,12 +48,12 @@ PARTS = {
     'bc_epiphyseal_line': ('đường đầu xương', 'epiphyseal line', [], [], '#CDB48C', '#BEB4F1', 'long', True),
     'bc_endosteum': ('nội cốt mạc', 'endosteum', [], [], '#E8B3A8', '#EDA7B9', 'long', True),
     'bc_yellow_marrow': ('tủy vàng', 'yellow marrow', [], ['yellow bone marrow'], '#EFCB6A', '#EFD36E', 'long', False),
-    'bc_nutrient_foramen': ('lỗ nuôi xương', 'nutrient foramen', [], [], '#5A4636', '#5A4636', 'long', True),
+    'bc_nutrient_foramen': ('lỗ nuôi xương', 'nutrient foramen', [], [], '#5A4636', '#5A4636', 'long', False),
     'bc_nutrient_artery': ('động mạch nuôi xương', 'nutrient artery', [], [], '#C3313E', '#C3313E', 'long', True),
     'bc_epiphysis': ('đầu xương', 'epiphysis', [], [], '#7FC6A0', '#7FC6A0', 'long', False),
     'bc_metaphysis': ('hành xương', 'metaphysis', [], [], '#E8A86E', '#E8A86E', 'long', False),
     'bc_diaphysis': ('thân xương', 'diaphysis', [], ['shaft'], '#9C92E0', '#9C92E0', 'long', False),
-    'bc_marrow_cavity': ('ổ tủy', 'marrow cavity', ['hốc tủy', 'khoang tủy'], ['medullary cavity'], '#E58FB8', '#E58FB8', 'long', True),
+    'bc_marrow_cavity': ('ổ tủy', 'marrow cavity', ['ống tủy', 'hốc tủy', 'khoang tủy'], ['medullary cavity'], '#E58FB8', '#E58FB8', 'long', True),
     'bc_osteon': ('hệ thống Havers', 'osteon', [], ['Haversian system'], '#EFE2C6', '#E6CD8A', 'compact', False),
     'bc_concentric_lamellae': ('lá xương đồng tâm', 'concentric lamellae', [], [], '#F6ECD3', '#F2D98E', 'compact', False),
     'bc_central_canal': ('ống Havers', 'central canal', [], ['Haversian canal'], '#7A3A3A', '#7A3A3A', 'compact', False),
@@ -59,9 +63,9 @@ PARTS = {
     'bc_outer_circumferential_lamellae': ('lá chu vi ngoài', 'outer circumferential lamellae', [], [], '#E9D7B4', '#EBAE8D', 'compact', True),
     'bc_sharpey_fibres': ('sợi Sharpey', "Sharpey's fibres", [], ['perforating fibres'], '#F7F2E8', '#F7F2E8', 'compact', True),
     'bc_trabecula': ('bè xương', 'trabecula', [], [], '#F2E6CC', '#D9C690', 'compact', False),
-    'bc_outer_table': ('bản ngoài', 'outer table', [], [], '#EFE2C6', '#E6CD8A', 'flat', True),
-    'bc_diploe': ('lõi xốp', 'diploë', [], ['diploe'], '#F2E6CC', '#D9C690', 'flat', True),
-    'bc_inner_table': ('bản trong', 'inner table', [], [], '#E3D3B3', '#C9B676', 'flat', True),
+    'bc_outer_table': ('bản ngoài', 'outer table', [], [], '#EFE2C6', '#E6CD8A', 'flat', False),
+    'bc_diploe': ('lõi xốp', 'diploë', [], ['diploe'], '#F2E6CC', '#D9C690', 'flat', False),
+    'bc_inner_table': ('bản trong', 'inner table', [], [], '#E3D3B3', '#C9B676', 'flat', False),
 }
 GROUPS = [
     ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone cut lengthwise'), ('xương dài (cắt dọc)', 'long bone (cut lengthwise)')),
@@ -105,6 +109,7 @@ def main():
 
     # ---------------- cards
     def card(cid, ctype, names):
+        names = dict(names, vi=names['vi'][:1].upper() + names['vi'][1:], en=names['en'][:1].upper() + names['en'][1:])
         fs = by_about.get(cid, [])
         assert any(f['depth'] == 'core' for f in fs), cid
         text = {'core': [], 'extra': []}
@@ -155,7 +160,10 @@ def main():
     parts = []
     for pid, (nvi, nen, _a, _b, nat, cod, g, _o) in PARTS.items():
         b = full[pid]['bbox']
-        parts.append({'id': pid, 'class': 'bone', 'side': 'none', 'en': nen, 'vi': nvi, 'color': cod, 'natural': nat, 'material': 'bone',
+        # names as titles: sentence case (owner, 2026-12-17: capitalisation rules in both languages; proper names such as
+        # Havers, Volkmann, Sharpey keep their capital)
+        cap = lambda x: x[:1].upper() + x[1:]
+        parts.append({'id': pid, 'class': 'bone', 'side': 'none', 'en': cap(nen), 'vi': cap(nvi), 'color': cod, 'natural': nat, 'material': 'bone',
                       'source_object': 'code (tools/bone_tissue)', 'triangles': {lv: rep[lv]['parts'][pid]['triangles'] for lv in ('low', 'medium', 'full')},
                       'bbox': b, 'center': [round((b['min'][i] + b['max'][i]) / 2, 6) for i in range(3)], 'layer': 'bone', 'piece': g})
     m['parts'] = parts
