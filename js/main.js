@@ -773,10 +773,14 @@ function fitTitle() {
     if ( typeof ResizeObserver === 'function' ) new ResizeObserver( () => requestAnimationFrame( fitTitle ) ).observe( name );
     document.fonts?.ready?.then( () => fitTitle(), () => {} );
   }
-  btn.classList.remove( 'tight' );
+  btn.classList.remove( 'tight', 'two' );
   brand?.classList.remove( 'no-quick' );
-  if ( name.scrollWidth > name.clientWidth + 0.5 ) btn.classList.add( 'tight' );
-  if ( brand?.querySelector( '.my-notes-quick' ) && name.scrollWidth > name.clientWidth + 0.5 ) brand.classList.add( 'no-quick' );
+  const over = () => name.scrollWidth > name.clientWidth + 0.5 || name.scrollHeight > name.clientHeight + 1;
+  // 2026-12-16 (audit: the chevron and My notes went from the upright iPad's bar): the name takes
+  // two lines first; only a name too long even then loses the chevron, then My notes
+  if ( over() ) btn.classList.add( 'two' );
+  if ( over() ) btn.classList.add( 'tight' );
+  if ( brand?.querySelector( '.my-notes-quick' ) && over() ) brand.classList.add( 'no-quick' );
 }
 
 // The address of the other section: the section and the language, and what the student has open
@@ -1972,8 +1976,18 @@ let hintTimer = 0;
 function showHint() {
   const h = $( 'hint' );
   if ( SELFTEST ) { h.hidden = true; return; }
+  // 2026-12-16 (his ask): right under the view buttons (Front, Back, ... Below), where it is seen,
+  // not in the corner among the toasts
+  placeHint( h );
   h.hidden = false;
-  hintTimer = setTimeout( hideHint, 5000 );
+  hintTimer = setTimeout( hideHint, 6000 );
+}
+function placeHint( h ) {
+  const v = $( 'views' ), r = v && v.getClientRects().length ? v.getBoundingClientRect() : null;
+  if ( ! r ) { h.classList.remove( 'under-views' ); return; }
+  h.classList.add( 'under-views' );
+  h.style.setProperty( '--hint-top', Math.round( r.bottom + 10 ) + 'px' );
+  h.style.setProperty( '--hint-x', Math.round( r.left + r.width / 2 ) + 'px' );
 }
 function hideHint() {
   clearTimeout( hintTimer );

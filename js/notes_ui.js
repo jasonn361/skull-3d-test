@@ -4,7 +4,7 @@
 // drawing screen is js/note_page.js. Mounted by main.js after the first frame, as a feature.
 import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
-import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX } from './notes_store.js';
+import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { SECTIONS, homeOf, holds } from './sections.js';
 import { fold } from './tree.js';
@@ -29,11 +29,24 @@ const wallOf = ( hlc ) => { const s = stampOf( hlc ); return s ? s.wall : 0; };
 // trước") follow it. list: notes.list(). also: the header of a page not stored yet (the page open
 // now), put after its part's pages. Returns { byPart, sections: [ { tree, groups: [ { names, parts } ] } ],
 // rest (parts no longer in the app), flat: [ { id, part, sec, labelKey, name, i, n } ] (the pages) }.
+// 2026-12-16 (his ask: "where would this page go?"): a label diagram of more than one part (the
+// skull, the hand, a pick of parts) is filed by what it covers, not by the part chosen when it was
+// made: under "Hình điền chú thích" at the end of its region (the part keeps it in its Notes tab)
+export const DIAGRAMS = '@diagrams:';
+const DIAGRAM_NAMES = { vi: 'Hình điền chú thích', en: 'Label diagrams' };
+export function wideDiagram( h ) {
+  const g = h && h.bg && h.bg.label && h.bg.label.group;
+  return !! ( g && Array.isArray( g.parts ) && g.parts.length > 1 );
+}
 export function notesOrder( trees, list, renames, also = null ) {
   const byPart = new Map();
   const of = ( id ) => { if ( ! byPart.has( id ) ) byPart.set( id, { id, note: null, pages: [], name: null, sec: null } ); return byPart.get( id ); };
   for ( const r of list.notes ) if ( r.text.trim() ) { const p = of( mapId( r.part, renames ) ); p.note = r; p.name = r.name; p.sec = r.sec; }
-  for ( const h of list.pages ) if ( ! shownDeleted( h ) ) { const p = of( mapId( h.part, renames ) ); p.pages.push( h ); if ( ! p.name ) { p.name = h.name; p.sec = h.sec; } }
+  for ( const h of list.pages ) {
+    if ( shownDeleted( h ) ) continue;
+    if ( wideDiagram( h ) && h.sec ) { const p = of( DIAGRAMS + h.sec ); p.pages.push( h ); p.name = DIAGRAM_NAMES; p.sec = h.sec; p.diagrams = true; continue; }
+    const p = of( mapId( h.part, renames ) ); p.pages.push( h ); if ( ! p.name ) { p.name = h.name; p.sec = h.sec; }
+  }
   if ( also && ! list.pages.some( ( h ) => h.id === also.id ) ) {
     const p = of( mapId( also.part, renames ) );
     p.pages.push( also );
@@ -42,7 +55,7 @@ export function notesOrder( trees, list, renames, also = null ) {
   // her order of a part's pages (2026-12-15: a page made from inside another sits right after it)
   for ( const p of byPart.values() ) p.pages.sort( pageOrder );
   const idLists = trees.map( ( tr ) => ( tr.ok ? tr.groups.flatMap( ( g ) => g.parts ) : null ) );
-  const gone = new Set( [ ...byPart.values() ].filter( ( p ) => isRetired( p.id, renames || {}, idLists, list.renamesOk ) ).map( ( p ) => p.id ) );
+  const gone = new Set( [ ...byPart.values() ].filter( ( p ) => ! p.diagrams && isRetired( p.id, renames || {}, idLists, list.renamesOk ) ).map( ( p ) => p.id ) );
   const placed = new Set(), sections = [];
   for ( const tree of trees ) {
     const groups = [];
@@ -53,14 +66,16 @@ export function notesOrder( trees, list, renames, also = null ) {
       groups.push( { names: g.names, parts: mine.map( ( id ) => byPart.get( id ) ) } );
     }
     const loose = [];
-    for ( const p of byPart.values() ) if ( ! placed.has( p.id ) && ! gone.has( p.id ) && p.sec === tree.id ) { placed.add( p.id ); loose.push( p ); }
+    for ( const p of byPart.values() ) if ( ! p.diagrams && ! placed.has( p.id ) && ! gone.has( p.id ) && p.sec === tree.id ) { placed.add( p.id ); loose.push( p ); }
     if ( loose.length ) groups.push( { names: null, parts: loose } );
+    const dg = byPart.get( DIAGRAMS + tree.id );
+    if ( dg ) { placed.add( dg.id ); groups.push( { names: DIAGRAM_NAMES, parts: [ dg ] } ); }
     sections.push( { tree, groups } );
   }
   const rest = [ ...byPart.values() ].filter( ( p ) => ! placed.has( p.id ) );
   const flat = [];
   for ( const { tree, groups } of sections ) for ( const g of groups ) for ( const p of g.parts ) {
-    p.pages.forEach( ( h, i ) => flat.push( { id: h.id, part: p.id, sec: tree.id, labelKey: tree.labelKey, name: p.name, i: i + 1, n: p.pages.length } ) );
+    p.pages.forEach( ( h, i ) => flat.push( { id: h.id, part: p.diagrams ? mapId( h.part, renames ) : p.id, sec: tree.id, labelKey: tree.labelKey, name: p.diagrams ? ( h.bg.label.group.names || p.name ) : p.name, diag: !! p.diagrams, i: i + 1, n: p.pages.length } ) );
   }
   return { byPart, sections, rest, flat };
 }
@@ -709,7 +724,7 @@ class NotesFeature {
       await this.flushText();
       const lm = this.app.landmarks && this.app.landmarks.active;
       const page = await openNotePage( this.ctx, {
-        part, pageId: o.pageId || null, bg: o.bg || null, retired: !! o.retired, enter: o.enter || null,
+        part, pageId: o.pageId || null, bg: o.bg || null, retired: !! o.retired, away: !! o.away, enter: o.enter || null,
         order: typeof o.order === 'number' && isFinite( o.order ) ? o.order : null,
         // brief 48: a page turned to in the book: where it lies on the screen, and the page she left as a picture
         startView: o.startView || null, carry: o.carry || null,
@@ -723,10 +738,10 @@ class NotesFeature {
         text: () => { const rec = this.notes.noteFor( part.id ); return this.box && this.box.part.id === part.id ? this.ta.value : rec ? rec.text : ''; },
         onChange: () => { this.noted = null; this.host.refreshTree?.(); this.refresh(); if ( this.my ) this.fillMyNotes(); },
         // from inside a page: the page before or after, or the chooser for a new one
-        goPage: ( id ) => this.openPageOf( part, { pageId: id, retired: !! o.retired } ),
+        goPage: ( id ) => this.openPageOf( part, { pageId: id, retired: !! o.retired, away: !! o.away } ),
         newPage: () => { if ( this.box && this.box.part.id === part.id && this.addBtn.isConnected && ! this.menu ) this.openBgMenu(); },
         // 2026-12-15: a page of the kind she chose inside the page, right after it, opened at once
-        newPageOf: ( x ) => this.openPageOf( part, { bg: x.bg, order: x.order, enter: x.enter, retired: !! o.retired } ),
+        newPageOf: ( x ) => this.openPageOf( part, { bg: x.bg, order: x.order, enter: x.enter, retired: !! o.retired, away: !! o.away } ),
         onClose: ( r ) => {
           if ( r.thumb ) this.setThumb( r.pageId, r.thumb );
           this.noted = null;
@@ -734,6 +749,11 @@ class NotesFeature {
           this.host.refreshTree?.();
           // brief 48: a turn of the book: the next page opens at once (no layout, no focus between)
           if ( r.handoff ) { this.refresh(); if ( this.my ) this.fillMyNotes(); return; }
+          // a page of another region left: that region opens at the page's part (the Notes tab)
+          if ( o.away ) {
+            const entry = SECTIONS.find( ( s ) => s.id === part.sec );
+            if ( entry && this.app.switchSection ) { this.app.switchSection( entry, part.id, { tab: 'notes' } ); return; }
+          }
           this.host.layout( false, false );
           this.refresh();
           if ( this.my ) this.fillMyNotes();
@@ -763,18 +783,23 @@ class NotesFeature {
     const target = ( e ) => {
       if ( ! e ) return null;
       // the names of a part of this region as its card has them; else as the page keeps them
-      const mp = holds( this.app.section, e.sec ) ? this.app.manifest.parts.find( ( x ) => x.id === e.part ) : null;
+      const mp = holds( this.app.section, e.sec ) && ! e.diag ? this.app.manifest.parts.find( ( x ) => x.id === e.part ) : null;
       const name = mp ? { vi: mp.vi || mp.en || mp.id, en: mp.en || mp.vi || mp.id } : e.name || { vi: e.part, en: e.part };
       return { page: e.id, part: e.part, sec: e.sec, labelKey: e.labelKey, i: e.i, n: e.n, name,
         kind: e.sec !== me.sec ? 'region' : e.part !== me.part ? 'part' : 'page' };
     };
-    return { prev: target( flat[ i - 1 ] ), next: target( flat[ i + 1 ] ) };
+    return { prev: target( flat[ i - 1 ] ), next: target( flat[ i + 1 ] ), here: { labelKey: me.labelKey } };
   }
   // open a band's page (the page it came from is closed): its part is chosen as a tap on its card
   // would (the 3D view behind shows that part); another region is opened the usual way, and
   // the page opens there once its notes are read (the address's notes=)
   // brief 48 (extra.book): a turn of the book, the page opens where it lies (extra.startView)
   async goTo( tg, dir, extra ) {
+    // 2026-12-16 (his ask: "seamlessly scroll" from one region's notes into the next): a turn of the
+    // book opens the page of another region in place; the 3D view stays as it is until she leaves the page
+    if ( ! holds( this.app.section, tg.sec ) && extra && extra.book ) {
+      return this.openPageOf( { id: tg.part, name: tg.name, sec: tg.sec }, { pageId: tg.page, startView: extra.startView, carry: extra.carry, away: true } );
+    }
     if ( ! holds( this.app.section, tg.sec ) ) {
       const entry = SECTIONS.find( ( s ) => s.id === tg.sec );
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
@@ -931,6 +956,8 @@ class NotesFeature {
     const trees = await this.trees();
     let orphans = [];
     try { orphans = await this.notes.pagesWithoutHeader(); } catch ( e ) { orphans = []; }
+    // 2026-12-16 (his ask): the search also finds page titles and the words of text boxes and sticky notes
+    try { this.boxWords = typeof this.notes.boxWords === 'function' ? await this.notes.boxWords() : {}; } catch ( e ) { this.boxWords = {}; }
     if ( this.my !== m || gen !== m.gen ) return;
     m.title.textContent = t( 'my_notes' );
     m.find.placeholder = t( 'my_notes_find' );
@@ -943,6 +970,21 @@ class NotesFeature {
     if ( st.unreadable ) fail.push( t( 'notes_unreadable' ) );
     if ( st.notSaved ) fail.push( t( 'notes_not_saved' ) );
     if ( fail.length ) { const f = el( 'div', 'notes-fail' ); f.append( ...fail.map( ( s ) => el( 'p', null, s ) ) ); out.push( f ); }
+    // 2026-12-16 (his ask: bookmarks): her starred pages first, each one tap from opening
+    const marked = list.pages.filter( ( h ) => ! shownDeleted( h ) && ( h.tags || [] ).includes( BOOKMARK ) ).sort( pageOrder );
+    if ( marked.length ) {
+      const sec = el( 'section', 'my-notes-sec my-notes-marked' );
+      const grid = el( 'div', 'note-thumbs' );
+      for ( const h of marked ) {
+        const b = this.thumbButton( h, 0, () => this.openMarked( h ) );
+        const label = h.title ? h.title : nameOf( h.name );
+        b.setAttribute( 'aria-label', h.title ? h.title + ' · ' + nameOf( h.name ) : label );
+        b.append( el( 'span', 'note-thumb-name', label ) );
+        grid.append( b );
+      }
+      sec.append( el( 'h3', 'my-notes-section', '★ ' + t( 'my_notes_marked' ) ), grid );
+      out.push( sec );
+    }
     for ( const { tree: tr, groups } of sections ) {
       const here = holds( this.app.section, tr.id );
       const rows = [];
@@ -1016,11 +1058,17 @@ class NotesFeature {
   }
   myRow( p, tree, here ) {
     const part = here ? this.app.manifest.parts.find( ( x ) => x.id === p.id ) : null;
-    const names = part ? { vi: part.vi, en: part.en } : p.name;
+    let names = part ? { vi: part.vi, en: part.en } : p.name;
+    // the label diagrams of a region: named by what they cover ("Xương đầu mặt · Cả bàn tay")
+    if ( p.diagrams ) {
+      const of = ( l ) => [ ...new Set( p.pages.map( ( h ) => h.bg.label.group.names && ( h.bg.label.group.names[ l ] || h.bg.label.group.names.vi ) ).filter( Boolean ) ) ].join( ' · ' );
+      names = { vi: of( 'vi' ) || p.name.vi, en: of( 'en' ) || p.name.en };
+    }
     const row = button( 'my-notes-row' );
     row.dataset.part = p.id;
     row.dataset.section = tree.id;
-    row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text ].filter( Boolean ).join( ' ' ) );
+    const words = this.boxWords || {};
+    row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text, ...p.pages.map( ( h ) => h.title ), ...p.pages.map( ( h ) => words[ h.id ] ) ].filter( Boolean ).join( ' ' ) );
     const top = el( 'span', 'my-notes-top' );
     top.append( el( 'span', 'my-notes-name', nameOf( names ) ) );
     if ( p.pages.length ) top.append( el( 'span', 'my-notes-pages', fill( t( 'my_notes_pages' ), { n: p.pages.length } ) ) );
@@ -1030,7 +1078,8 @@ class NotesFeature {
     if ( first ) main.append( el( 'span', 'my-notes-line', first.length > 60 ? first.slice( 0, 60 ) + '…' : first ) );
     if ( p.pages.length ) { row.classList.add( 'has-thumb' ); row.append( this.rowThumb( p.pages[ 0 ] ), main ); }
     else row.append( main );
-    row.addEventListener( 'click', () => this.goToPart( p.id, tree.id ) );
+    row.addEventListener( 'click', () => { if ( p.diagrams ) this.openMarked( p.pages[ 0 ] ); else this.goToPart( p.id, tree.id ); } );
+    if ( p.diagrams ) row.classList.add( 'my-notes-diagrams' );
     return row;
   }
   retiredRow( p ) {
@@ -1055,6 +1104,15 @@ class NotesFeature {
       }
     }
     return box;
+  }
+  // a starred page from My notes: here, its part's card and the page itself; in another region, that
+  // region opens on the part's notes (the page is one tap away there)
+  openMarked( h ) {
+    const sec = h.sec || this.app.section.id;
+    if ( ! holds( this.app.section, sec ) || ! this.viewer.parts.has( h.part ) ) { this.goToPart( h.part, sec ); return; }
+    this.goToPart( h.part, sec );
+    const info = { id: h.part, name: h.name, sec };
+    requestAnimationFrame( () => this.openPageOf( this.box && this.box.part.id === h.part ? this.box.part : info, { pageId: h.id } ) );
   }
   goToPart( id, sectionId ) {
     if ( holds( this.app.section, sectionId ) ) {

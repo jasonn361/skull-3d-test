@@ -10,15 +10,35 @@
 // picture at that aspect is the stored still.
 import * as THREE from 'three';
 import { shared } from './cel-material.js';
-import { canTakeStill, currentView, showView } from './still.js';
+import { canTakeStill, currentView, showView, freeViewer } from './still.js';
 import { okPicView as okMeta } from './notes_store.js';
 
 const DEG = Math.PI / 180;
 
 // One edit. canvas: the 2D canvas in the frame (its pixel size is set here). aspect: the frame's
 // width over its height. Returns the session, or null when the 3D view cannot draw now.
-export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
+// 2026-12-16 (his ask: the model beside the notes): a view of one part alone, from the way the 3D
+// view looks at it now, the part filling the frame (the small model in a note page's corner)
+export function partMeta( app, partId ) {
+  const v = app.viewer, part = v && v.parts.get( partId );
+  if ( ! part || ! part.mesh ) return null;
+  const box = new THREE.Box3().setFromObject( part.mesh ), sphere = box.getBoundingSphere( new THREE.Sphere() );
+  if ( ! isFinite( sphere.radius ) || sphere.radius <= 0 ) return null;
+  const cam = v.camera, dir = cam.position.clone().sub( v.controls.target ).normalize();
+  const fov = 30, dist = sphere.radius / Math.sin( fov * DEG / 2 ) * 1.08;
+  const p = sphere.center.clone().add( dir.multiplyScalar( dist ) );
+  const cv = currentView( app );
+  const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
+  return { v: 1, kind: 'part', section: app.section.id, part: partId, selected: cv.selected || null, hidden: cv.hidden || [],
+    apart: { on: !! ( cv.apart && cv.apart.on ), id: ( cv.apart && cv.apart.id ) || null }, look: cv.look || null, solo: partId, keep: true,
+    cam: { p: r5( p ), t: r5( sphere.center ), up: r5( cam.up ), fov, aspect: 1 } };
+}
+// opts (2026-12-16, notes pinned in 3D): onFrame( cam ) after each frame (the page moves its pins);
+// pinPart: the one part a pin may go on (the page's own part: no other part takes a pin, his ask);
+// onPin( { p, n } | null ) after a tap while pinning is on (null: the tap missed that part)
+export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, opts = {} ) {
   if ( ! okMeta( meta ) || ! canTakeStill( app ) || meta.section !== app.section.id ) return null;
+  freeViewer( app );
   const v = app.viewer, r = v.renderer, cam = v.camera, ctl = v.controls;
   const size = new THREE.Vector2();
   r.getSize( size );
@@ -128,6 +148,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
       paint( ctx, canvas.width, canvas.height );
       ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
       frames ++;
+      if ( opts.onFrame ) opts.onFrame( camNow() );
     } catch ( e ) { /* the next frame tries again */ }
   };
   const ask = () => { if ( ! raf && ! closed ) raf = requestAnimationFrame( draw ); };
@@ -156,6 +177,25 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
     st.p.add( m ); st.t.add( m );
     ask();
   };
+  const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
+  const camNow = () => ( { p: r5( st.p ), t: r5( st.t ), up: r5( st.up ), fov: Math.round( st.fov * 1e3 ) / 1e3, aspect: Math.round( aspect * 1e4 ) / 1e4 } );
+  // a pin: the spot of the page's own part under the tap (other parts are passed through), with the
+  // way its surface faces, in the picture's scene
+  let pinning = false, tapAt = null;
+  const pinAt = ( cx, cy ) => {
+    const part = opts.pinPart && v.parts.get( opts.pinPart );
+    if ( ! part || ! part.mesh || ! part.mesh.visible ) return null;
+    const q = canvas.getBoundingClientRect();
+    if ( ! q.width || ! q.height ) return null;
+    aim( cw / ch );
+    const rc = new THREE.Raycaster();
+    rc.setFromCamera( new THREE.Vector2( ( cx - q.left ) / q.width * 2 - 1, - ( cy - q.top ) / q.height * 2 + 1 ), cam );
+    const hit = rc.intersectObject( part.mesh, false )[ 0 ];
+    if ( ! hit ) return null;
+    const n = hit.face ? hit.face.normal.clone().transformDirection( hit.object.matrixWorld ) : st.p.clone().sub( hit.point ).normalize();
+    if ( n.dot( st.p.clone().sub( hit.point ) ) < 0 ) n.negate();
+    return { p: r5( hit.point ), n: r5( n ) };
+  };
   // pointers on the frame (the note page does not take them: no ink, no move of the page)
   const pts = new Map();
   let pinch = null;
@@ -166,6 +206,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
     stop( e );
     if ( closed ) return;
     try { canvas.setPointerCapture( e.pointerId ); } catch ( err ) { /* the moves come while over it */ }
+    tapAt = pts.size === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
     pts.set( e.pointerId, { x: e.clientX, y: e.clientY, pan: e.pointerType === 'mouse' && ( e.button === 2 || e.button === 1 || e.shiftKey ) } );
     if ( pts.size === 2 ) pinch = two();
     try { canvas.focus( { preventScroll: true } ); } catch ( err ) { /* no focus */ }
@@ -183,6 +224,8 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
       pinch = n;
       return;
     }
+    if ( tapAt && Math.hypot( e.clientX - tapAt.x, e.clientY - tapAt.y ) < 8 ) return; // a tap may wobble
+    if ( tapAt && tapAt.id === e.pointerId && ! tapAt.moved ) { tapAt.moved = true; p.x = tapAt.x; p.y = tapAt.y; }
     const dx = ( e.clientX - p.x ) * k, dy = ( e.clientY - p.y ) * k;
     p.x = e.clientX; p.y = e.clientY;
     if ( p.pan ) pan( dx, dy ); else turn( dx, dy );
@@ -192,6 +235,10 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
     stop( e );
     pts.delete( e.pointerId );
     pinch = pts.size === 2 ? two() : null;
+    const tp = tapAt;
+    if ( tp && tp.id === e.pointerId && ! tp.moved && e.type === 'pointerup' && pinning && opts.onPin ) { tapAt = null; opts.onPin( pinAt( e.clientX, e.clientY ) ); }
+    else if ( tp && tp.id === e.pointerId && ! tp.moved && e.type === 'pointerup' && opts.onTap ) { tapAt = null; opts.onTap(); }
+    if ( pts.size === 0 ) tapAt = null;
   };
   const wheel = ( e ) => {
     stop( e );
@@ -217,10 +264,10 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480 ) {
   const later = [ 120, 400, 900, 1600 ].map( ( ms ) => setTimeout( () => { if ( ! closed ) ask(); }, ms ) );
   return {
     get frames() { return frames; },
-    get cam() {
-      const r5 = ( a ) => a.toArray().map( ( x ) => Math.round( x * 1e5 ) / 1e5 );
-      return { p: r5( st.p ), t: r5( st.t ), up: r5( st.up ), fov: Math.round( st.fov * 1e3 ) / 1e3, aspect: Math.round( aspect * 1e4 ) / 1e4 };
-    },
+    get cam() { return camNow(); },
+    get pinning() { return pinning; },
+    set pinning( on ) { pinning = !! on; canvas.classList.toggle( 'pinning', pinning ); },
+    pinAt,
     turn, zoom, pan,
     // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes
     // the JPEG and lets the canvas go)

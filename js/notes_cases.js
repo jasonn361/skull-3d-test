@@ -12,7 +12,7 @@ import { TAPE, PALETTE, readShape, shapePoints, tapeBox } from './ink.js';
 import { checkStroke, checkHeader, shownStrokes, checkBox } from './notes_store.js';
 import { packPage, unpackPage } from './notes_pack.js';
 import { compareHlc } from './review.js';
-import { canTakeStill } from './still.js';
+import { canTakeStill, takeStill } from './still.js';
 import { layoutPicture, shareFileName, shareWays, PIC_LONG, PIC_PIXELS } from './notes_share.js';
 
 const $ = ( id ) => document.getElementById( id );
@@ -38,7 +38,7 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   + 'save_file load_file '
   // the second pass: the one-row bar, tape, label page, lasso, shapes
   + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
-  + 'add_leader add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
+  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_open np_mini_hide np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
   + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide label_next label_core label_more fig_front fig_back fig_lat fig_med fig_above fig_below share_more pencil_found_short '
   // the text box (the Chữ tool)
   + 'tool_text text_box text_placeholder text_size text_small text_medium text_large text_deleted text_clash text_clash_hint' ).split( ' ' );
@@ -100,6 +100,10 @@ export async function runCases( app, { check, stage, out } ) {
     await until( () => feature.box && feature.box.part.id === id && ! feature.panel.hidden );
   };
 
+  // the corner model (2026-12-16) borrows the 3D view while a page is open: the cases about the 3D
+  // view run without it, and it has cases of its own at the end
+  let miniWas = null;
+  try { miniWas = localStorage.getItem( 'skull.notes.mini' ); localStorage.setItem( 'skull.notes.mini', '0' ); } catch ( e ) { /* no storage */ }
   try {
     // ---- texts and the page's parts ----
     const missing = KEYS.filter( ( k ) => ! textIn( k, 'vi' ) || ! textIn( k, 'en' ) );
@@ -147,25 +151,25 @@ export async function runCases( app, { check, stage, out } ) {
     escape();
     test( 'Escape closes the chooser and leaves the card open', ! $( 'note-bg-menu' ) && viewer.selected === partA && ! $( 'card' ).hidden, { menu: !! $( 'note-bg-menu' ), sel: viewer.selected, hidden: $( 'card' ).hidden } );
 
-    // ---- a page that is never drawn on leaves nothing ----
+    // ---- a new page is kept even if it is never drawn on (his ask 2026-12-16) ----
     const before = notes.list().pages.length;
     let page = await feature.openPageOf( feature.box.part, { bg: 'lined' } );
-    const canvases = () => [ ...document.querySelectorAll( 'canvas' ) ].filter( ( c ) => c.isConnected && ! c.hidden && c.offsetParent !== null ).map( ( c ) => c.id );
+    const canvases = () => [ ...document.querySelectorAll( 'canvas' ) ].filter( ( c ) => c.isConnected && ! c.hidden && c.offsetParent !== null && ! c.closest( '#np-mini' ) ).map( ( c ) => c.id ); // (the corner model is a plain 2D copy)
     test( 'a note page opens over the whole app', !! page && openPage() === page && !! $( 'note-page' ) && document.documentElement.classList.contains( 'np-open' ) );
     test( 'the 3D view is hidden while the page is open: only the two drawing canvases show', $( 'view' ).hidden === true && canvases().sort().join() === 'np-ink,np-live', canvases() );
-    test( 'the new page is not stored and cannot be shared yet', page && page.stored === false && $( 'np-share' ).disabled === true && notes.list().pages.length === before );
-    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ];
+    test( 'the new page is stored as it opens and can be shared', page && page.stored === true && $( 'np-share' ).disabled === false && notes.list().pages.length === before + 1 );
+    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ].filter( ( b ) => ! [ 'finger', 'split' ].includes( b.dataset.tool ) ); // (the two switches are not tools)
     test( 'the tools: pen, highlighter, eraser, select, tape, text, add, undo, redo; each at least 44 px',
       tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,text,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
     const bar = $( 'np-bar' ).getBoundingClientRect();
-    test( 'the bar is one row (64 px) from 1000 px of width, with four quick colours', ( window.innerWidth < 1000 || Math.round( bar.height ) <= 64 + 50 && $( 'np-tools' ).getBoundingClientRect().top < bar.top + 40 && $( 'np-side' ).getBoundingClientRect().top < bar.top + 40 )
+    test( 'the bar is one row (64 px) from 1200 px of width, with four quick colours', ( window.innerWidth < 1200 || Math.round( bar.height ) <= 64 + 50 && $( 'np-tools' ).getBoundingClientRect().top < bar.top + 40 && $( 'np-side' ).getBoundingClientRect().top < bar.top + 40 )
       && document.querySelectorAll( '#np-dots .np-quick' ).length === 4, { h: bar.height, w: window.innerWidth } );
     test( 'the bar is inside the window and nothing of it is cut', bar.left >= 0 && bar.right <= window.innerWidth + 1 && $( 'np-bar' ).scrollWidth <= Math.ceil( bar.width ) + 1
       && [ ...$( 'np-bar' ).querySelectorAll( 'button' ) ].every( ( b ) => { const r = b.getBoundingClientRect(); return r.left >= bar.left - 1 && r.right <= bar.right + 1; } ), { w: bar.width, sw: $( 'np-bar' ).scrollWidth } );
     escape();
     await until( () => ! openPage() );
     await frames( 2 );
-    test( 'Escape closes the page; the empty page left nothing behind', ! $( 'note-page' ) && notes.list().pages.length === before && ! document.querySelector( '.note-thumb' ) );
+    test( 'Escape closes the page; the untouched page is kept', ! $( 'note-page' ) && notes.list().pages.length === before + 1 );
     test( 'the 3D view is back, the drawing canvases are gone', $( 'view' ).hidden === false && ! $( 'np-ink' )?.isConnected && ! $( 'np-live' )?.isConnected && ! document.documentElement.classList.contains( 'np-open' ) );
     test( 'the card is still open on the same part after the page', viewer.selected === partA && card.active === 'notes', { sel: viewer.selected, tab: card.active } );
 
@@ -173,9 +177,9 @@ export async function runCases( app, { check, stage, out } ) {
     page = await feature.openPageOf( feature.box.part, { bg: 'grid' } );
     draw( page, [ [ 100, 120 ], [ 180, 150 ], [ 260, 130 ], [ 340, 170 ] ] );
     await frames( 3 );
-    await until( () => notes.list().pages.length === before + 1 );
+    await until( () => notes.list().pages.length === before + 2 );
     const id = page.page.id;
-    test( 'the first stroke stores the page', page.stored === true && notes.list().pages.some( ( h ) => h.id === id ) && $( 'np-share' ).disabled === false );
+    test( 'the page with a stroke is stored', page.stored === true && notes.list().pages.some( ( h ) => h.id === id ) && $( 'np-share' ).disabled === false );
     test( 'the page id has the agreed shape', /^page:[0-9a-z]+-\d{12,14}-[0-9a-z]{6}$/.test( id ), id );
     test( 'undo is offered after a stroke', $( 'np-bar' ).querySelector( '[data-tool="undo"]' ).disabled === false );
     // the strips
@@ -219,7 +223,7 @@ export async function runCases( app, { check, stage, out } ) {
     await until( () => ! openPage() );
     await until( () => !! document.querySelector( '.note-thumb' ) );
     await frames( 2 );
-    const thumb = document.querySelector( 'button.note-thumb' );
+    const thumb = document.querySelector( 'button.note-thumb[data-page="' + id + '"]' ); // (the untouched page above is kept too)
     test( 'the closed page shows as a thumbnail of the tab, at least 44 px', !! thumb && thumb.dataset.page === id && thumb.offsetWidth >= 44 && thumb.offsetHeight >= 44, thumb && { page: thumb.dataset.page, id, w: thumb.offsetWidth, h: thumb.offsetHeight } );
     const read = await notes.readPage( id );
     test( 'the stroke and the thumbnail are in the store', read.count === 1 && read.strokes.length === 1 && !! read.thumb, { count: read.count, thumb: !! read.thumb } );
@@ -231,12 +235,13 @@ export async function runCases( app, { check, stage, out } ) {
     $( 'np-more' ).click();
     $( 'np-menu' ).querySelector( '[data-row="page_delete"]' ).click();
     await until( () => ! openPage() && !! $( 'notice' ).querySelector( 'button' ) );
-    await until( () => ! document.querySelector( 'button.note-thumb' ), 2000 );
-    test( 'Delete page closes it and offers Undo', ! openPage() && ! document.querySelector( 'button.note-thumb' ) && $( 'notice' ).querySelector( 'button' )?.textContent === t( 'undo' ), { open: !! openPage(), thumb: !! document.querySelector( 'button.note-thumb' ), notice: $( 'notice' ).textContent } );
+    const thumbOf = () => document.querySelector( 'button.note-thumb[data-page="' + id + '"]' );
+    await until( () => ! thumbOf(), 2000 );
+    test( 'Delete page closes it and offers Undo', ! openPage() && ! thumbOf() && $( 'notice' ).querySelector( 'button' )?.textContent === t( 'undo' ), { open: !! openPage(), thumb: !! thumbOf(), notice: $( 'notice' ).textContent } );
     test( 'the deleted page is listed under "deleted"', ! $( 'notes-deleted' ).hidden && $( 'notes-deleted' ).textContent.trim().length > 0, { hidden: $( 'notes-deleted' ).hidden, text: $( 'notes-deleted' ).textContent, pages: notes.pagesFor( partA ).map( ( h ) => ( { d: h.deleted, last: h.last, del: h.st.deleted, marks: h.marks } ) ) } );
     $( 'notice' ).querySelector( 'button' ).click();
-    await until( () => !! document.querySelector( 'button.note-thumb' ) );
-    test( 'Undo brings the page back', document.querySelector( 'button.note-thumb' )?.dataset.page === id );
+    await until( () => !! document.querySelector( 'button.note-thumb[data-page="' + id + '"]' ) );
+    test( 'Undo brings the page back', document.querySelector( 'button.note-thumb[data-page="' + id + '"]' )?.dataset.page === id );
 
     // ---- 2026-12-16 (his ask): a hold on a page's thumbnail opens a small menu with Delete page; it
     // asks first; the page goes to the deleted list with Undo; a tap still opens the page ----
@@ -488,11 +493,11 @@ export async function runCases( app, { check, stage, out } ) {
         test( 'the field is hers to type in: text can be chosen in it, and it is the ink\'s no longer', !! ta0 && getComputedStyle( ta0 ).pointerEvents === 'auto' && [ 'text', 'auto' ].includes( getComputedStyle( ta0 ).userSelect || getComputedStyle( ta0 ).webkitUserSelect ) );
         tap( np, [ 600, 900 ] );
         await settle();
-        test( 'a tap outside ends it; an empty box on a new page leaves nothing behind', np.edit === null && np.boxes.size === 0 && np.stored === false && notes.list().pages.length === pagesBefore && ! document.querySelector( '.np-box-edit' ) );
+        test( 'a tap outside ends it; an empty box leaves no box (the new page itself is kept)', np.edit === null && np.boxes.size === 0 && np.stored === true && notes.list().pages.length === pagesBefore + 1 && ! document.querySelector( '.np-box-edit' ) );
         tap( np, [ 200, 300 ] );
         type( np, 'a' );
         await settle();
-        test( 'her first letter stores the page and the box', np.stored === true && np.boxes.size === 1 && ( await shown( np.page.id ) ).length === 1 );
+        test( 'her first letter stores the box', np.stored === true && np.boxes.size === 1 && ( await shown( np.page.id ) ).length === 1 );
         const npId = np.page.id;
         await np.close();
         await settle();
@@ -1394,43 +1399,28 @@ export async function runCases( app, { check, stage, out } ) {
           test( 'scrolled into the next part the head names it at once, but the 3D view behind chooses it only when she lets go there',
             mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { mid, sel: viewer.selected, tab: card.active } );
         }
-        // the other region: a stop, not a page (the switch reloads the app): one more pull, or a tap
+        // 2026-12-16 (his ask: "seamlessly scroll"): the other region's page lies in the book too, under
+        // a join naming the region; it opens in place (no reload); leaving it opens that region
         if ( pq1 ) {
           const iq = flatIds.indexOf( pq1 ), dir = iq === 0 ? 'prev' : 'next', from = dir === 'prev' ? pa1 : pb1;
           const reopen = async () => { if ( openPage() ) await openPage().close(); await feature.openPageOf( info( from === pa1 ? P1 : P2 ), { pageId: from } ); return ready( await opened( from ) ); };
           if ( from !== pb1 ) pg = await reopen();
-          const rb = $( 'np-go-' + dir ), wantR = goLabel( dir, { kind: 'region', i: 1, name: { vi: 'Q', en: 'Q' }, labelKey: other.labelKey } );
-          test( 'next to a page of another region the book stops: a clear stop names the region ("' + t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ...")',
-            !! rb && rb.dataset.kind === 'region' && rb.getAttribute( 'aria-label' ) === wantR.text && ! pg.book.leaf[ dir ] && wantR.text.indexOf( t( 'np_go_' + dir + '_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0, { label: rb && rb.getAttribute( 'aria-label' ), want: wantR.text } );
+          await until( () => !! ( pg.book.leaf[ dir ] && pg.book.leaf[ dir ].ready ), 4000 );
+          const LR = pg.book.leaf[ dir ], wantR = goLabel( 'next', { kind: 'region', i: 1, name: { vi: 'Q', en: 'Q' }, labelKey: other.labelKey } );
+          const joinR = LR && LR.el.querySelector( '.nb-join' )?.textContent;
+          test( 'next to a page of another region the book goes on: its page follows under a join naming the region ("' + t( 'np_go_next_region' ) + ': ' + t( other.labelKey ) + ' · ...")',
+            !! LR && LR.el.dataset.page === pq1 && LR.tg.kind === 'region' && ! $( 'np-go-' + dir ) && ( dir === 'prev' || ( joinR || '' ).indexOf( t( 'np_go_next_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0 ), { join: joinR, want: wantR.text } );
           const went = [], hadNavigate = app.navigate, cover = window.__skull?.cover;
           app.navigate = ( url ) => { went.push( url ); };
-          const urlOk = ( s ) => { const u = s ? new URL( s ) : null; return !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes' && u.searchParams.get( 'notes' ) === pq1; };
+          const urlOk = ( x ) => { const u = x ? new URL( x ) : null; return !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes'; };
           try {
-            // scrolled to the stop and let go there: it stays (the region opens only on purpose)
-            const v = pg.ink.getView();
-            pg.ink.setView( { scale: v.scale, ox: v.ox, oy: dir === 'next' ? - 1e6 : 1e6 } );
-            await frames( 2 );
-            pg.onSettle();
-            await wait( 300 );
-            const stays = openPage() === pg && ! went.length;
-            // one more pull past the stop: the region opens the usual way, the page named in the address
-            const up = twoFingers( pg, dir === 'next' ? - 220 : 220 );
-            await frames( 2 );
-            const ready1 = $( 'np-go-' + dir )?.closest( '.np-go-band' )?.classList.contains( 'ready' );
-            up();
+            await pg.book.turn( dir );
+            const pq = await opened( pq1 );
+            test( 'turned to, the other region\'s page opens in place: no reload, the 3D view stays on this region', !! pq && pq.page.id === pq1 && ! went.length && app.section.id === here && !! pq.o.away, { page: pq && pq.page.id, went: went.length } );
+            await pq.close();
             await until( () => went.length > 0, 4000 );
             await wait( 650 );
-            test( 'the stop holds when she lets go on it; one more pull past it switches region the usual way (section, select, tab=notes, notes=<page>)',
-              stays && ready1 && urlOk( went[ 0 ] ) && ! openPage() && ! $( 'np-cover' ), { stays, ready1, url: went[ 0 ] } );
-            cover?.hide( false );
-            app.state.section = here;
-            // or a tap on the stop
-            pg = await reopen();
-            went.length = 0;
-            $( 'np-go-' + dir ).click();
-            await until( () => went.length > 0, 4000 );
-            await wait( 650 );
-            test( 'a tap on the stop switches region too', urlOk( went[ 0 ] ) && ! openPage() && ! $( 'np-cover' ), { url: went[ 0 ] } );
+            test( 'leaving that page opens its region the usual way (section, select, tab=notes)', urlOk( went[ 0 ] ) && ! openPage(), { url: went[ 0 ] } );
           } finally {
             app.navigate = hadNavigate;
             cover?.hide( false );
@@ -1468,7 +1458,7 @@ export async function runCases( app, { check, stage, out } ) {
           const nb2 = $( 'np-new' ), nr = nb2 && nb2.getBoundingClientRect();
           test( 'the page\'s bar always holds "+ ' + t( 'np_new' ) + '" (44 px, inside the window)', !! nb2 && nb2.textContent.includes( t( 'np_new' ) ) && nr.height >= 44 && nr.width >= 44 && nr.right <= innerWidth && !! nb2.querySelector( 'svg' ) );
           $( 'np-more' ).click();
-          test( 'the page\'s menu (...) holds "' + t( 'np_new' ) + '" too', !! $( 'np-menu-new' ) && $( 'np-menu-new' ).offsetHeight >= 44 );
+          test( 'the page\'s menu (...) holds extras only: no "' + t( 'np_new' ) + '", no "' + t( 'finger_switch' ) + '" (on the bar)', !! $( 'np-menu' ) && ! $( 'np-menu-new' ) && ! $( 'np-menu' ).querySelector( '#np-finger, [data-row="np_new"], [data-row="finger_switch"]' ), { menu: !! $( 'np-menu' ), rows: $( 'np-menu' ) && [ ...$( 'np-menu' ).querySelectorAll( '[data-row]' ) ].map( ( x ) => x.dataset.row ) } );
           escape();
           nb2.click();
           const rowsN = [ ...document.querySelectorAll( '#np-new-menu [data-bg]' ) ];
@@ -1707,6 +1697,21 @@ export async function runCases( app, { check, stage, out } ) {
       notes.writeDevice( dev0 );
       await settle();
     }
+    // ---- 2026-12-16 (his ask): the part's small live model in the page's corner ----
+    {
+      try { localStorage.setItem( 'skull.notes.mini', '1' ); } catch ( e ) { /* no storage */ }
+      if ( openPage() ) await openPage().close();
+      await show( partA );
+      const mp = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
+      await until( () => !! ( mp && mp.mini && mp.mini.session.frames > 0 ), 5000 );
+      const mini = $( 'np-mini' ), mr = mini && mini.getBoundingClientRect();
+      test( 'a note page shows its part\'s live model in the corner, inside the window, with open and hide buttons', !! mini && mr.right <= innerWidth && mr.bottom <= innerHeight && !! $( 'np-mini-open' ) && !! $( 'np-mini-hide' ) && viewer.suspended === true );
+      const shot = takeStill( app );
+      test( 'a still taken while it runs takes the 3D view back first (the corner model goes, comes back later)', !! shot && ! mp.mini && viewer.suspended === false );
+      await mp.close();
+      test( 'the page closed: the 3D view is its own again', ! $( 'np-mini' ) && viewer.suspended === false && ! app.viewLease );
+      await until( () => ! feature.holdsUnsaved( () => {} ) && notes.status().kept === 0, 5000 ); // its thumbnail written
+    }
     // ---- a write that fails: the line, nothing lost ----
     const st = notes.status();
     test( 'nothing is held unsaved at the end', st.notSaved === false && st.kept === 0 && feature.holdsUnsaved( () => {} ) === false, st );
@@ -1714,6 +1719,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'the cases ran to their end', false, String( error && error.stack || error ).slice( 0, 500 ) );
   } finally {
     // the page as it was found
+    try { if ( miniWas === null ) localStorage.removeItem( 'skull.notes.mini' ); else localStorage.setItem( 'skull.notes.mini', miniWas ); } catch ( e ) { /* no storage */ }
     try { const p = openPage(); if ( p ) await p.close(); } catch ( e ) { /* closed */ }
     feature.closeBgMenu();
     feature.closeMyNotes();
