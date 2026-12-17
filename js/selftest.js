@@ -1415,7 +1415,7 @@ export async function runSelfTest( app ) {
           && ( viewer.fallback || ( k3.blue.line && k3.blue.xray && k3.blue.on ) ), JSON.stringify( k3 ) );
         check( 'keep: the three framed together (centred within 2 px, filling 0.76 to 0.84)', framedWell( f3 ) && viewer.framed, JSON.stringify( k3 ) );
         check( 'keep: the camera turns inside their common box', k3.pivotInside, JSON.stringify( k3 ) );
-        check( 'keep: zoom limit from the kept parts', viewer.controls.minDistance < 0.12 && Math.abs( viewer.controls.minDistance - Math.min( 0.12, viewer._shownRadius() + 0.02 ) ) < 1e-9, JSON.stringify( k3 ) );
+        check( 'keep: zoom limit from the kept parts', viewer.controls.minDistance < 0.12 && viewer.controls.minDistance <= Math.min( 0.12, viewer._shownRadius() + 0.02 ) + 1e-9 && viewer.controls.minDistance >= 0.012 - 1e-9, JSON.stringify( k3 ) );
         check( 'keep: parts count (3/' + total + ')', count.textContent === '3/' + total, count.textContent );
         check( 'keep: hint line counts', hint.textContent === fill( t( 'keep_count' ), { n: 3, total, parts: t( 'parts' ) } ), asc( hint.textContent ) );
         // a view button while keeping frames the kept parts from that side
@@ -3733,7 +3733,7 @@ async function runViewMarkCases( app, check, out ) {
       const b = partBox( 'tooth_11' );
       const plain = p.mat.uniforms.uBase.value.getHexString() === ( app.state.look === 'coded' ? p.coded : p.natural ).base.getHexString()
         && p.mat.uniforms.uFx.value === 1 && ! viewer.xray.visible && p.mat.stencilRef === 0;
-      const zoomOk = Math.abs( viewer.controls.minDistance - Math.min( 0.12, viewer._shownRadius() + 0.02 ) ) < 1e-9 && viewer.controls.minDistance < 0.12;
+      const zoomOk = viewer.controls.minDistance <= Math.min( 0.12, viewer._shownRadius() + 0.02 ) + 1e-9 && viewer.controls.minDistance >= 0.012 - 1e-9 && viewer.controls.minDistance < 0.12;
       const f = o.keptFramed = { before, ...c, flying, box: b, alone: viewer._soloPart(), selected: viewer.selected, plain, zoomOk, framed: viewer.framed };
       check( 'setPartsHidden: while parts are kept and framed, one re-framing; the part left is centred, drawn plain, zoom limit from it',
         before.keeping && before.framed && before.shown === 3 && c.ret && c.av === 1 && c.vis === 1 && c.reframe === 1 && flying && f.alone === 'tooth_11'

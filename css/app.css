@@ -773,3 +773,8 @@ html.no3d #section-list { display: none; }
   #card-tabs button { font-size: 14px; padding: 4px 2px; }
   #parts-drawer { bottom: max(44px, var(--kb, 0px)); }
 }
+/* 2026-12-17 (his ask): every button with a press-and-hold menu shows it: a small corner triangle
+   (as iPadOS marks such buttons) */
+.has-hold { position: relative; }
+.has-hold::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 0; height: 0; border-style: solid; border-width: 0 0 7px 7px;
+  border-color: transparent transparent currentColor transparent; opacity: .7; pointer-events: none; }

@@ -489,6 +489,7 @@ class NotesFeature {
   // way (the deleted list, the notice with Undo): never gone for good. A tap still opens the page; a
   // move (the list scrolled) is no hold.
   holdable( btn, n ) {
+    btn.classList.add( 'has-hold' );
     let timer = 0, x0 = 0, y0 = 0;
     const stop = () => { clearTimeout( timer ); timer = 0; };
     btn.addEventListener( 'pointerdown', ( e ) => {
@@ -776,6 +777,7 @@ class NotesFeature {
         // brief 38: the bands over and under the sheet
         neighbours: ( cur ) => this.neighbours( cur ),
         goTo: ( tg, dir, extra ) => this.goTo( tg, dir, extra ),
+        contents: () => this.contents(),
         labelSheet: o.labelSheet || 0, group: o.group || null,
         labelNext: ( i, group ) => this.openPageOf( part, { bg: 'label', labelSheet: i, group: group || null } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
@@ -812,6 +814,22 @@ class NotesFeature {
     } finally { this.opening = false; }
   }
 
+  // 2026-12-17 (his ask): the table of contents of the note page: the one order (as My notes and the book)
+  async contents() {
+    const trees = await this.trees();
+    let words = {};
+    try { words = typeof this.notes.boxWords === 'function' ? await this.notes.boxWords() : {}; } catch ( e ) { words = {}; }
+    const { sections } = notesOrder( trees, this.notes.list(), this.renames );
+    return sections.map( ( { tree, groups } ) => ( {
+      id: tree.id, label: t( tree.labelKey ),
+      groups: groups.map( ( g ) => ( { name: g.names ? nameOf( g.names ) : null, parts: g.parts.map( ( p ) => {
+        const mp = ! p.diagrams && holds( this.app.section, tree.id ) ? this.app.manifest.parts.find( ( x ) => x.id === p.id ) : null;
+        const name = mp ? nameOf( { vi: mp.vi || mp.en, en: mp.en || mp.vi } ) : nameOf( p.name || { vi: p.id, en: p.id } );
+        return { id: p.id, name, pages: p.pages.map( ( h, i ) => ( { id: h.id, i: i + 1, title: h.title || '', star: ( h.tags || [] ).includes( BOOKMARK ),
+          part: h.part, sec: h.sec || tree.id, name: h.name, words: words[ h.id ] || '' } ) ) };
+      } ) } ) ),
+    } ) );
+  }
   // ---- brief 38: from one note page to the next, across parts and regions ----
   // the page before and the next page of the open page in the one order (notesOrder):
   // { prev, next } with each { page, part, sec, kind: 'page' | 'part' | 'region', i, n, name, labelKey }
@@ -1155,7 +1173,8 @@ class NotesFeature {
     if ( first ) main.append( el( 'span', 'my-notes-line', first.length > 60 ? first.slice( 0, 60 ) + '…' : first ) );
     if ( p.pages.length ) { row.classList.add( 'has-thumb' ); row.append( this.rowThumb( p.pages[ 0 ] ), main ); }
     else row.append( main );
-    row.addEventListener( 'click', () => { if ( p.diagrams || ( isGroup( p.id ) && p.pages.length ) ) this.openMarked( p.pages[ 0 ] ); else this.goToPart( p.id, tree.id ); } );
+    // 2026-12-17 (his ask): a part with pages opens its first page at once (a typed note alone: its card)
+    row.addEventListener( 'click', () => { if ( p.pages.length ) this.openMarked( { ...p.pages[ 0 ], sec: p.pages[ 0 ].sec || tree.id } ); else this.goToPart( p.id, tree.id ); } );
     if ( isGroup( p.id ) ) row.classList.add( 'my-notes-group-row' );
     if ( p.diagrams ) row.classList.add( 'my-notes-diagrams' );
     return row;
@@ -1192,12 +1211,12 @@ class NotesFeature {
       this.trees().then( () => { const info = this.groupInfo( h.part ); if ( info ) this.openPageOf( info, { pageId: h.id } ); } );
       return;
     }
-    if ( ! holds( this.app.section, sec ) || ! this.viewer.parts.has( h.part ) ) { this.goToPart( h.part, sec ); return; }
+    if ( ! holds( this.app.section, sec ) || ! this.viewer.parts.has( h.part ) ) { this.goToPart( h.part, sec, h.id ); return; }
     this.goToPart( h.part, sec );
     const info = { id: h.part, name: h.name, sec };
     requestAnimationFrame( () => this.openPageOf( this.box && this.box.part.id === h.part ? this.box.part : info, { pageId: h.id } ) );
   }
-  goToPart( id, sectionId ) {
+  goToPart( id, sectionId, pageId ) {
     if ( holds( this.app.section, sectionId ) ) {
       this.closeMyNotes();
       if ( this.viewer.parts.has( id ) ) {
@@ -1212,7 +1231,7 @@ class NotesFeature {
     // hers is held only in memory
     const go = () => {
       const url = new URL( location.href );
-      url.search = new URLSearchParams( { section: sectionId, select: id, tab: 'notes', lang: getLang() } ).toString();
+      url.search = new URLSearchParams( { section: sectionId, select: id, tab: 'notes', lang: getLang(), ...( pageId ? { notes: pageId } : {} ) } ).toString();
       url.hash = '';
       location.assign( url.href );
     };
