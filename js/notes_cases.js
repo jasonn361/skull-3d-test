@@ -158,7 +158,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'a note page opens over the whole app', !! page && openPage() === page && !! $( 'note-page' ) && document.documentElement.classList.contains( 'np-open' ) );
     test( 'the 3D view is hidden while the page is open: only the two drawing canvases show', $( 'view' ).hidden === true && canvases().sort().join() === 'np-ink,np-live', canvases() );
     test( 'the new page is stored as it opens and can be shared', page && page.stored === true && $( 'np-share' ).disabled === false && notes.list().pages.length === before + 1 );
-    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ].filter( ( b ) => ! [ 'finger', 'split' ].includes( b.dataset.tool ) ); // (the two switches are not tools)
+    const tools = [ ...document.querySelectorAll( '#np-bar .np-tool' ) ].filter( ( b ) => ! [ 'finger', 'split', 'view3d' ].includes( b.dataset.tool ) ); // (the two switches are not tools)
     test( 'the tools: pen, highlighter, eraser, select, tape, text, add, undo, redo; each at least 44 px',
       tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,text,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
     const bar = $( 'np-bar' ).getBoundingClientRect();
@@ -1401,6 +1401,8 @@ export async function runCases( app, { check, stage, out } ) {
           const mid = { sel: viewer.selected, head: headNow() };
           up();
           pg = await ready( await opened( pb1 ) );
+          // (2026-12-17: it follows once the scroll is at rest, so a fast scroll does not stop for it)
+          await until( () => viewer.selected === P2, 4000 );
           test( 'scrolled into the next part the head names it at once, but the 3D view behind chooses it only when she lets go there',
             mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { mid, sel: viewer.selected, tab: card.active } );
         }
