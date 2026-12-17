@@ -562,6 +562,42 @@ export async function runCases( app, { check, stage, out } ) {
         await settle();
         bx = await shown( pid );
         test( 'undo puts it back', bx.length === 1 && bx[ 0 ].hlc === hEdit && bx[ 0 ].x === from.x );
+        // 2026-12-17 (his ask): a sticky note sized every way and written on by hand; the ink rides with it
+        {
+          pg.addSticky();
+          await settle();
+          const e = pg.edit, sn = e && e.box, g = e && e.grips;
+          const big = ( k ) => { const r = g[ k ].getBoundingClientRect(); return r.width >= 43 && r.height >= 43; };
+          test( 'a new sticky note has room to write in, and handles on its right edge, bottom edge and corner (44 px or more)', !! sn && sn.h >= 100 && !! g && [ 'e', 's', 'se' ].every( big ), sn && { h: sn.h } );
+          const gr = g.se.getBoundingClientRect(), gx = gr.left + gr.width / 2, gy = gr.top + gr.height / 2, sc = pg.ink.getView().scale;
+          const pe = ( type, dx, dy ) => g.se.dispatchEvent( new PointerEvent( type, { pointerId: 41, pointerType: 'touch', isPrimary: true, clientX: gx + dx, clientY: gy + dy, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true } ) );
+          const w0 = sn.w, h0 = sn.h;
+          pe( 'pointerdown', 0, 0 ); pe( 'pointermove', 30 * sc, 40 * sc ); pe( 'pointermove', 60 * sc, 80 * sc ); pe( 'pointerup', 60 * sc, 80 * sc );
+          await settle();
+          const sb = ( await shown( pid ) ).find( ( x ) => x.note );
+          test( 'its corner handle makes it wider and taller, stored once', !! sb && Math.abs( sb.w - w0 - 60 ) <= 2 && Math.abs( sb.h - h0 - 80 ) <= 2, sb && { w: [ w0, sb.w ], h: [ h0, sb.h ] } );
+          pg.endEdit();
+          pg.setTool( 'pen' );
+          const r = pg.boxRect( sn );
+          draw( pg, seg( [ r[ 0 ] + 20, r[ 3 ] - 30 ], [ r[ 0 ] + 90, r[ 3 ] - 20 ] ) );
+          await settle();
+          const kept = ( await shown( pid ) ).some( ( x ) => x.note );
+          test( 'ink can be written on it, and it is kept with no typed words', pg.ink.inkIn( r ) === 1 && kept );
+          pg.ink.setTool( { tool: 'text' } );
+          draw( pg, seg( [ r[ 0 ] + 40, r[ 1 ] + 10 ], [ r[ 0 ] - 20, r[ 1 ] + 130 ], 6 ) );
+          await settle();
+          const note = () => [ ...pg.boxes.values() ].find( ( x ) => x.note );
+          const r2 = pg.boxRect( note() );
+          test( 'moved with the text tool, the ink on it goes along', Math.abs( r2[ 0 ] - r[ 0 ] + 60 ) <= 1 && r2[ 1 ] - r[ 1 ] > 90 && pg.ink.inkIn( r2 ) === 1, { r, r2 } );
+          press( '[data-tool="undo"]' );
+          await settle();
+          test( 'one undo puts the note and its ink back', !! note() && Math.abs( pg.boxRect( note() )[ 0 ] - r[ 0 ] ) <= 1 && pg.ink.inkIn( r ) === 1 );
+          press( '[data-tool="undo"]' );
+          press( '[data-tool="undo"]' );
+          await settle();
+          test( 'undo takes the ink and the new note away', ! ( await shown( pid ) ).some( ( x ) => x.note ) && pg.ink.inkIn( r ) === 0 );
+          pg.ink.setTool( { tool: 'text' } );
+        }
         // the lasso: move with a stroke, recolour, duplicate, delete
         press( '[data-tool="select"]' );
         b1 = [ ...pg.boxes.values() ][ 0 ];
@@ -836,6 +872,32 @@ export async function runCases( app, { check, stage, out } ) {
           test( 'undo brings the picture of the first view back', pics().length === 1 && pics()[ 0 ].pic.id === box0.id );
           press( '[data-tool="redo"]' );
           await settle();
+          // 2026-12-17 (his ask): ink drawn on the 3D picture turns with the model
+          {
+            const q2 = pics()[ 0 ], t2 = q2.top ?? q2.y, H2 = q2.w * q2.pic.ar, c = [ q2.x + q2.w / 2, t2 + H2 / 2 ];
+            const tool1 = pg.ink.tool;
+            pg.setTool( 'pen' );
+            draw( pg, ring( c[ 0 ], c[ 1 ], 12, 12 ) );
+            await settle();
+            const near = [ c[ 0 ] - 20, c[ 1 ] - 20, c[ 0 ] + 20, c[ 1 ] + 20 ], had = pg.ink.inkIn( near );
+            await pg.editView( q2 );
+            await until( () => pg.viewEdit && pg.viewEdit.session );
+            const ed2 = pg.viewEdit;
+            const lifted = !! ed2.riders && ed2.riders.length === 1 && pg.ink.inkIn( near ) === 0 && !! document.querySelector( '.np-view-ink' );
+            ed2.session.turn( 160, 0 );
+            await frames( 3 );
+            const now = ed2.riders && ed2.riders[ 0 ].now && { ...ed2.riders[ 0 ].now };
+            $( 'np-view-done' ).click();
+            await until( () => ! pg.viewEdit );
+            await settle();
+            test( 'ink drawn on a 3D picture rides on the model while it turns, and stays where the model took it', had === 1 && lifted && !! now && Math.hypot( now.nx - c[ 0 ], now.ny - c[ 1 ] ) > 4 && pg.ink.inkIn( near ) === 0, { had, lifted, now } );
+            press( '[data-tool="undo"]' );
+            await settle();
+            test( 'undo puts the picture and its ink back as they were', pg.ink.inkIn( near ) === 1 );
+            press( '[data-tool="undo"]' );
+            await settle();
+            pg.setTool( tool1 );
+          }
           pg.choosePic( pics()[ 0 ] );
           document.querySelector( '.np-pic-del' ).click();
           await settle();
