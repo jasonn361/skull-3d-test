@@ -14,6 +14,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
+import { latinOf } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
@@ -1742,6 +1743,14 @@ class NotePage {
       a.style.color = labelColour( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
+      // the Vietnamese page: the official Latin name on its own small line under the answer
+      const la = latinOf( this.label.pins[ i ]?.id );
+      if ( la ) {
+        const l = el( 'span', 'np-label-latin', la );
+        l.lang = 'la';
+        l.style.left = ( r.x + 30 ) + 'px'; l.style.top = ( r.y + 36 ) + 'px'; l.style.width = ( r.w - 30 ) + 'px';
+        box.append( l );
+      }
     } );
     return box;
   }
@@ -1778,7 +1787,11 @@ class NotePage {
     if ( ! this.answers || this.closed ) return;
     c.fillStyle = '#5b6b82'; c.font = '400 13px ' + font;
     const names = this.answerNames();
-    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => { c.fillStyle = labelColour( i ); c.fillText( names[ i ], r.x + 30, r.y + 33 ); } );
+    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
+      c.fillStyle = labelColour( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
+      const la = latinOf( L.pins[ i ]?.id );
+      if ( la ) { c.fillStyle = '#5b6b82'; c.font = 'italic 400 11.5px ' + font; c.fillText( la, r.x + 30, r.y + 49 ); }
+    } );
   }
   syncSel( info ) {
     if ( this.closed ) return;

@@ -4,6 +4,7 @@
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { MODES } from './review.js';
 import { shortDate } from './progress.js';
+import { latinOf } from './content.js';
 
 export function el( tag, className, text ) {
   const node = document.createElement( tag );
@@ -207,7 +208,18 @@ export function questionView( view, ctx ) {
     return p;
   };
   const skip = exam ? btn( t( 'exam_skip' ), 'rv-btn rv-skip', () => ctx.onNext() ) : null;
-  const finish = () => { nextAt = performance.now(); next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
+  // once answered (and the answer is shown), the Vietnamese page adds the item's Latin name as its own
+  // labelled line, to learn with the name (person, 2026-12-17); the English page has none
+  const latinLine = () => {
+    const name = ! hide && latinOf( view.item );
+    if ( ! name || after.querySelector( '.rv-latin' ) ) return;
+    const p = el( 'p', 'rv-latin latin-line', t( 'latin_name' ) + ': ' );
+    const i = el( 'i', null, name );
+    i.lang = 'la';
+    p.append( i );
+    after.append( p );
+  };
+  const finish = () => { latinLine(); nextAt = performance.now(); next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
   // in the exam a pick shows only which one she chose
   const marked = ( list, v, key ) => {
     for ( const x of list.children ) {

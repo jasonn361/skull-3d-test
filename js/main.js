@@ -11,7 +11,7 @@ import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
 import { SECTIONS, REGISTRY, chooseSection } from './sections.js';
 import { RegionPicker, LayerChips, OtherRegions, layerOf } from './region_picker.js';
-import { loadAltNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
+import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 import { readJson, joinManifests, allUrls } from './joined.js';
 
@@ -38,6 +38,8 @@ const section = chooseSection( S.section );
 loadRenames();
 // alt_names.json: the "còn gọi: …" line under a Vietnamese name; a card drawn before it arrived is redrawn
 loadAltNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
+// latin_names.json: the "Tên Latin: …" line (Vietnamese page only); a card drawn before it arrived is redrawn
+loadLatinNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
 const SETTINGS_KEY = 'skull.settings';
 const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
 

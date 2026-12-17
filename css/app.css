@@ -196,6 +196,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 #card-fold { color: var(--muted); }
 .card-head h2 { margin: 6px 0 2px; font-size: 19px; font-weight: 650; line-height: 1.25; }
 #card-alt { margin: 0 0 6px; font-size: 13.5px; }
+#card-latin { margin: 0 0 6px; font-size: 13.5px; }
+.latin-line i { font-style: italic; }
 #card-facts, .facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 10px; font-size: 13.5px; }
 #card-facts { font-size: 15px; margin-bottom: 0; }
 #card-facts dt, .facts dt { color: var(--muted); }
