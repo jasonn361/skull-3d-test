@@ -83,7 +83,8 @@ export function renderCard( manifest, part, side = part?.side ) {
   const facts = [];
   facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
   const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );
-  facts.push( [ t( 'side' ), sideLabel ] );
+  // (a part with no side at all, such as a layer inside bone, has no side row)
+  if ( side !== 'none' ) facts.push( [ t( 'side' ), sideLabel ] );
   if ( part.fdi ) {
     facts.push( [ t( 'fdi' ), String( part.fdi ) ] );
     const other = toothNumbers( part.fdi );

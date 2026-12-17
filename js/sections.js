@@ -157,7 +157,7 @@ const CASE_MODULES = {
 };
 // the numbers and lists a registry region may set under view (anything else there is ignored)
 const VIEW_KEYS = [ 'fitRadius', 'fitRadiusH', 'fitFill', 'homeFill', 'focusFill', 'focusFillSmall', 'minDistance', 'maxDistance',
-  'focusFrame', 'focusFit', 'focusSphereFill', 'focusMinRadius', 'focusMinDistance', 'focusMaxDistance', 'framingCases' ];
+  'focusFrame', 'focusFit', 'focusSphereFill', 'focusMinRadius', 'focusMinDistance', 'focusMaxDistance', 'framingCases', 'partView' ];
 
 const NO_PARTS = /(?!)/;
 
@@ -215,6 +215,9 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
     options.levelUrl = ( level ) => packedName( plainUrl( level ) );
   }
   // the leg's own texts (true) or only a limb's view names ("views": the arm)
+  // the inside of bone ("spread_off"): its layers sit one inside the other and its pieces stand apart already, so there
+  // is no spread at all there (no spread on a tap, no "Spread apart" button; the iPad spread check leaves it out)
+  if ( region.spread_off ) { options.spreadOnSelect = false; options.noSpread = true; }
   if ( region.model_strings ) options.modelStrings = region.model_strings === 'views' ? 'views' : true;
   // its layers (content/layers.json ids): two or more give the Parts panel its layer buttons
   if ( Array.isArray( region.layers ) && region.layers.length ) options.layers = [ ...region.layers ];
