@@ -447,8 +447,19 @@ export const CHECKS = [
             out.push( { sel, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
           }
           v.setApart( false, 0 );
-          return { list: out, parts: all.length };
+          // every part, from the region's usual view and from the front: nothing left inside
+          // anything else (the plans only, no drawing; 2026-12-17: the vomer was left in the
+          // sphenoid with tooth 23 or 13 selected, seen from the skull's usual view)
+          const W = v._world(), clash = [];
+          const keep = W.eye, eyes = [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ];
+          for ( const e of eyes ) {
+            W.look( e );
+            for ( const k of all ) { const P = W.planned( k ); if ( P?.left?.length ) clash.push( k + ' [' + e.map( ( x ) => x.toFixed( 1 ) ).join() + ']: ' + P.left.map( ( x ) => x.join( '+' ) ).join( ', ' ) ); }
+          }
+          if ( keep ) W.look( keep );
+          return { list: out, parts: all.length, clash };
         } );
+        t.ok( ! r.clash.length, id + ': no part left inside another, for any selected part, from the usual view and the front (' + r.clash.length + ')', r.clash.slice( 0, 6 ).join( '; ' ) );
         for ( const x of r.list ) {
           const tag = id + ' / ' + x.sel + ': ';
           t.ok( x.moved > 0, tag + 'the spread moves the other parts (' + x.moved + ')' );

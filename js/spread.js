@@ -902,9 +902,22 @@ export class SpreadWorld {
       let v0 = o;
       if ( hitsPlaced( us, o ) ) {
         // (else with a piece beside it, where that is clear)
-        const Q = placed.find( ( P ) => ! P.us.some( ( Y ) => Y.row ) && P.us.some( ( Y ) => meets( U0, Y ) ) && ! hitsPlaced( us, P.v ) && ! inSel( U0, P.v ) && path( U0, P.v ) );
+        // (else with a piece beside it, then with any piece, the nearest to its own place first,
+        // where that is clear; else the nearest clear place along its own line or any of the
+        // cube's directions: a part wedged between two pieces, the vomer between the upper jaw
+        // and the sphenoid, is never left inside one of them)
+        const okAt = ( v ) => ! hitsPlaced( us, v ) && ! inSel( U0, v ) && out( U0, v ) && path( U0, v ) && ! this.crosses( U0.ids, v );
+        const byNear_ = placed.filter( ( P ) => ! P.us.some( ( Y ) => Y.row ) ).sort( ( a, b ) => ( P => P.us.some( ( Y ) => meets( U0, Y ) ) ? 0 : 1 )( a ) - ( P => P.us.some( ( Y ) => meets( U0, Y ) ) ? 0 : 1 )( b ) || len( sub( a.v, o ) ) - len( sub( b.v, o ) ) );
+        const Q = byNear_.find( ( P ) => okAt( P.v ) );
         if ( Q ) v0 = Q.v;
-        else for ( let t = len( o ) + step; t <= len( o ) + 0.1; t += step ) { const v = mul( d0, t ); if ( ! hitsPlaced( us, v ) && ! inSel( U0, v ) ) { v0 = v; break; } }
+        else {
+          let best_ = null;
+          for ( const d of [ d0, ...DIRS ] ) for ( let t = step; t <= len( o ) + 0.1 && ( ! best_ || len( sub( mul( d, t ), o ) ) < best_.f ); t += step ) {
+            const v = mul( d, t );
+            if ( okAt( v ) ) { const f = len( sub( v, o ) ); if ( ! best_ || f < best_.f ) best_ = { v, f }; break; }
+          }
+          if ( best_ ) v0 = best_.v;
+        }
       }
       put( us, v0 );
     }
