@@ -29,7 +29,7 @@ def shapes():
     c, n = outward(M, 'mandible', P(-30, 1530, 36), [0.6, 1, 0.3], reach=0.012)
     S['mandible.retromolar_triangle'] = {'kind': 'area', 'ellipse': [c, n, [0, 0, 1], 0.0075, 0.005]}
     # the submandibular fossa: inner surface of the body under the back of the mylohyoid line
-    c, n = outward(M, 'mandible', P(-22, 1513, 40), [1, -0.25, 0])
+    c, n = outward(M, 'mandible', P(-22, 1509, 40), [1, -0.1, 0])
     S['mandible.submandibular_fossa'] = {'kind': 'area', 'ellipse': [c, n, [-0.25, 0.15, 1], 0.011, 0.006]}
     # the sublingual fossa: inner surface above the front of the mylohyoid line, beside the mental spines
     c, n = outward(M, 'mandible', P(-12, 1517, 60), [0.6, 0.15, -1])
@@ -42,7 +42,7 @@ def shapes():
     S['mandible.masseteric_tuberosity'] = {'kind': 'area', 'ellipse': [c, n, [0, 0.8, -0.6], 0.011, 0.008]}
     c, n = outward(M, 'mandible', P(-40, 1530, 17), [1, -0.2, -0.1], reach=0.012)
     S['mandible.pterygoid_tuberosity'] = {'kind': 'area', 'ellipse': [c, n, [0, 0.8, -0.6], 0.011, 0.008]}
-    VIEW = {'mandible.pterygoid_tuberosity': [0.55, -0.35, -0.75], 'mandible.submandibular_fossa': [0.6, -0.35, -0.7],
+    VIEW = {'mandible.pterygoid_tuberosity': [0.55, -0.35, -0.75], 'mandible.submandibular_fossa': [0.7, 0.1, -0.7],
             'mandible.sublingual_fossa': [0.35, 0.35, -0.85], 'mandible.retromolar_triangle': [0.3, 0.85, 0.4],
             'mandible.coronoid_notch': [-0.45, 0.1, 1], 'mandible.mandibular_notch': [-0.8, 0.5, 0.2]}
     for k, v in VIEW.items():

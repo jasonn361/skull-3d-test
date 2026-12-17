@@ -61,6 +61,7 @@ def main():
     R = {lv: read(f'models/skull/landmark_regions_{lv}.json') for lv in LEVELS}
     old = [l for l in L['landmarks'] if l['card'] not in ids]
     new = []
+    grown = []
     for i, (cid, s) in enumerate(sorted(shapes.items())):
         part, kind = s['part'], s['kind']
         z, k = ZK[kind]
@@ -68,10 +69,22 @@ def main():
         anchors = paint.anchors(s)
         mark = {'z': z, 'k': k, 'a': [[*r5(p), *[round(float(x), 3) for x in unit(n)]] for p, n in anchors], 'c': COLOURS[i % len(COLOURS)]}
         f_full = paint.field(s, 'full')
-        mark['mm2'] = int(round(region_area_mm2(M['full'][part], f_full)))
+        mark['mm2'] = int(round(paint.expected_mm2(s)))
         for lv in LEVELS:
-            f = f_full if lv == 'full' else paint.field(s, lv)
-            reg = region_from_field(M[lv][part], f, soft_mm=3.0)
+            if 'band' in s:
+                # a notch or a ridge: drawn as a line on that level's surface (as the skull's other drawn lines)
+                reg = paint.drawn(s, lv)
+            else:
+                # painted; on a level with too few vertices there the shape grows (by whole triangles) until it
+                # covers at least 0.6 of its own area, as the skull's other painted points do
+                f = paint.field(s, lv)
+                for grow in np.arange(0, 0.0035, 0.0005):
+                    g = np.where(f < 0.0039, f - grow, f)
+                    reg = region_from_field(M[lv][part], g, soft_mm=3.0)
+                    if reg and region_area_mm2(M[lv][part], g) >= 0.6 * mark['mm2']:
+                        break
+                if grow > 0:
+                    grown.append(f'{cid}:{lv}+{grow * 1000:.1f}mm')
             assert reg, (cid, lv)
             R[lv]['marks'][cid] = {**mark, lv: reg}
         p, n = anchors[0]
@@ -129,6 +142,7 @@ def main():
     write(E, 'content/skull/entities.json')
     write(I, 'content/index.json', spaced=True)
     write(A, 'content/alt_names.json', spaced=True)
+    print('grown:', ', '.join(grown))
     print('skull extras:', len(new), 'landmarks;', ', '.join(f"{l['id']} {R['full']['marks'][l['id']]['mm2']} mm2" for l in new))
 
 
