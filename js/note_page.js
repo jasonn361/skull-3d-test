@@ -2997,22 +2997,36 @@ class NotePage {
     const img = b.el.firstChild, id = b.pic.id;
     if ( img.dataset.pic === id ) return;
     img.dataset.pic = id;
+    const kept = this.keptUrl( id );
+    if ( kept ) { img.src = kept; b.el.classList.remove( 'missing' ); return; }
     this.picUrl( id ).then( ( url ) => {
       if ( img.dataset.pic !== id ) return;
       if ( url ) { img.src = url; b.el.classList.remove( 'missing' ); } else { b.el.classList.add( 'missing' ); b.el.title = t( 'np_pic_missing' ); }
     } );
   }
+  // a kept picture: its URL at once (it shows in the same frame, decoded)
+  keptUrl( id ) {
+    const k = PIC_KEEP.get( id );
+    if ( ! k || this.closed ) return null;
+    this.picImgs.set( id, k.img );
+    if ( ! this.picViews.has( id ) ) this.picViews.set( id, k.view );
+    if ( ! this.picReads.has( id ) ) this.picReads.set( id, Promise.resolve( k.url ) );
+    return k.url;
+  }
   picUrl( id ) {
     let p = this.picReads.get( id );
+    if ( ! p && this.keptUrl( id ) ) p = this.picReads.get( id );
     if ( ! p ) {
       p = this.notes.readBlob( id ).then( ( r ) => {
         if ( ! r || ! ( r.jpeg instanceof Uint8Array ) ) return null;
         this.picViews.set( id, okPicView( r.view ) ? r.view : null );
+        if ( this.keptUrl( id ) ) return PIC_KEEP.get( id ).url;
         const url = bytesUrl( r.jpeg ), img = new Image();
         img.src = url;
         img.dataset.url = url;
         this.picImgs.set( id, img );
         if ( this.closed ) { URL.revokeObjectURL( url ); return null; }
+        keepPic( id, img, url, this.picViews.get( id ) );
         return url;
       }, () => null );
       this.picReads.set( id, p );
@@ -4157,7 +4171,43 @@ export function picHoles( boxes ) {
   }
   return out;
 }
-const dropImages = ( m ) => { for ( const img of m.values() ) { const u = img.dataset.url || img.src; img.removeAttribute( 'src' ); try { URL.revokeObjectURL( u ); } catch ( e ) { /* gone */ } } };
+const dropImages = ( m ) => { for ( const [ id, img ] of m ) { if ( PIC_KEEP.get( id )?.img === img ) continue; const u = img.dataset.url || img.src; img.removeAttribute( 'src' ); try { URL.revokeObjectURL( u ); } catch ( e ) { /* gone */ } } };
+// 2026-12-17 (his ask: pictures must not blink in or go blank as she scrolls through her pages): the
+// pictures of the last pages seen stay read and decoded, shared by the open page and the pages drawn
+// next to it (a picture's id names its bytes for good: a new view is a new picture)
+const PIC_KEEP = new Map(); // picture id -> { img, url, view }
+const KEEP_PICS = 40;
+function keepPic( id, img, url, view ) {
+  PIC_KEEP.delete( id );
+  PIC_KEEP.set( id, { img, url, view } );
+  for ( const [ k, v ] of PIC_KEEP ) {
+    if ( PIC_KEEP.size <= KEEP_PICS ) break;
+    if ( current && current.picImgs.get( k ) === v.img ) continue; // on the open page
+    PIC_KEEP.delete( k );
+    v.img.removeAttribute( 'src' );
+    try { URL.revokeObjectURL( v.url ); } catch ( e ) { /* gone */ }
+  }
+}
+// a page's pictures, decoded, from what is kept (read once)
+export async function keptPics( notes, boxes ) {
+  const out = new Map();
+  for ( const b of boxes || [] ) {
+    if ( ! b.pic || out.has( b.pic.id ) ) continue;
+    const id = b.pic.id, k = PIC_KEEP.get( id );
+    if ( k ) { out.set( id, k.img ); continue; }
+    let r = null;
+    try { r = await notes.readBlob( id ); } catch ( e ) { r = null; }
+    if ( ! r || ! ( r.jpeg instanceof Uint8Array ) ) continue;
+    if ( PIC_KEEP.has( id ) ) { out.set( id, PIC_KEEP.get( id ).img ); continue; }
+    const url = bytesUrl( r.jpeg ), img = new Image();
+    img.src = url;
+    img.dataset.url = url;
+    try { await img.decode(); } catch ( e ) { URL.revokeObjectURL( url ); continue; }
+    keepPic( id, img, url, okPicView( r.view ) ? r.view : null );
+    out.set( id, img );
+  }
+  return out;
+}
 
 // One thumbnail of a stored page that has none (a blank, lined or grid page), made from its ink
 // without opening it. Only while no note page is open (the two canvases are shared).
