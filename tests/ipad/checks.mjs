@@ -307,4 +307,82 @@ export const CHECKS = [
       }
     },
   },
+  {
+    // the person (2026-12-16, again 2026-12-17): paired landmarks must show on both sides in every region.
+    // Generic: every ready region, now and later. (1) data: a landmark on one of a pair of real parts
+    // (*_r / *_l) is also on the other; on a midline part a landmark drawn only on one side, more than
+    // 10 mm off the midline, has a twin on the other side. (2) display: where both sides are real parts,
+    // selecting one paints its landmarks on the other side too; where the other side is a faint mirror,
+    // the mirror is there.
+    id: 'mirror', title: 'Paired landmarks show on both sides in every region', orientations: [ 'portrait' ],
+    async run( t ) {
+      const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
+      t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
+      for ( const id of ids ) {
+        const { ctx, page } = await t.open( '?section=' + id );
+        const r = await page.evaluate( async () => {
+          const app = window.skullApp;
+          await app.featuresReady;
+          const f = app.landmarks, v = app.viewer;
+          if ( ! f ) return { none: true };
+          const other = ( part ) => { const m = /_(r|l)$/.exec( part || '' ); return m ? part.slice( 0, -1 ) + ( m[ 1 ] === 'r' ? 'l' : 'r' ) : null; };
+          const xsOf = ( e ) => {
+            const rec = f.regions.byId.get( e.id ), mesh = v.parts.get( e.part )?.mesh, xs = [];
+            if ( rec && mesh ) {
+              const cut = f.regions._cut( rec, v.level, mesh.geometry ), pos = mesh.geometry.getAttribute( 'position' );
+              if ( cut?.corners ) cut.corners.forEach( ( c, i ) => { if ( cut.g[ i ] < 0 ) xs.push( pos.getX( c ) ); } );
+              else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
+            }
+            if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.level ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );
+            if ( ! xs.length && e.p ) xs.push( e.p[ 0 ] );
+            return xs;
+          };
+          const cards = new Map();
+          for ( const e of f.byId.values() ) { if ( ! cards.has( e.part ) ) cards.set( e.part, new Set() ); cards.get( e.part ).add( e.card.id ); }
+          const missing = [], oneSided = [];
+          for ( const e of f.byId.values() ) {
+            const o = other( e.part );
+            const def = app.manifest.parts.find( ( x ) => x.id === e.part );
+            if ( o && v.parts.has( o ) ) {
+              // (a midline item two bones make together, the posterior nasal spine, lies on either one)
+              if ( ! cards.get( o )?.has( e.card.id ) && Math.max( ...xsOf( e ).map( Math.abs ) ) > 0.006 ) missing.push( e.id + ' (none on ' + o + ')' );
+            } else if ( ! o && def?.center && Math.abs( def.center[ 0 ] ) < 0.003 && ! def.fdi ) {
+              const d = xsOf( e ).map( ( x ) => x - def.center[ 0 ] );
+              if ( ! d.length ) continue;
+              const far = Math.max( ...d.map( Math.abs ) );
+              const oneSide = d.every( ( x ) => x > - 0.003 ) || d.every( ( x ) => x < 0.003 );
+              if ( oneSide && far > 0.010 ) {
+                const sign = Math.sign( d.reduce( ( a, b ) => a + b, 0 ) );
+                const twin = [ ...f.byId.values() ].some( ( x ) => x !== e && x.part === e.part && x.card.id === e.card.id && xsOf( x ).some( ( q ) => Math.sign( q - def.center[ 0 ] ) === - sign ) );
+                if ( ! twin ) oneSided.push( e.id + ' (' + Math.round( far * 1000 ) + ' mm, one side only)' );
+              }
+            }
+          }
+          // display: a pair of real parts with landmarks, no faint mirror: one selected, its landmarks on the other
+          const pair = [ ...cards.keys() ].find( ( p ) => /_r$/.test( p ) && cards.has( other( p ) ) );
+          let display = null;
+          if ( pair && ! v.ghostModel ) {
+            app.pickFromList( pair );
+            await new Promise( ( ok ) => setTimeout( ok, 1500 ) );
+            const painted = f.twins?.shown() || [];
+            const want = [ ...f.byId.values() ].filter( ( e ) => e.part === pair && ( e.curve || f.regions.byId.get( e.id ) ) ).length;
+            display = { pair, painted: painted.filter( ( x ) => f.byId.get( x )?.part === other( pair ) ).length, want: Math.min( want, f.regions.display?.ids?.length || want ) };
+          } else if ( pair || [ ...cards.keys() ].some( ( p ) => /_r$/.test( p ) ) ) {
+            display = { mirror: !! v.ghostModel, fixed: !! v.ghostFixed };
+          }
+          return { missing, oneSided, display, ghost: !! v.ghostModel };
+        } );
+        if ( r.none ) { await ctx.close(); continue; }
+        t.ok( ! r.missing.length, id + ': every landmark of a paired part is on both sides (' + r.missing.length + ' missing)', r.missing.slice( 0, 8 ).join( ', ' ) );
+        t.ok( ! r.oneSided.length, id + ': no paired landmark on a midline bone is drawn on one side only', r.oneSided.slice( 0, 8 ).join( ', ' ) );
+        if ( r.display?.pair ) {
+          t.ok( r.display.want > 0 && r.display.painted >= r.display.want, id + ': selecting ' + r.display.pair + ' paints its landmarks on the other side too (' + r.display.painted + ' of ' + r.display.want + ')' );
+          await t.shot( 'mirror-' + id, page );
+        } else if ( r.display ) {
+          t.ok( r.display.mirror, id + ': the other side of a one-sided model is shown as its mirror' );
+        }
+        await ctx.close();
+      }
+    },
+  },
 ];
