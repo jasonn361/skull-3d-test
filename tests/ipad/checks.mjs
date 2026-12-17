@@ -417,6 +417,9 @@ export const CHECKS = [
               return { missing, n: listed.size };
             } );
             t.ok( r.n > 0 && ! r.missing.length, id + ' ' + lang + ': All regions lists every region of the picker (' + r.n + ' listed)', r.missing.join( ', ' ) );
+            // the person (2026-12-17): every region has practice questions (the skull had none)
+            const none = await p.evaluate( () => [ ...document.querySelectorAll( '#scope-regions [data-region]' ) ].filter( ( li ) => li.querySelector( '.rv-region-none' ) ).map( ( li ) => li.dataset.region ) );
+            t.ok( ! none.length, id + ' ' + lang + ': every region has practice questions', none.join( ', ' ) );
             await t.shot( 'scope-all-' + id + '-' + lang, p );
           }
           if ( scope === 'custom' ) {
