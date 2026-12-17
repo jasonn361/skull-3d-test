@@ -484,6 +484,7 @@ export class Viewer {
     // "Spread apart" (see the section of that name): on, the centre part, the target offsets
     // (part id -> Vector3, model metres; empty while off), the offsets on screen (cur), the
     // animation in progress and the value k on screen (u, the shading's uApart)
+    this.spreadScale = 1;
     this._ap = { on: false, id: null, to: new Map(), cur: new Map(), anim: null, u: 0, paths: new Map(), plan: null, computeMs: 0, solidMs: 0,
       rails: [], rail: { i: - 1, t: 0 }, settled: false, rest: new THREE.Vector3(), applied: new Set(), slid: new Map(),
       // her own moves against the automatic spreads (see _apartNext, _railReturn): base: the
@@ -1534,7 +1535,22 @@ export class Viewer {
   _apartMs( ms ) { return ms > 0 && ! reducedMotion() ? ms : 0; }
 
   // the target offset of a part while spread (null: none)
-  _apOff( id ) { return this._ap.on ? this._ap.to.get( id ) || null : null; }
+  _apOff( id ) { const o = this._ap.on ? this._ap.to.get( id ) || null : null; return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o; }
+
+  // The spread's slider (spreadScale, 0.5 to 3; 1: the plan's own distances): every part but the
+  // selected one stands that many times as far off its home, on the same line; the selected part
+  // stays where it is. Only the drawing (and what is measured from it) changes: the plan, its
+  // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
+  _spreadK( id ) { return id === this.selected ? 1 : this.spreadScale || 1; }
+  setSpreadScale( k ) {
+    k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
+    if ( k === this.spreadScale ) return;
+    this.spreadScale = k;
+    const a = this._ap;
+    if ( ! a.anim && a.cur ) this._apartShow( 1, a.cur, a.u );
+    this.requestRender( true );
+    this.emit( 'rails', this.railState );
+  }
 
   // the selection moved while spread: re-centred on the new part (it slides home, the others
   // from where they are to their new places), or everything goes back when none is left
@@ -1649,7 +1665,7 @@ export class Viewer {
     let m = 0;
     for ( const [ id, o ] of this._ap.to ) {
       const p = this.parts.get( id );
-      if ( p.mesh && p.mesh.visible ) m = Math.max( m, o.length() );
+      if ( p.mesh && p.mesh.visible ) m = Math.max( m, o.length() * this._spreadK( id ) );
     }
     return m;
   }
@@ -1668,7 +1684,8 @@ export class Viewer {
       else v = ( from.get( id ) || new THREE.Vector3() ).clone().lerp( t || _zero, e );
       if ( v ) next.set( id, v );
       if ( ! p || ! p.mesh ) continue;
-      if ( v ) p.mesh.matrix.makeTranslation( v.x, v.y, v.z ); else p.mesh.matrix.identity();
+      const sk = v ? this._spreadK( id ) : 1;
+      if ( v ) p.mesh.matrix.makeTranslation( v.x * sk, v.y * sk, v.z * sk ); else p.mesh.matrix.identity();
       p.hullMesh.matrix.copy( p.mesh.matrix );
       p.mesh.matrixWorldNeedsUpdate = p.hullMesh.matrixWorldNeedsUpdate = true;
     }
