@@ -1215,7 +1215,9 @@ class ReviewFeature {
     const fresh = this.viewer.selected !== parts[ 0 ];
     if ( fresh ) this.host.selectPart( parts[ 0 ] );
     if ( this.paint( view, { fly: ! fresh } ) ) {
-      if ( view.kind === 'name_it' ) this.alone( view );
+      // any question on a landmark another bone covers (a lower molar's cusp under the upper
+      // teeth, 2026-12-17) shows its bone alone, or the painted spot is not seen
+      this.alone( view );
       // a bone just selected flies to its own framing first; the turn to the landmark comes after
       // it, or that flight would replace it
       if ( fresh ) this.flyAfterSelect( view );

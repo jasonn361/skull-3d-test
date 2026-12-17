@@ -539,7 +539,8 @@ export class Viewer {
       if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
-      const natural = naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
+      // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
+      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
     }
@@ -1203,11 +1204,21 @@ export class Viewer {
       const r = g.boundingSphere && ! g.boundingSphere.isEmpty() ? g.boundingSphere.radius : 0;
       if ( r ) min = Math.min( min, Math.max( 0.012, r * 1.6 + reach ) );
     }
+    // a card that shows something small on the model (the incisor overlaps: js/dental_marks.js) may come closer
+    if ( this.closeLook ) min = Math.min( min, this.closeLook + reach );
     // the near plane comes along, so a close look cuts nothing
     const near = Math.max( 0.002, Math.min( 0.01, min * 0.3 ) );
     if ( Math.abs( this.camera.near - near ) > 1e-6 ) { this.camera.near = near; this.camera.updateProjectionMatrix(); }
     const an = this._ap.anim;
     if ( an ) { if ( an.minFrom === undefined ) an.minFrom = this.controls.minDistance; an.minTo = min; } else this.controls.minDistance = min;
+  }
+
+  // how close the camera may come while such a card is open (metres), or 0 for the usual limit
+  setCloseLook( r ) {
+    const next = r > 0 ? r : 0;
+    if ( next === ( this.closeLook || 0 ) ) return;
+    this.closeLook = next;
+    this._zoomLimit();
   }
 
   // radius of a sphere around the parts shown (from their bounding spheres); 0 when none

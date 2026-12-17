@@ -388,6 +388,21 @@ async function start() {
       return feature;
     } catch ( error ) { console.warn( 'relations not loaded:', error.message ); return null; }
   } )();
+  // The teeth's numbering and occlusion cards show what they are about on the model (js/dental_marks.js);
+  // asked for after the first frame, only where a section has such cards (the skull).
+  app.dentalReady = ( async () => {
+    try {
+      if ( section.id !== 'skull' || ! sectionCard ) return null;
+      if ( ! viewer.firstFrameAt ) await new Promise( ( resolve ) => viewer.on( 'firstframe', resolve ) );
+      await contentReady;
+      const { mountDentalMarks } = await import( './dental_marks.js' );
+      const marks = await mountDentalMarks( app, 'models/skull/occlusion_marks.json' );
+      if ( ! marks ) return null;
+      sectionCard.onGroupView = ( id, panel ) => marks.show( id, panel );
+      if ( sectionCard.group ) sectionCard.refresh();
+      return marks;
+    } catch ( error ) { console.warn( 'tooth marks not loaded:', error.message ); return null; }
+  } )();
   // Her notes (stage 3a): the Notes tab, the note page, My notes. Asked for after the first frame,
   // as the Relations tab; without it the page is the page it was.
   app.notesReady = ( async () => {
@@ -1438,6 +1453,8 @@ function syncKeep() {
 function syncApart() {
   const b = $( 'btn-apart' );
   if ( ! b || ! viewer ) return;
+  // a region with no spread (the inside of bone): no button
+  if ( section.noSpread ) { if ( ! b.hidden ) b.hidden = true; return; }
   const on = viewer.apart.on || viewer.apartPending;
   const pressed = String( on ), key = on ? 'together' : 'apart', w = b.querySelector( '.apart-word' );
   if ( b.getAttribute( 'aria-pressed' ) !== pressed ) b.setAttribute( 'aria-pressed', pressed );
@@ -2069,7 +2086,7 @@ function applyViewPresets() {
       c.update();
     }
     // spread=button: a selection does not spread by itself (the card's button alone does)
-    if ( params.get( 'spread' ) === 'button' ) viewer.spreadOnSelect = false;
+    if ( params.get( 'spread' ) === 'button' || section.noSpread ) viewer.spreadOnSelect = false;
     const addressed = params.has( 'select' );
     const asked = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
     // through renames.json (loaded long before the model; not yet loaded: the id as it is)

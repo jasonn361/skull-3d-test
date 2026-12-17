@@ -308,6 +308,66 @@ export const CHECKS = [
     },
   },
   {
+    // 2026-12-17 (thread "Add tooth numbering and occlusion cards"): each numbering or occlusion card opens from
+    // the Teeth row, shows on the model what it says (person 2026-12-16: nothing card-only), on both sides, in one
+    // language only, and closing it takes the marks away.
+    id: 'teethtopics', title: 'Tooth numbering and occlusion cards show what they say on the model', orientations: [ 'portrait' ],
+    async run( t ) {
+      for ( const lang of [ 'vi', 'en' ] ) {
+        const { ctx, page: p } = await t.open( '?section=skull&lang=' + lang );
+        await L.dismissHints( p );
+        const ready = await p.evaluate( async () => !! await window.skullApp.dentalReady );
+        t.ok( ready, lang + ': the marks file loads' );
+        if ( ! ready ) { await ctx.close(); continue; }
+        const cards = await p.evaluate( async () => Object.keys( ( await window.skullApp.dentalReady ).data.cards ) );
+        const teethRow = p.locator( '.tg[data-gid="teeth"] > .tr .names' ).first();
+        for ( const id of cards ) {
+          if ( ! await p.locator( '#parts-drawer' ).isVisible() ) { await p.tap( '#parts-tab' ); await p.waitForTimeout( 600 ); }
+          let link = p.locator( '.intro .lk[data-card="' + id + '"]' ).first();
+          if ( ! await link.isVisible() ) { await teethRow.tap(); await p.waitForTimeout( 600 ); }
+          link = p.locator( '.intro .lk[data-card="' + id + '"]' ).first();
+          const has = await link.isVisible();
+          t.ok( has, lang + ': the Teeth row links to ' + id );
+          if ( ! has ) continue;
+          await link.tap(); await p.waitForTimeout( 2500 );
+          const r = await p.evaluate( async () => {
+            const m = await window.skullApp.dentalReady, v = window.skullApp.viewer;
+            return { card: m.cardId, objects: m.objects.length, labels: m.labels.length, shown: m.labels.filter( ( l ) => ! l.el.hidden ).map( ( l ) => l.el.textContent ),
+              tinted: ( v.tinted || [] ).length, focus: v._focus ? v._focus.size : 0,
+              title: document.getElementById( 'card-name' ).textContent, text: document.getElementById( 'card-body' ).innerText,
+              curves: m.data.curves.filter( ( c ) => c.card === m.cardId ).map( ( c ) => c.id ), dots: m.data.dots.filter( ( d ) => d.card === m.cardId ).map( ( d ) => d.part ) };
+          } );
+          t.ok( r.card === id && r.text.trim().length > 20, lang + ': ' + id + ' opens with its text (' + r.title + ')' );
+          t.ok( r.objects + r.labels > 0 && ( r.tinted || r.focus ), lang + ': ' + id + ' shows on the model (' + r.objects + ' marks, ' + r.labels + ' names, ' + r.tinted + ' tinted, ' + r.focus + ' in focus)' );
+          t.ok( r.shown.length > 0, lang + ': ' + id + ' has names or numbers on screen (' + r.shown.slice( 0, 6 ).join( ', ' ) + ')' );
+          const twin = ( x ) => {
+            const c = /^(.*)_(r|l|1|2)$/.exec( x );
+            if ( c ) return r.curves.includes( c[ 1 ] + '_' + { r: 'l', l: 'r', 1: '2', 2: '1' }[ c[ 2 ] ] );
+            const d = /^tooth_(\d)(\d)$/.exec( x );
+            return !! d && r.dots.includes( 'tooth_' + { 1: 2, 2: 1, 3: 4, 4: 3 }[ d[ 1 ] ] + d[ 2 ] );
+          };
+          const sided = [ ...r.curves.filter( ( c ) => /_(r|l|1|2)$/.test( c ) ), ...r.dots ];
+          t.ok( sided.every( twin ), lang + ': ' + id + ' is drawn on both sides (' + ( sided.join( ', ' ) || 'midline' ) + ')' );
+          if ( lang === 'en' ) t.ok( ! /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test( r.title + r.text + r.shown.join( ' ' ) ), 'en: ' + id + ' has no Vietnamese text' );
+          if ( id === 'teeth_numbering' ) {
+            await p.locator( '.dental-system button[data-system="universal"]' ).first().tap(); await p.waitForTimeout( 800 );
+            const u = await p.evaluate( async () => ( await window.skullApp.dentalReady ).labels.find( ( l ) => l.part === 'tooth_11' )?.el.textContent );
+            t.ok( u === '8', lang + ': Universal numbers on the model (11 shows ' + u + ')' );
+            await p.locator( '.dental-system button[data-system="palmer"]' ).first().tap(); await p.waitForTimeout( 800 );
+            const q = await p.evaluate( async () => ( await window.skullApp.dentalReady ).labels.find( ( l ) => l.part === 'tooth_16' )?.el.textContent );
+            t.ok( q === '6┘', lang + ': Palmer numbers on the model (16 shows ' + q + ')' );
+            if ( lang === 'vi' ) await t.shot( 'numbering-palmer-vi', p );
+          }
+          if ( lang === 'vi' && id === 'occlusion.curve_of_spee' ) await t.shot( 'spee-vi', p );
+        }
+        await p.tap( '#card-close' ); await p.waitForTimeout( 800 );
+        const after = await p.evaluate( async () => { const m = await window.skullApp.dentalReady, v = window.skullApp.viewer; return { card: m.cardId, objects: m.objects.length, labels: m.labels.length, tinted: ( v.tinted || [] ).length, focus: !! v._focus }; } );
+        t.ok( ! after.card && ! after.objects && ! after.labels && ! after.tinted && ! after.focus, lang + ': closing the card takes the marks away', JSON.stringify( after ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // the person (2026-12-16, again 2026-12-17): paired landmarks must show on both sides in every region.
     // Generic: every ready region, now and later. (1) data: a landmark on one of a pair of real parts
     // (*_r / *_l) is also on the other; on a midline part a landmark drawn only on one side, more than
@@ -466,7 +526,8 @@ export const CHECKS = [
     // and the spread slider moves the others further while the selected part still stays put.
     id: 'spread', title: 'Spread: selected part stays put and in view, groups move together, slider', orientations: [ 'portrait' ],
     async run( t ) {
-      const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
+      // (a region marked spread_off has no spread at all: the inside of bone, whose layers sit one inside the other)
+      const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' && ! r.spread_off ).map( ( r ) => r.id ) );
       t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
       let shot = 0;
       for ( const id of ids ) {

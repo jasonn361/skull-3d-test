@@ -27,6 +27,10 @@
    "url": "content/pelvis/pack.json"
   },
   {
+   "id": "bone_tissue",
+   "url": "content/bone_tissue/pack.json"
+  },
+  {
    "id": "lower_limb_muscles",
    "url": "content/lower_limb_muscles/pack.json"
   }

@@ -74,6 +74,7 @@ const SECTION_TEXT = {
   section_thorax: {"vi": "Lồng ngực", "en": "Thorax"},
   // the pelvis view (2026-12-17, tools/pelvis): the vi text is a draft for the Vietnamese reader (brief 13)
   section_pelvis: {"vi": "Khung chậu", "en": "Pelvis"},
+  section_bone_tissue: {"vi": "Cấu tạo xương", "en": "Inside bone"},
   // brief 64 (the trunk view: the spine and the ribcage together): the vi text is a draft for the Vietnamese reader (brief 13)
   section_trunk_view: {"vi": "Thân mình (cột sống + lồng ngực)", "en": "Trunk (spine + ribcage)"},
   // its short name on the title button (the long one does not fit there on an iPad held upright)
@@ -463,6 +464,7 @@ const SECTION_TEXT = {
   picker_group_head: {"vi": "Đầu", "en": "Head"},
   picker_group_trunk: {"vi": "Thân", "en": "Trunk"},
   picker_group_limbs: {"vi": "Chi", "en": "Limbs"},
+  picker_group_tissue: {"vi": "Mô xương và mô sụn", "en": "Inside bone and cartilage"},
   picker_region: {"vi": "Vùng", "en": "Region"},
   picker_layers: {"vi": "Lớp", "en": "Layers"},
   picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
