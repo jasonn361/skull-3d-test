@@ -233,7 +233,9 @@ def thoracic_ring(rib, lv, inferior):
         f = np.where(lim[b] > 0, r - lim[b], OUT)
         return f
     # lower border: lowest in each slice along the bone
-    axis = unit(full['v'].max(axis=0) - full['v'].min(axis=0))
+    # along the bone: its longest principal axis (a bounding-box diagonal runs across a left-side bone)
+    c0 = full['v'] - full['v'].mean(axis=0)
+    axis = np.linalg.svd(c0, full_matrices=False)[2][0]
     t0, t = full['v'] @ axis, v @ axis
     bins = np.linspace(t0.min(), t0.max(), 41)
     b0, b = np.digitize(t0, bins), np.digitize(t, bins)
