@@ -90,6 +90,9 @@ SKIP_FACTS = {
     'f.bc_dura_mater.sinuses': 'dural venous sinuses are not drawn',
 }
 KIND = {'origin': 'structure'}
+# parts best seen on the block's top face (the cross-section of the osteons)
+TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
+            'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels'}
 # a research fact reworded to leave out a thing the model does not draw (the cut keeps what both sources say)
 REWORD = {
     'f.bc_osteocyte.identity': {'vi': 'Tế bào xương là tế bào trưởng thành của mô xương.',
@@ -258,7 +261,7 @@ def main():
              'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'focusMaxDistance': 2.4,
                       'framingCases': ['bc_compact_bone', 'bc_osteon', 'bc_nutrient_foramen'],
                       # a picked layer is seen from where its cut face shows (the bone and the vault from the front, the block from its corner)
-                      'partView': {p: {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]] for p, v in PARTS.items()}},
+                      'partView': {p: ('top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items()}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs
