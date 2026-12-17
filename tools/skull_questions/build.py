@@ -259,13 +259,27 @@ for g, fid in (('teeth_upper', 'f.teeth.arch_count'), ('teeth_lower', 'f.teeth.a
          'answer': '16', 'accept_text': ['16', 'mười sáu', 'sixteen']})
     n_num += 1
 
+# ---- tooth numbering and occlusion (tools/teeth_occlusion/questions.py: the numbers in FDI, Universal and
+# Palmer; overjet, overbite, the curves of Spee and Wilson, Angle's classes)
+import sys as _sys
+_sys.dont_write_bytecode = True
+_sys.path.insert(0, os.path.join(ROOT, 'tools', 'teeth_occlusion'))
+try:
+    import questions as _occ
+except ImportError:
+    _occ = None
+n_occ = 0
+if _occ:
+    for q in _occ.make(cards, facts, ok_fact):
+        add(q); n_occ += 1
+
 # every option and item must have a card
 for q in Q:
     assert q['item'] in cards, q
     for o in q.get('options', []): assert o in cards, (q['id'], o)
     for k in ('fact',):
         if k in q: assert ok_fact(facts[q[k]]), q[k]
-    for fid in q['facts'] + list((q.get('why') or {}).values()): assert ok_fact(facts[fid]), fid
+    for fid in q['facts'] + [w for w in (q.get('why') or {}).values() if w is not None]: assert ok_fact(facts[fid]), fid
 ids = [q['id'] for q in Q]; assert len(ids) == len(set(ids))
 
 out = {'version': 1, 'item_names': {}, 'questions': Q}
@@ -273,4 +287,5 @@ with open(os.path.join(ROOT, 'content/skull/questions.json'), 'w', encoding='utf
     json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
 import collections
 print('questions', len(Q), dict(collections.Counter((q['kind'], q['template']) for q in Q)))
+print('tooth numbering and occlusion', n_occ)
 print('landmark mcq', n_mcq, 'of', len(lms), '| fills', n_fill, '| suture mcqs', n_art, '| number fills', n_num)
