@@ -16,6 +16,21 @@ TOOTH = tuple(float(x) for x in os.environ.get('TOOTH', '35,20,0.0015').split(',
 # the inside-bone view (code-made models; its spongy-bone lattice has some 87,000 crease edges, a
 # 6 MB file and as many line quads on every level, also on the light levels slow devices fall back to)
 SKIP = {'bone_tissue'}
+# scanned parts (2026-12-17): the detailed ethmoid (Ualde scan, tools/ethmoid_model) is a dense scan with
+# holes, slivers and a band of cribriform foramina; the plain rule drew some 25,000 stray strokes on it.
+# For these parts: only edges shared by exactly two faces, no sliver faces (smallest angle under 12 deg),
+# no faces in the listed regions, stricter angles and a longer shortest run.
+SCANNED = {('skull', 'ethmoid_bone'): {'regions': ('tools/ethmoid_model/data/regions_full.npz', ('cribriform_plate',)),
+                                       'min_angle': 12.0, 'ridge': 60.0, 'valley': 75.0, 'min_run': 0.012}}
+def scanned_faces_ok(V, F, cfg):
+    T = V[F]; ang = []
+    for i in range(3):
+        u = T[:, (i + 1) % 3] - T[:, i]; w = T[:, (i + 2) % 3] - T[:, i]
+        ang.append(np.degrees(np.arccos(np.clip((u * w).sum(1) / (np.linalg.norm(u, axis=1) * np.linalg.norm(w, axis=1) + 1e-30), -1, 1))))
+    ok = np.min(ang, 0) >= cfg['min_angle']
+    path, names = cfg['regions']; R = np.load(path)
+    for n in names: ok[R[n]] = False
+    return ok
 def regions():
     """every ready or member region in the registry (index.html) with its own detailed model: (id, model, manifest)"""
     html = open('index.html').read(); i = html.index('"regions"'); a = html.rfind('{', 0, i); depth = 0
@@ -31,7 +46,7 @@ def regions():
         man = r.get('manifest') or f'models/{rid}/manifest.json'
         if os.path.exists(glb) and os.path.exists(man): out.append((rid, glb, man))
     return out
-def creases(V, F, ridge, valley, min_run, any_order=False):
+def creases(V, F, ridge, valley, min_run, any_order=False, face_ok=None):
     """crease edges as findCreases finds them: [a, b, face normal 1, face normal 2] per edge.
     any_order: a valley may take a SMALLER angle than a ridge (the teeth: grooves are what matter)."""
     fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
@@ -42,6 +57,7 @@ def creases(V, F, ridge, valley, min_run, any_order=False):
             a, b = int(f[q]), int(f[(q + 1) % 3]); E.setdefault((min(a, b), max(a, b)), []).append(t)
     cT, cC = np.cos(np.radians(ridge)), np.cos(np.radians(valley)); out = []
     for (a, b), fs in E.items():
+        if face_ok is not None and (len(fs) != 2 or not (face_ok[fs[0]] and face_ok[fs[1]])): continue
         f1 = fs[0]; f2 = fs[1] if len(fs) > 1 else f1
         if f2 != f1:
             d = fn[f1] @ fn[f2]
@@ -93,6 +109,9 @@ if __name__ == '__main__':
                 # teeth (2026-12-17): their grooves and ridges baked here, in place of the on-screen
                 # crease pass of edge-ink.js (whose light-model facets drew stray strokes)
                 edges = creases(V, F, TOOTH[0], TOOTH[1], TOOTH[2], any_order=True)
+            elif (region, pid) in SCANNED:
+                cfg = SCANNED[(region, pid)]
+                edges = creases(V, F, cfg['ridge'], cfg['valley'], cfg['min_run'], face_ok=scanned_faces_ok(V, F, cfg))
             else:
                 r, v = DEG.get(mat.get(pid, 'bone'), DEG['bone'])
                 edges = creases(V, F, r, v, MIN_RUN)
