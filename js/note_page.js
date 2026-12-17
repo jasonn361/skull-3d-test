@@ -121,6 +121,8 @@ function markClashes( list ) {
   for ( const b of list ) b.clash = !! b.prev && n.get( b.prev ) > 1;
 }
 // the boxes into a picture of the page (the thumbnail, Share): under the ink, as on the page
+// 2026-12-17 (his ask): a box's text style (fmt bits: 1 bold, 2 italic, 4 underline, 8 struck through)
+export const boxFont = ( b ) => ( ( b.fmt & 2 ) ? 'italic ' : '' ) + ( ( b.fmt & 1 ) ? '700 ' : '400 ' ) + b.size + 'px ' + BOX_FONT;
 export function paintBoxes( c, boxes, ruled, pics ) {
   // the pictures first (brief 12 item 9): under the typed text, as on the page; one not read yet: its place
   for ( const b of sortBoxes( boxes.filter( ( b ) => b.hlc && b.pic ) ) ) {
@@ -138,7 +140,7 @@ export function paintBoxes( c, boxes, ruled, pics ) {
   c.save();
   c.textAlign = 'left'; c.textBaseline = 'alphabetic';
   const lines = new Map();
-  for ( const b of list ) { c.font = '400 ' + b.size + 'px ' + BOX_FONT; lines.set( b, b.text.trim() ? wrapText( c, b.text, Math.max( 20, b.w - 2 * BOX_PAD.x ) ) : [] ); }
+  for ( const b of list ) { c.font = boxFont( b ); lines.set( b, b.text.trim() ? wrapText( c, b.text, Math.max( 20, b.w - 2 * BOX_PAD.x ) ) : [] ); }
   const at = placeBoxes( list, ( b ) => Math.max( lines.get( b ).length * boxLine( b.size, ruled ) + 2 * BOX_PAD.y, b.h || 0 ) );
   for ( const b of list ) {
     const lh = boxLine( b.size, ruled ), base = boxBase( b.size, lh );
@@ -147,9 +149,18 @@ export function paintBoxes( c, boxes, ruled, pics ) {
       c.fillStyle = 'rgba(0,0,0,0.12)'; c.fillRect( b.x + 2, at.get( b ) + 3, b.w, h );
       c.fillStyle = STICKY[ b.note ] || STICKY[ 1 ]; c.fillRect( b.x, at.get( b ), b.w, h );
     }
-    c.font = '400 ' + b.size + 'px ' + BOX_FONT;
+    c.font = boxFont( b );
     c.fillStyle = PALETTE.pen.colours[ b.colour ] || PALETTE.pen.colours[ 0 ];
-    lines.get( b ).forEach( ( line, i ) => c.fillText( line, b.x + BOX_PAD.x, at.get( b ) + BOX_PAD.y + i * lh + base ) );
+    lines.get( b ).forEach( ( line, i ) => {
+      const x0 = b.x + BOX_PAD.x, y0 = at.get( b ) + BOX_PAD.y + i * lh + base;
+      c.fillText( line, x0, y0 );
+      // underlined, struck through: a line under the words or through their middle
+      if ( b.fmt & 12 ) {
+        const w = c.measureText( line ).width, t = Math.max( 1, b.size / 14 );
+        if ( b.fmt & 4 ) c.fillRect( x0, y0 + Math.max( 1.5, b.size * 0.12 ), w, t );
+        if ( b.fmt & 8 ) c.fillRect( x0, y0 - b.size * 0.3, w, t );
+      }
+    } );
   }
   c.restore();
 }
@@ -199,6 +210,8 @@ const ICONS = {
   dots: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><g fill="currentColor" stroke="none"><circle cx="9" cy="8" r="0.9"/><circle cx="12" cy="8" r="0.9"/><circle cx="15" cy="8" r="0.9"/><circle cx="9" cy="12" r="0.9"/><circle cx="12" cy="12" r="0.9"/><circle cx="15" cy="12" r="0.9"/><circle cx="9" cy="16" r="0.9"/><circle cx="12" cy="16" r="0.9"/><circle cx="15" cy="16" r="0.9"/></g>',
   cornell: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><path d="M9.5 3.5v12.5M5.5 16h13M11.5 8h5M11.5 11h5"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  bullets: '<path d="M10 7h9M10 12h9M10 17h9"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="7" r="1.4"/><circle cx="5.5" cy="12" r="1.4"/><circle cx="5.5" cy="17" r="1.4"/></g>',
+  numbers: '<path d="M10.5 7h8.5M10.5 12h8.5M10.5 17h8.5"/><path d="M4.5 5.5l1.4-.8V9M4.3 10.8c.4-.6 2.3-.7 2.2.5-.1.9-2.3 1.9-2.3 2.7h2.5M4.4 15.5h2.2l-1.2 1.3c1 0 1.5.5 1.3 1.2-.2.8-1.8.9-2.4.3" stroke-width="1.2"/>',
   palette: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.5 1.6-1.5h2.2a3.9 3.9 0 0 0 3.9-3.9C20.5 6.8 16.7 3.5 12 3.5z"/><g fill="currentColor" stroke="none"><circle cx="8" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="14.8" cy="7.8" r="1.2"/></g>',
   help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.5 2.1c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r="0.6" fill="currentColor"/>',
   restore: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 4.2v4.3h4.3"/>',
@@ -1960,7 +1973,7 @@ class NotePage {
     this.boxes = new Map();
     for ( const b of r.boxes || [] ) {
       if ( editing && editing.hlc === b.hlc ) { this.boxes.set( b.hlc, editing ); continue; }
-      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, h: b.h, clash: false, el: null } );
+      this.boxes.set( b.hlc, { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, h: b.h, fmt: b.fmt, clash: false, el: null } );
     }
     if ( editing && editing.hlc && ! this.boxes.has( editing.hlc ) ) this.boxes.set( editing.hlc, editing );
     this.drawBoxes();
@@ -1969,6 +1982,9 @@ class NotePage {
     const lh = boxLine( b.size, this.ruled );
     e.style.left = ( b.lx ?? b.x ) + 'px'; e.style.fontSize = b.size + 'px'; e.style.lineHeight = lh + 'px';
     e.style.color = PALETTE.pen.colours[ b.colour ] || PALETTE.pen.colours[ 0 ];
+    const f = b.fmt | 0;
+    e.style.fontWeight = f & 1 ? '700' : ''; e.style.fontStyle = f & 2 ? 'italic' : '';
+    e.style.textDecoration = [ f & 4 ? 'underline' : '', f & 8 ? 'line-through' : '' ].filter( Boolean ).join( ' ' );
     e.classList.toggle( 'np-sticky', !! b.note );
     e.classList.toggle( 'np-pin', !! b.at );
     if ( b.note ) { e.style.width = b.w + 'px'; e.style.backgroundColor = STICKY[ b.note ] || STICKY[ 1 ]; }
@@ -2831,7 +2847,7 @@ class NotePage {
   // the box takes the new version the store made of it
   adopt( b, rec ) {
     if ( b.hlc ) this.boxes.delete( b.hlc );
-    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic, note: rec.note, at: rec.at, h: rec.h } );
+    Object.assign( b, { hlc: rec.hlc, prev: rec.prev, x: rec.x, y: rec.y, w: rec.w, text: rec.text, colour: rec.colour, size: rec.size, pic: rec.pic, note: rec.note, at: rec.at, h: rec.h, fmt: rec.fmt } );
     this.boxes.set( b.hlc, b );
     return b;
   }
@@ -2944,10 +2960,13 @@ class NotePage {
     const ls = v.lastIndexOf( '\n', i - 1 ) + 1;
     const line = v.slice( ls, ( v.indexOf( '\n', i ) + 1 || v.length + 1 ) - 1 );
     if ( ev.type === 'keydown' ) {
-      if ( ev.key !== 'Enter' || ev.shiftKey || ! /^[☐☑] /.test( line ) || i !== j ) return;
+      // a checklist, a bulleted or a numbered list (2026-12-17) goes on at Enter
+      const m = /^([☐☑] |• |(\d+)\. )/.exec( line );
+      if ( ev.key !== 'Enter' || ev.shiftKey || ! m || i !== j ) return;
       ev.preventDefault();
-      if ( line.trim().length <= 1 ) { ta.value = v.slice( 0, ls ) + v.slice( ls + line.length ); ta.setSelectionRange( ls, ls ); }   // an empty item ends the list
-      else { ta.value = v.slice( 0, i ) + '\n' + CHECK_OFF + v.slice( i ); ta.setSelectionRange( i + 3, i + 3 ); }
+      const next = m[ 2 ] ? ( +m[ 2 ] + 1 ) + '. ' : m[ 1 ][ 0 ] === '•' ? '• ' : CHECK_OFF;
+      if ( line.trim().length <= m[ 1 ].trim().length ) { ta.value = v.slice( 0, ls ) + v.slice( ls + line.length ); ta.setSelectionRange( ls, ls ); }   // an empty item ends the list
+      else { ta.value = v.slice( 0, i ) + '\n' + next + v.slice( i ); ta.setSelectionRange( i + 1 + next.length, i + 1 + next.length ); }
       ta.dispatchEvent( new Event( 'input' ) );
       return;
     }
@@ -2977,7 +2996,7 @@ class NotePage {
     notice( () => t( this.bookmarked ? 'np_bookmarked' : 'np_unbookmarked' ), 2500 );
   }
   makeBox( b ) {
-    const r = this.boxStored( this.notes.addBox( this.page, { x: b.x, y: b.y, w: b.w, text: '', colour: b.colour, size: b.size, note: b.note ? 1 : undefined, h: b.h } ) );
+    const r = this.boxStored( this.notes.addBox( this.page, { x: b.x, y: b.y, w: b.w, text: '', colour: b.colour, size: b.size, note: b.note ? 1 : undefined, h: b.h, fmt: b.fmt } ) );
     this.adopt( b, r.box );
   }
   openEdit( b ) {
@@ -3267,6 +3286,56 @@ class NotePage {
     if ( this.edit && this.edit.box.colour !== c ) this.changeEdit( { colour: c } );
     this.syncTools();
   }
+  // 2026-12-17 (his ask: "allow the text to be italicized, bold, stricken out, and all of that"): the
+  // box's style (bold, italic, underline, struck through: the whole box) and its lines as a list
+  formatGroup() {
+    const g = el( 'div', 'np-fmt' );
+    g.id = 'np-fmt';
+    g.setAttribute( 'role', 'group' );
+    g.setAttribute( 'aria-label', t( 'fmt_label' ) );
+    const e = this.edit, f = e ? e.box.fmt | 0 : 0;
+    for ( const [ bit, key, txt, css ] of [ [ 1, 'fmt_bold', 'B', 'font-weight:800' ], [ 2, 'fmt_italic', 'I', 'font-style:italic;font-family:Georgia,serif' ], [ 4, 'fmt_underline', 'U', 'text-decoration:underline' ], [ 8, 'fmt_strike', 'S', 'text-decoration:line-through' ] ] ) {
+      const b = button( 'np-fmt-btn', t( key ) );
+      b.dataset.fmt = String( bit );
+      b.setAttribute( 'aria-pressed', String( !! ( f & bit ) ) );
+      const s = el( 'span', 'np-fmt-letter', txt );
+      s.style.cssText = css;
+      b.append( s );
+      b.addEventListener( 'click', () => {
+        const ed = this.edit;
+        if ( ! ed ) return;
+        const nf = ( ed.box.fmt | 0 ) ^ bit;
+        this.changeEdit( { fmt: nf || undefined } );
+        ed.box.fmt = nf || undefined;
+        b.setAttribute( 'aria-pressed', String( !! ( nf & bit ) ) );
+      } );
+      g.append( b );
+    }
+    for ( const [ kind, key, ico ] of [ [ 'bullet', 'fmt_bullets', 'bullets' ], [ 'number', 'fmt_numbers', 'numbers' ] ] ) {
+      const b = button( 'np-fmt-btn', t( key ) );
+      b.dataset.list = kind;
+      b.append( icon( ico, 20 ) );
+      b.addEventListener( 'click', () => this.listLines( kind ) );
+      g.append( b );
+    }
+    return g;
+  }
+  // the lines the caret or the selection is on become list items (or stop being them)
+  listLines( kind ) {
+    const e = this.edit;
+    if ( ! e ) return;
+    const ta = e.ta, v = ta.value, i = ta.selectionStart, j = ta.selectionEnd;
+    const a = v.lastIndexOf( '\n', i - 1 ) + 1, z0 = v.indexOf( '\n', j ), z = z0 < 0 ? v.length : z0;
+    const lines = v.slice( a, z ).split( '\n' );
+    const re = kind === 'bullet' ? /^• / : /^\d+\. /;
+    const off = lines.every( ( l ) => re.test( l ) );
+    const strip = ( l ) => l.replace( /^(• |\d+\. |[☐☑] )/, '' );
+    const out = lines.map( ( l, k ) => off ? strip( l ) : ( kind === 'bullet' ? '• ' : ( k + 1 ) + '. ' ) + strip( l ) ).join( '\n' );
+    ta.value = v.slice( 0, a ) + out + v.slice( z );
+    ta.setSelectionRange( a + out.length, a + out.length );
+    ta.focus( { preventScroll: true } );
+    ta.dispatchEvent( new Event( 'input' ) );
+  }
   // the text's colours (the pen's), in the text row: 2026-12-17 (his ask) the row is the text's only
   // toolbar; a second tap on the text tool no longer opens a floating strip as well
   textColours() {
@@ -3322,6 +3391,7 @@ class NotePage {
       }
       row.append( el( 'span', 'np-sep' ), g );
     }
+    if ( e && ! e.box.at ) row.append( el( 'span', 'np-sep' ), this.formatGroup() );
     if ( e ) {
       const del = button( 'np-sel-btn danger' );
       del.id = 'np-text-del';
@@ -3424,6 +3494,7 @@ class NotePage {
     if ( b.note ) fields.note = b.note;
     if ( b.at ) fields.at = b.at;
     if ( b.h ) fields.h = b.h;
+    if ( b.fmt ) fields.fmt = b.fmt;
     // the box stays where she let go while it is written on the other page (its picture first)
     if ( b.pic ) {
       let rec = null, r = null;
@@ -3497,7 +3568,7 @@ class NotePage {
       if ( ! on.length ) return null;
     } else if ( op === 'duplicate' ) {
       for ( const x of mine ) {
-        const r = this.boxStored( notes.addBox( page, { x: Math.max( 0, x.x + a ), y: Math.max( 0, x.y + b ), w: x.w, text: x.text, colour: x.colour, size: x.size, pic: x.pic, note: x.note, h: x.h } ) );
+        const r = this.boxStored( notes.addBox( page, { x: Math.max( 0, x.x + a ), y: Math.max( 0, x.y + b ), w: x.w, text: x.text, colour: x.colour, size: x.size, pic: x.pic, note: x.note, h: x.h, fmt: x.fmt } ) );
         const copy = this.adopt( { hlc: null, clash: false, el: null }, r.box );
         on.push( copy.hlc ); now.push( copy );
       }
@@ -4038,7 +4109,7 @@ class NotePage {
       const r = this.boxAll.get( h );
       if ( ! r ) continue;
       this.boxStored( this.notes.restoreBox( this.page, h ) );
-      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, pic: r.pic, note: r.note, at: r.at, h: r.h, clash: false, el: null } );
+      if ( ! this.boxes.has( h ) ) this.boxes.set( h, { hlc: r.hlc, prev: r.prev, x: r.x, y: r.y, w: r.w, text: r.text, colour: r.colour, size: r.size, pic: r.pic, note: r.note, at: r.at, h: r.h, fmt: r.fmt, clash: false, el: null } );
     }
     this.drawBoxes();
   }

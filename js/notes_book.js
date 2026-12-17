@@ -74,7 +74,7 @@ export function forgetLeaf( page ) {
 const sigOf = ( r ) => {
   const h = r.header || {};
   const st = ( r.strokes || [] ).map( ( x ) => x.hlc ).join( ',' );
-  const bx = ( r.boxes || [] ).map( ( b ) => [ b.hlc, b.x, b.y, b.w, b.text, b.colour, b.size, b.note, b.h, b.pic && b.pic.id ].join( ':' ) ).join( ',' );
+  const bx = ( r.boxes || [] ).map( ( b ) => [ b.hlc, b.x, b.y, b.w, b.text, b.colour, b.size, b.note, b.h, b.fmt, b.pic && b.pic.id ].join( ':' ) ).join( ',' );
   const mk = Object.keys( r.marks || {} ).map( ( k ) => k + ( r.marks[ k ].del ? 'd' : '' ) ).join( ',' );
   return JSON.stringify( [ h.sheet, h.bg, h.look || null, st, bx, mk, !! r.hasStill ] );
 };
@@ -246,7 +246,7 @@ export class Book {
     }
     if ( this.leaf.prev !== L && this.leaf.next !== L ) { if ( img && img.close ) img.close(); return; }
     const look = lookOf( h ), kind = look.kind;
-    const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, h: b.h, clash: false } ) );
+    const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, h: b.h, fmt: b.fmt, clash: false } ) );
     // its pictures drawn in (not their places only)
     const pics = boxes.some( ( b ) => b.pic ) ? await keptPics( notes, boxes ) : null;
     if ( ! live() ) { if ( img && img.close ) img.close(); return; }

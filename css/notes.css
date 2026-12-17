@@ -759,3 +759,20 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 .note-group-name { font-size: 15px; font-weight: 650; color: var(--text); }
 .note-group-name::first-letter { text-transform: uppercase; }
 .note-group-n { font-size: 12.5px; color: var(--muted); }
+/* 2026-12-17 (his ask): bold, italic, underline, strikethrough and lists in the text row */
+.np-fmt { display: inline-flex; align-items: center; gap: 2px; }
+.np-fmt-btn { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 6px; border-radius: 10px; font-size: 18px; }
+.np-fmt-btn[aria-pressed="true"] { background: var(--hl); color: #fff; }
+@media (hover: hover) { .np-fmt-btn:not([aria-pressed="true"]):hover { background: var(--hover); } }
+.np-fmt-letter { font-size: 18px; line-height: 1; }
+/* the text row fits an upright iPad: smaller colour dots, no row name; past that it scrolls sideways */
+#np-text-row { overflow-x: auto; scrollbar-width: none; }
+#np-text-row::-webkit-scrollbar { display: none; }
+@media (max-width: 1000px) {
+  #np-text-row { justify-content: flex-start; gap: 2px; padding-left: 8px; padding-right: 8px; }
+  #np-text-row .np-text-row-name { display: none; }
+  #np-text-row .np-choice { min-width: 34px; width: 34px; height: 40px; padding: 0; }
+  #np-text-row .np-fmt-btn { min-width: 36px; padding: 0 4px; }
+  #np-text-row .np-sep { margin: 0 2px; }
+}
+@media (max-width: 1000px) and (min-width: 700px) { #np-text-row { justify-content: center; } }
