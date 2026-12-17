@@ -1,5 +1,6 @@
 // DOM helpers: name card, speed panel, toasts (the parts tree is in tree.js).
 import { t, nameOf, getLang, fill } from './i18n.js';
+import { renderAka } from './content.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
@@ -7,6 +8,20 @@ export const $ = ( id ) => document.getElementById( id );
 function toothRank( fdi ) {
   const q = Math.floor( fdi / 10 ), n = fdi % 10;
   return ( q === 1 || q === 4 ) ? 10 - n : 10 + n;
+}
+
+// The same tooth in the other numbering systems (permanent teeth; FDI quadrant 1-4, tooth 1-8 from
+// the midline). Universal: 1 = upper right third molar, on round the upper arch to 16 (upper left
+// third molar), 17 = lower left third molar, round to 32 (lower right third molar). Palmer (first
+// called Zsigmondy): 1-8 from the midline, the quadrant shown by an angle on the midline side:
+// upper right 6┘, upper left └6, lower right 6┐, lower left ┌6.
+// Sources: en.wikipedia.org/wiki/Dental_notation; Mustansiriyah University dental anatomy lecture 3.
+export function toothNumbers( fdi ) {
+  const q = Math.floor( fdi / 10 ), n = fdi % 10;
+  if ( q < 1 || q > 4 || n < 1 || n > 8 ) return null;
+  const universal = [ 9 - n, 8 + n, 25 - n, 24 + n ][ q - 1 ];
+  const palmer = [ n + '┘', '└' + n, '┌' + n, n + '┐' ][ q - 1 ];
+  return { universal, palmer };
 }
 
 export function orderedGroups( manifest, { classOrder = [], boneOrder = [] } = {} ) {
@@ -63,13 +78,17 @@ export function renderCard( manifest, part, side = part?.side ) {
   if ( ! part ) { card.hidden = true; return; }
   const other = getLang() === 'vi' ? 'en' : 'vi';
   $( 'card-name' ).textContent = nameOf( part );
-  $( 'card-alt' ).textContent = '';   // one language only
-  $( 'card-alt' ).hidden = true;
+  // one language only: the line under the name holds only other Vietnamese names ("còn gọi: …"), VI page only
+  renderAka( $( 'card-alt' ), part.id, t( 'aka' ) );
   const facts = [];
   facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
   const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );
   facts.push( [ t( 'side' ), sideLabel ] );
-  if ( part.fdi ) facts.push( [ t( 'fdi' ), String( part.fdi ) ] );
+  if ( part.fdi ) {
+    facts.push( [ t( 'fdi' ), String( part.fdi ) ] );
+    const other = toothNumbers( part.fdi );
+    if ( other ) facts.push( [ t( 'tooth_universal' ), String( other.universal ) ], [ t( 'tooth_palmer' ), other.palmer ] );
+  }
   const dl = $( 'card-facts' );
   dl.textContent = '';
   for ( const [ k, v ] of facts ) {

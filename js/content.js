@@ -49,9 +49,47 @@ export function loadRenames( url = 'content/renames.json' ) {
   return renamesLoad;
 }
 // the table once loaded (undefined before, null when it could not be loaded)
-export const loaded = { renames: undefined };
+export const loaded = { renames: undefined, altNames: undefined };
 
 export const contentPartId = ( id ) => id.replace( /_[rl]$/, '' );
+
+// ---- alternate Vietnamese names ("còn gọi: …", owner's rule 2026-12-16) ----
+// content/alt_names.json: { v: 1, names: { id: { vi, show: [ { name } | name ], hold: [...] } } }. Only
+// "show" names appear, under the main name, in the Vietnamese view only (both names are Vietnamese, so
+// nothing is mixed); "hold" names (a code, a Latin or eponym form, a disputed or unsourced name) never show.
+// id -> [ names ], or null for anything else
+export function parseAltNames( d ) {
+  if ( ! isPlainObj( d ) || d.v !== 1 || ! isPlainObj( d.names ) ) return null;
+  const table = new Map();
+  for ( const [ id, row ] of Object.entries( d.names ) ) {
+    const list = ( Array.isArray( row ) ? row : Array.isArray( row?.show ) ? row.show : [] )
+      .map( ( x ) => typeof x === 'string' ? x : x?.name ).filter( ( x ) => typeof x === 'string' && x.trim() );
+    if ( list.length ) table.set( id, [ ...new Set( list ) ] );
+  }
+  return table;
+}
+// the table, fetched once per page; null when it could not be loaded (then no card shows a "còn gọi" line)
+let altLoad = null;
+export function loadAltNames( url = 'content/alt_names.json' ) {
+  if ( ! altLoad ) {
+    altLoad = fetch( url, { cache: 'no-cache' } ).then( ( r ) => r.ok ? r.json() : null ).then( parseAltNames, () => null );
+    altLoad.then( ( table ) => { loaded.altNames = table; } );
+  }
+  return altLoad;
+}
+// the alternate names a card shows: Vietnamese page only, none when the main name is not Vietnamese
+export function akaOf( id, lang = getLang() ) {
+  if ( lang !== 'vi' || ! id || ! loaded.altNames ) return [];
+  return loaded.altNames.get( id ) || loaded.altNames.get( contentPartId( id ) ) || [];
+}
+// fills (or empties and hides) a "còn gọi: …" line for id
+export function renderAka( el, id, label ) {
+  if ( ! el ) return;
+  const names = akaOf( id );
+  el.textContent = names.length ? label + ': ' + names.join( ', ' ) : '';
+  el.hidden = ! names.length;
+  el.dataset.aka = names.length ? id : '';
+}
 
 export function modelPartId( id, parts ) {
   if ( parts.has( id ) ) return id;
