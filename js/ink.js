@@ -40,6 +40,10 @@ export function cmpStamp(a, b) {
   if (wa2 !== wb2) return wa2 < wb2 ? -1 : 1;
   return a < b ? -1 : a > b ? 1 : 0;
 }
+// 2026-12-17 (his ask: page colours and styles as the best notes apps have): light papers only (her ink
+// colours stay readable on every one); bgState.paper names one, bgState.kind the style
+export const PAPERS = { white: '#fbfaf6', cream: '#f7f0dc', gray: '#eef0f3', blue: '#eaf1fb', green: '#edf5ea' };
+const paperOf = b => (b && PAPERS[b.paper]) || PAPERS.white;
 const q4 = v => Math.round(v * 4) / 4;           // Math.round: halves go up
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -447,8 +451,8 @@ export class Ink {
     if (b.kind === 'img' && b.url) {
       v.bgImg.style.display = 'block'; v.bgImg.src = b.url;
       if (b.revoke) this._revoke = b.url;
-      v.bg.style.backgroundColor = K.PAPER;
-    } else { this._clearBgImg(); v.bg.style.backgroundColor = K.PAPER; }
+      v.bg.style.backgroundColor = paperOf(b);
+    } else { this._clearBgImg(); v.bg.style.backgroundColor = paperOf(b); }
     this._applyTransform();
   }
 
@@ -475,7 +479,7 @@ export class Ink {
     const v = shared(), w = this.sheet.w, h = this.sheet.h;
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = K.PAPER; ctx.fillRect(0, 0, w * k, h * k);
+    ctx.fillStyle = paperOf(this.bgState); ctx.fillRect(0, 0, w * k, h * k);
     if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) { try { ctx.drawImage(v.bgImg, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
     ctx.setTransform(k, 0, 0, k, 0, 0);
     if (this.o.decor) { ctx.save(); try { this.o.decor(ctx, k); } catch (e) { /* the page without its words */ } ctx.restore(); }
@@ -833,7 +837,7 @@ export class Ink {
   }
   _ruling(ctx, scale) {
     const k = this.bgState.kind;
-    if (k !== 'lined' && k !== 'grid') return;
+    if (k !== 'lined' && k !== 'grid' && k !== 'dots' && k !== 'cornell') return;
     const w = this.sheet.w, h = this.sheet.h;
     ctx.save();
     // a picture on the page covers the rules under it (the host's ruleHoles: [ [ x0, y0, x1, y1 ], ... ]);
@@ -848,11 +852,29 @@ export class Ink {
       for ( const c of cut ) { if ( c[0] > from ) at( from, c[0] ); from = Math.max( from, c[1] ); }
       if ( from < len ) at( from, len );
     };
+    // dots: a dot where the grid's lines would cross (a picture or a sticky note covers them too)
+    if (k === 'dots') {
+      const covered = (x, y) => holes.some(r => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
+      ctx.fillStyle = '#aeb8c6';
+      const d = Math.max(1.1, 1.4 / Math.max(0.5, scale)) ;
+      for (let y = K.RULE_STEP; y <= h; y += K.RULE_STEP) for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) if (!covered(x, y)) ctx.fillRect(x - d / 2, y - d / 2, d, d);
+      ctx.restore();
+      return;
+    }
     ctx.strokeStyle = K.RULE; ctx.lineWidth = 1 / scale;
     ctx.beginPath();
     for (let y = K.RULE_TOP; y <= h; y += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(a, y); ctx.lineTo(b, y); }, w, ( r ) => ( y >= r[1] && y <= r[3] ? [ r[0], r[2] ] : null ) );
     if (k === 'grid') for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(x, a); ctx.lineTo(x, b); }, h, ( r ) => ( x >= r[0] && x <= r[2] ? [ r[1], r[3] ] : null ) );
     ctx.stroke();
+    // Cornell: a cue column on the left and a summary band at the foot, in the margin's red
+    if (k === 'cornell') {
+      const cx = Math.round(w * 0.3), sy = Math.round(h - Math.max(5, Math.round(h * 0.2 / K.RULE_STEP)) * K.RULE_STEP);
+      ctx.strokeStyle = '#e0a0a0'; ctx.lineWidth = 1.5 / scale;
+      ctx.beginPath();
+      line( ( a, b ) => { ctx.moveTo(cx, a); ctx.lineTo(cx, b); }, sy, ( r ) => ( cx >= r[0] && cx <= r[2] ? [ r[1], r[3] ] : null ) );
+      line( ( a, b ) => { ctx.moveTo(a, sy); ctx.lineTo(b, sy); }, w, ( r ) => ( sy >= r[1] && sy <= r[3] ? [ r[0], r[2] ] : null ) );
+      ctx.stroke();
+    }
     ctx.restore();
   }
   // everything in order into ctx (transform already set); box = sheet-unit window or null
@@ -916,7 +938,7 @@ export class Ink {
     let url = '';
     try {
       const c = v.short.getContext('2d');
-      c.fillStyle = K.PAPER; c.fillRect(0, 0, w, h);
+      c.fillStyle = paperOf(this.bgState); c.fillRect(0, 0, w, h);
       if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) c.drawImage(v.bgImg, 0, 0, w, h);
       c.setTransform(k, 0, 0, k, 0, 0);
       if (this.o.decor) { c.save(); try { this.o.decor(c, k); } catch (e) { /* the page without its words */ } c.restore(); }
@@ -2177,13 +2199,13 @@ export class Ink {
 export function paintSheet(ctx, o) {
   const p = Object.create(Ink.prototype);
   p.sheet = o.sheet; p.speedThin = false; p.recs = []; p.byId = new Map(); p.marks = new Map();
-  p.bgState = { kind: o.kind || 'blank' }; p.o = { ruleHoles: () => o.holes || [] }; p._flat = true;
+  p.bgState = { kind: o.kind || 'blank', paper: o.paper || null }; p.o = { ruleHoles: () => o.holes || [] }; p._flat = true;
   for (const s of o.strokes || []) if (s && s.points && s.points.length) p._insert(p._mkRec(s));
   for (const m of o.marks || []) p._applyMark(m);
   const k = o.k, w = o.sheet.w, h = o.sheet.h;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = K.PAPER; ctx.fillRect(0, 0, w * k, h * k);
+  ctx.fillStyle = paperOf(p.bgState); ctx.fillRect(0, 0, w * k, h * k);
   if (o.img) { try { ctx.drawImage(o.img, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
   ctx.setTransform(k, 0, 0, k, 0, 0);
   if (o.decor) { ctx.save(); try { o.decor(ctx); } catch (e) { /* without */ } ctx.restore(); }

@@ -252,7 +252,12 @@ class NotesFeature {
     this.pages.append( this.pageLine, this.grid );
     this.deleted = el( 'div' );
     this.deleted.id = 'notes-deleted';
-    body.append( this.fail, this.pages, ta, this.state, this.others, this.deleted );
+    // 2026-12-17 (his ask: group notes were hidden): the part's groups, each with its own notes, right
+    // under the part's pages
+    this.groupLine = el( 'div', 'note-groups' );
+    this.groupLine.id = 'note-groups';
+    this.groupLine.hidden = true;
+    body.append( this.fail, this.pages, this.groupLine, ta, this.state, this.others, this.deleted );
     if ( typeof IntersectionObserver === 'function' ) {
       this.seen = new IntersectionObserver( ( entries ) => {
         for ( const e of entries ) if ( e.isIntersecting ) { this.seen.unobserve( e.target ); this.loadThumb( e.target ); }
@@ -442,7 +447,40 @@ class NotesFeature {
   }
 
   // the count line, "+ Trang" and the thumbnails, oldest first (2.4)
+  async fillGroups() {
+    const b = this.box;
+    if ( ! b ) return;
+    await this.trees();
+    if ( this.box !== b ) return;
+    const id = b.part.id, sec = this.app.section;
+    const base = id.replace( /_[rl]$/, '' );
+    const groups = [ ...( this.sets ? this.sets.values() : [] ) ].filter( ( g ) => holds( sec, g.sec ) && ( g.parts.includes( id ) || g.parts.includes( base ) ) )
+      .sort( ( x, y ) => x.parts.length - y.parts.length ).slice( 0, 3 );
+    const key = getLang() + '|' + id + '|' + groups.map( ( g ) => g.id + ':' + livePages( this.notes, g.id ).length ).join( ',' );
+    if ( key === this.groupKey ) return;
+    this.groupKey = key;
+    this.groupLine.replaceChildren();
+    this.groupLine.hidden = ! groups.length;
+    if ( ! groups.length ) return;
+    this.groupLine.append( el( 'p', 'note-groups-title', t( 'group_notes' ) ) );
+    for ( const g of groups ) {
+      const n = livePages( this.notes, g.id ).length;
+      const btn = button( 'note-group-btn' );
+      btn.dataset.group = g.id;
+      const words = el( 'span', 'note-group-words' );
+      words.append( el( 'span', 'note-group-name', nameOf( g.names ) ), el( 'span', 'note-group-n', n ? fill( t( 'notes_page_count' ), { n } ) : t( 'group_notes_new' ) ) );
+      btn.append( icon( n ? 'notes' : 'plus', 20 ), words );
+      btn.addEventListener( 'click', () => {
+        const info = this.groupInfo( g.id );
+        if ( ! info ) return;
+        const pages = livePages( this.notes, g.id );
+        this.openPageOf( info, pages.length ? { pageId: pages[ 0 ].id } : { bg: 'lined' } );
+      } );
+      this.groupLine.append( btn );
+    }
+  }
   fillPages() {
+    this.fillGroups();
     const b = this.box, list = livePages( this.notes, b.part.id );
     this.pageCount.textContent = list.length ? fill( t( 'notes_page_count' ), { n: list.length } ) : '';
     this.addBtn.textContent = t( 'page_add_draw' );
@@ -688,7 +726,7 @@ class NotesFeature {
     const grid = el( 'div', 'note-bg-grid' );
     const can = canTakeStill( this.app );
     // each kind of page as a small picture of what she will get
-    for ( const [ kind, key, ico, sub ] of [ [ 'view', 'bg_view', 'view', 'bg_view_sub' ], [ 'label', 'bg_label', 'label', 'bg_label_sub' ], [ 'plain', 'bg_plain', null, null ], [ 'lined', 'bg_lined', null, null ], [ 'grid', 'bg_grid', null, null ] ] ) {
+    for ( const [ kind, key, ico, sub ] of [ [ 'view', 'bg_view', 'view', 'bg_view_sub' ], [ 'label', 'bg_label', 'label', 'bg_label_sub' ], [ 'plain', 'bg_plain', null, null ], [ 'lined', 'bg_lined', null, null ], [ 'grid', 'bg_grid', null, null ], [ 'dots', 'bg_dots', null, null ], [ 'cornell', 'bg_cornell', null, null ] ] ) {
       const row = button( 'note-bg-row' );
       row.setAttribute( 'role', 'menuitem' );
       row.dataset.bg = kind;

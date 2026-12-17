@@ -2,7 +2,7 @@
 // ink.js, hands every stroke and mark to the notes store at once, and hides the 3D view while it
 // is open. One page is open at a time.
 import * as THREE from 'three';
-import { Ink, PALETTE, TAPE, K as INK } from './ink.js';
+import { Ink, PALETTE, TAPE, PAPERS, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
 import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOrder, pagePlace, okPicView, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
@@ -69,7 +69,25 @@ const STICKY_KEYS = [ null, 'sticky_yellow', 'sticky_pink', 'sticky_blue', 'stic
 const STICKY_H = 140;   // a new sticky note's height: room to write in by hand
 const BOX_PAD = { x: 6, y: 4 }, BOX_GRIP_MIN = 60, BOX_MIN_W = 180, BOX_MARGIN = 24, BOX_MAX_TEXT = 4000, BOX_BASE = 5;
 const BOX_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
-const ruledBg = ( bg ) => !! bg && ( bg.kind === 'lined' || bg.kind === 'grid' );
+// 2026-12-17 (his ask: page colours and styles): a page's look { kind, paper }: its own choice (header
+// field look: { style, paper }, changed at any time; older builds keep the page as it was made) or,
+// without one, what the page was made as (lined, grid, else blank); a 3D page keeps its picture
+export const PAGE_STYLES = [ 'blank', 'lined', 'grid', 'dots', 'cornell' ];
+export const PAGE_PAPERS = [ 'white', 'cream', 'gray', 'blue', 'green' ];
+export function lookOf( h ) {
+  const bg = ( h && h.bg ) || {}, L = h && h.look && typeof h.look === 'object' ? h.look : {};
+  const made = bg.kind === 'lined' || bg.kind === 'grid' ? bg.kind : 'blank';
+  const kind = bg.kind === 'view' || bg.kind === 'label' || bg.label ? made : PAGE_STYLES.includes( L.style ) ? L.style : made;
+  return { kind, paper: PAGE_PAPERS.includes( L.paper ) ? L.paper : 'white' };
+}
+const ruledLook = ( L ) => L.kind !== 'blank';
+const LOOK_KEY = 'skull.notes.look';
+// the look chosen for new pages ({ style, paper }; white paper and the page's own style when none)
+function lookDefault() {
+  try { const d = JSON.parse( localStorage.getItem( LOOK_KEY ) || 'null' ); if ( d && typeof d === 'object' ) return { style: PAGE_STYLES.includes( d.style ) ? d.style : null, paper: PAGE_PAPERS.includes( d.paper ) ? d.paper : 'white' }; } catch ( e ) { /* none */ }
+  return { style: null, paper: 'white' };
+}
+const ruledBg = ( bg, look ) => ruledLook( lookOf( { bg, look } ) );
 // the height of a line: on ruled paper the rule's own step, so typed lines sit on the rules
 export const boxLine = ( size, ruled ) => ( ruled && size <= 28 ? INK.RULE_STEP : Math.round( size * 1.4 ) );
 let measure = null;
@@ -178,6 +196,10 @@ const ICONS = {
   plain: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/>',
   lined: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h7"/>',
   grid: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><path d="M5.5 9.2h13M5.5 14.8h13M10 3.5v17M14.2 3.5v17"/>',
+  dots: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><g fill="currentColor" stroke="none"><circle cx="9" cy="8" r="0.9"/><circle cx="12" cy="8" r="0.9"/><circle cx="15" cy="8" r="0.9"/><circle cx="9" cy="12" r="0.9"/><circle cx="12" cy="12" r="0.9"/><circle cx="15" cy="12" r="0.9"/><circle cx="9" cy="16" r="0.9"/><circle cx="12" cy="16" r="0.9"/><circle cx="15" cy="16" r="0.9"/></g>',
+  cornell: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><path d="M9.5 3.5v12.5M5.5 16h13M11.5 8h5M11.5 11h5"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  palette: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.5 1.6-1.5h2.2a3.9 3.9 0 0 0 3.9-3.9C20.5 6.8 16.7 3.5 12 3.5z"/><g fill="currentColor" stroke="none"><circle cx="8" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="14.8" cy="7.8" r="1.2"/></g>',
   help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.5 2.1c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r="0.6" fill="currentColor"/>',
   restore: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 4.2v4.3h4.3"/>',
   trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h5.4a1.5 1.5 0 0 0 1.5-1.4L17 7"/>',
@@ -1178,8 +1200,13 @@ class NotePage {
     let strokes = [], marks = [], count = 0, background = { kind: 'blank' }, boxes = null;
     this.modelChanged = false;
     if ( this.isNew ) {
-      const kind = o.bg;
+      // 2026-12-17: dotted and Cornell pages are made as grid and lined pages (what an older build
+      // shows) with their own look; every new page gets the paper chosen for new pages
+      const style = o.bg === 'dots' || o.bg === 'cornell' ? o.bg : null;
+      const kind = o.bg === 'dots' ? 'grid' : o.bg === 'cornell' ? 'lined' : o.bg;
       let sheet = { ...BLANK_SHEET }, bg = { kind };
+      const paper = lookDefault().paper;
+      this.newLook = style || paper !== 'white' ? { style: style || ( kind === 'plain' ? 'blank' : kind ), paper } : null;
       if ( kind === 'label' ) {
         // the patches of this level must be in before the picture is drawn (they are read once per level)
         try { await app.landmarks?.regions?.loadLevel?.( app.viewer.level ); } catch ( e ) { /* drawn without them */ }
@@ -1221,16 +1248,16 @@ class NotePage {
         sheet = { w: still.w, h: still.h };
         bg = { kind, view: currentView( app ), model: modelVersion( app ) };
         background = { kind: 'img', url: still.url };
-      } else background = { kind: kind === 'plain' ? 'blank' : kind };
+      } else background = this.newLook ? lookOf( { bg, look: this.newLook } ) : { kind: kind === 'plain' ? 'blank' : kind };
       const id = 'page:' + notes.dev + '-' + Math.floor( Date.now() ) + '-' + Math.random().toString( 36 ).slice( 2, 8 ).padEnd( 6, '0' );
-      this.page = { id, part: this.part.id, sec: this.part.sec, name: { vi: this.part.name.vi, en: this.part.name.en }, tags: ( o.tags || [] ).slice(), bg, sheet };
+      this.page = { id, part: this.part.id, sec: this.part.sec, name: { vi: this.part.name.vi, en: this.part.name.en }, tags: ( o.tags || [] ).slice(), bg, sheet, look: this.newLook && kind !== 'view' && kind !== 'label' ? this.newLook : null };
       // made from inside another page: right after it (notes_store comparePages)
       if ( typeof o.order === 'number' && isFinite( o.order ) ) this.page.order = o.order;
     } else {
       const r = await notes.readPage( o.pageId );
       const h = r.header;
       // a page whose header is missing or damaged: its ink on a plain sheet (4.9)
-      this.page = h ? { id: h.id, part: h.part, sec: h.sec, name: h.name, created: h.created, tags: h.tags, bg: h.bg, sheet: h.sheet, title: h.title || '' }
+      this.page = h ? { id: h.id, part: h.part, sec: h.sec, name: h.name, created: h.created, tags: h.tags, bg: h.bg, sheet: h.sheet, title: h.title || '', look: h.look || null }
         : { id: o.pageId, part: this.part.id, sec: this.part.sec, name: this.part.name, tags: [], bg: { kind: 'plain' }, sheet: { ...BLANK_SHEET } };
       this.headless = ! h;
       strokes = r.strokes.map( toInk ).filter( ( s ) => s.points.length );
@@ -1315,7 +1342,7 @@ class NotePage {
     }
     // brief 48: a page turned to in the book opens where it was on the screen
     if ( this.o.startView ) { this.ink.setView( this.o.startView ); if ( this.o.startView.glide ) this.ink.glideFrom( this.o.startView.glide ); }
-    this.ruled = ruledBg( this.page.bg );
+    this.ruled = ruledBg( this.page.bg, this.page.look );
     this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
     this.ink.overlay( this.boxLayer );
     // the boxes' controls (a picture's frame and buttons, a box's grips and trash, the pins' switch) over the ink
@@ -1392,8 +1419,7 @@ class NotePage {
   // loaded); else its thumbnail scaled up; a ruled or plain sheet for the rest
   async backgroundOf( r ) {
     const { app, notes } = this, bg = this.page.bg || {};
-    if ( bg.kind === 'lined' || bg.kind === 'grid' ) return { kind: bg.kind };
-    if ( bg.kind !== 'view' ) return { kind: 'blank' };
+    if ( bg.kind !== 'view' ) return lookOf( this.page );
     const here = bg.view && bg.view.section === app.section.id;
     this.modelChanged = !! here && bg.model !== modelVersion( app );
     if ( r.hasStill ) {
@@ -4099,6 +4125,7 @@ class NotePage {
   nowStored( hlc, p ) {
     this.stored = true;
     this.page.created = hlc;
+    if ( this.page.look ) { const look = this.page.look; p.then( () => this.notes.setLook( this.page.id, look ) ); }
     this.syncHead();
     this.o.onChange?.();
     // the still of a view page: its own write, after the first stroke is stored
@@ -4283,6 +4310,7 @@ class NotePage {
     // new page is the bar's "New page" (and Add's)
     row( 'np_help', 'help', () => this.openHelp() );
     const bg = this.page.bg || {};
+    if ( bg.kind !== 'view' && ! this.label ) row( 'np_look', 'palette', () => this.openLook() ).id = 'np-look-row';
     if ( bg.kind === 'view' && bg.view && bg.view.section === this.app.section.id && ! this.offModel ) {
       row( 'np_back_view', 'view', () => { const view = bg.view; this.close().then( () => { showView( this.app, view ); this.host.layout?.(); } ); } );
     }
@@ -4478,7 +4506,7 @@ class NotePage {
     menu.setAttribute( 'aria-label', t( 'np_new_after' ) );
     menu.append( el( 'p', 'np-new-title', t( 'np_new_after' ) ) );
     const can = ! this.offModel && canTakeStill( this.app ), marks = can ? labelEntries( this.app, this.part.id ).length : 0;
-    for ( const [ kind, key, ico ] of [ [ 'view', 'bg_view', 'view' ], [ 'label', 'bg_label', 'label' ], [ 'plain', 'bg_plain', 'plain' ], [ 'lined', 'bg_lined', 'lined' ], [ 'grid', 'bg_grid', 'grid' ] ] ) {
+    for ( const [ kind, key, ico ] of [ [ 'view', 'bg_view', 'view' ], [ 'label', 'bg_label', 'label' ], [ 'plain', 'bg_plain', 'plain' ], [ 'lined', 'bg_lined', 'lined' ], [ 'grid', 'bg_grid', 'grid' ], [ 'dots', 'bg_dots', 'dots' ], [ 'cornell', 'bg_cornell', 'cornell' ] ] ) {
       const off = ( kind === 'view' || kind === 'label' ) && ! can || ( kind === 'label' && ! marks );
       const r = this.menuRow( menu, key, ico, () => { if ( ! off ) this.makePage( kind ); } );
       r.dataset.bg = kind;
@@ -4517,6 +4545,61 @@ class NotePage {
   }
   // a label page of figures: the part's next page of figures (a new label page)
   nextFigures() { const o = this.o, next = ( this.label.sheet | 0 ) + 1, group = this.label.group || null; return this.close().then( () => o.labelNext?.( next, group ) ); }
+  // 2026-12-17 (his ask: "options to change notes page color and its style like dotted line, graph
+  // paper, blank sheet"): this page's style and paper, and the same for every new page
+  openLook() {
+    const box = el( 'div', 'np-panel np-look' );
+    box.id = 'np-look';
+    box.setAttribute( 'role', 'dialog' );
+    box.setAttribute( 'aria-label', t( 'np_look' ) );
+    box.append( el( 'h2', 'np-panel-title', t( 'np_look' ) ) );
+    const now = () => lookOf( this.page );
+    const styles = el( 'div', 'np-look-styles' );
+    styles.setAttribute( 'role', 'group' );
+    styles.setAttribute( 'aria-label', t( 'np_look_style' ) );
+    const papers = el( 'div', 'np-look-papers' );
+    papers.setAttribute( 'role', 'group' );
+    papers.setAttribute( 'aria-label', t( 'np_look_paper' ) );
+    const sync = () => {
+      const L = now();
+      for ( const b of styles.children ) b.setAttribute( 'aria-pressed', String( b.dataset.style === L.kind ) );
+      for ( const b of papers.children ) b.setAttribute( 'aria-pressed', String( b.dataset.paper === L.paper ) );
+      const d = lookDefault();
+      keep.setAttribute( 'aria-pressed', String( d.paper === L.paper ) );
+    };
+    for ( const [ st, key ] of [ [ 'blank', 'look_blank' ], [ 'lined', 'look_lined' ], [ 'grid', 'look_grid' ], [ 'dots', 'look_dots' ], [ 'cornell', 'look_cornell' ] ] ) {
+      const b = button( 'np-look-style' );
+      b.dataset.style = st;
+      b.append( icon( st === 'blank' ? 'plain' : st, 26 ), el( 'span', null, t( key ) ) );
+      b.addEventListener( 'click', () => { this.setLook( { style: st, paper: now().paper } ); sync(); } );
+      styles.append( b );
+    }
+    for ( const pp of PAGE_PAPERS ) {
+      const b = button( 'np-look-paper', t( 'paper_' + pp ) );
+      b.dataset.paper = pp;
+      b.style.background = PAPERS[ pp ];
+      b.addEventListener( 'click', () => { this.setLook( { style: now().kind, paper: pp } ); sync(); } );
+      papers.append( b );
+    }
+    const keep = button( 'np-look-keep' );
+    keep.id = 'np-look-keep';
+    keep.append( icon( 'check', 18 ), el( 'span', null, t( 'np_look_default' ) ) );
+    keep.addEventListener( 'click', () => { const L = now(); try { localStorage.setItem( LOOK_KEY, JSON.stringify( { paper: L.paper } ) ); } catch ( e ) { /* this time only */ } sync(); } );
+    box.append( el( 'p', 'np-look-head', t( 'np_look_style' ) ), styles, el( 'p', 'np-look-head', t( 'np_look_paper' ) ), papers, keep );
+    sync();
+    this.popupAt( this.moreBtn, box, 'right' );
+  }
+  setLook( look ) {
+    if ( this.closed ) return;
+    this.page.look = { style: look.style, paper: look.paper };
+    if ( this.stored ) this.notes.setLook( this.page.id, this.page.look );
+    const L = lookOf( this.page );
+    this.ruled = ruledLook( L );
+    this.ink.setBackground( L );
+    this.drawBoxes();
+    this.rev ++;
+    this.changed = true;
+  }
   openHelp() {
     const box = el( 'div', 'np-panel' );
     box.id = 'np-help';
@@ -4980,12 +5063,12 @@ export async function makeThumb( notes, pageId ) {
   const pics = await picImages( notes, r.boxes || [] );
   if ( current ) { dropImages( pics ); return null; }
   const host = el( 'div' );
-  const kind = r.header.bg.kind;
+  const look = lookOf( r.header );
   let ink = null, url = null;
   try {
     ink = new Ink( host, { sheet: r.header.sheet, strokes: r.strokes.map( toInk ).filter( ( s ) => s.points.length ), marks: marksList( r.marks ),
-      count: r.count, stamp: () => notes.stamp(), background: { kind: kind === 'lined' || kind === 'grid' ? kind : 'blank' }, pencilSeen: true, finger: false,
-      decor: ( c ) => paintBoxes( c, r.boxes || [], ruledBg( r.header.bg ), pics ), ruleHoles: () => picHoles( r.boxes || [] ) } );
+      count: r.count, stamp: () => notes.stamp(), background: look, pencilSeen: true, finger: false,
+      decor: ( c ) => paintBoxes( c, r.boxes || [], ruledLook( look ), pics ), ruleHoles: () => picHoles( r.boxes || [] ) } );
     url = ink.snapshot( 480, 'image/jpeg', 0.8 );
   } catch ( e ) { url = null; } finally { try { if ( ink ) { ink.o.onFinger = null; ink.release(); } } catch ( e ) { /* gone */ } dropImages( pics ); }
   if ( ! url || url.indexOf( 'data:image/jpeg' ) !== 0 ) return null;

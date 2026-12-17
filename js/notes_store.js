@@ -1041,6 +1041,13 @@ export class Notes {
   deletePage( id ) { return this._enqueue( id, 'deleted', { id, deleted: true, at: this.stamp(), fixed: this._fixed.get( id ) || null } ); }
   // 2026-12-16 (his ask: bookmarks): a page's tags changed (BOOKMARK among them stars the page); the
   // newest stamp wins on a merge, as a title or a delete does
+  // 2026-12-17 (his ask: page colours and styles): a page's look { style, paper } (the newest wins on a
+  // merge, as a title does; the page's bg, what it was made as, stays as it was)
+  setLook( id, look ) {
+    const L = look && typeof look === 'object' ? look : {};
+    const value = { style: typeof L.style === 'string' ? L.style.slice( 0, 20 ) : null, paper: typeof L.paper === 'string' ? L.paper.slice( 0, 20 ) : null };
+    return this._enqueue( id, 'head', { id, field: 'look', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );
+  }
   setTags( id, tags ) {
     const value = ( Array.isArray( tags ) ? tags : [] ).filter( ( x ) => typeof x === 'string' );
     return this._enqueue( id, 'head', { id, field: 'tags', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );
