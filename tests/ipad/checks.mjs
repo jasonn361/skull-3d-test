@@ -330,6 +330,9 @@ export const CHECKS = [
           t.ok( has, lang + ': the Teeth row links to ' + id );
           if ( ! has ) continue;
           await link.tap(); await p.waitForTimeout( 2500 );
+          // the names come back once the flight ends and the covered test has run again (a slow
+          // cloud frame rate can leave them hidden at 2.5 s: seen 2026-12-17 on main)
+          await p.waitForFunction( async () => { const m = await window.skullApp.dentalReady; return ! window.skullApp.viewer.tween && m.labels.some( ( l ) => ! l.el.hidden ); }, null, { timeout: 8000, polling: 250 } ).catch( () => {} );
           const r = await p.evaluate( async () => {
             const m = await window.skullApp.dentalReady, v = window.skullApp.viewer;
             return { card: m.cardId, objects: m.objects.length, labels: m.labels.length, shown: m.labels.filter( ( l ) => ! l.el.hidden ).map( ( l ) => l.el.textContent ),

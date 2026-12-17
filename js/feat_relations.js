@@ -397,7 +397,7 @@ class RelationsFeature {
       const item = element( 'span', 'rel-legend-item' );
       const swatch = element( 'i' );
       swatch.style.background = colour;
-      item.append( swatch, text );
+      item.append( swatch, capital( text, getLang() ) ); // sentence case (2026-12-17)
       legend.append( item );
     }
     return legend;
@@ -460,7 +460,7 @@ class RelationsFeature {
     else {
       const phrase = this.phrase( view );
       const places = view.places || ( view.place ? [ view.place ] : [] );
-      if ( phrase ) second.append( element( 'span', 'rel-row-phrase', phrase + ( places.length ? ' · ' : '' ) ) );
+      if ( phrase ) second.append( element( 'span', 'rel-row-phrase', capital( phrase, lang ) + ( places.length ? ' · ' : '' ) ) );
       // one joint through several surfaces: one row that names them all
       places.forEach( ( place, i ) => { if ( i ) second.append( ', ' ); second.append( this.placeMark( place ) ); } );
     }
