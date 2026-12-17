@@ -49,6 +49,14 @@ const EXTRA = {
   apart: { en: 'Spread apart', vi: 'Tách ra' },
   together: { en: 'Put back', vi: 'Ghép lại' },
   spread_amount: { en: 'Spread distance', vi: 'Độ tách' },
+  motion_label: { en: 'Action', vi: 'Động tác' },
+  motion_play: { en: 'Play', vi: 'Xem cơ co' },
+  motion_pause: { en: 'Pause', vi: 'Dừng' },
+  motion_scrub: { en: 'Contraction', vi: 'Mức co cơ' },
+  motion_highlight: { en: 'Highlight affected muscles', vi: 'Tô màu các cơ liên quan' },
+  motion_only: { en: 'Show only affected muscles', vi: 'Chỉ hiện các cơ liên quan' },
+  motion_shortens: { en: 'Shortens (contracts)', vi: 'Co ngắn lại' },
+  motion_stretches: { en: 'Lengthens (stretched)', vi: 'Giãn dài ra' },
   // the floating "Put back" (shown while parts are off their home and the card shows no "Put back")
   together_all: { en: 'Put back: every part to its place', vi: 'Ghép lại: mọi phần về chỗ cũ' },
   // "Spread apart": the arrow that slides the selected part along its way out, and the button

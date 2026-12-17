@@ -167,6 +167,8 @@ export class SectionCard {
     try { this.onGroupView?.( group ? group.id : null, group ? this.tabs.get( 'overview' )?.panel : null ); } catch ( e ) { /* the card as it is */ }
     // 2026-12-17 (his ask): a group's card can hold more (its notes: js/notes_ui.js)
     if ( group && this.onGroupCard ) { try { this.onGroupCard( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
+    // a group of muscles: its action played on the model (js/motion_ui.js)
+    if ( group && this.motionGroupRow ) { try { this.motionGroupRow( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     this.body.scrollTop = scroll;
   }
 
@@ -221,6 +223,8 @@ export class SectionCard {
       for ( const fact of lines ) list.append( this.factLine( fact, 'li' ) );
       more.append( list );
     }
+    // a muscle's action, played on the model (js/motion_ui.js)
+    if ( part && ! this.group ) this.motionRow?.( part, more );
     if ( part && ! this.group ) {
       // with the Relations tab, the old attachment box is one line that opens the tab
       const summary = this.relationSummary?.( part, depth );

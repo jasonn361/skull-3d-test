@@ -1157,7 +1157,8 @@ export class Viewer {
     let shown = 0;
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
-      const show = ! p.hidden && ! p.missing && ! this._apartAway( p.def.id );
+      // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
+      const show = ! p.hidden && ! p.missing && ! this._apartAway( p.def.id ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       p.mesh.visible = show;
       if ( show ) shown ++;
     }
