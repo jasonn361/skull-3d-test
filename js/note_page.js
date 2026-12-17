@@ -11,7 +11,7 @@ import { notice } from './ui.js';
 import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
-import { Book } from './notes_book.js';
+import { Book, forgetLeaf } from './notes_book.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
@@ -1216,7 +1216,9 @@ class NotePage {
       onPull: ( p, end, cancel ) => this.onPull( p, end, cancel ), onView: ( v ) => this.placeGo( v ), canPull: () => this.canPull(),
       onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ), boxesIn: ( inside ) => this.boxesIn( inside ),
-      onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy ) => this.onBoxDrag( list, dx, dy ),
+      onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy, out ) => this.onBoxDrag( list, dx, dy, out ),
+      boxOut: () => this.boxOut(),
+      grabAt: ( x, y ) => { const sel = this.picSel && this.picSel.box; if ( ! sel || this.viewEdit || this.full ) return null; const h = this.boxAt( x, y ); return h && h.id === sel.hlc ? h : null; }, onBoxOut: ( h, dx, dy, dir ) => this.onBoxOut( h, dx, dy, dir ),
       onBoxOp: ( op, list, a, b ) => this.onBoxOp( op, list, a, b ), onBoxAct: ( act, undo ) => this.onBoxAct( act, undo ),
     } );
     if ( this.label ) this.ink.overlay( this.words() );
@@ -2847,12 +2849,128 @@ class NotePage {
     bar.style.top = Math.round( Math.max( 8, Math.min( top, w.height - bh - 8 ) ) ) + 'px';
   }
   // ink.js asks: the boxes follow a drag (the lasso's or the text tool's) ...
-  onBoxDrag( list, dx, dy ) {
+  onBoxDrag( list, dx, dy, out ) {
+    // over the page before or after: that page (or the end of the part: a new page) shows it will take it
+    const bk = this.book;
+    if ( bk ) {
+      for ( const d of [ 'prev', 'next' ] ) {
+        const on = out === d;
+        bk.leaf[ d ]?.el.classList.toggle( 'nb-drop', on );
+        bk.band[ d ]?.classList.toggle( 'nb-drop', on );
+      }
+      if ( out === 'next' && ! this.sameNext() && ! bk.dropHint ) bk.dropHint = notice( () => t( 'np_drop_new' ), 2500 ) || true;
+      if ( ! out ) bk.dropHint = null;
+    }
+    // over another page the box is drawn above the pages (a copy, at the same place on the screen)
+    const one = list.length === 1 ? this.boxes.get( list[ 0 ].id ) : null;
+    if ( out && one && one.el ) {
+      if ( ! this.ghost || this.ghost.box !== one ) {
+        this.ghost?.el.remove();
+        const g = one.el.cloneNode( true );
+        g.classList.add( 'np-ghost' );
+        g.classList.remove( 'chosen' );
+        this.area.append( g );
+        this.ghost = { box: one, el: g };
+      }
+      const v = this.ink.getView(), g = this.ghost.el;
+      g.style.left = '0px'; g.style.top = '0px';
+      g.style.transformOrigin = '0 0';
+      g.style.transform = 'translate(' + ( v.ox + ( one.x + dx ) * v.scale ) + 'px,' + ( v.oy + ( one.y + dy ) * v.scale ) + 'px) scale(' + v.scale + ')';
+      one.el.style.visibility = 'hidden';
+      if ( this.picSel && this.picSel.box === one ) this.picSel.layer.style.visibility = 'hidden';
+    } else if ( this.ghost ) {
+      this.ghost.box.el && ( this.ghost.box.el.style.visibility = '' );
+      if ( this.picSel ) this.picSel.layer.style.visibility = '';
+      this.ghost.el.remove();
+      this.ghost = null;
+    }
     for ( const h of list ) {
       const b = this.boxes.get( h.id );
       if ( b && b.el ) b.el.style.transform = dx || dy ? 'translate(' + dx + 'px,' + dy + 'px)' : '';
       if ( b && this.picSel && this.picSel.box === b ) this.picSel.layer.style.transform = dx || dy ? 'translate(' + dx + 'px,' + dy + 'px)' : '';
     }
+  }
+  // 2026-12-17 (his ask): a picture, a sticky note or a text box can be carried to another page of the
+  // same part (or group): the page before or after it in the book; past the part's last page, a new
+  // blank page of the part is made for it. Never into another part or region.
+  sameDir( d ) { const tg = this.book && this.book.on && this.book.go && this.book.go[ d ]; return !! ( tg && tg.kind === 'page' && tg.part === this.part.id ); }
+  sameNext() { return this.sameDir( 'next' ); }
+  boxOut() {
+    if ( ! this.book || ! this.book.on || ! this.stored || this.label || this.o.retired ) return null;
+    return { prev: this.sameDir( 'prev' ), next: true };
+  }
+  async onBoxOut( h, dx, dy, dir ) {
+    const b = this.boxes.get( h.id ), bk = this.book;
+    const back = () => { this.onBoxDrag( [ h ], 0, 0, null ); };
+    if ( ! b || ! bk || this.closed || this.going ) { back(); return; }
+    const v = this.ink.getView(), H = this.page.sheet.h;
+    const L = this.sameDir( dir ) ? bk.leaf[ dir ] : null;
+    if ( dir === 'prev' && ! L ) { back(); return; }
+    let target = null, sheet = null;
+    if ( L ) {
+      target = this.notes.list().pages.find( ( p ) => p.id === L.tg.page && ! p.deleted ) || null;
+      sheet = L.sheet || target?.sheet || null;
+    }
+    const bh = b.pic ? b.w * b.pic.ar : ( b.hh || 3 * b.size );
+    let y;
+    if ( L && sheet ) {
+      // where it lies on that page, as she sees it there
+      const k = v.scale / ( L.s || v.scale );
+      const top = dir === 'next' ? H + L.join / v.scale : - ( L.join + L.h ) / v.scale;
+      y = ( b.y + dy - top ) * k;
+      y = Math.max( 0, Math.min( sheet.h - bh, y ) );
+    } else y = 24;
+    if ( ! target && dir === 'next' ) {
+      // the part's last page: a new blank page right after this one (ruled as this one is)
+      const notes = this.notes, kind = this.page.bg && ( this.page.bg.kind === 'lined' || this.page.bg.kind === 'grid' ) ? this.page.bg.kind : 'plain';
+      const id = 'page:' + notes.dev + '-' + Math.floor( Date.now() ) + '-' + Math.random().toString( 36 ).slice( 2, 8 ).padEnd( 6, '0' );
+      target = { id, part: this.page.part, sec: this.page.sec, name: { ...this.page.name }, tags: [], created: notes.stamp(), bg: { kind }, sheet: { ...BLANK_SHEET } };
+      const order = this.nextOrder();
+      if ( typeof order === 'number' ) target.order = order;
+      sheet = target.sheet;
+      try { await notes.writeMarks( target, [] ); } catch ( e ) { back(); notice( () => t( 'np_drop_failed' ), 3500 ); return; }
+    }
+    if ( ! target || this.closed ) { back(); return; }
+    const x = Math.max( 0, Math.min( ( sheet ? sheet.w : this.page.sheet.w ) - b.w, b.x + dx ) );
+    const fields = { x, y: Math.round( y * 4 ) / 4, w: b.w, text: b.text, colour: b.colour, size: b.size };
+    if ( b.note ) fields.note = b.note;
+    if ( b.at ) fields.at = b.at;
+    // the box stays where she let go while it is written on the other page (its picture first)
+    if ( b.pic ) {
+      let rec = null, r = null;
+      try { rec = await this.notes.readBlob( b.pic.id ); } catch ( e ) { rec = null; }
+      if ( rec && rec.jpeg instanceof Uint8Array ) { try { r = await this.notes.writePic( target, { jpeg: rec.jpeg, w: rec.w, h: rec.h, view: rec.view } ); } catch ( e ) { r = null; } }
+      if ( ! r || ! r.stored ) { back(); notice( () => t( r && r.space ? 'notes_space_low' : 'np_drop_failed' ), 3500 ); return; }
+      fields.pic = { id: r.id, ar: b.pic.ar };
+    }
+    const added = this.notes.addBox( target, fields );
+    if ( ! added || ! added.box ) { back(); notice( () => t( 'np_drop_failed' ), 3500 ); return; }
+    // then it leaves this page (no undo step here: it lives on the other page now)
+    if ( this.picSel && this.picSel.box === b ) this.unchoosePic();
+    this.boxStored( this.notes.deleteBox( this.page, b.hlc ) );
+    this.boxes.delete( b.hlc );
+    if ( b.el ) b.el.remove();
+    this.onBoxDrag( [], 0, 0, null );
+    this.drawBoxes();
+    this.ink.fullRedraw?.();
+    forgetLeaf( target.id );
+    this.o.onChange?.();
+    notice( () => t( 'np_drop_done' ), 2200 );
+    // the page that took it opens (as a turn of the book): she sees it there and goes on
+    if ( ! L ) {
+      bk.refresh();
+      for ( let i = 0; i < 40 && ! this.closed; i++ ) {
+        await new Promise( ( r ) => setTimeout( r, 50 ) );
+        const N = bk.leaf.next;
+        if ( N && N.ready && N.tg.page === target.id ) break;
+      }
+    }
+    if ( ! this.closed && bk.leaf[ dir ] && bk.leaf[ dir ].tg.page === target.id ) {
+      const ok = await bk.turn( dir ), np = ok && openPage();
+      // a new page: its top (where the box went) comes into view
+      if ( np && ! L && np.ink ) { const v = np.ink.getView(); np.ink.setView( { scale: v.scale, ox: v.ox, oy: 0 } ); }
+    }
+    else if ( ! this.closed ) { if ( bk.leaf[ dir ] ) bk.dropLeaf( dir ); bk.refresh(); }
   }
   // ... and are changed with the chosen strokes. Answers { boxes: the boxes now chosen, act: the undo step } or null.
   onBoxOp( op, list, a, b ) {

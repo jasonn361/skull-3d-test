@@ -1069,6 +1069,7 @@ export class Ink {
 
   _samples(st, e, t) {
     st.lastEv = t;
+    st.cx = e.clientX; st.cy = e.clientY;
     let list = null;
     if (typeof e.getCoalescedEvents === 'function') { try { list = e.getCoalescedEvents(); } catch (x) { list = null; } }
     if (!list || !list.length) list = [e];
@@ -1168,6 +1169,11 @@ export class Ink {
       } else if (other.role === 'free') this._startGesture(other, rec);
       else rec.role = 'ignored';
       return;
+    }
+    // 2026-12-17 (his ask): a picture she chose (a finger tap) is moved by a finger on it, whatever the tool
+    if (!this.finger && this.tool !== 'text' && this.o.grabAt) {
+      const [gx, gy] = this._toSheet(e.clientX, e.clientY), hit = this.o.grabAt(gx, gy);
+      if (hit) { this._beginTool(rec, e, t, hit); return; }
     }
     if (this.finger || this.tool === 'text') this._beginStroke(rec, e, t, false);   // stays 'free' when nothing starts; a finger always works the text tool
   }
@@ -1632,7 +1638,7 @@ export class Ink {
   }
 
   // ----- the tape and the lasso: their own strokes on the live layer (same sample buffers) -----
-  _beginTool(rec, e, t) {
+  _beginTool(rec, e, t, grab) {
     const [x, y] = this._toSheet(e.clientX, e.clientY);
     if (!this._inSheet(x, y)) {
       rec.role = rec.type === 'touch' ? 'free' : 'none';
@@ -1640,11 +1646,11 @@ export class Ink {
       return false;
     }
     rec.role = 'draw'; rec.resume = false;
-    const st = this.st = { kind: this.tool === 'tape' ? 'tape' : this.tool === 'text' ? 'text' : 'lasso', pid: rec.id, type: rec.type, t0: t, lastEv: t, n: 0, s: this.view.s,
+    const st = this.st = { kind: grab || this.tool === 'text' ? 'text' : this.tool === 'tape' ? 'tape' : 'lasso', grab: !!grab, pid: rec.id, type: rec.type, t0: t, lastEv: t, n: 0, s: this.view.s,
       hits: [], resolved: rec.type !== 'touch', dx: 0, dy: 0, recs: null, boxes: [], armed: false };
     // the text tool: a tap is the host's (a new box, or the box under it to edit); a drag that
     // starts on a box moves that box. The box under the point: { id, b: [x0, y0, x1, y1] } or null.
-    if (st.kind === 'text') st.hit = (this.o.boxAt && this.o.boxAt(x, y)) || null;
+    if (st.kind === 'text') st.hit = grab || (this.o.boxAt && this.o.boxAt(x, y)) || null;
     if (st.kind === 'lasso' && this.selection) {
       const b = this.selection.box, m = 12 / this.view.s;
       if (x >= b[0] - m && x <= b[2] + m && y >= b[1] - m && y <= b[3] + m) { st.kind = 'move'; st.recs = this.selection.recs.slice(); st.boxes = (this.selection.boxes || []).slice(); st.box = b.slice(); }
@@ -1656,6 +1662,23 @@ export class Ink {
     st.dirty = true;
     this._sched();
     return true;
+  }
+  // a box held near the top or bottom of the page area: the book scrolls under it (faster nearer the edge)
+  _edgeScroll(st) {
+    if (st.cy == null) return;
+    const y = st.cy - this.rt, E = 72;
+    const f = y < E ? -(1 - Math.max(0, y) / E) : y > this.ah - E ? 1 - Math.max(0, this.ah - y) / E : 0;
+    if (!f) return;
+    const v = this.view, oy0 = v.oy;
+    v.oy -= f * 14;
+    this._clamp(v);
+    if (v.oy === oy0) return;
+    this.cssDirty = true;
+    // the point under her finger is another point of the sheet now
+    const n = st.n;
+    if (n > 0) { const [, sy] = this._toSheet(st.cx, st.cy); this.ry[n - 1] = sy; }
+    st.dirty = true;
+    this._sched();
   }
   _clearLive() {
     const lx = this.lx;
@@ -1670,9 +1693,15 @@ export class Ink {
       const h = st.hit;
       if (!h) return;
       if (!st.armed) { if (Math.hypot(x1 - x0, y1 - y0) * v.s < K.TAP_PX) return; st.armed = true; }
+      // 2026-12-17 (his ask): a box can be carried onto the page before or after (the page says which
+      // ways it may go: its own part's pages, or a new page at the end)
+      const out = this.o.boxOut ? this.o.boxOut() : null;
       st.dx = clamp(x1 - x0, Math.min(0, -h.b[0]), Math.max(0, this.sheet.w - h.b[2]));
-      st.dy = clamp(y1 - y0, Math.min(0, -h.b[1]), Math.max(0, this.sheet.h - h.b[3]));
-      if (this.o.onBoxDrag) this.o.onBoxDrag([h], st.dx, st.dy);
+      st.dy = clamp(y1 - y0, out && out.prev ? -Infinity : Math.min(0, -h.b[1]), out && out.next ? Infinity : Math.max(0, this.sheet.h - h.b[3]));
+      const mid = (h.b[1] + h.b[3]) / 2 + st.dy;
+      st.out = mid > this.sheet.h ? 'next' : mid < 0 ? 'prev' : null;
+      if (this.o.onBoxDrag) this.o.onBoxDrag([h], st.dx, st.dy, st.out);
+      if (out) this._edgeScroll(st);
       return;
     }
     if (st.kind === 'move') {
@@ -1720,12 +1749,16 @@ export class Ink {
       const h = st.hit;
       if (reason !== 'up') { if (h && st.armed && this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0); return; }
       st.dirty = true; this._toolFrame(st);
-      if (st.armed) {
+      if (st.armed && st.out && this.o.onBoxOut) {
+        // onto another page: the page moves it there (or puts it back where it was)
+        this.o.onBoxOut(h, q4(st.dx), q4(st.dy), st.out);
+      } else if (st.armed) {
         const dx = q4(st.dx), dy = q4(st.dy);
         const m = (dx || dy) && this.o.onBoxOp ? this.o.onBoxOp('drag', [h], dx, dy) : null;
         if (m) this._action({ type: 'box', hlcs: [], box: m.act });
         else if (this.o.onBoxDrag) this.o.onBoxDrag([h], 0, 0);
-      } else if (Math.hypot(x1 - x0, y1 - y0) * st.s < K.TAP_PX && this.o.onTextTap) this.o.onTextTap({ x: x0, y: y0, type: st.type, hit: h });
+      } else if (st.grab) { if (this.o.onFingerTap) this.o.onFingerTap(x0, y0); }
+      else if (Math.hypot(x1 - x0, y1 - y0) * st.s < K.TAP_PX && this.o.onTextTap) this.o.onTextTap({ x: x0, y: y0, type: st.type, hit: h });
       return;
     }
     if (st.kind === 'move') {

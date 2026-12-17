@@ -635,3 +635,7 @@ html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap
 .group-notes-open { background: var(--hl); color: #fff; }
 .group-notes-new { border: 1.5px solid var(--hl); color: var(--hl-ink); }
 .group-notes-hint { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+/* 2026-12-17: a box carried over the page before or after (or the end of the part: a new page) */
+.nb-leaf.nb-drop .nb-sheet, .np-go-band.nb-drop .np-go { outline: 3px solid var(--hl, #2f6fdf); outline-offset: -3px; }
+.np-go-band.nb-drop .np-go-end { background: rgba(47, 111, 223, 0.14); border-radius: 12px; }
+.np-ghost { position: absolute; z-index: 6; pointer-events: none; opacity: 0.92; box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
