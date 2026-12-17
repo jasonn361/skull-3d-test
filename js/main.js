@@ -1289,12 +1289,21 @@ function pickFromList( id ) {
 function selectPart( id, { transient = false } = {} ) {
   const p = viewer.parts.get( id );
   if ( ! p ) return false;
+  // 2026-12-17 (his ask): while a part's notes are open (corner model, split, full) the model is that
+  // part's: another part is not chosen; closing the notes frees the choice again
+  const lock = window.skullApp?.partLock;
+  if ( lock && id !== lock ) { partLocked( lock ); return false; }
   if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
   if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
   const prev = applyingViewPresets;
   if ( transient ) applyingViewPresets = true;
   try { viewer.select( id ); } finally { applyingViewPresets = prev; }
   return true;
+}
+
+function partLocked( lock ) {
+  const p = viewer.parts.get( lock );
+  ui.notice( () => fill( t( 'np_lock' ), { part: p ? nameOf( p.def ) : '' } ), 3500 );
 }
 
 // ---- Relations: a jump to another part keeps the way back (up to five steps). The back button

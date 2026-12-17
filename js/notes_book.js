@@ -233,7 +233,18 @@ export class Book {
     } else {
       const end = el( 'div', 'np-go np-go-end' );
       end.id = 'np-go-' + dir;
-      end.append( el( 'span', 'np-go-endword', t( dir === 'next' ? 'np_go_last' : 'np_go_first' ) ) );
+      // 2026-12-17 (his ask): the very first page has its header too (region · part · page), as
+      // every part's first page has over it in the book, so she knows where she is
+      if ( dir === 'prev' ) {
+        const here = this.go && this.go.here, head = el( 'div', 'nb-join-head np-go-first-head' );
+        const key = here && here.labelKey;
+        if ( key ) head.append( el( 'span', 'nb-join-kind', t( key ) + ' · ' ) );
+        head.append( el( 'span', 'nb-join-where', nameOf( pg.part.name ) + ' · ' + fill( t( 'page_label' ), { n: pg.index || 1 } ) ) );
+        const words = el( 'div', 'np-go-first' );
+        words.append( head, el( 'span', 'np-go-endword', t( 'np_go_first' ) ) );
+        end.classList.add( 'first' );
+        end.append( words );
+      } else end.append( el( 'span', 'np-go-endword', t( 'np_go_last' ) ) );
       if ( dir === 'next' ) {
         const add = button( 'np-go-new' );
         add.id = 'np-go-new';
@@ -304,23 +315,26 @@ export class Book {
     }
   }
   // she let go: a page mostly in view becomes the open page
-  settle() {
+  // gliding (2026-12-17, his ask): the page under her flick becomes the open one as it goes by, and the
+  // glide carries on on it, so a fast flick runs through several pages; at rest the same rule settles
+  settle( gliding = false ) {
     const pg = this.pg;
     if ( ! this.on || ! pg.canPull() || pg.going ) return;
     const v = pg.ink.getView(), ah = pg.area.clientHeight, H = pg.page.sheet.h * v.scale;
     const n = this.leaf.next, p = this.leaf.prev;
-    if ( n && n.ready && v.oy + H + n.join < ah / 2 ) this.turn( 'next' );
-    else if ( p && p.ready && v.oy - p.join > ah / 2 ) this.turn( 'prev' );
+    // (also: the page that shows most, so the page she sees at rest is the open one she can write on)
+    if ( n && n.ready && ( v.oy + H + n.join < ah / 2 || ( ! gliding && this.inView === 'next' ) ) ) this.turn( 'next', gliding );
+    else if ( p && p.ready && ( v.oy - p.join > ah / 2 || ( ! gliding && this.inView === 'prev' ) ) ) this.turn( 'prev', gliding );
   }
   // the page drawn next to the open one becomes the open one, at the same place on the screen; the
   // page she leaves stays where it is, as a picture (it is the page next to the new one)
-  async turn( dir ) {
+  async turn( dir, gliding = false ) {
     const pg = this.pg, L = this.leaf[ dir ], tg = this.go && this.go[ dir ];
     if ( ! L || ! L.ready || ! tg || pg.going || pg.closed || ! pg.canPull() ) return false;
     pg.going = true;
     const v = pg.ink.getView(), sheet = pg.page.sheet, H = sheet.h * v.scale, aw = pg.area.clientWidth;
     const top = dir === 'next' ? v.oy + H + L.join : v.oy - L.join - L.h;
-    const startView = { scale: L.s, ox: ( aw - L.w ) / 2, oy: top };
+    const startView = { scale: L.s, ox: ( aw - L.w ) / 2, oy: top, glide: gliding ? pg.ink.glideNow() : null };
     // the page she leaves, drawn as it is now, at its place (it shows while the next one opens)
     let canvas = null;
     try {

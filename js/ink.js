@@ -563,6 +563,16 @@ export class Ink {
     g.vx *= k; g.vy *= k;
     this.cssDirty = true;
     if (Math.hypot(g.vx, g.vy) < K.GLIDE_STOP) this._glideEnd(true);
+    // 2026-12-17 (his ask): no turn of the book stops a glide: the host may turn to the next page
+    // while it runs and the glide goes on there (glideFrom); the settle waits for it to die out
+    else if (this.o.onGlide) { try { this.o.onGlide(); } catch (e) { this.diag.errors++; } }
+  }
+  // the glide running now ({ vx, vy } area px per ms) or null; glideFrom: a glide carried over from the page before
+  glideNow() { return this.glide ? { vx: this.glide.vx, vy: this.glide.vy } : null; }
+  glideFrom(g) {
+    if (!g || !isFinite(g.vx) || !isFinite(g.vy) || Math.hypot(g.vx, g.vy) < K.GLIDE_STOP) return;
+    this.glide = { vx: g.vx, vy: g.vy, t: performance.now() };
+    this._sched();
   }
   // the glide is over (settle: it ran out by itself, the view is at rest); true if there was one
   _glideEnd(settle) {
@@ -1182,7 +1192,7 @@ export class Ink {
   _touchEnd(rec, e, t, up) {
     if (this.st && this.st.pid === rec.id) { if (!up) this.diag.cancel++; this.endStroke(up ? 'up' : 'cancel', e, t); }
     else if (up && rec.role === 'free' && !this.st && this.caught !== rec.id && t - rec.t0 < K.TAP_MS && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX) {
-      const [x, y] = this._toSheet(e.clientX, e.clientY); this._peekAt(x, y);   // a finger tap opens or covers a tape
+      const [x, y] = this._toSheet(e.clientX, e.clientY); if (!this._peekAt(x, y) && this.o.onFingerTap) this.o.onFingerTap(x, y);   // a finger tap opens or covers a tape (else: the host's, a picture chosen)
     }
     const g = this.gest;
     if (g && (rec.id === g.a || rec.id === g.b)) {
