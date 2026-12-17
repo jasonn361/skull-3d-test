@@ -208,6 +208,8 @@ export class SectionCard {
       for ( const id of row.facts_in_text ) said.add( id );
       info.append( text );
     }
+    // a part drawn bigger than real (so it can be seen) says so
+    if ( card.scale_note ) info.append( element( 'p', 'section-scale-note', nameOf( card.scale_note ) ) );
     layout.append( info );
 
     const facts = content.factLines( card, depth ).filter( ( fact ) => ! said.has( fact.id ) );
