@@ -169,9 +169,147 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       v.renderNow();
       paintLive( ctx, canvas.width, canvas.height );
       ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
+      if ( opts.names ) drawNames( ctx, canvas.width, canvas.height, canvas.width / Math.max( 1, cssSize.w ), Math.min( cssSize.w, cssSize.h ) );
       frames ++;
       if ( opts.onFrame ) opts.onFrame( camNow() );
     } catch ( e ) { /* the next frame tries again */ }
+  };
+  // 2026-12-17 (his ask): the landmarks' names in the notes' own 3D views and 3D pictures, as on the main
+  // view: each name in a column at the frame's left or right edge (always wholly inside the frame),
+  // joined to its landmark by a line in its colour; a landmark that faces away or lies behind the bone
+  // has no name. opts.names() gives the landmark ids to name (Core or All, as the switch is), or null
+  const nameRay = new THREE.Raycaster();
+  nameRay.firstHitOnly = true;
+  const drawNames = ( ctx, W, H, k, side ) => {
+    let ids = null;
+    try { ids = opts.names(); } catch ( e ) { ids = null; }
+    const reg = app.landmarks && app.landmarks.regions;
+    if ( ! ids || ! ids.length || ! reg || ! reg.byId ) return;
+    // a small frame (the corner model) has no room for names
+    if ( side < 240 ) return;
+    const eye = cam.position.clone(), seen = [], pick = v.pickables ? v.pickables() : [];
+    const nm = new THREE.Matrix3(), w = new THREE.Vector3(), n = new THREE.Vector3(), d = new THREE.Vector3();
+    for ( const id of ids ) {
+      const rec = reg.byId.get( id ), part = rec && v.parts.get( rec.part ), mesh = part && part.mesh;
+      if ( ! mesh || ! mesh.visible ) continue;
+      mesh.updateWorldMatrix( true, false );
+      nm.getNormalMatrix( mesh.matrixWorld );
+      let best = null, bf = 0.08;
+      for ( const sp of rec.spots ) {
+        w.copy( sp.at ).applyMatrix4( mesh.matrixWorld );
+        d.copy( eye ).sub( w );
+        const f = n.copy( sp.normal ).applyMatrix3( nm ).normalize().dot( d ) / d.length();
+        if ( f > bf ) { bf = f; best = w.clone(); }
+      }
+      if ( ! best ) continue;
+      d.copy( best ).sub( eye );
+      const dist = d.length();
+      nameRay.set( eye, d.normalize() );
+      nameRay.near = 0; nameRay.far = dist - Math.max( 0.0015, dist * 0.01 );
+      if ( pick.length && nameRay.intersectObjects( pick, false ).length ) continue;
+      const c = best.clone().project( cam );
+      if ( Math.abs( c.z ) > 1 ) continue;
+      const x = ( c.x + 1 ) * W / 2, y = ( 1 - c.y ) * H / 2;
+      if ( x < 0 || x > W || y < 0 || y > H ) continue;
+      let name = String( ( reg.nameOf && reg.nameOf( id ) ) || '' ).trim();
+      if ( ! name ) continue;
+      name = name.charAt( 0 ).toLocaleUpperCase() + name.slice( 1 );
+      seen.push( { x, y, name, colour: rec.colour || '#2f6fdf', core: ! rec.extra, size: rec.size || 0 } );
+    }
+    if ( ! seen.length ) return;
+    // the part's box on the screen: the names stand just beside it (not at the far edges of a wide frame)
+    let bl = W, br = 0;
+    for ( const pid of new Set( ids.map( ( id ) => reg.byId.get( id )?.part ).filter( Boolean ) ) ) {
+      const m = v.parts.get( pid )?.mesh;
+      if ( ! m || ! m.visible ) continue;
+      const bb = new THREE.Box3().setFromObject( m );
+      for ( const x of [ bb.min.x, bb.max.x ] ) for ( const y of [ bb.min.y, bb.max.y ] ) for ( const z of [ bb.min.z, bb.max.z ] ) {
+        const c = new THREE.Vector3( x, y, z ).project( cam ), px = ( c.x + 1 ) * W / 2;
+        bl = Math.min( bl, px ); br = Math.max( br, px );
+      }
+    }
+    const fs = Math.round( 12.5 * k ), padX = Math.round( 6 * k ), boxH = Math.round( fs * 1.55 ), gap = Math.round( 4 * k ), edge = Math.round( 6 * k );
+    const maxW = Math.round( W * 0.34 );
+    ctx.save();
+    ctx.font = '600 ' + fs + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    ctx.textBaseline = 'middle';
+    // a name too long for its column loses its words in brackets (an other name), then takes two lines;
+    // it is never cut
+    const wide = ( t ) => ctx.measureText( t ).width + padX * 2;
+    const fit = ( t ) => {
+      if ( wide( t ) <= maxW ) return [ t ];
+      const bare = t.replace( /\s*\([^)]*\)\s*/g, ' ' ).trim();
+      if ( bare && wide( bare ) <= maxW ) return [ bare ];
+      const words = ( bare || t ).split( ' ' );
+      let best = null;
+      for ( let i = 1; i < words.length; i ++ ) {
+        const a = words.slice( 0, i ).join( ' ' ), b = words.slice( i ).join( ' ' ), w = Math.max( wide( a ), wide( b ) );
+        if ( ! best || w < best.w ) best = { w, lines: [ a, b ] };
+      }
+      return best ? best.lines : [ bare || t ];
+    };
+    const lineH = Math.round( fs * 1.2 );
+    // as many names as the frame's height has room for in its two columns: the core ones and the
+    // larger ones first
+    const per = Math.max( 1, Math.floor( ( H - edge * 2 + gap ) / ( boxH + gap ) ) );
+    seen.sort( ( a, b ) => Number( b.core ) - Number( a.core ) || b.size - a.size );
+    const mid = br > bl ? ( bl + br ) / 2 : W / 2, cols = { l: [], r: [] };
+    const near = Math.round( 18 * k );
+    for ( const q of seen ) {
+      const want = q.x < mid ? 'l' : 'r', other = want === 'l' ? 'r' : 'l';
+      if ( cols[ want ].length < per ) cols[ want ].push( q ); else if ( cols[ other ].length < per ) cols[ other ].push( q );
+    }
+    for ( const side of [ 'l', 'r' ] ) {
+      const col = cols[ side ].sort( ( a, b ) => a.y - b.y );
+      if ( ! col.length ) continue;
+      const texts = col.map( ( q ) => fit( q.name ) ), hh = boxH + ( texts.some( ( x ) => x.length > 1 ) ? lineH : 0 );
+      const top = edge + hh / 2, bottom = H - edge - hh / 2, step = hh + gap;
+      const ys = col.map( ( q ) => Math.min( bottom, Math.max( top, q.y ) ) );
+      for ( let j = 1; j < ys.length; j ++ ) ys[ j ] = Math.max( ys[ j ], ys[ j - 1 ] + step );
+      if ( ys[ ys.length - 1 ] > bottom ) ys[ ys.length - 1 ] = bottom;
+      for ( let j = ys.length - 2; j >= 0; j -- ) ys[ j ] = Math.min( ys[ j ], ys[ j + 1 ] - step );
+      // each name's end of its line; then no two lines cross: while two do, their names swap places
+      // (each swap makes the two lines shorter together, so it ends)
+      const ends = col.map( ( q, j ) => {
+        const text = texts[ j ], tw = Math.ceil( Math.min( maxW, Math.max( ...text.map( wide ) ) ) );
+        const lx = side === 'l' ? Math.max( edge, Math.min( W - edge - tw, bl - near - tw ) ) : Math.min( W - edge - tw, Math.max( edge, br + near ) );
+        return { text, tw, y: ys[ j ], lx, x: side === 'l' ? lx + tw : lx };
+      } );
+      const turn = ( a, b, c ) => Math.sign( ( b.x - a.x ) * ( c.y - a.y ) - ( b.y - a.y ) * ( c.x - a.x ) );
+      const far = ( a, b ) => Math.hypot( a.x - b.x, a.y - b.y );
+      const slot = ( i ) => ( { x: ends[ i ].x, y: ends[ i ].y } );
+      const at = col.map( ( q, j ) => j ); // name j sits at slot at[ j ]
+      for ( let pass = 0, moved = true; moved && pass < 30; pass ++ ) {
+        moved = false;
+        for ( let i = 0; i < col.length; i ++ ) for ( let j = i + 1; j < col.length; j ++ ) {
+          const a = col[ i ], c = col[ j ], sa = slot( at[ i ] ), sc = slot( at[ j ] );
+          if ( turn( a, sa, c ) * turn( a, sa, sc ) < 0 && turn( c, sc, a ) * turn( c, sc, sa ) < 0 && far( a, sc ) + far( c, sa ) < far( a, sa ) + far( c, sc ) - 1e-6 ) {
+            const x = at[ i ]; at[ i ] = at[ j ]; at[ j ] = x; moved = true;
+          }
+        }
+      }
+      col.forEach( ( q, j ) => {
+        const own = ends[ j ], y = ends[ at[ j ] ].y, text = own.text, tw = own.tw;
+        const bh = boxH + ( text.length > 1 ? lineH : 0 ), bx = own.lx, by = Math.round( y - bh / 2 );
+        const ax = side === 'l' ? bx + tw : bx, ay = y;
+        // the line (a dark edge under it, so it shows on the bone and on the background)
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo( ax, ay ); ctx.lineTo( q.x, q.y );
+        ctx.strokeStyle = 'rgba(10,14,20,0.75)'; ctx.lineWidth = 3.2 * k; ctx.stroke();
+        ctx.strokeStyle = q.colour; ctx.lineWidth = 1.6 * k; ctx.stroke();
+        ctx.beginPath(); ctx.arc( q.x, q.y, 3.6 * k, 0, Math.PI * 2 );
+        ctx.fillStyle = q.colour; ctx.fill(); ctx.lineWidth = 1.4 * k; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+        // the name: light words on a dark pill, its edge in the landmark's colour
+        const r = boxH / 2;
+        ctx.beginPath();
+        if ( ctx.roundRect ) ctx.roundRect( bx, by, tw, bh, Math.min( r, bh / 2 ) ); else ctx.rect( bx, by, tw, bh );
+        ctx.fillStyle = 'rgba(17,21,27,0.88)'; ctx.fill();
+        ctx.lineWidth = 1.4 * k; ctx.strokeStyle = q.colour; ctx.stroke();
+        ctx.fillStyle = '#f4f6fa'; ctx.textAlign = 'left';
+        text.forEach( ( line, i ) => ctx.fillText( line, bx + padX, by + boxH / 2 + i * lineH + 0.5 * k ) );
+      } );
+    }
+    ctx.restore();
   };
   const ask = () => { if ( ! raf && ! closed ) raf = requestAnimationFrame( draw ); };
   // ---- the moves: one finger turns round the picture's centre, two fingers zoom and move it
@@ -380,6 +518,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         const x = out.getContext( '2d' );
         paint( x, out.width, out.height );
         x.drawImage( v.canvas, 0, 0, out.width, out.height );
+        if ( opts.names ) drawNames( x, out.width, out.height, k, Math.min( w, h ) );
       } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { place( cw, ch, ratio ); }
       return out;
     },

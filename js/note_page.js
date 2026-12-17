@@ -2131,6 +2131,12 @@ class NotePage {
     const ids = mode === 'off' ? [] : this.lmOf( part ).filter( ( e ) => mode === 'all' || e.card.depth === 'core' ).map( ( e ) => e.id );
     try { L.regions.setDisplay( { part: ids.length ? part : null, ids, selected: null, lang: getLang(), names: false } ); } catch ( e ) { /* drawn as it is */ }
   }
+  // the landmarks named in the notes' 3D views (2026-12-17): those painted (Core or All), none when off
+  lmNames( part ) {
+    const mode = this.lmMode();
+    if ( mode === 'off' || ! part ) return null;
+    return this.lmOf( part ).filter( ( e ) => mode === 'all' || e.card.depth === 'core' ).map( ( e ) => e.id );
+  }
   // the app's own painting again (the selected part, as its setting says)
   unpaintLm() { try { this.app.landmarks?.sync(); } catch ( e ) { /* the next sync puts it right */ } }
   lmSwitch( part, redraw ) {
@@ -2451,7 +2457,7 @@ class NotePage {
     layer.append( ink );
     f.ink = ink;
     fullTools( layer, canvas, ink );
-    const opts = { bg: 'app', maxPx: 2732, pinPart: this.partIds,
+    const opts = { bg: 'app', maxPx: 2732, pinPart: this.partIds, names: () => this.lmNames( this.part.id ),
       onPin: ( hit ) => { const pg = openPage(); if ( pg && pg.full && pg.full.session === session ) pg.onFullPin( hit ); },
       onFrame: ( cam ) => { const pg = openPage(); if ( pg && pg.full && pg.full.session === session ) pg.fullInk( pg.full, cam ); } };
     try { session = mod.openViewEdit( this.app, meta, canvas, w / h, { w, h }, Math.min( 900, Math.round( Math.max( w, h ) ) ), opts ); } catch ( e ) { session = null; }
@@ -3952,7 +3958,7 @@ class NotePage {
     this.boxLayer.append( layer );
     let session = null;
     const long = meta.kind === 'view' ? Math.round( VIEW_LONG / 1.5 ) : PIC_LONG;
-    const opts = { pinPart: this.partIds, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) { this.placePins( b, cam ); this.drawRiders( ed, cam ); } } };
+    const opts = { pinPart: this.partIds, names: lmPart ? () => this.lmNames( lmPart ) : null, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) { this.placePins( b, cam ); this.drawRiders( ed, cam ); } } };
     try { session = mod.openViewEdit( this.app, meta, canvas, 1 / ar, { w: b.w * s, h: b.w * ar * s }, long, opts ); } catch ( e ) { session = null; }
     if ( this.closed || this.viewEdit !== ed ) { if ( session ) session.close(); return false; }
     if ( ! session ) { this.endViewEdit( false, true ); notice( t( 'np_view_off' ), 4000 ); return false; }
