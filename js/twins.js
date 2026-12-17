@@ -2,8 +2,9 @@
 // ("<card>@<part>", model.card names the card: the pelvic brim on the sacrum and on both hip bones, the
 // pubic symphysis on both pubic bones, a skull suture on each bone it joins). While one of those records is
 // selected, its twins on the other parts are painted too, in the selected style, so the whole item shows at
-// once and not only the piece on the selected bone. Only cards that ask for it (card.whole: true; a pair of
-// mirrored landmarks, one per side, is not one item and keeps showing one side at a time). Only while landmarks are painted at all (the "Show on
+// once and not only the piece on the selected bone (cards with card.whole: true). And (2026-12-17, the person:
+// paired landmarks show on both sides) where a model has both sides of a bone as real parts (hip_bone_r and
+// hip_bone_l), the selected bone's landmarks are painted on its other side as well. Only while landmarks are painted at all (the "Show on
 // model" switch). Painted regions reuse the regions' own cut of each part's mesh (js/regions.js); drawn lines
 // are tubes as js/curves.js draws them. Everything here is a child of the twin part's mesh, so it follows a
 // spread and a rail slide; nothing is pickable (a tap on a twin picks its own bone, as before).
@@ -29,7 +30,16 @@ export function installTwins( feature ) {
     shown.length = 0;
   };
 
-  const paintRegion = ( twin, mesh ) => {
+  // the same landmark on the bone's other side, when the model has both sides as real parts (the pelvis's
+  // two hip bones; a region with a faint mirror shows the other side through the mirror instead)
+  const otherSide = ( part ) => { const m = /_(r|l)$/.exec( part || '' ); return m ? part.slice( 0, -1 ) + ( m[ 1 ] === 'r' ? 'l' : 'r' ) : null; };
+  const mirrorOf = ( id ) => {
+    const entry = feature.byId.get( id ), other = otherSide( entry?.part );
+    if ( ! other || ! viewer.parts.get( other )?.mesh ) return null;
+    return ( feature.byCard.get( entry.card.id ) || [] ).find( ( e ) => e.part === other ) || null;
+  };
+
+  const paintRegion = ( twin, mesh, index = 0, sel = 0 ) => {
     const record = regions.byId.get( twin.id );
     if ( ! record ) return;
     const cut = regions._cut( record, viewer.level, mesh.geometry );
@@ -52,7 +62,7 @@ export function installTwins( feature ) {
         G[ o ] = cut.g[ o ];
       }
       C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
-      M[ o * 2 ] = 0; M[ o * 2 + 1 ] = record.zone ? 2 : 0;   // region 0, drawn as the selected one (uSel 0)
+      M[ o * 2 ] = index; M[ o * 2 + 1 ] = record.zone ? 2 : 0;   // region 0 with uSel 0: drawn as the selected one
     }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute( 'position', new THREE.BufferAttribute( P, 3 ) );
@@ -61,9 +71,9 @@ export function installTwins( feature ) {
     geometry.setAttribute( 'g', new THREE.BufferAttribute( G, 1 ) );
     geometry.setAttribute( 'mark', new THREE.BufferAttribute( M, 2 ) );
     const material = regions.material.clone();
-    material.uniforms.uSel.value = 0;
+    material.uniforms.uSel.value = sel;
     const paint = new THREE.Mesh( geometry, material );
-    paint.renderOrder = 6;
+    paint.renderOrder = record.zone ? 5 : 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkTwin: twin.id };
     paint.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); };
@@ -95,21 +105,32 @@ export function installTwins( feature ) {
   };
 
   const update = ( display ) => {
-    const sel = display && display.part && display.ids?.length ? display.selected : null;
-    const key = sel ? sel + '|' + viewer.level : null;
+    const on = !! ( display && display.part && display.ids?.length );
+    const sel = on ? display.selected : null;
+    const key = on ? display.part + '|' + display.ids.join() + '|' + sel + '|' + viewer.level : null;
     if ( key === current ) return;
     clear();
     current = key;
-    if ( ! sel ) { viewer.requestRender?.(); return; }
-    for ( const twin of twinsOf( sel ) ) {
+    if ( ! on ) { viewer.requestRender?.(); return; }
+    // the bone's landmarks on its other side: the selected one as selected, the rest as the bone's own
+    const selMirror = sel && mirrorOf( sel );
+    for ( const id of display.ids ) {
+      const twin = mirrorOf( id );
+      if ( ! twin ) continue;
+      const mesh = viewer.parts.get( twin.part ).mesh;
+      if ( twin.curve ) paintCurve( twin, mesh ); else paintRegion( twin, mesh, twin === selMirror ? 0 : 1, sel ? 0 : - 1 );
+    }
+    if ( sel ) for ( const twin of twinsOf( sel ) ) {
+      if ( twin === selMirror ) continue;
       const mesh = viewer.parts.get( twin.part ).mesh;
       if ( twin.curve ) paintCurve( twin, mesh ); else paintRegion( twin, mesh );
     }
     viewer.requestRender?.();
   };
 
-  // only when some card here asks for it (card.whole: one item across several bones) and lies on several parts
-  if ( ! [ ...feature.byCard.values() ].some( ( list ) => list[ 0 ].card.whole === true && new Set( list.map( ( e ) => e.part ) ).size > 1 ) ) return null;
+  // only when some card here lies on several parts: one item across several bones (card.whole), or the same
+  // landmark on both sides of a pair of real parts
+  if ( ! [ ...feature.byCard.values() ].some( ( list ) => new Set( list.map( ( e ) => e.part ) ).size > 1 ) ) return null;
   const setDisplay = regions.setDisplay.bind( regions );
   let last = null;
   regions.setDisplay = ( display ) => { setDisplay( display ); last = display; update( display ); };
