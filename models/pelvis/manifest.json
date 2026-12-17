@@ -457,7 +457,7 @@
  ],
  "landmarks": {
   "file": "models/pelvis/landmarks.json",
-  "count": 134
+  "count": 138
  },
  "repairs": {
   "about": "none here: the parts are the home regions' repaired meshes, copied (tools/pelvis/build_models.mjs)"
