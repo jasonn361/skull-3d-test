@@ -451,7 +451,7 @@ def build_content(landmark_ids):
     alt = read('content/alt_names.json')
     for c in new_cards:
         if c['names'].get('vi_alt') and c['id'] not in alt['names']:
-            alt['names'][c['id']] = list(c['names']['vi_alt'])
+            alt['names'][c['id']] = {'vi': list(c['names']['vi_alt'])}
     write(alt, 'content/alt_names.json')
     return cards, facts, questions
 
