@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 from sk import ROOT, LEVELS, load, region_from_field, region_area_mm2, r5, unit  # noqa: E402
 import paint  # noqa: E402
 
-BATCHES = ['mandible', 'face', 'base', 'fossa']
+BATCHES = ['mandible', 'face', 'base', 'fossa', 'orbit', 'canal', 'alveoli']
 # made once, then dropped: hypophysial fossa = the live card sphenoid_bone.sella_turcica (same VI name)
 DROPPED = {'sphenoid_bone.hypophysial_fossa'}
 LABEL = 'made by tools/skull_extras/build.py'
@@ -93,6 +93,8 @@ def main():
                     if grow > 0:
                         grown.append(f'{eid}:{lv}+{grow * 1000:.1f}mm')
                 assert reg, (eid, lv)
+                if 'tube' in s:   # a canal inside the bone: its true course, drawn as a tube seen through the bone
+                    reg = {**reg, 'tube': [[round(float(x), 5) for p in line for x in p] for line in s['tube']], 'r': s.get('tube_r', 1.0)}
                 R[lv]['marks'][eid] = {**mark, lv: reg}
             p, n = anchors[0]
             n = s.get('view', n)  # the side the camera looks from when it is selected
@@ -142,7 +144,7 @@ def main():
         if e is None:
             E['entities'].append({'id': cid, 'layer': 'bone', 'part': base_of(part), 'names': {'vi': names['vi'], 'vi_alt': names['vi_alt'], 'en': names['en']},
                                   'vi_status': 'draft' if names.get('vi_draft') else 'checked'})
-        I['entities'][cid] = {'pack': 'skull', 'layer': 'bone', 'vi': names['vi'], 'en': names['en'], 'in3d': True, 'part': base_of(part), 'region': True}
+        I['entities'][cid] = {'pack': 'skull', 'layer': I['entities'].get(cid, {}).get('layer', 'bone'), 'vi': names['vi'], 'en': names['en'], 'in3d': True, 'part': base_of(part), 'region': True}
         if names['vi_alt']:
             A['names'].setdefault(cid, {})['vi'] = list(names['vi_alt'])
     for cid in DROPPED:   # made by an earlier run, then dropped (a duplicate of a live card)
