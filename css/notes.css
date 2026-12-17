@@ -200,12 +200,14 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .np-share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; min-width: 44px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 12px; background: var(--hover); font-weight: 600; }
 @media (hover: hover) { .np-share:hover { background: var(--line); } }
 /* the iPad upright: Share is its picture alone */
-@media (max-width: 999px) {
+/* (to 1199 px since 2026-12-16: an iPad held sideways cut the page's name and title box) */
+@media (max-width: 1199px) {
   .np-share { padding: 0; background: transparent; } .np-share-word { display: none; }
   #np-tools, #np-side { gap: 0; } .np-sep { margin: 0 1px; } .np-quick { width: 32px; min-width: 32px; } .np-back { padding-right: 4px; } .np-place { padding: 0 5px; }
 }
-/* narrower than 760 px (a phone): the header row, then the tool row, both at the top */
-@media (max-width: 759px) {
+/* narrower than 1200 px (a phone, an iPad either way; 2026-12-16 audit: one row cut the page's name and
+   title on an iPad held sideways): the header row, then the tool row, both at the top */
+@media (max-width: 1199px) {
   #np-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 64px; row-gap: 0; }
   #np-head { grid-column: 1; grid-row: 1; }
   #np-side { grid-column: 2; grid-row: 1; }
@@ -327,6 +329,9 @@ button.np-go { cursor: pointer; }
 #note-page.np-text-on .np-box { border-color: rgba(47, 125, 246, 0.5); }
 #note-page.np-text-on #np-area { cursor: text; }
 #note-page .np-box.clash { border-color: #c98a1b; }
+/* 2026-12-16: a sticky note: yellow paper, black words, a soft shadow (the textarea too while typing) */
+.np-box.np-sticky { background-color: #fff1a1; border: 0; border-radius: 3px; box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.18); min-height: 3em; color: #222 !important; }
+#note-page.np-text-on .np-box.np-sticky { outline: 1px dashed rgba(47, 125, 246, 0.6); outline-offset: 2px; }
 .np-box-mark {
   position: absolute; right: 6px; top: -9px; padding: 0 6px; border-radius: 8px; background: #f3d978; color: #4a3a05;
   font-size: 10.5px; line-height: 15px; font-weight: 650; white-space: nowrap;
@@ -422,7 +427,7 @@ html.np-open #hint { display: none; }
 @media (hover: hover) { .np-tag-hit:hover { background: rgba(47, 125, 246, 0.14); } }
 .np-menu-head { margin: 4px 10px 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
 /* a page with the chosen landmark: a ring in the accent colour */
-.note-thumb.has-lm .note-thumb-pic { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.note-thumb.has-lm .note-thumb-pic { border-color: var(--hl); box-shadow: 0 0 0 2px var(--hl); }
 /* 2026-12-15 (his ask): "+ Trang mới" in the page's bar, its chooser */
 .np-newpage { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; margin-left: 4px; padding: 0 12px 0 8px; border-radius: 12px; background: var(--hover); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .np-newpage[aria-expanded="true"] { background: var(--line); }
@@ -497,31 +502,33 @@ html.np-open #hint { display: none; }
 .note-hold-row.danger { color: var(--note-warn); }
 @media (hover: hover) { .note-hold-row:hover { background: var(--hover); } }
 
+/* 2026-12-16 (his ask): choices are marked in the app's selection blue, never the yellow accent (white
+   words on yellow could not be read); --hl-ink: blue words that read on each theme's panel */
 /* "Điền chú thích" of several parts (js/label_group.js, 2026-12-15): what to label, what the lines ask */
 #note-bg-menu.lg-menu { gap: 8px; }
 .lg-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.lg-back { min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; color: var(--accent); white-space: nowrap; }
+.lg-back { min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; color: var(--hl-ink); white-space: nowrap; }
 .lg-q { margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
 .lg-list { display: flex; flex-direction: column; gap: 4px; }
 .lg-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; border-radius: 12px; text-align: left; border: 1px solid transparent; }
-.lg-row.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text); }
+.lg-row.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 14%, transparent); color: var(--text); }
 .lg-row { color: var(--text); }
 .lg-radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); }
-.lg-row.on .lg-radio { border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--panel-solid); background: var(--accent); }
+.lg-row.on .lg-radio { border-color: var(--hl); box-shadow: inset 0 0 0 4px var(--panel-solid); background: var(--hl); }
 .lg-row-words { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; font-size: 15px; }
 .lg-row-name { min-width: 0; overflow-wrap: anywhere; }
 .lg-row-n { flex: none; font-size: 12.5px; color: var(--muted); }
-.lg-many { color: var(--accent); }
+.lg-many { color: var(--hl-ink); }
 .lg-plus { flex: none; width: 20px; text-align: center; font-size: 20px; line-height: 1; }
 .lg-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); }
 .lg-seg-btn { min-height: 44px; padding: 3px 4px; border-radius: 9px; font-size: 13px; line-height: 1.15; }
-.lg-seg-btn.on { background: var(--accent); color: #fff; font-weight: 600; }
+.lg-seg-btn.on { background: var(--hl); color: #fff; font-weight: 600; }
 .lg-seg-btn:disabled { opacity: 0.45; }
 .lg-foot { position: sticky; bottom: -12px; display: flex; align-items: center; gap: 8px; margin: 4px -12px -12px; padding: 8px 12px 12px; background: var(--panel-solid); border-top: 1px solid var(--line); }
 .lg-foot .lg-seg { flex: 1; min-width: 0; }
 .lg-note { margin: 2px 2px 0; font-size: 12.5px; color: var(--muted); }
 .lg-note:empty { display: none; }
-.lg-go { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 650; }
+.lg-go { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--hl); color: #fff; font-size: 15px; font-weight: 650; }
 .lg-go:disabled { opacity: 0.5; }
 .lg-row:focus-visible, .lg-seg-btn:focus-visible, .lg-go:focus-visible, .lg-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .lg-picker { display: flex; flex-direction: column; gap: 6px; }
@@ -529,7 +536,60 @@ html.np-open #hint { display: none; }
 .lg-picker-n { flex: 1; text-align: center; font-size: 14px; font-weight: 600; }
 .lg-picker-list { display: flex; flex-direction: column; max-height: min(52vh, 460px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
 .lg-check { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border-radius: 9px; font-size: 14.5px; }
-.lg-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.lg-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--hl); }
 .lg-check span:first-of-type { flex: 1; min-width: 0; }
 .lg-check.lg-node { font-weight: 600; }
 .lg-d1 { padding-left: 30px; } .lg-d2 { padding-left: 50px; } .lg-d3 { padding-left: 70px; }
+/* 2026-12-16: the page's star (a bookmark), and a starred page's name under its picture in My notes */
+.np-star[aria-pressed="true"] { color: #d39b00; }
+.np-star[aria-pressed="true"] svg g { fill: #f5c218; }
+.np-star:disabled { opacity: 0.4; }
+.note-thumb .note-thumb-name { font-size: 11px; line-height: 1.2; padding: 2px 4px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9); color: #1d2533; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+/* a sticky note's paper colours, in its text bar */
+.np-papers { display: flex; gap: 6px; align-items: center; }
+.np-paper { width: 34px; height: 34px; min-width: 34px; min-height: 34px; padding: 0; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.18); }
+.np-paper[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--on-bg, #2f6fdf); }
+/* 2026-12-16: the page's own title, in the bar */
+.np-title { flex: 0 1 11em; min-width: 5em; height: 40px; margin: 0 4px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--hover); color: var(--text); font: inherit; font-size: 15px; }
+.np-title::placeholder { color: var(--muted); }
+.np-title:disabled { opacity: 0.45; }
+
+/* 2026-12-16 (his ask): notes pinned on the model of a 3D picture; they turn with it, the far side fades */
+.np-box.np-pin { background: #fff; border: 1.5px solid #2f6fdf; border-radius: 10px; padding: 2px 8px; box-shadow: 0 2px 6px rgba(20,40,80,.18); max-width: 200px; z-index: 4; transition: opacity .2s; }
+textarea.np-box.np-pin { z-index: 5; }
+.np-pin-dot { position: absolute; width: 12px; height: 12px; margin: -8px 0 0 -8px; border-radius: 50%; background: #2f6fdf; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(20,40,80,.35); pointer-events: none; z-index: 4; transition: opacity .2s; }
+.np-pin-back { opacity: .28; }
+.np-box.np-pin.np-pin-lost { border-style: dashed; }
+.np-pins-off .np-box.np-pin:not(textarea), .np-pins-off .np-pin-dot { display: none; }
+.np-view-on .np-box.np-pin, .np-view-on .np-pin-switch { pointer-events: none; }
+.np-pin-switch { position: absolute; z-index: 4; display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 18px; border: 0; background: rgba(255,255,255,.92); color: #1d3f7a; font: 600 14px/1 system-ui, sans-serif; box-shadow: 0 1px 4px rgba(20,40,80,.25); pointer-events: auto; }
+.np-pin-switch[aria-pressed="false"] { background: #2f6fdf; color: #fff; }
+.np-view-pin { display: flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; min-height: 44px; padding: 0 12px; border-radius: 12px; font-size: 15px; font-weight: 650; background: var(--hover); }
+.np-view-pin[aria-pressed="true"] { background: #2f6fdf; color: #fff; }
+.np-view-canvas.pinning { cursor: crosshair; }
+
+/* 2026-12-16 (his ask): the model beside the notes: a small live model in the corner, or split screen */
+#np-mini { position: absolute; right: calc(var(--safe-r) + 64px); bottom: calc(var(--safe-b, 0px) + 16px); z-index: 6; width: 184px; border-radius: 16px; overflow: hidden;
+  background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0,0,0,.28); }
+.np-mini-canvas { display: block; width: 184px; height: 184px; touch-action: none; cursor: grab; background: #e3e8ef; }
+.np-mini-row { display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 10px; }
+.np-mini-word { flex: 1; font-size: 12px; opacity: .7; white-space: nowrap; }
+.np-mini-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 0; }
+.np-mini-btn:hover { background: var(--hover); }
+#np-mini-pill { position: absolute; right: calc(var(--safe-r) + 64px); bottom: calc(var(--safe-b, 0px) + 16px); z-index: 6; display: flex; align-items: center; gap: 6px;
+  padding: 10px 14px; border-radius: 22px; background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.22); font-weight: 650; }
+html.np-split #app { right: 50%; }
+html.np-split #note-page { position: fixed; left: 50%; top: 0; right: 0; bottom: 0; border-left: 2px solid var(--line); box-shadow: -6px 0 20px rgba(0,0,0,.25); }
+html.np-split #notice { left: 0; right: 50%; }
+#np-split[aria-pressed="true"] { background: var(--hl); color: #fff; }
+/* split: the page is as narrow as a phone's (its header row, then its tool row); the card a little narrower */
+html.np-split #np-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 56px; row-gap: 0; }
+html.np-split #np-head { grid-column: 1; grid-row: 1; }
+html.np-split #np-side { grid-column: 2; grid-row: 1; }
+html.np-split #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -4px; border-top: 1px solid var(--line); gap: 0; overflow-x: auto; scrollbar-width: none; }
+html.np-split .np-share { padding: 0; background: transparent; } html.np-split .np-share-word { display: none; }
+html.np-split .np-sep { margin: 0 1px; } html.np-split .np-quick { width: 30px; min-width: 30px; } html.np-split .np-tool { min-width: 38px; width: 38px; }
+html.np-split #card { width: 270px; }
+html.np-split #title, html.np-split .app-title { display: none; }
+html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap; } html.np-split #card-tabs button { flex: 1 1 40%; font-size: 14px; }

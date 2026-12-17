@@ -1,6 +1,7 @@
 // The section card reuses the original card frame and part actions.
 import { getLang, nameOf, t } from './i18n.js';
 import { $, renderCard } from './ui.js';
+import { renderAka } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 
 function element( type, className, text ) {
@@ -136,8 +137,8 @@ export class SectionCard {
       const other = getLang() === 'vi' ? 'en' : 'vi';
       const names = group.names || this.groupNames || { vi: '', en: '' };
       $( 'card-name' ).textContent = nameOf( names );
-      $( 'card-alt' ).textContent = '';   // one language only: no second name under the title
-      $( 'card-alt' ).hidden = true;
+      // one language only: the line under the title holds only other Vietnamese names ("còn gọi: …")
+      renderAka( $( 'card-alt' ), group.id, t( 'aka' ) );
       this.card.hidden = false;
       if ( names.vi_draft ) addDraft( getLang() === 'vi' ? $( 'card-name' ) : $( 'card-alt' ) );
       card = group;

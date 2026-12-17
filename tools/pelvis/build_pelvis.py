@@ -447,6 +447,12 @@ def build_content(landmark_ids):
             row.update({'in3d': False, 'group': True})
         idx['entities'][c['id']] = row
     write(idx, 'content/index.json')
+    # "còn gọi" (content/alt_names.json, shown names only): the new items' other Vietnamese names
+    alt = read('content/alt_names.json')
+    for c in new_cards:
+        if c['names'].get('vi_alt') and c['id'] not in alt['names']:
+            alt['names'][c['id']] = list(c['names']['vi_alt'])
+    write(alt, 'content/alt_names.json')
     return cards, facts, questions
 
 

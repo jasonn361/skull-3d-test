@@ -11,7 +11,7 @@ import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
 import { SECTIONS, REGISTRY, chooseSection } from './sections.js';
 import { RegionPicker, LayerChips, OtherRegions, layerOf } from './region_picker.js';
-import { loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
+import { loadAltNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 import { readJson, joinManifests, allUrls } from './joined.js';
 
@@ -35,6 +35,8 @@ if ( DEV ) document.documentElement.classList.add( 'dev' );
 const section = chooseSection( S.section );
 // renames.json (tools/ID-RULES.md), early: a saved selection or a select= link may name a retired id
 loadRenames();
+// alt_names.json: the "còn gọi: …" line under a Vietnamese name; a card drawn before it arrived is redrawn
+loadAltNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
 const SETTINGS_KEY = 'skull.settings';
 const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
 
@@ -771,10 +773,14 @@ function fitTitle() {
     if ( typeof ResizeObserver === 'function' ) new ResizeObserver( () => requestAnimationFrame( fitTitle ) ).observe( name );
     document.fonts?.ready?.then( () => fitTitle(), () => {} );
   }
-  btn.classList.remove( 'tight' );
+  btn.classList.remove( 'tight', 'two' );
   brand?.classList.remove( 'no-quick' );
-  if ( name.scrollWidth > name.clientWidth + 0.5 ) btn.classList.add( 'tight' );
-  if ( brand?.querySelector( '.my-notes-quick' ) && name.scrollWidth > name.clientWidth + 0.5 ) brand.classList.add( 'no-quick' );
+  const over = () => name.scrollWidth > name.clientWidth + 0.5 || name.scrollHeight > name.clientHeight + 1;
+  // 2026-12-16 (audit: the chevron and My notes went from the upright iPad's bar): the name takes
+  // two lines first; only a name too long even then loses the chevron, then My notes
+  if ( over() ) btn.classList.add( 'two' );
+  if ( over() ) btn.classList.add( 'tight' );
+  if ( brand?.querySelector( '.my-notes-quick' ) && over() ) brand.classList.add( 'no-quick' );
 }
 
 // The address of the other section: the section and the language, and what the student has open
@@ -1274,6 +1280,8 @@ function setSpeedOpen( open ) {
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
 // the whole skull in view.
 function pickFromList( id ) {
+  // a review or a test running: the model is part of the question, nothing is picked (feat_review.js)
+  if ( featureAction( 'blockPartPick' ) ) return;
   featureAction( 'beforePartPick' );
   if ( selectPart( id ) ) viewer.focusPart( id );
 }
@@ -1335,6 +1343,7 @@ function syncBack() {
 // the card of a region or a group (the intro line of the Parts panel); names: the row's own
 // names, for a card that carries none (a region's)
 function openGroupCard( id, names ) {
+  if ( featureAction( 'blockPartPick' ) ) return;
   if ( ! sectionCard?.openGroup( id, manifest, state, names ) ) return;
   cardSelected();
   updateInsets();
@@ -1828,7 +1837,7 @@ function wirePointer() {
         const pick = viewer.tap( d.x, d.y, d.pen, resolve );
         if ( pick && ! d.left ) {
           if ( typeof pick === 'function' ) pick();
-          else { featureAction( 'beforePartPick' ); selectPart( pick ); }
+          else if ( ! featureAction( 'blockPartPick' ) ) { featureAction( 'beforePartPick' ); selectPart( pick ); }
         }
         // beside the bone, a tap may still be on a landmark's name (a section with landmarks)
         else if ( ! pick && ! d.left ) featureAction( 'tapEmpty', d.x, d.y )?.();
@@ -1967,8 +1976,18 @@ let hintTimer = 0;
 function showHint() {
   const h = $( 'hint' );
   if ( SELFTEST ) { h.hidden = true; return; }
+  // 2026-12-16 (his ask): right under the view buttons (Front, Back, ... Below), where it is seen,
+  // not in the corner among the toasts
+  placeHint( h );
   h.hidden = false;
-  hintTimer = setTimeout( hideHint, 5000 );
+  hintTimer = setTimeout( hideHint, 6000 );
+}
+function placeHint( h ) {
+  const v = $( 'views' ), r = v && v.getClientRects().length ? v.getBoundingClientRect() : null;
+  if ( ! r ) { h.classList.remove( 'under-views' ); return; }
+  h.classList.add( 'under-views' );
+  h.style.setProperty( '--hint-top', Math.round( r.bottom + 10 ) + 'px' );
+  h.style.setProperty( '--hint-x', Math.round( r.left + r.width / 2 ) + 'px' );
 }
 function hideHint() {
   clearTimeout( hintTimer );

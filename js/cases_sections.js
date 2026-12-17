@@ -1,7 +1,7 @@
 // Shared section checks, plus the model- and content-level checks for new sections.
 import { readJson as joinedJson } from './joined.js';
 import { chooseSection, SECTIONS } from './sections.js';
-import { textIn } from './i18n.js';
+import { getLang, t, textIn } from './i18n.js';
 import { RULES } from './spread.js';
 import { aboutPart, repeats } from './tips_view.js';
 
@@ -244,7 +244,11 @@ async function runCardContentCases( app, verify, stage ) {
   const storedDepth = JSON.parse( app.savedSettings || '{}' ).depth;
   verify( 'the depth is Core unless the student chose All in this visit (every load starts on Core, a stored All is not carried over)', storedDepth === 'all' ? original.depth === 'all' : original.depth === 'core', { storedDepth, depth: original.depth } );
   if ( crudeButton()?.getAttribute( 'aria-pressed' ) === 'true' ) crudeButton().click();
-  verify( 'section card shows one language only: no second name under the title', $( 'card-alt' ).hidden && $( 'card-alt' ).textContent === '' );
+  // the line under the title is either empty or, on the Vietnamese page only, other Vietnamese names ("còn gọi: …")
+  const altLine = $( 'card-alt' );
+  verify( 'section card shows one language only: under the title only other Vietnamese names ("còn gọi"), never an English one',
+    ( altLine.hidden && altLine.textContent === '' ) || ( getLang() === 'vi' && ! altLine.hidden && altLine.textContent.startsWith( t( 'aka' ) + ': ' ) ),
+    { text: altLine.textContent, lang: getLang() } );
   const clean = tipIds();
   const all = factIds();
   verify( 'section Overview shows only cross-checked facts (never a disputed one, brief 57)', all.length > 0

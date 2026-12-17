@@ -321,3 +321,6 @@
 .landmark-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 0 0 6px; }
 .landmark-tools .landmark-depth { margin: 0; }
 .landmark-onmodel.menu-toggle { width: auto; min-height: 44px; gap: 8px; padding: 0 4px 0 8px; font-size: 14px; margin-left: auto; }
+
+/* other Vietnamese names of the landmark ("còn gọi: …"), under its name, Vietnamese page only */
+.landmark-aka { margin: 0 0 6px; font-size: 13.5px; }

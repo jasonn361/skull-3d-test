@@ -172,6 +172,7 @@ export function pagePlace( h ) {
 }
 // (the same as pageOrder, brief 48)
 export function comparePages( a, b ) { return pageOrder( a, b ); }
+const okAt = ( a ) => isPlain( a ) && isStamp( a.box ) && [ a.p, a.n ].every( ( v ) => Array.isArray( v ) && v.length === 3 && v.every( ( x ) => typeof x === 'number' && isFinite( x ) && Math.abs( x ) < 1e4 ) );
 export function checkBox( b ) {
   if ( ! isPlain( b ) || b.type !== 'box' || ! okV( b.v ) || pageIdOf( b.page ) === null || ! isStamp( b.hlc ) ) return false;
   if ( b.id !== boxKey( b.page, b.hlc ) || ! ( b.prev === null || isStamp( b.prev ) ) ) return false;
@@ -350,6 +351,7 @@ export function mergeHeader( L, R ) {
 // every list and view of her pages uses it, never the date of a change
 // 2026-12-15 (brief 46, merged): a page made from inside another has an order (pagePlace), which
 // puts it right after that page; every other page's place is the time it was made
+export const BOOKMARK = '@bookmark'; // the tag of a starred page (2026-12-16)
 export function pageOrder( a, b ) {
   const x = pagePlace( a ), y = pagePlace( b );
   if ( x !== y ) return x < y ? - 1 : 1;
@@ -979,7 +981,7 @@ export class Notes {
   // the box hlc is replaced by a new box (the fields given over the old box's)
   editBox( page, hlc, fields ) {
     const old = this._boxOf( page && page.id, hlc );
-    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic } : {}, fields || {} ) );
+    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic, note: old.note, at: old.at } : {}, fields || {} ) );
   }
   moveBox( page, hlc, x, y ) { return this.editBox( page, hlc, { x, y } ); }
   // a del mark on the box (restoreBox: the mark taken back); answers { marks, done }
@@ -997,6 +999,14 @@ export class Notes {
       x: clamp( f.x, 0, 0 ), y: clamp( f.y, 0, 0 ), w: clamp( f.w, 1, 300 ), text: String( f.text === undefined || f.text === null ? '' : f.text ).normalize( 'NFC' ),
       colour: int( f.colour, 0, 255, 0 ), size: int( f.size, 1, 255, 16 ) };
     if ( okPicRef( f.pic, fixed.id ) ) { box.pic = { id: f.pic.id, ar: f.pic.ar }; box.text = ''; }
+    // 2026-12-16: a sticky note is a text box drawn on coloured paper (note: 1 yellow ... 5, his ask:
+    // "allow the user to change the sticky note color"); an older app shows it as a text box
+    else if ( f.note === true ) box.note = 1;
+    else if ( isInt( f.note ) && f.note >= 1 && f.note <= 5 ) box.note = f.note;
+    // 2026-12-16 (his ask: notes that stay on the model in 3D): a note pinned to a spot of the page's
+    // own part in a 3D picture; at.box: the first version of that picture's box, p: the spot and n: the
+    // way the surface faces there (the picture's scene). An older app shows it as a text box.
+    if ( ! box.pic && okAt( f.at ) ) box.at = { box: f.at.box, p: f.at.p.slice( 0, 3 ), n: f.at.n.slice( 0, 3 ) };
     const marks = box.prev ? [ { stroke: box.prev, del: true, hlc: this.stamp() } ] : [];
     return this._boxChange( fixed, box, marks );
   }
@@ -1026,6 +1036,17 @@ export class Notes {
     } );
   }
   deletePage( id ) { return this._enqueue( id, 'deleted', { id, deleted: true, at: this.stamp(), fixed: this._fixed.get( id ) || null } ); }
+  // 2026-12-16 (his ask: bookmarks): a page's tags changed (BOOKMARK among them stars the page); the
+  // newest stamp wins on a merge, as a title or a delete does
+  setTags( id, tags ) {
+    const value = ( Array.isArray( tags ) ? tags : [] ).filter( ( x ) => typeof x === 'string' );
+    return this._enqueue( id, 'head', { id, field: 'tags', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );
+  }
+  // 2026-12-16 (his ask: more note tools): her own name for a page ('' takes it away)
+  setTitle( id, title ) {
+    const value = String( title == null ? '' : title ).normalize( 'NFC' ).replace( /\s+/g, ' ' ).trim().slice( 0, 80 );
+    return this._enqueue( id, 'head', { id, field: 'title', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );
+  }
   restorePage( id ) { return this._enqueue( id, 'deleted', { id, deleted: false, at: this.stamp(), fixed: this._fixed.get( id ) || null } ); }
   // base: the stamp the box shows (null for a note never written); baseHist its hist. name, sec:
   // the part's name and section now (for the record; 2.10)
@@ -1228,7 +1249,7 @@ export class Notes {
         const res = await this._timed( c, this._b.run( this._names( c.kind ), 'readwrite', ( A ) => this._op( A, c ) ) );
         const answer = this._absorb( c, res );
         if ( ! this._schemaOk && this._b.kind === 'idb' ) this._schemaMark( this._b );
-        this._committed( c.kind === 'stroke' || c.kind === 'marks' || c.kind === 'deleted' || c.kind === 'box' ? 'page' : c.kind === 'device' ? 'device' : 'note', c.key );
+        this._committed( c.kind === 'stroke' || c.kind === 'marks' || c.kind === 'deleted' || c.kind === 'box' || c.kind === 'head' ? 'page' : c.kind === 'device' ? 'device' : 'note', c.key );
         return { answer, memory: false, ver: res && res.ver };
       } catch ( e ) {
         this._failed( c, e );
@@ -1278,7 +1299,7 @@ export class Notes {
     }
   }
   _names( kind ) {
-    if ( kind === 'stroke' || kind === 'marks' || kind === 'deleted' || kind === 'box' ) return [ 'pages', 'blobs', 'meta' ];
+    if ( kind === 'stroke' || kind === 'marks' || kind === 'deleted' || kind === 'box' || kind === 'head' ) return [ 'pages', 'blobs', 'meta' ];
     if ( kind === 'device' ) return [ 'meta' ];
     return [ 'items', 'meta' ];
   }
@@ -1294,6 +1315,7 @@ export class Notes {
       if ( c.kind === 'stroke' ) { this._memStroke( c.data.stroke ); this._memHeader( c.data.fixed, ( h ) => { if ( cmp( c.data.stroke.hlc, h.last ) > 0 ) h.last = c.data.stroke.hlc; } ); return; }
       if ( c.kind === 'box' ) { this._boxMemory( c.data ); return; }
       if ( c.kind === 'marks' ) { this._memHeader( c.data.fixed, ( h ) => { for ( const m of c.data.marks ) if ( ! h.marks[ m.stroke ] || cmp( m.hlc, h.marks[ m.stroke ].hlc ) > 0 ) h.marks[ m.stroke ] = { del: !! m.del, hlc: m.hlc }; } ); return; }
+      if ( c.kind === 'head' ) { if ( this._headers.has( c.data.id ) || c.data.fixed ) this._memHeader( c.data.fixed || this._headers.get( c.data.id ), ( h ) => { if ( cmpN( c.data.at, h.st[ c.data.field ] === undefined ? null : h.st[ c.data.field ] ) > 0 ) { h[ c.data.field ] = clone( c.data.value ); h.st[ c.data.field ] = c.data.at; } } ); return; }
       if ( c.kind === 'deleted' ) { if ( this._headers.has( c.data.id ) || c.data.fixed ) this._memHeader( c.data.fixed || this._headers.get( c.data.id ), ( h ) => { if ( cmpN( c.data.at, h.st.deleted ) > 0 ) { h.deleted = c.data.deleted; h.st.deleted = c.data.at; } } ); return; }
       if ( c.kind === 'text' || c.kind === 'keep' || c.kind === 'dismiss' || c.kind === 'restore' ) {
         // the change applied to memory's copy as a write would apply it (its stamp joins c's tries)
@@ -1344,6 +1366,7 @@ export class Notes {
       case 'marks': return this._opMarks( A, d );
       case 'box': return this._opBox( A, d );
       case 'deleted': return this._opDeleted( A, d );
+      case 'head': return this._opHead( A, d );
       case 'text': return this._opText( A, c );
       case 'keep': case 'dismiss': case 'restore': return this._opOther( A, c );
       case 'device': return this._opDevice( A, d );
@@ -1407,6 +1430,17 @@ export class Notes {
       const { h, made } = this._headerOr( A, hv, fixed || hv );
       let ch = made;
       if ( cmpN( d.at, h.st.deleted ) > 0 ) { h.deleted = d.deleted; h.st.deleted = d.at; ch = true; }
+      if ( ch ) A.put( 'pages', h );
+      A.done( { header: h } );
+    } );
+  }
+  _opHead( A, d ) {
+    A.get( 'pages', d.id, ( hv ) => {
+      const fixed = d.fixed || ( this._headers.has( d.id ) ? this._headers.get( d.id ) : null );
+      if ( ( hv === undefined || ! checkHeader( hv ) ) && ! fixed ) { A.done( {} ); return; }
+      const { h, made } = this._headerOr( A, hv, fixed || hv );
+      let ch = made;
+      if ( cmpN( d.at, h.st[ d.field ] === undefined ? null : h.st[ d.field ] ) > 0 ) { h[ d.field ] = clone( d.value ); h.st[ d.field ] = d.at; ch = true; }
       if ( ch ) A.put( 'pages', h );
       A.done( { header: h } );
     } );
@@ -1764,6 +1798,22 @@ export class Notes {
       }
       return isPlain( r ) ? r : null;
     } catch ( e ) { return key.indexOf( 'pic:' ) === 0 ? this._pics.get( key ) || null : null; }
+  }
+  // 2026-12-16 (his ask: search inside notes): the words of every text box and sticky note shown
+  // now, by page id ({ 'page:x': 'words ...' }); memory's copy when the store cannot be read
+  async boxWords() {
+    try {
+      if ( ! this._fallback ) await this._ensureOpen( this._openMs );
+      const all = await this._run( this._b, [ 'blobs' ], 'readonly', ( A ) => A.range( 'blobs', 'box:', ( r ) => A.done( r ) ), this._openMs );
+      for ( const b of all || [] ) if ( checkBox( b ) ) { this._see( b.hlc ); this._memBox( b ); }
+    } catch ( e ) { /* memory's copy */ }
+    const out = {};
+    for ( const [ id, m ] of this._boxes ) {
+      const h = this._headers.get( id );
+      const words = currentBoxes( [ ...m.values() ], h ? h.marks : {} ).map( ( b ) => b.text || '' ).filter( ( x ) => x.trim() ).join( ' ' );
+      if ( words ) out[ id ] = words;
+    }
+    return out;
   }
   // the pages that have stored strokes but no valid header (damaged or never arrived): My notes
   // lists them under the retired parts as page_label, on a plain background (2.10, 4.8, 4.9)
