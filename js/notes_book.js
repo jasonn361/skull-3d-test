@@ -10,7 +10,7 @@
 // pull past it, or a tap. The order is notesOrder() of js/notes_ui.js (region, part, page).
 import { paintSheet } from './ink.js';
 import { t, fill, nameOf } from './i18n.js';
-import { openPage, toInk, paintBoxes, picHoles, readBlob, goLabel, GO_ROOM, GO_PULL, el, button, icon, BLANK_SHEET } from './note_page.js';
+import { openPage, toInk, paintBoxes, picHoles, keptPics, readBlob, goLabel, GO_ROOM, GO_PULL, el, button, icon, BLANK_SHEET } from './note_page.js';
 
 const $ = ( id ) => document.getElementById( id );
 // the joins between two pages (css px): pages of one part, a new part
@@ -46,11 +46,52 @@ async function toPicture( canvas ) {
   try { await img.decode(); } catch ( e ) { URL.revokeObjectURL( url ); return null; }
   return img;
 }
+// 2026-12-17 (his ask: pages must not flash or go blank as she scrolls back and forth): the pictures of
+// the last pages drawn are kept (as JPEG URLs) and shown at once; the page is read again behind it and
+// drawn anew only if it changed
+const LEAVES = new Map(); // page id -> { url, sheet, s, px, sig }
+const KEEP_LEAVES = 6;
+function keepLeaf( page, rec ) {
+  const had = LEAVES.get( page );
+  LEAVES.delete( page );
+  if ( had && had.url !== rec.url ) { try { URL.revokeObjectURL( had.url ); } catch ( e ) { /* gone */ } }
+  LEAVES.set( page, rec );
+  while ( LEAVES.size > KEEP_LEAVES ) {
+    const [ k, v ] = LEAVES.entries().next().value;
+    LEAVES.delete( k );
+    try { URL.revokeObjectURL( v.url ); } catch ( e ) { /* gone */ }
+  }
+}
+// a page opened (it may change): its kept picture is let go
+export function forgetLeaf( page ) {
+  const had = LEAVES.get( page );
+  if ( ! had ) return;
+  LEAVES.delete( page );
+  // (an image already shown stays drawn when its URL goes)
+  try { URL.revokeObjectURL( had.url ); } catch ( e ) { /* gone */ }
+}
+// what a page's picture shows: its sheet, background, strokes, marks and boxes
+const sigOf = ( r ) => {
+  const h = r.header || {};
+  const st = ( r.strokes || [] ).map( ( x ) => x.hlc ).join( ',' );
+  const bx = ( r.boxes || [] ).map( ( b ) => [ b.hlc, b.x, b.y, b.w, b.text, b.colour, b.size, b.note, b.pic && b.pic.id ].join( ':' ) ).join( ',' );
+  const mk = Object.keys( r.marks || {} ).map( ( k ) => k + ( r.marks[ k ].del ? 'd' : '' ) ).join( ',' );
+  return JSON.stringify( [ h.sheet, h.bg, st, bx, mk, !! r.hasStill ] );
+};
+const leafImg = ( url, keepUrl ) => {
+  const img = new Image();
+  img.alt = '';
+  img.draggable = false;
+  img.src = url;
+  if ( ! keepUrl ) img.dataset.url = url;
+  return img;
+};
 const isLabel = ( bg ) => !! ( bg && bg.label && Array.isArray( bg.label.pins ) );
 
 export class Book {
   constructor( pg ) {
     this.pg = pg;
+    forgetLeaf( pg.page.id ); // the open page may change: its kept picture is let go
     this.go = null; // { prev, next } targets (notes_ui neighbours)
     this.leaf = { prev: null, next: null }; // a page drawn next to the open one: { tg, el, canvas, sheet, s, w, h, join, ready }
     this.band = { prev: null, next: null }; // a stop (another region) or an end (no page): its element
@@ -133,6 +174,7 @@ export class Book {
     const c = this.carry;
     if ( c && c.dir === dir && c.page === tg.page ) {
       this.carry = null;
+      L.label = c.label;
       this.fillLeaf( L, c.sheet, c.s, c.canvas );
     } else this.loadLeaf( L ).catch( () => {} );
     pg.area.append( box );
@@ -151,6 +193,9 @@ export class Book {
         canvas.replaceWith( img );
         L.canvas = img;
         free( canvas );
+        // the page she just left, as it is: kept (its sign is read the next time it is drawn)
+        keepLeaf( L.tg.page, { url: img.dataset.url, sheet, s, px: L.px, sig: null, label: !! L.label } );
+        delete img.dataset.url;
       } );
     }
     canvas.classList.add( 'nb-sheet' );
@@ -167,9 +212,29 @@ export class Book {
   // read the page and draw it once, at the scale it opens at (lined, grid, its still, its text
   // boxes; its pictures as their places)
   async loadLeaf( L ) {
-    const pg = this.pg, notes = pg.notes;
+    const pg = this.pg, notes = pg.notes, live = () => this.leaf.prev === L || this.leaf.next === L;
+    const kept = LEAVES.get( L.tg.page );
+    // a kept picture of the page: at once, if it is at this scale
+    let shown = null;
+    if ( kept && kept.sheet ) {
+      const s0 = openScale( kept.sheet, pg.area.clientWidth, pg.area.clientHeight, !! kept.label );
+      if ( Math.abs( s0 / kept.s - 1 ) < 0.01 ) {
+        shown = kept;
+        const img = leafImg( kept.url, true );
+        img.className = 'nb-sheet';
+        let ok = true;
+        try { await img.decode(); } catch ( e ) { ok = false; /* drawn anew below */ }
+        if ( ! live() ) return;
+        if ( ok ) { this.fillLeaf( L, kept.sheet, kept.s, img ); L.px = kept.px; } else shown = null;
+      }
+    }
     const r = await notes.readPage( L.tg.page );
-    if ( this.leaf.prev !== L && this.leaf.next !== L ) return;
+    if ( ! live() ) return;
+    const sig = sigOf( r );
+    if ( shown && LEAVES.get( L.tg.page ) === shown ) {
+      if ( shown.sig === null ) shown.sig = sig;
+      if ( shown.sig === sig ) return;
+    }
     const h = r.header || {}, sheet = h.sheet && h.sheet.w > 0 && h.sheet.h > 0 ? h.sheet : { ...BLANK_SHEET }, bg = h.bg || { kind: 'plain' };
     const s = openScale( sheet, pg.area.clientWidth, pg.area.clientHeight, isLabel( bg ) );
     let img = null;
@@ -182,6 +247,9 @@ export class Book {
     if ( this.leaf.prev !== L && this.leaf.next !== L ) { if ( img && img.close ) img.close(); return; }
     const kind = bg.kind === 'lined' || bg.kind === 'grid' ? bg.kind : 'blank';
     const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, clash: false } ) );
+    // its pictures drawn in (not their places only)
+    const pics = boxes.some( ( b ) => b.pic ) ? await keptPics( notes, boxes ) : null;
+    if ( ! live() ) { if ( img && img.close ) img.close(); return; }
     const css = { w: sheet.w * s, h: sheet.h * s };
     let ratio = Math.min( window.devicePixelRatio || 1, 2 );
     if ( css.w * css.h * ratio * ratio > MAX_PIX ) ratio = Math.sqrt( MAX_PIX / ( css.w * css.h ) );
@@ -190,14 +258,17 @@ export class Book {
     const ctx = canvas.getContext( '2d' );
     if ( ctx ) {
       paintSheet( ctx, { sheet, strokes: ( r.strokes || [] ).map( toInk ).filter( ( x ) => x.points.length ), marks: marksOf( r.marks ), kind, img,
-        holes: picHoles( boxes ), k: s * ratio, decor: boxes.length ? ( c ) => paintBoxes( c, boxes, kind !== 'blank', null ) : null } );
+        holes: picHoles( boxes ), k: s * ratio, decor: boxes.length ? ( c ) => paintBoxes( c, boxes, kind !== 'blank', pics ) : null } );
     }
     if ( img && img.close ) img.close();
     const px = [ canvas.width, canvas.height ];
     const pic = await toPicture( canvas );
     if ( pic ) free( canvas );
-    if ( this.leaf.prev !== L && this.leaf.next !== L ) { free( pic || canvas ); return; }
+    if ( ! live() ) { free( pic || canvas ); return; }
+    if ( pic ) { keepLeaf( L.tg.page, { url: pic.dataset.url, sheet, s, px, sig, label: isLabel( bg ) } ); delete pic.dataset.url; }
+    const old = L.ready ? L.canvas : null;
     this.fillLeaf( L, sheet, s, pic || canvas );
+    if ( old && old !== L.canvas ) free( old );
     L.px = px;
   }
   dropLeaf( dir ) {
@@ -350,7 +421,7 @@ export class Book {
       canvas.style.transform = 'translate(' + Math.round( v.ox ) + 'px,' + Math.round( v.oy ) + 'px)';
       pg.area.append( canvas );
     } catch ( e ) { canvas = null; }
-    const carry = canvas ? { dir: dir === 'next' ? 'prev' : 'next', page: pg.page.id, canvas, sheet: { w: sheet.w, h: sheet.h }, s: v.scale, join: L.join } : null;
+    const carry = canvas ? { dir: dir === 'next' ? 'prev' : 'next', page: pg.page.id, canvas, sheet: { w: sheet.w, h: sheet.h }, s: v.scale, join: L.join, label: !! pg.label } : null;
     const old = pg.root, o = pg.o;
     pg.handoff = true;
     let opened = null;

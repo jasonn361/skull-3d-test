@@ -33,6 +33,8 @@ const wallOf = ( hlc ) => { const s = stampOf( hlc ); return s ? s.wall : 0; };
 // skull, the hand, a pick of parts) is filed by what it covers, not by the part chosen when it was
 // made: under "Hình điền chú thích" at the end of its region (the part keeps it in its Notes tab)
 export const DIAGRAMS = '@diagrams:';
+export const GROUP = 'grp:';
+export const isGroup = ( id ) => typeof id === 'string' && id.startsWith( GROUP );
 const DIAGRAM_NAMES = { vi: 'Hình điền chú thích', en: 'Label diagrams' };
 export function wideDiagram( h ) {
   const g = h && h.bg && h.bg.label && h.bg.label.group;
@@ -136,6 +138,7 @@ class NotesFeature {
     this.notes.onChange( ( m ) => this.storeChanged( m ) );
     this.mountDrawer();
     this.mountMenu();
+    this.card.onGroupCard = ( id, panel ) => { this.groupCardNotes( id, panel ).catch( () => {} ); };
     app.notes = this;
     host.refreshTree?.();
     if ( host.params.get( 'tab' ) === 'notes' ) this.card.showTab( 'notes' );
@@ -170,6 +173,40 @@ class NotesFeature {
       else { notice( () => t( 'notes_not_saved' ), NOTICE_MS ); this.refresh(); }
     } );
     return true;
+  }
+  // a preset group as a page's "part": { id: 'grp:<node>', name, sec, parts } (null: not a group of the app now)
+  groupInfo( id ) {
+    const g = this.sets && this.sets.get( id );
+    if ( ! g ) return null;
+    // the model's ids: a tree names a paired part once, the model has it with its side
+    const parts = g.parts.filter( ( p ) => this.viewer.parts.has( p ) );
+    return { id: g.id, name: g.names, sec: g.sec, parts: parts.length ? parts : g.parts };
+  }
+  // the card of a group: its notes (the pages, a new page)
+  async groupCardNotes( cardId, panel ) {
+    await this.trees();
+    panel.querySelector( '#group-notes' )?.remove();
+    const g = [ ...this.sets.values() ].find( ( x ) => x.card === cardId && holds( this.app.section, x.sec ) );
+    if ( ! g || ! panel.isConnected ) return;
+    const pages = livePages( this.notes, g.id );
+    const box = el( 'div', 'group-notes' );
+    box.id = 'group-notes';
+    box.append( el( 'h3', 'group-notes-title', t( 'group_notes' ) ) );
+    const row = el( 'div', 'group-notes-row' );
+    if ( pages.length ) {
+      const open = button( 'group-notes-open' );
+      open.id = 'group-notes-open';
+      open.append( icon( 'notes', 20 ), el( 'span', null, fill( t( 'group_notes_open' ), { n: pages.length } ) ) );
+      open.addEventListener( 'click', () => { const info = this.groupInfo( g.id ); if ( info ) this.openPageOf( info, { pageId: pages[ 0 ].id } ); } );
+      row.append( open );
+    }
+    const add = button( 'group-notes-new' );
+    add.id = 'group-notes-new';
+    add.append( icon( 'plus', 20 ), el( 'span', null, t( 'group_notes_new' ) ) );
+    add.addEventListener( 'click', () => { const info = this.groupInfo( g.id ); if ( info ) this.openPageOf( info, { bg: 'lined' } ); } );
+    row.append( add );
+    box.append( row, el( 'p', 'group-notes-hint', t( 'group_notes_hint' ) ) );
+    panel.append( box );
   }
   partInfo( part ) {
     // (brief 64: in a region made of other regions a note belongs to the part's own region, as if made there)
@@ -813,13 +850,33 @@ class NotesFeature {
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
       return null;
     }
+    if ( isGroup( tg.part ) ) {
+      await this.trees();
+      const info = this.groupInfo( tg.part );
+      if ( ! info ) return null;
+      return this.openPageOf( info, extra && extra.book ? { pageId: tg.page, startView: extra.startView, carry: extra.carry } : { pageId: tg.page, enter: dir } );
+    }
     const mp = this.app.manifest.parts.find( ( x ) => x.id === tg.part );
     if ( ! mp ) return null;
+    // (his report: scrolling lagged at each new part) a turn of the book does not stop for the 3D view and
+    // the card behind the notes: they follow once the scroll is at rest
+    if ( extra && extra.book ) { this.showLater( tg.part ); return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, startView: extra.startView, carry: extra.carry } ); }
     this.showPart( tg.part );
-    if ( extra && extra.book ) return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, startView: extra.startView, carry: extra.carry } );
     return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, enter: dir } );
   }
+  showLater( id ) {
+    clearTimeout( this.showT );
+    const go = () => {
+      const pg = openPage();
+      if ( pg && ( pg.going || ( pg.ink && pg.ink.glideNow && pg.ink.glideNow() ) ) ) { this.showT = setTimeout( go, 250 ); return; }
+      this.showT = 0;
+      if ( pg && pg.part && pg.part.id !== id ) return; // she went on to another part
+      this.showPart( id );
+    };
+    this.showT = setTimeout( go, 400 );
+  }
   showPart( id ) {
+    clearTimeout( this.showT ); this.showT = 0;
     this.closeMyNotes();
     if ( this.viewer.selected !== id && this.viewer.parts.has( id ) ) this.app.pickFromList( id );
     this.card.showTab( 'notes' );
@@ -875,6 +932,7 @@ class NotesFeature {
   async trees() {
     if ( this.treeData ) return this.treeData;
     const out = [];
+    this.sets = new Map();
     // (a region made of other regions has no notes of its own: its members' are theirs)
     for ( const section of SECTIONS.filter( ( s ) => ! s.members ) ) {
       let data = null;
@@ -884,12 +942,23 @@ class NotesFeature {
       const groups = [];
       // a tree names a paired part once ("femur"); the model's ids carry the side ("femur_r")
       const add = ( id, into ) => into.push( id, id + '_r', id + '_l' );
+      // 2026-12-17 (his ask): a preset group (a region or a group of the tree: the carpals, the ribs,
+      // the neurocranium...) has notes of its own, filed just before its parts ('grp:<node id>')
       const walk = ( node, into ) => {
         if ( typeof node === 'string' ) { add( node, into ); return; }
         if ( ! node || typeof node !== 'object' ) return;
         if ( typeof node.part === 'string' ) { add( node.part, into ); return; }
         if ( node.kind === 'part' && typeof node.id === 'string' ) { add( node.id, into ); return; }
+        const set = ( node.kind === 'group' || node.kind === 'region' ) && typeof node.id === 'string' ? GROUP + node.id : null;
+        const at = into.length;
+        if ( set ) into.push( set );
         for ( const c of node.children || node.nodes || [] ) walk( c, into );
+        if ( set ) {
+          const parts = into.slice( at + 1 ).filter( ( id ) => ! id.startsWith( GROUP ) );
+          const label = node.label || node.names;
+          if ( parts.length > 1 ) this.sets.set( set, { id: set, names: label && typeof label === 'object' ? label : { vi: node.id, en: node.id }, parts, sec: section.id, card: node.card || null } );
+          else into.splice( at, 1 );
+        }
       };
       if ( data && Array.isArray( data.nodes ) ) {
         for ( const node of data.nodes ) {
@@ -1086,7 +1155,8 @@ class NotesFeature {
     if ( first ) main.append( el( 'span', 'my-notes-line', first.length > 60 ? first.slice( 0, 60 ) + '…' : first ) );
     if ( p.pages.length ) { row.classList.add( 'has-thumb' ); row.append( this.rowThumb( p.pages[ 0 ] ), main ); }
     else row.append( main );
-    row.addEventListener( 'click', () => { if ( p.diagrams ) this.openMarked( p.pages[ 0 ] ); else this.goToPart( p.id, tree.id ); } );
+    row.addEventListener( 'click', () => { if ( p.diagrams || ( isGroup( p.id ) && p.pages.length ) ) this.openMarked( p.pages[ 0 ] ); else this.goToPart( p.id, tree.id ); } );
+    if ( isGroup( p.id ) ) row.classList.add( 'my-notes-group-row' );
     if ( p.diagrams ) row.classList.add( 'my-notes-diagrams' );
     return row;
   }
@@ -1117,6 +1187,11 @@ class NotesFeature {
   // region opens on the part's notes (the page is one tap away there)
   openMarked( h ) {
     const sec = h.sec || this.app.section.id;
+    if ( isGroup( h.part ) && holds( this.app.section, sec ) ) {
+      this.closeMyNotes();
+      this.trees().then( () => { const info = this.groupInfo( h.part ); if ( info ) this.openPageOf( info, { pageId: h.id } ); } );
+      return;
+    }
     if ( ! holds( this.app.section, sec ) || ! this.viewer.parts.has( h.part ) ) { this.goToPart( h.part, sec ); return; }
     this.goToPart( h.part, sec );
     const info = { id: h.part, name: h.name, sec };

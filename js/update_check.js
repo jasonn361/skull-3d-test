@@ -126,11 +126,21 @@ export function startUpdateCheck( { win = window, current, url, every = EVERY_MS
   }
   if ( auto ) {
     const visible = () => doc.visibilityState !== 'hidden';
+    // 2026-12-17 (his report: the iPad kept an old version until he refreshed; the friend will not know to):
+    // the new version is taken by itself where nothing is lost or cut off: right after the app opens,
+    // before she touches it, and when she comes back to the app (not while a note page, a review or an
+    // exam is open); her notes are saved first (reload). Otherwise the banner, as before.
+    let touched = false, away = false;
+    doc.addEventListener( 'pointerdown', () => { touched = true; }, { capture: true, passive: true } );
+    const take = async ( fresh ) => { await check(); if ( fresh() && isNewer( st.live, mine ) && ! isBusy() ) reload(); };
     win.setInterval( () => { if ( visible() ) check(); else if ( st.held ) sync(); }, every );
-    doc.addEventListener( 'visibilitychange', () => { if ( visible() ) check(); } );
+    doc.addEventListener( 'visibilitychange', () => {
+      if ( ! visible() ) { away = true; return; }
+      if ( away ) { away = false; take( () => doc.visibilityState !== 'hidden' ); } else check();
+    } );
     win.addEventListener( 'focus', () => check() );
-    win.addEventListener( 'pageshow', () => check() );
-    win.setTimeout( () => check(), 8000 ); // once soon after the start
+    win.addEventListener( 'pageshow', ( e ) => { if ( e && e.persisted ) take( () => true ); else check(); } );
+    win.setTimeout( () => take( () => ! touched ), 1500 ); // once right after the start
   }
   // a review or exam that closes does not change the class: look again now and then while held
   win.setInterval( () => { if ( st.held ) sync(); }, 3000 );

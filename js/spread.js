@@ -240,7 +240,9 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // counts as passing through it (see SpreadWorld.sweeps)
   seeSweep: 6,
   // seeRowCone: the members of a selected base leave it within this cosine (about 20 degrees) of their way out
-  seeRowCone: 0.94 };
+  seeRowCone: 0.94,
+  // seePieces: 1: what hangs together goes as one piece where it can (see aside, _pieces); 0: the older joining of units by pairs
+  seePieces: 1, seeLead: 0.85 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -613,24 +615,31 @@ export class SpreadWorld {
         // (sock); first so that nothing of the unit passes through it, then so that at least the
         // base does not (the teeth beside it may brush it).
         const sock = selBase && selOut && U.ids.includes( selBase ) ? flat( mul( selOut, - 1 ) ) : null;
+        // What stands in front of the selected part's way out and touches it (the other jaw in
+        // front of a tooth's crown) gives way along that way, ahead of it: the mirror of sock.
+        const faceDir = touch && selOut && ! sock ? this.facing( sel, U.ids ) || unit( sub( U.c, S.c ) ) : null;
+        const ahead = faceDir && dot( faceDir, selOut ) > 0.2 ? flat( selOut ) : null;
         // The members of a selected base (a jaw's teeth, a row) leave it along their own way out
         // (the mean of the data's ways out: straight out of their sockets), within about 20
         // degrees of it (row), the way itself first by far, never a way that scores better only
         // because it is shorter; only when none of those is clear, the other ways as before.
-        const rowWay = ! sock && U.row && U.way ? flat( U.way ) : null, axis = sock || rowWay;
+        const rowWay = ! sock && U.row && U.way ? flat( U.way ) : null, axis = sock || ahead || rowWay;
         const cone = axis ? [ axis ] : [];
         if ( axis ) {
-          for ( const k of sock ? [ 0.35, 0.7 ] : [ 0.12, 0.24, 0.36 ] ) for ( const e of DIRS ) { const d = flat( [ axis[ 0 ] + k * e[ 0 ], axis[ 1 ] + k * e[ 1 ], axis[ 2 ] + k * e[ 2 ] ] ); if ( d && dot( d, axis ) >= ( sock ? 0 : R.seeRowCone ) && ! cone.some( ( y ) => dot( y, d ) > 0.995 ) ) cone.push( d ); }
+          const wide = sock || ahead;
+          for ( const k of wide ? [ 0.35, 0.7 ] : [ 0.12, 0.24, 0.36 ] ) for ( const e of DIRS ) { const d = flat( [ axis[ 0 ] + k * e[ 0 ], axis[ 1 ] + k * e[ 1 ], axis[ 2 ] + k * e[ 2 ] ] ); if ( d && dot( d, axis ) >= ( wide ? 0 : R.seeRowCone ) && ! cone.some( ( y ) => dot( y, d ) > 0.995 ) ) cone.push( d ); }
           cone.sort( ( a, b ) => dot( b, axis ) - dot( a, axis ) );
         }
-        for ( const mode of sock ? [ 'sock', 'sockBase', 'strict', 'loose' ] : rowWay ? [ 'row', 'strict', 'loose' ] : [ 'strict', 'loose' ] ) {
+        for ( const mode of sock ? [ 'sock', 'sockBase', 'strict', 'loose' ] : ahead ? [ 'ahead', 'strict', 'loose' ] : rowWay ? [ 'row', 'strict', 'loose' ] : [ 'strict', 'loose' ] ) {
           const strict = mode !== 'loose', only = mode === 'sockBase' ? [ selBase ] : U.ids, inCone = mode !== 'strict' && mode !== 'loose';
           const pathOk = ( X, v ) => { const n = Math.ceil( len( v ) / VOX ); for ( let i = 1; i < n; i ++ ) { const x = mul( v, i / n ); if ( X.ids.some( ( k ) => only.includes( k ) && this.sweeps( k, x, sel ) ) ) return false; } return true; };
           for ( const d of inCone ? cone : ways ) {
             if ( best && mode === 'row' ) break; // (the way nearest the way out wins, however far it has to go)
-            const f = inCone ? 1 + ( mode === 'row' ? 10 : R.seeTurn ) * ( 1 - dot( d, axis ) ) : cost( d );
+            const f = inCone ? 1 + ( mode === 'row' || mode === 'ahead' ? 10 : R.seeTurn ) * ( 1 - dot( d, axis ) ) : cost( d );
             let through = 0, push = 0;
-            for ( let t = gap; t <= most; t += step ) {
+            // (ahead: as far as the selected part's own rail is long, so that it can come out on it)
+            const t0 = mode === 'ahead' ? Math.max( gap, clamp( R.railK * S.R, R.railMin, R.railMax ) ) : gap;
+            for ( let t = t0; t <= most; t += step ) {
               if ( best && ( t + R.seeThrough * through + R.seePush * push ) * f >= best.f ) break;
               const v = mul( d, t );
               if ( touch && inside( U, v ) > 1.3 * home + 4 || inSel( U, v ) ) { if ( strict && only.some( ( k ) => U.ids.includes( k ) && this.sweeps( k, v, sel ) ) ) break; through += step; if ( inSel( U, v ) ) continue; }
@@ -645,102 +654,117 @@ export class SpreadWorld {
           }
           if ( best ) break;
         }
+        U.lead = sock || ahead || null; if ( pair ) pair.lead = U.lead && this.mirror( U.lead );
         if ( best ) { U.v = best.v; U.kind = touch ? 'near' : 'out'; }
         else if ( gap > 0 && ! inSel( U, mul( own, gap ) ) && free( U, mul( own, gap ) ) ) { U.v = mul( own, gap ); U.kind = 'near'; }
       }
       U.done = true; placed.push( U );
       if ( pair && ! pair.done ) { pair.v = still( U.v ) ? zero : this.mirror( U.v ); pair.kind = U.kind; pair.done = true; placed.push( pair ); }
     }
+    // The pieces (seePieces, the default): what hangs together goes together. Every set of parts
+    // that touch each other (all of the region but the selected part, at first) tries to go as one
+    // piece by one offset: along the way most of it wants to go (the mean of the units' own
+    // offsets above, by size), else along one unit's own way, as short as clears the selected
+    // part, the view and what has gone before, without passing through the selected part on the
+    // way. A piece that cannot is split in two by the ways its units want to go (two means of
+    // their directions; each half again in the parts that still hang together), and so on, down
+    // to single units, which keep their own offsets. So the skull goes away from a cheekbone in
+    // one piece, and splits in two at a tooth: the upper skull up, the jaw down.
+    let pieceList;
+    if ( R.seePieces > 0 ) pieceList = this._pieces( { sel, S, units, unitOf, mid, eyes, inSel, out, covers, path, short } );
+    else {
     // The groups: parts that touch each other and go much the same way go as one piece, by one
-    // offset (the line from the selected part to the middle of the group first, then the mean of
-    // their own offsets, then the longest). Two pieces become one, the most alike first, when the
-    // whole piece still clears the selected part and everything around it, and none of its parts
-    // goes off its own line by more than about 45 degrees (seeGroup: the cosine) or much further
-    // than it had to. Around a part on the midline the mirrored pieces are joined together.
-    let blocks = units.filter( ( U ) => ! still( U.v ) ).map( ( U ) => ( { us: [ U ], v: U.v } ) );
-    const own = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B.v ] ) ), blockOf = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B ] ) );
-    // (a part whose own way did not pass through the selected part keeps to such ways in a piece too)
-    const keeps = ( U, x ) => { if ( U.clean === undefined ) U.clean = ! own.has( U ) || path( U, own.get( U ) ); return ! U.clean || path( U, x ); };
-    const mate = ( U ) => ( mid ? unitOf.get( this.twin.get( U.key ) ) || U : U );
-    const pairs = [], plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
-    for ( let i = 0; i < blocks.length; i ++ ) for ( let j = i + 1; j < blocks.length; j ++ ) {
-      const P = blocks[ i ].us[ 0 ], Q = blocks[ j ].us[ 0 ];
-      if ( P.row || Q.row ) continue; // (a row stays a piece of its own)
-      if ( dot( unit( P.v ), unit( Q.v ) ) >= 0.3 && P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) ) ) pairs.push( [ P, Q ] );
-    }
-    const apart = ( [ P, Q ] ) => len( sub( blockOf.get( P ).v, blockOf.get( Q ).v ) );
-    // the piece us goes by v: every part of it is clear of the selected part, the view and the rest
-    const fits = ( us, v, others ) => us.every( ( U ) => {
-      const o = own.get( U ), a = len( v ), b = len( o );
-      return dot( v, o ) >= R.seeGroup * a * b && a <= 1.5 * b + R.seeFurther && a >= U.gap - 1e-9 && ! U.ids.some( ( k ) => this.crosses( [ k ], v ) )
-        && ! inSel( U, v ) && out( U, v ) && keeps( U, v ) && ! covers( U.ids, v, U.row ? R.seeRow : 1 ) && ! others.some( ( [ X, w ] ) => ! same( w, v ) && this.unitsHit( U, v, X, w ) || X.row && this.unitsHit( U, short( v ), X, w ) );
-    } );
-    for ( let again = true; again; ) {
-      again = false;
-      pairs.sort( ( a, b ) => apart( a ) - apart( b ) );
-      for ( let i = 0; i < pairs.length; i ++ ) {
-        const A1 = blockOf.get( pairs[ i ][ 0 ] ), B1 = blockOf.get( pairs[ i ][ 1 ] );
-        if ( A1 === B1 ) { pairs.splice( i --, 1 ); continue; }
-        let us = [ ...A1.us, ...B1.us ], ms = us.map( mate );
-        const both = mid && ms.some( ( U ) => us.includes( U ) ); // (the piece reaches over the midline)
-        if ( both ) { us = [ ...new Set( [ ...us, ...ms ].flatMap( ( U ) => ( blockOf.get( U ) ? blockOf.get( U ).us : [ U ] ) ) ) ]; ms = null; } else if ( ! mid ) ms = null;
-        if ( us.some( ( U ) => ! own.has( U ) ) || ms && ms.some( ( U ) => ! own.has( U ) ) ) continue;
-        const flat = ( x ) => { const d = x.slice(); if ( both ) d[ this.mid.axis ] = 0; return unit( d ); };
-        let c = zero, m = zero, far = zero, w = 0;
-        for ( const U of us ) { c = plus( c, mul( U.c, U.R ) ); w += U.R; m = plus( m, own.get( U ) ); if ( len( blockOf.get( U ).v ) > len( far ) ) far = blockOf.get( U ).v; }
-        const set = new Set( ms ? [ ...us, ...ms ] : us ), others = units.filter( ( U ) => ! set.has( U ) ).map( ( U ) => [ U, U.v ] );
-        let v = null;
-        for ( const d of [ flat( sub( mul( c, 1 / w ), S.c ) ), flat( m ), flat( far ) ] ) {
-          for ( const f of d ? [ 1, 1.25, 1.5 ] : [] ) {
-            const x = mul( d, len( far ) * f );
-            if ( fits( us, x, ms ? [ ...others, ...ms.map( ( U ) => [ U, this.mirror( x ) ] ) ] : others ) && ( ! ms || fits( ms, this.mirror( x ), others ) ) ) { v = x; break; }
+      // offset (the line from the selected part to the middle of the group first, then the mean of
+      // their own offsets, then the longest). Two pieces become one, the most alike first, when the
+      // whole piece still clears the selected part and everything around it, and none of its parts
+      // goes off its own line by more than about 45 degrees (seeGroup: the cosine) or much further
+      // than it had to. Around a part on the midline the mirrored pieces are joined together.
+      let blocks = units.filter( ( U ) => ! still( U.v ) ).map( ( U ) => ( { us: [ U ], v: U.v } ) );
+      const own = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B.v ] ) ), blockOf = new Map( blocks.map( ( B ) => [ B.us[ 0 ], B ] ) );
+      // (a part whose own way did not pass through the selected part keeps to such ways in a piece too)
+      const keeps = ( U, x ) => { if ( U.clean === undefined ) U.clean = ! own.has( U ) || path( U, own.get( U ) ); return ! U.clean || path( U, x ); };
+      const mate = ( U ) => ( mid ? unitOf.get( this.twin.get( U.key ) ) || U : U );
+      const pairs = [], plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
+      for ( let i = 0; i < blocks.length; i ++ ) for ( let j = i + 1; j < blocks.length; j ++ ) {
+        const P = blocks[ i ].us[ 0 ], Q = blocks[ j ].us[ 0 ];
+        if ( P.row || Q.row ) continue; // (a row stays a piece of its own)
+        if ( dot( unit( P.v ), unit( Q.v ) ) >= 0.3 && P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) ) ) pairs.push( [ P, Q ] );
+      }
+      const apart = ( [ P, Q ] ) => len( sub( blockOf.get( P ).v, blockOf.get( Q ).v ) );
+      // the piece us goes by v: every part of it is clear of the selected part, the view and the rest
+      const fits = ( us, v, others ) => us.every( ( U ) => {
+        const o = own.get( U ), a = len( v ), b = len( o );
+        return dot( v, o ) >= R.seeGroup * a * b && a <= 1.5 * b + R.seeFurther && a >= U.gap - 1e-9 && ! U.ids.some( ( k ) => this.crosses( [ k ], v ) )
+          && ! inSel( U, v ) && out( U, v ) && keeps( U, v ) && ! covers( U.ids, v, U.row ? R.seeRow : 1 ) && ! others.some( ( [ X, w ] ) => ! same( w, v ) && this.unitsHit( U, v, X, w ) || X.row && this.unitsHit( U, short( v ), X, w ) );
+      } );
+      for ( let again = true; again; ) {
+        again = false;
+        pairs.sort( ( a, b ) => apart( a ) - apart( b ) );
+        for ( let i = 0; i < pairs.length; i ++ ) {
+          const A1 = blockOf.get( pairs[ i ][ 0 ] ), B1 = blockOf.get( pairs[ i ][ 1 ] );
+          if ( A1 === B1 ) { pairs.splice( i --, 1 ); continue; }
+          let us = [ ...A1.us, ...B1.us ], ms = us.map( mate );
+          const both = mid && ms.some( ( U ) => us.includes( U ) ); // (the piece reaches over the midline)
+          if ( both ) { us = [ ...new Set( [ ...us, ...ms ].flatMap( ( U ) => ( blockOf.get( U ) ? blockOf.get( U ).us : [ U ] ) ) ) ]; ms = null; } else if ( ! mid ) ms = null;
+          if ( us.some( ( U ) => ! own.has( U ) ) || ms && ms.some( ( U ) => ! own.has( U ) ) ) continue;
+          const flat = ( x ) => { const d = x.slice(); if ( both ) d[ this.mid.axis ] = 0; return unit( d ); };
+          let c = zero, m = zero, far = zero, w = 0;
+          for ( const U of us ) { c = plus( c, mul( U.c, U.R ) ); w += U.R; m = plus( m, own.get( U ) ); if ( len( blockOf.get( U ).v ) > len( far ) ) far = blockOf.get( U ).v; }
+          const set = new Set( ms ? [ ...us, ...ms ] : us ), others = units.filter( ( U ) => ! set.has( U ) ).map( ( U ) => [ U, U.v ] );
+          let v = null;
+          for ( const d of [ flat( sub( mul( c, 1 / w ), S.c ) ), flat( m ), flat( far ) ] ) {
+            for ( const f of d ? [ 1, 1.25, 1.5 ] : [] ) {
+              const x = mul( d, len( far ) * f );
+              if ( fits( us, x, ms ? [ ...others, ...ms.map( ( U ) => [ U, this.mirror( x ) ] ) ] : others ) && ( ! ms || fits( ms, this.mirror( x ), others ) ) ) { v = x; break; }
+            }
+            if ( v ) break;
           }
-          if ( v ) break;
-        }
-        if ( ! v ) continue;
-        const join = ( list, x ) => { const B = { us: list, v: x }; for ( const U of list ) { U.v = x; blockOf.set( U, B ); } };
-        join( us, v );
-        if ( ms ) join( ms, this.mirror( v ) );
-        again = true;
-        break;
-      }
-    }
-    // What hangs on a larger piece goes with it: a piece (or parts still at home that hang
-    // together) that does not touch the selected part, beside a moved piece at least twice its
-    // size, takes that piece's offset when it is clear of everything there. So a foot is not
-    // torn because only some of its bones stood in the way.
-    const size = ( us ) => us.reduce( ( n, U ) => n + U.ids.reduce( ( x, k ) => x + this.solid( k ).m, 0 ), 0 );
-    const meets = ( P, Q ) => P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) );
-    for ( let again = true, n = 0; again && n < 100; n ++ ) {
-      again = false;
-      const all = [ ...new Set( blockOf.values() ) ], home = units.filter( ( U ) => still( U.v ) );
-      while ( home.length ) {
-        const us = [ home.shift() ];
-        for ( let i = 0; i < us.length; i ++ ) for ( let j = home.length - 1; j >= 0; j -- ) if ( meets( us[ i ], home[ j ] ) ) us.push( home.splice( j, 1 )[ 0 ] );
-        all.push( { us, v: zero } );
-      }
-      for ( const B of all ) B.n = size( B.us );
-      all.sort( ( a, b ) => a.n - b.n );
-      for ( const B of all ) {
-        if ( B.us.some( ( U ) => U.touch ) ) continue;
-        const ms = mid ? B.us.map( mate ) : null, both = ms && ms.some( ( U ) => B.us.includes( U ) );
-        for ( const Q of all.filter( ( x ) => x.n >= 2 * B.n && ! still( x.v ) && x.us.some( ( X ) => B.us.some( ( U ) => meets( U, X ) ) ) ).sort( ( a, b ) => b.n - a.n ) ) {
-          const v = Q.v;
-          if ( same( v, B.v ) || both && Math.abs( v[ this.mid.axis ] ) > 1e-9 || dot( v, B.v ) < 0 ) continue;
-          const set = new Set( both || ! ms ? B.us : [ ...B.us, ...ms ] ), others = units.filter( ( U ) => ! set.has( U ) ).map( ( U ) => [ U, U.v ] );
-          const clear = ( us, x, o ) => us.every( ( U ) => ! inSel( U, x ) && keeps( U, x ) && ! covers( U.ids, x ) && ! U.ids.some( ( k ) => this.crosses( [ k ], x ) ) && ! o.some( ( [ X, w ] ) => ! same( w, x ) && this.unitsHit( U, x, X, w ) ) );
-          const two = ms && ! both, mv = two && this.mirror( v );
-          if ( ! clear( B.us, v, two ? [ ...others, ...ms.map( ( U ) => [ U, mv ] ) ] : others ) || two && ! clear( ms, mv, others ) ) continue;
-          const take = ( us, x, P ) => { for ( const U of us ) { U.v = x; U.kind = U.kind || 'pushed'; blockOf.set( U, P ); } P.us.push( ...us ); };
-          take( B.us, v, Q );
-          if ( two ) take( ms, mv, all.find( ( x ) => x.us.includes( mate( Q.us[ 0 ] ) ) ) );
+          if ( ! v ) continue;
+          const join = ( list, x ) => { const B = { us: list, v: x }; for ( const U of list ) { U.v = x; blockOf.set( U, B ); } };
+          join( us, v );
+          if ( ms ) join( ms, this.mirror( v ) );
           again = true;
           break;
         }
-        if ( again ) break;
       }
+      // What hangs on a larger piece goes with it: a piece (or parts still at home that hang
+      // together) that does not touch the selected part, beside a moved piece at least twice its
+      // size, takes that piece's offset when it is clear of everything there. So a foot is not
+      // torn because only some of its bones stood in the way.
+      const size = ( us ) => us.reduce( ( n, U ) => n + U.ids.reduce( ( x, k ) => x + this.solid( k ).m, 0 ), 0 );
+      const meets = ( P, Q ) => P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) );
+      for ( let again = true, n = 0; again && n < 100; n ++ ) {
+        again = false;
+        const all = [ ...new Set( blockOf.values() ) ], home = units.filter( ( U ) => still( U.v ) );
+        while ( home.length ) {
+          const us = [ home.shift() ];
+          for ( let i = 0; i < us.length; i ++ ) for ( let j = home.length - 1; j >= 0; j -- ) if ( meets( us[ i ], home[ j ] ) ) us.push( home.splice( j, 1 )[ 0 ] );
+          all.push( { us, v: zero } );
+        }
+        for ( const B of all ) B.n = size( B.us );
+        all.sort( ( a, b ) => a.n - b.n );
+        for ( const B of all ) {
+          if ( B.us.some( ( U ) => U.touch ) ) continue;
+          const ms = mid ? B.us.map( mate ) : null, both = ms && ms.some( ( U ) => B.us.includes( U ) );
+          for ( const Q of all.filter( ( x ) => x.n >= 2 * B.n && ! still( x.v ) && x.us.some( ( X ) => B.us.some( ( U ) => meets( U, X ) ) ) ).sort( ( a, b ) => b.n - a.n ) ) {
+            const v = Q.v;
+            if ( same( v, B.v ) || both && Math.abs( v[ this.mid.axis ] ) > 1e-9 || dot( v, B.v ) < 0 ) continue;
+            const set = new Set( both || ! ms ? B.us : [ ...B.us, ...ms ] ), others = units.filter( ( U ) => ! set.has( U ) ).map( ( U ) => [ U, U.v ] );
+            const clear = ( us, x, o ) => us.every( ( U ) => ! inSel( U, x ) && keeps( U, x ) && ! covers( U.ids, x ) && ! U.ids.some( ( k ) => this.crosses( [ k ], x ) ) && ! o.some( ( [ X, w ] ) => ! same( w, x ) && this.unitsHit( U, x, X, w ) ) );
+            const two = ms && ! both, mv = two && this.mirror( v );
+            if ( ! clear( B.us, v, two ? [ ...others, ...ms.map( ( U ) => [ U, mv ] ) ] : others ) || two && ! clear( ms, mv, others ) ) continue;
+            const take = ( us, x, P ) => { for ( const U of us ) { U.v = x; U.kind = U.kind || 'pushed'; blockOf.set( U, P ); } P.us.push( ...us ); };
+            take( B.us, v, Q );
+            if ( two ) take( ms, mv, all.find( ( x ) => x.us.includes( mate( Q.us[ 0 ] ) ) ) );
+            again = true;
+            break;
+          }
+          if ( again ) break;
+        }
+      }
+      blocks = [ ...new Set( blockOf.values() ) ];
+      pieceList = blocks;
     }
-    blocks = [ ...new Set( blockOf.values() ) ];
     const t1 = now(), to = new Map(), kind = new Map();
     for ( const U of units ) if ( ! still( U.v ) ) for ( const k of U.ids ) { to.set( k, U.v.slice() ); kind.set( k, U.kind ); }
     const left = [];
@@ -769,8 +793,152 @@ export class SpreadWorld {
     }
     if ( rail ) rails.push( rail );
     return { ...none, to, kind, units: units.filter( ( U ) => ! still( U.v ) ).map( ( U ) => ( { key: U.key, ids: U.ids, v: U.v.slice(), kind: U.kind, rank: 1, wall: false, far: false } ) ),
-      rails, boxed: ! rails.length, way: rail ? { dir: rail.dir, given: rail.dir.every( ( x, k ) => !! given && x === given[ k ] ), blockers: [], tried: 1 } : null, left, eye: eye.slice(), over: this.covered( sel, eye, to ), pieces: blocks.map( ( B ) => B.us.flatMap( ( U ) => U.ids ) ),
+      rails, boxed: ! rails.length, way: rail ? { dir: rail.dir, given: rail.dir.every( ( x, k ) => !! given && x === given[ k ] ), blockers: [], tried: 1 } : null, left, eye: eye.slice(), over: this.covered( sel, eye, to ), pieces: pieceList.filter( ( B ) => ! still( B.v ) ).map( ( B ) => B.us.flatMap( ( U ) => U.ids ) ),
       ms: { near: t1 - t0, way: 0, ripple: 0, rails: now() - t1 } };
+  }
+
+  // The pieces of aside (see there). c: what aside knows (its closures). Sets every unit's v;
+  // returns the pieces [ { us, v } ].
+  _pieces( c ) {
+    const { sel, S, units, unitOf, mid, inSel, out, covers, path, short } = c, R = this.R, zero = [ 0, 0, 0 ], step = R.seeStep;
+    const own0 = new Map( units.map( ( U ) => [ U, U.v.slice() ] ) );
+    const size = new Map( units.map( ( U ) => [ U, U.ids.reduce( ( n, k ) => n + ( this.solid( k ) ? this.solid( k ).m : 0 ), 0 ) ] ) );
+    const meets = ( P, Q ) => P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) );
+    const mate = ( U ) => ( mid ? unitOf.get( this.twin.get( U.key ) ) || U : U );
+    const dirOf = ( U ) => unit( own0.get( U ) ) || unit( sub( U.c, S.c ) ) || this.up;
+    const comps = ( list ) => {
+      const pool = list.slice(), out_ = [];
+      while ( pool.length ) {
+        const g = [ pool.shift() ];
+        for ( let i = 0; i < g.length; i ++ ) for ( let j = pool.length - 1; j >= 0; j -- ) if ( meets( g[ i ], pool[ j ] ) ) g.push( pool.splice( j, 1 )[ 0 ] );
+        out_.push( g );
+      }
+      return out_;
+    };
+    const placed = [], done = new Set();
+    for ( const U of units ) if ( U.row ) { placed.push( { us: [ U ], v: U.v } ); done.add( U ); }
+    const hitsPlaced = ( us, v ) => placed.some( ( P ) => us.some( ( U ) => P.us.some( ( Q ) => this.unitsHit( U, v, Q, P.v ) || Q.row && ! still( v ) && this.unitsHit( U, short( v ), Q, P.v ) ) ) );
+    // the piece us (and its mirror image ms, moved by the mirror) by v: clear of everything
+    const clear = ( us, v ) => {
+      if ( us.some( ( U ) => this.crosses( U.ids, v ) || inSel( U, v ) || ! out( U, v ) ) ) return false;
+      if ( covers( us.flatMap( ( U ) => U.ids ), v ) ) return false;
+      if ( hitsPlaced( us, v ) ) return false;
+      return us.every( ( U ) => path( U, v ) );
+    };
+    const tryPiece = ( us ) => {
+      const sym = mid && us.every( ( U ) => us.includes( mate( U ) ) );
+      const ms = mid && ! sym ? us.map( mate ) : null;
+      if ( ms && ( ms.some( ( U ) => us.includes( U ) || done.has( U ) ) ) ) return null;
+      const fl = ( d ) => { if ( ! d ) return null; if ( sym ) { d = d.slice(); d[ this.mid.axis ] = 0; d = unit( d ); } return d && this.flatSide( d ); };
+      const maxOwn = Math.max( ...us.map( ( U ) => len( own0.get( U ) ) ) );
+      if ( maxOwn < 1e-9 && ! hitsPlaced( us, zero ) && ! ( ms && hitsPlaced( ms, zero ) ) ) return { v: zero, ms };
+      let m = zero, cc = zero, w = 0;
+      for ( const U of us ) { const n = size.get( U ); m = m.map( ( x, i ) => x + own0.get( U )[ i ] * n ); cc = cc.map( ( x, i ) => x + U.c[ i ] * n ); w += n; }
+      const mean = fl( unit( m ) ), cands = [];
+      const push = ( d ) => { if ( d && ! cands.some( ( y ) => dot( y, d ) > 0.98 ) ) cands.push( d ); };
+      push( mean );
+      for ( const U of [ ...us ].sort( ( a, b ) => size.get( b ) * len( own0.get( b ) ) - size.get( a ) * len( own0.get( a ) ) ) ) if ( ! still( own0.get( U ) ) ) push( fl( unit( own0.get( U ) ) ) );
+      push( fl( unit( sub( mul( cc, 1 / w ), S.c ) ) ) );
+      const gap = Math.max( 0, ...us.map( ( U ) => ( U.touch ? U.gap || 0 : 0 ) ) );
+      // (no further than the parts that touch the selected part had to go on their own, by half
+      // again: a piece that would have to go further is split instead)
+      const touching_ = us.filter( ( U ) => U.touch ), ref = touching_.length ? Math.max( ...touching_.map( ( U ) => len( own0.get( U ) ) ) ) : maxOwn;
+      const most = Math.max( 1.5 * ref, R.seeGapMax ) + R.seeFurther + gap;
+      // (a part that leads, below, goes at least as far as it went on its own)
+      let best = null;
+      // (what holds the selected part in its socket, or stands in front of its way out, goes that
+      // way, or near it: seeLead, about 30 degrees; so a jaw drops off a tooth, never sideways)
+      const bound = us.filter( ( U ) => U.lead && ! still( own0.get( U ) ) );
+      const along = ( d ) => bound.every( ( U ) => dot( d, U.lead ) >= R.seeLead );
+      for ( const d of cands ) {
+        if ( ! along( d ) ) continue;
+        const f = 1 + R.seeTurn * ( 1 - ( mean ? dot( d, mean ) : 1 ) );
+        const least = Math.max( gap, step, ...bound.map( ( U ) => dot( own0.get( U ), d ) ) );
+        for ( let t = least; t <= most + 1e-9; t += step ) {
+          if ( best && t * f >= best.f ) break;
+          const v = mul( d, t );
+          if ( us.some( ( U ) => this.crosses( U.ids, v ) ) ) break;
+          if ( ! clear( us, v ) ) continue;
+          if ( ms && ( ! clear( ms, this.mirror( v ) ) || ms.some( ( U ) => us.some( ( Q ) => this.unitsHit( U, this.mirror( v ), Q, v ) ) ) ) ) continue;
+          best = { v, f: t * f };
+          break;
+        }
+      }
+      return best ? { v: best.v, ms } : null;
+    };
+    // two halves of us by the ways their units want to go
+    const split = ( us ) => {
+      const fold = ( x ) => { if ( ! mid ) return x; const y = x.slice(); y[ this.mid.axis ] = Math.abs( y[ this.mid.axis ] ); return y; };
+      const xs = new Map( us.map( ( U ) => [ U, fold( dirOf( U ) ) ] ) );
+      const big = [ ...us ].sort( ( a, b ) => size.get( b ) - size.get( a ) )[ 0 ];
+      let ca = xs.get( big ), cb = null, lo = 2;
+      for ( const U of us ) { const d = dot( xs.get( U ), ca ); if ( d < lo ) { lo = d; cb = xs.get( U ); } }
+      if ( lo > 0.98 ) return null;
+      let A = [], B = [];
+      for ( let it = 0; it < 10; it ++ ) {
+        A = []; B = [];
+        for ( const U of us ) ( dot( xs.get( U ), ca ) >= dot( xs.get( U ), cb ) ? A : B ).push( U );
+        if ( ! A.length || ! B.length ) return null;
+        const mean = ( L ) => unit( L.reduce( ( s_, U ) => s_.map( ( x, i ) => x + xs.get( U )[ i ] * size.get( U ) ), zero ) ) || ca;
+        ca = mean( A ); cb = mean( B );
+      }
+      return [ ...comps( A ), ...comps( B ) ];
+    };
+    const byNear = ( a, b ) => Math.min( ...a.map( ( U ) => U.d ) ) - Math.min( ...b.map( ( U ) => U.d ) );
+    const queue = comps( units.filter( ( U ) => ! done.has( U ) ) ).sort( byNear );
+    const put = ( us, v ) => { for ( const U of us ) { U.v = v.slice(); if ( ! still( v ) ) U.kind = U.kind || 'pushed'; done.add( U ); } placed.push( { us, v } ); };
+    let guard = 0;
+    while ( queue.length && guard ++ < 400 ) {
+      const us = queue.shift().filter( ( U ) => ! done.has( U ) );
+      if ( ! us.length ) continue;
+      const r = tryPiece( us );
+      if ( r ) { put( us, r.v ); if ( r.ms ) put( r.ms, still( r.v ) ? zero : this.mirror( r.v ) ); continue; }
+      const parts_ = us.length > 1 ? split( us ) : null;
+      if ( parts_ && parts_.length > 1 ) { queue.unshift( ...parts_.sort( byNear ) ); continue; }
+      if ( us.length > 1 ) { queue.unshift( ...us.map( ( U ) => [ U ] ) ); continue; }
+      // (a single unit keeps its own place, or the nearest place on its own line that is clear of
+      // what has gone before)
+      const U0 = us[ 0 ], o = own0.get( U0 ), d0 = unit( o ) || unit( sub( U0.c, S.c ) ) || this.up;
+      let v0 = o;
+      if ( hitsPlaced( us, o ) ) {
+        // (else with a piece beside it, where that is clear)
+        const Q = placed.find( ( P ) => ! P.us.some( ( Y ) => Y.row ) && P.us.some( ( Y ) => meets( U0, Y ) ) && ! hitsPlaced( us, P.v ) && ! inSel( U0, P.v ) && path( U0, P.v ) );
+        if ( Q ) v0 = Q.v;
+        else for ( let t = len( o ) + step; t <= len( o ) + 0.1; t += step ) { const v = mul( d0, t ); if ( ! hitsPlaced( us, v ) && ! inSel( U0, v ) ) { v0 = v; break; } }
+      }
+      put( us, v0 );
+    }
+    for ( const U of units ) if ( ! done.has( U ) ) put( [ U ], own0.get( U ) );
+    // Then what was left behind on its own joins the larger piece beside it, where it is clear
+    // there too (a palatine bone with the upper skull, the back of the skull with the vault, not
+    // with the jaw): one part at a time, the smallest first, so that no piece is torn needlessly.
+    const sizeOfP = ( P ) => P.us.reduce( ( n, U ) => n + size.get( U ), 0 );
+    const pieceOf = ( U ) => placed.find( ( P ) => P.us.includes( U ) );
+    const near_ = ( v, w ) => len( sub( v, w ) ) < 1e-6;
+    const clearOne = ( U, v, skip ) => ! this.crosses( U.ids, v ) && ! inSel( U, v ) && out( U, v ) && ! covers( U.ids, v ) && path( U, v )
+      && ! placed.some( ( X ) => X.us.some( ( Y ) => ! skip.includes( Y ) && ( this.unitsHit( U, v, Y, X.v ) || Y.row && ! still( v ) && this.unitsHit( U, short( v ), Y, X.v ) ) ) );
+    for ( let again = true, n = 0; again && n < 200; n ++ ) {
+      again = false;
+      const list = units.filter( ( U ) => ! U.row && ! U.lead ).sort( ( a, b ) => sizeOfP( pieceOf( a ) ) - sizeOfP( pieceOf( b ) ) || size.get( a ) - size.get( b ) );
+      for ( const U of list ) {
+        const P = pieceOf( U ), M = mate( U ), twin = M !== U && ! M.lead ? M : null, PM = twin && pieceOf( twin );
+        const others = placed.filter( ( Q ) => Q !== P && ! Q.us.some( ( Y ) => Y.row ) && ! near_( Q.v, P.v ) && sizeOfP( Q ) > sizeOfP( P ) && Q.us.some( ( Y ) => meets( U, Y ) ) ).sort( ( a, b ) => sizeOfP( b ) - sizeOfP( a ) );
+        for ( const Q of others ) {
+          let QM = null;
+          if ( twin ) { const mv = this.mirror( Q.v ); QM = placed.find( ( X ) => near_( X.v, mv ) && X !== PM ); if ( ! QM ) continue; }
+          const skip = twin ? [ U, twin ] : [ U ];
+          if ( ! clearOne( U, Q.v, skip ) || twin && ( ! clearOne( twin, QM.v, skip ) || this.unitsHit( U, Q.v, twin, QM.v ) ) ) continue;
+          const move = ( X, from, to ) => { from.us.splice( from.us.indexOf( X ), 1 ); to.us.push( X ); X.v = to.v.slice(); if ( ! still( X.v ) ) X.kind = X.kind || 'pushed'; };
+          move( U, P, Q );
+          if ( twin ) move( twin, PM, QM );
+          for ( let i = placed.length - 1; i >= 0; i -- ) if ( ! placed[ i ].us.length ) placed.splice( i, 1 );
+          again = true;
+          break;
+        }
+        if ( again ) break;
+      }
+    }
+    return placed;
   }
 
   // A plan in the mirror of the midline: every part named by its twin (a part with none, on the

@@ -4,8 +4,8 @@
 //
 // The chooser (openLabelChooser) opens from the "Điền chú thích" row of a part's "+ Trang" menu. It
 // offers, narrowest first: this part, each group and region of the parts tree above it, the region's
-// whole-structure sets (COMBOS: the whole foot is the ankle and the foot), the whole section, and
-// "Chọn nhiều phần…" (a list of the tree with boxes). Then what the lines ask: the parts' names only,
+// whole-structure sets (COMBOS: the whole foot is the ankle and the foot) and the whole section: preset
+// groups only (2026-12-17, his ask: no groups of her own). Then what the lines ask: the parts' names only,
 // the core landmarks or all landmarks (with landmarks, the names come first).
 //
 // The page (planGroup / paintGroup) draws the chosen parts together, alone, off screen, from angles
@@ -84,17 +84,6 @@ export async function labelTargets( app, partId ) {
   add( { key: 'section', kind: 'section', names: app.section.label || { vi: 'Cả vùng', en: 'The whole region' }, parts: data.nodes.flatMap( ( n ) => partsOf( n ) ) } );
   return out;
 }
-// the name of a choice made in the list: the largest whole groups it is made of (up to three), else "Chosen parts"
-function nameOfPick( data, app, ids ) {
-  const want = new Set( ids ), used = new Set(), names = [];
-  const nodes = allNodes( data.nodes ).filter( ( n ) => n.kind !== 'layer' ).map( ( n ) => [ n, partsOf( n ).filter( ( id ) => usable( app, id ) ) ] )
-    .filter( ( [ , p ] ) => p.length ).sort( ( a, b ) => b[ 1 ].length - a[ 1 ].length );
-  for ( const [ n, p ] of nodes ) if ( p.every( ( id ) => want.has( id ) && ! used.has( id ) ) ) { p.forEach( ( id ) => used.add( id ) ); names.push( n.names ); }
-  for ( const id of ids ) if ( ! used.has( id ) ) { used.add( id ); names.push( partName( app, id ) ); }
-  if ( names.length <= 3 ) return { vi: names.map( ( x ) => x.vi ).join( ' + ' ), en: names.map( ( x ) => x.en ).join( ' + ' ) };
-  return { vi: 'Các phần đã chọn', en: 'Chosen parts' };
-}
-
 // ---- the chooser (in the Notes tab, in place of the "+ Trang" menu's rows) ----
 // o: { start( group ), back() }. group: { key, names, parts, depth: 'names' | 'core' | 'all' }
 export async function openLabelChooser( app, part, menu, o ) {
@@ -102,7 +91,7 @@ export async function openLabelChooser( app, part, menu, o ) {
   if ( ! menu.isConnected ) return;
   const lm = app.landmarks, depthNow = lm && lm.depth === 'all' ? 'all' : 'core';
   const marksOf = ( ids ) => ids.reduce( ( n, id ) => n + ( lm && typeof lm.cardRows === 'function' ? ( () => { try { return lm.cardRows( { id } ).length; } catch ( e ) { return 0; } } )() : 0 ), 0 );
-  let pick = 0, custom = null, depth = depthNow, touched = false;
+  let pick = 0, depth = depthNow, touched = false;
   menu.replaceChildren();
   menu.classList.add( 'lg-menu' );
   const head = el( 'div', 'lg-head' );
@@ -112,7 +101,7 @@ export async function openLabelChooser( app, part, menu, o ) {
   const what = el( 'p', 'lg-q', t( 'lg_what' ) );
   const seg = el( 'div', 'lg-seg' ); seg.setAttribute( 'role', 'radiogroup' ); seg.setAttribute( 'aria-label', t( 'lg_how' ) );
   const go = button( 'lg-go' ), note = el( 'p', 'lg-note' );
-  const chosen = () => custom && pick === - 1 ? custom : targets[ pick ];
+  const chosen = () => targets[ pick ];
   const rows = [];
   const sync = () => {
     const c = chosen(), many = c.parts.length > 1, marks = marksOf( c.parts );
@@ -139,17 +128,9 @@ export async function openLabelChooser( app, part, menu, o ) {
     return b;
   };
   targets.forEach( ( x, i ) => list.append( row( i, i === 0 ? x.names : x.names, x.parts.length ) ) );
-  // several parts of her own choosing: the tree with boxes
-  const many = button( 'lg-row lg-many' );
-  many.append( el( 'span', 'lg-plus', '+' ), el( 'span', 'lg-row-words', t( 'lg_many' ) ) );
-  many.addEventListener( 'click', () => openPicker( app, chosen().parts, ( ids, names ) => {
-    custom = { key: 'pick:' + ids.slice().sort().join( ',' ), kind: 'pick', names, parts: ids };
-    const old = rows.find( ( r ) => r.i === - 1 );
-    const b = row( - 1, names, ids.length );
-    if ( old ) { old.b.replaceWith( b ); rows.splice( rows.indexOf( old ), 1 ); } else many.before( b );
-    pick = - 1; sync(); b.focus( { preventScroll: true } );
-  }, menu ) );
-  list.append( many );
+  // 2026-12-17 (his ask): the groups are the app's own preset ones only (the parts tree's groups and
+  // regions, the whole structures, the section): no list of her own picking, so the notes stay in
+  // order. A page made earlier from such a pick still opens as it was (its parts are on the page).
   for ( const [ d, key ] of [ [ 'names', 'lg_names' ], [ 'core', 'lg_core' ], [ 'all', 'lg_all_marks' ] ] ) {
     const b = button( 'lg-seg-btn' ); b.dataset.depth = d; b.setAttribute( 'role', 'radio' ); b.textContent = t( key );
     b.addEventListener( 'click', () => { depth = d; touched = true; sync(); } );
@@ -168,51 +149,6 @@ export async function openLabelChooser( app, part, menu, o ) {
   sync();
   menu.scrollIntoView?.( { block: 'nearest' } );
   ( rows[ 0 ] && rows[ 0 ].b || go ).focus( { preventScroll: true } );
-}
-// the list of the tree with boxes (a region or group box ticks all its parts); done( ids, names )
-async function openPicker( app, start, done, menu ) {
-  const data = await treeData( app );
-  if ( ! data ) return;
-  const want = new Set( start );
-  const box = el( 'div', 'lg-picker' ); box.setAttribute( 'role', 'group' ); box.setAttribute( 'aria-label', t( 'lg_many' ) );
-  const top = el( 'div', 'lg-picker-top' ), count = el( 'span', 'lg-picker-n' ), ok = button( 'lg-go' ), cancel = button( 'lg-back' );
-  ok.textContent = t( 'lg_done' ); cancel.textContent = t( 'lg_cancel' );
-  top.append( cancel, count, ok );
-  const scroll = el( 'div', 'lg-picker-list' );
-  const checks = [];
-  const draw = ( n, depth ) => {
-    if ( n.kind === 'layer' ) { for ( const c of kidsOf( n ) ) draw( c, depth ); return; }
-    const ids = partsOf( n ).filter( ( id ) => usable( app, id ) );
-    if ( ! ids.length ) return;
-    // a region or group of one part: that part's row alone (no heading over a single row)
-    if ( n.kind !== 'part' && ids.length === 1 ) { draw( { kind: 'part', id: ids[ 0 ] }, depth ); return; }
-    const lab = el( 'label', 'lg-check lg-d' + Math.min( depth, 3 ) + ( n.kind === 'part' ? '' : ' lg-node' ) );
-    const cb = document.createElement( 'input' ); cb.type = 'checkbox';
-    lab.append( cb, el( 'span', null, n.kind === 'part' ? nameOf( partName( app, n.id ) ) : nameOf( n.names ) ) );
-    if ( n.kind !== 'part' ) lab.append( el( 'span', 'lg-row-n', String( ids.length ) ) );
-    cb.addEventListener( 'change', () => { for ( const id of ids ) if ( cb.checked ) want.add( id ); else want.delete( id ); sync(); } );
-    checks.push( { cb, ids } );
-    scroll.append( lab );
-    if ( n.kind !== 'part' ) for ( const c of kidsOf( n ) ) draw( c, depth + 1 );
-  };
-  for ( const n of data.nodes ) draw( n, 0 );
-  const sync = () => {
-    for ( const { cb, ids } of checks ) { const k = ids.filter( ( id ) => want.has( id ) ).length; cb.checked = k === ids.length; cb.indeterminate = k > 0 && k < ids.length; }
-    count.textContent = fill( t( 'lg_picked' ), { n: want.size } );
-    ok.disabled = want.size < 2;
-  };
-  const close = () => { box.remove(); for ( const x of menu.children ) x.hidden = false; };
-  cancel.addEventListener( 'click', close );
-  ok.addEventListener( 'click', () => {
-    const order = data.nodes.flatMap( ( n ) => partsOf( n ) ), ids = order.filter( ( id ) => want.has( id ) );
-    close();
-    done( ids, nameOfPick( data, app, ids ) );
-  } );
-  for ( const x of menu.children ) x.hidden = true;
-  box.append( top, scroll );
-  menu.append( box );
-  sync();
-  ok.focus( { preventScroll: true } );
 }
 
 // ---- planning a group's pages ----
