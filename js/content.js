@@ -53,22 +53,25 @@ export const loaded = { renames: undefined, altNames: undefined };
 
 export const contentPartId = ( id ) => id.replace( /_[rl]$/, '' );
 
-// ---- alternate Vietnamese names ("còn gọi: …", owner's rule 2026-12-16) ----
-// content/alt_names.json: { v: 1, names: { id: { vi, show: [ { name } | name ], hold: [...] } } }. Only
-// "show" names appear, under the main name, in the Vietnamese view only (both names are Vietnamese, so
-// nothing is mixed); "hold" names (a code, a Latin or eponym form, a disputed or unsourced name) never show.
-// id -> [ names ], or null for anything else
+// ---- alternate names ("còn gọi: …" / "also called: …", owner's rule 2026-12-16) ----
+// content/alt_names.json: { v: 1, names: { id: { vi: [ names ], en: [ names ] } } } (the research file's
+// { show, en_show } rows are read too). Each page shows only its own language's names under the main
+// name, so nothing is mixed: the Vietnamese page "còn gọi: …", the English page "also called: …".
+// A held name (a code, a Latin or eponym form, a disputed or one-source name) is not in the file.
+const nameList = ( list ) => ( Array.isArray( list ) ? list : [] )
+  .map( ( x ) => typeof x === 'string' ? x : x?.name ).filter( ( x ) => typeof x === 'string' && x.trim() );
+// id -> { vi: [ names ], en: [ names ] }, or null for anything else
 export function parseAltNames( d ) {
   if ( ! isPlainObj( d ) || d.v !== 1 || ! isPlainObj( d.names ) ) return null;
   const table = new Map();
   for ( const [ id, row ] of Object.entries( d.names ) ) {
-    const list = ( Array.isArray( row ) ? row : Array.isArray( row?.show ) ? row.show : [] )
-      .map( ( x ) => typeof x === 'string' ? x : x?.name ).filter( ( x ) => typeof x === 'string' && x.trim() );
-    if ( list.length ) table.set( id, [ ...new Set( list ) ] );
+    const vi = nameList( Array.isArray( row ) ? row : row?.show || row?.vi );
+    const en = nameList( Array.isArray( row ) ? [] : row?.en_show || row?.en );
+    if ( vi.length || en.length ) table.set( id, { vi: [ ...new Set( vi ) ], en: [ ...new Set( en ) ] } );
   }
   return table;
 }
-// the table, fetched once per page; null when it could not be loaded (then no card shows a "còn gọi" line)
+// the table, fetched once per page; null when it could not be loaded (then no card shows the line)
 let altLoad = null;
 export function loadAltNames( url = 'content/alt_names.json' ) {
   if ( ! altLoad ) {
@@ -77,16 +80,17 @@ export function loadAltNames( url = 'content/alt_names.json' ) {
   }
   return altLoad;
 }
-// the alternate names a card shows: Vietnamese page only, none when the main name is not Vietnamese
+// the alternate names a card shows on this page: only the page language's own
 export function akaOf( id, lang = getLang() ) {
-  if ( lang !== 'vi' || ! id || ! loaded.altNames ) return [];
-  return loaded.altNames.get( id ) || loaded.altNames.get( contentPartId( id ) ) || [];
+  if ( ! id || ! loaded.altNames || ( lang !== 'vi' && lang !== 'en' ) ) return [];
+  const row = loaded.altNames.get( id ) || loaded.altNames.get( contentPartId( id ) );
+  return row?.[ lang ] || [];
 }
 // fills (or empties and hides) a "còn gọi: …" line for id
 export function renderAka( el, id, label ) {
   if ( ! el ) return;
   const names = akaOf( id );
-  el.textContent = names.length ? label + ': ' + names.join( ', ' ) : '';
+  el.textContent = names.length ? label + ': ' + names.join( '; ' ) : '';
   el.hidden = ! names.length;
   el.dataset.aka = names.length ? id : '';
 }

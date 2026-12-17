@@ -137,14 +137,15 @@ export class SectionCard {
       const other = getLang() === 'vi' ? 'en' : 'vi';
       const names = group.names || this.groupNames || { vi: '', en: '' };
       $( 'card-name' ).textContent = nameOf( names );
-      // one language only: the line under the title holds only other Vietnamese names ("còn gọi: …")
+      // one language only: the line under the title holds the page language's other names ("còn gọi" / "also called")
       renderAka( $( 'card-alt' ), group.id, t( 'aka' ) );
       this.card.hidden = false;
-      if ( names.vi_draft ) addDraft( getLang() === 'vi' ? $( 'card-name' ) : $( 'card-alt' ) );
+      // (a Vietnamese draft mark belongs to the Vietnamese name only; the English page's line under the title is its own names)
+      if ( names.vi_draft && getLang() === 'vi' ) addDraft( $( 'card-name' ) );
       card = group;
     } else {
       card = this.content?.cardForPart( part.id, this.groups );
-      if ( this.content?.draftName( part.id, this.groups ) ) addDraft( getLang() === 'vi' ? $( 'card-name' ) : $( 'card-alt' ) );
+      if ( getLang() === 'vi' && this.content?.draftName( part.id, this.groups ) ) addDraft( $( 'card-name' ) );
     }
     const active = group ? 'overview' : this.active;
     this.tabList.setAttribute( 'aria-label', t( 'card_tabs' ) );
