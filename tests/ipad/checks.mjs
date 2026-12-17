@@ -330,7 +330,7 @@ export const CHECKS = [
             const rec = f.regions.byId.get( e.id ), mesh = v.parts.get( e.part )?.mesh, xs = [];
             if ( rec && mesh ) {
               const cut = f.regions._cut( rec, v.level, mesh.geometry ), pos = mesh.geometry.getAttribute( 'position' );
-              if ( cut?.corners ) cut.corners.forEach( ( c, i ) => { if ( cut.g[ i ] < 0 ) xs.push( pos.getX( c ) ); } );
+              if ( cut?.corners?.length ) cut.corners.forEach( ( c, i ) => { if ( cut.g[ i ] < 0 ) xs.push( pos.getX( c ) ); } );
               else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
             }
             if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.level ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );

@@ -123,3 +123,34 @@ def expected_mm2(spec):
             poly, half = sd['band']
             tot += np.linalg.norm(np.diff(np.asarray(poly), axis=0), axis=1).sum() * 2 * half * 1e6
     return tot
+
+
+def mirror_to(spec, part):
+    """the same shape mirrored onto the left bone (x -> -x), snapped to its surface"""
+    M = load()
+    L = dict(spec)
+    L['part'] = part
+    L['paired'] = False
+    if 'ellipse' in spec:
+        c, n, along, a, b = spec['ellipse']
+        cm, _ = snap(M, part, np.asarray(c) * MIR)
+        L['ellipse'] = [cm, unit(np.asarray(n) * MIR), np.asarray(along, float) * MIR, a, b]
+    if 'band' in spec:
+        poly, half = spec['band']
+        L['band'] = [np.asarray(poly) * MIR, half]
+    if 'anchor' in spec:
+        p, n = spec['anchor']
+        L['anchor'] = (snap(M, part, np.asarray(p) * MIR)[0], unit(np.asarray(n) * MIR))
+    if 'view' in spec:
+        L['view'] = unit(np.asarray(spec['view']) * MIR)
+    return L
+
+
+def pieces(spec):
+    """[(part, spec)] : a shape on one part, on a right bone and its mirrored left twin ('twin'), or listed pieces"""
+    if 'pieces' in spec:
+        return [(q['part'], {**{k: v for k, v in spec.items() if k != 'pieces'}, **q}) for q in spec['pieces']]
+    if spec.get('twin'):
+        r = dict(spec)
+        return [(r['part'], r), (spec['twin'], mirror_to(r, spec['twin']))]
+    return [(spec['part'], spec)]
