@@ -226,12 +226,14 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   return section;
 }
 
+// (2026-12-17, soft tissue: a member may also be a region with status "member": shown only inside a view, never in
+// the picker; the leg's muscles inside "Chi dưới + cơ")
 // Brief 64: a region made of other ready regions (registry "members": the trunk view = the spine and the
 // ribcage). Every file address is the list of its members' addresses (js/joined.js joins them in the page);
 // its own is only its ghost (ghost_model: the neighbours of the whole, so nothing is drawn twice). Its
 // features, cases, view and review come from its own registry entry, as any region's.
 function joinedSection( region, regions ) {
-  const members = region.members.map( ( id ) => regions.find( ( r ) => r.id === id && r.status === 'ready' && ! r.members ) )
+  const members = region.members.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
     .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
   const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
   const options = { members };
