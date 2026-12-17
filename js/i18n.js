@@ -82,6 +82,9 @@ const SECTION_TEXT = {
   // the leg + pelvis view (2026-12-17, tools/leg_pelvis_view: the pelvis and the lower limb together, like the trunk view)
   section_leg_pelvis_view: {"vi": "Chi dưới + khung chậu", "en": "Lower limb + pelvis"},
   section_leg_pelvis_view_short: {"vi": "Chi dưới + chậu", "en": "Leg + pelvis"},
+  // the leg with its muscles (soft tissue, 2026-12-17, tools/muscles)
+  section_leg_muscles_view: {"vi": "Chi dưới + cơ", "en": "Lower limb + muscles"},
+  section_leg_muscles_view_short: {"vi": "Chi dưới + cơ", "en": "Leg + muscles"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
@@ -424,6 +427,7 @@ const SECTION_TEXT = {
   guide_back: {"vi": "← Quay lại mô hình", "en": "← Back to the model"},
   // Relations tab ("Liên quan"): the Vietnamese labels are the approved mockup's, copied by script
   tab_relations: {"vi": "Liên quan", "en": "Relations"},
+  rel_group_attachments: {"vi": "Chỗ bám", "en": "Attachments"},
   rel_group_joints: {"vi": "Khớp và xương kề bên", "en": "Joints and neighbouring bones"},
   rel_group_ligaments: {"vi": "Dây chằng", "en": "Ligaments"},
   rel_group_muscles: {"vi": "Cơ bám", "en": "Muscles attached"},
