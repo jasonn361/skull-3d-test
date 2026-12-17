@@ -1,0 +1,1 @@
+{"version":1,"id":"primary_teeth","section":"primary_teeth","label":{"vi":"Răng sữa","en":"Milk teeth"},"files":{"tree":"tree.json","cards":"cards.json","facts":"facts.json","tips":"tips.json","entities":"entities.json","relations":"relations.json"},"features":{"relations":false},"models":{"manifest":"models/primary_teeth/manifest.json"}}
