@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 from sk import ROOT, LEVELS, load, region_from_field, region_area_mm2, r5, unit  # noqa: E402
 import paint  # noqa: E402
 
-BATCHES = ['mandible', 'face', 'base', 'fossa', 'orbit']
+BATCHES = ['mandible', 'face', 'base', 'fossa', 'orbit', 'canal', 'alveoli']
 # made once, then dropped: hypophysial fossa = the live card sphenoid_bone.sella_turcica (same VI name)
 DROPPED = {'sphenoid_bone.hypophysial_fossa'}
 LABEL = 'made by tools/skull_extras/build.py'
@@ -142,7 +142,7 @@ def main():
         if e is None:
             E['entities'].append({'id': cid, 'layer': 'bone', 'part': base_of(part), 'names': {'vi': names['vi'], 'vi_alt': names['vi_alt'], 'en': names['en']},
                                   'vi_status': 'draft' if names.get('vi_draft') else 'checked'})
-        I['entities'][cid] = {'pack': 'skull', 'layer': 'bone', 'vi': names['vi'], 'en': names['en'], 'in3d': True, 'part': base_of(part), 'region': True}
+        I['entities'][cid] = {'pack': 'skull', 'layer': I['entities'].get(cid, {}).get('layer', 'bone'), 'vi': names['vi'], 'en': names['en'], 'in3d': True, 'part': base_of(part), 'region': True}
         if names['vi_alt']:
             A['names'].setdefault(cid, {})['vi'] = list(names['vi_alt'])
     for cid in DROPPED:   # made by an earlier run, then dropped (a duplicate of a live card)

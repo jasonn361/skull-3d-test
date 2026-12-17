@@ -26,7 +26,7 @@ def sides(spec):
 def field(spec, lv):
     """< 0 inside. Coarser levels follow the full level's painted surface: distance to its inside vertices less a
     margin, on vertices facing the same way (their few vertices would otherwise leave the shape a sliver)"""
-    if lv != 'full' and 'zy' not in spec:   # (an outline is big: each level paints it on its own)
+    if lv != 'full' and 'zy' not in spec and 'near' not in spec:   # (an outline is big: each level paints it on its own)
         from scipy.spatial import cKDTree
         M = load()
         mf, m = M['full'][spec['part']], M[lv][spec['part']]
@@ -53,6 +53,11 @@ def _field(spec, lv):
             f = np.minimum(f, band_field(m, poly, half))
         if 'zy' in s:
             f = np.minimum(f, zy_field(m, s['zy'], s.get('side', (-1,))))
+        if 'near' in s:   # the bone's surface where other parts sit against it (sockets: where the teeth sit)
+            from scipy.spatial import cKDTree
+            parts, gap = s['near']
+            other = np.vstack([M[lv][p]['v'] for p in parts])
+            f = np.minimum(f, cKDTree(other).query(m['v'])[0] - gap)
     return f
 
 
@@ -117,7 +122,7 @@ def drawn(spec, lv, rim=1.6, steps=24):
 
 def expected_mm2(spec):
     """the shape's own area (both sides), mm2"""
-    if 'zy' in spec:   # an outline on the surface: its painted area on the full level
+    if 'zy' in spec or 'near' in spec:   # an outline / a contact: its painted area on the full level
         from sk import region_area_mm2
         return region_area_mm2(load()['full'][spec['part']], _field(spec, 'full'))
     tot = 0.0
