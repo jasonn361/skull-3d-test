@@ -388,6 +388,21 @@ async function start() {
       return feature;
     } catch ( error ) { console.warn( 'relations not loaded:', error.message ); return null; }
   } )();
+  // The teeth's numbering and occlusion cards show what they are about on the model (js/dental_marks.js);
+  // asked for after the first frame, only where a section has such cards (the skull).
+  app.dentalReady = ( async () => {
+    try {
+      if ( section.id !== 'skull' || ! sectionCard ) return null;
+      if ( ! viewer.firstFrameAt ) await new Promise( ( resolve ) => viewer.on( 'firstframe', resolve ) );
+      await contentReady;
+      const { mountDentalMarks } = await import( './dental_marks.js' );
+      const marks = await mountDentalMarks( app, 'models/skull/occlusion_marks.json' );
+      if ( ! marks ) return null;
+      sectionCard.onGroupView = ( id, panel ) => marks.show( id, panel );
+      if ( sectionCard.group ) sectionCard.refresh();
+      return marks;
+    } catch ( error ) { console.warn( 'tooth marks not loaded:', error.message ); return null; }
+  } )();
   // Her notes (stage 3a): the Notes tab, the note page, My notes. Asked for after the first frame,
   // as the Relations tab; without it the page is the page it was.
   app.notesReady = ( async () => {
