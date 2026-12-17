@@ -13,14 +13,20 @@ js = open('js/inner-lines.js').read()
 DEG = {m: tuple(map(float, re.search(m + r":\s*\{[^}]*full:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)", js).groups())) for m in ('bone', 'tooth')}
 MIN_RUN = float(re.search(r"MIN_RUN = \{[^}]*full:\s*([\d.]+)", js).group(1))
 TOOTH = tuple(float(x) for x in os.environ.get('TOOTH', '35,20,0.0015').split(','))  # ridge deg, valley deg, shortest run m
-REGIONS = {  # region: (full model, manifest)
-    'skull': ('models/skull_full.glb', 'models/manifest.json'),
-    'vertebral_column': ('models/vertebral_column/vertebral_column_full.glb', 'models/vertebral_column/manifest.json'),
-    'pelvis': ('models/pelvis/pelvis_full.glb', 'models/pelvis/manifest.json'),
-    'thorax': ('models/thorax/thorax_full.glb', 'models/thorax/manifest.json'),
-    'upper_limb': ('models/upper_limb/upper_limb_full.glb', 'models/upper_limb/manifest.json'),
-    'lower_limb': ('models/lower_limb/lower_limb_full.glb', 'models/lower_limb/manifest.json'),
-}
+def regions():
+    """every ready or member region in the registry (index.html) with its own detailed model: (id, model, manifest)"""
+    html = open('index.html').read(); i = html.index('"regions"'); a = html.rfind('{', 0, i); depth = 0
+    for k in range(a, len(html)):
+        depth += {'{': 1, '}': -1}.get(html[k], 0)
+        if depth == 0: break
+    out = []
+    for r in json.loads(html[a:k + 1])['regions']:
+        if r.get('members'): continue  # a joined view uses its members' files
+        rid = r['id']
+        glb = (r['levels'].replace('{level}', 'full') if r.get('levels') else f'models/{rid}/{rid}_full.glb')
+        man = r.get('manifest') or f'models/{rid}/manifest.json'
+        if os.path.exists(glb) and os.path.exists(man): out.append((rid, glb, man))
+    return out
 def creases(V, F, ridge, valley, min_run, any_order=False):
     """crease edges as findCreases finds them: [a, b, face normal 1, face normal 2] per edge.
     any_order: a valley may take a SMALLER angle than a ridge (the teeth: grooves are what matter)."""
@@ -53,10 +59,22 @@ def creases(V, F, ridge, valley, min_run, any_order=False):
     run = {}
     for a, b, _, _ in out: r = find(a); run[r] = run.get(r, 0) + float(np.linalg.norm(V[a] - V[b]))
     keep = [e for e in out if run[find(e[0])] >= min_run]
-    return [[round(float(x), 6) for x in V[a]] + [round(float(x), 6) for x in V[b]] + [round(float(x), 3) for x in fn[f1]] + [round(float(x), 3) for x in fn[f2]] for a, b, f1, f2 in keep]
+    return [[round(float(x), 5) for x in V[a]] + [round(float(x), 5) for x in V[b]] + [round(float(x), 2) for x in fn[f1]] + [round(float(x), 2) for x in fn[f2]] for a, b, f1, f2 in keep]
+def flag_registry(ids):
+    """mark each baked region in the registry block of index.html ("baked_lines": true), so the page
+    reads its file; regions without a file are left unmarked (they find their own lines)"""
+    html = open('index.html').read()
+    for rid in ids:
+        for pat in ('"id":"%s"' % rid, '"id": "%s"' % rid):
+            i = html.find(pat)
+            if i < 0: continue
+            if '"baked_lines"' in html[i:i + len(pat) + 22]: break
+            html = html[:i + len(pat)] + ',"baked_lines":true' + html[i + len(pat):]
+            break
+    open('index.html', 'w').write(html)
 if __name__ == '__main__':
-    for region, (glb, man) in REGIONS.items():
-        if not os.path.exists(glb): print('skip', region, '(no', glb + ')'); continue
+    done = []
+    for region, glb, man in regions():
         mat = {p['id']: p.get('material', 'bone') for p in json.load(open(man))['parts']}
         _, P = glbio.read_glb(glb)
         parts = []
@@ -71,8 +89,10 @@ if __name__ == '__main__':
                 r, v = DEG.get(mat.get(pid, 'bone'), DEG['bone'])
                 edges = creases(V, F, r, v, MIN_RUN)
             parts.append({'id': pid, 'edges': edges})
-        out = os.path.join(os.path.dirname(man), 'baked_lines.json') if region != 'skull' else 'models/skull/baked_lines.json'
+        out = f'models/{region}/baked_lines.json'
         json.dump({'version': 1, 'region': region, 'from': os.path.basename(glb), 'angles': DEG, 'min_run_m': MIN_RUN,
                    'about': 'inner crease lines baked from the full level (tools/baked_lines/bake.py); each edge: a xyz, b xyz, face normal 1, face normal 2',
                    'parts': parts}, open(out, 'w'), separators=(',', ':'))
+        done.append(region)
         print(region, len(parts), 'parts', sum(len(p['edges']) for p in parts), 'edges', os.path.getsize(out), 'bytes ->', out)
+    flag_registry(done)
