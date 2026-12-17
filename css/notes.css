@@ -521,7 +521,7 @@ html.np-open #hint { display: none; }
 .lg-row-words { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; font-size: 15px; }
 .lg-row-name { min-width: 0; overflow-wrap: anywhere; }
 .lg-row-n { flex: none; font-size: 12.5px; color: var(--muted); }
-.lg-many { color: var(--hl-ink); }
+
 .lg-plus { flex: none; width: 20px; text-align: center; font-size: 20px; line-height: 1; }
 .lg-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); }
 .lg-seg-btn { min-height: 44px; padding: 3px 4px; border-radius: 9px; font-size: 13px; line-height: 1.15; }
@@ -596,8 +596,20 @@ textarea.np-box.np-pin { z-index: 5; }
 @media (hover: hover) { .np-mode:not([aria-pressed="true"]):hover { background: var(--panel-solid); } }
 #np-modes-split { position: fixed; z-index: 40; left: calc(var(--safe-l, 0px) + 12px); bottom: calc(var(--safe-b, 0px) + 12px); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.22); }
 html.np-split #parts-tab { visibility: hidden; }
-#np-full { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: #e3e8ef; }
-.np-full-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#np-full { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--bg-spot), linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%); }
+/* 2026-12-17 (his ask): split = the same light 3D beside the page (left half wide, the top upright) */
+#np-full.split { z-index: 5; border-right: 2px solid var(--line); }
+#note-page.np-split3-v #np-full.split { border-right: 0; border-bottom: 2px solid var(--line); }
+#np-full.split .np-full-head { top: 8px; left: 8px; right: 8px; gap: 6px; padding: 6px; }
+#np-full.split .np-full-words { display: none; }
+#np-full.split .np-full-pin-word { display: none; }
+#np-full.split .np-full-pin { padding: 0 10px; }
+#np-full.split .np-full-close { margin-left: auto; }
+#np-full.split .np-full-snap, #np-full.split .np-full-pin { min-height: 40px; padding: 0 12px; font-size: 14px; }
+.np-full-old { pointer-events: none; transition: opacity 240ms; }
+.np-full-old.gone { opacity: 0; }
+#np-3d[aria-pressed="true"] { background: var(--hl); color: #fff; }
+.np-full-canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .np-full-head { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px; border-radius: 16px;
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 .np-full-words { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -626,3 +638,30 @@ html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap
 /* the full view's head: switch, name and close on top; Pin and Snapshot share a second row when narrow */
 .np-full-head > .np-modes { order: 1; } .np-full-words { order: 2; } .np-full-close { order: 3; } .np-full-pin { order: 4; } .np-full-snap { order: 5; }
 @media (max-width: 1000px) { .np-full-pin, .np-full-snap { flex: 1 1 40%; justify-content: center; } }
+
+/* 2026-12-17 (his ask): a preset group's own notes, on the group's card */
+.group-notes { margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.group-notes-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.group-notes-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-notes-open, .group-notes-new { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 15px; font-weight: 650; }
+.group-notes-open { background: var(--hl); color: #fff; }
+.group-notes-new { border: 1.5px solid var(--hl); color: var(--hl-ink); }
+.group-notes-hint { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+/* 2026-12-17: a box carried over the page before or after (or the end of the part: a new page) */
+.nb-leaf.nb-drop .nb-sheet, .np-go-band.nb-drop .np-go { outline: 3px solid var(--hl, #2f6fdf); outline-offset: -3px; }
+.np-go-band.nb-drop .np-go-end { background: rgba(47, 111, 223, 0.14); border-radius: 12px; }
+.np-ghost { position: absolute; z-index: 6; pointer-events: none; opacity: 0.92; box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
+/* 2026-12-17 (his ask): upright, the split is one over the other: the 3D view and its card above, the page below */
+html.np-split.np-split-v #app { right: 0; bottom: 50%; }
+html.np-split.np-split-v #note-page { left: 0; top: 50%; border-left: 0; border-top: 2px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.25); }
+html.np-split.np-split-v #notice { right: 0; }
+/* upright split: the card is a panel at the right of the 3D view (as when wide), not a sheet */
+html.np-split.np-split-v #card {
+  left: auto; right: calc(var(--safe-r, 0px) + 10px); top: calc(var(--bar-b, 62px) + 10px); bottom: 12px;
+  width: min(360px, 46vw); height: auto !important; padding: 12px 12px 12px 16px; border-radius: 14px; overflow: hidden;
+}
+html.np-split.np-split-v #card::after, html.np-split.np-split-v #sheet-handle { display: none; }
+html.np-split.np-split-v #card.peek #card-body { display: block !important; }
+html.np-split.np-split-v #card.two-col #card-body { display: block; }
+html.np-split.np-split-v #card .card-actions { grid-template-columns: 1fr 1fr; }
+html.np-split.np-split-v #card.folded { bottom: auto; }

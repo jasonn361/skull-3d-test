@@ -1048,6 +1048,20 @@ export class Viewer {
 
   // Tint a set of parts (Relations: the bones that join the selected one). tints: a Map of part
   // id -> colour, or null to clear. The tones are worked out once per colour; nothing runs per frame.
+  // 2026-12-17 (his ask, notes beside the model): the parts of the open notes in their colours, every
+  // other part grey so she keeps to them (null: all in their colours). A tint (Relations) still wins.
+  setFocus( ids ) {
+    const next = ids && ids.length ? new Set( ids ) : null;
+    const key = ( x ) => x ? [ ...x ].sort().join() : '';
+    if ( key( next ) === key( this._focus ) ) return;
+    this._focus = next;
+    this.applyColours();
+    this.requestRender();
+  }
+  _greyTone() {
+    if ( ! this._grey ) this._grey = deriveTones( '#b9bec6', { cavity: CODED_CAVITY } );
+    return this._grey;
+  }
   setTints( tints ) {
     const next = tints && tints.size ? new Map() : null;
     if ( next ) {
@@ -1073,7 +1087,7 @@ export class Viewer {
     for ( const [ id, p ] of this.parts ) {
       const sel = id === this.selected && ! this._plain;
       // every part in its own colours, the selected one too (the outline marks it)
-      const src = this._tints?.get( id ) || ( this.lookMode === 'coded' ? p.coded : p.natural );
+      const src = this._tints?.get( id ) || ( this._focus && ! this._focus.has( id ) ? this._greyTone() : this.lookMode === 'coded' ? p.coded : p.natural );
       const u = p.mat.uniforms;
       u.uBase.value.copy( src.base );
       u.uMid.value.copy( src.mid );

@@ -1034,7 +1034,9 @@ function wireControls() {
   // as a Home Screen app (no browser button there; standalone=1 in the address shows it too).
   // What she has saved is in the browser's storage: a reload loses nothing of it.
   const standalone = params.get( 'standalone' ) === '1' || navigator.standalone === true || ( window.matchMedia && matchMedia( '(display-mode: standalone)' ).matches );
-  $( 'btn-reload' ).hidden = ! standalone;
+  // 2026-12-17 (his ask: it looked like Reset, right beside it): no round button in the bar any more; the
+  // Display menu's row (another icon and name) and the new-version check that reloads by itself
+  $( 'btn-reload' ).hidden = true;
   document.documentElement.classList.toggle( 'standalone', standalone );
   fitTitle();
   for ( const id of [ 'btn-reload', 'menu-reload' ] ) $( id ).addEventListener( 'click', () => location.reload() );
@@ -1107,7 +1109,8 @@ function lowerSheetForDrawer() {
 // The two layouts: wide is this media query (the style sheet uses the same string), upright is
 // every other window.
 const WIDE = '(min-width: 900px) and (min-aspect-ratio: 1/1)';
-const isWide = () => matchMedia( WIDE ).matches;
+// (2026-12-17: the notes split upright puts the card at the right of the 3D view, as when wide: js/note_page.js)
+const isWide = () => matchMedia( WIDE ).matches || document.documentElement.classList.contains( 'np-split-v' );
 const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
 // upright: a framing that started while the drawer was open frames into the area right of the
 // drawer and its tab, until the drawer closes
@@ -1303,7 +1306,7 @@ function selectPart( id, { transient = false } = {} ) {
   // 2026-12-17 (his ask): while a part's notes are open (corner model, split, full) the model is that
   // part's: another part is not chosen; closing the notes frees the choice again
   const lock = window.skullApp?.partLock;
-  if ( lock && id !== lock ) { partLocked( lock ); return false; }
+  if ( lock && ( Array.isArray( lock ) ? ! lock.includes( id ) : id !== lock ) ) { partLocked( lock ); return false; }
   if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
   if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
   const prev = applyingViewPresets;
@@ -1313,8 +1316,8 @@ function selectPart( id, { transient = false } = {} ) {
 }
 
 function partLocked( lock ) {
-  const p = viewer.parts.get( lock );
-  ui.notice( () => fill( t( 'np_lock' ), { part: p ? nameOf( p.def ) : '' } ), 3500 );
+  const named = window.skullApp?.partLockName, p = viewer.parts.get( Array.isArray( lock ) ? lock[ 0 ] : lock );
+  ui.notice( () => fill( t( 'np_lock' ), { part: named ? nameOf( named ) : p ? nameOf( p.def ) : '' } ), 3500 );
 }
 
 // ---- Relations: a jump to another part keeps the way back (up to five steps). The back button
