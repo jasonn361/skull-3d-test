@@ -70,10 +70,15 @@ const SEL_PULSE_PX = 1.5;
 // Natural colouring: warm bone, the shade a little darker and cooler (anime style), a flat
 // light mid-tone between them; teeth clean white with a soft warm-grey shade (only in the
 // gaps between them).
+// the soft tissue layers: spread apart on their own, apart from the bones (Viewer._spreadKind)
+const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel' ] );
+
 function naturalTones( material ) {
   if ( material === 'tooth' ) {
     return tones( '#FBF9F3', '#FBF9F3', '#D9D6CC', '#B9B4A8', '#6B6358', '#3A332D' );
   }
+  // muscles (soft tissue, 2026-12-17): a muted muscle red in the same cel style
+  if ( material === 'muscle' ) return deriveTones( '#C9675C', { shadeL: 0.8, shadeHue: 12, cavityL: 0.45, mid: '#BB5B51', line: '#4A1F1A' } );
   return deriveTones( '#F0E4CB', { shadeL: 0.84, shadeHue: 26, cavityL: 0.47, mid: '#E2D2B6', line: '#5A4636' } );
 }
 // Colour by bone: every bone's own tones, but one shared neutral cavity tone, so the inside
@@ -510,7 +515,7 @@ export class Viewer {
     }
     // the region's own description for the spread (setSpreadData) and the solid model made from it
     this._spreadData = null;
-    this._spreadWorld = null;
+    this._spreadWorld = null; this._spreadWorlds = null;
     // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
     this.spreadOnSelect = true;
     // the selected part is the camera's pivot: the view glides to centre on it and turning goes
@@ -520,7 +525,7 @@ export class Viewer {
     this._pivotBack = false;
     this._pivotHold = null; // the selected part whose view she moved sideways (see the controls' 'end')
 
-    const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ) };
+    const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ), muscle: naturalTones( 'muscle' ) };
     for ( const def of manifest.parts ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
@@ -535,7 +540,7 @@ export class Viewer {
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
-      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : 'bone' ];
+      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
     }
@@ -1152,7 +1157,7 @@ export class Viewer {
     let shown = 0;
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
-      const show = ! p.hidden && ! p.missing;
+      const show = ! p.hidden && ! p.missing && ! this._apartAway( p.def.id );
       p.mesh.visible = show;
       if ( show ) shown ++;
     }
@@ -1588,6 +1593,7 @@ export class Viewer {
   // back); a centre part no longer shown sends it back
   _apartShown( shown ) {
     const a = this._ap;
+    if ( this._inAway ) return;
     if ( ! a.on && ! a.anim ) return;
     if ( shown < 2 ) this._apartAim( null, 0 );
     else if ( a.on && a.id && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
@@ -1611,7 +1617,7 @@ export class Viewer {
       if ( a.anim && ms > 0 ) return; // already on its way back
     }
     const changed = on !== a.on || ( on && id !== a.id );
-    if ( on ) this._world().look( this._eyeDir() ); // (the others go aside for this view)
+    if ( on ) this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
     // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom), after the
     // last selection's own spread was undone if she moved nothing by hand (_apartNext)
     if ( on && keep && a.on ) a.to = this._apartNext( id );
@@ -1624,6 +1630,8 @@ export class Viewer {
     a.on = on;
     a.id = on ? id : null;
     a.settled = false;
+    // (soft tissue: the other kinds of parts are not drawn while spread)
+    if ( this._spreadKinds.size > 1 && ! this._inAway ) { this._inAway = true; try { this.applyVisibility(); } finally { this._inAway = false; } }
     if ( ms > 0 ) {
       const from = new Map();
       for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
@@ -1652,7 +1660,7 @@ export class Viewer {
   // turned: she turned the model herself and it came to rest; the others go aside again only
   // when they cover more than a little (seeAgain) of the selected part from there.
   _apartLook( turned = false ) {
-    const a = this._ap, W = this._spreadWorld;
+    const a = this._ap, W = this._ap.id ? this._world() : this._spreadWorld;
     if ( ! a.on || ! a.id || a.hand || a.base || ! a.plan || ! a.plan.aside ) return;
     const dir = this._eyeDir();
     if ( turned ) {
@@ -1734,7 +1742,7 @@ export class Viewer {
   // moved part's kind in _ap.paths ('near', 'out', 'way', 'pushed') and the times in computeMs
   // (the plan) and solidMs (solids that were not made yet, see _solidsSoon).
   _apartTargets( id ) {
-    const a = this._ap, W = this._world();
+    const a = this._ap, W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
     const t0 = performance.now();
     for ( const k of W.missing() ) W.solid( k );
     const t1 = performance.now();
@@ -1866,7 +1874,7 @@ export class Viewer {
   // on is worked out again at once.
   setSpreadData( data ) {
     this._spreadData = data && typeof data === 'object' ? data : null;
-    this._spreadWorld = null;
+    this._spreadWorld = null; this._spreadWorlds = null;
     this._prepDone = false;
     this._plansDone = false;
     if ( this._ap.on ) this._apartAim( this.canApart() ? this.selected : null, 0 );
@@ -1875,14 +1883,38 @@ export class Viewer {
 
   // the region as solids (made on first use; the solids come from the geometry on screen then,
   // and stay as they are when the level changes)
-  _world() {
-    if ( this._spreadWorld ) return this._spreadWorld;
-    const parts = [ ...this.parts ].map( ( [ id, p ] ) => ( { id, c: p.def.center, min: p.def.bbox.min, max: p.def.bbox.max } ) );
+  // Soft tissue (2026-12-17): a view with a soft layer (the leg's muscles) spreads one kind at a time: the
+  // selected part's kind (the bones and teeth together, or that soft layer) is spread as any region is, and the
+  // parts of the other kinds are not drawn while it is spread (a bone is inside its muscles: moving them apart
+  // would only tear the limb). A region of one kind has one world, as before.
+  _spreadKind( id ) {
+    const d = this.parts.get( id )?.def;
+    // (bones, teeth and cartilage are one kind: the ribcage's cartilages spread with its ribs)
+    return SOFT_LAYERS.has( d?.layer ) ? d.layer : 'hard';
+  }
+  get _spreadKinds() {
+    if ( ! this._kinds ) this._kinds = new Set( [ ...this.parts.keys() ].map( ( k ) => this._spreadKind( k ) ) );
+    return this._kinds;
+  }
+  // a part not drawn while the spread is on: another kind than the spread's centre part
+  _apartAway( id ) {
+    const a = this._ap;
+    return this._spreadKinds.size > 1 && a.on && !! a.id && this._spreadKind( id ) !== this._spreadKind( a.id );
+  }
+  _world( kind ) {
+    const many = this._spreadKinds.size > 1;
+    const key = ! many ? 'all' : kind || this._spreadKind( this._apartWait || this.selected || this._ap.id );
+    this._spreadWorlds ||= new Map();
+    if ( this._spreadWorlds.has( key ) ) return ( this._spreadWorld = this._spreadWorlds.get( key ) );
+    const parts = [ ...this.parts ].filter( ( [ id ] ) => ! many || this._spreadKind( id ) === key )
+      .map( ( [ id, p ] ) => ( { id, c: p.def.center, min: p.def.bbox.min, max: p.def.bbox.max } ) );
     const up = [ 0, 0, 0 ];
     up[ Math.max( 0, [ 'X', 'Y', 'Z' ].indexOf( this.manifest.up ) ) ] = 1;
     // (every region with a description has its parts go aside for the view, unless its rules say aside: 0)
     const data = this._spreadData && { ...this._spreadData, rules: { aside: 1, ...this._spreadData.rules } };
-    return ( this._spreadWorld = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up ) );
+    const W = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up );
+    this._spreadWorlds.set( key, W );
+    return ( this._spreadWorld = W );
   }
 
   _solidOf( id ) {
@@ -1973,7 +2005,7 @@ export class Viewer {
     if ( W.warmed ) return;
     W.warmed = true;
     let best = null, m = Infinity;
-    for ( const id of this.parts.keys() ) { const S = W.solid( id ); if ( S && S.m < m ) { m = S.m; best = id; } }
+    for ( const id of W.parts.keys() ) { const S = W.solid( id ); if ( S && S.m < m ) { m = S.m; best = id; } }
     if ( best ) W.plan( best );
   }
 

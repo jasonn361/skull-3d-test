@@ -1,0 +1,14 @@
+{
+ "views": [],
+ "midline": {},
+ "groups": [],
+ "units": [
+  [
+   "muscle.rectus_femoris_r",
+   "muscle.vastus_lateralis_r",
+   "muscle.vastus_medialis_r",
+   "muscle.vastus_intermedius_r"
+  ]
+ ],
+ "rules": {}
+}

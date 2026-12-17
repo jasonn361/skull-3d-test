@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "pack": "lower_limb_muscles",
+ "about": "Muscles the lower limb data does not name (tools/muscles/build_content.py).",
+ "entities": [
+  {
+   "id": "muscle.iliotibial_tract",
+   "layer": "muscle",
+   "names": {
+    "vi": "dải chậu chày",
+    "en": "iliotibial tract"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.psoas_major",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thắt lưng lớn",
+    "en": "psoas major"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.calcaneal_tendon",
+   "layer": "muscle",
+   "names": {
+    "vi": "gân gót",
+    "en": "calcaneal tendon"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.lumbricals",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ giun",
+    "en": "lumbricals"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.adductor_hallucis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.dorsal_interossei",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.plantar_interossei",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "vi_status": "draft"
+  }
+ ]
+}

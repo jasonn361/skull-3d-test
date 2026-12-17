@@ -1,0 +1,1830 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all muscles + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/lower_limb_muscles/muscles_low.glb",
+   "triangles": 13560,
+   "vertices": 6753,
+   "bytes": 557116,
+   "bbox": {
+    "min": [
+     -0.160778,
+     0.006606,
+     -0.111844
+    ],
+    "max": [
+     -0.001717,
+     1.154687,
+     0.126872
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/lower_limb_muscles/muscles_medium.glb",
+   "triangles": 33958,
+   "vertices": 16952,
+   "bytes": 1291792,
+   "bbox": {
+    "min": [
+     -0.161016,
+     0.007046,
+     -0.111927
+    ],
+    "max": [
+     -0.001385,
+     1.155705,
+     0.128131
+    ]
+   }
+  },
+  "full": {
+   "file": "models/lower_limb_muscles/muscles_full.glb",
+   "triangles": 67958,
+   "vertices": 33952,
+   "bytes": 2516064,
+   "bbox": {
+    "min": [
+     -0.161127,
+     0.006964,
+     -0.111927
+    ],
+    "max": [
+     -0.001276,
+     1.155705,
+     0.128484
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "muscle.gluteus_maximus_r",
+   "source_objects": [
+    "Gluteus maximus muscle.r"
+   ],
+   "triangles": {
+    "low": 444,
+    "medium": 1232,
+    "full": 2530
+   },
+   "vertices": {
+    "low": 222,
+    "medium": 616,
+    "full": 1265
+   },
+   "bbox": {
+    "min": [
+     -0.146418,
+     0.709644,
+     -0.111927
+    ],
+    "max": [
+     -0.001276,
+     0.979201,
+     -0.014916
+    ]
+   },
+   "center": [
+    -0.073847,
+    0.844423,
+    -0.063421
+   ]
+  },
+  {
+   "id": "muscle.gluteus_medius_r",
+   "source_objects": [
+    "Gluteus medius muscle.r"
+   ],
+   "triangles": {
+    "low": 308,
+    "medium": 858,
+    "full": 1762
+   },
+   "vertices": {
+    "low": 156,
+    "medium": 431,
+    "full": 883
+   },
+   "bbox": {
+    "min": [
+     -0.14979,
+     0.829667,
+     -0.069903
+    ],
+    "max": [
+     -0.06064,
+     0.996917,
+     0.021882
+    ]
+   },
+   "center": [
+    -0.105215,
+    0.913292,
+    -0.02401
+   ]
+  },
+  {
+   "id": "muscle.gluteus_minimus_r",
+   "source_objects": [
+    "Gluteus minimus muscle.r"
+   ],
+   "triangles": {
+    "low": 216,
+    "medium": 602,
+    "full": 1236
+   },
+   "vertices": {
+    "low": 110,
+    "medium": 303,
+    "full": 620
+   },
+   "bbox": {
+    "min": [
+     -0.150289,
+     0.834072,
+     -0.039683
+    ],
+    "max": [
+     -0.067467,
+     0.968074,
+     0.021254
+    ]
+   },
+   "center": [
+    -0.108878,
+    0.901073,
+    -0.009214
+   ]
+  },
+  {
+   "id": "muscle.tensor_fasciae_latae_r",
+   "source_objects": [
+    "Tensor fasciae latae.r"
+   ],
+   "triangles": {
+    "low": 174,
+    "medium": 482,
+    "full": 992
+   },
+   "vertices": {
+    "low": 89,
+    "medium": 243,
+    "full": 498
+   },
+   "bbox": {
+    "min": [
+     -0.152031,
+     0.803036,
+     0.012939
+    ],
+    "max": [
+     -0.112844,
+     0.964541,
+     0.047971
+    ]
+   },
+   "center": [
+    -0.132437,
+    0.883788,
+    0.030455
+   ]
+  },
+  {
+   "id": "muscle.iliotibial_tract_r",
+   "source_objects": [
+    "Iliotibial tract.r"
+   ],
+   "triangles": {
+    "low": 512,
+    "medium": 1426,
+    "full": 2928
+   },
+   "vertices": {
+    "low": 248,
+    "medium": 705,
+    "full": 1456
+   },
+   "bbox": {
+    "min": [
+     -0.161127,
+     0.392396,
+     -0.053539
+    ],
+    "max": [
+     -0.089634,
+     0.997768,
+     0.028114
+    ]
+   },
+   "center": [
+    -0.125381,
+    0.695082,
+    -0.012713
+   ]
+  },
+  {
+   "id": "muscle.piriformis_r",
+   "source_objects": [
+    "Piriformis muscle.r"
+   ],
+   "triangles": {
+    "low": 202,
+    "medium": 400,
+    "full": 820
+   },
+   "vertices": {
+    "low": 103,
+    "medium": 202,
+    "full": 412
+   },
+   "bbox": {
+    "min": [
+     -0.133705,
+     0.856061,
+     -0.073937
+    ],
+    "max": [
+     -0.023745,
+     0.91924,
+     -0.014767
+    ]
+   },
+   "center": [
+    -0.078725,
+    0.887651,
+    -0.044352
+   ]
+  },
+  {
+   "id": "muscle.superior_gemellus_r",
+   "source_objects": [
+    "Superior gemellus muscle.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 404
+   },
+   "vertices": {
+    "low": 77,
+    "medium": 132,
+    "full": 204
+   },
+   "bbox": {
+    "min": [
+     -0.126399,
+     0.848256,
+     -0.054036
+    ],
+    "max": [
+     -0.042887,
+     0.87543,
+     -0.008313
+    ]
+   },
+   "center": [
+    -0.084643,
+    0.861843,
+    -0.031175
+   ]
+  },
+  {
+   "id": "muscle.inferior_gemellus_r",
+   "source_objects": [
+    "Inferior gemellus muscle.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 420
+   },
+   "vertices": {
+    "low": 77,
+    "medium": 132,
+    "full": 212
+   },
+   "bbox": {
+    "min": [
+     -0.126895,
+     0.829961,
+     -0.063342
+    ],
+    "max": [
+     -0.054157,
+     0.853039,
+     -0.009085
+    ]
+   },
+   "center": [
+    -0.090526,
+    0.8415,
+    -0.036214
+   ]
+  },
+  {
+   "id": "muscle.obturator_internus_r",
+   "source_objects": [
+    "Obturator internus.r"
+   ],
+   "triangles": {
+    "low": 156,
+    "medium": 436,
+    "full": 896
+   },
+   "vertices": {
+    "low": 80,
+    "medium": 220,
+    "full": 450
+   },
+   "bbox": {
+    "min": [
+     -0.118596,
+     0.818568,
+     -0.057732
+    ],
+    "max": [
+     -0.02111,
+     0.878173,
+     0.023693
+    ]
+   },
+   "center": [
+    -0.069853,
+    0.848371,
+    -0.01702
+   ]
+  },
+  {
+   "id": "muscle.obturator_externus_r",
+   "source_objects": [
+    "Obturator externus.r"
+   ],
+   "triangles": {
+    "low": 202,
+    "medium": 350,
+    "full": 718
+   },
+   "vertices": {
+    "low": 105,
+    "medium": 179,
+    "full": 363
+   },
+   "bbox": {
+    "min": [
+     -0.123535,
+     0.815496,
+     -0.031625
+    ],
+    "max": [
+     -0.023888,
+     0.846217,
+     0.026562
+    ]
+   },
+   "center": [
+    -0.073711,
+    0.830857,
+    -0.002532
+   ]
+  },
+  {
+   "id": "muscle.quadratus_femoris_r",
+   "source_objects": [
+    "Quadratus femoris muscle.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 292,
+    "full": 600
+   },
+   "vertices": {
+    "low": 77,
+    "medium": 148,
+    "full": 302
+   },
+   "bbox": {
+    "min": [
+     -0.121732,
+     0.793019,
+     -0.039838
+    ],
+    "max": [
+     -0.053944,
+     0.838774,
+     -0.02386
+    ]
+   },
+   "center": [
+    -0.087838,
+    0.815897,
+    -0.031849
+   ]
+  },
+  {
+   "id": "muscle.iliacus_r",
+   "source_objects": [
+    "Iliacus muscle.r"
+   ],
+   "triangles": {
+    "low": 282,
+    "medium": 786,
+    "full": 1616
+   },
+   "vertices": {
+    "low": 143,
+    "medium": 395,
+    "full": 810
+   },
+   "bbox": {
+    "min": [
+     -0.11858,
+     0.772854,
+     -0.037403
+    ],
+    "max": [
+     -0.062594,
+     1.00375,
+     0.048832
+    ]
+   },
+   "center": [
+    -0.090587,
+    0.888302,
+    0.005715
+   ]
+  },
+  {
+   "id": "muscle.psoas_major_r",
+   "source_objects": [
+    "Psoas major.r"
+   ],
+   "triangles": {
+    "low": 326,
+    "medium": 910,
+    "full": 1868
+   },
+   "vertices": {
+    "low": 163,
+    "medium": 455,
+    "full": 934
+   },
+   "bbox": {
+    "min": [
+     -0.1079,
+     0.775536,
+     -0.040867
+    ],
+    "max": [
+     -0.007563,
+     1.155705,
+     0.037026
+    ]
+   },
+   "center": [
+    -0.057731,
+    0.965621,
+    -0.00192
+   ]
+  },
+  {
+   "id": "muscle.sartorius_r",
+   "source_objects": [
+    "Sartorius muscle.r"
+   ],
+   "triangles": {
+    "low": 320,
+    "medium": 894,
+    "full": 1834
+   },
+   "vertices": {
+    "low": 158,
+    "medium": 445,
+    "full": 915
+   },
+   "bbox": {
+    "min": [
+     -0.124367,
+     0.349351,
+     -0.032597
+    ],
+    "max": [
+     -0.021257,
+     0.947856,
+     0.057534
+    ]
+   },
+   "center": [
+    -0.072812,
+    0.648603,
+    0.012468
+   ]
+  },
+  {
+   "id": "muscle.rectus_femoris_r",
+   "source_objects": [
+    "Rectus femoris muscle.r"
+   ],
+   "triangles": {
+    "low": 426,
+    "medium": 1188,
+    "full": 2438
+   },
+   "vertices": {
+    "low": 211,
+    "medium": 592,
+    "full": 1217
+   },
+   "bbox": {
+    "min": [
+     -0.148339,
+     0.370463,
+     -0.009025
+    ],
+    "max": [
+     -0.067016,
+     0.915683,
+     0.06018
+    ]
+   },
+   "center": [
+    -0.107678,
+    0.643073,
+    0.025577
+   ]
+  },
+  {
+   "id": "muscle.vastus_lateralis_r",
+   "source_objects": [
+    "Vastus lateralis muscle.r"
+   ],
+   "triangles": {
+    "low": 460,
+    "medium": 1282,
+    "full": 2634
+   },
+   "vertices": {
+    "low": 230,
+    "medium": 641,
+    "full": 1317
+   },
+   "bbox": {
+    "min": [
+     -0.158904,
+     0.383733,
+     -0.035878
+    ],
+    "max": [
+     -0.085104,
+     0.841038,
+     0.043471
+    ]
+   },
+   "center": [
+    -0.122004,
+    0.612386,
+    0.003797
+   ]
+  },
+  {
+   "id": "muscle.vastus_medialis_r",
+   "source_objects": [
+    "Vastus medialis muscle.r"
+   ],
+   "triangles": {
+    "low": 366,
+    "medium": 1016,
+    "full": 2086
+   },
+   "vertices": {
+    "low": 185,
+    "medium": 510,
+    "full": 1045
+   },
+   "bbox": {
+    "min": [
+     -0.103903,
+     0.384852,
+     -0.019378
+    ],
+    "max": [
+     -0.033625,
+     0.791973,
+     0.048877
+    ]
+   },
+   "center": [
+    -0.068764,
+    0.588412,
+    0.014749
+   ]
+  },
+  {
+   "id": "muscle.vastus_intermedius_r",
+   "source_objects": [
+    "Vastus intermedius muscle.r"
+   ],
+   "triangles": {
+    "low": 362,
+    "medium": 1008,
+    "full": 2068
+   },
+   "vertices": {
+    "low": 175,
+    "medium": 498,
+    "full": 1028
+   },
+   "bbox": {
+    "min": [
+     -0.132876,
+     0.398846,
+     -0.009632
+    ],
+    "max": [
+     -0.076567,
+     0.807159,
+     0.03796
+    ]
+   },
+   "center": [
+    -0.104722,
+    0.603003,
+    0.014164
+   ]
+  },
+  {
+   "id": "muscle.pectineus_r",
+   "source_objects": [
+    "Pectineus muscle.r"
+   ],
+   "triangles": {
+    "low": 178,
+    "medium": 496,
+    "full": 1020
+   },
+   "vertices": {
+    "low": 87,
+    "medium": 246,
+    "full": 508
+   },
+   "bbox": {
+    "min": [
+     -0.098564,
+     0.733368,
+     -0.004423
+    ],
+    "max": [
+     -0.015818,
+     0.864624,
+     0.055875
+    ]
+   },
+   "center": [
+    -0.057191,
+    0.798996,
+    0.025726
+   ]
+  },
+  {
+   "id": "muscle.adductor_longus_r",
+   "source_objects": [
+    "Adductor longus.r"
+   ],
+   "triangles": {
+    "low": 266,
+    "medium": 738,
+    "full": 1516
+   },
+   "vertices": {
+    "low": 131,
+    "medium": 367,
+    "full": 756
+   },
+   "bbox": {
+    "min": [
+     -0.095034,
+     0.576708,
+     -0.006837
+    ],
+    "max": [
+     -0.0117,
+     0.841635,
+     0.052852
+    ]
+   },
+   "center": [
+    -0.053367,
+    0.709171,
+    0.023008
+   ]
+  },
+  {
+   "id": "muscle.adductor_brevis_r",
+   "source_objects": [
+    "Adductor brevis.r"
+   ],
+   "triangles": {
+    "low": 186,
+    "medium": 518,
+    "full": 1062
+   },
+   "vertices": {
+    "low": 91,
+    "medium": 257,
+    "full": 529
+   },
+   "bbox": {
+    "min": [
+     -0.098558,
+     0.665387,
+     -0.008704
+    ],
+    "max": [
+     -0.019473,
+     0.841826,
+     0.038727
+    ]
+   },
+   "center": [
+    -0.059015,
+    0.753607,
+    0.015011
+   ]
+  },
+  {
+   "id": "muscle.adductor_magnus_r",
+   "source_objects": [
+    "Adductor magnus.r",
+    "(Adductor minimus).r"
+   ],
+   "triangles": {
+    "low": 456,
+    "medium": 1272,
+    "full": 2610
+   },
+   "vertices": {
+    "low": 230,
+    "medium": 638,
+    "full": 1307
+   },
+   "bbox": {
+    "min": [
+     -0.1105,
+     0.462706,
+     -0.035701
+    ],
+    "max": [
+     -0.012758,
+     0.829548,
+     0.027454
+    ]
+   },
+   "center": [
+    -0.061629,
+    0.646127,
+    -0.004124
+   ]
+  },
+  {
+   "id": "muscle.gracilis_r",
+   "source_objects": [
+    "Gracilis muscle.r"
+   ],
+   "triangles": {
+    "low": 308,
+    "medium": 856,
+    "full": 1758
+   },
+   "vertices": {
+    "low": 152,
+    "medium": 426,
+    "full": 877
+   },
+   "bbox": {
+    "min": [
+     -0.062407,
+     0.344743,
+     -0.048236
+    ],
+    "max": [
+     -0.009693,
+     0.837061,
+     0.042394
+    ]
+   },
+   "center": [
+    -0.03605,
+    0.590902,
+    -0.002921
+   ]
+  },
+  {
+   "id": "muscle.biceps_femoris_r",
+   "source_objects": [
+    "Long head of biceps femoris.r"
+   ],
+   "triangles": {
+    "low": 392,
+    "medium": 1090,
+    "full": 2238
+   },
+   "vertices": {
+    "low": 190,
+    "medium": 539,
+    "full": 1113
+   },
+   "bbox": {
+    "min": [
+     -0.12833,
+     0.394579,
+     -0.076456
+    ],
+    "max": [
+     -0.050156,
+     0.819875,
+     -0.020672
+    ]
+   },
+   "center": [
+    -0.089243,
+    0.607227,
+    -0.048564
+   ]
+  },
+  {
+   "id": "muscle.short_head_of_biceps_femoris_r",
+   "source_objects": [
+    "Short head of biceps femoris.r"
+   ],
+   "triangles": {
+    "low": 208,
+    "medium": 582,
+    "full": 1196
+   },
+   "vertices": {
+    "low": 104,
+    "medium": 291,
+    "full": 598
+   },
+   "bbox": {
+    "min": [
+     -0.123453,
+     0.403341,
+     -0.056071
+    ],
+    "max": [
+     -0.086652,
+     0.704397,
+     -0.014187
+    ]
+   },
+   "center": [
+    -0.105052,
+    0.553869,
+    -0.035129
+   ]
+  },
+  {
+   "id": "muscle.semitendinosus_r",
+   "source_objects": [
+    "Semitendinosus muscle.r"
+   ],
+   "triangles": {
+    "low": 286,
+    "medium": 798,
+    "full": 1640
+   },
+   "vertices": {
+    "low": 143,
+    "medium": 399,
+    "full": 820
+   },
+   "bbox": {
+    "min": [
+     -0.068906,
+     0.35193,
+     -0.075605
+    ],
+    "max": [
+     -0.032593,
+     0.811164,
+     -0.017325
+    ]
+   },
+   "center": [
+    -0.050749,
+    0.581547,
+    -0.046465
+   ]
+  },
+  {
+   "id": "muscle.semimembranosus_r",
+   "source_objects": [
+    "Semimembranosus muscle.r"
+   ],
+   "triangles": {
+    "low": 394,
+    "medium": 1096,
+    "full": 2250
+   },
+   "vertices": {
+    "low": 201,
+    "medium": 552,
+    "full": 1129
+   },
+   "bbox": {
+    "min": [
+     -0.078813,
+     0.38526,
+     -0.069141
+    ],
+    "max": [
+     -0.015066,
+     0.80259,
+     -0.013846
+    ]
+   },
+   "center": [
+    -0.04694,
+    0.593925,
+    -0.041494
+   ]
+  },
+  {
+   "id": "muscle.tibialis_anterior_r",
+   "source_objects": [
+    "Tibialis anterior muscle.r"
+   ],
+   "triangles": {
+    "low": 254,
+    "medium": 710,
+    "full": 1458
+   },
+   "vertices": {
+    "low": 125,
+    "medium": 353,
+    "full": 727
+   },
+   "bbox": {
+    "min": [
+     -0.117389,
+     0.042254,
+     -0.034854
+    ],
+    "max": [
+     -0.056728,
+     0.410636,
+     0.037485
+    ]
+   },
+   "center": [
+    -0.087059,
+    0.226445,
+    0.001316
+   ]
+  },
+  {
+   "id": "muscle.extensor_digitorum_longus_r",
+   "source_objects": [
+    "Extensor digitorum longus.r",
+    "Tendon of extensor digitorum longus.r"
+   ],
+   "triangles": {
+    "low": 360,
+    "medium": 652,
+    "full": 1340
+   },
+   "vertices": {
+    "low": 186,
+    "medium": 332,
+    "full": 676
+   },
+   "bbox": {
+    "min": [
+     -0.144155,
+     0.012833,
+     -0.045313
+    ],
+    "max": [
+     -0.087001,
+     0.418392,
+     0.1263
+    ]
+   },
+   "center": [
+    -0.115578,
+    0.215613,
+    0.040493
+   ]
+  },
+  {
+   "id": "muscle.extensor_hallucis_longus_r",
+   "source_objects": [
+    "Extensor hallucis longus.r"
+   ],
+   "triangles": {
+    "low": 148,
+    "medium": 334,
+    "full": 688
+   },
+   "vertices": {
+    "low": 76,
+    "medium": 169,
+    "full": 346
+   },
+   "bbox": {
+    "min": [
+     -0.111647,
+     0.024062,
+     -0.041377
+    ],
+    "max": [
+     -0.068934,
+     0.302714,
+     0.100275
+    ]
+   },
+   "center": [
+    -0.090291,
+    0.163388,
+    0.029449
+   ]
+  },
+  {
+   "id": "muscle.fibularis_tertius_r",
+   "source_objects": [
+    "Fibularis tertius muscle.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 420
+   },
+   "vertices": {
+    "low": 76,
+    "medium": 131,
+    "full": 211
+   },
+   "bbox": {
+    "min": [
+     -0.118085,
+     0.032564,
+     -0.041524
+    ],
+    "max": [
+     -0.092633,
+     0.155123,
+     0.013717
+    ]
+   },
+   "center": [
+    -0.105359,
+    0.093844,
+    -0.013903
+   ]
+  },
+  {
+   "id": "muscle.fibularis_longus_r",
+   "source_objects": [
+    "Fibularis longus muscle.r"
+   ],
+   "triangles": {
+    "low": 216,
+    "medium": 602,
+    "full": 1236
+   },
+   "vertices": {
+    "low": 86,
+    "medium": 279,
+    "full": 596
+   },
+   "bbox": {
+    "min": [
+     -0.135009,
+     0.028934,
+     -0.063692
+    ],
+    "max": [
+     -0.076235,
+     0.407581,
+     0.025823
+    ]
+   },
+   "center": [
+    -0.105622,
+    0.218257,
+    -0.018935
+   ]
+  },
+  {
+   "id": "muscle.fibularis_brevis_r",
+   "source_objects": [
+    "Fibularis brevis muscle.r"
+   ],
+   "triangles": {
+    "low": 152,
+    "medium": 422,
+    "full": 868
+   },
+   "vertices": {
+    "low": 76,
+    "medium": 211,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     -0.119457,
+     0.026106,
+     -0.06557
+    ],
+    "max": [
+     -0.091088,
+     0.294668,
+     -0.01081
+    ]
+   },
+   "center": [
+    -0.105272,
+    0.160387,
+    -0.03819
+   ]
+  },
+  {
+   "id": "muscle.gastrocnemius_r",
+   "source_objects": [
+    "Medial head of gastrocnemius.r",
+    "Lateral head of gastrocnemius.r"
+   ],
+   "triangles": {
+    "low": 506,
+    "medium": 1408,
+    "full": 2890
+   },
+   "vertices": {
+    "low": 255,
+    "medium": 706,
+    "full": 1447
+   },
+   "bbox": {
+    "min": [
+     -0.134717,
+     0.206372,
+     -0.106483
+    ],
+    "max": [
+     -0.034645,
+     0.506128,
+     -0.01831
+    ]
+   },
+   "center": [
+    -0.084681,
+    0.35625,
+    -0.062397
+   ]
+  },
+  {
+   "id": "muscle.soleus_r",
+   "source_objects": [
+    "Soleus muscle.r"
+   ],
+   "triangles": {
+    "low": 374,
+    "medium": 1040,
+    "full": 2136
+   },
+   "vertices": {
+    "low": 179,
+    "medium": 512,
+    "full": 1060
+   },
+   "bbox": {
+    "min": [
+     -0.128723,
+     0.133622,
+     -0.079055
+    ],
+    "max": [
+     -0.043541,
+     0.40933,
+     -0.023993
+    ]
+   },
+   "center": [
+    -0.086132,
+    0.271476,
+    -0.051524
+   ]
+  },
+  {
+   "id": "muscle.calcaneal_tendon_r",
+   "source_objects": [
+    "Calcaneal tendon.r"
+   ],
+   "triangles": {
+    "low": 202,
+    "medium": 512,
+    "full": 1050
+   },
+   "vertices": {
+    "low": 103,
+    "medium": 258,
+    "full": 527
+   },
+   "bbox": {
+    "min": [
+     -0.11523,
+     0.025271,
+     -0.09183
+    ],
+    "max": [
+     -0.052329,
+     0.245278,
+     -0.065241
+    ]
+   },
+   "center": [
+    -0.083779,
+    0.135274,
+    -0.078536
+   ]
+  },
+  {
+   "id": "muscle.plantaris_r",
+   "source_objects": [
+    "Plantaris muscle.r"
+   ],
+   "triangles": {
+    "low": 184,
+    "medium": 514,
+    "full": 1054
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 259,
+    "full": 529
+   },
+   "bbox": {
+    "min": [
+     -0.10457,
+     0.027922,
+     -0.085405
+    ],
+    "max": [
+     -0.049513,
+     0.510362,
+     -0.005558
+    ]
+   },
+   "center": [
+    -0.077041,
+    0.269142,
+    -0.045482
+   ]
+  },
+  {
+   "id": "muscle.popliteus_r",
+   "source_objects": [
+    "Popliteus muscle.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 346,
+    "full": 710
+   },
+   "vertices": {
+    "low": 75,
+    "medium": 173,
+    "full": 355
+   },
+   "bbox": {
+    "min": [
+     -0.117055,
+     0.340113,
+     -0.062727
+    ],
+    "max": [
+     -0.057823,
+     0.464996,
+     -0.026374
+    ]
+   },
+   "center": [
+    -0.087439,
+    0.402555,
+    -0.044551
+   ]
+  },
+  {
+   "id": "muscle.tibialis_posterior_r",
+   "source_objects": [
+    "Tibialis posterior muscle.r"
+   ],
+   "triangles": {
+    "low": 216,
+    "medium": 602,
+    "full": 1238
+   },
+   "vertices": {
+    "low": 86,
+    "medium": 279,
+    "full": 597
+   },
+   "bbox": {
+    "min": [
+     -0.107931,
+     0.039001,
+     -0.058049
+    ],
+    "max": [
+     -0.049144,
+     0.382094,
+     0.023261
+    ]
+   },
+   "center": [
+    -0.078537,
+    0.210548,
+    -0.017394
+   ]
+  },
+  {
+   "id": "muscle.flexor_digitorum_longus_r",
+   "source_objects": [
+    "Flexor digitorum longus.r"
+   ],
+   "triangles": {
+    "low": 232,
+    "medium": 648,
+    "full": 1330
+   },
+   "vertices": {
+    "low": 118,
+    "medium": 326,
+    "full": 667
+   },
+   "bbox": {
+    "min": [
+     -0.142875,
+     0.007968,
+     -0.064617
+    ],
+    "max": [
+     -0.04889,
+     0.351327,
+     0.128484
+    ]
+   },
+   "center": [
+    -0.095883,
+    0.179647,
+    0.031933
+   ]
+  },
+  {
+   "id": "muscle.flexor_hallucis_longus_r",
+   "source_objects": [
+    "Flexor hallucis longus.r"
+   ],
+   "triangles": {
+    "low": 214,
+    "medium": 598,
+    "full": 1230
+   },
+   "vertices": {
+    "low": 109,
+    "medium": 301,
+    "full": 617
+   },
+   "bbox": {
+    "min": [
+     -0.114663,
+     0.008602,
+     -0.067153
+    ],
+    "max": [
+     -0.058348,
+     0.325746,
+     0.117549
+    ]
+   },
+   "center": [
+    -0.086505,
+    0.167174,
+    0.025198
+   ]
+  },
+  {
+   "id": "muscle.extensor_digitorum_brevis_r",
+   "source_objects": [
+    "Extensor digitorum brevis.r"
+   ],
+   "triangles": {
+    "low": 254,
+    "medium": 442,
+    "full": 820
+   },
+   "vertices": {
+    "low": 131,
+    "medium": 225,
+    "full": 414
+   },
+   "bbox": {
+    "min": [
+     -0.132922,
+     0.01534,
+     -0.036599
+    ],
+    "max": [
+     -0.09065,
+     0.073924,
+     0.117166
+    ]
+   },
+   "center": [
+    -0.111786,
+    0.044632,
+    0.040283
+   ]
+  },
+  {
+   "id": "muscle.extensor_hallucis_brevis_r",
+   "source_objects": [
+    "Extensor hallucis brevis.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 428
+   },
+   "vertices": {
+    "low": 77,
+    "medium": 132,
+    "full": 216
+   },
+   "bbox": {
+    "min": [
+     -0.101426,
+     0.027308,
+     -0.029531
+    ],
+    "max": [
+     -0.067625,
+     0.075046,
+     0.092091
+    ]
+   },
+   "center": [
+    -0.084526,
+    0.051177,
+    0.03128
+   ]
+  },
+  {
+   "id": "muscle.abductor_hallucis_r",
+   "source_objects": [
+    "Abductor hallucis.r"
+   ],
+   "triangles": {
+    "low": 202,
+    "medium": 350,
+    "full": 566
+   },
+   "vertices": {
+    "low": 101,
+    "medium": 175,
+    "full": 283
+   },
+   "bbox": {
+    "min": [
+     -0.075434,
+     0.014537,
+     -0.060486
+    ],
+    "max": [
+     -0.055073,
+     0.041386,
+     0.084393
+    ]
+   },
+   "center": [
+    -0.065253,
+    0.027961,
+    0.011954
+   ]
+  },
+  {
+   "id": "muscle.flexor_digitorum_brevis_r",
+   "source_objects": [
+    "Flexor digitorum brevis.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 416,
+    "full": 854
+   },
+   "vertices": {
+    "low": 73,
+    "medium": 206,
+    "full": 425
+   },
+   "bbox": {
+    "min": [
+     -0.143633,
+     0.006964,
+     -0.068352
+    ],
+    "max": [
+     -0.065094,
+     0.027008,
+     0.119594
+    ]
+   },
+   "center": [
+    -0.104363,
+    0.016986,
+    0.025621
+   ]
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi_r",
+   "source_objects": [
+    "Abductor digiti minimi of foot.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 488
+   },
+   "vertices": {
+    "low": 75,
+    "medium": 130,
+    "full": 244
+   },
+   "bbox": {
+    "min": [
+     -0.139294,
+     0.010262,
+     -0.068557
+    ],
+    "max": [
+     -0.068391,
+     0.026788,
+     0.058546
+    ]
+   },
+   "center": [
+    -0.103843,
+    0.018525,
+    -0.005006
+   ]
+  },
+  {
+   "id": "muscle.quadratus_plantae_r",
+   "source_objects": [
+    "Quadratus plantae muscle.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 462
+   },
+   "vertices": {
+    "low": 77,
+    "medium": 132,
+    "full": 233
+   },
+   "bbox": {
+    "min": [
+     -0.101734,
+     0.017333,
+     -0.061876
+    ],
+    "max": [
+     -0.066135,
+     0.034386,
+     0.01475
+    ]
+   },
+   "center": [
+    -0.083935,
+    0.025859,
+    -0.023563
+   ]
+  },
+  {
+   "id": "muscle.lumbricals_r",
+   "source_objects": [
+    "Lumbrical muscles of foot.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 418
+   },
+   "vertices": {
+    "low": 73,
+    "medium": 128,
+    "full": 207
+   },
+   "bbox": {
+    "min": [
+     -0.088483,
+     0.012944,
+     -0.00546
+    ],
+    "max": [
+     -0.072791,
+     0.03317,
+     0.088499
+    ]
+   },
+   "center": [
+    -0.080637,
+    0.023057,
+    0.041519
+   ]
+  },
+  {
+   "id": "muscle.flexor_hallucis_brevis_r",
+   "source_objects": [
+    "Medial head of flexor hallucis brevis.r",
+    "Lateral head of flexor hallucis brevis.r"
+   ],
+   "triangles": {
+    "low": 202,
+    "medium": 350,
+    "full": 574
+   },
+   "vertices": {
+    "low": 101,
+    "medium": 175,
+    "full": 287
+   },
+   "bbox": {
+    "min": [
+     -0.080898,
+     0.009033,
+     0.004367
+    ],
+    "max": [
+     -0.059151,
+     0.05042,
+     0.087215
+    ]
+   },
+   "center": [
+    -0.070025,
+    0.029727,
+    0.045791
+   ]
+  },
+  {
+   "id": "muscle.adductor_hallucis_r",
+   "source_objects": [
+    "Oblique head of adductor hallucis.r",
+    "Transverse head of adductor hallucis.r"
+   ],
+   "triangles": {
+    "low": 202,
+    "medium": 350,
+    "full": 566
+   },
+   "vertices": {
+    "low": 101,
+    "medium": 175,
+    "full": 283
+   },
+   "bbox": {
+    "min": [
+     -0.12456,
+     0.014548,
+     0.001446
+    ],
+    "max": [
+     -0.076565,
+     0.044326,
+     0.072881
+    ]
+   },
+   "center": [
+    -0.100563,
+    0.029437,
+    0.037163
+   ]
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis_r",
+   "source_objects": [
+    "Flexor digiti minimi of foot.r"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 260,
+    "full": 420
+   },
+   "vertices": {
+    "low": 73,
+    "medium": 128,
+    "full": 208
+   },
+   "bbox": {
+    "min": [
+     -0.138482,
+     0.008854,
+     -0.005712
+    ],
+    "max": [
+     -0.105485,
+     0.027217,
+     0.06705
+    ]
+   },
+   "center": [
+    -0.121983,
+    0.018035,
+    0.030669
+   ]
+  },
+  {
+   "id": "muscle.dorsal_interossei_r",
+   "source_objects": [
+    "Dorsal interossei muscles of foot.r"
+   ],
+   "triangles": {
+    "low": 308,
+    "medium": 532,
+    "full": 860
+   },
+   "vertices": {
+    "low": 156,
+    "medium": 268,
+    "full": 432
+   },
+   "bbox": {
+    "min": [
+     -0.127403,
+     0.017553,
+     0.016963
+    ],
+    "max": [
+     -0.076103,
+     0.054528,
+     0.087917
+    ]
+   },
+   "center": [
+    -0.101753,
+    0.03604,
+    0.05244
+   ]
+  },
+  {
+   "id": "muscle.plantar_interossei_r",
+   "source_objects": [
+    "Plantar interossei muscles.r"
+   ],
+   "triangles": {
+    "low": 254,
+    "medium": 442,
+    "full": 714
+   },
+   "vertices": {
+    "low": 133,
+    "medium": 227,
+    "full": 363
+   },
+   "bbox": {
+    "min": [
+     -0.136539,
+     0.015533,
+     0.012569
+    ],
+    "max": [
+     -0.093681,
+     0.04182,
+     0.084134
+    ]
+   },
+   "center": [
+    -0.11511,
+    0.028676,
+    0.048351
+   ]
+  }
+ ]
+}
