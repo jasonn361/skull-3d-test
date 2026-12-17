@@ -790,7 +790,7 @@ function switchUrl( entry, select = null, extra = null ) {
   // a part found in another region (the search's "In other regions"): the new page opens it
   if ( select ) p.select = select;
   // brief 38: a note page's band of the other region: its Notes tab and that page (tab, notes)
-  if ( extra ) for ( const k of [ 'tab', 'notes' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
+  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );

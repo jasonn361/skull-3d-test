@@ -1,6 +1,7 @@
 // The note page (stage 3a, STAGE3A-SPEC 2.5): the drawing screen over the whole window. It hosts
 // ink.js, hands every stroke and mark to the notes store at once, and hides the 3D view while it
 // is open. One page is open at a time.
+import { SECTIONS } from './sections.js';
 import * as THREE from 'three';
 import { Ink, PALETTE, TAPE, PAPERS, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
@@ -3887,11 +3888,33 @@ class NotePage {
   // back), "Hủy" leaves the picture as it was. While it is open the frame cannot be moved or sized,
   // nothing is drawn, the page does not scroll or pull, and the bar waits.
   picView( b ) { return ( b && b.pic && this.picViews.get( b.pic.id ) ) || null; }
+  // the picture with this box id: brought into view and its turning opened (once its view is read)
+  async editPicAt( hlc ) {
+    const b = this.boxes && this.boxes.get( hlc );
+    if ( this.closed || ! b || ! b.pic ) return false;
+    try { await this.picUrl( b.pic.id ); } catch ( e ) { /* read below */ }
+    if ( this.closed || this.boxes.get( hlc ) !== b ) return false;
+    const v = this.ink.getView(), ah = this.area.clientHeight, top = b.top ?? b.y;
+    const h = b.w * b.pic.ar * v.scale;
+    this.ink.setView( { scale: v.scale, ox: v.ox, oy: Math.round( ( ah - h ) / 2 - top * v.scale ) } );
+    await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
+    return this.editView( b );
+  }
   async editView( b ) {
     if ( this.viewEdit || this.closed || ! b || ! b.hlc || ! b.el || this.boxes.get( b.hlc ) !== b ) return false;
     const meta = this.picView( b );
     if ( ! meta ) { notice( t( 'np_view_old' ), 4000 ); return false; }
-    if ( meta.section !== this.app.section.id ) { notice( t( 'np_view_other' ), 5000 ); return false; }
+    // 2026-12-17 (his ask): a picture of another region is turned in place too: that region opens behind
+    // a cover with this page and this picture's turning open (the address carries them: notes, pic)
+    if ( meta.section !== this.app.section.id ) {
+      const entry = SECTIONS.find( ( x ) => x.id === meta.section );
+      if ( ! entry || ! this.app.switchSection || ! this.stored ) { notice( t( 'np_view_other' ), 5000 ); return false; }
+      const page = this.page.id, pic = b.hlc;
+      this.handoff = false;
+      await this.close();
+      this.app.switchSection( entry, null, { notes: page, pic } );
+      return true;
+    }
     if ( ! canTakeStill( this.app ) ) { notice( t( 'np_view_off' ), 4000 ); return false; }
     this.closePopup();
     this.endLmView();

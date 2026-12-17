@@ -146,7 +146,7 @@ class NotesFeature {
     if ( host.params.get( 'panel' ) === 'mynotes' ) this.openMyNotes();
     // brief 38: a band of the other region sent her here to a page
     const want = host.params.get( 'notes' );
-    if ( want && /^page:[\w.-]+$/.test( want ) ) this.openFromAddress( want ).catch( () => {} );
+    if ( want && /^page:[\w.-]+$/.test( want ) ) this.openFromAddress( want, host.params.get( 'pic' ) ).catch( () => {} );
     return this;
   }
 
@@ -940,17 +940,20 @@ class NotesFeature {
   }
   // the address names a page (notes=<page id>, from a band of the other region): it opens once,
   // and the address forgets it (a reload does not open it again)
-  async openFromAddress( id ) {
+  async openFromAddress( id, pic = null ) {
     try {
       const url = new URL( location.href );
-      if ( url.searchParams.has( 'notes' ) ) { url.searchParams.delete( 'notes' ); history.replaceState( history.state, '', url.href ); }
+      if ( url.searchParams.has( 'notes' ) || url.searchParams.has( 'pic' ) ) { url.searchParams.delete( 'notes' ); url.searchParams.delete( 'pic' ); history.replaceState( history.state, '', url.href ); }
     } catch ( e ) { /* the address stays */ }
     const h = this.notes.list().pages.find( ( x ) => x.id === id && ! shownDeleted( x ) );
     if ( ! h ) return null;
     const pid = mapId( h.part, this.renames ), mp = this.app.manifest.parts.find( ( x ) => x.id === pid );
     if ( ! mp ) return null;
     this.showPart( pid );
-    return this.openPageOf( this.partInfo( mp ), { pageId: id, enter: 'next' } );
+    const page = await this.openPageOf( this.partInfo( mp ), { pageId: id, enter: pic ? null : 'next' } );
+    // (2026-12-17) a picture of this region turned from a page of another one: its turning opens
+    if ( page && pic && typeof page.editPicAt === 'function' ) page.editPicAt( pic );
+    return page;
   }
 
   // ---- My notes (2.10): the button under the search field, the panel in the card's place ----
