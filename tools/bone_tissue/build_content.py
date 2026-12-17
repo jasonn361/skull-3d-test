@@ -60,12 +60,20 @@ PARTS = {
     'bc_perforating_canal': ('ống Volkmann', 'perforating canal', ['ống xiên'], ["Volkmann's canal"], '#3F5E8C', '#3F5E8C', 'compact', True),
     'bc_osteocyte': ('tế bào xương', 'osteocyte', ['cốt bào'], [], '#7E5592', '#8A5A9A', 'compact', False),
     'bc_interstitial_lamellae': ('lá xương kẽ', 'interstitial lamellae', [], [], '#E0CFB0', '#B6C688', 'compact', True),
-    'bc_outer_circumferential_lamellae': ('lá chu vi ngoài', 'outer circumferential lamellae', [], [], '#E9D7B4', '#EBAE8D', 'compact', True),
+    'bc_outer_circumferential_lamellae': ('hệ thống cơ bản ngoài', 'outer circumferential lamellae', [], [], '#E9D7B4', '#EBAE8D', 'compact', False),
+    'bc_inner_circumferential_lamellae': ('hệ thống cơ bản trong', 'inner circumferential lamellae', [], ['internal circumferential lamellae'], '#E5D2AE', '#A9C9E8', 'compact', False),
+    'bc_cement_line': ('đường xi măng', 'cement line', [], ['reversal line'], '#8B6F4E', '#8B6F4E', 'compact', False),
+    'bc_canaliculi': ('vi quản xương', 'canaliculi', ['tiểu quản xương'], [], '#6B4A7A', '#6B4A7A', 'compact', False),
+    'bc_canal_vessels': ('mạch máu trong ống Havers và ống Volkmann', 'blood vessels in the central and perforating canals', ['mạch máu trong ống Havers'], [], '#C3313E', '#C3313E', 'compact', False),
+    'bc_periosteum_fibrous': ('lớp ngoài của màng xương', 'fibrous layer of the periosteum', ['lớp sợi của màng xương'], [], '#E3A49B', '#E79AA0', 'compact', False),
+    'bc_periosteum_cambium': ('lớp trong của màng xương', 'cellular layer of the periosteum', ['lớp tạo xương', 'lớp sinh xương'], ['cambium layer'], '#C98484', '#D77A9A', 'compact', False),
     'bc_sharpey_fibres': ('sợi Sharpey', "Sharpey's fibres", [], ['perforating fibres'], '#F7F2E8', '#F7F2E8', 'compact', True),
     'bc_trabecula': ('bè xương', 'trabecula', [], [], '#F2E6CC', '#D9C690', 'compact', False),
     'bc_outer_table': ('bản ngoài', 'outer table', [], [], '#EFE2C6', '#E6CD8A', 'flat', False),
     'bc_diploe': ('lõi xốp', 'diploë', [], ['diploe'], '#F2E6CC', '#D9C690', 'flat', False),
     'bc_inner_table': ('bản trong', 'inner table', [], [], '#E3D3B3', '#C9B676', 'flat', False),
+    'bc_diploic_vein': ('tĩnh mạch tủy xương sọ', 'diploic veins', [], ['diploic vein'], '#4A5E9A', '#4A5E9A', 'flat', True),
+    'bc_dura_mater': ('màng não cứng', 'dura mater', ['màng cứng'], [], '#D9D3C7', '#A8B8C8', 'flat', False),
 }
 GROUPS = [
     ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone cut lengthwise'), ('xương dài (cắt dọc)', 'long bone (cut lengthwise)')),
@@ -76,8 +84,12 @@ REGION_CARD = 'bc_bone_tissue'
 LABEL = {'vi': 'Cấu tạo xương', 'en': 'Inside bone'}
 # research facts not used, and why (owner's rules)
 SKIP_FACTS = {
-    'f.bc_diploe.veins': 'names the diploic veins, which the model does not draw (nothing card-only)',
+    # name things the model does not draw (nothing card-only)
+    'f.bc_canal_vessels.nerves': 'nerve fibres are not drawn',
+    'f.bc_diploic_vein.drainage': 'dural venous sinuses and emissary veins are not drawn',
+    'f.bc_dura_mater.sinuses': 'dural venous sinuses are not drawn',
 }
+KIND = {'origin': 'structure'}
 # a research fact reworded to leave out a thing the model does not draw (the cut keeps what both sources say)
 REWORD = {
     'f.bc_osteocyte.identity': {'vi': 'Tế bào xương là tế bào trưởng thành của mô xương.',
@@ -87,6 +99,20 @@ REWORD = {
 
 def main():
     R = json.load(open(os.path.join(HERE, 'facts_research.json'), encoding='utf-8'))
+    # second research round (2026-12-17, accuracy pass): parts added after the audit
+    R2 = json.load(open(os.path.join(HERE, 'facts_research_2.json'), encoding='utf-8'))
+    known = {x['id']: x for x in R['sources']}
+    ren = {}
+    for x in R2['sources']:
+        if x['id'] in known:
+            if known[x['id']]['url'] == x['url']:
+                continue
+            ren[x['id']] = x['id'] + '-2'
+            x = dict(x, id=x['id'] + '-2')
+        R['sources'].append(x)
+    for f in R2['facts']:
+        f = dict(f, sources=[ren.get(q, q) for q in f['sources']], text=dict(f['text'], vi=f['text']['vi'].replace('Tĩnh mạch lõi xốp', 'Tĩnh mạch tủy xương sọ')))
+        R['facts'].append(f)
     rep = json.load(open(os.path.join(HERE, 'models_report.json')))
     pub = {s['id']: s['publisher'] for s in R['sources']}
 
@@ -99,8 +125,9 @@ def main():
         if len(pubs) < 2:
             continue
         text = dict(REWORD.get(f['id'], f['text']))
-        text['vi'] = vi(text['vi'])
-        facts.append({'id': f['id'], 'about': f['about'], 'kind': f['kind'], 'text': text, 'depth': f['depth'], 'status': 'cross_checked',
+        # names as the part cards now spell them (the textbooks' pair "hệ thống cơ bản ngoài/trong"; "vi quản xương")
+        text['vi'] = vi(text['vi']).replace('Lá chu vi ngoài', 'Hệ thống cơ bản ngoài').replace('tiểu quản xương', 'vi quản xương')
+        facts.append({'id': f['id'], 'about': f['about'], 'kind': KIND.get(f['kind'], f['kind']), 'text': text, 'depth': f['depth'], 'status': 'cross_checked',
                       'sources': [{'ref': 'bt-' + s} for s in f['sources']], 'neighbours': [],
                       'review': {'publishers': sorted(pubs), 'xcheck': {'status': 'cross_checked', 'why': 'two or more publishers state it (research 2026-12-17, tools/bone_tissue/facts_research.json)', 'date': '2026-12-17'}}})
     by_about = {}
