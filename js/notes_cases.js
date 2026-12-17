@@ -38,7 +38,7 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   + 'save_file load_file '
   // the second pass: the one-row bar, tape, label page, lasso, shapes
   + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
-  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_open np_mini_hide np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
+  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_hide np_mini_size np_mode np_mode_mini np_mode_split np_mode_full np_full_label np_full_snap np_full_close np_lock add_3d np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
   + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide label_next label_core label_more fig_front fig_back fig_lat fig_med fig_above fig_below share_more pencil_found_short '
   // the text box (the Chữ tool)
   + 'tool_text text_box text_placeholder text_size text_small text_medium text_large text_deleted text_clash text_clash_hint' ).split( ' ' );
@@ -169,7 +169,7 @@ export async function runCases( app, { check, stage, out } ) {
     escape();
     await until( () => ! openPage() );
     await frames( 2 );
-    test( 'Escape closes the page; the untouched page is kept', ! $( 'note-page' ) && notes.list().pages.length === before + 1 );
+    test( 'Escape closes the page; the untouched page is kept', ! $( 'note-page' ) && notes.list().pages.length === before + 1, { page: !! $( 'note-page' ), n: notes.list().pages.length, before, open: !! openPage() } );
     test( 'the 3D view is back, the drawing canvases are gone', $( 'view' ).hidden === false && ! $( 'np-ink' )?.isConnected && ! $( 'np-live' )?.isConnected && ! document.documentElement.classList.contains( 'np-open' ) );
     test( 'the card is still open on the same part after the page', viewer.selected === partA && card.active === 'notes', { sel: viewer.selected, tab: card.active } );
 
@@ -665,11 +665,11 @@ export async function runCases( app, { check, stage, out } ) {
         const pics = () => [ ...pg.boxes.values() ].filter( ( b ) => b.pic );
         const n0 = pg.boxes.size;
         pg.b.add.click();
-        const row = $( 'np-add-pic' );
-        test( 'Thêm offers "Picture of this part" first, 44 px tall', !! row && row.textContent.indexOf( t( 'add_pic' ) ) >= 0 && row.offsetHeight >= 44 && row.getAttribute( 'aria-disabled' ) !== 'true' );
-        // 2026-12-15: the whole 3D view as posed, and a photo from the camera or the library
-        const rv = $( 'np-add-view' ), rp = $( 'np-add-photo' );
-        test( 'Thêm also offers "Picture of the 3D view" and "Take or choose a photo", 44 px tall', !! rv && !! rp && rv.textContent.indexOf( t( 'add_view_pic' ) ) >= 0 && rp.textContent.indexOf( t( 'add_photo' ) ) >= 0 && rv.offsetHeight >= 44 && rp.offsetHeight >= 44 );
+        const row = $( 'np-add-3d' );
+        // 2026-12-17 (his ask): one 3D entry (the part's light 3D, snapped onto the page) and the photo
+        const rp = $( 'np-add-photo' );
+        test( 'Thêm offers "3D model of this part" first and "Take or choose a photo", 44 px tall; no separate part or view picture', !! row && row.textContent.indexOf( t( 'add_3d' ) ) >= 0 && row.offsetHeight >= 44 && row.getAttribute( 'aria-disabled' ) !== 'true'
+          && !! rp && rp.textContent.indexOf( t( 'add_photo' ) ) >= 0 && rp.offsetHeight >= 44 && ! $( 'np-add-pic' ) && ! $( 'np-add-view' ) );
         const vp = viewPicture( app, pg.viewSize );
         test( 'a picture of the 3D view is a JPEG within the size limit', !! vp && vp.jpeg[ 0 ] === 0xFF && vp.jpeg[ 1 ] === 0xD8 && vp.jpeg.length <= PIC_MAX_BYTES && vp.w > 24 && vp.h > 24, vp && { w: vp.w, h: vp.h, bytes: vp.jpeg.length } );
         // 2026-12-15 (his ask): "Picture of this part" and "Picture of the 3D view" are never alike: the
@@ -711,7 +711,12 @@ export async function runCases( app, { check, stage, out } ) {
           test( 'a big photo becomes a JPEG at most 1600 px long within the size limit; a broken file is refused', !! ph && Math.max( ph.w, ph.h ) <= 1600 && ph.jpeg.length <= PIC_MAX_BYTES && ph.jpeg[ 0 ] === 0xFF && ( bad === 'refused' || bad === null ), ph && { w: ph.w, h: ph.h, bytes: ph.jpeg.length, bad: String( bad ) } );
         }
         row.click();
+        await until( () => !! ( pg.full && pg.full.session && pg.full.session.frames > 0 ), 5000 );
+        const fl = $( 'np-full' ), fr = fl && fl.getBoundingClientRect();
+        test( 'it opens the part\'s light 3D over the page (the bar above it), with the mode switch, Snapshot and Close', !! fl && fr.width > 200 && fr.height > 200 && !! fl.querySelector( '.np-mode[data-mode="full"][aria-pressed="true"]' ) && !! $( 'np-full-snap' ) && !! $( 'np-full-close' ) && viewer.suspended === true );
+        $( 'np-full-snap' ).click();
         await until( () => pics().length === 1 );
+        test( 'Snapshot puts the angle on the page and the light 3D closes', ! pg.full && ! $( 'np-full' ) );
         await settle();
         const p1 = pics()[ 0 ];
         const img = p1 && p1.el && p1.el.querySelector( 'img' );
@@ -1705,12 +1710,47 @@ export async function runCases( app, { check, stage, out } ) {
       const mp = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
       await until( () => !! ( mp && mp.mini && mp.mini.session.frames > 0 ), 5000 );
       const mini = $( 'np-mini' ), mr = mini && mini.getBoundingClientRect();
-      test( 'a note page shows its part\'s live model in the corner, inside the window, with open and hide buttons', !! mini && mr.right <= innerWidth && mr.bottom <= innerHeight && !! $( 'np-mini-open' ) && !! $( 'np-mini-hide' ) && viewer.suspended === true );
+      test( 'a note page shows its part\'s live model in the corner, inside the window, with its mode switch, grip and hide button', !! mini && mr.right <= innerWidth && mr.bottom <= innerHeight && !! mini.querySelector( '.np-modes' ) && !! $( 'np-mini-grip' ) && !! $( 'np-mini-hide' ) && viewer.suspended === true );
       const shot = takeStill( app );
       test( 'a still taken while it runs takes the 3D view back first (the corner model goes, comes back later)', !! shot && ! mp.mini && viewer.suspended === false );
       await mp.close();
       test( 'the page closed: the 3D view is its own again', ! $( 'np-mini' ) && viewer.suspended === false && ! app.viewLease );
       await until( () => ! feature.holdsUnsaved( () => {} ) && notes.status().kept === 0, 5000 ); // its thumbnail written
+    }
+    // ---- 2026-12-17 (his report): after a turn of the book and a scroll back, the page above is the
+    // book's picture of it; a tap on its 3D picture opens that page and chooses the picture ----
+    {
+      if ( openPage() ) await openPage().close();
+      await show( partA );
+      const settle = async () => { await frames( 2 ); await until( () => notes.status().pending === 0 ); };
+      let pg = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
+      await settle();
+      const okPic = pg.canAddPic() && await pg.addPicture( 'part' );
+      await settle();
+      const first = pg.page.id;
+      const pb = [ ...pg.boxes.values() ].find( ( b ) => b.pic );
+      const spot = pb && { x: pb.x + pb.w / 2, y: ( pb.top ?? pb.y ) + pb.w * pb.pic.ar / 2 };
+      await pg.close();
+      await settle();
+      pg = await feature.openPageOf( feature.box.part, { bg: 'plain' } );
+      await settle();
+      await until( () => !! ( pg.book && pg.book.leaf.prev && pg.book.leaf.prev.ready && pg.book.go && pg.book.go.prev && pg.book.go.prev.page === first ), 6000 );
+      const L = pg.book && pg.book.leaf.prev;
+      let chosen = false, opened = null;
+      if ( okPic && spot && L && L.ready ) {
+        // the spot on the page above in this page's sheet units (above its top: y < 0)
+        const v = pg.ink.getView(), top = v.oy - L.join - L.h;
+        const ay = top + spot.y * L.s, ax = ( pg.area.clientWidth - L.w ) / 2 + spot.x * L.s;
+        pg.leafTap( ( ax - v.ox ) / v.scale, ( ay - v.oy ) / v.scale );
+        await until( () => !! ( openPage() && openPage().page.id === first && openPage().picSel ), 6000 );
+        opened = openPage() && openPage().page.id;
+        chosen = !! ( openPage() && openPage().picSel );
+      }
+      test( 'a tap on a 3D picture of the page above (shown as the book\'s picture) opens that page and chooses the picture', ! okPic || ( opened === first && chosen ), { okPic: !! okPic, leaf: !! ( L && L.ready ), opened: opened === first, chosen } );
+      if ( openPage() ) await openPage().close();
+      await settle();
+      for ( const h of notes.list().pages ) if ( ! h.deleted ) await notes.deletePage( h.id );
+      await settle();
     }
     // ---- a write that fails: the line, nothing lost ----
     const st = notes.status();
