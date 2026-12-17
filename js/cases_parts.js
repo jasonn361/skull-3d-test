@@ -55,6 +55,14 @@ const WANT = {
     notDrawn: [], loose: null, taps: [ 'rib_6_r', 'sternum_body', 'cartilage.costal_3_l' ],
     chips: {},
   },
+  // the pelvis view (2026-12-17): one region (with the bony pelvis card): the two hip bones (both real), the sacrum and coccyx
+  pelvis: {
+    parts: 4, top: [ 'pelvis' ], counts: { pelvis: '4', hip_bones: '2', sacrum_coccyx: '2' },
+    hide: { part: 'coccyx', group: 'sacrum_coccyx', count: '1/2' },
+    notDrawn: [], loose: null, taps: [ 'hip_bone_r', 'sacrum', 'coccyx' ],
+    openMin: 2, eyesBack: 3, // after a search is cleared the region is open again: its eye and its two groups'
+    chips: {},
+  },
   // the trunk view (brief 64): the spine's two regions, then the ribcage's, each as in its own section
   trunk_view: {
     parts: 73, top: [ 'vertebrae', 'sacrum_coccyx', 'thoracic_cage' ],
@@ -101,7 +109,8 @@ export async function runPartsCases( app, { check, stage, out } ) {
     {
       const good = checkTree( raw, manifest );
       const text = J( raw ), first = ui.rows.get( ids[ 0 ] ).node, second = ui.rows.get( ids[ 1 ] ).node;
-      const rawId = ( node ) => { const hit = text.match( new RegExp( '"(' + node.id.replace( /_[rl]$/, '(?:_[rl])?' ) + ')"' ) ); return hit && hit[ 1 ]; };
+      // (a model with both sides of a bone, the pelvis, names each side in the file)
+      const rawId = ( node ) => { if ( text.includes( '"' + node.id + '"' ) ) return node.id; const hit = text.match( new RegExp( '"(' + node.id.replace( /_[rl]$/, '(?:_[rl])?' ) + ')"' ) ); return hit && hit[ 1 ]; };
       const a = rawId( first ), b = rawId( second );
       const unknown = JSON.parse( text.replace( '"' + a + '"', '"nope"' ) );
       const repeated = JSON.parse( text.replace( '"' + b + '"', '"' + a + '"' ) );
@@ -386,6 +395,14 @@ export async function runPartsCases( app, { check, stage, out } ) {
         f.search = { placeholders, t8: res.t8, kiem: res.kiem, six: res.six };
         ok = ok && J( res.t8 ) === J( [ 'vertebra_t8' ] ) && J( res.kiem ) === J( [ 'xiphoid_process' ] )
           && same( res.six, [ 'vertebra_c6', 'vertebra_t6', 'rib_6_r', 'rib_6_l', 'cartilage.costal_6_r', 'cartilage.costal_6_l' ] );
+      } else if ( section.id === 'pelvis' ) {
+        // the pelvis view: a name without tone marks finds both hip bones; an English name; the coccyx
+        q( 'chau', 'xuong chau' );
+        q( 'sacrum', 'sacrum' );
+        q( 'cut', 'xuong cut' );
+        f.search = { placeholders, chau: res.chau, sacrum: res.sacrum, cut: res.cut };
+        ok = ok && same( res.chau, [ 'hip_bone_r', 'hip_bone_l' ] ) && res.sacrum.includes( 'sacrum' ) && res.sacrum.every( ( id ) => [ 'sacrum', 'coccyx' ].includes( id ) )
+          && res.cut.includes( 'coccyx' ) && res.cut.every( ( id ) => [ 'sacrum', 'coccyx' ].includes( id ) ); // (the sacrum may come too: its search words name the coccyx)
       } else if ( section.id === 'thorax' ) {
         // the ribcage (brief 62): a name without tone marks, an English name, a number on the chips (both sides)
         q( 'kiem', 'mom mui kiem' );

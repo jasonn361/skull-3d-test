@@ -1,0 +1,1 @@
+{"views": [[0.0, 0.25, 1.0]], "midline": {"axis": "x", "at": 0}, "groups": [], "units": [], "rules": {"aside": 1, "seeGapMin": 0.012, "even": 1, "clear": 1, "gapK": 0.6, "gapMin": 0.012, "gapMax": 0.035, "railK": 1.5, "railMin": 0.03, "railMax": 0.1, "railShort": 0.01}}

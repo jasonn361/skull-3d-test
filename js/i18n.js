@@ -69,6 +69,8 @@ const SECTION_TEXT = {
   ghost_neighbours: {"vi": "Xương lân cận", "en": "Neighbouring bones"},
   // brief 62 (the ribcage goes live, 2026-12-16): the vi text is a draft for the Vietnamese reader (brief 13)
   section_thorax: {"vi": "Lồng ngực", "en": "Thorax"},
+  // the pelvis view (2026-12-17, tools/pelvis): the vi text is a draft for the Vietnamese reader (brief 13)
+  section_pelvis: {"vi": "Khung chậu", "en": "Pelvis"},
   // brief 64 (the trunk view: the spine and the ribcage together): the vi text is a draft for the Vietnamese reader (brief 13)
   section_trunk_view: {"vi": "Thân mình (cột sống + lồng ngực)", "en": "Trunk (spine + ribcage)"},
   // its short name on the title button (the long one does not fit there on an iPad held upright)

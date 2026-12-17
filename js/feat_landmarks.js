@@ -4,6 +4,7 @@ import { $, notice } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
+import { installTwins } from './twins.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { readJson, besideAll } from './joined.js';
 
@@ -133,6 +134,8 @@ class LandmarkFeature {
       const setDisplay = this.regions.setDisplay.bind( this.regions );
       this.regions.setDisplay = ( display ) => { setDisplay( display ); this.curves.setDisplay( display ); };
     }
+    // one item across several bones (card.whole: the pelvis's brim, inlet, joints): its pieces on the other bones too
+    this.twins = installTwins( this );
     this.flash = false;
   }
 
