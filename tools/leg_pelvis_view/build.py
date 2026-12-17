@@ -23,6 +23,12 @@ os.makedirs(os.path.join(ROOT, 'content', ID), exist_ok=True)
 with open(os.path.join(ROOT, 'content', ID, 'tree.json'), 'w', encoding='utf-8') as f:
     json.dump(tree, f, ensure_ascii=False, indent=1)
 
+# the combined view reads each member's typical-area patches (the leg's nutrient foramina): the pelvis has none, so
+# an empty file stands there (no failed request on the page)
+with open(os.path.join(ROOT, 'models/pelvis/typical_area_patches.json'), 'w', encoding='utf-8') as f:
+    json.dump({'version': 1, 'section': 'pelvis', 'rings': 4, 'segs': 32,
+               'about': 'none in the pelvis view; read by the combined view (tools/leg_pelvis_view/build.py)', 'marks': {}}, f, separators=(',', ':'))
+
 ghost = os.path.join(ROOT, 'models', ID, ID + '_ghost.glb')
 p = os.path.join(ROOT, 'index.html')
 s = open(p, encoding='utf-8').read()
