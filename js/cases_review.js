@@ -346,18 +346,12 @@ export async function runCases( app, { check, stage, out } ) {
     try { indexedDB.deleteDatabase( name2 ); } catch ( e ) { /* gone */ }
   }
 
-  // ---- the Questions tab and the Display menu ----
-  stage( 'review: the Questions tab' );
+  // ---- no Questions tab on the card (his word 2026-12-16), and the Display menu ----
+  stage( 'review: no Questions tab on the card' );
   const part = [ ...app.viewer.parts.keys() ].find( ( id ) => ofBone( id, RV.bone ) );
   app.pickFromList( part );
-  await until( () => document.getElementById( 'card-tab-questions' ) && vis( document.getElementById( 'card-tab-questions' ) ) );
-  app.sectionCard.showTab( 'questions' );
-  const tabPanel = document.getElementById( 'card-panel-questions' );
-  await until( () => tabPanel.querySelector( '.rv-q' ) );
-  check( 'review: the ' + RV.bone + '\'s Questions tab shows its first question with a count', !! tabPanel.querySelector( '.rv-q' ) && /^1 \/ \d+$/.test( tabPanel.querySelector( '.rv-count' )?.textContent || '' ) );
-  app.sectionCard.showTab( 'overview' );
-  await wait( 0 );
-  check( 'review: leaving the tab gives the landmark names back', ! document.body.classList.contains( 'rv-hide-names' ) );
+  await until( () => vis( document.getElementById( 'card' ) ) );
+  check( 'review: the ' + RV.bone + '\'s card has no Questions tab (questions are asked in the Review panel)', ! document.getElementById( 'card-tab-questions' ) && ! document.getElementById( 'card-panel-questions' ) );
   const menu = document.getElementById( 'display-menu' );
   app.menu.open?.();
   await wait( 50 );
@@ -606,13 +600,17 @@ async function namedHighlight( app, f, { check, stage, out } ) {
     let i = 0;
     while ( seq.current() && ! ( seq.current().kind === 'name_it' && seq.current().item === q.item ) && i < 600 ) { seq.next(); i ++; }
     if ( ! seq.current() ) { notHighlighted.push( q.item + ' (not in tab)' ); continue; }
-    // as the card's Questions tab shows it: the bone selected, its sequence held, the tab drawn
-    if ( v.selected !== entry.part ) { app.pickFromList( entry.part ); await until( () => v.selected === entry.part && ! v.tween, 3000 ); }
-    f.tabCard = f.engine.items.get( q.item ).part; f.tabSeq = seq; f.seq = seq;
-    f.drawTab( f.tabPanel );
+    // as the Review panel asks it: its sequence held, the question shown
+    if ( ! f.open ) f.openPanel();
+    f.seq = seq;
+    f.showCurrent();
     await until( () => ! v.tween, 3000 );
     await until( () => lm.relationPaint && lm.relationPaint.review && lm.relationPaint.ids.includes( entry.id ) && ! v.tween, 3000 );
-    await wait( 60 );
+    // the panel's question flies to the landmark after the bone's own framing (up to 2 s later on a
+    // slow device): let both flights land before measuring
+    await settled( v );
+    await until( () => ! v.tween, 3000 );
+    await settled( v );
     n ++;
     const rp = lm.relationPaint;
     const cut = lm.regions.overlay && lm.regions.overlay.part === entry.part && lm.regions.overlay.cuts.get( entry.id );
@@ -626,6 +624,7 @@ async function namedHighlight( app, f, { check, stage, out } ) {
       }
     }
   }
+  if ( f.open ) { f.seq = null; f.close(); }
   out.nameHighlight = { asked: asked.length, shownChecked: n, noEntry, noRegion, notHighlighted, offscreen };
   check( 'name it: every landmark asked by name has its region painted on the model, framed on screen',
     ( asked.length > 0 || RV.lmNamed === false ) && ! noEntry.length && ! noRegion.length && ! notHighlighted.length && ! offscreen.length, JSON.stringify( out.nameHighlight ).slice( 0, 700 ) );
@@ -717,36 +716,6 @@ async function pass4( app, f, original, { check, stage, out } ) {
     check( 'review pass 4: after closing: the camera back where it was',
       v.controls.target.distanceTo( before.target ) < 0.01 && v.camera.position.distanceTo( before.pos ) < 0.02,
       [ v.controls.target.distanceTo( before.target ), v.camera.position.distanceTo( before.pos ) ] );
-    // the card's Questions tab: a "tap it" landmark is not painted, the names are hidden, a tap waits
-    stage( 'review pass 4: tap it in the Questions tab' );
-    app.pickFromList( f.modelPart( RV.bone ) );
-    await until( () => document.getElementById( 'card-tab-questions' ) && vis( document.getElementById( 'card-tab-questions' ) ) );
-    app.sectionCard.showTab( 'questions' );
-    await until( () => f.tabPanel && f.tabPanel.querySelector( '.rv-q' ) );
-    const ts = f.runner.tab( RV.bone );
-    let k = 0;
-    while ( ts.current() && ! ( ts.current().kind === 'point_it' && ts.current().item === RV.lm ) && k < 400 ) { ts.next(); k ++; }
-    if ( ts.current() ) {
-      f.tabSeq = ts;
-      f.drawTab( f.tabPanel );
-      await wait( 100 );
-      const paint = app.landmarks.relationPaint;
-      check( 'review pass 4: tap it in the Questions tab: nothing painted, names hidden, a tap waits',
-        ! ( paint && paint.review ) && document.body.classList.contains( 'rv-hide-names' ) && typeof app.landmarks.tapClaim === 'function',
-        JSON.stringify( { paint: paint && paint.ids, hide: document.body.classList.contains( 'rv-hide-names' ), claim: typeof app.landmarks.tapClaim } ) );
-      app.sectionCard.showTab( 'overview' );
-      await wait( 100 );
-      check( 'review pass 4: leaving the tab releases the tap and gives the names back', ! app.landmarks.tapClaim && ! document.body.classList.contains( 'rv-hide-names' ) );
-      // closing the card (nothing selected) with a tap question waiting releases it too
-      app.sectionCard.showTab( 'questions' );
-      f.tabSeq = ts;
-      f.drawTab( f.tabPanel );
-      await wait( 100 );
-      const held = typeof app.landmarks.tapClaim === 'function';
-      v.select( null );
-      await wait( 100 );
-      check( 'review pass 4: closing the card with a tap question waiting releases the tap and gives the names back', held && ! app.landmarks.tapClaim && ! document.body.classList.contains( 'rv-hide-names' ) );
-    } else check( 'review pass 4: the ' + RV.bone + ' tab has a tap question on ' + RV.lmWords, false );
   } finally {
     if ( f.open ) f.close();
     v.setPartsHidden( [ hide ], false );
@@ -899,48 +868,28 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     await wait( 60 );
     check( 'dash back: and Back lands on the dashboard', !! f.body.querySelector( '.dash' ) );
 
-    // ---- the card and the panel: the one used last is in front ----
-    stage( 'review: the card and the panel take turns in front (brief 63)' );
+    // ---- a part tapped with the panel open (his word 2026-12-16): no card; it becomes the target
+    // of the part tests; its card opens when the panel closes ----
+    stage( 'review: a tapped part becomes the part tests\' target; its card opens on close' );
     const parts = [ ...app.viewer.parts.keys() ];
     const pA = parts.find( ( id ) => ofBone( id, RV.sel ) ), pB = parts.find( ( id ) => ofBone( id, RV.bone ) );
     f.userAt = -1e9;
+    f.saved.focus = null;
     f.renderStart();
-    const dashScroll = ( f.body.scrollTop = 120, f.body.scrollTop );
     await herPick( app, pA );
-    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
+    await wait( 60 );
     const s1 = inFront( f );
-    const cr = document.getElementById( 'card' ).getBoundingClientRect(), ar = document.getElementById( 'app' ).getBoundingClientRect();
-    await wait( 400 );
-    const ins = app.viewer.insets;
-    const insetOk = wide ? Math.abs( ins.right - ( ar.right - cr.left ) ) < 40 : Math.abs( ins.bottom - ( ar.bottom - cr.top + 6 ) ) < 40;
-    res.front1 = { s1, ins: { right: Math.round( ins.right ), bottom: Math.round( ins.bottom ) }, card: { left: Math.round( cr.left ), top: Math.round( cr.top ) } };
-    check( 'front: a part she picks with the panel open shows its card in front, the panel kept behind', s1.card && ! s1.panel && f.open && app.viewer.selected === pA && vis( document.getElementById( 'card-back-review' ) ), JSON.stringify( res.front1 ) );
-    check( 'front: the model\'s free area follows the card in front', insetOk, JSON.stringify( res.front1 ) );
-    click( document.getElementById( 'card-back-review' ) );
-    await wait( 60 );
-    const s2 = inFront( f );
-    check( 'front: one tap on the card\'s pill brings the review back as it was (same page, same place)', s2.panel && ! s2.card && !! f.body.querySelector( '.dash' ) && f.body.scrollTop === dashScroll && f.button.getAttribute( 'aria-expanded' ) === 'true', JSON.stringify( { s2, top: f.body.scrollTop, dashScroll } ) );
-    // the Review button does the same (it no longer closes the panel while the card is in front)
+    res.target1 = { s1, focus: f.saved.focus, pick: document.getElementById( 'part-pick' )?.value };
+    check( 'target: a part she picks with the panel open opens no card; the panel stays in front', s1.panel && ! s1.card && ! document.body.classList.contains( 'rv-card-front' ) && f.open, JSON.stringify( res.target1 ) );
+    const focusA = f.saved.focus;
+    check( 'target: it becomes the Practice target (the picker shows it, the part tools are on)', /^bone:/.test( focusA || '' ) && document.getElementById( 'part-pick' )?.value === focusA && ! document.getElementById( 'part-study' )?.disabled && ! document.getElementById( 'part-test' )?.disabled, JSON.stringify( res.target1 ) );
     await herPick( app, pB );
-    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
-    click( f.button );
     await wait( 60 );
-    check( 'front: with the card in front the Review button brings the panel back (it does not close it)', f.open && inFront( f ).panel && ! inFront( f ).card );
-    // the card closed while in front: the panel comes back
-    await herPick( app, pA );
-    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
-    app.viewer.select( null );
-    await wait( 60 );
-    check( 'front: closing the card in front brings the panel back', f.open && inFront( f ).panel && ! document.body.classList.contains( 'rv-card-front' ) );
-    // the part the review itself shows (already selected) picked by her: its card comes in front too
-    f.showItem( RV.bone );
-    await wait( 60 );
-    const shownSel = app.viewer.selected;
-    const ownFront = document.body.classList.contains( 'rv-card-front' );
-    await herPick( app, shownSel );
-    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
-    check( 'front: picking the part the review already shows brings its card in front (and the review\'s own showing did not)', !! shownSel && ! ownFront && inFront( f ).card && ! inFront( f ).panel, JSON.stringify( { shownSel, ownFront } ) );
-    click( document.getElementById( 'card-back-review' ) );
+    check( 'target: another part picked replaces the target', /^bone:/.test( f.saved.focus || '' ) && f.saved.focus !== focusA && document.getElementById( 'part-pick' )?.value === f.saved.focus && inFront( f ).panel && ! inFront( f ).card, f.saved.focus );
+    f.close();
+    await until( () => vis( document.getElementById( 'card' ) ), 2000 );
+    check( 'target: closing the panel opens the card of the part picked last', ! f.open && app.viewer.selected === pB && vis( document.getElementById( 'card' ) ) && getComputedStyle( document.getElementById( 'card' ) ).visibility !== 'hidden', app.viewer.selected );
+    f.openPanel();
     await wait( 60 );
     // the review's own selections (a question's part) never bring the card in front
     f.userAt = -1e9;
@@ -948,21 +897,26 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     await wait( 30 );
     await answerAll( f, 6 );
     check( 'front: the review\'s own selections keep the panel in front', ! document.body.classList.contains( 'rv-card-front' ) && inFront( f ).panel );
-    // during a timed mock exam: the card in front, the clock still running and shown on its pill;
-    // back, the same question waits
+    // during a timed mock exam: a part she picks opens no card (his word 2026-12-16, "block them"):
+    // the panel stays in front with a short notice in her language, the clock runs on, the same
+    // question waits; after Hand in, cards open again
     f.backToDash();
     click( document.getElementById( 'exam-start' ) );
     await until( () => f.exam && f.seq && f.seq.current(), 3000 );
-    const qBefore = f.seq.current().index;
-    const exBefore = { exam: !! f.exam, src: f.seq && f.seq.src, sel: app.viewer.selected, front: document.body.classList.contains( 'rv-card-front' ) };
+    const qBefore = f.seq.current().index, selBefore = app.viewer.selected;
     await herPick( app, pB );
-    await until( () => document.body.classList.contains( 'rv-card-front' ), 2000 );
-    const pill = document.getElementById( 'card-back-review' );
-    res.examPill = { pill: pill && pill.textContent, exBefore, exam: !! f.exam, src: f.seq && f.seq.src, sel: app.viewer.selected };
-    check( 'front: during a timed test the card comes in front, the clock runs on and shows on the card\'s pill', inFront( f ).card && !! f.exam && f.exam.timer && /\d+:\d\d/.test( pill?.textContent || '' ), JSON.stringify( res.examPill ) );
-    click( f.button );
+    await until( () => !! document.getElementById( 'exam-no-card' ), 2000 );
     await wait( 60 );
-    check( 'front: back to the test, the same question waits, unanswered', inFront( f ).panel && !! f.exam && f.seq.current().index === qBefore && !! document.querySelector( '#review-panel .rv-q' ) && ! document.querySelector( '#review-panel .rv-verdict' ) );
+    const note = document.getElementById( 'exam-no-card' );
+    res.examBlock = { front: document.body.classList.contains( 'rv-card-front' ), note: note && note.textContent, exam: !! f.exam, timer: !! ( f.exam && f.exam.timer ) };
+    check( 'exam: a part picked during a timed test opens no card; the panel stays in front with a notice', ! document.body.classList.contains( 'rv-card-front' ) && inFront( f ).panel && ! inFront( f ).card && !! note && note.textContent === t( 'exam_no_card' ), JSON.stringify( res.examBlock ) );
+    check( 'exam: the model is locked (no pick from the list, parts list put away)', document.body.classList.contains( 'rv-locked' ) && app.viewer.selected === selBefore && getComputedStyle( document.getElementById( 'parts-tab' ) ).visibility === 'hidden' );
+    check( 'exam: the clock runs on and the same question waits, unanswered', !! f.exam && f.exam.timer && f.seq.current().index === qBefore && !! document.querySelector( '#review-panel .rv-q' ) && ! document.querySelector( '#review-panel .rv-verdict' ) );
+    f.finishExam( false );
+    await wait( 30 );
+    await herPick( app, pA );
+    await wait( 60 );
+    check( 'exam: on the result page (handed in) the lock is off: a picked part becomes the target, no card', ! document.body.classList.contains( 'rv-locked' ) && f.saved.focus === focusA && inFront( f ).panel && ! inFront( f ).card && !! document.getElementById( 'exam-result' ) );
     f.finishExam( false );
     await wait( 30 );
     f.close();
