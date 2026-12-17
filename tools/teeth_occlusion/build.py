@@ -11,6 +11,7 @@ again after merging main, then python3 tools/skull_questions/build.py.
     python3 tools/teeth_occlusion/build.py
 """
 import json, os, sys
+sys.dont_write_bytecode = True  # (no __pycache__ in the repository)
 import numpy as np
 import trimesh
 
