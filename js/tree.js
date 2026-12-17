@@ -65,6 +65,12 @@ export function checkTree( data, manifest ) {
       if ( ! str( n.id ) || ! /^[\w-]+$/.test( n.id ) || ids.has( n.id ) || ! named( n ) ) throw new Error( 'id' );
       ids.add( n.id );
       const out = { kind: n.kind, id: n.id, names: { vi: n.label.vi, en: n.label.en }, card: opt( n.card ), tip: opt( n.tip ), num: opt( n.num ), find: words( n ) };
+      // more cards of the region or group that are about no single part (the teeth's numbering and occlusion
+      // cards): one more link each in its intro
+      if ( n.extra_cards !== undefined ) {
+        if ( ! Array.isArray( n.extra_cards ) || ! n.extra_cards.every( str ) ) throw new Error( 'extra_cards' );
+        out.extra = n.extra_cards.slice();
+      }
       const below = n.kind === 'group' && out.card ? out.card : card;
       out.children = n.children.map( ( c ) => node( c, n.kind, n.kind === 'group' ? depth + 1 : 0, below ) );
       if ( n.kind === 'region' ) {
@@ -127,6 +133,7 @@ export class PartsTree {
   _rowsOf( node ) {
     let kids = node.children;
     const cards = node.card ? [ { id: node.card, names: node.names } ] : [];
+    for ( const id of node.extra || [] ) cards.push( { id, names: null, extra: true } );
     const hidden = [];
     if ( node.kind === 'region' && kids.length === 1 ) kids = kids[ 0 ].children;
     while ( kids.length === 1 && kids[ 0 ].kind === 'group' ) {
@@ -225,7 +232,7 @@ export class PartsTree {
       const b = el( 'button', 'lk' );
       b.type = 'button';
       b.dataset.card = card.id;
-      b.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onCard?.( card.id, card.names ); } );
+      b.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onCard?.( card.id, card.names || this.o.content?.()?.cards.get( card.id )?.names ); } );
       links.append( b );
       return { b, card };
     } );
@@ -240,11 +247,14 @@ export class PartsTree {
       const has = !! content?.cards.has( card.id );
       b.hidden = ! has;
       any = any || has;
-      const label = fill( t( 'card_link' ), { name: nameOf( card.names ) } );
+      const own = card.names || content?.cards.get( card.id )?.names;
+      let name = nameOf( own );
+      if ( card.extra ) name = name.charAt( 0 ).toUpperCase() + name.slice( 1 );
+      const label = fill( t( 'card_link' ), { name } );
       if ( b.textContent !== label ) b.textContent = label;
     }
     for ( const card of cards ) {
-      if ( text ) break;
+      if ( text || card.extra ) break;
       const first = content?.sentences( content.cards.get( card.id ), 'core' )[ 0 ];
       if ( first ) text = nameOf( first );
     }
