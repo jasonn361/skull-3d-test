@@ -28,6 +28,8 @@ import { shared } from './cel-material.js';
 
 export const HULL_LAYER = 1; // the hull outlines: drawn only while the ink pass is off
 export const ID_LAYER = 2;   // the parts' surfaces, for the off-screen picture
+// the bend (groove, ridge) from which a tooth's surface takes an on-screen crease line
+const TOOTH_CREASE = [ 0.3, 0.8 ];
 
 const ID_VERT = /* glsl */`
 varying float vZ;
@@ -236,8 +238,8 @@ export class EdgeInk {
         uReach: { value: 2.3 },
         uThin: { value: 0.25 },
         uCreaseR: { value: 5 },
-        uGroove: { value: new THREE.Vector2( 99, 0.3 ) },   // bones: off, the model facets drew stray strokes
-        uRidge: { value: new THREE.Vector2( 99, 0.8 ) },
+        uGroove: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 0 ] ) },   // bones: off, the model facets drew stray strokes
+        uRidge: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 1 ] ) },
         uCreaseMm: { value: new THREE.Vector2( 3, 1.3 ) },
         uCrease: { value: 0.9 },
         uFine: { value: 0.12 },
@@ -311,6 +313,11 @@ export class EdgeInk {
     u.uTanPx.value = 2 / ( cam.projectionMatrix.elements[ 5 ] * h );
     const px = r.getPixelRatio(), d = cam.position.distanceTo( v.controls.target );
     u.uReach.value = Math.min( this.R, Math.max( this.minR, this.maxMm * 0.001 / ( d * u.uTanPx.value * px ) ) );
+    // the teeth's on-screen creases only on the detailed level (2026-12-17): on a light tooth its
+    // facets drew stray strokes; there the teeth's lines are the detailed teeth's, baked (inner-lines.js)
+    const fineTeeth = v.level === 'full' || ! v.section.bakedLinesUrl;
+    u.uGroove.value.y = fineTeeth ? TOOTH_CREASE[ 0 ] : 99;
+    u.uRidge.value.y = fineTeeth ? TOOTH_CREASE[ 1 ] : 99;
     cam.updateMatrixWorld();
     u.uProjInv.value.copy( cam.projectionMatrixInverse );
     u.uCamWorld.value.copy( cam.matrixWorld );

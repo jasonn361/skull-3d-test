@@ -202,6 +202,8 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   if ( region.spread ) options.spreadUrl = `content/${ id }_spread.json`;
   if ( region.landmarks ) options.landmarksUrl = `models/${ id }/landmarks.json`;
   if ( region.named_lines ) options.namedLinesUrl = `models/${ id }/named_lines.json`;
+  // inner lines baked from the detailed model (tools/baked_lines/bake.py), the same on every level
+  if ( region.baked_lines ) options.bakedLinesUrl = `models/${ id }/baked_lines.json`;
   options.features = [ ...( region.features || [] ) ];
   options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
   options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
@@ -242,6 +244,8 @@ function joinedSection( region, regions ) {
   // its own parts tree where the members' trees would show a shared bone twice
   const lines = members.filter( ( s ) => s.namedLinesUrl ).map( ( s ) => s.namedLinesUrl );
   if ( lines.length ) options.namedLinesUrl = lines.length > 1 ? lines : lines[ 0 ];
+  const baked = members.filter( ( s ) => s.bakedLinesUrl ).map( ( s ) => s.bakedLinesUrl );
+  if ( baked.length ) options.bakedLinesUrl = baked.length > 1 ? baked : baked[ 0 ];
   const strings = members.find( ( s ) => s.modelStrings )?.modelStrings;
   if ( strings ) options.modelStrings = strings;
   if ( region.tree ) options.treeUrl = region.tree;

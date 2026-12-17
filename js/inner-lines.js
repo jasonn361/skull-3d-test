@@ -2,7 +2,11 @@
 // the edges of holes and of thin plates), next to the outline hull, which draws the outer edge.
 //
 // The lines are crease edges of the mesh itself: an edge shared by two triangles whose faces
-// turn by more than an angle (see CREASE_DEG). They are found once per detail level in memory
+// turn by more than an angle (see CREASE_DEG). Baked lines (2026-12-17, the owner's wish): where a
+// region has models/<region>/baked_lines.json (tools/baked_lines/bake.py), a part's lines are the
+// crease edges of its DETAILED model, found once, and every level draws those same lines, laid onto
+// its own surface (both ends moved to the nearest point of the part on screen): a light model then
+// draws no stray lines of its own, and the lines stay put when the level changes. Other parts' lines are found once per detail level in memory
 // (a few milliseconds per level, in small slices while nothing moves) and drawn for the whole
 // skull in ONE instanced draw call: one instance per edge, a quad a little over one CSS pixel
 // wide, built in the vertex shader, depth-tested against the surfaces, not writing depth.
@@ -230,6 +234,21 @@ export class InnerLines {
     this.namedMesh.matrixAutoUpdate = false;
     this.namedMesh.visible = false;
     viewer.root.add( this.namedMesh );
+    // baked lines: part id -> { n, a, b, n1, n2 } (the detailed model's crease edges)
+    this.baked = null;
+    const bakedUrl = viewer.section.bakedLinesUrl;
+    if ( bakedUrl ) readJson( bakedUrl ).then( ( d ) => {
+      if ( ! d || ! Array.isArray( d.parts ) ) return;
+      const out = new Map();
+      for ( const p of d.parts ) {
+        if ( ! this.slot.has( p.id ) || out.has( p.id ) || ! Array.isArray( p.edges ) ) continue;
+        const n = p.edges.length, a = new Float32Array( n * 3 ), b = new Float32Array( n * 3 ), n1 = new Float32Array( n * 3 ), n2 = new Float32Array( n * 3 );
+        p.edges.forEach( ( e, i ) => { a.set( e.slice( 0, 3 ), i * 3 ); b.set( e.slice( 3, 6 ), i * 3 ); n1.set( e.slice( 6, 9 ), i * 3 ); n2.set( e.slice( 9, 12 ), i * 3 ); } );
+        out.set( p.id, { n, a, b, n1, n2 } );
+      }
+      this.baked = out;
+      this.rebuild();
+    } ).catch( () => {} );
     const url = viewer.section.namedLinesUrl;
     if ( url ) readJson( url ).then( ( d ) => {   // (a region with members: the list of its members' files, joined)
       if ( ! d || ! Array.isArray( d.lines ) ) return;
@@ -256,7 +275,14 @@ export class InnerLines {
 
   _ready( level, src ) {
     const L = this.levels.get( level );
+    if ( L && L.raw && this._treesIn( level ) ) return false;
     return !! L && L.src.length === src.length && L.src.every( ( g, i ) => g === src[ i ] );
+  }
+
+  // every part with baked lines has its search tree on this level
+  _treesIn( level ) {
+    if ( ! this.baked ) return true;
+    return this._src( level ).every( ( g, i ) => ! g || ! this.baked.has( this.ids[ i ] ) || !! g.boundsTree );
   }
 
   // Find the lines of the level on screen (then of the other levels in memory) in small slices,
@@ -273,7 +299,7 @@ export class InnerLines {
       const names = [ v.level, ...( v.kept ? v.kept.keys() : [] ) ].filter( Boolean );
       const level = names.find( ( name ) => ! this._ready( name, this._src( name ) ) );
       if ( ! level ) return;
-      this._job = { level, src: this._src( level ), i: 0, found: [], ms: 0 };
+      this._job = { level, src: this._src( level ), i: 0, found: [], ms: 0, raw: false };
     }
     const job = this._job, t0 = performance.now();
     const [ deg, cos ] = [ this.deg, ( x ) => Math.cos( x * Math.PI / 180 ) ];
@@ -281,7 +307,12 @@ export class InnerLines {
       const g = job.src[ job.i ];
       if ( g && g.getAttribute( 'position' ) ) {
         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
-        job.found.push( [ job.i, findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+        // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
+        // draws its grooves too, as before; the baked ones are for the light levels)
+        const material = v.parts.get( this.ids[ job.i ] ).def.material;
+        const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && this.baked.get( this.ids[ job.i ] );
+        if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
+        job.found.push( [ job.i, baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
       }
       job.i ++;
     }
@@ -294,7 +325,7 @@ export class InnerLines {
     const t1 = performance.now();
     const geom = merge( job.found );
     this.levels.get( job.level )?.geom.dispose();
-    this.levels.set( job.level, { geom, src: job.src } );
+    this.levels.set( job.level, { geom, src: job.src, raw: job.raw } );
     const edges = geom.instanceCount;
     this.facts[ job.level ] = { edges, ms: Math.round( job.ms + performance.now() - t1 ), bytes: edges * BYTES_PER_EDGE };
     if ( job.level === v.level ) v.requestRender();
@@ -392,6 +423,8 @@ export class InnerLines {
       if ( v.level ) this._schedule( 0 );
       return;
     }
+    // baked lines laid before the search trees were there: laid again (the old ones stay meanwhile)
+    if ( L.raw && this._treesIn( v.level ) ) this._schedule( 0 );
     this.mesh.geometry = L.geom;
     const u = this.material.uniforms;
     let any = false;
@@ -410,6 +443,21 @@ export class InnerLines {
     this.mesh.visible = any;
     this.namedMesh.visible = any && namedOk;
   }
+}
+
+// A part's baked lines laid on a level's surface: each end moved to the nearest point of the part
+// (its search tree; without one yet, as baked). Ends further than 4 mm from it stay as baked.
+const _q = new THREE.Vector3(), _hit = { point: new THREE.Vector3(), distance: 0, faceIndex: - 1 };
+function layBaked( baked, g ) {
+  const tree = g.boundsTree;
+  if ( ! tree ) return baked;
+  const a = baked.a.slice(), b = baked.b.slice();
+  for ( const arr of [ a, b ] ) for ( let k = 0; k < baked.n; k ++ ) {
+    _q.fromArray( arr, k * 3 );
+    const h = tree.closestPointToPoint( _q, _hit );
+    if ( h && h.distance < 0.004 ) h.point.toArray( arr, k * 3 );
+  }
+  return { n: baked.n, a, b, n1: baked.n1, n2: baked.n2 };
 }
 
 // a, b: 12 bytes each; the two face normals: 3 bytes each; the part: 1 byte
