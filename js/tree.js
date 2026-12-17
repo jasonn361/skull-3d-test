@@ -327,11 +327,17 @@ export class PartsTree {
     return words.every( ( word ) => hay.includes( word ) );
   }
 
+  // While searching, an item over several bones (child.whole: its card id) is listed once: under the
+  // first bone in the tree that carries it, not under every bone (a curve of the spine lies on 12).
+  _firstOfWhole( child, id ) {
+    return ! child.whole || this.wholeHome?.get( child.whole ) === id;
+  }
+
   _refreshBranch( branch ) {
     const { children, row, toggle, id, node, rows, lv } = branch;
     const words = this.filter ? this.filter.split( ' ' ) : [];
     const available = rows.filter( ( child ) => child.visible?.() !== false );
-    const shown = words.length ? available.filter( ( child ) => this._childMatches( child, words ) ) : available;
+    const shown = words.length ? available.filter( ( child ) => this._childMatches( child, words ) && this._firstOfWhole( child, id ) ) : available;
     const open = ! row.hidden && !! shown.length && this.isOpen( id );
     children.hidden = ! open;
     // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
@@ -559,9 +565,16 @@ export class PartsTree {
     const matched = new Set();
     for ( const g of this.groups.values() ) if ( g.node.kind !== 'layer' && groupMatch( g ) ) matched.add( g );
     const underMatch = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) ) return true; return false; };
+    // the first bone (tree order) of each matching item over several bones: the one row that lists it
+    this.wholeHome = new Map();
+    for ( const [ id ] of this.rows ) {
+      for ( const child of this.branches.get( id )?.rows || [] ) {
+        if ( child.whole && ! this.wholeHome.has( child.whole ) && child.visible?.() !== false && this._childMatches( child, words ) ) this.wholeHome.set( child.whole, id );
+      }
+    }
     for ( const [ id, r ] of this.rows ) {
       const branch = this.branches.get( id );
-      const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child, words ) );
+      const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child, words ) && this._firstOfWhole( child, id ) );
       const show = partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch;
       r.el.hidden = ! show;
       if ( show ) { count ++; for ( let g = r.parent; g; g = g.parent ) vis.add( g ); }

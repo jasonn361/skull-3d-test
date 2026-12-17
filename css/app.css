@@ -157,6 +157,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 @media (hover: hover) { .menu-link:hover { background: var(--hover); text-decoration: underline; } }
 .menu-link:focus { outline: none; }
 .menu-link:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+#menu-version { margin: 4px 10px 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 #display-menu .menu-row:last-of-type { padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 
 /* ---- name card: the whole right side (wide), a sheet at the bottom (upright); placed on its own ---- */

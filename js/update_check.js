@@ -3,7 +3,7 @@
 //   minutes while the page is visible, and when it comes back to the front (visibilitychange,
 //   focus), index.html is fetched again with no cache and its meta is read. No service worker is
 //   used (there is none), so this works the same in a tab and from the Home Screen icon.
-// - Newer version (the numbers of "YYYY-MM-DD.N" compared): a small banner with "Reload". It
+// - Newer version (MAJOR.MINOR.PATCH compared; see parseVersion): a small banner with "Reload". It
 //   never reloads by itself. While she draws (a note page is open) or a review / exam is open,
 //   the banner waits and shows when that ends.
 // - "Reload" first makes sure her notes are saved (the notes feature's holdsUnsaved, which tries
@@ -28,28 +28,38 @@ html.np-open #update-banner { display: none; }
 @media (forced-colors: active) { #update-banner, #update-banner button { border: 1px solid ButtonText; } }
 `;
 
-// "2026-12-08.73" -> [ 2026, 12, 8, 73 ]; null when it is not that shape
+// Versions (2026-12-17, his ask "Lets do versioning please"): releases are numbered MAJOR.MINOR.PATCH
+// from 9.0.0 on (see VERSIONING.md, bumped with tools/bump_version.mjs). The page names it in
+// <meta name="app-version">. Builds before 9.0.0 were stamped "YYYY-MM-DD.N" in <meta name="skull-version">;
+// that meta is still written (a stamp derived from the version, always newer than every old one) so an
+// iPad still running an old build sees the new one as newer and takes it.
+// "9.1.2" or "v9.1.2" -> [ 1, 9, 1, 2 ]; "2026-12-08.73" -> [ 0, 2026, 12, 8, 73 ]; null when neither
 export function parseVersion( v ) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/.exec( String( v || '' ).trim() );
-  return m ? m.slice( 1 ).map( Number ) : null;
+  const s = String( v || '' ).trim();
+  let m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec( s );
+  if ( m ) return [ 1, ...m.slice( 1 ).map( Number ) ];
+  m = /^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/.exec( s );
+  return m ? [ 0, ...m.slice( 1 ).map( Number ) ] : null;
 }
-// whether `live` is newer than `mine` (false when either is not a version)
+// whether `live` is newer than `mine` (false when either is not a version); any MAJOR.MINOR.PATCH is
+// newer than any old date stamp
 export function isNewer( live, mine ) {
   const a = parseVersion( live ), b = parseVersion( mine );
   if ( ! a || ! b ) return false;
-  for ( let i = 0; i < 4; i ++ ) if ( a[ i ] !== b[ i ] ) return a[ i ] > b[ i ];
+  for ( let i = 0; i < Math.max( a.length, b.length ); i ++ ) if ( ( a[ i ] ?? 0 ) !== ( b[ i ] ?? 0 ) ) return ( a[ i ] ?? 0 ) > ( b[ i ] ?? 0 );
   return false;
 }
-// the version a page's text names (null when none)
+// the version a page's text names (null when none): app-version first, the old skull-version stamp else
 export function versionOf( html ) {
-  const m = /<meta\s+name="skull-version"\s+content="([^"]*)"/.exec( String( html || '' ) );
+  const s = String( html || '' );
+  const m = /<meta\s+name="app-version"\s+content="([^"]*)"/.exec( s ) || /<meta\s+name="skull-version"\s+content="([^"]*)"/.exec( s );
   return m ? m[ 1 ] : null;
 }
 
 // env: { win, current, url, every, auto, busy() } ; returns { check(), banner, state() }
 export function startUpdateCheck( { win = window, current, url, every = EVERY_MS, auto = true, busy } = {} ) {
   const doc = win.document;
-  const mine = current || versionOf( doc.head.innerHTML ) || doc.querySelector( 'meta[name="skull-version"]' )?.content || '';
+  const mine = current || versionOf( doc.head.innerHTML ) || doc.querySelector( 'meta[name="app-version"]' )?.content || doc.querySelector( 'meta[name="skull-version"]' )?.content || '';
   const st = { live: null, dismissed: null, shown: false, held: false, checking: false };
   if ( ! doc.getElementById( 'update-banner-css' ) ) {
     const style = doc.createElement( 'style' );

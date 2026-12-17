@@ -393,6 +393,8 @@ const SECTION_TEXT = {
   // the new-version banner (2026-12-15, his ask): the vi texts are drafts for the Vietnamese reader (brief 13)
   update_new: {"vi": "Có phiên bản mới", "en": "A new version is available"},
   update_reload: {"vi": "Tải lại", "en": "Reload"},
+  // the release number at the foot of the Display menu (2026-12-17, "Lets do versioning please")
+  app_version: {"vi": "Phiên bản {v}", "en": "Version {v}"},
   // the install tip with pictures (2026-12-15, his ask): the vi text is a draft for the Vietnamese reader (brief 13)
   // itip_title, guide_recommend: vi is a DRAFT for brief 13 (owner ask 2026-12-16: recommend the Home Screen app so notes are not lost)
   itip_title: {"vi": "Nên cài ứng dụng vào Màn hình chính để không bị mất ghi chú:", "en": "Recommended: add the app to your Home Screen so you don’t lose your notes:"},
