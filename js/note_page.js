@@ -1901,7 +1901,10 @@ class NotePage {
     if ( ! v || typeof v.setFocus !== 'function' ) return;
     v.setFocus( ! off && this.split && ! this.closed && ! this.offModel ? this.partIds : null );
   }
-  canSplit() { return window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.05; }
+  // side by side when wide; 2026-12-17 (his ask: the part's card beside the notes upright too) one over the
+  // other on a tall screen (the iPad upright): the 3D view and its card above, the page below
+  canSplit() { return ( window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.05 ) || this.splitTall(); }
+  splitTall() { return window.innerWidth >= 700 && window.innerHeight >= 900 && window.innerHeight >= window.innerWidth * 1.05; }
   startModel() {
     if ( this.closed ) return;
     // 2026-12-17 (his ask): the model in notes is the page's part alone; another part is not chosen
@@ -1921,12 +1924,17 @@ class NotePage {
     if ( ! keep ) keySet( SPLIT_KEY, on );
     on = !! on && this.canSplit() && ! this.closed && ! this.full;
     if ( this.b && this.b.split ) this.b.split.setAttribute( 'aria-pressed', String( on ) );
-    if ( !! this.split === on ) { this.syncModes(); this.laterMini( 0 ); return; }
+    if ( !! this.split === on ) {
+      if ( on && document.documentElement.classList.contains( 'np-split-v' ) !== this.splitTall() ) { document.documentElement.classList.toggle( 'np-split-v', this.splitTall() ); this.app.sectionCard?.onLayout?.(); this.app.viewer.resize(); }
+      this.syncModes(); this.laterMini( 0 ); return;
+    }
     this.closeMini();
     this.closePopup();
     this.split = on;
     this.focusSplit();
     document.documentElement.classList.toggle( 'np-split', on );
+    document.documentElement.classList.toggle( 'np-split-v', on && this.splitTall() );
+    this.app.sectionCard?.onLayout?.();
     if ( on ) document.body.append( this.root ); else $( 'app' ).append( this.root );
     this.modal( ! on ); // split: the 3D view and its card take taps too
     $( 'view' ).hidden = ! on;
@@ -2319,7 +2327,9 @@ class NotePage {
       if ( ! inside ) { b.dot.hidden = true; if ( b.el ) b.el.classList.add( 'np-pin-lost' ); b.lx = undefined; continue; }
       const x = p.x + sp.x * p.w, y = top + sp.y * ph, w = e ? e.offsetWidth : b.w, h = e ? e.offsetHeight : 28;
       const left = x + 14 + w > Math.min( this.page.sheet.w, p.x + p.w + 120 ) ? x - 14 - w : x + 14;
-      b.lx = Math.round( Math.max( 0, left ) ); b.top = Math.round( Math.max( 0, y - h / 2 ) );
+      // (2026-12-17, his ask: nothing cut off) the label stays whole on the page, its dot where it points
+      const sw = this.page.sheet.w, shh = this.page.sheet.h;
+      b.lx = Math.round( Math.max( 0, Math.min( sw - w, left ) ) ); b.top = Math.round( Math.max( 0, Math.min( shh - h, y - h / 2 ) ) );
       for ( const q of [ b.el, b === editing ? this.edit.ta : null ] ) if ( q ) { q.style.left = b.lx + 'px'; q.style.top = b.top + 'px'; q.classList.toggle( 'np-pin-back', sp.back ); q.classList.remove( 'np-pin-lost' ); }
       b.dot.hidden = false;
       b.dot.style.left = x + 'px'; b.dot.style.top = y + 'px';

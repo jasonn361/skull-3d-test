@@ -639,3 +639,17 @@ html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap
 .nb-leaf.nb-drop .nb-sheet, .np-go-band.nb-drop .np-go { outline: 3px solid var(--hl, #2f6fdf); outline-offset: -3px; }
 .np-go-band.nb-drop .np-go-end { background: rgba(47, 111, 223, 0.14); border-radius: 12px; }
 .np-ghost { position: absolute; z-index: 6; pointer-events: none; opacity: 0.92; box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
+/* 2026-12-17 (his ask): upright, the split is one over the other: the 3D view and its card above, the page below */
+html.np-split.np-split-v #app { right: 0; bottom: 50%; }
+html.np-split.np-split-v #note-page { left: 0; top: 50%; border-left: 0; border-top: 2px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.25); }
+html.np-split.np-split-v #notice { right: 0; }
+/* upright split: the card is a panel at the right of the 3D view (as when wide), not a sheet */
+html.np-split.np-split-v #card {
+  left: auto; right: calc(var(--safe-r, 0px) + 10px); top: calc(var(--bar-b, 62px) + 10px); bottom: 12px;
+  width: min(360px, 46vw); height: auto !important; padding: 12px 12px 12px 16px; border-radius: 14px; overflow: hidden;
+}
+html.np-split.np-split-v #card::after, html.np-split.np-split-v #sheet-handle { display: none; }
+html.np-split.np-split-v #card.peek #card-body { display: block !important; }
+html.np-split.np-split-v #card.two-col #card-body { display: block; }
+html.np-split.np-split-v #card .card-actions { grid-template-columns: 1fr 1fr; }
+html.np-split.np-split-v #card.folded { bottom: auto; }

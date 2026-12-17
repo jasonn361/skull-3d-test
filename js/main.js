@@ -1096,7 +1096,8 @@ function lowerSheetForDrawer() {
 // The two layouts: wide is this media query (the style sheet uses the same string), upright is
 // every other window.
 const WIDE = '(min-width: 900px) and (min-aspect-ratio: 1/1)';
-const isWide = () => matchMedia( WIDE ).matches;
+// (2026-12-17: the notes split upright puts the card at the right of the 3D view, as when wide: js/note_page.js)
+const isWide = () => matchMedia( WIDE ).matches || document.documentElement.classList.contains( 'np-split-v' );
 const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
 // upright: a framing that started while the drawer was open frames into the area right of the
 // drawer and its tab, until the drawer closes
