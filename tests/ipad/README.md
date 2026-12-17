@@ -44,6 +44,9 @@ Before a release, run it on the exact folder that will be published and stop if 
 node tests/ipad/run.mjs --site <build>/site --out <build>/ipad-tests || exit 1
 ```
 
+Bump the release number first (`node tools/bump_version.mjs patch|minor|major`, see `VERSIONING.md`)
+and check it with `node tools/bump_version.mjs --check`.
+
 A machine without a GPU draws the 3D view with SwiftShader (the default flags). On a PC with a
 GPU, `--gpu` uses it and is faster. The whole run takes about 8 minutes in the cloud.
 

@@ -99,6 +99,8 @@ def landmark_choices(region, cards, questions):
         cid = p.get('card', p['id'])
         c = cards.get(cid)
         if not c or c.get('type') != 'landmark' or re.sub(r'_[rl]$', '', p['part']) != c.get('part'): continue
+        # not asked: an item over several bones (card.whole, a joint or a curve) and a place that varies (typical area)
+        if c.get('whole') or p.get('typical_area'): continue
         if cid in rec and not p['part'].endswith('_r'): continue
         rec[cid] = p
     tri = {}
