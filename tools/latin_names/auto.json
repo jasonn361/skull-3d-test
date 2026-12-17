@@ -1684,6 +1684,11 @@
 "ta": "A02.1.15.032",
 "ta_en": "coronoid process"
 },
+"mandible.dental_alveoli": {
+"la": "alveoli dentales",
+"ta": "A02.1.15.018",
+"ta_en": "dental alveoli"
+},
 "mandible.digastric_fossa": {
 "la": "fossa digastrica",
 "ta": "A02.1.15.009",
@@ -1843,6 +1848,11 @@
 "la": "fossa canina",
 "ta": "A02.1.12.009",
 "ta_en": "canine fossa"
+},
+"maxilla.dental_alveoli": {
+"la": "alveoli dentales",
+"ta": "A02.1.12.037",
+"ta_en": "dental alveoli"
 },
 "maxilla.frontal_process": {
 "la": "processus frontalis",
@@ -2988,6 +2998,11 @@
 "la": "linea nuchalis superior",
 "ta": "A02.1.04.025",
 "ta_en": "superior nuchal line"
+},
+"orbital_margin": {
+"la": "margo orbitalis",
+"ta": "A02.1.00.070",
+"ta_en": "orbital margin"
 },
 "palatine_bone": {
 "la": "os palatinum",
