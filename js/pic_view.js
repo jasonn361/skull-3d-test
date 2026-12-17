@@ -140,6 +140,20 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     g.addColorStop( 0, '#eef1f6' ); g.addColorStop( 1, '#dde3ec' );
     c2.fillStyle = g; c2.fillRect( 0, 0, w, h );
   };
+  // 2026-12-17 (his ask): the notes' own 3D view (corner, split, full) has the main 3D view's background,
+  // read from the page's colours each frame (a theme change follows); a picture taken stays on paper
+  const appBg = () => {
+    const cs = getComputedStyle( document.documentElement );
+    return [ cs.getPropertyValue( '--bg1' ).trim() || '#1d222b', cs.getPropertyValue( '--bg2' ).trim() || '#11151b' ];
+  };
+  const paintLive = opts.bg === 'app' ? ( c2, w, h ) => {
+    const [ a, b ] = appBg(), g = c2.createLinearGradient( 0, 0, 0, h );
+    g.addColorStop( 0, a ); g.addColorStop( 1, b );
+    c2.fillStyle = g; c2.fillRect( 0, 0, w, h );
+    const s = c2.createRadialGradient( w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max( w, h ) * 0.6 );
+    s.addColorStop( 0, 'rgba(120,136,160,0.30)' ); s.addColorStop( 0.7, 'rgba(120,136,160,0)' );
+    c2.fillStyle = s; c2.fillRect( 0, 0, w, h );
+  } : paint;
   const draw = () => {
     raf = 0;
     if ( closed ) return;
@@ -150,7 +164,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       if ( s.x !== cw || s.y !== ch || r.getPixelRatio() !== ratio ) place( cw, ch, ratio );
       aim( cw / ch );
       v.renderNow();
-      paint( ctx, canvas.width, canvas.height );
+      paintLive( ctx, canvas.width, canvas.height );
       ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
       frames ++;
       if ( opts.onFrame ) opts.onFrame( camNow() );

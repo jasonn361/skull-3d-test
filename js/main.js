@@ -1023,7 +1023,9 @@ function wireControls() {
   // as a Home Screen app (no browser button there; standalone=1 in the address shows it too).
   // What she has saved is in the browser's storage: a reload loses nothing of it.
   const standalone = params.get( 'standalone' ) === '1' || navigator.standalone === true || ( window.matchMedia && matchMedia( '(display-mode: standalone)' ).matches );
-  $( 'btn-reload' ).hidden = ! standalone;
+  // 2026-12-17 (his ask: it looked like Reset, right beside it): no round button in the bar any more; the
+  // Display menu's row (another icon and name) and the new-version check that reloads by itself
+  $( 'btn-reload' ).hidden = true;
   document.documentElement.classList.toggle( 'standalone', standalone );
   fitTitle();
   for ( const id of [ 'btn-reload', 'menu-reload' ] ) $( id ).addEventListener( 'click', () => location.reload() );

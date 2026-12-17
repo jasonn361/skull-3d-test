@@ -23,5 +23,5 @@ html #note-bg-menu.inline { position: static; z-index: auto; width: auto; max-wi
 /* row 11: on a wide screen the first-screen hint stands at the bottom left, over the Credits strip,
    not over the foot of the leg in the middle */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  html #hint { left: calc(var(--safe-l) + 12px); right: auto; transform: none; bottom: calc(var(--safe-b) + 64px); }
+  html #hint:not(.under-views) { left: calc(var(--safe-l) + 12px); right: auto; transform: none; bottom: calc(var(--safe-b) + 64px); }
 }

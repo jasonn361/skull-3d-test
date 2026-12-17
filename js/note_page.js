@@ -44,6 +44,13 @@ function camSpot( cam, p, n ) {
   return { x: 0.5 + dot( d, r ) / ( z * k * asp ) / 2, y: 0.5 - dot( d, u ) / ( z * k ) / 2, back: dot( n, sub( cam.p, p ) ) < 0 };
 }
 const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini', MINI_SIZE_KEY = 'skull.notes.miniSize', MINI_MIN = 140;
+// 2026-12-17 (his ask): the notes' 3D window is off until she turns it on (the 3D button of the bar: a tap
+// turns it on or off, a hold picks Mini, Split or Full); then it stays as she left it, page after page
+const VIEW_KEY = 'skull.notes.view3d', VIEW_LAST = 'skull.notes.view3dLast', VIEW_BACK = 'skull.notes.view3dBack';
+const okView = ( v ) => v === 'mini' || v === 'split' || v === 'full';
+const viewGet = ( k, d ) => { try { const v = localStorage.getItem( k ); return okView( v ) || v === 'off' ? v : d; } catch ( e ) { return d; } };
+const viewWant = () => viewGet( VIEW_KEY, 'off' );
+const viewSet = ( v ) => { try { localStorage.setItem( VIEW_KEY, v ); if ( okView( v ) && v !== 'full' ) localStorage.setItem( VIEW_LAST, v ); } catch ( e ) { /* this visit only */ } };
 const keyOn = ( k, d ) => { try { const x = localStorage.getItem( k ); return x === null ? d : x === '1'; } catch ( e ) { return d; } };
 const keySet = ( k, on ) => { try { localStorage.setItem( k, on ? '1' : '0' ); } catch ( e ) { /* this visit only */ } };
 const pinsShown = () => { try { return localStorage.getItem( PINS_KEY ) !== '0'; } catch ( e ) { return true; } };
@@ -1049,6 +1056,8 @@ export const labelKit = { figView, figPlan, figScore, figLayout, figAngleName, l
 let current = null; // the open note page
 // 2026-12-17 (his ask): the corner model handed from a page to the next in the book: { el, session, part, px, lease }
 let miniCarry = null;
+// the split or full 3D handed on the same way: { el, session, part, kind, lease }
+let fullCarry = null;
 const undoLists = new Map(); // page id -> the undo list of this visit (3.8: the host's)
 export function openPage() { return current; }
 
@@ -1426,11 +1435,18 @@ class NotePage {
       f.id = 'np-finger';
       f.classList.add( 'np-finger-btn' );
     }
-    // 2026-12-16 (his ask): the live 3D model beside the notes (a wide screen held sideways)
-    const sp = this.b.split = tool( tools, 'split', 'np_split', 'split', () => this.setSplit( ! this.split ) );
-    sp.id = 'np-split';
+    // 2026-12-17 (his ask): the part's 3D: a tap turns it on (as she last had it) or off; a hold (or a
+    // right click) opens the list: Mini, Split, Full
+    const sp = this.b.split = tool( tools, 'view3d', 'np_view3d', 'cube', () => { if ( this.held3d ) { this.held3d = false; return; } this.setMode( viewWant() === 'off' ? viewGet( VIEW_LAST, 'mini' ) : 'off' ); } );
+    sp.id = 'np-3d';
+    sp.title = t( 'np_view3d_tip' );
     sp.setAttribute( 'aria-pressed', 'false' );
-    sp.hidden = ! this.canSplit();
+    sp.setAttribute( 'aria-haspopup', 'menu' );
+    let holdT = 0;
+    const unhold = () => clearTimeout( holdT );
+    sp.addEventListener( 'pointerdown', () => { this.held3d = false; unhold(); holdT = setTimeout( () => { this.held3d = true; this.viewMenu(); }, 450 ); } );
+    for ( const n of [ 'pointerup', 'pointercancel', 'pointerleave' ] ) sp.addEventListener( n, unhold );
+    sp.addEventListener( 'contextmenu', ( e ) => { e.preventDefault(); unhold(); this.held3d = true; this.viewMenu(); } );
     tools.append( el( 'span', 'np-sep' ) );
     this.dots = el( 'div' );
     this.dots.id = 'np-dots';
@@ -1901,51 +1917,55 @@ class NotePage {
     if ( ! v || typeof v.setFocus !== 'function' ) return;
     v.setFocus( ! off && this.split && ! this.closed && ! this.offModel ? this.partIds : null );
   }
-  // side by side when wide; 2026-12-17 (his ask: the part's card beside the notes upright too) one over the
-  // other on a tall screen (the iPad upright): the 3D view and its card above, the page below
-  canSplit() { return ( window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.05 ) || this.splitTall(); }
-  splitTall() { return window.innerWidth >= 700 && window.innerHeight >= 900 && window.innerHeight >= window.innerWidth * 1.05; }
+  // split: the part's light 3D beside the page (side by side when wide, one over the other upright)
+  canSplit() { return Math.min( window.innerWidth, window.innerHeight ) >= 600; }
+  splitTall() { return window.innerHeight >= window.innerWidth * 1.05; }
   startModel() {
     if ( this.closed ) return;
     // 2026-12-17 (his ask): the model in notes is the page's part alone; another part is not chosen
     // (main.js selectPart) until the notes close
-    if ( ! this.offModel ) { this.app.partLock = this.lockIds = this.partIds; this.app.partLockName = this.part.name; this.focusSplit(); }
+    if ( ! this.offModel ) { this.app.partLock = this.lockIds = this.partIds; this.app.partLockName = this.part.name; }
+    let shape = window.innerWidth + 'x' + window.innerHeight;
     const sync = () => {
-      if ( this.b && this.b.split ) this.b.split.hidden = ! this.canSplit();
-      if ( this.full ) { this.closeFull( true ); this.openFull( this.fullFrom ); return; }
-      this.setSplit( keyOn( SPLIT_KEY, false ), true );
-      this.syncModes();
+      const now = window.innerWidth + 'x' + window.innerHeight;
+      // turned or resized: the split or full view is laid out again
+      if ( this.full && now !== shape ) { const k = this.full.kind; this.closeFull( true ); shape = now; this.openFull( k ); return; }
+      shape = now;
+      this.applyView();
     };
     window.addEventListener( 'resize', sync );
     this.off.push( () => window.removeEventListener( 'resize', sync ) );
     sync();
   }
-  setSplit( on, keep ) {
-    if ( ! keep ) keySet( SPLIT_KEY, on );
-    on = !! on && this.canSplit() && ! this.closed && ! this.full;
-    if ( this.b && this.b.split ) this.b.split.setAttribute( 'aria-pressed', String( on ) );
-    if ( !! this.split === on ) {
-      if ( on && document.documentElement.classList.contains( 'np-split-v' ) !== this.splitTall() ) { document.documentElement.classList.toggle( 'np-split-v', this.splitTall() ); this.app.sectionCard?.onLayout?.(); this.app.viewer.resize(); }
-      this.syncModes(); this.laterMini( 0 ); return;
-    }
-    this.closeMini();
-    this.closePopup();
-    this.split = on;
-    this.focusSplit();
-    document.documentElement.classList.toggle( 'np-split', on );
-    document.documentElement.classList.toggle( 'np-split-v', on && this.splitTall() );
-    this.app.sectionCard?.onLayout?.();
-    if ( on ) document.body.append( this.root ); else $( 'app' ).append( this.root );
-    this.modal( ! on ); // split: the 3D view and its card take taps too
-    $( 'view' ).hidden = ! on;
-    this.host.setNotePage?.( ! on );
-    this.app.viewer.resize();
-    this.app.viewer.requestRender();
-    this.host.layout?.();
-    try { this.ink.resize(); } catch ( e ) { /* sized at its next frame */ }
-    this.root.focus( { preventScroll: true } );
+  // the 3D window as she wants it (kept for every page)
+  applyView() {
+    if ( this.closed ) return;
+    let v = this.offModel ? 'off' : viewWant();
+    if ( v === 'split' && ! this.canSplit() ) v = 'mini';
+    if ( v === 'mini' ) { if ( this.full ) this.closeFull( true ); this.laterMini( 0 ); }
+    else if ( v === 'split' || v === 'full' ) { clearTimeout( this.miniT ); this.closeMini(); if ( ! this.full || this.full.kind !== v ) { if ( this.full ) this.closeFull( true ); this.openFull( v ); } }
+    else { clearTimeout( this.miniT ); this.closeMini(); if ( this.full ) this.closeFull( true ); }
     this.syncModes();
-    this.laterMini( 0 );
+  }
+  setSplit( on ) { this.setMode( on ? 'split' : 'off' ); }
+  viewMenu() {
+    if ( this.closed ) return;
+    const anchor = this.b.split;
+    if ( this.popup && this.popup.anchor === anchor ) { this.closePopup(); return; }
+    const menu = el( 'div', 'np-menu' );
+    menu.id = 'np-view-menu';
+    menu.setAttribute( 'role', 'menu' );
+    menu.setAttribute( 'aria-label', t( 'np_view3d' ) );
+    const now = viewWant();
+    for ( const [ m, ico ] of [ [ 'mini', 'cube' ], [ 'split', 'split' ], [ 'full', 'expand' ] ] ) {
+      if ( m === 'split' && ! this.canSplit() ) continue;
+      const r = this.menuRow( menu, 'np_mode_' + m, ico, () => { this.closePopup(); this.setMode( m ); } );
+      r.dataset.mode = m;
+      r.setAttribute( 'aria-checked', String( now === m ) );
+      r.setAttribute( 'role', 'menuitemradio' );
+    }
+    if ( now !== 'off' ) this.menuRow( menu, 'np_view3d_off', 'close', () => { this.closePopup(); this.setMode( 'off' ); } ).dataset.mode = 'off';
+    this.popupAt( anchor, menu, 'left' );
   }
   // ---- 2026-12-17 (his ask): one switch on the model window: the corner model (Thu nhỏ), split
   // (Chia đôi) and a light full-screen 3D of the part inside the notes (Toàn màn hình), where she
@@ -1985,7 +2005,7 @@ class NotePage {
     sync();
     return box;
   }
-  modeNow() { return this.full ? 'full' : this.split ? 'split' : 'mini'; }
+  modeNow() { return this.offModel ? 'off' : viewWant(); }
   modeSwitch( small ) {
     const box = el( 'div', 'np-modes' + ( small ? ' small' : '' ) );
     box.setAttribute( 'role', 'group' );
@@ -2009,24 +2029,19 @@ class NotePage {
       if ( b.dataset.mode === 'split' ) b.hidden = ! can;
     }
     if ( only ) return;
-    // split: the switch floats over the 3D view's corner
-    let fl = document.getElementById( 'np-modes-split' );
-    if ( this.split && ! this.closed ) {
-      if ( ! fl ) { fl = this.modeSwitch( true ); fl.id = 'np-modes-split'; document.body.append( fl ); }
-    } else if ( fl ) fl.remove();
+    if ( this.b && this.b.split ) this.b.split.setAttribute( 'aria-pressed', String( now !== 'off' ) );
   }
   setMode( m ) {
     if ( this.closed ) return;
-    if ( m === this.modeNow() ) return;
-    if ( m === 'full' ) { this.openFull(); return; }
-    if ( this.full ) this.closeFull( true );
-    if ( m === 'mini' ) keySet( MINI_KEY, true );
-    this.setSplit( m === 'split' );
-    if ( m === 'mini' && ! this.split ) this.laterMini( 0 );
+    if ( m === 'split' && ! this.canSplit() ) m = 'mini';
+    const was = viewWant();
+    if ( m === 'full' && was !== 'full' ) { try { localStorage.setItem( VIEW_BACK, was ); } catch ( e ) { /* off then */ } }
+    viewSet( m );
+    this.applyView();
   }
   laterMini( ms = 1200 ) {
     clearTimeout( this.miniT );
-    this.miniT = setTimeout( () => this.openMini(), ms );
+    this.miniT = setTimeout( () => { if ( viewWant() === 'mini' ) this.openMini(); else this.applyView(); }, ms );
   }
   closeMini() {
     const m = this.mini;
@@ -2047,20 +2062,8 @@ class NotePage {
     return Math.max( MINI_MIN, Math.min( 480, Math.floor( Math.min( r.width - 96, r.height - 80 ) * 0.6 ) ) );
   }
   async openMini() {
-    if ( this.closed || this.split || this.full || this.mini || this.viewEdit || this.lmView || this.miniOpening ) return;
-    const shown = keyOn( MINI_KEY, true );
-    let pill = this.root.querySelector( '#np-mini-pill' );
-    if ( ! shown ) {
-      if ( ! pill ) {
-        pill = button( 'np-mini-pill', t( 'np_mini_show' ) );
-        pill.id = 'np-mini-pill';
-        pill.append( icon( 'cube', 20 ), el( 'span', null, t( 'np_mini' ) ) );
-        pill.addEventListener( 'click', () => { keySet( MINI_KEY, true ); pill.remove(); this.openMini(); } );
-        this.root.append( pill );
-      }
-      return;
-    }
-    if ( pill ) pill.remove();
+    if ( this.closed || this.full || this.mini || this.viewEdit || this.lmView || this.miniOpening || this.offModel ) return;
+    if ( viewWant() !== 'mini' ) { if ( miniCarry ) { const c = miniCarry; miniCarry = null; if ( this.app.viewLease === c.lease ) this.app.viewLease = null; c.lease(); } return; }
     // the model of the page before: the same part goes on as it is (no new model, the same angle);
     // another part's stays on top as a still until the new one is drawn, then fades away
     let old = null;
@@ -2081,7 +2084,7 @@ class NotePage {
     let mod = null;
     try { mod = await import( './pic_view.js' ); } catch ( e ) { mod = null; }
     this.miniOpening = false;
-    if ( ! mod || this.closed || this.split || this.full || this.mini || this.viewEdit || this.lmView ) { fadeOld(); return; }
+    if ( ! mod || this.closed || this.full || this.mini || this.viewEdit || this.lmView || viewWant() !== 'mini' ) { fadeOld(); return; }
     const meta = mod.partMeta( this.app, this.partIds );
     if ( ! meta ) { fadeOld(); return; }
     const px = this.miniSize();
@@ -2100,7 +2103,7 @@ class NotePage {
     if ( old ) this.root.insertBefore( box, old ); else this.root.append( box );
     let session = null;
     // (the tap opens full on the page open then: the model may have been handed on to the next page)
-    try { session = mod.openViewEdit( this.app, meta, canvas, 1, { w: px, h: px }, Math.max( 320, px ), { onTap: () => ( openPage() || this ).openFull() } ); } catch ( e ) { session = null; }
+    try { session = mod.openViewEdit( this.app, meta, canvas, 1, { w: px, h: px }, Math.max( 320, px ), { bg: 'app', onTap: () => ( openPage() || this ).setMode( 'full' ) } ); } catch ( e ) { session = null; }
     if ( ! session ) { box.remove(); fadeOld(); return; }
     this.holdMini( { el: box, session, lease: null, px } );
     if ( old ) { const t0 = performance.now(), wait = () => { if ( ! old ) return; if ( session.frames > 0 || performance.now() - t0 > 600 ) fadeOld(); else requestAnimationFrame( wait ); }; requestAnimationFrame( wait ); }
@@ -2118,8 +2121,14 @@ class NotePage {
     const hide = button( 'np-mini-btn', t( 'np_mini_hide' ) );
     hide.id = 'np-mini-hide';
     hide.append( icon( 'minus', 18 ) );
-    hide.addEventListener( 'click', () => { keySet( MINI_KEY, false ); this.closeMini(); this.openMini(); } );
-    row.append( this.modeSwitch( true ), hide );
+    hide.addEventListener( 'click', () => this.setMode( 'off' ) );
+    // 2026-12-17 (his ask): a camera on the model window: the angle it shows goes on the page
+    const cam = button( 'np-mini-btn np-mini-snap', t( 'np_full_snap' ) );
+    cam.id = 'np-mini-snap';
+    cam.append( icon( 'camera', 18 ) );
+    cam.addEventListener( 'click', () => this.snapMini() );
+    if ( ! this.canAddPic() ) cam.hidden = true;
+    row.append( this.modeSwitch( true ), cam, hide );
     box.append( row, grip );
     this.gripMini( grip, box, canvas );
   }
@@ -2186,29 +2195,89 @@ class NotePage {
   // full: the part alone over the page (the bar stays on top and waits); one finger turns it, two zoom
   // and move; "Chụp vào trang" puts the angle she has on the page as a 3D picture (turned again there
   // with Đổi góc nhìn), drawn on with the tool she had. Closing goes back to the corner or the split.
-  async openFull( from ) {
+  async openFull( kind = 'full' ) {
     if ( this.closed || this.full || this.viewEdit || this.lmView || this.fullOpening || this.offModel ) return false;
     if ( ! canTakeStill( this.app ) ) { notice( t( 'np_view_off' ), 4000 ); return false; }
-    this.closePopup();
-    if ( this.edit ) this.endEdit();
-    this.cancelShape();
-    this.unchoosePic();
+    if ( kind === 'full' ) { this.closePopup(); if ( this.edit ) this.endEdit(); this.cancelShape(); this.unchoosePic(); }
+    const key = this.partIds.join( ',' );
+    // the page before had it open on the same part: it goes on as it is (no new model, the same angle)
+    let old = null;
+    const c = fullCarry;
+    if ( c ) {
+      fullCarry = null;
+      if ( this.app.viewLease === c.lease ) this.app.viewLease = null;
+      if ( c.kind === kind && c.part === key && c.session && ! c.session.closed ) return this.adoptFull( c );
+      try { c.session.close(); } catch ( e ) { /* given back */ }
+      old = c.el; // another part's: shown as it was until the new one is drawn
+    }
+    const fadeOld = () => { if ( ! old ) return; const o = old; old = null; o.classList.add( 'gone' ); setTimeout( () => o.remove(), 260 ); };
+    if ( old ) { old.id = ''; old.classList.add( 'np-full-old' ); for ( const x of old.querySelectorAll( '.np-full-head' ) ) x.remove(); this.root.append( old ); }
     this.fullOpening = true;
     let mod = null;
     try { mod = await import( './pic_view.js' ); } catch ( e ) { mod = null; }
     this.fullOpening = false;
-    if ( ! mod || this.closed || this.full || this.viewEdit ) return false;
+    if ( ! mod || this.closed || this.full || this.viewEdit || viewWant() !== kind ) { fadeOld(); return false; }
     const meta = mod.partMeta( this.app, this.partIds );
-    if ( ! meta ) { notice( t( 'np_view_off' ), 4000 ); return false; }
-    this.fullFrom = from || ( this.split ? 'split' : 'mini' );
-    const f = this.full = { el: null, session: null, lease: null, meta, off: [] };
+    if ( ! meta ) { fadeOld(); notice( t( 'np_view_off' ), 4000 ); return false; }
+    const f = this.full = { el: null, session: null, lease: null, meta, off: [], kind, part: key };
     clearTimeout( this.miniT );
     this.closeMini();
-    if ( this.split ) this.setSplit( false, true );
     this.ink.flush();
-    const layer = f.el = el( 'div', 'np-full' );
+    const layer = f.el = el( 'div', 'np-full' + ( kind === 'split' ? ' split' : '' ) );
     layer.id = 'np-full';
-    layer.style.top = ( this.bar ? this.bar.offsetHeight : 0 ) + 'px';
+    const canvas = el( 'canvas', 'np-full-canvas' );
+    canvas.tabIndex = 0;
+    canvas.setAttribute( 'role', 'img' );
+    canvas.setAttribute( 'aria-label', t( 'np_full_label' ) );
+    layer.append( canvas );
+    for ( const n of [ 'pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel' ] ) layer.addEventListener( n, ( e ) => e.stopPropagation() );
+    if ( old ) this.root.insertBefore( layer, old ); else this.root.append( layer );
+    this.placeFull( f );
+    // the model is framed under the head (its buttons never cover the part)
+    this.holdFull( f, true );
+    const hh = layer.querySelector( '.np-full-head' );
+    const top = hh ? hh.offsetTop + hh.offsetHeight + 6 : 0;
+    canvas.style.top = top + 'px';
+    canvas.style.height = 'calc(100% - ' + top + 'px)';
+    const r = canvas.getBoundingClientRect(), w = Math.max( 120, r.width ), h = Math.max( 120, r.height );
+    let session = null;
+    const opts = { bg: 'app', pinPart: this.partIds, onPin: ( hit ) => { const pg = openPage(); if ( pg && pg.full && pg.full.session === session ) pg.onFullPin( hit ); } };
+    try { session = mod.openViewEdit( this.app, meta, canvas, w / h, { w, h }, Math.min( 900, Math.round( Math.max( w, h ) ) ), opts ); } catch ( e ) { session = null; }
+    if ( this.full !== f ) { if ( session ) session.close(); fadeOld(); return false; }
+    if ( ! session ) { this.closeFull( true ); fadeOld(); viewSet( 'off' ); this.syncModes(); notice( t( 'np_view_off' ), 4000 ); return false; }
+    f.session = session;
+    if ( old ) { const t0 = performance.now(), wait = () => { if ( ! old ) return; if ( session.frames > 0 || performance.now() - t0 > 600 ) fadeOld(); else requestAnimationFrame( wait ); }; requestAnimationFrame( wait ); }
+    this.holdFull( f );
+    if ( kind === 'full' ) { try { canvas.focus( { preventScroll: true } ); } catch ( e ) { /* no focus */ } }
+    return true;
+  }
+  // where the 3D goes: over the page (full), or beside it (split: left half when wide, the top when upright)
+  placeFull( f ) {
+    const layer = f.el, barH = this.bar ? this.bar.offsetHeight : 0;
+    layer.style.top = barH + 'px';
+    this.wrap.style.marginLeft = ''; this.wrap.style.marginTop = '';
+    this.root.classList.toggle( 'np-full-on', f.kind === 'full' );
+    this.root.classList.toggle( 'np-split3', f.kind === 'split' );
+    if ( this.bar ) this.bar.inert = f.kind === 'full';
+    if ( f.kind === 'split' ) {
+      const tall = this.splitTall(), R = this.root.getBoundingClientRect();
+      this.root.classList.toggle( 'np-split3-v', tall );
+      if ( tall ) {
+        const h = Math.round( ( R.height - barH ) * 0.5 );
+        Object.assign( layer.style, { left: '0', right: '0', bottom: 'auto', height: h + 'px', width: '' } );
+        this.wrap.style.marginTop = h + 'px';
+      } else {
+        const w = Math.round( R.width * 0.5 );
+        Object.assign( layer.style, { left: '0', right: 'auto', bottom: '0', width: w + 'px', height: '' } );
+        this.wrap.style.marginLeft = w + 'px';
+      }
+      try { this.ink.resize(); } catch ( e ) { /* sized at its next frame */ }
+    } else this.root.classList.remove( 'np-split3-v' );
+  }
+  // the head (mode switch, name, landmarks, Pin, Snapshot, Close) and the leases, for this page
+  holdFull( f, headOnly ) {
+    const layer = f.el;
+    for ( const x of layer.querySelectorAll( '.np-full-head' ) ) x.remove();
     const head = el( 'div', 'np-full-head' );
     const words = el( 'div', 'np-full-words' );
     words.append( el( 'span', 'np-full-title', nameOf( this.part.name ) ), el( 'span', 'np-full-hint', t( 'np_view_hint' ) ) );
@@ -2220,51 +2289,66 @@ class NotePage {
     // tap on the part then snaps the angle onto the page and a note pinned at that spot is typed
     const pin = button( 'np-full-pin' );
     pin.id = 'np-full-pin';
-    pin.setAttribute( 'aria-pressed', 'false' );
-    pin.append( icon( 'pin', 20 ), el( 'span', null, t( 'np_pin' ) ) );
+    pin.setAttribute( 'aria-pressed', String( !! f.session?.pinning ) );
+    pin.append( icon( 'pin', 20 ), el( 'span', 'np-full-pin-word', t( 'np_pin' ) ) );
+    pin.title = t( 'np_pin' );
+    pin.setAttribute( 'aria-label', t( 'np_pin' ) );
+    const hint = () => { words.lastChild.textContent = f.session?.pinning ? t( 'np_pin_hint' ).replace( '{part}', nameOf( this.part.name ) ) : t( 'np_view_hint' ); };
     pin.addEventListener( 'click', () => {
       if ( ! f.session ) return;
       f.session.pinning = ! f.session.pinning;
       pin.setAttribute( 'aria-pressed', String( f.session.pinning ) );
-      words.lastChild.textContent = f.session.pinning ? t( 'np_pin_hint' ).replace( '{part}', nameOf( this.part.name ) ) : t( 'np_view_hint' );
+      hint();
     } );
+    hint();
     const shut = button( 'np-full-close', t( 'np_full_close' ) );
     shut.id = 'np-full-close';
     shut.append( icon( 'close', 20 ) );
-    shut.addEventListener( 'click', () => this.closeFull() );
+    shut.addEventListener( 'click', () => this.setMode( 'off' ) );
     const lm = this.lmSwitch( this.part.id, () => f.session?.redraw() );
-    head.append( this.modeSwitch( false ), words, ...( lm ? [ lm ] : [] ), pin, snap, shut );
+    head.append( this.modeSwitch( f.kind === 'split' ), words, ...( lm ? [ lm ] : [] ), pin, snap, shut );
     this.paintLm( this.part.id );
-    const canvas = el( 'canvas', 'np-full-canvas' );
-    canvas.tabIndex = 0;
-    canvas.setAttribute( 'role', 'img' );
-    canvas.setAttribute( 'aria-label', t( 'np_full_label' ) );
-    layer.append( canvas, head );
-    for ( const n of [ 'pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel' ] ) layer.addEventListener( n, ( e ) => e.stopPropagation() );
-    this.root.append( layer );
-    this.root.classList.add( 'np-full-on' );
-    if ( this.bar ) this.bar.inert = true;
-    const r = canvas.getBoundingClientRect(), w = Math.max( 120, r.width ), h = Math.max( 120, r.height );
-    let session = null;
-    const opts = { pinPart: this.partIds, onPin: ( hit ) => {
-      if ( this.full !== f ) return;
-      if ( ! hit ) { notice( t( 'np_pin_miss' ).replace( '{part}', nameOf( this.part.name ) ), 3000 ); return; }
-      this.snapFull().then( ( pic ) => { if ( pic ) this.pinOn( pic, hit ); } );
-    } };
-    try { session = mod.openViewEdit( this.app, meta, canvas, w / h, { w, h }, Math.min( 900, Math.round( Math.max( w, h ) ) ), opts ); } catch ( e ) { session = null; }
-    if ( this.full !== f ) { if ( session ) session.close(); return false; }
-    if ( ! session ) { this.closeFull(); notice( t( 'np_view_off' ), 4000 ); return false; }
-    f.session = session;
-    f.lease = () => { if ( this.full === f ) this.closeFull(); };
+    layer.append( head );
+    if ( headOnly ) return;
+    f.lease = () => { if ( this.full === f ) { this.closeFull( true ); } };
     this.app.viewLease = f.lease;
-    const key = ( e ) => { if ( this.full === f && e.key === 'Escape' ) { e.preventDefault(); e.stopImmediatePropagation(); this.closeFull(); } };
+    f.off.forEach( ( x ) => { try { x(); } catch ( e ) { /* gone */ } } );
+    f.off = [];
+    const key = ( e ) => { if ( this.full === f && e.key === 'Escape' && f.kind === 'full' ) { e.preventDefault(); e.stopImmediatePropagation(); this.setMode( viewGet( VIEW_BACK, 'off' ) ); } };
     window.addEventListener( 'keydown', key, true );
     f.off.push( () => window.removeEventListener( 'keydown', key, true ) );
+    f.session.redraw();
     this.syncModes();
-    try { canvas.focus( { preventScroll: true } ); } catch ( e ) { /* no focus */ }
+  }
+  adoptFull( c ) {
+    const f = this.full = { el: c.el, session: c.session, lease: null, meta: c.meta, off: [], kind: c.kind, part: c.part };
+    c.el.id = 'np-full';
+    this.root.append( c.el );
+    this.placeFull( f );
+    this.holdFull( f );
     return true;
   }
-  // stay: the window is being laid out again (the mode it came from is not put back yet)
+  // the page goes and the book's next page comes: the split 3D waits for it (no new model, no blink)
+  passFull() {
+    const f = this.full;
+    if ( ! f || f.kind !== 'split' || ! f.session ) return false;
+    this.full = null;
+    for ( const x of f.off ) { try { x(); } catch ( e ) { /* gone */ } }
+    const c = { el: f.el, session: f.session, meta: f.meta, part: f.part, kind: f.kind, lease: null };
+    c.lease = () => { if ( fullCarry === c ) fullCarry = null; try { c.session.close(); } catch ( e ) { /* given back */ } c.el.remove(); };
+    if ( fullCarry && fullCarry !== c ) fullCarry.lease();
+    fullCarry = c;
+    this.app.viewLease = c.lease;
+    setTimeout( () => { if ( fullCarry === c ) { if ( this.app.viewLease === c.lease ) this.app.viewLease = null; c.lease(); } }, 4000 );
+    return true;
+  }
+  onFullPin( hit ) {
+    const f = this.full;
+    if ( ! f ) return;
+    if ( ! hit ) { notice( t( 'np_pin_miss' ).replace( '{part}', nameOf( this.part.name ) ), 3000 ); return; }
+    this.snapFull().then( ( pic ) => { if ( pic ) this.pinOn( pic, hit ); } );
+  }
+  // stay: only the 3D goes (the page is laid out again, or another mode follows)
   closeFull( stay = false ) {
     const f = this.full;
     if ( ! f ) return;
@@ -2274,12 +2358,28 @@ class NotePage {
     for ( const x of f.off ) { try { x(); } catch ( e ) { /* gone */ } }
     if ( f.el ) f.el.remove();
     this.unpaintLm();
-    if ( this.root ) this.root.classList.remove( 'np-full-on' );
+    if ( this.root ) this.root.classList.remove( 'np-full-on', 'np-split3', 'np-split3-v' );
+    if ( this.wrap ) { this.wrap.style.marginLeft = ''; this.wrap.style.marginTop = ''; }
     if ( this.bar ) this.bar.inert = false;
+    if ( f.kind === 'split' && ! this.closed ) { try { this.ink.resize(); } catch ( e ) { /* sized at its next frame */ } }
     if ( stay || this.closed ) return;
-    if ( this.fullFrom === 'split' && this.canSplit() ) this.setSplit( true, true );
-    else { this.syncModes(); this.laterMini( 0 ); }
+    this.syncModes();
     this.root?.focus( { preventScroll: true } );
+  }
+  async snapMini() {
+    const m = this.mini;
+    if ( ! m || ! m.session || m.snapping || this.closed ) return false;
+    if ( this.picCount() >= PIC_PER_PAGE ) { notice( () => fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    m.snapping = true;
+    let shot = null;
+    try {
+      const c = m.session.still( PIC_LONG, PIC_RATIO );
+      if ( c ) { shot = canvasJpeg( c ); c.width = 1; c.height = 1; }
+      if ( shot ) { const mod = await import( './pic_view.js' ); shot.view = { ...mod.partMeta( this.app, this.partIds ), cam: m.session.cam }; }
+    } catch ( e ) { shot = null; }
+    m.snapping = false;
+    if ( ! shot ) { notice( t( 'np_pic_failed' ), 4000 ); return false; }
+    return this.addPicture( 'part', shot );
   }
   async snapFull() {
     const f = this.full;
@@ -2293,7 +2393,8 @@ class NotePage {
     } catch ( e ) { shot = null; }
     f.snapping = false;
     if ( ! shot ) { notice( t( 'np_pic_failed' ), 4000 ); return false; }
-    this.closeFull();
+    // full covers the page: it gives way to what she had before, so she sees the picture land; split stays
+    if ( f.kind === 'full' ) this.setMode( viewGet( VIEW_BACK, 'off' ) );
     // the picture lands chosen (moved by a drag, its handle and Delete), as any new picture does
     const ok = await this.addPicture( 'part', shot );
     const pic = ok && this.picSel ? this.picSel.box : null;
@@ -3746,14 +3847,8 @@ class NotePage {
     const menu = el( 'div', 'np-menu' );
     menu.id = 'np-add-menu';
     menu.setAttribute( 'role', 'menu' );
-    // 2026-12-17 (his ask): "Picture of this part" and "Picture of the 3D view" are one: the part's
-    // light 3D over the page, turned as she likes, and "Chụp vào trang" puts that angle on the page
-    if ( this.canAddPic() ) {
-      const full = this.picCount() >= PIC_PER_PAGE;
-      const pr = this.menuRow( menu, full ? 'np_pic_full' : 'add_3d', 'cube', () => { if ( ! full ) this.openFull(); } );
-      pr.id = 'np-add-3d';
-      if ( full ) pr.setAttribute( 'aria-disabled', 'true' );
-    }
+    // 2026-12-17 (his ask): no 3D entry here: the 3D button of the bar opens the part's 3D, and its camera
+    // puts the angle on the page
     if ( this.canAddPhoto() ) {
       const full = this.picCount() >= PIC_PER_PAGE;
       const fr = this.menuRow( menu, full ? 'np_pic_full' : 'add_photo', 'camera', () => { if ( ! full ) this.addPhoto(); } );
@@ -3777,7 +3872,7 @@ class NotePage {
       shapes.append( b );
     }
     menu.append( shapes );
-    this.menuRow( menu, 'np_new', 'plus', () => this.newPage() );
+    // (his ask: New page is on the bar only)
     this.popupAt( anchor, menu, 'centre' );
   }
   // the page's place: the page before, the page after, a new page
@@ -4005,9 +4100,8 @@ class NotePage {
     this.o.onClose?.( { pageId: this.page.id, stored: this.stored, thumb, handoff: !! this.handoff } );
   }
   teardown() {
-    if ( ! ( this.handoff && ! this.split && this.passMini() ) ) this.closeMini();
-    this.closeFull( true );
-    document.getElementById( 'np-modes-split' )?.remove();
+    if ( ! ( this.handoff && this.passMini() ) ) this.closeMini();
+    if ( ! ( this.handoff && this.passFull() ) ) this.closeFull( true );
     if ( this.lockIds && this.app.partLock === this.lockIds ) { this.app.partLock = null; this.app.partLockName = null; }
     this.focusSplit( true );
     clearTimeout( this.miniT );

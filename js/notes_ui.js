@@ -858,11 +858,25 @@ class NotesFeature {
     }
     const mp = this.app.manifest.parts.find( ( x ) => x.id === tg.part );
     if ( ! mp ) return null;
+    // (his report: scrolling lagged at each new part) a turn of the book does not stop for the 3D view and
+    // the card behind the notes: they follow once the scroll is at rest
+    if ( extra && extra.book ) { this.showLater( tg.part ); return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, startView: extra.startView, carry: extra.carry } ); }
     this.showPart( tg.part );
-    if ( extra && extra.book ) return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, startView: extra.startView, carry: extra.carry } );
     return this.openPageOf( this.partInfo( mp ), { pageId: tg.page, enter: dir } );
   }
+  showLater( id ) {
+    clearTimeout( this.showT );
+    const go = () => {
+      const pg = openPage();
+      if ( pg && ( pg.going || ( pg.ink && pg.ink.glideNow && pg.ink.glideNow() ) ) ) { this.showT = setTimeout( go, 250 ); return; }
+      this.showT = 0;
+      if ( pg && pg.part && pg.part.id !== id ) return; // she went on to another part
+      this.showPart( id );
+    };
+    this.showT = setTimeout( go, 400 );
+  }
   showPart( id ) {
+    clearTimeout( this.showT ); this.showT = 0;
     this.closeMyNotes();
     if ( this.viewer.selected !== id && this.viewer.parts.has( id ) ) this.app.pickFromList( id );
     this.card.showTab( 'notes' );

@@ -29,6 +29,8 @@ const EXTRA = {
   display_menu: { en: 'Display options', vi: 'Tùy chọn hiển thị' },
   credits: { en: 'Credits', vi: 'Nguồn' },
   reload: { en: 'Reload page', vi: 'Tải lại trang' },
+  // 2026-12-17 (his ask): not like Reset (Đặt lại) and not beside it: a row of the Display menu only
+  reload_app: { en: 'Reload the app', vi: 'Tải lại ứng dụng' },
   reset_full: { en: 'Reset: show everything, home view', vi: 'Đặt lại: hiện tất cả, về góc nhìn ban đầu' },
   parts_open: { en: 'Open the parts list', vi: 'Mở danh sách các phần' },
   parts_close: { en: 'Close the parts list', vi: 'Đóng danh sách các phần' },
@@ -678,6 +680,9 @@ const SECTION_TEXT = {
   np_new_after: {"vi": "Trang mới sau trang này", "en": "New page after this one"},
   np_view_edit: {"vi": "Đổi góc nhìn", "en": "Change view"},
   np_split: {"vi": "Chia đôi màn hình", "en": "Split screen"},
+  np_view3d: {"vi": "Mô hình 3D", "en": "3D model"},
+  np_view3d_tip: {"vi": "Chạm: bật hoặc tắt · Giữ: chọn Thu nhỏ, Chia đôi, Toàn màn hình", "en": "Tap: on or off · Hold: choose Mini, Split, Full"},
+  np_view3d_off: {"vi": "Tắt mô hình 3D", "en": "Turn off the 3D model"},
   np_mini: {"vi": "Mô hình 3D", "en": "3D model"},
   np_mini_label: {"vi": "Mô hình 3D nhỏ của phần này", "en": "Small 3D model of this part"},
   np_lock: {"vi": "Đang mở ghi chú: {part}. Đóng ghi chú để chọn phần khác.", "en": "Notes open: {part}. Close the notes to choose another part."},
