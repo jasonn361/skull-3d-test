@@ -265,7 +265,9 @@ export class EdgeInk {
     this._swapped = [];
     // reach of a heavy line: R CSS pixels, but never more than maxMm on the model (zoomed far
     // out, the lines of small parts would run together), and never under minR
-    this.R = 2.7; this.maxMm = 2.2; this.minR = 1.5;
+    // 2026-12-17 (asked: outlines too thick, inner lines lost zoomed out): 2.7 / 2.2 / 1.5 drew a
+    // contour so heavy that, zoomed out, it ran over the thin inner lines; now it thins with the zoom (2.0 close up was a bit too thin)
+    this.R = 2.4; this.maxMm = 1.2; this.minR = 1.0;
     this.lastCalls = 0;
     this.lastTriangles = 0;
   }
