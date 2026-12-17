@@ -205,7 +205,7 @@ def options(cards, facts, cid, bone, kind):
     """The item and three other landmarks of the same bone that have an identity fact, same kind first."""
     have = {f['id'] for f in facts if f.get('status') == 'cross_checked'}
     pool = [c for c in cards if c.get('type') == 'landmark' and c['part'] == bone and c['id'] != cid and f'f.{c["id"]}.identity' in have
-            and c['names']['vi'] != ITEMS[cid][4]['vi']]
+            and c['names']['vi'] != ITEMS[cid][4]['vi'] and not c['id'].endswith('.nutrient_foramen')]
     pool.sort(key=lambda c: (c.get('kind') != kind, c.get('depth') != 'core', c['id']))
     return [cid] + [c['id'] for c in pool[:3]]
 
@@ -269,11 +269,13 @@ def main():
                            'facts': [f[0] for f in facts], 'contains': []})
         bone_vi = {'femur': 'xương đùi', 'hip_bone': 'xương chậu', 'calcaneus': 'xương gót', 'tibia': 'xương chày', 'fibula': 'xương mác'}[bone]
         bone_en = {'femur': 'femur', 'hip_bone': 'hip bone', 'calcaneus': 'calcaneus', 'tibia': 'tibia', 'fibula': 'fibula'}[bone]
-        Q['questions'].append({'item': cid, 'depth': depth, 'id': f'point_it.identity:{cid}', 'kind': 'point_it', 'template': 'identity', 'facts': [],
-                               'prompt': {'vi': f'Chạm vào: {names["vi"]} ({bone_vi})', 'en': f'Tap: {names["en"]} ({bone_en})'}})
+        typical = cid.endswith('.nutrient_foramen')  # a typical area is never asked for on the model (selftest rule)
+        if not typical:
+            Q['questions'].append({'item': cid, 'depth': depth, 'id': f'point_it.identity:{cid}', 'kind': 'point_it', 'template': 'identity', 'facts': [],
+                                   'prompt': {'vi': f'Chạm vào: {names["vi"]} ({bone_vi})', 'en': f'Tap: {names["en"]} ({bone_en})'}})
         Q['questions'].append({'item': cid, 'depth': depth, 'id': f'reveal.identity:{cid}', 'kind': 'reveal', 'template': 'identity', 'facts': [facts[0][0]]})
         opts = options(C['cards'], F['facts'], cid, bone, kind)
-        if len(opts) == 4:
+        if len(opts) == 4 and not typical:
             why = {o: f'f.{o}.identity' for o in opts}
             Q['questions'].append({'item': cid, 'depth': depth, 'id': f'mcq.identity:{cid}', 'kind': 'mcq', 'template': 'identity', 'facts': [facts[0][0]],
                                    'prompt': {'vi': 'Vùng được tô sáng là mốc giải phẫu nào?', 'en': 'Which landmark is in the highlighted area?'},
