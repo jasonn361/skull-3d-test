@@ -93,6 +93,8 @@ def main():
                     if grow > 0:
                         grown.append(f'{eid}:{lv}+{grow * 1000:.1f}mm')
                 assert reg, (eid, lv)
+                if 'tube' in s:   # a canal inside the bone: its true course, drawn as a tube seen through the bone
+                    reg = {**reg, 'tube': [[round(float(x), 5) for p in line for x in p] for line in s['tube']], 'r': s.get('tube_r', 1.0)}
                 R[lv]['marks'][eid] = {**mark, lv: reg}
             p, n = anchors[0]
             n = s.get('view', n)  # the side the camera looks from when it is selected

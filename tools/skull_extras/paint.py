@@ -1,6 +1,6 @@
 """Turn shapes into per-level fields (both sides for paired items on one midline part)."""
 import numpy as np
-from sk import load, ellipse_field, band_field, zy_field, MIR, unit, snap
+from sk import load, ellipse_field, band_field, zy_field, MIR, unit, snap, dist_to_polyline
 
 
 def sides(spec):
@@ -26,7 +26,7 @@ def sides(spec):
 def field(spec, lv):
     """< 0 inside. Coarser levels follow the full level's painted surface: distance to its inside vertices less a
     margin, on vertices facing the same way (their few vertices would otherwise leave the shape a sliver)"""
-    if lv != 'full' and 'zy' not in spec and 'near' not in spec:   # (an outline is big: each level paints it on its own)
+    if lv != 'full' and not {'zy', 'near', 'near_lines', 'spots'} & set(spec):   # (an outline is big: each level paints it on its own)
         from scipy.spatial import cKDTree
         M = load()
         mf, m = M['full'][spec['part']], M[lv][spec['part']]
@@ -58,6 +58,14 @@ def _field(spec, lv):
             parts, gap = s['near']
             other = np.vstack([M[lv][p]['v'] for p in parts])
             f = np.minimum(f, cKDTree(other).query(m['v'])[0] - gap)
+        if 'near_lines' in s:   # a canal's own wall: the surface round its course
+            lines, gap = s['near_lines']
+            for line in lines:
+                f = np.minimum(f, dist_to_polyline(m['v'], np.asarray(line)) - gap)
+        if 'spots' in s:   # round spots (a canal's openings)
+            pts, r = s['spots']
+            for p in pts:
+                f = np.minimum(f, np.linalg.norm(m['v'] - np.asarray(p), axis=1) - r)
     return f
 
 
@@ -122,7 +130,7 @@ def drawn(spec, lv, rim=1.6, steps=24):
 
 def expected_mm2(spec):
     """the shape's own area (both sides), mm2"""
-    if 'zy' in spec or 'near' in spec:   # an outline / a contact: its painted area on the full level
+    if {'zy', 'near', 'near_lines', 'spots'} & set(spec):   # an outline / a contact: its painted area on the full level
         from sk import region_area_mm2
         return region_area_mm2(load()['full'][spec['part']], _field(spec, 'full'))
     tot = 0.0
