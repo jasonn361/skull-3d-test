@@ -110,7 +110,8 @@ def build_landmarks(M):
     out_l, out_m = [], {}
     # the right hip bone: the leg's own records; the left: their mirror
     for l in leg_l:
-        if l['part'] != 'hip_bone_r':
+        # (the leg's joints and spaces, tools/joint_marks/build.py, are the pelvis's own items here)
+        if l['part'] != 'hip_bone_r' or l.get('card'):
             continue
         out_l.append(copy.deepcopy(l))
         out_m[l['id']] = copy.deepcopy(leg_marks[l['id']])

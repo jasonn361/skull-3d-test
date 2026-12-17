@@ -356,7 +356,21 @@ class LandmarkFeature {
     const entry = this.byId.get( id ), view = entry?.card.view;
     const left = /_l$/.test( entry?.part || '' ) && view?.[ 0 ] !== 0 && Math.abs( view?.[ 0 ] ) < 3;
     const pose = Array.isArray( view ) && view.length === 2 ? { ...found, theta: left ? - view[ 0 ] : view[ 0 ], phi: view[ 1 ] } : found;
-    const chunks = [ ...viewer.parts.keys() ].filter( ( p ) => ! viewer.parts.get( p ).hidden ).map( ( p ) => viewer._partPoints( p ) ).filter( Boolean );
+    // (a joint or a space, card.frame "own": only the bones it lies on are framed, not the whole region)
+    // (a joint or a space, card.frame "own": only its bones near its pieces are framed, not the whole region
+    // nor the whole of a long bone: the elbow, not the arm)
+    const own = entry?.card.frame === 'own' ? ( this.byCard.get( entry.card.id ) || [] ).filter( ( e ) => viewer.parts.get( e.part )?.mesh && ! viewer.parts.get( e.part ).hidden ) : null;
+    const near = ( e ) => {
+      const pts = viewer._partPoints( e.part ), out = [];
+      if ( ! pts || ! e.p ) return pts;
+      for ( let i = 0; i < pts.length; i += 3 ) {
+        const dx = pts[ i ] - e.p[ 0 ], dy = pts[ i + 1 ] - e.p[ 1 ], dz = pts[ i + 2 ] - e.p[ 2 ];
+        if ( dx * dx + dy * dy + dz * dz < 0.0025 ) out.push( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] );
+      }
+      return out.length ? new Float32Array( out ) : null;
+    };
+    const chunks = own?.length ? own.map( near ).filter( Boolean )
+      : [ ...viewer.parts.keys() ].filter( ( p ) => ! viewer.parts.get( p ).hidden ).map( ( p ) => viewer._partPoints( p ) ).filter( Boolean );
     const points = new Float32Array( chunks.reduce( ( n, c ) => n + c.length, 0 ) );
     let at = 0;
     for ( const c of chunks ) { points.set( c, at ); at += c.length; }
