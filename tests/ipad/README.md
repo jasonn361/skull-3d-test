@@ -1,0 +1,63 @@
+# iPad release tests
+
+Automatic checks that tap through the app the way a student does on an iPad, so nobody has to
+test by hand. They open the app in a headless Chromium at iPad size (portrait 810x1080 and
+landscape 1080x810), with touch only, and go through:
+
+| check | what it does |
+|---|---|
+| `boot` | the app opens, the model is drawn, no errors or missing files |
+| `view3d` | a finger drag turns the model, a flick keeps it gliding and it comes to rest, a view button turns it |
+| `card` | a tap on a bone opens its card, every tab shows something, X closes it |
+| `notes` | a new lined page is saved the moment it opens; finger drawing is saved; a sticky note is added and saved; the scroll handle and one-finger scrolling move the page; after a reload every page, stroke and sticky note is still there |
+| `fillin` | a fill-in (label) page makes all its figure pages at once, no "Next figures" button, Show answers works |
+| `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
+| `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
+| `language` | the English view has no Vietnamese text (main view, every card tab, review dashboard) and switching back gives the Vietnamese view |
+| `regions` | every ready region opens with its model and no errors (portrait) |
+
+Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
+
+## Run
+
+Needs Node 18+ and Playwright's Chromium (once: `cd tests/ipad && npm install && npx playwright install chromium`).
+
+```
+node tests/ipad/run.mjs                       # this repository's root as the site
+node tests/ipad/run.mjs --site path/to/site   # the folder about to be published
+node tests/ipad/run.mjs --url https://…/      # an already-served site (e.g. the live app)
+node tests/ipad/run.mjs --only notes,exam --orient portrait
+node tests/ipad/run.mjs --skip momentum       # leave out the flick-glide check (a site without momentum yet)
+```
+
+Exit code `0` = all passed, `1` = something failed, `2` = the tests could not run. The last line
+is `IPAD TESTS: PASS` or `IPAD TESTS: FAIL (n/m checks passed)`. The report goes to
+`tests/ipad/results/<time>/` (or `--out DIR`): `report.md`, `report.json`, and `index.html` with
+the pictures taken along the way.
+
+## As the publish gate
+
+Before a release, run it on the exact folder that will be published and stop if it fails:
+
+```
+node tests/ipad/run.mjs --site <build>/site --out <build>/ipad-tests || exit 1
+```
+
+A machine without a GPU draws the 3D view with SwiftShader (the default flags). On a PC with a
+GPU, `--gpu` uses it and is faster. The whole run takes about 8 minutes in the cloud.
+
+## Audit tour (not a gate)
+
+`node tests/ipad/tour.mjs [--site DIR | --url URL]` walks a whole study session (card tabs, notes
+pages and menus, fill-in page, My notes, review dashboard tabs, a question, the mock exam and its
+result) in Vietnamese and English, portrait and landscape, and saves `tour.html` with the two
+languages side by side, plus `findings.md`: VI labels that wrap where EN fits, text cut off,
+low contrast, small tap targets and Vietnamese left in the English view. It is the starting
+point of the weekly bug sweep and of the audit after each major update.
+
+## Adding a check
+
+Checks are in `checks.mjs`: an `id`, a `title` and `run( t )`, where `t.page` is the app,
+`t.ok( pass, label, detail )` records a result, `t.shot( name )` saves a picture and
+`t.open( query )` opens another fresh tab. Helpers for touch gestures, picture comparison and the
+notes store are in `lib.mjs`.
