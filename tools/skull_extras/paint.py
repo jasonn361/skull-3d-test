@@ -26,7 +26,7 @@ def sides(spec):
 def field(spec, lv):
     """< 0 inside. Coarser levels follow the full level's painted surface: distance to its inside vertices less a
     margin, on vertices facing the same way (their few vertices would otherwise leave the shape a sliver)"""
-    if lv != 'full':
+    if lv != 'full' and 'zy' not in spec:   # (an outline is big: each level paints it on its own)
         from scipy.spatial import cKDTree
         M = load()
         mf, m = M['full'][spec['part']], M[lv][spec['part']]

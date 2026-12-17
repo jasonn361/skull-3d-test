@@ -69,6 +69,7 @@ def main():
     for i, (cid, spec) in enumerate(sorted(shapes.items())):
         kind = spec['kind']
         z, k = ZK[kind]
+        k = spec.get('k', k)   # a wide area (a fossa over several bones) is a zone: a wash under the others
         z = round(z + 0.001 * i, 4)
         parts = paint.pieces(spec)
         for part, s in parts:
