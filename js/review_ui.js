@@ -291,7 +291,7 @@ export function questionView( view, ctx ) {
     const settle = ( v, list ) => {
       after.append( verdictLine( v.ok ) );
       if ( hide ) { finish(); return; }
-      const names = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).filter( Boolean );
+      const names = ( v.right || [] ).map( ( k ) => nameOf( engine.answerName( view.qid, k ) ) || k ).filter( Boolean );
       if ( names.length ) after.append( el( 'p', 'rv-answer', names.join( ', ' ) ) );
       finish();
     };
@@ -363,7 +363,7 @@ export function questionView( view, ctx ) {
         sayStates( list );
         after.append( verdictLine( v.ok ) );
         if ( hide ) { finish(); return; }
-        const rightName = ( v.right || [] ).map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' );
+        const rightName = ( v.right || [] ).map( ( k ) => nameOf( engine.answerName( view.qid, k ) ) || k ).join( ', ' );
         after.append( el( 'p', 'rv-answer', v.claimTrue ? t( 'q_tf_was_true' ) : fill( t( 'q_tf_was_false' ), { name: rightName } ) ) );
         finish();
       } );
@@ -404,7 +404,7 @@ export function questionView( view, ctx ) {
       if ( ! hide ) sayStates( list );
       after.append( verdictLine( v.ok ) );
       if ( hide ) { finish(); return; }
-      if ( ! v.ok ) after.append( el( 'p', 'rv-answer', v.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) ) );
+      if ( ! v.ok ) after.append( el( 'p', 'rv-answer', v.right.map( ( k ) => nameOf( engine.answerName( view.qid, k ) ) || k ).join( ', ' ) ) );
       finish();
     } );
     check.hidden = false;
@@ -431,7 +431,7 @@ export function questionView( view, ctx ) {
       input.disabled = check.disabled = show.disabled = true;
       after.append( verdictLine( v.ok ) );
       if ( hide ) { finish(); return; }
-      const names = ( v.right || [] ).map( ( k ) => ( view.template === 'number' ? k : nameOf( engine.names( k ) ) || k ) ).filter( Boolean );
+      const names = ( v.right || [] ).map( ( k ) => ( view.template === 'number' ? k : nameOf( engine.answerName( view.qid, k ) ) || k ) ).filter( Boolean );
       if ( names.length ) after.append( el( 'p', 'rv-answer', names.join( ', ' ) ) );
       finish();
     };
