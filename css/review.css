@@ -98,7 +98,8 @@ body.reviewing:not(.rv-card-front) #hint { display: none; }
   .rv-seg-btn[aria-pressed="true"], .rv-toggle[aria-pressed="true"], .rv-btn.chosen { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .rv-dot { forced-color-adjust: none; background: Highlight; }
 }
-.rv-name::first-letter, .rv-answer::first-letter { text-transform: uppercase; }
+/* sentence case (person, 2026-12-17): a name that starts a button or a line starts with a capital */
+.rv-name::first-letter, .rv-answer::first-letter, .rv-option::first-letter, .rv-why li::first-letter, .dash-small::first-letter { text-transform: uppercase; }
 
 /* the mock exam (exam.js) */
 .rv-exam { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
