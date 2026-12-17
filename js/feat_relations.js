@@ -557,7 +557,7 @@ class RelationsFeature {
     const actions = element( 'div', 'rel-actions' );
     const shown = this.placeOf( view );
     if ( this.hasRegion( shown ) ) {
-      const show = button( fill( t( 'rel_show_place' ), { name: this.entityName( shown ) } ), 'rel-action primary', () => this.lightPlace( shown, true ) );
+      const show = button( fill( t( /^(tooth|teeth)[._]/.test( shown ) ? 'rel_show_place_tooth' : 'rel_show_place' ), { name: this.entityName( shown ) } ), 'rel-action primary', () => this.lightPlace( shown, true ) );
       show.dataset.show = shown;
       actions.append( show );
     }

@@ -118,7 +118,7 @@ export class ReviewModel {
     this.alone = ( this.alone || [] ).concat( others );
     if ( ! this.noticed ) {
       this.noticed = true;
-      notice( () => fill( t( 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
+      notice( () => fill( t( /^tooth_\d/.test( entry.part ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
     }
     return true;
   }
