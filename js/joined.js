@@ -63,7 +63,10 @@ export function joinManifests( section, list ) {
     const ls = list.map( ( x ) => x.levels?.[ name ] );
     if ( ls.some( ( l ) => ! l ) ) continue;
     const sum = ( key ) => ls.reduce( ( s, l ) => s + ( l[ key ] || 0 ), 0 );
-    m.levels[ name ] = { file: ls[ 0 ].file, files: ls.map( ( l ) => l.file ), triangles: sum( 'triangles' ), vertices: sum( 'vertices' ), bytes: sum( 'bytes' ), bbox: box( ls.map( ( l ) => l.bbox ) ) };
+    // (a part two members share is drawn once: its triangles count once)
+    const twice = list.slice( 1 ).flatMap( ( x, i ) => ( x.parts || [] ).filter( ( p ) => list.slice( 0, i + 1 ).some( ( y ) => ( y.parts || [] ).some( ( q ) => q.id === p.id ) ) ) );
+    const extra = twice.reduce( ( s, p ) => s + ( p.triangles?.[ name ] || 0 ), 0 );
+    m.levels[ name ] = { file: ls[ 0 ].file, files: ls.map( ( l ) => l.file ), triangles: sum( 'triangles' ) - extra, vertices: sum( 'vertices' ), bytes: sum( 'bytes' ), bbox: box( ls.map( ( l ) => l.bbox ) ) };
   }
   m.bbox = box( list.map( ( x ) => x.bbox ) );
   m.members = list.map( ( x, i ) => ( { id: section.members[ i ].id, parts: ( x.parts || [] ).map( ( p ) => p.id ) } ) );

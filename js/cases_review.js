@@ -141,7 +141,7 @@ export async function runCases( app, { check, stage, out } ) {
   // the filter is what keeps them out: without it the same file holds them
   const raw = f.questionsData.questions.filter( ( q ) => skip.has( q.kind + '.' + q.template ) ).length;
   const off = filterQuestions( f.questionsData, { skipKinds: [], facts: f.content.facts } );
-  if ( app.section.id === 'lower_limb' ) check( 'review: the file holds attachment questions, so the filter matters', raw > 50 && off.data.questions.some( ( q ) => skip.has( q.kind + '.' + q.template ) ), raw );
+  if ( [ 'lower_limb', 'leg_pelvis_view' ].includes( app.section.id ) ) check( 'review: the file holds attachment questions, so the filter matters', raw > 50 && off.data.questions.some( ( q ) => skip.has( q.kind + '.' + q.template ) ), raw );
   // (brief 41: the arm's file was made with no attachment question at all, PLAN 5.5)
   else check( 'review: the file holds no attachment question (none were made for this region)', raw === 0 && ! off.data.questions.some( ( q ) => skip.has( q.kind + '.' + q.template ) ), raw );
   let hidden = 0;
