@@ -22,15 +22,17 @@ from shapely.geometry import Polygon, Point, LineString, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
+from femur_cut import femur_cut, trabecular_holes
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LEVELS = {
     # turn segments, profile step (m), spongy hole spacing (m), hole sides, tube sides
     # tol: polygons simplified to this (m); inner: turn segments of parts hidden inside the bone
-    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005),
-    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003),
-    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018),
+    # trab, strut: spongy bone's spaces (Voronoi seed spacing) and strut width, m
+    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, trab=0.0058, strut=0.0019),
+    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, trab=0.0048, strut=0.0016),
+    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, trab=0.0040, strut=0.0014),
 }
 
 # ------------------------------------------------------------------ 1. long bone (y up, cut face in z = 0, facing +z)
@@ -306,13 +308,8 @@ def compact_block(lv, rng):
     parts['bc_endosteum_blk'] = [prism(box(xb[3], z0, xb[4], z1), 0.0, BH - 0.0006, frame=_xz_frame())]
     # trabeculae: the spongy bone on the marrow side, struts round large spaces
     tr = box(xb[4], z0, xb[5], z1)
-    sp = []
-    for zc in np.arange(z0 + 0.004, z1, 0.0085):
-        for xc in np.arange(xb[4] + 0.005, xb[5] - 0.002, 0.0085):
-            p = Point(xc + rng.uniform(-0.0015, 0.0015), zc + rng.uniform(-0.0015, 0.0015))
-            e = s_rotate(s_scale(Point(0, 0).buffer(1, quad_segs=3), rng.uniform(0.0024, 0.0034), rng.uniform(0.0026, 0.004)), rng.uniform(0, 180))
-            sp.append(s_translate(e, p.x, p.y))
-    trab = tr.difference(unary_union(sp))
+    # irregular Voronoi spaces, as in the femur's spongy ends
+    trab = tr.difference(trabecular_holes(box(xb[4] - 0.003, z0 - 0.003, xb[5] + 0.003, z1 + 0.003), 0.0062, 0.0017, 1.3, rng, quad=2))
     parts['bc_trabecula'] = [prism(trab, 0.0, BH * 0.82, frame=_xz_frame())]
     # perforating canals: dark channels across the front face, from the periosteum to the central canals
     front_row = [c for c in centres if abs(c[1] - z1) < 1e-6]
@@ -361,16 +358,8 @@ def vault_slice(lv, rng):
     outer_t = arc_band(r_in0 + T_IN + T_DIP, R - T_PER)
     per = arc_band(R - T_PER, R)
     # diploe's spaces on the cut face
-    holes = []
-    keep = dip.buffer(-0.00035)
-    for t in np.linspace(math.pi / 2 - span / 2, math.pi / 2 + span / 2, int(span * R / 0.0024)):
-        for k in range(2):
-            rr = r_in0 + T_IN + T_DIP * (0.3 + 0.4 * k) + rng.uniform(-0.0004, 0.0004)
-            tt = t + (0.012 if k else 0) + rng.uniform(-0.006, 0.006)
-            p = Point(rr * math.cos(tt), rr * math.sin(tt))
-            e = s_rotate(s_scale(Point(0, 0).buffer(1, quad_segs=2), rng.uniform(0.0006, 0.0009), rng.uniform(0.0004, 0.0007)), rng.uniform(0, 180))
-            holes.append(s_translate(e, p.x, p.y))
-    holes = unary_union(holes).intersection(keep)
+    # irregular Voronoi spaces (same method as the femur's spongy bone, not stretched)
+    holes = trabecular_holes(dip.buffer(-0.0002), 0.00125, 0.00042, 1.0, rng)
     D = 0.0012
     parts = {
         'bc_inner_table': [prism(inner_t, -depth, 0.0)],
@@ -397,7 +386,8 @@ PIECE_OF = {}
 def build(level):
     lv = LEVELS[level]
     out = {}
-    for piece, fn in (('bone', long_bone), ('block', compact_block), ('vault', vault_slice)):
+    femur = lambda lv, rng: femur_cut(lv, rng, os.path.join(ROOT, 'models', 'lower_limb', 'lower_limb_full.glb'))
+    for piece, fn in (('bone', femur), ('block', compact_block), ('vault', vault_slice)):
         rng = np.random.default_rng({'bone': 7, 'block': 11, 'vault': 13}[piece])
         for pid, m in fn(lv, rng).items():
             m = m.transformed(PLACE[piece])

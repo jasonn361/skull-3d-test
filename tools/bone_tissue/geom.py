@@ -287,6 +287,10 @@ def ellipsoid(center, radii, nu=16, nv=10, frame=None):
 
 def weld(m, tol=1e-7):
     # joins corners with the same place and normal (smaller files; flat creases stay apart)
+    used = np.unique(m.tri.reshape(-1))
+    remap = np.full(len(m.pos), -1)
+    remap[used] = np.arange(len(used))
+    m = Mesh(m.pos[used], m.nrm[used], remap[m.tri])
     key = np.round(np.hstack([m.pos / tol, m.nrm * 1000]))
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     inv = inv.reshape(-1)
