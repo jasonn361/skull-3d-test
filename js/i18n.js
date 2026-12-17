@@ -99,6 +99,8 @@ const SECTION_TEXT = {
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
   aka: {"vi": "còn gọi", "en": "also called"},
+  tooth_universal: {"vi": "Ký hiệu răng (Universal)", "en": "Tooth number (Universal)"},
+  tooth_palmer: {"vi": "Ký hiệu răng (Palmer)", "en": "Tooth number (Palmer)"},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},
   // the five headings of a tooth's landmark list (2026-12-09): the vi texts are drafts for the Vietnamese reader
   lmgroup_zones: {"vi": "Vùng chính", "en": "Main parts"},
