@@ -38,7 +38,7 @@ const KEYS = ( 'tab_notes note_placeholder note_label note_saved note_full notes
   + 'save_file load_file '
   // the second pass: the one-row bar, tape, label page, lasso, shapes
   + 'tool_select tool_tape tool_add clear_page colour_orange colour_purple colour_pen_pink tape_pill tape_cover_all sel_duplicate sel_delete '
-  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_hide np_mini_size np_mode np_mode_mini np_mode_split np_mode_full np_full_label np_full_snap np_full_close np_lock add_3d np_lm np_lm_off np_lm_core np_lm_all np_view3d np_view3d_tip np_view3d_off np_drop_new np_drop_done np_drop_failed group_notes group_notes_open group_notes_new group_notes_hint np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
+  + 'add_leader add_checklist np_pin np_pin_hint np_pin_miss np_pins_hide np_pins_show np_split np_mini np_mini_label np_mini_hint np_mini_hide np_mini_size np_mode np_mode_mini np_mode_split np_mode_full np_full_label np_full_snap np_full_close np_lock add_3d np_lm np_lm_off np_lm_core np_lm_all np_view3d np_view3d_tip np_view3d_off np_toc np_toc_find np_toc_empty np_toc_none np_mini_move bg_dots bg_cornell np_look np_look_style np_look_paper np_look_default paper_white paper_cream paper_gray paper_blue paper_green look_blank look_lined look_grid look_dots look_cornell fmt_label fmt_bold fmt_italic fmt_underline fmt_strike fmt_bullets fmt_numbers np_drop_new np_drop_done np_drop_failed group_notes group_notes_open group_notes_new group_notes_hint np_mini_show np_title_ph np_title_label add_sticky sticky_colour sticky_yellow sticky_pink sticky_blue sticky_green sticky_orange np_bookmark np_bookmarked np_unbookmarked my_notes_marked add_shapes shape_line shape_arrow shape_ellipse shape_box shape_hint shape_cancel page_prev page_next np_pages page_add_draw '
   + 'bg_title bg_view_sub bg_label bg_label_sub bg_label_off label_none label_title label_sub label_show label_hide label_next label_core label_more fig_front fig_back fig_lat fig_med fig_above fig_below share_more pencil_found_short '
   // the text box (the Chữ tool)
   + 'tool_text text_box text_placeholder text_size text_small text_medium text_large text_deleted text_clash text_clash_hint' ).split( ' ' );
@@ -903,6 +903,14 @@ export async function runCases( app, { check, stage, out } ) {
           await settle();
         }
       }
+      // -- 2026-12-17 (his ask): the table of contents lists the pages and marks the open one
+      if ( ! $( 'np-toc' ).hidden ) {
+        await pg.toggleToc();
+        await until( () => !! document.querySelector( '.np-toc-page' ) || !! document.querySelector( '.np-toc-empty' ) );
+        const here = document.querySelector( '.np-toc-page.here' );
+        test( 'the table of contents lists the pages by region and part and marks the open page', !! here && here.dataset.page === pid && here.getBoundingClientRect().height >= 44 && !! document.querySelector( '.np-toc-region' ) );
+        pg.closePopup();
+      }
       // -- the pages chip: the page before, the page after
       const others = notes.pagesFor( partA ).filter( ( h ) => ! h.deleted && h.id !== pid ).length;
       $( 'np-place' ).click();
@@ -1321,7 +1329,7 @@ export async function runCases( app, { check, stage, out } ) {
         // over it; scrolled on and let go, the page mostly in view is the open one ----
         const ready = async ( p ) => { await until( () => p && p.book && p.book.go && [ 'prev', 'next' ].every( ( d ) => ! p.book.leaf[ d ] || p.book.leaf[ d ].ready ), 6000 ); await frames( 2 ); return p; };
         const geo = ( p ) => { const v = p.ink.getView(), ah = p.area.clientHeight; return { v, ah, H: p.page.sheet.h * v.scale }; };
-        const headNow = () => ( document.querySelector( '#np-head .np-name' )?.textContent || '' ) + '|' + ( $( 'np-place' )?.textContent || '' );
+        const headNow = () => ( document.querySelector( '#np-pagehead .np-name' )?.textContent || '' ) + '|' + ( $( 'np-place' )?.textContent || '' );
         // the next page's top at y (area px): the open page scrolled so far
         const nextAt = ( p, y ) => { const { v, H } = geo( p ), L = p.book.leaf.next; p.ink.setView( { scale: v.scale, ox: v.ox, oy: y - L.join - H } ); };
         const twoFingers = ( p, dy, spread = 0 ) => {

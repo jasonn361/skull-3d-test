@@ -40,6 +40,10 @@ export function cmpStamp(a, b) {
   if (wa2 !== wb2) return wa2 < wb2 ? -1 : 1;
   return a < b ? -1 : a > b ? 1 : 0;
 }
+// 2026-12-17 (his ask: page colours and styles as the best notes apps have): light papers only (her ink
+// colours stay readable on every one); bgState.paper names one, bgState.kind the style
+export const PAPERS = { white: '#fbfaf6', cream: '#f7f0dc', gray: '#eef0f3', blue: '#eaf1fb', green: '#edf5ea' };
+const paperOf = b => (b && PAPERS[b.paper]) || PAPERS.white;
 const q4 = v => Math.round(v * 4) / 4;           // Math.round: halves go up
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -193,7 +197,10 @@ function shared() {
   if (!V.ink) {
     V.ink = mkEl('canvas', 'np-ink'); V.live = mkEl('canvas', 'np-live'); V.short = mkEl('canvas');
     V.bg = mkEl('div', 'np-bg'); V.bgImg = mkEl('img');
-    for (const c of [V.ink, V.live, V.bg]) {
+    // 2026-12-17 (his ask: the page's rules were drawn over the pictures' buttons): the host's controls
+    // lie in their own layer over the ink, moved with the sheet as the background is
+    V.top = mkEl('div', 'np-top');
+    for (const c of [V.ink, V.live, V.bg, V.top]) {
       const s = c.style; s.position = 'absolute'; s.left = '0'; s.top = '0'; s.pointerEvents = 'none';
       s.transformOrigin = '0 0';
     }
@@ -259,7 +266,7 @@ export class Ink {
     if (getComputedStyle(h).position === 'static') s.position = 'relative';
     s.overflow = 'hidden'; s.touchAction = 'none'; s.userSelect = 'none'; s.webkitUserSelect = 'none';
     s.webkitTouchCallout = 'none';
-    h.appendChild(v.bg); h.appendChild(v.ink); h.appendChild(v.live);
+    h.appendChild(v.bg); h.appendChild(v.ink); h.appendChild(v.live); h.appendChild(v.top);
     const on = (t, ev, fn, opt) => { t.addEventListener(ev, fn, opt); (this.off = this.off || []).push(() => t.removeEventListener(ev, fn, opt)); };
     const wrap = fn => e => { try { fn.call(this, e); } catch (err) { this.diag.errors++; this.lastError = String(err && err.stack || err); } };
     this._makeBar(on, wrap);
@@ -355,7 +362,8 @@ export class Ink {
     if (this.ro) this.ro.disconnect();
     const v = shared();
     release1(v.ink); release1(v.live);
-    for (const e of [v.ink, v.live, v.bg]) { e.style.transform = ''; if (e.parentNode) e.parentNode.removeChild(e); }
+    for (const e of [v.ink, v.live, v.bg, v.top]) { e.style.transform = ''; if (e.parentNode) e.parentNode.removeChild(e); }
+    while (v.top.lastChild) v.top.removeChild(v.top.lastChild);
     while (v.bg.lastChild && v.bg.lastChild !== v.bgImg) v.bg.removeChild(v.bg.lastChild);
     this.selection = null;
     this._clearBgImg();
@@ -406,6 +414,7 @@ export class Ink {
   }
   // a piece of the page laid over the sheet's background, under the ink (a label page's words)
   overlay(el) { const v = shared(); if (el && this.host.contains(v.bg)) v.bg.appendChild(el); }
+  overlayTop(el) { const v = shared(); if (el && this.host.contains(v.top)) v.top.appendChild(el); }
   _applyMark(m) {
     const cur = this.marks.get(m.stroke);
     if (!cur || cmpStamp(m.hlc, cur.hlc) > 0) this.marks.set(m.stroke, { del: !!m.del, hlc: m.hlc });
@@ -438,11 +447,12 @@ export class Ink {
   _applyBg() {
     const v = shared(), b = this.bgState;
     v.bg.style.width = this.sheet.w + 'px'; v.bg.style.height = this.sheet.h + 'px';
+    v.top.style.width = this.sheet.w + 'px'; v.top.style.height = this.sheet.h + 'px';
     if (b.kind === 'img' && b.url) {
       v.bgImg.style.display = 'block'; v.bgImg.src = b.url;
       if (b.revoke) this._revoke = b.url;
-      v.bg.style.backgroundColor = K.PAPER;
-    } else { this._clearBgImg(); v.bg.style.backgroundColor = K.PAPER; }
+      v.bg.style.backgroundColor = paperOf(b);
+    } else { this._clearBgImg(); v.bg.style.backgroundColor = paperOf(b); }
     this._applyTransform();
   }
 
@@ -469,7 +479,7 @@ export class Ink {
     const v = shared(), w = this.sheet.w, h = this.sheet.h;
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = K.PAPER; ctx.fillRect(0, 0, w * k, h * k);
+    ctx.fillStyle = paperOf(this.bgState); ctx.fillRect(0, 0, w * k, h * k);
     if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) { try { ctx.drawImage(v.bgImg, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
     ctx.setTransform(k, 0, 0, k, 0, 0);
     if (this.o.decor) { ctx.save(); try { this.o.decor(ctx, k); } catch (e) { /* the page without its words */ } ctx.restore(); }
@@ -544,8 +554,16 @@ export class Ink {
     if (Math.abs(last.s / f.s - 1) > 0.005) return false;       // a pinch that zooms: no glide
     let vx = (last.ox - f.ox) / dt, vy = (last.oy - f.oy) / dt;
     const sp = Math.hypot(vx, vy);
-    if (sp < K.GLIDE_START) return false;
-    if (sp > K.GLIDE_MAX) { vx *= K.GLIDE_MAX / sp; vy *= K.GLIDE_MAX / sp; }
+    // 2026-12-17 (his ask: a second flick while the page still glides "trips on itself and stops"): a
+    // flick the same way as the glide its finger caught adds to that glide, as the iPad's pages do
+    const cg = this.caughtGlide; this.caughtGlide = null;
+    if (cg && now - cg.t < 900 && vx * cg.vx + vy * cg.vy > 0 && sp >= K.GLIDE_START * 0.5) {
+      const kk = Math.pow(K.GLIDE_DECAY, Math.min(400, now - cg.t) * 0.5);
+      vx += cg.vx * kk; vy += cg.vy * kk;
+    }
+    const sp2 = Math.hypot(vx, vy);
+    if (sp2 < K.GLIDE_START) return false;
+    if (sp2 > K.GLIDE_MAX) { vx *= K.GLIDE_MAX / sp2; vy *= K.GLIDE_MAX / sp2; }
     this.glide = { vx, vy, t: now };
     this._sched();
     return true;
@@ -575,9 +593,13 @@ export class Ink {
     this._sched();
   }
   // the glide is over (settle: it ran out by itself, the view is at rest); true if there was one
-  _glideEnd(settle) {
+  _glideEnd(settle, caught) {
     if (!this.glide) return false;
+    const g = this.glide;
     this.glide = null;
+    // a finger that catches the glide: no full redraw now (it would hold up the move that follows);
+    // the glide is kept for a flick that goes on the same way
+    if (caught) { this.caughtGlide = { vx: g.vx, vy: g.vy, t: performance.now() }; return true; }
     this.redrawDue = true; this._sched();
     if (settle) this._settle();
     return true;
@@ -662,7 +684,7 @@ export class Ink {
     v.ink.style.transform = tr;
     const mv = this.st && (this.st.kind === 'move' || (this.st.kind === 'text' && this.st.recs && this.st.recs.length)) ? this.st : null;
     v.live.style.transform = mv && (mv.dx || mv.dy) ? 'translate(' + (tx + mv.dx * a.s) + 'px,' + (ty + mv.dy * a.s) + 'px) scale(' + k + ')' : tr;
-    v.bg.style.transform = 'translate(' + a.ox + 'px,' + a.oy + 'px) scale(' + a.s + ')';
+    v.bg.style.transform = v.top.style.transform = 'translate(' + a.ox + 'px,' + a.oy + 'px) scale(' + a.s + ')';
     this.cssDirty = false;
     this._syncBar();
     if (this.o.onView) this.o.onView({ s: a.s, ox: a.ox, oy: a.oy, w: this.sheet.w * a.s, h: this.sheet.h * a.s, aw: this.aw, ah: this.ah });
@@ -815,7 +837,7 @@ export class Ink {
   }
   _ruling(ctx, scale) {
     const k = this.bgState.kind;
-    if (k !== 'lined' && k !== 'grid') return;
+    if (k !== 'lined' && k !== 'grid' && k !== 'dots' && k !== 'cornell') return;
     const w = this.sheet.w, h = this.sheet.h;
     ctx.save();
     // a picture on the page covers the rules under it (the host's ruleHoles: [ [ x0, y0, x1, y1 ], ... ]);
@@ -830,11 +852,29 @@ export class Ink {
       for ( const c of cut ) { if ( c[0] > from ) at( from, c[0] ); from = Math.max( from, c[1] ); }
       if ( from < len ) at( from, len );
     };
+    // dots: a dot where the grid's lines would cross (a picture or a sticky note covers them too)
+    if (k === 'dots') {
+      const covered = (x, y) => holes.some(r => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
+      ctx.fillStyle = '#aeb8c6';
+      const d = Math.max(1.1, 1.4 / Math.max(0.5, scale)) ;
+      for (let y = K.RULE_STEP; y <= h; y += K.RULE_STEP) for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) if (!covered(x, y)) ctx.fillRect(x - d / 2, y - d / 2, d, d);
+      ctx.restore();
+      return;
+    }
     ctx.strokeStyle = K.RULE; ctx.lineWidth = 1 / scale;
     ctx.beginPath();
     for (let y = K.RULE_TOP; y <= h; y += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(a, y); ctx.lineTo(b, y); }, w, ( r ) => ( y >= r[1] && y <= r[3] ? [ r[0], r[2] ] : null ) );
     if (k === 'grid') for (let x = K.RULE_STEP; x <= w; x += K.RULE_STEP) line( ( a, b ) => { ctx.moveTo(x, a); ctx.lineTo(x, b); }, h, ( r ) => ( x >= r[0] && x <= r[2] ? [ r[1], r[3] ] : null ) );
     ctx.stroke();
+    // Cornell: a cue column on the left and a summary band at the foot, in the margin's red
+    if (k === 'cornell') {
+      const cx = Math.round(w * 0.3), sy = Math.round(h - Math.max(5, Math.round(h * 0.2 / K.RULE_STEP)) * K.RULE_STEP);
+      ctx.strokeStyle = '#e0a0a0'; ctx.lineWidth = 1.5 / scale;
+      ctx.beginPath();
+      line( ( a, b ) => { ctx.moveTo(cx, a); ctx.lineTo(cx, b); }, sy, ( r ) => ( cx >= r[0] && cx <= r[2] ? [ r[1], r[3] ] : null ) );
+      line( ( a, b ) => { ctx.moveTo(a, sy); ctx.lineTo(b, sy); }, w, ( r ) => ( sy >= r[1] && sy <= r[3] ? [ r[0], r[2] ] : null ) );
+      ctx.stroke();
+    }
     ctx.restore();
   }
   // everything in order into ctx (transform already set); box = sheet-unit window or null
@@ -898,7 +938,7 @@ export class Ink {
     let url = '';
     try {
       const c = v.short.getContext('2d');
-      c.fillStyle = K.PAPER; c.fillRect(0, 0, w, h);
+      c.fillStyle = paperOf(this.bgState); c.fillRect(0, 0, w, h);
       if (this.bgState.kind === 'img' && v.bgImg.complete && v.bgImg.naturalWidth) c.drawImage(v.bgImg, 0, 0, w, h);
       c.setTransform(k, 0, 0, k, 0, 0);
       if (this.o.decor) { c.save(); try { this.o.decor(c, k); } catch (e) { /* the page without its words */ } c.restore(); }
@@ -938,7 +978,8 @@ export class Ink {
 
   _down(e) {
     // a finger, the pen or the mouse on the page catches a glide (a finger that catches it is no tap)
-    if (this._glideEnd(false) && (e.pointerType || 'mouse') === 'touch') this.caught = e.pointerId;
+    const byTouch = (e.pointerType || 'mouse') === 'touch';
+    if (this._glideEnd(false, byTouch) && byTouch) this.caught = e.pointerId;
     if (this._own(e)) return;
     if (this.o.onDown) this.o.onDown(e);
     const t = this._time(e), type = e.pointerType || 'mouse';
@@ -1176,13 +1217,17 @@ export class Ink {
       const [gx, gy] = this._toSheet(e.clientX, e.clientY), hit = this.o.grabAt(gx, gy);
       if (hit) { this._beginTool(rec, e, t, hit); return; }
     }
-    if (this.finger || this.tool === 'text') this._beginStroke(rec, e, t, false);   // stays 'free' when nothing starts; a finger always works the text tool
+    // 2026-12-17 (his ask: one finger scrolls while typing in a box): with the text tool a finger on a box
+    // moves it; elsewhere one finger moves the page and a tap there is the tool's (a box opens or ends)
+    if (this.finger) this._beginStroke(rec, e, t, false);   // stays 'free' when nothing starts
+    else if (this.tool === 'text') { const [bx, by] = this._toSheet(e.clientX, e.clientY), h = this.o.boxAt && this.o.boxAt(bx, by); if (h && (!this.o.canDrag || this.o.canDrag(h))) this._beginStroke(rec, e, t, false); }
   }
   _touchMove(rec, e, t) {
     if (this.gest && (rec.id === this.gest.a || rec.id === this.gest.b)) return this._gestMove(rec);
     // 2026-12-16 (his ask): with finger drawing off, one finger moves the page (as two do; the pull to
     // the next page and the settle included); a tap stays a tap until it moves
-    if (!this.gest && rec.role === 'free' && !this.st && !this.finger && this.tool !== 'text' && Math.hypot(rec.cx - rec.x0, rec.cy - rec.y0) >= K.TAP_PX) {
+    // a finger that caught a glide is no tap: it moves the page from its first pixel (no stall)
+    if (!this.gest && rec.role === 'free' && !this.st && !this.finger && Math.hypot(rec.cx - rec.x0, rec.cy - rec.y0) >= (this.caught === rec.id ? 1 : K.TAP_PX)) {
       rec.role = 'gesture';
       this.gest = { a: rec.id, b: rec.id, mode: 'pan1', solo: true, id: rec.id, lx: rec.x0, ly: rec.y0, v0: { ...this.view } };
       this._setPull(0);
@@ -1199,13 +1244,18 @@ export class Ink {
   _touchEnd(rec, e, t, up) {
     if (this.st && this.st.pid === rec.id) { if (!up) this.diag.cancel++; this.endStroke(up ? 'up' : 'cancel', e, t); }
     else if (up && rec.role === 'free' && !this.st && this.caught !== rec.id && t - rec.t0 < K.TAP_MS && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX) {
-      const [x, y] = this._toSheet(e.clientX, e.clientY); if (!this._peekAt(x, y) && this.o.onFingerTap) this.o.onFingerTap(x, y);   // a finger tap opens or covers a tape (else: the host's, a picture chosen)
+      const [x, y] = this._toSheet(e.clientX, e.clientY);
+      if (this.tool === 'text' && !this.finger && this.o.onTextTap) { if (this._inSheet(x, y)) this.o.onTextTap({ x, y, type: 'touch', hit: null }); }
+      else if (!this._peekAt(x, y) && this.o.onFingerTap) this.o.onFingerTap(x, y);   // a finger tap opens or covers a tape (else: the host's, a picture chosen)
     }
     const g = this.gest;
     if (g && (rec.id === g.a || rec.id === g.b)) {
       const otherId = rec.id === g.a ? g.b : g.a, o = this.ptr.get(otherId);
       if (g.mode === 'pinch' && o) { g.mode = 'pan1'; g.id = otherId; g.lx = o.cx; g.ly = o.cy; this._track(true); }
       else this._endGesture(false);
+    } else if (up && this.caught === rec.id && !this.gest) {
+      // the finger that caught the glide let go without moving the page: the view at rest is drawn in full
+      this.caughtGlide = null; this.redrawDue = true; this._sched(); this._settle();
     }
     if (!this._anyTouchLive()) this.palmLock = false;
   }
@@ -1693,7 +1743,12 @@ export class Ink {
     if (st.kind === 'text') {
       const h = st.hit;
       if (!h) return;
-      if (!st.armed) { if (Math.hypot(x1 - x0, y1 - y0) * v.s < K.TAP_PX) return; st.armed = true; this._ride(st, h.b); }
+      if (!st.armed) {
+        if (Math.hypot(x1 - x0, y1 - y0) * v.s < K.TAP_PX) return;
+        // 2026-12-17 (his ask): a picture moves only once it is chosen (its frame shows first)
+        if (this.o.canDrag && !this.o.canDrag(h)) return;
+        st.armed = true; this._ride(st, h.b);
+      }
       // 2026-12-17 (his ask): a box can be carried onto the page before or after (the page says which
       // ways it may go: its own part's pages, or a new page at the end)
       const out = this.o.boxOut ? this.o.boxOut() : null;
@@ -1897,6 +1952,18 @@ export class Ink {
     return this.recs.filter(r => !r.erased && !r.tmp && !r.tape && r.x0 >= b[0] - m && r.x1 <= b[2] + m && r.y0 >= b[1] - m && r.y1 <= b[3] + m);
   }
   inkIn(b) { return b ? this._inside(b).length : 0; }
+  insideRecs(b) { return b ? this._inside(b) : []; }
+  // 2026-12-17: a stroke drawn elsewhere (the notes' split / full 3D view) put on the page with the
+  // pen's or highlighter's current colour and width: one ordinary stroke, one undo step
+  addStroke(points, hl) {
+    if (!points || points.length < 1 || this.count >= K.MAX_STROKES) return null;
+    const sel = this.sel[hl ? 'highlighter' : 'pen'];
+    const stroke = { hlc: this.stamp(), tool: hl ? 'highlighter' : 'pen', colour: sel.c, width: sel.w, smooth: K.SMOOTH, press: false,
+      points: points.map((p, i) => ({ x: q4(clamp(p.x, 0, this.sheet.w)), y: q4(clamp(p.y, 0, this.sheet.h)), p: 0.5, t: Math.max(0, Math.round(p.t != null ? p.t : i * 8)) })) };
+    for (let i = 1; i < stroke.points.length; i++) if (stroke.points[i].t < stroke.points[i - 1].t) stroke.points[i].t = stroke.points[i - 1].t;
+    return this._commit(stroke);
+  }
+  penLook(hl) { const sel = this.sel[hl ? 'highlighter' : 'pen'], tab = hl ? PALETTE.highlighter : PALETTE.pen; return { col: tab.colours[sel.c] || tab.colours[0], W: tab.widths[sel.w] != null ? tab.widths[sel.w] : tab.widths[hl ? 0 : 1], alpha: hl ? K.HL_ALPHA : 1 }; }
   // the box from was made the size of to: the strokes inside it are stretched with it (one undo step)
   reshape(from, to, boxAct) {
     const recs = this._inside(from);
@@ -2080,6 +2147,17 @@ export class Ink {
     return ids.length + (m ? m.act.off.length : 0);
   }
   // "Clear page": every stroke that shows is marked deleted, as one undo step
+  // the strokes inside b go (a picture deleted with what was drawn on it), with the host's boxAct: one step
+  eraseIn(b, boxAct) {
+    const ids = b ? this._inside(b).map(r => r.hlc) : [];
+    if (!ids.length) { if (boxAct) this.boxAction(boxAct); return 0; }
+    this._giveMarks(ids.map(id => this._mark(id, true)));
+    const a = { type: 'erase', hlcs: ids, undoDel: false };
+    if (boxAct) a.box = boxAct;
+    this._action(a);
+    this.redrawDue = true; this._sched();
+    return ids.length;
+  }
   clearAll() {
     this.endStroke('undo');
     if (this.selection) this.clearSelection();
@@ -2121,13 +2199,13 @@ export class Ink {
 export function paintSheet(ctx, o) {
   const p = Object.create(Ink.prototype);
   p.sheet = o.sheet; p.speedThin = false; p.recs = []; p.byId = new Map(); p.marks = new Map();
-  p.bgState = { kind: o.kind || 'blank' }; p.o = { ruleHoles: () => o.holes || [] }; p._flat = true;
+  p.bgState = { kind: o.kind || 'blank', paper: o.paper || null }; p.o = { ruleHoles: () => o.holes || [] }; p._flat = true;
   for (const s of o.strokes || []) if (s && s.points && s.points.length) p._insert(p._mkRec(s));
   for (const m of o.marks || []) p._applyMark(m);
   const k = o.k, w = o.sheet.w, h = o.sheet.h;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = K.PAPER; ctx.fillRect(0, 0, w * k, h * k);
+  ctx.fillStyle = paperOf(p.bgState); ctx.fillRect(0, 0, w * k, h * k);
   if (o.img) { try { ctx.drawImage(o.img, 0, 0, w * k, h * k); } catch (e) { /* paper */ } }
   ctx.setTransform(k, 0, 0, k, 0, 0);
   if (o.decor) { ctx.save(); try { o.decor(ctx); } catch (e) { /* without */ } ctx.restore(); }

@@ -47,7 +47,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   r.getSize( size );
   const was = {
     ratio: r.getPixelRatio(), w: size.x, h: size.y, vp: shared.uViewport.value.clone(),
-    pos: cam.position.clone(), quat: cam.quaternion.clone(), up: cam.up.clone(), fov: cam.fov, aspect: cam.aspect,
+    pos: cam.position.clone(), quat: cam.quaternion.clone(), up: cam.up.clone(), fov: cam.fov, aspect: cam.aspect, near: cam.near,
     view: cam.view && cam.view.enabled ? { ...cam.view } : null, target: ctl.target.clone(),
     scene: currentView( app ), spread: v.spreadOnSelect, suspended: v.suspended, theme: v.theme, look: v.lookMode, outlines: v.outlines,
   };
@@ -103,13 +103,18 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     up: new THREE.Vector3().fromArray( meta.cam.up ).normalize(), fov: meta.cam.fov,
   };
   const d0 = st.p.distanceTo( st.t ) || 0.3;
-  const near = Math.max( ctl.minDistance * 0.5 || 0, d0 / 12, 0.02 ), far = Math.min( Math.max( d0 * 6, ( ctl.maxDistance || 2 ) ), 9 );
+  // 2026-12-17 (his ask: small parts as a tooth could not be looked at closely): the closest look is
+  // a twelfth of the part's framing distance, whatever the main view's limit
+  const near = Math.max( d0 / 12, 0.006 ), far = Math.min( Math.max( d0 * 6, ( ctl.maxDistance || 2 ) ), 9 );
   // the live size: drawn as the still is (its CSS size, long px on its long side, so the lines have
   // the still's weight), with as many pixels as the frame has on the screen, but not past what an old
   // iPad keeps up with (1100 on the long side)
   const cw = aspect >= 1 ? long : Math.max( 24, Math.round( long * aspect ) ), ch = aspect >= 1 ? Math.max( 24, Math.round( long / aspect ) ) : long;
-  const px = Math.min( 1100, Math.max( cssSize.w, cssSize.h ) * Math.min( window.devicePixelRatio || 1, 2 ) );
-  const ratio = Math.max( 0.25, Math.min( 2, px / Math.max( cw, ch ) ) );
+  // 2026-12-17 (his ask: the full and split views were "very pixelated"): those pass maxPx and get the
+  // main view's own sharpness (its pixel ratio on the screen, up to maxPx on the long side)
+  const dpr = Math.min( window.devicePixelRatio || 1, 2 ), sharp = opts.maxPx ? Math.min( dpr, v.highRatio || dpr ) : dpr;
+  const px = Math.min( opts.maxPx || 1100, Math.max( cssSize.w, cssSize.h ) * sharp );
+  const ratio = Math.max( 0.25, Math.min( opts.maxPx ? 4 : 2, px / Math.max( cw, ch ) ) );
   canvas.width = Math.round( cw * ratio ); canvas.height = Math.round( ch * ratio );
   const ctx = canvas.getContext( '2d' );
   let raf = 0, closed = false, frames = 0;
@@ -130,30 +135,28 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     cam.lookAt( st.t );
     cam.fov = st.fov;
     cam.aspect = asp;
+    cam.near = Math.max( 0.001, Math.min( 0.01, st.p.distanceTo( st.t ) * 0.25 ) );
     cam.clearViewOffset();
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld( true );
     ctl.target.copy( st.t );
   };
-  const paint = ( c2, w, h ) => {
-    const g = c2.createLinearGradient( 0, 0, 0, h );
-    g.addColorStop( 0, '#eef1f6' ); g.addColorStop( 1, '#dde3ec' );
-    c2.fillStyle = g; c2.fillRect( 0, 0, w, h );
-  };
-  // 2026-12-17 (his ask): the notes' own 3D view (corner, split, full) has the main 3D view's background,
-  // read from the page's colours each frame (a theme change follows); a picture taken stays on paper
+  // 2026-12-17 (his asks): the notes' own 3D view (corner, split, full) has the main 3D view's background,
+  // read from the page's colours each frame (a theme change follows); since the pictures were white
+  // under a dark view, a picture taken (and one being turned) has that same background
   const appBg = () => {
     const cs = getComputedStyle( document.documentElement );
     return [ cs.getPropertyValue( '--bg1' ).trim() || '#1d222b', cs.getPropertyValue( '--bg2' ).trim() || '#11151b' ];
   };
-  const paintLive = opts.bg === 'app' ? ( c2, w, h ) => {
+  const paint = ( c2, w, h ) => {
     const [ a, b ] = appBg(), g = c2.createLinearGradient( 0, 0, 0, h );
     g.addColorStop( 0, a ); g.addColorStop( 1, b );
     c2.fillStyle = g; c2.fillRect( 0, 0, w, h );
     const s = c2.createRadialGradient( w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max( w, h ) * 0.6 );
     s.addColorStop( 0, 'rgba(120,136,160,0.30)' ); s.addColorStop( 0.7, 'rgba(120,136,160,0)' );
     c2.fillStyle = s; c2.fillRect( 0, 0, w, h );
-  } : paint;
+  };
+  const paintLive = paint;
   const draw = () => {
     raf = 0;
     if ( closed ) return;
@@ -267,6 +270,28 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     const k = st.t.clone().sub( o ).dot( f ) / ( d.dot( f ) || 1 );
     return { p: r5( o.clone().add( d.clone().multiplyScalar( k ) ) ), n: r5( f.clone().negate() ), on: false };
   };
+  // 2026-12-17: the spot under ( fx, fy ) of another view m ({ p, t, up, fov, aspect }: a picture's own
+  // camera), on the part as anchorAt finds it
+  const anchorFor = ( m, fx, fy ) => {
+    if ( ! m || ! Array.isArray( m.p ) || ! Array.isArray( m.t ) ) return null;
+    const c = new THREE.PerspectiveCamera( m.fov || 30, m.aspect || 1, 0.001, 1000 );
+    const eye = new THREE.Vector3().fromArray( m.p ), at = new THREE.Vector3().fromArray( m.t );
+    c.position.copy( eye ); if ( Array.isArray( m.up ) ) c.up.fromArray( m.up ); c.lookAt( at ); c.updateMatrixWorld(); c.updateProjectionMatrix();
+    const ids = soloIds.length ? soloIds : ( Array.isArray( opts.pinPart ) ? opts.pinPart : [ opts.pinPart ] );
+    let meshes = ids.map( ( id ) => id && v.parts.get( id )?.mesh ).filter( ( x ) => x && x.visible );
+    if ( ! meshes.length ) meshes = [ ...v.parts.values() ].map( ( x ) => x.mesh ).filter( ( x ) => x && x.visible );
+    const rc = new THREE.Raycaster();
+    rc.setFromCamera( new THREE.Vector2( fx * 2 - 1, - fy * 2 + 1 ), c );
+    const hit = meshes.length ? rc.intersectObjects( meshes, false )[ 0 ] : null;
+    if ( hit ) {
+      const n = hit.face ? hit.face.normal.clone().transformDirection( hit.object.matrixWorld ) : eye.clone().sub( hit.point ).normalize();
+      if ( n.dot( eye.clone().sub( hit.point ) ) < 0 ) n.negate();
+      return { p: r5( hit.point ), n: r5( n ), on: true };
+    }
+    const f = at.clone().sub( eye ).normalize(), o = rc.ray.origin, d = rc.ray.direction;
+    const k = at.clone().sub( o ).dot( f ) / ( d.dot( f ) || 1 );
+    return { p: r5( o.clone().add( d.clone().multiplyScalar( k ) ) ), n: r5( f.clone().negate() ), on: false };
+  };
   // pointers on the frame (the note page does not take them: no ink, no move of the page)
   const pts = new Map();
   let pinch = null;
@@ -339,7 +364,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     get cam() { return camNow(); },
     get pinning() { return pinning; },
     set pinning( on ) { pinning = !! on; canvas.classList.toggle( 'pinning', pinning ); },
-    pinAt, anchorAt,
+    pinAt, anchorAt, anchorFor,
     turn, zoom, pan,
     redraw() { ask(); },
     // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes
@@ -373,7 +398,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         r.setSize( was.w, was.h, false );
         shared.uViewport.value.copy( was.vp );
         cam.position.copy( was.pos ); cam.quaternion.copy( was.quat ); cam.up.copy( was.up );
-        cam.fov = was.fov; cam.aspect = was.aspect;
+        cam.fov = was.fov; cam.aspect = was.aspect; cam.near = was.near;
         cam.clearViewOffset();
         if ( was.view ) cam.setViewOffset( was.view.fullWidth, was.view.fullHeight, was.view.offsetX, was.view.offsetY, was.view.width, was.view.height );
         cam.updateProjectionMatrix();

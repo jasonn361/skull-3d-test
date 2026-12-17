@@ -981,7 +981,7 @@ export class Notes {
   // the box hlc is replaced by a new box (the fields given over the old box's)
   editBox( page, hlc, fields ) {
     const old = this._boxOf( page && page.id, hlc );
-    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic, note: old.note, at: old.at, h: old.h } : {}, fields || {} ) );
+    return this._boxWrite( page, hlc, Object.assign( {}, old ? { x: old.x, y: old.y, w: old.w, text: old.text, colour: old.colour, size: old.size, pic: old.pic, note: old.note, at: old.at, h: old.h, fmt: old.fmt } : {}, fields || {} ) );
   }
   moveBox( page, hlc, x, y ) { return this.editBox( page, hlc, { x, y } ); }
   // a del mark on the box (restoreBox: the mark taken back); answers { marks, done }
@@ -1010,6 +1010,9 @@ export class Notes {
     // 2026-12-17 (his ask: notes resized up and down too): the least height of a text box or a sticky
     // note (its words may make it taller); an older app keeps it and shows the box as before
     if ( ! box.pic && typeof f.h === 'number' && isFinite( f.h ) && f.h >= 1 ) box.h = Math.round( Math.min( BOX_DIM, f.h ) );
+    // 2026-12-17 (his ask: bold, italic, underline, strikethrough): the box's text style, bits 1 bold,
+    // 2 italic, 4 underline, 8 struck through; an older app shows the words plain
+    if ( ! box.pic && isInt( f.fmt ) && f.fmt >= 1 && f.fmt <= 15 ) box.fmt = f.fmt;
     const marks = box.prev ? [ { stroke: box.prev, del: true, hlc: this.stamp() } ] : [];
     return this._boxChange( fixed, box, marks );
   }
@@ -1041,6 +1044,13 @@ export class Notes {
   deletePage( id ) { return this._enqueue( id, 'deleted', { id, deleted: true, at: this.stamp(), fixed: this._fixed.get( id ) || null } ); }
   // 2026-12-16 (his ask: bookmarks): a page's tags changed (BOOKMARK among them stars the page); the
   // newest stamp wins on a merge, as a title or a delete does
+  // 2026-12-17 (his ask: page colours and styles): a page's look { style, paper } (the newest wins on a
+  // merge, as a title does; the page's bg, what it was made as, stays as it was)
+  setLook( id, look ) {
+    const L = look && typeof look === 'object' ? look : {};
+    const value = { style: typeof L.style === 'string' ? L.style.slice( 0, 20 ) : null, paper: typeof L.paper === 'string' ? L.paper.slice( 0, 20 ) : null };
+    return this._enqueue( id, 'head', { id, field: 'look', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );
+  }
   setTags( id, tags ) {
     const value = ( Array.isArray( tags ) ? tags : [] ).filter( ( x ) => typeof x === 'string' );
     return this._enqueue( id, 'head', { id, field: 'tags', value, at: this.stamp(), fixed: this._fixed.get( id ) || null } );

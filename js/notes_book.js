@@ -10,7 +10,7 @@
 // pull past it, or a tap. The order is notesOrder() of js/notes_ui.js (region, part, page).
 import { paintSheet } from './ink.js';
 import { t, fill, nameOf } from './i18n.js';
-import { openPage, toInk, paintBoxes, picHoles, keptPics, readBlob, goLabel, GO_ROOM, GO_PULL, el, button, icon, BLANK_SHEET } from './note_page.js';
+import { lookOf, openPage, toInk, paintBoxes, picHoles, keptPics, readBlob, goLabel, GO_ROOM, GO_PULL, el, button, icon, BLANK_SHEET } from './note_page.js';
 
 const $ = ( id ) => document.getElementById( id );
 // the joins between two pages (css px): pages of one part, a new part
@@ -74,9 +74,9 @@ export function forgetLeaf( page ) {
 const sigOf = ( r ) => {
   const h = r.header || {};
   const st = ( r.strokes || [] ).map( ( x ) => x.hlc ).join( ',' );
-  const bx = ( r.boxes || [] ).map( ( b ) => [ b.hlc, b.x, b.y, b.w, b.text, b.colour, b.size, b.note, b.h, b.pic && b.pic.id ].join( ':' ) ).join( ',' );
+  const bx = ( r.boxes || [] ).map( ( b ) => [ b.hlc, b.x, b.y, b.w, b.text, b.colour, b.size, b.note, b.h, b.fmt, b.pic && b.pic.id ].join( ':' ) ).join( ',' );
   const mk = Object.keys( r.marks || {} ).map( ( k ) => k + ( r.marks[ k ].del ? 'd' : '' ) ).join( ',' );
-  return JSON.stringify( [ h.sheet, h.bg, st, bx, mk, !! r.hasStill ] );
+  return JSON.stringify( [ h.sheet, h.bg, h.look || null, st, bx, mk, !! r.hasStill ] );
 };
 const leafImg = ( url, keepUrl ) => {
   const img = new Image();
@@ -245,8 +245,8 @@ export class Book {
       if ( bytes ) { try { img = await createImageBitmap( new Blob( [ bytes ], { type: 'image/jpeg' } ) ); } catch ( e ) { img = null; } }
     }
     if ( this.leaf.prev !== L && this.leaf.next !== L ) { if ( img && img.close ) img.close(); return; }
-    const kind = bg.kind === 'lined' || bg.kind === 'grid' ? bg.kind : 'blank';
-    const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, h: b.h, clash: false } ) );
+    const look = lookOf( h ), kind = look.kind;
+    const boxes = ( r.boxes || [] ).map( ( b ) => ( { hlc: b.hlc, prev: b.prev, x: b.x, y: b.y, w: b.w, text: b.text, colour: b.colour, size: b.size, pic: b.pic, note: b.note, at: b.at, h: b.h, fmt: b.fmt, clash: false } ) );
     // its pictures drawn in (not their places only)
     const pics = boxes.some( ( b ) => b.pic ) ? await keptPics( notes, boxes ) : null;
     if ( ! live() ) { if ( img && img.close ) img.close(); return; }
@@ -257,7 +257,7 @@ export class Book {
     canvas.width = Math.max( 1, Math.round( css.w * ratio ) ); canvas.height = Math.max( 1, Math.round( css.h * ratio ) );
     const ctx = canvas.getContext( '2d' );
     if ( ctx ) {
-      paintSheet( ctx, { sheet, strokes: ( r.strokes || [] ).map( toInk ).filter( ( x ) => x.points.length ), marks: marksOf( r.marks ), kind, img,
+      paintSheet( ctx, { sheet, strokes: ( r.strokes || [] ).map( toInk ).filter( ( x ) => x.points.length ), marks: marksOf( r.marks ), kind, paper: look.paper, img,
         holes: picHoles( boxes ), k: s * ratio, decor: boxes.length ? ( c ) => paintBoxes( c, boxes, kind !== 'blank', pics ) : null } );
     }
     if ( img && img.close ) img.close();
