@@ -488,7 +488,7 @@ export async function runCases( app, { check, stage, out } ) {
         test( 'the Pencil does not open a box on an empty place (no keyboard by accident)', np.edit === null && ! document.querySelector( '.np-box-edit' ) );
         tap( np, [ 200, 300 ] );
         const ta0 = document.querySelector( '#np-bg textarea.np-box-edit' );
-        test( 'a tap opens a text field there, with the focus, the sizes and Delete over it', !! np.edit && !! ta0 && document.activeElement === ta0 && !! $( 'np-text-bar' ) && $( 'np-text-sizes' ).querySelectorAll( 'button' ).length === 3 && !! $( 'np-text-del' )
+        test( 'a tap opens a text field there, with the focus, the sizes and Delete over it', !! np.edit && !! ta0 && document.activeElement === ta0 && ! $( 'np-text-row' ).hidden && $( 'np-text-sizes' ).querySelectorAll( 'button' ).length === 3 && !! $( 'np-text-del' )
           && Math.abs( np.edit.box.x - 194 ) <= 1 && parseFloat( getComputedStyle( ta0 ).fontSize ) >= 16, ta0 && { x: np.edit.box.x, font: getComputedStyle( ta0 ).fontSize, active: document.activeElement?.tagName } );
         test( 'the field is hers to type in: text can be chosen in it, and it is the ink\'s no longer', !! ta0 && getComputedStyle( ta0 ).pointerEvents === 'auto' && [ 'text', 'auto' ].includes( getComputedStyle( ta0 ).userSelect || getComputedStyle( ta0 ).webkitUserSelect ) );
         tap( np, [ 600, 900 ] );
@@ -519,7 +519,7 @@ export async function runCases( app, { check, stage, out } ) {
         tap( pg, [ 600, 1000 ] );
         await settle();
         const el1 = document.querySelector( '#np-bg .np-box:not(textarea)' );
-        test( 'a tap outside ends the typing and opens no second box; the text stays on the page', pg.edit === null && pg.boxes.size === 1 && !! el1 && el1.textContent === VI && ! el1.hidden && ! $( 'np-text-bar' ), el1 && el1.textContent );
+        test( 'a tap outside ends the typing and opens no second box; the text stays on the page', pg.edit === null && pg.boxes.size === 1 && !! el1 && el1.textContent === VI && ! el1.hidden && ! $( 'np-text-del' ), el1 && el1.textContent );
         // on ruled paper the line sits on a rule
         const one = [ ...pg.boxes.values() ][ 0 ];
         const lineH = parseFloat( getComputedStyle( el1 ).lineHeight );

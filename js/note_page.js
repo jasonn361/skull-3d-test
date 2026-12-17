@@ -1483,6 +1483,15 @@ class NotePage {
     more.addEventListener( 'click', () => this.toggleMenu() );
     side.append( share, more );
     bar.append( head, tools, side );
+    // 2026-12-17 (his ask): what changes text (its size, a sticky note's paper, delete) is a second row
+    // of the bar, shown while the text tool is on or a box is typed in (over the page: the page stays put)
+    const tr = this.textRow = el( 'div' );
+    tr.id = 'np-text-row';
+    tr.hidden = true;
+    tr.setAttribute( 'role', 'toolbar' );
+    tr.setAttribute( 'aria-label', t( 'tool_text' ) );
+    this.keepFocus( tr );
+    bar.append( tr );
     // the quiet lines lie over the drawing area and never change its size
     this.lines = el( 'div' );
     this.lines.id = 'np-lines';
@@ -1517,6 +1526,7 @@ class NotePage {
     for ( const id of TOOLS ) this.b[ id ].setAttribute( 'aria-pressed', String( tool === id ) );
     if ( this.b.finger ) this.b.finger.setAttribute( 'aria-pressed', String( !! this.dev.finger ) );
     this.root.classList.toggle( 'np-text-on', tool === 'text' );
+    this.textBar();
     this.b.undo.disabled = ! ink.canUndo();
     this.b.redo.disabled = ! ink.canRedo();
     // the four quick colours (the pen's; the text tool writes in the pen's colour)
@@ -2864,7 +2874,6 @@ class NotePage {
     this.edit = null;
     e.ta.remove();
     if ( e.grip ) e.grip.remove();
-    if ( this.textBarEl ) { this.textBarEl.remove(); this.textBarEl = null; }
     if ( b.hlc && ! keep ) {
       // nothing in it: the box goes (one that had text before: a step that undo takes back)
       this.boxStored( this.notes.deleteBox( this.page, b.hlc ) );
@@ -2908,7 +2917,6 @@ class NotePage {
     const b = e.box;
     e.ta.remove();
     if ( e.grip ) e.grip.remove();
-    if ( this.textBarEl ) { this.textBarEl.remove(); this.textBarEl = null; }
     if ( b.el ) b.el.remove();
     if ( b.hlc ) {
       this.boxStored( this.notes.deleteBox( this.page, b.hlc ) );
@@ -2966,17 +2974,18 @@ class NotePage {
     this.syncTools();
   }
   textBar() {
-    const bar = this.textBarEl = el( 'div', 'np-pop' );
-    bar.id = 'np-text-bar';
-    bar.setAttribute( 'role', 'toolbar' );
-    bar.setAttribute( 'aria-label', t( 'tool_text' ) );
-    const del = button( 'np-sel-btn danger' );
-    del.id = 'np-text-del';
-    del.append( icon( 'trash', 18 ), el( 'span', null, t( 'sel_delete' ) ) );
-    del.addEventListener( 'click', () => this.deleteEdit() );
-    bar.append( this.sizeGroup( 'np-text-sizes' ), el( 'span', 'np-sep' ) );
+    const row = this.textRow;
+    if ( ! row ) return;
+    const e = this.edit, on = !! e || ( this.ink && this.ink.tool === 'text' && ! this.label );
+    const key = on ? ( e ? 'e:' + ( e.box.note ? 'n' : '' ) : 't' ) : '';
+    row.hidden = ! on;
+    this.root.classList.toggle( 'np-text-row-on', on );
+    if ( key === this.textKey && e === this.textEdit ) { if ( on ) this.syncSizes( row ); return; }
+    this.textKey = key; this.textEdit = e;
+    row.replaceChildren();
+    if ( ! on ) return;
+    row.append( el( 'span', 'np-text-row-name', t( 'tool_text' ) ), this.sizeGroup( 'np-text-sizes' ) );
     // a sticky note: its paper's colour (five)
-    const e = this.edit;
     if ( e && e.box.note ) {
       const g = el( 'div', 'np-papers' );
       g.id = 'np-papers';
@@ -2988,33 +2997,29 @@ class NotePage {
         b.style.background = STICKY[ k ];
         b.setAttribute( 'aria-pressed', String( e.box.note === k ) );
         b.addEventListener( 'click', () => {
-          if ( this.edit !== e || e.box.note === k ) return;
+          const ed = this.edit;
+          if ( ! ed || ! ed.box.note || ed.box.note === k ) return;
           this.changeEdit( { note: k } );
           for ( const x of g.children ) x.setAttribute( 'aria-pressed', String( x.dataset.note === String( k ) ) );
         } );
         g.append( b );
       }
-      bar.append( g, el( 'span', 'np-sep' ) );
+      row.append( el( 'span', 'np-sep' ), g );
     }
-    bar.append( del );
-    this.keepFocus( bar );
-    this.wrap.append( bar );
+    if ( e ) {
+      const del = button( 'np-sel-btn danger' );
+      del.id = 'np-text-del';
+      del.append( icon( 'trash', 18 ), el( 'span', null, t( 'sel_delete' ) ) );
+      del.addEventListener( 'click', () => this.deleteEdit() );
+      row.append( el( 'span', 'np-sep' ), del );
+    }
   }
   // a tap on these keeps the typing open (the field keeps the focus and the keyboard)
   keepFocus( box ) {
     box.addEventListener( 'mousedown', ( e ) => { if ( this.edit ) e.preventDefault(); } );
     box.addEventListener( 'pointerdown', () => { if ( this.edit ) this.keepT = performance.now() + 600; } );
   }
-  placeTextBar() {
-    const bar = this.textBarEl, e = this.edit;
-    if ( ! bar || ! e ) return;
-    const w = this.wrap.getBoundingClientRect(), r = e.ta.getBoundingClientRect(), bw = bar.offsetWidth, bh = bar.offsetHeight;
-    const left = Math.max( 8, Math.min( r.left - w.left, w.width - bw - 8 ) );
-    let top = r.top - w.top - bh - 10;
-    if ( top < 8 ) top = r.bottom - w.top + 10;
-    bar.style.left = Math.round( left ) + 'px';
-    bar.style.top = Math.round( Math.max( 8, Math.min( top, w.height - bh - 8 ) ) ) + 'px';
-  }
+  placeTextBar() { /* the text row is part of the bar (2026-12-17) */ }
   // ink.js asks: the boxes follow a drag (the lasso's or the text tool's) ...
   onBoxDrag( list, dx, dy, out ) {
     // over the page before or after: that page (or the end of the part: a new page) shows it will take it
