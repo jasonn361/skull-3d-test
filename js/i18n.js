@@ -110,7 +110,7 @@ const SECTION_TEXT = {
   show_all_landmarks: {"vi": "Hiện lại mọi mốc", "en": "Show all landmarks"},
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
-  aka: {"vi": "còn gọi", "en": "also called"},
+  aka: {"vi": "Còn gọi", "en": "Also called"},
   tooth_universal: {"vi": "Ký hiệu răng (Universal)", "en": "Tooth number (Universal)"},
   tooth_palmer: {"vi": "Ký hiệu răng (Palmer)", "en": "Tooth number (Palmer)"},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},
@@ -395,6 +395,8 @@ const SECTION_TEXT = {
   // the new-version banner (2026-12-15, his ask): the vi texts are drafts for the Vietnamese reader (brief 13)
   update_new: {"vi": "Có phiên bản mới", "en": "A new version is available"},
   update_reload: {"vi": "Tải lại", "en": "Reload"},
+  // the release number at the foot of the Display menu (2026-12-17, "Lets do versioning please")
+  app_version: {"vi": "Phiên bản {v}", "en": "Version {v}"},
   // the install tip with pictures (2026-12-15, his ask): the vi text is a draft for the Vietnamese reader (brief 13)
   // itip_title, guide_recommend: vi is a DRAFT for brief 13 (owner ask 2026-12-16: recommend the Home Screen app so notes are not lost)
   itip_title: {"vi": "Nên cài ứng dụng vào Màn hình chính để không bị mất ghi chú:", "en": "Recommended: add the app to your Home Screen so you don’t lose your notes:"},

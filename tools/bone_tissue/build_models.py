@@ -30,9 +30,9 @@ LEVELS = {
     # turn segments, profile step (m), spongy hole spacing (m), hole sides, tube sides
     # tol: polygons simplified to this (m); inner: turn segments of parts hidden inside the bone
     # trab, strut: spongy bone's spaces (Voronoi seed spacing) and strut width, m
-    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, trab=0.0058, strut=0.0019),
-    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, trab=0.0048, strut=0.0016),
-    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, trab=0.0040, strut=0.0014),
+    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, trab=0.0058, strut=0.0019, trab_sp=0.0036, trab_st=0.0008, lamellae=6, canaliculi=False, cell=(4, 2)),
+    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, trab=0.0048, strut=0.0016, trab_sp=0.0031, trab_st=0.0007, lamellae=8, canaliculi=False, cell=(5, 3)),
+    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, trab=0.0040, strut=0.0014, trab_sp=0.0027, trab_st=0.0006, lamellae=11, canaliculi=True, cell=(6, 3)),
 }
 
 # ------------------------------------------------------------------ 1. long bone (y up, cut face in z = 0, facing +z)
@@ -236,94 +236,207 @@ BW, BH, BD = 0.10, 0.07, 0.06
 
 
 def compact_block(lv, rng):
+    """A block of compact bone from the shaft's wall, enlarged about 90 times (a real osteon is about 0.2 mm across).
+    Left to right (x): periosteum (outer fibrous layer, inner cellular layer) | outer circumferential lamellae |
+    osteons with interstitial lamellae between them | inner circumferential lamellae | endosteum | a trabecula of
+    the spongy bone with red marrow round it. The osteons run up (y), along the bone's length; the top face is a
+    cross-section, the front face a lengthwise one. Sizes at this scale (real size x 88): osteons 12-22 mm across
+    (0.14-0.25 mm), central canal about 4 mm (about 50 um), lamellae about 0.6 mm (about 7 um), cement line
+    0.25 mm (about 3 um), osteocyte lacunae about 1.8 x 0.9 mm (about 20 x 10 um)."""
     ring = lv['ring']
     x0 = -BW / 2
-    xb = [x0, x0 + 0.004, x0 + 0.013, 0.024, 0.0255, BW / 2]   # periosteum | outer circ. lamellae | osteons | endosteum | trabeculae
+    #     fibrous | cambium | outer circ. | osteons | inner circ. | endosteum | trabecula + marrow
+    xb = [x0 - 0.002, x0 + 0.0025, x0 + 0.004, x0 + 0.011, 0.018, 0.0235, 0.025, BW / 2]
     z0, z1 = -BD / 2, BD / 2
-    parts = {}
-    circle = lambda cx, cz, r: Point(cx, cz).buffer(r, quad_segs=max(4, ring // 4))
-    # osteons: a staggered grid, the front row cut in half by the front face
-    rad = 0.0088
-    centres = []
-    row = 0
-    for zc in np.arange(z1, z0 - 0.001, -0.0165):
-        off = 0.0 if row % 2 == 0 else 0.0095
-        for xc in np.arange(xb[2] + 0.0095 + off, xb[3] - 0.006, 0.019):
-            centres.append((xc + rng.uniform(-0.0012, 0.0012), zc + (0 if row == 0 else rng.uniform(-0.0012, 0.0012)),
-                            rad * rng.uniform(0.86, 1.06)))
-        row += 1
-    zone = box(xb[2], z0, xb[3], z1)
-    # the telescope osteon: one near the top middle (not in the front row), pulled up
-    tele_i = min(range(len(centres)), key=lambda i: abs(centres[i][0] - (-0.005)) + abs(centres[i][1] - (-0.002)) + (1 if abs(centres[i][1] - z1) < 1e-6 else 0))
-    sections = []   # (shape in x-z, height top) per osteon, made into stepped rings
-    canal_r = 0.0016
-    oste, lam, canals, cells = [], [], [], []
-    osteon_disks = []
-    for i, (cx, cz, r) in enumerate(centres):
-        disk = circle(cx, cz, r).intersection(zone)
-        osteon_disks.append(disk)
-        n_rings = 5
-        radii = np.linspace(canal_r, r, n_rings + 1)
+    parts = {k: [] for k in ('bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_cement_line',
+                             'bc_canaliculi', 'bc_canal_vessels', 'bc_interstitial_lamellae')}
+    qs = max(4, ring // 6)
+    circle = lambda cx, cz, r: Point(cx, cz).buffer(r, quad_segs=qs)
+    zone = box(xb[3], z0, xb[4], z1)
+    n_rings = lv.get('lamellae', 10)
+    canal_r = 0.002
+    CEM = 0.00025
+    STEP = 0.0004          # lamellae tops alternate by this much, so each lamella's edge reads as a line
+
+    # current osteons: random, sizes vary; a later one may cut into an earlier one (remodelling)
+    cur = []
+    tries = 0
+    while tries < 4000 and len(cur) < 40:
+        tries += 1
+        r = rng.uniform(0.006, 0.011)
+        cx = rng.uniform(xb[3] + 0.3 * r, xb[4] - 0.3 * r)
+        cz = rng.uniform(z0 + 0.2 * r, z1 + 0.3 * r)
+        if all(math.hypot(cx - a, cz - b) > 0.86 * (r + c) for a, b, c in cur):
+            cur.append((cx, cz, r))
+    # make sure a few are cut lengthwise by the front face
+    disks = [circle(cx, cz, r) for cx, cz, r in cur]
+    shapes = []
+    for i, d in enumerate(disks):
+        later = unary_union(disks[i + 1:]).buffer(CEM) if i + 1 < len(disks) else Polygon()
+        shapes.append(d.difference(later).intersection(zone))
+    covered = unary_union([d.buffer(CEM) for d in disks]).intersection(zone)
+    # the telescoped osteon: a whole one near the middle, away from the front face
+    cand = [i for i, (cx, cz, r) in enumerate(cur) if z0 + r + 0.003 < cz < z1 - r - 0.006 and xb[3] + r < cx < xb[4] - r
+            and shapes[i].area > 0.97 * math.pi * r * r * 0.98]
+    tele_i = min(cand or range(len(cur)), key=lambda i: abs(cur[i][0] - (xb[3] + xb[4]) / 2) + abs(cur[i][1]))
+    lam_top = lambda k: BH + (STEP if k % 2 else 0.0)
+
+    def lacunae(cx, cz, radii, shape, top_of, tele):
+        out, can = [], []
+        for k in range(1, len(radii) - 1, 2):
+            rr = radii[k]
+            n = max(3, int(2 * math.pi * rr / 0.0035))
+            for a in np.linspace(0, 2 * math.pi, n, endpoint=False) + rng.uniform(0, 1):
+                px, pz = cx + rr * math.cos(a), cz + rr * math.sin(a)
+                if not shape.buffer(-0.0008).contains(Point(px, pz)):
+                    continue
+                top = top_of(k)
+                out.append(ellipsoid([px, top, pz], [0.0009, 0.00030, 0.00045], *lv['cell'], frame=rot_y(-a)))
+                if lv.get('canaliculi') or tele:
+                    # fine channels: inward toward the canal and outward to the next cell, never past the cement line
+                    for dr, da in ((-0.0016, 0.0), (0.0016, 0.25), (0.0014, -0.3)):
+                        r2 = rr + dr
+                        if r2 < canal_r or r2 > radii[-1] - 0.0004:
+                            continue
+                        q = LineString([(cx + (rr + math.copysign(0.0006, dr)) * math.cos(a), cz + (rr + math.copysign(0.0006, dr)) * math.sin(a)),
+                                        (cx + r2 * math.cos(a + da * 0.06), cz + r2 * math.sin(a + da * 0.06))]).buffer(0.00007, cap_style=2, quad_segs=1)
+                        q = q.intersection(shape)
+                        if not q.is_empty:
+                            can.append(prism(q, top - 0.0001, top + 0.00006, frame=_xz_frame(), bottom=False))
+        return out, can
+
+    for i, (cx, cz, r) in enumerate(cur):
+        shape = shapes[i]
+        if shape.is_empty:
+            continue
         tele = i == tele_i
+        radii = np.linspace(canal_r, r, n_rings + 1)
+        if tele:
+            tops = [BH + 0.004 + 0.0045 * (n_rings - 1 - k) for k in range(n_rings)]   # inner lamellae stand highest
+            top_of = lambda k, tops=tops: tops[k]
+        else:
+            top_of = lam_top
         for k in range(n_rings):
-            band = circle(cx, cz, radii[k + 1]).difference(circle(cx, cz, radii[k])).intersection(zone)
+            band = circle(cx, cz, radii[k + 1]).difference(circle(cx, cz, radii[k])).intersection(shape)
             if band.is_empty:
                 continue
-            # the rings' tops alternate a little in height, so each ring's edge reads as a line
-            top = BH + (0.0007 if k % 2 else 0.0)
-            if tele:
-                top = BH + 0.004 + 0.0065 * (n_rings - 1 - k)   # the inner rings stand highest
-            (lam if tele else oste).append(prism(band, 0.0, top, frame=_xz_frame(), smooth_deg=50))
-        # the central canal's wall (a short dark lining, open at both ends)
-        hgt = BH + (0.004 + 0.0065 * (n_rings - 1) if tele else 0.0)
-        cw = circle(cx, cz, canal_r).difference(circle(cx, cz, canal_r * 0.72)).intersection(zone)
-        canals.append(prism(cw, 0.0, hgt + 0.0002, frame=_xz_frame(), smooth_deg=50))
-        # osteocytes: small flat cells between the rings on the top face
-        for k in range(1, n_rings):
-            for a in np.linspace(0, 2 * math.pi, 5 + k, endpoint=False) + rng.uniform(0, 1):
-                rr = radii[k] + rng.uniform(-0.0002, 0.0002)
-                px, pz = cx + rr * math.cos(a), cz + rr * math.sin(a)
-                if not zone.buffer(-0.0006).contains(Point(px, pz)):
-                    continue
-                top = BH + (0.0007 if (k - 1) % 2 else 0.0)
-                if tele:
-                    continue
-                cells.append(ellipsoid([px, top, pz], [0.0009, 0.00035, 0.00045], 6, 3,
-                                       frame=rot_y(-a)))
-    parts['bc_osteon'] = oste
-    parts['bc_concentric_lamellae'] = lam
-    parts['bc_central_canal'] = canals
-    parts['bc_osteocyte'] = cells
-    # interstitial lamellae: the bone between the osteons
-    inter = zone.difference(unary_union(osteon_disks).buffer(0.00015))
-    parts['bc_interstitial_lamellae'] = [prism(inter, 0.0, BH - 0.0003, frame=_xz_frame())]
-    # outer circumferential lamellae: three bands under the periosteum, tops stepped
-    oc = []
-    edges = np.linspace(xb[1], xb[2], 4)
-    for k in range(3):
-        oc.append(prism(box(edges[k], z0, edges[k + 1], z1), 0.0, BH + (0.0007 if k % 2 else 0.0), frame=_xz_frame()))
-    parts['bc_outer_circumferential_lamellae'] = oc
-    # periosteum: outer fibrous layer, slightly taller, its edge pulled back a little at the top corner
-    parts['bc_periosteum_blk'] = [prism(box(xb[0], z0, xb[1], z1), -0.001, BH + 0.0025, frame=_xz_frame())]
-    parts['bc_endosteum_blk'] = [prism(box(xb[3], z0, xb[4], z1), 0.0, BH - 0.0006, frame=_xz_frame())]
-    # trabeculae: the spongy bone on the marrow side, struts round large spaces
-    tr = box(xb[4], z0, xb[5], z1)
-    # irregular Voronoi spaces, as in the femur's spongy ends
-    trab = tr.difference(trabecular_holes(box(xb[4] - 0.003, z0 - 0.003, xb[5] + 0.003, z1 + 0.003), 0.0062, 0.0017, 1.3, rng, quad=2))
-    parts['bc_trabecula'] = [prism(trab, 0.0, BH * 0.82, frame=_xz_frame())]
-    # perforating canals: dark channels across the front face, from the periosteum to the central canals
-    front_row = [c for c in centres if abs(c[1] - z1) < 1e-6]
+            parts['bc_concentric_lamellae' if tele else 'bc_osteon'].append(
+                prism(band, 0.0, top_of(k), frame=_xz_frame(), smooth_deg=50, bottom=False))
+        # cement line: the thin boundary round the osteon
+        cem = circle(cx, cz, r + CEM).difference(circle(cx, cz, r)).intersection(zone)
+        for j in range(i + 1, len(disks)):
+            cem = cem.difference(disks[j])
+        if not cem.is_empty:
+            parts['bc_cement_line'].append(prism(cem, 0.0, BH + STEP * 1.5 + (0.004 + 0.0045 * (n_rings - 1) if tele and False else 0.0), frame=_xz_frame(), bottom=False))
+        # central canal: dark lining, open; inside it a small artery and vein (with a nerve fibre, not drawn)
+        hgt = top_of(0)
+        cw = circle(cx, cz, canal_r).difference(circle(cx, cz, canal_r * 0.8)).intersection(zone)
+        if not cw.is_empty:
+            parts['bc_central_canal'].append(prism(cw, 0.0, hgt + 0.0002, frame=_xz_frame(), smooth_deg=50, bottom=False))
+            if zone.buffer(-0.0015).contains(Point(cx, cz)):
+                for dx, rv in ((-0.0007, 0.00045), (0.0006, 0.0006)):
+                    parts['bc_canal_vessels'].append(tube([[cx + dx, 0.001, cz], [cx + dx, hgt + 0.0012, cz]], rv, max(5, lv['tsides'] - 1)))
+        cells, can = lacunae(cx, cz, radii, shape, top_of, tele)
+        parts['bc_osteocyte'] += cells
+        parts['bc_canaliculi'] += can
+
+    # interstitial lamellae: remnants of older osteons between the current ones, with their own arcs and cement lines
+    left = zone.difference(covered)
+    old = []
+    for _ in range(60):
+        r = rng.uniform(0.006, 0.011)
+        old.append((rng.uniform(xb[3], xb[4]), rng.uniform(z0, z1), r))
+    taken = Polygon()
+    for cx, cz, r in old:
+        frag = circle(cx, cz, r).intersection(left).difference(taken)
+        if frag.area < 4e-6:
+            continue
+        taken = unary_union([taken, frag])
+        radii = np.linspace(canal_r, r, n_rings + 1)
+        for k in range(n_rings):
+            band = circle(cx, cz, radii[k + 1]).difference(circle(cx, cz, radii[k])).intersection(frag)
+            if not band.is_empty:
+                parts['bc_interstitial_lamellae'].append(prism(band, 0.0, BH - 0.0003 + (STEP if k % 2 else 0.0), frame=_xz_frame(), bottom=False))
+        cem = circle(cx, cz, r + CEM).difference(circle(cx, cz, r)).intersection(left)
+        if not cem.is_empty:
+            parts['bc_cement_line'].append(prism(cem, 0.0, BH + STEP * 0.8, frame=_xz_frame(), bottom=False))
+    rest = left.difference(taken.buffer(1e-5))
+    if not rest.is_empty:
+        parts['bc_interstitial_lamellae'].append(prism(rest, 0.0, BH - 0.0003, frame=_xz_frame(), bottom=False))
+
+    # outer and inner circumferential lamellae: thin bands round the whole wall, under the periosteum and over the
+    # endosteum
+    def bands(xa, xc, n, key):
+        e = np.linspace(xa, xc, n + 1)
+        parts.setdefault(key, [])
+        for k in range(n):
+            parts[key].append(prism(box(e[k], z0, e[k + 1], z1), 0.0, BH + (STEP if k % 2 else 0.0), frame=_xz_frame()))
+    bands(xb[2], xb[3], max(4, int((xb[3] - xb[2]) / 0.0007)), 'bc_outer_circumferential_lamellae')
+    bands(xb[4], xb[5], max(4, int((xb[5] - xb[4]) / 0.0007)), 'bc_inner_circumferential_lamellae')
+    # osteocytes in the circumferential lamellae
+    for xa, xc in ((xb[2], xb[3]), (xb[4], xb[5])):
+        for xx in np.arange(xa + 0.0014, xc - 0.0007, 0.0028):
+            for zz in np.arange(z0 + 0.002, z1 - 0.001, 0.0045):
+                parts['bc_osteocyte'].append(ellipsoid([xx, BH + STEP * (round((xx - xa) / 0.0007) % 2), zz + rng.uniform(-0.001, 0.001)],
+                                                       [0.00045, 0.0003, 0.0009], *lv['cell']))
+    # periosteum: outer fibrous layer and inner cellular (bone-forming) layer
+    parts['bc_periosteum_fibrous'] = [prism(box(xb[0], z0, xb[1], z1), -0.001, BH + 0.0025, frame=_xz_frame())]
+    parts['bc_periosteum_cambium'] = [prism(box(xb[1], z0, xb[2], z1), -0.0005, BH + 0.0012, frame=_xz_frame())]
+    parts['bc_endosteum_blk'] = [prism(box(xb[5], z0, xb[6], z1), 0.0, BH - 0.0006, frame=_xz_frame())]
+    # a trabecula of the spongy bone (at this scale about 15 mm thick: real 0.15-0.2 mm): parallel lamellae, cells,
+    # no osteons, lined with endosteum; red marrow round it
+    zz = np.linspace(z0, z1, 24)
+    left_edge = [(xb[6] + 0.005 + 0.002 * math.sin(z * 90 + 1), z) for z in zz]
+    right_edge = [(xb[6] + 0.019 + 0.0025 * math.sin(z * 70), z) for z in zz[::-1]]
+    tb = Polygon(left_edge + right_edge)
+    branch = LineString([(xb[6] + 0.017, z0 + 0.012), (xb[7] + 0.01, z0 + 0.03)]).buffer(0.0035)
+    tb = unary_union([tb, branch]).intersection(box(xb[6], z0, xb[7], z1))
+    tb = tb.simplify(0.00025)
+    lin = tb.buffer(-0.0004).simplify(0.0002)
+    parts['bc_endosteum_blk'].append(prism(tb.difference(lin), 0.0, BH * 0.82 + 0.0002, frame=_xz_frame(), bottom=False))
+    nb = 8
+    prev = lin
+    tr_parts = []
+    for k in range(nb):
+        nxt = lin.buffer(-(k + 1) * 0.0008, quad_segs=2).simplify(0.0002)
+        band = prev.difference(nxt) if k < nb - 1 else prev
+        if not band.is_empty:
+            tr_parts.append(prism(band, 0.0, BH * 0.82 + (STEP if k % 2 else 0.0), frame=_xz_frame(), bottom=False))
+        prev = nxt
+        if nxt.is_empty:
+            break
+    parts['bc_trabecula'] = tr_parts
+    for k in range(1, 6, 2):
+        edge = lin.buffer(-k * 0.0008 - 0.0004).exterior if hasattr(lin.buffer(-k * 0.0008 - 0.0004), 'exterior') else None
+        if edge is None:
+            continue
+        for d in np.arange(0, edge.length, 0.004):
+            q = edge.interpolate(d)
+            parts['bc_osteocyte'].append(ellipsoid([q.x, BH * 0.82 + (STEP if k % 2 else 0.0), q.y], [0.00045, 0.0003, 0.0009], *lv['cell']))
+    marrow = box(xb[6], z0, xb[7], z1).difference(tb)
+    parts['bc_red_marrow_blk'] = [prism(marrow, 0.0, BH * 0.62, frame=_xz_frame(), bottom=False)]
+
+    # perforating (Volkmann) canals: across the wall, at right angles to the osteons, from the periosteum through the
+    # circumferential lamellae to the central canals and on to the endosteum; on the front face and the top face;
+    # each carries a vessel
     perf = []
-    for yy in (BH * 0.33, BH * 0.7):
-        xs = [xb[0] + 0.0015] + [c[0] for c in sorted(front_row)]
+    front = sorted([c for c in cur if c[1] + c[2] > z1 - 0.0005], key=lambda c: c[0])
+    for yy in (BH * 0.3, BH * 0.68):
+        xs = [xb[1]] + [c[0] for c in front] + [xb[6]]
         for a, b in zip(xs[:-1], xs[1:]):
-            perf.append(tube([[a, yy, z1], [(a + b) / 2, yy + 0.0012, z1], [b, yy, z1]], 0.0009, lv['tsides']))
+            pts = [[a, yy, z1], [(a + b) / 2, yy + 0.0012, z1], [b, yy, z1]]
+            perf.append(tube(pts, 0.0011, lv['tsides']))
+            parts['bc_canal_vessels'].append(tube([[p[0], p[1], p[2] + 0.0009] for p in pts], 0.00045, max(5, lv['tsides'] - 1)))
+    topz = sorted(cur, key=lambda c: abs(c[1] - (z0 + z1) / 2))[:1]
+    for cx, cz, r in topz:
+        pts = [[xb[1], BH + 0.0009, cz + 0.004], [(xb[1] + cx) / 2, BH + 0.0011, cz + 0.002], [cx, BH + 0.0009, cz]]
+        perf.append(tube(pts, 0.0011, lv['tsides']))
     parts['bc_perforating_canal'] = perf
-    # Sharpey's fibres: from the periosteum slanting into the outer lamellae
+    # Sharpey's fibres: collagen from the periosteum's fibrous layer slanting into the outer lamellae
     sh = []
     for yy in np.linspace(0.008, BH - 0.01, 6):
-        for zz in (z1 - 0.0005, z1 - 0.015, z1 - 0.03, z1 - 0.045):
-            sh.append(tube([[xb[0] + 0.0015, yy, zz], [xb[1] + 0.004, yy - 0.0045, zz]], 0.00035, max(4, lv['tsides'] - 2)))
+        for zz2 in (z1 - 0.0005, z1 - 0.015, z1 - 0.03, z1 - 0.045):
+            sh.append(tube([[xb[0] + 0.0015, yy, zz2], [xb[3] + 0.002, yy - 0.006, zz2]], 0.00035, max(4, lv['tsides'] - 2)))
     parts['bc_sharpey_fibres'] = sh
     return {k: merge(v) for k, v in parts.items() if v}
 
@@ -342,7 +455,9 @@ def _xz_frame():
 def vault_slice(lv, rng):
     R = 0.085            # curvature radius of the vault (outer surface)
     span = math.radians(44)
-    T_OUT, T_DIP, T_IN, T_PER = 0.0019, 0.0036, 0.0016, 0.0007
+    # adult parietal bone: outer table about 2.2 mm, diploe about 2 mm, inner table about 1.6 mm (inner thinner than
+    # outer); pericranium about 0.3 mm; dura mater about 0.5 mm on the inner surface
+    T_OUT, T_DIP, T_IN, T_PER, T_DURA = 0.0022, 0.0020, 0.0016, 0.0003, 0.0005
     depth = 0.045
     n = lv['ring']
 
@@ -353,6 +468,7 @@ def vault_slice(lv, rng):
         return Polygon(outer + inner)
 
     r_in0 = R - T_PER - T_OUT - T_DIP - T_IN
+    dura = arc_band(r_in0 - T_DURA, r_in0)
     inner_t = arc_band(r_in0, r_in0 + T_IN)
     dip = arc_band(r_in0 + T_IN, r_in0 + T_IN + T_DIP)
     outer_t = arc_band(r_in0 + T_IN + T_DIP, R - T_PER)
@@ -360,13 +476,26 @@ def vault_slice(lv, rng):
     # diploe's spaces on the cut face
     # irregular Voronoi spaces (same method as the femur's spongy bone, not stretched)
     holes = trabecular_holes(dip.buffer(-0.0002), 0.00125, 0.00042, 1.0, rng)
+    # diploic veins: wide thin-walled channels running through the diploe; two are cut across by the face
+    rm = r_in0 + T_IN + T_DIP / 2
+    veins = []
+    vhole = []
+    for t in (math.pi / 2 - span * 0.22, math.pi / 2 + span * 0.3):
+        c = (rm * math.cos(t), rm * math.sin(t))
+        vhole.append(Point(c).buffer(0.0008, quad_segs=4))
+        pts = [[c[0], c[1], 0.0003], [c[0] + 0.001, c[1], -depth * 0.4], [c[0] - 0.002, c[1], -depth + 0.001]]
+        veins.append(tube(pts, 0.00072, lv['tsides'], caps=False))
+    vh = unary_union(vhole)
+    holes = holes.difference(vh.buffer(0.0002))
     D = 0.0012
     parts = {
         'bc_inner_table': [prism(inner_t, -depth, 0.0)],
         'bc_outer_table': [prism(outer_t, -depth, 0.0)],
-        'bc_periosteum_vault': [prism(per, -depth, 0.0005)],
-        'bc_diploe': [prism(dip, -depth, -D, top=True), prism(dip.difference(holes), -D, 0.0)],
+        'bc_periosteum_vault': [prism(per, -depth, 0.0003)],
+        'bc_diploe': [prism(dip, -depth, -D, top=True), prism(dip.difference(holes).difference(vh), -D, 0.0)],
         'bc_red_marrow_vault': [prism(holes, -D, -0.0003, bottom=False, walls=False)],
+        'bc_diploic_vein': veins,
+        'bc_dura_mater': [prism(dura, -depth, 0.0002)],
     }
     return {k: merge(v) for k, v in parts.items()}
 
@@ -378,7 +507,7 @@ PLACE = {
     'vault': translate(-0.135, 0.22, 0.0) @ scale(1.8) @ translate(0, -0.075, 0),
 }
 # parts shared between pieces: one tappable part each (its card is the same thing in both places)
-JOIN = {'bc_periosteum_blk': 'bc_periosteum', 'bc_periosteum_vault': 'bc_periosteum', 'bc_endosteum_blk': 'bc_endosteum',
+JOIN = {'bc_red_marrow_blk': 'bc_red_marrow', 'bc_periosteum_vault': 'bc_periosteum', 'bc_endosteum_blk': 'bc_endosteum',
         'bc_red_marrow_vault': 'bc_red_marrow'}
 PIECE_OF = {}
 
@@ -405,8 +534,10 @@ ORDER = [
     # compact bone
     'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_perforating_canal', 'bc_osteocyte',
     'bc_interstitial_lamellae', 'bc_outer_circumferential_lamellae', 'bc_sharpey_fibres', 'bc_trabecula',
+    'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels', 'bc_inner_circumferential_lamellae',
+    'bc_periosteum_fibrous', 'bc_periosteum_cambium',
     # flat bone
-    'bc_outer_table', 'bc_diploe', 'bc_inner_table',
+    'bc_outer_table', 'bc_diploe', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater',
 ]
 
 

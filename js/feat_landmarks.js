@@ -439,6 +439,8 @@ class LandmarkFeature {
     return this.sorted( this.byPart.get( part ) || [] )
       .map( ( entry ) => ( {
         id: entry.id, kind: entry.kind, names: entry.card.names,
+        // an item over several bones (a curve, the canal, a joint): the search lists it once (js/tree.js)
+        whole: entry.card.whole === true ? entry.card.id : null,
         visible: () => this.entitled( entry ),
         aliases: () => this.content.attachmentNames( entry.card, this.depth ),
         pick: () => this.select( entry.id, { source: 'tree' } ),

@@ -1,0 +1,1111 @@
+{
+ "parts": {
+  "bc_inner_circumferential_lamellae": {
+   "vi": "hệ thống cơ bản trong",
+   "en": "inner circumferential lamellae",
+   "vi_alt": [],
+   "en_alt": [
+    "internal circumferential lamellae",
+    "endosteal lamellae"
+   ],
+   "vi_name_sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "monhoc-mlk",
+    "tltv-moxuong"
+   ],
+   "vi_verified": true,
+   "note": "HMU Mô học and Huế Mô học both name the inner layer of the shaft 'hệ thống cơ bản trong' (and the outer one 'hệ thống cơ bản ngoài'). No Vietnamese source read here uses 'lá chu vi trong'. The existing part bc_outer_circumferential_lamellae is 'lá chu vi ngoài' (vi_draft); the same textbooks call it 'hệ thống cơ bản ngoài' - consider renaming it so the pair matches."
+  },
+  "bc_cement_line": {
+   "vi": "đường xi măng",
+   "en": "cement line",
+   "vi_alt": [],
+   "en_alt": [
+    "reversal line"
+   ],
+   "vi_name_sources": [
+    "tltv-moxuong",
+    "ntt-mohoc"
+   ],
+   "vi_verified": true,
+   "note": "Two Vietnamese documents use 'đường xi măng', but both are weak (a student essay citing Trịnh Bình, and a Nguyễn Tất Thành summary on studocu). HMU via ykhoa.org and the Huế textbook pages read here do not name it. en_alt 'reversal line' is the common English synonym given in the task brief; not checked against two sources."
+  },
+  "bc_canal_vessels": {
+   "vi": "mạch máu trong ống Havers và ống Volkmann",
+   "en": "blood vessels in the central and perforating canals",
+   "vi_alt": [
+    "mạch máu trong ống Havers"
+   ],
+   "en_alt": [
+    "Haversian vessels",
+    "canal vessels"
+   ],
+   "vi_name_sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi"
+   ],
+   "vi_verified": true,
+   "note": "No fixed textbook term; this is a descriptive label built only from textbook words (HMU: 'trong ống Havers có mạch máu'; Huế: 'ống Havers chứa mạch máu'; Thái Nguyên: ống Havers và ống nối là đường đi của mạch máu)."
+  },
+  "bc_canaliculi": {
+   "vi": "vi quản xương",
+   "en": "canaliculi",
+   "vi_alt": [
+    "tiểu quản xương"
+   ],
+   "en_alt": [
+    "bone canaliculi"
+   ],
+   "vi_name_sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi",
+    "monhoc-mlk",
+    "tltv-moxuong",
+    "ntt-mohoc"
+   ],
+   "vi_verified": true,
+   "note": "'vi quản xương' in HMU Mô học, Huế, Thái Nguyên and others. 'tiểu quản xương' also appears in HMU Mô học and is the term in HMU Giải phẫu (hmu-gp-xuong)."
+  },
+  "bc_periosteum_fibrous": {
+   "vi": "lớp ngoài của màng xương",
+   "en": "fibrous layer of periosteum",
+   "vi_alt": [
+    "lớp sợi của màng xương"
+   ],
+   "en_alt": [
+    "outer fibrous layer of periosteum"
+   ],
+   "vi_name_sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi",
+    "hmu-gp-xuong"
+   ],
+   "vi_verified": true,
+   "note": "HMU, Huế and Thái Nguyên all say 'lớp ngoài'. 'lớp sợi' in tltv-moxuong and lc-mangxuong; HMU Giải phẫu: 'lớp ngoài là mô sợi'."
+  },
+  "bc_periosteum_cambium": {
+   "vi": "lớp trong của màng xương",
+   "en": "cellular layer of periosteum",
+   "vi_alt": [
+    "lớp tạo xương",
+    "lớp sinh xương"
+   ],
+   "en_alt": [
+    "cambium layer",
+    "osteogenic layer",
+    "inner cellular layer of periosteum"
+   ],
+   "vi_name_sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi",
+    "hmu-gp-xuong"
+   ],
+   "vi_verified": true,
+   "note": "HMU, Huế and Thái Nguyên say 'lớp trong'. 'lớp tạo xương': Huế, lc-mangxuong. 'lớp sinh xương': tltv-moxuong, monhoc-mlk. No Vietnamese textbook read here uses a Vietnamese word for 'cambium' (Long Châu writes the English word, so it is not offered)."
+  },
+  "bc_diploic_vein": {
+   "vi": "tĩnh mạch lõi xốp",
+   "en": "diploic veins",
+   "vi_alt": [
+    "tĩnh mạch tủy xương sọ"
+   ],
+   "en_alt": [
+    "diploic vein"
+   ],
+   "vi_name_sources": [],
+   "vi_verified": false,
+   "note": "NOT VERIFIED to the two-source rule. 'tĩnh mạch lõi xốp' is my recollection of the HMU-style nomenclature and matches the app's existing 'lõi xốp' (diploë; confirmed in hmu-gp-dau and tn-giaiphau), but no page I could open contains the phrase. The only Vietnamese wording actually read is 'tĩnh mạch tuỷ xương sọ (tĩnh mạch diploic)' (ntp-ct) and 'tĩnh mạch tủy xương (TM diploic)' (rh-ct) - one shared sentence, so one source, and it does not match the app's 'lõi xốp'. Keep vi_draft true until checked in a printed anatomy book (HMU Giải phẫu người / Nguyễn Quang Quyền / Netter Vietnamese edition)."
+  },
+  "bc_dura_mater": {
+   "vi": "màng não cứng",
+   "en": "dura mater",
+   "vi_alt": [
+    "màng cứng"
+   ],
+   "en_alt": [
+    "cranial dura"
+   ],
+   "vi_name_sources": [
+    "hmu-gp-mangnao",
+    "hmu-gp-dau",
+    "yct-mangnao"
+   ],
+   "vi_verified": true,
+   "note": "'màng não cứng' in the HMU-text pages and Y Cần Thơ; 'màng cứng' is the common short form (lc-mangnao, ntp-ct, and inside the same textbooks). The textbooks call the layer on the bone 'cốt mạc nội sọ' and note that some descriptions count it as the outer layer of the dura - which is exactly the part's definition."
+  }
+ },
+ "facts": [
+  {
+   "id": "f.bc_inner_circumferential_lamellae.identity",
+   "about": "bc_inner_circumferential_lamellae",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Hệ thống cơ bản trong là những lá xương ở lớp trong cùng của xương đặc, chạy vòng quanh ổ tủy.",
+    "en": "The inner circumferential lamellae are the innermost layers of compact bone, running all the way round the marrow cavity."
+   },
+   "sources": [
+    "mcgill-inner",
+    "unibas-lamellar",
+    "els-icl"
+   ],
+   "publishers": [
+    "mcgill-university",
+    "university-of-basel",
+    "elsevier"
+   ],
+   "evidence": [
+    "Paraphrase: the inner circumferential lamellae surround the bone marrow cavity.",
+    "Paraphrase: compact bone is bounded internally, towards the marrow cavity, by the inner circumferential lamella.",
+    "Paraphrase: they surround the inner circumference of the cortex of long bones, at the interface with spongy bone and the medullary cavity."
+   ]
+  },
+  {
+   "id": "f.bc_inner_circumferential_lamellae.location",
+   "about": "bc_inner_circumferential_lamellae",
+   "kind": "location",
+   "depth": "core",
+   "text": {
+    "vi": "Hệ thống cơ bản trong nằm ngay dưới nội cốt mạc.",
+    "en": "The inner circumferential lamellae lie just under the endosteum."
+   },
+   "sources": [
+    "unsw-bone",
+    "els-icl"
+   ],
+   "publishers": [
+    "unsw",
+    "elsevier"
+   ],
+   "evidence": [
+    "Paraphrase: circumferential lamellae are the layers of bone underlying the periosteum and the endosteum (endosteal lamellae).",
+    "Paraphrase: the internal circumferential lamella is the layer that underlies the endosteum."
+   ]
+  },
+  {
+   "id": "f.bc_inner_circumferential_lamellae.origin",
+   "about": "bc_inner_circumferential_lamellae",
+   "kind": "origin",
+   "depth": "extra",
+   "text": {
+    "vi": "Các lá xương này do tạo cốt bào ở phía tủy xương tạo ra và đắp vào mặt trong của thân xương.",
+    "en": "These lamellae are laid down on the inner surface of the shaft by bone-forming cells on the marrow side."
+   },
+   "sources": [
+    "hue-mohoc",
+    "monhoc-mlk"
+   ],
+   "publishers": [
+    "hue-university",
+    "monhoc"
+   ],
+   "evidence": [
+    "Diễn giải: tạo cốt bào của tuỷ xương tạo ra một số lá xương đắp vào mặt trong thân xương.",
+    "Diễn giải: lớp trong (hệ thống cơ bản trong) là những lá xương đồng tâm do tuỷ xương tạo ra."
+   ]
+  },
+  {
+   "id": "f.bc_cement_line.identity",
+   "about": "bc_cement_line",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Đường xi măng là đường mảnh đánh dấu giới hạn ngoài của mỗi hệ thống Havers.",
+    "en": "The cement line is a thin line that marks the outer boundary of each osteon."
+   },
+   "sources": [
+    "dh-cement",
+    "siu-bone",
+    "unibas-lamellar",
+    "ntt-mohoc"
+   ],
+   "publishers": [
+    "digital-histology",
+    "southern-illinois-university",
+    "university-of-basel",
+    "nguyen-tat-thanh"
+   ],
+   "evidence": [
+    "Paraphrase: the outer boundaries of osteons are marked by cement lines.",
+    "Paraphrase: cement lines mark the boundaries of present and former osteons.",
+    "Paraphrase: cement lines lie between neighbouring osteons and mark the boundary between systems.",
+    "Diễn giải: hệ thống Havers có giới hạn bên ngoài là một đường ngoằn ngoèo gọi là đường xi măng."
+   ]
+  },
+  {
+   "id": "f.bc_cement_line.composition",
+   "about": "bc_cement_line",
+   "kind": "composition",
+   "depth": "core",
+   "text": {
+    "vi": "Đường xi măng chứa nhiều chất căn bản hơn mô xương xung quanh.",
+    "en": "The cement line contains more ground substance than the bone around it."
+   },
+   "sources": [
+    "dh-cement",
+    "unibas-lamellar"
+   ],
+   "publishers": [
+    "digital-histology",
+    "university-of-basel"
+   ],
+   "evidence": [
+    "Paraphrase: cement lines have a high concentration of ground substance and so stain as basophilic bands.",
+    "Paraphrase: these zones contain more ground substance and fewer collagen fibres."
+   ]
+  },
+  {
+   "id": "f.bc_cement_line.origin",
+   "about": "bc_cement_line",
+   "kind": "origin",
+   "depth": "core",
+   "text": {
+    "vi": "Đường xi măng cho biết nơi quá trình tiêu xương dừng lại và xương mới bắt đầu được đắp vào.",
+    "en": "The cement line shows where bone resorption stopped and new bone began to be laid down."
+   },
+   "sources": [
+    "siu-skeleton",
+    "siu-bone",
+    "dh-cement",
+    "ntt-mohoc"
+   ],
+   "publishers": [
+    "southern-illinois-university",
+    "digital-histology",
+    "nguyen-tat-thanh"
+   ],
+   "evidence": [
+    "Paraphrase: new lamellae are laid upon a cement line that marks the limit of resorption.",
+    "Paraphrase: the lines show the shape of the surface on which osteoblasts began laying down fresh lamellae.",
+    "Paraphrase: cement lines mark the transition between resorption and new growth.",
+    "Diễn giải: đường xi măng là vết tích của hốc tiêu xương."
+   ]
+  },
+  {
+   "id": "f.bc_canal_vessels.identity",
+   "about": "bc_canal_vessels",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Ống Havers ở giữa mỗi hệ thống Havers chứa mạch máu.",
+    "en": "The central canal in the middle of each osteon carries blood vessels."
+   },
+   "sources": [
+    "siu-skeleton",
+    "leeds-bone",
+    "uvigo-bone",
+    "hmu-mohoc"
+   ],
+   "publishers": [
+    "southern-illinois-university",
+    "university-of-leeds",
+    "university-of-vigo",
+    "hmu-mo-hoc"
+   ],
+   "evidence": [
+    "Paraphrase: each osteon has a central channel, the Haversian canal, which contains a blood vessel.",
+    "Paraphrase: the central Haversian canal and the perforating (Volkmann's) canals contain blood vessels and nerves from the periosteum.",
+    "Paraphrase: in osteonal compact bone the blood vessels and nerves travel through the Haversian canal.",
+    "Diễn giải: trong ống Havers có mạch máu và các sợi thần kinh."
+   ]
+  },
+  {
+   "id": "f.bc_canal_vessels.connection",
+   "about": "bc_canal_vessels",
+   "kind": "function",
+   "depth": "core",
+   "text": {
+    "vi": "Mạch máu trong ống Volkmann đưa máu từ bề mặt xương vào nối với mạch máu trong ống Havers.",
+    "en": "Vessels in the perforating canals bring blood in from the bone surface to join the vessels of the central canals."
+   },
+   "sources": [
+    "luc-bone",
+    "leeds-bone"
+   ],
+   "publishers": [
+    "loyola-university-chicago",
+    "university-of-leeds"
+   ],
+   "evidence": [
+    "Paraphrase: Volkmann's canals carry blood vessels from the inner and outer bone surfaces to the vessels of the Haversian canals.",
+    "Paraphrase: the Haversian and the horizontal perforating (Volkmann's) canals contain blood vessels and nerves coming from the periosteum."
+   ]
+  },
+  {
+   "id": "f.bc_canal_vessels.nerves",
+   "about": "bc_canal_vessels",
+   "kind": "composition",
+   "depth": "extra",
+   "text": {
+    "vi": "Đi cùng mạch máu trong các ống này còn có các sợi thần kinh.",
+    "en": "Nerve fibres run in these canals alongside the blood vessels."
+   },
+   "sources": [
+    "leeds-bone",
+    "uvigo-bone",
+    "hmu-mohoc",
+    "hmu-gp-xuong"
+   ],
+   "publishers": [
+    "university-of-leeds",
+    "university-of-vigo",
+    "hmu-mo-hoc",
+    "hmu-giai-phau"
+   ],
+   "evidence": [
+    "Paraphrase: the canals contain blood vessels and nerves.",
+    "Paraphrase: blood vessels and nerves travel through the Haversian canal.",
+    "Diễn giải: trong ống Havers có mạch máu và các sợi thần kinh.",
+    "Diễn giải: ống Havers ở trung tâm chứa các mạch máu, mạch bạch huyết và thần kinh."
+   ]
+  },
+  {
+   "id": "f.bc_canaliculi.identity",
+   "about": "bc_canaliculi",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Vi quản xương là những ống rất nhỏ nối các ổ xương cạnh nhau.",
+    "en": "Canaliculi are very fine channels that link neighbouring lacunae."
+   },
+   "sources": [
+    "siu-skeleton",
+    "kh-histbone",
+    "hue-mohoc",
+    "tn-mophoi"
+   ],
+   "publishers": [
+    "southern-illinois-university",
+    "kenhub",
+    "hue-university",
+    "thai-nguyen"
+   ],
+   "evidence": [
+    "Paraphrase: neighbouring lacunae are interconnected by thin channels, the canaliculi.",
+    "Paraphrase: adjacent cavities communicate through canaliculi.",
+    "Diễn giải: các ổ xương được nối thông với nhau bởi những ống nhỏ gọi là vi quản xương.",
+    "Diễn giải: các ổ xương nối với nhau nhờ những ống nhỏ gọi là vi quản xương."
+   ]
+  },
+  {
+   "id": "f.bc_canaliculi.content",
+   "about": "bc_canaliculi",
+   "kind": "composition",
+   "depth": "core",
+   "text": {
+    "vi": "Trong vi quản xương có các nhánh bào tương mảnh của tế bào xương.",
+    "en": "Canaliculi contain the thin cell processes of osteocytes."
+   },
+   "sources": [
+    "unsw-bone",
+    "siu-skeleton",
+    "unibas-lamellar",
+    "uvigo-bone"
+   ],
+   "publishers": [
+    "unsw",
+    "southern-illinois-university",
+    "university-of-basel",
+    "university-of-vigo"
+   ],
+   "evidence": [
+    "Paraphrase: a canaliculus is a small channel in the bone matrix in which an osteocyte process lies.",
+    "Paraphrase: cell processes extend through tiny canaliculi and make gap-junction contact with neighbouring osteocytes.",
+    "Paraphrase: osteocyte cytoplasmic processes extend through minute bone canals (canaliculi).",
+    "Paraphrase: the cytoplasmic extensions of osteocytes lie in matrix tunnels, the bone canaliculi."
+   ]
+  },
+  {
+   "id": "f.bc_canaliculi.function",
+   "about": "bc_canaliculi",
+   "kind": "function",
+   "depth": "core",
+   "text": {
+    "vi": "Nhờ vi quản xương, tế bào xương trao đổi chất bằng khuếch tán với mạch máu trong ống Havers.",
+    "en": "Through the canaliculi, osteocytes exchange substances by diffusion with the blood vessels of the central canal."
+   },
+   "sources": [
+    "unsw-bone",
+    "unibas-lamellar",
+    "uvigo-bone"
+   ],
+   "publishers": [
+    "unsw",
+    "university-of-basel",
+    "university-of-vigo"
+   ],
+   "evidence": [
+    "Paraphrase: canaliculi let osteocytes communicate with each other and exchange substances by diffusion.",
+    "Paraphrase: processes in canaliculi enable diffusion-based exchange with the blood vessels in the central Haversian canal.",
+    "Paraphrase: canaliculi form a network of channels connecting osteocytes with the Haversian canal."
+   ]
+  },
+  {
+   "id": "f.bc_periosteum_fibrous.identity",
+   "about": "bc_periosteum_fibrous",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Lớp ngoài của màng xương là lớp sợi, cấu tạo chủ yếu bởi các bó sợi collagen và tế bào sợi.",
+    "en": "The outer layer of the periosteum is fibrous, made mainly of collagen fibres and fibroblasts."
+   },
+   "sources": [
+    "umich-bone",
+    "usp-bone",
+    "hue-mohoc"
+   ],
+   "publishers": [
+    "university-of-michigan",
+    "university-of-sao-paulo",
+    "hue-university"
+   ],
+   "evidence": [
+    "Paraphrase: the fibrous layer of periosteum is made up of collagen fibres and fibroblasts.",
+    "Paraphrase: the thicker outer layer is dense connective tissue with fibroblasts and many collagen fibres.",
+    "Diễn giải: lớp ngoài được tạo bởi những bó sợi collagen, ít sợi chun, tế bào sợi và chứa nhiều mạch."
+   ]
+  },
+  {
+   "id": "f.bc_periosteum_fibrous.vessels",
+   "about": "bc_periosteum_fibrous",
+   "kind": "composition",
+   "depth": "core",
+   "text": {
+    "vi": "Lớp ngoài của màng xương có nhiều mạch máu.",
+    "en": "The outer layer of the periosteum is rich in blood vessels."
+   },
+   "sources": [
+    "usp-bone",
+    "unsw-bone",
+    "hue-mohoc"
+   ],
+   "publishers": [
+    "university-of-sao-paulo",
+    "unsw",
+    "hue-university"
+   ],
+   "evidence": [
+    "Paraphrase: blood and lymphatic vessels and nerves are found in the outer fibrous layer.",
+    "Paraphrase: the outer portion of the periosteum is highly vascularised with a mainly collagenous matrix.",
+    "Diễn giải: lớp ngoài chứa nhiều mạch."
+   ]
+  },
+  {
+   "id": "f.bc_periosteum_cambium.identity",
+   "about": "bc_periosteum_cambium",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Lớp trong của màng xương nằm sát mặt xương và chứa các tế bào tiền thân có thể biệt hóa thành tạo cốt bào.",
+    "en": "The inner layer of the periosteum lies against the bone and contains progenitor cells that can become osteoblasts."
+   },
+   "sources": [
+    "umich-bone",
+    "tallitsch-bone",
+    "kh-periosteum",
+    "lc-mangxuong"
+   ],
+   "publishers": [
+    "university-of-michigan",
+    "tallitsch-pressbooks",
+    "kenhub",
+    "long-chau"
+   ],
+   "evidence": [
+    "Paraphrase: the cellular layer consists of osteoprogenitor cells, which can divide and produce osteoblasts.",
+    "Paraphrase: the periosteum has an outer fibrous layer and an inner osteogenic layer containing osteoprogenitor cells and osteoblasts.",
+    "Paraphrase: the inner layer of periosteum contains osteoprogenitor cells and osteoblasts.",
+    "Diễn giải: lớp trong mỏng hơn, nằm sát bề mặt xương và chứa các tế bào tiền thân của tế bào tạo xương."
+   ]
+  },
+  {
+   "id": "f.bc_periosteum_cambium.function",
+   "about": "bc_periosteum_cambium",
+   "kind": "function",
+   "depth": "core",
+   "text": {
+    "vi": "Lớp trong của màng xương giúp xương to ra theo chiều ngang và liền lại sau khi gãy.",
+    "en": "The inner layer of the periosteum makes bone grow in width and helps it heal after a fracture."
+   },
+   "sources": [
+    "usp-bone",
+    "kh-periosteum",
+    "lc-mangxuong"
+   ],
+   "publishers": [
+    "university-of-sao-paulo",
+    "kenhub",
+    "long-chau"
+   ],
+   "evidence": [
+    "Paraphrase: the inner cambium (osteogenic) layer is responsible for most of the growth of bone in width.",
+    "Paraphrase: the cells of the inner layer are responsible for bone growth, continuous remodelling and fracture healing.",
+    "Diễn giải: lớp trong chịu trách nhiệm cho sự phát triển chiều ngang của xương và sửa chữa, tái tạo xương sau khi gãy."
+   ]
+  },
+  {
+   "id": "f.bc_diploic_vein.identity",
+   "about": "bc_diploic_vein",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Tĩnh mạch lõi xốp là các tĩnh mạch chạy trong lõi xốp của xương sọ, giữa bản ngoài và bản trong.",
+    "en": "Diploic veins are veins that run within the diploë of the skull bones, between the outer and inner tables."
+   },
+   "sources": [
+    "kh-diploic",
+    "els-diploic",
+    "cureus-diploic"
+   ],
+   "publishers": [
+    "kenhub",
+    "elsevier",
+    "cureus"
+   ],
+   "evidence": [
+    "Paraphrase: they are intraosseous veins embedded in the cancellous bone of the skull, the diploë.",
+    "Paraphrase: they lie in the diploë, the spongy layer of the cranial vault, in channels between the inner and outer cortical layers.",
+    "Paraphrase: they are channels travelling between the inner and outer tables of the calvaria."
+   ]
+  },
+  {
+   "id": "f.bc_diploic_vein.valves",
+   "about": "bc_diploic_vein",
+   "kind": "composition",
+   "depth": "core",
+   "text": {
+    "vi": "Tĩnh mạch lõi xốp không có van.",
+    "en": "Diploic veins have no valves."
+   },
+   "sources": [
+    "els-diploic",
+    "cureus-diploic"
+   ],
+   "publishers": [
+    "elsevier",
+    "cureus"
+   ],
+   "evidence": [
+    "Paraphrase: the diploic veins are a valveless intraosseous network of veins draining the skull itself.",
+    "Paraphrase: the diploic veins are valveless channels."
+   ]
+  },
+  {
+   "id": "f.bc_diploic_vein.drainage",
+   "about": "bc_diploic_vein",
+   "kind": "function",
+   "depth": "core",
+   "text": {
+    "vi": "Chúng dẫn máu của xương sọ về các xoang tĩnh mạch màng cứng và thông nối với các tĩnh mạch liên lạc.",
+    "en": "They drain blood from the skull bones into the dural venous sinuses and connect with the emissary veins."
+   },
+   "sources": [
+    "kh-diploic",
+    "els-diploic"
+   ],
+   "publishers": [
+    "kenhub",
+    "elsevier"
+   ],
+   "evidence": [
+    "Paraphrase: they drain venous blood from the cranial bones to the dural venous sinuses, and also drain into emissary veins.",
+    "Paraphrase: they connect with the dural venous sinuses and meningeal veins inside the skull and, through emissary veins, with the pericranial veins outside."
+   ]
+  },
+  {
+   "id": "f.bc_dura_mater.identity",
+   "about": "bc_dura_mater",
+   "kind": "identity",
+   "depth": "core",
+   "text": {
+    "vi": "Màng não cứng là một màng xơ dày, dai, nằm ngay dưới các xương sọ.",
+    "en": "The dura mater is a thick, tough fibrous membrane lying directly beneath the skull bones."
+   },
+   "sources": [
+    "tma-meninges",
+    "els-dura",
+    "hmu-gp-dau"
+   ],
+   "publishers": [
+    "teachmeanatomy",
+    "elsevier",
+    "hmu-giai-phau"
+   ],
+   "evidence": [
+    "Paraphrase: the dura is thick, tough and inextensible and lies directly underneath the bones of the skull.",
+    "Paraphrase: the cranial dura is a tough, fibrous, two-layer structure.",
+    "Diễn giải: mặt trong hộp sọ dính với màng não cứng."
+   ]
+  },
+  {
+   "id": "f.bc_dura_mater.layers",
+   "about": "bc_dura_mater",
+   "kind": "composition",
+   "depth": "core",
+   "text": {
+    "vi": "Ở sọ, lớp ngoài của màng não cứng dính vào mặt trong xương sọ và đóng vai trò màng xương (cốt mạc nội sọ) của các xương này.",
+    "en": "In the skull, the outer layer of the dura adheres to the inner surface of the skull bones and serves as their periosteum."
+   },
+   "sources": [
+    "tma-meninges",
+    "els-dura",
+    "lc-mangnao",
+    "hmu-gp-mangnao"
+   ],
+   "publishers": [
+    "teachmeanatomy",
+    "elsevier",
+    "long-chau",
+    "hmu-giai-phau"
+   ],
+   "evidence": [
+    "Paraphrase: the dura has two layers; the periosteal layer lines the inner surface of the bones of the cranium.",
+    "Paraphrase: the outer, periosteal dura forms the periosteum of the cranial bones and adheres to their inner surfaces, especially at the sutures.",
+    "Diễn giải: màng cứng sọ gồm 2 lớp; lớp ngoài là màng xương của hộp sọ, dính chặt vào bề mặt bên trong hộp sọ.",
+    "Diễn giải: mặt ngoài màng não cứng dính với cốt mạc nội sọ; có mô tả coi cốt mạc nội sọ là lớp ngoài của màng não cứng."
+   ]
+  },
+  {
+   "id": "f.bc_dura_mater.sinuses",
+   "about": "bc_dura_mater",
+   "kind": "composition",
+   "depth": "core",
+   "text": {
+    "vi": "Các xoang tĩnh mạch màng cứng nằm giữa hai lớp của màng não cứng.",
+    "en": "The dural venous sinuses lie between the two layers of the dura."
+   },
+   "sources": [
+    "tma-venous",
+    "els-dura",
+    "hmu-gp-mangnao"
+   ],
+   "publishers": [
+    "teachmeanatomy",
+    "elsevier",
+    "hmu-giai-phau"
+   ],
+   "evidence": [
+    "Paraphrase: the dural venous sinuses lie between the periosteal and meningeal layers of the dura mater.",
+    "Paraphrase: the two layers are mostly fused and separate at dural sinuses, where the venous cavity lies between them.",
+    "Diễn giải: các xoang tĩnh mạch màng cứng đi giữa màng cứng và cốt mạc nội sọ (cốt mạc nội sọ = lớp ngoài của màng não cứng theo một số mô tả)."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "umich-bone",
+   "title": "Bone and Bone Formation - Michigan Histology and Virtual Microscopy",
+   "publisher": "university-of-michigan",
+   "url": "https://histology.medicine.umich.edu/resources/bone-bone-formation",
+   "lang": "en"
+  },
+  {
+   "id": "siu-skeleton",
+   "title": "Skeletal Tissue (Bone and Cartilage) - SIU histology",
+   "publisher": "southern-illinois-university",
+   "url": "https://histology.siu.edu/ssb/skeleton.htm",
+   "lang": "en"
+  },
+  {
+   "id": "siu-bone",
+   "title": "Compact bone, osteons - Southern Illinois University histology",
+   "publisher": "southern-illinois-university",
+   "url": "https://histology.siu.edu/ssb/NM035b1.htm",
+   "lang": "en"
+  },
+  {
+   "id": "leeds-bone",
+   "title": "Cartilage and Bone: Types of mature bone - University of Leeds Histology Guide",
+   "publisher": "university-of-leeds",
+   "url": "https://www.histology.leeds.ac.uk/bone/bone_types.php",
+   "lang": "en"
+  },
+  {
+   "id": "unsw-bone",
+   "title": "Bone Histology - UNSW Embryology",
+   "publisher": "unsw",
+   "url": "https://embryology.med.unsw.edu.au/embryology/index.php/Bone_Histology",
+   "lang": "en"
+  },
+  {
+   "id": "uvigo-bone",
+   "title": "Bone - Atlas of Plant and Animal Histology, University of Vigo",
+   "publisher": "university-of-vigo",
+   "url": "https://mmegias.webs.uvigo.es/02-english/guiada_a_oseo.php",
+   "lang": "en"
+  },
+  {
+   "id": "usp-bone",
+   "title": "Periosteum and endosteum - MOL Microscopy Online, University of São Paulo",
+   "publisher": "university-of-sao-paulo",
+   "url": "https://mol-en.icb.usp.br/index.php/7-22-bone/",
+   "lang": "en"
+  },
+  {
+   "id": "dh-cement",
+   "title": "Bone: cement lines - Digital Histology",
+   "publisher": "digital-histology",
+   "url": "https://digitalhistology.org/?p=10346",
+   "lang": "en"
+  },
+  {
+   "id": "unibas-lamellar",
+   "title": "Lamellar bone (tibia, dog) - University of Basel histology course",
+   "publisher": "university-of-basel",
+   "url": "https://tales.nmc.unibas.ch/en/histology-12/knochen-allgemeine-histologie-57/lamellar-bone-tibia-dog-246",
+   "lang": "en"
+  },
+  {
+   "id": "mcgill-inner",
+   "title": "Histology atlas: compact bone, marrow side of the diaphysis - McGill University",
+   "publisher": "mcgill-university",
+   "url": "https://audilab.bme.mcgill.ca/HA/html/bc_11_E.html",
+   "lang": "en"
+  },
+  {
+   "id": "els-icl",
+   "title": "Internal circumferential lamella - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/skeletal-system/bone/internal-circumferential-lamella/16006",
+   "lang": "en"
+  },
+  {
+   "id": "luc-bone",
+   "title": "Histology lesson 10: bone - Loyola University Chicago (LUMEN)",
+   "publisher": "loyola-university-chicago",
+   "url": "https://www.lumen.luc.edu/lumen/MedEd/Histo/frames/Histo10.html",
+   "lang": "en"
+  },
+  {
+   "id": "tallitsch-bone",
+   "title": "Chapter 5: Specialized connective tissue: bone - Histology: An Identification Manual (R. B. Tallitsch)",
+   "publisher": "tallitsch-pressbooks",
+   "url": "https://pressbooks.pub/rbtallitsch/chapter/chapter-5-specialized-connective-tissue-bone",
+   "lang": "en"
+  },
+  {
+   "id": "kh-histbone",
+   "title": "Bone histology - Kenhub",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/histology-of-bone",
+   "lang": "en"
+  },
+  {
+   "id": "kh-periosteum",
+   "title": "Periosteum - Kenhub",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/periosteum",
+   "lang": "en"
+  },
+  {
+   "id": "kh-diploic",
+   "title": "Diploic veins - Kenhub",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/diploic-veins",
+   "lang": "en"
+  },
+  {
+   "id": "els-diploic",
+   "title": "Diploic veins - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/diploic-veins/18602",
+   "lang": "en"
+  },
+  {
+   "id": "cureus-diploic",
+   "title": "Lachkar S, et al. The Diploic Veins: A Comprehensive Review with Clinical Applications. Cureus 2019;11(4):e4422",
+   "publisher": "cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6559436",
+   "lang": "en"
+  },
+  {
+   "id": "els-dura",
+   "title": "Periosteal cranial dura - Elsevier Complete Anatomy",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/central-nervous-system/periosteal-cranial-dura/20909",
+   "lang": "en"
+  },
+  {
+   "id": "tma-meninges",
+   "title": "The Meninges - TeachMeAnatomy",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/neuro/structures/meninges/",
+   "lang": "en"
+  },
+  {
+   "id": "tma-venous",
+   "title": "The Venous Drainage of the Central Nervous System - TeachMeAnatomy",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/neuro/vessels/venous-drainage/",
+   "lang": "en"
+  },
+  {
+   "id": "hmu-mohoc",
+   "title": "[Mô Phôi 2] Mô liên kết - chép lại từ sách Mô - Phôi, phần Mô học (Trịnh Bình chủ biên, NXB Y học 2007; sách của Đại học Y Hà Nội)",
+   "publisher": "hmu-mo-hoc",
+   "url": "https://ykhoa.org/mo-phoi-2-mo-lien-ket/",
+   "lang": "vi"
+  },
+  {
+   "id": "hue-mohoc",
+   "title": "Giáo trình Mô học - Đại học Y Huế (slideshare)",
+   "publisher": "hue-university",
+   "url": "https://www.slideshare.net/slideshow/gio-trnh-m-hc-h-y-hu/250664115",
+   "lang": "vi"
+  },
+  {
+   "id": "tn-mophoi",
+   "title": "Đề cương mô phôi học (Thái Nguyên, 2015; slideshare)",
+   "publisher": "thai-nguyen",
+   "url": "https://www.slideshare.net/slideshow/cng-m-phi-hc/249640128",
+   "lang": "vi"
+  },
+  {
+   "id": "monhoc-mlk",
+   "title": "Bài giảng Mô liên kết (monhoc.vn; không ghi trường)",
+   "publisher": "monhoc",
+   "url": "https://monhoc.vn/tai-lieu/bai-giang-mo-lien-ket-7779/",
+   "lang": "vi"
+  },
+  {
+   "id": "tltv-moxuong",
+   "title": "Đề tài Mô xương và quá trình tạo xương (tailieu.tv; tiểu luận, dẫn Trịnh Bình 2004)",
+   "publisher": "tailieu-tv",
+   "url": "https://tailieu.tv/tai-lieu/de-tai-mo-xuong-va-qua-trinh-tao-xuong-26318/",
+   "lang": "vi"
+  },
+  {
+   "id": "ntt-mohoc",
+   "title": "Tóm tắt lý thuyết Mô học cơ bản - Đại học Nguyễn Tất Thành (studocu)",
+   "publisher": "nguyen-tat-thanh",
+   "url": "https://www.studocu.vn/vn/document/dai-hoc-nguyen-tat-thanh/nhap-mon-logistic/tom-tat-ly-thuyet-mo-hc/80121055",
+   "lang": "vi"
+  },
+  {
+   "id": "hmu-gp-xuong",
+   "title": "Đại cương về hệ xương - Giải phẫu Y Hà Nội (testyhoc.vn)",
+   "publisher": "hmu-giai-phau",
+   "url": "https://testyhoc.vn/dai-cuong-ve-he-xuong-giai-phau-y-ha-noi",
+   "lang": "vi"
+  },
+  {
+   "id": "hmu-gp-dau",
+   "title": "Các xương và khớp của đầu - Giải phẫu Y Hà Nội (testyhoc.vn)",
+   "publisher": "hmu-giai-phau",
+   "url": "https://testyhoc.vn/cac-xuong-va-khop-cua-dau-giai-phau-y-ha-noi",
+   "lang": "vi"
+  },
+  {
+   "id": "hmu-gp-mangnao",
+   "title": "Đại cương hệ thần kinh và các màng não tủy (testyhoc.vn; cùng lời văn với sách Giải phẫu Y Hà Nội)",
+   "publisher": "hmu-giai-phau",
+   "url": "https://testyhoc.vn/dai-cuong-he-than-kinh-va-cac-mang-nao-tuy",
+   "lang": "vi"
+  },
+  {
+   "id": "yct-mangnao",
+   "title": "Màng não tuỷ - Y Cần Thơ",
+   "publisher": "y-can-tho",
+   "url": "https://ycantho.com/content/2/2/1815/7/mang-nao-tuy.html",
+   "lang": "vi"
+  },
+  {
+   "id": "lc-mangxuong",
+   "title": "Màng xương: cấu trúc, chức năng và các bệnh lý liên quan - Long Châu",
+   "publisher": "long-chau",
+   "url": "https://tiemchunglongchau.com.vn/kien-thuc-tiem-chung/mang-xuong-cau-truc-chuc-nang-va-cac-benh-ly-lien-quan",
+   "lang": "vi"
+  },
+  {
+   "id": "lc-mangnao",
+   "title": "Màng não là gì? Cấu trúc và chức năng của màng não - Long Châu",
+   "publisher": "long-chau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/mang-nao-la-gi-cau-truc-va-chuc-nang-cua-mang-nao.html",
+   "lang": "vi"
+  },
+  {
+   "id": "ntp-ct",
+   "title": "Chẩn đoán cắt lớp vi tính trong chấn thương sọ não - Bệnh viện Nguyễn Tri Phương",
+   "publisher": "bv-nguyen-tri-phuong",
+   "url": "https://bvnguyentriphuong.com.vn/ngoai-than-kinh/chan-doan-cat-lop-vi-tinh-trong-chan-thuong-so-nao",
+   "lang": "vi"
+  },
+  {
+   "id": "rh-ct",
+   "title": "CLVT sọ não: chấn thương sọ não - radiologyhanoi.com (slideshare)",
+   "publisher": "radiologyhanoi",
+   "url": "https://www.slideshare.net/NguyenThaiBinh4/radiologyhanoicom-clvt-so-nao-chn-thng-so-nao",
+   "lang": "vi"
+  },
+  {
+   "id": "tn-giaiphau",
+   "title": "Bài giảng Giải phẫu học tập 1 - Đại học Y khoa Thái Nguyên (slideshare)",
+   "publisher": "thai-nguyen",
+   "url": "https://www.slideshare.net/slideshow/ebook-bi-ging-gii-phu-hc-tp-1-h-y-khoa-thi-nguyn/55492414",
+   "lang": "vi"
+  }
+ ],
+ "dropped": [
+  {
+   "about": "bc_diploic_vein",
+   "claim": "There are four main diploic veins/groups: frontal, anterior temporal, posterior temporal and occipital.",
+   "why": "Supported by Kenhub and Elsevier (number agrees), but left out only to keep to 3 facts; can be used. Vietnamese names of the four veins were not found."
+  },
+  {
+   "about": "bc_diploic_vein",
+   "claim": "Diploic vein walls are only endothelium supported by elastic tissue / thin-walled.",
+   "why": "Not stated by two sources read (Cureus review says only 'a single epithelial layer')."
+  },
+  {
+   "about": "bc_cement_line",
+   "claim": "The cement line is poor in collagen fibres.",
+   "why": "Only the Basel page says fewer collagen fibres; Digital Histology only says rich in ground substance. One publisher."
+  },
+  {
+   "about": "bc_cement_line",
+   "claim": "Canaliculi do not cross the cement line.",
+   "why": "Basel says exchange can occur across cement lines; conflicting/unsupported, dropped."
+  },
+  {
+   "about": "bc_canaliculi",
+   "claim": "Osteocyte processes in canaliculi are joined by gap junctions.",
+   "why": "SIU states it for osteocytes; Tallitsch states gap junctions for the processes of osteoblasts becoming osteocytes - not the same statement, so only one clear publisher."
+  },
+  {
+   "about": "bc_canal_vessels",
+   "claim": "Central canals also carry lymphatic vessels.",
+   "why": "Only the HMU anatomy page says so; one publisher."
+  },
+  {
+   "about": "bc_inner_circumferential_lamellae",
+   "claim": "The inner circumferential lamellae are thinner/fewer than the outer ones; they may continue into spongy trabeculae.",
+   "why": "Thin: only HMU-derived texts (one publisher line). Trabeculae: only the Basel page."
+  },
+  {
+   "about": "bc_periosteum_fibrous",
+   "claim": "Sharpey's fibres arise from the fibrous layer; tendons and ligaments attach to it; it carries nerves.",
+   "why": "Sources disagree on which layer the Sharpey fibres belong to (Vietnamese texts put the arched collagen fibres in the inner layer); tendon attachment and nerves in the outer layer specifically each have one clear publisher (USP)."
+  },
+  {
+   "about": "bc_periosteum_cambium",
+   "claim": "The cambium layer is one cell thick / thins with age.",
+   "why": "One publisher only (USP) / none."
+  },
+  {
+   "about": "bc_dura_mater",
+   "claim": "The dura is about 1 mm thick; it adheres more firmly at the skull base and sutures than at the vault.",
+   "why": "1 mm: only Y Cần Thơ. Firmer at base/sutures: Y Cần Thơ (base), Elsevier and Long Châu (sutures) - partly agreed but not needed; numbers not agreed by two."
+  },
+  {
+   "about": "names",
+   "claim": "Võ Trường Toản (VTT) lecture/book term for these parts.",
+   "why": "The VTT histology lecture (tailieu.vn 'Bài giảng Mô phôi - ĐH Võ Trường Toản 2016') could not be fetched (site error) and no VTT slideshare bone-tissue chapter was found; the VTT anatomy summary on studocu has no term for any of the eight parts. Names therefore follow the two-source rule (HMU + Huế etc.)."
+  }
+ ],
+ "vi_terms": {
+  "bc_inner_circumferential_lamellae": {
+   "vi": "hệ thống cơ bản trong",
+   "vi_alt": [],
+   "sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "monhoc-mlk",
+    "tltv-moxuong"
+   ],
+   "verified": true
+  },
+  "bc_cement_line": {
+   "vi": "đường xi măng",
+   "vi_alt": [],
+   "sources": [
+    "tltv-moxuong",
+    "ntt-mohoc"
+   ],
+   "verified": true
+  },
+  "bc_canal_vessels": {
+   "vi": "mạch máu trong ống Havers và ống Volkmann",
+   "vi_alt": [
+    "mạch máu trong ống Havers"
+   ],
+   "sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi"
+   ],
+   "verified": true
+  },
+  "bc_canaliculi": {
+   "vi": "vi quản xương",
+   "vi_alt": [
+    "tiểu quản xương"
+   ],
+   "sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi",
+    "monhoc-mlk",
+    "tltv-moxuong",
+    "ntt-mohoc"
+   ],
+   "verified": true
+  },
+  "bc_periosteum_fibrous": {
+   "vi": "lớp ngoài của màng xương",
+   "vi_alt": [
+    "lớp sợi của màng xương"
+   ],
+   "sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi",
+    "hmu-gp-xuong"
+   ],
+   "verified": true
+  },
+  "bc_periosteum_cambium": {
+   "vi": "lớp trong của màng xương",
+   "vi_alt": [
+    "lớp tạo xương",
+    "lớp sinh xương"
+   ],
+   "sources": [
+    "hmu-mohoc",
+    "hue-mohoc",
+    "tn-mophoi",
+    "hmu-gp-xuong"
+   ],
+   "verified": true
+  },
+  "bc_diploic_vein": {
+   "vi": "tĩnh mạch lõi xốp",
+   "vi_alt": [
+    "tĩnh mạch tủy xương sọ"
+   ],
+   "sources": [],
+   "verified": false
+  },
+  "bc_dura_mater": {
+   "vi": "màng não cứng",
+   "vi_alt": [
+    "màng cứng"
+   ],
+   "sources": [
+    "hmu-gp-mangnao",
+    "hmu-gp-dau",
+    "yct-mangnao"
+   ],
+   "verified": true
+  }
+ },
+ "notes": [
+  "Evidence strings are paraphrases of what the fetched page says (not verbatim quotes). Pages were read through a fetch-and-summarise tool, so wording was not seen raw; hmu-mohoc is an OCR copy on ykhoa.org and the testyhoc.vn pages reproduce HMU anatomy text without naming the book on every page.",
+  "No OpenStax, StatPearls, Radiopaedia or Wikipedia is used as a source.",
+  "Vietnamese spelling follows the app's existing 'tủy' (not 'tuỷ')."
+ ]
+}
