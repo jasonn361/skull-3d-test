@@ -71,6 +71,7 @@ const WANT = {
     hide: { part: 'cuboid_r', group: 'ankle', count: '6/7' },
     notDrawn: [ 'tarsals' ], loose: null, taps: [ 'hip_bone_l', 'femur_r', 'talus_r' ],
     openMin: 2, eyesBack: 8, // after a search is cleared the first region is open again: the six regions' eyes and its two groups'
+    unlinked: [ 'region.hip' ], // the leg's hip region card: its region is the pelvis region here (it holds only the hip bone)
     chips: {},
   },
   // the trunk view (brief 64): the spine's two regions, then the ribcage's, each as in its own section
@@ -295,7 +296,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
           $( 'card-close' ).click();
           await frame();
         }
-        const cardsOfType = [ ...content.cards.values() ].filter( ( c ) => c.type === 'region' || c.type === 'group' ).map( ( c ) => c.id );
+        const cardsOfType = [ ...content.cards.values() ].filter( ( c ) => ( c.type === 'region' || c.type === 'group' ) && ! ( want.unlinked || [] ).includes( c.id ) ).map( ( c ) => c.id );
         f.intro = { tipBoxes, intros: intros.map( ( g ) => g.node.id ), bad, ankle: linkIds( 'ankle' ), opens, closed: $( 'card' ).hidden, cardsOfType };
         test( 'every region with a card opens with its intro (the card\'s first core sentence, two lines at most, first in the box); the ankle links its two cards; every region and group card is linked once and each link opens its card; no tip box',
           tipBoxes === 0 && regions.length > 0 && regions.every( ( id ) => ui.groups.get( id )?.intro ) && ! bad.length
