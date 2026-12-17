@@ -197,6 +197,9 @@ export class ReviewModel {
   }
   // the parts that first meet the rays from the eye to the asked part, hidden until the question ends
   unblock( id, target, eye ) {
+    // never for a tooth (person, 2026-12-17: teeth went missing): its root is always inside its jaw and its
+    // neighbours touch it, so the jaw and the teeth beside it stay; its best side is shown as it is
+    if ( /^tooth_\d/.test( id ) ) return;
     const v = this.viewer;
     const p = v.parts.get( id );
     const pos = p && p.mesh && p.mesh.geometry.getAttribute( 'position' );
