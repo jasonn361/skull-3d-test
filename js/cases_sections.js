@@ -244,10 +244,10 @@ async function runCardContentCases( app, verify, stage ) {
   const storedDepth = JSON.parse( app.savedSettings || '{}' ).depth;
   verify( 'the depth is Core unless the student chose All in this visit (every load starts on Core, a stored All is not carried over)', storedDepth === 'all' ? original.depth === 'all' : original.depth === 'core', { storedDepth, depth: original.depth } );
   if ( crudeButton()?.getAttribute( 'aria-pressed' ) === 'true' ) crudeButton().click();
-  // the line under the title is either empty or, on the Vietnamese page only, other Vietnamese names ("còn gọi: …")
+  // the line under the title is either empty or the page language's own other names ("còn gọi: …" / "also called: …")
   const altLine = $( 'card-alt' );
-  verify( 'section card shows one language only: under the title only other Vietnamese names ("còn gọi"), never an English one',
-    ( altLine.hidden && altLine.textContent === '' ) || ( getLang() === 'vi' && ! altLine.hidden && altLine.textContent.startsWith( t( 'aka' ) + ': ' ) ),
+  verify( 'section card shows one language only: under the title only other names in the page language ("còn gọi" / "also called")',
+    ( altLine.hidden && altLine.textContent === '' ) || ( ! altLine.hidden && altLine.textContent.startsWith( t( 'aka' ) + ': ' ) ),
     { text: altLine.textContent, lang: getLang() } );
   const clean = tipIds();
   const all = factIds();

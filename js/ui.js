@@ -78,7 +78,7 @@ export function renderCard( manifest, part, side = part?.side ) {
   if ( ! part ) { card.hidden = true; return; }
   const other = getLang() === 'vi' ? 'en' : 'vi';
   $( 'card-name' ).textContent = nameOf( part );
-  // one language only: the line under the name holds only other Vietnamese names ("còn gọi: …"), VI page only
+  // one language only: the line under the name holds the page language's own other names ("còn gọi: …" / "also called: …")
   renderAka( $( 'card-alt' ), part.id, t( 'aka' ) );
   const facts = [];
   facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );

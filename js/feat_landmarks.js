@@ -520,7 +520,7 @@ class LandmarkFeature {
     appendName( name, entry.card.names );
     title.append( kindIcon( entry.kind, this.regions.colourOf( entry.id ), entry.card.depth !== 'core' ), name );
     const metadata = this.metadata( entry );
-    // other Vietnamese names of the landmark ("còn gọi: …"), Vietnamese page only
+    // other names of the landmark in the page language ("còn gọi: …" / "also called: …")
     const aka = element( 'p', 'landmark-aka muted' );
     renderAka( aka, entry.id, t( 'aka' ) );
     card.append( title, ...( aka.hidden ? [] : [ aka ] ), metadata );
