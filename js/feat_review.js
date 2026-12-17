@@ -1167,7 +1167,7 @@ class ReviewFeature {
   // label shows on the model (body.rv-hide-names)
   paint( view, { fly } ) {
     const lm = this.app.landmarks;
-    const entry = lm && view.mark && view.mark.type === 'landmark' && ( lm.byId.get( view.item ) || ( lm.byCard.get( view.item ) || [] )[ 0 ] );
+    const entry = lm && view.mark && view.mark.type === 'landmark' && this.lmEntry( view.item );
     if ( ! entry || this.viewer.selected !== entry.part ) return false;
     lm.relationPaint = { part: entry.part, ids: [ entry.id ], selected: entry.id, colours: new Map( [ [ entry.id, ASKED_COLOUR ] ] ), review: true };
     lm.sync();
@@ -1183,7 +1183,7 @@ class ReviewFeature {
   // she may tap are seen and the asked one is not told apart
   paintCandidates( view ) {
     const lm = this.app.landmarks;
-    const entry = lm && ( lm.byId.get( view.item ) || ( lm.byCard.get( view.item ) || [] )[ 0 ] );
+    const entry = lm && this.lmEntry( view.item );
     if ( ! entry ) return false;
     const core = this.landmarks() === 'core';
     const ids = ( lm.byPart.get( entry.part ) || [] ).filter( ( e ) => e.id === entry.id || ! core || e.card?.depth === 'core' ).map( ( e ) => e.id );
@@ -1206,6 +1206,8 @@ class ReviewFeature {
     if ( this.open && this.exam && this.seq && this.seq.src === 'exam' && ! ( view.kind === 'name_it' || view.kind === 'point_it' || view.template === 'identity' ) ) { this.model.deselect(); return; }
     const parts = ( m.parts || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
     if ( ! parts.length ) return;
+    // a landmark on several parts: the part of the entry it is asked on
+    if ( m.type === 'landmark' ) { const e = this.lmEntry( view.item ); if ( e ) parts[ 0 ] = e.part; }
     // pass 4: a "tap it" question shows the part bare; a bone or group asked by name is tinted
     if ( view.kind === 'point_it' ) { this.model.bare( parts ); if ( m.type === 'landmark' ) { this.alone( view ); this.paintCandidates( view ); } return; }
     if ( view.kind === 'name_it' && m.type !== 'landmark' ) { this.model.tintParts( parts ); return; }
@@ -1244,7 +1246,7 @@ class ReviewFeature {
   // a landmark another bone covers: its bone alone for this question
   alone( view ) {
     const lm = this.app.landmarks;
-    const entry = lm && ( lm.byId.get( view.item ) || ( lm.byCard.get( view.item ) || [] )[ 0 ] );
+    const entry = lm && this.lmEntry( view.item );
     if ( entry ) this.model.aloneIfCovered( entry );
   }
   // after a "tap it" answer: the right place shown (in the panel; the tab's card stays as it is)
@@ -1294,6 +1296,17 @@ class ReviewFeature {
   clearPaint() {
     const lm = this.app.landmarks;
     if ( lm && lm.relationPaint && lm.relationPaint.review ) { lm.relationPaint = null; lm.sync(); }
+  }
+  // the asked landmark's entry on its own bone: a card that lies on several parts (a skull suture on
+  // both parietals, a tooth's crown on every tooth, the left hip's copy) is asked on its card's part
+  // (its right side first), the part the question selects; else the selected part's, else the first
+  lmEntry( item ) {
+    const lm = this.app.landmarks;
+    if ( ! lm ) return null;
+    if ( lm.byId.has( item ) ) return lm.byId.get( item );
+    const all = lm.byCard.get( item ) || [];
+    const home = all[ 0 ]?.card?.part ? this.modelPart( all[ 0 ].card.part ) : null;
+    return ( home && lm.entryFor( item, home ) ) || ( this.viewer.selected && lm.entryFor( item, this.viewer.selected ) ) || all[ 0 ] || null;
   }
   modelPart( id ) {
     const parts = this.viewer.parts;

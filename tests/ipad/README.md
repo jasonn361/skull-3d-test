@@ -27,6 +27,7 @@ node tests/ipad/run.mjs                       # this repository's root as the si
 node tests/ipad/run.mjs --site path/to/site   # the folder about to be published
 node tests/ipad/run.mjs --url https://…/      # an already-served site (e.g. the live app)
 node tests/ipad/run.mjs --only notes,exam --orient portrait
+node tests/ipad/run.mjs --only review,exam --section skull   # the card/review/exam checks on another region (default lower_limb)
 node tests/ipad/run.mjs --skip momentum       # leave out the flick-glide check (a site without momentum yet)
 ```
 
