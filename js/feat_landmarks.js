@@ -239,8 +239,9 @@ class LandmarkFeature {
     // while the Relations tab is shown it says what is painted: the attachment sites by kind,
     // or the one place of its open row (app.relations sets relationPaint and calls sync)
     const paint = this.relationPaint;
-    if ( paint && paint.part === part ) {
-      this.regions.setDisplay( { part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours } );
+    // (free: the review's "tap it" candidates, painted on a bone that is not selected, without names)
+    if ( paint && ( paint.part === part || paint.free ) ) {
+      this.regions.setDisplay( { part: paint.part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours, names: paint.names !== false } );
       return;
     }
     const own = part && this.byPart.get( part ) || [];
