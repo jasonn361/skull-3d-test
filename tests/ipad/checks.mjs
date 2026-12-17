@@ -385,4 +385,96 @@ export const CHECKS = [
       }
     },
   },
+  {
+    // The spread (person, 2026-12-17: "the spread is broken ... none of them are moving as a group"):
+    // in every region, for a sample of parts (the skull's upper and lower teeth and cheekbone among
+    // them), the selected part stays put and is not covered from where the camera looks, nothing is
+    // left inside anything else, what hangs together moves as one piece (a jaw with all its teeth,
+    // the region in a few pieces, not torn into many), a tooth's jaw lets it go backwards along its
+    // way out while what stands in front of the way out (the other jaw) moves forwards along it,
+    // and the spread slider moves the others further while the selected part still stays put.
+    id: 'spread', title: 'Spread: selected part stays put and in view, groups move together, slider', orientations: [ 'portrait' ],
+    async run( t ) {
+      const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
+      t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
+      let shot = 0;
+      for ( const id of ids ) {
+        const { ctx, page } = await t.open( '?section=' + id );
+        const r = await page.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer;
+          if ( app.spreadReady ) await app.spreadReady;
+          const all = [ ...v.parts.keys() ].filter( ( k ) => v.parts.get( k ).mesh && ! v.parts.get( k ).missing );
+          const want = [ 'tooth_11', 'tooth_16', 'tooth_23', 'tooth_41', 'tooth_36', 'zygomatic_bone_l', 'frontal_bone', 'mandible', 'talus_r', 'femur_r', 'humerus_r', 'scapula_r' ].filter( ( k ) => all.includes( k ) );
+          for ( const k of [ all[ 0 ], all[ Math.floor( all.length / 2 ) ], all[ all.length - 1 ] ] ) if ( k && ! want.includes( k ) && want.length < 8 ) want.push( k );
+          const wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+          const out = [], mm = ( x ) => Math.round( x * 10000 ) / 10;
+          const scale = ( k ) => v.setSpreadScale?.( k );
+          scale( 1 );
+          for ( const sel of want ) {
+            v.setApart( false, 0 );
+            app.pickFromList( sel );
+            await wait( 300 );
+            v.cancelApartSoon?.(); v.setApart( false, 0 ); v.setApart( true, 0 );
+            for ( let i = 0; i < 100 && ( ! v.apart.on || v._ap.anim ); i ++ ) await wait( 100 );
+            const W = v._world(), plan = v._ap.plan, to = new Map();
+            for ( const [ k, o ] of v._ap.to ) to.set( k, o.toArray() );
+            const selOff = to.get( sel ) ? Math.hypot( ...to.get( sel ) ) : 0;
+            const eye = W.eye || [ 0, 0, 1 ];
+            const covered = W.covered( sel, eye, to, ( k ) => ! v.parts.get( k )?.mesh?.visible );
+            // pieces: parts with the same offset
+            const keyOf = ( k ) => ( to.get( k ) || [ 0, 0, 0 ] ).map( ( x ) => Math.round( x * 1e5 ) ).join();
+            const pieces = new Set( all.filter( ( k ) => k !== sel ).map( keyOf ) ).size;
+            // groups of the data (a jaw and its teeth) without the selected part move as one
+            const torn = W.groups.filter( ( g ) => g.base !== sel && ! g.members.includes( sel ) ).filter( ( g ) => new Set( [ g.base, ...g.members ].filter( ( k ) => all.includes( k ) ).map( keyOf ) ).size > 1 ).map( ( g ) => g.base );
+            // a part in a socket: its base goes back along the way out, what touches it in front goes along it
+            let socket = null;
+            const way = W.out.get( sel ), g = W.groupOf.get( sel );
+            if ( way && g && g.base !== sel ) {
+              const dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ];
+              const base = to.get( g.base ) || [ 0, 0, 0 ];
+              const ahead = W.near( sel ).filter( ( k ) => ! [ g.base, ...g.members ].includes( k ) ).map( ( k ) => W.groupOf.get( k )?.base || k ).filter( ( k, i, a ) => a.indexOf( k ) === i )
+                .filter( ( k ) => { const f = W.facing( sel, [ k, ...( W.groups.find( ( x ) => x.base === k )?.members || [] ) ] ); return f && dot( f, way ) > 0.2; } );
+              socket = { base: g.base, back: dot( base, way ) < - 0.004, ahead: ahead.map( ( k ) => [ k, mm( dot( to.get( k ) || [ 0, 0, 0 ], way ) ) ] ) };
+            }
+            // the slider: twice as far, the selected part still where it was
+            const hasSlider = !! v.setSpreadScale && !! document.getElementById( 'spread-range' );
+            scale( 2 );
+            await wait( 200 );
+            const other = [ ...to.keys() ].find( ( k ) => k !== sel );
+            const m = ( k ) => { const e = v.parts.get( k ).mesh.matrix.elements; return [ e[ 12 ], e[ 13 ], e[ 14 ] ]; };
+            const slider = ! hasSlider ? { missing: true } : other ? { sel: mm( Math.hypot( ...m( sel ).map( ( x, i ) => x - ( to.get( sel ) || [ 0, 0, 0 ] )[ i ] ) ) ), twice: mm( Math.hypot( ...m( other ).map( ( x, i ) => x - 2 * to.get( other )[ i ] ) ) ) } : null;
+            scale( 1 );
+            out.push( { sel, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
+          }
+          v.setApart( false, 0 );
+          return { list: out, parts: all.length };
+        } );
+        for ( const x of r.list ) {
+          const tag = id + ' / ' + x.sel + ': ';
+          t.ok( x.moved > 0, tag + 'the spread moves the other parts (' + x.moved + ')' );
+          t.ok( x.selOff < 0.5, tag + 'the selected part stays put (' + x.selOff + ' mm)' );
+          t.ok( x.covered <= 8, tag + 'the selected part is not covered from the camera (' + x.covered + '% covered)' );
+          t.ok( ! x.left.length, tag + 'no two parts are left inside each other', x.left.join( ', ' ) );
+          t.ok( ! x.torn.length, tag + 'every group (a jaw with its teeth) moves as one', x.torn.join( ', ' ) );
+          t.ok( x.pieces <= Math.max( 4, Math.ceil( r.parts / 6 ) ), tag + 'the rest moves in a few pieces, not torn apart (' + x.pieces + ' pieces)' );
+          if ( x.socket ) {
+            t.ok( x.socket.back, tag + 'its ' + x.socket.base + ' lets it go: moves back off it along its way out' );
+            for ( const [ k, d ] of x.socket.ahead ) t.ok( d >= 4, tag + k + ' in front of its way out moves away along it (' + d + ' mm)' );
+          }
+          if ( x.slider?.missing ) t.ok( false, tag + 'the spread slider is there' );
+          else if ( x.slider ) t.ok( x.slider.sel < 0.5 && x.slider.twice < 0.5, tag + 'the slider at x2: the others twice as far, the selected part stays (' + x.slider.sel + ' / ' + x.slider.twice + ' mm off)' );
+        }
+        if ( shot < 3 ) {
+          const sel = r.list.find( ( x ) => /tooth_1|talus|humerus/.test( x.sel ) )?.sel;
+          if ( sel ) {
+            await page.evaluate( async ( s ) => { const app = window.skullApp, v = app.viewer; app.pickFromList( s ); await new Promise( ( ok ) => setTimeout( ok, 300 ) ); v.view( 'front', 0 ); v.setApart( false, 0 ); v.setApart( true, 0 ); }, sel );
+            await page.waitForTimeout( 2500 );
+            await t.shot( 'spread-' + id + '-' + sel, page );
+            shot ++;
+          }
+        }
+        await ctx.close();
+      }
+    },
+  },
 ];

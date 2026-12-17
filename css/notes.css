@@ -665,3 +665,8 @@ html.np-split.np-split-v #card.peek #card-body { display: block !important; }
 html.np-split.np-split-v #card.two-col #card-body { display: block; }
 html.np-split.np-split-v #card .card-actions { grid-template-columns: 1fr 1fr; }
 html.np-split.np-split-v #card.folded { bottom: auto; }
+/* the corner model's row: modes, camera and hide all fit at its smallest size */
+.np-mini-row { gap: 2px; }
+.np-mini-row .np-modes.small { padding: 2px; gap: 0; }
+.np-mini-row .np-mode { min-width: 32px; height: 32px; padding: 0 4px; }
+.np-mini-row .np-mini-btn { width: 32px; height: 32px; flex: none; }

@@ -984,6 +984,17 @@ function wireControls() {
     else viewer.setApartSoon();
     syncApart();
   } );
+  // the spread's slider: how far the other parts stand off (kept on this device)
+  const SPREAD_KEY = 'skull.spreadScale', range = $( 'spread-range' );
+  let k0 = 1;
+  try { k0 = + localStorage.getItem( SPREAD_KEY ) || 1; } catch ( e ) { /* private mode */ }
+  viewer.setSpreadScale( k0 );
+  range.value = String( viewer.spreadScale );
+  range.addEventListener( 'input', () => {
+    viewer.setSpreadScale( + range.value );
+    syncApart();
+    try { localStorage.setItem( SPREAD_KEY, String( viewer.spreadScale ) ); } catch ( e ) { /* private mode */ }
+  } );
   viewer.on( 'apart', syncApart );
   viewer.on( 'rails', placePutBack );
   // the floating "Put back": every part home (the card's own "Put back" does the same)
@@ -1432,6 +1443,16 @@ function syncApart() {
   if ( b.getAttribute( 'aria-pressed' ) !== pressed ) b.setAttribute( 'aria-pressed', pressed );
   b.disabled = ! on && ! viewer.canApart();
   if ( w.dataset.t !== key || w.textContent !== t( key ) ) { w.dataset.t = key; w.textContent = t( key ); }
+  const amt = $( 'spread-amount' );
+  if ( amt ) {
+    const show = !! viewer.apart.on;
+    if ( amt.hidden === show ) amt.hidden = ! show;
+    const out = $( 'spread-value' ), txt = '×' + viewer.spreadScale.toLocaleString( state.lang === 'en' ? 'en' : 'vi' );
+    if ( out.textContent !== txt ) out.textContent = txt;
+    const r = $( 'spread-range' );
+    r.setAttribute( 'aria-label', t( 'spread_amount' ) );
+    if ( + r.value !== viewer.spreadScale ) r.value = String( viewer.spreadScale );
+  }
   placePutBack();
 }
 
