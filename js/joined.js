@@ -4,14 +4,18 @@
 // joined in the page. A file address of such a region is a list of its members' addresses.
 //
 // The join of two JSON values: objects key by key (a key in both is joined again), lists one after the
-// other (an entry equal to one already there is not added twice: the shared views and palettes), and for
+// other (an entry equal to one already there, or with the same "id", is not added twice: the shared views,
+// palettes and the shared hip bone), and for
 // anything else the first member's value.
 
 function joinTwo( a, b ) {
   if ( Array.isArray( a ) && Array.isArray( b ) ) {
-    const seen = new Set( a.map( ( x ) => JSON.stringify( x ) ) );
+    // (the leg + pelvis view, 2026-12-17: two members share the right hip bone; an entry with an "id" that an
+    // earlier member already has is that member's thing shown twice: the first member's one is kept)
+    const key = ( x ) => ( x && typeof x === 'object' && typeof x.id === 'string' ? 'id:' + x.id : JSON.stringify( x ) );
+    const seen = new Set( a.map( key ) );
     const out = a.slice();
-    for ( const x of b ) { const k = JSON.stringify( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); } }
+    for ( const x of b ) { const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); } }
     return out;
   }
   if ( a && b && typeof a === 'object' && typeof b === 'object' && ! Array.isArray( a ) && ! Array.isArray( b ) ) {

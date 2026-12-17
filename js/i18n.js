@@ -78,6 +78,9 @@ const SECTION_TEXT = {
   section_trunk_view: {"vi": "Thân mình (cột sống + lồng ngực)", "en": "Trunk (spine + ribcage)"},
   // its short name on the title button (the long one does not fit there on an iPad held upright)
   section_trunk_view_short: {"vi": "Thân mình", "en": "Trunk"},
+  // the leg + pelvis view (2026-12-17, tools/leg_pelvis_view: the pelvis and the lower limb together, like the trunk view)
+  section_leg_pelvis_view: {"vi": "Chi dưới + khung chậu", "en": "Lower limb + pelvis"},
+  section_leg_pelvis_view_short: {"vi": "Chi dưới + chậu", "en": "Leg + pelvis"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
