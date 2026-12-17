@@ -6,7 +6,7 @@ import { Ink, PALETTE, TAPE, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
 import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOrder, pagePlace, okPicView, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
-import { t, fill, nameOf } from './i18n.js';
+import { t, fill, nameOf, getLang } from './i18n.js';
 import { notice } from './ui.js';
 import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
@@ -1853,11 +1853,27 @@ class NotePage {
     }
     const at = placeBoxes( list, ( b ) => ( b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight ) );
     for ( const b of list ) { b.top = at.get( b ); b.el.style.top = b.top + 'px'; if ( b === editing ) this.edit.ta.style.top = b.top + 'px'; if ( b.note ) b.hh = b === editing ? this.edit.ta.offsetHeight : b.el.offsetHeight; }
+    this.stackBoxes( list );
     this.placePins();
     if ( this.picSel ) { if ( this.boxes.get( this.picSel.box.hlc ) === this.picSel.box ) this.placePicSel(); else this.unchoosePic(); }
     // the rules under the pictures: drawn again when a picture came, went, moved or changed its size
     const holes = JSON.stringify( picHoles( list ) );
     if ( holes !== ( this.holesWere || '[]' ) ) { this.holesWere = holes; if ( this.ruled && this.ink && this.ink.cx ) this.ink.fullRedraw(); }
+  }
+  // 2026-12-17 (his ask: "when you're tapping on an overlapping image, always select the top"): the
+  // boxes lie on the page in the order a tap finds them (boxAt: the last changed on top), so the one
+  // seen on top is the one a tap takes, and a lower one's uncovered edge still takes it. The layer's
+  // other things (the chosen frame, pins' dots, the typing box) stay over them. Not while typing (a
+  // move would lose the keyboard).
+  stackBoxes( list ) {
+    if ( this.edit || ! this.boxLayer ) return;
+    const els = list.map( ( b ) => b.el ).filter( ( e ) => e && e.parentNode === this.boxLayer );
+    let ok = true;
+    for ( let i = 1; i < els.length && ok; i ++ ) if ( els[ i - 1 ].compareDocumentPosition( els[ i ] ) & Node.DOCUMENT_POSITION_PRECEDING ) ok = false;
+    if ( ok ) return;
+    const mine = new Set( els ), others = [ ...this.boxLayer.children ].filter( ( c ) => ! mine.has( c ) );
+    for ( const e of els ) this.boxLayer.append( e );
+    for ( const o of others ) this.boxLayer.append( o );
   }
   // ---- 2026-12-16 (his ask): notes pinned to the model on a 3D picture. A pin is a text box with
   // at: { box, p, n }; its dot sits on the spot of the part as the picture shows it now and its words
@@ -1870,12 +1886,25 @@ class NotePage {
   // page's part in the corner (a drag turns it, a tap opens the 3D view at the part, ◧ splits the
   // screen). Split (a wide screen held sideways): the whole 3D view on the left, live, with the part's
   // card; the page on the right. The choice is kept for every page.
+  // 2026-12-17 (his ask): a page of a preset group (js/notes_ui.js 'grp:') is the group's: its parts
+  // are the model of its notes (locked to them, shown together, the others greyed in split)
+  get partIds() {
+    const v = this.app.viewer, list = Array.isArray( this.part.parts ) && this.part.parts.length ? this.part.parts : [ this.part.id ];
+    const have = list.filter( ( id ) => v && v.parts && v.parts.has( id ) );
+    return have.length ? have : list;
+  }
+  // split: the parts of the notes in their colours, every other part grey (off: as before)
+  focusSplit( off = false ) {
+    const v = this.app.viewer;
+    if ( ! v || typeof v.setFocus !== 'function' ) return;
+    v.setFocus( ! off && this.split && ! this.closed && ! this.offModel ? this.partIds : null );
+  }
   canSplit() { return window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.05; }
   startModel() {
     if ( this.closed ) return;
     // 2026-12-17 (his ask): the model in notes is the page's part alone; another part is not chosen
     // (main.js selectPart) until the notes close
-    if ( ! this.offModel ) this.app.partLock = this.part.id;
+    if ( ! this.offModel ) { this.app.partLock = this.lockIds = this.partIds; this.app.partLockName = this.part.name; this.focusSplit(); }
     const sync = () => {
       if ( this.b && this.b.split ) this.b.split.hidden = ! this.canSplit();
       if ( this.full ) { this.closeFull( true ); this.openFull( this.fullFrom ); return; }
@@ -1894,6 +1923,7 @@ class NotePage {
     this.closeMini();
     this.closePopup();
     this.split = on;
+    this.focusSplit();
     document.documentElement.classList.toggle( 'np-split', on );
     if ( on ) document.body.append( this.root ); else $( 'app' ).append( this.root );
     this.modal( ! on ); // split: the 3D view and its card take taps too
@@ -1910,6 +1940,41 @@ class NotePage {
   // ---- 2026-12-17 (his ask): one switch on the model window: the corner model (Thu nhỏ), split
   // (Chia đôi) and a light full-screen 3D of the part inside the notes (Toàn màn hình), where she
   // turns it and snaps the angle onto the page; the main 3D view is not opened from the notes
+  // 2026-12-17 (his ask): landmarks on or off, Core or All, in the notes' 3D (the full view and a 3D
+  // picture being turned), the same setting as the app's (Display: Show landmarks; Core / All)
+  lmMode() { const s = this.app.state || {}; return s.landmarks === true ? ( s.depth === 'all' ? 'all' : 'core' ) : 'off'; }
+  lmOf( part ) { const L = this.app.landmarks; return ( L && L.byPart && L.byPart.get( part ) ) || []; }
+  paintLm( part ) {
+    const L = this.app.landmarks, mode = this.lmMode();
+    if ( ! L || ! L.regions ) return;
+    const ids = mode === 'off' ? [] : this.lmOf( part ).filter( ( e ) => mode === 'all' || e.card.depth === 'core' ).map( ( e ) => e.id );
+    try { L.regions.setDisplay( { part: ids.length ? part : null, ids, selected: null, lang: getLang(), names: false } ); } catch ( e ) { /* drawn as it is */ }
+  }
+  // the app's own painting again (the selected part, as its setting says)
+  unpaintLm() { try { this.app.landmarks?.sync(); } catch ( e ) { /* the next sync puts it right */ } }
+  lmSwitch( part, redraw ) {
+    const L = this.app.landmarks;
+    if ( ! L || ! this.lmOf( part ).length ) return null;
+    const box = el( 'div', 'np-modes np-lm' );
+    box.setAttribute( 'role', 'group' );
+    box.setAttribute( 'aria-label', t( 'np_lm' ) );
+    const sync = () => { for ( const b of box.children ) b.setAttribute( 'aria-pressed', String( b.dataset.lm === this.lmMode() ) ); };
+    for ( const m of [ 'off', 'core', 'all' ] ) {
+      const b = button( 'np-mode', t( 'np_lm_' + m ) );
+      b.dataset.lm = m;
+      b.id = 'np-lm-' + m;
+      b.append( el( 'span', 'np-mode-word', t( 'np_lm_' + m ) ) );
+      b.addEventListener( 'click', () => {
+        try { if ( m === 'off' ) L.setGlobal( false ); else { L.setGlobal( true ); L.setDepth( m ); } } catch ( e ) { /* as it was */ }
+        this.paintLm( part );
+        sync();
+        redraw();
+      } );
+      box.append( b );
+    }
+    sync();
+    return box;
+  }
   modeNow() { return this.full ? 'full' : this.split ? 'split' : 'mini'; }
   modeSwitch( small ) {
     const box = el( 'div', 'np-modes' + ( small ? ' small' : '' ) );
@@ -2007,7 +2072,7 @@ class NotePage {
     try { mod = await import( './pic_view.js' ); } catch ( e ) { mod = null; }
     this.miniOpening = false;
     if ( ! mod || this.closed || this.split || this.full || this.mini || this.viewEdit || this.lmView ) { fadeOld(); return; }
-    const meta = mod.partMeta( this.app, this.part.id );
+    const meta = mod.partMeta( this.app, this.partIds );
     if ( ! meta ) { fadeOld(); return; }
     const px = this.miniSize();
     const box = el( 'div', 'np-mini' );
@@ -2123,7 +2188,7 @@ class NotePage {
     try { mod = await import( './pic_view.js' ); } catch ( e ) { mod = null; }
     this.fullOpening = false;
     if ( ! mod || this.closed || this.full || this.viewEdit ) return false;
-    const meta = mod.partMeta( this.app, this.part.id );
+    const meta = mod.partMeta( this.app, this.partIds );
     if ( ! meta ) { notice( t( 'np_view_off' ), 4000 ); return false; }
     this.fullFrom = from || ( this.split ? 'split' : 'mini' );
     const f = this.full = { el: null, session: null, lease: null, meta, off: [] };
@@ -2157,7 +2222,9 @@ class NotePage {
     shut.id = 'np-full-close';
     shut.append( icon( 'close', 20 ) );
     shut.addEventListener( 'click', () => this.closeFull() );
-    head.append( this.modeSwitch( false ), words, pin, snap, shut );
+    const lm = this.lmSwitch( this.part.id, () => f.session?.redraw() );
+    head.append( this.modeSwitch( false ), words, ...( lm ? [ lm ] : [] ), pin, snap, shut );
+    this.paintLm( this.part.id );
     const canvas = el( 'canvas', 'np-full-canvas' );
     canvas.tabIndex = 0;
     canvas.setAttribute( 'role', 'img' );
@@ -2169,7 +2236,7 @@ class NotePage {
     if ( this.bar ) this.bar.inert = true;
     const r = canvas.getBoundingClientRect(), w = Math.max( 120, r.width ), h = Math.max( 120, r.height );
     let session = null;
-    const opts = { pinPart: this.part.id, onPin: ( hit ) => {
+    const opts = { pinPart: this.partIds, onPin: ( hit ) => {
       if ( this.full !== f ) return;
       if ( ! hit ) { notice( t( 'np_pin_miss' ).replace( '{part}', nameOf( this.part.name ) ), 3000 ); return; }
       this.snapFull().then( ( pic ) => { if ( pic ) this.pinOn( pic, hit ); } );
@@ -2196,6 +2263,7 @@ class NotePage {
     if ( f.session ) { try { f.session.close(); } catch ( e ) { /* given back */ } }
     for ( const x of f.off ) { try { x(); } catch ( e ) { /* gone */ } }
     if ( f.el ) f.el.remove();
+    this.unpaintLm();
     if ( this.root ) this.root.classList.remove( 'np-full-on' );
     if ( this.bar ) this.bar.inert = false;
     if ( stay || this.closed ) return;
@@ -2831,7 +2899,7 @@ class NotePage {
   picCount() { let n = 0; for ( const b of this.boxes.values() ) if ( b.pic ) n ++; return n; }
   canAddPic() {
     const v = this.app.viewer;
-    return ! this.offModel && ! this.label && ! this.headless && !! v && !! v.parts && v.parts.has( this.page.part ) && canTakeStill( this.app );
+    return ! this.offModel && ! this.label && ! this.headless && !! v && !! v.parts && this.partIds.some( ( id ) => v.parts.has( id ) ) && canTakeStill( this.app );
   }
   // 2026-12-15 (his ask "In notes allow users to take pictures"): besides the part, the whole 3D view as
   // she has it posed (kind 'view'), and a photo from the camera or the photo library (addPhoto)
@@ -3137,7 +3205,10 @@ class NotePage {
       pin.setAttribute( 'aria-pressed', String( ed.session.pinning ) );
       words.lastChild.textContent = ed.session.pinning ? t( 'np_pin_hint' ).replace( '{part}', nameOf( this.part.name ) ) : t( 'np_view_hint' );
     } );
-    bar.append( icon( 'view', 22 ), words, pin, cancel, done );
+    const lmPart = meta.solo && meta.solo === this.part.id ? meta.solo : null;
+    const lm = lmPart ? this.lmSwitch( lmPart, () => ed.session?.redraw() ) : null;
+    if ( lm ) { lm.classList.add( 'small' ); this.paintLm( lmPart ); }
+    bar.append( icon( 'view', 22 ), words, ...( lm ? [ lm ] : [] ), pin, cancel, done );
     this.wrap.append( bar );
     const v0 = this.ink.getView(), s0 = v0.scale || 1, barH = bar.offsetHeight + 12, ah = this.area.clientHeight;
     const sy = v0.oy + top * s0, sh = b.w * ar * s0;
@@ -3156,7 +3227,7 @@ class NotePage {
     this.boxLayer.append( layer );
     let session = null;
     const long = meta.kind === 'view' ? Math.round( VIEW_LONG / 1.5 ) : PIC_LONG;
-    const opts = { pinPart: this.part.id, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) this.placePins( b, cam ); } };
+    const opts = { pinPart: this.partIds, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) this.placePins( b, cam ); } };
     try { session = mod.openViewEdit( this.app, meta, canvas, 1 / ar, { w: b.w * s, h: b.w * ar * s }, long, opts ); } catch ( e ) { session = null; }
     if ( this.closed || this.viewEdit !== ed ) { if ( session ) session.close(); return false; }
     if ( ! session ) { this.endViewEdit( false, true ); notice( t( 'np_view_off' ), 4000 ); return false; }
@@ -3191,7 +3262,7 @@ class NotePage {
     }
     if ( ed.session ) ed.session.close();
     for ( const f of ed.off ) { try { f(); } catch ( e ) { /* gone */ } }
-    if ( ed.bar ) ed.bar.remove();
+    if ( ed.bar ) { if ( ed.bar.querySelector( '.np-lm' ) ) this.unpaintLm(); ed.bar.remove(); }
     let ok = false;
     if ( save && shot && ! this.closed ) {
       if ( ed.layer ) ed.layer.classList.add( 'saving' );
@@ -3795,7 +3866,8 @@ class NotePage {
     if ( ! ( this.handoff && ! this.split && this.passMini() ) ) this.closeMini();
     this.closeFull( true );
     document.getElementById( 'np-modes-split' )?.remove();
-    if ( this.app.partLock === this.part.id ) this.app.partLock = null;
+    if ( this.lockIds && this.app.partLock === this.lockIds ) { this.app.partLock = null; this.app.partLockName = null; }
+    this.focusSplit( true );
     clearTimeout( this.miniT );
     if ( this.split ) { this.split = false; document.documentElement.classList.remove( 'np-split' ); if ( this.root && ! this.handoff ) $( 'app' ).append( this.root ); }
     if ( this.viewEdit ) this.endViewEdit( false, true );

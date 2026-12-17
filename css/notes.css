@@ -521,7 +521,7 @@ html.np-open #hint { display: none; }
 .lg-row-words { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; font-size: 15px; }
 .lg-row-name { min-width: 0; overflow-wrap: anywhere; }
 .lg-row-n { flex: none; font-size: 12.5px; color: var(--muted); }
-.lg-many { color: var(--hl-ink); }
+
 .lg-plus { flex: none; width: 20px; text-align: center; font-size: 20px; line-height: 1; }
 .lg-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); }
 .lg-seg-btn { min-height: 44px; padding: 3px 4px; border-radius: 9px; font-size: 13px; line-height: 1.15; }
@@ -626,3 +626,12 @@ html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap
 /* the full view's head: switch, name and close on top; Pin and Snapshot share a second row when narrow */
 .np-full-head > .np-modes { order: 1; } .np-full-words { order: 2; } .np-full-close { order: 3; } .np-full-pin { order: 4; } .np-full-snap { order: 5; }
 @media (max-width: 1000px) { .np-full-pin, .np-full-snap { flex: 1 1 40%; justify-content: center; } }
+
+/* 2026-12-17 (his ask): a preset group's own notes, on the group's card */
+.group-notes { margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.group-notes-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.group-notes-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-notes-open, .group-notes-new { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 15px; font-weight: 650; }
+.group-notes-open { background: var(--hl); color: #fff; }
+.group-notes-new { border: 1.5px solid var(--hl); color: var(--hl-ink); }
+.group-notes-hint { margin: 8px 0 0; font-size: 13px; color: var(--muted); }

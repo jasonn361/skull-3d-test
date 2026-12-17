@@ -162,6 +162,8 @@ export class SectionCard {
       panel.hidden = ! shown;
       if ( shown ) render( panel, { card, manifest, part, state, content: this.content } );
     }
+    // 2026-12-17 (his ask): a group's card can hold more (its notes: js/notes_ui.js)
+    if ( group && this.onGroupCard ) { try { this.onGroupCard( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     this.body.scrollTop = scroll;
   }
 
