@@ -13,6 +13,9 @@ js = open('js/inner-lines.js').read()
 DEG = {m: tuple(map(float, re.search(m + r":\s*\{[^}]*full:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)", js).groups())) for m in ('bone', 'tooth')}
 MIN_RUN = float(re.search(r"MIN_RUN = \{[^}]*full:\s*([\d.]+)", js).group(1))
 TOOTH = tuple(float(x) for x in os.environ.get('TOOTH', '35,20,0.0015').split(','))  # ridge deg, valley deg, shortest run m
+# the inside-bone view (code-made models; its spongy-bone lattice has some 87,000 crease edges, a
+# 6 MB file and as many line quads on every level, also on the light levels slow devices fall back to)
+SKIP = {'bone_tissue'}
 def regions():
     """every ready or member region in the registry (index.html) with its own detailed model: (id, model, manifest)"""
     html = open('index.html').read(); i = html.index('"regions"'); a = html.rfind('{', 0, i); depth = 0
@@ -22,6 +25,7 @@ def regions():
     out = []
     for r in json.loads(html[a:k + 1])['regions']:
         if r.get('members'): continue  # a joined view uses its members' files
+        if r['id'] in SKIP: continue
         rid = r['id']
         glb = (r['levels'].replace('{level}', 'full') if r.get('levels') else f'models/{rid}/{rid}_full.glb')
         man = r.get('manifest') or f'models/{rid}/manifest.json'
@@ -60,6 +64,10 @@ def creases(V, F, ridge, valley, min_run, any_order=False):
     for a, b, _, _ in out: r = find(a); run[r] = run.get(r, 0) + float(np.linalg.norm(V[a] - V[b]))
     keep = [e for e in out if run[find(e[0])] >= min_run]
     return [[round(float(x), 5) for x in V[a]] + [round(float(x), 5) for x in V[b]] + [round(float(x), 2) for x in fn[f1]] + [round(float(x), 2) for x in fn[f2]] for a, b, f1, f2 in keep]
+def unflag_registry(ids):
+    html = open('index.html').read()
+    for rid in ids: html = html.replace('"id":"%s","baked_lines":true' % rid, '"id":"%s"' % rid)
+    open('index.html', 'w').write(html)
 def flag_registry(ids):
     """mark each baked region in the registry block of index.html ("baked_lines": true), so the page
     reads its file; regions without a file are left unmarked (they find their own lines)"""
@@ -96,3 +104,4 @@ if __name__ == '__main__':
         done.append(region)
         print(region, len(parts), 'parts', sum(len(p['edges']) for p in parts), 'edges', os.path.getsize(out), 'bytes ->', out)
     flag_registry(done)
+    unflag_registry(SKIP)
