@@ -14,7 +14,7 @@ import { draftBadge, factBadge, tipBox } from './tips_view.js';
 // red for origins (the colours of atlas attachment maps), a violet where a site has both; the
 // bones that join the selected one take a warm gold.
 export const RELATION_COLOURS = { insertion: '#1E4FB5', origin: '#B3261E', both: '#6A2C91', joins: '#E9B949' };
-const GROUP_DOT = { joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
+const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
 // (no 'spaces': that group also holds glands, so its heading "Khoang, hố, tuyến" is the word used)
 const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', clinical: 'clinical' };
 const TWO_COLUMN_MIN = 700; // CSS px: an upright iPad's sheet; a phone keeps one accordion
