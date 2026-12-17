@@ -4,6 +4,7 @@ import { $, notice } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
+import { installTwins } from './twins.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { readJson, besideAll } from './joined.js';
 import { renderAka } from './content.js';
@@ -134,6 +135,8 @@ class LandmarkFeature {
       const setDisplay = this.regions.setDisplay.bind( this.regions );
       this.regions.setDisplay = ( display ) => { setDisplay( display ); this.curves.setDisplay( display ); };
     }
+    // one item across several bones (card.whole: the pelvis's brim, inlet, joints): its pieces on the other bones too
+    this.twins = installTwins( this );
     this.flash = false;
   }
 
@@ -299,15 +302,22 @@ class LandmarkFeature {
 
     // Check the current transforms before a newly selected bone starts to
     // spread. Previous spreads and rail placements remain in this test.
+    // a pelvis-wide item (card.whole: the inlet, the outlet, a joint between two bones) is shown on the whole
+    // model: nothing spreads, no bone is left alone, and the view frames every bone from the item's side
+    const whole = entry.card.whole === true;
     const probing = source !== 'pin' && this.pins.focusPose( id );
-    const covered = probing && this.pins.covered( id, probing );
+    const covered = probing && ! whole && this.pins.covered( id, probing );
     if ( covered ) this.viewer.isolate( entry.part );
 
     const previousAddress = this.addressed;
     this.addressed = ( source === 'url' && entry.card.depth !== 'core' ) || previousAddress === id ? id : null;
     this.active = id;
     const needsRefresh = this.viewer.selected === entry.part && this.card.active === 'landmarks';
-    this.host.selectPart( entry.part, { transient: source === 'url' } );
+    const spread = this.viewer.spreadOnSelect;
+    if ( whole ) this.viewer.spreadOnSelect = false;
+    try { this.host.selectPart( entry.part, { transient: source === 'url' } ); } finally { this.viewer.spreadOnSelect = spread; }
+    // (and the view stays on the whole pelvis: the selected bone does not become the pivot)
+    if ( whole ) this.viewer._pivotHold = entry.part;
     this.card.showTab( 'landmarks' );
     if ( needsRefresh ) this.host.refreshCard();
     this.host.revealCard();
@@ -317,7 +327,7 @@ class LandmarkFeature {
     this.markTreeSelection();
 
     if ( probing ) {
-      const pose = this.pins.focusPose( id );
+      const pose = whole ? this.wholePose( id ) : this.pins.focusPose( id );
       if ( pose ) {
         this.viewer.focusId = null;
         const reduced = matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -330,6 +340,26 @@ class LandmarkFeature {
     }
     this.sync();
     return true;
+  }
+
+  // the view of a pelvis-wide item: from the side its spot faces, every shown bone in the frame
+  wholePose( id ) {
+    const found = this.pins.focusPose( id );
+    const viewer = this.viewer;
+    if ( ! found ) return null;
+    // (the card can name the side it is seen from best: the inlet from above, the outlet from below)
+    // (given for the right side: a left record sees it mirrored)
+    const entry = this.byId.get( id ), view = entry?.card.view;
+    const left = /_l$/.test( entry?.part || '' ) && view?.[ 0 ] !== 0 && Math.abs( view?.[ 0 ] ) < 3;
+    const pose = Array.isArray( view ) && view.length === 2 ? { ...found, theta: left ? - view[ 0 ] : view[ 0 ], phi: view[ 1 ] } : found;
+    const chunks = [ ...viewer.parts.keys() ].filter( ( p ) => ! viewer.parts.get( p ).hidden ).map( ( p ) => viewer._partPoints( p ) ).filter( Boolean );
+    const points = new Float32Array( chunks.reduce( ( n, c ) => n + c.length, 0 ) );
+    let at = 0;
+    for ( const c of chunks ) { points.set( c, at ); at += c.length; }
+    const fit = chunks.length && viewer.fitOutline( pose.theta, pose.phi, viewer.section.homeFill, points );
+    if ( ! fit ) return pose;
+    const radius = Math.min( Math.max( fit.radius, viewer.controls.minDistance ), viewer.controls.maxDistance );
+    return { theta: pose.theta, phi: pose.phi, radius, target: fit.target };
   }
 
   // a landmark's "Show on model": turn to it and leave only it coloured on the bone (shown even
@@ -522,7 +552,7 @@ class LandmarkFeature {
     const metadata = this.metadata( entry );
     // other Vietnamese names of the landmark ("còn gọi: …"), Vietnamese page only
     const aka = element( 'p', 'landmark-aka muted' );
-    renderAka( aka, entry.id, t( 'aka' ) );
+    renderAka( aka, entry.card.id || entry.id, t( 'aka' ) ); // (a mirrored landmark, id@part, has its card's names)
     card.append( title, ...( aka.hidden ? [] : [ aka ] ), metadata );
     const note = this.noteOf( entry );
     if ( note ) {

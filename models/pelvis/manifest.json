@@ -1,0 +1,466 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "pelvis",
+ "body": "m",
+ "data_version": "2026-12-17.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "classes": {
+  "bone": {
+   "en": "Bones",
+   "vi": "Xương"
+  }
+ },
+ "anime_look": {
+  "bone": {
+   "base": "#F1E6CF",
+   "shade": "#D9C3A0",
+   "deep": "#B0916F",
+   "outline": "#3B2B22"
+  },
+  "tooth": {
+   "base": "#FBF8F0",
+   "shade": "#DDD8CB",
+   "deep": "#B9B2A3",
+   "outline": "#4A4038"
+  },
+  "highlight": "#FFD23F",
+  "background_dark": [
+   "#232A36",
+   "#12151B"
+  ],
+  "background_light": [
+   "#F4F6F9",
+   "#DDE3EA"
+  ]
+ },
+ "ui_text": {
+  "tap_hint": {
+   "en": "Tap a part to see its name",
+   "vi": "Chạm vào một phần để xem tên"
+  },
+  "loading": {
+   "en": "Loading model…",
+   "vi": "Đang tải mô hình…"
+  },
+  "look_natural": {
+   "en": "Natural",
+   "vi": "Màu tự nhiên"
+  },
+  "look_coded": {
+   "en": "Colour by bone",
+   "vi": "Tô màu từng xương"
+  },
+  "detail": {
+   "en": "Detail",
+   "vi": "Độ chi tiết"
+  },
+  "detail_low": {
+   "en": "Low",
+   "vi": "Thấp"
+  },
+  "detail_medium": {
+   "en": "Medium",
+   "vi": "Trung bình"
+  },
+  "detail_full": {
+   "en": "Full",
+   "vi": "Đầy đủ"
+  },
+  "views": {
+   "en": "View",
+   "vi": "Góc nhìn"
+  },
+  "view_front_full": {
+   "en": "Front view",
+   "vi": "Nhìn trước"
+  },
+  "view_back_full": {
+   "en": "Back view",
+   "vi": "Nhìn sau"
+  },
+  "view_right_full": {
+   "en": "Right side view",
+   "vi": "Nhìn bên phải"
+  },
+  "view_left_full": {
+   "en": "Left side view",
+   "vi": "Nhìn bên trái"
+  },
+  "view_top_full": {
+   "en": "View from above",
+   "vi": "Nhìn trên"
+  },
+  "view_below_full": {
+   "en": "View from below",
+   "vi": "Nhìn dưới"
+  },
+  "tip": {
+   "en": "Memory tip",
+   "vi": "Mẹo nhớ"
+  },
+  "more": {
+   "en": "More",
+   "vi": "Xem thêm"
+  },
+  "less": {
+   "en": "Less",
+   "vi": "Thu gọn"
+  },
+  "view_front": {
+   "en": "Front",
+   "vi": "Trước"
+  },
+  "view_back": {
+   "en": "Back",
+   "vi": "Sau"
+  },
+  "view_right": {
+   "en": "Right",
+   "vi": "Phải"
+  },
+  "view_left": {
+   "en": "Left",
+   "vi": "Trái"
+  },
+  "view_top": {
+   "en": "Top",
+   "vi": "Trên"
+  },
+  "view_below": {
+   "en": "Below",
+   "vi": "Dưới"
+  },
+  "reset": {
+   "en": "Reset",
+   "vi": "Đặt lại"
+  },
+  "hide": {
+   "en": "Hide",
+   "vi": "Ẩn"
+  },
+  "isolate": {
+   "en": "Only this",
+   "vi": "Chỉ xem phần này"
+  },
+  "show_all": {
+   "en": "Show all",
+   "vi": "Hiện tất cả"
+  },
+  "parts": {
+   "en": "Parts",
+   "vi": "Các phần"
+  },
+  "outlines": {
+   "en": "Outlines",
+   "vi": "Đường viền"
+  },
+  "background": {
+   "en": "Background",
+   "vi": "Nền"
+  },
+  "dark": {
+   "en": "Dark",
+   "vi": "Tối"
+  },
+  "light": {
+   "en": "Light",
+   "vi": "Sáng"
+  },
+  "speed_test": {
+   "en": "Speed test",
+   "vi": "Đo tốc độ"
+  },
+  "run_speed_test": {
+   "en": "Run speed test",
+   "vi": "Chạy đo tốc độ"
+  },
+  "copy_results": {
+   "en": "Copy results",
+   "vi": "Sao chép kết quả"
+  },
+  "fdi": {
+   "en": "Tooth number (FDI)",
+   "vi": "Ký hiệu răng (FDI)"
+  },
+  "no_3d": {
+   "en": "This device cannot run the 3D model. The app will show pictures instead.",
+   "vi": "Thiết bị này không chạy được mô hình 3D. Ứng dụng sẽ dùng hình ảnh thay thế."
+  },
+  "title": {
+   "en": "Pelvis",
+   "vi": "Khung chậu"
+  },
+  "model_label": {
+   "en": "3D pelvis (male). Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom.",
+   "vi": "Khung chậu 3D (nam). Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ."
+  }
+ },
+ "vertex_data": {
+  "about": "Extra per-vertex attributes in every mesh of all three levels, computed offline so the page does no smoothing or shadow work at load time. glTF custom attributes (names start with an underscore); three.js GLTFLoader exposes them as geometry attributes '_snormal' and '_aux' (lower case). Float32, not normalized, no colour-space conversion. Same method and numbers as the skull.",
+  "_SNORMAL": {
+   "type": "VEC3 float32, unit length",
+   "meaning": "Shape normal for cel lighting: light and shadow fall in large simple shapes. Use it instead of NORMAL in the lighting term dot(N, L); keep NORMAL for outlines and rim effects.",
+   "definition": "Gaussian-weighted average of the ordinary vertex normals (NORMAL of the full level) of all neighbour vertices within radius R of the vertex, then normalised. Weight exp(-d^2 / (2 sigma^2)) with sigma = R/2; neighbours farther than R are ignored; only neighbours whose normal has a positive dot product with this vertex's own NORMAL count.",
+   "neighbour_set_bones": "full-level vertices of all parts whose bbox diagonal is 30 mm or more, together",
+   "neighbour_set_small_parts": "full-level vertices of the same part only (parts under 30 mm: )",
+   "radius_bones_mm": 10.0,
+   "radius_small_parts_mm": 3.0,
+   "sigma_fraction_of_radius": 0.5
+  },
+  "_AUX": {
+   "type": "VEC4 float32, each channel 0..1",
+   "x": {
+    "name": "fine shadow, whole column",
+    "meaning": "ambient occlusion with a short reach, all 26 parts occluding; 1 = open, 0 = fully hidden.",
+    "reach_mm": 12.0,
+    "curve": "none (raw cosine-weighted unoccluded fraction)"
+   },
+   "y": {
+    "name": "cavity shadow, whole column",
+    "meaning": "ambient occlusion with a long reach, all 26 parts occluding, then a contrast curve.",
+    "reach_mm": 200.0,
+    "curve": "y = smoothstep(0.2, 0.6, raw)",
+    "crack_closing_mm": 3.0
+   },
+   "z": {
+    "name": "border distance",
+    "meaning": "distance from the vertex to the nearest surface point of any OTHER part (full-level surfaces), clamped at 6 mm and divided by 6 mm: 0 = touching, 1 = 6 mm or more away. The vertebral column draws no lines from it (sutK 0, 3.5).",
+    "clamp_mm": 6.0
+   },
+   "w": {
+    "name": "fine shadow, part alone",
+    "meaning": "like x, but only the part itself occludes; used when a bone is shown on its own.",
+    "reach_mm": 12.0,
+    "curve": "none"
+   },
+   "method": "Cycles ambient-occlusion bake to vertices (512 samples) on each level's own surfaces; vertices inside another part (or, for w, inside their own part) take the value of their visible neighbours. Low and Medium: x, y and w refitted to Full by tools/fit_shadows_region.py."
+  },
+  "COLOR_0": "grey ambient occlusion for the fallback toon material: 0.2 + 0.8 * clamp(_AUX.x / 0.95, 0, 1)^2 (written before the refit of x)"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "bbox": {
+  "min": [
+   -0.134894,
+   0.79734,
+   -0.095003
+  ],
+  "max": [
+   0.134894,
+   1.01194,
+   0.056069
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/pelvis/pelvis_low.glb",
+   "triangles": 7236,
+   "vertices": 3593,
+   "bytes": 264488,
+   "bbox": {
+    "min": [
+     -0.134751,
+     0.79734,
+     -0.094962
+    ],
+    "max": [
+     0.134751,
+     1.01216,
+     0.056069
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/pelvis/pelvis_medium.glb",
+   "triangles": 10000,
+   "vertices": 4975,
+   "bytes": 364016,
+   "bbox": {
+    "min": [
+     -0.134894,
+     0.79734,
+     -0.094962
+    ],
+    "max": [
+     0.134894,
+     1.01194,
+     0.056069
+    ]
+   }
+  },
+  "full": {
+   "file": "models/pelvis/pelvis_full.glb",
+   "triangles": 15740,
+   "vertices": 7845,
+   "bytes": 570664,
+   "bbox": {
+    "min": [
+     -0.134894,
+     0.79734,
+     -0.095003
+    ],
+    "max": [
+     0.134894,
+     1.01194,
+     0.056069
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "hip_bone_r",
+   "class": "bone",
+   "side": "R",
+   "en": "Hip bone (right)",
+   "vi": "Xương chậu (phải)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Hip bone.r",
+   "triangles": {
+    "low": 1326,
+    "medium": 2400,
+    "full": 3788
+   },
+   "bbox": {
+    "min": [
+     -0.134894,
+     0.79734,
+     -0.086784
+    ],
+    "max": [
+     -0.002937,
+     1.01194,
+     0.056069
+    ]
+   },
+   "center": [
+    -0.068916,
+    0.90464,
+    -0.015357
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "hip_bone_l",
+   "class": "bone",
+   "side": "L",
+   "en": "Hip bone (left)",
+   "vi": "Xương chậu (trái)",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Hip bone.r, mirrored (x -> -x)",
+   "triangles": {
+    "low": 1326,
+    "medium": 2400,
+    "full": 3788
+   },
+   "bbox": {
+    "min": [
+     0.002937,
+     0.79734,
+     -0.086784
+    ],
+    "max": [
+     0.134894,
+     1.01194,
+     0.056069
+    ]
+   },
+   "center": [
+    0.068916,
+    0.90464,
+    -0.015357
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "sacrum",
+   "class": "bone",
+   "side": "none",
+   "en": "Sacrum",
+   "vi": "Xương cùng",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Sacrum",
+   "triangles": {
+    "low": 4200,
+    "medium": 4500,
+    "full": 6998
+   },
+   "bbox": {
+    "min": [
+     -0.061504,
+     0.865754,
+     -0.095003
+    ],
+    "max": [
+     0.061426,
+     0.980838,
+     -0.003626
+    ]
+   },
+   "center": [
+    -3.9e-05,
+    0.923296,
+    -0.049314
+   ],
+   "layer": "bone"
+  },
+  {
+   "id": "coccyx",
+   "class": "bone",
+   "side": "none",
+   "en": "Coccyx",
+   "vi": "Xương cụt",
+   "color": "#ADBAF5",
+   "material": "bone",
+   "source_object": "Coccyx",
+   "triangles": {
+    "low": 384,
+    "medium": 700,
+    "full": 1166
+   },
+   "bbox": {
+    "min": [
+     -0.016741,
+     0.830297,
+     -0.086369
+    ],
+    "max": [
+     0.016764,
+     0.861126,
+     -0.066644
+    ]
+   },
+   "center": [
+    1.1e-05,
+    0.845711,
+    -0.076506
+   ],
+   "layer": "bone"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "L4, L5, femurs",
+   "triangles": null,
+   "reason": "not studied here (their own regions); no ghost yet",
+   "group": "neighbours"
+  }
+ ],
+ "landmarks": {
+  "file": "models/pelvis/landmarks.json",
+  "count": 132
+ },
+ "repairs": {
+  "about": "none here: the parts are the home regions' repaired meshes, copied (tools/pelvis/build_models.mjs)"
+ },
+ "notes_v2": "A guest region (tools/pelvis): the right hip bone from the lower limb, the sacrum and the coccyx from the vertebral column, each level copied as it is; the left hip bone is the right one mirrored (x -> -x), vertex and triangle order kept, so the right bone's landmark regions fit it as they are. Same body frame as every region: nothing is re-centred. The model is a male body."
+}

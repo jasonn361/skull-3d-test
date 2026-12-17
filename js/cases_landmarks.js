@@ -62,6 +62,18 @@ const REGION_IDS = {
     missMax: 3,
     area: 'rib_6_r.body', areaWords: 'the body of the sixth rib', areaBone: 'rib_6_r',
   },
+  // the pelvis view (2026-12-17, tools/pelvis): the leg's right hip bone as a guest, its mirror on the left, the sacrum
+  // and the coccyx; its cases use the right hip bone as the leg's do
+  pelvis: {
+    part: 'hip_bone_r', search: 'hip_bone.ischial_spine', tap: 'hip_bone.ischial_tuberosity', onModel: 'hip_bone.ilium',
+    away: { lateral: [ 'hip_bone.iliac_fossa' ], medial: [ 'hip_bone.lunate_surface', 'hip_bone.acetabular_fossa' ] },
+    awayWords: 'the iliac fossa from outside, the acetabulum from inside',
+    lists: /^(hip_bone_[rl]|sacrum|coccyx)$/, listsMin: 4, listsWords: 'both hip bones, the sacrum and the coccyx',
+    covered: 'sacrum.auricular_surface', coveredWords: 'the covered auricular surface of the sacrum opens the sacrum alone', whole: 'pelvis',
+    area: 'hip_bone.auricular_surface', areaWords: 'the auricular surface', areaBone: 'hip_bone',
+    // the right hip bone seen from the left is hidden behind the left hip bone: its names show from the other three sides
+    nameViews: [ 'front', 'right', 'back' ], plain: false,
+  },
   // the trunk view (brief 64): the spine and the ribcage together; the ribcage's example rib, every bone of both in the lists
   trunk_view: {
     part: 'rib_6_r', search: 'rib_6_r.costal_groove', tap: 'rib_6_r.angle', onModel: 'rib_6_r.tubercle',
@@ -340,7 +352,7 @@ async function checkRegions( app, feature, test, evidence ) {
     }
   }
   evidence.names = names;
-  const nMin = IDS.namesMin || 3, nTotal = IDS.namesTotal || 0, four = [ 'front', 'right', 'back', 'left' ];
+  const nMin = IDS.namesMin || 3, nTotal = IDS.namesTotal || 0, four = IDS.nameViews || [ 'front', 'right', 'back', 'left' ];
   test( 'regions: names are shown from the front, back and both sides, and none overlaps another in any view', four.every( ( view ) => names.counts[ view ] >= nMin )
     && four.reduce( ( n, view ) => n + names.counts[ view ], 0 ) >= nTotal && ! names.overlaps.length, names );
   test( 'regions: a name is the landmark name in the current language', ! names.wrong.length, names.wrong );
@@ -484,7 +496,9 @@ async function checkLists( app, feature, test, evidence ) {
   viewer.select( plain );
   $( 'card-tab-landmarks' ).click();
   depthControl( 'core' ).click();
-  test( 'lists: a bone whose landmarks are all core has no Core | All switch and lists them all, with no note', !! plain
+  // (IDS.plain false: the region has no such bone, the pelvis: every bone there has an extra landmark; checked to stay so)
+  if ( IDS.plain === false ) test( 'lists: no bone of this region has only core landmarks (so none drops the Core | All switch)', ! plain, { plain } );
+  else test( 'lists: a bone whose landmarks are all core has no Core | All switch and lists them all, with no note', !! plain
     && ! document.querySelector( '#landmark-depth' ) && ! document.querySelector( '#card-panel-landmarks .landmark-note' )
     && document.querySelectorAll( '#card-panel-landmarks .landmark-row' ).length === byPart.get( plain ).length, { plain } );
   depthControl( 'all' ).click();
@@ -662,6 +676,12 @@ async function checkAttachmentAndLevels( app, feature, test, evidence ) {
     const refused = viewer.setGhostSide( 'right' ) === false && viewer.setGhostSide( 'left' ) === false;
     test( 'regions: the neighbours ghost has no side: a side switch is refused and the landmark stays where it is', refused
       && pins.worldPoint( id ).distanceTo( at ) < 1e-9 && viewer.studySide === null && $( 'ghost-side-seg' ).hidden );
+    evidence.area = levels;
+    return;
+  }
+  if ( ! app.manifest.ghost ) {
+    // a region with no ghost (the pelvis: both sides are real bones) has no mirror to reflect into
+    test( 'regions: a region with no ghost offers no side switch', $( 'ghost-row' ).hidden );
     evidence.area = levels;
     return;
   }

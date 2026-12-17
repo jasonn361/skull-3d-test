@@ -82,6 +82,15 @@ const RV_IDS = {
     minCount: 80, lmNamed: false, allsMin: 1,
     kinds: [ 'name_it', 'point_it', 'choose_all' ],
   },
+  // the pelvis view (2026-12-17): the hip bone's, the sacrum's and the coccyx's questions from their homes, and the
+  // pelvis-wide items' own (tap it, which one is highlighted); no bone name question (its options were leg bones)
+  pelvis: {
+    bone: 'hip_bone', lm: 'hip_bone.ischial_spine', lmWords: 'the ischial spine', sel: 'sacrum', hide: 'coccyx',
+    targets: [ [ 'hip_bone', 'hip_bone.ischial_tuberosity' ], [ 'sacrum', 'sacrum.apex' ], [ 'hip_bone', 'hip_bone.anterior_superior_iliac_spine' ] ],
+    covered: 'sacrum.auricular_surface', coveredWords: 'the auricular surface of the sacrum (covered by the hip bones)', tapWords: 'two on the hip bone, one on the sacrum',
+    named: null,
+    kinds: [ 'mcq', 'name_it', 'point_it', 'true_false', 'fill' ],
+  },
   // the trunk view (brief 64): the spine's and the ribcage's questions together (the union of both files)
   // (the targets are landmarks no bone of either member covers: with the column in place the tubercle of a rib lies
   // against its vertebra's transverse process, so the review rightly asks it on its rib alone; the spine's landmark

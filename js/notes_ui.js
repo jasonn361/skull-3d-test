@@ -57,10 +57,18 @@ export function notesOrder( trees, list, renames, also = null ) {
   const idLists = trees.map( ( tr ) => ( tr.ok ? tr.groups.flatMap( ( g ) => g.parts ) : null ) );
   const gone = new Set( [ ...byPart.values() ].filter( ( p ) => ! p.diagrams && isRetired( p.id, renames || {}, idLists, list.renamesOk ) ).map( ( p ) => p.id ) );
   const placed = new Set(), sections = [];
+  // a part two regions show (the pelvis view's hip bone, sacrum and coccyx) is filed under the region its
+  // notes were made in when that region shows it, else under the first region that does
+  const holders = new Map();
+  for ( const tree of trees ) if ( tree.ok ) for ( const g of tree.groups ) for ( const id of g.parts ) {
+    if ( ! holders.has( id ) ) holders.set( id, new Set() );
+    holders.get( id ).add( tree.id );
+  }
+  const filedHere = ( id, tree ) => { const sec = byPart.get( id ).sec; return sec === tree.id || ! holders.get( id )?.has( sec ); };
   for ( const tree of trees ) {
     const groups = [];
     for ( const g of tree.groups ) {
-      const mine = g.parts.filter( ( id ) => byPart.has( id ) && ! gone.has( id ) && ! placed.has( id ) );
+      const mine = g.parts.filter( ( id ) => byPart.has( id ) && ! gone.has( id ) && ! placed.has( id ) && filedHere( id, tree ) );
       if ( ! mine.length ) continue;
       for ( const id of mine ) placed.add( id );
       groups.push( { names: g.names, parts: mine.map( ( id ) => byPart.get( id ) ) } );
