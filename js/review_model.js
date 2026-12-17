@@ -151,7 +151,6 @@ export class ReviewModel {
     if ( known ) {
       this.lastFrame = known;
       v.flyTo( { theta: known.theta, phi: known.phi, radius, target }, ms );
-      if ( known.share < 0.5 ) this.unblock( id, target, v._fromFrame( new THREE.Spherical( radius, known.phi, known.theta ) ).add( target ) );
       return;
     }
     const seen = ( theta, phi ) => this.seenShare( id, target, v._fromFrame( new THREE.Spherical( radius, phi, theta ) ).add( target ) );
@@ -168,9 +167,8 @@ export class ReviewModel {
     this.seenCache.set( key, best );
     this.lastFrame = best;
     v.flyTo( { theta: best.theta, phi: best.phi, radius, target }, ms );
-    // still mostly hidden from every side (a lower molar behind the upper teeth, 2026-12-17): the
-    // parts in front of it from that side are hidden for this question, as a covered landmark's are
-    if ( best.share < 0.5 ) this.unblock( id, target, v._fromFrame( new THREE.Spherical( radius, best.phi, best.theta ) ).add( target ) );
+    // nothing is hidden for her (person, 2026-12-17): the part controls, the spread and turning the model are
+    // there when something covers the asked part
   }
   // the share of the part's surface points (about 60) that a ray from the camera point reaches first
   seenShare( id, target, eye ) {
@@ -194,30 +192,6 @@ export class ReviewModel {
       if ( first && first.object.userData.partId === id ) hit ++;
     }
     return n ? hit / n : 1;
-  }
-  // the parts that first meet the rays from the eye to the asked part, hidden until the question ends
-  unblock( id, target, eye ) {
-    // never for a tooth (person, 2026-12-17: teeth went missing): its root is always inside its jaw and its
-    // neighbours touch it, so the jaw and the teeth beside it stay; its best side is shown as it is
-    if ( /^tooth_\d/.test( id ) ) return;
-    const v = this.viewer;
-    const p = v.parts.get( id );
-    const pos = p && p.mesh && p.mesh.geometry.getAttribute( 'position' );
-    if ( ! pos ) return;
-    const meshes = v.pickables();
-    const step = Math.max( 1, Math.floor( pos.count / 120 ) );
-    const pt = new THREE.Vector3(), dir = new THREE.Vector3(), hits = new Set();
-    for ( let i = 0; i < pos.count; i += step ) {
-      pt.fromBufferAttribute( pos, i ).applyMatrix4( p.mesh.matrixWorld );
-      dir.copy( pt ).sub( eye );
-      const len = dir.length();
-      this.ray.set( eye, dir.divideScalar( len ) );
-      this.ray.near = 0; this.ray.far = len + 0.001;
-      for ( const h of this.ray.intersectObjects( meshes, false ) ) { const pid = h.object.userData.partId; if ( pid === id ) break; if ( pid ) hits.add( pid ); }
-    }
-    const others = [ ...hits ].filter( ( k ) => ! v.parts.get( k )?.hidden );
-    if ( ! others.length || ! v.setPartsHidden( others, true ) ) return;
-    this.alone = ( this.alone || [] ).concat( others );
   }
   // the part shown and framed, nothing painted or selected (a "tap it" question)
   bare( parts ) {
