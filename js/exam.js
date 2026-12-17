@@ -137,7 +137,7 @@ export function answerLine( engine, view, verdict ) {
   if ( view.kind === 'true_false' ) {
     const q = engine.question( view.qid );
     const base = q && engine.question( q.base );
-    const name = base ? ( nameOf( engine.names( engine.answerOf( base ) ) ) || engine.answerOf( base ) ) : '';
+    const name = base ? ( nameOf( engine.answerName( base.id, engine.answerOf( base ) ) ) || engine.answerOf( base ) ) : '';
     return q && q.answer ? t( 'q_true' ) : t( 'q_false' ) + ( name ? ' (' + name + ')' : '' );
   }
   if ( view.kind === 'choose_all' ) {
@@ -145,7 +145,7 @@ export function answerLine( engine, view, verdict ) {
     return q ? q.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) : '';
   }
   const right = verdict && verdict.right && verdict.right.length ? verdict.right : [ view.answer || view.item ].filter( Boolean );
-  return right.map( ( k ) => ( view.template === 'number' ? k : nameOf( engine.names( k ) ) || k ) ).join( ', ' );
+  return right.map( ( k ) => ( view.template === 'number' && view.kind === 'fill' ? k : nameOf( engine.answerName( view.qid, k ) ) || k ) ).join( ', ' );
 }
 
 // What she answered, in words (F60): null when she gave none
@@ -155,7 +155,7 @@ export function saidLine( engine, view, verdict, resp ) {
   let what = null;
   if ( resp.show === true ) return t( 'exam_you_asked' );
   if ( typeof resp.pick === 'boolean' ) what = t( resp.pick ? 'q_true' : 'q_false' );
-  else if ( typeof resp.pick === 'string' ) what = view.template === 'number' ? resp.pick : nm( resp.pick );
+  else if ( typeof resp.pick === 'string' ) what = view.template === 'number' && view.kind === 'fill' ? resp.pick : nameOf( engine.answerName( view.qid, resp.pick ) ) || resp.pick;
   else if ( typeof resp.typed === 'string' ) what = resp.typed.trim();
   else if ( Array.isArray( resp.picks ) ) what = resp.picks.map( nm ).join( ', ' );
   else if ( resp.tap ) what = verdict.touched ? nm( verdict.touched ) : null;
