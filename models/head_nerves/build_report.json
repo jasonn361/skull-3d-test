@@ -1,0 +1,1096 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"7: Nervous system & Sense organs\" (CC BY-SA 4.0): cranial nerve centre lines; facial branches named by where they end, vagus kept to the root of the neck (tools/nerves/head_build.py)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/head_nerves/nerves_low.glb",
+   "triangles": 17972,
+   "vertices": 9450,
+   "bytes": 714340,
+   "bbox": {
+    "min": [
+     -0.06558,
+     1.290056,
+     -0.112288
+    ],
+    "max": [
+     0.065543,
+     1.633037,
+     0.088005
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/head_nerves/nerves_medium.glb",
+   "triangles": 44972,
+   "vertices": 22950,
+   "bytes": 1686524,
+   "bbox": {
+    "min": [
+     -0.065568,
+     1.290041,
+     -0.112314
+    ],
+    "max": [
+     0.06561,
+     1.633035,
+     0.088
+    ]
+   }
+  },
+  "full": {
+   "file": "models/head_nerves/nerves_full.glb",
+   "triangles": 79080,
+   "vertices": 40004,
+   "bytes": 2914532,
+   "bbox": {
+    "min": [
+     -0.06558,
+     1.290046,
+     -0.112307
+    ],
+    "max": [
+     0.06558,
+     1.633038,
+     0.088005
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "nerve.olfactory_r",
+   "source_objects": [
+    "built:olfactory_bulb_r",
+    "built:olfactory_filaments_r"
+   ],
+   "triangles": {
+    "low": 986,
+    "medium": 2564,
+    "full": 3280
+   },
+   "vertices": {
+    "low": 539,
+    "medium": 1328,
+    "full": 1686
+   },
+   "bbox": {
+    "min": [
+     -0.023384,
+     1.596199,
+     0.018053
+    ],
+    "max": [
+     0.000106,
+     1.614127,
+     0.069223
+    ]
+   },
+   "center": [
+    -0.011639,
+    1.605163,
+    0.043638
+   ]
+  },
+  {
+   "id": "nerve.optic_r",
+   "source_objects": [
+    "Optic nerve (II).r"
+   ],
+   "triangles": {
+    "low": 280,
+    "medium": 280,
+    "full": 280
+   },
+   "vertices": {
+    "low": 142,
+    "medium": 142,
+    "full": 142
+   },
+   "bbox": {
+    "min": [
+     -0.030505,
+     1.592798,
+     0.018984
+    ],
+    "max": [
+     0.000126,
+     1.609529,
+     0.061371
+    ]
+   },
+   "center": [
+    -0.015189,
+    1.601164,
+    0.040177
+   ]
+  },
+  {
+   "id": "nerve.oculomotor_r",
+   "source_objects": [
+    "Oculomotor nerve (III).r"
+   ],
+   "triangles": {
+    "low": 506,
+    "medium": 1320,
+    "full": 1980
+   },
+   "vertices": {
+    "low": 267,
+    "medium": 674,
+    "full": 1004
+   },
+   "bbox": {
+    "min": [
+     -0.039088,
+     1.574371,
+     -0.009479
+    ],
+    "max": [
+     -0.000172,
+     1.608468,
+     0.071847
+    ]
+   },
+   "center": [
+    -0.01963,
+    1.59142,
+    0.031184
+   ]
+  },
+  {
+   "id": "nerve.trochlear_r",
+   "source_objects": [
+    "Trochlear nerve (IV).r"
+   ],
+   "triangles": {
+    "low": 386,
+    "medium": 980,
+    "full": 980
+   },
+   "vertices": {
+    "low": 195,
+    "medium": 492,
+    "full": 492
+   },
+   "bbox": {
+    "min": [
+     -0.030226,
+     1.59614,
+     -0.016004
+    ],
+    "max": [
+     0.001762,
+     1.606831,
+     0.057872
+    ]
+   },
+   "center": [
+    -0.014232,
+    1.601485,
+    0.020934
+   ]
+  },
+  {
+   "id": "nerve.trigeminal_r",
+   "source_objects": [
+    "built:trigeminal_root_r"
+   ],
+   "triangles": {
+    "low": 274,
+    "medium": 280,
+    "full": 280
+   },
+   "vertices": {
+    "low": 139,
+    "medium": 142,
+    "full": 142
+   },
+   "bbox": {
+    "min": [
+     -0.017246,
+     1.588974,
+     -0.016948
+    ],
+    "max": [
+     -0.004569,
+     1.600129,
+     0.002451
+    ]
+   },
+   "center": [
+    -0.010908,
+    1.594552,
+    -0.007249
+   ]
+  },
+  {
+   "id": "nerve.ophthalmic_r",
+   "source_objects": [
+    "Ophthalmic nerve.r"
+   ],
+   "triangles": {
+    "low": 420,
+    "medium": 1094,
+    "full": 1740
+   },
+   "vertices": {
+    "low": 220,
+    "medium": 557,
+    "full": 880
+   },
+   "bbox": {
+    "min": [
+     -0.039066,
+     1.597053,
+     0.001999
+    ],
+    "max": [
+     -0.009772,
+     1.633038,
+     0.088005
+    ]
+   },
+   "center": [
+    -0.024419,
+    1.615045,
+    0.045002
+   ]
+  },
+  {
+   "id": "nerve.maxillary_r",
+   "source_objects": [
+    "Maxillary nerve.r"
+   ],
+   "triangles": {
+    "low": 428,
+    "medium": 1114,
+    "full": 1840
+   },
+   "vertices": {
+    "low": 224,
+    "medium": 567,
+    "full": 930
+   },
+   "bbox": {
+    "min": [
+     -0.033215,
+     1.543924,
+     0.001985
+    ],
+    "max": [
+     -0.010816,
+     1.600072,
+     0.079218
+    ]
+   },
+   "center": [
+    -0.022016,
+    1.571998,
+    0.040601
+   ]
+  },
+  {
+   "id": "nerve.mandibular_r",
+   "source_objects": [
+    "built:mandibular_trunk_r",
+    "Anterior division of mandibular nerve.r",
+    "Posterior division of mandibular nerve.r",
+    "Buccal nerve.r",
+    "Lingual nerve.r",
+    "Inferior alveolar nerve.r",
+    "Nerve to mylohyoid muscle.r",
+    "Mental nerve.r"
+   ],
+   "triangles": {
+    "low": 920,
+    "medium": 2398,
+    "full": 7040
+   },
+   "vertices": {
+    "low": 506,
+    "medium": 1245,
+    "full": 3566
+   },
+   "bbox": {
+    "min": [
+     -0.037267,
+     1.50088,
+     0.001904
+    ],
+    "max": [
+     -0.001677,
+     1.600051,
+     0.084718
+    ]
+   },
+   "center": [
+    -0.019472,
+    1.550466,
+    0.043311
+   ]
+  },
+  {
+   "id": "nerve.abducens_r",
+   "source_objects": [
+    "Abducens nerve (VI).r"
+   ],
+   "triangles": {
+    "low": 346,
+    "medium": 900,
+    "full": 980
+   },
+   "vertices": {
+    "low": 177,
+    "medium": 454,
+    "full": 494
+   },
+   "bbox": {
+    "min": [
+     -0.032532,
+     1.575232,
+     -0.016121
+    ],
+    "max": [
+     -0.00119,
+     1.6006,
+     0.046533
+    ]
+   },
+   "center": [
+    -0.016861,
+    1.587916,
+    0.015206
+   ]
+  },
+  {
+   "id": "nerve.facial_r",
+   "source_objects": [
+    "built:facial_trunk_r",
+    "Chorda tympani.r",
+    "built:facial_temporal_r",
+    "built:facial_zygomatic_r",
+    "built:facial_buccal_r",
+    "built:facial_marginal_mandibular_r",
+    "built:facial_cervical_r"
+   ],
+   "triangles": {
+    "low": 1066,
+    "medium": 2772,
+    "full": 7020
+   },
+   "vertices": {
+    "low": 561,
+    "medium": 1414,
+    "full": 3538
+   },
+   "bbox": {
+    "min": [
+     -0.06558,
+     1.508233,
+     -0.017445
+    ],
+    "max": [
+     -0.00042,
+     1.62438,
+     0.086708
+    ]
+   },
+   "center": [
+    -0.033,
+    1.566307,
+    0.034631
+   ]
+  },
+  {
+   "id": "nerve.vestibulocochlear_r",
+   "source_objects": [
+    "Vestibulocochlear nerve (VIII).r",
+    "Vestibular nerve.r"
+   ],
+   "triangles": {
+    "low": 274,
+    "medium": 712,
+    "full": 840
+   },
+   "vertices": {
+    "low": 149,
+    "medium": 368,
+    "full": 432
+   },
+   "bbox": {
+    "min": [
+     -0.040559,
+     1.576643,
+     -0.01605
+    ],
+    "max": [
+     -0.007169,
+     1.58357,
+     -0.002444
+    ]
+   },
+   "center": [
+    -0.023864,
+    1.580106,
+    -0.009247
+   ]
+  },
+  {
+   "id": "nerve.glossopharyngeal_r",
+   "source_objects": [
+    "Glossopharyngeal nerve (IX).r"
+   ],
+   "triangles": {
+    "low": 626,
+    "medium": 1632,
+    "full": 3180
+   },
+   "vertices": {
+    "low": 327,
+    "medium": 830,
+    "full": 1604
+   },
+   "bbox": {
+    "min": [
+     -0.040684,
+     1.429714,
+     -0.021048
+    ],
+    "max": [
+     -0.001723,
+     1.577282,
+     0.033771
+    ]
+   },
+   "center": [
+    -0.021204,
+    1.503498,
+    0.006362
+   ]
+  },
+  {
+   "id": "nerve.vagus_r",
+   "source_objects": [
+    "built:vagus_r"
+   ],
+   "triangles": {
+    "low": 866,
+    "medium": 2256,
+    "full": 2540
+   },
+   "vertices": {
+    "low": 447,
+    "medium": 1142,
+    "full": 1284
+   },
+   "bbox": {
+    "min": [
+     -0.028879,
+     1.423331,
+     -0.019619
+    ],
+    "max": [
+     -0.001631,
+     1.575835,
+     0.031164
+    ]
+   },
+   "center": [
+    -0.015255,
+    1.499583,
+    0.005772
+   ]
+  },
+  {
+   "id": "nerve.accessory_r",
+   "source_objects": [
+    "Accessory nerve (XI).r"
+   ],
+   "triangles": {
+    "low": 960,
+    "medium": 2496,
+    "full": 4780
+   },
+   "vertices": {
+    "low": 492,
+    "medium": 1260,
+    "full": 2402
+   },
+   "bbox": {
+    "min": [
+     -0.059533,
+     1.290046,
+     -0.112307
+    ],
+    "max": [
+     -0.002794,
+     1.569572,
+     0.012042
+    ]
+   },
+   "center": [
+    -0.031163,
+    1.429809,
+    -0.050133
+   ]
+  },
+  {
+   "id": "nerve.hypoglossal_r",
+   "source_objects": [
+    "Hypoglossal nerve (XII).r"
+   ],
+   "triangles": {
+    "low": 648,
+    "medium": 1688,
+    "full": 2780
+   },
+   "vertices": {
+    "low": 340,
+    "medium": 860,
+    "full": 1406
+   },
+   "bbox": {
+    "min": [
+     -0.027952,
+     1.509298,
+     -0.021044
+    ],
+    "max": [
+     -0.001468,
+     1.573826,
+     0.054675
+    ]
+   },
+   "center": [
+    -0.01471,
+    1.541562,
+    0.016816
+   ]
+  },
+  {
+   "id": "nerve.olfactory_l",
+   "source_objects": [
+    "built:olfactory_bulb_l",
+    "built:olfactory_filaments_l"
+   ],
+   "triangles": {
+    "low": 986,
+    "medium": 2564,
+    "full": 3280
+   },
+   "vertices": {
+    "low": 539,
+    "medium": 1328,
+    "full": 1686
+   },
+   "bbox": {
+    "min": [
+     -0.000106,
+     1.596199,
+     0.018053
+    ],
+    "max": [
+     0.023384,
+     1.614127,
+     0.069223
+    ]
+   },
+   "center": [
+    0.011639,
+    1.605163,
+    0.043638
+   ]
+  },
+  {
+   "id": "nerve.optic_l",
+   "source_objects": [
+    "Optic nerve (II).l"
+   ],
+   "triangles": {
+    "low": 280,
+    "medium": 280,
+    "full": 280
+   },
+   "vertices": {
+    "low": 142,
+    "medium": 142,
+    "full": 142
+   },
+   "bbox": {
+    "min": [
+     -0.000126,
+     1.592798,
+     0.018984
+    ],
+    "max": [
+     0.030505,
+     1.609529,
+     0.061371
+    ]
+   },
+   "center": [
+    0.015189,
+    1.601164,
+    0.040177
+   ]
+  },
+  {
+   "id": "nerve.oculomotor_l",
+   "source_objects": [
+    "Oculomotor nerve (III).l"
+   ],
+   "triangles": {
+    "low": 506,
+    "medium": 1320,
+    "full": 1980
+   },
+   "vertices": {
+    "low": 267,
+    "medium": 674,
+    "full": 1004
+   },
+   "bbox": {
+    "min": [
+     0.000172,
+     1.574371,
+     -0.009479
+    ],
+    "max": [
+     0.039088,
+     1.608468,
+     0.071847
+    ]
+   },
+   "center": [
+    0.01963,
+    1.59142,
+    0.031184
+   ]
+  },
+  {
+   "id": "nerve.trochlear_l",
+   "source_objects": [
+    "Trochlear nerve (IV).l"
+   ],
+   "triangles": {
+    "low": 386,
+    "medium": 980,
+    "full": 980
+   },
+   "vertices": {
+    "low": 195,
+    "medium": 492,
+    "full": 492
+   },
+   "bbox": {
+    "min": [
+     -0.001762,
+     1.59614,
+     -0.016004
+    ],
+    "max": [
+     0.030226,
+     1.606831,
+     0.057872
+    ]
+   },
+   "center": [
+    0.014232,
+    1.601485,
+    0.020934
+   ]
+  },
+  {
+   "id": "nerve.trigeminal_l",
+   "source_objects": [
+    "built:trigeminal_root_l"
+   ],
+   "triangles": {
+    "low": 274,
+    "medium": 280,
+    "full": 280
+   },
+   "vertices": {
+    "low": 139,
+    "medium": 142,
+    "full": 142
+   },
+   "bbox": {
+    "min": [
+     0.004569,
+     1.588974,
+     -0.016948
+    ],
+    "max": [
+     0.017246,
+     1.600129,
+     0.002451
+    ]
+   },
+   "center": [
+    0.010908,
+    1.594552,
+    -0.007249
+   ]
+  },
+  {
+   "id": "nerve.ophthalmic_l",
+   "source_objects": [
+    "Ophthalmic nerve.l"
+   ],
+   "triangles": {
+    "low": 420,
+    "medium": 1094,
+    "full": 1740
+   },
+   "vertices": {
+    "low": 220,
+    "medium": 557,
+    "full": 880
+   },
+   "bbox": {
+    "min": [
+     0.009772,
+     1.597053,
+     0.001999
+    ],
+    "max": [
+     0.039066,
+     1.633038,
+     0.088005
+    ]
+   },
+   "center": [
+    0.024419,
+    1.615045,
+    0.045002
+   ]
+  },
+  {
+   "id": "nerve.maxillary_l",
+   "source_objects": [
+    "Maxillary nerve.l"
+   ],
+   "triangles": {
+    "low": 428,
+    "medium": 1114,
+    "full": 1840
+   },
+   "vertices": {
+    "low": 224,
+    "medium": 567,
+    "full": 930
+   },
+   "bbox": {
+    "min": [
+     0.010816,
+     1.543924,
+     0.001985
+    ],
+    "max": [
+     0.033215,
+     1.600072,
+     0.079218
+    ]
+   },
+   "center": [
+    0.022016,
+    1.571998,
+    0.040601
+   ]
+  },
+  {
+   "id": "nerve.mandibular_l",
+   "source_objects": [
+    "built:mandibular_trunk_l",
+    "Anterior division of mandibular nerve.l",
+    "Posterior division of mandibular nerve.l",
+    "Buccal nerve.l",
+    "Lingual nerve.l",
+    "Inferior alveolar nerve.l",
+    "Nerve to mylohyoid muscle.l",
+    "Mental nerve.l"
+   ],
+   "triangles": {
+    "low": 920,
+    "medium": 2398,
+    "full": 7040
+   },
+   "vertices": {
+    "low": 506,
+    "medium": 1245,
+    "full": 3566
+   },
+   "bbox": {
+    "min": [
+     0.001677,
+     1.50088,
+     0.001904
+    ],
+    "max": [
+     0.037267,
+     1.600051,
+     0.084718
+    ]
+   },
+   "center": [
+    0.019472,
+    1.550466,
+    0.043311
+   ]
+  },
+  {
+   "id": "nerve.abducens_l",
+   "source_objects": [
+    "Abducens nerve (VI).l"
+   ],
+   "triangles": {
+    "low": 346,
+    "medium": 900,
+    "full": 980
+   },
+   "vertices": {
+    "low": 177,
+    "medium": 454,
+    "full": 494
+   },
+   "bbox": {
+    "min": [
+     0.00119,
+     1.575232,
+     -0.016121
+    ],
+    "max": [
+     0.032532,
+     1.600601,
+     0.046533
+    ]
+   },
+   "center": [
+    0.016861,
+    1.587916,
+    0.015206
+   ]
+  },
+  {
+   "id": "nerve.facial_l",
+   "source_objects": [
+    "built:facial_trunk_l",
+    "Chorda tympani.l",
+    "built:facial_temporal_l",
+    "built:facial_zygomatic_l",
+    "built:facial_buccal_l",
+    "built:facial_marginal_mandibular_l",
+    "built:facial_cervical_l"
+   ],
+   "triangles": {
+    "low": 1066,
+    "medium": 2772,
+    "full": 7020
+   },
+   "vertices": {
+    "low": 561,
+    "medium": 1414,
+    "full": 3538
+   },
+   "bbox": {
+    "min": [
+     0.00042,
+     1.508233,
+     -0.017445
+    ],
+    "max": [
+     0.06558,
+     1.62438,
+     0.086708
+    ]
+   },
+   "center": [
+    0.033,
+    1.566307,
+    0.034631
+   ]
+  },
+  {
+   "id": "nerve.vestibulocochlear_l",
+   "source_objects": [
+    "Vestibulocochlear nerve (VIII).l",
+    "Vestibular nerve.l"
+   ],
+   "triangles": {
+    "low": 274,
+    "medium": 712,
+    "full": 840
+   },
+   "vertices": {
+    "low": 149,
+    "medium": 368,
+    "full": 432
+   },
+   "bbox": {
+    "min": [
+     0.007169,
+     1.576643,
+     -0.01605
+    ],
+    "max": [
+     0.040559,
+     1.58357,
+     -0.002444
+    ]
+   },
+   "center": [
+    0.023864,
+    1.580106,
+    -0.009247
+   ]
+  },
+  {
+   "id": "nerve.glossopharyngeal_l",
+   "source_objects": [
+    "Glossopharyngeal nerve (IX).l"
+   ],
+   "triangles": {
+    "low": 626,
+    "medium": 1632,
+    "full": 3180
+   },
+   "vertices": {
+    "low": 327,
+    "medium": 830,
+    "full": 1604
+   },
+   "bbox": {
+    "min": [
+     0.001723,
+     1.429714,
+     -0.021048
+    ],
+    "max": [
+     0.040684,
+     1.577282,
+     0.033771
+    ]
+   },
+   "center": [
+    0.021204,
+    1.503498,
+    0.006362
+   ]
+  },
+  {
+   "id": "nerve.vagus_l",
+   "source_objects": [
+    "built:vagus_l"
+   ],
+   "triangles": {
+    "low": 866,
+    "medium": 2256,
+    "full": 2540
+   },
+   "vertices": {
+    "low": 447,
+    "medium": 1142,
+    "full": 1284
+   },
+   "bbox": {
+    "min": [
+     0.001631,
+     1.423331,
+     -0.019619
+    ],
+    "max": [
+     0.028879,
+     1.575835,
+     0.031164
+    ]
+   },
+   "center": [
+    0.015255,
+    1.499583,
+    0.005772
+   ]
+  },
+  {
+   "id": "nerve.accessory_l",
+   "source_objects": [
+    "Accessory nerve (XI).l"
+   ],
+   "triangles": {
+    "low": 960,
+    "medium": 2496,
+    "full": 4780
+   },
+   "vertices": {
+    "low": 492,
+    "medium": 1260,
+    "full": 2402
+   },
+   "bbox": {
+    "min": [
+     0.002794,
+     1.290046,
+     -0.112307
+    ],
+    "max": [
+     0.059533,
+     1.569572,
+     0.012042
+    ]
+   },
+   "center": [
+    0.031163,
+    1.429809,
+    -0.050133
+   ]
+  },
+  {
+   "id": "nerve.hypoglossal_l",
+   "source_objects": [
+    "Hypoglossal nerve (XII).l"
+   ],
+   "triangles": {
+    "low": 648,
+    "medium": 1688,
+    "full": 2780
+   },
+   "vertices": {
+    "low": 340,
+    "medium": 860,
+    "full": 1406
+   },
+   "bbox": {
+    "min": [
+     0.001468,
+     1.509298,
+     -0.021044
+    ],
+    "max": [
+     0.027952,
+     1.573826,
+     0.054675
+    ]
+   },
+   "center": [
+    0.01471,
+    1.541562,
+    0.016816
+   ]
+  }
+ ]
+}
