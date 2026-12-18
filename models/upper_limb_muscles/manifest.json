@@ -1550,6 +1550,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/upper_limb_muscles/landmarks.json",
-  "count": 110
+  "count": 111
  }
 }

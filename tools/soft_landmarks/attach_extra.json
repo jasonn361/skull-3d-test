@@ -29,6 +29,7 @@
  "muscle.extensor_digitorum_longus": {"insertion": ["middle_phalanx_2", "middle_phalanx_3", "middle_phalanx_4", "middle_phalanx_5", "distal_phalanx_2", "distal_phalanx_3", "distal_phalanx_4", "distal_phalanx_5"]},
  "_arm": "Arm muscles (thread Add the arm muscles): ends the arm rows leave out, or that the mesh reaches only near the joint (TeachMeAnatomy hand/forearm pages, OpenStax 11.5).",
  "muscle.subclavius": {"insertion": ["clavicle.subclavian_groove"]},
+ "muscle.palmaris_longus": {"insertion": ["metacarpal_2", "metacarpal_3", "metacarpal_4", "metacarpal_5"]},
  "muscle.extensor_digiti_minimi": {"insertion": ["proximal_phalanx_hand_5"]},
  "muscle.palmar_interossei": {"insertion": ["proximal_phalanx_hand_2", "proximal_phalanx_hand_4", "proximal_phalanx_hand_5"]},
  "muscle.lumbricals_hand": {"origin": ["muscle.flexor_digitorum_profundus"], "insertion": ["proximal_phalanx_hand_2", "proximal_phalanx_hand_3", "proximal_phalanx_hand_4", "proximal_phalanx_hand_5"]}
