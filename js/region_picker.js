@@ -70,7 +70,6 @@ export class RegionPicker {
     this.ticked = new Set( sel.regions );
     const off = this.layersOff?.() || [];
     const has = new Set( sel.layers );
-    for ( const r of sel.regions ) for ( const l of MIX()?.layersOf( this.registry, r ) || [] ) if ( l === 'tooth' ) has.add( l );
     this.layersOn = new Set( [ ...has ].filter( ( l ) => ! off.includes( l ) ) );
     if ( ! this.layersOn.size ) this.layersOn.add( 'bone' );
   }
