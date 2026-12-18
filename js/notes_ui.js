@@ -6,9 +6,9 @@ import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
 import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
-import { SECTIONS, homeOf, holds } from './sections.js';
+import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds } from './sections.js';
 import { fold } from './tree.js';
-import { t, fill, nameOf, getLang } from './i18n.js';
+import { t, fill, nameOf, getLang, addSectionText } from './i18n.js';
 import { notice } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
@@ -39,6 +39,29 @@ const DIAGRAM_NAMES = { vi: 'Hình điền chú thích', en: 'Label diagrams' };
 export function wideDiagram( h ) {
   const g = h && h.bg && h.bg.label && h.bg.label.group;
   return !! ( g && Array.isArray( g.parts ) && g.parts.length > 1 );
+}
+// (2026-12-18) the regions whose parts have notes: every ready region on its own and, right after a region,
+// the regions of its other layers (the leg's muscles: "member" regions with layer_of), which have their own
+// tree and notes but no entry of their own in the region list
+export function noteRegions() {
+  const out = [];
+  for ( const s of SECTIONS.filter( ( x ) => ! x.members ) ) {
+    out.push( s );
+    for ( const r of REGISTRY.regions || [] ) {
+      if ( r.status !== 'member' || ! Array.isArray( r.layer_of ) || r.layer_of[ 0 ] !== s.id || r.members ) continue;
+      let m = null;
+      try { m = sectionFromRegion( r ); } catch ( e ) { m = null; }
+      if ( ! m ) continue;
+      if ( r.label && typeof r.label === 'object' ) addSectionText( m.labelKey, r.label );
+      out.push( m );
+    }
+  }
+  return out;
+}
+// the region list's entry that opens a region's notes: the region itself, else the smallest view holding it
+export function entryFor( sec ) {
+  return SECTIONS.find( ( s ) => s.id === sec )
+    || SECTIONS.filter( ( s ) => ! s.mix && ( s.members || [] ).some( ( m ) => m.id === sec ) ).sort( ( a, b ) => a.members.length - b.members.length )[ 0 ] || null;
 }
 export function notesOrder( trees, list, renames, also = null ) {
   const byPart = new Map();
@@ -838,7 +861,7 @@ class NotesFeature {
           this.host.refreshTree?.();
           // a page of another region left: that region opens at the page's part (the Notes tab)
           if ( o.away ) {
-            const entry = SECTIONS.find( ( s ) => s.id === part.sec );
+            const entry = entryFor( part.sec );
             if ( entry && this.app.switchSection ) { this.app.switchSection( entry, part.id, { tab: 'notes' } ); return; }
           }
           if ( this.pendingShow ) { const id = this.pendingShow; this.pendingShow = null; if ( id === part.id ) this.showPart( id ); }
@@ -905,7 +928,7 @@ class NotesFeature {
       return this.openPageOf( { id: tg.part, name: tg.name, sec: tg.sec }, { pageId: tg.page, startView: extra.startView, carry: extra.carry, away: true } );
     }
     if ( ! holds( this.app.section, tg.sec ) ) {
-      const entry = SECTIONS.find( ( s ) => s.id === tg.sec );
+      const entry = entryFor( tg.sec );
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
       return null;
     }
@@ -992,11 +1015,13 @@ class NotesFeature {
     const out = [];
     this.sets = new Map();
     // (a region made of other regions has no notes of its own: its members' are theirs)
-    for ( const section of SECTIONS.filter( ( s ) => ! s.members ) ) {
+    for ( const section of noteRegions() ) {
       let data = null;
       try {
         if ( section.treeUrl ) { const r = await fetch( section.treeUrl, { cache: 'no-cache' } ); if ( r.ok ) data = await r.json(); }
       } catch ( e ) { data = null; }
+      // (a layer's region has no name in the region list: its tree's name heads its notes)
+      if ( data && data.label && typeof data.label === 'object' && t( section.labelKey ) === section.labelKey ) addSectionText( section.labelKey, data.label );
       const groups = [];
       // a tree names a paired part once ("femur"); the model's ids carry the side ("femur_r")
       const add = ( id, into ) => into.push( id, id + '_r', id + '_l' );
