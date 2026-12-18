@@ -1,6 +1,7 @@
 #!/bin/sh
 # Head and neck muscle layers: content rebuild in the order the steps need (each step rewrites files the next reads).
-# Models first if the parts changed: REGION=head NO_PREVIEW=1 sh tools/muscles/run_all.sh (and REGION=neck).
+# Models first if the parts changed: REGION=head NO_PREVIEW=1 sh tools/muscles/run_all.sh (and REGION=neck; the larynx
+# cartilages: REGION=larynx LAYER=cartilage).
 # Needs the Blender venv python (trimesh, scipy) as PY, and the TA98 database (github.com/mhalle/ta98-sqlite) as TA.
 set -e
 PY=${PY:-/tmp/bvenv/bin/python}; TA=${TA:-/tmp/ta/db/ta98.sqlite}
@@ -13,5 +14,6 @@ $PY tools/head_neck/cartilage_landmarks.py                      # after the soft
 python3 tools/head_neck/tips.py                                  # memory tips (after build_content: reads facts)
 python3 tools/soft_questions/build.py head_muscles
 python3 tools/soft_questions/build.py neck_muscles
+python3 tools/soft_questions/build.py larynx_cartilages
 python3 -I tools/latin_names/match.py $TA . && python3 -I tools/latin_names/build.py $TA
 python3 tools/layer_check.py

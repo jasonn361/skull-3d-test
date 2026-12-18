@@ -1,15 +1,18 @@
 """Head and neck muscles (2026-12-18, thread "Add head and neck muscles"): everything the page needs besides the GLBs.
 
-Two member regions, built by tools/muscles (REGION=head / REGION=neck sh tools/muscles/run_all.sh):
-  head_muscles  the Muscles layer of the skull: face, eye, scalp, chewing, tongue, suprahyoid
-  neck_muscles  the Muscles layer of the vertebral column: superficial neck, infrahyoid, prevertebral, scalene,
-                suboccipital, pharynx, larynx; plus the laryngeal cartilages (bone layer, class bone/layer cartilage)
+Three member regions, built by tools/muscles (REGION=head / REGION=neck sh tools/muscles/run_all.sh;
+REGION=larynx LAYER=cartilage for the cartilages):
+  head_muscles       the Muscles layer of the skull: face, eye, scalp, chewing, tongue, suprahyoid
+  neck_muscles       the Muscles layer of the vertebral column: superficial neck, infrahyoid, prevertebral, scalene,
+                     suboccipital, pharynx, larynx
+  larynx_cartilages  the laryngeal cartilages (class bone, layer cartilage; layer_of the vertebral column): their own
+                     member since 2026-12-18, so they show with the bones and carry the larynx ligaments
 Writes, for each member MID
 - models/MID/manifest.json (from build_report.json), landmarks.json / landmark_regions.json / typical_area_patches.json
   (empty until the shared muscle-landmark tool fills them)
 - content/MID/{pack,tree,cards,facts,tips,questions,entities,relations}.json, content/MID_spread.json
 and: content/packs.json, content/sources.json (new sources), content/alt_names.json ("còn gọi"), content/index.json
-(the entities, in3d), the two registry entries in index.html, and the VTT names on the muscle entities other
+(the entities, in3d), the three registry entries in index.html, and the VTT names on the muscle entities other
 packs already had (old names kept as "còn gọi"). Idempotent.     python3 tools/head_neck/build_content.py
 Names and facts: tools/head_neck/data.py (two sources per fact)."""
 import glob, json, os, re, sys
@@ -24,8 +27,10 @@ MEMBER = {g[0]: ('head_muscles' if g[0] in HEAD_GROUPS else 'neck_muscles') for 
 # view with the skull joins them under one heading; joined.js joins headings with the same label)
 HEADING = {'head': ('head_face', {'vi': 'Đầu mặt', 'en': 'Head and face'}), 'neck': ('neck', {'vi': 'Cổ', 'en': 'Neck'})}
 HEADING_OF = {g: ('head' if g in HEAD_GROUPS and g != 'hn_suprahyoid' else 'neck') for g in MEMBER}
-LAYER_OF = {'head_muscles': ['skull'], 'neck_muscles': ['vertebral_column']}
-LABEL = {'head_muscles': {'vi': 'Cơ đầu mặt', 'en': 'Muscles of the head'}, 'neck_muscles': {'vi': 'Cơ cổ', 'en': 'Muscles of the neck'}}
+MIDS = ('head_muscles', 'neck_muscles', 'larynx_cartilages')
+LAYER_OF = {'head_muscles': ['skull'], 'neck_muscles': ['vertebral_column'], 'larynx_cartilages': ['vertebral_column']}
+LABEL = {'head_muscles': {'vi': 'Cơ đầu mặt', 'en': 'Muscles of the head'}, 'neck_muscles': {'vi': 'Cơ cổ', 'en': 'Muscles of the neck'},
+         'larynx_cartilages': {'vi': 'Các sụn thanh quản', 'en': 'Laryngeal cartilages'}}
 CODED = ['#C0453B', '#A8433A', '#D0644E', '#B8524A', '#9E3B33', '#C95C55', '#B34A3F', '#D17060']
 CART_COLOR = '#E4B383'
 SUBTYPE = {'common_tendinous_ring': 'ring', 'epicranial_aponeurosis': 'aponeurosis'}
@@ -88,7 +93,7 @@ def cap(s):
 # ---- id checks: every bone end is a real card (a landmark id is turned into its card) ----
 card_ids = set()
 for f in glob.glob(os.path.join(ROOT, 'content/*/cards.json')):
-    if os.path.basename(os.path.dirname(f)) in ('head_muscles', 'neck_muscles'):
+    if os.path.basename(os.path.dirname(f)) in MIDS:
         continue
     card_ids |= {c['id'] for c in json.load(open(f, encoding='utf-8'))['cards']}
     card_ids |= {e['id'] for e in json.load(open(f.replace('cards.json', 'entities.json'), encoding='utf-8'))['entities']}
@@ -143,7 +148,7 @@ assert len(mus_by) == len(MUSCLES)
 renamed = []
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/*/entities.json'))):
     pack = os.path.basename(os.path.dirname(f))
-    if pack in ('head_muscles', 'neck_muscles'):
+    if pack in MIDS:
         continue
     E = json.load(open(f, encoding='utf-8'))
     changed = False
@@ -168,14 +173,14 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'content/*/entities.json'))):
         write(os.path.relpath(f, ROOT), E)
 existing = set()
 for f in glob.glob(os.path.join(ROOT, 'content/*/entities.json')):
-    if os.path.basename(os.path.dirname(f)) not in ('head_muscles', 'neck_muscles'):
+    if os.path.basename(os.path.dirname(f)) not in MIDS:
         existing |= {e['id'] for e in json.load(open(f, encoding='utf-8'))['entities']}
 
 # ---- per member ----
 reg_entries = []
 alt_out = {}
 index_add = {}
-for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
+for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx_cartilages', 'larynx')):
     report = read(f'models/{MID}/build_report.json')
     parts, cards, facts, rels, ents = [], [], [], [], []
     seen_cards = set()
@@ -263,8 +268,8 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
         cards.append({'id': gid, 'type': 'group', 'names': {'vi': gvi, 'vi_alt': [], 'en': gen, 'vi_draft': False},
                       'home': HEADING[HEADING_OF[gid]][0], 'also': [], 'text': {'core': [{'vi': vi, 'en': en, 'facts_in_text': [fid]}], 'extra': []},
                       'facts': [fid]})
-    # cartilage cards (neck)
-    if MID == 'neck_muscles':
+    # cartilage cards
+    if MID == 'larynx_cartilages':
         for cid in dict.fromkeys(pid[:-2] if pid.endswith(('_r', '_l')) else pid for pid, *_ in CARTILAGES):
             c = next(x for x in CARTILAGES if x[0].startswith(cid))
             rows = []
@@ -290,7 +295,7 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
                                         'children': ['muscle.' + m['name'] for m in MUSCLES if m['group'] == gid]})
     nodes = [{'kind': 'region', 'id': HEADING[h][0], 'label': HEADING[h][1], 'children': [{'kind': 'layer', 'layer': 'muscle', 'children': g}]}
              for h, g in heads.items()]
-    if MID == 'neck_muscles':
+    if MID == 'larynx_cartilages':
         nodes.append({'kind': 'region', 'id': 'larynx', 'label': {'vi': 'Thanh quản', 'en': 'Larynx'},
                       'children': [{'kind': 'layer', 'layer': 'bone', 'children': [{'kind': 'group', 'id': 'larynx', 'label': {'vi': 'Các sụn thanh quản', 'en': 'Laryngeal cartilages'},
                                                                                     'children': list(dict.fromkeys(pid[:-2] if pid.endswith(('_r', '_l')) else pid for pid, *_ in CARTILAGES))}]}]})
@@ -300,9 +305,7 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
     lv = report['levels']
     pal = read('models/lower_limb/landmark_regions.json')['palette']
     leg_man = read('models/lower_limb/manifest.json')
-    classes = {'muscle': {'en': 'Muscles', 'vi': 'Cơ'}}
-    if MID == 'neck_muscles':
-        classes['bone'] = {'en': 'Cartilages', 'vi': 'Sụn'}
+    classes = {'bone': {'en': 'Cartilages', 'vi': 'Sụn'}} if MID == 'larynx_cartilages' else {'muscle': {'en': 'Muscles', 'vi': 'Cơ'}}
     manifest = {'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-18.1',
                 'orientation': leg_man['orientation'], 'bbox': lv['full']['bbox'],
                 'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
@@ -317,7 +320,7 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
     C = f'content/{MID}/'
     # muscles made of several Z-Anatomy pieces: the pieces become the muscle's landmarks (shared landmark tool)
     sub = {}
-    for pid, objs in __import__('importlib').import_module('_regions_' + REGION).PARTS:
+    for pid, objs in (__import__('importlib').import_module('_regions_' + REGION).PARTS if REGION != 'larynx' else []):
         if len(objs) > 1 and pid.startswith('muscle.'):
             sub[pid] = [{'id': SUBNAME[o.rsplit('.', 1)[0]][0], 'en': SUBNAME[o.rsplit('.', 1)[0]][2], 'vi': SUBNAME[o.rsplit('.', 1)[0]][1], 'source_object': o} for o in objs]
     write(C + 'subparts.json', sub)   # muscle part id -> its Z-Anatomy pieces (tools/soft_landmarks: they become the muscle's landmarks)
@@ -327,29 +330,30 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
     write(C + 'tips.json', {'version': 1, 'about': 'no memory tips yet (a tip needs a real source)', 'parts': {}})
     if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):           # (the question tool owns this once it runs)
         write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
-    write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Muscles (and laryngeal cartilages) no other pack names: tools/head_neck/build_content.py', 'entities': ents})
+    write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': ('Laryngeal cartilages' if REGION == 'larynx' else 'Muscles no other pack names') + ': tools/head_neck/build_content.py', 'entities': ents})
     write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origin/insertion rows (tools/head_neck/data.py)', 'relations': rels, 'notes': []})
     write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': LABEL[MID],
                             'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                             'features': {'relations': True},
                             'models': {'manifest': f'models/{MID}/manifest.json', 'landmarks': f'models/{MID}/landmarks.json', 'regions': f'models/{MID}/landmark_regions.json'},
                             'vi_draft': any(m['vi_draft'] for m in MUSCLES if MEMBER[m['group']] == MID)})
-    # spread: the larynx moves as one piece (the cartilages and the small muscles on them interlock)
+    # spread: the larynx moves as one piece (the cartilages interlock; so do the small muscles on them)
     units = []
     if MID == 'neck_muscles':
-        lar = [p['id'] for p in parts if p['layer'] == 'cartilage' or any(p['id'].startswith(f'muscle.{m["name"]}') for m in MUSCLES if m['group'] == 'hn_larynx')]
-        units = [lar]
+        units = [[p['id'] for p in parts if any(p['id'].startswith(f'muscle.{m["name"]}') for m in MUSCLES if m['group'] == 'hn_larynx')]]
+    if MID == 'larynx_cartilages':
+        units = [[p['id'] for p in parts]]
     write(f'content/{MID}_spread.json', {'views': [], 'midline': {}, 'groups': [], 'units': units, 'rules': {}})
-    layers = ['muscle'] + (['cartilage'] if MID == 'neck_muscles' else [])
-    reg_entries.append({'id': MID, 'status': 'member', 'group': 'head', 'layers': ['muscle'], 'pack': f'content/{MID}/pack.json',
-                        'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
+    layer, stem = ('cartilage', 'cartilages') if MID == 'larynx_cartilages' else ('muscle', 'muscles')
+    reg_entries.append({'id': MID, 'status': 'member', 'group': 'head', 'layers': [layer], 'pack': f'content/{MID}/pack.json',
+                        'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/{stem}_{{level}}.glb',
                         'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True,
                         'layer_of': LAYER_OF[MID]})
     print(MID, 'parts', len(parts), 'cards', len(cards), 'facts', len(facts), 'relations', len(rels), 'new entities', len(ents))
 
 # packs list
 packs = read('content/packs.json')
-for MID in ('head_muscles', 'neck_muscles'):
+for MID in MIDS:
     if not any(p['id'] == MID for p in packs['packs']):
         packs['packs'].append({'id': MID, 'url': f'content/{MID}/pack.json'})
 write('content/packs.json', packs)
@@ -378,7 +382,7 @@ s = open(p, encoding='utf-8').read()
 mm = re.search(r'var REG = (\{.*?\}); // registry', s)
 reg = json.loads(mm.group(1))
 old = {r['id']: r for r in reg['regions']}
-regions = [r for r in reg['regions'] if r['id'] not in ('head_muscles', 'neck_muscles')]
+regions = [r for r in reg['regions'] if r['id'] not in MIDS]
 for e in reg_entries:                       # keep fields other tools added (motions, baked lines)
     for k in ('motions', 'baked_lines'):
         if k in old.get(e['id'], {}):

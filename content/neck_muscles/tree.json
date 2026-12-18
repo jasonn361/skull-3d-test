@@ -121,36 +121,6 @@
      ]
     }
    ]
-  },
-  {
-   "kind": "region",
-   "id": "larynx",
-   "label": {
-    "vi": "Thanh quản",
-    "en": "Larynx"
-   },
-   "children": [
-    {
-     "kind": "layer",
-     "layer": "bone",
-     "children": [
-      {
-       "kind": "group",
-       "id": "larynx",
-       "label": {
-        "vi": "Các sụn thanh quản",
-        "en": "Laryngeal cartilages"
-       },
-       "children": [
-        "larynx.thyroid_cartilage",
-        "larynx.cricoid_cartilage",
-        "larynx.arytenoid_cartilage",
-        "larynx.epiglottis"
-       ]
-      }
-     ]
-    }
-   ]
   }
  ]
 }

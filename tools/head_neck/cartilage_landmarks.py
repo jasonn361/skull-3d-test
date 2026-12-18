@@ -1,4 +1,4 @@
-"""Landmarks of the larynx cartilages (kept in the neck muscle model, models/neck_muscles): the parts textbooks
+"""Landmarks of the larynx cartilages (their own member region, models/larynx_cartilages): the parts textbooks
 name on each cartilage, found from the cartilage's own shape (x: to the left, y: up, z: forward):
   thyroid    laryngeal prominence (front-most point of the upper midline), superior / inferior horns (top / bottom
              of the back border, both sides), laminae (the two side plates), oblique line (where sternothyroid and
@@ -7,7 +7,7 @@ name on each cartilage, found from the cartilage's own shape (x: to the left, y:
   arytenoid  apex (top), base (bottom), vocal process (front-most point), muscular process (out-most point)
   epiglottis stalk (its lowest, narrow end)
 Names: Giải phẫu số 22: thanh quản (ykhoa.org, Y Hà Nội lecture) for VI, Terminologia Anatomica for EN.
-Run AFTER tools/soft_landmarks/build.py neck_muscles (that tool drops records it did not make under these parts):
+Run AFTER tools/soft_landmarks/build.py neck_muscles (the oblique line is where two neck muscles meet the lamina):
     /tmp/bvenv/bin/python tools/head_neck/cartilage_landmarks.py"""
 import json, os, sys
 import numpy as np
@@ -15,9 +15,10 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'soft_landmarks'))
 import build as B  # noqa: E402  (meshes, store, write helpers of the shared soft landmark tool)
 
-RID = 'neck_muscles'
+RID = 'larynx_cartilages'
+OLD = 'neck_muscles'   # (where the cartilages sat before 2026-12-18: records made there are removed)
 TAG = 'made by tools/head_neck/cartilage_landmarks.py'
-M = lambda part: B.meshes(RID, 'full')[part]
+M = lambda part: B.meshes(RID if part.startswith('larynx.') else OLD, 'full')[part]
 
 
 def near(v, p, r):
@@ -71,7 +72,23 @@ PARTS = [('larynx.thyroid_cartilage', thyroid), ('larynx.cricoid_cartilage', cri
          ('larynx.arytenoid_cartilage_r', arytenoid), ('larynx.arytenoid_cartilage_l', arytenoid), ('larynx.epiglottis', epiglottis)]
 
 
+def drop_old():
+    _, folder = B.model_paths(OLD)
+    L = B.read(os.path.join(folder, 'landmarks.json'))
+    keep = [l for l in L['landmarks'] if l.get('source_label') != TAG]
+    if len(keep) == len(L['landmarks']):
+        return
+    gone = {l['id'] for l in L['landmarks']} - {l['id'] for l in keep}
+    L['landmarks'] = keep
+    R = B.read(os.path.join(folder, 'landmark_regions.json'))
+    R['marks'] = {k: v for k, v in R['marks'].items() if k not in gone}
+    B.write_landmarks(L, os.path.join(folder, 'landmarks.json'))
+    B.write(R, os.path.join(folder, 'landmark_regions.json'))
+    print('dropped', len(gone), 'old records from', OLD)
+
+
 def main():
+    drop_old()
     reg = B.REG[RID]
     _, folder = B.model_paths(RID)
     L = B.read(os.path.join(folder, 'landmarks.json'))

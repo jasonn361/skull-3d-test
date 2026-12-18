@@ -1,0 +1,15 @@
+{
+ "views": [],
+ "midline": {},
+ "groups": [],
+ "units": [
+  [
+   "larynx.thyroid_cartilage",
+   "larynx.cricoid_cartilage",
+   "larynx.arytenoid_cartilage_r",
+   "larynx.arytenoid_cartilage_l",
+   "larynx.epiglottis"
+  ]
+ ],
+ "rules": {}
+}

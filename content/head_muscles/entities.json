@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "head_muscles",
- "about": "Muscles (and laryngeal cartilages) no other pack names: tools/head_neck/build_content.py",
+ "about": "Muscles no other pack names: tools/head_neck/build_content.py",
  "entities": [
   {
    "id": "muscle.levator_palpebrae_superioris",

@@ -20,7 +20,7 @@ const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..
 const CFG = JSON.parse( execFileSync( 'python3', [ path.join( path.dirname( fileURLToPath( import.meta.url ) ), 'config.py' ) ], { encoding: 'utf8' } ) );
 const WORK = process.argv[ 2 ] || CFG.work;
 const DIR = CFG.dir, STEM = CFG.stem, MAT = CFG.mat;
-const COLOURS = { muscle: [ 0.72, 0.3, 0.27, 1 ], ligament: [ 0.86, 0.84, 0.74, 1 ], nerve: [ 0.95, 0.85, 0.3, 1 ], vessel: [ 0.7, 0.15, 0.15, 1 ], organ: [ 0.75, 0.5, 0.45, 1 ] };
+const COLOURS = { muscle: [ 0.72, 0.3, 0.27, 1 ], ligament: [ 0.86, 0.84, 0.74, 1 ], nerve: [ 0.95, 0.85, 0.3, 1 ], vessel: [ 0.7, 0.15, 0.15, 1 ], organ: [ 0.75, 0.5, 0.45, 1 ], cartilage: [ 0.89, 0.7, 0.51, 1 ] };
 const OUT = path.join( ROOT, 'models', DIR );
 const LEVELS = [ 'low', 'medium', 'full' ];
 const r6 = ( x ) => Math.round( x * 1e6 ) / 1e6;

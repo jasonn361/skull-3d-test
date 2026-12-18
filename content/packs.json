@@ -85,6 +85,10 @@
   {
    "id": "neck_muscles",
    "url": "content/neck_muscles/pack.json"
+  },
+  {
+   "id": "larynx_cartilages",
+   "url": "content/larynx_cartilages/pack.json"
   }
  ]
 }

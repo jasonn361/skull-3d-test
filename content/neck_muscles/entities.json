@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "neck_muscles",
- "about": "Muscles (and laryngeal cartilages) no other pack names: tools/head_neck/build_content.py",
+ "about": "Muscles no other pack names: tools/head_neck/build_content.py",
  "entities": [
   {
    "id": "muscle.platysma",
@@ -220,46 +220,6 @@
     "vi": "cơ phễu ngang",
     "vi_alt": [],
     "en": "transverse arytenoid"
-   },
-   "vi_status": "checked"
-  },
-  {
-   "id": "larynx.thyroid_cartilage",
-   "layer": "bone",
-   "names": {
-    "vi": "sụn giáp",
-    "vi_alt": [],
-    "en": "thyroid cartilage"
-   },
-   "vi_status": "checked"
-  },
-  {
-   "id": "larynx.cricoid_cartilage",
-   "layer": "bone",
-   "names": {
-    "vi": "sụn nhẫn",
-    "vi_alt": [],
-    "en": "cricoid cartilage"
-   },
-   "vi_status": "checked"
-  },
-  {
-   "id": "larynx.arytenoid_cartilage",
-   "layer": "bone",
-   "names": {
-    "vi": "sụn phễu",
-    "vi_alt": [],
-    "en": "arytenoid cartilage"
-   },
-   "vi_status": "checked"
-  },
-  {
-   "id": "larynx.epiglottis",
-   "layer": "bone",
-   "names": {
-    "vi": "sụn nắp thanh môn",
-    "vi_alt": [],
-    "en": "epiglottis"
    },
    "vi_status": "checked"
   }

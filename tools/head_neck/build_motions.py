@@ -75,9 +75,9 @@ for f in ('models/skull_full.glb', 'models/vertebral_column/vertebral_column_ful
     s = trimesh.load(f)
     for node in s.graph.nodes_geometry:
         BONE_V[node] = verts(s, node)
-for m in (HEAD, NECK):  # the larynx cartilages are bony ends too
-    for node in GLB[m].graph.nodes_geometry:
-        if node.startswith('larynx.'): BONE_V[node] = verts(GLB[m], node)
+_lar = trimesh.load('models/larynx_cartilages/cartilages_full.glb')   # the larynx cartilages are bony ends too
+for node in _lar.graph.nodes_geometry:
+    BONE_V[node] = verts(_lar, node)
 
 def bone_points(ids, side):
     pts = []
