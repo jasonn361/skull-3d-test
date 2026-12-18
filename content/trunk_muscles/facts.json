@@ -3380,6 +3380,724 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.subcostales.origin",
+   "about": "muscle.subcostales",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [
+    "rib_6.body",
+    "rib_9.body"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mặt trong một xương sườn dưới.",
+    "en": "Origin: inner surface of a lower rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.insertion",
+   "about": "muscle.subcostales",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [
+    "rib_8.angle",
+    "rib_11.angle"
+   ],
+   "text": {
+    "vi": "Bám tận: xương sườn thứ hai hoặc thứ ba bên dưới.",
+    "en": "Insertion: the second or third rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.course",
+   "about": "muscle.subcostales",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các bó cơ mỏng ở mặt trong thành ngực sau, rõ nhất ở phần dưới lồng ngực.",
+    "en": "Thin slips on the inner surface of the back of the thoracic wall, best developed in the lower thorax."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.action",
+   "about": "muscle.subcostales",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Hạ các xương sườn khi thở ra.",
+    "en": "Depress the ribs in breathing out."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rectus_sheath.course",
+   "about": "muscle.rectus_sheath",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "bao cơ thẳng bụng",
+    "en": "rectus sheath"
+   },
+   "bones": [
+    "hip_bone.pubic_crest",
+    "xiphoid_process"
+   ],
+   "text": {
+    "vi": "Bao xơ bọc cơ thẳng bụng, do cân các cơ bụng rộng tạo nên. Lá trước phủ suốt chiều dài cơ; lá sau chỉ có ở trên đường cung (khoảng giữa rốn và xương mu), dưới đó cơ nằm trên mạc ngang.",
+    "en": "The fibrous sheath around rectus abdominis, formed by the aponeuroses of the flat abdominal muscles. The anterior layer covers the whole muscle; the posterior layer is present only above the arcuate line (about midway between the umbilicus and the pubis), below which the muscle lies on the transversalis fascia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-arcuate-line"
+    },
+    {
+     "ref": "radiopaedia-arcuate-line"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.origin",
+   "about": "muscle.cremaster",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nguyên ủy: cơ chéo bụng trong.",
+    "en": "Origin: the internal oblique."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.course",
+   "about": "muscle.cremaster",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các quai cơ bao quanh thừng tinh, đi xuống tới tinh hoàn.",
+    "en": "Loops of muscle around the spermatic cord, down to the testis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.action",
+   "about": "muscle.cremaster",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Kéo tinh hoàn lên (điều hòa nhiệt độ).",
+    "en": "Raises the testis (temperature control)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.nerve",
+   "about": "muscle.cremaster",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sinh dục của thần kinh sinh dục đùi.",
+    "en": "Genital branch of the genitofemoral nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.origin",
+   "about": "muscle.bulbospongiosus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nguyên ủy: thể đáy chậu và đường đan giữa trên hành dương vật.",
+    "en": "Origin: the perineal body and the midline raphe on the bulb of the penis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.insertion",
+   "about": "muscle.bulbospongiosus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: vật xốp (mặt trên) và màng đáy chậu.",
+    "en": "Insertion: the corpus spongiosum (upper side) and the perineal membrane."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.action",
+   "about": "muscle.bulbospongiosus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Ép hành dương vật, tống những giọt nước tiểu và tinh dịch cuối cùng.",
+    "en": "Compresses the bulb, expelling the last urine and semen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.nerve",
+   "about": "muscle.bulbospongiosus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.origin",
+   "about": "muscle.ischiocavernosus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus",
+    "hip_bone.ischial_tuberosity"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: ngành xương ngồi.",
+    "en": "Origin: the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.insertion",
+   "about": "muscle.ischiocavernosus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: trụ dương vật.",
+    "en": "Insertion: the crus of the penis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.action",
+   "about": "muscle.ischiocavernosus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Ép trụ dương vật (vật hang).",
+    "en": "Compresses the crus of the penis (corpus cavernosum)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.nerve",
+   "about": "muscle.ischiocavernosus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.origin",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: ngành xương ngồi.",
+    "en": "Origin: the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.insertion",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: thể đáy chậu.",
+    "en": "Insertion: the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.nerve",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.origin",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: ngành xương ngồi.",
+    "en": "Origin: the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.insertion",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: thể đáy chậu.",
+    "en": "Insertion: the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.action",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Giữ vững thể đáy chậu.",
+    "en": "Supports the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.nerve",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.course",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Vòng cơ quanh niệu đạo màng.",
+    "en": "A ring of muscle around the membranous urethra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.action",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thắt niệu đạo màng.",
+    "en": "Constricts the membranous urethra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.nerve",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []

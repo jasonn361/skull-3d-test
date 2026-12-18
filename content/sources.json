@@ -9725,6 +9725,69 @@
    "licence": "read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "wp-subcostales",
+   "title": "Subcostales muscles (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Subcostales_muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-arcuate-line",
+   "title": "Arcuate line of rectus sheath (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arcuate_line_of_rectus_sheath",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-arcuate-line",
+   "title": "Arcuate line (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/arcuate-line",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cremaster",
+   "title": "Cremaster muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cremaster_muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-cremaster",
+   "title": "Cremaster muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/51944",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dartmouth-bha-38",
+   "title": "The perineal region and external genitalia (Dartmouth Human Anatomy, ch. 38)",
+   "publisher": "dartmouth",
+   "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_6/chapter_38.html",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "ttuhsc-perineum",
+   "title": "Muscles of the pelvis and perineum (TTUHSC anatomy tables)",
+   "publisher": "ttuhsc",
+   "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_pelvis_perineum.html",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

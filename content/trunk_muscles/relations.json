@@ -906,6 +906,86 @@
    "b": "coccyx",
    "depth": "core",
    "fact": "f.external_anal_sphincter.course"
+  },
+  {
+   "id": "r.muscle.subcostales.origin.rib_6.body",
+   "type": "origin",
+   "a": "muscle.subcostales",
+   "b": "rib_6.body",
+   "depth": "core",
+   "fact": "f.subcostales.origin"
+  },
+  {
+   "id": "r.muscle.subcostales.origin.rib_9.body",
+   "type": "origin",
+   "a": "muscle.subcostales",
+   "b": "rib_9.body",
+   "depth": "core",
+   "fact": "f.subcostales.origin"
+  },
+  {
+   "id": "r.muscle.subcostales.insertion.rib_8.angle",
+   "type": "insertion",
+   "a": "muscle.subcostales",
+   "b": "rib_8.angle",
+   "depth": "core",
+   "fact": "f.subcostales.insertion"
+  },
+  {
+   "id": "r.muscle.subcostales.insertion.rib_6.angle",
+   "type": "insertion",
+   "a": "muscle.subcostales",
+   "b": "rib_6.angle",
+   "depth": "core",
+   "fact": "f.subcostales.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_sheath.attaches_to.hip_bone.pubic_crest",
+   "type": "attaches_to",
+   "a": "muscle.rectus_sheath",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.rectus_sheath.course"
+  },
+  {
+   "id": "r.muscle.rectus_sheath.attaches_to.xiphoid_process",
+   "type": "attaches_to",
+   "a": "muscle.rectus_sheath",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.rectus_sheath.course"
+  },
+  {
+   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.ischiocavernosus",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.origin"
+  },
+  {
+   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischial_tuberosity",
+   "type": "origin",
+   "a": "muscle.ischiocavernosus",
+   "b": "hip_bone.ischial_tuberosity",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.origin"
+  },
+  {
+   "id": "r.muscle.superficial_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.superficial_transverse_perineal",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.superficial_transverse_perineal.origin"
+  },
+  {
+   "id": "r.muscle.deep_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.deep_transverse_perineal",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.deep_transverse_perineal.origin"
   }
  ],
  "notes": []

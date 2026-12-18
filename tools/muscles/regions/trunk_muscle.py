@@ -32,23 +32,32 @@ _R = [
     ('external_intercostals', ['External intercostal muscles']),
     ('internal_intercostals', ['Internal intercostal muscles']),
     ('innermost_intercostals', ['Innermost intercostal muscles']),
+    ('subcostales', ['Subcostales']),
     ('transversus_thoracis', ['Transversus thoracis muscle']),
     # abdomen
     ('rectus_abdominis', ['Rectus abdominis muscle']),
+    ('rectus_sheath', ['Rectus sheath']),
     ('pyramidalis', ['Pyramidalis muscle']),
     ('external_oblique', ['External abdominal oblique muscle']),
     ('inguinal_ligament', ['Inguinal ligament']),
     ('internal_oblique', ['Internal abdominal oblique muscle']),
+    ('cremaster', ['Cremaster muscle']),
     ('transversus_abdominis', ['Transversus abdominis muscle']),
     ('quadratus_lumborum', ['Quadratus lumborum muscle']),
     # pelvic floor
     ('levator_ani', ['Pubococcygeus muscle', 'Pubo-analis muscle', 'Iliococcygeus muscle', 'Tendinous arch of levator ani']),
     ('coccygeus', ['Coccygeus muscle']),
+    # perineum (urogenital triangle), male
+    ('superficial_transverse_perineal', ['Superficial transverse perineal muscle']),
+    ('bulbospongiosus', ['Bulbospongiosus muscle']),
+    ('ischiocavernosus', ['Ischiocavernosus muscle']),
+    ('deep_transverse_perineal', ['Deep transverse perineal muscle']),
 ]
 UNPAIRED = [
     ('diaphragm', ['Diaphragm']),
     ('linea_alba', ['Linea alba']),
     ('external_anal_sphincter', ['External anal sphincter.r', 'External anal sphincter.l']),   # one ring
+    ('external_urethral_sphincter', ['External urethral sphincter']),
 ]
 SOURCE_NAME = {'Iliocostalis colli muscle.l': 'Iliocostalis colli muscle'}   # (Z-Anatomy's left one has no '.l')
 PARTS = []
@@ -56,6 +65,6 @@ for side in ('r', 'l'):
     PARTS += [(f'muscle.{pid}_{side}', [SOURCE_NAME.get(f'{n}.{side}', f'{n}.{side}') for n in names]) for pid, names in _R]
 PARTS += [(f'muscle.{pid}', names) for pid, names in UNPAIRED]
 BONES = ['models/vertebral_column/vertebral_column_{level}.glb', 'models/thorax/thorax_{level}.glb', 'models/pelvis/pelvis_{level}.glb']
-# (a bigger budget than the leg: 65 parts, many broad sheets: intercostals, obliques, latissimus, diaphragm)
-BUDGET = {'full': 110000, 'medium': 52000, 'low': 20000}
-MIN = {'full': 300, 'medium': 180, 'low': 100}
+# (a bigger budget than the leg: 82 parts, many broad sheets: intercostals, obliques, latissimus, diaphragm)
+BUDGET = {'full': 135000, 'medium': 64000, 'low': 24000}
+MIN = {'full': 450, 'medium': 260, 'low': 110}

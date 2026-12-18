@@ -152,7 +152,7 @@ def resolve(b, side, depth=0):
     """A relation's "b" -> [(bone part id, landmark id or None)] on the muscle's side."""
     if depth > 4:
         return []
-    cid, mark = (b.split('.', 1)[0], b) if '.' in b else (b, None)
+    cid, mark = (b.split('.', 1)[0], b) if '.' in b and b not in PARTS_OF else (b, None)   # (cartilage.costal_2: a part id with a dot)
     if cid in PARTS_OF:
         ids = PARTS_OF[cid]
         pick = [p for p in ids if p.endswith('_' + side)] or [p for p in ids if not p.endswith(('_r', '_l'))] or sorted(ids)
@@ -236,7 +236,11 @@ def target_points(bone, mark):
     pts = np.vstack([m['v'], m['v'][m['f']].mean(axis=1)])
     if mark:
         _, folder = model_paths(home)
-        marks = read(os.path.join(folder, 'landmark_regions.json'))['marks']
+        lr = os.path.join(folder, 'landmark_regions.json')
+        if not os.path.exists(os.path.join(ROOT, lr)):   # the skull keeps one file per level (models/skull/)
+            lr = next((x for x in (os.path.join(folder, 'landmark_regions_full.json'), os.path.join(folder, home, 'landmark_regions_full.json'))
+                       if os.path.exists(os.path.join(ROOT, x))), lr)
+        marks = read(lr)['marks']
         key = mark if mark in marks else (f'{mark}@{bone}' if f'{mark}@{bone}' in marks else None)
         if key and 'full' in marks[key]:
             f = field_of_mark(m, marks[key]['full'])
@@ -251,6 +255,8 @@ def target_points(bone, mark):
 def soft_points(rid_list, part):
     for rid in rid_list:
         m = meshes(rid, 'full').get(part)
+        if m is None and part.endswith(('_r', '_l')):   # an unpaired soft part (linea alba, a sphincter)
+            m = meshes(rid, 'full').get(part[:-2])
         if m is not None:
             return np.vstack([m['v'], m['v'][m['f']].mean(axis=1)])
     return None

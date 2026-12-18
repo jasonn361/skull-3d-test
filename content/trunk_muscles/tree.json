@@ -154,6 +154,8 @@
         "muscle.internal_intercostals_l",
         "muscle.innermost_intercostals_r",
         "muscle.innermost_intercostals_l",
+        "muscle.subcostales_r",
+        "muscle.subcostales_l",
         "muscle.transversus_thoracis_r",
         "muscle.transversus_thoracis_l",
         "muscle.levatores_costarum_r",
@@ -187,6 +189,8 @@
        "children": [
         "muscle.rectus_abdominis_r",
         "muscle.rectus_abdominis_l",
+        "muscle.rectus_sheath_r",
+        "muscle.rectus_sheath_l",
         "muscle.pyramidalis_r",
         "muscle.pyramidalis_l",
         "muscle.external_oblique_r",
@@ -195,6 +199,8 @@
         "muscle.inguinal_ligament_l",
         "muscle.internal_oblique_r",
         "muscle.internal_oblique_l",
+        "muscle.cremaster_r",
+        "muscle.cremaster_l",
         "muscle.transversus_abdominis_r",
         "muscle.transversus_abdominis_l",
         "muscle.linea_alba"
@@ -240,6 +246,45 @@
         "muscle.levator_ani_l",
         "muscle.coccygeus_r",
         "muscle.coccygeus_l"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_urogenital_triangle",
+       "label": {
+        "vi": "Các cơ tam giác niệu dục",
+        "en": "Muscles of the urogenital triangle"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "m_superficial_perineal",
+         "label": {
+          "vi": "Các cơ khoang đáy chậu nông",
+          "en": "Superficial perineal pouch"
+         },
+         "children": [
+          "muscle.superficial_transverse_perineal_r",
+          "muscle.superficial_transverse_perineal_l",
+          "muscle.bulbospongiosus_r",
+          "muscle.bulbospongiosus_l",
+          "muscle.ischiocavernosus_r",
+          "muscle.ischiocavernosus_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_deep_perineal",
+         "label": {
+          "vi": "Các cơ khoang đáy chậu sâu",
+          "en": "Deep perineal pouch"
+         },
+         "children": [
+          "muscle.deep_transverse_perineal_r",
+          "muscle.deep_transverse_perineal_l",
+          "muscle.external_urethral_sphincter"
+         ]
+        }
        ]
       },
       {

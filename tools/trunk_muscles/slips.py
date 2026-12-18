@@ -18,7 +18,7 @@ def bez(p0, c, p1, n=28):
     return (1 - t) ** 2 * p0 + 2 * (1 - t) * t * c + t ** 2 * p1
 
 
-def tube(path, w0, w1, h0, h1, sides=12):
+def tube(path, w0, w1, h0, h1, sides=12, phase=0.0):
     n = len(path); V, F = [], []
     t = np.gradient(path, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]
     for i in range(n):
@@ -26,7 +26,7 @@ def tube(path, w0, w1, h0, h1, sides=12):
         a = np.array([0, 1.0, 0]); a -= t[i] * (a @ t[i]); a /= np.linalg.norm(a)   # thickness: front-back
         b = np.cross(t[i], a)                                                         # width: side to side
         for k in range(sides):
-            th = 2 * np.pi * k / sides
+            th = 2 * np.pi * k / sides + phase
             V.append(path[i] + b * w * np.cos(th) + a * h * np.sin(th))
     for i in range(n - 1):
         for k in range(sides):

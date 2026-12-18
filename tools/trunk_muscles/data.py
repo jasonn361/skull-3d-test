@@ -57,6 +57,13 @@ SOURCES = {
     'wp-levator-ani': ('Levator ani (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Levator_ani'),
     'wp-coccygeus': ('Coccygeus muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Coccygeus_muscle'),
     'wp-external-anal-sphincter': ('External anal sphincter (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/External_anal_sphincter'),
+    'wp-subcostales': ('Subcostales muscles (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Subcostales_muscles'),
+    'wp-arcuate-line': ('Arcuate line of rectus sheath (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Arcuate_line_of_rectus_sheath'),
+    'radiopaedia-arcuate-line': ('Arcuate line (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/arcuate-line'),
+    'wp-cremaster': ('Cremaster muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Cremaster_muscle'),
+    'radiopaedia-cremaster': ('Cremaster muscle (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/51944'),
+    'dartmouth-bha-38': ('The perineal region and external genitalia (Dartmouth Human Anatomy, ch. 38)', 'dartmouth', 'https://humananatomy.host.dartmouth.edu/BHA/public_html/part_6/chapter_38.html'),
+    'ttuhsc-perineum': ('Muscles of the pelvis and perineum (TTUHSC anatomy tables)', 'ttuhsc', 'https://anatomy.ttuhscep.edu/anatomytables/muscles_pelvis_perineum.html'),
 }
 
 # Parts tree: region (VI, EN) -> groups (id, vi, en, [members or (subgroup id, vi, en, [members])])
@@ -75,16 +82,20 @@ TREE = [
     ]),
     ('t_thorax', 'Ngực', 'Thorax', [
         ('m_thoracic_wall', 'Các cơ thành ngực', 'Muscles of the thoracic wall',
-         ['external_intercostals', 'internal_intercostals', 'innermost_intercostals', 'transversus_thoracis', 'levatores_costarum']),
+         ['external_intercostals', 'internal_intercostals', 'innermost_intercostals', 'subcostales', 'transversus_thoracis', 'levatores_costarum']),
         (None, None, None, ['diaphragm']),
     ]),
     ('t_abdomen', 'Bụng', 'Abdomen', [
         ('m_abdominal_anterolateral', 'Các cơ thành bụng trước bên', 'Muscles of the anterolateral abdominal wall',
-         ['rectus_abdominis', 'pyramidalis', 'external_oblique', 'inguinal_ligament', 'internal_oblique', 'transversus_abdominis', 'linea_alba']),
+         ['rectus_abdominis', 'rectus_sheath', 'pyramidalis', 'external_oblique', 'inguinal_ligament', 'internal_oblique', 'cremaster', 'transversus_abdominis', 'linea_alba']),
         ('m_abdominal_posterior', 'Các cơ thành bụng sau', 'Muscles of the posterior abdominal wall', ['quadratus_lumborum']),
     ]),
     ('t_pelvic_floor', 'Đáy chậu', 'Pelvic floor and perineum', [
         ('m_pelvic_diaphragm', 'Hoành chậu', 'Pelvic diaphragm', ['levator_ani', 'coccygeus']),
+        ('m_urogenital_triangle', 'Các cơ tam giác niệu dục', 'Muscles of the urogenital triangle', [
+            ('m_superficial_perineal', 'Các cơ khoang đáy chậu nông', 'Superficial perineal pouch', ['superficial_transverse_perineal', 'bulbospongiosus', 'ischiocavernosus']),
+            ('m_deep_perineal', 'Các cơ khoang đáy chậu sâu', 'Deep perineal pouch', ['deep_transverse_perineal', 'external_urethral_sphincter']),
+        ]),
         ('m_anal_triangle', 'Các cơ vùng hậu môn', 'Muscle of the anal triangle', ['external_anal_sphincter']),
     ]),
 ]
@@ -127,6 +138,17 @@ NAMES = {
     'levator_ani': ('cơ nâng hậu môn', [], 'levator ani', True, 'muscle'),
     'coccygeus': ('cơ cụt', ['cơ ngồi cụt'], 'coccygeus', True, 'muscle'),
     'external_anal_sphincter': ('cơ thắt ngoài hậu môn', [], 'external anal sphincter', False, 'muscle'),
+    # added 2026-12-18 (not in Z-Anatomy; built, see supplement.py). Names: Y Hà Nội "Các cơ và mạc của cổ và thân"
+    # (testyhoc.vn, YHN), dieutri.vn "Giải phẫu cơ thân mình" (DT), YouMed "Tầng sinh môn" (YM), Vinmec "Tầng sinh
+    # môn" / "Bìu" (VM), Tâm Anh "Bìu" (TA).
+    'subcostales': ('các cơ dưới sườn', [], 'subcostales', True, 'muscle'),                              # YHN + DT
+    'rectus_sheath': ('bao cơ thẳng bụng', [], 'rectus sheath', True, 'aponeurosis'),                    # YHN + vi.wikipedia
+    'cremaster': ('cơ bìu', ['cơ treo bìu'], 'cremaster', True, 'muscle'),                                 # VM + TA ("lớp cơ bìu"); TA "cơ treo bìu"
+    'bulbospongiosus': ('cơ hành xốp', ['cơ hành hang'], 'bulbospongiosus', True, 'muscle'),               # YM (2 pages); VM "cơ hành hang"
+    'ischiocavernosus': ('cơ ngồi hang', [], 'ischiocavernosus', True, 'muscle'),                          # YM + VM
+    'superficial_transverse_perineal': ('cơ ngang đáy chậu nông', ['cơ ngang nông'], 'superficial transverse perineal muscle', True, 'muscle'),  # YM; VM "cơ ngang nông"
+    'deep_transverse_perineal': ('cơ ngang đáy chậu sâu', ['cơ ngang sâu'], 'deep transverse perineal muscle', True, 'muscle'),            # YM; VM "cơ ngang sâu"
+    'external_urethral_sphincter': ('cơ thắt niệu đạo', [], 'external urethral sphincter', True, 'muscle'),  # YM + VM
 }
 # the parts each muscle model holds (Z-Anatomy pieces = TA subdivisions), shown as the muscle's own parts.
 # VI: 'phần ngực/cổ/đầu' (not 'cơ dài cổ', which in VI is the longus colli)
@@ -285,6 +307,12 @@ F = {
         ('action', [], 'Hạ các xương sườn.', 'Depresses the ribs.', [S_TMAT, 'wp-transversus-thoracis']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMAT, 'wp-transversus-thoracis']),
     ],
+    'subcostales': [
+        ('origin', ['rib_6.body', 'rib_9.body'], 'Nguyên ủy: mặt trong một xương sườn dưới.', 'Origin: inner surface of a lower rib.', [S_TMAT, 'wp-subcostales']),
+        ('insertion', ['rib_8.angle', 'rib_11.angle'], 'Bám tận: xương sườn thứ hai hoặc thứ ba bên dưới.', 'Insertion: the second or third rib below.', [S_TMAT, 'wp-subcostales']),
+        ('course', [], 'Các bó cơ mỏng ở mặt trong thành ngực sau, rõ nhất ở phần dưới lồng ngực.', 'Thin slips on the inner surface of the back of the thoracic wall, best developed in the lower thorax.', [S_TMAT, 'wp-subcostales']),
+        ('action', [], 'Hạ các xương sườn khi thở ra.', 'Depress the ribs in breathing out.', [S_TMAT, 'wp-subcostales']),
+    ],
     'diaphragm': [
         ('origin', ['xiphoid_process', 'cartilage.costal_7_r', 'rib_12_r', 'vertebra_l1', 'vertebra_l2', 'vertebra_l3'],
          'Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (trụ phải tới L3, trụ trái tới L2).',
@@ -298,6 +326,10 @@ F = {
         ('insertion', ['xiphoid_process', 'cartilage.costal_5_r', 'cartilage.costal_6_r', 'cartilage.costal_7_r'], 'Bám tận: mỏm mũi kiếm và sụn sườn V đến VII.', 'Insertion: xiphoid process and costal cartilages 5 to 7.', [S_DUKE, 'wp-rectus-abdominis']),
         ('action', [], 'Gập thân (gập cột sống thắt lưng).', 'Flexes the trunk (lumbar spine).', [S_DUKE, 'wp-rectus-abdominis', S_OS]),
         ('nerve', [], 'Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.', 'Intercostal nerves 7 to 11 and the subcostal nerve.', [S_DUKE, 'wp-rectus-abdominis']),
+    ],
+    'rectus_sheath': [
+        ('course', ['hip_bone.pubic_crest', 'xiphoid_process'], 'Bao xơ bọc cơ thẳng bụng, do cân các cơ bụng rộng tạo nên. Lá trước phủ suốt chiều dài cơ; lá sau chỉ có ở trên đường cung (khoảng giữa rốn và xương mu), dưới đó cơ nằm trên mạc ngang.',
+         'The fibrous sheath around rectus abdominis, formed by the aponeuroses of the flat abdominal muscles. The anterior layer covers the whole muscle; the posterior layer is present only above the arcuate line (about midway between the umbilicus and the pubis), below which the muscle lies on the transversalis fascia.', ['wp-arcuate-line', 'radiopaedia-arcuate-line']),
     ],
     'pyramidalis': [
         ('origin', ['hip_bone.pubic_crest'], 'Nguyên ủy: mào mu, trước cơ thẳng bụng.', 'Origin: pubic crest, in front of rectus abdominis.', [S_DUKE, 'wp-pyramidalis']),
@@ -320,6 +352,12 @@ F = {
         ('insertion', ['rib_10_r', 'rib_11_r', 'rib_12_r', 'hip_bone.pubic_crest', 'hip_bone.pecten_pubis'], 'Bám tận: các xương sườn dưới, đường trắng, mào mu và đường lược xương mu.', 'Insertion: the lowest ribs, linea alba, pubic crest and pecten pubis.', [S_DUKE, 'wp-internal-oblique']),
         ('action', [], 'Nghiêng thân sang bên.', 'Bends the trunk to the side.', [S_DUKE, S_OS]),
         ('nerve', [], 'Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.', 'Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves.', [S_DUKE, 'wp-internal-oblique']),
+    ],
+    'cremaster': [
+        ('origin', [], 'Nguyên ủy: cơ chéo bụng trong.', 'Origin: the internal oblique.', ['wp-cremaster', 'radiopaedia-cremaster']),
+        ('course', [], 'Các quai cơ bao quanh thừng tinh, đi xuống tới tinh hoàn.', 'Loops of muscle around the spermatic cord, down to the testis.', ['wp-cremaster', 'radiopaedia-cremaster']),
+        ('action', [], 'Kéo tinh hoàn lên (điều hòa nhiệt độ).', 'Raises the testis (temperature control).', ['wp-cremaster', 'radiopaedia-cremaster']),
+        ('nerve', [], 'Nhánh sinh dục của thần kinh sinh dục đùi.', 'Genital branch of the genitofemoral nerve.', ['wp-cremaster', 'radiopaedia-cremaster']),
     ],
     'transversus_abdominis': [
         ('origin', ['cartilage.costal_7_r', 'rib_12_r', 'hip_bone.iliac_crest'], 'Nguyên ủy: sụn 6 xương sườn dưới, mạc ngực thắt lưng, mào chậu và dây chằng bẹn.', 'Origin: cartilages of the lower six ribs, thoracolumbar fascia, iliac crest and inguinal ligament.', [S_DUKE, 'wp-transversus-abdominis']),
@@ -347,6 +385,34 @@ F = {
         ('insertion', ['sacrum', 'coccyx'], 'Bám tận: đầu dưới xương cùng và bờ xương cụt.', 'Insertion: lower end of the sacrum and the edge of the coccyx.', [S_TMAP, 'wp-coccygeus']),
         ('action', [], 'Kéo xương cụt ra trước.', 'Pulls the coccyx forward.', [S_TMAP, 'wp-coccygeus']),
         ('nerve', [], 'Nhánh trước các thần kinh cùng IV và V.', 'Anterior rami of S4 and S5.', [S_TMAP, 'wp-coccygeus']),
+    ],
+    'bulbospongiosus': [
+        ('origin', [], 'Nguyên ủy: thể đáy chậu và đường đan giữa trên hành dương vật.', 'Origin: the perineal body and the midline raphe on the bulb of the penis.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('insertion', [], 'Bám tận: vật xốp (mặt trên) và màng đáy chậu.', 'Insertion: the corpus spongiosum (upper side) and the perineal membrane.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Ép hành dương vật, tống những giọt nước tiểu và tinh dịch cuối cùng.', 'Compresses the bulb, expelling the last urine and semen.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+    ],
+    'ischiocavernosus': [
+        ('origin', ['hip_bone.ischiopubic_ramus', 'hip_bone.ischial_tuberosity'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('insertion', [], 'Bám tận: trụ dương vật.', 'Insertion: the crus of the penis.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Ép trụ dương vật (vật hang).', 'Compresses the crus of the penis (corpus cavernosum).', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+    ],
+    'superficial_transverse_perineal': [
+        ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+    ],
+    'deep_transverse_perineal': [
+        ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Giữ vững thể đáy chậu.', 'Supports the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+    ],
+    'external_urethral_sphincter': [
+        ('course', [], 'Vòng cơ quanh niệu đạo màng.', 'A ring of muscle around the membranous urethra.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Thắt niệu đạo màng.', 'Constricts the membranous urethra.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'external_anal_sphincter': [
         ('course', ['coccyx'], 'Vòng cơ quanh ống hậu môn, từ dây chằng hậu môn cụt (bám vào đỉnh xương cụt) ra trước tới thể đáy chậu.', 'A ring of muscle around the anal canal, from the anococcygeal ligament (attached to the tip of the coccyx) forward to the perineal body.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),

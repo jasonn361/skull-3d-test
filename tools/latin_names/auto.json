@@ -1674,6 +1674,11 @@
 "ta": "A09.5.00.003",
 "ta_en": "muscle of anal triangle"
 },
+"m_deep_perineal": {
+"la": "saccus profundus perinei",
+"ta": "A09.5.03.001",
+"ta_en": "deep perineal pouch"
+},
 "m_erector_spinae": {
 "la": "musculus erector spinae",
 "ta": "A04.3.02.002",
@@ -1684,10 +1689,20 @@
 "ta": "A04.5.04.001",
 "ta_en": "pelvic diaphragm"
 },
+"m_superficial_perineal": {
+"la": "compartimentum superficiale perinei",
+"ta": "A09.5.02.001",
+"ta_en": "superficial perineal pouch"
+},
 "m_transversospinales": {
 "la": "musculi transversospinales",
 "ta": "A04.3.02.201",
 "ta_en": "transversospinales"
+},
+"m_urogenital_triangle": {
+"la": "mm. regionis urogenitalis",
+"ta": "A09.5.00.004",
+"ta_en": "muscles of urogenital triangle"
 },
 "mandible": {
 "la": "mandibula",
@@ -2259,6 +2274,11 @@
 "ta": "A04.1.03.036",
 "ta_en": "buccinator"
 },
+"muscle.bulbospongiosus": {
+"la": "m. bulbospongiosus",
+"ta": "A09.5.02.005",
+"ta_en": "bulbospongiosus"
+},
 "muscle.coccygeus": {
 "la": "m. ischiococcygeus",
 "ta": "A04.5.04.011",
@@ -2268,6 +2288,16 @@
 "la": "m. coracobrachialis",
 "ta": "A04.6.02.017",
 "ta_en": "coracobrachialis"
+},
+"muscle.cremaster": {
+"la": "m. cremaster",
+"ta": "A04.5.01.018M",
+"ta_en": "cremaster"
+},
+"muscle.deep_transverse_perineal": {
+"la": "m. transversus perinei profundus",
+"ta": "A09.5.03.004M",
+"ta_en": "deep transverse perineal muscle"
 },
 "muscle.deltoid": {
 "la": "m. deltoideus",
@@ -2333,6 +2363,11 @@
 "la": "m. obliquus externus abdominis",
 "ta": "A04.5.01.008",
 "ta_en": "external oblique"
+},
+"muscle.external_urethral_sphincter": {
+"la": "m. sphincter urethrae externus",
+"ta": "A09.2.03.006F",
+"ta_en": "external urethral sphincter"
 },
 "muscle.fibularis_brevis": {
 "la": "m. fibularis brevis",
@@ -2468,6 +2503,11 @@
 "la": "musculi intertransversarii",
 "ta": "A04.3.02.401",
 "ta_en": "intertransversarii"
+},
+"muscle.ischiocavernosus": {
+"la": "m. ischiocavernosus",
+"ta": "A09.5.02.004",
+"ta_en": "ischiocavernosus"
 },
 "muscle.lateral_pterygoid": {
 "la": "m. pterygoideus lateralis",
@@ -2644,6 +2684,11 @@
 "ta": "A04.7.02.018",
 "ta_en": "rectus femoris"
 },
+"muscle.rectus_sheath": {
+"la": "vagina musculi recti abdominis",
+"ta": "A04.5.01.003",
+"ta_en": "rectus sheath"
+},
 "muscle.rhomboid_major": {
 "la": "m. rhomboideus major",
 "ta": "A04.3.01.007",
@@ -2734,10 +2779,20 @@
 "ta": "A04.4.01.007",
 "ta_en": "subclavius"
 },
+"muscle.subcostales": {
+"la": "mm. subcostales",
+"ta": "A04.4.01.015",
+"ta_en": "subcostales"
+},
 "muscle.subscapularis": {
 "la": "m. subscapularis",
 "ta": "A04.6.02.012",
 "ta_en": "subscapularis"
+},
+"muscle.superficial_transverse_perineal": {
+"la": "m. transversus superficialis perinei",
+"ta": "A09.5.02.003",
+"ta_en": "superficial transverse perineal muscle"
 },
 "muscle.superior_gemellus": {
 "la": "m. gemellus superior",

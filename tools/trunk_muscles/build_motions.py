@@ -60,6 +60,8 @@ ACT = {
     'internal_intercostals': lambda s: ribs('depression', s),
     'innermost_intercostals': lambda s: ribs('depression', s),
     'transversus_thoracis': lambda s: ribs('depression', s, range(2, 7)),
+    'subcostales': lambda s: ribs('depression', s, range(8, 12)),
+    'rectus_sheath': lambda s: spine('flexion', s, 'lumbar'),
     'rectus_abdominis': lambda s: spine('flexion', s, 'lumbar'),
     'external_oblique': lambda s: spine('flexion', s, 'lumbar') + spine('rotation_opposite', s, 'lumbar'),
     'inguinal_ligament': lambda s: spine('flexion', s, 'lumbar') + spine('rotation_opposite', s, 'lumbar'),
@@ -106,6 +108,14 @@ LABEL = {
     'pyramidalis': ('căng đường trắng', 'tenses the linea alba'),
     'levator_ani': ('nâng sàn chậu', 'lifts the pelvic floor'),
     'external_anal_sphincter': ('đóng ống hậu môn', 'closes the anal canal'),
+    'subcostales': ('hạ các xương sườn (thở ra)', 'depress the ribs (breathing out)'),
+    'rectus_sheath': ('đi cùng cơ thẳng bụng', 'moves with rectus abdominis'),
+    'cremaster': ('kéo tinh hoàn lên', 'raises the testis'),
+    'bulbospongiosus': ('ép hành dương vật', 'compresses the bulb of the penis'),
+    'ischiocavernosus': ('ép trụ dương vật', 'compresses the crus of the penis'),
+    'superficial_transverse_perineal': ('co cơ', 'contraction'),
+    'deep_transverse_perineal': ('giữ vững thể đáy chậu', 'supports the perineal body'),
+    'external_urethral_sphincter': ('thắt niệu đạo màng', 'constricts the membranous urethra'),
 }
 VSIDE = {'r': ('bên phải', 'right'), 'l': ('bên trái', 'left')}
 
@@ -129,12 +139,19 @@ def contract(pid):
         return {'fixed': [c[0], lo[1], c[2]], 'axis': [0, -1, 0], 'amount': 0.2}
     if name.startswith('levator_ani'):   # lifts the pelvic floor
         return {'fixed': [c[0], hi[1], c[2]], 'axis': [0, 1, 0], 'amount': 0.15}
+    if name.startswith('cremaster'):      # draws the testis up toward the inguinal canal
+        return {'fixed': [c[0], hi[1], c[2]], 'axis': [0, 1, 0], 'amount': 0.15}
+    if name.startswith(('bulbospongiosus', 'ischiocavernosus')) or name == 'external_urethral_sphincter':   # squeeze what they wrap
+        return {'fixed': c, 'radial': True, 'amount': 0.15}
+    if name.startswith(('superficial_transverse_perineal', 'deep_transverse_perineal')):   # shorten toward the perineal body (midline)
+        return {'fixed': [0.0, c[1], c[2]], 'amount': 0.2}
     if name == 'external_anal_sphincter':   # closes around the anal canal
         return {'fixed': c, 'radial': True, 'amount': 0.2}
     raise KeyError(pid)
 
 
-FREE = {'diaphragm', 'transversus_abdominis', 'linea_alba', 'pyramidalis', 'levator_ani', 'external_anal_sphincter'}
+FREE = {'diaphragm', 'transversus_abdominis', 'linea_alba', 'pyramidalis', 'levator_ani', 'external_anal_sphincter', 'cremaster',
+        'bulbospongiosus', 'ischiocavernosus', 'superficial_transverse_perineal', 'deep_transverse_perineal', 'external_urethral_sphincter'}
 muscles, used, motions, labels = {}, [], {}, {}
 for pid in PARTS:
     name = pid[len('muscle.'):]

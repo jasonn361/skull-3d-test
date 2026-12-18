@@ -333,6 +333,91 @@
    "vi_status": "draft"
   },
   {
+   "id": "muscle.subcostales",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_sheath",
+   "layer": "muscle",
+   "names": {
+    "vi": "bao cơ thẳng bụng",
+    "en": "rectus sheath"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.cremaster",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ bìu",
+    "vi_alt": [
+     "cơ treo bìu"
+    ],
+    "en": "cremaster"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.bulbospongiosus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ hành xốp",
+    "vi_alt": [
+     "cơ hành hang"
+    ],
+    "en": "bulbospongiosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.ischiocavernosus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superficial_transverse_perineal",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang đáy chậu nông",
+    "vi_alt": [
+     "cơ ngang nông"
+    ],
+    "en": "superficial transverse perineal muscle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.deep_transverse_perineal",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "vi_alt": [
+     "cơ ngang sâu"
+    ],
+    "en": "deep transverse perineal muscle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_urethral_sphincter",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "m_back_superficial",
    "layer": "muscle",
    "card": true,
@@ -410,6 +495,7 @@
     "muscle.external_intercostals",
     "muscle.internal_intercostals",
     "muscle.innermost_intercostals",
+    "muscle.subcostales",
     "muscle.transversus_thoracis",
     "muscle.levatores_costarum"
    ]
@@ -420,10 +506,12 @@
    "card": true,
    "members": [
     "muscle.rectus_abdominis",
+    "muscle.rectus_sheath",
     "muscle.pyramidalis",
     "muscle.external_oblique",
     "muscle.inguinal_ligament",
     "muscle.internal_oblique",
+    "muscle.cremaster",
     "muscle.transversus_abdominis",
     "muscle.linea_alba"
    ]
@@ -443,6 +531,34 @@
    "members": [
     "muscle.levator_ani",
     "muscle.coccygeus"
+   ]
+  },
+  {
+   "id": "m_urogenital_triangle",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "m_superficial_perineal",
+    "m_deep_perineal"
+   ]
+  },
+  {
+   "id": "m_superficial_perineal",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.superficial_transverse_perineal",
+    "muscle.bulbospongiosus",
+    "muscle.ischiocavernosus"
+   ]
+  },
+  {
+   "id": "m_deep_perineal",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.deep_transverse_perineal",
+    "muscle.external_urethral_sphincter"
    ]
   },
   {
@@ -560,6 +676,26 @@
    "names": {
     "vi": "gai ngồi",
     "en": "ischial spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischial_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "ụ ngồi",
+    "en": "ischial tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischiopubic_ramus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "ngành ngồi mu",
+    "en": "ischiopubic ramus"
    },
    "vi_status": "checked"
   },
@@ -754,12 +890,32 @@
    "vi_status": "checked"
   },
   {
+   "id": "rib_6.body",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "thân sườn VI",
+    "en": "body of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "rib_7",
    "layer": "bone",
    "external": true,
    "names": {
     "vi": "xương sườn VII",
     "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8.angle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "góc sườn VIII",
+    "en": "angle of the eighth rib"
    },
    "vi_status": "checked"
   },
@@ -780,6 +936,16 @@
    "names": {
     "vi": "góc sườn IX",
     "en": "angle of the ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9.body",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "thân sườn IX",
+    "en": "body of the ninth rib"
    },
    "vi_status": "checked"
   },
