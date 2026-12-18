@@ -7,7 +7,9 @@ import { LandmarkCurves } from './curves.js';
 import { installTwins } from './twins.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { readJson, besideAll, joinJson } from './joined.js';
-import { renderAka } from './content.js';
+import { renderAka, renderLatin } from './content.js';
+// a tooth, a group of teeth or a tooth's landmark (never called a bone, person 2026-12-17)
+const isTooth = ( id ) => /^(tooth_\d|teeth_|tooth\.|teeth\.)/.test( String( id || '' ) );
 
 // the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
 // (brief 14: the surface anatomy families come after the surfaces; an entry may have no region yet, its card is still listed)
@@ -340,7 +342,7 @@ class LandmarkFeature {
     }
     if ( covered && ! this.noticed ) {
       this.noticed = true;
-      notice( () => fill( t( 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
+      notice( () => fill( t( isTooth( bone.def?.id || this.viewer.selected ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
     }
     this.sync();
     return true;
@@ -508,7 +510,8 @@ class LandmarkFeature {
       list.append( button );
     }
     // say why a list is short or empty, instead of "nothing found"
-    const line = ! own.length ? 'landmark_none' : ! rows.length ? 'landmark_none_core' : null;
+    const line0 = ! own.length ? 'landmark_none' : ! rows.length ? 'landmark_none_core' : null;
+    const line = line0 && isTooth( this.viewer.selected ) ? line0 + '_tooth' : line0;
     if ( line ) {
       const note = element( 'p', 'muted landmark-note', t( line ) );
       note.dataset.note = line;
@@ -573,7 +576,9 @@ class LandmarkFeature {
     // other names of the landmark in the page language ("còn gọi: …" / "also called: …")
     const aka = element( 'p', 'landmark-aka muted' );
     renderAka( aka, entry.card.id || entry.id, t( 'aka' ) ); // (a mirrored landmark, id@part, has its card's names)
-    card.append( title, ...( aka.hidden ? [] : [ aka ] ), metadata );
+    const latin = element( 'p', 'landmark-latin latin-line muted' );
+    renderLatin( latin, entry.card.id || entry.id );
+    card.append( title, ...( aka.hidden ? [] : [ aka ] ), ...( latin.hidden ? [] : [ latin ] ), metadata );
     const note = this.noteOf( entry );
     if ( note ) {
       const line = element( 'p', 'landmark-description landmark-typical', note );

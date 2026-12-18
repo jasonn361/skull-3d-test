@@ -433,7 +433,8 @@ export class InnerLines {
       const o = u.uOff.value[ s ];
       if ( p.hullMesh && p.hullMesh.visible && p.mesh.visible ) {
         const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
-        o.set( e[ 12 ], e[ 13 ], e[ 14 ], 1 );
+        // (a part the muscle motion turns or bends: js/muscle_motion.js moves its lines' points itself)
+        if ( v._motionParts?.has( id ) ) o.set( 0, 0, 0, 1 ); else o.set( e[ 12 ], e[ 13 ], e[ 14 ], 1 );
         // the outline's ink: the part's own, also on the selected part (its blue outline is a
         // separate mesh, see viewer.js selLine)
         u.uInk.value[ s ].copy( p.hullMat.uniforms.uColor.value );

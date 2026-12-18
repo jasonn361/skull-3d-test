@@ -512,7 +512,7 @@ function figWithPatches( app, fig, mine, k ) {
   base.x.putImageData( B, 0, 0 );
   return base;
 }
-// the bearings inset: the whole model, the figure's parts in blue; from the side with an arrow for a
+// the bearings inset: the whole model, the figure's parts in their colours in a blue outline, the rest grey; from the side with an arrow for a
 // view from above, below or tilted (note_page.js withWhole, for several parts)
 function paintInset( app, x, k, fig, spot ) {
   const v = app.viewer;
@@ -566,7 +566,7 @@ function paintInset( app, x, k, fig, spot ) {
   const cam = { p: look.position.toArray(), q: look.quaternion.toArray(), fov: look.fov, near: look.near, far: look.far };
   const all = [ ...v.parts.keys() ].filter( ( id ) => ! v.parts.get( id ).missing );
   // every part at home: a spread model (teeth out of their sockets) is not the bearings she needs
-  withRest( app, all, () => withParts( app, all, cam, { map: new Map( fig.parts.map( ( id ) => [ id, labelKit.INSET_TINT ] ) ), uIso: 0 }, () => {
+  withRest( app, all, () => withParts( app, all, cam, { map: labelKit.insetGrey( v, fig.parts ), uIso: 0 }, () => {
     const a = ( crop[ 2 ] - crop[ 0 ] ) / ( crop[ 3 ] - crop[ 1 ] ), w = Math.round( a >= 1 ? spot.s : Math.max( 28, spot.s * a ) ), h = Math.round( a >= 1 ? Math.max( 28, spot.s / a ) : spot.s );
     const ix = spot.x + ( spot.right ? spot.s - w : 0 ), iy = spot.y + ( spot.bottom ? spot.s - h : 0 );
     x.save();
@@ -575,7 +575,8 @@ function paintInset( app, x, k, fig, spot ) {
     x.fillStyle = 'rgba(255,255,255,0.94)'; x.fill();
     x.lineWidth = 1; x.strokeStyle = '#b9c2cf'; x.stroke();
     x.clip();
-    takeStill( app, { w: labelKit.FIG_VIEW, h: labelKit.FIG_VIEW }, ( view ) => { x.drawImage( view, 0, 0, view.width, view.height, ix, iy, w, h ); return true; }, { crop, w, h, ratio: k } );
+    if ( takeStill( app, { w: labelKit.FIG_VIEW, h: labelKit.FIG_VIEW }, ( view ) => { x.drawImage( view, 0, 0, view.width, view.height, ix, iy, w, h ); return true; }, { crop, w, h, ratio: k } ) )
+      labelKit.insetOutline( app, x, fig.parts, { x: ix, y: iy, w, h }, crop, k );
     if ( arrow ) {
       const at = ( u, vv ) => [ ix + ( u - crop[ 0 ] ) / ( crop[ 2 ] - crop[ 0 ] ) * w, iy + ( vv - crop[ 1 ] ) / ( crop[ 3 ] - crop[ 1 ] ) * h ];
       const [ ax, ay ] = at( arrow[ 0 ], arrow[ 1 ] ), [ bx, by ] = at( arrow[ 2 ], arrow[ 3 ] ), an = Math.atan2( by - ay, bx - ax ), hl = 7;

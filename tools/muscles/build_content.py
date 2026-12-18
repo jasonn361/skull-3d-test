@@ -119,6 +119,13 @@ for i, p in enumerate(report['parts']):
     cards.append({'id': eid, 'type': 'muscle', 'names': {'vi': vi, 'vi_alt': [], 'en': en, 'vi_draft': draft}, 'home': HOME[name],
                   'also': [], 'text': {'core': core, 'extra': extra}})
 
+# the groups' own cards (opened from the Parts tree; a group card can play its members' action: js/motion_ui.js)
+for region, groups in TREE.items():
+    for gid, gvi, gen, members in groups:
+        if not gid: continue  # (a muscle on its own in the tree: the iliotibial tract)
+        cards.append({'id': gid, 'type': 'group', 'names': {'vi': gvi, 'vi_alt': [], 'en': gen, 'vi_draft': False},
+                      'home': region, 'also': [], 'text': {'core': [], 'extra': []}})
+
 missing = sorted(set(HOME) - {p['id'][7:-2] for p in report['parts']})
 assert not missing, missing
 
@@ -198,10 +205,13 @@ reg = json.loads(m.group(1))
 legr = next(r for r in reg['regions'] if r['id'] == 'lower_limb')
 member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['muscle'], 'pack': f'content/{MID}/pack.json',
           'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
-          'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True}
+          'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True,
+          # (the region and layer picker, js/mix.js: the leg's layer of muscles, and their actions)
+          'layer_of': ['lower_limb'], 'motions': f'content/{MID}/motions.json'}
 view = {'id': VIEW, 'status': 'ready', 'label': vtree['label'], 'vi_draft': True, 'group': 'limbs',
         'members': ['lower_limb', MID], 'tree': f'content/{VIEW}/tree.json', 'layers': ['bone', 'muscle'],
         'ghost_model': {'file': f'models/{VIEW}/{VIEW}_ghost.glb', 'triangles': leg_man['ghost'].get('triangles'), 'bytes': os.path.getsize(os.path.join(ROOT, f'models/{VIEW}/{VIEW}_ghost.glb'))},
+        'motions': f'content/{MID}/motions.json',  # the muscles' actions on their cards (js/motion_ui.js)
         'features': ['landmarks', 'review'], 'cases': ['landmarks', 'relations', 'review'],
         'view': {**legr['view'], 'framingCases': ['femur_r', 'muscle.gastrocnemius_r', 'muscle.sartorius_r']},
         'review': {'skip_kinds': list(legr['review']['skip_kinds']), 'skip_ids': list(legr['review']['skip_ids'])}}

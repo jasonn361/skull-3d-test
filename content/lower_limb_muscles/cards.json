@@ -1614,6 +1614,166 @@
     "core": [],
     "extra": []
    }
+  },
+  {
+   "id": "m_gluteal",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng mông",
+    "vi_alt": [],
+    "en": "Gluteal muscles",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_iliopsoas",
+   "type": "group",
+   "names": {
+    "vi": "Cơ thắt lưng chậu",
+    "vi_alt": [],
+    "en": "Iliopsoas",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_thigh_ant",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng đùi trước",
+    "vi_alt": [],
+    "en": "Muscles of the anterior thigh",
+    "vi_draft": false
+   },
+   "home": "thigh",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_thigh_med",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ khu đùi trong",
+    "vi_alt": [],
+    "en": "Muscles of the medial thigh",
+    "vi_draft": false
+   },
+   "home": "thigh",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_thigh_post",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng đùi sau",
+    "vi_alt": [],
+    "en": "Muscles of the posterior thigh",
+    "vi_draft": false
+   },
+   "home": "thigh",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_leg_ant",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ khu cẳng chân trước",
+    "vi_alt": [],
+    "en": "Muscles of the anterior leg",
+    "vi_draft": false
+   },
+   "home": "leg",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_leg_lat",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ khu cẳng chân ngoài",
+    "vi_alt": [],
+    "en": "Muscles of the lateral leg",
+    "vi_draft": false
+   },
+   "home": "leg",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_leg_post",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cẳng chân sau",
+    "vi_alt": [],
+    "en": "Muscles of the posterior leg",
+    "vi_draft": false
+   },
+   "home": "leg",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_dorsum",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ mu chân",
+    "vi_alt": [],
+    "en": "Muscles of the dorsum of the foot",
+    "vi_draft": false
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_sole",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ gan chân",
+    "vi_alt": [],
+    "en": "Muscles of the sole of the foot",
+    "vi_draft": false
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
   }
  ]
 }

@@ -4,6 +4,7 @@
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { MODES } from './review.js';
 import { shortDate } from './progress.js';
+import { latinOf } from './content.js';
 
 export function el( tag, className, text ) {
   const node = document.createElement( tag );
@@ -118,16 +119,19 @@ export function startPage( { plan, mode, onMode, onStart, notSaved, landmarks, o
 export function studyBlock( { parts, focus, labelOf, counts, onFocus, onStudy, onTest } ) {
   const box = el( 'div', 'rv-part' );
   box.append( el( 'h3', 'rv-exam-title', t( 'part_title' ) ) );
-  box.append( el( 'p', 'rv-note', t( 'part_intro' ) ) );
+  const teeth = parts.some( ( p ) => /^(tooth_\d|teeth)/.test( p.id ) );
+  box.append( el( 'p', 'rv-note', t( teeth ? 'part_intro_teeth' : 'part_intro' ) ) );
   const sel = document.createElement( 'select' );
   sel.id = 'part-pick';
   sel.className = 'rv-select';
   sel.setAttribute( 'aria-label', t( 'part_pick' ) );
   sel.append( new Option( t( 'part_choose' ), '' ) );
-  for ( const [ kind, label ] of [ [ 'region', 'part_regions' ], [ 'bone', 'part_bones' ] ] ) {
+  // teeth in their own list, never under Bones (person, 2026-12-17)
+  const toothPart = ( p ) => /^(tooth_\d|teeth)/.test( p.id );
+  for ( const [ kind, label, own ] of [ [ 'region', 'part_regions', () => true ], [ 'bone', 'part_bones', ( p ) => ! toothPart( p ) ], [ 'bone', 'part_teeth', toothPart ] ] ) {
     const g = document.createElement( 'optgroup' );
     g.label = t( label );
-    for ( const p of parts ) if ( p.kind === kind ) g.append( new Option( labelOf( p ), p.focus ) );
+    for ( const p of parts ) if ( p.kind === kind && own( p ) ) g.append( new Option( labelOf( p ), p.focus ) );
     if ( g.children.length ) sel.append( g );
   }
   sel.value = focus || '';
@@ -207,7 +211,18 @@ export function questionView( view, ctx ) {
     return p;
   };
   const skip = exam ? btn( t( 'exam_skip' ), 'rv-btn rv-skip', () => ctx.onNext() ) : null;
-  const finish = () => { nextAt = performance.now(); next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
+  // once answered (and the answer is shown), the Vietnamese page adds the item's Latin name as its own
+  // labelled line, to learn with the name (person, 2026-12-17); the English page has none
+  const latinLine = () => {
+    const name = ! hide && latinOf( view.item );
+    if ( ! name || after.querySelector( '.rv-latin' ) ) return;
+    const p = el( 'p', 'rv-latin latin-line', t( 'latin_name' ) + ': ' );
+    const i = el( 'i', null, name );
+    i.lang = 'la';
+    p.append( i );
+    after.append( p );
+  };
+  const finish = () => { latinLine(); nextAt = performance.now(); next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
   // in the exam a pick shows only which one she chose
   const marked = ( list, v, key ) => {
     for ( const x of list.children ) {

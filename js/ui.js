@@ -1,6 +1,6 @@
 // DOM helpers: name card, speed panel, toasts (the parts tree is in tree.js).
 import { t, nameOf, getLang, fill } from './i18n.js';
-import { renderAka } from './content.js';
+import { renderAka, renderLatin } from './content.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
@@ -80,6 +80,7 @@ export function renderCard( manifest, part, side = part?.side ) {
   $( 'card-name' ).textContent = nameOf( part );
   // one language only: the line under the name holds the page language's own other names ("còn gọi: …" / "also called: …")
   renderAka( $( 'card-alt' ), part.id, t( 'aka' ) );
+  renderLatin( $( 'card-latin' ), part.id );
   const facts = [];
   facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
   const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );
