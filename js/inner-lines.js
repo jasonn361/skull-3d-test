@@ -340,7 +340,6 @@ export class InnerLines {
     const edges = geom.instanceCount;
     this.facts[ job.level ] = { edges, ms: Math.round( job.ms + performance.now() - t1 ), bytes: edges * BYTES_PER_EDGE };
     if ( job.level === v.level ) v.requestRender();
-    v._motionRelines?.(); // (found on resting shapes during a motion: bent with the muscles at once)
     this._schedule( 0 );
   }
 
@@ -437,7 +436,10 @@ export class InnerLines {
     }
     // baked lines laid before the search trees were there: laid again (the old ones stay meanwhile)
     if ( L.raw && this._treesIn( v.level ) ) this._schedule( 0 );
-    this.mesh.geometry = L.geom;
+    if ( this.mesh.geometry !== L.geom ) {
+      this.mesh.geometry = L.geom;
+      v._motionRelines?.(); // (lines found on resting shapes during a motion: bent with the muscles once on screen)
+    }
     const u = this.material.uniforms;
     let any = false;
     for ( const [ id, p ] of v.parts ) {
