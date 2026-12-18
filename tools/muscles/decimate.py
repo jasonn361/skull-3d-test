@@ -9,11 +9,11 @@ import numpy as np
 import bpy, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
+from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
-WORK = args[0] if args else '/tmp/muscles_build'
-BUDGET = {'full': 68000, 'medium': 34000, 'low': 13600}
-MIN = {'full': 420, 'medium': 260, 'low': 150}
+WORK = args[0] if args else WORK_DEFAULT
+BUDGET, MIN = _BUDGET, _MIN   # (config.py: per layer and region)
 LEVELS = ['full', 'medium', 'low']
 raw = np.load(os.path.join(WORK, 'raw.npz'))
 
@@ -114,6 +114,9 @@ for level in LEVELS:
     for pid, tg in zip(ids, target):
         v, f = src[pid][0], src[pid][1]
         vv, ff = decimate(v, f, int(tg))
+        used = np.unique(ff)                   # (a part kept whole can still hold loose vertices of its source)
+        if len(used) != len(vv):
+            remap = np.full(len(vv), -1, np.int64); remap[used] = np.arange(len(used)); vv, ff = vv[used], remap[ff]
         if signed_volume(vv, ff) < 0: ff = ff[:, ::-1].copy()
         out[pid + '__v'] = vv.astype(np.float32); out[pid + '__f'] = ff.astype(np.int32)
         report['parts'][pid][level] = {'target': int(tg), 'triangles': int(len(ff)), 'vertices': int(len(vv))}
