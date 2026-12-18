@@ -835,7 +835,6 @@ html.no3d #section-list { display: none; }
 .motion-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 14px; }
 .motion-key { display: inline-flex; align-items: center; gap: 6px; }
 .motion-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.motion-arrows { font-weight: 700; letter-spacing: -1px; }
 
 /* the layer toggles in the view (person, 2026-12-17: one tap turns a layer on or off; only they hide a layer) */
 #layer-bar { position: absolute; z-index: 13; top: calc(var(--safe-t) + 74px); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; }
