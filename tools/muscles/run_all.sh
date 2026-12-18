@@ -4,7 +4,8 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-/tmp/bvenv/bin/python}
 BLEND=${1:-/tmp/za/Z-Anatomy/Startup.blend}
-WORK=${2:-/tmp/muscles_build}
+[ "$LAYER" = ligament ] && DEF=/tmp/ligaments_build || DEF=/tmp/muscles_build
+WORK=${2:-$DEF}
 PREV=${3:-/mnt/project-files/muscles/previews/}
 [ -f "$WORK/raw.npz" ] && [ -z "$FORCE_EXTRACT" ] || "$PY" -I "$HERE/extract.py" "$BLEND" "$WORK"
 "$PY" -I "$HERE/decimate.py" "$WORK"

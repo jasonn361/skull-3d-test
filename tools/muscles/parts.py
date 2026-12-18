@@ -55,3 +55,9 @@ PARTS = [
     ('muscle.dorsal_interossei_r', ['Dorsal interossei muscles of foot.r']),
     ('muscle.plantar_interossei_r', ['Plantar interossei muscles.r']),
 ]
+
+# (2026-12-18) the same steps build the leg's ligaments and joint capsules: LAYER=ligament (tools/ligaments/parts.py)
+import os as _os, sys as _sys
+if _os.environ.get('LAYER') == 'ligament':
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'ligaments'))
+    from lig_parts import PARTS  # noqa: F811

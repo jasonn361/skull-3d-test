@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
-WORK = args[0] if len(args) > 0 else '/tmp/muscles_build'
+WORK = args[0] if len(args) > 0 else ('/tmp/ligaments_build' if os.environ.get('LAYER') == 'ligament' else '/tmp/muscles_build')
 ROOT = args[1] if len(args) > 1 else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 LEVELS = ['low', 'medium', 'full']
 NRAYS, REACH_FINE, REACH_COLOR, EPS = 64, 0.010, 0.040, 0.0003

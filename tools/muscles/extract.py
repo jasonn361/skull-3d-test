@@ -10,7 +10,7 @@ from parts import PARTS
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 BLEND = args[0] if len(args) > 0 else '/tmp/za/Z-Anatomy/Startup.blend'
-WORK = args[1] if len(args) > 1 else '/tmp/muscles_build'
+WORK = args[1] if len(args) > 1 else ('/tmp/ligaments_build' if os.environ.get('LAYER') == 'ligament' else '/tmp/muscles_build')
 os.makedirs(WORK, exist_ok=True)
 
 bpy.ops.wm.open_mainfile(filepath=BLEND)

@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "pack": "lower_limb_ligaments",
+ "about": "Ligaments the lower limb data does not name (tools/ligaments/build_content.py).",
+ "entities": [
+  {
+   "id": "lig.hip_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp hông",
+    "en": "articular capsule of the hip joint",
+    "vi_alt": [
+     "bao khớp háng"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.pubofemoral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng mu đùi",
+    "en": "pubofemoral ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.ischiofemoral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngồi đùi",
+    "en": "ischiofemoral ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.zona_orbicularis",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng vòng",
+    "en": "zona orbicularis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.knee_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp gối",
+    "en": "articular capsule of the knee joint"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.transverse_knee",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngang gối",
+    "en": "transverse ligament of the knee",
+    "vi_alt": [
+     "dây chằng ngang khớp gối"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.oblique_popliteal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng khoeo chéo",
+    "en": "oblique popliteal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.arcuate_popliteal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng khoeo cung",
+    "en": "arcuate popliteal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.superior_tibiofibular_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp chày mác trên",
+    "en": "articular capsule of the superior tibiofibular joint"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.anterior_fibular_head",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chỏm mác trước",
+    "en": "anterior ligament of the fibular head"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.posterior_fibular_head",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chỏm mác sau",
+    "en": "posterior ligament of the fibular head"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.anterior_tibiofibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chày mác trước",
+    "en": "anterior tibiofibular ligament",
+    "vi_alt": [
+     "dây chằng chày mác dưới trước"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.posterior_tibiofibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chày mác sau",
+    "en": "posterior tibiofibular ligament",
+    "vi_alt": [
+     "dây chằng chày mác dưới sau"
+    ]
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

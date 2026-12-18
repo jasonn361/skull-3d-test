@@ -7,6 +7,8 @@ from parts import PARTS
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 ROOT = args[0] if args else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 ids = [p for p, _ in PARTS]; fail = []
+LIG = os.environ.get('LAYER') == 'ligament'
+DIR, STEM, MAT = ('lower_limb_ligaments', 'ligaments', 'ligament') if LIG else ('lower_limb_muscles', 'muscles', 'muscle')
 
 
 def sense(v, f, n):
@@ -33,13 +35,13 @@ bv = np.concatenate([np.asarray(g.vertices) for _, g in b])
 s = [sense(np.asarray(g.vertices, float), np.asarray(g.faces), np.asarray(g.vertex_normals)) for n, g in b if n in ('femur_r', 'tibia_r')]
 print('bones: bbox', bv.min(0).round(4).tolist(), bv.max(0).round(4).tolist(), '| femur, tibia (volume, away, normal agreement):', np.round(s, 4).tolist())
 for level in ('low', 'medium', 'full'):
-    path = os.path.join(ROOT, f'models/lower_limb_muscles/muscles_{level}.glb')
+    path = os.path.join(ROOT, f'models/{DIR}/{STEM}_{level}.glb')
     gj = json.loads(open(path, 'rb').read()[20:20 + int.from_bytes(open(path, 'rb').read()[12:16], 'little')])
     parts = load(path); names = [n for n, _ in parts]
     if sorted(names) != sorted(ids) or [nd['name'] for nd in gj['nodes']] != ids: fail.append(f'{level}: part ids/order differ')
     if any(k in nd for nd in gj['nodes'] for k in ('matrix', 'translation', 'rotation', 'scale')): fail.append(f'{level}: node transform')
     if [nd.get('extras', {}).get('part_id') for nd in gj['nodes']] != ids: fail.append(f'{level}: extras.part_id')
-    if gj.get('extensionsUsed') or [m['name'] for m in gj['materials']] != ['muscle']: fail.append(f'{level}: extensions/material')
+    if gj.get('extensionsUsed') or [m['name'] for m in gj['materials']] != [MAT]: fail.append(f'{level}: extensions/material')
     modes = {p.get('mode', 4) for m in gj['meshes'] for p in m['primitives']}
     tris = verts = 0; mv = []; open_e = nonman = incons = inward = degen = 0; minvol = 1e9; aux_x = []; minaway = 9; minagree = 9
     for name, g in parts:
@@ -62,7 +64,7 @@ for level in ('low', 'medium', 'full'):
     print(f'{level}: parts {len(parts)} triangles {tris} vertices {verts} bytes {os.path.getsize(path)} modes {modes} | bbox {mv.min(0).round(4).tolist()} {mv.max(0).round(4).tolist()}'
           f' | open edges {open_e} non-manifold edges {nonman} same-direction edge pairs {incons} zero-area tris {degen} inward parts {inward}'
           f' | min volume {minvol * 1e6:.2f} cm3, min away {minaway:.2f}, min normal agreement {minagree:.2f} | aux mean {aux_x.mean(0).round(3).tolist()}')
-man = json.load(open(os.path.join(ROOT, 'models/lower_limb_muscles/build_report.json')))
+man = json.load(open(os.path.join(ROOT, f'models/{DIR}/build_report.json')))
 if [p['id'] for p in man['parts']] != ids or any(set(p['triangles']) != {'low', 'medium', 'full'} for p in man['parts']): fail.append('manifest parts')
 print('FAIL' if fail else 'OK', *fail, sep='\n  ' if fail else ' ')
 sys.exit(1 if fail else 0)

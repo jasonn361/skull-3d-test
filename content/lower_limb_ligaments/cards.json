@@ -1,0 +1,781 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "lig.hip_capsule",
+   "type": "ligament",
+   "names": {
+    "vi": "bao khớp hông",
+    "vi_alt": [
+     "bao khớp háng"
+    ],
+    "en": "articular capsule of the hip joint",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.iliofemoral",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chậu đùi",
+    "vi_alt": [],
+    "en": "iliofemoral ligament",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Dây chằng chậu đùi của khớp hông cũng bám vào gai chậu trước dưới.",
+      "en": "The iliofemoral ligament of the hip joint also attaches to the anterior inferior iliac spine.",
+      "facts_in_text": [
+       "f.hip_bone.anterior_inferior_iliac_spine.iliofemoral"
+      ]
+     },
+     {
+      "vi": "Dây chằng chậu đùi, dây chằng khỏe nhất của khớp hông, bám vào đường gian mấu.",
+      "en": "The iliofemoral ligament, the strongest ligament of the hip joint, attaches to the intertrochanteric line.",
+      "facts_in_text": [
+       "f.femur.intertrochanteric_line.iliofemoral_ligament"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.pubofemoral",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng mu đùi",
+    "vi_alt": [],
+    "en": "pubofemoral ligament",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.ischiofemoral",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng ngồi đùi",
+    "vi_alt": [],
+    "en": "ischiofemoral ligament",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.zona_orbicularis",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng vòng",
+    "vi_alt": [],
+    "en": "zona orbicularis",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.acetabular_labrum",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn viền ổ cối",
+    "vi_alt": [],
+    "en": "acetabular labrum",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Sụn viền ổ cối bám quanh viền này và làm ổ cối sâu thêm.",
+      "en": "The acetabular labrum attaches around this rim and makes the socket deeper.",
+      "facts_in_text": [
+       "f.hip_bone.acetabular_margin.labrum"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.transverse_acetabular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng ngang ổ cối",
+    "vi_alt": [],
+    "en": "transverse acetabular ligament",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Dây chằng ngang ổ cối bắc qua khuyết ổ cối, biến nó thành một lỗ cho mạch máu và thần kinh vào khớp.",
+      "en": "The transverse acetabular ligament bridges the acetabular notch, leaving a hole through which vessels and nerves enter the joint.",
+      "facts_in_text": [
+       "f.hip_bone.acetabular_notch.transverse"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.head_of_femur",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chỏm đùi",
+    "vi_alt": [
+     "dây chằng tròn"
+    ],
+    "en": "ligament of the head of the femur",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng chỏm đùi bám vào hõm chỏm đùi.",
+      "en": "The ligament of the head of the femur attaches in the fovea.",
+      "facts_in_text": [
+       "f.femur.fovea.ligament"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.knee_capsule",
+   "type": "ligament",
+   "names": {
+    "vi": "bao khớp gối",
+    "vi_alt": [],
+    "en": "articular capsule of the knee joint",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.tibial_collateral",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng bên chày",
+    "vi_alt": [],
+    "en": "tibial collateral ligament",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng bên chày bám vào mỏm trên lồi cầu trong.",
+      "en": "The tibial collateral ligament attaches to the medial epicondyle.",
+      "facts_in_text": [
+       "f.femur.medial_epicondyle.tcl"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Dây chằng bên chày bám vào lồi cầu trong xương chày.",
+      "en": "The tibial collateral ligament attaches to the medial condyle of the tibia.",
+      "facts_in_text": [
+       "f.tibia.medial_condyle.tibial_collateral"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.fibular_collateral",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng bên mác",
+    "vi_alt": [],
+    "en": "fibular collateral ligament",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng bên mác bám vào mỏm trên lồi cầu ngoài.",
+      "en": "The fibular collateral ligament attaches to the lateral epicondyle.",
+      "facts_in_text": [
+       "f.femur.lateral_epicondyle.fcl"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Dây chằng bên mác của khớp gối bám vào chỏm mác.",
+      "en": "The fibular collateral ligament of the knee attaches to the head of the fibula.",
+      "facts_in_text": [
+       "f.fibula.head.fcl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.anterior_cruciate",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chéo trước",
+    "vi_alt": [
+     "dây chằng bắt chéo trước"
+    ],
+    "en": "anterior cruciate ligament",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng chéo trước bám vào vách ngoài của hố, tức mặt trong lồi cầu ngoài.",
+      "en": "The anterior cruciate ligament attaches to the outer wall of the fossa, the inner side of the lateral condyle.",
+      "facts_in_text": [
+       "f.femur.intercondylar_fossa.acl"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Dây chằng chéo trước bám vào diện gian lồi cầu trước.",
+      "en": "The anterior cruciate ligament attaches to the anterior intercondylar area.",
+      "facts_in_text": [
+       "f.tibia.anterior_intercondylar_area.acl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.posterior_cruciate",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chéo sau",
+    "vi_alt": [
+     "dây chằng bắt chéo sau"
+    ],
+    "en": "posterior cruciate ligament",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng chéo sau bám vào vách trong của hố, tức mặt ngoài lồi cầu trong.",
+      "en": "The posterior cruciate ligament attaches to the inner wall of the fossa, the outer side of the medial condyle.",
+      "facts_in_text": [
+       "f.femur.intercondylar_fossa.pcl"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Dây chằng chéo sau bám vào diện gian lồi cầu sau.",
+      "en": "The posterior cruciate ligament attaches to the posterior intercondylar area.",
+      "facts_in_text": [
+       "f.tibia.posterior_intercondylar_area.pcl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.medial_meniscus",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn chêm trong",
+    "vi_alt": [],
+    "en": "medial meniscus",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Sừng trước của cả hai sụn chêm cũng bám vào diện gian lồi cầu trước.",
+      "en": "The anterior horns of both menisci also attach to the anterior intercondylar area.",
+      "facts_in_text": [
+       "f.tibia.anterior_intercondylar_area.horns"
+      ]
+     },
+     {
+      "vi": "Sừng sau của cả hai sụn chêm cũng bám vào diện gian lồi cầu sau.",
+      "en": "The posterior horns of both menisci also attach to the posterior intercondylar area.",
+      "facts_in_text": [
+       "f.tibia.posterior_intercondylar_area.horns"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.lateral_meniscus",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn chêm ngoài",
+    "vi_alt": [],
+    "en": "lateral meniscus",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Sừng trước của cả hai sụn chêm cũng bám vào diện gian lồi cầu trước.",
+      "en": "The anterior horns of both menisci also attach to the anterior intercondylar area.",
+      "facts_in_text": [
+       "f.tibia.anterior_intercondylar_area.horns"
+      ]
+     },
+     {
+      "vi": "Sừng sau của cả hai sụn chêm cũng bám vào diện gian lồi cầu sau.",
+      "en": "The posterior horns of both menisci also attach to the posterior intercondylar area.",
+      "facts_in_text": [
+       "f.tibia.posterior_intercondylar_area.horns"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.transverse_knee",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng ngang gối",
+    "vi_alt": [
+     "dây chằng ngang khớp gối"
+    ],
+    "en": "transverse ligament of the knee",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.oblique_popliteal",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng khoeo chéo",
+    "vi_alt": [],
+    "en": "oblique popliteal ligament",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.arcuate_popliteal",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng khoeo cung",
+    "vi_alt": [],
+    "en": "arcuate popliteal ligament",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.superior_tibiofibular_capsule",
+   "type": "ligament",
+   "names": {
+    "vi": "bao khớp chày mác trên",
+    "vi_alt": [],
+    "en": "articular capsule of the superior tibiofibular joint",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.anterior_fibular_head",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chỏm mác trước",
+    "vi_alt": [],
+    "en": "anterior ligament of the fibular head",
+    "vi_draft": true
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.posterior_fibular_head",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chỏm mác sau",
+    "vi_alt": [],
+    "en": "posterior ligament of the fibular head",
+    "vi_draft": true
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.interosseous_membrane_leg",
+   "type": "ligament",
+   "names": {
+    "vi": "màng gian cốt cẳng chân",
+    "vi_alt": [],
+    "en": "interosseous membrane of the leg",
+    "vi_draft": false
+   },
+   "home": "leg",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Màng gian cốt bám vào bờ gian cốt, nối xương chày với xương mác.",
+      "en": "The interosseous membrane attaches to this border and binds the tibia to the fibula.",
+      "facts_in_text": [
+       "f.tibia.interosseous_border.membrane"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Màng gian cốt cẳng chân bám vào bờ gian cốt và nối xương mác với xương chày.",
+      "en": "The interosseous membrane of the leg attaches to the interosseous border and ties the fibula to the tibia.",
+      "facts_in_text": [
+       "f.fibula.interosseous_crest.membrane"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.anterior_tibiofibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chày mác trước",
+    "vi_alt": [
+     "dây chằng chày mác dưới trước"
+    ],
+    "en": "anterior tibiofibular ligament",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.posterior_tibiofibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chày mác sau",
+    "vi_alt": [
+     "dây chằng chày mác dưới sau"
+    ],
+    "en": "posterior tibiofibular ligament",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.deltoid",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng delta",
+    "vi_alt": [
+     "dây chằng bên trong cổ chân"
+    ],
+    "en": "deltoid (medial) ligament of the ankle",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Dây chằng delta (dây chằng bên trong cổ chân) bám vào mắt cá trong và xòe ra như cái quạt.",
+      "en": "The deltoid (medial) ligament of the ankle attaches to the medial malleolus and fans out.",
+      "facts_in_text": [
+       "f.tibia.medial_malleolus.deltoid"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.anterior_talofibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng sên mác trước",
+    "vi_alt": [
+     "dây chằng mác sên trước"
+    ],
+    "en": "anterior talofibular ligament",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dây chằng sên mác trước đi từ mắt cá ngoài tới xương sên.",
+      "en": "The anterior talofibular ligament runs from the lateral malleolus to the talus.",
+      "facts_in_text": [
+       "f.fibula.lateral_malleolus.atfl"
+      ]
+     },
+     {
+      "vi": "Khi lật cổ chân vào trong, dây chằng sên mác trước là dây chằng hay bị tổn thương.",
+      "en": "When the ankle rolls inwards, the anterior talofibular ligament is often the one that gets hurt.",
+      "facts_in_text": [
+       "f.fibula.lateral_malleolus.sprain"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.calcaneofibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng gót mác",
+    "vi_alt": [],
+    "en": "calcaneofibular ligament",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Dây chằng gót mác đi từ đỉnh mắt cá ngoài xuống xương gót.",
+      "en": "The calcaneofibular ligament runs from the tip of the lateral malleolus down to the calcaneus.",
+      "facts_in_text": [
+       "f.fibula.lateral_malleolus.cfl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.posterior_talofibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng sên mác sau",
+    "vi_alt": [
+     "dây chằng mác sên sau"
+    ],
+    "en": "posterior talofibular ligament",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Dây chằng sên mác sau bám vào hố mắt cá ngoài.",
+      "en": "The posterior talofibular ligament attaches in the malleolar fossa.",
+      "facts_in_text": [
+       "f.fibula.malleolar_fossa.ptfl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lig.interosseous_talocalcaneal",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng sên gót gian cốt",
+    "vi_alt": [],
+    "en": "interosseous talocalcaneal ligament",
+    "vi_draft": false
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": [
+     {
+      "vi": "Trong xoang cổ chân có dây chằng sên gót gian cốt.",
+      "en": "The tarsal sinus holds the interosseous talocalcaneal ligament.",
+      "facts_in_text": [
+       "f.calcaneus.tarsal_sinus.ligament"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "l_hip_joint",
+   "type": "group",
+   "names": {
+    "vi": "Khớp hông",
+    "vi_alt": [],
+    "en": "Hip joint",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "l_knee_joint",
+   "type": "group",
+   "names": {
+    "vi": "Khớp gối",
+    "vi_alt": [],
+    "en": "Knee joint",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "l_superior_tibiofibular",
+   "type": "group",
+   "names": {
+    "vi": "Khớp chày mác trên",
+    "vi_alt": [],
+    "en": "Superior tibiofibular joint",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "l_inferior_tibiofibular",
+   "type": "group",
+   "names": {
+    "vi": "Khớp chày mác dưới",
+    "vi_alt": [],
+    "en": "Inferior tibiofibular joint",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "l_ankle_joint",
+   "type": "group",
+   "names": {
+    "vi": "Khớp cổ chân",
+    "vi_alt": [],
+    "en": "Ankle joint",
+    "vi_draft": false
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "l_foot_joints",
+   "type": "group",
+   "names": {
+    "vi": "Các khớp bàn chân",
+    "vi_alt": [],
+    "en": "Joints of the foot",
+    "vi_draft": false
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  }
+ ]
+}
