@@ -7,7 +7,9 @@
 // Data: content/<pack>/motions.json (tools/muscles/build_motions.py):
 //   joints:   { id: { pivot: [x,y,z], axis, along (towards the moving side), band, order (0: furthest out) } }
 //   motions:  { id: { joint, axis, from, to (degrees about the axis: the muscle at rest length, fully
-//               shortened), moving: [bones that turn whole], opposite: motion id, name: { vi, en } } }
+//               shortened), moving: [bones that turn whole; else the joint's own list], opposite: motion id,
+//               pivot (its own, else the joint's), slide: [x,y,z] (no turn: from/to are shares of this way),
+//               name: { vi, en } } }
 //   muscles:  { muscle part id: [ motion ids ] }
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
 import * as THREE from 'three';
@@ -60,8 +62,12 @@ export class MuscleMotion {
 
   _turn( m, t ) {
     const j = this.data.joints[ m.joint ];
-    const p = new THREE.Vector3( ...j.pivot ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
-    const deg = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    // (a motion may turn about its own point: the jaw opens about the line through its two foramina)
+    const p = new THREE.Vector3( ...( m.pivot || j.pivot ) ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
+    const at = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    // a slide (the jaw pushed forward): no turn, the share `at` (0..1) of the way m.slide
+    if ( m.slide ) return new THREE.Matrix4().makeTranslation( m.slide[ 0 ] * at, m.slide[ 1 ] * at, m.slide[ 2 ] * at );
+    const deg = at;
     const R = new THREE.Matrix4().makeRotationAxis( axis, THREE.MathUtils.degToRad( deg ) );
     return new THREE.Matrix4().makeTranslation( p.x, p.y, p.z ).multiply( R ).multiply( new THREE.Matrix4().makeTranslation( - p.x, - p.y, - p.z ) );
   }
@@ -86,7 +92,7 @@ export class MuscleMotion {
       const j = this.data.joints[ m.joint ];
       const M = this._turn( m, t );
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
-      for ( const id of m.moving || [] ) if ( this.v.parts.has( id ) ) whole( id );
+      for ( const id of m.moving || j.moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
       for ( const [ id, part ] of this.v.parts ) {
         if ( part.def.layer !== 'muscle' ) continue;
         const { lo, hi } = this._span( part, j );

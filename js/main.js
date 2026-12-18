@@ -310,6 +310,8 @@ async function start() {
   viewer.setOutlines( state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
   if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
+  // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
+  import( './joint_motion.js' ).then( ( m ) => { app.joints = m.mountJointMotion( viewer, app ); } ).catch( ( e ) => console.warn( 'joints not loaded:', e.message ) );
   viewer.on( 'select', onSelect );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout

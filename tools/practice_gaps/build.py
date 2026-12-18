@@ -155,13 +155,80 @@ for region in ('thorax', 'upper_limb', 'lower_limb', 'vertebral_column'):
     make0 = PLAN[region]
     PLAN[region] = (lambda m, reg: lambda cards: m(cards) + landmark_choices(reg, cards, load(reg)[0]['questions'] + m(cards)))(make0, region)
 
+# Joint cards (2026-12-18; the rule: a joint card has the same practice as a bone's landmark). For every joint card
+# that is painted on the model: "tap it", "which joint is highlighted" and "name it" (the choices: other joints of the
+# region), "which bone does it join" (the choices: bones of the region outside the joint; only where the joint has two
+# bones), and "what kind of joint" where content/joints.json gives every joint of the card one of the kinds
+# the textbooks name alike (hinge, pivot, saddle, ball-and-socket, ellipsoid). Only ids that are missing are added.
+KIND_ASKED = ('hinge', 'pivot', 'saddle', 'spheroid', 'ellipsoid')
+KIND_NOT = ('joint.knee', 'joint.subtalar', 'joint.temporomandibular')   # (the books name their kind in different ways)
+def cap(t): return t[:1].upper() + t[1:]
+
+def joint_qs(region, cards, only_new=False, questions=()):
+    pins = json.load(open(os.path.join(ROOT, 'models', region, 'landmarks.json'), encoding='utf-8'))['landmarks']
+    J = json.load(open(os.path.join(ROOT, 'content', 'joints.json'), encoding='utf-8'))['joints']
+    asked = {q['item'] for q in questions}
+    bones_of = {}
+    for p in pins:
+        cid = p.get('card')
+        if cid and cid.startswith('joint.') and cid in cards and cards[cid].get('type') == 'landmark':
+            b = re.sub(r'_[rl]$', '', p['part'])
+            if b not in bones_of.setdefault(cid, []): bones_of[cid].append(b)
+    joints = [c for c in bones_of if not (only_new and c in asked)]
+    every = list(bones_of)
+    all_bones = [c['id'] for c in cards.values() if c['type'] == 'bone' and not c['id'].startswith('tooth')]   # (teeth are not bones)
+    out = []
+    for i in joints:
+        c = cards[i]; d = 'core' if c.get('depth') == 'core' else 'all'
+        r = random.Random(int(hashlib.md5(('joint:' + i).encode()).hexdigest()[:8], 16))
+        own = fold(c['names']['vi'])
+        pool = [o for o in every if o != i and fold(cards[o]['names']['vi']) != own]
+        same = [o for o in pool if (cards[o].get('depth') == 'core') == (d == 'core')]; other = [o for o in pool if o not in same]
+        r.shuffle(same); r.shuffle(other)
+        pick = (same + other)[:3]
+        out.append({'item': i, 'depth': d, 'id': 'point_it.identity:' + i, 'kind': 'point_it', 'template': 'identity', 'facts': []})
+        if len(pick) >= 2:
+            opts = [i] + pick
+            out.append({'item': i, 'depth': d, 'id': 'mcq.identity:' + i, 'kind': 'mcq', 'template': 'identity', 'facts': [],
+                        'prompt': {'vi': 'Vùng được tô sáng là khớp nào?', 'en': 'Which joint is in the highlighted area?'}, 'options': opts})
+            out.append({'item': i, 'depth': d, 'id': 'name_it.identity:' + i, 'kind': 'name_it', 'template': 'identity', 'facts': [], 'options': opts,
+                        'accept_text': [c['names']['vi'], c['names']['en']]})
+        bones = [b for b in bones_of[i] if b in cards and cards[b]['type'] == 'bone']
+        outside = [b for b in all_bones if b not in bones_of[i]]
+        plural = ' joints' in c['names']['en']
+        if len(bones) == 2 and len(bones_of[i]) == 2 and len(outside) >= 3 and i != 'joint.dentoalveolar':   # (a tooth socket holds a tooth, not a bone)
+            a, b = bones[0], bones[1]
+            wrong = r.sample(outside, 3)
+            out.append({'item': i, 'depth': d, 'id': f'mcq.articulation:{i}:{a}', 'kind': 'mcq', 'template': 'articulation', 'facts': [],
+                        'prompt': {'vi': f"{cap(c['names']['vi'])} nối {cards[a]['names']['vi']} với xương nào sau đây?",
+                                   'en': f"The {c['names']['en']} {'join' if plural else 'joins'} the {cards[a]['names']['en']} to which of these bones?"},
+                        'options': [b] + wrong, 'answer': b})
+        # (the joints whose own card this is; a card a joint only shares, as the lateral atlanto-axial joints', is not asked)
+        kinds = {(j.get('kind'), j.get('mobility')) for j in J.values() if j.get('card') == i}
+        if len(kinds) == 1 and i not in KIND_NOT:
+            k, mob = next(iter(kinds))
+            if k in KIND_ASKED and mob == 'free':
+                names = {j['kind']: j['kind_name'] for j in J.values() if j.get('kind') in KIND_ASKED and j.get('kind_name')}
+                wrong = r.sample([x for x in KIND_ASKED if x != k and x in names], 3)
+                opts = ['kind.' + x for x in [k] + wrong]
+                out.append({'item': i, 'depth': d, 'id': f'mcq.articulation:{i}:kind', 'kind': 'mcq', 'template': 'articulation', 'facts': [],
+                            'prompt': {'vi': f"{cap(c['names']['vi'])} thuộc loại khớp nào?", 'en': f"What kind of joint {'are' if plural else 'is'} the {c['names']['en']}?"},
+                            'options': opts, 'option_names': {'kind.' + x: {'vi': cap(names[x]['vi']), 'en': cap(names[x]['en'])} for x in [k] + wrong},
+                            'answer': 'kind.' + k})
+    return out
+
+for region in ('thorax', 'upper_limb', 'lower_limb', 'vertebral_column', 'pelvis'):
+    PLAN[region] = (lambda m, reg: lambda cards: m(cards) + joint_qs(reg, cards))(PLAN[region], region)
+# (the skull's own tool asks its sutures; here only the skull's joint cards that have no question yet)
+PLAN['skull'] = lambda cards: joint_qs('skull', cards, only_new=True, questions=load('skull')[0]['questions'])
+
 for region, make in PLAN.items():
     data, cards = load(region)
     have = {q['id'] for q in data['questions']}
     added = 0
     for q in make(cards):
         assert q['item'] in cards, (region, q['item'])
-        for o in q.get('options', []): assert o in cards, (region, q['id'], o)
+        for o in q.get('options', []): assert o in cards or o in q.get('option_names', {}), (region, q['id'], o)
         if q['id'] in have: continue
         data['questions'].append(q); have.add(q['id']); added += 1
     with open(path(region, 'questions.json'), 'w', encoding='utf-8') as fh:
