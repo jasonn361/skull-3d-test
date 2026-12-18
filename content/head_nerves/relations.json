@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "pack": "head_nerves",
+ "about": "muscle -> nerve (innervated_by) and nerve -> nerve (branch_of); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.nerve.ophthalmic.branch_of.nerve.trigeminal",
+   "type": "branch_of",
+   "a": "nerve.ophthalmic",
+   "b": "nerve.trigeminal",
+   "depth": "core",
+   "fact": "f.head_nerves.ophthalmic.origin"
+  },
+  {
+   "id": "r.nerve.maxillary.branch_of.nerve.trigeminal",
+   "type": "branch_of",
+   "a": "nerve.maxillary",
+   "b": "nerve.trigeminal",
+   "depth": "core",
+   "fact": "f.head_nerves.maxillary.origin"
+  },
+  {
+   "id": "r.nerve.mandibular.branch_of.nerve.trigeminal",
+   "type": "branch_of",
+   "a": "nerve.mandibular",
+   "b": "nerve.trigeminal",
+   "depth": "core",
+   "fact": "f.head_nerves.mandibular.origin"
+  },
+  {
+   "id": "r.nerve.olfactory.passes_through.ethmoid_bone.cribriform_plate",
+   "type": "passes_through",
+   "a": "nerve.olfactory",
+   "b": "ethmoid_bone.cribriform_plate",
+   "depth": "core",
+   "fact": "f.ethmoid_bone.cribriform_plate.lm_where"
+  },
+  {
+   "id": "r.nerve.optic.passes_through.sphenoid_bone.optic_canal",
+   "type": "passes_through",
+   "a": "nerve.optic",
+   "b": "sphenoid_bone.optic_canal",
+   "depth": "core",
+   "fact": "f.sphenoid_bone.optic_canal.lm_contents"
+  },
+  {
+   "id": "r.nerve.oculomotor.passes_through.sphenoid_bone.superior_orbital_fissure",
+   "type": "passes_through",
+   "a": "nerve.oculomotor",
+   "b": "sphenoid_bone.superior_orbital_fissure",
+   "depth": "core",
+   "fact": "f.sphenoid_bone.superior_orbital_fissure.lm_contents"
+  },
+  {
+   "id": "r.nerve.trochlear.passes_through.sphenoid_bone.superior_orbital_fissure",
+   "type": "passes_through",
+   "a": "nerve.trochlear",
+   "b": "sphenoid_bone.superior_orbital_fissure",
+   "depth": "core",
+   "fact": "f.sphenoid_bone.superior_orbital_fissure.lm_contents"
+  },
+  {
+   "id": "r.nerve.ophthalmic.passes_through.sphenoid_bone.superior_orbital_fissure",
+   "type": "passes_through",
+   "a": "nerve.ophthalmic",
+   "b": "sphenoid_bone.superior_orbital_fissure",
+   "depth": "core",
+   "fact": "f.sphenoid_bone.superior_orbital_fissure.lm_contents"
+  },
+  {
+   "id": "r.nerve.abducens.passes_through.sphenoid_bone.superior_orbital_fissure",
+   "type": "passes_through",
+   "a": "nerve.abducens",
+   "b": "sphenoid_bone.superior_orbital_fissure",
+   "depth": "core",
+   "fact": "f.sphenoid_bone.superior_orbital_fissure.lm_contents"
+  },
+  {
+   "id": "r.nerve.maxillary.passes_through.sphenoid_bone.foramen_rotundum",
+   "type": "passes_through",
+   "a": "nerve.maxillary",
+   "b": "sphenoid_bone.foramen_rotundum",
+   "depth": "core",
+   "fact": "f.sphenoid_bone.foramen_rotundum.lm_contents"
+  },
+  {
+   "id": "r.nerve.maxillary.passes_through.maxilla.infraorbital_foramen",
+   "type": "passes_through",
+   "a": "nerve.maxillary",
+   "b": "maxilla.infraorbital_foramen",
+   "depth": "core",
+   "fact": "f.maxilla.infraorbital_foramen"
+  },
+  {
+   "id": "r.nerve.mandibular.passes_through.sphenoid_bone.foramen_ovale",
+   "type": "passes_through",
+   "a": "nerve.mandibular",
+   "b": "sphenoid_bone.foramen_ovale",
+   "depth": "core",
+   "fact": "f.sphenoid_bone.foramen_ovale.lm_contents"
+  },
+  {
+   "id": "r.nerve.mandibular.passes_through.mandible.mandibular_foramen",
+   "type": "passes_through",
+   "a": "nerve.mandibular",
+   "b": "mandible.mandibular_foramen",
+   "depth": "core",
+   "fact": "f.mandible.mandibular_foramen.lm_contents"
+  },
+  {
+   "id": "r.nerve.mandibular.passes_through.mandible.mental_foramen",
+   "type": "passes_through",
+   "a": "nerve.mandibular",
+   "b": "mandible.mental_foramen",
+   "depth": "core",
+   "fact": "f.mandible.mental_foramen.lm_contents"
+  },
+  {
+   "id": "r.nerve.facial.passes_through.temporal_bone.internal_acoustic_meatus",
+   "type": "passes_through",
+   "a": "nerve.facial",
+   "b": "temporal_bone.internal_acoustic_meatus",
+   "depth": "core",
+   "fact": "f.temporal_bone.internal_acoustic_meatus.lm_contents"
+  },
+  {
+   "id": "r.nerve.facial.passes_through.temporal_bone.stylomastoid_foramen",
+   "type": "passes_through",
+   "a": "nerve.facial",
+   "b": "temporal_bone.stylomastoid_foramen",
+   "depth": "core",
+   "fact": "f.temporal_bone.stylomastoid_foramen.facial"
+  },
+  {
+   "id": "r.nerve.vestibulocochlear.passes_through.temporal_bone.internal_acoustic_meatus",
+   "type": "passes_through",
+   "a": "nerve.vestibulocochlear",
+   "b": "temporal_bone.internal_acoustic_meatus",
+   "depth": "core",
+   "fact": "f.temporal_bone.internal_acoustic_meatus.lm_contents"
+  },
+  {
+   "id": "r.nerve.glossopharyngeal.passes_through.jugular_foramen",
+   "type": "passes_through",
+   "a": "nerve.glossopharyngeal",
+   "b": "jugular_foramen",
+   "depth": "core",
+   "fact": "f.jugular_foramen.lm_contents"
+  },
+  {
+   "id": "r.nerve.vagus.passes_through.jugular_foramen",
+   "type": "passes_through",
+   "a": "nerve.vagus",
+   "b": "jugular_foramen",
+   "depth": "core",
+   "fact": "f.jugular_foramen.lm_contents"
+  },
+  {
+   "id": "r.nerve.accessory.passes_through.jugular_foramen",
+   "type": "passes_through",
+   "a": "nerve.accessory",
+   "b": "jugular_foramen",
+   "depth": "core",
+   "fact": "f.jugular_foramen.lm_contents"
+  },
+  {
+   "id": "r.nerve.hypoglossal.passes_through.occipital_bone.hypoglossal_canal",
+   "type": "passes_through",
+   "a": "nerve.hypoglossal",
+   "b": "occipital_bone.hypoglossal_canal",
+   "depth": "core",
+   "fact": "f.occipital_bone.hypoglossal_canal.lm_contents"
+  }
+ ],
+ "notes": []
+}

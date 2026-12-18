@@ -1,0 +1,864 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.head_nerves.olfactory.origin",
+   "about": "nerve.olfactory",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh khứu giác bắt đầu ở niêm mạc phần trên ổ mũi và đi lên qua mảnh sàng của xương sàng tới hành khứu.",
+    "en": "The olfactory nerve starts in the mucosa of the upper nasal cavity and passes up through the cribriform plate of the ethmoid bone to the olfactory bulb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.olfactory.function",
+   "about": "nerve.olfactory",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh khứu giác là thần kinh cảm giác của khứu giác (ngửi).",
+    "en": "The olfactory nerve is the sensory nerve of smell."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.optic.origin",
+   "about": "nerve.optic",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh thị giác bắt nguồn từ võng mạc và đi từ ổ mắt vào hộp sọ qua ống thị giác.",
+    "en": "The optic nerve arises from the retina and passes from the orbit into the skull through the optic canal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.optic.function",
+   "about": "nerve.optic",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh thị giác là thần kinh cảm giác của thị giác (nhìn).",
+    "en": "The optic nerve is the sensory nerve of sight."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.oculomotor.origin",
+   "about": "nerve.oculomotor",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh vận nhãn (thần kinh sọ III) ra khỏi sọ qua khe ổ mắt trên.",
+    "en": "The oculomotor nerve (cranial nerve III) leaves the skull through the superior orbital fissure."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.oculomotor.function",
+   "about": "nerve.oculomotor",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh vận nhãn vận động cơ nâng mí trên, cơ thẳng trên, thẳng dưới, thẳng trong và cơ chéo dưới; các sợi tự chủ của nó tới cơ thể mi và cơ thắt đồng tử.",
+    "en": "The oculomotor nerve supplies levator palpebrae superioris and the superior, inferior and medial recti and the inferior oblique; its autonomic fibres reach the ciliary muscle and the sphincter of the pupil."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.trochlear.origin",
+   "about": "nerve.trochlear",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh ròng rọc (thần kinh sọ IV) ra khỏi sọ qua khe ổ mắt trên.",
+    "en": "The trochlear nerve (cranial nerve IV) leaves the skull through the superior orbital fissure."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.trochlear.function",
+   "about": "nerve.trochlear",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh ròng rọc vận động cơ chéo trên.",
+    "en": "The trochlear nerve supplies the superior oblique."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.trigeminal.origin",
+   "about": "nerve.trigeminal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh sinh ba (thần kinh sọ V) đi ra ở mặt trước – bên cầu não, bằng một rễ cảm giác lớn và một rễ vận động nhỏ; rễ cảm giác có hạch sinh ba.",
+    "en": "The trigeminal nerve (cranial nerve V) leaves the side of the pons as a large sensory root and a small motor root; the sensory root carries the trigeminal ganglion."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-trigeminal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.trigeminal.function",
+   "about": "nerve.trigeminal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh sinh ba là thần kinh cảm giác chính của mặt và vận động các cơ nhai.",
+    "en": "The trigeminal nerve is the main sensory nerve of the face and supplies the muscles of mastication."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-trigeminal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.ophthalmic.origin",
+   "about": "nerve.ophthalmic",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh mắt là một nhánh của thần kinh sinh ba, tách từ hạch sinh ba và ra khỏi sọ qua khe ổ mắt trên.",
+    "en": "The ophthalmic nerve is a division of the trigeminal nerve; it leaves the trigeminal ganglion and the skull through the superior orbital fissure."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.ophthalmic.function",
+   "about": "nerve.ophthalmic",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh mắt cảm giác cho nhãn cầu, mí trên, da trán và một phần niêm mạc mũi.",
+    "en": "The ophthalmic nerve carries sensation from the eyeball, the upper eyelid, the skin of the forehead and part of the nasal mucosa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-trigeminal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.maxillary.origin",
+   "about": "nerve.maxillary",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh hàm trên là một nhánh của thần kinh sinh ba, tách từ hạch sinh ba và ra khỏi sọ qua lỗ tròn.",
+    "en": "The maxillary nerve is a division of the trigeminal nerve; it leaves the trigeminal ganglion and the skull through the foramen rotundum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.maxillary.function",
+   "about": "nerve.maxillary",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh hàm trên cảm giác cho răng và lợi hàm trên, mí dưới, má, môi trên, ổ mũi và vòm miệng.",
+    "en": "The maxillary nerve carries sensation from the upper teeth and gums, the lower eyelid, the cheek, the upper lip, the nasal cavity and the palate."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-trigeminal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.mandibular.origin",
+   "about": "nerve.mandibular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh hàm dưới là một nhánh của thần kinh sinh ba, tách từ hạch sinh ba và ra khỏi sọ qua lỗ bầu dục.",
+    "en": "The mandibular nerve is a division of the trigeminal nerve; it leaves the trigeminal ganglion and the skull through the foramen ovale."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.mandibular.function",
+   "about": "nerve.mandibular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh hàm dưới vận động các cơ nhai và cảm giác cho răng và lợi hàm dưới, môi dưới và cằm.",
+    "en": "The mandibular nerve supplies the muscles of mastication and carries sensation from the lower teeth and gums, the lower lip and the chin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-trigeminal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.abducens.origin",
+   "about": "nerve.abducens",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh vận nhãn ngoài (thần kinh sọ VI) ra khỏi sọ qua khe ổ mắt trên.",
+    "en": "The abducens nerve (cranial nerve VI) leaves the skull through the superior orbital fissure."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.abducens.function",
+   "about": "nerve.abducens",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh vận nhãn ngoài vận động cơ thẳng ngoài.",
+    "en": "The abducens nerve supplies the lateral rectus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.origin",
+   "about": "nerve.facial",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh mặt (thần kinh sọ VII) ra khỏi sọ qua lỗ trâm chũm.",
+    "en": "The facial nerve (cranial nerve VII) leaves the skull through the stylomastoid foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.function",
+   "about": "nerve.facial",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh mặt vận động các cơ bám da mặt, cảm giác vị giác cho hai phần ba trước lưỡi và vận động tiết dịch cho tuyến lệ, tuyến dưới hàm và tuyến dưới lưỡi.",
+    "en": "The facial nerve supplies the muscles of facial expression, carries taste from the front two-thirds of the tongue and drives the lacrimal, submandibular and sublingual glands."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.vestibulocochlear.origin",
+   "about": "nerve.vestibulocochlear",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh tiền đình – ốc tai (thần kinh sọ VIII) đi vào ống tai trong; nó không ra khỏi sọ.",
+    "en": "The vestibulocochlear nerve (cranial nerve VIII) runs into the internal acoustic meatus; it does not leave the skull."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.vestibulocochlear.function",
+   "about": "nerve.vestibulocochlear",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh tiền đình – ốc tai là thần kinh cảm giác của thính giác (phần ốc tai) và thăng bằng (phần tiền đình).",
+    "en": "The vestibulocochlear nerve is the sensory nerve of hearing (its cochlear part) and balance (its vestibular part)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.glossopharyngeal.origin",
+   "about": "nerve.glossopharyngeal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh lưỡi – hầu (thần kinh sọ IX) ra khỏi sọ qua lỗ tĩnh mạch cảnh.",
+    "en": "The glossopharyngeal nerve (cranial nerve IX) leaves the skull through the jugular foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.glossopharyngeal.function",
+   "about": "nerve.glossopharyngeal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh lưỡi – hầu vận động cơ trâm – hầu, cảm giác (cả vị giác) cho một phần ba sau lưỡi và hầu, và vận động tiết dịch cho tuyến mang tai.",
+    "en": "The glossopharyngeal nerve supplies stylopharyngeus, carries sensation (taste too) from the back third of the tongue and the pharynx, and drives the parotid gland."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.vagus.origin",
+   "about": "nerve.vagus",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh lang thang (thần kinh sọ X) ra khỏi sọ qua lỗ tĩnh mạch cảnh.",
+    "en": "The vagus nerve (cranial nerve X) leaves the skull through the jugular foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.vagus.function",
+   "about": "nerve.vagus",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh lang thang vận động các cơ của hầu và thanh quản và mang các sợi đối giao cảm tới các tạng ngực và bụng.",
+    "en": "The vagus nerve supplies the muscles of the pharynx and larynx and carries parasympathetic fibres to the organs of the thorax and abdomen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.accessory.origin",
+   "about": "nerve.accessory",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh phụ (thần kinh sọ XI) ra khỏi sọ qua lỗ tĩnh mạch cảnh.",
+    "en": "The accessory nerve (cranial nerve XI) leaves the skull through the jugular foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.accessory.function",
+   "about": "nerve.accessory",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh phụ vận động cơ ức đòn chũm và cơ thang.",
+    "en": "The accessory nerve supplies sternocleidomastoid and trapezius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.hypoglossal.origin",
+   "about": "nerve.hypoglossal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh hạ thiệt (thần kinh sọ XII) ra khỏi sọ qua ống thần kinh hạ thiệt.",
+    "en": "The hypoglossal nerve (cranial nerve XII) leaves the skull through the hypoglossal canal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    },
+    {
+     "ref": "wp-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.hypoglossal.function",
+   "about": "nerve.hypoglossal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh hạ thiệt vận động các cơ lưỡi.",
+    "en": "The hypoglossal nerve supplies the muscles of the tongue."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.mandibular.lingual_nerve",
+   "about": "nerve.mandibular.lingual_nerve",
+   "kind": "branch",
+   "text": {
+    "vi": "Thần kinh lưỡi mang cảm giác chung cho hai phần ba trước lưỡi; các sợi vị giác của thừng nhĩ đi cùng nó.",
+    "en": "The lingual nerve carries general sensation from the front two-thirds of the tongue; the taste fibres of the chorda tympani travel with it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-lingual-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.mandibular.inferior_alveolar_nerve",
+   "about": "nerve.mandibular.inferior_alveolar_nerve",
+   "kind": "branch",
+   "text": {
+    "vi": "Thần kinh huyệt răng dưới đi vào lỗ hàm dưới, chạy trong ống hàm dưới, cho các nhánh tới răng hàm dưới và tận cùng ở lỗ cằm.",
+    "en": "The inferior alveolar nerve enters the mandibular foramen, runs in the mandibular canal giving branches to the lower teeth and ends at the mental foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-inferior-alveolar-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.mandibular.nerve_to_mylohyoid",
+   "about": "nerve.mandibular.nerve_to_mylohyoid",
+   "kind": "branch",
+   "text": {
+    "vi": "Thần kinh cơ hàm móng tách từ thần kinh huyệt răng dưới trước khi nó vào lỗ hàm dưới, và vận động cơ hàm móng và bụng trước cơ hai bụng.",
+    "en": "The nerve to mylohyoid leaves the inferior alveolar nerve before it enters the mandibular foramen and supplies mylohyoid and the anterior belly of digastric."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-nerve-to-mylohyoid"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.mandibular.mental_nerve",
+   "about": "nerve.mandibular.mental_nerve",
+   "kind": "branch",
+   "text": {
+    "vi": "Thần kinh cằm cảm giác cho da cằm và môi dưới.",
+    "en": "The mental nerve carries sensation from the skin of the chin and the lower lip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-mental-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.mandibular.buccal_nerve",
+   "about": "nerve.mandibular.buccal_nerve",
+   "kind": "branch",
+   "text": {
+    "vi": "Thần kinh má cảm giác cho da và niêm mạc má.",
+    "en": "The buccal nerve carries sensation from the skin and mucosa of the cheek."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-buccal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.chorda_tympani",
+   "about": "nerve.facial.chorda_tympani",
+   "kind": "branch",
+   "text": {
+    "vi": "Thừng nhĩ tách từ thần kinh mặt trong xương thái dương, đi theo thần kinh lưỡi và mang vị giác hai phần ba trước lưỡi cùng các sợi tới tuyến dưới hàm và dưới lưỡi.",
+    "en": "The chorda tympani leaves the facial nerve inside the temporal bone, joins the lingual nerve and carries taste from the front two-thirds of the tongue and fibres to the submandibular and sublingual glands."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-chorda-tympani"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.vestibulocochlear.vestibular_nerve",
+   "about": "nerve.vestibulocochlear.vestibular_nerve",
+   "kind": "branch",
+   "text": {
+    "vi": "Thần kinh tiền đình mang cảm giác thăng bằng từ các ống bán khuyên, soan nang và cầu nang.",
+    "en": "The vestibular nerve carries the sense of balance from the semicircular canals, the utricle and the saccule."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-vestibular-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.temporal_branches",
+   "about": "nerve.facial.temporal_branches",
+   "kind": "branch",
+   "text": {
+    "vi": "Trong tuyến mang tai, thần kinh mặt chia năm nhánh tận: các nhánh thái dương, gò má, má, nhánh bờ hàm dưới và nhánh cổ, vận động các cơ bám da mặt và cổ.",
+    "en": "Inside the parotid gland the facial nerve divides into five terminal branches, temporal, zygomatic, buccal, marginal mandibular and cervical, which supply the muscles of facial expression."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-facial-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.zygomatic_branches",
+   "about": "nerve.facial.zygomatic_branches",
+   "kind": "branch",
+   "text": {
+    "vi": "Trong tuyến mang tai, thần kinh mặt chia năm nhánh tận: các nhánh thái dương, gò má, má, nhánh bờ hàm dưới và nhánh cổ, vận động các cơ bám da mặt và cổ.",
+    "en": "Inside the parotid gland the facial nerve divides into five terminal branches, temporal, zygomatic, buccal, marginal mandibular and cervical, which supply the muscles of facial expression."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-facial-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.buccal_branches",
+   "about": "nerve.facial.buccal_branches",
+   "kind": "branch",
+   "text": {
+    "vi": "Trong tuyến mang tai, thần kinh mặt chia năm nhánh tận: các nhánh thái dương, gò má, má, nhánh bờ hàm dưới và nhánh cổ, vận động các cơ bám da mặt và cổ.",
+    "en": "Inside the parotid gland the facial nerve divides into five terminal branches, temporal, zygomatic, buccal, marginal mandibular and cervical, which supply the muscles of facial expression."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-facial-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.marginal_mandibular_branch",
+   "about": "nerve.facial.marginal_mandibular_branch",
+   "kind": "branch",
+   "text": {
+    "vi": "Trong tuyến mang tai, thần kinh mặt chia năm nhánh tận: các nhánh thái dương, gò má, má, nhánh bờ hàm dưới và nhánh cổ, vận động các cơ bám da mặt và cổ.",
+    "en": "Inside the parotid gland the facial nerve divides into five terminal branches, temporal, zygomatic, buccal, marginal mandibular and cervical, which supply the muscles of facial expression."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-facial-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.facial.cervical_branch",
+   "about": "nerve.facial.cervical_branch",
+   "kind": "branch",
+   "text": {
+    "vi": "Trong tuyến mang tai, thần kinh mặt chia năm nhánh tận: các nhánh thái dương, gò má, má, nhánh bờ hàm dưới và nhánh cổ, vận động các cơ bám da mặt và cổ.",
+    "en": "Inside the parotid gland the facial nerve divides into five terminal branches, temporal, zygomatic, buccal, marginal mandibular and cervical, which supply the muscles of facial expression."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "wp-facial-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.head_nerves.n_cranial_nerves",
+   "about": "n_cranial_nerves",
+   "kind": "origin",
+   "text": {
+    "vi": "Có 12 đôi thần kinh sọ, đánh số từ I đến XII theo thứ tự chúng đi ra khỏi não từ trước ra sau.",
+    "en": "There are 12 pairs of cranial nerves, numbered I to XII in the order they leave the brain, from front to back."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-12-than-kinh-so"
+    },
+    {
+     "ref": "kh-12-cranial-nerves"
+    }
+   ]
+  }
+ ]
+}
