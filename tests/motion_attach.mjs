@@ -16,7 +16,8 @@ for (const id of ids) {
     const app = window.skullApp, v = app.viewer;
     app.pickFromList(id); await new Promise(r => setTimeout(r, 1200));
     const rng = document.getElementById('motion-range'); if (!rng) return { id, norow: true };
-    const bones = [...v.parts].filter(([k, q]) => q.mesh && (q.def.layer || 'bone') === 'bone' && ! /^(teeth|tooth)/.test(q.def.class || '') && q.mesh.geometry.getAttribute('position'));
+    // (a cartilage counts as a bone, as in js/muscle_motion.js isBone: the costal cartilages carry the ribs' muscles)
+    const bones = [...v.parts].filter(([k, q]) => q.mesh && ['bone', 'cartilage'].includes(q.def.layer || 'bone') && ! /^(teeth|tooth)/.test(q.def.class || '') && q.mesh.geometry.getAttribute('position'));
     // spatial hash of bone vertices (rest), with normals
     const H = 0.006, hash = new Map(), key = (x, y, z) => Math.floor(x / H) + ',' + Math.floor(y / H) + ',' + Math.floor(z / H);
     bones.forEach(([k, q], bi) => { const P = q.mesh.geometry.getAttribute('position'), N = q.mesh.geometry.getAttribute('normal');
