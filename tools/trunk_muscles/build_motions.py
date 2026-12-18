@@ -69,6 +69,47 @@ ACT = {
 }
 
 
+# the card's one-line action name per muscle (js/motion_ui.js prefers it over the joined movement names);
+# wording follows the action facts in data.py. {s}/{o} = same/opposite side.
+LABEL = {
+    'trapezius': ('nâng vai, kéo vai ra sau và xoay xương vai lên trên', 'elevates, retracts and upwardly rotates the scapula'),
+    'latissimus_dorsi': ('duỗi và xoay trong cánh tay', 'extends and medially rotates the arm'),
+    'rhomboid_major': ('kéo xương vai ra sau và xoay xuống dưới', 'retracts and downwardly rotates the scapula'),
+    'rhomboid_minor': ('kéo xương vai ra sau và xoay xuống dưới', 'retracts and downwardly rotates the scapula'),
+    'levator_scapulae': ('nâng xương vai và xoay xuống dưới', 'elevates and downwardly rotates the scapula'),
+    'serratus_posterior_superior': ('nâng các xương sườn 2–5', 'elevates ribs 2–5'),
+    'serratus_posterior_inferior': ('hạ các xương sườn 9–12', 'depresses ribs 9–12'),
+    'splenius_capitis': ('xoay đầu và cổ về {vs}', 'rotates the head and neck to the {es}'),
+    'splenius_cervicis': ('xoay cổ về {vs}', 'rotates the neck to the {es}'),
+    'iliocostalis': ('nghiêng cột sống về {vs}', 'bends the spine to the {es}'),
+    'longissimus': ('nghiêng cột sống về {vs}', 'bends the spine to the {es}'),
+    'spinalis': ('duỗi cột sống ngực', 'extends the thoracic spine'),
+    'semispinalis': ('duỗi cột sống cổ, xoay cột sống ngực về {vo}', 'extends the neck, rotates the thoracic spine to the {eo}'),
+    'multifidus': ('duỗi cột sống thắt lưng', 'extends the lumbar spine'),
+    'rotatores': ('xoay cột sống ngực về {vo}', 'rotates the thoracic spine to the {eo}'),
+    'interspinales': ('duỗi cột sống cổ', 'extends the cervical spine'),
+    'intertransversarii': ('nghiêng cột sống thắt lưng về {vs}', 'bends the lumbar spine to the {es}'),
+    'levatores_costarum': ('nâng các xương sườn', 'elevates the ribs'),
+    'external_intercostals': ('nâng các xương sườn (hít vào)', 'elevate the ribs (breathing in)'),
+    'internal_intercostals': ('hạ các xương sườn (thở ra)', 'depress the ribs (breathing out)'),
+    'innermost_intercostals': ('hạ các xương sườn (thở ra)', 'depress the ribs (breathing out)'),
+    'transversus_thoracis': ('hạ các xương sườn 2–6', 'depresses ribs 2–6'),
+    'rectus_abdominis': ('gấp thân', 'flexes the trunk'),
+    'external_oblique': ('gấp thân và xoay thân về {vo}', 'flexes the trunk and rotates it to the {eo}'),
+    'inguinal_ligament': ('đi cùng cơ chéo bụng ngoài', 'moves with the external oblique'),
+    'internal_oblique': ('nghiêng thân về {vs}', 'bends the trunk to the {es}'),
+    'quadratus_lumborum': ('nghiêng thân về {vs}', 'bends the trunk to the {es}'),
+    'coccygeus': ('kéo xương cụt ra trước', 'pulls the coccyx forwards'),
+    'diaphragm': ('hạ vòm hoành (hít vào)', 'lowers its dome (breathing in)'),
+    'transversus_abdominis': ('ép thành bụng vào trong', 'draws the abdominal wall in'),
+    'linea_alba': ('đi cùng cơ ngang bụng', 'moves with the transversus abdominis'),
+    'pyramidalis': ('căng đường trắng', 'tenses the linea alba'),
+    'levator_ani': ('nâng sàn chậu', 'lifts the pelvic floor'),
+    'external_anal_sphincter': ('đóng ống hậu môn', 'closes the anal canal'),
+}
+VSIDE = {'r': ('bên phải', 'right'), 'l': ('bên trái', 'left')}
+
+
 def bb(pid):
     b = PARTS[pid]['bbox']; return b['min'], b['max']
 
@@ -94,11 +135,14 @@ def contract(pid):
 
 
 FREE = {'diaphragm', 'transversus_abdominis', 'linea_alba', 'pyramidalis', 'levator_ani', 'external_anal_sphincter'}
-muscles, used, motions = {}, [], {}
+muscles, used, motions, labels = {}, [], {}, {}
 for pid in PARTS:
     name = pid[len('muscle.'):]
     side = None
     if name.endswith('_r') or name.endswith('_l'): name, side = name[:-2], name[-1]
+    v, e = LABEL[name]
+    sm, op = VSIDE.get(side or 'r'), VSIDE.get(opp(side or 'r'))
+    labels[pid] = {'vi': v.format(vs=sm[0], vo=op[0]), 'en': e.format(es=sm[1], eo=op[1])}
     if name in FREE:
         mid_ = f'contract_{pid[len("muscle."):]}'
         motions[mid_] = {'kind': 'contract', 'muscle': pid, **contract(pid),
@@ -134,7 +178,7 @@ def walk(groups):
 
 groups = {gid: ps for _, _, _, gs in TREE for gid, ps in walk(gs)}
 out = {'version': 2, 'about': 'trunk muscles\' main actions for js/muscle_motion.js; joints and movements copied from content/joints.json; '
-       'written by tools/trunk_muscles/build_motions.py', 'joints': jo, 'motions': mo, 'muscles': muscles, 'groups': groups}
+       'written by tools/trunk_muscles/build_motions.py', 'joints': jo, 'motions': mo, 'muscles': muscles, 'groups': groups, 'labels': labels}
 with open(os.path.join(ROOT, f'content/{MID}/motions.json'), 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, separators=(',', ':')); f.write('\n')
 print('muscles', len(muscles), '| joint movements', len(mo) - len(motions), '| contract', len(motions), '| groups', len(groups))
