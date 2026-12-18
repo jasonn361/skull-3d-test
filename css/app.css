@@ -812,7 +812,8 @@ html.no3d #section-list { display: none; }
 .dental-system { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 10px; font-size: 14px; }
 .dental-system .seg button { min-height: 36px; }
 /* a muscle's action on its card (js/motion_ui.js, soft tissue 2026-12-17) */
-.motion-row { margin-top: 10px; padding: 8px 10px; border-top: 1px solid var(--line); }
+.motion-row { margin: 6px 0 4px; padding: 6px 2px 4px; border-top: 1px solid var(--line); }
+#card > .motion-row .motion-name { display: inline; margin-right: 8px; }
 .motion-row .motion-name { display: block; color: var(--muted); line-height: 1.4; }
 .motion-controls { display: flex; align-items: center; gap: 10px; margin-top: 4px; min-height: 44px; }
 .motion-play { flex: none; min-height: 44px; min-width: 110px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; color: var(--focus); }

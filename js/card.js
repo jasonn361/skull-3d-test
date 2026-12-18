@@ -121,6 +121,7 @@ export class SectionCard {
   render( manifest, part, state, side = part?.side ) {
     const scroll = this.body.scrollTop;
     this.context = { manifest, part, state, side };
+    document.getElementById( 'motion-row' )?.remove(); // (the last card's Play row stands outside the tabs: js/motion_ui.js)
     const group = this.group && this.content?.cards.get( this.group );
     renderCard( manifest, part, side );
     $( 'card-tip' ).hidden = true;
@@ -169,6 +170,8 @@ export class SectionCard {
     if ( group && this.onGroupCard ) { try { this.onGroupCard( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     // a group of muscles: its action played on the model (js/motion_ui.js)
     if ( group && this.motionGroupRow ) { try { this.motionGroupRow( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
+    // a muscle's action, played on the model: above the card's buttons on every tab (js/motion_ui.js)
+    if ( part && ! group && this.motionRow ) { try { this.motionRow( part, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     this.body.scrollTop = scroll;
   }
 
@@ -225,8 +228,6 @@ export class SectionCard {
       for ( const fact of lines ) list.append( this.factLine( fact, 'li' ) );
       more.append( list );
     }
-    // a muscle's action, played on the model (js/motion_ui.js)
-    if ( part && ! this.group ) this.motionRow?.( part, more );
     if ( part && ! this.group ) {
       // with the Relations tab, the old attachment box is one line that opens the tab
       const summary = this.relationSummary?.( part, depth );

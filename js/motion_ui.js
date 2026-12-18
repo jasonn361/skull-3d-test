@@ -132,7 +132,11 @@ export function mountMotion( viewer, card, url ) {
       legend.append( item );
     }
     row.append( label, controls, switches, legend );
-    box.append( row );
+    // (2026-12-18: the person could not find Play: inside the overview it sat below the fold of the peek sheet.
+    // The row now stands in the card itself, just above its buttons, where it is always in sight)
+    document.getElementById( 'motion-row' )?.remove();
+    const actions = document.querySelector( '#card .card-actions' );
+    if ( actions ) actions.before( row ); else box.append( row );
   };
   return { stop };
 }
