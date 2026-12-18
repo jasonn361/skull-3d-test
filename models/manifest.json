@@ -23,9 +23,9 @@
  "levels": {
   "low": {
    "file": "models/skull_low.glb",
-   "triangles": 39933,
-   "vertices": 19987,
-   "bytes": 1499544,
+   "triangles": 45571,
+   "vertices": 22576,
+   "bytes": 1688772,
    "bbox": {
     "min": [
      -0.074316,
@@ -41,9 +41,9 @@
   },
   "medium": {
    "file": "models/skull_medium.glb",
-   "triangles": 72138,
-   "vertices": 36102,
-   "bytes": 2659844,
+   "triangles": 93617,
+   "vertices": 46633,
+   "bytes": 3420660,
    "bbox": {
     "min": [
      -0.074338,
@@ -59,9 +59,9 @@
   },
   "full": {
    "file": "models/skull_full.glb",
-   "triangles": 136583,
-   "vertices": 68327,
-   "bytes": 4980112,
+   "triangles": 235738,
+   "vertices": 117619,
+   "bytes": 8532628,
    "bbox": {
     "min": [
      -0.07439,
@@ -107,28 +107,28 @@
    "vi": "Xương sàng",
    "color": "#EE9CC0",
    "material": "bone",
-   "source_object": "Ethmoid bone",
+   "source_object": "Ethmoid bone / Hueso Etmoides (Ualde, Sketchfab, CC BY 4.0), fitted into this skull",
    "triangles": {
-    "low": 1360,
-    "medium": 2519,
-    "full": 5038
+    "low": 6998,
+    "medium": 23998,
+    "full": 104193
    },
    "bbox": {
     "min": [
-     -0.01874,
-     1.565877,
-     0.031409
+     -0.016964,
+     1.569881,
+     0.036439
     ],
     "max": [
-     0.01874,
-     1.605311,
-     0.075946
+     0.017015,
+     1.603958,
+     0.075234
     ]
    },
    "center": [
-    -0.0,
-    1.585594,
-    0.053678
+    2.5e-05,
+    1.58692,
+    0.055837
    ]
   },
   {
@@ -2623,7 +2623,7 @@
    "note": "upper front left of the skull (+X is anatomical left, +Y up, +Z front); two tones: light where dot(_SNORMAL, L) > 0"
   }
  },
- "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html The ethmoid bone is based on \"Ethmoid bone / Hueso Etmoides\" (https://sketchfab.com/3d-models/ethmoid-bone-hueso-etmoides-c18973733e0640ffb66a567659345a8e) by Ualde (https://sketchfab.com/sebaualde), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/); fitted into this skull (scaled, reshaped by up to 6 mm) and simplified for the lighter levels.",
  "notes_v2": "The same parts, node names, orientation and units at all three levels. Simplified and repaired (see repairs), with _SNORMAL and _AUX added (see vertex_data).",
  "repairs": {
   "scene_extras": "removed: only one glTF scene, no scene extras; nodes carry only part_id",

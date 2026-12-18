@@ -49,6 +49,14 @@ const EXTRA = {
   apart: { en: 'Spread apart', vi: 'Tách ra' },
   together: { en: 'Put back', vi: 'Ghép lại' },
   spread_amount: { en: 'Spread distance', vi: 'Độ tách' },
+  motion_label: { en: 'Action', vi: 'Động tác' },
+  motion_play: { en: 'Play', vi: 'Xem cơ co' },
+  motion_pause: { en: 'Pause', vi: 'Dừng' },
+  motion_scrub: { en: 'Contraction', vi: 'Mức co cơ' },
+  motion_highlight: { en: 'Highlight affected muscles', vi: 'Tô màu các cơ liên quan' },
+  motion_only: { en: 'Show only affected muscles', vi: 'Chỉ hiện các cơ liên quan' },
+  motion_shortens: { en: 'Shortens (contracts)', vi: 'Co ngắn lại' },
+  motion_stretches: { en: 'Lengthens (stretched)', vi: 'Giãn dài ra' },
   // the floating "Put back" (shown while parts are off their home and the card shows no "Put back")
   together_all: { en: 'Put back: every part to its place', vi: 'Ghép lại: mọi phần về chỗ cũ' },
   // "Spread apart": the arrow that slides the selected part along its way out, and the button
@@ -111,6 +119,8 @@ const SECTION_TEXT = {
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
   aka: {"vi": "Còn gọi", "en": "Also called"},
+  // the official Latin name (Terminologia Anatomica); its line is shown on the Vietnamese page only
+  latin_name: {"vi": "Tên Latin", "en": "Latin name"},
   tooth_universal: {"vi": "Ký hiệu răng (Universal)", "en": "Tooth number (Universal)"},
   tooth_palmer: {"vi": "Ký hiệu răng (Palmer)", "en": "Tooth number (Palmer)"},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},
@@ -468,8 +478,12 @@ const SECTION_TEXT = {
   rel_other_side: {"vi": "{name} bên kia", "en": "the other {name}"},
   // the region picker, the region line and layer buttons of the Parts panel, search in other regions
   // (brief 06 B4, approved 2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
-  picker_title: {"vi": "Chọn vùng", "en": "Choose a region"},
-  picker_hint: {"vi": "Chạm vào hình hoặc chọn trong danh sách", "en": "Tap the figure or choose from the list"},
+  picker_title: {"vi": "Chọn vùng và lớp", "en": "Choose regions and layers"},
+  picker_hint: {"vi": "Chạm vào hình hoặc danh sách để chọn một hay nhiều vùng", "en": "Tap the figure or the list to pick one or more regions"},
+  picker_show: {"vi": "Xem", "en": "Show"},
+  picker_sum: {"vi": "{r} vùng · {l} lớp", "en": "Regions: {r} · layers: {l}"},
+  picker_none: {"vi": "Chưa chọn vùng nào", "en": "No region picked"},
+  picker_layer_only: {"vi": "{layer} hiện chỉ có ở {regions}.", "en": "{layer}: only in the {regions} so far."},
   picker_soon: {"vi": "Sắp có", "en": "Coming soon"},
   picker_male: {"vi": "Mô hình là cơ thể nam. Mô hình nữ sẽ có sau.", "en": "This model is a male body. A female model will come later."},
   picker_soon_said: {"vi": "{name}: sắp có", "en": "{name}: coming soon"},
@@ -834,6 +848,8 @@ let table = {};
 export function initText( uiText, modelStrings = false ) {
   table = { ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ), ...( modelStrings ? LIMB_VIEW_TEXT : {} ) };
 }
+// a section's name made in the page (the region and layer picker's choices, js/mix.js): kept with the others
+export function addSectionText( key, entry ) { SECTION_TEXT[ key ] = entry; table[ key ] = entry; }
 export function setLang( l ) { lang = l === 'en' ? 'en' : 'vi'; document.documentElement.lang = lang; }
 export function getLang() { return lang; }
 export function t( key ) {

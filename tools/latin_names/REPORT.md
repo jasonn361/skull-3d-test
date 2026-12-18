@@ -1,0 +1,224 @@
+# Latin names report (BUILT by build.py)
+
+1359 entities have a Latin name; 152 have none (TA98 has no term, or held).
+
+## Rule names (TA term + number, or singular of a TA plural)
+
+- cartilage.costal_1: Cartilago costalis I (TA: cartilago costalis)
+- cartilage.costal_10: Cartilago costalis X (TA: cartilago costalis)
+- cartilage.costal_2: Cartilago costalis II (TA: cartilago costalis)
+- cartilage.costal_3: Cartilago costalis III (TA: cartilago costalis)
+- cartilage.costal_4: Cartilago costalis IV (TA: cartilago costalis)
+- cartilage.costal_5: Cartilago costalis V (TA: cartilago costalis)
+- cartilage.costal_6: Cartilago costalis VI (TA: cartilago costalis)
+- cartilage.costal_7: Cartilago costalis VII (TA: cartilago costalis)
+- cartilage.costal_8: Cartilago costalis VIII (TA: cartilago costalis)
+- cartilage.costal_9: Cartilago costalis IX (TA: cartilago costalis)
+- joint.metatarsophalangeal_1: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
+- joint.metatarsophalangeal_2: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
+- joint.metatarsophalangeal_3: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
+- joint.metatarsophalangeal_4: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
+- joint.metatarsophalangeal_5: Articulatio metatarsophalangea (TA: articulationes metatarsophalangeae)
+- metacarpal_1: Os metacarpi I (TA: ossa metacarpi)
+- metacarpal_2: Os metacarpi II (TA: ossa metacarpi)
+- metacarpal_3: Os metacarpi III (TA: ossa metacarpi)
+- metacarpal_4: Os metacarpi IV (TA: ossa metacarpi)
+- metacarpal_5: Os metacarpi V (TA: ossa metacarpi)
+- metatarsal_1: Os metatarsi I (TA: ossa metatarsi)
+- metatarsal_2: Os metatarsi II (TA: ossa metatarsi)
+- metatarsal_3: Os metatarsi III (TA: ossa metatarsi)
+- metatarsal_4: Os metatarsi IV (TA: ossa metatarsi)
+- metatarsal_5: Os metatarsi V (TA: ossa metatarsi)
+- rib_1: Costa prima (TA: costa)
+- rib_10: Costa X (TA: costa)
+- rib_11: Costa XI (TA: costa)
+- rib_12: Costa XII (TA: costa)
+- rib_2: Costa secunda (TA: costa)
+- rib_3: Costa III (TA: costa)
+- rib_4: Costa IV (TA: costa)
+- rib_5: Costa V (TA: costa)
+- rib_6: Costa VI (TA: costa)
+- rib_7: Costa VII (TA: costa)
+- rib_8: Costa VIII (TA: costa)
+- rib_9: Costa IX (TA: costa)
+- teeth.lower_molars: Dentes molares (TA: dens molaris)
+- teeth.lower_premolars: Dentes premolares (TA: dens premolaris)
+- teeth.upper_molars: Dentes molares (TA: dens molaris)
+- teeth.upper_premolars: Dentes premolares (TA: dens premolaris)
+- vertebra_c3: Vertebra cervicalis III (TA: vertebra)
+- vertebra_c4: Vertebra cervicalis IV (TA: vertebra)
+- vertebra_c5: Vertebra cervicalis V (TA: vertebra)
+- vertebra_c6: Vertebra cervicalis VI (TA: vertebra)
+- vertebra_c7: Vertebra prominens (TA: -)
+- vertebra_l1: Vertebra lumbalis I (TA: vertebra)
+- vertebra_l2: Vertebra lumbalis II (TA: vertebra)
+- vertebra_l3: Vertebra lumbalis III (TA: vertebra)
+- vertebra_l4: Vertebra lumbalis IV (TA: vertebra)
+- vertebra_l5: Vertebra lumbalis V (TA: vertebra)
+- vertebra_t1: Vertebra thoracica I (TA: vertebra)
+- vertebra_t10: Vertebra thoracica X (TA: vertebra)
+- vertebra_t11: Vertebra thoracica XI (TA: vertebra)
+- vertebra_t12: Vertebra thoracica XII (TA: vertebra)
+- vertebra_t2: Vertebra thoracica II (TA: vertebra)
+- vertebra_t3: Vertebra thoracica III (TA: vertebra)
+- vertebra_t4: Vertebra thoracica IV (TA: vertebra)
+- vertebra_t5: Vertebra thoracica V (TA: vertebra)
+- vertebra_t6: Vertebra thoracica VI (TA: vertebra)
+- vertebra_t7: Vertebra thoracica VII (TA: vertebra)
+- vertebra_t8: Vertebra thoracica VIII (TA: vertebra)
+- vertebra_t9: Vertebra thoracica IX (TA: vertebra)
+
+## No Latin line
+
+- artery.accessory_meningeal: accessory meningeal artery
+- artery.mental: mental artery
+- atlas.tubercle_for_transverse_ligament: tubercle for the transverse ligament of the atlas
+- bc_articular_cartilage: Articular cartilage
+- bc_bone_tissue: Bone tissue
+- bc_canal_vessels: Blood vessels in the central and perforating canals
+- bc_canaliculi: Canaliculi
+- bc_cement_line: Cement line
+- bc_compact_bone_model: Compact and spongy bone
+- bc_concentric_lamellae: Concentric lamellae
+- bc_inner_circumferential_lamellae: Inner circumferential lamellae
+- bc_interstitial_lamellae: Interstitial lamellae
+- bc_osteocyte: Osteocyte
+- bc_osteon: Osteon
+- bc_outer_circumferential_lamellae: Outer circumferential lamellae
+- bc_perforating_canal: Perforating canal
+- bc_periosteum_cambium: Cellular layer of the periosteum
+- bc_periosteum_fibrous: Fibrous layer of the periosteum
+- bc_sharpey_fibres: Sharpey's fibres
+- bc_trabecula: Trabecula
+- cuboid.calcaneal_articular_surface: articular surface for the calcaneus
+- cuboid.lateral_cuneiform_facet: facet for the lateral cuneiform
+- cuboid.metatarsal_4_facet: facet for the fourth metatarsal
+- cuboid.metatarsal_5_facet: facet for the fifth metatarsal
+- cuboid.navicular_facet: facet for the navicular
+- femur.spiral_line: spiral line
+- intermediate_cuneiform.metatarsal_2_facet: facet for the second metatarsal
+- intermediate_cuneiform.navicular_facet: facet for the navicular
+- joint.uncovertebral: uncovertebral joint
+- lateral_cuneiform.cuboid_facet: facet for the cuboid
+- lateral_cuneiform.metatarsal_3_facet: facet for the third metatarsal
+- lateral_cuneiform.navicular_facet: facet for the navicular
+- lig.sacroiliac: sacroiliac ligaments
+- mandible.coronoid_notch: coronoid notch
+- maxilla.canine_eminence: canine eminence
+- medial_cuneiform.metatarsal_1_facet: facet for the first metatarsal
+- medial_cuneiform.metatarsal_2_facet: facet for the second metatarsal
+- medial_cuneiform.navicular_facet: facet for the navicular
+- metatarsal_1.sesamoid_grooves: grooves for the sesamoids
+- navicular.cuboid_facet: facet for the cuboid
+- navicular.intermediate_cuneiform_facet: facet for the intermediate cuneiform
+- navicular.lateral_cuneiform_facet: facet for the lateral cuneiform
+- navicular.medial_cuneiform_facet: facet for the medial cuneiform
+- navicular.talar_articular_surface: articular surface for the talus
+- occlusion: occlusion
+- occlusion.angle_classes: Angle classification
+- occlusion.curve_of_spee: curve of Spee
+- occlusion.curve_of_wilson: curve of Wilson
+- occlusion.overbite: overbite
+- occlusion.overjet: overjet
+- patella.vertical_ridge: vertical ridge
+- point.a_point: A point (subspinale)
+- point.b_point: B point (supramentale)
+- point.condylion: condylion
+- point.dacryon: dacryon
+- point.gnathion: gnathion
+- point.infradentale: infradentale
+- point.menton: menton
+- point.orbitale: orbitale (Or)
+- point.pogonion: pogonion
+- point.porion: porion (Po)
+- point.prosthion: prosthion
+- point.rhinion: rhinion
+- point.sella: sella (S)
+- scapula.spinoglenoid_notch: spinoglenoid notch
+- space.anatomical_snuffbox: anatomical snuffbox
+- surface.chin_lower_lip: skin of the chin and lower lip
+- teeth.lower_anterior: lower front teeth
+- teeth.lower_canine.distal_lingual_fossa: distolingual fossa
+- teeth.lower_canine.lingual_ridge: lingual ridge
+- teeth.lower_canine.mesial_lingual_fossa: mesiolingual fossa
+- teeth.lower_central_incisor.lingual_fossa: lingual fossa
+- teeth.lower_first_molar.buccal_pit: buccal pit
+- teeth.lower_first_molar.central_fossa: central fossa
+- teeth.lower_first_molar.central_groove: central developmental groove
+- teeth.lower_first_molar.central_pit: central pit
+- teeth.lower_first_molar.distal_pit: distal pit
+- teeth.lower_first_molar.distobuccal_groove: distobuccal developmental groove
+- teeth.lower_first_molar.lingual_groove: lingual developmental groove
+- teeth.lower_first_molar.mesial_pit: mesial pit
+- teeth.lower_first_molar.mesiobuccal_groove: mesiobuccal developmental groove
+- teeth.lower_first_premolar.central_groove: central developmental groove
+- teeth.lower_first_premolar.distal_fossa: distal fossa
+- teeth.lower_first_premolar.distal_pit: distal pit
+- teeth.lower_first_premolar.mesial_fossa: mesial fossa
+- teeth.lower_first_premolar.mesial_pit: mesial pit
+- teeth.lower_first_premolar.mesiolingual_groove: mesiolingual developmental groove
+- teeth.lower_lateral_incisor.lingual_fossa: lingual fossa
+- teeth.lower_second_molar.buccal_groove: buccal developmental groove
+- teeth.lower_second_molar.buccal_pit: buccal pit
+- teeth.lower_second_molar.central_fossa: central fossa
+- teeth.lower_second_molar.central_groove: central developmental groove
+- teeth.lower_second_molar.central_pit: central pit
+- teeth.lower_second_molar.distal_pit: distal pit
+- teeth.lower_second_molar.lingual_groove: lingual developmental groove
+- teeth.lower_second_molar.mesial_pit: mesial pit
+- teeth.lower_second_premolar.central_groove: central developmental groove
+- teeth.lower_second_premolar.distal_fossa: distal fossa
+- teeth.lower_second_premolar.distal_pit: distal pit
+- teeth.lower_second_premolar.mesial_fossa: mesial fossa
+- teeth.lower_second_premolar.mesial_pit: mesial pit
+- teeth.upper_anterior: upper front teeth
+- teeth.upper_canine.distal_lingual_fossa: distolingual fossa
+- teeth.upper_canine.lingual_ridge: lingual ridge
+- teeth.upper_canine.mesial_lingual_fossa: mesiolingual fossa
+- teeth.upper_central_incisor.lingual_fossa: lingual (palatal) fossa
+- teeth.upper_first_molar.buccal_groove: buccal developmental groove
+- teeth.upper_first_molar.central_fossa: central fossa
+- teeth.upper_first_molar.central_groove: central developmental groove
+- teeth.upper_first_molar.central_pit: central pit
+- teeth.upper_first_molar.distal_fossa: distal fossa
+- teeth.upper_first_molar.distal_oblique_groove: distal oblique groove
+- teeth.upper_first_molar.distal_pit: distal pit
+- teeth.upper_first_molar.lingual_groove: lingual (palatal) developmental groove
+- teeth.upper_first_molar.mesial_pit: mesial pit
+- teeth.upper_first_premolar.central_groove: central developmental groove
+- teeth.upper_first_premolar.distal_pit: distal pit
+- teeth.upper_first_premolar.mesial_marginal_groove: mesial marginal developmental groove
+- teeth.upper_first_premolar.mesial_pit: mesial pit
+- teeth.upper_lateral_incisor.lingual_fossa: lingual (palatal) fossa
+- teeth.upper_second_molar.buccal_groove: buccal developmental groove
+- teeth.upper_second_molar.central_fossa: central fossa
+- teeth.upper_second_molar.central_groove: central developmental groove
+- teeth.upper_second_molar.central_pit: central pit
+- teeth.upper_second_molar.distal_fossa: distal fossa
+- teeth.upper_second_molar.distal_oblique_groove: distal oblique groove
+- teeth.upper_second_molar.distal_pit: distal pit
+- teeth.upper_second_molar.lingual_groove: lingual (palatal) developmental groove
+- teeth.upper_second_molar.mesial_pit: mesial pit
+- teeth.upper_second_premolar.central_groove: central developmental groove
+- teeth.upper_second_premolar.distal_pit: distal pit
+- teeth.upper_second_premolar.mesial_pit: mesial pit
+- teeth_numbering: tooth numbering
+- teeth_q1: upper right quadrant (1)
+- teeth_q2: upper left quadrant (2)
+- teeth_q3: lower left quadrant (3)
+- teeth_q4: lower right quadrant (4)
+- tibia.iliotibial_tubercle: tubercle of the iliotibial tract (Gerdy's tubercle)
+- tooth.cej: cementoenamel junction
+- tooth.cervical_third: cervical third of the crown
+- tooth.facial_height_of_contour: facial height of contour
+- tooth.lingual_height_of_contour: lingual height of contour
+- tooth.middle_third: middle third of the crown
+- tooth.occlusal_incisal_third: occlusal (incisal) third of the crown
+- tooth.occlusal_table: occlusal table
+- tooth.root_apical_third: apical third of the root
+- tooth.root_cervical_third: cervical third of the root
+- tooth.root_middle_third: middle third of the root
+- ulna.sublime_tubercle: sublime tubercle of the ulna
+- vein.inferior_alveolar: inferior alveolar vein
+- vertebra_l3.pars_interarticularis: pars interarticularis
+- zygomatic_bone.maxillary_process: maxillary process of zygomatic bone

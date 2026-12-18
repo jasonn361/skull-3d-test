@@ -319,6 +319,8 @@ button.np-go { cursor: pointer; }
 .np-label-fig { position: absolute; margin: 0; font-size: 14px; line-height: 18px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-label-answer { position: absolute; display: none; font-size: 13px; line-height: 16px; color: #5b6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-label.answers .np-label-answer { display: block; }
+.np-label-latin { position: absolute; display: none; font-size: 11.5px; line-height: 16px; font-style: italic; color: #5b6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-label.answers .np-label-latin { display: block; }
 /* text boxes (the Chữ tool): on the sheet, under the ink; the sizes are the sheet's own px */
 .np-boxes { position: absolute; inset: 0; pointer-events: none; }
 .np-box {

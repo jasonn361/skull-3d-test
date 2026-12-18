@@ -14,6 +14,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
+import { latinOf } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
@@ -284,6 +285,13 @@ const marksList = ( marks ) => Object.keys( marks || {} ).map( ( k ) => ( { stro
 // page take it) with bg.label = { layout, crop, pic, pins: [ { id, x, y } ], rows: [ { x, y, w } ] }
 // in sheet units; its picture is the page's still.
 const LABEL_MAX = 10;
+const LABEL_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
+let measureCtx = null;
+// the drawn width of text in a CSS font (to set the Latin name after an answer)
+function textWidth( text, font ) {
+  try { measureCtx = measureCtx || document.createElement( 'canvas' ).getContext( '2d' ); measureCtx.font = font; return measureCtx.measureText( String( text || '' ) ).width; }
+  catch ( e ) { return String( text || '' ).length * 7; }
+}
 export function labelRows( sheet, n, below, top ) {
   const rows = [];
   if ( ! below ) {
@@ -921,9 +929,41 @@ function withFigure( app, partId, fig, fn ) {
     v.requestRender();
   }
 }
-// ---- the bearings inset of a figure: the whole model, small, from the same angle, with this part in a
-// strong colour, so an angle from above or below (or between) can be read at once
+// ---- the bearings inset of a figure: the whole model, small, from the same angle, so an angle from above
+// or below (or between) can be read at once. The part keeps its own colours inside a thin blue outline and
+// the rest of the model is grey (owner, 2026-12-17: the part filled with blue hid its shape)
 const INSET_TINT = '#2f6fde';
+const INSET_REST = '#b9bec6';
+// the rest of the model grey: a tint map for every part but `ids`
+function insetGrey( v, ids ) {
+  const keep = new Set( ids ), grey = new Map();
+  for ( const id of v.parts.keys() ) if ( ! keep.has( id ) ) grey.set( id, INSET_REST );
+  return grey;
+}
+// the thin blue outline round `ids` in an inset already drawn at box { x, y, w, h } of x (the camera as for
+// the inset): the parts drawn alone, their shape grown by a pixel or two, less the shape itself
+function insetOutline( app, x, ids, box, crop, k ) {
+  const v = app.viewer, keep = new Set( ids ), hid = [];
+  for ( const [ id, p ] of v.parts ) if ( p.mesh && p.mesh.visible && ! keep.has( id ) ) { hid.push( p.mesh ); p.mesh.visible = false; }
+  const W = Math.max( 1, Math.round( box.w * k ) ), H = Math.max( 1, Math.round( box.h * k ) );
+  const m = document.createElement( 'canvas' ), ring = document.createElement( 'canvas' );
+  m.width = ring.width = W; m.height = ring.height = H;
+  try {
+    return takeStill( app, { w: FIG_VIEW, h: FIG_VIEW }, ( view ) => {
+      const mx = m.getContext( '2d' ), rx = ring.getContext( '2d' );
+      mx.drawImage( view, 0, 0, view.width, view.height, 0, 0, W, H );
+      mx.globalCompositeOperation = 'source-in'; mx.fillStyle = INSET_TINT; mx.fillRect( 0, 0, W, H );
+      const d = 1.5 * k;
+      for ( let a = 0; a < 16; a ++ ) rx.drawImage( m, Math.cos( a * Math.PI / 8 ) * d, Math.sin( a * Math.PI / 8 ) * d );
+      rx.globalCompositeOperation = 'destination-out'; rx.drawImage( m, 0, 0 );
+      x.drawImage( ring, 0, 0, W, H, box.x, box.y, box.w, box.h );
+      return true;
+    }, { crop, w: box.w, h: box.h, ratio: k } );
+  } finally {
+    for ( const mesh of hid ) mesh.visible = true;
+    m.width = m.height = ring.width = ring.height = 1;
+  }
+}
 function withWhole( app, partId, fig, fn ) {
   freeViewer( app ); // the corner model gives the 3D view back first
   const v = app.viewer, cam = v.camera;
@@ -984,9 +1024,10 @@ function withWhole( app, partId, fig, fn ) {
       p.mesh.visible = ! p.missing;
       if ( p.hullMesh ) p.hullMesh.visible = false;
     }
+    // the tints first: they redraw the selection's see-through blue layer and outline, which the inset leaves out
+    v.setTints( insetGrey( v, [ partId ] ) );
     for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
     v._viewName = null; v.ghostOn = false; shared.uIso.value = 0;
-    v.setTints( new Map( [ [ partId, INSET_TINT ] ] ) );
     cam.position.copy( look.position ); cam.quaternion.copy( look.quaternion );
     cam.fov = look.fov; cam.near = look.near; cam.far = look.far;
     cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
@@ -1074,6 +1115,7 @@ function paintFigures( app, label, sheet, partId ) {
           x.lineWidth = 1; x.strokeStyle = '#b9c2cf'; x.stroke();
           x.clip();
           const r = takeStill( app, { w: FIG_VIEW, h: FIG_VIEW }, ( view ) => { x.drawImage( view, 0, 0, view.width, view.height, ix, iy, w, h ); return true; }, { crop, w, h, ratio: k } );
+          if ( r ) insetOutline( app, x, [ partId ], { x: ix, y: iy, w, h }, crop, k );
           if ( arrow ) {
             const at = ( u, vv ) => [ ix + ( u - crop[ 0 ] ) / ( crop[ 2 ] - crop[ 0 ] ) * w, iy + ( vv - crop[ 1 ] ) / ( crop[ 3 ] - crop[ 1 ] ) * h ];
             const [ ax, ay ] = at( arrow[ 0 ], arrow[ 1 ] ), [ bx, by ] = at( arrow[ 2 ], arrow[ 3 ] ), an = Math.atan2( by - ay, bx - ax ), hl = 7;
@@ -1103,7 +1145,7 @@ const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins 
 
 // what label_group.js (a label page of several parts, 2026-12-15) uses of the label page's own code
 export const labelKit = { figView, figPlan, figScore, figLayout, figAngleName, labelPick, labelSamples, labelEntries, paintLabelMarks, insetSpot,
-  FIG_ANGLES, FIG_VIEW, FIG_CLEAR, FIG_MAX, SHEET_FIGS, SHEET_PINS, LABEL_LONG, LABEL_AREA, INSET_TINT };
+  FIG_ANGLES, FIG_VIEW, FIG_CLEAR, FIG_MAX, SHEET_FIGS, SHEET_PINS, LABEL_LONG, LABEL_AREA, INSET_TINT, insetGrey, insetOutline };
 
 let current = null; // the open note page
 // 2026-12-17 (his ask): the corner model handed from a page to the next in the book: { el, session, part, px, lease }
@@ -1745,6 +1787,16 @@ class NotePage {
       a.style.color = labelColour( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
+      // the Vietnamese page: the official Latin name after the answer, on the same line (a line of its
+      // own would sit beside the next row's number)
+      const la = latinOf( this.label.pins[ i ]?.id );
+      const nw = la ? textWidth( names[ i ], '400 13px ' + LABEL_FONT ) + 10 : 0;
+      if ( la && nw < r.w - 90 ) {
+        const l = el( 'span', 'np-label-latin', la );
+        l.lang = 'la';
+        l.style.left = ( r.x + 30 + nw ) + 'px'; l.style.top = ( r.y + 20 ) + 'px'; l.style.width = ( r.w - 30 - nw ) + 'px';
+        box.append( l );
+      }
     } );
     return box;
   }
@@ -1781,7 +1833,15 @@ class NotePage {
     if ( ! this.answers || this.closed ) return;
     c.fillStyle = '#5b6b82'; c.font = '400 13px ' + font;
     const names = this.answerNames();
-    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => { c.fillStyle = labelColour( i ); c.fillText( names[ i ], r.x + 30, r.y + 33 ); } );
+    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
+      c.fillStyle = labelColour( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
+      const la = latinOf( L.pins[ i ]?.id ), nw = la ? c.measureText( names[ i ] ).width + 10 : 0;
+      if ( la && nw < r.w - 90 ) {
+        c.fillStyle = '#5b6b82'; c.font = 'italic 400 11.5px ' + font;
+        let s = la; while ( s.length > 3 && c.measureText( s ).width > r.w - 30 - nw ) s = s.slice( 0, -2 );
+        c.fillText( s === la ? la : s + '…', r.x + 30 + nw, r.y + 33 );
+      }
+    } );
   }
   syncSel( info ) {
     if ( this.closed ) return;

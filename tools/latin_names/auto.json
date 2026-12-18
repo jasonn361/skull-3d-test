@@ -1,0 +1,5077 @@
+{
+"anterior_fontanelle": {
+"la": "fonticulus anterior",
+"ta": "A02.1.00.028",
+"ta_en": "anterior fontanelle"
+},
+"artery.anterior_superior_alveolar": {
+"la": "aa. alveolares superiores anteriores",
+"ta": "A12.2.05.079",
+"ta_en": "anterior superior alveolar arteries"
+},
+"artery.common_carotid": {
+"la": "arteria carotis communis",
+"ta": "A12.2.04.006",
+"ta_en": "common carotid artery"
+},
+"artery.greater_palatine": {
+"la": "a. palatina major",
+"ta": "A12.2.05.085",
+"ta_en": "greater palatine artery"
+},
+"artery.inferior_alveolar": {
+"la": "a. alveolaris inferior",
+"ta": "A12.2.05.056",
+"ta_en": "inferior alveolar artery"
+},
+"artery.internal_carotid": {
+"la": "arteria carotis interna",
+"ta": "A12.2.06.001",
+"ta_en": "internal carotid artery"
+},
+"artery.labyrinthine": {
+"la": "a. labyrinthi",
+"ta": "A12.2.08.020",
+"ta_en": "labyrinthine artery"
+},
+"artery.lesser_palatine": {
+"la": "aa. palatinae minores",
+"ta": "A12.2.05.086",
+"ta_en": "lesser palatine arteries"
+},
+"artery.maxillary": {
+"la": "arteria maxillaris",
+"ta": "A12.2.05.053",
+"ta_en": "maxillary artery"
+},
+"artery.medial_circumflex_femoral": {
+"la": "a. circumflexa medialis femoris",
+"ta": "A12.2.16.021",
+"ta_en": "medial circumflex femoral artery"
+},
+"artery.middle_meningeal": {
+"la": "a. meningea media",
+"ta": "A12.2.05.061",
+"ta_en": "middle meningeal artery"
+},
+"artery.obturator": {
+"la": "a. obturatoria",
+"ta": "A12.2.15.008",
+"ta_en": "obturator artery"
+},
+"artery.ophthalmic": {
+"la": "arteria ophthalmica",
+"ta": "A12.2.06.016",
+"ta_en": "ophthalmic artery"
+},
+"artery.posterior_circumflex_humeral": {
+"la": "a. circumflexa humeri posterior",
+"ta": "A12.2.09.017",
+"ta_en": "posterior circumflex humeral artery"
+},
+"artery.posterior_superior_alveolar": {
+"la": "a. alveolaris superior posterior",
+"ta": "A12.2.05.075",
+"ta_en": "posterior superior alveolar artery"
+},
+"artery.profunda_brachii": {
+"la": "a. profunda brachii",
+"ta": "A12.2.09.020",
+"ta_en": "profunda brachii artery"
+},
+"artery.sphenopalatine": {
+"la": "a. sphenopalatina",
+"ta": "A12.2.05.088",
+"ta_en": "sphenopalatine artery"
+},
+"artery.subclavian": {
+"la": "arteria subclavia",
+"ta": "A12.2.08.001",
+"ta_en": "subclavian artery"
+},
+"artery.vertebral": {
+"la": "arteria vertebralis",
+"ta": "A12.2.08.002",
+"ta_en": "vertebral artery"
+},
+"atlas": {
+"la": "atlas [C I]",
+"ta": "A02.2.02.101",
+"ta_en": "atlas [C I]"
+},
+"atlas.anterior_arch": {
+"la": "arcus anterior atlantis",
+"ta": "A02.2.02.105",
+"ta_en": "anterior arch"
+},
+"atlas.anterior_tubercle": {
+"la": "tuberculum anterius",
+"ta": "A02.2.02.004",
+"ta_en": "anterior tubercle"
+},
+"atlas.facet_for_dens": {
+"la": "fovea dentis",
+"ta": "A02.2.02.106",
+"ta_en": "facet for dens"
+},
+"atlas.groove_for_vertebral_artery": {
+"la": "sulcus arteriae vertebralis",
+"ta": "A02.2.02.109",
+"ta_en": "groove for vertebral artery"
+},
+"atlas.inferior_articular_surface": {
+"la": "facies articularis inferior",
+"ta": "A02.2.02.104",
+"ta_en": "inferior articular surface"
+},
+"atlas.lateral_mass": {
+"la": "massa lateralis atlantis",
+"ta": "A02.2.02.102",
+"ta_en": "lateral mass"
+},
+"atlas.posterior_arch": {
+"la": "arcus posterior atlantis",
+"ta": "A02.2.02.108",
+"ta_en": "posterior arch"
+},
+"atlas.posterior_tubercle": {
+"la": "tuberculum posterius",
+"ta": "A02.2.02.006",
+"ta_en": "posterior tubercle"
+},
+"atlas.superior_articular_surface": {
+"la": "facies articularis superior",
+"ta": "A02.2.02.103",
+"ta_en": "superior articular surface"
+},
+"atlas.transverse_process": {
+"la": "processus transversus",
+"ta": "A02.2.01.013",
+"ta_en": "transverse process"
+},
+"atlas.vertebral_foramen": {
+"la": "foramen vertebrale",
+"ta": "A02.2.01.011",
+"ta_en": "vertebral foramen"
+},
+"axis.anterior_articular_facet_of_dens": {
+"la": "facies articularis anterior",
+"ta": "A02.2.02.204",
+"ta_en": "anterior articular facet"
+},
+"axis.apex_of_dens": {
+"la": "apex dentis",
+"ta": "A02.2.02.203",
+"ta_en": "apex"
+},
+"axis.dens": {
+"la": "dens axis",
+"ta": "A02.2.02.202",
+"ta_en": "dens"
+},
+"axis.inferior_articular_process": {
+"la": "processus articularis inferior",
+"ta": "A02.2.01.016",
+"ta_en": "inferior articular process"
+},
+"axis.lamina": {
+"la": "lamina arcus vertebrae",
+"ta": "A02.2.01.007",
+"ta_en": "lamina"
+},
+"axis.pedicle": {
+"la": "pediculus arcus vertebrae",
+"ta": "A02.2.01.006",
+"ta_en": "pedicle"
+},
+"axis.posterior_articular_facet_of_dens": {
+"la": "facies articularis posterior",
+"ta": "A02.2.02.205",
+"ta_en": "posterior articular facet"
+},
+"axis.spinous_process": {
+"la": "processus spinosus",
+"ta": "A02.2.01.012",
+"ta_en": "spinous process"
+},
+"axis.superior_articular_facet": {
+"la": "facies articularis superior",
+"ta": "A02.2.01.015",
+"ta_en": "superior articular facet"
+},
+"axis.transverse_process": {
+"la": "processus transversus",
+"ta": "A02.2.01.013",
+"ta_en": "transverse process"
+},
+"axis.vertebral_foramen": {
+"la": "foramen vertebrale",
+"ta": "A02.2.01.011",
+"ta_en": "vertebral foramen"
+},
+"bc_central_canal": {
+"la": "canalis centralis",
+"ta": "A14.1.02.019",
+"ta_en": "central canal"
+},
+"bc_compact_bone": {
+"la": "substantia compacta",
+"ta": "A02.0.00.003",
+"ta_en": "compact bone"
+},
+"bc_diaphysis": {
+"la": "diaphysis",
+"ta": "A02.0.00.017",
+"ta_en": "diaphysis"
+},
+"bc_diploe": {
+"la": "diploe",
+"ta": "A02.1.00.035",
+"ta_en": "diploë"
+},
+"bc_diploic_vein": {
+"la": "venae diploicae",
+"ta": "A12.3.05.201",
+"ta_en": "diploic veins"
+},
+"bc_endosteum": {
+"la": "endosteum",
+"ta": "A02.0.00.038",
+"ta_en": "endosteum"
+},
+"bc_epiphysis": {
+"la": "epiphysis",
+"ta": "A02.0.00.018",
+"ta_en": "epiphysis"
+},
+"bc_flat_bone_model": {
+"la": "os planum",
+"ta": "A02.0.00.013",
+"ta_en": "flat bone"
+},
+"bc_long_bone_model": {
+"la": "os longum",
+"ta": "A02.0.00.011",
+"ta_en": "long bone"
+},
+"bc_marrow_cavity": {
+"la": "cavitas medullaris",
+"ta": "A02.0.00.037",
+"ta_en": "medullary cavity"
+},
+"bc_metaphysis": {
+"la": "metaphysis",
+"ta": "A02.0.00.022",
+"ta_en": "metaphysis"
+},
+"bc_nutrient_artery": {
+"la": "a. nutricia",
+"ta": "A12.0.00.004",
+"ta_en": "nutrient artery"
+},
+"bc_nutrient_foramen": {
+"la": "foramen nutricium",
+"ta": "A02.0.00.041",
+"ta_en": "nutrient foramen"
+},
+"bc_periosteum": {
+"la": "periosteum",
+"ta": "A02.0.00.007",
+"ta_en": "periosteum"
+},
+"bc_spongy_bone": {
+"la": "substantia spongiosa",
+"ta": "A02.0.00.004",
+"ta_en": "spongy bone"
+},
+"bony_nasal_septum": {
+"la": "septum nasi osseum",
+"ta": "A02.1.00.087",
+"ta_en": "bony nasal septum"
+},
+"calcaneus": {
+"la": "calcaneus",
+"ta": "A02.5.11.001",
+"ta_en": "calcaneus"
+},
+"calcaneus.calcaneal_sulcus": {
+"la": "sulcus calcanei",
+"ta": "A02.5.11.008",
+"ta_en": "calcaneal sulcus"
+},
+"calcaneus.cuboid_articular_surface": {
+"la": "facies articularis cuboidea",
+"ta": "A02.5.11.015",
+"ta_en": "articular surface for cuboid"
+},
+"calcaneus.fibular_trochlea": {
+"la": "trochlea fibularis",
+"ta": "A02.5.11.014",
+"ta_en": "fibular trochlea"
+},
+"calcaneus.lateral_process": {
+"la": "processus lateralis tuberis calcanei",
+"ta": "A02.5.11.004",
+"ta_en": "lateral process"
+},
+"calcaneus.sustentaculum_tali": {
+"la": "sustentaculum tali",
+"ta": "A02.5.11.006",
+"ta_en": "sustentaculum tali"
+},
+"calcaneus.tarsal_sinus": {
+"la": "sinus tarsi",
+"ta": "A02.5.11.009",
+"ta_en": "tarsal sinus"
+},
+"calcaneus.tuberosity": {
+"la": "tuber calcanei",
+"ta": "A02.5.11.002",
+"ta_en": "calcaneal tuberosity"
+},
+"calvaria": {
+"la": "calvaria",
+"ta": "A02.1.00.032",
+"ta_en": "calvaria"
+},
+"capitate": {
+"la": "os capitatum",
+"ta": "A02.4.08.011",
+"ta_en": "capitate"
+},
+"carpals": {
+"la": "ossa carpi",
+"ta": "A02.4.08.001",
+"ta_en": "carpal bones"
+},
+"cervical_vertebrae": {
+"la": "vertebrae cervicales [C I - C VII]",
+"ta": "A02.2.02.001",
+"ta_en": "cervical vertebrae [C I - C VII]"
+},
+"choanae": {
+"la": "choana",
+"ta": "A06.1.02.003",
+"ta_en": "choana"
+},
+"clavicle": {
+"la": "clavicula",
+"ta": "A02.4.02.001",
+"ta_en": "clavicle"
+},
+"clavicle.acromial_end": {
+"la": "extremitas acromialis",
+"ta": "A02.4.02.007",
+"ta_en": "acromial end"
+},
+"clavicle.acromial_facet": {
+"la": "facies articularis acromialis",
+"ta": "A02.4.02.008",
+"ta_en": "acromial facet"
+},
+"clavicle.body": {
+"la": "corpus claviculae",
+"ta": "A02.4.02.005",
+"ta_en": "shaft of clavicle"
+},
+"clavicle.conoid_tubercle": {
+"la": "tuberculum conoideum",
+"ta": "A02.4.02.010",
+"ta_en": "conoid tubercle"
+},
+"clavicle.sternal_end": {
+"la": "extremitas sternalis",
+"ta": "A02.4.02.002",
+"ta_en": "sternal end"
+},
+"clavicle.subclavian_groove": {
+"la": "sulcus musculi subclavii",
+"ta": "A02.4.02.006",
+"ta_en": "subclavian groove"
+},
+"clavicle.trapezoid_line": {
+"la": "linea trapezoidea",
+"ta": "A02.4.02.011",
+"ta_en": "trapezoid line"
+},
+"clivus": {
+"la": "clivus",
+"ta": "A02.1.04.006",
+"ta_en": "clivus"
+},
+"coccyx": {
+"la": "os coccygis",
+"ta": "A02.2.06.001",
+"ta_en": "coccyx [coccygeal vertebrae I - IV]"
+},
+"coccyx.coccygeal_cornu": {
+"la": "cornu coccygeum",
+"ta": "A02.2.06.002",
+"ta_en": "coccygeal cornu"
+},
+"column.vertebral_canal": {
+"la": "canalis vertebralis",
+"ta": "A02.2.00.009",
+"ta_en": "vertebral canal"
+},
+"cranial_base": {
+"la": "basis cranii",
+"ta": "A02.1.00.044",
+"ta_en": "cranial base"
+},
+"cuboid": {
+"la": "os cuboideum",
+"ta": "A02.5.16.001",
+"ta_en": "cuboid"
+},
+"cuboid.tuberosity": {
+"la": "tuberositas ossis cuboidei",
+"ta": "A02.5.16.003",
+"ta_en": "tuberosity"
+},
+"distal_phalanx_1.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_1.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_1.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"distal_phalanx_1.tuberosity": {
+"la": "tuberositas phalangis distalis",
+"ta": "A02.4.10.005",
+"ta_en": "tuberosity of distal phalanx"
+},
+"distal_phalanx_2.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_2.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_2.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"distal_phalanx_2.tuberosity": {
+"la": "tuberositas phalangis distalis",
+"ta": "A02.4.10.005",
+"ta_en": "tuberosity of distal phalanx"
+},
+"distal_phalanx_3.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_3.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_3.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"distal_phalanx_3.tuberosity": {
+"la": "tuberositas phalangis distalis",
+"ta": "A02.4.10.005",
+"ta_en": "tuberosity of distal phalanx"
+},
+"distal_phalanx_4.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_4.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_4.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"distal_phalanx_4.tuberosity": {
+"la": "tuberositas phalangis distalis",
+"ta": "A02.4.10.005",
+"ta_en": "tuberosity of distal phalanx"
+},
+"distal_phalanx_5.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_5.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_5.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"distal_phalanx_5.tuberosity": {
+"la": "tuberositas phalangis distalis",
+"ta": "A02.4.10.005",
+"ta_en": "tuberosity of distal phalanx"
+},
+"distal_phalanx_hand_1.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_hand_1.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_hand_1.tuberosity": {
+"la": "tuberositas phalangis distalis",
+"ta": "A02.4.10.005",
+"ta_en": "tuberosity of distal phalanx"
+},
+"distal_phalanx_hand_2.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_hand_2.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_hand_3.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_hand_3.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_hand_4.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_hand_4.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"distal_phalanx_hand_5.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"distal_phalanx_hand_5.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"ethmoid_bone.cribriform_plate": {
+"la": "lamina cribrosa",
+"ta": "A02.1.07.002",
+"ta_en": "cribriform plate"
+},
+"ethmoid_bone.crista_galli": {
+"la": "crista galli",
+"ta": "A02.1.07.004",
+"ta_en": "crista galli"
+},
+"ethmoid_bone.ethmoidal_bulla": {
+"la": "bulla ethmoidalis",
+"ta": "A02.1.07.015",
+"ta_en": "ethmoidal bulla"
+},
+"ethmoid_bone.ethmoidal_cells": {
+"la": "cellulae ethmoidales",
+"ta": "A06.1.03.005",
+"ta_en": "ethmoidal cells"
+},
+"ethmoid_bone.labyrinth": {
+"la": "labyrinthus ethmoidalis",
+"ta": "A02.1.07.007",
+"ta_en": "ethmoidal labyrinth"
+},
+"ethmoid_bone.middle_nasal_concha": {
+"la": "concha nasalis media",
+"ta": "A02.1.07.014",
+"ta_en": "middle nasal concha"
+},
+"ethmoid_bone.orbital_plate": {
+"la": "lamina orbitalis",
+"ta": "A02.1.07.011",
+"ta_en": "orbital plate"
+},
+"ethmoid_bone.perpendicular_plate": {
+"la": "lamina perpendicularis",
+"ta": "A02.1.07.006",
+"ta_en": "perpendicular plate"
+},
+"ethmoid_bone.superior_nasal_concha": {
+"la": "concha nasalis superior",
+"ta": "A02.1.07.013",
+"ta_en": "superior nasal concha"
+},
+"femur": {
+"la": "femur",
+"ta": "A02.5.04.001",
+"ta_en": "femur"
+},
+"femur.adductor_tubercle": {
+"la": "tuberculum adductorium",
+"ta": "A02.5.04.023",
+"ta_en": "adductor tubercle"
+},
+"femur.body": {
+"la": "corpus femoris",
+"ta": "A02.5.04.012",
+"ta_en": "shaft of femur"
+},
+"femur.gluteal_tuberosity": {
+"la": "tuberositas glutea",
+"ta": "A02.5.04.017",
+"ta_en": "gluteal tuberosity"
+},
+"femur.greater_trochanter": {
+"la": "trochanter major",
+"ta": "A02.5.04.005",
+"ta_en": "greater trochanter"
+},
+"femur.head": {
+"la": "caput femoris",
+"ta": "A02.5.04.002",
+"ta_en": "head"
+},
+"femur.intercondylar_fossa": {
+"la": "fossa intercondylaris",
+"ta": "A02.5.04.028",
+"ta_en": "intercondylar fossa"
+},
+"femur.intertrochanteric_crest": {
+"la": "crista intertrochanterica",
+"ta": "A02.5.04.010",
+"ta_en": "intertrochanteric crest"
+},
+"femur.intertrochanteric_line": {
+"la": "linea intertrochanterica",
+"ta": "A02.5.04.009",
+"ta_en": "intertrochanteric line"
+},
+"femur.lateral_condyle": {
+"la": "condylus lateralis",
+"ta": "A02.5.04.024",
+"ta_en": "lateral condyle"
+},
+"femur.lateral_epicondyle": {
+"la": "epicondylus lateralis",
+"ta": "A02.5.04.025",
+"ta_en": "lateral epicondyle"
+},
+"femur.lateral_supracondylar_line": {
+"la": "linea supracondylaris lateralis",
+"ta": "A02.5.04.020",
+"ta_en": "lateral supracondylar line"
+},
+"femur.lesser_trochanter": {
+"la": "trochanter minor",
+"ta": "A02.5.04.007",
+"ta_en": "lesser trochanter"
+},
+"femur.linea_aspera": {
+"la": "linea aspera",
+"ta": "A02.5.04.013",
+"ta_en": "linea aspera"
+},
+"femur.linea_aspera_lateral_lip": {
+"la": "labium laterale",
+"ta": "A02.5.04.014",
+"ta_en": "lateral lip"
+},
+"femur.linea_aspera_medial_lip": {
+"la": "labium mediale",
+"ta": "A02.5.04.015",
+"ta_en": "medial lip"
+},
+"femur.medial_condyle": {
+"la": "condylus medialis",
+"ta": "A02.5.04.021",
+"ta_en": "medial condyle"
+},
+"femur.medial_epicondyle": {
+"la": "epicondylus medialis",
+"ta": "A02.5.04.022",
+"ta_en": "medial epicondyle"
+},
+"femur.medial_supracondylar_line": {
+"la": "linea supracondylaris medialis",
+"ta": "A02.5.04.019",
+"ta_en": "medial supracondylar line"
+},
+"femur.neck": {
+"la": "collum femoris",
+"ta": "A02.5.04.004",
+"ta_en": "neck"
+},
+"femur.nutrient_foramen": {
+"la": "foramen nutricium",
+"ta": "A02.0.00.041",
+"ta_en": "nutrient foramen"
+},
+"femur.patellar_surface": {
+"la": "facies patellaris",
+"ta": "A02.5.04.027",
+"ta_en": "patellar surface"
+},
+"femur.pectineal_line": {
+"la": "linea pectinea",
+"ta": "A02.5.04.016",
+"ta_en": "pectineal line"
+},
+"femur.popliteal_surface": {
+"la": "facies poplitea",
+"ta": "A02.5.04.018",
+"ta_en": "popliteal surface"
+},
+"femur.quadrate_tubercle": {
+"la": "tuberculum quadratum",
+"ta": "A02.5.04.011",
+"ta_en": "quadrate tubercle"
+},
+"femur.spiral_line": {
+"la": "linea pectinea",
+"ta": "A02.5.04.016",
+"ta_en": "pectineal line"
+},
+"femur.trochanteric_fossa": {
+"la": "fossa trochanterica",
+"ta": "A02.5.04.006",
+"ta_en": "trochanteric fossa"
+},
+"fibula": {
+"la": "fibula",
+"ta": "A02.5.07.001",
+"ta_en": "fibula"
+},
+"fibula.body": {
+"la": "corpus fibulae",
+"ta": "A02.5.07.006",
+"ta_en": "shaft"
+},
+"fibula.head": {
+"la": "caput fibulae",
+"ta": "A02.5.07.002",
+"ta_en": "head"
+},
+"fibula.interosseous_crest": {
+"la": "margo interosseus",
+"ta": "A02.5.07.012",
+"ta_en": "interosseous border"
+},
+"fibula.lateral_malleolus": {
+"la": "malleolus lateralis",
+"ta": "A02.5.07.014",
+"ta_en": "lateral malleolus"
+},
+"fibula.malleolar_articular_facet": {
+"la": "facies articularis malleoli lateralis",
+"ta": "A02.5.07.015",
+"ta_en": "articular facet"
+},
+"fibula.malleolar_fossa": {
+"la": "fossa malleoli lateralis",
+"ta": "A02.5.07.016",
+"ta_en": "malleolar fossa"
+},
+"fibula.malleolar_groove": {
+"la": "sulcus malleolaris",
+"ta": "A02.5.07.017",
+"ta_en": "malleolar groove"
+},
+"fibula.neck": {
+"la": "collum fibulae",
+"ta": "A02.5.07.005",
+"ta_en": "neck"
+},
+"fibula.nutrient_foramen": {
+"la": "foramen nutricium",
+"ta": "A02.0.00.041",
+"ta_en": "nutrient foramen"
+},
+"foramen_lacerum": {
+"la": "foramen lacerum",
+"ta": "A02.1.00.055",
+"ta_en": "foramen lacerum"
+},
+"frontal_bone": {
+"la": "os frontale",
+"ta": "A02.1.03.001",
+"ta_en": "frontal bone"
+},
+"frontal_bone.foramen_caecum": {
+"la": "foramen caecum",
+"ta": "A02.1.03.018",
+"ta_en": "foramen caecum"
+},
+"frontal_bone.frontal_sinus": {
+"la": "sinus frontalis",
+"ta": "A02.1.03.029",
+"ta_en": "frontal sinus"
+},
+"frontal_bone.frontal_tuber": {
+"la": "tuber frontale",
+"ta": "A02.1.03.004",
+"ta_en": "frontal tuber"
+},
+"frontal_bone.nasal_spine": {
+"la": "spina nasalis",
+"ta": "A02.1.03.020",
+"ta_en": "nasal spine"
+},
+"frontal_bone.orbital_part": {
+"la": "pars orbitalis",
+"ta": "A02.1.03.022",
+"ta_en": "orbital part"
+},
+"frontal_bone.superciliary_arch": {
+"la": "arcus superciliaris",
+"ta": "A02.1.03.005",
+"ta_en": "superciliary arch"
+},
+"frontal_bone.supraorbital_foramen": {
+"la": "incisura",
+"ta": "A02.0.00.033",
+"ta_en": "notch"
+},
+"frontal_bone.zygomatic_process": {
+"la": "processus zygomaticus",
+"ta": "A02.1.03.014",
+"ta_en": "zygomatic process"
+},
+"hamate": {
+"la": "os hamatum",
+"ta": "A02.4.08.012",
+"ta_en": "hamate"
+},
+"hamate.hook": {
+"la": "hamulus ossis hamati",
+"ta": "A02.4.08.013",
+"ta_en": "hook"
+},
+"hard_palate": {
+"la": "palatum durum",
+"ta": "A05.1.01.103",
+"ta_en": "hard palate"
+},
+"hip_bone": {
+"la": "os coxae",
+"ta": "A02.5.01.001",
+"ta_en": "hip bone"
+},
+"hip_bone.acetabular_fossa": {
+"la": "fossa acetabuli",
+"ta": "A02.5.01.004",
+"ta_en": "acetabular fossa"
+},
+"hip_bone.acetabular_margin": {
+"la": "limbus acetabuli",
+"ta": "A02.5.01.003",
+"ta_en": "acetabular margin"
+},
+"hip_bone.acetabular_notch": {
+"la": "incisura acetabuli",
+"ta": "A02.5.01.005",
+"ta_en": "acetabular notch"
+},
+"hip_bone.acetabulum": {
+"la": "acetabulum",
+"ta": "A02.5.01.002",
+"ta_en": "acetabulum"
+},
+"hip_bone.ala_of_ilium": {
+"la": "ala ossis ilii",
+"ta": "A02.5.01.104",
+"ta_en": "ala of ilium"
+},
+"hip_bone.anterior_gluteal_line": {
+"la": "linea glutea anterior",
+"ta": "A02.5.01.117",
+"ta_en": "anterior gluteal line"
+},
+"hip_bone.anterior_inferior_iliac_spine": {
+"la": "spina iliaca anterior inferior",
+"ta": "A02.5.01.112",
+"ta_en": "anterior inferior iliac spine"
+},
+"hip_bone.anterior_superior_iliac_spine": {
+"la": "spina iliaca anterior superior",
+"ta": "A02.5.01.111",
+"ta_en": "anterior superior iliac spine"
+},
+"hip_bone.arcuate_line": {
+"la": "linea arcuata",
+"ta": "A02.5.01.105",
+"ta_en": "arcuate line"
+},
+"hip_bone.auricular_surface": {
+"la": "facies auricularis",
+"ta": "A02.5.01.121",
+"ta_en": "auricular surface"
+},
+"hip_bone.body_of_ischium": {
+"la": "corpus ossis ischii",
+"ta": "A02.5.01.202",
+"ta_en": "body"
+},
+"hip_bone.body_of_pubis": {
+"la": "corpus ossis pubis",
+"ta": "A02.5.01.302",
+"ta_en": "body"
+},
+"hip_bone.greater_sciatic_notch": {
+"la": "incisura ischiadica major",
+"ta": "A02.5.01.009",
+"ta_en": "greater sciatic notch"
+},
+"hip_bone.iliac_crest": {
+"la": "crista iliaca",
+"ta": "A02.5.01.106",
+"ta_en": "iliac crest"
+},
+"hip_bone.iliac_crest_inner_lip": {
+"la": "labium internum",
+"ta": "A02.5.01.110",
+"ta_en": "inner lip"
+},
+"hip_bone.iliac_crest_outer_lip": {
+"la": "labium externum",
+"ta": "A02.5.01.107",
+"ta_en": "outer lip"
+},
+"hip_bone.iliac_fossa": {
+"la": "fossa iliaca",
+"ta": "A02.5.01.115",
+"ta_en": "iliac fossa"
+},
+"hip_bone.iliac_tuberosity": {
+"la": "tuberositas iliaca",
+"ta": "A02.5.01.122",
+"ta_en": "iliac tuberosity"
+},
+"hip_bone.ilium": {
+"la": "os ilium",
+"ta": "A02.5.01.101",
+"ta_en": "ilium"
+},
+"hip_bone.inferior_gluteal_line": {
+"la": "linea glutea inferior",
+"ta": "A02.5.01.119",
+"ta_en": "inferior gluteal line"
+},
+"hip_bone.inferior_pubic_ramus": {
+"la": "ramus inferior ossis pubis",
+"ta": "A02.5.01.313",
+"ta_en": "inferior pubic ramus"
+},
+"hip_bone.ischial_spine": {
+"la": "spina ischiadica",
+"ta": "A02.5.01.205",
+"ta_en": "ischial spine"
+},
+"hip_bone.ischial_tuberosity": {
+"la": "tuber ischiadicum",
+"ta": "A02.5.01.204",
+"ta_en": "ischial tuberosity"
+},
+"hip_bone.ischiopubic_ramus": {
+"la": "ramus ischiopubicus",
+"ta": "A02.5.01.007",
+"ta_en": "ischiopubic ramus"
+},
+"hip_bone.ischium": {
+"la": "os ischii",
+"ta": "A02.5.01.201",
+"ta_en": "ischium"
+},
+"hip_bone.lesser_sciatic_notch": {
+"la": "incisura ischiadica minor",
+"ta": "A02.5.01.206",
+"ta_en": "lesser sciatic notch"
+},
+"hip_bone.lunate_surface": {
+"la": "facies lunata",
+"ta": "A02.5.01.006",
+"ta_en": "lunate surface"
+},
+"hip_bone.obturator_crest": {
+"la": "crista obturatoria",
+"ta": "A02.5.01.309",
+"ta_en": "obturator crest"
+},
+"hip_bone.obturator_foramen": {
+"la": "foramen obturatum",
+"ta": "A02.5.01.008",
+"ta_en": "obturator foramen"
+},
+"hip_bone.obturator_groove": {
+"la": "sulcus obturatorius",
+"ta": "A02.5.01.310",
+"ta_en": "obturator groove"
+},
+"hip_bone.pecten_pubis": {
+"la": "pecten ossis pubis",
+"ta": "A02.5.01.308",
+"ta_en": "pecten pubis"
+},
+"hip_bone.posterior_gluteal_line": {
+"la": "linea glutea posterior",
+"ta": "A02.5.01.118",
+"ta_en": "posterior gluteal line"
+},
+"hip_bone.posterior_inferior_iliac_spine": {
+"la": "spina iliaca posterior inferior",
+"ta": "A02.5.01.114",
+"ta_en": "posterior inferior iliac spine"
+},
+"hip_bone.posterior_superior_iliac_spine": {
+"la": "spina iliaca posterior superior",
+"ta": "A02.5.01.113",
+"ta_en": "posterior superior iliac spine"
+},
+"hip_bone.pubic_crest": {
+"la": "crista pubica",
+"ta": "A02.5.01.305",
+"ta_en": "pubic crest"
+},
+"hip_bone.pubic_tubercle": {
+"la": "tuberculum pubicum",
+"ta": "A02.5.01.303",
+"ta_en": "pubic tubercle"
+},
+"hip_bone.pubis": {
+"la": "os pubis",
+"ta": "A02.5.01.301",
+"ta_en": "pubis"
+},
+"hip_bone.superior_pubic_ramus": {
+"la": "ramus superior ossis pubis",
+"ta": "A02.5.01.306",
+"ta_en": "superior pubic ramus"
+},
+"hip_bone.symphysial_surface": {
+"la": "facies symphysialis",
+"ta": "A02.5.01.304",
+"ta_en": "symphysial surface"
+},
+"humerus": {
+"la": "humerus",
+"ta": "A02.4.04.001",
+"ta_en": "humerus"
+},
+"humerus.anatomical_neck": {
+"la": "collum anatomicum",
+"ta": "A02.4.04.003",
+"ta_en": "anatomical neck"
+},
+"humerus.anterolateral_surface": {
+"la": "facies anterolateralis",
+"ta": "A02.4.04.012",
+"ta_en": "anterolateral surface"
+},
+"humerus.anteromedial_surface": {
+"la": "facies anteromedialis",
+"ta": "A02.4.04.011",
+"ta_en": "anteromedial surface"
+},
+"humerus.body": {
+"la": "corpus humeri",
+"ta": "A02.4.04.010",
+"ta_en": "shaft of humerus"
+},
+"humerus.capitulum": {
+"la": "capitulum humeri",
+"ta": "A02.4.04.022",
+"ta_en": "capitulum"
+},
+"humerus.condyle": {
+"la": "condylus humeri",
+"ta": "A02.4.04.021",
+"ta_en": "condyle of humerus"
+},
+"humerus.coronoid_fossa": {
+"la": "fossa coronoidea",
+"ta": "A02.4.04.025",
+"ta_en": "coronoid fossa"
+},
+"humerus.crest_of_greater_tubercle": {
+"la": "crista tuberculi majoris",
+"ta": "A02.4.04.008",
+"ta_en": "crest of greater tubercle"
+},
+"humerus.crest_of_lesser_tubercle": {
+"la": "crista tuberculi minoris",
+"ta": "A02.4.04.009",
+"ta_en": "crest of lesser tubercle"
+},
+"humerus.deltoid_tuberosity": {
+"la": "tuberositas deltoidea",
+"ta": "A02.4.04.020",
+"ta_en": "deltoid tuberosity"
+},
+"humerus.greater_tubercle": {
+"la": "tuberculum majus",
+"ta": "A02.4.04.005",
+"ta_en": "greater tubercle"
+},
+"humerus.head": {
+"la": "caput humeri",
+"ta": "A02.4.04.002",
+"ta_en": "head"
+},
+"humerus.intertubercular_sulcus": {
+"la": "sulcus intertubercularis",
+"ta": "A02.4.04.007",
+"ta_en": "intertubercular sulcus"
+},
+"humerus.lateral_epicondyle": {
+"la": "epicondylus lateralis",
+"ta": "A02.4.04.029",
+"ta_en": "lateral epicondyle"
+},
+"humerus.lateral_supracondylar_ridge": {
+"la": "crista supraepicondylaris lateralis",
+"ta": "A02.4.04.019",
+"ta_en": "lateral supraepicondylar ridge"
+},
+"humerus.lesser_tubercle": {
+"la": "tuberculum minus",
+"ta": "A02.4.04.006",
+"ta_en": "lesser tubercle"
+},
+"humerus.medial_border": {
+"la": "margo medialis",
+"ta": "A02.4.04.015",
+"ta_en": "medial border"
+},
+"humerus.medial_epicondyle": {
+"la": "epicondylus medialis",
+"ta": "A02.4.04.027",
+"ta_en": "medial epicondyle"
+},
+"humerus.medial_supracondylar_ridge": {
+"la": "crista supraepicondylaris medialis",
+"ta": "A02.4.04.016",
+"ta_en": "medial supraepicondylar ridge"
+},
+"humerus.nutrient_foramen": {
+"la": "foramen nutricium",
+"ta": "A02.0.00.041",
+"ta_en": "nutrient foramen"
+},
+"humerus.olecranon_fossa": {
+"la": "fossa olecrani",
+"ta": "A02.4.04.024",
+"ta_en": "olecranon fossa"
+},
+"humerus.posterior_surface": {
+"la": "facies posterior",
+"ta": "A02.4.04.013",
+"ta_en": "posterior surface"
+},
+"humerus.radial_fossa": {
+"la": "fossa radialis",
+"ta": "A02.4.04.026",
+"ta_en": "radial fossa"
+},
+"humerus.radial_groove": {
+"la": "sulcus nervi radialis",
+"ta": "A02.4.04.014",
+"ta_en": "radial groove"
+},
+"humerus.surgical_neck": {
+"la": "collum chirurgicum",
+"ta": "A02.4.04.004",
+"ta_en": "surgical neck"
+},
+"humerus.trochlea": {
+"la": "trochlea humeri",
+"ta": "A02.4.04.023",
+"ta_en": "trochlea"
+},
+"humerus.ulnar_nerve_groove": {
+"la": "sulcus nervi ulnaris",
+"ta": "A02.4.04.028",
+"ta_en": "groove for ulnar nerve"
+},
+"hyoid_bone": {
+"la": "os hyoideum",
+"ta": "A02.1.16.001",
+"ta_en": "hyoid bone"
+},
+"inferior_nasal_concha": {
+"la": "concha nasalis inferior",
+"ta": "A02.1.08.001",
+"ta_en": "inferior nasal concha"
+},
+"inferior_nasal_concha.lacrimal_process": {
+"la": "processus lacrimalis",
+"ta": "A02.1.08.002",
+"ta_en": "lacrimal process"
+},
+"inferior_orbital_fissure": {
+"la": "fissura orbitalis inferior",
+"ta": "A02.1.00.084",
+"ta_en": "inferior orbital fissure"
+},
+"intermediate_cuneiform": {
+"la": "os cuneiforme intermedium",
+"ta": "A02.5.14.001",
+"ta_en": "intermediate cuneiform"
+},
+"joint.acromioclavicular": {
+"la": "articulatio acromioclavicularis",
+"ta": "A03.5.03.001",
+"ta_en": "acromioclavicular joint"
+},
+"joint.ankle": {
+"la": "articulatio talocruralis",
+"ta": "A03.6.10.002",
+"ta_en": "ankle joint"
+},
+"joint.atlanto_axial_lateral": {
+"la": "articulatio atlantoaxialis lateralis",
+"ta": "A03.2.05.001",
+"ta_en": "lateral atlanto-axial joint"
+},
+"joint.atlanto_axial_median": {
+"la": "articulatio atlantoaxialis mediana",
+"ta": "A03.2.04.001",
+"ta_en": "median atlanto-axial joint"
+},
+"joint.atlanto_occipital": {
+"la": "articulatio atlantooccipitalis",
+"ta": "A03.1.08.001",
+"ta_en": "atlanto-occipital joint"
+},
+"joint.carpometacarpal": {
+"la": "articulationes carpometacarpales",
+"ta": "A03.5.11.301",
+"ta_en": "carpometacarpal joints"
+},
+"joint.coronal_suture": {
+"la": "sutura coronalis",
+"ta": "A03.1.02.002",
+"ta_en": "coronal suture"
+},
+"joint.costotransverse": {
+"la": "articulatio costotransversaria",
+"ta": "A03.3.04.005",
+"ta_en": "costotransverse joint"
+},
+"joint.elbow": {
+"la": "articulatio cubiti",
+"ta": "A03.5.09.001",
+"ta_en": "elbow joint"
+},
+"joint.ethmoidomaxillary_suture": {
+"la": "sutura ethmoidomaxillaris",
+"ta": "A03.1.02.019",
+"ta_en": "ethmoidomaxillary suture"
+},
+"joint.frontonasal_suture": {
+"la": "sutura frontonasalis",
+"ta": "A03.1.02.013",
+"ta_en": "frontonasal suture"
+},
+"joint.frontozygomatic_suture": {
+"la": "sutura frontozygomatica",
+"ta": "A03.1.02.017",
+"ta_en": "frontozygomatic suture"
+},
+"joint.glenohumeral": {
+"la": "articulatio humeri",
+"ta": "A03.5.08.001",
+"ta_en": "glenohumeral joint"
+},
+"joint.hip": {
+"la": "articulatio coxae",
+"ta": "A03.6.07.001",
+"ta_en": "hip joint"
+},
+"joint.interchondral": {
+"la": "articulationes interchondrales",
+"ta": "A03.3.07.001",
+"ta_en": "interchondral joints"
+},
+"joint.intermaxillary_suture": {
+"la": "sutura intermaxillaris",
+"ta": "A03.1.02.029",
+"ta_en": "intermaxillary suture"
+},
+"joint.interphalangeal_hand": {
+"la": "articulationes interphalangeae manus",
+"ta": "A03.5.11.601",
+"ta_en": "interphalangeal joints of hand"
+},
+"joint.knee": {
+"la": "articulatio genus",
+"ta": "A03.6.08.001",
+"ta_en": "knee joint"
+},
+"joint.lambdoid_suture": {
+"la": "sutura lambdoidea",
+"ta": "A03.1.02.004",
+"ta_en": "lambdoid suture"
+},
+"joint.lumbosacral": {
+"la": "articulatio lumbosacralis",
+"ta": "A03.2.07.001",
+"ta_en": "lumbosacral joint"
+},
+"joint.manubriosternal": {
+"la": "symphysis manubriosternalis",
+"ta": "A03.3.02.006",
+"ta_en": "manubriosternal joint"
+},
+"joint.median_palatine_suture": {
+"la": "sutura palatina mediana",
+"ta": "A03.1.02.032",
+"ta_en": "median palatine suture"
+},
+"joint.metacarpophalangeal": {
+"la": "articulationes metacarpophalangeae",
+"ta": "A03.5.11.501",
+"ta_en": "metacarpophalangeal joints"
+},
+"joint.occipitomastoid_suture": {
+"la": "sutura occipitomastoidea",
+"ta": "A03.1.02.005",
+"ta_en": "occipitomastoid suture"
+},
+"joint.parietomastoid_suture": {
+"la": "sutura parietomastoidea",
+"ta": "A03.1.02.011",
+"ta_en": "parietomastoid suture"
+},
+"joint.petro_occipital_fissure": {
+"la": "fissura petrooccipitalis",
+"ta": "A02.1.00.047",
+"ta_en": "petro-occipital fissure"
+},
+"joint.pubic_symphysis": {
+"la": "symphysis pubica",
+"ta": "A03.6.02.001",
+"ta_en": "pubic symphysis"
+},
+"joint.sacrococcygeal": {
+"la": "articulatio sacrococcygea",
+"ta": "A03.2.08.001",
+"ta_en": "sacrococcygeal joint"
+},
+"joint.sagittal_suture": {
+"la": "sutura sagittalis",
+"ta": "A03.1.02.003",
+"ta_en": "sagittal suture"
+},
+"joint.spheno_occipital": {
+"la": "synchondrosis",
+"ta": "A03.0.00.016",
+"ta_en": "synchondrosis"
+},
+"joint.sphenofrontal_suture": {
+"la": "sutura sphenofrontalis",
+"ta": "A03.1.02.006",
+"ta_en": "sphenofrontal suture"
+},
+"joint.sphenoparietal_suture": {
+"la": "sutura sphenoparietalis",
+"ta": "A03.1.02.009",
+"ta_en": "sphenoparietal suture"
+},
+"joint.sphenosquamous_suture": {
+"la": "sutura sphenosquamosa",
+"ta": "A03.1.02.008",
+"ta_en": "sphenosquamous suture"
+},
+"joint.sphenozygomatic_suture": {
+"la": "sutura sphenozygomatica",
+"ta": "A03.1.02.022",
+"ta_en": "sphenozygomatic suture"
+},
+"joint.squamous_suture": {
+"la": "sutura squamosa",
+"ta": "A03.0.00.010",
+"ta_en": "squamous suture"
+},
+"joint.sternoclavicular": {
+"la": "articulatio sternoclavicularis",
+"ta": "A03.5.04.001",
+"ta_en": "sternoclavicular joint"
+},
+"joint.sternocostal": {
+"la": "articulationes sternocostales",
+"ta": "A03.3.05.001",
+"ta_en": "sternocostal joints"
+},
+"joint.subtalar": {
+"la": "articulatio subtalaris",
+"ta": "A03.6.10.101",
+"ta_en": "subtalar joint"
+},
+"joint.superior_tibiofibular": {
+"la": "articulatio tibiofibularis",
+"ta": "A03.6.09.001",
+"ta_en": "tibiofibular joint"
+},
+"joint.temporomandibular": {
+"la": "articulatio temporomandibularis",
+"ta": "A03.1.07.001",
+"ta_en": "temporomandibular joint"
+},
+"joint.xiphisternal": {
+"la": "symphysis xiphosternalis",
+"ta": "A03.3.02.005",
+"ta_en": "xiphisternal joint"
+},
+"joint.zygomaticomaxillary_suture": {
+"la": "sutura zygomaticomaxillaris",
+"ta": "A03.1.02.018",
+"ta_en": "zygomaticomaxillary suture"
+},
+"jugular_foramen": {
+"la": "foramen jugulare",
+"ta": "A02.1.00.054",
+"ta_en": "jugular foramen"
+},
+"lacrimal_bone": {
+"la": "os lacrimale",
+"ta": "A02.1.09.001",
+"ta_en": "lacrimal bone"
+},
+"lacrimal_bone.lacrimal_hamulus": {
+"la": "hamulus lacrimalis",
+"ta": "A02.1.09.004",
+"ta_en": "lacrimal hamulus"
+},
+"lacrimal_bone.lacrimal_sac_fossa": {
+"la": "fossa sacci lacrimalis",
+"ta": "A02.1.00.082",
+"ta_en": "fossa for lacrimal sac"
+},
+"lateral_cuneiform": {
+"la": "os cuneiforme laterale",
+"ta": "A02.5.15.001",
+"ta_en": "lateral cuneiform"
+},
+"lig.acetabular_labrum": {
+"la": "labrum acetabuli",
+"ta": "A03.6.07.008",
+"ta_en": "acetabular labrum"
+},
+"lig.anterior_cruciate": {
+"la": "lig. cruciatum anterius",
+"ta": "A03.6.08.007",
+"ta_en": "anterior cruciate ligament"
+},
+"lig.anterior_longitudinal": {
+"la": "lig. longitudinale anterius",
+"ta": "A03.2.01.007",
+"ta_en": "anterior longitudinal ligament"
+},
+"lig.anterior_talofibular": {
+"la": "lig. talofibulare anterius",
+"ta": "A03.6.10.009",
+"ta_en": "anterior talofibular ligament"
+},
+"lig.apical_dens": {
+"la": "lig. apicis dentis",
+"ta": "A03.2.04.003",
+"ta_en": "apical ligament of dens"
+},
+"lig.calcaneofibular": {
+"la": "lig. calcaneofibulare",
+"ta": "A03.6.10.011",
+"ta_en": "calcaneofibular ligament"
+},
+"lig.conoid": {
+"la": "lig. conoideum",
+"ta": "A03.5.03.006",
+"ta_en": "conoid ligament"
+},
+"lig.coracoclavicular": {
+"la": "lig. coracoclaviculare",
+"ta": "A03.5.03.004",
+"ta_en": "coracoclavicular ligament"
+},
+"lig.costoclavicular": {
+"la": "lig. costoclaviculare",
+"ta": "A03.5.04.005",
+"ta_en": "costoclavicular ligament"
+},
+"lig.fibular_collateral": {
+"la": "lig. collaterale fibulare",
+"ta": "A03.6.08.011",
+"ta_en": "fibular collateral ligament"
+},
+"lig.flexor_retinaculum_hand": {
+"la": "retinaculum musculorum flexorum",
+"ta": "A04.6.03.013",
+"ta_en": "flexor retinaculum"
+},
+"lig.glenoid_labrum": {
+"la": "labrum glenoidale",
+"ta": "A03.5.08.002",
+"ta_en": "glenoid labrum"
+},
+"lig.head_of_femur": {
+"la": "lig. capitis femoris",
+"ta": "A03.6.07.010",
+"ta_en": "ligament of head of femur"
+},
+"lig.iliofemoral": {
+"la": "lig. iliofemorale",
+"ta": "A03.6.07.003",
+"ta_en": "iliofemoral ligament"
+},
+"lig.iliotibial_tract": {
+"la": "tractus iliotibialis",
+"ta": "A04.7.03.003",
+"ta_en": "iliotibial tract"
+},
+"lig.inguinal": {
+"la": "lig. inguinale",
+"ta": "A04.5.01.009",
+"ta_en": "inguinal ligament"
+},
+"lig.interosseous_membrane_forearm": {
+"la": "membrana interossea antebrachii",
+"ta": "A03.5.06.002",
+"ta_en": "interosseous membrane of forearm"
+},
+"lig.interosseous_membrane_leg": {
+"la": "membrana interossea cruris",
+"ta": "A03.6.05.002",
+"ta_en": "interosseous membrane of leg"
+},
+"lig.intra_articular_costal": {
+"la": "lig. intraarticulare capitis costae",
+"ta": "A03.3.04.004",
+"ta_en": "intra-articular ligament of head of rib"
+},
+"lig.lateral_meniscus": {
+"la": "meniscus lateralis",
+"ta": "A03.6.08.002",
+"ta_en": "lateral meniscus"
+},
+"lig.long_plantar": {
+"la": "lig. plantare longum",
+"ta": "A03.6.10.517",
+"ta_en": "long plantar ligament"
+},
+"lig.medial_meniscus": {
+"la": "meniscus medialis",
+"ta": "A03.6.08.005",
+"ta_en": "medial meniscus"
+},
+"lig.nuchal": {
+"la": "lig. nuchae",
+"ta": "A03.2.01.006",
+"ta_en": "ligamentum nuchae"
+},
+"lig.patellar": {
+"la": "lig. patellae",
+"ta": "A03.6.08.015",
+"ta_en": "patellar ligament"
+},
+"lig.posterior_cruciate": {
+"la": "lig. cruciatum posterius",
+"ta": "A03.6.08.008",
+"ta_en": "posterior cruciate ligament"
+},
+"lig.posterior_talofibular": {
+"la": "lig. talofibulare posterius",
+"ta": "A03.6.10.010",
+"ta_en": "posterior talofibular ligament"
+},
+"lig.sacrospinous": {
+"la": "lig. sacrospinale",
+"ta": "A03.6.03.007",
+"ta_en": "sacrospinous ligament"
+},
+"lig.sacrotuberous": {
+"la": "lig. sacrotuberale",
+"ta": "A03.6.03.005",
+"ta_en": "sacrotuberous ligament"
+},
+"lig.sphenomandibular": {
+"la": "lig. sphenomandibulare",
+"ta": "A03.1.07.007",
+"ta_en": "sphenomandibular ligament"
+},
+"lig.stylohyoid": {
+"la": "lig. stylohyoideum",
+"ta": "A03.1.01.003",
+"ta_en": "stylohyoid ligament"
+},
+"lig.stylomandibular": {
+"la": "lig. stylomandibulare",
+"ta": "A03.1.07.008",
+"ta_en": "stylomandibular ligament"
+},
+"lig.superior_transverse_scapular": {
+"la": "lig. transversum scapulae superius",
+"ta": "A03.5.01.003",
+"ta_en": "superior transverse scapular ligament"
+},
+"lig.tibial_collateral": {
+"la": "lig. collaterale tibiale",
+"ta": "A03.6.08.012",
+"ta_en": "tibial collateral ligament"
+},
+"lig.transverse_acetabular": {
+"la": "lig. transversum acetabuli",
+"ta": "A03.6.07.009",
+"ta_en": "transverse acetabular ligament"
+},
+"lig.transverse_atlas": {
+"la": "lig. transversum atlantis",
+"ta": "A03.2.04.006",
+"ta_en": "transverse ligament of atlas"
+},
+"lig.trapezoid": {
+"la": "lig. trapezoideum",
+"ta": "A03.5.03.005",
+"ta_en": "trapezoid ligament"
+},
+"lumbar_vertebrae": {
+"la": "vertebrae lumbales [L I - L V]",
+"ta": "A02.2.04.001",
+"ta_en": "lumbar vertebrae [L I - L V]"
+},
+"lunate": {
+"la": "os lunatum",
+"ta": "A02.4.08.005",
+"ta_en": "lunate"
+},
+"mandible": {
+"la": "mandibula",
+"ta": "A02.1.15.001",
+"ta_en": "mandible"
+},
+"mandible.alveolar_part": {
+"la": "pars alveolaris",
+"ta": "A02.1.15.016",
+"ta_en": "alveolar part"
+},
+"mandible.angle": {
+"la": "angulus mandibulae",
+"ta": "A02.1.15.025",
+"ta_en": "angle of mandible"
+},
+"mandible.body": {
+"la": "corpus mandibulae",
+"ta": "A02.1.15.002",
+"ta_en": "body of mandible"
+},
+"mandible.condylar_process": {
+"la": "processus condylaris",
+"ta": "A02.1.15.035",
+"ta_en": "condylar process"
+},
+"mandible.coronoid_process": {
+"la": "processus coronoideus",
+"ta": "A02.1.15.032",
+"ta_en": "coronoid process"
+},
+"mandible.dental_alveoli": {
+"la": "alveoli dentales",
+"ta": "A02.1.15.018",
+"ta_en": "dental alveoli"
+},
+"mandible.digastric_fossa": {
+"la": "fossa digastrica",
+"ta": "A02.1.15.009",
+"ta_en": "digastric fossa"
+},
+"mandible.head": {
+"la": "caput mandibulae",
+"ta": "A02.1.15.036",
+"ta_en": "head of mandible"
+},
+"mandible.inferior_mental_spine": {
+"la": "spina mentalis inferior",
+"ta": "A02.1.15.011",
+"ta_en": "inferior mental spine"
+},
+"mandible.lingula": {
+"la": "lingula mandibulae",
+"ta": "A02.1.15.029",
+"ta_en": "lingula"
+},
+"mandible.mandibular_foramen": {
+"la": "foramen mandibulae",
+"ta": "A02.1.15.028",
+"ta_en": "mandibular foramen"
+},
+"mandible.mandibular_notch": {
+"la": "incisura mandibulae",
+"ta": "A02.1.15.034",
+"ta_en": "mandibular notch"
+},
+"mandible.masseteric_tuberosity": {
+"la": "tuberositas masseterica",
+"ta": "A02.1.15.026",
+"ta_en": "masseteric tuberosity"
+},
+"mandible.mental_foramen": {
+"la": "foramen mentale",
+"ta": "A02.1.15.007",
+"ta_en": "mental foramen"
+},
+"mandible.mental_protuberance": {
+"la": "protuberantia mentalis",
+"ta": "A02.1.15.005",
+"ta_en": "mental protuberance"
+},
+"mandible.mental_tubercle": {
+"la": "tuberculum mentale",
+"ta": "A02.1.15.006",
+"ta_en": "mental tubercle"
+},
+"mandible.mylohyoid_line": {
+"la": "linea mylohyoidea",
+"ta": "A02.1.15.012",
+"ta_en": "mylohyoid line"
+},
+"mandible.neck": {
+"la": "collum mandibulae",
+"ta": "A02.1.15.037",
+"ta_en": "neck of mandible"
+},
+"mandible.oblique_line": {
+"la": "linea obliqua",
+"ta": "A02.1.15.008",
+"ta_en": "oblique line"
+},
+"mandible.pterygoid_fovea": {
+"la": "fovea pterygoidea",
+"ta": "A02.1.15.038",
+"ta_en": "pterygoid fovea"
+},
+"mandible.pterygoid_tuberosity": {
+"la": "tuberositas pterygoidea",
+"ta": "A02.1.15.027",
+"ta_en": "pterygoid tuberosity"
+},
+"mandible.ramus": {
+"la": "ramus mandibulae",
+"ta": "A02.1.15.024",
+"ta_en": "ramus of mandible"
+},
+"mandible.retromolar_triangle": {
+"la": "trigonum retromolare",
+"ta": "A02.1.15.022",
+"ta_en": "retromolar triangle"
+},
+"mandible.sublingual_fossa": {
+"la": "fovea sublingualis",
+"ta": "A02.1.15.014",
+"ta_en": "sublingual fossa"
+},
+"mandible.submandibular_fossa": {
+"la": "fovea submandibularis",
+"ta": "A02.1.15.015",
+"ta_en": "submandibular fossa"
+},
+"mandible.superior_mental_spine": {
+"la": "spina mentalis superior",
+"ta": "A02.1.15.010",
+"ta_en": "superior mental spine"
+},
+"mandible.symphysis": {
+"la": "symphysis mandibulae",
+"ta": "A02.1.15.004",
+"ta_en": "mandibular symphysis"
+},
+"manubrium.clavicular_notch": {
+"la": "incisura clavicularis",
+"ta": "A02.3.03.003",
+"ta_en": "clavicular notch"
+},
+"manubrium.costal_notches": {
+"la": "incisurae costales",
+"ta": "A02.3.03.008",
+"ta_en": "costal notches"
+},
+"manubrium.jugular_notch": {
+"la": "incisura jugularis",
+"ta": "A02.3.03.004",
+"ta_en": "jugular notch"
+},
+"manubrium.sternal_angle": {
+"la": "angulus sterni",
+"ta": "A02.3.03.005",
+"ta_en": "sternal angle"
+},
+"mastoid_fontanelle": {
+"la": "fonticulus mastoideus",
+"ta": "A02.1.00.031",
+"ta_en": "mastoid fontanelle"
+},
+"maxilla": {
+"la": "maxilla",
+"ta": "A02.1.12.001",
+"ta_en": "maxilla"
+},
+"maxilla.alveolar_canals": {
+"la": "canales alveolares",
+"ta": "A02.1.12.015",
+"ta_en": "alveolar canals"
+},
+"maxilla.alveolar_process": {
+"la": "processus alveolaris",
+"ta": "A02.1.12.035",
+"ta_en": "alveolar process"
+},
+"maxilla.anterior_nasal_spine": {
+"la": "spina nasalis anterior",
+"ta": "A02.1.12.011",
+"ta_en": "anterior nasal spine"
+},
+"maxilla.body": {
+"la": "corpus maxillae",
+"ta": "A02.1.12.002",
+"ta_en": "body of maxilla"
+},
+"maxilla.canine_fossa": {
+"la": "fossa canina",
+"ta": "A02.1.12.009",
+"ta_en": "canine fossa"
+},
+"maxilla.dental_alveoli": {
+"la": "alveoli dentales",
+"ta": "A02.1.12.037",
+"ta_en": "dental alveoli"
+},
+"maxilla.frontal_process": {
+"la": "processus frontalis",
+"ta": "A02.1.12.024",
+"ta_en": "frontal process"
+},
+"maxilla.maxillary_tuberosity": {
+"la": "tuber maxillae",
+"ta": "A02.1.12.016",
+"ta_en": "maxillary tuberosity"
+},
+"maxilla.orbital_surface": {
+"la": "facies orbitalis",
+"ta": "A02.1.12.003",
+"ta_en": "orbital surface"
+},
+"maxilla.palatine_process": {
+"la": "processus palatinus",
+"ta": "A02.1.12.029",
+"ta_en": "palatine process"
+},
+"maxilla.zygomatic_process": {
+"la": "processus zygomaticus",
+"ta": "A02.1.12.028",
+"ta_en": "zygomatic process"
+},
+"medial_cuneiform": {
+"la": "os cuneiforme mediale",
+"ta": "A02.5.13.001",
+"ta_en": "medial cuneiform"
+},
+"metacarpal_1.base": {
+"la": "basis ossis metacarpi",
+"ta": "A02.4.09.002",
+"ta_en": "base"
+},
+"metacarpal_1.body": {
+"la": "corpus ossis metacarpi",
+"ta": "A02.4.09.003",
+"ta_en": "shaft"
+},
+"metacarpal_1.head": {
+"la": "caput ossis metacarpi",
+"ta": "A02.4.09.004",
+"ta_en": "head"
+},
+"metacarpal_2.base": {
+"la": "basis ossis metacarpi",
+"ta": "A02.4.09.002",
+"ta_en": "base"
+},
+"metacarpal_2.body": {
+"la": "corpus ossis metacarpi",
+"ta": "A02.4.09.003",
+"ta_en": "shaft"
+},
+"metacarpal_2.head": {
+"la": "caput ossis metacarpi",
+"ta": "A02.4.09.004",
+"ta_en": "head"
+},
+"metacarpal_3.base": {
+"la": "basis ossis metacarpi",
+"ta": "A02.4.09.002",
+"ta_en": "base"
+},
+"metacarpal_3.body": {
+"la": "corpus ossis metacarpi",
+"ta": "A02.4.09.003",
+"ta_en": "shaft"
+},
+"metacarpal_3.head": {
+"la": "caput ossis metacarpi",
+"ta": "A02.4.09.004",
+"ta_en": "head"
+},
+"metacarpal_3.styloid_process": {
+"la": "processus styloideus ossis metacarpi tertii [III]",
+"ta": "A02.4.09.005",
+"ta_en": "styloid process of third metacarpal [III]"
+},
+"metacarpal_4.base": {
+"la": "basis ossis metacarpi",
+"ta": "A02.4.09.002",
+"ta_en": "base"
+},
+"metacarpal_4.body": {
+"la": "corpus ossis metacarpi",
+"ta": "A02.4.09.003",
+"ta_en": "shaft"
+},
+"metacarpal_4.head": {
+"la": "caput ossis metacarpi",
+"ta": "A02.4.09.004",
+"ta_en": "head"
+},
+"metacarpal_5.base": {
+"la": "basis ossis metacarpi",
+"ta": "A02.4.09.002",
+"ta_en": "base"
+},
+"metacarpal_5.body": {
+"la": "corpus ossis metacarpi",
+"ta": "A02.4.09.003",
+"ta_en": "shaft"
+},
+"metacarpal_5.head": {
+"la": "caput ossis metacarpi",
+"ta": "A02.4.09.004",
+"ta_en": "head"
+},
+"metacarpals": {
+"la": "ossa metacarpi",
+"ta": "A02.4.09.001",
+"ta_en": "metacarpals [I-V]"
+},
+"metatarsal_1.base": {
+"la": "basis ossis metatarsi",
+"ta": "A02.5.17.002",
+"ta_en": "base"
+},
+"metatarsal_1.body": {
+"la": "corpus ossis metatarsi",
+"ta": "A02.5.17.003",
+"ta_en": "shaft"
+},
+"metatarsal_1.head": {
+"la": "caput ossis metatarsi",
+"ta": "A02.5.17.004",
+"ta_en": "head"
+},
+"metatarsal_2.base": {
+"la": "basis ossis metatarsi",
+"ta": "A02.5.17.002",
+"ta_en": "base"
+},
+"metatarsal_2.body": {
+"la": "corpus ossis metatarsi",
+"ta": "A02.5.17.003",
+"ta_en": "shaft"
+},
+"metatarsal_2.head": {
+"la": "caput ossis metatarsi",
+"ta": "A02.5.17.004",
+"ta_en": "head"
+},
+"metatarsal_3.base": {
+"la": "basis ossis metatarsi",
+"ta": "A02.5.17.002",
+"ta_en": "base"
+},
+"metatarsal_3.body": {
+"la": "corpus ossis metatarsi",
+"ta": "A02.5.17.003",
+"ta_en": "shaft"
+},
+"metatarsal_3.head": {
+"la": "caput ossis metatarsi",
+"ta": "A02.5.17.004",
+"ta_en": "head"
+},
+"metatarsal_4.base": {
+"la": "basis ossis metatarsi",
+"ta": "A02.5.17.002",
+"ta_en": "base"
+},
+"metatarsal_4.body": {
+"la": "corpus ossis metatarsi",
+"ta": "A02.5.17.003",
+"ta_en": "shaft"
+},
+"metatarsal_4.head": {
+"la": "caput ossis metatarsi",
+"ta": "A02.5.17.004",
+"ta_en": "head"
+},
+"metatarsal_5.base": {
+"la": "basis ossis metatarsi",
+"ta": "A02.5.17.002",
+"ta_en": "base"
+},
+"metatarsal_5.body": {
+"la": "corpus ossis metatarsi",
+"ta": "A02.5.17.003",
+"ta_en": "shaft"
+},
+"metatarsal_5.head": {
+"la": "caput ossis metatarsi",
+"ta": "A02.5.17.004",
+"ta_en": "head"
+},
+"metatarsals": {
+"la": "ossa metatarsi",
+"ta": "A02.5.17.001",
+"ta_en": "metatarsals [I - V]"
+},
+"middle_phalanx_2.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_2.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_2.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"middle_phalanx_3.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_3.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_3.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"middle_phalanx_4.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_4.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_4.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"middle_phalanx_5.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_5.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_5.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"middle_phalanx_hand_2.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_hand_2.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_hand_2.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"middle_phalanx_hand_3.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_hand_3.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_hand_3.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"middle_phalanx_hand_4.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_hand_4.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_hand_4.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"middle_phalanx_hand_5.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"middle_phalanx_hand_5.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"middle_phalanx_hand_5.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"muscle.abductor_digiti_minimi": {
+"la": "m. abductor digiti minimi",
+"ta": "A04.6.02.062",
+"ta_en": "abductor digiti minimi"
+},
+"muscle.abductor_hallucis": {
+"la": "m. abductor hallucis",
+"ta": "A04.7.02.056",
+"ta_en": "abductor hallucis"
+},
+"muscle.abductor_pollicis_longus": {
+"la": "m. abductor pollicis longus",
+"ta": "A04.6.02.049",
+"ta_en": "abductor pollicis longus"
+},
+"muscle.adductor_brevis": {
+"la": "m. adductor brevis",
+"ta": "A04.7.02.027",
+"ta_en": "adductor brevis"
+},
+"muscle.adductor_longus": {
+"la": "m. adductor longus",
+"ta": "A04.7.02.026",
+"ta_en": "adductor longus"
+},
+"muscle.adductor_magnus": {
+"la": "m. adductor magnus",
+"ta": "A04.7.02.028",
+"ta_en": "adductor magnus"
+},
+"muscle.biceps_brachii": {
+"la": "m. biceps brachii",
+"ta": "A04.6.02.013",
+"ta_en": "biceps brachii"
+},
+"muscle.biceps_femoris": {
+"la": "m. biceps femoris",
+"ta": "A04.7.02.032",
+"ta_en": "biceps femoris"
+},
+"muscle.brachialis": {
+"la": "m. brachialis",
+"ta": "A04.6.02.018",
+"ta_en": "brachialis"
+},
+"muscle.brachioradialis": {
+"la": "m. brachioradialis",
+"ta": "A04.6.02.039",
+"ta_en": "brachioradialis"
+},
+"muscle.buccinator": {
+"la": "m. buccinator",
+"ta": "A04.1.03.036",
+"ta_en": "buccinator"
+},
+"muscle.coccygeus": {
+"la": "m. ischiococcygeus",
+"ta": "A04.5.04.011",
+"ta_en": "ischiococcygeus"
+},
+"muscle.coracobrachialis": {
+"la": "m. coracobrachialis",
+"ta": "A04.6.02.017",
+"ta_en": "coracobrachialis"
+},
+"muscle.deltoid": {
+"la": "m. deltoideus",
+"ta": "A04.6.02.002",
+"ta_en": "deltoid"
+},
+"muscle.diaphragm": {
+"la": "diaphragma",
+"ta": "A04.4.02.001",
+"ta_en": "diaphragm"
+},
+"muscle.digastric": {
+"la": "m. digastricus",
+"ta": "A04.2.03.002",
+"ta_en": "digastric"
+},
+"muscle.extensor_carpi_radialis_brevis": {
+"la": "m. radialis brevis extensor carpi",
+"ta": "A04.6.02.041",
+"ta_en": "extensor carpi radialis brevis"
+},
+"muscle.extensor_carpi_radialis_longus": {
+"la": "m. radialis longus extensor carpi",
+"ta": "A04.6.02.040",
+"ta_en": "extensor carpi radialis longus"
+},
+"muscle.extensor_carpi_ulnaris": {
+"la": "m. extensor carpi ulnaris",
+"ta": "A04.6.02.045",
+"ta_en": "extensor carpi ulnaris"
+},
+"muscle.extensor_digitorum_brevis": {
+"la": "m. extensor digitorum brevis",
+"ta": "A04.7.02.055",
+"ta_en": "extensor digitorum brevis"
+},
+"muscle.extensor_digitorum_longus": {
+"la": "m. extensor digitorum longus",
+"ta": "A04.7.02.038",
+"ta_en": "extensor digitorum longus"
+},
+"muscle.extensor_hallucis_brevis": {
+"la": "m. brevis extensor hallucis",
+"ta": "A04.7.02.054",
+"ta_en": "extensor hallucis brevis"
+},
+"muscle.extensor_hallucis_longus": {
+"la": "m. extensor hallucis longus",
+"ta": "A04.7.02.040",
+"ta_en": "extensor hallucis longus"
+},
+"muscle.extensor_pollicis_longus": {
+"la": "m. extensor pollicis longus",
+"ta": "A04.6.02.051",
+"ta_en": "extensor pollicis longus"
+},
+"muscle.external_oblique": {
+"la": "m. obliquus externus abdominis",
+"ta": "A04.5.01.008",
+"ta_en": "external oblique"
+},
+"muscle.fibularis_brevis": {
+"la": "m. fibularis brevis",
+"ta": "A04.7.02.042",
+"ta_en": "fibularis brevis"
+},
+"muscle.fibularis_longus": {
+"la": "m. fibularis longus",
+"ta": "A04.7.02.041",
+"ta_en": "fibularis longus"
+},
+"muscle.fibularis_tertius": {
+"la": "m. fibularis tertius",
+"ta": "A04.7.02.039",
+"ta_en": "fibularis tertius"
+},
+"muscle.flexor_carpi_ulnaris": {
+"la": "m. flexor carpi ulnaris",
+"ta": "A04.6.02.030",
+"ta_en": "flexor carpi ulnaris"
+},
+"muscle.flexor_digiti_minimi_brevis": {
+"la": "m. brevis flexor digiti minimi",
+"ta": "A04.6.02.063",
+"ta_en": "flexor digiti minimi brevis"
+},
+"muscle.flexor_digitorum_brevis": {
+"la": "m. flexor digitorum brevis",
+"ta": "A04.7.02.067",
+"ta_en": "flexor digitorum brevis"
+},
+"muscle.flexor_digitorum_longus": {
+"la": "m. flexor digitorum longus",
+"ta": "A04.7.02.052",
+"ta_en": "flexor digitorum longus"
+},
+"muscle.flexor_digitorum_profundus": {
+"la": "m. flexor digitorum profundus",
+"ta": "A04.6.02.036",
+"ta_en": "flexor digitorum profundus"
+},
+"muscle.flexor_hallucis_brevis": {
+"la": "m. brevis flexor hallucis",
+"ta": "A04.7.02.057",
+"ta_en": "flexor hallucis brevis"
+},
+"muscle.flexor_hallucis_longus": {
+"la": "m. flexor hallucis longus",
+"ta": "A04.7.02.053",
+"ta_en": "flexor hallucis longus"
+},
+"muscle.flexor_pollicis_longus": {
+"la": "m. flexor pollicis longus",
+"ta": "A04.6.02.037",
+"ta_en": "flexor pollicis longus"
+},
+"muscle.gastrocnemius": {
+"la": "m. gastrocnemius",
+"ta": "A04.7.02.044",
+"ta_en": "gastrocnemius"
+},
+"muscle.genioglossus": {
+"la": "m. genioglossus",
+"ta": "A05.1.04.101",
+"ta_en": "genioglossus"
+},
+"muscle.geniohyoid": {
+"la": "m. geniohyoideus",
+"ta": "A04.2.03.007",
+"ta_en": "geniohyoid"
+},
+"muscle.gluteus_maximus": {
+"la": "m. gluteus maximus",
+"ta": "A04.7.02.006",
+"ta_en": "gluteus maximus"
+},
+"muscle.gluteus_medius": {
+"la": "m. gluteus medius",
+"ta": "A04.7.02.007",
+"ta_en": "gluteus medius"
+},
+"muscle.gluteus_minimus": {
+"la": "m. gluteus minimus",
+"ta": "A04.7.02.008",
+"ta_en": "gluteus minimus"
+},
+"muscle.gracilis": {
+"la": "m. gracilis",
+"ta": "A04.7.02.030",
+"ta_en": "gracilis"
+},
+"muscle.iliacus": {
+"la": "m. iliacus",
+"ta": "A04.7.02.003",
+"ta_en": "iliacus"
+},
+"muscle.iliopsoas": {
+"la": "m. iliopsoas",
+"ta": "A04.7.02.002",
+"ta_en": "iliopsoas"
+},
+"muscle.inferior_gemellus": {
+"la": "m. gemellus inferior",
+"ta": "A04.7.02.014",
+"ta_en": "gemellus inferior"
+},
+"muscle.infraspinatus": {
+"la": "m. infraspinatus",
+"ta": "A04.6.02.008",
+"ta_en": "infraspinatus"
+},
+"muscle.internal_oblique": {
+"la": "m. obliquus internus abdominis",
+"ta": "A04.5.01.017",
+"ta_en": "internal oblique"
+},
+"muscle.lateral_pterygoid": {
+"la": "m. pterygoideus lateralis",
+"ta": "A04.1.04.006",
+"ta_en": "lateral pterygoid"
+},
+"muscle.latissimus_dorsi": {
+"la": "m. latissimus dorsi",
+"ta": "A04.3.01.006",
+"ta_en": "latissimus dorsi"
+},
+"muscle.levator_ani": {
+"la": "m. levator ani",
+"ta": "A04.5.04.002",
+"ta_en": "levator ani"
+},
+"muscle.levator_scapulae": {
+"la": "m. levator scapulae",
+"ta": "A04.3.01.009",
+"ta_en": "levator scapulae"
+},
+"muscle.longus_colli": {
+"la": "m. longus colli",
+"ta": "A04.2.01.002",
+"ta_en": "longus colli"
+},
+"muscle.masseter": {
+"la": "m. masseter",
+"ta": "A04.1.04.002",
+"ta_en": "masseter"
+},
+"muscle.medial_pterygoid": {
+"la": "m. pterygoideus medialis",
+"ta": "A04.1.04.009",
+"ta_en": "medial pterygoid"
+},
+"muscle.multifidus": {
+"la": "mm. multifidi",
+"ta": "A04.3.02.202",
+"ta_en": "multifidus"
+},
+"muscle.mylohyoid": {
+"la": "m. mylohyoideus",
+"ta": "A04.2.03.006",
+"ta_en": "mylohyoid"
+},
+"muscle.obliquus_capitis_inferior": {
+"la": "m. obliquus capitis inferior",
+"ta": "A04.2.02.007",
+"ta_en": "obliquus capitis inferior"
+},
+"muscle.obliquus_capitis_superior": {
+"la": "m. obliquus capitis superior",
+"ta": "A04.2.02.006",
+"ta_en": "obliquus capitis superior"
+},
+"muscle.obturator_externus": {
+"la": "m. obturatorius externus",
+"ta": "A04.7.02.031",
+"ta_en": "obturator externus"
+},
+"muscle.obturator_internus": {
+"la": "m. obturatorius internus",
+"ta": "A04.7.02.012",
+"ta_en": "obturator internus"
+},
+"muscle.omohyoid": {
+"la": "m. omohyoideus",
+"ta": "A04.2.04.003",
+"ta_en": "omohyoid"
+},
+"muscle.pectineus": {
+"la": "m. pectineus",
+"ta": "A04.7.02.025",
+"ta_en": "pectineus"
+},
+"muscle.pectoralis_major": {
+"la": "m. pectoralis major",
+"ta": "A04.4.01.002",
+"ta_en": "pectoralis major"
+},
+"muscle.pectoralis_minor": {
+"la": "m. pectoralis minor",
+"ta": "A04.4.01.006",
+"ta_en": "pectoralis minor"
+},
+"muscle.piriformis": {
+"la": "m. piriformis",
+"ta": "A04.7.02.011",
+"ta_en": "piriformis"
+},
+"muscle.plantaris": {
+"la": "m. plantaris",
+"ta": "A04.7.02.049",
+"ta_en": "plantaris"
+},
+"muscle.popliteus": {
+"la": "m. popliteus",
+"ta": "A04.7.02.050",
+"ta_en": "popliteus"
+},
+"muscle.pronator_quadratus": {
+"la": "m. pronator quadratus",
+"ta": "A04.6.02.038",
+"ta_en": "pronator quadratus"
+},
+"muscle.pronator_teres": {
+"la": "m. pronator teres",
+"ta": "A04.6.02.025",
+"ta_en": "pronator teres"
+},
+"muscle.psoas_major": {
+"la": "m. psoas major",
+"ta": "A04.7.02.004",
+"ta_en": "psoas major"
+},
+"muscle.quadratus_femoris": {
+"la": "m. quadratus femoris",
+"ta": "A04.7.02.015",
+"ta_en": "quadratus femoris"
+},
+"muscle.quadratus_lumborum": {
+"la": "m. quadratus lumborum",
+"ta": "A04.5.01.027",
+"ta_en": "quadratus lumborum"
+},
+"muscle.quadratus_plantae": {
+"la": "m. quadratus plantae",
+"ta": "A04.7.02.068",
+"ta_en": "quadratus plantae"
+},
+"muscle.quadriceps_femoris": {
+"la": "m. quadriceps femoris",
+"ta": "A04.7.02.017",
+"ta_en": "quadriceps femoris"
+},
+"muscle.rectus_abdominis": {
+"la": "m. rectus abdominis",
+"ta": "A04.5.01.001",
+"ta_en": "rectus abdominis"
+},
+"muscle.rectus_capitis_lateralis": {
+"la": "m. rectus lateralis capitis",
+"ta": "A04.2.02.003",
+"ta_en": "rectus capitis lateralis"
+},
+"muscle.rectus_capitis_posterior_minor": {
+"la": "m. rectus capitis posterior minor",
+"ta": "A04.2.02.005",
+"ta_en": "rectus capitis posterior minor"
+},
+"muscle.rectus_femoris": {
+"la": "m. rectus femoris",
+"ta": "A04.7.02.018",
+"ta_en": "rectus femoris"
+},
+"muscle.rhomboid_major": {
+"la": "m. rhomboideus major",
+"ta": "A04.3.01.007",
+"ta_en": "rhomboid major"
+},
+"muscle.sartorius": {
+"la": "m. sartorius",
+"ta": "A04.7.02.016",
+"ta_en": "sartorius"
+},
+"muscle.scalenus_anterior": {
+"la": "m. scalenus anterior",
+"ta": "A04.2.01.004",
+"ta_en": "scalenus anterior"
+},
+"muscle.semimembranosus": {
+"la": "m. semimembranosus",
+"ta": "A04.7.02.036",
+"ta_en": "semimembranosus"
+},
+"muscle.semitendinosus": {
+"la": "m. semitendinosus",
+"ta": "A04.7.02.035",
+"ta_en": "semitendinosus"
+},
+"muscle.serratus_anterior": {
+"la": "m. serratus anterior",
+"ta": "A04.4.01.008",
+"ta_en": "serratus anterior"
+},
+"muscle.short_head_of_biceps_femoris": {
+"la": "caput breve",
+"ta": "A04.7.02.034",
+"ta_en": "short head"
+},
+"muscle.soleus": {
+"la": "m. soleus",
+"ta": "A04.7.02.047",
+"ta_en": "soleus"
+},
+"muscle.sternocleidomastoid": {
+"la": "m. sternocleidomastoideus",
+"ta": "A04.2.01.008",
+"ta_en": "sternocleidomastoid"
+},
+"muscle.subclavius": {
+"la": "m. subclavius",
+"ta": "A04.4.01.007",
+"ta_en": "subclavius"
+},
+"muscle.subscapularis": {
+"la": "m. subscapularis",
+"ta": "A04.6.02.012",
+"ta_en": "subscapularis"
+},
+"muscle.superior_gemellus": {
+"la": "m. gemellus superior",
+"ta": "A04.7.02.013",
+"ta_en": "gemellus superior"
+},
+"muscle.supinator": {
+"la": "m. supinator",
+"ta": "A04.6.02.048",
+"ta_en": "supinator"
+},
+"muscle.supraspinatus": {
+"la": "m. supraspinatus",
+"ta": "A04.6.02.006",
+"ta_en": "supraspinatus"
+},
+"muscle.temporalis": {
+"la": "m. temporalis",
+"ta": "A04.1.04.005",
+"ta_en": "temporalis"
+},
+"muscle.tensor_fasciae_latae": {
+"la": "m. tensor fasciae latae",
+"ta": "A04.7.02.010",
+"ta_en": "tensor fasciae latae"
+},
+"muscle.teres_major": {
+"la": "m. teres major",
+"ta": "A04.6.02.011",
+"ta_en": "teres major"
+},
+"muscle.teres_minor": {
+"la": "m. teres minor",
+"ta": "A04.6.02.010",
+"ta_en": "teres minor"
+},
+"muscle.tibialis_anterior": {
+"la": "m. tibialis anterior",
+"ta": "A04.7.02.037",
+"ta_en": "tibialis anterior"
+},
+"muscle.tibialis_posterior": {
+"la": "m. tibialis posterior",
+"ta": "A04.7.02.051",
+"ta_en": "tibialis posterior"
+},
+"muscle.transversus_abdominis": {
+"la": "m. transversus abdominis",
+"ta": "A04.5.01.019",
+"ta_en": "transversus abdominis"
+},
+"muscle.transversus_thoracis": {
+"la": "m. transversus thoracis",
+"ta": "A04.4.01.016",
+"ta_en": "transversus thoracis"
+},
+"muscle.trapezius": {
+"la": "m. trapezius",
+"ta": "A04.3.01.001",
+"ta_en": "trapezius"
+},
+"muscle.triceps_brachii": {
+"la": "m. triceps brachii",
+"ta": "A04.6.02.019",
+"ta_en": "triceps brachii"
+},
+"muscle.vastus_intermedius": {
+"la": "m. vastus intermedius",
+"ta": "A04.7.02.022",
+"ta_en": "vastus intermedius"
+},
+"muscle.vastus_lateralis": {
+"la": "m. vastus lateralis",
+"ta": "A04.7.02.021",
+"ta_en": "vastus lateralis"
+},
+"muscle.vastus_medialis": {
+"la": "m. vastus medialis",
+"ta": "A04.7.02.023",
+"ta_en": "vastus medialis"
+},
+"nasal_bone": {
+"la": "os nasale",
+"ta": "A02.1.10.001",
+"ta_en": "nasal bone"
+},
+"nasolacrimal_canal": {
+"la": "canalis nasolacrimalis",
+"ta": "A02.1.00.085",
+"ta_en": "nasolacrimal canal"
+},
+"navicular": {
+"la": "os naviculare",
+"ta": "A02.5.12.001",
+"ta_en": "navicular"
+},
+"navicular.tuberosity": {
+"la": "tuberositas ossis navicularis",
+"ta": "A02.5.12.002",
+"ta_en": "tuberosity"
+},
+"nerve.abducens": {
+"la": "nervus abducens [VI]",
+"ta": "A14.2.01.098",
+"ta_en": "abducent nerve"
+},
+"nerve.accessory": {
+"la": "nervus accessorius [XI]",
+"ta": "A14.2.01.184",
+"ta_en": "accessory nerve [XI]"
+},
+"nerve.axillary": {
+"la": "n. axillaris",
+"ta": "A14.2.03.059",
+"ta_en": "axillary nerve"
+},
+"nerve.cauda_equina": {
+"la": "cauda equina",
+"ta": "A14.2.00.036",
+"ta_en": "cauda equina"
+},
+"nerve.common_fibular": {
+"la": "n. fibularis communis",
+"ta": "A14.2.07.047",
+"ta_en": "common fibular nerve"
+},
+"nerve.deep_temporal": {
+"la": "nn. temporales profundi",
+"ta": "A14.2.01.071",
+"ta_en": "deep temporal nerves"
+},
+"nerve.facial": {
+"la": "nervus facialis [VII]",
+"ta": "A14.2.01.099",
+"ta_en": "facial nerve [VII]"
+},
+"nerve.glossopharyngeal": {
+"la": "nervus glossopharyngeus [IX]",
+"ta": "A14.2.01.135",
+"ta_en": "glossopharyngeal nerve [IX]"
+},
+"nerve.greater_palatine": {
+"la": "n. palatinus major",
+"ta": "A14.2.01.045",
+"ta_en": "greater palatine nerve"
+},
+"nerve.hypoglossal": {
+"la": "nervus hypoglossus [XII]",
+"ta": "A14.2.01.191",
+"ta_en": "hypoglossal nerve [XII]"
+},
+"nerve.inferior_alveolar": {
+"la": "n. alveolaris inferior",
+"ta": "A14.2.01.089",
+"ta_en": "inferior alveolar nerve"
+},
+"nerve.lesser_palatine": {
+"la": "nn. palatini minores",
+"ta": "A14.2.01.047",
+"ta_en": "lesser palatine nerves"
+},
+"nerve.lesser_petrosal": {
+"la": "n. petrosus minor",
+"ta": "A14.2.01.149",
+"ta_en": "lesser petrosal nerve"
+},
+"nerve.lingual": {
+"la": "n. lingualis",
+"ta": "A14.2.01.081",
+"ta_en": "lingual nerve"
+},
+"nerve.mandibular": {
+"la": "nervus mandibularis [Vc; V3]",
+"ta": "A14.2.01.064",
+"ta_en": "mandibular nerve"
+},
+"nerve.masseteric": {
+"la": "n. massetericus",
+"ta": "A14.2.01.070",
+"ta_en": "masseteric nerve"
+},
+"nerve.maxillary": {
+"la": "nervus maxillaris [Vb; V2]",
+"ta": "A14.2.01.037",
+"ta_en": "maxillary nerve"
+},
+"nerve.median": {
+"la": "n. medianus",
+"ta": "A14.2.03.031",
+"ta_en": "median nerve"
+},
+"nerve.mental": {
+"la": "n. mentalis",
+"ta": "A14.2.01.094",
+"ta_en": "mental nerve"
+},
+"nerve.nasopalatine": {
+"la": "n. nasopalatinus",
+"ta": "A14.2.01.043",
+"ta_en": "nasopalatine nerve"
+},
+"nerve.obturator": {
+"la": "n. obturatorius",
+"ta": "A14.2.07.012",
+"ta_en": "obturator nerve"
+},
+"nerve.oculomotor": {
+"la": "nervus oculomotorius [III]",
+"ta": "A14.2.01.007",
+"ta_en": "oculomotor nerve [III]"
+},
+"nerve.olfactory": {
+"la": "nervus olfactorius [I]",
+"ta": "A14.2.01.004",
+"ta_en": "olfactory nerve [I]"
+},
+"nerve.ophthalmic": {
+"la": "nervus ophthalmicus [Va; V1]",
+"ta": "A14.2.01.016",
+"ta_en": "ophthalmic nerve"
+},
+"nerve.optic": {
+"la": "nervus opticus [II]",
+"ta": "A14.2.01.006",
+"ta_en": "optic nerve [II]"
+},
+"nerve.radial": {
+"la": "n. radialis",
+"ta": "A14.2.03.049",
+"ta_en": "radial nerve"
+},
+"nerve.sacral": {
+"la": "nervi sacrales",
+"ta": "A14.2.06.008",
+"ta_en": "sacral nerves"
+},
+"nerve.sciatic": {
+"la": "n. ischiadicus",
+"ta": "A14.2.07.046",
+"ta_en": "sciatic nerve"
+},
+"nerve.spinal": {
+"la": "n. spinalis",
+"ta": "A14.2.00.027",
+"ta_en": "spinal nerve"
+},
+"nerve.spinal_cord": {
+"la": "medulla spinalis",
+"ta": "A14.1.02.001",
+"ta_en": "spinal cord"
+},
+"nerve.suboccipital": {
+"la": "n. suboccipitalis",
+"ta": "A14.2.02.007",
+"ta_en": "suboccipital nerve"
+},
+"nerve.suprascapular": {
+"la": "n. suprascapularis",
+"ta": "A14.2.03.014",
+"ta_en": "suprascapular nerve"
+},
+"nerve.to_lateral_pterygoid": {
+"la": "n. pterygoideus lateralis",
+"ta": "A14.2.01.072",
+"ta_en": "nerve to lateral pterygoid"
+},
+"nerve.to_medial_pterygoid": {
+"la": "n. pterygoideus medialis",
+"ta": "A14.2.01.066",
+"ta_en": "nerve to medial pterygoid"
+},
+"nerve.to_mylohyoid": {
+"la": "n. mylohyoideus",
+"ta": "A14.2.01.090",
+"ta_en": "nerve to mylohyoid"
+},
+"nerve.trigeminal": {
+"la": "nervus trigeminus [V]",
+"ta": "A14.2.01.012",
+"ta_en": "trigeminal nerve [V]"
+},
+"nerve.trochlear": {
+"la": "nervus trochlearis [IV]",
+"ta": "A14.2.01.011",
+"ta_en": "trochlear nerve [IV]"
+},
+"nerve.ulnar": {
+"la": "n. ulnaris",
+"ta": "A14.2.03.040",
+"ta_en": "ulnar nerve"
+},
+"nerve.vagus": {
+"la": "nervus vagus [X]",
+"ta": "A14.2.01.153",
+"ta_en": "vagus nerve [X]"
+},
+"nerve.vestibulocochlear": {
+"la": "nervus vestibulocochlearis [VIII]",
+"ta": "A14.2.01.121",
+"ta_en": "vestibulocochlear nerve [VIII]"
+},
+"occipital_bone": {
+"la": "os occipitale",
+"ta": "A02.1.04.001",
+"ta_en": "occipital bone"
+},
+"occipital_bone.basilar_part": {
+"la": "pars basilaris",
+"ta": "A02.1.04.005",
+"ta_en": "basilar part"
+},
+"occipital_bone.cerebellar_fossa": {
+"la": "fossa cerebellaris",
+"ta": "A02.1.04.037",
+"ta_en": "cerebellar fossa"
+},
+"occipital_bone.condylar_canal": {
+"la": "canalis condylaris",
+"ta": "A02.1.04.015",
+"ta_en": "condylar canal"
+},
+"occipital_bone.condyle": {
+"la": "condylus occipitalis",
+"ta": "A02.1.04.014",
+"ta_en": "occipital condyle"
+},
+"occipital_bone.external_occipital_protuberance": {
+"la": "protuberantia occipitalis externa",
+"ta": "A02.1.04.022",
+"ta_en": "external occipital protuberance"
+},
+"occipital_bone.foramen_magnum": {
+"la": "foramen magnum",
+"ta": "A02.1.04.002",
+"ta_en": "foramen magnum"
+},
+"occipital_bone.groove_transverse_sinus": {
+"la": "sulcus sinus transversi",
+"ta": "A02.1.04.031",
+"ta_en": "groove for transverse sinus"
+},
+"occipital_bone.hypoglossal_canal": {
+"la": "canalis nervi hypoglossi",
+"ta": "A02.1.04.016",
+"ta_en": "hypoglossal canal"
+},
+"occipital_bone.inferior_nuchal_line": {
+"la": "linea nuchalis inferior",
+"ta": "A02.1.04.026",
+"ta_en": "inferior nuchal line"
+},
+"occipital_bone.internal_occipital_crest": {
+"la": "crista occipitalis interna",
+"ta": "A02.1.04.030",
+"ta_en": "internal occipital crest"
+},
+"occipital_bone.internal_occipital_protuberance": {
+"la": "protuberantia occipitalis interna",
+"ta": "A02.1.04.029",
+"ta_en": "internal occipital protuberance"
+},
+"occipital_bone.jugular_tubercle": {
+"la": "tuberculum jugulare",
+"ta": "A02.1.04.018",
+"ta_en": "jugular tubercle"
+},
+"occipital_bone.pharyngeal_tubercle": {
+"la": "tuberculum pharyngeum",
+"ta": "A02.1.04.007",
+"ta_en": "pharyngeal tubercle"
+},
+"occipital_bone.squamous_part": {
+"la": "squama occipitalis",
+"ta": "A02.1.04.010",
+"ta_en": "squamous part of occipital bone"
+},
+"occipital_bone.superior_nuchal_line": {
+"la": "linea nuchalis superior",
+"ta": "A02.1.04.025",
+"ta_en": "superior nuchal line"
+},
+"orbital_margin": {
+"la": "margo orbitalis",
+"ta": "A02.1.00.070",
+"ta_en": "orbital margin"
+},
+"palatine_bone": {
+"la": "os palatinum",
+"ta": "A02.1.13.001",
+"ta_en": "palatine bone"
+},
+"palatine_bone.greater_palatine_foramen": {
+"la": "foramen palatinum majus",
+"ta": "A02.1.00.058",
+"ta_en": "greater palatine foramen"
+},
+"palatine_bone.lesser_palatine_foramina": {
+"la": "foramina palatina minora",
+"ta": "A02.1.13.016",
+"ta_en": "lesser palatine foramina"
+},
+"palatine_bone.posterior_nasal_spine": {
+"la": "spina nasalis posterior",
+"ta": "A02.1.13.017",
+"ta_en": "posterior nasal spine"
+},
+"palatine_bone.pyramidal_process": {
+"la": "processus pyramidalis",
+"ta": "A02.1.13.007",
+"ta_en": "pyramidal process"
+},
+"parietal_bone": {
+"la": "os parietale",
+"ta": "A02.1.02.001",
+"ta_en": "parietal bone"
+},
+"parietal_bone.inferior_temporal_line": {
+"la": "linea temporalis inferior",
+"ta": "A02.1.02.009",
+"ta_en": "inferior temporal line"
+},
+"parietal_bone.mastoid_angle": {
+"la": "angulus mastoideus",
+"ta": "A02.1.02.018",
+"ta_en": "mastoid angle"
+},
+"parietal_bone.parietal_foramen": {
+"la": "foramen parietale",
+"ta": "A02.1.02.019",
+"ta_en": "parietal foramen"
+},
+"parietal_bone.parietal_tuber": {
+"la": "tuber parietale",
+"ta": "A02.1.02.010",
+"ta_en": "parietal tuber"
+},
+"parietal_bone.sphenoidal_angle": {
+"la": "angulus sphenoidalis",
+"ta": "A02.1.02.017",
+"ta_en": "sphenoidal angle"
+},
+"parietal_bone.superior_temporal_line": {
+"la": "linea temporalis superior",
+"ta": "A02.1.02.008",
+"ta_en": "superior temporal line"
+},
+"patella": {
+"la": "patella",
+"ta": "A02.5.05.001",
+"ta_en": "patella"
+},
+"patella.anterior_surface": {
+"la": "facies anterior",
+"ta": "A02.5.05.005",
+"ta_en": "anterior surface"
+},
+"patella.apex": {
+"la": "apex patellae",
+"ta": "A02.5.05.003",
+"ta_en": "apex of patella"
+},
+"patella.articular_surface": {
+"la": "facies articularis",
+"ta": "A02.5.05.004",
+"ta_en": "articular surface"
+},
+"patella.base": {
+"la": "basis patellae",
+"ta": "A02.5.05.002",
+"ta_en": "base of patella"
+},
+"pelvis.greater_pelvis": {
+"la": "pelvis major",
+"ta": "A02.5.02.005",
+"ta_en": "greater pelvis"
+},
+"pelvis.lesser_pelvis": {
+"la": "pelvis minor",
+"ta": "A02.5.02.006",
+"ta_en": "lesser pelvis"
+},
+"pelvis.linea_terminalis": {
+"la": "linea terminalis",
+"ta": "A02.5.02.007",
+"ta_en": "linea terminalis"
+},
+"pelvis.pelvic_cavity": {
+"la": "cavitas pelvis",
+"ta": "A02.5.02.002",
+"ta_en": "pelvic cavity"
+},
+"pelvis.pelvic_inlet": {
+"la": "apertura pelvis superior",
+"ta": "A02.5.02.008",
+"ta_en": "pelvic inlet"
+},
+"pelvis.pelvic_outlet": {
+"la": "apertura pelvis inferior",
+"ta": "A02.5.02.009",
+"ta_en": "pelvic outlet"
+},
+"pelvis.pubic_arch": {
+"la": "arcus pubicus",
+"ta": "A02.5.02.003",
+"ta_en": "pubic arch"
+},
+"pelvis.subpubic_angle": {
+"la": "angulus subpubicus",
+"ta": "A02.5.02.004",
+"ta_en": "subpubic angle"
+},
+"pisiform": {
+"la": "os pisiforme",
+"ta": "A02.4.08.007",
+"ta_en": "pisiform"
+},
+"point.asterion": {
+"la": "asterion",
+"ta": "A02.1.00.020",
+"ta_en": "asterion"
+},
+"point.basion": {
+"la": "basion",
+"ta": "A02.1.04.003",
+"ta_en": "basion"
+},
+"point.bregma": {
+"la": "bregma",
+"ta": "A02.1.00.016",
+"ta_en": "bregma"
+},
+"point.glabella": {
+"la": "glabella",
+"ta": "A02.1.03.006",
+"ta_en": "glabella"
+},
+"point.gonion": {
+"la": "gonion",
+"ta": "A02.1.00.021",
+"ta_en": "gonion"
+},
+"point.inion": {
+"la": "inion",
+"ta": "A02.1.00.018",
+"ta_en": "inion"
+},
+"point.lambda": {
+"la": "lambda",
+"ta": "A02.1.00.017",
+"ta_en": "lambda"
+},
+"point.nasion": {
+"la": "nasion",
+"ta": "A02.1.00.015",
+"ta_en": "nasion"
+},
+"point.opisthion": {
+"la": "opisthion",
+"ta": "A02.1.04.004",
+"ta_en": "opisthion"
+},
+"point.pterion": {
+"la": "pterion",
+"ta": "A02.1.00.019",
+"ta_en": "pterion"
+},
+"point.vertex": {
+"la": "vertex",
+"ta": "A02.1.00.033",
+"ta_en": "vertex"
+},
+"posterior_fontanelle": {
+"la": "fonticulus posterior",
+"ta": "A02.1.00.029",
+"ta_en": "posterior fontanelle"
+},
+"proximal_phalanx_1.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_1.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_1.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_2.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_2.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_2.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_3.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_3.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_3.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_4.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_4.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_4.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_5.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_5.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_5.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_hand_1.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_hand_1.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_hand_1.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_hand_2.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_hand_2.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_hand_2.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_hand_3.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_hand_3.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_hand_3.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_hand_4.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_hand_4.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_hand_4.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"proximal_phalanx_hand_5.base": {
+"la": "basis phalangis",
+"ta": "A02.4.10.006",
+"ta_en": "base of phalanx"
+},
+"proximal_phalanx_hand_5.body": {
+"la": "corpus phalangis",
+"ta": "A02.4.10.007",
+"ta_en": "shaft of phalanx"
+},
+"proximal_phalanx_hand_5.head": {
+"la": "caput phalangis",
+"ta": "A02.4.10.008",
+"ta_en": "head of phalanx"
+},
+"radius": {
+"la": "radius",
+"ta": "A02.4.05.001",
+"ta_en": "radius"
+},
+"radius.anterior_border": {
+"la": "margo anterior",
+"ta": "A02.4.05.013",
+"ta_en": "anterior border"
+},
+"radius.anterior_surface": {
+"la": "facies anterior",
+"ta": "A02.4.05.008",
+"ta_en": "anterior surface"
+},
+"radius.body": {
+"la": "corpus radii",
+"ta": "A02.4.05.006",
+"ta_en": "shaft"
+},
+"radius.carpal_articular_surface": {
+"la": "facies articularis carpalis",
+"ta": "A02.4.05.020",
+"ta_en": "carpal articular surface"
+},
+"radius.dorsal_tubercle": {
+"la": "tuberculum dorsale",
+"ta": "A02.4.05.017",
+"ta_en": "dorsal tubercle"
+},
+"radius.head": {
+"la": "caput radii",
+"ta": "A02.4.05.002",
+"ta_en": "head"
+},
+"radius.interosseous_border": {
+"la": "margo interosseus",
+"ta": "A02.4.05.012",
+"ta_en": "interosseous border"
+},
+"radius.lateral_surface": {
+"la": "facies lateralis",
+"ta": "A02.4.05.010",
+"ta_en": "lateral surface"
+},
+"radius.neck": {
+"la": "collum radii",
+"ta": "A02.4.05.005",
+"ta_en": "neck"
+},
+"radius.nutrient_foramen": {
+"la": "foramen nutricium",
+"ta": "A02.0.00.041",
+"ta_en": "nutrient foramen"
+},
+"radius.posterior_border": {
+"la": "margo posterior",
+"ta": "A02.4.05.014",
+"ta_en": "posterior border"
+},
+"radius.posterior_surface": {
+"la": "facies posterior",
+"ta": "A02.4.05.009",
+"ta_en": "posterior surface"
+},
+"radius.pronator_tuberosity": {
+"la": "tuberositas pronatoria",
+"ta": "A02.4.05.011",
+"ta_en": "pronator tuberosity"
+},
+"radius.radial_tuberosity": {
+"la": "tuberositas radii",
+"ta": "A02.4.05.007",
+"ta_en": "radial tuberosity"
+},
+"radius.styloid_process": {
+"la": "processus styloideus radii",
+"ta": "A02.4.05.015",
+"ta_en": "radial styloid process"
+},
+"radius.ulnar_notch": {
+"la": "incisura ulnaris",
+"ta": "A02.4.05.019",
+"ta_en": "ulnar notch"
+},
+"rib_1": {
+"la": "costa prima [I]",
+"ta": "A02.3.02.014",
+"ta_en": "first rib [I]"
+},
+"rib_1.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_1.groove_for_subclavian_artery": {
+"la": "sulcus arteriae subclaviae",
+"ta": "A02.3.02.016",
+"ta_en": "groove for subclavian artery"
+},
+"rib_1.groove_for_subclavian_vein": {
+"la": "sulcus venae subclaviae",
+"ta": "A02.3.02.017",
+"ta_en": "groove for subclavian vein"
+},
+"rib_1.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_1.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_1.scalene_tubercle": {
+"la": "tuberculum musculi scaleni anterioris",
+"ta": "A02.3.02.015",
+"ta_en": "scalene tubercle"
+},
+"rib_1.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"rib_10.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_10.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_11.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_11.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_12.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_12.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_2": {
+"la": "costa secunda [II]",
+"ta": "A02.3.02.018",
+"ta_en": "second rib [II]"
+},
+"rib_2.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_2.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_2.serratus_anterior_tuberosity": {
+"la": "tuberositas musculi serrati anterioris",
+"ta": "A02.3.02.019",
+"ta_en": "tuberosity for serratus anterior"
+},
+"rib_3.angle": {
+"la": "angulus costae",
+"ta": "A02.3.02.010",
+"ta_en": "angle"
+},
+"rib_3.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_3.costal_groove": {
+"la": "sulcus costae",
+"ta": "A02.3.02.011",
+"ta_en": "costal groove"
+},
+"rib_3.crest_of_head": {
+"la": "crista capitis costae",
+"ta": "A02.3.02.004",
+"ta_en": "crest"
+},
+"rib_3.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_3.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_3.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"rib_4.angle": {
+"la": "angulus costae",
+"ta": "A02.3.02.010",
+"ta_en": "angle"
+},
+"rib_4.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_4.costal_groove": {
+"la": "sulcus costae",
+"ta": "A02.3.02.011",
+"ta_en": "costal groove"
+},
+"rib_4.crest_of_head": {
+"la": "crista capitis costae",
+"ta": "A02.3.02.004",
+"ta_en": "crest"
+},
+"rib_4.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_4.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_4.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"rib_5.angle": {
+"la": "angulus costae",
+"ta": "A02.3.02.010",
+"ta_en": "angle"
+},
+"rib_5.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_5.costal_groove": {
+"la": "sulcus costae",
+"ta": "A02.3.02.011",
+"ta_en": "costal groove"
+},
+"rib_5.crest_of_head": {
+"la": "crista capitis costae",
+"ta": "A02.3.02.004",
+"ta_en": "crest"
+},
+"rib_5.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_5.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_5.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"rib_6.angle": {
+"la": "angulus costae",
+"ta": "A02.3.02.010",
+"ta_en": "angle"
+},
+"rib_6.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_6.costal_groove": {
+"la": "sulcus costae",
+"ta": "A02.3.02.011",
+"ta_en": "costal groove"
+},
+"rib_6.crest_of_head": {
+"la": "crista capitis costae",
+"ta": "A02.3.02.004",
+"ta_en": "crest"
+},
+"rib_6.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_6.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_6.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"rib_7.angle": {
+"la": "angulus costae",
+"ta": "A02.3.02.010",
+"ta_en": "angle"
+},
+"rib_7.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_7.costal_groove": {
+"la": "sulcus costae",
+"ta": "A02.3.02.011",
+"ta_en": "costal groove"
+},
+"rib_7.crest_of_head": {
+"la": "crista capitis costae",
+"ta": "A02.3.02.004",
+"ta_en": "crest"
+},
+"rib_7.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_7.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_7.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"rib_8.angle": {
+"la": "angulus costae",
+"ta": "A02.3.02.010",
+"ta_en": "angle"
+},
+"rib_8.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_8.costal_groove": {
+"la": "sulcus costae",
+"ta": "A02.3.02.011",
+"ta_en": "costal groove"
+},
+"rib_8.crest_of_head": {
+"la": "crista capitis costae",
+"ta": "A02.3.02.004",
+"ta_en": "crest"
+},
+"rib_8.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_8.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_8.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"rib_9.angle": {
+"la": "angulus costae",
+"ta": "A02.3.02.010",
+"ta_en": "angle"
+},
+"rib_9.body": {
+"la": "corpus costae",
+"ta": "A02.3.02.007",
+"ta_en": "body"
+},
+"rib_9.costal_groove": {
+"la": "sulcus costae",
+"ta": "A02.3.02.011",
+"ta_en": "costal groove"
+},
+"rib_9.crest_of_head": {
+"la": "crista capitis costae",
+"ta": "A02.3.02.004",
+"ta_en": "crest"
+},
+"rib_9.head": {
+"la": "caput costae",
+"ta": "A02.3.02.002",
+"ta_en": "head"
+},
+"rib_9.neck": {
+"la": "collum costae",
+"ta": "A02.3.02.005",
+"ta_en": "neck"
+},
+"rib_9.tubercle": {
+"la": "tuberculum costae",
+"ta": "A02.3.02.008",
+"ta_en": "tubercle"
+},
+"ribs_false": {
+"la": "costae spuriae [VIII - XII]",
+"ta": "A02.3.01.003",
+"ta_en": "false ribs [VIII - XII]"
+},
+"ribs_floating": {
+"la": "costae fluctuantes [XI - XII]",
+"ta": "A02.3.01.004",
+"ta_en": "floating ribs [XI - XII]"
+},
+"ribs_true": {
+"la": "costae verae [I - VII]",
+"ta": "A02.3.01.002",
+"ta_en": "true ribs [I - VII]"
+},
+"sacrum": {
+"la": "os sacrum [vertebrae sacrales I - V]",
+"ta": "A02.2.05.001",
+"ta_en": "sacrum [sacral vertebrae I - V]"
+},
+"sacrum.ala": {
+"la": "ala ossis sacri",
+"ta": "A02.2.05.004",
+"ta_en": "ala"
+},
+"sacrum.anterior_sacral_foramina": {
+"la": "foramina sacralia anteriora",
+"ta": "A02.2.05.012",
+"ta_en": "anterior sacral foramina"
+},
+"sacrum.apex": {
+"la": "apex ossis sacri",
+"ta": "A02.2.05.021",
+"ta_en": "apex"
+},
+"sacrum.auricular_surface": {
+"la": "facies auricularis",
+"ta": "A02.2.05.007",
+"ta_en": "auricular surface"
+},
+"sacrum.base": {
+"la": "basis ossis sacri",
+"ta": "A02.2.05.002",
+"ta_en": "base"
+},
+"sacrum.dorsal_surface": {
+"la": "facies dorsalis",
+"ta": "A02.2.05.013",
+"ta_en": "dorsal surface"
+},
+"sacrum.intermediate_sacral_crest": {
+"la": "crista sacralis medialis",
+"ta": "A02.2.05.016",
+"ta_en": "intermediate sacral crest"
+},
+"sacrum.lateral_sacral_crest": {
+"la": "crista sacralis lateralis",
+"ta": "A02.2.05.017",
+"ta_en": "lateral sacral crest"
+},
+"sacrum.median_sacral_crest": {
+"la": "crista sacralis mediana",
+"ta": "A02.2.05.014",
+"ta_en": "median sacral crest"
+},
+"sacrum.pelvic_surface": {
+"la": "facies pelvica",
+"ta": "A02.2.05.009",
+"ta_en": "pelvic surface"
+},
+"sacrum.posterior_sacral_foramina": {
+"la": "foramina sacralia posteriora",
+"ta": "A02.2.05.015",
+"ta_en": "posterior sacral foramina"
+},
+"sacrum.sacral_canal": {
+"la": "canalis sacralis",
+"ta": "A02.2.05.019",
+"ta_en": "sacral canal"
+},
+"sacrum.sacral_cornu": {
+"la": "cornu sacrale",
+"ta": "A02.2.05.018",
+"ta_en": "sacral cornu"
+},
+"sacrum.sacral_hiatus": {
+"la": "hiatus sacralis",
+"ta": "A02.2.05.020",
+"ta_en": "sacral hiatus"
+},
+"sacrum.sacral_tuberosity": {
+"la": "tuberositas ossis sacri",
+"ta": "A02.2.05.008",
+"ta_en": "sacral tuberosity"
+},
+"sacrum.superior_articular_process": {
+"la": "processus articularis superior",
+"ta": "A02.2.05.005",
+"ta_en": "superior articular process"
+},
+"sacrum.transverse_ridges": {
+"la": "lineae transversae",
+"ta": "A02.2.05.010",
+"ta_en": "transverse ridges"
+},
+"scaphoid": {
+"la": "os scaphoideum",
+"ta": "A02.4.08.003",
+"ta_en": "scaphoid"
+},
+"scapula": {
+"la": "scapula",
+"ta": "A02.4.01.001",
+"ta_en": "scapula"
+},
+"scapula.acromial_angle": {
+"la": "angulus acromii",
+"ta": "A02.4.01.011",
+"ta_en": "acromial angle"
+},
+"scapula.acromion": {
+"la": "acromion",
+"ta": "A02.4.01.009",
+"ta_en": "acromion"
+},
+"scapula.clavicular_facet": {
+"la": "facies articularis clavicularis",
+"ta": "A02.4.01.010",
+"ta_en": "clavicular facet"
+},
+"scapula.coracoid_process": {
+"la": "processus coracoideus",
+"ta": "A02.4.01.023",
+"ta_en": "coracoid process"
+},
+"scapula.costal_surface": {
+"la": "facies costalis",
+"ta": "A02.4.01.002",
+"ta_en": "costal surface"
+},
+"scapula.glenoid_cavity": {
+"la": "cavitas glenoidalis",
+"ta": "A02.4.01.019",
+"ta_en": "glenoid cavity"
+},
+"scapula.glenoid_process": {
+"la": "angulus lateralis",
+"ta": "A02.4.01.017",
+"ta_en": "lateral angle"
+},
+"scapula.inferior_angle": {
+"la": "angulus inferior",
+"ta": "A02.4.01.016",
+"ta_en": "inferior angle"
+},
+"scapula.infraglenoid_tubercle": {
+"la": "tuberculum infraglenoidale",
+"ta": "A02.4.01.021",
+"ta_en": "infraglenoid tubercle"
+},
+"scapula.infraspinous_fossa": {
+"la": "fossa infraspinata",
+"ta": "A02.4.01.008",
+"ta_en": "infraspinous fossa"
+},
+"scapula.lateral_angle": {
+"la": "angulus lateralis",
+"ta": "A02.4.01.017",
+"ta_en": "lateral angle"
+},
+"scapula.lateral_border": {
+"la": "margo lateralis",
+"ta": "A02.4.01.013",
+"ta_en": "lateral border"
+},
+"scapula.medial_border": {
+"la": "margo medialis",
+"ta": "A02.4.01.012",
+"ta_en": "medial border"
+},
+"scapula.neck": {
+"la": "collum scapulae",
+"ta": "A02.4.01.022",
+"ta_en": "neck of scapula"
+},
+"scapula.posterior_surface": {
+"la": "facies posterior",
+"ta": "A02.4.01.004",
+"ta_en": "posterior surface"
+},
+"scapula.spine": {
+"la": "spina scapulae",
+"ta": "A02.4.01.005",
+"ta_en": "spine of scapula"
+},
+"scapula.subscapular_fossa": {
+"la": "fossa subscapularis",
+"ta": "A02.4.01.003",
+"ta_en": "subscapular fossa"
+},
+"scapula.superior_angle": {
+"la": "angulus superior",
+"ta": "A02.4.01.018",
+"ta_en": "superior angle"
+},
+"scapula.superior_border": {
+"la": "margo superior",
+"ta": "A02.4.01.014",
+"ta_en": "superior border"
+},
+"scapula.supraglenoid_tubercle": {
+"la": "tuberculum supraglenoidale",
+"ta": "A02.4.01.020",
+"ta_en": "supraglenoid tubercle"
+},
+"scapula.suprascapular_notch": {
+"la": "incisura scapulae",
+"ta": "A02.4.01.015",
+"ta_en": "suprascapular notch"
+},
+"scapula.supraspinous_fossa": {
+"la": "fossa supraspinata",
+"ta": "A02.4.01.007",
+"ta_en": "supraspinous fossa"
+},
+"space.anterior_cranial_fossa": {
+"la": "fossa cranii anterior",
+"ta": "A02.1.00.048",
+"ta_en": "anterior cranial fossa"
+},
+"space.carpal_tunnel": {
+"la": "canalis carpi",
+"ta": "A03.5.11.201",
+"ta_en": "carpal tunnel"
+},
+"space.greater_sciatic_foramen": {
+"la": "foramen ischiadicum majus",
+"ta": "A03.6.03.008",
+"ta_en": "greater sciatic foramen"
+},
+"space.inferior_thoracic_aperture": {
+"la": "apertura thoracis inferior",
+"ta": "A02.3.04.004",
+"ta_en": "inferior thoracic aperture"
+},
+"space.infratemporal_fossa": {
+"la": "fossa infratemporalis",
+"ta": "A02.1.00.024",
+"ta_en": "infratemporal fossa"
+},
+"space.lesser_sciatic_foramen": {
+"la": "foramen ischiadicum minus",
+"ta": "A03.6.03.009",
+"ta_en": "lesser sciatic foramen"
+},
+"space.mandibular_canal": {
+"la": "canalis mandibulae",
+"ta": "A02.1.15.030",
+"ta_en": "mandibular canal"
+},
+"space.maxillary_sinus": {
+"la": "sinus maxillaris",
+"ta": "A02.1.12.023",
+"ta_en": "maxillary sinus"
+},
+"space.middle_cranial_fossa": {
+"la": "fossa cranii media",
+"ta": "A02.1.00.049",
+"ta_en": "middle cranial fossa"
+},
+"space.nasal_cavity": {
+"la": "cavitas nasi",
+"ta": "A06.1.02.001",
+"ta_en": "nasal cavity"
+},
+"space.orbit": {
+"la": "orbita",
+"ta": "A02.1.00.067",
+"ta_en": "orbit"
+},
+"space.popliteal_fossa": {
+"la": "fossa poplitea",
+"ta": "A01.2.08.013",
+"ta_en": "popliteal fossa"
+},
+"space.posterior_cranial_fossa": {
+"la": "fossa cranii posterior",
+"ta": "A02.1.00.050",
+"ta_en": "posterior cranial fossa"
+},
+"space.pterygopalatine_fossa": {
+"la": "fossa pterygopalatina",
+"ta": "A02.1.00.025",
+"ta_en": "pterygopalatine fossa"
+},
+"space.superior_thoracic_aperture": {
+"la": "apertura thoracis superior",
+"ta": "A02.3.04.003",
+"ta_en": "superior thoracic aperture"
+},
+"sphenoid_bone.anterior_clinoid_process": {
+"la": "processus clinoideus anterior",
+"ta": "A02.1.05.022",
+"ta_en": "anterior clinoid process"
+},
+"sphenoid_bone.body": {
+"la": "corpus",
+"ta": "A02.1.05.002",
+"ta_en": "body"
+},
+"sphenoid_bone.carotid_sulcus": {
+"la": "sulcus caroticus",
+"ta": "A02.1.05.012",
+"ta_en": "carotid sulcus"
+},
+"sphenoid_bone.dorsum_sellae": {
+"la": "dorsum sellae",
+"ta": "A02.1.05.010",
+"ta_en": "dorsum sellae"
+},
+"sphenoid_bone.foramen_ovale": {
+"la": "foramen ovale",
+"ta": "A02.1.05.036",
+"ta_en": "foramen ovale"
+},
+"sphenoid_bone.foramen_rotundum": {
+"la": "foramen rotundum",
+"ta": "A02.1.05.035",
+"ta_en": "foramen rotundum"
+},
+"sphenoid_bone.foramen_spinosum": {
+"la": "foramen spinosum",
+"ta": "A02.1.05.038",
+"ta_en": "foramen spinosum"
+},
+"sphenoid_bone.optic_canal": {
+"la": "canalis opticus",
+"ta": "A02.1.05.021",
+"ta_en": "optic canal"
+},
+"sphenoid_bone.posterior_clinoid_process": {
+"la": "processus clinoideus posterior",
+"ta": "A02.1.05.011",
+"ta_en": "posterior clinoid process"
+},
+"sphenoid_bone.pterygoid_canal": {
+"la": "canalis pterygoideus",
+"ta": "A02.1.05.053",
+"ta_en": "pterygoid canal"
+},
+"sphenoid_bone.pterygoid_hamulus": {
+"la": "hamulus pterygoideus",
+"ta": "A02.1.05.051",
+"ta_en": "pterygoid hamulus"
+},
+"sphenoid_bone.pterygoid_process": {
+"la": "processus pterygoideus",
+"ta": "A02.1.05.042",
+"ta_en": "pterygoid process"
+},
+"sphenoid_bone.sphenoidal_sinus": {
+"la": "sinus sphenoidalis",
+"ta": "A02.1.05.016",
+"ta_en": "sphenoidal sinus"
+},
+"sphenoid_bone.superior_orbital_fissure": {
+"la": "fissura orbitalis superior",
+"ta": "A02.1.00.083",
+"ta_en": "superior orbital fissure"
+},
+"sphenoid_bone.tuberculum_sellae": {
+"la": "tuberculum sellae",
+"ta": "A02.1.05.007",
+"ta_en": "tuberculum sellae"
+},
+"sphenopalatine_foramen": {
+"la": "foramen sphenopalatinum",
+"ta": "A02.1.00.097",
+"ta_en": "sphenopalatine foramen"
+},
+"sternum": {
+"la": "sternum",
+"ta": "A02.3.03.001",
+"ta_en": "sternum"
+},
+"sternum_body": {
+"la": "corpus sterni",
+"ta": "A02.3.03.006",
+"ta_en": "body"
+},
+"talus": {
+"la": "talus",
+"ta": "A02.5.10.001",
+"ta_en": "talus"
+},
+"talus.body": {
+"la": "corpus tali",
+"ta": "A02.5.10.010",
+"ta_en": "body"
+},
+"talus.head": {
+"la": "caput tali",
+"ta": "A02.5.10.002",
+"ta_en": "head"
+},
+"talus.lateral_malleolar_facet": {
+"la": "facies malleolaris lateralis",
+"ta": "A02.5.10.013",
+"ta_en": "lateral malleolar facet"
+},
+"talus.lateral_process": {
+"la": "processus lateralis tali",
+"ta": "A02.5.10.014",
+"ta_en": "lateral process"
+},
+"talus.medial_malleolar_facet": {
+"la": "facies malleolaris medialis",
+"ta": "A02.5.10.015",
+"ta_en": "medial malleolar facet"
+},
+"talus.navicular_articular_surface": {
+"la": "facies articularis navicularis",
+"ta": "A02.5.10.003",
+"ta_en": "navicular articular surface"
+},
+"talus.neck": {
+"la": "collum tali",
+"ta": "A02.5.10.007",
+"ta_en": "neck"
+},
+"talus.os_trigonum": {
+"la": "os trigonum",
+"ta": "A02.5.10.021",
+"ta_en": "os trigonum"
+},
+"talus.posterior_calcaneal_facet": {
+"la": "facies articularis calcanea posterior",
+"ta": "A02.5.10.020",
+"ta_en": "posterior calcaneal articular facet"
+},
+"talus.posterior_process": {
+"la": "processus posterior tali",
+"ta": "A02.5.10.016",
+"ta_en": "posterior process"
+},
+"talus.trochlea": {
+"la": "trochlea tali",
+"ta": "A02.5.10.011",
+"ta_en": "trochlea of talus"
+},
+"tarsals": {
+"la": "ossa tarsi",
+"ta": "A02.5.09.001",
+"ta_en": "tarsal bones"
+},
+"teeth": {
+"la": "dentes",
+"ta": "A05.1.03.001",
+"ta_en": "teeth"
+},
+"teeth.lower_canine.cingulum": {
+"la": "cingulum",
+"ta": "A05.1.03.044",
+"ta_en": "cingulum"
+},
+"teeth.lower_central_incisor.cingulum": {
+"la": "cingulum",
+"ta": "A05.1.03.044",
+"ta_en": "cingulum"
+},
+"teeth.lower_first_molar.distal_cusp": {
+"la": "cuspis distalis",
+"ta": "A05.1.03.028",
+"ta_en": "distal cusp"
+},
+"teeth.lower_first_molar.distobuccal_cusp": {
+"la": "cuspis distobuccalis",
+"ta": "A05.1.03.025",
+"ta_en": "distobuccal cusp"
+},
+"teeth.lower_first_molar.distolingual_cusp": {
+"la": "cuspis distolingualis",
+"ta": "A05.1.03.027",
+"ta_en": "distolingual cusp"
+},
+"teeth.lower_first_molar.mesiobuccal_cusp": {
+"la": "cuspis mesiobuccalis",
+"ta": "A05.1.03.022",
+"ta_en": "mesiobuccal cusp"
+},
+"teeth.lower_first_molar.mesiolingual_cusp": {
+"la": "cuspis mesiolingualis",
+"ta": "A05.1.03.024",
+"ta_en": "mesiolingual cusp"
+},
+"teeth.lower_first_molar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"teeth.lower_first_premolar.buccal_cusp": {
+"la": "cuspis buccalis",
+"ta": "A05.1.03.019",
+"ta_en": "buccal cusp"
+},
+"teeth.lower_first_premolar.lingual_cusp": {
+"la": "cuspis lingualis",
+"ta": "A05.1.03.021",
+"ta_en": "lingual cusp"
+},
+"teeth.lower_first_premolar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"teeth.lower_lateral_incisor.cingulum": {
+"la": "cingulum",
+"ta": "A05.1.03.044",
+"ta_en": "cingulum"
+},
+"teeth.lower_second_molar.distobuccal_cusp": {
+"la": "cuspis distobuccalis",
+"ta": "A05.1.03.025",
+"ta_en": "distobuccal cusp"
+},
+"teeth.lower_second_molar.distolingual_cusp": {
+"la": "cuspis distolingualis",
+"ta": "A05.1.03.027",
+"ta_en": "distolingual cusp"
+},
+"teeth.lower_second_molar.mesiobuccal_cusp": {
+"la": "cuspis mesiobuccalis",
+"ta": "A05.1.03.022",
+"ta_en": "mesiobuccal cusp"
+},
+"teeth.lower_second_molar.mesiolingual_cusp": {
+"la": "cuspis mesiolingualis",
+"ta": "A05.1.03.024",
+"ta_en": "mesiolingual cusp"
+},
+"teeth.lower_second_molar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"teeth.lower_second_premolar.buccal_cusp": {
+"la": "cuspis buccalis",
+"ta": "A05.1.03.019",
+"ta_en": "buccal cusp"
+},
+"teeth.lower_second_premolar.lingual_cusp": {
+"la": "cuspis lingualis",
+"ta": "A05.1.03.021",
+"ta_en": "lingual cusp"
+},
+"teeth.lower_second_premolar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"teeth.upper_canine.cingulum": {
+"la": "cingulum",
+"ta": "A05.1.03.044",
+"ta_en": "cingulum"
+},
+"teeth.upper_central_incisor.cingulum": {
+"la": "cingulum",
+"ta": "A05.1.03.044",
+"ta_en": "cingulum"
+},
+"teeth.upper_first_molar.distobuccal_cusp": {
+"la": "cuspis distobuccalis",
+"ta": "A05.1.03.025",
+"ta_en": "distobuccal cusp"
+},
+"teeth.upper_first_molar.mesiobuccal_cusp": {
+"la": "cuspis mesiobuccalis",
+"ta": "A05.1.03.022",
+"ta_en": "mesiobuccal cusp"
+},
+"teeth.upper_first_molar.oblique_ridge": {
+"la": "crista obliqua",
+"ta": "A05.1.03.016",
+"ta_en": "oblique ridge"
+},
+"teeth.upper_first_molar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"teeth.upper_first_premolar.buccal_cusp": {
+"la": "cuspis buccalis",
+"ta": "A05.1.03.019",
+"ta_en": "buccal cusp"
+},
+"teeth.upper_first_premolar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"teeth.upper_lateral_incisor.cingulum": {
+"la": "cingulum",
+"ta": "A05.1.03.044",
+"ta_en": "cingulum"
+},
+"teeth.upper_second_molar.distobuccal_cusp": {
+"la": "cuspis distobuccalis",
+"ta": "A05.1.03.025",
+"ta_en": "distobuccal cusp"
+},
+"teeth.upper_second_molar.mesiobuccal_cusp": {
+"la": "cuspis mesiobuccalis",
+"ta": "A05.1.03.022",
+"ta_en": "mesiobuccal cusp"
+},
+"teeth.upper_second_molar.oblique_ridge": {
+"la": "crista obliqua",
+"ta": "A05.1.03.016",
+"ta_en": "oblique ridge"
+},
+"teeth.upper_second_molar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"teeth.upper_second_premolar.buccal_cusp": {
+"la": "cuspis buccalis",
+"ta": "A05.1.03.019",
+"ta_en": "buccal cusp"
+},
+"teeth.upper_second_premolar.transverse_ridge": {
+"la": "crista transversalis",
+"ta": "A05.1.03.014",
+"ta_en": "transverse ridge"
+},
+"temporal_bone": {
+"la": "os temporale",
+"ta": "A02.1.06.001",
+"ta_en": "temporal bone"
+},
+"temporal_bone.arcuate_eminence": {
+"la": "eminentia arcuata",
+"ta": "A02.1.06.023",
+"ta_en": "arcuate eminence"
+},
+"temporal_bone.articular_tubercle": {
+"la": "tuberculum articulare",
+"ta": "A02.1.06.073",
+"ta_en": "articular tubercle"
+},
+"temporal_bone.carotid_canal": {
+"la": "canalis caroticus",
+"ta": "A02.1.06.013",
+"ta_en": "carotid canal"
+},
+"temporal_bone.external_acoustic_meatus": {
+"la": "meatus acusticus externus",
+"ta": "A02.1.06.055",
+"ta_en": "external acoustic meatus"
+},
+"temporal_bone.groove_sigmoid_sinus": {
+"la": "sulcus sinus sigmoidei",
+"ta": "A02.1.06.006",
+"ta_en": "groove for sigmoid sinus"
+},
+"temporal_bone.internal_acoustic_meatus": {
+"la": "meatus acusticus internus",
+"ta": "A02.1.06.033",
+"ta_en": "internal acoustic meatus"
+},
+"temporal_bone.mandibular_fossa": {
+"la": "fossa mandibularis",
+"ta": "A02.1.06.071",
+"ta_en": "mandibular fossa"
+},
+"temporal_bone.mastoid_foramen": {
+"la": "foramen mastoideum",
+"ta": "A02.1.06.008",
+"ta_en": "mastoid foramen"
+},
+"temporal_bone.mastoid_notch": {
+"la": "incisura mastoidea",
+"ta": "A02.1.06.005",
+"ta_en": "mastoid notch"
+},
+"temporal_bone.mastoid_process": {
+"la": "processus mastoideus",
+"ta": "A02.1.06.004",
+"ta_en": "mastoid process"
+},
+"temporal_bone.petrous_part": {
+"la": "pars petrosa",
+"ta": "A02.1.06.002",
+"ta_en": "petrous part"
+},
+"temporal_bone.squamous_part": {
+"la": "pars squamosa",
+"ta": "A02.1.06.061",
+"ta_en": "squamous part"
+},
+"temporal_bone.styloid_process": {
+"la": "processus styloideus",
+"ta": "A02.1.06.047",
+"ta_en": "styloid process"
+},
+"temporal_bone.stylomastoid_foramen": {
+"la": "foramen stylomastoideum",
+"ta": "A02.1.06.048",
+"ta_en": "stylomastoid foramen"
+},
+"temporal_bone.suprameatal_triangle": {
+"la": "foveola suprameatica",
+"ta": "A02.1.06.069",
+"ta_en": "suprameatal triangle"
+},
+"temporal_bone.tegmen_tympani": {
+"la": "tegmen tympani",
+"ta": "A02.1.06.022",
+"ta_en": "tegmen tympani"
+},
+"temporal_bone.trigeminal_impression": {
+"la": "impressio trigeminalis",
+"ta": "A02.1.06.028",
+"ta_en": "trigeminal impression"
+},
+"temporal_bone.tympanic_part": {
+"la": "pars tympanica",
+"ta": "A02.1.06.052",
+"ta_en": "tympanic part"
+},
+"temporal_bone.zygomatic_process": {
+"la": "processus zygomaticus",
+"ta": "A02.1.06.067",
+"ta_en": "zygomatic process"
+},
+"temporal_fossa": {
+"la": "fossa temporalis",
+"ta": "A02.1.00.022",
+"ta_en": "temporal fossa"
+},
+"thoracic_cage.costal_margin": {
+"la": "arcus costalis",
+"ta": "A02.3.04.006",
+"ta_en": "costal arch"
+},
+"thoracic_cage.infrasternal_angle": {
+"la": "angulus infrasternalis",
+"ta": "A02.3.04.008",
+"ta_en": "infrasternal angle"
+},
+"thoracic_vertebrae": {
+"la": "vertebrae thoracicae [T I - T XII]",
+"ta": "A02.2.03.001",
+"ta_en": "thoracic vertebrae [T I - T XII]"
+},
+"tibia": {
+"la": "tibia",
+"ta": "A02.5.06.001",
+"ta_en": "tibia"
+},
+"tibia.anterior_border": {
+"la": "margo anterior",
+"ta": "A02.5.06.017",
+"ta_en": "anterior border"
+},
+"tibia.anterior_intercondylar_area": {
+"la": "area intercondylaris anterior",
+"ta": "A02.5.06.006",
+"ta_en": "anterior intercondylar area"
+},
+"tibia.body": {
+"la": "corpus tibiae",
+"ta": "A02.5.06.011",
+"ta_en": "shaft"
+},
+"tibia.fibular_articular_facet": {
+"la": "facies articularis fibularis",
+"ta": "A02.5.06.005",
+"ta_en": "fibular articular facet"
+},
+"tibia.fibular_notch": {
+"la": "incisura fibularis",
+"ta": "A02.5.06.023",
+"ta_en": "fibular notch"
+},
+"tibia.inferior_articular_surface": {
+"la": "facies articularis inferior",
+"ta": "A02.5.06.024",
+"ta_en": "inferior articular surface"
+},
+"tibia.intercondylar_eminence": {
+"la": "eminentia intercondylaris",
+"ta": "A02.5.06.008",
+"ta_en": "intercondylar eminence"
+},
+"tibia.interosseous_border": {
+"la": "margo interosseus",
+"ta": "A02.5.06.019",
+"ta_en": "interosseous border"
+},
+"tibia.lateral_condyle": {
+"la": "condylus lateralis",
+"ta": "A02.5.06.004",
+"ta_en": "lateral condyle"
+},
+"tibia.lateral_intercondylar_tubercle": {
+"la": "tuberculum intercondylare laterale",
+"ta": "A02.5.06.010",
+"ta_en": "lateral intercondylar tubercle"
+},
+"tibia.lateral_surface": {
+"la": "facies lateralis",
+"ta": "A02.5.06.016",
+"ta_en": "lateral surface"
+},
+"tibia.malleolar_groove": {
+"la": "sulcus malleolaris",
+"ta": "A02.5.06.021",
+"ta_en": "malleolar groove"
+},
+"tibia.medial_border": {
+"la": "margo medialis",
+"ta": "A02.5.06.018",
+"ta_en": "medial border"
+},
+"tibia.medial_condyle": {
+"la": "condylus medialis",
+"ta": "A02.5.06.003",
+"ta_en": "medial condyle"
+},
+"tibia.medial_intercondylar_tubercle": {
+"la": "tuberculum intercondylare mediale",
+"ta": "A02.5.06.009",
+"ta_en": "medial intercondylar tubercle"
+},
+"tibia.medial_malleolus": {
+"la": "malleolus medialis",
+"ta": "A02.5.06.020",
+"ta_en": "medial malleolus"
+},
+"tibia.medial_surface": {
+"la": "facies medialis",
+"ta": "A02.5.06.013",
+"ta_en": "medial surface"
+},
+"tibia.nutrient_foramen": {
+"la": "foramen nutricium",
+"ta": "A02.0.00.041",
+"ta_en": "nutrient foramen"
+},
+"tibia.posterior_intercondylar_area": {
+"la": "area intercondylaris posterior",
+"ta": "A02.5.06.007",
+"ta_en": "posterior intercondylar area"
+},
+"tibia.posterior_surface": {
+"la": "facies posterior",
+"ta": "A02.5.06.014",
+"ta_en": "posterior surface"
+},
+"tibia.soleal_line": {
+"la": "linea musculi solei",
+"ta": "A02.5.06.015",
+"ta_en": "soleal line"
+},
+"tibia.superior_articular_surface": {
+"la": "facies articularis superior",
+"ta": "A02.5.06.002",
+"ta_en": "superior articular surface"
+},
+"tibia.tibial_tuberosity": {
+"la": "tuberositas tibiae",
+"ta": "A02.5.06.012",
+"ta_en": "tibial tuberosity"
+},
+"tooth.apex": {
+"la": "apex radicis dentis",
+"ta": "A05.1.03.032",
+"ta_en": "root apex"
+},
+"tooth.crown": {
+"la": "corona dentis",
+"ta": "A05.1.03.009",
+"ta_en": "crown"
+},
+"tooth.distal_surface": {
+"la": "facies distalis",
+"ta": "A05.1.03.041",
+"ta_en": "distal surface"
+},
+"tooth.lingual_surface": {
+"la": "facies lingualis",
+"ta": "A05.1.03.038",
+"ta_en": "lingual surface"
+},
+"tooth.mesial_surface": {
+"la": "facies mesialis",
+"ta": "A05.1.03.040",
+"ta_en": "mesial surface"
+},
+"tooth.neck": {
+"la": "cervix dentis",
+"ta": "A05.1.03.030",
+"ta_en": "neck"
+},
+"tooth.occlusal_surface": {
+"la": "facies occlusalis",
+"ta": "A05.1.03.034",
+"ta_en": "occlusal surface"
+},
+"tooth.root": {
+"la": "radix dentis",
+"ta": "A05.1.03.031",
+"ta_en": "root"
+},
+"trapezium": {
+"la": "os trapezium",
+"ta": "A02.4.08.008",
+"ta_en": "trapezium"
+},
+"trapezoid": {
+"la": "os trapezoideum",
+"ta": "A02.4.08.010",
+"ta_en": "trapezoid"
+},
+"triquetrum": {
+"la": "os triquetrum",
+"ta": "A02.4.08.006",
+"ta_en": "triquetrum"
+},
+"ulna": {
+"la": "ulna",
+"ta": "A02.4.06.001",
+"ta_en": "ulna"
+},
+"ulna.anterior_border": {
+"la": "margo anterior",
+"ta": "A02.4.06.012",
+"ta_en": "anterior border"
+},
+"ulna.articular_circumference": {
+"la": "circumferentia articularis",
+"ta": "A02.4.06.016",
+"ta_en": "articular circumference"
+},
+"ulna.body": {
+"la": "corpus ulnae",
+"ta": "A02.4.06.007",
+"ta_en": "shaft"
+},
+"ulna.coronoid_process": {
+"la": "processus coronoideus",
+"ta": "A02.4.06.003",
+"ta_en": "coronoid process"
+},
+"ulna.head": {
+"la": "caput ulnae",
+"ta": "A02.4.06.015",
+"ta_en": "head"
+},
+"ulna.interosseous_border": {
+"la": "margo interosseus",
+"ta": "A02.4.06.011",
+"ta_en": "interosseous border"
+},
+"ulna.medial_surface": {
+"la": "facies medialis",
+"ta": "A02.4.06.010",
+"ta_en": "medial surface"
+},
+"ulna.nutrient_foramen": {
+"la": "foramen nutricium",
+"ta": "A02.0.00.041",
+"ta_en": "nutrient foramen"
+},
+"ulna.olecranon": {
+"la": "olecranon",
+"ta": "A02.4.06.002",
+"ta_en": "olecranon"
+},
+"ulna.posterior_border": {
+"la": "margo posterior",
+"ta": "A02.4.06.013",
+"ta_en": "posterior border"
+},
+"ulna.posterior_surface": {
+"la": "facies posterior",
+"ta": "A02.4.06.009",
+"ta_en": "posterior surface"
+},
+"ulna.radial_notch": {
+"la": "incisura radialis",
+"ta": "A02.4.06.005",
+"ta_en": "radial notch"
+},
+"ulna.styloid_process": {
+"la": "processus styloideus ulnae",
+"ta": "A02.4.06.017",
+"ta_en": "ulnar styloid process"
+},
+"ulna.supinator_crest": {
+"la": "crista musculi supinatoris",
+"ta": "A02.4.06.014",
+"ta_en": "supinator crest"
+},
+"ulna.trochlear_notch": {
+"la": "incisura trochlearis",
+"ta": "A02.4.06.006",
+"ta_en": "trochlear notch"
+},
+"ulna.tuberosity": {
+"la": "tuberositas ulnae",
+"ta": "A02.4.06.004",
+"ta_en": "tuberosity of ulna"
+},
+"vein.inferior_petrosal_sinus": {
+"la": "sinus petrosus inferior",
+"ta": "A12.3.05.113",
+"ta_en": "inferior petrosal sinus"
+},
+"vein.internal_jugular": {
+"la": "vena jugularis interna",
+"ta": "A12.3.05.001",
+"ta_en": "internal jugular vein"
+},
+"vein.obturator": {
+"la": "vv. obturatoriae",
+"ta": "A12.3.10.007",
+"ta_en": "obturator veins"
+},
+"vein.subclavian": {
+"la": "vena subclavia",
+"ta": "A12.3.08.002",
+"ta_en": "subclavian vein"
+},
+"vein.superior_ophthalmic": {
+"la": "vena ophthalmica superior",
+"ta": "A12.3.06.102",
+"ta_en": "superior ophthalmic vein"
+},
+"vein.vertebral": {
+"la": "v. vertebralis",
+"ta": "A12.3.04.012",
+"ta_en": "vertebral vein"
+},
+"vertebra_c4.groove_for_spinal_nerve": {
+"la": "sulcus nervi spinalis",
+"ta": "A02.2.02.007",
+"ta_en": "groove for spinal nerve"
+},
+"vertebra_c4.inferior_articular_process": {
+"la": "processus articularis inferior",
+"ta": "A02.2.01.016",
+"ta_en": "inferior articular process"
+},
+"vertebra_c4.lamina": {
+"la": "lamina arcus vertebrae",
+"ta": "A02.2.01.007",
+"ta_en": "lamina"
+},
+"vertebra_c4.pedicle": {
+"la": "pediculus arcus vertebrae",
+"ta": "A02.2.01.006",
+"ta_en": "pedicle"
+},
+"vertebra_c4.spinous_process": {
+"la": "processus spinosus",
+"ta": "A02.2.01.012",
+"ta_en": "spinous process"
+},
+"vertebra_c4.superior_articular_process": {
+"la": "processus articularis superior",
+"ta": "A02.2.01.014",
+"ta_en": "superior articular process"
+},
+"vertebra_c4.transverse_process": {
+"la": "processus transversus",
+"ta": "A02.2.01.013",
+"ta_en": "transverse process"
+},
+"vertebra_c4.uncinate_process": {
+"la": "uncus corporis",
+"ta": "A02.2.02.002",
+"ta_en": "uncus of body"
+},
+"vertebra_c4.vertebral_foramen": {
+"la": "foramen vertebrale",
+"ta": "A02.2.01.011",
+"ta_en": "vertebral foramen"
+},
+"vertebra_c6.carotid_tubercle": {
+"la": "tuberculum caroticum",
+"ta": "A02.2.02.005",
+"ta_en": "carotid tubercle"
+},
+"vertebra_c7.cervical_rib": {
+"la": "costa cervicalis",
+"ta": "A02.3.02.013",
+"ta_en": "cervical rib"
+},
+"vertebra_c7.spinous_process": {
+"la": "processus spinosus",
+"ta": "A02.2.01.012",
+"ta_en": "spinous process"
+},
+"vertebra_c7.transverse_process": {
+"la": "processus transversus",
+"ta": "A02.2.01.013",
+"ta_en": "transverse process"
+},
+"vertebra_l3.accessory_process": {
+"la": "processus accessorius",
+"ta": "A02.2.04.002",
+"ta_en": "accessory process"
+},
+"vertebra_l3.inferior_articular_facet": {
+"la": "facies articularis inferior",
+"ta": "A02.2.01.017",
+"ta_en": "inferior articular facet"
+},
+"vertebra_l3.inferior_articular_process": {
+"la": "processus articularis inferior",
+"ta": "A02.2.01.016",
+"ta_en": "inferior articular process"
+},
+"vertebra_l3.inferior_vertebral_notch": {
+"la": "incisura vertebralis inferior",
+"ta": "A02.2.01.010",
+"ta_en": "inferior vertebral notch"
+},
+"vertebra_l3.intervertebral_foramen": {
+"la": "foramen intervertebrale",
+"ta": "A02.2.01.008",
+"ta_en": "intervertebral foramen"
+},
+"vertebra_l3.intervertebral_surface": {
+"la": "facies intervertebralis",
+"ta": "A02.2.01.003",
+"ta_en": "intervertebral surface"
+},
+"vertebra_l3.lamina": {
+"la": "lamina arcus vertebrae",
+"ta": "A02.2.01.007",
+"ta_en": "lamina"
+},
+"vertebra_l3.mammillary_process": {
+"la": "processus mammillaris",
+"ta": "A02.2.04.004",
+"ta_en": "mammillary process"
+},
+"vertebra_l3.pedicle": {
+"la": "pediculus arcus vertebrae",
+"ta": "A02.2.01.006",
+"ta_en": "pedicle"
+},
+"vertebra_l3.spinous_process": {
+"la": "processus spinosus",
+"ta": "A02.2.01.012",
+"ta_en": "spinous process"
+},
+"vertebra_l3.superior_articular_facet": {
+"la": "facies articularis superior",
+"ta": "A02.2.01.015",
+"ta_en": "superior articular facet"
+},
+"vertebra_l3.superior_articular_process": {
+"la": "processus articularis superior",
+"ta": "A02.2.01.014",
+"ta_en": "superior articular process"
+},
+"vertebra_l3.superior_vertebral_notch": {
+"la": "incisura vertebralis superior",
+"ta": "A02.2.01.009",
+"ta_en": "superior vertebral notch"
+},
+"vertebra_l3.transverse_process": {
+"la": "processus transversus",
+"ta": "A02.2.01.013",
+"ta_en": "transverse process"
+},
+"vertebra_l3.vertebral_arch": {
+"la": "arcus vertebrae",
+"ta": "A02.2.01.005",
+"ta_en": "vertebral arch"
+},
+"vertebra_l3.vertebral_foramen": {
+"la": "foramen vertebrale",
+"ta": "A02.2.01.011",
+"ta_en": "vertebral foramen"
+},
+"vertebra_t1.uncinate_process": {
+"la": "uncus corporis",
+"ta": "A02.2.02.002",
+"ta_en": "uncus of body"
+},
+"vertebra_t8.inferior_articular_process": {
+"la": "processus articularis inferior",
+"ta": "A02.2.01.016",
+"ta_en": "inferior articular process"
+},
+"vertebra_t8.inferior_costal_facet": {
+"la": "fovea costalis inferior",
+"ta": "A02.2.03.003",
+"ta_en": "inferior costal facet"
+},
+"vertebra_t8.lamina": {
+"la": "lamina arcus vertebrae",
+"ta": "A02.2.01.007",
+"ta_en": "lamina"
+},
+"vertebra_t8.pedicle": {
+"la": "pediculus arcus vertebrae",
+"ta": "A02.2.01.006",
+"ta_en": "pedicle"
+},
+"vertebra_t8.spinous_process": {
+"la": "processus spinosus",
+"ta": "A02.2.01.012",
+"ta_en": "spinous process"
+},
+"vertebra_t8.superior_articular_process": {
+"la": "processus articularis superior",
+"ta": "A02.2.01.014",
+"ta_en": "superior articular process"
+},
+"vertebra_t8.superior_costal_facet": {
+"la": "fovea costalis superior",
+"ta": "A02.2.03.002",
+"ta_en": "superior costal facet"
+},
+"vertebra_t8.transverse_costal_facet": {
+"la": "fovea costalis processus transversi",
+"ta": "A02.2.03.004",
+"ta_en": "transverse costal facet"
+},
+"vertebra_t8.transverse_process": {
+"la": "processus transversus",
+"ta": "A02.2.01.013",
+"ta_en": "transverse process"
+},
+"vertebra_t8.vertebral_foramen": {
+"la": "foramen vertebrale",
+"ta": "A02.2.01.011",
+"ta_en": "vertebral foramen"
+},
+"vomer": {
+"la": "vomer",
+"ta": "A02.1.11.001",
+"ta_en": "vomer"
+},
+"vomer.ala": {
+"la": "ala vomeris",
+"ta": "A02.1.11.002",
+"ta_en": "ala of vomer"
+},
+"xiphoid_process": {
+"la": "processus xiphoideus",
+"ta": "A02.3.03.007",
+"ta_en": "xiphoid process"
+},
+"xiphoid_process.xiphisternal_joint": {
+"la": "symphysis xiphosternalis",
+"ta": "A03.3.02.005",
+"ta_en": "xiphisternal joint"
+},
+"zygomatic_arch": {
+"la": "arcus zygomaticus",
+"ta": "A02.1.00.023",
+"ta_en": "zygomatic arch"
+},
+"zygomatic_bone": {
+"la": "os zygomaticum",
+"ta": "A02.1.14.001",
+"ta_en": "zygomatic bone"
+},
+"zygomatic_bone.frontal_process": {
+"la": "processus frontalis",
+"ta": "A02.1.14.006",
+"ta_en": "frontal process"
+},
+"zygomatic_bone.orbital_surface": {
+"la": "facies orbitalis",
+"ta": "A02.1.14.004",
+"ta_en": "orbital surface"
+},
+"zygomatic_bone.temporal_process": {
+"la": "processus temporalis",
+"ta": "A02.1.14.005",
+"ta_en": "temporal process"
+},
+"zygomatic_bone.zygomaticofacial_foramen": {
+"la": "foramen zygomaticofaciale",
+"ta": "A02.1.14.010",
+"ta_en": "zygomaticofacial foramen"
+}
+}

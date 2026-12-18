@@ -1,4 +1,4 @@
-import { getLang } from './i18n.js';
+import { getLang, t } from './i18n.js';
 import { readJson } from './joined.js';
 
 // A row, fact or tip with a langs list is shown only on a page in one of those languages (none = both).
@@ -49,7 +49,7 @@ export function loadRenames( url = 'content/renames.json' ) {
   return renamesLoad;
 }
 // the table once loaded (undefined before, null when it could not be loaded)
-export const loaded = { renames: undefined, altNames: undefined };
+export const loaded = { renames: undefined, altNames: undefined, latin: undefined };
 
 export const contentPartId = ( id ) => id.replace( /_[rl]$/, '' );
 
@@ -93,6 +93,46 @@ export function renderAka( el, id, label ) {
   el.textContent = names.length ? label + ': ' + names.join( '; ' ) : '';
   el.hidden = ! names.length;
   el.dataset.aka = names.length ? id : '';
+}
+
+// ---- the official Latin name ("Tên Latin: …", person 2026-12-17) ----
+// content/latin_names.json (BUILT by tools/latin_names/build.py from Terminologia Anatomica 1998):
+// { v: 1, names: { id: 'Foramen magnum' } }. Shown on the Vietnamese page only, as its own labelled
+// line: the one place Latin stands in the Vietnamese view (the person's deliberate exception to the
+// one-language rule). The English page has no Latin line. An id with no TA98 term has no line.
+export function parseLatinNames( d ) {
+  if ( ! isPlainObj( d ) || d.v !== 1 || ! isPlainObj( d.names ) ) return null;
+  const table = new Map();
+  for ( const [ id, name ] of Object.entries( d.names ) ) if ( typeof name === 'string' && name.trim() ) table.set( id, name.trim() );
+  return table;
+}
+let latinLoad = null;
+export function loadLatinNames( url = 'content/latin_names.json' ) {
+  if ( ! latinLoad ) {
+    latinLoad = fetch( url, { cache: 'no-cache' } ).then( ( r ) => r.ok ? r.json() : null ).then( parseLatinNames, () => null );
+    latinLoad.then( ( table ) => { loaded.latin = table; } );
+  }
+  return latinLoad;
+}
+// the Latin name of id on this page: Vietnamese page only; a mirrored landmark (id@part) and a sided
+// part (femur_r) take their card's name
+export function latinOf( id, lang = getLang() ) {
+  if ( ! id || lang !== 'vi' || ! loaded.latin ) return '';
+  const base = String( id ).split( '@' )[ 0 ];
+  return loaded.latin.get( base ) || loaded.latin.get( contentPartId( base ) ) || '';
+}
+// fills (or empties and hides) a "Tên Latin: …" line for id; the name itself is in italics
+export function renderLatin( el, id ) {
+  if ( ! el ) return;
+  const name = latinOf( id );
+  el.textContent = '';
+  el.hidden = ! name;
+  el.dataset.latin = name ? id : '';
+  if ( ! name ) return;
+  const i = document.createElement( 'i' );
+  i.lang = 'la';
+  i.textContent = name;
+  el.append( t( 'latin_name' ) + ': ', i );
 }
 
 export function modelPartId( id, parts ) {
