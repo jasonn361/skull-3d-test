@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "lower_limb_ligaments",
+ "section": "lower_limb_ligaments",
+ "label": {
+  "vi": "Dây chằng chi dưới",
+  "en": "Ligaments of the lower limb"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/lower_limb_ligaments/manifest.json",
+  "landmarks": "models/lower_limb_ligaments/landmarks.json",
+  "regions": "models/lower_limb_ligaments/landmark_regions.json"
+ },
+ "vi_draft": true
+}

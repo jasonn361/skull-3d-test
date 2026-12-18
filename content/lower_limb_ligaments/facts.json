@@ -1,0 +1,1521 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.l.hip_capsule.o",
+   "about": "lig.hip_capsule",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao khớp hông",
+    "en": "articular capsule of the hip joint"
+   },
+   "text": {
+    "vi": "Chỗ bám: vành ổ cối ở trên; đường gian mấu ở trước và cổ xương đùi ở sau, ở dưới.",
+    "en": "Attachments: the rim of the acetabulum above; the intertrochanteric line in front and the femoral neck behind, below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.hip_capsule.a",
+   "about": "lig.hip_capsule",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao khớp hông",
+    "en": "articular capsule of the hip joint"
+   },
+   "text": {
+    "vi": "Chức năng: bao quanh khớp hông và cùng các dây chằng giữ vững khớp.",
+    "en": "Function: encloses the hip joint and, with its ligaments, keeps it stable."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.iliofemoral.o",
+   "about": "lig.iliofemoral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chậu đùi",
+    "en": "iliofemoral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: gai chậu trước dưới (và vành ổ cối) tới đường gian mấu.",
+    "en": "Attachments: the anterior inferior iliac spine (and the acetabular rim) to the intertrochanteric line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-iliofemoral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.iliofemoral.a",
+   "about": "lig.iliofemoral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chậu đùi",
+    "en": "iliofemoral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: ngăn khớp hông duỗi quá mức.",
+    "en": "Function: stops the hip from overextending."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-iliofemoral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.pubofemoral.o",
+   "about": "lig.pubofemoral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng mu đùi",
+    "en": "pubofemoral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: ngành trên xương mu tới phần dưới đường gian mấu.",
+    "en": "Attachments: the superior pubic ramus to the lower intertrochanteric line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-pubofemoral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.pubofemoral.a",
+   "about": "lig.pubofemoral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng mu đùi",
+    "en": "pubofemoral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: hạn chế dạng đùi quá mức.",
+    "en": "Function: limits abduction of the hip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-pubofemoral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ischiofemoral.o",
+   "about": "lig.ischiofemoral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng ngồi đùi",
+    "en": "ischiofemoral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương ngồi ở sau dưới ổ cối, cuốn quanh cổ xương đùi tới vùng mấu chuyển lớn.",
+    "en": "Attachments: the ischium behind and below the acetabulum, winding round the femoral neck to the greater trochanter region."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ischiofemoral.a",
+   "about": "lig.ischiofemoral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng ngồi đùi",
+    "en": "ischiofemoral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường mặt sau bao khớp hông.",
+    "en": "Function: reinforces the back of the hip capsule."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-ischiofemoral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.zona_orbicularis.o",
+   "about": "lig.zona_orbicularis",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng vòng",
+    "en": "zona orbicularis"
+   },
+   "text": {
+    "vi": "Chỗ bám: các thớ vòng của bao khớp tạo thành vòng quanh cổ xương đùi.",
+    "en": "Attachments: circular fibres of the capsule forming a ring round the femoral neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-zona-orbicularis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.zona_orbicularis.a",
+   "about": "lig.zona_orbicularis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng vòng",
+    "en": "zona orbicularis"
+   },
+   "text": {
+    "vi": "Chức năng: ôm cổ xương đùi như một vòng đai.",
+    "en": "Function: holds the femoral neck like a collar."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-zona-orbicularis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.acetabular_labrum.o",
+   "about": "lig.acetabular_labrum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn viền ổ cối",
+    "en": "acetabular labrum"
+   },
+   "text": {
+    "vi": "Chỗ bám: bờ xương ổ cối, nối tiếp qua khuyết ổ cối bằng dây chằng ngang ổ cối.",
+    "en": "Attachments: the bony rim of the acetabulum, continuing across the notch as the transverse acetabular ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-acetabular-labrum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.acetabular_labrum.a",
+   "about": "lig.acetabular_labrum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "sụn viền ổ cối",
+    "en": "acetabular labrum"
+   },
+   "text": {
+    "vi": "Chức năng: làm sâu ổ cối và tăng diện khớp.",
+    "en": "Function: deepens the socket and enlarges its articular surface."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-acetabular-labrum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.transverse_acetabular.o",
+   "about": "lig.transverse_acetabular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng ngang ổ cối",
+    "en": "transverse acetabular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: bắc ngang khuyết ổ cối.",
+    "en": "Attachments: bridges the acetabular notch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-transverse-acetabular-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.transverse_acetabular.a",
+   "about": "lig.transverse_acetabular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng ngang ổ cối",
+    "en": "transverse acetabular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: biến khuyết ổ cối thành một lỗ cho mạch và thần kinh vào khớp.",
+    "en": "Function: closes the notch into a foramen through which vessels and nerves enter the joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-transverse-acetabular-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.head_of_femur.o",
+   "about": "lig.head_of_femur",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chỏm đùi",
+    "en": "ligament of the head of the femur"
+   },
+   "text": {
+    "vi": "Chỗ bám: hố chỏm xương đùi tới khuyết ổ cối và dây chằng ngang ổ cối.",
+    "en": "Attachments: the fovea of the femoral head to the acetabular notch and the transverse acetabular ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    },
+    {
+     "ref": "wp-ligament-of-head-of-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.head_of_femur.a",
+   "about": "lig.head_of_femur",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chỏm đùi",
+    "en": "ligament of the head of the femur"
+   },
+   "text": {
+    "vi": "Chức năng: mang một nhánh nhỏ của động mạch bịt tới chỏm xương đùi; ít góp phần giữ vững khớp.",
+    "en": "Function: carries a small branch of the obturator artery to the femoral head; adds little to stability."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hip-joint"
+    },
+    {
+     "ref": "kh-hip-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.knee_capsule.o",
+   "about": "lig.knee_capsule",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao khớp gối",
+    "en": "articular capsule of the knee joint"
+   },
+   "text": {
+    "vi": "Chỗ bám: bờ các diện khớp xương đùi và xương chày, và bờ xương bánh chè ở trước.",
+    "en": "Attachments: the margins of the articular surfaces of the femur and tibia, and the borders of the patella in front."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-knee-capsule"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.knee_capsule.a",
+   "about": "lig.knee_capsule",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao khớp gối",
+    "en": "articular capsule of the knee joint"
+   },
+   "text": {
+    "vi": "Chức năng: bao quanh khớp gối; lớp hoạt dịch bên trong giữ cho khớp trơn.",
+    "en": "Function: encloses the knee joint; its synovial lining keeps the joint lubricated."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-knee-capsule"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.tibial_collateral.o",
+   "about": "lig.tibial_collateral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng bên chày",
+    "en": "tibial collateral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mỏm trên lồi cầu trong xương đùi tới lồi cầu trong và phần trên mặt trong xương chày.",
+    "en": "Attachments: the medial femoral epicondyle to the medial condyle and upper medial surface of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-medial-collateral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.tibial_collateral.a",
+   "about": "lig.tibial_collateral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng bên chày",
+    "en": "tibial collateral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: ngăn khớp gối bị mở ra ở phía trong (chống lực vẹo ngoài).",
+    "en": "Function: stops the knee opening on its inner side (resists valgus force)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "wp-medial-collateral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.fibular_collateral.o",
+   "about": "lig.fibular_collateral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng bên mác",
+    "en": "fibular collateral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mỏm trên lồi cầu ngoài xương đùi tới chỏm xương mác.",
+    "en": "Attachments: the lateral femoral epicondyle to the head of the fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-fibular-collateral-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.fibular_collateral.a",
+   "about": "lig.fibular_collateral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng bên mác",
+    "en": "fibular collateral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: ngăn khớp gối bị mở ra ở phía ngoài.",
+    "en": "Function: stops the knee opening on its outer side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_cruciate.o",
+   "about": "lig.anterior_cruciate",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chéo trước",
+    "en": "anterior cruciate ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: diện gian lồi cầu trước xương chày tới mặt trong lồi cầu ngoài xương đùi.",
+    "en": "Attachments: the anterior intercondylar area of the tibia to the inner side of the lateral femoral condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-cruciate-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_cruciate.a",
+   "about": "lig.anterior_cruciate",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chéo trước",
+    "en": "anterior cruciate ligament"
+   },
+   "text": {
+    "vi": "Chức năng: ngăn xương chày trượt ra trước so với xương đùi.",
+    "en": "Function: stops the tibia sliding forward on the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-cruciate-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_cruciate.o",
+   "about": "lig.posterior_cruciate",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chéo sau",
+    "en": "posterior cruciate ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: diện gian lồi cầu sau xương chày tới lồi cầu trong xương đùi.",
+    "en": "Attachments: the posterior intercondylar area of the tibia to the medial femoral condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-cruciate-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_cruciate.a",
+   "about": "lig.posterior_cruciate",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chéo sau",
+    "en": "posterior cruciate ligament"
+   },
+   "text": {
+    "vi": "Chức năng: ngăn xương chày trượt ra sau so với xương đùi.",
+    "en": "Function: stops the tibia sliding backward on the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-cruciate-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_meniscus.o",
+   "about": "lig.medial_meniscus",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn chêm trong",
+    "en": "medial meniscus"
+   },
+   "text": {
+    "vi": "Chỗ bám: hai sừng bám vào diện gian lồi cầu xương chày; dính với dây chằng bên chày.",
+    "en": "Attachments: both horns to the intercondylar area of the tibia; joined to the tibial collateral ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-medial-meniscus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_meniscus.a",
+   "about": "lig.medial_meniscus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "sụn chêm trong",
+    "en": "medial meniscus"
+   },
+   "text": {
+    "vi": "Chức năng: làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động.",
+    "en": "Function: deepens the tibial surface for the femur and absorbs shock."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-medial-meniscus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_meniscus.o",
+   "about": "lig.lateral_meniscus",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn chêm ngoài",
+    "en": "lateral meniscus"
+   },
+   "text": {
+    "vi": "Chỗ bám: hai sừng bám vào diện gian lồi cầu xương chày.",
+    "en": "Attachments: both horns to the intercondylar area of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-lateral-meniscus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_meniscus.a",
+   "about": "lig.lateral_meniscus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "sụn chêm ngoài",
+    "en": "lateral meniscus"
+   },
+   "text": {
+    "vi": "Chức năng: làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động.",
+    "en": "Function: deepens the tibial surface for the femur and absorbs shock."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-knee-joint"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.transverse_knee.o",
+   "about": "lig.transverse_knee",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng ngang gối",
+    "en": "transverse ligament of the knee"
+   },
+   "text": {
+    "vi": "Chỗ bám: nối bờ trước sụn chêm ngoài với sụn chêm trong.",
+    "en": "Attachments: joins the front edges of the lateral and medial menisci."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-transverse-ligament-knee"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.transverse_knee.a",
+   "about": "lig.transverse_knee",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng ngang gối",
+    "en": "transverse ligament of the knee"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững sừng trước hai sụn chêm khi gối cử động.",
+    "en": "Function: steadies the front horns of the menisci as the knee moves."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-transverse-ligament-knee"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.oblique_popliteal.o",
+   "about": "lig.oblique_popliteal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng khoeo chéo",
+    "en": "oblique popliteal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: một trẽ của gân cơ bán màng tới lồi cầu ngoài xương đùi.",
+    "en": "Attachments: an expansion of the semimembranosus tendon to the lateral femoral condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-oblique-popliteal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.oblique_popliteal.a",
+   "about": "lig.oblique_popliteal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng khoeo chéo",
+    "en": "oblique popliteal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường mặt sau bao khớp gối.",
+    "en": "Function: reinforces the back of the knee capsule."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-oblique-popliteal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.arcuate_popliteal.o",
+   "about": "lig.arcuate_popliteal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng khoeo cung",
+    "en": "arcuate popliteal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt sau chỏm xương mác, uốn cong trên gân cơ khoeo tới mặt sau bao khớp.",
+    "en": "Attachments: the back of the fibular head, arching over the popliteus tendon to the back of the capsule."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-arcuate-popliteal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.arcuate_popliteal.a",
+   "about": "lig.arcuate_popliteal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng khoeo cung",
+    "en": "arcuate popliteal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường phần sau ngoài bao khớp gối.",
+    "en": "Function: reinforces the back and outer part of the knee capsule."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "wp-arcuate-popliteal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.superior_tibiofibular_capsule.o",
+   "about": "lig.superior_tibiofibular_capsule",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao khớp chày mác trên",
+    "en": "articular capsule of the superior tibiofibular joint"
+   },
+   "text": {
+    "vi": "Chỗ bám: bờ các diện khớp ở chỏm xương mác và lồi cầu ngoài xương chày.",
+    "en": "Attachments: the margins of the facets on the fibular head and the lateral condyle of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "kh-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.superior_tibiofibular_capsule.a",
+   "about": "lig.superior_tibiofibular_capsule",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao khớp chày mác trên",
+    "en": "articular capsule of the superior tibiofibular joint"
+   },
+   "text": {
+    "vi": "Chức năng: cùng các dây chằng giữ vững khớp.",
+    "en": "Function: with its ligaments, keeps the joint stable."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "kh-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_fibular_head.o",
+   "about": "lig.anterior_fibular_head",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chỏm mác trước",
+    "en": "anterior ligament of the fibular head"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt trước chỏm xương mác tới mặt trước lồi cầu ngoài xương chày.",
+    "en": "Attachments: the front of the fibular head to the front of the lateral tibial condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "kh-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_fibular_head.a",
+   "about": "lig.anterior_fibular_head",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chỏm mác trước",
+    "en": "anterior ligament of the fibular head"
+   },
+   "text": {
+    "vi": "Chức năng: giữ chỏm xương mác áp vào xương chày.",
+    "en": "Function: holds the fibular head to the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "kh-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_fibular_head.o",
+   "about": "lig.posterior_fibular_head",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chỏm mác sau",
+    "en": "posterior ligament of the fibular head"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt sau chỏm xương mác tới mặt sau lồi cầu ngoài xương chày.",
+    "en": "Attachments: the back of the fibular head to the back of the lateral tibial condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "kh-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_fibular_head.a",
+   "about": "lig.posterior_fibular_head",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chỏm mác sau",
+    "en": "posterior ligament of the fibular head"
+   },
+   "text": {
+    "vi": "Chức năng: giữ chỏm xương mác áp vào xương chày.",
+    "en": "Function: holds the fibular head to the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibiofibular-joints"
+    },
+    {
+     "ref": "kh-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_membrane_leg.o",
+   "about": "lig.interosseous_membrane_leg",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng gian cốt cẳng chân",
+    "en": "interosseous membrane of the leg"
+   },
+   "text": {
+    "vi": "Chỗ bám: bờ gian cốt xương chày và xương mác, dọc theo thân xương.",
+    "en": "Attachments: the interosseous borders of the tibia and fibula, along their shafts."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-tibiofibular-joints"
+    },
+    {
+     "ref": "wp-interosseous-membrane-leg"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_membrane_leg.a",
+   "about": "lig.interosseous_membrane_leg",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng gian cốt cẳng chân",
+    "en": "interosseous membrane of the leg"
+   },
+   "text": {
+    "vi": "Chức năng: nối thân xương chày với thân xương mác.",
+    "en": "Function: joins the shafts of the tibia and fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-tibiofibular-joints"
+    },
+    {
+     "ref": "wp-interosseous-membrane-leg"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_tibiofibular.o",
+   "about": "lig.anterior_tibiofibular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chày mác trước",
+    "en": "anterior tibiofibular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt trước đầu dưới xương chày tới mặt trước mắt cá ngoài.",
+    "en": "Attachments: the front of the lower tibia to the front of the lateral malleolus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-tibiofibular-joints"
+    },
+    {
+     "ref": "tma-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_tibiofibular.a",
+   "about": "lig.anterior_tibiofibular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chày mác trước",
+    "en": "anterior tibiofibular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân.",
+    "en": "Function: binds the lower tibia and fibula, keeping the ankle mortise intact."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "orthobullets-ankle-ligaments"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_tibiofibular.o",
+   "about": "lig.posterior_tibiofibular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chày mác sau",
+    "en": "posterior tibiofibular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt sau đầu dưới xương chày tới mặt sau mắt cá ngoài.",
+    "en": "Attachments: the back of the lower tibia to the back of the lateral malleolus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-tibiofibular-joints"
+    },
+    {
+     "ref": "tma-tibiofibular-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_tibiofibular.a",
+   "about": "lig.posterior_tibiofibular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chày mác sau",
+    "en": "posterior tibiofibular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân.",
+    "en": "Function: binds the lower tibia and fibula, keeping the ankle mortise intact."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "orthobullets-ankle-ligaments"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.deltoid.o",
+   "about": "lig.deltoid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng delta",
+    "en": "deltoid (medial) ligament of the ankle"
+   },
+   "text": {
+    "vi": "Chỗ bám: mắt cá trong, tỏa xuống xương ghe, xương sên và mỏm đỡ xương sên của xương gót.",
+    "en": "Attachments: the medial malleolus, fanning out to the navicular, the talus and the sustentaculum tali of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "kh-ankle-joint"
+    },
+    {
+     "ref": "wp-deltoid-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.deltoid.a",
+   "about": "lig.deltoid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng delta",
+    "en": "deltoid (medial) ligament of the ankle"
+   },
+   "text": {
+    "vi": "Chức năng: chống nghiêng bàn chân ra ngoài quá mức.",
+    "en": "Function: resists over-eversion of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "kh-ankle-joint"
+    },
+    {
+     "ref": "wp-deltoid-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_talofibular.o",
+   "about": "lig.anterior_talofibular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sên mác trước",
+    "en": "anterior talofibular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mắt cá ngoài tới cổ xương sên.",
+    "en": "Attachments: the lateral malleolus to the neck of the talus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "kh-ankle-joint"
+    },
+    {
+     "ref": "wp-anterior-talofibular-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_talofibular.a",
+   "about": "lig.anterior_talofibular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sên mác trước",
+    "en": "anterior talofibular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: chống nghiêng bàn chân vào trong, nhất là khi gấp gan chân; dây chằng hay bị rách nhất khi bong gân cổ chân.",
+    "en": "Function: resists inversion, mostly with the foot pointed; the ligament most often torn in an ankle sprain."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "orthobullets-ankle-ligaments"
+    },
+    {
+     "ref": "wp-anterior-talofibular-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.calcaneofibular.o",
+   "about": "lig.calcaneofibular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gót mác",
+    "en": "calcaneofibular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: đỉnh mắt cá ngoài tới mặt ngoài xương gót.",
+    "en": "Attachments: the tip of the lateral malleolus to the lateral surface of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "kh-ankle-joint"
+    },
+    {
+     "ref": "wp-calcaneofibular-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.calcaneofibular.a",
+   "about": "lig.calcaneofibular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gót mác",
+    "en": "calcaneofibular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: chống nghiêng bàn chân vào trong.",
+    "en": "Function: resists inversion."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "orthobullets-ankle-ligaments"
+    },
+    {
+     "ref": "wp-calcaneofibular-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_talofibular.o",
+   "about": "lig.posterior_talofibular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sên mác sau",
+    "en": "posterior talofibular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: hố mắt cá ngoài tới củ ngoài xương sên.",
+    "en": "Attachments: the malleolar fossa of the lateral malleolus to the lateral tubercle of the talus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "kh-ankle-joint"
+    },
+    {
+     "ref": "wp-posterior-talofibular-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_talofibular.a",
+   "about": "lig.posterior_talofibular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sên mác sau",
+    "en": "posterior talofibular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: là một phần của dây chằng bên ngoài, giữ vững khớp cổ chân.",
+    "en": "Function: part of the lateral ligament that steadies the ankle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ankle-joint"
+    },
+    {
+     "ref": "orthobullets-ankle-ligaments"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_talocalcaneal.o",
+   "about": "lig.interosseous_talocalcaneal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sên gót gian cốt",
+    "en": "interosseous talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: rãnh sên tới rãnh gót, trong xoang cổ chân.",
+    "en": "Attachments: the sulcus tali to the calcaneal sulcus, in the tarsal sinus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-foot"
+    },
+    {
+     "ref": "wp-interosseous-talocalcaneal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_talocalcaneal.a",
+   "about": "lig.interosseous_talocalcaneal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sên gót gian cốt",
+    "en": "interosseous talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: nối chặt xương sên với xương gót.",
+    "en": "Function: binds the talus to the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-foot"
+    },
+    {
+     "ref": "wp-interosseous-talocalcaneal-ligament"
+    }
+   ],
+   "neighbours": []
+  }
+ ]
+}

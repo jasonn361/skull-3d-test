@@ -1524,6 +1524,11 @@
 "ta": "A03.6.08.007",
 "ta_en": "anterior cruciate ligament"
 },
+"lig.anterior_fibular_head": {
+"la": "lig. anterius capitis fibulae",
+"ta": "A03.6.09.002",
+"ta_en": "anterior ligament of fibular head"
+},
 "lig.anterior_longitudinal": {
 "la": "lig. longitudinale anterius",
 "ta": "A03.2.01.007",
@@ -1534,10 +1539,20 @@
 "ta": "A03.6.10.009",
 "ta_en": "anterior talofibular ligament"
 },
+"lig.anterior_tibiofibular": {
+"la": "lig. tibiofibulare anterius",
+"ta": "A03.6.05.003",
+"ta_en": "anterior tibiofibular ligament"
+},
 "lig.apical_dens": {
 "la": "lig. apicis dentis",
 "ta": "A03.2.04.003",
 "ta_en": "apical ligament of dens"
+},
+"lig.arcuate_popliteal": {
+"la": "lig. popliteum arcuatum",
+"ta": "A03.6.08.014",
+"ta_en": "arcuate popliteal ligament"
 },
 "lig.calcaneofibular": {
 "la": "lig. calcaneofibulare",
@@ -1609,6 +1624,11 @@
 "ta": "A03.3.04.004",
 "ta_en": "intra-articular ligament of head of rib"
 },
+"lig.ischiofemoral": {
+"la": "lig. ischiofemorale",
+"ta": "A03.6.07.006",
+"ta_en": "ischiofemoral ligament"
+},
 "lig.lateral_meniscus": {
 "la": "meniscus lateralis",
 "ta": "A03.6.08.002",
@@ -1629,6 +1649,11 @@
 "ta": "A03.2.01.006",
 "ta_en": "ligamentum nuchae"
 },
+"lig.oblique_popliteal": {
+"la": "lig. popliteum obliquum",
+"ta": "A03.6.08.013",
+"ta_en": "oblique popliteal ligament"
+},
 "lig.patellar": {
 "la": "lig. patellae",
 "ta": "A03.6.08.015",
@@ -1639,10 +1664,25 @@
 "ta": "A03.6.08.008",
 "ta_en": "posterior cruciate ligament"
 },
+"lig.posterior_fibular_head": {
+"la": "lig. posterius capitis fibulae",
+"ta": "A03.6.09.003",
+"ta_en": "posterior ligament of fibular head"
+},
 "lig.posterior_talofibular": {
 "la": "lig. talofibulare posterius",
 "ta": "A03.6.10.010",
 "ta_en": "posterior talofibular ligament"
+},
+"lig.posterior_tibiofibular": {
+"la": "lig. tibiofibulare posterius",
+"ta": "A03.6.05.004",
+"ta_en": "posterior tibiofibular ligament"
+},
+"lig.pubofemoral": {
+"la": "lig. pubofemorale",
+"ta": "A03.6.07.007",
+"ta_en": "pubofemoral ligament"
 },
 "lig.sacrospinous": {
 "la": "lig. sacrospinale",
@@ -1689,10 +1729,20 @@
 "ta": "A03.2.04.006",
 "ta_en": "transverse ligament of atlas"
 },
+"lig.transverse_knee": {
+"la": "lig. transversum genus",
+"ta": "A03.6.08.006",
+"ta_en": "transverse ligament of knee"
+},
 "lig.trapezoid": {
 "la": "lig. trapezoideum",
 "ta": "A03.5.03.005",
 "ta_en": "trapezoid ligament"
+},
+"lig.zona_orbicularis": {
+"la": "zona orbicularis",
+"ta": "A03.6.07.002",
+"ta_en": "zona orbicularis"
 },
 "lumbar_vertebrae": {
 "la": "vertebrae lumbales [L I - L V]",
@@ -2244,6 +2294,11 @@
 "ta": "A04.7.02.027",
 "ta_en": "adductor brevis"
 },
+"muscle.adductor_hallucis": {
+"la": "m. adductor hallucis",
+"ta": "A04.7.02.060",
+"ta_en": "adductor hallucis"
+},
 "muscle.adductor_longus": {
 "la": "m. adductor longus",
 "ta": "A04.7.02.026",
@@ -2289,6 +2344,11 @@
 "ta": "A04.1.03.036",
 "ta_en": "buccinator"
 },
+"muscle.calcaneal_tendon": {
+"la": "tendo calcaneus",
+"ta": "A04.7.02.048",
+"ta_en": "calcaneal tendon"
+},
 "muscle.coccygeus": {
 "la": "m. ischiococcygeus",
 "ta": "A04.5.04.011",
@@ -2313,6 +2373,11 @@
 "la": "m. digastricus",
 "ta": "A04.2.03.002",
 "ta_en": "digastric"
+},
+"muscle.dorsal_interossei": {
+"la": "mm. interossei dorsales",
+"ta": "A04.6.02.066",
+"ta_en": "dorsal interossei"
 },
 "muscle.extensor_carpi_radialis_brevis": {
 "la": "m. radialis brevis extensor carpi",
@@ -2494,6 +2559,11 @@
 "ta": "A04.7.02.002",
 "ta_en": "iliopsoas"
 },
+"muscle.iliotibial_tract": {
+"la": "tractus iliotibialis",
+"ta": "A04.7.03.003",
+"ta_en": "iliotibial tract"
+},
 "muscle.inferior_gemellus": {
 "la": "m. gemellus inferior",
 "ta": "A04.7.02.014",
@@ -2533,6 +2603,11 @@
 "la": "m. longus colli",
 "ta": "A04.2.01.002",
 "ta_en": "longus colli"
+},
+"muscle.lumbricals": {
+"la": "mm. lumbricales",
+"ta": "A04.6.02.065",
+"ta_en": "lumbricals"
 },
 "muscle.masseter": {
 "la": "m. masseter",
@@ -2618,6 +2693,11 @@
 "la": "m. piriformis",
 "ta": "A04.7.02.011",
 "ta_en": "piriformis"
+},
+"muscle.plantar_interossei": {
+"la": "mm. interossei plantares",
+"ta": "A04.7.02.071",
+"ta_en": "plantar interossei"
 },
 "muscle.plantaris": {
 "la": "m. plantaris",
@@ -2864,15 +2944,35 @@
 "ta": "A14.2.07.047",
 "ta_en": "common fibular nerve"
 },
+"nerve.deep_fibular": {
+"la": "n. fibularis profundus",
+"ta": "A14.2.07.055",
+"ta_en": "deep fibular nerve"
+},
 "nerve.deep_temporal": {
 "la": "nn. temporales profundi",
 "ta": "A14.2.01.071",
 "ta_en": "deep temporal nerves"
 },
+"nerve.dorsal_scapular": {
+"la": "n. dorsalis scapulae",
+"ta": "A14.2.03.011",
+"ta_en": "dorsal scapular nerve"
+},
 "nerve.facial": {
 "la": "nervus facialis [VII]",
 "ta": "A14.2.01.099",
 "ta_en": "facial nerve [VII]"
+},
+"nerve.femoral": {
+"la": "n. femoralis",
+"ta": "A14.2.07.020",
+"ta_en": "femoral nerve"
+},
+"nerve.genitofemoral": {
+"la": "n. genitofemoralis",
+"ta": "A14.2.07.008",
+"ta_en": "genitofemoral nerve"
 },
 "nerve.glossopharyngeal": {
 "la": "nervus glossopharyngeus [IX]",
@@ -2889,10 +2989,45 @@
 "ta": "A14.2.01.191",
 "ta_en": "hypoglossal nerve [XII]"
 },
+"nerve.iliohypogastric": {
+"la": "n. iliohypogastricus",
+"ta": "A14.2.07.003",
+"ta_en": "iliohypogastric nerve"
+},
+"nerve.ilioinguinal": {
+"la": "n. ilioinguinalis",
+"ta": "A14.2.07.006",
+"ta_en": "ilio-inguinal nerve"
+},
 "nerve.inferior_alveolar": {
 "la": "n. alveolaris inferior",
 "ta": "A14.2.01.089",
 "ta_en": "inferior alveolar nerve"
+},
+"nerve.inferior_gluteal": {
+"la": "n. gluteus inferior",
+"ta": "A14.2.07.032",
+"ta_en": "inferior gluteal nerve"
+},
+"nerve.lateral_femoral_cutaneous": {
+"la": "n. cutaneus femoris lateralis",
+"ta": "A14.2.07.011",
+"ta_en": "lateral cutaneous nerve of thigh"
+},
+"nerve.lateral_pectoral": {
+"la": "n. pectoralis lateralis",
+"ta": "A14.2.03.018",
+"ta_en": "lateral pectoral nerve"
+},
+"nerve.lateral_plantar": {
+"la": "n. plantaris lateralis",
+"ta": "A14.2.07.069",
+"ta_en": "lateral plantar nerve"
+},
+"nerve.lateral_sural_cutaneous": {
+"la": "n. cutaneus lateralis surae",
+"ta": "A14.2.07.048",
+"ta_en": "lateral sural cutaneous nerve"
 },
 "nerve.lesser_palatine": {
 "la": "nn. palatini minores",
@@ -2909,6 +3044,11 @@
 "ta": "A14.2.01.081",
 "ta_en": "lingual nerve"
 },
+"nerve.long_thoracic": {
+"la": "n. thoracicus longus",
+"ta": "A14.2.03.012",
+"ta_en": "long thoracic nerve"
+},
 "nerve.mandibular": {
 "la": "nervus mandibularis [Vc; V3]",
 "ta": "A14.2.01.064",
@@ -2924,6 +3064,31 @@
 "ta": "A14.2.01.037",
 "ta_en": "maxillary nerve"
 },
+"nerve.medial_cutaneous_arm": {
+"la": "n. cutaneus medialis brachii",
+"ta": "A14.2.03.027",
+"ta_en": "medial cutaneous nerve of arm"
+},
+"nerve.medial_cutaneous_forearm": {
+"la": "n. cutaneus medialis antebrachii",
+"ta": "A14.2.03.028",
+"ta_en": "medial cutaneous nerve of forearm"
+},
+"nerve.medial_pectoral": {
+"la": "n. pectoralis medialis",
+"ta": "A14.2.03.017",
+"ta_en": "medial pectoral nerve"
+},
+"nerve.medial_plantar": {
+"la": "n. plantaris medialis",
+"ta": "A14.2.07.066",
+"ta_en": "medial plantar nerve"
+},
+"nerve.medial_sural_cutaneous": {
+"la": "n. cutaneus medialis surae",
+"ta": "A14.2.07.061",
+"ta_en": "medial sural cutaneous nerve"
+},
 "nerve.median": {
 "la": "n. medianus",
 "ta": "A14.2.03.031",
@@ -2933,6 +3098,11 @@
 "la": "n. mentalis",
 "ta": "A14.2.01.094",
 "ta_en": "mental nerve"
+},
+"nerve.musculocutaneous": {
+"la": "n. musculocutaneus",
+"ta": "A14.2.03.024",
+"ta_en": "musculocutaneous nerve"
 },
 "nerve.nasopalatine": {
 "la": "n. nasopalatinus",
@@ -2964,6 +3134,16 @@
 "ta": "A14.2.01.006",
 "ta_en": "optic nerve [II]"
 },
+"nerve.posterior_femoral_cutaneous": {
+"la": "n. cutaneus femoris posterior",
+"ta": "A14.2.07.033",
+"ta_en": "posterior cutaneous nerve of thigh"
+},
+"nerve.pudendal": {
+"la": "n. pudendus",
+"ta": "A14.2.07.037",
+"ta_en": "pudendal nerve"
+},
 "nerve.radial": {
 "la": "n. radialis",
 "ta": "A14.2.03.049",
@@ -2973,6 +3153,11 @@
 "la": "nervi sacrales",
 "ta": "A14.2.06.008",
 "ta_en": "sacral nerves"
+},
+"nerve.saphenous": {
+"la": "n. saphenus",
+"ta": "A14.2.07.023",
+"ta_en": "saphenous nerve"
 },
 "nerve.sciatic": {
 "la": "n. ischiadicus",
@@ -2989,15 +3174,45 @@
 "ta": "A14.1.02.001",
 "ta_en": "spinal cord"
 },
+"nerve.subcostal": {
+"la": "n. subcostalis",
+"ta": "A14.2.04.016",
+"ta_en": "subcostal nerve"
+},
 "nerve.suboccipital": {
 "la": "n. suboccipitalis",
 "ta": "A14.2.02.007",
 "ta_en": "suboccipital nerve"
 },
+"nerve.superficial_fibular": {
+"la": "n. fibularis superficialis",
+"ta": "A14.2.07.050",
+"ta_en": "superficial fibular nerve"
+},
+"nerve.superior_gluteal": {
+"la": "n. gluteus superior",
+"ta": "A14.2.07.031",
+"ta_en": "superior gluteal nerve"
+},
 "nerve.suprascapular": {
 "la": "n. suprascapularis",
 "ta": "A14.2.03.014",
 "ta_en": "suprascapular nerve"
+},
+"nerve.sural": {
+"la": "n. suralis",
+"ta": "A14.2.07.062",
+"ta_en": "sural nerve"
+},
+"nerve.thoracodorsal": {
+"la": "n. thoracodorsalis",
+"ta": "A14.2.03.016",
+"ta_en": "thoracodorsal nerve"
+},
+"nerve.tibial": {
+"la": "n. tibialis",
+"ta": "A14.2.07.058",
+"ta_en": "tibial nerve"
 },
 "nerve.to_lateral_pterygoid": {
 "la": "n. pterygoideus lateralis",
@@ -3013,6 +3228,21 @@
 "la": "n. mylohyoideus",
 "ta": "A14.2.01.090",
 "ta_en": "nerve to mylohyoid"
+},
+"nerve.to_obturator_internus": {
+"la": "n. musculi obturatorii interni",
+"ta": "A14.2.07.028",
+"ta_en": "nerve to obturator internus"
+},
+"nerve.to_piriformis": {
+"la": "n. musculi piriformis",
+"ta": "A14.2.07.029",
+"ta_en": "nerve to piriformis"
+},
+"nerve.to_quadratus_femoris": {
+"la": "n. musculi quadrati femoris",
+"ta": "A14.2.07.030",
+"ta_en": "nerve to quadratus femoris"
 },
 "nerve.trigeminal": {
 "la": "nervus trigeminus [V]",

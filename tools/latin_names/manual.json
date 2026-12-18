@@ -265,5 +265,8 @@
 "vertebra_l3.body": "corpus vertebrae",
 "vertebra_l3.pars_interarticularis": null,
 "vertebra_t8.body": "corpus vertebrae",
-"zygomatic_bone.maxillary_process": null
+"zygomatic_bone.maxillary_process": null,
+"lig.hip_capsule": "capsula articularis",
+"lig.knee_capsule": "capsula articularis",
+"lig.superior_tibiofibular_capsule": "capsula articularis"
 }

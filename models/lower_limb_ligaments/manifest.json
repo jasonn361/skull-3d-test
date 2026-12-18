@@ -1,0 +1,1089 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "lower_limb_ligaments",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.121104,
+   0.048932,
+   -0.065459
+  ],
+  "max": [
+   -0.032232,
+   0.888882,
+   0.022785
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/lower_limb_ligaments/ligaments_low.glb",
+   "triangles": 5981,
+   "vertices": 3084,
+   "bytes": 259408,
+   "bbox": {
+    "min": [
+     -0.12104,
+     0.049011,
+     -0.065459
+    ],
+    "max": [
+     -0.032201,
+     0.889035,
+     0.022837
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/lower_limb_ligaments/ligaments_medium.glb",
+   "triangles": 14986,
+   "vertices": 7589,
+   "bytes": 583936,
+   "bbox": {
+    "min": [
+     -0.121075,
+     0.048932,
+     -0.065459
+    ],
+    "max": [
+     -0.032232,
+     0.888882,
+     0.022785
+    ]
+   }
+  },
+  "full": {
+   "file": "models/lower_limb_ligaments/ligaments_full.glb",
+   "triangles": 29998,
+   "vertices": 15095,
+   "bytes": 1124444,
+   "bbox": {
+    "min": [
+     -0.121104,
+     0.048932,
+     -0.065459
+    ],
+    "max": [
+     -0.032232,
+     0.888882,
+     0.022785
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ligament": {
+   "en": "Ligaments",
+   "vi": "Dây chằng"
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.hip_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the hip joint",
+   "vi": "Bao khớp hông",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of hip joint.r, Frenula capsulae.r",
+   "triangles": {
+    "low": 672,
+    "medium": 1828,
+    "full": 2242
+   },
+   "bbox": {
+    "min": [
+     -0.120582,
+     0.808652,
+     -0.034513
+    ],
+    "max": [
+     -0.066487,
+     0.888882,
+     0.022785
+    ]
+   },
+   "center": [
+    -0.093535,
+    0.848767,
+    -0.005864
+   ]
+  },
+  {
+   "id": "lig.iliofemoral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Iliofemoral ligament",
+   "vi": "Dây chằng chậu đùi",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Descending part of iliofemoral ligament.r, Transverse part of iliofemoral ligament.r",
+   "triangles": {
+    "low": 246,
+    "medium": 670,
+    "full": 1072
+   },
+   "bbox": {
+    "min": [
+     -0.118956,
+     0.810647,
+     -0.006715
+    ],
+    "max": [
+     -0.092038,
+     0.887369,
+     0.017903
+    ]
+   },
+   "center": [
+    -0.105497,
+    0.849008,
+    0.005594
+   ]
+  },
+  {
+   "id": "lig.pubofemoral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Pubofemoral ligament",
+   "vi": "Dây chằng mu đùi",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Pubofemoral ligament.r",
+   "triangles": {
+    "low": 148,
+    "medium": 392,
+    "full": 392
+   },
+   "bbox": {
+    "min": [
+     -0.093496,
+     0.806507,
+     -0.018054
+    ],
+    "max": [
+     -0.059245,
+     0.851154,
+     0.015357
+    ]
+   },
+   "center": [
+    -0.076371,
+    0.828831,
+    -0.001348
+   ]
+  },
+  {
+   "id": "lig.ischiofemoral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Ischiofemoral ligament",
+   "vi": "Dây chằng ngồi đùi",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Ischiofemoral ligament.r",
+   "triangles": {
+    "low": 156,
+    "medium": 424,
+    "full": 672
+   },
+   "bbox": {
+    "min": [
+     -0.120594,
+     0.845451,
+     -0.035168
+    ],
+    "max": [
+     -0.075671,
+     0.86207,
+     -0.004293
+    ]
+   },
+   "center": [
+    -0.098132,
+    0.853761,
+    -0.019731
+   ]
+  },
+  {
+   "id": "lig.zona_orbicularis_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Zona orbicularis",
+   "vi": "Dây chằng vòng",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Zona orbicularis.r",
+   "triangles": {
+    "low": 84,
+    "medium": 228,
+    "full": 1388
+   },
+   "bbox": {
+    "min": [
+     -0.121104,
+     0.808114,
+     -0.024157
+    ],
+    "max": [
+     -0.090214,
+     0.85309,
+     0.005506
+    ]
+   },
+   "center": [
+    -0.105659,
+    0.830602,
+    -0.009326
+   ]
+  },
+  {
+   "id": "lig.acetabular_labrum_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Acetabular labrum",
+   "vi": "Sụn viền ổ cối",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Acetabular labrum.r",
+   "triangles": {
+    "low": 272,
+    "medium": 740,
+    "full": 1408
+   },
+   "bbox": {
+    "min": [
+     -0.101832,
+     0.841066,
+     -0.034513
+    ],
+    "max": [
+     -0.066522,
+     0.888882,
+     0.022785
+    ]
+   },
+   "center": [
+    -0.084177,
+    0.864974,
+    -0.005864
+   ]
+  },
+  {
+   "id": "lig.transverse_acetabular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Transverse acetabular ligament",
+   "vi": "Dây chằng ngang ổ cối",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Transverse acetabular ligament.r",
+   "triangles": {
+    "low": 128,
+    "medium": 348,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     -0.072303,
+     0.842358,
+     -0.023187
+    ],
+    "max": [
+     -0.054261,
+     0.855948,
+     0.019214
+    ]
+   },
+   "center": [
+    -0.063282,
+    0.849153,
+    -0.001987
+   ]
+  },
+  {
+   "id": "lig.head_of_femur_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Ligament of the head of the femur",
+   "vi": "Dây chằng chỏm đùi",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Ligament of head of femur.r",
+   "triangles": {
+    "low": 161,
+    "medium": 440,
+    "full": 854
+   },
+   "bbox": {
+    "min": [
+     -0.068579,
+     0.842818,
+     -0.016832
+    ],
+    "max": [
+     -0.05487,
+     0.86727,
+     0.015721
+    ]
+   },
+   "center": [
+    -0.061724,
+    0.855044,
+    -0.000555
+   ]
+  },
+  {
+   "id": "lig.knee_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the knee joint",
+   "vi": "Bao khớp gối",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of knee joint.r",
+   "triangles": {
+    "low": 916,
+    "medium": 2492,
+    "full": 3338
+   },
+   "bbox": {
+    "min": [
+     -0.115041,
+     0.412591,
+     -0.063989
+    ],
+    "max": [
+     -0.036313,
+     0.498488,
+     0.012107
+    ]
+   },
+   "center": [
+    -0.075677,
+    0.45554,
+    -0.025941
+   ]
+  },
+  {
+   "id": "lig.tibial_collateral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Tibial collateral ligament",
+   "vi": "Dây chằng bên chày",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Superficial part of tibial collateral ligament.r, Deep part of tibial collateral ligament.r",
+   "triangles": {
+    "low": 250,
+    "medium": 682,
+    "full": 752
+   },
+   "bbox": {
+    "min": [
+     -0.066836,
+     0.391581,
+     -0.038943
+    ],
+    "max": [
+     -0.032232,
+     0.454547,
+     -0.012812
+    ]
+   },
+   "center": [
+    -0.049534,
+    0.423064,
+    -0.025878
+   ]
+  },
+  {
+   "id": "lig.fibular_collateral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Fibular collateral ligament",
+   "vi": "Dây chằng bên mác",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Fibular collateral ligament.r",
+   "triangles": {
+    "low": 80,
+    "medium": 80,
+    "full": 80
+   },
+   "bbox": {
+    "min": [
+     -0.120291,
+     0.407285,
+     -0.043806
+    ],
+    "max": [
+     -0.111494,
+     0.459814,
+     -0.035608
+    ]
+   },
+   "center": [
+    -0.115892,
+    0.433549,
+    -0.039707
+   ]
+  },
+  {
+   "id": "lig.anterior_cruciate_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior cruciate ligament",
+   "vi": "Dây chằng chéo trước",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior cruciate ligament.r",
+   "triangles": {
+    "low": 220,
+    "medium": 598,
+    "full": 1616
+   },
+   "bbox": {
+    "min": [
+     -0.088103,
+     0.426848,
+     -0.046285
+    ],
+    "max": [
+     -0.066924,
+     0.456558,
+     -0.021682
+    ]
+   },
+   "center": [
+    -0.077514,
+    0.441703,
+    -0.033983
+   ]
+  },
+  {
+   "id": "lig.posterior_cruciate_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior cruciate ligament",
+   "vi": "Dây chằng chéo sau",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior cruciate ligament.r",
+   "triangles": {
+    "low": 142,
+    "medium": 388,
+    "full": 788
+   },
+   "bbox": {
+    "min": [
+     -0.084542,
+     0.414309,
+     -0.054905
+    ],
+    "max": [
+     -0.061215,
+     0.452248,
+     -0.03628
+    ]
+   },
+   "center": [
+    -0.072879,
+    0.433279,
+    -0.045592
+   ]
+  },
+  {
+   "id": "lig.medial_meniscus_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Medial meniscus",
+   "vi": "Sụn chêm trong",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Medial meniscus.r",
+   "triangles": {
+    "low": 196,
+    "medium": 284,
+    "full": 284
+   },
+   "bbox": {
+    "min": [
+     -0.067368,
+     0.419205,
+     -0.061274
+    ],
+    "max": [
+     -0.041554,
+     0.43415,
+     -0.016578
+    ]
+   },
+   "center": [
+    -0.054461,
+    0.426677,
+    -0.038926
+   ]
+  },
+  {
+   "id": "lig.lateral_meniscus_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Lateral meniscus",
+   "vi": "Sụn chêm ngoài",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral meniscus.r",
+   "triangles": {
+    "low": 224,
+    "medium": 468,
+    "full": 468
+   },
+   "bbox": {
+    "min": [
+     -0.110086,
+     0.424312,
+     -0.048713
+    ],
+    "max": [
+     -0.076255,
+     0.439628,
+     -0.009988
+    ]
+   },
+   "center": [
+    -0.09317,
+    0.43197,
+    -0.029351
+   ]
+  },
+  {
+   "id": "lig.transverse_knee_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Transverse ligament of the knee",
+   "vi": "Dây chằng ngang gối",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Transverse ligament of knee.r",
+   "triangles": {
+    "low": 122,
+    "medium": 332,
+    "full": 432
+   },
+   "bbox": {
+    "min": [
+     -0.084854,
+     0.428344,
+     -0.022825
+    ],
+    "max": [
+     -0.056361,
+     0.434463,
+     -0.010551
+    ]
+   },
+   "center": [
+    -0.070607,
+    0.431403,
+    -0.016688
+   ]
+  },
+  {
+   "id": "lig.oblique_popliteal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Oblique popliteal ligament",
+   "vi": "Dây chằng khoeo chéo",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Oblique popliteal ligament.r",
+   "triangles": {
+    "low": 216,
+    "medium": 368,
+    "full": 368
+   },
+   "bbox": {
+    "min": [
+     -0.097389,
+     0.411063,
+     -0.065459
+    ],
+    "max": [
+     -0.053812,
+     0.482122,
+     -0.035031
+    ]
+   },
+   "center": [
+    -0.0756,
+    0.446592,
+    -0.050245
+   ]
+  },
+  {
+   "id": "lig.arcuate_popliteal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Arcuate popliteal ligament",
+   "vi": "Dây chằng khoeo cung",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Arcuate popliteal ligament.r",
+   "triangles": {
+    "low": 250,
+    "medium": 680,
+    "full": 1288
+   },
+   "bbox": {
+    "min": [
+     -0.116358,
+     0.407401,
+     -0.059898
+    ],
+    "max": [
+     -0.06977,
+     0.478892,
+     -0.037877
+    ]
+   },
+   "center": [
+    -0.093064,
+    0.443147,
+    -0.048888
+   ]
+  },
+  {
+   "id": "lig.superior_tibiofibular_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the superior tibiofibular joint",
+   "vi": "Bao khớp chày mác trên",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of superior tibiofibular joint.r",
+   "triangles": {
+    "low": 152,
+    "medium": 414,
+    "full": 560
+   },
+   "bbox": {
+    "min": [
+     -0.119422,
+     0.392184,
+     -0.050014
+    ],
+    "max": [
+     -0.097055,
+     0.419224,
+     -0.024318
+    ]
+   },
+   "center": [
+    -0.108239,
+    0.405704,
+    -0.037166
+   ]
+  },
+  {
+   "id": "lig.anterior_fibular_head_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior ligament of the fibular head",
+   "vi": "Dây chằng chỏm mác trước",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior ligament of fibular head.r",
+   "triangles": {
+    "low": 80,
+    "medium": 104,
+    "full": 104
+   },
+   "bbox": {
+    "min": [
+     -0.119552,
+     0.393895,
+     -0.034803
+    ],
+    "max": [
+     -0.104241,
+     0.413823,
+     -0.023979
+    ]
+   },
+   "center": [
+    -0.111897,
+    0.403859,
+    -0.029391
+   ]
+  },
+  {
+   "id": "lig.posterior_fibular_head_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior ligament of the fibular head",
+   "vi": "Dây chằng chỏm mác sau",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior ligament of fibular head.r",
+   "triangles": {
+    "low": 86,
+    "medium": 176,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     -0.116616,
+     0.396921,
+     -0.050327
+    ],
+    "max": [
+     -0.096255,
+     0.418828,
+     -0.038672
+    ]
+   },
+   "center": [
+    -0.106435,
+    0.407875,
+    -0.044499
+   ]
+  },
+  {
+   "id": "lig.interosseous_membrane_leg_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interosseous membrane of the leg",
+   "vi": "Màng gian cốt cẳng chân",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interosseous membrane of leg.r",
+   "triangles": {
+    "low": 584,
+    "medium": 1590,
+    "full": 9684
+   },
+   "bbox": {
+    "min": [
+     -0.110494,
+     0.103226,
+     -0.042405
+    ],
+    "max": [
+     -0.087968,
+     0.395937,
+     -0.021033
+    ]
+   },
+   "center": [
+    -0.099231,
+    0.249582,
+    -0.031719
+   ]
+  },
+  {
+   "id": "lig.anterior_tibiofibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior tibiofibular ligament",
+   "vi": "Dây chằng chày mác trước",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior tibiofibular ligament.r",
+   "triangles": {
+    "low": 120,
+    "medium": 248,
+    "full": 248
+   },
+   "bbox": {
+    "min": [
+     -0.106732,
+     0.073767,
+     -0.041429
+    ],
+    "max": [
+     -0.096605,
+     0.100339,
+     -0.025162
+    ]
+   },
+   "center": [
+    -0.101668,
+    0.087053,
+    -0.033295
+   ]
+  },
+  {
+   "id": "lig.posterior_tibiofibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior tibiofibular ligament",
+   "vi": "Dây chằng chày mác sau",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior tibiofibular ligament.r, Transverse tibiofibular ligament.r",
+   "triangles": {
+    "low": 124,
+    "medium": 340,
+    "full": 352
+   },
+   "bbox": {
+    "min": [
+     -0.097265,
+     0.082047,
+     -0.061715
+    ],
+    "max": [
+     -0.056414,
+     0.103868,
+     -0.048541
+    ]
+   },
+   "center": [
+    -0.07684,
+    0.092957,
+    -0.055128
+   ]
+  },
+  {
+   "id": "lig.deltoid_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Deltoid (medial) ligament of the ankle",
+   "vi": "Dây chằng delta",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Tibionavicular ligament.r, Tibiocalcaneal ligament.r, Posterior tibiotalar ligament.r",
+   "triangles": {
+    "low": 172,
+    "medium": 344,
+    "full": 344
+   },
+   "bbox": {
+    "min": [
+     -0.06029,
+     0.053776,
+     -0.04664
+    ],
+    "max": [
+     -0.050333,
+     0.08609,
+     -0.01789
+    ]
+   },
+   "center": [
+    -0.055311,
+    0.069933,
+    -0.032265
+   ]
+  },
+  {
+   "id": "lig.anterior_talofibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior talofibular ligament",
+   "vi": "Dây chằng sên mác trước",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior talofibular ligament.r",
+   "triangles": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "bbox": {
+    "min": [
+     -0.101525,
+     0.06039,
+     -0.040752
+    ],
+    "max": [
+     -0.090603,
+     0.07152,
+     -0.032953
+    ]
+   },
+   "center": [
+    -0.096064,
+    0.065955,
+    -0.036852
+   ]
+  },
+  {
+   "id": "lig.calcaneofibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Calcaneofibular ligament",
+   "vi": "Dây chằng gót mác",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Calcaneofibular ligament.r",
+   "triangles": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "bbox": {
+    "min": [
+     -0.104653,
+     0.052936,
+     -0.061765
+    ],
+    "max": [
+     -0.086593,
+     0.065688,
+     -0.055522
+    ]
+   },
+   "center": [
+    -0.095623,
+    0.059312,
+    -0.058643
+   ]
+  },
+  {
+   "id": "lig.posterior_talofibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior talofibular ligament",
+   "vi": "Dây chằng sên mác sau",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior talofibular ligament.r",
+   "triangles": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "bbox": {
+    "min": [
+     -0.103174,
+     0.060203,
+     -0.059608
+    ],
+    "max": [
+     -0.085451,
+     0.069288,
+     -0.053511
+    ]
+   },
+   "center": [
+    -0.094312,
+    0.064746,
+    -0.056559
+   ]
+  },
+  {
+   "id": "lig.interosseous_talocalcaneal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interosseous talocalcaneal ligament",
+   "vi": "Dây chằng sên gót gian cốt",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Talocalcaneal interosseous ligament.r",
+   "triangles": {
+    "low": 84,
+    "medium": 232,
+    "full": 424
+   },
+   "bbox": {
+    "min": [
+     -0.084815,
+     0.048932,
+     -0.042237
+    ],
+    "max": [
+     -0.06386,
+     0.062052,
+     -0.030839
+    ]
+   },
+   "center": [
+    -0.074337,
+    0.055492,
+    -0.036538
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/lower_limb_ligaments/landmarks.json",
+  "count": 53
+ }
+}
