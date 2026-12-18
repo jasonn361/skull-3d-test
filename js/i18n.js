@@ -53,7 +53,7 @@ const EXTRA = {
   motion_play: { en: 'Play', vi: 'Xem cơ co' },
   motion_pause: { en: 'Pause', vi: 'Dừng' },
   motion_scrub: { en: 'Contraction', vi: 'Mức co cơ' },
-  motion_highlight: { en: 'Highlight affected muscles', vi: 'Tô màu các cơ liên quan' },
+  motion_highlight: { en: 'Colour contracting and stretched muscles', vi: 'Tô màu cơ co và cơ giãn' },
   motion_only: { en: 'Show only affected muscles', vi: 'Chỉ hiện các cơ liên quan' },
   motion_shortens: { en: 'Shortens (contracts)', vi: 'Co ngắn lại' },
   motion_stretches: { en: 'Lengthens (stretched)', vi: 'Giãn dài ra' },
