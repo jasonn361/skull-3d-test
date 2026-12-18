@@ -75,13 +75,16 @@ export const CHECKS = [
         const seen = new Set(); const off = () => seen.add( v.renderer.getPixelRatio() );
         v.on( 'frame', off );
         for ( let i = 0; i < 8; i ++ ) { v.controls._rotateLeft( 0.05 ); v.controls.update(); v.requestRender( true ); await wait( 60 ); }
-        await wait( 600 );
+        for ( let i = 0; i < 40 && v.moving; i ++ ) await wait( 250 ); // (the sharp frame at rest)
+        await wait( 300 );
         v.listeners.frame = v.listeners.frame.filter( ( f ) => f !== off );
-        const out = { ratios: [ ...seen ], high: v.highRatio, scale: v.moveScale };
+        const out = { ratios: [ ...seen ], high: v.highRatio, scale: v.moveScale, rest: v.renderer.getPixelRatio() };
         delete window.devicePixelRatio; v.renderer.setPixelRatio( v.highRatio ); v.requestRender();
         return out;
       } );
-      t.ok( turn.scale < 1 || ( turn.ratios.length === 1 && turn.ratios[ 0 ] === turn.high ), 'turning on a 2x screen stays sharp: one picture size, ' + turn.high + 'x (seen ' + turn.ratios.join( ', ' ) + ')' );
+      // (perf pass 2: the moving picture follows the frame rate, sharp down to 1x in a few steps; the slow cloud browser
+      // steps down; at rest it is sharp again)
+      t.ok( turn.scale < 1 || ( turn.ratios.every( ( r ) => r >= 1 && r <= turn.high ) && turn.ratios.length <= 4 && turn.rest === turn.high ), 'turning on a 2x screen: never under 1x, a few sizes at most, sharp at rest (seen ' + turn.ratios.join( ', ' ) + '; at rest ' + turn.rest + 'x)' );
       // 3. a tap on a muscle: its outline is on screen soon after, before the spread is worked out
       const pt = await p.evaluate( () => {
         const v = window.skullApp.viewer;
@@ -136,9 +139,39 @@ export const CHECKS = [
       t.ok( !! slide, 'the spread slider is there' );
       if ( slide ) {
         t.ok( slide.ms < 8, 'a move of the spread slider takes ' + slide.ms + ' ms of work (budget 8)' );
-        t.ok( slide.ratios.length <= 1, 'the slider never changes the picture size (' + slide.ratios.join( ', ' ) + ')' );
+        t.ok( slide.ratios.length <= 4 && slide.ratios.every( ( r ) => r >= 1 ), 'the slider keeps the picture at 1x or sharper, a few sizes at most (' + slide.ratios.join( ', ' ) + ')' );
       }
       await t.shot( 'spread-slider' );
+    },
+  },
+  {
+    // (perf pass 2, 2026-12-18: "super laggy even with muscles + bones + all regions") the whole body with every layer:
+    // the page's work after it opened is over soon (no spread worked out ahead), the detailed copy is not loaded ahead,
+    // a frame's own work and a muscle's motion frame fit their budgets
+    id: 'perfbig', title: 'Speed of the whole body with every layer: quiet soon after opening, light frames', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      await p.evaluate( () => { window.__lt = []; new PerformanceObserver( ( l ) => { for ( const e of l.getEntries() ) window.__lt.push( [ e.startTime, e.duration ] ); } ).observe( { type: 'longtask' } ); } );
+      const t0 = await p.evaluate( () => performance.now() );
+      await p.waitForTimeout( 20000 );
+      const t1 = await p.evaluate( () => performance.now() );
+      await p.waitForTimeout( 10000 );
+      const late = await p.evaluate( ( t1 ) => window.__lt.filter( ( x ) => x[ 0 ] > t1 ).reduce( ( a, x ) => a + x[ 1 ], 0 ), t1 );
+      t.ok( late < 500, '20 to 30 s after opening the page is quiet (' + Math.round( late ) + ' ms of long tasks, budget 500)' );
+      const r = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, R = v.renderer, w = v.width, h = v.height;
+        R.setSize( 1, 1, false );
+        const ts = [];
+        for ( let i = 0; i < 20; i ++ ) { v.controls._rotateLeft( 0.02 ); v.controls.update(); const a = performance.now(); v.renderNow(); ts.push( performance.now() - a ); }
+        R.setSize( w, h, false ); v.width = 0; v.resize();
+        ts.sort( ( a, b ) => a - b );
+        return { parts: v.parts.size, kept: [ ...v.kept.keys() ], frame: +ts[ 10 ].toFixed( 1 ) };
+      } );
+      t.ok( ! r.kept.includes( 'full' ), 'the detailed copy of the whole body is not loaded ahead (in memory: ' + r.kept.join( ', ' ) + ')' );
+      t.ok( r.frame < 15, 'one frame of ' + r.parts + ' parts takes ' + r.frame + ' ms of the page\'s own work (budget 15)' );
+      await t.shot( 'whole-body' );
     },
   },
   {
