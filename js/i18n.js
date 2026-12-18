@@ -20,6 +20,8 @@ const EXTRA = {
   model_label: { en: '3D skull. Drag to turn it; on the keyboard, arrow keys turn it and + or - zoom.', vi: 'Hộp sọ 3D. Kéo để xoay; trên bàn phím, phím mũi tên để xoay, + hoặc - để phóng to, thu nhỏ.' },
   load_error: { en: 'Could not load the model.', vi: 'Không tải được mô hình.' },
   retry: { en: 'Try again', vi: 'Thử lại' },
+  layer_skipped: { en: 'The {layers} layer did not load this time. Everything else works as usual.', vi: 'Lớp {layers} chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
+  layer_skipped_any: { en: 'Part of the model did not load this time. Everything else works as usual.', vi: 'Một phần của mô hình chưa tải được lần này. Các phần khác vẫn dùng bình thường.' },
   fallback_note: { en: 'Simple shading (fallback)', vi: 'Tô bóng đơn giản (dự phòng)' },
   // the line under the name card's buttons ({isolate} and {parts} are the real button labels)
   keep_hint: { en: 'To see several parts together: tap “{isolate}”, then add more from the “{parts}” list.', vi: 'Xem nhiều phần cùng lúc: bấm “{isolate}”, rồi chọn thêm trong “{parts}”.' },

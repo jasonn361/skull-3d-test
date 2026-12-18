@@ -366,6 +366,237 @@
    "calcaneus"
   ]
  },
+ "_trunk_muscles": "thread 'Add trunk muscles' (2026-12-18): intercostals run from the rib above to the rib below; ends on soft parts where the textbook end has no model (perineal body: where the perineal muscles meet it; linea alba; internal oblique for the cremaster)",
+ "muscle.external_intercostals": {
+  "origin": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11"
+  ],
+  "insertion": [
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11",
+   "rib_12"
+  ]
+ },
+ "muscle.internal_intercostals": {
+  "origin": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11"
+  ],
+  "insertion": [
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11",
+   "rib_12"
+  ]
+ },
+ "muscle.innermost_intercostals": {
+  "origin": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11"
+  ],
+  "insertion": [
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11",
+   "rib_12"
+  ]
+ },
+ "muscle.intertransversarii": {
+  "origin": [
+   "vertebra_l2.transverse_process",
+   "vertebra_l3.transverse_process",
+   "vertebra_l4.transverse_process",
+   "vertebra_l5.transverse_process"
+  ],
+  "insertion": [
+   "vertebra_l1.transverse_process",
+   "vertebra_l2.transverse_process",
+   "vertebra_l3.transverse_process",
+   "vertebra_l4.transverse_process"
+  ]
+ },
+ "muscle.transversus_thoracis": {
+  "insertion": [
+   "cartilage.costal_2",
+   "cartilage.costal_3",
+   "cartilage.costal_4",
+   "cartilage.costal_5",
+   "cartilage.costal_6"
+  ]
+ },
+ "muscle.pyramidalis": {
+  "insertion": [
+   "muscle.linea_alba"
+  ]
+ },
+ "muscle.inguinal_ligament": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "muscle.rectus_sheath": {
+  "attachments": [
+   "hip_bone",
+   "xiphoid_process",
+   "cartilage.costal_5",
+   "cartilage.costal_6",
+   "cartilage.costal_7"
+  ]
+ },
+ "muscle.linea_alba": {
+  "attachments": [
+   "xiphoid_process",
+   "hip_bone"
+  ]
+ },
+ "muscle.cremaster": {
+  "origin": [
+   "muscle.internal_oblique"
+  ]
+ },
+ "muscle.bulbospongiosus": {
+  "origin": [
+   "muscle.superficial_transverse_perineal",
+   "muscle.external_anal_sphincter"
+  ]
+ },
+ "muscle.superficial_transverse_perineal": {
+  "insertion": [
+   "muscle.bulbospongiosus",
+   "muscle.external_anal_sphincter"
+  ]
+ },
+ "muscle.deep_transverse_perineal": {
+  "insertion": [
+   "muscle.bulbospongiosus",
+   "muscle.external_anal_sphincter"
+  ]
+ },
+ "muscle.external_anal_sphincter": {
+  "origin": [
+   "coccyx"
+  ],
+  "insertion": [
+   "muscle.bulbospongiosus",
+   "muscle.superficial_transverse_perineal"
+  ]
+ },
+ "muscle.external_urethral_sphincter": {
+  "origin": [
+   "muscle.deep_transverse_perineal"
+  ]
+ },
+ "muscle.interspinales": {
+  "origin": [
+   "vertebra_c3.spinous_process",
+   "vertebra_c4.spinous_process",
+   "vertebra_c5.spinous_process",
+   "vertebra_c6.spinous_process",
+   "vertebra_c7.spinous_process",
+   "vertebra_l2.spinous_process",
+   "vertebra_l3.spinous_process",
+   "vertebra_l4.spinous_process",
+   "vertebra_l5.spinous_process"
+  ],
+  "insertion": [
+   "axis.spinous_process",
+   "vertebra_c3.spinous_process",
+   "vertebra_c4.spinous_process",
+   "vertebra_c5.spinous_process",
+   "vertebra_c6.spinous_process",
+   "vertebra_l1.spinous_process",
+   "vertebra_l2.spinous_process",
+   "vertebra_l3.spinous_process",
+   "vertebra_l4.spinous_process"
+  ]
+ },
+ "_arm": "Arm muscles (thread Add the arm muscles): ends the arm rows leave out, or that the mesh reaches only near the joint (TeachMeAnatomy hand/forearm pages, OpenStax 11.5).",
+ "muscle.subclavius": {
+  "insertion": [
+   "clavicle.subclavian_groove"
+  ]
+ },
+ "muscle.palmaris_longus": {
+  "insertion": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "muscle.extensor_digiti_minimi": {
+  "insertion": [
+   "proximal_phalanx_hand_5"
+  ]
+ },
+ "muscle.palmar_interossei": {
+  "insertion": [
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
+ },
+ "muscle.lumbricals_hand": {
+  "origin": [
+   "muscle.flexor_digitorum_profundus"
+  ],
+  "insertion": [
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
+ },
  "_head_neck": "head and neck muscles (thread 'Add head and neck muscles'): ends that are another soft part, from the same checked facts (tools/head_neck/data.py)",
  "muscle.superior_rectus": {
   "origin": [
@@ -424,43 +655,6 @@
    "parietal_bone",
    "temporal_bone.squamous_part",
    "sphenoid_bone.greater_wing"
-  ]
- },
- "_arm": "Arm muscles (thread Add the arm muscles): ends the arm rows leave out, or that the mesh reaches only near the joint (TeachMeAnatomy hand/forearm pages, OpenStax 11.5).",
- "muscle.subclavius": {
-  "insertion": [
-   "clavicle.subclavian_groove"
-  ]
- },
- "muscle.palmaris_longus": {
-  "insertion": [
-   "metacarpal_2",
-   "metacarpal_3",
-   "metacarpal_4",
-   "metacarpal_5"
-  ]
- },
- "muscle.extensor_digiti_minimi": {
-  "insertion": [
-   "proximal_phalanx_hand_5"
-  ]
- },
- "muscle.palmar_interossei": {
-  "insertion": [
-   "proximal_phalanx_hand_2",
-   "proximal_phalanx_hand_4",
-   "proximal_phalanx_hand_5"
-  ]
- },
- "muscle.lumbricals_hand": {
-  "origin": [
-   "muscle.flexor_digitorum_profundus"
-  ],
-  "insertion": [
-   "proximal_phalanx_hand_2",
-   "proximal_phalanx_hand_3",
-   "proximal_phalanx_hand_4",
-   "proximal_phalanx_hand_5"
   ]
  },
  "lig.sternoclavicular_capsule": {

@@ -59,7 +59,7 @@ async function main() {
           await ( page || t.page ).screenshot( { path: path.join( out, file ) } ).catch( () => {} );
           r.shots.push( file );
         },
-        async open( query ) { const o = await L.openApp( browser, base, query, orient ); contexts.push( o.ctx ); return o; },
+        async open( query, setup ) { const o = await L.openApp( browser, base, query, orient, setup ); contexts.push( o.ctx ); return o; },
       };
       try {
         const { page } = await t.open( check.query || '?section=' + opt( 'section', 'lower_limb' ) );

@@ -420,6 +420,86 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-18) The live app once stopped at "The 3D model did not load this time" over one HTTP 503 from
+    // GitHub Pages on models/larynx_cartilages/manifest.json. A file the server cannot give for a moment is asked
+    // for again (js/net.js); a layer of a view (a member region: cartilage, muscles...) that still cannot be had is
+    // left out with a small note and a "Try again", and the rest of the app works. Simulated here with 503s.
+    id: 'flaky', title: 'A server error on one file: asked again; a layer that stays missing is left out with a note', orientations: [ 'portrait' ],
+    async run( t ) {
+      const SPINE = '?section=mix-vertebral_column--bone';
+      // fail: the address part to answer 503 for; times: how many times (Infinity = always)
+      const fail503 = ( list ) => async ( page ) => {
+        page.simulated = [];
+        for ( const [ part, times ] of list ) {
+          let n = 0;
+          await page.route( ( u ) => u.pathname.includes( part ), ( route ) => {
+            if ( n ++ < times ) { page.simulated.push( part ); return route.fulfill( { status: 503, body: 'Service Unavailable' } ); }
+            return route.continue();
+          } );
+        }
+      };
+      const state = ( page ) => page.evaluate( () => {
+        const app = window.skullApp, n = document.getElementById( 'notice' );
+        const larynx = [ ...( app?.viewer?.parts?.values() || [] ) ].filter( ( p ) => /larynx|cartilage|thyroid|cricoid|arytenoid|epiglott/i.test( p.def?.id || '' ) );
+        return { failed: !! window.__skull?.failed, failText: document.getElementById( 'fail' )?.innerText || '',
+          members: ( app?.section?.members || [] ).map( ( m ) => m.id ), notice: n && ! n.hidden ? n.innerText : '',
+          noticeButton: !! n?.querySelector( 'button' ), drawnLarynx: larynx.filter( ( p ) => p.mesh && ! p.missing ).length };
+      } );
+      // the page's own errors, without the 503s this check made itself (they are logged as warnings by the app)
+      const realProblems = ( page ) => page.problems.filter( ( x ) => ! / 503 /.test( x ) && ! /status of 503/.test( x ) );
+
+      // 1. a passing 503 (twice) on the cartilage list and once on a bone file of the spine: everything arrives
+      {
+        const { ctx, page } = await t.open( SPINE, fail503( [ [ 'larynx_cartilages/manifest.json', 2 ], [ 'models/vertebral_column/manifest.json', 1 ] ] ) );
+        const s = await state( page );
+        t.ok( page.simulated.length === 3, 'passing 503s were sent (' + page.simulated.length + ' of 3)' );
+        t.ok( ! s.failed, 'passing 503: the app starts (no "did not load" card)', s.failText.slice( 0, 160 ) );
+        t.ok( !! await L.bonePoint( page ), 'passing 503: the model is drawn' );
+        t.ok( s.members.includes( 'larynx_cartilages' ) && s.drawnLarynx > 0, 'passing 503: the larynx cartilages are there after the retry', JSON.stringify( s ) );
+        t.ok( ! /did not load|chưa tải được/i.test( s.notice ), 'passing 503: no "left out" note', s.notice );
+        t.ok( ! realProblems( page ).length, 'passing 503: no other errors', realProblems( page ).slice( 0, 4 ).join( ' | ' ) );
+        await t.shot( 'passing-503', page );
+        await ctx.close();
+      }
+      // 2. the cartilage list always 503: the spine opens without them, with the note and its button
+      {
+        const { ctx, page } = await t.open( SPINE, fail503( [ [ 'larynx_cartilages/manifest.json', Infinity ] ] ) );
+        const s = await state( page );
+        t.ok( ! s.failed, 'layer list always 503: the app still starts', s.failText.slice( 0, 160 ) );
+        t.ok( !! await L.bonePoint( page ), 'layer list always 503: the spine is drawn' );
+        t.ok( ! s.members.includes( 'larynx_cartilages' ) && s.members.includes( 'vertebral_column' ), 'layer list always 503: only the cartilage layer is left out', s.members.join( ', ' ) );
+        t.ok( /Lớp sụn chưa tải được/.test( s.notice ) && s.noticeButton, 'layer list always 503: a Vietnamese note names the layer, with "Thử lại"', s.notice );
+        await t.shot( 'layer-list-503-note', page );
+        // the parts panel and a card still work
+        const pt = await L.bonePoint( page );
+        if ( pt ) { await page.touchscreen.tap( pt.x, pt.y ); await page.waitForTimeout( 1500 ); }
+        t.ok( await page.evaluate( () => !! window.skullApp?.viewer?.selected ), 'layer list always 503: a tap still picks a bone' );
+        t.ok( ! realProblems( page ).length, 'layer list always 503: no other errors', realProblems( page ).slice( 0, 4 ).join( ' | ' ) );
+        await ctx.close();
+      }
+      // 3. the cartilage model file always 503 (its list came): the rest is drawn, the same note
+      {
+        const { ctx, page } = await t.open( SPINE, fail503( [ [ 'larynx_cartilages/cartilages_', Infinity ] ] ) );
+        const s = await state( page );
+        t.ok( ! s.failed && !! await L.bonePoint( page ), 'layer model always 503: the spine is drawn', s.failText.slice( 0, 160 ) );
+        t.ok( s.drawnLarynx === 0 && /Lớp sụn chưa tải được/.test( s.notice ) && s.noticeButton, 'layer model always 503: the note names the layer, with "Thử lại"', JSON.stringify( s ) );
+        t.ok( ! realProblems( page ).length, 'layer model always 503: no other errors', realProblems( page ).slice( 0, 4 ).join( ' | ' ) );
+        await t.shot( 'layer-model-503-note', page );
+        await ctx.close();
+      }
+      // 4. the leg's muscles always 503, in English: the bones, an English note
+      {
+        const { ctx, page } = await t.open( '?section=leg_muscles_view&lang=en', fail503( [ [ 'lower_limb_muscles/manifest.json', Infinity ] ] ) );
+        const s = await state( page );
+        t.ok( ! s.failed && !! await L.bonePoint( page ), 'muscle layer always 503: the leg bones are drawn', s.failText.slice( 0, 160 ) );
+        t.ok( /The muscle layer did not load this time/.test( s.notice ) && s.noticeButton, 'muscle layer always 503: an English note names the layer, with "Try again"', s.notice );
+        t.ok( ! realProblems( page ).length, 'muscle layer always 503: no other errors', realProblems( page ).slice( 0, 4 ).join( ' | ' ) );
+        await t.shot( 'muscle-layer-503-note-en', page );
+        await ctx.close();
+      }
+    },
+  },
+  {
     id: 'regions', title: 'Every region opens with its model and no errors', orientations: [ 'portrait' ],
     async run( t ) {
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
