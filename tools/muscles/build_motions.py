@@ -74,6 +74,21 @@ for k, (j, kind, test, way, a0, a1, vi, en) in MOTIONS.items():
     span = max(math.dist(a, b) for a in pts for b in pts)
     motions[k]['frame'] = {'target': r(mid), 'radius': round(span * 4.5 + 0.2, 3), 'view': 'right' if kind == 'ml' else 'front'}
 
+# the foot's small joints (2026-12-18): taken from content/joints.json (thread "Set up movable joints across the
+# skeleton": pivots, axes and ranges from the bones and sourced ranges), so toe actions use the same joints everywhere
+JS = json.load(open('content/joints.json'))
+TOE_JOINTS = [k for k in JS['joints'] if k.endswith('_r') and k.split('_')[0] in ('mtp', 'ip', 'pip', 'dip') and '_hand_' not in k]
+foot_joints = {}
+for k in TOE_JOINTS:
+    J = JS['joints'][k]
+    # order: further out than the ankle (0 here), keeping joints.json's own order between the toe joints
+    foot_joints[k] = {'pivot': J['pivot'], 'axis': J['axis'], 'along': J['along'], 'band': J['band'], 'order': J['order'] - 200, 'moving': J['moving']}
+    for mid in J['motions']:
+        mo = {x: JS['motions'][mid][x] for x in ('joint', 'axis', 'from', 'to', 'name', 'opposite', 'frame') if x in JS['motions'][mid]}
+        motions[mid] = mo
+SET = lambda name: JS['sets'][name]['motions']
+def toes(kind, *nums): return ['%s_%d_%s' % (j, n, kind) for n in nums for j in (('mtp', 'ip') if n == 1 else ('mtp', 'pip', 'dip'))]
+
 M = lambda *names: ['muscle.%s_r' % n for n in names]
 ACTS = {}
 def act(motion, *names):
@@ -88,6 +103,34 @@ act('knee_flexion', 'biceps_femoris', 'short_head_of_biceps_femoris', 'semitendi
 act('ankle_dorsiflexion', 'tibialis_anterior', 'extensor_digitorum_longus', 'extensor_hallucis_longus', 'fibularis_tertius')
 act('ankle_plantarflexion', 'gastrocnemius', 'soleus', 'plantaris', 'tibialis_posterior', 'flexor_digitorum_longus', 'flexor_hallucis_longus', 'fibularis_longus', 'fibularis_brevis')
 
+# the toes (OpenStax 2e table 11.x, TeachMeAnatomy foot/leg pages, Wikipedia muscle pages: the same main actions)
+def acts(motions_, *names):
+    for m in M(*names): ACTS.setdefault(m, []).extend(motions_)
+acts(SET('toes_extension'), 'extensor_digitorum_longus')
+acts(SET('hallux_extension'), 'extensor_hallucis_longus')
+acts(SET('toes_flexion'), 'flexor_digitorum_longus', 'quadratus_plantae')  # quadratus plantae: pulls on the long flexor's tendon
+acts(SET('hallux_flexion'), 'flexor_hallucis_longus')
+acts(toes('extension', 2, 3, 4), 'extensor_digitorum_brevis')  # toes 2-4
+acts(['mtp_1_extension'], 'extensor_hallucis_brevis')
+acts(['mtp_1_abduction', 'mtp_1_flexion'], 'abductor_hallucis')
+acts(['pip_%d_flexion' % n for n in (2, 3, 4, 5)] + ['mtp_%d_flexion' % n for n in (2, 3, 4, 5)], 'flexor_digitorum_brevis')
+acts(['mtp_5_abduction', 'mtp_5_flexion'], 'abductor_digiti_minimi')
+acts(['mtp_%d_flexion' % n for n in (2, 3, 4, 5)] + ['%s_%d_extension' % (j, n) for n in (2, 3, 4, 5) for j in ('pip', 'dip')], 'lumbricals')
+acts(['mtp_1_flexion'], 'flexor_hallucis_brevis')
+acts(['mtp_1_adduction'], 'adductor_hallucis')
+acts(['mtp_5_flexion'], 'flexor_digiti_minimi_brevis')
+acts(['mtp_%d_%s' % (n, k) for n in (3, 4, 5) for k in ('adduction', 'flexion')], 'plantar_interossei')  # toes 3-5 toward toe 2
+acts(['mtp_2_abduction_medial', 'mtp_2_abduction_lateral'] + ['mtp_%d_abduction' % n for n in (3, 4)] +
+     ['mtp_%d_flexion' % n for n in (2, 3, 4)], 'dorsal_interossei')  # toes 2-4 away from toe 2's line
+# a muscle that moves many toe joints shows its action as one phrase (the action fact on its card), not every joint's
+import sys; sys.path.insert(0, 'tools/muscles'); import leg_info
+LABELS = {}
+for mid, lst in ACTS.items():
+    if len(lst) > 2:
+        a = leg_info.INFO[mid[len('muscle.'):-2]]['a']
+        LABELS[mid] = {'vi': a[1], 'en': a[0]}
+STATIC = M('iliotibial_tract', 'calcaneal_tendon')  # band and tendon: they move with their muscles, no action of their own
+
 # the muscle groups of the parts tree (content/leg_muscles_view/tree.json): a group's card plays its members together
 GROUPS = {}
 def walk(n):
@@ -101,10 +144,14 @@ for n in json.load(open('content/leg_muscles_view/tree.json'))['nodes']: walk(n)
 out = {
     'version': 2,
     'about': 'joints and main actions for the muscle motion (js/muscle_motion.js); written by tools/muscles/build_motions.py',
-    'joints': {k: {'pivot': r(v['pivot']), 'axis': r(v['ml']), 'along': r(v['along']), 'band': v['band'], 'order': v['order']} for k, v in joints.items()},
+    'joints': {**{k: {'pivot': r(v['pivot']), 'axis': r(v['ml']), 'along': r(v['along']), 'band': v['band'], 'order': v['order']} for k, v in joints.items()}, **foot_joints},
     'motions': motions,
     'muscles': ACTS,
     'groups': GROUPS,
+    'static': STATIC,
+    'labels': LABELS,
 }
+missing = [m for k in ACTS for m in ACTS[k] if m not in motions]
+assert not missing, missing
 json.dump(out, open('content/lower_limb_muscles/motions.json', 'w'), ensure_ascii=False, indent=1)
 print({k: (v['from'], v['to']) for k, v in motions.items()}, len(ACTS), 'muscles')
