@@ -4,6 +4,33 @@
  "about": "Ligaments vertebral_column does not name (tools/ligaments/build_region.py).",
  "entities": [
   {
+   "id": "lig.anterior_atlanto_occipital",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng đội – chẩm trước",
+    "en": "anterior atlanto-occipital membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.posterior_atlanto_occipital",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng đội – chẩm sau",
+    "en": "posterior atlanto-occipital membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.tectorial",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng mái",
+    "en": "tectorial membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
    "id": "lig.intervertebral_disc_c2_c3",
    "layer": "ligament",
    "names": {

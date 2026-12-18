@@ -4,6 +4,102 @@
  "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
  "relations": [
   {
+   "id": "r.l.anterior_atlanto_occipital.atlas.anterior_arch",
+   "type": "attaches_to",
+   "a": "lig.anterior_atlanto_occipital",
+   "b": "atlas.anterior_arch",
+   "depth": "core",
+   "fact": "f.l.anterior_atlanto_occipital.o"
+  },
+  {
+   "id": "r.l.anterior_atlanto_occipital.occipital_bone.foramen_magnum",
+   "type": "attaches_to",
+   "a": "lig.anterior_atlanto_occipital",
+   "b": "occipital_bone.foramen_magnum",
+   "depth": "core",
+   "fact": "f.l.anterior_atlanto_occipital.o"
+  },
+  {
+   "id": "r.l.posterior_atlanto_occipital.atlas.posterior_arch",
+   "type": "attaches_to",
+   "a": "lig.posterior_atlanto_occipital",
+   "b": "atlas.posterior_arch",
+   "depth": "core",
+   "fact": "f.l.posterior_atlanto_occipital.o"
+  },
+  {
+   "id": "r.l.posterior_atlanto_occipital.occipital_bone.foramen_magnum",
+   "type": "attaches_to",
+   "a": "lig.posterior_atlanto_occipital",
+   "b": "occipital_bone.foramen_magnum",
+   "depth": "core",
+   "fact": "f.l.posterior_atlanto_occipital.o"
+  },
+  {
+   "id": "r.l.transverse_atlas.atlas.tubercle_for_transverse_ligament",
+   "type": "attaches_to",
+   "a": "lig.transverse_atlas",
+   "b": "atlas.tubercle_for_transverse_ligament",
+   "depth": "core",
+   "fact": "f.l.transverse_atlas.o"
+  },
+  {
+   "id": "r.l.transverse_atlas.atlas.lateral_mass",
+   "type": "attaches_to",
+   "a": "lig.transverse_atlas",
+   "b": "atlas.lateral_mass",
+   "depth": "core",
+   "fact": "f.l.transverse_atlas.o"
+  },
+  {
+   "id": "r.l.alar.axis.dens",
+   "type": "attaches_to",
+   "a": "lig.alar",
+   "b": "axis.dens",
+   "depth": "core",
+   "fact": "f.l.alar.o"
+  },
+  {
+   "id": "r.l.alar.occipital_bone.condyle",
+   "type": "attaches_to",
+   "a": "lig.alar",
+   "b": "occipital_bone.condyle",
+   "depth": "core",
+   "fact": "f.l.alar.o"
+  },
+  {
+   "id": "r.l.apical_dens.axis.apex_of_dens",
+   "type": "attaches_to",
+   "a": "lig.apical_dens",
+   "b": "axis.apex_of_dens",
+   "depth": "core",
+   "fact": "f.l.apical_dens.o"
+  },
+  {
+   "id": "r.l.apical_dens.occipital_bone.foramen_magnum",
+   "type": "attaches_to",
+   "a": "lig.apical_dens",
+   "b": "occipital_bone.foramen_magnum",
+   "depth": "core",
+   "fact": "f.l.apical_dens.o"
+  },
+  {
+   "id": "r.l.tectorial.axis.body",
+   "type": "attaches_to",
+   "a": "lig.tectorial",
+   "b": "axis.body",
+   "depth": "core",
+   "fact": "f.l.tectorial.o"
+  },
+  {
+   "id": "r.l.tectorial.occipital_bone.foramen_magnum",
+   "type": "attaches_to",
+   "a": "lig.tectorial",
+   "b": "occipital_bone.foramen_magnum",
+   "depth": "core",
+   "fact": "f.l.tectorial.o"
+  },
+  {
    "id": "r.l.intervertebral_disc_c2_c3.axis.body",
    "type": "attaches_to",
    "a": "lig.intervertebral_disc_c2_c3",

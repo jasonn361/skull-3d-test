@@ -29,7 +29,7 @@ L = {
         bones=RIBS + TV + ['vertebra_c7'],
         A=('The radiate ligament fans out from the front of the head of the rib to the bodies of the two vertebrae it meets and the disc between them.',
            'Dây chằng tia tỏa ra từ mặt trước đầu xương sườn tới thân hai đốt sống mà đầu sườn tiếp khớp và đĩa gian đốt sống giữa chúng.',
-           ['tma-thoracic-spine', 'kh-costovertebral-joints', 'wp-radiate-ligament-of-head-of-rib'], ['rib_6_r.head', 'vertebra_t6.body', 'vertebra_t5.body']),
+           ['tma-thoracic-spine', 'kh-costovertebral-joints', 'wp-radiate-ligament-of-head-of-rib'], ['rib_6.head', 'vertebra_t6.body', 'vertebra_t5.body']),
         F=('It holds the head of the rib close against the vertebral bodies and strengthens the front of the joint, so the joint only glides slightly.',
            'Dây chằng giữ đầu sườn áp sát vào thân đốt sống và tăng cường phía trước khớp, nên khớp chỉ trượt nhẹ.',
            ['els-radiate-head-of-rib', 'wp-radiate-ligament-of-head-of-rib'])),
@@ -37,7 +37,7 @@ L = {
         known=True, la='lig. intraarticulare capitis costae', bones=RIBS[1:9] + TV,
         A=('The intra-articular ligament runs from the crest on the head of the rib to the intervertebral disc (ribs 2 to 9).',
            'Dây chằng trong khớp đi từ mào đầu sườn tới đĩa gian đốt sống (ở xương sườn II đến IX).',
-           ['tma-thoracic-spine', 'kh-costovertebral-joints', 'els-intra-articular-head-of-rib'], ['rib_6_r.crest_of_head']),
+           ['tma-thoracic-spine', 'kh-costovertebral-joints', 'els-intra-articular-head-of-rib'], ['rib_6.crest_of_head']),
         F=('It splits the joint of the head of the rib into an upper and a lower cavity and steadies the joint.',
            'Dây chằng chia khớp đầu sườn thành ổ khớp trên và ổ khớp dưới, và giữ vững khớp.', ['kh-costovertebral-joints', 'els-intra-articular-head-of-rib'])),
     'costotransverse': dict(
@@ -45,7 +45,7 @@ L = {
         bones=RIBS[:10] + TV[:10],
         A=('The costotransverse ligament fills the gap between the neck of the rib and the transverse process of its own vertebra.',
            'Dây chằng sườn – mỏm ngang lấp khoảng giữa cổ xương sườn và mỏm ngang của đốt sống cùng số.',
-           ['tma-thoracic-spine', 'kh-costovertebral-joints', 'wp-costotransverse-ligament'], ['rib_6_r.neck', 'vertebra_t6.transverse_process']),
+           ['tma-thoracic-spine', 'kh-costovertebral-joints', 'wp-costotransverse-ligament'], ['rib_6.neck', 'vertebra_t6.transverse_process']),
         F=('It strengthens the costotransverse joint; it is small or absent at the 11th and 12th ribs.',
            'Dây chằng tăng cường khớp sườn – mỏm ngang; ở xương sườn XI và XII dây chằng nhỏ hoặc không có.', ['wp-costotransverse-ligament', 'kh-costovertebral-joints'])),
     'external_intercostal_membrane': dict(
@@ -62,7 +62,7 @@ L = {
         bones=RIBS + TV,
         A=('The internal intercostal membrane lies at the back, between the ribs, from the angles of the ribs to the vertebral column.',
            'Màng gian sườn trong nằm ở phía sau, giữa các xương sườn, từ góc sườn tới cột sống.',
-           ['kh-intercostal-spaces', 'dartmouth-bha-ch20'], ['rib_6_r.angle']),
+           ['kh-intercostal-spaces', 'dartmouth-bha-ch20'], ['rib_6.angle']),
         F=('It continues the internal intercostal muscle behind the angles of the ribs, closing the inner layer of the intercostal space.',
            'Màng tiếp nối cơ gian sườn trong ở phía sau góc sườn, đóng kín lớp trong của khoang gian sườn.', ['dartmouth-bha-ch20', 'kh-intercostal-spaces'])),
 }

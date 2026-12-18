@@ -2,6 +2,318 @@
  "version": 1,
  "facts": [
   {
+   "id": "f.l.anterior_atlanto_occipital.o",
+   "about": "lig.anterior_atlanto_occipital",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng đội – chẩm trước",
+    "en": "anterior atlanto-occipital membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: Màng đội – chẩm trước đi từ bờ trên cung trước đốt đội tới bờ trước lỗ lớn xương chẩm.",
+    "en": "Attachments: The anterior atlanto-occipital membrane runs from the upper border of the anterior arch of the atlas to the anterior margin of the foramen magnum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-anterior-atlanto-occipital-membrane"
+    },
+    {
+     "ref": "els-anterior-atlanto-occipital"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_atlanto_occipital.a",
+   "about": "lig.anterior_atlanto_occipital",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng đội – chẩm trước",
+    "en": "anterior atlanto-occipital membrane"
+   },
+   "text": {
+    "vi": "Chức năng: Màng góp phần giữ vững các khớp đội – chẩm và hạn chế cử động quá mức ở đó.",
+    "en": "Function: It helps keep the atlanto-occipital joints stable and limits too much movement there."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-atlanto-occipital-membrane"
+    },
+    {
+     "ref": "els-anterior-atlanto-occipital"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_atlanto_occipital.o",
+   "about": "lig.posterior_atlanto_occipital",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng đội – chẩm sau",
+    "en": "posterior atlanto-occipital membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: Màng đội – chẩm sau đi từ bờ trên cung sau đốt đội tới bờ sau lỗ lớn xương chẩm.",
+    "en": "Attachments: The posterior atlanto-occipital membrane runs from the upper border of the posterior arch of the atlas to the posterior margin of the foramen magnum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-posterior-atlanto-occipital-membrane"
+    },
+    {
+     "ref": "els-posterior-atlanto-occipital"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_atlanto_occipital.a",
+   "about": "lig.posterior_atlanto_occipital",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng đội – chẩm sau",
+    "en": "posterior atlanto-occipital membrane"
+   },
+   "text": {
+    "vi": "Chức năng: Màng hạn chế cử động quá mức ở các khớp đội – chẩm.",
+    "en": "Function: It limits too much movement at the atlanto-occipital joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-atlanto-occipital-membrane"
+    },
+    {
+     "ref": "els-posterior-atlanto-occipital"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.transverse_atlas.o",
+   "about": "lig.transverse_atlas",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng ngang đốt đội",
+    "en": "transverse ligament of the atlas"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng ngang đốt đội căng giữa hai củ ở mặt trong hai khối bên đốt đội, vắt ngang phía sau mỏm răng.",
+    "en": "Attachments: The transverse ligament of the atlas runs between the tubercles on the inner sides of the two lateral masses of the atlas, arching behind the dens."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-transverse-ligament-of-atlas"
+    },
+    {
+     "ref": "tma-cervical-spine"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.transverse_atlas.a",
+   "about": "lig.transverse_atlas",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng ngang đốt đội",
+    "en": "transverse ligament of the atlas"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng giữ mỏm răng đốt trục áp vào cung trước đốt đội.",
+    "en": "Function: It holds the dens of the axis against the anterior arch of the atlas."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "tma-cervical-spine"
+    },
+    {
+     "ref": "wp-transverse-ligament-of-atlas"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.alar.o",
+   "about": "lig.alar",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng cánh",
+    "en": "alar ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: Mỗi dây chằng cánh chạy gần nằm ngang từ bờ bên phần trên mỏm răng tới mặt trong lồi cầu chẩm, ở bờ lỗ lớn.",
+    "en": "Attachments: Each alar ligament runs almost horizontally from the side of the upper dens to the inner side of the occipital condyle at the edge of the foramen magnum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-alar-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.alar.a",
+   "about": "lig.alar",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng cánh",
+    "en": "alar ligament"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng hạn chế đầu xoay quá mức sang bên.",
+    "en": "Function: They limit turning of the head too far to the side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-alar-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.apical_dens.o",
+   "about": "lig.apical_dens",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng đỉnh răng",
+    "en": "apical ligament of the dens"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng đỉnh răng đi từ đỉnh mỏm răng tới bờ trước lỗ lớn xương chẩm.",
+    "en": "Attachments: The apical ligament runs from the tip of the dens to the anterior margin of the foramen magnum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-apical-ligament-of-dens"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.apical_dens.a",
+   "about": "lig.apical_dens",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng đỉnh răng",
+    "en": "apical ligament of the dens"
+   },
+   "text": {
+    "vi": "Chức năng: Đây là một dải xơ nhỏ, di tích của dây sống.",
+    "en": "Function: It is a small fibrous cord, a remnant of the notochord."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-apical-ligament-of-dens"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.tectorial.o",
+   "about": "lig.tectorial",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng mái",
+    "en": "tectorial membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: Màng mái đi từ mặt sau thân đốt trục, phía sau mỏm răng và các dây chằng của nó, qua lỗ lớn tới nền sọ phía trên lỗ.",
+    "en": "Attachments: The tectorial membrane runs from the back of the body of the axis, behind the dens and its ligaments, through the foramen magnum to the floor of the skull above it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-tectorial-membrane-of-atlanto-axial-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.tectorial.a",
+   "about": "lig.tectorial",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng mái",
+    "en": "tectorial membrane"
+   },
+   "text": {
+    "vi": "Chức năng: Màng là phần liên tiếp lên trên của dây chằng dọc sau, che phủ khớp đội – trục giữa từ phía sau.",
+    "en": "Function: It is the upward continuation of the posterior longitudinal ligament and covers the median atlanto-axial joint from behind."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-tectorial-membrane-of-atlanto-axial-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.intervertebral_disc_c2_c3.o",
    "about": "lig.intervertebral_disc_c2_c3",
    "kind": "attachment",

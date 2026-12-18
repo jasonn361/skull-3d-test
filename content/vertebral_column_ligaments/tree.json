@@ -22,6 +22,32 @@
      "children": [
       {
        "kind": "group",
+       "id": "lgg.atlanto_occipital",
+       "label": {
+        "vi": "Khớp đội – chẩm",
+        "en": "Atlanto-occipital joint"
+       },
+       "children": [
+        "lig.anterior_atlanto_occipital",
+        "lig.posterior_atlanto_occipital"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.atlanto_axial_median",
+       "label": {
+        "vi": "Khớp đội–trục giữa",
+        "en": "Median atlanto-axial joint"
+       },
+       "children": [
+        "lig.transverse_atlas",
+        "lig.alar",
+        "lig.apical_dens",
+        "lig.tectorial"
+       ]
+      },
+      {
+       "kind": "group",
        "id": "lg_vertebral_bodies",
        "label": {
         "vi": "Các khớp giữa các thân đốt sống",

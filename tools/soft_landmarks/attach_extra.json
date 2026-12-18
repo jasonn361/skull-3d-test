@@ -1048,6 +1048,7 @@
  },
  "lig.nuchal": {
   "attachments": [
+   "occipital_bone",
    "atlas",
    "axis",
    "vertebra_c3",
@@ -1283,6 +1284,82 @@
   "attachments": [
    "sacrum",
    "coccyx"
+  ]
+ },
+ "lig.tmj_capsule": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.tmj_disc": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.lateral_temporomandibular": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.sphenomandibular": {
+  "attachments": [
+   "sphenoid_bone",
+   "mandible"
+  ]
+ },
+ "lig.stylomandibular": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.pterygospinous": {
+  "attachments": [
+   "sphenoid_bone"
+  ]
+ },
+ "lig.stylohyoid": {
+  "attachments": [
+   "temporal_bone",
+   "hyoid_bone"
+  ]
+ },
+ "lig.anterior_atlanto_occipital": {
+  "attachments": [
+   "atlas",
+   "occipital_bone"
+  ]
+ },
+ "lig.posterior_atlanto_occipital": {
+  "attachments": [
+   "atlas",
+   "occipital_bone"
+  ]
+ },
+ "lig.transverse_atlas": {
+  "attachments": [
+   "atlas"
+  ]
+ },
+ "lig.alar": {
+  "attachments": [
+   "axis",
+   "occipital_bone"
+  ]
+ },
+ "lig.apical_dens": {
+  "attachments": [
+   "axis",
+   "occipital_bone"
+  ]
+ },
+ "lig.tectorial": {
+  "attachments": [
+   "axis",
+   "occipital_bone"
   ]
  }
 }

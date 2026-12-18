@@ -66,6 +66,7 @@ b_facts = {f['id']: f for f in read(f'content/{BR}/facts.json')['facts']}
 b_rel = read(f'content/{BR}/relations.json')['relations']
 b_cards = {c['id']: c for c in read(f'content/{BR}/cards.json')['cards']}
 marks = set()
+IDX = read('content/index.json')['entities']
 bone_ids = set()
 for rid in [BR] + getattr(D, 'MORE_BONE_REGIONS', []):
     r = next(x for x in REG['regions'] if x['id'] == rid)
@@ -73,6 +74,7 @@ for rid in [BR] + getattr(D, 'MORE_BONE_REGIONS', []):
     m = read(mp)
     bone_ids |= {p['id'][:-2] if p['id'].endswith(('_r', '_l')) else p['id'] for p in m['parts']}
     lf = m.get('landmarks', {}).get('file') or os.path.join(os.path.dirname(mp), 'landmarks.json')
+    if not os.path.exists(os.path.join(ROOT, lf)): lf = f'models/{rid}/landmarks.json'   # (the skull: models/manifest.json, models/skull/landmarks.json)
     if os.path.exists(os.path.join(ROOT, lf)):
         marks |= {l['id'] for l in read(lf)['landmarks']}
 
@@ -142,7 +144,7 @@ for p in sorted(report['parts'], key=lambda p: (order[key_of(p['id'])[0]], p['id
         info.append({'vi': text['vi'], 'en': text['en'], 'facts_in_text': [fid]})
         if k == 'A':
             for t in (v[3] if len(v) > 3 else []):
-                if t in marks or t in bone_ids:
+                if t in marks or t in bone_ids or any(x.startswith(t + '@') for x in marks) or t in {re.sub(r'_[rl]\.', '.', x, count=1) for x in marks}:
                     relations.append({'id': f'r.l.{key}.{t}', 'type': 'attaches_to', 'a': eid, 'b': t, 'depth': 'core', 'fact': fid})
                 else:
                     problems.append(f'{key}: relation target {t} is not a landmark or bone of {BR}')
@@ -174,6 +176,8 @@ for reg, gs in D.TREE.items():
         jc = b_cards.get(gid)
         if jc:
             gvi, gen = jc['names']['vi'], jc['names']['en']
+        elif gid in IDX and not gvi:
+            gvi, gen = IDX[gid]['vi'], IDX[gid]['en']
         cid = 'lgg.' + gid.split('.', 1)[-1] if gid.startswith('joint.') else gid
         groups_out[gid] = (cid, gvi, gen)
         cards.append({'id': cid, 'type': 'group', 'names': {'vi': cap(gvi), 'vi_alt': [], 'en': cap(gen), 'vi_draft': bool(jc and jc['names'].get('vi_draft'))},
@@ -192,7 +196,7 @@ write(f'models/{MID}/manifest.json', {
     'parts': parts, 'vertex_data': report.get('vertex_data'), 'licence': bman.get('licence'), 'source': report.get('source'),
     'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0}})
 for f, body in (('landmarks.json', {'version': 1, 'section': MID, 'units': 'm', 'frame': 'manifest', 'landmarks': []}),
-                ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read(f'{bdir}/landmark_regions.json').get('palette') if os.path.exists(os.path.join(ROOT, bdir, 'landmark_regions.json')) else read('models/lower_limb/landmark_regions.json')['palette'], 'marks': {}}),
+                ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read(f'models/{BR}/landmark_regions.json').get('palette') if os.path.exists(os.path.join(ROOT, f'models/{BR}/landmark_regions.json')) else read('models/lower_limb/landmark_regions.json')['palette'], 'marks': {}}),
                 ('typical_area_patches.json', {'version': 1, 'section': MID, 'rings': 4, 'segs': 32, 'about': 'none', 'marks': {}})):
     if not os.path.exists(os.path.join(ROOT, f'models/{MID}/{f}')):   # (the landmark tool fills these: keep its work)
         write(f'models/{MID}/{f}', body, True)

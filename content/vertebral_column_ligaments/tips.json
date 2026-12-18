@@ -3,6 +3,36 @@
  "about": "memory tips two sources share (tools/ligaments/data_vertebral_column.py); \"checked\": the sources looked at where none was found",
  "parts": {},
  "checked": {
+  "lig.anterior_atlanto_occipital": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.posterior_atlanto_occipital": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.transverse_atlas": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.alar": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.apical_dens": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.tectorial": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
   "lig.intervertebral_disc_c2_c3": [
    "tma-vertebral-column",
    "kh-joints-ligaments-vertebral-column",

@@ -53,6 +53,10 @@
   {
    "id": "pelvis_ligaments",
    "url": "content/pelvis_ligaments/pack.json"
+  },
+  {
+   "id": "skull_ligaments",
+   "url": "content/skull_ligaments/pack.json"
   }
  ]
 }

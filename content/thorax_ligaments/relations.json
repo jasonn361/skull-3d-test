@@ -4,10 +4,10 @@
  "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
  "relations": [
   {
-   "id": "r.l.radiate_head_of_rib.rib_6_r.head",
+   "id": "r.l.radiate_head_of_rib.rib_6.head",
    "type": "attaches_to",
    "a": "lig.radiate_head_of_rib",
-   "b": "rib_6_r.head",
+   "b": "rib_6.head",
    "depth": "core",
    "fact": "f.l.radiate_head_of_rib.o"
   },
@@ -28,18 +28,18 @@
    "fact": "f.l.radiate_head_of_rib.o"
   },
   {
-   "id": "r.l.intra_articular_costal.rib_6_r.crest_of_head",
+   "id": "r.l.intra_articular_costal.rib_6.crest_of_head",
    "type": "attaches_to",
    "a": "lig.intra_articular_costal",
-   "b": "rib_6_r.crest_of_head",
+   "b": "rib_6.crest_of_head",
    "depth": "core",
    "fact": "f.l.intra_articular_costal.o"
   },
   {
-   "id": "r.l.costotransverse.rib_6_r.neck",
+   "id": "r.l.costotransverse.rib_6.neck",
    "type": "attaches_to",
    "a": "lig.costotransverse",
-   "b": "rib_6_r.neck",
+   "b": "rib_6.neck",
    "depth": "core",
    "fact": "f.l.costotransverse.o"
   },
@@ -60,10 +60,10 @@
    "fact": "f.l.external_intercostal_membrane.o"
   },
   {
-   "id": "r.l.internal_intercostal_membrane.rib_6_r.angle",
+   "id": "r.l.internal_intercostal_membrane.rib_6.angle",
    "type": "attaches_to",
    "a": "lig.internal_intercostal_membrane",
-   "b": "rib_6_r.angle",
+   "b": "rib_6.angle",
    "depth": "core",
    "fact": "f.l.internal_intercostal_membrane.o"
   }
