@@ -153,7 +153,7 @@ export class MuscleMotion {
       P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
     }
     if ( e.contract ) {
-      const { c, t } = e.contract, F = _v1.set( ...c.fixed ), a = ( c.amount ?? 0.2 ) * t;
+      const { c, t } = e.contract, F = _v1.set( ...c.fixed ), a = ( c.amount ?? 0.2 ) * t * this._free( part, R0 ); // (the rim on its bones stays: trunk thread 2026-12-18)
       const d = _v2.copy( P ).sub( F );
       if ( c.radial ) P.copy( F ).addScaledVector( d, 1 - a );
       else {
