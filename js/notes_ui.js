@@ -6,9 +6,9 @@ import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
 import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
-import { SECTIONS, homeOf, holds } from './sections.js';
+import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds } from './sections.js';
 import { fold } from './tree.js';
-import { t, fill, nameOf, getLang } from './i18n.js';
+import { t, fill, nameOf, getLang, addSectionText } from './i18n.js';
 import { notice } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
@@ -39,6 +39,29 @@ const DIAGRAM_NAMES = { vi: 'Hình điền chú thích', en: 'Label diagrams' };
 export function wideDiagram( h ) {
   const g = h && h.bg && h.bg.label && h.bg.label.group;
   return !! ( g && Array.isArray( g.parts ) && g.parts.length > 1 );
+}
+// (2026-12-18) the regions whose parts have notes: every ready region on its own and, right after a region,
+// the regions of its other layers (the leg's muscles: "member" regions with layer_of), which have their own
+// tree and notes but no entry of their own in the region list
+export function noteRegions() {
+  const out = [];
+  for ( const s of SECTIONS.filter( ( x ) => ! x.members ) ) {
+    out.push( s );
+    for ( const r of REGISTRY.regions || [] ) {
+      if ( r.status !== 'member' || ! Array.isArray( r.layer_of ) || r.layer_of[ 0 ] !== s.id || r.members ) continue;
+      let m = null;
+      try { m = sectionFromRegion( r ); } catch ( e ) { m = null; }
+      if ( ! m ) continue;
+      if ( r.label && typeof r.label === 'object' ) addSectionText( m.labelKey, r.label );
+      out.push( m );
+    }
+  }
+  return out;
+}
+// the region list's entry that opens a region's notes: the region itself, else the smallest view holding it
+export function entryFor( sec ) {
+  return SECTIONS.find( ( s ) => s.id === sec )
+    || SECTIONS.filter( ( s ) => ! s.mix && ( s.members || [] ).some( ( m ) => m.id === sec ) ).sort( ( a, b ) => a.members.length - b.members.length )[ 0 ] || null;
 }
 export function notesOrder( trees, list, renames, also = null ) {
   const byPart = new Map();
@@ -78,6 +101,11 @@ export function notesOrder( trees, list, renames, also = null ) {
     const loose = [];
     for ( const p of byPart.values() ) if ( ! p.diagrams && ! placed.has( p.id ) && ! gone.has( p.id ) && p.sec === tree.id ) { placed.add( p.id ); loose.push( p ); }
     if ( loose.length ) groups.push( { names: null, parts: loose } );
+    // (2026-12-18, simpler group notes) a region's group notes come first, in a list of their own
+    const sets = [];
+    for ( const g of groups ) { sets.push( ...g.parts.filter( ( p ) => isGroup( p.id ) ) ); g.parts = g.parts.filter( ( p ) => ! isGroup( p.id ) ); }
+    for ( let i = groups.length - 1; i >= 0; i -- ) if ( ! groups[ i ].parts.length ) groups.splice( i, 1 );
+    if ( sets.length ) groups.unshift( { names: null, sets: true, parts: sets } );
     const dg = byPart.get( DIAGRAMS + tree.id );
     if ( dg ) { placed.add( dg.id ); groups.push( { names: DIAGRAM_NAMES, parts: [ dg ] } ); }
     sections.push( { tree, groups } );
@@ -151,6 +179,21 @@ class NotesFeature {
   }
 
   // ---- what the page asks ----
+  // a group of the Parts list: its page count (0: none yet), or null where it has no notes button
+  // (not a group of this region's notes, or a group of one part with no pages)
+  groupNotes( nodeId ) {
+    if ( ! this.treeData ) { if ( ! this.setsAsked ) { this.setsAsked = true; this.trees().then( () => this.host.refreshTree?.() ).catch( () => {} ); } return null; }
+    const g = this.sets.get( GROUP + nodeId );
+    if ( ! g || ! holds( this.app.section, g.sec ) ) return null;
+    const n = livePages( this.notes, g.id ).length;
+    return g.single && ! n ? null : n;
+  }
+  openGroupNotes( nodeId ) {
+    const info = this.groupInfo( GROUP + nodeId );
+    if ( ! info ) return;
+    const pages = livePages( this.notes, info.id );
+    this.openPageOf( info, pages.length ? { pageId: pages[ 0 ].id } : { bg: 'lined' } );
+  }
   // a part has notes: a typed note that is not empty, or a page that is not deleted (2.9)
   hasNotes( id ) {
     if ( ! this.noted ) {
@@ -189,6 +232,7 @@ class NotesFeature {
     const g = [ ...this.sets.values() ].find( ( x ) => x.card === cardId && holds( this.app.section, x.sec ) );
     if ( ! g || ! panel.isConnected ) return;
     const pages = livePages( this.notes, g.id );
+    if ( g.single && ! pages.length ) return;
     const box = el( 'div', 'group-notes' );
     box.id = 'group-notes';
     box.append( el( 'h3', 'group-notes-title', t( 'group_notes' ) ) );
@@ -200,6 +244,7 @@ class NotesFeature {
       open.addEventListener( 'click', () => { const info = this.groupInfo( g.id ); if ( info ) this.openPageOf( info, { pageId: pages[ 0 ].id } ); } );
       row.append( open );
     }
+    if ( g.single ) { box.append( row ); panel.append( box ); return; }
     const add = button( 'group-notes-new' );
     add.id = 'group-notes-new';
     add.append( icon( 'plus', 20 ), el( 'span', null, t( 'group_notes_new' ) ) );
@@ -454,30 +499,35 @@ class NotesFeature {
     if ( this.box !== b ) return;
     const id = b.part.id, sec = this.app.section;
     const base = id.replace( /_[rl]$/, '' );
-    const groups = [ ...( this.sets ? this.sets.values() : [] ) ].filter( ( g ) => holds( sec, g.sec ) && ( g.parts.includes( id ) || g.parts.includes( base ) ) )
-      .sort( ( x, y ) => x.parts.length - y.parts.length ).slice( 0, 3 );
+    const groups = [ ...( this.sets ? this.sets.values() : [] ) ].filter( ( g ) => holds( sec, g.sec ) && ( g.parts.includes( id ) || g.parts.includes( base ) ) && ( ! g.single || livePages( this.notes, g.id ).length ) )
+      .sort( ( x, y ) => y.parts.length - x.parts.length );
     const key = getLang() + '|' + id + '|' + groups.map( ( g ) => g.id + ':' + livePages( this.notes, g.id ).length ).join( ',' );
     if ( key === this.groupKey ) return;
     this.groupKey = key;
     this.groupLine.replaceChildren();
     this.groupLine.hidden = ! groups.length;
     if ( ! groups.length ) return;
-    this.groupLine.append( el( 'p', 'note-groups-title', t( 'group_notes' ) ) );
-    for ( const g of groups ) {
+    // (2026-12-18, simpler group notes) every group the part is in, biggest first, as one row of chips:
+    // a count where the group has pages, a dashed chip where it has none yet (tap = its first page)
+    this.groupLine.append( el( 'p', 'note-groups-title', t( 'group_in' ) ) );
+    const chips = el( 'div', 'note-group-chips' );
+    groups.forEach( ( g, i ) => {
       const n = livePages( this.notes, g.id ).length;
-      const btn = button( 'note-group-btn' );
+      if ( i ) chips.append( el( 'span', 'note-group-sep', '›' ) );
+      const btn = button( 'note-group-btn' + ( n ? '' : ' empty' ) );
       btn.dataset.group = g.id;
-      const words = el( 'span', 'note-group-words' );
-      words.append( el( 'span', 'note-group-name', nameOf( g.names ) ), el( 'span', 'note-group-n', n ? fill( t( 'notes_page_count' ), { n } ) : t( 'group_notes_new' ) ) );
-      btn.append( icon( n ? 'notes' : 'plus', 20 ), words );
+      btn.setAttribute( 'aria-label', nameOf( g.names ) + ', ' + ( n ? fill( t( 'notes_page_count' ), { n } ) : t( 'group_notes_new' ) ) );
+      btn.append( el( 'span', 'note-group-name', nameOf( g.names ) ) );
+      if ( n ) btn.append( el( 'span', 'note-group-n', String( n ) ) );
       btn.addEventListener( 'click', () => {
         const info = this.groupInfo( g.id );
         if ( ! info ) return;
         const pages = livePages( this.notes, g.id );
         this.openPageOf( info, pages.length ? { pageId: pages[ 0 ].id } : { bg: 'lined' } );
       } );
-      this.groupLine.append( btn );
-    }
+      chips.append( btn );
+    } );
+    this.groupLine.append( chips, el( 'p', 'note-groups-hint', t( 'group_in_hint' ) ) );
   }
   fillPages() {
     this.fillGroups();
@@ -838,7 +888,7 @@ class NotesFeature {
           this.host.refreshTree?.();
           // a page of another region left: that region opens at the page's part (the Notes tab)
           if ( o.away ) {
-            const entry = SECTIONS.find( ( s ) => s.id === part.sec );
+            const entry = entryFor( part.sec );
             if ( entry && this.app.switchSection ) { this.app.switchSection( entry, part.id, { tab: 'notes' } ); return; }
           }
           if ( this.pendingShow ) { const id = this.pendingShow; this.pendingShow = null; if ( id === part.id ) this.showPart( id ); }
@@ -905,7 +955,7 @@ class NotesFeature {
       return this.openPageOf( { id: tg.part, name: tg.name, sec: tg.sec }, { pageId: tg.page, startView: extra.startView, carry: extra.carry, away: true } );
     }
     if ( ! holds( this.app.section, tg.sec ) ) {
-      const entry = SECTIONS.find( ( s ) => s.id === tg.sec );
+      const entry = entryFor( tg.sec );
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
       return null;
     }
@@ -992,11 +1042,13 @@ class NotesFeature {
     const out = [];
     this.sets = new Map();
     // (a region made of other regions has no notes of its own: its members' are theirs)
-    for ( const section of SECTIONS.filter( ( s ) => ! s.members ) ) {
+    for ( const section of noteRegions() ) {
       let data = null;
       try {
         if ( section.treeUrl ) { const r = await fetch( section.treeUrl, { cache: 'no-cache' } ); if ( r.ok ) data = await r.json(); }
       } catch ( e ) { data = null; }
+      // (a layer's region has no name in the region list: its tree's name heads its notes)
+      if ( data && data.label && typeof data.label === 'object' && t( section.labelKey ) === section.labelKey ) addSectionText( section.labelKey, data.label );
       const groups = [];
       // a tree names a paired part once ("femur"); the model's ids carry the side ("femur_r")
       const add = ( id, into ) => into.push( id, id + '_r', id + '_l' );
@@ -1014,7 +1066,11 @@ class NotesFeature {
         if ( set ) {
           const parts = into.slice( at + 1 ).filter( ( id ) => ! id.startsWith( GROUP ) );
           const label = node.label || node.names;
-          if ( parts.length > 1 ) this.sets.set( set, { id: set, names: label && typeof label === 'object' ? label : { vi: node.id, en: node.id }, parts, sec: section.id, card: node.card || null } );
+          // (2026-12-18, his rule) group notes only for a real group, two parts or more (a part and its
+          // other side are one part); a group of one part keeps the notes it already has (shown, opened,
+          // never offered new)
+          const single = new Set( parts.map( ( p ) => p.replace( /_[rl]$/, '' ) ) ).size < 2;
+          if ( parts.length > 1 ) this.sets.set( set, { id: set, names: label && typeof label === 'object' ? label : { vi: node.id, en: node.id }, parts, sec: section.id, card: node.card || null, single } );
           else into.splice( at, 1 );
         }
       };
@@ -1123,11 +1179,14 @@ class NotesFeature {
     for ( const { tree: tr, groups } of sections ) {
       const here = holds( this.app.section, tr.id );
       const rows = [];
-      for ( const g of groups ) {
+      groups.forEach( ( g, i ) => {
+        // (2026-12-18) the region's group notes first under their own heading, then the parts' notes
+        if ( g.sets ) rows.push( el( 'h4', 'my-notes-kind', t( 'my_notes_sets' ) ) );
+        else if ( i === 1 && groups[ 0 ].sets ) rows.push( el( 'h4', 'my-notes-kind', t( 'my_notes_parts' ) ) );
         // (a part with notes whose tree could not be read stays under its own section, with no heading)
         if ( g.names ) rows.push( el( 'h4', 'my-notes-group', nameOf( g.names ) ) );
         for ( const p of g.parts ) rows.push( this.myRow( p, tr, here ) );
-      }
+      } );
       if ( ! rows.length ) continue;
       const sec = el( 'section', 'my-notes-sec' );
       sec.append( el( 'h3', 'my-notes-section', t( tr.labelKey ) ), ...rows );
@@ -1169,11 +1228,12 @@ class NotesFeature {
     for ( const sec of m.body.querySelectorAll( '.my-notes-sec' ) ) {
       let head = null, seen = false;
       for ( const c of sec.children ) {
+        if ( c.classList.contains( 'my-notes-kind' ) ) { c.hidden = !! q; continue; }
         if ( c.classList.contains( 'my-notes-group' ) ) { if ( head ) head.hidden = ! seen; head = c; seen = false; }
         else if ( ! c.classList.contains( 'my-notes-section' ) && ! c.hidden ) seen = true;
       }
       if ( head ) head.hidden = ! seen;
-      sec.hidden = ! [ ...sec.children ].some( ( c ) => ! c.hidden && ! c.classList.contains( 'my-notes-section' ) && ! c.classList.contains( 'my-notes-group' ) );
+      sec.hidden = ! [ ...sec.children ].some( ( c ) => ! c.hidden && ! c.classList.contains( 'my-notes-section' ) && ! c.classList.contains( 'my-notes-group' ) && ! c.classList.contains( 'my-notes-kind' ) );
     }
     let none = m.body.querySelector( '.my-notes-none' );
     if ( q && ! any ) { if ( ! none ) { none = el( 'p', 'my-notes-empty my-notes-none' ); m.body.append( none ); } none.textContent = t( 'my_notes_no_match' ); }
@@ -1206,6 +1266,12 @@ class NotesFeature {
     row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text, ...p.pages.map( ( h ) => h.title ), ...p.pages.map( ( h ) => words[ h.id ] ) ].filter( Boolean ).join( ' ' ) );
     const top = el( 'span', 'my-notes-top' );
     top.append( el( 'span', 'my-notes-name', nameOf( names ) ) );
+    const set = isGroup( p.id ) && this.sets?.get( p.id );
+    if ( set ) {
+      const n = new Set( set.parts.map( ( x ) => x.replace( /_[rl]$/, '' ) ) ).size;
+      const muscle = ( REGISTRY.regions?.find( ( r ) => r.id === set.sec )?.layers || [] )[ 0 ] === 'muscle';
+      top.append( el( 'span', 'my-notes-badge', fill( t( muscle ? 'my_notes_set_layer' : 'my_notes_set' ), { n } ) ) );
+    }
     if ( p.pages.length ) top.append( el( 'span', 'my-notes-pages', fill( t( 'my_notes_pages' ), { n: p.pages.length } ) ) );
     const main = el( 'span', 'my-notes-main' );
     main.append( top );

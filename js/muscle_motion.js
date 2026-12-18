@@ -7,7 +7,9 @@
 // Data: content/<pack>/motions.json (tools/muscles/build_motions.py):
 //   joints:   { id: { pivot: [x,y,z], axis, along (towards the moving side), band, order (0: furthest out) } }
 //   motions:  { id: { joint, axis, from, to (degrees about the axis: the muscle at rest length, fully
-//               shortened), moving: [bones that turn whole], opposite: motion id, name: { vi, en } } }
+//               shortened), moving: [bones that turn whole; else the joint's own list], opposite: motion id,
+//               pivot (its own, else the joint's), slide: [x,y,z] (no turn: from/to are shares of this way),
+//               name: { vi, en } } }
 //   muscles:  { muscle part id: [ motion ids ] }
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
 import * as THREE from 'three';
@@ -15,12 +17,11 @@ import * as THREE from 'three';
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
 // (2026-12-18, the person: contracting and stretching must be obvious) shortening: a strong red; stretched:
 // amber (not blue: blue is the selection's outline). The colour grows with the action, from the muscle's own red
-// at rest, and arrows at each end of an affected muscle point in (it shortens) or out (it is stretched).
+// at rest. (Arrows on the muscles were removed at the person's ask, 2026-12-18.)
 export const SHORT_COLOUR = '#D4231B', LONG_COLOUR = '#F0A92E';
 const REST_COLOUR = '#C9675C';
-const THICKEN = 0.3, THIN = 0.16; // at the full action, a share of each point's distance from the muscle's long axis
+const THICKEN = 0.75, THIN = 0.4; // (person 2026-12-18: exaggerated, so it is plain to see) at the full action, a share of each point's distance from the muscle's long axis
 const mixHex = ( a, b, k ) => '#' + new THREE.Color( a ).lerp( new THREE.Color( b ), k ).getHexString();
-const ARROW_GEO = new THREE.ConeGeometry( 0.5, 1, 14 ).translate( 0, 0.5, 0 ); // a unit cone, tip at +Y
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
 export class MuscleMotion {
@@ -61,8 +62,12 @@ export class MuscleMotion {
 
   _turn( m, t ) {
     const j = this.data.joints[ m.joint ];
-    const p = new THREE.Vector3( ...j.pivot ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
-    const deg = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    // (a motion may turn about its own point: the jaw opens about the line through its two foramina)
+    const p = new THREE.Vector3( ...( m.pivot || j.pivot ) ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
+    const at = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    // a slide (the jaw pushed forward): no turn, the share `at` (0..1) of the way m.slide
+    if ( m.slide ) return new THREE.Matrix4().makeTranslation( m.slide[ 0 ] * at, m.slide[ 1 ] * at, m.slide[ 2 ] * at );
+    const deg = at;
     const R = new THREE.Matrix4().makeRotationAxis( axis, THREE.MathUtils.degToRad( deg ) );
     return new THREE.Matrix4().makeTranslation( p.x, p.y, p.z ).multiply( R ).multiply( new THREE.Matrix4().makeTranslation( - p.x, - p.y, - p.z ) );
   }
@@ -87,7 +92,7 @@ export class MuscleMotion {
       const j = this.data.joints[ m.joint ];
       const M = this._turn( m, t );
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
-      for ( const id of m.moving || [] ) if ( this.v.parts.has( id ) ) whole( id );
+      for ( const id of m.moving || j.moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
       for ( const [ id, part ] of this.v.parts ) {
         if ( part.def.layer !== 'muscle' ) continue;
         const { lo, hi } = this._span( part, j );
@@ -121,7 +126,7 @@ export class MuscleMotion {
       const tmp = _v1.copy( R0 ).sub( ax.c );
       const along = tmp.dot( ax.d );
       const u = Math.min( 1, Math.abs( along / ax.half ) );
-      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 2;
+      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 1.5; // (the ends stay on their bones)
       P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
     }
     for ( const { j, M, band } of e.bends ) {
@@ -164,7 +169,6 @@ export class MuscleMotion {
       for ( const id of this.shortening ) tints.set( id, mixHex( REST_COLOUR, SHORT_COLOUR, 0.35 + 0.65 * k ) );
       for ( const id of this.stretched ) tints.set( id, mixHex( REST_COLOUR, LONG_COLOUR, 0.35 + 0.65 * k ) );
     }
-    this._arrows();
     if ( tints.size || this._tinted ) v.setTints?.( tints.size ? tints : null );
     this._tinted = tints.size > 0;
     const only = this.only ? this.affected : null;
@@ -175,79 +179,6 @@ export class MuscleMotion {
       v.applyVisibility?.();
     }
     v.requestRender?.( true );
-  }
-
-  // the two ends of a muscle at rest (the mean of its points furthest along its long axis), cached
-  _ends( id, part ) {
-    if ( part._motionEnds ) return part._motionEnds;
-    const ax = this._axis( part ), s = this.saved.get( id );
-    const arr = s ? s.pos : part.mesh.geometry.getAttribute( 'position' ).array;
-    const proj = [];
-    for ( let i = 0; i < arr.length; i += 3 ) proj.push( ( arr[ i ] - ax.c.x ) * ax.d.x + ( arr[ i + 1 ] - ax.c.y ) * ax.d.y + ( arr[ i + 2 ] - ax.c.z ) * ax.d.z );
-    const sorted = [ ...proj ].sort( ( a, b ) => a - b ), n = sorted.length, q = Math.max( 1, Math.floor( n * 0.03 ) );
-    const lo = sorted[ q ], hi = sorted[ n - 1 - q ];
-    const a = new THREE.Vector3(), b = new THREE.Vector3(); let na = 0, nb = 0;
-    for ( let i = 0; i < proj.length; i ++ ) {
-      if ( proj[ i ] <= lo ) { a.x += arr[ i * 3 ]; a.y += arr[ i * 3 + 1 ]; a.z += arr[ i * 3 + 2 ]; na ++; }
-      else if ( proj[ i ] >= hi ) { b.x += arr[ i * 3 ]; b.y += arr[ i * 3 + 1 ]; b.z += arr[ i * 3 + 2 ]; nb ++; }
-    }
-    return ( part._motionEnds = [ a.divideScalar( Math.max( 1, na ) ), b.divideScalar( Math.max( 1, nb ) ) ] );
-  }
-
-  // arrows at both ends of each affected muscle, along it: pointing in while it shortens, out while it is
-  // stretched (the acting muscles and the two longest stretched ones); they grow in with the action and move with the parts (drawn over everything)
-  _arrows() {
-    const v = this.v;
-    const want = this.highlight && this.t > 0.02;
-    if ( ! this._arrowGroup ) {
-      if ( ! want ) return;
-      this._arrowGroup = new THREE.Group();
-      this._arrowGroup.renderOrder = 999;
-      v.root.add( this._arrowGroup );
-      this._arrowMats = {
-        in: new THREE.MeshBasicMaterial( { color: SHORT_COLOUR, depthTest: false, transparent: true } ),
-        out: new THREE.MeshBasicMaterial( { color: LONG_COLOUR, depthTest: false, transparent: true } ),
-      };
-      this._arrowMeshes = new Map();
-    }
-    this._arrowGroup.visible = want;
-    if ( ! want ) { v.requestRender?.( true ); return; }
-    const a = smooth( 0.02, 0.3, this.t );
-    this._arrowMats.in.opacity = this._arrowMats.out.opacity = 0.95 * a;
-    const P = new THREE.Vector3(), Q = new THREE.Vector3(), dir = new THREE.Vector3(), up = new THREE.Vector3( 0, 1, 0 );
-    const only = this.only ? this.affected : null;
-    // (arrows on every affected muscle crowd the joint: the muscles that act, and the two longest stretched)
-    if ( ! this._arrowIds ) {
-      const len = ( id ) => { const b = v.parts.get( id )?.def.bbox; return b ? Math.max( ...[ 0, 1, 2 ].map( ( i ) => b.max[ i ] - b.min[ i ] ) ) : 0; };
-      this._arrowIds = { in: [ ...this.acting ].filter( ( id ) => this.shortening.has( id ) ),
-        out: [ ...this.stretched ].sort( ( x, y ) => len( y ) - len( x ) ).slice( 0, 2 ) };
-    }
-    for ( const [ ids, kind ] of [ [ this._arrowIds.in, 'in' ], [ this._arrowIds.out, 'out' ] ] ) {
-      for ( const id of ids ) {
-        const part = v.parts.get( id );
-        if ( ! part?.mesh ) continue;
-        let pair = this._arrowMeshes.get( id );
-        if ( ! pair ) {
-          pair = [ 0, 1 ].map( () => { const m = new THREE.Mesh( ARROW_GEO, this._arrowMats[ kind ] ); m.renderOrder = 999; m.raycast = () => {}; this._arrowGroup.add( m ); return m; } );
-          this._arrowMeshes.set( id, pair );
-        }
-        const e = this.plan.get( id ) || { M: null, bends: [], k: 0 };
-        const ends = this._ends( id, part ).map( ( r ) => { const out = new THREE.Vector3(); this._bendPoint( part, { ...e, k: 0 }, r, out ); if ( e.M ) out.applyMatrix4( e.M ); return out; } );
-        const len = ends[ 0 ].distanceTo( ends[ 1 ] );
-        const size = Math.min( 0.04, Math.max( 0.02, len * 0.14 ) ) * ( 0.6 + 0.4 * a );
-        const hidden = part.hidden || ( only && ! only.has( id ) ) || ! part.mesh.visible;
-        for ( let i = 0; i < 2; i ++ ) {
-          const m = pair[ i ];
-          P.copy( ends[ i ] ); Q.copy( ends[ 1 - i ] );
-          dir.copy( Q ).sub( P ).normalize();
-          // in: from just outside the end towards the middle; out: from just inside the end, away from it
-          if ( kind === 'in' ) { m.position.copy( P ).addScaledVector( dir, - size * 1.1 ); m.quaternion.setFromUnitVectors( up, dir ); }
-          else { m.position.copy( P ).addScaledVector( dir, size * 0.1 ); m.quaternion.setFromUnitVectors( up, dir.clone().negate() ); }
-          m.scale.set( size * 0.8, size, size * 0.8 );
-          m.visible = ! hidden;
-        }
-      }
-    }
   }
 
   _bendMesh( id, part, e ) {
@@ -348,11 +279,6 @@ export class MuscleMotion {
   }
 
   stop() {
-    if ( this._arrowGroup ) {
-      this._arrowGroup.removeFromParent();
-      for ( const m of Object.values( this._arrowMats ) ) m.dispose();
-      this._arrowGroup = null; this._arrowMeshes = null;
-    }
     for ( const id of this.plan.keys() ) this._reset( id );
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
