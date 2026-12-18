@@ -116,6 +116,35 @@
    "neighbours": []
   },
   {
+   "id": "f.trapezius.blood",
+   "about": "muscle.trapezius",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch ngang cổ.",
+    "en": "Blood supply: the transverse cervical artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.latissimus_dorsi.origin",
    "about": "muscle.latissimus_dorsi",
    "kind": "attachment",
@@ -224,6 +253,35 @@
     },
     {
      "ref": "wp-latissimus-dorsi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.latissimus_dorsi.blood",
+   "about": "muscle.latissimus_dorsi",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ lưng rộng",
+    "en": "latissimus dorsi"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch ngực lưng.",
+    "en": "Blood supply: the thoracodorsal artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
     }
    ],
    "neighbours": []
@@ -340,6 +398,32 @@
    "neighbours": []
   },
   {
+   "id": "f.rhomboid_major.blood",
+   "about": "muscle.rhomboid_major",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ trám lớn",
+    "en": "rhomboid major"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch vai sau.",
+    "en": "Blood supply: the dorsal scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.rhomboid_minor.origin",
    "about": "muscle.rhomboid_minor",
    "kind": "attachment",
@@ -444,6 +528,32 @@
     },
     {
      "ref": "wp-rhomboid-minor-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_minor.blood",
+   "about": "muscle.rhomboid_minor",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ trám bé",
+    "en": "rhomboid minor"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch vai sau.",
+    "en": "Blood supply: the dorsal scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
     }
    ],
    "neighbours": []
@@ -556,6 +666,35 @@
     },
     {
      "ref": "wp-levator-scapulae-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_scapulae.blood",
+   "about": "muscle.levator_scapulae",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch vai sau.",
+    "en": "Blood supply: the dorsal scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "physiopedia-levator-scapulae"
+    },
+    {
+     "ref": "luc-back-muscles"
     }
    ],
    "neighbours": []
@@ -675,6 +814,32 @@
    "neighbours": []
   },
   {
+   "id": "f.serratus_posterior_superior.blood",
+   "about": "muscle.serratus_posterior_superior",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn sau.",
+    "en": "Blood supply: the posterior intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.serratus_posterior_inferior.origin",
    "about": "muscle.serratus_posterior_inferior",
    "kind": "attachment",
@@ -789,6 +954,32 @@
    "neighbours": []
   },
   {
+   "id": "f.serratus_posterior_inferior.blood",
+   "about": "muscle.serratus_posterior_inferior",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn sau, cùng các nhánh lân cận.",
+    "en": "Blood supply: the posterior intercostal arteries, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.splenius_capitis.origin",
    "about": "muscle.splenius_capitis",
    "kind": "attachment",
@@ -896,6 +1087,32 @@
     },
     {
      "ref": "wp-splenius-capitis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_capitis.blood",
+   "about": "muscle.splenius_capitis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch cổ sâu, cùng các nhánh lân cận.",
+    "en": "Blood supply: branches of the deep cervical artery, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
     }
    ],
    "neighbours": []
@@ -1014,6 +1231,32 @@
    "neighbours": []
   },
   {
+   "id": "f.splenius_cervicis.blood",
+   "about": "muscle.splenius_cervicis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch cổ sâu, cùng các nhánh lân cận.",
+    "en": "Blood supply: branches of the deep cervical artery, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.iliocostalis.origin",
    "about": "muscle.iliocostalis",
    "kind": "attachment",
@@ -1121,6 +1364,35 @@
     },
     {
      "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.blood",
+   "about": "muscle.iliocostalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
     }
    ],
    "neighbours": []
@@ -1237,6 +1509,35 @@
    "neighbours": []
   },
   {
+   "id": "f.longissimus.blood",
+   "about": "muscle.longissimus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.spinalis.origin",
    "about": "muscle.spinalis",
    "kind": "attachment",
@@ -1342,6 +1643,35 @@
     },
     {
      "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.blood",
+   "about": "muscle.spinalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
     }
    ],
    "neighbours": []
@@ -1469,6 +1799,35 @@
    "neighbours": []
   },
   {
+   "id": "f.semispinalis.blood",
+   "about": "muscle.semispinalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.multifidus.origin",
    "about": "muscle.multifidus",
    "kind": "attachment",
@@ -1576,6 +1935,35 @@
     },
     {
      "ref": "wp-multifidus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.blood",
+   "about": "muscle.multifidus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
     }
    ],
    "neighbours": []
@@ -1690,27 +2078,118 @@
    "neighbours": []
   },
   {
-   "id": "f.interspinales.course",
+   "id": "f.rotatores.blood",
+   "about": "muscle.rotatores",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.origin",
    "about": "muscle.interspinales",
    "kind": "attachment",
-   "relation": "course",
+   "relation": "origin",
    "object": {
     "vi": "các cơ gian gai",
     "en": "interspinales"
    },
    "bones": [
-    "vertebra_c4.spinous_process",
     "vertebra_l3.spinous_process"
    ],
    "text": {
-    "vi": "Đi giữa mỏm gai hai đốt sống kề nhau.",
-    "en": "Run between the spinous processes of neighbouring vertebrae."
+    "vi": "Nguyên ủy: mỏm gai một đốt sống.",
+    "en": "Origin: the spinous process of one vertebra."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-back-intrinsic"
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.insertion",
+   "about": "muscle.interspinales",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [
+    "vertebra_l2.spinous_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống ngay trên.",
+    "en": "Insertion: the spinous process of the vertebra just above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.nerve",
+   "about": "muscle.interspinales",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
     },
     {
      "ref": "wp-interspinales"
@@ -1745,27 +2224,118 @@
    "neighbours": []
   },
   {
-   "id": "f.intertransversarii.course",
+   "id": "f.interspinales.blood",
+   "about": "muscle.interspinales",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.origin",
    "about": "muscle.intertransversarii",
    "kind": "attachment",
-   "relation": "course",
+   "relation": "origin",
    "object": {
     "vi": "các cơ gian ngang",
     "en": "intertransversarii"
    },
    "bones": [
-    "vertebra_l2.transverse_process",
     "vertebra_l3.transverse_process"
    ],
    "text": {
-    "vi": "Đi giữa mỏm ngang hai đốt sống thắt lưng kề nhau.",
-    "en": "Run between the transverse processes of neighbouring lumbar vertebrae."
+    "vi": "Nguyên ủy: mỏm ngang một đốt sống.",
+    "en": "Origin: the transverse process of one vertebra."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-back-intrinsic"
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.insertion",
+   "about": "muscle.intertransversarii",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [
+    "vertebra_l2.transverse_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt sống ngay trên.",
+    "en": "Insertion: the transverse process of the vertebra just above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.nerve",
+   "about": "muscle.intertransversarii",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các nhánh của thần kinh sống.",
+    "en": "Rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
     },
     {
      "ref": "wp-intertransversarii"
@@ -1798,6 +2368,35 @@
     },
     {
      "ref": "wp-intertransversarii"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.blood",
+   "about": "muscle.intertransversarii",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
     }
    ],
    "neighbours": []
@@ -1888,21 +2487,75 @@
    "neighbours": []
   },
   {
-   "id": "f.external_intercostals.course",
+   "id": "f.levatores_costarum.nerve",
+   "about": "muscle.levatores_costarum",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống cùng đoạn.",
+    "en": "Posterior rami of the spinal nerves at the same levels."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-levatores-costarum"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levatores_costarum.blood",
+   "about": "muscle.levatores_costarum",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn sau.",
+    "en": "Blood supply: the posterior intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_intercostals.origin",
    "about": "muscle.external_intercostals",
    "kind": "attachment",
-   "relation": "course",
+   "relation": "origin",
    "object": {
     "vi": "các cơ gian sườn ngoài",
     "en": "external intercostal muscles"
    },
    "bones": [
-    "rib_5_r",
-    "rib_6_r"
+    "rib_5_r"
    ],
    "text": {
-    "vi": "Đi từ bờ dưới một xương sườn tới bờ trên xương sườn ngay dưới.",
-    "en": "Run from the lower border of one rib to the upper border of the rib below."
+    "vi": "Nguyên ủy: bờ dưới một xương sườn.",
+    "en": "Origin: the lower border of a rib."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1912,6 +2565,46 @@
     },
     {
      "ref": "wp-external-intercostal"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_intercostals.insertion",
+   "about": "muscle.external_intercostals",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "bones": [
+    "rib_6_r"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trên xương sườn ngay dưới.",
+    "en": "Insertion: the upper border of the rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-external-intercostal"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
     }
    ],
    "neighbours": []
@@ -1972,6 +2665,97 @@
    "neighbours": []
   },
   {
+   "id": "f.external_intercostals.blood",
+   "about": "muscle.external_intercostals",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-external-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.origin",
+   "about": "muscle.internal_intercostals",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [
+    "rib_5_r.costal_groove"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: rãnh sườn của một xương sườn.",
+    "en": "Origin: the costal groove of a rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.insertion",
+   "about": "muscle.internal_intercostals",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [
+    "rib_6_r"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trên xương sườn ngay dưới.",
+    "en": "Insertion: the upper border of the rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.internal_intercostals.course",
    "about": "muscle.internal_intercostals",
    "kind": "attachment",
@@ -1980,13 +2764,10 @@
     "vi": "các cơ gian sườn trong",
     "en": "internal intercostal muscles"
    },
-   "bones": [
-    "rib_5_r.costal_groove",
-    "rib_6_r"
-   ],
+   "bones": [],
    "text": {
-    "vi": "Nối hai xương sườn kề nhau, dưới các cơ gian sườn ngoài.",
-    "en": "Join neighbouring ribs, deep to the external intercostals."
+    "vi": "Nằm dưới các cơ gian sườn ngoài, thớ cơ chạy chéo ngược chiều.",
+    "en": "Deep to the external intercostals, with fibres running the opposite way."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2053,6 +2834,94 @@
    "neighbours": []
   },
   {
+   "id": "f.internal_intercostals.blood",
+   "about": "muscle.internal_intercostals",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.origin",
+   "about": "muscle.innermost_intercostals",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [
+    "rib_5_r.costal_groove"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: rãnh sườn của một xương sườn.",
+    "en": "Origin: the costal groove of a rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.insertion",
+   "about": "muscle.innermost_intercostals",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [
+    "rib_6_r"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trên xương sườn ngay dưới.",
+    "en": "Insertion: the upper border of the rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-innermost-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.innermost_intercostals.course",
    "about": "muscle.innermost_intercostals",
    "kind": "attachment",
@@ -2061,13 +2930,10 @@
     "vi": "các cơ gian sườn trong cùng",
     "en": "innermost intercostal muscles"
    },
-   "bones": [
-    "rib_5_r.costal_groove",
-    "rib_6_r"
-   ],
+   "bones": [],
    "text": {
-    "vi": "Đi từ xương sườn trên tới bờ trên xương sườn ngay dưới, ở lớp trong cùng.",
-    "en": "Run from one rib to the upper border of the rib below, in the deepest layer."
+    "vi": "Lớp trong cùng của thành ngực, sâu hơn bó mạch thần kinh gian sườn.",
+    "en": "The deepest layer of the chest wall, deep to the intercostal nerves and vessels."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -2129,6 +2995,35 @@
     },
     {
      "ref": "wp-innermost-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.blood",
+   "about": "muscle.innermost_intercostals",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-innermost-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
     }
    ],
    "neighbours": []
@@ -2244,6 +3139,32 @@
    "neighbours": []
   },
   {
+   "id": "f.transversus_thoracis.blood",
+   "about": "muscle.transversus_thoracis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang ngực",
+    "en": "transversus thoracis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch ngực trong.",
+    "en": "Blood supply: the internal thoracic artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-transversus-thoracis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.diaphragm.origin",
    "about": "muscle.diaphragm",
    "kind": "attachment",
@@ -2350,6 +3271,35 @@
     },
     {
      "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.blood",
+   "about": "muscle.diaphragm",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch hoành trên, động mạch hoành dưới và động mạch cơ hoành.",
+    "en": "Blood supply: the superior and inferior phrenic arteries and the musculophrenic artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-diaphragm"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
     }
    ],
    "neighbours": []
@@ -2470,6 +3420,35 @@
    "neighbours": []
   },
   {
+   "id": "f.rectus_abdominis.blood",
+   "about": "muscle.rectus_abdominis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thẳng bụng",
+    "en": "rectus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch thượng vị trên và động mạch thượng vị dưới.",
+    "en": "Blood supply: the superior and inferior epigastric arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-rectus-abdominis"
+    },
+    {
+     "ref": "physiopedia-rectus-abdominis"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.pyramidalis.origin",
    "about": "muscle.pyramidalis",
    "kind": "attachment",
@@ -2571,6 +3550,32 @@
     },
     {
      "ref": "wp-pyramidalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pyramidalis.blood",
+   "about": "muscle.pyramidalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ tháp",
+    "en": "pyramidalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch thượng vị dưới.",
+    "en": "Blood supply: the inferior epigastric artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-pyramidalis"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
     }
    ],
    "neighbours": []
@@ -2683,6 +3688,32 @@
     },
     {
      "ref": "wp-external-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_oblique.blood",
+   "about": "muscle.external_oblique",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "sp-abdominal-wall"
     }
    ],
    "neighbours": []
@@ -2829,6 +3860,32 @@
    "neighbours": []
   },
   {
+   "id": "f.internal_oblique.blood",
+   "about": "muscle.internal_oblique",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ chéo bụng trong",
+    "en": "internal oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "sp-abdominal-wall"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.transversus_abdominis.origin",
    "about": "muscle.transversus_abdominis",
    "kind": "attachment",
@@ -2935,6 +3992,35 @@
     },
     {
      "ref": "wp-transversus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_abdominis.blood",
+   "about": "muscle.transversus_abdominis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang bụng",
+    "en": "transversus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "sp-abdominal-wall"
+    },
+    {
+     "ref": "physiopedia-transversus-abdominis"
     }
    ],
    "neighbours": []
@@ -3084,6 +4170,32 @@
    "neighbours": []
   },
   {
+   "id": "f.quadratus_lumborum.blood",
+   "about": "muscle.quadratus_lumborum",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ vuông thắt lưng",
+    "en": "quadratus lumborum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch thắt lưng, cùng các nhánh lân cận.",
+    "en": "Blood supply: the lumbar arteries, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-quadratus-lumborum"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.levator_ani.origin",
    "about": "muscle.levator_ani",
    "kind": "attachment",
@@ -3188,6 +4300,32 @@
     },
     {
      "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.blood",
+   "about": "muscle.levator_ani",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch mông dưới và động mạch thẹn trong.",
+    "en": "Blood supply: branches of the inferior gluteal and internal pudendal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "sp-levator-ani"
     }
    ],
    "neighbours": []
@@ -3302,10 +4440,36 @@
    "neighbours": []
   },
   {
-   "id": "f.external_anal_sphincter.course",
+   "id": "f.coccygeus.blood",
+   "about": "muscle.coccygeus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ cụt",
+    "en": "coccygeus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch mông dưới, cùng các nhánh lân cận.",
+    "en": "Blood supply: branches of the inferior gluteal artery, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "kh-coccygeus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.origin",
    "about": "muscle.external_anal_sphincter",
    "kind": "attachment",
-   "relation": "course",
+   "relation": "origin",
    "object": {
     "vi": "cơ thắt ngoài hậu môn",
     "en": "external anal sphincter"
@@ -3314,8 +4478,66 @@
     "coccyx"
    ],
    "text": {
-    "vi": "Vòng cơ quanh ống hậu môn, từ dây chằng hậu môn cụt (bám vào đỉnh xương cụt) ra trước tới thể đáy chậu.",
-    "en": "A ring of muscle around the anal canal, from the anococcygeal ligament (attached to the tip of the coccyx) forward to the perineal body."
+    "vi": "Nguyên ủy: đỉnh xương cụt và dây chằng hậu môn cụt.",
+    "en": "Origin: the tip of the coccyx and the anococcygeal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-external-anal-sphincter"
+    },
+    {
+     "ref": "wp-external-anal-sphincter"
+    },
+    {
+     "ref": "luc-pelvis-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.insertion",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: thể đáy chậu.",
+    "en": "Insertion: the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-external-anal-sphincter"
+    },
+    {
+     "ref": "wp-external-anal-sphincter"
+    },
+    {
+     "ref": "luc-pelvis-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.course",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Vòng cơ quanh ống hậu môn.",
+    "en": "A ring of muscle around the anal canal."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3377,6 +4599,32 @@
     },
     {
      "ref": "wp-external-anal-sphincter"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.blood",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch trực tràng dưới.",
+    "en": "Blood supply: the inferior rectal artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-inferior-rectal-artery"
     }
    ],
    "neighbours": []
@@ -3492,6 +4740,61 @@
    "neighbours": []
   },
   {
+   "id": "f.subcostales.nerve",
+   "about": "muscle.subcostales",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "elsevier-subcostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.blood",
+   "about": "muscle.subcostales",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "elsevier-subcostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.rectus_sheath.course",
    "about": "muscle.rectus_sheath",
    "kind": "attachment",
@@ -3547,18 +4850,18 @@
    "neighbours": []
   },
   {
-   "id": "f.cremaster.course",
+   "id": "f.cremaster.insertion",
    "about": "muscle.cremaster",
    "kind": "attachment",
-   "relation": "course",
+   "relation": "insertion",
    "object": {
     "vi": "cơ bìu",
     "en": "cremaster"
    },
    "bones": [],
    "text": {
-    "vi": "Các quai cơ bao quanh thừng tinh, đi xuống tới tinh hoàn.",
-    "en": "Loops of muscle around the spermatic cord, down to the testis."
+    "vi": "Bám tận: các quai cơ bao quanh thừng tinh, xuống tới tinh hoàn (lớp bao tinh hoàn).",
+    "en": "Insertion: loops around the spermatic cord, down to the testis (tunica vaginalis)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -3567,7 +4870,7 @@
      "ref": "wp-cremaster"
     },
     {
-     "ref": "radiopaedia-cremaster"
+     "ref": "uams-abdomen-muscles"
     }
    ],
    "neighbours": []
@@ -3620,6 +4923,35 @@
     },
     {
      "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.blood",
+   "about": "muscle.cremaster",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch cơ bìu (nhánh của động mạch thượng vị dưới).",
+    "en": "Blood supply: the cremasteric artery (a branch of the inferior epigastric artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "luc-pelvis-muscles"
     }
    ],
    "neighbours": []
@@ -3724,6 +5056,35 @@
     },
     {
      "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.blood",
+   "about": "muscle.bulbospongiosus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-bulbospongiosus"
+    },
+    {
+     "ref": "wp-perineal-artery"
     }
    ],
    "neighbours": []
@@ -3836,6 +5197,35 @@
    "neighbours": []
   },
   {
+   "id": "f.ischiocavernosus.blood",
+   "about": "muscle.ischiocavernosus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-ischiocavernosus"
+    },
+    {
+     "ref": "wp-perineal-artery"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.superficial_transverse_perineal.origin",
    "about": "muscle.superficial_transverse_perineal",
    "kind": "attachment",
@@ -3890,6 +5280,32 @@
    "neighbours": []
   },
   {
+   "id": "f.superficial_transverse_perineal.action",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Giữ vững thể đáy chậu.",
+    "en": "Stabilises the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "elsevier-superficial-transverse-perineal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.superficial_transverse_perineal.nerve",
    "about": "muscle.superficial_transverse_perineal",
    "kind": "innervation",
@@ -3911,6 +5327,35 @@
     },
     {
      "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.blood",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-perineal-artery"
+    },
+    {
+     "ref": "elsevier-superficial-transverse-perineal"
     }
    ],
    "neighbours": []
@@ -4022,27 +5467,84 @@
    "neighbours": []
   },
   {
-   "id": "f.external_urethral_sphincter.course",
+   "id": "f.deep_transverse_perineal.blood",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-perineal-artery"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.origin",
    "about": "muscle.external_urethral_sphincter",
    "kind": "attachment",
-   "relation": "course",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: chỗ nối ngành dưới xương mu và ngành xương ngồi.",
+    "en": "Origin: where the inferior pubic ramus meets the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-external-urethral-sphincter"
+    },
+    {
+     "ref": "dartmouth-bha-38"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.insertion",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "attachment",
+   "relation": "insertion",
    "object": {
     "vi": "cơ thắt niệu đạo",
     "en": "external urethral sphincter"
    },
    "bones": [],
    "text": {
-    "vi": "Vòng cơ quanh niệu đạo màng.",
-    "en": "A ring of muscle around the membranous urethra."
+    "vi": "Bám tận: các thớ vòng quanh niệu đạo màng, gặp bên đối diện ở đường giữa.",
+    "en": "Insertion: its fibres encircle the membranous urethra and meet the other side in the midline."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "dartmouth-bha-38"
+     "ref": "luc-pelvis-muscles"
     },
     {
-     "ref": "ttuhsc-perineum"
+     "ref": "dartmouth-bha-38"
     }
    ],
    "neighbours": []
@@ -4095,6 +5597,32 @@
     },
     {
      "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.blood",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch thẹn trong.",
+    "en": "Blood supply: branches of the internal pudendal artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "sp-pelvic-floor"
     }
    ],
    "neighbours": []

@@ -85,7 +85,7 @@ for i, p in enumerate(report['parts']):
                   'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
 
 # facts (kind attachment for origin/insertion/course, function for actions, innervation for nerves)
-KIND = {'origin': 'attachment', 'insertion': 'attachment', 'course': 'attachment', 'action': 'function', 'nerve': 'innervation'}
+KIND = {'origin': 'attachment', 'insertion': 'attachment', 'course': 'attachment', 'action': 'function', 'nerve': 'innervation', 'blood': 'blood_supply'}
 facts, cards, entities = [], [], []
 for name in NAMES:
     vi, alt, en, checked, kind = NAMES[name]
@@ -206,7 +206,16 @@ C = f'content/{MID}/'
 write(C + 'tree.json', tree)
 write(C + 'cards.json', {'version': 1, 'cards': cards})
 write(C + 'facts.json', {'version': 1, 'facts': facts, 'muscles': []})
-write(C + 'tips.json', {'version': 1, 'about': 'no memory tips for these muscles yet (a tip needs a real source)', 'parts': {}})
+import tips as T  # noqa: E402
+_tipped = {}
+for eid, ts in T.TIPS.items():
+    vi, alt, en = NAMES[eid.split('.', 1)[1]][:3]
+    _tipped[eid] = {'names': {'vi': vi, 'vi_alt': alt, 'en': en}, 'no_rule_line': False, 'tips': ts}
+assert not set(T.CHECKED) & set(T.TIPS)
+assert set(T.CHECKED) | set(T.TIPS) >= {'muscle.' + n for n, v in NAMES.items() if v[4] == 'muscle'}, 'every muscle needs tips or a searched list'
+SOURCES.update(T.SOURCES)
+write(C + 'tips.json', {'version': 1, 'about': 'Trunk muscle memory tips (tools/trunk_muscles/tips.py): real circulating mnemonics only, two sources each; "checked" lists the sources searched for the muscles with none.',
+                        'parts': _tipped, 'checked': {k: [{'ref': s} for s in v] for k, v in T.CHECKED.items()}})
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):
     write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Trunk muscles the bone data does not name (tools/trunk_muscles/build_content.py).', 'entities': entities})

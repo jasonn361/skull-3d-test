@@ -274,30 +274,40 @@ F = {
         ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-rotatores']),
     ],
     'interspinales': [
-        ('course', ['vertebra_c4.spinous_process', 'vertebra_l3.spinous_process'], 'Đi giữa mỏm gai hai đốt sống kề nhau.', 'Run between the spinous processes of neighbouring vertebrae.', [S_TMA3, 'wp-interspinales']),
+        ('origin', ['vertebra_l3.spinous_process'], 'Nguyên ủy: mỏm gai một đốt sống.', 'Origin: the spinous process of one vertebra.', ['uams-back-muscles', 'luc-back-muscles', 'wp-interspinales']),
+        ('insertion', ['vertebra_l2.spinous_process'], 'Bám tận: mỏm gai đốt sống ngay trên.', 'Insertion: the spinous process of the vertebra just above.', ['uams-back-muscles', 'luc-back-muscles', 'wp-interspinales']),
+        ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', ['uams-back-muscles', 'luc-back-muscles', 'wp-interspinales']),
         ('action', [], 'Giữ vững cột sống.', 'Stabilise the vertebral column.', [S_TMA3, S_OS]),
     ],
     'intertransversarii': [
-        ('course', ['vertebra_l2.transverse_process', 'vertebra_l3.transverse_process'], 'Đi giữa mỏm ngang hai đốt sống thắt lưng kề nhau.', 'Run between the transverse processes of neighbouring lumbar vertebrae.', [S_TMA3, 'wp-intertransversarii']),
+        ('origin', ['vertebra_l3.transverse_process'], 'Nguyên ủy: mỏm ngang một đốt sống.', 'Origin: the transverse process of one vertebra.', ['uams-back-muscles', 'luc-back-muscles', 'wp-intertransversarii']),
+        ('insertion', ['vertebra_l2.transverse_process'], 'Bám tận: mỏm ngang đốt sống ngay trên.', 'Insertion: the transverse process of the vertebra just above.', ['uams-back-muscles', 'luc-back-muscles', 'wp-intertransversarii']),
+        ('nerve', [], 'Các nhánh của thần kinh sống.', 'Rami of the spinal nerves.', ['uams-back-muscles', 'luc-back-muscles', 'wp-intertransversarii']),
         ('action', [], 'Giữ vững cột sống.', 'Stabilise the vertebral column.', [S_TMA3, S_OS, 'wp-intertransversarii']),
     ],
     'levatores_costarum': [
         ('origin', ['vertebra_c7.transverse_process', 'vertebra_t6.transverse_process', 'vertebra_t11.transverse_process'], 'Nguyên ủy: mỏm ngang đốt sống cổ VII đến đốt sống ngực XI.', 'Origin: transverse processes of C7 to T11.', [S_TMA3, 'wp-levatores-costarum']),
         ('insertion', ['rib_7_r', 'rib_12_r'], 'Bám tận: xương sườn ngay bên dưới.', 'Insertion: the rib just below.', [S_TMA3, 'wp-levatores-costarum']),
         ('action', [], 'Nâng các xương sườn.', 'Elevate the ribs.', [S_TMA3, 'wp-levatores-costarum']),
+        ('nerve', [], 'Nhánh sau các thần kinh sống cùng đoạn.', 'Posterior rami of the spinal nerves at the same levels.', ['wp-levatores-costarum', 'uams-thorax-muscles', 'kh-levatores-costarum']),
     ],
     'external_intercostals': [
-        ('course', ['rib_5_r', 'rib_6_r'], 'Đi từ bờ dưới một xương sườn tới bờ trên xương sườn ngay dưới.', 'Run from the lower border of one rib to the upper border of the rib below.', [S_TMAT, 'wp-external-intercostal']),
+        ('origin', ['rib_5_r'], 'Nguyên ủy: bờ dưới một xương sườn.', 'Origin: the lower border of a rib.', [S_TMAT, 'wp-external-intercostal', 'uams-thorax-muscles', 'kh-intercostal-muscles']),
+        ('insertion', ['rib_6_r'], 'Bám tận: bờ trên xương sườn ngay dưới.', 'Insertion: the upper border of the rib below.', [S_TMAT, 'wp-external-intercostal', 'uams-thorax-muscles', 'kh-intercostal-muscles']),
         ('action', [], 'Nâng các xương sườn khi hít vào.', 'Elevate the ribs in breathing in.', [S_TMAT, 'wp-external-intercostal', S_OS]),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMAT, 'wp-external-intercostal']),
     ],
     'internal_intercostals': [
-        ('course', ['rib_5_r.costal_groove', 'rib_6_r'], 'Nối hai xương sườn kề nhau, dưới các cơ gian sườn ngoài.', 'Join neighbouring ribs, deep to the external intercostals.', [S_TMAT, 'wp-internal-intercostal']),
+        ('origin', ['rib_5_r.costal_groove'], 'Nguyên ủy: rãnh sườn của một xương sườn.', 'Origin: the costal groove of a rib.', [S_TMAT, 'wp-internal-intercostal', 'kh-intercostal-muscles']),
+        ('insertion', ['rib_6_r'], 'Bám tận: bờ trên xương sườn ngay dưới.', 'Insertion: the upper border of the rib below.', [S_TMAT, 'wp-internal-intercostal', 'kh-intercostal-muscles']),
+        ('course', [], 'Nằm dưới các cơ gian sườn ngoài, thớ cơ chạy chéo ngược chiều.', 'Deep to the external intercostals, with fibres running the opposite way.', [S_TMAT, 'wp-internal-intercostal']),
         ('action', [], 'Giữ vững các xương sườn khi thở bình thường.', 'Hold the ribs steady in quiet breathing.', [S_TMAT, 'wp-internal-intercostal']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMAT, 'wp-internal-intercostal']),
     ],
     'innermost_intercostals': [
-        ('course', ['rib_5_r.costal_groove', 'rib_6_r'], 'Đi từ xương sườn trên tới bờ trên xương sườn ngay dưới, ở lớp trong cùng.', 'Run from one rib to the upper border of the rib below, in the deepest layer.', [S_TMAT, 'wp-innermost-intercostal']),
+        ('origin', ['rib_5_r.costal_groove'], 'Nguyên ủy: rãnh sườn của một xương sườn.', 'Origin: the costal groove of a rib.', [S_TMAT, 'kh-intercostal-muscles']),
+        ('insertion', ['rib_6_r'], 'Bám tận: bờ trên xương sườn ngay dưới.', 'Insertion: the upper border of the rib below.', [S_TMAT, 'wp-innermost-intercostal', 'kh-intercostal-muscles']),
+        ('course', [], 'Lớp trong cùng của thành ngực, sâu hơn bó mạch thần kinh gian sườn.', 'The deepest layer of the chest wall, deep to the intercostal nerves and vessels.', [S_TMAT, 'wp-innermost-intercostal']),
         ('action', [], 'Hạ các xương sườn khi thở ra.', 'Depress the ribs in breathing out.', [S_TMAT, 'wp-innermost-intercostal']),
         ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMAT, 'wp-innermost-intercostal']),
     ],
@@ -312,6 +322,7 @@ F = {
         ('insertion', ['rib_8.angle', 'rib_11.angle'], 'Bám tận: xương sườn thứ hai hoặc thứ ba bên dưới.', 'Insertion: the second or third rib below.', [S_TMAT, 'wp-subcostales']),
         ('course', [], 'Các bó cơ mỏng ở mặt trong thành ngực sau, rõ nhất ở phần dưới lồng ngực.', 'Thin slips on the inner surface of the back of the thoracic wall, best developed in the lower thorax.', [S_TMAT, 'wp-subcostales']),
         ('action', [], 'Hạ các xương sườn khi thở ra.', 'Depress the ribs in breathing out.', [S_TMAT, 'wp-subcostales']),
+        ('nerve', [], 'Các thần kinh gian sườn.', 'Intercostal nerves.', [S_TMAT, 'uams-thorax-muscles', 'elsevier-subcostal-muscles']),
     ],
     'diaphragm': [
         ('origin', ['xiphoid_process', 'cartilage.costal_7_r', 'rib_12_r', 'vertebra_l1', 'vertebra_l2', 'vertebra_l3'],
@@ -355,7 +366,7 @@ F = {
     ],
     'cremaster': [
         ('origin', [], 'Nguyên ủy: cơ chéo bụng trong.', 'Origin: the internal oblique.', ['wp-cremaster', 'radiopaedia-cremaster']),
-        ('course', [], 'Các quai cơ bao quanh thừng tinh, đi xuống tới tinh hoàn.', 'Loops of muscle around the spermatic cord, down to the testis.', ['wp-cremaster', 'radiopaedia-cremaster']),
+        ('insertion', [], 'Bám tận: các quai cơ bao quanh thừng tinh, xuống tới tinh hoàn (lớp bao tinh hoàn).', 'Insertion: loops around the spermatic cord, down to the testis (tunica vaginalis).', ['wp-cremaster', 'uams-abdomen-muscles']),
         ('action', [], 'Kéo tinh hoàn lên (điều hòa nhiệt độ).', 'Raises the testis (temperature control).', ['wp-cremaster', 'radiopaedia-cremaster']),
         ('nerve', [], 'Nhánh sinh dục của thần kinh sinh dục đùi.', 'Genital branch of the genitofemoral nerve.', ['wp-cremaster', 'radiopaedia-cremaster']),
     ],
@@ -401,6 +412,7 @@ F = {
     'superficial_transverse_perineal': [
         ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Giữ vững thể đáy chậu.', 'Stabilises the perineal body.', ['luc-pelvis-muscles', 'elsevier-superficial-transverse-perineal']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'deep_transverse_perineal': [
@@ -410,13 +422,92 @@ F = {
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'external_urethral_sphincter': [
-        ('course', [], 'Vòng cơ quanh niệu đạo màng.', 'A ring of muscle around the membranous urethra.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: chỗ nối ngành dưới xương mu và ngành xương ngồi.', 'Origin: where the inferior pubic ramus meets the ischial ramus.', ['luc-pelvis-muscles', 'wp-external-urethral-sphincter', 'dartmouth-bha-38']),
+        ('insertion', [], 'Bám tận: các thớ vòng quanh niệu đạo màng, gặp bên đối diện ở đường giữa.', 'Insertion: its fibres encircle the membranous urethra and meet the other side in the midline.', ['luc-pelvis-muscles', 'dartmouth-bha-38']),
         ('action', [], 'Thắt niệu đạo màng.', 'Constricts the membranous urethra.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'external_anal_sphincter': [
-        ('course', ['coccyx'], 'Vòng cơ quanh ống hậu môn, từ dây chằng hậu môn cụt (bám vào đỉnh xương cụt) ra trước tới thể đáy chậu.', 'A ring of muscle around the anal canal, from the anococcygeal ligament (attached to the tip of the coccyx) forward to the perineal body.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
+        ('origin', ['coccyx'], 'Nguyên ủy: đỉnh xương cụt và dây chằng hậu môn cụt.', 'Origin: the tip of the coccyx and the anococcygeal ligament.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
+        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
+        ('course', [], 'Vòng cơ quanh ống hậu môn.', 'A ring of muscle around the anal canal.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
         ('action', [], 'Đóng ống hậu môn; luôn co nhẹ khi nghỉ.', 'Keeps the anal canal closed; it is slightly contracted at rest.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
         ('nerve', [], 'Thần kinh hậu môn dưới (nhánh của thần kinh thẹn).', 'Inferior anal nerves (branches of the pudendal nerve).', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
     ],
 }
+
+# ---- blood supply (person 2026-12-18: every muscle card shows its blood supply). Muscle-table sources: UAMS
+# Human Structure muscle tables (back, thorax, abdomen), Loyola LUMEN muscle tables (back, pelvis and perineum),
+# StatPearls, Wikipedia, Physiopedia, Kenhub, Elsevier. Worded at the level the listed sources share; where one
+# lists more vessels than the other, only the shared vessels are named ("..., among others" / "... cùng các nhánh
+# lân cận" says the list is not complete).
+SOURCES.update({
+    'uams-back-muscles': ('Muscles of the back region (UAMS Human Structure anatomy tables)', 'uams', 'https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-back-region/'),
+    'uams-thorax-muscles': ('Muscles of the thorax (UAMS Human Structure anatomy tables)', 'uams', 'https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-thorax'),
+    'uams-abdomen-muscles': ('Muscles of the abdominal region (UAMS Human Structure anatomy tables)', 'uams', 'https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/'),
+    'luc-back-muscles': ('Back muscle table (Loyola University Chicago, LUMEN gross anatomy)', 'loyola', 'https://www.stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/backmuscletable.pdf'),
+    'luc-pelvis-muscles': ('Pelvis and perineum muscle table (Loyola University Chicago, LUMEN gross anatomy)', 'loyola', 'https://stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/pelvismuscletable.pdf'),
+    'sp-back-muscles': ('Anatomy, back, muscles (StatPearls)', 'statpearls', 'https://www.statpearls.com/point-of-care/32133'),
+    'sp-deep-back-muscles': ('Anatomy, back, muscles: deep (intrinsic) muscles (StatPearls, NBK537074)', 'statpearls', 'https://www.statpearls.com/point-of-care/34466'),
+    'sp-abdominal-wall': ('Anatomy, abdomen and pelvis: anterolateral abdominal wall (StatPearls)', 'statpearls', 'https://www.statpearls.com/point-of-care/32104'),
+    'sp-levator-ani': ('Anatomy, abdomen and pelvis: levator ani muscle (StatPearls)', 'statpearls', 'https://www.statpearls.com/articlelibrary/viewarticle/24225/'),
+    'sp-pelvic-floor': ('Anatomy, abdomen and pelvis: pelvic floor (StatPearls)', 'statpearls', 'https://www.statpearls.com/point-of-care/18687'),
+    'physiopedia-levator-scapulae': ('Levator scapulae (Physiopedia)', 'physiopedia', 'https://www.physio-pedia.com/Levator_Scapulae'),
+    'physiopedia-rectus-abdominis': ('Rectus abdominis (Physiopedia)', 'physiopedia', 'https://www.physio-pedia.com/Rectus_Abdominis'),
+    'physiopedia-transversus-abdominis': ('Transversus abdominis (Physiopedia)', 'physiopedia', 'https://www.physio-pedia.com/Transversus_Abdominis'),
+    'kh-intercostal-muscles': ('Intercostal muscles (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/intercostal-muscles'),
+    'kh-transversus-thoracis': ('Transversus thoracis muscle (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/transversus-thoracis-muscle'),
+    'kh-levatores-costarum': ('Levatores costarum muscles (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/levatores-costarum-muscles'),
+    'kh-coccygeus': ('Coccygeus muscle (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/coccygeus-muscle'),
+    'elsevier-subcostal-muscles': ('Subcostal muscles (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-thorax/subcostal-muscles/19306'),
+    'elsevier-superficial-transverse-perineal': ('Superficial transverse perineal muscle (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/muscular-system/perineal-muscles/superficial-transverse-perineal-muscle/24394'),
+    'wp-external-urethral-sphincter': ('External sphincter muscle of male urethra (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/External_sphincter_muscle_of_male_urethra'),
+    'wp-perineal-artery': ('Perineal artery (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Perineal_artery'),
+    'wp-inferior-rectal-artery': ('Inferior rectal artery (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Inferior_rectal_artery'),
+    'wp-bulbospongiosus': ('Bulbospongiosus muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Bulbospongiosus_muscle'),
+    'wp-ischiocavernosus': ('Ischiocavernosus muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Ischiocavernosus_muscle'),
+})
+_SEG = ('Các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).',
+        'The segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries).',
+        ['uams-back-muscles', 'sp-deep-back-muscles', 'physiopedia-semispinalis'])
+_SPLEN = ('Các nhánh của động mạch cổ sâu, cùng các nhánh lân cận.', 'Branches of the deep cervical artery, among others.', ['uams-back-muscles', 'luc-back-muscles'])
+_ICA = ('Các động mạch gian sườn.', 'The intercostal arteries.')
+_WALL = ('Các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).',
+         'The arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery).')
+_PER = ('Động mạch đáy chậu (nhánh của động mạch thẹn trong).', 'The perineal artery (a branch of the internal pudendal artery).')
+BLOOD = {
+    'trapezius': ('Động mạch ngang cổ.', 'The transverse cervical artery.', ['sp-back-muscles', 'uams-back-muscles', 'luc-back-muscles']),
+    'latissimus_dorsi': ('Động mạch ngực lưng.', 'The thoracodorsal artery.', ['sp-back-muscles', 'uams-back-muscles', 'luc-back-muscles']),
+    'rhomboid_major': ('Động mạch vai sau.', 'The dorsal scapular artery.', ['sp-back-muscles', 'uams-back-muscles']),
+    'rhomboid_minor': ('Động mạch vai sau.', 'The dorsal scapular artery.', ['sp-back-muscles', 'uams-back-muscles']),
+    'levator_scapulae': ('Động mạch vai sau.', 'The dorsal scapular artery.', ['uams-back-muscles', 'physiopedia-levator-scapulae', 'luc-back-muscles']),
+    'serratus_posterior_superior': ('Các động mạch gian sườn sau.', 'The posterior intercostal arteries.', ['uams-back-muscles', 'luc-back-muscles']),
+    'serratus_posterior_inferior': ('Các động mạch gian sườn sau, cùng các nhánh lân cận.', 'The posterior intercostal arteries, among others.', ['uams-back-muscles', 'luc-back-muscles']),
+    'splenius_capitis': _SPLEN, 'splenius_cervicis': _SPLEN,
+    'iliocostalis': _SEG, 'longissimus': _SEG, 'spinalis': _SEG, 'semispinalis': _SEG, 'multifidus': _SEG,
+    'rotatores': _SEG, 'interspinales': _SEG, 'intertransversarii': _SEG,
+    'levatores_costarum': ('Các động mạch gian sườn sau.', 'The posterior intercostal arteries.', ['uams-thorax-muscles', 'kh-levatores-costarum']),
+    'external_intercostals': _ICA + (['uams-thorax-muscles', 'wp-external-intercostal', 'kh-intercostal-muscles'],),
+    'internal_intercostals': _ICA + (['uams-thorax-muscles', 'wp-internal-intercostal', 'kh-intercostal-muscles'],),
+    'innermost_intercostals': _ICA + (['uams-thorax-muscles', 'wp-innermost-intercostal', 'kh-intercostal-muscles'],),
+    'subcostales': _ICA + (['uams-thorax-muscles', 'elsevier-subcostal-muscles'],),
+    'transversus_thoracis': ('Động mạch ngực trong.', 'The internal thoracic artery.', ['uams-thorax-muscles', 'kh-transversus-thoracis']),
+    'diaphragm': ('Động mạch hoành trên, động mạch hoành dưới và động mạch cơ hoành.', 'The superior and inferior phrenic arteries and the musculophrenic artery.', ['uams-thorax-muscles', 'wp-diaphragm', 'uams-abdomen-muscles']),
+    'rectus_abdominis': ('Động mạch thượng vị trên và động mạch thượng vị dưới.', 'The superior and inferior epigastric arteries.', ['wp-rectus-abdominis', 'physiopedia-rectus-abdominis', 'uams-abdomen-muscles']),
+    'pyramidalis': ('Động mạch thượng vị dưới.', 'The inferior epigastric artery.', ['wp-pyramidalis', 'uams-abdomen-muscles']),
+    'external_oblique': _WALL + (['uams-abdomen-muscles', 'sp-abdominal-wall'],),
+    'internal_oblique': _WALL + (['uams-abdomen-muscles', 'sp-abdominal-wall'],),
+    'transversus_abdominis': _WALL + (['uams-abdomen-muscles', 'sp-abdominal-wall', 'physiopedia-transversus-abdominis'],),
+    'cremaster': ('Động mạch cơ bìu (nhánh của động mạch thượng vị dưới).', 'The cremasteric artery (a branch of the inferior epigastric artery).', ['wp-cremaster', 'uams-abdomen-muscles', 'luc-pelvis-muscles']),
+    'quadratus_lumborum': ('Các động mạch thắt lưng, cùng các nhánh lân cận.', 'The lumbar arteries, among others.', ['wp-quadratus-lumborum', 'uams-abdomen-muscles']),
+    'levator_ani': ('Các nhánh của động mạch mông dưới và động mạch thẹn trong.', 'Branches of the inferior gluteal and internal pudendal arteries.', ['luc-pelvis-muscles', 'sp-levator-ani']),
+    'coccygeus': ('Các nhánh của động mạch mông dưới, cùng các nhánh lân cận.', 'Branches of the inferior gluteal artery, among others.', ['luc-pelvis-muscles', 'kh-coccygeus']),
+    'bulbospongiosus': _PER + (['luc-pelvis-muscles', 'wp-bulbospongiosus', 'wp-perineal-artery'],),
+    'ischiocavernosus': _PER + (['luc-pelvis-muscles', 'wp-ischiocavernosus', 'wp-perineal-artery'],),
+    'superficial_transverse_perineal': _PER + (['luc-pelvis-muscles', 'wp-perineal-artery', 'elsevier-superficial-transverse-perineal'],),
+    'deep_transverse_perineal': _PER + (['luc-pelvis-muscles', 'wp-perineal-artery'],),
+    'external_urethral_sphincter': ('Các nhánh của động mạch thẹn trong.', 'Branches of the internal pudendal artery.', ['luc-pelvis-muscles', 'sp-pelvic-floor']),
+    'external_anal_sphincter': ('Động mạch trực tràng dưới.', 'The inferior rectal artery.', ['luc-pelvis-muscles', 'wp-inferior-rectal-artery']),
+}
+for _m, (_vi, _en, _src) in BLOOD.items():
+    F[_m].append(('blood', [], 'Cấp máu: ' + _vi[0].lower() + _vi[1:], 'Blood supply: ' + _en[0].lower() + _en[1:], _src))

@@ -508,28 +508,36 @@
    "fact": "f.rotatores.insertion"
   },
   {
-   "id": "r.muscle.interspinales.attaches_to.vertebra_c4.spinous_process",
-   "type": "attaches_to",
-   "a": "muscle.interspinales",
-   "b": "vertebra_c4.spinous_process",
-   "depth": "core",
-   "fact": "f.interspinales.course"
-  },
-  {
-   "id": "r.muscle.interspinales.attaches_to.vertebra_l3.spinous_process",
-   "type": "attaches_to",
+   "id": "r.muscle.interspinales.origin.vertebra_l3.spinous_process",
+   "type": "origin",
    "a": "muscle.interspinales",
    "b": "vertebra_l3.spinous_process",
    "depth": "core",
-   "fact": "f.interspinales.course"
+   "fact": "f.interspinales.origin"
   },
   {
-   "id": "r.muscle.intertransversarii.attaches_to.vertebra_l3.transverse_process",
-   "type": "attaches_to",
+   "id": "r.muscle.interspinales.insertion.vertebra_l3.spinous_process",
+   "type": "insertion",
+   "a": "muscle.interspinales",
+   "b": "vertebra_l3.spinous_process",
+   "depth": "core",
+   "fact": "f.interspinales.insertion"
+  },
+  {
+   "id": "r.muscle.intertransversarii.origin.vertebra_l3.transverse_process",
+   "type": "origin",
    "a": "muscle.intertransversarii",
    "b": "vertebra_l3.transverse_process",
    "depth": "core",
-   "fact": "f.intertransversarii.course"
+   "fact": "f.intertransversarii.origin"
+  },
+  {
+   "id": "r.muscle.intertransversarii.insertion.vertebra_l3.transverse_process",
+   "type": "insertion",
+   "a": "muscle.intertransversarii",
+   "b": "vertebra_l3.transverse_process",
+   "depth": "core",
+   "fact": "f.intertransversarii.insertion"
   },
   {
    "id": "r.muscle.levatores_costarum.origin.vertebra_c7.transverse_process",
@@ -564,52 +572,52 @@
    "fact": "f.levatores_costarum.insertion"
   },
   {
-   "id": "r.muscle.external_intercostals.attaches_to.rib_5",
-   "type": "attaches_to",
+   "id": "r.muscle.external_intercostals.origin.rib_5",
+   "type": "origin",
    "a": "muscle.external_intercostals",
    "b": "rib_5",
    "depth": "core",
-   "fact": "f.external_intercostals.course"
+   "fact": "f.external_intercostals.origin"
   },
   {
-   "id": "r.muscle.external_intercostals.attaches_to.rib_6",
-   "type": "attaches_to",
+   "id": "r.muscle.external_intercostals.insertion.rib_6",
+   "type": "insertion",
    "a": "muscle.external_intercostals",
    "b": "rib_6",
    "depth": "core",
-   "fact": "f.external_intercostals.course"
+   "fact": "f.external_intercostals.insertion"
   },
   {
-   "id": "r.muscle.internal_intercostals.attaches_to.rib_5.costal_groove",
-   "type": "attaches_to",
+   "id": "r.muscle.internal_intercostals.origin.rib_5.costal_groove",
+   "type": "origin",
    "a": "muscle.internal_intercostals",
    "b": "rib_5.costal_groove",
    "depth": "core",
-   "fact": "f.internal_intercostals.course"
+   "fact": "f.internal_intercostals.origin"
   },
   {
-   "id": "r.muscle.internal_intercostals.attaches_to.rib_6",
-   "type": "attaches_to",
+   "id": "r.muscle.internal_intercostals.insertion.rib_6",
+   "type": "insertion",
    "a": "muscle.internal_intercostals",
    "b": "rib_6",
    "depth": "core",
-   "fact": "f.internal_intercostals.course"
+   "fact": "f.internal_intercostals.insertion"
   },
   {
-   "id": "r.muscle.innermost_intercostals.attaches_to.rib_5.costal_groove",
-   "type": "attaches_to",
+   "id": "r.muscle.innermost_intercostals.origin.rib_5.costal_groove",
+   "type": "origin",
    "a": "muscle.innermost_intercostals",
    "b": "rib_5.costal_groove",
    "depth": "core",
-   "fact": "f.innermost_intercostals.course"
+   "fact": "f.innermost_intercostals.origin"
   },
   {
-   "id": "r.muscle.innermost_intercostals.attaches_to.rib_6",
-   "type": "attaches_to",
+   "id": "r.muscle.innermost_intercostals.insertion.rib_6",
+   "type": "insertion",
    "a": "muscle.innermost_intercostals",
    "b": "rib_6",
    "depth": "core",
-   "fact": "f.innermost_intercostals.course"
+   "fact": "f.innermost_intercostals.insertion"
   },
   {
    "id": "r.muscle.transversus_thoracis.origin.xiphoid_process",
@@ -900,12 +908,12 @@
    "fact": "f.coccygeus.origin"
   },
   {
-   "id": "r.muscle.external_anal_sphincter.attaches_to.coccyx",
-   "type": "attaches_to",
+   "id": "r.muscle.external_anal_sphincter.origin.coccyx",
+   "type": "origin",
    "a": "muscle.external_anal_sphincter",
    "b": "coccyx",
    "depth": "core",
-   "fact": "f.external_anal_sphincter.course"
+   "fact": "f.external_anal_sphincter.origin"
   },
   {
    "id": "r.muscle.subcostales.origin.rib_6.body",
@@ -986,6 +994,14 @@
    "b": "hip_bone.ischiopubic_ramus",
    "depth": "core",
    "fact": "f.deep_transverse_perineal.origin"
+  },
+  {
+   "id": "r.muscle.external_urethral_sphincter.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.external_urethral_sphincter",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.external_urethral_sphincter.origin"
   }
  ],
  "notes": []

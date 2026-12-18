@@ -980,16 +980,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "vertebra_c4.spinous_process",
-   "layer": "bone",
-   "external": true,
-   "names": {
-    "vi": "mỏm gai đốt sống cổ",
-    "en": "spinous process of a cervical vertebra"
-   },
-   "vi_status": "checked"
-  },
-  {
    "id": "vertebra_c4.transverse_process",
    "layer": "bone",
    "external": true,

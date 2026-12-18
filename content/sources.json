@@ -9788,6 +9788,267 @@
    "licence": "read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "uams-back-muscles",
+   "title": "Muscles of the back region (UAMS Human Structure anatomy tables)",
+   "publisher": "uams",
+   "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-back-region/",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uams-thorax-muscles",
+   "title": "Muscles of the thorax (UAMS Human Structure anatomy tables)",
+   "publisher": "uams",
+   "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-thorax",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uams-abdomen-muscles",
+   "title": "Muscles of the abdominal region (UAMS Human Structure anatomy tables)",
+   "publisher": "uams",
+   "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "luc-back-muscles",
+   "title": "Back muscle table (Loyola University Chicago, LUMEN gross anatomy)",
+   "publisher": "loyola",
+   "url": "https://www.stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/backmuscletable.pdf",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "luc-pelvis-muscles",
+   "title": "Pelvis and perineum muscle table (Loyola University Chicago, LUMEN gross anatomy)",
+   "publisher": "loyola",
+   "url": "https://stritch.luc.edu/lumen/meded/grossanatomy/homepage/muscletables/pelvismuscletable.pdf",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-back-muscles",
+   "title": "Anatomy, back, muscles (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/point-of-care/32133",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-deep-back-muscles",
+   "title": "Anatomy, back, muscles: deep (intrinsic) muscles (StatPearls, NBK537074)",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/point-of-care/34466",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-abdominal-wall",
+   "title": "Anatomy, abdomen and pelvis: anterolateral abdominal wall (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/point-of-care/32104",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-levator-ani",
+   "title": "Anatomy, abdomen and pelvis: levator ani muscle (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/articlelibrary/viewarticle/24225/",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-pelvic-floor",
+   "title": "Anatomy, abdomen and pelvis: pelvic floor (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/point-of-care/18687",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "physiopedia-levator-scapulae",
+   "title": "Levator scapulae (Physiopedia)",
+   "publisher": "physiopedia",
+   "url": "https://www.physio-pedia.com/Levator_Scapulae",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "physiopedia-rectus-abdominis",
+   "title": "Rectus abdominis (Physiopedia)",
+   "publisher": "physiopedia",
+   "url": "https://www.physio-pedia.com/Rectus_Abdominis",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "physiopedia-transversus-abdominis",
+   "title": "Transversus abdominis (Physiopedia)",
+   "publisher": "physiopedia",
+   "url": "https://www.physio-pedia.com/Transversus_Abdominis",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-intercostal-muscles",
+   "title": "Intercostal muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/intercostal-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-transversus-thoracis",
+   "title": "Transversus thoracis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/transversus-thoracis-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-levatores-costarum",
+   "title": "Levatores costarum muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/levatores-costarum-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-coccygeus",
+   "title": "Coccygeus muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/coccygeus-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-subcostal-muscles",
+   "title": "Subcostal muscles (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-thorax/subcostal-muscles/19306",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-superficial-transverse-perineal",
+   "title": "Superficial transverse perineal muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/perineal-muscles/superficial-transverse-perineal-muscle/24394",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-external-urethral-sphincter",
+   "title": "External sphincter muscle of male urethra (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/External_sphincter_muscle_of_male_urethra",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-perineal-artery",
+   "title": "Perineal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Perineal_artery",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-inferior-rectal-artery",
+   "title": "Inferior rectal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_rectal_artery",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-bulbospongiosus",
+   "title": "Bulbospongiosus muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bulbospongiosus_muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-ischiocavernosus",
+   "title": "Ischiocavernosus muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ischiocavernosus_muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-erector-spinae",
+   "title": "Erector spinae muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/erector-spinae-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-erector-spinae-mnemonic",
+   "title": "Erector spinae muscles (mnemonic) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/erector-spinae-muscles-mnemonic-1",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-erector-spinae",
+   "title": "Erector spinae muscles (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Erector_spinae_muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-phrenic-nerve",
+   "title": "Phrenic nerve (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/phrenic-nerve",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-phrenic-nerve",
+   "title": "The phrenic nerve (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/neck/nerves/phrenic/",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }
