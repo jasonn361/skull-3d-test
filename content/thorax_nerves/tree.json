@@ -1,0 +1,60 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_nerves"
+ },
+ "label": {
+  "vi": "Thần kinh thân",
+  "en": "Nerves of the trunk"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "n_thorax",
+   "label": {
+    "vi": "Thành ngực và thành bụng",
+    "en": "Thoracic and abdominal walls"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "nerve",
+     "children": [
+      {
+       "kind": "group",
+       "id": "n_thoracic_nerves",
+       "label": {
+        "vi": "Nhánh trước các thần kinh ngực",
+        "en": "Anterior rami of the thoracic nerves"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "n_intercostal_nerves",
+         "label": {
+          "vi": "Các thần kinh gian sườn",
+          "en": "Intercostal nerves"
+         },
+         "children": [
+          "nerve.intercostal_1",
+          "nerve.intercostal_2",
+          "nerve.intercostal_3",
+          "nerve.intercostal_4",
+          "nerve.intercostal_5",
+          "nerve.intercostal_6",
+          "nerve.intercostal_7",
+          "nerve.intercostal_8",
+          "nerve.intercostal_9",
+          "nerve.intercostal_10",
+          "nerve.intercostal_11"
+         ]
+        },
+        "nerve.subcostal"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

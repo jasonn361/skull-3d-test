@@ -1,0 +1,53 @@
+{
+ "version": 2,
+ "section": {
+  "id": "head_nerves"
+ },
+ "label": {
+  "vi": "Thần kinh sọ",
+  "en": "Cranial nerves"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "n_head",
+   "label": {
+    "vi": "Đầu và cổ",
+    "en": "Head and neck"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "nerve",
+     "children": [
+      {
+       "kind": "group",
+       "id": "n_cranial_nerves",
+       "label": {
+        "vi": "Các thần kinh sọ",
+        "en": "Cranial nerves"
+       },
+       "children": [
+        "nerve.olfactory",
+        "nerve.optic",
+        "nerve.oculomotor",
+        "nerve.trochlear",
+        "nerve.trigeminal",
+        "nerve.ophthalmic",
+        "nerve.maxillary",
+        "nerve.mandibular",
+        "nerve.abducens",
+        "nerve.facial",
+        "nerve.vestibulocochlear",
+        "nerve.glossopharyngeal",
+        "nerve.vagus",
+        "nerve.accessory",
+        "nerve.hypoglossal"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

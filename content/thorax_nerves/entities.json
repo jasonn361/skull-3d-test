@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "pack": "thorax_nerves",
+ "about": "The nerves of the trunk (tools/nerves/build_content.py trunk).",
+ "entities": [
+  {
+   "id": "nerve.intercostal_1",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn I",
+    "en": "first intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_2",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn II",
+    "en": "second intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_3",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn III",
+    "en": "third intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_4",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn IV",
+    "en": "fourth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_5",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn V",
+    "en": "fifth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_6",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn VI",
+    "en": "sixth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_7",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn VII",
+    "en": "seventh intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_8",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn VIII",
+    "en": "eighth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_9",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn IX",
+    "en": "ninth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_10",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn X",
+    "en": "tenth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_11",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn XI",
+    "en": "eleventh intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.subcostal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh dưới sườn",
+    "en": "subcostal nerve"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

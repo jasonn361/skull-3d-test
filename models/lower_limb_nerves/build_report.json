@@ -1,0 +1,888 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"7: Nervous system & Sense organs\" (CC BY-SA 4.0): nerve centre lines; tubes rebuilt with measured thickness and three nerves drawn from sources (tools/nerves)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/lower_limb_nerves/nerves_low.glb",
+   "triangles": 13978,
+   "vertices": 7189,
+   "bytes": 547200,
+   "bbox": {
+    "min": [
+     -0.158786,
+     0.006868,
+     -0.105383
+    ],
+    "max": [
+     -0.008663,
+     1.132744,
+     0.130155
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/lower_limb_nerves/nerves_medium.glb",
+   "triangles": 39976,
+   "vertices": 20188,
+   "bytes": 1483320,
+   "bbox": {
+    "min": [
+     -0.158777,
+     0.006868,
+     -0.105413
+    ],
+    "max": [
+     -0.008632,
+     1.132698,
+     0.13029
+    ]
+   }
+  },
+  "full": {
+   "file": "models/lower_limb_nerves/nerves_full.glb",
+   "triangles": 68880,
+   "vertices": 34640,
+   "bytes": 2523992,
+   "bbox": {
+    "min": [
+     -0.158777,
+     0.006872,
+     -0.105413
+    ],
+    "max": [
+     -0.008638,
+     1.132698,
+     0.130267
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "nerve.iliohypogastric_r",
+   "source_objects": [
+    "Iliohypogastric nerve.r"
+   ],
+   "triangles": {
+    "low": 300,
+    "medium": 950,
+    "full": 1100
+   },
+   "vertices": {
+    "low": 154,
+    "medium": 479,
+    "full": 554
+   },
+   "bbox": {
+    "min": [
+     -0.115511,
+     1.005526,
+     -0.043954
+    ],
+    "max": [
+     -0.013885,
+     1.132698,
+     0.013809
+    ]
+   },
+   "center": [
+    -0.064698,
+    1.069112,
+    -0.015072
+   ]
+  },
+  {
+   "id": "nerve.ilioinguinal_r",
+   "source_objects": [
+    "Ilio-inguinal nerve.r"
+   ],
+   "triangles": {
+    "low": 412,
+    "medium": 1300,
+    "full": 2020
+   },
+   "vertices": {
+    "low": 208,
+    "medium": 652,
+    "full": 1012
+   },
+   "bbox": {
+    "min": [
+     -0.122633,
+     0.84531,
+     -0.043699
+    ],
+    "max": [
+     -0.031003,
+     1.120097,
+     0.05413
+    ]
+   },
+   "center": [
+    -0.076818,
+    0.982704,
+    0.005215
+   ]
+  },
+  {
+   "id": "nerve.genitofemoral_r",
+   "source_objects": [
+    "Genitofemoral nerve.r",
+    "Femoral branch of genitofemoral nerve.r",
+    "Genital branch of genitofemoral nerve.r"
+   ],
+   "triangles": {
+    "low": 550,
+    "medium": 1742,
+    "full": 3460
+   },
+   "vertices": {
+    "low": 285,
+    "medium": 881,
+    "full": 1740
+   },
+   "bbox": {
+    "min": [
+     -0.056629,
+     0.759147,
+     -0.025352
+    ],
+    "max": [
+     -0.014158,
+     1.093499,
+     0.054825
+    ]
+   },
+   "center": [
+    -0.035393,
+    0.926323,
+    0.014737
+   ]
+  },
+  {
+   "id": "nerve.lateral_femoral_cutaneous_r",
+   "source_objects": [
+    "Lateral femoral cutaneous nerve.r"
+   ],
+   "triangles": {
+    "low": 720,
+    "medium": 2274,
+    "full": 4500
+   },
+   "vertices": {
+    "low": 366,
+    "medium": 1143,
+    "full": 2256
+   },
+   "bbox": {
+    "min": [
+     -0.158777,
+     0.554511,
+     -0.056828
+    ],
+    "max": [
+     -0.05049,
+     1.079604,
+     0.058844
+    ]
+   },
+   "center": [
+    -0.104633,
+    0.817058,
+    0.001008
+   ]
+  },
+  {
+   "id": "nerve.femoral_r",
+   "source_objects": [
+    "Femoral nerve.r",
+    "Anterior cutaneous branches of femoral nerve.r"
+   ],
+   "triangles": {
+    "low": 1236,
+    "medium": 3904,
+    "full": 5040
+   },
+   "vertices": {
+    "low": 626,
+    "medium": 1960,
+    "full": 2528
+   },
+   "bbox": {
+    "min": [
+     -0.090404,
+     0.500727,
+     -0.029289
+    ],
+    "max": [
+     -0.011329,
+     1.100931,
+     0.044565
+    ]
+   },
+   "center": [
+    -0.050866,
+    0.800829,
+    0.007638
+   ]
+  },
+  {
+   "id": "nerve.saphenous_r",
+   "source_objects": [
+    "Saphenous nerve.r",
+    "Infrapatellar branch of saphenous nerve.r",
+    "Medial crural cutaneous branches of saphenous nerve.r"
+   ],
+   "triangles": {
+    "low": 828,
+    "medium": 2618,
+    "full": 6260
+   },
+   "vertices": {
+    "low": 426,
+    "medium": 1321,
+    "full": 3142
+   },
+   "bbox": {
+    "min": [
+     -0.088212,
+     0.104075,
+     -0.105413
+    ],
+    "max": [
+     -0.024754,
+     0.861914,
+     0.052738
+    ]
+   },
+   "center": [
+    -0.056483,
+    0.482994,
+    -0.026338
+   ]
+  },
+  {
+   "id": "nerve.obturator_r",
+   "source_objects": [
+    "Obturator nerve.r",
+    "Anterior branch of obturator nerve.r",
+    "Posterior branch of obturator nerve.r"
+   ],
+   "triangles": {
+    "low": 686,
+    "medium": 2166,
+    "full": 4580
+   },
+   "vertices": {
+    "low": 353,
+    "medium": 1093,
+    "full": 2300
+   },
+   "bbox": {
+    "min": [
+     -0.06007,
+     0.557389,
+     -0.023536
+    ],
+    "max": [
+     -0.016365,
+     1.079206,
+     0.039302
+    ]
+   },
+   "center": [
+    -0.038218,
+    0.818297,
+    0.007883
+   ]
+  },
+  {
+   "id": "nerve.superior_gluteal_r",
+   "source_objects": [
+    "Superior gluteal nerve.r"
+   ],
+   "triangles": {
+    "low": 340,
+    "medium": 1076,
+    "full": 1440
+   },
+   "vertices": {
+    "low": 176,
+    "medium": 544,
+    "full": 726
+   },
+   "bbox": {
+    "min": [
+     -0.117683,
+     0.904478,
+     -0.041371
+    ],
+    "max": [
+     -0.029342,
+     0.965253,
+     -0.022302
+    ]
+   },
+   "center": [
+    -0.073513,
+    0.934866,
+    -0.031836
+   ]
+  },
+  {
+   "id": "nerve.inferior_gluteal_r",
+   "source_objects": [
+    "built:inferior_gluteal"
+   ],
+   "triangles": {
+    "low": 322,
+    "medium": 1016,
+    "full": 2260
+   },
+   "vertices": {
+    "low": 167,
+    "medium": 514,
+    "full": 1136
+   },
+   "bbox": {
+    "min": [
+     -0.099554,
+     0.831873,
+     -0.082965
+    ],
+    "max": [
+     -0.029972,
+     0.894449,
+     -0.037079
+    ]
+   },
+   "center": [
+    -0.064763,
+    0.863161,
+    -0.060022
+   ]
+  },
+  {
+   "id": "nerve.to_piriformis_r",
+   "source_objects": [
+    "Nerve to piriformis muscle.r"
+   ],
+   "triangles": {
+    "low": 176,
+    "medium": 556,
+    "full": 660
+   },
+   "vertices": {
+    "low": 92,
+    "medium": 282,
+    "full": 334
+   },
+   "bbox": {
+    "min": [
+     -0.068838,
+     0.88903,
+     -0.06114
+    ],
+    "max": [
+     -0.016229,
+     0.932782,
+     -0.037675
+    ]
+   },
+   "center": [
+    -0.042534,
+    0.910906,
+    -0.049408
+   ]
+  },
+  {
+   "id": "nerve.to_obturator_internus_r",
+   "source_objects": [
+    "built:to_obturator_internus",
+    "built:to_superior_gemellus"
+   ],
+   "triangles": {
+    "low": 180,
+    "medium": 572,
+    "full": 800
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 290,
+    "full": 404
+   },
+   "bbox": {
+    "min": [
+     -0.056358,
+     0.846006,
+     -0.060007
+    ],
+    "max": [
+     -0.039298,
+     0.894377,
+     -0.030505
+    ]
+   },
+   "center": [
+    -0.047828,
+    0.870191,
+    -0.045256
+   ]
+  },
+  {
+   "id": "nerve.to_quadratus_femoris_r",
+   "source_objects": [
+    "Nerve to quadratus femoris muscle.r"
+   ],
+   "triangles": {
+    "low": 368,
+    "medium": 1164,
+    "full": 2040
+   },
+   "vertices": {
+    "low": 192,
+    "medium": 590,
+    "full": 1028
+   },
+   "bbox": {
+    "min": [
+     -0.089562,
+     0.812325,
+     -0.042962
+    ],
+    "max": [
+     -0.019354,
+     1.008839,
+     -0.005135
+    ]
+   },
+   "center": [
+    -0.054458,
+    0.910582,
+    -0.024048
+   ]
+  },
+  {
+   "id": "nerve.posterior_femoral_cutaneous_r",
+   "source_objects": [
+    "Posterior femoral cutaneous nerve.r",
+    "Anterior root of posterior femoral cutaneous nerve.r",
+    "Posterior root of posterior femoral cutaneous nerve.r"
+   ],
+   "triangles": {
+    "low": 666,
+    "medium": 2104,
+    "full": 3700
+   },
+   "vertices": {
+    "low": 351,
+    "medium": 1070,
+    "full": 1868
+   },
+   "bbox": {
+    "min": [
+     -0.072597,
+     0.650973,
+     -0.095636
+    ],
+    "max": [
+     -0.011312,
+     0.978756,
+     -0.017902
+    ]
+   },
+   "center": [
+    -0.041954,
+    0.814865,
+    -0.056769
+   ]
+  },
+  {
+   "id": "nerve.pudendal_r",
+   "source_objects": [
+    "Pudendal nerve.r"
+   ],
+   "triangles": {
+    "low": 320,
+    "medium": 1010,
+    "full": 1520
+   },
+   "vertices": {
+    "low": 166,
+    "medium": 511,
+    "full": 766
+   },
+   "bbox": {
+    "min": [
+     -0.028975,
+     0.813724,
+     -0.082041
+    ],
+    "max": [
+     -0.008638,
+     0.929902,
+     0.022979
+    ]
+   },
+   "center": [
+    -0.018806,
+    0.871813,
+    -0.029531
+   ]
+  },
+  {
+   "id": "nerve.sciatic_r",
+   "source_objects": [
+    "Sciatic nerve.r"
+   ],
+   "triangles": {
+    "low": 1514,
+    "medium": 2920,
+    "full": 2920
+   },
+   "vertices": {
+    "low": 763,
+    "medium": 1466,
+    "full": 1466
+   },
+   "bbox": {
+    "min": [
+     -0.081021,
+     0.539432,
+     -0.070339
+    ],
+    "max": [
+     -0.016236,
+     0.978138,
+     -0.016253
+    ]
+   },
+   "center": [
+    -0.048629,
+    0.758785,
+    -0.043296
+   ]
+  },
+  {
+   "id": "nerve.tibial_r",
+   "source_objects": [
+    "Tibial nerve.r"
+   ],
+   "triangles": {
+    "low": 1216,
+    "medium": 2260,
+    "full": 2260
+   },
+   "vertices": {
+    "low": 610,
+    "medium": 1132,
+    "full": 1132
+   },
+   "bbox": {
+    "min": [
+     -0.097769,
+     0.057463,
+     -0.067376
+    ],
+    "max": [
+     -0.055387,
+     0.540466,
+     -0.0379
+    ]
+   },
+   "center": [
+    -0.076578,
+    0.298965,
+    -0.052638
+   ]
+  },
+  {
+   "id": "nerve.medial_plantar_r",
+   "source_objects": [
+    "Medial plantar nerve.r",
+    "Common plantar digital branches of medial plantar nerve",
+    "Proper plantar digital branches of medial plantar nerve.r"
+   ],
+   "triangles": {
+    "low": 518,
+    "medium": 1636,
+    "full": 3800
+   },
+   "vertices": {
+    "low": 279,
+    "medium": 838,
+    "full": 1920
+   },
+   "bbox": {
+    "min": [
+     -0.114532,
+     0.008871,
+     -0.055187
+    ],
+    "max": [
+     -0.057445,
+     0.058148,
+     0.130267
+    ]
+   },
+   "center": [
+    -0.085988,
+    0.033509,
+    0.03754
+   ]
+  },
+  {
+   "id": "nerve.lateral_plantar_r",
+   "source_objects": [
+    "Lateral plantar nerve.r",
+    "Common plantar digital branches of lateral plantar nerve.r",
+    "Proper plantar digital branches of lateral plantar nerve.r"
+   ],
+   "triangles": {
+    "low": 496,
+    "medium": 1570,
+    "full": 3380
+   },
+   "vertices": {
+    "low": 266,
+    "medium": 803,
+    "full": 1708
+   },
+   "bbox": {
+    "min": [
+     -0.146256,
+     0.006872,
+     -0.055296
+    ],
+    "max": [
+     -0.05744,
+     0.058015,
+     0.118778
+    ]
+   },
+   "center": [
+    -0.101848,
+    0.032443,
+    0.031741
+   ]
+  },
+  {
+   "id": "nerve.medial_sural_cutaneous_r",
+   "source_objects": [
+    "Medial sural cutaneous nerve.r"
+   ],
+   "triangles": {
+    "low": 226,
+    "medium": 540,
+    "full": 540
+   },
+   "vertices": {
+    "low": 115,
+    "medium": 272,
+    "full": 272
+   },
+   "bbox": {
+    "min": [
+     -0.077048,
+     0.410037,
+     -0.090924
+    ],
+    "max": [
+     -0.070072,
+     0.540302,
+     -0.039348
+    ]
+   },
+   "center": [
+    -0.07356,
+    0.47517,
+    -0.065136
+   ]
+  },
+  {
+   "id": "nerve.sural_r",
+   "source_objects": [
+    "Sural nerve.r"
+   ],
+   "triangles": {
+    "low": 750,
+    "medium": 2368,
+    "full": 2840
+   },
+   "vertices": {
+    "low": 381,
+    "medium": 1190,
+    "full": 1426
+   },
+   "bbox": {
+    "min": [
+     -0.144784,
+     0.012981,
+     -0.103248
+    ],
+    "max": [
+     -0.070315,
+     0.410336,
+     0.079372
+    ]
+   },
+   "center": [
+    -0.10755,
+    0.211659,
+    -0.011938
+   ]
+  },
+  {
+   "id": "nerve.common_fibular_r",
+   "source_objects": [
+    "Common fibular nerve.r",
+    "Sural communicating branch of common fibular nerve.r"
+   ],
+   "triangles": {
+    "low": 594,
+    "medium": 1300,
+    "full": 1300
+   },
+   "vertices": {
+    "low": 301,
+    "medium": 654,
+    "full": 654
+   },
+   "bbox": {
+    "min": [
+     -0.124427,
+     0.351457,
+     -0.101535
+    ],
+    "max": [
+     -0.075289,
+     0.540249,
+     -0.039307
+    ]
+   },
+   "center": [
+    -0.099858,
+    0.445853,
+    -0.070421
+   ]
+  },
+  {
+   "id": "nerve.lateral_sural_cutaneous_r",
+   "source_objects": [
+    "built:lateral_sural_cutaneous"
+   ],
+   "triangles": {
+    "low": 304,
+    "medium": 960,
+    "full": 2000
+   },
+   "vertices": {
+    "low": 154,
+    "medium": 482,
+    "full": 1002
+   },
+   "bbox": {
+    "min": [
+     -0.127786,
+     0.298434,
+     -0.099528
+    ],
+    "max": [
+     -0.085932,
+     0.505179,
+     -0.051356
+    ]
+   },
+   "center": [
+    -0.106859,
+    0.401806,
+    -0.075442
+   ]
+  },
+  {
+   "id": "nerve.superficial_fibular_r",
+   "source_objects": [
+    "Superficial fibular nerve.r",
+    "Medial dorsal cutaneous nerve of foot.r",
+    "Intermediate dorsal cutaneous nerve of foot.r",
+    "Dorsal digital branches of superficial fibular nerve.r"
+   ],
+   "triangles": {
+    "low": 736,
+    "medium": 2324,
+    "full": 6980
+   },
+   "vertices": {
+    "low": 396,
+    "medium": 1190,
+    "full": 3518
+   },
+   "bbox": {
+    "min": [
+     -0.137558,
+     0.013727,
+     -0.046942
+    ],
+    "max": [
+     -0.061075,
+     0.385474,
+     0.124827
+    ]
+   },
+   "center": [
+    -0.099316,
+    0.1996,
+    0.038942
+   ]
+  },
+  {
+   "id": "nerve.deep_fibular_r",
+   "source_objects": [
+    "Deep fibular nerve.r",
+    "Muscular branches of deep fibular nerve.r",
+    "Dorsal digital branches of deep fibular nerve.r"
+   ],
+   "triangles": {
+    "low": 520,
+    "medium": 1646,
+    "full": 3480
+   },
+   "vertices": {
+    "low": 268,
+    "medium": 831,
+    "full": 1748
+   },
+   "bbox": {
+    "min": [
+     -0.123214,
+     0.01448,
+     -0.046858
+    ],
+    "max": [
+     -0.068716,
+     0.385612,
+     0.126813
+    ]
+   },
+   "center": [
+    -0.095965,
+    0.200046,
+    0.039978
+   ]
+  }
+ ]
+}

@@ -232,9 +232,12 @@ export class MuscleMotion {
       part._muscleHash = { H, hash };
       part._roomW = new Map();
     }
-    const key = R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
-    let r = part._roomW.get( key );
-    if ( r !== undefined ) return r;
+    // (perf) a point of the bent mesh is cached by its index, like _free; other points by their place
+    const vx = this._vx, ix = vx && this._ix( part, vx );
+    if ( ix && ix.r[ vx.i ] >= 0 ) return ix.r[ vx.i ];
+    const key = ix ? null : R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
+    let r = key && part._roomW.get( key );
+    if ( r != null ) return r;
     const { H, hash } = part._muscleHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
     let m = 0.03 * 0.03;
     for ( let a = - 3; a <= 3; a ++ ) for ( let c = - 3; c <= 3; c ++ ) for ( let d = - 3; d <= 3; d ++ ) {
@@ -245,7 +248,7 @@ export class MuscleMotion {
       }
     }
     r = Math.sqrt( m );
-    part._roomW.set( key, r );
+    if ( ix ) ix.r[ vx.i ] = r; else part._roomW.set( key, r );
     return r;
   }
 
@@ -268,9 +271,13 @@ export class MuscleMotion {
       part._boneHash = { H, hash };
       part._freeW = new Map();
     }
-    const key = R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
-    let f = part._freeW.get( key );
-    if ( f !== undefined ) return smooth( lo, hi, f );
+    // (2026-12-18, perf) a point of the mesh being bent: cached by its index (a text key for every point on every
+    // frame cost more than the bending itself); other points (the drawn lines) by their place
+    const vx = this._vx, ix = vx && this._ix( part, vx );
+    if ( ix && ix.d[ vx.i ] >= 0 ) return smooth( lo, hi, ix.d[ vx.i ] );
+    const key = ix ? null : R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
+    let f = key && part._freeW.get( key );
+    if ( f != null ) return smooth( lo, hi, f );
     const { H, hash } = part._boneHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
     let m = 0.02 * 0.02;
     for ( let a = - 2; a <= 2; a ++ ) for ( let c = - 2; c <= 2; c ++ ) for ( let d = - 2; d <= 2; d ++ ) {
@@ -281,8 +288,17 @@ export class MuscleMotion {
       }
     }
     f = Math.sqrt( m );   // (cached: the distance to the nearest bone point, up to 20 mm)
-    part._freeW.set( key, f );
+    if ( ix ) ix.d[ vx.i ] = f; else part._freeW.set( key, f );
     return smooth( lo, hi, f );
+  }
+
+  // the caches by point index of one array of points (a mesh's geometry, a run of drawn lines): the distance to the
+  // nearest bone (d, -1: not yet) and the bone weights (w)
+  _ix( part, vx ) {
+    const all = part._ixs || ( part._ixs = new WeakMap() );
+    let ix = all.get( vx.g );
+    if ( ! ix ) all.set( vx.g, ix = { d: new Float32Array( vx.n ).fill( -1 ), r: new Float32Array( vx.n ).fill( -1 ), w: new Array( vx.n ), bones: null } );
+    return ix;
   }
 
   // a contract motion without an axis: from the fixed end toward the muscle's centre
@@ -300,7 +316,7 @@ export class MuscleMotion {
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
            c.min[ 2 ] > b.max[ 2 ] + pad || c.max[ 2 ] < b.min[ 2 ] - pad ) continue;
-      // (2026-12-18) the bone's points near the muscle, up to 400 of them: a coarse sample of the whole bone (96 points
+      // (2026-12-18) the bone's points near the muscle, up to 4000 of them (400 left the rotator cuff nearer the humerus than the scapula it lies on): a coarse sample of the whole bone (96 points
       // over a femur) left an attachment nearer the other bone's sample, so it slid off its own bone
       const pos = q.mesh.geometry.getAttribute( 'position' ), near = [], pts = [];
       for ( let i = 0; i < pos.count; i ++ ) {
@@ -309,7 +325,7 @@ export class MuscleMotion {
         near.push( i );
       }
       if ( ! near.length ) continue;
-      const step = Math.max( 1, near.length / 400 );
+      const step = Math.max( 1, near.length / 4000 );
       for ( let k = 0; k < near.length; k += step ) { const i = near[ Math.floor( k ) ]; pts.push( pos.getX( i ), pos.getY( i ), pos.getZ( i ) ); }
       out.push( { id, pts } );
     }
@@ -319,8 +335,12 @@ export class MuscleMotion {
   // a point's weights over those bones: inverse distance to the 4th power, the three nearest (cached by point)
   _skinWeights( part, bones, R0 ) {
     const cache = part._skinW || ( part._skinW = new Map() );
-    const key = R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
-    let w = cache.get( key );
+    // (perf: by the point's index while a mesh is bent, see _free)
+    const vx = this._vx, ix = vx && this._ix( part, vx );
+    if ( ix && ix.bones !== bones ) { ix.bones = bones; ix.w = new Array( vx.n ); }
+    if ( ix && ix.w[ vx.i ] ) return ix.w[ vx.i ];
+    const key = ix ? null : R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
+    let w = key && cache.get( key );
     if ( w ) return w;
     const ds = bones.map( ( b, i ) => {
       let m = Infinity;
@@ -331,10 +351,14 @@ export class MuscleMotion {
       }
       return [ i, Math.sqrt( m ) ];
     } ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] ).slice( 0, 3 );
+    // a point lying on a bone (within 2.5 mm, as tests/motion_attach.mjs counts it) goes with that bone alone: a
+    // tendon pressed between two bones (the rotator cuff under the acromion, over the head of the humerus) was
+    // dragged halfway by the other one (arm thread 2026-12-18)
+    if ( ds[ 0 ][ 1 ] < 0.0025 ) { w = [ [ ds[ 0 ][ 0 ], 1 ] ]; if ( ix ) ix.w[ vx.i ] = w; else cache.set( key, w ); return w; }
     const raw = ds.map( ( [ i, d ] ) => [ i, 1 / Math.pow( Math.max( d, 0.002 ), 4 ) ] );
     const sum = raw.reduce( ( a, [ , x ] ) => a + x, 0 ) || 1;
     w = raw.map( ( [ i, x ] ) => [ i, x / sum ] );
-    cache.set( key, w );
+    if ( ix ) ix.w[ vx.i ] = w; else cache.set( key, w );
     return w;
   }
 
@@ -394,7 +418,9 @@ export class MuscleMotion {
     const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' );
     const R0 = new THREE.Vector3(), P = new THREE.Vector3(), N = new THREE.Vector3(), Q = new THREE.Vector3();
     const nr = new THREE.Matrix3();
+    const vx = this._vx = { g, n: pos.count, i: 0 };
     for ( let i = 0; i < pos.count; i ++ ) {
+      vx.i = i;
       R0.fromArray( s.pos, i * 3 );
       this._bendPoint( part, e, R0, P );
       pos.setXYZ( i, P.x, P.y, P.z );
@@ -411,9 +437,13 @@ export class MuscleMotion {
         nrm.setXYZ( i, N.x, N.y, N.z );
       }
     }
+    this._vx = null;
     pos.needsUpdate = true;
     if ( nrm ) nrm.needsUpdate = true;
-    g.computeBoundingSphere();
+    // (perf: the bounds a few times a second, not on every frame; the mesh is not culled while it is bent)
+    const now = performance.now();
+    if ( ! s.boundsAt || now - s.boundsAt > 250 ) { s.boundsAt = now; g.computeBoundingSphere(); }
+    part.mesh.frustumCulled = false;
   }
 
   _restoreMesh( id ) {
@@ -427,6 +457,8 @@ export class MuscleMotion {
       g.computeBoundingSphere();
     }
     if ( s?.g ) this.v._motionRest?.delete( s.g );
+    const m = this.v.parts.get( id )?.mesh;
+    if ( m ) m.frustumCulled = true;
     this.saved.delete( id );
   }
 
@@ -434,7 +466,7 @@ export class MuscleMotion {
   relevel() {
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
-    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = part._muscleHash = part._roomW = null; }
+    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = part._ixs = part._muscleHash = part._roomW = null; }
     this.plan = new Map();
     this.set( this.t );
   }
@@ -468,13 +500,17 @@ export class MuscleMotion {
         if ( ! rest.saved.has( slot ) ) rest.saved.set( slot, [ A.array.slice( start * 3, ( start + n ) * 3 ), B.array.slice( start * 3, ( start + n ) * 3 ) ] );
         const [ a0, b0 ] = rest.saved.get( slot );
         for ( const [ src, dst ] of [ [ a0, A ], [ b0, B ] ] ) {
+          // (perf: the end points' weights cached by index, as a mesh's points; src is this run's own resting copy)
+          const vx = this._vx = { g: src, n, i: 0 };
           for ( let i = 0; i < n; i ++ ) {
+            vx.i = i;
             R0.fromArray( src, i * 3 );
             this._bendPoint( part, e, R0, P );
             if ( e.M ) P.applyMatrix4( e.M );
             const o = ( start + i ) * 3;
             dst.array[ o ] = P.x; dst.array[ o + 1 ] = P.y; dst.array[ o + 2 ] = P.z;
           }
+          this._vx = null;
           dst.addUpdateRange( start * 3, n * 3 );
           dst.needsUpdate = true;
         }

@@ -1,0 +1,1970 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.upper_limb_nerves.brachial_plexus_roots.origin",
+   "about": "nerve.brachial_plexus_roots",
+   "kind": "origin",
+   "text": {
+    "vi": "Các rễ của đám rối cánh tay là nhánh trước các thần kinh sống C5, C6, C7, C8 và T1.",
+    "en": "The roots of the brachial plexus are the anterior rami of spinal nerves C5, C6, C7, C8 and T1."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.brachial_plexus_roots.function",
+   "about": "nerve.brachial_plexus_roots",
+   "kind": "function",
+   "text": {
+    "vi": "Các rễ cho thần kinh lưng vai (C5) và thần kinh ngực dài (C5–C7), rồi hợp thành ba thân.",
+    "en": "The roots give the dorsal scapular (C5) and long thoracic (C5–C7) nerves, then join into the three trunks."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.superior_trunk.origin",
+   "about": "nerve.superior_trunk",
+   "kind": "origin",
+   "text": {
+    "vi": "Thân trên được tạo bởi rễ C5 và C6.",
+    "en": "The superior trunk is formed by the C5 and C6 roots."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.superior_trunk.function",
+   "about": "nerve.superior_trunk",
+   "kind": "function",
+   "text": {
+    "vi": "Thân trên cho thần kinh trên vai và thần kinh cơ dưới đòn, rồi chia phần trước và phần sau.",
+    "en": "The superior trunk gives the suprascapular nerve and the nerve to subclavius, then splits into anterior and posterior divisions."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.middle_trunk.origin",
+   "about": "nerve.middle_trunk",
+   "kind": "origin",
+   "text": {
+    "vi": "Thân giữa là phần tiếp nối của rễ C7.",
+    "en": "The middle trunk is the continuation of the C7 root."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.middle_trunk.function",
+   "about": "nerve.middle_trunk",
+   "kind": "function",
+   "text": {
+    "vi": "Thân giữa chia thành phần trước (vào bó ngoài) và phần sau (vào bó sau).",
+    "en": "The middle trunk splits into an anterior division (to the lateral cord) and a posterior division (to the posterior cord)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.inferior_trunk.origin",
+   "about": "nerve.inferior_trunk",
+   "kind": "origin",
+   "text": {
+    "vi": "Thân dưới được tạo bởi rễ C8 và T1.",
+    "en": "The inferior trunk is formed by the C8 and T1 roots."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.inferior_trunk.function",
+   "about": "nerve.inferior_trunk",
+   "kind": "function",
+   "text": {
+    "vi": "Thân dưới chia thành phần trước (thành bó trong) và phần sau (vào bó sau).",
+    "en": "The inferior trunk splits into an anterior division (becoming the medial cord) and a posterior division (to the posterior cord)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.lateral_cord.origin",
+   "about": "nerve.lateral_cord",
+   "kind": "origin",
+   "text": {
+    "vi": "Bó ngoài được tạo bởi phần trước của thân trên và thân giữa; nó nằm ngoài động mạch nách.",
+    "en": "The lateral cord is formed by the anterior divisions of the superior and middle trunks; it lies lateral to the axillary artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.lateral_cord.function",
+   "about": "nerve.lateral_cord",
+   "kind": "function",
+   "text": {
+    "vi": "Bó ngoài cho thần kinh ngực ngoài, thần kinh cơ bì và rễ ngoài thần kinh giữa.",
+    "en": "The lateral cord gives the lateral pectoral nerve, the musculocutaneous nerve and the lateral root of the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_cord.origin",
+   "about": "nerve.medial_cord",
+   "kind": "origin",
+   "text": {
+    "vi": "Bó trong là phần tiếp nối của phần trước thân dưới.",
+    "en": "The medial cord is the continuation of the anterior division of the inferior trunk."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_cord.function",
+   "about": "nerve.medial_cord",
+   "kind": "function",
+   "text": {
+    "vi": "Bó trong cho thần kinh ngực trong, thần kinh bì cánh tay trong, thần kinh bì cẳng tay trong, thần kinh trụ và rễ trong thần kinh giữa.",
+    "en": "The medial cord gives the medial pectoral nerve, the medial cutaneous nerves of the arm and forearm, the ulnar nerve and the medial root of the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.posterior_cord.origin",
+   "about": "nerve.posterior_cord",
+   "kind": "origin",
+   "text": {
+    "vi": "Bó sau được tạo bởi phần sau của cả ba thân; nó nằm sau động mạch nách.",
+    "en": "The posterior cord is formed by the posterior divisions of all three trunks; it lies behind the axillary artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.posterior_cord.function",
+   "about": "nerve.posterior_cord",
+   "kind": "function",
+   "text": {
+    "vi": "Bó sau cho các thần kinh dưới vai, thần kinh ngực – lưng, thần kinh nách và thần kinh quay.",
+    "en": "The posterior cord gives the subscapular nerves, the thoracodorsal nerve, the axillary nerve and the radial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.dorsal_scapular.origin",
+   "about": "nerve.dorsal_scapular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh lưng vai tách từ rễ C5 của đám rối cánh tay.",
+    "en": "The dorsal scapular nerve arises from the C5 root of the brachial plexus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.dorsal_scapular.function",
+   "about": "nerve.dorsal_scapular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh lưng vai chi phối cơ nâng vai và các cơ trám.",
+    "en": "The dorsal scapular nerve supplies levator scapulae and the rhomboids."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.long_thoracic.origin",
+   "about": "nerve.long_thoracic",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh ngực dài tách từ các rễ C5, C6 và C7.",
+    "en": "The long thoracic nerve arises from the C5, C6 and C7 roots."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.long_thoracic.function",
+   "about": "nerve.long_thoracic",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh ngực dài chi phối cơ răng trước.",
+    "en": "The long thoracic nerve supplies serratus anterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.subclavian.origin",
+   "about": "nerve.subclavian",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh cơ dưới đòn tách từ thân trên (C5, C6).",
+    "en": "The nerve to subclavius arises from the superior trunk (C5, C6)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.subclavian.function",
+   "about": "nerve.subclavian",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh cơ dưới đòn chi phối cơ dưới đòn.",
+    "en": "The nerve to subclavius supplies subclavius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.suprascapular.origin",
+   "about": "nerve.suprascapular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh trên vai tách từ thân trên (C5, C6).",
+    "en": "The suprascapular nerve arises from the superior trunk (C5, C6)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.suprascapular.function",
+   "about": "nerve.suprascapular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh trên vai chi phối cơ trên gai và cơ dưới gai.",
+    "en": "The suprascapular nerve supplies supraspinatus and infraspinatus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.lateral_pectoral.origin",
+   "about": "nerve.lateral_pectoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh ngực ngoài tách từ bó ngoài.",
+    "en": "The lateral pectoral nerve arises from the lateral cord."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.lateral_pectoral.function",
+   "about": "nerve.lateral_pectoral",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh ngực ngoài chi phối cơ ngực lớn.",
+    "en": "The lateral pectoral nerve supplies pectoralis major."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_pectoral.origin",
+   "about": "nerve.medial_pectoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh ngực trong tách từ bó trong.",
+    "en": "The medial pectoral nerve arises from the medial cord."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_pectoral.function",
+   "about": "nerve.medial_pectoral",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh ngực trong chi phối cơ ngực bé.",
+    "en": "The medial pectoral nerve supplies pectoralis minor."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.upper_subscapular.origin",
+   "about": "nerve.upper_subscapular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh dưới vai trên tách từ bó sau.",
+    "en": "The upper subscapular nerve arises from the posterior cord."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.upper_subscapular.function",
+   "about": "nerve.upper_subscapular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh dưới vai trên chi phối cơ dưới vai.",
+    "en": "The upper subscapular nerve supplies subscapularis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.lower_subscapular.origin",
+   "about": "nerve.lower_subscapular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh dưới vai dưới tách từ bó sau.",
+    "en": "The lower subscapular nerve arises from the posterior cord."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.lower_subscapular.function",
+   "about": "nerve.lower_subscapular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh dưới vai dưới chi phối cơ dưới vai và cơ tròn lớn.",
+    "en": "The lower subscapular nerve supplies subscapularis and teres major."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.thoracodorsal.origin",
+   "about": "nerve.thoracodorsal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh ngực – lưng tách từ bó sau.",
+    "en": "The thoracodorsal nerve arises from the posterior cord."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.thoracodorsal.function",
+   "about": "nerve.thoracodorsal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh ngực – lưng chi phối cơ lưng rộng.",
+    "en": "The thoracodorsal nerve supplies latissimus dorsi."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.musculocutaneous.origin",
+   "about": "nerve.musculocutaneous",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh cơ bì tách từ bó ngoài (C5–C7).",
+    "en": "The musculocutaneous nerve arises from the lateral cord (C5–C7)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.musculocutaneous.function",
+   "about": "nerve.musculocutaneous",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh cơ bì chi phối cơ quạ cánh tay, cơ nhị đầu cánh tay và cơ cánh tay; nhánh tận là thần kinh bì cẳng tay ngoài, cảm giác da mặt ngoài cẳng tay.",
+    "en": "The musculocutaneous nerve supplies coracobrachialis, biceps brachii and brachialis; it ends as the lateral cutaneous nerve of forearm, to the skin of the lateral forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.median.origin",
+   "about": "nerve.median",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh giữa có hai rễ, từ bó ngoài và bó trong.",
+    "en": "The median nerve has two roots, from the lateral and medial cords."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.median.function",
+   "about": "nerve.median",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh giữa chi phối phần lớn các cơ gấp ở cẳng tay, các cơ mô cái và hai cơ giun ngoài; cảm giác da gan tay phía ngoài và ba ngón rưỡi ngoài.",
+    "en": "The median nerve supplies most forearm flexors, the thenar muscles and the two lateral lumbricals; it gives sensation to the lateral palm and the lateral three and a half fingers."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.ulnar.origin",
+   "about": "nerve.ulnar",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh trụ tách từ bó trong.",
+    "en": "The ulnar nerve arises from the medial cord."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.ulnar.function",
+   "about": "nerve.ulnar",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh trụ chi phối cơ gấp cổ tay trụ, nửa trong cơ gấp các ngón sâu và phần lớn các cơ nội tại bàn tay; cảm giác da một ngón rưỡi trong.",
+    "en": "The ulnar nerve supplies flexor carpi ulnaris, the medial half of flexor digitorum profundus and most intrinsic muscles of the hand; it gives sensation to the medial one and a half fingers."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.radial.origin",
+   "about": "nerve.radial",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh quay tách từ bó sau (C5–T1).",
+    "en": "The radial nerve arises from the posterior cord (C5–T1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.radial.function",
+   "about": "nerve.radial",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh quay chi phối cơ tam đầu cánh tay và các cơ duỗi ở cẳng tay sau; cảm giác da mặt sau cánh tay, cẳng tay và mu tay phía ngoài.",
+    "en": "The radial nerve supplies triceps brachii and the extensors of the back of the forearm; it gives sensation to the back of the arm and forearm and the lateral back of the hand."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.axillary.origin",
+   "about": "nerve.axillary",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh nách tách từ bó sau (C5, C6).",
+    "en": "The axillary nerve arises from the posterior cord (C5, C6)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.axillary.function",
+   "about": "nerve.axillary",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh nách chi phối cơ delta và cơ tròn bé; cảm giác da vùng phủ phần dưới cơ delta.",
+    "en": "The axillary nerve supplies deltoid and teres minor; it gives sensation to the skin over the lower deltoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_cutaneous_arm.origin",
+   "about": "nerve.medial_cutaneous_arm",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bì cánh tay trong tách từ bó trong (C8, T1).",
+    "en": "The medial cutaneous nerve of arm arises from the medial cord (C8, T1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_cutaneous_arm.function",
+   "about": "nerve.medial_cutaneous_arm",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bì cánh tay trong cảm giác da mặt trong cánh tay.",
+    "en": "The medial cutaneous nerve of arm supplies the skin of the medial side of the arm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_cutaneous_forearm.origin",
+   "about": "nerve.medial_cutaneous_forearm",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bì cẳng tay trong tách từ bó trong (C8, T1).",
+    "en": "The medial cutaneous nerve of forearm arises from the medial cord (C8, T1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.medial_cutaneous_forearm.function",
+   "about": "nerve.medial_cutaneous_forearm",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bì cẳng tay trong cảm giác da mặt trong cẳng tay.",
+    "en": "The medial cutaneous nerve of forearm supplies the skin of the medial side of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.pectoralis_major.lateral_pectoral",
+   "about": "nerve.lateral_pectoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngực ngoài chi phối vận động cơ ngực lớn.",
+    "en": "The lateral pectoral nerve supplies pectoralis major."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.pectoralis_major"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.pectoralis_major.medial_pectoral",
+   "about": "nerve.medial_pectoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngực trong chi phối vận động cơ ngực lớn.",
+    "en": "The medial pectoral nerve supplies pectoralis major."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.pectoralis_major"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.pectoralis_minor.medial_pectoral",
+   "about": "nerve.medial_pectoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngực trong chi phối vận động cơ ngực bé.",
+    "en": "The medial pectoral nerve supplies pectoralis minor."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.pectoralis_minor"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.subclavius.subclavian",
+   "about": "nerve.subclavian",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ dưới đòn chi phối vận động cơ dưới đòn.",
+    "en": "The nerve to subclavius supplies subclavius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.subclavius"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.serratus_anterior.long_thoracic",
+   "about": "nerve.long_thoracic",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngực dài chi phối vận động cơ răng trước.",
+    "en": "The long thoracic nerve supplies serratus anterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.serratus_anterior"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.deltoid.axillary",
+   "about": "nerve.axillary",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh nách chi phối vận động cơ delta.",
+    "en": "The axillary nerve supplies deltoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.deltoid"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.supraspinatus.suprascapular",
+   "about": "nerve.suprascapular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trên vai chi phối vận động cơ trên gai.",
+    "en": "The suprascapular nerve supplies supraspinatus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.supraspinatus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.infraspinatus.suprascapular",
+   "about": "nerve.suprascapular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trên vai chi phối vận động cơ dưới gai.",
+    "en": "The suprascapular nerve supplies infraspinatus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.infraspinatus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.teres_minor.axillary",
+   "about": "nerve.axillary",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh nách chi phối vận động cơ tròn bé.",
+    "en": "The axillary nerve supplies teres minor."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.teres_minor"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.teres_major.lower_subscapular",
+   "about": "nerve.lower_subscapular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh dưới vai dưới chi phối vận động cơ tròn lớn.",
+    "en": "The lower subscapular nerve supplies teres major."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.teres_major"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.subscapularis.upper_subscapular",
+   "about": "nerve.upper_subscapular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh dưới vai trên chi phối vận động phần trên cơ dưới vai.",
+    "en": "The upper subscapular nerve supplies the upper part of subscapularis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.subscapularis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.subscapularis.lower_subscapular",
+   "about": "nerve.lower_subscapular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh dưới vai dưới chi phối vận động phần dưới cơ dưới vai.",
+    "en": "The lower subscapular nerve supplies the lower part of subscapularis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.subscapularis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.biceps_brachii.musculocutaneous",
+   "about": "nerve.musculocutaneous",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ bì chi phối vận động cơ nhị đầu cánh tay.",
+    "en": "The musculocutaneous nerve supplies biceps brachii."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.biceps_brachii"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.coracobrachialis.musculocutaneous",
+   "about": "nerve.musculocutaneous",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ bì chi phối vận động cơ quạ cánh tay.",
+    "en": "The musculocutaneous nerve supplies coracobrachialis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.coracobrachialis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.brachialis.musculocutaneous",
+   "about": "nerve.musculocutaneous",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ bì chi phối vận động cơ cánh tay.",
+    "en": "The musculocutaneous nerve supplies brachialis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.brachialis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.triceps_brachii.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ tam đầu cánh tay.",
+    "en": "The radial nerve supplies triceps brachii."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.triceps_brachii"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.anconeus.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ khuỷu.",
+    "en": "The radial nerve supplies anconeus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.anconeus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.brachioradialis.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ cánh tay quay.",
+    "en": "The radial nerve supplies brachioradialis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.brachioradialis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_carpi_radialis_longus.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi cổ tay quay dài.",
+    "en": "The radial nerve supplies extensor carpi radialis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_carpi_radialis_longus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_carpi_radialis_brevis.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi cổ tay quay ngắn.",
+    "en": "The radial nerve supplies extensor carpi radialis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_carpi_radialis_brevis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.supinator.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ ngửa.",
+    "en": "The radial nerve supplies supinator."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.supinator"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_digitorum.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi các ngón.",
+    "en": "The radial nerve supplies extensor digitorum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_digitorum"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_digiti_minimi.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi ngón út.",
+    "en": "The radial nerve supplies extensor digiti minimi."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_digiti_minimi"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_carpi_ulnaris.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi cổ tay trụ.",
+    "en": "The radial nerve supplies extensor carpi ulnaris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_carpi_ulnaris"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.abductor_pollicis_longus.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ dạng ngón cái dài.",
+    "en": "The radial nerve supplies abductor pollicis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.abductor_pollicis_longus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_pollicis_brevis.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi ngón cái ngắn.",
+    "en": "The radial nerve supplies extensor pollicis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_pollicis_brevis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_pollicis_longus.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi ngón cái dài.",
+    "en": "The radial nerve supplies extensor pollicis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_pollicis_longus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.extensor_indicis.radial",
+   "about": "nerve.radial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh quay chi phối vận động cơ duỗi ngón trỏ.",
+    "en": "The radial nerve supplies extensor indicis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.extensor_indicis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.pronator_teres.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ sấp tròn.",
+    "en": "The median nerve supplies pronator teres."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.pronator_teres"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_carpi_radialis.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ gấp cổ tay quay.",
+    "en": "The median nerve supplies flexor carpi radialis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_carpi_radialis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.palmaris_longus.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ gan tay dài.",
+    "en": "The median nerve supplies palmaris longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.palmaris_longus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_digitorum_superficialis.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ gấp các ngón nông.",
+    "en": "The median nerve supplies flexor digitorum superficialis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_digitorum_superficialis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_pollicis_longus.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ gấp ngón cái dài.",
+    "en": "The median nerve supplies flexor pollicis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_pollicis_longus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.pronator_quadratus.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ sấp vuông.",
+    "en": "The median nerve supplies pronator quadratus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.pronator_quadratus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.abductor_pollicis_brevis.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ dạng ngón cái ngắn.",
+    "en": "The median nerve supplies abductor pollicis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.abductor_pollicis_brevis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_pollicis_brevis.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ gấp ngón cái ngắn.",
+    "en": "The median nerve supplies flexor pollicis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_pollicis_brevis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.opponens_pollicis.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động cơ đối ngón cái.",
+    "en": "The median nerve supplies opponens pollicis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.opponens_pollicis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_digitorum_profundus.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động nửa ngoài cơ gấp các ngón sâu (qua thần kinh gian cốt trước).",
+    "en": "The median nerve supplies the lateral half of flexor digitorum profundus (through the anterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_digitorum_profundus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_digitorum_profundus.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động nửa trong cơ gấp các ngón sâu.",
+    "en": "The ulnar nerve supplies the medial half of flexor digitorum profundus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_digitorum_profundus"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.lumbricals_hand.median",
+   "about": "nerve.median",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh giữa chi phối vận động hai cơ giun ngoài.",
+    "en": "The median nerve supplies the two lateral lumbricals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.lumbricals_hand"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.lumbricals_hand.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động hai cơ giun trong.",
+    "en": "The ulnar nerve supplies the two medial lumbricals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.lumbricals_hand"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_carpi_ulnaris.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động cơ gấp cổ tay trụ.",
+    "en": "The ulnar nerve supplies flexor carpi ulnaris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_carpi_ulnaris"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.adductor_pollicis.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động cơ khép ngón cái.",
+    "en": "The ulnar nerve supplies adductor pollicis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.adductor_pollicis"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.abductor_digiti_minimi_hand.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động cơ dạng ngón út.",
+    "en": "The ulnar nerve supplies abductor digiti minimi of the hand."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.abductor_digiti_minimi_hand"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.flexor_digiti_minimi_brevis_hand.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động cơ gấp ngón út ngắn.",
+    "en": "The ulnar nerve supplies flexor digiti minimi brevis of the hand."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.flexor_digiti_minimi_brevis_hand"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.opponens_digiti_minimi.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động cơ đối ngón út.",
+    "en": "The ulnar nerve supplies opponens digiti minimi."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.opponens_digiti_minimi"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.palmar_interossei.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động các cơ gian cốt gan tay.",
+    "en": "The ulnar nerve supplies palmar interossei."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.palmar_interossei"
+  },
+  {
+   "id": "f.upper_limb_nerves.supply.dorsal_interossei_hand.ulnar",
+   "about": "nerve.ulnar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh trụ chi phối vận động các cơ gian cốt mu tay.",
+    "en": "The ulnar nerve supplies dorsal interossei of the hand."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "muscle": "muscle.dorsal_interossei_hand"
+  },
+  {
+   "id": "f.upper_limb_nerves.n_brachial_plexus",
+   "about": "n_brachial_plexus",
+   "kind": "origin",
+   "text": {
+    "vi": "Đám rối cánh tay được tạo bởi nhánh trước các thần kinh sống C5 đến T1; các rễ hợp thành ba thân, mỗi thân chia phần trước và phần sau, rồi hợp thành ba bó.",
+    "en": "The brachial plexus is formed by the anterior rami of spinal nerves C5 to T1; the roots join into three trunks, each trunk splits into an anterior and a posterior division, and these join into three cords."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.n_bp_supraclavicular",
+   "about": "n_bp_supraclavicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Phần trên đòn gồm các rễ, các thân và các nhánh tách từ rễ và thân.",
+    "en": "The supraclavicular part is made of the roots, the trunks and the branches that leave them."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "ta98-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.n_bp_infraclavicular",
+   "about": "n_bp_infraclavicular",
+   "kind": "origin",
+   "text": {
+    "vi": "Phần dưới đòn gồm các bó và các nhánh của chúng.",
+    "en": "The infraclavicular part is made of the cords and their branches."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "ta98-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.n_bp_collateral",
+   "about": "n_bp_collateral",
+   "kind": "origin",
+   "text": {
+    "vi": "Các nhánh bên phần dưới đòn tách từ các bó: thần kinh ngực ngoài (bó ngoài), thần kinh ngực trong (bó trong), các thần kinh dưới vai và thần kinh ngực – lưng (bó sau).",
+    "en": "The collateral branches of the infraclavicular part leave the cords: the lateral pectoral nerve (lateral cord), the medial pectoral nerve (medial cord), the subscapular and thoracodorsal nerves (posterior cord)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.upper_limb_nerves.n_bp_terminal",
+   "about": "n_bp_terminal",
+   "kind": "origin",
+   "text": {
+    "vi": "Bó ngoài cho thần kinh cơ bì và rễ ngoài thần kinh giữa; bó trong cho rễ trong thần kinh giữa, thần kinh trụ, thần kinh bì cánh tay trong và thần kinh bì cẳng tay trong; bó sau cho thần kinh nách và thần kinh quay.",
+    "en": "The lateral cord ends as the musculocutaneous nerve and the lateral root of the median nerve; the medial cord as the medial root of the median nerve, the ulnar nerve and the medial cutaneous nerves of the arm and forearm; the posterior cord as the axillary and radial nerves."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-than-kinh-chi-tren"
+    },
+    {
+     "ref": "wp-brachial-plexus"
+    },
+    {
+     "ref": "tma-brachial-plexus"
+    }
+   ]
+  }
+ ]
+}

@@ -914,6 +914,14 @@ async function endCover() {
   const cover = window.__skull?.cover;
   if ( ! cover?.element() ) return;
   if ( drawerOpen() && treeReady ) await Promise.race( [ treeReady.catch( () => {} ), new Promise( ( r ) => setTimeout( r, 1500 ) ) ] );
+  // 2026-12-18 (his report): a notes page asked for by the address (My notes, a page of another region):
+  // the cover lifts on the open page, not on the 3D view first (at most 8 s)
+  if ( /^page:/.test( params.get( 'notes' ) || '' ) ) {
+    const until = performance.now() + 8000;
+    while ( ! window.skullApp?.notesReady && performance.now() < until ) await new Promise( ( r ) => setTimeout( r, 50 ) );
+    const ready = window.skullApp?.notesReady;
+    if ( ready ) await Promise.race( [ ready.then( ( n ) => n?.addressOpen ).catch( () => {} ), new Promise( ( r ) => setTimeout( r, Math.max( 0, until - performance.now() ) ) ) ] );
+  }
   await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
   cover.hide( ! reducedMotion() );
 }
