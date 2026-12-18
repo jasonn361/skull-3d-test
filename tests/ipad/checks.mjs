@@ -293,16 +293,17 @@ export const CHECKS = [
     },
   },
   {
-    // the person (2026-12-17): Vietnamese cards carry the official Latin name as its own labelled
-    // line; the English view has none (one language per view, Latin only on that line)
-    id: 'latin', title: 'Latin name: a labelled line on the Vietnamese card only',
+    // the person: Vietnamese cards carry the official Latin name as its own labelled line (2026-12-17),
+    // and English cards too (2026-12-18): "Tên Latin: …" / "Latin: …", Latin only on that line
+    id: 'latin', title: 'Latin name: a labelled line on the Vietnamese and English cards',
     async run( t ) {
       const p = t.page;
+      const line = () => p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
       await L.dismissHints( p );
       if ( ! await tapBone( t ) ) return;
       await L.dismissHints( p );
       await p.waitForTimeout( 800 );
-      const vi = await p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
+      const vi = await line();
       t.ok( !! vi && vi.shown && /^Tên Latin: \S/.test( vi.text ), 'the Vietnamese card shows "Tên Latin: …"', JSON.stringify( vi ) );
       await t.shot( 'vietnamese-card-latin' );
       await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
@@ -310,8 +311,9 @@ export const CHECKS = [
       await L.dismissHints( p );
       if ( await tapBone( t ) ) {
         await p.waitForTimeout( 800 );
-        const en = await p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
-        t.ok( !! en && ! en.shown, 'the English card has no Latin line', JSON.stringify( en ) );
+        const en = await line();
+        t.ok( !! en && en.shown && /^Latin: \S/.test( en.text ) && ! /Tên/.test( en.text ), 'the English card shows "Latin: …"', JSON.stringify( en ) );
+        await t.shot( 'english-card-latin' );
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
       }
       await p.locator( '#lang-seg button', { hasText: 'VI' } ).tap(); await p.waitForTimeout( 1200 );
@@ -652,6 +654,101 @@ export const CHECKS = [
         }
         await ctx.close();
       }
+    },
+  },
+  {
+    // the person (2026-12-18): "Add all joints to everything". Generic: every ready region. Every joint of
+    // content/joints.json whose bones are in the view: each of its movements turns the bones past the joint
+    // (and only keeps them whole: the joint's own centre stays within the joint), the joint's bone on the
+    // near side stays put, and stopping puts every part back exactly. A joint card shows its movements.
+    id: 'joints', title: 'Every joint moves: each movement turns the right bones and everything goes back to rest', orientations: [ 'portrait' ],
+    async run( t ) {
+      const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
+      let shot = 0, total = 0;
+      for ( const id of ids ) {
+        const { ctx, page } = await t.open( '?section=' + id );
+        const r = await page.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer;
+          const wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+          for ( let i = 0; i < 100 && ! app.joints; i ++ ) await wait( 100 );
+          if ( ! app.joints ) return { none: true };
+          app.joints.load();
+          for ( let i = 0; i < 100 && ! app.joints.data; i ++ ) await wait( 100 );
+          const d = app.joints.data;
+          if ( ! d ) return { none: true };
+          const rest = new Map( [ ...v.parts ].filter( ( [ , p ] ) => p.mesh ).map( ( [ k, p ] ) => [ k, p.mesh.matrix.toArray() ] ) );
+          const bad = [], names = [];
+          let played = 0, joints = 0;
+          for ( const [ jid, j ] of Object.entries( d.joints ) ) {
+            if ( ! ( j.motions || [] ).length || ! ( j.moving || [] ).some( ( b ) => v.parts.get( b )?.mesh ) ) continue;
+            joints ++;
+            for ( const mid of j.motions ) {
+              const m = d.motions[ mid ];
+              for ( const l of [ 'vi', 'en' ] ) if ( ! m.name?.[ l ] ) names.push( mid + ' has no ' + l + ' name' );
+              if ( m.range?.agreed && new Set( m.range.agreed.sources ).size < 2 ) bad.push( mid + ': a range shown with one source' );
+              // (held at its far end: a movement played back to the rest position is at its far end at the start)
+              app.joints.hold( [ mid ], Math.abs( m.to ) >= Math.abs( m.from ) ? 1 : 0 );
+              played ++;
+              const turn = Math.max( Math.abs( m.to ), Math.abs( m.from ) );
+              for ( const b of j.moving ) {
+                const p = v.parts.get( b );
+                if ( ! p?.mesh ) continue;
+                const e = p.mesh.matrix.elements, same = rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 );
+                if ( same && turn > 0.01 ) bad.push( mid + ': ' + b + ' did not move' );
+                if ( e.some( ( x ) => ! Number.isFinite( x ) ) ) bad.push( mid + ': ' + b + ' has a broken position' );
+              }
+              for ( const b of j.bones ) if ( ! j.moving.includes( b ) && v.parts.get( b )?.mesh ) {
+                const e = v.parts.get( b ).mesh.matrix.elements;
+                if ( ! rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 ) ) bad.push( mid + ': ' + b + ' (the near side) moved' );
+              }
+            }
+          }
+          app.joints.stop();
+          for ( const [ k, p ] of v.parts ) if ( p.mesh && ! rest.get( k ).every( ( x, i ) => Math.abs( x - p.mesh.matrix.elements[ i ] ) < 1e-12 ) ) bad.push( k + ' not back at rest after stop' );
+          return { joints, played, bad, names };
+        } );
+        if ( r.none ) { t.ok( false, id + ': the joints file loads' ); await ctx.close(); continue; }
+        total += r.joints;
+        t.ok( ! r.bad.length, id + ': ' + r.joints + ' joints, ' + r.played + ' movements played and put back', r.bad.slice( 0, 8 ).join( '; ' ) );
+        t.ok( ! r.names.length, id + ': every movement has a Vietnamese and an English name', r.names.slice( 0, 5 ).join( '; ' ) );
+        // a joint's card lists its movements; a button plays one
+        const card = await page.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer, d = app.joints.data;
+          const wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+          await app.featuresReady;
+          const f = app.landmarks;
+          if ( ! f ) return null;
+          for ( const e of f.byId.values() ) {
+            const cid = e.card?.id || e.id;
+            const j = Object.values( d.joints ).find( ( x ) => ( x.card === cid || x.cards?.includes( cid ) ) && x.bones.includes( e.part ) && ( x.motions || [] ).length && x.moving.some( ( b ) => v.parts.get( b )?.mesh ) );
+            if ( ! j || ! v.parts.get( e.part )?.mesh ) continue;
+            app.pickFromList( e.part ); await wait( 600 );
+            if ( ! f.select( e.id ) ) continue; // (a card under "All" while the list shows Core)
+            await wait( 1500 );
+            const box = document.getElementById( 'joint-moves' );
+            const buttons = box ? [ ...box.querySelectorAll( '.joint-move' ) ] : [];
+            const moving = v.parts.get( j.moving.find( ( b ) => v.parts.get( b )?.mesh ) );
+            const before = moving.mesh.matrix.toArray();
+            buttons[ 0 ]?.click(); await wait( 900 );
+            const moved = ! before.every( ( x, i ) => Math.abs( x - moving.mesh.matrix.elements[ i ] ) < 1e-9 );
+            const text = box?.innerText || '';
+            v.select( null ); await wait( 300 );
+            // (at rest and not spread: the part's own place, whatever the spread had done before the movement)
+            const back = [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ].every( ( x, i ) => Math.abs( x - moving.mesh.matrix.elements[ i ] ) < 1e-12 );
+            return { id: e.id, buttons: buttons.length, moved, back, text, now: [ ...moving.mesh.matrix.elements ].map( ( x ) => + x.toFixed( 4 ) ).join( ' ' ), sel: v.selected };
+          }
+          return null;
+        } );
+        if ( card ) {
+          t.ok( card.buttons > 0, id + ': the card of ' + card.id + ' lists its movements (' + card.buttons + ')' );
+          t.ok( card.moved, id + ': a movement button moves the model' );
+          t.ok( card.back, id + ': closing the selection puts the model back at rest', card.id + ' ' + card.now + ' sel ' + card.sel );
+          t.ok( ! /[A-Za-z]{4,} of the|joint_/.test( card.text ), id + ': the movements block is in the page language', card.text.slice( 0, 120 ) );
+        }
+        if ( shot < 2 && r.joints ) { shot ++; await t.shot( 'joints-' + id, page ); }
+        await ctx.close();
+      }
+      t.ok( total >= 60, 'joints with movements across the regions (' + total + ')' );
     },
   },
 ];

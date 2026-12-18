@@ -211,8 +211,8 @@ export function questionView( view, ctx ) {
     return p;
   };
   const skip = exam ? btn( t( 'exam_skip' ), 'rv-btn rv-skip', () => ctx.onNext() ) : null;
-  // once answered (and the answer is shown), the Vietnamese page adds the item's Latin name as its own
-  // labelled line, to learn with the name (person, 2026-12-17); the English page has none
+  // once answered (and the answer is shown), the item's Latin name follows as its own labelled line,
+  // to learn with the name (person: Vietnamese 2026-12-17, English 2026-12-18)
   const latinLine = () => {
     const name = ! hide && latinOf( view.item );
     if ( ! name || after.querySelector( '.rv-latin' ) ) return;

@@ -3,11 +3,7 @@
   "section": "skull",
   "units": "m",
   "frame": "manifest",
-  "regions_files": {
-    "full": "landmark_regions_full.json",
-    "medium": "landmark_regions_medium.json",
-    "low": "landmark_regions_low.json"
-  },
+  "regions_files": {"full": "landmark_regions_full.json", "medium": "landmark_regions_medium.json", "low": "landmark_regions_low.json"},
   "landmarks": [
     {"id": "joint.coronal_suture@frontal_bone", "card": "joint.coronal_suture", "part": "frontal_bone", "kind": "line", "pos": "G", "source_label": "made by make_landmark_regions.py", "p": [-0.009281, 1.69428, 0.022846], "n": [0.045, -0.941, -0.336], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.24, "low": 0.36}},
     {"id": "joint.coronal_suture@parietal_bone_l", "card": "joint.coronal_suture", "part": "parietal_bone_l", "kind": "line", "pos": "G", "source_label": "made by make_landmark_regions.py", "p": [0.044256, 1.674161, 0.02796], "n": [-0.798, 0.079, 0.597], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.08}},
@@ -1394,6 +1390,12 @@
     {"id": "teeth.upper_second_premolar.mesial_pit@tooth_15", "card": "teeth.upper_second_premolar.mesial_pit", "part": "tooth_15", "kind": "point", "pos": "G", "source_label": "made by make_landmark_regions.py", "p": [-0.021948, 1.531186, 0.068726], "n": [-0.062, -0.998, -0.012], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}, "group": "fossae", "region": "line"},
     {"id": "teeth.upper_second_premolar.distal_pit@tooth_15", "card": "teeth.upper_second_premolar.distal_pit", "part": "tooth_15", "kind": "point", "pos": "G", "source_label": "made by make_landmark_regions.py", "p": [-0.023239, 1.532229, 0.066397], "n": [-0.062, -0.998, -0.012], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}, "group": "fossae", "region": "line"},
     {"id": "teeth.upper_second_premolar.central_groove@tooth_15", "card": "teeth.upper_second_premolar.central_groove", "part": "tooth_15", "kind": "line", "pos": "G", "source_label": "made by make_landmark_regions.py", "p": [-0.022685, 1.531797, 0.067395], "n": [-0.062, -0.998, -0.012], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}, "group": "grooves", "region": "line"},
-    {"id": "tooth.occlusal_table@tooth_15", "card": "tooth.occlusal_table", "part": "tooth_15", "kind": "area", "pos": "G", "source_label": "made by make_landmark_regions.py", "p": [-0.022915, 1.531867, 0.067646], "n": [-0.062, -0.998, -0.012], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.12, "low": 0.01}, "group": "surfaces"}
+    {"id": "tooth.occlusal_table@tooth_15", "card": "tooth.occlusal_table", "part": "tooth_15", "kind": "area", "pos": "G", "source_label": "made by make_landmark_regions.py", "p": [-0.022915, 1.531867, 0.067646], "n": [-0.062, -0.998, -0.012], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.12, "low": 0.01}, "group": "surfaces"},
+    {"id": "joint.temporomandibular@mandible", "card": "joint.temporomandibular", "part": "mandible", "kind": "area", "pos": "G", "source_label": "made by tools/joints/cards.py", "p": [-0.03773, 1.57649, 0.00938], "n": [0.727, 0.143, 0.671], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "joint.temporomandibular@temporal_bone_r", "card": "joint.temporomandibular", "part": "temporal_bone_r", "kind": "area", "pos": "G", "source_label": "made by tools/joints/cards.py", "p": [-0.03512, 1.57799, 0.00527], "n": [0.911, -0.305, 0.278], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "joint.temporomandibular@temporal_bone_l", "card": "joint.temporomandibular", "part": "temporal_bone_l", "kind": "area", "pos": "G", "source_label": "made by tools/joints/cards.py", "p": [0.03512, 1.57799, 0.00527], "n": [-0.911, -0.305, 0.278], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "joint.dentoalveolar@mandible", "card": "joint.dentoalveolar", "part": "mandible", "kind": "area", "pos": "G", "source_label": "made by tools/joints/cards.py", "p": [-0.00175, 1.51473, 0.07532], "n": [0.0, 0.981, 0.196], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "joint.dentoalveolar@maxilla_r", "card": "joint.dentoalveolar", "part": "maxilla_r", "kind": "area", "pos": "G", "source_label": "made by tools/joints/cards.py", "p": [-0.02139, 1.54754, 0.06678], "n": [0.0, -0.981, 0.196], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "joint.dentoalveolar@maxilla_l", "card": "joint.dentoalveolar", "part": "maxilla_l", "kind": "area", "pos": "G", "source_label": "made by tools/joints/cards.py", "p": [0.02139, 1.54754, 0.06678], "n": [0.0, -0.981, 0.196], "raw_gap_mm": 0.0, "lod_gap_mm": {"medium": 0.0, "low": 0.0}}
   ]
 }

@@ -7,14 +7,21 @@
 // Data: content/<pack>/motions.json (tools/muscles/build_motions.py):
 //   joints:   { id: { pivot: [x,y,z], axis, along (towards the moving side), band, order (0: furthest out) } }
 //   motions:  { id: { joint, axis, from, to (degrees about the axis: the muscle at rest length, fully
-//               shortened), moving: [bones that turn whole], opposite: motion id, name: { vi, en } } }
+//               shortened), moving: [bones that turn whole; else the joint's own list], opposite: motion id,
+//               pivot (its own, else the joint's), slide: [x,y,z] (no turn: from/to are shares of this way),
+//               name: { vi, en } } }
 //   muscles:  { muscle part id: [ motion ids ] }
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
 import * as THREE from 'three';
 
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
-export const SHORT_COLOUR = '#C8372B', LONG_COLOUR = '#EDB9AC'; // shortening: a deeper red; stretched: paler
-const THICKEN = 0.22, THIN = 0.12; // at the full action, a share of each point's distance from the muscle's long axis
+// (2026-12-18, the person: contracting and stretching must be obvious) shortening: a strong red; stretched:
+// amber (not blue: blue is the selection's outline). The colour grows with the action, from the muscle's own red
+// at rest. (Arrows on the muscles were removed at the person's ask, 2026-12-18.)
+export const SHORT_COLOUR = '#D4231B', LONG_COLOUR = '#F0A92E';
+const REST_COLOUR = '#C9675C';
+const THICKEN = 0.75, THIN = 0.4; // (person 2026-12-18: exaggerated, so it is plain to see) at the full action, a share of each point's distance from the muscle's long axis
+const mixHex = ( a, b, k ) => '#' + new THREE.Color( a ).lerp( new THREE.Color( b ), k ).getHexString();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
 export class MuscleMotion {
@@ -55,8 +62,12 @@ export class MuscleMotion {
 
   _turn( m, t ) {
     const j = this.data.joints[ m.joint ];
-    const p = new THREE.Vector3( ...j.pivot ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
-    const deg = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    // (a motion may turn about its own point: the jaw opens about the line through its two foramina)
+    const p = new THREE.Vector3( ...( m.pivot || j.pivot ) ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
+    const at = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    // a slide (the jaw pushed forward): no turn, the share `at` (0..1) of the way m.slide
+    if ( m.slide ) return new THREE.Matrix4().makeTranslation( m.slide[ 0 ] * at, m.slide[ 1 ] * at, m.slide[ 2 ] * at );
+    const deg = at;
     const R = new THREE.Matrix4().makeRotationAxis( axis, THREE.MathUtils.degToRad( deg ) );
     return new THREE.Matrix4().makeTranslation( p.x, p.y, p.z ).multiply( R ).multiply( new THREE.Matrix4().makeTranslation( - p.x, - p.y, - p.z ) );
   }
@@ -81,7 +92,7 @@ export class MuscleMotion {
       const j = this.data.joints[ m.joint ];
       const M = this._turn( m, t );
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
-      for ( const id of m.moving || [] ) if ( this.v.parts.has( id ) ) whole( id );
+      for ( const id of m.moving || j.moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
       for ( const [ id, part ] of this.v.parts ) {
         if ( part.def.layer !== 'muscle' ) continue;
         const { lo, hi } = this._span( part, j );
@@ -115,7 +126,7 @@ export class MuscleMotion {
       const tmp = _v1.copy( R0 ).sub( ax.c );
       const along = tmp.dot( ax.d );
       const u = Math.min( 1, Math.abs( along / ax.half ) );
-      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 2;
+      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 1.5; // (the ends stay on their bones)
       P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
     }
     for ( const { j, M, band } of e.bends ) {
@@ -153,8 +164,10 @@ export class MuscleMotion {
     const v = this.v;
     const tints = new Map();
     if ( this.highlight ) {
-      for ( const id of this.shortening ) tints.set( id, SHORT_COLOUR );
-      for ( const id of this.stretched ) tints.set( id, LONG_COLOUR );
+      // (in steps of a tenth: a handful of tones, not a new one every frame)
+      const k = Math.round( smooth( 0, 0.6, this.t ) * 10 ) / 10;
+      for ( const id of this.shortening ) tints.set( id, mixHex( REST_COLOUR, SHORT_COLOUR, 0.35 + 0.65 * k ) );
+      for ( const id of this.stretched ) tints.set( id, mixHex( REST_COLOUR, LONG_COLOUR, 0.35 + 0.65 * k ) );
     }
     if ( tints.size || this._tinted ) v.setTints?.( tints.size ? tints : null );
     this._tinted = tints.size > 0;
