@@ -90,7 +90,22 @@ SKIP_FACTS = {
     'f.bc_dura_mater.sinuses': 'dural venous sinuses are not drawn',
 }
 KIND = {'origin': 'structure'}
+# parts drawn bigger than real so they can be seen: the card says so (coordinator/owner rule 2026-12-17: every inside
+# view accurate; enlargements stated)
+WIDE = {'vi': 'Trên xương đùi, phần này được vẽ dày hơn thực tế để dễ nhìn.',
+        'en': 'On the femur this is drawn thicker than real so that it can be seen.'}
+BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
+         'en': 'The compact bone block is drawn about 90 times larger than real.'}
+VAULT = {'vi': 'Lát vòm sọ được vẽ to gấp 1,8 lần kích thước thật.',
+         'en': 'The skull vault slice is drawn 1.8 times larger than real.'}
+SCALE_NOTE = {
+    'bc_spongy_bone': {'vi': 'Trên xương đùi, các bè xương được vẽ to và thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
+                       'en': 'On the femur the trabeculae are drawn about 3 times thicker and further apart than real so that they can be seen.'},
+    'bc_periosteum': WIDE, 'bc_endosteum': WIDE, 'bc_epiphyseal_line': WIDE,
+    'bc_compact_bone_model': BLOCK, 'bc_flat_bone_model': VAULT,
+}
 # parts best seen on the block's top face (the cross-section of the osteons)
+PROXIMAL_FRAME = ['bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line', 'bc_articular_cartilage']
 TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
             'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels'}
 # a research fact reworded to leave out a thing the model does not draw (the cut keeps what both sources say)
@@ -145,7 +160,11 @@ def main():
         text = {'core': [], 'extra': []}
         for f in fs:
             text[f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
-        return {'id': cid, 'type': ctype, 'names': names, 'home': SEC, 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
+        out = {'id': cid, 'type': ctype, 'names': names, 'home': SEC, 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
+        note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else VAULT if PARTS.get(cid, [None] * 7)[6] == 'flat' else None)
+        if note:
+            out['scale_note'] = note
+        return out
 
     cards = []
     for pid, (nvi, nen, alt_vi, alt_en, *_rest) in PARTS.items():
@@ -257,11 +276,13 @@ def main():
     reg = json.loads(mt.group(1))
     entry = {'id': SEC, 'status': 'ready', 'label': LABEL, 'vi_draft': True, 'group': 'tissue', 'layers': ['bone'],
              'pack': f'content/{SEC}/pack.json', 'read': ['tree', 'tips', 'cards', 'facts', 'questions'],
-             'features': ['review'], 'cases': ['review'], 'spread_off': True,
-             'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'focusMaxDistance': 2.4,
+             'features': ['review'], 'cases': ['review'], 'spread_off': True, 'select_focus': True,
+             'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'minDistance': 0.03, 'focusMaxDistance': 2.4,
                       'framingCases': ['bc_compact_bone', 'bc_osteon', 'bc_nutrient_foramen'],
                       # a picked layer is seen from where its cut face shows (the bone and the vault from the front, the block from its corner)
-                      'partView': {p: ('top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items()}},
+                      # parts spread over the pieces: framed on the femur's upper end, where they show best
+                      'partBox': {p: [-0.05, 0.34, -0.09, 0.05, 0.46, 0.01] for p in PROXIMAL_FRAME},
+                      'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items()}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs
