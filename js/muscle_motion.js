@@ -311,7 +311,7 @@ export class MuscleMotion {
     // a point lying on a bone (within 2.5 mm, as tests/motion_attach.mjs counts it) goes with that bone alone: a
     // tendon pressed between two bones (the rotator cuff under the acromion, over the head of the humerus) was
     // dragged halfway by the other one (arm thread 2026-12-18)
-    if ( ds[ 0 ][ 1 ] < 0.0025 ) { w = [ [ ds[ 0 ][ 0 ], 1 ] ]; cache.set( key, w ); return w; }
+    if ( ds[ 0 ][ 1 ] < 0.0025 ) { w = [ [ ds[ 0 ][ 0 ], 1 ] ]; if ( ix ) ix.w[ vx.i ] = w; else cache.set( key, w ); return w; }
     const raw = ds.map( ( [ i, d ] ) => [ i, 1 / Math.pow( Math.max( d, 0.002 ), 4 ) ] );
     const sum = raw.reduce( ( a, [ , x ] ) => a + x, 0 ) || 1;
     w = raw.map( ( [ i, x ] ) => [ i, x / sum ] );
