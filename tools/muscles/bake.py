@@ -18,9 +18,10 @@ from embreex import rtcore_scene as rtcs
 from embreex.mesh_construction import TriangleMesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
+from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
-WORK = args[0] if len(args) > 0 else '/tmp/muscles_build'
+WORK = args[0] if len(args) > 0 else WORK_DEFAULT
 ROOT = args[1] if len(args) > 1 else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 LEVELS = ['low', 'medium', 'full']
 NRAYS, REACH_FINE, REACH_COLOR, EPS = 64, 0.010, 0.040, 0.0003
@@ -88,12 +89,24 @@ def smooth_on_mesh(x, f, n_v, passes=1):
 
 
 def load_bones(level):
-    sc = trimesh.load(os.path.join(ROOT, f'models/lower_limb/lower_limb_{level}.glb'), process=False)
+    return _load_bones_all(level)
+
+
+def _load_bones_one(path):
+    sc = trimesh.load(path, process=False)
     vs, fs, off = [], [], 0
     for name in sc.graph.nodes_geometry:
         tf, gname = sc.graph[name]; g = sc.geometry[gname]
         assert np.allclose(tf, np.eye(4)), 'bone nodes are expected to have no transform'
         vs.append(np.asarray(g.vertices)); fs.append(np.asarray(g.faces) + off); off += len(g.vertices)
+    return np.concatenate(vs), np.concatenate(fs)
+
+
+def _load_bones_all(level):
+    vs, fs, off = [], [], 0
+    for f in BONES:   # (config.py: the region's bone models)
+        v, fc = _load_bones_one(os.path.join(ROOT, f.format(level=level)))
+        vs.append(v); fs.append(fc + off); off += len(v)
     return np.concatenate(vs), np.concatenate(fs)
 
 

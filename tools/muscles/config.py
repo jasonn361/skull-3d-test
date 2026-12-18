@@ -1,0 +1,58 @@
+"""Which layer and region the tools/muscles steps build (2026-12-18: shared by every soft-tissue layer).
+
+  LAYER=muscle|ligament|nerve|vessel|organ   (default muscle)
+  REGION=lower_limb|upper_limb|trunk|head_neck|...   (default lower_limb)
+
+The part list comes from:
+  lower_limb + muscle    tools/muscles/parts.py (the leg muscles, the first layer built)
+  lower_limb + ligament  tools/ligaments/lig_parts.py
+  anything else          tools/muscles/regions/<REGION>_<LAYER>.py
+
+A region file defines PARTS = [(part id, [Z-Anatomy object names]), ...] (the node order in every GLB) and may define
+  BONES   the bone models used as occluders when baking and for the checks, format strings with {level},
+          e.g. ['models/upper_limb/upper_limb_{level}.glb'] (default: the region's own bone model)
+  BUDGET, MIN   triangle budgets per level {'full','medium','low'} (default: the muscle budgets)
+  SOURCE  the manifest's source line (default: Z-Anatomy Startup.blend, the layer's collection)
+
+Output: models/<REGION>_<plural>/<plural>_{level}.glb (+ manifest, build_report), material name = LAYER.
+Work folder (default): /tmp/<REGION>_<plural>_build (the leg muscles and ligaments keep their old folders).
+`python3 tools/muscles/config.py` prints the settings as JSON (write_glb.mjs reads them that way)."""
+import importlib.util, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAYER = os.environ.get('LAYER') or 'muscle'
+REGION = os.environ.get('REGION') or 'lower_limb'
+PLURAL = {'muscle': 'muscles', 'ligament': 'ligaments', 'nerve': 'nerves', 'vessel': 'vessels', 'organ': 'organs'}[LAYER]
+DIR = f'{REGION}_{PLURAL}'
+STEM = PLURAL
+MAT = LAYER
+COLLECTION = {'muscle': '4: Muscular system', 'ligament': '3: Joints', 'nerve': '7: Nervous system & Sense organs',
+              'vessel': '6: Cardiovascular system', 'organ': 'organs'}[LAYER]
+
+
+def _load(path):
+    spec = importlib.util.spec_from_file_location('_parts_' + os.path.basename(path)[:-3], path)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+if (REGION, LAYER) == ('lower_limb', 'muscle'):
+    _src = os.path.join(HERE, 'leg_muscle_parts.py')
+elif (REGION, LAYER) == ('lower_limb', 'ligament'):
+    _src = os.path.join(HERE, '..', 'ligaments', 'lig_parts.py')
+else:
+    _src = os.path.join(HERE, 'regions', f'{REGION}_{LAYER}.py')
+_m = _load(_src)
+PARTS = _m.PARTS
+BONES = getattr(_m, 'BONES', [f'models/{REGION}/{REGION}_{{level}}.glb'])
+BUDGET = getattr(_m, 'BUDGET', {'full': 68000, 'medium': 34000, 'low': 13600})
+MIN = getattr(_m, 'MIN', {'full': 420, 'medium': 260, 'low': 150})
+if LAYER == 'ligament' and not hasattr(_m, 'BUDGET'):   # (thin, small parts: a smaller budget)
+    BUDGET, MIN = {'full': 30000, 'medium': 15000, 'low': 6000}, {'full': 160, 'medium': 100, 'low': 60}
+SOURCE = getattr(_m, 'SOURCE', f'Z-Anatomy Startup.blend, collection "{COLLECTION}" (CC BY-SA 4.0)')
+WORK = {('lower_limb', 'muscle'): '/tmp/muscles_build', ('lower_limb', 'ligament'): '/tmp/ligaments_build'}.get(
+    (REGION, LAYER), f'/tmp/{DIR}_build')
+
+if __name__ == '__main__':
+    json.dump({'layer': LAYER, 'region': REGION, 'dir': DIR, 'stem': STEM, 'mat': MAT, 'work': WORK, 'bones': BONES,
+               'source': SOURCE, 'parts': [p for p, _ in PARTS]}, sys.stdout)
