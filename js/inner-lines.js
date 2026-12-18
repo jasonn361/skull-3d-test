@@ -294,7 +294,8 @@ export class InnerLines {
 
   _work() {
     const v = this.viewer;
-    if ( v.moving || v.suspended ) { this._schedule( 150 ); return; }
+    // (2026-12-18: lines found on a muscle bent by the motion were then bent again: ink marks left behind)
+    if ( v.moving || v.suspended || v._motionParts ) { this._schedule( 150 ); return; }
     if ( ! this._job ) {
       const names = [ v.level, ...( v.kept ? v.kept.keys() : [] ) ].filter( Boolean );
       const level = names.find( ( name ) => ! this._ready( name, this._src( name ) ) );
@@ -339,7 +340,7 @@ export class InnerLines {
     const v = this.viewer;
     if ( ! this.named ) return;
     const later = () => { if ( ! this._namedTimer ) this._namedTimer = setTimeout( () => { this._namedTimer = 0; this._layNamed(); }, 400 ); };
-    if ( v.moving || v.suspended ) { later(); return; }
+    if ( v.moving || v.suspended || v._motionParts ) { later(); return; } // (not on a bent muscle)
     const src = [], found = [];
     for ( const [ id ] of this.named ) {
       const p = v.parts.get( id ), g = p && p.mesh && ! p.missing ? p.mesh.geometry : null;
