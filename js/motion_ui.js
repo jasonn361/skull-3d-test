@@ -15,6 +15,9 @@ function element( tag, className, text ) {
   return node;
 }
 
+// the camera on Play: turned this far from the joint's axis towards the muscle; the right leg's outer side
+const TURN = THREE.MathUtils.degToRad( 45 ), LATERAL = new THREE.Vector3( -1, 0, 0 );
+
 export function mountMotion( viewer, card, url ) {
   let data = null, motion = null, raf = 0, row = null;
   const opts = { highlight: true, only: false }; // the two switches, kept while the page is open
@@ -43,17 +46,43 @@ export function mountMotion( viewer, card, url ) {
       Object.assign( motion, opts );
     }
     // the spread would move the parts the motion turns: every part home first
+    // (a spread still waiting for its preparation would start mid-motion; the card's button reads its state again)
+    if ( viewer.apartPending ) { viewer.cancelApartSoon(); viewer.emit( 'apart', { on: false, id: null } ); }
     if ( viewer.apart?.on ) viewer.setApart( false, 0 );
-    // the first time: the camera on the joint and the part that moves, from the side it moves in
+    // (person, 2026-12-18) on Play the view turns to the side where the muscle is: looking along the joint's
+    // axis (the movement is seen flat on), turned 45 degrees towards the acting muscles, framing the joint and
+    // the part that moves
     if ( ! motion.framed ) {
       motion.framed = true;
-      const f = motion.motions[ 0 ]?.frame;
-      const vw = f && ( viewer.section.views[ f.view ] || viewer.section.views.home );
-      if ( vw ) {
-        const W = viewer.root.matrixWorld; // (the model's own frame to the scene's)
-        const radius = f.radius * W.getMaxScaleOnAxis(), target = new THREE.Vector3( ...f.target ).applyMatrix4( W );
-        // (the view already keeps clear of the card: js/main.js updateInsets)
-        viewer.flyTo( { theta: viewer._viewTheta( vw ), phi: vw.phi, radius, target }, 500 );
+      const m0 = motion.motions[ 0 ], f = m0?.frame, j = m0 && data.joints[ m0.joint ];
+      if ( f && j ) {
+        const W = viewer.root.matrixWorld;
+        let radius = f.radius * 1.25; // (a little wider: the muscle belly and the joint both in view)
+        const target = new THREE.Vector3( ...f.target );
+        const a = new THREE.Vector3( ...( m0.axis || j.axis ) ).normalize(), pivot = new THREE.Vector3( ...j.pivot );
+        const centre = new THREE.Vector3(); let n = 0;
+        for ( const id of ids ) { const c = viewer.parts.get( id )?.def.center; if ( c ) { centre.add( new THREE.Vector3( ...c ) ); n ++; } }
+        const dir = new THREE.Vector3();
+        if ( n ) {
+          const off = centre.divideScalar( n ).sub( pivot ), along = off.dot( a );
+          // the side of the axis the muscle lies on; near the middle: the outer side (the usual side view)
+          const side = Math.abs( along ) > 0.005 ? Math.sign( along ) : Math.sign( a.dot( LATERAL ) ) || 1;
+          // turned towards the front or back side the muscle lies on (the up-down part of the offset only runs
+          // along the limb, so it is left out); the joint and the muscle's middle both in the frame
+          const perp = off.clone().addScaledVector( a, - along ); perp.y = 0; perp.addScaledVector( a, - perp.dot( a ) );
+          target.lerp( centre.clone().add( pivot ).multiplyScalar( 0.5 ), 0.7 );
+          radius = Math.max( radius, off.length() * 3.2 );
+          dir.copy( a ).multiplyScalar( side * Math.cos( TURN ) );
+          if ( perp.lengthSq() > 1e-8 ) dir.addScaledVector( perp.normalize(), Math.sin( TURN ) );
+        }
+        radius *= W.getMaxScaleOnAxis(); target.applyMatrix4( W );
+        if ( dir.lengthSq() > 1e-8 ) {
+          const sph = viewer._toFrame( dir.transformDirection( W ) );
+          viewer.flyTo( { theta: sph.theta, phi: sph.phi, radius, target }, 600 );
+        } else {
+          const vw = viewer.section.views[ f.view ] || viewer.section.views.home;
+          if ( vw ) viewer.flyTo( { theta: viewer._viewTheta( vw ), phi: vw.phi, radius, target }, 500 );
+        }
         viewer._pivotHold = viewer.selected; // (the view stays on the joint, not glided back onto the muscle)
       }
     }
@@ -87,6 +116,7 @@ export function mountMotion( viewer, card, url ) {
     range.id = 'motion-range';
     range.setAttribute( 'aria-label', t( 'motion_scrub' ) );
     play.addEventListener( 'click', () => {
+      if ( ! raf && motion?.id === key ) motion.framed = false; // (each Play turns the view to the muscle again)
       const m = start( key, ids );
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); return; }
       play.textContent = t( 'motion_pause' );
@@ -127,8 +157,12 @@ export function mountMotion( viewer, card, url ) {
     for ( const [ colour, word ] of [ [ SHORT_COLOUR, 'motion_shortens' ], [ LONG_COLOUR, 'motion_stretches' ] ] ) {
       const dot = element( 'span', 'motion-dot' );
       dot.style.background = colour;
+      // (the arrows drawn at the muscle's ends: in while it shortens, out while it is stretched)
+      const arrows = element( 'span', 'motion-arrows', word === 'motion_shortens' ? '→←' : '←→' );
+      arrows.style.color = colour;
+      arrows.setAttribute( 'aria-hidden', 'true' );
       const item = element( 'span', 'motion-key' );
-      item.append( dot, t( word ) );
+      item.append( dot, arrows, t( word ) );
       legend.append( item );
     }
     row.append( label, controls, switches, legend );
