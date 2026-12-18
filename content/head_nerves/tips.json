@@ -1,0 +1,455 @@
+{
+ "version": 1,
+ "about": "Memory tips for the cranial nerves. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {
+  "nerve.trigeminal": {
+   "names": {
+    "vi": "thần kinh sinh ba",
+    "vi_alt": [],
+    "en": "trigeminal nerve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "nerve.trigeminal.r1",
+     "subject": "nerve.trigeminal",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "skyclad-head-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Standing Room Only” (giữ nguyên tiếng Anh): ba nhánh của dây sinh ba ra khỏi sọ. S: khe ổ mắt trên (nhánh mắt); R: lỗ tròn (nhánh hàm trên); O: lỗ bầu dục (nhánh hàm dưới).",
+      "en": "Standing Room Only: the three trigeminal divisions leave by the Superior orbital fissure (ophthalmic), foramen Rotundum (maxillary) and foramen Ovale (mandibular)."
+     },
+     "why": {
+      "vi": "Cả ba lỗ đều nằm ở xương bướm, nên nhớ câu này là nhớ ba lỗ lớn của xương bướm theo thứ tự trước ra sau.",
+      "en": "All three openings are in the sphenoid, so the line also gives three of its openings from front to back."
+     },
+     "refers_to": [
+      "nerve.trigeminal"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "nerve.trigeminal.r1.vi",
+     "subject": "nerve.trigeminal",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "sphenoid_bone.r1",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "skyclad-head-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Khách Tràn Bến”: ba nhánh của dây sinh ba ra khỏi sọ. Khe ổ mắt trên (nhánh mắt), lỗ tròn (nhánh hàm trên), lỗ bầu dục (nhánh hàm dưới)."
+     },
+     "why": {
+      "vi": "K – Khách: khe ổ mắt trên, cho nhánh mắt\nT – Tràn: lỗ tròn, cho nhánh hàm trên\nB – Bến: lỗ bầu dục, cho nhánh hàm dưới\nBến đông khách đến tràn ra: ba lối ra chật kín người. Cả ba lỗ đều ở xương bướm, xếp từ trước ra sau."
+     },
+     "refers_to": [
+      "nerve.trigeminal"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "nerve.facial": {
+   "names": {
+    "vi": "thần kinh mặt",
+    "vi_alt": [],
+    "en": "facial nerve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "nerve.facial.r1",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-mnemonics"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“To Zanzibar By Motor Car” (giữ nguyên tiếng Anh): năm nhánh của dây thần kinh mặt. Thái dương, gò má, má, bờ hàm dưới, cổ.",
+      "en": "To Zanzibar By Motor Car: the five branches of the facial nerve. Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical."
+     },
+     "why": {
+      "vi": "Dây thần kinh mặt ra khỏi sọ qua lỗ trâm chũm của xương thái dương, rồi mới chia năm nhánh trong tuyến mang tai.",
+      "en": "The facial nerve leaves the skull through the stylomastoid foramen of the temporal bone, then splits into these five in the parotid gland."
+     },
+     "refers_to": [
+      "nerve.facial"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     },
+     "subject": "nerve.facial"
+    },
+    {
+     "id": "nerve.facial.r1.vi",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "temporal_bone.r1",
+      "sources": [
+       {
+        "ref": "kh-mnemonics"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Tôi Gửi Mẹ Bó Cúc”: năm nhánh của dây thần kinh mặt, từ trên xuống dưới. Thái dương, gò má, má, bờ hàm dưới, cổ."
+     },
+     "why": {
+      "vi": "T – Tôi: nhánh thái dương\nG – Gửi: nhánh gò má\nM – Mẹ: nhánh má\nB – Bó: nhánh bờ hàm dưới\nC – Cúc: nhánh cổ\nDây thần kinh mặt ra khỏi sọ qua lỗ trâm chũm của xương thái dương, rồi mới chia năm nhánh trong tuyến mang tai."
+     },
+     "refers_to": [
+      "nerve.facial"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     },
+     "subject": "nerve.facial"
+    }
+   ]
+  },
+  "n_cranial_nerves": {
+   "names": {
+    "vi": "Các thần kinh sọ",
+    "vi_alt": [],
+    "en": "Cranial nerves"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "cranial.r4",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-12-cranial-nerves"
+       },
+       {
+        "ref": "kh-mnemonics"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Oh Oh Oh To Touch And Feel Very Good Velvet, Such A Heaven” (giữ nguyên tiếng Anh): 12 đôi dây thần kinh sọ theo thứ tự I đến XII.",
+      "en": "Oh Oh Oh To Touch And Feel Very Good Velvet, Such A Heaven: the twelve cranial nerves, I to XII."
+     },
+     "why": {
+      "vi": "Khứu giác, thị giác, vận nhãn, ròng rọc, sinh ba, vận nhãn ngoài, mặt, tiền đình – ốc tai, lưỡi – hầu, lang thang, phụ, hạ thiệt.",
+      "en": "Olfactory, Optic, Oculomotor, Trochlear, Trigeminal, Abducens, Facial, Vestibulocochlear, Glossopharyngeal, Vagus, Spinal accessory, Hypoglossal."
+     },
+     "refers_to": [
+      "n_cranial_nerves"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     },
+     "subject": "n_cranial_nerves"
+    },
+    {
+     "id": "cranial.r5",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "znews-12-cranial-nerves"
+       },
+       {
+        "ref": "kh-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“On Old Olympic's Towering Tops A Finn And German Vied At Hops” (giữ nguyên tiếng Anh): 12 đôi dây thần kinh sọ, I đến XII. Một sách dịch tiếng Việt cũng dạy câu này.",
+      "en": "On Old Olympic's Towering Tops A Finn And German Vied At Hops: the twelve cranial nerves, I to XII."
+     },
+     "why": {
+      "vi": "Mỗi chữ cái đầu là một dây: khứu giác, thị giác, vận nhãn, ròng rọc, sinh ba, vận nhãn ngoài, mặt, tiền đình – ốc tai, lưỡi – hầu, lang thang, phụ, hạ thiệt. Chữ “And” là dây thính giác (auditory), tức dây tiền đình – ốc tai.",
+      "en": "Each first letter is one nerve, from olfactory to hypoglossal; 'And' stands for the auditory (vestibulocochlear) nerve."
+     },
+     "refers_to": [
+      "n_cranial_nerves"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     },
+     "subject": "n_cranial_nerves"
+    },
+    {
+     "id": "cranial.r6",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-12-cranial-nerves"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Some Say Marry Money, But My Brother Says Big Brains Matter More” (giữ nguyên tiếng Anh): dây sọ nào cảm giác (S), vận động (M) hay cả hai (B), từ I đến XII.",
+      "en": "Some Say Marry Money, But My Brother Says Big Brains Matter More: Sensory, Motor or Both for each cranial nerve, I to XII."
+     },
+     "why": {
+      "vi": "I, II, VIII cảm giác; III, IV, VI, XI, XII vận động; V, VII, IX, X cả hai.",
+      "en": "I, II and VIII are sensory; III, IV, VI, XI and XII motor; V, VII, IX and X both."
+     },
+     "refers_to": [
+      "n_cranial_nerves"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     },
+     "subject": "n_cranial_nerves"
+    },
+    {
+     "id": "cranial.r4.vi",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "cranial.r4",
+      "sources": [
+       {
+        "ref": "kh-12-cranial-nerves"
+       },
+       {
+        "ref": "kh-mnemonics"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Khi Thấy Vui, Rủ Sếp Về, Mời Tiệc: Lẩu Lươn, Phở, Hủ tiếu”: 12 đôi dây thần kinh sọ theo thứ tự I đến XII."
+     },
+     "why": {
+      "vi": "Kh – Khi: I khứu giác\nTh – Thấy: II thị giác\nV – Vui: III vận nhãn\nR – Rủ: IV ròng rọc\nS – Sếp: V sinh ba\nV – Về: VI vận nhãn ngoài\nM – Mời: VII mặt\nT – Tiệc: VIII tiền đình – ốc tai\nL – Lẩu: IX lưỡi – hầu\nL – Lươn: X lang thang\nPh – Phở: XI phụ\nH – Hủ tiếu: XII hạ thiệt\nHai chữ V và hai chữ L đi theo đúng thứ tự: V trước là vận nhãn, V sau là vận nhãn ngoài; L trước là lưỡi – hầu, L sau là lang thang."
+     },
+     "refers_to": [
+      "n_cranial_nerves"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     },
+     "subject": "n_cranial_nerves"
+    },
+    {
+     "id": "cranial.r6.vi",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "cranial.r6",
+      "sources": [
+       {
+        "ref": "kh-12-cranial-nerves"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Con Cá Vàng Vẫy Hoài, Vẫn Hay Cười, Hát Hò Vui Vẻ”: mỗi dây thần kinh sọ, từ I đến XII, là cảm giác, vận động hay hỗn hợp."
+     },
+     "why": {
+      "vi": "C = cảm giác, V = vận động, H = hỗn hợp (vừa cảm giác vừa vận động).\nCon (I) C, Cá (II) C, Vàng (III) V, Vẫy (IV) V, Hoài (V) H, Vẫn (VI) V, Hay (VII) H, Cười (VIII) C, Hát (IX) H, Hò (X) H, Vui (XI) V, Vẻ (XII) V.\nVậy: I, II, VIII cảm giác; III, IV, VI, XI, XII vận động; V, VII, IX, X hỗn hợp."
+     },
+     "refers_to": [
+      "n_cranial_nerves"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     },
+     "subject": "n_cranial_nerves"
+    }
+   ]
+  }
+ },
+ "checked": {
+  "nerve.olfactory": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.optic": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.oculomotor": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.trochlear": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.ophthalmic": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.maxillary": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.mandibular": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.abducens": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.vestibulocochlear": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.glossopharyngeal": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.vagus": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.accessory": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ],
+  "nerve.hypoglossal": [
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics",
+   "kh-12-cranial-nerves",
+   "tyh-12-than-kinh-so"
+  ]
+ }
+}

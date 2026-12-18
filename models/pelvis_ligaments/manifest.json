@@ -778,6 +778,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/pelvis_ligaments/landmarks.json",
-  "count": 0
+  "count": 35
  }
 }

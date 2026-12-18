@@ -1,0 +1,512 @@
+{
+ "version": 1,
+ "pack": "upper_limb_nerves",
+ "about": "muscle -> nerve (innervated_by) and nerve -> nerve (branch_of); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.nerve.subclavian.branch_of.nerve.superior_trunk",
+   "type": "branch_of",
+   "a": "nerve.subclavian",
+   "b": "nerve.superior_trunk",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.subclavian.origin"
+  },
+  {
+   "id": "r.nerve.suprascapular.branch_of.nerve.superior_trunk",
+   "type": "branch_of",
+   "a": "nerve.suprascapular",
+   "b": "nerve.superior_trunk",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.suprascapular.origin"
+  },
+  {
+   "id": "r.nerve.lateral_pectoral.branch_of.nerve.lateral_cord",
+   "type": "branch_of",
+   "a": "nerve.lateral_pectoral",
+   "b": "nerve.lateral_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.lateral_pectoral.origin"
+  },
+  {
+   "id": "r.nerve.medial_pectoral.branch_of.nerve.medial_cord",
+   "type": "branch_of",
+   "a": "nerve.medial_pectoral",
+   "b": "nerve.medial_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.medial_pectoral.origin"
+  },
+  {
+   "id": "r.nerve.upper_subscapular.branch_of.nerve.posterior_cord",
+   "type": "branch_of",
+   "a": "nerve.upper_subscapular",
+   "b": "nerve.posterior_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.upper_subscapular.origin"
+  },
+  {
+   "id": "r.nerve.lower_subscapular.branch_of.nerve.posterior_cord",
+   "type": "branch_of",
+   "a": "nerve.lower_subscapular",
+   "b": "nerve.posterior_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.lower_subscapular.origin"
+  },
+  {
+   "id": "r.nerve.thoracodorsal.branch_of.nerve.posterior_cord",
+   "type": "branch_of",
+   "a": "nerve.thoracodorsal",
+   "b": "nerve.posterior_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.thoracodorsal.origin"
+  },
+  {
+   "id": "r.nerve.musculocutaneous.branch_of.nerve.lateral_cord",
+   "type": "branch_of",
+   "a": "nerve.musculocutaneous",
+   "b": "nerve.lateral_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.musculocutaneous.origin"
+  },
+  {
+   "id": "r.nerve.ulnar.branch_of.nerve.medial_cord",
+   "type": "branch_of",
+   "a": "nerve.ulnar",
+   "b": "nerve.medial_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.ulnar.origin"
+  },
+  {
+   "id": "r.nerve.radial.branch_of.nerve.posterior_cord",
+   "type": "branch_of",
+   "a": "nerve.radial",
+   "b": "nerve.posterior_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.radial.origin"
+  },
+  {
+   "id": "r.nerve.axillary.branch_of.nerve.posterior_cord",
+   "type": "branch_of",
+   "a": "nerve.axillary",
+   "b": "nerve.posterior_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.axillary.origin"
+  },
+  {
+   "id": "r.nerve.medial_cutaneous_arm.branch_of.nerve.medial_cord",
+   "type": "branch_of",
+   "a": "nerve.medial_cutaneous_arm",
+   "b": "nerve.medial_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.medial_cutaneous_arm.origin"
+  },
+  {
+   "id": "r.nerve.medial_cutaneous_forearm.branch_of.nerve.medial_cord",
+   "type": "branch_of",
+   "a": "nerve.medial_cutaneous_forearm",
+   "b": "nerve.medial_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.medial_cutaneous_forearm.origin"
+  },
+  {
+   "id": "r.nerve.median.branch_of.nerve.lateral_cord",
+   "type": "branch_of",
+   "a": "nerve.median",
+   "b": "nerve.lateral_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.median.origin"
+  },
+  {
+   "id": "r.nerve.median.branch_of.nerve.medial_cord",
+   "type": "branch_of",
+   "a": "nerve.median",
+   "b": "nerve.medial_cord",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.median.origin"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.innervated_by.nerve.lateral_pectoral",
+   "type": "innervated_by",
+   "a": "muscle.pectoralis_major",
+   "b": "nerve.lateral_pectoral",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.pectoralis_major.lateral_pectoral"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.innervated_by.nerve.medial_pectoral",
+   "type": "innervated_by",
+   "a": "muscle.pectoralis_major",
+   "b": "nerve.medial_pectoral",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.pectoralis_major.medial_pectoral"
+  },
+  {
+   "id": "r.muscle.pectoralis_minor.innervated_by.nerve.medial_pectoral",
+   "type": "innervated_by",
+   "a": "muscle.pectoralis_minor",
+   "b": "nerve.medial_pectoral",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.pectoralis_minor.medial_pectoral"
+  },
+  {
+   "id": "r.muscle.subclavius.innervated_by.nerve.subclavian",
+   "type": "innervated_by",
+   "a": "muscle.subclavius",
+   "b": "nerve.subclavian",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.subclavius.subclavian"
+  },
+  {
+   "id": "r.muscle.serratus_anterior.innervated_by.nerve.long_thoracic",
+   "type": "innervated_by",
+   "a": "muscle.serratus_anterior",
+   "b": "nerve.long_thoracic",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.serratus_anterior.long_thoracic"
+  },
+  {
+   "id": "r.muscle.deltoid.innervated_by.nerve.axillary",
+   "type": "innervated_by",
+   "a": "muscle.deltoid",
+   "b": "nerve.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.deltoid.axillary"
+  },
+  {
+   "id": "r.muscle.supraspinatus.innervated_by.nerve.suprascapular",
+   "type": "innervated_by",
+   "a": "muscle.supraspinatus",
+   "b": "nerve.suprascapular",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.supraspinatus.suprascapular"
+  },
+  {
+   "id": "r.muscle.infraspinatus.innervated_by.nerve.suprascapular",
+   "type": "innervated_by",
+   "a": "muscle.infraspinatus",
+   "b": "nerve.suprascapular",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.infraspinatus.suprascapular"
+  },
+  {
+   "id": "r.muscle.teres_minor.innervated_by.nerve.axillary",
+   "type": "innervated_by",
+   "a": "muscle.teres_minor",
+   "b": "nerve.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.teres_minor.axillary"
+  },
+  {
+   "id": "r.muscle.teres_major.innervated_by.nerve.lower_subscapular",
+   "type": "innervated_by",
+   "a": "muscle.teres_major",
+   "b": "nerve.lower_subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.teres_major.lower_subscapular"
+  },
+  {
+   "id": "r.muscle.subscapularis.innervated_by.nerve.upper_subscapular",
+   "type": "innervated_by",
+   "a": "muscle.subscapularis",
+   "b": "nerve.upper_subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.subscapularis.upper_subscapular"
+  },
+  {
+   "id": "r.muscle.subscapularis.innervated_by.nerve.lower_subscapular",
+   "type": "innervated_by",
+   "a": "muscle.subscapularis",
+   "b": "nerve.lower_subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.subscapularis.lower_subscapular"
+  },
+  {
+   "id": "r.muscle.biceps_brachii.innervated_by.nerve.musculocutaneous",
+   "type": "innervated_by",
+   "a": "muscle.biceps_brachii",
+   "b": "nerve.musculocutaneous",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.biceps_brachii.musculocutaneous"
+  },
+  {
+   "id": "r.muscle.coracobrachialis.innervated_by.nerve.musculocutaneous",
+   "type": "innervated_by",
+   "a": "muscle.coracobrachialis",
+   "b": "nerve.musculocutaneous",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.coracobrachialis.musculocutaneous"
+  },
+  {
+   "id": "r.muscle.brachialis.innervated_by.nerve.musculocutaneous",
+   "type": "innervated_by",
+   "a": "muscle.brachialis",
+   "b": "nerve.musculocutaneous",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.brachialis.musculocutaneous"
+  },
+  {
+   "id": "r.muscle.triceps_brachii.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.triceps_brachii",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.triceps_brachii.radial"
+  },
+  {
+   "id": "r.muscle.anconeus.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.anconeus",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.anconeus.radial"
+  },
+  {
+   "id": "r.muscle.brachioradialis.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.brachioradialis",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.brachioradialis.radial"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_radialis_longus.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_carpi_radialis_longus",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_carpi_radialis_longus.radial"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_radialis_brevis.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_carpi_radialis_brevis",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_carpi_radialis_brevis.radial"
+  },
+  {
+   "id": "r.muscle.supinator.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.supinator",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.supinator.radial"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_digitorum",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_digitorum.radial"
+  },
+  {
+   "id": "r.muscle.extensor_digiti_minimi.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_digiti_minimi",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_digiti_minimi.radial"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_ulnaris.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_carpi_ulnaris",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_carpi_ulnaris.radial"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_longus.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.abductor_pollicis_longus",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.abductor_pollicis_longus.radial"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_brevis.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_pollicis_brevis",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_pollicis_brevis.radial"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_longus.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_pollicis_longus",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_pollicis_longus.radial"
+  },
+  {
+   "id": "r.muscle.extensor_indicis.innervated_by.nerve.radial",
+   "type": "innervated_by",
+   "a": "muscle.extensor_indicis",
+   "b": "nerve.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.extensor_indicis.radial"
+  },
+  {
+   "id": "r.muscle.pronator_teres.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.pronator_teres",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.pronator_teres.median"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_radialis.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.flexor_carpi_radialis",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_carpi_radialis.median"
+  },
+  {
+   "id": "r.muscle.palmaris_longus.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.palmaris_longus",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.palmaris_longus.median"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_digitorum_superficialis.median"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_longus.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.flexor_pollicis_longus",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_pollicis_longus.median"
+  },
+  {
+   "id": "r.muscle.pronator_quadratus.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.pronator_quadratus",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.pronator_quadratus.median"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_brevis.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.abductor_pollicis_brevis",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.abductor_pollicis_brevis.median"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_brevis.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.flexor_pollicis_brevis",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_pollicis_brevis.median"
+  },
+  {
+   "id": "r.muscle.opponens_pollicis.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.opponens_pollicis",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.opponens_pollicis.median"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_profundus.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.flexor_digitorum_profundus",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_digitorum_profundus.median"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_profundus.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.flexor_digitorum_profundus",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_digitorum_profundus.ulnar"
+  },
+  {
+   "id": "r.muscle.lumbricals_hand.innervated_by.nerve.median",
+   "type": "innervated_by",
+   "a": "muscle.lumbricals_hand",
+   "b": "nerve.median",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.lumbricals_hand.median"
+  },
+  {
+   "id": "r.muscle.lumbricals_hand.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.lumbricals_hand",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.lumbricals_hand.ulnar"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_ulnaris.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.flexor_carpi_ulnaris",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_carpi_ulnaris.ulnar"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.adductor_pollicis",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.adductor_pollicis.ulnar"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi_hand.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.abductor_digiti_minimi_hand",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.abductor_digiti_minimi_hand.ulnar"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis_hand.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.flexor_digiti_minimi_brevis_hand",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.flexor_digiti_minimi_brevis_hand.ulnar"
+  },
+  {
+   "id": "r.muscle.opponens_digiti_minimi.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.opponens_digiti_minimi",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.opponens_digiti_minimi.ulnar"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.palmar_interossei",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.palmar_interossei.ulnar"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.innervated_by.nerve.ulnar",
+   "type": "innervated_by",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "nerve.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_nerves.supply.dorsal_interossei_hand.ulnar"
+  }
+ ],
+ "notes": []
+}

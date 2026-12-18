@@ -1,0 +1,104 @@
+{
+ "version": 1,
+ "pack": "thorax_nerves",
+ "about": "muscle -> nerve (innervated_by) and nerve -> nerve (branch_of); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.nerve.intercostal_3.runs_on.rib_3.costal_groove",
+   "type": "runs_on",
+   "a": "nerve.intercostal_3",
+   "b": "rib_3.costal_groove",
+   "depth": "core",
+   "fact": "f.rib_6.costal_groove.contents"
+  },
+  {
+   "id": "r.nerve.intercostal_4.runs_on.rib_4.costal_groove",
+   "type": "runs_on",
+   "a": "nerve.intercostal_4",
+   "b": "rib_4.costal_groove",
+   "depth": "core",
+   "fact": "f.rib_6.costal_groove.contents"
+  },
+  {
+   "id": "r.nerve.intercostal_5.runs_on.rib_5.costal_groove",
+   "type": "runs_on",
+   "a": "nerve.intercostal_5",
+   "b": "rib_5.costal_groove",
+   "depth": "core",
+   "fact": "f.rib_6.costal_groove.contents"
+  },
+  {
+   "id": "r.nerve.intercostal_6.runs_on.rib_6.costal_groove",
+   "type": "runs_on",
+   "a": "nerve.intercostal_6",
+   "b": "rib_6.costal_groove",
+   "depth": "core",
+   "fact": "f.rib_6.costal_groove.contents"
+  },
+  {
+   "id": "r.nerve.intercostal_7.runs_on.rib_7.costal_groove",
+   "type": "runs_on",
+   "a": "nerve.intercostal_7",
+   "b": "rib_7.costal_groove",
+   "depth": "core",
+   "fact": "f.rib_6.costal_groove.contents"
+  },
+  {
+   "id": "r.nerve.intercostal_8.runs_on.rib_8.costal_groove",
+   "type": "runs_on",
+   "a": "nerve.intercostal_8",
+   "b": "rib_8.costal_groove",
+   "depth": "core",
+   "fact": "f.rib_6.costal_groove.contents"
+  },
+  {
+   "id": "r.nerve.intercostal_9.runs_on.rib_9.costal_groove",
+   "type": "runs_on",
+   "a": "nerve.intercostal_9",
+   "b": "rib_9.costal_groove",
+   "depth": "core",
+   "fact": "f.rib_6.costal_groove.contents"
+  },
+  {
+   "id": "r.nerve.intercostal_1.runs_on.rib_1",
+   "type": "runs_on",
+   "a": "nerve.intercostal_1",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.thorax_nerves.n_intercostal_nerves"
+  },
+  {
+   "id": "r.nerve.intercostal_2.runs_on.rib_2",
+   "type": "runs_on",
+   "a": "nerve.intercostal_2",
+   "b": "rib_2",
+   "depth": "core",
+   "fact": "f.thorax_nerves.n_intercostal_nerves"
+  },
+  {
+   "id": "r.nerve.intercostal_10.runs_on.rib_10",
+   "type": "runs_on",
+   "a": "nerve.intercostal_10",
+   "b": "rib_10",
+   "depth": "core",
+   "fact": "f.thorax_nerves.n_intercostal_nerves"
+  },
+  {
+   "id": "r.nerve.intercostal_11.runs_on.rib_11",
+   "type": "runs_on",
+   "a": "nerve.intercostal_11",
+   "b": "rib_11",
+   "depth": "core",
+   "fact": "f.thorax_nerves.n_intercostal_nerves"
+  },
+  {
+   "id": "r.nerve.subcostal.runs_on.rib_12",
+   "type": "runs_on",
+   "a": "nerve.subcostal",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.thorax_nerves.subcostal.twelfth_rib"
+  }
+ ],
+ "notes": []
+}

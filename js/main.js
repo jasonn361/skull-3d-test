@@ -768,7 +768,7 @@ function offFor( id, layers ) {
   const M = window.SkullMix, sel = M?.selectionOf( REGISTRY, id );
   if ( ! sel ) return '';
   const has = new Set( sel.layers );
-  for ( const r of sel.regions ) for ( const l of M.layersOf( REGISTRY, r ) ) if ( l === 'bone' || l === 'tooth' ) has.add( l );
+  for ( const r of sel.regions ) for ( const l of M.layersOf( REGISTRY, r ) ) if ( l === 'bone' ) has.add( l );
   return [ ...has ].filter( ( l ) => ! ( layers || [] ).includes( l ) ).join( ',' );
 }
 function wireSectionControls() {
@@ -782,7 +782,7 @@ function wireSectionControls() {
   picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
     onPick: ( id, layers ) => {
       // the same section: its layers are turned on or off where they are
-      if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', 'tooth', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); return; }
+      if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); return; }
       const entry = sectionById( id ); if ( entry ) switchSection( entry, null, { off: offFor( id, layers ) } );
     },
     onClose: () => sectionMenu.close() } );
@@ -914,6 +914,14 @@ async function endCover() {
   const cover = window.__skull?.cover;
   if ( ! cover?.element() ) return;
   if ( drawerOpen() && treeReady ) await Promise.race( [ treeReady.catch( () => {} ), new Promise( ( r ) => setTimeout( r, 1500 ) ) ] );
+  // 2026-12-18 (his report): a notes page asked for by the address (My notes, a page of another region):
+  // the cover lifts on the open page, not on the 3D view first (at most 8 s)
+  if ( /^page:/.test( params.get( 'notes' ) || '' ) ) {
+    const until = performance.now() + 8000;
+    while ( ! window.skullApp?.notesReady && performance.now() < until ) await new Promise( ( r ) => setTimeout( r, 50 ) );
+    const ready = window.skullApp?.notesReady;
+    if ( ready ) await Promise.race( [ ready.then( ( n ) => n?.addressOpen ).catch( () => {} ), new Promise( ( r ) => setTimeout( r, Math.max( 0, until - performance.now() ) ) ) ] );
+  }
   await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
   cover.hide( ! reducedMotion() );
 }
@@ -1211,6 +1219,8 @@ function buildTree( data ) {
       onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
       content: () => sectionCard?.content, depth: () => state.depth, onCard: openGroupCard, layers: () => treeLayers,
       hasNotes: ( id ) => !! window.skullApp?.notes?.hasNotes( id ),
+      groupNotes: ( id ) => window.skullApp?.notes?.groupNotes?.( id ) ?? null,
+      onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
       onFilter: ( text ) => others?.update( text ),
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
