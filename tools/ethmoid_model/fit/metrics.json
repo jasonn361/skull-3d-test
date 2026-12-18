@@ -1,0 +1,376 @@
+{
+ "disp": {
+  "max": 6.110722449182642,
+  "mean": 1.2169473146530307,
+  "median": 0.8299089696326831,
+  "p95": 4.041656256796149,
+  "p99": 4.950086069928777,
+  "frac_gt3": 0.11074006871790912,
+  "argmax": [
+   -14.5,
+   1584.6,
+   41.4
+  ]
+ },
+ "disp_region": {
+  "middle_nasal_concha_l": [
+   0.30629284811932195,
+   3.0161988838687757
+  ],
+  "superior_nasal_concha_l": [
+   0.8165932322156819,
+   3.27348963469646
+  ],
+  "uncinate_process_l": [
+   1.6937244087934786,
+   3.4542193436119466
+  ],
+  "ethmoidal_bulla_l": [
+   1.319770656647316,
+   3.602162771649725
+  ],
+  "orbital_plate_l": [
+   3.6462519618002225,
+   5.489139611271284
+  ],
+  "ethmoidal_labyrinth_l": [
+   1.4880364072531567,
+   5.489139611271284
+  ],
+  "middle_nasal_concha_r": [
+   0.2645124973151194,
+   3.052969089325094
+  ],
+  "superior_nasal_concha_r": [
+   0.7945748274683924,
+   3.261795567142243
+  ],
+  "uncinate_process_r": [
+   1.7908341803387373,
+   3.1281674627491105
+  ],
+  "ethmoidal_bulla_r": [
+   1.3910845127894564,
+   3.4459635486692224
+  ],
+  "orbital_plate_r": [
+   3.631661620866952,
+   6.10235109949839
+  ],
+  "ethmoidal_labyrinth_r": [
+   1.5354901541076054,
+   6.110722449182642
+  ],
+  "cribriform_plate": [
+   0.7576446357082739,
+   3.2135375669075144
+  ],
+  "crista_galli": [
+   0.06728413564581143,
+   0.891005452586155
+  ],
+  "perpendicular_plate": [
+   0.8316617076012598,
+   3.4727758975023324
+  ]
+ },
+ "mirror": {
+  "mean": 0.14812626279037833,
+  "p95": 0.4542628765178184,
+  "max": 1.839846688156479
+ },
+ "neighbours": [
+  {
+   "bone": "frontal_bone",
+   "min_dist": 0.018358385179299348,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.21168034945660727,
+   "max_pen_surf": 0.10608494852887523,
+   "contact_area_03": 234.52258352978845,
+   "contact_area_1": 652.9569034011038,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 2000
+  },
+  {
+   "bone": "sphenoid_bone",
+   "min_dist": 0.010077568135162744,
+   "verts_inside": 8,
+   "max_pen_vert": 0.11384166937350793,
+   "surf_inside_area": 0.1347056769269319,
+   "max_pen_surf": 0.0909113471343613,
+   "contact_area_03": 22.592066387459724,
+   "contact_area_1": 157.9712716990263,
+   "rev_frac": 0.0015,
+   "rev_max": 0.0909113471343613,
+   "rev_checked": 2000
+  },
+  {
+   "bone": "maxilla_l",
+   "min_dist": 0.025879473152284605,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.019243668132418845,
+   "max_pen_surf": 0.059515745391192545,
+   "contact_area_03": 13.047206993779975,
+   "contact_area_1": 61.618225360005134,
+   "rev_frac": 0.0005,
+   "rev_max": 0.13664163214121058,
+   "rev_checked": 2000
+  },
+  {
+   "bone": "maxilla_r",
+   "min_dist": 0.05763240322032186,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 10.737966817889713,
+   "contact_area_1": 60.59831094898693,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 2000
+  },
+  {
+   "bone": "lacrimal_bone_l",
+   "min_dist": 0.03740956338235385,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.019243668132418845,
+   "max_pen_surf": 0.2522447377813155,
+   "contact_area_03": 7.812929261762051,
+   "contact_area_1": 92.29263236308077,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 2000
+  },
+  {
+   "bone": "lacrimal_bone_r",
+   "min_dist": 0.04933140079740332,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 6.98545153206804,
+   "contact_area_1": 94.02456249499846,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 2000
+  },
+  {
+   "bone": "nasal_bone_l",
+   "min_dist": 7.002825075552293,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 0.0,
+   "contact_area_1": 0.0,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 0
+  },
+  {
+   "bone": "nasal_bone_r",
+   "min_dist": 7.016888316631498,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 0.0,
+   "contact_area_1": 0.0,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 0
+  },
+  {
+   "bone": "palatine_bone_l",
+   "min_dist": 0.03656387574936634,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 1.1931074242099682,
+   "contact_area_1": 26.883404380989123,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 1018
+  },
+  {
+   "bone": "palatine_bone_r",
+   "min_dist": 0.048977294889848914,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 3.15596157371669,
+   "contact_area_1": 30.404995649221775,
+   "rev_frac": 0.00186219739292365,
+   "rev_max": 0.08161304634251225,
+   "rev_checked": 1074
+  },
+  {
+   "bone": "vomer",
+   "min_dist": 0.05377891888433703,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 3.540834936365067,
+   "contact_area_1": 39.699687357180075,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 2000
+  },
+  {
+   "bone": "inferior_nasal_concha_l",
+   "min_dist": 5.27419055163376,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 0.0,
+   "contact_area_1": 0.0,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 0
+  },
+  {
+   "bone": "inferior_nasal_concha_r",
+   "min_dist": 4.709081308179974,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 0.0,
+   "contact_area_1": 0.0,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 0
+  },
+  {
+   "bone": "zygomatic_bone_l",
+   "min_dist": 99.0,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 0.0,
+   "contact_area_1": 0.0,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 0
+  },
+  {
+   "bone": "zygomatic_bone_r",
+   "min_dist": 99.0,
+   "verts_inside": 0,
+   "max_pen_vert": 0.0,
+   "surf_inside_area": 0.0,
+   "max_pen_surf": 0.0,
+   "contact_area_03": 0.0,
+   "contact_area_1": 0.0,
+   "rev_frac": 0.0,
+   "rev_max": 0.0,
+   "rev_checked": 0
+  }
+ ],
+ "landmarks": {
+  "plate_vomer": {
+   "min": 0.06519891721018382,
+   "n_within_05": 114,
+   "contact_z": [
+    42.456292192948375,
+    63.00311391358082
+   ]
+  },
+  "plate_sphenoid": {
+   "min": 0.05635611473885149,
+   "n_within_05": 149,
+   "contact_y": [
+    1589.6154187474478,
+    1594.5667667976682
+   ]
+  },
+  "anterior_tip": {
+   "pos": [
+    -0.1,
+    1593.1,
+    75.2
+   ],
+   "to_frontal": 3.192939274917976,
+   "to_nasal": 7.004576433281989
+  },
+  "crista_apex": [
+   -0.0,
+   1604.0,
+   62.4
+  ],
+  "max_y_non_crista": 1598.3669365945054,
+  "cranial_floor_y_beside_notch_median": 1608.539383006701,
+  "orbital_plate_l": {
+   "frontal_bone": 0.21075100672815072,
+   "sphenoid_bone": 0.05417853002880529,
+   "lacrimal_bone": 0.6115670159147369,
+   "maxilla": 0.03778411212736036,
+   "palatine_bone": 0.38813680927760147
+  },
+  "uncinate_l_to_inferior_concha": 5.263918093830812,
+  "middle_concha_l": {
+   "to_inferior_concha": 7.0967122133621094,
+   "to_vomer": 2.262825560536778,
+   "to_maxilla": 6.268174340963906,
+   "lowest_y": 1575.7782581906679,
+   "to_plate": 0.0
+  },
+  "superior_concha_l_to_sphenoid": 0.429107848197291,
+  "bulla_l_to_maxilla": 1.485386058964989,
+  "orbital_plate_r": {
+   "frontal_bone": 0.18521654204513077,
+   "sphenoid_bone": 0.08428093015709352,
+   "lacrimal_bone": 0.14409741815497693,
+   "maxilla": 0.08115660277678471,
+   "palatine_bone": 0.10135859665723297
+  },
+  "uncinate_r_to_inferior_concha": 4.683729692801205,
+  "middle_concha_r": {
+   "to_inferior_concha": 7.073179193001781,
+   "to_vomer": 2.2107949546505936,
+   "to_maxilla": 7.218991060178599,
+   "lowest_y": 1575.7855288153094,
+   "to_plate": 0.0
+  },
+  "superior_concha_r_to_sphenoid": 0.4482235302276291,
+  "bulla_r_to_maxilla": 2.1672756886655944,
+  "inferior_concha_top_y": 1574.613917266196,
+  "roof_to_frontal": {
+   "n": 4590,
+   "median": 0.2565940555449626,
+   "p90": 2.0518350175656765,
+   "frac_within_05": 0.7588235294117647,
+   "frac_within_1": 0.8468409586056644
+  },
+  "posterior_face_to_sphenoid": {
+   "n": 1157,
+   "median": 1.8383277318548705,
+   "p90": 7.38826650441265,
+   "frac_within_1": 0.36041486603284356,
+   "max": 9.306214489217774
+  },
+  "cribriform_to_frontal": {
+   "min": 0.03837754464393639,
+   "y_median": 1594.0301918881783,
+   "half_width": 5.026961844644278
+  }
+ },
+ "orbit_L": {
+  "hole_area_mm2": 329.1875,
+  "recess_gt1_mm2": 42.25,
+  "recess_gt2_5_mm2": 12.6875,
+  "proud_gt0_5_mm2": 0.0,
+  "rel_median": -0.0227133257033163,
+  "rel_min": -Infinity,
+  "rel_max": 0.20546169287075422
+ }
+}
