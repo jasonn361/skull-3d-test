@@ -152,7 +152,11 @@ export class MuscleMotion {
       // (the ends stay on their bones; 2026-12-18: so does every point that lies on a bone, the broad origins
       // such as the gluteus medius on the ilium: no swelling within 3 mm of a bone, all of it from 20 mm)
       const k = e.k * Math.cos( u * Math.PI / 2 ) ** 1.5 * this._free( part, R0 );
-      P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
+      _v2.copy( tmp ).addScaledVector( ax.d, - along ).multiplyScalar( k );
+      // (2026-12-18, the person: neighbouring muscles clipped into each other) a swelling point goes at most a
+      // little under half the room to the nearest other muscle (that one may swell towards it too)
+      if ( k > 0 ) { const room = this._room( part, R0 ) * 0.45, len = _v2.length(); if ( len > room ) _v2.multiplyScalar( room / len ); }
+      P.add( _v2 );
     }
     if ( e.contract ) {
       const { c, t } = e.contract, a = ( c.amount ?? 0.2 ) * t * this._free( part, R0, 0.0025, 0.008 ), F = _v1.set( ...c.fixed ); // (rim on its bones stays: trunk + head/neck threads 2026-12-18)
@@ -209,6 +213,45 @@ export class MuscleMotion {
     return ( part._touch = out );
   }
 
+  // the room around a resting point: the distance to the nearest point of another muscle shown, up to 30 mm (cached)
+  _room( part, R0 ) {
+    if ( ! part._muscleHash ) {
+      const H = 0.01, hash = new Map(), b = part.def.bbox, pad = 0.03;
+      for ( const [ id, q ] of this.v.parts ) {
+        if ( q === part || q.def.layer !== 'muscle' || ! q.mesh || ! q.def.bbox ) continue;
+        const s = this.saved.get( id ), arr = s?.pos || q.mesh.geometry.getAttribute( 'position' )?.array;
+        if ( ! arr ) continue;
+        for ( let i = 0; i < arr.length; i += 3 ) {
+          const x = arr[ i ], y = arr[ i + 1 ], z = arr[ i + 2 ];
+          if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
+          const key = Math.floor( x / H ) + ',' + Math.floor( y / H ) + ',' + Math.floor( z / H );
+          let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
+          l.push( x, y, z );
+        }
+      }
+      part._muscleHash = { H, hash };
+      part._roomW = new Map();
+    }
+    // (perf) a point of the bent mesh is cached by its index, like _free; other points by their place
+    const vx = this._vx, ix = vx && this._ix( part, vx );
+    if ( ix && ix.r[ vx.i ] >= 0 ) return ix.r[ vx.i ];
+    const key = ix ? null : R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
+    let r = key && part._roomW.get( key );
+    if ( r != null ) return r;
+    const { H, hash } = part._muscleHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
+    let m = 0.03 * 0.03;
+    for ( let a = - 3; a <= 3; a ++ ) for ( let c = - 3; c <= 3; c ++ ) for ( let d = - 3; d <= 3; d ++ ) {
+      const l = hash.get( ( cx + a ) + ',' + ( cy + c ) + ',' + ( cz + d ) );
+      if ( l ) for ( let k = 0; k < l.length; k += 3 ) {
+        const dx = l[ k ] - R0.x, dy = l[ k + 1 ] - R0.y, dz = l[ k + 2 ] - R0.z, dd = dx * dx + dy * dy + dz * dz;
+        if ( dd < m ) m = dd;
+      }
+    }
+    r = Math.sqrt( m );
+    if ( ix ) ix.r[ vx.i ] = r; else part._roomW.set( key, r );
+    return r;
+  }
+
   // how free a resting point is to swell or thin: 0 on a bone (an attachment) .. 1 from 20 mm away (cached by point)
   _free( part, R0, lo = 0.003, hi = 0.02 ) {   // (a contract, which slides along the muscle, frees its points within 8 mm: a face muscle lies on bone all along)
     if ( ! part._boneHash ) {
@@ -254,7 +297,7 @@ export class MuscleMotion {
   _ix( part, vx ) {
     const all = part._ixs || ( part._ixs = new WeakMap() );
     let ix = all.get( vx.g );
-    if ( ! ix ) all.set( vx.g, ix = { d: new Float32Array( vx.n ).fill( -1 ), w: new Array( vx.n ), bones: null } );
+    if ( ! ix ) all.set( vx.g, ix = { d: new Float32Array( vx.n ).fill( -1 ), r: new Float32Array( vx.n ).fill( -1 ), w: new Array( vx.n ), bones: null } );
     return ix;
   }
 
@@ -337,6 +380,7 @@ export class MuscleMotion {
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
     v._motionParts = new Set( plan.keys() );
+    v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
     this._lines( plan );
     this.look();
   }
@@ -369,6 +413,7 @@ export class MuscleMotion {
     if ( ! s || s.g !== g ) {
       s = { g, pos: g.getAttribute( 'position' ).array.slice(), nrm: g.getAttribute( 'normal' )?.array.slice() };
       this.saved.set( id, s );
+      ( this.v._motionRest ||= new Map() ).set( g, s ); // (js/inner-lines.js finds lines on the resting shape)
     }
     const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' );
     const R0 = new THREE.Vector3(), P = new THREE.Vector3(), N = new THREE.Vector3(), Q = new THREE.Vector3();
@@ -411,6 +456,7 @@ export class MuscleMotion {
       if ( s.nrm ) { g.getAttribute( 'normal' ).array.set( s.nrm ); g.getAttribute( 'normal' ).needsUpdate = true; }
       g.computeBoundingSphere();
     }
+    if ( s?.g ) this.v._motionRest?.delete( s.g );
     const m = this.v.parts.get( id )?.mesh;
     if ( m ) m.frustumCulled = true;
     this.saved.delete( id );
@@ -420,7 +466,7 @@ export class MuscleMotion {
   relevel() {
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
-    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = part._ixs = null; }
+    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = part._ixs = part._muscleHash = part._roomW = null; }
     this.plan = new Map();
     this.set( this.t );
   }
@@ -492,6 +538,7 @@ export class MuscleMotion {
     this._linesBack();
     this.plan = new Map();
     this.v._motionParts = null;
+    this.v._motionRelines = null;
     // (the colours put back: none, then whatever the Relations tab paints)
     if ( this._tinted ) { this.v.setTints?.( null ); this._tinted = false; window.skullApp?.relations?.sync?.(); }
     if ( this.v._motionOnly ) { this.v._motionOnly = null; this._onlyKey = ''; this.v.applyVisibility?.(); }
