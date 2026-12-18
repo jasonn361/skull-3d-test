@@ -5,7 +5,15 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
 - a Latin name (content/latin_names.json), unless listed with null there on purpose (no TA98 term);
 - at least one landmark of its own (an id "<entity>.<...>" in some models/*/landmarks.json);
 - practice questions (an item of the region's questions.json): "name it" and "tap it" at least;
-- muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's.
+- muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's;
+- the info block (person, 2026-12-18), as facts in content/<region>/facts.json ("about": the entity) that the card's
+  text shows (facts_in_text), each with two agreeing sources (status "cross_checked") or marked "sources_differ"
+  (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),
+  action ("function"), nerve ("innervation"), blood supply ("blood_supply"); ligament = its attachments ("attachment")
+  + what it does ("function"); nerve = origin ("origin") + what it supplies ("function"); vessel = origin ("origin") +
+  what it supplies ("function"); organ = "function";
+- memory tips looked for: content/<region>/tips.json has the entity under "parts" (its tips, each on a real source
+  or on the card's facts, like the bones' tips) or under "checked" (the sources searched, where no real tip exists).
 Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--quiet]
 """
 import json, os, re, sys, glob
@@ -20,6 +28,38 @@ def read(p):
 def registry():
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     return json.loads(re.search(r'var REG = (\{.*?\}); // registry', s).group(1))
+
+
+# the info block each kind of part must show (see the top)
+INFO = {'muscle': ['origin', 'insertion', 'action', 'nerve', 'blood supply'],
+        'ligament': ['attachments', 'function'], 'nerve': ['origin', 'supplies'], 'vessel': ['origin', 'supplies'], 'organ': ['function']}
+NEED = {'origin': ('attachment', 'origin'), 'insertion': ('attachment', 'insertion'), 'attachments': ('attachment', None),
+        'action': ('function', None), 'function': ('function', None), 'supplies': ('function', None),
+        'nerve': ('innervation', None), 'blood supply': ('blood_supply', None)}
+
+
+def matches(f, need):
+    kind, rel = NEED[need]
+    if need == 'origin' and f.get('kind') == 'origin':
+        return True
+    return f.get('kind') == kind and (rel is None or f.get('relation') == rel)
+
+
+def ok(f, shown):
+    if f.get('status') == 'sources_differ':
+        return True
+    return f.get('status') == 'cross_checked' and len(f.get('sources', [])) >= 2 and f['id'] in shown
+
+
+def facts_by(rid):
+    p = os.path.join(ROOT, f'content/{rid}/facts.json')
+    out = {}
+    if os.path.exists(p):
+        d = json.load(open(p, encoding='utf-8'))
+        fs = d.get('facts', [])
+        for f in (fs.values() if isinstance(fs, dict) else fs):
+            out.setdefault(re.sub(r'_[rl]$', '', f.get('about', '')), []).append(f)
+    return out
 
 
 def main():
@@ -51,6 +91,10 @@ def main():
             kinds.setdefault(q['item'], set()).add(q['kind'])
         mot = read(r['motions']) if r.get('motions') else {}
         motions, static = mot.get('muscles', {}), set(mot.get('static', []))
+        facts = facts_by(rid)
+        shown = {f for c in cards.values() for lv in ('core', 'extra') for line in c.get('text', {}).get(lv, []) for f in line.get('facts_in_text', [])}
+        tips = read(f'content/{rid}/tips.json') if os.path.exists(os.path.join(ROOT, f'content/{rid}/tips.json')) else {}
+        tipped = set(tips.get('parts', {})) | set(tips.get('checked', {}))
         for p in man['parts']:
             total += 1
             pid = p['id']
@@ -65,6 +109,12 @@ def main():
                 miss.append('landmarks')
             if not {'name_it', 'point_it'} <= kinds.get(eid, set()):
                 miss.append('questions')
+            kind = (c or {}).get('type') or p.get('layer')
+            for need in INFO.get(kind, []):
+                if not any(ok(f, shown) for f in facts.get(eid, []) if matches(f, need)):
+                    miss.append('info: ' + need)
+            if kind in INFO and eid not in tipped:
+                miss.append('memory tips looked for')
             if p.get('layer') == 'muscle' and pid not in motions and pid not in static and eid not in static:
                 miss.append('animation')
             if miss:
