@@ -22,7 +22,7 @@
      "children": [
       {
        "kind": "group",
-       "id": "lgg.atlanto_occipital",
+       "id": "lgg_atlanto_occipital",
        "label": {
         "vi": "Khớp đội – chẩm",
         "en": "Atlanto-occipital joint"
@@ -30,11 +30,12 @@
        "children": [
         "lig.anterior_atlanto_occipital",
         "lig.posterior_atlanto_occipital"
-       ]
+       ],
+       "card": "lgg.atlanto_occipital"
       },
       {
        "kind": "group",
-       "id": "lgg.atlanto_axial_median",
+       "id": "lgg_atlanto_axial_median",
        "label": {
         "vi": "Khớp đội–trục giữa",
         "en": "Median atlanto-axial joint"
@@ -44,7 +45,8 @@
         "lig.alar",
         "lig.apical_dens",
         "lig.tectorial"
-       ]
+       ],
+       "card": "lgg.atlanto_axial_median"
       },
       {
        "kind": "group",
@@ -79,7 +81,8 @@
         "lig.intervertebral_disc_l5_s1",
         "lig.anterior_longitudinal",
         "lig.posterior_longitudinal"
-       ]
+       ],
+       "card": "lg_vertebral_bodies"
       },
       {
        "kind": "group",
@@ -94,7 +97,8 @@
         "lig.supraspinous",
         "lig.nuchal",
         "lig.intertransverse"
-       ]
+       ],
+       "card": "lg_vertebral_arches"
       }
      ]
     }
@@ -122,7 +126,8 @@
        "children": [
         "lig.cricothyroid_capsule",
         "lig.cricoarytenoid_capsule"
-       ]
+       ],
+       "card": "lg_larynx_joints"
       },
       {
        "kind": "group",
@@ -135,7 +140,8 @@
         "lig.thyrohyoid_membrane",
         "lig.quadrangular_membrane",
         "lig.conus_elasticus"
-       ]
+       ],
+       "card": "lg_larynx_membranes"
       },
       {
        "kind": "group",
@@ -153,7 +159,8 @@
         "lig.thyroepiglottic",
         "lig.hyoepiglottic",
         "lig.cricotracheal"
-       ]
+       ],
+       "card": "lg_larynx_ligaments"
       }
      ]
     }
