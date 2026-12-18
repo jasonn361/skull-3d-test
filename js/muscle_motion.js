@@ -259,7 +259,7 @@ export class MuscleMotion {
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
            c.min[ 2 ] > b.max[ 2 ] + pad || c.max[ 2 ] < b.min[ 2 ] - pad ) continue;
-      // (2026-12-18) the bone's points near the muscle, up to 400 of them: a coarse sample of the whole bone (96 points
+      // (2026-12-18) the bone's points near the muscle, up to 4000 of them (400 left the rotator cuff nearer the humerus than the scapula it lies on): a coarse sample of the whole bone (96 points
       // over a femur) left an attachment nearer the other bone's sample, so it slid off its own bone
       const pos = q.mesh.geometry.getAttribute( 'position' ), near = [], pts = [];
       for ( let i = 0; i < pos.count; i ++ ) {
@@ -268,7 +268,7 @@ export class MuscleMotion {
         near.push( i );
       }
       if ( ! near.length ) continue;
-      const step = Math.max( 1, near.length / 400 );
+      const step = Math.max( 1, near.length / 4000 );
       for ( let k = 0; k < near.length; k += step ) { const i = near[ Math.floor( k ) ]; pts.push( pos.getX( i ), pos.getY( i ), pos.getZ( i ) ); }
       out.push( { id, pts } );
     }
@@ -290,6 +290,10 @@ export class MuscleMotion {
       }
       return [ i, Math.sqrt( m ) ];
     } ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] ).slice( 0, 3 );
+    // a point lying on a bone (within 2.5 mm, as tests/motion_attach.mjs counts it) goes with that bone alone: a
+    // tendon pressed between two bones (the rotator cuff under the acromion, over the head of the humerus) was
+    // dragged halfway by the other one (arm thread 2026-12-18)
+    if ( ds[ 0 ][ 1 ] < 0.0025 ) { w = [ [ ds[ 0 ][ 0 ], 1 ] ]; cache.set( key, w ); return w; }
     const raw = ds.map( ( [ i, d ] ) => [ i, 1 / Math.pow( Math.max( d, 0.002 ), 4 ) ] );
     const sum = raw.reduce( ( a, [ , x ] ) => a + x, 0 ) || 1;
     w = raw.map( ( [ i, x ] ) => [ i, x / sum ] );
