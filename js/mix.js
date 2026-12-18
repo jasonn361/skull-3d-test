@@ -179,7 +179,10 @@
     }
     if ( ! region.ghost_model && bones.length === 1 && byId( reg, bones[ 0 ] ).ghost === true ) region.ghost_model = { file: 'models/' + bones[ 0 ] + '/' + bones[ 0 ] + '_ghost.glb' };
     // the muscles' actions (played on a muscle's card)
-    for ( i = 0; i < members.length; i ++ ) { m = byId( reg, members[ i ] ); if ( m && m.motions ) { region.motions = m.motions; break; } }
+    // (2026-12-18: every member's file; js/motion_ui.js merges them)
+    var mot = [];
+    for ( i = 0; i < members.length; i ++ ) { m = byId( reg, members[ i ] ); if ( m && m.motions && mot.indexOf( m.motions ) < 0 ) mot.push( m.motions ); }
+    if ( mot.length ) region.motions = mot.length === 1 ? mot[ 0 ] : mot;
     return region;
   }
 

@@ -357,6 +357,9 @@ button:disabled { opacity: 0.45; cursor: default; }
 .tr-layer .names .nm { font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .tr-layer .names::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .tr .cnt { flex: none; margin-left: 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tr .tr-gnotes { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; min-width: 44px; margin: 6px 0 6px 6px; padding: 0 9px; border-radius: 10px; border: 1.5px dashed var(--hl); color: var(--hl-ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tr .tr-gnotes.has { border-style: solid; }
+.tr .tr-gnotes[hidden] { display: none; }
 .tr .eye { flex: none; width: 44px; min-width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: var(--muted); }
 .tr .eye[data-state="off"] { color: var(--text); }
 .tr-part .dot { flex: none; width: 12px; height: 12px; margin-right: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
@@ -813,6 +816,16 @@ html.no3d #section-list { display: none; }
 .dental-name { padding: 2px 7px; border-radius: 6px; font: 600 12px/1.3 system-ui, sans-serif; color: #fff; background: rgba(150, 45, 8, 0.92); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
 .dental-system { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 10px; font-size: 14px; }
 .dental-system .seg button { min-height: 36px; }
+/* a joint's movements on its card (js/joint_motion.js, 2026-12-18) */
+.joint-moves { margin: 10px 0 12px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.joint-moves h4 { margin: 0 0 4px; font-size: 15px; }
+.joint-moves .joint-kind, .joint-moves .joint-none { margin: 0 0 8px; line-height: 1.4; }
+.joint-move-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.joint-move { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; text-align: left; color: inherit; }
+.joint-move .joint-move-name { font-weight: 600; line-height: 1.3; }
+.joint-move .joint-move-range { font-size: 14px; }
+.joint-move.is-current { border-color: var(--hl); box-shadow: inset 0 0 0 1px var(--hl); }
+.joint-moves .motion-range { display: block; width: 100%; margin-top: 6px; accent-color: var(--hl); }
 /* a muscle's action on its card (js/motion_ui.js, soft tissue 2026-12-17) */
 .motion-row { margin-top: 10px; padding: 8px 10px; border-top: 1px solid var(--line); }
 .motion-row .motion-name { display: block; color: var(--muted); line-height: 1.4; }
@@ -827,7 +840,7 @@ html.no3d #section-list { display: none; }
 .motion-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 
 /* the layer toggles in the view (person, 2026-12-17: one tap turns a layer on or off; only they hide a layer) */
-#layer-bar { position: absolute; z-index: 13; top: calc(var(--safe-t) + 74px); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; }
+#layer-bar { position: absolute; z-index: 9; /* with the 3D view's own controls, under the card, drawer, notes and menus (2026-12-18) */ top: calc(var(--safe-t) + 74px); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; }
 #layer-bar[hidden] { display: none; }
 .layer-bar-k { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
 .layer-bar-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }

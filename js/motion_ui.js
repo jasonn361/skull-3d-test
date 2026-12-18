@@ -21,7 +21,20 @@ const TURN = THREE.MathUtils.degToRad( 45 ), LATERAL = new THREE.Vector3( -1, 0,
 export function mountMotion( viewer, card, url ) {
   let data = null, motion = null, raf = 0, row = null;
   const opts = { highlight: true, only: false }; // the two switches, kept while the page is open
-  fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( d ) => { data = d; if ( d && viewer.selected ) card.refresh?.(); } ).catch( () => {} );
+  // (2026-12-18) a view of several soft layers or regions: every member's motions file, merged (their keys differ)
+  const urls = Array.isArray( url ) ? url : [ url ];
+  Promise.all( urls.map( ( u ) => fetch( u, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).catch( () => null ) ) ).then( ( list ) => {
+    const got = list.filter( Boolean );
+    if ( ! got.length ) return;
+    const d = {};
+    for ( const x of got ) for ( const [ k, v ] of Object.entries( x ) ) {
+      if ( Array.isArray( v ) ) d[ k ] = [ ...( d[ k ] || [] ), ...v ];
+      else if ( v && typeof v === 'object' ) d[ k ] = { ...( d[ k ] || {} ), ...v };
+      else if ( ! ( k in d ) ) d[ k ] = v;
+    }
+    data = d;
+    if ( viewer.selected ) card.refresh?.();
+  } );
 
   const stop = () => {
     if ( raf ) cancelAnimationFrame( raf );
@@ -35,7 +48,8 @@ export function mountMotion( viewer, card, url ) {
     const own = card[ name ].bind( card );
     card[ name ] = ( ...args ) => { stop(); return own( ...args ); };
   }
-  viewer.on( 'level', stop );
+  // a new level of detail (the first Play's turn of the view loads the detailed level): the motion goes on, on it
+  viewer.on( 'level', () => { if ( motion ) motion.relevel(); } );
 
   // key: the card's id (a muscle, or a group of them); ids: the muscles that act
   const start = ( key, ids ) => {
@@ -102,11 +116,13 @@ export function mountMotion( viewer, card, url ) {
   const row_ = ( key, ids, box ) => {
     const probe = new MuscleMotion( viewer, data, ids );
     if ( ! probe.ok ) return;
-    const acts = probe.motions.map( ( m ) => m.id );
+    const acts = [ ...probe.motions, ...probe.contracts ].map( ( m ) => m.id );
     const lang = getLang();
     row = element( 'div', 'motion-row' );
     row.id = 'motion-row';
-    const names = acts.map( ( a ) => data.motions[ a ]?.name?.[ lang ] ).filter( Boolean );
+    // (a muscle's own label, when its file gives one: "nghiêng thân sang phải", not every segment's joint)
+    const own = data.labels?.[ key ]?.[ lang ] || ( ids.length === 1 && data.labels?.[ ids[ 0 ] ]?.[ lang ] );
+    const names = own ? [ own ] : [ ...new Set( acts.map( ( a ) => data.motions[ a ]?.name?.[ lang ] ).filter( Boolean ) ) ];
     const label = element( 'span', 'motion-name', t( 'motion_label' ) + ': ' + names.join( ', ' ) );
     const play = element( 'button', 'motion-play', t( 'motion_play' ) );
     play.type = 'button';
