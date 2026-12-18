@@ -1,6 +1,7 @@
 // The section card reuses the original card frame and part actions.
 import { getLang, nameOf, t } from './i18n.js';
 import { $, renderCard } from './ui.js';
+import { renderLatin } from './content.js';
 import { renderAka } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 
@@ -139,6 +140,7 @@ export class SectionCard {
       $( 'card-name' ).textContent = nameOf( names );
       // one language only: the line under the title holds the page language's other names ("còn gọi" / "also called")
       renderAka( $( 'card-alt' ), group.id, t( 'aka' ) );
+      renderLatin( $( 'card-latin' ), group.id );
       this.card.hidden = false;
       // (a Vietnamese draft mark belongs to the Vietnamese name only; the English page's line under the title is its own names)
       if ( names.vi_draft && getLang() === 'vi' ) addDraft( $( 'card-name' ) );
