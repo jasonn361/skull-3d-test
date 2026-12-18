@@ -114,6 +114,33 @@
    ]
   },
   {
+   "id": "f.muscle.levator_palpebrae_superioris.blood",
+   "about": "muscle.levator_palpebrae_superioris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng mi trên",
+    "en": "levator palpebrae superioris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt và động mạch trên ổ mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery and the supraorbital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.superior_rectus.origin",
    "about": "muscle.superior_rectus",
    "kind": "attachment",
@@ -220,6 +247,30 @@
     },
     {
      "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_rectus.blood",
+   "about": "muscle.superior_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng trên",
+    "en": "superior rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt và động mạch trên ổ mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery and the supraorbital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
     }
    ]
   },
@@ -334,6 +385,30 @@
    ]
   },
   {
+   "id": "f.muscle.inferior_rectus.blood",
+   "about": "muscle.inferior_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng dưới",
+    "en": "inferior rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.medial_rectus.origin",
    "about": "muscle.medial_rectus",
    "kind": "attachment",
@@ -444,6 +519,30 @@
    ]
   },
   {
+   "id": "f.muscle.medial_rectus.blood",
+   "about": "muscle.medial_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng trong",
+    "en": "medial rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.lateral_rectus.origin",
    "about": "muscle.lateral_rectus",
    "kind": "attachment",
@@ -550,6 +649,30 @@
     },
     {
      "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_rectus.blood",
+   "about": "muscle.lateral_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng ngoài",
+    "en": "lateral rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -666,6 +789,33 @@
    ]
   },
   {
+   "id": "f.muscle.superior_oblique.blood",
+   "about": "muscle.superior_oblique",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo trên",
+    "en": "superior oblique"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.inferior_oblique.origin",
    "about": "muscle.inferior_oblique",
    "kind": "attachment",
@@ -774,6 +924,33 @@
     },
     {
      "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_oblique.blood",
+   "about": "muscle.inferior_oblique",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo dưới",
+    "en": "inferior oblique"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -958,6 +1135,33 @@
    ]
   },
   {
+   "id": "f.muscle.frontalis.blood",
+   "about": "muscle.frontalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "bụng trán cơ chẩm trán",
+    "en": "frontal belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mắt (động mạch trên ổ mắt, trên ròng rọc) và nhánh trán của động mạch thái dương nông.",
+    "en": "Blood supply: branches of the ophthalmic artery (supraorbital, supratrochlear) and the frontal branch of the superficial temporal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.occipitalis.origin",
    "about": "muscle.occipitalis",
    "kind": "attachment",
@@ -1083,6 +1287,33 @@
    ]
   },
   {
+   "id": "f.muscle.occipitalis.blood",
+   "about": "muscle.occipitalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "bụng chẩm cơ chẩm trán",
+    "en": "occipital belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chẩm.",
+    "en": "Blood supply: the occipital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.temporoparietalis.origin",
    "about": "muscle.temporoparietalis",
    "kind": "attachment",
@@ -1201,6 +1432,27 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporoparietalis.blood",
+   "about": "muscle.temporoparietalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thái dương đỉnh",
+    "en": "temporoparietalis"
+   },
+   "text": {
+    "vi": "Mạch máu: nhánh sau của động mạch thái dương nông.",
+    "en": "Blood supply: the posterior branch of the superficial temporal artery."
+   },
+   "depth": "extra",
+   "status": "sources_differ",
+   "sources": [
+    {
+     "ref": "sp-facial-muscles"
     }
    ]
   },
@@ -1361,6 +1613,33 @@
    ]
   },
   {
+   "id": "f.muscle.orbicularis_oculi.blood",
+   "about": "muscle.orbicularis_oculi",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch góc (nhánh tận của động mạch mặt) và các nhánh lân cận.",
+    "en": "Blood supply: the angular artery (the end branch of the facial artery) and nearby branches."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.corrugator_supercilii.origin",
    "about": "muscle.corrugator_supercilii",
    "kind": "attachment",
@@ -1481,6 +1760,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.corrugator_supercilii.blood",
+   "about": "muscle.corrugator_supercilii",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cau mày",
+    "en": "corrugator supercilii"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mắt (động mạch trên ổ mắt, trên ròng rọc).",
+    "en": "Blood supply: branches of the ophthalmic artery (supraorbital, supratrochlear)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
     }
    ]
   },
@@ -1609,6 +1912,30 @@
    ]
   },
   {
+   "id": "f.muscle.procerus.blood",
+   "about": "muscle.procerus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ mảnh khảnh",
+    "en": "procerus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mặt hoặc các nhánh của động mạch mắt (các nguồn khác nhau).",
+    "en": "Blood supply: the facial artery or branches of the ophthalmic artery (sources differ)."
+   },
+   "depth": "core",
+   "status": "sources_differ",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.nasalis.origin",
    "about": "muscle.nasalis",
    "kind": "attachment",
@@ -1729,6 +2056,33 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.nasalis.blood",
+   "about": "muscle.nasalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ mũi",
+    "en": "nasalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
     }
    ]
   },
@@ -1857,6 +2211,30 @@
    ]
   },
   {
+   "id": "f.muscle.depressor_septi_nasi.blood",
+   "about": "muscle.depressor_septi_nasi",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hạ vách mũi",
+    "en": "depressor septi nasi"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-facial-muscles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.levator_labii_superioris_alaeque_nasi.origin",
    "about": "muscle.levator_labii_superioris_alaeque_nasi",
    "kind": "attachment",
@@ -1977,6 +2355,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris_alaeque_nasi.blood",
+   "about": "muscle.levator_labii_superioris_alaeque_nasi",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng môi trên cánh mũi",
+    "en": "levator labii superioris alaeque nasi"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
     }
    ]
   },
@@ -2105,6 +2507,33 @@
    ]
   },
   {
+   "id": "f.muscle.levator_labii_superioris.blood",
+   "about": "muscle.levator_labii_superioris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng môi trên",
+    "en": "levator labii superioris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.zygomaticus_minor.origin",
    "about": "muscle.zygomaticus_minor",
    "kind": "attachment",
@@ -2225,6 +2654,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_minor.blood",
+   "about": "muscle.zygomaticus_minor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ gò má bé",
+    "en": "zygomaticus minor"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
     }
    ]
   },
@@ -2353,6 +2806,33 @@
    ]
   },
   {
+   "id": "f.muscle.zygomaticus_major.blood",
+   "about": "muscle.zygomaticus_major",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ gò má lớn",
+    "en": "zygomaticus major"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt (động mạch môi trên).",
+    "en": "Blood supply: branches of the facial artery (superior labial artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.levator_anguli_oris.origin",
    "about": "muscle.levator_anguli_oris",
    "kind": "attachment",
@@ -2477,6 +2957,33 @@
    ]
   },
   {
+   "id": "f.muscle.levator_anguli_oris.blood",
+   "about": "muscle.levator_anguli_oris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng góc miệng",
+    "en": "levator anguli oris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.risorius.origin",
    "about": "muscle.risorius",
    "kind": "attachment",
@@ -2595,6 +3102,33 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.risorius.blood",
+   "about": "muscle.risorius",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cười",
+    "en": "risorius"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
     }
    ]
   },
@@ -2723,6 +3257,30 @@
    ]
   },
   {
+   "id": "f.muscle.depressor_anguli_oris.blood",
+   "about": "muscle.depressor_anguli_oris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hạ góc miệng",
+    "en": "depressor anguli oris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.depressor_labii_inferioris.origin",
    "about": "muscle.depressor_labii_inferioris",
    "kind": "attachment",
@@ -2847,6 +3405,30 @@
    ]
   },
   {
+   "id": "f.muscle.depressor_labii_inferioris.blood",
+   "about": "muscle.depressor_labii_inferioris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hạ môi dưới",
+    "en": "depressor labii inferioris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt (động mạch môi dưới).",
+    "en": "Blood supply: branches of the facial artery (inferior labial artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.mentalis.origin",
    "about": "muscle.mentalis",
    "kind": "attachment",
@@ -2967,6 +3549,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.mentalis.blood",
+   "about": "muscle.mentalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cằm",
+    "en": "mentalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
     }
    ]
   },
@@ -3096,6 +3702,33 @@
    ]
   },
   {
+   "id": "f.muscle.orbicularis_oris.blood",
+   "about": "muscle.orbicularis_oris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ vòng miệng",
+    "en": "orbicularis oris"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch môi trên và môi dưới (nhánh của động mạch mặt).",
+    "en": "Blood supply: the superior and inferior labial arteries (branches of the facial artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.buccinator.origin",
    "about": "muscle.buccinator",
    "kind": "attachment",
@@ -3217,6 +3850,33 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.buccinator.blood",
+   "about": "muscle.buccinator",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ mút",
+    "en": "buccinator"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch má (nhánh của động mạch hàm trên).",
+    "en": "Blood supply: the buccal artery (a branch of the maxillary artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -3344,6 +4004,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporalis.blood",
+   "about": "muscle.temporalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thái dương",
+    "en": "temporalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các động mạch thái dương sâu (nhánh của động mạch hàm trên).",
+    "en": "Blood supply: the deep temporal arteries (branches of the maxillary artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
     }
    ]
   },
@@ -3476,6 +4160,30 @@
    ]
   },
   {
+   "id": "f.muscle.masseter.blood",
+   "about": "muscle.masseter",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cơ cắn (nhánh của động mạch hàm trên).",
+    "en": "Blood supply: the masseteric artery (a branch of the maxillary artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.lateral_pterygoid.origin",
    "about": "muscle.lateral_pterygoid",
    "kind": "attachment",
@@ -3600,6 +4308,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_pterygoid.blood",
+   "about": "muscle.lateral_pterygoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "en": "Blood supply: the pterygoid branches of the maxillary artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
     }
    ]
   },
@@ -3733,6 +4465,30 @@
    ]
   },
   {
+   "id": "f.muscle.medial_pterygoid.blood",
+   "about": "muscle.medial_pterygoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chân bướm trong",
+    "en": "medial pterygoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "en": "Blood supply: the pterygoid branches of the maxillary artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.genioglossus.origin",
    "about": "muscle.genioglossus",
    "kind": "attachment",
@@ -3847,6 +4603,33 @@
    ]
   },
   {
+   "id": "f.muscle.genioglossus.blood",
+   "about": "muscle.genioglossus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cằm lưỡi",
+    "en": "genioglossus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch lưỡi.",
+    "en": "Blood supply: the lingual artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.hyoglossus.origin",
    "about": "muscle.hyoglossus",
    "kind": "attachment",
@@ -3956,6 +4739,30 @@
     },
     {
      "ref": "tyh-mieng-thuc-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.hyoglossus.blood",
+   "about": "muscle.hyoglossus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ móng lưỡi",
+    "en": "hyoglossus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch lưỡi.",
+    "en": "Blood supply: the lingual artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -4087,6 +4894,30 @@
    ]
   },
   {
+   "id": "f.muscle.digastric.blood",
+   "about": "muscle.digastric",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Mạch máu: bụng trước: động mạch dưới cằm (nhánh của động mạch mặt); bụng sau: động mạch chẩm.",
+    "en": "Blood supply: anterior belly: the submental artery (a branch of the facial artery); posterior belly: the occipital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.stylohyoid.origin",
    "about": "muscle.stylohyoid",
    "kind": "attachment",
@@ -4210,6 +5041,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stylohyoid.blood",
+   "about": "muscle.stylohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ trâm móng",
+    "en": "stylohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm, động mạch mặt và động mạch tai sau.",
+    "en": "Blood supply: branches of the occipital, facial and posterior auricular arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
     }
    ]
   },
@@ -4340,6 +5195,30 @@
    ]
   },
   {
+   "id": "f.muscle.mylohyoid.blood",
+   "about": "muscle.mylohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hàm móng",
+    "en": "mylohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: nhánh hàm móng của động mạch huyệt răng dưới và động mạch dưới cằm.",
+    "en": "Blood supply: the mylohyoid branch of the inferior alveolar artery and the submental artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.geniohyoid.origin",
    "about": "muscle.geniohyoid",
    "kind": "attachment",
@@ -4462,6 +5341,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.geniohyoid.blood",
+   "about": "muscle.geniohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cằm móng",
+    "en": "geniohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch lưỡi.",
+    "en": "Blood supply: branches of the lingual artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
     }
    ]
   },

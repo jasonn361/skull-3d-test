@@ -28,6 +28,7 @@ LAYER_OF = {'head_muscles': ['skull'], 'neck_muscles': ['vertebral_column']}
 LABEL = {'head_muscles': {'vi': 'Cơ đầu mặt', 'en': 'Muscles of the head'}, 'neck_muscles': {'vi': 'Cơ cổ', 'en': 'Muscles of the neck'}}
 CODED = ['#C0453B', '#A8433A', '#D0644E', '#B8524A', '#9E3B33', '#C95C55', '#B34A3F', '#D17060']
 CART_COLOR = '#E4B383'
+from blood import BLOOD, SOURCES as BLOOD_SOURCES  # noqa: E402
 NEW_SOURCES = [
     ('wp-list-muscles', 'List of skeletal muscles of the human body (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body', 'en'),
     ('tma-extraocular', 'The Extraocular Muscles (TeachMeAnatomy)', 'teachmeanatomy', 'https://teachmeanatomy.info/head/organs/eye/extraocular-muscles/', 'en'),
@@ -46,7 +47,7 @@ NEW_SOURCES = [
     ('tyh-mat', 'Mắt và thần kinh thị giác - Giải phẫu Y Hà Nội', 'testyhoc', 'https://testyhoc.vn/mat-va-than-kinh-thi-giac-giai-phau-y-ha-noi', 'vi'),
     ('ykhoa-thanh-quan', 'Giải phẫu số 22: thanh quản (ykhoa.org)', 'ykhoa', 'https://ykhoa.org/giai-phau-so-22-thanh-quan', 'vi'),
     ('dt-hau', 'Giải phẫu hầu (dieutri.vn)', 'dieutri', 'https://www.dieutri.vn/giaiphaunguoi/giai-phau-hau', 'vi'),
-]
+] + BLOOD_SOURCES
 
 
 def read(p):
@@ -204,10 +205,13 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
         src = [{'ref': r} for r in GNAME[m['group']][3]]
         rows_core, rows_extra = [], []
 
-        def fact(key, kind, rel, vi, en, about=eid, bones=None):
+        def fact(key, kind, rel, vi, en, about=eid, bones=None, sources=None, status='cross_checked'):
             fid = f'f.{eid}.{key}'
             f = {'id': fid, 'about': about, 'kind': kind, 'relation': rel, 'object': {'vi': m['vi'], 'en': m['en']},
-                 'text': {'vi': vi, 'en': en}, 'depth': 'core' if m['core'] else 'extra', 'status': 'cross_checked', 'sources': src}
+                 'text': {'vi': vi, 'en': en}, 'depth': 'core' if m['core'] else 'extra', 'status': status, 'sources': sources or src}
+            if status != 'cross_checked':      # (shown nowhere: the sources name different things)
+                facts.append(f)
+                return fid
             if bones is not None:
                 f['bones'] = bones
             facts.append(f)
@@ -230,6 +234,9 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
             fact('action', 'function', 'action', f'Động tác: {m["action"][0]}.', f'Action: {m["action"][1]}.')
         if m['nerve']:
             fact('nerve', 'innervation', 'nerve', f'Thần kinh: {m["nerve"][0]}.', f'Nerve supply: {m["nerve"][1]}.')
+        if m['name'] in BLOOD:
+            bv, be, bs, st = BLOOD[m['name']]
+            fact('blood', 'blood_supply', 'blood_supply', f'Mạch máu: {bv}.', f'Blood supply: {be}.', sources=[{'ref': r} for r in bs], status=st)
         home = HEADING[HEADING_OF[m['group']]][0]
         cards.append({'id': eid, 'type': 'muscle', 'names': {'vi': m['vi'], 'vi_alt': m['alt'], 'en': m['en'], 'vi_draft': m['vi_draft']},
                       'home': home, 'also': [], 'group': m['group'], 'text': {'core': rows_core, 'extra': rows_extra},

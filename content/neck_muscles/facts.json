@@ -126,6 +126,30 @@
    ]
   },
   {
+   "id": "f.muscle.platysma.blood",
+   "about": "muscle.platysma",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bám da cổ",
+    "en": "platysma"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch dưới cằm và động mạch trên vai.",
+    "en": "Blood supply: the submental and suprascapular arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.sternocleidomastoid.origin",
    "about": "muscle.sternocleidomastoid",
    "kind": "attachment",
@@ -250,6 +274,33 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternocleidomastoid.blood",
+   "about": "muscle.sternocleidomastoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ ức đòn chũm",
+    "en": "sternocleidomastoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chẩm và động mạch giáp trên.",
+    "en": "Blood supply: the occipital and superior thyroid arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -381,6 +432,33 @@
    ]
   },
   {
+   "id": "f.muscle.sternohyoid.blood",
+   "about": "muscle.sternohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ ức móng",
+    "en": "sternohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên.",
+    "en": "Blood supply: the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.omohyoid.origin",
    "about": "muscle.omohyoid",
    "kind": "attachment",
@@ -503,6 +581,33 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.omohyoid.blood",
+   "about": "muscle.omohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ vai móng",
+    "en": "omohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên và động mạch giáp dưới.",
+    "en": "Blood supply: the superior and inferior thyroid arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -634,6 +739,33 @@
    ]
   },
   {
+   "id": "f.muscle.sternothyroid.blood",
+   "about": "muscle.sternothyroid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ ức giáp",
+    "en": "sternothyroid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên.",
+    "en": "Blood supply: the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.thyrohyoid.origin",
    "about": "muscle.thyrohyoid",
    "kind": "attachment",
@@ -761,6 +893,33 @@
    ]
   },
   {
+   "id": "f.muscle.thyrohyoid.blood",
+   "about": "muscle.thyrohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ giáp móng",
+    "en": "thyrohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên.",
+    "en": "Blood supply: the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.longus_colli.origin",
    "about": "muscle.longus_colli",
    "kind": "attachment",
@@ -874,6 +1033,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.longus_colli.blood",
+   "about": "muscle.longus_colli",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ dài cổ",
+    "en": "longus colli"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch đốt sống và động mạch hầu lên.",
+    "en": "Blood supply: branches of the vertebral and ascending pharyngeal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
     }
    ]
   },
@@ -993,6 +1176,30 @@
    ]
   },
   {
+   "id": "f.muscle.longus_capitis.blood",
+   "about": "muscle.longus_capitis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ dài đầu",
+    "en": "longus capitis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.rectus_capitis_anterior.origin",
    "about": "muscle.rectus_capitis_anterior",
    "kind": "attachment",
@@ -1104,6 +1311,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_anterior.blood",
+   "about": "muscle.rectus_capitis_anterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu trước",
+    "en": "rectus capitis anterior"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch đốt sống và động mạch hầu lên.",
+    "en": "Blood supply: branches of the vertebral and ascending pharyngeal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -1222,6 +1453,30 @@
    ]
   },
   {
+   "id": "f.muscle.rectus_capitis_lateralis.blood",
+   "about": "muscle.rectus_capitis_lateralis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu bên",
+    "en": "rectus capitis lateralis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm, động mạch đốt sống và động mạch hầu lên.",
+    "en": "Blood supply: branches of the occipital, vertebral and ascending pharyngeal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.scalenus_anterior.origin",
    "about": "muscle.scalenus_anterior",
    "kind": "attachment",
@@ -1333,6 +1588,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_anterior.blood",
+   "about": "muscle.scalenus_anterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bậc thang trước",
+    "en": "scalenus anterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
     }
    ]
   },
@@ -1453,6 +1732,30 @@
    ]
   },
   {
+   "id": "f.muscle.scalenus_medius.blood",
+   "about": "muscle.scalenus_medius",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bậc thang giữa",
+    "en": "scalenus medius"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.scalenus_posterior.origin",
    "about": "muscle.scalenus_posterior",
    "kind": "attachment",
@@ -1563,6 +1866,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_posterior.blood",
+   "about": "muscle.scalenus_posterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bậc thang sau",
+    "en": "scalenus posterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
     }
    ]
   },
@@ -1681,6 +2008,33 @@
    ]
   },
   {
+   "id": "f.muscle.rectus_capitis_posterior_major.blood",
+   "about": "muscle.rectus_capitis_posterior_major",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu sau lớn",
+    "en": "rectus capitis posterior major"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.rectus_capitis_posterior_minor.origin",
    "about": "muscle.rectus_capitis_posterior_minor",
    "kind": "attachment",
@@ -1791,6 +2145,30 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_minor.blood",
+   "about": "muscle.rectus_capitis_posterior_minor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu sau bé",
+    "en": "rectus capitis posterior minor"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
     }
    ]
   },
@@ -1909,6 +2287,30 @@
    ]
   },
   {
+   "id": "f.muscle.obliquus_capitis_superior.blood",
+   "about": "muscle.obliquus_capitis_superior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo đầu trên",
+    "en": "obliquus capitis superior"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.obliquus_capitis_inferior.origin",
    "about": "muscle.obliquus_capitis_inferior",
    "kind": "attachment",
@@ -2019,6 +2421,33 @@
     },
     {
      "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_inferior.blood",
+   "about": "muscle.obliquus_capitis_inferior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo đầu dưới",
+    "en": "obliquus capitis inferior"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
     }
    ]
   },
@@ -2150,6 +2579,30 @@
    ]
   },
   {
+   "id": "f.muscle.superior_pharyngeal_constrictor.blood",
+   "about": "muscle.superior_pharyngeal_constrictor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khít hầu trên",
+    "en": "superior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên và các nhánh của động mạch mặt.",
+    "en": "Blood supply: the ascending pharyngeal artery and branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.middle_pharyngeal_constrictor.origin",
    "about": "muscle.middle_pharyngeal_constrictor",
    "kind": "attachment",
@@ -2275,6 +2728,33 @@
    ]
   },
   {
+   "id": "f.muscle.middle_pharyngeal_constrictor.blood",
+   "about": "muscle.middle_pharyngeal_constrictor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khít hầu giữa",
+    "en": "middle pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên.",
+    "en": "Blood supply: the ascending pharyngeal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.inferior_pharyngeal_constrictor.origin",
    "about": "muscle.inferior_pharyngeal_constrictor",
    "kind": "attachment",
@@ -2396,6 +2876,30 @@
     },
     {
      "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_pharyngeal_constrictor.blood",
+   "about": "muscle.inferior_pharyngeal_constrictor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khít hầu dưới",
+    "en": "inferior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên.",
+    "en": "Blood supply: the ascending pharyngeal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
     }
    ]
   },
@@ -2526,6 +3030,30 @@
    ]
   },
   {
+   "id": "f.muscle.stylopharyngeus.blood",
+   "about": "muscle.stylopharyngeus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ trâm hầu",
+    "en": "stylopharyngeus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên.",
+    "en": "Blood supply: the ascending pharyngeal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.palatopharyngeus.origin",
    "about": "muscle.palatopharyngeus",
    "kind": "attachment",
@@ -2652,6 +3180,33 @@
    ]
   },
   {
+   "id": "f.muscle.palatopharyngeus.blood",
+   "about": "muscle.palatopharyngeus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khẩu cái hầu",
+    "en": "palatopharyngeus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.cricothyroid.origin",
    "about": "muscle.cricothyroid",
    "kind": "attachment",
@@ -2766,6 +3321,30 @@
    ]
   },
   {
+   "id": "f.muscle.cricothyroid.blood",
+   "about": "muscle.cricothyroid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Mạch máu: nhánh nhẫn giáp của động mạch giáp trên.",
+    "en": "Blood supply: the cricothyroid branch of the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.posterior_crico_arytenoid.origin",
    "about": "muscle.posterior_crico_arytenoid",
    "kind": "attachment",
@@ -2873,6 +3452,33 @@
     },
     {
      "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.posterior_crico_arytenoid.blood",
+   "about": "muscle.posterior_crico_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhẫn phễu sau",
+    "en": "posterior crico-arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
     },
     {
      "ref": "ykhoa-thanh-quan"
@@ -2994,6 +3600,33 @@
    ]
   },
   {
+   "id": "f.muscle.lateral_crico_arytenoid.blood",
+   "about": "muscle.lateral_crico_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhẫn phễu bên",
+    "en": "lateral crico-arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.thyro_arytenoid.origin",
    "about": "muscle.thyro_arytenoid",
    "kind": "attachment",
@@ -3101,6 +3734,33 @@
     },
     {
      "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.thyro_arytenoid.blood",
+   "about": "muscle.thyro_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
     },
     {
      "ref": "ykhoa-thanh-quan"
@@ -3222,6 +3882,33 @@
    ]
   },
   {
+   "id": "f.muscle.oblique_arytenoid.blood",
+   "about": "muscle.oblique_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ phễu chéo",
+    "en": "oblique arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
    "id": "f.muscle.transverse_arytenoid.origin",
    "about": "muscle.transverse_arytenoid",
    "kind": "attachment",
@@ -3329,6 +4016,33 @@
     },
     {
      "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.transverse_arytenoid.blood",
+   "about": "muscle.transverse_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ phễu ngang",
+    "en": "transverse arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
     },
     {
      "ref": "ykhoa-thanh-quan"

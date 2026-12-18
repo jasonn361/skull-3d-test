@@ -1,5 +1,1478 @@
 {
  "version": 1,
- "about": "no memory tips yet (a tip needs a real source)",
- "parts": {}
+ "about": "Memory tips of the head and neck muscles (person 2026-12-18: every muscle card has its tips looked for). Built by tools/head_neck/tips.py.",
+ "parts": {
+  "muscle.levator_palpebrae_superioris": {
+   "names": {
+    "vi": "cơ nâng mi trên",
+    "vi_alt": [
+     "cơ nâng mí trên"
+    ],
+    "en": "levator palpebrae superioris"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "radiopaedia-eom-mnemonic"
+       },
+       {
+        "ref": "knowmedge-eom-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.",
+      "en": "LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III."
+     },
+     "why": {
+      "vi": "Cơ nâng mi trên cũng do dây III chi phối.",
+      "en": "Levator palpebrae superioris is also supplied by CN III."
+     },
+     "id": "muscle.levator_palpebrae_superioris.t1",
+     "subject": "muscle.levator_palpebrae_superioris",
+     "refers_to": [
+      "muscle.levator_palpebrae_superioris"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.superior_rectus": {
+   "names": {
+    "vi": "cơ thẳng trên",
+    "vi_alt": [],
+    "en": "superior rectus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "radiopaedia-eom-mnemonic"
+       },
+       {
+        "ref": "knowmedge-eom-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.",
+      "en": "LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III."
+     },
+     "why": {
+      "vi": "Cơ nâng mi trên cũng do dây III chi phối.",
+      "en": "Levator palpebrae superioris is also supplied by CN III."
+     },
+     "id": "muscle.superior_rectus.t1",
+     "subject": "muscle.superior_rectus",
+     "refers_to": [
+      "muscle.superior_rectus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.inferior_rectus": {
+   "names": {
+    "vi": "cơ thẳng dưới",
+    "vi_alt": [],
+    "en": "inferior rectus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "radiopaedia-eom-mnemonic"
+       },
+       {
+        "ref": "knowmedge-eom-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.",
+      "en": "LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III."
+     },
+     "why": {
+      "vi": "Cơ nâng mi trên cũng do dây III chi phối.",
+      "en": "Levator palpebrae superioris is also supplied by CN III."
+     },
+     "id": "muscle.inferior_rectus.t1",
+     "subject": "muscle.inferior_rectus",
+     "refers_to": [
+      "muscle.inferior_rectus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.medial_rectus": {
+   "names": {
+    "vi": "cơ thẳng trong",
+    "vi_alt": [],
+    "en": "medial rectus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "radiopaedia-eom-mnemonic"
+       },
+       {
+        "ref": "knowmedge-eom-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.",
+      "en": "LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III."
+     },
+     "why": {
+      "vi": "Cơ nâng mi trên cũng do dây III chi phối.",
+      "en": "Levator palpebrae superioris is also supplied by CN III."
+     },
+     "id": "muscle.medial_rectus.t1",
+     "subject": "muscle.medial_rectus",
+     "refers_to": [
+      "muscle.medial_rectus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.lateral_rectus": {
+   "names": {
+    "vi": "cơ thẳng ngoài",
+    "vi_alt": [],
+    "en": "lateral rectus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "radiopaedia-eom-mnemonic"
+       },
+       {
+        "ref": "knowmedge-eom-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.",
+      "en": "LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III."
+     },
+     "why": {
+      "vi": "Cơ nâng mi trên cũng do dây III chi phối.",
+      "en": "Levator palpebrae superioris is also supplied by CN III."
+     },
+     "id": "muscle.lateral_rectus.t1",
+     "subject": "muscle.lateral_rectus",
+     "refers_to": [
+      "muscle.lateral_rectus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.superior_oblique": {
+   "names": {
+    "vi": "cơ chéo trên",
+    "vi_alt": [],
+    "en": "superior oblique"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "radiopaedia-eom-mnemonic"
+       },
+       {
+        "ref": "knowmedge-eom-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.",
+      "en": "LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III."
+     },
+     "why": {
+      "vi": "Cơ nâng mi trên cũng do dây III chi phối.",
+      "en": "Levator palpebrae superioris is also supplied by CN III."
+     },
+     "id": "muscle.superior_oblique.t1",
+     "subject": "muscle.superior_oblique",
+     "refers_to": [
+      "muscle.superior_oblique"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.inferior_oblique": {
+   "names": {
+    "vi": "cơ chéo dưới",
+    "vi_alt": [],
+    "en": "inferior oblique"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "radiopaedia-eom-mnemonic"
+       },
+       {
+        "ref": "knowmedge-eom-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LR6 SO4, R3” (giữ nguyên tiếng Anh): thần kinh của các cơ ngoài nhãn cầu. Cơ thẳng ngoài (Lateral Rectus): dây VI; cơ chéo trên (Superior Oblique): dây IV; các cơ còn lại (Rest): dây III.",
+      "en": "LR6 SO4, R3: the nerves of the eye muscles. Lateral Rectus: CN VI; Superior Oblique: CN IV; the Rest: CN III."
+     },
+     "why": {
+      "vi": "Cơ nâng mi trên cũng do dây III chi phối.",
+      "en": "Levator palpebrae superioris is also supplied by CN III."
+     },
+     "id": "muscle.inferior_oblique.t1",
+     "subject": "muscle.inferior_oblique",
+     "refers_to": [
+      "muscle.inferior_oblique"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.lateral_pterygoid": {
+   "names": {
+    "vi": "cơ chân bướm ngoài",
+    "vi_alt": [],
+    "en": "lateral pterygoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.lateral_pterygoid.t1",
+     "subject": "muscle.lateral_pterygoid",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-lateral-pterygoid"
+       },
+       {
+        "ref": "knowmedge-pterygoid-muscles"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "Nói “La”: hàm há ra, vậy cơ chân bướm ngoài (Lateral) há miệng. Nói “Me”: hàm khép lại, vậy cơ chân bướm trong (Medial) ngậm miệng.",
+      "en": "Say “La” and your jaw opens: the Lateral pterygoid opens the mouth. Say “Me” and it closes: the Medial pterygoid closes it."
+     },
+     "why": {
+      "vi": "Cơ chân bướm ngoài kéo lồi cầu xương hàm dưới ra trước; cơ chân bướm trong bám vào mặt trong góc hàm.",
+      "en": "The lateral pterygoid pulls the mandible's condyle forward; the medial pterygoid grips the inner side of the angle."
+     },
+     "refers_to": [
+      "mandible",
+      "muscle.lateral_pterygoid",
+      "sphenoid_bone"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.lateral_pterygoid.t2",
+     "subject": "muscle.lateral_pterygoid",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "mandible.r1",
+      "sources": [
+       {
+        "ref": "kh-lateral-pterygoid"
+       },
+       {
+        "ref": "knowmedge-pterygoid-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Nói to chữ “ngoài”: miệng há ra, vậy cơ chân bướm ngoài há miệng. Nói chữ “trong”: môi khép lại, vậy cơ chân bướm trong ngậm miệng."
+     },
+     "why": {
+      "vi": "Âm “oa” trong chữ “ngoài” làm hàm hạ xuống; vần “ong” ở cuối chữ “trong” làm hai môi khép lại. Cơ chân bướm ngoài kéo lồi cầu xương hàm dưới ra trước; cơ chân bướm trong bám vào mặt trong góc hàm."
+     },
+     "refers_to": [
+      "mandible",
+      "muscle.lateral_pterygoid",
+      "sphenoid_bone"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.medial_pterygoid": {
+   "names": {
+    "vi": "cơ chân bướm trong",
+    "vi_alt": [],
+    "en": "medial pterygoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.medial_pterygoid.t1",
+     "subject": "muscle.medial_pterygoid",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-lateral-pterygoid"
+       },
+       {
+        "ref": "knowmedge-pterygoid-muscles"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "Nói “La”: hàm há ra, vậy cơ chân bướm ngoài (Lateral) há miệng. Nói “Me”: hàm khép lại, vậy cơ chân bướm trong (Medial) ngậm miệng.",
+      "en": "Say “La” and your jaw opens: the Lateral pterygoid opens the mouth. Say “Me” and it closes: the Medial pterygoid closes it."
+     },
+     "why": {
+      "vi": "Cơ chân bướm ngoài kéo lồi cầu xương hàm dưới ra trước; cơ chân bướm trong bám vào mặt trong góc hàm.",
+      "en": "The lateral pterygoid pulls the mandible's condyle forward; the medial pterygoid grips the inner side of the angle."
+     },
+     "refers_to": [
+      "mandible",
+      "muscle.medial_pterygoid",
+      "sphenoid_bone"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.medial_pterygoid.t2",
+     "subject": "muscle.medial_pterygoid",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "mandible.r1",
+      "sources": [
+       {
+        "ref": "kh-lateral-pterygoid"
+       },
+       {
+        "ref": "knowmedge-pterygoid-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Nói to chữ “ngoài”: miệng há ra, vậy cơ chân bướm ngoài há miệng. Nói chữ “trong”: môi khép lại, vậy cơ chân bướm trong ngậm miệng."
+     },
+     "why": {
+      "vi": "Âm “oa” trong chữ “ngoài” làm hàm hạ xuống; vần “ong” ở cuối chữ “trong” làm hai môi khép lại. Cơ chân bướm ngoài kéo lồi cầu xương hàm dưới ra trước; cơ chân bướm trong bám vào mặt trong góc hàm."
+     },
+     "refers_to": [
+      "mandible",
+      "muscle.medial_pterygoid",
+      "sphenoid_bone"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.genioglossus": {
+   "names": {
+    "vi": "cơ cằm lưỡi",
+    "vi_alt": [
+     "cơ cằm – lưỡi"
+    ],
+    "en": "genioglossus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.genioglossus.origin",
+       "f.muscle.genioglossus.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-tongue"
+       },
+       {
+        "ref": "tyh-mieng-thuc-quan"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ cằm lưỡi kể chỗ bám của nó: “cằm” là cằm (gai cằm) – “lưỡi” là lưỡi.",
+      "en": "The name genioglossus spells its attachments: genio- = chin, glossus- = tongue."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.genioglossus.t1",
+     "subject": "muscle.genioglossus",
+     "refers_to": [
+      "muscle.genioglossus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.hyoglossus": {
+   "names": {
+    "vi": "cơ móng lưỡi",
+    "vi_alt": [
+     "cơ móng – lưỡi"
+    ],
+    "en": "hyoglossus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.hyoglossus.origin",
+       "f.muscle.hyoglossus.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-tongue"
+       },
+       {
+        "ref": "tyh-mieng-thuc-quan"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ móng lưỡi kể chỗ bám của nó: “móng” là xương móng – “lưỡi” là lưỡi.",
+      "en": "The name hyoglossus spells its attachments: hyoid- = hyoid bone, glossus- = tongue."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.hyoglossus.t1",
+     "subject": "muscle.hyoglossus",
+     "refers_to": [
+      "muscle.hyoglossus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.digastric": {
+   "names": {
+    "vi": "cơ nhị thân",
+    "vi_alt": [
+     "cơ hai bụng",
+     "cơ hai thân"
+    ],
+    "en": "digastric"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.digastric.t1",
+     "subject": "muscle.digastric",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
+     },
+     "why": {
+      "vi": "Cả bốn cơ đều bám vào xương móng, ở phía trên nó.",
+      "en": "All four attach to the hyoid bone, from above."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.digastric"
+     ],
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "en": "The digastric reaches the hyoid through a fibrous loop around its middle tendon."
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.digastric.t2",
+     "subject": "muscle.digastric",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "hyoid_bone.r1",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+     },
+     "why": {
+      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng, ở phía trên nó."
+     },
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một quai sợi ôm gân giữa của nó."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.digastric"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.stylohyoid": {
+   "names": {
+    "vi": "cơ trâm móng",
+    "vi_alt": [
+     "cơ trâm – móng"
+    ],
+    "en": "stylohyoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.stylohyoid.t1",
+     "subject": "muscle.stylohyoid",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
+     },
+     "why": {
+      "vi": "Cả bốn cơ đều bám vào xương móng, ở phía trên nó.",
+      "en": "All four attach to the hyoid bone, from above."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.stylohyoid"
+     ],
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "en": "The digastric reaches the hyoid through a fibrous loop around its middle tendon."
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.stylohyoid.t2",
+     "subject": "muscle.stylohyoid",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "hyoid_bone.r1",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+     },
+     "why": {
+      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng, ở phía trên nó."
+     },
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một quai sợi ôm gân giữa của nó."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.stylohyoid"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    },
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.stylohyoid.origin",
+       "f.muscle.stylohyoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-suprahyoid"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ trâm móng kể chỗ bám của nó: “trâm” là mỏm trâm – “móng” là xương móng.",
+      "en": "The name stylohyoid spells its attachments: stylo- = styloid process, hyoid- = hyoid bone."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.stylohyoid.t3",
+     "subject": "muscle.stylohyoid",
+     "refers_to": [
+      "muscle.stylohyoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.mylohyoid": {
+   "names": {
+    "vi": "cơ hàm móng",
+    "vi_alt": [
+     "cơ hàm – móng"
+    ],
+    "en": "mylohyoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.mylohyoid.t1",
+     "subject": "muscle.mylohyoid",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
+     },
+     "why": {
+      "vi": "Cả bốn cơ đều bám vào xương móng, ở phía trên nó.",
+      "en": "All four attach to the hyoid bone, from above."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.mylohyoid"
+     ],
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "en": "The digastric reaches the hyoid through a fibrous loop around its middle tendon."
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.mylohyoid.t2",
+     "subject": "muscle.mylohyoid",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "hyoid_bone.r1",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+     },
+     "why": {
+      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng, ở phía trên nó."
+     },
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một quai sợi ôm gân giữa của nó."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.mylohyoid"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    },
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.mylohyoid.origin",
+       "f.muscle.mylohyoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-suprahyoid"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ hàm móng kể chỗ bám của nó: “hàm” là xương hàm dưới – “móng” là xương móng.",
+      "en": "The name mylohyoid spells its attachments: mylo- = mandible, hyoid- = hyoid bone."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.mylohyoid.t3",
+     "subject": "muscle.mylohyoid",
+     "refers_to": [
+      "muscle.mylohyoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.geniohyoid": {
+   "names": {
+    "vi": "cơ cằm móng",
+    "vi_alt": [
+     "cơ cằm – móng"
+    ],
+    "en": "geniohyoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.geniohyoid.t1",
+     "subject": "muscle.geniohyoid",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“My Gut Seems Damaged” (giữ nguyên tiếng Anh): bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng.",
+      "en": "My Gut Seems Damaged: the four suprahyoid muscles. Mylohyoid, Geniohyoid, Stylohyoid, Digastric."
+     },
+     "why": {
+      "vi": "Cả bốn cơ đều bám vào xương móng, ở phía trên nó.",
+      "en": "All four attach to the hyoid bone, from above."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.geniohyoid"
+     ],
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một vòng xơ ở gân trung gian.",
+      "en": "The digastric reaches the hyoid through a fibrous loop around its middle tendon."
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.geniohyoid.t2",
+     "subject": "muscle.geniohyoid",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "hyoid_bone.r1",
+      "sources": [
+       {
+        "ref": "kh-suprahyoid-muscles"
+       },
+       {
+        "ref": "brainscape-suprahyoid"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Hũ Chè Thiu Hôi”: bốn cơ trên móng. Cơ hàm móng, cằm móng, trâm móng, hai bụng."
+     },
+     "why": {
+      "vi": "H – Hũ: cơ hàm móng\nC – Chè: cơ cằm móng\nT – Thiu: cơ trâm móng\nH – Hôi: cơ hai bụng\nĂn chè thiu thì hỏng bụng, mà cơ cuối cùng là cơ hai bụng. Cả bốn cơ đều bám vào xương móng, ở phía trên nó."
+     },
+     "caveat": {
+      "vi": "Cơ hai bụng bám vào xương móng qua một quai sợi ôm gân giữa của nó."
+     },
+     "refers_to": [
+      "hyoid_bone",
+      "mandible",
+      "muscle.geniohyoid"
+     ],
+     "checked": {
+      "vi_reader": "vietnamese-reader-adapt",
+      "status": "checked"
+     }
+    },
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.geniohyoid.origin",
+       "f.muscle.geniohyoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-suprahyoid"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ cằm móng kể chỗ bám của nó: “cằm” là cằm (gai cằm) – “móng” là xương móng.",
+      "en": "The name geniohyoid spells its attachments: genio- = chin, hyoid- = hyoid bone."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.geniohyoid.t3",
+     "subject": "muscle.geniohyoid",
+     "refers_to": [
+      "muscle.geniohyoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "muscle.common_tendinous_ring": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.frontalis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.occipitalis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.temporoparietalis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.epicranial_aponeurosis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.orbicularis_oculi": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.corrugator_supercilii": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.procerus": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.nasalis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.depressor_septi_nasi": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.levator_labii_superioris_alaeque_nasi": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.levator_labii_superioris": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.zygomaticus_minor": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.zygomaticus_major": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.levator_anguli_oris": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.risorius": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.depressor_anguli_oris": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.depressor_labii_inferioris": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.mentalis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.orbicularis_oris": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.buccinator": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.temporalis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.masseter": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ]
+ }
 }
