@@ -16,7 +16,7 @@
 // such as the metatarsals, inside a larger choice). A landmark too small to show in the whole group
 // gets a figure of its own part alone (the inset then shows where that part is).
 import * as THREE from 'three';
-import { t, fill, nameOf, getLang } from './i18n.js';
+import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { shared } from './cel-material.js';
 import { takeStill, canTakeStill } from './still.js';
 import { labelKit, labelColour, el, button } from './note_page.js';
@@ -120,7 +120,7 @@ export async function openLabelChooser( app, part, menu, o ) {
   const row = ( i, names, n, extra ) => {
     const b = button( 'lg-row' ); b.setAttribute( 'role', 'radio' );
     const words = el( 'span', 'lg-row-words' );
-    words.append( el( 'span', 'lg-row-name', nameOf( names ) ), el( 'span', 'lg-row-n', fill( t( n === 1 ? 'lg_one' : 'lg_count' ), { n } ) ) );
+    words.append( el( 'span', 'lg-row-name', nameCap( names ) ), el( 'span', 'lg-row-n', fill( t( n === 1 ? 'lg_one' : 'lg_count' ), { n } ) ) );
     b.append( el( 'span', 'lg-radio' ), words );
     if ( extra ) b.append( extra );
     b.addEventListener( 'click', () => { pick = i; sync(); } );

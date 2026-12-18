@@ -134,7 +134,7 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .my-notes-section { margin: 2px 0 4px; font-size: 16px; font-weight: 650; }
 .my-notes-kind { margin: 12px 0 4px 2px; font-size: 13px; font-weight: 700; color: var(--hl-ink); }
 .my-notes-badge { flex: none; white-space: nowrap; margin-left: 8px; padding: 1px 7px; border-radius: 6px; background: color-mix(in srgb, var(--hl) 30%, transparent); color: var(--hl-ink); font-size: 11.5px; font-weight: 700; }
-.my-notes-group { margin: 10px 0 2px 2px; font-size: 12.5px; font-weight: 650; letter-spacing: 0.3px; text-transform: uppercase; color: var(--muted); }
+.my-notes-group { margin: 10px 0 2px 2px; font-size: 12.5px; font-weight: 650; color: var(--muted); }
 .my-notes-row {
   display: flex; flex-direction: column; justify-content: center; gap: 2px; width: 100%; min-height: 48px;
   padding: 7px 10px; text-align: left; line-height: 1.3;
@@ -702,7 +702,7 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
   background: color-mix(in srgb, var(--hl) 16%, transparent); border: 1px solid color-mix(in srgb, var(--hl) 50%, transparent); color: var(--hl-ink); font-size: 13px; }
 .np-toc-here-path { color: var(--text); font-size: 14.5px; font-weight: 700; }
 .np-toc-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 8px; }
-.np-toc-area { margin: 12px 8px 2px; font-size: 12px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.np-toc-area { margin: 12px 8px 2px; font-size: 12px; font-weight: 750; color: var(--muted); }
 .np-toc-fold { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 10px; border-radius: 11px; background: transparent; color: var(--text); text-align: left; }
 .np-toc-caret { flex: none; width: 0; height: 0; border-left: 6px solid var(--muted); border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; }
 .np-toc-fold[aria-expanded="true"] .np-toc-caret { transform: rotate(90deg); }

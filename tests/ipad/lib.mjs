@@ -208,3 +208,64 @@ export function vietnameseOnScreen( page ) {
     return [ ...out ];
   }, VI_LETTERS );
 }
+
+// Capitalization and raw names on screen (person 2026-12-17/18: titles, headers and text in sentence case
+// in both languages; no code names such as "show_all"). Returns the problems in what is visible now:
+//  raw   a code id or key (snake_case, a dotted id) in visible text or in a label, title or placeholder
+//  lower a standalone label (button, heading, tab, chip, list row, option, name) that starts lower case
+//  title an English label of a few words in Title Case, or capitals inside a short label that are no
+//        proper names (tools/caps/proper_words.json)
+//  key   a text key the page asked for that has no text and is on screen
+export function textProblems( page, proper ) {
+  return page.evaluate( ( proper ) => {
+    const P = new Set( proper );
+    const RAW = /\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b|\b[a-z]+\.[a-z]+(?:_[a-z0-9]+)+\b/;
+    const ROMAN = /^(?=[IVXLC])M*(C[MD]|D?C{0,3})(X[CL]|L?X{0,3})(I[XV]|V?I{0,3})$/;
+    const WORD = /[\p{L}][\p{L}\p{M}'’]*/gu;
+    const okCap = ( w ) => w.length === 1 || w === w.toUpperCase() || ROMAN.test( w ) || /\p{Lu}.*\p{Lu}/u.test( w ) || P.has( w ) || P.has( w.replace( /['’]s$/, '' ) );
+    const UNIT = 'button,h1,h2,h3,h4,h5,h6,th,dt,legend,summary,label,option,[role=tab],li,.nm,.picker-name,.layer-name,.rel-row-name,.lg-row-name,.rv-option,.card-name,#card-name,.tr-gname,.tag,.picker-tag,.chip';
+    const shown = ( e ) => !! ( e.offsetParent || getComputedStyle( e ).position === 'fixed' ) && getComputedStyle( e ).visibility !== 'hidden';
+    const skip = ( e ) => e.closest( '#speed,#selftest,#fps,script,style,svg,textarea,[contenteditable="true"],.note-user,.ink-layer,.np-sheet-text,.sticky-text,input' );
+    const out = { raw: new Set(), lower: new Set(), title: new Set(), key: new Set() };
+    const missing = window.__skull?.missingText || new Set();
+    for ( const e of document.querySelectorAll( 'body *' ) ) {
+      if ( skip( e ) ) continue;
+      const own = [ ...e.childNodes ].filter( ( n ) => n.nodeType === 3 ).map( ( n ) => n.textContent ).join( ' ' ).trim();
+      const vis = shown( e );
+      if ( vis && own && RAW.test( own ) ) out.raw.add( own.slice( 0, 80 ) );
+      if ( vis ) for ( const a of [ 'aria-label', 'title', 'placeholder' ] ) { const v = e.getAttribute( a ); if ( v && RAW.test( v ) ) out.raw.add( a + ': ' + v.slice( 0, 80 ) ); }
+      if ( vis && own && missing.has( own ) ) out.key.add( own );
+      // a capital inside a sentence of the page's own text (a name filled into a hint or notice)
+      if ( vis && own && own.length > 12 && ! e.closest( '#card-tip, [class*="tip"], [class*="mnem"]' ) ) {
+        for ( const m of own.matchAll( WORD ) ) {
+          const w = m[ 0 ];
+          if ( ! m.index || w[ 0 ] === w[ 0 ].toLowerCase() || okCap( w ) ) continue;
+          const pre = own.slice( 0, m.index ).trimEnd();
+          if ( ! pre || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹]$/.test( pre ) ) continue;
+          out.title.add( 'in a sentence: "' + w + '" in ' + own.slice( 0, 70 ) ); break;
+        }
+      }
+    }
+    for ( const e of document.querySelectorAll( UNIT ) ) {
+      if ( skip( e ) || ! shown( e ) ) continue;
+      // a unit inside a bigger unit that starts before it is part of a phrase ("Mạch máu · sắp có")
+      const up = e.parentElement?.closest( UNIT );
+      const txt = ( e.innerText || '' ).trim().split( '\n' )[ 0 ].trim();
+      if ( ! txt ) continue;
+      if ( up && ! ( up.innerText || '' ).trim().startsWith( txt ) ) continue;
+      const m = txt.match( /\p{L}/u );
+      if ( m && txt.indexOf( m[ 0 ] ) === 0 && m[ 0 ] !== m[ 0 ].toUpperCase() ) out.lower.add( txt.slice( 0, 60 ) );
+      const ws = txt.match( WORD ) || [];
+      if ( ws.length > 7 || /[:>]/.test( txt ) ) continue;
+      for ( let i = 1; i < ws.length; i ++ ) {
+        const w = ws[ i ];
+        if ( w[ 0 ] === w[ 0 ].toLowerCase() || okCap( w ) ) continue;
+        const at = txt.indexOf( w, txt.indexOf( ws[ i - 1 ] ) + ws[ i - 1 ].length );
+        const pre = txt.slice( 0, at ).trimEnd();
+        if ( /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹]$/.test( pre ) ) continue;
+        out.title.add( txt.slice( 0, 60 ) ); break;
+      }
+    }
+    return { raw: [ ...out.raw ], lower: [ ...out.lower ], title: [ ...out.title ], key: [ ...out.key ] };
+  }, proper );
+}
