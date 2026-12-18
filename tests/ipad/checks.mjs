@@ -721,7 +721,8 @@ export const CHECKS = [
             const j = Object.values( d.joints ).find( ( x ) => ( x.card === cid || x.cards?.includes( cid ) ) && x.bones.includes( e.part ) && ( x.motions || [] ).length && x.moving.some( ( b ) => v.parts.get( b )?.mesh ) );
             if ( ! j || ! v.parts.get( e.part )?.mesh ) continue;
             app.pickFromList( e.part ); await wait( 600 );
-            f.select( e.id ); await wait( 1500 );
+            if ( ! f.select( e.id ) ) continue; // (a card under "All" while the list shows Core)
+            await wait( 1500 );
             const box = document.getElementById( 'joint-moves' );
             const buttons = box ? [ ...box.querySelectorAll( '.joint-move' ) ] : [];
             const moving = v.parts.get( j.moving.find( ( b ) => v.parts.get( b )?.mesh ) );
