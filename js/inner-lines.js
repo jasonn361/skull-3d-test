@@ -304,13 +304,24 @@ export class InnerLines {
     const job = this._job, t0 = performance.now();
     const [ deg, cos ] = [ this.deg, ( x ) => Math.cos( x * Math.PI / 180 ) ];
     while ( job.i < this.ids.length && performance.now() - t0 < SLICE_MS ) {
-      const g = job.src[ job.i ];
+      let g = job.src[ job.i ];
+      // (2026-12-18) a muscle the motion has bent: its lines are found on its resting shape (js/muscle_motion.js
+      // keeps it), else they were bent a second time and ink marks stayed behind
+      const rest = g && v._motionRest?.get( g );
+      if ( rest ) {
+        const r = new THREE.BufferGeometry();
+        r.setAttribute( 'position', new THREE.BufferAttribute( rest.pos, 3 ) );
+        if ( rest.nrm ) r.setAttribute( 'normal', new THREE.BufferAttribute( rest.nrm, 3 ) );
+        if ( g.index ) r.setIndex( g.index );
+        g = r;
+      }
       if ( g && g.getAttribute( 'position' ) ) {
         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
         // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
         // draws its grooves too, as before; the baked ones are for the light levels)
         const material = v.parts.get( this.ids[ job.i ] ).def.material;
         const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && this.baked.get( this.ids[ job.i ] );
+        if ( baked && rest ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
         if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
         job.found.push( [ job.i, baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
       }
@@ -339,7 +350,7 @@ export class InnerLines {
     const v = this.viewer;
     if ( ! this.named ) return;
     const later = () => { if ( ! this._namedTimer ) this._namedTimer = setTimeout( () => { this._namedTimer = 0; this._layNamed(); }, 400 ); };
-    if ( v.moving || v.suspended ) { later(); return; }
+    if ( v.moving || v.suspended || v._motionParts ) { later(); return; } // (not on a bent muscle)
     const src = [], found = [];
     for ( const [ id ] of this.named ) {
       const p = v.parts.get( id ), g = p && p.mesh && ! p.missing ? p.mesh.geometry : null;
@@ -425,7 +436,10 @@ export class InnerLines {
     }
     // baked lines laid before the search trees were there: laid again (the old ones stay meanwhile)
     if ( L.raw && this._treesIn( v.level ) ) this._schedule( 0 );
-    this.mesh.geometry = L.geom;
+    if ( this.mesh.geometry !== L.geom ) {
+      this.mesh.geometry = L.geom;
+      v._motionRelines?.(); // (lines found on resting shapes during a motion: bent with the muscles once on screen)
+    }
     const u = this.material.uniforms;
     let any = false;
     for ( const [ id, p ] of v.parts ) {
