@@ -911,15 +911,29 @@ class NotesFeature {
     let words = {};
     try { words = typeof this.notes.boxWords === 'function' ? await this.notes.boxWords() : {}; } catch ( e ) { words = {}; }
     const { sections } = notesOrder( trees, this.notes.list(), this.renames );
-    return sections.map( ( { tree, groups } ) => ( {
-      id: tree.id, label: t( tree.labelKey ),
-      groups: groups.map( ( g ) => ( { name: g.names ? nameOf( g.names ) : null, parts: g.parts.map( ( p ) => {
+    // 2026-12-18 (his ask: a contents that makes sense with many regions and layers): each region says
+    // its body area (the region list's groups), the region it is a layer of, and its layer
+    if ( ! this.layerNames ) {
+      try { const r = await fetch( REGISTRY.layers || 'content/layers.json' ); this.layerNames = r.ok ? ( await r.json() ).layers || [] : []; } catch ( e ) { this.layerNames = []; }
+    }
+    const reg = ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id ) || null;
+    const labelOf = ( id ) => { const s = noteRegions().find( ( x ) => x.id === id ); return s ? t( s.labelKey ) : id; };
+    return sections.map( ( { tree, groups } ) => {
+      const r = reg( tree.id ), parent = ( r && Array.isArray( r.layer_of ) && r.layer_of[ 0 ] ) || tree.id;
+      const layer = ( r && r.layers && r.layers[ 0 ] ) || 'bone', ln = this.layerNames.find( ( x ) => x.id === layer );
+      const pr = reg( parent );
+      return {
+      id: tree.id, label: t( tree.labelKey ), parent, parentLabel: labelOf( parent ), area: ( pr && pr.group ) || '',
+      areaLabel: pr && pr.group && t( 'picker_group_' + pr.group ) !== 'picker_group_' + pr.group ? t( 'picker_group_' + pr.group ) : '',
+      layer, layerLabel: ln ? nameOf( ln ) : layer,
+      groups: groups.map( ( g ) => ( { name: g.sets ? t( 'my_notes_sets' ) : g.names ? nameOf( g.names ) : null, sets: !! g.sets, parts: g.parts.map( ( p ) => {
         const mp = ! p.diagrams && holds( this.app.section, tree.id ) ? this.app.manifest.parts.find( ( x ) => x.id === p.id ) : null;
         const name = mp ? nameOf( { vi: mp.vi || mp.en, en: mp.en || mp.vi } ) : nameOf( p.name || { vi: p.id, en: p.id } );
         return { id: p.id, name, pages: p.pages.map( ( h, i ) => ( { id: h.id, i: i + 1, title: h.title || '', star: ( h.tags || [] ).includes( BOOKMARK ),
-          part: h.part, sec: h.sec || tree.id, name: h.name, words: words[ h.id ] || '' } ) ) };
+          part: h.part, sec: h.sec || tree.id, name: h.name, words: words[ h.id ] || '',
+          kind: ( h.bg && h.bg.kind ) || 'plain', thumb: this.thumbs.get( h.id )?.url || null } ) ) };
       } ) } ) ),
-    } ) );
+    }; } );
   }
   // ---- brief 38: from one note page to the next, across parts and regions ----
   // the page before and the next page of the open page in the one order (notesOrder):
