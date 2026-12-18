@@ -1,3 +1,5 @@
+import { fetchRetry } from './net.js';
+
 // Brief 64: a region made of other regions (content/registry.json "members"; the trunk view = the spine
 // and the ribcage). It stores nothing of its own but a small ghost file: its models, parts tree, cards,
 // facts, tips, questions, landmarks, landmark areas and spread are its members' files, read here and
@@ -45,7 +47,7 @@ export const isJoined = ( url ) => Array.isArray( url );
 export async function readJson( url, init = { cache: 'no-cache' } ) {
   if ( ! url ) return null;
   const one = async ( u ) => {
-    const r = await fetch( u, init );
+    const r = await fetchRetry( u, init );
     if ( ! r.ok ) throw new Error( u + ': HTTP ' + r.status );
     return r.json();
   };
@@ -63,7 +65,8 @@ export const allUrls = ( url ) => ( Array.isArray( url ) ? url : url ? [ url ] :
 // the other, each level a list of its members' files (the viewer loads them all and takes every part),
 // the bounds of them all, and the region's own ghost (the neighbours of the whole, not of each member).
 export function joinManifests( section, list ) {
-  const m = joinJson( list );
+  // (a copy: with one member the join is that member's own object, whose levels are read below)
+  const m = { ...joinJson( list ) };
   m.section = section.id;
   m.levels = {};
   for ( const name of Object.keys( list[ 0 ].levels || {} ) ) {
