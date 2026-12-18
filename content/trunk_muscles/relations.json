@@ -1,0 +1,1008 @@
+{
+ "version": 1,
+ "pack": "trunk_muscles",
+ "about": "muscle -> bone attachments, from the cross-checked facts (tools/trunk_muscles/data.py)",
+ "relations": [
+  {
+   "id": "r.muscle.trapezius.origin.occipital_bone.external_occipital_protuberance",
+   "type": "origin",
+   "a": "muscle.trapezius",
+   "b": "occipital_bone.external_occipital_protuberance",
+   "depth": "core",
+   "fact": "f.trapezius.origin"
+  },
+  {
+   "id": "r.muscle.trapezius.origin.occipital_bone.superior_nuchal_line",
+   "type": "origin",
+   "a": "muscle.trapezius",
+   "b": "occipital_bone.superior_nuchal_line",
+   "depth": "core",
+   "fact": "f.trapezius.origin"
+  },
+  {
+   "id": "r.muscle.trapezius.origin.vertebra_c7.spinous_process",
+   "type": "origin",
+   "a": "muscle.trapezius",
+   "b": "vertebra_c7.spinous_process",
+   "depth": "core",
+   "fact": "f.trapezius.origin"
+  },
+  {
+   "id": "r.muscle.trapezius.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.trapezius",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.trapezius.origin"
+  },
+  {
+   "id": "r.muscle.latissimus_dorsi.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.latissimus_dorsi",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.latissimus_dorsi.origin"
+  },
+  {
+   "id": "r.muscle.latissimus_dorsi.origin.rib_10",
+   "type": "origin",
+   "a": "muscle.latissimus_dorsi",
+   "b": "rib_10",
+   "depth": "core",
+   "fact": "f.latissimus_dorsi.origin"
+  },
+  {
+   "id": "r.muscle.latissimus_dorsi.origin.rib_11",
+   "type": "origin",
+   "a": "muscle.latissimus_dorsi",
+   "b": "rib_11",
+   "depth": "core",
+   "fact": "f.latissimus_dorsi.origin"
+  },
+  {
+   "id": "r.muscle.latissimus_dorsi.origin.rib_12",
+   "type": "origin",
+   "a": "muscle.latissimus_dorsi",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.latissimus_dorsi.origin"
+  },
+  {
+   "id": "r.muscle.rhomboid_major.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.rhomboid_major",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.rhomboid_major.origin"
+  },
+  {
+   "id": "r.muscle.rhomboid_minor.origin.vertebra_c7.spinous_process",
+   "type": "origin",
+   "a": "muscle.rhomboid_minor",
+   "b": "vertebra_c7.spinous_process",
+   "depth": "core",
+   "fact": "f.rhomboid_minor.origin"
+  },
+  {
+   "id": "r.muscle.rhomboid_minor.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.rhomboid_minor",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.rhomboid_minor.origin"
+  },
+  {
+   "id": "r.muscle.rhomboid_minor.insertion.scapula.medial_border",
+   "type": "insertion",
+   "a": "muscle.rhomboid_minor",
+   "b": "scapula.medial_border",
+   "depth": "core",
+   "fact": "f.rhomboid_minor.insertion"
+  },
+  {
+   "id": "r.muscle.levator_scapulae.origin.axis.transverse_process",
+   "type": "origin",
+   "a": "muscle.levator_scapulae",
+   "b": "axis.transverse_process",
+   "depth": "core",
+   "fact": "f.levator_scapulae.origin"
+  },
+  {
+   "id": "r.muscle.levator_scapulae.origin.vertebra_c4.transverse_process",
+   "type": "origin",
+   "a": "muscle.levator_scapulae",
+   "b": "vertebra_c4.transverse_process",
+   "depth": "core",
+   "fact": "f.levator_scapulae.origin"
+  },
+  {
+   "id": "r.muscle.levator_scapulae.insertion.scapula.medial_border",
+   "type": "insertion",
+   "a": "muscle.levator_scapulae",
+   "b": "scapula.medial_border",
+   "depth": "core",
+   "fact": "f.levator_scapulae.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_superior.origin.vertebra_c7.spinous_process",
+   "type": "origin",
+   "a": "muscle.serratus_posterior_superior",
+   "b": "vertebra_c7.spinous_process",
+   "depth": "core",
+   "fact": "f.serratus_posterior_superior.origin"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_superior.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.serratus_posterior_superior",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.serratus_posterior_superior.origin"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_superior.insertion.rib_2",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_superior",
+   "b": "rib_2",
+   "depth": "core",
+   "fact": "f.serratus_posterior_superior.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_superior.insertion.rib_3",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_superior",
+   "b": "rib_3",
+   "depth": "core",
+   "fact": "f.serratus_posterior_superior.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_superior.insertion.rib_4",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_superior",
+   "b": "rib_4",
+   "depth": "core",
+   "fact": "f.serratus_posterior_superior.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_superior.insertion.rib_5",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_superior",
+   "b": "rib_5",
+   "depth": "core",
+   "fact": "f.serratus_posterior_superior.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_inferior.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.serratus_posterior_inferior",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.serratus_posterior_inferior.origin"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_inferior.origin.vertebra_l3.spinous_process",
+   "type": "origin",
+   "a": "muscle.serratus_posterior_inferior",
+   "b": "vertebra_l3.spinous_process",
+   "depth": "core",
+   "fact": "f.serratus_posterior_inferior.origin"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_9",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_inferior",
+   "b": "rib_9",
+   "depth": "core",
+   "fact": "f.serratus_posterior_inferior.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_10",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_inferior",
+   "b": "rib_10",
+   "depth": "core",
+   "fact": "f.serratus_posterior_inferior.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_11",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_inferior",
+   "b": "rib_11",
+   "depth": "core",
+   "fact": "f.serratus_posterior_inferior.insertion"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_12",
+   "type": "insertion",
+   "a": "muscle.serratus_posterior_inferior",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.serratus_posterior_inferior.insertion"
+  },
+  {
+   "id": "r.muscle.splenius_capitis.origin.vertebra_c7.spinous_process",
+   "type": "origin",
+   "a": "muscle.splenius_capitis",
+   "b": "vertebra_c7.spinous_process",
+   "depth": "core",
+   "fact": "f.splenius_capitis.origin"
+  },
+  {
+   "id": "r.muscle.splenius_capitis.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.splenius_capitis",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.splenius_capitis.origin"
+  },
+  {
+   "id": "r.muscle.splenius_capitis.insertion.temporal_bone.mastoid_process",
+   "type": "insertion",
+   "a": "muscle.splenius_capitis",
+   "b": "temporal_bone.mastoid_process",
+   "depth": "core",
+   "fact": "f.splenius_capitis.insertion"
+  },
+  {
+   "id": "r.muscle.splenius_capitis.insertion.occipital_bone.superior_nuchal_line",
+   "type": "insertion",
+   "a": "muscle.splenius_capitis",
+   "b": "occipital_bone.superior_nuchal_line",
+   "depth": "core",
+   "fact": "f.splenius_capitis.insertion"
+  },
+  {
+   "id": "r.muscle.splenius_cervicis.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.splenius_cervicis",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.splenius_cervicis.origin"
+  },
+  {
+   "id": "r.muscle.splenius_cervicis.insertion.atlas.transverse_process",
+   "type": "insertion",
+   "a": "muscle.splenius_cervicis",
+   "b": "atlas.transverse_process",
+   "depth": "core",
+   "fact": "f.splenius_cervicis.insertion"
+  },
+  {
+   "id": "r.muscle.splenius_cervicis.insertion.axis.transverse_process",
+   "type": "insertion",
+   "a": "muscle.splenius_cervicis",
+   "b": "axis.transverse_process",
+   "depth": "core",
+   "fact": "f.splenius_cervicis.insertion"
+  },
+  {
+   "id": "r.muscle.splenius_cervicis.insertion.vertebra_c4.transverse_process",
+   "type": "insertion",
+   "a": "muscle.splenius_cervicis",
+   "b": "vertebra_c4.transverse_process",
+   "depth": "core",
+   "fact": "f.splenius_cervicis.insertion"
+  },
+  {
+   "id": "r.muscle.iliocostalis.origin.hip_bone.iliac_crest",
+   "type": "origin",
+   "a": "muscle.iliocostalis",
+   "b": "hip_bone.iliac_crest",
+   "depth": "core",
+   "fact": "f.iliocostalis.origin"
+  },
+  {
+   "id": "r.muscle.iliocostalis.origin.sacrum",
+   "type": "origin",
+   "a": "muscle.iliocostalis",
+   "b": "sacrum",
+   "depth": "core",
+   "fact": "f.iliocostalis.origin"
+  },
+  {
+   "id": "r.muscle.iliocostalis.insertion.rib_6.angle",
+   "type": "insertion",
+   "a": "muscle.iliocostalis",
+   "b": "rib_6.angle",
+   "depth": "core",
+   "fact": "f.iliocostalis.insertion"
+  },
+  {
+   "id": "r.muscle.iliocostalis.insertion.rib_9.angle",
+   "type": "insertion",
+   "a": "muscle.iliocostalis",
+   "b": "rib_9.angle",
+   "depth": "core",
+   "fact": "f.iliocostalis.insertion"
+  },
+  {
+   "id": "r.muscle.iliocostalis.insertion.vertebra_c4.transverse_process",
+   "type": "insertion",
+   "a": "muscle.iliocostalis",
+   "b": "vertebra_c4.transverse_process",
+   "depth": "core",
+   "fact": "f.iliocostalis.insertion"
+  },
+  {
+   "id": "r.muscle.longissimus.origin.hip_bone.iliac_crest",
+   "type": "origin",
+   "a": "muscle.longissimus",
+   "b": "hip_bone.iliac_crest",
+   "depth": "core",
+   "fact": "f.longissimus.origin"
+  },
+  {
+   "id": "r.muscle.longissimus.origin.sacrum",
+   "type": "origin",
+   "a": "muscle.longissimus",
+   "b": "sacrum",
+   "depth": "core",
+   "fact": "f.longissimus.origin"
+  },
+  {
+   "id": "r.muscle.longissimus.insertion.vertebra_t8.transverse_process",
+   "type": "insertion",
+   "a": "muscle.longissimus",
+   "b": "vertebra_t8.transverse_process",
+   "depth": "core",
+   "fact": "f.longissimus.insertion"
+  },
+  {
+   "id": "r.muscle.longissimus.insertion.vertebra_c4.transverse_process",
+   "type": "insertion",
+   "a": "muscle.longissimus",
+   "b": "vertebra_c4.transverse_process",
+   "depth": "core",
+   "fact": "f.longissimus.insertion"
+  },
+  {
+   "id": "r.muscle.longissimus.insertion.temporal_bone.mastoid_process",
+   "type": "insertion",
+   "a": "muscle.longissimus",
+   "b": "temporal_bone.mastoid_process",
+   "depth": "core",
+   "fact": "f.longissimus.insertion"
+  },
+  {
+   "id": "r.muscle.spinalis.origin.vertebra_l3.spinous_process",
+   "type": "origin",
+   "a": "muscle.spinalis",
+   "b": "vertebra_l3.spinous_process",
+   "depth": "core",
+   "fact": "f.spinalis.origin"
+  },
+  {
+   "id": "r.muscle.spinalis.origin.vertebra_t8.spinous_process",
+   "type": "origin",
+   "a": "muscle.spinalis",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.spinalis.origin"
+  },
+  {
+   "id": "r.muscle.spinalis.insertion.vertebra_t8.spinous_process",
+   "type": "insertion",
+   "a": "muscle.spinalis",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.spinalis.insertion"
+  },
+  {
+   "id": "r.muscle.spinalis.insertion.axis.spinous_process",
+   "type": "insertion",
+   "a": "muscle.spinalis",
+   "b": "axis.spinous_process",
+   "depth": "core",
+   "fact": "f.spinalis.insertion"
+  },
+  {
+   "id": "r.muscle.semispinalis.origin.vertebra_c4.transverse_process",
+   "type": "origin",
+   "a": "muscle.semispinalis",
+   "b": "vertebra_c4.transverse_process",
+   "depth": "core",
+   "fact": "f.semispinalis.origin"
+  },
+  {
+   "id": "r.muscle.semispinalis.origin.vertebra_c7.transverse_process",
+   "type": "origin",
+   "a": "muscle.semispinalis",
+   "b": "vertebra_c7.transverse_process",
+   "depth": "core",
+   "fact": "f.semispinalis.origin"
+  },
+  {
+   "id": "r.muscle.semispinalis.origin.vertebra_t8.transverse_process",
+   "type": "origin",
+   "a": "muscle.semispinalis",
+   "b": "vertebra_t8.transverse_process",
+   "depth": "core",
+   "fact": "f.semispinalis.origin"
+  },
+  {
+   "id": "r.muscle.semispinalis.insertion.axis.spinous_process",
+   "type": "insertion",
+   "a": "muscle.semispinalis",
+   "b": "axis.spinous_process",
+   "depth": "core",
+   "fact": "f.semispinalis.insertion"
+  },
+  {
+   "id": "r.muscle.semispinalis.insertion.vertebra_t8.spinous_process",
+   "type": "insertion",
+   "a": "muscle.semispinalis",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.semispinalis.insertion"
+  },
+  {
+   "id": "r.muscle.semispinalis.insertion.occipital_bone",
+   "type": "insertion",
+   "a": "muscle.semispinalis",
+   "b": "occipital_bone",
+   "depth": "core",
+   "fact": "f.semispinalis.insertion"
+  },
+  {
+   "id": "r.muscle.multifidus.origin.sacrum",
+   "type": "origin",
+   "a": "muscle.multifidus",
+   "b": "sacrum",
+   "depth": "core",
+   "fact": "f.multifidus.origin"
+  },
+  {
+   "id": "r.muscle.multifidus.origin.hip_bone.posterior_superior_iliac_spine",
+   "type": "origin",
+   "a": "muscle.multifidus",
+   "b": "hip_bone.posterior_superior_iliac_spine",
+   "depth": "core",
+   "fact": "f.multifidus.origin"
+  },
+  {
+   "id": "r.muscle.multifidus.insertion.vertebra_l3.spinous_process",
+   "type": "insertion",
+   "a": "muscle.multifidus",
+   "b": "vertebra_l3.spinous_process",
+   "depth": "core",
+   "fact": "f.multifidus.insertion"
+  },
+  {
+   "id": "r.muscle.multifidus.insertion.vertebra_t8.spinous_process",
+   "type": "insertion",
+   "a": "muscle.multifidus",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.multifidus.insertion"
+  },
+  {
+   "id": "r.muscle.multifidus.insertion.axis.spinous_process",
+   "type": "insertion",
+   "a": "muscle.multifidus",
+   "b": "axis.spinous_process",
+   "depth": "core",
+   "fact": "f.multifidus.insertion"
+  },
+  {
+   "id": "r.muscle.rotatores.origin.vertebra_t8.transverse_process",
+   "type": "origin",
+   "a": "muscle.rotatores",
+   "b": "vertebra_t8.transverse_process",
+   "depth": "core",
+   "fact": "f.rotatores.origin"
+  },
+  {
+   "id": "r.muscle.rotatores.insertion.vertebra_t8.lamina",
+   "type": "insertion",
+   "a": "muscle.rotatores",
+   "b": "vertebra_t8.lamina",
+   "depth": "core",
+   "fact": "f.rotatores.insertion"
+  },
+  {
+   "id": "r.muscle.rotatores.insertion.vertebra_t8.spinous_process",
+   "type": "insertion",
+   "a": "muscle.rotatores",
+   "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.rotatores.insertion"
+  },
+  {
+   "id": "r.muscle.interspinales.origin.vertebra_l3.spinous_process",
+   "type": "origin",
+   "a": "muscle.interspinales",
+   "b": "vertebra_l3.spinous_process",
+   "depth": "core",
+   "fact": "f.interspinales.origin"
+  },
+  {
+   "id": "r.muscle.interspinales.insertion.vertebra_l3.spinous_process",
+   "type": "insertion",
+   "a": "muscle.interspinales",
+   "b": "vertebra_l3.spinous_process",
+   "depth": "core",
+   "fact": "f.interspinales.insertion"
+  },
+  {
+   "id": "r.muscle.intertransversarii.origin.vertebra_l3.transverse_process",
+   "type": "origin",
+   "a": "muscle.intertransversarii",
+   "b": "vertebra_l3.transverse_process",
+   "depth": "core",
+   "fact": "f.intertransversarii.origin"
+  },
+  {
+   "id": "r.muscle.intertransversarii.insertion.vertebra_l3.transverse_process",
+   "type": "insertion",
+   "a": "muscle.intertransversarii",
+   "b": "vertebra_l3.transverse_process",
+   "depth": "core",
+   "fact": "f.intertransversarii.insertion"
+  },
+  {
+   "id": "r.muscle.levatores_costarum.origin.vertebra_c7.transverse_process",
+   "type": "origin",
+   "a": "muscle.levatores_costarum",
+   "b": "vertebra_c7.transverse_process",
+   "depth": "core",
+   "fact": "f.levatores_costarum.origin"
+  },
+  {
+   "id": "r.muscle.levatores_costarum.origin.vertebra_t8.transverse_process",
+   "type": "origin",
+   "a": "muscle.levatores_costarum",
+   "b": "vertebra_t8.transverse_process",
+   "depth": "core",
+   "fact": "f.levatores_costarum.origin"
+  },
+  {
+   "id": "r.muscle.levatores_costarum.insertion.rib_7",
+   "type": "insertion",
+   "a": "muscle.levatores_costarum",
+   "b": "rib_7",
+   "depth": "core",
+   "fact": "f.levatores_costarum.insertion"
+  },
+  {
+   "id": "r.muscle.levatores_costarum.insertion.rib_12",
+   "type": "insertion",
+   "a": "muscle.levatores_costarum",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.levatores_costarum.insertion"
+  },
+  {
+   "id": "r.muscle.external_intercostals.origin.rib_5",
+   "type": "origin",
+   "a": "muscle.external_intercostals",
+   "b": "rib_5",
+   "depth": "core",
+   "fact": "f.external_intercostals.origin"
+  },
+  {
+   "id": "r.muscle.external_intercostals.insertion.rib_6",
+   "type": "insertion",
+   "a": "muscle.external_intercostals",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.external_intercostals.insertion"
+  },
+  {
+   "id": "r.muscle.internal_intercostals.origin.rib_5.costal_groove",
+   "type": "origin",
+   "a": "muscle.internal_intercostals",
+   "b": "rib_5.costal_groove",
+   "depth": "core",
+   "fact": "f.internal_intercostals.origin"
+  },
+  {
+   "id": "r.muscle.internal_intercostals.insertion.rib_6",
+   "type": "insertion",
+   "a": "muscle.internal_intercostals",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.internal_intercostals.insertion"
+  },
+  {
+   "id": "r.muscle.innermost_intercostals.origin.rib_5.costal_groove",
+   "type": "origin",
+   "a": "muscle.innermost_intercostals",
+   "b": "rib_5.costal_groove",
+   "depth": "core",
+   "fact": "f.innermost_intercostals.origin"
+  },
+  {
+   "id": "r.muscle.innermost_intercostals.insertion.rib_6",
+   "type": "insertion",
+   "a": "muscle.innermost_intercostals",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.innermost_intercostals.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_thoracis.origin.xiphoid_process",
+   "type": "origin",
+   "a": "muscle.transversus_thoracis",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.transversus_thoracis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_thoracis.insertion.cartilage.costal_2",
+   "type": "insertion",
+   "a": "muscle.transversus_thoracis",
+   "b": "cartilage.costal_2",
+   "depth": "core",
+   "fact": "f.transversus_thoracis.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_thoracis.insertion.cartilage.costal_6",
+   "type": "insertion",
+   "a": "muscle.transversus_thoracis",
+   "b": "cartilage.costal_6",
+   "depth": "core",
+   "fact": "f.transversus_thoracis.insertion"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.cartilage.costal_7",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "cartilage.costal_7",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.rib_12",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.vertebra_l1",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "vertebra_l1",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.vertebra_l2",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "vertebra_l2",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.vertebra_l3",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "vertebra_l3",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.origin.joint.pubic_symphysis",
+   "type": "origin",
+   "a": "muscle.rectus_abdominis",
+   "b": "joint.pubic_symphysis",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_5",
+   "type": "insertion",
+   "a": "muscle.rectus_abdominis",
+   "b": "cartilage.costal_5",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_6",
+   "type": "insertion",
+   "a": "muscle.rectus_abdominis",
+   "b": "cartilage.costal_6",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_7",
+   "type": "insertion",
+   "a": "muscle.rectus_abdominis",
+   "b": "cartilage.costal_7",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.pyramidalis.origin.hip_bone.pubic_crest",
+   "type": "origin",
+   "a": "muscle.pyramidalis",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.pyramidalis.origin"
+  },
+  {
+   "id": "r.muscle.external_oblique.origin.rib_5",
+   "type": "origin",
+   "a": "muscle.external_oblique",
+   "b": "rib_5",
+   "depth": "core",
+   "fact": "f.external_oblique.origin"
+  },
+  {
+   "id": "r.muscle.external_oblique.origin.rib_12",
+   "type": "origin",
+   "a": "muscle.external_oblique",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.external_oblique.origin"
+  },
+  {
+   "id": "r.muscle.external_oblique.insertion.hip_bone.anterior_superior_iliac_spine",
+   "type": "insertion",
+   "a": "muscle.external_oblique",
+   "b": "hip_bone.anterior_superior_iliac_spine",
+   "depth": "core",
+   "fact": "f.external_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.external_oblique.insertion.hip_bone.pubic_tubercle",
+   "type": "insertion",
+   "a": "muscle.external_oblique",
+   "b": "hip_bone.pubic_tubercle",
+   "depth": "core",
+   "fact": "f.external_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.external_oblique.insertion.hip_bone.pubic_crest",
+   "type": "insertion",
+   "a": "muscle.external_oblique",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.external_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.inguinal_ligament.attaches_to.hip_bone.anterior_superior_iliac_spine",
+   "type": "attaches_to",
+   "a": "muscle.inguinal_ligament",
+   "b": "hip_bone.anterior_superior_iliac_spine",
+   "depth": "core",
+   "fact": "f.inguinal_ligament.course"
+  },
+  {
+   "id": "r.muscle.inguinal_ligament.attaches_to.hip_bone.pubic_tubercle",
+   "type": "attaches_to",
+   "a": "muscle.inguinal_ligament",
+   "b": "hip_bone.pubic_tubercle",
+   "depth": "core",
+   "fact": "f.inguinal_ligament.course"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.rib_10",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "rib_10",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.rib_11",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "rib_11",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.rib_12",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.hip_bone.pubic_crest",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.hip_bone.pecten_pubis",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "hip_bone.pecten_pubis",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.origin.cartilage.costal_7",
+   "type": "origin",
+   "a": "muscle.transversus_abdominis",
+   "b": "cartilage.costal_7",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.origin.rib_12",
+   "type": "origin",
+   "a": "muscle.transversus_abdominis",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.insertion.hip_bone.pubic_crest",
+   "type": "insertion",
+   "a": "muscle.transversus_abdominis",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.insertion.hip_bone.pecten_pubis",
+   "type": "insertion",
+   "a": "muscle.transversus_abdominis",
+   "b": "hip_bone.pecten_pubis",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.linea_alba.attaches_to.xiphoid_process",
+   "type": "attaches_to",
+   "a": "muscle.linea_alba",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.linea_alba.course"
+  },
+  {
+   "id": "r.muscle.linea_alba.attaches_to.joint.pubic_symphysis",
+   "type": "attaches_to",
+   "a": "muscle.linea_alba",
+   "b": "joint.pubic_symphysis",
+   "depth": "core",
+   "fact": "f.linea_alba.course"
+  },
+  {
+   "id": "r.muscle.quadratus_lumborum.insertion.rib_12",
+   "type": "insertion",
+   "a": "muscle.quadratus_lumborum",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.quadratus_lumborum.insertion"
+  },
+  {
+   "id": "r.muscle.quadratus_lumborum.insertion.vertebra_l3.transverse_process",
+   "type": "insertion",
+   "a": "muscle.quadratus_lumborum",
+   "b": "vertebra_l3.transverse_process",
+   "depth": "core",
+   "fact": "f.quadratus_lumborum.insertion"
+  },
+  {
+   "id": "r.muscle.levator_ani.origin.hip_bone.pubis",
+   "type": "origin",
+   "a": "muscle.levator_ani",
+   "b": "hip_bone.pubis",
+   "depth": "core",
+   "fact": "f.levator_ani.origin"
+  },
+  {
+   "id": "r.muscle.levator_ani.origin.hip_bone.ischial_spine",
+   "type": "origin",
+   "a": "muscle.levator_ani",
+   "b": "hip_bone.ischial_spine",
+   "depth": "core",
+   "fact": "f.levator_ani.origin"
+  },
+  {
+   "id": "r.muscle.coccygeus.origin.hip_bone.ischial_spine",
+   "type": "origin",
+   "a": "muscle.coccygeus",
+   "b": "hip_bone.ischial_spine",
+   "depth": "core",
+   "fact": "f.coccygeus.origin"
+  },
+  {
+   "id": "r.muscle.external_anal_sphincter.origin.coccyx",
+   "type": "origin",
+   "a": "muscle.external_anal_sphincter",
+   "b": "coccyx",
+   "depth": "core",
+   "fact": "f.external_anal_sphincter.origin"
+  },
+  {
+   "id": "r.muscle.subcostales.origin.rib_6.body",
+   "type": "origin",
+   "a": "muscle.subcostales",
+   "b": "rib_6.body",
+   "depth": "core",
+   "fact": "f.subcostales.origin"
+  },
+  {
+   "id": "r.muscle.subcostales.origin.rib_9.body",
+   "type": "origin",
+   "a": "muscle.subcostales",
+   "b": "rib_9.body",
+   "depth": "core",
+   "fact": "f.subcostales.origin"
+  },
+  {
+   "id": "r.muscle.subcostales.insertion.rib_8.angle",
+   "type": "insertion",
+   "a": "muscle.subcostales",
+   "b": "rib_8.angle",
+   "depth": "core",
+   "fact": "f.subcostales.insertion"
+  },
+  {
+   "id": "r.muscle.subcostales.insertion.rib_6.angle",
+   "type": "insertion",
+   "a": "muscle.subcostales",
+   "b": "rib_6.angle",
+   "depth": "core",
+   "fact": "f.subcostales.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_sheath.attaches_to.hip_bone.pubic_crest",
+   "type": "attaches_to",
+   "a": "muscle.rectus_sheath",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.rectus_sheath.course"
+  },
+  {
+   "id": "r.muscle.rectus_sheath.attaches_to.xiphoid_process",
+   "type": "attaches_to",
+   "a": "muscle.rectus_sheath",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.rectus_sheath.course"
+  },
+  {
+   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.ischiocavernosus",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.origin"
+  },
+  {
+   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischial_tuberosity",
+   "type": "origin",
+   "a": "muscle.ischiocavernosus",
+   "b": "hip_bone.ischial_tuberosity",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.origin"
+  },
+  {
+   "id": "r.muscle.superficial_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.superficial_transverse_perineal",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.superficial_transverse_perineal.origin"
+  },
+  {
+   "id": "r.muscle.deep_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.deep_transverse_perineal",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.deep_transverse_perineal.origin"
+  },
+  {
+   "id": "r.muscle.external_urethral_sphincter.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.external_urethral_sphincter",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.external_urethral_sphincter.origin"
+  }
+ ],
+ "notes": []
+}
