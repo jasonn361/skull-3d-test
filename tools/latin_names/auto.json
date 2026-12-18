@@ -594,6 +594,11 @@
 "ta": "A02.1.07.004",
 "ta_en": "crista galli"
 },
+"ethmoid_bone.ethmoidal_bulla": {
+"la": "bulla ethmoidalis",
+"ta": "A02.1.07.015",
+"ta_en": "ethmoidal bulla"
+},
 "ethmoid_bone.ethmoidal_cells": {
 "la": "cellulae ethmoidales",
 "ta": "A06.1.03.005",
@@ -604,6 +609,11 @@
 "ta": "A02.1.07.007",
 "ta_en": "ethmoidal labyrinth"
 },
+"ethmoid_bone.middle_nasal_concha": {
+"la": "concha nasalis media",
+"ta": "A02.1.07.014",
+"ta_en": "middle nasal concha"
+},
 "ethmoid_bone.orbital_plate": {
 "la": "lamina orbitalis",
 "ta": "A02.1.07.011",
@@ -613,6 +623,11 @@
 "la": "lamina perpendicularis",
 "ta": "A02.1.07.006",
 "ta_en": "perpendicular plate"
+},
+"ethmoid_bone.superior_nasal_concha": {
+"la": "concha nasalis superior",
+"ta": "A02.1.07.013",
+"ta_en": "superior nasal concha"
 },
 "femur": {
 "la": "femur",
