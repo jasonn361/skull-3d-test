@@ -781,3 +781,16 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 
 /* a page that just opened: its buttons show their state at once (no fade at a page turn) */
 #note-page.np-instant, #note-page.np-instant * { transition: none !important; }
+
+/* 2026-12-17 (his ask: the name box at the foot covered the page): the bar is two rows on every screen:
+   the page row (back, contents, place, star, new page | the part's name and the page's title | undo,
+   redo, share, more) over the tool row; the name takes the room the buttons leave, cut with "…" */
+html #note-page #np-bar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 64px 64px; row-gap: 0; }
+html #note-page #np-head { grid-column: 1; grid-row: 1; }
+html #note-page #np-pagehead { grid-column: 2; grid-row: 1; position: static; justify-self: center; z-index: auto;
+  width: auto; max-width: 100%; min-width: 0; margin: 0 6px; padding: 0 2px 0 10px; box-shadow: none; background: transparent; border: 1px solid transparent; }
+html #note-page #np-pagehead .np-title { flex: 0 1 11em; min-width: 72px; height: 38px; }
+html #note-page #np-side { grid-column: 3; grid-row: 1; }
+html #note-page #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -4px; border-top: 1px solid var(--line); }
+html.np-split #note-page #np-bar { grid-template-rows: 64px 56px; }
+@media (max-width: 700px) { html #note-page #np-pagehead .np-title { display: none; } }
