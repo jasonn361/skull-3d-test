@@ -371,8 +371,14 @@ def digits(which):
             ref = 2 if foot else 3
             axis_d = unit(np.cross(f['along'], f['ml']))
             if n == ref:
-                for side, way, vi_s, en_s in (('medial', MED, 'vào trong', 'medially'), ('lateral', LAT, 'ra ngoài', 'laterally')):
-                    pass  # (the reference digit only leans to either side; left for the muscles that need it)
+                # the hand's (foot's) own middle line: this digit is spread to either side
+                out = unit(heads[4] - heads[0 if foot else 1]); out = out - f['along'] * (out @ f['along'])
+                if foot:
+                    words = (f'dạng {digit_vi} ra ngoài', f'abduction of {digit_en} to the lateral side', f'dạng {digit_vi} vào trong', f'abduction of {digit_en} to the medial side')
+                else:
+                    words = (f'dạng {digit_vi} về phía trụ', f'abduction of {digit_en} to the ulnar side', f'dạng {digit_vi} về phía quay', f'abduction of {digit_en} to the radial side')
+                pair(jid, 'abduction_lateral' if foot else 'abduction_ulnar', 'abduction_medial' if foot else 'abduction_radial', axis_d, out, 12, 12, *words,
+                     None, None, test=tip, view='front', group='abduction')
             else:
                 away = unit(heads[i] - heads[ref - 1])
                 away = away - f['along'] * (away @ f['along'])
