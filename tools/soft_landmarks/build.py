@@ -391,7 +391,10 @@ def build(rid, work):
         else:   # ligaments, capsules, membranes: one piece per bone they hold
             side = part[-1] if part.endswith(('_r', '_l')) else 'r'
             names = sorted({b for pl in PARTS_OF.values() for b in pl if b.endswith('_' + side) or not b.endswith(('_r', '_l'))})
+            allowed = EXTRA.get(entity, {}).get('attachments')
             for bone in names:
+                if allowed is not None and content_id(bone) not in allowed:
+                    continue
                 home = bone_home(bone)
                 if home is None:
                     continue
