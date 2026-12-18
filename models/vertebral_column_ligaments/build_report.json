@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/vertebral_column_ligaments/ligaments_low.glb",
-   "triangles": 6565,
-   "vertices": 3397,
-   "bytes": 293664,
+   "triangles": 8328,
+   "vertices": 4275,
+   "bytes": 384440,
    "bbox": {
     "min": [
      -0.051715,
@@ -30,15 +30,15 @@
     "max": [
      0.051707,
      1.587285,
-     0.019903
+     0.03521
     ]
    }
   },
   "medium": {
    "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
-   "triangles": 16465,
-   "vertices": 8347,
-   "bytes": 650396,
+   "triangles": 20240,
+   "vertices": 10231,
+   "bytes": 813640,
    "bbox": {
     "min": [
      -0.051795,
@@ -48,15 +48,15 @@
     "max": [
      0.051608,
      1.587285,
-     0.020011
+     0.03521
     ]
    }
   },
   "full": {
    "file": "models/vertebral_column_ligaments/ligaments_full.glb",
-   "triangles": 32968,
-   "vertices": 16599,
-   "bytes": 1244688,
+   "triangles": 40041,
+   "vertices": 20132,
+   "bytes": 1526832,
    "bbox": {
     "min": [
      -0.051719,
@@ -66,7 +66,7 @@
     "max": [
      0.051719,
      1.587285,
-     0.020076
+     0.035231
     ]
    }
   }
@@ -80,13 +80,13 @@
    ],
    "triangles": {
     "low": 80,
-    "medium": 190,
-    "full": 400
+    "medium": 202,
+    "full": 430
    },
    "vertices": {
     "low": 44,
-    "medium": 99,
-    "full": 204
+    "medium": 105,
+    "full": 219
    },
    "bbox": {
     "min": [
@@ -114,13 +114,13 @@
    ],
    "triangles": {
     "low": 80,
-    "medium": 184,
-    "full": 388
+    "medium": 196,
+    "full": 418
    },
    "vertices": {
     "low": 44,
-    "medium": 96,
-    "full": 198
+    "medium": 102,
+    "full": 213
    },
    "bbox": {
     "min": [
@@ -148,18 +148,18 @@
    ],
    "triangles": {
     "low": 80,
-    "medium": 206,
-    "full": 432
+    "medium": 218,
+    "full": 464
    },
    "vertices": {
     "low": 44,
-    "medium": 107,
-    "full": 220
+    "medium": 113,
+    "full": 236
    },
    "bbox": {
     "min": [
      -0.013649,
-     1.48033,
+     1.480364,
      -0.016033
     ],
     "max": [
@@ -170,7 +170,7 @@
    },
    "center": [
     0,
-    1.486178,
+    1.486195,
     -0.008544
    ]
   },
@@ -182,13 +182,13 @@
    ],
    "triangles": {
     "low": 82,
-    "medium": 222,
-    "full": 468
+    "medium": 236,
+    "full": 502
    },
    "vertices": {
     "low": 45,
-    "medium": 115,
-    "full": 238
+    "medium": 122,
+    "full": 255
    },
    "bbox": {
     "min": [
@@ -216,13 +216,13 @@
    ],
    "triangles": {
     "low": 80,
-    "medium": 214,
-    "full": 448
+    "medium": 226,
+    "full": 484
    },
    "vertices": {
     "low": 40,
-    "medium": 107,
-    "full": 224
+    "medium": 113,
+    "full": 242
    },
    "bbox": {
     "min": [
@@ -250,13 +250,13 @@
    ],
    "triangles": {
     "low": 92,
-    "medium": 246,
-    "full": 516
+    "medium": 260,
+    "full": 556
    },
    "vertices": {
     "low": 50,
-    "medium": 127,
-    "full": 262
+    "medium": 134,
+    "full": 282
    },
    "bbox": {
     "min": [
@@ -284,13 +284,13 @@
    ],
    "triangles": {
     "low": 96,
-    "medium": 256,
-    "full": 538
+    "medium": 270,
+    "full": 578
    },
    "vertices": {
     "low": 52,
-    "medium": 132,
-    "full": 273
+    "medium": 139,
+    "full": 293
    },
    "bbox": {
     "min": [
@@ -318,22 +318,22 @@
    ],
    "triangles": {
     "low": 106,
-    "medium": 286,
-    "full": 598
+    "medium": 302,
+    "full": 644
    },
    "vertices": {
     "low": 57,
-    "medium": 147,
-    "full": 303
+    "medium": 155,
+    "full": 326
    },
    "bbox": {
     "min": [
-     -0.01718,
+     -0.017224,
      1.398128,
      -0.044032
     ],
     "max": [
-     0.01718,
+     0.017224,
      1.411451,
      -0.021427
     ]
@@ -352,13 +352,13 @@
    ],
    "triangles": {
     "low": 104,
-    "medium": 282,
-    "full": 590
+    "medium": 298,
+    "full": 636
    },
    "vertices": {
     "low": 56,
-    "medium": 145,
-    "full": 299
+    "medium": 153,
+    "full": 322
    },
    "bbox": {
     "min": [
@@ -369,13 +369,13 @@
     "max": [
      0.016641,
      1.390163,
-     -0.02802
+     -0.027971
     ]
    },
    "center": [
     0,
     1.383859,
-    -0.04106
+    -0.041036
    ]
   },
   {
@@ -386,13 +386,13 @@
    ],
    "triangles": {
     "low": 120,
-    "medium": 324,
-    "full": 678
+    "medium": 342,
+    "full": 730
    },
    "vertices": {
     "low": 64,
-    "medium": 166,
-    "full": 343
+    "medium": 175,
+    "full": 369
    },
    "bbox": {
     "min": [
@@ -420,29 +420,29 @@
    ],
    "triangles": {
     "low": 126,
-    "medium": 340,
-    "full": 710
+    "medium": 358,
+    "full": 764
    },
    "vertices": {
     "low": 67,
-    "medium": 174,
-    "full": 359
+    "medium": 183,
+    "full": 386
    },
    "bbox": {
     "min": [
-     -0.015944,
+     -0.015988,
      1.330132,
      -0.065524
     ],
     "max": [
-     0.015944,
-     1.340846,
+     0.015988,
+     1.340816,
      -0.034087
     ]
    },
    "center": [
     0,
-    1.335489,
+    1.335474,
     -0.049805
    ]
   },
@@ -454,13 +454,13 @@
    ],
    "triangles": {
     "low": 140,
-    "medium": 376,
-    "full": 786
+    "medium": 396,
+    "full": 846
    },
    "vertices": {
     "low": 74,
-    "medium": 192,
-    "full": 397
+    "medium": 202,
+    "full": 427
    },
    "bbox": {
     "min": [
@@ -469,14 +469,14 @@
      -0.068474
     ],
     "max": [
-     0.016945,
-     1.313293,
+     0.016927,
+     1.31325,
      -0.033343
     ]
    },
    "center": [
-    0.000009,
-    1.308541,
+    0,
+    1.308519,
     -0.050909
    ]
   },
@@ -487,23 +487,23 @@
     "Nucleus pulposus T7-T8"
    ],
    "triangles": {
-    "low": 150,
-    "medium": 406,
-    "full": 850
+    "low": 152,
+    "medium": 428,
+    "full": 914
    },
    "vertices": {
-    "low": 79,
-    "medium": 207,
-    "full": 429
+    "low": 80,
+    "medium": 218,
+    "full": 461
    },
    "bbox": {
     "min": [
-     -0.017895,
+     -0.017912,
      1.273979,
      -0.066622
     ],
     "max": [
-     0.017895,
+     0.017912,
      1.286938,
      -0.02988
     ]
@@ -522,18 +522,18 @@
    ],
    "triangles": {
     "low": 152,
-    "medium": 408,
-    "full": 854
+    "medium": 430,
+    "full": 918
    },
    "vertices": {
     "low": 80,
-    "medium": 208,
-    "full": 431
+    "medium": 219,
+    "full": 463
    },
    "bbox": {
     "min": [
      -0.019092,
-     1.246825,
+     1.246858,
      -0.061566
     ],
     "max": [
@@ -544,7 +544,7 @@
    },
    "center": [
     0,
-    1.253473,
+    1.25349,
     -0.043859
    ]
   },
@@ -556,13 +556,13 @@
    ],
    "triangles": {
     "low": 148,
-    "medium": 398,
-    "full": 836
+    "medium": 422,
+    "full": 898
    },
    "vertices": {
     "low": 78,
-    "medium": 203,
-    "full": 422
+    "medium": 215,
+    "full": 453
    },
    "bbox": {
     "min": [
@@ -590,13 +590,13 @@
    ],
    "triangles": {
     "low": 162,
-    "medium": 432,
-    "full": 908
+    "medium": 458,
+    "full": 976
    },
    "vertices": {
     "low": 85,
-    "medium": 220,
-    "full": 458
+    "medium": 233,
+    "full": 492
    },
    "bbox": {
     "min": [
@@ -624,13 +624,13 @@
    ],
    "triangles": {
     "low": 172,
-    "medium": 462,
-    "full": 968
+    "medium": 488,
+    "full": 1042
    },
    "vertices": {
     "low": 90,
-    "medium": 235,
-    "full": 488
+    "medium": 248,
+    "full": 525
    },
    "bbox": {
     "min": [
@@ -658,18 +658,18 @@
    ],
    "triangles": {
     "low": 174,
-    "medium": 468,
-    "full": 982
+    "medium": 494,
+    "full": 1056
    },
    "vertices": {
     "low": 91,
-    "medium": 238,
-    "full": 495
+    "medium": 251,
+    "full": 532
    },
    "bbox": {
     "min": [
      -0.022211,
-     1.123404,
+     1.123368,
      -0.032727
     ],
     "max": [
@@ -680,7 +680,7 @@
    },
    "center": [
     0,
-    1.132465,
+    1.132447,
     -0.012869
    ]
   },
@@ -692,13 +692,13 @@
    ],
    "triangles": {
     "low": 171,
-    "medium": 461,
-    "full": 964
+    "medium": 487,
+    "full": 1038
    },
    "vertices": {
     "low": 88,
-    "medium": 233,
-    "full": 485
+    "medium": 246,
+    "full": 522
    },
    "bbox": {
     "min": [
@@ -726,13 +726,13 @@
    ],
    "triangles": {
     "low": 172,
-    "medium": 460,
-    "full": 964
+    "medium": 486,
+    "full": 1036
    },
    "vertices": {
     "low": 90,
-    "medium": 234,
-    "full": 486
+    "medium": 247,
+    "full": 522
    },
    "bbox": {
     "min": [
@@ -760,13 +760,13 @@
    ],
    "triangles": {
     "low": 176,
-    "medium": 474,
-    "full": 994
+    "medium": 502,
+    "full": 1070
    },
    "vertices": {
     "low": 92,
-    "medium": 241,
-    "full": 501
+    "medium": 255,
+    "full": 539
    },
    "bbox": {
     "min": [
@@ -793,14 +793,14 @@
     "Nucleus pulposus L4-L5"
    ],
    "triangles": {
-    "low": 190,
-    "medium": 512,
-    "full": 1074
+    "low": 192,
+    "medium": 542,
+    "full": 1156
    },
    "vertices": {
-    "low": 99,
-    "medium": 260,
-    "full": 541
+    "low": 100,
+    "medium": 275,
+    "full": 582
    },
    "bbox": {
     "min": [
@@ -811,13 +811,13 @@
     "max": [
      0.025352,
      1.006148,
-     0.014123
+     0.014167
     ]
    },
    "center": [
     0,
     0.996342,
-    -0.005194
+    -0.005172
    ]
   },
   {
@@ -827,14 +827,14 @@
     "Nucleus pulposus L5-S1"
    ],
    "triangles": {
-    "low": 206,
-    "medium": 554,
-    "full": 1162
+    "low": 208,
+    "medium": 586,
+    "full": 1250
    },
    "vertices": {
-    "low": 107,
-    "medium": 281,
-    "full": 585
+    "low": 108,
+    "medium": 297,
+    "full": 629
    },
    "bbox": {
     "min": [
@@ -860,14 +860,14 @@
     "Anterior longitudinal ligament"
    ],
    "triangles": {
-    "low": 754,
-    "medium": 2020,
-    "full": 4228
+    "low": 756,
+    "medium": 2134,
+    "full": 4548
    },
    "vertices": {
-    "low": 379,
-    "medium": 1012,
-    "full": 2116
+    "low": 380,
+    "medium": 1069,
+    "full": 2276
    },
    "bbox": {
     "min": [
@@ -878,13 +878,13 @@
     "max": [
      0.019536,
      1.5406,
-     0.020076
+     0.020086
     ]
    },
    "center": [
     0,
     1.23486,
-    -0.012508
+    -0.012503
    ]
   },
   {
@@ -893,14 +893,14 @@
     "Posterior longitudinal ligament"
    ],
    "triangles": {
-    "low": 500,
-    "medium": 1344,
-    "full": 2814
+    "low": 502,
+    "medium": 1420,
+    "full": 3028
    },
    "vertices": {
-    "low": 252,
-    "medium": 674,
-    "full": 1409
+    "low": 253,
+    "medium": 712,
+    "full": 1516
    },
    "bbox": {
     "min": [
@@ -927,19 +927,19 @@
    ],
    "triangles": {
     "low": 504,
-    "medium": 1348,
-    "full": 2822
+    "medium": 1424,
+    "full": 3036
    },
    "vertices": {
     "low": 254,
-    "medium": 676,
-    "full": 1413
+    "medium": 714,
+    "full": 1520
    },
    "bbox": {
     "min": [
      -0.013309,
      0.979899,
-     -0.082086
+     -0.082097
     ],
     "max": [
      0.012827,
@@ -950,7 +950,7 @@
    "center": [
     -0.000241,
     1.258783,
-    -0.053113
+    -0.053118
    ]
   },
   {
@@ -993,12 +993,12 @@
    ],
    "triangles": {
     "low": 240,
-    "medium": 642,
+    "medium": 678,
     "full": 872
    },
    "vertices": {
     "low": 120,
-    "medium": 321,
+    "medium": 339,
     "full": 436
    },
    "bbox": {
@@ -1026,12 +1026,12 @@
    ],
    "triangles": {
     "low": 144,
-    "medium": 388,
+    "medium": 410,
     "full": 648
    },
    "vertices": {
     "low": 74,
-    "medium": 196,
+    "medium": 207,
     "full": 326
    },
    "bbox": {
@@ -1059,29 +1059,29 @@
    ],
    "triangles": {
     "low": 150,
-    "medium": 404,
-    "full": 846
+    "medium": 428,
+    "full": 912
    },
    "vertices": {
     "low": 77,
-    "medium": 204,
-    "full": 425
+    "medium": 216,
+    "full": 458
    },
    "bbox": {
     "min": [
      -0.051719,
-     0.97398,
+     0.974015,
      -0.08705
     ],
     "max": [
-     -0.017299,
-     1.539043,
+     -0.017357,
+     1.538999,
      -0.010045
     ]
    },
    "center": [
-    -0.034509,
-    1.256512,
+    -0.034538,
+    1.256507,
     -0.048547
    ]
   },
@@ -1092,29 +1092,29 @@
    ],
    "triangles": {
     "low": 150,
-    "medium": 404,
-    "full": 846
+    "medium": 428,
+    "full": 912
    },
    "vertices": {
     "low": 77,
-    "medium": 204,
-    "full": 425
+    "medium": 216,
+    "full": 458
    },
    "bbox": {
     "min": [
-     0.017297,
-     0.97402,
+     0.017388,
+     0.974015,
      -0.087052
     ],
     "max": [
      0.051719,
-     1.539043,
+     1.538999,
      -0.010045
     ]
    },
    "center": [
-    0.034508,
-    1.256532,
+    0.034553,
+    1.256507,
     -0.048548
    ]
   },
@@ -1125,13 +1125,13 @@
    ],
    "triangles": {
     "low": 60,
-    "medium": 122,
-    "full": 256
+    "medium": 128,
+    "full": 274
    },
    "vertices": {
     "low": 32,
-    "medium": 63,
-    "full": 130
+    "medium": 66,
+    "full": 139
    },
    "bbox": {
     "min": [
@@ -1257,13 +1257,13 @@
    ],
    "triangles": {
     "low": 128,
-    "medium": 342,
-    "full": 718
+    "medium": 362,
+    "full": 772
    },
    "vertices": {
     "low": 66,
-    "medium": 173,
-    "full": 361
+    "medium": 183,
+    "full": 388
    },
    "bbox": {
     "min": [
@@ -1290,30 +1290,30 @@
    ],
    "triangles": {
     "low": 60,
-    "medium": 148,
-    "full": 310
+    "medium": 156,
+    "full": 334
    },
    "vertices": {
     "low": 32,
-    "medium": 76,
-    "full": 157
+    "medium": 80,
+    "full": 169
    },
    "bbox": {
     "min": [
-     -0.01126,
+     -0.011261,
      1.546264,
-     -0.007808
+     -0.007816
     ],
     "max": [
-     0.011259,
+     0.011261,
      1.56088,
      -0.000003
     ]
    },
    "center": [
-    -0.000001,
+    0,
     1.553572,
-    -0.003906
+    -0.00391
    ]
   },
   {
@@ -1323,12 +1323,12 @@
    ],
    "triangles": {
     "low": 96,
-    "medium": 258,
+    "medium": 272,
     "full": 436
    },
    "vertices": {
     "low": 50,
-    "medium": 131,
+    "medium": 138,
     "full": 220
    },
    "bbox": {
@@ -1347,6 +1347,701 @@
     0,
     1.549846,
     -0.03775
+   ]
+  },
+  {
+   "id": "lig.thyrohyoid_membrane",
+   "source_objects": [
+    "Quadrangular membrane.r",
+    "Quadrangular membrane.l"
+   ],
+   "triangles": {
+    "low": 102,
+    "medium": 290,
+    "full": 620
+   },
+   "vertices": {
+    "low": 51,
+    "medium": 145,
+    "full": 310
+   },
+   "bbox": {
+    "min": [
+     -0.021132,
+     1.485658,
+     0.002974
+    ],
+    "max": [
+     0.021132,
+     1.507225,
+     0.031357
+    ]
+   },
+   "center": [
+    0,
+    1.496442,
+    0.017165
+   ]
+  },
+  {
+   "id": "lig.median_thyrohyoid",
+   "source_objects": [
+    "Median thyrohyoid ligament"
+   ],
+   "triangles": {
+    "low": 81,
+    "medium": 137,
+    "full": 293
+   },
+   "vertices": {
+    "low": 42,
+    "medium": 70,
+    "full": 148
+   },
+   "bbox": {
+    "min": [
+     -0.009185,
+     1.475582,
+     0.027729
+    ],
+    "max": [
+     0.009185,
+     1.493247,
+     0.035231
+    ]
+   },
+   "center": [
+    0,
+    1.484415,
+    0.03148
+   ]
+  },
+  {
+   "id": "lig.lateral_thyrohyoid_r",
+   "source_objects": [
+    "Lateral thyrohyoid ligament.r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.020369,
+     1.503014,
+     -0.005215
+    ],
+    "max": [
+     -0.016766,
+     1.513613,
+     -0.000736
+    ]
+   },
+   "center": [
+    -0.018567,
+    1.508313,
+    -0.002976
+   ]
+  },
+  {
+   "id": "lig.lateral_thyrohyoid_l",
+   "source_objects": [
+    "Lateral thyrohyoid ligament.l"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     0.016766,
+     1.503014,
+     -0.005215
+    ],
+    "max": [
+     0.020369,
+     1.513613,
+     -0.000736
+    ]
+   },
+   "center": [
+    0.018567,
+    1.508313,
+    -0.002976
+   ]
+  },
+  {
+   "id": "lig.conus_elasticus",
+   "source_objects": [
+    "Cricopharyngeal ligament.r",
+    "Cricopharyngeal ligament.l"
+   ],
+   "triangles": {
+    "low": 452,
+    "medium": 452,
+    "full": 452
+   },
+   "vertices": {
+    "low": 190,
+    "medium": 190,
+    "full": 190
+   },
+   "bbox": {
+    "min": [
+     -0.009453,
+     1.461573,
+     0.010466
+    ],
+    "max": [
+     0.009453,
+     1.473112,
+     0.022446
+    ]
+   },
+   "center": [
+    0,
+    1.467342,
+    0.016456
+   ]
+  },
+  {
+   "id": "lig.median_cricothyroid",
+   "source_objects": [
+    "Median cricothyroid ligament"
+   ],
+   "triangles": {
+    "low": 102,
+    "medium": 170,
+    "full": 272
+   },
+   "vertices": {
+    "low": 48,
+    "medium": 82,
+    "full": 133
+   },
+   "bbox": {
+    "min": [
+     -0.002624,
+     1.461295,
+     0.018937
+    ],
+    "max": [
+     0.002624,
+     1.474222,
+     0.026754
+    ]
+   },
+   "center": [
+    0,
+    1.467758,
+    0.022845
+   ]
+  },
+  {
+   "id": "lig.thyroepiglottic",
+   "source_objects": [
+    "Thyro-epiglottic ligament (built)"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 136
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 70
+   },
+   "bbox": {
+    "min": [
+     -0.002244,
+     1.480087,
+     0.026177
+    ],
+    "max": [
+     0.0022,
+     1.481328,
+     0.029417
+    ]
+   },
+   "center": [
+    -0.000022,
+    1.480708,
+    0.027797
+   ]
+  },
+  {
+   "id": "lig.hyoepiglottic",
+   "source_objects": [
+    "Hyo-epiglottic ligament (built)"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 166
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 85
+   },
+   "bbox": {
+    "min": [
+     -0.00547,
+     1.495366,
+     0.023785
+    ],
+    "max": [
+     0.00547,
+     1.501456,
+     0.033666
+    ]
+   },
+   "center": [
+    0,
+    1.498411,
+    0.028725
+   ]
+  },
+  {
+   "id": "lig.cricotracheal",
+   "source_objects": [
+    "Cricotracheal ligament (built)"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 132,
+    "full": 280
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 68,
+    "full": 142
+   },
+   "bbox": {
+    "min": [
+     -0.012345,
+     1.455284,
+     0.001201
+    ],
+    "max": [
+     0.012317,
+     1.461879,
+     0.019988
+    ]
+   },
+   "center": [
+    -0.000014,
+    1.458581,
+    0.010595
+   ]
+  },
+  {
+   "id": "lig.quadrangular_membrane_r",
+   "source_objects": [
+    "Quadrangular membrane (built).r"
+   ],
+   "triangles": {
+    "low": 58,
+    "medium": 154,
+    "full": 330
+   },
+   "vertices": {
+    "low": 31,
+    "medium": 79,
+    "full": 167
+   },
+   "bbox": {
+    "min": [
+     -0.007813,
+     1.476208,
+     0.004217
+    ],
+    "max": [
+     -0.002688,
+     1.494271,
+     0.029757
+    ]
+   },
+   "center": [
+    -0.00525,
+    1.485239,
+    0.016987
+   ]
+  },
+  {
+   "id": "lig.quadrangular_membrane_l",
+   "source_objects": [
+    "Quadrangular membrane (built).l"
+   ],
+   "triangles": {
+    "low": 58,
+    "medium": 154,
+    "full": 330
+   },
+   "vertices": {
+    "low": 31,
+    "medium": 79,
+    "full": 167
+   },
+   "bbox": {
+    "min": [
+     0.002688,
+     1.476208,
+     0.004217
+    ],
+    "max": [
+     0.007813,
+     1.494271,
+     0.029757
+    ]
+   },
+   "center": [
+    0.00525,
+    1.485239,
+    0.016987
+   ]
+  },
+  {
+   "id": "lig.vestibular_r",
+   "source_objects": [
+    "Vestibular ligament (built).r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.006296,
+     1.475625,
+     0.007779
+    ],
+    "max": [
+     -0.001968,
+     1.478672,
+     0.029974
+    ]
+   },
+   "center": [
+    -0.004132,
+    1.477148,
+    0.018877
+   ]
+  },
+  {
+   "id": "lig.vestibular_l",
+   "source_objects": [
+    "Vestibular ligament (built).l"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     0.001968,
+     1.475625,
+     0.007775
+    ],
+    "max": [
+     0.006296,
+     1.478672,
+     0.029974
+    ]
+   },
+   "center": [
+    0.004132,
+    1.477148,
+    0.018875
+   ]
+  },
+  {
+   "id": "lig.vocal_r",
+   "source_objects": [
+    "Vocal ligament (built).r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.003959,
+     1.472552,
+     0.010835
+    ],
+    "max": [
+     0.000024,
+     1.47594,
+     0.030278
+    ]
+   },
+   "center": [
+    -0.001968,
+    1.474246,
+    0.020556
+   ]
+  },
+  {
+   "id": "lig.vocal_l",
+   "source_objects": [
+    "Vocal ligament (built).l"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.000024,
+     1.472552,
+     0.010835
+    ],
+    "max": [
+     0.003959,
+     1.47594,
+     0.030278
+    ]
+   },
+   "center": [
+    0.001968,
+    1.474246,
+    0.020556
+   ]
+  },
+  {
+   "id": "lig.posterior_cricoarytenoid_r",
+   "source_objects": [
+    "Posterior crico-arytenoid ligament (built).r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.003657,
+     1.470374,
+     0.000856
+    ],
+    "max": [
+     -0.001403,
+     1.475294,
+     0.005231
+    ]
+   },
+   "center": [
+    -0.00253,
+    1.472834,
+    0.003043
+   ]
+  },
+  {
+   "id": "lig.posterior_cricoarytenoid_l",
+   "source_objects": [
+    "Posterior crico-arytenoid ligament (built).l"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     0.001401,
+     1.470374,
+     0.000856
+    ],
+    "max": [
+     0.003657,
+     1.475294,
+     0.005231
+    ]
+   },
+   "center": [
+    0.002529,
+    1.472834,
+    0.003043
+   ]
+  },
+  {
+   "id": "lig.cricothyroid_capsule_r",
+   "source_objects": [
+    "Cricothyroid joint capsule (built).r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.012501,
+     1.463942,
+     0.006679
+    ],
+    "max": [
+     -0.009574,
+     1.470243,
+     0.012743
+    ]
+   },
+   "center": [
+    -0.011038,
+    1.467092,
+    0.009711
+   ]
+  },
+  {
+   "id": "lig.cricothyroid_capsule_l",
+   "source_objects": [
+    "Cricothyroid joint capsule (built).l"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     0.009574,
+     1.463942,
+     0.006679
+    ],
+    "max": [
+     0.012501,
+     1.470243,
+     0.012743
+    ]
+   },
+   "center": [
+    0.011038,
+    1.467092,
+    0.009711
+   ]
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule_r",
+   "source_objects": [
+    "Crico-arytenoid joint capsule (built).r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.008257,
+     1.471986,
+     0.003225
+    ],
+    "max": [
+     -0.001775,
+     1.475735,
+     0.008383
+    ]
+   },
+   "center": [
+    -0.005016,
+    1.473861,
+    0.005804
+   ]
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule_l",
+   "source_objects": [
+    "Crico-arytenoid joint capsule (built).l"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     0.001775,
+     1.471986,
+     0.003218
+    ],
+    "max": [
+     0.008218,
+     1.475735,
+     0.008383
+    ]
+   },
+   "center": [
+    0.004997,
+    1.473861,
+    0.0058
    ]
   }
  ]
