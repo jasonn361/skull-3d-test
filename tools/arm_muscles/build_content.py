@@ -20,6 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 from data import TREE, NAMES, ATTACH, ACTIONS, SRC, SOURCES, SUBPARTS  # noqa: E402
+from supply import SRC2, SOURCES2, _N, NERVE, NERVE_SRC, _A, BLOOD, TIPS, SEARCHED  # noqa: E402
+SRC = {**SRC, **SRC2}
+SOURCES = SOURCES + SOURCES2
 
 MID, BONES, VIEW = 'upper_limb_muscles', 'upper_limb', 'arm_muscles_view'
 
@@ -67,9 +70,34 @@ for f in facts:
     f['object'].pop('key')
     f['bones'] = [b for _, _, b, fid, _ in rel_rows if fid == f['id']]  # (the bone places: card ids)
 for m, motions, en, vi, src in ACTIONS:
-    facts.append({'id': f'f.{MID}.{m}.action', 'about': 'muscle.' + m, 'kind': 'action', 'object': {'vi': NAMES[m][0], 'en': NAMES[m][2]},
+    facts.append({'id': f'f.{MID}.{m}.action', 'about': 'muscle.' + m, 'kind': 'function', 'object': {'vi': NAMES[m][0], 'en': NAMES[m][2]},
                   'text': {'vi': vi, 'en': en}, 'depth': 'core', 'status': 'cross_checked', 'sources': [{'ref': SRC[s]} for s in src],
                   'motions': motions, 'neighbours': []})
+
+# --- nerve and blood supply (tools/arm_muscles/supply.py)
+arm_ent0 = {e['id']: e for e in read(f'content/{BONES}/entities.json')['entities']}
+def mname(m):
+    k = arm_ent0.get('muscle.' + m)
+    return (k['names']['vi'], k['names']['en']) if k else (NAMES[m][0], NAMES[m][2])
+PLURAL = {'lumbricals_hand', 'palmar_interossei', 'dorsal_interossei_hand'}
+for m in HOME:
+    vi, en = mname(m)
+    ne, nv = _N[NERVE[m]]
+    be, bv = _A[BLOOD[m][0]]
+    verb = 'are' if m in PLURAL else 'is'
+    subj = {'lumbricals_hand': 'The lumbricals', 'palmar_interossei': 'The palmar interossei', 'dorsal_interossei_hand': 'The dorsal interossei'}.get(m, cap(en))
+    facts.append({'id': f'f.{MID}.{m}.nerve', 'about': 'muscle.' + m, 'kind': 'innervation', 'object': {'vi': vi, 'en': en},
+                  'text': {'vi': f'{cap(vi)} do {nv} chi phối.', 'en': f'{subj} {verb} supplied by {ne}.'}, 'depth': 'core',
+                  'status': 'cross_checked', 'sources': [{'ref': SRC[s]} for s in NERVE_SRC], 'neighbours': []})
+    facts.append({'id': f'f.{MID}.{m}.blood', 'about': 'muscle.' + m, 'kind': 'blood_supply', 'object': {'vi': vi, 'en': en},
+                  'text': {'vi': f'{cap(vi)} được cấp máu bởi {bv}.', 'en': f'{subj} {verb} supplied with blood by {be}.'}, 'depth': 'extra',
+                  'status': 'cross_checked', 'sources': [{'ref': SRC[s]} for s in BLOOD[m][1]], 'neighbours': []})
+# the arm's own checked attachment rows about these muscles become this layer's facts too (same text and sources)
+for f in arm_facts:
+    if f.get('kind') == 'attachment' and f['status'] == 'cross_checked':
+        key = next((m for m in HOME if mname(m)[1] == f['object']['en'] or NAMES[m][2] == f['object']['en']), None)
+        if key:
+            facts.append({**f, 'id': f'f.{MID}.{key}.from.{f["id"][2:]}', 'about': 'muscle.' + key, 'bones': [f['about']], 'copied_from': f['id']})
 
 # --- parts, entities, cards
 CODED = ['#C0453B', '#A8433A', '#D0644E', '#B8524A', '#9E3B33', '#C95C55', '#B34A3F', '#D17060']
@@ -91,10 +119,9 @@ for i, p in enumerate(report['parts']):
     parts.append({'id': p['id'], 'class': 'muscle', 'layer': 'muscle', 'side': 'R', 'en': cap(en), 'vi': cap(vi),
                   'color': CODED[(gi[key] * 3 + i) % len(CODED)], 'material': 'muscle', 'source_object': ', '.join(p['source_objects']),
                   'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
-    old = sorted(by_obj.get(NAMES[key][2], []), key=lambda f: (f['relation'] != 'origin', f['id']))
-    mine = [f for f in facts if f['about'] == eid]
-    rows = [f for f in mine if f['kind'] == 'action'] + [f for f in old] + [f for f in mine if f['kind'] == 'attachment']
-    rows.sort(key=lambda f: ({'action': 0, 'origin': 1, 'attachment': 2, 'insertion': 3}.get(f.get('relation', f['kind']), 4)))
+    rows = [f for f in facts if f['about'] == eid]
+    rows.sort(key=lambda f: ({'function': 0, 'origin': 1, 'attachment': 2, 'insertion': 3, 'innervation': 4, 'blood_supply': 5}
+                             .get(f.get('relation') if f['kind'] == 'attachment' else f['kind'], 6), 'copied_from' not in f))
     item = lambda f: {'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]}
     cards.append({'id': eid, 'type': 'muscle', 'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': False}, 'home': HOME[key],
                   'also': [], 'text': {'core': [item(f) for f in rows if f.get('depth') == 'core'],
@@ -144,7 +171,24 @@ sub = {}
 for m, sid, en, vi, obj in SUBPARTS:
     sub.setdefault(f'muscle.{m}_r', []).append({'id': sid, 'en': en, 'vi': vi, 'source_object': obj})
 write(C + 'subparts.json', sub)
-write(C + 'tips.json', {'version': 1, 'about': 'no memory tips for muscles yet (a tip needs a real source)', 'parts': {}})
+tparts = {}
+for tid, ms, en, vi, why_en, why_vi, src in TIPS:
+    # the English mnemonic (English page) and the same mnemonic quoted and explained in Vietnamese (Vietnamese page)
+    refs = [{'ref': SRC[s]} for s in src]
+    tip = {'id': f'{MID}.{tid}', 'subject': 'muscle.' + ms[0], 'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
+           'origin': {'type': 'circulating-en', 'label': 'International mnemonic', 'sources': refs, 'wording_copied': True},
+           'text': {'en': en}, 'why': {'en': why_en}, 'refers_to': ['muscle.' + m for m in ms],
+           'checked': {'vi_reader': None, 'status': 'checked'}}
+    tip_vi = {'id': f'{MID}.{tid}.vi', 'subject': 'muscle.' + ms[0], 'kind': 'rule', 'rating': 'clean', 'langs': ['vi'],
+              'origin': {'type': 'adapted-vi', 'label': 'Mẹo nhớ', 'adapted_from': tip['id'], 'sources': refs, 'wording_copied': False},
+              'text': {'vi': vi}, 'why': {'vi': why_vi}, 'refers_to': ['muscle.' + m for m in ms],
+              'checked': {'vi_reader': None, 'status': 'checked'}}
+    for m in ms:
+        mv, me = mname(m)
+        tparts.setdefault('muscle.' + m, {'names': {'vi': mv, 'vi_alt': [], 'en': me}, 'no_rule_line': False, 'tips': []})['tips'] += [tip, tip_vi]
+write(C + 'tips.json', {'version': 1, 'about': 'Real memory tips only: each a mnemonic found on two sources (tools/arm_muscles/supply.py). '
+                        '"checked" lists, for the muscles with no real tip, the sources searched.',
+                        'parts': tparts, 'checked': {'muscle.' + m: SEARCHED for m in order if 'muscle.' + m not in tparts}})
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')) or not read(C + 'questions.json').get('questions'):
     write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Arm muscles the upper limb data does not name (tools/arm_muscles).', 'entities': entities})

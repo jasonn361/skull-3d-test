@@ -1,7 +1,8 @@
 # Arm muscles (right upper limb, 44 muscles)
 
 Member region `upper_limb_muscles` (layer_of `upper_limb`) and the view `arm_muscles_view` ("Chi trên + cơ").
-Data with sources: `data.py` (names, còn gọi, textbook groups, attachments, actions, heads).
+Data with sources: `data.py` (names, còn gọi, textbook groups, attachments, actions, heads) and `supply.py` (nerve,
+blood supply, memory tips: SITS, PAD-DAB, LOAF; the other muscles list the sources searched).
 
 Rebuild, in this order (each step is idempotent):
 

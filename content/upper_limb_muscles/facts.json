@@ -86,6 +86,34 @@
    ]
   },
   {
+   "id": "f.upper_limb_muscles.subclavius.insertion.2",
+   "about": "muscle.subclavius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "text": {
+    "vi": "Cơ dưới đòn bám tận vào rãnh cơ dưới đòn ở mặt dưới 1/3 giữa xương đòn.",
+    "en": "Subclavius inserts in the subclavian groove on the underside of the middle third of the clavicle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "clavicle.subclavian_groove"
+   ]
+  },
+  {
    "id": "f.upper_limb_muscles.serratus_anterior.origin.1",
    "about": "muscle.serratus_anterior",
    "kind": "attachment",
@@ -1415,7 +1443,7 @@
   {
    "id": "f.upper_limb_muscles.pectoralis_major.action",
    "about": "muscle.pectoralis_major",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ ngực lớn",
     "en": "pectoralis major"
@@ -1443,7 +1471,7 @@
   {
    "id": "f.upper_limb_muscles.pectoralis_minor.action",
    "about": "muscle.pectoralis_minor",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ ngực bé",
     "en": "pectoralis minor"
@@ -1471,7 +1499,7 @@
   {
    "id": "f.upper_limb_muscles.subclavius.action",
    "about": "muscle.subclavius",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ dưới đòn",
     "en": "subclavius"
@@ -1498,7 +1526,7 @@
   {
    "id": "f.upper_limb_muscles.serratus_anterior.action",
    "about": "muscle.serratus_anterior",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ răng trước",
     "en": "serratus anterior"
@@ -1526,7 +1554,7 @@
   {
    "id": "f.upper_limb_muscles.deltoid.action",
    "about": "muscle.deltoid",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ delta",
     "en": "deltoid"
@@ -1553,7 +1581,7 @@
   {
    "id": "f.upper_limb_muscles.supraspinatus.action",
    "about": "muscle.supraspinatus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ trên gai",
     "en": "supraspinatus"
@@ -1580,7 +1608,7 @@
   {
    "id": "f.upper_limb_muscles.infraspinatus.action",
    "about": "muscle.infraspinatus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ dưới gai",
     "en": "infraspinatus"
@@ -1607,7 +1635,7 @@
   {
    "id": "f.upper_limb_muscles.teres_minor.action",
    "about": "muscle.teres_minor",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ tròn bé",
     "en": "teres minor"
@@ -1634,7 +1662,7 @@
   {
    "id": "f.upper_limb_muscles.teres_major.action",
    "about": "muscle.teres_major",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ tròn lớn",
     "en": "teres major"
@@ -1662,7 +1690,7 @@
   {
    "id": "f.upper_limb_muscles.subscapularis.action",
    "about": "muscle.subscapularis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ dưới vai",
     "en": "subscapularis"
@@ -1689,7 +1717,7 @@
   {
    "id": "f.upper_limb_muscles.biceps_brachii.action",
    "about": "muscle.biceps_brachii",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ nhị đầu cánh tay",
     "en": "biceps brachii"
@@ -1717,7 +1745,7 @@
   {
    "id": "f.upper_limb_muscles.coracobrachialis.action",
    "about": "muscle.coracobrachialis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ quạ cánh tay",
     "en": "coracobrachialis"
@@ -1745,7 +1773,7 @@
   {
    "id": "f.upper_limb_muscles.brachialis.action",
    "about": "muscle.brachialis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ cánh tay",
     "en": "brachialis"
@@ -1772,7 +1800,7 @@
   {
    "id": "f.upper_limb_muscles.triceps_brachii.action",
    "about": "muscle.triceps_brachii",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ tam đầu cánh tay",
     "en": "triceps brachii"
@@ -1799,7 +1827,7 @@
   {
    "id": "f.upper_limb_muscles.anconeus.action",
    "about": "muscle.anconeus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ khuỷu",
     "en": "anconeus"
@@ -1826,7 +1854,7 @@
   {
    "id": "f.upper_limb_muscles.pronator_teres.action",
    "about": "muscle.pronator_teres",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ sấp tròn",
     "en": "pronator teres"
@@ -1853,7 +1881,7 @@
   {
    "id": "f.upper_limb_muscles.flexor_carpi_radialis.action",
    "about": "muscle.flexor_carpi_radialis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gấp cổ tay quay",
     "en": "flexor carpi radialis"
@@ -1881,7 +1909,7 @@
   {
    "id": "f.upper_limb_muscles.palmaris_longus.action",
    "about": "muscle.palmaris_longus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gan tay dài",
     "en": "palmaris longus"
@@ -1908,7 +1936,7 @@
   {
    "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.action",
    "about": "muscle.flexor_carpi_ulnaris",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gấp cổ tay trụ",
     "en": "flexor carpi ulnaris"
@@ -1936,7 +1964,7 @@
   {
    "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.action",
    "about": "muscle.flexor_digitorum_superficialis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gấp các ngón nông",
     "en": "flexor digitorum superficialis"
@@ -1970,7 +1998,7 @@
   {
    "id": "f.upper_limb_muscles.flexor_digitorum_profundus.action",
    "about": "muscle.flexor_digitorum_profundus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gấp các ngón sâu",
     "en": "flexor digitorum profundus"
@@ -1997,7 +2025,7 @@
   {
    "id": "f.upper_limb_muscles.flexor_pollicis_longus.action",
    "about": "muscle.flexor_pollicis_longus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gấp ngón cái dài",
     "en": "flexor pollicis longus"
@@ -2024,7 +2052,7 @@
   {
    "id": "f.upper_limb_muscles.pronator_quadratus.action",
    "about": "muscle.pronator_quadratus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ sấp vuông",
     "en": "pronator quadratus"
@@ -2051,7 +2079,7 @@
   {
    "id": "f.upper_limb_muscles.brachioradialis.action",
    "about": "muscle.brachioradialis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ cánh tay quay",
     "en": "brachioradialis"
@@ -2078,7 +2106,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_carpi_radialis_longus.action",
    "about": "muscle.extensor_carpi_radialis_longus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi cổ tay quay dài",
     "en": "extensor carpi radialis longus"
@@ -2106,7 +2134,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.action",
    "about": "muscle.extensor_carpi_radialis_brevis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi cổ tay quay ngắn",
     "en": "extensor carpi radialis brevis"
@@ -2134,7 +2162,7 @@
   {
    "id": "f.upper_limb_muscles.supinator.action",
    "about": "muscle.supinator",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ ngửa",
     "en": "supinator"
@@ -2161,7 +2189,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_digitorum.action",
    "about": "muscle.extensor_digitorum",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi các ngón",
     "en": "extensor digitorum"
@@ -2188,7 +2216,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_digiti_minimi.action",
    "about": "muscle.extensor_digiti_minimi",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi ngón út",
     "en": "extensor digiti minimi"
@@ -2217,7 +2245,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.action",
    "about": "muscle.extensor_carpi_ulnaris",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi cổ tay trụ",
     "en": "extensor carpi ulnaris"
@@ -2245,7 +2273,7 @@
   {
    "id": "f.upper_limb_muscles.abductor_pollicis_longus.action",
    "about": "muscle.abductor_pollicis_longus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ dạng ngón cái dài",
     "en": "abductor pollicis longus"
@@ -2272,7 +2300,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_pollicis_brevis.action",
    "about": "muscle.extensor_pollicis_brevis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi ngón cái ngắn",
     "en": "extensor pollicis brevis"
@@ -2299,7 +2327,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_pollicis_longus.action",
    "about": "muscle.extensor_pollicis_longus",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi ngón cái dài",
     "en": "extensor pollicis longus"
@@ -2326,7 +2354,7 @@
   {
    "id": "f.upper_limb_muscles.extensor_indicis.action",
    "about": "muscle.extensor_indicis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ duỗi ngón trỏ",
     "en": "extensor indicis"
@@ -2355,7 +2383,7 @@
   {
    "id": "f.upper_limb_muscles.abductor_pollicis_brevis.action",
    "about": "muscle.abductor_pollicis_brevis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ dạng ngón cái ngắn",
     "en": "abductor pollicis brevis"
@@ -2382,7 +2410,7 @@
   {
    "id": "f.upper_limb_muscles.flexor_pollicis_brevis.action",
    "about": "muscle.flexor_pollicis_brevis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gấp ngón cái ngắn",
     "en": "flexor pollicis brevis"
@@ -2409,7 +2437,7 @@
   {
    "id": "f.upper_limb_muscles.opponens_pollicis.action",
    "about": "muscle.opponens_pollicis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ đối ngón cái",
     "en": "opponens pollicis"
@@ -2436,7 +2464,7 @@
   {
    "id": "f.upper_limb_muscles.adductor_pollicis.action",
    "about": "muscle.adductor_pollicis",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ khép ngón cái",
     "en": "adductor pollicis"
@@ -2463,7 +2491,7 @@
   {
    "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.action",
    "about": "muscle.abductor_digiti_minimi_hand",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ dạng ngón út",
     "en": "abductor digiti minimi of the hand"
@@ -2490,7 +2518,7 @@
   {
    "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.action",
    "about": "muscle.flexor_digiti_minimi_brevis_hand",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ gấp ngón út ngắn",
     "en": "flexor digiti minimi brevis of the hand"
@@ -2517,7 +2545,7 @@
   {
    "id": "f.upper_limb_muscles.opponens_digiti_minimi.action",
    "about": "muscle.opponens_digiti_minimi",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "cơ đối ngón út",
     "en": "opponens digiti minimi"
@@ -2544,7 +2572,7 @@
   {
    "id": "f.upper_limb_muscles.lumbricals_hand.action",
    "about": "muscle.lumbricals_hand",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "các cơ giun",
     "en": "lumbricals of the hand"
@@ -2574,7 +2602,7 @@
   {
    "id": "f.upper_limb_muscles.palmar_interossei.action",
    "about": "muscle.palmar_interossei",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "các cơ gian cốt gan tay",
     "en": "palmar interossei"
@@ -2603,7 +2631,7 @@
   {
    "id": "f.upper_limb_muscles.dorsal_interossei_hand.action",
    "about": "muscle.dorsal_interossei_hand",
-   "kind": "action",
+   "kind": "function",
    "object": {
     "vi": "các cơ gian cốt mu tay",
     "en": "dorsal interossei of the hand"
@@ -2628,6 +2656,3611 @@
     "mcp_4_abduction"
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_major.nerve",
+   "about": "muscle.pectoralis_major",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "text": {
+    "vi": "Cơ ngực lớn do thần kinh ngực ngoài và thần kinh ngực trong chi phối.",
+    "en": "Pectoralis major is supplied by the lateral and medial pectoral nerves."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_major.blood",
+   "about": "muscle.pectoralis_major",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "text": {
+    "vi": "Cơ ngực lớn được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
+    "en": "Pectoralis major is supplied with blood by the pectoral branch of the thoracoacromial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_minor.nerve",
+   "about": "muscle.pectoralis_minor",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "text": {
+    "vi": "Cơ ngực bé do thần kinh ngực trong chi phối.",
+    "en": "Pectoralis minor is supplied by the medial pectoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_minor.blood",
+   "about": "muscle.pectoralis_minor",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "text": {
+    "vi": "Cơ ngực bé được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
+    "en": "Pectoralis minor is supplied with blood by the pectoral branch of the thoracoacromial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.subclavius.nerve",
+   "about": "muscle.subclavius",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "text": {
+    "vi": "Cơ dưới đòn do thần kinh dưới đòn chi phối.",
+    "en": "Subclavius is supplied by the nerve to subclavius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.subclavius.blood",
+   "about": "muscle.subclavius",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "text": {
+    "vi": "Cơ dưới đòn được cấp máu bởi nhánh đòn của động mạch cùng vai – ngực.",
+    "en": "Subclavius is supplied with blood by the clavicular branch of the thoracoacromial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.serratus_anterior.nerve",
+   "about": "muscle.serratus_anterior",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "text": {
+    "vi": "Cơ răng trước do thần kinh ngực dài chi phối.",
+    "en": "Serratus anterior is supplied by the long thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.serratus_anterior.blood",
+   "about": "muscle.serratus_anterior",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "text": {
+    "vi": "Cơ răng trước được cấp máu bởi động mạch ngực ngoài.",
+    "en": "Serratus anterior is supplied with blood by the lateral thoracic artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.deltoid.nerve",
+   "about": "muscle.deltoid",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Cơ delta do thần kinh nách chi phối.",
+    "en": "Deltoid is supplied by the axillary nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.deltoid.blood",
+   "about": "muscle.deltoid",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Cơ delta được cấp máu bởi động mạch mũ cánh tay sau.",
+    "en": "Deltoid is supplied with blood by the posterior circumflex humeral artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.supraspinatus.nerve",
+   "about": "muscle.supraspinatus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ trên gai",
+    "en": "supraspinatus"
+   },
+   "text": {
+    "vi": "Cơ trên gai do thần kinh trên vai chi phối.",
+    "en": "Supraspinatus is supplied by the suprascapular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.supraspinatus.blood",
+   "about": "muscle.supraspinatus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ trên gai",
+    "en": "supraspinatus"
+   },
+   "text": {
+    "vi": "Cơ trên gai được cấp máu bởi động mạch trên vai.",
+    "en": "Supraspinatus is supplied with blood by the suprascapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.infraspinatus.nerve",
+   "about": "muscle.infraspinatus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ dưới gai",
+    "en": "infraspinatus"
+   },
+   "text": {
+    "vi": "Cơ dưới gai do thần kinh trên vai chi phối.",
+    "en": "Infraspinatus is supplied by the suprascapular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.infraspinatus.blood",
+   "about": "muscle.infraspinatus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ dưới gai",
+    "en": "infraspinatus"
+   },
+   "text": {
+    "vi": "Cơ dưới gai được cấp máu bởi động mạch trên vai.",
+    "en": "Infraspinatus is supplied with blood by the suprascapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_minor.nerve",
+   "about": "muscle.teres_minor",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "text": {
+    "vi": "Cơ tròn bé do thần kinh nách chi phối.",
+    "en": "Teres minor is supplied by the axillary nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_minor.blood",
+   "about": "muscle.teres_minor",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "text": {
+    "vi": "Cơ tròn bé được cấp máu bởi động mạch mũ vai.",
+    "en": "Teres minor is supplied with blood by the circumflex scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_major.nerve",
+   "about": "muscle.teres_major",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "text": {
+    "vi": "Cơ tròn lớn do thần kinh dưới vai dưới chi phối.",
+    "en": "Teres major is supplied by the lower subscapular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_major.blood",
+   "about": "muscle.teres_major",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "text": {
+    "vi": "Cơ tròn lớn được cấp máu bởi động mạch mũ vai.",
+    "en": "Teres major is supplied with blood by the circumflex scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.subscapularis.nerve",
+   "about": "muscle.subscapularis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "text": {
+    "vi": "Cơ dưới vai do thần kinh dưới vai trên và thần kinh dưới vai dưới chi phối.",
+    "en": "Subscapularis is supplied by the upper and lower subscapular nerves."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.subscapularis.blood",
+   "about": "muscle.subscapularis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "text": {
+    "vi": "Cơ dưới vai được cấp máu bởi động mạch dưới vai.",
+    "en": "Subscapularis is supplied with blood by the subscapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.biceps_brachii.nerve",
+   "about": "muscle.biceps_brachii",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Cơ nhị đầu cánh tay do thần kinh cơ bì chi phối.",
+    "en": "Biceps brachii is supplied by the musculocutaneous nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.biceps_brachii.blood",
+   "about": "muscle.biceps_brachii",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Cơ nhị đầu cánh tay được cấp máu bởi động mạch cánh tay.",
+    "en": "Biceps brachii is supplied with blood by the brachial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.coracobrachialis.nerve",
+   "about": "muscle.coracobrachialis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "text": {
+    "vi": "Cơ quạ cánh tay do thần kinh cơ bì chi phối.",
+    "en": "Coracobrachialis is supplied by the musculocutaneous nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.coracobrachialis.blood",
+   "about": "muscle.coracobrachialis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "text": {
+    "vi": "Cơ quạ cánh tay được cấp máu bởi động mạch cánh tay.",
+    "en": "Coracobrachialis is supplied with blood by the brachial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.brachialis.nerve",
+   "about": "muscle.brachialis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay do thần kinh cơ bì chi phối.",
+    "en": "Brachialis is supplied by the musculocutaneous nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.brachialis.blood",
+   "about": "muscle.brachialis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay được cấp máu bởi động mạch quặt ngược quay.",
+    "en": "Brachialis is supplied with blood by the radial recurrent artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.triceps_brachii.nerve",
+   "about": "muscle.triceps_brachii",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Cơ tam đầu cánh tay do thần kinh quay chi phối.",
+    "en": "Triceps brachii is supplied by the radial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.triceps_brachii.blood",
+   "about": "muscle.triceps_brachii",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Cơ tam đầu cánh tay được cấp máu bởi động mạch cánh tay sâu.",
+    "en": "Triceps brachii is supplied with blood by the deep artery of the arm."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_teres.nerve",
+   "about": "muscle.pronator_teres",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "text": {
+    "vi": "Cơ sấp tròn do thần kinh giữa chi phối.",
+    "en": "Pronator teres is supplied by the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_teres.blood",
+   "about": "muscle.pronator_teres",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "text": {
+    "vi": "Cơ sấp tròn được cấp máu bởi động mạch trụ.",
+    "en": "Pronator teres is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_radialis.nerve",
+   "about": "muscle.flexor_carpi_radialis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay quay do thần kinh giữa chi phối.",
+    "en": "Flexor carpi radialis is supplied by the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_radialis.blood",
+   "about": "muscle.flexor_carpi_radialis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay quay được cấp máu bởi các nhánh của động mạch trụ và động mạch quay.",
+    "en": "Flexor carpi radialis is supplied with blood by branches of the ulnar and radial arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "kh-flexor-carpi-radialis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_longus.nerve",
+   "about": "muscle.palmaris_longus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "text": {
+    "vi": "Cơ gan tay dài do thần kinh giữa chi phối.",
+    "en": "Palmaris longus is supplied by the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_longus.blood",
+   "about": "muscle.palmaris_longus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "text": {
+    "vi": "Cơ gan tay dài được cấp máu bởi động mạch trụ.",
+    "en": "Palmaris longus is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.nerve",
+   "about": "muscle.flexor_carpi_ulnaris",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay trụ do thần kinh trụ chi phối.",
+    "en": "Flexor carpi ulnaris is supplied by the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.blood",
+   "about": "muscle.flexor_carpi_ulnaris",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay trụ được cấp máu bởi động mạch trụ.",
+    "en": "Flexor carpi ulnaris is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.nerve",
+   "about": "muscle.flexor_digitorum_superficialis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón nông do thần kinh giữa chi phối.",
+    "en": "Flexor digitorum superficialis is supplied by the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.blood",
+   "about": "muscle.flexor_digitorum_superficialis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón nông được cấp máu bởi động mạch trụ.",
+    "en": "Flexor digitorum superficialis is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_profundus.nerve",
+   "about": "muscle.flexor_digitorum_profundus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón sâu do thần kinh giữa (nhánh gian cốt trước, nửa ngoài) và thần kinh trụ (nửa trong) chi phối.",
+    "en": "Flexor digitorum profundus is supplied by the median nerve (anterior interosseous branch, lateral half) and the ulnar nerve (medial half)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_profundus.blood",
+   "about": "muscle.flexor_digitorum_profundus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón sâu được cấp máu bởi động mạch gian cốt trước.",
+    "en": "Flexor digitorum profundus is supplied with blood by the anterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_longus.nerve",
+   "about": "muscle.flexor_pollicis_longus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái dài do nhánh gian cốt trước của thần kinh giữa chi phối.",
+    "en": "Flexor pollicis longus is supplied by the anterior interosseous branch of the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_longus.blood",
+   "about": "muscle.flexor_pollicis_longus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái dài được cấp máu bởi động mạch gian cốt trước.",
+    "en": "Flexor pollicis longus is supplied with blood by the anterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_quadratus.nerve",
+   "about": "muscle.pronator_quadratus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "text": {
+    "vi": "Cơ sấp vuông do nhánh gian cốt trước của thần kinh giữa chi phối.",
+    "en": "Pronator quadratus is supplied by the anterior interosseous branch of the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_quadratus.blood",
+   "about": "muscle.pronator_quadratus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "text": {
+    "vi": "Cơ sấp vuông được cấp máu bởi động mạch gian cốt trước.",
+    "en": "Pronator quadratus is supplied with blood by the anterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.brachioradialis.nerve",
+   "about": "muscle.brachioradialis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay quay do thần kinh quay chi phối.",
+    "en": "Brachioradialis is supplied by the radial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.brachioradialis.blood",
+   "about": "muscle.brachioradialis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay quay được cấp máu bởi động mạch quặt ngược quay.",
+    "en": "Brachioradialis is supplied with blood by the radial recurrent artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_longus.nerve",
+   "about": "muscle.extensor_carpi_radialis_longus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay dài do thần kinh quay chi phối.",
+    "en": "Extensor carpi radialis longus is supplied by the radial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_longus.blood",
+   "about": "muscle.extensor_carpi_radialis_longus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay dài được cấp máu bởi động mạch quay.",
+    "en": "Extensor carpi radialis longus is supplied with blood by the radial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.nerve",
+   "about": "muscle.extensor_carpi_radialis_brevis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay ngắn do thần kinh quay chi phối.",
+    "en": "Extensor carpi radialis brevis is supplied by the radial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.blood",
+   "about": "muscle.extensor_carpi_radialis_brevis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay ngắn được cấp máu bởi động mạch quay.",
+    "en": "Extensor carpi radialis brevis is supplied with blood by the radial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.supinator.nerve",
+   "about": "muscle.supinator",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "text": {
+    "vi": "Cơ ngửa do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Supinator is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.supinator.blood",
+   "about": "muscle.supinator",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "text": {
+    "vi": "Cơ ngửa được cấp máu bởi động mạch quặt ngược quay và động mạch quặt ngược gian cốt.",
+    "en": "Supinator is supplied with blood by the radial recurrent and recurrent interosseous arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "kh-supinator-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digitorum.nerve",
+   "about": "muscle.extensor_digitorum",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "text": {
+    "vi": "Cơ duỗi các ngón do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Extensor digitorum is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digitorum.blood",
+   "about": "muscle.extensor_digitorum",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "text": {
+    "vi": "Cơ duỗi các ngón được cấp máu bởi động mạch gian cốt sau.",
+    "en": "Extensor digitorum is supplied with blood by the posterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digiti_minimi.nerve",
+   "about": "muscle.extensor_digiti_minimi",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón út do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Extensor digiti minimi is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digiti_minimi.blood",
+   "about": "muscle.extensor_digiti_minimi",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón út được cấp máu bởi động mạch gian cốt sau.",
+    "en": "Extensor digiti minimi is supplied with blood by the posterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-extensor-digiti-minimi-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.nerve",
+   "about": "muscle.extensor_carpi_ulnaris",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay trụ do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Extensor carpi ulnaris is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.blood",
+   "about": "muscle.extensor_carpi_ulnaris",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay trụ được cấp máu bởi động mạch trụ.",
+    "en": "Extensor carpi ulnaris is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.anconeus.nerve",
+   "about": "muscle.anconeus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "text": {
+    "vi": "Cơ khuỷu do thần kinh quay chi phối.",
+    "en": "Anconeus is supplied by the radial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.anconeus.blood",
+   "about": "muscle.anconeus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "text": {
+    "vi": "Cơ khuỷu được cấp máu bởi động mạch quặt ngược gian cốt.",
+    "en": "Anconeus is supplied with blood by the recurrent interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_longus.nerve",
+   "about": "muscle.abductor_pollicis_longus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái dài do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Abductor pollicis longus is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_longus.blood",
+   "about": "muscle.abductor_pollicis_longus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái dài được cấp máu bởi động mạch gian cốt sau.",
+    "en": "Abductor pollicis longus is supplied with blood by the posterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_brevis.nerve",
+   "about": "muscle.extensor_pollicis_brevis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái ngắn do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Extensor pollicis brevis is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_brevis.blood",
+   "about": "muscle.extensor_pollicis_brevis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái ngắn được cấp máu bởi động mạch gian cốt sau.",
+    "en": "Extensor pollicis brevis is supplied with blood by the posterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_longus.nerve",
+   "about": "muscle.extensor_pollicis_longus",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái dài do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Extensor pollicis longus is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_longus.blood",
+   "about": "muscle.extensor_pollicis_longus",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái dài được cấp máu bởi động mạch gian cốt sau.",
+    "en": "Extensor pollicis longus is supplied with blood by the posterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_indicis.nerve",
+   "about": "muscle.extensor_indicis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón trỏ do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+    "en": "Extensor indicis is supplied by the deep branch of the radial nerve (posterior interosseous nerve)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_indicis.blood",
+   "about": "muscle.extensor_indicis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón trỏ được cấp máu bởi động mạch gian cốt sau.",
+    "en": "Extensor indicis is supplied with blood by the posterior interosseous artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "kh-extensor-indicis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_brevis.nerve",
+   "about": "muscle.abductor_pollicis_brevis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái ngắn do nhánh quặt ngược (nhánh mô cái) của thần kinh giữa chi phối.",
+    "en": "Abductor pollicis brevis is supplied by the recurrent branch of the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_brevis.blood",
+   "about": "muscle.abductor_pollicis_brevis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái ngắn được cấp máu bởi nhánh gan tay nông của động mạch quay.",
+    "en": "Abductor pollicis brevis is supplied with blood by the superficial palmar branch of the radial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "kh-abductor-pollicis-brevis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_brevis.nerve",
+   "about": "muscle.flexor_pollicis_brevis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái ngắn do nhánh quặt ngược (nhánh mô cái) của thần kinh giữa chi phối.",
+    "en": "Flexor pollicis brevis is supplied by the recurrent branch of the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_brevis.blood",
+   "about": "muscle.flexor_pollicis_brevis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái ngắn được cấp máu bởi nhánh gan tay nông của động mạch quay.",
+    "en": "Flexor pollicis brevis is supplied with blood by the superficial palmar branch of the radial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "kh-flexor-pollicis-brevis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_pollicis.nerve",
+   "about": "muscle.opponens_pollicis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "text": {
+    "vi": "Cơ đối ngón cái do nhánh quặt ngược (nhánh mô cái) của thần kinh giữa chi phối.",
+    "en": "Opponens pollicis is supplied by the recurrent branch of the median nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_pollicis.blood",
+   "about": "muscle.opponens_pollicis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "text": {
+    "vi": "Cơ đối ngón cái được cấp máu bởi nhánh gan tay nông của động mạch quay.",
+    "en": "Opponens pollicis is supplied with blood by the superficial palmar branch of the radial artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-upper-limb-muscles"
+    },
+    {
+     "ref": "kh-opponens-pollicis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.adductor_pollicis.nerve",
+   "about": "muscle.adductor_pollicis",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "text": {
+    "vi": "Cơ khép ngón cái do nhánh sâu thần kinh trụ chi phối.",
+    "en": "Adductor pollicis is supplied by the deep branch of the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.adductor_pollicis.blood",
+   "about": "muscle.adductor_pollicis",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "text": {
+    "vi": "Cơ khép ngón cái được cấp máu bởi cung động mạch gan tay sâu.",
+    "en": "Adductor pollicis is supplied with blood by the deep palmar arch."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.nerve",
+   "about": "muscle.abductor_digiti_minimi_hand",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón út do nhánh sâu thần kinh trụ chi phối.",
+    "en": "Abductor digiti minimi of the hand is supplied by the deep branch of the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.blood",
+   "about": "muscle.abductor_digiti_minimi_hand",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón út được cấp máu bởi động mạch trụ.",
+    "en": "Abductor digiti minimi of the hand is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.nerve",
+   "about": "muscle.flexor_digiti_minimi_brevis_hand",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón út ngắn do nhánh sâu thần kinh trụ chi phối.",
+    "en": "Flexor digiti minimi brevis of the hand is supplied by the deep branch of the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.blood",
+   "about": "muscle.flexor_digiti_minimi_brevis_hand",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón út ngắn được cấp máu bởi động mạch trụ.",
+    "en": "Flexor digiti minimi brevis of the hand is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_digiti_minimi.nerve",
+   "about": "muscle.opponens_digiti_minimi",
+   "kind": "innervation",
+   "object": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ đối ngón út do nhánh sâu thần kinh trụ chi phối.",
+    "en": "Opponens digiti minimi is supplied by the deep branch of the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_digiti_minimi.blood",
+   "about": "muscle.opponens_digiti_minimi",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ đối ngón út được cấp máu bởi động mạch trụ.",
+    "en": "Opponens digiti minimi is supplied with blood by the ulnar artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.lumbricals_hand.nerve",
+   "about": "muscle.lumbricals_hand",
+   "kind": "innervation",
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "text": {
+    "vi": "Các cơ giun do thần kinh giữa (hai cơ ngoài) và nhánh sâu thần kinh trụ (hai cơ trong) chi phối.",
+    "en": "The lumbricals are supplied by the median nerve (lateral two) and the deep branch of the ulnar nerve (medial two)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.lumbricals_hand.blood",
+   "about": "muscle.lumbricals_hand",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "text": {
+    "vi": "Các cơ giun được cấp máu bởi cung động mạch gan tay nông.",
+    "en": "The lumbricals are supplied with blood by the superficial palmar arch."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_interossei.nerve",
+   "about": "muscle.palmar_interossei",
+   "kind": "innervation",
+   "object": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt gan tay do nhánh sâu thần kinh trụ chi phối.",
+    "en": "The palmar interossei are supplied by the deep branch of the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_interossei.blood",
+   "about": "muscle.palmar_interossei",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt gan tay được cấp máu bởi các động mạch gan đốt bàn tay.",
+    "en": "The palmar interossei are supplied with blood by the palmar metacarpal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.dorsal_interossei_hand.nerve",
+   "about": "muscle.dorsal_interossei_hand",
+   "kind": "innervation",
+   "object": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt mu tay do nhánh sâu thần kinh trụ chi phối.",
+    "en": "The dorsal interossei are supplied by the deep branch of the ulnar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.dorsal_interossei_hand.blood",
+   "about": "muscle.dorsal_interossei_hand",
+   "kind": "blood_supply",
+   "object": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt mu tay được cấp máu bởi các động mạch mu đốt bàn tay và gan đốt bàn tay.",
+    "en": "The dorsal interossei are supplied with blood by the dorsal and palmar metacarpal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "uams-upper-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.deltoid.from.clavicle.deltoid",
+   "about": "muscle.deltoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Cơ delta có nguyên ủy ở 1/3 ngoài bờ trước xương đòn.",
+    "en": "Deltoid arises from the front of the outer third of the clavicle."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-clavicle"
+    },
+    {
+     "ref": "tma-clavicle"
+    },
+    {
+     "ref": "kh-clavicle"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "clavicle"
+   ],
+   "copied_from": "f.clavicle.deltoid"
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major",
+   "about": "muscle.pectoralis_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "text": {
+    "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
+    "en": "Pectoralis major arises from the front of the inner third of the clavicle."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-clavicle"
+    },
+    {
+     "ref": "tma-clavicle"
+    },
+    {
+     "ref": "kh-clavicle"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "clavicle"
+   ],
+   "copied_from": "f.clavicle.pectoralis_major"
+  },
+  {
+   "id": "f.upper_limb_muscles.subclavius.from.clavicle.subclavian_groove.subclavius",
+   "about": "muscle.subclavius",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "text": {
+    "vi": "Cơ dưới đòn bám vào rãnh cơ dưới đòn.",
+    "en": "Subclavius attaches in the subclavian groove."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-clavicle"
+    },
+    {
+     "ref": "vinmec-xuong-don"
+    },
+    {
+     "ref": "wp-subclavius-muscle"
+    },
+    {
+     "ref": "kh-clavicle"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "clavicle.subclavian_groove"
+   ],
+   "copied_from": "f.clavicle.subclavian_groove.subclavius"
+  },
+  {
+   "id": "f.upper_limb_muscles.subscapularis.from.scapula.subscapular_fossa.subscapularis",
+   "about": "muscle.subscapularis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "text": {
+    "vi": "Cơ dưới vai có nguyên ủy ở hố dưới vai.",
+    "en": "Subscapularis arises from the subscapular fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.subscapular_fossa"
+   ],
+   "copied_from": "f.scapula.subscapular_fossa.subscapularis"
+  },
+  {
+   "id": "f.upper_limb_muscles.supraspinatus.from.scapula.supraspinous_fossa.supraspinatus",
+   "about": "muscle.supraspinatus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ trên gai",
+    "en": "supraspinatus"
+   },
+   "text": {
+    "vi": "Cơ trên gai có nguyên ủy ở hố trên gai.",
+    "en": "Supraspinatus arises from the supraspinous fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.supraspinous_fossa"
+   ],
+   "copied_from": "f.scapula.supraspinous_fossa.supraspinatus"
+  },
+  {
+   "id": "f.upper_limb_muscles.infraspinatus.from.scapula.infraspinous_fossa.infraspinatus",
+   "about": "muscle.infraspinatus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dưới gai",
+    "en": "infraspinatus"
+   },
+   "text": {
+    "vi": "Cơ dưới gai có nguyên ủy ở hố dưới gai.",
+    "en": "Infraspinatus arises from the infraspinous fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.infraspinous_fossa"
+   ],
+   "copied_from": "f.scapula.infraspinous_fossa.infraspinatus"
+  },
+  {
+   "id": "f.upper_limb_muscles.deltoid.from.scapula.spine.deltoid",
+   "about": "muscle.deltoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Cơ delta có nguyên ủy một phần ở gai vai.",
+    "en": "Part of deltoid arises from the spine of the scapula."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.spine"
+   ],
+   "copied_from": "f.scapula.spine.deltoid"
+  },
+  {
+   "id": "f.upper_limb_muscles.deltoid.from.scapula.acromion.deltoid",
+   "about": "muscle.deltoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Một phần cơ delta bắt nguồn từ mỏm cùng vai.",
+    "en": "Part of deltoid arises from the acromion."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-acromion"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.acromion"
+   ],
+   "copied_from": "f.scapula.acromion.deltoid"
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_minor.from.scapula.coracoid_process.pectoralis_minor",
+   "about": "muscle.pectoralis_minor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "text": {
+    "vi": "Cơ ngực bé bám tận vào mỏm quạ.",
+    "en": "Pectoralis minor inserts on the coracoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.coracoid_process"
+   ],
+   "copied_from": "f.scapula.coracoid_process.pectoralis_minor"
+  },
+  {
+   "id": "f.upper_limb_muscles.coracobrachialis.from.scapula.coracoid_process.coracobrachialis",
+   "about": "muscle.coracobrachialis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "text": {
+    "vi": "Cơ quạ cánh tay có nguyên ủy ở mỏm quạ.",
+    "en": "Coracobrachialis arises from the coracoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.coracoid_process"
+   ],
+   "copied_from": "f.scapula.coracoid_process.coracobrachialis"
+  },
+  {
+   "id": "f.upper_limb_muscles.biceps_brachii.from.scapula.coracoid_process.biceps_short",
+   "about": "muscle.biceps_brachii",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Đầu ngắn cơ nhị đầu cánh tay có nguyên ủy ở mỏm quạ.",
+    "en": "The short head of biceps brachii arises from the coracoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.coracoid_process"
+   ],
+   "copied_from": "f.scapula.coracoid_process.biceps_short"
+  },
+  {
+   "id": "f.upper_limb_muscles.biceps_brachii.from.scapula.supraglenoid_tubercle.biceps_long",
+   "about": "muscle.biceps_brachii",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Đầu dài cơ nhị đầu cánh tay có nguyên ủy ở củ trên ổ chảo.",
+    "en": "The long head of biceps brachii arises from the supraglenoid tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "wp-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.supraglenoid_tubercle"
+   ],
+   "copied_from": "f.scapula.supraglenoid_tubercle.biceps_long"
+  },
+  {
+   "id": "f.upper_limb_muscles.triceps_brachii.from.scapula.infraglenoid_tubercle.triceps_long",
+   "about": "muscle.triceps_brachii",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Đầu dài cơ tam đầu cánh tay có nguyên ủy ở củ dưới ổ chảo.",
+    "en": "The long head of triceps brachii arises from the infraglenoid tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-scapula"
+    },
+    {
+     "ref": "wp-scapula"
+    },
+    {
+     "ref": "kh-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.infraglenoid_tubercle"
+   ],
+   "copied_from": "f.scapula.infraglenoid_tubercle.triceps_long"
+  },
+  {
+   "id": "f.upper_limb_muscles.serratus_anterior.from.scapula.medial_border.serratus_anterior",
+   "about": "muscle.serratus_anterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "text": {
+    "vi": "Cơ răng trước bám tận dọc bờ trong, từ góc trên đến góc dưới.",
+    "en": "Serratus anterior inserts along the medial border, from the superior to the inferior angle."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-scapula"
+    },
+    {
+     "ref": "wp-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.medial_border"
+   ],
+   "copied_from": "f.scapula.medial_border.serratus_anterior"
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_minor.from.scapula.lateral_border.teres_minor",
+   "about": "muscle.teres_minor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "text": {
+    "vi": "Cơ tròn bé có nguyên ủy ở bờ ngoài, mặt lưng.",
+    "en": "Teres minor arises from the lateral border, on the back of the scapula."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-scapula"
+    },
+    {
+     "ref": "wp-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.lateral_border"
+   ],
+   "copied_from": "f.scapula.lateral_border.teres_minor"
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_major.from.scapula.lateral_border.teres_major",
+   "about": "muscle.teres_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "text": {
+    "vi": "Cơ tròn lớn có nguyên ủy ở phần dưới bờ ngoài.",
+    "en": "Teres major arises from the lower part of the lateral border."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-scapula"
+    },
+    {
+     "ref": "wp-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.lateral_border"
+   ],
+   "copied_from": "f.scapula.lateral_border.teres_major"
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_major.from.scapula.inferior_angle.teres_major",
+   "about": "muscle.teres_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "text": {
+    "vi": "Cơ tròn lớn có nguyên ủy ở mặt sau góc dưới.",
+    "en": "Teres major arises from the back of the inferior angle."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-scapula"
+    },
+    {
+     "ref": "wp-scapula"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "scapula.inferior_angle"
+   ],
+   "copied_from": "f.scapula.inferior_angle.teres_major"
+  },
+  {
+   "id": "f.upper_limb_muscles.supraspinatus.from.humerus.greater_tubercle.supraspinatus",
+   "about": "muscle.supraspinatus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ trên gai",
+    "en": "supraspinatus"
+   },
+   "text": {
+    "vi": "Cơ trên gai bám tận vào diện trên của củ lớn.",
+    "en": "Supraspinatus inserts on the upper facet of the greater tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-rotator-cuff"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.greater_tubercle"
+   ],
+   "copied_from": "f.humerus.greater_tubercle.supraspinatus"
+  },
+  {
+   "id": "f.upper_limb_muscles.infraspinatus.from.humerus.greater_tubercle.infraspinatus",
+   "about": "muscle.infraspinatus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dưới gai",
+    "en": "infraspinatus"
+   },
+   "text": {
+    "vi": "Cơ dưới gai bám tận vào diện giữa của củ lớn.",
+    "en": "Infraspinatus inserts on the middle facet of the greater tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-rotator-cuff"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.greater_tubercle"
+   ],
+   "copied_from": "f.humerus.greater_tubercle.infraspinatus"
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_minor.from.humerus.greater_tubercle.teres_minor",
+   "about": "muscle.teres_minor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "text": {
+    "vi": "Cơ tròn bé bám tận vào diện dưới của củ lớn.",
+    "en": "Teres minor inserts on the lower facet of the greater tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-rotator-cuff"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.greater_tubercle"
+   ],
+   "copied_from": "f.humerus.greater_tubercle.teres_minor"
+  },
+  {
+   "id": "f.upper_limb_muscles.subscapularis.from.humerus.lesser_tubercle.subscapularis",
+   "about": "muscle.subscapularis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "text": {
+    "vi": "Cơ dưới vai bám tận vào củ bé.",
+    "en": "Subscapularis inserts on the lesser tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.lesser_tubercle"
+   ],
+   "copied_from": "f.humerus.lesser_tubercle.subscapularis"
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_major.from.humerus.crest_of_greater_tubercle.pectoralis_major",
+   "about": "muscle.pectoralis_major",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "text": {
+    "vi": "Cơ ngực lớn bám tận vào mào củ lớn.",
+    "en": "Pectoralis major inserts on the crest of the greater tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.crest_of_greater_tubercle"
+   ],
+   "copied_from": "f.humerus.crest_of_greater_tubercle.pectoralis_major"
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_major.from.humerus.crest_of_lesser_tubercle.teres_major",
+   "about": "muscle.teres_major",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "text": {
+    "vi": "Cơ tròn lớn bám tận vào mào củ bé.",
+    "en": "Teres major inserts on the crest of the lesser tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.crest_of_lesser_tubercle"
+   ],
+   "copied_from": "f.humerus.crest_of_lesser_tubercle.teres_major"
+  },
+  {
+   "id": "f.upper_limb_muscles.coracobrachialis.from.humerus.body.coracobrachialis",
+   "about": "muscle.coracobrachialis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "text": {
+    "vi": "Cơ quạ cánh tay bám tận vào mặt trong, khoảng giữa thân xương cánh tay.",
+    "en": "Coracobrachialis inserts on the medial side of the shaft, about halfway down."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.body"
+   ],
+   "copied_from": "f.humerus.body.coracobrachialis"
+  },
+  {
+   "id": "f.upper_limb_muscles.brachialis.from.humerus.body.brachialis",
+   "about": "muscle.brachialis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay có nguyên ủy ở nửa dưới mặt trước thân xương cánh tay.",
+    "en": "Brachialis arises from the lower half of the front of the shaft."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.body"
+   ],
+   "copied_from": "f.humerus.body.brachialis"
+  },
+  {
+   "id": "f.upper_limb_muscles.triceps_brachii.from.humerus.body.triceps_lateral",
+   "about": "muscle.triceps_brachii",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Đầu ngoài cơ tam đầu cánh tay có nguyên ủy ở mặt sau thân, trên rãnh thần kinh quay.",
+    "en": "The lateral head of triceps brachii arises from the back of the shaft, above the radial groove."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    },
+    {
+     "ref": "kh-elbow-joint"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.body"
+   ],
+   "copied_from": "f.humerus.body.triceps_lateral"
+  },
+  {
+   "id": "f.upper_limb_muscles.triceps_brachii.from.humerus.body.triceps_medial",
+   "about": "muscle.triceps_brachii",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Đầu trong cơ tam đầu cánh tay có nguyên ủy ở mặt sau thân, dưới rãnh thần kinh quay.",
+    "en": "The medial head of triceps brachii arises from the back of the shaft, below the radial groove."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    },
+    {
+     "ref": "kh-elbow-joint"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.body"
+   ],
+   "copied_from": "f.humerus.body.triceps_medial"
+  },
+  {
+   "id": "f.upper_limb_muscles.deltoid.from.humerus.deltoid_tuberosity.deltoid",
+   "about": "muscle.deltoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Cơ delta bám tận vào lồi củ delta.",
+    "en": "Deltoid inserts on the deltoid tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "kh-humerus"
+    },
+    {
+     "ref": "wp-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.deltoid_tuberosity"
+   ],
+   "copied_from": "f.humerus.deltoid_tuberosity.deltoid"
+  },
+  {
+   "id": "f.upper_limb_muscles.brachioradialis.from.humerus.lateral_supracondylar_ridge.brachioradialis",
+   "about": "muscle.brachioradialis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay quay bắt nguồn từ mào trên lồi cầu ngoài.",
+    "en": "Brachioradialis arises from the lateral supracondylar ridge."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-humerus"
+    },
+    {
+     "ref": "tma-humerus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.lateral_supracondylar_ridge"
+   ],
+   "copied_from": "f.humerus.lateral_supracondylar_ridge.brachioradialis"
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_longus.from.humerus.lateral_supracondylar_ridge.ecrl",
+   "about": "muscle.extensor_carpi_radialis_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay dài bắt nguồn từ mào trên lồi cầu ngoài.",
+    "en": "Extensor carpi radialis longus arises from the lateral supracondylar ridge."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-humerus"
+    },
+    {
+     "ref": "tma-humerus"
+    },
+    {
+     "ref": "tma-posterior-forearm"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "humerus.lateral_supracondylar_ridge"
+   ],
+   "copied_from": "f.humerus.lateral_supracondylar_ridge.ecrl"
+  },
+  {
+   "id": "f.upper_limb_muscles.biceps_brachii.from.radius.radial_tuberosity.biceps",
+   "about": "muscle.biceps_brachii",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Gân cơ nhị đầu cánh tay bám tận vào lồi củ quay.",
+    "en": "The tendon of biceps brachii inserts on the radial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-radius"
+    },
+    {
+     "ref": "kh-radius-ulna"
+    },
+    {
+     "ref": "wp-radius"
+    },
+    {
+     "ref": "kh-biceps-brachii"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "radius.radial_tuberosity"
+   ],
+   "copied_from": "f.radius.radial_tuberosity.biceps"
+  },
+  {
+   "id": "f.upper_limb_muscles.supinator.from.radius.body.supinator",
+   "about": "muscle.supinator",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "text": {
+    "vi": "Cơ ngửa bám tận vào 1/3 trên thân xương quay.",
+    "en": "Supinator inserts on the upper third of the shaft of the radius."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-radius"
+    },
+    {
+     "ref": "vinmec-xuong-quay"
+    },
+    {
+     "ref": "kh-supinator"
+    },
+    {
+     "ref": "wp-supinator-muscle"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "radius.body"
+   ],
+   "copied_from": "f.radius.body.supinator"
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_longus.from.radius.anterior_surface.fpl",
+   "about": "muscle.flexor_pollicis_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái dài có nguyên ủy ở mặt trước xương quay.",
+    "en": "Flexor pollicis longus arises from the anterior surface of the radius."
+   },
+   "depth": "all",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-flexor-pollicis-longus"
+    },
+    {
+     "ref": "vinmec-xuong-quay"
+    },
+    {
+     "ref": "kh-flexor-pollicis-longus"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "radius.anterior_surface"
+   ],
+   "copied_from": "f.radius.anterior_surface.fpl"
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_quadratus.from.radius.anterior_surface.pronator_quadratus",
+   "about": "muscle.pronator_quadratus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "text": {
+    "vi": "Cơ sấp vuông bám vào phần dưới mặt trước xương quay.",
+    "en": "Pronator quadratus attaches to the lower part of the anterior surface of the radius."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-radius"
+    },
+    {
+     "ref": "vinmec-xuong-quay"
+    },
+    {
+     "ref": "kh-pronator-quadratus"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "radius.anterior_surface"
+   ],
+   "copied_from": "f.radius.anterior_surface.pronator_quadratus"
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_teres.from.radius.pronator_tuberosity.pronator_teres",
+   "about": "muscle.pronator_teres",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "text": {
+    "vi": "Cơ sấp tròn bám tận vào lồi củ sấp.",
+    "en": "Pronator teres inserts on the pronator tuberosity."
+   },
+   "depth": "all",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-radius"
+    },
+    {
+     "ref": "vinmec-xuong-quay"
+    },
+    {
+     "ref": "wp-radius"
+    },
+    {
+     "ref": "wp-pronator-teres-muscle"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "radius.pronator_tuberosity"
+   ],
+   "copied_from": "f.radius.pronator_tuberosity.pronator_teres"
+  },
+  {
+   "id": "f.upper_limb_muscles.triceps_brachii.from.ulna.olecranon.triceps",
+   "about": "muscle.triceps_brachii",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Cơ tam đầu cánh tay bám tận vào mỏm khuỷu.",
+    "en": "Triceps brachii inserts on the olecranon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-ulna"
+    },
+    {
+     "ref": "kh-radius-ulna"
+    },
+    {
+     "ref": "kh-triceps-brachii"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "ulna.olecranon"
+   ],
+   "copied_from": "f.ulna.olecranon.triceps"
+  },
+  {
+   "id": "f.upper_limb_muscles.brachialis.from.ulna.tuberosity.brachialis",
+   "about": "muscle.brachialis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay bám tận vào lồi củ xương trụ.",
+    "en": "Brachialis inserts on the tuberosity of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-ulna"
+    },
+    {
+     "ref": "tyh-xuong-khop-chi-tren"
+    },
+    {
+     "ref": "wp-brachialis-muscle"
+    },
+    {
+     "ref": "tma-ulna"
+    },
+    {
+     "ref": "kh-radius-ulna"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "ulna.tuberosity"
+   ],
+   "copied_from": "f.ulna.tuberosity.brachialis"
+  },
+  {
+   "id": "f.upper_limb_muscles.supinator.from.ulna.supinator_crest.supinator",
+   "about": "muscle.supinator",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "text": {
+    "vi": "Một phần cơ ngửa có nguyên ủy ở mào cơ ngửa.",
+    "en": "Part of supinator arises from the supinator crest."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-radius-ulna"
+    },
+    {
+     "ref": "wp-ulna"
+    },
+    {
+     "ref": "kh-supinator"
+    },
+    {
+     "ref": "wp-supinator-muscle"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "ulna.supinator_crest"
+   ],
+   "copied_from": "f.ulna.supinator_crest.supinator"
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_profundus.from.ulna.medial_surface.fdp",
+   "about": "muscle.flexor_digitorum_profundus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước xương trụ.",
+    "en": "Flexor digitorum profundus arises from the anterior surface of the ulna."
+   },
+   "depth": "all",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-flexor-digitorum-profundus"
+    },
+    {
+     "ref": "kh-flexor-digitorum-profundus"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "ulna.medial_surface"
+   ],
+   "copied_from": "f.ulna.medial_surface.fdp"
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_quadratus.from.ulna.body.pronator_quadratus",
+   "about": "muscle.pronator_quadratus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "text": {
+    "vi": "Cơ sấp vuông có nguyên ủy ở 1/4 dưới mặt trước thân xương trụ.",
+    "en": "Pronator quadratus arises from the lower quarter of the front of the shaft of the ulna."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-ulna"
+    },
+    {
+     "ref": "tma-ulna"
+    },
+    {
+     "ref": "wp-pronator-quadratus-muscle"
+    },
+    {
+     "ref": "kh-pronator-quadratus"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "ulna.body"
+   ],
+   "copied_from": "f.ulna.body.pronator_quadratus"
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_profundus.from.phalanges_hand.fdp",
+   "about": "muscle.flexor_digitorum_profundus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón sâu bám tận ở mặt gan tay của các đốt xa của ngón II đến ngón V.",
+    "en": "Flexor digitorum profundus inserts on the palm side of the distal phalanges of fingers II to V."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-flexor-digitorum-profundus"
+    },
+    {
+     "ref": "kh-flexor-digitorum-profundus"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "phalanges_hand"
+   ],
+   "copied_from": "f.phalanges_hand.fdp"
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.from.pisiform.fcu",
+   "about": "muscle.flexor_carpi_ulnaris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Gân cơ gấp cổ tay trụ bám vào xương đậu.",
+    "en": "The tendon of flexor carpi ulnaris attaches to the pisiform."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-carpal-bones"
+    },
+    {
+     "ref": "tma-hand-bones"
+    },
+    {
+     "ref": "kh-flexor-carpi-ulnaris"
+    },
+    {
+     "ref": "wp-pisiform-bone"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "pisiform"
+   ],
+   "copied_from": "f.pisiform.fcu"
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_longus.from.metacarpal_1.base.apl",
+   "about": "muscle.abductor_pollicis_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái dài bám tận vào nền xương bàn tay I.",
+    "en": "Abductor pollicis longus inserts on the base of the first metacarpal."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-metacarpal-bones"
+    },
+    {
+     "ref": "kh-metacarpal-bones"
+    },
+    {
+     "ref": "kh-abductor-pollicis-longus"
+    },
+    {
+     "ref": "wp-first-metacarpal-bone"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "metacarpal_1.base"
+   ],
+   "copied_from": "f.metacarpal_1.base.apl"
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_longus.from.metacarpal_2.base.ecrl",
+   "about": "muscle.extensor_carpi_radialis_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay dài bám tận vào nền xương bàn tay II.",
+    "en": "Extensor carpi radialis longus inserts on the base of the second metacarpal."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-metacarpal-bones"
+    },
+    {
+     "ref": "kh-metacarpal-bones"
+    },
+    {
+     "ref": "kh-extensor-carpi-radialis-longus"
+    },
+    {
+     "ref": "wp-extensor-carpi-radialis-longus-muscle"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "metacarpal_2.base"
+   ],
+   "copied_from": "f.metacarpal_2.base.ecrl"
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.from.metacarpal_5.base.ecu",
+   "about": "muscle.extensor_carpi_ulnaris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay trụ bám tận vào nền xương bàn tay V.",
+    "en": "Extensor carpi ulnaris inserts on the base of the fifth metacarpal."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-metacarpal-bones"
+    },
+    {
+     "ref": "kh-metacarpal-bones"
+    },
+    {
+     "ref": "kh-extensor-carpi-ulnaris"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "metacarpal_5.base"
+   ],
+   "copied_from": "f.metacarpal_5.base.ecu"
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.from.metacarpal_3.styloid_process.ecrb",
+   "about": "muscle.extensor_carpi_radialis_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương đốt bàn tay III.",
+    "en": "Extensor carpi radialis brevis inserts on the back of the base of the third metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-third-metacarpal"
+    },
+    {
+     "ref": "kh-metacarpal-bones"
+    },
+    {
+     "ref": "kh-extensor-carpi-radialis-brevis"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "metacarpal_3.styloid_process"
+   ],
+   "copied_from": "f.metacarpal_3.styloid_process.ecrb"
   }
  ],
  "muscles": []

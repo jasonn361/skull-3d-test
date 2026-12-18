@@ -1578,6 +1578,15 @@
    "licence": "all rights reserved; read and cite only"
   },
   {
+   "id": "gpnotebook-loaf-muscles",
+   "title": "LOAF muscles (GPnotebook)",
+   "publisher": "gpnotebook",
+   "url": "https://gpnotebook.com/pages/musculoskeletal-medicine/loaf-muscles",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "grays-fibula-1918",
    "title": "Gray's Anatomy (1918): The Fibula (theodora.com)",
    "publisher": "gray",
@@ -1717,6 +1726,15 @@
    "title": "Cranial nerves",
    "publisher": "kenhub",
    "url": "https://www.kenhub.com/en/library/anatomy/the-12-cranial-nerves",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-abductor-pollicis-brevis-muscle",
+   "title": "Abductor pollicis brevis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/abductor-pollicis-brevis-muscle",
    "licence": "all rights reserved; read and cite only",
    "use": "cite",
    "lang": "en"
@@ -2064,6 +2082,15 @@
    "lang": "en"
   },
   {
+   "id": "kh-extensor-digiti-minimi-muscle",
+   "title": "Extensor digiti minimi muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/extensor-digiti-minimi-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "kh-extensor-digitorum-longus",
    "title": "Extensor digitorum longus muscle",
    "publisher": "kenhub",
@@ -2077,6 +2104,15 @@
    "title": "Extensor hallucis brevis muscle",
    "publisher": "kenhub",
    "url": "https://www.kenhub.com/en/library/anatomy/extensor-hallucis-brevis-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-extensor-indicis-muscle",
+   "title": "Extensor indicis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/extensor-indicis-muscle",
    "licence": "all rights reserved; read and cite only",
    "use": "cite",
    "lang": "en"
@@ -2145,6 +2181,15 @@
    "lang": "en"
   },
   {
+   "id": "kh-flexor-carpi-radialis-muscle",
+   "title": "Flexor carpi radialis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/flexor-carpi-radialis-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "kh-flexor-carpi-ulnaris",
    "title": "Flexor carpi ulnaris",
    "publisher": "kenhub",
@@ -2176,6 +2221,15 @@
    "title": "Flexor hallucis longus muscle",
    "publisher": "kenhub",
    "url": "https://www.kenhub.com/en/library/anatomy/flexor-hallucis-longus-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-flexor-pollicis-brevis-muscle",
+   "title": "Flexor pollicis brevis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/flexor-pollicis-brevis-muscle",
    "licence": "all rights reserved; read and cite only",
    "use": "cite",
    "lang": "en"
@@ -2757,6 +2811,15 @@
    "lang": "en"
   },
   {
+   "id": "kh-opponens-pollicis-muscle",
+   "title": "Opponens pollicis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/opponens-pollicis-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "kh-optic-canal",
    "title": "Optic canal",
    "publisher": "kenhub",
@@ -2946,6 +3009,15 @@
    "lang": "en"
   },
   {
+   "id": "kh-rotator-cuff",
+   "title": "Rotator cuff (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/the-rotator-cuff",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "kh-sacroiliac-joint",
    "title": "Sacroiliac joint",
    "publisher": "kenhub",
@@ -3050,6 +3122,15 @@
    "publisher": "kenhub",
    "url": "https://www.kenhub.com/en/library/anatomy/supinator-muscle",
    "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-supinator-muscle",
+   "title": "Supinator muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/supinator-muscle",
+   "licence": "all rights reserved; read and cite only",
    "use": "cite",
    "lang": "en"
   },
@@ -3726,6 +3807,24 @@
    "publisher": "qut",
    "url": "https://podiatry-anatomy-app.qut.edu.au/content/osteology/lateral-calcaneal-osseous-landmarks.html",
    "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-hand-intrinsic-mnemonic",
+   "title": "Intrinsic muscles of the hand (mnemonic) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/intrinsic-muscles-of-the-hand-mnemonic",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-rotator-cuff-mnemonic",
+   "title": "Rotator cuff (mnemonic) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/rotator-cuff-mnemonic",
+   "licence": "CC BY-NC-SA 3.0",
    "use": "cite",
    "lang": "en"
   },
@@ -5211,6 +5310,15 @@
    "publisher": "uams",
    "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/joint-tables/joints-and-ligaments-of-the-thorax",
    "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uams-upper-limb-muscles",
+   "title": "Muscles of the upper limb (UAMS anatomy tables)",
+   "publisher": "uams",
+   "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/",
+   "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
   },
@@ -7139,6 +7247,15 @@
    "url": "https://en.wikipedia.org/wiki/Interosseous_membrane_of_leg",
    "licence": "CC BY-SA 4.0",
    "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-interosseous-muscles-hand",
+   "title": "Interosseous muscles of the hand (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interosseous_muscles_of_the_hand",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
    "lang": "en"
   },
   {

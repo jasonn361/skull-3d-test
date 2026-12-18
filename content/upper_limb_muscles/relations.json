@@ -28,6 +28,14 @@
    "fact": "f.upper_limb_muscles.subclavius.origin.1"
   },
   {
+   "id": "r.muscle.subclavius.insertion.clavicle.subclavian_groove",
+   "type": "insertion",
+   "a": "muscle.subclavius",
+   "b": "clavicle.subclavian_groove",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.subclavius.insertion.2"
+  },
+  {
    "id": "r.muscle.serratus_anterior.origin.rib_1",
    "type": "origin",
    "a": "muscle.serratus_anterior",

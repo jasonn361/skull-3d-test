@@ -1,5 +1,1210 @@
 {
  "version": 1,
- "about": "no memory tips for muscles yet (a tip needs a real source)",
- "parts": {}
+ "about": "Real memory tips only: each a mnemonic found on two sources (tools/arm_muscles/supply.py). \"checked\" lists, for the muscles with no real tip, the sources searched.",
+ "parts": {
+  "muscle.supraspinatus": {
+   "names": {
+    "vi": "cơ trên gai",
+    "vi_alt": [],
+    "en": "supraspinatus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.sits",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "SITS: the four rotator cuff muscles. Supraspinatus, Infraspinatus, Teres minor, Subscapularis."
+     },
+     "why": {
+      "en": "The first three insert on the greater tubercle of the humerus in that order from top to bottom; subscapularis inserts alone on the lesser tubercle."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.sits.vi",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.sits",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“SITS” (giữ nguyên tiếng Anh): bốn cơ chóp xoay. Supraspinatus (cơ trên gai), Infraspinatus (cơ dưới gai), Teres minor (cơ tròn bé), Subscapularis (cơ dưới vai)."
+     },
+     "why": {
+      "vi": "Ba cơ đầu bám tận vào củ lớn xương cánh tay theo thứ tự từ trên xuống; cơ dưới vai bám tận riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.infraspinatus": {
+   "names": {
+    "vi": "cơ dưới gai",
+    "vi_alt": [],
+    "en": "infraspinatus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.sits",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "SITS: the four rotator cuff muscles. Supraspinatus, Infraspinatus, Teres minor, Subscapularis."
+     },
+     "why": {
+      "en": "The first three insert on the greater tubercle of the humerus in that order from top to bottom; subscapularis inserts alone on the lesser tubercle."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.sits.vi",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.sits",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“SITS” (giữ nguyên tiếng Anh): bốn cơ chóp xoay. Supraspinatus (cơ trên gai), Infraspinatus (cơ dưới gai), Teres minor (cơ tròn bé), Subscapularis (cơ dưới vai)."
+     },
+     "why": {
+      "vi": "Ba cơ đầu bám tận vào củ lớn xương cánh tay theo thứ tự từ trên xuống; cơ dưới vai bám tận riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.teres_minor": {
+   "names": {
+    "vi": "cơ tròn bé",
+    "vi_alt": [],
+    "en": "teres minor"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.sits",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "SITS: the four rotator cuff muscles. Supraspinatus, Infraspinatus, Teres minor, Subscapularis."
+     },
+     "why": {
+      "en": "The first three insert on the greater tubercle of the humerus in that order from top to bottom; subscapularis inserts alone on the lesser tubercle."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.sits.vi",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.sits",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“SITS” (giữ nguyên tiếng Anh): bốn cơ chóp xoay. Supraspinatus (cơ trên gai), Infraspinatus (cơ dưới gai), Teres minor (cơ tròn bé), Subscapularis (cơ dưới vai)."
+     },
+     "why": {
+      "vi": "Ba cơ đầu bám tận vào củ lớn xương cánh tay theo thứ tự từ trên xuống; cơ dưới vai bám tận riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.subscapularis": {
+   "names": {
+    "vi": "cơ dưới vai",
+    "vi_alt": [],
+    "en": "subscapularis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.sits",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "SITS: the four rotator cuff muscles. Supraspinatus, Infraspinatus, Teres minor, Subscapularis."
+     },
+     "why": {
+      "en": "The first three insert on the greater tubercle of the humerus in that order from top to bottom; subscapularis inserts alone on the lesser tubercle."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.sits.vi",
+     "subject": "muscle.supraspinatus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.sits",
+      "sources": [
+       {
+        "ref": "radiopaedia-rotator-cuff-mnemonic"
+       },
+       {
+        "ref": "kh-rotator-cuff"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“SITS” (giữ nguyên tiếng Anh): bốn cơ chóp xoay. Supraspinatus (cơ trên gai), Infraspinatus (cơ dưới gai), Teres minor (cơ tròn bé), Subscapularis (cơ dưới vai)."
+     },
+     "why": {
+      "vi": "Ba cơ đầu bám tận vào củ lớn xương cánh tay theo thứ tự từ trên xuống; cơ dưới vai bám tận riêng vào củ bé."
+     },
+     "refers_to": [
+      "muscle.supraspinatus",
+      "muscle.infraspinatus",
+      "muscle.teres_minor",
+      "muscle.subscapularis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.palmar_interossei": {
+   "names": {
+    "vi": "các cơ gian cốt gan tay",
+    "vi_alt": [],
+    "en": "palmar interossei"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.padab",
+     "subject": "muscle.palmar_interossei",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "wp-interosseous-muscles-hand"
+       },
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "PAD-DAB: Palmar interossei ADduct, Dorsal interossei ABduct the fingers."
+     },
+     "why": {
+      "en": "Adduction and abduction are measured from the line through the middle finger."
+     },
+     "refers_to": [
+      "muscle.palmar_interossei",
+      "muscle.dorsal_interossei_hand"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.padab.vi",
+     "subject": "muscle.palmar_interossei",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.padab",
+      "sources": [
+       {
+        "ref": "wp-interosseous-muscles-hand"
+       },
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“PAD-DAB” (giữ nguyên tiếng Anh): Palmar ADduct, Dorsal ABduct. Các cơ gian cốt gan tay khép, các cơ gian cốt mu tay dạng các ngón tay."
+     },
+     "why": {
+      "vi": "Khép và dạng các ngón tay được tính theo đường trục đi qua ngón giữa."
+     },
+     "refers_to": [
+      "muscle.palmar_interossei",
+      "muscle.dorsal_interossei_hand"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.dorsal_interossei_hand": {
+   "names": {
+    "vi": "các cơ gian cốt mu tay",
+    "vi_alt": [],
+    "en": "dorsal interossei of the hand"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.padab",
+     "subject": "muscle.palmar_interossei",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "wp-interosseous-muscles-hand"
+       },
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "PAD-DAB: Palmar interossei ADduct, Dorsal interossei ABduct the fingers."
+     },
+     "why": {
+      "en": "Adduction and abduction are measured from the line through the middle finger."
+     },
+     "refers_to": [
+      "muscle.palmar_interossei",
+      "muscle.dorsal_interossei_hand"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.padab.vi",
+     "subject": "muscle.palmar_interossei",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.padab",
+      "sources": [
+       {
+        "ref": "wp-interosseous-muscles-hand"
+       },
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“PAD-DAB” (giữ nguyên tiếng Anh): Palmar ADduct, Dorsal ABduct. Các cơ gian cốt gan tay khép, các cơ gian cốt mu tay dạng các ngón tay."
+     },
+     "why": {
+      "vi": "Khép và dạng các ngón tay được tính theo đường trục đi qua ngón giữa."
+     },
+     "refers_to": [
+      "muscle.palmar_interossei",
+      "muscle.dorsal_interossei_hand"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.lumbricals_hand": {
+   "names": {
+    "vi": "các cơ giun",
+    "vi_alt": [],
+    "en": "lumbricals of the hand"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.loaf",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "LOAF: the hand muscles the median nerve supplies. Lateral two Lumbricals, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis."
+     },
+     "why": {
+      "en": "Every other muscle of the hand is supplied by the ulnar nerve."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.loaf.vi",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.loaf",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“LOAF” (giữ nguyên tiếng Anh): các cơ bàn tay do thần kinh giữa chi phối. Lumbricals (hai cơ giun ngoài), Opponens pollicis (cơ đối ngón cái), Abductor pollicis brevis (cơ dạng ngón cái ngắn), Flexor pollicis brevis (cơ gấp ngón cái ngắn)."
+     },
+     "why": {
+      "vi": "Các cơ còn lại của bàn tay do thần kinh trụ chi phối."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.opponens_pollicis": {
+   "names": {
+    "vi": "cơ đối ngón cái",
+    "vi_alt": [],
+    "en": "opponens pollicis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.loaf",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "LOAF: the hand muscles the median nerve supplies. Lateral two Lumbricals, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis."
+     },
+     "why": {
+      "en": "Every other muscle of the hand is supplied by the ulnar nerve."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.loaf.vi",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.loaf",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“LOAF” (giữ nguyên tiếng Anh): các cơ bàn tay do thần kinh giữa chi phối. Lumbricals (hai cơ giun ngoài), Opponens pollicis (cơ đối ngón cái), Abductor pollicis brevis (cơ dạng ngón cái ngắn), Flexor pollicis brevis (cơ gấp ngón cái ngắn)."
+     },
+     "why": {
+      "vi": "Các cơ còn lại của bàn tay do thần kinh trụ chi phối."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.abductor_pollicis_brevis": {
+   "names": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "vi_alt": [],
+    "en": "abductor pollicis brevis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.loaf",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "LOAF: the hand muscles the median nerve supplies. Lateral two Lumbricals, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis."
+     },
+     "why": {
+      "en": "Every other muscle of the hand is supplied by the ulnar nerve."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.loaf.vi",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.loaf",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“LOAF” (giữ nguyên tiếng Anh): các cơ bàn tay do thần kinh giữa chi phối. Lumbricals (hai cơ giun ngoài), Opponens pollicis (cơ đối ngón cái), Abductor pollicis brevis (cơ dạng ngón cái ngắn), Flexor pollicis brevis (cơ gấp ngón cái ngắn)."
+     },
+     "why": {
+      "vi": "Các cơ còn lại của bàn tay do thần kinh trụ chi phối."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.flexor_pollicis_brevis": {
+   "names": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "vi_alt": [],
+    "en": "flexor pollicis brevis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "upper_limb_muscles.loaf",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "International mnemonic",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "en": "LOAF: the hand muscles the median nerve supplies. Lateral two Lumbricals, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis."
+     },
+     "why": {
+      "en": "Every other muscle of the hand is supplied by the ulnar nerve."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "upper_limb_muscles.loaf.vi",
+     "subject": "muscle.lumbricals_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "upper_limb_muscles.loaf",
+      "sources": [
+       {
+        "ref": "radiopaedia-hand-intrinsic-mnemonic"
+       },
+       {
+        "ref": "gpnotebook-loaf-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“LOAF” (giữ nguyên tiếng Anh): các cơ bàn tay do thần kinh giữa chi phối. Lumbricals (hai cơ giun ngoài), Opponens pollicis (cơ đối ngón cái), Abductor pollicis brevis (cơ dạng ngón cái ngắn), Flexor pollicis brevis (cơ gấp ngón cái ngắn)."
+     },
+     "why": {
+      "vi": "Các cơ còn lại của bàn tay do thần kinh trụ chi phối."
+     },
+     "refers_to": [
+      "muscle.lumbricals_hand",
+      "muscle.opponens_pollicis",
+      "muscle.abductor_pollicis_brevis",
+      "muscle.flexor_pollicis_brevis"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "muscle.pectoralis_major": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.pectoralis_minor": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.subclavius": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.serratus_anterior": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.deltoid": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.teres_major": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.biceps_brachii": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.coracobrachialis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.brachialis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.triceps_brachii": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.anconeus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.pronator_teres": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.flexor_carpi_radialis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.palmaris_longus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.flexor_carpi_ulnaris": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.flexor_digitorum_superficialis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.flexor_digitorum_profundus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.flexor_pollicis_longus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.pronator_quadratus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.brachioradialis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_carpi_radialis_longus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_carpi_radialis_brevis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.supinator": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_digitorum": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_digiti_minimi": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_carpi_ulnaris": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.abductor_pollicis_longus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_pollicis_brevis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_pollicis_longus": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.extensor_indicis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.adductor_pollicis": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.abductor_digiti_minimi_hand": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.flexor_digiti_minimi_brevis_hand": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ],
+  "muscle.opponens_digiti_minimi": [
+   "wp-list-skeletal-muscles",
+   "tma-pectoral-muscles",
+   "tma-shoulder-intrinsic",
+   "tma-anterior-forearm",
+   "tma-posterior-forearm",
+   "tma-hand-muscles",
+   "radiopaedia-hand-intrinsic-mnemonic",
+   "wp-anatomy-mnemonics"
+  ]
+ }
 }

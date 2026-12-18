@@ -144,6 +144,8 @@ ATTACH = [
      'Cơ ngực bé có nguyên ủy ở xương sườn III đến V.', ['tpec', 'wp'], 'core'),
     ('subclavius', 'origin', 'rib_1', 'Subclavius arises from the first rib at its junction with its costal cartilage.',
      'Cơ dưới đòn có nguyên ủy ở xương sườn I, chỗ nối với sụn sườn.', ['tpec', 'os'], 'core'),
+    ('subclavius', 'insertion', 'clavicle.subclavian_groove', 'Subclavius inserts in the subclavian groove on the underside of the middle third of the clavicle.',
+     'Cơ dưới đòn bám tận vào rãnh cơ dưới đòn ở mặt dưới 1/3 giữa xương đòn.', ['tpec', 'wp'], 'core'),
     ('serratus_anterior', 'origin', 'rib_1', 'Serratus anterior arises by slips from the outer surfaces of the first eight ribs.',
      'Cơ răng trước có nguyên ủy bằng các trẽ ở mặt ngoài tám xương sườn trên.', ['tpec', 'os'], 'core'),
     ('anconeus', 'origin', 'humerus.lateral_epicondyle', 'Anconeus arises from the lateral epicondyle.',
