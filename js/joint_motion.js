@@ -95,6 +95,8 @@ export function mountJointMotion( viewer, app ) {
     return motion;
   };
 
+  // (right under the card's heading lines, before its text: a joint's movements are what its card is opened for)
+  const place = ( card, box ) => { const meta = card.querySelector( '.landmark-meta' ); if ( meta ) meta.after( box ); else card.append( box ); };
   // the block on a landmark card (js/feat_landmarks.js landmarkCard)
   const row = ( entry, card, refresh ) => {
     const cardId = entry.card?.id || entry.id;
@@ -118,7 +120,7 @@ export function mountJointMotion( viewer, app ) {
     if ( ! groups.size ) {
       const mobile = joints.some( ( [ , j ] ) => j.mobility === 'slight' );
       box.append( element( 'p', 'joint-none', t( mobile ? 'joint_slight' : 'joint_fixed' ) ) );
-      card.append( box );
+      place( card, box );
       return;
     }
     const list = element( 'div', 'joint-move-list' );
@@ -168,7 +170,7 @@ export function mountJointMotion( viewer, app ) {
       mark();
     } );
     box.append( list, range );
-    card.append( box );
+    place( card, box );
   };
   return { row, stop, get data() { return data; }, load,
     // for the tests and the preview pictures: hold motions (ids or a set's id) at t

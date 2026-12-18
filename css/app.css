@@ -814,7 +814,7 @@ html.no3d #section-list { display: none; }
 .dental-system { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 10px; font-size: 14px; }
 .dental-system .seg button { min-height: 36px; }
 /* a joint's movements on its card (js/joint_motion.js, 2026-12-18) */
-.joint-moves { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.joint-moves { margin: 10px 0 12px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .joint-moves h4 { margin: 0 0 4px; font-size: 15px; }
 .joint-moves .joint-kind, .joint-moves .joint-none { margin: 0 0 8px; line-height: 1.4; }
 .joint-move-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }

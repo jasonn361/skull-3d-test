@@ -529,7 +529,19 @@ def upper_limb():
          test=centroid('metacarpal_1_r') + palm_n * 0.01, view='front')
     SETS['thumb_opposition'] = {'motions': ['cmc_1_abduction', 'cmc_1_flexion', 'cmc_1_medial_rotation'],
                                 'name': {'vi': 'đối ngón tay cái', 'en': 'opposition of the thumb'}}
-    for n, carpal in ((2, 'trapezoid'), (3, 'capitate'), (4, 'hamate'), (5, 'hamate')):
+    # the little finger's metacarpal bends forward and turns towards the thumb on the hamate (cupping the palm)
+    c5 = contact('hamate_r', 'metacarpal_5_r')[0]
+    m5 = JOINTS['mcp_5_r']
+    mc5 = unit(np.array(m5['pivot']) - c5)
+    ax5 = np.array(m5['axis']); ax5 = unit(ax5 - mc5 * (ax5 @ mc5))
+    joint('cmc_5_r', 'joint.carpometacarpal', 'saddle', ['hamate_r', 'metacarpal_5_r'], ['metacarpal_5_r'], c5, ax5, mc5, band=0.01, mobility='slight')
+    tip5 = centroid('distal_phalanx_hand_5_r')
+    pair('cmc_5_r', 'flexion', 'extension', 'ml', palm_n, 15, 0, 'gấp đốt bàn tay V ở khớp cổ tay – đốt bàn tay', 'flexion of the fifth metacarpal at the carpometacarpal joint',
+         'duỗi đốt bàn tay V ở khớp cổ tay – đốt bàn tay', 'extension of the fifth metacarpal at the carpometacarpal joint', None, None, test=tip5, rest_b=10)
+    move('cmc_5_r', 'lateral_rotation', 'long', -ulnar, 0, 10, 'xoay đốt bàn tay V về phía ngón tay cái', 'rotation of the fifth metacarpal towards the thumb',
+         test=centroid('metacarpal_5_r') + palm_n * 0.01, view='front')
+    SETS['little_finger_opposition'] = {'motions': ['cmc_5_flexion', 'cmc_5_lateral_rotation'], 'name': {'vi': 'đối ngón tay út', 'en': 'opposition of the little finger'}}
+    for n, carpal in ((2, 'trapezoid'), (3, 'capitate'), (4, 'hamate')):
         fixed(f'cmc_{n}_r', 'joint.carpometacarpal', 'plane', f'{carpal}_r', f'metacarpal_{n}_r', mobility='slight')
     for n in range(2, 5):
         fixed(f'intermetacarpal_{n}_{n + 1}_r', None, 'plane', f'metacarpal_{n}_r', f'metacarpal_{n + 1}_r', mobility='slight')
