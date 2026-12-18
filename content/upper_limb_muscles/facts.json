@@ -1,0 +1,2473 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.upper_limb_muscles.pectoralis_major.origin.1",
+   "about": "muscle.pectoralis_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "text": {
+    "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
+    "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_minor.origin.1",
+   "about": "muscle.pectoralis_minor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "text": {
+    "vi": "Cơ ngực bé có nguyên ủy ở xương sườn III đến V.",
+    "en": "Pectoralis minor arises from the third to fifth ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.subclavius.origin.1",
+   "about": "muscle.subclavius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "text": {
+    "vi": "Cơ dưới đòn có nguyên ủy ở xương sườn I, chỗ nối với sụn sườn.",
+    "en": "Subclavius arises from the first rib at its junction with its costal cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.serratus_anterior.origin.1",
+   "about": "muscle.serratus_anterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "text": {
+    "vi": "Cơ răng trước có nguyên ủy bằng các trẽ ở mặt ngoài tám xương sườn trên.",
+    "en": "Serratus anterior arises by slips from the outer surfaces of the first eight ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.anconeus.origin.1",
+   "about": "muscle.anconeus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "text": {
+    "vi": "Cơ khuỷu có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+    "en": "Anconeus arises from the lateral epicondyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.anconeus.insertion.2",
+   "about": "muscle.anconeus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "text": {
+    "vi": "Cơ khuỷu bám tận vào mặt ngoài mỏm khuỷu và phần trên mặt sau xương trụ.",
+    "en": "Anconeus inserts on the lateral side of the olecranon and the upper back of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_teres.origin.1",
+   "about": "muscle.pronator_teres",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "text": {
+    "vi": "Cơ sấp tròn có nguyên ủy ở mỏm trên lồi cầu trong và mỏm vẹt xương trụ.",
+    "en": "Pronator teres arises from the medial epicondyle and the coronoid process of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_radialis.origin.1",
+   "about": "muscle.flexor_carpi_radialis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay quay có nguyên ủy ở mỏm trên lồi cầu trong.",
+    "en": "Flexor carpi radialis arises from the medial epicondyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2",
+   "about": "muscle.flexor_carpi_radialis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II và III.",
+    "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_longus.origin.1",
+   "about": "muscle.palmaris_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "text": {
+    "vi": "Cơ gan tay dài có nguyên ủy ở mỏm trên lồi cầu trong.",
+    "en": "Palmaris longus arises from the medial epicondyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_longus.insertion.2",
+   "about": "muscle.palmaris_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "text": {
+    "vi": "Cơ gan tay dài bám tận vào cân gan tay; một số người không có cơ này.",
+    "en": "Palmaris longus ends in the palmar aponeurosis; it is missing in some people."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1",
+   "about": "muscle.flexor_carpi_ulnaris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Đầu cánh tay của cơ gấp cổ tay trụ có nguyên ủy ở mỏm trên lồi cầu trong, đầu trụ ở mỏm khuỷu.",
+    "en": "The humeral head of flexor carpi ulnaris arises from the medial epicondyle, its ulnar head from the olecranon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.insertion.2",
+   "about": "muscle.flexor_carpi_ulnaris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay trụ còn bám tận vào móc xương móc và nền xương bàn tay V.",
+    "en": "Flexor carpi ulnaris continues to the hook of the hamate and the base of the fifth metacarpal."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1",
+   "about": "muscle.flexor_digitorum_superficialis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón nông có nguyên ủy ở mỏm trên lồi cầu trong và thân xương quay.",
+    "en": "Flexor digitorum superficialis arises from the medial epicondyle and from the shaft of the radius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2",
+   "about": "muscle.flexor_digitorum_superficialis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón nông bám tận vào đốt giữa các ngón tay II đến V.",
+    "en": "Flexor digitorum superficialis inserts on the middle phalanges of fingers II to V."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_longus.insertion.1",
+   "about": "muscle.flexor_pollicis_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái dài bám tận vào nền đốt xa ngón cái.",
+    "en": "Flexor pollicis longus inserts on the base of the distal phalanx of the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.brachioradialis.insertion.1",
+   "about": "muscle.brachioradialis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay quay bám tận vào đầu dưới xương quay, ngay trên mỏm trâm quay.",
+    "en": "Brachioradialis inserts on the lower end of the radius, just above the styloid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1",
+   "about": "muscle.extensor_carpi_radialis_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay ngắn có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+    "en": "Extensor carpi radialis brevis arises from the lateral epicondyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digitorum.origin.1",
+   "about": "muscle.extensor_digitorum",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "text": {
+    "vi": "Cơ duỗi các ngón có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+    "en": "Extensor digitorum arises from the lateral epicondyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digitorum.insertion.2",
+   "about": "muscle.extensor_digitorum",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "text": {
+    "vi": "Cơ duỗi các ngón chia bốn gân, tận hết ở cân duỗi các ngón tay II đến V.",
+    "en": "Extensor digitorum splits into four tendons that end in the extensor expansions of fingers II to V."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digiti_minimi.origin.1",
+   "about": "muscle.extensor_digiti_minimi",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón út có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+    "en": "Extensor digiti minimi arises from the lateral epicondyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2",
+   "about": "muscle.extensor_digiti_minimi",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón út tận hết ở cân duỗi ngón út.",
+    "en": "Extensor digiti minimi ends in the extensor expansion of the little finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1",
+   "about": "muscle.extensor_carpi_ulnaris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay trụ có nguyên ủy ở mỏm trên lồi cầu ngoài và bờ sau xương trụ.",
+    "en": "Extensor carpi ulnaris arises from the lateral epicondyle and the posterior border of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_longus.origin.1",
+   "about": "muscle.abductor_pollicis_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái dài có nguyên ủy ở mặt sau xương quay và xương trụ.",
+    "en": "Abductor pollicis longus arises from the back of the radius and the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1",
+   "about": "muscle.extensor_pollicis_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái ngắn có nguyên ủy ở mặt sau xương quay.",
+    "en": "Extensor pollicis brevis arises from the back of the radius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_brevis.insertion.2",
+   "about": "muscle.extensor_pollicis_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái ngắn bám tận vào nền đốt gần ngón cái.",
+    "en": "Extensor pollicis brevis inserts on the base of the proximal phalanx of the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_longus.origin.1",
+   "about": "muscle.extensor_pollicis_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái dài có nguyên ủy ở mặt sau xương trụ.",
+    "en": "Extensor pollicis longus arises from the back of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_longus.insertion.2",
+   "about": "muscle.extensor_pollicis_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái dài bám tận vào đốt xa ngón cái.",
+    "en": "Extensor pollicis longus inserts on the distal phalanx of the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_indicis.origin.1",
+   "about": "muscle.extensor_indicis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón trỏ có nguyên ủy ở mặt sau xương trụ.",
+    "en": "Extensor indicis arises from the back of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_indicis.insertion.2",
+   "about": "muscle.extensor_indicis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón trỏ tận hết ở cân duỗi ngón trỏ.",
+    "en": "Extensor indicis ends in the extensor expansion of the index finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1",
+   "about": "muscle.abductor_pollicis_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp, củ xương thuyền và củ xương thang.",
+    "en": "Abductor pollicis brevis arises from the flexor retinaculum and the tubercles of the scaphoid and trapezium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_brevis.insertion.2",
+   "about": "muscle.abductor_pollicis_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái ngắn bám tận vào phía ngoài nền đốt gần ngón cái.",
+    "en": "Abductor pollicis brevis inserts on the lateral side of the base of the proximal phalanx of the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1",
+   "about": "muscle.flexor_pollicis_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
+    "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_brevis.insertion.2",
+   "about": "muscle.flexor_pollicis_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái ngắn bám tận vào nền đốt gần ngón cái.",
+    "en": "Flexor pollicis brevis inserts on the base of the proximal phalanx of the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_pollicis.origin.1",
+   "about": "muscle.opponens_pollicis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "text": {
+    "vi": "Cơ đối ngón cái có nguyên ủy ở củ xương thang và mạc giữ gân gấp.",
+    "en": "Opponens pollicis arises from the tubercle of the trapezium and the flexor retinaculum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_pollicis.insertion.2",
+   "about": "muscle.opponens_pollicis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "text": {
+    "vi": "Cơ đối ngón cái bám tận vào bờ ngoài xương bàn tay I.",
+    "en": "Opponens pollicis inserts along the lateral border of the first metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.adductor_pollicis.origin.1",
+   "about": "muscle.adductor_pollicis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "text": {
+    "vi": "Cơ khép ngón cái có hai đầu: đầu chéo bám vào xương cả và nền xương bàn tay II, III; đầu ngang bám vào mặt trước xương bàn tay III.",
+    "en": "Adductor pollicis arises by two heads: the oblique head from the capitate and the bases of the second and third metacarpals, the transverse head from the front of the third metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.adductor_pollicis.insertion.2",
+   "about": "muscle.adductor_pollicis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "text": {
+    "vi": "Cơ khép ngón cái bám tận vào phía trong nền đốt gần ngón cái.",
+    "en": "Adductor pollicis inserts on the medial side of the base of the proximal phalanx of the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "openstax-ap-11-5"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.origin.1",
+   "about": "muscle.abductor_digiti_minimi_hand",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón út có nguyên ủy ở xương đậu.",
+    "en": "Abductor digiti minimi arises from the pisiform."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.insertion.2",
+   "about": "muscle.abductor_digiti_minimi_hand",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón út bám tận vào phía trong nền đốt gần ngón út.",
+    "en": "Abductor digiti minimi inserts on the medial side of the base of the proximal phalanx of the little finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1",
+   "about": "muscle.flexor_digiti_minimi_brevis_hand",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón út ngắn có nguyên ủy ở móc xương móc và mạc giữ gân gấp.",
+    "en": "Flexor digiti minimi brevis arises from the hook of the hamate and the flexor retinaculum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.insertion.2",
+   "about": "muscle.flexor_digiti_minimi_brevis_hand",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón út ngắn bám tận vào nền đốt gần ngón út.",
+    "en": "Flexor digiti minimi brevis inserts on the base of the proximal phalanx of the little finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_digiti_minimi.origin.1",
+   "about": "muscle.opponens_digiti_minimi",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ đối ngón út có nguyên ủy ở móc xương móc và mạc giữ gân gấp.",
+    "en": "Opponens digiti minimi arises from the hook of the hamate and the flexor retinaculum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2",
+   "about": "muscle.opponens_digiti_minimi",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ đối ngón út bám tận vào bờ trong xương bàn tay V.",
+    "en": "Opponens digiti minimi inserts along the medial border of the fifth metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.lumbricals_hand.origin.1",
+   "about": "muscle.lumbricals_hand",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "text": {
+    "vi": "Các cơ giun có nguyên ủy ở các gân cơ gấp các ngón sâu trong gan tay.",
+    "en": "The lumbricals arise from the tendons of flexor digitorum profundus in the palm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.lumbricals_hand.insertion.2",
+   "about": "muscle.lumbricals_hand",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "text": {
+    "vi": "Các cơ giun tận hết ở cân duỗi các ngón tay II đến V.",
+    "en": "The lumbricals end in the extensor expansions of fingers II to V."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_interossei.origin.1",
+   "about": "muscle.palmar_interossei",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt gan tay có nguyên ủy ở mặt xương bàn tay II, IV, V hướng về ngón giữa.",
+    "en": "The palmar interossei arise from the sides of the second, fourth and fifth metacarpals that face the middle finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_interossei.insertion.2",
+   "about": "muscle.palmar_interossei",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.",
+    "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same finger."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1",
+   "about": "muscle.dorsal_interossei_hand",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt mu tay có nguyên ủy ở mặt đối diện của hai xương bàn tay kề nhau.",
+    "en": "The dorsal interossei arise from the facing sides of neighbouring metacarpals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2",
+   "about": "muscle.dorsal_interossei_hand",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt mu tay bám tận vào đốt gần các ngón II đến IV, cả hai bên ngón giữa.",
+    "en": "The dorsal interossei insert on the proximal phalanges of fingers II to IV, both sides of the middle finger."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_major.action",
+   "about": "muscle.pectoralis_major",
+   "kind": "action",
+   "object": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "text": {
+    "vi": "Cơ ngực lớn khép cánh tay và xoay cánh tay vào trong.",
+    "en": "Pectoralis major adducts the arm and rotates it medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "glenohumeral_adduction",
+    "glenohumeral_medial_rotation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_minor.action",
+   "about": "muscle.pectoralis_minor",
+   "kind": "action",
+   "object": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "text": {
+    "vi": "Cơ ngực bé kéo xương vai ra trước và xuống dưới.",
+    "en": "Pectoralis minor pulls the scapula forwards and downwards."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "sternoclavicular_protraction",
+    "sternoclavicular_depression"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.subclavius.action",
+   "about": "muscle.subclavius",
+   "kind": "action",
+   "object": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "text": {
+    "vi": "Cơ dưới đòn kéo xương đòn xuống và giữ vững xương đòn.",
+    "en": "Subclavius pulls the clavicle down and steadies it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "sternoclavicular_depression"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.serratus_anterior.action",
+   "about": "muscle.serratus_anterior",
+   "kind": "action",
+   "object": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "text": {
+    "vi": "Cơ răng trước kéo xương vai ra trước và xoay xương vai lên trên, giúp giơ tay quá đầu.",
+    "en": "Serratus anterior pulls the scapula forwards and rotates it upwards, so the arm can rise above the head."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "sternoclavicular_protraction",
+    "acromioclavicular_upward_rotation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.deltoid.action",
+   "about": "muscle.deltoid",
+   "kind": "action",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Cơ delta là cơ dạng cánh tay chính.",
+    "en": "Deltoid is the main abductor of the arm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-shoulder-intrinsic"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "glenohumeral_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.supraspinatus.action",
+   "about": "muscle.supraspinatus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ trên gai",
+    "en": "supraspinatus"
+   },
+   "text": {
+    "vi": "Cơ trên gai khởi động động tác dạng cánh tay.",
+    "en": "Supraspinatus starts abduction of the arm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-shoulder-intrinsic"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "glenohumeral_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.infraspinatus.action",
+   "about": "muscle.infraspinatus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ dưới gai",
+    "en": "infraspinatus"
+   },
+   "text": {
+    "vi": "Cơ dưới gai xoay cánh tay ra ngoài.",
+    "en": "Infraspinatus rotates the arm laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-shoulder-intrinsic"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "glenohumeral_lateral_rotation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_minor.action",
+   "about": "muscle.teres_minor",
+   "kind": "action",
+   "object": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "text": {
+    "vi": "Cơ tròn bé xoay cánh tay ra ngoài.",
+    "en": "Teres minor rotates the arm laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-shoulder-intrinsic"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "glenohumeral_lateral_rotation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.teres_major.action",
+   "about": "muscle.teres_major",
+   "kind": "action",
+   "object": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "text": {
+    "vi": "Cơ tròn lớn khép cánh tay và xoay cánh tay vào trong.",
+    "en": "Teres major adducts the arm and rotates it medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-shoulder-intrinsic"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "glenohumeral_adduction",
+    "glenohumeral_medial_rotation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.subscapularis.action",
+   "about": "muscle.subscapularis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "text": {
+    "vi": "Cơ dưới vai xoay cánh tay vào trong.",
+    "en": "Subscapularis rotates the arm medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-shoulder-intrinsic"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "glenohumeral_medial_rotation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.biceps_brachii.action",
+   "about": "muscle.biceps_brachii",
+   "kind": "action",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Cơ nhị đầu cánh tay gấp cẳng tay và ngửa cẳng tay.",
+    "en": "Biceps brachii flexes the elbow and supinates the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "elbow_flexion",
+    "radioulnar_supination"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.coracobrachialis.action",
+   "about": "muscle.coracobrachialis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "text": {
+    "vi": "Cơ quạ cánh tay gấp và khép cánh tay.",
+    "en": "Coracobrachialis flexes and adducts the arm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "glenohumeral_flexion",
+    "glenohumeral_adduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.brachialis.action",
+   "about": "muscle.brachialis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay gấp cẳng tay.",
+    "en": "Brachialis flexes the elbow."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "elbow_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.triceps_brachii.action",
+   "about": "muscle.triceps_brachii",
+   "kind": "action",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Cơ tam đầu cánh tay duỗi cẳng tay.",
+    "en": "Triceps brachii extends the elbow."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "elbow_extension"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.anconeus.action",
+   "about": "muscle.anconeus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "text": {
+    "vi": "Cơ khuỷu phụ duỗi cẳng tay và giữ vững khớp khuỷu.",
+    "en": "Anconeus helps extend the elbow and steadies it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "elbow_extension"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_teres.action",
+   "about": "muscle.pronator_teres",
+   "kind": "action",
+   "object": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "text": {
+    "vi": "Cơ sấp tròn sấp cẳng tay.",
+    "en": "Pronator teres pronates the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "radioulnar_pronation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_radialis.action",
+   "about": "muscle.flexor_carpi_radialis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay quay gấp và dạng bàn tay.",
+    "en": "Flexor carpi radialis flexes and abducts the hand at the wrist."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radiocarpal_flexion",
+    "radiocarpal_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmaris_longus.action",
+   "about": "muscle.palmaris_longus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "text": {
+    "vi": "Cơ gan tay dài gấp bàn tay.",
+    "en": "Palmaris longus flexes the hand at the wrist."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radiocarpal_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.action",
+   "about": "muscle.flexor_carpi_ulnaris",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ gấp cổ tay trụ gấp và khép bàn tay.",
+    "en": "Flexor carpi ulnaris flexes and adducts the hand at the wrist."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radiocarpal_flexion",
+    "radiocarpal_adduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.action",
+   "about": "muscle.flexor_digitorum_superficialis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón nông gấp các ngón tay II đến V ở khớp bàn ngón và khớp gian đốt gần.",
+    "en": "Flexor digitorum superficialis flexes fingers II to V at the knuckle and middle joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "mcp_2_flexion",
+    "pip_hand_2_flexion",
+    "mcp_3_flexion",
+    "pip_hand_3_flexion",
+    "mcp_4_flexion",
+    "pip_hand_4_flexion",
+    "mcp_5_flexion",
+    "pip_hand_5_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digitorum_profundus.action",
+   "about": "muscle.flexor_digitorum_profundus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "text": {
+    "vi": "Cơ gấp các ngón sâu gấp các ngón tay II đến V; đây là cơ duy nhất gấp khớp gian đốt xa.",
+    "en": "Flexor digitorum profundus flexes fingers II to V, and is the only muscle that bends their tip joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "fingers_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_longus.action",
+   "about": "muscle.flexor_pollicis_longus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái dài gấp ngón cái.",
+    "en": "Flexor pollicis longus flexes the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "thumb_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.pronator_quadratus.action",
+   "about": "muscle.pronator_quadratus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "text": {
+    "vi": "Cơ sấp vuông sấp cẳng tay.",
+    "en": "Pronator quadratus pronates the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radioulnar_pronation"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.brachioradialis.action",
+   "about": "muscle.brachioradialis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "text": {
+    "vi": "Cơ cánh tay quay gấp cẳng tay.",
+    "en": "Brachioradialis flexes the elbow."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "elbow_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_longus.action",
+   "about": "muscle.extensor_carpi_radialis_longus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay dài duỗi và dạng bàn tay.",
+    "en": "Extensor carpi radialis longus extends and abducts the hand at the wrist."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radiocarpal_extension",
+    "radiocarpal_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.action",
+   "about": "muscle.extensor_carpi_radialis_brevis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay quay ngắn duỗi và dạng bàn tay.",
+    "en": "Extensor carpi radialis brevis extends and abducts the hand at the wrist."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radiocarpal_extension",
+    "radiocarpal_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.supinator.action",
+   "about": "muscle.supinator",
+   "kind": "action",
+   "object": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "text": {
+    "vi": "Cơ ngửa ngửa cẳng tay.",
+    "en": "Supinator supinates the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radioulnar_supination"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digitorum.action",
+   "about": "muscle.extensor_digitorum",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "text": {
+    "vi": "Cơ duỗi các ngón duỗi các ngón tay II đến V.",
+    "en": "Extensor digitorum extends fingers II to V."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "fingers_extension"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_digiti_minimi.action",
+   "about": "muscle.extensor_digiti_minimi",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón út duỗi ngón út.",
+    "en": "Extensor digiti minimi extends the little finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "mcp_5_extension",
+    "pip_hand_5_extension",
+    "dip_hand_5_extension"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.action",
+   "about": "muscle.extensor_carpi_ulnaris",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Cơ duỗi cổ tay trụ duỗi và khép bàn tay.",
+    "en": "Extensor carpi ulnaris extends and adducts the hand at the wrist."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "radiocarpal_extension",
+    "radiocarpal_adduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_longus.action",
+   "about": "muscle.abductor_pollicis_longus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái dài dạng ngón cái.",
+    "en": "Abductor pollicis longus abducts the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "cmc_1_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_brevis.action",
+   "about": "muscle.extensor_pollicis_brevis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái ngắn duỗi ngón cái ở khớp bàn ngón.",
+    "en": "Extensor pollicis brevis extends the thumb at its knuckle joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "mcp_1_extension"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_pollicis_longus.action",
+   "about": "muscle.extensor_pollicis_longus",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón cái dài duỗi ngón cái.",
+    "en": "Extensor pollicis longus extends the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "thumb_extension"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.extensor_indicis.action",
+   "about": "muscle.extensor_indicis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "text": {
+    "vi": "Cơ duỗi ngón trỏ duỗi riêng ngón trỏ.",
+    "en": "Extensor indicis extends the index finger on its own."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "motions": [
+    "mcp_2_extension",
+    "pip_hand_2_extension",
+    "dip_hand_2_extension"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_pollicis_brevis.action",
+   "about": "muscle.abductor_pollicis_brevis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón cái ngắn dạng ngón cái.",
+    "en": "Abductor pollicis brevis abducts the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "cmc_1_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_pollicis_brevis.action",
+   "about": "muscle.flexor_pollicis_brevis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón cái ngắn gấp ngón cái ở khớp bàn ngón.",
+    "en": "Flexor pollicis brevis flexes the thumb at its knuckle joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "mcp_1_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_pollicis.action",
+   "about": "muscle.opponens_pollicis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "text": {
+    "vi": "Cơ đối ngón cái đưa ngón cái qua gan tay để đối chiếu với các ngón khác.",
+    "en": "Opponens pollicis brings the thumb across the palm to meet the other fingers (opposition)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "thumb_opposition"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.adductor_pollicis.action",
+   "about": "muscle.adductor_pollicis",
+   "kind": "action",
+   "object": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "text": {
+    "vi": "Cơ khép ngón cái khép ngón cái.",
+    "en": "Adductor pollicis adducts the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "cmc_1_adduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.action",
+   "about": "muscle.abductor_digiti_minimi_hand",
+   "kind": "action",
+   "object": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "text": {
+    "vi": "Cơ dạng ngón út dạng ngón út.",
+    "en": "Abductor digiti minimi abducts the little finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "mcp_5_abduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.action",
+   "about": "muscle.flexor_digiti_minimi_brevis_hand",
+   "kind": "action",
+   "object": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "text": {
+    "vi": "Cơ gấp ngón út ngắn gấp ngón út ở khớp bàn ngón.",
+    "en": "Flexor digiti minimi brevis flexes the little finger at its knuckle joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "mcp_5_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.opponens_digiti_minimi.action",
+   "about": "muscle.opponens_digiti_minimi",
+   "kind": "action",
+   "object": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "text": {
+    "vi": "Cơ đối ngón út xoay xương bàn tay V về phía ngón cái (đối chiếu).",
+    "en": "Opponens digiti minimi turns the fifth metacarpal towards the thumb (opposition)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "little_finger_opposition"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.lumbricals_hand.action",
+   "about": "muscle.lumbricals_hand",
+   "kind": "action",
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "text": {
+    "vi": "Các cơ giun gấp các ngón tay II đến V ở khớp bàn ngón và duỗi ở các khớp gian đốt.",
+    "en": "The lumbricals flex fingers II to V at the knuckle joints and extend them at the interphalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "mcp_2_flexion",
+    "mcp_3_flexion",
+    "mcp_4_flexion",
+    "mcp_5_flexion"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.palmar_interossei.action",
+   "about": "muscle.palmar_interossei",
+   "kind": "action",
+   "object": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt gan tay khép các ngón tay về phía ngón giữa.",
+    "en": "The palmar interossei adduct the fingers towards the middle finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "mcp_2_adduction",
+    "mcp_4_adduction",
+    "mcp_5_adduction"
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.upper_limb_muscles.dorsal_interossei_hand.action",
+   "about": "muscle.dorsal_interossei_hand",
+   "kind": "action",
+   "object": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "text": {
+    "vi": "Các cơ gian cốt mu tay dạng các ngón tay ra xa ngón giữa.",
+    "en": "The dorsal interossei abduct the fingers away from the middle finger."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "openstax-ap-11-5"
+    }
+   ],
+   "motions": [
+    "mcp_2_abduction",
+    "mcp_3_abduction_radial",
+    "mcp_4_abduction"
+   ],
+   "neighbours": []
+  }
+ ],
+ "muscles": []
+}

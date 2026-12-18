@@ -1,1 +1,42 @@
-{"version": 1, "about": "The list of content packs. A pack is a folder under content/ with a pack.json; its id is the id of its section (js/sections.js).", "packs": [{"id": "lower_limb", "url": "content/lower_limb/pack.json"}, {"id": "skull", "url": "content/skull/pack.json"}, {"id": "upper_limb", "url": "content/upper_limb/pack.json"}, {"id": "vertebral_column", "url": "content/vertebral_column/pack.json"}, {"id": "thorax", "url": "content/thorax/pack.json"}, {"id": "pelvis", "url": "content/pelvis/pack.json"}, {"id": "bone_tissue", "url": "content/bone_tissue/pack.json"}, {"id": "lower_limb_muscles", "url": "content/lower_limb_muscles/pack.json"}]}
+{
+ "version": 1,
+ "about": "The list of content packs. A pack is a folder under content/ with a pack.json; its id is the id of its section (js/sections.js).",
+ "packs": [
+  {
+   "id": "lower_limb",
+   "url": "content/lower_limb/pack.json"
+  },
+  {
+   "id": "skull",
+   "url": "content/skull/pack.json"
+  },
+  {
+   "id": "upper_limb",
+   "url": "content/upper_limb/pack.json"
+  },
+  {
+   "id": "vertebral_column",
+   "url": "content/vertebral_column/pack.json"
+  },
+  {
+   "id": "thorax",
+   "url": "content/thorax/pack.json"
+  },
+  {
+   "id": "pelvis",
+   "url": "content/pelvis/pack.json"
+  },
+  {
+   "id": "bone_tissue",
+   "url": "content/bone_tissue/pack.json"
+  },
+  {
+   "id": "lower_limb_muscles",
+   "url": "content/lower_limb_muscles/pack.json"
+  },
+  {
+   "id": "upper_limb_muscles",
+   "url": "content/upper_limb_muscles/pack.json"
+  }
+ ]
+}

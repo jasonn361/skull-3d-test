@@ -1,0 +1,520 @@
+{
+ "version": 1,
+ "pack": "upper_limb_muscles",
+ "about": "muscle -> bone attachments not already in content/upper_limb (tools/arm_muscles)",
+ "relations": [
+  {
+   "id": "r.muscle.pectoralis_major.origin.sternum_body",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "sternum_body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_minor.origin.rib_3",
+   "type": "origin",
+   "a": "muscle.pectoralis_minor",
+   "b": "rib_3",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_minor.origin.1"
+  },
+  {
+   "id": "r.muscle.subclavius.origin.rib_1",
+   "type": "origin",
+   "a": "muscle.subclavius",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.subclavius.origin.1"
+  },
+  {
+   "id": "r.muscle.serratus_anterior.origin.rib_1",
+   "type": "origin",
+   "a": "muscle.serratus_anterior",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.serratus_anterior.origin.1"
+  },
+  {
+   "id": "r.muscle.anconeus.origin.humerus.lateral_epicondyle",
+   "type": "origin",
+   "a": "muscle.anconeus",
+   "b": "humerus.lateral_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.anconeus.origin.1"
+  },
+  {
+   "id": "r.muscle.anconeus.insertion.ulna.olecranon",
+   "type": "insertion",
+   "a": "muscle.anconeus",
+   "b": "ulna.olecranon",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.anconeus.insertion.2"
+  },
+  {
+   "id": "r.muscle.pronator_teres.origin.humerus.medial_epicondyle",
+   "type": "origin",
+   "a": "muscle.pronator_teres",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pronator_teres.origin.1"
+  },
+  {
+   "id": "r.muscle.pronator_teres.origin.ulna.coronoid_process",
+   "type": "origin",
+   "a": "muscle.pronator_teres",
+   "b": "ulna.coronoid_process",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pronator_teres.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_radialis.origin.humerus.medial_epicondyle",
+   "type": "origin",
+   "a": "muscle.flexor_carpi_radialis",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_carpi_radialis.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_radialis.insertion.metacarpal_2.base",
+   "type": "insertion",
+   "a": "muscle.flexor_carpi_radialis",
+   "b": "metacarpal_2.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_radialis.insertion.metacarpal_3.base",
+   "type": "insertion",
+   "a": "muscle.flexor_carpi_radialis",
+   "b": "metacarpal_3.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmaris_longus.origin.humerus.medial_epicondyle",
+   "type": "origin",
+   "a": "muscle.palmaris_longus",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmaris_longus.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_ulnaris.origin.humerus.medial_epicondyle",
+   "type": "origin",
+   "a": "muscle.flexor_carpi_ulnaris",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_ulnaris.origin.ulna.olecranon",
+   "type": "origin",
+   "a": "muscle.flexor_carpi_ulnaris",
+   "b": "ulna.olecranon",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_ulnaris.insertion.hamate.hook",
+   "type": "insertion",
+   "a": "muscle.flexor_carpi_ulnaris",
+   "b": "hamate.hook",
+   "depth": "extra",
+   "fact": "f.upper_limb_muscles.flexor_carpi_ulnaris.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_ulnaris.insertion.metacarpal_5.base",
+   "type": "insertion",
+   "a": "muscle.flexor_carpi_ulnaris",
+   "b": "metacarpal_5.base",
+   "depth": "extra",
+   "fact": "f.upper_limb_muscles.flexor_carpi_ulnaris.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.origin.humerus.medial_epicondyle",
+   "type": "origin",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.origin.radius.anterior_surface",
+   "type": "origin",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "radius.anterior_surface",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.insertion.middle_phalanx_hand_2.base",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "middle_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.insertion.middle_phalanx_hand_3.base",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "middle_phalanx_hand_3.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.insertion.middle_phalanx_hand_4.base",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "middle_phalanx_hand_4.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.insertion.middle_phalanx_hand_5.base",
+   "type": "insertion",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "middle_phalanx_hand_5.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_longus.insertion.distal_phalanx_hand_1.base",
+   "type": "insertion",
+   "a": "muscle.flexor_pollicis_longus",
+   "b": "distal_phalanx_hand_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_pollicis_longus.insertion.1"
+  },
+  {
+   "id": "r.muscle.brachioradialis.insertion.radius.styloid_process",
+   "type": "insertion",
+   "a": "muscle.brachioradialis",
+   "b": "radius.styloid_process",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.brachioradialis.insertion.1"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_radialis_brevis.origin.humerus.lateral_epicondyle",
+   "type": "origin",
+   "a": "muscle.extensor_carpi_radialis_brevis",
+   "b": "humerus.lateral_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum.origin.humerus.lateral_epicondyle",
+   "type": "origin",
+   "a": "muscle.extensor_digitorum",
+   "b": "humerus.lateral_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_digitorum.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum.insertion.middle_phalanx_hand_2.base",
+   "type": "insertion",
+   "a": "muscle.extensor_digitorum",
+   "b": "middle_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_digitorum.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum.insertion.middle_phalanx_hand_3.base",
+   "type": "insertion",
+   "a": "muscle.extensor_digitorum",
+   "b": "middle_phalanx_hand_3.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_digitorum.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum.insertion.middle_phalanx_hand_4.base",
+   "type": "insertion",
+   "a": "muscle.extensor_digitorum",
+   "b": "middle_phalanx_hand_4.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_digitorum.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum.insertion.middle_phalanx_hand_5.base",
+   "type": "insertion",
+   "a": "muscle.extensor_digitorum",
+   "b": "middle_phalanx_hand_5.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_digitorum.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_digiti_minimi.origin.humerus.lateral_epicondyle",
+   "type": "origin",
+   "a": "muscle.extensor_digiti_minimi",
+   "b": "humerus.lateral_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_digiti_minimi.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_digiti_minimi.insertion.middle_phalanx_hand_5.base",
+   "type": "insertion",
+   "a": "muscle.extensor_digiti_minimi",
+   "b": "middle_phalanx_hand_5.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_ulnaris.origin.humerus.lateral_epicondyle",
+   "type": "origin",
+   "a": "muscle.extensor_carpi_ulnaris",
+   "b": "humerus.lateral_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_ulnaris.origin.ulna.posterior_border",
+   "type": "origin",
+   "a": "muscle.extensor_carpi_ulnaris",
+   "b": "ulna.posterior_border",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_longus.origin.radius.posterior_surface",
+   "type": "origin",
+   "a": "muscle.abductor_pollicis_longus",
+   "b": "radius.posterior_surface",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_pollicis_longus.origin.1"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_longus.origin.ulna.posterior_surface",
+   "type": "origin",
+   "a": "muscle.abductor_pollicis_longus",
+   "b": "ulna.posterior_surface",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_pollicis_longus.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_brevis.origin.radius.posterior_surface",
+   "type": "origin",
+   "a": "muscle.extensor_pollicis_brevis",
+   "b": "radius.posterior_surface",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_brevis.insertion.proximal_phalanx_hand_1.base",
+   "type": "insertion",
+   "a": "muscle.extensor_pollicis_brevis",
+   "b": "proximal_phalanx_hand_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_pollicis_brevis.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_longus.origin.ulna.posterior_surface",
+   "type": "origin",
+   "a": "muscle.extensor_pollicis_longus",
+   "b": "ulna.posterior_surface",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_pollicis_longus.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_longus.insertion.distal_phalanx_hand_1.base",
+   "type": "insertion",
+   "a": "muscle.extensor_pollicis_longus",
+   "b": "distal_phalanx_hand_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_pollicis_longus.insertion.2"
+  },
+  {
+   "id": "r.muscle.extensor_indicis.origin.ulna.posterior_surface",
+   "type": "origin",
+   "a": "muscle.extensor_indicis",
+   "b": "ulna.posterior_surface",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_indicis.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_indicis.insertion.middle_phalanx_hand_2.base",
+   "type": "insertion",
+   "a": "muscle.extensor_indicis",
+   "b": "middle_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.extensor_indicis.insertion.2"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_brevis.origin.scaphoid.tubercle",
+   "type": "origin",
+   "a": "muscle.abductor_pollicis_brevis",
+   "b": "scaphoid.tubercle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_brevis.origin.trapezium.tubercle",
+   "type": "origin",
+   "a": "muscle.abductor_pollicis_brevis",
+   "b": "trapezium.tubercle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_brevis.insertion.proximal_phalanx_hand_1.base",
+   "type": "insertion",
+   "a": "muscle.abductor_pollicis_brevis",
+   "b": "proximal_phalanx_hand_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_pollicis_brevis.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_brevis.origin.trapezium.tubercle",
+   "type": "origin",
+   "a": "muscle.flexor_pollicis_brevis",
+   "b": "trapezium.tubercle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_brevis.insertion.proximal_phalanx_hand_1.base",
+   "type": "insertion",
+   "a": "muscle.flexor_pollicis_brevis",
+   "b": "proximal_phalanx_hand_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_pollicis_brevis.insertion.2"
+  },
+  {
+   "id": "r.muscle.opponens_pollicis.origin.trapezium.tubercle",
+   "type": "origin",
+   "a": "muscle.opponens_pollicis",
+   "b": "trapezium.tubercle",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.opponens_pollicis.origin.1"
+  },
+  {
+   "id": "r.muscle.opponens_pollicis.insertion.metacarpal_1.body",
+   "type": "insertion",
+   "a": "muscle.opponens_pollicis",
+   "b": "metacarpal_1.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.opponens_pollicis.insertion.2"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.origin.metacarpal_3.body",
+   "type": "origin",
+   "a": "muscle.adductor_pollicis",
+   "b": "metacarpal_3.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.adductor_pollicis.origin.1"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.origin.capitate",
+   "type": "origin",
+   "a": "muscle.adductor_pollicis",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.adductor_pollicis.origin.1"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.insertion.proximal_phalanx_hand_1.base",
+   "type": "insertion",
+   "a": "muscle.adductor_pollicis",
+   "b": "proximal_phalanx_hand_1.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.adductor_pollicis.insertion.2"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi_hand.origin.pisiform",
+   "type": "origin",
+   "a": "muscle.abductor_digiti_minimi_hand",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_digiti_minimi_hand.origin.1"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi_hand.insertion.proximal_phalanx_hand_5.base",
+   "type": "insertion",
+   "a": "muscle.abductor_digiti_minimi_hand",
+   "b": "proximal_phalanx_hand_5.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.abductor_digiti_minimi_hand.insertion.2"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis_hand.origin.hamate.hook",
+   "type": "origin",
+   "a": "muscle.flexor_digiti_minimi_brevis_hand",
+   "b": "hamate.hook",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis_hand.insertion.proximal_phalanx_hand_5.base",
+   "type": "insertion",
+   "a": "muscle.flexor_digiti_minimi_brevis_hand",
+   "b": "proximal_phalanx_hand_5.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.insertion.2"
+  },
+  {
+   "id": "r.muscle.opponens_digiti_minimi.origin.hamate.hook",
+   "type": "origin",
+   "a": "muscle.opponens_digiti_minimi",
+   "b": "hamate.hook",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.opponens_digiti_minimi.origin.1"
+  },
+  {
+   "id": "r.muscle.opponens_digiti_minimi.insertion.metacarpal_5.body",
+   "type": "insertion",
+   "a": "muscle.opponens_digiti_minimi",
+   "b": "metacarpal_5.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.origin.metacarpal_2.body",
+   "type": "origin",
+   "a": "muscle.palmar_interossei",
+   "b": "metacarpal_2.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.origin.metacarpal_4.body",
+   "type": "origin",
+   "a": "muscle.palmar_interossei",
+   "b": "metacarpal_4.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.origin.metacarpal_5.body",
+   "type": "origin",
+   "a": "muscle.palmar_interossei",
+   "b": "metacarpal_5.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.origin.1"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_2.base",
+   "type": "insertion",
+   "a": "muscle.palmar_interossei",
+   "b": "proximal_phalanx_hand_2.base",
+   "depth": "extra",
+   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.origin.metacarpal_3.body",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "metacarpal_3.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.insertion.proximal_phalanx_hand_3.base",
+   "type": "insertion",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "proximal_phalanx_hand_3.base",
+   "depth": "extra",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
+  }
+ ],
+ "notes": []
+}

@@ -2194,6 +2194,11 @@
 "ta": "A04.7.02.056",
 "ta_en": "abductor hallucis"
 },
+"muscle.abductor_pollicis_brevis": {
+"la": "m. brevis abductor pollicis",
+"ta": "A04.6.02.054",
+"ta_en": "abductor pollicis brevis"
+},
 "muscle.abductor_pollicis_longus": {
 "la": "m. abductor pollicis longus",
 "ta": "A04.6.02.049",
@@ -2213,6 +2218,16 @@
 "la": "m. adductor magnus",
 "ta": "A04.7.02.028",
 "ta_en": "adductor magnus"
+},
+"muscle.adductor_pollicis": {
+"la": "m. adductor pollicis",
+"ta": "A04.6.02.059",
+"ta_en": "adductor pollicis"
+},
+"muscle.anconeus": {
+"la": "m. anconeus",
+"ta": "A04.6.02.023",
+"ta_en": "anconeus"
 },
 "muscle.biceps_brachii": {
 "la": "m. biceps brachii",
@@ -2279,6 +2294,16 @@
 "ta": "A04.6.02.045",
 "ta_en": "extensor carpi ulnaris"
 },
+"muscle.extensor_digiti_minimi": {
+"la": "m. extensor digiti minimi",
+"ta": "A04.6.02.044",
+"ta_en": "extensor digiti minimi"
+},
+"muscle.extensor_digitorum": {
+"la": "m. extensor digitorum",
+"ta": "A04.6.02.042",
+"ta_en": "extensor digitorum"
+},
 "muscle.extensor_digitorum_brevis": {
 "la": "m. extensor digitorum brevis",
 "ta": "A04.7.02.055",
@@ -2298,6 +2323,16 @@
 "la": "m. extensor hallucis longus",
 "ta": "A04.7.02.040",
 "ta_en": "extensor hallucis longus"
+},
+"muscle.extensor_indicis": {
+"la": "m. extensor indicis",
+"ta": "A04.6.02.052",
+"ta_en": "extensor indicis"
+},
+"muscle.extensor_pollicis_brevis": {
+"la": "m. brevis extensor pollicis",
+"ta": "A04.6.02.050",
+"ta_en": "extensor pollicis brevis"
 },
 "muscle.extensor_pollicis_longus": {
 "la": "m. extensor pollicis longus",
@@ -2324,6 +2359,11 @@
 "ta": "A04.7.02.039",
 "ta_en": "fibularis tertius"
 },
+"muscle.flexor_carpi_radialis": {
+"la": "m. radialis flexor carpi",
+"ta": "A04.6.02.028",
+"ta_en": "flexor carpi radialis"
+},
 "muscle.flexor_carpi_ulnaris": {
 "la": "m. flexor carpi ulnaris",
 "ta": "A04.6.02.030",
@@ -2349,6 +2389,11 @@
 "ta": "A04.6.02.036",
 "ta_en": "flexor digitorum profundus"
 },
+"muscle.flexor_digitorum_superficialis": {
+"la": "m. flexor digitorum superficialis",
+"ta": "A04.6.02.033",
+"ta_en": "flexor digitorum superficialis"
+},
 "muscle.flexor_hallucis_brevis": {
 "la": "m. brevis flexor hallucis",
 "ta": "A04.7.02.057",
@@ -2358,6 +2403,11 @@
 "la": "m. flexor hallucis longus",
 "ta": "A04.7.02.053",
 "ta_en": "flexor hallucis longus"
+},
+"muscle.flexor_pollicis_brevis": {
+"la": "m. brevis flexor pollicis",
+"ta": "A04.6.02.055",
+"ta_en": "flexor pollicis brevis"
 },
 "muscle.flexor_pollicis_longus": {
 "la": "m. flexor pollicis longus",
@@ -2493,6 +2543,26 @@
 "la": "m. omohyoideus",
 "ta": "A04.2.04.003",
 "ta_en": "omohyoid"
+},
+"muscle.opponens_digiti_minimi": {
+"la": "m. opponens digiti minimi",
+"ta": "A04.6.02.064",
+"ta_en": "opponens digiti minimi"
+},
+"muscle.opponens_pollicis": {
+"la": "m. opponens pollicis",
+"ta": "A04.6.02.058",
+"ta_en": "opponens pollicis"
+},
+"muscle.palmar_interossei": {
+"la": "mm. interossei palmares",
+"ta": "A04.6.02.067",
+"ta_en": "palmar interossei"
+},
+"muscle.palmaris_longus": {
+"la": "m. palmaris longus",
+"ta": "A04.6.02.029",
+"ta_en": "palmaris longus"
 },
 "muscle.pectineus": {
 "la": "m. pectineus",
