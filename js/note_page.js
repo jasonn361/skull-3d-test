@@ -14,6 +14,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
+import { latinOf } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
@@ -284,6 +285,13 @@ const marksList = ( marks ) => Object.keys( marks || {} ).map( ( k ) => ( { stro
 // page take it) with bg.label = { layout, crop, pic, pins: [ { id, x, y } ], rows: [ { x, y, w } ] }
 // in sheet units; its picture is the page's still.
 const LABEL_MAX = 10;
+const LABEL_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif';
+let measureCtx = null;
+// the drawn width of text in a CSS font (to set the Latin name after an answer)
+function textWidth( text, font ) {
+  try { measureCtx = measureCtx || document.createElement( 'canvas' ).getContext( '2d' ); measureCtx.font = font; return measureCtx.measureText( String( text || '' ) ).width; }
+  catch ( e ) { return String( text || '' ).length * 7; }
+}
 export function labelRows( sheet, n, below, top ) {
   const rows = [];
   if ( ! below ) {
@@ -1776,6 +1784,16 @@ class NotePage {
       a.style.color = labelColour( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
+      // the Vietnamese page: the official Latin name after the answer, on the same line (a line of its
+      // own would sit beside the next row's number)
+      const la = latinOf( this.label.pins[ i ]?.id );
+      const nw = la ? textWidth( names[ i ], '400 13px ' + LABEL_FONT ) + 10 : 0;
+      if ( la && nw < r.w - 90 ) {
+        const l = el( 'span', 'np-label-latin', la );
+        l.lang = 'la';
+        l.style.left = ( r.x + 30 + nw ) + 'px'; l.style.top = ( r.y + 20 ) + 'px'; l.style.width = ( r.w - 30 - nw ) + 'px';
+        box.append( l );
+      }
     } );
     return box;
   }
@@ -1812,7 +1830,15 @@ class NotePage {
     if ( ! this.answers || this.closed ) return;
     c.fillStyle = '#5b6b82'; c.font = '400 13px ' + font;
     const names = this.answerNames();
-    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => { c.fillStyle = labelColour( i ); c.fillText( names[ i ], r.x + 30, r.y + 33 ); } );
+    L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
+      c.fillStyle = labelColour( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
+      const la = latinOf( L.pins[ i ]?.id ), nw = la ? c.measureText( names[ i ] ).width + 10 : 0;
+      if ( la && nw < r.w - 90 ) {
+        c.fillStyle = '#5b6b82'; c.font = 'italic 400 11.5px ' + font;
+        let s = la; while ( s.length > 3 && c.measureText( s ).width > r.w - 30 - nw ) s = s.slice( 0, -2 );
+        c.fillText( s === la ? la : s + '…', r.x + 30 + nw, r.y + 33 );
+      }
+    } );
   }
   syncSel( info ) {
     if ( this.closed ) return;

@@ -9,9 +9,9 @@ import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guar
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
-import { SECTIONS, REGISTRY, chooseSection } from './sections.js';
-import { RegionPicker, LayerChips, OtherRegions, layerOf } from './region_picker.js';
-import { loadAltNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
+import { SECTIONS, REGISTRY, chooseSection, sectionFromRegion } from './sections.js';
+import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './region_picker.js';
+import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 import { readJson, joinManifests, allUrls } from './joined.js';
 
@@ -38,6 +38,8 @@ const section = chooseSection( S.section );
 loadRenames();
 // alt_names.json: the "còn gọi: …" line under a Vietnamese name; a card drawn before it arrived is redrawn
 loadAltNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
+// latin_names.json: the "Tên Latin: …" line (Vietnamese page only); a card drawn before it arrived is redrawn
+loadLatinNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
 const SETTINGS_KEY = 'skull.settings';
 const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
 
@@ -252,7 +254,7 @@ async function start() {
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
-      section,
+      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -293,7 +295,7 @@ async function start() {
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
   const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
-    setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
+    setDrawerOpen: setPartsOpen, openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
     topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
@@ -306,6 +308,8 @@ async function start() {
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
   viewer.setOutlines( state.outlines );
+  // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
+  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   viewer.on( 'select', onSelect );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
@@ -747,16 +751,38 @@ function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setO
 function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
 
 // ---- controls ----
+// a section by id: a ready one, or a choice of the region and layer picker made now (js/mix.js)
+function sectionById( id ) {
+  let entry = SECTIONS.find( ( e ) => e.id === id );
+  if ( entry ) return entry;
+  if ( ! window.SkullMix?.ensure( REGISTRY, id ) ) return null;
+  const region = REGISTRY.regions.find( ( r ) => r.id === id );
+  entry = region ? sectionFromRegion( region ) : null;
+  if ( entry ) SECTIONS.push( entry );
+  return entry;
+}
+// the layers of a section to turn off at the start: those it holds that the choice left out (the skull's teeth)
+function offFor( id, layers ) {
+  const M = window.SkullMix, sel = M?.selectionOf( REGISTRY, id );
+  if ( ! sel ) return '';
+  const has = new Set( sel.layers );
+  for ( const r of sel.regions ) for ( const l of M.layersOf( REGISTRY, r ) ) if ( l === 'bone' || l === 'tooth' ) has.add( l );
+  return [ ...has ].filter( ( l ) => ! ( layers || [] ).includes( l ) ).join( ',' );
+}
 function wireSectionControls() {
   const button = $( 'section-btn' ), list = $( 'section-list' ), row = $( 'region-row' );
   // the region picker (brief 06 B4): every region of the registry, the coming ones faint
   sectionMenu = new DisplayMenu( { button, menu: list, credits: $( 'credits-link' ), align: 'left', maxWidth: 600,
     onChange: ( open ) => {
       row.setAttribute( 'aria-expanded', String( open ) );
-      if ( open ) { menu.close(); loadLayers(); } else picker?.unsay();
+      if ( open ) { menu.close(); loadLayers(); picker?.reset(); picker?.sync(); } else picker?.unsay();
     } } );
-  picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName,
-    onPick: ( region ) => { const entry = SECTIONS.find( ( e ) => e.id === region.id ); if ( entry ) switchSection( entry ); },
+  picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
+    onPick: ( id, layers ) => {
+      // the same section: its layers are turned on or off where they are
+      if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', 'tooth', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); return; }
+      const entry = sectionById( id ); if ( entry ) switchSection( entry, null, { off: offFor( id, layers ) } );
+    },
     onClose: () => sectionMenu.close() } );
   // the "Region" line of the Parts panel opens the same picker
   row.querySelector( '.region-row-v' ).textContent = t( section.labelKey );
@@ -806,7 +832,7 @@ function switchUrl( entry, select = null, extra = null ) {
   // a part found in another region (the search's "In other regions"): the new page opens it
   if ( select ) p.select = select;
   // brief 38: a note page's band of the other region: its Notes tab and that page (tab, notes)
-  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
+  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
@@ -847,19 +873,38 @@ function loadLayers() {
       .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
       .then( ( d ) => { treeLayers = Array.isArray( d?.layers ) ? d.layers : []; } )
       .catch( ( e ) => { console.warn( 'layer names not loaded:', e && e.message ); treeLayers = []; } )
-      .then( () => { refreshTree(); picker?.refresh(); chips?.sync(); } );
+      .then( () => { refreshTree(); picker?.refresh(); chips?.sync(); layerBar?.build(); } );
   }
   return layersLoad;
 }
 const layerName = ( id ) => nameOf( ( Array.isArray( treeLayers ) ? treeLayers : [] ).find( ( l ) => l.id === id ) );
 
-// The layer buttons (two layers or more in the region): hide or show a whole layer, as its eyes do
+// The layer buttons of the Parts panel and the layer bar in the view (two layers or more): a layer on or off
+// (person, 2026-12-17: only these toggles hide a layer, "Show all" does not bring it back)
+let layerBar = null;
 function wireLayerChips() {
   const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
+  const layerOfId = ( pid ) => { const p = manifest.parts.find( ( q ) => q.id === pid ); return p ? layerOf( p ) : null; };
+  const setOff = ( id, off ) => { if ( viewer ) { blurSearch(); viewer.setLayerOff( id, off ); } chips?.sync(); layerBar?.sync(); };
   chips = new LayerChips( { box: $( 'layer-chips' ), layers: section.layers, parts: partsOf, layerName,
-    isHidden: ( id ) => !! viewer?.parts.get( id )?.hidden,
-    setHidden: ( ids, hidden ) => { if ( viewer ) { blurSearch(); eyeTap( ids, hidden ); } } } );
-  if ( chips.shown ) loadLayers();
+    isHidden: ( pid ) => !! viewer?.layerOff.has( layerOfId( pid ) ),
+    setHidden: ( ids, hidden ) => { const l = layerOfId( ids[ 0 ] ); if ( l ) setOff( l, hidden ); } } );
+  // the bar: the layers of the regions shown (a layer they have but this view has not loaded opens it)
+  const M = window.SkullMix, sel = M?.selectionOf( REGISTRY, section.id ) || { regions: [ section.id ], layers: [] };
+  const offered = new Set();
+  for ( const r of sel.regions ) for ( const l of M?.layersOf( REGISTRY, r ) || [] ) offered.add( l );
+  for ( const l of section.layers || [] ) offered.add( l );
+  const loaded = ( id ) => partsOf( id ).length > 0;
+  layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
+    layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
+    loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
+    add: ( id ) => {
+      const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
+      const target = M?.resolve( REGISTRY, sel.regions, on );
+      const entry = target && sectionById( target );
+      if ( entry && entry !== section ) switchSection( entry, null, { off: offFor( target, on ) } );
+    } } );
+  if ( chips.shown || ! $( 'layer-bar' ).hidden ) loadLayers();
 }
 
 // The cover goes once the first frame is drawn (and the Parts tree, when the drawer is to be open).
@@ -972,7 +1017,7 @@ function wireControls() {
     // a notice that is up is written again (the slow-model note keeps its mark: it goes when the model arrives)
     { const was = slowNote?.isConnected; ui.refreshNotice(); if ( was ) slowNote = $( 'notice' ).firstChild; }
     refreshTree();
-    picker?.refresh();
+    picker?.refresh(); layerBar?.build();
     $( 'region-row' ).querySelector( '.region-row-v' ).textContent = t( section.labelKey );
     if ( others?.hits.length ) others.update( $( 'parts-search' ).value );
     syncDrawerLabel();
