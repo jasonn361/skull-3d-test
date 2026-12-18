@@ -142,7 +142,7 @@ write(C + 'cards.json', {'version': 1, 'cards': cards})
 write(C + 'facts.json', {'version': 1, 'facts': facts, 'muscles': []})
 sub = {}
 for m, sid, en, vi, obj in SUBPARTS:
-    sub.setdefault(f'muscle.{m}_r', []).append({'id': f'muscle.{m}.{sid}', 'en': en, 'vi': vi, 'source_object': obj})
+    sub.setdefault(f'muscle.{m}_r', []).append({'id': sid, 'en': en, 'vi': vi, 'source_object': obj})
 write(C + 'subparts.json', sub)
 write(C + 'tips.json', {'version': 1, 'about': 'no memory tips for muscles yet (a tip needs a real source)', 'parts': {}})
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')) or not read(C + 'questions.json').get('questions'):
@@ -230,6 +230,7 @@ member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['muscle'],
           'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
           'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True,
           'layer_of': [BONES], 'motions': f'content/{MID}/motions.json'}
+if os.path.exists(os.path.join(ROOT, f'models/{MID}/baked_lines.json')): member['baked_lines'] = True  # (tools/baked_lines/bake.py)
 armr = next(r for r in reg['regions'] if r['id'] == BONES)
 view = {'id': VIEW, 'status': 'ready', 'label': vtree['label'], 'vi_draft': False, 'group': 'limbs',
         'members': [BONES, MID], 'tree': f'content/{VIEW}/tree.json', 'layers': ['bone', 'muscle'],

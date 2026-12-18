@@ -1,19 +1,19 @@
 {
  "muscle.pectoralis_major_r": [
   {
-   "id": "muscle.pectoralis_major.clavicular_head",
+   "id": "clavicular_head",
    "en": "clavicular head",
    "vi": "đầu đòn",
    "source_object": "Clavicular head of pectoralis major muscle.r"
   },
   {
-   "id": "muscle.pectoralis_major.sternocostal_head",
+   "id": "sternocostal_head",
    "en": "sternocostal head",
    "vi": "đầu ức sườn",
    "source_object": "Sternocostal head of pectoralis major muscle.r"
   },
   {
-   "id": "muscle.pectoralis_major.abdominal_part",
+   "id": "abdominal_part",
    "en": "abdominal part",
    "vi": "phần bụng",
    "source_object": "(Abdominal part of pectoralis major muscle).r"
@@ -21,19 +21,19 @@
  ],
  "muscle.deltoid_r": [
   {
-   "id": "muscle.deltoid.clavicular_part",
+   "id": "clavicular_part",
    "en": "clavicular part",
    "vi": "phần đòn",
    "source_object": "Clavicular part of deltoid muscle.r"
   },
   {
-   "id": "muscle.deltoid.acromial_part",
+   "id": "acromial_part",
    "en": "acromial part",
    "vi": "phần cùng vai",
    "source_object": "Acromial part of deltoid muscle.r"
   },
   {
-   "id": "muscle.deltoid.spinal_part",
+   "id": "spinal_part",
    "en": "spinal part",
    "vi": "phần gai vai",
    "source_object": "Scapular spinal part of deltoid muscle.r"
@@ -41,13 +41,13 @@
  ],
  "muscle.biceps_brachii_r": [
   {
-   "id": "muscle.biceps_brachii.long_head",
+   "id": "long_head",
    "en": "long head",
    "vi": "đầu dài",
    "source_object": "Long head of biceps brachii.r"
   },
   {
-   "id": "muscle.biceps_brachii.short_head",
+   "id": "short_head",
    "en": "short head",
    "vi": "đầu ngắn",
    "source_object": "Short head of biceps brachii.r"
@@ -55,19 +55,19 @@
  ],
  "muscle.triceps_brachii_r": [
   {
-   "id": "muscle.triceps_brachii.long_head",
+   "id": "long_head",
    "en": "long head",
    "vi": "đầu dài",
    "source_object": "Long head of triceps brachii.r"
   },
   {
-   "id": "muscle.triceps_brachii.lateral_head",
+   "id": "lateral_head",
    "en": "lateral head",
    "vi": "đầu ngoài",
    "source_object": "Lateral head of triceps brachii.r"
   },
   {
-   "id": "muscle.triceps_brachii.medial_head",
+   "id": "medial_head",
    "en": "medial head",
    "vi": "đầu trong",
    "source_object": "Medial head of triceps brachii.r"
@@ -75,13 +75,13 @@
  ],
  "muscle.pronator_teres_r": [
   {
-   "id": "muscle.pronator_teres.humeral_head",
+   "id": "humeral_head",
    "en": "humeral head",
    "vi": "đầu cánh tay",
    "source_object": "Superficial head of pronator teres.r"
   },
   {
-   "id": "muscle.pronator_teres.ulnar_head",
+   "id": "ulnar_head",
    "en": "ulnar head",
    "vi": "đầu trụ",
    "source_object": "Deep head of pronator teres.r"
@@ -89,13 +89,13 @@
  ],
  "muscle.flexor_carpi_ulnaris_r": [
   {
-   "id": "muscle.flexor_carpi_ulnaris.humeral_head",
+   "id": "humeral_head",
    "en": "humeral head",
    "vi": "đầu cánh tay",
    "source_object": "Humeral head of flexor carpi ulnaris.r"
   },
   {
-   "id": "muscle.flexor_carpi_ulnaris.ulnar_head",
+   "id": "ulnar_head",
    "en": "ulnar head",
    "vi": "đầu trụ",
    "source_object": "Ulnar head of flexor carpi ulnaris.r"
@@ -103,13 +103,13 @@
  ],
  "muscle.flexor_digitorum_superficialis_r": [
   {
-   "id": "muscle.flexor_digitorum_superficialis.humero_ulnar_head",
+   "id": "humero_ulnar_head",
    "en": "humero-ulnar head",
    "vi": "đầu cánh tay–trụ",
    "source_object": "Humero-ulnar head of flexor digitorum superficialis.r"
   },
   {
-   "id": "muscle.flexor_digitorum_superficialis.radial_head",
+   "id": "radial_head",
    "en": "radial head",
    "vi": "đầu quay",
    "source_object": "Radial head of flexor digitorum superficialis.r"
@@ -117,13 +117,13 @@
  ],
  "muscle.extensor_carpi_ulnaris_r": [
   {
-   "id": "muscle.extensor_carpi_ulnaris.humeral_head",
+   "id": "humeral_head",
    "en": "humeral head",
    "vi": "đầu cánh tay",
    "source_object": "Humeral head of extensor carpi ulnaris.r"
   },
   {
-   "id": "muscle.extensor_carpi_ulnaris.ulnar_head",
+   "id": "ulnar_head",
    "en": "ulnar head",
    "vi": "đầu trụ",
    "source_object": "Ulnar head of extensor carpi ulnaris.r"
@@ -131,13 +131,13 @@
  ],
  "muscle.flexor_pollicis_brevis_r": [
   {
-   "id": "muscle.flexor_pollicis_brevis.superficial_head",
+   "id": "superficial_head",
    "en": "superficial head",
    "vi": "đầu nông",
    "source_object": "Superficial head of flexor pollicis brevis.r"
   },
   {
-   "id": "muscle.flexor_pollicis_brevis.deep_head",
+   "id": "deep_head",
    "en": "deep head",
    "vi": "đầu sâu",
    "source_object": "Deep head of flexor pollicis brevis.r"
@@ -145,13 +145,13 @@
  ],
  "muscle.adductor_pollicis_r": [
   {
-   "id": "muscle.adductor_pollicis.oblique_head",
+   "id": "oblique_head",
    "en": "oblique head",
    "vi": "đầu chéo",
    "source_object": "Oblique head of adductor pollicis.r"
   },
   {
-   "id": "muscle.adductor_pollicis.transverse_head",
+   "id": "transverse_head",
    "en": "transverse head",
    "vi": "đầu ngang",
    "source_object": "Transverse head of adductor pollicis.r"
