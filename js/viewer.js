@@ -6,6 +6,7 @@ import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-
 import { buildTrees, treeWorkerState } from './tree_worker.js'; // brief 07: the pick trees in a worker
 import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
 import { SKULL, POLE, packedName } from './sections.js';
+import { fetchRetry } from './net.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
 import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
@@ -669,7 +670,7 @@ export class Viewer {
 
   async _loadGhost( model ) {
     // brief 07: the packed twin first, the plain file when it cannot be read
-    const get = async ( url ) => { const r = await fetch( url ); if ( ! r.ok ) throw new Error( 'HTTP ' + r.status + ' for ' + url ); const b = await r.arrayBuffer(); return ( await loaderFor( b ) ).parseAsync( b, '' ); };
+    const get = async ( url ) => { const r = await fetchRetry( url ); if ( ! r.ok ) throw new Error( 'HTTP ' + r.status + ' for ' + url ); const b = await r.arrayBuffer(); return ( await loaderFor( b ) ).parseAsync( b, '' ); };
     let gltf;
     if ( this.section.packed && ! this.meshoptOff ) {
       try { gltf = await get( packedName( model.file ) ); } catch ( e ) { this.meshoptOff = true; }
@@ -744,9 +745,10 @@ export class Viewer {
     let resPromise;
     if ( early && early.level === name && early.response ) {
       start = early.start;
-      resPromise = early.response;
+      // (the inline script's request failed or the server could not give the file then: asked again here)
+      resPromise = early.response.then( ( r ) => ( r.ok ? r : fetchRetry( url ) ), () => fetchRetry( url ) );
     } else {
-      resPromise = fetch( url );
+      resPromise = fetchRetry( url );
     }
     const res = await resPromise;
     if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
@@ -784,25 +786,41 @@ export class Viewer {
     const expected = this.manifest.levels[ name ].bytes || 0;
     const start = performance.now();
     let got = 0;
-    const buffers = await Promise.all( urls.map( async ( url ) => {
-      const res = await fetch( url );
-      if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
-      if ( ! res.body?.getReader || this.opts.stream === false ) { const b = await res.arrayBuffer(); got += b.byteLength; return b; }
-      const reader = res.body.getReader(), chunks = [];
-      let n = 0;
-      for ( ;; ) {
-        const { done, value } = await reader.read();
-        if ( done ) break;
-        chunks.push( value ); n += value.length; got += value.length;
-        if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) );
+    // (2026-12-18) a layer of the view (a member region with status "member": muscles, nerves, ligaments, the
+    // larynx cartilages) that cannot be had even after the retries is left out (null): its parts stay missing,
+    // the rest of the model is drawn, and the page says so (event 'skipped'). A region's own bones still stop the load.
+    const members = this.section.members || [];
+    const skipped = [];
+    const buffers = await Promise.all( urls.map( async ( url, i ) => {
+      const optional = members[ i ]?.status === 'member';
+      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); } ); } catch ( e ) {
+        if ( ! optional ) throw e;
+        console.warn( 'layer left out:', members[ i ].id, e.message );
+        skipped.push( members[ i ].id );
+        return null;
       }
-      const out = new Uint8Array( n );
-      let at = 0;
-      for ( const c of chunks ) { out.set( c, at ); at += c.length; }
-      return out.buffer;
     } ) );
+    if ( skipped.length ) { this.skippedMembers = [ ...new Set( [ ...( this.skippedMembers || [] ), ...skipped ] ) ]; this.emit( 'skipped', this.skippedMembers ); }
     onProgress?.( 1 );
-    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + b.byteLength, 0 ), packed, url: urls.join( ' + ' ) };
+    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed, url: urls.join( ' + ' ) };
+  }
+
+  // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
+  async _getOne( url, onBytes ) {
+    const res = await fetchRetry( url );
+    if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
+    if ( ! res.body?.getReader || this.opts.stream === false ) { const b = await res.arrayBuffer(); onBytes( b.byteLength ); return b; }
+    const reader = res.body.getReader(), chunks = [];
+    let n = 0;
+    for ( ;; ) {
+      const { done, value } = await reader.read();
+      if ( done ) break;
+      chunks.push( value ); n += value.length; onBytes( value.length );
+    }
+    const out = new Uint8Array( n );
+    let at = 0;
+    for ( const c of chunks ) { out.set( c, at ); at += c.length; }
+    return out.buffer;
   }
 
   // Replace the current geometry with a downloaded level. The old geometry stays
@@ -874,7 +892,7 @@ export class Viewer {
     let failed = null;
     try {
       // (brief 64: a level of a region with members is one file per member)
-      for ( const b of dl.buffers || [ dl.buffer ] ) gltfs.push( await ( await loaderFor( b ) ).parseAsync( b, '' ) );
+      for ( const b of dl.buffers || [ dl.buffer ] ) if ( b ) gltfs.push( await ( await loaderFor( b ) ).parseAsync( b, '' ) );
     } catch ( e ) { failed = e; } finally { this._parsing --; this._learnTry(); }
     if ( failed ) {
       // brief 07: a packed file that cannot be read (no decoder, no WebAssembly): the plain twin, for the rest of the visit

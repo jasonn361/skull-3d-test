@@ -14,6 +14,7 @@ import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './reg
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 import { readJson, joinManifests, allUrls } from './joined.js';
+import { fetchRetry } from './net.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -195,7 +196,7 @@ start().catch( ( e ) => {
 // marked as the connection's (e.net)
 async function fetchJson( url ) {
   try {
-    const r = await fetch( url, { cache: 'no-cache' } );
+    const r = await fetchRetry( url, { cache: 'no-cache' } );
     if ( ! r.ok ) throw new Error( url + ': HTTP ' + r.status );
     return await r.json();
   } catch ( e ) {
@@ -203,6 +204,52 @@ async function fetchJson( url ) {
     err.net = true;
     throw err;
   }
+}
+
+// (2026-12-18) The members' models lists of a view made of regions. A layer (a member region with status
+// "member": muscles, nerves, ligaments, the larynx cartilages) whose list cannot be had even after the retries
+// is left out of the view: the section is made again from the members that came, the rest of the app starts as
+// usual, and a small note says which layer is missing with a "Try again". A region's own bones (status
+// "ready") still stop the start, as before. Notes are filed under each part's home region, so nothing of them changes.
+async function readMemberLists() {
+  const got = await Promise.allSettled( section.manifestUrl.map( fetchJson ) );
+  const members = section.members || [];
+  const lost = members.filter( ( m, i ) => got[ i ].status === 'rejected' );
+  if ( ! lost.length ) return got.map( ( g ) => g.value );
+  const firstError = got.find( ( g ) => g.status === 'rejected' ).reason;
+  const region = ( REGISTRY.regions || [] ).find( ( r ) => r.id === section.id );
+  if ( lost.some( ( m ) => m.status !== 'member' ) || ! region || lost.length === members.length ) throw firstError;
+  const keep = members.filter( ( m ) => ! lost.includes( m ) );
+  const has = ( layer ) => keep.some( ( m ) => ( m.layers || [] ).includes( layer ) );
+  const rebuilt = sectionFromRegion( { ...region, members: keep.map( ( m ) => m.id ), layers: ( region.layers || [ 'bone' ] ).filter( has ) }, REGISTRY.regions );
+  // (packed: the view's own files, its ghost, come as the whole view's do)
+  for ( const k of [ 'default', 'guardKeys', 'detailKey', 'labelKey', 'titleKey', 'packed' ] ) delete rebuilt[ k ];
+  Object.assign( section, rebuilt );
+  for ( const m of lost ) console.warn( 'layer left out:', m.id, got[ members.indexOf( m ) ].reason?.message );
+  noteSkipped( lost.map( ( m ) => m.id ) );
+  return got.filter( ( g ) => g.status === 'fulfilled' ).map( ( g ) => g.value );
+}
+
+// The note for layers left out (their names in the page's language), shown once the model is on screen so that
+// no loading notice takes its place; "Try again" loads the page again (the same view, the same settings).
+const skippedLayers = new Set();
+let skippedShown = false;
+const SKIP_NAMES = { cartilage: { vi: 'sụn', en: 'cartilage' }, muscle: { vi: 'cơ', en: 'muscle' }, ligament: { vi: 'dây chằng', en: 'ligament' },
+  nerve: { vi: 'thần kinh', en: 'nerve' }, vessel: { vi: 'mạch máu', en: 'vessel' }, organ: { vi: 'tạng', en: 'organ' }, bone: { vi: 'xương', en: 'bone' } };
+function noteSkipped( ids ) {
+  for ( const id of ids ) skippedLayers.add( id );
+  if ( viewer?.firstFrameAt ) showSkipped(); else if ( viewer && ! skippedShown ) viewer.on( 'firstframe', () => showSkipped() );
+}
+function showSkipped() {
+  if ( ! skippedLayers.size ) return;
+  skippedShown = true;
+  const text = () => {
+    const lang = getLang() === 'en' ? 'en' : 'vi';
+    const names = [ ...new Set( [ ...skippedLayers ].map( ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id )?.layers?.[ 0 ] ) ) ]
+      .map( ( l ) => SKIP_NAMES[ l ]?.[ lang ] ).filter( Boolean );
+    return names.length ? t( 'layer_skipped' ).replace( '{layers}', names.join( ', ' ) ) : t( 'layer_skipped_any' );
+  };
+  ui.notice( text, 0, { label: () => t( 'retry' ), fn: () => location.reload() } );
 }
 
 function featureAction( name, ...args ) {
@@ -226,6 +273,9 @@ async function start() {
   const shot = ( params.get( 'shot' ) || '' ).match( /^(\d+)x(\d+)$/ );
   if ( shot ) Object.assign( $( 'app' ).style, { right: 'auto', bottom: 'auto', width: shot[ 1 ] + 'px', height: shot[ 2 ] + 'px' } );
   const early = S.early;
+  // (2026-12-18) a view made of regions: the members' models lists first, so that a layer whose list cannot
+  // be had is left out of everything below (its tree, cards, landmarks, models)
+  const memberLists = Array.isArray( section.manifestUrl ) && ! early ? await readMemberLists() : null;
   // Prepare optional data alongside the base model without holding up its first frame.
   const featureLoads = ( section.featureModules || [] ).map( ( url ) => import( url )
     .then( ( module ) => module.prepareFeature( section, { level: state.level } ) )
@@ -237,7 +287,7 @@ async function start() {
   manifest = early ? await early.manifest.catch( () => null ) : null;
   // (a region made of other regions, brief 64: its members' lists joined)
   if ( ! manifest ) manifest = Array.isArray( section.manifestUrl )
-    ? joinManifests( section, await Promise.all( section.manifestUrl.map( fetchJson ) ) ) : await fetchJson( section.manifestUrl );
+    ? joinManifests( section, memberLists || await Promise.all( section.manifestUrl.map( fetchJson ) ) ) : await fetchJson( section.manifestUrl );
   timings.manifest = performance.now();
   applyPalette( manifest );
   initText( manifest.ui_text, section.modelStrings );
@@ -261,6 +311,9 @@ async function start() {
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
     if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
+    // a layer's model file that could not be had (the viewer drew the rest): the same note
+    viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );
+    if ( skippedLayers.size ) viewer.on( 'firstframe', () => showSkipped() );
   } catch ( e ) {
     window.__skullFail?.( 'WebGL 2 context could not be created: ' + ( e && e.message ) );
     return;
