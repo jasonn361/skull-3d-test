@@ -700,9 +700,12 @@ export const CHECKS = [
             await wait( 200 );
             const other = [ ...to.keys() ].find( ( k ) => k !== sel );
             const m = ( k ) => { const e = v.parts.get( k ).mesh.matrix.elements; return [ e[ 12 ], e[ 13 ], e[ 14 ] ]; };
-            const slider = ! hasSlider ? { missing: true } : other ? { sel: mm( Math.hypot( ...m( sel ).map( ( x, i ) => x - ( to.get( sel ) || [ 0, 0, 0 ] )[ i ] ) ) ), twice: mm( Math.hypot( ...m( other ).map( ( x, i ) => x - 2 * to.get( other )[ i ] ) ) ) } : null;
+            const slider = ! hasSlider ? { missing: true } : other ? { sel: mm( Math.hypot( ...m( sel ).map( ( x, i ) => x - ( to.get( sel ) || [ 0, 0, 0 ] )[ i ] ) ) ), twice: mm( Math.hypot( ...m( other ).map( ( x, i ) => x - v._spreadK( other ) * to.get( other )[ i ] ) ) ) } : null;
             scale( 1 );
-            out.push( { sel, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
+            // (2026-12-18, person: the muscles' spread as plain as the bones': a soft layer spreads part by part,
+            // so the few-pieces rule is for bones only; its parts go 3x the plan's distance, times the slider)
+            const soft = [ 'muscle', 'ligament', 'nerve', 'vessel' ].includes( v.parts.get( sel )?.def.layer ) && v._spreadKinds?.size > 1;
+            out.push( { sel, soft, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
           }
           v.setApart( false, 0 );
           // every part, from the region's usual view and from the front: nothing left inside
@@ -731,7 +734,7 @@ export const CHECKS = [
           t.ok( x.covered <= 8, tag + 'the selected part is not covered from the camera (' + x.covered + '% covered)' );
           t.ok( ! x.left.length, tag + 'no two parts are left inside each other', x.left.join( ', ' ) );
           t.ok( ! x.torn.length, tag + 'every group (a jaw with its teeth) moves as one', x.torn.join( ', ' ) );
-          t.ok( x.pieces <= Math.max( 4, Math.ceil( r.parts / 6 ) ), tag + 'the rest moves in a few pieces, not torn apart (' + x.pieces + ' pieces)' );
+          if ( ! x.soft ) t.ok( x.pieces <= Math.max( 4, Math.ceil( r.parts / 6 ) ), tag + 'the rest moves in a few pieces, not torn apart (' + x.pieces + ' pieces)' );
           if ( x.socket ) {
             t.ok( x.socket.back, tag + 'its ' + x.socket.base + ' lets it go: moves back off it along its way out' );
             for ( const [ k, d ] of x.socket.ahead ) t.ok( d >= 4, tag + k + ' in front of its way out moves away along it (' + d + ' mm)' );

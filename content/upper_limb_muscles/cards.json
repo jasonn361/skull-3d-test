@@ -1,0 +1,6155 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "muscle.pectoralis_major",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ ngực lớn",
+    "vi_alt": [],
+    "en": "pectoralis major",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngực lớn khép cánh tay và xoay cánh tay vào trong.",
+      "en": "Pectoralis major adducts the arm and rotates it medially.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.action"
+      ]
+     },
+     {
+      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ ngực lớn bám tận vào mào củ lớn.",
+      "en": "Pectoralis major inserts on the crest of the greater tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.humerus.crest_of_greater_tubercle.pectoralis_major"
+      ]
+     },
+     {
+      "vi": "Cơ ngực lớn do thần kinh ngực ngoài và thần kinh ngực trong chi phối.",
+      "en": "Pectoralis major is supplied by the lateral and medial pectoral nerves.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
+      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+      ]
+     },
+     {
+      "vi": "Cơ ngực lớn được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
+      "en": "Pectoralis major is supplied with blood by the pectoral branch of the thoracoacromial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.pectoralis_minor",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ ngực bé",
+    "vi_alt": [],
+    "en": "pectoralis minor",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngực bé kéo xương vai ra trước và xuống dưới.",
+      "en": "Pectoralis minor pulls the scapula forwards and downwards.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_minor.action"
+      ]
+     },
+     {
+      "vi": "Cơ ngực bé có nguyên ủy ở xương sườn III đến V.",
+      "en": "Pectoralis minor arises from the third to fifth ribs.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_minor.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ ngực bé bám tận vào mỏm quạ.",
+      "en": "Pectoralis minor inserts on the coracoid process.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_minor.from.scapula.coracoid_process.pectoralis_minor"
+      ]
+     },
+     {
+      "vi": "Cơ ngực bé do thần kinh ngực trong chi phối.",
+      "en": "Pectoralis minor is supplied by the medial pectoral nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_minor.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ ngực bé được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
+      "en": "Pectoralis minor is supplied with blood by the pectoral branch of the thoracoacromial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_minor.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.subclavius",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ dưới đòn",
+    "vi_alt": [],
+    "en": "subclavius",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới đòn kéo xương đòn xuống và giữ vững xương đòn.",
+      "en": "Subclavius pulls the clavicle down and steadies it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.action"
+      ]
+     },
+     {
+      "vi": "Cơ dưới đòn có nguyên ủy ở xương sườn I, chỗ nối với sụn sườn.",
+      "en": "Subclavius arises from the first rib at its junction with its costal cartilage.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ dưới đòn bám vào rãnh cơ dưới đòn.",
+      "en": "Subclavius attaches in the subclavian groove.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.from.clavicle.subclavian_groove.subclavius"
+      ]
+     },
+     {
+      "vi": "Cơ dưới đòn bám tận vào rãnh cơ dưới đòn ở mặt dưới 1/3 giữa xương đòn.",
+      "en": "Subclavius inserts in the subclavian groove on the underside of the middle third of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ dưới đòn do thần kinh dưới đòn chi phối.",
+      "en": "Subclavius is supplied by the nerve to subclavius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ dưới đòn được cấp máu bởi nhánh đòn của động mạch cùng vai – ngực.",
+      "en": "Subclavius is supplied with blood by the clavicular branch of the thoracoacromial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.serratus_anterior",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ răng trước",
+    "vi_alt": [],
+    "en": "serratus anterior",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ răng trước kéo xương vai ra trước và xoay xương vai lên trên, giúp giơ tay quá đầu.",
+      "en": "Serratus anterior pulls the scapula forwards and rotates it upwards, so the arm can rise above the head.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.serratus_anterior.action"
+      ]
+     },
+     {
+      "vi": "Cơ răng trước có nguyên ủy bằng các trẽ ở mặt ngoài tám xương sườn trên.",
+      "en": "Serratus anterior arises by slips from the outer surfaces of the first eight ribs.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.serratus_anterior.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ răng trước do thần kinh ngực dài chi phối.",
+      "en": "Serratus anterior is supplied by the long thoracic nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.serratus_anterior.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ răng trước bám tận dọc bờ trong, từ góc trên đến góc dưới.",
+      "en": "Serratus anterior inserts along the medial border, from the superior to the inferior angle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.serratus_anterior.from.scapula.medial_border.serratus_anterior"
+      ]
+     },
+     {
+      "vi": "Cơ răng trước được cấp máu bởi động mạch ngực ngoài.",
+      "en": "Serratus anterior is supplied with blood by the lateral thoracic artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.serratus_anterior.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.deltoid",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ delta",
+    "vi_alt": [],
+    "en": "deltoid",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ delta là cơ dạng cánh tay chính.",
+      "en": "Deltoid is the main abductor of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.deltoid.action"
+      ]
+     },
+     {
+      "vi": "Cơ delta bám tận vào lồi củ delta.",
+      "en": "Deltoid inserts on the deltoid tuberosity.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.deltoid.from.humerus.deltoid_tuberosity.deltoid"
+      ]
+     },
+     {
+      "vi": "Cơ delta do thần kinh nách chi phối.",
+      "en": "Deltoid is supplied by the axillary nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.deltoid.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ delta có nguyên ủy ở 1/3 ngoài bờ trước xương đòn.",
+      "en": "Deltoid arises from the front of the outer third of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.deltoid.from.clavicle.deltoid"
+      ]
+     },
+     {
+      "vi": "Cơ delta có nguyên ủy một phần ở gai vai.",
+      "en": "Part of deltoid arises from the spine of the scapula.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.deltoid.from.scapula.spine.deltoid"
+      ]
+     },
+     {
+      "vi": "Một phần cơ delta bắt nguồn từ mỏm cùng vai.",
+      "en": "Part of deltoid arises from the acromion.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.deltoid.from.scapula.acromion.deltoid"
+      ]
+     },
+     {
+      "vi": "Cơ delta được cấp máu bởi động mạch mũ cánh tay sau.",
+      "en": "Deltoid is supplied with blood by the posterior circumflex humeral artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.deltoid.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.supraspinatus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ trên gai",
+    "vi_alt": [],
+    "en": "supraspinatus",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ trên gai khởi động động tác dạng cánh tay.",
+      "en": "Supraspinatus starts abduction of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supraspinatus.action"
+      ]
+     },
+     {
+      "vi": "Cơ trên gai có nguyên ủy ở hố trên gai.",
+      "en": "Supraspinatus arises from the supraspinous fossa.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supraspinatus.from.scapula.supraspinous_fossa.supraspinatus"
+      ]
+     },
+     {
+      "vi": "Cơ trên gai bám tận vào diện trên của củ lớn.",
+      "en": "Supraspinatus inserts on the upper facet of the greater tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supraspinatus.from.humerus.greater_tubercle.supraspinatus"
+      ]
+     },
+     {
+      "vi": "Cơ trên gai do thần kinh trên vai chi phối.",
+      "en": "Supraspinatus is supplied by the suprascapular nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supraspinatus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ trên gai được cấp máu bởi động mạch trên vai.",
+      "en": "Supraspinatus is supplied with blood by the suprascapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supraspinatus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.infraspinatus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ dưới gai",
+    "vi_alt": [],
+    "en": "infraspinatus",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới gai xoay cánh tay ra ngoài.",
+      "en": "Infraspinatus rotates the arm laterally.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.infraspinatus.action"
+      ]
+     },
+     {
+      "vi": "Cơ dưới gai có nguyên ủy ở hố dưới gai.",
+      "en": "Infraspinatus arises from the infraspinous fossa.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.infraspinatus.from.scapula.infraspinous_fossa.infraspinatus"
+      ]
+     },
+     {
+      "vi": "Cơ dưới gai bám tận vào diện giữa của củ lớn.",
+      "en": "Infraspinatus inserts on the middle facet of the greater tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.infraspinatus.from.humerus.greater_tubercle.infraspinatus"
+      ]
+     },
+     {
+      "vi": "Cơ dưới gai do thần kinh trên vai chi phối.",
+      "en": "Infraspinatus is supplied by the suprascapular nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.infraspinatus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ dưới gai được cấp máu bởi động mạch trên vai.",
+      "en": "Infraspinatus is supplied with blood by the suprascapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.infraspinatus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.teres_minor",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ tròn bé",
+    "vi_alt": [],
+    "en": "teres minor",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tròn bé xoay cánh tay ra ngoài.",
+      "en": "Teres minor rotates the arm laterally.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_minor.action"
+      ]
+     },
+     {
+      "vi": "Cơ tròn bé bám tận vào diện dưới của củ lớn.",
+      "en": "Teres minor inserts on the lower facet of the greater tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_minor.from.humerus.greater_tubercle.teres_minor"
+      ]
+     },
+     {
+      "vi": "Cơ tròn bé do thần kinh nách chi phối.",
+      "en": "Teres minor is supplied by the axillary nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_minor.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ tròn bé có nguyên ủy ở bờ ngoài, mặt lưng.",
+      "en": "Teres minor arises from the lateral border, on the back of the scapula.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_minor.from.scapula.lateral_border.teres_minor"
+      ]
+     },
+     {
+      "vi": "Cơ tròn bé được cấp máu bởi động mạch mũ vai.",
+      "en": "Teres minor is supplied with blood by the circumflex scapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_minor.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.teres_major",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ tròn lớn",
+    "vi_alt": [
+     "cơ tròn to"
+    ],
+    "en": "teres major",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tròn lớn khép cánh tay và xoay cánh tay vào trong.",
+      "en": "Teres major adducts the arm and rotates it medially.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_major.action"
+      ]
+     },
+     {
+      "vi": "Cơ tròn lớn bám tận vào mào củ bé.",
+      "en": "Teres major inserts on the crest of the lesser tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_major.from.humerus.crest_of_lesser_tubercle.teres_major"
+      ]
+     },
+     {
+      "vi": "Cơ tròn lớn do thần kinh dưới vai dưới chi phối.",
+      "en": "Teres major is supplied by the lower subscapular nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_major.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ tròn lớn có nguyên ủy ở phần dưới bờ ngoài.",
+      "en": "Teres major arises from the lower part of the lateral border.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_major.from.scapula.lateral_border.teres_major"
+      ]
+     },
+     {
+      "vi": "Cơ tròn lớn có nguyên ủy ở mặt sau góc dưới.",
+      "en": "Teres major arises from the back of the inferior angle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_major.from.scapula.inferior_angle.teres_major"
+      ]
+     },
+     {
+      "vi": "Cơ tròn lớn được cấp máu bởi động mạch mũ vai.",
+      "en": "Teres major is supplied with blood by the circumflex scapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.teres_major.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.subscapularis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ dưới vai",
+    "vi_alt": [],
+    "en": "subscapularis",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới vai xoay cánh tay vào trong.",
+      "en": "Subscapularis rotates the arm medially.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subscapularis.action"
+      ]
+     },
+     {
+      "vi": "Cơ dưới vai có nguyên ủy ở hố dưới vai.",
+      "en": "Subscapularis arises from the subscapular fossa.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subscapularis.from.scapula.subscapular_fossa.subscapularis"
+      ]
+     },
+     {
+      "vi": "Cơ dưới vai bám tận vào củ bé.",
+      "en": "Subscapularis inserts on the lesser tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subscapularis.from.humerus.lesser_tubercle.subscapularis"
+      ]
+     },
+     {
+      "vi": "Cơ dưới vai do thần kinh dưới vai trên và thần kinh dưới vai dưới chi phối.",
+      "en": "Subscapularis is supplied by the upper and lower subscapular nerves.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subscapularis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ dưới vai được cấp máu bởi động mạch dưới vai.",
+      "en": "Subscapularis is supplied with blood by the subscapular artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subscapularis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.biceps_brachii",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "biceps brachii",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ nhị đầu cánh tay gấp cẳng tay và ngửa cẳng tay.",
+      "en": "Biceps brachii flexes the elbow and supinates the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.biceps_brachii.action"
+      ]
+     },
+     {
+      "vi": "Đầu ngắn cơ nhị đầu cánh tay có nguyên ủy ở mỏm quạ.",
+      "en": "The short head of biceps brachii arises from the coracoid process.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.biceps_brachii.from.scapula.coracoid_process.biceps_short"
+      ]
+     },
+     {
+      "vi": "Đầu dài cơ nhị đầu cánh tay có nguyên ủy ở củ trên ổ chảo.",
+      "en": "The long head of biceps brachii arises from the supraglenoid tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.biceps_brachii.from.scapula.supraglenoid_tubercle.biceps_long"
+      ]
+     },
+     {
+      "vi": "Gân cơ nhị đầu cánh tay bám tận vào lồi củ quay.",
+      "en": "The tendon of biceps brachii inserts on the radial tuberosity.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.biceps_brachii.from.radius.radial_tuberosity.biceps"
+      ]
+     },
+     {
+      "vi": "Cơ nhị đầu cánh tay do thần kinh cơ bì chi phối.",
+      "en": "Biceps brachii is supplied by the musculocutaneous nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.biceps_brachii.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ nhị đầu cánh tay được cấp máu bởi động mạch cánh tay.",
+      "en": "Biceps brachii is supplied with blood by the brachial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.biceps_brachii.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.coracobrachialis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ quạ cánh tay",
+    "vi_alt": [],
+    "en": "coracobrachialis",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ quạ cánh tay gấp và khép cánh tay.",
+      "en": "Coracobrachialis flexes and adducts the arm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.coracobrachialis.action"
+      ]
+     },
+     {
+      "vi": "Cơ quạ cánh tay có nguyên ủy ở mỏm quạ.",
+      "en": "Coracobrachialis arises from the coracoid process.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.coracobrachialis.from.scapula.coracoid_process.coracobrachialis"
+      ]
+     },
+     {
+      "vi": "Cơ quạ cánh tay do thần kinh cơ bì chi phối.",
+      "en": "Coracobrachialis is supplied by the musculocutaneous nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.coracobrachialis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ quạ cánh tay bám tận vào mặt trong, khoảng giữa thân xương cánh tay.",
+      "en": "Coracobrachialis inserts on the medial side of the shaft, about halfway down.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.coracobrachialis.from.humerus.body.coracobrachialis"
+      ]
+     },
+     {
+      "vi": "Cơ quạ cánh tay được cấp máu bởi động mạch cánh tay.",
+      "en": "Coracobrachialis is supplied with blood by the brachial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.coracobrachialis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.brachialis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ cánh tay",
+    "vi_alt": [],
+    "en": "brachialis",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ cánh tay gấp cẳng tay.",
+      "en": "Brachialis flexes the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachialis.action"
+      ]
+     },
+     {
+      "vi": "Cơ cánh tay bám tận vào lồi củ xương trụ.",
+      "en": "Brachialis inserts on the tuberosity of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachialis.from.ulna.tuberosity.brachialis"
+      ]
+     },
+     {
+      "vi": "Cơ cánh tay do thần kinh cơ bì chi phối.",
+      "en": "Brachialis is supplied by the musculocutaneous nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachialis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ cánh tay có nguyên ủy ở nửa dưới mặt trước thân xương cánh tay.",
+      "en": "Brachialis arises from the lower half of the front of the shaft.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachialis.from.humerus.body.brachialis"
+      ]
+     },
+     {
+      "vi": "Cơ cánh tay được cấp máu bởi động mạch quặt ngược quay.",
+      "en": "Brachialis is supplied with blood by the radial recurrent artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachialis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.triceps_brachii",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ tam đầu cánh tay",
+    "vi_alt": [],
+    "en": "triceps brachii",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tam đầu cánh tay duỗi cẳng tay.",
+      "en": "Triceps brachii extends the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.triceps_brachii.action"
+      ]
+     },
+     {
+      "vi": "Đầu dài cơ tam đầu cánh tay có nguyên ủy ở củ dưới ổ chảo.",
+      "en": "The long head of triceps brachii arises from the infraglenoid tubercle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.triceps_brachii.from.scapula.infraglenoid_tubercle.triceps_long"
+      ]
+     },
+     {
+      "vi": "Cơ tam đầu cánh tay bám tận vào mỏm khuỷu.",
+      "en": "Triceps brachii inserts on the olecranon.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.triceps_brachii.from.ulna.olecranon.triceps"
+      ]
+     },
+     {
+      "vi": "Cơ tam đầu cánh tay do thần kinh quay chi phối.",
+      "en": "Triceps brachii is supplied by the radial nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.triceps_brachii.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đầu ngoài cơ tam đầu cánh tay có nguyên ủy ở mặt sau thân, trên rãnh thần kinh quay.",
+      "en": "The lateral head of triceps brachii arises from the back of the shaft, above the radial groove.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.triceps_brachii.from.humerus.body.triceps_lateral"
+      ]
+     },
+     {
+      "vi": "Đầu trong cơ tam đầu cánh tay có nguyên ủy ở mặt sau thân, dưới rãnh thần kinh quay.",
+      "en": "The medial head of triceps brachii arises from the back of the shaft, below the radial groove.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.triceps_brachii.from.humerus.body.triceps_medial"
+      ]
+     },
+     {
+      "vi": "Cơ tam đầu cánh tay được cấp máu bởi động mạch cánh tay sâu.",
+      "en": "Triceps brachii is supplied with blood by the deep artery of the arm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.triceps_brachii.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.anconeus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ khuỷu",
+    "vi_alt": [],
+    "en": "anconeus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ khuỷu phụ duỗi cẳng tay và giữ vững khớp khuỷu.",
+      "en": "Anconeus helps extend the elbow and steadies it.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.anconeus.action"
+      ]
+     },
+     {
+      "vi": "Cơ khuỷu có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Anconeus arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.anconeus.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ khuỷu bám tận vào mặt ngoài mỏm khuỷu và phần trên mặt sau xương trụ.",
+      "en": "Anconeus inserts on the lateral side of the olecranon and the upper back of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.anconeus.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ khuỷu do thần kinh quay chi phối.",
+      "en": "Anconeus is supplied by the radial nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.anconeus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ khuỷu được cấp máu bởi động mạch quặt ngược gian cốt.",
+      "en": "Anconeus is supplied with blood by the recurrent interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.anconeus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.pronator_teres",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ sấp tròn",
+    "vi_alt": [],
+    "en": "pronator teres",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ sấp tròn sấp cẳng tay.",
+      "en": "Pronator teres pronates the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_teres.action"
+      ]
+     },
+     {
+      "vi": "Cơ sấp tròn có nguyên ủy ở mỏm trên lồi cầu trong và mỏm vẹt xương trụ.",
+      "en": "Pronator teres arises from the medial epicondyle and the coronoid process of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_teres.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ sấp tròn do thần kinh giữa chi phối.",
+      "en": "Pronator teres is supplied by the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_teres.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ sấp tròn bám tận vào lồi củ sấp.",
+      "en": "Pronator teres inserts on the pronator tuberosity.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_teres.from.radius.pronator_tuberosity.pronator_teres"
+      ]
+     },
+     {
+      "vi": "Cơ sấp tròn được cấp máu bởi động mạch trụ.",
+      "en": "Pronator teres is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_teres.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.flexor_carpi_radialis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gấp cổ tay quay",
+    "vi_alt": [
+     "cơ gan tay lớn"
+    ],
+    "en": "flexor carpi radialis",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp cổ tay quay gấp và dạng bàn tay.",
+      "en": "Flexor carpi radialis flexes and abducts the hand at the wrist.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_radialis.action"
+      ]
+     },
+     {
+      "vi": "Cơ gấp cổ tay quay có nguyên ủy ở mỏm trên lồi cầu trong.",
+      "en": "Flexor carpi radialis arises from the medial epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_radialis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II và III.",
+      "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ gấp cổ tay quay do thần kinh giữa chi phối.",
+      "en": "Flexor carpi radialis is supplied by the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_radialis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gấp cổ tay quay được cấp máu bởi các nhánh của động mạch trụ và động mạch quay.",
+      "en": "Flexor carpi radialis is supplied with blood by branches of the ulnar and radial arteries.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_radialis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.palmaris_longus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gan tay dài",
+    "vi_alt": [
+     "cơ gan tay bé"
+    ],
+    "en": "palmaris longus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gan tay dài gấp bàn tay.",
+      "en": "Palmaris longus flexes the hand at the wrist.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_longus.action"
+      ]
+     },
+     {
+      "vi": "Cơ gan tay dài có nguyên ủy ở mỏm trên lồi cầu trong.",
+      "en": "Palmaris longus arises from the medial epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_longus.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ gan tay dài bám tận vào cân gan tay; một số người không có cơ này.",
+      "en": "Palmaris longus ends in the palmar aponeurosis; it is missing in some people.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_longus.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ gan tay dài do thần kinh giữa chi phối.",
+      "en": "Palmaris longus is supplied by the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_longus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gan tay dài được cấp máu bởi động mạch trụ.",
+      "en": "Palmaris longus is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_longus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gấp cổ tay trụ",
+    "vi_alt": [
+     "cơ trụ trước"
+    ],
+    "en": "flexor carpi ulnaris",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp cổ tay trụ gấp và khép bàn tay.",
+      "en": "Flexor carpi ulnaris flexes and adducts the hand at the wrist.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.action"
+      ]
+     },
+     {
+      "vi": "Đầu cánh tay của cơ gấp cổ tay trụ có nguyên ủy ở mỏm trên lồi cầu trong, đầu trụ ở mỏm khuỷu.",
+      "en": "The humeral head of flexor carpi ulnaris arises from the medial epicondyle, its ulnar head from the olecranon.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ gấp cổ tay trụ do thần kinh trụ chi phối.",
+      "en": "Flexor carpi ulnaris is supplied by the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Gân cơ gấp cổ tay trụ bám vào xương đậu.",
+      "en": "The tendon of flexor carpi ulnaris attaches to the pisiform.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.from.pisiform.fcu"
+      ]
+     },
+     {
+      "vi": "Cơ gấp cổ tay trụ còn bám tận vào móc xương móc và nền xương bàn tay V.",
+      "en": "Flexor carpi ulnaris continues to the hook of the hamate and the base of the fifth metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ gấp cổ tay trụ được cấp máu bởi động mạch trụ.",
+      "en": "Flexor carpi ulnaris is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gấp các ngón nông",
+    "vi_alt": [
+     "cơ gấp chung nông các ngón tay"
+    ],
+    "en": "flexor digitorum superficialis",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp các ngón nông gấp các ngón tay II đến V ở khớp bàn ngón và khớp gian đốt gần.",
+      "en": "Flexor digitorum superficialis flexes fingers II to V at the knuckle and middle joints.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_superficialis.action"
+      ]
+     },
+     {
+      "vi": "Cơ gấp các ngón nông có nguyên ủy ở mỏm trên lồi cầu trong và thân xương quay.",
+      "en": "Flexor digitorum superficialis arises from the medial epicondyle and from the shaft of the radius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ gấp các ngón nông bám tận vào đốt giữa các ngón tay II đến V.",
+      "en": "Flexor digitorum superficialis inserts on the middle phalanges of fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ gấp các ngón nông do thần kinh giữa chi phối.",
+      "en": "Flexor digitorum superficialis is supplied by the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_superficialis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gấp các ngón nông được cấp máu bởi động mạch trụ.",
+      "en": "Flexor digitorum superficialis is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_superficialis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.flexor_digitorum_profundus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gấp các ngón sâu",
+    "vi_alt": [
+     "cơ gấp sâu các ngón tay"
+    ],
+    "en": "flexor digitorum profundus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp các ngón sâu gấp các ngón tay II đến V; đây là cơ duy nhất gấp khớp gian đốt xa.",
+      "en": "Flexor digitorum profundus flexes fingers II to V, and is the only muscle that bends their tip joints.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_profundus.action"
+      ]
+     },
+     {
+      "vi": "Cơ gấp các ngón sâu do thần kinh giữa (nhánh gian cốt trước, nửa ngoài) và thần kinh trụ (nửa trong) chi phối.",
+      "en": "Flexor digitorum profundus is supplied by the median nerve (anterior interosseous branch, lateral half) and the ulnar nerve (medial half).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_profundus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước xương trụ.",
+      "en": "Flexor digitorum profundus arises from the anterior surface of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_profundus.from.ulna.medial_surface.fdp"
+      ]
+     },
+     {
+      "vi": "Cơ gấp các ngón sâu bám tận ở mặt gan tay của các đốt xa của ngón II đến ngón V.",
+      "en": "Flexor digitorum profundus inserts on the palm side of the distal phalanges of fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_profundus.from.phalanges_hand.fdp"
+      ]
+     },
+     {
+      "vi": "Cơ gấp các ngón sâu được cấp máu bởi động mạch gian cốt trước.",
+      "en": "Flexor digitorum profundus is supplied with blood by the anterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_profundus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.flexor_pollicis_longus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gấp ngón cái dài",
+    "vi_alt": [
+     "cơ gấp dài ngón cái"
+    ],
+    "en": "flexor pollicis longus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón cái dài gấp ngón cái.",
+      "en": "Flexor pollicis longus flexes the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_longus.action"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón cái dài bám tận vào nền đốt xa ngón cái.",
+      "en": "Flexor pollicis longus inserts on the base of the distal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_longus.insertion.1"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón cái dài do nhánh gian cốt trước của thần kinh giữa chi phối.",
+      "en": "Flexor pollicis longus is supplied by the anterior interosseous branch of the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_longus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gấp ngón cái dài có nguyên ủy ở mặt trước xương quay.",
+      "en": "Flexor pollicis longus arises from the anterior surface of the radius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_longus.from.radius.anterior_surface.fpl"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón cái dài được cấp máu bởi động mạch gian cốt trước.",
+      "en": "Flexor pollicis longus is supplied with blood by the anterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_longus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.pronator_quadratus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ sấp vuông",
+    "vi_alt": [],
+    "en": "pronator quadratus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ sấp vuông sấp cẳng tay.",
+      "en": "Pronator quadratus pronates the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_quadratus.action"
+      ]
+     },
+     {
+      "vi": "Cơ sấp vuông do nhánh gian cốt trước của thần kinh giữa chi phối.",
+      "en": "Pronator quadratus is supplied by the anterior interosseous branch of the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_quadratus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ sấp vuông có nguyên ủy ở 1/4 dưới mặt trước thân xương trụ.",
+      "en": "Pronator quadratus arises from the lower quarter of the front of the shaft of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_quadratus.from.ulna.body.pronator_quadratus"
+      ]
+     },
+     {
+      "vi": "Cơ sấp vuông bám vào phần dưới mặt trước xương quay.",
+      "en": "Pronator quadratus attaches to the lower part of the anterior surface of the radius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_quadratus.from.radius.anterior_surface.pronator_quadratus"
+      ]
+     },
+     {
+      "vi": "Cơ sấp vuông được cấp máu bởi động mạch gian cốt trước.",
+      "en": "Pronator quadratus is supplied with blood by the anterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_quadratus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.brachioradialis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ cánh tay quay",
+    "vi_alt": [
+     "cơ ngửa dài"
+    ],
+    "en": "brachioradialis",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ cánh tay quay gấp cẳng tay.",
+      "en": "Brachioradialis flexes the elbow.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachioradialis.action"
+      ]
+     },
+     {
+      "vi": "Cơ cánh tay quay bám tận vào đầu dưới xương quay, ngay trên mỏm trâm quay.",
+      "en": "Brachioradialis inserts on the lower end of the radius, just above the styloid process.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachioradialis.insertion.1"
+      ]
+     },
+     {
+      "vi": "Cơ cánh tay quay do thần kinh quay chi phối.",
+      "en": "Brachioradialis is supplied by the radial nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachioradialis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ cánh tay quay bắt nguồn từ mào trên lồi cầu ngoài.",
+      "en": "Brachioradialis arises from the lateral supracondylar ridge.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachioradialis.from.humerus.lateral_supracondylar_ridge.brachioradialis"
+      ]
+     },
+     {
+      "vi": "Cơ cánh tay quay được cấp máu bởi động mạch quặt ngược quay.",
+      "en": "Brachioradialis is supplied with blood by the radial recurrent artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachioradialis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_longus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "vi_alt": [
+     "cơ quay I"
+    ],
+    "en": "extensor carpi radialis longus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay quay dài duỗi và dạng bàn tay.",
+      "en": "Extensor carpi radialis longus extends and abducts the hand at the wrist.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_longus.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay quay dài do thần kinh quay chi phối.",
+      "en": "Extensor carpi radialis longus is supplied by the radial nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_longus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi cổ tay quay dài bắt nguồn từ mào trên lồi cầu ngoài.",
+      "en": "Extensor carpi radialis longus arises from the lateral supracondylar ridge.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_longus.from.humerus.lateral_supracondylar_ridge.ecrl"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay quay dài bám tận vào nền xương bàn tay II.",
+      "en": "Extensor carpi radialis longus inserts on the base of the second metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_longus.from.metacarpal_2.base.ecrl"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay quay dài được cấp máu bởi động mạch quay.",
+      "en": "Extensor carpi radialis longus is supplied with blood by the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_longus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_brevis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "vi_alt": [
+     "cơ quay II"
+    ],
+    "en": "extensor carpi radialis brevis",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay quay ngắn duỗi và dạng bàn tay.",
+      "en": "Extensor carpi radialis brevis extends and abducts the hand at the wrist.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_brevis.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay quay ngắn có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Extensor carpi radialis brevis arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương đốt bàn tay III.",
+      "en": "Extensor carpi radialis brevis inserts on the back of the base of the third metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_brevis.from.metacarpal_3.styloid_process.ecrb"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay quay ngắn do thần kinh quay chi phối.",
+      "en": "Extensor carpi radialis brevis is supplied by the radial nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_brevis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi cổ tay quay ngắn được cấp máu bởi động mạch quay.",
+      "en": "Extensor carpi radialis brevis is supplied with blood by the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_brevis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.supinator",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ ngửa",
+    "vi_alt": [
+     "cơ ngửa ngắn"
+    ],
+    "en": "supinator",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngửa ngửa cẳng tay.",
+      "en": "Supinator supinates the forearm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supinator.action"
+      ]
+     },
+     {
+      "vi": "Một phần cơ ngửa có nguyên ủy ở mào cơ ngửa.",
+      "en": "Part of supinator arises from the supinator crest.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supinator.from.ulna.supinator_crest.supinator"
+      ]
+     },
+     {
+      "vi": "Cơ ngửa do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Supinator is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supinator.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ ngửa bám tận vào 1/3 trên thân xương quay.",
+      "en": "Supinator inserts on the upper third of the shaft of the radius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supinator.from.radius.body.supinator"
+      ]
+     },
+     {
+      "vi": "Cơ ngửa được cấp máu bởi động mạch quặt ngược quay và động mạch quặt ngược gian cốt.",
+      "en": "Supinator is supplied with blood by the radial recurrent and recurrent interosseous arteries.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.supinator.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_digitorum",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi các ngón",
+    "vi_alt": [
+     "cơ duỗi các ngón tay"
+    ],
+    "en": "extensor digitorum",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi các ngón duỗi các ngón tay II đến V.",
+      "en": "Extensor digitorum extends fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digitorum.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi các ngón có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Extensor digitorum arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digitorum.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi các ngón chia bốn gân, tận hết ở cân duỗi các ngón tay II đến V.",
+      "en": "Extensor digitorum splits into four tendons that end in the extensor expansions of fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digitorum.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi các ngón do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Extensor digitorum is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digitorum.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi các ngón được cấp máu bởi động mạch gian cốt sau.",
+      "en": "Extensor digitorum is supplied with blood by the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digitorum.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_digiti_minimi",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón út",
+    "vi_alt": [],
+    "en": "extensor digiti minimi",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón út duỗi ngón út.",
+      "en": "Extensor digiti minimi extends the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digiti_minimi.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón út có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Extensor digiti minimi arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digiti_minimi.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón út tận hết ở cân duỗi ngón út.",
+      "en": "Extensor digiti minimi ends in the extensor expansion of the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón út do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Extensor digiti minimi is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digiti_minimi.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi ngón út được cấp máu bởi động mạch gian cốt sau.",
+      "en": "Extensor digiti minimi is supplied with blood by the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digiti_minimi.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "vi_alt": [
+     "cơ trụ sau"
+    ],
+    "en": "extensor carpi ulnaris",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay trụ duỗi và khép bàn tay.",
+      "en": "Extensor carpi ulnaris extends and adducts the hand at the wrist.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_ulnaris.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay trụ có nguyên ủy ở mỏm trên lồi cầu ngoài và bờ sau xương trụ.",
+      "en": "Extensor carpi ulnaris arises from the lateral epicondyle and the posterior border of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay trụ do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Extensor carpi ulnaris is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_ulnaris.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi cổ tay trụ bám tận vào nền xương bàn tay V.",
+      "en": "Extensor carpi ulnaris inserts on the base of the fifth metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_ulnaris.from.metacarpal_5.base.ecu"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi cổ tay trụ được cấp máu bởi động mạch trụ.",
+      "en": "Extensor carpi ulnaris is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_ulnaris.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.abductor_pollicis_longus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ dạng ngón cái dài",
+    "vi_alt": [
+     "cơ dạng dài ngón cái"
+    ],
+    "en": "abductor pollicis longus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón cái dài dạng ngón cái.",
+      "en": "Abductor pollicis longus abducts the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_longus.action"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón cái dài có nguyên ủy ở mặt sau xương quay và xương trụ.",
+      "en": "Abductor pollicis longus arises from the back of the radius and the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_longus.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón cái dài do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Abductor pollicis longus is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_longus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ dạng ngón cái dài bám tận vào nền xương bàn tay I.",
+      "en": "Abductor pollicis longus inserts on the base of the first metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_longus.from.metacarpal_1.base.apl"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón cái dài được cấp máu bởi động mạch gian cốt sau.",
+      "en": "Abductor pollicis longus is supplied with blood by the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_longus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_pollicis_brevis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "vi_alt": [
+     "cơ duỗi ngắn ngón cái"
+    ],
+    "en": "extensor pollicis brevis",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón cái ngắn duỗi ngón cái ở khớp bàn ngón.",
+      "en": "Extensor pollicis brevis extends the thumb at its knuckle joint.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_brevis.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón cái ngắn có nguyên ủy ở mặt sau xương quay.",
+      "en": "Extensor pollicis brevis arises from the back of the radius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón cái ngắn bám tận vào nền đốt gần ngón cái.",
+      "en": "Extensor pollicis brevis inserts on the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_brevis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón cái ngắn do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Extensor pollicis brevis is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_brevis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi ngón cái ngắn được cấp máu bởi động mạch gian cốt sau.",
+      "en": "Extensor pollicis brevis is supplied with blood by the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_brevis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_pollicis_longus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón cái dài",
+    "vi_alt": [
+     "cơ duỗi dài ngón cái"
+    ],
+    "en": "extensor pollicis longus",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón cái dài duỗi ngón cái.",
+      "en": "Extensor pollicis longus extends the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_longus.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón cái dài có nguyên ủy ở mặt sau xương trụ.",
+      "en": "Extensor pollicis longus arises from the back of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_longus.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón cái dài bám tận vào đốt xa ngón cái.",
+      "en": "Extensor pollicis longus inserts on the distal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_longus.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón cái dài do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Extensor pollicis longus is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_longus.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi ngón cái dài được cấp máu bởi động mạch gian cốt sau.",
+      "en": "Extensor pollicis longus is supplied with blood by the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_longus.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.extensor_indicis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón trỏ",
+    "vi_alt": [],
+    "en": "extensor indicis",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón trỏ duỗi riêng ngón trỏ.",
+      "en": "Extensor indicis extends the index finger on its own.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_indicis.action"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón trỏ có nguyên ủy ở mặt sau xương trụ.",
+      "en": "Extensor indicis arises from the back of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_indicis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón trỏ tận hết ở cân duỗi ngón trỏ.",
+      "en": "Extensor indicis ends in the extensor expansion of the index finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_indicis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ duỗi ngón trỏ do nhánh sâu thần kinh quay (thần kinh gian cốt sau) chi phối.",
+      "en": "Extensor indicis is supplied by the deep branch of the radial nerve (posterior interosseous nerve).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_indicis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ duỗi ngón trỏ được cấp máu bởi động mạch gian cốt sau.",
+      "en": "Extensor indicis is supplied with blood by the posterior interosseous artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_indicis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.abductor_pollicis_brevis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "vi_alt": [
+     "cơ dạng ngắn ngón cái"
+    ],
+    "en": "abductor pollicis brevis",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón cái ngắn dạng ngón cái.",
+      "en": "Abductor pollicis brevis abducts the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_brevis.action"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp, củ xương thuyền và củ xương thang.",
+      "en": "Abductor pollicis brevis arises from the flexor retinaculum and the tubercles of the scaphoid and trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón cái ngắn bám tận vào phía ngoài nền đốt gần ngón cái.",
+      "en": "Abductor pollicis brevis inserts on the lateral side of the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_brevis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón cái ngắn do nhánh quặt ngược (nhánh mô cái) của thần kinh giữa chi phối.",
+      "en": "Abductor pollicis brevis is supplied by the recurrent branch of the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_brevis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ dạng ngón cái ngắn được cấp máu bởi nhánh gan tay nông của động mạch quay.",
+      "en": "Abductor pollicis brevis is supplied with blood by the superficial palmar branch of the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_brevis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "vi_alt": [
+     "cơ gấp ngắn ngón cái"
+    ],
+    "en": "flexor pollicis brevis",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón cái ngắn gấp ngón cái ở khớp bàn ngón.",
+      "en": "Flexor pollicis brevis flexes the thumb at its knuckle joint.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_brevis.action"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
+      "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón cái ngắn bám tận vào nền đốt gần ngón cái.",
+      "en": "Flexor pollicis brevis inserts on the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_brevis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón cái ngắn do nhánh quặt ngược (nhánh mô cái) của thần kinh giữa chi phối.",
+      "en": "Flexor pollicis brevis is supplied by the recurrent branch of the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_brevis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gấp ngón cái ngắn được cấp máu bởi nhánh gan tay nông của động mạch quay.",
+      "en": "Flexor pollicis brevis is supplied with blood by the superficial palmar branch of the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_brevis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.opponens_pollicis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ đối ngón cái",
+    "vi_alt": [
+     "cơ đối chiếu ngón cái"
+    ],
+    "en": "opponens pollicis",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ đối ngón cái đưa ngón cái qua gan tay để đối chiếu với các ngón khác.",
+      "en": "Opponens pollicis brings the thumb across the palm to meet the other fingers (opposition).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_pollicis.action"
+      ]
+     },
+     {
+      "vi": "Cơ đối ngón cái có nguyên ủy ở củ xương thang và mạc giữ gân gấp.",
+      "en": "Opponens pollicis arises from the tubercle of the trapezium and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_pollicis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ đối ngón cái bám tận vào bờ ngoài xương bàn tay I.",
+      "en": "Opponens pollicis inserts along the lateral border of the first metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_pollicis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ đối ngón cái do nhánh quặt ngược (nhánh mô cái) của thần kinh giữa chi phối.",
+      "en": "Opponens pollicis is supplied by the recurrent branch of the median nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_pollicis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ đối ngón cái được cấp máu bởi nhánh gan tay nông của động mạch quay.",
+      "en": "Opponens pollicis is supplied with blood by the superficial palmar branch of the radial artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_pollicis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.adductor_pollicis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ khép ngón cái",
+    "vi_alt": [],
+    "en": "adductor pollicis",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ khép ngón cái khép ngón cái.",
+      "en": "Adductor pollicis adducts the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.adductor_pollicis.action"
+      ]
+     },
+     {
+      "vi": "Cơ khép ngón cái có hai đầu: đầu chéo bám vào xương cả và nền xương bàn tay II, III; đầu ngang bám vào mặt trước xương bàn tay III.",
+      "en": "Adductor pollicis arises by two heads: the oblique head from the capitate and the bases of the second and third metacarpals, the transverse head from the front of the third metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.adductor_pollicis.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ khép ngón cái bám tận vào phía trong nền đốt gần ngón cái.",
+      "en": "Adductor pollicis inserts on the medial side of the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.adductor_pollicis.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ khép ngón cái do nhánh sâu thần kinh trụ chi phối.",
+      "en": "Adductor pollicis is supplied by the deep branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.adductor_pollicis.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ khép ngón cái được cấp máu bởi cung động mạch gan tay sâu.",
+      "en": "Adductor pollicis is supplied with blood by the deep palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.adductor_pollicis.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi_hand",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ dạng ngón út",
+    "vi_alt": [],
+    "en": "abductor digiti minimi of the hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón út dạng ngón út.",
+      "en": "Abductor digiti minimi abducts the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_digiti_minimi_hand.action"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón út có nguyên ủy ở xương đậu.",
+      "en": "Abductor digiti minimi arises from the pisiform.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_digiti_minimi_hand.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón út bám tận vào phía trong nền đốt gần ngón út.",
+      "en": "Abductor digiti minimi inserts on the medial side of the base of the proximal phalanx of the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_digiti_minimi_hand.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ dạng ngón út do nhánh sâu thần kinh trụ chi phối.",
+      "en": "Abductor digiti minimi of the hand is supplied by the deep branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_digiti_minimi_hand.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ dạng ngón út được cấp máu bởi động mạch trụ.",
+      "en": "Abductor digiti minimi of the hand is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_digiti_minimi_hand.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis_hand",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gấp ngón út ngắn",
+    "vi_alt": [
+     "cơ gấp ngắn ngón út"
+    ],
+    "en": "flexor digiti minimi brevis of the hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón út ngắn gấp ngón út ở khớp bàn ngón.",
+      "en": "Flexor digiti minimi brevis flexes the little finger at its knuckle joint.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.action"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón út ngắn có nguyên ủy ở móc xương móc và mạc giữ gân gấp.",
+      "en": "Flexor digiti minimi brevis arises from the hook of the hamate and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón út ngắn bám tận vào nền đốt gần ngón út.",
+      "en": "Flexor digiti minimi brevis inserts on the base of the proximal phalanx of the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ gấp ngón út ngắn do nhánh sâu thần kinh trụ chi phối.",
+      "en": "Flexor digiti minimi brevis of the hand is supplied by the deep branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ gấp ngón út ngắn được cấp máu bởi động mạch trụ.",
+      "en": "Flexor digiti minimi brevis of the hand is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.opponens_digiti_minimi",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ đối ngón út",
+    "vi_alt": [
+     "cơ đối chiếu ngón út"
+    ],
+    "en": "opponens digiti minimi",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ đối ngón út xoay xương bàn tay V về phía ngón cái (đối chiếu).",
+      "en": "Opponens digiti minimi turns the fifth metacarpal towards the thumb (opposition).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_digiti_minimi.action"
+      ]
+     },
+     {
+      "vi": "Cơ đối ngón út có nguyên ủy ở móc xương móc và mạc giữ gân gấp.",
+      "en": "Opponens digiti minimi arises from the hook of the hamate and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_digiti_minimi.origin.1"
+      ]
+     },
+     {
+      "vi": "Cơ đối ngón út bám tận vào bờ trong xương bàn tay V.",
+      "en": "Opponens digiti minimi inserts along the medial border of the fifth metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2"
+      ]
+     },
+     {
+      "vi": "Cơ đối ngón út do nhánh sâu thần kinh trụ chi phối.",
+      "en": "Opponens digiti minimi is supplied by the deep branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_digiti_minimi.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Cơ đối ngón út được cấp máu bởi động mạch trụ.",
+      "en": "Opponens digiti minimi is supplied with blood by the ulnar artery.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_digiti_minimi.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.lumbricals_hand",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ giun",
+    "vi_alt": [],
+    "en": "lumbricals of the hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ giun gấp các ngón tay II đến V ở khớp bàn ngón và duỗi ở các khớp gian đốt.",
+      "en": "The lumbricals flex fingers II to V at the knuckle joints and extend them at the interphalangeal joints.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.lumbricals_hand.action"
+      ]
+     },
+     {
+      "vi": "Các cơ giun có nguyên ủy ở các gân cơ gấp các ngón sâu trong gan tay.",
+      "en": "The lumbricals arise from the tendons of flexor digitorum profundus in the palm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.lumbricals_hand.origin.1"
+      ]
+     },
+     {
+      "vi": "Các cơ giun tận hết ở cân duỗi các ngón tay II đến V.",
+      "en": "The lumbricals end in the extensor expansions of fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.lumbricals_hand.insertion.2"
+      ]
+     },
+     {
+      "vi": "Các cơ giun do thần kinh giữa (hai cơ ngoài) và nhánh sâu thần kinh trụ (hai cơ trong) chi phối.",
+      "en": "The lumbricals are supplied by the median nerve (lateral two) and the deep branch of the ulnar nerve (medial two).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.lumbricals_hand.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các cơ giun được cấp máu bởi cung động mạch gan tay nông.",
+      "en": "The lumbricals are supplied with blood by the superficial palmar arch.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.lumbricals_hand.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.palmar_interossei",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ gian cốt gan tay",
+    "vi_alt": [],
+    "en": "palmar interossei",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ gian cốt gan tay khép các ngón tay về phía ngón giữa.",
+      "en": "The palmar interossei adduct the fingers towards the middle finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_interossei.action"
+      ]
+     },
+     {
+      "vi": "Các cơ gian cốt gan tay có nguyên ủy ở mặt xương bàn tay II, IV, V hướng về ngón giữa.",
+      "en": "The palmar interossei arise from the sides of the second, fourth and fifth metacarpals that face the middle finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_interossei.origin.1"
+      ]
+     },
+     {
+      "vi": "Các cơ gian cốt gan tay do nhánh sâu thần kinh trụ chi phối.",
+      "en": "The palmar interossei are supplied by the deep branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_interossei.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.",
+      "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_interossei.insertion.2"
+      ]
+     },
+     {
+      "vi": "Các cơ gian cốt gan tay được cấp máu bởi các động mạch gan đốt bàn tay.",
+      "en": "The palmar interossei are supplied with blood by the palmar metacarpal arteries.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_interossei.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.dorsal_interossei_hand",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ gian cốt mu tay",
+    "vi_alt": [],
+    "en": "dorsal interossei of the hand",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ gian cốt mu tay dạng các ngón tay ra xa ngón giữa.",
+      "en": "The dorsal interossei abduct the fingers away from the middle finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.dorsal_interossei_hand.action"
+      ]
+     },
+     {
+      "vi": "Các cơ gian cốt mu tay có nguyên ủy ở mặt đối diện của hai xương bàn tay kề nhau.",
+      "en": "The dorsal interossei arise from the facing sides of neighbouring metacarpals.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
+      ]
+     },
+     {
+      "vi": "Các cơ gian cốt mu tay do nhánh sâu thần kinh trụ chi phối.",
+      "en": "The dorsal interossei are supplied by the deep branch of the ulnar nerve.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.dorsal_interossei_hand.nerve"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các cơ gian cốt mu tay bám tận vào đốt gần các ngón II đến IV, cả hai bên ngón giữa.",
+      "en": "The dorsal interossei insert on the proximal phalanges of fingers II to IV, both sides of the middle finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
+      ]
+     },
+     {
+      "vi": "Các cơ gian cốt mu tay được cấp máu bởi các động mạch mu đốt bàn tay và gan đốt bàn tay.",
+      "en": "The dorsal interossei are supplied with blood by the dorsal and palmar metacarpal arteries.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.dorsal_interossei_hand.blood"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "m_axilla_ant",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ thành trước nách",
+    "vi_alt": [],
+    "en": "Muscles of the anterior wall of the axilla",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_axilla_med",
+   "type": "group",
+   "names": {
+    "vi": "Cơ thành trong nách",
+    "vi_alt": [],
+    "en": "Muscle of the medial wall of the axilla",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_shoulder",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng vai",
+    "vi_alt": [],
+    "en": "Muscles of the shoulder",
+    "vi_draft": false
+   },
+   "home": "shoulder",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_arm_ant",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cánh tay trước",
+    "vi_alt": [],
+    "en": "Muscles of the anterior arm",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_arm_post",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cánh tay sau",
+    "vi_alt": [],
+    "en": "Muscles of the posterior arm",
+    "vi_draft": false
+   },
+   "home": "arm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_forearm_ant_superficial",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cẳng tay trước: lớp nông",
+    "vi_alt": [],
+    "en": "Anterior forearm: superficial layer",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_forearm_ant_middle",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cẳng tay trước: lớp giữa",
+    "vi_alt": [],
+    "en": "Anterior forearm: middle layer",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_forearm_ant_deep",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cẳng tay trước: lớp sâu",
+    "vi_alt": [],
+    "en": "Anterior forearm: deep layer",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_forearm_post_lateral",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cẳng tay sau: nhóm ngoài",
+    "vi_alt": [],
+    "en": "Posterior forearm: lateral group",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_forearm_post_superficial",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cẳng tay sau: lớp nông",
+    "vi_alt": [],
+    "en": "Posterior forearm: superficial layer",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_forearm_post_deep",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng cẳng tay sau: lớp sâu",
+    "vi_alt": [],
+    "en": "Posterior forearm: deep layer",
+    "vi_draft": false
+   },
+   "home": "forearm",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_thenar",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ mô cái",
+    "vi_alt": [],
+    "en": "Thenar muscles",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_hypothenar",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ mô út",
+    "vi_alt": [],
+    "en": "Hypothenar muscles",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_hand_middle",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ mô giữa",
+    "vi_alt": [],
+    "en": "Muscles of the central compartment",
+    "vi_draft": false
+   },
+   "home": "hand",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "muscle.pectoralis_major.origin",
+   "type": "landmark",
+   "part": "muscle.pectoralis_major",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ ngực lớn",
+    "vi_alt": [],
+    "en": "origin of pectoralis major",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
+      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
+      "facts_in_text": [
+       "f.clavicle.pectoralis_major"
+      ]
+     },
+     {
+      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.clavicle.pectoralis_major",
+    "f.upper_limb_muscles.pectoralis_major.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pectoralis_major.insertion",
+   "type": "landmark",
+   "part": "muscle.pectoralis_major",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ ngực lớn",
+    "vi_alt": [],
+    "en": "insertion of pectoralis major",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngực lớn bám tận vào mào củ lớn.",
+      "en": "Pectoralis major inserts on the crest of the greater tubercle.",
+      "facts_in_text": [
+       "f.humerus.crest_of_greater_tubercle.pectoralis_major"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.crest_of_greater_tubercle.pectoralis_major"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pectoralis_major.clavicular_head",
+   "type": "landmark",
+   "part": "muscle.pectoralis_major",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đầu đòn cơ ngực lớn",
+    "vi_alt": [],
+    "en": "clavicular head of pectoralis major",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.pectoralis_major.sternocostal_head",
+   "type": "landmark",
+   "part": "muscle.pectoralis_major",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "đầu ức sườn cơ ngực lớn",
+    "vi_alt": [],
+    "en": "sternocostal head of pectoralis major",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.pectoralis_major.abdominal_part",
+   "type": "landmark",
+   "part": "muscle.pectoralis_major",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "phần bụng cơ ngực lớn",
+    "vi_alt": [],
+    "en": "abdominal part of pectoralis major",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.pectoralis_minor.origin",
+   "type": "landmark",
+   "part": "muscle.pectoralis_minor",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ ngực bé",
+    "vi_alt": [],
+    "en": "origin of pectoralis minor",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngực bé có nguyên ủy ở xương sườn III đến V.",
+      "en": "Pectoralis minor arises from the third to fifth ribs.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_minor.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_minor.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pectoralis_minor.insertion",
+   "type": "landmark",
+   "part": "muscle.pectoralis_minor",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ ngực bé",
+    "vi_alt": [],
+    "en": "insertion of pectoralis minor",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngực bé bám tận vào mỏm quạ.",
+      "en": "Pectoralis minor inserts on the coracoid process.",
+      "facts_in_text": [
+       "f.scapula.coracoid_process.pectoralis_minor"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.coracoid_process.pectoralis_minor"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.subclavius.origin",
+   "type": "landmark",
+   "part": "muscle.subclavius",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ dưới đòn",
+    "vi_alt": [],
+    "en": "origin of subclavius",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới đòn có nguyên ủy ở xương sườn I, chỗ nối với sụn sườn.",
+      "en": "Subclavius arises from the first rib at its junction with its costal cartilage.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.subclavius.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.subclavius.insertion",
+   "type": "landmark",
+   "part": "muscle.subclavius",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ dưới đòn",
+    "vi_alt": [],
+    "en": "insertion of subclavius",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới đòn bám tận vào rãnh cơ dưới đòn ở mặt dưới 1/3 giữa xương đòn.",
+      "en": "Subclavius inserts in the subclavian groove on the underside of the middle third of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.subclavius.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.subclavius.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.serratus_anterior.origin",
+   "type": "landmark",
+   "part": "muscle.serratus_anterior",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ răng trước",
+    "vi_alt": [],
+    "en": "origin of serratus anterior",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ răng trước có nguyên ủy bằng các trẽ ở mặt ngoài tám xương sườn trên.",
+      "en": "Serratus anterior arises by slips from the outer surfaces of the first eight ribs.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.serratus_anterior.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.serratus_anterior.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.serratus_anterior.insertion",
+   "type": "landmark",
+   "part": "muscle.serratus_anterior",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ răng trước",
+    "vi_alt": [],
+    "en": "insertion of serratus anterior",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ răng trước bám tận dọc bờ trong, từ góc trên đến góc dưới.",
+      "en": "Serratus anterior inserts along the medial border, from the superior to the inferior angle.",
+      "facts_in_text": [
+       "f.scapula.medial_border.serratus_anterior"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.medial_border.serratus_anterior"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.deltoid.origin",
+   "type": "landmark",
+   "part": "muscle.deltoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ delta",
+    "vi_alt": [],
+    "en": "origin of deltoid",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ delta có nguyên ủy ở 1/3 ngoài bờ trước xương đòn.",
+      "en": "Deltoid arises from the front of the outer third of the clavicle.",
+      "facts_in_text": [
+       "f.clavicle.deltoid"
+      ]
+     },
+     {
+      "vi": "Cơ delta có nguyên ủy một phần ở gai vai.",
+      "en": "Part of deltoid arises from the spine of the scapula.",
+      "facts_in_text": [
+       "f.scapula.spine.deltoid"
+      ]
+     },
+     {
+      "vi": "Một phần cơ delta bắt nguồn từ mỏm cùng vai.",
+      "en": "Part of deltoid arises from the acromion.",
+      "facts_in_text": [
+       "f.scapula.acromion.deltoid"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.clavicle.deltoid",
+    "f.scapula.spine.deltoid",
+    "f.scapula.acromion.deltoid"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.deltoid.insertion",
+   "type": "landmark",
+   "part": "muscle.deltoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ delta",
+    "vi_alt": [],
+    "en": "insertion of deltoid",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ delta bám tận vào lồi củ delta.",
+      "en": "Deltoid inserts on the deltoid tuberosity.",
+      "facts_in_text": [
+       "f.humerus.deltoid_tuberosity.deltoid"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.deltoid_tuberosity.deltoid"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.deltoid.clavicular_part",
+   "type": "landmark",
+   "part": "muscle.deltoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "phần đòn cơ delta",
+    "vi_alt": [],
+    "en": "clavicular part of deltoid",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.deltoid.acromial_part",
+   "type": "landmark",
+   "part": "muscle.deltoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "phần cùng vai cơ delta",
+    "vi_alt": [],
+    "en": "acromial part of deltoid",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.deltoid.spinal_part",
+   "type": "landmark",
+   "part": "muscle.deltoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "phần gai vai cơ delta",
+    "vi_alt": [],
+    "en": "spinal part of deltoid",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.supraspinatus.origin",
+   "type": "landmark",
+   "part": "muscle.supraspinatus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ trên gai",
+    "vi_alt": [],
+    "en": "origin of supraspinatus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ trên gai có nguyên ủy ở hố trên gai.",
+      "en": "Supraspinatus arises from the supraspinous fossa.",
+      "facts_in_text": [
+       "f.scapula.supraspinous_fossa.supraspinatus"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.supraspinous_fossa.supraspinatus"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.supraspinatus.insertion",
+   "type": "landmark",
+   "part": "muscle.supraspinatus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ trên gai",
+    "vi_alt": [],
+    "en": "insertion of supraspinatus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ trên gai bám tận vào diện trên của củ lớn.",
+      "en": "Supraspinatus inserts on the upper facet of the greater tubercle.",
+      "facts_in_text": [
+       "f.humerus.greater_tubercle.supraspinatus"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.greater_tubercle.supraspinatus"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.infraspinatus.origin",
+   "type": "landmark",
+   "part": "muscle.infraspinatus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ dưới gai",
+    "vi_alt": [],
+    "en": "origin of infraspinatus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới gai có nguyên ủy ở hố dưới gai.",
+      "en": "Infraspinatus arises from the infraspinous fossa.",
+      "facts_in_text": [
+       "f.scapula.infraspinous_fossa.infraspinatus"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.infraspinous_fossa.infraspinatus"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.infraspinatus.insertion",
+   "type": "landmark",
+   "part": "muscle.infraspinatus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ dưới gai",
+    "vi_alt": [],
+    "en": "insertion of infraspinatus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới gai bám tận vào diện giữa của củ lớn.",
+      "en": "Infraspinatus inserts on the middle facet of the greater tubercle.",
+      "facts_in_text": [
+       "f.humerus.greater_tubercle.infraspinatus"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.greater_tubercle.infraspinatus"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.teres_minor.origin",
+   "type": "landmark",
+   "part": "muscle.teres_minor",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ tròn bé",
+    "vi_alt": [],
+    "en": "origin of teres minor",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tròn bé có nguyên ủy ở bờ ngoài, mặt lưng.",
+      "en": "Teres minor arises from the lateral border, on the back of the scapula.",
+      "facts_in_text": [
+       "f.scapula.lateral_border.teres_minor"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.lateral_border.teres_minor"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.teres_minor.insertion",
+   "type": "landmark",
+   "part": "muscle.teres_minor",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ tròn bé",
+    "vi_alt": [],
+    "en": "insertion of teres minor",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tròn bé bám tận vào diện dưới của củ lớn.",
+      "en": "Teres minor inserts on the lower facet of the greater tubercle.",
+      "facts_in_text": [
+       "f.humerus.greater_tubercle.teres_minor"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.greater_tubercle.teres_minor"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.teres_major.origin",
+   "type": "landmark",
+   "part": "muscle.teres_major",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ tròn lớn",
+    "vi_alt": [],
+    "en": "origin of teres major",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tròn lớn có nguyên ủy ở phần dưới bờ ngoài.",
+      "en": "Teres major arises from the lower part of the lateral border.",
+      "facts_in_text": [
+       "f.scapula.lateral_border.teres_major"
+      ]
+     },
+     {
+      "vi": "Cơ tròn lớn có nguyên ủy ở mặt sau góc dưới.",
+      "en": "Teres major arises from the back of the inferior angle.",
+      "facts_in_text": [
+       "f.scapula.inferior_angle.teres_major"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.lateral_border.teres_major",
+    "f.scapula.inferior_angle.teres_major"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.teres_major.insertion",
+   "type": "landmark",
+   "part": "muscle.teres_major",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ tròn lớn",
+    "vi_alt": [],
+    "en": "insertion of teres major",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tròn lớn bám tận vào mào củ bé.",
+      "en": "Teres major inserts on the crest of the lesser tubercle.",
+      "facts_in_text": [
+       "f.humerus.crest_of_lesser_tubercle.teres_major"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.crest_of_lesser_tubercle.teres_major"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.subscapularis.origin",
+   "type": "landmark",
+   "part": "muscle.subscapularis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ dưới vai",
+    "vi_alt": [],
+    "en": "origin of subscapularis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới vai có nguyên ủy ở hố dưới vai.",
+      "en": "Subscapularis arises from the subscapular fossa.",
+      "facts_in_text": [
+       "f.scapula.subscapular_fossa.subscapularis"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.subscapular_fossa.subscapularis"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.subscapularis.insertion",
+   "type": "landmark",
+   "part": "muscle.subscapularis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "shoulder"
+   ],
+   "names": {
+    "vi": "bám tận cơ dưới vai",
+    "vi_alt": [],
+    "en": "insertion of subscapularis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dưới vai bám tận vào củ bé.",
+      "en": "Subscapularis inserts on the lesser tubercle.",
+      "facts_in_text": [
+       "f.humerus.lesser_tubercle.subscapularis"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.lesser_tubercle.subscapularis"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.biceps_brachii.origin",
+   "type": "landmark",
+   "part": "muscle.biceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "origin of biceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Đầu ngắn cơ nhị đầu cánh tay có nguyên ủy ở mỏm quạ.",
+      "en": "The short head of biceps brachii arises from the coracoid process.",
+      "facts_in_text": [
+       "f.scapula.coracoid_process.biceps_short"
+      ]
+     },
+     {
+      "vi": "Đầu dài cơ nhị đầu cánh tay có nguyên ủy ở củ trên ổ chảo.",
+      "en": "The long head of biceps brachii arises from the supraglenoid tubercle.",
+      "facts_in_text": [
+       "f.scapula.supraglenoid_tubercle.biceps_long"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.coracoid_process.biceps_short",
+    "f.scapula.supraglenoid_tubercle.biceps_long"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.biceps_brachii.insertion",
+   "type": "landmark",
+   "part": "muscle.biceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "bám tận cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "insertion of biceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ nhị đầu cánh tay bám tận vào lồi củ quay.",
+      "en": "The tendon of biceps brachii inserts on the radial tuberosity.",
+      "facts_in_text": [
+       "f.radius.radial_tuberosity.biceps"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.radius.radial_tuberosity.biceps"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.biceps_brachii.long_head",
+   "type": "landmark",
+   "part": "muscle.biceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đầu dài cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "long head of biceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.biceps_brachii.short_head",
+   "type": "landmark",
+   "part": "muscle.biceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đầu ngắn cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "short head of biceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.coracobrachialis.origin",
+   "type": "landmark",
+   "part": "muscle.coracobrachialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ quạ cánh tay",
+    "vi_alt": [],
+    "en": "origin of coracobrachialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ quạ cánh tay có nguyên ủy ở mỏm quạ.",
+      "en": "Coracobrachialis arises from the coracoid process.",
+      "facts_in_text": [
+       "f.scapula.coracoid_process.coracobrachialis"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.coracoid_process.coracobrachialis"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.coracobrachialis.insertion",
+   "type": "landmark",
+   "part": "muscle.coracobrachialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "bám tận cơ quạ cánh tay",
+    "vi_alt": [],
+    "en": "insertion of coracobrachialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ quạ cánh tay bám tận vào mặt trong, khoảng giữa thân xương cánh tay.",
+      "en": "Coracobrachialis inserts on the medial side of the shaft, about halfway down.",
+      "facts_in_text": [
+       "f.humerus.body.coracobrachialis"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.body.coracobrachialis"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.brachialis.origin",
+   "type": "landmark",
+   "part": "muscle.brachialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ cánh tay",
+    "vi_alt": [],
+    "en": "origin of brachialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ cánh tay có nguyên ủy ở nửa dưới mặt trước thân xương cánh tay.",
+      "en": "Brachialis arises from the lower half of the front of the shaft.",
+      "facts_in_text": [
+       "f.humerus.body.brachialis"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.body.brachialis"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.brachialis.insertion",
+   "type": "landmark",
+   "part": "muscle.brachialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "bám tận cơ cánh tay",
+    "vi_alt": [],
+    "en": "insertion of brachialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ cánh tay bám tận vào lồi củ xương trụ.",
+      "en": "Brachialis inserts on the tuberosity of the ulna.",
+      "facts_in_text": [
+       "f.ulna.tuberosity.brachialis"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.ulna.tuberosity.brachialis"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.triceps_brachii.origin",
+   "type": "landmark",
+   "part": "muscle.triceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ tam đầu cánh tay",
+    "vi_alt": [],
+    "en": "origin of triceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Đầu dài cơ tam đầu cánh tay có nguyên ủy ở củ dưới ổ chảo.",
+      "en": "The long head of triceps brachii arises from the infraglenoid tubercle.",
+      "facts_in_text": [
+       "f.scapula.infraglenoid_tubercle.triceps_long"
+      ]
+     },
+     {
+      "vi": "Đầu ngoài cơ tam đầu cánh tay có nguyên ủy ở mặt sau thân, trên rãnh thần kinh quay.",
+      "en": "The lateral head of triceps brachii arises from the back of the shaft, above the radial groove.",
+      "facts_in_text": [
+       "f.humerus.body.triceps_lateral"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.scapula.infraglenoid_tubercle.triceps_long",
+    "f.humerus.body.triceps_lateral"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.triceps_brachii.insertion",
+   "type": "landmark",
+   "part": "muscle.triceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "bám tận cơ tam đầu cánh tay",
+    "vi_alt": [],
+    "en": "insertion of triceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ tam đầu cánh tay bám tận vào mỏm khuỷu.",
+      "en": "Triceps brachii inserts on the olecranon.",
+      "facts_in_text": [
+       "f.ulna.olecranon.triceps"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.ulna.olecranon.triceps"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.triceps_brachii.long_head",
+   "type": "landmark",
+   "part": "muscle.triceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đầu dài cơ tam đầu cánh tay",
+    "vi_alt": [],
+    "en": "long head of triceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.triceps_brachii.lateral_head",
+   "type": "landmark",
+   "part": "muscle.triceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đầu ngoài cơ tam đầu cánh tay",
+    "vi_alt": [],
+    "en": "lateral head of triceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.triceps_brachii.medial_head",
+   "type": "landmark",
+   "part": "muscle.triceps_brachii",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "arm"
+   ],
+   "names": {
+    "vi": "đầu trong cơ tam đầu cánh tay",
+    "vi_alt": [],
+    "en": "medial head of triceps brachii",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.anconeus.origin",
+   "type": "landmark",
+   "part": "muscle.anconeus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ khuỷu",
+    "vi_alt": [],
+    "en": "origin of anconeus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ khuỷu có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Anconeus arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.anconeus.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.anconeus.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.anconeus.insertion",
+   "type": "landmark",
+   "part": "muscle.anconeus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ khuỷu",
+    "vi_alt": [],
+    "en": "insertion of anconeus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ khuỷu bám tận vào mặt ngoài mỏm khuỷu và phần trên mặt sau xương trụ.",
+      "en": "Anconeus inserts on the lateral side of the olecranon and the upper back of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.anconeus.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.anconeus.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pronator_teres.origin",
+   "type": "landmark",
+   "part": "muscle.pronator_teres",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ sấp tròn",
+    "vi_alt": [],
+    "en": "origin of pronator teres",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ sấp tròn có nguyên ủy ở mỏm trên lồi cầu trong và mỏm vẹt xương trụ.",
+      "en": "Pronator teres arises from the medial epicondyle and the coronoid process of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pronator_teres.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.pronator_teres.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pronator_teres.insertion",
+   "type": "landmark",
+   "part": "muscle.pronator_teres",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ sấp tròn",
+    "vi_alt": [],
+    "en": "insertion of pronator teres",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ sấp tròn bám tận vào lồi củ sấp.",
+      "en": "Pronator teres inserts on the pronator tuberosity.",
+      "facts_in_text": [
+       "f.radius.pronator_tuberosity.pronator_teres"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.radius.pronator_tuberosity.pronator_teres"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pronator_teres.humeral_head",
+   "type": "landmark",
+   "part": "muscle.pronator_teres",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu cánh tay cơ sấp tròn",
+    "vi_alt": [],
+    "en": "humeral head of pronator teres",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.pronator_teres.ulnar_head",
+   "type": "landmark",
+   "part": "muscle.pronator_teres",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu trụ cơ sấp tròn",
+    "vi_alt": [],
+    "en": "ulnar head of pronator teres",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.flexor_carpi_radialis.origin",
+   "type": "landmark",
+   "part": "muscle.flexor_carpi_radialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gấp cổ tay quay",
+    "vi_alt": [],
+    "en": "origin of flexor carpi radialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp cổ tay quay có nguyên ủy ở mỏm trên lồi cầu trong.",
+      "en": "Flexor carpi radialis arises from the medial epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_radialis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_carpi_radialis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_carpi_radialis.insertion",
+   "type": "landmark",
+   "part": "muscle.flexor_carpi_radialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ gấp cổ tay quay",
+    "vi_alt": [],
+    "en": "insertion of flexor carpi radialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp cổ tay quay bám tận vào nền xương bàn tay II và III.",
+      "en": "Flexor carpi radialis inserts on the bases of the second and third metacarpals.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.palmaris_longus.origin",
+   "type": "landmark",
+   "part": "muscle.palmaris_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gan tay dài",
+    "vi_alt": [],
+    "en": "origin of palmaris longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gan tay dài có nguyên ủy ở mỏm trên lồi cầu trong.",
+      "en": "Palmaris longus arises from the medial epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_longus.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmaris_longus.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.palmaris_longus.insertion",
+   "type": "landmark",
+   "part": "muscle.palmaris_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ gan tay dài",
+    "vi_alt": [],
+    "en": "insertion of palmaris longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gan tay dài bám tận vào cân gan tay; một số người không có cơ này.",
+      "en": "Palmaris longus ends in the palmar aponeurosis; it is missing in some people.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmaris_longus.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmaris_longus.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "textbook table"
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris.origin",
+   "type": "landmark",
+   "part": "muscle.flexor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gấp cổ tay trụ",
+    "vi_alt": [],
+    "en": "origin of flexor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Đầu cánh tay của cơ gấp cổ tay trụ có nguyên ủy ở mỏm trên lồi cầu trong, đầu trụ ở mỏm khuỷu.",
+      "en": "The humeral head of flexor carpi ulnaris arises from the medial epicondyle, its ulnar head from the olecranon.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris.insertion",
+   "type": "landmark",
+   "part": "muscle.flexor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ gấp cổ tay trụ",
+    "vi_alt": [],
+    "en": "insertion of flexor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Gân cơ gấp cổ tay trụ bám vào xương đậu.",
+      "en": "The tendon of flexor carpi ulnaris attaches to the pisiform.",
+      "facts_in_text": [
+       "f.pisiform.fcu"
+      ]
+     },
+     {
+      "vi": "Cơ gấp cổ tay trụ còn bám tận vào móc xương móc và nền xương bàn tay V.",
+      "en": "Flexor carpi ulnaris continues to the hook of the hamate and the base of the fifth metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_carpi_ulnaris.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.pisiform.fcu",
+    "f.upper_limb_muscles.flexor_carpi_ulnaris.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris.humeral_head",
+   "type": "landmark",
+   "part": "muscle.flexor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu cánh tay cơ gấp cổ tay trụ",
+    "vi_alt": [],
+    "en": "humeral head of flexor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris.ulnar_head",
+   "type": "landmark",
+   "part": "muscle.flexor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu trụ cơ gấp cổ tay trụ",
+    "vi_alt": [],
+    "en": "ulnar head of flexor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis.origin",
+   "type": "landmark",
+   "part": "muscle.flexor_digitorum_superficialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gấp các ngón nông",
+    "vi_alt": [],
+    "en": "origin of flexor digitorum superficialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp các ngón nông có nguyên ủy ở mỏm trên lồi cầu trong và thân xương quay.",
+      "en": "Flexor digitorum superficialis arises from the medial epicondyle and from the shaft of the radius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis.insertion",
+   "type": "landmark",
+   "part": "muscle.flexor_digitorum_superficialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ gấp các ngón nông",
+    "vi_alt": [],
+    "en": "insertion of flexor digitorum superficialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp các ngón nông bám tận vào đốt giữa các ngón tay II đến V.",
+      "en": "Flexor digitorum superficialis inserts on the middle phalanges of fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis.humero_ulnar_head",
+   "type": "landmark",
+   "part": "muscle.flexor_digitorum_superficialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu cánh tay–trụ cơ gấp các ngón nông",
+    "vi_alt": [],
+    "en": "humero-ulnar head of flexor digitorum superficialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis.radial_head",
+   "type": "landmark",
+   "part": "muscle.flexor_digitorum_superficialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu quay cơ gấp các ngón nông",
+    "vi_alt": [],
+    "en": "radial head of flexor digitorum superficialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.flexor_digitorum_profundus.origin",
+   "type": "landmark",
+   "part": "muscle.flexor_digitorum_profundus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gấp các ngón sâu",
+    "vi_alt": [],
+    "en": "origin of flexor digitorum profundus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước xương trụ.",
+      "en": "Flexor digitorum profundus arises from the anterior surface of the ulna.",
+      "facts_in_text": [
+       "f.ulna.medial_surface.fdp"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.ulna.medial_surface.fdp"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_digitorum_profundus.insertion",
+   "type": "landmark",
+   "part": "muscle.flexor_digitorum_profundus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ gấp các ngón sâu",
+    "vi_alt": [],
+    "en": "insertion of flexor digitorum profundus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp các ngón sâu bám tận ở mặt gan tay của các đốt xa của ngón II đến ngón V.",
+      "en": "Flexor digitorum profundus inserts on the palm side of the distal phalanges of fingers II to V.",
+      "facts_in_text": [
+       "f.phalanges_hand.fdp"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.phalanges_hand.fdp"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy"
+  },
+  {
+   "id": "muscle.flexor_pollicis_longus.origin",
+   "type": "landmark",
+   "part": "muscle.flexor_pollicis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gấp ngón cái dài",
+    "vi_alt": [],
+    "en": "origin of flexor pollicis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón cái dài có nguyên ủy ở mặt trước xương quay.",
+      "en": "Flexor pollicis longus arises from the anterior surface of the radius.",
+      "facts_in_text": [
+       "f.radius.anterior_surface.fpl"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.radius.anterior_surface.fpl"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_pollicis_longus.insertion",
+   "type": "landmark",
+   "part": "muscle.flexor_pollicis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ gấp ngón cái dài",
+    "vi_alt": [],
+    "en": "insertion of flexor pollicis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón cái dài bám tận vào nền đốt xa ngón cái.",
+      "en": "Flexor pollicis longus inserts on the base of the distal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_longus.insertion.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_pollicis_longus.insertion.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pronator_quadratus.origin",
+   "type": "landmark",
+   "part": "muscle.pronator_quadratus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ sấp vuông",
+    "vi_alt": [],
+    "en": "origin of pronator quadratus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ sấp vuông có nguyên ủy ở 1/4 dưới mặt trước thân xương trụ.",
+      "en": "Pronator quadratus arises from the lower quarter of the front of the shaft of the ulna.",
+      "facts_in_text": [
+       "f.ulna.body.pronator_quadratus"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.ulna.body.pronator_quadratus"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.pronator_quadratus.insertion",
+   "type": "landmark",
+   "part": "muscle.pronator_quadratus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ sấp vuông",
+    "vi_alt": [],
+    "en": "insertion of pronator quadratus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ sấp vuông bám vào phần dưới mặt trước xương quay.",
+      "en": "Pronator quadratus attaches to the lower part of the anterior surface of the radius.",
+      "facts_in_text": [
+       "f.radius.anterior_surface.pronator_quadratus"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.radius.anterior_surface.pronator_quadratus"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.brachioradialis.origin",
+   "type": "landmark",
+   "part": "muscle.brachioradialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ cánh tay quay",
+    "vi_alt": [],
+    "en": "origin of brachioradialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ cánh tay quay bắt nguồn từ mào trên lồi cầu ngoài.",
+      "en": "Brachioradialis arises from the lateral supracondylar ridge.",
+      "facts_in_text": [
+       "f.humerus.lateral_supracondylar_ridge.brachioradialis"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.lateral_supracondylar_ridge.brachioradialis"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.brachioradialis.insertion",
+   "type": "landmark",
+   "part": "muscle.brachioradialis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ cánh tay quay",
+    "vi_alt": [],
+    "en": "insertion of brachioradialis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ cánh tay quay bám tận vào đầu dưới xương quay, ngay trên mỏm trâm quay.",
+      "en": "Brachioradialis inserts on the lower end of the radius, just above the styloid process.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.brachioradialis.insertion.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.brachioradialis.insertion.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_longus.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_radialis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi cổ tay quay dài",
+    "vi_alt": [],
+    "en": "origin of extensor carpi radialis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay quay dài bắt nguồn từ mào trên lồi cầu ngoài.",
+      "en": "Extensor carpi radialis longus arises from the lateral supracondylar ridge.",
+      "facts_in_text": [
+       "f.humerus.lateral_supracondylar_ridge.ecrl"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.humerus.lateral_supracondylar_ridge.ecrl"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_longus.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_radialis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi cổ tay quay dài",
+    "vi_alt": [],
+    "en": "insertion of extensor carpi radialis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay quay dài bám tận vào nền xương bàn tay II.",
+      "en": "Extensor carpi radialis longus inserts on the base of the second metacarpal.",
+      "facts_in_text": [
+       "f.metacarpal_2.base.ecrl"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.metacarpal_2.base.ecrl"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_brevis.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_radialis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi cổ tay quay ngắn",
+    "vi_alt": [],
+    "en": "origin of extensor carpi radialis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay quay ngắn có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Extensor carpi radialis brevis arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_brevis.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_radialis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi cổ tay quay ngắn",
+    "vi_alt": [],
+    "en": "insertion of extensor carpi radialis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay quay ngắn bám tận ở mặt lưng nền xương đốt bàn tay III.",
+      "en": "Extensor carpi radialis brevis inserts on the back of the base of the third metacarpal.",
+      "facts_in_text": [
+       "f.metacarpal_3.styloid_process.ecrb"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.metacarpal_3.styloid_process.ecrb"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.supinator.origin",
+   "type": "landmark",
+   "part": "muscle.supinator",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ ngửa",
+    "vi_alt": [],
+    "en": "origin of supinator",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Một phần cơ ngửa có nguyên ủy ở mào cơ ngửa.",
+      "en": "Part of supinator arises from the supinator crest.",
+      "facts_in_text": [
+       "f.ulna.supinator_crest.supinator"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.ulna.supinator_crest.supinator"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.supinator.insertion",
+   "type": "landmark",
+   "part": "muscle.supinator",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ ngửa",
+    "vi_alt": [],
+    "en": "insertion of supinator",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ ngửa bám tận vào 1/3 trên thân xương quay.",
+      "en": "Supinator inserts on the upper third of the shaft of the radius.",
+      "facts_in_text": [
+       "f.radius.body.supinator"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.radius.body.supinator"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_digitorum.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_digitorum",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi các ngón",
+    "vi_alt": [],
+    "en": "origin of extensor digitorum",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi các ngón có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Extensor digitorum arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digitorum.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_digitorum.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_digitorum.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_digitorum",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi các ngón",
+    "vi_alt": [],
+    "en": "insertion of extensor digitorum",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi các ngón chia bốn gân, tận hết ở cân duỗi các ngón tay II đến V.",
+      "en": "Extensor digitorum splits into four tendons that end in the extensor expansions of fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digitorum.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_digitorum.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_digiti_minimi.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_digiti_minimi",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi ngón út",
+    "vi_alt": [],
+    "en": "origin of extensor digiti minimi",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón út có nguyên ủy ở mỏm trên lồi cầu ngoài.",
+      "en": "Extensor digiti minimi arises from the lateral epicondyle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digiti_minimi.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_digiti_minimi.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_digiti_minimi.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_digiti_minimi",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi ngón út",
+    "vi_alt": [],
+    "en": "insertion of extensor digiti minimi",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón út tận hết ở cân duỗi ngón út.",
+      "en": "Extensor digiti minimi ends in the extensor expansion of the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "textbook table"
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi cổ tay trụ",
+    "vi_alt": [],
+    "en": "origin of extensor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay trụ có nguyên ủy ở mỏm trên lồi cầu ngoài và bờ sau xương trụ.",
+      "en": "Extensor carpi ulnaris arises from the lateral epicondyle and the posterior border of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi cổ tay trụ",
+    "vi_alt": [],
+    "en": "insertion of extensor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi cổ tay trụ bám tận vào nền xương bàn tay V.",
+      "en": "Extensor carpi ulnaris inserts on the base of the fifth metacarpal.",
+      "facts_in_text": [
+       "f.metacarpal_5.base.ecu"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.metacarpal_5.base.ecu"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris.humeral_head",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu cánh tay cơ duỗi cổ tay trụ",
+    "vi_alt": [],
+    "en": "humeral head of extensor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris.ulnar_head",
+   "type": "landmark",
+   "part": "muscle.extensor_carpi_ulnaris",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "đầu trụ cơ duỗi cổ tay trụ",
+    "vi_alt": [],
+    "en": "ulnar head of extensor carpi ulnaris",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.abductor_pollicis_longus.origin",
+   "type": "landmark",
+   "part": "muscle.abductor_pollicis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ dạng ngón cái dài",
+    "vi_alt": [],
+    "en": "origin of abductor pollicis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón cái dài có nguyên ủy ở mặt sau xương quay và xương trụ.",
+      "en": "Abductor pollicis longus arises from the back of the radius and the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_longus.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.abductor_pollicis_longus.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.abductor_pollicis_longus.insertion",
+   "type": "landmark",
+   "part": "muscle.abductor_pollicis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ dạng ngón cái dài",
+    "vi_alt": [],
+    "en": "insertion of abductor pollicis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón cái dài bám tận vào nền xương bàn tay I.",
+      "en": "Abductor pollicis longus inserts on the base of the first metacarpal.",
+      "facts_in_text": [
+       "f.metacarpal_1.base.apl"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.metacarpal_1.base.apl"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_pollicis_brevis.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi ngón cái ngắn",
+    "vi_alt": [],
+    "en": "origin of extensor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón cái ngắn có nguyên ủy ở mặt sau xương quay.",
+      "en": "Extensor pollicis brevis arises from the back of the radius.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_pollicis_brevis.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi ngón cái ngắn",
+    "vi_alt": [],
+    "en": "insertion of extensor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón cái ngắn bám tận vào nền đốt gần ngón cái.",
+      "en": "Extensor pollicis brevis inserts on the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_brevis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_pollicis_brevis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_pollicis_longus.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_pollicis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi ngón cái dài",
+    "vi_alt": [],
+    "en": "origin of extensor pollicis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón cái dài có nguyên ủy ở mặt sau xương trụ.",
+      "en": "Extensor pollicis longus arises from the back of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_longus.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_pollicis_longus.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_pollicis_longus.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_pollicis_longus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi ngón cái dài",
+    "vi_alt": [],
+    "en": "insertion of extensor pollicis longus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón cái dài bám tận vào đốt xa ngón cái.",
+      "en": "Extensor pollicis longus inserts on the distal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_pollicis_longus.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_pollicis_longus.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_indicis.origin",
+   "type": "landmark",
+   "part": "muscle.extensor_indicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ duỗi ngón trỏ",
+    "vi_alt": [],
+    "en": "origin of extensor indicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón trỏ có nguyên ủy ở mặt sau xương trụ.",
+      "en": "Extensor indicis arises from the back of the ulna.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_indicis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_indicis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.extensor_indicis.insertion",
+   "type": "landmark",
+   "part": "muscle.extensor_indicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "forearm"
+   ],
+   "names": {
+    "vi": "bám tận cơ duỗi ngón trỏ",
+    "vi_alt": [],
+    "en": "insertion of extensor indicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ duỗi ngón trỏ tận hết ở cân duỗi ngón trỏ.",
+      "en": "Extensor indicis ends in the extensor expansion of the index finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.extensor_indicis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.extensor_indicis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.abductor_pollicis_brevis.origin",
+   "type": "landmark",
+   "part": "muscle.abductor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ dạng ngón cái ngắn",
+    "vi_alt": [],
+    "en": "origin of abductor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp, củ xương thuyền và củ xương thang.",
+      "en": "Abductor pollicis brevis arises from the flexor retinaculum and the tubercles of the scaphoid and trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.abductor_pollicis_brevis.insertion",
+   "type": "landmark",
+   "part": "muscle.abductor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ dạng ngón cái ngắn",
+    "vi_alt": [],
+    "en": "insertion of abductor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón cái ngắn bám tận vào phía ngoài nền đốt gần ngón cái.",
+      "en": "Abductor pollicis brevis inserts on the lateral side of the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_pollicis_brevis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.abductor_pollicis_brevis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis.origin",
+   "type": "landmark",
+   "part": "muscle.flexor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gấp ngón cái ngắn",
+    "vi_alt": [],
+    "en": "origin of flexor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón cái ngắn có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
+      "en": "Flexor pollicis brevis arises from the flexor retinaculum and the tubercle of the trapezium.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis.insertion",
+   "type": "landmark",
+   "part": "muscle.flexor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ gấp ngón cái ngắn",
+    "vi_alt": [],
+    "en": "insertion of flexor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón cái ngắn bám tận vào nền đốt gần ngón cái.",
+      "en": "Flexor pollicis brevis inserts on the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_pollicis_brevis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_pollicis_brevis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis.superficial_head",
+   "type": "landmark",
+   "part": "muscle.flexor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "đầu nông cơ gấp ngón cái ngắn",
+    "vi_alt": [],
+    "en": "superficial head of flexor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis.deep_head",
+   "type": "landmark",
+   "part": "muscle.flexor_pollicis_brevis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "đầu sâu cơ gấp ngón cái ngắn",
+    "vi_alt": [],
+    "en": "deep head of flexor pollicis brevis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.opponens_pollicis.origin",
+   "type": "landmark",
+   "part": "muscle.opponens_pollicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ đối ngón cái",
+    "vi_alt": [],
+    "en": "origin of opponens pollicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ đối ngón cái có nguyên ủy ở củ xương thang và mạc giữ gân gấp.",
+      "en": "Opponens pollicis arises from the tubercle of the trapezium and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_pollicis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.opponens_pollicis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.opponens_pollicis.insertion",
+   "type": "landmark",
+   "part": "muscle.opponens_pollicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ đối ngón cái",
+    "vi_alt": [],
+    "en": "insertion of opponens pollicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ đối ngón cái bám tận vào bờ ngoài xương bàn tay I.",
+      "en": "Opponens pollicis inserts along the lateral border of the first metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_pollicis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.opponens_pollicis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.adductor_pollicis.origin",
+   "type": "landmark",
+   "part": "muscle.adductor_pollicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ khép ngón cái",
+    "vi_alt": [],
+    "en": "origin of adductor pollicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ khép ngón cái có hai đầu: đầu chéo bám vào xương cả và nền xương bàn tay II, III; đầu ngang bám vào mặt trước xương bàn tay III.",
+      "en": "Adductor pollicis arises by two heads: the oblique head from the capitate and the bases of the second and third metacarpals, the transverse head from the front of the third metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.adductor_pollicis.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.adductor_pollicis.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.adductor_pollicis.insertion",
+   "type": "landmark",
+   "part": "muscle.adductor_pollicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ khép ngón cái",
+    "vi_alt": [],
+    "en": "insertion of adductor pollicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ khép ngón cái bám tận vào phía trong nền đốt gần ngón cái.",
+      "en": "Adductor pollicis inserts on the medial side of the base of the proximal phalanx of the thumb.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.adductor_pollicis.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.adductor_pollicis.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.adductor_pollicis.oblique_head",
+   "type": "landmark",
+   "part": "muscle.adductor_pollicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "đầu chéo cơ khép ngón cái",
+    "vi_alt": [],
+    "en": "oblique head of adductor pollicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.adductor_pollicis.transverse_head",
+   "type": "landmark",
+   "part": "muscle.adductor_pollicis",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "đầu ngang cơ khép ngón cái",
+    "vi_alt": [],
+    "en": "transverse head of adductor pollicis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "Z-Anatomy object"
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi_hand.origin",
+   "type": "landmark",
+   "part": "muscle.abductor_digiti_minimi_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ dạng ngón út",
+    "vi_alt": [],
+    "en": "origin of abductor digiti minimi of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón út có nguyên ủy ở xương đậu.",
+      "en": "Abductor digiti minimi arises from the pisiform.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_digiti_minimi_hand.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.abductor_digiti_minimi_hand.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi_hand.insertion",
+   "type": "landmark",
+   "part": "muscle.abductor_digiti_minimi_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ dạng ngón út",
+    "vi_alt": [],
+    "en": "insertion of abductor digiti minimi of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ dạng ngón út bám tận vào phía trong nền đốt gần ngón út.",
+      "en": "Abductor digiti minimi inserts on the medial side of the base of the proximal phalanx of the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.abductor_digiti_minimi_hand.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.abductor_digiti_minimi_hand.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis_hand.origin",
+   "type": "landmark",
+   "part": "muscle.flexor_digiti_minimi_brevis_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ gấp ngón út ngắn",
+    "vi_alt": [],
+    "en": "origin of flexor digiti minimi brevis of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón út ngắn có nguyên ủy ở móc xương móc và mạc giữ gân gấp.",
+      "en": "Flexor digiti minimi brevis arises from the hook of the hamate and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis_hand.insertion",
+   "type": "landmark",
+   "part": "muscle.flexor_digiti_minimi_brevis_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ gấp ngón út ngắn",
+    "vi_alt": [],
+    "en": "insertion of flexor digiti minimi brevis of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ gấp ngón út ngắn bám tận vào nền đốt gần ngón út.",
+      "en": "Flexor digiti minimi brevis inserts on the base of the proximal phalanx of the little finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.opponens_digiti_minimi.origin",
+   "type": "landmark",
+   "part": "muscle.opponens_digiti_minimi",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy cơ đối ngón út",
+    "vi_alt": [],
+    "en": "origin of opponens digiti minimi",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ đối ngón út có nguyên ủy ở móc xương móc và mạc giữ gân gấp.",
+      "en": "Opponens digiti minimi arises from the hook of the hamate and the flexor retinaculum.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_digiti_minimi.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.opponens_digiti_minimi.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.opponens_digiti_minimi.insertion",
+   "type": "landmark",
+   "part": "muscle.opponens_digiti_minimi",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận cơ đối ngón út",
+    "vi_alt": [],
+    "en": "insertion of opponens digiti minimi",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Cơ đối ngón út bám tận vào bờ trong xương bàn tay V.",
+      "en": "Opponens digiti minimi inserts along the medial border of the fifth metacarpal.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.lumbricals_hand.origin",
+   "type": "landmark",
+   "part": "muscle.lumbricals_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các cơ giun",
+    "vi_alt": [],
+    "en": "origin of lumbricals of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ giun có nguyên ủy ở các gân cơ gấp các ngón sâu trong gan tay.",
+      "en": "The lumbricals arise from the tendons of flexor digitorum profundus in the palm.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.lumbricals_hand.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.lumbricals_hand.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "textbook table"
+  },
+  {
+   "id": "muscle.lumbricals_hand.insertion",
+   "type": "landmark",
+   "part": "muscle.lumbricals_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận các cơ giun",
+    "vi_alt": [],
+    "en": "insertion of lumbricals of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ giun tận hết ở cân duỗi các ngón tay II đến V.",
+      "en": "The lumbricals end in the extensor expansions of fingers II to V.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.lumbricals_hand.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.lumbricals_hand.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "textbook table"
+  },
+  {
+   "id": "muscle.palmar_interossei.origin",
+   "type": "landmark",
+   "part": "muscle.palmar_interossei",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các cơ gian cốt gan tay",
+    "vi_alt": [],
+    "en": "origin of palmar interossei",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ gian cốt gan tay có nguyên ủy ở mặt xương bàn tay II, IV, V hướng về ngón giữa.",
+      "en": "The palmar interossei arise from the sides of the second, fourth and fifth metacarpals that face the middle finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_interossei.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmar_interossei.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.palmar_interossei.insertion",
+   "type": "landmark",
+   "part": "muscle.palmar_interossei",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận các cơ gian cốt gan tay",
+    "vi_alt": [],
+    "en": "insertion of palmar interossei",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ gian cốt gan tay bám tận vào đốt gần và cân duỗi của chính ngón đó.",
+      "en": "The palmar interossei insert on the proximal phalanx and extensor expansion of the same finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.palmar_interossei.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.palmar_interossei.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "textbook table"
+  },
+  {
+   "id": "muscle.dorsal_interossei_hand.origin",
+   "type": "landmark",
+   "part": "muscle.dorsal_interossei_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "nguyên ủy các cơ gian cốt mu tay",
+    "vi_alt": [],
+    "en": "origin of dorsal interossei of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ gian cốt mu tay có nguyên ủy ở mặt đối diện của hai xương bàn tay kề nhau.",
+      "en": "The dorsal interossei arise from the facing sides of neighbouring metacarpals.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  },
+  {
+   "id": "muscle.dorsal_interossei_hand.insertion",
+   "type": "landmark",
+   "part": "muscle.dorsal_interossei_hand",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "hand"
+   ],
+   "names": {
+    "vi": "bám tận các cơ gian cốt mu tay",
+    "vi_alt": [],
+    "en": "insertion of dorsal interossei of the hand",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [
+     {
+      "vi": "Các cơ gian cốt mu tay bám tận vào đốt gần các ngón II đến IV, cả hai bên ngón giữa.",
+      "en": "The dorsal interossei insert on the proximal phalanges of fingers II to IV, both sides of the middle finger.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
+   ],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "relations"
+  }
+ ]
+}

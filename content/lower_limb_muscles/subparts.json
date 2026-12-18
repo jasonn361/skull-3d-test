@@ -1,0 +1,11 @@
+{
+ "muscle.gastrocnemius_r": [
+  {"id": "medial_head", "vi": "đầu trong", "en": "medial head", "source_object": "Medial head of gastrocnemius.r"},
+  {"id": "lateral_head", "vi": "đầu ngoài", "en": "lateral head", "source_object": "Lateral head of gastrocnemius.r"}],
+ "muscle.flexor_hallucis_brevis_r": [
+  {"id": "medial_head", "vi": "đầu trong", "en": "medial head", "source_object": "Medial head of flexor hallucis brevis.r"},
+  {"id": "lateral_head", "vi": "đầu ngoài", "en": "lateral head", "source_object": "Lateral head of flexor hallucis brevis.r"}],
+ "muscle.adductor_hallucis_r": [
+  {"id": "oblique_head", "vi": "đầu chéo", "en": "oblique head", "source_object": "Oblique head of adductor hallucis.r"},
+  {"id": "transverse_head", "vi": "đầu ngang", "en": "transverse head", "source_object": "Transverse head of adductor hallucis.r"}]
+}
