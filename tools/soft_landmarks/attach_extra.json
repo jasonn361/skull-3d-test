@@ -365,5 +365,65 @@
    "talus",
    "calcaneus"
   ]
+ },
+ "_head_neck": "head and neck muscles (thread 'Add head and neck muscles'): ends that are another soft part, from the same checked facts (tools/head_neck/data.py)",
+ "muscle.superior_rectus": {
+  "origin": [
+   "muscle.common_tendinous_ring"
+  ]
+ },
+ "muscle.inferior_rectus": {
+  "origin": [
+   "muscle.common_tendinous_ring"
+  ]
+ },
+ "muscle.medial_rectus": {
+  "origin": [
+   "muscle.common_tendinous_ring"
+  ]
+ },
+ "muscle.lateral_rectus": {
+  "origin": [
+   "muscle.common_tendinous_ring"
+  ]
+ },
+ "muscle.frontalis": {
+  "origin": [
+   "muscle.epicranial_aponeurosis"
+  ]
+ },
+ "muscle.occipitalis": {
+  "insertion": [
+   "muscle.epicranial_aponeurosis"
+  ]
+ },
+ "muscle.temporoparietalis": {
+  "insertion": [
+   "muscle.epicranial_aponeurosis"
+  ]
+ },
+ "muscle.risorius": {
+  "origin": [
+   "muscle.masseter"
+  ]
+ },
+ "muscle.epicranial_aponeurosis": {
+  "attachments": []
+ },
+ "muscle.transverse_arytenoid": {
+  "origin": [
+   "larynx.arytenoid_cartilage_r"
+  ],
+  "insertion": [
+   "larynx.arytenoid_cartilage_l"
+  ]
+ },
+ "muscle.temporalis": {
+  "origin": [
+   "frontal_bone",
+   "parietal_bone",
+   "temporal_bone.squamous_part",
+   "sphenoid_bone.greater_wing"
+  ]
  }
 }

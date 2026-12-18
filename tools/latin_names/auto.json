@@ -1474,20 +1474,75 @@
 "ta": "A02.1.00.082",
 "ta_en": "fossa for lacrimal sac"
 },
+"larynx.arytenoid_cartilage.apex": {
+"la": "apex cartilaginis arytenoideae",
+"ta": "A06.2.04.012",
+"ta_en": "apex of arytenoid cartilage"
+},
+"larynx.arytenoid_cartilage.base": {
+"la": "basis cartilaginis arytenoideae",
+"ta": "A06.2.04.003",
+"ta_en": "base of arytenoid cartilage"
+},
+"larynx.arytenoid_cartilage.vocal_process": {
+"la": "processus vocalis",
+"ta": "A06.2.04.005",
+"ta_en": "vocal process"
+},
 "larynx.cricoid_cartilage": {
 "la": "cartilago cricoidea",
 "ta": "A06.2.03.001",
 "ta_en": "cricoid cartilage"
+},
+"larynx.cricoid_cartilage.arch": {
+"la": "arcus cartilaginis cricoideae",
+"ta": "A06.2.03.002",
+"ta_en": "arch of cricoid cartilage"
+},
+"larynx.cricoid_cartilage.lamina": {
+"la": "lamina cartilaginis cricoideae",
+"ta": "A06.2.03.003",
+"ta_en": "lamina of cricoid cartilage"
 },
 "larynx.epiglottis": {
 "la": "epiglottis",
 "ta": "A06.2.07.001",
 "ta_en": "epiglottis"
 },
+"larynx.epiglottis.stalk": {
+"la": "petiolus epiglottidis",
+"ta": "A06.2.07.003",
+"ta_en": "stalk of epiglottis"
+},
 "larynx.thyroid_cartilage": {
 "la": "cartilago thyroidea",
 "ta": "A06.2.02.002",
 "ta_en": "thyroid cartilage"
+},
+"larynx.thyroid_cartilage.inferior_horn": {
+"la": "cornu inferius",
+"ta": "A06.2.02.011",
+"ta_en": "inferior horn"
+},
+"larynx.thyroid_cartilage.lamina": {
+"la": "lamina",
+"ta": "A06.2.02.004",
+"ta_en": "lamina"
+},
+"larynx.thyroid_cartilage.laryngeal_prominence": {
+"la": "prominentia laryngea",
+"ta": "A06.2.02.003",
+"ta_en": "laryngeal prominence"
+},
+"larynx.thyroid_cartilage.oblique_line": {
+"la": "linea obliqua",
+"ta": "A06.2.02.009",
+"ta_en": "oblique line"
+},
+"larynx.thyroid_cartilage.superior_horn": {
+"la": "cornu superius",
+"ta": "A06.2.02.010",
+"ta_en": "superior horn"
 },
 "lateral_cuneiform": {
 "la": "os cuneiforme laterale",

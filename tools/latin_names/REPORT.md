@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1412 entities have a Latin name; 152 have none (TA98 has no term, or held).
+1423 entities have a Latin name; 153 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -99,6 +99,7 @@
 - intermediate_cuneiform.metatarsal_2_facet: facet for the second metatarsal
 - intermediate_cuneiform.navicular_facet: facet for the navicular
 - joint.uncovertebral: uncovertebral joint
+- larynx.thyroid_cartilage.lamina: lamina of thyroid cartilage
 - lateral_cuneiform.cuboid_facet: facet for the cuboid
 - lateral_cuneiform.metatarsal_3_facet: facet for the third metatarsal
 - lateral_cuneiform.navicular_facet: facet for the navicular
