@@ -158,7 +158,7 @@ const CASE_MODULES = {
 };
 // the numbers and lists a registry region may set under view (anything else there is ignored)
 const VIEW_KEYS = [ 'fitRadius', 'fitRadiusH', 'fitFill', 'homeFill', 'focusFill', 'focusFillSmall', 'minDistance', 'maxDistance',
-  'focusFrame', 'focusFit', 'focusSphereFill', 'focusMinRadius', 'focusMinDistance', 'focusMaxDistance', 'framingCases', 'partView' ];
+  'focusFrame', 'focusFit', 'focusSphereFill', 'focusMinRadius', 'focusMinDistance', 'focusMaxDistance', 'framingCases', 'partView', 'partBox' ];
 
 const NO_PARTS = /(?!)/;
 
@@ -176,7 +176,7 @@ export function createSection( id, options = {} ) {
     homeFill: HOME_FILL, focusFill: FOCUS_FILL, focusFillSmall: FOCUS_FILL_SMALL,
     minDistance: MIN_DISTANCE, maxDistance: 2.4,
     smallPartRule: ( part ) => part.bbox && Math.hypot( ...part.bbox.max.map( ( max, i ) => max - part.bbox.min[ i ] ) ) < 0.06,
-    focusFrame: 'part', phiClamp: SKULL_PROFILE.phiClamp, partView: {},
+    focusFrame: 'part', phiClamp: SKULL_PROFILE.phiClamp, partView: {}, partBox: {},
     focusFit: null, focusSphereFill: 0.6, focusMinRadius: 0, focusMinDistance: 0, focusMaxDistance: Infinity, framingCases: [],
     noMidtone: NO_PARTS, midline: NO_PARTS, midlineCurve: {}, face: NO_PARTS, side: NO_PARTS,
     sideFront: null, vault: NO_PARTS, vaultIds: [], openOut: NO_PARTS, mouth: null, mouthRoof: [], sutureOffset: {},
@@ -221,6 +221,9 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   // the inside of bone ("spread_off"): its layers sit one inside the other and its pieces stand apart already, so there
   // is no spread at all there (no spread on a tap, no "Spread apart" button; the iPad spread check leaves it out)
   if ( region.spread_off ) { options.spreadOnSelect = false; options.noSpread = true; }
+  // its layers lie inside one another, so a picked layer is shown in its colours with the rest grey (no see-through
+  // blue layer, which would cover the whole cut face): the owner found the outline alone did not show a layer
+  if ( region.select_focus ) options.selectFocus = true;
   if ( region.model_strings ) options.modelStrings = region.model_strings === 'views' ? 'views' : true;
   // its layers (content/layers.json ids): two or more give the Parts panel its layer buttons
   if ( Array.isArray( region.layers ) && region.layers.length ) options.layers = [ ...region.layers ];
