@@ -1,4 +1,4 @@
-// Step 4: write models/lower_limb_muscles/muscles_{low,medium,full}.glb and manifest.json from the baked arrays.
+// Step 4: write models/<REGION>_<layers>/<layers>_{low,medium,full}.glb (config.py; leg muscles: models/lower_limb_muscles/muscles_*.glb) and manifest.json from the baked arrays.
 // Same form as the bone files (see tools/pelvis/build_models.mjs): one scene, one node per part (name = part id,
 // extras.part_id), no node transforms, one buffer view per attribute (VertexLayout.SEPARATE), no compression.
 // Run: node tools/muscles/write_glb.mjs [WORKDIR]
@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 let gt;
 try { gt = createRequire( import.meta.url )( '@gltf-transform/core' ); }
@@ -15,9 +16,11 @@ const { NodeIO, VertexLayout, Document } = gt;
 
 const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '../..' );
 // (2026-12-18) LAYER=ligament writes the leg's ligaments and joint capsules with the same steps
-const LIG = process.env.LAYER === 'ligament';
-const WORK = process.argv[ 2 ] || ( LIG ? '/tmp/ligaments_build' : '/tmp/muscles_build' );
-const DIR = LIG ? 'lower_limb_ligaments' : 'lower_limb_muscles', STEM = LIG ? 'ligaments' : 'muscles', MAT = LIG ? 'ligament' : 'muscle';
+// (any layer and region: LAYER=, REGION=, read from config.py)
+const CFG = JSON.parse( execFileSync( 'python3', [ path.join( path.dirname( fileURLToPath( import.meta.url ) ), 'config.py' ) ], { encoding: 'utf8' } ) );
+const WORK = process.argv[ 2 ] || CFG.work;
+const DIR = CFG.dir, STEM = CFG.stem, MAT = CFG.mat;
+const COLOURS = { muscle: [ 0.72, 0.3, 0.27, 1 ], ligament: [ 0.86, 0.84, 0.74, 1 ], nerve: [ 0.95, 0.85, 0.3, 1 ], vessel: [ 0.7, 0.15, 0.15, 1 ], organ: [ 0.75, 0.5, 0.45, 1 ] };
 const OUT = path.join( ROOT, 'models', DIR );
 const LEVELS = [ 'low', 'medium', 'full' ];
 const r6 = ( x ) => Math.round( x * 1e6 ) / 1e6;
@@ -26,7 +29,7 @@ const io = new NodeIO().setVertexLayout( VertexLayout.SEPARATE );
 
 const manifest = { version: 1, units: 'm', up: 'Y',
   orientation: { anterior: '+Z', superior: '+Y', right: '-X' },
-  source: LIG ? 'Z-Anatomy Startup.blend, collection "3: Joints" (CC BY-SA 4.0)' : 'Z-Anatomy Startup.blend, collection "4: Muscular system" (CC BY-SA 4.0)',
+  source: CFG.source,
   vertex_data: { POSITION: 'vec3 f32', NORMAL: 'vec3 f32 smooth', COLOR_0: 'vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1',
     _SNORMAL: 'vec3 f32, normals averaged over 10 mm on the same part',
     _AUX: 'vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone' },
@@ -40,7 +43,7 @@ for ( const level of LEVELS ) {
   const doc = new Document();
   doc.getRoot().getAsset().copyright = 'From Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) DBCLS (CC BY-SA 2.1 Japan). Modified. CC BY-SA 4.0.';
   const buffer = doc.createBuffer();
-  const material = doc.createMaterial( MAT ).setBaseColorFactor( LIG ? [ 0.86, 0.84, 0.74, 1 ] : [ 0.72, 0.3, 0.27, 1 ] ).setRoughnessFactor( 0.8 ).setMetallicFactor( 0 ).setDoubleSided( true );
+  const material = doc.createMaterial( MAT ).setBaseColorFactor( COLOURS[ MAT ] ).setRoughnessFactor( 0.8 ).setMetallicFactor( 0 ).setDoubleSided( true );
   const scene = doc.createScene( DIR );
   const lmin = [ Infinity, Infinity, Infinity ], lmax = [ - Infinity, - Infinity, - Infinity ];
   let tris = 0, verts = 0;

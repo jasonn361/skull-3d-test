@@ -9,14 +9,11 @@ import numpy as np
 import bpy, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
+from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
-WORK = args[0] if args else ('/tmp/ligaments_build' if os.environ.get('LAYER') == 'ligament' else '/tmp/muscles_build')
-BUDGET = {'full': 68000, 'medium': 34000, 'low': 13600}
-MIN = {'full': 420, 'medium': 260, 'low': 150}
-if os.environ.get('LAYER') == 'ligament':   # (thin, small parts: a smaller budget)
-    BUDGET = {'full': 30000, 'medium': 15000, 'low': 6000}
-    MIN = {'full': 160, 'medium': 100, 'low': 60}
+WORK = args[0] if args else WORK_DEFAULT
+BUDGET, MIN = _BUDGET, _MIN   # (config.py: per layer and region)
 LEVELS = ['full', 'medium', 'low']
 raw = np.load(os.path.join(WORK, 'raw.npz'))
 
