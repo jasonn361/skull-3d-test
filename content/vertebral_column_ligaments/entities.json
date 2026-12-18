@@ -1,0 +1,629 @@
+{
+ "version": 1,
+ "pack": "vertebral_column_ligaments",
+ "about": "Ligaments vertebral_column does not name (tools/ligaments/build_region.py).",
+ "entities": [
+  {
+   "id": "lig.anterior_atlanto_occipital",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng đội – chẩm trước",
+    "en": "anterior atlanto-occipital membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.posterior_atlanto_occipital",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng đội – chẩm sau",
+    "en": "posterior atlanto-occipital membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.tectorial",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng mái",
+    "en": "tectorial membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.intervertebral_disc_c2_c3",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống C2–C3",
+    "en": "intervertebral disc C2–C3",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c3_c4",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống C3–C4",
+    "en": "intervertebral disc C3–C4",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c4_c5",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống C4–C5",
+    "en": "intervertebral disc C4–C5",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c5_c6",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống C5–C6",
+    "en": "intervertebral disc C5–C6",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c6_c7",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống C6–C7",
+    "en": "intervertebral disc C6–C7",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c7_t1",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống C7–T1",
+    "en": "intervertebral disc C7–T1",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t1_t2",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T1–T2",
+    "en": "intervertebral disc T1–T2",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t2_t3",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T2–T3",
+    "en": "intervertebral disc T2–T3",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t3_t4",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T3–T4",
+    "en": "intervertebral disc T3–T4",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t4_t5",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T4–T5",
+    "en": "intervertebral disc T4–T5",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t5_t6",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T5–T6",
+    "en": "intervertebral disc T5–T6",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t6_t7",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T6–T7",
+    "en": "intervertebral disc T6–T7",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t7_t8",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T7–T8",
+    "en": "intervertebral disc T7–T8",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t8_t9",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T8–T9",
+    "en": "intervertebral disc T8–T9",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t9_t10",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T9–T10",
+    "en": "intervertebral disc T9–T10",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t10_t11",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T10–T11",
+    "en": "intervertebral disc T10–T11",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t11_t12",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T11–T12",
+    "en": "intervertebral disc T11–T12",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t12_l1",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống T12–L1",
+    "en": "intervertebral disc T12–L1",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l1_l2",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống L1–L2",
+    "en": "intervertebral disc L1–L2",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l2_l3",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống L2–L3",
+    "en": "intervertebral disc L2–L3",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l3_l4",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống L3–L4",
+    "en": "intervertebral disc L3–L4",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l4_l5",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống L4–L5",
+    "en": "intervertebral disc L4–L5",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l5_s1",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian đốt sống L5–S1",
+    "en": "intervertebral disc L5–S1",
+    "vi_alt": [
+     "đĩa đệm"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.posterior_longitudinal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng dọc sau",
+    "en": "posterior longitudinal ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.ligamenta_flava",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng vàng",
+    "en": "ligamenta flava"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026",
+    "vn-kham-cot-song"
+   ]
+  },
+  {
+   "id": "lig.interspinous",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian gai",
+    "en": "interspinous ligaments",
+    "vi_alt": [
+     "dây chằng liên gai"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "lig.supraspinous",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng trên gai",
+    "en": "supraspinous ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "lig.intertransverse",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian ngang",
+    "en": "intertransverse ligaments",
+    "vi_alt": [
+     "dây chằng gian mỏm ngang"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "lig.cricothyroid_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp nhẫn giáp",
+    "en": "capsule of the cricothyroid joint"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp nhẫn phễu",
+    "en": "capsule of the cricoarytenoid joint"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.thyrohyoid_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng giáp móng",
+    "en": "thyrohyoid membrane"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.quadrangular_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng tứ giác",
+    "en": "quadrangular membrane"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.conus_elasticus",
+   "layer": "ligament",
+   "names": {
+    "vi": "nón đàn hồi",
+    "en": "conus elasticus",
+    "vi_alt": [
+     "màng nhẫn thanh âm"
+    ]
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.median_thyrohyoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng giáp móng giữa",
+    "en": "median thyrohyoid ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.lateral_thyrohyoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng giáp móng bên",
+    "en": "lateral thyrohyoid ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.median_cricothyroid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng nhẫn giáp",
+    "en": "median cricothyroid ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.vestibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng tiền đình",
+    "en": "vestibular ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.vocal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng thanh âm",
+    "en": "vocal ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.thyroepiglottic",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng giáp nắp",
+    "en": "thyroepiglottic ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.hyoepiglottic",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng móng nắp",
+    "en": "hyoepiglottic ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.cricotracheal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng nhẫn khí quản",
+    "en": "cricotracheal ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  }
+ ]
+}

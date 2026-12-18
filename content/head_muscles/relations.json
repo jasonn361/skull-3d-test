@@ -1,0 +1,456 @@
+{
+ "version": 1,
+ "pack": "head_muscles",
+ "about": "origin/insertion rows (tools/head_neck/data.py)",
+ "relations": [
+  {
+   "id": "r.muscle.levator_palpebrae_superioris.origin.sphenoid_bone.lesser_wing",
+   "type": "origin",
+   "a": "muscle.levator_palpebrae_superioris",
+   "b": "sphenoid_bone.lesser_wing",
+   "depth": "core",
+   "fact": "f.muscle.levator_palpebrae_superioris.origin"
+  },
+  {
+   "id": "r.muscle.superior_oblique.origin.sphenoid_bone.body",
+   "type": "origin",
+   "a": "muscle.superior_oblique",
+   "b": "sphenoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.superior_oblique.origin"
+  },
+  {
+   "id": "r.muscle.inferior_oblique.origin.maxilla.orbital_surface",
+   "type": "origin",
+   "a": "muscle.inferior_oblique",
+   "b": "maxilla.orbital_surface",
+   "depth": "core",
+   "fact": "f.muscle.inferior_oblique.origin"
+  },
+  {
+   "id": "r.muscle.common_tendinous_ring.origin.sphenoid_bone.optic_canal",
+   "type": "origin",
+   "a": "muscle.common_tendinous_ring",
+   "b": "sphenoid_bone.optic_canal",
+   "depth": "core",
+   "fact": "f.muscle.common_tendinous_ring.origin"
+  },
+  {
+   "id": "r.muscle.common_tendinous_ring.origin.sphenoid_bone.superior_orbital_fissure",
+   "type": "origin",
+   "a": "muscle.common_tendinous_ring",
+   "b": "sphenoid_bone.superior_orbital_fissure",
+   "depth": "core",
+   "fact": "f.muscle.common_tendinous_ring.origin"
+  },
+  {
+   "id": "r.muscle.occipitalis.origin.occipital_bone.superior_nuchal_line",
+   "type": "origin",
+   "a": "muscle.occipitalis",
+   "b": "occipital_bone.superior_nuchal_line",
+   "depth": "core",
+   "fact": "f.muscle.occipitalis.origin"
+  },
+  {
+   "id": "r.muscle.occipitalis.origin.temporal_bone.mastoid_process",
+   "type": "origin",
+   "a": "muscle.occipitalis",
+   "b": "temporal_bone.mastoid_process",
+   "depth": "core",
+   "fact": "f.muscle.occipitalis.origin"
+  },
+  {
+   "id": "r.muscle.orbicularis_oculi.origin.frontal_bone.nasal_spine",
+   "type": "origin",
+   "a": "muscle.orbicularis_oculi",
+   "b": "frontal_bone.nasal_spine",
+   "depth": "core",
+   "fact": "f.muscle.orbicularis_oculi.origin"
+  },
+  {
+   "id": "r.muscle.orbicularis_oculi.origin.maxilla.frontal_process",
+   "type": "origin",
+   "a": "muscle.orbicularis_oculi",
+   "b": "maxilla.frontal_process",
+   "depth": "core",
+   "fact": "f.muscle.orbicularis_oculi.origin"
+  },
+  {
+   "id": "r.muscle.orbicularis_oculi.origin.lacrimal_bone.lacrimal_sac_fossa",
+   "type": "origin",
+   "a": "muscle.orbicularis_oculi",
+   "b": "lacrimal_bone.lacrimal_sac_fossa",
+   "depth": "core",
+   "fact": "f.muscle.orbicularis_oculi.origin"
+  },
+  {
+   "id": "r.muscle.corrugator_supercilii.origin.frontal_bone.superciliary_arch",
+   "type": "origin",
+   "a": "muscle.corrugator_supercilii",
+   "b": "frontal_bone.superciliary_arch",
+   "depth": "core",
+   "fact": "f.muscle.corrugator_supercilii.origin"
+  },
+  {
+   "id": "r.muscle.procerus.origin.nasal_bone",
+   "type": "origin",
+   "a": "muscle.procerus",
+   "b": "nasal_bone",
+   "depth": "core",
+   "fact": "f.muscle.procerus.origin"
+  },
+  {
+   "id": "r.muscle.nasalis.origin.maxilla.canine_eminence",
+   "type": "origin",
+   "a": "muscle.nasalis",
+   "b": "maxilla.canine_eminence",
+   "depth": "core",
+   "fact": "f.muscle.nasalis.origin"
+  },
+  {
+   "id": "r.muscle.depressor_septi_nasi.origin.maxilla.alveolar_process",
+   "type": "origin",
+   "a": "muscle.depressor_septi_nasi",
+   "b": "maxilla.alveolar_process",
+   "depth": "core",
+   "fact": "f.muscle.depressor_septi_nasi.origin"
+  },
+  {
+   "id": "r.muscle.levator_labii_superioris_alaeque_nasi.origin.maxilla.frontal_process",
+   "type": "origin",
+   "a": "muscle.levator_labii_superioris_alaeque_nasi",
+   "b": "maxilla.frontal_process",
+   "depth": "core",
+   "fact": "f.muscle.levator_labii_superioris_alaeque_nasi.origin"
+  },
+  {
+   "id": "r.muscle.levator_labii_superioris.origin.maxilla.infraorbital_margin",
+   "type": "origin",
+   "a": "muscle.levator_labii_superioris",
+   "b": "maxilla.infraorbital_margin",
+   "depth": "core",
+   "fact": "f.muscle.levator_labii_superioris.origin"
+  },
+  {
+   "id": "r.muscle.zygomaticus_minor.origin.zygomatic_bone",
+   "type": "origin",
+   "a": "muscle.zygomaticus_minor",
+   "b": "zygomatic_bone",
+   "depth": "core",
+   "fact": "f.muscle.zygomaticus_minor.origin"
+  },
+  {
+   "id": "r.muscle.zygomaticus_major.origin.zygomatic_bone",
+   "type": "origin",
+   "a": "muscle.zygomaticus_major",
+   "b": "zygomatic_bone",
+   "depth": "core",
+   "fact": "f.muscle.zygomaticus_major.origin"
+  },
+  {
+   "id": "r.muscle.levator_anguli_oris.origin.maxilla.canine_fossa",
+   "type": "origin",
+   "a": "muscle.levator_anguli_oris",
+   "b": "maxilla.canine_fossa",
+   "depth": "core",
+   "fact": "f.muscle.levator_anguli_oris.origin"
+  },
+  {
+   "id": "r.muscle.depressor_anguli_oris.origin.mandible.oblique_line",
+   "type": "origin",
+   "a": "muscle.depressor_anguli_oris",
+   "b": "mandible.oblique_line",
+   "depth": "core",
+   "fact": "f.muscle.depressor_anguli_oris.origin"
+  },
+  {
+   "id": "r.muscle.depressor_labii_inferioris.origin.mandible.oblique_line",
+   "type": "origin",
+   "a": "muscle.depressor_labii_inferioris",
+   "b": "mandible.oblique_line",
+   "depth": "core",
+   "fact": "f.muscle.depressor_labii_inferioris.origin"
+  },
+  {
+   "id": "r.muscle.mentalis.origin.mandible.alveolar_part",
+   "type": "origin",
+   "a": "muscle.mentalis",
+   "b": "mandible.alveolar_part",
+   "depth": "core",
+   "fact": "f.muscle.mentalis.origin"
+  },
+  {
+   "id": "r.muscle.orbicularis_oris.origin.maxilla",
+   "type": "origin",
+   "a": "muscle.orbicularis_oris",
+   "b": "maxilla",
+   "depth": "core",
+   "fact": "f.muscle.orbicularis_oris.origin"
+  },
+  {
+   "id": "r.muscle.orbicularis_oris.origin.mandible",
+   "type": "origin",
+   "a": "muscle.orbicularis_oris",
+   "b": "mandible",
+   "depth": "core",
+   "fact": "f.muscle.orbicularis_oris.origin"
+  },
+  {
+   "id": "r.muscle.buccinator.origin.maxilla.alveolar_process",
+   "type": "origin",
+   "a": "muscle.buccinator",
+   "b": "maxilla.alveolar_process",
+   "depth": "core",
+   "fact": "f.muscle.buccinator.origin"
+  },
+  {
+   "id": "r.muscle.buccinator.origin.mandible.alveolar_part",
+   "type": "origin",
+   "a": "muscle.buccinator",
+   "b": "mandible.alveolar_part",
+   "depth": "core",
+   "fact": "f.muscle.buccinator.origin"
+  },
+  {
+   "id": "r.muscle.temporalis.origin.temporal_fossa",
+   "type": "origin",
+   "a": "muscle.temporalis",
+   "b": "temporal_fossa",
+   "depth": "core",
+   "fact": "f.muscle.temporalis.origin"
+  },
+  {
+   "id": "r.muscle.temporalis.insertion.mandible.coronoid_process",
+   "type": "insertion",
+   "a": "muscle.temporalis",
+   "b": "mandible.coronoid_process",
+   "depth": "core",
+   "fact": "f.muscle.temporalis.insertion"
+  },
+  {
+   "id": "r.muscle.temporalis.insertion.mandible.ramus",
+   "type": "insertion",
+   "a": "muscle.temporalis",
+   "b": "mandible.ramus",
+   "depth": "core",
+   "fact": "f.muscle.temporalis.insertion"
+  },
+  {
+   "id": "r.muscle.masseter.origin.zygomatic_arch",
+   "type": "origin",
+   "a": "muscle.masseter",
+   "b": "zygomatic_arch",
+   "depth": "core",
+   "fact": "f.muscle.masseter.origin"
+  },
+  {
+   "id": "r.muscle.masseter.origin.maxilla.zygomatic_process",
+   "type": "origin",
+   "a": "muscle.masseter",
+   "b": "maxilla.zygomatic_process",
+   "depth": "core",
+   "fact": "f.muscle.masseter.origin"
+  },
+  {
+   "id": "r.muscle.masseter.insertion.mandible.ramus",
+   "type": "insertion",
+   "a": "muscle.masseter",
+   "b": "mandible.ramus",
+   "depth": "core",
+   "fact": "f.muscle.masseter.insertion"
+  },
+  {
+   "id": "r.muscle.masseter.insertion.mandible.angle",
+   "type": "insertion",
+   "a": "muscle.masseter",
+   "b": "mandible.angle",
+   "depth": "core",
+   "fact": "f.muscle.masseter.insertion"
+  },
+  {
+   "id": "r.muscle.lateral_pterygoid.origin.sphenoid_bone.greater_wing",
+   "type": "origin",
+   "a": "muscle.lateral_pterygoid",
+   "b": "sphenoid_bone.greater_wing",
+   "depth": "core",
+   "fact": "f.muscle.lateral_pterygoid.origin"
+  },
+  {
+   "id": "r.muscle.lateral_pterygoid.origin.sphenoid_bone.lateral_pterygoid_plate",
+   "type": "origin",
+   "a": "muscle.lateral_pterygoid",
+   "b": "sphenoid_bone.lateral_pterygoid_plate",
+   "depth": "core",
+   "fact": "f.muscle.lateral_pterygoid.origin"
+  },
+  {
+   "id": "r.muscle.lateral_pterygoid.insertion.mandible.pterygoid_fovea",
+   "type": "insertion",
+   "a": "muscle.lateral_pterygoid",
+   "b": "mandible.pterygoid_fovea",
+   "depth": "core",
+   "fact": "f.muscle.lateral_pterygoid.insertion"
+  },
+  {
+   "id": "r.muscle.lateral_pterygoid.insertion.mandible.neck",
+   "type": "insertion",
+   "a": "muscle.lateral_pterygoid",
+   "b": "mandible.neck",
+   "depth": "core",
+   "fact": "f.muscle.lateral_pterygoid.insertion"
+  },
+  {
+   "id": "r.muscle.medial_pterygoid.origin.sphenoid_bone.lateral_pterygoid_plate",
+   "type": "origin",
+   "a": "muscle.medial_pterygoid",
+   "b": "sphenoid_bone.lateral_pterygoid_plate",
+   "depth": "core",
+   "fact": "f.muscle.medial_pterygoid.origin"
+  },
+  {
+   "id": "r.muscle.medial_pterygoid.origin.palatine_bone.pyramidal_process",
+   "type": "origin",
+   "a": "muscle.medial_pterygoid",
+   "b": "palatine_bone.pyramidal_process",
+   "depth": "core",
+   "fact": "f.muscle.medial_pterygoid.origin"
+  },
+  {
+   "id": "r.muscle.medial_pterygoid.origin.maxilla.maxillary_tuberosity",
+   "type": "origin",
+   "a": "muscle.medial_pterygoid",
+   "b": "maxilla.maxillary_tuberosity",
+   "depth": "core",
+   "fact": "f.muscle.medial_pterygoid.origin"
+  },
+  {
+   "id": "r.muscle.medial_pterygoid.insertion.mandible.pterygoid_tuberosity",
+   "type": "insertion",
+   "a": "muscle.medial_pterygoid",
+   "b": "mandible.pterygoid_tuberosity",
+   "depth": "core",
+   "fact": "f.muscle.medial_pterygoid.insertion"
+  },
+  {
+   "id": "r.muscle.medial_pterygoid.insertion.mandible.angle",
+   "type": "insertion",
+   "a": "muscle.medial_pterygoid",
+   "b": "mandible.angle",
+   "depth": "core",
+   "fact": "f.muscle.medial_pterygoid.insertion"
+  },
+  {
+   "id": "r.muscle.genioglossus.origin.mandible.superior_mental_spine",
+   "type": "origin",
+   "a": "muscle.genioglossus",
+   "b": "mandible.superior_mental_spine",
+   "depth": "core",
+   "fact": "f.muscle.genioglossus.origin"
+  },
+  {
+   "id": "r.muscle.genioglossus.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.genioglossus",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.genioglossus.insertion"
+  },
+  {
+   "id": "r.muscle.hyoglossus.origin.hyoid_bone.body",
+   "type": "origin",
+   "a": "muscle.hyoglossus",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.hyoglossus.origin"
+  },
+  {
+   "id": "r.muscle.hyoglossus.origin.hyoid_bone.greater_horn",
+   "type": "origin",
+   "a": "muscle.hyoglossus",
+   "b": "hyoid_bone.greater_horn",
+   "depth": "core",
+   "fact": "f.muscle.hyoglossus.origin"
+  },
+  {
+   "id": "r.muscle.digastric.origin.temporal_bone.mastoid_notch",
+   "type": "origin",
+   "a": "muscle.digastric",
+   "b": "temporal_bone.mastoid_notch",
+   "depth": "core",
+   "fact": "f.muscle.digastric.origin"
+  },
+  {
+   "id": "r.muscle.digastric.insertion.mandible.digastric_fossa",
+   "type": "insertion",
+   "a": "muscle.digastric",
+   "b": "mandible.digastric_fossa",
+   "depth": "core",
+   "fact": "f.muscle.digastric.insertion"
+  },
+  {
+   "id": "r.muscle.digastric.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.digastric",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.digastric.insertion"
+  },
+  {
+   "id": "r.muscle.stylohyoid.origin.temporal_bone.styloid_process",
+   "type": "origin",
+   "a": "muscle.stylohyoid",
+   "b": "temporal_bone.styloid_process",
+   "depth": "core",
+   "fact": "f.muscle.stylohyoid.origin"
+  },
+  {
+   "id": "r.muscle.stylohyoid.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.stylohyoid",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.stylohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.stylohyoid.insertion.hyoid_bone.greater_horn",
+   "type": "insertion",
+   "a": "muscle.stylohyoid",
+   "b": "hyoid_bone.greater_horn",
+   "depth": "core",
+   "fact": "f.muscle.stylohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.mylohyoid.origin.mandible.mylohyoid_line",
+   "type": "origin",
+   "a": "muscle.mylohyoid",
+   "b": "mandible.mylohyoid_line",
+   "depth": "core",
+   "fact": "f.muscle.mylohyoid.origin"
+  },
+  {
+   "id": "r.muscle.mylohyoid.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.mylohyoid",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.mylohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.geniohyoid.origin.mandible.inferior_mental_spine",
+   "type": "origin",
+   "a": "muscle.geniohyoid",
+   "b": "mandible.inferior_mental_spine",
+   "depth": "core",
+   "fact": "f.muscle.geniohyoid.origin"
+  },
+  {
+   "id": "r.muscle.geniohyoid.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.geniohyoid",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.geniohyoid.insertion"
+  }
+ ],
+ "notes": []
+}

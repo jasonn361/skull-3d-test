@@ -1,0 +1,544 @@
+{
+ "version": 1,
+ "pack": "neck_muscles",
+ "about": "origin/insertion rows (tools/head_neck/data.py)",
+ "relations": [
+  {
+   "id": "r.muscle.platysma.insertion.mandible.body",
+   "type": "insertion",
+   "a": "muscle.platysma",
+   "b": "mandible.body",
+   "depth": "core",
+   "fact": "f.muscle.platysma.insertion"
+  },
+  {
+   "id": "r.muscle.sternocleidomastoid.origin.manubrium",
+   "type": "origin",
+   "a": "muscle.sternocleidomastoid",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.muscle.sternocleidomastoid.origin"
+  },
+  {
+   "id": "r.muscle.sternocleidomastoid.origin.clavicle.sternal_end",
+   "type": "origin",
+   "a": "muscle.sternocleidomastoid",
+   "b": "clavicle.sternal_end",
+   "depth": "core",
+   "fact": "f.muscle.sternocleidomastoid.origin"
+  },
+  {
+   "id": "r.muscle.sternocleidomastoid.insertion.temporal_bone.mastoid_process",
+   "type": "insertion",
+   "a": "muscle.sternocleidomastoid",
+   "b": "temporal_bone.mastoid_process",
+   "depth": "core",
+   "fact": "f.muscle.sternocleidomastoid.insertion"
+  },
+  {
+   "id": "r.muscle.sternocleidomastoid.insertion.occipital_bone.superior_nuchal_line",
+   "type": "insertion",
+   "a": "muscle.sternocleidomastoid",
+   "b": "occipital_bone.superior_nuchal_line",
+   "depth": "core",
+   "fact": "f.muscle.sternocleidomastoid.insertion"
+  },
+  {
+   "id": "r.muscle.sternohyoid.origin.manubrium",
+   "type": "origin",
+   "a": "muscle.sternohyoid",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.muscle.sternohyoid.origin"
+  },
+  {
+   "id": "r.muscle.sternohyoid.origin.clavicle.sternal_end",
+   "type": "origin",
+   "a": "muscle.sternohyoid",
+   "b": "clavicle.sternal_end",
+   "depth": "core",
+   "fact": "f.muscle.sternohyoid.origin"
+  },
+  {
+   "id": "r.muscle.sternohyoid.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.sternohyoid",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.sternohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.omohyoid.origin.scapula.superior_border",
+   "type": "origin",
+   "a": "muscle.omohyoid",
+   "b": "scapula.superior_border",
+   "depth": "core",
+   "fact": "f.muscle.omohyoid.origin"
+  },
+  {
+   "id": "r.muscle.omohyoid.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.omohyoid",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.omohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.sternothyroid.origin.manubrium",
+   "type": "origin",
+   "a": "muscle.sternothyroid",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.muscle.sternothyroid.origin"
+  },
+  {
+   "id": "r.muscle.sternothyroid.origin.cartilage.costal_1",
+   "type": "origin",
+   "a": "muscle.sternothyroid",
+   "b": "cartilage.costal_1",
+   "depth": "core",
+   "fact": "f.muscle.sternothyroid.origin"
+  },
+  {
+   "id": "r.muscle.sternothyroid.insertion.larynx.thyroid_cartilage",
+   "type": "insertion",
+   "a": "muscle.sternothyroid",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.sternothyroid.insertion"
+  },
+  {
+   "id": "r.muscle.thyrohyoid.origin.larynx.thyroid_cartilage",
+   "type": "origin",
+   "a": "muscle.thyrohyoid",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.thyrohyoid.origin"
+  },
+  {
+   "id": "r.muscle.thyrohyoid.insertion.hyoid_bone.body",
+   "type": "insertion",
+   "a": "muscle.thyrohyoid",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.muscle.thyrohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.thyrohyoid.insertion.hyoid_bone.greater_horn",
+   "type": "insertion",
+   "a": "muscle.thyrohyoid",
+   "b": "hyoid_bone.greater_horn",
+   "depth": "core",
+   "fact": "f.muscle.thyrohyoid.insertion"
+  },
+  {
+   "id": "r.muscle.longus_colli.origin.vertebra_c4.anterior_tubercle",
+   "type": "origin",
+   "a": "muscle.longus_colli",
+   "b": "vertebra_c4.anterior_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.longus_colli.origin"
+  },
+  {
+   "id": "r.muscle.longus_colli.origin.vertebra_c6.carotid_tubercle",
+   "type": "origin",
+   "a": "muscle.longus_colli",
+   "b": "vertebra_c6.carotid_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.longus_colli.origin"
+  },
+  {
+   "id": "r.muscle.longus_colli.origin.vertebra_t8.body",
+   "type": "origin",
+   "a": "muscle.longus_colli",
+   "b": "vertebra_t8.body",
+   "depth": "core",
+   "fact": "f.muscle.longus_colli.origin"
+  },
+  {
+   "id": "r.muscle.longus_colli.insertion.atlas.anterior_tubercle",
+   "type": "insertion",
+   "a": "muscle.longus_colli",
+   "b": "atlas.anterior_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.longus_colli.insertion"
+  },
+  {
+   "id": "r.muscle.longus_colli.insertion.axis.body",
+   "type": "insertion",
+   "a": "muscle.longus_colli",
+   "b": "axis.body",
+   "depth": "core",
+   "fact": "f.muscle.longus_colli.insertion"
+  },
+  {
+   "id": "r.muscle.longus_capitis.origin.vertebra_c4.anterior_tubercle",
+   "type": "origin",
+   "a": "muscle.longus_capitis",
+   "b": "vertebra_c4.anterior_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.longus_capitis.origin"
+  },
+  {
+   "id": "r.muscle.longus_capitis.origin.vertebra_c6.carotid_tubercle",
+   "type": "origin",
+   "a": "muscle.longus_capitis",
+   "b": "vertebra_c6.carotid_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.longus_capitis.origin"
+  },
+  {
+   "id": "r.muscle.longus_capitis.insertion.occipital_bone.basilar_part",
+   "type": "insertion",
+   "a": "muscle.longus_capitis",
+   "b": "occipital_bone.basilar_part",
+   "depth": "core",
+   "fact": "f.muscle.longus_capitis.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_anterior.origin.atlas.lateral_mass",
+   "type": "origin",
+   "a": "muscle.rectus_capitis_anterior",
+   "b": "atlas.lateral_mass",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_anterior.origin"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_anterior.origin.atlas.transverse_process",
+   "type": "origin",
+   "a": "muscle.rectus_capitis_anterior",
+   "b": "atlas.transverse_process",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_anterior.origin"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_anterior.insertion.occipital_bone.basilar_part",
+   "type": "insertion",
+   "a": "muscle.rectus_capitis_anterior",
+   "b": "occipital_bone.basilar_part",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_anterior.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_lateralis.origin.atlas.transverse_process",
+   "type": "origin",
+   "a": "muscle.rectus_capitis_lateralis",
+   "b": "atlas.transverse_process",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_lateralis.origin"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_lateralis.insertion.occipital_bone.condyle",
+   "type": "insertion",
+   "a": "muscle.rectus_capitis_lateralis",
+   "b": "occipital_bone.condyle",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_lateralis.insertion"
+  },
+  {
+   "id": "r.muscle.scalenus_anterior.origin.vertebra_c4.anterior_tubercle",
+   "type": "origin",
+   "a": "muscle.scalenus_anterior",
+   "b": "vertebra_c4.anterior_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_anterior.origin"
+  },
+  {
+   "id": "r.muscle.scalenus_anterior.origin.vertebra_c6.carotid_tubercle",
+   "type": "origin",
+   "a": "muscle.scalenus_anterior",
+   "b": "vertebra_c6.carotid_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_anterior.origin"
+  },
+  {
+   "id": "r.muscle.scalenus_anterior.insertion.rib_1.scalene_tubercle",
+   "type": "insertion",
+   "a": "muscle.scalenus_anterior",
+   "b": "rib_1.scalene_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_anterior.insertion"
+  },
+  {
+   "id": "r.muscle.scalenus_medius.origin.axis.transverse_process",
+   "type": "origin",
+   "a": "muscle.scalenus_medius",
+   "b": "axis.transverse_process",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_medius.origin"
+  },
+  {
+   "id": "r.muscle.scalenus_medius.origin.vertebra_c7.transverse_process",
+   "type": "origin",
+   "a": "muscle.scalenus_medius",
+   "b": "vertebra_c7.transverse_process",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_medius.origin"
+  },
+  {
+   "id": "r.muscle.scalenus_medius.origin.vertebra_c4.posterior_tubercle",
+   "type": "origin",
+   "a": "muscle.scalenus_medius",
+   "b": "vertebra_c4.posterior_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_medius.origin"
+  },
+  {
+   "id": "r.muscle.scalenus_medius.insertion.rib_1.body",
+   "type": "insertion",
+   "a": "muscle.scalenus_medius",
+   "b": "rib_1.body",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_medius.insertion"
+  },
+  {
+   "id": "r.muscle.scalenus_posterior.origin.vertebra_c4.posterior_tubercle",
+   "type": "origin",
+   "a": "muscle.scalenus_posterior",
+   "b": "vertebra_c4.posterior_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_posterior.origin"
+  },
+  {
+   "id": "r.muscle.scalenus_posterior.insertion.rib_2.body",
+   "type": "insertion",
+   "a": "muscle.scalenus_posterior",
+   "b": "rib_2.body",
+   "depth": "core",
+   "fact": "f.muscle.scalenus_posterior.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_posterior_major.origin.axis.spinous_process",
+   "type": "origin",
+   "a": "muscle.rectus_capitis_posterior_major",
+   "b": "axis.spinous_process",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_posterior_major.origin"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_posterior_major.insertion.occipital_bone.inferior_nuchal_line",
+   "type": "insertion",
+   "a": "muscle.rectus_capitis_posterior_major",
+   "b": "occipital_bone.inferior_nuchal_line",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_posterior_major.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_posterior_minor.origin.atlas.posterior_tubercle",
+   "type": "origin",
+   "a": "muscle.rectus_capitis_posterior_minor",
+   "b": "atlas.posterior_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_posterior_minor.origin"
+  },
+  {
+   "id": "r.muscle.rectus_capitis_posterior_minor.insertion.occipital_bone.inferior_nuchal_line",
+   "type": "insertion",
+   "a": "muscle.rectus_capitis_posterior_minor",
+   "b": "occipital_bone.inferior_nuchal_line",
+   "depth": "core",
+   "fact": "f.muscle.rectus_capitis_posterior_minor.insertion"
+  },
+  {
+   "id": "r.muscle.obliquus_capitis_superior.origin.atlas.transverse_process",
+   "type": "origin",
+   "a": "muscle.obliquus_capitis_superior",
+   "b": "atlas.transverse_process",
+   "depth": "core",
+   "fact": "f.muscle.obliquus_capitis_superior.origin"
+  },
+  {
+   "id": "r.muscle.obliquus_capitis_superior.insertion.occipital_bone.inferior_nuchal_line",
+   "type": "insertion",
+   "a": "muscle.obliquus_capitis_superior",
+   "b": "occipital_bone.inferior_nuchal_line",
+   "depth": "core",
+   "fact": "f.muscle.obliquus_capitis_superior.insertion"
+  },
+  {
+   "id": "r.muscle.obliquus_capitis_inferior.origin.axis.spinous_process",
+   "type": "origin",
+   "a": "muscle.obliquus_capitis_inferior",
+   "b": "axis.spinous_process",
+   "depth": "core",
+   "fact": "f.muscle.obliquus_capitis_inferior.origin"
+  },
+  {
+   "id": "r.muscle.obliquus_capitis_inferior.insertion.atlas.transverse_process",
+   "type": "insertion",
+   "a": "muscle.obliquus_capitis_inferior",
+   "b": "atlas.transverse_process",
+   "depth": "core",
+   "fact": "f.muscle.obliquus_capitis_inferior.insertion"
+  },
+  {
+   "id": "r.muscle.superior_pharyngeal_constrictor.origin.sphenoid_bone.pterygoid_hamulus",
+   "type": "origin",
+   "a": "muscle.superior_pharyngeal_constrictor",
+   "b": "sphenoid_bone.pterygoid_hamulus",
+   "depth": "core",
+   "fact": "f.muscle.superior_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.superior_pharyngeal_constrictor.origin.mandible.mylohyoid_line",
+   "type": "origin",
+   "a": "muscle.superior_pharyngeal_constrictor",
+   "b": "mandible.mylohyoid_line",
+   "depth": "core",
+   "fact": "f.muscle.superior_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.superior_pharyngeal_constrictor.insertion.occipital_bone.pharyngeal_tubercle",
+   "type": "insertion",
+   "a": "muscle.superior_pharyngeal_constrictor",
+   "b": "occipital_bone.pharyngeal_tubercle",
+   "depth": "core",
+   "fact": "f.muscle.superior_pharyngeal_constrictor.insertion"
+  },
+  {
+   "id": "r.muscle.middle_pharyngeal_constrictor.origin.hyoid_bone.greater_horn",
+   "type": "origin",
+   "a": "muscle.middle_pharyngeal_constrictor",
+   "b": "hyoid_bone.greater_horn",
+   "depth": "core",
+   "fact": "f.muscle.middle_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.middle_pharyngeal_constrictor.origin.hyoid_bone.lesser_horn",
+   "type": "origin",
+   "a": "muscle.middle_pharyngeal_constrictor",
+   "b": "hyoid_bone.lesser_horn",
+   "depth": "core",
+   "fact": "f.muscle.middle_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.inferior_pharyngeal_constrictor.origin.larynx.thyroid_cartilage",
+   "type": "origin",
+   "a": "muscle.inferior_pharyngeal_constrictor",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.inferior_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.inferior_pharyngeal_constrictor.origin.larynx.cricoid_cartilage",
+   "type": "origin",
+   "a": "muscle.inferior_pharyngeal_constrictor",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.inferior_pharyngeal_constrictor.origin"
+  },
+  {
+   "id": "r.muscle.stylopharyngeus.origin.temporal_bone.styloid_process",
+   "type": "origin",
+   "a": "muscle.stylopharyngeus",
+   "b": "temporal_bone.styloid_process",
+   "depth": "core",
+   "fact": "f.muscle.stylopharyngeus.origin"
+  },
+  {
+   "id": "r.muscle.stylopharyngeus.insertion.larynx.thyroid_cartilage",
+   "type": "insertion",
+   "a": "muscle.stylopharyngeus",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.stylopharyngeus.insertion"
+  },
+  {
+   "id": "r.muscle.palatopharyngeus.origin.hard_palate",
+   "type": "origin",
+   "a": "muscle.palatopharyngeus",
+   "b": "hard_palate",
+   "depth": "core",
+   "fact": "f.muscle.palatopharyngeus.origin"
+  },
+  {
+   "id": "r.muscle.palatopharyngeus.insertion.larynx.thyroid_cartilage",
+   "type": "insertion",
+   "a": "muscle.palatopharyngeus",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.palatopharyngeus.insertion"
+  },
+  {
+   "id": "r.muscle.cricothyroid.origin.larynx.cricoid_cartilage",
+   "type": "origin",
+   "a": "muscle.cricothyroid",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.cricothyroid.origin"
+  },
+  {
+   "id": "r.muscle.cricothyroid.insertion.larynx.thyroid_cartilage",
+   "type": "insertion",
+   "a": "muscle.cricothyroid",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.cricothyroid.insertion"
+  },
+  {
+   "id": "r.muscle.posterior_crico_arytenoid.origin.larynx.cricoid_cartilage",
+   "type": "origin",
+   "a": "muscle.posterior_crico_arytenoid",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.posterior_crico_arytenoid.origin"
+  },
+  {
+   "id": "r.muscle.posterior_crico_arytenoid.insertion.larynx.arytenoid_cartilage",
+   "type": "insertion",
+   "a": "muscle.posterior_crico_arytenoid",
+   "b": "larynx.arytenoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.posterior_crico_arytenoid.insertion"
+  },
+  {
+   "id": "r.muscle.lateral_crico_arytenoid.origin.larynx.cricoid_cartilage",
+   "type": "origin",
+   "a": "muscle.lateral_crico_arytenoid",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.lateral_crico_arytenoid.origin"
+  },
+  {
+   "id": "r.muscle.lateral_crico_arytenoid.insertion.larynx.arytenoid_cartilage",
+   "type": "insertion",
+   "a": "muscle.lateral_crico_arytenoid",
+   "b": "larynx.arytenoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.lateral_crico_arytenoid.insertion"
+  },
+  {
+   "id": "r.muscle.thyro_arytenoid.origin.larynx.thyroid_cartilage",
+   "type": "origin",
+   "a": "muscle.thyro_arytenoid",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.thyro_arytenoid.origin"
+  },
+  {
+   "id": "r.muscle.thyro_arytenoid.insertion.larynx.arytenoid_cartilage",
+   "type": "insertion",
+   "a": "muscle.thyro_arytenoid",
+   "b": "larynx.arytenoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.thyro_arytenoid.insertion"
+  },
+  {
+   "id": "r.muscle.oblique_arytenoid.origin.larynx.arytenoid_cartilage",
+   "type": "origin",
+   "a": "muscle.oblique_arytenoid",
+   "b": "larynx.arytenoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.oblique_arytenoid.origin"
+  },
+  {
+   "id": "r.muscle.transverse_arytenoid.origin.larynx.arytenoid_cartilage",
+   "type": "origin",
+   "a": "muscle.transverse_arytenoid",
+   "b": "larynx.arytenoid_cartilage",
+   "depth": "core",
+   "fact": "f.muscle.transverse_arytenoid.origin"
+  }
+ ],
+ "notes": []
+}

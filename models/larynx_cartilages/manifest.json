@@ -1,0 +1,268 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "larynx_cartilages",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.020601,
+   1.456875,
+   0.000495
+  ],
+  "max": [
+   0.020601,
+   1.510476,
+   0.031953
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/larynx_cartilages/cartilages_low.glb",
+   "triangles": 1598,
+   "vertices": 767,
+   "bytes": 62664,
+   "bbox": {
+    "min": [
+     -0.020628,
+     1.456859,
+     0.000507
+    ],
+    "max": [
+     0.020628,
+     1.510296,
+     0.031841
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/larynx_cartilages/cartilages_medium.glb",
+   "triangles": 3998,
+   "vertices": 1967,
+   "bytes": 149116,
+   "bbox": {
+    "min": [
+     -0.02059,
+     1.45687,
+     0.000485
+    ],
+    "max": [
+     0.02059,
+     1.510453,
+     0.031934
+    ]
+   }
+  },
+  "full": {
+   "file": "models/larynx_cartilages/cartilages_full.glb",
+   "triangles": 7998,
+   "vertices": 3967,
+   "bytes": 293136,
+   "bbox": {
+    "min": [
+     -0.020601,
+     1.456875,
+     0.000495
+    ],
+    "max": [
+     0.020601,
+     1.510476,
+     0.031953
+    ]
+   }
+  }
+ },
+ "classes": {
+  "bone": {
+   "en": "Cartilages",
+   "vi": "Sụn"
+  }
+ },
+ "parts": [
+  {
+   "id": "larynx.thyroid_cartilage",
+   "class": "bone",
+   "layer": "cartilage",
+   "side": "M",
+   "en": "Thyroid cartilage",
+   "vi": "Sụn giáp",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Thyroid cartilage",
+   "triangles": {
+    "low": 696,
+    "medium": 1782,
+    "full": 3664
+   },
+   "bbox": {
+    "min": [
+     -0.020601,
+     1.461045,
+     0.000495
+    ],
+    "max": [
+     0.020601,
+     1.498845,
+     0.031953
+    ]
+   },
+   "center": [
+    0,
+    1.479945,
+    0.016224
+   ]
+  },
+  {
+   "id": "larynx.cricoid_cartilage",
+   "class": "bone",
+   "layer": "cartilage",
+   "side": "M",
+   "en": "Cricoid cartilage",
+   "vi": "Sụn nhẫn",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Cricoid cartilage",
+   "triangles": {
+    "low": 386,
+    "medium": 990,
+    "full": 1882
+   },
+   "bbox": {
+    "min": [
+     -0.012166,
+     1.456875,
+     0.001427
+    ],
+    "max": [
+     0.012167,
+     1.474395,
+     0.020279
+    ]
+   },
+   "center": [
+    0,
+    1.465635,
+    0.010853
+   ]
+  },
+  {
+   "id": "larynx.arytenoid_cartilage_r",
+   "class": "bone",
+   "layer": "cartilage",
+   "side": "R",
+   "en": "Arytenoid cartilage",
+   "vi": "Sụn phễu",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Arytenoid cartilage.r",
+   "triangles": {
+    "low": 120,
+    "medium": 260,
+    "full": 500
+   },
+   "bbox": {
+    "min": [
+     -0.007984,
+     1.473097,
+     0.003643
+    ],
+    "max": [
+     -0.002541,
+     1.481164,
+     0.010895
+    ]
+   },
+   "center": [
+    -0.005262,
+    1.477131,
+    0.007269
+   ]
+  },
+  {
+   "id": "larynx.arytenoid_cartilage_l",
+   "class": "bone",
+   "layer": "cartilage",
+   "side": "L",
+   "en": "Arytenoid cartilage",
+   "vi": "Sụn phễu",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Arytenoid cartilage.l",
+   "triangles": {
+    "low": 120,
+    "medium": 260,
+    "full": 500
+   },
+   "bbox": {
+    "min": [
+     0.002541,
+     1.473098,
+     0.003643
+    ],
+    "max": [
+     0.007984,
+     1.481164,
+     0.010897
+    ]
+   },
+   "center": [
+    0.005262,
+    1.477131,
+    0.00727
+   ]
+  },
+  {
+   "id": "larynx.epiglottis",
+   "class": "bone",
+   "layer": "cartilage",
+   "side": "M",
+   "en": "Epiglottis",
+   "vi": "Sụn nắp thanh môn",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Epiglottis",
+   "triangles": {
+    "low": 276,
+    "medium": 706,
+    "full": 1452
+   },
+   "bbox": {
+    "min": [
+     -0.007829,
+     1.480992,
+     0.019419
+    ],
+    "max": [
+     0.007829,
+     1.510476,
+     0.027113
+    ]
+   },
+   "center": [
+    0,
+    1.495734,
+    0.023266
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, laryngeal cartilages (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/larynx_cartilages/landmarks.json",
+  "count": 0
+ }
+}

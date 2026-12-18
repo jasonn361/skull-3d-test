@@ -1,0 +1,126 @@
+{
+ "version": 2,
+ "section": {
+  "id": "neck_muscles"
+ },
+ "label": {
+  "vi": "Cơ cổ",
+  "en": "Muscles of the neck"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "neck",
+   "label": {
+    "vi": "Cổ",
+    "en": "Neck"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "hn_superficial_neck",
+       "label": {
+        "vi": "Các cơ nông vùng cổ",
+        "en": "Superficial muscles of the neck"
+       },
+       "children": [
+        "muscle.platysma",
+        "muscle.sternocleidomastoid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_infrahyoid",
+       "label": {
+        "vi": "Các cơ dưới móng",
+        "en": "Infrahyoid muscles"
+       },
+       "children": [
+        "muscle.sternohyoid",
+        "muscle.omohyoid",
+        "muscle.sternothyroid",
+        "muscle.thyrohyoid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_prevertebral",
+       "label": {
+        "vi": "Các cơ trước cột sống",
+        "en": "Prevertebral muscles"
+       },
+       "children": [
+        "muscle.longus_colli",
+        "muscle.longus_capitis",
+        "muscle.rectus_capitis_anterior"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_lateral_vertebral",
+       "label": {
+        "vi": "Các cơ bên cột sống",
+        "en": "Lateral vertebral muscles"
+       },
+       "children": [
+        "muscle.rectus_capitis_lateralis",
+        "muscle.scalenus_anterior",
+        "muscle.scalenus_medius",
+        "muscle.scalenus_posterior"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_suboccipital",
+       "label": {
+        "vi": "Các cơ dưới chẩm",
+        "en": "Suboccipital muscles"
+       },
+       "children": [
+        "muscle.rectus_capitis_posterior_major",
+        "muscle.rectus_capitis_posterior_minor",
+        "muscle.obliquus_capitis_superior",
+        "muscle.obliquus_capitis_inferior"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_pharynx",
+       "label": {
+        "vi": "Các cơ hầu",
+        "en": "Muscles of the pharynx"
+       },
+       "children": [
+        "muscle.superior_pharyngeal_constrictor",
+        "muscle.middle_pharyngeal_constrictor",
+        "muscle.inferior_pharyngeal_constrictor",
+        "muscle.stylopharyngeus",
+        "muscle.palatopharyngeus"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_larynx",
+       "label": {
+        "vi": "Các cơ thanh quản",
+        "en": "Muscles of the larynx"
+       },
+       "children": [
+        "muscle.cricothyroid",
+        "muscle.posterior_crico_arytenoid",
+        "muscle.lateral_crico_arytenoid",
+        "muscle.thyro_arytenoid",
+        "muscle.oblique_arytenoid",
+        "muscle.transverse_arytenoid"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

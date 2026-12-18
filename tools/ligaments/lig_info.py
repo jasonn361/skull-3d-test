@@ -1,0 +1,122 @@
+"""Leg ligaments: the card's info block (person, 2026-12-18): what each one attaches to and what it does, only what
+two sources share (as the bones' facts). field -> (English, Vietnamese, [source ids]). Used by build_content.py.
+"""
+SOURCES = {
+    'wp-pubofemoral-ligament': ('Pubofemoral ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Pubofemoral_ligament', 'CC BY-SA 4.0'),
+    'wp-ischiofemoral-ligament': ('Ischiofemoral ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Ischiofemoral_ligament', 'CC BY-SA 4.0'),
+    'wp-zona-orbicularis': ('Zona orbicularis (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Zona_orbicularis', 'CC BY-SA 4.0'),
+    'wp-acetabular-labrum': ('Acetabular labrum (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Acetabular_labrum', 'CC BY-SA 4.0'),
+    'wp-knee-capsule': ('Articular capsule of the knee joint (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Articular_capsule_of_the_knee_joint', 'CC BY-SA 4.0'),
+    'wp-medial-collateral-ligament': ('Medial collateral ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Medial_collateral_ligament', 'CC BY-SA 4.0'),
+    'wp-fibular-collateral-ligament': ('Fibular collateral ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Fibular_collateral_ligament', 'CC BY-SA 4.0'),
+    'wp-transverse-ligament-knee': ('Transverse ligament of the knee (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Transverse_ligament_of_the_knee', 'CC BY-SA 4.0'),
+    'wp-oblique-popliteal-ligament': ('Oblique popliteal ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Oblique_popliteal_ligament', 'CC BY-SA 4.0'),
+    'wp-arcuate-popliteal-ligament': ('Arcuate popliteal ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Arcuate_popliteal_ligament', 'CC BY-SA 4.0'),
+    'wp-deltoid-ligament': ('Deltoid ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Deltoid_ligament', 'CC BY-SA 4.0'),
+    'wp-interosseous-talocalcaneal-ligament': ('Interosseous talocalcaneal ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Interosseous_talocalcaneal_ligament', 'CC BY-SA 4.0'),
+    'orthobullets-ankle-ligaments': ('Ankle ligaments (Orthobullets)', 'orthobullets', 'https://www.orthobullets.com/foot-and-ankle/7005/ankle-ligaments', None),
+}
+H, KH_H = 'tma-hip-joint', 'kh-hip-joint'
+K, KH_K = 'tma-knee-joint', 'kh-knee-joint'
+A, KH_A = 'tma-ankle-joint', 'kh-ankle-joint'
+TF, KH_TF = 'tma-tibiofibular-joints', 'kh-tibiofibular-joints'
+OB = 'orthobullets-ankle-ligaments'
+
+INFO = {
+    # hip joint
+    'hip_capsule': {
+        'o': ('the rim of the acetabulum above; the intertrochanteric line in front and the femoral neck behind, below', 'vành ổ cối ở trên; đường gian mấu ở trước và cổ xương đùi ở sau, ở dưới', [H, KH_H]),
+        'a': ('encloses the hip joint and, with its ligaments, keeps it stable', 'bao quanh khớp hông và cùng các dây chằng giữ vững khớp', [H, KH_H])},
+    'iliofemoral': {
+        'o': ('the anterior inferior iliac spine (and the acetabular rim) to the intertrochanteric line', 'gai chậu trước dưới (và vành ổ cối) tới đường gian mấu', [H, KH_H, 'wp-iliofemoral-ligament']),
+        'a': ('stops the hip from overextending', 'ngăn khớp hông duỗi quá mức', [H, KH_H, 'wp-iliofemoral-ligament'])},
+    'pubofemoral': {
+        'o': ('the superior pubic ramus to the lower intertrochanteric line', 'ngành trên xương mu tới phần dưới đường gian mấu', [H, KH_H, 'wp-pubofemoral-ligament']),
+        'a': ('limits abduction of the hip', 'hạn chế dạng đùi quá mức', [H, KH_H, 'wp-pubofemoral-ligament'])},
+    'ischiofemoral': {
+        'o': ('the ischium behind and below the acetabulum, winding round the femoral neck to the greater trochanter region', 'xương ngồi ở sau dưới ổ cối, cuốn quanh cổ xương đùi tới vùng mấu chuyển lớn', [H, KH_H]),
+        'a': ('reinforces the back of the hip capsule', 'tăng cường mặt sau bao khớp hông', [KH_H, 'wp-ischiofemoral-ligament'])},
+    'zona_orbicularis': {
+        'o': ('circular fibres of the capsule forming a ring round the femoral neck', 'các thớ vòng của bao khớp tạo thành vòng quanh cổ xương đùi', [KH_H, 'wp-zona-orbicularis']),
+        'a': ('holds the femoral neck like a collar', 'ôm cổ xương đùi như một vòng đai', [KH_H, 'wp-zona-orbicularis'])},
+    'acetabular_labrum': {
+        'o': ('the bony rim of the acetabulum, continuing across the notch as the transverse acetabular ligament', 'bờ xương ổ cối, nối tiếp qua khuyết ổ cối bằng dây chằng ngang ổ cối', [KH_H, 'wp-acetabular-labrum']),
+        'a': ('deepens the socket and enlarges its articular surface', 'làm sâu ổ cối và tăng diện khớp', [H, KH_H, 'wp-acetabular-labrum'])},
+    'transverse_acetabular': {
+        'o': ('bridges the acetabular notch', 'bắc ngang khuyết ổ cối', [KH_H, 'wp-transverse-acetabular-ligament']),
+        'a': ('closes the notch into a foramen through which vessels and nerves enter the joint', 'biến khuyết ổ cối thành một lỗ cho mạch và thần kinh vào khớp', [KH_H, 'wp-transverse-acetabular-ligament'])},
+    'head_of_femur': {
+        'o': ('the fovea of the femoral head to the acetabular notch and the transverse acetabular ligament', 'hố chỏm xương đùi tới khuyết ổ cối và dây chằng ngang ổ cối', [H, KH_H, 'wp-ligament-of-head-of-femur']),
+        'a': ('carries a small branch of the obturator artery to the femoral head; adds little to stability', 'mang một nhánh nhỏ của động mạch bịt tới chỏm xương đùi; ít góp phần giữ vững khớp', [H, KH_H])},
+    # knee joint
+    'knee_capsule': {
+        'o': ('the margins of the articular surfaces of the femur and tibia, and the borders of the patella in front', 'bờ các diện khớp xương đùi và xương chày, và bờ xương bánh chè ở trước', [KH_K, 'wp-knee-capsule']),
+        'a': ('encloses the knee joint; its synovial lining keeps the joint lubricated', 'bao quanh khớp gối; lớp hoạt dịch bên trong giữ cho khớp trơn', [KH_K, 'wp-knee-capsule'])},
+    'tibial_collateral': {
+        'o': ('the medial femoral epicondyle to the medial condyle and upper medial surface of the tibia', 'mỏm trên lồi cầu trong xương đùi tới lồi cầu trong và phần trên mặt trong xương chày', [K, KH_K, 'wp-medial-collateral-ligament']),
+        'a': ('stops the knee opening on its inner side (resists valgus force)', 'ngăn khớp gối bị mở ra ở phía trong (chống lực vẹo ngoài)', [K, 'wp-medial-collateral-ligament'])},
+    'fibular_collateral': {
+        'o': ('the lateral femoral epicondyle to the head of the fibula', 'mỏm trên lồi cầu ngoài xương đùi tới chỏm xương mác', [K, KH_K, 'wp-fibular-collateral-ligament']),
+        'a': ('stops the knee opening on its outer side', 'ngăn khớp gối bị mở ra ở phía ngoài', [K, KH_K])},
+    'anterior_cruciate': {
+        'o': ('the anterior intercondylar area of the tibia to the inner side of the lateral femoral condyle', 'diện gian lồi cầu trước xương chày tới mặt trong lồi cầu ngoài xương đùi', [K, KH_K, 'wp-cruciate-ligament']),
+        'a': ('stops the tibia sliding forward on the femur', 'ngăn xương chày trượt ra trước so với xương đùi', [K, KH_K, 'wp-cruciate-ligament'])},
+    'posterior_cruciate': {
+        'o': ('the posterior intercondylar area of the tibia to the medial femoral condyle', 'diện gian lồi cầu sau xương chày tới lồi cầu trong xương đùi', [K, KH_K, 'wp-cruciate-ligament']),
+        'a': ('stops the tibia sliding backward on the femur', 'ngăn xương chày trượt ra sau so với xương đùi', [K, KH_K, 'wp-cruciate-ligament'])},
+    'medial_meniscus': {
+        'o': ('both horns to the intercondylar area of the tibia; joined to the tibial collateral ligament', 'hai sừng bám vào diện gian lồi cầu xương chày; dính với dây chằng bên chày', [K, KH_K, 'wp-medial-meniscus']),
+        'a': ('deepens the tibial surface for the femur and absorbs shock', 'làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động', [K, KH_K, 'wp-medial-meniscus'])},
+    'lateral_meniscus': {
+        'o': ('both horns to the intercondylar area of the tibia', 'hai sừng bám vào diện gian lồi cầu xương chày', [K, KH_K, 'wp-lateral-meniscus']),
+        'a': ('deepens the tibial surface for the femur and absorbs shock', 'làm sâu mặt khớp xương chày cho xương đùi và giảm chấn động', [K, KH_K])},
+    'transverse_knee': {
+        'o': ('joins the front edges of the lateral and medial menisci', 'nối bờ trước sụn chêm ngoài với sụn chêm trong', [KH_K, 'wp-transverse-ligament-knee']),
+        'a': ('steadies the front horns of the menisci as the knee moves', 'giữ vững sừng trước hai sụn chêm khi gối cử động', [KH_K, 'wp-transverse-ligament-knee'])},
+    'oblique_popliteal': {
+        'o': ('an expansion of the semimembranosus tendon to the lateral femoral condyle', 'một trẽ của gân cơ bán màng tới lồi cầu ngoài xương đùi', [KH_K, 'wp-oblique-popliteal-ligament']),
+        'a': ('reinforces the back of the knee capsule', 'tăng cường mặt sau bao khớp gối', [KH_K, 'wp-oblique-popliteal-ligament'])},
+    'arcuate_popliteal': {
+        'o': ('the back of the fibular head, arching over the popliteus tendon to the back of the capsule', 'mặt sau chỏm xương mác, uốn cong trên gân cơ khoeo tới mặt sau bao khớp', [KH_K, 'wp-arcuate-popliteal-ligament']),
+        'a': ('reinforces the back and outer part of the knee capsule', 'tăng cường phần sau ngoài bao khớp gối', [KH_K, 'wp-arcuate-popliteal-ligament'])},
+    # tibiofibular joints
+    'superior_tibiofibular_capsule': {
+        'o': ('the margins of the facets on the fibular head and the lateral condyle of the tibia', 'bờ các diện khớp ở chỏm xương mác và lồi cầu ngoài xương chày', [TF, KH_TF]),
+        'a': ('with its ligaments, keeps the joint stable', 'cùng các dây chằng giữ vững khớp', [TF, KH_TF])},
+    'anterior_fibular_head': {
+        'o': ('the front of the fibular head to the front of the lateral tibial condyle', 'mặt trước chỏm xương mác tới mặt trước lồi cầu ngoài xương chày', [TF, KH_TF]),
+        'a': ('holds the fibular head to the tibia', 'giữ chỏm xương mác áp vào xương chày', [TF, KH_TF])},
+    'posterior_fibular_head': {
+        'o': ('the back of the fibular head to the back of the lateral tibial condyle', 'mặt sau chỏm xương mác tới mặt sau lồi cầu ngoài xương chày', [TF, KH_TF]),
+        'a': ('holds the fibular head to the tibia', 'giữ chỏm xương mác áp vào xương chày', [TF, KH_TF])},
+    'interosseous_membrane_leg': {
+        'o': ('the interosseous borders of the tibia and fibula, along their shafts', 'bờ gian cốt xương chày và xương mác, dọc theo thân xương', [KH_TF, 'wp-interosseous-membrane-leg']),
+        'a': ('joins the shafts of the tibia and fibula', 'nối thân xương chày với thân xương mác', [KH_TF, 'wp-interosseous-membrane-leg'])},
+    'anterior_tibiofibular': {
+        'o': ('the front of the lower tibia to the front of the lateral malleolus', 'mặt trước đầu dưới xương chày tới mặt trước mắt cá ngoài', [KH_TF, TF]),
+        'a': ('binds the lower tibia and fibula, keeping the ankle mortise intact', 'nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân', [A, OB])},
+    'posterior_tibiofibular': {
+        'o': ('the back of the lower tibia to the back of the lateral malleolus', 'mặt sau đầu dưới xương chày tới mặt sau mắt cá ngoài', [KH_TF, TF]),
+        'a': ('binds the lower tibia and fibula, keeping the ankle mortise intact', 'nối đầu dưới xương chày với xương mác, giữ vững gọng mộng cổ chân', [A, OB])},
+    # ankle
+    'deltoid': {
+        'o': ('the medial malleolus, fanning out to the navicular, the talus and the sustentaculum tali of the calcaneus', 'mắt cá trong, tỏa xuống xương ghe, xương sên và mỏm đỡ xương sên của xương gót', [A, KH_A, 'wp-deltoid-ligament']),
+        'a': ('resists over-eversion of the foot', 'chống nghiêng bàn chân ra ngoài quá mức', [A, KH_A, 'wp-deltoid-ligament'])},
+    'anterior_talofibular': {
+        'o': ('the lateral malleolus to the neck of the talus', 'mắt cá ngoài tới cổ xương sên', [A, KH_A, 'wp-anterior-talofibular-ligament']),
+        'a': ('resists inversion, mostly with the foot pointed; the ligament most often torn in an ankle sprain', 'chống nghiêng bàn chân vào trong, nhất là khi gấp gan chân; dây chằng hay bị rách nhất khi bong gân cổ chân', [A, OB, 'wp-anterior-talofibular-ligament'])},
+    'calcaneofibular': {
+        'o': ('the tip of the lateral malleolus to the lateral surface of the calcaneus', 'đỉnh mắt cá ngoài tới mặt ngoài xương gót', [A, KH_A, 'wp-calcaneofibular-ligament']),
+        'a': ('resists inversion', 'chống nghiêng bàn chân vào trong', [A, OB, 'wp-calcaneofibular-ligament'])},
+    'posterior_talofibular': {
+        'o': ('the malleolar fossa of the lateral malleolus to the lateral tubercle of the talus', 'hố mắt cá ngoài tới củ ngoài xương sên', [A, KH_A, 'wp-posterior-talofibular-ligament']),
+        'a': ('part of the lateral ligament that steadies the ankle', 'là một phần của dây chằng bên ngoài, giữ vững khớp cổ chân', [A, OB])},
+    'interosseous_talocalcaneal': {
+        'o': ('the sulcus tali to the calcaneal sulcus, in the tarsal sinus', 'rãnh sên tới rãnh gót, trong xoang cổ chân', ['kh-joints-ligaments-foot', 'wp-interosseous-talocalcaneal-ligament']),
+        'a': ('binds the talus to the calcaneus', 'nối chặt xương sên với xương gót', ['kh-joints-ligaments-foot', 'wp-interosseous-talocalcaneal-ligament'])},
+}
+
+# tips: the bones' cruciate tips (intercondylar fossa of the femur) also on the cruciate ligaments' cards
+COPY_TIPS = {'anterior_cruciate': ['femur.intercondylar_fossa.t4', 'femur.intercondylar_fossa.r2'],
+             'posterior_cruciate': ['femur.intercondylar_fossa.t4', 'femur.intercondylar_fossa.r2']}
+TIPS_SEARCHED = ['tma-hip-joint', 'kh-hip-joint', 'tma-knee-joint', 'kh-knee-joint', 'tma-ankle-joint', 'kh-ankle-joint', 'epomedicine-cruciate-mnemonics']

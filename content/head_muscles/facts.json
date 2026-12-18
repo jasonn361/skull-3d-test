@@ -1,0 +1,5567 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.muscle.levator_palpebrae_superioris.origin",
+   "about": "muscle.levator_palpebrae_superioris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nâng mi trên",
+    "en": "levator palpebrae superioris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt dưới cánh nhỏ xương bướm, trên ống thị giác.",
+    "en": "Origin: the underside of the lesser wing of the sphenoid, above the optic canal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": [
+    "sphenoid_bone.lesser_wing"
+   ]
+  },
+  {
+   "id": "f.muscle.levator_palpebrae_superioris.insertion",
+   "about": "muscle.levator_palpebrae_superioris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nâng mi trên",
+    "en": "levator palpebrae superioris"
+   },
+   "text": {
+    "vi": "Bám tận: da và sụn mi trên.",
+    "en": "Insertion: the skin and tarsal plate of the upper eyelid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.levator_palpebrae_superioris.action",
+   "about": "muscle.levator_palpebrae_superioris",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nâng mi trên",
+    "en": "levator palpebrae superioris"
+   },
+   "text": {
+    "vi": "Động tác: nâng mi trên, mở mắt.",
+    "en": "Action: raises the upper eyelid, opening the eye."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_palpebrae_superioris.nerve",
+   "about": "muscle.levator_palpebrae_superioris",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nâng mi trên",
+    "en": "levator palpebrae superioris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
+    "en": "Nerve supply: oculomotor nerve (CN III)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_palpebrae_superioris.blood",
+   "about": "muscle.levator_palpebrae_superioris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng mi trên",
+    "en": "levator palpebrae superioris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt và động mạch trên ổ mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery and the supraorbital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_rectus.origin",
+   "about": "muscle.superior_rectus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng trên",
+    "en": "superior rectus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: vòng gân chung.",
+    "en": "Origin: the common tendinous ring."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.superior_rectus.insertion",
+   "about": "muscle.superior_rectus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng trên",
+    "en": "superior rectus"
+   },
+   "text": {
+    "vi": "Bám tận: củng mạc, nửa trên nhãn cầu phía trước.",
+    "en": "Insertion: the sclera on the upper front of the eyeball."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.superior_rectus.action",
+   "about": "muscle.superior_rectus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng trên",
+    "en": "superior rectus"
+   },
+   "text": {
+    "vi": "Động tác: đưa nhãn cầu lên trên và vào trong.",
+    "en": "Action: turns the eye up and in."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_rectus.nerve",
+   "about": "muscle.superior_rectus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng trên",
+    "en": "superior rectus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
+    "en": "Nerve supply: oculomotor nerve (CN III)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_rectus.blood",
+   "about": "muscle.superior_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng trên",
+    "en": "superior rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt và động mạch trên ổ mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery and the supraorbital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_rectus.origin",
+   "about": "muscle.inferior_rectus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng dưới",
+    "en": "inferior rectus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: vòng gân chung.",
+    "en": "Origin: the common tendinous ring."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.inferior_rectus.insertion",
+   "about": "muscle.inferior_rectus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng dưới",
+    "en": "inferior rectus"
+   },
+   "text": {
+    "vi": "Bám tận: củng mạc, nửa dưới nhãn cầu phía trước.",
+    "en": "Insertion: the sclera on the lower front of the eyeball."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.inferior_rectus.action",
+   "about": "muscle.inferior_rectus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng dưới",
+    "en": "inferior rectus"
+   },
+   "text": {
+    "vi": "Động tác: đưa nhãn cầu xuống dưới và vào trong.",
+    "en": "Action: turns the eye down and in."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_rectus.nerve",
+   "about": "muscle.inferior_rectus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng dưới",
+    "en": "inferior rectus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
+    "en": "Nerve supply: oculomotor nerve (CN III)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_rectus.blood",
+   "about": "muscle.inferior_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng dưới",
+    "en": "inferior rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.medial_rectus.origin",
+   "about": "muscle.medial_rectus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng trong",
+    "en": "medial rectus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: vòng gân chung.",
+    "en": "Origin: the common tendinous ring."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.medial_rectus.insertion",
+   "about": "muscle.medial_rectus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng trong",
+    "en": "medial rectus"
+   },
+   "text": {
+    "vi": "Bám tận: củng mạc, mặt trong nhãn cầu.",
+    "en": "Insertion: the sclera on the medial side of the eyeball."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.medial_rectus.action",
+   "about": "muscle.medial_rectus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng trong",
+    "en": "medial rectus"
+   },
+   "text": {
+    "vi": "Động tác: đưa nhãn cầu vào trong.",
+    "en": "Action: turns the eye inward (adduction)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.medial_rectus.nerve",
+   "about": "muscle.medial_rectus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng trong",
+    "en": "medial rectus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
+    "en": "Nerve supply: oculomotor nerve (CN III)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.medial_rectus.blood",
+   "about": "muscle.medial_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng trong",
+    "en": "medial rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_rectus.origin",
+   "about": "muscle.lateral_rectus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng ngoài",
+    "en": "lateral rectus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: vòng gân chung.",
+    "en": "Origin: the common tendinous ring."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.lateral_rectus.insertion",
+   "about": "muscle.lateral_rectus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng ngoài",
+    "en": "lateral rectus"
+   },
+   "text": {
+    "vi": "Bám tận: củng mạc, mặt ngoài nhãn cầu.",
+    "en": "Insertion: the sclera on the lateral side of the eyeball."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.lateral_rectus.action",
+   "about": "muscle.lateral_rectus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng ngoài",
+    "en": "lateral rectus"
+   },
+   "text": {
+    "vi": "Động tác: đưa nhãn cầu ra ngoài.",
+    "en": "Action: turns the eye outward (abduction)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_rectus.nerve",
+   "about": "muscle.lateral_rectus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng ngoài",
+    "en": "lateral rectus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh vận nhãn ngoài (dây VI).",
+    "en": "Nerve supply: abducens nerve (CN VI)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_rectus.blood",
+   "about": "muscle.lateral_rectus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng ngoài",
+    "en": "lateral rectus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_oblique.origin",
+   "about": "muscle.superior_oblique",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chéo trên",
+    "en": "superior oblique"
+   },
+   "text": {
+    "vi": "Nguyên ủy: thân xương bướm, phía trên – trong ống thị giác.",
+    "en": "Origin: the body of the sphenoid, above and medial to the optic canal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": [
+    "sphenoid_bone.body"
+   ]
+  },
+  {
+   "id": "f.muscle.superior_oblique.insertion",
+   "about": "muscle.superior_oblique",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chéo trên",
+    "en": "superior oblique"
+   },
+   "text": {
+    "vi": "Bám tận: củng mạc phía sau – ngoài nhãn cầu, sau khi gân vòng qua ròng rọc.",
+    "en": "Insertion: the sclera at the back and outer side of the eyeball, after its tendon turns through the trochlea."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.superior_oblique.action",
+   "about": "muscle.superior_oblique",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chéo trên",
+    "en": "superior oblique"
+   },
+   "text": {
+    "vi": "Động tác: đưa nhãn cầu xuống dưới và ra ngoài.",
+    "en": "Action: turns the eye down and out."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_oblique.nerve",
+   "about": "muscle.superior_oblique",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chéo trên",
+    "en": "superior oblique"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh ròng rọc (dây IV).",
+    "en": "Nerve supply: trochlear nerve (CN IV)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_oblique.blood",
+   "about": "muscle.superior_oblique",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo trên",
+    "en": "superior oblique"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_oblique.origin",
+   "about": "muscle.inferior_oblique",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chéo dưới",
+    "en": "inferior oblique"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ổ mắt xương hàm trên (sàn ổ mắt), phía trước.",
+    "en": "Origin: the orbital surface of the maxilla (front of the orbital floor)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": [
+    "maxilla.orbital_surface"
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_oblique.insertion",
+   "about": "muscle.inferior_oblique",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chéo dưới",
+    "en": "inferior oblique"
+   },
+   "text": {
+    "vi": "Bám tận: củng mạc phía sau – ngoài nhãn cầu.",
+    "en": "Insertion: the sclera at the back and outer side of the eyeball."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.inferior_oblique.action",
+   "about": "muscle.inferior_oblique",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chéo dưới",
+    "en": "inferior oblique"
+   },
+   "text": {
+    "vi": "Động tác: đưa nhãn cầu lên trên và ra ngoài.",
+    "en": "Action: turns the eye up and out."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_oblique.nerve",
+   "about": "muscle.inferior_oblique",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chéo dưới",
+    "en": "inferior oblique"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh vận nhãn (dây III).",
+    "en": "Nerve supply: oculomotor nerve (CN III)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_oblique.blood",
+   "about": "muscle.inferior_oblique",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo dưới",
+    "en": "inferior oblique"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh cơ của động mạch mắt.",
+    "en": "Blood supply: muscular branches of the ophthalmic artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.common_tendinous_ring.origin",
+   "about": "muscle.common_tendinous_ring",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "vòng gân chung",
+    "en": "common tendinous ring"
+   },
+   "text": {
+    "vi": "Nguyên ủy: quanh ống thị giác và phần trong khe ổ mắt trên.",
+    "en": "Origin: around the optic canal and the medial part of the superior orbital fissure."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ],
+   "bones": [
+    "sphenoid_bone.optic_canal",
+    "sphenoid_bone.superior_orbital_fissure"
+   ]
+  },
+  {
+   "id": "f.muscle.common_tendinous_ring.action",
+   "about": "muscle.common_tendinous_ring",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "vòng gân chung",
+    "en": "common tendinous ring"
+   },
+   "text": {
+    "vi": "Động tác: là chỗ bám chung của bốn cơ thẳng.",
+    "en": "Action: the shared origin of the four rectus muscles."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.frontalis.origin",
+   "about": "muscle.frontalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "bụng trán cơ chẩm trán",
+    "en": "frontal belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: cân trên sọ.",
+    "en": "Origin: the epicranial aponeurosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.frontalis.insertion",
+   "about": "muscle.frontalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "bụng trán cơ chẩm trán",
+    "en": "frontal belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Bám tận: da vùng lông mày và trán.",
+    "en": "Insertion: the skin of the eyebrows and forehead."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.frontalis.action",
+   "about": "muscle.frontalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "bụng trán cơ chẩm trán",
+    "en": "frontal belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Động tác: nâng lông mày, làm nhăn trán.",
+    "en": "Action: raises the eyebrows and wrinkles the forehead."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.frontalis.nerve",
+   "about": "muscle.frontalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "bụng trán cơ chẩm trán",
+    "en": "frontal belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.frontalis.blood",
+   "about": "muscle.frontalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "bụng trán cơ chẩm trán",
+    "en": "frontal belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mắt (động mạch trên ổ mắt, trên ròng rọc) và nhánh trán của động mạch thái dương nông.",
+    "en": "Blood supply: branches of the ophthalmic artery (supraorbital, supratrochlear) and the frontal branch of the superficial temporal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.occipitalis.origin",
+   "about": "muscle.occipitalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "bụng chẩm cơ chẩm trán",
+    "en": "occipital belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường gáy trên xương chẩm và phần chũm xương thái dương.",
+    "en": "Origin: the superior nuchal line of the occipital bone and the mastoid part of the temporal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "occipital_bone.superior_nuchal_line",
+    "temporal_bone.mastoid_process"
+   ]
+  },
+  {
+   "id": "f.muscle.occipitalis.insertion",
+   "about": "muscle.occipitalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "bụng chẩm cơ chẩm trán",
+    "en": "occipital belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Bám tận: cân trên sọ.",
+    "en": "Insertion: the epicranial aponeurosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.occipitalis.action",
+   "about": "muscle.occipitalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "bụng chẩm cơ chẩm trán",
+    "en": "occipital belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Động tác: kéo da đầu ra sau.",
+    "en": "Action: pulls the scalp backwards."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.occipitalis.nerve",
+   "about": "muscle.occipitalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "bụng chẩm cơ chẩm trán",
+    "en": "occipital belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.occipitalis.blood",
+   "about": "muscle.occipitalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "bụng chẩm cơ chẩm trán",
+    "en": "occipital belly of occipitofrontalis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chẩm.",
+    "en": "Blood supply: the occipital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporoparietalis.origin",
+   "about": "muscle.temporoparietalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thái dương đỉnh",
+    "en": "temporoparietalis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: cân phía trên loa tai.",
+    "en": "Origin: the fascia above the ear."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.temporoparietalis.insertion",
+   "about": "muscle.temporoparietalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thái dương đỉnh",
+    "en": "temporoparietalis"
+   },
+   "text": {
+    "vi": "Bám tận: cân trên sọ.",
+    "en": "Insertion: the epicranial aponeurosis."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.temporoparietalis.action",
+   "about": "muscle.temporoparietalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thái dương đỉnh",
+    "en": "temporoparietalis"
+   },
+   "text": {
+    "vi": "Động tác: làm căng da đầu (cơ kém phát triển).",
+    "en": "Action: tightens the scalp (a poorly developed muscle)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporoparietalis.nerve",
+   "about": "muscle.temporoparietalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thái dương đỉnh",
+    "en": "temporoparietalis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporoparietalis.blood",
+   "about": "muscle.temporoparietalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thái dương đỉnh",
+    "en": "temporoparietalis"
+   },
+   "text": {
+    "vi": "Mạch máu: nhánh sau của động mạch thái dương nông.",
+    "en": "Blood supply: the posterior branch of the superficial temporal artery."
+   },
+   "depth": "extra",
+   "status": "sources_differ",
+   "sources": [
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.epicranial_aponeurosis.action",
+   "about": "muscle.epicranial_aponeurosis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cân trên sọ",
+    "en": "epicranial aponeurosis"
+   },
+   "text": {
+    "vi": "Động tác: nối bụng trán với bụng chẩm của cơ chẩm trán.",
+    "en": "Action: the sheet of tendon joining the frontal and occipital bellies of occipitofrontalis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oculi.origin",
+   "about": "muscle.orbicularis_oculi",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bờ trong ổ mắt (phần mũi xương trán, mỏm trán xương hàm trên), dây chằng mi trong và xương lệ.",
+    "en": "Origin: the medial orbital margin (frontal bone and frontal process of the maxilla), the medial palpebral ligament and the lacrimal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "frontal_bone.nasal_spine",
+    "maxilla.frontal_process",
+    "lacrimal_bone.lacrimal_sac_fossa"
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oculi.insertion",
+   "about": "muscle.orbicularis_oculi",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Bám tận: da quanh bờ ổ mắt và sụn mi; các thớ mi gặp nhau ở đường đan mi ngoài.",
+    "en": "Insertion: the skin around the orbit and the tarsal plates; the eyelid fibres meet at the lateral palpebral raphe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.orbicularis_oculi.action",
+   "about": "muscle.orbicularis_oculi",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Động tác: nhắm mắt: phần mi nhắm nhẹ (chớp mắt), phần ổ mắt nhắm chặt.",
+    "en": "Action: closes the eye: the eyelid part gently (blinking), the orbital part tightly."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oculi.nerve",
+   "about": "muscle.orbicularis_oculi",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương và gò má.",
+    "en": "Nerve supply: facial nerve (CN VII), temporal and zygomatic branches."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oculi.blood",
+   "about": "muscle.orbicularis_oculi",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ vòng mắt",
+    "en": "orbicularis oculi"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch góc (nhánh tận của động mạch mặt) và các nhánh lân cận.",
+    "en": "Blood supply: the angular artery (the end branch of the facial artery) and nearby branches."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.corrugator_supercilii.origin",
+   "about": "muscle.corrugator_supercilii",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cau mày",
+    "en": "corrugator supercilii"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đầu trong cung mày xương trán.",
+    "en": "Origin: the medial end of the superciliary arch of the frontal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "frontal_bone.superciliary_arch"
+   ]
+  },
+  {
+   "id": "f.muscle.corrugator_supercilii.insertion",
+   "about": "muscle.corrugator_supercilii",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cau mày",
+    "en": "corrugator supercilii"
+   },
+   "text": {
+    "vi": "Bám tận: da giữa lông mày.",
+    "en": "Insertion: the skin of the middle of the eyebrow."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.corrugator_supercilii.action",
+   "about": "muscle.corrugator_supercilii",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ cau mày",
+    "en": "corrugator supercilii"
+   },
+   "text": {
+    "vi": "Động tác: kéo lông mày xuống và vào trong, tạo nếp nhăn dọc giữa hai lông mày.",
+    "en": "Action: draws the eyebrows down and together, making vertical frown lines."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.corrugator_supercilii.nerve",
+   "about": "muscle.corrugator_supercilii",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ cau mày",
+    "en": "corrugator supercilii"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương.",
+    "en": "Nerve supply: facial nerve (CN VII), temporal branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.corrugator_supercilii.blood",
+   "about": "muscle.corrugator_supercilii",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cau mày",
+    "en": "corrugator supercilii"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mắt (động mạch trên ổ mắt, trên ròng rọc).",
+    "en": "Blood supply: branches of the ophthalmic artery (supraorbital, supratrochlear)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.procerus.origin",
+   "about": "muscle.procerus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mảnh khảnh",
+    "en": "procerus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: phần dưới xương mũi.",
+    "en": "Origin: the lower part of the nasal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "nasal_bone"
+   ]
+  },
+  {
+   "id": "f.muscle.procerus.insertion",
+   "about": "muscle.procerus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mảnh khảnh",
+    "en": "procerus"
+   },
+   "text": {
+    "vi": "Bám tận: da trán giữa hai lông mày.",
+    "en": "Insertion: the skin of the forehead between the eyebrows."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.procerus.action",
+   "about": "muscle.procerus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ mảnh khảnh",
+    "en": "procerus"
+   },
+   "text": {
+    "vi": "Động tác: kéo đầu trong lông mày xuống, tạo nếp nhăn ngang ở sống mũi.",
+    "en": "Action: pulls the inner ends of the eyebrows down, making transverse wrinkles over the nose."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.procerus.nerve",
+   "about": "muscle.procerus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ mảnh khảnh",
+    "en": "procerus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.procerus.blood",
+   "about": "muscle.procerus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ mảnh khảnh",
+    "en": "procerus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mặt hoặc các nhánh của động mạch mắt (các nguồn khác nhau).",
+    "en": "Blood supply: the facial artery or branches of the ophthalmic artery (sources differ)."
+   },
+   "depth": "core",
+   "status": "sources_differ",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.nasalis.origin",
+   "about": "muscle.nasalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mũi",
+    "en": "nasalis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương hàm trên, ngay ngoài khuyết mũi, trên răng nanh và răng cửa bên.",
+    "en": "Origin: the maxilla just lateral to the nose, above the canine and lateral incisor."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "maxilla.canine_eminence"
+   ]
+  },
+  {
+   "id": "f.muscle.nasalis.insertion",
+   "about": "muscle.nasalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mũi",
+    "en": "nasalis"
+   },
+   "text": {
+    "vi": "Bám tận: phần ngang: cân trên sống mũi; phần cánh: sụn cánh mũi.",
+    "en": "Insertion: transverse part: an aponeurosis over the bridge of the nose; alar part: the alar cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.nasalis.action",
+   "about": "muscle.nasalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ mũi",
+    "en": "nasalis"
+   },
+   "text": {
+    "vi": "Động tác: phần ngang làm hẹp lỗ mũi; phần cánh làm nở lỗ mũi.",
+    "en": "Action: the transverse part narrows the nostril; the alar part widens it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.nasalis.nerve",
+   "about": "muscle.nasalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ mũi",
+    "en": "nasalis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.nasalis.blood",
+   "about": "muscle.nasalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ mũi",
+    "en": "nasalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_septi_nasi.origin",
+   "about": "muscle.depressor_septi_nasi",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hạ vách mũi",
+    "en": "depressor septi nasi"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương hàm trên, ngay trên răng cửa giữa.",
+    "en": "Origin: the maxilla just above the central incisor."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "maxilla.alveolar_process"
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_septi_nasi.insertion",
+   "about": "muscle.depressor_septi_nasi",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hạ vách mũi",
+    "en": "depressor septi nasi"
+   },
+   "text": {
+    "vi": "Bám tận: phần di động của vách mũi.",
+    "en": "Insertion: the mobile part of the nasal septum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.depressor_septi_nasi.action",
+   "about": "muscle.depressor_septi_nasi",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ hạ vách mũi",
+    "en": "depressor septi nasi"
+   },
+   "text": {
+    "vi": "Động tác: kéo vách mũi xuống, làm nở lỗ mũi.",
+    "en": "Action: pulls the nasal septum down, widening the nostrils."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_septi_nasi.nerve",
+   "about": "muscle.depressor_septi_nasi",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ hạ vách mũi",
+    "en": "depressor septi nasi"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_septi_nasi.blood",
+   "about": "muscle.depressor_septi_nasi",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hạ vách mũi",
+    "en": "depressor septi nasi"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-facial-muscles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris_alaeque_nasi.origin",
+   "about": "muscle.levator_labii_superioris_alaeque_nasi",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nâng môi trên cánh mũi",
+    "en": "levator labii superioris alaeque nasi"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm trán xương hàm trên.",
+    "en": "Origin: the frontal process of the maxilla."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "maxilla.frontal_process"
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris_alaeque_nasi.insertion",
+   "about": "muscle.levator_labii_superioris_alaeque_nasi",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nâng môi trên cánh mũi",
+    "en": "levator labii superioris alaeque nasi"
+   },
+   "text": {
+    "vi": "Bám tận: sụn cánh mũi lớn và môi trên.",
+    "en": "Insertion: the major alar cartilage and the upper lip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris_alaeque_nasi.action",
+   "about": "muscle.levator_labii_superioris_alaeque_nasi",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nâng môi trên cánh mũi",
+    "en": "levator labii superioris alaeque nasi"
+   },
+   "text": {
+    "vi": "Động tác: nâng môi trên và làm nở lỗ mũi.",
+    "en": "Action: raises the upper lip and widens the nostril."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris_alaeque_nasi.nerve",
+   "about": "muscle.levator_labii_superioris_alaeque_nasi",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nâng môi trên cánh mũi",
+    "en": "levator labii superioris alaeque nasi"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris_alaeque_nasi.blood",
+   "about": "muscle.levator_labii_superioris_alaeque_nasi",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng môi trên cánh mũi",
+    "en": "levator labii superioris alaeque nasi"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris.origin",
+   "about": "muscle.levator_labii_superioris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nâng môi trên",
+    "en": "levator labii superioris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bờ dưới ổ mắt, trên lỗ dưới ổ mắt.",
+    "en": "Origin: the infraorbital margin, above the infraorbital foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "maxilla.infraorbital_margin"
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris.insertion",
+   "about": "muscle.levator_labii_superioris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nâng môi trên",
+    "en": "levator labii superioris"
+   },
+   "text": {
+    "vi": "Bám tận: môi trên.",
+    "en": "Insertion: the upper lip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris.action",
+   "about": "muscle.levator_labii_superioris",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nâng môi trên",
+    "en": "levator labii superioris"
+   },
+   "text": {
+    "vi": "Động tác: nâng môi trên.",
+    "en": "Action: raises the upper lip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris.nerve",
+   "about": "muscle.levator_labii_superioris",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nâng môi trên",
+    "en": "levator labii superioris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_labii_superioris.blood",
+   "about": "muscle.levator_labii_superioris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng môi trên",
+    "en": "levator labii superioris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_minor.origin",
+   "about": "muscle.zygomaticus_minor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gò má bé",
+    "en": "zygomaticus minor"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài xương gò má.",
+    "en": "Origin: the outer surface of the zygomatic bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "zygomatic_bone"
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_minor.insertion",
+   "about": "muscle.zygomaticus_minor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gò má bé",
+    "en": "zygomaticus minor"
+   },
+   "text": {
+    "vi": "Bám tận: môi trên.",
+    "en": "Insertion: the upper lip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.zygomaticus_minor.action",
+   "about": "muscle.zygomaticus_minor",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ gò má bé",
+    "en": "zygomaticus minor"
+   },
+   "text": {
+    "vi": "Động tác: nâng môi trên.",
+    "en": "Action: raises the upper lip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_minor.nerve",
+   "about": "muscle.zygomaticus_minor",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ gò má bé",
+    "en": "zygomaticus minor"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_minor.blood",
+   "about": "muscle.zygomaticus_minor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ gò má bé",
+    "en": "zygomaticus minor"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_major.origin",
+   "about": "muscle.zygomaticus_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gò má lớn",
+    "en": "zygomaticus major"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài xương gò má, phía sau.",
+    "en": "Origin: the outer surface of the zygomatic bone, towards the back."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "zygomatic_bone"
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_major.insertion",
+   "about": "muscle.zygomaticus_major",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gò má lớn",
+    "en": "zygomaticus major"
+   },
+   "text": {
+    "vi": "Bám tận: góc miệng (trụ cơ góc miệng).",
+    "en": "Insertion: the angle of the mouth (the modiolus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.zygomaticus_major.action",
+   "about": "muscle.zygomaticus_major",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ gò má lớn",
+    "en": "zygomaticus major"
+   },
+   "text": {
+    "vi": "Động tác: kéo góc miệng lên trên và ra ngoài (cười).",
+    "en": "Action: pulls the corner of the mouth up and out (smiling)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_major.nerve",
+   "about": "muscle.zygomaticus_major",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ gò má lớn",
+    "en": "zygomaticus major"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.zygomaticus_major.blood",
+   "about": "muscle.zygomaticus_major",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ gò má lớn",
+    "en": "zygomaticus major"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt (động mạch môi trên).",
+    "en": "Blood supply: branches of the facial artery (superior labial artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_anguli_oris.origin",
+   "about": "muscle.levator_anguli_oris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nâng góc miệng",
+    "en": "levator anguli oris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: hố nanh xương hàm trên, dưới lỗ dưới ổ mắt.",
+    "en": "Origin: the canine fossa of the maxilla, below the infraorbital foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "maxilla.canine_fossa"
+   ]
+  },
+  {
+   "id": "f.muscle.levator_anguli_oris.insertion",
+   "about": "muscle.levator_anguli_oris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nâng góc miệng",
+    "en": "levator anguli oris"
+   },
+   "text": {
+    "vi": "Bám tận: góc miệng.",
+    "en": "Insertion: the angle of the mouth."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.levator_anguli_oris.action",
+   "about": "muscle.levator_anguli_oris",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nâng góc miệng",
+    "en": "levator anguli oris"
+   },
+   "text": {
+    "vi": "Động tác: nâng góc miệng.",
+    "en": "Action: raises the corner of the mouth."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_anguli_oris.nerve",
+   "about": "muscle.levator_anguli_oris",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nâng góc miệng",
+    "en": "levator anguli oris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.levator_anguli_oris.blood",
+   "about": "muscle.levator_anguli_oris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nâng góc miệng",
+    "en": "levator anguli oris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.risorius.origin",
+   "about": "muscle.risorius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cười",
+    "en": "risorius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mạc tuyến mang tai và mạc cơ cắn.",
+    "en": "Origin: the parotid and masseteric fascia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.risorius.insertion",
+   "about": "muscle.risorius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cười",
+    "en": "risorius"
+   },
+   "text": {
+    "vi": "Bám tận: góc miệng.",
+    "en": "Insertion: the angle of the mouth."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.risorius.action",
+   "about": "muscle.risorius",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ cười",
+    "en": "risorius"
+   },
+   "text": {
+    "vi": "Động tác: kéo góc miệng sang bên.",
+    "en": "Action: pulls the corner of the mouth sideways."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.risorius.nerve",
+   "about": "muscle.risorius",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ cười",
+    "en": "risorius"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.risorius.blood",
+   "about": "muscle.risorius",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cười",
+    "en": "risorius"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_anguli_oris.origin",
+   "about": "muscle.depressor_anguli_oris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hạ góc miệng",
+    "en": "depressor anguli oris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường chéo xương hàm dưới.",
+    "en": "Origin: the oblique line of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.oblique_line"
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_anguli_oris.insertion",
+   "about": "muscle.depressor_anguli_oris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hạ góc miệng",
+    "en": "depressor anguli oris"
+   },
+   "text": {
+    "vi": "Bám tận: góc miệng.",
+    "en": "Insertion: the angle of the mouth."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.depressor_anguli_oris.action",
+   "about": "muscle.depressor_anguli_oris",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ hạ góc miệng",
+    "en": "depressor anguli oris"
+   },
+   "text": {
+    "vi": "Động tác: kéo góc miệng xuống.",
+    "en": "Action: pulls the corner of the mouth down."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_anguli_oris.nerve",
+   "about": "muscle.depressor_anguli_oris",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ hạ góc miệng",
+    "en": "depressor anguli oris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_anguli_oris.blood",
+   "about": "muscle.depressor_anguli_oris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hạ góc miệng",
+    "en": "depressor anguli oris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_labii_inferioris.origin",
+   "about": "muscle.depressor_labii_inferioris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hạ môi dưới",
+    "en": "depressor labii inferioris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường chéo xương hàm dưới, giữa lỗ cằm và đường giữa.",
+    "en": "Origin: the oblique line of the mandible, between the mental foramen and the midline."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.oblique_line"
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_labii_inferioris.insertion",
+   "about": "muscle.depressor_labii_inferioris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hạ môi dưới",
+    "en": "depressor labii inferioris"
+   },
+   "text": {
+    "vi": "Bám tận: da môi dưới.",
+    "en": "Insertion: the skin of the lower lip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.depressor_labii_inferioris.action",
+   "about": "muscle.depressor_labii_inferioris",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ hạ môi dưới",
+    "en": "depressor labii inferioris"
+   },
+   "text": {
+    "vi": "Động tác: kéo môi dưới xuống và ra ngoài.",
+    "en": "Action: pulls the lower lip down and out."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_labii_inferioris.nerve",
+   "about": "muscle.depressor_labii_inferioris",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ hạ môi dưới",
+    "en": "depressor labii inferioris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.depressor_labii_inferioris.blood",
+   "about": "muscle.depressor_labii_inferioris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hạ môi dưới",
+    "en": "depressor labii inferioris"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt (động mạch môi dưới).",
+    "en": "Blood supply: branches of the facial artery (inferior labial artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.mentalis.origin",
+   "about": "muscle.mentalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cằm",
+    "en": "mentalis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: hố răng cửa xương hàm dưới.",
+    "en": "Origin: the incisive fossa of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.alveolar_part"
+   ]
+  },
+  {
+   "id": "f.muscle.mentalis.insertion",
+   "about": "muscle.mentalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cằm",
+    "en": "mentalis"
+   },
+   "text": {
+    "vi": "Bám tận: da cằm.",
+    "en": "Insertion: the skin of the chin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.mentalis.action",
+   "about": "muscle.mentalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ cằm",
+    "en": "mentalis"
+   },
+   "text": {
+    "vi": "Động tác: nâng và đưa môi dưới ra trước, làm nhăn da cằm.",
+    "en": "Action: raises and pushes out the lower lip, wrinkling the chin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.mentalis.nerve",
+   "about": "muscle.mentalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ cằm",
+    "en": "mentalis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.mentalis.blood",
+   "about": "muscle.mentalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cằm",
+    "en": "mentalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oris.origin",
+   "about": "muscle.orbicularis_oris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ vòng miệng",
+    "en": "orbicularis oris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương hàm trên, xương hàm dưới và các cơ quanh miệng.",
+    "en": "Origin: the maxilla, the mandible and the other muscles around the mouth."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "maxilla",
+    "mandible"
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oris.insertion",
+   "about": "muscle.orbicularis_oris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ vòng miệng",
+    "en": "orbicularis oris"
+   },
+   "text": {
+    "vi": "Bám tận: da và niêm mạc môi.",
+    "en": "Insertion: the skin and mucous membrane of the lips."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.orbicularis_oris.action",
+   "about": "muscle.orbicularis_oris",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ vòng miệng",
+    "en": "orbicularis oris"
+   },
+   "text": {
+    "vi": "Động tác: khép môi và đưa môi ra trước.",
+    "en": "Action: closes and purses the lips."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oris.nerve",
+   "about": "muscle.orbicularis_oris",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ vòng miệng",
+    "en": "orbicularis oris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.orbicularis_oris.blood",
+   "about": "muscle.orbicularis_oris",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ vòng miệng",
+    "en": "orbicularis oris"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch môi trên và môi dưới (nhánh của động mạch mặt).",
+    "en": "Blood supply: the superior and inferior labial arteries (branches of the facial artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.buccinator.origin",
+   "about": "muscle.buccinator",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mút",
+    "en": "buccinator"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài mỏm huyệt răng xương hàm trên và xương hàm dưới (vùng răng hàm) và đường đan chân bướm – hàm dưới.",
+    "en": "Origin: the outer alveolar processes of the maxilla and mandible (molar region) and the pterygomandibular raphe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "maxilla.alveolar_process",
+    "mandible.alveolar_part"
+   ]
+  },
+  {
+   "id": "f.muscle.buccinator.insertion",
+   "about": "muscle.buccinator",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mút",
+    "en": "buccinator"
+   },
+   "text": {
+    "vi": "Bám tận: góc miệng, hòa vào cơ vòng miệng.",
+    "en": "Insertion: the angle of the mouth, blending with orbicularis oris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.buccinator.action",
+   "about": "muscle.buccinator",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ mút",
+    "en": "buccinator"
+   },
+   "text": {
+    "vi": "Động tác: ép má vào răng (thổi, mút, nhai).",
+    "en": "Action: presses the cheek against the teeth (blowing, sucking, chewing)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.buccinator.nerve",
+   "about": "muscle.buccinator",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ mút",
+    "en": "buccinator"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh má.",
+    "en": "Nerve supply: facial nerve (CN VII), buccal branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.buccinator.blood",
+   "about": "muscle.buccinator",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ mút",
+    "en": "buccinator"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch má (nhánh của động mạch hàm trên).",
+    "en": "Blood supply: the buccal artery (a branch of the maxillary artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporalis.origin",
+   "about": "muscle.temporalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thái dương",
+    "en": "temporalis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: hố thái dương và mạc thái dương.",
+    "en": "Origin: the temporal fossa and the temporal fascia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "temporal_fossa"
+   ]
+  },
+  {
+   "id": "f.muscle.temporalis.insertion",
+   "about": "muscle.temporalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thái dương",
+    "en": "temporalis"
+   },
+   "text": {
+    "vi": "Bám tận: mỏm vẹt và bờ trước ngành xương hàm dưới.",
+    "en": "Insertion: the coronoid process and the front border of the ramus of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.coronoid_process",
+    "mandible.ramus"
+   ]
+  },
+  {
+   "id": "f.muscle.temporalis.action",
+   "about": "muscle.temporalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thái dương",
+    "en": "temporalis"
+   },
+   "text": {
+    "vi": "Động tác: nâng hàm dưới; các thớ sau kéo hàm ra sau.",
+    "en": "Action: raises the mandible; its back fibres pull the jaw back."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporalis.nerve",
+   "about": "muscle.temporalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thái dương",
+    "en": "temporalis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh hàm dưới (V3), các nhánh thái dương sâu.",
+    "en": "Nerve supply: mandibular nerve (V3), deep temporal branches."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.temporalis.blood",
+   "about": "muscle.temporalis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thái dương",
+    "en": "temporalis"
+   },
+   "text": {
+    "vi": "Mạch máu: các động mạch thái dương sâu (nhánh của động mạch hàm trên).",
+    "en": "Blood supply: the deep temporal arteries (branches of the maxillary artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.masseter.origin",
+   "about": "muscle.masseter",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bờ dưới và mặt trong cung gò má; phần nông cả mỏm gò má xương hàm trên.",
+    "en": "Origin: the lower border and inner surface of the zygomatic arch; the superficial part also from the zygomatic process of the maxilla."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "zygomatic_arch",
+    "maxilla.zygomatic_process"
+   ]
+  },
+  {
+   "id": "f.muscle.masseter.insertion",
+   "about": "muscle.masseter",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Bám tận: mặt ngoài ngành và góc xương hàm dưới.",
+    "en": "Insertion: the outer surface of the ramus and angle of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.ramus",
+    "mandible.angle"
+   ]
+  },
+  {
+   "id": "f.muscle.masseter.action",
+   "about": "muscle.masseter",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Động tác: nâng hàm dưới, cắn chặt hai hàm răng.",
+    "en": "Action: raises the mandible, closing the teeth together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.masseter.nerve",
+   "about": "muscle.masseter",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh hàm dưới (V3), thần kinh cơ cắn.",
+    "en": "Nerve supply: mandibular nerve (V3), masseteric nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.masseter.blood",
+   "about": "muscle.masseter",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cắn",
+    "en": "masseter"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cơ cắn (nhánh của động mạch hàm trên).",
+    "en": "Blood supply: the masseteric artery (a branch of the maxillary artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_pterygoid.origin",
+   "about": "muscle.lateral_pterygoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đầu trên: mặt dưới cánh lớn xương bướm; đầu dưới: mặt ngoài mảnh ngoài mỏm chân bướm.",
+    "en": "Origin: upper head: the underside of the greater wing of the sphenoid; lower head: the outer surface of the lateral pterygoid plate."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "sphenoid_bone.greater_wing",
+    "sphenoid_bone.lateral_pterygoid_plate"
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_pterygoid.insertion",
+   "about": "muscle.lateral_pterygoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Bám tận: hố chân bướm ở cổ lồi cầu xương hàm dưới, bao và đĩa khớp thái dương – hàm dưới.",
+    "en": "Insertion: the pterygoid fovea on the neck of the mandible, and the capsule and disc of the temporomandibular joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.pterygoid_fovea",
+    "mandible.neck"
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_pterygoid.action",
+   "about": "muscle.lateral_pterygoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Động tác: kéo lồi cầu và đĩa khớp ra trước: đưa hàm ra trước, há miệng, đưa hàm sang bên.",
+    "en": "Action: pulls the condyle and disc forward: pushes the jaw forward, opens the mouth, moves the jaw sideways."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_pterygoid.nerve",
+   "about": "muscle.lateral_pterygoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh hàm dưới (V3).",
+    "en": "Nerve supply: mandibular nerve (V3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_pterygoid.blood",
+   "about": "muscle.lateral_pterygoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chân bướm ngoài",
+    "en": "lateral pterygoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "en": "Blood supply: the pterygoid branches of the maxillary artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.medial_pterygoid.origin",
+   "about": "muscle.medial_pterygoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chân bướm trong",
+    "en": "medial pterygoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trong mảnh ngoài mỏm chân bướm, mỏm tháp xương khẩu cái và củ xương hàm trên.",
+    "en": "Origin: the inner surface of the lateral pterygoid plate, the pyramidal process of the palatine bone and the maxillary tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "sphenoid_bone.lateral_pterygoid_plate",
+    "palatine_bone.pyramidal_process",
+    "maxilla.maxillary_tuberosity"
+   ]
+  },
+  {
+   "id": "f.muscle.medial_pterygoid.insertion",
+   "about": "muscle.medial_pterygoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chân bướm trong",
+    "en": "medial pterygoid"
+   },
+   "text": {
+    "vi": "Bám tận: mặt trong ngành và góc xương hàm dưới.",
+    "en": "Insertion: the inner surface of the ramus and angle of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.pterygoid_tuberosity",
+    "mandible.angle"
+   ]
+  },
+  {
+   "id": "f.muscle.medial_pterygoid.action",
+   "about": "muscle.medial_pterygoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chân bướm trong",
+    "en": "medial pterygoid"
+   },
+   "text": {
+    "vi": "Động tác: nâng hàm dưới; cùng cơ chân bướm ngoài đưa hàm ra trước và sang bên.",
+    "en": "Action: raises the mandible; with the lateral pterygoid pushes the jaw forward and sideways."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.medial_pterygoid.nerve",
+   "about": "muscle.medial_pterygoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chân bướm trong",
+    "en": "medial pterygoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh hàm dưới (V3).",
+    "en": "Nerve supply: mandibular nerve (V3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.medial_pterygoid.blood",
+   "about": "muscle.medial_pterygoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chân bướm trong",
+    "en": "medial pterygoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "en": "Blood supply: the pterygoid branches of the maxillary artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.genioglossus.origin",
+   "about": "muscle.genioglossus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cằm lưỡi",
+    "en": "genioglossus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gai cằm trên xương hàm dưới.",
+    "en": "Origin: the superior mental spine of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ],
+   "bones": [
+    "mandible.superior_mental_spine"
+   ]
+  },
+  {
+   "id": "f.muscle.genioglossus.insertion",
+   "about": "muscle.genioglossus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cằm lưỡi",
+    "en": "genioglossus"
+   },
+   "text": {
+    "vi": "Bám tận: toàn bộ mặt dưới lưỡi và thân xương móng.",
+    "en": "Insertion: the whole underside of the tongue and the body of the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body"
+   ]
+  },
+  {
+   "id": "f.muscle.genioglossus.action",
+   "about": "muscle.genioglossus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ cằm lưỡi",
+    "en": "genioglossus"
+   },
+   "text": {
+    "vi": "Động tác: thè lưỡi và hạ lưỡi.",
+    "en": "Action: pushes the tongue out and lowers it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.genioglossus.nerve",
+   "about": "muscle.genioglossus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ cằm lưỡi",
+    "en": "genioglossus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh hạ thiệt (dây XII).",
+    "en": "Nerve supply: hypoglossal nerve (CN XII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.genioglossus.blood",
+   "about": "muscle.genioglossus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cằm lưỡi",
+    "en": "genioglossus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch lưỡi.",
+    "en": "Blood supply: the lingual artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.hyoglossus.origin",
+   "about": "muscle.hyoglossus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ móng lưỡi",
+    "en": "hyoglossus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: thân và sừng lớn xương móng.",
+    "en": "Origin: the body and greater horn of the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body",
+    "hyoid_bone.greater_horn"
+   ]
+  },
+  {
+   "id": "f.muscle.hyoglossus.insertion",
+   "about": "muscle.hyoglossus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ móng lưỡi",
+    "en": "hyoglossus"
+   },
+   "text": {
+    "vi": "Bám tận: mặt bên và mặt dưới lưỡi.",
+    "en": "Insertion: the side and underside of the tongue."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.hyoglossus.action",
+   "about": "muscle.hyoglossus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ móng lưỡi",
+    "en": "hyoglossus"
+   },
+   "text": {
+    "vi": "Động tác: hạ lưỡi và kéo lưỡi ra sau.",
+    "en": "Action: lowers and pulls back the tongue."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.hyoglossus.nerve",
+   "about": "muscle.hyoglossus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ móng lưỡi",
+    "en": "hyoglossus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh hạ thiệt (dây XII).",
+    "en": "Nerve supply: hypoglossal nerve (CN XII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.hyoglossus.blood",
+   "about": "muscle.hyoglossus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ móng lưỡi",
+    "en": "hyoglossus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch lưỡi.",
+    "en": "Blood supply: the lingual artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.digastric.origin",
+   "about": "muscle.digastric",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bụng sau: khuyết chũm xương thái dương.",
+    "en": "Origin: posterior belly: the mastoid notch of the temporal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "temporal_bone.mastoid_notch"
+   ]
+  },
+  {
+   "id": "f.muscle.digastric.insertion",
+   "about": "muscle.digastric",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Bám tận: bụng trước: hố cơ hai bụng xương hàm dưới; gân trung gian dính vào thân và sừng lớn xương móng.",
+    "en": "Insertion: anterior belly: the digastric fossa of the mandible; the intermediate tendon is held to the body and greater horn of the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.digastric_fossa",
+    "hyoid_bone.body"
+   ]
+  },
+  {
+   "id": "f.muscle.digastric.action",
+   "about": "muscle.digastric",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Động tác: nâng xương móng; hạ hàm dưới (há miệng).",
+    "en": "Action: raises the hyoid; lowers the mandible (opens the mouth)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.digastric.nerve",
+   "about": "muscle.digastric",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Thần kinh: bụng trước: thần kinh hàm móng (V3); bụng sau: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: anterior belly: nerve to mylohyoid (V3); posterior belly: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.digastric.blood",
+   "about": "muscle.digastric",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Mạch máu: bụng trước: động mạch dưới cằm (nhánh của động mạch mặt); bụng sau: động mạch chẩm.",
+    "en": "Blood supply: anterior belly: the submental artery (a branch of the facial artery); posterior belly: the occipital artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stylohyoid.origin",
+   "about": "muscle.stylohyoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ trâm móng",
+    "en": "stylohyoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm trâm xương thái dương.",
+    "en": "Origin: the styloid process of the temporal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "temporal_bone.styloid_process"
+   ]
+  },
+  {
+   "id": "f.muscle.stylohyoid.insertion",
+   "about": "muscle.stylohyoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ trâm móng",
+    "en": "stylohyoid"
+   },
+   "text": {
+    "vi": "Bám tận: chỗ nối thân với sừng lớn xương móng.",
+    "en": "Insertion: the hyoid, where the body meets the greater horn."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body",
+    "hyoid_bone.greater_horn"
+   ]
+  },
+  {
+   "id": "f.muscle.stylohyoid.action",
+   "about": "muscle.stylohyoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ trâm móng",
+    "en": "stylohyoid"
+   },
+   "text": {
+    "vi": "Động tác: nâng và kéo xương móng ra sau.",
+    "en": "Action: raises the hyoid and pulls it back."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stylohyoid.nerve",
+   "about": "muscle.stylohyoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ trâm móng",
+    "en": "stylohyoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII).",
+    "en": "Nerve supply: facial nerve (CN VII)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stylohyoid.blood",
+   "about": "muscle.stylohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ trâm móng",
+    "en": "stylohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm, động mạch mặt và động mạch tai sau.",
+    "en": "Blood supply: branches of the occipital, facial and posterior auricular arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.mylohyoid.origin",
+   "about": "muscle.mylohyoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hàm móng",
+    "en": "mylohyoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường hàm móng xương hàm dưới.",
+    "en": "Origin: the mylohyoid line of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.mylohyoid_line"
+   ]
+  },
+  {
+   "id": "f.muscle.mylohyoid.insertion",
+   "about": "muscle.mylohyoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hàm móng",
+    "en": "mylohyoid"
+   },
+   "text": {
+    "vi": "Bám tận: thân xương móng và đường đan giữa.",
+    "en": "Insertion: the body of the hyoid and the midline raphe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body"
+   ]
+  },
+  {
+   "id": "f.muscle.mylohyoid.action",
+   "about": "muscle.mylohyoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ hàm móng",
+    "en": "mylohyoid"
+   },
+   "text": {
+    "vi": "Động tác: nâng sàn miệng và xương móng; hạ hàm dưới.",
+    "en": "Action: raises the floor of the mouth and the hyoid; lowers the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.mylohyoid.nerve",
+   "about": "muscle.mylohyoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ hàm móng",
+    "en": "mylohyoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh hàm móng (nhánh V3).",
+    "en": "Nerve supply: nerve to mylohyoid (from V3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.mylohyoid.blood",
+   "about": "muscle.mylohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ hàm móng",
+    "en": "mylohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: nhánh hàm móng của động mạch huyệt răng dưới và động mạch dưới cằm.",
+    "en": "Blood supply: the mylohyoid branch of the inferior alveolar artery and the submental artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.geniohyoid.origin",
+   "about": "muscle.geniohyoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cằm móng",
+    "en": "geniohyoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gai cằm dưới xương hàm dưới.",
+    "en": "Origin: the inferior mental spine of the mandible."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.inferior_mental_spine"
+   ]
+  },
+  {
+   "id": "f.muscle.geniohyoid.insertion",
+   "about": "muscle.geniohyoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cằm móng",
+    "en": "geniohyoid"
+   },
+   "text": {
+    "vi": "Bám tận: mặt trước thân xương móng.",
+    "en": "Insertion: the front of the body of the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body"
+   ]
+  },
+  {
+   "id": "f.muscle.geniohyoid.action",
+   "about": "muscle.geniohyoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ cằm móng",
+    "en": "geniohyoid"
+   },
+   "text": {
+    "vi": "Động tác: kéo xương móng ra trước và lên trên.",
+    "en": "Action: pulls the hyoid forward and up."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.geniohyoid.nerve",
+   "about": "muscle.geniohyoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ cằm móng",
+    "en": "geniohyoid"
+   },
+   "text": {
+    "vi": "Thần kinh: sợi thần kinh C1 đi theo thần kinh hạ thiệt.",
+    "en": "Nerve supply: C1 fibres carried by the hypoglossal nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.geniohyoid.blood",
+   "about": "muscle.geniohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ cằm móng",
+    "en": "geniohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch lưỡi.",
+    "en": "Blood supply: branches of the lingual artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_extraocular.members",
+   "about": "hn_extraocular",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ ngoài nhãn cầu gồm: cơ nâng mi trên, cơ thẳng trên, cơ thẳng dưới, cơ thẳng trong, cơ thẳng ngoài, cơ chéo trên, cơ chéo dưới, vòng gân chung.",
+    "en": "Extra-ocular muscles: levator palpebrae superioris, superior rectus, inferior rectus, medial rectus, lateral rectus, superior oblique, inferior oblique, common tendinous ring."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-extraocular"
+    },
+    {
+     "ref": "tyh-mat"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_epicranius.members",
+   "about": "hn_epicranius",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ trên sọ gồm: bụng trán cơ chẩm trán, bụng chẩm cơ chẩm trán, cơ thái dương đỉnh, cân trên sọ.",
+    "en": "Epicranius: frontal belly of occipitofrontalis, occipital belly of occipitofrontalis, temporoparietalis, epicranial aponeurosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalp"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_eyelid.members",
+   "about": "hn_eyelid",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ quanh ổ mắt gồm: cơ vòng mắt, cơ cau mày.",
+    "en": "Muscles around the orbit: orbicularis oculi, corrugator supercilii."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_nose.members",
+   "about": "hn_nose",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ mũi gồm: cơ mảnh khảnh, cơ mũi, cơ hạ vách mũi.",
+    "en": "Muscles of the nose: procerus, nasalis, depressor septi nasi."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_mouth.members",
+   "about": "hn_mouth",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ quanh miệng gồm: cơ nâng môi trên cánh mũi, cơ nâng môi trên, cơ gò má bé, cơ gò má lớn, cơ nâng góc miệng, cơ cười, cơ hạ góc miệng, cơ hạ môi dưới, cơ cằm, cơ vòng miệng, cơ mút.",
+    "en": "Muscles around the mouth: levator labii superioris alaeque nasi, levator labii superioris, zygomaticus minor, zygomaticus major, levator anguli oris, risorius, depressor anguli oris, depressor labii inferioris, mentalis, orbicularis oris, buccinator."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-facial-expression"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_mastication.members",
+   "about": "hn_mastication",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ nhai gồm: cơ thái dương, cơ cắn, cơ chân bướm ngoài, cơ chân bướm trong.",
+    "en": "Muscles of mastication: temporalis, masseter, lateral pterygoid, medial pterygoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-mastication"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_tongue.members",
+   "about": "hn_tongue",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ lưỡi gồm: cơ cằm lưỡi, cơ móng lưỡi.",
+    "en": "Muscles of the tongue: genioglossus, hyoglossus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-tongue"
+    },
+    {
+     "ref": "tyh-mieng-thuc-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_suprahyoid.members",
+   "about": "hn_suprahyoid",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ trên móng gồm: cơ nhị thân, cơ trâm móng, cơ hàm móng, cơ cằm móng.",
+    "en": "Suprahyoid muscles: digastric, stylohyoid, mylohyoid, geniohyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  }
+ ],
+ "muscles": []
+}

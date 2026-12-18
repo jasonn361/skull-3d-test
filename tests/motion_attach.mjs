@@ -61,8 +61,31 @@ for (const id of ids) {
         if (s < -0.003 && !restInside) { inside++; deep = Math.max(deep, -s); }
       }
     }
-    rng.value = '0'; rng.dispatchEvent(new Event('input'));
-    return { id, attached: att.length, drift_mm: +(drift * 1000).toFixed(1), detached: bad, inside, deep_mm: +(deep * 1000).toFixed(1), n: Math.ceil(pos.count / 3) };
+    // (2026-12-18) muscle into muscle: this muscle's points that end deeper than 3 mm inside a neighbouring muscle
+    // (nearest neighbour point's normal, both as drawn now) and were not inside it at rest
+    const others = [...v.parts].filter(([k, q]) => k !== id && q.def.layer === 'muscle' && q.mesh && q.mesh.visible && q.def.bbox);
+    const nb = part.def.bbox, near3 = (q) => q.def.bbox.min.every((x, i) => x < nb.max[i] + 0.02) && q.def.bbox.max.every((x, i) => x > nb.min[i] - 0.02);
+    const NB = others.filter(([k, q]) => near3(q));
+    const MH = new Map(), mkey = (x, y, z) => Math.floor(x / H) + ',' + Math.floor(y / H) + ',' + Math.floor(z / H);
+    NB.forEach(([k, q], qi) => { const P = q.mesh.geometry.getAttribute('position'), m = q.mesh.matrix.elements;
+      for (let i = 0; i < P.count; i++) { const [x, y, z] = ap(m, P.getX(i), P.getY(i), P.getZ(i)); const kk = mkey(x, y, z); (MH.get(kk) || MH.set(kk, []).get(kk)).push(qi, i, x, y, z); } });
+    const nearM = (x, y, z) => { let best = null, bd = 0.012 * 0.012; const cx = Math.floor(x / H), cy = Math.floor(y / H), cz = Math.floor(z / H);
+      for (let a = -2; a <= 2; a++) for (let c = -2; c <= 2; c++) for (let d = -2; d <= 2; d++) { const l = MH.get((cx + a) + ',' + (cy + c) + ',' + (cz + d)); if (!l) continue;
+        for (let j = 0; j < l.length; j += 5) { const dx = l[j + 2] - x, dy = l[j + 3] - y, dz = l[j + 4] - z, dd = dx * dx + dy * dy + dz * dz; if (dd < bd) { bd = dd; best = l.slice(j, j + 5); } } }
+      return best; };
+    const depth = (x, y, z) => { const h = nearM(x, y, z); if (!h) return 0; const q = NB[h[0]][1], N = q.mesh.geometry.getAttribute('normal'); if (!N) return 0;
+      const m = q.mesh.matrix.elements, nx = m[0] * N.getX(h[1]) + m[4] * N.getY(h[1]) + m[8] * N.getZ(h[1]), ny = m[1] * N.getX(h[1]) + m[5] * N.getY(h[1]) + m[9] * N.getZ(h[1]), nz = m[2] * N.getX(h[1]) + m[6] * N.getY(h[1]) + m[10] * N.getZ(h[1]);
+      return -((x - h[2]) * nx + (y - h[3]) * ny + (z - h[4]) * nz); };
+    let into = 0, intoDeep = 0; const restDeep = [];
+    for (let i = 0; i < pos.count; i += 3) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const dpt = depth(x, y, z); if (dpt > 0.003) { into++; intoDeep = Math.max(intoDeep, dpt); } }
+    rng.value = '0'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 300));
+    // the same at rest (the models already touch: only the growth counts)
+    let into0 = 0, deep0 = 0;
+    { const MH0 = MH; MH0.clear(); NB.forEach(([k, q], qi) => { const P = q.mesh.geometry.getAttribute('position'), m = q.mesh.matrix.elements;
+      for (let i = 0; i < P.count; i++) { const [x, y, z] = ap(m, P.getX(i), P.getY(i), P.getZ(i)); const kk = mkey(x, y, z); (MH0.get(kk) || MH0.set(kk, []).get(kk)).push(qi, i, x, y, z); } });
+      const W0 = part.mesh.matrix.elements; for (let i = 0; i < pos.count; i += 3) { const [x, y, z] = ap(W0, pos.getX(i), pos.getY(i), pos.getZ(i)); const dpt = depth(x, y, z); if (dpt > 0.003) { into0++; deep0 = Math.max(deep0, dpt); } } }
+    const muscleInto = Math.max(0, intoDeep - deep0);
+    return { id, attached: att.length, drift_mm: +(drift * 1000).toFixed(1), detached: bad, inside, deep_mm: +(deep * 1000).toFixed(1), into_mm: +(intoDeep * 1000).toFixed(1), into_rest_mm: +(deep0 * 1000).toFixed(1), into_pts: into - into0, n: Math.ceil(pos.count / 3) };
   }, id);
   console.log(JSON.stringify(r)); rows.push(r);
 }

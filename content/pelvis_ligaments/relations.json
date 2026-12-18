@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "pack": "pelvis_ligaments",
+ "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
+ "relations": [
+  {
+   "id": "r.l.anterior_sacroiliac.sacrum.pelvic_surface",
+   "type": "attaches_to",
+   "a": "lig.anterior_sacroiliac",
+   "b": "sacrum.pelvic_surface",
+   "depth": "core",
+   "fact": "f.l.anterior_sacroiliac.o"
+  },
+  {
+   "id": "r.l.anterior_sacroiliac.hip_bone.auricular_surface",
+   "type": "attaches_to",
+   "a": "lig.anterior_sacroiliac",
+   "b": "hip_bone.auricular_surface",
+   "depth": "core",
+   "fact": "f.l.anterior_sacroiliac.o"
+  },
+  {
+   "id": "r.l.interosseous_sacroiliac.sacrum.sacral_tuberosity",
+   "type": "attaches_to",
+   "a": "lig.interosseous_sacroiliac",
+   "b": "sacrum.sacral_tuberosity",
+   "depth": "core",
+   "fact": "f.l.interosseous_sacroiliac.o"
+  },
+  {
+   "id": "r.l.interosseous_sacroiliac.hip_bone.iliac_tuberosity",
+   "type": "attaches_to",
+   "a": "lig.interosseous_sacroiliac",
+   "b": "hip_bone.iliac_tuberosity",
+   "depth": "core",
+   "fact": "f.l.interosseous_sacroiliac.o"
+  },
+  {
+   "id": "r.l.posterior_sacroiliac.sacrum.dorsal_surface",
+   "type": "attaches_to",
+   "a": "lig.posterior_sacroiliac",
+   "b": "sacrum.dorsal_surface",
+   "depth": "core",
+   "fact": "f.l.posterior_sacroiliac.o"
+  },
+  {
+   "id": "r.l.posterior_sacroiliac.hip_bone.iliac_tuberosity",
+   "type": "attaches_to",
+   "a": "lig.posterior_sacroiliac",
+   "b": "hip_bone.iliac_tuberosity",
+   "depth": "core",
+   "fact": "f.l.posterior_sacroiliac.o"
+  },
+  {
+   "id": "r.l.posterior_sacroiliac.hip_bone.posterior_superior_iliac_spine",
+   "type": "attaches_to",
+   "a": "lig.posterior_sacroiliac",
+   "b": "hip_bone.posterior_superior_iliac_spine",
+   "depth": "core",
+   "fact": "f.l.posterior_sacroiliac.o"
+  },
+  {
+   "id": "r.l.sacrotuberous.hip_bone.ischial_tuberosity",
+   "type": "attaches_to",
+   "a": "lig.sacrotuberous",
+   "b": "hip_bone.ischial_tuberosity",
+   "depth": "core",
+   "fact": "f.l.sacrotuberous.o"
+  },
+  {
+   "id": "r.l.sacrotuberous.sacrum.dorsal_surface",
+   "type": "attaches_to",
+   "a": "lig.sacrotuberous",
+   "b": "sacrum.dorsal_surface",
+   "depth": "core",
+   "fact": "f.l.sacrotuberous.o"
+  },
+  {
+   "id": "r.l.sacrospinous.hip_bone.ischial_spine",
+   "type": "attaches_to",
+   "a": "lig.sacrospinous",
+   "b": "hip_bone.ischial_spine",
+   "depth": "core",
+   "fact": "f.l.sacrospinous.o"
+  },
+  {
+   "id": "r.l.iliolumbar.vertebra_l5.transverse_process",
+   "type": "attaches_to",
+   "a": "lig.iliolumbar",
+   "b": "vertebra_l5.transverse_process",
+   "depth": "core",
+   "fact": "f.l.iliolumbar.o"
+  },
+  {
+   "id": "r.l.iliolumbar.hip_bone.iliac_crest_inner_lip",
+   "type": "attaches_to",
+   "a": "lig.iliolumbar",
+   "b": "hip_bone.iliac_crest_inner_lip",
+   "depth": "core",
+   "fact": "f.l.iliolumbar.o"
+  },
+  {
+   "id": "r.l.obturator_membrane.hip_bone.obturator_foramen",
+   "type": "attaches_to",
+   "a": "lig.obturator_membrane",
+   "b": "hip_bone.obturator_foramen",
+   "depth": "core",
+   "fact": "f.l.obturator_membrane.o"
+  },
+  {
+   "id": "r.l.interpubic_disc.hip_bone.symphysial_surface",
+   "type": "attaches_to",
+   "a": "lig.interpubic_disc",
+   "b": "hip_bone.symphysial_surface",
+   "depth": "core",
+   "fact": "f.l.interpubic_disc.o"
+  },
+  {
+   "id": "r.l.superior_pubic.hip_bone.pubic_tubercle",
+   "type": "attaches_to",
+   "a": "lig.superior_pubic",
+   "b": "hip_bone.pubic_tubercle",
+   "depth": "core",
+   "fact": "f.l.superior_pubic.o"
+  },
+  {
+   "id": "r.l.inferior_pubic.hip_bone.inferior_pubic_ramus",
+   "type": "attaches_to",
+   "a": "lig.inferior_pubic",
+   "b": "hip_bone.inferior_pubic_ramus",
+   "depth": "core",
+   "fact": "f.l.inferior_pubic.o"
+  },
+  {
+   "id": "r.l.sacrococcygeal.sacrum.apex",
+   "type": "attaches_to",
+   "a": "lig.sacrococcygeal",
+   "b": "sacrum.apex",
+   "depth": "core",
+   "fact": "f.l.sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.sacrococcygeal.coccyx.base",
+   "type": "attaches_to",
+   "a": "lig.sacrococcygeal",
+   "b": "coccyx.base",
+   "depth": "core",
+   "fact": "f.l.sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.intercornual.sacrum.sacral_cornu",
+   "type": "attaches_to",
+   "a": "lig.intercornual",
+   "b": "sacrum.sacral_cornu",
+   "depth": "core",
+   "fact": "f.l.intercornual.o"
+  },
+  {
+   "id": "r.l.intercornual.coccyx.coccygeal_cornu",
+   "type": "attaches_to",
+   "a": "lig.intercornual",
+   "b": "coccyx.coccygeal_cornu",
+   "depth": "core",
+   "fact": "f.l.intercornual.o"
+  }
+ ],
+ "notes": []
+}

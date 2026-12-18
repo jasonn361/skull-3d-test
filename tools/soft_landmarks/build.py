@@ -95,7 +95,8 @@ def meshes(rid, lv):
     return MESH[key]
 
 
-BONE_REGIONS = [k for k, r in REG.items() if r.get('status') == 'ready' and set(r.get('layers', [])) & {'bone'}
+BONE_REGIONS = [k for k, r in REG.items() if (r.get('status') == 'ready' and set(r.get('layers', [])) & {'bone'}
+                or r.get('status') == 'member' and 'cartilage' in r.get('layers', []))   # (the larynx cartilages paint like bones)
                 and k not in ('bone_tissue',) and not r.get('members')]
 
 
@@ -153,6 +154,8 @@ def resolve(b, side, depth=0):
     if depth > 4:
         return []
     cid, mark = (b.split('.', 1)[0], b) if '.' in b and b not in PARTS_OF else (b, None)   # (cartilage.costal_2: a part id with a dot)
+    if mark:   # a part id with a dot and a landmark after it (larynx.thyroid_cartilage.superior_horn)
+        cid = next((b[:i] for i in [j for j, ch in enumerate(b) if ch == '.'][::-1] if b[:i] in PARTS_OF), cid)
     if cid in PARTS_OF:
         ids = PARTS_OF[cid]
         pick = [p for p in ids if p.endswith('_' + side)] or [p for p in ids if not p.endswith(('_r', '_l'))] or sorted(ids)
@@ -422,7 +425,10 @@ def build(rid, work):
                 mv = meshes(rid, 'full')[part]['v']
                 if not ((mv >= lo) & (mv <= hi)).all(axis=1).any():
                     continue
-                f, gap = paint(rid, part, [(bone, None)], others)
+                targets = [(bone, None)]
+                if not part.endswith(('_r', '_l')) and bone.endswith('_r') and bone[:-2] + '_l' in PARTS_OF.get(content_id(bone), ()):
+                    targets.append((bone[:-2] + '_l', None))   # (a midline ligament between a pair of bones, the pubic symphysis: both sides)
+                f, gap = paint(rid, part, targets, others)
                 if f is None or gap > 0.003:
                     continue
                 bc = C.get(content_id(bone)) or {}

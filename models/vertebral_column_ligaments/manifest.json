@@ -1,0 +1,2041 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "vertebral_column_ligaments",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.051719,
+   0.929119,
+   -0.102044
+  ],
+  "max": [
+   0.051719,
+   1.587285,
+   0.035231
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/vertebral_column_ligaments/ligaments_low.glb",
+   "triangles": 8328,
+   "vertices": 4271,
+   "bytes": 381528,
+   "bbox": {
+    "min": [
+     -0.051715,
+     0.929099,
+     -0.102109
+    ],
+    "max": [
+     0.051707,
+     1.587285,
+     0.03521
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
+   "triangles": 20232,
+   "vertices": 10223,
+   "bytes": 810440,
+   "bbox": {
+    "min": [
+     -0.051795,
+     0.929196,
+     -0.102044
+    ],
+    "max": [
+     0.051608,
+     1.587285,
+     0.03521
+    ]
+   }
+  },
+  "full": {
+   "file": "models/vertebral_column_ligaments/ligaments_full.glb",
+   "triangles": 40037,
+   "vertices": 20126,
+   "bytes": 1523760,
+   "bbox": {
+    "min": [
+     -0.051719,
+     0.929119,
+     -0.102044
+    ],
+    "max": [
+     0.051719,
+     1.587285,
+     0.035231
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ligament": {
+   "en": "Ligaments",
+   "vi": "Dây chằng"
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.anterior_atlanto_occipital",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Anterior atlanto-occipital membrane",
+   "vi": "Màng đội – chẩm trước",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior atlanto-occipital membrane (built)",
+   "triangles": {
+    "low": 60,
+    "medium": 158,
+    "full": 338
+   },
+   "bbox": {
+    "min": [
+     -0.011261,
+     1.546264,
+     -0.007816
+    ],
+    "max": [
+     0.011261,
+     1.56088,
+     -3e-06
+    ]
+   },
+   "center": [
+    0,
+    1.553572,
+    -0.00391
+   ]
+  },
+  {
+   "id": "lig.posterior_atlanto_occipital",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Posterior atlanto-occipital membrane",
+   "vi": "Màng đội – chẩm sau",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior atlanto-occipital membrane (built)",
+   "triangles": {
+    "low": 98,
+    "medium": 276,
+    "full": 436
+   },
+   "bbox": {
+    "min": [
+     -0.017566,
+     1.542578,
+     -0.048215
+    ],
+    "max": [
+     0.017566,
+     1.557114,
+     -0.027285
+    ]
+   },
+   "center": [
+    0,
+    1.549846,
+    -0.03775
+   ]
+  },
+  {
+   "id": "lig.transverse_atlas",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Transverse ligament of the atlas",
+   "vi": "Dây chằng ngang đốt đội",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Transverse ligament of atlas (built)",
+   "triangles": {
+    "low": 60,
+    "medium": 130,
+    "full": 276
+   },
+   "bbox": {
+    "min": [
+     -0.010474,
+     1.539114,
+     -0.017532
+    ],
+    "max": [
+     0.010474,
+     1.547021,
+     -0.009277
+    ]
+   },
+   "center": [
+    0,
+    1.543068,
+    -0.013405
+   ]
+  },
+  {
+   "id": "lig.alar_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Alar ligament",
+   "vi": "Dây chằng cánh",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Alar ligament (built).l",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     0.003083,
+     1.545509,
+     -0.013362
+    ],
+    "max": [
+     0.013644,
+     1.554782,
+     -0.007406
+    ]
+   },
+   "center": [
+    0.008364,
+    1.550146,
+    -0.010384
+   ]
+  },
+  {
+   "id": "lig.alar_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Alar ligament",
+   "vi": "Dây chằng cánh",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Alar ligament (built).r",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.013641,
+     1.545507,
+     -0.013362
+    ],
+    "max": [
+     -0.003054,
+     1.554782,
+     -0.007407
+    ]
+   },
+   "center": [
+    -0.008348,
+    1.550145,
+    -0.010385
+   ]
+  },
+  {
+   "id": "lig.apical_dens",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Apical ligament of the dens",
+   "vi": "Dây chằng đỉnh răng",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Apical ligament of dens (built)",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.0013,
+     1.550833,
+     -0.010448
+    ],
+    "max": [
+     0.001316,
+     1.562143,
+     -0.007909
+    ]
+   },
+   "center": [
+    8e-06,
+    1.556488,
+    -0.009178
+   ]
+  },
+  {
+   "id": "lig.tectorial",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Tectorial membrane",
+   "vi": "Màng mái",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Tectorial membrane (built)",
+   "triangles": {
+    "low": 130,
+    "medium": 366,
+    "full": 780
+   },
+   "bbox": {
+    "min": [
+     -0.013209,
+     1.521857,
+     -0.019101
+    ],
+    "max": [
+     0.013209,
+     1.577339,
+     -0.002745
+    ]
+   },
+   "center": [
+    0,
+    1.549598,
+    -0.010923
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c2_c3",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc C2–C3",
+   "vi": "Đĩa gian đốt sống C2–C3",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc C2-C3, Nucleus pulposus C2-C3",
+   "triangles": {
+    "low": 80,
+    "medium": 204,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     -0.011986,
+     1.514171,
+     -0.017616
+    ],
+    "max": [
+     0.011986,
+     1.522262,
+     2e-06
+    ]
+   },
+   "center": [
+    0,
+    1.518216,
+    -0.008807
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c3_c4",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc C3–C4",
+   "vi": "Đĩa gian đốt sống C3–C4",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc C3-C4, Nucleus pulposus C3-C4",
+   "triangles": {
+    "low": 80,
+    "medium": 198,
+    "full": 422
+   },
+   "bbox": {
+    "min": [
+     -0.012145,
+     1.498573,
+     -0.015891
+    ],
+    "max": [
+     0.012145,
+     1.507238,
+     -3.7e-05
+    ]
+   },
+   "center": [
+    0,
+    1.502905,
+    -0.007964
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c4_c5",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc C4–C5",
+   "vi": "Đĩa gian đốt sống C4–C5",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc C4-C5, Nucleus pulposus C4-C5",
+   "triangles": {
+    "low": 80,
+    "medium": 220,
+    "full": 470
+   },
+   "bbox": {
+    "min": [
+     -0.013649,
+     1.480364,
+     -0.016033
+    ],
+    "max": [
+     0.013649,
+     1.492025,
+     -0.001055
+    ]
+   },
+   "center": [
+    0,
+    1.486195,
+    -0.008544
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c5_c6",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc C5–C6",
+   "vi": "Đĩa gian đốt sống C5–C6",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc C5-C6, Nucleus pulposus C5-C6",
+   "triangles": {
+    "low": 84,
+    "medium": 238,
+    "full": 508
+   },
+   "bbox": {
+    "min": [
+     -0.01563,
+     1.464475,
+     -0.017881
+    ],
+    "max": [
+     0.01563,
+     1.476302,
+     -0.003032
+    ]
+   },
+   "center": [
+    0,
+    1.470389,
+    -0.010457
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c6_c7",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc C6–C7",
+   "vi": "Đĩa gian đốt sống C6–C7",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc C6-C7, Nucleus pulposus C6-C7",
+   "triangles": {
+    "low": 82,
+    "medium": 228,
+    "full": 488
+   },
+   "bbox": {
+    "min": [
+     -0.015235,
+     1.450146,
+     -0.022622
+    ],
+    "max": [
+     0.015235,
+     1.461444,
+     -0.006117
+    ]
+   },
+   "center": [
+    0,
+    1.455795,
+    -0.01437
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c7_t1",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc C7–T1",
+   "vi": "Đĩa gian đốt sống C7–T1",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc C7-T1, Nucleus pulposus C7-T1",
+   "triangles": {
+    "low": 94,
+    "medium": 264,
+    "full": 560
+   },
+   "bbox": {
+    "min": [
+     -0.016965,
+     1.436128,
+     -0.028244
+    ],
+    "max": [
+     0.016965,
+     1.448341,
+     -0.010555
+    ]
+   },
+   "center": [
+    0,
+    1.442234,
+    -0.0194
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t1_t2",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T1–T2",
+   "vi": "Đĩa gian đốt sống T1–T2",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T1-T2, Nucleus pulposus T1-T2",
+   "triangles": {
+    "low": 98,
+    "medium": 274,
+    "full": 582
+   },
+   "bbox": {
+    "min": [
+     -0.016761,
+     1.419407,
+     -0.035843
+    ],
+    "max": [
+     0.016761,
+     1.430291,
+     -0.015741
+    ]
+   },
+   "center": [
+    0,
+    1.424849,
+    -0.025792
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t2_t3",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T2–T3",
+   "vi": "Đĩa gian đốt sống T2–T3",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T2-T3, Nucleus pulposus T2-T3",
+   "triangles": {
+    "low": 108,
+    "medium": 304,
+    "full": 650
+   },
+   "bbox": {
+    "min": [
+     -0.017224,
+     1.398128,
+     -0.044032
+    ],
+    "max": [
+     0.017224,
+     1.411451,
+     -0.021427
+    ]
+   },
+   "center": [
+    0,
+    1.40479,
+    -0.032729
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t3_t4",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T3–T4",
+   "vi": "Đĩa gian đốt sống T3–T4",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T3-T4, Nucleus pulposus T3-T4",
+   "triangles": {
+    "low": 106,
+    "medium": 300,
+    "full": 642
+   },
+   "bbox": {
+    "min": [
+     -0.016641,
+     1.377554,
+     -0.0541
+    ],
+    "max": [
+     0.016641,
+     1.390163,
+     -0.027971
+    ]
+   },
+   "center": [
+    0,
+    1.383859,
+    -0.041036
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t4_t5",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T4–T5",
+   "vi": "Đĩa gian đốt sống T4–T5",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T4-T5, Nucleus pulposus T4-T5",
+   "triangles": {
+    "low": 122,
+    "medium": 346,
+    "full": 736
+   },
+   "bbox": {
+    "min": [
+     -0.016059,
+     1.354451,
+     -0.062342
+    ],
+    "max": [
+     0.016059,
+     1.367711,
+     -0.032583
+    ]
+   },
+   "center": [
+    0,
+    1.361081,
+    -0.047463
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t5_t6",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T5–T6",
+   "vi": "Đĩa gian đốt sống T5–T6",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T5-T6, Nucleus pulposus T5-T6",
+   "triangles": {
+    "low": 128,
+    "medium": 362,
+    "full": 772
+   },
+   "bbox": {
+    "min": [
+     -0.015988,
+     1.330132,
+     -0.065524
+    ],
+    "max": [
+     0.015988,
+     1.340816,
+     -0.034087
+    ]
+   },
+   "center": [
+    0,
+    1.335474,
+    -0.049805
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t6_t7",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T6–T7",
+   "vi": "Đĩa gian đốt sống T6–T7",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T6-T7, Nucleus pulposus T6-T7",
+   "triangles": {
+    "low": 142,
+    "medium": 400,
+    "full": 854
+   },
+   "bbox": {
+    "min": [
+     -0.016927,
+     1.303789,
+     -0.068474
+    ],
+    "max": [
+     0.016927,
+     1.31325,
+     -0.033343
+    ]
+   },
+   "center": [
+    0,
+    1.308519,
+    -0.050909
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t7_t8",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T7–T8",
+   "vi": "Đĩa gian đốt sống T7–T8",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T7-T8, Nucleus pulposus T7-T8",
+   "triangles": {
+    "low": 154,
+    "medium": 434,
+    "full": 922
+   },
+   "bbox": {
+    "min": [
+     -0.017912,
+     1.273979,
+     -0.066622
+    ],
+    "max": [
+     0.017912,
+     1.286938,
+     -0.02988
+    ]
+   },
+   "center": [
+    0,
+    1.280459,
+    -0.048251
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t8_t9",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T8–T9",
+   "vi": "Đĩa gian đốt sống T8–T9",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T8-T9, Nucleus pulposus T8-T9",
+   "triangles": {
+    "low": 154,
+    "medium": 436,
+    "full": 926
+   },
+   "bbox": {
+    "min": [
+     -0.019092,
+     1.246858,
+     -0.061566
+    ],
+    "max": [
+     0.019092,
+     1.260122,
+     -0.026151
+    ]
+   },
+   "center": [
+    0,
+    1.25349,
+    -0.043859
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t9_t10",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T9–T10",
+   "vi": "Đĩa gian đốt sống T9–T10",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T9-T10, Nucleus pulposus T9-T10",
+   "triangles": {
+    "low": 152,
+    "medium": 426,
+    "full": 906
+   },
+   "bbox": {
+    "min": [
+     -0.0185,
+     1.217209,
+     -0.055288
+    ],
+    "max": [
+     0.0185,
+     1.231992,
+     -0.020687
+    ]
+   },
+   "center": [
+    0,
+    1.2246,
+    -0.037987
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t10_t11",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T10–T11",
+   "vi": "Đĩa gian đốt sống T10–T11",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T10-T11, Nucleus pulposus T10-T11",
+   "triangles": {
+    "low": 164,
+    "medium": 462,
+    "full": 986
+   },
+   "bbox": {
+    "min": [
+     -0.020291,
+     1.188079,
+     -0.04873
+    ],
+    "max": [
+     0.020291,
+     1.204052,
+     -0.012009
+    ]
+   },
+   "center": [
+    0,
+    1.196065,
+    -0.030369
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t11_t12",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T11–T12",
+   "vi": "Đĩa gian đốt sống T11–T12",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T11-T12, Nucleus pulposus T11-T12",
+   "triangles": {
+    "low": 176,
+    "medium": 494,
+    "full": 1052
+   },
+   "bbox": {
+    "min": [
+     -0.021103,
+     1.156203,
+     -0.041838
+    ],
+    "max": [
+     0.021103,
+     1.17407,
+     -0.001493
+    ]
+   },
+   "center": [
+    0,
+    1.165137,
+    -0.021666
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t12_l1",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc T12–L1",
+   "vi": "Đĩa gian đốt sống T12–L1",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc T12-L1, Nucleus pulposus T12-L1",
+   "triangles": {
+    "low": 178,
+    "medium": 500,
+    "full": 1066
+   },
+   "bbox": {
+    "min": [
+     -0.022211,
+     1.123368,
+     -0.032727
+    ],
+    "max": [
+     0.022211,
+     1.141527,
+     0.006988
+    ]
+   },
+   "center": [
+    0,
+    1.132447,
+    -0.012869
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l1_l2",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc L1–L2",
+   "vi": "Đĩa gian đốt sống L1–L2",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc L1-L2, Nucleus pulposus L1-L2",
+   "triangles": {
+    "low": 175,
+    "medium": 491,
+    "full": 1048
+   },
+   "bbox": {
+    "min": [
+     -0.021557,
+     1.092784,
+     -0.023876
+    ],
+    "max": [
+     0.021557,
+     1.108103,
+     0.0143
+    ]
+   },
+   "center": [
+    0,
+    1.100443,
+    -0.004788
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l2_l3",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc L2–L3",
+   "vi": "Đĩa gian đốt sống L2–L3",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc L2-L3, Nucleus pulposus L2-L3",
+   "triangles": {
+    "low": 174,
+    "medium": 492,
+    "full": 1046
+   },
+   "bbox": {
+    "min": [
+     -0.022906,
+     1.061297,
+     -0.019754
+    ],
+    "max": [
+     0.022906,
+     1.071548,
+     0.018511
+    ]
+   },
+   "center": [
+    0,
+    1.066423,
+    -0.000621
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l3_l4",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc L3–L4",
+   "vi": "Đĩa gian đốt sống L3–L4",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc L3-L4, Nucleus pulposus L3-L4",
+   "triangles": {
+    "low": 180,
+    "medium": 506,
+    "full": 1078
+   },
+   "bbox": {
+    "min": [
+     -0.023076,
+     1.023766,
+     -0.018993
+    ],
+    "max": [
+     0.023076,
+     1.036392,
+     0.018592
+    ]
+   },
+   "center": [
+    0,
+    1.030079,
+    -0.0002
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l4_l5",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc L4–L5",
+   "vi": "Đĩa gian đốt sống L4–L5",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc L4-L5, Nucleus pulposus L4-L5",
+   "triangles": {
+    "low": 196,
+    "medium": 548,
+    "full": 1166
+   },
+   "bbox": {
+    "min": [
+     -0.025352,
+     0.986535,
+     -0.024512
+    ],
+    "max": [
+     0.025352,
+     1.006148,
+     0.014167
+    ]
+   },
+   "center": [
+    0,
+    0.996342,
+    -0.005172
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l5_s1",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Intervertebral disc L5–S1",
+   "vi": "Đĩa gian đốt sống L5–S1",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intervertebral disc L5-S1, Nucleus pulposus L5-S1",
+   "triangles": {
+    "low": 210,
+    "medium": 594,
+    "full": 1262
+   },
+   "bbox": {
+    "min": [
+     -0.025348,
+     0.947114,
+     -0.035446
+    ],
+    "max": [
+     0.025348,
+     0.976358,
+     0.005019
+    ]
+   },
+   "center": [
+    0,
+    0.961736,
+    -0.015214
+   ]
+  },
+  {
+   "id": "lig.anterior_longitudinal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Anterior longitudinal ligament",
+   "vi": "Dây chằng dọc trước",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior longitudinal ligament",
+   "triangles": {
+    "low": 770,
+    "medium": 2158,
+    "full": 4590
+   },
+   "bbox": {
+    "min": [
+     -0.019536,
+     0.929119,
+     -0.045091
+    ],
+    "max": [
+     0.019536,
+     1.5406,
+     0.020086
+    ]
+   },
+   "center": [
+    0,
+    1.23486,
+    -0.012503
+   ]
+  },
+  {
+   "id": "lig.posterior_longitudinal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Posterior longitudinal ligament",
+   "vi": "Dây chằng dọc sau",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior longitudinal ligament",
+   "triangles": {
+    "low": 512,
+    "medium": 1436,
+    "full": 3056
+   },
+   "bbox": {
+    "min": [
+     -0.013799,
+     0.958289,
+     -0.068708
+    ],
+    "max": [
+     0.013812,
+     1.52809,
+     -0.014693
+    ]
+   },
+   "center": [
+    7e-06,
+    1.243189,
+    -0.041701
+   ]
+  },
+  {
+   "id": "lig.ligamenta_flava",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Ligamenta flava",
+   "vi": "Dây chằng vàng",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Ligamenta flava",
+   "triangles": {
+    "low": 514,
+    "medium": 1440,
+    "full": 3064
+   },
+   "bbox": {
+    "min": [
+     -0.013309,
+     0.979899,
+     -0.082097
+    ],
+    "max": [
+     0.012827,
+     1.537667,
+     -0.02414
+    ]
+   },
+   "center": [
+    -0.000241,
+    1.258783,
+    -0.053118
+   ]
+  },
+  {
+   "id": "lig.interspinous",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Interspinous ligaments",
+   "vi": "Dây chằng gian gai",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interspinous ligaments",
+   "triangles": {
+    "low": 552,
+    "medium": 584,
+    "full": 584
+   },
+   "bbox": {
+    "min": [
+     -0.00025,
+     0.957159,
+     -0.100992
+    ],
+    "max": [
+     0.000252,
+     1.538351,
+     -0.032478
+    ]
+   },
+   "center": [
+    1e-06,
+    1.247755,
+    -0.066735
+   ]
+  },
+  {
+   "id": "lig.supraspinous",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Supraspinous ligament",
+   "vi": "Dây chằng trên gai",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Supraspinous ligament",
+   "triangles": {
+    "low": 244,
+    "medium": 686,
+    "full": 872
+   },
+   "bbox": {
+    "min": [
+     -0.003858,
+     1.00495,
+     -0.102044
+    ],
+    "max": [
+     0.003858,
+     1.450591,
+     -0.065377
+    ]
+   },
+   "center": [
+    0,
+    1.227771,
+    -0.08371
+   ]
+  },
+  {
+   "id": "lig.nuchal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Nuchal ligament",
+   "vi": "Dây chằng gáy",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Nuchal ligament",
+   "triangles": {
+    "low": 148,
+    "medium": 414,
+    "full": 648
+   },
+   "bbox": {
+    "min": [
+     -0.00025,
+     1.448767,
+     -0.095829
+    ],
+    "max": [
+     0.00025,
+     1.587285,
+     -0.045017
+    ]
+   },
+   "center": [
+    0,
+    1.518026,
+    -0.070423
+   ]
+  },
+  {
+   "id": "lig.intertransverse_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Intertransverse ligaments",
+   "vi": "Dây chằng gian ngang",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intertransverse ligaments.l",
+   "triangles": {
+    "low": 154,
+    "medium": 432,
+    "full": 920
+   },
+   "bbox": {
+    "min": [
+     0.017388,
+     0.974015,
+     -0.087052
+    ],
+    "max": [
+     0.051719,
+     1.538999,
+     -0.010045
+    ]
+   },
+   "center": [
+    0.034553,
+    1.256507,
+    -0.048548
+   ]
+  },
+  {
+   "id": "lig.intertransverse_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Intertransverse ligaments",
+   "vi": "Dây chằng gian ngang",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intertransverse ligaments.r",
+   "triangles": {
+    "low": 154,
+    "medium": 432,
+    "full": 920
+   },
+   "bbox": {
+    "min": [
+     -0.051719,
+     0.974015,
+     -0.08705
+    ],
+    "max": [
+     -0.017357,
+     1.538999,
+     -0.010045
+    ]
+   },
+   "center": [
+    -0.034538,
+    1.256507,
+    -0.048547
+   ]
+  },
+  {
+   "id": "lig.cricothyroid_capsule_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Capsule of the cricothyroid joint",
+   "vi": "Bao khớp nhẫn giáp",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Cricothyroid joint capsule (built).l",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     0.009574,
+     1.463942,
+     0.006679
+    ],
+    "max": [
+     0.012501,
+     1.470243,
+     0.012743
+    ]
+   },
+   "center": [
+    0.011038,
+    1.467092,
+    0.009711
+   ]
+  },
+  {
+   "id": "lig.cricothyroid_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Capsule of the cricothyroid joint",
+   "vi": "Bao khớp nhẫn giáp",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Cricothyroid joint capsule (built).r",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.012501,
+     1.463942,
+     0.006679
+    ],
+    "max": [
+     -0.009574,
+     1.470243,
+     0.012743
+    ]
+   },
+   "center": [
+    -0.011038,
+    1.467092,
+    0.009711
+   ]
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Capsule of the cricoarytenoid joint",
+   "vi": "Bao khớp nhẫn phễu",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Crico-arytenoid joint capsule (built).l",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     0.001775,
+     1.471986,
+     0.003218
+    ],
+    "max": [
+     0.008218,
+     1.475735,
+     0.008383
+    ]
+   },
+   "center": [
+    0.004997,
+    1.473861,
+    0.0058
+   ]
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Capsule of the cricoarytenoid joint",
+   "vi": "Bao khớp nhẫn phễu",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Crico-arytenoid joint capsule (built).r",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.008257,
+     1.471986,
+     0.003225
+    ],
+    "max": [
+     -0.001775,
+     1.475735,
+     0.008383
+    ]
+   },
+   "center": [
+    -0.005016,
+    1.473861,
+    0.005804
+   ]
+  },
+  {
+   "id": "lig.thyrohyoid_membrane",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Thyrohyoid membrane",
+   "vi": "Màng giáp móng",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Quadrangular membrane.r, Quadrangular membrane.l",
+   "triangles": {
+    "low": 104,
+    "medium": 294,
+    "full": 626
+   },
+   "bbox": {
+    "min": [
+     -0.021132,
+     1.485658,
+     0.002974
+    ],
+    "max": [
+     0.021132,
+     1.507225,
+     0.031357
+    ]
+   },
+   "center": [
+    0,
+    1.496442,
+    0.017165
+   ]
+  },
+  {
+   "id": "lig.quadrangular_membrane_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Quadrangular membrane",
+   "vi": "Màng tứ giác",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Quadrangular membrane (built).l",
+   "triangles": {
+    "low": 58,
+    "medium": 156,
+    "full": 332
+   },
+   "bbox": {
+    "min": [
+     0.002688,
+     1.476208,
+     0.004217
+    ],
+    "max": [
+     0.007813,
+     1.494271,
+     0.029757
+    ]
+   },
+   "center": [
+    0.00525,
+    1.485239,
+    0.016987
+   ]
+  },
+  {
+   "id": "lig.quadrangular_membrane_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Quadrangular membrane",
+   "vi": "Màng tứ giác",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Quadrangular membrane (built).r",
+   "triangles": {
+    "low": 58,
+    "medium": 156,
+    "full": 332
+   },
+   "bbox": {
+    "min": [
+     -0.007813,
+     1.476208,
+     0.004217
+    ],
+    "max": [
+     -0.002688,
+     1.494271,
+     0.029757
+    ]
+   },
+   "center": [
+    -0.00525,
+    1.485239,
+    0.016987
+   ]
+  },
+  {
+   "id": "lig.conus_elasticus",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Conus elasticus",
+   "vi": "Nón đàn hồi",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Cricopharyngeal ligament.r, Cricopharyngeal ligament.l",
+   "triangles": {
+    "low": 452,
+    "medium": 452,
+    "full": 452
+   },
+   "bbox": {
+    "min": [
+     -0.009453,
+     1.461573,
+     0.010466
+    ],
+    "max": [
+     0.009453,
+     1.473112,
+     0.022446
+    ]
+   },
+   "center": [
+    0,
+    1.467342,
+    0.016456
+   ]
+  },
+  {
+   "id": "lig.median_thyrohyoid",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Median thyrohyoid ligament",
+   "vi": "Dây chằng giáp móng giữa",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Median thyrohyoid ligament",
+   "triangles": {
+    "low": 81,
+    "medium": 139,
+    "full": 295
+   },
+   "bbox": {
+    "min": [
+     -0.009185,
+     1.475582,
+     0.027729
+    ],
+    "max": [
+     0.009185,
+     1.493247,
+     0.035231
+    ]
+   },
+   "center": [
+    0,
+    1.484415,
+    0.03148
+   ]
+  },
+  {
+   "id": "lig.lateral_thyrohyoid_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Lateral thyrohyoid ligament",
+   "vi": "Dây chằng giáp móng bên",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral thyrohyoid ligament (built).l",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     0.018244,
+     1.498605,
+     0.000863
+    ],
+    "max": [
+     0.021574,
+     1.507814,
+     0.004095
+    ]
+   },
+   "center": [
+    0.019909,
+    1.50321,
+    0.002479
+   ]
+  },
+  {
+   "id": "lig.lateral_thyrohyoid_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Lateral thyrohyoid ligament",
+   "vi": "Dây chằng giáp móng bên",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral thyrohyoid ligament (built).r",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.021574,
+     1.498605,
+     0.000863
+    ],
+    "max": [
+     -0.018244,
+     1.507814,
+     0.004095
+    ]
+   },
+   "center": [
+    -0.019909,
+    1.50321,
+    0.002479
+   ]
+  },
+  {
+   "id": "lig.median_cricothyroid",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Median cricothyroid ligament",
+   "vi": "Dây chằng nhẫn giáp",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Median cricothyroid ligament",
+   "triangles": {
+    "low": 102,
+    "medium": 170,
+    "full": 272
+   },
+   "bbox": {
+    "min": [
+     -0.002624,
+     1.461295,
+     0.018937
+    ],
+    "max": [
+     0.002624,
+     1.474222,
+     0.026754
+    ]
+   },
+   "center": [
+    0,
+    1.467758,
+    0.022845
+   ]
+  },
+  {
+   "id": "lig.vestibular_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Vestibular ligament",
+   "vi": "Dây chằng tiền đình",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Vestibular ligament (built).l",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     0.001968,
+     1.475625,
+     0.007775
+    ],
+    "max": [
+     0.006296,
+     1.478672,
+     0.029974
+    ]
+   },
+   "center": [
+    0.004132,
+    1.477148,
+    0.018875
+   ]
+  },
+  {
+   "id": "lig.vestibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Vestibular ligament",
+   "vi": "Dây chằng tiền đình",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Vestibular ligament (built).r",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.006296,
+     1.475625,
+     0.007779
+    ],
+    "max": [
+     -0.001968,
+     1.478672,
+     0.029974
+    ]
+   },
+   "center": [
+    -0.004132,
+    1.477148,
+    0.018877
+   ]
+  },
+  {
+   "id": "lig.vocal_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Vocal ligament",
+   "vi": "Dây chằng thanh âm",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Vocal ligament (built).l",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -2.4e-05,
+     1.472552,
+     0.010835
+    ],
+    "max": [
+     0.003959,
+     1.47594,
+     0.030278
+    ]
+   },
+   "center": [
+    0.001968,
+    1.474246,
+    0.020556
+   ]
+  },
+  {
+   "id": "lig.vocal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Vocal ligament",
+   "vi": "Dây chằng thanh âm",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Vocal ligament (built).r",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.003959,
+     1.472552,
+     0.010835
+    ],
+    "max": [
+     2.4e-05,
+     1.47594,
+     0.030278
+    ]
+   },
+   "center": [
+    -0.001968,
+    1.474246,
+    0.020556
+   ]
+  },
+  {
+   "id": "lig.thyroepiglottic",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Thyroepiglottic ligament",
+   "vi": "Dây chằng giáp nắp",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Thyro-epiglottic ligament (built)",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 136
+   },
+   "bbox": {
+    "min": [
+     -0.002244,
+     1.480087,
+     0.026177
+    ],
+    "max": [
+     0.0022,
+     1.481328,
+     0.029417
+    ]
+   },
+   "center": [
+    -2.2e-05,
+    1.480708,
+    0.027797
+   ]
+  },
+  {
+   "id": "lig.hyoepiglottic",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Hyoepiglottic ligament",
+   "vi": "Dây chằng móng nắp",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Hyo-epiglottic ligament (built)",
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 168
+   },
+   "bbox": {
+    "min": [
+     -0.00547,
+     1.495366,
+     0.023785
+    ],
+    "max": [
+     0.00547,
+     1.501456,
+     0.033666
+    ]
+   },
+   "center": [
+    0,
+    1.498411,
+    0.028725
+   ]
+  },
+  {
+   "id": "lig.cricotracheal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Cricotracheal ligament",
+   "vi": "Dây chằng nhẫn khí quản",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Cricotracheal ligament (built)",
+   "triangles": {
+    "low": 60,
+    "medium": 132,
+    "full": 284
+   },
+   "bbox": {
+    "min": [
+     -0.012345,
+     1.455284,
+     0.001201
+    ],
+    "max": [
+     0.012317,
+     1.461879,
+     0.019988
+    ]
+   },
+   "center": [
+    -1.4e-05,
+    1.458581,
+    0.010595
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/vertebral_column_ligaments/landmarks.json",
+  "count": 264
+ }
+}

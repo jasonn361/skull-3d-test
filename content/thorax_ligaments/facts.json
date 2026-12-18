@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.l.radiate_head_of_rib.o",
+   "about": "lig.radiate_head_of_rib",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng tia đầu sườn",
+    "en": "radiate ligament of the head of the rib"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng tia tỏa ra từ mặt trước đầu xương sườn tới thân hai đốt sống mà đầu sườn tiếp khớp và đĩa gian đốt sống giữa chúng.",
+    "en": "Attachments: The radiate ligament fans out from the front of the head of the rib to the bodies of the two vertebrae it meets and the disc between them."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-spine"
+    },
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "wp-radiate-ligament-of-head-of-rib"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.radiate_head_of_rib.a",
+   "about": "lig.radiate_head_of_rib",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng tia đầu sườn",
+    "en": "radiate ligament of the head of the rib"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng giữ đầu sườn áp sát vào thân đốt sống và tăng cường phía trước khớp, nên khớp chỉ trượt nhẹ.",
+    "en": "Function: It holds the head of the rib close against the vertebral bodies and strengthens the front of the joint, so the joint only glides slightly."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-radiate-head-of-rib"
+    },
+    {
+     "ref": "wp-radiate-ligament-of-head-of-rib"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intra_articular_costal.o",
+   "about": "lig.intra_articular_costal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng trong khớp đầu sườn",
+    "en": "intra-articular ligament of the head of the rib"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng trong khớp đi từ mào đầu sườn tới đĩa gian đốt sống (ở xương sườn II đến IX).",
+    "en": "Attachments: The intra-articular ligament runs from the crest on the head of the rib to the intervertebral disc (ribs 2 to 9)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-spine"
+    },
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "els-intra-articular-head-of-rib"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intra_articular_costal.a",
+   "about": "lig.intra_articular_costal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng trong khớp đầu sườn",
+    "en": "intra-articular ligament of the head of the rib"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng chia khớp đầu sườn thành ổ khớp trên và ổ khớp dưới, và giữ vững khớp.",
+    "en": "Function: It splits the joint of the head of the rib into an upper and a lower cavity and steadies the joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "els-intra-articular-head-of-rib"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.costotransverse.o",
+   "about": "lig.costotransverse",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sườn – mỏm ngang",
+    "en": "costotransverse ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng sườn – mỏm ngang lấp khoảng giữa cổ xương sườn và mỏm ngang của đốt sống cùng số.",
+    "en": "Attachments: The costotransverse ligament fills the gap between the neck of the rib and the transverse process of its own vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-spine"
+    },
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "wp-costotransverse-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.costotransverse.a",
+   "about": "lig.costotransverse",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sườn – mỏm ngang",
+    "en": "costotransverse ligament"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng tăng cường khớp sườn – mỏm ngang; ở xương sườn XI và XII dây chằng nhỏ hoặc không có.",
+    "en": "Function: It strengthens the costotransverse joint; it is small or absent at the 11th and 12th ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-costotransverse-ligament"
+    },
+    {
+     "ref": "kh-costovertebral-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.external_intercostal_membrane.o",
+   "about": "lig.external_intercostal_membrane",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng gian sườn ngoài",
+    "en": "external intercostal membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: Màng gian sườn ngoài nằm ở phía trước, giữa các sụn sườn, từ chỗ nối sườn – sụn sườn tới xương ức.",
+    "en": "Attachments: The external intercostal membrane lies in front, between the costal cartilages, from the costochondral junctions to the sternum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-spaces"
+    },
+    {
+     "ref": "wp-external-intercostal-membrane"
+    },
+    {
+     "ref": "dartmouth-bha-ch20"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.external_intercostal_membrane.a",
+   "about": "lig.external_intercostal_membrane",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng gian sườn ngoài",
+    "en": "external intercostal membrane"
+   },
+   "text": {
+    "vi": "Chức năng: Màng tiếp nối cơ gian sườn ngoài ở chỗ cơ dừng lại, đóng kín lớp ngoài của khoang gian sườn.",
+    "en": "Function: It continues the external intercostal muscle where the muscle stops, closing the outer layer of the intercostal space."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-external-intercostal-membrane"
+    },
+    {
+     "ref": "dartmouth-bha-ch20"
+    },
+    {
+     "ref": "kh-intercostal-spaces"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.internal_intercostal_membrane.o",
+   "about": "lig.internal_intercostal_membrane",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng gian sườn trong",
+    "en": "internal intercostal membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: Màng gian sườn trong nằm ở phía sau, giữa các xương sườn, từ góc sườn tới cột sống.",
+    "en": "Attachments: The internal intercostal membrane lies at the back, between the ribs, from the angles of the ribs to the vertebral column."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intercostal-spaces"
+    },
+    {
+     "ref": "dartmouth-bha-ch20"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.internal_intercostal_membrane.a",
+   "about": "lig.internal_intercostal_membrane",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng gian sườn trong",
+    "en": "internal intercostal membrane"
+   },
+   "text": {
+    "vi": "Chức năng: Màng tiếp nối cơ gian sườn trong ở phía sau góc sườn, đóng kín lớp trong của khoang gian sườn.",
+    "en": "Function: It continues the internal intercostal muscle behind the angles of the ribs, closing the inner layer of the intercostal space."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-ch20"
+    },
+    {
+     "ref": "kh-intercostal-spaces"
+    }
+   ],
+   "neighbours": []
+  }
+ ]
+}

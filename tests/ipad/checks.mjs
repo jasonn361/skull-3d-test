@@ -46,6 +46,102 @@ async function openNotePage( t, kind ) {
 
 export const CHECKS = [
   {
+    // (2026-12-18, thread "Fix lag in the 3D view") the person: blur while turning, a muscle's outline late after a
+    // tap, the frame rate falling while a muscle plays, a laggy spread slider, lag in the background. Budgets are for
+    // the cloud's software-drawn browser (slower than an iPad): numbers well over them mean a regression.
+    id: 'perf', title: 'Speed: quiet at rest, sharp while turning, quick highlight, light animation and slider', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const cdp = await p.context().newCDPSession( p );
+      await cdp.send( 'Performance.enable' );
+      const busy = async () => ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'TaskDuration' ).value;
+      // 1. at rest: once the start work is over (the bounds trees, the spread's solids of every layer), nothing is
+      // drawn and the page does next to nothing
+      await p.waitForFunction( () => { const v = window.skullApp.viewer; return v.treesReady && ! v._solidsBusy && ! v.moving; }, null, { timeout: 90000, polling: 500 } ).catch( () => {} );
+      await p.waitForTimeout( 1500 );
+      const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ), b0 = await busy();
+      await p.waitForTimeout( 5000 );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount ), b1 = await busy();
+      const idlePct = Math.round( ( b1 - b0 ) / 5 * 100 );
+      t.ok( f1 - f0 === 0, 'at rest nothing is drawn (' + ( f1 - f0 ) + ' frames in 5 s)' );
+      t.ok( idlePct <= 10, 'at rest the page is quiet (' + idlePct + ' % busy over 5 s, budget 10 %)' );
+      // 2. a turn on a sharp (2x) screen: the picture keeps its size while moving (no blur, no canvas re-made)
+      const turn = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        Object.defineProperty( window, 'devicePixelRatio', { configurable: true, get: () => 2 } );
+        v.renderer.setPixelRatio( v.highRatio ); v.requestRender(); await wait( 300 );
+        const seen = new Set(); const off = () => seen.add( v.renderer.getPixelRatio() );
+        v.on( 'frame', off );
+        for ( let i = 0; i < 8; i ++ ) { v.controls._rotateLeft( 0.05 ); v.controls.update(); v.requestRender( true ); await wait( 60 ); }
+        await wait( 600 );
+        v.listeners.frame = v.listeners.frame.filter( ( f ) => f !== off );
+        const out = { ratios: [ ...seen ], high: v.highRatio, scale: v.moveScale };
+        delete window.devicePixelRatio; v.renderer.setPixelRatio( v.highRatio ); v.requestRender();
+        return out;
+      } );
+      t.ok( turn.scale < 1 || ( turn.ratios.length === 1 && turn.ratios[ 0 ] === turn.high ), 'turning on a 2x screen stays sharp: one picture size, ' + turn.high + 'x (seen ' + turn.ratios.join( ', ' ) + ')' );
+      // 3. a tap on a muscle: its outline is on screen soon after, before the spread is worked out
+      const pt = await p.evaluate( () => {
+        const v = window.skullApp.viewer;
+        for ( const id of [ 'muscle.rectus_femoris_r', 'muscle.sartorius_r', 'muscle.vastus_lateralis_r', 'muscle.tibialis_anterior_r' ] ) {
+          if ( ! v.parts.has( id ) ) continue;
+          const c = v.toClient( v.partCenter( id ) );
+          for ( let dx = -30; dx <= 30; dx += 10 ) for ( let dy = -60; dy <= 60; dy += 10 ) { const x = c.x + dx, y = c.y + dy; if ( x > 20 && x < innerWidth - 20 && y > 100 && y < innerHeight - 100 && v.pick( x, y ) === id ) return { x, y, id }; }
+        }
+        return null;
+      } );
+      t.ok( !! pt, 'a thigh muscle is on screen to tap' );
+      if ( ! pt ) return;
+      await p.evaluate( () => { const v = window.skullApp.viewer; window.__selAt = 0; v.on( 'frame', () => { if ( ! window.__selAt && v.selected && v.selRim?.visible ) window.__selAt = performance.now(); } ); } );
+      const tapAt = await p.evaluate( () => performance.now() );
+      await p.touchscreen.tap( pt.x, pt.y );
+      await p.waitForTimeout( 2500 );
+      const sel = await p.evaluate( ( t0 ) => ( { id: window.skullApp.viewer.selected, ms: window.__selAt ? Math.round( window.__selAt - t0 ) : null } ), tapAt );
+      t.ok( sel.id === pt.id && sel.ms !== null && sel.ms < 900, 'a tap on ' + pt.id + ' draws its outline in ' + sel.ms + ' ms (budget 900; 1600 before the fix)' );
+      await t.shot( 'muscle-selected' );
+      // 4. a muscle's motion: the work of one frame (bending the muscles, moving their lines)
+      const anim = await p.evaluate( async () => {
+        const M = await import( './js/muscle_motion.js' ), v = window.skullApp.viewer, urls = [].concat( v.section.motionsUrl || [] );
+        if ( ! urls.length ) return null;
+        const data = {};
+        for ( const x of await Promise.all( urls.map( ( u ) => fetch( u ).then( ( r ) => r.json() ) ) ) ) for ( const [ k, val ] of Object.entries( x ) ) data[ k ] = Array.isArray( val ) ? [ ...( data[ k ] || [] ), ...val ] : val && typeof val === 'object' ? { ...( data[ k ] || {} ), ...val } : val;
+        const m = new M.MuscleMotion( v, data, [ v.selected ] );
+        if ( ! m.ok ) return null;
+        m.set( 0.2 ); m.set( 0.25 ); // (the first frames make the caches)
+        const t0 = performance.now();
+        for ( let i = 0; i < 30; i ++ ) m.set( 0.3 + 0.02 * i );
+        const ms = ( performance.now() - t0 ) / 30;
+        m.stop();
+        return { ms: +ms.toFixed( 1 ), parts: m.plan.size };
+      } );
+      t.ok( !! anim, 'the muscle has a motion to play' );
+      if ( anim ) t.ok( anim.ms < 10, 'one animation frame of the muscle\'s motion takes ' + anim.ms + ' ms of work (budget 10)' );
+      // 5. the spread slider: no picture-size change and little work per move
+      const slide = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, r = document.getElementById( 'spread-range' ), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        if ( ! r ) return null;
+        if ( ! v.apart?.on ) { v.setApart( true, 0 ); await wait( 500 ); }
+        Object.defineProperty( window, 'devicePixelRatio', { configurable: true, get: () => 2 } ); // (a sharp screen, as in 2.)
+        v.renderer.setPixelRatio( v.highRatio ); v.requestRender(); await wait( 300 );
+        const ratios = new Set(); const off = () => ratios.add( v.renderer.getPixelRatio() ); v.on( 'frame', off );
+        let work = 0;
+        for ( let i = 0; i <= 20; i ++ ) { const a = performance.now(); r.value = String( 0.5 + 2.5 * i / 20 ); r.dispatchEvent( new Event( 'input', { bubbles: true } ) ); work += performance.now() - a; await wait( 40 ); }
+        await wait( 500 );
+        v.listeners.frame = v.listeners.frame.filter( ( f ) => f !== off );
+        delete window.devicePixelRatio; v.renderer.setPixelRatio( v.highRatio ); v.requestRender();
+        return { on: !! v.apart?.on, ms: +( work / 21 ).toFixed( 1 ), ratios: [ ...ratios ] };
+      } );
+      t.ok( !! slide, 'the spread slider is there' );
+      if ( slide ) {
+        t.ok( slide.ms < 8, 'a move of the spread slider takes ' + slide.ms + ' ms of work (budget 8)' );
+        t.ok( slide.ratios.length <= 1, 'the slider never changes the picture size (' + slide.ratios.join( ', ' ) + ')' );
+      }
+      await t.shot( 'spread-slider' );
+    },
+  },
+  {
     id: 'boot', title: 'App opens, model drawn, no errors',
     async run( t ) {
       t.ok( await t.page.locator( 'canvas' ).count() > 0, '3D canvas present' );

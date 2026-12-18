@@ -1,0 +1,237 @@
+{
+ "version": 2,
+ "section": {
+  "id": "upper_limb_ligaments"
+ },
+ "label": {
+  "vi": "Dây chằng chi trên",
+  "en": "Ligaments of the upper limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_shoulder",
+   "label": {
+    "vi": "Vai",
+    "en": "Shoulder"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.sternoclavicular",
+       "label": {
+        "vi": "Khớp ức–đòn",
+        "en": "Sternoclavicular joint"
+       },
+       "children": [
+        "lig.sternoclavicular_capsule",
+        "lig.sternoclavicular_disc",
+        "lig.anterior_sternoclavicular",
+        "lig.posterior_sternoclavicular",
+        "lig.interclavicular",
+        "lig.costoclavicular"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.acromioclavicular",
+       "label": {
+        "vi": "Khớp cùng vai–đòn",
+        "en": "Acromioclavicular joint"
+       },
+       "children": [
+        "lig.acromioclavicular_capsule",
+        "lig.acromioclavicular_disc",
+        "lig.acromioclavicular",
+        "lig.conoid",
+        "lig.trapezoid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.glenohumeral",
+       "label": {
+        "vi": "Khớp vai",
+        "en": "Shoulder joint"
+       },
+       "children": [
+        "lig.shoulder_capsule",
+        "lig.glenoid_labrum",
+        "lig.coracohumeral",
+        "lig.glenohumeral",
+        "lig.transverse_humeral",
+        "lig.coracoacromial"
+       ]
+      },
+      "lig.superior_transverse_scapular"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_forearm",
+   "label": {
+    "vi": "Cẳng tay",
+    "en": "Forearm"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.elbow",
+       "label": {
+        "vi": "Khớp khuỷu",
+        "en": "Elbow joint"
+       },
+       "children": [
+        "lig.elbow_capsule",
+        "lig.ulnar_collateral_elbow",
+        "lig.radial_collateral_elbow",
+        "lig.annular_radius",
+        "lig.quadrate"
+       ]
+      },
+      "lig.interosseous_membrane_forearm",
+      "lig.oblique_cord",
+      {
+       "kind": "group",
+       "id": "lgg.distal_radioulnar",
+       "label": {
+        "vi": "Khớp quay–trụ dưới",
+        "en": "Distal radioulnar joint"
+       },
+       "children": [
+        "lig.distal_radioulnar_disc",
+        "lig.dorsal_radioulnar",
+        "lig.palmar_radioulnar"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_wrist",
+   "label": {
+    "vi": "Cổ tay",
+    "en": "Wrist"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.radiocarpal",
+       "label": {
+        "vi": "Khớp quay–cổ tay",
+        "en": "Radiocarpal joint"
+       },
+       "children": [
+        "lig.wrist_capsule",
+        "lig.radial_collateral_wrist",
+        "lig.ulnar_collateral_wrist",
+        "lig.dorsal_radiocarpal",
+        "lig.palmar_radiocarpal",
+        "lig.palmar_ulnocarpal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_intercarpal",
+       "label": {
+        "vi": "Các khớp gian cổ tay",
+        "en": "Intercarpal joints"
+       },
+       "children": [
+        "lig.dorsal_intercarpal",
+        "lig.palmar_intercarpal",
+        "lig.interosseous_intercarpal",
+        "lig.pisohamate",
+        "lig.pisometacarpal"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_hand",
+   "label": {
+    "vi": "Bàn tay",
+    "en": "Hand"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.carpometacarpal",
+       "label": {
+        "vi": "Khớp cổ tay–bàn tay",
+        "en": "Carpometacarpal joints"
+       },
+       "children": [
+        "lig.dorsal_carpometacarpal",
+        "lig.palmar_carpometacarpal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_intermetacarpal",
+       "label": {
+        "vi": "Các khớp gian đốt bàn tay",
+        "en": "Intermetacarpal joints"
+       },
+       "children": [
+        "lig.dorsal_metacarpal",
+        "lig.palmar_metacarpal",
+        "lig.interosseous_metacarpal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.metacarpophalangeal",
+       "label": {
+        "vi": "Khớp đốt bàn–đốt ngón tay",
+        "en": "Metacarpophalangeal joints"
+       },
+       "children": [
+        "lig.metacarpophalangeal_capsules",
+        "lig.collateral_metacarpophalangeal",
+        "lig.deep_transverse_metacarpal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.interphalangeal_hand",
+       "label": {
+        "vi": "Khớp gian đốt ngón tay",
+        "en": "Interphalangeal joints of the hand"
+       },
+       "children": [
+        "lig.proximal_interphalangeal_capsules",
+        "lig.distal_interphalangeal_capsules",
+        "lig.collateral_interphalangeal_hand",
+        "lig.palmar_interphalangeal"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

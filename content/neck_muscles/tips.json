@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "about": "Memory tips of the head and neck muscles (person 2026-12-18: every muscle card has its tips looked for). Built by tools/head_neck/tips.py.",
+ "parts": {
+  "muscle.sternocleidomastoid": {
+   "names": {
+    "vi": "cơ ức đòn chũm",
+    "vi_alt": [
+     "cơ ức – đòn – chũm"
+    ],
+    "en": "sternocleidomastoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.sternocleidomastoid.origin",
+       "f.muscle.sternocleidomastoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-posterior-triangle"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ ức đòn chũm kể chỗ bám của nó: “ức” là xương ức – “đòn” là xương đòn – “chũm” là mỏm chũm.",
+      "en": "The name sternocleidomastoid spells its attachments: sterno- = sternum, cleido- = clavicle, mastoid- = mastoid process."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.sternocleidomastoid.t1",
+     "subject": "muscle.sternocleidomastoid",
+     "refers_to": [
+      "muscle.sternocleidomastoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.sternohyoid": {
+   "names": {
+    "vi": "cơ ức móng",
+    "vi_alt": [
+     "cơ ức – móng"
+    ],
+    "en": "sternohyoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.sternohyoid.origin",
+       "f.muscle.sternohyoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-infrahyoid"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ ức móng kể chỗ bám của nó: “ức” là xương ức – “móng” là xương móng.",
+      "en": "The name sternohyoid spells its attachments: sterno- = sternum, hyoid- = hyoid bone."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.sternohyoid.t1",
+     "subject": "muscle.sternohyoid",
+     "refers_to": [
+      "muscle.sternohyoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.omohyoid": {
+   "names": {
+    "vi": "cơ vai móng",
+    "vi_alt": [
+     "cơ vai – móng"
+    ],
+    "en": "omohyoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.omohyoid.origin",
+       "f.muscle.omohyoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-infrahyoid"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ vai móng kể chỗ bám của nó: “vai” là xương vai – “móng” là xương móng.",
+      "en": "The name omohyoid spells its attachments: omo- = scapula, hyoid- = hyoid bone."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.omohyoid.t1",
+     "subject": "muscle.omohyoid",
+     "refers_to": [
+      "muscle.omohyoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.sternothyroid": {
+   "names": {
+    "vi": "cơ ức giáp",
+    "vi_alt": [
+     "cơ ức – giáp"
+    ],
+    "en": "sternothyroid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.sternothyroid.origin",
+       "f.muscle.sternothyroid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-infrahyoid"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ ức giáp kể chỗ bám của nó: “ức” là xương ức – “giáp” là sụn giáp.",
+      "en": "The name sternothyroid spells its attachments: sterno- = sternum, thyro- = thyroid cartilage."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.sternothyroid.t1",
+     "subject": "muscle.sternothyroid",
+     "refers_to": [
+      "muscle.sternothyroid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.thyrohyoid": {
+   "names": {
+    "vi": "cơ giáp móng",
+    "vi_alt": [
+     "cơ giáp – móng"
+    ],
+    "en": "thyrohyoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.thyrohyoid.origin",
+       "f.muscle.thyrohyoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-infrahyoid"
+       },
+       {
+        "ref": "tyh-co-mac-co-than"
+       },
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ giáp móng kể chỗ bám của nó: “giáp” là sụn giáp – “móng” là xương móng.",
+      "en": "The name thyrohyoid spells its attachments: thyro- = thyroid cartilage, hyoid- = hyoid bone."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.thyrohyoid.t1",
+     "subject": "muscle.thyrohyoid",
+     "refers_to": [
+      "muscle.thyrohyoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.stylopharyngeus": {
+   "names": {
+    "vi": "cơ trâm hầu",
+    "vi_alt": [],
+    "en": "stylopharyngeus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.stylopharyngeus.origin",
+       "f.muscle.stylopharyngeus.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-pharynx"
+       },
+       {
+        "ref": "tyh-mui-hau"
+       },
+       {
+        "ref": "dt-hau"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ trâm hầu kể chỗ bám của nó: “trâm” là mỏm trâm – “hầu” là hầu.",
+      "en": "The name stylopharyngeus spells its attachments: stylo- = styloid process, pharyngeus- = pharynx."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.stylopharyngeus.t1",
+     "subject": "muscle.stylopharyngeus",
+     "refers_to": [
+      "muscle.stylopharyngeus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.palatopharyngeus": {
+   "names": {
+    "vi": "cơ khẩu cái hầu",
+    "vi_alt": [],
+    "en": "palatopharyngeus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.palatopharyngeus.origin",
+       "f.muscle.palatopharyngeus.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-pharynx"
+       },
+       {
+        "ref": "tyh-mui-hau"
+       },
+       {
+        "ref": "dt-hau"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ khẩu cái hầu kể chỗ bám của nó: “khẩu cái” là khẩu cái – “hầu” là hầu.",
+      "en": "The name palatopharyngeus spells its attachments: palato- = palate, pharyngeus- = pharynx."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.palatopharyngeus.t1",
+     "subject": "muscle.palatopharyngeus",
+     "refers_to": [
+      "muscle.palatopharyngeus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.cricothyroid": {
+   "names": {
+    "vi": "cơ nhẫn giáp",
+    "vi_alt": [],
+    "en": "cricothyroid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.cricothyroid.origin",
+       "f.muscle.cricothyroid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-larynx-muscles"
+       },
+       {
+        "ref": "ykhoa-thanh-quan"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ nhẫn giáp kể chỗ bám của nó: “nhẫn” là sụn nhẫn – “giáp” là sụn giáp.",
+      "en": "The name cricothyroid spells its attachments: crico- = cricoid cartilage, thyro- = thyroid cartilage."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.cricothyroid.t1",
+     "subject": "muscle.cricothyroid",
+     "refers_to": [
+      "muscle.cricothyroid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.posterior_crico_arytenoid": {
+   "names": {
+    "vi": "cơ nhẫn phễu sau",
+    "vi_alt": [],
+    "en": "posterior crico-arytenoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.posterior_crico_arytenoid.origin",
+       "f.muscle.posterior_crico_arytenoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-larynx-muscles"
+       },
+       {
+        "ref": "ykhoa-thanh-quan"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ nhẫn phễu sau kể chỗ bám của nó: “nhẫn” là sụn nhẫn – “phễu” là sụn phễu.",
+      "en": "The name posterior crico-arytenoid spells its attachments: crico- = cricoid cartilage, arytenoid- = arytenoid cartilage."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.posterior_crico_arytenoid.t1",
+     "subject": "muscle.posterior_crico_arytenoid",
+     "refers_to": [
+      "muscle.posterior_crico_arytenoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.lateral_crico_arytenoid": {
+   "names": {
+    "vi": "cơ nhẫn phễu bên",
+    "vi_alt": [],
+    "en": "lateral crico-arytenoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.lateral_crico_arytenoid.origin",
+       "f.muscle.lateral_crico_arytenoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-larynx-muscles"
+       },
+       {
+        "ref": "ykhoa-thanh-quan"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ nhẫn phễu bên kể chỗ bám của nó: “nhẫn” là sụn nhẫn – “phễu” là sụn phễu.",
+      "en": "The name lateral crico-arytenoid spells its attachments: crico- = cricoid cartilage, arytenoid- = arytenoid cartilage."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.lateral_crico_arytenoid.t1",
+     "subject": "muscle.lateral_crico_arytenoid",
+     "refers_to": [
+      "muscle.lateral_crico_arytenoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.thyro_arytenoid": {
+   "names": {
+    "vi": "cơ giáp phễu",
+    "vi_alt": [],
+    "en": "thyro-arytenoid"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.thyro_arytenoid.origin",
+       "f.muscle.thyro_arytenoid.insertion"
+      ],
+      "sources": [
+       {
+        "ref": "wp-list-muscles"
+       },
+       {
+        "ref": "tma-larynx-muscles"
+       },
+       {
+        "ref": "ykhoa-thanh-quan"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ giáp phễu kể chỗ bám của nó: “giáp” là sụn giáp – “phễu” là sụn phễu.",
+      "en": "The name thyro-arytenoid spells its attachments: thyro- = thyroid cartilage, arytenoid- = arytenoid cartilage."
+     },
+     "why": {
+      "vi": "Các cơ vùng cổ và thanh quản thường được đặt tên theo hai chỗ bám.",
+      "en": "Neck and larynx muscles are mostly named after their two attachments."
+     },
+     "id": "muscle.thyro_arytenoid.t1",
+     "subject": "muscle.thyro_arytenoid",
+     "refers_to": [
+      "muscle.thyro_arytenoid"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "muscle.platysma": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.longus_colli": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.longus_capitis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.rectus_capitis_anterior": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.rectus_capitis_lateralis": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.scalenus_anterior": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.scalenus_medius": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.scalenus_posterior": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.rectus_capitis_posterior_major": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.rectus_capitis_posterior_minor": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.obliquus_capitis_superior": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.obliquus_capitis_inferior": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.superior_pharyngeal_constrictor": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.middle_pharyngeal_constrictor": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.inferior_pharyngeal_constrictor": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.oblique_arytenoid": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ],
+  "muscle.transverse_arytenoid": [
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "radiopaedia-eom-mnemonic"
+   },
+   {
+    "ref": "kh-muscle-articles"
+   },
+   {
+    "ref": "tma-facial-expression"
+   }
+  ]
+ }
+}

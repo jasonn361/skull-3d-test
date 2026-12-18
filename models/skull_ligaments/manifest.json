@@ -1,0 +1,579 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "skull_ligaments",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.060192,
+   1.504003,
+   -0.000507
+  ],
+  "max": [
+   0.060192,
+   1.581588,
+   0.032096
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/skull_ligaments/ligaments_low.glb",
+   "triangles": 3192,
+   "vertices": 1620,
+   "bytes": 134956,
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.504003,
+     -0.000507
+    ],
+    "max": [
+     0.060192,
+     1.581588,
+     0.032096
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/skull_ligaments/ligaments_medium.glb",
+   "triangles": 6264,
+   "vertices": 3156,
+   "bytes": 245608,
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.504003,
+     -0.000507
+    ],
+    "max": [
+     0.060192,
+     1.581588,
+     0.032096
+    ]
+   }
+  },
+  "full": {
+   "file": "models/skull_ligaments/ligaments_full.glb",
+   "triangles": 6264,
+   "vertices": 3156,
+   "bytes": 245608,
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.504003,
+     -0.000507
+    ],
+    "max": [
+     0.060192,
+     1.581588,
+     0.032096
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ligament": {
+   "en": "Ligaments",
+   "vi": "Dây chằng"
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.tmj_capsule_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Capsule of the TMJ",
+   "vi": "Bao khớp (khớp thái dương – hàm dưới)",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of temporomandibular joint.l",
+   "triangles": {
+    "low": 552,
+    "medium": 1800,
+    "full": 1800
+   },
+   "bbox": {
+    "min": [
+     0.034584,
+     1.566688,
+     0.000966
+    ],
+    "max": [
+     0.057438,
+     1.579587,
+     0.015652
+    ]
+   },
+   "center": [
+    0.046011,
+    1.573138,
+    0.008309
+   ]
+  },
+  {
+   "id": "lig.tmj_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Capsule of the TMJ",
+   "vi": "Bao khớp (khớp thái dương – hàm dưới)",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of temporomandibular joint.r",
+   "triangles": {
+    "low": 552,
+    "medium": 1800,
+    "full": 1800
+   },
+   "bbox": {
+    "min": [
+     -0.057438,
+     1.566688,
+     0.000966
+    ],
+    "max": [
+     -0.034584,
+     1.579587,
+     0.015652
+    ]
+   },
+   "center": [
+    -0.046011,
+    1.573138,
+    0.008309
+   ]
+  },
+  {
+   "id": "lig.tmj_disc_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular disc of the TMJ",
+   "vi": "Đĩa khớp (khớp thái dương – hàm dưới)",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular disc of temporomandibular joint.l",
+   "triangles": {
+    "low": 288,
+    "medium": 288,
+    "full": 288
+   },
+   "bbox": {
+    "min": [
+     0.035103,
+     1.568117,
+     0.000992
+    ],
+    "max": [
+     0.054419,
+     1.581588,
+     0.014927
+    ]
+   },
+   "center": [
+    0.044761,
+    1.574852,
+    0.007959
+   ]
+  },
+  {
+   "id": "lig.tmj_disc_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular disc of the TMJ",
+   "vi": "Đĩa khớp (khớp thái dương – hàm dưới)",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular disc of temporomandibular joint.r",
+   "triangles": {
+    "low": 288,
+    "medium": 288,
+    "full": 288
+   },
+   "bbox": {
+    "min": [
+     -0.054419,
+     1.568117,
+     0.000992
+    ],
+    "max": [
+     -0.035103,
+     1.581588,
+     0.014927
+    ]
+   },
+   "center": [
+    -0.044761,
+    1.574852,
+    0.007959
+   ]
+  },
+  {
+   "id": "lig.lateral_temporomandibular_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Lateral (temporomandibular) ligament",
+   "vi": "Dây chằng ngoài",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral temporomandibular ligament.l",
+   "triangles": {
+    "low": 76,
+    "medium": 76,
+    "full": 76
+   },
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.557413,
+     0.007246
+    ],
+    "max": [
+     -0.04624,
+     1.579097,
+     0.020146
+    ]
+   },
+   "center": [
+    -0.053216,
+    1.568255,
+    0.013696
+   ]
+  },
+  {
+   "id": "lig.lateral_temporomandibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Lateral (temporomandibular) ligament",
+   "vi": "Dây chằng ngoài",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral temporomandibular ligament.r",
+   "triangles": {
+    "low": 76,
+    "medium": 76,
+    "full": 76
+   },
+   "bbox": {
+    "min": [
+     0.04624,
+     1.557413,
+     0.007246
+    ],
+    "max": [
+     0.060192,
+     1.579097,
+     0.020146
+    ]
+   },
+   "center": [
+    0.053216,
+    1.568255,
+    0.013696
+   ]
+  },
+  {
+   "id": "lig.sphenomandibular_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Sphenomandibular ligament",
+   "vi": "Dây chằng bướm – hàm dưới",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Sphenomandibular ligament.l",
+   "triangles": {
+    "low": 284,
+    "medium": 288,
+    "full": 288
+   },
+   "bbox": {
+    "min": [
+     0.031238,
+     1.543625,
+     0.008138
+    ],
+    "max": [
+     0.041991,
+     1.569387,
+     0.022375
+    ]
+   },
+   "center": [
+    0.036615,
+    1.556506,
+    0.015257
+   ]
+  },
+  {
+   "id": "lig.sphenomandibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Sphenomandibular ligament",
+   "vi": "Dây chằng bướm – hàm dưới",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Sphenomandibular ligament.r",
+   "triangles": {
+    "low": 284,
+    "medium": 288,
+    "full": 288
+   },
+   "bbox": {
+    "min": [
+     -0.041991,
+     1.543625,
+     0.008138
+    ],
+    "max": [
+     -0.031238,
+     1.569387,
+     0.022375
+    ]
+   },
+   "center": [
+    -0.036615,
+    1.556506,
+    0.015257
+   ]
+  },
+  {
+   "id": "lig.stylomandibular_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Stylomandibular ligament",
+   "vi": "Dây chằng trâm – hàm dưới",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Stylomandibular ligament.l",
+   "triangles": {
+    "low": 44,
+    "medium": 44,
+    "full": 44
+   },
+   "bbox": {
+    "min": [
+     0.036836,
+     1.528476,
+     -0.000507
+    ],
+    "max": [
+     0.040732,
+     1.557636,
+     0.010964
+    ]
+   },
+   "center": [
+    0.038784,
+    1.543056,
+    0.005229
+   ]
+  },
+  {
+   "id": "lig.stylomandibular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Stylomandibular ligament",
+   "vi": "Dây chằng trâm – hàm dưới",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Stylomandibular ligament.r",
+   "triangles": {
+    "low": 44,
+    "medium": 44,
+    "full": 44
+   },
+   "bbox": {
+    "min": [
+     -0.040732,
+     1.528476,
+     -0.000507
+    ],
+    "max": [
+     -0.036836,
+     1.557636,
+     0.010964
+    ]
+   },
+   "center": [
+    -0.038784,
+    1.543056,
+    0.005229
+   ]
+  },
+  {
+   "id": "lig.pterygospinous_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Pterygospinous ligament",
+   "vi": "Dây chằng chân bướm – gai",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Pterygospinous ligament.l",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     0.028125,
+     1.564364,
+     0.008865
+    ],
+    "max": [
+     0.031254,
+     1.569473,
+     0.022167
+    ]
+   },
+   "center": [
+    0.029689,
+    1.566918,
+    0.015516
+   ]
+  },
+  {
+   "id": "lig.pterygospinous_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Pterygospinous ligament",
+   "vi": "Dây chằng chân bướm – gai",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Pterygospinous ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.031254,
+     1.564364,
+     0.008865
+    ],
+    "max": [
+     -0.028125,
+     1.569473,
+     0.022167
+    ]
+   },
+   "center": [
+    -0.029689,
+    1.566918,
+    0.015516
+   ]
+  },
+  {
+   "id": "lig.stylohyoid_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Stylohyoid ligament",
+   "vi": "Dây chằng trâm – móng",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Stylohyoid ligament.l",
+   "triangles": {
+    "low": 340,
+    "medium": 624,
+    "full": 624
+   },
+   "bbox": {
+    "min": [
+     0.014543,
+     1.504003,
+     -3.6e-05
+    ],
+    "max": [
+     0.039475,
+     1.550993,
+     0.032096
+    ]
+   },
+   "center": [
+    0.027009,
+    1.527498,
+    0.01603
+   ]
+  },
+  {
+   "id": "lig.stylohyoid_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Stylohyoid ligament",
+   "vi": "Dây chằng trâm – móng",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Stylohyoid ligament.r",
+   "triangles": {
+    "low": 340,
+    "medium": 624,
+    "full": 624
+   },
+   "bbox": {
+    "min": [
+     -0.039475,
+     1.504003,
+     -3.6e-05
+    ],
+    "max": [
+     -0.014542,
+     1.550993,
+     0.032096
+    ]
+   },
+   "center": [
+    -0.027009,
+    1.527498,
+    0.01603
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html The ethmoid bone is based on \"Ethmoid bone / Hueso Etmoides\" (https://sketchfab.com/3d-models/ethmoid-bone-hueso-etmoides-c18973733e0640ffb66a567659345a8e) by Ualde (https://sketchfab.com/sebaualde), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/); fitted into this skull (scaled, reshaped by up to 6 mm) and simplified for the lighter levels.",
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/skull_ligaments/landmarks.json",
+  "count": 24
+ }
+}

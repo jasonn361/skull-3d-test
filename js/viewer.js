@@ -78,7 +78,8 @@ const SOFT_SPREAD = 3;
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
 const FADE_ALPHA = 0.08;
 // a part's layer (the layer toggles): its own field, else teeth, else bone (as js/region_picker.js layerOf)
-const partLayer = ( d ) => d?.layer || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
+// cartilage parts (the larynx) are switched with the bones
+const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
 const fadeMats = new Map();
 function fadeMaterial( hex ) {
   if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
@@ -632,8 +633,17 @@ export class Viewer {
     if ( on && this._ap ) this._apartAim( null, 0 );
   }
 
-  // while the model moves; moveScale (the detail governor's picture size) makes it smaller still
-  get lowRatio() { return Math.min( window.devicePixelRatio || 1, 1 ) * this.moveScale; }
+  // while the model moves. (2026-12-18, perf: the person saw the model go blurry on every turn, and each switch
+  // between a half-size moving picture and the sharp one re-made the whole canvas, a stall of its own at the start
+  // and the end of every drag, slider move and animation.) Now the moving picture is the sharp one, so nothing
+  // changes when a movement starts or stops; only when the detail governor finds movement slow (moveScale under 1)
+  // does it get smaller: one step to the old moving picture (1 CSS px a pixel), then three quarters of that. A
+  // screen of 1 or less keeps the old sizes (moveScale times its own).
+  get lowRatio() {
+    const base = Math.min( window.devicePixelRatio || 1, 1 ), hi = this.highRatio, s = this.moveScale;
+    if ( hi <= base ) return base * s;
+    return s >= 1 ? hi : s >= 0.75 ? base : base * 0.75;
+  }
   // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
   get moving() { return !! ( this._moving || this._glide || this.tween || this._offT || this._restTimer || this._ap.anim ); }
   get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
@@ -1191,7 +1201,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
-      const show = ! p.hidden && ! p.missing && ! this.layerOff.has( partLayer( p.def ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      const show = ! p.hidden && ! p.missing && ! this.layerOff.has( partLayer( p.def ) ) && ! ( partLayer( p.def ) === 'tooth' && this.layerOff.has( 'bone' ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
       const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) );
       p.mesh.visible = show;
@@ -1304,6 +1314,7 @@ export class Viewer {
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
     this.selected = id;
+    if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
     if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
     // spreadOnSelect (the default): a part selected is spread around at once; while spread, the
@@ -1315,8 +1326,21 @@ export class Viewer {
     this.applyVisibility();
     if ( id && this.spreadOnSelect ) {
       // (before the bounds trees are there, it waits for them and for the preparation)
-      if ( ! this._ap.on ) { if ( this.canApart() ) { if ( this.treesReady ) this.setApartSoon(); else this._apartWait = id; } }
-      else if ( this.canApart() ) this._apartAim( id, this._apartMs( APART_MS ), true );
+      // (2026-12-18, perf: the person saw a muscle's outline come a second or more after the tap. Working out the
+      // spread, 60 to 250 ms for a muscle and once seconds, ran before the frame with the outline was drawn. Now the
+      // outline is drawn first and the spread is worked out in a task after that frame; the card's button reads
+      // "pending" meanwhile, as it does while the preparation is made.)
+      if ( ! this._ap.on ) {
+        if ( this.canApart() ) {
+          this._apartWait = id;
+          if ( this.treesReady ) this._afterDrawn( () => {
+            if ( this._apartWait !== id || this.selected !== id || this._ap.on ) return;
+            if ( this._solidsBusy ) return; // (the preparation running takes it up and starts it: _apartGo)
+            this._apartWait = null;
+            if ( ! this.setApartSoon() ) this.emit( 'apart', { on: this._ap.on, id: this._ap.id } );
+          } );
+        }
+      } else if ( this.canApart() ) this._afterDrawn( () => { if ( this.selected === id && this._ap.on && this._ap.id !== id && this.canApart() ) this._apartAim( id, this._apartMs( APART_MS ), true ); } );
       else this._apartDrop();
     }
     this._pulseStart();
@@ -1943,6 +1967,13 @@ export class Viewer {
     if ( this.treesReady ) this._solidsSoon(); // the solids are made again, ahead
   }
 
+  // fn once the next frame has been drawn, in a task of its own (the frame is on screen before fn's work starts)
+  _afterDrawn( fn ) {
+    if ( this.testing || this.suspended || ! this.level ) { setTimeout( fn, 0 ); return; }
+    ( this._drawnQ ||= [] ).push( fn );
+    this.requestRender();
+  }
+
   // the region as solids (made on first use; the solids come from the geometry on screen then,
   // and stay as they are when the level changes)
   // Soft tissue (2026-12-17): a view with a soft layer (the leg's muscles) spreads one kind at a time: the
@@ -2010,7 +2041,10 @@ export class Viewer {
       const rush = !! this._apartWait, ms = rush ? 12 : 6;
       if ( ! this.level || this.suspended ) { this._solidsBusy = false; this._apartGo(); return; }
       if ( this.moving && ! rush ) { setTimeout( step, 300 ); return; }
-      const W = this._world(), s = performance.now(), todo = W.missing();
+      // (2026-12-18, perf) a view of several kinds (bones + muscles): the solids and lists of the kinds nobody has
+      // picked yet are made too, at rest, so the first pick of a muscle does not make all of them at once
+      const side = ! rush && this._prepKind ? this._quietWorld( this._prepKind ) : null;
+      const W = side || this._world(), s = performance.now(), todo = W.missing();
       let i = 0;
       while ( i < todo.length && performance.now() - s < ms ) W.solid( todo[ i ++ ] );
       // a part with no shape at this level stays missing: stop when a slice made nothing new
@@ -2020,11 +2054,15 @@ export class Viewer {
       let j = 0;
       while ( j < lists.length && performance.now() - s < ms && ( rush || j < 1 ) ) W.near( lists[ j ++ ] );
       if ( lists.length > j ) { setTimeout( step, 0 ); return; }
+      if ( side ) { side._prepTried = true; this._prepKind = this._nextPrepKind(); setTimeout( step, this._prepKind ? 30 : 0 ); if ( ! this._prepKind ) this._solidsBusy = false; return; }
       // then the plans, one part a slice: the one a "Spread apart" waits for first; the others
       // while nothing moves, so that a selection finds its spread ready
       this._prepDone = true;
       this._planOnce( W );
-      const wait = this._apartWait, plans = W.unplanned();
+      // (a soft layer's plans are not made ahead: one is made when its part is picked, and making them all, some
+      // 50 muscles of a tenth of a second or more each, kept the page busy long after it opened)
+      const soft = this._spreadKinds.size > 1 && W !== this._spreadWorlds?.get( 'hard' );
+      const wait = this._apartWait, plans = soft ? [] : W.unplanned();
       if ( wait && plans.includes( wait ) ) { W.planned( wait ); setTimeout( step, 0 ); return; }
       if ( wait ) setTimeout( () => this._apartGo(), 0 );
       if ( plans.length ) {
@@ -2033,10 +2071,32 @@ export class Viewer {
         setTimeout( step, 0 );
         return;
       }
-      this._solidsBusy = false;
       this._plansDone = true;
+      // (the other kinds' solids and lists, no plans: a plan of a soft part is made when it is picked)
+      this._prepKind = this._nextPrepKind();
+      if ( this._prepKind ) { setTimeout( step, 30 ); return; }
+      this._solidsBusy = false;
     };
     setTimeout( step, this._apartWait ? 0 : 30 );
+  }
+
+  // a kind's world without making it the one in use (this._spreadWorld stays)
+  _quietWorld( kind ) {
+    const keep = this._spreadWorld, W = this._world( kind );
+    if ( keep ) this._spreadWorld = keep;
+    return W;
+  }
+  // the next kind whose solids or lists are still to be made (null: none, or a view of one kind)
+  _nextPrepKind() {
+    if ( this._spreadKinds.size < 2 || ! this.level ) return null;
+    for ( const k of this._spreadKinds ) {
+      const W = this._spreadWorlds?.get( k );
+      if ( ! W ) return k;
+      const miss = W.missing();
+      if ( miss.length && ! W._prepTried ) return k;
+      if ( W.unlisted().length ) return k;
+    }
+    return null;
   }
 
   // "Spread apart" from the card: at once when the preparation above is done; pressed before
@@ -3055,6 +3115,7 @@ export class Viewer {
     }
     if ( this._needTrees ) this.buildTreesSoon();
     if ( this.afterRender ) { const f = this.afterRender; this.afterRender = null; f(); }
+    if ( this._drawnQ?.length ) { const q = this._drawnQ; this._drawnQ = []; for ( const f of q ) setTimeout( f, 0 ); }
   }
 
   // Learning the screen's refresh. At the first frame the page is at its busiest (the bounds

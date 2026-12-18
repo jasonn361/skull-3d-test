@@ -1,0 +1,163 @@
+{
+ "version": 2,
+ "section": {
+  "id": "vertebral_column_ligaments"
+ },
+ "label": {
+  "vi": "Dây chằng cột sống",
+  "en": "Ligaments of the vertebral column"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_vertebrae",
+   "label": {
+    "vi": "Các đốt sống",
+    "en": "Vertebrae"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.atlanto_occipital",
+       "label": {
+        "vi": "Khớp đội – chẩm",
+        "en": "Atlanto-occipital joint"
+       },
+       "children": [
+        "lig.anterior_atlanto_occipital",
+        "lig.posterior_atlanto_occipital"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.atlanto_axial_median",
+       "label": {
+        "vi": "Khớp đội–trục giữa",
+        "en": "Median atlanto-axial joint"
+       },
+       "children": [
+        "lig.transverse_atlas",
+        "lig.alar",
+        "lig.apical_dens",
+        "lig.tectorial"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_vertebral_bodies",
+       "label": {
+        "vi": "Các khớp giữa các thân đốt sống",
+        "en": "Joints of the vertebral bodies"
+       },
+       "children": [
+        "lig.intervertebral_disc_c2_c3",
+        "lig.intervertebral_disc_c3_c4",
+        "lig.intervertebral_disc_c4_c5",
+        "lig.intervertebral_disc_c5_c6",
+        "lig.intervertebral_disc_c6_c7",
+        "lig.intervertebral_disc_c7_t1",
+        "lig.intervertebral_disc_t1_t2",
+        "lig.intervertebral_disc_t2_t3",
+        "lig.intervertebral_disc_t3_t4",
+        "lig.intervertebral_disc_t4_t5",
+        "lig.intervertebral_disc_t5_t6",
+        "lig.intervertebral_disc_t6_t7",
+        "lig.intervertebral_disc_t7_t8",
+        "lig.intervertebral_disc_t8_t9",
+        "lig.intervertebral_disc_t9_t10",
+        "lig.intervertebral_disc_t10_t11",
+        "lig.intervertebral_disc_t11_t12",
+        "lig.intervertebral_disc_t12_l1",
+        "lig.intervertebral_disc_l1_l2",
+        "lig.intervertebral_disc_l2_l3",
+        "lig.intervertebral_disc_l3_l4",
+        "lig.intervertebral_disc_l4_l5",
+        "lig.intervertebral_disc_l5_s1",
+        "lig.anterior_longitudinal",
+        "lig.posterior_longitudinal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_vertebral_arches",
+       "label": {
+        "vi": "Các khớp giữa các cung đốt sống",
+        "en": "Joints of the vertebral arches"
+       },
+       "children": [
+        "lig.ligamenta_flava",
+        "lig.interspinous",
+        "lig.supraspinous",
+        "lig.nuchal",
+        "lig.intertransverse"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_larynx",
+   "label": {
+    "vi": "Thanh quản",
+    "en": "Larynx"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lg_larynx_joints",
+       "label": {
+        "vi": "Các khớp thanh quản",
+        "en": "Joints of the larynx"
+       },
+       "children": [
+        "lig.cricothyroid_capsule",
+        "lig.cricoarytenoid_capsule"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_larynx_membranes",
+       "label": {
+        "vi": "Các màng thanh quản",
+        "en": "Membranes of the larynx"
+       },
+       "children": [
+        "lig.thyrohyoid_membrane",
+        "lig.quadrangular_membrane",
+        "lig.conus_elasticus"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_larynx_ligaments",
+       "label": {
+        "vi": "Các dây chằng thanh quản",
+        "en": "Ligaments of the larynx"
+       },
+       "children": [
+        "lig.median_thyrohyoid",
+        "lig.lateral_thyrohyoid",
+        "lig.median_cricothyroid",
+        "lig.vestibular",
+        "lig.vocal",
+        "lig.thyroepiglottic",
+        "lig.hyoepiglottic",
+        "lig.cricotracheal"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

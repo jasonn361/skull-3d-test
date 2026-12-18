@@ -1,0 +1,181 @@
+{
+ "version": 2,
+ "section": {
+  "id": "lower_limb_ligaments"
+ },
+ "label": {
+  "vi": "Dây chằng chi dưới",
+  "en": "Ligaments of the lower limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "l_hip",
+   "label": {
+    "vi": "Hông và mông",
+    "en": "Hip and gluteal region"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_hip_joint",
+       "label": {
+        "vi": "Khớp hông",
+        "en": "Hip joint"
+       },
+       "children": [
+        "lig.hip_capsule",
+        "lig.iliofemoral",
+        "lig.pubofemoral",
+        "lig.ischiofemoral",
+        "lig.zona_orbicularis",
+        "lig.acetabular_labrum",
+        "lig.transverse_acetabular",
+        "lig.head_of_femur"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "l_knee",
+   "label": {
+    "vi": "Gối",
+    "en": "Knee"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_knee_joint",
+       "label": {
+        "vi": "Khớp gối",
+        "en": "Knee joint"
+       },
+       "children": [
+        "lig.knee_capsule",
+        "lig.tibial_collateral",
+        "lig.fibular_collateral",
+        "lig.anterior_cruciate",
+        "lig.posterior_cruciate",
+        "lig.medial_meniscus",
+        "lig.lateral_meniscus",
+        "lig.transverse_knee",
+        "lig.oblique_popliteal",
+        "lig.arcuate_popliteal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_superior_tibiofibular",
+       "label": {
+        "vi": "Khớp chày mác trên",
+        "en": "Superior tibiofibular joint"
+       },
+       "children": [
+        "lig.superior_tibiofibular_capsule",
+        "lig.anterior_fibular_head",
+        "lig.posterior_fibular_head"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "l_leg",
+   "label": {
+    "vi": "Cẳng chân",
+    "en": "Leg"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      "lig.interosseous_membrane_leg"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "l_ankle",
+   "label": {
+    "vi": "Cổ chân",
+    "en": "Ankle"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_inferior_tibiofibular",
+       "label": {
+        "vi": "Khớp chày mác dưới",
+        "en": "Inferior tibiofibular joint"
+       },
+       "children": [
+        "lig.anterior_tibiofibular",
+        "lig.posterior_tibiofibular"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_ankle_joint",
+       "label": {
+        "vi": "Khớp cổ chân",
+        "en": "Ankle joint"
+       },
+       "children": [
+        "lig.deltoid",
+        "lig.anterior_talofibular",
+        "lig.calcaneofibular",
+        "lig.posterior_talofibular"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "l_foot",
+   "label": {
+    "vi": "Bàn chân",
+    "en": "Foot"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "l_foot_joints",
+       "label": {
+        "vi": "Các khớp bàn chân",
+        "en": "Joints of the foot"
+       },
+       "children": [
+        "lig.interosseous_talocalcaneal"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "version": 2,
+ "section": {
+  "id": "head_muscles"
+ },
+ "label": {
+  "vi": "Cơ đầu mặt",
+  "en": "Muscles of the head"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "head_face",
+   "label": {
+    "vi": "Đầu mặt",
+    "en": "Head and face"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "hn_extraocular",
+       "label": {
+        "vi": "Các cơ ngoài nhãn cầu",
+        "en": "Extra-ocular muscles"
+       },
+       "children": [
+        "muscle.levator_palpebrae_superioris",
+        "muscle.superior_rectus",
+        "muscle.inferior_rectus",
+        "muscle.medial_rectus",
+        "muscle.lateral_rectus",
+        "muscle.superior_oblique",
+        "muscle.inferior_oblique",
+        "muscle.common_tendinous_ring"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_epicranius",
+       "label": {
+        "vi": "Các cơ trên sọ",
+        "en": "Epicranius"
+       },
+       "children": [
+        "muscle.frontalis",
+        "muscle.occipitalis",
+        "muscle.temporoparietalis",
+        "muscle.epicranial_aponeurosis"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_eyelid",
+       "label": {
+        "vi": "Các cơ quanh ổ mắt",
+        "en": "Muscles around the orbit"
+       },
+       "children": [
+        "muscle.orbicularis_oculi",
+        "muscle.corrugator_supercilii"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_nose",
+       "label": {
+        "vi": "Các cơ mũi",
+        "en": "Muscles of the nose"
+       },
+       "children": [
+        "muscle.procerus",
+        "muscle.nasalis",
+        "muscle.depressor_septi_nasi"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_mouth",
+       "label": {
+        "vi": "Các cơ quanh miệng",
+        "en": "Muscles around the mouth"
+       },
+       "children": [
+        "muscle.levator_labii_superioris_alaeque_nasi",
+        "muscle.levator_labii_superioris",
+        "muscle.zygomaticus_minor",
+        "muscle.zygomaticus_major",
+        "muscle.levator_anguli_oris",
+        "muscle.risorius",
+        "muscle.depressor_anguli_oris",
+        "muscle.depressor_labii_inferioris",
+        "muscle.mentalis",
+        "muscle.orbicularis_oris",
+        "muscle.buccinator"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_mastication",
+       "label": {
+        "vi": "Các cơ nhai",
+        "en": "Muscles of mastication"
+       },
+       "children": [
+        "muscle.temporalis",
+        "muscle.masseter",
+        "muscle.lateral_pterygoid",
+        "muscle.medial_pterygoid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "hn_tongue",
+       "label": {
+        "vi": "Các cơ lưỡi",
+        "en": "Muscles of the tongue"
+       },
+       "children": [
+        "muscle.genioglossus",
+        "muscle.hyoglossus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "neck",
+   "label": {
+    "vi": "Cổ",
+    "en": "Neck"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "hn_suprahyoid",
+       "label": {
+        "vi": "Các cơ trên móng",
+        "en": "Suprahyoid muscles"
+       },
+       "children": [
+        "muscle.digastric",
+        "muscle.stylohyoid",
+        "muscle.mylohyoid",
+        "muscle.geniohyoid"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
