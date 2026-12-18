@@ -45,6 +45,14 @@
   {
    "id": "vertebral_column_ligaments",
    "url": "content/vertebral_column_ligaments/pack.json"
+  },
+  {
+   "id": "thorax_ligaments",
+   "url": "content/thorax_ligaments/pack.json"
+  },
+  {
+   "id": "pelvis_ligaments",
+   "url": "content/pelvis_ligaments/pack.json"
   }
  ]
 }

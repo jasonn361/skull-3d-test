@@ -1,0 +1,70 @@
+{
+ "version": 2,
+ "section": {
+  "id": "pelvis_ligaments"
+ },
+ "label": {
+  "vi": "Dây chằng khung chậu",
+  "en": "Ligaments of the pelvis"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_pelvis",
+   "label": {
+    "vi": "Khung chậu",
+    "en": "Pelvis"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.sacroiliac",
+       "label": {
+        "vi": "Khớp cùng chậu",
+        "en": "Sacroiliac joint"
+       },
+       "children": [
+        "lig.anterior_sacroiliac",
+        "lig.interosseous_sacroiliac",
+        "lig.posterior_sacroiliac",
+        "lig.sacrotuberous",
+        "lig.sacrospinous"
+       ]
+      },
+      "lig.iliolumbar",
+      "lig.obturator_membrane",
+      {
+       "kind": "group",
+       "id": "lgg.pubic_symphysis",
+       "label": {
+        "vi": "Khớp mu",
+        "en": "Pubic symphysis"
+       },
+       "children": [
+        "lig.interpubic_disc",
+        "lig.superior_pubic",
+        "lig.inferior_pubic"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.sacrococcygeal",
+       "label": {
+        "vi": "Khớp cùng–cụt",
+        "en": "Sacrococcygeal joint"
+       },
+       "children": [
+        "lig.sacrococcygeal",
+        "lig.intercornual"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

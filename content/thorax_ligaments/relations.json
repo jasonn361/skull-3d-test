@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "pack": "thorax_ligaments",
+ "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
+ "relations": [
+  {
+   "id": "r.l.radiate_head_of_rib.rib_6_r.head",
+   "type": "attaches_to",
+   "a": "lig.radiate_head_of_rib",
+   "b": "rib_6_r.head",
+   "depth": "core",
+   "fact": "f.l.radiate_head_of_rib.o"
+  },
+  {
+   "id": "r.l.radiate_head_of_rib.vertebra_t6.body",
+   "type": "attaches_to",
+   "a": "lig.radiate_head_of_rib",
+   "b": "vertebra_t6.body",
+   "depth": "core",
+   "fact": "f.l.radiate_head_of_rib.o"
+  },
+  {
+   "id": "r.l.radiate_head_of_rib.vertebra_t5.body",
+   "type": "attaches_to",
+   "a": "lig.radiate_head_of_rib",
+   "b": "vertebra_t5.body",
+   "depth": "core",
+   "fact": "f.l.radiate_head_of_rib.o"
+  },
+  {
+   "id": "r.l.intra_articular_costal.rib_6_r.crest_of_head",
+   "type": "attaches_to",
+   "a": "lig.intra_articular_costal",
+   "b": "rib_6_r.crest_of_head",
+   "depth": "core",
+   "fact": "f.l.intra_articular_costal.o"
+  },
+  {
+   "id": "r.l.costotransverse.rib_6_r.neck",
+   "type": "attaches_to",
+   "a": "lig.costotransverse",
+   "b": "rib_6_r.neck",
+   "depth": "core",
+   "fact": "f.l.costotransverse.o"
+  },
+  {
+   "id": "r.l.costotransverse.vertebra_t6.transverse_process",
+   "type": "attaches_to",
+   "a": "lig.costotransverse",
+   "b": "vertebra_t6.transverse_process",
+   "depth": "core",
+   "fact": "f.l.costotransverse.o"
+  },
+  {
+   "id": "r.l.external_intercostal_membrane.cartilage.costal_4",
+   "type": "attaches_to",
+   "a": "lig.external_intercostal_membrane",
+   "b": "cartilage.costal_4",
+   "depth": "core",
+   "fact": "f.l.external_intercostal_membrane.o"
+  },
+  {
+   "id": "r.l.internal_intercostal_membrane.rib_6_r.angle",
+   "type": "attaches_to",
+   "a": "lig.internal_intercostal_membrane",
+   "b": "rib_6_r.angle",
+   "depth": "core",
+   "fact": "f.l.internal_intercostal_membrane.o"
+  }
+ ],
+ "notes": []
+}

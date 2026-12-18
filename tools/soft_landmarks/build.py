@@ -422,7 +422,10 @@ def build(rid, work):
                 mv = meshes(rid, 'full')[part]['v']
                 if not ((mv >= lo) & (mv <= hi)).all(axis=1).any():
                     continue
-                f, gap = paint(rid, part, [(bone, None)], others)
+                targets = [(bone, None)]
+                if not part.endswith(('_r', '_l')) and bone.endswith('_r') and bone[:-2] + '_l' in PARTS_OF.get(content_id(bone), ()):
+                    targets.append((bone[:-2] + '_l', None))   # (a midline ligament between a pair of bones, the pubic symphysis: both sides)
+                f, gap = paint(rid, part, targets, others)
                 if f is None or gap > 0.003:
                     continue
                 bc = C.get(content_id(bone)) or {}

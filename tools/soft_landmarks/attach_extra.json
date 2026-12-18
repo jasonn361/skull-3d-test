@@ -1083,5 +1083,206 @@
    "vertebra_l4",
    "vertebra_l5"
   ]
+ },
+ "lig.radiate_head_of_rib": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11",
+   "rib_12",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_c7"
+  ]
+ },
+ "lig.intra_articular_costal": {
+  "attachments": [
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12"
+  ]
+ },
+ "lig.costotransverse": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10"
+  ]
+ },
+ "lig.external_intercostal_membrane": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "cartilage.costal_1",
+   "cartilage.costal_2",
+   "cartilage.costal_3",
+   "cartilage.costal_4",
+   "cartilage.costal_5",
+   "cartilage.costal_6",
+   "cartilage.costal_7",
+   "cartilage.costal_8",
+   "cartilage.costal_9",
+   "cartilage.costal_10",
+   "manubrium",
+   "sternum_body"
+  ]
+ },
+ "lig.internal_intercostal_membrane": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11",
+   "rib_12",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12"
+  ]
+ },
+ "lig.anterior_sacroiliac": {
+  "attachments": [
+   "sacrum",
+   "hip_bone"
+  ]
+ },
+ "lig.interosseous_sacroiliac": {
+  "attachments": [
+   "sacrum",
+   "hip_bone"
+  ]
+ },
+ "lig.posterior_sacroiliac": {
+  "attachments": [
+   "sacrum",
+   "hip_bone"
+  ]
+ },
+ "lig.sacrotuberous": {
+  "attachments": [
+   "sacrum",
+   "coccyx",
+   "hip_bone"
+  ]
+ },
+ "lig.sacrospinous": {
+  "attachments": [
+   "sacrum",
+   "coccyx",
+   "hip_bone"
+  ]
+ },
+ "lig.iliolumbar": {
+  "attachments": [
+   "vertebra_l5",
+   "hip_bone"
+  ]
+ },
+ "lig.obturator_membrane": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.interpubic_disc": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.superior_pubic": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.inferior_pubic": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.sacrococcygeal": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
+ },
+ "lig.intercornual": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
  }
 }

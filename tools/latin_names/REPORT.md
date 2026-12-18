@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1445 entities have a Latin name; 154 have none (TA98 has no term, or held).
+1457 entities have a Latin name; 156 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -103,7 +103,9 @@
 - lateral_cuneiform.metatarsal_3_facet: facet for the third metatarsal
 - lateral_cuneiform.navicular_facet: facet for the navicular
 - lig.dorsal_radioulnar: dorsal radio-ulnar ligament
+- lig.intercornual: intercornual ligament
 - lig.palmar_radioulnar: palmar radio-ulnar ligament
+- lig.sacrococcygeal: sacrococcygeal disc
 - lig.sacroiliac: sacroiliac ligaments
 - mandible.coronoid_notch: coronoid notch
 - maxilla.canine_eminence: canine eminence

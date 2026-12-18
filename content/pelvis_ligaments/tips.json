@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "about": "memory tips two sources share (tools/ligaments/data_pelvis.py); \"checked\": the sources looked at where none was found",
+ "parts": {},
+ "checked": {
+  "lig.anterior_sacroiliac": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.interosseous_sacroiliac": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.posterior_sacroiliac": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.sacrotuberous": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.sacrospinous": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.iliolumbar": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.obturator_membrane": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.interpubic_disc": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.superior_pubic": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.inferior_pubic": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.sacrococcygeal": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.intercornual": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ]
+ }
+}

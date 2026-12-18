@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "about": "memory tips two sources share (tools/ligaments/data_thorax.py); \"checked\": the sources looked at where none was found",
+ "parts": {},
+ "checked": {
+  "lig.radiate_head_of_rib": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs"
+  ],
+  "lig.intra_articular_costal": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs"
+  ],
+  "lig.costotransverse": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs"
+  ],
+  "lig.external_intercostal_membrane": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs"
+  ],
+  "lig.internal_intercostal_membrane": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs"
+  ]
+ }
+}

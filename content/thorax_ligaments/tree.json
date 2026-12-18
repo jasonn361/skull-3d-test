@@ -1,0 +1,53 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_ligaments"
+ },
+ "label": {
+  "vi": "Dây chằng lồng ngực",
+  "en": "Ligaments of the thorax"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_thoracic_cage",
+   "label": {
+    "vi": "Khung xương lồng ngực",
+    "en": "Thoracic cage"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.costovertebral",
+       "label": {
+        "vi": "Khớp đầu sườn",
+        "en": "Joint of the head of the rib (costovertebral joint)"
+       },
+       "children": [
+        "lig.radiate_head_of_rib",
+        "lig.intra_articular_costal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg.costotransverse",
+       "label": {
+        "vi": "Khớp sườn – mỏm ngang",
+        "en": "Costotransverse joint"
+       },
+       "children": [
+        "lig.costotransverse"
+       ]
+      },
+      "lig.external_intercostal_membrane",
+      "lig.internal_intercostal_membrane"
+     ]
+    }
+   ]
+  }
+ ]
+}
