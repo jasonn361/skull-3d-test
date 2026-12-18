@@ -34,6 +34,10 @@ def main():
         parts = lid.split('.')
         for k in range(2, len(parts)):
             owners['.'.join(parts[:k])] = True
+    extra = json.load(open(os.path.join(ROOT, 'tools', 'soft_landmarks', 'attach_extra.json'), encoding='utf-8'))
+    # (parts with no bony attachment of their own, listed with "attachments": []; parts with no action of their own,
+    # listed in the motions file's "static": tendons, aponeuroses)
+    no_marks = {k for k, v in extra.items() if isinstance(v, dict) and v.get('attachments') == []}
     problems, total = [], 0
     for r in reg['regions']:
         if r.get('status') != 'member' or not r.get('layer_of') or not SOFT & set(r.get('layers', [])):
@@ -45,7 +49,8 @@ def main():
         kinds = {}
         for q in qs:
             kinds.setdefault(q['item'], set()).add(q['kind'])
-        motions = read(r['motions'])['muscles'] if r.get('motions') else {}
+        mot = read(r['motions']) if r.get('motions') else {}
+        motions, static = mot.get('muscles', {}), set(mot.get('static', []))
         for p in man['parts']:
             total += 1
             pid = p['id']
@@ -56,11 +61,11 @@ def main():
                 miss.append('names')
             if eid not in latin:
                 miss.append('Latin')
-            if eid not in owners:
+            if eid not in owners and eid not in no_marks:
                 miss.append('landmarks')
             if not {'name_it', 'point_it'} <= kinds.get(eid, set()):
                 miss.append('questions')
-            if p.get('layer') == 'muscle' and pid not in motions:
+            if p.get('layer') == 'muscle' and pid not in motions and pid not in static and eid not in static:
                 miss.append('animation')
             if miss:
                 problems.append((rid, eid, miss))

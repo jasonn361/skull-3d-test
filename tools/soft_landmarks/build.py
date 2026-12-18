@@ -189,12 +189,20 @@ ZA = json.load(open(os.path.join(HERE, 'data', 'za_insertions.json'), encoding='
 EXTRA = json.load(open(os.path.join(HERE, 'attach_extra.json'), encoding='utf-8'))
 
 
+SOFT_ENDS = ('muscle.', 'lig.', 'larynx.')  # ends that are parts of the soft layers' models, not of a bone region
+
+
 def attachments(entity, part, sources):
     """{'origin': [(bone part, landmark id or None)], 'insertion': [...]}, and where each came from."""
     side = part[-1] if part.endswith(('_r', '_l')) else 'r'
     out, how, facts = {'origin': [], 'insertion': []}, {}, {'origin': [], 'insertion': []}
     for r in RELS.get(entity, []):
-        got = resolve(r['b'], side)
+        if r['b'].startswith(SOFT_ENDS[2:]):   # a cartilage kept in a soft layer's model (the larynx): a part there
+            c = '.'.join(r['b'].split('.')[:2])
+            sd = side if part.endswith(('_r', '_l')) else ('r' if r['type'] == 'origin' else 'l')  # (a midline muscle between a pair)
+            got = [(c + '_' + sd if c.endswith('arytenoid_cartilage') else c, None)]
+        else:
+            got = resolve(r['b'], side)
         out[r['type']] += got
         how[r['type']] = 'relations'
         f = fact(r['_region'], r.get('fact'))
@@ -203,7 +211,7 @@ def attachments(entity, part, sources):
     for kind in ('origin', 'insertion'):
         if not out[kind] and EXTRA.get(entity, {}).get(kind):
             for b in EXTRA[entity][kind]:
-                out[kind] += resolve(b, side) if not b.startswith(('muscle.', 'lig.')) else [(b if b.endswith(('_r', '_l')) else f'{b}_{side}', None)]
+                out[kind] += resolve(b, side) if not b.startswith(SOFT_ENDS) else [(b if b.endswith(('_r', '_l')) else f'{b}_{side}', None)]
             how[kind] = 'textbook table'
     for kind, suf in (('origin', '.or'), ('insertion', '.er')):
         if out[kind]:
@@ -236,13 +244,15 @@ def target_points(bone, mark):
     pts = np.vstack([m['v'], m['v'][m['f']].mean(axis=1)])
     if mark:
         _, folder = model_paths(home)
-        lr = os.path.join(folder, 'landmark_regions.json')
-        if not os.path.exists(os.path.join(ROOT, lr)):   # the skull keeps one file per level (models/skull/)
-            lr = next((x for x in (os.path.join(folder, 'landmark_regions_full.json'), os.path.join(folder, home, 'landmark_regions_full.json'))
-                       if os.path.exists(os.path.join(ROOT, x))), lr)
-        marks = read(lr)['marks']
+        if os.path.exists(os.path.join(ROOT, folder, 'landmark_regions.json')):
+            marks = read(os.path.join(folder, 'landmark_regions.json'))['marks']
+        else:   # the skull keeps one file per level (models/skull/landmark_regions_<level>.json), same mark shape
+            marks = read(f'models/{home}/landmark_regions_full.json')['marks']
         key = mark if mark in marks else (f'{mark}@{bone}' if f'{mark}@{bone}' in marks else None)
-        if key and 'full' in marks[key]:
+        if key and 'l' in marks[key].get('full', {}):   # a line mark (a ridge, a line): its points
+            l = np.array([x for seg in marks[key]['full']['l'] for x in seg]).reshape(-1, 6)[:, :3]
+            return np.vstack([l, pts[np.min(np.linalg.norm(pts[:, None, :] - l[None, ::max(1, len(l) // 50), :], axis=2), axis=1) < 0.004]])
+        if key and 't' in marks[key].get('full', {}):
             f = field_of_mark(m, marks[key]['full'])
             inside = np.nonzero(f < 0)[0]
             if len(inside):
@@ -273,7 +283,9 @@ def paint(rid, part, targets, others):
     fulls = meshes(rid, 'full')[part]
     pts = []
     for bone, mark in targets:
-        p = target_points(bone, mark) if not bone.startswith(('muscle.', 'lig.')) else soft_points(others, bone)
+        p = target_points(bone, mark) if not bone.startswith(SOFT_ENDS) else soft_points(others, bone)
+        if p is not None and part.endswith('_l') and bone.endswith('_r'):   # a bone with only its right side built (the arm): mirror it
+            p = p * np.array([-1.0, 1.0, 1.0])
         if p is not None:
             pts.append(p)
     if not pts:
@@ -375,7 +387,8 @@ def build(rid, work):
         sources = p.get('source_object') or []
         sources = sources if isinstance(sources, list) else [x.strip() for x in sources.split(', ')]
         pieces = []   # (card id, names, depth, field, facts, how)
-        if layer == 'muscle':
+        # (an aponeurosis kept in the muscle layer, card type "aponeurosis": attachments as a ligament's, "chỗ bám")
+        if layer == 'muscle' and (mc or {}).get('type') != 'aponeurosis':
             att, how, facts = attachments(entity, part, sources)
             for kind, vi_word, en_word in (('origin', 'nguyên ủy', 'origin'), ('insertion', 'bám tận', 'insertion')):
                 if not att[kind]:
@@ -397,7 +410,10 @@ def build(rid, work):
         else:   # ligaments, capsules, membranes: one piece per bone they hold
             side = part[-1] if part.endswith(('_r', '_l')) else 'r'
             names = sorted({b for pl in PARTS_OF.values() for b in pl if b.endswith('_' + side) or not b.endswith(('_r', '_l'))})
+            allowed = EXTRA.get(entity, {}).get('attachments')
             for bone in names:
+                if allowed is not None and content_id(bone) not in allowed:
+                    continue
                 home = bone_home(bone)
                 if home is None:
                     continue

@@ -1,5 +1,5 @@
 {
- "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch.",
+ "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks).",
  "muscle.iliotibial_tract": {
   "origin": [
    "hip_bone.iliac_crest"
@@ -196,6 +196,174 @@
    "distal_phalanx_3",
    "distal_phalanx_4",
    "distal_phalanx_5"
+  ]
+ },
+ "lig.hip_capsule": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.iliofemoral": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.pubofemoral": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.ischiofemoral": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.zona_orbicularis": {
+  "attachments": []
+ },
+ "lig.acetabular_labrum": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.transverse_acetabular": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.head_of_femur": {
+  "attachments": [
+   "femur",
+   "hip_bone"
+  ]
+ },
+ "lig.knee_capsule": {
+  "attachments": [
+   "femur",
+   "tibia",
+   "patella"
+  ]
+ },
+ "lig.tibial_collateral": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.fibular_collateral": {
+  "attachments": [
+   "femur",
+   "fibula"
+  ]
+ },
+ "lig.anterior_cruciate": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.posterior_cruciate": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.medial_meniscus": {
+  "attachments": [
+   "tibia"
+  ]
+ },
+ "lig.lateral_meniscus": {
+  "attachments": [
+   "tibia"
+  ]
+ },
+ "lig.transverse_knee": {
+  "attachments": []
+ },
+ "lig.oblique_popliteal": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.arcuate_popliteal": {
+  "attachments": [
+   "fibula",
+   "tibia",
+   "femur"
+  ]
+ },
+ "lig.superior_tibiofibular_capsule": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.anterior_fibular_head": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.posterior_fibular_head": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.interosseous_membrane_leg": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.anterior_tibiofibular": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.posterior_tibiofibular": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.deltoid": {
+  "attachments": [
+   "tibia",
+   "talus",
+   "calcaneus",
+   "navicular"
+  ]
+ },
+ "lig.anterior_talofibular": {
+  "attachments": [
+   "fibula",
+   "talus"
+  ]
+ },
+ "lig.calcaneofibular": {
+  "attachments": [
+   "fibula",
+   "calcaneus"
+  ]
+ },
+ "lig.posterior_talofibular": {
+  "attachments": [
+   "fibula",
+   "talus"
+  ]
+ },
+ "lig.interosseous_talocalcaneal": {
+  "attachments": [
+   "talus",
+   "calcaneus"
   ]
  },
  "_trunk_muscles": "thread 'Add trunk muscles' (2026-12-18): intercostals run from the rib above to the rib below; ends on soft parts where the textbook end has no model (perineal body: where the perineal muscles meet it; linea alba; internal oblique for the cremaster)",
