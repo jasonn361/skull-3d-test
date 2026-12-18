@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "head_muscles",
+ "section": "head_muscles",
+ "label": {
+  "vi": "Cơ đầu mặt",
+  "en": "Muscles of the head"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/head_muscles/manifest.json",
+  "landmarks": "models/head_muscles/landmarks.json",
+  "regions": "models/head_muscles/landmark_regions.json"
+ },
+ "vi_draft": true
+}

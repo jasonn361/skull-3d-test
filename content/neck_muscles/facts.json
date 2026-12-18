@@ -1,0 +1,4388 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.muscle.platysma.origin",
+   "about": "muscle.platysma",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bám da cổ",
+    "en": "platysma"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mạc phủ phần trên cơ ngực lớn và cơ delta.",
+    "en": "Origin: the fascia over the upper pectoralis major and deltoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.platysma.insertion",
+   "about": "muscle.platysma",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bám da cổ",
+    "en": "platysma"
+   },
+   "text": {
+    "vi": "Bám tận: bờ dưới xương hàm dưới, da phần dưới mặt và góc miệng.",
+    "en": "Insertion: the lower border of the mandible, the skin of the lower face and the angle of the mouth."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "mandible.body"
+   ]
+  },
+  {
+   "id": "f.muscle.platysma.action",
+   "about": "muscle.platysma",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bám da cổ",
+    "en": "platysma"
+   },
+   "text": {
+    "vi": "Động tác: kéo góc miệng xuống, làm căng da cổ.",
+    "en": "Action: pulls down the corner of the mouth and tightens the skin of the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.platysma.nerve",
+   "about": "muscle.platysma",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bám da cổ",
+    "en": "platysma"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh cổ.",
+    "en": "Nerve supply: facial nerve (CN VII), cervical branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.platysma.blood",
+   "about": "muscle.platysma",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bám da cổ",
+    "en": "platysma"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch dưới cằm và động mạch trên vai.",
+    "en": "Blood supply: the submental and suprascapular arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "sp-facial-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternocleidomastoid.origin",
+   "about": "muscle.sternocleidomastoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ức đòn chũm",
+    "en": "sternocleidomastoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trước cán ức và 1/3 trong xương đòn.",
+    "en": "Origin: the front of the manubrium and the medial third of the clavicle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "manubrium",
+    "clavicle.sternal_end"
+   ]
+  },
+  {
+   "id": "f.muscle.sternocleidomastoid.insertion",
+   "about": "muscle.sternocleidomastoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ức đòn chũm",
+    "en": "sternocleidomastoid"
+   },
+   "text": {
+    "vi": "Bám tận: mặt ngoài mỏm chũm và nửa ngoài đường gáy trên.",
+    "en": "Insertion: the outer surface of the mastoid process and the lateral half of the superior nuchal line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "temporal_bone.mastoid_process",
+    "occipital_bone.superior_nuchal_line"
+   ]
+  },
+  {
+   "id": "f.muscle.sternocleidomastoid.action",
+   "about": "muscle.sternocleidomastoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ức đòn chũm",
+    "en": "sternocleidomastoid"
+   },
+   "text": {
+    "vi": "Động tác: co một bên: nghiêng đầu cùng bên, xoay mặt sang bên đối diện; co hai bên: gấp cổ.",
+    "en": "Action: one side: tilts the head to the same side and turns the face to the other side; both sides: flex the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternocleidomastoid.nerve",
+   "about": "muscle.sternocleidomastoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ức đòn chũm",
+    "en": "sternocleidomastoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh phụ (dây XI).",
+    "en": "Nerve supply: accessory nerve (CN XI)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternocleidomastoid.blood",
+   "about": "muscle.sternocleidomastoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ ức đòn chũm",
+    "en": "sternocleidomastoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chẩm và động mạch giáp trên.",
+    "en": "Blood supply: the occipital and superior thyroid arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternohyoid.origin",
+   "about": "muscle.sternohyoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ức móng",
+    "en": "sternohyoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt sau cán ức và đầu ức xương đòn.",
+    "en": "Origin: the back of the manubrium and the sternal end of the clavicle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "manubrium",
+    "clavicle.sternal_end"
+   ]
+  },
+  {
+   "id": "f.muscle.sternohyoid.insertion",
+   "about": "muscle.sternohyoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ức móng",
+    "en": "sternohyoid"
+   },
+   "text": {
+    "vi": "Bám tận: bờ dưới thân xương móng.",
+    "en": "Insertion: the lower border of the body of the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body"
+   ]
+  },
+  {
+   "id": "f.muscle.sternohyoid.action",
+   "about": "muscle.sternohyoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ức móng",
+    "en": "sternohyoid"
+   },
+   "text": {
+    "vi": "Động tác: hạ xương móng.",
+    "en": "Action: lowers the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternohyoid.nerve",
+   "about": "muscle.sternohyoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ức móng",
+    "en": "sternohyoid"
+   },
+   "text": {
+    "vi": "Thần kinh: quai cổ (C1–C3).",
+    "en": "Nerve supply: ansa cervicalis (C1–C3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternohyoid.blood",
+   "about": "muscle.sternohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ ức móng",
+    "en": "sternohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên.",
+    "en": "Blood supply: the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.omohyoid.origin",
+   "about": "muscle.omohyoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ vai móng",
+    "en": "omohyoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bụng dưới: bờ trên xương vai, gần khuyết vai.",
+    "en": "Origin: inferior belly: the upper border of the scapula, near the suprascapular notch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "scapula.superior_border"
+   ]
+  },
+  {
+   "id": "f.muscle.omohyoid.insertion",
+   "about": "muscle.omohyoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ vai móng",
+    "en": "omohyoid"
+   },
+   "text": {
+    "vi": "Bám tận: bụng trên: bờ dưới thân xương móng (hai bụng nối bằng gân trung gian).",
+    "en": "Insertion: superior belly: the lower border of the body of the hyoid (the two bellies meet at an intermediate tendon)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body"
+   ]
+  },
+  {
+   "id": "f.muscle.omohyoid.action",
+   "about": "muscle.omohyoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ vai móng",
+    "en": "omohyoid"
+   },
+   "text": {
+    "vi": "Động tác: hạ và giữ vững xương móng.",
+    "en": "Action: lowers and steadies the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.omohyoid.nerve",
+   "about": "muscle.omohyoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ vai móng",
+    "en": "omohyoid"
+   },
+   "text": {
+    "vi": "Thần kinh: quai cổ (C1–C3).",
+    "en": "Nerve supply: ansa cervicalis (C1–C3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.omohyoid.blood",
+   "about": "muscle.omohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ vai móng",
+    "en": "omohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên và động mạch giáp dưới.",
+    "en": "Blood supply: the superior and inferior thyroid arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternothyroid.origin",
+   "about": "muscle.sternothyroid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ức giáp",
+    "en": "sternothyroid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt sau cán ức và sụn sườn I.",
+    "en": "Origin: the back of the manubrium and the first costal cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "manubrium",
+    "cartilage.costal_1"
+   ]
+  },
+  {
+   "id": "f.muscle.sternothyroid.insertion",
+   "about": "muscle.sternothyroid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ức giáp",
+    "en": "sternothyroid"
+   },
+   "text": {
+    "vi": "Bám tận: đường chéo sụn giáp.",
+    "en": "Insertion: the oblique line of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "larynx.thyroid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.sternothyroid.action",
+   "about": "muscle.sternothyroid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ức giáp",
+    "en": "sternothyroid"
+   },
+   "text": {
+    "vi": "Động tác: kéo thanh quản xuống.",
+    "en": "Action: pulls the larynx down."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternothyroid.nerve",
+   "about": "muscle.sternothyroid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ức giáp",
+    "en": "sternothyroid"
+   },
+   "text": {
+    "vi": "Thần kinh: quai cổ (C1–C3).",
+    "en": "Nerve supply: ansa cervicalis (C1–C3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.sternothyroid.blood",
+   "about": "muscle.sternothyroid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ ức giáp",
+    "en": "sternothyroid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên.",
+    "en": "Blood supply: the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.thyrohyoid.origin",
+   "about": "muscle.thyrohyoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ giáp móng",
+    "en": "thyrohyoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường chéo sụn giáp.",
+    "en": "Origin: the oblique line of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "larynx.thyroid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.thyrohyoid.insertion",
+   "about": "muscle.thyrohyoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ giáp móng",
+    "en": "thyrohyoid"
+   },
+   "text": {
+    "vi": "Bám tận: bờ dưới thân và sừng lớn xương móng.",
+    "en": "Insertion: the lower border of the body and greater horn of the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body",
+    "hyoid_bone.greater_horn"
+   ]
+  },
+  {
+   "id": "f.muscle.thyrohyoid.action",
+   "about": "muscle.thyrohyoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ giáp móng",
+    "en": "thyrohyoid"
+   },
+   "text": {
+    "vi": "Động tác: hạ xương móng; nâng thanh quản khi xương móng cố định.",
+    "en": "Action: lowers the hyoid; raises the larynx when the hyoid is fixed."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.thyrohyoid.nerve",
+   "about": "muscle.thyrohyoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ giáp móng",
+    "en": "thyrohyoid"
+   },
+   "text": {
+    "vi": "Thần kinh: sợi thần kinh C1 đi theo thần kinh hạ thiệt.",
+    "en": "Nerve supply: C1 fibres carried by the hypoglossal nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.thyrohyoid.blood",
+   "about": "muscle.thyrohyoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ giáp móng",
+    "en": "thyrohyoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch giáp trên.",
+    "en": "Blood supply: the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.longus_colli.origin",
+   "about": "muscle.longus_colli",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dài cổ",
+    "en": "longus colli"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trước cột sống cổ và ngực trên: mỏm ngang các đốt sống cổ giữa và thân các đốt sống ngực trên.",
+    "en": "Origin: the front of the cervical and upper thoracic spine: the transverse processes of the middle cervical vertebrae and the bodies of the upper thoracic vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "vertebra_c4.anterior_tubercle",
+    "vertebra_c6.carotid_tubercle",
+    "vertebra_t8.body"
+   ]
+  },
+  {
+   "id": "f.muscle.longus_colli.insertion",
+   "about": "muscle.longus_colli",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dài cổ",
+    "en": "longus colli"
+   },
+   "text": {
+    "vi": "Bám tận: củ trước cung trước đốt đội và thân các đốt sống cổ trên.",
+    "en": "Insertion: the anterior tubercle on the anterior arch of the atlas and the bodies of the upper cervical vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "atlas.anterior_tubercle",
+    "axis.body"
+   ]
+  },
+  {
+   "id": "f.muscle.longus_colli.action",
+   "about": "muscle.longus_colli",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ dài cổ",
+    "en": "longus colli"
+   },
+   "text": {
+    "vi": "Động tác: gấp cổ.",
+    "en": "Action: flexes the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.longus_colli.nerve",
+   "about": "muscle.longus_colli",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ dài cổ",
+    "en": "longus colli"
+   },
+   "text": {
+    "vi": "Thần kinh: các nhánh trước thần kinh sống cổ (C2–C6).",
+    "en": "Nerve supply: anterior rami of the cervical spinal nerves (C2–C6)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.longus_colli.blood",
+   "about": "muscle.longus_colli",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ dài cổ",
+    "en": "longus colli"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch đốt sống và động mạch hầu lên.",
+    "en": "Blood supply: branches of the vertebral and ascending pharyngeal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.longus_capitis.origin",
+   "about": "muscle.longus_capitis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dài đầu",
+    "en": "longus capitis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: củ trước mỏm ngang các đốt sống C3–C6.",
+    "en": "Origin: the anterior tubercles of the transverse processes of C3–C6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "vertebra_c4.anterior_tubercle",
+    "vertebra_c6.carotid_tubercle"
+   ]
+  },
+  {
+   "id": "f.muscle.longus_capitis.insertion",
+   "about": "muscle.longus_capitis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dài đầu",
+    "en": "longus capitis"
+   },
+   "text": {
+    "vi": "Bám tận: phần nền xương chẩm.",
+    "en": "Insertion: the basilar part of the occipital bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "occipital_bone.basilar_part"
+   ]
+  },
+  {
+   "id": "f.muscle.longus_capitis.action",
+   "about": "muscle.longus_capitis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ dài đầu",
+    "en": "longus capitis"
+   },
+   "text": {
+    "vi": "Động tác: gấp đầu và cổ.",
+    "en": "Action: flexes the head and neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.longus_capitis.nerve",
+   "about": "muscle.longus_capitis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ dài đầu",
+    "en": "longus capitis"
+   },
+   "text": {
+    "vi": "Thần kinh: các nhánh trước thần kinh sống cổ (C1–C3).",
+    "en": "Nerve supply: anterior rami of the cervical spinal nerves (C1–C3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.longus_capitis.blood",
+   "about": "muscle.longus_capitis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ dài đầu",
+    "en": "longus capitis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_anterior.origin",
+   "about": "muscle.rectus_capitis_anterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng đầu trước",
+    "en": "rectus capitis anterior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trước đốt đội, ở khối bên và gốc mỏm ngang.",
+    "en": "Origin: the front of the atlas, at its lateral mass and the root of its transverse process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "atlas.lateral_mass",
+    "atlas.transverse_process"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_anterior.insertion",
+   "about": "muscle.rectus_capitis_anterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng đầu trước",
+    "en": "rectus capitis anterior"
+   },
+   "text": {
+    "vi": "Bám tận: phần nền xương chẩm, trước lồi cầu chẩm.",
+    "en": "Insertion: the basilar part of the occipital bone, in front of the condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "occipital_bone.basilar_part"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_anterior.action",
+   "about": "muscle.rectus_capitis_anterior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng đầu trước",
+    "en": "rectus capitis anterior"
+   },
+   "text": {
+    "vi": "Động tác: gấp đầu.",
+    "en": "Action: flexes the head."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_anterior.nerve",
+   "about": "muscle.rectus_capitis_anterior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng đầu trước",
+    "en": "rectus capitis anterior"
+   },
+   "text": {
+    "vi": "Thần kinh: các nhánh trước C1–C2.",
+    "en": "Nerve supply: anterior rami of C1–C2."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_anterior.blood",
+   "about": "muscle.rectus_capitis_anterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu trước",
+    "en": "rectus capitis anterior"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch đốt sống và động mạch hầu lên.",
+    "en": "Blood supply: branches of the vertebral and ascending pharyngeal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_lateralis.origin",
+   "about": "muscle.rectus_capitis_lateralis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng đầu bên",
+    "en": "rectus capitis lateralis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trên mỏm ngang đốt đội.",
+    "en": "Origin: the upper surface of the transverse process of the atlas."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "atlas.transverse_process"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_lateralis.insertion",
+   "about": "muscle.rectus_capitis_lateralis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng đầu bên",
+    "en": "rectus capitis lateralis"
+   },
+   "text": {
+    "vi": "Bám tận: mỏm cảnh xương chẩm, ngoài lồi cầu chẩm.",
+    "en": "Insertion: the jugular process of the occipital bone, beside the condyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "occipital_bone.condyle"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_lateralis.action",
+   "about": "muscle.rectus_capitis_lateralis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng đầu bên",
+    "en": "rectus capitis lateralis"
+   },
+   "text": {
+    "vi": "Động tác: nghiêng đầu sang cùng bên.",
+    "en": "Action: tilts the head to the same side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_lateralis.nerve",
+   "about": "muscle.rectus_capitis_lateralis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng đầu bên",
+    "en": "rectus capitis lateralis"
+   },
+   "text": {
+    "vi": "Thần kinh: các nhánh trước C1–C2.",
+    "en": "Nerve supply: anterior rami of C1–C2."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_lateralis.blood",
+   "about": "muscle.rectus_capitis_lateralis",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu bên",
+    "en": "rectus capitis lateralis"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm, động mạch đốt sống và động mạch hầu lên.",
+    "en": "Blood supply: branches of the occipital, vertebral and ascending pharyngeal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_anterior.origin",
+   "about": "muscle.scalenus_anterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bậc thang trước",
+    "en": "scalenus anterior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: củ trước mỏm ngang các đốt sống C3–C6.",
+    "en": "Origin: the anterior tubercles of the transverse processes of C3–C6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "vertebra_c4.anterior_tubercle",
+    "vertebra_c6.carotid_tubercle"
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_anterior.insertion",
+   "about": "muscle.scalenus_anterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bậc thang trước",
+    "en": "scalenus anterior"
+   },
+   "text": {
+    "vi": "Bám tận: củ cơ bậc thang trước ở xương sườn I.",
+    "en": "Insertion: the scalene tubercle of the first rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "rib_1.scalene_tubercle"
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_anterior.action",
+   "about": "muscle.scalenus_anterior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bậc thang trước",
+    "en": "scalenus anterior"
+   },
+   "text": {
+    "vi": "Động tác: nâng xương sườn I; gấp và nghiêng cổ.",
+    "en": "Action: raises the first rib; flexes and tilts the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_anterior.nerve",
+   "about": "muscle.scalenus_anterior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bậc thang trước",
+    "en": "scalenus anterior"
+   },
+   "text": {
+    "vi": "Thần kinh: các nhánh trước C5–C6.",
+    "en": "Nerve supply: anterior rami of C5–C6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_anterior.blood",
+   "about": "muscle.scalenus_anterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bậc thang trước",
+    "en": "scalenus anterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_medius.origin",
+   "about": "muscle.scalenus_medius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bậc thang giữa",
+    "en": "scalenus medius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: củ sau mỏm ngang các đốt sống cổ, từ C2 trở xuống.",
+    "en": "Origin: the posterior tubercles of the cervical transverse processes, from C2 downwards."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "axis.transverse_process",
+    "vertebra_c7.transverse_process",
+    "vertebra_c4.posterior_tubercle"
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_medius.insertion",
+   "about": "muscle.scalenus_medius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bậc thang giữa",
+    "en": "scalenus medius"
+   },
+   "text": {
+    "vi": "Bám tận: mặt trên xương sườn I, sau rãnh động mạch dưới đòn.",
+    "en": "Insertion: the upper surface of the first rib, behind the groove for the subclavian artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "rib_1.body"
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_medius.action",
+   "about": "muscle.scalenus_medius",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bậc thang giữa",
+    "en": "scalenus medius"
+   },
+   "text": {
+    "vi": "Động tác: nâng xương sườn I; nghiêng cổ.",
+    "en": "Action: raises the first rib; tilts the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_medius.nerve",
+   "about": "muscle.scalenus_medius",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bậc thang giữa",
+    "en": "scalenus medius"
+   },
+   "text": {
+    "vi": "Thần kinh: các nhánh trước C3–C8.",
+    "en": "Nerve supply: anterior rami of C3–C8."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_medius.blood",
+   "about": "muscle.scalenus_medius",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bậc thang giữa",
+    "en": "scalenus medius"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_posterior.origin",
+   "about": "muscle.scalenus_posterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bậc thang sau",
+    "en": "scalenus posterior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: củ sau mỏm ngang các đốt sống C4–C6.",
+    "en": "Origin: the posterior tubercles of the transverse processes of C4–C6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "vertebra_c4.posterior_tubercle"
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_posterior.insertion",
+   "about": "muscle.scalenus_posterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bậc thang sau",
+    "en": "scalenus posterior"
+   },
+   "text": {
+    "vi": "Bám tận: mặt ngoài xương sườn II.",
+    "en": "Insertion: the outer surface of the second rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "rib_2.body"
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_posterior.action",
+   "about": "muscle.scalenus_posterior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bậc thang sau",
+    "en": "scalenus posterior"
+   },
+   "text": {
+    "vi": "Động tác: nâng xương sườn II; nghiêng cổ.",
+    "en": "Action: raises the second rib; tilts the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_posterior.nerve",
+   "about": "muscle.scalenus_posterior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bậc thang sau",
+    "en": "scalenus posterior"
+   },
+   "text": {
+    "vi": "Thần kinh: các nhánh trước C6–C8.",
+    "en": "Nerve supply: anterior rami of C6–C8."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.scalenus_posterior.blood",
+   "about": "muscle.scalenus_posterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bậc thang sau",
+    "en": "scalenus posterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch cổ lên (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the ascending cervical artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_major.origin",
+   "about": "muscle.rectus_capitis_posterior_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng đầu sau lớn",
+    "en": "rectus capitis posterior major"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt trục.",
+    "en": "Origin: the spinous process of the axis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "axis.spinous_process"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_major.insertion",
+   "about": "muscle.rectus_capitis_posterior_major",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng đầu sau lớn",
+    "en": "rectus capitis posterior major"
+   },
+   "text": {
+    "vi": "Bám tận: phần ngoài đường gáy dưới.",
+    "en": "Insertion: the lateral part of the inferior nuchal line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "occipital_bone.inferior_nuchal_line"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_major.action",
+   "about": "muscle.rectus_capitis_posterior_major",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng đầu sau lớn",
+    "en": "rectus capitis posterior major"
+   },
+   "text": {
+    "vi": "Động tác: duỗi đầu và xoay đầu sang cùng bên.",
+    "en": "Action: extends the head and turns it to the same side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_major.nerve",
+   "about": "muscle.rectus_capitis_posterior_major",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng đầu sau lớn",
+    "en": "rectus capitis posterior major"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
+    "en": "Nerve supply: suboccipital nerve (C1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_major.blood",
+   "about": "muscle.rectus_capitis_posterior_major",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu sau lớn",
+    "en": "rectus capitis posterior major"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_minor.origin",
+   "about": "muscle.rectus_capitis_posterior_minor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng đầu sau bé",
+    "en": "rectus capitis posterior minor"
+   },
+   "text": {
+    "vi": "Nguyên ủy: củ sau đốt đội.",
+    "en": "Origin: the posterior tubercle of the atlas."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "atlas.posterior_tubercle"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_minor.insertion",
+   "about": "muscle.rectus_capitis_posterior_minor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng đầu sau bé",
+    "en": "rectus capitis posterior minor"
+   },
+   "text": {
+    "vi": "Bám tận: phần trong đường gáy dưới.",
+    "en": "Insertion: the medial part of the inferior nuchal line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "occipital_bone.inferior_nuchal_line"
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_minor.action",
+   "about": "muscle.rectus_capitis_posterior_minor",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng đầu sau bé",
+    "en": "rectus capitis posterior minor"
+   },
+   "text": {
+    "vi": "Động tác: duỗi đầu.",
+    "en": "Action: extends the head."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_minor.nerve",
+   "about": "muscle.rectus_capitis_posterior_minor",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng đầu sau bé",
+    "en": "rectus capitis posterior minor"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
+    "en": "Nerve supply: suboccipital nerve (C1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.rectus_capitis_posterior_minor.blood",
+   "about": "muscle.rectus_capitis_posterior_minor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ thẳng đầu sau bé",
+    "en": "rectus capitis posterior minor"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_superior.origin",
+   "about": "muscle.obliquus_capitis_superior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chéo đầu trên",
+    "en": "obliquus capitis superior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt đội.",
+    "en": "Origin: the transverse process of the atlas."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "atlas.transverse_process"
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_superior.insertion",
+   "about": "muscle.obliquus_capitis_superior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chéo đầu trên",
+    "en": "obliquus capitis superior"
+   },
+   "text": {
+    "vi": "Bám tận: xương chẩm, ở phần ngoài đường gáy dưới.",
+    "en": "Insertion: the occipital bone at the lateral part of the inferior nuchal line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "occipital_bone.inferior_nuchal_line"
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_superior.action",
+   "about": "muscle.obliquus_capitis_superior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chéo đầu trên",
+    "en": "obliquus capitis superior"
+   },
+   "text": {
+    "vi": "Động tác: duỗi đầu và nghiêng đầu sang cùng bên.",
+    "en": "Action: extends the head and tilts it to the same side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_superior.nerve",
+   "about": "muscle.obliquus_capitis_superior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chéo đầu trên",
+    "en": "obliquus capitis superior"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
+    "en": "Nerve supply: suboccipital nerve (C1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_superior.blood",
+   "about": "muscle.obliquus_capitis_superior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo đầu trên",
+    "en": "obliquus capitis superior"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_inferior.origin",
+   "about": "muscle.obliquus_capitis_inferior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chéo đầu dưới",
+    "en": "obliquus capitis inferior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt trục.",
+    "en": "Origin: the spinous process of the axis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "axis.spinous_process"
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_inferior.insertion",
+   "about": "muscle.obliquus_capitis_inferior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chéo đầu dưới",
+    "en": "obliquus capitis inferior"
+   },
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt đội.",
+    "en": "Insertion: the transverse process of the atlas."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "atlas.transverse_process"
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_inferior.action",
+   "about": "muscle.obliquus_capitis_inferior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chéo đầu dưới",
+    "en": "obliquus capitis inferior"
+   },
+   "text": {
+    "vi": "Động tác: xoay đầu (đốt đội) sang cùng bên.",
+    "en": "Action: turns the head (the atlas) to the same side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_inferior.nerve",
+   "about": "muscle.obliquus_capitis_inferior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chéo đầu dưới",
+    "en": "obliquus capitis inferior"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh dưới chẩm (C1).",
+    "en": "Nerve supply: suboccipital nerve (C1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.obliquus_capitis_inferior.blood",
+   "about": "muscle.obliquus_capitis_inferior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ chéo đầu dưới",
+    "en": "obliquus capitis inferior"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch chẩm và động mạch đốt sống.",
+    "en": "Blood supply: branches of the occipital and vertebral arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_pharyngeal_constrictor.origin",
+   "about": "muscle.superior_pharyngeal_constrictor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khít hầu trên",
+    "en": "superior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Nguyên ủy: móc chân bướm, đường đan chân bướm – hàm dưới, đầu sau đường hàm móng và bên lưỡi.",
+    "en": "Origin: the pterygoid hamulus, the pterygomandibular raphe, the back end of the mylohyoid line and the side of the tongue."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "sphenoid_bone.pterygoid_hamulus",
+    "mandible.mylohyoid_line"
+   ]
+  },
+  {
+   "id": "f.muscle.superior_pharyngeal_constrictor.insertion",
+   "about": "muscle.superior_pharyngeal_constrictor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khít hầu trên",
+    "en": "superior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Bám tận: củ hầu xương chẩm và đường đan hầu.",
+    "en": "Insertion: the pharyngeal tubercle of the occipital bone and the pharyngeal raphe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "occipital_bone.pharyngeal_tubercle"
+   ]
+  },
+  {
+   "id": "f.muscle.superior_pharyngeal_constrictor.action",
+   "about": "muscle.superior_pharyngeal_constrictor",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ khít hầu trên",
+    "en": "superior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Động tác: thắt hầu khi nuốt.",
+    "en": "Action: squeezes the pharynx in swallowing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_pharyngeal_constrictor.nerve",
+   "about": "muscle.superior_pharyngeal_constrictor",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ khít hầu trên",
+    "en": "superior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Thần kinh: đám rối hầu (dây X).",
+    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.superior_pharyngeal_constrictor.blood",
+   "about": "muscle.superior_pharyngeal_constrictor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khít hầu trên",
+    "en": "superior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên và các nhánh của động mạch mặt.",
+    "en": "Blood supply: the ascending pharyngeal artery and branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.middle_pharyngeal_constrictor.origin",
+   "about": "muscle.middle_pharyngeal_constrictor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khít hầu giữa",
+    "en": "middle pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Nguyên ủy: sừng lớn, sừng bé xương móng và dây chằng trâm móng.",
+    "en": "Origin: the greater and lesser horns of the hyoid and the stylohyoid ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.greater_horn",
+    "hyoid_bone.lesser_horn"
+   ]
+  },
+  {
+   "id": "f.muscle.middle_pharyngeal_constrictor.insertion",
+   "about": "muscle.middle_pharyngeal_constrictor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khít hầu giữa",
+    "en": "middle pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Bám tận: đường đan hầu.",
+    "en": "Insertion: the pharyngeal raphe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.middle_pharyngeal_constrictor.action",
+   "about": "muscle.middle_pharyngeal_constrictor",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ khít hầu giữa",
+    "en": "middle pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Động tác: thắt hầu khi nuốt.",
+    "en": "Action: squeezes the pharynx in swallowing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.middle_pharyngeal_constrictor.nerve",
+   "about": "muscle.middle_pharyngeal_constrictor",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ khít hầu giữa",
+    "en": "middle pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Thần kinh: đám rối hầu (dây X).",
+    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.middle_pharyngeal_constrictor.blood",
+   "about": "muscle.middle_pharyngeal_constrictor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khít hầu giữa",
+    "en": "middle pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên.",
+    "en": "Blood supply: the ascending pharyngeal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_pharyngeal_constrictor.origin",
+   "about": "muscle.inferior_pharyngeal_constrictor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khít hầu dưới",
+    "en": "inferior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường chéo sụn giáp và mặt bên sụn nhẫn.",
+    "en": "Origin: the oblique line of the thyroid cartilage and the side of the cricoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "larynx.thyroid_cartilage",
+    "larynx.cricoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_pharyngeal_constrictor.insertion",
+   "about": "muscle.inferior_pharyngeal_constrictor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khít hầu dưới",
+    "en": "inferior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Bám tận: đường đan hầu.",
+    "en": "Insertion: the pharyngeal raphe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.inferior_pharyngeal_constrictor.action",
+   "about": "muscle.inferior_pharyngeal_constrictor",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ khít hầu dưới",
+    "en": "inferior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Động tác: thắt hầu khi nuốt.",
+    "en": "Action: squeezes the pharynx in swallowing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_pharyngeal_constrictor.nerve",
+   "about": "muscle.inferior_pharyngeal_constrictor",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ khít hầu dưới",
+    "en": "inferior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Thần kinh: đám rối hầu (dây X).",
+    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.inferior_pharyngeal_constrictor.blood",
+   "about": "muscle.inferior_pharyngeal_constrictor",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khít hầu dưới",
+    "en": "inferior pharyngeal constrictor"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên.",
+    "en": "Blood supply: the ascending pharyngeal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stylopharyngeus.origin",
+   "about": "muscle.stylopharyngeus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ trâm hầu",
+    "en": "stylopharyngeus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trong mỏm trâm xương thái dương.",
+    "en": "Origin: the inner side of the styloid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "temporal_bone.styloid_process"
+   ]
+  },
+  {
+   "id": "f.muscle.stylopharyngeus.insertion",
+   "about": "muscle.stylopharyngeus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ trâm hầu",
+    "en": "stylopharyngeus"
+   },
+   "text": {
+    "vi": "Bám tận: thành hầu và bờ sau sụn giáp.",
+    "en": "Insertion: the wall of the pharynx and the back border of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "larynx.thyroid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.stylopharyngeus.action",
+   "about": "muscle.stylopharyngeus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ trâm hầu",
+    "en": "stylopharyngeus"
+   },
+   "text": {
+    "vi": "Động tác: nâng hầu và thanh quản khi nuốt.",
+    "en": "Action: raises the pharynx and larynx in swallowing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stylopharyngeus.nerve",
+   "about": "muscle.stylopharyngeus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ trâm hầu",
+    "en": "stylopharyngeus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh thiệt hầu (dây IX).",
+    "en": "Nerve supply: glossopharyngeal nerve (CN IX)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stylopharyngeus.blood",
+   "about": "muscle.stylopharyngeus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ trâm hầu",
+    "en": "stylopharyngeus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch hầu lên.",
+    "en": "Blood supply: the ascending pharyngeal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.palatopharyngeus.origin",
+   "about": "muscle.palatopharyngeus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khẩu cái hầu",
+    "en": "palatopharyngeus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: cân khẩu cái và bờ sau khẩu cái cứng.",
+    "en": "Origin: the palatine aponeurosis and the back edge of the hard palate."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "hard_palate"
+   ]
+  },
+  {
+   "id": "f.muscle.palatopharyngeus.insertion",
+   "about": "muscle.palatopharyngeus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khẩu cái hầu",
+    "en": "palatopharyngeus"
+   },
+   "text": {
+    "vi": "Bám tận: thành hầu và bờ sau sụn giáp.",
+    "en": "Insertion: the wall of the pharynx and the back border of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ],
+   "bones": [
+    "larynx.thyroid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.palatopharyngeus.action",
+   "about": "muscle.palatopharyngeus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ khẩu cái hầu",
+    "en": "palatopharyngeus"
+   },
+   "text": {
+    "vi": "Động tác: nâng hầu và thanh quản, khép cung khẩu cái hầu khi nuốt.",
+    "en": "Action: raises the pharynx and larynx and narrows the palatopharyngeal arch in swallowing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.palatopharyngeus.nerve",
+   "about": "muscle.palatopharyngeus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ khẩu cái hầu",
+    "en": "palatopharyngeus"
+   },
+   "text": {
+    "vi": "Thần kinh: đám rối hầu (dây X).",
+    "en": "Nerve supply: pharyngeal plexus (vagus nerve, CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.palatopharyngeus.blood",
+   "about": "muscle.palatopharyngeus",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ khẩu cái hầu",
+    "en": "palatopharyngeus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch mặt.",
+    "en": "Blood supply: branches of the facial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.cricothyroid.origin",
+   "about": "muscle.cricothyroid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trước – ngoài cung sụn nhẫn.",
+    "en": "Origin: the front and side of the arch of the cricoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.cricoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.cricothyroid.insertion",
+   "about": "muscle.cricothyroid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Bám tận: bờ dưới và sừng dưới sụn giáp.",
+    "en": "Insertion: the lower border and inferior horn of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.thyroid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.cricothyroid.action",
+   "about": "muscle.cricothyroid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Động tác: nghiêng sụn giáp ra trước, làm căng dây thanh.",
+    "en": "Action: tilts the thyroid cartilage forward, tensing the vocal folds."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.cricothyroid.nerve",
+   "about": "muscle.cricothyroid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Thần kinh: nhánh ngoài thần kinh thanh quản trên (dây X).",
+    "en": "Nerve supply: external branch of the superior laryngeal nerve (CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.cricothyroid.blood",
+   "about": "muscle.cricothyroid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Mạch máu: nhánh nhẫn giáp của động mạch giáp trên.",
+    "en": "Blood supply: the cricothyroid branch of the superior thyroid artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-muscle-articles"
+    },
+    {
+     "ref": "kh-artery-articles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.posterior_crico_arytenoid.origin",
+   "about": "muscle.posterior_crico_arytenoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nhẫn phễu sau",
+    "en": "posterior crico-arytenoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt sau mảnh sụn nhẫn.",
+    "en": "Origin: the back of the lamina of the cricoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.cricoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.posterior_crico_arytenoid.insertion",
+   "about": "muscle.posterior_crico_arytenoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nhẫn phễu sau",
+    "en": "posterior crico-arytenoid"
+   },
+   "text": {
+    "vi": "Bám tận: mỏm cơ sụn phễu.",
+    "en": "Insertion: the muscular process of the arytenoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.arytenoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.posterior_crico_arytenoid.action",
+   "about": "muscle.posterior_crico_arytenoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nhẫn phễu sau",
+    "en": "posterior crico-arytenoid"
+   },
+   "text": {
+    "vi": "Động tác: mở thanh môn (cơ duy nhất mở thanh môn).",
+    "en": "Action: opens the glottis (the only muscle that does)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.posterior_crico_arytenoid.nerve",
+   "about": "muscle.posterior_crico_arytenoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nhẫn phễu sau",
+    "en": "posterior crico-arytenoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
+    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.posterior_crico_arytenoid.blood",
+   "about": "muscle.posterior_crico_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhẫn phễu sau",
+    "en": "posterior crico-arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_crico_arytenoid.origin",
+   "about": "muscle.lateral_crico_arytenoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nhẫn phễu bên",
+    "en": "lateral crico-arytenoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bờ trên cung sụn nhẫn.",
+    "en": "Origin: the upper border of the arch of the cricoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.cricoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_crico_arytenoid.insertion",
+   "about": "muscle.lateral_crico_arytenoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nhẫn phễu bên",
+    "en": "lateral crico-arytenoid"
+   },
+   "text": {
+    "vi": "Bám tận: mỏm cơ sụn phễu.",
+    "en": "Insertion: the muscular process of the arytenoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.arytenoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_crico_arytenoid.action",
+   "about": "muscle.lateral_crico_arytenoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nhẫn phễu bên",
+    "en": "lateral crico-arytenoid"
+   },
+   "text": {
+    "vi": "Động tác: khép thanh môn.",
+    "en": "Action: closes the glottis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_crico_arytenoid.nerve",
+   "about": "muscle.lateral_crico_arytenoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nhẫn phễu bên",
+    "en": "lateral crico-arytenoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
+    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.lateral_crico_arytenoid.blood",
+   "about": "muscle.lateral_crico_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ nhẫn phễu bên",
+    "en": "lateral crico-arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.thyro_arytenoid.origin",
+   "about": "muscle.thyro_arytenoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trong góc sụn giáp.",
+    "en": "Origin: the inner surface of the angle of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.thyroid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.thyro_arytenoid.insertion",
+   "about": "muscle.thyro_arytenoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Bám tận: mặt trước – ngoài sụn phễu; phần giáp nắp tới bờ sụn nắp thanh môn.",
+    "en": "Insertion: the front and side of the arytenoid cartilage; its thyro-epiglottic part reaches the epiglottis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.arytenoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.thyro_arytenoid.action",
+   "about": "muscle.thyro_arytenoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Động tác: khép thanh môn, làm chùng dây thanh.",
+    "en": "Action: closes the glottis and slackens the vocal folds."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.thyro_arytenoid.nerve",
+   "about": "muscle.thyro_arytenoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
+    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.thyro_arytenoid.blood",
+   "about": "muscle.thyro_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.oblique_arytenoid.origin",
+   "about": "muscle.oblique_arytenoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ phễu chéo",
+    "en": "oblique arytenoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm cơ sụn phễu một bên.",
+    "en": "Origin: the muscular process of one arytenoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.arytenoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.oblique_arytenoid.insertion",
+   "about": "muscle.oblique_arytenoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ phễu chéo",
+    "en": "oblique arytenoid"
+   },
+   "text": {
+    "vi": "Bám tận: đỉnh sụn phễu bên đối diện; phần phễu nắp đi tiếp trong nếp phễu nắp.",
+    "en": "Insertion: the apex of the opposite arytenoid; its ary-epiglottic part continues in the ary-epiglottic fold."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.arytenoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.oblique_arytenoid.action",
+   "about": "muscle.oblique_arytenoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ phễu chéo",
+    "en": "oblique arytenoid"
+   },
+   "text": {
+    "vi": "Động tác: khép thanh môn và lỗ vào thanh quản.",
+    "en": "Action: closes the glottis and the laryngeal inlet."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.oblique_arytenoid.nerve",
+   "about": "muscle.oblique_arytenoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ phễu chéo",
+    "en": "oblique arytenoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
+    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.oblique_arytenoid.blood",
+   "about": "muscle.oblique_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ phễu chéo",
+    "en": "oblique arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.transverse_arytenoid.origin",
+   "about": "muscle.transverse_arytenoid",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ phễu ngang",
+    "en": "transverse arytenoid"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt sau sụn phễu một bên.",
+    "en": "Origin: the back of one arytenoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.arytenoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.transverse_arytenoid.insertion",
+   "about": "muscle.transverse_arytenoid",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ phễu ngang",
+    "en": "transverse arytenoid"
+   },
+   "text": {
+    "vi": "Bám tận: mặt sau sụn phễu bên đối diện.",
+    "en": "Insertion: the back of the other arytenoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ],
+   "bones": [
+    "larynx.arytenoid_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.transverse_arytenoid.action",
+   "about": "muscle.transverse_arytenoid",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ phễu ngang",
+    "en": "transverse arytenoid"
+   },
+   "text": {
+    "vi": "Động tác: kéo hai sụn phễu lại gần nhau, khép thanh môn.",
+    "en": "Action: draws the arytenoids together, closing the glottis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.transverse_arytenoid.nerve",
+   "about": "muscle.transverse_arytenoid",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ phễu ngang",
+    "en": "transverse arytenoid"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh thanh quản quặt ngược (dây X).",
+    "en": "Nerve supply: recurrent laryngeal nerve (CN X)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.transverse_arytenoid.blood",
+   "about": "muscle.transverse_arytenoid",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ phễu ngang",
+    "en": "transverse arytenoid"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thanh quản trên (nhánh của động mạch giáp trên) và động mạch thanh quản dưới (nhánh của động mạch giáp dưới).",
+    "en": "Blood supply: the superior laryngeal artery (from the superior thyroid artery) and the inferior laryngeal artery (from the inferior thyroid artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-muscle-articles"
+    },
+    {
+     "ref": "wp-artery-articles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_superficial_neck.members",
+   "about": "hn_superficial_neck",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ nông vùng cổ gồm: cơ bám da cổ, cơ ức đòn chũm.",
+    "en": "Superficial muscles of the neck: platysma, sternocleidomastoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-posterior-triangle"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_infrahyoid.members",
+   "about": "hn_infrahyoid",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ dưới móng gồm: cơ ức móng, cơ vai móng, cơ ức giáp, cơ giáp móng.",
+    "en": "Infrahyoid muscles: sternohyoid, omohyoid, sternothyroid, thyrohyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-infrahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_prevertebral.members",
+   "about": "hn_prevertebral",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ trước cột sống gồm: cơ dài cổ, cơ dài đầu, cơ thẳng đầu trước.",
+    "en": "Prevertebral muscles: longus colli, longus capitis, rectus capitis anterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-prevertebral"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_lateral_vertebral.members",
+   "about": "hn_lateral_vertebral",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ bên cột sống gồm: cơ thẳng đầu bên, cơ bậc thang trước, cơ bậc thang giữa, cơ bậc thang sau.",
+    "en": "Lateral vertebral muscles: rectus capitis lateralis, scalenus anterior, scalenus medius, scalenus posterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-scalene"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_suboccipital.members",
+   "about": "hn_suboccipital",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ dưới chẩm gồm: cơ thẳng đầu sau lớn, cơ thẳng đầu sau bé, cơ chéo đầu trên, cơ chéo đầu dưới.",
+    "en": "Suboccipital muscles: rectus capitis posterior major, rectus capitis posterior minor, obliquus capitis superior, obliquus capitis inferior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suboccipital"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_pharynx.members",
+   "about": "hn_pharynx",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ hầu gồm: cơ khít hầu trên, cơ khít hầu giữa, cơ khít hầu dưới, cơ trâm hầu, cơ khẩu cái hầu.",
+    "en": "Muscles of the pharynx: superior pharyngeal constrictor, middle pharyngeal constrictor, inferior pharyngeal constrictor, stylopharyngeus, palatopharyngeus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-pharynx"
+    },
+    {
+     "ref": "tyh-mui-hau"
+    },
+    {
+     "ref": "dt-hau"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_larynx.members",
+   "about": "hn_larynx",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ thanh quản gồm: cơ nhẫn giáp, cơ nhẫn phễu sau, cơ nhẫn phễu bên, cơ giáp phễu, cơ phễu chéo, cơ phễu ngang.",
+    "en": "Muscles of the larynx: cricothyroid, posterior crico-arytenoid, lateral crico-arytenoid, thyro-arytenoid, oblique arytenoid, transverse arytenoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.thyroid_cartilage.identity",
+   "about": "larynx.thyroid_cartilage",
+   "kind": "identity",
+   "text": {
+    "vi": "Sụn giáp là sụn lớn nhất của thanh quản, gồm hai mảnh nối nhau ở phía trước.",
+    "en": "The thyroid cartilage is the largest laryngeal cartilage: two plates (laminae) joined at the front."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.thyroid_cartilage.prominence",
+   "about": "larynx.thyroid_cartilage",
+   "kind": "identity",
+   "text": {
+    "vi": "Chỗ hai mảnh gặp nhau tạo lồi thanh quản (quả táo Adam), thấy rõ ở nam giới.",
+    "en": "Where the plates meet they form the laryngeal prominence (Adam's apple), easy to see in men."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.thyroid_cartilage.horns",
+   "about": "larynx.thyroid_cartilage",
+   "kind": "identity",
+   "text": {
+    "vi": "Bờ sau mỗi mảnh kéo dài thành sừng trên (nối với xương móng) và sừng dưới (khớp với sụn nhẫn).",
+    "en": "The back border of each plate runs up as the superior horn (tied to the hyoid) and down as the inferior horn (jointed to the cricoid)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.cricoid_cartilage.identity",
+   "about": "larynx.cricoid_cartilage",
+   "kind": "identity",
+   "text": {
+    "vi": "Sụn nhẫn là vòng sụn kín duy nhất của đường thở, hình nhẫn có mặt: mảnh rộng ở sau, cung hẹp ở trước.",
+    "en": "The cricoid is the only complete ring of cartilage in the airway, shaped like a signet ring: a broad plate behind, a narrow arch in front."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.cricoid_cartilage.level",
+   "about": "larynx.cricoid_cartilage",
+   "kind": "identity",
+   "text": {
+    "vi": "Sụn nhẫn ở ngang đốt sống cổ VI, là giới hạn dưới của thanh quản.",
+    "en": "It lies at the level of C6 and marks the lower end of the larynx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.arytenoid_cartilage.identity",
+   "about": "larynx.arytenoid_cartilage",
+   "kind": "identity",
+   "text": {
+    "vi": "Hai sụn phễu hình tháp ngồi trên bờ trên mảnh sụn nhẫn.",
+    "en": "The two arytenoid cartilages are small pyramids sitting on the upper border of the cricoid plate."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.arytenoid_cartilage.processes",
+   "about": "larynx.arytenoid_cartilage",
+   "kind": "identity",
+   "text": {
+    "vi": "Mỗi sụn phễu có mỏm thanh âm (dây thanh bám) và mỏm cơ (các cơ nhẫn phễu bám).",
+    "en": "Each has a vocal process (for the vocal fold) and a muscular process (for the crico-arytenoid muscles)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.epiglottis.identity",
+   "about": "larynx.epiglottis",
+   "kind": "identity",
+   "text": {
+    "vi": "Sụn nắp thanh môn là mảnh sụn chun hình lá ở lối vào thanh quản; cuống của nó bám vào mặt sau sụn giáp.",
+    "en": "The epiglottis is a leaf-shaped plate of elastic cartilage at the entrance of the larynx; its stalk is fixed behind the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  },
+  {
+   "id": "f.larynx.epiglottis.swallow",
+   "about": "larynx.epiglottis",
+   "kind": "identity",
+   "text": {
+    "vi": "Khi nuốt, sụn nắp thanh môn ngả ra sau, đậy lối vào thanh quản.",
+    "en": "When we swallow it tips back to close the entrance of the larynx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-larynx-cartilages"
+    },
+    {
+     "ref": "ykhoa-thanh-quan"
+    }
+   ]
+  }
+ ],
+ "muscles": []
+}

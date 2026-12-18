@@ -1509,6 +1509,76 @@
 "ta": "A02.1.00.082",
 "ta_en": "fossa for lacrimal sac"
 },
+"larynx.arytenoid_cartilage.apex": {
+"la": "apex cartilaginis arytenoideae",
+"ta": "A06.2.04.012",
+"ta_en": "apex of arytenoid cartilage"
+},
+"larynx.arytenoid_cartilage.base": {
+"la": "basis cartilaginis arytenoideae",
+"ta": "A06.2.04.003",
+"ta_en": "base of arytenoid cartilage"
+},
+"larynx.arytenoid_cartilage.vocal_process": {
+"la": "processus vocalis",
+"ta": "A06.2.04.005",
+"ta_en": "vocal process"
+},
+"larynx.cricoid_cartilage": {
+"la": "cartilago cricoidea",
+"ta": "A06.2.03.001",
+"ta_en": "cricoid cartilage"
+},
+"larynx.cricoid_cartilage.arch": {
+"la": "arcus cartilaginis cricoideae",
+"ta": "A06.2.03.002",
+"ta_en": "arch of cricoid cartilage"
+},
+"larynx.cricoid_cartilage.lamina": {
+"la": "lamina cartilaginis cricoideae",
+"ta": "A06.2.03.003",
+"ta_en": "lamina of cricoid cartilage"
+},
+"larynx.epiglottis": {
+"la": "epiglottis",
+"ta": "A06.2.07.001",
+"ta_en": "epiglottis"
+},
+"larynx.epiglottis.stalk": {
+"la": "petiolus epiglottidis",
+"ta": "A06.2.07.003",
+"ta_en": "stalk of epiglottis"
+},
+"larynx.thyroid_cartilage": {
+"la": "cartilago thyroidea",
+"ta": "A06.2.02.002",
+"ta_en": "thyroid cartilage"
+},
+"larynx.thyroid_cartilage.inferior_horn": {
+"la": "cornu inferius",
+"ta": "A06.2.02.011",
+"ta_en": "inferior horn"
+},
+"larynx.thyroid_cartilage.lamina": {
+"la": "lamina",
+"ta": "A06.2.02.004",
+"ta_en": "lamina"
+},
+"larynx.thyroid_cartilage.laryngeal_prominence": {
+"la": "prominentia laryngea",
+"ta": "A06.2.02.003",
+"ta_en": "laryngeal prominence"
+},
+"larynx.thyroid_cartilage.oblique_line": {
+"la": "linea obliqua",
+"ta": "A06.2.02.009",
+"ta_en": "oblique line"
+},
+"larynx.thyroid_cartilage.superior_horn": {
+"la": "cornu superius",
+"ta": "A06.2.02.010",
+"ta_en": "superior horn"
+},
 "lateral_cuneiform": {
 "la": "os cuneiforme laterale",
 "ta": "A02.5.15.001",
@@ -2614,15 +2684,45 @@
 "ta": "A04.5.04.011",
 "ta_en": "ischiococcygeus"
 },
+"muscle.common_tendinous_ring": {
+"la": "anulus tendineus communis",
+"ta": "A15.2.07.015",
+"ta_en": "common tendinous ring"
+},
 "muscle.coracobrachialis": {
 "la": "m. coracobrachialis",
 "ta": "A04.6.02.017",
 "ta_en": "coracobrachialis"
 },
+"muscle.corrugator_supercilii": {
+"la": "m. corrugator supercilii",
+"ta": "A04.1.03.018",
+"ta_en": "corrugator supercilii"
+},
+"muscle.cricothyroid": {
+"la": "m. cricothyroideus",
+"ta": "A06.2.08.001",
+"ta_en": "cricothyroid"
+},
 "muscle.deltoid": {
 "la": "m. deltoideus",
 "ta": "A04.6.02.002",
 "ta_en": "deltoid"
+},
+"muscle.depressor_anguli_oris": {
+"la": "m. depressor anguli oris",
+"ta": "A04.1.03.026",
+"ta_en": "depressor anguli oris"
+},
+"muscle.depressor_labii_inferioris": {
+"la": "m. depressor labii inferioris",
+"ta": "A04.1.03.033",
+"ta_en": "depressor labii inferioris"
+},
+"muscle.depressor_septi_nasi": {
+"la": "m. depressor septi nasi",
+"ta": "A04.1.03.012",
+"ta_en": "depressor septi nasi"
 },
 "muscle.diaphragm": {
 "la": "diaphragma",
@@ -2638,6 +2738,11 @@
 "la": "mm. interossei dorsales",
 "ta": "A04.6.02.066",
 "ta_en": "dorsal interossei"
+},
+"muscle.epicranial_aponeurosis": {
+"la": "galea aponeurotica",
+"ta": "A04.1.03.007",
+"ta_en": "epicranial aponeurosis"
 },
 "muscle.extensor_carpi_radialis_brevis": {
 "la": "m. radialis brevis extensor carpi",
@@ -2774,6 +2879,11 @@
 "ta": "A04.6.02.037",
 "ta_en": "flexor pollicis longus"
 },
+"muscle.frontalis": {
+"la": "venter frontalis",
+"ta": "A04.1.03.004",
+"ta_en": "frontal belly"
+},
 "muscle.gastrocnemius": {
 "la": "m. gastrocnemius",
 "ta": "A04.7.02.044",
@@ -2809,6 +2919,11 @@
 "ta": "A04.7.02.030",
 "ta_en": "gracilis"
 },
+"muscle.hyoglossus": {
+"la": "m. hyoglossus",
+"ta": "A05.1.04.102",
+"ta_en": "hyoglossus"
+},
 "muscle.iliacus": {
 "la": "m. iliacus",
 "ta": "A04.7.02.003",
@@ -2829,6 +2944,16 @@
 "ta": "A04.7.02.014",
 "ta_en": "gemellus inferior"
 },
+"muscle.inferior_oblique": {
+"la": "m. obliquus inferior",
+"ta": "A15.2.07.019",
+"ta_en": "inferior oblique"
+},
+"muscle.inferior_rectus": {
+"la": "m. rectus inferior",
+"ta": "A15.2.07.011",
+"ta_en": "inferior rectus"
+},
 "muscle.infraspinatus": {
 "la": "m. infraspinatus",
 "ta": "A04.6.02.008",
@@ -2839,25 +2964,60 @@
 "ta": "A04.5.01.017",
 "ta_en": "internal oblique"
 },
+"muscle.lateral_crico_arytenoid": {
+"la": "m. cricoarytenoideus lateralis",
+"ta": "A06.2.08.006",
+"ta_en": "lateral crico-arytenoid"
+},
 "muscle.lateral_pterygoid": {
 "la": "m. pterygoideus lateralis",
 "ta": "A04.1.04.006",
 "ta_en": "lateral pterygoid"
+},
+"muscle.lateral_rectus": {
+"la": "m. rectus lateralis",
+"ta": "A15.2.07.013",
+"ta_en": "lateral rectus"
 },
 "muscle.latissimus_dorsi": {
 "la": "m. latissimus dorsi",
 "ta": "A04.3.01.006",
 "ta_en": "latissimus dorsi"
 },
+"muscle.levator_anguli_oris": {
+"la": "m. levator anguli oris",
+"ta": "A04.1.03.034",
+"ta_en": "levator anguli oris"
+},
 "muscle.levator_ani": {
 "la": "m. levator ani",
 "ta": "A04.5.04.002",
 "ta_en": "levator ani"
 },
+"muscle.levator_labii_superioris": {
+"la": "m. levator labii superioris",
+"ta": "A04.1.03.031",
+"ta_en": "levator labii superioris"
+},
+"muscle.levator_labii_superioris_alaeque_nasi": {
+"la": "m. levator nasolabialis",
+"ta": "A04.1.03.032",
+"ta_en": "levator labii superioris alaeque nasi"
+},
+"muscle.levator_palpebrae_superioris": {
+"la": "m. levator palpebrae superioris",
+"ta": "A15.2.07.020",
+"ta_en": "levator palpebrae superioris"
+},
 "muscle.levator_scapulae": {
 "la": "m. levator scapulae",
 "ta": "A04.3.01.009",
 "ta_en": "levator scapulae"
+},
+"muscle.longus_capitis": {
+"la": "m. longus capitis",
+"ta": "A04.2.01.003",
+"ta_en": "longus capitis"
 },
 "muscle.longus_colli": {
 "la": "m. longus colli",
@@ -2879,6 +3039,16 @@
 "ta": "A04.1.04.009",
 "ta_en": "medial pterygoid"
 },
+"muscle.medial_rectus": {
+"la": "m. rectus medialis",
+"ta": "A15.2.07.012",
+"ta_en": "medial rectus"
+},
+"muscle.mentalis": {
+"la": "m. mentalis",
+"ta": "A04.1.03.037",
+"ta_en": "mentalis"
+},
 "muscle.multifidus": {
 "la": "mm. multifidi",
 "ta": "A04.3.02.202",
@@ -2888,6 +3058,16 @@
 "la": "m. mylohyoideus",
 "ta": "A04.2.03.006",
 "ta_en": "mylohyoid"
+},
+"muscle.nasalis": {
+"la": "m. nasalis",
+"ta": "A04.1.03.009",
+"ta_en": "nasalis"
+},
+"muscle.oblique_arytenoid": {
+"la": "m. arytenoideus obliquus",
+"ta": "A06.2.08.010",
+"ta_en": "oblique arytenoid"
 },
 "muscle.obliquus_capitis_inferior": {
 "la": "m. obliquus capitis inferior",
@@ -2909,6 +3089,11 @@
 "ta": "A04.7.02.012",
 "ta_en": "obturator internus"
 },
+"muscle.occipitalis": {
+"la": "venter occipitalis",
+"ta": "A04.1.03.005",
+"ta_en": "occipital belly"
+},
 "muscle.omohyoid": {
 "la": "m. omohyoideus",
 "ta": "A04.2.04.003",
@@ -2923,6 +3108,21 @@
 "la": "m. opponens pollicis",
 "ta": "A04.6.02.058",
 "ta_en": "opponens pollicis"
+},
+"muscle.orbicularis_oculi": {
+"la": "m. orbicularis oculi",
+"ta": "A04.1.03.013",
+"ta_en": "orbicularis oculi"
+},
+"muscle.orbicularis_oris": {
+"la": "m. orbicularis oris",
+"ta": "A04.1.03.023",
+"ta_en": "orbicularis oris"
+},
+"muscle.palatopharyngeus": {
+"la": "m. palatopharyngeus",
+"ta": "A05.2.01.105",
+"ta_en": "palatopharyngeus"
 },
 "muscle.palmar_interossei": {
 "la": "mm. interossei palmares",
@@ -2964,10 +3164,25 @@
 "ta": "A04.7.02.049",
 "ta_en": "plantaris"
 },
+"muscle.platysma": {
+"la": "platysma",
+"ta": "A04.2.01.001",
+"ta_en": "platysma"
+},
 "muscle.popliteus": {
 "la": "m. popliteus",
 "ta": "A04.7.02.050",
 "ta_en": "popliteus"
+},
+"muscle.posterior_crico_arytenoid": {
+"la": "m. cricoarytenoideus posterior",
+"ta": "A06.2.08.004",
+"ta_en": "posterior crico-arytenoid"
+},
+"muscle.procerus": {
+"la": "m. procerus",
+"ta": "A04.1.03.008",
+"ta_en": "procerus"
 },
 "muscle.pronator_quadratus": {
 "la": "m. pronator quadratus",
@@ -3009,10 +3224,20 @@
 "ta": "A04.5.01.001",
 "ta_en": "rectus abdominis"
 },
+"muscle.rectus_capitis_anterior": {
+"la": "m. rectus capitis anterior",
+"ta": "A04.2.02.002",
+"ta_en": "rectus capitis anterior"
+},
 "muscle.rectus_capitis_lateralis": {
 "la": "m. rectus lateralis capitis",
 "ta": "A04.2.02.003",
 "ta_en": "rectus capitis lateralis"
+},
+"muscle.rectus_capitis_posterior_major": {
+"la": "m. rectus capitis posterior major",
+"ta": "A04.2.02.004",
+"ta_en": "rectus capitis posterior major"
 },
 "muscle.rectus_capitis_posterior_minor": {
 "la": "m. rectus capitis posterior minor",
@@ -3029,6 +3254,11 @@
 "ta": "A04.3.01.007",
 "ta_en": "rhomboid major"
 },
+"muscle.risorius": {
+"la": "m. risorius",
+"ta": "A04.1.03.028",
+"ta_en": "risorius"
+},
 "muscle.sartorius": {
 "la": "m. sartorius",
 "ta": "A04.7.02.016",
@@ -3038,6 +3268,16 @@
 "la": "m. scalenus anterior",
 "ta": "A04.2.01.004",
 "ta_en": "scalenus anterior"
+},
+"muscle.scalenus_medius": {
+"la": "m. scalenus medius",
+"ta": "A04.2.01.005",
+"ta_en": "scalenus medius"
+},
+"muscle.scalenus_posterior": {
+"la": "m. scalenus posterior",
+"ta": "A04.2.01.006",
+"ta_en": "scalenus posterior"
 },
 "muscle.semimembranosus": {
 "la": "m. semimembranosus",
@@ -3069,6 +3309,26 @@
 "ta": "A04.2.01.008",
 "ta_en": "sternocleidomastoid"
 },
+"muscle.sternohyoid": {
+"la": "m. sternohyoideus",
+"ta": "A04.2.04.002",
+"ta_en": "sternohyoid"
+},
+"muscle.sternothyroid": {
+"la": "m. sternothyroideus",
+"ta": "A04.2.04.006",
+"ta_en": "sternothyroid"
+},
+"muscle.stylohyoid": {
+"la": "m. stylohyoideus",
+"ta": "A04.2.03.005",
+"ta_en": "stylohyoid"
+},
+"muscle.stylopharyngeus": {
+"la": "m. stylopharyngeus",
+"ta": "A05.3.01.114",
+"ta_en": "stylopharyngeus"
+},
 "muscle.subclavius": {
 "la": "m. subclavius",
 "ta": "A04.4.01.007",
@@ -3083,6 +3343,16 @@
 "la": "m. gemellus superior",
 "ta": "A04.7.02.013",
 "ta_en": "gemellus superior"
+},
+"muscle.superior_oblique": {
+"la": "m. obliquus superior",
+"ta": "A15.2.07.016",
+"ta_en": "superior oblique"
+},
+"muscle.superior_rectus": {
+"la": "m. rectus superior",
+"ta": "A15.2.07.010",
+"ta_en": "superior rectus"
 },
 "muscle.supinator": {
 "la": "m. supinator",
@@ -3099,6 +3369,11 @@
 "ta": "A04.1.04.005",
 "ta_en": "temporalis"
 },
+"muscle.temporoparietalis": {
+"la": "m. temporoparietalis",
+"ta": "A04.1.03.006",
+"ta_en": "temporoparietalis"
+},
 "muscle.tensor_fasciae_latae": {
 "la": "m. tensor fasciae latae",
 "ta": "A04.7.02.010",
@@ -3114,6 +3389,16 @@
 "ta": "A04.6.02.010",
 "ta_en": "teres minor"
 },
+"muscle.thyro_arytenoid": {
+"la": "m. thyroarytenoideus",
+"ta": "A06.2.08.008",
+"ta_en": "thyro-arytenoid"
+},
+"muscle.thyrohyoid": {
+"la": "m. thyrohyoideus",
+"ta": "A04.2.04.007",
+"ta_en": "thyrohyoid"
+},
 "muscle.tibialis_anterior": {
 "la": "m. tibialis anterior",
 "ta": "A04.7.02.037",
@@ -3123,6 +3408,11 @@
 "la": "m. tibialis posterior",
 "ta": "A04.7.02.051",
 "ta_en": "tibialis posterior"
+},
+"muscle.transverse_arytenoid": {
+"la": "m. arytenoideus transversus",
+"ta": "A06.2.08.012",
+"ta_en": "transverse arytenoid"
 },
 "muscle.transversus_abdominis": {
 "la": "m. transversus abdominis",
@@ -3158,6 +3448,16 @@
 "la": "m. vastus medialis",
 "ta": "A04.7.02.023",
 "ta_en": "vastus medialis"
+},
+"muscle.zygomaticus_major": {
+"la": "m. zygomaticus major",
+"ta": "A04.1.03.029",
+"ta_en": "zygomaticus major"
+},
+"muscle.zygomaticus_minor": {
+"la": "m. zygomaticus minor",
+"ta": "A04.1.03.030",
+"ta_en": "zygomaticus minor"
 },
 "nasal_bone": {
 "la": "os nasale",

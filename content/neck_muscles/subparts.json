@@ -1,0 +1,58 @@
+{
+ "muscle.cricothyroid_r": [
+  {
+   "id": "straight_part",
+   "en": "straight part",
+   "vi": "phần thẳng",
+   "source_object": "Straight part of cricothyroid muscle.r"
+  },
+  {
+   "id": "oblique_part",
+   "en": "oblique part",
+   "vi": "phần chéo",
+   "source_object": "Oblique part of cricothyroid muscle.r"
+  }
+ ],
+ "muscle.cricothyroid_l": [
+  {
+   "id": "straight_part",
+   "en": "straight part",
+   "vi": "phần thẳng",
+   "source_object": "Straight part of cricothyroid muscle.l"
+  },
+  {
+   "id": "oblique_part",
+   "en": "oblique part",
+   "vi": "phần chéo",
+   "source_object": "Oblique part of cricothyroid muscle.l"
+  }
+ ],
+ "muscle.thyro_arytenoid_r": [
+  {
+   "id": "external_part",
+   "en": "external part",
+   "vi": "phần ngoài",
+   "source_object": "External part of thyro-arytenoid muscle.r"
+  },
+  {
+   "id": "thyro_epiglottic_part",
+   "en": "thyro-epiglottic part",
+   "vi": "phần giáp nắp",
+   "source_object": "Thyro-epiglottic part of thyro-arytenoid muscle.r"
+  }
+ ],
+ "muscle.thyro_arytenoid_l": [
+  {
+   "id": "external_part",
+   "en": "external part",
+   "vi": "phần ngoài",
+   "source_object": "External part of thyro-arytenoid muscle.l"
+  },
+  {
+   "id": "thyro_epiglottic_part",
+   "en": "thyro-epiglottic part",
+   "vi": "phần giáp nắp",
+   "source_object": "Thyro-epiglottic part of thyro-arytenoid muscle.l"
+  }
+ ]
+}

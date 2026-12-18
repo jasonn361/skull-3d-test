@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "neck_muscles",
+ "section": "neck_muscles",
+ "label": {
+  "vi": "Cơ cổ",
+  "en": "Muscles of the neck"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/neck_muscles/manifest.json",
+  "landmarks": "models/neck_muscles/landmarks.json",
+  "regions": "models/neck_muscles/landmark_regions.json"
+ },
+ "vi_draft": true
+}

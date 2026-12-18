@@ -1,0 +1,26 @@
+{
+ "views": [],
+ "midline": {},
+ "groups": [],
+ "units": [
+  [
+   "muscle.cricothyroid_r",
+   "muscle.cricothyroid_l",
+   "muscle.posterior_crico_arytenoid_r",
+   "muscle.posterior_crico_arytenoid_l",
+   "muscle.lateral_crico_arytenoid_r",
+   "muscle.lateral_crico_arytenoid_l",
+   "muscle.thyro_arytenoid_r",
+   "muscle.thyro_arytenoid_l",
+   "muscle.oblique_arytenoid_r",
+   "muscle.oblique_arytenoid_l",
+   "muscle.transverse_arytenoid",
+   "larynx.thyroid_cartilage",
+   "larynx.cricoid_cartilage",
+   "larynx.arytenoid_cartilage_r",
+   "larynx.arytenoid_cartilage_l",
+   "larynx.epiglottis"
+  ]
+ ],
+ "rules": {}
+}

@@ -1,0 +1,338 @@
+{
+ "version": 1,
+ "pack": "head_muscles",
+ "about": "Muscles (and laryngeal cartilages) no other pack names: tools/head_neck/build_content.py",
+ "entities": [
+  {
+   "id": "muscle.levator_palpebrae_superioris",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "cơ nâng mi trên",
+    "vi_alt": [
+     "cơ nâng mí trên"
+    ],
+    "en": "levator palpebrae superioris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superior_rectus",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "cơ thẳng trên",
+    "vi_alt": [],
+    "en": "superior rectus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.inferior_rectus",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "cơ thẳng dưới",
+    "vi_alt": [],
+    "en": "inferior rectus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.medial_rectus",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "cơ thẳng trong",
+    "vi_alt": [],
+    "en": "medial rectus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.lateral_rectus",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "cơ thẳng ngoài",
+    "vi_alt": [],
+    "en": "lateral rectus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superior_oblique",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "cơ chéo trên",
+    "vi_alt": [],
+    "en": "superior oblique"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.inferior_oblique",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "cơ chéo dưới",
+    "vi_alt": [],
+    "en": "inferior oblique"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.common_tendinous_ring",
+   "layer": "muscle",
+   "group": "hn_extraocular",
+   "names": {
+    "vi": "vòng gân chung",
+    "vi_alt": [],
+    "en": "common tendinous ring"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.frontalis",
+   "layer": "muscle",
+   "group": "hn_epicranius",
+   "names": {
+    "vi": "bụng trán cơ chẩm trán",
+    "vi_alt": [
+     "cơ trán"
+    ],
+    "en": "frontal belly of occipitofrontalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.occipitalis",
+   "layer": "muscle",
+   "group": "hn_epicranius",
+   "names": {
+    "vi": "bụng chẩm cơ chẩm trán",
+    "vi_alt": [
+     "cơ chẩm"
+    ],
+    "en": "occipital belly of occipitofrontalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.temporoparietalis",
+   "layer": "muscle",
+   "group": "hn_epicranius",
+   "names": {
+    "vi": "cơ thái dương đỉnh",
+    "vi_alt": [],
+    "en": "temporoparietalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.epicranial_aponeurosis",
+   "layer": "muscle",
+   "group": "hn_epicranius",
+   "names": {
+    "vi": "cân trên sọ",
+    "vi_alt": [
+     "mạc trên sọ"
+    ],
+    "en": "epicranial aponeurosis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.orbicularis_oculi",
+   "layer": "muscle",
+   "group": "hn_eyelid",
+   "names": {
+    "vi": "cơ vòng mắt",
+    "vi_alt": [],
+    "en": "orbicularis oculi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.corrugator_supercilii",
+   "layer": "muscle",
+   "group": "hn_eyelid",
+   "names": {
+    "vi": "cơ cau mày",
+    "vi_alt": [],
+    "en": "corrugator supercilii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.procerus",
+   "layer": "muscle",
+   "group": "hn_nose",
+   "names": {
+    "vi": "cơ mảnh khảnh",
+    "vi_alt": [
+     "cơ cao"
+    ],
+    "en": "procerus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.nasalis",
+   "layer": "muscle",
+   "group": "hn_nose",
+   "names": {
+    "vi": "cơ mũi",
+    "vi_alt": [],
+    "en": "nasalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.depressor_septi_nasi",
+   "layer": "muscle",
+   "group": "hn_nose",
+   "names": {
+    "vi": "cơ hạ vách mũi",
+    "vi_alt": [],
+    "en": "depressor septi nasi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.levator_labii_superioris_alaeque_nasi",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ nâng môi trên cánh mũi",
+    "vi_alt": [],
+    "en": "levator labii superioris alaeque nasi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.levator_labii_superioris",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ nâng môi trên",
+    "vi_alt": [],
+    "en": "levator labii superioris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.zygomaticus_minor",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ gò má bé",
+    "vi_alt": [
+     "cơ gò má nhỏ"
+    ],
+    "en": "zygomaticus minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.zygomaticus_major",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ gò má lớn",
+    "vi_alt": [],
+    "en": "zygomaticus major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.levator_anguli_oris",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ nâng góc miệng",
+    "vi_alt": [],
+    "en": "levator anguli oris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.risorius",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ cười",
+    "vi_alt": [],
+    "en": "risorius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.depressor_anguli_oris",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ hạ góc miệng",
+    "vi_alt": [],
+    "en": "depressor anguli oris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.depressor_labii_inferioris",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ hạ môi dưới",
+    "vi_alt": [],
+    "en": "depressor labii inferioris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.mentalis",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ cằm",
+    "vi_alt": [],
+    "en": "mentalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.orbicularis_oris",
+   "layer": "muscle",
+   "group": "hn_mouth",
+   "names": {
+    "vi": "cơ vòng miệng",
+    "vi_alt": [],
+    "en": "orbicularis oris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.hyoglossus",
+   "layer": "muscle",
+   "group": "hn_tongue",
+   "names": {
+    "vi": "cơ móng lưỡi",
+    "vi_alt": [],
+    "en": "hyoglossus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.stylohyoid",
+   "layer": "muscle",
+   "group": "hn_suprahyoid",
+   "names": {
+    "vi": "cơ trâm móng",
+    "vi_alt": [],
+    "en": "stylohyoid"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

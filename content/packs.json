@@ -77,6 +77,14 @@
   {
    "id": "skull_ligaments",
    "url": "content/skull_ligaments/pack.json"
+  },
+  {
+   "id": "head_muscles",
+   "url": "content/head_muscles/pack.json"
+  },
+  {
+   "id": "neck_muscles",
+   "url": "content/neck_muscles/pack.json"
   }
  ]
 }

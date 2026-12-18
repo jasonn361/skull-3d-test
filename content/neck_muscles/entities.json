@@ -1,0 +1,267 @@
+{
+ "version": 1,
+ "pack": "neck_muscles",
+ "about": "Muscles (and laryngeal cartilages) no other pack names: tools/head_neck/build_content.py",
+ "entities": [
+  {
+   "id": "muscle.platysma",
+   "layer": "muscle",
+   "group": "hn_superficial_neck",
+   "names": {
+    "vi": "cơ bám da cổ",
+    "vi_alt": [],
+    "en": "platysma"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.sternohyoid",
+   "layer": "muscle",
+   "group": "hn_infrahyoid",
+   "names": {
+    "vi": "cơ ức móng",
+    "vi_alt": [],
+    "en": "sternohyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.sternothyroid",
+   "layer": "muscle",
+   "group": "hn_infrahyoid",
+   "names": {
+    "vi": "cơ ức giáp",
+    "vi_alt": [],
+    "en": "sternothyroid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.thyrohyoid",
+   "layer": "muscle",
+   "group": "hn_infrahyoid",
+   "names": {
+    "vi": "cơ giáp móng",
+    "vi_alt": [],
+    "en": "thyrohyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.longus_capitis",
+   "layer": "muscle",
+   "group": "hn_prevertebral",
+   "names": {
+    "vi": "cơ dài đầu",
+    "vi_alt": [],
+    "en": "longus capitis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_capitis_anterior",
+   "layer": "muscle",
+   "group": "hn_prevertebral",
+   "names": {
+    "vi": "cơ thẳng đầu trước",
+    "vi_alt": [],
+    "en": "rectus capitis anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.scalenus_medius",
+   "layer": "muscle",
+   "group": "hn_lateral_vertebral",
+   "names": {
+    "vi": "cơ bậc thang giữa",
+    "vi_alt": [],
+    "en": "scalenus medius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.scalenus_posterior",
+   "layer": "muscle",
+   "group": "hn_lateral_vertebral",
+   "names": {
+    "vi": "cơ bậc thang sau",
+    "vi_alt": [],
+    "en": "scalenus posterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_capitis_posterior_major",
+   "layer": "muscle",
+   "group": "hn_suboccipital",
+   "names": {
+    "vi": "cơ thẳng đầu sau lớn",
+    "vi_alt": [],
+    "en": "rectus capitis posterior major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superior_pharyngeal_constrictor",
+   "layer": "muscle",
+   "group": "hn_pharynx",
+   "names": {
+    "vi": "cơ khít hầu trên",
+    "vi_alt": [],
+    "en": "superior pharyngeal constrictor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.middle_pharyngeal_constrictor",
+   "layer": "muscle",
+   "group": "hn_pharynx",
+   "names": {
+    "vi": "cơ khít hầu giữa",
+    "vi_alt": [],
+    "en": "middle pharyngeal constrictor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.inferior_pharyngeal_constrictor",
+   "layer": "muscle",
+   "group": "hn_pharynx",
+   "names": {
+    "vi": "cơ khít hầu dưới",
+    "vi_alt": [],
+    "en": "inferior pharyngeal constrictor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.stylopharyngeus",
+   "layer": "muscle",
+   "group": "hn_pharynx",
+   "names": {
+    "vi": "cơ trâm hầu",
+    "vi_alt": [],
+    "en": "stylopharyngeus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.palatopharyngeus",
+   "layer": "muscle",
+   "group": "hn_pharynx",
+   "names": {
+    "vi": "cơ khẩu cái hầu",
+    "vi_alt": [],
+    "en": "palatopharyngeus"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.cricothyroid",
+   "layer": "muscle",
+   "group": "hn_larynx",
+   "names": {
+    "vi": "cơ nhẫn giáp",
+    "vi_alt": [],
+    "en": "cricothyroid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.posterior_crico_arytenoid",
+   "layer": "muscle",
+   "group": "hn_larynx",
+   "names": {
+    "vi": "cơ nhẫn phễu sau",
+    "vi_alt": [],
+    "en": "posterior crico-arytenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.lateral_crico_arytenoid",
+   "layer": "muscle",
+   "group": "hn_larynx",
+   "names": {
+    "vi": "cơ nhẫn phễu bên",
+    "vi_alt": [],
+    "en": "lateral crico-arytenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.thyro_arytenoid",
+   "layer": "muscle",
+   "group": "hn_larynx",
+   "names": {
+    "vi": "cơ giáp phễu",
+    "vi_alt": [],
+    "en": "thyro-arytenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.oblique_arytenoid",
+   "layer": "muscle",
+   "group": "hn_larynx",
+   "names": {
+    "vi": "cơ phễu chéo",
+    "vi_alt": [],
+    "en": "oblique arytenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.transverse_arytenoid",
+   "layer": "muscle",
+   "group": "hn_larynx",
+   "names": {
+    "vi": "cơ phễu ngang",
+    "vi_alt": [],
+    "en": "transverse arytenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.thyroid_cartilage",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn giáp",
+    "vi_alt": [],
+    "en": "thyroid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.cricoid_cartilage",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn nhẫn",
+    "vi_alt": [],
+    "en": "cricoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.arytenoid_cartilage",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn phễu",
+    "vi_alt": [],
+    "en": "arytenoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.epiglottis",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn nắp thanh môn",
+    "vi_alt": [],
+    "en": "epiglottis"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}
