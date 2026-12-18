@@ -185,7 +185,8 @@ def move(j, name, which, way, a0, a1, vi, en, rng=None, opp=None, test=None, piv
         if ok:
             m['range']['agreed'] = ok
     # where the camera looks while it plays: the joint and the far end of what moves, at both ends of the turn
-    far = max((centroid(q) for q in J['moving']), key=lambda q: np.linalg.norm(q - p)) if J['moving'] else p
+    known = [q for q in J['moving'] if q in P]
+    far = max((centroid(q) for q in known), key=lambda q: np.linalg.norm(q - p)) if known else p
     if np.linalg.norm(far - p) > 0.25:
         far = p + unit(far - p) * 0.25
     pts = [p, rot(far, p, ax, m['from']), rot(far, p, ax, m['to'])]
@@ -755,12 +756,35 @@ def skull():
         fixed(f'gomphosis_{t[6:]}', None, 'gomphosis', t, jaw, names=(f'khớp răng – huyệt răng của răng {t[6:]}', f'dento-alveolar joint of tooth {t[6:]}'))
 
 
+def neck():
+    """the hyoid bone and the larynx: no joint with the skeleton (they hang by muscles and ligaments); they are lifted,
+    lowered and drawn forward or back as one in swallowing and speaking. The larynx's cartilages are parts of the
+    neck's soft tissue (ids as "Add head and neck muscles" names them); they move only where a view has them."""
+    larynx = ['larynx.thyroid_cartilage', 'larynx.cricoid_cartilage', 'larynx.arytenoid_cartilage_r', 'larynx.arytenoid_cartilage_l']
+    c = centroid('hyoid_bone')
+    for jid, moving, names in (('hyoid', ['hyoid_bone'] + larynx, ('xương móng', 'hyoid bone')), ('larynx', larynx, ('thanh quản', 'larynx'))):
+        JOINTS[jid] = {'card': None, 'kind': 'syndesmosis', 'mobility': 'free', 'bones': ['hyoid_bone'], 'pivot': r5(c), 'axis': r5(X), 'along': r5(DOWN),
+                       'band': 0.02, 'order': 100 - DEPTH['mandible'] - 1, 'moving': moving, 'motions': [], 'name': {'vi': names[0], 'en': names[1]},
+                       'note': 'not a joint: held by muscles and ligaments; moved as a whole'}
+        for name, way, mm, vi, en, opp in (('elevation', UP, 12, 'nâng', 'elevation of the', 'depression'), ('depression', DOWN, 8, 'hạ', 'depression of the', 'elevation'),
+                                           ('protraction', FRONT, 10, 'đưa ra trước', 'forward movement of the', 'retraction'),
+                                           ('retraction', BACK, 6, 'đưa ra sau', 'backward movement of the', 'protraction')):
+            if jid == 'larynx' and name in ('protraction', 'retraction'):
+                continue
+            verb = vi.split(' ')[0]
+            vi_name = f'{vi} {names[0]}' if ' ' not in vi else f'đưa {names[0]} {vi[4:]}'
+            move(jid, name, X, way, 0, 1, vi_name, f'{en} {names[1]}', None, opp=opp, test=c, slide=np.asarray(way) * mm / 1000)
+
+
 # ================================================================ write
 def main():
-    lower_limb(); upper_limb(); spine(); ribs(); skull()
+    lower_limb(); upper_limb(); spine(); ribs(); skull(); neck()
     for jid, J in JOINTS.items():
         k = KINDS[J['kind']]
         J['kind_name'] = {'vi': k[0], 'en': k[1]}
+        J.pop('kind_name') if jid in ('hyoid', 'larynx') else None
+        if jid in ('hyoid', 'larynx'):
+            J.pop('kind')
         if not J['motions']:
             for key in ('moving', 'band', 'order', 'along', 'axis'):
                 J.pop(key, None)
