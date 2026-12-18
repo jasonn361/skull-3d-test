@@ -1,9 +1,9 @@
-# Latin names ("Tên Latin" line, Vietnamese page only)
+# Latin names ("Tên Latin" / "Latin" line)
 
 Person, 2026-12-17: the Vietnamese view shows each part's and landmark's official Latin name as
 its own labelled line ("Tên Latin: *Os frontale*"), on cards, landmark cards, review answers and
-the notes label pages' answers. The English view has none. This is the one allowed place for
-Latin in the Vietnamese view.
+the notes label pages' answers. Person, 2026-12-18: the English view gets the same line, "Latin: …".
+This is the one allowed place for Latin in either view.
 
 Rebuild (after any new entity; run tools/merge_content.py first so content/index.json is current):
 
