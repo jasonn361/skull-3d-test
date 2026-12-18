@@ -914,6 +914,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"7: Nervous system & Sense organs\" (CC BY-SA 4.0): nerve centre lines; tubes rebuilt with measured thickness and three nerves drawn from sources (tools/nerves)",
  "landmarks": {
   "file": "models/lower_limb_nerves/landmarks.json",
-  "count": 0
+  "count": 49
  }
 }
