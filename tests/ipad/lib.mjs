@@ -45,9 +45,11 @@ export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--
 const IGNORED_CONSOLE = [ /GL Driver Message/i, /GPU stall/i, /WebGL.*performance/i, /Automatic fallback to software WebGL/i ];
 
 // A fresh iPad tab (own storage) on the app. Collects page errors, console errors and failed requests.
-export async function openApp( browser, base, query, orient ) {
+// setup(page): run before the page opens (a check's network rules: the "flaky" check's simulated 503s).
+export async function openApp( browser, base, query, orient, setup ) {
   const ctx = await browser.newContext( { viewport: ORIENTATIONS[ orient ], hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: IPAD_UA, locale: 'vi-VN' } );
   const page = await ctx.newPage();
+  if ( setup ) await setup( page );
   page.problems = [];
   page.on( 'pageerror', ( e ) => page.problems.push( 'page error: ' + e.message ) );
   page.on( 'console', ( m ) => { if ( m.type() === 'error' && ! IGNORED_CONSOLE.some( ( r ) => r.test( m.text() ) ) ) page.problems.push( 'console error: ' + m.text().slice( 0, 300 ) ); } );
