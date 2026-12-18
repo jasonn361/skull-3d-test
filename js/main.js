@@ -38,7 +38,7 @@ const section = chooseSection( S.section );
 loadRenames();
 // alt_names.json: the "còn gọi: …" line under a Vietnamese name; a card drawn before it arrived is redrawn
 loadAltNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
-// latin_names.json: the "Tên Latin: …" line (Vietnamese page only); a card drawn before it arrived is redrawn
+// latin_names.json: the "Tên Latin: …" / "Latin: …" line; a card drawn before it arrived is redrawn
 loadLatinNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
 const SETTINGS_KEY = 'skull.settings';
 const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
@@ -310,6 +310,8 @@ async function start() {
   viewer.setOutlines( state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
   if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
+  // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
+  import( './joint_motion.js' ).then( ( m ) => { app.joints = m.mountJointMotion( viewer, app ); } ).catch( ( e ) => console.warn( 'joints not loaded:', e.message ) );
   viewer.on( 'select', onSelect );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout

@@ -58,6 +58,327 @@
    ],
    "band": 0.04,
    "order": 2
+  },
+  "mtp_1_r": {
+   "pivot": [
+    -0.07111,
+    0.02422,
+    0.07459
+   ],
+   "axis": [
+    0.99847,
+    0.03745,
+    -0.0407
+   ],
+   "along": [
+    -0.22011,
+    -0.21475,
+    0.95154
+   ],
+   "band": 0.011147764569831197,
+   "order": -108,
+   "moving": [
+    "proximal_phalanx_1_r",
+    "distal_phalanx_1_r"
+   ]
+  },
+  "ip_1_r": {
+   "pivot": [
+    -0.07708,
+    0.01716,
+    0.10679
+   ],
+   "axis": [
+    0.9542,
+    -0.03761,
+    0.29679
+   ],
+   "along": [
+    -0.2402,
+    -0.20076,
+    0.94974
+   ],
+   "band": 0.007204312718065314,
+   "order": -109,
+   "moving": [
+    "distal_phalanx_1_r"
+   ]
+  },
+  "mtp_2_r": {
+   "pivot": [
+    -0.09205,
+    0.02137,
+    0.07762
+   ],
+   "axis": [
+    0.99639,
+    0.05109,
+    0.06781
+   ],
+   "along": [
+    -0.21664,
+    -0.14166,
+    0.96592
+   ],
+   "band": 0.009625916730594845,
+   "order": -108,
+   "moving": [
+    "proximal_phalanx_2_r",
+    "middle_phalanx_2_r",
+    "distal_phalanx_2_r"
+   ]
+  },
+  "pip_2_r": {
+   "pivot": [
+    -0.09871,
+    0.01763,
+    0.10733
+   ],
+   "axis": [
+    0.96098,
+    0.00093,
+    0.27661
+   ],
+   "along": [
+    -0.24612,
+    -0.19474,
+    0.94947
+   ],
+   "band": 0.0051128588043109074,
+   "order": -109,
+   "moving": [
+    "middle_phalanx_2_r",
+    "distal_phalanx_2_r"
+   ]
+  },
+  "dip_2_r": {
+   "pivot": [
+    -0.10247,
+    0.01457,
+    0.12261
+   ],
+   "axis": [
+    0.96591,
+    0.00759,
+    0.25877
+   ],
+   "along": [
+    -0.22827,
+    -0.23724,
+    0.94425
+   ],
+   "band": 0.004,
+   "order": -110,
+   "moving": [
+    "distal_phalanx_2_r"
+   ]
+  },
+  "mtp_3_r": {
+   "pivot": [
+    -0.10578,
+    0.02106,
+    0.07291
+   ],
+   "axis": [
+    0.94301,
+    0.20024,
+    0.26577
+   ],
+   "along": [
+    -0.27499,
+    -0.16706,
+    0.94682
+   ],
+   "band": 0.00966200264043904,
+   "order": -108,
+   "moving": [
+    "proximal_phalanx_3_r",
+    "middle_phalanx_3_r",
+    "distal_phalanx_3_r"
+   ]
+  },
+  "pip_3_r": {
+   "pivot": [
+    -0.11421,
+    0.01535,
+    0.10214
+   ],
+   "axis": [
+    0.95057,
+    0.11801,
+    0.28721
+   ],
+   "along": [
+    -0.19552,
+    -0.10767,
+    0.97477
+   ],
+   "band": 0.004355209005416481,
+   "order": -109,
+   "moving": [
+    "middle_phalanx_3_r",
+    "distal_phalanx_3_r"
+   ]
+  },
+  "dip_3_r": {
+   "pivot": [
+    -0.11742,
+    0.0137,
+    0.11749
+   ],
+   "axis": [
+    0.97164,
+    0.13551,
+    0.1938
+   ],
+   "along": [
+    -0.32952,
+    -0.22322,
+    0.91738
+   ],
+   "band": 0.004,
+   "order": -110,
+   "moving": [
+    "distal_phalanx_3_r"
+   ]
+  },
+  "mtp_4_r": {
+   "pivot": [
+    -0.11769,
+    0.01901,
+    0.06492
+   ],
+   "axis": [
+    0.89841,
+    0.26834,
+    0.34763
+   ],
+   "along": [
+    -0.3461,
+    -0.16956,
+    0.92275
+   ],
+   "band": 0.008079566766665125,
+   "order": -108,
+   "moving": [
+    "proximal_phalanx_4_r",
+    "middle_phalanx_4_r",
+    "distal_phalanx_4_r"
+   ]
+  },
+  "pip_4_r": {
+   "pivot": [
+    -0.12764,
+    0.01465,
+    0.09074
+   ],
+   "axis": [
+    0.88131,
+    0.21394,
+    0.42133
+   ],
+   "along": [
+    -0.27548,
+    -0.07195,
+    0.95861
+   ],
+   "band": 0.00464305428606053,
+   "order": -109,
+   "moving": [
+    "middle_phalanx_4_r",
+    "distal_phalanx_4_r"
+   ]
+  },
+  "dip_4_r": {
+   "pivot": [
+    -0.13133,
+    0.01366,
+    0.10276
+   ],
+   "axis": [
+    0.94545,
+    0.1676,
+    0.27936
+   ],
+   "along": [
+    -0.17971,
+    -0.27735,
+    0.94381
+   ],
+   "band": 0.004,
+   "order": -110,
+   "moving": [
+    "distal_phalanx_4_r"
+   ]
+  },
+  "mtp_5_r": {
+   "pivot": [
+    -0.12989,
+    0.0172,
+    0.05123
+   ],
+   "axis": [
+    0.89331,
+    0.23352,
+    0.38401
+   ],
+   "along": [
+    -0.31248,
+    -0.15299,
+    0.93752
+   ],
+   "band": 0.009703782467561761,
+   "order": -108,
+   "moving": [
+    "proximal_phalanx_5_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_5_r"
+   ]
+  },
+  "pip_5_r": {
+   "pivot": [
+    -0.13981,
+    0.01287,
+    0.07858
+   ],
+   "axis": [
+    0.91075,
+    0.21491,
+    0.35263
+   ],
+   "along": [
+    -0.25676,
+    -0.13375,
+    0.95718
+   ],
+   "band": 0.004255142209702877,
+   "order": -109,
+   "moving": [
+    "middle_phalanx_5_r",
+    "distal_phalanx_5_r"
+   ]
+  },
+  "dip_5_r": {
+   "pivot": [
+    -0.14158,
+    0.01222,
+    0.08414
+   ],
+   "axis": [
+    0.90829,
+    0.19086,
+    0.37226
+   ],
+   "along": [
+    -0.18046,
+    -0.02028,
+    0.98337
+   ],
+   "band": 0.004,
+   "order": -110,
+   "moving": [
+    "distal_phalanx_5_r"
+   ]
   }
  },
  "motions": {
@@ -562,6 +883,918 @@
     "radius": 2.034,
     "view": "front"
    }
+  },
+  "mtp_1_flexion": {
+   "joint": "mtp_1_r",
+   "axis": [
+    0.99847,
+    0.03745,
+    -0.0407
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân cái ở khớp bàn – đốt ngón chân",
+    "en": "flexion of the big toe at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_1_extension",
+   "frame": {
+    "target": [
+     -0.07782,
+     0.01022,
+     0.10181
+    ],
+    "radius": 0.418,
+    "view": "right"
+   }
+  },
+  "mtp_1_extension": {
+   "joint": "mtp_1_r",
+   "axis": [
+    0.99847,
+    0.03745,
+    -0.0407
+   ],
+   "from": 0,
+   "to": -40,
+   "name": {
+    "vi": "duỗi ngón chân cái ở khớp bàn – đốt ngón chân",
+    "en": "extension of the big toe at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_1_flexion",
+   "frame": {
+    "target": [
+     -0.0784,
+     0.02801,
+     0.10401
+    ],
+    "radius": 0.418,
+    "view": "right"
+   }
+  },
+  "mtp_1_abduction": {
+   "joint": "mtp_1_r",
+   "axis": [
+    -0.0279,
+    0.97645,
+    0.21392
+   ],
+   "from": 0,
+   "to": 15,
+   "name": {
+    "vi": "dạng ngón chân cái",
+    "en": "abduction of the big toe"
+   },
+   "opposite": "mtp_1_adduction",
+   "frame": {
+    "target": [
+     -0.07373,
+     0.01747,
+     0.10585
+    ],
+    "radius": 0.418,
+    "view": "front"
+   }
+  },
+  "mtp_1_adduction": {
+   "joint": "mtp_1_r",
+   "axis": [
+    -0.0279,
+    0.97645,
+    0.21392
+   ],
+   "from": 0,
+   "to": -10,
+   "name": {
+    "vi": "khép ngón chân cái",
+    "en": "adduction of the big toe"
+   },
+   "opposite": "mtp_1_abduction",
+   "frame": {
+    "target": [
+     -0.08063,
+     0.01753,
+     0.10466
+    ],
+    "radius": 0.418,
+    "view": "front"
+   }
+  },
+  "ip_1_flexion": {
+   "joint": "ip_1_r",
+   "axis": [
+    0.9542,
+    -0.03761,
+    0.29679
+   ],
+   "from": 0,
+   "to": 40,
+   "name": {
+    "vi": "gấp ngón chân cái ở khớp gian đốt ngón",
+    "en": "flexion of the big toe at the interphalangeal joint"
+   },
+   "opposite": "ip_1_extension",
+   "frame": {
+    "target": [
+     -0.07949,
+     0.01216,
+     0.11445
+    ],
+    "radius": 0.268,
+    "view": "right"
+   }
+  },
+  "ip_1_extension": {
+   "joint": "ip_1_r",
+   "axis": [
+    0.9542,
+    -0.03761,
+    0.29679
+   ],
+   "from": 24.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân cái ở khớp gian đốt ngón",
+    "en": "extension of the big toe at the interphalangeal joint"
+   },
+   "opposite": "ip_1_flexion",
+   "frame": {
+    "target": [
+     -0.07975,
+     0.01316,
+     0.11539
+    ],
+    "radius": 0.268,
+    "view": "right"
+   }
+  },
+  "mtp_2_flexion": {
+   "joint": "mtp_2_r",
+   "axis": [
+    0.99639,
+    0.05109,
+    0.06781
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân II ở khớp bàn – đốt ngón chân",
+    "en": "flexion of toe 2 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_2_extension",
+   "frame": {
+    "target": [
+     -0.0995,
+     0.00733,
+     0.1085
+    ],
+    "radius": 0.442,
+    "view": "right"
+   }
+  },
+  "mtp_2_extension": {
+   "joint": "mtp_2_r",
+   "axis": [
+    0.99639,
+    0.05109,
+    0.06781
+   ],
+   "from": 0,
+   "to": -40,
+   "name": {
+    "vi": "duỗi ngón chân II ở khớp bàn – đốt ngón chân",
+    "en": "extension of toe 2 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_2_flexion",
+   "frame": {
+    "target": [
+     -0.10062,
+     0.02757,
+     0.10974
+    ],
+    "radius": 0.442,
+    "view": "right"
+   }
+  },
+  "mtp_2_abduction_lateral": {
+   "joint": "mtp_2_r",
+   "axis": [
+    -0.0597,
+    0.98949,
+    0.13172
+   ],
+   "from": 0,
+   "to": -12,
+   "name": {
+    "vi": "dạng ngón chân II ra ngoài",
+    "en": "abduction of toe 2 to the lateral side"
+   },
+   "opposite": "mtp_2_abduction_medial",
+   "frame": {
+    "target": [
+     -0.10371,
+     0.01566,
+     0.1109
+    ],
+    "radius": 0.442,
+    "view": "front"
+   }
+  },
+  "mtp_2_abduction_medial": {
+   "joint": "mtp_2_r",
+   "axis": [
+    -0.0597,
+    0.98949,
+    0.13172
+   ],
+   "from": 0,
+   "to": 12,
+   "name": {
+    "vi": "dạng ngón chân II vào trong",
+    "en": "abduction of toe 2 to the medial side"
+   },
+   "opposite": "mtp_2_abduction_lateral",
+   "frame": {
+    "target": [
+     -0.09646,
+     0.01587,
+     0.11264
+    ],
+    "radius": 0.442,
+    "view": "front"
+   }
+  },
+  "pip_2_flexion": {
+   "joint": "pip_2_r",
+   "axis": [
+    0.96098,
+    0.00093,
+    0.27661
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân II ở khớp gian đốt ngón gần",
+    "en": "flexion of toe 2 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_2_extension",
+   "frame": {
+    "target": [
+     -0.10189,
+     0.01088,
+     0.12031
+    ],
+    "radius": 0.305,
+    "view": "right"
+   }
+  },
+  "pip_2_extension": {
+   "joint": "pip_2_r",
+   "axis": [
+    0.96098,
+    0.00093,
+    0.27661
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân II ở khớp gian đốt ngón gần",
+    "en": "extension of toe 2 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_2_flexion",
+   "frame": {
+    "target": [
+     -0.10215,
+     0.0122,
+     0.12122
+    ],
+    "radius": 0.305,
+    "view": "right"
+   }
+  },
+  "dip_2_flexion": {
+   "joint": "dip_2_r",
+   "axis": [
+    0.96591,
+    0.00759,
+    0.25877
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân II ở khớp gian đốt ngón xa",
+    "en": "flexion of toe 2 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_2_extension",
+   "frame": {
+    "target": [
+     -0.10349,
+     0.01235,
+     0.12657
+    ],
+    "radius": 0.233,
+    "view": "right"
+   }
+  },
+  "dip_2_extension": {
+   "joint": "dip_2_r",
+   "axis": [
+    0.96591,
+    0.00759,
+    0.25877
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân II ở khớp gian đốt ngón xa",
+    "en": "extension of toe 2 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_2_flexion",
+   "frame": {
+    "target": [
+     -0.10357,
+     0.01274,
+     0.12687
+    ],
+    "radius": 0.233,
+    "view": "right"
+   }
+  },
+  "mtp_3_flexion": {
+   "joint": "mtp_3_r",
+   "axis": [
+    0.94301,
+    0.20024,
+    0.26577
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân III ở khớp bàn – đốt ngón chân",
+    "en": "flexion of toe 3 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_3_extension",
+   "frame": {
+    "target": [
+     -0.11213,
+     0.00718,
+     0.1033
+    ],
+    "radius": 0.438,
+    "view": "right"
+   }
+  },
+  "mtp_3_extension": {
+   "joint": "mtp_3_r",
+   "axis": [
+    0.94301,
+    0.20024,
+    0.26577
+   ],
+   "from": 0,
+   "to": -40,
+   "name": {
+    "vi": "duỗi ngón chân III ở khớp bàn – đốt ngón chân",
+    "en": "extension of toe 3 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_3_flexion",
+   "frame": {
+    "target": [
+     -0.11643,
+     0.0269,
+     0.10369
+    ],
+    "radius": 0.438,
+    "view": "right"
+   }
+  },
+  "mtp_3_abduction": {
+   "joint": "mtp_3_r",
+   "axis": [
+    -0.23419,
+    0.96677,
+    0.10256
+   ],
+   "from": 0,
+   "to": -15,
+   "name": {
+    "vi": "dạng ngón chân III",
+    "en": "abduction of toe 3"
+   },
+   "opposite": "mtp_3_adduction",
+   "frame": {
+    "target": [
+     -0.11887,
+     0.01451,
+     0.1046
+    ],
+    "radius": 0.438,
+    "view": "front"
+   }
+  },
+  "mtp_3_adduction": {
+   "joint": "mtp_3_r",
+   "axis": [
+    -0.23419,
+    0.96677,
+    0.10256
+   ],
+   "from": 0,
+   "to": 10,
+   "name": {
+    "vi": "khép ngón chân III",
+    "en": "adduction of toe 3"
+   },
+   "opposite": "mtp_3_abduction",
+   "frame": {
+    "target": [
+     -0.11182,
+     0.01596,
+     0.10708
+    ],
+    "radius": 0.438,
+    "view": "front"
+   }
+  },
+  "pip_3_flexion": {
+   "joint": "pip_3_r",
+   "axis": [
+    0.95057,
+    0.11801,
+    0.28721
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân III ở khớp gian đốt ngón gần",
+    "en": "flexion of toe 3 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_3_extension",
+   "frame": {
+    "target": [
+     -0.11674,
+     0.00996,
+     0.11492
+    ],
+    "radius": 0.299,
+    "view": "right"
+   }
+  },
+  "pip_3_extension": {
+   "joint": "pip_3_r",
+   "axis": [
+    0.95057,
+    0.11801,
+    0.28721
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân III ở khớp gian đốt ngón gần",
+    "en": "extension of toe 3 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_3_flexion",
+   "frame": {
+    "target": [
+     -0.11712,
+     0.01124,
+     0.11565
+    ],
+    "radius": 0.299,
+    "view": "right"
+   }
+  },
+  "dip_3_flexion": {
+   "joint": "dip_3_r",
+   "axis": [
+    0.97164,
+    0.13551,
+    0.1938
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân III ở khớp gian đốt ngón xa",
+    "en": "flexion of toe 3 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_3_extension",
+   "frame": {
+    "target": [
+     -0.11842,
+     0.01192,
+     0.1209
+    ],
+    "radius": 0.228,
+    "view": "right"
+   }
+  },
+  "dip_3_extension": {
+   "joint": "dip_3_r",
+   "axis": [
+    0.97164,
+    0.13551,
+    0.1938
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân III ở khớp gian đốt ngón xa",
+    "en": "extension of toe 3 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_3_flexion",
+   "frame": {
+    "target": [
+     -0.11851,
+     0.01226,
+     0.12113
+    ],
+    "radius": 0.228,
+    "view": "right"
+   }
+  },
+  "mtp_4_flexion": {
+   "joint": "mtp_4_r",
+   "axis": [
+    0.89841,
+    0.26834,
+    0.34763
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân IV ở khớp bàn – đốt ngón chân",
+    "en": "flexion of toe 4 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_4_extension",
+   "frame": {
+    "target": [
+     -0.1245,
+     0.0074,
+     0.09172
+    ],
+    "radius": 0.41,
+    "view": "right"
+   }
+  },
+  "mtp_4_extension": {
+   "joint": "mtp_4_r",
+   "axis": [
+    0.89841,
+    0.26834,
+    0.34763
+   ],
+   "from": 0,
+   "to": -40,
+   "name": {
+    "vi": "duỗi ngón chân IV ở khớp bàn – đốt ngón chân",
+    "en": "extension of toe 4 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_4_flexion",
+   "frame": {
+    "target": [
+     -0.12937,
+     0.02452,
+     0.09109
+    ],
+    "radius": 0.41,
+    "view": "right"
+   }
+  },
+  "mtp_4_abduction": {
+   "joint": "mtp_4_r",
+   "axis": [
+    -0.30675,
+    0.94993,
+    0.0595
+   ],
+   "from": 0,
+   "to": -15,
+   "name": {
+    "vi": "dạng ngón chân IV",
+    "en": "abduction of toe 4"
+   },
+   "opposite": "mtp_4_adduction",
+   "frame": {
+    "target": [
+     -0.13096,
+     0.01349,
+     0.09214
+    ],
+    "radius": 0.41,
+    "view": "front"
+   }
+  },
+  "mtp_4_adduction": {
+   "joint": "mtp_4_r",
+   "axis": [
+    -0.30675,
+    0.94993,
+    0.0595
+   ],
+   "from": 0,
+   "to": 10,
+   "name": {
+    "vi": "khép ngón chân IV",
+    "en": "adduction of toe 4"
+   },
+   "opposite": "mtp_4_abduction",
+   "frame": {
+    "target": [
+     -0.12501,
+     0.01525,
+     0.09474
+    ],
+    "radius": 0.41,
+    "view": "front"
+   }
+  },
+  "pip_4_flexion": {
+   "joint": "pip_4_r",
+   "axis": [
+    0.88131,
+    0.21394,
+    0.42133
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân IV ở khớp gian đốt ngón gần",
+    "en": "flexion of toe 4 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_4_extension",
+   "frame": {
+    "target": [
+     -0.1297,
+     0.01021,
+     0.1017
+    ],
+    "radius": 0.284,
+    "view": "right"
+   }
+  },
+  "pip_4_extension": {
+   "joint": "pip_4_r",
+   "axis": [
+    0.88131,
+    0.21394,
+    0.42133
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân IV ở khớp gian đốt ngón gần",
+    "en": "extension of toe 4 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_4_flexion",
+   "frame": {
+    "target": [
+     -0.13021,
+     0.01125,
+     0.10225
+    ],
+    "radius": 0.284,
+    "view": "right"
+   }
+  },
+  "dip_4_flexion": {
+   "joint": "dip_4_r",
+   "axis": [
+    0.94545,
+    0.1676,
+    0.27936
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân IV ở khớp gian đốt ngón xa",
+    "en": "flexion of toe 4 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_4_extension",
+   "frame": {
+    "target": [
+     -0.13176,
+     0.0118,
+     0.10619
+    ],
+    "radius": 0.227,
+    "view": "right"
+   }
+  },
+  "dip_4_extension": {
+   "joint": "dip_4_r",
+   "axis": [
+    0.94545,
+    0.1676,
+    0.27936
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân IV ở khớp gian đốt ngón xa",
+    "en": "extension of toe 4 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_4_flexion",
+   "frame": {
+    "target": [
+     -0.13189,
+     0.01213,
+     0.10643
+    ],
+    "radius": 0.227,
+    "view": "right"
+   }
+  },
+  "mtp_5_flexion": {
+   "joint": "mtp_5_r",
+   "axis": [
+    0.89331,
+    0.23352,
+    0.38401
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân V ở khớp bàn – đốt ngón chân",
+    "en": "flexion of toe 5 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_5_extension",
+   "frame": {
+    "target": [
+     -0.1359,
+     0.00725,
+     0.07541
+    ],
+    "radius": 0.387,
+    "view": "right"
+   }
+  },
+  "mtp_5_extension": {
+   "joint": "mtp_5_r",
+   "axis": [
+    0.89331,
+    0.23352,
+    0.38401
+   ],
+   "from": 0,
+   "to": -40,
+   "name": {
+    "vi": "duỗi ngón chân V ở khớp bàn – đốt ngón chân",
+    "en": "extension of toe 5 at the metatarsophalangeal joint"
+   },
+   "opposite": "mtp_5_flexion",
+   "frame": {
+    "target": [
+     -0.13967,
+     0.02269,
+     0.0748
+    ],
+    "radius": 0.387,
+    "view": "right"
+   }
+  },
+  "mtp_5_abduction": {
+   "joint": "mtp_5_r",
+   "axis": [
+    -0.27797,
+    0.95847,
+    0.06376
+   ],
+   "from": 0,
+   "to": -15,
+   "name": {
+    "vi": "dạng ngón chân V",
+    "en": "abduction of toe 5"
+   },
+   "opposite": "mtp_5_adduction",
+   "frame": {
+    "target": [
+     -0.14157,
+     0.01286,
+     0.07579
+    ],
+    "radius": 0.387,
+    "view": "front"
+   }
+  },
+  "mtp_5_adduction": {
+   "joint": "mtp_5_r",
+   "axis": [
+    -0.27797,
+    0.95847,
+    0.06376
+   ],
+   "from": 0,
+   "to": 10,
+   "name": {
+    "vi": "khép ngón chân V",
+    "en": "adduction of toe 5"
+   },
+   "opposite": "mtp_5_abduction",
+   "frame": {
+    "target": [
+     -0.13617,
+     0.01428,
+     0.07802
+    ],
+    "radius": 0.387,
+    "view": "front"
+   }
+  },
+  "pip_5_flexion": {
+   "joint": "pip_5_r",
+   "axis": [
+    0.91075,
+    0.21491,
+    0.35263
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân V ở khớp gian đốt ngón gần",
+    "en": "flexion of toe 5 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_5_extension",
+   "frame": {
+    "target": [
+     -0.14107,
+     0.01029,
+     0.08598
+    ],
+    "radius": 0.255,
+    "view": "right"
+   }
+  },
+  "pip_5_extension": {
+   "joint": "pip_5_r",
+   "axis": [
+    0.91075,
+    0.21491,
+    0.35263
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân V ở khớp gian đốt ngón gần",
+    "en": "extension of toe 5 at the proximal interphalangeal joint"
+   },
+   "opposite": "pip_5_flexion",
+   "frame": {
+    "target": [
+     -0.14137,
+     0.01101,
+     0.08632
+    ],
+    "radius": 0.255,
+    "view": "right"
+   }
+  },
+  "dip_5_flexion": {
+   "joint": "dip_5_r",
+   "axis": [
+    0.90829,
+    0.19086,
+    0.37226
+   ],
+   "from": 0,
+   "to": 30,
+   "name": {
+    "vi": "gấp ngón chân V ở khớp gian đốt ngón xa",
+    "en": "flexion of toe 5 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_5_extension",
+   "frame": {
+    "target": [
+     -0.142,
+     0.01099,
+     0.08811
+    ],
+    "radius": 0.229,
+    "view": "right"
+   }
+  },
+  "dip_5_extension": {
+   "joint": "dip_5_r",
+   "axis": [
+    0.90829,
+    0.19086,
+    0.37226
+   ],
+   "from": 18.0,
+   "to": 0,
+   "name": {
+    "vi": "duỗi ngón chân V ở khớp gian đốt ngón xa",
+    "en": "extension of toe 5 at the distal interphalangeal joint"
+   },
+   "opposite": "dip_5_flexion",
+   "frame": {
+    "target": [
+     -0.14215,
+     0.01137,
+     0.08828
+    ],
+    "radius": 0.229,
+    "view": "right"
+   }
   }
  },
  "muscles": {
@@ -650,10 +1883,24 @@
    "ankle_dorsiflexion"
   ],
   "muscle.extensor_digitorum_longus_r": [
-   "ankle_dorsiflexion"
+   "ankle_dorsiflexion",
+   "mtp_2_extension",
+   "pip_2_extension",
+   "dip_2_extension",
+   "mtp_3_extension",
+   "pip_3_extension",
+   "dip_3_extension",
+   "mtp_4_extension",
+   "pip_4_extension",
+   "dip_4_extension",
+   "mtp_5_extension",
+   "pip_5_extension",
+   "dip_5_extension"
   ],
   "muscle.extensor_hallucis_longus_r": [
-   "ankle_dorsiflexion"
+   "ankle_dorsiflexion",
+   "mtp_1_extension",
+   "ip_1_extension"
   ],
   "muscle.fibularis_tertius_r": [
    "ankle_dorsiflexion"
@@ -671,16 +1918,116 @@
    "ankle_plantarflexion"
   ],
   "muscle.flexor_digitorum_longus_r": [
-   "ankle_plantarflexion"
+   "ankle_plantarflexion",
+   "mtp_2_flexion",
+   "pip_2_flexion",
+   "dip_2_flexion",
+   "mtp_3_flexion",
+   "pip_3_flexion",
+   "dip_3_flexion",
+   "mtp_4_flexion",
+   "pip_4_flexion",
+   "dip_4_flexion",
+   "mtp_5_flexion",
+   "pip_5_flexion",
+   "dip_5_flexion"
   ],
   "muscle.flexor_hallucis_longus_r": [
-   "ankle_plantarflexion"
+   "ankle_plantarflexion",
+   "mtp_1_flexion",
+   "ip_1_flexion"
   ],
   "muscle.fibularis_longus_r": [
    "ankle_plantarflexion"
   ],
   "muscle.fibularis_brevis_r": [
    "ankle_plantarflexion"
+  ],
+  "muscle.quadratus_plantae_r": [
+   "mtp_2_flexion",
+   "pip_2_flexion",
+   "dip_2_flexion",
+   "mtp_3_flexion",
+   "pip_3_flexion",
+   "dip_3_flexion",
+   "mtp_4_flexion",
+   "pip_4_flexion",
+   "dip_4_flexion",
+   "mtp_5_flexion",
+   "pip_5_flexion",
+   "dip_5_flexion"
+  ],
+  "muscle.extensor_digitorum_brevis_r": [
+   "mtp_2_extension",
+   "pip_2_extension",
+   "dip_2_extension",
+   "mtp_3_extension",
+   "pip_3_extension",
+   "dip_3_extension",
+   "mtp_4_extension",
+   "pip_4_extension",
+   "dip_4_extension"
+  ],
+  "muscle.extensor_hallucis_brevis_r": [
+   "mtp_1_extension"
+  ],
+  "muscle.abductor_hallucis_r": [
+   "mtp_1_abduction",
+   "mtp_1_flexion"
+  ],
+  "muscle.flexor_digitorum_brevis_r": [
+   "pip_2_flexion",
+   "pip_3_flexion",
+   "pip_4_flexion",
+   "pip_5_flexion",
+   "mtp_2_flexion",
+   "mtp_3_flexion",
+   "mtp_4_flexion",
+   "mtp_5_flexion"
+  ],
+  "muscle.abductor_digiti_minimi_r": [
+   "mtp_5_abduction",
+   "mtp_5_flexion"
+  ],
+  "muscle.lumbricals_r": [
+   "mtp_2_flexion",
+   "mtp_3_flexion",
+   "mtp_4_flexion",
+   "mtp_5_flexion",
+   "pip_2_extension",
+   "dip_2_extension",
+   "pip_3_extension",
+   "dip_3_extension",
+   "pip_4_extension",
+   "dip_4_extension",
+   "pip_5_extension",
+   "dip_5_extension"
+  ],
+  "muscle.flexor_hallucis_brevis_r": [
+   "mtp_1_flexion"
+  ],
+  "muscle.adductor_hallucis_r": [
+   "mtp_1_adduction"
+  ],
+  "muscle.flexor_digiti_minimi_brevis_r": [
+   "mtp_5_flexion"
+  ],
+  "muscle.plantar_interossei_r": [
+   "mtp_3_adduction",
+   "mtp_3_flexion",
+   "mtp_4_adduction",
+   "mtp_4_flexion",
+   "mtp_5_adduction",
+   "mtp_5_flexion"
+  ],
+  "muscle.dorsal_interossei_r": [
+   "mtp_2_abduction_medial",
+   "mtp_2_abduction_lateral",
+   "mtp_3_abduction",
+   "mtp_4_abduction",
+   "mtp_2_flexion",
+   "mtp_3_flexion",
+   "mtp_4_flexion"
   ]
  },
  "groups": {
@@ -739,6 +2086,68 @@
    "muscle.tibialis_posterior_r",
    "muscle.flexor_digitorum_longus_r",
    "muscle.flexor_hallucis_longus_r"
+  ],
+  "m_dorsum": [
+   "muscle.extensor_digitorum_brevis_r",
+   "muscle.extensor_hallucis_brevis_r"
+  ],
+  "m_sole": [
+   "muscle.abductor_hallucis_r",
+   "muscle.flexor_digitorum_brevis_r",
+   "muscle.abductor_digiti_minimi_r",
+   "muscle.quadratus_plantae_r",
+   "muscle.lumbricals_r",
+   "muscle.flexor_hallucis_brevis_r",
+   "muscle.adductor_hallucis_r",
+   "muscle.flexor_digiti_minimi_brevis_r",
+   "muscle.plantar_interossei_r",
+   "muscle.dorsal_interossei_r"
   ]
+ },
+ "static": [
+  "muscle.iliotibial_tract_r",
+  "muscle.calcaneal_tendon_r"
+ ],
+ "labels": {
+  "muscle.extensor_digitorum_longus_r": {
+   "vi": "duỗi bốn ngón chân ngoài và gấp mu chân",
+   "en": "extends the lateral four toes and dorsiflexes the foot"
+  },
+  "muscle.extensor_hallucis_longus_r": {
+   "vi": "duỗi ngón chân cái và gấp mu chân",
+   "en": "extends the big toe and dorsiflexes the foot"
+  },
+  "muscle.flexor_digitorum_longus_r": {
+   "vi": "gấp bốn ngón chân ngoài và góp phần gấp gan chân",
+   "en": "flexes the lateral four toes and helps plantarflex the foot"
+  },
+  "muscle.flexor_hallucis_longus_r": {
+   "vi": "gấp ngón chân cái",
+   "en": "flexes the big toe"
+  },
+  "muscle.quadratus_plantae_r": {
+   "vi": "giúp cơ gấp các ngón chân dài gấp bốn ngón chân ngoài",
+   "en": "helps flexor digitorum longus flex the lateral four toes"
+  },
+  "muscle.extensor_digitorum_brevis_r": {
+   "vi": "duỗi các ngón chân II-IV",
+   "en": "extends toes 2-4"
+  },
+  "muscle.flexor_digitorum_brevis_r": {
+   "vi": "gấp bốn ngón chân ngoài",
+   "en": "flexes the lateral four toes"
+  },
+  "muscle.lumbricals_r": {
+   "vi": "gấp các ngón chân ở khớp bàn ngón và duỗi ở các khớp gian đốt",
+   "en": "flex the toes at the metatarsophalangeal joints and extend them at the interphalangeal joints"
+  },
+  "muscle.plantar_interossei_r": {
+   "vi": "khép các ngón chân III-V và gấp ở khớp bàn ngón",
+   "en": "adduct toes 3-5 and flex them at the metatarsophalangeal joints"
+  },
+  "muscle.dorsal_interossei_r": {
+   "vi": "dạng các ngón chân II-IV và gấp ở khớp bàn ngón",
+   "en": "abduct toes 2-4 and flex them at the metatarsophalangeal joints"
+  }
  }
 }
