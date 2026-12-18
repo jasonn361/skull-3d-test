@@ -99,7 +99,7 @@ if REGION == 'lower_limb':
     for f in ('models/lower_limb/landmarks.json',):
         for l in json.load(open(os.path.join(ROOT, f)))['landmarks']:
             LMK.setdefault(l['id'], np.array(l['p']))
-else:
+elif REGION == 'upper_limb':
     MUS = glb(os.environ.get('ARM_MUSCLES', 'models/upper_limb_muscles/muscles_full.glb'))
 
 
@@ -232,10 +232,14 @@ def built_lines():
 
 if REGION == 'lower_limb':
     BUILT = built_lines()
-else:
+elif REGION == 'upper_limb':
     sys.path.insert(0, HERE)
     import arm_build
     BUILT = arm_build.built(za, sys.modules[__name__], MUS)
+else:
+    sys.path.insert(0, HERE)
+    import trunk_build
+    BUILT = trunk_build.built(za, sys.modules[__name__])
 
 
 # ------------------------------------------------------------------ tubes

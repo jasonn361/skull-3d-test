@@ -20,3 +20,10 @@ Rebuild (leg):
 
 Data: data_leg.py (names, còn gọi, Latin, origins, what each supplies, muscle-nerve pairs, places on bones, sources).
 leg.py: which Z-Anatomy objects make each part.
+
+Arm and trunk: the same steps with REGION=upper_limb / thorax, `build_content.py arm|trunk`, `landmarks.py
+upper_limb_nerves|thorax_nerves`, `soft_questions/build.py upper_limb_nerves|thorax_nerves`.
+- arm: data_arm.py, arm.py, arm_build.py (cords, median roots, musculocutaneous, axillary, ulnar in its groove).
+- trunk: data_trunk.py, trunk.py, trunk_build.py (intercostal I-XI matched to their ribs, subcostal built under
+  rib XII). Both sides are real parts (`_r`/`_l`, one card; left landmarks `<card>@<part>`). Nerve -> rib rows
+  (RELATIONS, "runs_on"); TAILS = the stretch in the abdominal wall (beyond 12 mm from the ribs).

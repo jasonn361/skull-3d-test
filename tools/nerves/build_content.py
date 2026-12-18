@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import importlib
-REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm (tools/nerves/data_<key>.py)
+REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm | trunk (tools/nerves/data_<key>.py)
 D = importlib.import_module('data_' + REGION_KEY)
 
 MID = D.MID
@@ -76,14 +76,19 @@ def line(f):
 
 
 parts = []
+seen = set()
 for i, p in enumerate(report['parts']):
     pid = p['id']
     name = pid[len('nerve.'):-2]
     vi, alt, en, la, home, parent = D.NAMES[name]
     eid = 'nerve.' + name
-    parts.append({'id': pid, 'class': 'nerve', 'layer': 'nerve', 'side': 'R', 'en': cap(en), 'vi': cap(vi),
-                  'color': CODED[i % len(CODED)], 'natural': NATURAL, 'material': 'nerve',
+    k = sorted(D.NAMES).index(name) if getattr(D, 'SIDES', None) else i    # (both sides: the same colour)
+    parts.append({'id': pid, 'class': 'nerve', 'layer': 'nerve', 'side': pid[-1].upper(), 'en': cap(en), 'vi': cap(vi),
+                  'color': CODED[k % len(CODED)], 'natural': NATURAL, 'material': 'nerve',
                   'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
+    if name in seen:         # (both sides real: one card, one set of facts)
+        continue
+    seen.add(name)
     entities.append({'id': eid, 'layer': 'nerve', 'names': {'vi': vi, 'en': en, **({'vi_alt': alt} if alt else {})}, 'vi_status': 'checked'})
     o = D.ORIGIN[name]
     fo = fact(f'f.{MID}.{name}.origin', eid, 'origin', o[0], o[1], o[2])
@@ -98,6 +103,10 @@ for i, p in enumerate(report['parts']):
 for a, b in getattr(D, 'EXTRA_BRANCH', []):
     relations.append({'id': f'r.nerve.{a}.branch_of.nerve.{b}', 'type': 'branch_of', 'a': 'nerve.' + a, 'b': 'nerve.' + b,
                       'depth': 'core', 'fact': f'f.{MID}.{a}.origin'})
+
+# nerve -> bone (runs in the costal groove ...)
+for n, typ, b, fid in getattr(D, 'RELATIONS', []):
+    relations.append({'id': f'r.nerve.{n}.{typ}.{b}', 'type': typ, 'a': 'nerve.' + n, 'b': b, 'depth': 'core', 'fact': fid})
 
 # muscle -> nerve
 supply_rows = {}
@@ -120,6 +129,9 @@ for n, cid, *_ in D.COURSE:
     if cid in D.COURSE_FACTS:
         vi, en, src = D.COURSE_FACTS[cid]
         fact(f'f.{MID}.{n}.{cid}', f'nerve.{n}.{cid}', 'course', vi, en, src)
+if getattr(D, 'TAILS', None):
+    vi, en, src = D.WALL_FACT
+    fact(f'f.{MID}.abdominal_wall', 'n_' + MID, 'course', vi, en, src)
 
 # plexus group cards
 for gid, gvi, gen, gla, members in D.GROUPS:
@@ -196,7 +208,7 @@ for page in ('index.html', 'test.html'):
     m = re.search(r'var REG = (\{.*?\}); // registry', s)
     if not m: continue
     reg = json.loads(m.group(1))
-    member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['nerve'], 'pack': f'content/{MID}/pack.json',
+    member = {'id': MID, 'status': 'member', 'group': getattr(D, 'REG_GROUP', 'limbs'), 'layers': ['nerve'], 'pack': f'content/{MID}/pack.json',
               'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/nerves_{{level}}.glb',
               'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': [D.BONE_REGION]}
     regions = [r for r in reg['regions'] if r['id'] != MID]

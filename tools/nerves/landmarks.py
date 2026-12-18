@@ -25,7 +25,7 @@ import importlib
 
 TAG = 'made by tools/nerves/landmarks.py'
 RID = (sys.argv[1:] or ['lower_limb_nerves'])[0]
-D = importlib.import_module('data_' + {'lower_limb_nerves': 'leg', 'upper_limb_nerves': 'arm'}[RID])
+D = importlib.import_module('data_' + {'lower_limb_nerves': 'leg', 'upper_limb_nerves': 'arm', 'thorax_nerves': 'trunk'}[RID])
 os.environ.setdefault('LAYER', 'nerve')
 os.environ.setdefault('REGION', RID.rsplit('_', 1)[0])
 sys.path.insert(0, os.path.join(HERE, '..', 'muscles'))
@@ -80,6 +80,15 @@ def lmk_points():
     return out
 
 
+def bone_tree():
+    import trimesh
+    sc = trimesh.load(os.path.join(ROOT, f'models/{D.BONE_REGION}/{D.BONE_REGION}_full.glb'), process=False)
+    return cKDTree(np.vstack([np.asarray(g.vertices) for g in sc.geometry.values()]))
+
+
+BONE_TREE = bone_tree() if getattr(D, 'TAILS', None) else None
+
+
 def main():
     reg = SL.REG[RID]
     folder = os.path.dirname(reg['manifest'])
@@ -129,10 +138,11 @@ def main():
             for (mid, mvi, men), l in zip(marks, ls):
                 jobs.append((f'{eid}.{mid}', (mvi, men), 'core', dense(l), []))
         # course places
+        side = part[-1]
         for n, cid, cvi, cen, marks, fids in D.COURSE:
             if n != name:
                 continue
-            target = np.mean([P[m] for m in marks], axis=0)
+            target = np.mean([P[m.format(s=side)] for m in marks], axis=0)
             best = min(main_d, key=lambda a: float(np.min(np.linalg.norm(a[:, :3] - target, axis=1))))
             i = int(np.argmin(np.linalg.norm(best[:, :3] - target, axis=1)))
             s = arc(best)
@@ -141,6 +151,17 @@ def main():
             fs = [F[x] for x in fids if x in F] + ([F[f'f.{RID}.{name}.{cid}']] if f'f.{RID}.{name}.{cid}' in F else [])
             jobs.append((f'{eid}.{cid}', (cvi, cen), 'core', Qc, fs))
             report.append(f'{part}: {cid} nearest {gap * 1000:.1f} mm from {marks}')
+        # the stretch beyond the ribcage (lower intercostal and subcostal nerves in the abdominal wall): the line's
+        # points more than 12 mm from every bone of the region, from the first such point on
+        for n, cid, cvi, cen in getattr(D, 'TAILS', []):
+            if n != name:
+                continue
+            a = max(main_d, key=len)
+            far = BONE_TREE.query(a[:, :3])[0] > 0.012
+            s_ = arc(a)
+            far &= s_ > s_[-1] * 0.4
+            if far.any():
+                jobs.append((f'{eid}.{cid}', (cvi, cen), 'core', a[np.argmax(far):], [F[f'f.{RID}.abdominal_wall']]))
         for cid, (vi, en), depth, Qx, fs in jobs:
             f = fields(part, Qx)
             mkd, pn = SL.store(RID, part, f, ci)
@@ -148,11 +169,14 @@ def main():
             if mkd is None:
                 report.append(f'{part}: {cid}: empty on a level')
                 continue
-            R['marks'][cid] = mkd
-            mine.add(cid)
+            lid = cid if part.endswith('_r') else f'{cid}@{part}'     # (the left side of a real pair: js/twins.js)
+            R['marks'][lid] = mkd
+            mine.add(lid)
             p_, n_ = pn
-            L['landmarks'].append({'id': cid, 'card': cid, 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG,
+            L['landmarks'].append({'id': lid, 'card': cid, 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG,
                                    'p': SL.r5(p_), 'n': [round(float(x), 3) for x in n_], 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
+            if cid in cards:
+                continue
             cards[cid] = {'id': cid, 'type': 'landmark', 'part': eid, 'kind': 'area', 'depth': depth,
                           'regions': [nc['home']] if nc.get('home') else [],
                           'names': {'vi': vi, 'vi_alt': [], 'en': en, 'vi_draft': False},

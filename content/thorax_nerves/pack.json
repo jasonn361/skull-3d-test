@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_nerves",
+ "section": "thorax_nerves",
+ "label": {
+  "vi": "Thần kinh thân",
+  "en": "Nerves of the trunk"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_nerves/manifest.json",
+  "landmarks": "models/thorax_nerves/landmarks.json",
+  "regions": "models/thorax_nerves/landmark_regions.json"
+ },
+ "vi_draft": false
+}
