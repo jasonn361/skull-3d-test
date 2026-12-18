@@ -373,6 +373,8 @@ for e in reg_entries:                       # keep fields other tools added (mot
     for k in ('motions', 'baked_lines'):
         if k in old.get(e['id'], {}):
             e[k] = old[e['id']][k]
+    if os.path.exists(os.path.join(ROOT, 'content', e['id'], 'motions.json')):  # tools/head_neck/build_motions.py
+        e['motions'] = 'content/%s/motions.json' % e['id']
 at = max(i for i, r in enumerate(regions) if r.get('status') == 'member') + 1 if any(r.get('status') == 'member' for r in regions) else len(regions)
 reg['regions'] = regions[:at] + reg_entries + regions[at:]
 s = s[:mm.start(1)] + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + s[mm.end(1):]
