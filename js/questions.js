@@ -482,18 +482,20 @@ export class Engine {
       back: null, names: this.names( q.item ), acceptNames: this.acceptNames( q ) };
     const members = type === 'group' && isPlain( this.groups[ q.item ] ) && Array.isArray( this.groups[ q.item ].parts ) ? this.groups[ q.item ].parts.slice() : null;
     v.mark = { type: type === 'metatarsal' ? 'bone' : type, id: q.item, part: it ? it.part : q.item, parts: members || [ it ? it.part : q.item ] };
+    // a tooth or a group of teeth is never called a bone (its card's home is the teeth row)
+    const tooth = ( this.cards.get( q.item ) || {} ).home === 'teeth';
     const random = seeded( q.id + '|' + ( o.day || '' ) );
     if ( q.kind === 'name_it' ) {
-      v.prompt = type === 'group' ? 'q_name_it_group' : type === 'landmark' ? 'q_name_it' : 'q_name_it_bone';
+      v.prompt = type === 'group' ? ( tooth ? 'q_name_it_teeth' : 'q_name_it_group' ) : type === 'landmark' ? 'q_name_it' : ( tooth ? 'q_name_it_tooth' : 'q_name_it_bone' );
       const opts4 = this.nameOptions( q );
       v.typed = !! o.typeName || opts4.length < 2;
       if ( ! v.typed ) v.options = shuffled( opts4, random ).map( ( key ) => ( { key, names: this._shown( this._nameSource( q ), key ) } ) );
     } else if ( q.kind === 'mcq' ) {
-      v.prompt = q.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : 'q_name_it_bone' ) : null;
+      v.prompt = q.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : tooth ? 'q_name_it_tooth' : 'q_name_it_bone' ) : null;
       v.options = shuffled( q.options, random ).map( ( key ) => ( { key, names: this._shown( q, key ), whyText: this._whyText( q, key ) } ) );
     } else if ( q.kind === 'true_false' ) {
       const base = this.q.get( q.base );
-      v.prompt = base && base.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : 'q_name_it_bone' ) : null;
+      v.prompt = base && base.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : tooth ? 'q_name_it_tooth' : 'q_name_it_bone' ) : null;
       v.promptText = base && isText( base.prompt ) ? base.prompt : null;
       v.claim = q.claim;
       v.claimNames = this._shown( base, q.claim );

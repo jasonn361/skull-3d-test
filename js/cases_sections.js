@@ -73,7 +73,7 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
   const before = trigger?.getAttribute( 'aria-expanded' );
   if ( trigger && list && before !== 'true' ) trigger.click();
   verify( 'section chooser lists every configured section', !! list && ! list.hidden && trigger?.getAttribute( 'aria-expanded' ) === 'true'
-    && SECTIONS.every( ( item ) => list.textContent.includes( textIn( item.labelKey, lang ) ) ) );
+    && SECTIONS.filter( ( item ) => ! item.members && ! item.mix ).every( ( item ) => list.textContent.includes( textIn( item.labelKey, lang ) ) ) );
   if ( trigger && list && before !== 'true' && ! list.hidden ) trigger.click();
 
   if ( ! section.legacyCases ) {

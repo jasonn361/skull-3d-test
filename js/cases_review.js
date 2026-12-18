@@ -603,7 +603,7 @@ async function askItem( f, bone, item, kind ) {
 // frames it. A landmark with no region would be asked with nothing to look at: none must exist.
 async function namedHighlight( app, f, { check, stage, out } ) {
   stage( 'review: name it says highlighted, and the highlight shows' );
-  const keys = [ 'q_name_it', 'q_name_it_bone', 'q_name_it_group' ];
+  const keys = [ 'q_name_it', 'q_name_it_bone', 'q_name_it_group', 'q_name_it_tooth', 'q_name_it_teeth' ];
   const bad = [];
   for ( const k of keys ) {
     if ( ! /tô sáng/i.test( textIn( k, 'vi' ) ) ) bad.push( k + ' vi' );
@@ -613,6 +613,14 @@ async function namedHighlight( app, f, { check, stage, out } ) {
   for ( const q of f.engine.q.values() ) { const v = f.engine.view( q, {} ); if ( v && v.prompt && /^q_name_it/.test( v.prompt ) ) used.add( v.prompt ); }
   for ( const k of used ) if ( ! keys.includes( k ) ) bad.push( 'unchecked prompt ' + k );
   check( 'name it: every name-it prompt (landmark, bone, group) says highlighted, in Vietnamese and English', ! bad.length && used.size > 0, JSON.stringify( { bad, used: [ ...used ] } ) );
+  // a tooth or a group of teeth is never asked as a bone (person, 2026-12-17)
+  const asBone = [];
+  for ( const q of f.engine.q.values() ) {
+    if ( ( f.engine.cards.get( q.item ) || {} ).home !== 'teeth' ) continue;
+    const v = f.engine.view( q, {} );
+    if ( v && /^q_name_it_(bone|group)$/.test( v.prompt || '' ) && ! v.promptText ) asBone.push( q.id );
+  }
+  check( 'name it: no tooth or group of teeth is asked as a bone', ! asBone.length, asBone.slice( 0, 5 ).join( ' ' ) );
   const lm = app.landmarks;
   if ( ! lm ) return;
   const v = f.viewer;

@@ -1,0 +1,744 @@
+{
+ "version": 2,
+ "about": "joints and main actions for the muscle motion (js/muscle_motion.js); written by tools/muscles/build_motions.py",
+ "joints": {
+  "ankle_r": {
+   "pivot": [
+    -0.0772,
+    0.07928,
+    -0.0434
+   ],
+   "axis": [
+    0.93315,
+    0.30837,
+    0.18476
+   ],
+   "along": [
+    -0.00686,
+    -0.99953,
+    -0.02984
+   ],
+   "band": 0.03,
+   "order": 0
+  },
+  "knee_r": {
+   "pivot": [
+    -0.07462,
+    0.45554,
+    -0.03217
+   ],
+   "axis": [
+    0.99377,
+    -0.09029,
+    -0.0654
+   ],
+   "along": [
+    -0.00686,
+    -0.99953,
+    -0.02984
+   ],
+   "band": 0.035,
+   "order": 1
+  },
+  "hip_r": {
+   "pivot": [
+    -0.08296,
+    0.86198,
+    -0.00433
+   ],
+   "axis": [
+    0.99377,
+    -0.09029,
+    -0.0654
+   ],
+   "along": [
+    0.02046,
+    -0.99745,
+    -0.06832
+   ],
+   "band": 0.04,
+   "order": 2
+  }
+ },
+ "motions": {
+  "ankle_plantarflexion": {
+   "joint": "ankle_r",
+   "axis": [
+    0.93315,
+    0.30837,
+    0.18476
+   ],
+   "from": 0,
+   "to": 40,
+   "moving": [
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "gấp gan chân",
+    "en": "plantar flexion"
+   },
+   "opposite": "ankle_dorsiflexion",
+   "frame": {
+    "target": [
+     -0.07971,
+     0.00428,
+     0.04732
+    ],
+    "radius": 1.045,
+    "view": "right"
+   }
+  },
+  "ankle_dorsiflexion": {
+   "joint": "ankle_r",
+   "axis": [
+    0.93315,
+    0.30837,
+    0.18476
+   ],
+   "from": 0,
+   "to": -20,
+   "moving": [
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "gấp mu chân",
+    "en": "dorsiflexion"
+   },
+   "opposite": "ankle_plantarflexion",
+   "frame": {
+    "target": [
+     -0.10215,
+     0.05557,
+     0.07506
+    ],
+    "radius": 1.045,
+    "view": "right"
+   }
+  },
+  "knee_flexion": {
+   "joint": "knee_r",
+   "axis": [
+    0.99377,
+    -0.09029,
+    -0.0654
+   ],
+   "from": 0,
+   "to": 80,
+   "moving": [
+    "tibia_r",
+    "fibula_r",
+    "patella_r",
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "gấp cẳng chân",
+    "en": "knee flexion"
+   },
+   "opposite": "knee_extension",
+   "frame": {
+    "target": [
+     -0.07458,
+     0.31127,
+     -0.15996
+    ],
+    "radius": 2.37,
+    "view": "right"
+   }
+  },
+  "knee_extension": {
+   "joint": "knee_r",
+   "axis": [
+    0.99377,
+    -0.09029,
+    -0.0654
+   ],
+   "from": 70,
+   "to": 0,
+   "moving": [
+    "tibia_r",
+    "fibula_r",
+    "patella_r",
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "duỗi cẳng chân",
+    "en": "knee extension"
+   },
+   "opposite": "knee_flexion",
+   "frame": {
+    "target": [
+     -0.07616,
+     0.29014,
+     -0.15485
+    ],
+    "radius": 2.136,
+    "view": "right"
+   }
+  },
+  "hip_flexion": {
+   "joint": "hip_r",
+   "axis": [
+    0.99377,
+    -0.09029,
+    -0.0654
+   ],
+   "from": 0,
+   "to": -60,
+   "moving": [
+    "femur_r",
+    "tibia_r",
+    "fibula_r",
+    "patella_r",
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "gấp đùi",
+    "en": "hip flexion"
+   },
+   "opposite": "hip_extension",
+   "frame": {
+    "target": [
+     -0.06409,
+     0.65023,
+     0.09762
+    ],
+    "radius": 2.034,
+    "view": "right"
+   }
+  },
+  "hip_extension": {
+   "joint": "hip_r",
+   "axis": [
+    0.99377,
+    -0.09029,
+    -0.0654
+   ],
+   "from": -50,
+   "to": 10,
+   "moving": [
+    "femur_r",
+    "tibia_r",
+    "fibula_r",
+    "patella_r",
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "duỗi đùi",
+    "en": "hip extension"
+   },
+   "opposite": "hip_flexion",
+   "frame": {
+    "target": [
+     -0.06791,
+     0.63559,
+     0.05979
+    ],
+    "radius": 2.034,
+    "view": "right"
+   }
+  },
+  "hip_abduction": {
+   "joint": "hip_r",
+   "axis": [
+    0.05945,
+    -0.067,
+    0.99598
+   ],
+   "from": 0,
+   "to": -30,
+   "moving": [
+    "femur_r",
+    "tibia_r",
+    "fibula_r",
+    "patella_r",
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "dạng đùi",
+    "en": "hip abduction"
+   },
+   "opposite": "hip_adduction",
+   "frame": {
+    "target": [
+     -0.14555,
+     0.60751,
+     -0.01771
+    ],
+    "radius": 2.034,
+    "view": "front"
+   }
+  },
+  "hip_adduction": {
+   "joint": "hip_r",
+   "axis": [
+    0.05945,
+    -0.067,
+    0.99598
+   ],
+   "from": -25,
+   "to": 5,
+   "moving": [
+    "femur_r",
+    "tibia_r",
+    "fibula_r",
+    "patella_r",
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "khép đùi",
+    "en": "hip adduction"
+   },
+   "opposite": "hip_abduction",
+   "frame": {
+    "target": [
+     -0.12315,
+     0.60312,
+     -0.01935
+    ],
+    "radius": 2.034,
+    "view": "front"
+   }
+  },
+  "hip_lateral_rotation": {
+   "joint": "hip_r",
+   "axis": [
+    0.02046,
+    -0.99745,
+    -0.06832
+   ],
+   "from": 0,
+   "to": 35,
+   "moving": [
+    "femur_r",
+    "tibia_r",
+    "fibula_r",
+    "patella_r",
+    "talus_r",
+    "calcaneus_r",
+    "navicular_r",
+    "cuboid_r",
+    "medial_cuneiform_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "name": {
+    "vi": "xoay ngoài đùi",
+    "en": "lateral rotation of the hip"
+   },
+   "frame": {
+    "target": [
+     -0.0774,
+     0.59102,
+     -0.02289
+    ],
+    "radius": 2.034,
+    "view": "front"
+   }
+  }
+ },
+ "muscles": {
+  "muscle.gluteus_maximus_r": [
+   "hip_extension"
+  ],
+  "muscle.gluteus_medius_r": [
+   "hip_abduction"
+  ],
+  "muscle.gluteus_minimus_r": [
+   "hip_abduction"
+  ],
+  "muscle.tensor_fasciae_latae_r": [
+   "hip_abduction"
+  ],
+  "muscle.piriformis_r": [
+   "hip_lateral_rotation"
+  ],
+  "muscle.superior_gemellus_r": [
+   "hip_lateral_rotation"
+  ],
+  "muscle.inferior_gemellus_r": [
+   "hip_lateral_rotation"
+  ],
+  "muscle.obturator_internus_r": [
+   "hip_lateral_rotation"
+  ],
+  "muscle.obturator_externus_r": [
+   "hip_lateral_rotation"
+  ],
+  "muscle.quadratus_femoris_r": [
+   "hip_lateral_rotation"
+  ],
+  "muscle.iliacus_r": [
+   "hip_flexion"
+  ],
+  "muscle.psoas_major_r": [
+   "hip_flexion"
+  ],
+  "muscle.sartorius_r": [
+   "hip_flexion"
+  ],
+  "muscle.rectus_femoris_r": [
+   "knee_extension"
+  ],
+  "muscle.vastus_lateralis_r": [
+   "knee_extension"
+  ],
+  "muscle.vastus_medialis_r": [
+   "knee_extension"
+  ],
+  "muscle.vastus_intermedius_r": [
+   "knee_extension"
+  ],
+  "muscle.pectineus_r": [
+   "hip_adduction"
+  ],
+  "muscle.adductor_longus_r": [
+   "hip_adduction"
+  ],
+  "muscle.adductor_brevis_r": [
+   "hip_adduction"
+  ],
+  "muscle.adductor_magnus_r": [
+   "hip_adduction"
+  ],
+  "muscle.gracilis_r": [
+   "hip_adduction"
+  ],
+  "muscle.biceps_femoris_r": [
+   "knee_flexion"
+  ],
+  "muscle.short_head_of_biceps_femoris_r": [
+   "knee_flexion"
+  ],
+  "muscle.semitendinosus_r": [
+   "knee_flexion"
+  ],
+  "muscle.semimembranosus_r": [
+   "knee_flexion"
+  ],
+  "muscle.popliteus_r": [
+   "knee_flexion"
+  ],
+  "muscle.tibialis_anterior_r": [
+   "ankle_dorsiflexion"
+  ],
+  "muscle.extensor_digitorum_longus_r": [
+   "ankle_dorsiflexion"
+  ],
+  "muscle.extensor_hallucis_longus_r": [
+   "ankle_dorsiflexion"
+  ],
+  "muscle.fibularis_tertius_r": [
+   "ankle_dorsiflexion"
+  ],
+  "muscle.gastrocnemius_r": [
+   "ankle_plantarflexion"
+  ],
+  "muscle.soleus_r": [
+   "ankle_plantarflexion"
+  ],
+  "muscle.plantaris_r": [
+   "ankle_plantarflexion"
+  ],
+  "muscle.tibialis_posterior_r": [
+   "ankle_plantarflexion"
+  ],
+  "muscle.flexor_digitorum_longus_r": [
+   "ankle_plantarflexion"
+  ],
+  "muscle.flexor_hallucis_longus_r": [
+   "ankle_plantarflexion"
+  ],
+  "muscle.fibularis_longus_r": [
+   "ankle_plantarflexion"
+  ],
+  "muscle.fibularis_brevis_r": [
+   "ankle_plantarflexion"
+  ]
+ },
+ "groups": {
+  "m_gluteal": [
+   "muscle.gluteus_maximus_r",
+   "muscle.gluteus_medius_r",
+   "muscle.gluteus_minimus_r",
+   "muscle.tensor_fasciae_latae_r",
+   "muscle.piriformis_r",
+   "muscle.superior_gemellus_r",
+   "muscle.obturator_internus_r",
+   "muscle.inferior_gemellus_r",
+   "muscle.quadratus_femoris_r"
+  ],
+  "m_iliopsoas": [
+   "muscle.psoas_major_r",
+   "muscle.iliacus_r"
+  ],
+  "m_thigh_ant": [
+   "muscle.sartorius_r",
+   "muscle.rectus_femoris_r",
+   "muscle.vastus_lateralis_r",
+   "muscle.vastus_intermedius_r",
+   "muscle.vastus_medialis_r"
+  ],
+  "m_thigh_med": [
+   "muscle.pectineus_r",
+   "muscle.adductor_longus_r",
+   "muscle.adductor_brevis_r",
+   "muscle.adductor_magnus_r",
+   "muscle.gracilis_r",
+   "muscle.obturator_externus_r"
+  ],
+  "m_thigh_post": [
+   "muscle.biceps_femoris_r",
+   "muscle.short_head_of_biceps_femoris_r",
+   "muscle.semitendinosus_r",
+   "muscle.semimembranosus_r"
+  ],
+  "m_leg_ant": [
+   "muscle.tibialis_anterior_r",
+   "muscle.extensor_hallucis_longus_r",
+   "muscle.extensor_digitorum_longus_r",
+   "muscle.fibularis_tertius_r"
+  ],
+  "m_leg_lat": [
+   "muscle.fibularis_longus_r",
+   "muscle.fibularis_brevis_r"
+  ],
+  "m_leg_post": [
+   "muscle.gastrocnemius_r",
+   "muscle.soleus_r",
+   "muscle.plantaris_r",
+   "muscle.calcaneal_tendon_r",
+   "muscle.popliteus_r",
+   "muscle.tibialis_posterior_r",
+   "muscle.flexor_digitorum_longus_r",
+   "muscle.flexor_hallucis_longus_r"
+  ]
+ }
+}

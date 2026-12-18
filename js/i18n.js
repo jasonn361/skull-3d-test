@@ -49,6 +49,14 @@ const EXTRA = {
   apart: { en: 'Spread apart', vi: 'Tách ra' },
   together: { en: 'Put back', vi: 'Ghép lại' },
   spread_amount: { en: 'Spread distance', vi: 'Độ tách' },
+  motion_label: { en: 'Action', vi: 'Động tác' },
+  motion_play: { en: 'Play', vi: 'Xem cơ co' },
+  motion_pause: { en: 'Pause', vi: 'Dừng' },
+  motion_scrub: { en: 'Contraction', vi: 'Mức co cơ' },
+  motion_highlight: { en: 'Highlight affected muscles', vi: 'Tô màu các cơ liên quan' },
+  motion_only: { en: 'Show only affected muscles', vi: 'Chỉ hiện các cơ liên quan' },
+  motion_shortens: { en: 'Shortens (contracts)', vi: 'Co ngắn lại' },
+  motion_stretches: { en: 'Lengthens (stretched)', vi: 'Giãn dài ra' },
   // the floating "Put back" (shown while parts are off their home and the card shows no "Put back")
   together_all: { en: 'Put back: every part to its place', vi: 'Ghép lại: mọi phần về chỗ cũ' },
   // "Spread apart": the arrow that slides the selected part along its way out, and the button
@@ -133,6 +141,9 @@ const SECTION_TEXT = {
   landmark_onmodel_absent: {"vi": "Mô hình này không thể hiện chi tiết này.", "en": "This model does not show this detail."},
   landmark_onmodel_placed: {"vi": "Mô hình không tạc rõ chi tiết này; vùng tô màu chỉ đánh dấu vị trí của nó.", "en": "The model does not sculpt this detail clearly; the coloured area only marks its place."},
   show_landmarks: {"vi": "Hiện mốc", "en": "Show landmarks"},
+  landmark_alone_tooth: {"vi": "Răng hoặc xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring tooth or bone covers this landmark, so {name} is shown alone."},
+  landmark_none_tooth: {"vi": "Răng này chưa có mốc nào được đặt tên.", "en": "This tooth has no named landmarks yet."},
+  landmark_none_core_tooth: {"vi": "Răng này không có mốc cốt lõi; chọn Đầy đủ để xem các mốc mở rộng.", "en": "This tooth has no core landmarks; choose Full detail to see the extra ones."},
   landmark_none: {"vi": "Xương này chưa có mốc nào được đặt tên.", "en": "This bone has no named landmarks yet."},
   landmark_none_core: {"vi": "Xương này không có mốc cốt lõi; chọn Đầy đủ để xem các mốc mở rộng.", "en": "This bone has no core landmarks; choose Full detail to see the extra ones."},
   landmark_no_extra: {"vi": "Xương này không có mốc mở rộng: Đầy đủ cũng chính là Cốt lõi.", "en": "This bone has no extra landmarks: Full detail shows the same as Core."},
@@ -171,6 +182,9 @@ const SECTION_TEXT = {
   q_name_it: {"vi": "Vùng được tô sáng là mốc giải phẫu nào?", "en": "Which landmark is in the highlighted area?"},
   q_name_it_bone: {"vi": "Xương được tô sáng là xương nào?", "en": "Which bone is highlighted?"},
   q_name_it_group: {"vi": "Những xương được tô sáng là xương nào?", "en": "Which bones are highlighted?"},
+  // teeth are never called bones (person, 2026-12-17)
+  q_name_it_tooth: {"vi": "Răng được tô sáng là răng nào?", "en": "Which tooth is highlighted?"},
+  q_name_it_teeth: {"vi": "Những răng được tô sáng là nhóm răng nào?", "en": "Which group of teeth is highlighted?"},
   q_right: {"vi": "Đúng", "en": "Correct"},
   q_wrong: {"vi": "Chưa đúng", "en": "Not quite"},
   q_opt_right: {"vi": "đáp án đúng", "en": "right answer"},
@@ -226,10 +240,12 @@ const SECTION_TEXT = {
   exam_back: {"vi": "Về trang Ôn tập", "en": "Back to the review"},
   part_title: {"vi": "Học theo phần", "en": "Study one part"},
   part_intro: {"vi": "Chọn một vùng hoặc một xương để học và tự kiểm tra riêng phần đó. Câu trả lời vẫn được tính vào phần Ôn tập hằng ngày.", "en": "Pick a region or one bone to study and test on just that part. Your answers still count in the daily review."},
+  part_intro_teeth: {"vi": "Chọn một vùng, một xương hoặc một răng để học và tự kiểm tra riêng phần đó. Câu trả lời vẫn được tính vào phần Ôn tập hằng ngày.", "en": "Pick a region, one bone or one tooth to study and test on just that part. Your answers still count in the daily review."},
   part_pick: {"vi": "Phần để học", "en": "Part to study"},
   part_choose: {"vi": "Chọn phần…", "en": "Choose a part…"},
   part_regions: {"vi": "Vùng", "en": "Regions"},
   part_bones: {"vi": "Xương", "en": "Bones"},
+  part_teeth: {"vi": "Răng", "en": "Teeth"},
   part_counts: {"vi": "{n} mục · {due} đến hạn ôn · {fresh} chưa học", "en": "{n} items · {due} due · {fresh} not yet studied"},
   part_study: {"vi": "Học phần này", "en": "Study this part"},
   part_test: {"vi": "Kiểm tra phần này", "en": "Test this part"},
@@ -306,6 +322,7 @@ const SECTION_TEXT = {
   dash_scope_every_note: {"vi": "Câu hỏi từ mọi vùng, lần lượt từng vùng. Chạm vào một vùng để chỉ luyện vùng đó.", "en": "Questions from every region, one region after another. Tap a region to practise only that one."},
   dash_scope_here_note: {"vi": "Chỉ các câu hỏi của vùng đang mở: {name}.", "en": "Only the questions of the open region: {name}."},
   dash_scope_custom_note: {"vi": "Đánh dấu các nhóm hoặc các xương muốn luyện.", "en": "Tick the groups or the bones you want to practise."},
+  dash_scope_custom_note_teeth: {"vi": "Đánh dấu các nhóm, các xương hoặc các răng muốn luyện.", "en": "Tick the groups, bones or teeth you want to practise."},
   dash_pick_bones: {"vi": "{n} phần", "en": "{n} parts"},
   dash_pick_some: {"vi": "{k}/{n} phần", "en": "{k} of {n} parts"},
   dash_custom_n: {"vi": "Tự chọn: {n} phần", "en": "Custom: {n} parts"},
@@ -321,6 +338,7 @@ const SECTION_TEXT = {
   dash_tour_done: {"vi": "Đã xong mọi vùng", "en": "All regions done"},
   dash_tour_total: {"vi": "Tổng: đúng {right}/{n} câu", "en": "Total: {right} of {n} right"},
   dash_pick_first: {"vi": "Đánh dấu nhóm hoặc xương ở trên", "en": "Tick groups or bones above"},
+  dash_pick_first_teeth: {"vi": "Đánh dấu nhóm, xương hoặc răng ở trên", "en": "Tick groups, bones or teeth above"},
   dash_quick: {"vi": "Kiểm tra nhanh", "en": "Quick quiz"},
   dash_quick_line: {"vi": "{n} câu, không tính giờ · {scope}", "en": "{n} questions, untimed · {scope}"},
   dash_retry: {"vi": "Làm lại câu sai", "en": "Retry wrong answers"},
@@ -449,6 +467,7 @@ const SECTION_TEXT = {
   rel_other_end: {"vi": "Đầu kia", "en": "Other end"},
   rel_action: {"vi": "Động tác", "en": "Action"},
   rel_show_place: {"vi": "Xem {name} trên xương", "en": "Show {name} on the bone"},
+  rel_show_place_tooth: {"vi": "Xem {name} trên răng", "en": "Show {name} on the tooth"},
   rel_go: {"vi": "Tới {name}", "en": "Go to {name}"},
   rel_jump_other: {"vi": "{name} (đầu kia) →", "en": "{name} (other end) →"},
   rel_jump: {"vi": "{name} →", "en": "{name} →"},
@@ -459,8 +478,12 @@ const SECTION_TEXT = {
   rel_other_side: {"vi": "{name} bên kia", "en": "the other {name}"},
   // the region picker, the region line and layer buttons of the Parts panel, search in other regions
   // (brief 06 B4, approved 2026-12-15): the vi texts are drafts for the Vietnamese reader (brief 13)
-  picker_title: {"vi": "Chọn vùng", "en": "Choose a region"},
-  picker_hint: {"vi": "Chạm vào hình hoặc chọn trong danh sách", "en": "Tap the figure or choose from the list"},
+  picker_title: {"vi": "Chọn vùng và lớp", "en": "Choose regions and layers"},
+  picker_hint: {"vi": "Chạm vào hình hoặc danh sách để chọn một hay nhiều vùng", "en": "Tap the figure or the list to pick one or more regions"},
+  picker_show: {"vi": "Xem", "en": "Show"},
+  picker_sum: {"vi": "{r} vùng · {l} lớp", "en": "Regions: {r} · layers: {l}"},
+  picker_none: {"vi": "Chưa chọn vùng nào", "en": "No region picked"},
+  picker_layer_only: {"vi": "{layer} hiện chỉ có ở {regions}.", "en": "{layer}: only in the {regions} so far."},
   picker_soon: {"vi": "Sắp có", "en": "Coming soon"},
   picker_male: {"vi": "Mô hình là cơ thể nam. Mô hình nữ sẽ có sau.", "en": "This model is a male body. A female model will come later."},
   picker_soon_said: {"vi": "{name}: sắp có", "en": "{name}: coming soon"},
@@ -825,6 +848,8 @@ let table = {};
 export function initText( uiText, modelStrings = false ) {
   table = { ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ), ...( modelStrings ? LIMB_VIEW_TEXT : {} ) };
 }
+// a section's name made in the page (the region and layer picker's choices, js/mix.js): kept with the others
+export function addSectionText( key, entry ) { SECTION_TEXT[ key ] = entry; table[ key ] = entry; }
 export function setLang( l ) { lang = l === 'en' ? 'en' : 'vi'; document.documentElement.lang = lang; }
 export function getLang() { return lang; }
 export function t( key ) {

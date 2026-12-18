@@ -1,0 +1,279 @@
+// Muscle motion (soft tissue, 2026-12-17): a muscle's action played on the model. The bones past the
+// joint turn about the joint's axis; the muscles that cross the joint bend with them (each point turns by
+// a weight that runs from 0 before the joint to 1 past it); the muscles that do the action (the acting one
+// and the others with the same action) shorten and thicken, and the muscles with the opposite action are
+// stretched thinner. Options: highlight them (the shortening ones a deeper red, the stretched ones paler)
+// and show only them (with the bones). The drawn lines on the parts (js/inner-lines.js) move the same way.
+// Data: content/<pack>/motions.json (tools/muscles/build_motions.py):
+//   joints:   { id: { pivot: [x,y,z], axis, along (towards the moving side), band, order (0: furthest out) } }
+//   motions:  { id: { joint, axis, from, to (degrees about the axis: the muscle at rest length, fully
+//               shortened), moving: [bones that turn whole], opposite: motion id, name: { vi, en } } }
+//   muscles:  { muscle part id: [ motion ids ] }
+// Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
+import * as THREE from 'three';
+
+const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
+export const SHORT_COLOUR = '#C8372B', LONG_COLOUR = '#EDB9AC'; // shortening: a deeper red; stretched: paler
+const THICKEN = 0.22, THIN = 0.12; // at the full action, a share of each point's distance from the muscle's long axis
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+
+export class MuscleMotion {
+  // viewer: the Viewer; data: motions.json; muscleIds: the acting part, or a list (a group acts together)
+  constructor( viewer, data, muscleIds ) {
+    this.v = viewer;
+    this.data = data;
+    this.acting = new Set( Array.isArray( muscleIds ) ? muscleIds : [ muscleIds ] );
+    const mine = ( id ) => data.muscles?.[ id ] || [];
+    // a group: the action most of its members have (the quadriceps: knee extension)
+    const count = new Map();
+    for ( const id of this.acting ) for ( const m of mine( id ) ) count.set( m, ( count.get( m ) || 0 ) + 1 );
+    const top = Math.max( 0, ...count.values() );
+    const ids = [ ...count ].filter( ( [ , n ] ) => n === top ).map( ( [ m ] ) => m );
+    this.motions = ids.map( ( id ) => ( { id, ...data.motions[ id ] } ) ).filter( ( m ) => data.joints[ m.joint ] )
+      // the joint furthest out first: its turn is made in the resting frame, then the ones nearer the body carry it
+      .sort( ( a, b ) => ( data.joints[ a.joint ].order || 0 ) - ( data.joints[ b.joint ].order || 0 ) );
+    // every muscle with the same action shortens with it; every one with the opposite action is stretched
+    const on = new Set( this.motions.map( ( m ) => m.id ) );
+    const off = new Set( this.motions.map( ( m ) => m.opposite ).filter( Boolean ) );
+    this.shortening = new Set( [ ...this.acting ].filter( ( id ) => viewer.parts.has( id ) ) );
+    this.stretched = new Set();
+    for ( const [ id, list ] of Object.entries( data.muscles || {} ) ) {
+      if ( ! viewer.parts.has( id ) ) continue;
+      if ( list.some( ( m ) => on.has( m ) ) ) this.shortening.add( id );
+      else if ( list.some( ( m ) => off.has( m ) ) ) this.stretched.add( id );
+    }
+    this.highlight = true;
+    this.only = false;
+    this.saved = new Map(); // part id -> the rest geometry's points and normals
+    this.lineRest = new Map(); // line geometry -> its parts' runs and their resting end points
+    this.t = 0;
+    this.plan = new Map();
+  }
+
+  get ok() { return this.motions.length > 0; }
+  get affected() { return new Set( [ ...this.shortening, ...this.stretched ] ); }
+
+  _turn( m, t ) {
+    const j = this.data.joints[ m.joint ];
+    const p = new THREE.Vector3( ...j.pivot ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
+    const deg = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    const R = new THREE.Matrix4().makeRotationAxis( axis, THREE.MathUtils.degToRad( deg ) );
+    return new THREE.Matrix4().makeTranslation( p.x, p.y, p.z ).multiply( R ).multiply( new THREE.Matrix4().makeTranslation( - p.x, - p.y, - p.z ) );
+  }
+
+  // where a muscle lies along a joint's long axis: before it (hi <= 0), past it (lo >= 0), or across it
+  _span( part, j ) {
+    const p = new THREE.Vector3( ...j.pivot ), along = new THREE.Vector3( ...j.along ).normalize();
+    const b = part.def.bbox;
+    let lo = Infinity, hi = - Infinity;
+    for ( const x of [ b.min[ 0 ], b.max[ 0 ] ] ) for ( const y of [ b.min[ 1 ], b.max[ 1 ] ] ) for ( const z of [ b.min[ 2 ], b.max[ 2 ] ] ) {
+      const s = along.dot( new THREE.Vector3( x, y, z ).sub( p ) );
+      lo = Math.min( lo, s ); hi = Math.max( hi, s );
+    }
+    return { lo, hi };
+  }
+
+  // the plan at t: part id -> { M: its whole turn (or null), bends: [ { j, M, band } ], k: thicker (+) or thinner (-) }
+  _plan( t ) {
+    const plan = new Map();
+    const get = ( id ) => plan.get( id ) || plan.set( id, { M: null, bends: [], k: 0 } ).get( id );
+    for ( const m of this.motions ) {
+      const j = this.data.joints[ m.joint ];
+      const M = this._turn( m, t );
+      const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
+      for ( const id of m.moving || [] ) if ( this.v.parts.has( id ) ) whole( id );
+      for ( const [ id, part ] of this.v.parts ) {
+        if ( part.def.layer !== 'muscle' ) continue;
+        const { lo, hi } = this._span( part, j );
+        if ( hi <= 0 ) continue;
+        if ( lo >= 0 ) whole( id );
+        else get( id ).bends.push( { j, M, band: j.band || 0.02 } );
+      }
+    }
+    const u = this.motions.length ? t : 0;
+    for ( const id of this.shortening ) get( id ).k = THICKEN * u;
+    for ( const id of this.stretched ) get( id ).k = - THIN * u;
+    return plan;
+  }
+
+  // a muscle's long axis: through its centre, along the longest side of its box
+  _axis( part ) {
+    if ( part._motionAxis ) return part._motionAxis;
+    const b = part.def.bbox;
+    const size = [ 0, 1, 2 ].map( ( i ) => b.max[ i ] - b.min[ i ] );
+    const i = size.indexOf( Math.max( ...size ) );
+    const d = new THREE.Vector3(); d.setComponent( i, 1 );
+    return ( part._motionAxis = { c: new THREE.Vector3( ...part.def.center ), d, half: size[ i ] / 2 } );
+  }
+
+  // one resting point of a part to where it is drawn now, before its whole turn (the mesh's matrix)
+  _bendPoint( part, e, R0, P ) {
+    P.copy( R0 );
+    if ( e.k ) {
+      // thicker or thinner: out from (or in to) the muscle's long axis, most in its middle
+      const ax = this._axis( part );
+      const tmp = _v1.copy( R0 ).sub( ax.c );
+      const along = tmp.dot( ax.d );
+      const u = Math.min( 1, Math.abs( along / ax.half ) );
+      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 2;
+      P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
+    }
+    for ( const { j, M, band } of e.bends ) {
+      const s = _v1.set( ...j.pivot ).sub( R0 ).negate().dot( _v2.set( ...j.along ).normalize() );
+      const w = smooth( - band, band * 0.2, s ); // (fully turned just past the joint: the tendons on the top of the foot run close to its level)
+      if ( w > 0 ) P.lerp( _v3.copy( P ).applyMatrix4( M ), w );
+    }
+    return P;
+  }
+
+  // t: 0 rest .. 1 the full action
+  set( t ) {
+    this.t = t;
+    const v = this.v;
+    const plan = this._plan( t );
+    for ( const id of this.plan.keys() ) if ( ! plan.has( id ) ) this._reset( id );
+    this.plan = plan;
+    for ( const [ id, e ] of plan ) {
+      const part = v.parts.get( id );
+      if ( ! part?.mesh ) continue;
+      if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
+      part.hullMesh.matrix.copy( part.mesh.matrix );
+      part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
+      if ( e.bends.length || e.k ) this._bendMesh( id, part, e );
+      else this._restoreMesh( id );
+    }
+    // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
+    v._motionParts = new Set( plan.keys() );
+    this._lines( plan );
+    this.look();
+  }
+
+  // the options: highlight the affected muscles; show only them (and the bones)
+  look() {
+    const v = this.v;
+    const tints = new Map();
+    if ( this.highlight ) {
+      for ( const id of this.shortening ) tints.set( id, SHORT_COLOUR );
+      for ( const id of this.stretched ) tints.set( id, LONG_COLOUR );
+    }
+    if ( tints.size || this._tinted ) v.setTints?.( tints.size ? tints : null );
+    this._tinted = tints.size > 0;
+    const only = this.only ? this.affected : null;
+    const key = only ? [ ...only ].sort().join() : '';
+    if ( key !== ( this._onlyKey || '' ) ) {
+      this._onlyKey = key;
+      v._motionOnly = only;
+      v.applyVisibility?.();
+    }
+    v.requestRender?.( true );
+  }
+
+  _bendMesh( id, part, e ) {
+    const g = part.mesh.geometry;
+    let s = this.saved.get( id );
+    if ( ! s || s.g !== g ) {
+      s = { g, pos: g.getAttribute( 'position' ).array.slice(), nrm: g.getAttribute( 'normal' )?.array.slice() };
+      this.saved.set( id, s );
+    }
+    const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' );
+    const R0 = new THREE.Vector3(), P = new THREE.Vector3(), N = new THREE.Vector3(), Q = new THREE.Vector3();
+    const nr = new THREE.Matrix3();
+    for ( let i = 0; i < pos.count; i ++ ) {
+      R0.fromArray( s.pos, i * 3 );
+      this._bendPoint( part, e, R0, P );
+      pos.setXYZ( i, P.x, P.y, P.z );
+      if ( nrm && s.nrm ) {
+        N.fromArray( s.nrm, i * 3 );
+        for ( const { j, M, band } of e.bends ) {
+          const sd = _v1.set( ...j.pivot ).sub( R0 ).negate().dot( _v2.set( ...j.along ).normalize() );
+          const w = smooth( - band, band * 0.2, sd );
+          if ( w > 0 ) { nr.setFromMatrix4( M ); Q.copy( N ).applyMatrix3( nr ); N.lerp( Q, w ).normalize(); }
+        }
+        nrm.setXYZ( i, N.x, N.y, N.z );
+      }
+    }
+    pos.needsUpdate = true;
+    if ( nrm ) nrm.needsUpdate = true;
+    g.computeBoundingSphere();
+  }
+
+  _restoreMesh( id ) {
+    const part = this.v.parts.get( id ), s = this.saved.get( id );
+    if ( part?.mesh && s && s.g === part.mesh.geometry ) { // (another level's geometry was never changed)
+      const g = s.g;
+      g.getAttribute( 'position' ).array.set( s.pos ); g.getAttribute( 'position' ).needsUpdate = true;
+      if ( s.nrm ) { g.getAttribute( 'normal' ).array.set( s.nrm ); g.getAttribute( 'normal' ).needsUpdate = true; }
+      g.computeBoundingSphere();
+    }
+    this.saved.delete( id );
+  }
+
+  _reset( id ) {
+    const part = this.v.parts.get( id );
+    this._restoreMesh( id );
+    if ( part?.mesh ) { part.mesh.matrix.identity(); part.hullMesh.matrix.identity(); part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true; }
+  }
+
+  // the crease and named lines of the moved parts: each end point moved as the surface under it
+  _lines( plan ) {
+    const L = this.v.innerLines;
+    if ( ! L ) return;
+    for ( const mesh of [ L.mesh, L.namedMesh ] ) {
+      const g = mesh?.geometry, A = g?.getAttribute( 'aA' ), B = g?.getAttribute( 'aB' ), S = g?.getAttribute( 'aPart' );
+      if ( ! A || ! B || ! S ) continue;
+      let rest = this.lineRest.get( g );
+      if ( ! rest ) {
+        // each part's lines lie one after the other in the buffers (js/inner-lines.js merge)
+        rest = { runs: new Map(), saved: new Map() };
+        const s = S.array;
+        for ( let i = 0; i < s.length; ) { let k = i; while ( k < s.length && s[ k ] === s[ i ] ) k ++; rest.runs.set( s[ i ], [ i, k - i ] ); i = k; }
+        this.lineRest.set( g, rest );
+      }
+      const P = new THREE.Vector3(), R0 = new THREE.Vector3();
+      for ( const [ id, e ] of plan ) {
+        const slot = L.slot.get( id ), run = rest.runs.get( slot ), part = this.v.parts.get( id );
+        if ( ! run || ! part ) continue;
+        const [ start, n ] = run;
+        if ( ! rest.saved.has( slot ) ) rest.saved.set( slot, [ A.array.slice( start * 3, ( start + n ) * 3 ), B.array.slice( start * 3, ( start + n ) * 3 ) ] );
+        const [ a0, b0 ] = rest.saved.get( slot );
+        for ( const [ src, dst ] of [ [ a0, A ], [ b0, B ] ] ) {
+          for ( let i = 0; i < n; i ++ ) {
+            R0.fromArray( src, i * 3 );
+            this._bendPoint( part, e, R0, P );
+            if ( e.M ) P.applyMatrix4( e.M );
+            const o = ( start + i ) * 3;
+            dst.array[ o ] = P.x; dst.array[ o + 1 ] = P.y; dst.array[ o + 2 ] = P.z;
+          }
+          dst.addUpdateRange( start * 3, n * 3 );
+          dst.needsUpdate = true;
+        }
+      }
+    }
+  }
+
+  _linesBack() {
+    for ( const [ g, rest ] of this.lineRest ) {
+      const A = g.getAttribute( 'aA' ), B = g.getAttribute( 'aB' );
+      if ( ! A || ! B ) continue;
+      for ( const [ slot, [ a0, b0 ] ] of rest.saved ) {
+        const [ start, n ] = rest.runs.get( slot );
+        A.array.set( a0, start * 3 ); B.array.set( b0, start * 3 );
+        A.addUpdateRange( start * 3, n * 3 ); B.addUpdateRange( start * 3, n * 3 );
+      }
+      A.needsUpdate = B.needsUpdate = true;
+    }
+    this.lineRest.clear();
+  }
+
+  stop() {
+    for ( const id of this.plan.keys() ) this._reset( id );
+    for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
+    this._linesBack();
+    this.plan = new Map();
+    this.v._motionParts = null;
+    // (the colours put back: none, then whatever the Relations tab paints)
+    if ( this._tinted ) { this.v.setTints?.( null ); this._tinted = false; window.skullApp?.relations?.sync?.(); }
+    if ( this.v._motionOnly ) { this.v._motionOnly = null; this._onlyKey = ''; this.v.applyVisibility?.(); }
+    this.v.requestRender?.( true );
+  }
+}

@@ -119,16 +119,19 @@ export function startPage( { plan, mode, onMode, onStart, notSaved, landmarks, o
 export function studyBlock( { parts, focus, labelOf, counts, onFocus, onStudy, onTest } ) {
   const box = el( 'div', 'rv-part' );
   box.append( el( 'h3', 'rv-exam-title', t( 'part_title' ) ) );
-  box.append( el( 'p', 'rv-note', t( 'part_intro' ) ) );
+  const teeth = parts.some( ( p ) => /^(tooth_\d|teeth)/.test( p.id ) );
+  box.append( el( 'p', 'rv-note', t( teeth ? 'part_intro_teeth' : 'part_intro' ) ) );
   const sel = document.createElement( 'select' );
   sel.id = 'part-pick';
   sel.className = 'rv-select';
   sel.setAttribute( 'aria-label', t( 'part_pick' ) );
   sel.append( new Option( t( 'part_choose' ), '' ) );
-  for ( const [ kind, label ] of [ [ 'region', 'part_regions' ], [ 'bone', 'part_bones' ] ] ) {
+  // teeth in their own list, never under Bones (person, 2026-12-17)
+  const toothPart = ( p ) => /^(tooth_\d|teeth)/.test( p.id );
+  for ( const [ kind, label, own ] of [ [ 'region', 'part_regions', () => true ], [ 'bone', 'part_bones', ( p ) => ! toothPart( p ) ], [ 'bone', 'part_teeth', toothPart ] ] ) {
     const g = document.createElement( 'optgroup' );
     g.label = t( label );
-    for ( const p of parts ) if ( p.kind === kind ) g.append( new Option( labelOf( p ), p.focus ) );
+    for ( const p of parts ) if ( p.kind === kind && own( p ) ) g.append( new Option( labelOf( p ), p.focus ) );
     if ( g.children.length ) sel.append( g );
   }
   sel.value = focus || '';
