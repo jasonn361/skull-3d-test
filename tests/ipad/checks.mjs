@@ -293,6 +293,31 @@ export const CHECKS = [
     },
   },
   {
+    // the person (2026-12-17): Vietnamese cards carry the official Latin name as its own labelled
+    // line; the English view has none (one language per view, Latin only on that line)
+    id: 'latin', title: 'Latin name: a labelled line on the Vietnamese card only',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      if ( ! await tapBone( t ) ) return;
+      await L.dismissHints( p );
+      await p.waitForTimeout( 800 );
+      const vi = await p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
+      t.ok( !! vi && vi.shown && /^Tên Latin: \S/.test( vi.text ), 'the Vietnamese card shows "Tên Latin: …"', JSON.stringify( vi ) );
+      await t.shot( 'vietnamese-card-latin' );
+      await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
+      await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1500 );
+      await L.dismissHints( p );
+      if ( await tapBone( t ) ) {
+        await p.waitForTimeout( 800 );
+        const en = await p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
+        t.ok( !! en && ! en.shown, 'the English card has no Latin line', JSON.stringify( en ) );
+        await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
+      }
+      await p.locator( '#lang-seg button', { hasText: 'VI' } ).tap(); await p.waitForTimeout( 1200 );
+    },
+  },
+  {
     id: 'regions', title: 'Every region opens with its model and no errors', orientations: [ 'portrait' ],
     async run( t ) {
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
