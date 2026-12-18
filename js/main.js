@@ -1211,6 +1211,8 @@ function buildTree( data ) {
       onPick: pickFromTree, onEye: eyeTap, onSave: saveOpen, beforeTap: blurSearch,
       content: () => sectionCard?.content, depth: () => state.depth, onCard: openGroupCard, layers: () => treeLayers,
       hasNotes: ( id ) => !! window.skullApp?.notes?.hasNotes( id ),
+      groupNotes: ( id ) => window.skullApp?.notes?.groupNotes?.( id ) ?? null,
+      onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
       onFilter: ( text ) => others?.update( text ),
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
