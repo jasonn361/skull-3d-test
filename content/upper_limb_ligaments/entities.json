@@ -1,0 +1,444 @@
+{
+ "version": 1,
+ "pack": "upper_limb_ligaments",
+ "about": "Ligaments upper_limb does not name (tools/ligaments/build_region.py).",
+ "entities": [
+  {
+   "id": "lig.sternoclavicular_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp ức đòn",
+    "en": "articular capsule of the sternoclavicular joint"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-tam-anh-khop-uc-don"
+   ]
+  },
+  {
+   "id": "lig.sternoclavicular_disc",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa khớp ức đòn",
+    "en": "articular disc of the sternoclavicular joint",
+    "vi_alt": [
+     "đĩa sụn khớp ức đòn"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-tam-anh-khop-uc-don"
+   ]
+  },
+  {
+   "id": "lig.anterior_sternoclavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ức đòn trước",
+    "en": "anterior sternoclavicular ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-tam-anh-khop-uc-don"
+   ]
+  },
+  {
+   "id": "lig.posterior_sternoclavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ức đòn sau",
+    "en": "posterior sternoclavicular ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-tam-anh-khop-uc-don"
+   ]
+  },
+  {
+   "id": "lig.interclavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian đòn",
+    "en": "interclavicular ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-tam-anh-khop-uc-don"
+   ]
+  },
+  {
+   "id": "lig.acromioclavicular_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp cùng vai đòn",
+    "en": "articular capsule of the acromioclavicular joint"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-vinmec-khop-cung-don"
+   ]
+  },
+  {
+   "id": "lig.acromioclavicular_disc",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa khớp cùng vai đòn",
+    "en": "articular disc of the acromioclavicular joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.acromioclavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng đòn",
+    "en": "acromioclavicular ligament",
+    "vi_alt": [
+     "dây chằng cùng vai đòn"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-vinmec-khop-cung-don"
+   ]
+  },
+  {
+   "id": "lig.shoulder_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp vai",
+    "en": "articular capsule of the shoulder joint"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.coracohumeral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng quạ cánh tay",
+    "en": "coracohumeral ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.glenohumeral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ổ chảo cánh tay",
+    "en": "glenohumeral ligaments"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong",
+    "tyh-trat-khop-vai"
+   ]
+  },
+  {
+   "id": "lig.transverse_humeral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngang cánh tay",
+    "en": "transverse humeral ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.coracoacromial",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng quạ",
+    "en": "coraco-acromial ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong",
+    "vn-vinmec-day-chang-cung-qua"
+   ]
+  },
+  {
+   "id": "lig.elbow_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp khuỷu",
+    "en": "articular capsule of the elbow joint"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.quadrate",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng vuông",
+    "en": "quadrate ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.oblique_cord",
+   "layer": "ligament",
+   "names": {
+    "vi": "thừng chéo",
+    "en": "oblique cord"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.distal_radioulnar_disc",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng tam giác",
+    "en": "articular disc of the distal radio-ulnar joint"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.dorsal_radioulnar",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng quay trụ sau",
+    "en": "dorsal radio-ulnar ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.palmar_radioulnar",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng quay trụ trước",
+    "en": "palmar radio-ulnar ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.wrist_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp quay cổ tay",
+    "en": "articular capsule of the wrist joint"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.radial_collateral_wrist",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng bên cổ tay quay",
+    "en": "radial collateral ligament of the wrist joint"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.dorsal_radiocarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng quay cổ tay mu tay",
+    "en": "dorsal radiocarpal ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.palmar_radiocarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng quay cổ tay gan tay",
+    "en": "palmar radiocarpal ligament"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-dai-cuong-he-van-dong"
+   ]
+  },
+  {
+   "id": "lig.palmar_ulnocarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng trụ cổ tay gan tay",
+    "en": "palmar ulnocarpal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_intercarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian cổ tay mu tay",
+    "en": "dorsal intercarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.palmar_intercarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian cổ tay gan tay",
+    "en": "palmar intercarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.interosseous_intercarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian cổ tay gian cốt",
+    "en": "interosseous intercarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.pisohamate",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đậu móc",
+    "en": "pisohamate ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.pisometacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đậu đốt bàn",
+    "en": "pisometacarpal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_carpometacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cổ tay đốt bàn tay mu tay",
+    "en": "dorsal carpometacarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.palmar_carpometacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cổ tay đốt bàn tay gan tay",
+    "en": "palmar carpometacarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_metacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đốt bàn tay mu tay",
+    "en": "dorsal metacarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.palmar_metacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đốt bàn tay gan tay",
+    "en": "palmar metacarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.interosseous_metacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đốt bàn tay gian cốt",
+    "en": "interosseous metacarpal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.metacarpophalangeal_capsules",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp đốt bàn – đốt ngón tay",
+    "en": "articular capsules of the metacarpophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.collateral_metacarpophalangeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng bên khớp đốt bàn – đốt ngón tay",
+    "en": "collateral ligaments of the metacarpophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.deep_transverse_metacarpal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngang sâu đốt bàn tay",
+    "en": "deep transverse metacarpal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.proximal_interphalangeal_capsules",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp gian đốt ngón tay gần",
+    "en": "articular capsules of the proximal interphalangeal joints of the hand"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.distal_interphalangeal_capsules",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp gian đốt ngón tay xa",
+    "en": "articular capsules of the distal interphalangeal joints of the hand"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.collateral_interphalangeal_hand",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng bên khớp gian đốt ngón tay",
+    "en": "collateral ligaments of the interphalangeal joints of the hand"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.palmar_interphalangeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gan tay khớp gian đốt ngón tay",
+    "en": "palmar ligaments of the interphalangeal joints of the hand"
+   },
+   "vi_status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,1837 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "upper_limb_ligaments",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.330749,
+   0.705829,
+   -0.058142
+  ],
+  "max": [
+   4e-06,
+   1.424692,
+   0.086146
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/upper_limb_ligaments/ligaments_low.glb",
+   "triangles": 9572,
+   "vertices": 5040,
+   "bytes": 427404,
+   "bbox": {
+    "min": [
+     -0.330808,
+     0.705816,
+     -0.058142
+    ],
+    "max": [
+     4e-06,
+     1.424692,
+     0.086157
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/upper_limb_ligaments/ligaments_medium.glb",
+   "triangles": 23992,
+   "vertices": 12250,
+   "bytes": 946692,
+   "bbox": {
+    "min": [
+     -0.330749,
+     0.705829,
+     -0.058142
+    ],
+    "max": [
+     4e-06,
+     1.424692,
+     0.086146
+    ]
+   }
+  },
+  "full": {
+   "file": "models/upper_limb_ligaments/ligaments_full.glb",
+   "triangles": 27464,
+   "vertices": 13986,
+   "bytes": 1071712,
+   "bbox": {
+    "min": [
+     -0.330749,
+     0.705829,
+     -0.058142
+    ],
+    "max": [
+     4e-06,
+     1.424692,
+     0.086146
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ligament": {
+   "en": "Ligaments",
+   "vi": "Dây chằng"
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.sternoclavicular_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the sternoclavicular joint",
+   "vi": "Bao khớp ức đòn",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of sternoclavicular joint.r",
+   "triangles": {
+    "low": 398,
+    "medium": 1008,
+    "full": 1008
+   },
+   "bbox": {
+    "min": [
+     -0.030063,
+     1.384891,
+     0.023475
+    ],
+    "max": [
+     -0.006446,
+     1.416121,
+     0.054231
+    ]
+   },
+   "center": [
+    -0.018254,
+    1.400506,
+    0.038853
+   ]
+  },
+  {
+   "id": "lig.sternoclavicular_disc_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular disc of the sternoclavicular joint",
+   "vi": "Đĩa khớp ức đòn",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular disc of sternoclavicular joint.r",
+   "triangles": {
+    "low": 176,
+    "medium": 176,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     -0.02476,
+     1.390498,
+     0.022828
+    ],
+    "max": [
+     -0.009199,
+     1.410368,
+     0.053844
+    ]
+   },
+   "center": [
+    -0.016979,
+    1.400433,
+    0.038336
+   ]
+  },
+  {
+   "id": "lig.anterior_sternoclavicular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior sternoclavicular ligament",
+   "vi": "Dây chằng ức đòn trước",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior sternoclavicular ligament.r",
+   "triangles": {
+    "low": 128,
+    "medium": 320,
+    "full": 320
+   },
+   "bbox": {
+    "min": [
+     -0.02745,
+     1.391965,
+     0.044505
+    ],
+    "max": [
+     -0.011343,
+     1.413862,
+     0.055748
+    ]
+   },
+   "center": [
+    -0.019396,
+    1.402913,
+    0.050126
+   ]
+  },
+  {
+   "id": "lig.posterior_sternoclavicular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior sternoclavicular ligament",
+   "vi": "Dây chằng ức đòn sau",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior sternoclavicular ligament.r",
+   "triangles": {
+    "low": 136,
+    "medium": 136,
+    "full": 136
+   },
+   "bbox": {
+    "min": [
+     -0.030155,
+     1.385344,
+     0.026775
+    ],
+    "max": [
+     -0.011195,
+     1.405267,
+     0.039576
+    ]
+   },
+   "center": [
+    -0.020675,
+    1.395306,
+    0.033176
+   ]
+  },
+  {
+   "id": "lig.interclavicular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interclavicular ligament",
+   "vi": "Dây chằng gian đòn",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interclavicular ligament.r",
+   "triangles": {
+    "low": 80,
+    "medium": 80,
+    "full": 80
+   },
+   "bbox": {
+    "min": [
+     -0.016316,
+     1.398153,
+     0.02853
+    ],
+    "max": [
+     4e-06,
+     1.409539,
+     0.042777
+    ]
+   },
+   "center": [
+    -0.008156,
+    1.403846,
+    0.035653
+   ]
+  },
+  {
+   "id": "lig.costoclavicular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Costoclavicular ligament",
+   "vi": "Dây chằng sườn đòn",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Costoclavicular ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.03673,
+     1.389368,
+     0.034427
+    ],
+    "max": [
+     -0.024197,
+     1.400648,
+     0.043588
+    ]
+   },
+   "center": [
+    -0.030463,
+    1.395008,
+    0.039008
+   ]
+  },
+  {
+   "id": "lig.acromioclavicular_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the acromioclavicular joint",
+   "vi": "Bao khớp cùng vai đòn",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of acromioclavicular joint.r",
+   "triangles": {
+    "low": 330,
+    "medium": 1152,
+    "full": 1152
+   },
+   "bbox": {
+    "min": [
+     -0.16159,
+     1.407969,
+     -0.052599
+    ],
+    "max": [
+     -0.134568,
+     1.42409,
+     -0.023436
+    ]
+   },
+   "center": [
+    -0.148079,
+    1.416029,
+    -0.038018
+   ]
+  },
+  {
+   "id": "lig.acromioclavicular_disc_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular disc of the acromioclavicular joint",
+   "vi": "Đĩa khớp cùng vai đòn",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular disc of acromioclavicular joint.r",
+   "triangles": {
+    "low": 152,
+    "medium": 176,
+    "full": 176
+   },
+   "bbox": {
+    "min": [
+     -0.156201,
+     1.407775,
+     -0.051787
+    ],
+    "max": [
+     -0.144487,
+     1.421831,
+     -0.023548
+    ]
+   },
+   "center": [
+    -0.150344,
+    1.414803,
+    -0.037668
+   ]
+  },
+  {
+   "id": "lig.acromioclavicular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Acromioclavicular ligament",
+   "vi": "Dây chằng cùng đòn",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Acromioclavicular ligament.r",
+   "triangles": {
+    "low": 164,
+    "medium": 320,
+    "full": 320
+   },
+   "bbox": {
+    "min": [
+     -0.162717,
+     1.415215,
+     -0.048533
+    ],
+    "max": [
+     -0.139082,
+     1.424692,
+     -0.032192
+    ]
+   },
+   "center": [
+    -0.1509,
+    1.419954,
+    -0.040362
+   ]
+  },
+  {
+   "id": "lig.conoid_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Conoid ligament",
+   "vi": "Dây chằng nón",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Conoid ligament.r",
+   "triangles": {
+    "low": 56,
+    "medium": 56,
+    "full": 56
+   },
+   "bbox": {
+    "min": [
+     -0.115143,
+     1.392861,
+     -0.035543
+    ],
+    "max": [
+     -0.101555,
+     1.415341,
+     -0.018578
+    ]
+   },
+   "center": [
+    -0.108349,
+    1.404101,
+    -0.027061
+   ]
+  },
+  {
+   "id": "lig.trapezoid_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Trapezoid ligament",
+   "vi": "Dây chằng thang",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Trapezoid ligament.r",
+   "triangles": {
+    "low": 56,
+    "medium": 56,
+    "full": 56
+   },
+   "bbox": {
+    "min": [
+     -0.132701,
+     1.396751,
+     -0.026033
+    ],
+    "max": [
+     -0.116021,
+     1.419553,
+     -0.011041
+    ]
+   },
+   "center": [
+    -0.124361,
+    1.408152,
+    -0.018537
+   ]
+  },
+  {
+   "id": "lig.shoulder_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the shoulder joint",
+   "vi": "Bao khớp vai",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of glenohumeral joint.r",
+   "triangles": {
+    "low": 790,
+    "medium": 2950,
+    "full": 3232
+   },
+   "bbox": {
+    "min": [
+     -0.186534,
+     1.34982,
+     -0.051648
+    ],
+    "max": [
+     -0.139304,
+     1.408169,
+     -0.004993
+    ]
+   },
+   "center": [
+    -0.162919,
+    1.378995,
+    -0.028321
+   ]
+  },
+  {
+   "id": "lig.glenoid_labrum_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Glenoid labrum",
+   "vi": "Sụn viền ổ chảo",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Glenoid labrum.r",
+   "triangles": {
+    "low": 230,
+    "medium": 848,
+    "full": 848
+   },
+   "bbox": {
+    "min": [
+     -0.158572,
+     1.359989,
+     -0.048503
+    ],
+    "max": [
+     -0.139536,
+     1.395778,
+     -0.023285
+    ]
+   },
+   "center": [
+    -0.149054,
+    1.377883,
+    -0.035894
+   ]
+  },
+  {
+   "id": "lig.coracohumeral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Coracohumeral ligament",
+   "vi": "Dây chằng quạ cánh tay",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Coracohumeral ligament.r",
+   "triangles": {
+    "low": 186,
+    "medium": 200,
+    "full": 200
+   },
+   "bbox": {
+    "min": [
+     -0.184952,
+     1.391143,
+     -0.022242
+    ],
+    "max": [
+     -0.138381,
+     1.408812,
+     -0.001501
+    ]
+   },
+   "center": [
+    -0.161666,
+    1.399978,
+    -0.011872
+   ]
+  },
+  {
+   "id": "lig.glenohumeral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Glenohumeral ligaments",
+   "vi": "Dây chằng ổ chảo cánh tay",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Superior glenohumeral ligament.r, Middle glenohumeral ligament.r, Inferior glenohumeral ligament.r",
+   "triangles": {
+    "low": 306,
+    "medium": 800,
+    "full": 800
+   },
+   "bbox": {
+    "min": [
+     -0.169592,
+     1.366324,
+     -0.033779
+    ],
+    "max": [
+     -0.137676,
+     1.40408,
+     -0.004581
+    ]
+   },
+   "center": [
+    -0.153634,
+    1.385202,
+    -0.01918
+   ]
+  },
+  {
+   "id": "lig.transverse_humeral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Transverse humeral ligament",
+   "vi": "Dây chằng ngang cánh tay",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Transverse humeral ligament.r",
+   "triangles": {
+    "low": 110,
+    "medium": 410,
+    "full": 464
+   },
+   "bbox": {
+    "min": [
+     -0.187573,
+     1.37989,
+     -0.012149
+    ],
+    "max": [
+     -0.175235,
+     1.397389,
+     -0.004371
+    ]
+   },
+   "center": [
+    -0.181404,
+    1.388639,
+    -0.00826
+   ]
+  },
+  {
+   "id": "lig.coracoacromial_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Coraco-acromial ligament",
+   "vi": "Dây chằng cùng quạ",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Coraco-acromial ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.163918,
+     1.399513,
+     -0.030907
+    ],
+    "max": [
+     -0.131757,
+     1.415323,
+     -0.006475
+    ]
+   },
+   "center": [
+    -0.147837,
+    1.407418,
+    -0.018691
+   ]
+  },
+  {
+   "id": "lig.superior_transverse_scapular_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Superior transverse scapular ligament",
+   "vi": "Dây chằng ngang vai trên",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Superior transverse scapular ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.113712,
+     1.391609,
+     -0.054539
+    ],
+    "max": [
+     -0.103173,
+     1.399105,
+     -0.038431
+    ]
+   },
+   "center": [
+    -0.108443,
+    1.395357,
+    -0.046485
+   ]
+  },
+  {
+   "id": "lig.elbow_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the elbow joint",
+   "vi": "Bao khớp khuỷu",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of elbow joint.r",
+   "triangles": {
+    "low": 900,
+    "medium": 1728,
+    "full": 1728
+   },
+   "bbox": {
+    "min": [
+     -0.250078,
+     1.080333,
+     -0.058142
+    ],
+    "max": [
+     -0.188935,
+     1.133543,
+     -0.015864
+    ]
+   },
+   "center": [
+    -0.219507,
+    1.106938,
+    -0.037003
+   ]
+  },
+  {
+   "id": "lig.ulnar_collateral_elbow_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Ulnar collateral ligament of the elbow",
+   "vi": "Dây chằng bên trụ khớp khuỷu",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Ulnar collateral ligament.r",
+   "triangles": {
+    "low": 152,
+    "medium": 152,
+    "full": 152
+   },
+   "bbox": {
+    "min": [
+     -0.235565,
+     1.079291,
+     -0.032794
+    ],
+    "max": [
+     -0.18907,
+     1.102863,
+     -0.015332
+    ]
+   },
+   "center": [
+    -0.212317,
+    1.091077,
+    -0.024063
+   ]
+  },
+  {
+   "id": "lig.radial_collateral_elbow_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Radial collateral ligament of the elbow",
+   "vi": "Dây chằng bên quay khớp khuỷu",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Radial collateral ligament.r",
+   "triangles": {
+    "low": 96,
+    "medium": 96,
+    "full": 96
+   },
+   "bbox": {
+    "min": [
+     -0.250373,
+     1.08652,
+     -0.042535
+    ],
+    "max": [
+     -0.24584,
+     1.114756,
+     -0.023793
+    ]
+   },
+   "center": [
+    -0.248107,
+    1.100638,
+    -0.033164
+   ]
+  },
+  {
+   "id": "lig.annular_radius_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Annular ligament",
+   "vi": "Dây chằng vòng",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Annular ligament of radius.r",
+   "triangles": {
+    "low": 212,
+    "medium": 376,
+    "full": 376
+   },
+   "bbox": {
+    "min": [
+     -0.250228,
+     1.072314,
+     -0.042033
+    ],
+    "max": [
+     -0.225258,
+     1.089581,
+     -0.019953
+    ]
+   },
+   "center": [
+    -0.237743,
+    1.080947,
+    -0.030993
+   ]
+  },
+  {
+   "id": "lig.quadrate_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Quadrate ligament",
+   "vi": "Dây chằng vuông",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Quadrate ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.232171,
+     1.0686,
+     -0.034975
+    ],
+    "max": [
+     -0.22691,
+     1.078126,
+     -0.029999
+    ]
+   },
+   "center": [
+    -0.229541,
+    1.073363,
+    -0.032487
+   ]
+  },
+  {
+   "id": "lig.interosseous_membrane_forearm_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interosseous membrane of the forearm",
+   "vi": "Màng gian cốt cẳng tay",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interosseous membrane of forearm.r",
+   "triangles": {
+    "low": 486,
+    "medium": 1820,
+    "full": 2766
+   },
+   "bbox": {
+    "min": [
+     -0.258915,
+     0.872573,
+     -0.032486
+    ],
+    "max": [
+     -0.236444,
+     1.034049,
+     0.017249
+    ]
+   },
+   "center": [
+    -0.247679,
+    0.953311,
+    -0.007618
+   ]
+  },
+  {
+   "id": "lig.oblique_cord_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Oblique cord",
+   "vi": "Thừng chéo",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Oblique cord.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.236226,
+     1.042066,
+     -0.029626
+    ],
+    "max": [
+     -0.224585,
+     1.070168,
+     -0.022717
+    ]
+   },
+   "center": [
+    -0.230406,
+    1.056117,
+    -0.026172
+   ]
+  },
+  {
+   "id": "lig.distal_radioulnar_disc_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular disc of the distal radio-ulnar joint",
+   "vi": "Dây chằng tam giác",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular disc of distal radio-ulnar joint.r",
+   "triangles": {
+    "low": 28,
+    "medium": 28,
+    "full": 28
+   },
+   "bbox": {
+    "min": [
+     -0.258706,
+     0.859064,
+     0.009759
+    ],
+    "max": [
+     -0.244286,
+     0.865443,
+     0.021623
+    ]
+   },
+   "center": [
+    -0.251496,
+    0.862253,
+    0.015691
+   ]
+  },
+  {
+   "id": "lig.dorsal_radioulnar_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Dorsal radio-ulnar ligament",
+   "vi": "Dây chằng quay trụ sau",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Dorsal radio-ulnar ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.260001,
+     0.863128,
+     0.0066
+    ],
+    "max": [
+     -0.248837,
+     0.872645,
+     0.009935
+    ]
+   },
+   "center": [
+    -0.254419,
+    0.867887,
+    0.008268
+   ]
+  },
+  {
+   "id": "lig.palmar_radioulnar_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar radio-ulnar ligament",
+   "vi": "Dây chằng quay trụ trước",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Palmar radio-ulnar ligament.r",
+   "triangles": {
+    "low": 80,
+    "medium": 80,
+    "full": 80
+   },
+   "bbox": {
+    "min": [
+     -0.259338,
+     0.867404,
+     0.014977
+    ],
+    "max": [
+     -0.240555,
+     0.875485,
+     0.024249
+    ]
+   },
+   "center": [
+    -0.249947,
+    0.871444,
+    0.019613
+   ]
+  },
+  {
+   "id": "lig.wrist_capsule_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsule of the wrist joint",
+   "vi": "Bao khớp quay cổ tay",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsule of radiocarpal joint.r",
+   "triangles": {
+    "low": 648,
+    "medium": 1514,
+    "full": 1514
+   },
+   "bbox": {
+    "min": [
+     -0.293302,
+     0.821221,
+     0.005779
+    ],
+    "max": [
+     -0.238366,
+     0.882352,
+     0.03607
+    ]
+   },
+   "center": [
+    -0.265834,
+    0.851786,
+    0.020925
+   ]
+  },
+  {
+   "id": "lig.radial_collateral_wrist_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Radial collateral ligament of the wrist joint",
+   "vi": "Dây chằng bên cổ tay quay",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Radial collateral ligament of wrist joint.r",
+   "triangles": {
+    "low": 60,
+    "medium": 144,
+    "full": 144
+   },
+   "bbox": {
+    "min": [
+     -0.286802,
+     0.850169,
+     0.016764
+    ],
+    "max": [
+     -0.281096,
+     0.860147,
+     0.024661
+    ]
+   },
+   "center": [
+    -0.283949,
+    0.855158,
+    0.020712
+   ]
+  },
+  {
+   "id": "lig.ulnar_collateral_wrist_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Ulnar collateral ligament of the wrist",
+   "vi": "Dây chằng bên trụ cổ tay",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Ulnar collateral ligament of wrist joint.r",
+   "triangles": {
+    "low": 86,
+    "medium": 128,
+    "full": 128
+   },
+   "bbox": {
+    "min": [
+     -0.24515,
+     0.84375,
+     0.011288
+    ],
+    "max": [
+     -0.239646,
+     0.859598,
+     0.030154
+    ]
+   },
+   "center": [
+    -0.242398,
+    0.851674,
+    0.020721
+   ]
+  },
+  {
+   "id": "lig.dorsal_radiocarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Dorsal radiocarpal ligament",
+   "vi": "Dây chằng quay cổ tay mu tay",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Dorsal radiocarpal ligament.r",
+   "triangles": {
+    "low": 150,
+    "medium": 248,
+    "full": 248
+   },
+   "bbox": {
+    "min": [
+     -0.277999,
+     0.846933,
+     0.008153
+    ],
+    "max": [
+     -0.244252,
+     0.86145,
+     0.015056
+    ]
+   },
+   "center": [
+    -0.261125,
+    0.854192,
+    0.011604
+   ]
+  },
+  {
+   "id": "lig.palmar_radiocarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar radiocarpal ligament",
+   "vi": "Dây chằng quay cổ tay gan tay",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Radioscaphocapitate ligament.r, Radiocapitate ligament.r",
+   "triangles": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "bbox": {
+    "min": [
+     -0.279385,
+     0.843508,
+     0.021761
+    ],
+    "max": [
+     -0.263909,
+     0.866834,
+     0.026292
+    ]
+   },
+   "center": [
+    -0.271647,
+    0.855171,
+    0.024027
+   ]
+  },
+  {
+   "id": "lig.palmar_ulnocarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar ulnocarpal ligament",
+   "vi": "Dây chằng trụ cổ tay gan tay",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Ulnolunate ligament.r, Ulnotriquetral ligament.r, Ulnocapitate ligament.r",
+   "triangles": {
+    "low": 224,
+    "medium": 408,
+    "full": 408
+   },
+   "bbox": {
+    "min": [
+     -0.268201,
+     0.839481,
+     0.008865
+    ],
+    "max": [
+     -0.24012,
+     0.878152,
+     0.027527
+    ]
+   },
+   "center": [
+    -0.254161,
+    0.858816,
+    0.018196
+   ]
+  },
+  {
+   "id": "lig.dorsal_intercarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Dorsal intercarpal ligaments",
+   "vi": "Dây chằng gian cổ tay mu tay",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Dorsal intercarpal ligaments.r, Dorsal scaphotriquetral ligament.r",
+   "triangles": {
+    "low": 182,
+    "medium": 544,
+    "full": 544
+   },
+   "bbox": {
+    "min": [
+     -0.282946,
+     0.835597,
+     0.009157
+    ],
+    "max": [
+     -0.244004,
+     0.853467,
+     0.020388
+    ]
+   },
+   "center": [
+    -0.263475,
+    0.844532,
+    0.014773
+   ]
+  },
+  {
+   "id": "lig.palmar_intercarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar intercarpal ligaments",
+   "vi": "Dây chằng gian cổ tay gan tay",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Radiate carpal ligament.r, Scaphocapitate ligament.r, Triquetrocapitate ligament.r, Palmar scaphotriquetral ligament.r, Palmar lunotriquetral ligament.r, Palmar capitohamate ligament.r, Palmar trapezoideocapitate ligament.r, Triquetrohamate ligament.r, Scaphotrapeziotrapezoidal ligament.r",
+   "triangles": {
+    "low": 164,
+    "medium": 420,
+    "full": 448
+   },
+   "bbox": {
+    "min": [
+     -0.275257,
+     0.837006,
+     0.019801
+    ],
+    "max": [
+     -0.243802,
+     0.857507,
+     0.027834
+    ]
+   },
+   "center": [
+    -0.25953,
+    0.847256,
+    0.023818
+   ]
+  },
+  {
+   "id": "lig.interosseous_intercarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interosseous intercarpal ligaments",
+   "vi": "Dây chằng gian cổ tay gian cốt",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Scapholunate interosseous ligament.r, Lunotriquetral interosseous ligament.r, Capitohamate interosseous ligament.r, Trapeziotrapezoidal interosseous ligament.r, Trapezoideocapitate interosseous ligament.r",
+   "triangles": {
+    "low": 60,
+    "medium": 60,
+    "full": 60
+   },
+   "bbox": {
+    "min": [
+     -0.279215,
+     0.838372,
+     0.01217
+    ],
+    "max": [
+     -0.24788,
+     0.858581,
+     0.02565
+    ]
+   },
+   "center": [
+    -0.263548,
+    0.848476,
+    0.01891
+   ]
+  },
+  {
+   "id": "lig.pisohamate_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Pisohamate ligament",
+   "vi": "Dây chằng đậu móc",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Pisohamate ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.251322,
+     0.841501,
+     0.029293
+    ],
+    "max": [
+     -0.246313,
+     0.844522,
+     0.03048
+    ]
+   },
+   "center": [
+    -0.248817,
+    0.843011,
+    0.029887
+   ]
+  },
+  {
+   "id": "lig.pisometacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Pisometacarpal ligament",
+   "vi": "Dây chằng đậu đốt bàn",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Pisometacarpal ligament.r",
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "bbox": {
+    "min": [
+     -0.246788,
+     0.834435,
+     0.025169
+    ],
+    "max": [
+     -0.242207,
+     0.842128,
+     0.030432
+    ]
+   },
+   "center": [
+    -0.244497,
+    0.838282,
+    0.027801
+   ]
+  },
+  {
+   "id": "lig.dorsal_carpometacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Dorsal carpometacarpal ligaments",
+   "vi": "Dây chằng cổ tay đốt bàn tay mu tay",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Dorsal carpometacarpal ligaments.r",
+   "triangles": {
+    "low": 148,
+    "medium": 148,
+    "full": 148
+   },
+   "bbox": {
+    "min": [
+     -0.291341,
+     0.829929,
+     0.010872
+    ],
+    "max": [
+     -0.244584,
+     0.848506,
+     0.026715
+    ]
+   },
+   "center": [
+    -0.267962,
+    0.839217,
+    0.018794
+   ]
+  },
+  {
+   "id": "lig.palmar_carpometacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar carpometacarpal ligaments",
+   "vi": "Dây chằng cổ tay đốt bàn tay gan tay",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Palmar carpometacarpal ligaments.r",
+   "triangles": {
+    "low": 164,
+    "medium": 310,
+    "full": 416
+   },
+   "bbox": {
+    "min": [
+     -0.291572,
+     0.832556,
+     0.0222
+    ],
+    "max": [
+     -0.248658,
+     0.847735,
+     0.03543
+    ]
+   },
+   "center": [
+    -0.270115,
+    0.840145,
+    0.028815
+   ]
+  },
+  {
+   "id": "lig.dorsal_metacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Dorsal metacarpal ligaments",
+   "vi": "Dây chằng đốt bàn tay mu tay",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Dorsal metacarpal ligaments.r",
+   "triangles": {
+    "low": 48,
+    "medium": 48,
+    "full": 48
+   },
+   "bbox": {
+    "min": [
+     -0.289815,
+     0.823792,
+     0.014021
+    ],
+    "max": [
+     -0.24874,
+     0.835983,
+     0.025172
+    ]
+   },
+   "center": [
+    -0.269278,
+    0.829887,
+    0.019597
+   ]
+  },
+  {
+   "id": "lig.palmar_metacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar metacarpal ligaments",
+   "vi": "Dây chằng đốt bàn tay gan tay",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Palmar metacarpal ligaments.r",
+   "triangles": {
+    "low": 48,
+    "medium": 48,
+    "full": 48
+   },
+   "bbox": {
+    "min": [
+     -0.286259,
+     0.827281,
+     0.023394
+    ],
+    "max": [
+     -0.252296,
+     0.836985,
+     0.031969
+    ]
+   },
+   "center": [
+    -0.269278,
+    0.832133,
+    0.027682
+   ]
+  },
+  {
+   "id": "lig.interosseous_metacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interosseous metacarpal ligaments",
+   "vi": "Dây chằng đốt bàn tay gian cốt",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interosseous metacarpal ligaments.r",
+   "triangles": {
+    "low": 48,
+    "medium": 48,
+    "full": 48
+   },
+   "bbox": {
+    "min": [
+     -0.28654,
+     0.826063,
+     0.019272
+    ],
+    "max": [
+     -0.250964,
+     0.835922,
+     0.028922
+    ]
+   },
+   "center": [
+    -0.268752,
+    0.830992,
+    0.024097
+   ]
+  },
+  {
+   "id": "lig.metacarpophalangeal_capsules_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsules of the metacarpophalangeal joints",
+   "vi": "Bao khớp đốt bàn – đốt ngón tay",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsules of metacarpophalangeal joints.r",
+   "triangles": {
+    "low": 548,
+    "medium": 1740,
+    "full": 1740
+   },
+   "bbox": {
+    "min": [
+     -0.322928,
+     0.763664,
+     0.027534
+    ],
+    "max": [
+     -0.230519,
+     0.825099,
+     0.056146
+    ]
+   },
+   "center": [
+    -0.276723,
+    0.794382,
+    0.04184
+   ]
+  },
+  {
+   "id": "lig.collateral_metacarpophalangeal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Collateral ligaments of the metacarpophalangeal joints",
+   "vi": "Dây chằng bên khớp đốt bàn – đốt ngón tay",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Collateral metacarpophalangeal ligaments.r",
+   "triangles": {
+    "low": 282,
+    "medium": 1040,
+    "full": 1040
+   },
+   "bbox": {
+    "min": [
+     -0.323625,
+     0.764043,
+     0.031265
+    ],
+    "max": [
+     -0.23021,
+     0.825599,
+     0.055087
+    ]
+   },
+   "center": [
+    -0.276918,
+    0.794821,
+    0.043176
+   ]
+  },
+  {
+   "id": "lig.deep_transverse_metacarpal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Deep transverse metacarpal ligament",
+   "vi": "Dây chằng ngang sâu đốt bàn tay",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Deep transverse metacarpal ligament.r",
+   "triangles": {
+    "low": 60,
+    "medium": 60,
+    "full": 60
+   },
+   "bbox": {
+    "min": [
+     -0.289361,
+     0.771107,
+     0.041237
+    ],
+    "max": [
+     -0.243628,
+     0.787717,
+     0.046206
+    ]
+   },
+   "center": [
+    -0.266495,
+    0.779412,
+    0.043721
+   ]
+  },
+  {
+   "id": "lig.proximal_interphalangeal_capsules_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsules of the proximal interphalangeal joints of the hand",
+   "vi": "Bao khớp gian đốt ngón tay gần",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsules of proximal interphalangeal joints.r",
+   "triangles": {
+    "low": 338,
+    "medium": 1264,
+    "full": 1540
+   },
+   "bbox": {
+    "min": [
+     -0.316093,
+     0.724556,
+     0.046393
+    ],
+    "max": [
+     -0.22741,
+     0.758346,
+     0.067958
+    ]
+   },
+   "center": [
+    -0.271751,
+    0.741451,
+    0.057175
+   ]
+  },
+  {
+   "id": "lig.distal_interphalangeal_capsules_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular capsules of the distal interphalangeal joints of the hand",
+   "vi": "Bao khớp gian đốt ngón tay xa",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Articular capsules of distal interphalangeal joints.r",
+   "triangles": {
+    "low": 290,
+    "medium": 1086,
+    "full": 1672
+   },
+   "bbox": {
+    "min": [
+     -0.330749,
+     0.705829,
+     0.052649
+    ],
+    "max": [
+     -0.225432,
+     0.797679,
+     0.085716
+    ]
+   },
+   "center": [
+    -0.278091,
+    0.751754,
+    0.069182
+   ]
+  },
+  {
+   "id": "lig.collateral_interphalangeal_hand_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Collateral ligaments of the interphalangeal joints of the hand",
+   "vi": "Dây chằng bên khớp gian đốt ngón tay",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Collateral interphalangeal ligaments of hand.r",
+   "triangles": {
+    "low": 416,
+    "medium": 962,
+    "full": 1968
+   },
+   "bbox": {
+    "min": [
+     -0.330174,
+     0.706327,
+     0.047378
+    ],
+    "max": [
+     -0.225344,
+     0.798129,
+     0.085486
+    ]
+   },
+   "center": [
+    -0.277759,
+    0.752228,
+    0.066432
+   ]
+  },
+  {
+   "id": "lig.palmar_interphalangeal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Palmar ligaments of the interphalangeal joints of the hand",
+   "vi": "Dây chằng gan tay khớp gian đốt ngón tay",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Palmar interphalangeal ligaments.r",
+   "triangles": {
+    "low": 228,
+    "medium": 676,
+    "full": 864
+   },
+   "bbox": {
+    "min": [
+     -0.323328,
+     0.711258,
+     0.052646
+    ],
+    "max": [
+     -0.227367,
+     0.794636,
+     0.086146
+    ]
+   },
+   "center": [
+    -0.275348,
+    0.752947,
+    0.069396
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/upper_limb_ligaments/landmarks.json",
+  "count": 0
+ }
+}

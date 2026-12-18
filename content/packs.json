@@ -37,6 +37,10 @@
   {
    "id": "lower_limb_ligaments",
    "url": "content/lower_limb_ligaments/pack.json"
+  },
+  {
+   "id": "upper_limb_ligaments",
+   "url": "content/upper_limb_ligaments/pack.json"
   }
  ]
 }

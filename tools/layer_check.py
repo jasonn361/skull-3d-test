@@ -2,7 +2,7 @@
 feature set at once). For every registry member region that holds a soft layer (muscle, ligament, nerve,
 vessel, organ: registry status "member" with "layer_of"), each of its parts must have:
 - a card with a Vietnamese and an English name;
-- a Latin name (content/latin_names.json), unless listed with null there on purpose (no TA98 term);
+- a Latin name (content/latin_names.json), unless listed with null in tools/latin_names/manual.json on purpose (no TA98 term);
 - at least one landmark of its own (an id "<entity>.<...>" in some models/*/landmarks.json);
 - practice questions (an item of the region's questions.json): "name it" and "tap it" at least;
 - muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's;
@@ -66,6 +66,7 @@ def facts_by(rid):
 def main():
     reg = registry()
     latin = read('content/latin_names.json')['names']
+    no_latin = {k for k, v in read('tools/latin_names/manual.json').items() if v is None}   # (no TA98 term, on purpose)
     landmark_ids = set()
     for f in glob.glob(os.path.join(ROOT, 'models', '*', 'landmarks.json')):
         for l in json.load(open(f, encoding='utf-8')).get('landmarks', []):
@@ -104,7 +105,7 @@ def main():
             c = cards.get(eid)
             if not c or not c['names'].get('vi') or not c['names'].get('en'):
                 miss.append('names')
-            if eid not in latin:
+            if eid not in latin and eid not in no_latin:
                 miss.append('Latin')
             if eid not in owners and eid not in no_marks:
                 miss.append('landmarks')

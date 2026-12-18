@@ -1,0 +1,1128 @@
+{
+ "version": 1,
+ "pack": "upper_limb_ligaments",
+ "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
+ "relations": [
+  {
+   "id": "r.l.sternoclavicular_capsule.clavicle.sternal_articular_surface",
+   "type": "attaches_to",
+   "a": "lig.sternoclavicular_capsule",
+   "b": "clavicle.sternal_articular_surface",
+   "depth": "core",
+   "fact": "f.l.sternoclavicular_capsule.o"
+  },
+  {
+   "id": "r.l.sternoclavicular_capsule.manubrium.clavicular_notch",
+   "type": "attaches_to",
+   "a": "lig.sternoclavicular_capsule",
+   "b": "manubrium.clavicular_notch",
+   "depth": "core",
+   "fact": "f.l.sternoclavicular_capsule.o"
+  },
+  {
+   "id": "r.l.sternoclavicular_disc.clavicle.sternal_end",
+   "type": "attaches_to",
+   "a": "lig.sternoclavicular_disc",
+   "b": "clavicle.sternal_end",
+   "depth": "core",
+   "fact": "f.l.sternoclavicular_disc.o"
+  },
+  {
+   "id": "r.l.sternoclavicular_disc.manubrium.clavicular_notch",
+   "type": "attaches_to",
+   "a": "lig.sternoclavicular_disc",
+   "b": "manubrium.clavicular_notch",
+   "depth": "core",
+   "fact": "f.l.sternoclavicular_disc.o"
+  },
+  {
+   "id": "r.l.anterior_sternoclavicular.clavicle.sternal_end",
+   "type": "attaches_to",
+   "a": "lig.anterior_sternoclavicular",
+   "b": "clavicle.sternal_end",
+   "depth": "core",
+   "fact": "f.l.anterior_sternoclavicular.o"
+  },
+  {
+   "id": "r.l.anterior_sternoclavicular.manubrium",
+   "type": "attaches_to",
+   "a": "lig.anterior_sternoclavicular",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.l.anterior_sternoclavicular.o"
+  },
+  {
+   "id": "r.l.posterior_sternoclavicular.clavicle.sternal_end",
+   "type": "attaches_to",
+   "a": "lig.posterior_sternoclavicular",
+   "b": "clavicle.sternal_end",
+   "depth": "core",
+   "fact": "f.l.posterior_sternoclavicular.o"
+  },
+  {
+   "id": "r.l.posterior_sternoclavicular.manubrium",
+   "type": "attaches_to",
+   "a": "lig.posterior_sternoclavicular",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.l.posterior_sternoclavicular.o"
+  },
+  {
+   "id": "r.l.interclavicular.clavicle.sternal_end",
+   "type": "attaches_to",
+   "a": "lig.interclavicular",
+   "b": "clavicle.sternal_end",
+   "depth": "core",
+   "fact": "f.l.interclavicular.o"
+  },
+  {
+   "id": "r.l.interclavicular.manubrium.jugular_notch",
+   "type": "attaches_to",
+   "a": "lig.interclavicular",
+   "b": "manubrium.jugular_notch",
+   "depth": "core",
+   "fact": "f.l.interclavicular.o"
+  },
+  {
+   "id": "r.l.costoclavicular.clavicle.costal_tuberosity",
+   "type": "attaches_to",
+   "a": "lig.costoclavicular",
+   "b": "clavicle.costal_tuberosity",
+   "depth": "core",
+   "fact": "f.l.costoclavicular.o"
+  },
+  {
+   "id": "r.l.costoclavicular.rib_1",
+   "type": "attaches_to",
+   "a": "lig.costoclavicular",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.l.costoclavicular.o"
+  },
+  {
+   "id": "r.l.acromioclavicular_capsule.clavicle.acromial_facet",
+   "type": "attaches_to",
+   "a": "lig.acromioclavicular_capsule",
+   "b": "clavicle.acromial_facet",
+   "depth": "core",
+   "fact": "f.l.acromioclavicular_capsule.o"
+  },
+  {
+   "id": "r.l.acromioclavicular_capsule.scapula.clavicular_facet",
+   "type": "attaches_to",
+   "a": "lig.acromioclavicular_capsule",
+   "b": "scapula.clavicular_facet",
+   "depth": "core",
+   "fact": "f.l.acromioclavicular_capsule.o"
+  },
+  {
+   "id": "r.l.acromioclavicular_disc.clavicle.acromial_facet",
+   "type": "attaches_to",
+   "a": "lig.acromioclavicular_disc",
+   "b": "clavicle.acromial_facet",
+   "depth": "core",
+   "fact": "f.l.acromioclavicular_disc.o"
+  },
+  {
+   "id": "r.l.acromioclavicular_disc.scapula.clavicular_facet",
+   "type": "attaches_to",
+   "a": "lig.acromioclavicular_disc",
+   "b": "scapula.clavicular_facet",
+   "depth": "core",
+   "fact": "f.l.acromioclavicular_disc.o"
+  },
+  {
+   "id": "r.l.acromioclavicular.scapula.acromion",
+   "type": "attaches_to",
+   "a": "lig.acromioclavicular",
+   "b": "scapula.acromion",
+   "depth": "core",
+   "fact": "f.l.acromioclavicular.o"
+  },
+  {
+   "id": "r.l.acromioclavicular.clavicle.acromial_end",
+   "type": "attaches_to",
+   "a": "lig.acromioclavicular",
+   "b": "clavicle.acromial_end",
+   "depth": "core",
+   "fact": "f.l.acromioclavicular.o"
+  },
+  {
+   "id": "r.l.conoid.scapula.coracoid_process",
+   "type": "attaches_to",
+   "a": "lig.conoid",
+   "b": "scapula.coracoid_process",
+   "depth": "core",
+   "fact": "f.l.conoid.o"
+  },
+  {
+   "id": "r.l.conoid.clavicle.conoid_tubercle",
+   "type": "attaches_to",
+   "a": "lig.conoid",
+   "b": "clavicle.conoid_tubercle",
+   "depth": "core",
+   "fact": "f.l.conoid.o"
+  },
+  {
+   "id": "r.l.trapezoid.scapula.coracoid_process",
+   "type": "attaches_to",
+   "a": "lig.trapezoid",
+   "b": "scapula.coracoid_process",
+   "depth": "core",
+   "fact": "f.l.trapezoid.o"
+  },
+  {
+   "id": "r.l.trapezoid.clavicle.trapezoid_line",
+   "type": "attaches_to",
+   "a": "lig.trapezoid",
+   "b": "clavicle.trapezoid_line",
+   "depth": "core",
+   "fact": "f.l.trapezoid.o"
+  },
+  {
+   "id": "r.l.shoulder_capsule.scapula.glenoid_cavity",
+   "type": "attaches_to",
+   "a": "lig.shoulder_capsule",
+   "b": "scapula.glenoid_cavity",
+   "depth": "core",
+   "fact": "f.l.shoulder_capsule.o"
+  },
+  {
+   "id": "r.l.shoulder_capsule.humerus.anatomical_neck",
+   "type": "attaches_to",
+   "a": "lig.shoulder_capsule",
+   "b": "humerus.anatomical_neck",
+   "depth": "core",
+   "fact": "f.l.shoulder_capsule.o"
+  },
+  {
+   "id": "r.l.glenoid_labrum.scapula.glenoid_cavity",
+   "type": "attaches_to",
+   "a": "lig.glenoid_labrum",
+   "b": "scapula.glenoid_cavity",
+   "depth": "core",
+   "fact": "f.l.glenoid_labrum.o"
+  },
+  {
+   "id": "r.l.coracohumeral.scapula.coracoid_process",
+   "type": "attaches_to",
+   "a": "lig.coracohumeral",
+   "b": "scapula.coracoid_process",
+   "depth": "core",
+   "fact": "f.l.coracohumeral.o"
+  },
+  {
+   "id": "r.l.coracohumeral.humerus.greater_tubercle",
+   "type": "attaches_to",
+   "a": "lig.coracohumeral",
+   "b": "humerus.greater_tubercle",
+   "depth": "core",
+   "fact": "f.l.coracohumeral.o"
+  },
+  {
+   "id": "r.l.glenohumeral.scapula.glenoid_cavity",
+   "type": "attaches_to",
+   "a": "lig.glenohumeral",
+   "b": "scapula.glenoid_cavity",
+   "depth": "core",
+   "fact": "f.l.glenohumeral.o"
+  },
+  {
+   "id": "r.l.glenohumeral.humerus.anatomical_neck",
+   "type": "attaches_to",
+   "a": "lig.glenohumeral",
+   "b": "humerus.anatomical_neck",
+   "depth": "core",
+   "fact": "f.l.glenohumeral.o"
+  },
+  {
+   "id": "r.l.transverse_humeral.humerus.greater_tubercle",
+   "type": "attaches_to",
+   "a": "lig.transverse_humeral",
+   "b": "humerus.greater_tubercle",
+   "depth": "core",
+   "fact": "f.l.transverse_humeral.o"
+  },
+  {
+   "id": "r.l.transverse_humeral.humerus.lesser_tubercle",
+   "type": "attaches_to",
+   "a": "lig.transverse_humeral",
+   "b": "humerus.lesser_tubercle",
+   "depth": "core",
+   "fact": "f.l.transverse_humeral.o"
+  },
+  {
+   "id": "r.l.coracoacromial.scapula.coracoid_process",
+   "type": "attaches_to",
+   "a": "lig.coracoacromial",
+   "b": "scapula.coracoid_process",
+   "depth": "core",
+   "fact": "f.l.coracoacromial.o"
+  },
+  {
+   "id": "r.l.coracoacromial.scapula.acromion",
+   "type": "attaches_to",
+   "a": "lig.coracoacromial",
+   "b": "scapula.acromion",
+   "depth": "core",
+   "fact": "f.l.coracoacromial.o"
+  },
+  {
+   "id": "r.l.superior_transverse_scapular.scapula.suprascapular_notch",
+   "type": "attaches_to",
+   "a": "lig.superior_transverse_scapular",
+   "b": "scapula.suprascapular_notch",
+   "depth": "core",
+   "fact": "f.l.superior_transverse_scapular.o"
+  },
+  {
+   "id": "r.l.elbow_capsule.humerus.condyle",
+   "type": "attaches_to",
+   "a": "lig.elbow_capsule",
+   "b": "humerus.condyle",
+   "depth": "core",
+   "fact": "f.l.elbow_capsule.o"
+  },
+  {
+   "id": "r.l.elbow_capsule.ulna.trochlear_notch",
+   "type": "attaches_to",
+   "a": "lig.elbow_capsule",
+   "b": "ulna.trochlear_notch",
+   "depth": "core",
+   "fact": "f.l.elbow_capsule.o"
+  },
+  {
+   "id": "r.l.elbow_capsule.radius.neck",
+   "type": "attaches_to",
+   "a": "lig.elbow_capsule",
+   "b": "radius.neck",
+   "depth": "core",
+   "fact": "f.l.elbow_capsule.o"
+  },
+  {
+   "id": "r.l.ulnar_collateral_elbow.humerus.medial_epicondyle",
+   "type": "attaches_to",
+   "a": "lig.ulnar_collateral_elbow",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.l.ulnar_collateral_elbow.o"
+  },
+  {
+   "id": "r.l.ulnar_collateral_elbow.ulna.coronoid_process",
+   "type": "attaches_to",
+   "a": "lig.ulnar_collateral_elbow",
+   "b": "ulna.coronoid_process",
+   "depth": "core",
+   "fact": "f.l.ulnar_collateral_elbow.o"
+  },
+  {
+   "id": "r.l.ulnar_collateral_elbow.ulna.olecranon",
+   "type": "attaches_to",
+   "a": "lig.ulnar_collateral_elbow",
+   "b": "ulna.olecranon",
+   "depth": "core",
+   "fact": "f.l.ulnar_collateral_elbow.o"
+  },
+  {
+   "id": "r.l.radial_collateral_elbow.humerus.lateral_epicondyle",
+   "type": "attaches_to",
+   "a": "lig.radial_collateral_elbow",
+   "b": "humerus.lateral_epicondyle",
+   "depth": "core",
+   "fact": "f.l.radial_collateral_elbow.o"
+  },
+  {
+   "id": "r.l.annular_radius.ulna.radial_notch",
+   "type": "attaches_to",
+   "a": "lig.annular_radius",
+   "b": "ulna.radial_notch",
+   "depth": "core",
+   "fact": "f.l.annular_radius.o"
+  },
+  {
+   "id": "r.l.annular_radius.radius.head",
+   "type": "attaches_to",
+   "a": "lig.annular_radius",
+   "b": "radius.head",
+   "depth": "core",
+   "fact": "f.l.annular_radius.o"
+  },
+  {
+   "id": "r.l.quadrate.ulna.radial_notch",
+   "type": "attaches_to",
+   "a": "lig.quadrate",
+   "b": "ulna.radial_notch",
+   "depth": "core",
+   "fact": "f.l.quadrate.o"
+  },
+  {
+   "id": "r.l.quadrate.radius.neck",
+   "type": "attaches_to",
+   "a": "lig.quadrate",
+   "b": "radius.neck",
+   "depth": "core",
+   "fact": "f.l.quadrate.o"
+  },
+  {
+   "id": "r.l.interosseous_membrane_forearm.radius.interosseous_border",
+   "type": "attaches_to",
+   "a": "lig.interosseous_membrane_forearm",
+   "b": "radius.interosseous_border",
+   "depth": "core",
+   "fact": "f.l.interosseous_membrane_forearm.o"
+  },
+  {
+   "id": "r.l.interosseous_membrane_forearm.ulna.interosseous_border",
+   "type": "attaches_to",
+   "a": "lig.interosseous_membrane_forearm",
+   "b": "ulna.interosseous_border",
+   "depth": "core",
+   "fact": "f.l.interosseous_membrane_forearm.o"
+  },
+  {
+   "id": "r.l.oblique_cord.ulna.tuberosity",
+   "type": "attaches_to",
+   "a": "lig.oblique_cord",
+   "b": "ulna.tuberosity",
+   "depth": "core",
+   "fact": "f.l.oblique_cord.o"
+  },
+  {
+   "id": "r.l.oblique_cord.radius.radial_tuberosity",
+   "type": "attaches_to",
+   "a": "lig.oblique_cord",
+   "b": "radius.radial_tuberosity",
+   "depth": "core",
+   "fact": "f.l.oblique_cord.o"
+  },
+  {
+   "id": "r.l.distal_radioulnar_disc.ulna.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.distal_radioulnar_disc",
+   "b": "ulna.styloid_process",
+   "depth": "core",
+   "fact": "f.l.distal_radioulnar_disc.o"
+  },
+  {
+   "id": "r.l.distal_radioulnar_disc.radius.ulnar_notch",
+   "type": "attaches_to",
+   "a": "lig.distal_radioulnar_disc",
+   "b": "radius.ulnar_notch",
+   "depth": "core",
+   "fact": "f.l.distal_radioulnar_disc.o"
+  },
+  {
+   "id": "r.l.dorsal_radioulnar.radius.ulnar_notch",
+   "type": "attaches_to",
+   "a": "lig.dorsal_radioulnar",
+   "b": "radius.ulnar_notch",
+   "depth": "core",
+   "fact": "f.l.dorsal_radioulnar.o"
+  },
+  {
+   "id": "r.l.dorsal_radioulnar.ulna.head",
+   "type": "attaches_to",
+   "a": "lig.dorsal_radioulnar",
+   "b": "ulna.head",
+   "depth": "core",
+   "fact": "f.l.dorsal_radioulnar.o"
+  },
+  {
+   "id": "r.l.palmar_radioulnar.radius.ulnar_notch",
+   "type": "attaches_to",
+   "a": "lig.palmar_radioulnar",
+   "b": "radius.ulnar_notch",
+   "depth": "core",
+   "fact": "f.l.palmar_radioulnar.o"
+  },
+  {
+   "id": "r.l.palmar_radioulnar.ulna.head",
+   "type": "attaches_to",
+   "a": "lig.palmar_radioulnar",
+   "b": "ulna.head",
+   "depth": "core",
+   "fact": "f.l.palmar_radioulnar.o"
+  },
+  {
+   "id": "r.l.wrist_capsule.radius.carpal_articular_surface",
+   "type": "attaches_to",
+   "a": "lig.wrist_capsule",
+   "b": "radius.carpal_articular_surface",
+   "depth": "core",
+   "fact": "f.l.wrist_capsule.o"
+  },
+  {
+   "id": "r.l.wrist_capsule.ulna.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.wrist_capsule",
+   "b": "ulna.styloid_process",
+   "depth": "core",
+   "fact": "f.l.wrist_capsule.o"
+  },
+  {
+   "id": "r.l.wrist_capsule.scaphoid",
+   "type": "attaches_to",
+   "a": "lig.wrist_capsule",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.l.wrist_capsule.o"
+  },
+  {
+   "id": "r.l.wrist_capsule.lunate",
+   "type": "attaches_to",
+   "a": "lig.wrist_capsule",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.l.wrist_capsule.o"
+  },
+  {
+   "id": "r.l.wrist_capsule.triquetrum",
+   "type": "attaches_to",
+   "a": "lig.wrist_capsule",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.l.wrist_capsule.o"
+  },
+  {
+   "id": "r.l.radial_collateral_wrist.radius.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.radial_collateral_wrist",
+   "b": "radius.styloid_process",
+   "depth": "core",
+   "fact": "f.l.radial_collateral_wrist.o"
+  },
+  {
+   "id": "r.l.radial_collateral_wrist.scaphoid",
+   "type": "attaches_to",
+   "a": "lig.radial_collateral_wrist",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.l.radial_collateral_wrist.o"
+  },
+  {
+   "id": "r.l.ulnar_collateral_wrist.ulna.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.ulnar_collateral_wrist",
+   "b": "ulna.styloid_process",
+   "depth": "core",
+   "fact": "f.l.ulnar_collateral_wrist.o"
+  },
+  {
+   "id": "r.l.ulnar_collateral_wrist.triquetrum",
+   "type": "attaches_to",
+   "a": "lig.ulnar_collateral_wrist",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.l.ulnar_collateral_wrist.o"
+  },
+  {
+   "id": "r.l.ulnar_collateral_wrist.pisiform",
+   "type": "attaches_to",
+   "a": "lig.ulnar_collateral_wrist",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.l.ulnar_collateral_wrist.o"
+  },
+  {
+   "id": "r.l.dorsal_radiocarpal.radius.dorsal_tubercle",
+   "type": "attaches_to",
+   "a": "lig.dorsal_radiocarpal",
+   "b": "radius.dorsal_tubercle",
+   "depth": "core",
+   "fact": "f.l.dorsal_radiocarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_radiocarpal.scaphoid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_radiocarpal",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.l.dorsal_radiocarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_radiocarpal.lunate",
+   "type": "attaches_to",
+   "a": "lig.dorsal_radiocarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.l.dorsal_radiocarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_radiocarpal.triquetrum",
+   "type": "attaches_to",
+   "a": "lig.dorsal_radiocarpal",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.l.dorsal_radiocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_radiocarpal.radius.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.palmar_radiocarpal",
+   "b": "radius.styloid_process",
+   "depth": "core",
+   "fact": "f.l.palmar_radiocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_radiocarpal.scaphoid",
+   "type": "attaches_to",
+   "a": "lig.palmar_radiocarpal",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.l.palmar_radiocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_radiocarpal.lunate",
+   "type": "attaches_to",
+   "a": "lig.palmar_radiocarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.l.palmar_radiocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_radiocarpal.capitate",
+   "type": "attaches_to",
+   "a": "lig.palmar_radiocarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.l.palmar_radiocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_ulnocarpal.ulna.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.palmar_ulnocarpal",
+   "b": "ulna.styloid_process",
+   "depth": "core",
+   "fact": "f.l.palmar_ulnocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_ulnocarpal.lunate",
+   "type": "attaches_to",
+   "a": "lig.palmar_ulnocarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.l.palmar_ulnocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_ulnocarpal.triquetrum",
+   "type": "attaches_to",
+   "a": "lig.palmar_ulnocarpal",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.l.palmar_ulnocarpal.o"
+  },
+  {
+   "id": "r.l.palmar_ulnocarpal.capitate",
+   "type": "attaches_to",
+   "a": "lig.palmar_ulnocarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.l.palmar_ulnocarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_intercarpal.scaphoid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_intercarpal",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.l.dorsal_intercarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_intercarpal.trapezoid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_intercarpal",
+   "b": "trapezoid",
+   "depth": "core",
+   "fact": "f.l.dorsal_intercarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_intercarpal.lunate",
+   "type": "attaches_to",
+   "a": "lig.dorsal_intercarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.l.dorsal_intercarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_intercarpal.triquetrum",
+   "type": "attaches_to",
+   "a": "lig.dorsal_intercarpal",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.l.dorsal_intercarpal.o"
+  },
+  {
+   "id": "r.l.palmar_intercarpal.capitate",
+   "type": "attaches_to",
+   "a": "lig.palmar_intercarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.l.palmar_intercarpal.o"
+  },
+  {
+   "id": "r.l.palmar_intercarpal.scaphoid",
+   "type": "attaches_to",
+   "a": "lig.palmar_intercarpal",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.l.palmar_intercarpal.o"
+  },
+  {
+   "id": "r.l.palmar_intercarpal.lunate",
+   "type": "attaches_to",
+   "a": "lig.palmar_intercarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.l.palmar_intercarpal.o"
+  },
+  {
+   "id": "r.l.palmar_intercarpal.triquetrum",
+   "type": "attaches_to",
+   "a": "lig.palmar_intercarpal",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.l.palmar_intercarpal.o"
+  },
+  {
+   "id": "r.l.palmar_intercarpal.hamate",
+   "type": "attaches_to",
+   "a": "lig.palmar_intercarpal",
+   "b": "hamate",
+   "depth": "core",
+   "fact": "f.l.palmar_intercarpal.o"
+  },
+  {
+   "id": "r.l.palmar_intercarpal.trapezium",
+   "type": "attaches_to",
+   "a": "lig.palmar_intercarpal",
+   "b": "trapezium",
+   "depth": "core",
+   "fact": "f.l.palmar_intercarpal.o"
+  },
+  {
+   "id": "r.l.palmar_intercarpal.trapezoid",
+   "type": "attaches_to",
+   "a": "lig.palmar_intercarpal",
+   "b": "trapezoid",
+   "depth": "core",
+   "fact": "f.l.palmar_intercarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_intercarpal.scaphoid",
+   "type": "attaches_to",
+   "a": "lig.interosseous_intercarpal",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.l.interosseous_intercarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_intercarpal.lunate",
+   "type": "attaches_to",
+   "a": "lig.interosseous_intercarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.l.interosseous_intercarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_intercarpal.capitate",
+   "type": "attaches_to",
+   "a": "lig.interosseous_intercarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.l.interosseous_intercarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_intercarpal.hamate",
+   "type": "attaches_to",
+   "a": "lig.interosseous_intercarpal",
+   "b": "hamate",
+   "depth": "core",
+   "fact": "f.l.interosseous_intercarpal.o"
+  },
+  {
+   "id": "r.l.pisohamate.pisiform",
+   "type": "attaches_to",
+   "a": "lig.pisohamate",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.l.pisohamate.o"
+  },
+  {
+   "id": "r.l.pisohamate.hamate.hook",
+   "type": "attaches_to",
+   "a": "lig.pisohamate",
+   "b": "hamate.hook",
+   "depth": "core",
+   "fact": "f.l.pisohamate.o"
+  },
+  {
+   "id": "r.l.pisometacarpal.pisiform",
+   "type": "attaches_to",
+   "a": "lig.pisometacarpal",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.l.pisometacarpal.o"
+  },
+  {
+   "id": "r.l.pisometacarpal.metacarpal_5.base",
+   "type": "attaches_to",
+   "a": "lig.pisometacarpal",
+   "b": "metacarpal_5.base",
+   "depth": "core",
+   "fact": "f.l.pisometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.trapezium",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "trapezium",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.trapezoid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "trapezoid",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.capitate",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.hamate",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "hamate",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.metacarpal_2.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "metacarpal_2.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.metacarpal_3.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "metacarpal_3.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.metacarpal_4.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "metacarpal_4.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_carpometacarpal.metacarpal_5.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_carpometacarpal",
+   "b": "metacarpal_5.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.trapezium",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "trapezium",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.trapezoid",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "trapezoid",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.capitate",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.hamate",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "hamate",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.metacarpal_2.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "metacarpal_2.base",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.metacarpal_3.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "metacarpal_3.base",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.metacarpal_4.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "metacarpal_4.base",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_carpometacarpal.metacarpal_5.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_carpometacarpal",
+   "b": "metacarpal_5.base",
+   "depth": "core",
+   "fact": "f.l.palmar_carpometacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_metacarpal.metacarpal_2.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metacarpal",
+   "b": "metacarpal_2.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_metacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_metacarpal.metacarpal_3.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metacarpal",
+   "b": "metacarpal_3.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_metacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_metacarpal.metacarpal_4.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metacarpal",
+   "b": "metacarpal_4.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_metacarpal.o"
+  },
+  {
+   "id": "r.l.dorsal_metacarpal.metacarpal_5.base",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metacarpal",
+   "b": "metacarpal_5.base",
+   "depth": "core",
+   "fact": "f.l.dorsal_metacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_metacarpal.metacarpal_2.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_metacarpal",
+   "b": "metacarpal_2.base",
+   "depth": "core",
+   "fact": "f.l.palmar_metacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_metacarpal.metacarpal_3.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_metacarpal",
+   "b": "metacarpal_3.base",
+   "depth": "core",
+   "fact": "f.l.palmar_metacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_metacarpal.metacarpal_4.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_metacarpal",
+   "b": "metacarpal_4.base",
+   "depth": "core",
+   "fact": "f.l.palmar_metacarpal.o"
+  },
+  {
+   "id": "r.l.palmar_metacarpal.metacarpal_5.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_metacarpal",
+   "b": "metacarpal_5.base",
+   "depth": "core",
+   "fact": "f.l.palmar_metacarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_metacarpal.metacarpal_2.base",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metacarpal",
+   "b": "metacarpal_2.base",
+   "depth": "core",
+   "fact": "f.l.interosseous_metacarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_metacarpal.metacarpal_3.base",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metacarpal",
+   "b": "metacarpal_3.base",
+   "depth": "core",
+   "fact": "f.l.interosseous_metacarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_metacarpal.metacarpal_4.base",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metacarpal",
+   "b": "metacarpal_4.base",
+   "depth": "core",
+   "fact": "f.l.interosseous_metacarpal.o"
+  },
+  {
+   "id": "r.l.interosseous_metacarpal.metacarpal_5.base",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metacarpal",
+   "b": "metacarpal_5.base",
+   "depth": "core",
+   "fact": "f.l.interosseous_metacarpal.o"
+  },
+  {
+   "id": "r.l.metacarpophalangeal_capsules.metacarpal_2.head",
+   "type": "attaches_to",
+   "a": "lig.metacarpophalangeal_capsules",
+   "b": "metacarpal_2.head",
+   "depth": "core",
+   "fact": "f.l.metacarpophalangeal_capsules.o"
+  },
+  {
+   "id": "r.l.metacarpophalangeal_capsules.proximal_phalanx_hand_2.base",
+   "type": "attaches_to",
+   "a": "lig.metacarpophalangeal_capsules",
+   "b": "proximal_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.l.metacarpophalangeal_capsules.o"
+  },
+  {
+   "id": "r.l.collateral_metacarpophalangeal.metacarpal_2.head",
+   "type": "attaches_to",
+   "a": "lig.collateral_metacarpophalangeal",
+   "b": "metacarpal_2.head",
+   "depth": "core",
+   "fact": "f.l.collateral_metacarpophalangeal.o"
+  },
+  {
+   "id": "r.l.collateral_metacarpophalangeal.proximal_phalanx_hand_2.base",
+   "type": "attaches_to",
+   "a": "lig.collateral_metacarpophalangeal",
+   "b": "proximal_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.l.collateral_metacarpophalangeal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metacarpal.metacarpal_2.head",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metacarpal",
+   "b": "metacarpal_2.head",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metacarpal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metacarpal.metacarpal_3.head",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metacarpal",
+   "b": "metacarpal_3.head",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metacarpal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metacarpal.metacarpal_4.head",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metacarpal",
+   "b": "metacarpal_4.head",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metacarpal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metacarpal.metacarpal_5.head",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metacarpal",
+   "b": "metacarpal_5.head",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metacarpal.o"
+  },
+  {
+   "id": "r.l.proximal_interphalangeal_capsules.proximal_phalanx_hand_2.head",
+   "type": "attaches_to",
+   "a": "lig.proximal_interphalangeal_capsules",
+   "b": "proximal_phalanx_hand_2.head",
+   "depth": "core",
+   "fact": "f.l.proximal_interphalangeal_capsules.o"
+  },
+  {
+   "id": "r.l.proximal_interphalangeal_capsules.middle_phalanx_hand_2.base",
+   "type": "attaches_to",
+   "a": "lig.proximal_interphalangeal_capsules",
+   "b": "middle_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.l.proximal_interphalangeal_capsules.o"
+  },
+  {
+   "id": "r.l.distal_interphalangeal_capsules.middle_phalanx_hand_2.head",
+   "type": "attaches_to",
+   "a": "lig.distal_interphalangeal_capsules",
+   "b": "middle_phalanx_hand_2.head",
+   "depth": "core",
+   "fact": "f.l.distal_interphalangeal_capsules.o"
+  },
+  {
+   "id": "r.l.distal_interphalangeal_capsules.distal_phalanx_hand_2.base",
+   "type": "attaches_to",
+   "a": "lig.distal_interphalangeal_capsules",
+   "b": "distal_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.l.distal_interphalangeal_capsules.o"
+  },
+  {
+   "id": "r.l.collateral_interphalangeal_hand.proximal_phalanx_hand_2.head",
+   "type": "attaches_to",
+   "a": "lig.collateral_interphalangeal_hand",
+   "b": "proximal_phalanx_hand_2.head",
+   "depth": "core",
+   "fact": "f.l.collateral_interphalangeal_hand.o"
+  },
+  {
+   "id": "r.l.collateral_interphalangeal_hand.middle_phalanx_hand_2.base",
+   "type": "attaches_to",
+   "a": "lig.collateral_interphalangeal_hand",
+   "b": "middle_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.l.collateral_interphalangeal_hand.o"
+  },
+  {
+   "id": "r.l.palmar_interphalangeal.middle_phalanx_hand_2.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_interphalangeal",
+   "b": "middle_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.l.palmar_interphalangeal.o"
+  },
+  {
+   "id": "r.l.palmar_interphalangeal.distal_phalanx_hand_2.base",
+   "type": "attaches_to",
+   "a": "lig.palmar_interphalangeal",
+   "b": "distal_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.l.palmar_interphalangeal.o"
+  }
+ ],
+ "notes": []
+}

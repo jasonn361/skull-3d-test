@@ -365,5 +365,411 @@
    "talus",
    "calcaneus"
   ]
+ },
+ "lig.sternoclavicular_capsule": {
+  "attachments": [
+   "clavicle",
+   "manubrium",
+   "cartilage.costal_1"
+  ]
+ },
+ "lig.sternoclavicular_disc": {
+  "attachments": [
+   "clavicle",
+   "manubrium",
+   "cartilage.costal_1"
+  ]
+ },
+ "lig.anterior_sternoclavicular": {
+  "attachments": [
+   "clavicle",
+   "manubrium"
+  ]
+ },
+ "lig.posterior_sternoclavicular": {
+  "attachments": [
+   "clavicle",
+   "manubrium"
+  ]
+ },
+ "lig.interclavicular": {
+  "attachments": [
+   "clavicle",
+   "manubrium"
+  ]
+ },
+ "lig.costoclavicular": {
+  "attachments": [
+   "clavicle",
+   "rib_1",
+   "cartilage.costal_1"
+  ]
+ },
+ "lig.acromioclavicular_capsule": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.acromioclavicular_disc": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.acromioclavicular": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.conoid": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.trapezoid": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.shoulder_capsule": {
+  "attachments": [
+   "scapula",
+   "humerus"
+  ]
+ },
+ "lig.glenoid_labrum": {
+  "attachments": [
+   "scapula"
+  ]
+ },
+ "lig.coracohumeral": {
+  "attachments": [
+   "scapula",
+   "humerus"
+  ]
+ },
+ "lig.glenohumeral": {
+  "attachments": [
+   "scapula",
+   "humerus"
+  ]
+ },
+ "lig.transverse_humeral": {
+  "attachments": [
+   "humerus"
+  ]
+ },
+ "lig.coracoacromial": {
+  "attachments": [
+   "scapula"
+  ]
+ },
+ "lig.superior_transverse_scapular": {
+  "attachments": [
+   "scapula"
+  ]
+ },
+ "lig.elbow_capsule": {
+  "attachments": [
+   "humerus",
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.ulnar_collateral_elbow": {
+  "attachments": [
+   "humerus",
+   "ulna"
+  ]
+ },
+ "lig.radial_collateral_elbow": {
+  "attachments": [
+   "humerus",
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.annular_radius": {
+  "attachments": [
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.quadrate": {
+  "attachments": [
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.interosseous_membrane_forearm": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.oblique_cord": {
+  "attachments": [
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.distal_radioulnar_disc": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.dorsal_radioulnar": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.palmar_radioulnar": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.wrist_capsule": {
+  "attachments": [
+   "radius",
+   "ulna",
+   "scaphoid",
+   "lunate",
+   "triquetrum"
+  ]
+ },
+ "lig.radial_collateral_wrist": {
+  "attachments": [
+   "radius",
+   "scaphoid",
+   "trapezium"
+  ]
+ },
+ "lig.ulnar_collateral_wrist": {
+  "attachments": [
+   "ulna",
+   "triquetrum",
+   "pisiform"
+  ]
+ },
+ "lig.dorsal_radiocarpal": {
+  "attachments": [
+   "radius",
+   "scaphoid",
+   "lunate",
+   "triquetrum"
+  ]
+ },
+ "lig.palmar_radiocarpal": {
+  "attachments": [
+   "radius",
+   "scaphoid",
+   "lunate",
+   "capitate"
+  ]
+ },
+ "lig.palmar_ulnocarpal": {
+  "attachments": [
+   "ulna",
+   "lunate",
+   "triquetrum",
+   "capitate"
+  ]
+ },
+ "lig.dorsal_intercarpal": {
+  "attachments": [
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezoid",
+   "capitate"
+  ]
+ },
+ "lig.palmar_intercarpal": {
+  "attachments": [
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate"
+  ]
+ },
+ "lig.interosseous_intercarpal": {
+  "attachments": [
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate"
+  ]
+ },
+ "lig.pisohamate": {
+  "attachments": [
+   "pisiform",
+   "hamate"
+  ]
+ },
+ "lig.pisometacarpal": {
+  "attachments": [
+   "pisiform",
+   "metacarpal_5"
+  ]
+ },
+ "lig.dorsal_carpometacarpal": {
+  "attachments": [
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.palmar_carpometacarpal": {
+  "attachments": [
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.dorsal_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.palmar_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.interosseous_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.metacarpophalangeal_capsules": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5",
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
+ },
+ "lig.collateral_metacarpophalangeal": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5",
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
+ },
+ "lig.deep_transverse_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.proximal_interphalangeal_capsules": {
+  "attachments": [
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5",
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5"
+  ]
+ },
+ "lig.distal_interphalangeal_capsules": {
+  "attachments": [
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5",
+   "distal_phalanx_hand_1",
+   "distal_phalanx_hand_2",
+   "distal_phalanx_hand_3",
+   "distal_phalanx_hand_4",
+   "distal_phalanx_hand_5",
+   "proximal_phalanx_hand_1"
+  ]
+ },
+ "lig.collateral_interphalangeal_hand": {
+  "attachments": [
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5",
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5",
+   "distal_phalanx_hand_1",
+   "distal_phalanx_hand_2",
+   "distal_phalanx_hand_3",
+   "distal_phalanx_hand_4",
+   "distal_phalanx_hand_5"
+  ]
+ },
+ "lig.palmar_interphalangeal": {
+  "attachments": [
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5",
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5",
+   "distal_phalanx_hand_1",
+   "distal_phalanx_hand_2",
+   "distal_phalanx_hand_3",
+   "distal_phalanx_hand_4",
+   "distal_phalanx_hand_5"
+  ]
  }
 }
