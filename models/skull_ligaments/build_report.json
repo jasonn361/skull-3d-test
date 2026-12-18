@@ -1,0 +1,538 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/skull_ligaments/ligaments_low.glb",
+   "triangles": 3192,
+   "vertices": 1620,
+   "bytes": 134956,
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.504003,
+     -0.000507
+    ],
+    "max": [
+     0.060192,
+     1.581588,
+     0.032096
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/skull_ligaments/ligaments_medium.glb",
+   "triangles": 6264,
+   "vertices": 3156,
+   "bytes": 245608,
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.504003,
+     -0.000507
+    ],
+    "max": [
+     0.060192,
+     1.581588,
+     0.032096
+    ]
+   }
+  },
+  "full": {
+   "file": "models/skull_ligaments/ligaments_full.glb",
+   "triangles": 6264,
+   "vertices": 3156,
+   "bytes": 245608,
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.504003,
+     -0.000507
+    ],
+    "max": [
+     0.060192,
+     1.581588,
+     0.032096
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.tmj_capsule_r",
+   "source_objects": [
+    "Articular capsule of temporomandibular joint.r"
+   ],
+   "triangles": {
+    "low": 552,
+    "medium": 1800,
+    "full": 1800
+   },
+   "vertices": {
+    "low": 276,
+    "medium": 900,
+    "full": 900
+   },
+   "bbox": {
+    "min": [
+     -0.057438,
+     1.566688,
+     0.000966
+    ],
+    "max": [
+     -0.034584,
+     1.579587,
+     0.015652
+    ]
+   },
+   "center": [
+    -0.046011,
+    1.573138,
+    0.008309
+   ]
+  },
+  {
+   "id": "lig.tmj_disc_r",
+   "source_objects": [
+    "Articular disc of temporomandibular joint.r"
+   ],
+   "triangles": {
+    "low": 288,
+    "medium": 288,
+    "full": 288
+   },
+   "vertices": {
+    "low": 146,
+    "medium": 146,
+    "full": 146
+   },
+   "bbox": {
+    "min": [
+     -0.054419,
+     1.568117,
+     0.000992
+    ],
+    "max": [
+     -0.035103,
+     1.581588,
+     0.014927
+    ]
+   },
+   "center": [
+    -0.044761,
+    1.574852,
+    0.007959
+   ]
+  },
+  {
+   "id": "lig.lateral_temporomandibular_r",
+   "source_objects": [
+    "Lateral temporomandibular ligament.r"
+   ],
+   "triangles": {
+    "low": 76,
+    "medium": 76,
+    "full": 76
+   },
+   "vertices": {
+    "low": 40,
+    "medium": 40,
+    "full": 40
+   },
+   "bbox": {
+    "min": [
+     0.04624,
+     1.557413,
+     0.007246
+    ],
+    "max": [
+     0.060192,
+     1.579097,
+     0.020146
+    ]
+   },
+   "center": [
+    0.053216,
+    1.568255,
+    0.013696
+   ]
+  },
+  {
+   "id": "lig.sphenomandibular_r",
+   "source_objects": [
+    "Sphenomandibular ligament.r"
+   ],
+   "triangles": {
+    "low": 284,
+    "medium": 288,
+    "full": 288
+   },
+   "vertices": {
+    "low": 144,
+    "medium": 146,
+    "full": 146
+   },
+   "bbox": {
+    "min": [
+     -0.041991,
+     1.543625,
+     0.008138
+    ],
+    "max": [
+     -0.031238,
+     1.569387,
+     0.022375
+    ]
+   },
+   "center": [
+    -0.036615,
+    1.556506,
+    0.015257
+   ]
+  },
+  {
+   "id": "lig.stylomandibular_r",
+   "source_objects": [
+    "Stylomandibular ligament.r"
+   ],
+   "triangles": {
+    "low": 44,
+    "medium": 44,
+    "full": 44
+   },
+   "vertices": {
+    "low": 24,
+    "medium": 24,
+    "full": 24
+   },
+   "bbox": {
+    "min": [
+     -0.040732,
+     1.528476,
+     -0.000507
+    ],
+    "max": [
+     -0.036836,
+     1.557636,
+     0.010964
+    ]
+   },
+   "center": [
+    -0.038784,
+    1.543056,
+    0.005229
+   ]
+  },
+  {
+   "id": "lig.stylohyoid_r",
+   "source_objects": [
+    "Stylohyoid ligament.r"
+   ],
+   "triangles": {
+    "low": 340,
+    "medium": 624,
+    "full": 624
+   },
+   "vertices": {
+    "low": 172,
+    "medium": 314,
+    "full": 314
+   },
+   "bbox": {
+    "min": [
+     -0.039475,
+     1.504003,
+     -0.000036
+    ],
+    "max": [
+     -0.014542,
+     1.550993,
+     0.032096
+    ]
+   },
+   "center": [
+    -0.027009,
+    1.527498,
+    0.01603
+   ]
+  },
+  {
+   "id": "lig.pterygospinous_r",
+   "source_objects": [
+    "Pterygospinous ligament.r"
+   ],
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "vertices": {
+    "low": 8,
+    "medium": 8,
+    "full": 8
+   },
+   "bbox": {
+    "min": [
+     -0.031254,
+     1.564364,
+     0.008865
+    ],
+    "max": [
+     -0.028125,
+     1.569473,
+     0.022167
+    ]
+   },
+   "center": [
+    -0.029689,
+    1.566918,
+    0.015516
+   ]
+  },
+  {
+   "id": "lig.tmj_capsule_l",
+   "source_objects": [
+    "Articular capsule of temporomandibular joint.l"
+   ],
+   "triangles": {
+    "low": 552,
+    "medium": 1800,
+    "full": 1800
+   },
+   "vertices": {
+    "low": 276,
+    "medium": 900,
+    "full": 900
+   },
+   "bbox": {
+    "min": [
+     0.034584,
+     1.566688,
+     0.000966
+    ],
+    "max": [
+     0.057438,
+     1.579587,
+     0.015652
+    ]
+   },
+   "center": [
+    0.046011,
+    1.573138,
+    0.008309
+   ]
+  },
+  {
+   "id": "lig.tmj_disc_l",
+   "source_objects": [
+    "Articular disc of temporomandibular joint.l"
+   ],
+   "triangles": {
+    "low": 288,
+    "medium": 288,
+    "full": 288
+   },
+   "vertices": {
+    "low": 146,
+    "medium": 146,
+    "full": 146
+   },
+   "bbox": {
+    "min": [
+     0.035103,
+     1.568117,
+     0.000992
+    ],
+    "max": [
+     0.054419,
+     1.581588,
+     0.014927
+    ]
+   },
+   "center": [
+    0.044761,
+    1.574852,
+    0.007959
+   ]
+  },
+  {
+   "id": "lig.lateral_temporomandibular_l",
+   "source_objects": [
+    "Lateral temporomandibular ligament.l"
+   ],
+   "triangles": {
+    "low": 76,
+    "medium": 76,
+    "full": 76
+   },
+   "vertices": {
+    "low": 40,
+    "medium": 40,
+    "full": 40
+   },
+   "bbox": {
+    "min": [
+     -0.060192,
+     1.557413,
+     0.007246
+    ],
+    "max": [
+     -0.04624,
+     1.579097,
+     0.020146
+    ]
+   },
+   "center": [
+    -0.053216,
+    1.568255,
+    0.013696
+   ]
+  },
+  {
+   "id": "lig.sphenomandibular_l",
+   "source_objects": [
+    "Sphenomandibular ligament.l"
+   ],
+   "triangles": {
+    "low": 284,
+    "medium": 288,
+    "full": 288
+   },
+   "vertices": {
+    "low": 144,
+    "medium": 146,
+    "full": 146
+   },
+   "bbox": {
+    "min": [
+     0.031238,
+     1.543625,
+     0.008138
+    ],
+    "max": [
+     0.041991,
+     1.569387,
+     0.022375
+    ]
+   },
+   "center": [
+    0.036615,
+    1.556506,
+    0.015257
+   ]
+  },
+  {
+   "id": "lig.stylomandibular_l",
+   "source_objects": [
+    "Stylomandibular ligament.l"
+   ],
+   "triangles": {
+    "low": 44,
+    "medium": 44,
+    "full": 44
+   },
+   "vertices": {
+    "low": 24,
+    "medium": 24,
+    "full": 24
+   },
+   "bbox": {
+    "min": [
+     0.036836,
+     1.528476,
+     -0.000507
+    ],
+    "max": [
+     0.040732,
+     1.557636,
+     0.010964
+    ]
+   },
+   "center": [
+    0.038784,
+    1.543056,
+    0.005229
+   ]
+  },
+  {
+   "id": "lig.stylohyoid_l",
+   "source_objects": [
+    "Stylohyoid ligament.l"
+   ],
+   "triangles": {
+    "low": 340,
+    "medium": 624,
+    "full": 624
+   },
+   "vertices": {
+    "low": 172,
+    "medium": 314,
+    "full": 314
+   },
+   "bbox": {
+    "min": [
+     0.014543,
+     1.504003,
+     -0.000036
+    ],
+    "max": [
+     0.039475,
+     1.550993,
+     0.032096
+    ]
+   },
+   "center": [
+    0.027009,
+    1.527498,
+    0.01603
+   ]
+  },
+  {
+   "id": "lig.pterygospinous_l",
+   "source_objects": [
+    "Pterygospinous ligament.l"
+   ],
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "vertices": {
+    "low": 8,
+    "medium": 8,
+    "full": 8
+   },
+   "bbox": {
+    "min": [
+     0.028125,
+     1.564364,
+     0.008865
+    ],
+    "max": [
+     0.031254,
+     1.569473,
+     0.022167
+    ]
+   },
+   "center": [
+    0.029689,
+    1.566918,
+    0.015516
+   ]
+  }
+ ]
+}

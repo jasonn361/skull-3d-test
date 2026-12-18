@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "about": "memory tips two sources share (tools/ligaments/data_skull.py); \"checked\": the sources looked at where none was found",
+ "parts": {},
+ "checked": {
+  "lig.tmj_capsule": [
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "wp-stylohyoid-ligament",
+   "wp-pterygospinous-ligament"
+  ],
+  "lig.tmj_disc": [
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "wp-stylohyoid-ligament",
+   "wp-pterygospinous-ligament"
+  ],
+  "lig.lateral_temporomandibular": [
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "wp-stylohyoid-ligament",
+   "wp-pterygospinous-ligament"
+  ],
+  "lig.sphenomandibular": [
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "wp-stylohyoid-ligament",
+   "wp-pterygospinous-ligament"
+  ],
+  "lig.stylomandibular": [
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "wp-stylohyoid-ligament",
+   "wp-pterygospinous-ligament"
+  ],
+  "lig.pterygospinous": [
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "wp-stylohyoid-ligament",
+   "wp-pterygospinous-ligament"
+  ],
+  "lig.stylohyoid": [
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "wp-stylohyoid-ligament",
+   "wp-pterygospinous-ligament"
+  ]
+ }
+}

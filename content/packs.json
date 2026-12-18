@@ -59,6 +59,26 @@
    "url": "content/lower_limb_ligaments/pack.json"
   },
   {
+   "id": "upper_limb_ligaments",
+   "url": "content/upper_limb_ligaments/pack.json"
+  },
+  {
+   "id": "vertebral_column_ligaments",
+   "url": "content/vertebral_column_ligaments/pack.json"
+  },
+  {
+   "id": "thorax_ligaments",
+   "url": "content/thorax_ligaments/pack.json"
+  },
+  {
+   "id": "pelvis_ligaments",
+   "url": "content/pelvis_ligaments/pack.json"
+  },
+  {
+   "id": "skull_ligaments",
+   "url": "content/skull_ligaments/pack.json"
+  },
+  {
    "id": "head_muscles",
    "url": "content/head_muscles/pack.json"
   },

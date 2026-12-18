@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "pack": "thorax_ligaments",
+ "about": "Ligaments thorax does not name (tools/ligaments/build_region.py).",
+ "entities": [
+  {
+   "id": "lig.radiate_head_of_rib",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng tia đầu sườn",
+    "en": "radiate ligament of the head of the rib"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.costotransverse",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sườn – mỏm ngang",
+    "en": "costotransverse ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.external_intercostal_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng gian sườn ngoài",
+    "en": "external intercostal membrane"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026"
+   ]
+  },
+  {
+   "id": "lig.internal_intercostal_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng gian sườn trong",
+    "en": "internal intercostal membrane"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vtt-bai-giang-giai-phau-2026"
+   ]
+  }
+ ]
+}

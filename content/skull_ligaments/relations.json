@@ -1,0 +1,128 @@
+{
+ "version": 1,
+ "pack": "skull_ligaments",
+ "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
+ "relations": [
+  {
+   "id": "r.l.tmj_capsule.temporal_bone.mandibular_fossa",
+   "type": "attaches_to",
+   "a": "lig.tmj_capsule",
+   "b": "temporal_bone.mandibular_fossa",
+   "depth": "core",
+   "fact": "f.l.tmj_capsule.o"
+  },
+  {
+   "id": "r.l.tmj_capsule.temporal_bone.articular_tubercle",
+   "type": "attaches_to",
+   "a": "lig.tmj_capsule",
+   "b": "temporal_bone.articular_tubercle",
+   "depth": "core",
+   "fact": "f.l.tmj_capsule.o"
+  },
+  {
+   "id": "r.l.tmj_capsule.mandible.neck",
+   "type": "attaches_to",
+   "a": "lig.tmj_capsule",
+   "b": "mandible.neck",
+   "depth": "core",
+   "fact": "f.l.tmj_capsule.o"
+  },
+  {
+   "id": "r.l.tmj_disc.mandible.head",
+   "type": "attaches_to",
+   "a": "lig.tmj_disc",
+   "b": "mandible.head",
+   "depth": "core",
+   "fact": "f.l.tmj_disc.o"
+  },
+  {
+   "id": "r.l.tmj_disc.temporal_bone.mandibular_fossa",
+   "type": "attaches_to",
+   "a": "lig.tmj_disc",
+   "b": "temporal_bone.mandibular_fossa",
+   "depth": "core",
+   "fact": "f.l.tmj_disc.o"
+  },
+  {
+   "id": "r.l.lateral_temporomandibular.temporal_bone.articular_tubercle",
+   "type": "attaches_to",
+   "a": "lig.lateral_temporomandibular",
+   "b": "temporal_bone.articular_tubercle",
+   "depth": "core",
+   "fact": "f.l.lateral_temporomandibular.o"
+  },
+  {
+   "id": "r.l.lateral_temporomandibular.mandible.neck",
+   "type": "attaches_to",
+   "a": "lig.lateral_temporomandibular",
+   "b": "mandible.neck",
+   "depth": "core",
+   "fact": "f.l.lateral_temporomandibular.o"
+  },
+  {
+   "id": "r.l.sphenomandibular.sphenoid_bone.spine",
+   "type": "attaches_to",
+   "a": "lig.sphenomandibular",
+   "b": "sphenoid_bone.spine",
+   "depth": "core",
+   "fact": "f.l.sphenomandibular.o"
+  },
+  {
+   "id": "r.l.sphenomandibular.mandible.lingula",
+   "type": "attaches_to",
+   "a": "lig.sphenomandibular",
+   "b": "mandible.lingula",
+   "depth": "core",
+   "fact": "f.l.sphenomandibular.o"
+  },
+  {
+   "id": "r.l.stylomandibular.temporal_bone.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.stylomandibular",
+   "b": "temporal_bone.styloid_process",
+   "depth": "core",
+   "fact": "f.l.stylomandibular.o"
+  },
+  {
+   "id": "r.l.stylomandibular.mandible.angle",
+   "type": "attaches_to",
+   "a": "lig.stylomandibular",
+   "b": "mandible.angle",
+   "depth": "core",
+   "fact": "f.l.stylomandibular.o"
+  },
+  {
+   "id": "r.l.pterygospinous.sphenoid_bone.lateral_pterygoid_plate",
+   "type": "attaches_to",
+   "a": "lig.pterygospinous",
+   "b": "sphenoid_bone.lateral_pterygoid_plate",
+   "depth": "core",
+   "fact": "f.l.pterygospinous.o"
+  },
+  {
+   "id": "r.l.pterygospinous.sphenoid_bone.spine",
+   "type": "attaches_to",
+   "a": "lig.pterygospinous",
+   "b": "sphenoid_bone.spine",
+   "depth": "core",
+   "fact": "f.l.pterygospinous.o"
+  },
+  {
+   "id": "r.l.stylohyoid.temporal_bone.styloid_process",
+   "type": "attaches_to",
+   "a": "lig.stylohyoid",
+   "b": "temporal_bone.styloid_process",
+   "depth": "core",
+   "fact": "f.l.stylohyoid.o"
+  },
+  {
+   "id": "r.l.stylohyoid.hyoid_bone.lesser_horn",
+   "type": "attaches_to",
+   "a": "lig.stylohyoid",
+   "b": "hyoid_bone.lesser_horn",
+   "depth": "core",
+   "fact": "f.l.stylohyoid.o"
+  }
+ ],
+ "notes": []
+}

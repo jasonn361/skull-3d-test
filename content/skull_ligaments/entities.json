@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "pack": "skull_ligaments",
+ "about": "Ligaments skull does not name (tools/ligaments/build_region.py).",
+ "entities": [
+  {
+   "id": "lig.pterygospinous",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chân bướm – gai",
+    "en": "pterygospinous ligament"
+   },
+   "vi_status": "draft"
+  }
+ ]
+}

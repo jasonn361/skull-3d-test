@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "pack": "pelvis_ligaments",
+ "about": "Ligaments pelvis does not name (tools/ligaments/build_region.py).",
+ "entities": [
+  {
+   "id": "lig.anterior_sacroiliac",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng chậu trước",
+    "en": "anterior sacro-iliac ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.interosseous_sacroiliac",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng chậu gian cốt",
+    "en": "interosseous sacro-iliac ligament",
+    "vi_alt": [
+     "dây chằng liên cốt"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-physiotutors-khop-cung-chau"
+   ]
+  },
+  {
+   "id": "lig.posterior_sacroiliac",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng chậu sau",
+    "en": "posterior sacro-iliac ligament",
+    "vi_alt": [
+     "dây chằng cùng chậu lưng"
+    ]
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "vn-physiotutors-khop-cung-chau"
+   ]
+  },
+  {
+   "id": "lig.iliolumbar",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chậu thắt lưng",
+    "en": "iliolumbar ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.obturator_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng bịt",
+    "en": "obturator membrane"
+   },
+   "vi_status": "checked",
+   "vi_sources": [
+    "dt-xuong-khop-chi-duoi"
+   ]
+  },
+  {
+   "id": "lig.interpubic_disc",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian mu",
+    "en": "interpubic disc"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.superior_pubic",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng mu trên",
+    "en": "superior pubic ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.inferior_pubic",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng mu dưới",
+    "en": "inferior pubic ligament",
+    "vi_alt": [
+     "dây chằng cung mu"
+    ]
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.sacrococcygeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa gian cùng – cụt",
+    "en": "sacrococcygeal disc"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.intercornual",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gian sừng cùng – cụt",
+    "en": "intercornual ligament"
+   },
+   "vi_status": "draft"
+  }
+ ]
+}

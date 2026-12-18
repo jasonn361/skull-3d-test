@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "pelvis_ligaments",
+ "section": "pelvis_ligaments",
+ "label": {
+  "vi": "Dây chằng khung chậu",
+  "en": "Ligaments of the pelvis"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/pelvis_ligaments/manifest.json",
+  "landmarks": "models/pelvis_ligaments/landmarks.json",
+  "regions": "models/pelvis_ligaments/landmark_regions.json"
+ },
+ "vi_draft": true
+}

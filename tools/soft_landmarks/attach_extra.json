@@ -462,5 +462,1001 @@
    "proximal_phalanx_hand_4",
    "proximal_phalanx_hand_5"
   ]
+ },
+ "lig.sternoclavicular_capsule": {
+  "attachments": [
+   "clavicle",
+   "manubrium",
+   "cartilage.costal_1"
+  ]
+ },
+ "lig.sternoclavicular_disc": {
+  "attachments": [
+   "clavicle",
+   "manubrium",
+   "cartilage.costal_1"
+  ]
+ },
+ "lig.anterior_sternoclavicular": {
+  "attachments": [
+   "clavicle",
+   "manubrium"
+  ]
+ },
+ "lig.posterior_sternoclavicular": {
+  "attachments": [
+   "clavicle",
+   "manubrium"
+  ]
+ },
+ "lig.interclavicular": {
+  "attachments": [
+   "clavicle",
+   "manubrium"
+  ]
+ },
+ "lig.costoclavicular": {
+  "attachments": [
+   "clavicle",
+   "rib_1",
+   "cartilage.costal_1"
+  ]
+ },
+ "lig.acromioclavicular_capsule": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.acromioclavicular_disc": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.acromioclavicular": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.conoid": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.trapezoid": {
+  "attachments": [
+   "clavicle",
+   "scapula"
+  ]
+ },
+ "lig.shoulder_capsule": {
+  "attachments": [
+   "scapula",
+   "humerus"
+  ]
+ },
+ "lig.glenoid_labrum": {
+  "attachments": [
+   "scapula"
+  ]
+ },
+ "lig.coracohumeral": {
+  "attachments": [
+   "scapula",
+   "humerus"
+  ]
+ },
+ "lig.glenohumeral": {
+  "attachments": [
+   "scapula",
+   "humerus"
+  ]
+ },
+ "lig.transverse_humeral": {
+  "attachments": [
+   "humerus"
+  ]
+ },
+ "lig.coracoacromial": {
+  "attachments": [
+   "scapula"
+  ]
+ },
+ "lig.superior_transverse_scapular": {
+  "attachments": [
+   "scapula"
+  ]
+ },
+ "lig.elbow_capsule": {
+  "attachments": [
+   "humerus",
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.ulnar_collateral_elbow": {
+  "attachments": [
+   "humerus",
+   "ulna"
+  ]
+ },
+ "lig.radial_collateral_elbow": {
+  "attachments": [
+   "humerus",
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.annular_radius": {
+  "attachments": [
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.quadrate": {
+  "attachments": [
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.interosseous_membrane_forearm": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.oblique_cord": {
+  "attachments": [
+   "ulna",
+   "radius"
+  ]
+ },
+ "lig.distal_radioulnar_disc": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.dorsal_radioulnar": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.palmar_radioulnar": {
+  "attachments": [
+   "radius",
+   "ulna"
+  ]
+ },
+ "lig.wrist_capsule": {
+  "attachments": [
+   "radius",
+   "ulna",
+   "scaphoid",
+   "lunate",
+   "triquetrum"
+  ]
+ },
+ "lig.radial_collateral_wrist": {
+  "attachments": [
+   "radius",
+   "scaphoid",
+   "trapezium"
+  ]
+ },
+ "lig.ulnar_collateral_wrist": {
+  "attachments": [
+   "ulna",
+   "triquetrum",
+   "pisiform"
+  ]
+ },
+ "lig.dorsal_radiocarpal": {
+  "attachments": [
+   "radius",
+   "scaphoid",
+   "lunate",
+   "triquetrum"
+  ]
+ },
+ "lig.palmar_radiocarpal": {
+  "attachments": [
+   "radius",
+   "scaphoid",
+   "lunate",
+   "capitate"
+  ]
+ },
+ "lig.palmar_ulnocarpal": {
+  "attachments": [
+   "ulna",
+   "lunate",
+   "triquetrum",
+   "capitate"
+  ]
+ },
+ "lig.dorsal_intercarpal": {
+  "attachments": [
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezoid",
+   "capitate"
+  ]
+ },
+ "lig.palmar_intercarpal": {
+  "attachments": [
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate"
+  ]
+ },
+ "lig.interosseous_intercarpal": {
+  "attachments": [
+   "scaphoid",
+   "lunate",
+   "triquetrum",
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate"
+  ]
+ },
+ "lig.pisohamate": {
+  "attachments": [
+   "pisiform",
+   "hamate"
+  ]
+ },
+ "lig.pisometacarpal": {
+  "attachments": [
+   "pisiform",
+   "metacarpal_5"
+  ]
+ },
+ "lig.dorsal_carpometacarpal": {
+  "attachments": [
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.palmar_carpometacarpal": {
+  "attachments": [
+   "trapezium",
+   "trapezoid",
+   "capitate",
+   "hamate",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.dorsal_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.palmar_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.interosseous_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.metacarpophalangeal_capsules": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5",
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
+ },
+ "lig.collateral_metacarpophalangeal": {
+  "attachments": [
+   "metacarpal_1",
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5",
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5"
+  ]
+ },
+ "lig.deep_transverse_metacarpal": {
+  "attachments": [
+   "metacarpal_2",
+   "metacarpal_3",
+   "metacarpal_4",
+   "metacarpal_5"
+  ]
+ },
+ "lig.proximal_interphalangeal_capsules": {
+  "attachments": [
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5",
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5"
+  ]
+ },
+ "lig.distal_interphalangeal_capsules": {
+  "attachments": [
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5",
+   "distal_phalanx_hand_1",
+   "distal_phalanx_hand_2",
+   "distal_phalanx_hand_3",
+   "distal_phalanx_hand_4",
+   "distal_phalanx_hand_5",
+   "proximal_phalanx_hand_1"
+  ]
+ },
+ "lig.collateral_interphalangeal_hand": {
+  "attachments": [
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5",
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5",
+   "distal_phalanx_hand_1",
+   "distal_phalanx_hand_2",
+   "distal_phalanx_hand_3",
+   "distal_phalanx_hand_4",
+   "distal_phalanx_hand_5"
+  ]
+ },
+ "lig.palmar_interphalangeal": {
+  "attachments": [
+   "proximal_phalanx_hand_1",
+   "proximal_phalanx_hand_2",
+   "proximal_phalanx_hand_3",
+   "proximal_phalanx_hand_4",
+   "proximal_phalanx_hand_5",
+   "middle_phalanx_hand_2",
+   "middle_phalanx_hand_3",
+   "middle_phalanx_hand_4",
+   "middle_phalanx_hand_5",
+   "distal_phalanx_hand_1",
+   "distal_phalanx_hand_2",
+   "distal_phalanx_hand_3",
+   "distal_phalanx_hand_4",
+   "distal_phalanx_hand_5"
+  ]
+ },
+ "lig.anterior_atlanto_occipital": {
+  "attachments": [
+   "atlas",
+   "occipital_bone"
+  ]
+ },
+ "lig.posterior_atlanto_occipital": {
+  "attachments": [
+   "atlas",
+   "occipital_bone"
+  ]
+ },
+ "lig.transverse_atlas": {
+  "attachments": [
+   "atlas"
+  ]
+ },
+ "lig.alar": {
+  "attachments": [
+   "axis",
+   "occipital_bone"
+  ]
+ },
+ "lig.apical_dens": {
+  "attachments": [
+   "axis",
+   "occipital_bone"
+  ]
+ },
+ "lig.tectorial": {
+  "attachments": [
+   "axis",
+   "occipital_bone"
+  ]
+ },
+ "lig.intervertebral_disc_c2_c3": {
+  "attachments": [
+   "axis",
+   "vertebra_c3"
+  ]
+ },
+ "lig.intervertebral_disc_c3_c4": {
+  "attachments": [
+   "vertebra_c3",
+   "vertebra_c4"
+  ]
+ },
+ "lig.intervertebral_disc_c4_c5": {
+  "attachments": [
+   "vertebra_c4",
+   "vertebra_c5"
+  ]
+ },
+ "lig.intervertebral_disc_c5_c6": {
+  "attachments": [
+   "vertebra_c5",
+   "vertebra_c6"
+  ]
+ },
+ "lig.intervertebral_disc_c6_c7": {
+  "attachments": [
+   "vertebra_c6",
+   "vertebra_c7"
+  ]
+ },
+ "lig.intervertebral_disc_c7_t1": {
+  "attachments": [
+   "vertebra_c7",
+   "vertebra_t1"
+  ]
+ },
+ "lig.intervertebral_disc_t1_t2": {
+  "attachments": [
+   "vertebra_t1",
+   "vertebra_t2"
+  ]
+ },
+ "lig.intervertebral_disc_t2_t3": {
+  "attachments": [
+   "vertebra_t2",
+   "vertebra_t3"
+  ]
+ },
+ "lig.intervertebral_disc_t3_t4": {
+  "attachments": [
+   "vertebra_t3",
+   "vertebra_t4"
+  ]
+ },
+ "lig.intervertebral_disc_t4_t5": {
+  "attachments": [
+   "vertebra_t4",
+   "vertebra_t5"
+  ]
+ },
+ "lig.intervertebral_disc_t5_t6": {
+  "attachments": [
+   "vertebra_t5",
+   "vertebra_t6"
+  ]
+ },
+ "lig.intervertebral_disc_t6_t7": {
+  "attachments": [
+   "vertebra_t6",
+   "vertebra_t7"
+  ]
+ },
+ "lig.intervertebral_disc_t7_t8": {
+  "attachments": [
+   "vertebra_t7",
+   "vertebra_t8"
+  ]
+ },
+ "lig.intervertebral_disc_t8_t9": {
+  "attachments": [
+   "vertebra_t8",
+   "vertebra_t9"
+  ]
+ },
+ "lig.intervertebral_disc_t9_t10": {
+  "attachments": [
+   "vertebra_t9",
+   "vertebra_t10"
+  ]
+ },
+ "lig.intervertebral_disc_t10_t11": {
+  "attachments": [
+   "vertebra_t10",
+   "vertebra_t11"
+  ]
+ },
+ "lig.intervertebral_disc_t11_t12": {
+  "attachments": [
+   "vertebra_t11",
+   "vertebra_t12"
+  ]
+ },
+ "lig.intervertebral_disc_t12_l1": {
+  "attachments": [
+   "vertebra_t12",
+   "vertebra_l1"
+  ]
+ },
+ "lig.intervertebral_disc_l1_l2": {
+  "attachments": [
+   "vertebra_l1",
+   "vertebra_l2"
+  ]
+ },
+ "lig.intervertebral_disc_l2_l3": {
+  "attachments": [
+   "vertebra_l2",
+   "vertebra_l3"
+  ]
+ },
+ "lig.intervertebral_disc_l3_l4": {
+  "attachments": [
+   "vertebra_l3",
+   "vertebra_l4"
+  ]
+ },
+ "lig.intervertebral_disc_l4_l5": {
+  "attachments": [
+   "vertebra_l4",
+   "vertebra_l5"
+  ]
+ },
+ "lig.intervertebral_disc_l5_s1": {
+  "attachments": [
+   "vertebra_l5",
+   "sacrum"
+  ]
+ },
+ "lig.anterior_longitudinal": {
+  "attachments": [
+   "atlas",
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "sacrum"
+  ]
+ },
+ "lig.posterior_longitudinal": {
+  "attachments": [
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "sacrum"
+  ]
+ },
+ "lig.ligamenta_flava": {
+  "attachments": [
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "sacrum"
+  ]
+ },
+ "lig.interspinous": {
+  "attachments": [
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "sacrum"
+  ]
+ },
+ "lig.supraspinous": {
+  "attachments": [
+   "vertebra_c7",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "sacrum"
+  ]
+ },
+ "lig.nuchal": {
+  "attachments": [
+   "occipital_bone",
+   "atlas",
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7"
+  ]
+ },
+ "lig.intertransverse": {
+  "attachments": [
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5"
+  ]
+ },
+ "lig.radiate_head_of_rib": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11",
+   "rib_12",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_c7"
+  ]
+ },
+ "lig.intra_articular_costal": {
+  "attachments": [
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12"
+  ]
+ },
+ "lig.costotransverse": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10"
+  ]
+ },
+ "lig.external_intercostal_membrane": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "cartilage.costal_1",
+   "cartilage.costal_2",
+   "cartilage.costal_3",
+   "cartilage.costal_4",
+   "cartilage.costal_5",
+   "cartilage.costal_6",
+   "cartilage.costal_7",
+   "cartilage.costal_8",
+   "cartilage.costal_9",
+   "cartilage.costal_10",
+   "manubrium",
+   "sternum_body"
+  ]
+ },
+ "lig.internal_intercostal_membrane": {
+  "attachments": [
+   "rib_1",
+   "rib_2",
+   "rib_3",
+   "rib_4",
+   "rib_5",
+   "rib_6",
+   "rib_7",
+   "rib_8",
+   "rib_9",
+   "rib_10",
+   "rib_11",
+   "rib_12",
+   "vertebra_t1",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12"
+  ]
+ },
+ "lig.anterior_sacroiliac": {
+  "attachments": [
+   "sacrum",
+   "hip_bone"
+  ]
+ },
+ "lig.interosseous_sacroiliac": {
+  "attachments": [
+   "sacrum",
+   "hip_bone"
+  ]
+ },
+ "lig.posterior_sacroiliac": {
+  "attachments": [
+   "sacrum",
+   "hip_bone"
+  ]
+ },
+ "lig.sacrotuberous": {
+  "attachments": [
+   "sacrum",
+   "coccyx",
+   "hip_bone"
+  ]
+ },
+ "lig.sacrospinous": {
+  "attachments": [
+   "sacrum",
+   "coccyx",
+   "hip_bone"
+  ]
+ },
+ "lig.iliolumbar": {
+  "attachments": [
+   "vertebra_l5",
+   "hip_bone"
+  ]
+ },
+ "lig.obturator_membrane": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.interpubic_disc": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.superior_pubic": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.inferior_pubic": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.sacrococcygeal": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
+ },
+ "lig.intercornual": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
+ },
+ "lig.tmj_capsule": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.tmj_disc": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.lateral_temporomandibular": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.sphenomandibular": {
+  "attachments": [
+   "sphenoid_bone",
+   "mandible"
+  ]
+ },
+ "lig.stylomandibular": {
+  "attachments": [
+   "temporal_bone",
+   "mandible"
+  ]
+ },
+ "lig.pterygospinous": {
+  "attachments": [
+   "sphenoid_bone"
+  ]
+ },
+ "lig.stylohyoid": {
+  "attachments": [
+   "temporal_bone",
+   "hyoid_bone"
+  ]
  }
 }
