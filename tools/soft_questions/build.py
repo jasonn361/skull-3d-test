@@ -93,7 +93,8 @@ def build(rid):
 
     for e in ents:
         layer = C[e].get('type')
-        pool = [x for x in ents if C[x].get('type') == layer and C[x]['names']['vi'] != C[e]['names']['vi']]
+        kin = {'muscle', 'aponeurosis'} if layer in ('muscle', 'aponeurosis') else {layer}   # an aponeurosis is asked among the muscles it sits with
+        pool = [x for x in ents if C[x].get('type') in kin and C[x]['names']['vi'] != C[e]['names']['vi']]
         opts = nearest(e, pool, 3)
         if len(opts) == 3:
             add({'item': e, 'depth': 'core', 'id': 'name_it.identity:' + e, 'kind': 'name_it', 'template': 'identity', 'facts': [],
