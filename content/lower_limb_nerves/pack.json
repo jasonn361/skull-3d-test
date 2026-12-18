@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "lower_limb_nerves",
+ "section": "lower_limb_nerves",
+ "label": {
+  "vi": "Thần kinh chi dưới",
+  "en": "Nerves of the lower limb"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/lower_limb_nerves/manifest.json",
+  "landmarks": "models/lower_limb_nerves/landmarks.json",
+  "regions": "models/lower_limb_nerves/landmark_regions.json"
+ },
+ "vi_draft": false
+}
