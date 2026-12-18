@@ -23,6 +23,8 @@ function element( tag, className, text ) {
 export class JointMotion extends MuscleMotion {
   constructor( viewer, data, motionIds ) {
     super( viewer, data, [] );
+    // (a movement made from a held position lists it under "with": the held turn goes first)
+    motionIds = [ ...new Set( motionIds.flatMap( ( id ) => [ ...( data.motions[ id ]?.with || [] ), id ] ) ) ];
     this.motions = motionIds.map( ( id ) => ( { id, ...data.motions[ id ] } ) ).filter( ( m ) => data.joints[ m.joint ] )
       .sort( ( a, b ) => ( data.joints[ a.joint ].order || 0 ) - ( data.joints[ b.joint ].order || 0 ) );
     const on = new Set( this.motions.map( ( m ) => m.id ) );
@@ -38,7 +40,7 @@ export class JointMotion extends MuscleMotion {
 // the range two sources agree on, as words: "about 120–132°", "about 40°"
 export function rangeText( range ) {
   const a = range?.agreed?.deg;
-  if ( ! a ) return '';
+  if ( ! a || ! a[ 1 ] ) return ''; // (no range to show; a movement that ends at the rest position has no figure of its own)
   const unit = range.unit === 'mm' ? ' mm' : '°';
   return t( 'joint_about' ) + ' ' + ( a[ 0 ] === a[ 1 ] ? a[ 0 ] : a[ 0 ] + '–' + a[ 1 ] ) + unit;
 }
@@ -109,7 +111,7 @@ export function mountJointMotion( viewer, app ) {
     const groups = new Map();
     for ( const [ , j ] of joints ) for ( const id of j.motions || [] ) {
       const m = data.motions[ id ];
-      if ( ! m ) continue;
+      if ( ! m || m.kind === 'posture' ) continue; // (a held position is not a movement of its own)
       if ( ! groups.has( m.kind ) ) groups.set( m.kind, [] );
       groups.get( m.kind ).push( id );
     }

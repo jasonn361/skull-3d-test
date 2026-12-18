@@ -434,7 +434,14 @@ def upper_limb():
     # the clavicle turns about its own length as the arm is raised: its front edge goes up
     move('sternoclavicular_r', 'posterior_rotation', 'long', UP, 0, 30, 'xoay xương đòn ra sau quanh trục dọc', 'backward rotation of the clavicle about its length',
          'sc_rotation', test=mid(['clavicle_r']) + FRONT * 0.02, view='front')
-    fixed('acromioclavicular_r', 'joint.acromioclavicular', 'plane', 'clavicle_r', 'scapula_r', mobility='slight', pivot=ac)
+    # the scapula on the clavicle: it turns in its own plane (the glenoid cavity tips up as the arm is raised)
+    _, se, _ = pca(V('scapula_r'))
+    plane_n = se[2]
+    inf_angle = landmark('scapula.inferior_angle')
+    joint('acromioclavicular_r', 'joint.acromioclavicular', 'plane', ['clavicle_r', 'scapula_r'], ['scapula_r'], ac, plane_n, inf_angle - ac, band=0.02)
+    pair('acromioclavicular_r', 'upward_rotation', 'downward_rotation', plane_n, LAT, 30, 10, 'xoay xương vai lên trên (góc dưới ra ngoài)',
+         'upward rotation of the scapula (inferior angle outwards)', 'xoay xương vai xuống dưới (góc dưới vào trong)',
+         'downward rotation of the scapula (inferior angle inwards)', 'scapula_upward_rotation', None, test=inf_angle, view='back')
 
     elbow_guess = (L('humerus.medial_epicondyle') + L('humerus.lateral_epicondyle')) / 2
     joint('glenohumeral_r', 'joint.glenohumeral', 'spheroid', ['scapula_r', 'humerus_r'], ['humerus_r'], gh, X, elbow_guess - gh, band=0.04,
@@ -447,6 +454,15 @@ def upper_limb():
          'xoay trong cánh tay', 'medial rotation of the arm', 'shoulder_lateral_rotation', 'shoulder_medial_rotation',
          test=mid(['humerus_r']) + FRONT * 0.03 + (elbow_guess - gh) * 0.4, view='front')
 
+    # with the arm raised to the side: forward and backward in the level plane (the raised position is held by
+    # glenohumeral_abducted, a turn that stays the same from start to end; list it before the movement)
+    move('glenohumeral_r', 'abducted', Z, LAT, 90, 90, 'cánh tay dạng 90°', 'the arm held out to the side', test=elbow_guess, view='front', group='posture')
+    side_pt = gh + LAT * 0.25
+    pair('glenohumeral_r', 'horizontal_adduction', 'horizontal_abduction', Y, FRONT, 60, 20, 'khép ngang cánh tay (đưa cánh tay ra trước khi đang dạng)',
+         'horizontal adduction of the arm', 'dạng ngang cánh tay (đưa cánh tay ra sau khi đang dạng)', 'horizontal abduction of the arm',
+         None, None, test=side_pt, view='top')
+    for k in ('glenohumeral_horizontal_adduction', 'glenohumeral_horizontal_abduction'):
+        MOTIONS[k]['with'] = ['glenohumeral_abducted']
     # --- the elbow: the line through the centre of the capitulum and the centre of the trochlea's pulley
     cap, _ = sphere_fit(mark_points('humerus.capitulum', 'humerus_r'))
     tro = mark_points('humerus.trochlea', 'humerus_r')
@@ -507,6 +523,11 @@ def upper_limb():
          'duỗi ngón tay cái ở khớp cổ tay – đốt bàn tay', 'extension of the thumb at the carpometacarpal joint', 'thumb_cmc_flexion', 'thumb_cmc_extension', test=tip, view='front')
     pair('cmc_1_r', 'abduction', 'adduction', 'ap', palm_n, 40, 0, 'dạng ngón tay cái', 'abduction of the thumb', 'khép ngón tay cái', 'adduction of the thumb',
          'thumb_cmc_abduction', 'thumb_cmc_adduction', test=tip, rest_b=30)
+    # opposition: the thumb is bent, lifted off the palm and turned so that its pad faces the fingers
+    move('cmc_1_r', 'medial_rotation', 'long', ulnar, 0, 30, 'xoay trong ngón tay cái', 'medial rotation of the thumb',
+         test=centroid('metacarpal_1_r') + palm_n * 0.01, view='front')
+    SETS['thumb_opposition'] = {'motions': ['cmc_1_abduction', 'cmc_1_flexion', 'cmc_1_medial_rotation'],
+                                'name': {'vi': 'đối ngón tay cái', 'en': 'opposition of the thumb'}}
     for n, carpal in ((2, 'trapezoid'), (3, 'capitate'), (4, 'hamate'), (5, 'hamate')):
         fixed(f'cmc_{n}_r', 'joint.carpometacarpal', 'plane', f'{carpal}_r', f'metacarpal_{n}_r', mobility='slight')
     for n in range(2, 5):
@@ -562,7 +583,11 @@ def spine():
         card = 'joint.lumbosacral' if low == 'sacrum' else 'joint.intervertebral'
         seg(jid, card, 'symphysis', up, low, disc, key, (f'khớp gian đốt sống {name}', f'intervertebral joint {name}'),
             cards=[card, 'joint.facet'] + (['joint.uncovertebral'] if key in ('c2', 'c3', 'c4', 'c5', 'c6') else []), along=unit(cu - cl))
-    fixed('sacrococcygeal', 'joint.sacrococcygeal', 'symphysis', 'sacrum', 'coccyx', mobility='slight')
+    scc = contact('sacrum', 'coccyx')[0]
+    joint('sacrococcygeal', 'joint.sacrococcygeal', 'symphysis', ['sacrum', 'coccyx'], ['coccyx'], scc, X, centroid('coccyx') - scc, band=0.008, mobility='slight')
+    tipc = L('coccyx.apex')
+    pair('sacrococcygeal', 'flexion', 'extension', X, FRONT, 10, 10, 'gấp xương cụt (đỉnh xương cụt ra trước)', 'flexion of the coccyx (its tip forwards)',
+         'duỗi xương cụt (đỉnh xương cụt ra sau)', 'extension of the coccyx (its tip backwards)', None, None, test=tipc)
     # the whole column, and each part of it, bends as one: the sets
     region = lambda j: 'cervical' if JOINTS[j]['level'].startswith('c') else 'thoracic' if JOINTS[j]['level'].startswith('t') else 'lumbar'
     VI = {'flexion': 'gấp', 'extension': 'duỗi', 'lateral_flexion_right': 'nghiêng phải', 'lateral_flexion_left': 'nghiêng trái',
@@ -601,9 +626,9 @@ def range_of(rk):
 
 def seg(jid, card, kind, up, low, pivot, level, names, rot_axis=None, cards=None, along=None):
     """one segment of the column: the part above turns on the part below. The turns played are the segment's share
-    of the spine's movement (ranges.py SEGMENT: flexion + extension, side bending to one side, turning to one side)."""
-    from ranges import SEGMENT
-    fe, lb, ar = SEGMENT[jid]
+    of its part's range (ranges.py segment_play)."""
+    from ranges import segment_play
+    flex, ext, lb, ar = segment_play(jid)
     joint(jid, card, kind, [up, low], [up], pivot, X, along if along is not None else Y, band=0.012, names=names)
     J = JOINTS[jid]
     J['level'] = level
@@ -612,9 +637,6 @@ def seg(jid, card, kind, up, low, pivot, level, names, rot_axis=None, cards=None
     SEGMENTS.append((jid, up, low))
     top = np.array(pivot) + (np.array(J['along'])) * 0.08
     lab = names
-    flex, ext = fe * 0.6, fe * 0.4
-    if jid == 'atlanto_occipital':
-        flex, ext = fe * 0.4, fe * 0.6
     rk = lambda a: f'{jid}_{a}' if f'{jid}_{a}' in RANGES else None
     pair(jid, 'flexion', 'extension', X, FRONT, flex, ext, f'gấp ở {lab[0]}', f'flexion at the {lab[1]}', f'duỗi ở {lab[0]}', f'extension at the {lab[1]}',
          rk('flexion'), rk('extension'), test=top)

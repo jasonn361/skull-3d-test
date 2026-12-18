@@ -101,9 +101,17 @@ RANGES = {
     'jaw_lateral': V(unit='mm', play_mm=8),
 }
 
+# What is played for a whole part of the column: the range of that part (the agreed one, its lower end; the neck's
+# extension has one source). Each segment plays its share of it.
+PART_PLAY = {
+    'cervical': {'flexion': 45, 'extension': 45, 'lateral': 45, 'rotation': 80},
+    'thoracolumbar': {'flexion': 90, 'extension': 25, 'lateral': 25, 'rotation': 30},
+}
+
 # Each segment of the column: (flexion + extension, side bending to one side, turning to one side), degrees.
 # White and Panjabi's representative values. They set how the spine's movement is shared out between the segments
-# when it is played; no segment's own number is shown (one source).
+# when it is played (a segment's turn = the part's range x the segment's share of the part's sum); no segment's own
+# number is shown (one source).
 SEGMENT = {
     'atlanto_occipital': (25, 5, 5), 'atlanto_axial': (20, 5, 40),
     'intervertebral_c2_c3': (10, 10, 3), 'intervertebral_c3_c4': (13, 11, 11), 'intervertebral_c4_c5': (12, 11, 12),
@@ -139,3 +147,13 @@ def agreed(R):
         return None
     lo, hi = min(g[0][0] for g in best), max(g[0][1] for g in best)
     return {'deg': [round(lo), round(hi)], 'sources': [s for _, s in best]}
+
+
+def segment_play(jid):
+    """(flexion, extension, side bending, turning) played at one segment: its share of its part's range"""
+    part = 'cervical' if jid.startswith('atlanto') or jid.startswith('intervertebral_c') else 'thoracolumbar'
+    keys = [k for k in SEGMENT if ('cervical' if k.startswith('atlanto') or k.startswith('intervertebral_c') else 'thoracolumbar') == part]
+    tot = [sum(SEGMENT[k][i] for k in keys) for i in range(3)]
+    fe, lb, ar = SEGMENT[jid]
+    P = PART_PLAY[part]
+    return (round(fe / tot[0] * P['flexion'], 2), round(fe / tot[0] * P['extension'], 2), round(lb / tot[1] * P['lateral'], 2), round(ar / tot[2] * P['rotation'], 2))
