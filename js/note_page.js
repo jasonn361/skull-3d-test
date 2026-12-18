@@ -929,9 +929,41 @@ function withFigure( app, partId, fig, fn ) {
     v.requestRender();
   }
 }
-// ---- the bearings inset of a figure: the whole model, small, from the same angle, with this part in a
-// strong colour, so an angle from above or below (or between) can be read at once
+// ---- the bearings inset of a figure: the whole model, small, from the same angle, so an angle from above
+// or below (or between) can be read at once. The part keeps its own colours inside a thin blue outline and
+// the rest of the model is grey (owner, 2026-12-17: the part filled with blue hid its shape)
 const INSET_TINT = '#2f6fde';
+const INSET_REST = '#b9bec6';
+// the rest of the model grey: a tint map for every part but `ids`
+function insetGrey( v, ids ) {
+  const keep = new Set( ids ), grey = new Map();
+  for ( const id of v.parts.keys() ) if ( ! keep.has( id ) ) grey.set( id, INSET_REST );
+  return grey;
+}
+// the thin blue outline round `ids` in an inset already drawn at box { x, y, w, h } of x (the camera as for
+// the inset): the parts drawn alone, their shape grown by a pixel or two, less the shape itself
+function insetOutline( app, x, ids, box, crop, k ) {
+  const v = app.viewer, keep = new Set( ids ), hid = [];
+  for ( const [ id, p ] of v.parts ) if ( p.mesh && p.mesh.visible && ! keep.has( id ) ) { hid.push( p.mesh ); p.mesh.visible = false; }
+  const W = Math.max( 1, Math.round( box.w * k ) ), H = Math.max( 1, Math.round( box.h * k ) );
+  const m = document.createElement( 'canvas' ), ring = document.createElement( 'canvas' );
+  m.width = ring.width = W; m.height = ring.height = H;
+  try {
+    return takeStill( app, { w: FIG_VIEW, h: FIG_VIEW }, ( view ) => {
+      const mx = m.getContext( '2d' ), rx = ring.getContext( '2d' );
+      mx.drawImage( view, 0, 0, view.width, view.height, 0, 0, W, H );
+      mx.globalCompositeOperation = 'source-in'; mx.fillStyle = INSET_TINT; mx.fillRect( 0, 0, W, H );
+      const d = 1.5 * k;
+      for ( let a = 0; a < 16; a ++ ) rx.drawImage( m, Math.cos( a * Math.PI / 8 ) * d, Math.sin( a * Math.PI / 8 ) * d );
+      rx.globalCompositeOperation = 'destination-out'; rx.drawImage( m, 0, 0 );
+      x.drawImage( ring, 0, 0, W, H, box.x, box.y, box.w, box.h );
+      return true;
+    }, { crop, w: box.w, h: box.h, ratio: k } );
+  } finally {
+    for ( const mesh of hid ) mesh.visible = true;
+    m.width = m.height = ring.width = ring.height = 1;
+  }
+}
 function withWhole( app, partId, fig, fn ) {
   freeViewer( app ); // the corner model gives the 3D view back first
   const v = app.viewer, cam = v.camera;
@@ -992,9 +1024,10 @@ function withWhole( app, partId, fig, fn ) {
       p.mesh.visible = ! p.missing;
       if ( p.hullMesh ) p.hullMesh.visible = false;
     }
+    // the tints first: they redraw the selection's see-through blue layer and outline, which the inset leaves out
+    v.setTints( insetGrey( v, [ partId ] ) );
     for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
     v._viewName = null; v.ghostOn = false; shared.uIso.value = 0;
-    v.setTints( new Map( [ [ partId, INSET_TINT ] ] ) );
     cam.position.copy( look.position ); cam.quaternion.copy( look.quaternion );
     cam.fov = look.fov; cam.near = look.near; cam.far = look.far;
     cam.updateProjectionMatrix(); cam.updateMatrixWorld( true );
@@ -1082,6 +1115,7 @@ function paintFigures( app, label, sheet, partId ) {
           x.lineWidth = 1; x.strokeStyle = '#b9c2cf'; x.stroke();
           x.clip();
           const r = takeStill( app, { w: FIG_VIEW, h: FIG_VIEW }, ( view ) => { x.drawImage( view, 0, 0, view.width, view.height, ix, iy, w, h ); return true; }, { crop, w, h, ratio: k } );
+          if ( r ) insetOutline( app, x, [ partId ], { x: ix, y: iy, w, h }, crop, k );
           if ( arrow ) {
             const at = ( u, vv ) => [ ix + ( u - crop[ 0 ] ) / ( crop[ 2 ] - crop[ 0 ] ) * w, iy + ( vv - crop[ 1 ] ) / ( crop[ 3 ] - crop[ 1 ] ) * h ];
             const [ ax, ay ] = at( arrow[ 0 ], arrow[ 1 ] ), [ bx, by ] = at( arrow[ 2 ], arrow[ 3 ] ), an = Math.atan2( by - ay, bx - ax ), hl = 7;
@@ -1111,7 +1145,7 @@ const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins 
 
 // what label_group.js (a label page of several parts, 2026-12-15) uses of the label page's own code
 export const labelKit = { figView, figPlan, figScore, figLayout, figAngleName, labelPick, labelSamples, labelEntries, paintLabelMarks, insetSpot,
-  FIG_ANGLES, FIG_VIEW, FIG_CLEAR, FIG_MAX, SHEET_FIGS, SHEET_PINS, LABEL_LONG, LABEL_AREA, INSET_TINT };
+  FIG_ANGLES, FIG_VIEW, FIG_CLEAR, FIG_MAX, SHEET_FIGS, SHEET_PINS, LABEL_LONG, LABEL_AREA, INSET_TINT, insetGrey, insetOutline };
 
 let current = null; // the open note page
 // 2026-12-17 (his ask): the corner model handed from a page to the next in the book: { el, session, part, px, lease }
