@@ -293,7 +293,7 @@ async function start() {
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
   const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
-    setDrawerOpen: setPartsOpen, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
+    setDrawerOpen: setPartsOpen, openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
     topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
@@ -306,6 +306,8 @@ async function start() {
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
   viewer.setOutlines( state.outlines );
+  // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
+  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   viewer.on( 'select', onSelect );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout

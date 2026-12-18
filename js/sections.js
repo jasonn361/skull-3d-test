@@ -257,6 +257,8 @@ function joinedSection( region, regions ) {
   const strings = members.find( ( s ) => s.modelStrings )?.modelStrings;
   if ( strings ) options.modelStrings = strings;
   if ( region.tree ) options.treeUrl = region.tree;
+  // (soft tissue, 2026-12-17: the muscles' actions, played on a muscle's card: js/motion_ui.js)
+  if ( region.motions ) options.motionsUrl = region.motions;
   options.sourcesUrl = 'content/sources.json';
   options.packed = members.every( ( s ) => s.packed );
   options.features = [ ...( region.features || [] ) ];

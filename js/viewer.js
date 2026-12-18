@@ -73,6 +73,21 @@ const SEL_PULSE_PX = 1.5;
 // gaps between them).
 // the soft tissue layers: spread apart on their own, apart from the bones (Viewer._spreadKind)
 const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel' ] );
+// (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
+// spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
+const FADE_ALPHA = 0.08;
+const fadeMats = new Map();
+function fadeMaterial( hex ) {
+  if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
+  const m = new THREE.ShaderMaterial( {
+    uniforms: { uColor: { value: new THREE.Color( hex ) }, uAlpha: { value: FADE_ALPHA } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), uAlpha + 0.22 * f * f );\n#include <colorspace_fragment>\n}',
+    transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  } );
+  fadeMats.set( hex, m );
+  return m;
+}
 
 function naturalTones( material ) {
   if ( material === 'tooth' ) {
@@ -1171,19 +1186,28 @@ export class Viewer {
     let shown = 0;
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
-      const show = ! p.hidden && ! p.missing && ! this._apartAway( p.def.id );
+      // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
+      const show = ! p.hidden && ! p.missing && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
+      const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) );
       p.mesh.visible = show;
-      if ( show ) shown ++;
+      if ( faded !== !! p.faded ) {
+        p.faded = faded;
+        p.mesh.material = faded ? fadeMaterial( p.def.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( p.def.layer ) ? '#B9A27A' : '#E9DFC6' ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
+        if ( faded ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
+        p.mesh.renderOrder = faded ? 2 : 0;
+      }
+      if ( show && ! faded ) shown ++;
     }
     // every part back: nothing is kept any more
-    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; }
+    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
     this._shownCount = shown;
     // the selected part alone is drawn plain: when that flips, the colours follow
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh ) continue;
       // the selected part keeps its outline even with outlines off (not when it is drawn plain)
-      p.hullMesh.visible = p.mesh.visible && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain ) );
+      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain ) );
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;
@@ -1239,7 +1263,7 @@ export class Viewer {
   _shownRadius() {
     let s = null;
     for ( const [ id, p ] of this.parts ) {
-      if ( ! p.mesh || ! p.mesh.visible ) continue;
+      if ( ! p.mesh || ! p.mesh.visible || p.faded ) continue;
       const g = p.mesh.geometry;
       if ( ! g.boundingSphere ) g.computeBoundingSphere();
       if ( ! g.boundingSphere || g.boundingSphere.isEmpty() ) continue;
@@ -1276,6 +1300,8 @@ export class Viewer {
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
     this.selected = id;
+    // (a part of a faded layer picked from the list: its layer is shown again)
+    if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
     // spreadOnSelect (the default): a part selected is spread around at once; while spread, the
     // parts stay where they are and the spread goes on around the new part (only "Put back"
     // sends them home; with no part selected they stay too). Without it: re-centred, or back.
@@ -1312,7 +1338,11 @@ export class Viewer {
   isolate( id ) {
     if ( ! this.parts.has( id ) ) return;
     const dir = this._direction();
-    for ( const [ k, p ] of this.parts ) p.hidden = k !== id;
+    // (person, 2026-12-17: in a view with layers, "only this" hides only the other parts of the part's own
+    // kind: a muscle's other muscles, a bone's other bones; the other layers stay as their toggles have them)
+    const kind = this._spreadKind( id );
+    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
+    this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;
     this.applyVisibility();
     this.requestRender();
@@ -1327,6 +1357,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) p.hidden = false;
     this.keeping = false;
     this.framed = false;
+    this._fadeKind = null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1495,7 +1526,7 @@ export class Viewer {
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
     return true;
   }
-  shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible ) n ++; return n; }
+  shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.faded ) n ++; return n; }
   // triangles of the parts shown, per level (from the manifest), for the detail governor
   shownTriangles() {
     const t = { low: 0, medium: 0, full: 0 };
@@ -1509,7 +1540,7 @@ export class Viewer {
 
   pickables() {
     const out = [];
-    for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible ) out.push( p.mesh );
+    for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.faded ) out.push( p.mesh );
     return out;
   }
 
@@ -2375,7 +2406,7 @@ export class Viewer {
     if ( this.stressCount !== 1 ) return null;
     let one = null;
     for ( const [ k, p ] of this.parts ) {
-      if ( ! p.mesh || ! p.mesh.visible ) continue;
+      if ( ! p.mesh || ! p.mesh.visible || p.faded ) continue;
       if ( one ) return null;
       one = k;
     }
@@ -2398,7 +2429,7 @@ export class Viewer {
   // surface points of the parts shown, for framing them together: one part as _partPoints, several
   // up to about 6000 in all (every part thinned by the same stride, so in proportion to its size)
   _shownPoints() {
-    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.missing );
+    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.faded && ! p.missing );
     if ( ! shown.length ) return null;
     if ( shown.length === 1 ) return this._partPoints( shown[ 0 ][ 0 ] );
     let total = 0;
