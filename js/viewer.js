@@ -1190,7 +1190,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
-      const show = ! p.hidden && ! p.missing && ! this.layerOff.has( partLayer( p.def ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      const show = ! p.hidden && ! p.missing && ! this.layerOff.has( partLayer( p.def ) ) && ! ( partLayer( p.def ) === 'tooth' && this.layerOff.has( 'bone' ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
       const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) );
       p.mesh.visible = show;

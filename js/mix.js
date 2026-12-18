@@ -14,8 +14,9 @@
 ( function ( W ) {
   'use strict';
   var HARD = { bone: 1, tooth: 1 };
-  // the layers in the picker's order (content/layers.json ids; "tooth" goes with the bones)
-  var LAYERS = [ 'bone', 'tooth', 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
+  // the layers in the picker's order (content/layers.json ids). Teeth are not a layer (person, 2026-12-18): they
+  // come with the bones, as the skull's own group "Răng"; an old choice or address naming "tooth" reads as "bone"
+  var LAYERS = [ 'bone', 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
 
   function regions( reg ) { return ( reg && reg.regions ) || []; }
   function byId( reg, id ) { var rs = regions( reg ); for ( var i = 0; i < rs.length; i ++ ) if ( rs[ i ].id === id ) return rs[ i ]; return null; }
@@ -45,8 +46,7 @@
   // the layers a region has (bone always; a soft layer when a member region holds it)
   function layersOf( reg, id ) {
     var out = [ 'bone' ], i, r = byId( reg, id );
-    if ( r && ( r.layers || [] ).indexOf( 'tooth' ) >= 0 ) out.push( 'tooth' );
-    for ( i = 2; i < LAYERS.length; i ++ ) if ( layerRegions( reg, id, LAYERS[ i ] ).length ) out.push( LAYERS[ i ] );
+    for ( i = 1; i < LAYERS.length; i ++ ) if ( layerRegions( reg, id, LAYERS[ i ] ).length ) out.push( LAYERS[ i ] ); // (after "bone")
     return out;
   }
   // the regions to join for a choice: the bones of the regions ticked (when bones are on) and the member
@@ -56,7 +56,7 @@
     ids = order( reg, ids );
     // (bones and teeth are in the same models: either one brings them; the other is turned off in the page)
     for ( i = 0; i < ids.length; i ++ ) {
-      if ( layers.indexOf( 'bone' ) >= 0 || ( layers.indexOf( 'tooth' ) >= 0 && layersOf( reg, ids[ i ] ).indexOf( 'tooth' ) >= 0 ) ) out.push( ids[ i ] );
+      if ( layers.indexOf( 'bone' ) >= 0 ) out.push( ids[ i ] );
     }
     for ( j = 0; j < layers.length; j ++ ) {
       if ( HARD[ layers[ j ] ] ) continue;
@@ -90,6 +90,7 @@
     for ( var a = 0; a < ids.length; a ++ ) if ( alone( byId( reg, ids[ a ] ) ) ) return ids[ a ];
     // only the layers that some region ticked has (a coming layer changes nothing yet)
     var have = {}, i, j, ls;
+    layers = ( layers || [] ).map( function ( l ) { return l === 'tooth' ? 'bone' : l; } );
     for ( i = 0; i < ids.length; i ++ ) { ls = layersOf( reg, ids[ i ] ); for ( j = 0; j < ls.length; j ++ ) have[ ls[ j ] ] = 1; }
     layers = layersOrder( ( layers || [] ).filter( function ( l ) { return have[ l ]; } ) );
     if ( ! layers.length ) layers = [ 'bone' ];
@@ -109,7 +110,7 @@
   // The choice a section stands for: { regions, layers }
   function selectionOf( reg, id ) {
     var p = parse( id );
-    if ( p ) return p;
+    if ( p ) return { regions: p.regions, layers: layersOrder( p.layers.map( function ( l ) { return l === 'tooth' ? 'bone' : l; } ) ) };
     var r = byId( reg, id );
     if ( ! r ) return { regions: [], layers: [ 'bone' ] };
     if ( ! r.members ) return { regions: [ id ], layers: layersOf( reg, id ).filter( function ( l ) { return HARD[ l ]; } ) };
