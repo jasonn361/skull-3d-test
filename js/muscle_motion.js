@@ -15,6 +15,8 @@
 import * as THREE from 'three';
 
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
+// a bone (or a cartilage) a muscle can lie on: the skull's parts carry their own classes (cranial, facial, hyoid), teeth never count
+const isBone = ( q ) => ( ! q.def.layer || q.def.layer === 'bone' || q.def.layer === 'cartilage' ) && ! /^(teeth|tooth|muscle|ligament|nerve|vessel)/.test( q.def.class || '' );
 // (2026-12-18, the person: contracting and stretching must be obvious) shortening: a strong red; stretched:
 // amber (not blue: blue is the selection's outline). The colour grows with the action, from the muscle's own red
 // at rest. (Arrows on the muscles were removed at the person's ask, 2026-12-18.)
@@ -153,7 +155,7 @@ export class MuscleMotion {
       P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
     }
     if ( e.contract ) {
-      const { c, t } = e.contract, F = _v1.set( ...c.fixed ), a = ( c.amount ?? 0.2 ) * t * this._free( part, R0 ); // (the rim on its bones stays: trunk thread 2026-12-18)
+      const { c, t } = e.contract, a = ( c.amount ?? 0.2 ) * t * this._free( part, R0, 0.0025, 0.008 ), F = _v1.set( ...c.fixed ); // (rim on its bones stays: trunk + head/neck threads 2026-12-18)
       const d = _v2.copy( P ).sub( F );
       if ( c.radial ) P.copy( F ).addScaledVector( d, 1 - a );
       else {
@@ -188,7 +190,7 @@ export class MuscleMotion {
     }
     const b = part.def.bbox, pad = 0.01, R = 0.004;
     for ( const [ bid, q ] of this.v.parts ) {
-      if ( ( q.def.layer && q.def.layer !== 'bone' ) || ( q.def.class && q.def.class !== 'bone' ) || ! q.mesh || ! q.def.bbox ) continue;
+      if ( ! isBone( q ) || ! q.mesh || ! q.def.bbox ) continue;
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
            c.min[ 2 ] > b.max[ 2 ] + pad || c.max[ 2 ] < b.min[ 2 ] - pad ) continue;
@@ -208,11 +210,11 @@ export class MuscleMotion {
   }
 
   // how free a resting point is to swell or thin: 0 on a bone (an attachment) .. 1 from 20 mm away (cached by point)
-  _free( part, R0 ) {
+  _free( part, R0, lo = 0.003, hi = 0.02 ) {   // (a contract, which slides along the muscle, frees its points within 8 mm: a face muscle lies on bone all along)
     if ( ! part._boneHash ) {
       const H = 0.01, hash = new Map(), b = part.def.bbox, pad = 0.025;
       for ( const [ , q ] of this.v.parts ) {
-        if ( ( q.def.layer && q.def.layer !== 'bone' ) || ( q.def.class && q.def.class !== 'bone' ) || ! q.mesh || ! q.def.bbox ) continue;
+        if ( ! isBone( q ) || ! q.mesh || ! q.def.bbox ) continue;
         const pos = q.mesh.geometry.getAttribute( 'position' );
         if ( ! pos ) continue;
         for ( let i = 0; i < pos.count; i ++ ) {
@@ -228,7 +230,7 @@ export class MuscleMotion {
     }
     const key = R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
     let f = part._freeW.get( key );
-    if ( f !== undefined ) return f;
+    if ( f !== undefined ) return smooth( lo, hi, f );
     const { H, hash } = part._boneHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
     let m = 0.02 * 0.02;
     for ( let a = - 2; a <= 2; a ++ ) for ( let c = - 2; c <= 2; c ++ ) for ( let d = - 2; d <= 2; d ++ ) {
@@ -238,9 +240,9 @@ export class MuscleMotion {
         if ( dd < m ) m = dd;
       }
     }
-    f = smooth( 0.003, 0.02, Math.sqrt( m ) );
+    f = Math.sqrt( m );   // (cached: the distance to the nearest bone point, up to 20 mm)
     part._freeW.set( key, f );
-    return f;
+    return smooth( lo, hi, f );
   }
 
   // a contract motion without an axis: from the fixed end toward the muscle's centre
@@ -254,8 +256,7 @@ export class MuscleMotion {
     if ( part._skinBones ) return part._skinBones;
     const b = part.def.bbox, pad = 0.03, out = [];
     for ( const [ id, q ] of this.v.parts ) {
-      if ( q.def.layer && q.def.layer !== 'bone' ) continue;
-      if ( ( q.def.class && q.def.class !== 'bone' ) || ! q.mesh || ! q.def.bbox ) continue;
+      if ( ! isBone( q ) || ! q.mesh || ! q.def.bbox ) continue;
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
            c.min[ 2 ] > b.max[ 2 ] + pad || c.max[ 2 ] < b.min[ 2 ] - pad ) continue;
