@@ -97,9 +97,10 @@ export function renderAka( el, id, label ) {
 
 // ---- the official Latin name ("Tên Latin: …", person 2026-12-17) ----
 // content/latin_names.json (BUILT by tools/latin_names/build.py from Terminologia Anatomica 1998):
-// { v: 1, names: { id: 'Foramen magnum' } }. Shown on the Vietnamese page only, as its own labelled
-// line: the one place Latin stands in the Vietnamese view (the person's deliberate exception to the
-// one-language rule). The English page has no Latin line. An id with no TA98 term has no line.
+// { v: 1, names: { id: 'Foramen magnum' } }. Shown on both pages as its own labelled line ("Tên Latin: …"
+// / "Latin: …"; person 2026-12-17 for Vietnamese, 2026-12-18 for English): the one place Latin stands
+// in a page's view (the person's deliberate exception to the one-language rule). An id with no TA98
+// term has no line.
 export function parseLatinNames( d ) {
   if ( ! isPlainObj( d ) || d.v !== 1 || ! isPlainObj( d.names ) ) return null;
   const table = new Map();
@@ -114,14 +115,14 @@ export function loadLatinNames( url = 'content/latin_names.json' ) {
   }
   return latinLoad;
 }
-// the Latin name of id on this page: Vietnamese page only; a mirrored landmark (id@part) and a sided
+// the Latin name of id on this page (Vietnamese or English); a mirrored landmark (id@part) and a sided
 // part (femur_r) take their card's name
 export function latinOf( id, lang = getLang() ) {
-  if ( ! id || lang !== 'vi' || ! loaded.latin ) return '';
+  if ( ! id || ( lang !== 'vi' && lang !== 'en' ) || ! loaded.latin ) return '';
   const base = String( id ).split( '@' )[ 0 ];
   return loaded.latin.get( base ) || loaded.latin.get( contentPartId( base ) ) || '';
 }
-// fills (or empties and hides) a "Tên Latin: …" line for id; the name itself is in italics
+// fills (or empties and hides) a "Tên Latin: …" / "Latin: …" line for id; the name itself is in italics
 export function renderLatin( el, id ) {
   if ( ! el ) return;
   const name = latinOf( id );

@@ -135,8 +135,8 @@ const SECTION_TEXT = {
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
   aka: {"vi": "Còn gọi", "en": "Also called"},
-  // the official Latin name (Terminologia Anatomica); its line is shown on the Vietnamese page only
-  latin_name: {"vi": "Tên Latin", "en": "Latin name"},
+  // the official Latin name (Terminologia Anatomica), its own line on both pages
+  latin_name: {"vi": "Tên Latin", "en": "Latin"},
   tooth_universal: {"vi": "Ký hiệu răng (Universal)", "en": "Tooth number (Universal)"},
   tooth_palmer: {"vi": "Ký hiệu răng (Palmer)", "en": "Tooth number (Palmer)"},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},
