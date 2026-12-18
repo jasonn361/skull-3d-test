@@ -53,7 +53,7 @@ const EXTRA = {
   motion_play: { en: 'Play', vi: 'Xem cơ co' },
   motion_pause: { en: 'Pause', vi: 'Dừng' },
   motion_scrub: { en: 'Contraction', vi: 'Mức co cơ' },
-  motion_highlight: { en: 'Highlight affected muscles', vi: 'Tô màu các cơ liên quan' },
+  motion_highlight: { en: 'Colour contracting and stretched muscles', vi: 'Tô màu cơ co và cơ giãn' },
   motion_only: { en: 'Show only affected muscles', vi: 'Chỉ hiện các cơ liên quan' },
   motion_shortens: { en: 'Shortens (contracts)', vi: 'Co ngắn lại' },
   motion_stretches: { en: 'Lengthens (stretched)', vi: 'Giãn dài ra' },
@@ -93,6 +93,8 @@ const SECTION_TEXT = {
   // the leg with its muscles (soft tissue, 2026-12-17, tools/muscles)
   section_leg_muscles_view: {"vi": "Chi dưới + cơ", "en": "Lower limb + muscles"},
   section_leg_muscles_view_short: {"vi": "Chi dưới + cơ", "en": "Leg + muscles"},
+  section_arm_muscles_view: {"vi": "Chi trên + cơ", "en": "Upper limb + muscles"},
+  section_arm_muscles_view_short: {"vi": "Chi trên + cơ", "en": "Arm + muscles"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},
@@ -119,8 +121,8 @@ const SECTION_TEXT = {
   questions_on_this: {"vi": "Câu hỏi về mốc này", "en": "Questions on this landmark"},
   landmark_alone: {"vi": "Xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring bone covers this landmark, so {name} is shown alone."},
   aka: {"vi": "Còn gọi", "en": "Also called"},
-  // the official Latin name (Terminologia Anatomica); its line is shown on the Vietnamese page only
-  latin_name: {"vi": "Tên Latin", "en": "Latin name"},
+  // the official Latin name (Terminologia Anatomica), its own line on both pages
+  latin_name: {"vi": "Tên Latin", "en": "Latin"},
   tooth_universal: {"vi": "Ký hiệu răng (Universal)", "en": "Tooth number (Universal)"},
   tooth_palmer: {"vi": "Ký hiệu răng (Palmer)", "en": "Tooth number (Palmer)"},
   landmark_drawn: {"vi": "Mô hình không có lỗ này; vị trí được vẽ thêm.", "en": "The model has no hole here; its place is drawn."},

@@ -293,16 +293,17 @@ export const CHECKS = [
     },
   },
   {
-    // the person (2026-12-17): Vietnamese cards carry the official Latin name as its own labelled
-    // line; the English view has none (one language per view, Latin only on that line)
-    id: 'latin', title: 'Latin name: a labelled line on the Vietnamese card only',
+    // the person: Vietnamese cards carry the official Latin name as its own labelled line (2026-12-17),
+    // and English cards too (2026-12-18): "Tên Latin: …" / "Latin: …", Latin only on that line
+    id: 'latin', title: 'Latin name: a labelled line on the Vietnamese and English cards',
     async run( t ) {
       const p = t.page;
+      const line = () => p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
       await L.dismissHints( p );
       if ( ! await tapBone( t ) ) return;
       await L.dismissHints( p );
       await p.waitForTimeout( 800 );
-      const vi = await p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
+      const vi = await line();
       t.ok( !! vi && vi.shown && /^Tên Latin: \S/.test( vi.text ), 'the Vietnamese card shows "Tên Latin: …"', JSON.stringify( vi ) );
       await t.shot( 'vietnamese-card-latin' );
       await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
@@ -310,8 +311,9 @@ export const CHECKS = [
       await L.dismissHints( p );
       if ( await tapBone( t ) ) {
         await p.waitForTimeout( 800 );
-        const en = await p.evaluate( () => { const e = document.getElementById( 'card-latin' ); return e ? { shown: ! e.hidden && e.offsetParent !== null, text: e.textContent } : null; } );
-        t.ok( !! en && ! en.shown, 'the English card has no Latin line', JSON.stringify( en ) );
+        const en = await line();
+        t.ok( !! en && en.shown && /^Latin: \S/.test( en.text ) && ! /Tên/.test( en.text ), 'the English card shows "Latin: …"', JSON.stringify( en ) );
+        await t.shot( 'english-card-latin' );
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
       }
       await p.locator( '#lang-seg button', { hasText: 'VI' } ).tap(); await p.waitForTimeout( 1200 );

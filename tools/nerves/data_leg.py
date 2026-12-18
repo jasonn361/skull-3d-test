@@ -80,9 +80,9 @@ BRANCHES = {
     'Proper plantar digital branches of medial plantar nerve.r': ('proper_plantar_digital', 'các thần kinh gan ngón chân riêng (của thần kinh gan chân trong)', 'proper plantar digital nerves of the medial plantar nerve'),
     'Common plantar digital branches of lateral plantar nerve.r': ('common_plantar_digital', 'các thần kinh gan ngón chân chung (của thần kinh gan chân ngoài)', 'common plantar digital nerves of the lateral plantar nerve'),
     'Proper plantar digital branches of lateral plantar nerve.r': ('proper_plantar_digital', 'các thần kinh gan ngón chân riêng (của thần kinh gan chân ngoài)', 'proper plantar digital nerves of the lateral plantar nerve'),
-    'Sural communicating branch of common fibular nerve.r': ('sural_communicating_branch', 'nhánh thông mác', 'sural communicating branch'),
+    'Sural communicating branch of common fibular nerve.r': ('sural_communicating_branch', 'nhánh nối mác', 'sural communicating branch'),
     'Medial dorsal cutaneous nerve of foot.r': ('medial_dorsal_cutaneous', 'thần kinh bì mu chân trong', 'medial dorsal cutaneous nerve'),   # D
-    'Intermediate dorsal cutaneous nerve of foot.r': ('intermediate_dorsal_cutaneous', 'thần kinh bì mu chân giữa', 'intermediate dorsal cutaneous nerve'),  # D
+    'Intermediate dorsal cutaneous nerve of foot.r': ('intermediate_dorsal_cutaneous', 'thần kinh bì mu chân trung gian', 'intermediate dorsal cutaneous nerve'),  # D
     'Dorsal digital branches of superficial fibular nerve.r': ('dorsal_digital', 'các thần kinh mu ngón chân (của thần kinh mác nông)', 'dorsal digital nerves of the superficial fibular nerve'),
     'Muscular branches of deep fibular nerve.r': ('muscular_branches', 'các nhánh cơ thần kinh mác sâu', 'muscular branches of the deep fibular nerve'),
     'Dorsal digital branches of deep fibular nerve.r': ('dorsal_digital', 'các thần kinh mu ngón chân (của thần kinh mác sâu)', 'dorsal digital nerves of the deep fibular nerve'),
@@ -132,7 +132,7 @@ ORIGIN = {
                         'The lateral plantar nerve is a terminal branch of the tibial nerve.', ['uams-nerves-lower-limb', 'wp-lateral-plantar-nerve']),
     'lateral_sural_cutaneous': ('Thần kinh bì bắp chân ngoài là nhánh của thần kinh mác chung.',
                                 'The lateral sural cutaneous nerve is a branch of the common fibular nerve.', ['uams-nerves-lower-limb', 'tma-common-fibular-nerve']),
-    'sural': ('Thần kinh bắp chân được tạo bởi thần kinh bì bắp chân trong hợp với nhánh thông mác của thần kinh mác chung.',
+    'sural': ('Thần kinh bắp chân được tạo bởi thần kinh bì bắp chân trong hợp với nhánh nối mác của thần kinh mác chung.',
               'The sural nerve is formed by the medial sural cutaneous nerve joined by the sural communicating branch of the common fibular nerve.', ['uams-nerves-lower-limb', 'wp-sural-nerve']),
     'superficial_fibular': ('Thần kinh mác nông là nhánh tận của thần kinh mác chung, tách ra ở cổ xương mác.',
                             'The superficial fibular nerve is a terminal branch of the common fibular nerve, arising at the neck of the fibula.', ['tma-common-fibular-nerve', 'wp-superficial-fibular-nerve']),
