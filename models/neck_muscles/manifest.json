@@ -20,15 +20,15 @@
   "max": [
    0.141273,
    1.575177,
-   0.083762
+   0.083721
   ]
  },
  "levels": {
   "low": {
    "file": "models/neck_muscles/muscles_low.glb",
-   "triangles": 9090,
-   "vertices": 4590,
-   "bytes": 409912,
+   "triangles": 8958,
+   "vertices": 4556,
+   "bytes": 400520,
    "bbox": {
     "min": [
      -0.141242,
@@ -38,15 +38,15 @@
     "max": [
      0.141242,
      1.574877,
-     0.083828
+     0.083773
     ]
    }
   },
   "medium": {
    "file": "models/neck_muscles/muscles_medium.glb",
-   "triangles": 22004,
-   "vertices": 11048,
-   "bytes": 875328,
+   "triangles": 21956,
+   "vertices": 11056,
+   "bytes": 868928,
    "bbox": {
     "min": [
      -0.141378,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/neck_muscles/muscles_full.glb",
-   "triangles": 43944,
-   "vertices": 22020,
-   "bytes": 1665656,
+   "triangles": 43952,
+   "vertices": 22056,
+   "bytes": 1661232,
    "bbox": {
     "min": [
      -0.141273,
@@ -74,7 +74,7 @@
     "max": [
      0.141273,
      1.575177,
-     0.083762
+     0.083721
     ]
    }
   }
@@ -83,10 +83,6 @@
   "muscle": {
    "en": "Muscles",
    "vi": "Cơ"
-  },
-  "bone": {
-   "en": "Cartilages",
-   "vi": "Sụn"
   }
  },
  "parts": [
@@ -101,9 +97,9 @@
    "material": "muscle",
    "source_object": "Platysma.r",
    "triangles": {
-    "low": 554,
-    "medium": 1500,
-    "full": 3092
+    "low": 612,
+    "medium": 1604,
+    "full": 3292
    },
    "bbox": {
     "min": [
@@ -114,13 +110,13 @@
     "max": [
      0.002618,
      1.541512,
-     0.083762
+     0.083721
     ]
    },
    "center": [
     -0.069327,
     1.470363,
-    0.021489
+    0.021469
    ]
   },
   {
@@ -134,9 +130,9 @@
    "material": "muscle",
    "source_object": "Platysma.l",
    "triangles": {
-    "low": 554,
-    "medium": 1500,
-    "full": 3092
+    "low": 612,
+    "medium": 1604,
+    "full": 3292
    },
    "bbox": {
     "min": [
@@ -147,13 +143,13 @@
     "max": [
      0.141273,
      1.541512,
-     0.083762
+     0.083721
     ]
    },
    "center": [
     0.069327,
     1.470363,
-    0.021489
+    0.021469
    ]
   },
   {
@@ -167,13 +163,13 @@
    "material": "muscle",
    "source_object": "Sternocleidomastoid muscle.r",
    "triangles": {
-    "low": 358,
-    "medium": 970,
-    "full": 2002
+    "low": 396,
+    "medium": 1038,
+    "full": 2130
    },
    "bbox": {
     "min": [
-     -0.061268,
+     -0.061489,
      1.381654,
      -0.049248
     ],
@@ -184,7 +180,7 @@
     ]
    },
    "center": [
-    -0.032571,
+    -0.032681,
     1.478415,
     0.007537
    ]
@@ -200,9 +196,9 @@
    "material": "muscle",
    "source_object": "Sternocleidomastoid muscle.l",
    "triangles": {
-    "low": 358,
-    "medium": 970,
-    "full": 2002
+    "low": 396,
+    "medium": 1038,
+    "full": 2130
    },
    "bbox": {
     "min": [
@@ -211,13 +207,13 @@
      -0.049248
     ],
     "max": [
-     0.061268,
+     0.061489,
      1.575177,
      0.064322
     ]
    },
    "center": [
-    0.032571,
+    0.032681,
     1.478415,
     0.007537
    ]
@@ -233,9 +229,9 @@
    "material": "muscle",
    "source_object": "Sternohyoid muscle.r",
    "triangles": {
-    "low": 172,
-    "medium": 464,
-    "full": 958
+    "low": 188,
+    "medium": 496,
+    "full": 1020
    },
    "bbox": {
     "min": [
@@ -266,9 +262,9 @@
    "material": "muscle",
    "source_object": "Sternohyoid muscle.l",
    "triangles": {
-    "low": 172,
-    "medium": 464,
-    "full": 958
+    "low": 188,
+    "medium": 496,
+    "full": 1020
    },
    "bbox": {
     "min": [
@@ -299,9 +295,9 @@
    "material": "muscle",
    "source_object": "Omohyoid muscle.r",
    "triangles": {
-    "low": 174,
-    "medium": 470,
-    "full": 968
+    "low": 192,
+    "medium": 502,
+    "full": 1032
    },
    "bbox": {
     "min": [
@@ -311,13 +307,13 @@
     ],
     "max": [
      -0.012391,
-     1.497971,
+     1.497998,
      0.033706
     ]
    },
    "center": [
     -0.05777,
-    1.444709,
+    1.444722,
     -0.013053
    ]
   },
@@ -332,9 +328,9 @@
    "material": "muscle",
    "source_object": "Omohyoid muscle.l",
    "triangles": {
-    "low": 174,
-    "medium": 470,
-    "full": 968
+    "low": 192,
+    "medium": 502,
+    "full": 1032
    },
    "bbox": {
     "min": [
@@ -344,13 +340,13 @@
     ],
     "max": [
      0.103149,
-     1.497971,
+     1.497998,
      0.033706
     ]
    },
    "center": [
     0.05777,
-    1.444709,
+    1.444722,
     -0.013053
    ]
   },
@@ -365,9 +361,9 @@
    "material": "muscle",
    "source_object": "Sternothyroid muscle.r",
    "triangles": {
-    "low": 150,
-    "medium": 406,
-    "full": 836
+    "low": 164,
+    "medium": 434,
+    "full": 892
    },
    "bbox": {
     "min": [
@@ -398,9 +394,9 @@
    "material": "muscle",
    "source_object": "Sternothyroid muscle.l",
    "triangles": {
-    "low": 150,
-    "medium": 406,
-    "full": 836
+    "low": 164,
+    "medium": 434,
+    "full": 892
    },
    "bbox": {
     "min": [
@@ -432,8 +428,8 @@
    "source_object": "Thyrohyoid muscle.r",
    "triangles": {
     "low": 100,
-    "medium": 214,
-    "full": 442
+    "medium": 230,
+    "full": 472
    },
    "bbox": {
     "min": [
@@ -465,8 +461,8 @@
    "source_object": "Thyrohyoid muscle.l",
    "triangles": {
     "low": 100,
-    "medium": 214,
-    "full": 442
+    "medium": 230,
+    "full": 472
    },
    "bbox": {
     "min": [
@@ -498,8 +494,8 @@
    "source_object": "Scalenus anterior muscle.r",
    "triangles": {
     "low": 135,
-    "medium": 318,
-    "full": 656
+    "medium": 340,
+    "full": 698
    },
    "bbox": {
     "min": [
@@ -531,8 +527,8 @@
    "source_object": "Scalenus anterior muscle.l",
    "triangles": {
     "low": 135,
-    "medium": 318,
-    "full": 656
+    "medium": 340,
+    "full": 698
    },
    "bbox": {
     "min": [
@@ -563,9 +559,9 @@
    "material": "muscle",
    "source_object": "Scalenus medius muscle.r",
    "triangles": {
-    "low": 152,
-    "medium": 410,
-    "full": 846
+    "low": 166,
+    "medium": 438,
+    "full": 900
    },
    "bbox": {
     "min": [
@@ -574,13 +570,13 @@
      -0.026526
     ],
     "max": [
-     -0.023862,
+     -0.023976,
      1.518508,
      -0.001624
     ]
    },
    "center": [
-    -0.039033,
+    -0.03909,
     1.468952,
     -0.014075
    ]
@@ -596,13 +592,13 @@
    "material": "muscle",
    "source_object": "Scalenus medius muscle.l",
    "triangles": {
-    "low": 152,
-    "medium": 410,
-    "full": 846
+    "low": 166,
+    "medium": 438,
+    "full": 900
    },
    "bbox": {
     "min": [
-     0.023862,
+     0.023976,
      1.419396,
      -0.026526
     ],
@@ -613,7 +609,7 @@
     ]
    },
    "center": [
-    0.039033,
+    0.03909,
     1.468952,
     -0.014075
    ]
@@ -629,13 +625,13 @@
    "material": "muscle",
    "source_object": "Scalenus posterior muscle.r",
    "triangles": {
-    "low": 112,
-    "medium": 302,
-    "full": 624
+    "low": 122,
+    "medium": 322,
+    "full": 664
    },
    "bbox": {
     "min": [
-     -0.069688,
+     -0.069713,
      1.423856,
      -0.039746
     ],
@@ -646,7 +642,7 @@
     ]
    },
    "center": [
-    -0.047654,
+    -0.047667,
     1.450543,
     -0.026035
    ]
@@ -662,9 +658,9 @@
    "material": "muscle",
    "source_object": "Scalenus posterior muscle.l",
    "triangles": {
-    "low": 112,
-    "medium": 302,
-    "full": 624
+    "low": 122,
+    "medium": 322,
+    "full": 664
    },
    "bbox": {
     "min": [
@@ -673,13 +669,13 @@
      -0.039747
     ],
     "max": [
-     0.069688,
+     0.069713,
      1.47723,
      -0.012324
     ]
    },
    "center": [
-    0.047654,
+    0.047667,
     1.450543,
     -0.026035
    ]
@@ -695,9 +691,9 @@
    "material": "muscle",
    "source_object": "Longus colli muscle.r",
    "triangles": {
-    "low": 292,
-    "medium": 790,
-    "full": 1630
+    "low": 322,
+    "medium": 844,
+    "full": 1734
    },
    "bbox": {
     "min": [
@@ -707,13 +703,13 @@
     ],
     "max": [
      -0.001238,
-     1.544794,
+     1.544939,
      0.004752
     ]
    },
    "center": [
     -0.013637,
-    1.466109,
+    1.466181,
     -0.012249
    ]
   },
@@ -728,9 +724,9 @@
    "material": "muscle",
    "source_object": "Longus colli muscle.l",
    "triangles": {
-    "low": 292,
-    "medium": 790,
-    "full": 1630
+    "low": 322,
+    "medium": 844,
+    "full": 1734
    },
    "bbox": {
     "min": [
@@ -740,13 +736,13 @@
     ],
     "max": [
      0.026035,
-     1.544794,
+     1.544939,
      0.004752
     ]
    },
    "center": [
     0.013637,
-    1.466109,
+    1.466182,
     -0.012249
    ]
   },
@@ -761,9 +757,9 @@
    "material": "muscle",
    "source_object": "Longus capitis muscle.r",
    "triangles": {
-    "low": 148,
-    "medium": 402,
-    "full": 830
+    "low": 164,
+    "medium": 430,
+    "full": 884
    },
    "bbox": {
     "min": [
@@ -794,9 +790,9 @@
    "material": "muscle",
    "source_object": "Longus capitis muscle.l",
    "triangles": {
-    "low": 148,
-    "medium": 402,
-    "full": 830
+    "low": 164,
+    "medium": 430,
+    "full": 884
    },
    "bbox": {
     "min": [
@@ -829,7 +825,7 @@
    "triangles": {
     "low": 98,
     "medium": 180,
-    "full": 308
+    "full": 328
    },
    "bbox": {
     "min": [
@@ -862,7 +858,7 @@
    "triangles": {
     "low": 98,
     "medium": 180,
-    "full": 308
+    "full": 328
    },
    "bbox": {
     "min": [
@@ -895,7 +891,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 304
    },
    "bbox": {
     "min": [
@@ -928,7 +924,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 304
    },
    "bbox": {
     "min": [
@@ -959,9 +955,9 @@
    "material": "muscle",
    "source_object": "Rectus posterior major capitis muscle.r",
    "triangles": {
-    "low": 114,
-    "medium": 310,
-    "full": 640
+    "low": 126,
+    "medium": 332,
+    "full": 682
    },
    "bbox": {
     "min": [
@@ -970,15 +966,15 @@
      -0.061555
     ],
     "max": [
-     -0.000279,
+     -0.000271,
      1.561081,
-     -0.036264
+     -0.03625
     ]
    },
    "center": [
-    -0.017916,
+    -0.017912,
     1.537773,
-    -0.048909
+    -0.048902
    ]
   },
   {
@@ -992,26 +988,26 @@
    "material": "muscle",
    "source_object": "Rectus posterior major capitis muscle.l",
    "triangles": {
-    "low": 114,
-    "medium": 310,
-    "full": 640
+    "low": 126,
+    "medium": 332,
+    "full": 682
    },
    "bbox": {
     "min": [
-     0.000279,
+     0.000271,
      1.514466,
      -0.061555
     ],
     "max": [
      0.035554,
      1.561081,
-     -0.036264
+     -0.03625
     ]
    },
    "center": [
-    0.017916,
+    0.017912,
     1.537773,
-    -0.048909
+    -0.048902
    ]
   },
   {
@@ -1026,7 +1022,7 @@
    "source_object": "Rectus posterior minor capitis muscle.r",
    "triangles": {
     "low": 100,
-    "medium": 218,
+    "medium": 232,
     "full": 432
    },
    "bbox": {
@@ -1059,7 +1055,7 @@
    "source_object": "Rectus posterior minor capitis muscle.l",
    "triangles": {
     "low": 100,
-    "medium": 218,
+    "medium": 232,
     "full": 432
    },
    "bbox": {
@@ -1092,8 +1088,8 @@
    "source_object": "Obliquus superior capitis muscle.r",
    "triangles": {
     "low": 100,
-    "medium": 212,
-    "full": 440
+    "medium": 228,
+    "full": 468
    },
    "bbox": {
     "min": [
@@ -1102,15 +1098,15 @@
      -0.065501
     ],
     "max": [
-     -0.028572,
+     -0.028441,
      1.5641,
-     -0.015901
+     -0.015941
     ]
    },
    "center": [
-    -0.035684,
+    -0.035618,
     1.552662,
-    -0.040701
+    -0.040721
    ]
   },
   {
@@ -1125,25 +1121,25 @@
    "source_object": "Obliquus superior capitis muscle.l",
    "triangles": {
     "low": 100,
-    "medium": 212,
-    "full": 440
+    "medium": 228,
+    "full": 468
    },
    "bbox": {
     "min": [
-     0.028572,
+     0.028441,
      1.541225,
      -0.065501
     ],
     "max": [
      0.042795,
      1.5641,
-     -0.015901
+     -0.015941
     ]
    },
    "center": [
-    0.035684,
+    0.035618,
     1.552662,
-    -0.040701
+    -0.040721
    ]
   },
   {
@@ -1158,8 +1154,8 @@
    "source_object": "Obliquus inferior capitis muscle.r",
    "triangles": {
     "low": 100,
-    "medium": 244,
-    "full": 502
+    "medium": 260,
+    "full": 536
    },
    "bbox": {
     "min": [
@@ -1191,8 +1187,8 @@
    "source_object": "Obliquus inferior capitis muscle.l",
    "triangles": {
     "low": 100,
-    "medium": 244,
-    "full": 502
+    "medium": 260,
+    "full": 536
    },
    "bbox": {
     "min": [
@@ -1223,9 +1219,9 @@
    "material": "muscle",
    "source_object": "Superior pharyngeal constrictor.r",
    "triangles": {
-    "low": 154,
-    "medium": 420,
-    "full": 866
+    "low": 170,
+    "medium": 448,
+    "full": 922
    },
    "bbox": {
     "min": [
@@ -1236,13 +1232,13 @@
     "max": [
      -0.000668,
      1.574629,
-     0.038493
+     0.038565
     ]
    },
    "center": [
     -0.017185,
     1.547823,
-    0.022177
+    0.022213
    ]
   },
   {
@@ -1256,9 +1252,9 @@
    "material": "muscle",
    "source_object": "Superior pharyngeal constrictor.l",
    "triangles": {
-    "low": 154,
-    "medium": 420,
-    "full": 866
+    "low": 170,
+    "medium": 448,
+    "full": 922
    },
    "bbox": {
     "min": [
@@ -1269,13 +1265,13 @@
     "max": [
      0.033702,
      1.574629,
-     0.038493
+     0.038565
     ]
    },
    "center": [
     0.017185,
     1.547823,
-    0.022177
+    0.022213
    ]
   },
   {
@@ -1289,13 +1285,13 @@
    "material": "muscle",
    "source_object": "Middle pharyngeal constrictor.r",
    "triangles": {
-    "low": 114,
-    "medium": 312,
-    "full": 644
+    "low": 126,
+    "medium": 334,
+    "full": 686
    },
    "bbox": {
     "min": [
-     -0.019189,
+     -0.019202,
      1.499449,
      0.002122
     ],
@@ -1306,7 +1302,7 @@
     ]
    },
    "center": [
-    -0.009839,
+    -0.009845,
     1.522358,
     0.017928
    ]
@@ -1322,9 +1318,9 @@
    "material": "muscle",
    "source_object": "Middle pharyngeal constrictor.l",
    "triangles": {
-    "low": 114,
-    "medium": 312,
-    "full": 644
+    "low": 126,
+    "medium": 334,
+    "full": 686
    },
    "bbox": {
     "min": [
@@ -1333,13 +1329,13 @@
      0.002122
     ],
     "max": [
-     0.019189,
+     0.019202,
      1.545267,
      0.033735
     ]
    },
    "center": [
-    0.009839,
+    0.009845,
     1.522358,
     0.017928
    ]
@@ -1355,9 +1351,9 @@
    "material": "muscle",
    "source_object": "Inferior pharyngeal constrictor.r",
    "triangles": {
-    "low": 130,
-    "medium": 354,
-    "full": 730
+    "low": 144,
+    "medium": 378,
+    "full": 778
    },
    "bbox": {
     "min": [
@@ -1388,9 +1384,9 @@
    "material": "muscle",
    "source_object": "Inferior pharyngeal constrictor.l",
    "triangles": {
-    "low": 130,
-    "medium": 354,
-    "full": 730
+    "low": 144,
+    "medium": 378,
+    "full": 778
    },
    "bbox": {
     "min": [
@@ -1422,12 +1418,12 @@
    "source_object": "Stylopharyngeus muscle.r",
    "triangles": {
     "low": 100,
-    "medium": 238,
-    "full": 492
+    "medium": 254,
+    "full": 524
    },
    "bbox": {
     "min": [
-     -0.040525,
+     -0.040443,
      1.490679,
      -0.0051
     ],
@@ -1438,7 +1434,7 @@
     ]
    },
    "center": [
-    -0.026578,
+    -0.026537,
     1.524077,
     0.00708
    ]
@@ -1455,8 +1451,8 @@
    "source_object": "Stylopharyngeus muscle.l",
    "triangles": {
     "low": 100,
-    "medium": 238,
-    "full": 492
+    "medium": 254,
+    "full": 524
    },
    "bbox": {
     "min": [
@@ -1465,13 +1461,13 @@
      -0.0051
     ],
     "max": [
-     0.040525,
+     0.040443,
      1.557476,
      0.019174
     ]
    },
    "center": [
-    0.026578,
+    0.026537,
     1.524077,
     0.007037
    ]
@@ -1487,15 +1483,15 @@
    "material": "muscle",
    "source_object": "Palatopharyngeus muscle.r",
    "triangles": {
-    "low": 122,
-    "medium": 336,
-    "full": 694
+    "low": 136,
+    "medium": 360,
+    "full": 740
    },
    "bbox": {
     "min": [
      -0.019847,
      1.463103,
-     -0.000221
+     -0.000103
     ],
     "max": [
      0.000626,
@@ -1506,7 +1502,7 @@
    "center": [
     -0.00961,
     1.507067,
-    0.007413
+    0.007472
    ]
   },
   {
@@ -1520,15 +1516,15 @@
    "material": "muscle",
    "source_object": "Palatopharyngeus muscle.l",
    "triangles": {
-    "low": 122,
-    "medium": 336,
-    "full": 694
+    "low": 136,
+    "medium": 360,
+    "full": 740
    },
    "bbox": {
     "min": [
      -0.000626,
      1.463103,
-     -0.000221
+     -0.000103
     ],
     "max": [
      0.019847,
@@ -1539,7 +1535,7 @@
    "center": [
     0.00961,
     1.507067,
-    0.007455
+    0.007514
    ]
   },
   {
@@ -1903,171 +1899,6 @@
     -0.000654,
     1.476305,
     0.005787
-   ]
-  },
-  {
-   "id": "larynx.thyroid_cartilage",
-   "class": "bone",
-   "layer": "cartilage",
-   "side": "M",
-   "en": "Thyroid cartilage",
-   "vi": "Sụn giáp",
-   "color": "#E4B383",
-   "material": "bone",
-   "source_object": "Thyroid cartilage",
-   "triangles": {
-    "low": 162,
-    "medium": 438,
-    "full": 904
-   },
-   "bbox": {
-    "min": [
-     -0.020583,
-     1.461043,
-     0.000507
-    ],
-    "max": [
-     0.020583,
-     1.498777,
-     0.031934
-    ]
-   },
-   "center": [
-    0,
-    1.47991,
-    0.016221
-   ]
-  },
-  {
-   "id": "larynx.cricoid_cartilage",
-   "class": "bone",
-   "layer": "cartilage",
-   "side": "M",
-   "en": "Cricoid cartilage",
-   "vi": "Sụn nhẫn",
-   "color": "#E4B383",
-   "material": "bone",
-   "source_object": "Cricoid cartilage",
-   "triangles": {
-    "low": 100,
-    "medium": 244,
-    "full": 502
-   },
-   "bbox": {
-    "min": [
-     -0.012233,
-     1.45687,
-     0.001425
-    ],
-    "max": [
-     0.012233,
-     1.474366,
-     0.020256
-    ]
-   },
-   "center": [
-    0,
-    1.465618,
-    0.010841
-   ]
-  },
-  {
-   "id": "larynx.arytenoid_cartilage_r",
-   "class": "bone",
-   "layer": "cartilage",
-   "side": "R",
-   "en": "Arytenoid cartilage",
-   "vi": "Sụn phễu",
-   "color": "#E4B383",
-   "material": "bone",
-   "source_object": "Arytenoid cartilage.r",
-   "triangles": {
-    "low": 100,
-    "medium": 180,
-    "full": 300
-   },
-   "bbox": {
-    "min": [
-     -0.007953,
-     1.473104,
-     0.003659
-    ],
-    "max": [
-     -0.002546,
-     1.481167,
-     0.010895
-    ]
-   },
-   "center": [
-    -0.005249,
-    1.477136,
-    0.007277
-   ]
-  },
-  {
-   "id": "larynx.arytenoid_cartilage_l",
-   "class": "bone",
-   "layer": "cartilage",
-   "side": "L",
-   "en": "Arytenoid cartilage",
-   "vi": "Sụn phễu",
-   "color": "#E4B383",
-   "material": "bone",
-   "source_object": "Arytenoid cartilage.l",
-   "triangles": {
-    "low": 100,
-    "medium": 180,
-    "full": 300
-   },
-   "bbox": {
-    "min": [
-     0.002546,
-     1.473104,
-     0.003659
-    ],
-    "max": [
-     0.007953,
-     1.481171,
-     0.01091
-    ]
-   },
-   "center": [
-    0.005249,
-    1.477137,
-    0.007284
-   ]
-  },
-  {
-   "id": "larynx.epiglottis",
-   "class": "bone",
-   "layer": "cartilage",
-   "side": "M",
-   "en": "Epiglottis",
-   "vi": "Sụn nắp thanh môn",
-   "color": "#E4B383",
-   "material": "bone",
-   "source_object": "Epiglottis",
-   "triangles": {
-    "low": 234,
-    "medium": 234,
-    "full": 358
-   },
-   "bbox": {
-    "min": [
-     -0.007807,
-     1.481076,
-     0.019377
-    ],
-    "max": [
-     0.007807,
-     1.510427,
-     0.027072
-    ]
-   },
-   "center": [
-    0,
-    1.495752,
-    0.023224
    ]
   }
  ],

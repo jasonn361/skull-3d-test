@@ -99,6 +99,65 @@
      ]
     }
    ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_larynx",
+   "label": {
+    "vi": "Thanh quản",
+    "en": "Larynx"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lg_larynx_joints",
+       "label": {
+        "vi": "Các khớp thanh quản",
+        "en": "Joints of the larynx"
+       },
+       "children": [
+        "lig.cricothyroid_capsule",
+        "lig.cricoarytenoid_capsule"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_larynx_membranes",
+       "label": {
+        "vi": "Các màng thanh quản",
+        "en": "Membranes of the larynx"
+       },
+       "children": [
+        "lig.thyrohyoid_membrane",
+        "lig.quadrangular_membrane",
+        "lig.conus_elasticus"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_larynx_ligaments",
+       "label": {
+        "vi": "Các dây chằng thanh quản",
+        "en": "Ligaments of the larynx"
+       },
+       "children": [
+        "lig.median_thyrohyoid",
+        "lig.lateral_thyrohyoid",
+        "lig.median_cricothyroid",
+        "lig.vestibular",
+        "lig.vocal",
+        "lig.thyroepiglottic",
+        "lig.hyoepiglottic",
+        "lig.cricotracheal"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

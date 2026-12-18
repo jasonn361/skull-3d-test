@@ -215,6 +215,10 @@ def layer_children(reg):
 
 
 labels = {n['id']: n['label'] for n in read(f'content/{BR}/tree.json')['nodes']}
+for rid in getattr(D, 'MORE_BONE_REGIONS', []):   # (a region node of another bone region, e.g. the larynx)
+    if os.path.exists(os.path.join(ROOT, f'content/{rid}/tree.json')):
+        for n in read(f'content/{rid}/tree.json')['nodes']:
+            labels.setdefault(n['id'], n['label'])
 for reg in D.TREE: assert reg in labels, (reg, list(labels))
 tree = {'version': 2, 'section': {'id': MID}, 'label': {'vi': D.TITLE[0], 'en': D.TITLE[1]},
         'nodes': [{'kind': 'region', 'id': 'lg_' + r, 'label': labels[r], 'children': [{'kind': 'layer', 'layer': 'ligament', 'children': layer_children(r)}]}

@@ -1458,5 +1458,83 @@
    "temporal_bone",
    "hyoid_bone"
   ]
+ },
+ "lig.cricothyroid_capsule": {
+  "attachments": [
+   "larynx.thyroid_cartilage",
+   "larynx.cricoid_cartilage"
+  ]
+ },
+ "lig.cricoarytenoid_capsule": {
+  "attachments": [
+   "larynx.arytenoid_cartilage",
+   "larynx.cricoid_cartilage"
+  ]
+ },
+ "lig.thyrohyoid_membrane": {
+  "attachments": [
+   "larynx.thyroid_cartilage",
+   "hyoid_bone"
+  ]
+ },
+ "lig.quadrangular_membrane": {
+  "attachments": [
+   "larynx.epiglottis",
+   "larynx.arytenoid_cartilage",
+   "larynx.thyroid_cartilage"
+  ]
+ },
+ "lig.conus_elasticus": {
+  "attachments": [
+   "larynx.cricoid_cartilage",
+   "larynx.thyroid_cartilage"
+  ]
+ },
+ "lig.median_thyrohyoid": {
+  "attachments": [
+   "larynx.thyroid_cartilage",
+   "hyoid_bone"
+  ]
+ },
+ "lig.lateral_thyrohyoid": {
+  "attachments": [
+   "larynx.thyroid_cartilage",
+   "hyoid_bone"
+  ]
+ },
+ "lig.median_cricothyroid": {
+  "attachments": [
+   "larynx.cricoid_cartilage",
+   "larynx.thyroid_cartilage"
+  ]
+ },
+ "lig.vestibular": {
+  "attachments": [
+   "larynx.thyroid_cartilage",
+   "larynx.arytenoid_cartilage"
+  ]
+ },
+ "lig.vocal": {
+  "attachments": [
+   "larynx.thyroid_cartilage",
+   "larynx.arytenoid_cartilage"
+  ]
+ },
+ "lig.thyroepiglottic": {
+  "attachments": [
+   "larynx.epiglottis",
+   "larynx.thyroid_cartilage"
+  ]
+ },
+ "lig.hyoepiglottic": {
+  "attachments": [
+   "larynx.epiglottis",
+   "hyoid_bone"
+  ]
+ },
+ "lig.cricotracheal": {
+  "attachments": [
+   "larynx.cricoid_cartilage"
+  ]
  }
 }

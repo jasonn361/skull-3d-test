@@ -9,7 +9,20 @@ CV = [('lig.transverse_atlas', ['Transverse ligament of atlas (built)']), ('lig.
       ('lig.alar_l', ['Alar ligament (built).l']), ('lig.apical_dens', ['Apical ligament of dens (built)']),
       ('lig.tectorial', ['Tectorial membrane (built)']), ('lig.anterior_atlanto_occipital', ['Anterior atlanto-occipital membrane (built)']),
       ('lig.posterior_atlanto_occipital', ['Posterior atlanto-occipital membrane (built)'])]
-PARTS = _m.SPINE + CV
-BONES = ['models/vertebral_column/vertebral_column_{level}.glb', 'models/skull_{level}.glb', 'models/pelvis/pelvis_{level}.glb']
-BUDGET = {"full": 33000, "medium": 16500, "low": 6600}
+# larynx (tools/ligaments/larynx.py builds the ones Z-Anatomy lacks into the same blend). Two Z-Anatomy objects are
+# misnamed: its "Quadrangular membrane" lies between the thyroid cartilage and the hyoid (= thyrohyoid membrane) and
+# its "Cricopharyngeal ligament" runs from the cricoid arch to the vocal process and thyroid angle (= conus elasticus).
+LX = [('lig.thyrohyoid_membrane', ['Quadrangular membrane.r', 'Quadrangular membrane.l']),
+      ('lig.median_thyrohyoid', ['Median thyrohyoid ligament']),
+      ('lig.conus_elasticus', ['Cricopharyngeal ligament.r', 'Cricopharyngeal ligament.l']),
+      ('lig.median_cricothyroid', ['Median cricothyroid ligament']),
+      ('lig.thyroepiglottic', ['Thyro-epiglottic ligament (built)']), ('lig.hyoepiglottic', ['Hyo-epiglottic ligament (built)']),
+      ('lig.cricotracheal', ['Cricotracheal ligament (built)'])]
+for _k, _n in [('lateral_thyrohyoid', 'Lateral thyrohyoid ligament (built)'), ('quadrangular_membrane', 'Quadrangular membrane (built)'), ('vestibular', 'Vestibular ligament (built)'),
+               ('vocal', 'Vocal ligament (built)'),
+               ('cricothyroid_capsule', 'Cricothyroid joint capsule (built)'), ('cricoarytenoid_capsule', 'Crico-arytenoid joint capsule (built)')]:
+    LX += [(f'lig.{_k}_r', [_n + '.r']), (f'lig.{_k}_l', [_n + '.l'])]
+PARTS = _m.SPINE + CV + LX
+BONES = ['models/vertebral_column/vertebral_column_{level}.glb', 'models/skull_{level}.glb', 'models/pelvis/pelvis_{level}.glb', 'models/larynx_cartilages/cartilages_{level}.glb']
+BUDGET = {"full": 40000, "medium": 20000, "low": 8000}
 MIN = {"full": 160, "medium": 100, "low": 60}

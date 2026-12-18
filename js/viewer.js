@@ -78,7 +78,8 @@ const SOFT_SPREAD = 3;
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
 const FADE_ALPHA = 0.08;
 // a part's layer (the layer toggles): its own field, else teeth, else bone (as js/region_picker.js layerOf)
-const partLayer = ( d ) => d?.layer || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
+// cartilage parts (the larynx) are switched with the bones
+const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
 const fadeMats = new Map();
 function fadeMaterial( hex ) {
   if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
