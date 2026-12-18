@@ -73,6 +73,7 @@ const SEL_PULSE_PX = 1.5;
 // gaps between them).
 // the soft tissue layers: spread apart on their own, apart from the bones (Viewer._spreadKind)
 const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel' ] );
+const SOFT_SPREAD = 3;
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
 const FADE_ALPHA = 0.08;
@@ -1630,7 +1631,9 @@ export class Viewer {
   // selected one stands that many times as far off its home, on the same line; the selected part
   // stays where it is. Only the drawing (and what is measured from it) changes: the plan, its
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
-  _spreadK( id ) { return id === this.selected ? 1 : this.spreadScale || 1; }
+  // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
+  // bones, so the gaps did not show)
+  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
   setSpreadScale( k ) {
     k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
     if ( k === this.spreadScale ) return;
@@ -1970,7 +1973,10 @@ export class Viewer {
     const up = [ 0, 0, 0 ];
     up[ Math.max( 0, [ 'X', 'Y', 'Z' ].indexOf( this.manifest.up ) ) ] = 1;
     // (every region with a description has its parts go aside for the view, unless its rules say aside: 0)
-    const data = this._spreadData && { ...this._spreadData, rules: { aside: 1, ...this._spreadData.rules } };
+    // (person 2026-12-18: the muscles' spread must be as plain as the bones'. Every muscle touches its neighbours, so
+    // "what hangs together goes as one piece" moved the whole limb as one block: soft layers spread part by part)
+    const soft = many && SOFT_LAYERS.has( key );
+    const data = this._spreadData && { ...this._spreadData, rules: { aside: 1, ...this._spreadData.rules, ...( soft ? { seePieces: 0 } : {} ) } };
     const W = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up );
     this._spreadWorlds.set( key, W );
     return ( this._spreadWorld = W );
