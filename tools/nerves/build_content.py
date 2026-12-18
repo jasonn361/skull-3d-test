@@ -57,7 +57,7 @@ def cap(s):
 NATURAL = '#E2C044'   # nerves: the atlas yellow
 CODED = ['#E0B526', '#CFA21A', '#E8C64A', '#BF9415', '#F0D266', '#D8AE2E']
 report = read(f'models/{MID}/build_report.json')
-leg_man = read(f'models/{D.BONE_REGION}/manifest.json')
+leg_man = read(getattr(D, 'BONE_MANIFEST', f'models/{D.BONE_REGION}/manifest.json'))
 mus = {c['id']: c for f in D.MUSCLE_CARDS for c in read(f)['cards']}
 
 # ---------------------------------------------------------------- facts
@@ -129,6 +129,8 @@ for n, cid, *_ in D.COURSE:
     if cid in D.COURSE_FACTS:
         vi, en, src = D.COURSE_FACTS[cid]
         fact(f'f.{MID}.{n}.{cid}', f'nerve.{n}.{cid}', 'course', vi, en, src)
+for (n, bid), (vi, en, src) in getattr(D, 'BRANCH_FACTS', {}).items():
+    fact(f'f.{MID}.{n}.{bid}', f'nerve.{n}.{bid}', 'branch', vi, en, src)
 if getattr(D, 'TAILS', None):
     vi, en, src = D.WALL_FACT
     fact(f'f.{MID}.abdominal_wall', 'n_' + MID, 'course', vi, en, src)
@@ -154,7 +156,7 @@ manifest = {
 }
 write(f'models/{MID}/manifest.json', manifest)
 for fn, empty in (('landmarks.json', {'version': 1, 'section': MID, 'units': 'm', 'frame': 'manifest', 'landmarks': []}),
-                  ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read(f'models/{D.BONE_REGION}/landmark_regions.json')['palette'], 'marks': {}}),
+                  ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read(next(f for f in (f'models/{D.BONE_REGION}/landmark_regions.json', f'models/{D.BONE_REGION}/landmark_regions_full.json') if os.path.exists(os.path.join(ROOT, f))))['palette'], 'marks': {}}),
                   ('typical_area_patches.json', {'version': 1, 'section': MID, 'rings': 4, 'segs': 32, 'about': 'none (every nerve landmark is a painted stretch of the nerve)', 'marks': {}})):
     if not os.path.exists(os.path.join(ROOT, f'models/{MID}/{fn}')):
         write(f'models/{MID}/{fn}', empty, True)
@@ -181,8 +183,11 @@ write(C + 'cards.json', {'version': 1, 'cards': cards + keep})
 write(C + 'facts.json', {'version': 1, 'facts': facts})
 tips = {'version': 1, 'about': f'Memory tips for the {D.TREE_LABEL["en"].lower()}. A tip needs a real source; where none was found the sources searched are listed under "checked".',
         'parts': {}, 'checked': {}}
+real = D.tips() if hasattr(D, 'tips') else {}
 for c in cards:
-    if c['type'] == 'nerve':
+    if c['id'] in real:
+        tips['parts'][c['id']] = {'names': {'vi': c['names']['vi'], 'vi_alt': [], 'en': c['names']['en']}, 'no_rule_line': False, 'tips': real[c['id']]}
+    elif c['type'] == 'nerve':
         tips['checked'][c['id']] = D.TIPS_CHECKED
 write(C + 'tips.json', tips)
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):

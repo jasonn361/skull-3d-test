@@ -25,7 +25,7 @@ import importlib
 
 TAG = 'made by tools/nerves/landmarks.py'
 RID = (sys.argv[1:] or ['lower_limb_nerves'])[0]
-D = importlib.import_module('data_' + {'lower_limb_nerves': 'leg', 'upper_limb_nerves': 'arm', 'thorax_nerves': 'trunk'}[RID])
+D = importlib.import_module('data_' + {'lower_limb_nerves': 'leg', 'upper_limb_nerves': 'arm', 'thorax_nerves': 'trunk', 'head_nerves': 'head'}[RID])
 os.environ.setdefault('LAYER', 'nerve')
 os.environ.setdefault('REGION', RID.rsplit('_', 1)[0])
 sys.path.insert(0, os.path.join(HERE, '..', 'muscles'))
@@ -125,9 +125,11 @@ def main():
                      [F[f'f.{RID}.{name}.origin']] if f'f.{RID}.{name}.origin' in F else []))
         # branches
         for src, ls in pieces[1:]:
-            bid, bvi, ben = D.BRANCHES[src]
+            key = src if src in D.BRANCHES else (src[:-2] + '.r' if src.endswith('.l') else src[:-2] + '_r')   # (left side: the right's entry)
+            bid, bvi, ben = D.BRANCHES[key]
             depth = 'all' if any(k in bid for k in SMALL) else 'core'
-            jobs.append((f'{eid}.{bid}', (bvi, ben), depth, np.vstack([dense(l) for l in ls]), []))
+            bf = f'f.{RID}.{name}.{bid}'
+            jobs.append((f'{eid}.{bid}', (bvi, ben), depth, np.vstack([dense(l) for l in ls]), [F[bf]] if bf in F else []))
         # marks on single lines of one object (the five roots of the brachial plexus, top to bottom)
         for lp, obj, order, marks in getattr(D, 'LINE_MARKS', []):
             if lp != part:
@@ -142,8 +144,15 @@ def main():
         for n, cid, cvi, cen, marks, fids in D.COURSE:
             if n != name:
                 continue
-            target = np.mean([P[m.format(s=side)] for m in marks], axis=0)
-            best = min(main_d, key=lambda a: float(np.min(np.linalg.norm(a[:, :3] - target, axis=1))))
+            pts = []
+            for m in marks:
+                p_ = P[m.format(s=side)].copy()
+                if '{s}' not in m and abs(p_[0]) > 0.003 and (p_[0] > 0) != (side == 'l'):   # (an unsided mark on one side: mirror it)
+                    p_[0] = -p_[0]
+                pts.append(p_)
+            target = np.mean(pts, axis=0)
+            pool = own if getattr(D, 'COURSE_ANY_PIECE', False) else main_d
+            best = min(pool, key=lambda a: float(np.min(np.linalg.norm(a[:, :3] - target, axis=1))))
             i = int(np.argmin(np.linalg.norm(best[:, :3] - target, axis=1)))
             s = arc(best)
             Qc = best[np.abs(s - s[i]) <= 0.010]
@@ -187,6 +196,9 @@ def main():
     Cf['cards'] += list(cards.values())
     SL.write_landmarks(L, os.path.join(folder, 'landmarks.json'))
     SL.write(R, os.path.join(folder, 'landmark_regions.json'))
+    if getattr(D, 'BONE_REGION', '') == 'skull':   # (the skull keeps one regions file per level; its mix views read the members' the same way)
+        for lv in ('full', 'medium', 'low'):
+            SL.write(dict(R, level=lv), os.path.join(folder, f'landmark_regions_{lv}.json'))
     SL.write(Cf, f'content/{RID}/cards.json')
     man['landmarks']['count'] = len(L['landmarks'])
     SL.write_pretty(man, reg['manifest'])

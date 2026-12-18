@@ -27,3 +27,11 @@ upper_limb_nerves|thorax_nerves`, `soft_questions/build.py upper_limb_nerves|tho
 - trunk: data_trunk.py, trunk.py, trunk_build.py (intercostal I-XI matched to their ribs, subcostal built under
   rib XII). Both sides are real parts (`_r`/`_l`, one card; left landmarks `<card>@<part>`). Nerve -> rib rows
   (RELATIONS, "runs_on"); TAILS = the stretch in the abdominal wall (beyond 12 mm from the ribs).
+
+Head and neck (cranial nerves): REGION=head, `build_content.py head`, `landmarks.py head_nerves`
+(data_head.py, head.py, head_build.py). Member region head_nerves, layer of the skull. The trigeminal is its root + the
+ophthalmic, maxillary and mandibular nerves as parts; the facial nerve's five terminal branches are named by where they
+end; the vagus stops at the root of the neck (its thorax/abdomen course comes with the organs). Landmark regions are also
+written per level (landmark_regions_<level>.json), as the skull's mix views read them. Names follow the skull's
+checked nerve entities (content/skull/entities.json) where they exist. The three cranial nerve tips (hidden on the
+skull) are read from git 0af9e2d and live on the "các thần kinh sọ" group card.

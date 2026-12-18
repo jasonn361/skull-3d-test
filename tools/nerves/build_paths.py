@@ -236,6 +236,10 @@ elif REGION == 'upper_limb':
     sys.path.insert(0, HERE)
     import arm_build
     BUILT = arm_build.built(za, sys.modules[__name__], MUS)
+elif REGION == 'head':
+    sys.path.insert(0, HERE)
+    import head_build
+    BUILT = head_build.built(za, sys.modules[__name__])
 else:
     sys.path.insert(0, HERE)
     import trunk_build
