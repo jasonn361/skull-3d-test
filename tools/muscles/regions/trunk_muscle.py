@@ -3,8 +3,9 @@
 Split with the other muscle threads by textbook chapter: back muscles (TA Musculi dorsi, incl. trapezius,
 latissimus dorsi, rhomboids, levator scapulae, splenius, erector spinae, transversospinales; the suboccipital muscles go with the neck as TA98 groups them), thorax wall, abdomen, pelvic floor. The axilla walls (pectoralis major/minor, subclavius,
 serratus anterior) go with the arm (VTT teaches them in vùng nách); TA neck muscles go with head and neck.
-Z-Anatomy has no semispinalis capitis, subcostales, rectus sheath, cremaster or perineal muscles other than
-the external anal sphincter: not built (no source model)."""
+Z-Anatomy lacks semispinalis capitis (taken from BodyParts3D) and subcostales, rectus sheath, cremaster and the
+perineal muscles other than the external anal sphincter (built from sources): tools/trunk_muscles/supplement.py
+writes them into a copy of the blend (default /tmp/za/trunk_plus.blend), which run_all.sh then reads."""
 _R = [
     # back, superficial (spinohumeral / spinoscapular)
     ('trapezius', ['Descending part of trapezius muscle', 'Transverse part of trapezius muscle', 'Ascending part of trapezius muscle']),
@@ -21,7 +22,7 @@ _R = [
     ('iliocostalis', ['Iliocostalis lumborum muscle', 'Iliocostalis thoracis muscle', 'Iliocostalis colli muscle']),
     ('longissimus', ['Longissimus thoracis muscle', 'Longissimus colli muscle', 'Longissimus capitis muscle']),
     ('spinalis', ['Spinalis thoracis muscle', 'Spinalis colli muscle', 'Spinalis capitis muscle']),
-    ('semispinalis', ['Semispinalis thoracis muscle', 'Semispinalis colli muscle']),
+    ('semispinalis', ['Semispinalis thoracis muscle', 'Semispinalis colli muscle', 'Semispinalis capitis muscle']),
     ('multifidus', ['Multifidus lumborum muscle', 'Multifidus thoracis muscle', 'Multifidus colli muscle']),
     ('rotatores', ['Rotatores']),
     ('interspinales', ['Interspinales lumborum muscles', 'Interspinales thoracis muscles', 'Interspinales colli muscles']),

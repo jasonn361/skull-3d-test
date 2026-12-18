@@ -575,22 +575,22 @@
    "text": {
     "core": [
      {
-      "vi": "Nguyên ủy: mỏm ngang các đốt sống ngực.",
-      "en": "Origin: transverse processes of the thoracic vertebrae.",
+      "vi": "Nguyên ủy: mỏm ngang các đốt sống cổ dưới và ngực (C4 đến T10).",
+      "en": "Origin: transverse processes of the lower cervical and the thoracic vertebrae (C4 to T10).",
       "facts_in_text": [
        "f.semispinalis.origin"
       ]
      },
      {
-      "vi": "Bám tận: mỏm gai các đốt sống ngực trên và cổ, cao hơn nguyên ủy 4 đến 6 đốt.",
-      "en": "Insertion: spinous processes of the upper thoracic and cervical vertebrae, 4 to 6 levels above the origin.",
+      "vi": "Bám tận: mỏm gai các đốt sống cổ và ngực trên (cao hơn nguyên ủy 4 đến 6 đốt); phần đầu bám vào xương chẩm.",
+      "en": "Insertion: spinous processes of the cervical and upper thoracic vertebrae (4 to 6 levels above the origin); the head part attaches to the occipital bone.",
       "facts_in_text": [
        "f.semispinalis.insertion"
       ]
      },
      {
-      "vi": "Duỗi cột sống; một bên co thì xoay sang bên đối diện.",
-      "en": "Extends the vertebral column; one side turns it to the opposite side.",
+      "vi": "Duỗi đầu và cột sống; một bên co thì xoay sang bên đối diện.",
+      "en": "Extends the head and vertebral column; one side turns them to the opposite side.",
       "facts_in_text": [
        "f.semispinalis.action"
       ]

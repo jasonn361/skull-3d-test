@@ -135,7 +135,7 @@ SUBPARTS = {
     'iliocostalis': [('lumborum', 'phần thắt lưng', 'iliocostalis lumborum'), ('thoracis', 'phần ngực', 'iliocostalis thoracis'), ('cervicis', 'phần cổ', 'iliocostalis cervicis')],
     'longissimus': [('thoracis', 'phần ngực', 'longissimus thoracis'), ('cervicis', 'phần cổ', 'longissimus cervicis'), ('capitis', 'phần đầu', 'longissimus capitis')],
     'spinalis': [('thoracis', 'phần ngực', 'spinalis thoracis'), ('cervicis', 'phần cổ', 'spinalis cervicis'), ('capitis', 'phần đầu', 'spinalis capitis')],
-    'semispinalis': [('thoracis', 'phần ngực', 'semispinalis thoracis'), ('cervicis', 'phần cổ', 'semispinalis cervicis')],
+    'semispinalis': [('thoracis', 'phần ngực', 'semispinalis thoracis'), ('cervicis', 'phần cổ', 'semispinalis cervicis'), ('capitis', 'phần đầu', 'semispinalis capitis')],
     'multifidus': [('lumborum', 'phần thắt lưng', 'lumbar part'), ('thoracis', 'phần ngực', 'thoracic part'), ('cervicis', 'phần cổ', 'cervical part')],
     'interspinales': [('lumborum', 'phần thắt lưng', 'lumbar part'), ('thoracis', 'phần ngực', 'thoracic part'), ('cervicis', 'phần cổ', 'cervical part')],
     'levatores_costarum': [('breves', 'các cơ nâng sườn ngắn', 'levatores costarum breves'), ('longi', 'các cơ nâng sườn dài', 'levatores costarum longi')],
@@ -234,9 +234,9 @@ F = {
         ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-spinalis']),
     ],
     'semispinalis': [
-        ('origin', ['vertebra_t6.transverse_process', 'vertebra_t10.transverse_process'], 'Nguyên ủy: mỏm ngang các đốt sống ngực.', 'Origin: transverse processes of the thoracic vertebrae.', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
-        ('insertion', ['axis.spinous_process', 'vertebra_t4.spinous_process'], 'Bám tận: mỏm gai các đốt sống ngực trên và cổ, cao hơn nguyên ủy 4 đến 6 đốt.', 'Insertion: spinous processes of the upper thoracic and cervical vertebrae, 4 to 6 levels above the origin.', [S_TMA3, 'physiopedia-semispinalis']),
-        ('action', [], 'Duỗi cột sống; một bên co thì xoay sang bên đối diện.', 'Extends the vertebral column; one side turns it to the opposite side.', [S_TMA3, 'physiopedia-semispinalis']),
+        ('origin', ['vertebra_c4.transverse_process', 'vertebra_c7.transverse_process', 'vertebra_t6.transverse_process', 'vertebra_t10.transverse_process'], 'Nguyên ủy: mỏm ngang các đốt sống cổ dưới và ngực (C4 đến T10).', 'Origin: transverse processes of the lower cervical and the thoracic vertebrae (C4 to T10).', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
+        ('insertion', ['axis.spinous_process', 'vertebra_t4.spinous_process', 'occipital_bone'], 'Bám tận: mỏm gai các đốt sống cổ và ngực trên (cao hơn nguyên ủy 4 đến 6 đốt); phần đầu bám vào xương chẩm.', 'Insertion: spinous processes of the cervical and upper thoracic vertebrae (4 to 6 levels above the origin); the head part attaches to the occipital bone.', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
+        ('action', [], 'Duỗi đầu và cột sống; một bên co thì xoay sang bên đối diện.', 'Extends the head and vertebral column; one side turns them to the opposite side.', [S_TMA3, 'physiopedia-semispinalis']),
         ('nerve', [], 'Nhánh sau các thần kinh sống.', 'Posterior rami of the spinal nerves.', [S_TMA3, 'wp-semispinalis', 'physiopedia-semispinalis']),
     ],
     'multifidus': [

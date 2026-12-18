@@ -18,17 +18,17 @@
  "levels": {
   "low": {
    "file": "models/trunk_muscles/muscles_low.glb",
-   "triangles": 20994,
-   "vertices": 10355,
-   "bytes": 833464,
+   "triangles": 21138,
+   "vertices": 10363,
+   "bytes": 834824,
    "bbox": {
     "min": [
-     -0.18377,
+     -0.184224,
      0.800135,
      -0.13236
     ],
     "max": [
-     0.18377,
+     0.184224,
      1.573791,
      0.125506
     ]
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/trunk_muscles/muscles_medium.glb",
-   "triangles": 51942,
-   "vertices": 25829,
-   "bytes": 1948120,
+   "triangles": 51938,
+   "vertices": 25763,
+   "bytes": 1944136,
    "bbox": {
     "min": [
      -0.184099,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/trunk_muscles/muscles_full.glb",
-   "triangles": 109938,
-   "vertices": 54827,
-   "bytes": 4036352,
+   "triangles": 109940,
+   "vertices": 54764,
+   "bytes": 4032588,
    "bbox": {
     "min": [
      -0.184747,
@@ -80,19 +80,19 @@
     "Ascending part of trapezius muscle.r"
    ],
    "triangles": {
-    "low": 376,
-    "medium": 1198,
-    "full": 2730
+    "low": 356,
+    "medium": 1184,
+    "full": 2704
    },
    "vertices": {
-    "low": 182,
-    "medium": 593,
-    "full": 1359
+    "low": 172,
+    "medium": 586,
+    "full": 1346
    },
    "bbox": {
     "min": [
      -0.167036,
-     1.119898,
+     1.120131,
      -0.130075
     ],
     "max": [
@@ -103,7 +103,7 @@
    },
    "center": [
     -0.081133,
-    1.347142,
+    1.347259,
     -0.064819
    ]
   },
@@ -113,14 +113,14 @@
     "Latissimus dorsi muscle.r"
    ],
    "triangles": {
-    "low": 478,
-    "medium": 1524,
-    "full": 3470
+    "low": 454,
+    "medium": 1506,
+    "full": 3440
    },
    "vertices": {
-    "low": 245,
-    "medium": 768,
-    "full": 1741
+    "low": 233,
+    "medium": 759,
+    "full": 1726
    },
    "bbox": {
     "min": [
@@ -146,14 +146,14 @@
     "Rhomboid major muscle.r"
    ],
    "triangles": {
-    "low": 118,
-    "medium": 378,
-    "full": 864
+    "low": 112,
+    "medium": 374,
+    "full": 856
    },
    "vertices": {
-    "low": 61,
-    "medium": 191,
-    "full": 434
+    "low": 58,
+    "medium": 189,
+    "full": 430
    },
    "bbox": {
     "min": [
@@ -180,13 +180,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 186,
-    "full": 422
+    "medium": 184,
+    "full": 418
    },
    "vertices": {
     "low": 50,
-    "medium": 93,
-    "full": 211
+    "medium": 92,
+    "full": 209
    },
    "bbox": {
     "min": [
@@ -213,13 +213,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 282,
-    "full": 644
+    "medium": 278,
+    "full": 638
    },
    "vertices": {
     "low": 52,
-    "medium": 143,
-    "full": 324
+    "medium": 141,
+    "full": 321
    },
    "bbox": {
     "min": [
@@ -245,14 +245,14 @@
     "Serratus posterior superior muscle.r"
    ],
    "triangles": {
-    "low": 130,
-    "medium": 414,
-    "full": 942
+    "low": 122,
+    "medium": 408,
+    "full": 934
    },
    "vertices": {
-    "low": 65,
-    "medium": 207,
-    "full": 471
+    "low": 61,
+    "medium": 204,
+    "full": 467
    },
    "bbox": {
     "min": [
@@ -278,14 +278,14 @@
     "Serratus posterior inferior muscle.r"
    ],
    "triangles": {
-    "low": 172,
-    "medium": 548,
-    "full": 1248
+    "low": 162,
+    "medium": 542,
+    "full": 1236
    },
    "vertices": {
-    "low": 78,
-    "medium": 266,
-    "full": 616
+    "low": 73,
+    "medium": 263,
+    "full": 610
    },
    "bbox": {
     "min": [
@@ -311,14 +311,14 @@
     "Splenius capitis muscle.r"
    ],
    "triangles": {
-    "low": 122,
-    "medium": 390,
-    "full": 888
+    "low": 116,
+    "medium": 386,
+    "full": 880
    },
    "vertices": {
-    "low": 59,
-    "medium": 193,
-    "full": 442
+    "low": 56,
+    "medium": 191,
+    "full": 438
    },
    "bbox": {
     "min": [
@@ -345,13 +345,13 @@
    ],
    "triangles": {
     "low": 134,
-    "medium": 354,
-    "full": 808
+    "medium": 350,
+    "full": 800
    },
    "vertices": {
     "low": 67,
-    "medium": 177,
-    "full": 404
+    "medium": 175,
+    "full": 400
    },
    "bbox": {
     "min": [
@@ -379,14 +379,14 @@
     "Iliocostalis colli muscle.r"
    ],
    "triangles": {
-    "low": 256,
-    "medium": 816,
-    "full": 1856
+    "low": 242,
+    "medium": 804,
+    "full": 1840
    },
    "vertices": {
-    "low": 132,
-    "medium": 412,
-    "full": 932
+    "low": 125,
+    "medium": 406,
+    "full": 924
    },
    "bbox": {
     "min": [
@@ -414,14 +414,14 @@
     "Longissimus capitis muscle.r"
    ],
    "triangles": {
-    "low": 266,
-    "medium": 852,
-    "full": 1940
+    "low": 254,
+    "medium": 842,
+    "full": 1924
    },
    "vertices": {
-    "low": 125,
-    "medium": 418,
-    "full": 962
+    "low": 119,
+    "medium": 413,
+    "full": 954
    },
    "bbox": {
     "min": [
@@ -450,13 +450,13 @@
    ],
    "triangles": {
     "low": 204,
-    "medium": 446,
-    "full": 1016
+    "medium": 442,
+    "full": 1008
    },
    "vertices": {
     "low": 99,
-    "medium": 220,
-    "full": 505
+    "medium": 218,
+    "full": 501
    },
    "bbox": {
     "min": [
@@ -480,34 +480,35 @@
    "id": "muscle.semispinalis_r",
    "source_objects": [
     "Semispinalis thoracis muscle.r",
-    "Semispinalis colli muscle.r"
+    "Semispinalis colli muscle.r",
+    "Semispinalis capitis muscle.r"
    ],
    "triangles": {
-    "low": 170,
-    "medium": 486,
-    "full": 1110
+    "low": 552,
+    "medium": 746,
+    "full": 1520
    },
    "vertices": {
-    "low": 74,
-    "medium": 232,
-    "full": 544
+    "low": 221,
+    "medium": 318,
+    "full": 705
    },
    "bbox": {
     "min": [
-     -0.034136,
-     1.149633,
-     -0.099035
+     -0.045691,
+     1.149645,
+     -0.099299
     ],
     "max": [
      0.001214,
-     1.502977,
-     -0.031345
+     1.573667,
+     -0.025328
     ]
    },
    "center": [
-    -0.016461,
-    1.326305,
-    -0.06519
+    -0.022239,
+    1.361656,
+    -0.062314
    ]
   },
   {
@@ -551,19 +552,19 @@
     "Rotatores.r"
    ],
    "triangles": {
-    "low": 198,
-    "medium": 630,
-    "full": 1436
+    "low": 186,
+    "medium": 622,
+    "full": 1422
    },
    "vertices": {
-    "low": 94,
-    "medium": 310,
-    "full": 713
+    "low": 88,
+    "medium": 306,
+    "full": 706
    },
    "bbox": {
     "min": [
      -0.038577,
-     0.885102,
+     0.885176,
      -0.095125
     ],
     "max": [
@@ -574,7 +575,7 @@
    },
    "center": [
     -0.019525,
-    1.20256,
+    1.202597,
     -0.062172
    ]
   },
@@ -688,13 +689,13 @@
    ],
    "triangles": {
     "low": 586,
-    "medium": 1308,
-    "full": 2980
+    "medium": 1294,
+    "full": 2952
    },
    "vertices": {
     "low": 251,
-    "medium": 612,
-    "full": 1448
+    "medium": 605,
+    "full": 1434
    },
    "bbox": {
     "min": [
@@ -721,13 +722,13 @@
    ],
    "triangles": {
     "low": 718,
-    "medium": 1202,
-    "full": 2736
+    "medium": 1188,
+    "full": 2710
    },
    "vertices": {
     "low": 316,
-    "medium": 558,
-    "full": 1325
+    "medium": 551,
+    "full": 1312
    },
    "bbox": {
     "min": [
@@ -754,13 +755,13 @@
    ],
    "triangles": {
     "low": 514,
-    "medium": 1154,
-    "full": 2628
+    "medium": 1140,
+    "full": 2604
    },
    "vertices": {
     "low": 221,
-    "medium": 541,
-    "full": 1278
+    "medium": 534,
+    "full": 1266
    },
    "bbox": {
     "min": [
@@ -787,13 +788,13 @@
    ],
    "triangles": {
     "low": 122,
-    "medium": 326,
-    "full": 744
+    "medium": 322,
+    "full": 738
    },
    "vertices": {
     "low": 46,
-    "medium": 148,
-    "full": 357
+    "medium": 146,
+    "full": 354
    },
    "bbox": {
     "min": [
@@ -819,14 +820,14 @@
     "Rectus abdominis muscle.r"
    ],
    "triangles": {
-    "low": 282,
-    "medium": 900,
-    "full": 2048
+    "low": 268,
+    "medium": 890,
+    "full": 2030
    },
    "vertices": {
-    "low": 143,
-    "medium": 452,
-    "full": 1026
+    "low": 136,
+    "medium": 447,
+    "full": 1017
    },
    "bbox": {
     "min": [
@@ -854,12 +855,12 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 352
+    "full": 348
    },
    "vertices": {
     "low": 48,
     "medium": 88,
-    "full": 174
+    "full": 172
    },
    "bbox": {
     "min": [
@@ -885,14 +886,14 @@
     "External abdominal oblique muscle.r"
    ],
    "triangles": {
-    "low": 500,
-    "medium": 1596,
-    "full": 3634
+    "low": 474,
+    "medium": 1578,
+    "full": 3600
    },
    "vertices": {
-    "low": 250,
-    "medium": 798,
-    "full": 1817
+    "low": 237,
+    "medium": 789,
+    "full": 1800
    },
    "bbox": {
     "min": [
@@ -920,16 +921,16 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 362
+    "full": 358
    },
    "vertices": {
     "low": 52,
     "medium": 92,
-    "full": 183
+    "full": 181
    },
    "bbox": {
     "min": [
-     -0.123825,
+     -0.123828,
      0.839713,
      0.047639
     ],
@@ -940,7 +941,7 @@
     ]
    },
    "center": [
-    -0.071591,
+    -0.071593,
     0.896219,
     0.052246
    ]
@@ -951,14 +952,14 @@
     "Internal abdominal oblique muscle.r"
    ],
    "triangles": {
-    "low": 442,
-    "medium": 1410,
-    "full": 3208
+    "low": 418,
+    "medium": 1392,
+    "full": 3178
    },
    "vertices": {
-    "low": 196,
-    "medium": 680,
-    "full": 1579
+    "low": 184,
+    "medium": 671,
+    "full": 1564
    },
    "bbox": {
     "min": [
@@ -984,14 +985,14 @@
     "Transversus abdominis muscle.r"
    ],
    "triangles": {
-    "low": 484,
-    "medium": 1546,
-    "full": 3518
+    "low": 460,
+    "medium": 1528,
+    "full": 3486
    },
    "vertices": {
-    "low": 242,
-    "medium": 773,
-    "full": 1759
+    "low": 230,
+    "medium": 764,
+    "full": 1743
    },
    "bbox": {
     "min": [
@@ -1017,14 +1018,14 @@
     "Quadratus lumborum muscle.r"
    ],
    "triangles": {
-    "low": 136,
-    "medium": 436,
-    "full": 992
+    "low": 130,
+    "medium": 430,
+    "full": 984
    },
    "vertices": {
-    "low": 68,
-    "medium": 218,
-    "full": 496
+    "low": 65,
+    "medium": 215,
+    "full": 492
    },
    "bbox": {
     "min": [
@@ -1054,13 +1055,13 @@
    ],
    "triangles": {
     "low": 204,
-    "medium": 440,
-    "full": 1000
+    "medium": 434,
+    "full": 992
    },
    "vertices": {
     "low": 94,
-    "medium": 212,
-    "full": 492
+    "medium": 209,
+    "full": 488
    },
    "bbox": {
     "min": [
@@ -1121,19 +1122,19 @@
     "Ascending part of trapezius muscle.l"
    ],
    "triangles": {
-    "low": 376,
-    "medium": 1198,
-    "full": 2730
+    "low": 356,
+    "medium": 1184,
+    "full": 2704
    },
    "vertices": {
-    "low": 182,
-    "medium": 593,
-    "full": 1359
+    "low": 172,
+    "medium": 586,
+    "full": 1346
    },
    "bbox": {
     "min": [
      -0.004769,
-     1.119898,
+     1.120131,
      -0.130075
     ],
     "max": [
@@ -1144,7 +1145,7 @@
    },
    "center": [
     0.081133,
-    1.347142,
+    1.347259,
     -0.064819
    ]
   },
@@ -1154,14 +1155,14 @@
     "Latissimus dorsi muscle.l"
    ],
    "triangles": {
-    "low": 478,
-    "medium": 1524,
-    "full": 3470
+    "low": 454,
+    "medium": 1506,
+    "full": 3440
    },
    "vertices": {
-    "low": 245,
-    "medium": 768,
-    "full": 1741
+    "low": 233,
+    "medium": 759,
+    "full": 1726
    },
    "bbox": {
     "min": [
@@ -1187,14 +1188,14 @@
     "Rhomboid major muscle.l"
    ],
    "triangles": {
-    "low": 118,
-    "medium": 378,
-    "full": 864
+    "low": 112,
+    "medium": 374,
+    "full": 856
    },
    "vertices": {
-    "low": 61,
-    "medium": 191,
-    "full": 434
+    "low": 58,
+    "medium": 189,
+    "full": 430
    },
    "bbox": {
     "min": [
@@ -1221,13 +1222,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 186,
-    "full": 422
+    "medium": 184,
+    "full": 418
    },
    "vertices": {
     "low": 50,
-    "medium": 93,
-    "full": 211
+    "medium": 92,
+    "full": 209
    },
    "bbox": {
     "min": [
@@ -1254,13 +1255,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 282,
-    "full": 644
+    "medium": 278,
+    "full": 638
    },
    "vertices": {
     "low": 52,
-    "medium": 143,
-    "full": 324
+    "medium": 141,
+    "full": 321
    },
    "bbox": {
     "min": [
@@ -1286,14 +1287,14 @@
     "Serratus posterior superior muscle.l"
    ],
    "triangles": {
-    "low": 130,
-    "medium": 414,
-    "full": 942
+    "low": 122,
+    "medium": 408,
+    "full": 934
    },
    "vertices": {
-    "low": 65,
-    "medium": 207,
-    "full": 471
+    "low": 61,
+    "medium": 204,
+    "full": 467
    },
    "bbox": {
     "min": [
@@ -1319,14 +1320,14 @@
     "Serratus posterior inferior muscle.l"
    ],
    "triangles": {
-    "low": 172,
-    "medium": 548,
-    "full": 1248
+    "low": 162,
+    "medium": 542,
+    "full": 1236
    },
    "vertices": {
-    "low": 78,
-    "medium": 266,
-    "full": 616
+    "low": 73,
+    "medium": 263,
+    "full": 610
    },
    "bbox": {
     "min": [
@@ -1352,14 +1353,14 @@
     "Splenius capitis muscle.l"
    ],
    "triangles": {
-    "low": 122,
-    "medium": 390,
-    "full": 888
+    "low": 116,
+    "medium": 386,
+    "full": 880
    },
    "vertices": {
-    "low": 59,
-    "medium": 193,
-    "full": 442
+    "low": 56,
+    "medium": 191,
+    "full": 438
    },
    "bbox": {
     "min": [
@@ -1386,13 +1387,13 @@
    ],
    "triangles": {
     "low": 134,
-    "medium": 354,
-    "full": 808
+    "medium": 350,
+    "full": 800
    },
    "vertices": {
     "low": 67,
-    "medium": 177,
-    "full": 404
+    "medium": 175,
+    "full": 400
    },
    "bbox": {
     "min": [
@@ -1420,14 +1421,14 @@
     "Iliocostalis colli muscle"
    ],
    "triangles": {
-    "low": 256,
-    "medium": 816,
-    "full": 1856
+    "low": 242,
+    "medium": 804,
+    "full": 1840
    },
    "vertices": {
-    "low": 132,
-    "medium": 412,
-    "full": 932
+    "low": 125,
+    "medium": 406,
+    "full": 924
    },
    "bbox": {
     "min": [
@@ -1455,14 +1456,14 @@
     "Longissimus capitis muscle.l"
    ],
    "triangles": {
-    "low": 266,
-    "medium": 852,
-    "full": 1940
+    "low": 254,
+    "medium": 842,
+    "full": 1924
    },
    "vertices": {
-    "low": 125,
-    "medium": 418,
-    "full": 962
+    "low": 119,
+    "medium": 413,
+    "full": 954
    },
    "bbox": {
     "min": [
@@ -1491,13 +1492,13 @@
    ],
    "triangles": {
     "low": 204,
-    "medium": 446,
-    "full": 1016
+    "medium": 442,
+    "full": 1008
    },
    "vertices": {
     "low": 99,
-    "medium": 220,
-    "full": 505
+    "medium": 218,
+    "full": 501
    },
    "bbox": {
     "min": [
@@ -1521,34 +1522,35 @@
    "id": "muscle.semispinalis_l",
    "source_objects": [
     "Semispinalis thoracis muscle.l",
-    "Semispinalis colli muscle.l"
+    "Semispinalis colli muscle.l",
+    "Semispinalis capitis muscle.l"
    ],
    "triangles": {
-    "low": 170,
-    "medium": 486,
-    "full": 1110
+    "low": 382,
+    "medium": 684,
+    "full": 1518
    },
    "vertices": {
-    "low": 74,
-    "medium": 232,
-    "full": 544
+    "low": 160,
+    "medium": 311,
+    "full": 728
    },
    "bbox": {
     "min": [
      -0.001214,
-     1.149633,
-     -0.099035
+     1.149645,
+     -0.099299
     ],
     "max": [
-     0.034136,
-     1.502977,
-     -0.031345
+     0.045861,
+     1.57363,
+     -0.020515
     ]
    },
    "center": [
-    0.016461,
-    1.326305,
-    -0.06519
+    0.022323,
+    1.361637,
+    -0.059907
    ]
   },
   {
@@ -1592,19 +1594,19 @@
     "Rotatores.l"
    ],
    "triangles": {
-    "low": 198,
-    "medium": 630,
-    "full": 1436
+    "low": 186,
+    "medium": 622,
+    "full": 1422
    },
    "vertices": {
-    "low": 94,
-    "medium": 310,
-    "full": 713
+    "low": 88,
+    "medium": 306,
+    "full": 706
    },
    "bbox": {
     "min": [
      0.000473,
-     0.885102,
+     0.885176,
      -0.095125
     ],
     "max": [
@@ -1615,7 +1617,7 @@
    },
    "center": [
     0.019525,
-    1.20256,
+    1.202597,
     -0.062172
    ]
   },
@@ -1729,13 +1731,13 @@
    ],
    "triangles": {
     "low": 586,
-    "medium": 1308,
-    "full": 2980
+    "medium": 1294,
+    "full": 2952
    },
    "vertices": {
     "low": 251,
-    "medium": 612,
-    "full": 1448
+    "medium": 605,
+    "full": 1434
    },
    "bbox": {
     "min": [
@@ -1762,13 +1764,13 @@
    ],
    "triangles": {
     "low": 706,
-    "medium": 1202,
-    "full": 2736
+    "medium": 1188,
+    "full": 2710
    },
    "vertices": {
     "low": 310,
-    "medium": 558,
-    "full": 1325
+    "medium": 551,
+    "full": 1312
    },
    "bbox": {
     "min": [
@@ -1795,13 +1797,13 @@
    ],
    "triangles": {
     "low": 514,
-    "medium": 1154,
-    "full": 2628
+    "medium": 1140,
+    "full": 2604
    },
    "vertices": {
     "low": 221,
-    "medium": 541,
-    "full": 1278
+    "medium": 534,
+    "full": 1266
    },
    "bbox": {
     "min": [
@@ -1828,13 +1830,13 @@
    ],
    "triangles": {
     "low": 122,
-    "medium": 326,
-    "full": 744
+    "medium": 322,
+    "full": 738
    },
    "vertices": {
     "low": 46,
-    "medium": 148,
-    "full": 357
+    "medium": 146,
+    "full": 354
    },
    "bbox": {
     "min": [
@@ -1860,14 +1862,14 @@
     "Rectus abdominis muscle.l"
    ],
    "triangles": {
-    "low": 282,
-    "medium": 900,
-    "full": 2048
+    "low": 268,
+    "medium": 890,
+    "full": 2030
    },
    "vertices": {
-    "low": 143,
-    "medium": 452,
-    "full": 1026
+    "low": 136,
+    "medium": 447,
+    "full": 1017
    },
    "bbox": {
     "min": [
@@ -1895,12 +1897,12 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 352
+    "full": 348
    },
    "vertices": {
     "low": 48,
     "medium": 88,
-    "full": 174
+    "full": 172
    },
    "bbox": {
     "min": [
@@ -1926,14 +1928,14 @@
     "External abdominal oblique muscle.l"
    ],
    "triangles": {
-    "low": 500,
-    "medium": 1596,
-    "full": 3634
+    "low": 474,
+    "medium": 1578,
+    "full": 3600
    },
    "vertices": {
-    "low": 250,
-    "medium": 798,
-    "full": 1817
+    "low": 237,
+    "medium": 789,
+    "full": 1800
    },
    "bbox": {
     "min": [
@@ -1961,12 +1963,12 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 362
+    "full": 358
    },
    "vertices": {
     "low": 52,
     "medium": 92,
-    "full": 183
+    "full": 181
    },
    "bbox": {
     "min": [
@@ -1975,13 +1977,13 @@
      0.047639
     ],
     "max": [
-     0.123825,
+     0.123828,
      0.952726,
      0.056852
     ]
    },
    "center": [
-    0.071591,
+    0.071593,
     0.896219,
     0.052246
    ]
@@ -1992,14 +1994,14 @@
     "Internal abdominal oblique muscle.l"
    ],
    "triangles": {
-    "low": 442,
-    "medium": 1410,
-    "full": 3208
+    "low": 418,
+    "medium": 1392,
+    "full": 3178
    },
    "vertices": {
-    "low": 196,
-    "medium": 680,
-    "full": 1579
+    "low": 184,
+    "medium": 671,
+    "full": 1564
    },
    "bbox": {
     "min": [
@@ -2025,14 +2027,14 @@
     "Transversus abdominis muscle.l"
    ],
    "triangles": {
-    "low": 484,
-    "medium": 1546,
-    "full": 3518
+    "low": 460,
+    "medium": 1528,
+    "full": 3486
    },
    "vertices": {
-    "low": 242,
-    "medium": 773,
-    "full": 1759
+    "low": 230,
+    "medium": 764,
+    "full": 1743
    },
    "bbox": {
     "min": [
@@ -2058,14 +2060,14 @@
     "Quadratus lumborum muscle.l"
    ],
    "triangles": {
-    "low": 136,
-    "medium": 436,
-    "full": 992
+    "low": 130,
+    "medium": 430,
+    "full": 984
    },
    "vertices": {
-    "low": 68,
-    "medium": 218,
-    "full": 496
+    "low": 65,
+    "medium": 215,
+    "full": 492
    },
    "bbox": {
     "min": [
@@ -2095,13 +2097,13 @@
    ],
    "triangles": {
     "low": 204,
-    "medium": 440,
-    "full": 1000
+    "medium": 434,
+    "full": 992
    },
    "vertices": {
     "low": 94,
-    "medium": 212,
-    "full": 492
+    "medium": 209,
+    "full": 488
    },
    "bbox": {
     "min": [
@@ -2160,14 +2162,14 @@
     "Diaphragm"
    ],
    "triangles": {
-    "low": 666,
-    "medium": 2130,
-    "full": 4848
+    "low": 634,
+    "medium": 2104,
+    "full": 4804
    },
    "vertices": {
-    "low": 331,
-    "medium": 1063,
-    "full": 2422
+    "low": 315,
+    "medium": 1050,
+    "full": 2400
    },
    "bbox": {
     "min": [
@@ -2193,12 +2195,12 @@
     "Linea alba"
    ],
    "triangles": {
-    "low": 146,
+    "low": 140,
     "medium": 338,
     "full": 338
    },
    "vertices": {
-    "low": 75,
+    "low": 72,
     "medium": 171,
     "full": 171
    },

@@ -624,6 +624,16 @@
    "vi_status": "checked"
   },
   {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "occipital_bone.external_occipital_protuberance",
    "layer": "bone",
    "external": true,

@@ -91,6 +91,12 @@
    "en": "semispinalis cervicis",
    "vi": "phần cổ",
    "source_object": "Semispinalis colli muscle.r"
+  },
+  {
+   "id": "muscle.semispinalis.capitis",
+   "en": "semispinalis capitis",
+   "vi": "phần đầu",
+   "source_object": "Semispinalis capitis muscle.r"
   }
  ],
  "muscle.multifidus_r": [
@@ -265,6 +271,12 @@
    "en": "semispinalis cervicis",
    "vi": "phần cổ",
    "source_object": "Semispinalis colli muscle.l"
+  },
+  {
+   "id": "muscle.semispinalis.capitis",
+   "en": "semispinalis capitis",
+   "vi": "phần đầu",
+   "source_object": "Semispinalis capitis muscle.l"
   }
  ],
  "muscle.multifidus_l": [

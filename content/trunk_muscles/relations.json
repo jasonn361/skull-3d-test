@@ -396,6 +396,22 @@
    "fact": "f.spinalis.insertion"
   },
   {
+   "id": "r.muscle.semispinalis.origin.vertebra_c4.transverse_process",
+   "type": "origin",
+   "a": "muscle.semispinalis",
+   "b": "vertebra_c4.transverse_process",
+   "depth": "core",
+   "fact": "f.semispinalis.origin"
+  },
+  {
+   "id": "r.muscle.semispinalis.origin.vertebra_c7.transverse_process",
+   "type": "origin",
+   "a": "muscle.semispinalis",
+   "b": "vertebra_c7.transverse_process",
+   "depth": "core",
+   "fact": "f.semispinalis.origin"
+  },
+  {
    "id": "r.muscle.semispinalis.origin.vertebra_t8.transverse_process",
    "type": "origin",
    "a": "muscle.semispinalis",
@@ -416,6 +432,14 @@
    "type": "insertion",
    "a": "muscle.semispinalis",
    "b": "vertebra_t8.spinous_process",
+   "depth": "core",
+   "fact": "f.semispinalis.insertion"
+  },
+  {
+   "id": "r.muscle.semispinalis.insertion.occipital_bone",
+   "type": "insertion",
+   "a": "muscle.semispinalis",
+   "b": "occipital_bone",
    "depth": "core",
    "fact": "f.semispinalis.insertion"
   },
