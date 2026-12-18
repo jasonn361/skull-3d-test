@@ -14,12 +14,7 @@
    "muscle.thyro_arytenoid_l",
    "muscle.oblique_arytenoid_r",
    "muscle.oblique_arytenoid_l",
-   "muscle.transverse_arytenoid",
-   "larynx.thyroid_cartilage",
-   "larynx.cricoid_cartilage",
-   "larynx.arytenoid_cartilage_r",
-   "larynx.arytenoid_cartilage_l",
-   "larynx.epiglottis"
+   "muscle.transverse_arytenoid"
   ]
  ],
  "rules": {}

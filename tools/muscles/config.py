@@ -1,6 +1,6 @@
 """Which layer and region the tools/muscles steps build (2026-12-18: shared by every soft-tissue layer).
 
-  LAYER=muscle|ligament|nerve|vessel|organ   (default muscle)
+  LAYER=muscle|ligament|nerve|vessel|organ|cartilage   (default muscle)
   REGION=lower_limb|upper_limb|trunk|head_neck|...   (default lower_limb)
 
 The part list comes from:
@@ -22,12 +22,13 @@ import importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAYER = os.environ.get('LAYER') or 'muscle'
 REGION = os.environ.get('REGION') or 'lower_limb'
-PLURAL = {'muscle': 'muscles', 'ligament': 'ligaments', 'nerve': 'nerves', 'vessel': 'vessels', 'organ': 'organs'}[LAYER]
+PLURAL = {'muscle': 'muscles', 'ligament': 'ligaments', 'nerve': 'nerves', 'vessel': 'vessels', 'organ': 'organs', 'cartilage': 'cartilages'}[LAYER]
 DIR = f'{REGION}_{PLURAL}'
 STEM = PLURAL
 MAT = LAYER
 COLLECTION = {'muscle': '4: Muscular system', 'ligament': '3: Joints', 'nerve': '7: Nervous system & Sense organs',
-              'vessel': '6: Cardiovascular system', 'organ': 'organs'}[LAYER]
+              'vessel': '6: Cardiovascular system', 'organ': 'organs',
+              'cartilage': '3: Joints'}[LAYER]
 
 
 def _load(path):

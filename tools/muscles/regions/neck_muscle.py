@@ -1,10 +1,7 @@
-"""Neck muscles (both sides real) and the laryngeal cartilages they attach to, the Muscles layer of the vertebral column
-(person 2026-12-18: add the larynx with the neck muscles). Part id <- Z-Anatomy object name(s). The cartilages are
-bone-layer parts in the same file (class bone, layer cartilage; set in tools/head_neck/build_content.py).
+"""Neck muscles (both sides real), the Muscles layer of the vertebral column (person 2026-12-18: add the larynx with the
+neck muscles). Part id <- Z-Anatomy object name(s). The laryngeal cartilages are their own member region since
+2026-12-18 (tools/muscles/regions/larynx_cartilage.py: shown whenever the bones are, with or without the muscles).
 Back muscles (splenius, erector spinae, trapezius...) are the trunk's; the suboccipital muscles are here (TA98 A04.2.02)."""
-import os as _os, sys as _sys
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'head_neck'))
-from data import CARTILAGES as _CART
 _PAIRED = [
     # neck
     ('platysma', ['Platysma']),
@@ -43,7 +40,6 @@ for _n, _objs in _PAIRED:
     for _s in ('r', 'l'):
         PARTS.append((f'muscle.{_n}_{_s}', [f'{o}.{_s}' for o in _objs]))
 PARTS.append(('muscle.transverse_arytenoid', ['Transverse arytenoid muscle']))
-PARTS += [(pid, objs) for pid, objs, *_ in _CART]
 BONES = ['models/skull_{level}.glb', 'models/vertebral_column/vertebral_column_{level}.glb',
          'models/thorax/thorax_{level}.glb', 'models/upper_limb/upper_limb_{level}.glb']
 BUDGET = {'full': 44000, 'medium': 22000, 'low': 9000}

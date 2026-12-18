@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/neck_muscles/muscles_low.glb",
-   "triangles": 9090,
-   "vertices": 4590,
-   "bytes": 409912,
+   "triangles": 8958,
+   "vertices": 4556,
+   "bytes": 400520,
    "bbox": {
     "min": [
      -0.141242,
@@ -30,15 +30,15 @@
     "max": [
      0.141242,
      1.574877,
-     0.083828
+     0.083773
     ]
    }
   },
   "medium": {
    "file": "models/neck_muscles/muscles_medium.glb",
-   "triangles": 22004,
-   "vertices": 11048,
-   "bytes": 875328,
+   "triangles": 21956,
+   "vertices": 11056,
+   "bytes": 868928,
    "bbox": {
     "min": [
      -0.141378,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/neck_muscles/muscles_full.glb",
-   "triangles": 43944,
-   "vertices": 22020,
-   "bytes": 1665656,
+   "triangles": 43952,
+   "vertices": 22056,
+   "bytes": 1661232,
    "bbox": {
     "min": [
      -0.141273,
@@ -66,7 +66,7 @@
     "max": [
      0.141273,
      1.575177,
-     0.083762
+     0.083721
     ]
    }
   }
@@ -78,14 +78,14 @@
     "Platysma.r"
    ],
    "triangles": {
-    "low": 554,
-    "medium": 1500,
-    "full": 3092
+    "low": 612,
+    "medium": 1604,
+    "full": 3292
    },
    "vertices": {
-    "low": 279,
-    "medium": 752,
-    "full": 1548
+    "low": 308,
+    "medium": 804,
+    "full": 1648
    },
    "bbox": {
     "min": [
@@ -96,13 +96,13 @@
     "max": [
      0.002618,
      1.541512,
-     0.083762
+     0.083721
     ]
    },
    "center": [
     -0.069327,
     1.470363,
-    0.021489
+    0.021469
    ]
   },
   {
@@ -111,14 +111,14 @@
     "Platysma.l"
    ],
    "triangles": {
-    "low": 554,
-    "medium": 1500,
-    "full": 3092
+    "low": 612,
+    "medium": 1604,
+    "full": 3292
    },
    "vertices": {
-    "low": 279,
-    "medium": 752,
-    "full": 1548
+    "low": 308,
+    "medium": 804,
+    "full": 1648
    },
    "bbox": {
     "min": [
@@ -129,13 +129,13 @@
     "max": [
      0.141273,
      1.541512,
-     0.083762
+     0.083721
     ]
    },
    "center": [
     0.069327,
     1.470363,
-    0.021489
+    0.021469
    ]
   },
   {
@@ -144,18 +144,18 @@
     "Sternocleidomastoid muscle.r"
    ],
    "triangles": {
-    "low": 358,
-    "medium": 970,
-    "full": 2002
+    "low": 396,
+    "medium": 1038,
+    "full": 2130
    },
    "vertices": {
-    "low": 175,
-    "medium": 481,
-    "full": 997
+    "low": 194,
+    "medium": 515,
+    "full": 1061
    },
    "bbox": {
     "min": [
-     -0.061268,
+     -0.061489,
      1.381654,
      -0.049248
     ],
@@ -166,7 +166,7 @@
     ]
    },
    "center": [
-    -0.032571,
+    -0.032681,
     1.478415,
     0.007537
    ]
@@ -177,14 +177,14 @@
     "Sternocleidomastoid muscle.l"
    ],
    "triangles": {
-    "low": 358,
-    "medium": 970,
-    "full": 2002
+    "low": 396,
+    "medium": 1038,
+    "full": 2130
    },
    "vertices": {
-    "low": 175,
-    "medium": 481,
-    "full": 997
+    "low": 194,
+    "medium": 515,
+    "full": 1061
    },
    "bbox": {
     "min": [
@@ -193,13 +193,13 @@
      -0.049248
     ],
     "max": [
-     0.061268,
+     0.061489,
      1.575177,
      0.064322
     ]
    },
    "center": [
-    0.032571,
+    0.032681,
     1.478415,
     0.007537
    ]
@@ -210,14 +210,14 @@
     "Sternohyoid muscle.r"
    ],
    "triangles": {
-    "low": 172,
-    "medium": 464,
-    "full": 958
+    "low": 188,
+    "medium": 496,
+    "full": 1020
    },
    "vertices": {
-    "low": 86,
-    "medium": 232,
-    "full": 479
+    "low": 94,
+    "medium": 248,
+    "full": 510
    },
    "bbox": {
     "min": [
@@ -243,14 +243,14 @@
     "Sternohyoid muscle.l"
    ],
    "triangles": {
-    "low": 172,
-    "medium": 464,
-    "full": 958
+    "low": 188,
+    "medium": 496,
+    "full": 1020
    },
    "vertices": {
-    "low": 86,
-    "medium": 232,
-    "full": 479
+    "low": 94,
+    "medium": 248,
+    "full": 510
    },
    "bbox": {
     "min": [
@@ -276,14 +276,14 @@
     "Omohyoid muscle.r"
    ],
    "triangles": {
-    "low": 174,
-    "medium": 470,
-    "full": 968
+    "low": 192,
+    "medium": 502,
+    "full": 1032
    },
    "vertices": {
-    "low": 89,
-    "medium": 237,
-    "full": 486
+    "low": 98,
+    "medium": 253,
+    "full": 518
    },
    "bbox": {
     "min": [
@@ -293,13 +293,13 @@
     ],
     "max": [
      -0.012391,
-     1.497971,
+     1.497998,
      0.033706
     ]
    },
    "center": [
     -0.05777,
-    1.444709,
+    1.444722,
     -0.013053
    ]
   },
@@ -309,14 +309,14 @@
     "Omohyoid muscle.l"
    ],
    "triangles": {
-    "low": 174,
-    "medium": 470,
-    "full": 968
+    "low": 192,
+    "medium": 502,
+    "full": 1032
    },
    "vertices": {
-    "low": 89,
-    "medium": 237,
-    "full": 486
+    "low": 98,
+    "medium": 253,
+    "full": 518
    },
    "bbox": {
     "min": [
@@ -326,13 +326,13 @@
     ],
     "max": [
      0.103149,
-     1.497971,
+     1.497998,
      0.033706
     ]
    },
    "center": [
     0.05777,
-    1.444709,
+    1.444722,
     -0.013053
    ]
   },
@@ -342,14 +342,14 @@
     "Sternothyroid muscle.r"
    ],
    "triangles": {
-    "low": 150,
-    "medium": 406,
-    "full": 836
+    "low": 164,
+    "medium": 434,
+    "full": 892
    },
    "vertices": {
-    "low": 77,
-    "medium": 205,
-    "full": 420
+    "low": 84,
+    "medium": 219,
+    "full": 448
    },
    "bbox": {
     "min": [
@@ -375,14 +375,14 @@
     "Sternothyroid muscle.l"
    ],
    "triangles": {
-    "low": 150,
-    "medium": 406,
-    "full": 836
+    "low": 164,
+    "medium": 434,
+    "full": 892
    },
    "vertices": {
-    "low": 77,
-    "medium": 205,
-    "full": 420
+    "low": 84,
+    "medium": 219,
+    "full": 448
    },
    "bbox": {
     "min": [
@@ -409,13 +409,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 214,
-    "full": 442
+    "medium": 230,
+    "full": 472
    },
    "vertices": {
     "low": 52,
-    "medium": 109,
-    "full": 223
+    "medium": 117,
+    "full": 238
    },
    "bbox": {
     "min": [
@@ -442,13 +442,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 214,
-    "full": 442
+    "medium": 230,
+    "full": 472
    },
    "vertices": {
     "low": 52,
-    "medium": 109,
-    "full": 223
+    "medium": 117,
+    "full": 238
    },
    "bbox": {
     "min": [
@@ -475,13 +475,13 @@
    ],
    "triangles": {
     "low": 135,
-    "medium": 318,
-    "full": 656
+    "medium": 340,
+    "full": 698
    },
    "vertices": {
     "low": 70,
-    "medium": 162,
-    "full": 332
+    "medium": 173,
+    "full": 353
    },
    "bbox": {
     "min": [
@@ -508,13 +508,13 @@
    ],
    "triangles": {
     "low": 135,
-    "medium": 318,
-    "full": 656
+    "medium": 340,
+    "full": 698
    },
    "vertices": {
     "low": 70,
-    "medium": 162,
-    "full": 332
+    "medium": 173,
+    "full": 353
    },
    "bbox": {
     "min": [
@@ -540,14 +540,14 @@
     "Scalenus medius muscle.r"
    ],
    "triangles": {
-    "low": 152,
-    "medium": 410,
-    "full": 846
+    "low": 166,
+    "medium": 438,
+    "full": 900
    },
    "vertices": {
-    "low": 74,
-    "medium": 203,
-    "full": 421
+    "low": 81,
+    "medium": 217,
+    "full": 448
    },
    "bbox": {
     "min": [
@@ -556,13 +556,13 @@
      -0.026526
     ],
     "max": [
-     -0.023862,
+     -0.023976,
      1.518508,
      -0.001624
     ]
    },
    "center": [
-    -0.039033,
+    -0.03909,
     1.468952,
     -0.014075
    ]
@@ -573,18 +573,18 @@
     "Scalenus medius muscle.l"
    ],
    "triangles": {
-    "low": 152,
-    "medium": 410,
-    "full": 846
+    "low": 166,
+    "medium": 438,
+    "full": 900
    },
    "vertices": {
-    "low": 74,
-    "medium": 203,
-    "full": 421
+    "low": 81,
+    "medium": 217,
+    "full": 448
    },
    "bbox": {
     "min": [
-     0.023862,
+     0.023976,
      1.419396,
      -0.026526
     ],
@@ -595,7 +595,7 @@
     ]
    },
    "center": [
-    0.039033,
+    0.03909,
     1.468952,
     -0.014075
    ]
@@ -606,18 +606,18 @@
     "Scalenus posterior muscle.r"
    ],
    "triangles": {
-    "low": 112,
-    "medium": 302,
-    "full": 624
+    "low": 122,
+    "medium": 322,
+    "full": 664
    },
    "vertices": {
-    "low": 58,
-    "medium": 153,
-    "full": 314
+    "low": 63,
+    "medium": 163,
+    "full": 334
    },
    "bbox": {
     "min": [
-     -0.069688,
+     -0.069713,
      1.423856,
      -0.039746
     ],
@@ -628,7 +628,7 @@
     ]
    },
    "center": [
-    -0.047654,
+    -0.047667,
     1.450543,
     -0.026035
    ]
@@ -639,14 +639,14 @@
     "Scalenus posterior muscle.l"
    ],
    "triangles": {
-    "low": 112,
-    "medium": 302,
-    "full": 624
+    "low": 122,
+    "medium": 322,
+    "full": 664
    },
    "vertices": {
-    "low": 58,
-    "medium": 153,
-    "full": 314
+    "low": 63,
+    "medium": 163,
+    "full": 334
    },
    "bbox": {
     "min": [
@@ -655,13 +655,13 @@
      -0.039747
     ],
     "max": [
-     0.069688,
+     0.069713,
      1.47723,
      -0.012324
     ]
    },
    "center": [
-    0.047654,
+    0.047667,
     1.450543,
     -0.026035
    ]
@@ -672,14 +672,14 @@
     "Longus colli muscle.r"
    ],
    "triangles": {
-    "low": 292,
-    "medium": 790,
-    "full": 1630
+    "low": 322,
+    "medium": 844,
+    "full": 1734
    },
    "vertices": {
-    "low": 152,
-    "medium": 401,
-    "full": 821
+    "low": 167,
+    "medium": 428,
+    "full": 873
    },
    "bbox": {
     "min": [
@@ -689,13 +689,13 @@
     ],
     "max": [
      -0.001238,
-     1.544794,
+     1.544939,
      0.004752
     ]
    },
    "center": [
     -0.013637,
-    1.466109,
+    1.466181,
     -0.012249
    ]
   },
@@ -705,14 +705,14 @@
     "Longus colli muscle.l"
    ],
    "triangles": {
-    "low": 292,
-    "medium": 790,
-    "full": 1630
+    "low": 322,
+    "medium": 844,
+    "full": 1734
    },
    "vertices": {
-    "low": 152,
-    "medium": 401,
-    "full": 821
+    "low": 167,
+    "medium": 428,
+    "full": 873
    },
    "bbox": {
     "min": [
@@ -722,13 +722,13 @@
     ],
     "max": [
      0.026035,
-     1.544794,
+     1.544939,
      0.004752
     ]
    },
    "center": [
     0.013637,
-    1.466109,
+    1.466182,
     -0.012249
    ]
   },
@@ -738,14 +738,14 @@
     "Longus capitis muscle.r"
    ],
    "triangles": {
-    "low": 148,
-    "medium": 402,
-    "full": 830
+    "low": 164,
+    "medium": 430,
+    "full": 884
    },
    "vertices": {
-    "low": 72,
-    "medium": 199,
-    "full": 413
+    "low": 80,
+    "medium": 213,
+    "full": 440
    },
    "bbox": {
     "min": [
@@ -771,14 +771,14 @@
     "Longus capitis muscle.l"
    ],
    "triangles": {
-    "low": 148,
-    "medium": 402,
-    "full": 830
+    "low": 164,
+    "medium": 430,
+    "full": 884
    },
    "vertices": {
-    "low": 72,
-    "medium": 199,
-    "full": 413
+    "low": 80,
+    "medium": 213,
+    "full": 440
    },
    "bbox": {
     "min": [
@@ -806,12 +806,12 @@
    "triangles": {
     "low": 98,
     "medium": 180,
-    "full": 308
+    "full": 328
    },
    "vertices": {
     "low": 51,
     "medium": 92,
-    "full": 156
+    "full": 166
    },
    "bbox": {
     "min": [
@@ -839,12 +839,12 @@
    "triangles": {
     "low": 98,
     "medium": 180,
-    "full": 308
+    "full": 328
    },
    "vertices": {
     "low": 51,
     "medium": 92,
-    "full": 156
+    "full": 166
    },
    "bbox": {
     "min": [
@@ -872,12 +872,12 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 304
    },
    "vertices": {
     "low": 52,
     "medium": 92,
-    "full": 152
+    "full": 154
    },
    "bbox": {
     "min": [
@@ -905,12 +905,12 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 304
    },
    "vertices": {
     "low": 52,
     "medium": 92,
-    "full": 152
+    "full": 154
    },
    "bbox": {
     "min": [
@@ -936,14 +936,14 @@
     "Rectus posterior major capitis muscle.r"
    ],
    "triangles": {
-    "low": 114,
-    "medium": 310,
-    "full": 640
+    "low": 126,
+    "medium": 332,
+    "full": 682
    },
    "vertices": {
-    "low": 59,
-    "medium": 157,
-    "full": 322
+    "low": 65,
+    "medium": 168,
+    "full": 343
    },
    "bbox": {
     "min": [
@@ -952,15 +952,15 @@
      -0.061555
     ],
     "max": [
-     -0.000279,
+     -0.000271,
      1.561081,
-     -0.036264
+     -0.03625
     ]
    },
    "center": [
-    -0.017916,
+    -0.017912,
     1.537773,
-    -0.048909
+    -0.048902
    ]
   },
   {
@@ -969,31 +969,31 @@
     "Rectus posterior major capitis muscle.l"
    ],
    "triangles": {
-    "low": 114,
-    "medium": 310,
-    "full": 640
+    "low": 126,
+    "medium": 332,
+    "full": 682
    },
    "vertices": {
-    "low": 59,
-    "medium": 157,
-    "full": 322
+    "low": 65,
+    "medium": 168,
+    "full": 343
    },
    "bbox": {
     "min": [
-     0.000279,
+     0.000271,
      1.514466,
      -0.061555
     ],
     "max": [
      0.035554,
      1.561081,
-     -0.036264
+     -0.03625
     ]
    },
    "center": [
-    0.017916,
+    0.017912,
     1.537773,
-    -0.048909
+    -0.048902
    ]
   },
   {
@@ -1003,12 +1003,12 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 218,
+    "medium": 232,
     "full": 432
    },
    "vertices": {
     "low": 48,
-    "medium": 107,
+    "medium": 114,
     "full": 214
    },
    "bbox": {
@@ -1036,12 +1036,12 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 218,
+    "medium": 232,
     "full": 432
    },
    "vertices": {
     "low": 48,
-    "medium": 107,
+    "medium": 114,
     "full": 214
    },
    "bbox": {
@@ -1069,13 +1069,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 212,
-    "full": 440
+    "medium": 228,
+    "full": 468
    },
    "vertices": {
     "low": 48,
-    "medium": 104,
-    "full": 218
+    "medium": 112,
+    "full": 232
    },
    "bbox": {
     "min": [
@@ -1084,15 +1084,15 @@
      -0.065501
     ],
     "max": [
-     -0.028572,
+     -0.028441,
      1.5641,
-     -0.015901
+     -0.015941
     ]
    },
    "center": [
-    -0.035684,
+    -0.035618,
     1.552662,
-    -0.040701
+    -0.040721
    ]
   },
   {
@@ -1102,30 +1102,30 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 212,
-    "full": 440
+    "medium": 228,
+    "full": 468
    },
    "vertices": {
     "low": 48,
-    "medium": 104,
-    "full": 218
+    "medium": 112,
+    "full": 232
    },
    "bbox": {
     "min": [
-     0.028572,
+     0.028441,
      1.541225,
      -0.065501
     ],
     "max": [
      0.042795,
      1.5641,
-     -0.015901
+     -0.015941
     ]
    },
    "center": [
-    0.035684,
+    0.035618,
     1.552662,
-    -0.040701
+    -0.040721
    ]
   },
   {
@@ -1135,13 +1135,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 244,
-    "full": 502
+    "medium": 260,
+    "full": 536
    },
    "vertices": {
     "low": 52,
-    "medium": 124,
-    "full": 253
+    "medium": 132,
+    "full": 270
    },
    "bbox": {
     "min": [
@@ -1168,13 +1168,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 244,
-    "full": 502
+    "medium": 260,
+    "full": 536
    },
    "vertices": {
     "low": 52,
-    "medium": 124,
-    "full": 253
+    "medium": 132,
+    "full": 270
    },
    "bbox": {
     "min": [
@@ -1200,14 +1200,14 @@
     "Superior pharyngeal constrictor.r"
    ],
    "triangles": {
-    "low": 154,
-    "medium": 420,
-    "full": 866
+    "low": 170,
+    "medium": 448,
+    "full": 922
    },
    "vertices": {
-    "low": 79,
-    "medium": 212,
-    "full": 435
+    "low": 87,
+    "medium": 226,
+    "full": 463
    },
    "bbox": {
     "min": [
@@ -1218,13 +1218,13 @@
     "max": [
      -0.000668,
      1.574629,
-     0.038493
+     0.038565
     ]
    },
    "center": [
     -0.017185,
     1.547823,
-    0.022177
+    0.022213
    ]
   },
   {
@@ -1233,14 +1233,14 @@
     "Superior pharyngeal constrictor.l"
    ],
    "triangles": {
-    "low": 154,
-    "medium": 420,
-    "full": 866
+    "low": 170,
+    "medium": 448,
+    "full": 922
    },
    "vertices": {
-    "low": 79,
-    "medium": 212,
-    "full": 435
+    "low": 87,
+    "medium": 226,
+    "full": 463
    },
    "bbox": {
     "min": [
@@ -1251,13 +1251,13 @@
     "max": [
      0.033702,
      1.574629,
-     0.038493
+     0.038565
     ]
    },
    "center": [
     0.017185,
     1.547823,
-    0.022177
+    0.022213
    ]
   },
   {
@@ -1266,18 +1266,18 @@
     "Middle pharyngeal constrictor.r"
    ],
    "triangles": {
-    "low": 114,
-    "medium": 312,
-    "full": 644
+    "low": 126,
+    "medium": 334,
+    "full": 686
    },
    "vertices": {
-    "low": 59,
-    "medium": 158,
-    "full": 324
+    "low": 65,
+    "medium": 169,
+    "full": 345
    },
    "bbox": {
     "min": [
-     -0.019189,
+     -0.019202,
      1.499449,
      0.002122
     ],
@@ -1288,7 +1288,7 @@
     ]
    },
    "center": [
-    -0.009839,
+    -0.009845,
     1.522358,
     0.017928
    ]
@@ -1299,14 +1299,14 @@
     "Middle pharyngeal constrictor.l"
    ],
    "triangles": {
-    "low": 114,
-    "medium": 312,
-    "full": 644
+    "low": 126,
+    "medium": 334,
+    "full": 686
    },
    "vertices": {
-    "low": 59,
-    "medium": 158,
-    "full": 324
+    "low": 65,
+    "medium": 169,
+    "full": 345
    },
    "bbox": {
     "min": [
@@ -1315,13 +1315,13 @@
      0.002122
     ],
     "max": [
-     0.019189,
+     0.019202,
      1.545267,
      0.033735
     ]
    },
    "center": [
-    0.009839,
+    0.009845,
     1.522358,
     0.017928
    ]
@@ -1332,14 +1332,14 @@
     "Inferior pharyngeal constrictor.r"
    ],
    "triangles": {
-    "low": 130,
-    "medium": 354,
-    "full": 730
+    "low": 144,
+    "medium": 378,
+    "full": 778
    },
    "vertices": {
-    "low": 67,
-    "medium": 179,
-    "full": 367
+    "low": 74,
+    "medium": 191,
+    "full": 391
    },
    "bbox": {
     "min": [
@@ -1365,14 +1365,14 @@
     "Inferior pharyngeal constrictor.l"
    ],
    "triangles": {
-    "low": 130,
-    "medium": 354,
-    "full": 730
+    "low": 144,
+    "medium": 378,
+    "full": 778
    },
    "vertices": {
-    "low": 67,
-    "medium": 179,
-    "full": 367
+    "low": 74,
+    "medium": 191,
+    "full": 391
    },
    "bbox": {
     "min": [
@@ -1399,17 +1399,17 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 238,
-    "full": 492
+    "medium": 254,
+    "full": 524
    },
    "vertices": {
     "low": 51,
-    "medium": 120,
-    "full": 247
+    "medium": 128,
+    "full": 263
    },
    "bbox": {
     "min": [
-     -0.040525,
+     -0.040443,
      1.490679,
      -0.0051
     ],
@@ -1420,7 +1420,7 @@
     ]
    },
    "center": [
-    -0.026578,
+    -0.026537,
     1.524077,
     0.00708
    ]
@@ -1432,13 +1432,13 @@
    ],
    "triangles": {
     "low": 100,
-    "medium": 238,
-    "full": 492
+    "medium": 254,
+    "full": 524
    },
    "vertices": {
     "low": 51,
-    "medium": 120,
-    "full": 247
+    "medium": 128,
+    "full": 263
    },
    "bbox": {
     "min": [
@@ -1447,13 +1447,13 @@
      -0.0051
     ],
     "max": [
-     0.040525,
+     0.040443,
      1.557476,
      0.019174
     ]
    },
    "center": [
-    0.026578,
+    0.026537,
     1.524077,
     0.007037
    ]
@@ -1464,20 +1464,20 @@
     "Palatopharyngeus muscle.r"
    ],
    "triangles": {
-    "low": 122,
-    "medium": 336,
-    "full": 694
+    "low": 136,
+    "medium": 360,
+    "full": 740
    },
    "vertices": {
-    "low": 62,
-    "medium": 169,
-    "full": 348
+    "low": 69,
+    "medium": 181,
+    "full": 371
    },
    "bbox": {
     "min": [
      -0.019847,
      1.463103,
-     -0.000221
+     -0.000103
     ],
     "max": [
      0.000626,
@@ -1488,7 +1488,7 @@
    "center": [
     -0.00961,
     1.507067,
-    0.007413
+    0.007472
    ]
   },
   {
@@ -1497,20 +1497,20 @@
     "Palatopharyngeus muscle.l"
    ],
    "triangles": {
-    "low": 122,
-    "medium": 336,
-    "full": 694
+    "low": 136,
+    "medium": 360,
+    "full": 740
    },
    "vertices": {
-    "low": 62,
-    "medium": 169,
-    "full": 348
+    "low": 69,
+    "medium": 181,
+    "full": 371
    },
    "bbox": {
     "min": [
      -0.000626,
      1.463103,
-     -0.000221
+     -0.000103
     ],
     "max": [
      0.019847,
@@ -1521,7 +1521,7 @@
    "center": [
     0.00961,
     1.507067,
-    0.007455
+    0.007514
    ]
   },
   {
@@ -1889,171 +1889,6 @@
     -0.000654,
     1.476305,
     0.005787
-   ]
-  },
-  {
-   "id": "larynx.thyroid_cartilage",
-   "source_objects": [
-    "Thyroid cartilage"
-   ],
-   "triangles": {
-    "low": 162,
-    "medium": 438,
-    "full": 904
-   },
-   "vertices": {
-    "low": 83,
-    "medium": 221,
-    "full": 454
-   },
-   "bbox": {
-    "min": [
-     -0.020583,
-     1.461043,
-     0.000507
-    ],
-    "max": [
-     0.020583,
-     1.498777,
-     0.031934
-    ]
-   },
-   "center": [
-    0,
-    1.47991,
-    0.016221
-   ]
-  },
-  {
-   "id": "larynx.cricoid_cartilage",
-   "source_objects": [
-    "Cricoid cartilage"
-   ],
-   "triangles": {
-    "low": 100,
-    "medium": 244,
-    "full": 502
-   },
-   "vertices": {
-    "low": 50,
-    "medium": 122,
-    "full": 251
-   },
-   "bbox": {
-    "min": [
-     -0.012233,
-     1.45687,
-     0.001425
-    ],
-    "max": [
-     0.012233,
-     1.474366,
-     0.020256
-    ]
-   },
-   "center": [
-    0,
-    1.465618,
-    0.010841
-   ]
-  },
-  {
-   "id": "larynx.arytenoid_cartilage_r",
-   "source_objects": [
-    "Arytenoid cartilage.r"
-   ],
-   "triangles": {
-    "low": 100,
-    "medium": 180,
-    "full": 300
-   },
-   "vertices": {
-    "low": 52,
-    "medium": 92,
-    "full": 152
-   },
-   "bbox": {
-    "min": [
-     -0.007953,
-     1.473104,
-     0.003659
-    ],
-    "max": [
-     -0.002546,
-     1.481167,
-     0.010895
-    ]
-   },
-   "center": [
-    -0.005249,
-    1.477136,
-    0.007277
-   ]
-  },
-  {
-   "id": "larynx.arytenoid_cartilage_l",
-   "source_objects": [
-    "Arytenoid cartilage.l"
-   ],
-   "triangles": {
-    "low": 100,
-    "medium": 180,
-    "full": 300
-   },
-   "vertices": {
-    "low": 52,
-    "medium": 92,
-    "full": 152
-   },
-   "bbox": {
-    "min": [
-     0.002546,
-     1.473104,
-     0.003659
-    ],
-    "max": [
-     0.007953,
-     1.481171,
-     0.01091
-    ]
-   },
-   "center": [
-    0.005249,
-    1.477137,
-    0.007284
-   ]
-  },
-  {
-   "id": "larynx.epiglottis",
-   "source_objects": [
-    "Epiglottis"
-   ],
-   "triangles": {
-    "low": 234,
-    "medium": 234,
-    "full": 358
-   },
-   "vertices": {
-    "low": 79,
-    "medium": 79,
-    "full": 141
-   },
-   "bbox": {
-    "min": [
-     -0.007807,
-     1.481076,
-     0.019377
-    ],
-    "max": [
-     0.007807,
-     1.510427,
-     0.027072
-    ]
-   },
-   "center": [
-    0,
-    1.495752,
-    0.023224
    ]
   }
  ]
