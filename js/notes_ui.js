@@ -174,7 +174,7 @@ class NotesFeature {
     if ( host.params.get( 'panel' ) === 'mynotes' ) this.openMyNotes();
     // brief 38: a band of the other region sent her here to a page
     const want = host.params.get( 'notes' );
-    if ( want && /^page:[\w.-]+$/.test( want ) ) this.openFromAddress( want, host.params.get( 'pic' ) ).catch( () => {} );
+    if ( want && /^page:[\w.-]+$/.test( want ) ) this.addressOpen = this.openFromAddress( want, host.params.get( 'pic' ) ).catch( () => null );
     return this;
   }
 
@@ -911,15 +911,29 @@ class NotesFeature {
     let words = {};
     try { words = typeof this.notes.boxWords === 'function' ? await this.notes.boxWords() : {}; } catch ( e ) { words = {}; }
     const { sections } = notesOrder( trees, this.notes.list(), this.renames );
-    return sections.map( ( { tree, groups } ) => ( {
-      id: tree.id, label: t( tree.labelKey ),
-      groups: groups.map( ( g ) => ( { name: g.names ? nameOf( g.names ) : null, parts: g.parts.map( ( p ) => {
+    // 2026-12-18 (his ask: a contents that makes sense with many regions and layers): each region says
+    // its body area (the region list's groups), the region it is a layer of, and its layer
+    if ( ! this.layerNames ) {
+      try { const r = await fetch( REGISTRY.layers || 'content/layers.json' ); this.layerNames = r.ok ? ( await r.json() ).layers || [] : []; } catch ( e ) { this.layerNames = []; }
+    }
+    const reg = ( id ) => ( REGISTRY.regions || [] ).find( ( r ) => r.id === id ) || null;
+    const labelOf = ( id ) => { const s = noteRegions().find( ( x ) => x.id === id ); return s ? t( s.labelKey ) : id; };
+    return sections.map( ( { tree, groups } ) => {
+      const r = reg( tree.id ), parent = ( r && Array.isArray( r.layer_of ) && r.layer_of[ 0 ] ) || tree.id;
+      const layer = ( r && r.layers && r.layers[ 0 ] ) || 'bone', ln = this.layerNames.find( ( x ) => x.id === layer );
+      const pr = reg( parent );
+      return {
+      id: tree.id, label: t( tree.labelKey ), parent, parentLabel: labelOf( parent ), area: ( pr && pr.group ) || '',
+      areaLabel: pr && pr.group && t( 'picker_group_' + pr.group ) !== 'picker_group_' + pr.group ? t( 'picker_group_' + pr.group ) : '',
+      layer, layerLabel: ln ? nameOf( ln ) : layer,
+      groups: groups.map( ( g ) => ( { name: g.sets ? t( 'my_notes_sets' ) : g.names ? nameOf( g.names ) : null, sets: !! g.sets, parts: g.parts.map( ( p ) => {
         const mp = ! p.diagrams && holds( this.app.section, tree.id ) ? this.app.manifest.parts.find( ( x ) => x.id === p.id ) : null;
         const name = mp ? nameOf( { vi: mp.vi || mp.en, en: mp.en || mp.vi } ) : nameOf( p.name || { vi: p.id, en: p.id } );
         return { id: p.id, name, pages: p.pages.map( ( h, i ) => ( { id: h.id, i: i + 1, title: h.title || '', star: ( h.tags || [] ).includes( BOOKMARK ),
-          part: h.part, sec: h.sec || tree.id, name: h.name, words: words[ h.id ] || '' } ) ) };
+          part: h.part, sec: h.sec || tree.id, name: h.name, words: words[ h.id ] || '',
+          kind: ( h.bg && h.bg.kind ) || 'plain', thumb: this.thumbs.get( h.id )?.url || null } ) ) };
       } ) } ) ),
-    } ) );
+    }; } );
   }
   // ---- brief 38: from one note page to the next, across parts and regions ----
   // the page before and the next page of the open page in the one order (notesOrder):
@@ -997,10 +1011,19 @@ class NotesFeature {
     } catch ( e ) { /* the address stays */ }
     const h = this.notes.list().pages.find( ( x ) => x.id === id && ! shownDeleted( x ) );
     if ( ! h ) return null;
+    if ( isGroup( h.part ) ) {
+      await this.trees();
+      const info = this.groupInfo( mapId( h.part, this.renames ) );
+      return info ? this.openPageOf( info, { pageId: id } ) : null;
+    }
     const pid = mapId( h.part, this.renames ), mp = this.app.manifest.parts.find( ( x ) => x.id === pid );
     if ( ! mp ) return null;
-    this.showPart( pid );
+    // 2026-12-18 (his report: My notes showed the 3D view and the part first, then the page): the page
+    // opens at once (the page's cover stays until it is open); the part is picked behind it when it closes
+    this.closeMyNotes();
+    this.showLater( pid );
     const page = await this.openPageOf( this.partInfo( mp ), { pageId: id, enter: pic ? null : 'next' } );
+    if ( ! page ) this.showPart( pid );
     // (2026-12-17) a picture of this region turned from a page of another one: its turning opens
     if ( page && pic && typeof page.editPicAt === 'function' ) page.editPicAt( pic );
     return page;
@@ -1318,9 +1341,13 @@ class NotesFeature {
       return;
     }
     if ( ! holds( this.app.section, sec ) || ! this.viewer.parts.has( h.part ) ) { this.goToPart( h.part, sec, h.id ); return; }
-    this.goToPart( h.part, sec );
-    const info = { id: h.part, name: h.name, sec };
-    requestAnimationFrame( () => this.openPageOf( this.box && this.box.part.id === h.part ? this.box.part : info, { pageId: h.id } ) );
+    // 2026-12-18 (his report): the page opens straight away; the 3D view and the card do not show the
+    // part first (it is picked behind the page when the page closes, as after a turn of the book)
+    this.closeMyNotes();
+    const mp = this.app.manifest.parts.find( ( x ) => x.id === h.part );
+    const info = mp ? this.partInfo( mp ) : { id: h.part, name: h.name, sec };
+    this.showLater( h.part );
+    this.openPageOf( info, { pageId: h.id } ).then( ( page ) => { if ( ! page && ! openPage() ) this.showPart( h.part ); } ).catch( () => {} );
   }
   goToPart( id, sectionId, pageId ) {
     if ( holds( this.app.section, sectionId ) ) {
@@ -1333,6 +1360,10 @@ class NotesFeature {
       }
       return;
     }
+    // a page of the other section (2026-12-18, his report): that region loads under its cover and the
+    // cover lifts on the open page (no part picked first: it is picked when the page closes)
+    const entry = pageId ? entryFor( sectionId ) : null;
+    if ( entry && this.app.switchSection ) { this.closeMyNotes(); this.app.switchSection( entry, null, { tab: 'notes', notes: pageId } ); return; }
     // the other section: the page loads it, the part and its Notes tab; never while a note of
     // hers is held only in memory
     const go = () => {
