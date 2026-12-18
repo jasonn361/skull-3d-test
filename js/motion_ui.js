@@ -48,7 +48,8 @@ export function mountMotion( viewer, card, url ) {
     const own = card[ name ].bind( card );
     card[ name ] = ( ...args ) => { stop(); return own( ...args ); };
   }
-  viewer.on( 'level', stop );
+  // a new level of detail (the first Play's turn of the view loads the detailed level): the motion goes on, on it
+  viewer.on( 'level', () => { if ( motion ) motion.relevel(); } );
 
   // key: the card's id (a muscle, or a group of them); ids: the muscles that act
   const start = ( key, ids ) => {

@@ -96,12 +96,17 @@ export class MuscleMotion {
       const j = this.data.joints[ m.joint ];
       const M = this._turn( m, t );
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
-      for ( const id of m.moving || j.moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
+      const moving = m.moving || j.moving;
+      for ( const id of moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
       for ( const [ id, part ] of this.v.parts ) {
         if ( part.def.layer !== 'muscle' ) continue;
         const { lo, hi } = this._span( part, j );
-        if ( hi <= 0 ) continue;
-        if ( lo >= 0 ) whole( id );
+        // (2026-12-18) which side of the joint's plane decides only for a muscle that touches no bone on the other
+        // side: a short hip rotator lies wholly below the hip's centre yet starts on the pelvis, so it bends too
+        const touch = this._touching( id, part ), mv = moving || [];
+        const onMoving = [ ...touch ].some( ( b ) => mv.includes( b ) ), onStill = [ ...touch ].some( ( b ) => ! mv.includes( b ) );
+        if ( hi <= 0 && ! onMoving ) continue;
+        if ( lo >= 0 && ! onStill ) whole( id );
         else get( id ).bends.push( { j, M, band: j.band || 0.02 } );
       }
     }
@@ -110,7 +115,7 @@ export class MuscleMotion {
     // trapezius over the clavicle's two joints): each point follows the bones nearest to it (blended), not the cut
     // of one joint plane after another (which tore a broad sheet such as the trapezius)
     for ( const [ id, e ] of plan ) {
-      if ( new Set( e.bends.map( ( b ) => b.j ) ).size < 2 ) continue;
+      if ( ! e.bends.length ) continue;
       const part = this.v.parts.get( id );
       if ( ! part || ! this._skinBones( part ).length ) continue;
       e.skin = { bones: this._skinBones( part ), M: new Map() };
@@ -142,7 +147,9 @@ export class MuscleMotion {
       const tmp = _v1.copy( R0 ).sub( ax.c );
       const along = tmp.dot( ax.d );
       const u = Math.min( 1, Math.abs( along / ax.half ) );
-      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 1.5; // (the ends stay on their bones)
+      // (the ends stay on their bones; 2026-12-18: so does every point that lies on a bone, the broad origins
+      // such as the gluteus medius on the ilium: no swelling within 3 mm of a bone, all of it from 20 mm)
+      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 1.5 * this._free( part, R0 );
       P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
     }
     if ( e.contract ) {
@@ -168,6 +175,74 @@ export class MuscleMotion {
     return P;
   }
 
+  // the bones a muscle lies on at rest: one of its points within 4 mm of the bone's surface
+  _touching( id, part ) {
+    if ( part._touch ) return part._touch;
+    const out = new Set(), rest = this.saved.get( id )?.pos || part.mesh?.geometry.getAttribute( 'position' )?.array;
+    if ( ! rest ) return out;
+    const H = 0.008, hash = new Map();
+    for ( let i = 0; i < rest.length; i += 3 ) {
+      const key = Math.floor( rest[ i ] / H ) + ',' + Math.floor( rest[ i + 1 ] / H ) + ',' + Math.floor( rest[ i + 2 ] / H );
+      let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
+      l.push( i );
+    }
+    const b = part.def.bbox, pad = 0.01, R = 0.004;
+    for ( const [ bid, q ] of this.v.parts ) {
+      if ( ( q.def.layer && q.def.layer !== 'bone' ) || ( q.def.class && q.def.class !== 'bone' ) || ! q.mesh || ! q.def.bbox ) continue;
+      const c = q.def.bbox;
+      if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
+           c.min[ 2 ] > b.max[ 2 ] + pad || c.max[ 2 ] < b.min[ 2 ] - pad ) continue;
+      const pos = q.mesh.geometry.getAttribute( 'position' );
+      if ( ! pos ) continue;
+      search: for ( let i = 0; i < pos.count; i ++ ) {
+        const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
+        if ( x < b.min[ 0 ] - R || x > b.max[ 0 ] + R || y < b.min[ 1 ] - R || y > b.max[ 1 ] + R || z < b.min[ 2 ] - R || z > b.max[ 2 ] + R ) continue;
+        const cx = Math.floor( x / H ), cy = Math.floor( y / H ), cz = Math.floor( z / H );
+        for ( let a = - 1; a <= 1; a ++ ) for ( let e = - 1; e <= 1; e ++ ) for ( let d = - 1; d <= 1; d ++ ) {
+          const l = hash.get( ( cx + a ) + ',' + ( cy + e ) + ',' + ( cz + d ) );
+          if ( l ) for ( const k of l ) if ( Math.hypot( rest[ k ] - x, rest[ k + 1 ] - y, rest[ k + 2 ] - z ) < R ) { out.add( bid ); break search; }
+        }
+      }
+    }
+    return ( part._touch = out );
+  }
+
+  // how free a resting point is to swell or thin: 0 on a bone (an attachment) .. 1 from 20 mm away (cached by point)
+  _free( part, R0 ) {
+    if ( ! part._boneHash ) {
+      const H = 0.01, hash = new Map(), b = part.def.bbox, pad = 0.025;
+      for ( const [ , q ] of this.v.parts ) {
+        if ( ( q.def.layer && q.def.layer !== 'bone' ) || ( q.def.class && q.def.class !== 'bone' ) || ! q.mesh || ! q.def.bbox ) continue;
+        const pos = q.mesh.geometry.getAttribute( 'position' );
+        if ( ! pos ) continue;
+        for ( let i = 0; i < pos.count; i ++ ) {
+          const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
+          if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
+          const key = Math.floor( x / H ) + ',' + Math.floor( y / H ) + ',' + Math.floor( z / H );
+          let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
+          l.push( x, y, z );
+        }
+      }
+      part._boneHash = { H, hash };
+      part._freeW = new Map();
+    }
+    const key = R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
+    let f = part._freeW.get( key );
+    if ( f !== undefined ) return f;
+    const { H, hash } = part._boneHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
+    let m = 0.02 * 0.02;
+    for ( let a = - 2; a <= 2; a ++ ) for ( let c = - 2; c <= 2; c ++ ) for ( let d = - 2; d <= 2; d ++ ) {
+      const l = hash.get( ( cx + a ) + ',' + ( cy + c ) + ',' + ( cz + d ) );
+      if ( l ) for ( let k = 0; k < l.length; k += 3 ) {
+        const dx = l[ k ] - R0.x, dy = l[ k + 1 ] - R0.y, dz = l[ k + 2 ] - R0.z, dd = dx * dx + dy * dy + dz * dz;
+        if ( dd < m ) m = dd;
+      }
+    }
+    f = smooth( 0.003, 0.02, Math.sqrt( m ) );
+    part._freeW.set( key, f );
+    return f;
+  }
+
   // a contract motion without an axis: from the fixed end toward the muscle's centre
   _axisFrom( part, F ) {
     const c = part.def.center;
@@ -184,8 +259,17 @@ export class MuscleMotion {
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
            c.min[ 2 ] > b.max[ 2 ] + pad || c.max[ 2 ] < b.min[ 2 ] - pad ) continue;
-      const pos = q.mesh.geometry.getAttribute( 'position' ), step = Math.max( 1, Math.floor( pos.count / 96 ) ), pts = [];
-      for ( let i = 0; i < pos.count; i += step ) pts.push( pos.getX( i ), pos.getY( i ), pos.getZ( i ) );
+      // (2026-12-18) the bone's points near the muscle, up to 400 of them: a coarse sample of the whole bone (96 points
+      // over a femur) left an attachment nearer the other bone's sample, so it slid off its own bone
+      const pos = q.mesh.geometry.getAttribute( 'position' ), near = [], pts = [];
+      for ( let i = 0; i < pos.count; i ++ ) {
+        const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
+        if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
+        near.push( i );
+      }
+      if ( ! near.length ) continue;
+      const step = Math.max( 1, near.length / 400 );
+      for ( let k = 0; k < near.length; k += step ) { const i = near[ Math.floor( k ) ]; pts.push( pos.getX( i ), pos.getY( i ), pos.getZ( i ) ); }
       out.push( { id, pts } );
     }
     return ( part._skinBones = out );
@@ -290,14 +374,25 @@ export class MuscleMotion {
   }
 
   _restoreMesh( id ) {
-    const part = this.v.parts.get( id ), s = this.saved.get( id );
-    if ( part?.mesh && s && s.g === part.mesh.geometry ) { // (another level's geometry was never changed)
+    const s = this.saved.get( id );
+    // (2026-12-18) the geometry that was bent, whether or not it is still on screen: the first Play turns the view
+    // in, the detailed level replaces the light one mid-motion, and the light one stayed bent (seen on zooming out)
+    if ( s?.g?.getAttribute( 'position' ) ) {
       const g = s.g;
       g.getAttribute( 'position' ).array.set( s.pos ); g.getAttribute( 'position' ).needsUpdate = true;
       if ( s.nrm ) { g.getAttribute( 'normal' ).array.set( s.nrm ); g.getAttribute( 'normal' ).needsUpdate = true; }
       g.computeBoundingSphere();
     }
     this.saved.delete( id );
+  }
+
+  // another level of detail came on screen: every bent geometry back to rest, then this pose again on the new one
+  relevel() {
+    for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
+    this._linesBack();
+    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = null; }
+    this.plan = new Map();
+    this.set( this.t );
   }
 
   _reset( id ) {
