@@ -1787,7 +1787,7 @@ class NotePage {
       a.style.color = labelColour( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
-      // the Vietnamese page: the official Latin name after the answer, on the same line (a line of its
+      // the official Latin name after the answer, on the same line (a line of its
       // own would sit beside the next row's number)
       const la = latinOf( this.label.pins[ i ]?.id );
       const nw = la ? textWidth( names[ i ], '400 13px ' + LABEL_FONT ) + 10 : 0;
