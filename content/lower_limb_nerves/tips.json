@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "about": "Memory tips for the leg nerves. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {},
+ "checked": {
+  "nerve.iliohypogastric": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.ilioinguinal": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.genitofemoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.lateral_femoral_cutaneous": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.saphenous": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.obturator": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.superior_gluteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.inferior_gluteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.to_piriformis": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.to_obturator_internus": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.to_quadratus_femoris": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.posterior_femoral_cutaneous": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.pudendal": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.sciatic": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.tibial": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.medial_plantar": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.lateral_plantar": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.medial_sural_cutaneous": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.sural": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.common_fibular": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.lateral_sural_cutaneous": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.superficial_fibular": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ],
+  "nerve.deep_fibular": [
+   "wp-anatomy-mnemonics",
+   "tma-lumbar-plexus",
+   "tma-sacral-plexus"
+  ]
+ }
+}

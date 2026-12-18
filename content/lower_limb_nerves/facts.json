@@ -1,0 +1,2033 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.lower_limb_nerves.iliohypogastric.origin",
+   "about": "nerve.iliohypogastric",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh chậu hạ vị tách từ đám rối thắt lưng, rễ L1 (có thêm sợi từ T12).",
+    "en": "The iliohypogastric nerve comes from the lumbar plexus, root L1 (with fibres from T12)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "wp-iliohypogastric-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.iliohypogastric.function",
+   "about": "nerve.iliohypogastric",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh chậu hạ vị vận động cơ chéo bụng trong và cơ ngang bụng, cảm giác da vùng mông phía trên ngoài và vùng trên xương mu.",
+    "en": "The iliohypogastric nerve supplies internal oblique and transversus abdominis, and the skin of the upper lateral buttock and the suprapubic region."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "wp-iliohypogastric-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.ilioinguinal.origin",
+   "about": "nerve.ilioinguinal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh chậu bẹn tách từ đám rối thắt lưng, rễ L1.",
+    "en": "The ilio-inguinal nerve comes from the lumbar plexus, root L1."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "wp-ilioinguinal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.ilioinguinal.function",
+   "about": "nerve.ilioinguinal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh chậu bẹn vận động cơ chéo bụng trong và cơ ngang bụng, cảm giác da phía trên mặt trong đùi và da vùng sinh dục ngoài phía trước.",
+    "en": "The ilio-inguinal nerve supplies internal oblique and transversus abdominis, and the skin of the upper medial thigh and the front of the external genitalia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "wp-ilioinguinal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.genitofemoral.origin",
+   "about": "nerve.genitofemoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh sinh dục đùi tách từ đám rối thắt lưng, rễ L1–L2.",
+    "en": "The genitofemoral nerve comes from the lumbar plexus, roots L1–L2."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.genitofemoral.function",
+   "about": "nerve.genitofemoral",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh sinh dục đùi vận động cơ bìu (nhánh sinh dục), cảm giác da bìu phía trước và da phía trên mặt trước đùi (nhánh đùi).",
+    "en": "The genitofemoral nerve supplies cremaster (genital branch), and the skin of the front of the scrotum and of the upper front of the thigh (femoral branch)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.lateral_femoral_cutaneous.origin",
+   "about": "nerve.lateral_femoral_cutaneous",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bì đùi ngoài tách từ đám rối thắt lưng, rễ L2–L3.",
+    "en": "The lateral femoral cutaneous nerve comes from the lumbar plexus, roots L2–L3."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.lateral_femoral_cutaneous.function",
+   "about": "nerve.lateral_femoral_cutaneous",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bì đùi ngoài chỉ có cảm giác: da mặt ngoài đùi.",
+    "en": "The lateral femoral cutaneous nerve is sensory only: the skin of the lateral thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.femoral.origin",
+   "about": "nerve.femoral",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh đùi tách từ đám rối thắt lưng, rễ L2–L4.",
+    "en": "The femoral nerve comes from the lumbar plexus, roots L2–L4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.femoral.function",
+   "about": "nerve.femoral",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh đùi vận động cơ tứ đầu đùi, cơ may và cơ lược, cảm giác da mặt trước đùi.",
+    "en": "The femoral nerve supplies quadriceps femoris, sartorius and pectineus, and the skin of the front of the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-femoral-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.saphenous.origin",
+   "about": "nerve.saphenous",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh hiển là nhánh tận cảm giác của thần kinh đùi.",
+    "en": "The saphenous nerve is a sensory terminal branch of the femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-saphenous-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.saphenous.function",
+   "about": "nerve.saphenous",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh hiển chỉ có cảm giác: da mặt trong cẳng chân và bờ trong bàn chân.",
+    "en": "The saphenous nerve is sensory only: the skin of the medial leg and the medial side of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-saphenous-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.obturator.origin",
+   "about": "nerve.obturator",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bịt tách từ đám rối thắt lưng, rễ L2–L4.",
+    "en": "The obturator nerve comes from the lumbar plexus, roots L2–L4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.obturator.function",
+   "about": "nerve.obturator",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bịt vận động các cơ khép đùi, cơ thon và cơ bịt ngoài, cảm giác da mặt trong đùi.",
+    "en": "The obturator nerve supplies the adductors of the thigh, gracilis and obturator externus, and the skin of the medial thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.superior_gluteal.origin",
+   "about": "nerve.superior_gluteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh mông trên tách từ đám rối cùng, rễ L4–S1.",
+    "en": "The superior gluteal nerve comes from the sacral plexus, roots L4–S1."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.superior_gluteal.function",
+   "about": "nerve.superior_gluteal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh mông trên vận động cơ mông nhỡ, cơ mông bé và cơ căng mạc đùi; không có nhánh cảm giác da.",
+    "en": "The superior gluteal nerve supplies gluteus medius, gluteus minimus and tensor fasciae latae; it has no skin branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.inferior_gluteal.origin",
+   "about": "nerve.inferior_gluteal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh mông dưới tách từ đám rối cùng, rễ L5–S2.",
+    "en": "The inferior gluteal nerve comes from the sacral plexus, roots L5–S2."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.inferior_gluteal.function",
+   "about": "nerve.inferior_gluteal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh mông dưới vận động cơ mông lớn; không có nhánh cảm giác da.",
+    "en": "The inferior gluteal nerve supplies gluteus maximus; it has no skin branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.to_piriformis.origin",
+   "about": "nerve.to_piriformis",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh cơ hình lê là một nhánh nhỏ của đám rối cùng.",
+    "en": "The nerve to piriformis is a small branch of the sacral plexus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "wp-nerve-to-piriformis"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.to_piriformis.function",
+   "about": "nerve.to_piriformis",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh cơ hình lê vận động cơ hình lê.",
+    "en": "The nerve to piriformis supplies piriformis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "wp-nerve-to-piriformis"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.to_obturator_internus.origin",
+   "about": "nerve.to_obturator_internus",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh cơ bịt trong tách từ đám rối cùng, rễ L5–S2.",
+    "en": "The nerve to obturator internus comes from the sacral plexus, roots L5–S2."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-nerve-to-obturator-internus"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.to_obturator_internus.function",
+   "about": "nerve.to_obturator_internus",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh cơ bịt trong vận động cơ bịt trong và cơ sinh đôi trên.",
+    "en": "The nerve to obturator internus supplies obturator internus and superior gemellus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-nerve-to-obturator-internus"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.to_quadratus_femoris.origin",
+   "about": "nerve.to_quadratus_femoris",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh cơ vuông đùi tách từ đám rối cùng, rễ L4–S1.",
+    "en": "The nerve to quadratus femoris comes from the sacral plexus, roots L4–S1."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-nerve-to-quadratus-femoris"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.to_quadratus_femoris.function",
+   "about": "nerve.to_quadratus_femoris",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh cơ vuông đùi vận động cơ vuông đùi và cơ sinh đôi dưới.",
+    "en": "The nerve to quadratus femoris supplies quadratus femoris and inferior gemellus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-nerve-to-quadratus-femoris"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.posterior_femoral_cutaneous.origin",
+   "about": "nerve.posterior_femoral_cutaneous",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bì đùi sau tách từ đám rối cùng, rễ S1–S3.",
+    "en": "The posterior femoral cutaneous nerve comes from the sacral plexus, roots S1–S3."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.posterior_femoral_cutaneous.function",
+   "about": "nerve.posterior_femoral_cutaneous",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bì đùi sau chỉ có cảm giác: da phần dưới mông và mặt sau đùi.",
+    "en": "The posterior femoral cutaneous nerve is sensory only: the skin of the lower buttock and the back of the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.pudendal.origin",
+   "about": "nerve.pudendal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh thẹn tách từ đám rối cùng, rễ S2–S4.",
+    "en": "The pudendal nerve comes from the sacral plexus, roots S2–S4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "wp-pudendal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.pudendal.function",
+   "about": "nerve.pudendal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh thẹn vận động các cơ đáy chậu, cơ thắt ngoài hậu môn và cơ thắt ngoài niệu đạo, cảm giác da vùng đáy chậu và cơ quan sinh dục ngoài.",
+    "en": "The pudendal nerve supplies the perineal muscles and the external anal and urethral sphincters, and the skin of the perineum and the external genitalia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "wp-pudendal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.sciatic.origin",
+   "about": "nerve.sciatic",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh ngồi tách từ đám rối cùng, rễ L4–S3.",
+    "en": "The sciatic nerve comes from the sacral plexus, roots L4–S3."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.sciatic.function",
+   "about": "nerve.sciatic",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh ngồi vận động các cơ vùng đùi sau và phần ụ ngồi của cơ khép lớn; qua hai nhánh tận, nó chi phối cẳng chân và bàn chân.",
+    "en": "The sciatic nerve supplies the hamstrings and the hamstring part of adductor magnus; through its two terminal branches it supplies the leg and foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.tibial.origin",
+   "about": "nerve.tibial",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh chày là một trong hai nhánh tận của thần kinh ngồi, tách ra ở đỉnh hố khoeo.",
+    "en": "The tibial nerve is one of the two terminal branches of the sciatic nerve, arising at the apex of the popliteal fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.tibial.function",
+   "about": "nerve.tibial",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh chày vận động các cơ vùng cẳng chân sau và hầu hết các cơ gan chân, cảm giác da gan chân.",
+    "en": "The tibial nerve supplies the muscles of the back of the leg and most muscles of the sole, and the skin of the sole."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.medial_plantar.origin",
+   "about": "nerve.medial_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gan chân trong là nhánh tận của thần kinh chày.",
+    "en": "The medial plantar nerve is a terminal branch of the tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-medial-plantar-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.medial_plantar.function",
+   "about": "nerve.medial_plantar",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gan chân trong vận động cơ giạng ngón chân cái, cơ gấp các ngón chân ngắn, cơ gấp ngón chân cái ngắn và cơ giun thứ nhất, cảm giác da phần trong gan chân.",
+    "en": "The medial plantar nerve supplies abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical, and the skin of the medial sole."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-medial-plantar-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.lateral_plantar.origin",
+   "about": "nerve.lateral_plantar",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài là nhánh tận của thần kinh chày.",
+    "en": "The lateral plantar nerve is a terminal branch of the tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.lateral_plantar.function",
+   "about": "nerve.lateral_plantar",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài vận động cơ vuông gan chân, cơ giạng ngón chân út, cơ gấp ngón chân út ngắn, cơ khép ngón chân cái, các cơ gian cốt và ba cơ giun ngoài, cảm giác da phần ngoài gan chân và ngón út.",
+    "en": "The lateral plantar nerve supplies quadratus plantae, abductor digiti minimi, flexor digiti minimi brevis, adductor hallucis, the interossei and the lateral three lumbricals, and the skin of the lateral sole and the little toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    },
+    {
+     "ref": "tma-foot-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.medial_sural_cutaneous.origin",
+   "about": "nerve.medial_sural_cutaneous",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bì bắp chân trong là nhánh của thần kinh chày.",
+    "en": "The medial sural cutaneous nerve is a branch of the tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-medial-sural-cutaneous-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.medial_sural_cutaneous.function",
+   "about": "nerve.medial_sural_cutaneous",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bì bắp chân trong chỉ có cảm giác: da mặt sau cẳng chân.",
+    "en": "The medial sural cutaneous nerve is sensory only: the skin of the back of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-medial-sural-cutaneous-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.sural.origin",
+   "about": "nerve.sural",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bắp chân được tạo bởi thần kinh bì bắp chân trong hợp với nhánh thông mác của thần kinh mác chung.",
+    "en": "The sural nerve is formed by the medial sural cutaneous nerve joined by the sural communicating branch of the common fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-sural-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.sural.function",
+   "about": "nerve.sural",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bắp chân chỉ có cảm giác: da phần dưới mặt sau ngoài cẳng chân và bờ ngoài bàn chân.",
+    "en": "The sural nerve is sensory only: the skin of the lower back of the leg and the lateral side of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-sural-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.common_fibular.origin",
+   "about": "nerve.common_fibular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh mác chung là một trong hai nhánh tận của thần kinh ngồi, tách ra ở đỉnh hố khoeo.",
+    "en": "The common fibular nerve is one of the two terminal branches of the sciatic nerve, arising at the apex of the popliteal fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.common_fibular.function",
+   "about": "nerve.common_fibular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh mác chung vận động đầu ngắn cơ nhị đầu đùi; qua thần kinh mác nông và mác sâu, nó chi phối các cơ khu cẳng chân ngoài, khu cẳng chân trước và mu chân.",
+    "en": "The common fibular nerve supplies the short head of biceps femoris; through the superficial and deep fibular nerves it supplies the lateral and anterior leg muscles and the dorsum of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "tma-sacral-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.lateral_sural_cutaneous.origin",
+   "about": "nerve.lateral_sural_cutaneous",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh bì bắp chân ngoài là nhánh của thần kinh mác chung.",
+    "en": "The lateral sural cutaneous nerve is a branch of the common fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "tma-common-fibular-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.lateral_sural_cutaneous.function",
+   "about": "nerve.lateral_sural_cutaneous",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh bì bắp chân ngoài chỉ có cảm giác: da mặt ngoài cẳng chân.",
+    "en": "The lateral sural cutaneous nerve is sensory only: the skin of the lateral leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "tma-common-fibular-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.superficial_fibular.origin",
+   "about": "nerve.superficial_fibular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh mác nông là nhánh tận của thần kinh mác chung, tách ra ở cổ xương mác.",
+    "en": "The superficial fibular nerve is a terminal branch of the common fibular nerve, arising at the neck of the fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-superficial-fibular-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.superficial_fibular.function",
+   "about": "nerve.superficial_fibular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh mác nông vận động cơ mác dài và cơ mác ngắn, cảm giác da phần dưới mặt ngoài cẳng chân và phần lớn mu chân.",
+    "en": "The superficial fibular nerve supplies fibularis longus and fibularis brevis, and the skin of the lower lateral leg and most of the dorsum of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-superficial-fibular-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.deep_fibular.origin",
+   "about": "nerve.deep_fibular",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh mác sâu là nhánh tận của thần kinh mác chung, tách ra ở cổ xương mác.",
+    "en": "The deep fibular nerve is a terminal branch of the common fibular nerve, arising at the neck of the fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-deep-fibular-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.deep_fibular.function",
+   "about": "nerve.deep_fibular",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh mác sâu vận động các cơ khu cẳng chân trước và các cơ mu chân, cảm giác da kẽ ngón chân thứ nhất.",
+    "en": "The deep fibular nerve supplies the muscles of the anterior leg and of the dorsum of the foot, and the skin of the first web space."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-deep-fibular-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.gluteus_maximus.inferior_gluteal",
+   "about": "nerve.inferior_gluteal",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mông dưới chi phối vận động cơ mông lớn.",
+    "en": "The inferior gluteal nerve supplies gluteus maximus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.gluteus_maximus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.gluteus_medius.superior_gluteal",
+   "about": "nerve.superior_gluteal",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mông trên chi phối vận động cơ mông nhỡ.",
+    "en": "The superior gluteal nerve supplies gluteus medius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.gluteus_medius"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.gluteus_minimus.superior_gluteal",
+   "about": "nerve.superior_gluteal",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mông trên chi phối vận động cơ mông bé.",
+    "en": "The superior gluteal nerve supplies gluteus minimus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.gluteus_minimus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.tensor_fasciae_latae.superior_gluteal",
+   "about": "nerve.superior_gluteal",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mông trên chi phối vận động cơ căng mạc đùi.",
+    "en": "The superior gluteal nerve supplies tensor fasciae latae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.tensor_fasciae_latae"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.piriformis.to_piriformis",
+   "about": "nerve.to_piriformis",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ hình lê chi phối vận động cơ hình lê.",
+    "en": "The nerve to piriformis supplies piriformis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "wp-nerve-to-piriformis"
+    }
+   ],
+   "muscle": "muscle.piriformis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.obturator_internus.to_obturator_internus",
+   "about": "nerve.to_obturator_internus",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ bịt trong chi phối vận động cơ bịt trong.",
+    "en": "The nerve to obturator internus supplies obturator internus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.obturator_internus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.superior_gemellus.to_obturator_internus",
+   "about": "nerve.to_obturator_internus",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ bịt trong chi phối vận động cơ sinh đôi trên.",
+    "en": "The nerve to obturator internus supplies superior gemellus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.superior_gemellus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.inferior_gemellus.to_quadratus_femoris",
+   "about": "nerve.to_quadratus_femoris",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ vuông đùi chi phối vận động cơ sinh đôi dưới.",
+    "en": "The nerve to quadratus femoris supplies inferior gemellus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.inferior_gemellus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.quadratus_femoris.to_quadratus_femoris",
+   "about": "nerve.to_quadratus_femoris",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh cơ vuông đùi chi phối vận động cơ vuông đùi.",
+    "en": "The nerve to quadratus femoris supplies quadratus femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-muscles"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.quadratus_femoris"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.obturator_externus.obturator",
+   "about": "nerve.obturator",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh bịt chi phối vận động cơ bịt ngoài.",
+    "en": "The obturator nerve supplies obturator externus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.obturator_externus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.iliacus.femoral",
+   "about": "nerve.femoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh đùi chi phối vận động cơ chậu.",
+    "en": "The femoral nerve supplies iliacus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "wp-iliacus"
+    }
+   ],
+   "muscle": "muscle.iliacus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.sartorius.femoral",
+   "about": "nerve.femoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh đùi chi phối vận động cơ may.",
+    "en": "The femoral nerve supplies sartorius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-femoral-nerve"
+    }
+   ],
+   "muscle": "muscle.sartorius"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.rectus_femoris.femoral",
+   "about": "nerve.femoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh đùi chi phối vận động cơ thẳng đùi.",
+    "en": "The femoral nerve supplies rectus femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-femoral-nerve"
+    }
+   ],
+   "muscle": "muscle.rectus_femoris"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.vastus_lateralis.femoral",
+   "about": "nerve.femoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh đùi chi phối vận động cơ rộng ngoài.",
+    "en": "The femoral nerve supplies vastus lateralis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-femoral-nerve"
+    }
+   ],
+   "muscle": "muscle.vastus_lateralis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.vastus_medialis.femoral",
+   "about": "nerve.femoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh đùi chi phối vận động cơ rộng trong.",
+    "en": "The femoral nerve supplies vastus medialis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-femoral-nerve"
+    }
+   ],
+   "muscle": "muscle.vastus_medialis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.vastus_intermedius.femoral",
+   "about": "nerve.femoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh đùi chi phối vận động cơ rộng giữa.",
+    "en": "The femoral nerve supplies vastus intermedius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-femoral-nerve"
+    }
+   ],
+   "muscle": "muscle.vastus_intermedius"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.pectineus.femoral",
+   "about": "nerve.femoral",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh đùi chi phối vận động cơ lược.",
+    "en": "The femoral nerve supplies pectineus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "wp-femoral-nerve"
+    }
+   ],
+   "muscle": "muscle.pectineus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.adductor_longus.obturator",
+   "about": "nerve.obturator",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh bịt chi phối vận động cơ khép dài.",
+    "en": "The obturator nerve supplies adductor longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.adductor_longus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.adductor_brevis.obturator",
+   "about": "nerve.obturator",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh bịt chi phối vận động cơ khép ngắn.",
+    "en": "The obturator nerve supplies adductor brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.adductor_brevis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.adductor_magnus.obturator",
+   "about": "nerve.obturator",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh bịt chi phối vận động phần cơ khép của cơ khép lớn.",
+    "en": "The obturator nerve supplies the adductor part of adductor magnus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.adductor_magnus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.adductor_magnus.sciatic",
+   "about": "nerve.sciatic",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngồi chi phối vận động phần ụ ngồi (phần gân kheo) của cơ khép lớn.",
+    "en": "The sciatic nerve supplies the hamstring part of adductor magnus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.adductor_magnus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.gracilis.obturator",
+   "about": "nerve.obturator",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh bịt chi phối vận động cơ thon.",
+    "en": "The obturator nerve supplies gracilis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lumbar-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.gracilis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.biceps_femoris.sciatic",
+   "about": "nerve.sciatic",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngồi chi phối vận động đầu dài cơ nhị đầu đùi.",
+    "en": "The sciatic nerve supplies the long head of biceps femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.biceps_femoris"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.semitendinosus.sciatic",
+   "about": "nerve.sciatic",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngồi chi phối vận động cơ bán gân.",
+    "en": "The sciatic nerve supplies semitendinosus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.semitendinosus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.semimembranosus.sciatic",
+   "about": "nerve.sciatic",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh ngồi chi phối vận động cơ bán màng.",
+    "en": "The sciatic nerve supplies semimembranosus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.semimembranosus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.short_head_of_biceps_femoris.common_fibular",
+   "about": "nerve.common_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác chung chi phối vận động đầu ngắn cơ nhị đầu đùi.",
+    "en": "The common fibular nerve supplies short head of biceps femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "tma-sacral-plexus"
+    }
+   ],
+   "muscle": "muscle.short_head_of_biceps_femoris"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.tibialis_anterior.deep_fibular",
+   "about": "nerve.deep_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác sâu chi phối vận động cơ chày trước.",
+    "en": "The deep fibular nerve supplies tibialis anterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-deep-fibular-nerve"
+    }
+   ],
+   "muscle": "muscle.tibialis_anterior"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.extensor_digitorum_longus.deep_fibular",
+   "about": "nerve.deep_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác sâu chi phối vận động cơ duỗi các ngón chân dài.",
+    "en": "The deep fibular nerve supplies extensor digitorum longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-deep-fibular-nerve"
+    }
+   ],
+   "muscle": "muscle.extensor_digitorum_longus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.extensor_hallucis_longus.deep_fibular",
+   "about": "nerve.deep_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác sâu chi phối vận động cơ duỗi ngón chân cái dài.",
+    "en": "The deep fibular nerve supplies extensor hallucis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-deep-fibular-nerve"
+    }
+   ],
+   "muscle": "muscle.extensor_hallucis_longus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.fibularis_tertius.deep_fibular",
+   "about": "nerve.deep_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác sâu chi phối vận động cơ mác ba.",
+    "en": "The deep fibular nerve supplies fibularis tertius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-deep-fibular-nerve"
+    },
+    {
+     "ref": "wp-fibularis-tertius"
+    }
+   ],
+   "muscle": "muscle.fibularis_tertius"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.extensor_digitorum_brevis.deep_fibular",
+   "about": "nerve.deep_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác sâu chi phối vận động cơ duỗi các ngón chân ngắn.",
+    "en": "The deep fibular nerve supplies extensor digitorum brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-deep-fibular-nerve"
+    }
+   ],
+   "muscle": "muscle.extensor_digitorum_brevis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.extensor_hallucis_brevis.deep_fibular",
+   "about": "nerve.deep_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác sâu chi phối vận động cơ duỗi ngón chân cái ngắn.",
+    "en": "The deep fibular nerve supplies extensor hallucis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-deep-fibular-nerve"
+    }
+   ],
+   "muscle": "muscle.extensor_hallucis_brevis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.fibularis_longus.superficial_fibular",
+   "about": "nerve.superficial_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác nông chi phối vận động cơ mác dài.",
+    "en": "The superficial fibular nerve supplies fibularis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-superficial-fibular-nerve"
+    }
+   ],
+   "muscle": "muscle.fibularis_longus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.fibularis_brevis.superficial_fibular",
+   "about": "nerve.superficial_fibular",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh mác nông chi phối vận động cơ mác ngắn.",
+    "en": "The superficial fibular nerve supplies fibularis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-common-fibular-nerve"
+    },
+    {
+     "ref": "wp-superficial-fibular-nerve"
+    }
+   ],
+   "muscle": "muscle.fibularis_brevis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.gastrocnemius.tibial",
+   "about": "nerve.tibial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh chày chi phối vận động cơ bụng chân.",
+    "en": "The tibial nerve supplies gastrocnemius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.gastrocnemius"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.soleus.tibial",
+   "about": "nerve.tibial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh chày chi phối vận động cơ dép.",
+    "en": "The tibial nerve supplies soleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.soleus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.plantaris.tibial",
+   "about": "nerve.tibial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh chày chi phối vận động cơ gan chân.",
+    "en": "The tibial nerve supplies plantaris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.plantaris"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.popliteus.tibial",
+   "about": "nerve.tibial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh chày chi phối vận động cơ khoeo.",
+    "en": "The tibial nerve supplies popliteus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.popliteus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.tibialis_posterior.tibial",
+   "about": "nerve.tibial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh chày chi phối vận động cơ chày sau.",
+    "en": "The tibial nerve supplies tibialis posterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.tibialis_posterior"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.flexor_digitorum_longus.tibial",
+   "about": "nerve.tibial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh chày chi phối vận động cơ gấp các ngón chân dài.",
+    "en": "The tibial nerve supplies flexor digitorum longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.flexor_digitorum_longus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.flexor_hallucis_longus.tibial",
+   "about": "nerve.tibial",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh chày chi phối vận động cơ gấp ngón chân cái dài.",
+    "en": "The tibial nerve supplies flexor hallucis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "uams-nerves-lower-limb"
+    }
+   ],
+   "muscle": "muscle.flexor_hallucis_longus"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.abductor_hallucis.medial_plantar",
+   "about": "nerve.medial_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân trong chi phối vận động cơ giạng ngón chân cái.",
+    "en": "The medial plantar nerve supplies abductor hallucis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-medial-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.abductor_hallucis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.flexor_digitorum_brevis.medial_plantar",
+   "about": "nerve.medial_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân trong chi phối vận động cơ gấp các ngón chân ngắn.",
+    "en": "The medial plantar nerve supplies flexor digitorum brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-medial-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.flexor_digitorum_brevis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.flexor_hallucis_brevis.medial_plantar",
+   "about": "nerve.medial_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân trong chi phối vận động cơ gấp ngón chân cái ngắn.",
+    "en": "The medial plantar nerve supplies flexor hallucis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-medial-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.flexor_hallucis_brevis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.lumbricals.medial_plantar",
+   "about": "nerve.medial_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân trong chi phối vận động cơ giun thứ nhất.",
+    "en": "The medial plantar nerve supplies the first lumbrical."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-medial-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.lumbricals"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.lumbricals.lateral_plantar",
+   "about": "nerve.lateral_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài chi phối vận động ba cơ giun ngoài.",
+    "en": "The lateral plantar nerve supplies the lateral three lumbricals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.lumbricals"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.abductor_digiti_minimi.lateral_plantar",
+   "about": "nerve.lateral_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài chi phối vận động cơ giạng ngón chân út.",
+    "en": "The lateral plantar nerve supplies abductor digiti minimi."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.abductor_digiti_minimi"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.quadratus_plantae.lateral_plantar",
+   "about": "nerve.lateral_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài chi phối vận động cơ vuông gan chân.",
+    "en": "The lateral plantar nerve supplies quadratus plantae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.quadratus_plantae"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.adductor_hallucis.lateral_plantar",
+   "about": "nerve.lateral_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài chi phối vận động cơ khép ngón chân cái.",
+    "en": "The lateral plantar nerve supplies adductor hallucis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.adductor_hallucis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.flexor_digiti_minimi_brevis.lateral_plantar",
+   "about": "nerve.lateral_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài chi phối vận động cơ gấp ngón chân út ngắn.",
+    "en": "The lateral plantar nerve supplies flexor digiti minimi brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.flexor_digiti_minimi_brevis"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.dorsal_interossei.lateral_plantar",
+   "about": "nerve.lateral_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài chi phối vận động các cơ gian cốt mu chân.",
+    "en": "The lateral plantar nerve supplies dorsal interossei."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.dorsal_interossei"
+  },
+  {
+   "id": "f.lower_limb_nerves.supply.plantar_interossei.lateral_plantar",
+   "about": "nerve.lateral_plantar",
+   "kind": "innervation",
+   "text": {
+    "vi": "Thần kinh gan chân ngoài chi phối vận động các cơ gian cốt gan chân.",
+    "en": "The lateral plantar nerve supplies plantar interossei."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-lateral-plantar-nerve"
+    }
+   ],
+   "muscle": "muscle.plantar_interossei"
+  },
+  {
+   "id": "f.lower_limb_nerves.tibial.behind_medial_malleolus",
+   "about": "nerve.tibial.behind_medial_malleolus",
+   "kind": "course",
+   "text": {
+    "vi": "Thần kinh chày đi sau và dưới mắt cá trong, qua ống cổ chân dưới mạc giữ gân gấp.",
+    "en": "The tibial nerve passes behind and below the medial malleolus, through the tarsal tunnel under the flexor retinaculum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tibial-nerve"
+    },
+    {
+     "ref": "tma-tarsal-tunnel"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.pudendal.ischial_spine",
+   "about": "nerve.pudendal.ischial_spine",
+   "kind": "course",
+   "text": {
+    "vi": "Thần kinh thẹn ra khỏi chậu hông qua lỗ ngồi lớn, vòng quanh gai ngồi và dây chằng cùng gai rồi vào lại qua lỗ ngồi bé.",
+    "en": "The pudendal nerve leaves the pelvis through the greater sciatic foramen, passes around the ischial spine and sacrospinous ligament, and re-enters through the lesser sciatic foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-sacral-plexus"
+    },
+    {
+     "ref": "wp-pudendal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.n_lumbar_plexus",
+   "about": "n_lumbar_plexus",
+   "kind": "origin",
+   "text": {
+    "vi": "Đám rối thắt lưng được tạo bởi ngành trước các thần kinh gai sống thắt lưng 1 đến 4 (L1–L4).",
+    "en": "The lumbar plexus is formed by the anterior rami of the first to fourth lumbar spinal nerves (L1–L4)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "tma-lumbar-plexus"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_nerves.n_sacral_plexus",
+   "about": "n_sacral_plexus",
+   "kind": "origin",
+   "text": {
+    "vi": "Đám rối cùng được tạo bởi thân thắt lưng cùng (L4–L5) và ngành trước các thần kinh gai sống cùng 1 đến 4 (S1–S4).",
+    "en": "The sacral plexus is formed by the lumbosacral trunk (L4–L5) and the anterior rami of the first to fourth sacral spinal nerves (S1–S4)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-nerves-lower-limb"
+    },
+    {
+     "ref": "tma-sacral-plexus"
+    }
+   ]
+  }
+ ]
+}

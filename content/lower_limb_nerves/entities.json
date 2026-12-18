@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "pack": "lower_limb_nerves",
+ "about": "The leg nerves (tools/nerves/build_content.py).",
+ "entities": [
+  {
+   "id": "nerve.iliohypogastric",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh chậu hạ vị",
+    "en": "iliohypogastric nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.ilioinguinal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh chậu bẹn",
+    "en": "ilio-inguinal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.genitofemoral",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh sinh dục đùi",
+    "en": "genitofemoral nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.lateral_femoral_cutaneous",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bì đùi ngoài",
+    "en": "lateral femoral cutaneous nerve",
+    "vi_alt": [
+     "thần kinh đùi bì ngoài"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.femoral",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh đùi",
+    "en": "femoral nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.saphenous",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh hiển",
+    "en": "saphenous nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.obturator",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bịt",
+    "en": "obturator nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.superior_gluteal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh mông trên",
+    "en": "superior gluteal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.inferior_gluteal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh mông dưới",
+    "en": "inferior gluteal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.to_piriformis",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh cơ hình lê",
+    "en": "nerve to piriformis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.to_obturator_internus",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh cơ bịt trong",
+    "en": "nerve to obturator internus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.to_quadratus_femoris",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh cơ vuông đùi",
+    "en": "nerve to quadratus femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.posterior_femoral_cutaneous",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bì đùi sau",
+    "en": "posterior femoral cutaneous nerve",
+    "vi_alt": [
+     "thần kinh đùi bì sau",
+     "thần kinh hông bé"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.pudendal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh thẹn",
+    "en": "pudendal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.sciatic",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh ngồi",
+    "en": "sciatic nerve",
+    "vi_alt": [
+     "thần kinh tọa",
+     "thần kinh hông to"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.tibial",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh chày",
+    "en": "tibial nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.medial_plantar",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gan chân trong",
+    "en": "medial plantar nerve",
+    "vi_alt": [
+     "thần kinh gan bàn chân trong"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.lateral_plantar",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gan chân ngoài",
+    "en": "lateral plantar nerve",
+    "vi_alt": [
+     "thần kinh gan bàn chân ngoài"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.medial_sural_cutaneous",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bì bắp chân trong",
+    "en": "medial sural cutaneous nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.sural",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bắp chân",
+    "en": "sural nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.common_fibular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh mác chung",
+    "en": "common fibular nerve",
+    "vi_alt": [
+     "thần kinh hông khoeo ngoài"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.lateral_sural_cutaneous",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bì bắp chân ngoài",
+    "en": "lateral sural cutaneous nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.superficial_fibular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh mác nông",
+    "en": "superficial fibular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.deep_fibular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh mác sâu",
+    "en": "deep fibular nerve"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}
