@@ -17,9 +17,11 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-import data_leg as D  # noqa: E402
+import importlib
+REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm (tools/nerves/data_<key>.py)
+D = importlib.import_module('data_' + REGION_KEY)
 
-MID = 'lower_limb_nerves'
+MID = D.MID
 
 
 def read(p):
@@ -55,9 +57,8 @@ def cap(s):
 NATURAL = '#E2C044'   # nerves: the atlas yellow
 CODED = ['#E0B526', '#CFA21A', '#E8C64A', '#BF9415', '#F0D266', '#D8AE2E']
 report = read(f'models/{MID}/build_report.json')
-leg_man = read('models/lower_limb/manifest.json')
-mus = {c['id']: c for c in read('content/lower_limb_muscles/cards.json')['cards']}
-GROUP_OF = {n: g[0] for g in D.GROUPS for n in g[4]}
+leg_man = read(f'models/{D.BONE_REGION}/manifest.json')
+mus = {c['id']: c for f in D.MUSCLE_CARDS for c in read(f)['cards']}
 
 # ---------------------------------------------------------------- facts
 facts, cards, entities, relations = [], [], [], []
@@ -93,11 +94,10 @@ for i, p in enumerate(report['parts']):
         relations.append({'id': f'r.{eid}.branch_of.nerve.{parent}', 'type': 'branch_of', 'a': eid, 'b': 'nerve.' + parent, 'depth': 'core', 'fact': fo['id']})
     cards.append({'id': eid, 'type': 'nerve', 'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': False}, 'home': home,
                   'also': [], 'text': {'core': core, 'extra': []}})
-# the sural nerve is formed by two nerves: both rows
-relations.append({'id': 'r.nerve.sural.branch_of.nerve.medial_sural_cutaneous', 'type': 'branch_of', 'a': 'nerve.sural', 'b': 'nerve.medial_sural_cutaneous',
-                  'depth': 'core', 'fact': f'f.{MID}.sural.origin'})
-relations.append({'id': 'r.nerve.sural.branch_of.nerve.common_fibular', 'type': 'branch_of', 'a': 'nerve.sural', 'b': 'nerve.common_fibular',
-                  'depth': 'core', 'fact': f'f.{MID}.sural.origin'})
+# a nerve formed by two (the sural nerve; the median nerve's two roots): a row for each
+for a, b in getattr(D, 'EXTRA_BRANCH', []):
+    relations.append({'id': f'r.nerve.{a}.branch_of.nerve.{b}', 'type': 'branch_of', 'a': 'nerve.' + a, 'b': 'nerve.' + b,
+                      'depth': 'core', 'fact': f'f.{MID}.{a}.origin'})
 
 # muscle -> nerve
 supply_rows = {}
@@ -125,7 +125,7 @@ for n, cid, *_ in D.COURSE:
 for gid, gvi, gen, gla, members in D.GROUPS:
     t, src = D.GROUP_FACTS[gid]
     f = fact(f'f.{MID}.{gid}', gid, 'origin', t['vi'], t['en'], src)
-    cards.append({'id': gid, 'type': 'group', 'names': {'vi': cap(gvi), 'vi_alt': [], 'en': cap(gen), 'vi_draft': False}, 'home': 'hip',
+    cards.append({'id': gid, 'type': 'group', 'names': {'vi': cap(gvi), 'vi_alt': [], 'en': cap(gen), 'vi_draft': False}, 'home': D.GROUP_HOME,
                   'also': [], 'text': {'core': [line(f)], 'extra': []}})
 
 # ---------------------------------------------------------------- models
@@ -136,38 +136,46 @@ manifest = {
     'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
     'classes': {'nerve': {'en': 'Nerves', 'vi': 'Thần kinh'}},
     'parts': parts, 'vertex_data': report.get('vertex_data'),
-    'licence': leg_man['licence'] + ' Nerve thickness and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).',
+    'licence': leg_man['licence'] + ' ' + D.LICENCE_NOTE,
     'source': report.get('source'),
     'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0},
 }
 write(f'models/{MID}/manifest.json', manifest)
 for fn, empty in (('landmarks.json', {'version': 1, 'section': MID, 'units': 'm', 'frame': 'manifest', 'landmarks': []}),
-                  ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read('models/lower_limb/landmark_regions.json')['palette'], 'marks': {}}),
+                  ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read(f'models/{D.BONE_REGION}/landmark_regions.json')['palette'], 'marks': {}}),
                   ('typical_area_patches.json', {'version': 1, 'section': MID, 'rings': 4, 'segs': 32, 'about': 'none (every nerve landmark is a painted stretch of the nerve)', 'marks': {}})):
     if not os.path.exists(os.path.join(ROOT, f'models/{MID}/{fn}')):
         write(f'models/{MID}/{fn}', empty, True)
 
 # ---------------------------------------------------------------- tree, pack, registry
-tree = {'version': 2, 'section': {'id': MID}, 'label': {'vi': 'Thần kinh chi dưới', 'en': 'Nerves of the lower limb'},
-        'nodes': [{'kind': 'region', 'id': 'n_lower_limb', 'label': {'vi': 'Chi dưới', 'en': 'Lower limb'},
-                   'children': [{'kind': 'layer', 'layer': 'nerve', 'children': [
-                       {'kind': 'group', 'id': gid, 'label': {'vi': cap(gvi), 'en': cap(gen)}, 'children': ['nerve.' + n for n in members]}
-                       for gid, gvi, gen, gla, members in D.GROUPS]}]}]}
+GROUPS = {g[0]: g for g in D.GROUPS}
+
+
+def gnode(gid):
+    g = GROUPS[gid]
+    return {'kind': 'group', 'id': gid, 'label': {'vi': cap(g[1]), 'en': cap(g[2])},
+            'children': [gnode(x) if x in GROUPS else 'nerve.' + x for x in g[4]]}
+
+
+tops = [g[0] for g in D.GROUPS if not any(g[0] in h[4] for h in D.GROUPS)]
+tree = {'version': 2, 'section': {'id': MID}, 'label': D.TREE_LABEL,
+        'nodes': [{'kind': 'region', 'id': D.REGION_NODE[0], 'label': D.REGION_NODE[1],
+                   'children': [{'kind': 'layer', 'layer': 'nerve', 'children': [gnode(g) for g in tops]}]}]}
 C = f'content/{MID}/'
 old_cards = read(C + 'cards.json')['cards'] if os.path.exists(os.path.join(ROOT, C + 'cards.json')) else []
 keep = [c for c in old_cards if c.get('source') and c['id'] not in {x['id'] for x in cards}]   # landmark cards from the landmark tool
 write(C + 'tree.json', tree)
 write(C + 'cards.json', {'version': 1, 'cards': cards + keep})
 write(C + 'facts.json', {'version': 1, 'facts': facts})
-tips = {'version': 1, 'about': 'Memory tips for the leg nerves. A tip needs a real source; where none was found the sources searched are listed under "checked".',
+tips = {'version': 1, 'about': f'Memory tips for the {D.TREE_LABEL["en"].lower()}. A tip needs a real source; where none was found the sources searched are listed under "checked".',
         'parts': {}, 'checked': {}}
 for c in cards:
     if c['type'] == 'nerve':
-        tips['checked'][c['id']] = ['wp-anatomy-mnemonics', 'tma-lumbar-plexus', 'tma-sacral-plexus']
+        tips['checked'][c['id']] = D.TIPS_CHECKED
 write(C + 'tips.json', tips)
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):
     write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
-write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'The leg nerves (tools/nerves/build_content.py).', 'entities': entities})
+write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': f'The {D.TREE_LABEL["en"].lower()} (tools/nerves/build_content.py {REGION_KEY}).', 'entities': entities})
 write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'muscle -> nerve (innervated_by) and nerve -> nerve (branch_of); facts in facts.json',
                              'relations': relations, 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': tree['label'],
@@ -190,9 +198,9 @@ for page in ('index.html', 'test.html'):
     reg = json.loads(m.group(1))
     member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['nerve'], 'pack': f'content/{MID}/pack.json',
               'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/nerves_{{level}}.glb',
-              'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': ['lower_limb']}
+              'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': [D.BONE_REGION]}
     regions = [r for r in reg['regions'] if r['id'] != MID]
-    after = [i for i, r in enumerate(regions) if r['id'] in ('lower_limb_muscles', 'lower_limb_ligaments')]
+    after = [i for i, r in enumerate(regions) if r['id'] in D.AFTER]
     at = max(after) + 1
     reg['regions'] = regions[:at] + [member] + regions[at:]
     s = s[:m.start(1)] + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):]

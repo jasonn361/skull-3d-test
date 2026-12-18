@@ -21,10 +21,11 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', 'soft_landmarks'))
 sys.path.insert(0, HERE)
 import build as SL  # noqa: E402  (tools/soft_landmarks/build.py: meshes, store, writers)
-import data_leg as D  # noqa: E402
+import importlib
 
 TAG = 'made by tools/nerves/landmarks.py'
 RID = (sys.argv[1:] or ['lower_limb_nerves'])[0]
+D = importlib.import_module('data_' + {'lower_limb_nerves': 'leg', 'upper_limb_nerves': 'arm'}[RID])
 os.environ.setdefault('LAYER', 'nerve')
 os.environ.setdefault('REGION', RID.rsplit('_', 1)[0])
 sys.path.insert(0, os.path.join(HERE, '..', 'muscles'))
@@ -63,7 +64,7 @@ def said(f):
 
 def bone_facts():
     out = {}
-    for r in ('lower_limb', 'pelvis', RID):
+    for r in (*getattr(D, 'FACT_REGIONS', ['lower_limb', 'pelvis']), RID):
         p = os.path.join(ROOT, 'content', r, 'facts.json')
         if os.path.exists(p):
             for f in SL.read(f'content/{r}/facts.json').get('facts', []):
@@ -73,7 +74,7 @@ def bone_facts():
 
 def lmk_points():
     out = {}
-    for f in ('models/lower_limb/landmarks.json', 'models/pelvis/landmarks.json'):
+    for f in getattr(D, 'LANDMARK_FILES', ['models/lower_limb/landmarks.json', 'models/pelvis/landmarks.json']):
         for l in SL.read(f)['landmarks']:
             out.setdefault(l['id'], np.array(l['p']))
     return out
@@ -118,6 +119,15 @@ def main():
             bid, bvi, ben = D.BRANCHES[src]
             depth = 'all' if any(k in bid for k in SMALL) else 'core'
             jobs.append((f'{eid}.{bid}', (bvi, ben), depth, np.vstack([dense(l) for l in ls]), []))
+        # marks on single lines of one object (the five roots of the brachial plexus, top to bottom)
+        for lp, obj, order, marks in getattr(D, 'LINE_MARKS', []):
+            if lp != part:
+                continue
+            ls = [np.asarray(l) for l in LINES[part][obj]]
+            if order == 'thick_by_height':
+                ls = sorted([l for l in ls if l[:, 3].max() > 0.001], key=lambda l: -l[0, 1])
+            for (mid, mvi, men), l in zip(marks, ls):
+                jobs.append((f'{eid}.{mid}', (mvi, men), 'core', dense(l), []))
         # course places
         for n, cid, cvi, cen, marks, fids in D.COURSE:
             if n != name:

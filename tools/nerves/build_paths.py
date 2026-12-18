@@ -52,12 +52,21 @@ PROFILE = {
     # sural: distal leg 3.5 (CAR) ~ 3.3 distal calf / 3.8 ankle (BAE) -> 3.5
     'Sural nerve.r': [(0.400, d_of(3.5)), (0.030, d_of(3.5))],
 }
+# Arm (male means, healthy adults): BAE21 Bae & An 2021, Medicine 100(18):e25812, upper-extremity nerve CSA (PMC8104199);
+#   LT24 Cross-sectional area and echogenicity reference values ... Lithuanian population, 2024 (PMC11241269, men).
+PROFILE.update({
+    # median: upper arm 9.34 (BAE21) ~ 8.70 (LT24) -> 9.0; forearm 6.31 ~ 5.29 -> 5.8; wrist 9.33 ~ 8.15 -> 8.7
+    'Median nerve.r': [(1.370, d_of(9.0)), (1.110, d_of(9.0)), (1.020, d_of(5.8)), (0.920, d_of(5.8)), (0.865, d_of(8.7)), (0.845, None)],
+    # ulnar: upper arm 6.37 ~ 5.40 -> 5.9; elbow 7.31 ~ 6.51 -> 6.9; wrist 5.09 ~ 4.70 -> 4.9 (forearm: the two differ, not used)
+    'Ulnar nerve.r': [(1.370, d_of(5.9)), (1.200, d_of(5.9)), (1.110, d_of(6.9)), (0.870, d_of(4.9)), (0.850, None)],
+})
 THIN = 0.0005   # Z-Anatomy's usual small-nerve radius (1 mm thick)
+REGION = os.environ.get('REGION', 'lower_limb')
 
 
 def profiled(name, line, k):
     a = np.array(line, dtype=float)
-    if k != 0 or name not in PROFILE:
+    if k != 0 or name not in PROFILE:   # (k: 0 = the object's main, longest line)
         return a
     prof = PROFILE[name]
     ys = [y for y, _ in prof]
@@ -84,11 +93,14 @@ def glb(path):
     return {n: g for n, g in sc.geometry.items()}
 
 
-MUS = glb('models/lower_limb_muscles/muscles_full.glb')
-LMK = {}
-for f in ('models/lower_limb/landmarks.json',):
-    for l in json.load(open(os.path.join(ROOT, f)))['landmarks']:
-        LMK.setdefault(l['id'], np.array(l['p']))
+if REGION == 'lower_limb':
+    MUS = glb('models/lower_limb_muscles/muscles_full.glb')
+    LMK = {}
+    for f in ('models/lower_limb/landmarks.json',):
+        for l in json.load(open(os.path.join(ROOT, f)))['landmarks']:
+            LMK.setdefault(l['id'], np.array(l['p']))
+else:
+    MUS = glb(os.environ.get('ARM_MUSCLES', 'models/upper_limb_muscles/muscles_full.glb'))
 
 
 def surface_points(mesh, facing=None, ylim=None):
@@ -218,7 +230,12 @@ def built_lines():
     return out
 
 
-BUILT = built_lines()
+if REGION == 'lower_limb':
+    BUILT = built_lines()
+else:
+    sys.path.insert(0, HERE)
+    import arm_build
+    BUILT = arm_build.built(za, sys.modules[__name__], MUS)
 
 
 # ------------------------------------------------------------------ tubes
@@ -276,7 +293,8 @@ for pid, pieces in PARTS:
         if name.startswith('built:'):
             ls = BUILT[name[6:]]
         else:
-            ls = [profiled(name, l, k) for k, l in enumerate(za[name]['lines'])]
+            km = max(range(len(za[name]['lines'])), key=lambda k: len(za[name]['lines'][k]))
+            ls = [profiled(name, l, 0 if k == km else 1) for k, l in enumerate(za[name]['lines']) if len(l) > 1]
         plines[name] = [np.round(np.asarray(l), 6).tolist() for l in ls]
         n0 = 0
         for l in ls:

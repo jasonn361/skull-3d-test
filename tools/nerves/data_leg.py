@@ -14,7 +14,22 @@ A name with one source is kept as a label (person 2026-12-16: single-source VI n
 English facts, each from two independent sources that agree (ids in content/sources.json):
   uams-nerves-lower-limb (UAMS nerve tables), tma-lumbar-plexus, tma-sacral-plexus, tma-tibial-nerve,
   tma-common-fibular-nerve, tma-gluteal-muscles, tma-foot-muscles, and the Wikipedia article of each nerve (wp-...).
+  YHN Y Hà Nội "Thần kinh chi dưới" (testyhoc.vn, read 2026-12-18): sural (thần kinh bắp chân), nhánh nối mác,
+      thần kinh bì mu chân trung gian, and most of the names above.
 """
+
+
+# the region (tools/nerves/build_content.py leg)
+MID = 'lower_limb_nerves'
+BONE_REGION = 'lower_limb'
+MUSCLE_CARDS = ['content/lower_limb_muscles/cards.json']
+TREE_LABEL = {'vi': 'Thần kinh chi dưới', 'en': 'Nerves of the lower limb'}
+REGION_NODE = ('n_lower_limb', {'vi': 'Chi dưới', 'en': 'Lower limb'})
+AFTER = ('lower_limb_muscles', 'lower_limb_ligaments')
+GROUP_HOME = 'hip'
+TIPS_CHECKED = ['wp-anatomy-mnemonics', 'tma-lumbar-plexus', 'tma-sacral-plexus']
+LICENCE_NOTE = 'Nerve thickness and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).'
+EXTRA_BRANCH = [('sural', 'medial_sural_cutaneous'), ('sural', 'common_fibular')]
 
 # plexus groups (textbook grouping: plexus > nerve > branches)
 GROUPS = [
