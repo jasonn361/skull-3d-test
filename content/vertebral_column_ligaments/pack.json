@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "vertebral_column_ligaments",
+ "section": "vertebral_column_ligaments",
+ "label": {
+  "vi": "Dây chằng cột sống",
+  "en": "Ligaments of the vertebral column"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/vertebral_column_ligaments/manifest.json",
+  "landmarks": "models/vertebral_column_ligaments/landmarks.json",
+  "regions": "models/vertebral_column_ligaments/landmark_regions.json"
+ },
+ "vi_draft": true
+}

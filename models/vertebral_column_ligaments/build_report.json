@@ -1,0 +1,1122 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/vertebral_column_ligaments/ligaments_low.glb",
+   "triangles": 5967,
+   "vertices": 3084,
+   "bytes": 262188,
+   "bbox": {
+    "min": [
+     -0.051715,
+     0.929099,
+     -0.102109
+    ],
+    "max": [
+     0.051707,
+     1.587285,
+     0.019903
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
+   "triangles": 14971,
+   "vertices": 7586,
+   "bytes": 586636,
+   "bbox": {
+    "min": [
+     -0.051795,
+     0.929196,
+     -0.102044
+    ],
+    "max": [
+     0.051608,
+     1.587285,
+     0.020011
+    ]
+   }
+  },
+  "full": {
+   "file": "models/vertebral_column_ligaments/ligaments_full.glb",
+   "triangles": 29970,
+   "vertices": 15086,
+   "bytes": 1126720,
+   "bbox": {
+    "min": [
+     -0.051719,
+     0.929137,
+     -0.102044
+    ],
+    "max": [
+     0.051719,
+     1.587285,
+     0.020076
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.intervertebral_disc_c2_c3",
+   "source_objects": [
+    "Intervertebral disc C2-C3",
+    "Nucleus pulposus C2-C3"
+   ],
+   "triangles": {
+    "low": 80,
+    "medium": 186,
+    "full": 388
+   },
+   "vertices": {
+    "low": 44,
+    "medium": 97,
+    "full": 198
+   },
+   "bbox": {
+    "min": [
+     -0.011986,
+     1.514171,
+     -0.017616
+    ],
+    "max": [
+     0.011986,
+     1.522262,
+     0.000002
+    ]
+   },
+   "center": [
+    0,
+    1.518216,
+    -0.008807
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c3_c4",
+   "source_objects": [
+    "Intervertebral disc C3-C4",
+    "Nucleus pulposus C3-C4"
+   ],
+   "triangles": {
+    "low": 80,
+    "medium": 180,
+    "full": 376
+   },
+   "vertices": {
+    "low": 44,
+    "medium": 94,
+    "full": 192
+   },
+   "bbox": {
+    "min": [
+     -0.012145,
+     1.498573,
+     -0.015891
+    ],
+    "max": [
+     0.012145,
+     1.507238,
+     -0.000037
+    ]
+   },
+   "center": [
+    0,
+    1.502905,
+    -0.007964
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c4_c5",
+   "source_objects": [
+    "Intervertebral disc C4-C5",
+    "Nucleus pulposus C4-C5"
+   ],
+   "triangles": {
+    "low": 80,
+    "medium": 202,
+    "full": 420
+   },
+   "vertices": {
+    "low": 44,
+    "medium": 105,
+    "full": 214
+   },
+   "bbox": {
+    "min": [
+     -0.013649,
+     1.48033,
+     -0.016033
+    ],
+    "max": [
+     0.013649,
+     1.492025,
+     -0.001055
+    ]
+   },
+   "center": [
+    0,
+    1.486178,
+    -0.008544
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c5_c6",
+   "source_objects": [
+    "Intervertebral disc C5-C6",
+    "Nucleus pulposus C5-C6"
+   ],
+   "triangles": {
+    "low": 82,
+    "medium": 218,
+    "full": 454
+   },
+   "vertices": {
+    "low": 45,
+    "medium": 113,
+    "full": 231
+   },
+   "bbox": {
+    "min": [
+     -0.01563,
+     1.464475,
+     -0.017881
+    ],
+    "max": [
+     0.01563,
+     1.476302,
+     -0.003032
+    ]
+   },
+   "center": [
+    0,
+    1.470389,
+    -0.010457
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c6_c7",
+   "source_objects": [
+    "Intervertebral disc C6-C7",
+    "Nucleus pulposus C6-C7"
+   ],
+   "triangles": {
+    "low": 80,
+    "medium": 210,
+    "full": 436
+   },
+   "vertices": {
+    "low": 40,
+    "medium": 105,
+    "full": 218
+   },
+   "bbox": {
+    "min": [
+     -0.015235,
+     1.450146,
+     -0.022622
+    ],
+    "max": [
+     0.015235,
+     1.461444,
+     -0.006117
+    ]
+   },
+   "center": [
+    0,
+    1.455795,
+    -0.01437
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_c7_t1",
+   "source_objects": [
+    "Intervertebral disc C7-T1",
+    "Nucleus pulposus C7-T1"
+   ],
+   "triangles": {
+    "low": 90,
+    "medium": 240,
+    "full": 502
+   },
+   "vertices": {
+    "low": 49,
+    "medium": 124,
+    "full": 255
+   },
+   "bbox": {
+    "min": [
+     -0.016965,
+     1.436102,
+     -0.028244
+    ],
+    "max": [
+     0.016965,
+     1.448341,
+     -0.010555
+    ]
+   },
+   "center": [
+    0,
+    1.442222,
+    -0.0194
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t1_t2",
+   "source_objects": [
+    "Intervertebral disc T1-T2",
+    "Nucleus pulposus T1-T2"
+   ],
+   "triangles": {
+    "low": 94,
+    "medium": 250,
+    "full": 522
+   },
+   "vertices": {
+    "low": 51,
+    "medium": 129,
+    "full": 265
+   },
+   "bbox": {
+    "min": [
+     -0.016761,
+     1.419407,
+     -0.035881
+    ],
+    "max": [
+     0.016761,
+     1.430291,
+     -0.015741
+    ]
+   },
+   "center": [
+    0,
+    1.424849,
+    -0.025811
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t2_t3",
+   "source_objects": [
+    "Intervertebral disc T2-T3",
+    "Nucleus pulposus T2-T3"
+   ],
+   "triangles": {
+    "low": 104,
+    "medium": 278,
+    "full": 582
+   },
+   "vertices": {
+    "low": 56,
+    "medium": 143,
+    "full": 295
+   },
+   "bbox": {
+    "min": [
+     -0.01718,
+     1.398106,
+     -0.044032
+    ],
+    "max": [
+     0.01718,
+     1.411483,
+     -0.021427
+    ]
+   },
+   "center": [
+    0,
+    1.404795,
+    -0.032729
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t3_t4",
+   "source_objects": [
+    "Intervertebral disc T3-T4",
+    "Nucleus pulposus T3-T4"
+   ],
+   "triangles": {
+    "low": 104,
+    "medium": 276,
+    "full": 574
+   },
+   "vertices": {
+    "low": 56,
+    "medium": 142,
+    "full": 291
+   },
+   "bbox": {
+    "min": [
+     -0.016641,
+     1.377554,
+     -0.0541
+    ],
+    "max": [
+     0.016641,
+     1.390163,
+     -0.02802
+    ]
+   },
+   "center": [
+    0,
+    1.383859,
+    -0.04106
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t4_t5",
+   "source_objects": [
+    "Intervertebral disc T4-T5",
+    "Nucleus pulposus T4-T5"
+   ],
+   "triangles": {
+    "low": 118,
+    "medium": 316,
+    "full": 660
+   },
+   "vertices": {
+    "low": 63,
+    "medium": 162,
+    "full": 334
+   },
+   "bbox": {
+    "min": [
+     -0.016059,
+     1.354451,
+     -0.062342
+    ],
+    "max": [
+     0.016059,
+     1.367711,
+     -0.032583
+    ]
+   },
+   "center": [
+    0,
+    1.361081,
+    -0.047463
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t5_t6",
+   "source_objects": [
+    "Intervertebral disc T5-T6",
+    "Nucleus pulposus T5-T6"
+   ],
+   "triangles": {
+    "low": 124,
+    "medium": 332,
+    "full": 690
+   },
+   "vertices": {
+    "low": 66,
+    "medium": 170,
+    "full": 349
+   },
+   "bbox": {
+    "min": [
+     -0.015944,
+     1.330132,
+     -0.065524
+    ],
+    "max": [
+     0.015944,
+     1.340846,
+     -0.034087
+    ]
+   },
+   "center": [
+    0,
+    1.335489,
+    -0.049805
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t6_t7",
+   "source_objects": [
+    "Intervertebral disc T6-T7",
+    "Nucleus pulposus T6-T7"
+   ],
+   "triangles": {
+    "low": 138,
+    "medium": 366,
+    "full": 764
+   },
+   "vertices": {
+    "low": 73,
+    "medium": 187,
+    "full": 386
+   },
+   "bbox": {
+    "min": [
+     -0.016945,
+     1.303789,
+     -0.068474
+    ],
+    "max": [
+     0.016945,
+     1.313293,
+     -0.033343
+    ]
+   },
+   "center": [
+    0,
+    1.308541,
+    -0.050909
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t7_t8",
+   "source_objects": [
+    "Intervertebral disc T7-T8",
+    "Nucleus pulposus T7-T8"
+   ],
+   "triangles": {
+    "low": 148,
+    "medium": 396,
+    "full": 826
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 202,
+    "full": 417
+   },
+   "bbox": {
+    "min": [
+     -0.017895,
+     1.273979,
+     -0.066622
+    ],
+    "max": [
+     0.017895,
+     1.286938,
+     -0.02988
+    ]
+   },
+   "center": [
+    0,
+    1.280459,
+    -0.048251
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t8_t9",
+   "source_objects": [
+    "Intervertebral disc T8-T9",
+    "Nucleus pulposus T8-T9"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 398,
+    "full": 830
+   },
+   "vertices": {
+    "low": 79,
+    "medium": 203,
+    "full": 419
+   },
+   "bbox": {
+    "min": [
+     -0.019092,
+     1.246825,
+     -0.061566
+    ],
+    "max": [
+     0.019092,
+     1.260093,
+     -0.026151
+    ]
+   },
+   "center": [
+    0,
+    1.253459,
+    -0.043859
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t9_t10",
+   "source_objects": [
+    "Intervertebral disc T9-T10",
+    "Nucleus pulposus T9-T10"
+   ],
+   "triangles": {
+    "low": 146,
+    "medium": 390,
+    "full": 812
+   },
+   "vertices": {
+    "low": 77,
+    "medium": 199,
+    "full": 410
+   },
+   "bbox": {
+    "min": [
+     -0.018512,
+     1.217209,
+     -0.055288
+    ],
+    "max": [
+     0.018512,
+     1.231992,
+     -0.020687
+    ]
+   },
+   "center": [
+    0,
+    1.2246,
+    -0.037987
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t10_t11",
+   "source_objects": [
+    "Intervertebral disc T10-T11",
+    "Nucleus pulposus T10-T11"
+   ],
+   "triangles": {
+    "low": 160,
+    "medium": 424,
+    "full": 882
+   },
+   "vertices": {
+    "low": 84,
+    "medium": 216,
+    "full": 445
+   },
+   "bbox": {
+    "min": [
+     -0.020291,
+     1.188079,
+     -0.04873
+    ],
+    "max": [
+     0.020291,
+     1.204052,
+     -0.012009
+    ]
+   },
+   "center": [
+    0,
+    1.196065,
+    -0.030369
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t11_t12",
+   "source_objects": [
+    "Intervertebral disc T11-T12",
+    "Nucleus pulposus T11-T12"
+   ],
+   "triangles": {
+    "low": 170,
+    "medium": 452,
+    "full": 942
+   },
+   "vertices": {
+    "low": 89,
+    "medium": 230,
+    "full": 475
+   },
+   "bbox": {
+    "min": [
+     -0.021103,
+     1.156174,
+     -0.041838
+    ],
+    "max": [
+     0.021103,
+     1.17407,
+     -0.001493
+    ]
+   },
+   "center": [
+    0,
+    1.165122,
+    -0.021666
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_t12_l1",
+   "source_objects": [
+    "Intervertebral disc T12-L1",
+    "Nucleus pulposus T12-L1"
+   ],
+   "triangles": {
+    "low": 172,
+    "medium": 458,
+    "full": 954
+   },
+   "vertices": {
+    "low": 90,
+    "medium": 233,
+    "full": 481
+   },
+   "bbox": {
+    "min": [
+     -0.022211,
+     1.123404,
+     -0.032727
+    ],
+    "max": [
+     0.022211,
+     1.141527,
+     0.006988
+    ]
+   },
+   "center": [
+    0,
+    1.132465,
+    -0.012869
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l1_l2",
+   "source_objects": [
+    "Intervertebral disc L1-L2",
+    "Nucleus pulposus L1-L2"
+   ],
+   "triangles": {
+    "low": 169,
+    "medium": 451,
+    "full": 938
+   },
+   "vertices": {
+    "low": 87,
+    "medium": 228,
+    "full": 472
+   },
+   "bbox": {
+    "min": [
+     -0.021557,
+     1.092784,
+     -0.023876
+    ],
+    "max": [
+     0.021557,
+     1.108103,
+     0.0143
+    ]
+   },
+   "center": [
+    0,
+    1.100443,
+    -0.004788
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l2_l3",
+   "source_objects": [
+    "Intervertebral disc L2-L3",
+    "Nucleus pulposus L2-L3"
+   ],
+   "triangles": {
+    "low": 170,
+    "medium": 450,
+    "full": 936
+   },
+   "vertices": {
+    "low": 89,
+    "medium": 229,
+    "full": 472
+   },
+   "bbox": {
+    "min": [
+     -0.022906,
+     1.061297,
+     -0.019754
+    ],
+    "max": [
+     0.022906,
+     1.071548,
+     0.018483
+    ]
+   },
+   "center": [
+    0,
+    1.066423,
+    -0.000635
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l3_l4",
+   "source_objects": [
+    "Intervertebral disc L3-L4",
+    "Nucleus pulposus L3-L4"
+   ],
+   "triangles": {
+    "low": 174,
+    "medium": 464,
+    "full": 966
+   },
+   "vertices": {
+    "low": 91,
+    "medium": 236,
+    "full": 487
+   },
+   "bbox": {
+    "min": [
+     -0.023076,
+     1.023766,
+     -0.018993
+    ],
+    "max": [
+     0.023076,
+     1.036392,
+     0.018592
+    ]
+   },
+   "center": [
+    0,
+    1.030079,
+    -0.0002
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l4_l5",
+   "source_objects": [
+    "Intervertebral disc L4-L5",
+    "Nucleus pulposus L4-L5"
+   ],
+   "triangles": {
+    "low": 188,
+    "medium": 502,
+    "full": 1044
+   },
+   "vertices": {
+    "low": 98,
+    "medium": 255,
+    "full": 526
+   },
+   "bbox": {
+    "min": [
+     -0.025248,
+     0.986535,
+     -0.024512
+    ],
+    "max": [
+     0.025248,
+     1.006148,
+     0.014123
+    ]
+   },
+   "center": [
+    0,
+    0.996342,
+    -0.005194
+   ]
+  },
+  {
+   "id": "lig.intervertebral_disc_l5_s1",
+   "source_objects": [
+    "Intervertebral disc L5-S1",
+    "Nucleus pulposus L5-S1"
+   ],
+   "triangles": {
+    "low": 204,
+    "medium": 542,
+    "full": 1130
+   },
+   "vertices": {
+    "low": 106,
+    "medium": 275,
+    "full": 569
+   },
+   "bbox": {
+    "min": [
+     -0.025348,
+     0.947114,
+     -0.035446
+    ],
+    "max": [
+     0.025348,
+     0.976358,
+     0.005019
+    ]
+   },
+   "center": [
+    0,
+    0.961736,
+    -0.015214
+   ]
+  },
+  {
+   "id": "lig.anterior_longitudinal",
+   "source_objects": [
+    "Anterior longitudinal ligament"
+   ],
+   "triangles": {
+    "low": 744,
+    "medium": 1974,
+    "full": 4110
+   },
+   "vertices": {
+    "low": 374,
+    "medium": 989,
+    "full": 2057
+   },
+   "bbox": {
+    "min": [
+     -0.019563,
+     0.929137,
+     -0.045091
+    ],
+    "max": [
+     0.019563,
+     1.5406,
+     0.020076
+    ]
+   },
+   "center": [
+    0,
+    1.234868,
+    -0.012508
+   ]
+  },
+  {
+   "id": "lig.posterior_longitudinal",
+   "source_objects": [
+    "Posterior longitudinal ligament"
+   ],
+   "triangles": {
+    "low": 496,
+    "medium": 1314,
+    "full": 2736
+   },
+   "vertices": {
+    "low": 250,
+    "medium": 659,
+    "full": 1370
+   },
+   "bbox": {
+    "min": [
+     -0.013799,
+     0.958289,
+     -0.068708
+    ],
+    "max": [
+     0.013812,
+     1.52809,
+     -0.014693
+    ]
+   },
+   "center": [
+    0.000007,
+    1.243189,
+    -0.041701
+   ]
+  },
+  {
+   "id": "lig.ligamenta_flava",
+   "source_objects": [
+    "Ligamenta flava"
+   ],
+   "triangles": {
+    "low": 496,
+    "medium": 1318,
+    "full": 2744
+   },
+   "vertices": {
+    "low": 250,
+    "medium": 661,
+    "full": 1374
+   },
+   "bbox": {
+    "min": [
+     -0.013309,
+     0.979899,
+     -0.082086
+    ],
+    "max": [
+     0.012827,
+     1.537667,
+     -0.02414
+    ]
+   },
+   "center": [
+    -0.000241,
+    1.258783,
+    -0.053113
+   ]
+  },
+  {
+   "id": "lig.interspinous",
+   "source_objects": [
+    "Interspinous ligaments"
+   ],
+   "triangles": {
+    "low": 532,
+    "medium": 584,
+    "full": 584
+   },
+   "vertices": {
+    "low": 268,
+    "medium": 294,
+    "full": 294
+   },
+   "bbox": {
+    "min": [
+     -0.00025,
+     0.957159,
+     -0.100992
+    ],
+    "max": [
+     0.000252,
+     1.538351,
+     -0.032478
+    ]
+   },
+   "center": [
+    0.000001,
+    1.247755,
+    -0.066735
+   ]
+  },
+  {
+   "id": "lig.supraspinous",
+   "source_objects": [
+    "Supraspinous ligament"
+   ],
+   "triangles": {
+    "low": 236,
+    "medium": 628,
+    "full": 872
+   },
+   "vertices": {
+    "low": 118,
+    "medium": 314,
+    "full": 436
+   },
+   "bbox": {
+    "min": [
+     -0.003858,
+     1.00495,
+     -0.102044
+    ],
+    "max": [
+     0.003858,
+     1.450591,
+     -0.065377
+    ]
+   },
+   "center": [
+    0,
+    1.227771,
+    -0.08371
+   ]
+  },
+  {
+   "id": "lig.nuchal",
+   "source_objects": [
+    "Nuchal ligament"
+   ],
+   "triangles": {
+    "low": 142,
+    "medium": 380,
+    "full": 648
+   },
+   "vertices": {
+    "low": 73,
+    "medium": 192,
+    "full": 326
+   },
+   "bbox": {
+    "min": [
+     -0.00025,
+     1.448767,
+     -0.095829
+    ],
+    "max": [
+     0.00025,
+     1.587285,
+     -0.045017
+    ]
+   },
+   "center": [
+    0,
+    1.518026,
+    -0.070423
+   ]
+  },
+  {
+   "id": "lig.intertransverse_r",
+   "source_objects": [
+    "Intertransverse ligaments.r"
+   ],
+   "triangles": {
+    "low": 148,
+    "medium": 396,
+    "full": 824
+   },
+   "vertices": {
+    "low": 76,
+    "medium": 200,
+    "full": 414
+   },
+   "bbox": {
+    "min": [
+     -0.051719,
+     0.97398,
+     -0.08705
+    ],
+    "max": [
+     -0.017299,
+     1.539043,
+     -0.010045
+    ]
+   },
+   "center": [
+    -0.034509,
+    1.256512,
+    -0.048547
+   ]
+  },
+  {
+   "id": "lig.intertransverse_l",
+   "source_objects": [
+    "Intertransverse ligaments.l"
+   ],
+   "triangles": {
+    "low": 148,
+    "medium": 396,
+    "full": 824
+   },
+   "vertices": {
+    "low": 76,
+    "medium": 200,
+    "full": 414
+   },
+   "bbox": {
+    "min": [
+     0.017297,
+     0.97402,
+     -0.087052
+    ],
+    "max": [
+     0.051719,
+     1.539044,
+     -0.010045
+    ]
+   },
+   "center": [
+    0.034508,
+    1.256532,
+    -0.048548
+   ]
+  }
+ ]
+}

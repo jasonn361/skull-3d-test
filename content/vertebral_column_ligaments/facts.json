@@ -1,0 +1,1664 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.l.intervertebral_disc_c2_c3.o",
+   "about": "lig.intervertebral_disc_c2_c3",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống C2–C3",
+    "en": "intervertebral disc C2–C3"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa C2–C3 nối thân đốt sống C2 với thân đốt sống C3; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The C2–C3 disc joins the body of C2 to the body of C3; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c2_c3.a",
+   "about": "lig.intervertebral_disc_c2_c3",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống C2–C3",
+    "en": "intervertebral disc C2–C3"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c3_c4.o",
+   "about": "lig.intervertebral_disc_c3_c4",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống C3–C4",
+    "en": "intervertebral disc C3–C4"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa C3–C4 nối thân đốt sống C3 với thân đốt sống C4; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The C3–C4 disc joins the body of C3 to the body of C4; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c3_c4.a",
+   "about": "lig.intervertebral_disc_c3_c4",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống C3–C4",
+    "en": "intervertebral disc C3–C4"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c4_c5.o",
+   "about": "lig.intervertebral_disc_c4_c5",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống C4–C5",
+    "en": "intervertebral disc C4–C5"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa C4–C5 nối thân đốt sống C4 với thân đốt sống C5; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The C4–C5 disc joins the body of C4 to the body of C5; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c4_c5.a",
+   "about": "lig.intervertebral_disc_c4_c5",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống C4–C5",
+    "en": "intervertebral disc C4–C5"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c5_c6.o",
+   "about": "lig.intervertebral_disc_c5_c6",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống C5–C6",
+    "en": "intervertebral disc C5–C6"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa C5–C6 nối thân đốt sống C5 với thân đốt sống C6; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The C5–C6 disc joins the body of C5 to the body of C6; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c5_c6.a",
+   "about": "lig.intervertebral_disc_c5_c6",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống C5–C6",
+    "en": "intervertebral disc C5–C6"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c6_c7.o",
+   "about": "lig.intervertebral_disc_c6_c7",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống C6–C7",
+    "en": "intervertebral disc C6–C7"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa C6–C7 nối thân đốt sống C6 với thân đốt sống C7; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The C6–C7 disc joins the body of C6 to the body of C7; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c6_c7.a",
+   "about": "lig.intervertebral_disc_c6_c7",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống C6–C7",
+    "en": "intervertebral disc C6–C7"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c7_t1.o",
+   "about": "lig.intervertebral_disc_c7_t1",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống C7–T1",
+    "en": "intervertebral disc C7–T1"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa C7–T1 nối thân đốt sống C7 với thân đốt sống T1; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The C7–T1 disc joins the body of C7 to the body of T1; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_c7_t1.a",
+   "about": "lig.intervertebral_disc_c7_t1",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống C7–T1",
+    "en": "intervertebral disc C7–T1"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t1_t2.o",
+   "about": "lig.intervertebral_disc_t1_t2",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T1–T2",
+    "en": "intervertebral disc T1–T2"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T1–T2 nối thân đốt sống T1 với thân đốt sống T2; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T1–T2 disc joins the body of T1 to the body of T2; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t1_t2.a",
+   "about": "lig.intervertebral_disc_t1_t2",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T1–T2",
+    "en": "intervertebral disc T1–T2"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t2_t3.o",
+   "about": "lig.intervertebral_disc_t2_t3",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T2–T3",
+    "en": "intervertebral disc T2–T3"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T2–T3 nối thân đốt sống T2 với thân đốt sống T3; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T2–T3 disc joins the body of T2 to the body of T3; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t2_t3.a",
+   "about": "lig.intervertebral_disc_t2_t3",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T2–T3",
+    "en": "intervertebral disc T2–T3"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t3_t4.o",
+   "about": "lig.intervertebral_disc_t3_t4",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T3–T4",
+    "en": "intervertebral disc T3–T4"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T3–T4 nối thân đốt sống T3 với thân đốt sống T4; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T3–T4 disc joins the body of T3 to the body of T4; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t3_t4.a",
+   "about": "lig.intervertebral_disc_t3_t4",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T3–T4",
+    "en": "intervertebral disc T3–T4"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t4_t5.o",
+   "about": "lig.intervertebral_disc_t4_t5",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T4–T5",
+    "en": "intervertebral disc T4–T5"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T4–T5 nối thân đốt sống T4 với thân đốt sống T5; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T4–T5 disc joins the body of T4 to the body of T5; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t4_t5.a",
+   "about": "lig.intervertebral_disc_t4_t5",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T4–T5",
+    "en": "intervertebral disc T4–T5"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t5_t6.o",
+   "about": "lig.intervertebral_disc_t5_t6",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T5–T6",
+    "en": "intervertebral disc T5–T6"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T5–T6 nối thân đốt sống T5 với thân đốt sống T6; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T5–T6 disc joins the body of T5 to the body of T6; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t5_t6.a",
+   "about": "lig.intervertebral_disc_t5_t6",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T5–T6",
+    "en": "intervertebral disc T5–T6"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t6_t7.o",
+   "about": "lig.intervertebral_disc_t6_t7",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T6–T7",
+    "en": "intervertebral disc T6–T7"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T6–T7 nối thân đốt sống T6 với thân đốt sống T7; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T6–T7 disc joins the body of T6 to the body of T7; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t6_t7.a",
+   "about": "lig.intervertebral_disc_t6_t7",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T6–T7",
+    "en": "intervertebral disc T6–T7"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t7_t8.o",
+   "about": "lig.intervertebral_disc_t7_t8",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T7–T8",
+    "en": "intervertebral disc T7–T8"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T7–T8 nối thân đốt sống T7 với thân đốt sống T8; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T7–T8 disc joins the body of T7 to the body of T8; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t7_t8.a",
+   "about": "lig.intervertebral_disc_t7_t8",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T7–T8",
+    "en": "intervertebral disc T7–T8"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t8_t9.o",
+   "about": "lig.intervertebral_disc_t8_t9",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T8–T9",
+    "en": "intervertebral disc T8–T9"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T8–T9 nối thân đốt sống T8 với thân đốt sống T9; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T8–T9 disc joins the body of T8 to the body of T9; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t8_t9.a",
+   "about": "lig.intervertebral_disc_t8_t9",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T8–T9",
+    "en": "intervertebral disc T8–T9"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t9_t10.o",
+   "about": "lig.intervertebral_disc_t9_t10",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T9–T10",
+    "en": "intervertebral disc T9–T10"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T9–T10 nối thân đốt sống T9 với thân đốt sống T10; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T9–T10 disc joins the body of T9 to the body of T10; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t9_t10.a",
+   "about": "lig.intervertebral_disc_t9_t10",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T9–T10",
+    "en": "intervertebral disc T9–T10"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t10_t11.o",
+   "about": "lig.intervertebral_disc_t10_t11",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T10–T11",
+    "en": "intervertebral disc T10–T11"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T10–T11 nối thân đốt sống T10 với thân đốt sống T11; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T10–T11 disc joins the body of T10 to the body of T11; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t10_t11.a",
+   "about": "lig.intervertebral_disc_t10_t11",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T10–T11",
+    "en": "intervertebral disc T10–T11"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t11_t12.o",
+   "about": "lig.intervertebral_disc_t11_t12",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T11–T12",
+    "en": "intervertebral disc T11–T12"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T11–T12 nối thân đốt sống T11 với thân đốt sống T12; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T11–T12 disc joins the body of T11 to the body of T12; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t11_t12.a",
+   "about": "lig.intervertebral_disc_t11_t12",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T11–T12",
+    "en": "intervertebral disc T11–T12"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t12_l1.o",
+   "about": "lig.intervertebral_disc_t12_l1",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống T12–L1",
+    "en": "intervertebral disc T12–L1"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa T12–L1 nối thân đốt sống T12 với thân đốt sống L1; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The T12–L1 disc joins the body of T12 to the body of L1; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_t12_l1.a",
+   "about": "lig.intervertebral_disc_t12_l1",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống T12–L1",
+    "en": "intervertebral disc T12–L1"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l1_l2.o",
+   "about": "lig.intervertebral_disc_l1_l2",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống L1–L2",
+    "en": "intervertebral disc L1–L2"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa L1–L2 nối thân đốt sống L1 với thân đốt sống L2; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The L1–L2 disc joins the body of L1 to the body of L2; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l1_l2.a",
+   "about": "lig.intervertebral_disc_l1_l2",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống L1–L2",
+    "en": "intervertebral disc L1–L2"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l2_l3.o",
+   "about": "lig.intervertebral_disc_l2_l3",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống L2–L3",
+    "en": "intervertebral disc L2–L3"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa L2–L3 nối thân đốt sống L2 với thân đốt sống L3; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The L2–L3 disc joins the body of L2 to the body of L3; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l2_l3.a",
+   "about": "lig.intervertebral_disc_l2_l3",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống L2–L3",
+    "en": "intervertebral disc L2–L3"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l3_l4.o",
+   "about": "lig.intervertebral_disc_l3_l4",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống L3–L4",
+    "en": "intervertebral disc L3–L4"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa L3–L4 nối thân đốt sống L3 với thân đốt sống L4; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The L3–L4 disc joins the body of L3 to the body of L4; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l3_l4.a",
+   "about": "lig.intervertebral_disc_l3_l4",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống L3–L4",
+    "en": "intervertebral disc L3–L4"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l4_l5.o",
+   "about": "lig.intervertebral_disc_l4_l5",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống L4–L5",
+    "en": "intervertebral disc L4–L5"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa L4–L5 nối thân đốt sống L4 với thân đốt sống L5; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The L4–L5 disc joins the body of L4 to the body of L5; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l4_l5.a",
+   "about": "lig.intervertebral_disc_l4_l5",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống L4–L5",
+    "en": "intervertebral disc L4–L5"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l5_s1.o",
+   "about": "lig.intervertebral_disc_l5_s1",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "đĩa gian đốt sống L5–S1",
+    "en": "intervertebral disc L5–S1"
+   },
+   "text": {
+    "vi": "Chỗ bám: Đĩa L5–S1 nối thân đốt sống L5 với thân đốt sống S1; đĩa gồm vòng sợi ở ngoài bao quanh nhân tủy mềm ở giữa.",
+    "en": "Attachments: The L5–S1 disc joins the body of L5 to the body of S1; it has an outer fibrous ring (anulus fibrosus) around a soft centre (nucleus pulposus)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intervertebral_disc_l5_s1.a",
+   "about": "lig.intervertebral_disc_l5_s1",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đĩa gian đốt sống L5–S1",
+    "en": "intervertebral disc L5–S1"
+   },
+   "text": {
+    "vi": "Chức năng: Đĩa nối các đốt sống với nhau, cho phép chúng cử động nhẹ trên nhau và làm giảm chấn động dọc cột sống.",
+    "en": "Function: The disc holds the vertebrae together, lets them move slightly on each other and absorbs shocks along the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intervertebral-disc"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_longitudinal.o",
+   "about": "lig.anterior_longitudinal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng dọc trước",
+    "en": "anterior longitudinal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng dọc trước chạy dọc mặt trước các thân đốt sống và đĩa gian đốt sống, từ củ trước đốt đội (và xương chẩm) tới mặt trước phần trên xương cùng.",
+    "en": "Attachments: The anterior longitudinal ligament runs down the front of the vertebral bodies and discs, from the anterior tubercle of the atlas (and the occipital bone) to the front of the upper sacrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-anterior-longitudinal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_longitudinal.a",
+   "about": "lig.anterior_longitudinal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng dọc trước",
+    "en": "anterior longitudinal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng dày, chắc, ngăn cột sống duỗi quá mức (ngửa ra sau).",
+    "en": "Function: It is thick and strong and prevents overextension (bending backwards) of the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-anterior-longitudinal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_longitudinal.o",
+   "about": "lig.posterior_longitudinal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng dọc sau",
+    "en": "posterior longitudinal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng dọc sau chạy dọc mặt sau các thân đốt sống ở trong ống sống, từ đốt trục tới xương cùng; ở trên, dây chằng liên tiếp với màng mái.",
+    "en": "Attachments: The posterior longitudinal ligament runs down the back of the vertebral bodies inside the vertebral canal, from the axis to the sacrum; above, it continues as the tectorial membrane."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-posterior-longitudinal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_longitudinal.a",
+   "about": "lig.posterior_longitudinal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng dọc sau",
+    "en": "posterior longitudinal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng yếu hơn dây chằng dọc trước; dây chằng chống gấp cột sống quá mức và góp phần ngăn đĩa gian đốt sống lồi ra sau.",
+    "en": "Function: It is weaker than the anterior ligament; it resists overflexion of the spine and helps stop the disc bulging backwards."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-posterior-longitudinal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ligamenta_flava.o",
+   "about": "lig.ligamenta_flava",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng vàng",
+    "en": "ligamenta flava"
+   },
+   "text": {
+    "vi": "Chỗ bám: Các dây chằng vàng nối mảnh cung đốt sống của các đốt sống kề nhau, từ mặt trước mảnh cung trên tới mặt sau mảnh cung dưới, từ đốt trục xuống xương cùng.",
+    "en": "Attachments: The ligamenta flava join the laminae of neighbouring vertebrae, from the front of the lamina above to the back of the lamina below, from the axis down to the sacrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "wp-ligamenta-flava"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ligamenta_flava.a",
+   "about": "lig.ligamenta_flava",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng vàng",
+    "en": "ligamenta flava"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng có tính đàn hồi; chúng chống lại sự tách rời các mảnh cung khi cột sống gấp và giúp cột sống duỗi thẳng trở lại.",
+    "en": "Function: They are elastic; they resist separation of the laminae when the spine bends forward and help it straighten again."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-ligamenta-flava"
+    },
+    {
+     "ref": "tma-cervical-spine"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interspinous.o",
+   "about": "lig.interspinous",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gian gai",
+    "en": "interspinous ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: Các dây chằng gian gai nối các mỏm gai kề nhau, từ nền tới đỉnh mỗi mỏm gai.",
+    "en": "Attachments: The interspinous ligaments join neighbouring spinous processes, from the root to the tip of each process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-interspinous-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interspinous.a",
+   "about": "lig.interspinous",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gian gai",
+    "en": "interspinous ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: Đây là những màng mỏng, hạn chế cột sống gấp ra trước.",
+    "en": "Function: They are thin sheets that limit forward bending of the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-interspinous-ligament"
+    },
+    {
+     "ref": "tma-cervical-spine"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.supraspinous.o",
+   "about": "lig.supraspinous",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng trên gai",
+    "en": "supraspinous ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng trên gai nối đỉnh các mỏm gai từ đốt sống cổ VII tới xương cùng; trên C7, dây chằng liên tiếp với dây chằng gáy.",
+    "en": "Attachments: The supraspinous ligament joins the tips of the spinous processes from the seventh cervical vertebra to the sacrum; above C7 it continues as the nuchal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-supraspinous-ligament"
+    },
+    {
+     "ref": "tma-vertebral-column"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.supraspinous.a",
+   "about": "lig.supraspinous",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng trên gai",
+    "en": "supraspinous ligament"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng chống lại sự tách rời các mỏm gai và chống gấp cột sống quá mức.",
+    "en": "Function: It resists separation of the spinous processes and overflexion of the spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-supraspinous-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.nuchal.o",
+   "about": "lig.nuchal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gáy",
+    "en": "nuchal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng gáy chạy ở đường giữa sau cổ, từ ụ chẩm ngoài tới mỏm gai đốt sống cổ VII, có một mảnh xơ bám vào các mỏm gai đốt sống cổ.",
+    "en": "Attachments: The nuchal ligament runs in the midline of the back of the neck from the external occipital protuberance to the spinous process of C7, with a sheet to the cervical spinous processes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-nuchal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.nuchal.a",
+   "about": "lig.nuchal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gáy",
+    "en": "nuchal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng là phần liên tiếp lên trên của dây chằng trên gai và là chỗ bám của cơ thang và các cơ khác ở cổ.",
+    "en": "Function: It is the upward continuation of the supraspinous ligament and gives attachment to the trapezius and other neck muscles."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-cervical-spine"
+    },
+    {
+     "ref": "wp-nuchal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intertransverse.o",
+   "about": "lig.intertransverse",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gian ngang",
+    "en": "intertransverse ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: Các dây chằng gian ngang nối các mỏm ngang của các đốt sống kề nhau.",
+    "en": "Attachments: The intertransverse ligaments join the transverse processes of neighbouring vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-vertebral-column"
+    },
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "wp-intertransverse-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.intertransverse.a",
+   "about": "lig.intertransverse",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gian ngang",
+    "en": "intertransverse ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: Dây chằng hạn chế cột sống nghiêng sang bên.",
+    "en": "Function: They limit bending of the spine to the side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-joints-ligaments-vertebral-column"
+    },
+    {
+     "ref": "els-intertransverse"
+    }
+   ],
+   "neighbours": []
+  }
+ ]
+}

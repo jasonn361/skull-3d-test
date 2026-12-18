@@ -1,0 +1,480 @@
+{
+ "version": 1,
+ "pack": "vertebral_column_ligaments",
+ "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
+ "relations": [
+  {
+   "id": "r.l.intervertebral_disc_c2_c3.axis.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c2_c3",
+   "b": "axis.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c2_c3.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c2_c3.vertebra_c3.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c2_c3",
+   "b": "vertebra_c3.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c2_c3.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c3_c4.vertebra_c3.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c3_c4",
+   "b": "vertebra_c3.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c3_c4.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c3_c4.vertebra_c4.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c3_c4",
+   "b": "vertebra_c4.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c3_c4.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c4_c5.vertebra_c4.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c4_c5",
+   "b": "vertebra_c4.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c4_c5.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c4_c5.vertebra_c5.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c4_c5",
+   "b": "vertebra_c5.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c4_c5.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c5_c6.vertebra_c5.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c5_c6",
+   "b": "vertebra_c5.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c5_c6.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c5_c6.vertebra_c6.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c5_c6",
+   "b": "vertebra_c6.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c5_c6.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c6_c7.vertebra_c6.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c6_c7",
+   "b": "vertebra_c6.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c6_c7.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c6_c7.vertebra_c7.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c6_c7",
+   "b": "vertebra_c7.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c6_c7.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c7_t1.vertebra_c7.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c7_t1",
+   "b": "vertebra_c7.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c7_t1.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_c7_t1.vertebra_t1.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_c7_t1",
+   "b": "vertebra_t1.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_c7_t1.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t1_t2.vertebra_t1.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t1_t2",
+   "b": "vertebra_t1.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t1_t2.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t1_t2.vertebra_t2.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t1_t2",
+   "b": "vertebra_t2.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t1_t2.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t2_t3.vertebra_t2.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t2_t3",
+   "b": "vertebra_t2.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t2_t3.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t2_t3.vertebra_t3.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t2_t3",
+   "b": "vertebra_t3.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t2_t3.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t3_t4.vertebra_t3.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t3_t4",
+   "b": "vertebra_t3.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t3_t4.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t3_t4.vertebra_t4.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t3_t4",
+   "b": "vertebra_t4.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t3_t4.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t4_t5.vertebra_t4.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t4_t5",
+   "b": "vertebra_t4.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t4_t5.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t4_t5.vertebra_t5.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t4_t5",
+   "b": "vertebra_t5.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t4_t5.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t5_t6.vertebra_t5.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t5_t6",
+   "b": "vertebra_t5.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t5_t6.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t5_t6.vertebra_t6.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t5_t6",
+   "b": "vertebra_t6.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t5_t6.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t6_t7.vertebra_t6.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t6_t7",
+   "b": "vertebra_t6.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t6_t7.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t6_t7.vertebra_t7.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t6_t7",
+   "b": "vertebra_t7.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t6_t7.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t7_t8.vertebra_t7.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t7_t8",
+   "b": "vertebra_t7.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t7_t8.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t7_t8.vertebra_t8.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t7_t8",
+   "b": "vertebra_t8.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t7_t8.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t8_t9.vertebra_t8.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t8_t9",
+   "b": "vertebra_t8.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t8_t9.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t8_t9.vertebra_t9.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t8_t9",
+   "b": "vertebra_t9.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t8_t9.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t9_t10.vertebra_t9.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t9_t10",
+   "b": "vertebra_t9.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t9_t10.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t9_t10.vertebra_t10.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t9_t10",
+   "b": "vertebra_t10.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t9_t10.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t10_t11.vertebra_t10.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t10_t11",
+   "b": "vertebra_t10.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t10_t11.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t10_t11.vertebra_t11.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t10_t11",
+   "b": "vertebra_t11.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t10_t11.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t11_t12.vertebra_t11.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t11_t12",
+   "b": "vertebra_t11.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t11_t12.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t11_t12.vertebra_t12.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t11_t12",
+   "b": "vertebra_t12.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t11_t12.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t12_l1.vertebra_t12.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t12_l1",
+   "b": "vertebra_t12.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t12_l1.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_t12_l1.vertebra_l1.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_t12_l1",
+   "b": "vertebra_l1.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_t12_l1.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l1_l2.vertebra_l1.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l1_l2",
+   "b": "vertebra_l1.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l1_l2.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l1_l2.vertebra_l2.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l1_l2",
+   "b": "vertebra_l2.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l1_l2.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l2_l3.vertebra_l2.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l2_l3",
+   "b": "vertebra_l2.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l2_l3.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l2_l3.vertebra_l3.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l2_l3",
+   "b": "vertebra_l3.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l2_l3.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l3_l4.vertebra_l3.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l3_l4",
+   "b": "vertebra_l3.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l3_l4.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l3_l4.vertebra_l4.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l3_l4",
+   "b": "vertebra_l4.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l3_l4.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l4_l5.vertebra_l4.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l4_l5",
+   "b": "vertebra_l4.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l4_l5.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l4_l5.vertebra_l5.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l4_l5",
+   "b": "vertebra_l5.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l4_l5.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l5_s1.vertebra_l5.body",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l5_s1",
+   "b": "vertebra_l5.body",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l5_s1.o"
+  },
+  {
+   "id": "r.l.intervertebral_disc_l5_s1.sacrum.base",
+   "type": "attaches_to",
+   "a": "lig.intervertebral_disc_l5_s1",
+   "b": "sacrum.base",
+   "depth": "core",
+   "fact": "f.l.intervertebral_disc_l5_s1.o"
+  },
+  {
+   "id": "r.l.anterior_longitudinal.atlas.anterior_tubercle",
+   "type": "attaches_to",
+   "a": "lig.anterior_longitudinal",
+   "b": "atlas.anterior_tubercle",
+   "depth": "core",
+   "fact": "f.l.anterior_longitudinal.o"
+  },
+  {
+   "id": "r.l.anterior_longitudinal.sacrum.pelvic_surface",
+   "type": "attaches_to",
+   "a": "lig.anterior_longitudinal",
+   "b": "sacrum.pelvic_surface",
+   "depth": "core",
+   "fact": "f.l.anterior_longitudinal.o"
+  },
+  {
+   "id": "r.l.posterior_longitudinal.axis.body",
+   "type": "attaches_to",
+   "a": "lig.posterior_longitudinal",
+   "b": "axis.body",
+   "depth": "core",
+   "fact": "f.l.posterior_longitudinal.o"
+  },
+  {
+   "id": "r.l.posterior_longitudinal.sacrum.sacral_canal",
+   "type": "attaches_to",
+   "a": "lig.posterior_longitudinal",
+   "b": "sacrum.sacral_canal",
+   "depth": "core",
+   "fact": "f.l.posterior_longitudinal.o"
+  },
+  {
+   "id": "r.l.ligamenta_flava.axis.lamina",
+   "type": "attaches_to",
+   "a": "lig.ligamenta_flava",
+   "b": "axis.lamina",
+   "depth": "core",
+   "fact": "f.l.ligamenta_flava.o"
+  },
+  {
+   "id": "r.l.ligamenta_flava.vertebra_t6.lamina",
+   "type": "attaches_to",
+   "a": "lig.ligamenta_flava",
+   "b": "vertebra_t6.lamina",
+   "depth": "core",
+   "fact": "f.l.ligamenta_flava.o"
+  },
+  {
+   "id": "r.l.interspinous.axis.spinous_process",
+   "type": "attaches_to",
+   "a": "lig.interspinous",
+   "b": "axis.spinous_process",
+   "depth": "core",
+   "fact": "f.l.interspinous.o"
+  },
+  {
+   "id": "r.l.interspinous.vertebra_t6.spinous_process",
+   "type": "attaches_to",
+   "a": "lig.interspinous",
+   "b": "vertebra_t6.spinous_process",
+   "depth": "core",
+   "fact": "f.l.interspinous.o"
+  },
+  {
+   "id": "r.l.supraspinous.vertebra_c7.spinous_process",
+   "type": "attaches_to",
+   "a": "lig.supraspinous",
+   "b": "vertebra_c7.spinous_process",
+   "depth": "core",
+   "fact": "f.l.supraspinous.o"
+  },
+  {
+   "id": "r.l.supraspinous.sacrum.median_sacral_crest",
+   "type": "attaches_to",
+   "a": "lig.supraspinous",
+   "b": "sacrum.median_sacral_crest",
+   "depth": "core",
+   "fact": "f.l.supraspinous.o"
+  },
+  {
+   "id": "r.l.nuchal.atlas.posterior_tubercle",
+   "type": "attaches_to",
+   "a": "lig.nuchal",
+   "b": "atlas.posterior_tubercle",
+   "depth": "core",
+   "fact": "f.l.nuchal.o"
+  },
+  {
+   "id": "r.l.nuchal.vertebra_c7.spinous_process",
+   "type": "attaches_to",
+   "a": "lig.nuchal",
+   "b": "vertebra_c7.spinous_process",
+   "depth": "core",
+   "fact": "f.l.nuchal.o"
+  },
+  {
+   "id": "r.l.intertransverse.vertebra_t6.transverse_process",
+   "type": "attaches_to",
+   "a": "lig.intertransverse",
+   "b": "vertebra_t6.transverse_process",
+   "depth": "core",
+   "fact": "f.l.intertransverse.o"
+  }
+ ],
+ "notes": []
+}

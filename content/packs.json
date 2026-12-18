@@ -41,6 +41,10 @@
   {
    "id": "upper_limb_ligaments",
    "url": "content/upper_limb_ligaments/pack.json"
+  },
+  {
+   "id": "vertebral_column_ligaments",
+   "url": "content/vertebral_column_ligaments/pack.json"
   }
  ]
 }
