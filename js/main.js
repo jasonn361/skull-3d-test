@@ -384,6 +384,8 @@ async function start() {
     syncGuard(); // nothing is drawn while the context is lost: the proving waits for it
   } );
   viewer.on( 'fallback', () => { ui.notice( () => t( 'fallback_note' ) ); refreshSpeedFacts(); } );
+  // (2026-12-18) a layer turned on from elsewhere (a notes page of a part whose layer was off): the buttons follow
+  viewer.on( 'layers', () => { chips?.sync(); layerBar?.sync(); } );
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
     clearTimeout( slowTimer );

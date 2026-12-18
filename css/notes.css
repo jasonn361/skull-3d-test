@@ -748,7 +748,7 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 /* 2026-12-17 (his ask: the split 3D's bar sat left-aligned with gaps, its icons small): two even rows
    that fill the width: the three views and Pin + Close on top; Landmarks (three equal parts) and
    Snapshot below; every button 44 tall with 22 px icons */
-#np-full.split .np-full-head { display: grid; grid-template-columns: minmax(0, 1fr) 80px 80px; grid-auto-rows: 44px; align-items: stretch; gap: 6px; padding: 6px; }
+#np-full.split .np-full-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, auto) minmax(80px, auto); grid-auto-rows: 44px; align-items: stretch; gap: 6px; padding: 6px; }
 #np-full.split .np-full-head > .np-modes:not(.np-lm) { grid-column: 1; grid-row: 1; display: flex; padding: 3px; }
 #np-full.split .np-full-head > .np-lm { grid-column: 1; grid-row: 2; display: flex; padding: 3px; }
 #np-full.split .np-full-head .np-mode { flex: 1 1 0; height: auto; min-width: 0; font-size: 15px; }

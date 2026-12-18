@@ -866,6 +866,8 @@ class NotesFeature {
         neighbours: ( cur ) => this.neighbours( cur ),
         goTo: ( tg, dir, extra ) => this.goTo( tg, dir, extra ),
         contents: () => this.contents(),
+        // 2026-12-18: a page of a region not loaded here: that region opens (its cover over the page) at this page
+        follow: ( id ) => { const entry = entryFor( part.sec ); if ( entry && this.app.switchSection && entry !== this.app.section ) this.app.switchSection( entry, null, { tab: 'notes', notes: id } ); },
         labelSheet: o.labelSheet || 0, group: o.group || null,
         labelNext: ( i, group ) => this.openPageOf( part, { bg: 'label', labelSheet: i, group: group || null } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
