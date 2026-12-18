@@ -1,0 +1,169 @@
+{
+ "version": 1,
+ "pack": "upper_limb_muscles",
+ "about": "Arm muscles the upper limb data does not name (tools/arm_muscles).",
+ "entities": [
+  {
+   "id": "muscle.anconeus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_carpi_radialis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.palmaris_longus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digitorum",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digiti_minimi",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_pollicis_brevis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_indicis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_pollicis_brevis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.opponens_pollicis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_pollicis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.opponens_digiti_minimi",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.lumbricals_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.palmar_interossei",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.dorsal_interossei_hand",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}
