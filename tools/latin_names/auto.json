@@ -1519,6 +1519,21 @@
 "ta": "A03.6.07.008",
 "ta_en": "acetabular labrum"
 },
+"lig.acromioclavicular": {
+"la": "lig. acromioclaviculare",
+"ta": "A03.5.03.002",
+"ta_en": "acromioclavicular ligament"
+},
+"lig.acromioclavicular_disc": {
+"la": "discus articularis",
+"ta": "A03.5.03.003",
+"ta_en": "articular disc"
+},
+"lig.anterior_atlanto_occipital": {
+"la": "membrana atlantooccipitalis anterior",
+"ta": "A03.1.08.002",
+"ta_en": "anterior atlanto-occipital membrane"
+},
 "lig.anterior_cruciate": {
 "la": "lig. cruciatum anterius",
 "ta": "A03.6.08.007",
@@ -1533,6 +1548,16 @@
 "la": "lig. longitudinale anterius",
 "ta": "A03.2.01.007",
 "ta_en": "anterior longitudinal ligament"
+},
+"lig.anterior_sacroiliac": {
+"la": "lig. sacroiliacum anterius",
+"ta": "A03.6.03.002",
+"ta_en": "anterior sacro-iliac ligament"
+},
+"lig.anterior_sternoclavicular": {
+"la": "lig. sternoclaviculare anterius",
+"ta": "A03.5.04.003",
+"ta_en": "anterior sternoclavicular ligament"
 },
 "lig.anterior_talofibular": {
 "la": "lig. talofibulare anterius",
@@ -1559,20 +1584,80 @@
 "ta": "A03.6.10.011",
 "ta_en": "calcaneofibular ligament"
 },
+"lig.collateral_interphalangeal_hand": {
+"la": "ligg. collateralia",
+"ta": "A03.5.11.602",
+"ta_en": "collateral ligaments"
+},
+"lig.collateral_metacarpophalangeal": {
+"la": "ligg. collateralia",
+"ta": "A03.5.11.502",
+"ta_en": "collateral ligaments"
+},
 "lig.conoid": {
 "la": "lig. conoideum",
 "ta": "A03.5.03.006",
 "ta_en": "conoid ligament"
+},
+"lig.coracoacromial": {
+"la": "lig. coracoacromiale",
+"ta": "A03.5.01.002",
+"ta_en": "coraco-acromial ligament"
 },
 "lig.coracoclavicular": {
 "la": "lig. coracoclaviculare",
 "ta": "A03.5.03.004",
 "ta_en": "coracoclavicular ligament"
 },
+"lig.coracohumeral": {
+"la": "lig. coracohumerale",
+"ta": "A03.5.08.004",
+"ta_en": "coracohumeral ligament"
+},
 "lig.costoclavicular": {
 "la": "lig. costoclaviculare",
 "ta": "A03.5.04.005",
 "ta_en": "costoclavicular ligament"
+},
+"lig.costotransverse": {
+"la": "lig. costotransversarium",
+"ta": "A03.3.04.006",
+"ta_en": "costotransverse ligament"
+},
+"lig.deep_transverse_metacarpal": {
+"la": "lig. metacarpale transversum profundum",
+"ta": "A03.5.11.504",
+"ta_en": "deep transverse metacarpal ligament"
+},
+"lig.distal_radioulnar_disc": {
+"la": "discus articularis",
+"ta": "A03.5.10.002",
+"ta_en": "articular disc"
+},
+"lig.dorsal_carpometacarpal": {
+"la": "ligg. carpometacarpalia dorsalia",
+"ta": "A03.5.11.302",
+"ta_en": "dorsal carpometacarpal ligaments"
+},
+"lig.dorsal_intercarpal": {
+"la": "ligg. intercarpalia dorsalia",
+"ta": "A03.5.11.104",
+"ta_en": "dorsal intercarpal ligaments"
+},
+"lig.dorsal_metacarpal": {
+"la": "ligg. metacarpalia dorsalia",
+"ta": "A03.5.11.402",
+"ta_en": "dorsal metacarpal ligaments"
+},
+"lig.dorsal_radiocarpal": {
+"la": "lig. radiocarpale dorsale",
+"ta": "A03.5.11.003",
+"ta_en": "dorsal radiocarpal ligament"
+},
+"lig.external_intercostal_membrane": {
+"la": "membrana intercostalis externa",
+"ta": "A03.3.01.002",
+"ta_en": "external intercostal membrane"
 },
 "lig.fibular_collateral": {
 "la": "lig. collaterale fibulare",
@@ -1583,6 +1668,11 @@
 "la": "retinaculum musculorum flexorum",
 "ta": "A04.6.03.013",
 "ta_en": "flexor retinaculum"
+},
+"lig.glenohumeral": {
+"la": "ligg. glenohumeralia",
+"ta": "A03.5.08.003",
+"ta_en": "glenohumeral ligaments"
 },
 "lig.glenoid_labrum": {
 "la": "labrum glenoidale",
@@ -1599,15 +1689,40 @@
 "ta": "A03.6.07.003",
 "ta_en": "iliofemoral ligament"
 },
+"lig.iliolumbar": {
+"la": "lig. iliolumbale",
+"ta": "A03.2.07.002",
+"ta_en": "iliolumbar ligament"
+},
 "lig.iliotibial_tract": {
 "la": "tractus iliotibialis",
 "ta": "A04.7.03.003",
 "ta_en": "iliotibial tract"
 },
+"lig.inferior_pubic": {
+"la": "lig. pubicum inferius",
+"ta": "A03.6.02.004",
+"ta_en": "inferior pubic ligament"
+},
 "lig.inguinal": {
 "la": "lig. inguinale",
 "ta": "A04.5.01.009",
 "ta_en": "inguinal ligament"
+},
+"lig.interclavicular": {
+"la": "lig. interclaviculare",
+"ta": "A03.5.04.006",
+"ta_en": "interclavicular ligament"
+},
+"lig.internal_intercostal_membrane": {
+"la": "membrana intercostalis interna",
+"ta": "A03.3.01.003",
+"ta_en": "internal intercostal membrane"
+},
+"lig.interosseous_intercarpal": {
+"la": "ligg. intercarpalia interossea",
+"ta": "A03.5.11.106",
+"ta_en": "interosseous intercarpal ligaments"
 },
 "lig.interosseous_membrane_forearm": {
 "la": "membrana interossea antebrachii",
@@ -1618,6 +1733,31 @@
 "la": "membrana interossea cruris",
 "ta": "A03.6.05.002",
 "ta_en": "interosseous membrane of leg"
+},
+"lig.interosseous_metacarpal": {
+"la": "ligg. metacarpalia interossea",
+"ta": "A03.5.11.404",
+"ta_en": "interosseous metacarpal ligaments"
+},
+"lig.interosseous_sacroiliac": {
+"la": "lig. sacroiliacum interosseum",
+"ta": "A03.6.03.003",
+"ta_en": "interosseous sacro-iliac ligament"
+},
+"lig.interpubic_disc": {
+"la": "discus interpubicus",
+"ta": "A03.6.02.002",
+"ta_en": "interpubic disc"
+},
+"lig.interspinous": {
+"la": "ligg. interspinalia",
+"ta": "A03.2.01.002",
+"ta_en": "interspinous ligaments"
+},
+"lig.intertransverse": {
+"la": "ligg. intertransversaria",
+"ta": "A03.2.01.004",
+"ta_en": "intertransverse ligaments"
 },
 "lig.intra_articular_costal": {
 "la": "lig. intraarticulare capitis costae",
@@ -1634,6 +1774,11 @@
 "ta": "A03.6.08.002",
 "ta_en": "lateral meniscus"
 },
+"lig.ligamenta_flava": {
+"la": "ligg. flava",
+"ta": "A03.2.01.003",
+"ta_en": "ligamenta flava"
+},
 "lig.long_plantar": {
 "la": "lig. plantare longum",
 "ta": "A03.6.10.517",
@@ -1649,15 +1794,70 @@
 "ta": "A03.2.01.006",
 "ta_en": "ligamentum nuchae"
 },
+"lig.oblique_cord": {
+"la": "chorda obliqua",
+"ta": "A03.5.06.003",
+"ta_en": "oblique cord"
+},
 "lig.oblique_popliteal": {
 "la": "lig. popliteum obliquum",
 "ta": "A03.6.08.013",
 "ta_en": "oblique popliteal ligament"
 },
+"lig.obturator_membrane": {
+"la": "membrana obturatoria",
+"ta": "A03.6.01.002",
+"ta_en": "obturator membrane"
+},
+"lig.palmar_carpometacarpal": {
+"la": "ligg. carpometacarpalia palmaria",
+"ta": "A03.5.11.303",
+"ta_en": "palmar carpometacarpal ligaments"
+},
+"lig.palmar_intercarpal": {
+"la": "ligg. intercarpalia palmaria",
+"ta": "A03.5.11.105",
+"ta_en": "palmar intercarpal ligaments"
+},
+"lig.palmar_interphalangeal": {
+"la": "ligg. palmaria",
+"ta": "A03.5.11.603",
+"ta_en": "palmar ligaments"
+},
+"lig.palmar_metacarpal": {
+"la": "ligg. metacarpalia palmaria",
+"ta": "A03.5.11.403",
+"ta_en": "palmar metacarpal ligaments"
+},
+"lig.palmar_radiocarpal": {
+"la": "lig. radiocarpale palmare",
+"ta": "A03.5.11.004",
+"ta_en": "palmar radiocarpal ligament"
+},
+"lig.palmar_ulnocarpal": {
+"la": "lig. ulnocarpale palmare",
+"ta": "A03.5.11.006",
+"ta_en": "palmar ulnocarpal ligament"
+},
 "lig.patellar": {
 "la": "lig. patellae",
 "ta": "A03.6.08.015",
 "ta_en": "patellar ligament"
+},
+"lig.pisohamate": {
+"la": "lig. pisohamatum",
+"ta": "A03.5.11.108",
+"ta_en": "pisohamate ligament"
+},
+"lig.pisometacarpal": {
+"la": "lig. pisometacarpale",
+"ta": "A03.5.11.109",
+"ta_en": "pisometacarpal ligament"
+},
+"lig.posterior_atlanto_occipital": {
+"la": "membrana atlantooccipitalis posterior",
+"ta": "A03.1.08.004",
+"ta_en": "posterior atlanto-occipital membrane"
 },
 "lig.posterior_cruciate": {
 "la": "lig. cruciatum posterius",
@@ -1669,6 +1869,21 @@
 "ta": "A03.6.09.003",
 "ta_en": "posterior ligament of fibular head"
 },
+"lig.posterior_longitudinal": {
+"la": "lig. longitudinale posterius",
+"ta": "A03.2.01.008",
+"ta_en": "posterior longitudinal ligament"
+},
+"lig.posterior_sacroiliac": {
+"la": "lig. sacroiliacum posterius",
+"ta": "A03.6.03.004",
+"ta_en": "posterior sacro-iliac ligament"
+},
+"lig.posterior_sternoclavicular": {
+"la": "lig. sternoclaviculare posterius",
+"ta": "A03.5.04.004",
+"ta_en": "posterior sternoclavicular ligament"
+},
 "lig.posterior_talofibular": {
 "la": "lig. talofibulare posterius",
 "ta": "A03.6.10.010",
@@ -1679,10 +1894,30 @@
 "ta": "A03.6.05.004",
 "ta_en": "posterior tibiofibular ligament"
 },
+"lig.pterygospinous": {
+"la": "lig. pterygospinale",
+"ta": "A03.1.01.002",
+"ta_en": "pterygospinous ligament"
+},
 "lig.pubofemoral": {
 "la": "lig. pubofemorale",
 "ta": "A03.6.07.007",
 "ta_en": "pubofemoral ligament"
+},
+"lig.quadrate": {
+"la": "lig. quadratum",
+"ta": "A03.5.09.008",
+"ta_en": "quadrate ligament"
+},
+"lig.radial_collateral_wrist": {
+"la": "lig. collaterale carpi radiale",
+"ta": "A03.5.11.008",
+"ta_en": "radial collateral ligament of wrist joint"
+},
+"lig.radiate_head_of_rib": {
+"la": "lig. radiatum capitis costae",
+"ta": "A03.3.04.003",
+"ta_en": "radiate ligament of head of rib"
 },
 "lig.sacrospinous": {
 "la": "lig. sacrospinale",
@@ -1699,6 +1934,11 @@
 "ta": "A03.1.07.007",
 "ta_en": "sphenomandibular ligament"
 },
+"lig.sternoclavicular_disc": {
+"la": "discus articularis",
+"ta": "A03.5.04.002",
+"ta_en": "articular disc"
+},
 "lig.stylohyoid": {
 "la": "lig. stylohyoideum",
 "ta": "A03.1.01.003",
@@ -1709,10 +1949,25 @@
 "ta": "A03.1.07.008",
 "ta_en": "stylomandibular ligament"
 },
+"lig.superior_pubic": {
+"la": "lig. pubicum superius",
+"ta": "A03.6.02.003",
+"ta_en": "superior pubic ligament"
+},
 "lig.superior_transverse_scapular": {
 "la": "lig. transversum scapulae superius",
 "ta": "A03.5.01.003",
 "ta_en": "superior transverse scapular ligament"
+},
+"lig.supraspinous": {
+"la": "lig. supraspinale",
+"ta": "A03.2.01.005",
+"ta_en": "supraspinous ligament"
+},
+"lig.tectorial": {
+"la": "membrana tectoria",
+"ta": "A03.2.04.007",
+"ta_en": "tectorial membrane"
 },
 "lig.tibial_collateral": {
 "la": "lig. collaterale tibiale",
@@ -1728,6 +1983,11 @@
 "la": "lig. transversum atlantis",
 "ta": "A03.2.04.006",
 "ta_en": "transverse ligament of atlas"
+},
+"lig.transverse_humeral": {
+"la": "lig. transversum humeri",
+"ta": "A03.5.08.005",
+"ta_en": "transverse humeral ligament"
 },
 "lig.transverse_knee": {
 "la": "lig. transversum genus",

@@ -1,0 +1,783 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "pelvis_ligaments",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.08504,
+   0.810168,
+   -0.092117
+  ],
+  "max": [
+   0.085041,
+   1.022004,
+   0.05571
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/pelvis_ligaments/ligaments_low.glb",
+   "triangles": 5988,
+   "vertices": 2916,
+   "bytes": 237412,
+   "bbox": {
+    "min": [
+     -0.08504,
+     0.810168,
+     -0.092059
+    ],
+    "max": [
+     0.085041,
+     1.022004,
+     0.05571
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/pelvis_ligaments/ligaments_medium.glb",
+   "triangles": 15000,
+   "vertices": 7422,
+   "bytes": 561900,
+   "bbox": {
+    "min": [
+     -0.08504,
+     0.810168,
+     -0.092115
+    ],
+    "max": [
+     0.085041,
+     1.022004,
+     0.05571
+    ]
+   }
+  },
+  "full": {
+   "file": "models/pelvis_ligaments/ligaments_full.glb",
+   "triangles": 17884,
+   "vertices": 8864,
+   "bytes": 665732,
+   "bbox": {
+    "min": [
+     -0.08504,
+     0.810168,
+     -0.092117
+    ],
+    "max": [
+     0.085041,
+     1.022004,
+     0.05571
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ligament": {
+   "en": "Ligaments",
+   "vi": "Dây chằng"
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.anterior_sacroiliac_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Anterior sacro-iliac ligament",
+   "vi": "Dây chằng cùng chậu trước",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior sacro-iliac ligament.l",
+   "triangles": {
+    "low": 478,
+    "medium": 504,
+    "full": 504
+   },
+   "bbox": {
+    "min": [
+     0.034943,
+     0.91298,
+     -0.038253
+    ],
+    "max": [
+     0.075144,
+     0.976318,
+     -0.006791
+    ]
+   },
+   "center": [
+    0.055043,
+    0.944649,
+    -0.022522
+   ]
+  },
+  {
+   "id": "lig.anterior_sacroiliac_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior sacro-iliac ligament",
+   "vi": "Dây chằng cùng chậu trước",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior sacro-iliac ligament.r",
+   "triangles": {
+    "low": 478,
+    "medium": 504,
+    "full": 504
+   },
+   "bbox": {
+    "min": [
+     -0.075144,
+     0.91298,
+     -0.038253
+    ],
+    "max": [
+     -0.034943,
+     0.976318,
+     -0.006791
+    ]
+   },
+   "center": [
+    -0.055043,
+    0.944649,
+    -0.022522
+   ]
+  },
+  {
+   "id": "lig.interosseous_sacroiliac_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Interosseous sacro-iliac ligament",
+   "vi": "Dây chằng cùng chậu gian cốt",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interosseous sacro-iliac ligament.l",
+   "triangles": {
+    "low": 200,
+    "medium": 200,
+    "full": 200
+   },
+   "bbox": {
+    "min": [
+     0.035681,
+     0.914744,
+     -0.073689
+    ],
+    "max": [
+     0.051411,
+     0.968846,
+     -0.049976
+    ]
+   },
+   "center": [
+    0.043546,
+    0.941795,
+    -0.061833
+   ]
+  },
+  {
+   "id": "lig.interosseous_sacroiliac_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Interosseous sacro-iliac ligament",
+   "vi": "Dây chằng cùng chậu gian cốt",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interosseous sacro-iliac ligament.r",
+   "triangles": {
+    "low": 200,
+    "medium": 200,
+    "full": 200
+   },
+   "bbox": {
+    "min": [
+     -0.051411,
+     0.914744,
+     -0.073689
+    ],
+    "max": [
+     -0.035681,
+     0.968846,
+     -0.049976
+    ]
+   },
+   "center": [
+    -0.043546,
+    0.941795,
+    -0.061833
+   ]
+  },
+  {
+   "id": "lig.posterior_sacroiliac_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Posterior sacro-iliac ligament",
+   "vi": "Dây chằng cùng chậu sau",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior sacro-iliac ligament.l",
+   "triangles": {
+    "low": 898,
+    "medium": 4014,
+    "full": 5456
+   },
+   "bbox": {
+    "min": [
+     0.010313,
+     0.879065,
+     -0.092117
+    ],
+    "max": [
+     0.061359,
+     0.974191,
+     -0.048674
+    ]
+   },
+   "center": [
+    0.035836,
+    0.926628,
+    -0.070396
+   ]
+  },
+  {
+   "id": "lig.posterior_sacroiliac_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior sacro-iliac ligament",
+   "vi": "Dây chằng cùng chậu sau",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior sacro-iliac ligament.r",
+   "triangles": {
+    "low": 898,
+    "medium": 4014,
+    "full": 5456
+   },
+   "bbox": {
+    "min": [
+     -0.061359,
+     0.879065,
+     -0.092117
+    ],
+    "max": [
+     -0.010313,
+     0.974191,
+     -0.048674
+    ]
+   },
+   "center": [
+    -0.035836,
+    0.926628,
+    -0.070396
+   ]
+  },
+  {
+   "id": "lig.sacrotuberous_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Sacrotuberous ligament",
+   "vi": "Dây chằng cùng ụ ngồi",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Sacrotuberous ligament.l",
+   "triangles": {
+    "low": 330,
+    "medium": 656,
+    "full": 656
+   },
+   "bbox": {
+    "min": [
+     0.011291,
+     0.810168,
+     -0.076437
+    ],
+    "max": [
+     0.057729,
+     0.899587,
+     -0.051885
+    ]
+   },
+   "center": [
+    0.03451,
+    0.854878,
+    -0.064161
+   ]
+  },
+  {
+   "id": "lig.sacrotuberous_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Sacrotuberous ligament",
+   "vi": "Dây chằng cùng ụ ngồi",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Sacrotuberous ligament.r",
+   "triangles": {
+    "low": 330,
+    "medium": 656,
+    "full": 656
+   },
+   "bbox": {
+    "min": [
+     -0.059916,
+     0.810989,
+     -0.072528
+    ],
+    "max": [
+     -0.008768,
+     0.899137,
+     -0.051353
+    ]
+   },
+   "center": [
+    -0.034342,
+    0.855063,
+    -0.06194
+   ]
+  },
+  {
+   "id": "lig.sacrospinous_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Sacrospinous ligament",
+   "vi": "Dây chằng cùng gai ngồi",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Sacrospinous ligament.l",
+   "triangles": {
+    "low": 264,
+    "medium": 280,
+    "full": 280
+   },
+   "bbox": {
+    "min": [
+     0.009029,
+     0.865752,
+     -0.075965
+    ],
+    "max": [
+     0.043083,
+     0.91004,
+     -0.049032
+    ]
+   },
+   "center": [
+    0.026056,
+    0.887896,
+    -0.062498
+   ]
+  },
+  {
+   "id": "lig.sacrospinous_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Sacrospinous ligament",
+   "vi": "Dây chằng cùng gai ngồi",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Sacrospinous ligament.r",
+   "triangles": {
+    "low": 264,
+    "medium": 280,
+    "full": 280
+   },
+   "bbox": {
+    "min": [
+     -0.045847,
+     0.866298,
+     -0.071292
+    ],
+    "max": [
+     -0.007932,
+     0.910258,
+     -0.050837
+    ]
+   },
+   "center": [
+    -0.026889,
+    0.888278,
+    -0.061065
+   ]
+  },
+  {
+   "id": "lig.iliolumbar_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Iliolumbar ligament",
+   "vi": "Dây chằng chậu thắt lưng",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Iliolumbar ligament.l",
+   "triangles": {
+    "low": 112,
+    "medium": 112,
+    "full": 112
+   },
+   "bbox": {
+    "min": [
+     0.037365,
+     0.993378,
+     -0.047853
+    ],
+    "max": [
+     0.085041,
+     1.022004,
+     -0.026306
+    ]
+   },
+   "center": [
+    0.061203,
+    1.007691,
+    -0.037079
+   ]
+  },
+  {
+   "id": "lig.iliolumbar_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Iliolumbar ligament",
+   "vi": "Dây chằng chậu thắt lưng",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Iliolumbar ligament.r",
+   "triangles": {
+    "low": 112,
+    "medium": 112,
+    "full": 112
+   },
+   "bbox": {
+    "min": [
+     -0.08504,
+     0.993378,
+     -0.047853
+    ],
+    "max": [
+     -0.037365,
+     1.022004,
+     -0.026306
+    ]
+   },
+   "center": [
+    -0.061203,
+    1.007691,
+    -0.037079
+   ]
+  },
+  {
+   "id": "lig.obturator_membrane_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Obturator membrane",
+   "vi": "Màng bịt",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Obturator membrane.l",
+   "triangles": {
+    "low": 316,
+    "medium": 1072,
+    "full": 1072
+   },
+   "bbox": {
+    "min": [
+     0.02481,
+     0.819401,
+     -0.026284
+    ],
+    "max": [
+     0.052774,
+     0.852637,
+     0.02205
+    ]
+   },
+   "center": [
+    0.038792,
+    0.836019,
+    -0.002117
+   ]
+  },
+  {
+   "id": "lig.obturator_membrane_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Obturator membrane",
+   "vi": "Màng bịt",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Obturator membrane.r",
+   "triangles": {
+    "low": 316,
+    "medium": 1072,
+    "full": 1072
+   },
+   "bbox": {
+    "min": [
+     -0.052774,
+     0.819401,
+     -0.026284
+    ],
+    "max": [
+     -0.02481,
+     0.852637,
+     0.02205
+    ]
+   },
+   "center": [
+    -0.038792,
+    0.836019,
+    -0.002117
+   ]
+  },
+  {
+   "id": "lig.interpubic_disc",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Interpubic disc",
+   "vi": "Đĩa gian mu",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Interpubic disc, Pubic symphysis",
+   "triangles": {
+    "low": 354,
+    "medium": 832,
+    "full": 832
+   },
+   "bbox": {
+    "min": [
+     -0.017158,
+     0.834884,
+     0.029762
+    ],
+    "max": [
+     0.017158,
+     0.854094,
+     0.05571
+    ]
+   },
+   "center": [
+    0,
+    0.844489,
+    0.042736
+   ]
+  },
+  {
+   "id": "lig.superior_pubic",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Superior pubic ligament",
+   "vi": "Dây chằng mu trên",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Superior pubic ligament",
+   "triangles": {
+    "low": 96,
+    "medium": 96,
+    "full": 96
+   },
+   "bbox": {
+    "min": [
+     -0.015515,
+     0.852119,
+     0.042426
+    ],
+    "max": [
+     0.015515,
+     0.855047,
+     0.0552
+    ]
+   },
+   "center": [
+    0,
+    0.853583,
+    0.048813
+   ]
+  },
+  {
+   "id": "lig.inferior_pubic",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Inferior pubic ligament",
+   "vi": "Dây chằng mu dưới",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Inferior pubic ligament",
+   "triangles": {
+    "low": 96,
+    "medium": 96,
+    "full": 96
+   },
+   "bbox": {
+    "min": [
+     -0.016477,
+     0.834762,
+     0.040746
+    ],
+    "max": [
+     0.016477,
+     0.840934,
+     0.052186
+    ]
+   },
+   "center": [
+    0,
+    0.837848,
+    0.046466
+   ]
+  },
+  {
+   "id": "lig.sacrococcygeal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Sacrococcygeal disc",
+   "vi": "Đĩa gian cùng – cụt",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Sacrococcygeal symphysis",
+   "triangles": {
+    "low": 134,
+    "medium": 188,
+    "full": 188
+   },
+   "bbox": {
+    "min": [
+     -0.010735,
+     0.860928,
+     -0.085383
+    ],
+    "max": [
+     0.010735,
+     0.866285,
+     -0.074719
+    ]
+   },
+   "center": [
+    0,
+    0.863607,
+    -0.080051
+   ]
+  },
+  {
+   "id": "lig.intercornual_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Intercornual ligament",
+   "vi": "Dây chằng gian sừng cùng – cụt",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intercornual ligament.l",
+   "triangles": {
+    "low": 56,
+    "medium": 56,
+    "full": 56
+   },
+   "bbox": {
+    "min": [
+     0.009248,
+     0.854668,
+     -0.090072
+    ],
+    "max": [
+     0.013377,
+     0.875903,
+     -0.083097
+    ]
+   },
+   "center": [
+    0.011313,
+    0.865285,
+    -0.086585
+   ]
+  },
+  {
+   "id": "lig.intercornual_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Intercornual ligament",
+   "vi": "Dây chằng gian sừng cùng – cụt",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intercornual ligament.r",
+   "triangles": {
+    "low": 56,
+    "medium": 56,
+    "full": 56
+   },
+   "bbox": {
+    "min": [
+     -0.013377,
+     0.854668,
+     -0.090072
+    ],
+    "max": [
+     -0.009248,
+     0.875903,
+     -0.083097
+    ]
+   },
+   "center": [
+    -0.011313,
+    0.865285,
+    -0.086585
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/pelvis_ligaments/landmarks.json",
+  "count": 35
+ }
+}

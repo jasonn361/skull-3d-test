@@ -1,0 +1,77 @@
+{
+ "version": 2,
+ "section": {
+  "id": "skull_ligaments"
+ },
+ "label": {
+  "vi": "Dây chằng đầu mặt",
+  "en": "Ligaments of the skull"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_neurocranium",
+   "label": {
+    "vi": "Sọ não",
+    "en": "Neurocranium"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      "lig.pterygospinous"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_facial_skeleton",
+   "label": {
+    "vi": "Sọ mặt",
+    "en": "Facial skeleton"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg.temporomandibular",
+       "label": {
+        "vi": "Khớp thái dương – hàm dưới",
+        "en": "Temporomandibular joint"
+       },
+       "children": [
+        "lig.tmj_capsule",
+        "lig.tmj_disc",
+        "lig.lateral_temporomandibular",
+        "lig.sphenomandibular",
+        "lig.stylomandibular"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_neck",
+   "label": {
+    "vi": "Cổ",
+    "en": "Neck"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "children": [
+      "lig.stylohyoid"
+     ]
+    }
+   ]
+  }
+ ]
+}

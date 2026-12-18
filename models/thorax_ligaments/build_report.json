@@ -1,0 +1,406 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_ligaments/ligaments_low.glb",
+   "triangles": 5988,
+   "vertices": 3194,
+   "bytes": 241328,
+   "bbox": {
+    "min": [
+     -0.131327,
+     1.078298,
+     -0.092717
+    ],
+    "max": [
+     0.131327,
+     1.444585,
+     0.112603
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_ligaments/ligaments_medium.glb",
+   "triangles": 14996,
+   "vertices": 7698,
+   "bytes": 565680,
+   "bbox": {
+    "min": [
+     -0.131383,
+     1.078338,
+     -0.092754
+    ],
+    "max": [
+     0.131383,
+     1.444776,
+     0.1126
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_ligaments/ligaments_full.glb",
+   "triangles": 30000,
+   "vertices": 15200,
+   "bytes": 1105860,
+   "bbox": {
+    "min": [
+     -0.131393,
+     1.078323,
+     -0.092754
+    ],
+    "max": [
+     0.131393,
+     1.444776,
+     0.112614
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.radiate_head_of_rib_r",
+   "source_objects": [
+    "Radiate ligament of head of rib.r"
+   ],
+   "triangles": {
+    "low": 400,
+    "medium": 1086,
+    "full": 3040
+   },
+   "vertices": {
+    "low": 224,
+    "medium": 567,
+    "full": 1544
+   },
+   "bbox": {
+    "min": [
+     -0.025033,
+     1.138192,
+     -0.063881
+    ],
+    "max": [
+     -0.0124,
+     1.443073,
+     -0.015322
+    ]
+   },
+   "center": [
+    -0.018717,
+    1.290632,
+    -0.039601
+   ]
+  },
+  {
+   "id": "lig.intra_articular_costal_r",
+   "source_objects": [
+    "Intra-articular ligament of head of rib.r"
+   ],
+   "triangles": {
+    "low": 108,
+    "medium": 108,
+    "full": 108
+   },
+   "vertices": {
+    "low": 72,
+    "medium": 72,
+    "full": 72
+   },
+   "bbox": {
+    "min": [
+     -0.020524,
+     1.22229,
+     -0.06726
+    ],
+    "max": [
+     -0.013023,
+     1.426162,
+     -0.028129
+    ]
+   },
+   "center": [
+    -0.016773,
+    1.324226,
+    -0.047695
+   ]
+  },
+  {
+   "id": "lig.costotransverse_r",
+   "source_objects": [
+    "Costotransverse ligament.r"
+   ],
+   "triangles": {
+    "low": 304,
+    "medium": 396,
+    "full": 396
+   },
+   "vertices": {
+    "low": 174,
+    "medium": 220,
+    "full": 220
+   },
+   "bbox": {
+    "min": [
+     -0.033563,
+     1.177638,
+     -0.079933
+    ],
+    "max": [
+     -0.013455,
+     1.444776,
+     -0.026742
+    ]
+   },
+   "center": [
+    -0.023509,
+    1.311207,
+    -0.053338
+   ]
+  },
+  {
+   "id": "lig.external_intercostal_membrane_r",
+   "source_objects": [
+    "External intercostal membrane.r"
+   ],
+   "triangles": {
+    "low": 1120,
+    "medium": 3032,
+    "full": 6736
+   },
+   "vertices": {
+    "low": 576,
+    "medium": 1532,
+    "full": 3384
+   },
+   "bbox": {
+    "min": [
+     -0.131393,
+     1.078323,
+     0.017809
+    ],
+    "max": [
+     -0.017163,
+     1.355563,
+     0.112614
+    ]
+   },
+   "center": [
+    -0.074278,
+    1.216943,
+    0.065211
+   ]
+  },
+  {
+   "id": "lig.internal_intercostal_membrane_r",
+   "source_objects": [
+    "Internal intercostal membrane.r"
+   ],
+   "triangles": {
+    "low": 1062,
+    "medium": 2876,
+    "full": 4720
+   },
+   "vertices": {
+    "low": 551,
+    "medium": 1458,
+    "full": 2380
+   },
+   "bbox": {
+    "min": [
+     -0.09452,
+     1.143388,
+     -0.092754
+    ],
+    "max": [
+     -0.027741,
+     1.424089,
+     -0.027269
+    ]
+   },
+   "center": [
+    -0.061131,
+    1.283739,
+    -0.060012
+   ]
+  },
+  {
+   "id": "lig.radiate_head_of_rib_l",
+   "source_objects": [
+    "Radiate ligament of head of rib.l"
+   ],
+   "triangles": {
+    "low": 400,
+    "medium": 1086,
+    "full": 3040
+   },
+   "vertices": {
+    "low": 224,
+    "medium": 567,
+    "full": 1544
+   },
+   "bbox": {
+    "min": [
+     0.0124,
+     1.138192,
+     -0.063881
+    ],
+    "max": [
+     0.025033,
+     1.443073,
+     -0.015322
+    ]
+   },
+   "center": [
+    0.018717,
+    1.290632,
+    -0.039601
+   ]
+  },
+  {
+   "id": "lig.intra_articular_costal_l",
+   "source_objects": [
+    "Intra-articular ligament of head of rib"
+   ],
+   "triangles": {
+    "low": 108,
+    "medium": 108,
+    "full": 108
+   },
+   "vertices": {
+    "low": 72,
+    "medium": 72,
+    "full": 72
+   },
+   "bbox": {
+    "min": [
+     0.013023,
+     1.22229,
+     -0.06726
+    ],
+    "max": [
+     0.020524,
+     1.426162,
+     -0.028129
+    ]
+   },
+   "center": [
+    0.016773,
+    1.324226,
+    -0.047695
+   ]
+  },
+  {
+   "id": "lig.costotransverse_l",
+   "source_objects": [
+    "Costotransverse ligament.l"
+   ],
+   "triangles": {
+    "low": 304,
+    "medium": 396,
+    "full": 396
+   },
+   "vertices": {
+    "low": 174,
+    "medium": 220,
+    "full": 220
+   },
+   "bbox": {
+    "min": [
+     0.013455,
+     1.177638,
+     -0.079933
+    ],
+    "max": [
+     0.033563,
+     1.444776,
+     -0.026742
+    ]
+   },
+   "center": [
+    0.023509,
+    1.311207,
+    -0.053338
+   ]
+  },
+  {
+   "id": "lig.external_intercostal_membrane_l",
+   "source_objects": [
+    "External intercostal membrane.l"
+   ],
+   "triangles": {
+    "low": 1120,
+    "medium": 3032,
+    "full": 6736
+   },
+   "vertices": {
+    "low": 576,
+    "medium": 1532,
+    "full": 3384
+   },
+   "bbox": {
+    "min": [
+     0.017163,
+     1.078323,
+     0.017809
+    ],
+    "max": [
+     0.131393,
+     1.355563,
+     0.112614
+    ]
+   },
+   "center": [
+    0.074278,
+    1.216943,
+    0.065211
+   ]
+  },
+  {
+   "id": "lig.internal_intercostal_membrane_l",
+   "source_objects": [
+    "Internal intercostal membrane.l"
+   ],
+   "triangles": {
+    "low": 1062,
+    "medium": 2876,
+    "full": 4720
+   },
+   "vertices": {
+    "low": 551,
+    "medium": 1458,
+    "full": 2380
+   },
+   "bbox": {
+    "min": [
+     0.027741,
+     1.143388,
+     -0.092754
+    ],
+    "max": [
+     0.09452,
+     1.424089,
+     -0.027269
+    ]
+   },
+   "center": [
+    0.061131,
+    1.283739,
+    -0.060012
+   ]
+  }
+ ]
+}

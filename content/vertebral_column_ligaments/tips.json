@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "about": "memory tips two sources share (tools/ligaments/data_vertebral_column.py); \"checked\": the sources looked at where none was found",
+ "parts": {},
+ "checked": {
+  "lig.anterior_atlanto_occipital": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.posterior_atlanto_occipital": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.transverse_atlas": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.alar": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.apical_dens": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.tectorial": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_c2_c3": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_c3_c4": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_c4_c5": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_c5_c6": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_c6_c7": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_c7_t1": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t1_t2": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t2_t3": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t3_t4": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t4_t5": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t5_t6": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t6_t7": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t7_t8": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t8_t9": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t9_t10": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t10_t11": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t11_t12": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_t12_l1": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_l1_l2": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_l2_l3": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_l3_l4": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_l4_l5": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intervertebral_disc_l5_s1": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.anterior_longitudinal": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.posterior_longitudinal": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.ligamenta_flava": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.interspinous": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.supraspinous": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.nuchal": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ],
+  "lig.intertransverse": [
+   "tma-vertebral-column",
+   "kh-joints-ligaments-vertebral-column",
+   "kh-vertebral-column"
+  ]
+ }
+}

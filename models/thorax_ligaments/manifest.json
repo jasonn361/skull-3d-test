@@ -1,0 +1,443 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "thorax_ligaments",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.131393,
+   1.078323,
+   -0.092754
+  ],
+  "max": [
+   0.131393,
+   1.444776,
+   0.112614
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_ligaments/ligaments_low.glb",
+   "triangles": 5988,
+   "vertices": 3194,
+   "bytes": 241328,
+   "bbox": {
+    "min": [
+     -0.131327,
+     1.078298,
+     -0.092717
+    ],
+    "max": [
+     0.131327,
+     1.444585,
+     0.112603
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_ligaments/ligaments_medium.glb",
+   "triangles": 14996,
+   "vertices": 7698,
+   "bytes": 565680,
+   "bbox": {
+    "min": [
+     -0.131383,
+     1.078338,
+     -0.092754
+    ],
+    "max": [
+     0.131383,
+     1.444776,
+     0.1126
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_ligaments/ligaments_full.glb",
+   "triangles": 30000,
+   "vertices": 15200,
+   "bytes": 1105860,
+   "bbox": {
+    "min": [
+     -0.131393,
+     1.078323,
+     -0.092754
+    ],
+    "max": [
+     0.131393,
+     1.444776,
+     0.112614
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ligament": {
+   "en": "Ligaments",
+   "vi": "Dây chằng"
+  }
+ },
+ "parts": [
+  {
+   "id": "lig.radiate_head_of_rib_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Radiate ligament of the head of the rib",
+   "vi": "Dây chằng tia đầu sườn",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Radiate ligament of head of rib.l",
+   "triangles": {
+    "low": 400,
+    "medium": 1086,
+    "full": 3040
+   },
+   "bbox": {
+    "min": [
+     0.0124,
+     1.138192,
+     -0.063881
+    ],
+    "max": [
+     0.025033,
+     1.443073,
+     -0.015322
+    ]
+   },
+   "center": [
+    0.018717,
+    1.290632,
+    -0.039601
+   ]
+  },
+  {
+   "id": "lig.radiate_head_of_rib_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Radiate ligament of the head of the rib",
+   "vi": "Dây chằng tia đầu sườn",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Radiate ligament of head of rib.r",
+   "triangles": {
+    "low": 400,
+    "medium": 1086,
+    "full": 3040
+   },
+   "bbox": {
+    "min": [
+     -0.025033,
+     1.138192,
+     -0.063881
+    ],
+    "max": [
+     -0.0124,
+     1.443073,
+     -0.015322
+    ]
+   },
+   "center": [
+    -0.018717,
+    1.290632,
+    -0.039601
+   ]
+  },
+  {
+   "id": "lig.intra_articular_costal_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Intra-articular ligament of the head of the rib",
+   "vi": "Dây chằng trong khớp đầu sườn",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intra-articular ligament of head of rib",
+   "triangles": {
+    "low": 108,
+    "medium": 108,
+    "full": 108
+   },
+   "bbox": {
+    "min": [
+     0.013023,
+     1.22229,
+     -0.06726
+    ],
+    "max": [
+     0.020524,
+     1.426162,
+     -0.028129
+    ]
+   },
+   "center": [
+    0.016773,
+    1.324226,
+    -0.047695
+   ]
+  },
+  {
+   "id": "lig.intra_articular_costal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Intra-articular ligament of the head of the rib",
+   "vi": "Dây chằng trong khớp đầu sườn",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Intra-articular ligament of head of rib.r",
+   "triangles": {
+    "low": 108,
+    "medium": 108,
+    "full": 108
+   },
+   "bbox": {
+    "min": [
+     -0.020524,
+     1.22229,
+     -0.06726
+    ],
+    "max": [
+     -0.013023,
+     1.426162,
+     -0.028129
+    ]
+   },
+   "center": [
+    -0.016773,
+    1.324226,
+    -0.047695
+   ]
+  },
+  {
+   "id": "lig.costotransverse_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Costotransverse ligament",
+   "vi": "Dây chằng sườn – mỏm ngang",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Costotransverse ligament.l",
+   "triangles": {
+    "low": 304,
+    "medium": 396,
+    "full": 396
+   },
+   "bbox": {
+    "min": [
+     0.013455,
+     1.177638,
+     -0.079933
+    ],
+    "max": [
+     0.033563,
+     1.444776,
+     -0.026742
+    ]
+   },
+   "center": [
+    0.023509,
+    1.311207,
+    -0.053338
+   ]
+  },
+  {
+   "id": "lig.costotransverse_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Costotransverse ligament",
+   "vi": "Dây chằng sườn – mỏm ngang",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Costotransverse ligament.r",
+   "triangles": {
+    "low": 304,
+    "medium": 396,
+    "full": 396
+   },
+   "bbox": {
+    "min": [
+     -0.033563,
+     1.177638,
+     -0.079933
+    ],
+    "max": [
+     -0.013455,
+     1.444776,
+     -0.026742
+    ]
+   },
+   "center": [
+    -0.023509,
+    1.311207,
+    -0.053338
+   ]
+  },
+  {
+   "id": "lig.external_intercostal_membrane_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "External intercostal membrane",
+   "vi": "Màng gian sườn ngoài",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "External intercostal membrane.l",
+   "triangles": {
+    "low": 1120,
+    "medium": 3032,
+    "full": 6736
+   },
+   "bbox": {
+    "min": [
+     0.017163,
+     1.078323,
+     0.017809
+    ],
+    "max": [
+     0.131393,
+     1.355563,
+     0.112614
+    ]
+   },
+   "center": [
+    0.074278,
+    1.216943,
+    0.065211
+   ]
+  },
+  {
+   "id": "lig.external_intercostal_membrane_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "External intercostal membrane",
+   "vi": "Màng gian sườn ngoài",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "External intercostal membrane.r",
+   "triangles": {
+    "low": 1120,
+    "medium": 3032,
+    "full": 6736
+   },
+   "bbox": {
+    "min": [
+     -0.131393,
+     1.078323,
+     0.017809
+    ],
+    "max": [
+     -0.017163,
+     1.355563,
+     0.112614
+    ]
+   },
+   "center": [
+    -0.074278,
+    1.216943,
+    0.065211
+   ]
+  },
+  {
+   "id": "lig.internal_intercostal_membrane_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Internal intercostal membrane",
+   "vi": "Màng gian sườn trong",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Internal intercostal membrane.l",
+   "triangles": {
+    "low": 1062,
+    "medium": 2876,
+    "full": 4720
+   },
+   "bbox": {
+    "min": [
+     0.027741,
+     1.143388,
+     -0.092754
+    ],
+    "max": [
+     0.09452,
+     1.424089,
+     -0.027269
+    ]
+   },
+   "center": [
+    0.061131,
+    1.283739,
+    -0.060012
+   ]
+  },
+  {
+   "id": "lig.internal_intercostal_membrane_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Internal intercostal membrane",
+   "vi": "Màng gian sườn trong",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Internal intercostal membrane.r",
+   "triangles": {
+    "low": 1062,
+    "medium": 2876,
+    "full": 4720
+   },
+   "bbox": {
+    "min": [
+     -0.09452,
+     1.143388,
+     -0.092754
+    ],
+    "max": [
+     -0.027741,
+     1.424089,
+     -0.027269
+    ]
+   },
+   "center": [
+    -0.061131,
+    1.283739,
+    -0.060012
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/thorax_ligaments/landmarks.json",
+  "count": 182
+ }
+}
