@@ -172,12 +172,8 @@ export function mountMotion( viewer, card, url ) {
     for ( const [ colour, word ] of [ [ SHORT_COLOUR, 'motion_shortens' ], [ LONG_COLOUR, 'motion_stretches' ] ] ) {
       const dot = element( 'span', 'motion-dot' );
       dot.style.background = colour;
-      // (the arrows drawn at the muscle's ends: in while it shortens, out while it is stretched)
-      const arrows = element( 'span', 'motion-arrows', word === 'motion_shortens' ? '→←' : '←→' );
-      arrows.style.color = colour;
-      arrows.setAttribute( 'aria-hidden', 'true' );
       const item = element( 'span', 'motion-key' );
-      item.append( dot, arrows, t( word ) );
+      item.append( dot, t( word ) );
       legend.append( item );
     }
     row.append( label, controls, switches, legend );
