@@ -645,6 +645,8 @@ class LandmarkFeature {
     if ( box ) card.append( box );
     if ( facts.length ) card.append( this.factList( facts ) );
     if ( sites.length ) card.append( this.attachmentGroups( sites ) );
+    // a joint's movements (js/joint_motion.js): buttons that play them on the model
+    try { window.skullApp?.joints?.row( entry, card, () => { if ( this.active === entry.id ) this.host.refreshCard(); } ); } catch ( e ) { /* the card as it is */ }
     const solo = this.solo && this.active === entry.id;
     // "Show on model" only for a landmark that has a region to show
     if ( entry.region !== false ) {
