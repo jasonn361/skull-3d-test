@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "about": "muscle part id -> its Z-Anatomy pieces (become the muscle's landmarks)",
+ "parts": {
+  "muscle.orbicularis_oculi_r": [
+   {
+    "id": "orbital_part",
+    "en": "orbital part",
+    "vi": "phần ổ mắt",
+    "source_object": "Orbital part of orbicularis oculi.r"
+   },
+   {
+    "id": "palpebral_part",
+    "en": "palpebral part",
+    "vi": "phần mi",
+    "source_object": "Palpebral part of orbicularis oculi.r"
+   }
+  ],
+  "muscle.orbicularis_oculi_l": [
+   {
+    "id": "orbital_part",
+    "en": "orbital part",
+    "vi": "phần ổ mắt",
+    "source_object": "Orbital part of orbicularis oculi.l"
+   },
+   {
+    "id": "palpebral_part",
+    "en": "palpebral part",
+    "vi": "phần mi",
+    "source_object": "Palpebral part of orbicularis oculi.l"
+   }
+  ],
+  "muscle.masseter_r": [
+   {
+    "id": "superficial_part",
+    "en": "superficial part",
+    "vi": "phần nông",
+    "source_object": "Superficial part of masseter.r"
+   },
+   {
+    "id": "deep_part",
+    "en": "deep part",
+    "vi": "phần sâu",
+    "source_object": "Deep part of masseter.r"
+   }
+  ],
+  "muscle.masseter_l": [
+   {
+    "id": "superficial_part",
+    "en": "superficial part",
+    "vi": "phần nông",
+    "source_object": "Superficial part of masseter.l"
+   },
+   {
+    "id": "deep_part",
+    "en": "deep part",
+    "vi": "phần sâu",
+    "source_object": "Deep part of masseter.l"
+   }
+  ],
+  "muscle.lateral_pterygoid_r": [
+   {
+    "id": "superior_head",
+    "en": "superior head",
+    "vi": "đầu trên",
+    "source_object": "Superior head of lateral pterygoid muscle.r"
+   },
+   {
+    "id": "inferior_head",
+    "en": "inferior head",
+    "vi": "đầu dưới",
+    "source_object": "Inferior head of lateral pterygoid muscle.r"
+   }
+  ],
+  "muscle.lateral_pterygoid_l": [
+   {
+    "id": "superior_head",
+    "en": "superior head",
+    "vi": "đầu trên",
+    "source_object": "Superior head of lateral pterygoid muscle.l"
+   },
+   {
+    "id": "inferior_head",
+    "en": "inferior head",
+    "vi": "đầu dưới",
+    "source_object": "Inferior head of lateral pterygoid muscle.l"
+   }
+  ],
+  "muscle.digastric_r": [
+   {
+    "id": "anterior_belly",
+    "en": "anterior belly",
+    "vi": "bụng trước",
+    "source_object": "Anterior belly of digastric muscle.r"
+   },
+   {
+    "id": "intermediate_tendon",
+    "en": "intermediate tendon",
+    "vi": "gân trung gian",
+    "source_object": "Intermediate tendon of digastric muscle.r"
+   },
+   {
+    "id": "posterior_belly",
+    "en": "posterior belly",
+    "vi": "bụng sau",
+    "source_object": "Posterior belly of digastric muscle.r"
+   }
+  ],
+  "muscle.digastric_l": [
+   {
+    "id": "anterior_belly",
+    "en": "anterior belly",
+    "vi": "bụng trước",
+    "source_object": "Anterior belly of digastric muscle.l"
+   },
+   {
+    "id": "intermediate_tendon",
+    "en": "intermediate tendon",
+    "vi": "gân trung gian",
+    "source_object": "Intermediate tendon of digastric muscle.l"
+   },
+   {
+    "id": "posterior_belly",
+    "en": "posterior belly",
+    "vi": "bụng sau",
+    "source_object": "Posterior belly of digastric muscle.l"
+   }
+  ]
+ }
+}

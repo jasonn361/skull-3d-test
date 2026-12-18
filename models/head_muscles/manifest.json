@@ -1,0 +1,2611 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "head_muscles",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.080537,
+   1.497996,
+   -0.105224
+  ],
+  "max": [
+   0.080537,
+   1.707526,
+   0.100098
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/head_muscles/muscles_low.glb",
+   "triangles": 10980,
+   "vertices": 5526,
+   "bytes": 497672,
+   "bbox": {
+    "min": [
+     -0.080263,
+     1.498083,
+     -0.105224
+    ],
+    "max": [
+     0.080263,
+     1.707645,
+     0.100206
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/head_muscles/muscles_medium.glb",
+   "triangles": 27952,
+   "vertices": 14012,
+   "bytes": 1109224,
+   "bbox": {
+    "min": [
+     -0.080402,
+     1.497996,
+     -0.10546
+    ],
+    "max": [
+     0.080402,
+     1.707513,
+     0.100098
+    ]
+   }
+  },
+  "full": {
+   "file": "models/head_muscles/muscles_full.glb",
+   "triangles": 55928,
+   "vertices": 28000,
+   "bytes": 2116928,
+   "bbox": {
+    "min": [
+     -0.080537,
+     1.497996,
+     -0.105224
+    ],
+    "max": [
+     0.080537,
+     1.707526,
+     0.100098
+    ]
+   }
+  }
+ },
+ "classes": {
+  "muscle": {
+   "en": "Muscles",
+   "vi": "Cơ"
+  }
+ },
+ "parts": [
+  {
+   "id": "muscle.levator_palpebrae_superioris_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Levator palpebrae superioris",
+   "vi": "Cơ nâng mi trên",
+   "color": "#C0453B",
+   "material": "muscle",
+   "source_object": "Levator palpebrae superioris.r",
+   "triangles": {
+    "low": 134,
+    "medium": 256,
+    "full": 530
+   },
+   "bbox": {
+    "min": [
+     -0.043266,
+     1.593455,
+     0.031258
+    ],
+    "max": [
+     -0.013153,
+     1.609245,
+     0.077323
+    ]
+   },
+   "center": [
+    -0.02821,
+    1.60135,
+    0.05429
+   ]
+  },
+  {
+   "id": "muscle.levator_palpebrae_superioris_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Levator palpebrae superioris",
+   "vi": "Cơ nâng mi trên",
+   "color": "#C0453B",
+   "material": "muscle",
+   "source_object": "Levator palpebrae superioris.l",
+   "triangles": {
+    "low": 134,
+    "medium": 256,
+    "full": 530
+   },
+   "bbox": {
+    "min": [
+     0.013153,
+     1.593455,
+     0.031258
+    ],
+    "max": [
+     0.043266,
+     1.609245,
+     0.077323
+    ]
+   },
+   "center": [
+    0.028209,
+    1.60135,
+    0.05429
+   ]
+  },
+  {
+   "id": "muscle.superior_rectus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Superior rectus",
+   "vi": "Cơ thẳng trên",
+   "color": "#A8433A",
+   "material": "muscle",
+   "source_object": "Superior rectus muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 358
+   },
+   "bbox": {
+    "min": [
+     -0.036784,
+     1.598387,
+     0.032867
+    ],
+    "max": [
+     -0.013887,
+     1.604824,
+     0.07343
+    ]
+   },
+   "center": [
+    -0.025335,
+    1.601605,
+    0.053149
+   ]
+  },
+  {
+   "id": "muscle.superior_rectus_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Superior rectus",
+   "vi": "Cơ thẳng trên",
+   "color": "#A8433A",
+   "material": "muscle",
+   "source_object": "Superior rectus muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 358
+   },
+   "bbox": {
+    "min": [
+     0.013887,
+     1.598387,
+     0.032867
+    ],
+    "max": [
+     0.036784,
+     1.604824,
+     0.07343
+    ]
+   },
+   "center": [
+    0.025335,
+    1.601605,
+    0.053149
+   ]
+  },
+  {
+   "id": "muscle.inferior_rectus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Inferior rectus",
+   "vi": "Cơ thẳng dưới",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Inferior rectus muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 190,
+    "full": 394
+   },
+   "bbox": {
+    "min": [
+     -0.035595,
+     1.576489,
+     0.030906
+    ],
+    "max": [
+     -0.013359,
+     1.598306,
+     0.072384
+    ]
+   },
+   "center": [
+    -0.024477,
+    1.587398,
+    0.051645
+   ]
+  },
+  {
+   "id": "muscle.inferior_rectus_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Inferior rectus",
+   "vi": "Cơ thẳng dưới",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Inferior rectus muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 190,
+    "full": 394
+   },
+   "bbox": {
+    "min": [
+     0.013359,
+     1.576489,
+     0.030906
+    ],
+    "max": [
+     0.035595,
+     1.598306,
+     0.072384
+    ]
+   },
+   "center": [
+    0.024477,
+    1.587398,
+    0.051645
+   ]
+  },
+  {
+   "id": "muscle.medial_rectus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Medial rectus",
+   "vi": "Cơ thẳng trong",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Medial rectus muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 336
+   },
+   "bbox": {
+    "min": [
+     -0.022532,
+     1.584926,
+     0.032813
+    ],
+    "max": [
+     -0.012584,
+     1.601565,
+     0.073182
+    ]
+   },
+   "center": [
+    -0.017558,
+    1.593246,
+    0.052998
+   ]
+  },
+  {
+   "id": "muscle.medial_rectus_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Medial rectus",
+   "vi": "Cơ thẳng trong",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Medial rectus muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 336
+   },
+   "bbox": {
+    "min": [
+     0.012584,
+     1.584926,
+     0.032813
+    ],
+    "max": [
+     0.022532,
+     1.601565,
+     0.073182
+    ]
+   },
+   "center": [
+    0.017558,
+    1.593246,
+    0.052998
+   ]
+  },
+  {
+   "id": "muscle.lateral_rectus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Lateral rectus",
+   "vi": "Cơ thẳng ngoài",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Lateral rectus muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 376
+   },
+   "bbox": {
+    "min": [
+     -0.044117,
+     1.585621,
+     0.030978
+    ],
+    "max": [
+     -0.017681,
+     1.602163,
+     0.070647
+    ]
+   },
+   "center": [
+    -0.030899,
+    1.593892,
+    0.050813
+   ]
+  },
+  {
+   "id": "muscle.lateral_rectus_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Lateral rectus",
+   "vi": "Cơ thẳng ngoài",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Lateral rectus muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 376
+   },
+   "bbox": {
+    "min": [
+     0.017681,
+     1.585621,
+     0.030978
+    ],
+    "max": [
+     0.044117,
+     1.602163,
+     0.070648
+    ]
+   },
+   "center": [
+    0.030899,
+    1.593892,
+    0.050813
+   ]
+  },
+  {
+   "id": "muscle.superior_oblique_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Superior oblique",
+   "vi": "Cơ chéo trên",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Superior oblique muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 196,
+    "full": 406
+   },
+   "bbox": {
+    "min": [
+     -0.040616,
+     1.595369,
+     0.033931
+    ],
+    "max": [
+     -0.012667,
+     1.607284,
+     0.077186
+    ]
+   },
+   "center": [
+    -0.026642,
+    1.601326,
+    0.055558
+   ]
+  },
+  {
+   "id": "muscle.superior_oblique_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Superior oblique",
+   "vi": "Cơ chéo trên",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Superior oblique muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 196,
+    "full": 406
+   },
+   "bbox": {
+    "min": [
+     0.012667,
+     1.595369,
+     0.033931
+    ],
+    "max": [
+     0.040616,
+     1.607284,
+     0.077186
+    ]
+   },
+   "center": [
+    0.026642,
+    1.601326,
+    0.055558
+   ]
+  },
+  {
+   "id": "muscle.inferior_oblique_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Inferior oblique",
+   "vi": "Cơ chéo dưới",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Inferior oblique muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 312
+   },
+   "bbox": {
+    "min": [
+     -0.043235,
+     1.575567,
+     0.052561
+    ],
+    "max": [
+     -0.013807,
+     1.591705,
+     0.078732
+    ]
+   },
+   "center": [
+    -0.028521,
+    1.583636,
+    0.065646
+   ]
+  },
+  {
+   "id": "muscle.inferior_oblique_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Inferior oblique",
+   "vi": "Cơ chéo dưới",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Inferior oblique muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 312
+   },
+   "bbox": {
+    "min": [
+     0.013807,
+     1.575567,
+     0.052561
+    ],
+    "max": [
+     0.043235,
+     1.591705,
+     0.078732
+    ]
+   },
+   "center": [
+    0.028521,
+    1.583636,
+    0.065646
+   ]
+  },
+  {
+   "id": "muscle.common_tendinous_ring_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Common tendinous ring",
+   "vi": "Vòng gân chung",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Common tendinous ring.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 300
+   },
+   "bbox": {
+    "min": [
+     -0.019393,
+     1.596338,
+     0.031017
+    ],
+    "max": [
+     -0.013133,
+     1.603035,
+     0.036852
+    ]
+   },
+   "center": [
+    -0.016263,
+    1.599687,
+    0.033934
+   ]
+  },
+  {
+   "id": "muscle.common_tendinous_ring_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Common tendinous ring",
+   "vi": "Vòng gân chung",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Common tendinous ring.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 300
+   },
+   "bbox": {
+    "min": [
+     0.013133,
+     1.596338,
+     0.031017
+    ],
+    "max": [
+     0.019393,
+     1.603035,
+     0.036852
+    ]
+   },
+   "center": [
+    0.016263,
+    1.599687,
+    0.033934
+   ]
+  },
+  {
+   "id": "muscle.frontalis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Frontal belly of occipitofrontalis",
+   "vi": "Bụng trán cơ chẩm trán",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Frontalis muscle.r",
+   "triangles": {
+    "low": 264,
+    "medium": 814,
+    "full": 1692
+   },
+   "bbox": {
+    "min": [
+     -0.058493,
+     1.604452,
+     0.042564
+    ],
+    "max": [
+     2.6e-05,
+     1.674346,
+     0.089437
+    ]
+   },
+   "center": [
+    -0.029234,
+    1.639399,
+    0.066
+   ]
+  },
+  {
+   "id": "muscle.frontalis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Frontal belly of occipitofrontalis",
+   "vi": "Bụng trán cơ chẩm trán",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Frontalis muscle.l",
+   "triangles": {
+    "low": 264,
+    "medium": 814,
+    "full": 1692
+   },
+   "bbox": {
+    "min": [
+     -2.6e-05,
+     1.604452,
+     0.042564
+    ],
+    "max": [
+     0.058493,
+     1.674346,
+     0.089437
+    ]
+   },
+   "center": [
+    0.029234,
+    1.639399,
+    0.066
+   ]
+  },
+  {
+   "id": "muscle.occipitalis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Occipital belly of occipitofrontalis",
+   "vi": "Bụng chẩm cơ chẩm trán",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Occipitalis muscle.r",
+   "triangles": {
+    "low": 158,
+    "medium": 492,
+    "full": 1022
+   },
+   "bbox": {
+    "min": [
+     -0.061414,
+     1.584986,
+     -0.104727
+    ],
+    "max": [
+     -0.014876,
+     1.618125,
+     -0.058344
+    ]
+   },
+   "center": [
+    -0.038145,
+    1.601555,
+    -0.081535
+   ]
+  },
+  {
+   "id": "muscle.occipitalis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Occipital belly of occipitofrontalis",
+   "vi": "Bụng chẩm cơ chẩm trán",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Occipitalis muscle.l",
+   "triangles": {
+    "low": 158,
+    "medium": 492,
+    "full": 1022
+   },
+   "bbox": {
+    "min": [
+     0.014876,
+     1.584986,
+     -0.104727
+    ],
+    "max": [
+     0.061414,
+     1.618125,
+     -0.058344
+    ]
+   },
+   "center": [
+    0.038145,
+    1.601555,
+    -0.081535
+   ]
+  },
+  {
+   "id": "muscle.temporoparietalis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Temporoparietalis",
+   "vi": "Cơ thái dương đỉnh",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Temporoparietalis muscle.r",
+   "triangles": {
+    "low": 412,
+    "medium": 1272,
+    "full": 2640
+   },
+   "bbox": {
+    "min": [
+     -0.080537,
+     1.574954,
+     -0.071267
+    ],
+    "max": [
+     -0.042035,
+     1.677668,
+     0.044944
+    ]
+   },
+   "center": [
+    -0.061286,
+    1.626311,
+    -0.013162
+   ]
+  },
+  {
+   "id": "muscle.temporoparietalis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Temporoparietalis",
+   "vi": "Cơ thái dương đỉnh",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Temporoparietalis muscle.l",
+   "triangles": {
+    "low": 412,
+    "medium": 1272,
+    "full": 2640
+   },
+   "bbox": {
+    "min": [
+     0.042035,
+     1.574954,
+     -0.071267
+    ],
+    "max": [
+     0.080537,
+     1.677668,
+     0.044944
+    ]
+   },
+   "center": [
+    0.061286,
+    1.626311,
+    -0.013161
+   ]
+  },
+  {
+   "id": "muscle.epicranial_aponeurosis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Epicranial aponeurosis",
+   "vi": "Cân trên sọ",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Epicranial aponeurosis.r",
+   "triangles": {
+    "low": 558,
+    "medium": 1724,
+    "full": 3576
+   },
+   "bbox": {
+    "min": [
+     -0.066907,
+     1.598519,
+     -0.105224
+    ],
+    "max": [
+     -2.8e-05,
+     1.707526,
+     0.083319
+    ]
+   },
+   "center": [
+    -0.033468,
+    1.653022,
+    -0.010953
+   ]
+  },
+  {
+   "id": "muscle.epicranial_aponeurosis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Epicranial aponeurosis",
+   "vi": "Cân trên sọ",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Epicranial aponeurosis.l",
+   "triangles": {
+    "low": 558,
+    "medium": 1724,
+    "full": 3576
+   },
+   "bbox": {
+    "min": [
+     2.8e-05,
+     1.598519,
+     -0.105224
+    ],
+    "max": [
+     0.066907,
+     1.707526,
+     0.083319
+    ]
+   },
+   "center": [
+    0.033468,
+    1.653022,
+    -0.010953
+   ]
+  },
+  {
+   "id": "muscle.procerus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Procerus",
+   "vi": "Cơ mảnh khảnh",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Procerus muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 208,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     -0.023253,
+     1.593775,
+     0.083363
+    ],
+    "max": [
+     -4.2e-05,
+     1.630554,
+     0.089479
+    ]
+   },
+   "center": [
+    -0.011648,
+    1.612164,
+    0.086421
+   ]
+  },
+  {
+   "id": "muscle.procerus_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Procerus",
+   "vi": "Cơ mảnh khảnh",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Procerus muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 208,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     4.2e-05,
+     1.593775,
+     0.083363
+    ],
+    "max": [
+     0.023253,
+     1.630554,
+     0.089479
+    ]
+   },
+   "center": [
+    0.011648,
+    1.612164,
+    0.086421
+   ]
+  },
+  {
+   "id": "muscle.nasalis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Nasalis",
+   "vi": "Cơ mũi",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Nasalis muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 228,
+    "full": 476
+   },
+   "bbox": {
+    "min": [
+     -0.014885,
+     1.563151,
+     0.078291
+    ],
+    "max": [
+     -0.00152,
+     1.603501,
+     0.100098
+    ]
+   },
+   "center": [
+    -0.008203,
+    1.583326,
+    0.089195
+   ]
+  },
+  {
+   "id": "muscle.nasalis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Nasalis",
+   "vi": "Cơ mũi",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Nasalis muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 228,
+    "full": 476
+   },
+   "bbox": {
+    "min": [
+     0.00152,
+     1.563151,
+     0.078291
+    ],
+    "max": [
+     0.014885,
+     1.603501,
+     0.100098
+    ]
+   },
+   "center": [
+    0.008203,
+    1.583326,
+    0.089195
+   ]
+  },
+  {
+   "id": "muscle.depressor_septi_nasi_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Depressor septi nasi",
+   "vi": "Cơ hạ vách mũi",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Depressor septi nasi.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 276
+   },
+   "bbox": {
+    "min": [
+     -0.016696,
+     1.541712,
+     0.081672
+    ],
+    "max": [
+     -4.9e-05,
+     1.557843,
+     0.089245
+    ]
+   },
+   "center": [
+    -0.008372,
+    1.549777,
+    0.085459
+   ]
+  },
+  {
+   "id": "muscle.depressor_septi_nasi_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Depressor septi nasi",
+   "vi": "Cơ hạ vách mũi",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Depressor septi nasi.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 276
+   },
+   "bbox": {
+    "min": [
+     4.9e-05,
+     1.541712,
+     0.081672
+    ],
+    "max": [
+     0.016696,
+     1.557843,
+     0.089245
+    ]
+   },
+   "center": [
+    0.008372,
+    1.549777,
+    0.085459
+   ]
+  },
+  {
+   "id": "muscle.orbicularis_oculi_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Orbicularis oculi",
+   "vi": "Cơ vòng mắt",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Orbital part of orbicularis oculi.r, Palpebral part of orbicularis oculi.r",
+   "triangles": {
+    "low": 180,
+    "medium": 556,
+    "full": 1156
+   },
+   "bbox": {
+    "min": [
+     -0.053345,
+     1.567363,
+     0.055416
+    ],
+    "max": [
+     -0.009003,
+     1.617127,
+     0.086937
+    ]
+   },
+   "center": [
+    -0.031174,
+    1.592245,
+    0.071176
+   ]
+  },
+  {
+   "id": "muscle.orbicularis_oculi_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Orbicularis oculi",
+   "vi": "Cơ vòng mắt",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Orbital part of orbicularis oculi.l, Palpebral part of orbicularis oculi.l",
+   "triangles": {
+    "low": 180,
+    "medium": 556,
+    "full": 1156
+   },
+   "bbox": {
+    "min": [
+     0.009003,
+     1.567363,
+     0.055416
+    ],
+    "max": [
+     0.053345,
+     1.617127,
+     0.086937
+    ]
+   },
+   "center": [
+    0.031174,
+    1.592245,
+    0.071176
+   ]
+  },
+  {
+   "id": "muscle.corrugator_supercilii_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Corrugator supercilii",
+   "vi": "Cơ cau mày",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Corrugator supercilii.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 278
+   },
+   "bbox": {
+    "min": [
+     -0.031557,
+     1.602062,
+     0.076981
+    ],
+    "max": [
+     -0.008907,
+     1.62104,
+     0.084013
+    ]
+   },
+   "center": [
+    -0.020232,
+    1.611551,
+    0.080497
+   ]
+  },
+  {
+   "id": "muscle.corrugator_supercilii_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Corrugator supercilii",
+   "vi": "Cơ cau mày",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Corrugator supercilii.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 278
+   },
+   "bbox": {
+    "min": [
+     0.008907,
+     1.602062,
+     0.076981
+    ],
+    "max": [
+     0.031557,
+     1.62104,
+     0.084013
+    ]
+   },
+   "center": [
+    0.020232,
+    1.611551,
+    0.080497
+   ]
+  },
+  {
+   "id": "muscle.levator_labii_superioris_alaeque_nasi_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Levator labii superioris alaeque nasi",
+   "vi": "Cơ nâng môi trên cánh mũi",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Levator nasolabialis.r",
+   "triangles": {
+    "low": 100,
+    "medium": 172,
+    "full": 172
+   },
+   "bbox": {
+    "min": [
+     -0.016089,
+     1.557562,
+     0.07715
+    ],
+    "max": [
+     -0.010637,
+     1.586667,
+     0.084378
+    ]
+   },
+   "center": [
+    -0.013363,
+    1.572115,
+    0.080764
+   ]
+  },
+  {
+   "id": "muscle.levator_labii_superioris_alaeque_nasi_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Levator labii superioris alaeque nasi",
+   "vi": "Cơ nâng môi trên cánh mũi",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Levator nasolabialis.l",
+   "triangles": {
+    "low": 100,
+    "medium": 172,
+    "full": 172
+   },
+   "bbox": {
+    "min": [
+     0.010637,
+     1.557562,
+     0.07715
+    ],
+    "max": [
+     0.016089,
+     1.586667,
+     0.084378
+    ]
+   },
+   "center": [
+    0.013363,
+    1.572115,
+    0.080764
+   ]
+  },
+  {
+   "id": "muscle.levator_labii_superioris_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Levator labii superioris",
+   "vi": "Cơ nâng môi trên",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Levator labii superioris.r",
+   "triangles": {
+    "low": 100,
+    "medium": 188,
+    "full": 390
+   },
+   "bbox": {
+    "min": [
+     -0.038872,
+     1.547357,
+     0.069006
+    ],
+    "max": [
+     -0.011821,
+     1.576248,
+     0.083857
+    ]
+   },
+   "center": [
+    -0.025347,
+    1.561802,
+    0.076432
+   ]
+  },
+  {
+   "id": "muscle.levator_labii_superioris_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Levator labii superioris",
+   "vi": "Cơ nâng môi trên",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Levator labii superioris.l",
+   "triangles": {
+    "low": 100,
+    "medium": 188,
+    "full": 390
+   },
+   "bbox": {
+    "min": [
+     0.011821,
+     1.547356,
+     0.069006
+    ],
+    "max": [
+     0.038872,
+     1.576248,
+     0.083857
+    ]
+   },
+   "center": [
+    0.025347,
+    1.561802,
+    0.076432
+   ]
+  },
+  {
+   "id": "muscle.zygomaticus_minor_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Zygomaticus minor",
+   "vi": "Cơ gò má bé",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Zygomaticus minor muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 356
+   },
+   "bbox": {
+    "min": [
+     -0.050344,
+     1.546658,
+     0.060376
+    ],
+    "max": [
+     -0.012737,
+     1.577322,
+     0.084624
+    ]
+   },
+   "center": [
+    -0.03154,
+    1.56199,
+    0.0725
+   ]
+  },
+  {
+   "id": "muscle.zygomaticus_minor_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Zygomaticus minor",
+   "vi": "Cơ gò má bé",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Zygomaticus minor muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 356
+   },
+   "bbox": {
+    "min": [
+     0.012737,
+     1.546658,
+     0.060376
+    ],
+    "max": [
+     0.050344,
+     1.577322,
+     0.084624
+    ]
+   },
+   "center": [
+    0.03154,
+    1.56199,
+    0.0725
+   ]
+  },
+  {
+   "id": "muscle.zygomaticus_major_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Zygomaticus major",
+   "vi": "Cơ gò má lớn",
+   "color": "#C0453B",
+   "material": "muscle",
+   "source_object": "Zygomaticus major muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 274,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     -0.055477,
+     1.524334,
+     0.05035
+    ],
+    "max": [
+     -0.026051,
+     1.578867,
+     0.075994
+    ]
+   },
+   "center": [
+    -0.040764,
+    1.5516,
+    0.063172
+   ]
+  },
+  {
+   "id": "muscle.zygomaticus_major_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Zygomaticus major",
+   "vi": "Cơ gò má lớn",
+   "color": "#C0453B",
+   "material": "muscle",
+   "source_object": "Zygomaticus major muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 274,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     0.026051,
+     1.524334,
+     0.05035
+    ],
+    "max": [
+     0.055477,
+     1.578867,
+     0.075994
+    ]
+   },
+   "center": [
+    0.040764,
+    1.5516,
+    0.063172
+   ]
+  },
+  {
+   "id": "muscle.levator_anguli_oris_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Levator anguli oris",
+   "vi": "Cơ nâng góc miệng",
+   "color": "#A8433A",
+   "material": "muscle",
+   "source_object": "Levator anguli oris.r",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 324
+   },
+   "bbox": {
+    "min": [
+     -0.029055,
+     1.542447,
+     0.06786
+    ],
+    "max": [
+     -0.012009,
+     1.562497,
+     0.083439
+    ]
+   },
+   "center": [
+    -0.020532,
+    1.552472,
+    0.07565
+   ]
+  },
+  {
+   "id": "muscle.levator_anguli_oris_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Levator anguli oris",
+   "vi": "Cơ nâng góc miệng",
+   "color": "#A8433A",
+   "material": "muscle",
+   "source_object": "Levator anguli oris.l",
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 324
+   },
+   "bbox": {
+    "min": [
+     0.012009,
+     1.542447,
+     0.06786
+    ],
+    "max": [
+     0.029055,
+     1.562497,
+     0.083439
+    ]
+   },
+   "center": [
+    0.020532,
+    1.552472,
+    0.07565
+   ]
+  },
+  {
+   "id": "muscle.risorius_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Risorius",
+   "vi": "Cơ cười",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Risorius muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 210,
+    "full": 438
+   },
+   "bbox": {
+    "min": [
+     -0.048343,
+     1.515366,
+     0.043891
+    ],
+    "max": [
+     -0.028745,
+     1.54221,
+     0.071395
+    ]
+   },
+   "center": [
+    -0.038544,
+    1.528788,
+    0.057643
+   ]
+  },
+  {
+   "id": "muscle.risorius_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Risorius",
+   "vi": "Cơ cười",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Risorius muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 210,
+    "full": 438
+   },
+   "bbox": {
+    "min": [
+     0.028745,
+     1.515366,
+     0.043891
+    ],
+    "max": [
+     0.048343,
+     1.54221,
+     0.071395
+    ]
+   },
+   "center": [
+    0.038544,
+    1.528788,
+    0.057643
+   ]
+  },
+  {
+   "id": "muscle.depressor_anguli_oris_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Depressor anguli oris",
+   "vi": "Cơ hạ góc miệng",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Depressor anguli oris.r",
+   "triangles": {
+    "low": 100,
+    "medium": 274,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     -0.036051,
+     1.497996,
+     0.050712
+    ],
+    "max": [
+     -0.011844,
+     1.539646,
+     0.074688
+    ]
+   },
+   "center": [
+    -0.023948,
+    1.518821,
+    0.0627
+   ]
+  },
+  {
+   "id": "muscle.depressor_anguli_oris_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Depressor anguli oris",
+   "vi": "Cơ hạ góc miệng",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Depressor anguli oris.l",
+   "triangles": {
+    "low": 100,
+    "medium": 274,
+    "full": 568
+   },
+   "bbox": {
+    "min": [
+     0.011844,
+     1.497996,
+     0.050712
+    ],
+    "max": [
+     0.036051,
+     1.539646,
+     0.074688
+    ]
+   },
+   "center": [
+    0.023948,
+    1.518821,
+    0.0627
+   ]
+  },
+  {
+   "id": "muscle.depressor_labii_inferioris_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Depressor labii inferioris",
+   "vi": "Cơ hạ môi dưới",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Depressor labii inferioris.r",
+   "triangles": {
+    "low": 100,
+    "medium": 268,
+    "full": 556
+   },
+   "bbox": {
+    "min": [
+     -0.031163,
+     1.500395,
+     0.058301
+    ],
+    "max": [
+     -0.000535,
+     1.52989,
+     0.085631
+    ]
+   },
+   "center": [
+    -0.015849,
+    1.515143,
+    0.071966
+   ]
+  },
+  {
+   "id": "muscle.depressor_labii_inferioris_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Depressor labii inferioris",
+   "vi": "Cơ hạ môi dưới",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Depressor labii inferioris.l",
+   "triangles": {
+    "low": 100,
+    "medium": 268,
+    "full": 556
+   },
+   "bbox": {
+    "min": [
+     0.000535,
+     1.500395,
+     0.058301
+    ],
+    "max": [
+     0.031163,
+     1.52989,
+     0.085631
+    ]
+   },
+   "center": [
+    0.015849,
+    1.515143,
+    0.071966
+   ]
+  },
+  {
+   "id": "muscle.mentalis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Mentalis",
+   "vi": "Cơ cằm",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Mentalis muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 166,
+    "full": 166
+   },
+   "bbox": {
+    "min": [
+     -0.014478,
+     1.498094,
+     0.075349
+    ],
+    "max": [
+     -0.000785,
+     1.512851,
+     0.082432
+    ]
+   },
+   "center": [
+    -0.007632,
+    1.505473,
+    0.078891
+   ]
+  },
+  {
+   "id": "muscle.mentalis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Mentalis",
+   "vi": "Cơ cằm",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Mentalis muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 166,
+    "full": 166
+   },
+   "bbox": {
+    "min": [
+     0.000785,
+     1.498094,
+     0.075349
+    ],
+    "max": [
+     0.014478,
+     1.512851,
+     0.082432
+    ]
+   },
+   "center": [
+    0.007632,
+    1.505473,
+    0.078891
+   ]
+  },
+  {
+   "id": "muscle.orbicularis_oris_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Orbicularis oris",
+   "vi": "Cơ vòng miệng",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Orbicularis oris muscle.r",
+   "triangles": {
+    "low": 130,
+    "medium": 402,
+    "full": 836
+   },
+   "bbox": {
+    "min": [
+     -0.032153,
+     1.50868,
+     0.067591
+    ],
+    "max": [
+     3.2e-05,
+     1.554123,
+     0.09518
+    ]
+   },
+   "center": [
+    -0.016061,
+    1.531402,
+    0.081386
+   ]
+  },
+  {
+   "id": "muscle.orbicularis_oris_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Orbicularis oris",
+   "vi": "Cơ vòng miệng",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Orbicularis oris muscle.l",
+   "triangles": {
+    "low": 130,
+    "medium": 402,
+    "full": 836
+   },
+   "bbox": {
+    "min": [
+     -3.2e-05,
+     1.50868,
+     0.067591
+    ],
+    "max": [
+     0.032153,
+     1.554123,
+     0.09518
+    ]
+   },
+   "center": [
+    0.016061,
+    1.531402,
+    0.081386
+   ]
+  },
+  {
+   "id": "muscle.buccinator_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Buccinator",
+   "vi": "Cơ mút",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Bucinator.r",
+   "triangles": {
+    "low": 100,
+    "medium": 266,
+    "full": 552
+   },
+   "bbox": {
+    "min": [
+     -0.035856,
+     1.514717,
+     0.042133
+    ],
+    "max": [
+     -0.020855,
+     1.551019,
+     0.071017
+    ]
+   },
+   "center": [
+    -0.028356,
+    1.532868,
+    0.056575
+   ]
+  },
+  {
+   "id": "muscle.buccinator_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Buccinator",
+   "vi": "Cơ mút",
+   "color": "#D17060",
+   "material": "muscle",
+   "source_object": "Bucinator.l",
+   "triangles": {
+    "low": 100,
+    "medium": 266,
+    "full": 552
+   },
+   "bbox": {
+    "min": [
+     0.020855,
+     1.514717,
+     0.042133
+    ],
+    "max": [
+     0.035856,
+     1.551019,
+     0.071017
+    ]
+   },
+   "center": [
+    0.028356,
+    1.532868,
+    0.056575
+   ]
+  },
+  {
+   "id": "muscle.temporalis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Temporalis",
+   "vi": "Cơ thái dương",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Temporalis muscle.r",
+   "triangles": {
+    "low": 388,
+    "medium": 1202,
+    "full": 2496
+   },
+   "bbox": {
+    "min": [
+     -0.076875,
+     1.546145,
+     -0.050471
+    ],
+    "max": [
+     -0.037757,
+     1.661876,
+     0.063439
+    ]
+   },
+   "center": [
+    -0.057316,
+    1.60401,
+    0.006484
+   ]
+  },
+  {
+   "id": "muscle.temporalis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Temporalis",
+   "vi": "Cơ thái dương",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Temporalis muscle.l",
+   "triangles": {
+    "low": 388,
+    "medium": 1202,
+    "full": 2496
+   },
+   "bbox": {
+    "min": [
+     0.037757,
+     1.546145,
+     -0.050471
+    ],
+    "max": [
+     0.076875,
+     1.661876,
+     0.063439
+    ]
+   },
+   "center": [
+    0.057316,
+    1.60401,
+    0.006484
+   ]
+  },
+  {
+   "id": "muscle.masseter_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Masseter",
+   "vi": "Cơ cắn",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Superficial part of masseter.r, Deep part of masseter.r",
+   "triangles": {
+    "low": 218,
+    "medium": 674,
+    "full": 1398
+   },
+   "bbox": {
+    "min": [
+     -0.062719,
+     1.512236,
+     0.009497
+    ],
+    "max": [
+     -0.034834,
+     1.578843,
+     0.056639
+    ]
+   },
+   "center": [
+    -0.048776,
+    1.545539,
+    0.033068
+   ]
+  },
+  {
+   "id": "muscle.masseter_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Masseter",
+   "vi": "Cơ cắn",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Superficial part of masseter.l, Deep part of masseter.l",
+   "triangles": {
+    "low": 218,
+    "medium": 674,
+    "full": 1398
+   },
+   "bbox": {
+    "min": [
+     0.034834,
+     1.512236,
+     0.009497
+    ],
+    "max": [
+     0.062719,
+     1.578843,
+     0.056639
+    ]
+   },
+   "center": [
+    0.048777,
+    1.54554,
+    0.033068
+   ]
+  },
+  {
+   "id": "muscle.lateral_pterygoid_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Lateral pterygoid",
+   "vi": "Cơ chân bướm ngoài",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Superior head of lateral pterygoid muscle.r, Inferior head of lateral pterygoid muscle.r",
+   "triangles": {
+    "low": 134,
+    "medium": 252,
+    "full": 522
+   },
+   "bbox": {
+    "min": [
+     -0.043101,
+     1.555078,
+     0.007776
+    ],
+    "max": [
+     -0.021715,
+     1.584065,
+     0.032434
+    ]
+   },
+   "center": [
+    -0.032408,
+    1.569571,
+    0.020105
+   ]
+  },
+  {
+   "id": "muscle.lateral_pterygoid_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Lateral pterygoid",
+   "vi": "Cơ chân bướm ngoài",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Superior head of lateral pterygoid muscle.l, Inferior head of lateral pterygoid muscle.l",
+   "triangles": {
+    "low": 134,
+    "medium": 252,
+    "full": 522
+   },
+   "bbox": {
+    "min": [
+     0.021715,
+     1.555078,
+     0.007776
+    ],
+    "max": [
+     0.043101,
+     1.584065,
+     0.032434
+    ]
+   },
+   "center": [
+    0.032408,
+    1.569571,
+    0.020105
+   ]
+  },
+  {
+   "id": "muscle.medial_pterygoid_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Medial pterygoid",
+   "vi": "Cơ chân bướm trong",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Medial pterygoid muscle.r",
+   "triangles": {
+    "low": 114,
+    "medium": 356,
+    "full": 496
+   },
+   "bbox": {
+    "min": [
+     -0.037,
+     1.52685,
+     0.011267
+    ],
+    "max": [
+     -0.014518,
+     1.576066,
+     0.041931
+    ]
+   },
+   "center": [
+    -0.025759,
+    1.551458,
+    0.026599
+   ]
+  },
+  {
+   "id": "muscle.medial_pterygoid_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Medial pterygoid",
+   "vi": "Cơ chân bướm trong",
+   "color": "#B34A3F",
+   "material": "muscle",
+   "source_object": "Medial pterygoid muscle.l",
+   "triangles": {
+    "low": 114,
+    "medium": 356,
+    "full": 496
+   },
+   "bbox": {
+    "min": [
+     0.014518,
+     1.52685,
+     0.011267
+    ],
+    "max": [
+     0.037,
+     1.576066,
+     0.041931
+    ]
+   },
+   "center": [
+    0.025759,
+    1.551458,
+    0.026599
+   ]
+  },
+  {
+   "id": "muscle.genioglossus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Genioglossus",
+   "vi": "Cơ cằm lưỡi",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Genioglossus muscle.r",
+   "triangles": {
+    "low": 130,
+    "medium": 406,
+    "full": 844
+   },
+   "bbox": {
+    "min": [
+     -0.008795,
+     1.49945,
+     0.0312
+    ],
+    "max": [
+     -0.001219,
+     1.535751,
+     0.078841
+    ]
+   },
+   "center": [
+    -0.005007,
+    1.5176,
+    0.055021
+   ]
+  },
+  {
+   "id": "muscle.genioglossus_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Genioglossus",
+   "vi": "Cơ cằm lưỡi",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Genioglossus muscle.l",
+   "triangles": {
+    "low": 130,
+    "medium": 406,
+    "full": 844
+   },
+   "bbox": {
+    "min": [
+     0.001219,
+     1.49945,
+     0.0312
+    ],
+    "max": [
+     0.008795,
+     1.535751,
+     0.078841
+    ]
+   },
+   "center": [
+    0.005007,
+    1.5176,
+    0.055021
+   ]
+  },
+  {
+   "id": "muscle.hyoglossus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Hyoglossus",
+   "vi": "Cơ móng lưỡi",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Hyoglossus muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 200,
+    "full": 414
+   },
+   "bbox": {
+    "min": [
+     -0.013019,
+     1.498499,
+     0.033539
+    ],
+    "max": [
+     -0.005136,
+     1.523841,
+     0.064259
+    ]
+   },
+   "center": [
+    -0.009077,
+    1.51117,
+    0.048899
+   ]
+  },
+  {
+   "id": "muscle.hyoglossus_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Hyoglossus",
+   "vi": "Cơ móng lưỡi",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Hyoglossus muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 200,
+    "full": 414
+   },
+   "bbox": {
+    "min": [
+     0.005136,
+     1.498499,
+     0.033539
+    ],
+    "max": [
+     0.013019,
+     1.523841,
+     0.064259
+    ]
+   },
+   "center": [
+    0.009077,
+    1.51117,
+    0.048899
+   ]
+  },
+  {
+   "id": "muscle.digastric_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Digastric",
+   "vi": "Cơ nhị thân",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Anterior belly of digastric muscle.r, Intermediate tendon of digastric muscle.r, Posterior belly of digastric muscle.r",
+   "triangles": {
+    "low": 170,
+    "medium": 390,
+    "full": 810
+   },
+   "bbox": {
+    "min": [
+     -0.058743,
+     1.499052,
+     -0.025898
+    ],
+    "max": [
+     -0.003331,
+     1.566694,
+     0.069554
+    ]
+   },
+   "center": [
+    -0.031037,
+    1.532873,
+    0.021828
+   ]
+  },
+  {
+   "id": "muscle.digastric_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Digastric",
+   "vi": "Cơ nhị thân",
+   "color": "#D0644E",
+   "material": "muscle",
+   "source_object": "Anterior belly of digastric muscle.l, Intermediate tendon of digastric muscle.l, Posterior belly of digastric muscle.l",
+   "triangles": {
+    "low": 170,
+    "medium": 390,
+    "full": 810
+   },
+   "bbox": {
+    "min": [
+     0.003331,
+     1.499052,
+     -0.025898
+    ],
+    "max": [
+     0.058743,
+     1.566694,
+     0.069554
+    ]
+   },
+   "center": [
+    0.031037,
+    1.532873,
+    0.021828
+   ]
+  },
+  {
+   "id": "muscle.stylohyoid_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Stylohyoid",
+   "vi": "Cơ trâm móng",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Stylohyoid muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 222,
+    "full": 462
+   },
+   "bbox": {
+    "min": [
+     -0.041437,
+     1.498959,
+     -0.006565
+    ],
+    "max": [
+     -0.009823,
+     1.561452,
+     0.034115
+    ]
+   },
+   "center": [
+    -0.02563,
+    1.530205,
+    0.013775
+   ]
+  },
+  {
+   "id": "muscle.stylohyoid_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Stylohyoid",
+   "vi": "Cơ trâm móng",
+   "color": "#B8524A",
+   "material": "muscle",
+   "source_object": "Stylohyoid muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 222,
+    "full": 462
+   },
+   "bbox": {
+    "min": [
+     0.009823,
+     1.498959,
+     -0.006565
+    ],
+    "max": [
+     0.041437,
+     1.561452,
+     0.034115
+    ]
+   },
+   "center": [
+    0.02563,
+    1.530205,
+    0.013775
+   ]
+  },
+  {
+   "id": "muscle.mylohyoid_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Mylohyoid",
+   "vi": "Cơ hàm móng",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Mylohyoid muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 304,
+    "full": 632
+   },
+   "bbox": {
+    "min": [
+     -0.026932,
+     1.498197,
+     0.034699
+    ],
+    "max": [
+     1.6e-05,
+     1.526179,
+     0.072319
+    ]
+   },
+   "center": [
+    -0.013458,
+    1.512188,
+    0.053509
+   ]
+  },
+  {
+   "id": "muscle.mylohyoid_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Mylohyoid",
+   "vi": "Cơ hàm móng",
+   "color": "#9E3B33",
+   "material": "muscle",
+   "source_object": "Mylohyoid muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 304,
+    "full": 632
+   },
+   "bbox": {
+    "min": [
+     -1.6e-05,
+     1.498197,
+     0.034699
+    ],
+    "max": [
+     0.026932,
+     1.526179,
+     0.072319
+    ]
+   },
+   "center": [
+    0.013458,
+    1.512188,
+    0.053509
+   ]
+  },
+  {
+   "id": "muscle.geniohyoid_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Geniohyoid",
+   "vi": "Cơ cằm móng",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Geniohyoid muscle.r",
+   "triangles": {
+    "low": 100,
+    "medium": 194,
+    "full": 402
+   },
+   "bbox": {
+    "min": [
+     -0.011311,
+     1.500696,
+     0.029797
+    ],
+    "max": [
+     -0.000178,
+     1.510777,
+     0.069825
+    ]
+   },
+   "center": [
+    -0.005745,
+    1.505736,
+    0.049811
+   ]
+  },
+  {
+   "id": "muscle.geniohyoid_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Geniohyoid",
+   "vi": "Cơ cằm móng",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "Geniohyoid muscle.l",
+   "triangles": {
+    "low": 100,
+    "medium": 194,
+    "full": 402
+   },
+   "bbox": {
+    "min": [
+     0.000178,
+     1.500696,
+     0.029797
+    ],
+    "max": [
+     0.011311,
+     1.510777,
+     0.069825
+    ]
+   },
+   "center": [
+    0.005745,
+    1.505736,
+    0.049811
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/head_muscles/landmarks.json",
+  "count": 0
+ }
+}
