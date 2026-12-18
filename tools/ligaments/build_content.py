@@ -83,7 +83,18 @@ leg_ent = {e['id']: e for e in read('content/lower_limb/entities.json')['entitie
 leg_facts = {f['id']: f for f in read('content/lower_limb/facts.json')['facts']}
 leg_rel = read('content/lower_limb/relations.json')['relations']
 
-parts, cards, entities = [], [], []
+parts, cards, entities, facts = [], [], [], []
+# the info block and tips (tools/ligaments/lig_info.py)
+from lig_info import INFO, SOURCES as INFO_SOURCES, COPY_TIPS, TIPS_SEARCHED
+_src = read('content/sources.json')
+for sid, v in INFO_SOURCES.items():
+    if v and sid not in {x['id'] for x in _src['sources']}:
+        _src['sources'].append({'id': sid, 'title': v[0], 'publisher': v[1], 'url': v[2], 'licence': v[3] or 'not stated; read and cite only', 'use': 'cite', 'lang': 'en'})
+_txt = open(os.path.join(ROOT, 'content/sources.json'), encoding='utf-8').read()
+open(os.path.join(ROOT, 'content/sources.json'), 'w', encoding='utf-8').write(json.dumps(_src, ensure_ascii=False) + ('\n' if _txt.endswith('\n') else ''))
+known_sources = {x['id'] for x in _src['sources']}
+leg_tips = {t['id']: t for v in read('content/lower_limb/tips.json')['parts'].values() for t in v.get('tips', [])}
+tips_parts, tips_checked = {}, {}
 for i, p in enumerate(report['parts']):
     pid = p['id']                      # lig.<name>_r
     name = pid[len('lig.'):-2]
@@ -110,6 +121,25 @@ for i, p in enumerate(report['parts']):
         if not f or f.get('status') != 'cross_checked': continue
         seen.add(r['fact'])
         (core if f.get('depth') == 'core' else extra).append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
+    if name in INFO:
+        info = []
+        for key, kind, rel, lab in (('o', 'attachment', 'attachment', ('Chỗ bám', 'Attachments')), ('a', 'function', None, ('Chức năng', 'Function'))):
+            v = INFO[name][key]
+            assert len(v[2]) >= 2 and all(r in known_sources for r in v[2]), (name, key, v[2])
+            fid = f'f.l.{name}.{key}'
+            text = {'vi': lab[0] + ': ' + v[1] + '.', 'en': lab[1] + ': ' + v[0] + '.'}
+            facts.append({'id': fid, 'about': eid, 'kind': kind, 'relation': rel, 'object': {'vi': vi, 'en': en}, 'text': text, 'depth': 'core',
+                          'status': 'cross_checked', 'sources': [{'ref': r} for r in v[2]], 'neighbours': []})
+            info.append({'vi': text['vi'], 'en': text['en'], 'facts_in_text': [fid]})
+        core, extra = info, core + extra   # (the leg's own fact lines move under "more")
+    if COPY_TIPS.get(name):
+        rows_t = []
+        for n, tid in enumerate(COPY_TIPS[name], 1):
+            t = dict(leg_tips[tid]); t['id'] = f'{eid}.t{n}'; t['subject'] = eid
+            rows_t.append(t)
+        tips_parts[eid] = {'names': {'vi': vi, 'vi_alt': alt, 'en': en}, 'no_rule_line': False, 'tips': rows_t}
+    else:
+        tips_checked[eid] = TIPS_SEARCHED
     cards.append({'id': eid, 'type': 'ligament', 'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': draft}, 'home': HOME[name],
                   'also': [], 'text': {'core': core, 'extra': extra}})
 
@@ -155,8 +185,9 @@ tree = {'version': 2, 'section': {'id': MID}, 'label': {'vi': 'Dây chằng chi 
 C = f'content/{MID}/'
 write(C + 'tree.json', tree)
 write(C + 'cards.json', {'version': 1, 'cards': cards})
-write(C + 'facts.json', {'version': 1, 'facts': []})
-write(C + 'tips.json', {'version': 1, 'about': 'no memory tips for ligaments yet (a tip needs a real source)', 'parts': {}})
+write(C + 'facts.json', {'version': 1, 'facts': facts})
+write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (tools/ligaments/lig_info.py); "checked": the sources looked at where none was found',
+                        'parts': tips_parts, 'checked': tips_checked})
 write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Ligaments the lower limb data does not name (tools/ligaments/build_content.py).', 'entities': entities})
 write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': "none of its own: the lower limb's rows name the ligaments", 'relations': [], 'notes': []})

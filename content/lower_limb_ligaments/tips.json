@@ -1,5 +1,439 @@
 {
  "version": 1,
- "about": "no memory tips for ligaments yet (a tip needs a real source)",
- "parts": {}
+ "about": "memory tips two sources share (tools/ligaments/lig_info.py); \"checked\": the sources looked at where none was found",
+ "parts": {
+  "lig.anterior_cruciate": {
+   "names": {
+    "vi": "dây chằng chéo trước",
+    "vi_alt": [
+     "dây chằng bắt chéo trước"
+    ],
+    "en": "anterior cruciate ligament"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "lig.anterior_cruciate.t1",
+     "subject": "lig.anterior_cruciate",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "LAMP là bốn chữ cái tiếng Anh: Lateral – ACL, Medial – PCL. Dây chằng chéo trước bám vào lồi cầu ngoài, dây chằng chéo sau bám vào lồi cầu trong của xương đùi.",
+      "en": "LAMP: Lateral condyle for the ACL, Medial condyle for the PCL. The anterior cruciate ligament attaches to the lateral femoral condyle, the posterior one to the medial."
+     },
+     "refers_to": [
+      "femur.intercondylar_fossa",
+      "femur.lateral_condyle",
+      "femur.medial_condyle",
+      "f.femur.intercondylar_fossa.acl",
+      "f.femur.intercondylar_fossa.pcl"
+     ],
+     "why": {
+      "vi": "Bốn chữ cái ghép mỗi dây chằng chéo với một thành của hố gian lồi cầu: dây chằng chéo trước bám mặt trong lồi cầu ngoài, dây chằng chéo sau bám mặt ngoài lồi cầu trong.",
+      "en": "Four letters pair each cruciate ligament with its wall of the intercondylar fossa. The ACL takes the inner side of the lateral condyle, the PCL the outer side of the medial condyle."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       },
+       {
+        "ref": "tma-femur"
+       },
+       {
+        "ref": "wp-femur"
+       },
+       {
+        "ref": "kh-femur"
+       }
+      ],
+      "wording_copied": true
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "lig.anterior_cruciate.t2",
+     "subject": "lig.anterior_cruciate",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "Bắt chéo ngón giữa lên ngón trỏ, rồi đặt bàn tay ấy lên đầu gối cùng bên: ngón giữa là dây chằng chéo trước, ngón trỏ là dây chằng chéo sau.",
+      "en": "Cross your long finger over your index finger and lay that hand over the knee on the same side: the long finger is the ACL, the index finger the PCL."
+     },
+     "why": {
+      "vi": "Hai ngón bắt chéo cho thấy hai dây chằng chéo bắt chéo nhau trong hố gian lồi cầu.",
+      "en": "The crossed fingers show how the two cruciate ligaments cross each other in the intercondylar fossa."
+     },
+     "refers_to": [
+      "femur.intercondylar_fossa"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "lig.posterior_cruciate": {
+   "names": {
+    "vi": "dây chằng chéo sau",
+    "vi_alt": [
+     "dây chằng bắt chéo sau"
+    ],
+    "en": "posterior cruciate ligament"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "lig.posterior_cruciate.t1",
+     "subject": "lig.posterior_cruciate",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "LAMP là bốn chữ cái tiếng Anh: Lateral – ACL, Medial – PCL. Dây chằng chéo trước bám vào lồi cầu ngoài, dây chằng chéo sau bám vào lồi cầu trong của xương đùi.",
+      "en": "LAMP: Lateral condyle for the ACL, Medial condyle for the PCL. The anterior cruciate ligament attaches to the lateral femoral condyle, the posterior one to the medial."
+     },
+     "refers_to": [
+      "femur.intercondylar_fossa",
+      "femur.lateral_condyle",
+      "femur.medial_condyle",
+      "f.femur.intercondylar_fossa.acl",
+      "f.femur.intercondylar_fossa.pcl"
+     ],
+     "why": {
+      "vi": "Bốn chữ cái ghép mỗi dây chằng chéo với một thành của hố gian lồi cầu: dây chằng chéo trước bám mặt trong lồi cầu ngoài, dây chằng chéo sau bám mặt ngoài lồi cầu trong.",
+      "en": "Four letters pair each cruciate ligament with its wall of the intercondylar fossa. The ACL takes the inner side of the lateral condyle, the PCL the outer side of the medial condyle."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       },
+       {
+        "ref": "tma-femur"
+       },
+       {
+        "ref": "wp-femur"
+       },
+       {
+        "ref": "kh-femur"
+       }
+      ],
+      "wording_copied": true
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "lig.posterior_cruciate.t2",
+     "subject": "lig.posterior_cruciate",
+     "kind": "do-it",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "epomedicine-cruciate-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "Bắt chéo ngón giữa lên ngón trỏ, rồi đặt bàn tay ấy lên đầu gối cùng bên: ngón giữa là dây chằng chéo trước, ngón trỏ là dây chằng chéo sau.",
+      "en": "Cross your long finger over your index finger and lay that hand over the knee on the same side: the long finger is the ACL, the index finger the PCL."
+     },
+     "why": {
+      "vi": "Hai ngón bắt chéo cho thấy hai dây chằng chéo bắt chéo nhau trong hố gian lồi cầu.",
+      "en": "The crossed fingers show how the two cruciate ligaments cross each other in the intercondylar fossa."
+     },
+     "refers_to": [
+      "femur.intercondylar_fossa"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "lig.hip_capsule": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.iliofemoral": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.pubofemoral": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.ischiofemoral": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.zona_orbicularis": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.acetabular_labrum": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.transverse_acetabular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.head_of_femur": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.knee_capsule": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.tibial_collateral": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.fibular_collateral": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.medial_meniscus": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.lateral_meniscus": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.transverse_knee": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.oblique_popliteal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.arcuate_popliteal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.superior_tibiofibular_capsule": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.anterior_fibular_head": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.posterior_fibular_head": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.interosseous_membrane_leg": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.anterior_tibiofibular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.posterior_tibiofibular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.deltoid": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.anterior_talofibular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.calcaneofibular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.posterior_talofibular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ],
+  "lig.interosseous_talocalcaneal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics"
+  ]
+ }
 }
