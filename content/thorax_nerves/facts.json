@@ -1,0 +1,564 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.thorax_nerves.intercostal_1.origin",
+   "about": "nerve.intercostal_1",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn I là nhánh nhỏ của nhánh trước thần kinh ngực I; nhánh lớn đi vào đám rối cánh tay.",
+    "en": "The first intercostal nerve is the smaller branch of the anterior ramus of the first thoracic nerve; the larger branch joins the brachial plexus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_1.function",
+   "about": "nerve.intercostal_1",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn I chi phối các cơ gian sườn của khoang gian sườn I.",
+    "en": "The first intercostal nerve supplies the intercostal muscles of the first intercostal space."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_2.origin",
+   "about": "nerve.intercostal_2",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn II là nhánh trước của thần kinh ngực II.",
+    "en": "The second intercostal nerve is the anterior ramus of the second thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_2.function",
+   "about": "nerve.intercostal_2",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn II chi phối các cơ gian sườn của khoang gian sườn II; nhánh bì ngoài của nó là thần kinh gian sườn – cánh tay.",
+    "en": "The second intercostal nerve supplies the intercostal muscles of the second space; its lateral cutaneous branch is the intercostobrachial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_3.origin",
+   "about": "nerve.intercostal_3",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn III là nhánh trước của thần kinh ngực III.",
+    "en": "The third intercostal nerve is the anterior ramus of the third thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_3.function",
+   "about": "nerve.intercostal_3",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn III chi phối các cơ gian sườn của khoang gian sườn III và da thành ngực ở đó.",
+    "en": "The third intercostal nerve supplies the intercostal muscles of the third space and the skin of the chest wall over it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_4.origin",
+   "about": "nerve.intercostal_4",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn IV là nhánh trước của thần kinh ngực IV.",
+    "en": "The fourth intercostal nerve is the anterior ramus of the fourth thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_4.function",
+   "about": "nerve.intercostal_4",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn IV chi phối các cơ gian sườn của khoang gian sườn IV và da thành ngực ở đó.",
+    "en": "The fourth intercostal nerve supplies the intercostal muscles of the fourth space and the skin of the chest wall over it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_5.origin",
+   "about": "nerve.intercostal_5",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn V là nhánh trước của thần kinh ngực V.",
+    "en": "The fifth intercostal nerve is the anterior ramus of the fifth thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_5.function",
+   "about": "nerve.intercostal_5",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn V chi phối các cơ gian sườn của khoang gian sườn V và da thành ngực ở đó.",
+    "en": "The fifth intercostal nerve supplies the intercostal muscles of the fifth space and the skin of the chest wall over it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_6.origin",
+   "about": "nerve.intercostal_6",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn VI là nhánh trước của thần kinh ngực VI.",
+    "en": "The sixth intercostal nerve is the anterior ramus of the sixth thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_6.function",
+   "about": "nerve.intercostal_6",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn VI chi phối các cơ gian sườn của khoang gian sườn VI và da thành ngực ở đó.",
+    "en": "The sixth intercostal nerve supplies the intercostal muscles of the sixth space and the skin of the chest wall over it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_7.origin",
+   "about": "nerve.intercostal_7",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn VII là nhánh trước của thần kinh ngực VII.",
+    "en": "The seventh intercostal nerve is the anterior ramus of the seventh thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_7.function",
+   "about": "nerve.intercostal_7",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn VII chi phối các cơ gian sườn của khoang gian sườn VII, rồi đi vào thành bụng để chi phối cơ và da thành bụng.",
+    "en": "The seventh intercostal nerve supplies the intercostal muscles of the seventh space, then enters the abdominal wall to supply its muscles and skin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    },
+    {
+     "ref": "yhn-thanh-nguc-bung"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_8.origin",
+   "about": "nerve.intercostal_8",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn VIII là nhánh trước của thần kinh ngực VIII.",
+    "en": "The eighth intercostal nerve is the anterior ramus of the eighth thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_8.function",
+   "about": "nerve.intercostal_8",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn VIII chi phối các cơ gian sườn của khoang gian sườn VIII, rồi đi vào thành bụng để chi phối cơ và da thành bụng.",
+    "en": "The eighth intercostal nerve supplies the intercostal muscles of the eighth space, then enters the abdominal wall to supply its muscles and skin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    },
+    {
+     "ref": "yhn-thanh-nguc-bung"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_9.origin",
+   "about": "nerve.intercostal_9",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn IX là nhánh trước của thần kinh ngực IX.",
+    "en": "The ninth intercostal nerve is the anterior ramus of the ninth thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_9.function",
+   "about": "nerve.intercostal_9",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn IX chi phối các cơ gian sườn của khoang gian sườn IX, rồi đi vào thành bụng để chi phối cơ và da thành bụng.",
+    "en": "The ninth intercostal nerve supplies the intercostal muscles of the ninth space, then enters the abdominal wall to supply its muscles and skin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    },
+    {
+     "ref": "yhn-thanh-nguc-bung"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_10.origin",
+   "about": "nerve.intercostal_10",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn X là nhánh trước của thần kinh ngực X.",
+    "en": "The tenth intercostal nerve is the anterior ramus of the tenth thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_10.function",
+   "about": "nerve.intercostal_10",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn X chi phối các cơ gian sườn của khoang gian sườn X, rồi đi vào thành bụng để chi phối cơ và da thành bụng.",
+    "en": "The tenth intercostal nerve supplies the intercostal muscles of the tenth space, then enters the abdominal wall to supply its muscles and skin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    },
+    {
+     "ref": "yhn-thanh-nguc-bung"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_11.origin",
+   "about": "nerve.intercostal_11",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh gian sườn XI là nhánh trước của thần kinh ngực XI.",
+    "en": "The eleventh intercostal nerve is the anterior ramus of the eleventh thoracic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.intercostal_11.function",
+   "about": "nerve.intercostal_11",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh gian sườn XI chi phối các cơ gian sườn của khoang gian sườn XI, rồi đi vào thành bụng để chi phối cơ và da thành bụng.",
+    "en": "The eleventh intercostal nerve supplies the intercostal muscles of the eleventh space, then enters the abdominal wall to supply its muscles and skin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    },
+    {
+     "ref": "yhn-thanh-nguc-bung"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.subcostal.origin",
+   "about": "nerve.subcostal",
+   "kind": "origin",
+   "text": {
+    "vi": "Thần kinh dưới sườn là nhánh trước của thần kinh ngực XII; nó chạy dọc bờ dưới xương sườn XII.",
+    "en": "The subcostal nerve is the anterior ramus of the twelfth thoracic nerve; it runs along the lower border of the twelfth rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-subcostal-nerve"
+    },
+    {
+     "ref": "kh-subcostal-nerve"
+    },
+    {
+     "ref": "rp-subcostal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.subcostal.function",
+   "about": "nerve.subcostal",
+   "kind": "function",
+   "text": {
+    "vi": "Thần kinh dưới sườn chi phối cơ ngang bụng và cơ tháp; nhánh bì ngoài của nó cảm giác cho da vùng hông.",
+    "en": "The subcostal nerve supplies transversus abdominis and pyramidalis; its lateral cutaneous branch supplies the skin over the hip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-subcostal-nerve"
+    },
+    {
+     "ref": "kh-subcostal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.subcostal.twelfth_rib",
+   "about": "nerve.subcostal.twelfth_rib",
+   "kind": "course",
+   "text": {
+    "vi": "Thần kinh dưới sườn chạy dọc bờ dưới xương sườn XII.",
+    "en": "The subcostal nerve runs along the lower border of the twelfth rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-subcostal-nerve"
+    },
+    {
+     "ref": "kh-subcostal-nerve"
+    },
+    {
+     "ref": "rp-subcostal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.abdominal_wall",
+   "about": "n_thorax_nerves",
+   "kind": "course",
+   "text": {
+    "vi": "Các thần kinh gian sườn dưới và thần kinh dưới sườn đi ra trước giữa cơ chéo bụng trong và cơ ngang bụng.",
+    "en": "The lower intercostal nerves and the subcostal nerve run forward between internal oblique and transversus abdominis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-thanh-nguc-bung"
+    },
+    {
+     "ref": "kh-subcostal-nerve"
+    },
+    {
+     "ref": "wp-subcostal-nerve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.n_thoracic_nerves",
+   "about": "n_thoracic_nerves",
+   "kind": "origin",
+   "text": {
+    "vi": "Nhánh trước của mười một thần kinh ngực trên là các thần kinh gian sườn; nhánh trước của thần kinh ngực XII là thần kinh dưới sườn. Chúng không tạo đám rối.",
+    "en": "The anterior rami of the upper eleven thoracic nerves are the intercostal nerves; the anterior ramus of the twelfth thoracic nerve is the subcostal nerve. They form no plexus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercostal-nerves"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_nerves.n_intercostal_nerves",
+   "about": "n_intercostal_nerves",
+   "kind": "origin",
+   "text": {
+    "vi": "Mỗi thần kinh gian sườn chạy ra trước trong khoang gian sườn, trong rãnh sườn dưới xương sườn phía trên, dưới tĩnh mạch và động mạch gian sườn.",
+    "en": "Each intercostal nerve runs forward in its intercostal space, in the costal groove under the rib above, below the intercostal vein and artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-thanh-nguc-bung"
+    },
+    {
+     "ref": "kh-intercostal-nerves"
+    },
+    {
+     "ref": "tma-ribs"
+    }
+   ]
+  }
+ ]
+}

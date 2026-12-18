@@ -1,0 +1,919 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "thorax_nerves",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.137211,
+   0.945095,
+   -0.090322
+  ],
+  "max": [
+   0.137211,
+   1.435271,
+   0.105225
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_nerves/nerves_low.glb",
+   "triangles": 11976,
+   "vertices": 6036,
+   "bytes": 465832,
+   "bbox": {
+    "min": [
+     -0.137214,
+     0.945157,
+     -0.090392
+    ],
+    "max": [
+     0.137212,
+     1.435273,
+     0.105215
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_nerves/nerves_medium.glb",
+   "triangles": 29980,
+   "vertices": 15038,
+   "bytes": 1114036,
+   "bbox": {
+    "min": [
+     -0.137211,
+     0.94508,
+     -0.090322
+    ],
+    "max": [
+     0.137211,
+     1.435271,
+     0.105233
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_nerves/nerves_full.glb",
+   "triangles": 54960,
+   "vertices": 27528,
+   "bytes": 2013548,
+   "bbox": {
+    "min": [
+     -0.137211,
+     0.945095,
+     -0.090322
+    ],
+    "max": [
+     0.137211,
+     1.435271,
+     0.105225
+    ]
+   }
+  }
+ },
+ "classes": {
+  "nerve": {
+   "en": "Nerves",
+   "vi": "Thần kinh"
+  }
+ },
+ "parts": [
+  {
+   "id": "nerve.intercostal_1_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "First intercostal nerve",
+   "vi": "Thần kinh gian sườn I",
+   "color": "#E0B526",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_1_r",
+   "triangles": {
+    "low": 326,
+    "medium": 816,
+    "full": 1140
+   },
+   "bbox": {
+    "min": [
+     -0.067526,
+     1.369837,
+     -0.035298
+    ],
+    "max": [
+     -0.013769,
+     1.435271,
+     0.047187
+    ]
+   },
+   "center": [
+    -0.040647,
+    1.402554,
+    0.005945
+   ]
+  },
+  {
+   "id": "nerve.intercostal_2_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Second intercostal nerve",
+   "vi": "Thần kinh gian sườn II",
+   "color": "#BF9415",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_2_r",
+   "triangles": {
+    "low": 404,
+    "medium": 1014,
+    "full": 1640
+   },
+   "bbox": {
+    "min": [
+     -0.09386,
+     1.347821,
+     -0.04447
+    ],
+    "max": [
+     -0.012218,
+     1.420172,
+     0.064081
+    ]
+   },
+   "center": [
+    -0.053039,
+    1.383997,
+    0.009805
+   ]
+  },
+  {
+   "id": "nerve.intercostal_3_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Third intercostal nerve",
+   "vi": "Thần kinh gian sườn III",
+   "color": "#F0D266",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_3_r",
+   "triangles": {
+    "low": 474,
+    "medium": 1186,
+    "full": 1900
+   },
+   "bbox": {
+    "min": [
+     -0.108988,
+     1.311912,
+     -0.057927
+    ],
+    "max": [
+     -0.01297,
+     1.403499,
+     0.081689
+    ]
+   },
+   "center": [
+    -0.060979,
+    1.357706,
+    0.011881
+   ]
+  },
+  {
+   "id": "nerve.intercostal_4_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Fourth intercostal nerve",
+   "vi": "Thần kinh gian sườn IV",
+   "color": "#D8AE2E",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_4_r",
+   "triangles": {
+    "low": 518,
+    "medium": 1298,
+    "full": 2340
+   },
+   "bbox": {
+    "min": [
+     -0.118323,
+     1.277859,
+     -0.071593
+    ],
+    "max": [
+     -0.012155,
+     1.377946,
+     0.095109
+    ]
+   },
+   "center": [
+    -0.065239,
+    1.327902,
+    0.011758
+   ]
+  },
+  {
+   "id": "nerve.intercostal_5_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Fifth intercostal nerve",
+   "vi": "Thần kinh gian sườn V",
+   "color": "#E0B526",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_5_r",
+   "triangles": {
+    "low": 558,
+    "medium": 1396,
+    "full": 2480
+   },
+   "bbox": {
+    "min": [
+     -0.124411,
+     1.242405,
+     -0.08063
+    ],
+    "max": [
+     -0.011961,
+     1.352298,
+     0.105225
+    ]
+   },
+   "center": [
+    -0.068186,
+    1.297351,
+    0.012298
+   ]
+  },
+  {
+   "id": "nerve.intercostal_6_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Sixth intercostal nerve",
+   "vi": "Thần kinh gian sườn VI",
+   "color": "#CFA21A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_6_r",
+   "triangles": {
+    "low": 554,
+    "medium": 1386,
+    "full": 2400
+   },
+   "bbox": {
+    "min": [
+     -0.133214,
+     1.205626,
+     -0.090322
+    ],
+    "max": [
+     -0.01388,
+     1.321638,
+     0.104935
+    ]
+   },
+   "center": [
+    -0.073547,
+    1.263632,
+    0.007307
+   ]
+  },
+  {
+   "id": "nerve.intercostal_7_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Seventh intercostal nerve",
+   "vi": "Thần kinh gian sườn VII",
+   "color": "#E8C64A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_7_r",
+   "triangles": {
+    "low": 552,
+    "medium": 1380,
+    "full": 2460
+   },
+   "bbox": {
+    "min": [
+     -0.137211,
+     1.152041,
+     -0.089724
+    ],
+    "max": [
+     -0.013541,
+     1.290471,
+     0.099444
+    ]
+   },
+   "center": [
+    -0.075376,
+    1.221256,
+    0.00486
+   ]
+  },
+  {
+   "id": "nerve.intercostal_8_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Eighth intercostal nerve",
+   "vi": "Thần kinh gian sườn VIII",
+   "color": "#BF9415",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_8_r",
+   "triangles": {
+    "low": 530,
+    "medium": 1326,
+    "full": 2720
+   },
+   "bbox": {
+    "min": [
+     -0.131489,
+     1.099157,
+     -0.089815
+    ],
+    "max": [
+     -0.012827,
+     1.264307,
+     0.092944
+    ]
+   },
+   "center": [
+    -0.072158,
+    1.181732,
+    0.001564
+   ]
+  },
+  {
+   "id": "nerve.intercostal_9_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Ninth intercostal nerve",
+   "vi": "Thần kinh gian sườn IX",
+   "color": "#F0D266",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_9_r",
+   "triangles": {
+    "low": 524,
+    "medium": 1312,
+    "full": 2880
+   },
+   "bbox": {
+    "min": [
+     -0.129532,
+     1.055125,
+     -0.084682
+    ],
+    "max": [
+     -0.012261,
+     1.234741,
+     0.087039
+    ]
+   },
+   "center": [
+    -0.070897,
+    1.144933,
+    0.001178
+   ]
+  },
+  {
+   "id": "nerve.intercostal_10_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Tenth intercostal nerve",
+   "vi": "Thần kinh gian sườn X",
+   "color": "#CFA21A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_10_r",
+   "triangles": {
+    "low": 498,
+    "medium": 1246,
+    "full": 2820
+   },
+   "bbox": {
+    "min": [
+     -0.125245,
+     1.01836,
+     -0.07875
+    ],
+    "max": [
+     -0.013651,
+     1.200614,
+     0.082745
+    ]
+   },
+   "center": [
+    -0.069448,
+    1.109487,
+    0.001997
+   ]
+  },
+  {
+   "id": "nerve.intercostal_11_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Eleventh intercostal nerve",
+   "vi": "Thần kinh gian sườn XI",
+   "color": "#E8C64A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_11_r",
+   "triangles": {
+    "low": 530,
+    "medium": 1328,
+    "full": 2420
+   },
+   "bbox": {
+    "min": [
+     -0.11112,
+     0.981588,
+     -0.071681
+    ],
+    "max": [
+     -0.012621,
+     1.169296,
+     0.075486
+    ]
+   },
+   "center": [
+    -0.061871,
+    1.075442,
+    0.001902
+   ]
+  },
+  {
+   "id": "nerve.intercostal_1_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "First intercostal nerve",
+   "vi": "Thần kinh gian sườn I",
+   "color": "#E0B526",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_1_l",
+   "triangles": {
+    "low": 326,
+    "medium": 816,
+    "full": 1140
+   },
+   "bbox": {
+    "min": [
+     0.013769,
+     1.369837,
+     -0.035298
+    ],
+    "max": [
+     0.067526,
+     1.435271,
+     0.047187
+    ]
+   },
+   "center": [
+    0.040647,
+    1.402554,
+    0.005945
+   ]
+  },
+  {
+   "id": "nerve.intercostal_2_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Second intercostal nerve",
+   "vi": "Thần kinh gian sườn II",
+   "color": "#BF9415",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_2_l",
+   "triangles": {
+    "low": 404,
+    "medium": 1014,
+    "full": 1640
+   },
+   "bbox": {
+    "min": [
+     0.012218,
+     1.347821,
+     -0.04447
+    ],
+    "max": [
+     0.09386,
+     1.420172,
+     0.064081
+    ]
+   },
+   "center": [
+    0.053039,
+    1.383997,
+    0.009805
+   ]
+  },
+  {
+   "id": "nerve.intercostal_3_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Third intercostal nerve",
+   "vi": "Thần kinh gian sườn III",
+   "color": "#F0D266",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_3_l",
+   "triangles": {
+    "low": 474,
+    "medium": 1186,
+    "full": 1900
+   },
+   "bbox": {
+    "min": [
+     0.01297,
+     1.311912,
+     -0.057927
+    ],
+    "max": [
+     0.108988,
+     1.403499,
+     0.081689
+    ]
+   },
+   "center": [
+    0.060979,
+    1.357706,
+    0.011881
+   ]
+  },
+  {
+   "id": "nerve.intercostal_4_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Fourth intercostal nerve",
+   "vi": "Thần kinh gian sườn IV",
+   "color": "#D8AE2E",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_4_l",
+   "triangles": {
+    "low": 518,
+    "medium": 1298,
+    "full": 2340
+   },
+   "bbox": {
+    "min": [
+     0.012155,
+     1.277859,
+     -0.071593
+    ],
+    "max": [
+     0.118323,
+     1.377946,
+     0.095109
+    ]
+   },
+   "center": [
+    0.065239,
+    1.327902,
+    0.011758
+   ]
+  },
+  {
+   "id": "nerve.intercostal_5_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Fifth intercostal nerve",
+   "vi": "Thần kinh gian sườn V",
+   "color": "#E0B526",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_5_l",
+   "triangles": {
+    "low": 558,
+    "medium": 1396,
+    "full": 2480
+   },
+   "bbox": {
+    "min": [
+     0.011961,
+     1.242405,
+     -0.08063
+    ],
+    "max": [
+     0.124411,
+     1.352298,
+     0.105225
+    ]
+   },
+   "center": [
+    0.068186,
+    1.297351,
+    0.012298
+   ]
+  },
+  {
+   "id": "nerve.intercostal_6_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Sixth intercostal nerve",
+   "vi": "Thần kinh gian sườn VI",
+   "color": "#CFA21A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_6_l",
+   "triangles": {
+    "low": 554,
+    "medium": 1386,
+    "full": 2400
+   },
+   "bbox": {
+    "min": [
+     0.01388,
+     1.205626,
+     -0.090322
+    ],
+    "max": [
+     0.133214,
+     1.321638,
+     0.104935
+    ]
+   },
+   "center": [
+    0.073547,
+    1.263632,
+    0.007307
+   ]
+  },
+  {
+   "id": "nerve.intercostal_7_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Seventh intercostal nerve",
+   "vi": "Thần kinh gian sườn VII",
+   "color": "#E8C64A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_7_l",
+   "triangles": {
+    "low": 552,
+    "medium": 1380,
+    "full": 2460
+   },
+   "bbox": {
+    "min": [
+     0.013541,
+     1.152041,
+     -0.089724
+    ],
+    "max": [
+     0.137211,
+     1.290471,
+     0.099444
+    ]
+   },
+   "center": [
+    0.075376,
+    1.221256,
+    0.00486
+   ]
+  },
+  {
+   "id": "nerve.intercostal_8_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Eighth intercostal nerve",
+   "vi": "Thần kinh gian sườn VIII",
+   "color": "#BF9415",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_8_l",
+   "triangles": {
+    "low": 530,
+    "medium": 1326,
+    "full": 2720
+   },
+   "bbox": {
+    "min": [
+     0.012827,
+     1.099157,
+     -0.089815
+    ],
+    "max": [
+     0.131489,
+     1.264307,
+     0.092944
+    ]
+   },
+   "center": [
+    0.072158,
+    1.181732,
+    0.001564
+   ]
+  },
+  {
+   "id": "nerve.intercostal_9_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Ninth intercostal nerve",
+   "vi": "Thần kinh gian sườn IX",
+   "color": "#F0D266",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_9_l",
+   "triangles": {
+    "low": 524,
+    "medium": 1312,
+    "full": 2880
+   },
+   "bbox": {
+    "min": [
+     0.012261,
+     1.055125,
+     -0.084682
+    ],
+    "max": [
+     0.129532,
+     1.234741,
+     0.087039
+    ]
+   },
+   "center": [
+    0.070897,
+    1.144933,
+    0.001178
+   ]
+  },
+  {
+   "id": "nerve.intercostal_10_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Tenth intercostal nerve",
+   "vi": "Thần kinh gian sườn X",
+   "color": "#CFA21A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_10_l",
+   "triangles": {
+    "low": 498,
+    "medium": 1246,
+    "full": 2820
+   },
+   "bbox": {
+    "min": [
+     0.013651,
+     1.01836,
+     -0.07875
+    ],
+    "max": [
+     0.125245,
+     1.200615,
+     0.082744
+    ]
+   },
+   "center": [
+    0.069448,
+    1.109487,
+    0.001997
+   ]
+  },
+  {
+   "id": "nerve.intercostal_11_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Eleventh intercostal nerve",
+   "vi": "Thần kinh gian sườn XI",
+   "color": "#E8C64A",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:intercostal_11_l",
+   "triangles": {
+    "low": 530,
+    "medium": 1328,
+    "full": 2420
+   },
+   "bbox": {
+    "min": [
+     0.012621,
+     0.981587,
+     -0.071681
+    ],
+    "max": [
+     0.11112,
+     1.169296,
+     0.075486
+    ]
+   },
+   "center": [
+    0.061871,
+    1.075441,
+    0.001902
+   ]
+  },
+  {
+   "id": "nerve.subcostal_r",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "R",
+   "en": "Subcostal nerve",
+   "vi": "Thần kinh dưới sườn",
+   "color": "#D8AE2E",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:subcostal_r",
+   "triangles": {
+    "low": 520,
+    "medium": 1302,
+    "full": 2280
+   },
+   "bbox": {
+    "min": [
+     -0.103575,
+     0.945097,
+     -0.064547
+    ],
+    "max": [
+     -0.010094,
+     1.137127,
+     0.069774
+    ]
+   },
+   "center": [
+    -0.056835,
+    1.041112,
+    0.002614
+   ]
+  },
+  {
+   "id": "nerve.subcostal_l",
+   "class": "nerve",
+   "layer": "nerve",
+   "side": "L",
+   "en": "Subcostal nerve",
+   "vi": "Thần kinh dưới sườn",
+   "color": "#D8AE2E",
+   "natural": "#E2C044",
+   "material": "nerve",
+   "source_object": "built:subcostal_l",
+   "triangles": {
+    "low": 520,
+    "medium": 1302,
+    "full": 2280
+   },
+   "bbox": {
+    "min": [
+     0.010094,
+     0.945095,
+     -0.064547
+    ],
+    "max": [
+     0.103575,
+     1.137126,
+     0.069774
+    ]
+   },
+   "center": [
+    0.056835,
+    1.041111,
+    0.002614
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html The intercostal nerves follow Z-Anatomy's curves under each rib; the subcostal nerve (not in Z-Anatomy) is drawn from sources along the twelfth rib (tools/nerves/trunk_build.py).",
+ "source": "Z-Anatomy Startup.blend, collection \"7: Nervous system & Sense organs\" (CC BY-SA 4.0): intercostal nerve centre lines; the subcostal nerve drawn as the next in the series under the 12th rib (tools/nerves/trunk_build.py)",
+ "landmarks": {
+  "file": "models/thorax_nerves/landmarks.json",
+  "count": 52
+ }
+}

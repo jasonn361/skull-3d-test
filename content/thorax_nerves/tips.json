@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "about": "Memory tips for the nerves of the trunk. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {},
+ "checked": {
+  "nerve.intercostal_1": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_2": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_3": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_4": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_5": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_6": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_7": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_8": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_9": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_10": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.intercostal_11": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ],
+  "nerve.subcostal": [
+   "wp-anatomy-mnemonics",
+   "kh-intercostal-nerves",
+   "yhn-thanh-nguc-bung"
+  ]
+ }
+}

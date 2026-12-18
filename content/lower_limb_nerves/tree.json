@@ -1,0 +1,72 @@
+{
+ "version": 2,
+ "section": {
+  "id": "lower_limb_nerves"
+ },
+ "label": {
+  "vi": "Thần kinh chi dưới",
+  "en": "Nerves of the lower limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "n_lower_limb",
+   "label": {
+    "vi": "Chi dưới",
+    "en": "Lower limb"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "nerve",
+     "children": [
+      {
+       "kind": "group",
+       "id": "n_lumbar_plexus",
+       "label": {
+        "vi": "Đám rối thắt lưng",
+        "en": "Lumbar plexus"
+       },
+       "children": [
+        "nerve.iliohypogastric",
+        "nerve.ilioinguinal",
+        "nerve.genitofemoral",
+        "nerve.lateral_femoral_cutaneous",
+        "nerve.femoral",
+        "nerve.saphenous",
+        "nerve.obturator"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "n_sacral_plexus",
+       "label": {
+        "vi": "Đám rối cùng",
+        "en": "Sacral plexus"
+       },
+       "children": [
+        "nerve.superior_gluteal",
+        "nerve.inferior_gluteal",
+        "nerve.to_piriformis",
+        "nerve.to_obturator_internus",
+        "nerve.to_quadratus_femoris",
+        "nerve.posterior_femoral_cutaneous",
+        "nerve.pudendal",
+        "nerve.sciatic",
+        "nerve.tibial",
+        "nerve.medial_sural_cutaneous",
+        "nerve.medial_plantar",
+        "nerve.lateral_plantar",
+        "nerve.common_fibular",
+        "nerve.lateral_sural_cutaneous",
+        "nerve.sural",
+        "nerve.superficial_fibular",
+        "nerve.deep_fibular"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
