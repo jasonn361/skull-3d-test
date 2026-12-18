@@ -1274,10 +1274,20 @@
 "ta": "A03.5.11.301",
 "ta_en": "carpometacarpal joints"
 },
+"joint.carpometacarpal_thumb": {
+"la": "articulatio carpometacarpalis pollicis",
+"ta": "A03.5.11.304",
+"ta_en": "carpometacarpal joint of thumb"
+},
 "joint.coronal_suture": {
 "la": "sutura coronalis",
 "ta": "A03.1.02.002",
 "ta_en": "coronal suture"
+},
+"joint.costochondral": {
+"la": "articulationes costochondrales",
+"ta": "A03.3.06.001",
+"ta_en": "costochondral joints"
 },
 "joint.costotransverse": {
 "la": "articulatio costotransversaria",
@@ -1314,15 +1324,30 @@
 "ta": "A03.6.07.001",
 "ta_en": "hip joint"
 },
+"joint.intercarpal": {
+"la": "articulationes carpi",
+"ta": "A03.5.11.101",
+"ta_en": "carpal joints"
+},
 "joint.interchondral": {
 "la": "articulationes interchondrales",
 "ta": "A03.3.07.001",
 "ta_en": "interchondral joints"
 },
+"joint.intercuneiform": {
+"la": "articulationes intercuneiformes",
+"ta": "A03.6.10.401",
+"ta_en": "intercuneiform joints"
+},
 "joint.intermaxillary_suture": {
 "la": "sutura intermaxillaris",
 "ta": "A03.1.02.029",
 "ta_en": "intermaxillary suture"
+},
+"joint.intermetacarpal": {
+"la": "articulationes intermetacarpales",
+"ta": "A03.5.11.401",
+"ta_en": "intermetacarpal joints"
 },
 "joint.interphalangeal_hand": {
 "la": "articulationes interphalangeae manus",
@@ -1359,6 +1384,11 @@
 "ta": "A03.5.11.501",
 "ta_en": "metacarpophalangeal joints"
 },
+"joint.midcarpal": {
+"la": "articulatio mediocarpalis",
+"ta": "A03.5.11.102",
+"ta_en": "midcarpal joint"
+},
 "joint.occipitomastoid_suture": {
 "la": "sutura occipitomastoidea",
 "ta": "A03.1.02.005",
@@ -1373,6 +1403,11 @@
 "la": "fissura petrooccipitalis",
 "ta": "A02.1.00.047",
 "ta_en": "petro-occipital fissure"
+},
+"joint.pisiform": {
+"la": "articulatio ossis pisiformis",
+"ta": "A03.5.11.107",
+"ta_en": "pisiform joint"
 },
 "joint.pubic_symphysis": {
 "la": "symphysis pubica",
