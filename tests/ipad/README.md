@@ -15,6 +15,7 @@ landscape 1080x810), with touch only, and go through:
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
 | `language` | the English view has no Vietnamese text (main view, every card tab, review dashboard) and switching back gives the Vietnamese view |
 | `regions` | every ready region opens with its model and no errors (portrait) |
+| `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest, one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 

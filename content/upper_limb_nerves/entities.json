@@ -1,0 +1,223 @@
+{
+ "version": 1,
+ "pack": "upper_limb_nerves",
+ "about": "The nerves of the upper limb (tools/nerves/build_content.py arm).",
+ "entities": [
+  {
+   "id": "nerve.brachial_plexus_roots",
+   "layer": "nerve",
+   "names": {
+    "vi": "các rễ đám rối cánh tay",
+    "en": "roots of the brachial plexus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.superior_trunk",
+   "layer": "nerve",
+   "names": {
+    "vi": "thân trên đám rối cánh tay",
+    "en": "superior trunk of the brachial plexus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.middle_trunk",
+   "layer": "nerve",
+   "names": {
+    "vi": "thân giữa đám rối cánh tay",
+    "en": "middle trunk of the brachial plexus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.inferior_trunk",
+   "layer": "nerve",
+   "names": {
+    "vi": "thân dưới đám rối cánh tay",
+    "en": "inferior trunk of the brachial plexus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.lateral_cord",
+   "layer": "nerve",
+   "names": {
+    "vi": "bó ngoài đám rối cánh tay",
+    "en": "lateral cord of the brachial plexus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.medial_cord",
+   "layer": "nerve",
+   "names": {
+    "vi": "bó trong đám rối cánh tay",
+    "en": "medial cord of the brachial plexus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.posterior_cord",
+   "layer": "nerve",
+   "names": {
+    "vi": "bó sau đám rối cánh tay",
+    "en": "posterior cord of the brachial plexus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.dorsal_scapular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh lưng vai",
+    "en": "dorsal scapular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.long_thoracic",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh ngực dài",
+    "en": "long thoracic nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.subclavian",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh cơ dưới đòn",
+    "en": "nerve to subclavius",
+    "vi_alt": [
+     "thần kinh dưới đòn"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.suprascapular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh trên vai",
+    "en": "suprascapular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.lateral_pectoral",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh ngực ngoài",
+    "en": "lateral pectoral nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.medial_pectoral",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh ngực trong",
+    "en": "medial pectoral nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.upper_subscapular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh dưới vai trên",
+    "en": "upper subscapular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.lower_subscapular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh dưới vai dưới",
+    "en": "lower subscapular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.thoracodorsal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh ngực – lưng",
+    "en": "thoracodorsal nerve",
+    "vi_alt": [
+     "thần kinh ngực lưng"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.musculocutaneous",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh cơ bì",
+    "en": "musculocutaneous nerve",
+    "vi_alt": [
+     "thần kinh cơ – bì"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.median",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh giữa",
+    "en": "median nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.ulnar",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh trụ",
+    "en": "ulnar nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.radial",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh quay",
+    "en": "radial nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.axillary",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh nách",
+    "en": "axillary nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.medial_cutaneous_arm",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bì cánh tay trong",
+    "en": "medial cutaneous nerve of arm"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.medial_cutaneous_forearm",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh bì cẳng tay trong",
+    "en": "medial cutaneous nerve of forearm"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

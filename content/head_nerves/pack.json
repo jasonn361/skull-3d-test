@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "head_nerves",
+ "section": "head_nerves",
+ "label": {
+  "vi": "Thần kinh sọ",
+  "en": "Cranial nerves"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/head_nerves/manifest.json",
+  "landmarks": "models/head_nerves/landmarks.json",
+  "regions": "models/head_nerves/landmark_regions.json"
+ },
+ "vi_draft": false
+}
