@@ -5,7 +5,9 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
 - a Latin name (content/latin_names.json), unless listed with null in tools/latin_names/manual.json on purpose (no TA98 term);
 - at least one landmark of its own (an id "<entity>.<...>" in some models/*/landmarks.json);
 - practice questions (an item of the region's questions.json): "name it" and "tap it" at least;
-- muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's;
+- muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's; the Play
+  row's own action words ("labels") and why it matters (content/muscle_roles.json); tests/motion_visible.mjs then
+  checks in the app that every joint-moving muscle moves its bones;
 - the info block (person, 2026-12-18), as facts in content/<region>/facts.json ("about": the entity) that the card's
   text shows (facts_in_text), each with two agreeing sources (status "cross_checked") or marked "sources_differ"
   (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),
@@ -20,6 +22,8 @@ Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--qu
 import json, os, re, sys, glob
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SOFT = {'muscle', 'ligament', 'nerve', 'vessel', 'organ'}
+# muscles whose role no second source states (looked for in Wikipedia, TeachMeAnatomy, OpenStax): shown without one
+ROLES_LOOKED = {'temporoparietalis'}
 
 
 def read(p):
@@ -92,6 +96,7 @@ def main():
         for q in qs:
             kinds.setdefault(q['item'], set()).add(q['kind'])
         mot = read(r['motions']) if r.get('motions') else {}
+        roles = read('content/muscle_roles.json')['roles'] if os.path.exists(os.path.join(ROOT, 'content/muscle_roles.json')) else {}
         motions, static = mot.get('muscles', {}), set(mot.get('static', []))
         facts = facts_by(rid)
         shown = {f for c in cards.values() for lv in ('core', 'extra') for line in c.get('text', {}).get(lv, []) for f in line.get('facts_in_text', [])}
@@ -124,6 +129,15 @@ def main():
                 miss.append('memory tips looked for')
             if p.get('layer') == 'muscle' and pid not in motions and pid not in static and eid not in static:
                 miss.append('animation')
+            # (2026-12-18, the person: the Play row says what the muscle moves and why it matters) a muscle that moves a
+            # joint shows its own action words (motions.json "labels", not every joint's movement), and every muscle
+            # has its role (content/muscle_roles.json, tools/motions/check_roles.py) or is listed as looked for
+            if p.get('layer') == 'muscle' and pid in motions:
+                if any(not m.startswith('contract.') for m in motions[pid]) and pid not in mot.get('labels', {}):
+                    miss.append('action label on the Play row')
+                base = re.sub(r'^muscle\.', '', eid)
+                if base not in roles and base not in ROLES_LOOKED:
+                    miss.append('why it matters (tools/motions/roles.py)')
             if miss:
                 problems.append((rid, eid, miss))
     if problems:

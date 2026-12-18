@@ -35,6 +35,15 @@ export function mountMotion( viewer, card, url ) {
     data = d;
     if ( viewer.selected ) card.refresh?.();
   } );
+  // (2026-12-18, the person: "in the action tell what it moves and why it's important") why each muscle matters:
+  // content/muscle_roles.json (tools/motions/check_roles.py: only what two publishers agree on), by the muscle's id
+  // without "muscle." and its side
+  let roles = null;
+  fetch( 'content/muscle_roles.json', { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).catch( () => null ).then( ( j ) => {
+    roles = j?.roles || null;
+    if ( roles && viewer.selected ) card.refresh?.();
+  } );
+  const roleOf = ( id ) => roles?.[ String( id ).replace( /^muscle\./, '' ).replace( /_[rl]$/, '' ) ] || null;
 
   const stop = () => {
     if ( raf ) cancelAnimationFrame( raf );
@@ -177,7 +186,10 @@ export function mountMotion( viewer, card, url ) {
       item.append( dot, t( word ) );
       legend.append( item );
     }
-    row.append( label, controls, switches, legend );
+    const role = ids.length === 1 && roleOf( ids[ 0 ] );
+    const why = role?.[ lang ] ? element( 'span', 'motion-why', t( 'motion_why' ) + ': ' + role[ lang ] ) : null;
+    if ( why ) why.id = 'motion-why';
+    row.append( ...( why ? [ label, why ] : [ label ] ), controls, switches, legend );
     box.append( row );
   };
   return { stop };

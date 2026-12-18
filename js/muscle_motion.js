@@ -55,6 +55,10 @@ export class MuscleMotion {
       if ( list.some( ( m ) => on.has( m ) ) ) this.shortening.add( id );
       else if ( list.some( ( m ) => off.has( m ) ) ) this.stretched.add( id );
     }
+    // (2026-12-18) a muscle whose action plays several movements at full range at once (the sternocleidomastoid:
+    // the neck's whole tilt and turn) plays a share of each: motions.json "scale": { muscle id: share }
+    const sc = [ ...this.acting ].map( ( id ) => data.scale?.[ id ] ).filter( ( x ) => x > 0 );
+    this.scale = sc.length ? Math.min( ...sc ) : 1;
     this.highlight = true;
     this.only = false;
     this.saved = new Map(); // part id -> the rest geometry's points and normals
@@ -70,7 +74,7 @@ export class MuscleMotion {
     const j = this.data.joints[ m.joint ];
     // (a motion may turn about its own point: the jaw opens about the line through its two foramina)
     const p = new THREE.Vector3( ...( m.pivot || j.pivot ) ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
-    const at = ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t;
+    const at = ( ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t ) * ( this.scale ?? 1 );
     // a slide (the jaw pushed forward): no turn, the share `at` (0..1) of the way m.slide
     if ( m.slide ) return new THREE.Matrix4().makeTranslation( m.slide[ 0 ] * at, m.slide[ 1 ] * at, m.slide[ 2 ] * at );
     const deg = at;

@@ -340,6 +340,11 @@ def digits(which):
     for n in range(1, 6):
         i = n - 1
         across = heads[min(i + 1, 4)] - heads[max(i - 1, 0)]
+        if not foot:
+            # (2026-12-18, the person: the finger animations were wrong) a finger bends about the line across the
+            # knuckles of fingers II-V. The line from the neighbours' heads took the thumb's head for the index
+            # finger (its axis was 45 degrees off, the finger bent sideways) and differed joint by joint
+            across = heads[4] - heads[1]
         thumb = (not foot) and n == 1
         if thumb:
             across = normal  # the thumb bends across the palm, in the palm's plane: its axis is the palm's normal
@@ -363,7 +368,9 @@ def digits(which):
         joint(jid, card, 'hinge' if hinge_thumb else 'ellipsoid', [f['a'], f['b']], [f['b']], f['pivot'], f['ml'], f['along'], band=max(0.006, f['r'] * 1.2))
         at_vi = 'khớp bàn – đốt ngón chân' if foot else 'khớp bàn – đốt ngón tay'
         at_en = 'metatarsophalangeal joint' if foot else 'metacarpophalangeal joint'
-        d_flex, d_ext = (30, 40) if foot else ((45, 0) if thumb else (70, 20))
+        # (2026-12-18) the hand's played turns are smaller than the ranges: the model's fingers rest a little bent, and
+        # the full ranges played together (MCP + PIP + DIP) pushed the fingertips into the palm
+        d_flex, d_ext = (30, 40) if foot else ((45, 0) if thumb else (50, 20))
         pair(jid, 'flexion', 'extension', 'ml', flex_way, d_flex, d_ext, f'gấp {digit_vi} ở {at_vi}', f'flexion of {digit_en} at the {at_en}',
              f'duỗi {digit_vi} ở {at_vi}', f'extension of {digit_en} at the {at_en}', f'{rk}_mp_flexion', f'{rk}_mp_extension', test=tip,
              rest_b=(30 if d_ext == 0 else None))
@@ -401,7 +408,7 @@ def digits(which):
             if foot:
                 d_flex = {'ip': 40, 'pip': 30, 'dip': 30}[jn]
             else:
-                d_flex = {'ip': 60, 'pip': 80, 'dip': 60}[jn]
+                d_flex = {'ip': 50, 'pip': 60, 'dip': 40}[jn]
             pair(jid, 'flexion', 'extension', 'ml', flex_way, d_flex, 0, f'gấp {digit_vi} ở {where[0]}', f'flexion of {digit_en} at the {where[1]}',
                  f'duỗi {digit_vi} ở {where[0]}', f'extension of {digit_en} at the {where[1]}', f'{rk}_{jn}_flexion', f'{rk}_{jn}_extension',
                  test=tip if k == len(fr) - 2 else centroid(f['b']) + (centroid(f['b']) - f['pivot']), rest_b=d_flex * 0.6)

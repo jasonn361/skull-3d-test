@@ -384,7 +384,7 @@ reg = json.loads(mm.group(1))
 old = {r['id']: r for r in reg['regions']}
 regions = [r for r in reg['regions'] if r['id'] not in MIDS]
 for e in reg_entries:                       # keep fields other tools added (motions, baked lines)
-    for k in ('motions', 'baked_lines'):
+    for k in ('motions', 'baked_lines', 'bones_with'):  # (bones_with: js/mix.js)
         if k in old.get(e['id'], {}):
             e[k] = old[e['id']][k]
     if os.path.exists(os.path.join(ROOT, 'content', e['id'], 'motions.json')):  # tools/head_neck/build_motions.py

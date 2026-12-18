@@ -125,9 +125,10 @@ acts(['mtp_2_abduction_medial', 'mtp_2_abduction_lateral'] + ['mtp_%d_abduction'
 # a muscle that moves many toe joints shows its action as one phrase (the action fact on its card), not every joint's
 import sys; sys.path.insert(0, 'tools/muscles'); import leg_info
 LABELS = {}
+# (2026-12-18, the person: the card says what the muscle moves) every muscle shows its action fact, not joint names
 for mid, lst in ACTS.items():
-    if len(lst) > 2:
-        a = leg_info.INFO[mid[len('muscle.'):-2]]['a']
+    a = leg_info.INFO.get(mid[len('muscle.'):-2], {}).get('a')
+    if a:
         LABELS[mid] = {'vi': a[1], 'en': a[0]}
 STATIC = M('iliotibial_tract', 'calcaneal_tendon')  # band and tendon: they move with their muscles, no action of their own
 

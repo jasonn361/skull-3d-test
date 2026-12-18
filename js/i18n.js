@@ -68,6 +68,7 @@ const EXTRA = {
   joint_move_elevation: { en: 'Elevation', vi: 'Nâng' },
   joint_move_depression: { en: 'Depression', vi: 'Hạ' },
   motion_label: { en: 'Action', vi: 'Động tác' },
+  motion_why: { en: 'Why it matters', vi: 'Vì sao quan trọng' },
   motion_play: { en: 'Play', vi: 'Xem cơ co' },
   motion_pause: { en: 'Pause', vi: 'Dừng' },
   motion_scrub: { en: 'Contraction', vi: 'Mức co cơ' },
