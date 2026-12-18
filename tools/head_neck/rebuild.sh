@@ -5,6 +5,7 @@
 set -e
 PY=${PY:-/tmp/bvenv/bin/python}; TA=${TA:-/tmp/ta/db/ta98.sqlite}
 python3 tools/head_neck/build_content.py                       # cards, facts, relations, tree, registry (wipes landmark cards)
+python3 tools/head_neck/prose_renames.py                          # VTT names in skull/spine prose
 $PY tools/head_neck/build_motions.py ${JOINTS:-content/joints.json}   # motions.json (JOINTS=path while the joints PR is unmerged)
 WORK=/tmp/head_muscles_build $PY tools/soft_landmarks/build.py head_muscles
 WORK=/tmp/neck_muscles_build $PY tools/soft_landmarks/build.py neck_muscles
