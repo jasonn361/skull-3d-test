@@ -2082,6 +2082,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/neck_muscles/landmarks.json",
-  "count": 100
+  "count": 124
  }
 }

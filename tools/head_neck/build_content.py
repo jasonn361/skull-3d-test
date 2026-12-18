@@ -310,7 +310,7 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
     for pid, objs in __import__('importlib').import_module('_regions_' + REGION).PARTS:
         if len(objs) > 1 and pid.startswith('muscle.'):
             sub[pid] = [{'id': SUBNAME[o.rsplit('.', 1)[0]][0], 'en': SUBNAME[o.rsplit('.', 1)[0]][2], 'vi': SUBNAME[o.rsplit('.', 1)[0]][1], 'source_object': o} for o in objs]
-    write(C + 'subparts.json', {'version': 1, 'about': 'muscle part id -> its Z-Anatomy pieces (become the muscle\'s landmarks)', 'parts': sub})
+    write(C + 'subparts.json', sub)   # muscle part id -> its Z-Anatomy pieces (tools/soft_landmarks: they become the muscle's landmarks)
     write(C + 'tree.json', tree)
     write(C + 'cards.json', {'version': 1, 'cards': cards})
     write(C + 'facts.json', {'version': 1, 'facts': facts, 'muscles': []})
