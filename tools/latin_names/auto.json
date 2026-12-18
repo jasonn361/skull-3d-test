@@ -1489,6 +1489,11 @@
 "ta": "A03.6.08.007",
 "ta_en": "anterior cruciate ligament"
 },
+"lig.anterior_fibular_head": {
+"la": "lig. anterius capitis fibulae",
+"ta": "A03.6.09.002",
+"ta_en": "anterior ligament of fibular head"
+},
 "lig.anterior_longitudinal": {
 "la": "lig. longitudinale anterius",
 "ta": "A03.2.01.007",
@@ -1499,10 +1504,20 @@
 "ta": "A03.6.10.009",
 "ta_en": "anterior talofibular ligament"
 },
+"lig.anterior_tibiofibular": {
+"la": "lig. tibiofibulare anterius",
+"ta": "A03.6.05.003",
+"ta_en": "anterior tibiofibular ligament"
+},
 "lig.apical_dens": {
 "la": "lig. apicis dentis",
 "ta": "A03.2.04.003",
 "ta_en": "apical ligament of dens"
+},
+"lig.arcuate_popliteal": {
+"la": "lig. popliteum arcuatum",
+"ta": "A03.6.08.014",
+"ta_en": "arcuate popliteal ligament"
 },
 "lig.calcaneofibular": {
 "la": "lig. calcaneofibulare",
@@ -1574,6 +1589,11 @@
 "ta": "A03.3.04.004",
 "ta_en": "intra-articular ligament of head of rib"
 },
+"lig.ischiofemoral": {
+"la": "lig. ischiofemorale",
+"ta": "A03.6.07.006",
+"ta_en": "ischiofemoral ligament"
+},
 "lig.lateral_meniscus": {
 "la": "meniscus lateralis",
 "ta": "A03.6.08.002",
@@ -1594,6 +1614,11 @@
 "ta": "A03.2.01.006",
 "ta_en": "ligamentum nuchae"
 },
+"lig.oblique_popliteal": {
+"la": "lig. popliteum obliquum",
+"ta": "A03.6.08.013",
+"ta_en": "oblique popliteal ligament"
+},
 "lig.patellar": {
 "la": "lig. patellae",
 "ta": "A03.6.08.015",
@@ -1604,10 +1629,25 @@
 "ta": "A03.6.08.008",
 "ta_en": "posterior cruciate ligament"
 },
+"lig.posterior_fibular_head": {
+"la": "lig. posterius capitis fibulae",
+"ta": "A03.6.09.003",
+"ta_en": "posterior ligament of fibular head"
+},
 "lig.posterior_talofibular": {
 "la": "lig. talofibulare posterius",
 "ta": "A03.6.10.010",
 "ta_en": "posterior talofibular ligament"
+},
+"lig.posterior_tibiofibular": {
+"la": "lig. tibiofibulare posterius",
+"ta": "A03.6.05.004",
+"ta_en": "posterior tibiofibular ligament"
+},
+"lig.pubofemoral": {
+"la": "lig. pubofemorale",
+"ta": "A03.6.07.007",
+"ta_en": "pubofemoral ligament"
 },
 "lig.sacrospinous": {
 "la": "lig. sacrospinale",
@@ -1654,10 +1694,20 @@
 "ta": "A03.2.04.006",
 "ta_en": "transverse ligament of atlas"
 },
+"lig.transverse_knee": {
+"la": "lig. transversum genus",
+"ta": "A03.6.08.006",
+"ta_en": "transverse ligament of knee"
+},
 "lig.trapezoid": {
 "la": "lig. trapezoideum",
 "ta": "A03.5.03.005",
 "ta_en": "trapezoid ligament"
+},
+"lig.zona_orbicularis": {
+"la": "zona orbicularis",
+"ta": "A03.6.07.002",
+"ta_en": "zona orbicularis"
 },
 "lumbar_vertebrae": {
 "la": "vertebrae lumbales [L I - L V]",
@@ -2204,6 +2254,11 @@
 "ta": "A04.7.02.027",
 "ta_en": "adductor brevis"
 },
+"muscle.adductor_hallucis": {
+"la": "m. adductor hallucis",
+"ta": "A04.7.02.060",
+"ta_en": "adductor hallucis"
+},
 "muscle.adductor_longus": {
 "la": "m. adductor longus",
 "ta": "A04.7.02.026",
@@ -2239,6 +2294,11 @@
 "ta": "A04.1.03.036",
 "ta_en": "buccinator"
 },
+"muscle.calcaneal_tendon": {
+"la": "tendo calcaneus",
+"ta": "A04.7.02.048",
+"ta_en": "calcaneal tendon"
+},
 "muscle.coccygeus": {
 "la": "m. ischiococcygeus",
 "ta": "A04.5.04.011",
@@ -2263,6 +2323,11 @@
 "la": "m. digastricus",
 "ta": "A04.2.03.002",
 "ta_en": "digastric"
+},
+"muscle.dorsal_interossei": {
+"la": "mm. interossei dorsales",
+"ta": "A04.6.02.066",
+"ta_en": "dorsal interossei"
 },
 "muscle.extensor_carpi_radialis_brevis": {
 "la": "m. radialis brevis extensor carpi",
@@ -2409,6 +2474,11 @@
 "ta": "A04.7.02.002",
 "ta_en": "iliopsoas"
 },
+"muscle.iliotibial_tract": {
+"la": "tractus iliotibialis",
+"ta": "A04.7.03.003",
+"ta_en": "iliotibial tract"
+},
 "muscle.inferior_gemellus": {
 "la": "m. gemellus inferior",
 "ta": "A04.7.02.014",
@@ -2448,6 +2518,11 @@
 "la": "m. longus colli",
 "ta": "A04.2.01.002",
 "ta_en": "longus colli"
+},
+"muscle.lumbricals": {
+"la": "mm. lumbricales",
+"ta": "A04.6.02.065",
+"ta_en": "lumbricals"
 },
 "muscle.masseter": {
 "la": "m. masseter",
@@ -2513,6 +2588,11 @@
 "la": "m. piriformis",
 "ta": "A04.7.02.011",
 "ta_en": "piriformis"
+},
+"muscle.plantar_interossei": {
+"la": "mm. interossei plantares",
+"ta": "A04.7.02.071",
+"ta_en": "plantar interossei"
 },
 "muscle.plantaris": {
 "la": "m. plantaris",
