@@ -768,7 +768,7 @@ function offFor( id, layers ) {
   const M = window.SkullMix, sel = M?.selectionOf( REGISTRY, id );
   if ( ! sel ) return '';
   const has = new Set( sel.layers );
-  for ( const r of sel.regions ) for ( const l of M.layersOf( REGISTRY, r ) ) if ( l === 'bone' || l === 'tooth' ) has.add( l );
+  for ( const r of sel.regions ) for ( const l of M.layersOf( REGISTRY, r ) ) if ( l === 'bone' ) has.add( l );
   return [ ...has ].filter( ( l ) => ! ( layers || [] ).includes( l ) ).join( ',' );
 }
 function wireSectionControls() {
@@ -782,7 +782,7 @@ function wireSectionControls() {
   picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
     onPick: ( id, layers ) => {
       // the same section: its layers are turned on or off where they are
-      if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', 'tooth', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); return; }
+      if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); return; }
       const entry = sectionById( id ); if ( entry ) switchSection( entry, null, { off: offFor( id, layers ) } );
     },
     onClose: () => sectionMenu.close() } );
