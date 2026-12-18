@@ -1129,6 +1129,14 @@ export class Viewer {
       u.uCavity.value.copy( src.cavity );
       u.uLine.value.copy( src.line );
       u.uFx.value = 1;
+      // a tissue's mottle (manifest part mottle: { color, k, scale }), on its own natural tones only
+      const mo = p.def.mottle;
+      u.uMottle.value = mo && src === p.natural ? mo.k : 0;
+      if ( mo && src === p.natural ) {
+        const c = new THREE.Color( mo.color ), b = p.natural.base;
+        u.uMottleTint.value.setRGB( c.r / Math.max( b.r, 1e-3 ), c.g / Math.max( b.g, 1e-3 ), c.b / Math.max( b.b, 1e-3 ) );
+        u.uMottleScale.value = mo.scale;
+      }
       p.mat.stencilRef = sel ? 1 : 0;
       // its own outline as every part's (the blue one is selLine, drawn round it)
       const hu = p.hullMat.uniforms;

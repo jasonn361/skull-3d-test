@@ -40,16 +40,16 @@ def vi(s):
 # term research) and a Vietnamese anatomy study handout (docs.google.com 1UyL1z_B4wvU-beBczLLD_ZGSOi5Wznrf) are taken as
 # they are; where they differ (marrow cavity: ổ tủy / ống tủy; Vinmec: khoang tủy) the HMU name leads and the others are "còn gọi".
 PARTS = {
-    'bc_articular_cartilage': ('sụn khớp', 'articular cartilage', [], ['joint cartilage'], '#D3E6EE', '#9FD0E6', 'long', False),
-    'bc_periosteum': ('màng xương', 'periosteum', ['màng ngoài xương', 'ngoại cốt mạc'], [], '#E3A49B', '#E79AA0', 'long', False),
-    'bc_compact_bone': ('xương đặc', 'compact bone', ['xương vỏ'], ['cortical bone'], '#EFE2C6', '#E6CD8A', 'long', False),
-    'bc_spongy_bone': ('xương xốp', 'spongy bone', ['xương bè'], ['cancellous bone', 'trabecular bone'], '#F2E6CC', '#D9C690', 'long', False),
-    'bc_red_marrow': ('tủy đỏ', 'red marrow', [], ['red bone marrow'], '#B9434E', '#D9646E', 'long', False),
-    'bc_epiphyseal_line': ('đường đầu xương', 'epiphyseal line', [], [], '#CDB48C', '#BEB4F1', 'long', True),
-    'bc_endosteum': ('nội cốt mạc', 'endosteum', [], [], '#E8B3A8', '#EDA7B9', 'long', True),
-    'bc_yellow_marrow': ('tủy vàng', 'yellow marrow', [], ['yellow bone marrow'], '#EFCB6A', '#EFD36E', 'long', False),
+    'bc_articular_cartilage': ('sụn khớp', 'articular cartilage', [], ['joint cartilage'], '#D8E4E6', '#9FD0E6', 'long', False),
+    'bc_periosteum': ('màng xương', 'periosteum', ['màng ngoài xương', 'ngoại cốt mạc'], [], '#E6C3B8', '#E79AA0', 'long', False),
+    'bc_compact_bone': ('xương đặc', 'compact bone', ['xương vỏ'], ['cortical bone'], '#EAE0CB', '#E6CD8A', 'long', False),
+    'bc_spongy_bone': ('xương xốp', 'spongy bone', ['xương bè'], ['cancellous bone', 'trabecular bone'], '#EEE5D2', '#D9C690', 'long', False),
+    'bc_red_marrow': ('tủy đỏ', 'red marrow', [], ['red bone marrow'], '#93302F', '#D9646E', 'long', False),
+    'bc_epiphyseal_line': ('đường đầu xương', 'epiphyseal line', [], [], '#E3D8C2', '#BEB4F1', 'long', True),
+    'bc_endosteum': ('nội cốt mạc', 'endosteum', [], [], '#E2BFB1', '#EDA7B9', 'long', True),
+    'bc_yellow_marrow': ('tủy vàng', 'yellow marrow', [], ['yellow bone marrow'], '#E4C47C', '#EFD36E', 'long', False),
     'bc_nutrient_foramen': ('lỗ nuôi xương', 'nutrient foramen', [], [], '#5A4636', '#5A4636', 'long', False),
-    'bc_nutrient_artery': ('động mạch nuôi xương', 'nutrient artery', [], [], '#C3313E', '#C3313E', 'long', True),
+    'bc_nutrient_artery': ('động mạch nuôi xương', 'nutrient artery', [], [], '#A8252E', '#C3313E', 'long', True),
     'bc_epiphysis': ('đầu xương', 'epiphysis', [], [], '#7FC6A0', '#7FC6A0', 'long', False),
     'bc_metaphysis': ('hành xương', 'metaphysis', [], [], '#E8A86E', '#E8A86E', 'long', False),
     'bc_diaphysis': ('thân xương', 'diaphysis', [], ['shaft'], '#9C92E0', '#9C92E0', 'long', False),
@@ -75,6 +75,9 @@ PARTS = {
     'bc_diploic_vein': ('tĩnh mạch tủy xương sọ', 'diploic veins', [], ['diploic vein'], '#4A5E9A', '#4A5E9A', 'flat', True),
     'bc_dura_mater': ('màng não cứng', 'dura mater', ['màng cứng'], [], '#D9D3C7', '#A8B8C8', 'flat', False),
 }
+# real tissue is not one flat colour: red marrow holds islands of fat, yellow marrow is a little uneven
+MOTTLE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.5, 'scale': 500},
+          'bc_yellow_marrow': {'color': '#CFA764', 'k': 0.35, 'scale': 350}}
 GROUPS = [
     ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone cut lengthwise'), ('xương dài (cắt dọc)', 'long bone (cut lengthwise)')),
     ('compact', 'bc_compact_bone_model', ('Xương đặc phóng to', 'Compact bone, enlarged'), ('xương đặc và xương xốp', 'compact and spongy bone')),
@@ -212,7 +215,7 @@ def main():
         # names as titles: sentence case (owner, 2026-12-17: capitalisation rules in both languages; proper names such as
         # Havers, Volkmann, Sharpey keep their capital)
         cap = lambda x: x[:1].upper() + x[1:]
-        parts.append({'id': pid, 'class': 'bone', 'side': 'none', 'en': cap(nen), 'vi': cap(nvi), 'color': cod, 'natural': nat, 'material': 'bone',
+        parts.append({'id': pid, 'class': 'bone', 'side': 'none', 'en': cap(nen), 'vi': cap(nvi), 'color': cod, 'natural': nat, **({'mottle': MOTTLE[pid]} if pid in MOTTLE else {}), 'material': 'bone',
                       'source_object': 'code (tools/bone_tissue)', 'triangles': {lv: rep[lv]['parts'][pid]['triangles'] for lv in ('low', 'medium', 'full')},
                       'bbox': b, 'center': [round((b['min'][i] + b['max'][i]) / 2, 6) for i in range(3)], 'layer': 'bone', 'piece': g})
     m['parts'] = parts
