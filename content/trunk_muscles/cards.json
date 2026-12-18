@@ -1,0 +1,1665 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "muscle.trapezius",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ thang",
+    "vi_alt": [],
+    "en": "trapezius",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: ụ chẩm ngoài, đường gáy trên, dây chằng gáy và các mỏm gai từ đốt sống cổ VII đến đốt sống ngực XII.",
+      "en": "Origin: external occipital protuberance, superior nuchal line, ligamentum nuchae and the spinous processes of C7 to T12.",
+      "facts_in_text": [
+       "f.trapezius.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: 1/3 ngoài xương đòn, mỏm cùng vai và gai vai.",
+      "en": "Insertion: lateral third of the clavicle, acromion and spine of the scapula.",
+      "facts_in_text": [
+       "f.trapezius.insertion"
+      ]
+     },
+     {
+      "vi": "Phần trên nâng xương vai, phần giữa kéo xương vai vào trong, phần dưới hạ xương vai; phần trên và dưới cùng xoay xương vai lên trên.",
+      "en": "Upper fibres elevate the scapula, middle fibres retract it, lower fibres depress it; upper and lower fibres together rotate it upward.",
+      "facts_in_text": [
+       "f.trapezius.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh phụ (dây XI), cùng các sợi từ C3 và C4.",
+      "en": "Accessory nerve (XI), with fibres from C3 and C4.",
+      "facts_in_text": [
+       "f.trapezius.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.latissimus_dorsi",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ lưng rộng",
+    "vi_alt": [
+     "cơ lưng to"
+    ],
+    "en": "latissimus dorsi",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm gai các đốt sống ngực dưới, mạc ngực thắt lưng, mào chậu và các xương sườn dưới cùng.",
+      "en": "Origin: spinous processes of the lower thoracic vertebrae, thoracolumbar fascia, iliac crest and the lowest ribs.",
+      "facts_in_text": [
+       "f.latissimus_dorsi.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: đáy rãnh gian củ xương cánh tay.",
+      "en": "Insertion: floor of the intertubercular sulcus of the humerus.",
+      "facts_in_text": [
+       "f.latissimus_dorsi.insertion"
+      ]
+     },
+     {
+      "vi": "Duỗi, khép và xoay trong cánh tay.",
+      "en": "Extends, adducts and medially rotates the arm.",
+      "facts_in_text": [
+       "f.latissimus_dorsi.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh ngực lưng.",
+      "en": "Thoracodorsal nerve.",
+      "facts_in_text": [
+       "f.latissimus_dorsi.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.rhomboid_major",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ trám lớn",
+    "vi_alt": [
+     "cơ hình thoi lớn"
+    ],
+    "en": "rhomboid major",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm gai đốt sống ngực II đến V.",
+      "en": "Origin: spinous processes of T2 to T5.",
+      "facts_in_text": [
+       "f.rhomboid_major.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: bờ trong xương vai, từ ngang gai vai xuống góc dưới.",
+      "en": "Insertion: medial border of the scapula, from the level of the spine down to the inferior angle.",
+      "facts_in_text": [
+       "f.rhomboid_major.insertion"
+      ]
+     },
+     {
+      "vi": "Kéo xương vai vào trong (về phía cột sống) và xoay xương vai.",
+      "en": "Retracts the scapula and rotates it.",
+      "facts_in_text": [
+       "f.rhomboid_major.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh vai sau.",
+      "en": "Dorsal scapular nerve.",
+      "facts_in_text": [
+       "f.rhomboid_major.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.rhomboid_minor",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ trám bé",
+    "vi_alt": [
+     "cơ hình thoi bé"
+    ],
+    "en": "rhomboid minor",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm gai đốt sống cổ VII và đốt sống ngực I.",
+      "en": "Origin: spinous processes of C7 and T1.",
+      "facts_in_text": [
+       "f.rhomboid_minor.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: bờ trong xương vai, ngang mức gai vai.",
+      "en": "Insertion: medial border of the scapula at the level of its spine.",
+      "facts_in_text": [
+       "f.rhomboid_minor.insertion"
+      ]
+     },
+     {
+      "vi": "Kéo xương vai vào trong (về phía cột sống) và xoay xương vai.",
+      "en": "Retracts the scapula and rotates it.",
+      "facts_in_text": [
+       "f.rhomboid_minor.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh vai sau.",
+      "en": "Dorsal scapular nerve.",
+      "facts_in_text": [
+       "f.rhomboid_minor.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.levator_scapulae",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ nâng vai",
+    "vi_alt": [],
+    "en": "levator scapulae",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm ngang đốt sống cổ I đến IV.",
+      "en": "Origin: transverse processes of C1 to C4.",
+      "facts_in_text": [
+       "f.levator_scapulae.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: phần trên bờ trong xương vai.",
+      "en": "Insertion: upper part of the medial border of the scapula.",
+      "facts_in_text": [
+       "f.levator_scapulae.insertion"
+      ]
+     },
+     {
+      "vi": "Nâng xương vai.",
+      "en": "Elevates the scapula.",
+      "facts_in_text": [
+       "f.levator_scapulae.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh vai sau.",
+      "en": "Dorsal scapular nerve.",
+      "facts_in_text": [
+       "f.levator_scapulae.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.serratus_posterior_superior",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ răng sau trên",
+    "vi_alt": [],
+    "en": "serratus posterior superior",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.",
+      "en": "Origin: ligamentum nuchae and the spinous processes of C7 to T3.",
+      "facts_in_text": [
+       "f.serratus_posterior_superior.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: xương sườn II đến V.",
+      "en": "Insertion: ribs 2 to 5.",
+      "facts_in_text": [
+       "f.serratus_posterior_superior.insertion"
+      ]
+     },
+     {
+      "vi": "Nâng các xương sườn II đến V.",
+      "en": "Elevates ribs 2 to 5.",
+      "facts_in_text": [
+       "f.serratus_posterior_superior.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn.",
+      "en": "Intercostal nerves.",
+      "facts_in_text": [
+       "f.serratus_posterior_superior.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.serratus_posterior_inferior",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ răng sau dưới",
+    "vi_alt": [],
+    "en": "serratus posterior inferior",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm gai các đốt sống ngực dưới cùng và thắt lưng trên, từ đốt sống ngực XI.",
+      "en": "Origin: spinous processes of the lowest thoracic and upper lumbar vertebrae, from T11.",
+      "facts_in_text": [
+       "f.serratus_posterior_inferior.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: xương sườn IX đến XII.",
+      "en": "Insertion: ribs 9 to 12.",
+      "facts_in_text": [
+       "f.serratus_posterior_inferior.insertion"
+      ]
+     },
+     {
+      "vi": "Hạ các xương sườn IX đến XII.",
+      "en": "Depresses ribs 9 to 12.",
+      "facts_in_text": [
+       "f.serratus_posterior_inferior.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn.",
+      "en": "Intercostal nerves.",
+      "facts_in_text": [
+       "f.serratus_posterior_inferior.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.splenius_capitis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gối đầu",
+    "vi_alt": [],
+    "en": "splenius capitis",
+    "vi_draft": true
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.",
+      "en": "Origin: ligamentum nuchae and the spinous processes of C7 to T3.",
+      "facts_in_text": [
+       "f.splenius_capitis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mỏm chũm xương thái dương và xương chẩm.",
+      "en": "Insertion: mastoid process of the temporal bone and the occipital bone.",
+      "facts_in_text": [
+       "f.splenius_capitis.insertion"
+      ]
+     },
+     {
+      "vi": "Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.",
+      "en": "One side: turns the head to the same side; both sides: extend the head.",
+      "facts_in_text": [
+       "f.splenius_capitis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống cổ III và IV.",
+      "en": "Posterior rami of C3 and C4.",
+      "facts_in_text": [
+       "f.splenius_capitis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.splenius_cervicis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gối cổ",
+    "vi_alt": [],
+    "en": "splenius cervicis",
+    "vi_draft": true
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm gai đốt sống ngực III đến VI.",
+      "en": "Origin: spinous processes of T3 to T6.",
+      "facts_in_text": [
+       "f.splenius_cervicis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mỏm ngang đốt sống cổ I đến III.",
+      "en": "Insertion: transverse processes of C1 to C3.",
+      "facts_in_text": [
+       "f.splenius_cervicis.insertion"
+      ]
+     },
+     {
+      "vi": "Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.",
+      "en": "One side: turns the neck to the same side; both sides: extend the neck.",
+      "facts_in_text": [
+       "f.splenius_cervicis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống cổ dưới.",
+      "en": "Posterior rami of the lower cervical nerves.",
+      "facts_in_text": [
+       "f.splenius_cervicis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.iliocostalis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ chậu sườn",
+    "vi_alt": [],
+    "en": "iliocostalis",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: gân chung của cơ dựng sống ở vùng thắt lưng cùng.",
+      "en": "Origin: the common tendon of erector spinae, low in the back.",
+      "facts_in_text": [
+       "f.iliocostalis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: góc các xương sườn và mỏm ngang các đốt sống cổ dưới.",
+      "en": "Insertion: angles of the ribs and the transverse processes of the lower cervical vertebrae.",
+      "facts_in_text": [
+       "f.iliocostalis.insertion"
+      ]
+     },
+     {
+      "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
+      "en": "One side: bends the vertebral column to the same side; both sides: extend it.",
+      "facts_in_text": [
+       "f.iliocostalis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống.",
+      "en": "Posterior rami of the spinal nerves.",
+      "facts_in_text": [
+       "f.iliocostalis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.longissimus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ dài",
+    "vi_alt": [
+     "cơ dài nhất"
+    ],
+    "en": "longissimus",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: gân chung của cơ dựng sống và mỏm ngang các đốt sống.",
+      "en": "Origin: the common tendon of erector spinae and the transverse processes of vertebrae.",
+      "facts_in_text": [
+       "f.longissimus.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mỏm ngang các đốt sống ngực và cổ, các xương sườn dưới và mỏm chũm.",
+      "en": "Insertion: transverse processes of the thoracic and cervical vertebrae, the lower ribs and the mastoid process.",
+      "facts_in_text": [
+       "f.longissimus.insertion"
+      ]
+     },
+     {
+      "vi": "Một bên co: nghiêng cột sống (và đầu) sang cùng bên; hai bên co: duỗi cột sống.",
+      "en": "One side: bends the vertebral column (and head) to the same side; both sides: extend it.",
+      "facts_in_text": [
+       "f.longissimus.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống.",
+      "en": "Posterior rami of the spinal nerves.",
+      "facts_in_text": [
+       "f.longissimus.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.spinalis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ gai",
+    "vi_alt": [],
+    "en": "spinalis",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm gai các đốt sống ngực dưới và thắt lưng trên.",
+      "en": "Origin: spinous processes of the lower thoracic and upper lumbar vertebrae.",
+      "facts_in_text": [
+       "f.spinalis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mỏm gai các đốt sống ngực trên và các đốt sống cổ.",
+      "en": "Insertion: spinous processes of the upper thoracic and the cervical vertebrae.",
+      "facts_in_text": [
+       "f.spinalis.insertion"
+      ]
+     },
+     {
+      "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
+      "en": "One side: bends the vertebral column to the same side; both sides: extend it.",
+      "facts_in_text": [
+       "f.spinalis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống.",
+      "en": "Posterior rami of the spinal nerves.",
+      "facts_in_text": [
+       "f.spinalis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.semispinalis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ bán gai",
+    "vi_alt": [],
+    "en": "semispinalis",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm ngang các đốt sống ngực.",
+      "en": "Origin: transverse processes of the thoracic vertebrae.",
+      "facts_in_text": [
+       "f.semispinalis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mỏm gai các đốt sống ngực trên và cổ, cao hơn nguyên ủy 4 đến 6 đốt.",
+      "en": "Insertion: spinous processes of the upper thoracic and cervical vertebrae, 4 to 6 levels above the origin.",
+      "facts_in_text": [
+       "f.semispinalis.insertion"
+      ]
+     },
+     {
+      "vi": "Duỗi cột sống; một bên co thì xoay sang bên đối diện.",
+      "en": "Extends the vertebral column; one side turns it to the opposite side.",
+      "facts_in_text": [
+       "f.semispinalis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống.",
+      "en": "Posterior rami of the spinal nerves.",
+      "facts_in_text": [
+       "f.semispinalis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.multifidus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ nhiều chân",
+    "vi_alt": [
+     "cơ đa chia"
+    ],
+    "en": "multifidus",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và mỏm (ngang, núm vú, khớp) các đốt sống.",
+      "en": "Origin: sacrum, posterior superior iliac spine, erector spinae aponeurosis and the processes (transverse, mammillary, articular) of the vertebrae.",
+      "facts_in_text": [
+       "f.multifidus.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mỏm gai các đốt sống phía trên.",
+      "en": "Insertion: spinous processes of the vertebrae above.",
+      "facts_in_text": [
+       "f.multifidus.insertion"
+      ]
+     },
+     {
+      "vi": "Duỗi và nghiêng cột sống sang bên.",
+      "en": "Extends the vertebral column and bends it to the side.",
+      "facts_in_text": [
+       "f.multifidus.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống.",
+      "en": "Posterior rami of the spinal nerves.",
+      "facts_in_text": [
+       "f.multifidus.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.rotatores",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ xoay",
+    "vi_alt": [],
+    "en": "rotatores",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm ngang đốt sống.",
+      "en": "Origin: transverse process of a vertebra.",
+      "facts_in_text": [
+       "f.rotatores.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mảnh và mỏm gai đốt sống ở trên.",
+      "en": "Insertion: lamina and spinous process of the vertebra above.",
+      "facts_in_text": [
+       "f.rotatores.insertion"
+      ]
+     },
+     {
+      "vi": "Có nhiều thụ thể cảm giác bản thể: báo vị trí các đốt sống.",
+      "en": "Rich in proprioceptors: they sense the position of the vertebrae.",
+      "facts_in_text": [
+       "f.rotatores.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh sau các thần kinh sống.",
+      "en": "Posterior rami of the spinal nerves.",
+      "facts_in_text": [
+       "f.rotatores.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.interspinales",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ gian gai",
+    "vi_alt": [],
+    "en": "interspinales",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Đi giữa mỏm gai hai đốt sống kề nhau.",
+      "en": "Run between the spinous processes of neighbouring vertebrae.",
+      "facts_in_text": [
+       "f.interspinales.course"
+      ]
+     },
+     {
+      "vi": "Giữ vững cột sống.",
+      "en": "Stabilise the vertebral column.",
+      "facts_in_text": [
+       "f.interspinales.action"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "muscle.intertransversarii",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ gian ngang",
+    "vi_alt": [],
+    "en": "intertransversarii",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Đi giữa mỏm ngang hai đốt sống thắt lưng kề nhau.",
+      "en": "Run between the transverse processes of neighbouring lumbar vertebrae.",
+      "facts_in_text": [
+       "f.intertransversarii.course"
+      ]
+     },
+     {
+      "vi": "Giữ vững cột sống.",
+      "en": "Stabilise the vertebral column.",
+      "facts_in_text": [
+       "f.intertransversarii.action"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "muscle.levatores_costarum",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ nâng sườn",
+    "vi_alt": [],
+    "en": "levatores costarum",
+    "vi_draft": false
+   },
+   "home": "t_thorax",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm ngang đốt sống cổ VII đến đốt sống ngực XI.",
+      "en": "Origin: transverse processes of C7 to T11.",
+      "facts_in_text": [
+       "f.levatores_costarum.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: xương sườn ngay bên dưới.",
+      "en": "Insertion: the rib just below.",
+      "facts_in_text": [
+       "f.levatores_costarum.insertion"
+      ]
+     },
+     {
+      "vi": "Nâng các xương sườn.",
+      "en": "Elevate the ribs.",
+      "facts_in_text": [
+       "f.levatores_costarum.action"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "muscle.external_intercostals",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ gian sườn ngoài",
+    "vi_alt": [],
+    "en": "external intercostal muscles",
+    "vi_draft": false
+   },
+   "home": "t_thorax",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Đi từ bờ dưới một xương sườn tới bờ trên xương sườn ngay dưới.",
+      "en": "Run from the lower border of one rib to the upper border of the rib below.",
+      "facts_in_text": [
+       "f.external_intercostals.course"
+      ]
+     },
+     {
+      "vi": "Nâng các xương sườn khi hít vào.",
+      "en": "Elevate the ribs in breathing in.",
+      "facts_in_text": [
+       "f.external_intercostals.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn.",
+      "en": "Intercostal nerves.",
+      "facts_in_text": [
+       "f.external_intercostals.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.internal_intercostals",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ gian sườn trong",
+    "vi_alt": [],
+    "en": "internal intercostal muscles",
+    "vi_draft": false
+   },
+   "home": "t_thorax",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nối hai xương sườn kề nhau, dưới các cơ gian sườn ngoài.",
+      "en": "Join neighbouring ribs, deep to the external intercostals.",
+      "facts_in_text": [
+       "f.internal_intercostals.course"
+      ]
+     },
+     {
+      "vi": "Giữ vững các xương sườn khi thở bình thường.",
+      "en": "Hold the ribs steady in quiet breathing.",
+      "facts_in_text": [
+       "f.internal_intercostals.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn.",
+      "en": "Intercostal nerves.",
+      "facts_in_text": [
+       "f.internal_intercostals.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.innermost_intercostals",
+   "type": "muscle",
+   "names": {
+    "vi": "các cơ gian sườn trong cùng",
+    "vi_alt": [],
+    "en": "innermost intercostal muscles",
+    "vi_draft": true
+   },
+   "home": "t_thorax",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Đi từ xương sườn trên tới bờ trên xương sườn ngay dưới, ở lớp trong cùng.",
+      "en": "Run from one rib to the upper border of the rib below, in the deepest layer.",
+      "facts_in_text": [
+       "f.innermost_intercostals.course"
+      ]
+     },
+     {
+      "vi": "Hạ các xương sườn khi thở ra.",
+      "en": "Depress the ribs in breathing out.",
+      "facts_in_text": [
+       "f.innermost_intercostals.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn.",
+      "en": "Intercostal nerves.",
+      "facts_in_text": [
+       "f.innermost_intercostals.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.transversus_thoracis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ ngang ngực",
+    "vi_alt": [],
+    "en": "transversus thoracis",
+    "vi_draft": false
+   },
+   "home": "t_thorax",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mặt sau phần dưới xương ức và mỏm mũi kiếm.",
+      "en": "Origin: back of the lower sternum and the xiphoid process.",
+      "facts_in_text": [
+       "f.transversus_thoracis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: sụn sườn II đến VI.",
+      "en": "Insertion: costal cartilages 2 to 6.",
+      "facts_in_text": [
+       "f.transversus_thoracis.insertion"
+      ]
+     },
+     {
+      "vi": "Hạ các xương sườn.",
+      "en": "Depresses the ribs.",
+      "facts_in_text": [
+       "f.transversus_thoracis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn.",
+      "en": "Intercostal nerves.",
+      "facts_in_text": [
+       "f.transversus_thoracis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.diaphragm",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ hoành",
+    "vi_alt": [],
+    "en": "diaphragm",
+    "vi_draft": false
+   },
+   "home": "t_thorax",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (trụ phải tới L3, trụ trái tới L2).",
+      "en": "Origin: xiphoid process, inner surface of the lower six ribs and their cartilages, and the lumbar vertebral bodies (right crus to L3, left crus to L2).",
+      "facts_in_text": [
+       "f.diaphragm.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: trung tâm gân.",
+      "en": "Insertion: central tendon.",
+      "facts_in_text": [
+       "f.diaphragm.insertion"
+      ]
+     },
+     {
+      "vi": "Cơ hô hấp chính: co lại và hạ xuống khi hít vào.",
+      "en": "The main muscle of breathing: it contracts and flattens in breathing in.",
+      "facts_in_text": [
+       "f.diaphragm.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh hoành.",
+      "en": "Phrenic nerve.",
+      "facts_in_text": [
+       "f.diaphragm.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.rectus_abdominis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ thẳng bụng",
+    "vi_alt": [
+     "cơ thẳng to"
+    ],
+    "en": "rectus abdominis",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mào mu và khớp mu.",
+      "en": "Origin: pubic crest and pubic symphysis.",
+      "facts_in_text": [
+       "f.rectus_abdominis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: mỏm mũi kiếm và sụn sườn V đến VII.",
+      "en": "Insertion: xiphoid process and costal cartilages 5 to 7.",
+      "facts_in_text": [
+       "f.rectus_abdominis.insertion"
+      ]
+     },
+     {
+      "vi": "Gập thân (gập cột sống thắt lưng).",
+      "en": "Flexes the trunk (lumbar spine).",
+      "facts_in_text": [
+       "f.rectus_abdominis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.",
+      "en": "Intercostal nerves 7 to 11 and the subcostal nerve.",
+      "facts_in_text": [
+       "f.rectus_abdominis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.pyramidalis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ tháp",
+    "vi_alt": [],
+    "en": "pyramidalis",
+    "vi_draft": true
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mào mu, trước cơ thẳng bụng.",
+      "en": "Origin: pubic crest, in front of rectus abdominis.",
+      "facts_in_text": [
+       "f.pyramidalis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: đường trắng.",
+      "en": "Insertion: linea alba.",
+      "facts_in_text": [
+       "f.pyramidalis.insertion"
+      ]
+     },
+     {
+      "vi": "Làm căng đường trắng.",
+      "en": "Tenses the linea alba.",
+      "facts_in_text": [
+       "f.pyramidalis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh dưới sườn.",
+      "en": "Subcostal nerve.",
+      "facts_in_text": [
+       "f.pyramidalis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.external_oblique",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ chéo bụng ngoài",
+    "vi_alt": [],
+    "en": "external oblique",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mặt ngoài 8 xương sườn dưới.",
+      "en": "Origin: outer surfaces of the lower eight ribs.",
+      "facts_in_text": [
+       "f.external_oblique.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: đường trắng, mào mu và củ mu, gai chậu trước trên và mào chậu.",
+      "en": "Insertion: linea alba, pubic crest and tubercle, anterior superior iliac spine and iliac crest.",
+      "facts_in_text": [
+       "f.external_oblique.insertion"
+      ]
+     },
+     {
+      "vi": "Gập thân.",
+      "en": "Flexes the trunk.",
+      "facts_in_text": [
+       "f.external_oblique.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.",
+      "en": "Intercostal nerves 7 to 11 and the subcostal nerve.",
+      "facts_in_text": [
+       "f.external_oblique.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.inguinal_ligament",
+   "type": "muscle",
+   "names": {
+    "vi": "dây chằng bẹn",
+    "vi_alt": [],
+    "en": "inguinal ligament",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Đi từ gai chậu trước trên tới củ mu; do bờ dưới cân cơ chéo bụng ngoài tạo nên.",
+      "en": "Runs from the anterior superior iliac spine to the pubic tubercle; formed by the lower edge of the external oblique aponeurosis.",
+      "facts_in_text": [
+       "f.inguinal_ligament.course"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "muscle.internal_oblique",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ chéo bụng trong",
+    "vi_alt": [],
+    "en": "internal oblique",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mạc ngực thắt lưng, mào chậu và dây chằng bẹn.",
+      "en": "Origin: thoracolumbar fascia, iliac crest and inguinal ligament.",
+      "facts_in_text": [
+       "f.internal_oblique.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: các xương sườn dưới, đường trắng, mào mu và đường lược xương mu.",
+      "en": "Insertion: the lowest ribs, linea alba, pubic crest and pecten pubis.",
+      "facts_in_text": [
+       "f.internal_oblique.insertion"
+      ]
+     },
+     {
+      "vi": "Nghiêng thân sang bên.",
+      "en": "Bends the trunk to the side.",
+      "facts_in_text": [
+       "f.internal_oblique.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.",
+      "en": "Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves.",
+      "facts_in_text": [
+       "f.internal_oblique.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.transversus_abdominis",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ ngang bụng",
+    "vi_alt": [],
+    "en": "transversus abdominis",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: sụn 6 xương sườn dưới, mạc ngực thắt lưng, mào chậu và dây chằng bẹn.",
+      "en": "Origin: cartilages of the lower six ribs, thoracolumbar fascia, iliac crest and inguinal ligament.",
+      "facts_in_text": [
+       "f.transversus_abdominis.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: đường trắng, mào mu và đường lược xương mu.",
+      "en": "Insertion: linea alba, pubic crest and pecten pubis.",
+      "facts_in_text": [
+       "f.transversus_abdominis.insertion"
+      ]
+     },
+     {
+      "vi": "Ép các tạng trong ổ bụng.",
+      "en": "Compresses the abdominal contents.",
+      "facts_in_text": [
+       "f.transversus_abdominis.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.",
+      "en": "Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves.",
+      "facts_in_text": [
+       "f.transversus_abdominis.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.linea_alba",
+   "type": "muscle",
+   "names": {
+    "vi": "đường trắng",
+    "vi_alt": [],
+    "en": "linea alba",
+    "vi_draft": true
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Dải xơ ở đường giữa thành bụng, từ mỏm mũi kiếm tới khớp mu; do cân của ba cơ bụng rộng hai bên đan vào nhau.",
+      "en": "Fibrous band in the midline of the abdominal wall, from the xiphoid process to the pubic symphysis, where the aponeuroses of the three flat abdominal muscles meet.",
+      "facts_in_text": [
+       "f.linea_alba.course"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "muscle.quadratus_lumborum",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ vuông thắt lưng",
+    "vi_alt": [],
+    "en": "quadratus lumborum",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: phần sau mào chậu.",
+      "en": "Origin: back part of the iliac crest.",
+      "facts_in_text": [
+       "f.quadratus_lumborum.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: bờ dưới xương sườn XII và mỏm ngang các đốt sống thắt lưng.",
+      "en": "Insertion: lower border of rib 12 and the transverse processes of the lumbar vertebrae.",
+      "facts_in_text": [
+       "f.quadratus_lumborum.insertion"
+      ]
+     },
+     {
+      "vi": "Nghiêng cột sống sang bên.",
+      "en": "Bends the vertebral column to the side.",
+      "facts_in_text": [
+       "f.quadratus_lumborum.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh dưới sườn và nhánh trước các thần kinh thắt lưng trên.",
+      "en": "Subcostal nerve and anterior rami of the upper lumbar nerves.",
+      "facts_in_text": [
+       "f.quadratus_lumborum.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.levator_ani",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ nâng hậu môn",
+    "vi_alt": [],
+    "en": "levator ani",
+    "vi_draft": false
+   },
+   "home": "t_pelvic_floor",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: mặt sau thân xương mu, cung gân cơ nâng hậu môn (trên mạc cơ bịt trong) và gai ngồi.",
+      "en": "Origin: back of the body of the pubis, the tendinous arch of levator ani (on the obturator fascia) and the ischial spine.",
+      "facts_in_text": [
+       "f.levator_ani.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: xương cụt, thể đáy chậu, dây chằng hậu môn cụt và cơ bên đối diện ở đường giữa.",
+      "en": "Insertion: coccyx, perineal body, anococcygeal ligament and the opposite muscle in the midline.",
+      "facts_in_text": [
+       "f.levator_ani.insertion"
+      ]
+     },
+     {
+      "vi": "Nâng đỡ các tạng trong chậu hông.",
+      "en": "Supports the pelvic organs.",
+      "facts_in_text": [
+       "f.levator_ani.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh cơ nâng hậu môn (S4) và nhánh của thần kinh thẹn.",
+      "en": "Nerve to levator ani (S4) and branches of the pudendal nerve.",
+      "facts_in_text": [
+       "f.levator_ani.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.coccygeus",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ cụt",
+    "vi_alt": [
+     "cơ ngồi cụt"
+    ],
+    "en": "coccygeus",
+    "vi_draft": false
+   },
+   "home": "t_pelvic_floor",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Nguyên ủy: gai ngồi.",
+      "en": "Origin: ischial spine.",
+      "facts_in_text": [
+       "f.coccygeus.origin"
+      ]
+     },
+     {
+      "vi": "Bám tận: đầu dưới xương cùng và bờ xương cụt.",
+      "en": "Insertion: lower end of the sacrum and the edge of the coccyx.",
+      "facts_in_text": [
+       "f.coccygeus.insertion"
+      ]
+     },
+     {
+      "vi": "Kéo xương cụt ra trước.",
+      "en": "Pulls the coccyx forward.",
+      "facts_in_text": [
+       "f.coccygeus.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Nhánh trước các thần kinh cùng IV và V.",
+      "en": "Anterior rami of S4 and S5.",
+      "facts_in_text": [
+       "f.coccygeus.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "muscle.external_anal_sphincter",
+   "type": "muscle",
+   "names": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "vi_alt": [],
+    "en": "external anal sphincter",
+    "vi_draft": true
+   },
+   "home": "t_pelvic_floor",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Vòng cơ quanh ống hậu môn, từ dây chằng hậu môn cụt (bám vào đỉnh xương cụt) ra trước tới thể đáy chậu.",
+      "en": "A ring of muscle around the anal canal, from the anococcygeal ligament (attached to the tip of the coccyx) forward to the perineal body.",
+      "facts_in_text": [
+       "f.external_anal_sphincter.course"
+      ]
+     },
+     {
+      "vi": "Đóng ống hậu môn; luôn co nhẹ khi nghỉ.",
+      "en": "Keeps the anal canal closed; it is slightly contracted at rest.",
+      "facts_in_text": [
+       "f.external_anal_sphincter.action"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thần kinh hậu môn dưới (nhánh của thần kinh thẹn).",
+      "en": "Inferior anal nerves (branches of the pudendal nerve).",
+      "facts_in_text": [
+       "f.external_anal_sphincter.nerve"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "m_back_superficial",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ lưng lớp nông",
+    "vi_alt": [],
+    "en": "Superficial back muscles",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_back_intermediate",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ lưng lớp giữa",
+    "vi_alt": [],
+    "en": "Intermediate back muscles",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_back_deep",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ lưng lớp sâu",
+    "vi_alt": [],
+    "en": "Deep (intrinsic) back muscles",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_splenius",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ gối",
+    "vi_alt": [],
+    "en": "Splenius muscles",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_erector_spinae",
+   "type": "group",
+   "names": {
+    "vi": "Cơ dựng sống",
+    "vi_alt": [],
+    "en": "Erector spinae",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_transversospinales",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ ngang gai",
+    "vi_alt": [],
+    "en": "Transversospinales",
+    "vi_draft": false
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_segmental",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ đốt sống",
+    "vi_alt": [],
+    "en": "Segmental muscles",
+    "vi_draft": true
+   },
+   "home": "t_back",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_thoracic_wall",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ thành ngực",
+    "vi_alt": [],
+    "en": "Muscles of the thoracic wall",
+    "vi_draft": false
+   },
+   "home": "t_thorax",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_abdominal_anterolateral",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ thành bụng trước bên",
+    "vi_alt": [],
+    "en": "Muscles of the anterolateral abdominal wall",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_abdominal_posterior",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ thành bụng sau",
+    "vi_alt": [],
+    "en": "Muscles of the posterior abdominal wall",
+    "vi_draft": false
+   },
+   "home": "t_abdomen",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_pelvic_diaphragm",
+   "type": "group",
+   "names": {
+    "vi": "Hoành chậu",
+    "vi_alt": [],
+    "en": "Pelvic diaphragm",
+    "vi_draft": false
+   },
+   "home": "t_pelvic_floor",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "m_anal_triangle",
+   "type": "group",
+   "names": {
+    "vi": "Các cơ vùng hậu môn",
+    "vi_alt": [],
+    "en": "Muscle of the anal triangle",
+    "vi_draft": false
+   },
+   "home": "t_pelvic_floor",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  }
+ ]
+}

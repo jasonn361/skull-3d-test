@@ -1669,6 +1669,26 @@
 "ta": "A02.4.08.005",
 "ta_en": "lunate"
 },
+"m_anal_triangle": {
+"la": "m. regionis analis",
+"ta": "A09.5.00.003",
+"ta_en": "muscle of anal triangle"
+},
+"m_erector_spinae": {
+"la": "musculus erector spinae",
+"ta": "A04.3.02.002",
+"ta_en": "erector spinae"
+},
+"m_pelvic_diaphragm": {
+"la": "diaphragma pelvis",
+"ta": "A04.5.04.001",
+"ta_en": "pelvic diaphragm"
+},
+"m_transversospinales": {
+"la": "musculi transversospinales",
+"ta": "A04.3.02.201",
+"ta_en": "transversospinales"
+},
 "mandible": {
 "la": "mandibula",
 "ta": "A02.1.15.001",
@@ -2304,6 +2324,11 @@
 "ta": "A04.6.02.051",
 "ta_en": "extensor pollicis longus"
 },
+"muscle.external_anal_sphincter": {
+"la": "m. sphincter ani externus",
+"ta": "A04.5.04.012",
+"ta_en": "external anal sphincter"
+},
 "muscle.external_oblique": {
 "la": "m. obliquus externus abdominis",
 "ta": "A04.5.01.008",
@@ -2404,6 +2429,11 @@
 "ta": "A04.7.02.003",
 "ta_en": "iliacus"
 },
+"muscle.iliocostalis": {
+"la": "m. iliocostalis",
+"ta": "A04.3.02.005",
+"ta_en": "iliocostalis"
+},
 "muscle.iliopsoas": {
 "la": "m. iliopsoas",
 "ta": "A04.7.02.002",
@@ -2419,10 +2449,25 @@
 "ta": "A04.6.02.008",
 "ta_en": "infraspinatus"
 },
+"muscle.inguinal_ligament": {
+"la": "lig. inguinale",
+"ta": "A04.5.01.009",
+"ta_en": "inguinal ligament"
+},
 "muscle.internal_oblique": {
 "la": "m. obliquus internus abdominis",
 "ta": "A04.5.01.017",
 "ta_en": "internal oblique"
+},
+"muscle.interspinales": {
+"la": "musculi interspinales",
+"ta": "A04.3.02.301",
+"ta_en": "interspinales"
+},
+"muscle.intertransversarii": {
+"la": "musculi intertransversarii",
+"ta": "A04.3.02.401",
+"ta_en": "intertransversarii"
 },
 "muscle.lateral_pterygoid": {
 "la": "m. pterygoideus lateralis",
@@ -2443,6 +2488,21 @@
 "la": "m. levator scapulae",
 "ta": "A04.3.01.009",
 "ta_en": "levator scapulae"
+},
+"muscle.levatores_costarum": {
+"la": "mm. levatores costarum",
+"ta": "A04.4.01.009",
+"ta_en": "levatores costarum"
+},
+"muscle.linea_alba": {
+"la": "linea alba",
+"ta": "A04.5.01.022",
+"ta_en": "linea alba"
+},
+"muscle.longissimus": {
+"la": "m. longissimus",
+"ta": "A04.3.02.010",
+"ta_en": "longissimus"
 },
 "muscle.longus_colli": {
 "la": "m. longus colli",
@@ -2539,6 +2599,11 @@
 "ta": "A04.7.02.004",
 "ta_en": "psoas major"
 },
+"muscle.pyramidalis": {
+"la": "m. pyramidalis",
+"ta": "A04.5.01.007",
+"ta_en": "pyramidalis"
+},
 "muscle.quadratus_femoris": {
 "la": "m. quadratus femoris",
 "ta": "A04.7.02.015",
@@ -2584,6 +2649,16 @@
 "ta": "A04.3.01.007",
 "ta_en": "rhomboid major"
 },
+"muscle.rhomboid_minor": {
+"la": "m. rhomboideus minor",
+"ta": "A04.3.01.008",
+"ta_en": "rhomboid minor"
+},
+"muscle.rotatores": {
+"la": "mm. rotatores",
+"ta": "A04.3.02.210",
+"ta_en": "rotatores"
+},
 "muscle.sartorius": {
 "la": "m. sartorius",
 "ta": "A04.7.02.016",
@@ -2599,6 +2674,11 @@
 "ta": "A04.7.02.036",
 "ta_en": "semimembranosus"
 },
+"muscle.semispinalis": {
+"la": "m. semispinalis",
+"ta": "A04.3.02.206",
+"ta_en": "semispinalis"
+},
 "muscle.semitendinosus": {
 "la": "m. semitendinosus",
 "ta": "A04.7.02.035",
@@ -2609,6 +2689,16 @@
 "ta": "A04.4.01.008",
 "ta_en": "serratus anterior"
 },
+"muscle.serratus_posterior_inferior": {
+"la": "m. serratus posterior inferior",
+"ta": "A04.3.01.010",
+"ta_en": "serratus posterior inferior"
+},
+"muscle.serratus_posterior_superior": {
+"la": "m. serratus posterior superior",
+"ta": "A04.3.01.011",
+"ta_en": "serratus posterior superior"
+},
 "muscle.short_head_of_biceps_femoris": {
 "la": "caput breve",
 "ta": "A04.7.02.034",
@@ -2618,6 +2708,21 @@
 "la": "m. soleus",
 "ta": "A04.7.02.047",
 "ta_en": "soleus"
+},
+"muscle.spinalis": {
+"la": "m. spinalis",
+"ta": "A04.3.02.015",
+"ta_en": "spinalis"
+},
+"muscle.splenius_capitis": {
+"la": "m. splenius capitis",
+"ta": "A04.3.02.103",
+"ta_en": "splenius capitis"
+},
+"muscle.splenius_cervicis": {
+"la": "m. splenius cervicis",
+"ta": "A04.3.02.104",
+"ta_en": "splenius cervicis"
 },
 "muscle.sternocleidomastoid": {
 "la": "m. sternocleidomastoideus",

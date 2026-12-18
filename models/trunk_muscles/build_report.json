@@ -1,0 +1,2258 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/trunk_muscles/muscles_low.glb",
+   "triangles": 20994,
+   "vertices": 10355,
+   "bytes": 833464,
+   "bbox": {
+    "min": [
+     -0.18377,
+     0.800135,
+     -0.13236
+    ],
+    "max": [
+     0.18377,
+     1.573791,
+     0.125506
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/trunk_muscles/muscles_medium.glb",
+   "triangles": 51942,
+   "vertices": 25829,
+   "bytes": 1948120,
+   "bbox": {
+    "min": [
+     -0.184099,
+     0.800059,
+     -0.129993
+    ],
+    "max": [
+     0.184099,
+     1.573936,
+     0.125231
+    ]
+   }
+  },
+  "full": {
+   "file": "models/trunk_muscles/muscles_full.glb",
+   "triangles": 109938,
+   "vertices": 54827,
+   "bytes": 4036352,
+   "bbox": {
+    "min": [
+     -0.184747,
+     0.800194,
+     -0.130075
+    ],
+    "max": [
+     0.184747,
+     1.574387,
+     0.125396
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "muscle.trapezius_r",
+   "source_objects": [
+    "Descending part of trapezius muscle.r",
+    "Transverse part of trapezius muscle.r",
+    "Ascending part of trapezius muscle.r"
+   ],
+   "triangles": {
+    "low": 376,
+    "medium": 1198,
+    "full": 2730
+   },
+   "vertices": {
+    "low": 182,
+    "medium": 593,
+    "full": 1359
+   },
+   "bbox": {
+    "min": [
+     -0.167036,
+     1.119898,
+     -0.130075
+    ],
+    "max": [
+     0.004769,
+     1.574387,
+     0.000436
+    ]
+   },
+   "center": [
+    -0.081133,
+    1.347142,
+    -0.064819
+   ]
+  },
+  {
+   "id": "muscle.latissimus_dorsi_r",
+   "source_objects": [
+    "Latissimus dorsi muscle.r"
+   ],
+   "triangles": {
+    "low": 478,
+    "medium": 1524,
+    "full": 3470
+   },
+   "vertices": {
+    "low": 245,
+    "medium": 768,
+    "full": 1741
+   },
+   "bbox": {
+    "min": [
+     -0.184747,
+     0.931327,
+     -0.120009
+    ],
+    "max": [
+     0.002163,
+     1.34191,
+     -0.018302
+    ]
+   },
+   "center": [
+    -0.091292,
+    1.136619,
+    -0.069156
+   ]
+  },
+  {
+   "id": "muscle.rhomboid_major_r",
+   "source_objects": [
+    "Rhomboid major muscle.r"
+   ],
+   "triangles": {
+    "low": 118,
+    "medium": 378,
+    "full": 864
+   },
+   "vertices": {
+    "low": 61,
+    "medium": 191,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     -0.087292,
+     1.25953,
+     -0.113338
+    ],
+    "max": [
+     0.0011,
+     1.438999,
+     -0.08266
+    ]
+   },
+   "center": [
+    -0.043096,
+    1.349265,
+    -0.097999
+   ]
+  },
+  {
+   "id": "muscle.rhomboid_minor_r",
+   "source_objects": [
+    "Rhomboid minor muscle.r"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 186,
+    "full": 422
+   },
+   "vertices": {
+    "low": 50,
+    "medium": 93,
+    "full": 211
+   },
+   "bbox": {
+    "min": [
+     -0.064233,
+     1.359657,
+     -0.102221
+    ],
+    "max": [
+     0.001005,
+     1.460572,
+     -0.067796
+    ]
+   },
+   "center": [
+    -0.031614,
+    1.410114,
+    -0.085008
+   ]
+  },
+  {
+   "id": "muscle.levator_scapulae_r",
+   "source_objects": [
+    "Levator scapulae.r"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 282,
+    "full": 644
+   },
+   "vertices": {
+    "low": 52,
+    "medium": 143,
+    "full": 324
+   },
+   "bbox": {
+    "min": [
+     -0.086731,
+     1.386532,
+     -0.095414
+    ],
+    "max": [
+     -0.025392,
+     1.539241,
+     -0.00957
+    ]
+   },
+   "center": [
+    -0.056062,
+    1.462886,
+    -0.052492
+   ]
+  },
+  {
+   "id": "muscle.serratus_posterior_superior_r",
+   "source_objects": [
+    "Serratus posterior superior muscle.r"
+   ],
+   "triangles": {
+    "low": 130,
+    "medium": 414,
+    "full": 942
+   },
+   "vertices": {
+    "low": 65,
+    "medium": 207,
+    "full": 471
+   },
+   "bbox": {
+    "min": [
+     -0.103882,
+     1.338867,
+     -0.093694
+    ],
+    "max": [
+     0.001357,
+     1.463926,
+     -0.027311
+    ]
+   },
+   "center": [
+    -0.051262,
+    1.401396,
+    -0.060503
+   ]
+  },
+  {
+   "id": "muscle.serratus_posterior_inferior_r",
+   "source_objects": [
+    "Serratus posterior inferior muscle.r"
+   ],
+   "triangles": {
+    "low": 172,
+    "medium": 548,
+    "full": 1248
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 266,
+    "full": 616
+   },
+   "bbox": {
+    "min": [
+     -0.11107,
+     1.021405,
+     -0.094745
+    ],
+    "max": [
+     0.002027,
+     1.2004,
+     -0.057948
+    ]
+   },
+   "center": [
+    -0.054522,
+    1.110903,
+    -0.076346
+   ]
+  },
+  {
+   "id": "muscle.splenius_capitis_r",
+   "source_objects": [
+    "Splenius capitis muscle.r"
+   ],
+   "triangles": {
+    "low": 122,
+    "medium": 390,
+    "full": 888
+   },
+   "vertices": {
+    "low": 59,
+    "medium": 193,
+    "full": 442
+   },
+   "bbox": {
+    "min": [
+     -0.0604,
+     1.357656,
+     -0.103112
+    ],
+    "max": [
+     0.000775,
+     1.573114,
+     -0.018931
+    ]
+   },
+   "center": [
+    -0.029813,
+    1.465385,
+    -0.061022
+   ]
+  },
+  {
+   "id": "muscle.splenius_cervicis_r",
+   "source_objects": [
+    "Splenius colli muscle.r"
+   ],
+   "triangles": {
+    "low": 134,
+    "medium": 354,
+    "full": 808
+   },
+   "vertices": {
+    "low": 67,
+    "medium": 177,
+    "full": 404
+   },
+   "bbox": {
+    "min": [
+     -0.042586,
+     1.285466,
+     -0.104328
+    ],
+    "max": [
+     0.000891,
+     1.542732,
+     -0.012223
+    ]
+   },
+   "center": [
+    -0.020847,
+    1.414099,
+    -0.058275
+   ]
+  },
+  {
+   "id": "muscle.iliocostalis_r",
+   "source_objects": [
+    "Iliocostalis lumborum muscle.r",
+    "Iliocostalis thoracis muscle.r",
+    "Iliocostalis colli muscle.r"
+   ],
+   "triangles": {
+    "low": 256,
+    "medium": 816,
+    "full": 1856
+   },
+   "vertices": {
+    "low": 132,
+    "medium": 412,
+    "full": 932
+   },
+   "bbox": {
+    "min": [
+     -0.104051,
+     0.883328,
+     -0.102784
+    ],
+    "max": [
+     -0.010728,
+     1.491719,
+     -0.010342
+    ]
+   },
+   "center": [
+    -0.057389,
+    1.187524,
+    -0.056563
+   ]
+  },
+  {
+   "id": "muscle.longissimus_r",
+   "source_objects": [
+    "Longissimus thoracis muscle.r",
+    "Longissimus colli muscle.r",
+    "Longissimus capitis muscle.r"
+   ],
+   "triangles": {
+    "low": 266,
+    "medium": 852,
+    "full": 1940
+   },
+   "vertices": {
+    "low": 125,
+    "medium": 418,
+    "full": 962
+   },
+   "bbox": {
+    "min": [
+     -0.069015,
+     0.902273,
+     -0.101385
+    ],
+    "max": [
+     0.001435,
+     1.570137,
+     -0.01142
+    ]
+   },
+   "center": [
+    -0.03379,
+    1.236205,
+    -0.056403
+   ]
+  },
+  {
+   "id": "muscle.spinalis_r",
+   "source_objects": [
+    "Spinalis thoracis muscle.r",
+    "Spinalis colli muscle.r",
+    "Spinalis capitis muscle.r"
+   ],
+   "triangles": {
+    "low": 204,
+    "medium": 446,
+    "full": 1016
+   },
+   "vertices": {
+    "low": 99,
+    "medium": 220,
+    "full": 505
+   },
+   "bbox": {
+    "min": [
+     -0.043981,
+     1.034007,
+     -0.102958
+    ],
+    "max": [
+     0.000881,
+     1.572771,
+     -0.024957
+    ]
+   },
+   "center": [
+    -0.02155,
+    1.303389,
+    -0.063958
+   ]
+  },
+  {
+   "id": "muscle.semispinalis_r",
+   "source_objects": [
+    "Semispinalis thoracis muscle.r",
+    "Semispinalis colli muscle.r"
+   ],
+   "triangles": {
+    "low": 170,
+    "medium": 486,
+    "full": 1110
+   },
+   "vertices": {
+    "low": 74,
+    "medium": 232,
+    "full": 544
+   },
+   "bbox": {
+    "min": [
+     -0.034136,
+     1.149633,
+     -0.099035
+    ],
+    "max": [
+     0.001214,
+     1.502977,
+     -0.031345
+    ]
+   },
+   "center": [
+    -0.016461,
+    1.326305,
+    -0.06519
+   ]
+  },
+  {
+   "id": "muscle.multifidus_r",
+   "source_objects": [
+    "Multifidus lumborum muscle.r",
+    "Multifidus thoracis muscle.r",
+    "Multifidus colli muscle.r"
+   ],
+   "triangles": {
+    "low": 940,
+    "medium": 1692,
+    "full": 2820
+   },
+   "vertices": {
+    "low": 510,
+    "medium": 886,
+    "full": 1450
+   },
+   "bbox": {
+    "min": [
+     -0.046144,
+     0.992768,
+     -0.094239
+    ],
+    "max": [
+     -0.002184,
+     1.538678,
+     -0.023984
+    ]
+   },
+   "center": [
+    -0.024164,
+    1.265723,
+    -0.059112
+   ]
+  },
+  {
+   "id": "muscle.rotatores_r",
+   "source_objects": [
+    "Rotatores.r"
+   ],
+   "triangles": {
+    "low": 198,
+    "medium": 630,
+    "full": 1436
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 310,
+    "full": 713
+   },
+   "bbox": {
+    "min": [
+     -0.038577,
+     0.885102,
+     -0.095125
+    ],
+    "max": [
+     -0.000473,
+     1.520018,
+     -0.029219
+    ]
+   },
+   "center": [
+    -0.019525,
+    1.20256,
+    -0.062172
+   ]
+  },
+  {
+   "id": "muscle.interspinales_r",
+   "source_objects": [
+    "Interspinales lumborum muscles.r",
+    "Interspinales thoracis muscles.r",
+    "Interspinales colli muscles.r"
+   ],
+   "triangles": {
+    "low": 554,
+    "medium": 998,
+    "full": 1204
+   },
+   "vertices": {
+    "low": 303,
+    "medium": 525,
+    "full": 628
+   },
+   "bbox": {
+    "min": [
+     -0.007549,
+     0.987257,
+     -0.098668
+    ],
+    "max": [
+     0.001193,
+     1.538656,
+     -0.042802
+    ]
+   },
+   "center": [
+    -0.003178,
+    1.262956,
+    -0.070735
+   ]
+  },
+  {
+   "id": "muscle.intertransversarii_r",
+   "source_objects": [
+    "Ventral parts of lateral intertransversarii lumborum muscles.r",
+    "Dorsal parts of lateral intertransversarii lumborum muscles.r"
+   ],
+   "triangles": {
+    "low": 380,
+    "medium": 684,
+    "full": 1140
+   },
+   "vertices": {
+    "low": 200,
+    "medium": 352,
+    "full": 580
+   },
+   "bbox": {
+    "min": [
+     -0.048638,
+     0.992392,
+     -0.056625
+    ],
+    "max": [
+     -0.012962,
+     1.146637,
+     -0.016972
+    ]
+   },
+   "center": [
+    -0.0308,
+    1.069514,
+    -0.036798
+   ]
+  },
+  {
+   "id": "muscle.levatores_costarum_r",
+   "source_objects": [
+    "Levatores breves costarum.r",
+    "Levatores longi costarum.r"
+   ],
+   "triangles": {
+    "low": 1010,
+    "medium": 1818,
+    "full": 3030
+   },
+   "vertices": {
+    "low": 548,
+    "medium": 952,
+    "full": 1558
+   },
+   "bbox": {
+    "min": [
+     -0.076967,
+     1.125066,
+     -0.097846
+    ],
+    "max": [
+     -0.023475,
+     1.454787,
+     -0.024631
+    ]
+   },
+   "center": [
+    -0.050221,
+    1.289926,
+    -0.061239
+   ]
+  },
+  {
+   "id": "muscle.external_intercostals_r",
+   "source_objects": [
+    "External intercostal muscles.r"
+   ],
+   "triangles": {
+    "low": 586,
+    "medium": 1308,
+    "full": 2980
+   },
+   "vertices": {
+    "low": 251,
+    "medium": 612,
+    "full": 1448
+   },
+   "bbox": {
+    "min": [
+     -0.140834,
+     1.070476,
+     -0.096945
+    ],
+    "max": [
+     -0.030281,
+     1.441147,
+     0.096611
+    ]
+   },
+   "center": [
+    -0.085558,
+    1.255812,
+    -0.000167
+   ]
+  },
+  {
+   "id": "muscle.internal_intercostals_r",
+   "source_objects": [
+    "Internal intercostal muscles.r"
+   ],
+   "triangles": {
+    "low": 718,
+    "medium": 1202,
+    "full": 2736
+   },
+   "vertices": {
+    "low": 316,
+    "medium": 558,
+    "full": 1325
+   },
+   "bbox": {
+    "min": [
+     -0.138552,
+     1.078193,
+     -0.093129
+    ],
+    "max": [
+     -0.013463,
+     1.406824,
+     0.112307
+    ]
+   },
+   "center": [
+    -0.076008,
+    1.242508,
+    0.009589
+   ]
+  },
+  {
+   "id": "muscle.innermost_intercostals_r",
+   "source_objects": [
+    "Innermost intercostal muscles.r"
+   ],
+   "triangles": {
+    "low": 514,
+    "medium": 1154,
+    "full": 2628
+   },
+   "vertices": {
+    "low": 221,
+    "medium": 541,
+    "full": 1278
+   },
+   "bbox": {
+    "min": [
+     -0.13493,
+     1.084057,
+     -0.090431
+    ],
+    "max": [
+     -0.043131,
+     1.408324,
+     0.096331
+    ]
+   },
+   "center": [
+    -0.089031,
+    1.246191,
+    0.00295
+   ]
+  },
+  {
+   "id": "muscle.transversus_thoracis_r",
+   "source_objects": [
+    "Transversus thoracis muscle.r"
+   ],
+   "triangles": {
+    "low": 122,
+    "medium": 326,
+    "full": 744
+   },
+   "vertices": {
+    "low": 46,
+    "medium": 148,
+    "full": 357
+   },
+   "bbox": {
+    "min": [
+     -0.08844,
+     1.208231,
+     0.054443
+    ],
+    "max": [
+     -0.002798,
+     1.356957,
+     0.105084
+    ]
+   },
+   "center": [
+    -0.045619,
+    1.282594,
+    0.079763
+   ]
+  },
+  {
+   "id": "muscle.rectus_abdominis_r",
+   "source_objects": [
+    "Rectus abdominis muscle.r"
+   ],
+   "triangles": {
+    "low": 282,
+    "medium": 900,
+    "full": 2048
+   },
+   "vertices": {
+    "low": 143,
+    "medium": 452,
+    "full": 1026
+   },
+   "bbox": {
+    "min": [
+     -0.082035,
+     0.850301,
+     0.045004
+    ],
+    "max": [
+     -0.003109,
+     1.258391,
+     0.119586
+    ]
+   },
+   "center": [
+    -0.042572,
+    1.054346,
+    0.082295
+   ]
+  },
+  {
+   "id": "muscle.pyramidalis_r",
+   "source_objects": [
+    "Pyramidalis muscle.r"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 352
+   },
+   "vertices": {
+    "low": 48,
+    "medium": 88,
+    "full": 174
+   },
+   "bbox": {
+    "min": [
+     -0.031031,
+     0.850319,
+     0.047799
+    ],
+    "max": [
+     -0.003186,
+     0.921982,
+     0.074766
+    ]
+   },
+   "center": [
+    -0.017109,
+    0.88615,
+    0.061283
+   ]
+  },
+  {
+   "id": "muscle.external_oblique_r",
+   "source_objects": [
+    "External abdominal oblique muscle.r"
+   ],
+   "triangles": {
+    "low": 500,
+    "medium": 1596,
+    "full": 3634
+   },
+   "vertices": {
+    "low": 250,
+    "medium": 798,
+    "full": 1817
+   },
+   "bbox": {
+    "min": [
+     -0.140861,
+     0.862045,
+     -0.055079
+    ],
+    "max": [
+     -0.004902,
+     1.279727,
+     0.125396
+    ]
+   },
+   "center": [
+    -0.072882,
+    1.070886,
+    0.035159
+   ]
+  },
+  {
+   "id": "muscle.inguinal_ligament_r",
+   "source_objects": [
+    "Inguinal ligament.r"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 362
+   },
+   "vertices": {
+    "low": 52,
+    "medium": 92,
+    "full": 183
+   },
+   "bbox": {
+    "min": [
+     -0.123825,
+     0.839713,
+     0.047639
+    ],
+    "max": [
+     -0.019357,
+     0.952726,
+     0.056852
+    ]
+   },
+   "center": [
+    -0.071591,
+    0.896219,
+    0.052246
+   ]
+  },
+  {
+   "id": "muscle.internal_oblique_r",
+   "source_objects": [
+    "Internal abdominal oblique muscle.r"
+   ],
+   "triangles": {
+    "low": 442,
+    "medium": 1410,
+    "full": 3208
+   },
+   "vertices": {
+    "low": 196,
+    "medium": 680,
+    "full": 1579
+   },
+   "bbox": {
+    "min": [
+     -0.126891,
+     0.849945,
+     -0.053202
+    ],
+    "max": [
+     -0.002901,
+     1.24124,
+     0.121855
+    ]
+   },
+   "center": [
+    -0.064896,
+    1.045593,
+    0.034327
+   ]
+  },
+  {
+   "id": "muscle.transversus_abdominis_r",
+   "source_objects": [
+    "Transversus abdominis muscle.r"
+   ],
+   "triangles": {
+    "low": 484,
+    "medium": 1546,
+    "full": 3518
+   },
+   "vertices": {
+    "low": 242,
+    "medium": 773,
+    "full": 1759
+   },
+   "bbox": {
+    "min": [
+     -0.132863,
+     0.841395,
+     -0.063152
+    ],
+    "max": [
+     -0.003539,
+     1.262138,
+     0.103905
+    ]
+   },
+   "center": [
+    -0.068201,
+    1.051766,
+    0.020376
+   ]
+  },
+  {
+   "id": "muscle.quadratus_lumborum_r",
+   "source_objects": [
+    "Quadratus lumborum muscle.r"
+   ],
+   "triangles": {
+    "low": 136,
+    "medium": 436,
+    "full": 992
+   },
+   "vertices": {
+    "low": 68,
+    "medium": 218,
+    "full": 496
+   },
+   "bbox": {
+    "min": [
+     -0.069048,
+     0.940278,
+     -0.073897
+    ],
+    "max": [
+     -0.01749,
+     1.146501,
+     -0.028519
+    ]
+   },
+   "center": [
+    -0.043269,
+    1.043389,
+    -0.051208
+   ]
+  },
+  {
+   "id": "muscle.levator_ani_r",
+   "source_objects": [
+    "Pubococcygeus muscle.r",
+    "Pubo-analis muscle.r",
+    "Iliococcygeus muscle.r",
+    "Tendinous arch of levator ani.r"
+   ],
+   "triangles": {
+    "low": 204,
+    "medium": 440,
+    "full": 1000
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 212,
+    "full": 492
+   },
+   "bbox": {
+    "min": [
+     -0.046571,
+     0.809745,
+     -0.074957
+    ],
+    "max": [
+     0.000016,
+     0.868368,
+     0.020006
+    ]
+   },
+   "center": [
+    -0.023278,
+    0.839057,
+    -0.027475
+   ]
+  },
+  {
+   "id": "muscle.coccygeus_r",
+   "source_objects": [
+    "Coccygeus muscle.r"
+   ],
+   "triangles": {
+    "low": 134,
+    "medium": 242,
+    "full": 404
+   },
+   "vertices": {
+    "low": 71,
+    "medium": 125,
+    "full": 206
+   },
+   "bbox": {
+    "min": [
+     -0.046645,
+     0.836585,
+     -0.077443
+    ],
+    "max": [
+     -0.002592,
+     0.87761,
+     -0.048442
+    ]
+   },
+   "center": [
+    -0.024619,
+    0.857097,
+    -0.062943
+   ]
+  },
+  {
+   "id": "muscle.trapezius_l",
+   "source_objects": [
+    "Descending part of trapezius muscle.l",
+    "Transverse part of trapezius muscle.l",
+    "Ascending part of trapezius muscle.l"
+   ],
+   "triangles": {
+    "low": 376,
+    "medium": 1198,
+    "full": 2730
+   },
+   "vertices": {
+    "low": 182,
+    "medium": 593,
+    "full": 1359
+   },
+   "bbox": {
+    "min": [
+     -0.004769,
+     1.119898,
+     -0.130075
+    ],
+    "max": [
+     0.167036,
+     1.574387,
+     0.000436
+    ]
+   },
+   "center": [
+    0.081133,
+    1.347142,
+    -0.064819
+   ]
+  },
+  {
+   "id": "muscle.latissimus_dorsi_l",
+   "source_objects": [
+    "Latissimus dorsi muscle.l"
+   ],
+   "triangles": {
+    "low": 478,
+    "medium": 1524,
+    "full": 3470
+   },
+   "vertices": {
+    "low": 245,
+    "medium": 768,
+    "full": 1741
+   },
+   "bbox": {
+    "min": [
+     -0.002163,
+     0.931327,
+     -0.120009
+    ],
+    "max": [
+     0.184747,
+     1.34191,
+     -0.018302
+    ]
+   },
+   "center": [
+    0.091292,
+    1.136619,
+    -0.069156
+   ]
+  },
+  {
+   "id": "muscle.rhomboid_major_l",
+   "source_objects": [
+    "Rhomboid major muscle.l"
+   ],
+   "triangles": {
+    "low": 118,
+    "medium": 378,
+    "full": 864
+   },
+   "vertices": {
+    "low": 61,
+    "medium": 191,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     -0.0011,
+     1.25953,
+     -0.113338
+    ],
+    "max": [
+     0.087292,
+     1.438999,
+     -0.08266
+    ]
+   },
+   "center": [
+    0.043096,
+    1.349265,
+    -0.097999
+   ]
+  },
+  {
+   "id": "muscle.rhomboid_minor_l",
+   "source_objects": [
+    "Rhomboid minor muscle.l"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 186,
+    "full": 422
+   },
+   "vertices": {
+    "low": 50,
+    "medium": 93,
+    "full": 211
+   },
+   "bbox": {
+    "min": [
+     -0.001005,
+     1.359657,
+     -0.102221
+    ],
+    "max": [
+     0.064233,
+     1.460572,
+     -0.067796
+    ]
+   },
+   "center": [
+    0.031614,
+    1.410114,
+    -0.085008
+   ]
+  },
+  {
+   "id": "muscle.levator_scapulae_l",
+   "source_objects": [
+    "Levator scapulae.l"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 282,
+    "full": 644
+   },
+   "vertices": {
+    "low": 52,
+    "medium": 143,
+    "full": 324
+   },
+   "bbox": {
+    "min": [
+     0.025392,
+     1.386532,
+     -0.095414
+    ],
+    "max": [
+     0.086731,
+     1.539241,
+     -0.00957
+    ]
+   },
+   "center": [
+    0.056062,
+    1.462886,
+    -0.052492
+   ]
+  },
+  {
+   "id": "muscle.serratus_posterior_superior_l",
+   "source_objects": [
+    "Serratus posterior superior muscle.l"
+   ],
+   "triangles": {
+    "low": 130,
+    "medium": 414,
+    "full": 942
+   },
+   "vertices": {
+    "low": 65,
+    "medium": 207,
+    "full": 471
+   },
+   "bbox": {
+    "min": [
+     -0.001357,
+     1.338867,
+     -0.093694
+    ],
+    "max": [
+     0.103882,
+     1.463926,
+     -0.027311
+    ]
+   },
+   "center": [
+    0.051262,
+    1.401396,
+    -0.060503
+   ]
+  },
+  {
+   "id": "muscle.serratus_posterior_inferior_l",
+   "source_objects": [
+    "Serratus posterior inferior muscle.l"
+   ],
+   "triangles": {
+    "low": 172,
+    "medium": 548,
+    "full": 1248
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 266,
+    "full": 616
+   },
+   "bbox": {
+    "min": [
+     -0.002027,
+     1.021405,
+     -0.094745
+    ],
+    "max": [
+     0.11107,
+     1.2004,
+     -0.057948
+    ]
+   },
+   "center": [
+    0.054522,
+    1.110903,
+    -0.076346
+   ]
+  },
+  {
+   "id": "muscle.splenius_capitis_l",
+   "source_objects": [
+    "Splenius capitis muscle.l"
+   ],
+   "triangles": {
+    "low": 122,
+    "medium": 390,
+    "full": 888
+   },
+   "vertices": {
+    "low": 59,
+    "medium": 193,
+    "full": 442
+   },
+   "bbox": {
+    "min": [
+     -0.000775,
+     1.357656,
+     -0.103112
+    ],
+    "max": [
+     0.0604,
+     1.573114,
+     -0.018931
+    ]
+   },
+   "center": [
+    0.029813,
+    1.465385,
+    -0.061022
+   ]
+  },
+  {
+   "id": "muscle.splenius_cervicis_l",
+   "source_objects": [
+    "Splenius colli muscle.l"
+   ],
+   "triangles": {
+    "low": 134,
+    "medium": 354,
+    "full": 808
+   },
+   "vertices": {
+    "low": 67,
+    "medium": 177,
+    "full": 404
+   },
+   "bbox": {
+    "min": [
+     -0.000891,
+     1.285465,
+     -0.104328
+    ],
+    "max": [
+     0.042586,
+     1.542732,
+     -0.012223
+    ]
+   },
+   "center": [
+    0.020847,
+    1.414099,
+    -0.058275
+   ]
+  },
+  {
+   "id": "muscle.iliocostalis_l",
+   "source_objects": [
+    "Iliocostalis lumborum muscle.l",
+    "Iliocostalis thoracis muscle.l",
+    "Iliocostalis colli muscle"
+   ],
+   "triangles": {
+    "low": 256,
+    "medium": 816,
+    "full": 1856
+   },
+   "vertices": {
+    "low": 132,
+    "medium": 412,
+    "full": 932
+   },
+   "bbox": {
+    "min": [
+     0.010728,
+     0.883328,
+     -0.102784
+    ],
+    "max": [
+     0.104051,
+     1.491719,
+     -0.010342
+    ]
+   },
+   "center": [
+    0.057389,
+    1.187524,
+    -0.056563
+   ]
+  },
+  {
+   "id": "muscle.longissimus_l",
+   "source_objects": [
+    "Longissimus thoracis muscle.l",
+    "Longissimus colli muscle.l",
+    "Longissimus capitis muscle.l"
+   ],
+   "triangles": {
+    "low": 266,
+    "medium": 852,
+    "full": 1940
+   },
+   "vertices": {
+    "low": 125,
+    "medium": 418,
+    "full": 962
+   },
+   "bbox": {
+    "min": [
+     -0.001435,
+     0.902273,
+     -0.101385
+    ],
+    "max": [
+     0.069015,
+     1.570137,
+     -0.01142
+    ]
+   },
+   "center": [
+    0.03379,
+    1.236205,
+    -0.056403
+   ]
+  },
+  {
+   "id": "muscle.spinalis_l",
+   "source_objects": [
+    "Spinalis thoracis muscle.l",
+    "Spinalis colli muscle.l",
+    "Spinalis capitis muscle.l"
+   ],
+   "triangles": {
+    "low": 204,
+    "medium": 446,
+    "full": 1016
+   },
+   "vertices": {
+    "low": 99,
+    "medium": 220,
+    "full": 505
+   },
+   "bbox": {
+    "min": [
+     -0.000881,
+     1.034007,
+     -0.102958
+    ],
+    "max": [
+     0.043981,
+     1.572771,
+     -0.024957
+    ]
+   },
+   "center": [
+    0.02155,
+    1.303389,
+    -0.063958
+   ]
+  },
+  {
+   "id": "muscle.semispinalis_l",
+   "source_objects": [
+    "Semispinalis thoracis muscle.l",
+    "Semispinalis colli muscle.l"
+   ],
+   "triangles": {
+    "low": 170,
+    "medium": 486,
+    "full": 1110
+   },
+   "vertices": {
+    "low": 74,
+    "medium": 232,
+    "full": 544
+   },
+   "bbox": {
+    "min": [
+     -0.001214,
+     1.149633,
+     -0.099035
+    ],
+    "max": [
+     0.034136,
+     1.502977,
+     -0.031345
+    ]
+   },
+   "center": [
+    0.016461,
+    1.326305,
+    -0.06519
+   ]
+  },
+  {
+   "id": "muscle.multifidus_l",
+   "source_objects": [
+    "Multifidus lumborum muscle.l",
+    "Multifidus thoracis muscle.l",
+    "Multifidus colli muscle.l"
+   ],
+   "triangles": {
+    "low": 940,
+    "medium": 1692,
+    "full": 2820
+   },
+   "vertices": {
+    "low": 510,
+    "medium": 886,
+    "full": 1450
+   },
+   "bbox": {
+    "min": [
+     0.002184,
+     0.992768,
+     -0.094239
+    ],
+    "max": [
+     0.046144,
+     1.538678,
+     -0.023984
+    ]
+   },
+   "center": [
+    0.024164,
+    1.265723,
+    -0.059112
+   ]
+  },
+  {
+   "id": "muscle.rotatores_l",
+   "source_objects": [
+    "Rotatores.l"
+   ],
+   "triangles": {
+    "low": 198,
+    "medium": 630,
+    "full": 1436
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 310,
+    "full": 713
+   },
+   "bbox": {
+    "min": [
+     0.000473,
+     0.885102,
+     -0.095125
+    ],
+    "max": [
+     0.038577,
+     1.520018,
+     -0.029219
+    ]
+   },
+   "center": [
+    0.019525,
+    1.20256,
+    -0.062172
+   ]
+  },
+  {
+   "id": "muscle.interspinales_l",
+   "source_objects": [
+    "Interspinales lumborum muscles.l",
+    "Interspinales thoracis muscles.l",
+    "Interspinales colli muscles.l"
+   ],
+   "triangles": {
+    "low": 554,
+    "medium": 998,
+    "full": 1204
+   },
+   "vertices": {
+    "low": 303,
+    "medium": 525,
+    "full": 628
+   },
+   "bbox": {
+    "min": [
+     -0.001193,
+     0.987257,
+     -0.098668
+    ],
+    "max": [
+     0.007549,
+     1.538656,
+     -0.042802
+    ]
+   },
+   "center": [
+    0.003178,
+    1.262956,
+    -0.070735
+   ]
+  },
+  {
+   "id": "muscle.intertransversarii_l",
+   "source_objects": [
+    "Ventral parts of lateral intertransversarii lumborum muscles.l",
+    "Dorsal parts of lateral intertransversarii lumborum muscles.l"
+   ],
+   "triangles": {
+    "low": 380,
+    "medium": 684,
+    "full": 1140
+   },
+   "vertices": {
+    "low": 200,
+    "medium": 352,
+    "full": 580
+   },
+   "bbox": {
+    "min": [
+     0.012962,
+     0.992392,
+     -0.056625
+    ],
+    "max": [
+     0.048638,
+     1.146637,
+     -0.016972
+    ]
+   },
+   "center": [
+    0.0308,
+    1.069514,
+    -0.036798
+   ]
+  },
+  {
+   "id": "muscle.levatores_costarum_l",
+   "source_objects": [
+    "Levatores breves costarum.l",
+    "Levatores longi costarum.l"
+   ],
+   "triangles": {
+    "low": 1010,
+    "medium": 1818,
+    "full": 3030
+   },
+   "vertices": {
+    "low": 548,
+    "medium": 952,
+    "full": 1558
+   },
+   "bbox": {
+    "min": [
+     0.023475,
+     1.125066,
+     -0.097846
+    ],
+    "max": [
+     0.076967,
+     1.454787,
+     -0.024631
+    ]
+   },
+   "center": [
+    0.050221,
+    1.289926,
+    -0.061239
+   ]
+  },
+  {
+   "id": "muscle.external_intercostals_l",
+   "source_objects": [
+    "External intercostal muscles.l"
+   ],
+   "triangles": {
+    "low": 586,
+    "medium": 1308,
+    "full": 2980
+   },
+   "vertices": {
+    "low": 251,
+    "medium": 612,
+    "full": 1448
+   },
+   "bbox": {
+    "min": [
+     0.030281,
+     1.070476,
+     -0.096945
+    ],
+    "max": [
+     0.140834,
+     1.441147,
+     0.096611
+    ]
+   },
+   "center": [
+    0.085558,
+    1.255811,
+    -0.000167
+   ]
+  },
+  {
+   "id": "muscle.internal_intercostals_l",
+   "source_objects": [
+    "Internal intercostal muscles.l"
+   ],
+   "triangles": {
+    "low": 706,
+    "medium": 1202,
+    "full": 2736
+   },
+   "vertices": {
+    "low": 310,
+    "medium": 558,
+    "full": 1325
+   },
+   "bbox": {
+    "min": [
+     0.013463,
+     1.078193,
+     -0.093129
+    ],
+    "max": [
+     0.138552,
+     1.406824,
+     0.112307
+    ]
+   },
+   "center": [
+    0.076008,
+    1.242508,
+    0.009589
+   ]
+  },
+  {
+   "id": "muscle.innermost_intercostals_l",
+   "source_objects": [
+    "Innermost intercostal muscles.l"
+   ],
+   "triangles": {
+    "low": 514,
+    "medium": 1154,
+    "full": 2628
+   },
+   "vertices": {
+    "low": 221,
+    "medium": 541,
+    "full": 1278
+   },
+   "bbox": {
+    "min": [
+     0.043132,
+     1.084057,
+     -0.090431
+    ],
+    "max": [
+     0.13493,
+     1.408324,
+     0.096331
+    ]
+   },
+   "center": [
+    0.089031,
+    1.246191,
+    0.00295
+   ]
+  },
+  {
+   "id": "muscle.transversus_thoracis_l",
+   "source_objects": [
+    "Transversus thoracis muscle.l"
+   ],
+   "triangles": {
+    "low": 122,
+    "medium": 326,
+    "full": 744
+   },
+   "vertices": {
+    "low": 46,
+    "medium": 148,
+    "full": 357
+   },
+   "bbox": {
+    "min": [
+     0.002798,
+     1.20823,
+     0.054443
+    ],
+    "max": [
+     0.08844,
+     1.356957,
+     0.105084
+    ]
+   },
+   "center": [
+    0.045619,
+    1.282594,
+    0.079763
+   ]
+  },
+  {
+   "id": "muscle.rectus_abdominis_l",
+   "source_objects": [
+    "Rectus abdominis muscle.l"
+   ],
+   "triangles": {
+    "low": 282,
+    "medium": 900,
+    "full": 2048
+   },
+   "vertices": {
+    "low": 143,
+    "medium": 452,
+    "full": 1026
+   },
+   "bbox": {
+    "min": [
+     0.003109,
+     0.850301,
+     0.045004
+    ],
+    "max": [
+     0.082035,
+     1.258391,
+     0.119586
+    ]
+   },
+   "center": [
+    0.042572,
+    1.054346,
+    0.082295
+   ]
+  },
+  {
+   "id": "muscle.pyramidalis_l",
+   "source_objects": [
+    "Pyramidalis muscle.l"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 352
+   },
+   "vertices": {
+    "low": 48,
+    "medium": 88,
+    "full": 174
+   },
+   "bbox": {
+    "min": [
+     0.003186,
+     0.850319,
+     0.047799
+    ],
+    "max": [
+     0.031031,
+     0.921982,
+     0.074766
+    ]
+   },
+   "center": [
+    0.017109,
+    0.88615,
+    0.061283
+   ]
+  },
+  {
+   "id": "muscle.external_oblique_l",
+   "source_objects": [
+    "External abdominal oblique muscle.l"
+   ],
+   "triangles": {
+    "low": 500,
+    "medium": 1596,
+    "full": 3634
+   },
+   "vertices": {
+    "low": 250,
+    "medium": 798,
+    "full": 1817
+   },
+   "bbox": {
+    "min": [
+     0.004902,
+     0.862045,
+     -0.055079
+    ],
+    "max": [
+     0.140861,
+     1.279727,
+     0.125396
+    ]
+   },
+   "center": [
+    0.072882,
+    1.070886,
+    0.035158
+   ]
+  },
+  {
+   "id": "muscle.inguinal_ligament_l",
+   "source_objects": [
+    "Inguinal ligament.l"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 180,
+    "full": 362
+   },
+   "vertices": {
+    "low": 52,
+    "medium": 92,
+    "full": 183
+   },
+   "bbox": {
+    "min": [
+     0.019357,
+     0.839713,
+     0.047639
+    ],
+    "max": [
+     0.123825,
+     0.952726,
+     0.056852
+    ]
+   },
+   "center": [
+    0.071591,
+    0.896219,
+    0.052246
+   ]
+  },
+  {
+   "id": "muscle.internal_oblique_l",
+   "source_objects": [
+    "Internal abdominal oblique muscle.l"
+   ],
+   "triangles": {
+    "low": 442,
+    "medium": 1410,
+    "full": 3208
+   },
+   "vertices": {
+    "low": 196,
+    "medium": 680,
+    "full": 1579
+   },
+   "bbox": {
+    "min": [
+     0.002901,
+     0.849945,
+     -0.053202
+    ],
+    "max": [
+     0.126891,
+     1.24124,
+     0.121855
+    ]
+   },
+   "center": [
+    0.064896,
+    1.045593,
+    0.034327
+   ]
+  },
+  {
+   "id": "muscle.transversus_abdominis_l",
+   "source_objects": [
+    "Transversus abdominis muscle.l"
+   ],
+   "triangles": {
+    "low": 484,
+    "medium": 1546,
+    "full": 3518
+   },
+   "vertices": {
+    "low": 242,
+    "medium": 773,
+    "full": 1759
+   },
+   "bbox": {
+    "min": [
+     0.003539,
+     0.841395,
+     -0.063152
+    ],
+    "max": [
+     0.132863,
+     1.262138,
+     0.103905
+    ]
+   },
+   "center": [
+    0.068201,
+    1.051766,
+    0.020376
+   ]
+  },
+  {
+   "id": "muscle.quadratus_lumborum_l",
+   "source_objects": [
+    "Quadratus lumborum muscle.l"
+   ],
+   "triangles": {
+    "low": 136,
+    "medium": 436,
+    "full": 992
+   },
+   "vertices": {
+    "low": 68,
+    "medium": 218,
+    "full": 496
+   },
+   "bbox": {
+    "min": [
+     0.01749,
+     0.940278,
+     -0.073897
+    ],
+    "max": [
+     0.069048,
+     1.146501,
+     -0.028519
+    ]
+   },
+   "center": [
+    0.043269,
+    1.043389,
+    -0.051208
+   ]
+  },
+  {
+   "id": "muscle.levator_ani_l",
+   "source_objects": [
+    "Pubococcygeus muscle.l",
+    "Pubo-analis muscle.l",
+    "Iliococcygeus muscle.l",
+    "Tendinous arch of levator ani.l"
+   ],
+   "triangles": {
+    "low": 204,
+    "medium": 440,
+    "full": 1000
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 212,
+    "full": 492
+   },
+   "bbox": {
+    "min": [
+     -0.000016,
+     0.809745,
+     -0.074957
+    ],
+    "max": [
+     0.046571,
+     0.868368,
+     0.020006
+    ]
+   },
+   "center": [
+    0.023278,
+    0.839056,
+    -0.027475
+   ]
+  },
+  {
+   "id": "muscle.coccygeus_l",
+   "source_objects": [
+    "Coccygeus muscle.l"
+   ],
+   "triangles": {
+    "low": 134,
+    "medium": 242,
+    "full": 404
+   },
+   "vertices": {
+    "low": 71,
+    "medium": 125,
+    "full": 206
+   },
+   "bbox": {
+    "min": [
+     0.002592,
+     0.836585,
+     -0.077443
+    ],
+    "max": [
+     0.046645,
+     0.87761,
+     -0.048442
+    ]
+   },
+   "center": [
+    0.024619,
+    0.857097,
+    -0.062943
+   ]
+  },
+  {
+   "id": "muscle.diaphragm",
+   "source_objects": [
+    "Diaphragm"
+   ],
+   "triangles": {
+    "low": 666,
+    "medium": 2130,
+    "full": 4848
+   },
+   "vertices": {
+    "low": 331,
+    "medium": 1063,
+    "full": 2422
+   },
+   "bbox": {
+    "min": [
+     -0.125748,
+     1.042253,
+     -0.067036
+    ],
+    "max": [
+     0.124917,
+     1.262088,
+     0.101008
+    ]
+   },
+   "center": [
+    -0.000415,
+    1.152171,
+    0.016986
+   ]
+  },
+  {
+   "id": "muscle.linea_alba",
+   "source_objects": [
+    "Linea alba"
+   ],
+   "triangles": {
+    "low": 146,
+    "medium": 338,
+    "full": 338
+   },
+   "vertices": {
+    "low": 75,
+    "medium": 171,
+    "full": 171
+   },
+   "bbox": {
+    "min": [
+     -0.007988,
+     0.841131,
+     0.039246
+    ],
+    "max": [
+     0.01005,
+     1.237017,
+     0.115282
+    ]
+   },
+   "center": [
+    0.001031,
+    1.039074,
+    0.077264
+   ]
+  },
+  {
+   "id": "muscle.external_anal_sphincter",
+   "source_objects": [
+    "External anal sphincter.r",
+    "External anal sphincter.l"
+   ],
+   "triangles": {
+    "low": 134,
+    "medium": 242,
+    "full": 404
+   },
+   "vertices": {
+    "low": 71,
+    "medium": 125,
+    "full": 206
+   },
+   "bbox": {
+    "min": [
+     -0.012089,
+     0.800194,
+     -0.067961
+    ],
+    "max": [
+     0.012089,
+     0.821795,
+     -0.045138
+    ]
+   },
+   "center": [
+    0,
+    0.810995,
+    -0.056549
+   ]
+  }
+ ]
+}

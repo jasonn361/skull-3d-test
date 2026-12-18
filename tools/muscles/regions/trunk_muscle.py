@@ -1,0 +1,60 @@
+"""Trunk muscles (phase H, 2026-12-18, thread "Add trunk muscles"): part id <- Z-Anatomy object name(s)
+(collection '4: Muscular system'), right side; the left side is built from the same names with '.l'.
+Split with the other muscle threads by textbook chapter: back muscles (TA Musculi dorsi, incl. trapezius,
+latissimus dorsi, rhomboids, levator scapulae, splenius, erector spinae, transversospinales; the suboccipital muscles go with the neck as TA98 groups them), thorax wall, abdomen, pelvic floor. The axilla walls (pectoralis major/minor, subclavius,
+serratus anterior) go with the arm (VTT teaches them in vùng nách); TA neck muscles go with head and neck.
+Z-Anatomy has no semispinalis capitis, subcostales, rectus sheath, cremaster or perineal muscles other than
+the external anal sphincter: not built (no source model)."""
+_R = [
+    # back, superficial (spinohumeral / spinoscapular)
+    ('trapezius', ['Descending part of trapezius muscle', 'Transverse part of trapezius muscle', 'Ascending part of trapezius muscle']),
+    ('latissimus_dorsi', ['Latissimus dorsi muscle']),
+    ('rhomboid_major', ['Rhomboid major muscle']),
+    ('rhomboid_minor', ['Rhomboid minor muscle']),
+    ('levator_scapulae', ['Levator scapulae']),
+    # back, intermediate (spinocostal)
+    ('serratus_posterior_superior', ['Serratus posterior superior muscle']),
+    ('serratus_posterior_inferior', ['Serratus posterior inferior muscle']),
+    # back, deep (intrinsic)
+    ('splenius_capitis', ['Splenius capitis muscle']),
+    ('splenius_cervicis', ['Splenius colli muscle']),
+    ('iliocostalis', ['Iliocostalis lumborum muscle', 'Iliocostalis thoracis muscle', 'Iliocostalis colli muscle']),
+    ('longissimus', ['Longissimus thoracis muscle', 'Longissimus colli muscle', 'Longissimus capitis muscle']),
+    ('spinalis', ['Spinalis thoracis muscle', 'Spinalis colli muscle', 'Spinalis capitis muscle']),
+    ('semispinalis', ['Semispinalis thoracis muscle', 'Semispinalis colli muscle']),
+    ('multifidus', ['Multifidus lumborum muscle', 'Multifidus thoracis muscle', 'Multifidus colli muscle']),
+    ('rotatores', ['Rotatores']),
+    ('interspinales', ['Interspinales lumborum muscles', 'Interspinales thoracis muscles', 'Interspinales colli muscles']),
+    ('intertransversarii', ['Ventral parts of lateral intertransversarii lumborum muscles', 'Dorsal parts of lateral intertransversarii lumborum muscles']),
+    ('levatores_costarum', ['Levatores breves costarum', 'Levatores longi costarum']),
+    # thorax wall
+    ('external_intercostals', ['External intercostal muscles']),
+    ('internal_intercostals', ['Internal intercostal muscles']),
+    ('innermost_intercostals', ['Innermost intercostal muscles']),
+    ('transversus_thoracis', ['Transversus thoracis muscle']),
+    # abdomen
+    ('rectus_abdominis', ['Rectus abdominis muscle']),
+    ('pyramidalis', ['Pyramidalis muscle']),
+    ('external_oblique', ['External abdominal oblique muscle']),
+    ('inguinal_ligament', ['Inguinal ligament']),
+    ('internal_oblique', ['Internal abdominal oblique muscle']),
+    ('transversus_abdominis', ['Transversus abdominis muscle']),
+    ('quadratus_lumborum', ['Quadratus lumborum muscle']),
+    # pelvic floor
+    ('levator_ani', ['Pubococcygeus muscle', 'Pubo-analis muscle', 'Iliococcygeus muscle', 'Tendinous arch of levator ani']),
+    ('coccygeus', ['Coccygeus muscle']),
+]
+UNPAIRED = [
+    ('diaphragm', ['Diaphragm']),
+    ('linea_alba', ['Linea alba']),
+    ('external_anal_sphincter', ['External anal sphincter.r', 'External anal sphincter.l']),   # one ring
+]
+SOURCE_NAME = {'Iliocostalis colli muscle.l': 'Iliocostalis colli muscle'}   # (Z-Anatomy's left one has no '.l')
+PARTS = []
+for side in ('r', 'l'):
+    PARTS += [(f'muscle.{pid}_{side}', [SOURCE_NAME.get(f'{n}.{side}', f'{n}.{side}') for n in names]) for pid, names in _R]
+PARTS += [(f'muscle.{pid}', names) for pid, names in UNPAIRED]
+BONES = ['models/vertebral_column/vertebral_column_{level}.glb', 'models/thorax/thorax_{level}.glb', 'models/pelvis/pelvis_{level}.glb']
+# (a bigger budget than the leg: 65 parts, many broad sheets: intercostals, obliques, latissimus, diaphragm)
+BUDGET = {'full': 110000, 'medium': 52000, 'low': 20000}
+MIN = {'full': 300, 'medium': 180, 'low': 100}

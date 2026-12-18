@@ -1,0 +1,140 @@
+"""Trunk muscles' actions for js/muscle_motion.js: content/trunk_muscles/motions.json (thread "Add trunk muscles").
+
+Every muscle part gets the joint movements of its main action (the action facts in data.py, two sources each):
+the joints and movements themselves come from content/joints.json (thread "Set up movable joints"), copied
+here as the leg's motions file does (sets expanded). A muscle that moves no joint (diaphragm, transversus
+abdominis, pyramidalis, levator ani, external anal sphincter) gets a joint-free "contract" motion. An
+aponeurosis plays with its muscle (inguinal ligament: external oblique; linea alba: transversus abdominis).
+Left parts use the left joint where one exists (_l), else the same right-side movement of the scapula (the arm
+of the trunk view is only the faint mirror).    python3 tools/trunk_muscles/build_motions.py [joints.json]
+"""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+from data import TREE  # noqa: E402
+MID = 'trunk_muscles'
+JF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'content/joints.json')
+J = json.load(open(JF, encoding='utf-8'))
+report = json.load(open(os.path.join(ROOT, f'models/{MID}/build_report.json'), encoding='utf-8'))
+PARTS = {p['id']: p for p in report['parts']}
+
+
+def ribs(kind, side, nums=range(1, 13)):
+    return [f'costovertebral_{n}_{kind}' + ('_l' if side == 'l' else '') for n in nums]
+
+
+def spine(move, side, part='thoracolumbar'):
+    """a spine set; 'same'/'opposite' lateral flexion or rotation follow the muscle's side"""
+    if move in ('lateral_flexion_same', 'rotation_same', 'rotation_opposite'):
+        base, rel = move.rsplit('_', 1)
+        right = (side == 'r') == (rel == 'same')
+        move = f'{base}_{"right" if right else "left"}'
+    return J['sets'][f'{part}_spine_{move}']['motions']
+
+
+def opp(side): return 'l' if side == 'r' else 'r'
+
+
+# muscle -> function(side) -> [motion ids]; side 'r', 'l' or None (midline)
+ACT = {
+    'trapezius': lambda s: ['sternoclavicular_elevation', 'sternoclavicular_retraction', 'acromioclavicular_upward_rotation'],
+    'latissimus_dorsi': lambda s: ['glenohumeral_extension', 'glenohumeral_medial_rotation'],
+    'rhomboid_major': lambda s: ['sternoclavicular_retraction', 'acromioclavicular_downward_rotation'],
+    'rhomboid_minor': lambda s: ['sternoclavicular_retraction', 'acromioclavicular_downward_rotation'],
+    'levator_scapulae': lambda s: ['sternoclavicular_elevation', 'acromioclavicular_downward_rotation'],
+    'serratus_posterior_superior': lambda s: ribs('elevation', s, range(2, 6)),
+    'serratus_posterior_inferior': lambda s: ribs('depression', s, range(9, 13)),
+    'splenius_capitis': lambda s: [f'atlanto_axial_rotation_{"right" if s == "r" else "left"}'] + spine('rotation_same', s, 'cervical'),
+    'splenius_cervicis': lambda s: spine('rotation_same', s, 'cervical'),
+    'iliocostalis': lambda s: spine('lateral_flexion_same', s, 'thoracolumbar'),
+    'longissimus': lambda s: spine('lateral_flexion_same', s, 'spine'.replace('spine', 'thoracolumbar')),
+    'spinalis': lambda s: spine('extension', s, 'thoracic'),
+    'semispinalis': lambda s: spine('extension', s, 'cervical') + spine('rotation_opposite', s, 'thoracic'),
+    'multifidus': lambda s: spine('extension', s, 'lumbar'),
+    'rotatores': lambda s: spine('rotation_opposite', s, 'thoracic'),
+    'interspinales': lambda s: spine('extension', s, 'cervical'),
+    'intertransversarii': lambda s: spine('lateral_flexion_same', s, 'lumbar'),
+    'levatores_costarum': lambda s: ribs('elevation', s),
+    'external_intercostals': lambda s: ribs('elevation', s),
+    'internal_intercostals': lambda s: ribs('depression', s),
+    'innermost_intercostals': lambda s: ribs('depression', s),
+    'transversus_thoracis': lambda s: ribs('depression', s, range(2, 7)),
+    'rectus_abdominis': lambda s: spine('flexion', s, 'lumbar'),
+    'external_oblique': lambda s: spine('flexion', s, 'lumbar') + spine('rotation_opposite', s, 'lumbar'),
+    'inguinal_ligament': lambda s: spine('flexion', s, 'lumbar') + spine('rotation_opposite', s, 'lumbar'),
+    'internal_oblique': lambda s: spine('lateral_flexion_same', s, 'lumbar'),
+    'quadratus_lumborum': lambda s: spine('lateral_flexion_same', s, 'lumbar'),
+    'coccygeus': lambda s: ['sacrococcygeal_flexion'],
+}
+
+
+def bb(pid):
+    b = PARTS[pid]['bbox']; return b['min'], b['max']
+
+
+def mid(a, b): return [round((x + y) / 2, 5) for x, y in zip(a, b)]
+
+
+def contract(pid):
+    """the joint-free motion of a muscle that moves no joint (js/muscle_motion.js "contract")"""
+    lo, hi = bb(pid); c = mid(lo, hi)
+    name = pid.split('.', 1)[1]
+    if name == 'diaphragm':      # the dome descends, the rim (costal margin, lumbar crura) stays
+        return {'fixed': [c[0], round(lo[1] + 0.25 * (hi[1] - lo[1]), 5), c[2]], 'axis': [0, -1, 0], 'amount': 0.2}
+    if name.startswith('transversus_abdominis') or name == 'linea_alba':   # draws the wall in toward the midline
+        return {'fixed': [0.0, c[1], c[2]], 'radial': True, 'amount': 0.12}
+    if name.startswith('pyramidalis'):   # pulls toward the pubic crest
+        return {'fixed': [c[0], lo[1], c[2]], 'axis': [0, -1, 0], 'amount': 0.2}
+    if name.startswith('levator_ani'):   # lifts the pelvic floor
+        return {'fixed': [c[0], hi[1], c[2]], 'axis': [0, 1, 0], 'amount': 0.15}
+    if name == 'external_anal_sphincter':   # closes around the anal canal
+        return {'fixed': c, 'radial': True, 'amount': 0.2}
+    raise KeyError(pid)
+
+
+FREE = {'diaphragm', 'transversus_abdominis', 'linea_alba', 'pyramidalis', 'levator_ani', 'external_anal_sphincter'}
+muscles, used, motions = {}, [], {}
+for pid in PARTS:
+    name = pid[len('muscle.'):]
+    side = None
+    if name.endswith('_r') or name.endswith('_l'): name, side = name[:-2], name[-1]
+    if name in FREE:
+        mid_ = f'contract_{pid[len("muscle."):]}'
+        motions[mid_] = {'kind': 'contract', 'muscle': pid, **contract(pid),
+                         'name': {'vi': 'co cơ', 'en': 'contraction'}}
+        muscles[pid] = [mid_]
+        continue
+    ids = ACT[name](side)
+    if side == 'l':   # a left joint where the joints file has one
+        ids = [i + '_l' if (i + '_l') in J['motions'] and not i.endswith('_l') and not i.startswith(('intervertebral', 'atlanto', 'costovertebral', 'sacro')) else i for i in ids]
+    missing = [i for i in ids if i not in J['motions']]
+    assert not missing, (pid, missing)
+    muscles[pid] = list(dict.fromkeys(ids))
+    used += ids
+
+# the joints and movements used (copied, as the leg's file holds them)
+mo = {i: J['motions'][i] for i in dict.fromkeys(used)}
+jo = {m['joint']: J['joints'][m['joint']] for m in mo.values() if m.get('joint') in J['joints']}
+mo.update(motions)
+
+
+def walk(groups):
+    for g in groups:
+        gid, vi, en, ms = g
+        if ms and isinstance(ms[0], tuple):
+            kids = []
+            for sg in ms:
+                k = [p for m in sg[3] for p in PARTS if p in (f'muscle.{m}_r', f'muscle.{m}_l', f'muscle.{m}')]
+                yield sg[0], k; kids += k
+            yield gid, kids
+        elif gid:
+            yield gid, [p for m in ms for p in PARTS if p in (f'muscle.{m}_r', f'muscle.{m}_l', f'muscle.{m}')]
+
+
+groups = {gid: ps for _, _, _, gs in TREE for gid, ps in walk(gs)}
+out = {'version': 2, 'about': 'trunk muscles\' main actions for js/muscle_motion.js; joints and movements copied from content/joints.json; '
+       'written by tools/trunk_muscles/build_motions.py', 'joints': jo, 'motions': mo, 'muscles': muscles, 'groups': groups}
+with open(os.path.join(ROOT, f'content/{MID}/motions.json'), 'w', encoding='utf-8') as f:
+    json.dump(out, f, ensure_ascii=False, separators=(',', ':')); f.write('\n')
+print('muscles', len(muscles), '| joint movements', len(mo) - len(motions), '| contract', len(motions), '| groups', len(groups))
