@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1610 entities have a Latin name; 157 have none (TA98 has no term, or held).
+1623 entities have a Latin name; 157 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 

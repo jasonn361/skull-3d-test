@@ -13,7 +13,8 @@
 // A classic script (no modules): the boot script in index.html runs it before the app.
 ( function ( W ) {
   'use strict';
-  var HARD = { bone: 1, tooth: 1 };
+  // cartilage (the larynx: member region larynx_cartilages) comes with the bones; it has no switch of its own
+  var HARD = { bone: 1, tooth: 1, cartilage: 1 };
   // the layers in the picker's order (content/layers.json ids). Teeth are not a layer (person, 2026-12-18): they
   // come with the bones, as the skull's own group "Răng"; an old choice or address naming "tooth" reads as "bone"
   var LAYERS = [ 'bone', 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
@@ -56,7 +57,10 @@
     ids = order( reg, ids );
     // (bones and teeth are in the same models: either one brings them; the other is turned off in the page)
     for ( i = 0; i < ids.length; i ++ ) {
-      if ( layers.indexOf( 'bone' ) >= 0 ) out.push( ids[ i ] );
+      if ( layers.indexOf( 'bone' ) < 0 ) continue;
+      out.push( ids[ i ] );
+      m = layerRegions( reg, ids[ i ], 'cartilage' );
+      for ( k = 0; k < m.length; k ++ ) if ( out.indexOf( m[ k ] ) < 0 ) out.push( m[ k ] );
     }
     for ( j = 0; j < layers.length; j ++ ) {
       if ( HARD[ layers[ j ] ] ) continue;

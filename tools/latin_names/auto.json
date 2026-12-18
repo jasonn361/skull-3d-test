@@ -1669,6 +1669,11 @@
 "ta": "A03.5.03.006",
 "ta_en": "conoid ligament"
 },
+"lig.conus_elasticus": {
+"la": "conus elasticus",
+"ta": "A06.2.09.024",
+"ta_en": "conus elasticus"
+},
 "lig.coracoacromial": {
 "la": "lig. coracoacromiale",
 "ta": "A03.5.01.002",
@@ -1693,6 +1698,16 @@
 "la": "lig. costotransversarium",
 "ta": "A03.3.04.006",
 "ta_en": "costotransverse ligament"
+},
+"lig.cricothyroid_capsule": {
+"la": "capsula articularis cricothyroidea",
+"ta": "A06.2.03.007",
+"ta_en": "capsule of cricothyroid joint"
+},
+"lig.cricotracheal": {
+"la": "lig. cricotracheale",
+"ta": "A06.2.03.010",
+"ta_en": "cricotracheal ligament"
 },
 "lig.deep_transverse_metacarpal": {
 "la": "lig. metacarpale transversum profundum",
@@ -1844,6 +1859,11 @@
 "ta": "A03.6.08.002",
 "ta_en": "lateral meniscus"
 },
+"lig.lateral_thyrohyoid": {
+"la": "lig. thyrohyoideum laterale",
+"ta": "A06.2.02.017",
+"ta_en": "lateral thyrohyoid ligament"
+},
 "lig.ligamenta_flava": {
 "la": "ligg. flava",
 "ta": "A03.2.01.003",
@@ -1858,6 +1878,16 @@
 "la": "meniscus medialis",
 "ta": "A03.6.08.005",
 "ta_en": "medial meniscus"
+},
+"lig.median_cricothyroid": {
+"la": "lig. cricothyroideum medianum",
+"ta": "A06.2.03.009",
+"ta_en": "median cricothyroid ligament"
+},
+"lig.median_thyrohyoid": {
+"la": "lig. thyrohyoideum medianum",
+"ta": "A06.2.02.014",
+"ta_en": "median thyrohyoid ligament"
 },
 "lig.nuchal": {
 "la": "lig. nuchae",
@@ -1974,6 +2004,11 @@
 "ta": "A03.6.07.007",
 "ta_en": "pubofemoral ligament"
 },
+"lig.quadrangular_membrane": {
+"la": "membrana quadrangularis",
+"ta": "A06.2.09.022",
+"ta_en": "quadrangular membrane"
+},
 "lig.quadrate": {
 "la": "lig. quadratum",
 "ta": "A03.5.09.008",
@@ -2039,6 +2074,11 @@
 "ta": "A03.2.04.007",
 "ta_en": "tectorial membrane"
 },
+"lig.thyrohyoid_membrane": {
+"la": "membrana thyrohyoidea",
+"ta": "A06.2.02.013",
+"ta_en": "thyrohyoid membrane"
+},
 "lig.tibial_collateral": {
 "la": "lig. collaterale tibiale",
 "ta": "A03.6.08.012",
@@ -2068,6 +2108,16 @@
 "la": "lig. trapezoideum",
 "ta": "A03.5.03.005",
 "ta_en": "trapezoid ligament"
+},
+"lig.vestibular": {
+"la": "lig. vestibulare",
+"ta": "A06.2.09.023",
+"ta_en": "vestibular ligament"
+},
+"lig.vocal": {
+"la": "lig. vocale",
+"ta": "A06.2.09.025",
+"ta_en": "vocal ligament"
 },
 "lig.zona_orbicularis": {
 "la": "zona orbicularis",

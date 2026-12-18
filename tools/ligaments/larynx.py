@@ -9,11 +9,14 @@ from the textbook descriptions (ykhoa.org "Giải phẫu số 22: thanh quản",
   quadrangular membrane (r, l) lower free edge = vestibular ligament; front = lateral margin of the epiglottis and
                                the thyroid angle; back = arytenoid and corniculate cartilages; upper edge = the
                                aryepiglottic fold
+  lateral thyrohyoid ligament (r, l)  tip of the superior horn of the thyroid -> end of the greater horn of the hyoid
+                               (a round cord; Z-Anatomy's own lies above and behind both tips)
   thyro-epiglottic ligament    stalk (petiole) of the epiglottis -> inner surface of the thyroid angle, below the notch
   hyo-epiglottic ligament      anterior surface of the epiglottis -> upper border of the body of the hyoid
   cricotracheal ligament       lower border of the cricoid -> upper border of the first tracheal ring (all round)
-  posterior crico-arytenoid ligament (r, l)  cricoid lamina -> medial back of the base of the arytenoid
   capsules of the cricothyroid and crico-arytenoid joints (r, l)  sleeves round the joint contacts
+(Not built: the posterior crico-arytenoid ligament, whose arytenoid end the sources give differently: base vs
+muscular process.)
 
 Z-Anatomy names that do not match the structure (checked against the cartilages, 2026-12-18): its
 "Quadrangular membrane.r/.l" lies between the upper border of the thyroid cartilage and the hyoid (it is the
@@ -215,23 +218,24 @@ def build(P):
         rows_hi.append(ax + d * (rc + 0.35) + [0, yc + 1.0, 0])
     rows_lo, rows_hi = np.array(rows_lo), np.array(rows_hi)
     out['cricotracheal'] = loft([rows_lo + (rows_hi - rows_lo) * s for s in np.linspace(0, 1, 4)], 0.4, closed=True)
-    # ---- posterior crico-arytenoid ligament: cricoid lamina -> medial back of the arytenoid base
-    c_pca = nearest(C, [-2.0, 1471.0, 1.0])
-    a_pca = nearest(A, [-3.0, 1474.6, 4.0])
-    pca = resample(np.array([c_pca, (c_pca + a_pca) / 2 + [0, 0, -0.3], a_pca]), 10)
-    out['posterior_cricoarytenoid'] = clear(tube(pca, 0.5, 1.1), [C, A], ends=(c_pca, a_pca))
+    # ---- lateral thyrohyoid ligament: tip of the superior horn of the thyroid -> end of the greater horn of the hyoid
+    # (Z-Anatomy's own lies 4 mm above and behind both tips, touching neither)
+    tv, hv = T.vertices, H.vertices
+    t_tip = tv[tv[:, 0] < 0][np.argmax(tv[tv[:, 0] < 0][:, 1])]
+    h_end = hv[hv[:, 0] < 0][np.argmin(hv[hv[:, 0] < 0][:, 2])]
+    lt = resample(np.array([t_tip, (t_tip + h_end) / 2 + [-0.4, 0, -0.6], h_end]), 12)
+    out['lateral_thyrohyoid'] = clear(tube(lt, 1.1, 1.1), [T, H], ends=(t_tip, h_end), keep=1.8)
     # ---- joint capsules
     out['cricoarytenoid_capsule'] = contact_capsule(A, C, -1, np.array([-5.3, 1474.1, 5.8]), [0.15, 1.0, 0.1])
     out['cricothyroid_capsule'] = contact_capsule(T, C, -1, np.array([-11.0, 1468.0, 8.0]), [-1.0, 0.0, 0.0])
     return out
 
 
-NAMES = {'vocal': 'Vocal ligament (built)', 'vestibular': 'Vestibular ligament (built)',
-         'quadrangular': 'Quadrangular membrane (built)', 'posterior_cricoarytenoid': 'Posterior crico-arytenoid ligament (built)',
-         'cricoarytenoid_capsule': 'Crico-arytenoid joint capsule (built)', 'cricothyroid_capsule': 'Cricothyroid joint capsule (built)',
+NAMES = {'lateral_thyrohyoid': 'Lateral thyrohyoid ligament (built)', 'vocal': 'Vocal ligament (built)', 'vestibular': 'Vestibular ligament (built)',
+         'quadrangular': 'Quadrangular membrane (built)', 'cricoarytenoid_capsule': 'Crico-arytenoid joint capsule (built)', 'cricothyroid_capsule': 'Cricothyroid joint capsule (built)',
          'thyroepiglottic': 'Thyro-epiglottic ligament (built)', 'hyoepiglottic': 'Hyo-epiglottic ligament (built)',
          'cricotracheal': 'Cricotracheal ligament (built)'}
-PAIRED = {'vocal', 'vestibular', 'quadrangular', 'posterior_cricoarytenoid', 'cricoarytenoid_capsule', 'cricothyroid_capsule'}
+PAIRED = {'lateral_thyrohyoid', 'vocal', 'vestibular', 'quadrangular', 'cricoarytenoid_capsule', 'cricothyroid_capsule'}
 
 
 def mirror(m):

@@ -19,8 +19,8 @@
   "low": {
    "file": "models/vertebral_column_ligaments/ligaments_low.glb",
    "triangles": 8328,
-   "vertices": 4275,
-   "bytes": 384440,
+   "vertices": 4271,
+   "bytes": 381528,
    "bbox": {
     "min": [
      -0.051715,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
-   "triangles": 20240,
-   "vertices": 10231,
-   "bytes": 813640,
+   "triangles": 20232,
+   "vertices": 10223,
+   "bytes": 810440,
    "bbox": {
     "min": [
      -0.051795,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/vertebral_column_ligaments/ligaments_full.glb",
-   "triangles": 40041,
-   "vertices": 20132,
-   "bytes": 1526832,
+   "triangles": 40037,
+   "vertices": 20126,
+   "bytes": 1523760,
    "bbox": {
     "min": [
      -0.051719,
@@ -80,13 +80,13 @@
    ],
    "triangles": {
     "low": 80,
-    "medium": 202,
-    "full": 430
+    "medium": 204,
+    "full": 434
    },
    "vertices": {
     "low": 44,
-    "medium": 105,
-    "full": 219
+    "medium": 106,
+    "full": 221
    },
    "bbox": {
     "min": [
@@ -114,13 +114,13 @@
    ],
    "triangles": {
     "low": 80,
-    "medium": 196,
-    "full": 418
+    "medium": 198,
+    "full": 422
    },
    "vertices": {
     "low": 44,
-    "medium": 102,
-    "full": 213
+    "medium": 103,
+    "full": 215
    },
    "bbox": {
     "min": [
@@ -148,13 +148,13 @@
    ],
    "triangles": {
     "low": 80,
-    "medium": 218,
-    "full": 464
+    "medium": 220,
+    "full": 470
    },
    "vertices": {
     "low": 44,
-    "medium": 113,
-    "full": 236
+    "medium": 114,
+    "full": 239
    },
    "bbox": {
     "min": [
@@ -181,14 +181,14 @@
     "Nucleus pulposus C5-C6"
    ],
    "triangles": {
-    "low": 82,
-    "medium": 236,
-    "full": 502
+    "low": 84,
+    "medium": 238,
+    "full": 508
    },
    "vertices": {
-    "low": 45,
-    "medium": 122,
-    "full": 255
+    "low": 46,
+    "medium": 123,
+    "full": 258
    },
    "bbox": {
     "min": [
@@ -215,14 +215,14 @@
     "Nucleus pulposus C6-C7"
    ],
    "triangles": {
-    "low": 80,
-    "medium": 226,
-    "full": 484
+    "low": 82,
+    "medium": 228,
+    "full": 488
    },
    "vertices": {
-    "low": 40,
-    "medium": 113,
-    "full": 242
+    "low": 41,
+    "medium": 114,
+    "full": 244
    },
    "bbox": {
     "min": [
@@ -249,19 +249,19 @@
     "Nucleus pulposus C7-T1"
    ],
    "triangles": {
-    "low": 92,
-    "medium": 260,
-    "full": 556
+    "low": 94,
+    "medium": 264,
+    "full": 560
    },
    "vertices": {
-    "low": 50,
-    "medium": 134,
-    "full": 282
+    "low": 51,
+    "medium": 136,
+    "full": 284
    },
    "bbox": {
     "min": [
      -0.016965,
-     1.436102,
+     1.436128,
      -0.028244
     ],
     "max": [
@@ -272,7 +272,7 @@
    },
    "center": [
     0,
-    1.442222,
+    1.442234,
     -0.0194
    ]
   },
@@ -283,14 +283,14 @@
     "Nucleus pulposus T1-T2"
    ],
    "triangles": {
-    "low": 96,
-    "medium": 270,
-    "full": 578
+    "low": 98,
+    "medium": 274,
+    "full": 582
    },
    "vertices": {
-    "low": 52,
-    "medium": 139,
-    "full": 293
+    "low": 53,
+    "medium": 141,
+    "full": 295
    },
    "bbox": {
     "min": [
@@ -317,14 +317,14 @@
     "Nucleus pulposus T2-T3"
    ],
    "triangles": {
-    "low": 106,
-    "medium": 302,
-    "full": 644
+    "low": 108,
+    "medium": 304,
+    "full": 650
    },
    "vertices": {
-    "low": 57,
-    "medium": 155,
-    "full": 326
+    "low": 58,
+    "medium": 156,
+    "full": 329
    },
    "bbox": {
     "min": [
@@ -351,14 +351,14 @@
     "Nucleus pulposus T3-T4"
    ],
    "triangles": {
-    "low": 104,
-    "medium": 298,
-    "full": 636
+    "low": 106,
+    "medium": 300,
+    "full": 642
    },
    "vertices": {
-    "low": 56,
-    "medium": 153,
-    "full": 322
+    "low": 57,
+    "medium": 154,
+    "full": 325
    },
    "bbox": {
     "min": [
@@ -385,14 +385,14 @@
     "Nucleus pulposus T4-T5"
    ],
    "triangles": {
-    "low": 120,
-    "medium": 342,
-    "full": 730
+    "low": 122,
+    "medium": 346,
+    "full": 736
    },
    "vertices": {
-    "low": 64,
-    "medium": 175,
-    "full": 369
+    "low": 65,
+    "medium": 177,
+    "full": 372
    },
    "bbox": {
     "min": [
@@ -419,14 +419,14 @@
     "Nucleus pulposus T5-T6"
    ],
    "triangles": {
-    "low": 126,
-    "medium": 358,
-    "full": 764
+    "low": 128,
+    "medium": 362,
+    "full": 772
    },
    "vertices": {
-    "low": 67,
-    "medium": 183,
-    "full": 386
+    "low": 68,
+    "medium": 185,
+    "full": 390
    },
    "bbox": {
     "min": [
@@ -453,14 +453,14 @@
     "Nucleus pulposus T6-T7"
    ],
    "triangles": {
-    "low": 140,
-    "medium": 396,
-    "full": 846
+    "low": 142,
+    "medium": 400,
+    "full": 854
    },
    "vertices": {
-    "low": 74,
-    "medium": 202,
-    "full": 427
+    "low": 75,
+    "medium": 204,
+    "full": 431
    },
    "bbox": {
     "min": [
@@ -487,14 +487,14 @@
     "Nucleus pulposus T7-T8"
    ],
    "triangles": {
-    "low": 152,
-    "medium": 428,
-    "full": 914
+    "low": 154,
+    "medium": 434,
+    "full": 922
    },
    "vertices": {
-    "low": 80,
-    "medium": 218,
-    "full": 461
+    "low": 81,
+    "medium": 221,
+    "full": 465
    },
    "bbox": {
     "min": [
@@ -521,14 +521,14 @@
     "Nucleus pulposus T8-T9"
    ],
    "triangles": {
-    "low": 152,
-    "medium": 430,
-    "full": 918
+    "low": 154,
+    "medium": 436,
+    "full": 926
    },
    "vertices": {
-    "low": 80,
-    "medium": 219,
-    "full": 463
+    "low": 81,
+    "medium": 222,
+    "full": 467
    },
    "bbox": {
     "min": [
@@ -555,14 +555,14 @@
     "Nucleus pulposus T9-T10"
    ],
    "triangles": {
-    "low": 148,
-    "medium": 422,
-    "full": 898
+    "low": 152,
+    "medium": 426,
+    "full": 906
    },
    "vertices": {
-    "low": 78,
-    "medium": 215,
-    "full": 453
+    "low": 80,
+    "medium": 217,
+    "full": 457
    },
    "bbox": {
     "min": [
@@ -589,14 +589,14 @@
     "Nucleus pulposus T10-T11"
    ],
    "triangles": {
-    "low": 162,
-    "medium": 458,
-    "full": 976
+    "low": 164,
+    "medium": 462,
+    "full": 986
    },
    "vertices": {
-    "low": 85,
-    "medium": 233,
-    "full": 492
+    "low": 86,
+    "medium": 235,
+    "full": 497
    },
    "bbox": {
     "min": [
@@ -623,14 +623,14 @@
     "Nucleus pulposus T11-T12"
    ],
    "triangles": {
-    "low": 172,
-    "medium": 488,
-    "full": 1042
+    "low": 176,
+    "medium": 494,
+    "full": 1052
    },
    "vertices": {
-    "low": 90,
-    "medium": 248,
-    "full": 525
+    "low": 92,
+    "medium": 251,
+    "full": 530
    },
    "bbox": {
     "min": [
@@ -657,14 +657,14 @@
     "Nucleus pulposus T12-L1"
    ],
    "triangles": {
-    "low": 174,
-    "medium": 494,
-    "full": 1056
+    "low": 178,
+    "medium": 500,
+    "full": 1066
    },
    "vertices": {
-    "low": 91,
-    "medium": 251,
-    "full": 532
+    "low": 93,
+    "medium": 254,
+    "full": 537
    },
    "bbox": {
     "min": [
@@ -691,14 +691,14 @@
     "Nucleus pulposus L1-L2"
    ],
    "triangles": {
-    "low": 171,
-    "medium": 487,
-    "full": 1038
+    "low": 175,
+    "medium": 491,
+    "full": 1048
    },
    "vertices": {
-    "low": 88,
-    "medium": 246,
-    "full": 522
+    "low": 90,
+    "medium": 248,
+    "full": 527
    },
    "bbox": {
     "min": [
@@ -725,14 +725,14 @@
     "Nucleus pulposus L2-L3"
    ],
    "triangles": {
-    "low": 172,
-    "medium": 486,
-    "full": 1036
+    "low": 174,
+    "medium": 492,
+    "full": 1046
    },
    "vertices": {
-    "low": 90,
-    "medium": 247,
-    "full": 522
+    "low": 91,
+    "medium": 250,
+    "full": 527
    },
    "bbox": {
     "min": [
@@ -743,13 +743,13 @@
     "max": [
      0.022906,
      1.071548,
-     0.018483
+     0.018511
     ]
    },
    "center": [
     0,
     1.066423,
-    -0.000635
+    -0.000621
    ]
   },
   {
@@ -759,14 +759,14 @@
     "Nucleus pulposus L3-L4"
    ],
    "triangles": {
-    "low": 176,
-    "medium": 502,
-    "full": 1070
+    "low": 180,
+    "medium": 506,
+    "full": 1078
    },
    "vertices": {
-    "low": 92,
-    "medium": 255,
-    "full": 539
+    "low": 94,
+    "medium": 257,
+    "full": 543
    },
    "bbox": {
     "min": [
@@ -793,14 +793,14 @@
     "Nucleus pulposus L4-L5"
    ],
    "triangles": {
-    "low": 192,
-    "medium": 542,
-    "full": 1156
+    "low": 196,
+    "medium": 548,
+    "full": 1166
    },
    "vertices": {
-    "low": 100,
-    "medium": 275,
-    "full": 582
+    "low": 102,
+    "medium": 278,
+    "full": 587
    },
    "bbox": {
     "min": [
@@ -827,14 +827,14 @@
     "Nucleus pulposus L5-S1"
    ],
    "triangles": {
-    "low": 208,
-    "medium": 586,
-    "full": 1250
+    "low": 210,
+    "medium": 594,
+    "full": 1262
    },
    "vertices": {
-    "low": 108,
-    "medium": 297,
-    "full": 629
+    "low": 109,
+    "medium": 301,
+    "full": 635
    },
    "bbox": {
     "min": [
@@ -860,14 +860,14 @@
     "Anterior longitudinal ligament"
    ],
    "triangles": {
-    "low": 756,
-    "medium": 2134,
-    "full": 4548
+    "low": 770,
+    "medium": 2158,
+    "full": 4590
    },
    "vertices": {
-    "low": 380,
-    "medium": 1069,
-    "full": 2276
+    "low": 387,
+    "medium": 1081,
+    "full": 2297
    },
    "bbox": {
     "min": [
@@ -893,14 +893,14 @@
     "Posterior longitudinal ligament"
    ],
    "triangles": {
-    "low": 502,
-    "medium": 1420,
-    "full": 3028
+    "low": 512,
+    "medium": 1436,
+    "full": 3056
    },
    "vertices": {
-    "low": 253,
-    "medium": 712,
-    "full": 1516
+    "low": 258,
+    "medium": 720,
+    "full": 1530
    },
    "bbox": {
     "min": [
@@ -926,14 +926,14 @@
     "Ligamenta flava"
    ],
    "triangles": {
-    "low": 504,
-    "medium": 1424,
-    "full": 3036
+    "low": 514,
+    "medium": 1440,
+    "full": 3064
    },
    "vertices": {
-    "low": 254,
-    "medium": 714,
-    "full": 1520
+    "low": 259,
+    "medium": 722,
+    "full": 1534
    },
    "bbox": {
     "min": [
@@ -959,12 +959,12 @@
     "Interspinous ligaments"
    ],
    "triangles": {
-    "low": 540,
+    "low": 552,
     "medium": 584,
     "full": 584
    },
    "vertices": {
-    "low": 272,
+    "low": 278,
     "medium": 294,
     "full": 294
    },
@@ -992,13 +992,13 @@
     "Supraspinous ligament"
    ],
    "triangles": {
-    "low": 240,
-    "medium": 678,
+    "low": 244,
+    "medium": 686,
     "full": 872
    },
    "vertices": {
-    "low": 120,
-    "medium": 339,
+    "low": 122,
+    "medium": 343,
     "full": 436
    },
    "bbox": {
@@ -1025,13 +1025,13 @@
     "Nuchal ligament"
    ],
    "triangles": {
-    "low": 144,
-    "medium": 410,
+    "low": 148,
+    "medium": 414,
     "full": 648
    },
    "vertices": {
-    "low": 74,
-    "medium": 207,
+    "low": 76,
+    "medium": 209,
     "full": 326
    },
    "bbox": {
@@ -1058,14 +1058,14 @@
     "Intertransverse ligaments.r"
    ],
    "triangles": {
-    "low": 150,
-    "medium": 428,
-    "full": 912
+    "low": 154,
+    "medium": 432,
+    "full": 920
    },
    "vertices": {
-    "low": 77,
-    "medium": 216,
-    "full": 458
+    "low": 79,
+    "medium": 218,
+    "full": 462
    },
    "bbox": {
     "min": [
@@ -1091,14 +1091,14 @@
     "Intertransverse ligaments.l"
    ],
    "triangles": {
-    "low": 150,
-    "medium": 428,
-    "full": 912
+    "low": 154,
+    "medium": 432,
+    "full": 920
    },
    "vertices": {
-    "low": 77,
-    "medium": 216,
-    "full": 458
+    "low": 79,
+    "medium": 218,
+    "full": 462
    },
    "bbox": {
     "min": [
@@ -1125,13 +1125,13 @@
    ],
    "triangles": {
     "low": 60,
-    "medium": 128,
-    "full": 274
+    "medium": 130,
+    "full": 276
    },
    "vertices": {
     "low": 32,
-    "medium": 66,
-    "full": 139
+    "medium": 67,
+    "full": 140
    },
    "bbox": {
     "min": [
@@ -1256,14 +1256,14 @@
     "Tectorial membrane (built)"
    ],
    "triangles": {
-    "low": 128,
-    "medium": 362,
-    "full": 772
+    "low": 130,
+    "medium": 366,
+    "full": 780
    },
    "vertices": {
-    "low": 66,
-    "medium": 183,
-    "full": 388
+    "low": 67,
+    "medium": 185,
+    "full": 392
    },
    "bbox": {
     "min": [
@@ -1290,13 +1290,13 @@
    ],
    "triangles": {
     "low": 60,
-    "medium": 156,
-    "full": 334
+    "medium": 158,
+    "full": 338
    },
    "vertices": {
     "low": 32,
-    "medium": 80,
-    "full": 169
+    "medium": 81,
+    "full": 171
    },
    "bbox": {
     "min": [
@@ -1322,13 +1322,13 @@
     "Posterior atlanto-occipital membrane (built)"
    ],
    "triangles": {
-    "low": 96,
-    "medium": 272,
+    "low": 98,
+    "medium": 276,
     "full": 436
    },
    "vertices": {
-    "low": 50,
-    "medium": 138,
+    "low": 51,
+    "medium": 140,
     "full": 220
    },
    "bbox": {
@@ -1356,14 +1356,14 @@
     "Quadrangular membrane.l"
    ],
    "triangles": {
-    "low": 102,
-    "medium": 290,
-    "full": 620
+    "low": 104,
+    "medium": 294,
+    "full": 626
    },
    "vertices": {
-    "low": 51,
-    "medium": 145,
-    "full": 310
+    "low": 52,
+    "medium": 147,
+    "full": 313
    },
    "bbox": {
     "min": [
@@ -1390,13 +1390,13 @@
    ],
    "triangles": {
     "low": 81,
-    "medium": 137,
-    "full": 293
+    "medium": 139,
+    "full": 295
    },
    "vertices": {
     "low": 42,
-    "medium": 70,
-    "full": 148
+    "medium": 71,
+    "full": 149
    },
    "bbox": {
     "min": [
@@ -1414,72 +1414,6 @@
     0,
     1.484415,
     0.03148
-   ]
-  },
-  {
-   "id": "lig.lateral_thyrohyoid_r",
-   "source_objects": [
-    "Lateral thyrohyoid ligament.r"
-   ],
-   "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
-   },
-   "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
-   },
-   "bbox": {
-    "min": [
-     -0.020369,
-     1.503014,
-     -0.005215
-    ],
-    "max": [
-     -0.016766,
-     1.513613,
-     -0.000736
-    ]
-   },
-   "center": [
-    -0.018567,
-    1.508313,
-    -0.002976
-   ]
-  },
-  {
-   "id": "lig.lateral_thyrohyoid_l",
-   "source_objects": [
-    "Lateral thyrohyoid ligament.l"
-   ],
-   "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
-   },
-   "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
-   },
-   "bbox": {
-    "min": [
-     0.016766,
-     1.503014,
-     -0.005215
-    ],
-    "max": [
-     0.020369,
-     1.513613,
-     -0.000736
-    ]
-   },
-   "center": [
-    0.018567,
-    1.508313,
-    -0.002976
    ]
   },
   {
@@ -1590,12 +1524,12 @@
    "triangles": {
     "low": 60,
     "medium": 100,
-    "full": 166
+    "full": 168
    },
    "vertices": {
     "low": 32,
     "medium": 52,
-    "full": 85
+    "full": 86
    },
    "bbox": {
     "min": [
@@ -1623,12 +1557,12 @@
    "triangles": {
     "low": 60,
     "medium": 132,
-    "full": 280
+    "full": 284
    },
    "vertices": {
     "low": 32,
     "medium": 68,
-    "full": 142
+    "full": 144
    },
    "bbox": {
     "min": [
@@ -1649,19 +1583,85 @@
    ]
   },
   {
+   "id": "lig.lateral_thyrohyoid_r",
+   "source_objects": [
+    "Lateral thyrohyoid ligament (built).r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.021574,
+     1.498605,
+     0.000863
+    ],
+    "max": [
+     -0.018244,
+     1.507814,
+     0.004095
+    ]
+   },
+   "center": [
+    -0.019909,
+    1.50321,
+    0.002479
+   ]
+  },
+  {
+   "id": "lig.lateral_thyrohyoid_l",
+   "source_objects": [
+    "Lateral thyrohyoid ligament (built).l"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 100,
+    "full": 160
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 52,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     0.018244,
+     1.498605,
+     0.000863
+    ],
+    "max": [
+     0.021574,
+     1.507814,
+     0.004095
+    ]
+   },
+   "center": [
+    0.019909,
+    1.50321,
+    0.002479
+   ]
+  },
+  {
    "id": "lig.quadrangular_membrane_r",
    "source_objects": [
     "Quadrangular membrane (built).r"
    ],
    "triangles": {
     "low": 58,
-    "medium": 154,
-    "full": 330
+    "medium": 156,
+    "full": 332
    },
    "vertices": {
     "low": 31,
-    "medium": 79,
-    "full": 167
+    "medium": 80,
+    "full": 168
    },
    "bbox": {
     "min": [
@@ -1688,13 +1688,13 @@
    ],
    "triangles": {
     "low": 58,
-    "medium": 154,
-    "full": 330
+    "medium": 156,
+    "full": 332
    },
    "vertices": {
     "low": 31,
-    "medium": 79,
-    "full": 167
+    "medium": 80,
+    "full": 168
    },
    "bbox": {
     "min": [
@@ -1844,72 +1844,6 @@
     0.001968,
     1.474246,
     0.020556
-   ]
-  },
-  {
-   "id": "lig.posterior_cricoarytenoid_r",
-   "source_objects": [
-    "Posterior crico-arytenoid ligament (built).r"
-   ],
-   "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
-   },
-   "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
-   },
-   "bbox": {
-    "min": [
-     -0.003657,
-     1.470374,
-     0.000856
-    ],
-    "max": [
-     -0.001403,
-     1.475294,
-     0.005231
-    ]
-   },
-   "center": [
-    -0.00253,
-    1.472834,
-    0.003043
-   ]
-  },
-  {
-   "id": "lig.posterior_cricoarytenoid_l",
-   "source_objects": [
-    "Posterior crico-arytenoid ligament (built).l"
-   ],
-   "triangles": {
-    "low": 60,
-    "medium": 100,
-    "full": 160
-   },
-   "vertices": {
-    "low": 32,
-    "medium": 52,
-    "full": 82
-   },
-   "bbox": {
-    "min": [
-     0.001401,
-     1.470374,
-     0.000856
-    ],
-    "max": [
-     0.003657,
-     1.475294,
-     0.005231
-    ]
-   },
-   "center": [
-    0.002529,
-    1.472834,
-    0.003043
    ]
   },
   {
