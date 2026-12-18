@@ -205,20 +205,75 @@ def lifted(m, keep, inner=0.0005, outer=0.0025):
     return shell(m, keep, inner, outer)
 
 
+def _cut(m, origin, normal):
+    """the part of m on the normal's side of a plane, cut cleanly (no saw-tooth edge)"""
+    return trimesh.intersections.slice_mesh_plane(m, plane_normal=normal, plane_origin=origin)
+
+
+def wrap(pts, sgn, ylo, yhi, th0, th1, gap=0.0006, thick=0.002, step=0.003, na=14, axis=None):
+    """a solid curved plate wrapping an organ that runs front to back (Blender y): for slices of its points
+    along y, the slice's centre and half widths (x, z); the plate covers the angles th0..th1 (degrees; 0 =
+    lateral, 90 = up, -90 = down; mirrored for the side), lifted gap off the surface, thick thick."""
+    u = np.array([0, 1.0, 0]) if axis is None else np.asarray(axis, float) / np.linalg.norm(axis)
+    e1 = np.cross(u, [0, 0, 1.0]); e1 /= np.linalg.norm(e1)
+    if e1[0] * sgn < 0: e1 = -e1                              # e1 points to the side, e2 up
+    e2 = np.cross(e1, u)
+    if e2[2] < 0: e2 = -e2
+    t = pts @ u
+    ys = np.arange(ylo, yhi + 1e-9, step); C, R = [], []
+    for y in ys:
+        s = pts[np.abs(t - y) < step]
+        a, b = s @ e1, s @ e2
+        C.append(u * y + e1 * (a.max() + a.min()) / 2 + e2 * (b.max() + b.min()) / 2); R.append([np.ptp(a) / 2, np.ptp(b) / 2])
+    C, R = np.array(C), np.array(R)
+    for a in (C, R):                                          # smooth along the organ
+        a[1:-1] = (a[:-2] + 2 * a[1:-1] + a[2:]) / 4
+    th = np.radians(np.linspace(th0, th1, na)); V = []
+    for c, (rx, rz) in zip(C, R):
+        for r in (gap, gap + thick):
+            for a in th:
+                V.append(c + e1 * (rx + r) * np.cos(a) + e2 * (rz + r) * np.sin(a))
+    V = np.array(V); n = len(ys); F = []
+    idx = lambda i, w, k: (i * 2 + w) * na + k
+    for i in range(n - 1):
+        for k in range(na - 1):
+            for w, flip in ((1, False), (0, True)):
+                q = [idx(i, w, k), idx(i + 1, w, k), idx(i + 1, w, k + 1), idx(i, w, k + 1)]
+                tri = [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]
+                F += [t[::-1] for t in tri] if flip else tri
+        for k, flip in ((0, False), (na - 1, True)):          # the plate's two long edges
+            q = [idx(i, 0, k), idx(i + 1, 0, k), idx(i + 1, 1, k), idx(i, 1, k)]
+            tri = [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]
+            F += [t[::-1] for t in tri] if flip else tri
+    for i, flip in ((0, False), (n - 1, True)):               # front and back ends
+        for k in range(na - 1):
+            q = [idx(i, 0, k), idx(i, 0, k + 1), idx(i, 1, k + 1), idx(i, 1, k)]
+            tri = [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]
+            F += [t[::-1] for t in tri] if flip else tri
+    F = np.array(F)
+    m = trimesh.Trimesh(V, F, process=False)
+    if m.volume < 0: F = F[:, ::-1]
+    return V, F
+
+
 def bulbospongiosus(world_full, side):
+    """its half of the bulb and the back of the corpus spongiosum, from the perineal body forward to where the
+    crura meet: the underside and its own side (the two halves meet at the median raphe below)"""
     sgn = -1 if side == 'r' else 1
     m = smooth_sub(world_full, 'Corpus spongiosum of penis')
-    fc, fn = m.triangles_center, m.face_normals
-    keep = (fc[:, 1] > -0.02) & (fn[:, 2] < 0.6) & (fc[:, 0] * sgn > -0.0004)     # bulb to the root, where the crura meet
-    return lifted(m, keep)
+    v = m.vertices
+    return wrap(v, sgn, -0.02, v[:, 1].max() - 0.002, -90, 75)   # (axis: front to back)
 
 
 def ischiocavernosus(world_full, side):
+    """over its crus: the medial, lower and lateral sides (VI sources: "ôm quanh ba mặt" of the crus)"""
     sgn = -1 if side == 'r' else 1
     m = smooth_sub(world_full, 'Corpus cavernosum of penis')
-    fc, fn = m.triangles_center, m.face_normals
-    keep = (fc[:, 1] > 0.004) & (fc[:, 0] * sgn > 0.009) & (fn[:, 2] < 0.6)
-    return lifted(m, keep)
+    v = m.vertices; v = v[(v[:, 0] * sgn > 0.008) & (v[:, 1] > 0.0)]
+    c = v.mean(0); u = np.linalg.svd(v - c)[2][0]               # the crus' own long axis
+    if u[1] < 0: u = -u
+    t = v @ u
+    return wrap(v, sgn, t.min() + 0.003, t.max() - 0.002, 150, 390, axis=u)
 
 
 def transverse_perineal(world_full, side, deep):

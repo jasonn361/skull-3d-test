@@ -11,6 +11,7 @@ Get BodyParts3D (only the files needed):
   git clone --filter=blob:none --no-checkout --depth 1 https://github.com/Kevin-Mattheus-Moerman/BodyParts3D.git BP
   cd BP && git checkout HEAD -- $(for f in FMA22876 FMA22877 FMA52735 FMA12519 FMA12520 FMA12521 FMA12522 FMA12523 \
       FMA12524 FMA12525 FMA9165 FMA9187 FMA9209 FMA9248 FMA9922 FMA9945 FMA9968; do echo assets/BodyParts3D_data/stl/$f.stl; done)
+Needs numpy, scipy, trimesh, shapely in the Blender venv.
 Run: /tmp/bvenv/bin/python -I tools/trunk_muscles/supplement.py BP_DIR [IN_BLEND] [OUT_BLEND]
 Then: REGION=trunk sh tools/muscles/run_all.sh OUT_BLEND ...
 """
