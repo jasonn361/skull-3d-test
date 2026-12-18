@@ -1,0 +1,1103 @@
+{
+ "version": 1,
+ "pack": "trunk_muscles",
+ "about": "Trunk muscles the bone data does not name (tools/trunk_muscles/build_content.py).",
+ "entities": [
+  {
+   "id": "muscle.trapezius",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.latissimus_dorsi",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ lưng rộng",
+    "vi_alt": [
+     "cơ lưng to"
+    ],
+    "en": "latissimus dorsi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rhomboid_major",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ trám lớn",
+    "vi_alt": [
+     "cơ hình thoi lớn"
+    ],
+    "en": "rhomboid major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rhomboid_minor",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ trám bé",
+    "vi_alt": [
+     "cơ hình thoi bé"
+    ],
+    "en": "rhomboid minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.levator_scapulae",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.serratus_posterior_superior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.serratus_posterior_inferior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.splenius_capitis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.splenius_cervicis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.iliocostalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.longissimus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dài",
+    "vi_alt": [
+     "cơ dài nhất"
+    ],
+    "en": "longissimus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.spinalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.semispinalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.multifidus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nhiều chân",
+    "vi_alt": [
+     "cơ đa chia"
+    ],
+    "en": "multifidus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rotatores",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.interspinales",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.intertransversarii",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.levatores_costarum",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_intercostals",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.internal_intercostals",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.innermost_intercostals",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.transversus_thoracis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang ngực",
+    "en": "transversus thoracis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.diaphragm",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_abdominis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thẳng bụng",
+    "vi_alt": [
+     "cơ thẳng to"
+    ],
+    "en": "rectus abdominis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pyramidalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ tháp",
+    "en": "pyramidalis"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.external_oblique",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.inguinal_ligament",
+   "layer": "muscle",
+   "names": {
+    "vi": "dây chằng bẹn",
+    "en": "inguinal ligament"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.internal_oblique",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chéo bụng trong",
+    "en": "internal oblique"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.transversus_abdominis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang bụng",
+    "en": "transversus abdominis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.linea_alba",
+   "layer": "muscle",
+   "names": {
+    "vi": "đường trắng",
+    "en": "linea alba"
+   },
+   "vi_status": "draft",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.quadratus_lumborum",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ vuông thắt lưng",
+    "en": "quadratus lumborum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.levator_ani",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.coccygeus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ cụt",
+    "vi_alt": [
+     "cơ ngồi cụt"
+    ],
+    "en": "coccygeus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_anal_sphincter",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.subcostales",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_sheath",
+   "layer": "muscle",
+   "names": {
+    "vi": "bao cơ thẳng bụng",
+    "en": "rectus sheath"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.cremaster",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ bìu",
+    "vi_alt": [
+     "cơ treo bìu"
+    ],
+    "en": "cremaster"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.bulbospongiosus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ hành xốp",
+    "vi_alt": [
+     "cơ hành hang"
+    ],
+    "en": "bulbospongiosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.ischiocavernosus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superficial_transverse_perineal",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang đáy chậu nông",
+    "vi_alt": [
+     "cơ ngang nông"
+    ],
+    "en": "superficial transverse perineal muscle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.deep_transverse_perineal",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "vi_alt": [
+     "cơ ngang sâu"
+    ],
+    "en": "deep transverse perineal muscle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_urethral_sphincter",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "m_back_superficial",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.trapezius",
+    "muscle.latissimus_dorsi",
+    "muscle.rhomboid_major",
+    "muscle.rhomboid_minor",
+    "muscle.levator_scapulae"
+   ]
+  },
+  {
+   "id": "m_back_intermediate",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.serratus_posterior_superior",
+    "muscle.serratus_posterior_inferior"
+   ]
+  },
+  {
+   "id": "m_back_deep",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "m_splenius",
+    "m_erector_spinae",
+    "m_transversospinales",
+    "m_segmental"
+   ]
+  },
+  {
+   "id": "m_splenius",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.splenius_capitis",
+    "muscle.splenius_cervicis"
+   ]
+  },
+  {
+   "id": "m_erector_spinae",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.iliocostalis",
+    "muscle.longissimus",
+    "muscle.spinalis"
+   ]
+  },
+  {
+   "id": "m_transversospinales",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.semispinalis",
+    "muscle.multifidus",
+    "muscle.rotatores"
+   ]
+  },
+  {
+   "id": "m_segmental",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.interspinales",
+    "muscle.intertransversarii"
+   ]
+  },
+  {
+   "id": "m_thoracic_wall",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.external_intercostals",
+    "muscle.internal_intercostals",
+    "muscle.innermost_intercostals",
+    "muscle.subcostales",
+    "muscle.transversus_thoracis",
+    "muscle.levatores_costarum"
+   ]
+  },
+  {
+   "id": "m_abdominal_anterolateral",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.rectus_abdominis",
+    "muscle.rectus_sheath",
+    "muscle.pyramidalis",
+    "muscle.external_oblique",
+    "muscle.inguinal_ligament",
+    "muscle.internal_oblique",
+    "muscle.cremaster",
+    "muscle.transversus_abdominis",
+    "muscle.linea_alba"
+   ]
+  },
+  {
+   "id": "m_abdominal_posterior",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.quadratus_lumborum"
+   ]
+  },
+  {
+   "id": "m_pelvic_diaphragm",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.levator_ani",
+    "muscle.coccygeus"
+   ]
+  },
+  {
+   "id": "m_urogenital_triangle",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "m_superficial_perineal",
+    "m_deep_perineal"
+   ]
+  },
+  {
+   "id": "m_superficial_perineal",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.superficial_transverse_perineal",
+    "muscle.bulbospongiosus",
+    "muscle.ischiocavernosus"
+   ]
+  },
+  {
+   "id": "m_deep_perineal",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.deep_transverse_perineal",
+    "muscle.external_urethral_sphincter"
+   ]
+  },
+  {
+   "id": "m_anal_triangle",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.external_anal_sphincter"
+   ]
+  },
+  {
+   "id": "atlas.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm ngang đốt đội",
+    "en": "transverse process of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm gai đốt trục",
+    "en": "spinous process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm ngang đốt trục",
+    "en": "transverse process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn II",
+    "en": "costal cartilage 2"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn V",
+    "en": "costal cartilage 5"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VI",
+    "en": "costal cartilage 6"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VII",
+    "en": "costal cartilage 7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "coccyx",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cụt",
+    "en": "coccyx"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.anterior_superior_iliac_spine",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "gai chậu trước trên",
+    "en": "anterior superior iliac spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.iliac_crest",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mào chậu",
+    "en": "iliac crest"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischial_spine",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "gai ngồi",
+    "en": "ischial spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischial_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "ụ ngồi",
+    "en": "ischial tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischiopubic_ramus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "ngành ngồi mu",
+    "en": "ischiopubic ramus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pecten_pubis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đường lược xương mu",
+    "en": "pecten pubis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.posterior_superior_iliac_spine",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "gai chậu sau trên",
+    "en": "posterior superior iliac spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubic_crest",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mào mu",
+    "en": "pubic crest"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubic_tubercle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "củ mu",
+    "en": "pubic tubercle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương mu",
+    "en": "pubis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "joint.pubic_symphysis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "khớp mu",
+    "en": "pubic symphysis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.external_occipital_protuberance",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "ụ chẩm ngoài",
+    "en": "external occipital protuberance"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.superior_nuchal_line",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đường gáy trên",
+    "en": "superior nuchal line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn X",
+    "en": "tenth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XI",
+    "en": "eleventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XII",
+    "en": "twelfth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn II",
+    "en": "second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn III",
+    "en": "third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IV",
+    "en": "fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn V",
+    "en": "fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "rãnh sườn V",
+    "en": "costal groove of the fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.angle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "góc sườn VI",
+    "en": "angle of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.body",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "thân sườn VI",
+    "en": "body of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VII",
+    "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8.angle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "góc sườn VIII",
+    "en": "angle of the eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IX",
+    "en": "ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9.angle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "góc sườn IX",
+    "en": "angle of the ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9.body",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "thân sườn IX",
+    "en": "body of the ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cùng",
+    "en": "sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scapula.medial_border",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "bờ trong",
+    "en": "medial border"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.mastoid_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm chũm",
+    "en": "mastoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ",
+    "en": "transverse process of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VII",
+    "en": "spinous process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ VII",
+    "en": "transverse process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng I",
+    "en": "L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng II",
+    "en": "L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng III",
+    "en": "L3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm gai đốt sống thắt lưng",
+    "en": "spinous process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng",
+    "en": "transverse process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.lamina",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mảnh cung đốt sống ngực",
+    "en": "lamina of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm gai đốt sống ngực",
+    "en": "spinous process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực",
+    "en": "transverse process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "xiphoid_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm mũi kiếm",
+    "en": "xiphoid process"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import { getLang, t } from './i18n.js';
 import { readJson } from './joined.js';
+import { fetchRetry } from './net.js';
 
 // A row, fact or tip with a langs list is shown only on a page in one of those languages (none = both).
 export const langOk = ( row, lang = getLang() ) => ! row?.langs || ! lang || row.langs.includes( lang );
@@ -10,7 +11,7 @@ async function read( url ) {
   if ( ! url ) return null;
   try {
     if ( Array.isArray( url ) ) return await readJson( url );
-    const response = await fetch( url, { cache: 'no-cache' } );
+    const response = await fetchRetry( url, { cache: 'no-cache' } );
     return response.ok ? await response.json() : null;
   } catch { return null; }
 }
