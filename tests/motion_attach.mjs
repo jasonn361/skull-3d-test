@@ -25,16 +25,25 @@ for (const id of ids) {
       for (let a = -n; a <= n; a++) for (let c = -n; c <= n; c++) for (let d = -n; d <= n; d++) { const l = hash.get((cx + a) + ',' + (cy + c) + ',' + (cz + d)); if (!l) continue;
         for (let j = 0; j < l.length; j += 2) { const P = bones[l[j]][1].mesh.geometry.getAttribute('position'); const dx = P.getX(l[j + 1]) - x, dy = P.getY(l[j + 1]) - y, dz = P.getZ(l[j + 1]) - z, dd = dx * dx + dy * dy + dz * dz; if (dd < bd) { bd = dd; best = [l[j], l[j + 1]]; } } }
       return best; };
+    // the nearest point of any OTHER bone (for joint points, see below)
+    const nearOther = (x, y, z, R, not) => { let best = null, bd = R * R; const cx = Math.floor(x / H), cy = Math.floor(y / H), cz = Math.floor(z / H), n = Math.ceil(R / H);
+      for (let a = -n; a <= n; a++) for (let c = -n; c <= n; c++) for (let d = -n; d <= n; d++) { const l = hash.get((cx + a) + ',' + (cy + c) + ',' + (cz + d)); if (!l) continue;
+        for (let j = 0; j < l.length; j += 2) { if (l[j] === not) continue; const P = bones[l[j]][1].mesh.geometry.getAttribute('position'); const dx = P.getX(l[j + 1]) - x, dy = P.getY(l[j + 1]) - y, dz = P.getZ(l[j + 1]) - z, dd = dx * dx + dy * dy + dz * dz; if (dd < bd) { bd = dd; best = [l[j], l[j + 1]]; } } }
+      return best; };
     const part = v.parts.get(id), g = part.mesh.geometry, pos = g.getAttribute('position');
     const rest = pos.array.slice(); const M0 = part.mesh.matrix.clone();
     // attached points at rest: within 2.5 mm of a bone vertex
     const T = window.THREE || null;
-    const att = []; for (let i = 0; i < pos.count; i += 2) { const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1]]); }
+    const att = []; for (let i = 0; i < pos.count; i += 2) { const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
     rng.value = '1'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400));
     const W = part.mesh.matrix.elements, ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
     let drift = 0, bad = 0;
-    for (const [i, bi, vi] of att) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
-      const [bx, by, bz] = ap(bm, BP.getX(vi), BP.getY(vi), BP.getZ(vi)); const d = Math.hypot(x - bx, y - by, z - bz); drift = Math.max(drift, d); if (d > 0.008) bad++; }
+    for (const [i, bi, vi, o] of att) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
+      const [bx, by, bz] = ap(bm, BP.getX(vi), BP.getY(vi), BP.getZ(vi));
+      // (2026-12-18, the person's choice; trunk + soft tissue threads) a point at a joint, within 2.5 mm of two bones whose points
+      // end more than 5 mm apart (the sternum and a depressed rib's cartilage), can't stay on both: it is not counted. Every other point keeps the 5 mm limit.
+      if (o) { const om = bones[o[0]][1].mesh.matrix.elements, OP = bones[o[0]][1].mesh.geometry.getAttribute('position'); const [ox, oy, oz] = ap(om, OP.getX(o[1]), OP.getY(o[1]), OP.getZ(o[1]));
+        if (Math.hypot(ox - bx, oy - by, oz - bz) > 0.005) continue; } const d = Math.hypot(x - bx, y - by, z - bz); drift = Math.max(drift, d); if (d > 0.008) bad++; }
     // penetration: points outside bone at rest (>3 mm from any bone vertex... or outward) that end inside a bone that moved/stayed:
     // test against bone vertices transformed: nearest moved-bone vertex with normal pointing away from the point, deeper than 3 mm
     const moved = bones.map(([k, q]) => q.mesh.matrix.elements);
