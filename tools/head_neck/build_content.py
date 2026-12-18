@@ -297,7 +297,7 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
              for h, g in heads.items()]
     if MID == 'larynx_cartilages':
         nodes.append({'kind': 'region', 'id': 'larynx', 'label': {'vi': 'Thanh quản', 'en': 'Larynx'},
-                      'children': [{'kind': 'layer', 'layer': 'bone', 'children': [{'kind': 'group', 'id': 'larynx', 'label': {'vi': 'Các sụn thanh quản', 'en': 'Laryngeal cartilages'},
+                      'children': [{'kind': 'layer', 'layer': 'bone', 'children': [{'kind': 'group', 'id': 'larynx_cartilages', 'card': 'larynx', 'label': {'vi': 'Các sụn thanh quản', 'en': 'Laryngeal cartilages'},
                                                                                     'children': list(dict.fromkeys(pid[:-2] if pid.endswith(('_r', '_l')) else pid for pid, *_ in CARTILAGES))}]}]})
     tree = {'version': 2, 'section': {'id': MID}, 'label': LABEL[MID], 'nodes': nodes}
 
