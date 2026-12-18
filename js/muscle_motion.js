@@ -13,8 +13,13 @@
 import * as THREE from 'three';
 
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
-export const SHORT_COLOUR = '#C8372B', LONG_COLOUR = '#EDB9AC'; // shortening: a deeper red; stretched: paler
-const THICKEN = 0.22, THIN = 0.12; // at the full action, a share of each point's distance from the muscle's long axis
+// (2026-12-18, the person: contracting and stretching must be obvious) shortening: a strong red; stretched:
+// amber (not blue: blue is the selection's outline). The colour grows with the action, from the muscle's own red
+// at rest. (Arrows on the muscles were removed at the person's ask, 2026-12-18.)
+export const SHORT_COLOUR = '#D4231B', LONG_COLOUR = '#F0A92E';
+const REST_COLOUR = '#C9675C';
+const THICKEN = 0.75, THIN = 0.4; // (person 2026-12-18: exaggerated, so it is plain to see) at the full action, a share of each point's distance from the muscle's long axis
+const mixHex = ( a, b, k ) => '#' + new THREE.Color( a ).lerp( new THREE.Color( b ), k ).getHexString();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
 export class MuscleMotion {
@@ -115,7 +120,7 @@ export class MuscleMotion {
       const tmp = _v1.copy( R0 ).sub( ax.c );
       const along = tmp.dot( ax.d );
       const u = Math.min( 1, Math.abs( along / ax.half ) );
-      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 2;
+      const k = e.k * Math.cos( u * Math.PI / 2 ) ** 1.5; // (the ends stay on their bones)
       P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
     }
     for ( const { j, M, band } of e.bends ) {
@@ -153,8 +158,10 @@ export class MuscleMotion {
     const v = this.v;
     const tints = new Map();
     if ( this.highlight ) {
-      for ( const id of this.shortening ) tints.set( id, SHORT_COLOUR );
-      for ( const id of this.stretched ) tints.set( id, LONG_COLOUR );
+      // (in steps of a tenth: a handful of tones, not a new one every frame)
+      const k = Math.round( smooth( 0, 0.6, this.t ) * 10 ) / 10;
+      for ( const id of this.shortening ) tints.set( id, mixHex( REST_COLOUR, SHORT_COLOUR, 0.35 + 0.65 * k ) );
+      for ( const id of this.stretched ) tints.set( id, mixHex( REST_COLOUR, LONG_COLOUR, 0.35 + 0.65 * k ) );
     }
     if ( tints.size || this._tinted ) v.setTints?.( tints.size ? tints : null );
     this._tinted = tints.size > 0;
