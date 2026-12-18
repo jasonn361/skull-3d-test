@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "about": "Memory tips for the nerves of the upper limb. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {},
+ "checked": {
+  "nerve.brachial_plexus_roots": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.superior_trunk": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.middle_trunk": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.inferior_trunk": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.lateral_cord": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.medial_cord": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.posterior_cord": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.dorsal_scapular": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.long_thoracic": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.subclavian": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.suprascapular": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.lateral_pectoral": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.medial_pectoral": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.upper_subscapular": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.lower_subscapular": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.thoracodorsal": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.musculocutaneous": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.median": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.ulnar": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.radial": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.axillary": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.medial_cutaneous_arm": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ],
+  "nerve.medial_cutaneous_forearm": [
+   "wp-anatomy-mnemonics",
+   "tma-brachial-plexus",
+   "yhn-than-kinh-chi-tren"
+  ]
+ }
+}

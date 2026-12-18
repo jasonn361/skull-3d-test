@@ -1,0 +1,167 @@
+"""Arm muscles: nerve and blood supply, and memory tips (2026-12-18).
+
+Every row has two independent sources that agree (key -> source id in SRC2 / data.SRC). Where one source names two
+arteries and another names one of them, the row lists every source and each artery is named by two of them.
+Nerves: Wikipedia "List of skeletal muscles" + the UAMS upper-limb muscle tables. Arteries: the same two, with
+Kenhub's muscle pages where one of them names none or a different branch.
+
+Vietnamese nerve and artery names: the usual course forms (thần kinh cơ bì, động mạch cùng vai – ngực,
+động mạch quặt ngược quay, cung động mạch gan tay nông ...).
+
+Tips: real mnemonics only, each found on two sources: SITS (rotator cuff), PAD-DAB (interossei), LOAF (median
+nerve in the hand). The other muscles list the sources searched under "checked" (no real tip exists there).
+"""
+
+SRC2 = {
+    'uams': 'uams-upper-limb-muscles',
+    'khfcr': 'kh-flexor-carpi-radialis-muscle',
+    'khsup': 'kh-supinator-muscle',
+    'khedm': 'kh-extensor-digiti-minimi-muscle',
+    'khei': 'kh-extensor-indicis-muscle',
+    'khapb': 'kh-abductor-pollicis-brevis-muscle',
+    'khfpb': 'kh-flexor-pollicis-brevis-muscle',
+    'khop': 'kh-opponens-pollicis-muscle',
+    'rpsits': 'radiopaedia-rotator-cuff-mnemonic',
+    'khrc': 'kh-rotator-cuff',
+    'rphand': 'radiopaedia-hand-intrinsic-mnemonic',
+    'wpio': 'wp-interosseous-muscles-hand',
+    'gploaf': 'gpnotebook-loaf-muscles',
+}
+_kh = lambda slug, title: {'id': 'kh-' + slug, 'title': title + ' (Kenhub)', 'publisher': 'kenhub',
+                           'url': 'https://www.kenhub.com/en/library/anatomy/' + slug, 'licence': 'all rights reserved; read and cite only',
+                           'use': 'cite', 'lang': 'en'}
+SOURCES2 = [
+    {'id': 'uams-upper-limb-muscles', 'title': 'Muscles of the upper limb (UAMS anatomy tables)', 'publisher': 'uams',
+     'url': 'https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/',
+     'licence': 'not stated; read and cite only', 'use': 'cite', 'lang': 'en'},
+    _kh('flexor-carpi-radialis-muscle', 'Flexor carpi radialis muscle'),
+    _kh('supinator-muscle', 'Supinator muscle'),
+    _kh('extensor-digiti-minimi-muscle', 'Extensor digiti minimi muscle'),
+    _kh('extensor-indicis-muscle', 'Extensor indicis muscle'),
+    _kh('abductor-pollicis-brevis-muscle', 'Abductor pollicis brevis muscle'),
+    _kh('flexor-pollicis-brevis-muscle', 'Flexor pollicis brevis muscle'),
+    _kh('opponens-pollicis-muscle', 'Opponens pollicis muscle'),
+    {'id': 'kh-rotator-cuff', 'title': 'Rotator cuff (Kenhub)', 'publisher': 'kenhub', 'url': 'https://www.kenhub.com/en/library/anatomy/the-rotator-cuff',
+     'licence': 'all rights reserved; read and cite only', 'use': 'cite', 'lang': 'en'},
+    {'id': 'radiopaedia-rotator-cuff-mnemonic', 'title': 'Rotator cuff (mnemonic) (Radiopaedia)', 'publisher': 'radiopaedia',
+     'url': 'https://radiopaedia.org/articles/rotator-cuff-mnemonic', 'licence': 'CC BY-NC-SA 3.0', 'use': 'cite', 'lang': 'en'},
+    {'id': 'radiopaedia-hand-intrinsic-mnemonic', 'title': 'Intrinsic muscles of the hand (mnemonic) (Radiopaedia)', 'publisher': 'radiopaedia',
+     'url': 'https://radiopaedia.org/articles/intrinsic-muscles-of-the-hand-mnemonic', 'licence': 'CC BY-NC-SA 3.0', 'use': 'cite', 'lang': 'en'},
+    {'id': 'wp-interosseous-muscles-hand', 'title': 'Interosseous muscles of the hand (Wikipedia)', 'publisher': 'wikipedia',
+     'url': 'https://en.wikipedia.org/wiki/Interosseous_muscles_of_the_hand', 'licence': 'CC BY-SA 4.0', 'use': 'cite', 'lang': 'en'},
+    {'id': 'gpnotebook-loaf-muscles', 'title': 'LOAF muscles (GPnotebook)', 'publisher': 'gpnotebook',
+     'url': 'https://gpnotebook.com/pages/musculoskeletal-medicine/loaf-muscles', 'licence': 'all rights reserved; read and cite only', 'use': 'cite', 'lang': 'en'},
+]
+
+# nerve phrases (en with article, vi)
+_N = {
+    'pect': ('the lateral and medial pectoral nerves', 'thần kinh ngực ngoài và thần kinh ngực trong'),
+    'medpect': ('the medial pectoral nerve', 'thần kinh ngực trong'),
+    'subcl': ('the nerve to subclavius', 'thần kinh dưới đòn'),
+    'ltn': ('the long thoracic nerve', 'thần kinh ngực dài'),
+    'ax': ('the axillary nerve', 'thần kinh nách'),
+    'ssc': ('the suprascapular nerve', 'thần kinh trên vai'),
+    'lss': ('the lower subscapular nerve', 'thần kinh dưới vai dưới'),
+    'uls': ('the upper and lower subscapular nerves', 'thần kinh dưới vai trên và thần kinh dưới vai dưới'),
+    'mc': ('the musculocutaneous nerve', 'thần kinh cơ bì'),
+    'rad': ('the radial nerve', 'thần kinh quay'),
+    'pin': ('the deep branch of the radial nerve (posterior interosseous nerve)', 'nhánh sâu thần kinh quay (thần kinh gian cốt sau)'),
+    'med': ('the median nerve', 'thần kinh giữa'),
+    'ain': ('the anterior interosseous branch of the median nerve', 'nhánh gian cốt trước của thần kinh giữa'),
+    'fdp': ('the median nerve (anterior interosseous branch, lateral half) and the ulnar nerve (medial half)',
+            'thần kinh giữa (nhánh gian cốt trước, nửa ngoài) và thần kinh trụ (nửa trong)'),
+    'rec': ('the recurrent branch of the median nerve', 'nhánh quặt ngược (nhánh mô cái) của thần kinh giữa'),
+    'uln': ('the ulnar nerve', 'thần kinh trụ'),
+    'dun': ('the deep branch of the ulnar nerve', 'nhánh sâu thần kinh trụ'),
+    'lumb': ('the median nerve (lateral two) and the deep branch of the ulnar nerve (medial two)',
+             'thần kinh giữa (hai cơ ngoài) và nhánh sâu thần kinh trụ (hai cơ trong)'),
+}
+NERVE = {
+    'pectoralis_major': 'pect', 'pectoralis_minor': 'medpect', 'subclavius': 'subcl', 'serratus_anterior': 'ltn',
+    'deltoid': 'ax', 'supraspinatus': 'ssc', 'infraspinatus': 'ssc', 'teres_minor': 'ax', 'teres_major': 'lss',
+    'subscapularis': 'uls', 'biceps_brachii': 'mc', 'coracobrachialis': 'mc', 'brachialis': 'mc', 'triceps_brachii': 'rad',
+    'anconeus': 'rad', 'pronator_teres': 'med', 'flexor_carpi_radialis': 'med', 'palmaris_longus': 'med',
+    'flexor_carpi_ulnaris': 'uln', 'flexor_digitorum_superficialis': 'med', 'flexor_digitorum_profundus': 'fdp',
+    'flexor_pollicis_longus': 'ain', 'pronator_quadratus': 'ain', 'brachioradialis': 'rad',
+    'extensor_carpi_radialis_longus': 'rad', 'extensor_carpi_radialis_brevis': 'rad', 'supinator': 'pin',
+    'extensor_digitorum': 'pin', 'extensor_digiti_minimi': 'pin', 'extensor_carpi_ulnaris': 'pin',
+    'abductor_pollicis_longus': 'pin', 'extensor_pollicis_brevis': 'pin', 'extensor_pollicis_longus': 'pin',
+    'extensor_indicis': 'pin', 'abductor_pollicis_brevis': 'rec', 'flexor_pollicis_brevis': 'rec', 'opponens_pollicis': 'rec',
+    'adductor_pollicis': 'dun', 'abductor_digiti_minimi_hand': 'dun', 'flexor_digiti_minimi_brevis_hand': 'dun',
+    'opponens_digiti_minimi': 'dun', 'lumbricals_hand': 'lumb', 'palmar_interossei': 'dun', 'dorsal_interossei_hand': 'dun',
+}
+NERVE_SRC = ['wp', 'uams']
+
+# artery phrases (en with article, vi) and the sources per muscle
+_A = {
+    'pecbr': ('the pectoral branch of the thoracoacromial artery', 'nhánh ngực của động mạch cùng vai – ngực'),
+    'clavbr': ('the clavicular branch of the thoracoacromial artery', 'nhánh đòn của động mạch cùng vai – ngực'),
+    'latth': ('the lateral thoracic artery', 'động mạch ngực ngoài'),
+    'pch': ('the posterior circumflex humeral artery', 'động mạch mũ cánh tay sau'),
+    'ssa': ('the suprascapular artery', 'động mạch trên vai'),
+    'csa': ('the circumflex scapular artery', 'động mạch mũ vai'),
+    'sub': ('the subscapular artery', 'động mạch dưới vai'),
+    'brach': ('the brachial artery', 'động mạch cánh tay'),
+    'radrec': ('the radial recurrent artery', 'động mạch quặt ngược quay'),
+    'deep': ('the deep artery of the arm', 'động mạch cánh tay sâu'),
+    'iorec': ('the recurrent interosseous artery', 'động mạch quặt ngược gian cốt'),
+    'uln': ('the ulnar artery', 'động mạch trụ'),
+    'rad': ('the radial artery', 'động mạch quay'),
+    'aia': ('the anterior interosseous artery', 'động mạch gian cốt trước'),
+    'pia': ('the posterior interosseous artery', 'động mạch gian cốt sau'),
+    'sup': ('the radial recurrent and recurrent interosseous arteries', 'động mạch quặt ngược quay và động mạch quặt ngược gian cốt'),
+    'fcr': ('branches of the ulnar and radial arteries', 'các nhánh của động mạch trụ và động mạch quay'),
+    'spb': ('the superficial palmar branch of the radial artery', 'nhánh gan tay nông của động mạch quay'),
+    'dpa': ('the deep palmar arch', 'cung động mạch gan tay sâu'),
+    'spa': ('the superficial palmar arch', 'cung động mạch gan tay nông'),
+    'pma': ('the palmar metacarpal arteries', 'các động mạch gan đốt bàn tay'),
+    'dma': ('the dorsal and palmar metacarpal arteries', 'các động mạch mu đốt bàn tay và gan đốt bàn tay'),
+}
+BLOOD = {
+    'pectoralis_major': ('pecbr', ['wp', 'uams']), 'pectoralis_minor': ('pecbr', ['wp', 'uams']),
+    'subclavius': ('clavbr', ['wp', 'uams']), 'serratus_anterior': ('latth', ['wp', 'uams']),
+    'deltoid': ('pch', ['wp', 'uams']), 'supraspinatus': ('ssa', ['wp', 'uams']), 'infraspinatus': ('ssa', ['wp', 'uams']),
+    'teres_minor': ('csa', ['wp', 'uams']), 'teres_major': ('csa', ['wp', 'uams']), 'subscapularis': ('sub', ['wp', 'uams']),
+    'biceps_brachii': ('brach', ['wp', 'uams']), 'coracobrachialis': ('brach', ['wp', 'uams']),
+    'brachialis': ('radrec', ['wp', 'uams']), 'triceps_brachii': ('deep', ['wp', 'uams']), 'anconeus': ('iorec', ['wp', 'uams']),
+    'pronator_teres': ('uln', ['wp', 'uams']), 'flexor_carpi_radialis': ('fcr', ['wp', 'uams', 'khfcr']),
+    'palmaris_longus': ('uln', ['wp', 'uams']), 'flexor_carpi_ulnaris': ('uln', ['wp', 'uams']),
+    'flexor_digitorum_superficialis': ('uln', ['wp', 'uams']), 'flexor_digitorum_profundus': ('aia', ['wp', 'uams']),
+    'flexor_pollicis_longus': ('aia', ['wp', 'uams']), 'pronator_quadratus': ('aia', ['wp', 'uams']),
+    'brachioradialis': ('radrec', ['wp', 'uams']), 'extensor_carpi_radialis_longus': ('rad', ['wp', 'uams']),
+    'extensor_carpi_radialis_brevis': ('rad', ['wp', 'uams']), 'supinator': ('sup', ['wp', 'uams', 'khsup']),
+    'extensor_digitorum': ('pia', ['wp', 'uams']), 'extensor_digiti_minimi': ('pia', ['wp', 'khedm']),
+    'extensor_carpi_ulnaris': ('uln', ['wp', 'uams']), 'abductor_pollicis_longus': ('pia', ['wp', 'uams']),
+    'extensor_pollicis_brevis': ('pia', ['wp', 'uams']), 'extensor_pollicis_longus': ('pia', ['wp', 'uams']),
+    'extensor_indicis': ('pia', ['uams', 'khei']), 'abductor_pollicis_brevis': ('spb', ['uams', 'khapb']),
+    'flexor_pollicis_brevis': ('spb', ['uams', 'khfpb']), 'opponens_pollicis': ('spb', ['uams', 'khop']),
+    'adductor_pollicis': ('dpa', ['wp', 'uams']), 'abductor_digiti_minimi_hand': ('uln', ['wp', 'uams']),
+    'flexor_digiti_minimi_brevis_hand': ('uln', ['wp', 'uams']), 'opponens_digiti_minimi': ('uln', ['wp', 'uams']),
+    'lumbricals_hand': ('spa', ['wp', 'uams']), 'palmar_interossei': ('pma', ['wp', 'uams']),
+    'dorsal_interossei_hand': ('dma', ['wp', 'uams']),
+}
+
+# real mnemonics: (id, [muscles], en text, vi text, en why, vi why, [source keys])
+TIPS = [
+    ('sits', ['supraspinatus', 'infraspinatus', 'teres_minor', 'subscapularis'],
+     'SITS: the four rotator cuff muscles. Supraspinatus, Infraspinatus, Teres minor, Subscapularis.',
+     '“SITS” (giữ nguyên tiếng Anh): bốn cơ chóp xoay. Supraspinatus (cơ trên gai), Infraspinatus (cơ dưới gai), Teres minor (cơ tròn bé), Subscapularis (cơ dưới vai).',
+     'The first three insert on the greater tubercle of the humerus in that order from top to bottom; subscapularis inserts alone on the lesser tubercle.',
+     'Ba cơ đầu bám tận vào củ lớn xương cánh tay theo thứ tự từ trên xuống; cơ dưới vai bám tận riêng vào củ bé.',
+     ['rpsits', 'khrc']),
+    ('padab', ['palmar_interossei', 'dorsal_interossei_hand'],
+     'PAD-DAB: Palmar interossei ADduct, Dorsal interossei ABduct the fingers.',
+     '“PAD-DAB” (giữ nguyên tiếng Anh): Palmar ADduct, Dorsal ABduct. Các cơ gian cốt gan tay khép, các cơ gian cốt mu tay dạng các ngón tay.',
+     'Adduction and abduction are measured from the line through the middle finger.',
+     'Khép và dạng các ngón tay được tính theo đường trục đi qua ngón giữa.',
+     ['wpio', 'rphand']),
+    ('loaf', ['lumbricals_hand', 'opponens_pollicis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis'],
+     'LOAF: the hand muscles the median nerve supplies. Lateral two Lumbricals, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis.',
+     '“LOAF” (giữ nguyên tiếng Anh): các cơ bàn tay do thần kinh giữa chi phối. Lumbricals (hai cơ giun ngoài), Opponens pollicis (cơ đối ngón cái), Abductor pollicis brevis (cơ dạng ngón cái ngắn), Flexor pollicis brevis (cơ gấp ngón cái ngắn).',
+     'Every other muscle of the hand is supplied by the ulnar nerve.',
+     'Các cơ còn lại của bàn tay do thần kinh trụ chi phối.',
+     ['rphand', 'gploaf']),
+]
+# sources searched for the muscles with no real tip
+SEARCHED = ['wp-list-skeletal-muscles', 'tma-pectoral-muscles', 'tma-shoulder-intrinsic', 'tma-anterior-forearm',
+            'tma-posterior-forearm', 'tma-hand-muscles', 'radiopaedia-hand-intrinsic-mnemonic', 'wp-anatomy-mnemonics']

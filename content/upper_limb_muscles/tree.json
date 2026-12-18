@@ -1,0 +1,260 @@
+{
+ "version": 2,
+ "section": {
+  "id": "upper_limb_muscles"
+ },
+ "label": {
+  "vi": "Cơ chi trên",
+  "en": "Muscles of the upper limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "m_shoulder",
+   "label": {
+    "vi": "Vai",
+    "en": "Shoulder"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_axilla_ant",
+       "label": {
+        "vi": "Các cơ thành trước nách",
+        "en": "Muscles of the anterior wall of the axilla"
+       },
+       "children": [
+        "muscle.pectoralis_major",
+        "muscle.pectoralis_minor",
+        "muscle.subclavius"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_axilla_med",
+       "label": {
+        "vi": "Cơ thành trong nách",
+        "en": "Muscle of the medial wall of the axilla"
+       },
+       "children": [
+        "muscle.serratus_anterior"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_shoulder",
+       "label": {
+        "vi": "Các cơ vùng vai",
+        "en": "Muscles of the shoulder"
+       },
+       "children": [
+        "muscle.deltoid",
+        "muscle.supraspinatus",
+        "muscle.infraspinatus",
+        "muscle.teres_minor",
+        "muscle.teres_major",
+        "muscle.subscapularis"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "m_arm",
+   "label": {
+    "vi": "Cánh tay",
+    "en": "Arm"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_arm_ant",
+       "label": {
+        "vi": "Các cơ vùng cánh tay trước",
+        "en": "Muscles of the anterior arm"
+       },
+       "children": [
+        "muscle.biceps_brachii",
+        "muscle.coracobrachialis",
+        "muscle.brachialis"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_arm_post",
+       "label": {
+        "vi": "Các cơ vùng cánh tay sau",
+        "en": "Muscles of the posterior arm"
+       },
+       "children": [
+        "muscle.triceps_brachii"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "m_forearm",
+   "label": {
+    "vi": "Cẳng tay",
+    "en": "Forearm"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_forearm_ant_superficial",
+       "label": {
+        "vi": "Các cơ vùng cẳng tay trước: lớp nông",
+        "en": "Anterior forearm: superficial layer"
+       },
+       "children": [
+        "muscle.pronator_teres",
+        "muscle.flexor_carpi_radialis",
+        "muscle.palmaris_longus",
+        "muscle.flexor_carpi_ulnaris"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_forearm_ant_middle",
+       "label": {
+        "vi": "Các cơ vùng cẳng tay trước: lớp giữa",
+        "en": "Anterior forearm: middle layer"
+       },
+       "children": [
+        "muscle.flexor_digitorum_superficialis"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_forearm_ant_deep",
+       "label": {
+        "vi": "Các cơ vùng cẳng tay trước: lớp sâu",
+        "en": "Anterior forearm: deep layer"
+       },
+       "children": [
+        "muscle.flexor_digitorum_profundus",
+        "muscle.flexor_pollicis_longus",
+        "muscle.pronator_quadratus"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_forearm_post_lateral",
+       "label": {
+        "vi": "Các cơ vùng cẳng tay sau: nhóm ngoài",
+        "en": "Posterior forearm: lateral group"
+       },
+       "children": [
+        "muscle.brachioradialis",
+        "muscle.extensor_carpi_radialis_longus",
+        "muscle.extensor_carpi_radialis_brevis",
+        "muscle.supinator"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_forearm_post_superficial",
+       "label": {
+        "vi": "Các cơ vùng cẳng tay sau: lớp nông",
+        "en": "Posterior forearm: superficial layer"
+       },
+       "children": [
+        "muscle.extensor_digitorum",
+        "muscle.extensor_digiti_minimi",
+        "muscle.extensor_carpi_ulnaris",
+        "muscle.anconeus"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_forearm_post_deep",
+       "label": {
+        "vi": "Các cơ vùng cẳng tay sau: lớp sâu",
+        "en": "Posterior forearm: deep layer"
+       },
+       "children": [
+        "muscle.abductor_pollicis_longus",
+        "muscle.extensor_pollicis_brevis",
+        "muscle.extensor_pollicis_longus",
+        "muscle.extensor_indicis"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "m_hand",
+   "label": {
+    "vi": "Bàn tay",
+    "en": "Hand"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_thenar",
+       "label": {
+        "vi": "Các cơ mô cái",
+        "en": "Thenar muscles"
+       },
+       "children": [
+        "muscle.abductor_pollicis_brevis",
+        "muscle.flexor_pollicis_brevis",
+        "muscle.opponens_pollicis",
+        "muscle.adductor_pollicis"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_hypothenar",
+       "label": {
+        "vi": "Các cơ mô út",
+        "en": "Hypothenar muscles"
+       },
+       "children": [
+        "muscle.abductor_digiti_minimi_hand",
+        "muscle.flexor_digiti_minimi_brevis_hand",
+        "muscle.opponens_digiti_minimi"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_hand_middle",
+       "label": {
+        "vi": "Các cơ mô giữa",
+        "en": "Muscles of the central compartment"
+       },
+       "children": [
+        "muscle.lumbricals_hand",
+        "muscle.palmar_interossei",
+        "muscle.dorsal_interossei_hand"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

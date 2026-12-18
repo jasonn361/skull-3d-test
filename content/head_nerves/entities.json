@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "pack": "head_nerves",
+ "about": "The cranial nerves (tools/nerves/build_content.py head).",
+ "entities": [
+  {
+   "id": "nerve.olfactory",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh khứu giác",
+    "en": "olfactory nerve",
+    "vi_alt": [
+     "thần kinh sọ I"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.optic",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh thị giác",
+    "en": "optic nerve",
+    "vi_alt": [
+     "thần kinh sọ II"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.oculomotor",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh vận nhãn",
+    "en": "oculomotor nerve",
+    "vi_alt": [
+     "thần kinh sọ III"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.trochlear",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh ròng rọc",
+    "en": "trochlear nerve",
+    "vi_alt": [
+     "thần kinh sọ IV"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.trigeminal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh sinh ba",
+    "en": "trigeminal nerve",
+    "vi_alt": [
+     "thần kinh sọ V",
+     "thần kinh tam thoa"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.ophthalmic",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh mắt",
+    "en": "ophthalmic nerve",
+    "vi_alt": [
+     "V1"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.maxillary",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh hàm trên",
+    "en": "maxillary nerve",
+    "vi_alt": [
+     "V2"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.mandibular",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh hàm dưới",
+    "en": "mandibular nerve",
+    "vi_alt": [
+     "V3"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.abducens",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh vận nhãn ngoài",
+    "en": "abducens nerve",
+    "vi_alt": [
+     "thần kinh sọ VI",
+     "thần kinh giạng"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.facial",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh mặt",
+    "en": "facial nerve",
+    "vi_alt": [
+     "thần kinh sọ VII"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.vestibulocochlear",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh tiền đình – ốc tai",
+    "en": "vestibulocochlear nerve",
+    "vi_alt": [
+     "thần kinh sọ VIII"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.glossopharyngeal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh lưỡi – hầu",
+    "en": "glossopharyngeal nerve",
+    "vi_alt": [
+     "thần kinh sọ IX",
+     "thần kinh thiệt hầu"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.vagus",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh lang thang",
+    "en": "vagus nerve",
+    "vi_alt": [
+     "thần kinh sọ X",
+     "thần kinh phế vị"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.accessory",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh phụ",
+    "en": "accessory nerve",
+    "vi_alt": [
+     "thần kinh sọ XI"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.hypoglossal",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh hạ thiệt",
+    "en": "hypoglossal nerve",
+    "vi_alt": [
+     "thần kinh sọ XII"
+    ]
+   },
+   "vi_status": "checked"
+  }
+ ]
+}
