@@ -356,6 +356,7 @@ export class MuscleMotion {
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
     v._motionParts = new Set( plan.keys() );
+    v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
     this._lines( plan );
     this.look();
   }
@@ -388,6 +389,7 @@ export class MuscleMotion {
     if ( ! s || s.g !== g ) {
       s = { g, pos: g.getAttribute( 'position' ).array.slice(), nrm: g.getAttribute( 'normal' )?.array.slice() };
       this.saved.set( id, s );
+      ( this.v._motionRest ||= new Map() ).set( g, s ); // (js/inner-lines.js finds lines on the resting shape)
     }
     const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' );
     const R0 = new THREE.Vector3(), P = new THREE.Vector3(), N = new THREE.Vector3(), Q = new THREE.Vector3();
@@ -424,6 +426,7 @@ export class MuscleMotion {
       if ( s.nrm ) { g.getAttribute( 'normal' ).array.set( s.nrm ); g.getAttribute( 'normal' ).needsUpdate = true; }
       g.computeBoundingSphere();
     }
+    if ( s?.g ) this.v._motionRest?.delete( s.g );
     this.saved.delete( id );
   }
 
@@ -499,6 +502,7 @@ export class MuscleMotion {
     this._linesBack();
     this.plan = new Map();
     this.v._motionParts = null;
+    this.v._motionRelines = null;
     // (the colours put back: none, then whatever the Relations tab paints)
     if ( this._tinted ) { this.v.setTints?.( null ); this._tinted = false; window.skullApp?.relations?.sync?.(); }
     if ( this.v._motionOnly ) { this.v._motionOnly = null; this._onlyKey = ''; this.v.applyVisibility?.(); }
