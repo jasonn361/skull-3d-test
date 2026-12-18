@@ -906,9 +906,15 @@ export async function runCases( app, { check, stage, out } ) {
       // -- 2026-12-17 (his ask): the table of contents lists the pages and marks the open one
       if ( ! $( 'np-toc' ).hidden ) {
         await pg.toggleToc();
-        await until( () => !! document.querySelector( '.np-toc-page' ) || !! document.querySelector( '.np-toc-empty' ) );
-        const here = document.querySelector( '.np-toc-page.here' );
-        test( 'the table of contents lists the pages by region and part and marks the open page', !! here && here.dataset.page === pid && here.getBoundingClientRect().height >= 44 && !! document.querySelector( '.np-toc-region' ) );
+        await until( () => !! document.querySelector( '.np-toc-card' ) || !! document.querySelector( '.np-toc-empty' ) );
+        const here = document.querySelector( '.np-toc-card.here' );
+        // 2026-12-18: folded by region and layer, only the way to the open page unfolded; a search is one flat list
+        const unfolded = [ ...document.querySelectorAll( '.np-toc-fold[aria-expanded="true"]' ) ].length;
+        test( 'the table of contents lists the pages by region and part and marks the open page', !! here && here.dataset.page === pid && here.getBoundingClientRect().height >= 44 && !! document.querySelector( '.np-toc-region' ) && unfolded >= 2 && !! document.querySelector( '.np-toc-here' ) );
+        const f = $( 'np-toc-find' );
+        f.value = String( pg.page.title || '' ) || 'trang'; f.dispatchEvent( new Event( 'input' ) );
+        f.value = ''; f.dispatchEvent( new Event( 'input' ) );
+        test( 'clearing the contents search brings the folded list back', !! document.querySelector( '.np-toc-card.here' ) );
         pg.closePopup();
       }
       // -- the pages chip: the page before, the page after

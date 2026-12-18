@@ -1,0 +1,512 @@
+{
+ "version": 1,
+ "pack": "lower_limb_nerves",
+ "about": "muscle -> nerve (innervated_by) and nerve -> nerve (branch_of); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.nerve.saphenous.branch_of.nerve.femoral",
+   "type": "branch_of",
+   "a": "nerve.saphenous",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.saphenous.origin"
+  },
+  {
+   "id": "r.nerve.tibial.branch_of.nerve.sciatic",
+   "type": "branch_of",
+   "a": "nerve.tibial",
+   "b": "nerve.sciatic",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.tibial.origin"
+  },
+  {
+   "id": "r.nerve.medial_plantar.branch_of.nerve.tibial",
+   "type": "branch_of",
+   "a": "nerve.medial_plantar",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.medial_plantar.origin"
+  },
+  {
+   "id": "r.nerve.lateral_plantar.branch_of.nerve.tibial",
+   "type": "branch_of",
+   "a": "nerve.lateral_plantar",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.lateral_plantar.origin"
+  },
+  {
+   "id": "r.nerve.medial_sural_cutaneous.branch_of.nerve.tibial",
+   "type": "branch_of",
+   "a": "nerve.medial_sural_cutaneous",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.medial_sural_cutaneous.origin"
+  },
+  {
+   "id": "r.nerve.common_fibular.branch_of.nerve.sciatic",
+   "type": "branch_of",
+   "a": "nerve.common_fibular",
+   "b": "nerve.sciatic",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.common_fibular.origin"
+  },
+  {
+   "id": "r.nerve.lateral_sural_cutaneous.branch_of.nerve.common_fibular",
+   "type": "branch_of",
+   "a": "nerve.lateral_sural_cutaneous",
+   "b": "nerve.common_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.lateral_sural_cutaneous.origin"
+  },
+  {
+   "id": "r.nerve.superficial_fibular.branch_of.nerve.common_fibular",
+   "type": "branch_of",
+   "a": "nerve.superficial_fibular",
+   "b": "nerve.common_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.superficial_fibular.origin"
+  },
+  {
+   "id": "r.nerve.deep_fibular.branch_of.nerve.common_fibular",
+   "type": "branch_of",
+   "a": "nerve.deep_fibular",
+   "b": "nerve.common_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.deep_fibular.origin"
+  },
+  {
+   "id": "r.nerve.sural.branch_of.nerve.medial_sural_cutaneous",
+   "type": "branch_of",
+   "a": "nerve.sural",
+   "b": "nerve.medial_sural_cutaneous",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.sural.origin"
+  },
+  {
+   "id": "r.nerve.sural.branch_of.nerve.common_fibular",
+   "type": "branch_of",
+   "a": "nerve.sural",
+   "b": "nerve.common_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.sural.origin"
+  },
+  {
+   "id": "r.muscle.gluteus_maximus.innervated_by.nerve.inferior_gluteal",
+   "type": "innervated_by",
+   "a": "muscle.gluteus_maximus",
+   "b": "nerve.inferior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.gluteus_maximus.inferior_gluteal"
+  },
+  {
+   "id": "r.muscle.gluteus_medius.innervated_by.nerve.superior_gluteal",
+   "type": "innervated_by",
+   "a": "muscle.gluteus_medius",
+   "b": "nerve.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.gluteus_medius.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.gluteus_minimus.innervated_by.nerve.superior_gluteal",
+   "type": "innervated_by",
+   "a": "muscle.gluteus_minimus",
+   "b": "nerve.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.gluteus_minimus.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.tensor_fasciae_latae.innervated_by.nerve.superior_gluteal",
+   "type": "innervated_by",
+   "a": "muscle.tensor_fasciae_latae",
+   "b": "nerve.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.tensor_fasciae_latae.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.piriformis.innervated_by.nerve.to_piriformis",
+   "type": "innervated_by",
+   "a": "muscle.piriformis",
+   "b": "nerve.to_piriformis",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.piriformis.to_piriformis"
+  },
+  {
+   "id": "r.muscle.obturator_internus.innervated_by.nerve.to_obturator_internus",
+   "type": "innervated_by",
+   "a": "muscle.obturator_internus",
+   "b": "nerve.to_obturator_internus",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.obturator_internus.to_obturator_internus"
+  },
+  {
+   "id": "r.muscle.superior_gemellus.innervated_by.nerve.to_obturator_internus",
+   "type": "innervated_by",
+   "a": "muscle.superior_gemellus",
+   "b": "nerve.to_obturator_internus",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.superior_gemellus.to_obturator_internus"
+  },
+  {
+   "id": "r.muscle.inferior_gemellus.innervated_by.nerve.to_quadratus_femoris",
+   "type": "innervated_by",
+   "a": "muscle.inferior_gemellus",
+   "b": "nerve.to_quadratus_femoris",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.inferior_gemellus.to_quadratus_femoris"
+  },
+  {
+   "id": "r.muscle.quadratus_femoris.innervated_by.nerve.to_quadratus_femoris",
+   "type": "innervated_by",
+   "a": "muscle.quadratus_femoris",
+   "b": "nerve.to_quadratus_femoris",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.quadratus_femoris.to_quadratus_femoris"
+  },
+  {
+   "id": "r.muscle.obturator_externus.innervated_by.nerve.obturator",
+   "type": "innervated_by",
+   "a": "muscle.obturator_externus",
+   "b": "nerve.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.obturator_externus.obturator"
+  },
+  {
+   "id": "r.muscle.iliacus.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.iliacus",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.iliacus.femoral"
+  },
+  {
+   "id": "r.muscle.sartorius.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.sartorius",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.sartorius.femoral"
+  },
+  {
+   "id": "r.muscle.rectus_femoris.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.rectus_femoris",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.rectus_femoris.femoral"
+  },
+  {
+   "id": "r.muscle.vastus_lateralis.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.vastus_lateralis",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.vastus_lateralis.femoral"
+  },
+  {
+   "id": "r.muscle.vastus_medialis.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.vastus_medialis",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.vastus_medialis.femoral"
+  },
+  {
+   "id": "r.muscle.vastus_intermedius.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.vastus_intermedius",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.vastus_intermedius.femoral"
+  },
+  {
+   "id": "r.muscle.pectineus.innervated_by.nerve.femoral",
+   "type": "innervated_by",
+   "a": "muscle.pectineus",
+   "b": "nerve.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.pectineus.femoral"
+  },
+  {
+   "id": "r.muscle.adductor_longus.innervated_by.nerve.obturator",
+   "type": "innervated_by",
+   "a": "muscle.adductor_longus",
+   "b": "nerve.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.adductor_longus.obturator"
+  },
+  {
+   "id": "r.muscle.adductor_brevis.innervated_by.nerve.obturator",
+   "type": "innervated_by",
+   "a": "muscle.adductor_brevis",
+   "b": "nerve.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.adductor_brevis.obturator"
+  },
+  {
+   "id": "r.muscle.adductor_magnus.innervated_by.nerve.obturator",
+   "type": "innervated_by",
+   "a": "muscle.adductor_magnus",
+   "b": "nerve.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.adductor_magnus.obturator"
+  },
+  {
+   "id": "r.muscle.adductor_magnus.innervated_by.nerve.sciatic",
+   "type": "innervated_by",
+   "a": "muscle.adductor_magnus",
+   "b": "nerve.sciatic",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.adductor_magnus.sciatic"
+  },
+  {
+   "id": "r.muscle.gracilis.innervated_by.nerve.obturator",
+   "type": "innervated_by",
+   "a": "muscle.gracilis",
+   "b": "nerve.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.gracilis.obturator"
+  },
+  {
+   "id": "r.muscle.biceps_femoris.innervated_by.nerve.sciatic",
+   "type": "innervated_by",
+   "a": "muscle.biceps_femoris",
+   "b": "nerve.sciatic",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.biceps_femoris.sciatic"
+  },
+  {
+   "id": "r.muscle.semitendinosus.innervated_by.nerve.sciatic",
+   "type": "innervated_by",
+   "a": "muscle.semitendinosus",
+   "b": "nerve.sciatic",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.semitendinosus.sciatic"
+  },
+  {
+   "id": "r.muscle.semimembranosus.innervated_by.nerve.sciatic",
+   "type": "innervated_by",
+   "a": "muscle.semimembranosus",
+   "b": "nerve.sciatic",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.semimembranosus.sciatic"
+  },
+  {
+   "id": "r.muscle.short_head_of_biceps_femoris.innervated_by.nerve.common_fibular",
+   "type": "innervated_by",
+   "a": "muscle.short_head_of_biceps_femoris",
+   "b": "nerve.common_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.short_head_of_biceps_femoris.common_fibular"
+  },
+  {
+   "id": "r.muscle.tibialis_anterior.innervated_by.nerve.deep_fibular",
+   "type": "innervated_by",
+   "a": "muscle.tibialis_anterior",
+   "b": "nerve.deep_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.tibialis_anterior.deep_fibular"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_longus.innervated_by.nerve.deep_fibular",
+   "type": "innervated_by",
+   "a": "muscle.extensor_digitorum_longus",
+   "b": "nerve.deep_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.extensor_digitorum_longus.deep_fibular"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_longus.innervated_by.nerve.deep_fibular",
+   "type": "innervated_by",
+   "a": "muscle.extensor_hallucis_longus",
+   "b": "nerve.deep_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.extensor_hallucis_longus.deep_fibular"
+  },
+  {
+   "id": "r.muscle.fibularis_tertius.innervated_by.nerve.deep_fibular",
+   "type": "innervated_by",
+   "a": "muscle.fibularis_tertius",
+   "b": "nerve.deep_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.fibularis_tertius.deep_fibular"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_brevis.innervated_by.nerve.deep_fibular",
+   "type": "innervated_by",
+   "a": "muscle.extensor_digitorum_brevis",
+   "b": "nerve.deep_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.extensor_digitorum_brevis.deep_fibular"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_brevis.innervated_by.nerve.deep_fibular",
+   "type": "innervated_by",
+   "a": "muscle.extensor_hallucis_brevis",
+   "b": "nerve.deep_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.extensor_hallucis_brevis.deep_fibular"
+  },
+  {
+   "id": "r.muscle.fibularis_longus.innervated_by.nerve.superficial_fibular",
+   "type": "innervated_by",
+   "a": "muscle.fibularis_longus",
+   "b": "nerve.superficial_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.fibularis_longus.superficial_fibular"
+  },
+  {
+   "id": "r.muscle.fibularis_brevis.innervated_by.nerve.superficial_fibular",
+   "type": "innervated_by",
+   "a": "muscle.fibularis_brevis",
+   "b": "nerve.superficial_fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.fibularis_brevis.superficial_fibular"
+  },
+  {
+   "id": "r.muscle.gastrocnemius.innervated_by.nerve.tibial",
+   "type": "innervated_by",
+   "a": "muscle.gastrocnemius",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.gastrocnemius.tibial"
+  },
+  {
+   "id": "r.muscle.soleus.innervated_by.nerve.tibial",
+   "type": "innervated_by",
+   "a": "muscle.soleus",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.soleus.tibial"
+  },
+  {
+   "id": "r.muscle.plantaris.innervated_by.nerve.tibial",
+   "type": "innervated_by",
+   "a": "muscle.plantaris",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.plantaris.tibial"
+  },
+  {
+   "id": "r.muscle.popliteus.innervated_by.nerve.tibial",
+   "type": "innervated_by",
+   "a": "muscle.popliteus",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.popliteus.tibial"
+  },
+  {
+   "id": "r.muscle.tibialis_posterior.innervated_by.nerve.tibial",
+   "type": "innervated_by",
+   "a": "muscle.tibialis_posterior",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.tibialis_posterior.tibial"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_longus.innervated_by.nerve.tibial",
+   "type": "innervated_by",
+   "a": "muscle.flexor_digitorum_longus",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.flexor_digitorum_longus.tibial"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_longus.innervated_by.nerve.tibial",
+   "type": "innervated_by",
+   "a": "muscle.flexor_hallucis_longus",
+   "b": "nerve.tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.flexor_hallucis_longus.tibial"
+  },
+  {
+   "id": "r.muscle.abductor_hallucis.innervated_by.nerve.medial_plantar",
+   "type": "innervated_by",
+   "a": "muscle.abductor_hallucis",
+   "b": "nerve.medial_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.abductor_hallucis.medial_plantar"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_brevis.innervated_by.nerve.medial_plantar",
+   "type": "innervated_by",
+   "a": "muscle.flexor_digitorum_brevis",
+   "b": "nerve.medial_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.flexor_digitorum_brevis.medial_plantar"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_brevis.innervated_by.nerve.medial_plantar",
+   "type": "innervated_by",
+   "a": "muscle.flexor_hallucis_brevis",
+   "b": "nerve.medial_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.flexor_hallucis_brevis.medial_plantar"
+  },
+  {
+   "id": "r.muscle.lumbricals.innervated_by.nerve.medial_plantar",
+   "type": "innervated_by",
+   "a": "muscle.lumbricals",
+   "b": "nerve.medial_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.lumbricals.medial_plantar"
+  },
+  {
+   "id": "r.muscle.lumbricals.innervated_by.nerve.lateral_plantar",
+   "type": "innervated_by",
+   "a": "muscle.lumbricals",
+   "b": "nerve.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.lumbricals.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi.innervated_by.nerve.lateral_plantar",
+   "type": "innervated_by",
+   "a": "muscle.abductor_digiti_minimi",
+   "b": "nerve.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.abductor_digiti_minimi.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.quadratus_plantae.innervated_by.nerve.lateral_plantar",
+   "type": "innervated_by",
+   "a": "muscle.quadratus_plantae",
+   "b": "nerve.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.quadratus_plantae.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.innervated_by.nerve.lateral_plantar",
+   "type": "innervated_by",
+   "a": "muscle.adductor_hallucis",
+   "b": "nerve.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.adductor_hallucis.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis.innervated_by.nerve.lateral_plantar",
+   "type": "innervated_by",
+   "a": "muscle.flexor_digiti_minimi_brevis",
+   "b": "nerve.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.flexor_digiti_minimi_brevis.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.innervated_by.nerve.lateral_plantar",
+   "type": "innervated_by",
+   "a": "muscle.dorsal_interossei",
+   "b": "nerve.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.dorsal_interossei.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.innervated_by.nerve.lateral_plantar",
+   "type": "innervated_by",
+   "a": "muscle.plantar_interossei",
+   "b": "nerve.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_nerves.supply.plantar_interossei.lateral_plantar"
+  }
+ ],
+ "notes": []
+}

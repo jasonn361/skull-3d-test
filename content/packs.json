@@ -35,6 +35,26 @@
    "url": "content/lower_limb_muscles/pack.json"
   },
   {
+   "id": "upper_limb_muscles",
+   "url": "content/upper_limb_muscles/pack.json"
+  },
+  {
+   "id": "lower_limb_nerves",
+   "url": "content/lower_limb_nerves/pack.json"
+  },
+  {
+   "id": "upper_limb_nerves",
+   "url": "content/upper_limb_nerves/pack.json"
+  },
+  {
+   "id": "thorax_nerves",
+   "url": "content/thorax_nerves/pack.json"
+  },
+  {
+   "id": "head_nerves",
+   "url": "content/head_nerves/pack.json"
+  },
+  {
    "id": "lower_limb_ligaments",
    "url": "content/lower_limb_ligaments/pack.json"
   }

@@ -4552,9 +4552,11 @@ class NotePage {
     this.popupAt( anchor, box, 'left' );
   }
   goPage( id ) { const o = this.o; return this.close().then( () => o.goPage?.( id ) ); }
-  // ---- 2026-12-17 (his ask): the table of contents: the regions, their groups and parts, and each
-  // part's pages (number, her title, a star when marked), in the order the book turns; the open page
-  // is marked and in view; a tap opens that page; a search keeps the pages whose words match
+  // ---- the table of contents (2026-12-17; rebuilt 2026-12-18, his ask: "organize it in a way that makes
+  // sense" with many regions, layers and parts): body area > region > layer (tabs when a region has two
+  // or more) > the textbook's groups > part > its pages as small pictures. Only the way to the open
+  // page is unfolded; the rest is folded with its page count. On top: where she is (a tap brings it
+  // into view) and All / Starred / This part. A search gives one flat list, each page with its path.
   async toggleToc() {
     const anchor = this.tocBtn;
     if ( ! anchor || this.closed ) return;
@@ -4563,64 +4565,175 @@ class NotePage {
     box.id = 'np-toc-panel';
     box.setAttribute( 'role', 'dialog' );
     box.setAttribute( 'aria-label', t( 'np_toc' ) );
+    const title = el( 'div', 'np-toc-head' ), count = el( 'span', 'np-toc-count' );
+    title.append( el( 'h2', 'np-toc-title', t( 'np_toc' ) ), count );
     const find = el( 'input', 'np-toc-find' );
     find.type = 'search'; find.id = 'np-toc-find'; find.placeholder = t( 'np_toc_find' );
     find.setAttribute( 'aria-label', t( 'np_toc_find' ) );
     find.autocomplete = 'off'; find.spellcheck = false; find.setAttribute( 'autocorrect', 'off' ); find.setAttribute( 'autocapitalize', 'off' );
     find.addEventListener( 'keydown', ( e ) => { e.stopPropagation(); if ( e.key === 'Escape' ) { e.preventDefault(); this.closePopup( true ); } } );
+    const chips = el( 'div', 'np-toc-chips' );
+    chips.setAttribute( 'role', 'group' );
+    const here = button( 'np-toc-here' );
+    here.hidden = true;
     const body = el( 'div', 'np-toc-body' );
-    box.append( el( 'h2', 'np-toc-title', t( 'np_toc' ) ), find, body );
+    box.append( title, find, chips, here, body );
     this.popupAt( anchor, box, 'left' );
     let data = null;
     try { data = await this.o.contents(); } catch ( e ) { data = null; }
     if ( ! this.popup || this.popup.el !== box ) return;
-    const rows = [];
-    for ( const sec of data || [] ) {
-      const secEl = el( 'section', 'np-toc-sec' );
-      secEl.append( el( 'h3', 'np-toc-region', sec.label ) );
-      for ( const g of sec.groups ) {
-        if ( g.name ) secEl.append( el( 'h4', 'np-toc-group', g.name ) );
-        for ( const part of g.parts ) {
-          if ( ! part.pages.length ) continue;
-          const pe = el( 'div', 'np-toc-part' );
-          pe.append( el( 'div', 'np-toc-part-name', part.name ) );
-          for ( const h of part.pages ) {
-            const b = button( 'np-toc-page' );
-            b.dataset.page = h.id;
-            b.append( el( 'span', 'np-toc-n', String( h.i ) ), el( 'span', 'np-toc-words', h.title || fill( t( 'page_label' ), { n: h.i } ) ) );
-            if ( h.star ) b.append( el( 'span', 'np-toc-star', '★' ) );
-            if ( h.id === this.page.id ) { b.classList.add( 'here' ); b.setAttribute( 'aria-current', 'page' ); }
-            b.dataset.find = fold( [ sec.label, g.name, part.name, h.title, h.words ].filter( Boolean ).join( ' ' ) );
-            b.addEventListener( 'click', () => this.tocGo( h ) );
-            pe.append( b );
-            rows.push( b );
-          }
-          secEl.append( pe );
-        }
-      }
-      if ( secEl.querySelector( '.np-toc-page' ) ) body.append( secEl );
+    data = data || [];
+    // every page once, with its path
+    const all = [];
+    let cur = null;
+    for ( const sec of data ) for ( const g of sec.groups ) for ( const part of g.parts ) for ( const h of part.pages ) {
+      const e = { h, sec, g, part, path: [ sec.parentLabel, ...( data.some( ( s ) => s.parent === sec.parent && s.layer !== sec.layer ) ? [ sec.layerLabel ] : [] ), part.name ] };
+      e.find = fold( [ sec.parentLabel, sec.layerLabel, g.name, part.name, h.title, h.words ].filter( Boolean ).join( ' ' ) );
+      all.push( e );
+      if ( h.id === this.page.id ) cur = e;
     }
-    if ( ! rows.length ) body.append( el( 'p', 'np-toc-empty', t( 'np_toc_empty' ) ) );
-    const apply = () => {
-      const q = fold( find.value || '' ).trim();
-      let any = 0;
-      for ( const r of rows ) { r.hidden = !! q && ! r.dataset.find.includes( q ); if ( ! r.hidden ) any ++; }
-      for ( const pe of body.querySelectorAll( '.np-toc-part' ) ) pe.hidden = ! pe.querySelector( '.np-toc-page:not([hidden])' );
-      for ( const se of body.querySelectorAll( '.np-toc-sec' ) ) {
-        se.hidden = ! se.querySelector( '.np-toc-part:not([hidden])' );
-        for ( const gh of se.querySelectorAll( '.np-toc-group' ) ) {
-          let n = gh.nextElementSibling, seen = false;
-          while ( n && n.classList.contains( 'np-toc-part' ) ) { if ( ! n.hidden ) seen = true; n = n.nextElementSibling; }
-          gh.hidden = ! seen;
-        }
-      }
-      let none = body.querySelector( '.np-toc-none' );
-      if ( q && ! any && rows.length ) { if ( ! none ) { none = el( 'p', 'np-toc-empty np-toc-none', t( 'np_toc_none' ) ); body.append( none ); } }
-      else if ( none ) none.remove();
+    count.textContent = fill( t( 'my_notes_pages' ), { n: all.length } );
+    if ( ! all.length ) { find.hidden = chips.hidden = true; body.append( el( 'p', 'np-toc-empty', t( 'np_toc_empty' ) ) ); return; }
+    const pageName = ( h ) => h.title || fill( t( 'page_label' ), { n: h.i } );
+    // a page as a small picture (its kept picture, else its paper), its number, a star, its title
+    const card = ( e ) => {
+      const b = button( 'np-toc-card' );
+      b.dataset.page = e.h.id;
+      b.setAttribute( 'aria-label', e.path.join( ' › ' ) + ' · ' + pageName( e.h ) );
+      const pic = el( 'span', 'np-toc-pic' );
+      pic.dataset.kind = e.h.kind || 'plain';
+      if ( e.h.thumb ) pic.style.backgroundImage = 'url("' + e.h.thumb + '")';
+      pic.append( el( 'span', 'np-toc-n', String( e.h.i ) ) );
+      if ( e.h.star ) pic.append( el( 'span', 'np-toc-star', '★' ) );
+      b.append( pic, el( 'span', 'np-toc-cap', pageName( e.h ) ) );
+      if ( e.h.id === this.page.id ) { b.classList.add( 'here' ); b.setAttribute( 'aria-current', 'page' ); }
+      b.addEventListener( 'click', () => this.tocGo( e.h ) );
+      return b;
     };
-    find.addEventListener( 'input', apply );
-    const here = body.querySelector( '.np-toc-page.here' );
-    if ( here ) body.scrollTop = Math.max( 0, here.offsetTop - body.clientHeight / 3 );
+    // a page as a row of a flat list (search, starred, this part): picture, title, path, matching words
+    const row = ( e, q ) => {
+      const b = card( e );
+      b.className = 'np-toc-row' + ( e.h.id === this.page.id ? ' here' : '' );
+      b.querySelector( '.np-toc-cap' )?.remove();
+      const words = el( 'span', 'np-toc-row-words' );
+      const mark = ( host, text ) => {
+        const f = fold( text ), i = q ? f.indexOf( q ) : -1;
+        if ( i < 0 || f.length !== text.length ) { host.append( text ); return; }
+        host.append( text.slice( 0, i ), el( 'mark', null, text.slice( i, i + q.length ) ), text.slice( i + q.length ) );
+      };
+      const ti = el( 'span', 'np-toc-row-title' ); mark( ti, pageName( e.h ) );
+      const path = el( 'span', 'np-toc-row-path' ); mark( path, e.path.join( ' › ' ) + ' · ' + fill( t( 'page_label' ), { n: e.h.i } ) );
+      words.append( ti, path );
+      // the words of the page that matched (a text box, a sticky note)
+      if ( q && e.h.words && fold( e.h.words ).includes( q ) && ! fold( pageName( e.h ) + ' ' + e.path.join( ' ' ) ).includes( q ) ) {
+        const w = e.h.words, f = fold( w ), i = f.indexOf( q ), a = Math.max( 0, i - 24 ), z = Math.min( w.length, i + q.length + 32 );
+        const snip = el( 'span', 'np-toc-row-snip' );
+        mark( snip, ( a ? '…' : '' ) + w.slice( a, z ).replace( /\s+/g, ' ' ) + ( z < w.length ? '…' : '' ) );
+        words.append( snip );
+      }
+      b.append( words );
+      return b;
+    };
+    // the folded tree
+    const open = new Set();
+    if ( cur ) { open.add( 'r:' + cur.sec.parent ); open.add( 'l:' + cur.sec.parent + ':' + cur.sec.layer ); open.add( 'g:' + cur.sec.id + ':' + data.indexOf( cur.sec ) + ':' + cur.sec.groups.indexOf( cur.g ) ); open.add( 'p:' + cur.sec.id + ':' + cur.part.id ); }
+    const regions = [];
+    const nPages = ( sec ) => sec.groups.reduce( ( a, g ) => a + g.parts.reduce( ( b, p ) => b + p.pages.length, 0 ), 0 );
+    for ( const sec of data ) {
+      // (only what has pages: a part with a typed note alone is not a page)
+      for ( const g of sec.groups ) g.parts = g.parts.filter( ( p ) => p.pages.length );
+      sec.groups = sec.groups.filter( ( g ) => g.parts.length );
+      if ( ! nPages( sec ) ) continue;
+      let r = regions.find( ( x ) => x.id === sec.parent );
+      if ( ! r ) regions.push( r = { id: sec.parent, label: sec.parentLabel, area: sec.area, areaLabel: sec.areaLabel, layers: [] } );
+      r.layers.push( sec );
+    }
+    if ( regions.length === 1 ) open.add( 'r:' + regions[ 0 ].id );
+    const fold1 = ( key, cls, label, n, extra ) => {
+      const b = button( 'np-toc-fold ' + cls );
+      b.setAttribute( 'aria-expanded', String( open.has( key ) ) );
+      b.append( el( 'span', 'np-toc-caret' ), el( 'span', 'np-toc-fold-name', label ) );
+      if ( extra ) b.append( extra );
+      b.append( el( 'span', 'np-toc-badge', String( n ) ) );
+      b.addEventListener( 'click', () => { if ( open.has( key ) ) open.delete( key ); else open.add( key ); const top = body.scrollTop; drawTree(); body.scrollTop = top; } );
+      return b;
+    };
+    const drawTree = () => {
+      const out = [];
+      let area = null;
+      for ( const r of regions ) {
+        if ( r.areaLabel && r.areaLabel !== area ) { area = r.areaLabel; out.push( el( 'h3', 'np-toc-area', area ) ); }
+        const rk = 'r:' + r.id;
+        out.push( fold1( rk, 'np-toc-region', r.label, r.layers.reduce( ( a, s ) => a + nPages( s ), 0 ) ) );
+        if ( ! open.has( rk ) ) continue;
+        // the region's layers: tabs when it has two or more
+        let sec = r.layers[ 0 ];
+        if ( r.layers.length > 1 ) {
+          sec = r.layers.find( ( s ) => open.has( 'l:' + r.id + ':' + s.layer ) ) || r.layers[ 0 ];
+          const tabs = el( 'div', 'np-toc-layers' );
+          tabs.setAttribute( 'role', 'tablist' );
+          for ( const s of r.layers ) {
+            const b = button( 'np-toc-chip' + ( s === sec ? ' on' : '' ), null );
+            b.setAttribute( 'role', 'tab' ); b.setAttribute( 'aria-selected', String( s === sec ) );
+            b.textContent = s.layerLabel + ' · ' + nPages( s );
+            b.addEventListener( 'click', () => { for ( const x of r.layers ) open.delete( 'l:' + r.id + ':' + x.layer ); open.add( 'l:' + r.id + ':' + s.layer ); const top = body.scrollTop; drawTree(); body.scrollTop = top; } );
+            tabs.append( b );
+          }
+          out.push( tabs );
+        }
+        const si = data.indexOf( sec );
+        sec.groups.forEach( ( g, gi ) => {
+          const parts = el( 'div', 'np-toc-parts' );
+          for ( const part of g.parts ) {
+            const pk = 'p:' + sec.id + ':' + part.id;
+            const pr = fold1( pk, 'np-toc-part', part.name, part.pages.length );
+            parts.append( pr );
+            if ( open.has( pk ) ) {
+              const grid = el( 'div', 'np-toc-cards' );
+              for ( const h of part.pages ) grid.append( card( all.find( ( e ) => e.h === h ) ) );
+              parts.append( grid );
+            }
+          }
+          // (a part with notes outside the tree's groups has no heading)
+          if ( ! g.name ) { out.push( parts ); return; }
+          const gk = 'g:' + sec.id + ':' + si + ':' + gi;
+          out.push( fold1( gk, 'np-toc-group' + ( g.sets ? ' np-toc-sets' : '' ), g.name, g.parts.reduce( ( a, p ) => a + p.pages.length, 0 ) ) );
+          if ( open.has( gk ) ) out.push( parts );
+        } );
+      }
+      body.replaceChildren( ...out );
+    };
+    // All / Starred / This part
+    let view = 'all';
+    const views = [ [ 'all', t( 'np_toc_all' ) ], [ 'star', '★ ' + t( 'np_toc_starred' ) ], [ 'part', t( 'np_toc_part' ) ] ];
+    const flat = ( list, q, none ) => { body.replaceChildren( ...( list.length ? list.map( ( e ) => row( e, q ) ) : [ el( 'p', 'np-toc-empty', none ) ] ) ); };
+    const draw = () => {
+      const q = fold( find.value || '' ).trim();
+      for ( const b of chips.children ) { const on = b.dataset.view === view; b.classList.toggle( 'on', on ); b.setAttribute( 'aria-pressed', String( on ) ); }
+      let list = all;
+      if ( view === 'star' ) list = all.filter( ( e ) => e.h.star );
+      if ( view === 'part' ) list = cur ? all.filter( ( e ) => e.sec === cur.sec && e.part === cur.part ) : [];
+      if ( q ) { flat( list.filter( ( e ) => e.find.includes( q ) ), q, t( 'np_toc_none' ) ); return; }
+      if ( view === 'star' ) { flat( list, '', t( 'np_toc_no_star' ) ); return; }
+      if ( view === 'part' ) { flat( list, '', t( 'np_toc_none' ) ); return; }
+      drawTree();
+    };
+    for ( const [ id, label ] of views ) {
+      const b = button( 'np-toc-chip', null );
+      b.dataset.view = id; b.textContent = label;
+      b.addEventListener( 'click', () => { view = id; draw(); } );
+      chips.append( b );
+    }
+    if ( cur ) {
+      here.hidden = false;
+      here.append( el( 'span', 'np-toc-here-k', t( 'np_toc_here' ) ), el( 'span', 'np-toc-here-path', cur.path.join( ' › ' ) ),
+        el( 'span', 'np-toc-here-page', fill( t( 'page_label' ), { n: cur.h.i } ) + ( cur.h.title ? ' · ' + cur.h.title : '' ) ) );
+      here.addEventListener( 'click', () => { find.value = ''; view = 'all'; draw(); const c = body.querySelector( '.np-toc-card.here' ); if ( c ) body.scrollTop = Math.max( 0, c.offsetTop - body.clientHeight / 3 ); } );
+    }
+    find.addEventListener( 'input', draw );
+    draw();
+    const c = body.querySelector( '.np-toc-card.here' );
+    if ( c ) body.scrollTop = Math.max( 0, c.offsetTop - body.clientHeight / 3 );
   }
   async tocGo( h ) {
     this.closePopup();

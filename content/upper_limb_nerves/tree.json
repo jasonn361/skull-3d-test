@@ -1,0 +1,101 @@
+{
+ "version": 2,
+ "section": {
+  "id": "upper_limb_nerves"
+ },
+ "label": {
+  "vi": "Thần kinh chi trên",
+  "en": "Nerves of the upper limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "n_upper_limb",
+   "label": {
+    "vi": "Chi trên",
+    "en": "Upper limb"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "nerve",
+     "children": [
+      {
+       "kind": "group",
+       "id": "n_brachial_plexus",
+       "label": {
+        "vi": "Đám rối cánh tay",
+        "en": "Brachial plexus"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "n_bp_supraclavicular",
+         "label": {
+          "vi": "Phần trên đòn của đám rối cánh tay",
+          "en": "Supraclavicular part of the brachial plexus"
+         },
+         "children": [
+          "nerve.brachial_plexus_roots",
+          "nerve.superior_trunk",
+          "nerve.middle_trunk",
+          "nerve.inferior_trunk",
+          "nerve.dorsal_scapular",
+          "nerve.long_thoracic",
+          "nerve.subclavian",
+          "nerve.suprascapular"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "n_bp_infraclavicular",
+         "label": {
+          "vi": "Phần dưới đòn của đám rối cánh tay",
+          "en": "Infraclavicular part of the brachial plexus"
+         },
+         "children": [
+          "nerve.lateral_cord",
+          "nerve.medial_cord",
+          "nerve.posterior_cord",
+          {
+           "kind": "group",
+           "id": "n_bp_collateral",
+           "label": {
+            "vi": "Các nhánh bên phần dưới đòn",
+            "en": "Collateral branches of the infraclavicular part"
+           },
+           "children": [
+            "nerve.lateral_pectoral",
+            "nerve.medial_pectoral",
+            "nerve.upper_subscapular",
+            "nerve.lower_subscapular",
+            "nerve.thoracodorsal"
+           ]
+          },
+          {
+           "kind": "group",
+           "id": "n_bp_terminal",
+           "label": {
+            "vi": "Các nhánh tận của đám rối cánh tay",
+            "en": "Terminal branches of the brachial plexus"
+           },
+           "children": [
+            "nerve.musculocutaneous",
+            "nerve.median",
+            "nerve.ulnar",
+            "nerve.radial",
+            "nerve.axillary",
+            "nerve.medial_cutaneous_arm",
+            "nerve.medial_cutaneous_forearm"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
