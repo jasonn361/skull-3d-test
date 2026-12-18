@@ -77,13 +77,13 @@ export function mountMotion( viewer, card, url ) {
         for ( const id of ids ) { const c = viewer.parts.get( id )?.def.center; if ( c ) { centre.add( new THREE.Vector3( ...c ) ); n ++; } }
         const dir = new THREE.Vector3();
         if ( n ) {
-          const off = centre.divideScalar( n ).sub( pivot ), along = off.dot( a );
+          const mid = centre.divideScalar( n ).clone(), off = centre.sub( pivot ), along = off.dot( a );
           // the side of the axis the muscle lies on; near the middle: the outer side (the usual side view)
           const side = Math.abs( along ) > 0.005 ? Math.sign( along ) : Math.sign( a.dot( LATERAL ) ) || 1;
           // turned towards the front or back side the muscle lies on (the up-down part of the offset only runs
           // along the limb, so it is left out); the joint and the muscle's middle both in the frame
           const perp = off.clone().addScaledVector( a, - along ); perp.y = 0; perp.addScaledVector( a, - perp.dot( a ) );
-          target.lerp( centre.clone().add( pivot ).multiplyScalar( 0.5 ), 0.7 );
+          target.lerp( mid.add( pivot ).multiplyScalar( 0.5 ), 0.7 );
           radius = Math.max( radius, off.length() * 3.2 );
           dir.copy( a ).multiplyScalar( side * Math.cos( TURN ) );
           if ( perp.lengthSq() > 1e-8 ) dir.addScaledVector( perp.normalize(), Math.sin( TURN ) );
