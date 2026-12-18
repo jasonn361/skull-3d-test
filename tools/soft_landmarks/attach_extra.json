@@ -1,0 +1,369 @@
+{
+ "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks).",
+ "muscle.iliotibial_tract": {
+  "origin": [
+   "hip_bone.iliac_crest"
+  ],
+  "insertion": [
+   "tibia.lateral_condyle"
+  ]
+ },
+ "muscle.tensor_fasciae_latae": {
+  "insertion": [
+   "muscle.iliotibial_tract"
+  ]
+ },
+ "muscle.psoas_major": {
+  "origin": [
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "vertebra_t12"
+  ],
+  "insertion": [
+   "femur.lesser_trochanter"
+  ]
+ },
+ "muscle.iliacus": {
+  "insertion": [
+   "femur.lesser_trochanter"
+  ]
+ },
+ "muscle.rectus_femoris": {
+  "insertion": [
+   "patella"
+  ]
+ },
+ "muscle.vastus_lateralis": {
+  "insertion": [
+   "patella"
+  ]
+ },
+ "muscle.vastus_medialis": {
+  "insertion": [
+   "patella"
+  ]
+ },
+ "muscle.vastus_intermedius": {
+  "insertion": [
+   "patella"
+  ]
+ },
+ "muscle.short_head_of_biceps_femoris": {
+  "insertion": [
+   "fibula.head"
+  ]
+ },
+ "muscle.gastrocnemius": {
+  "origin": [
+   "femur"
+  ],
+  "insertion": [
+   "muscle.calcaneal_tendon"
+  ]
+ },
+ "muscle.soleus": {
+  "insertion": [
+   "muscle.calcaneal_tendon"
+  ]
+ },
+ "muscle.plantaris": {
+  "origin": [
+   "femur"
+  ],
+  "insertion": [
+   "muscle.calcaneal_tendon",
+   "calcaneus"
+  ]
+ },
+ "muscle.calcaneal_tendon": {
+  "origin": [
+   "muscle.gastrocnemius",
+   "muscle.soleus"
+  ],
+  "insertion": [
+   "calcaneus.tuberosity"
+  ]
+ },
+ "muscle.popliteus": {
+  "origin": [
+   "femur"
+  ]
+ },
+ "muscle.extensor_hallucis_brevis": {
+  "insertion": [
+   "proximal_phalanx_1"
+  ]
+ },
+ "muscle.extensor_digitorum_brevis": {
+  "insertion": [
+   "muscle.extensor_digitorum_longus"
+  ]
+ },
+ "muscle.quadratus_plantae": {
+  "insertion": [
+   "muscle.flexor_digitorum_longus"
+  ]
+ },
+ "muscle.lumbricals": {
+  "origin": [
+   "muscle.flexor_digitorum_longus"
+  ],
+  "insertion": [
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5",
+   "muscle.extensor_digitorum_longus"
+  ]
+ },
+ "muscle.adductor_hallucis": {
+  "origin": [
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4"
+  ],
+  "insertion": [
+   "proximal_phalanx_1"
+  ]
+ },
+ "muscle.flexor_digiti_minimi_brevis": {
+  "origin": [
+   "metatarsal_5"
+  ],
+  "insertion": [
+   "proximal_phalanx_5"
+  ]
+ },
+ "muscle.abductor_digiti_minimi": {
+  "insertion": [
+   "proximal_phalanx_5"
+  ]
+ },
+ "muscle.dorsal_interossei": {
+  "origin": [
+   "metatarsal_1",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ],
+  "insertion": [
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4"
+  ]
+ },
+ "muscle.plantar_interossei": {
+  "origin": [
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ],
+  "insertion": [
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5"
+  ]
+ },
+ "muscle.flexor_digitorum_longus": {
+  "insertion": [
+   "distal_phalanx_2",
+   "distal_phalanx_3",
+   "distal_phalanx_4",
+   "distal_phalanx_5"
+  ]
+ },
+ "muscle.flexor_hallucis_longus": {
+  "insertion": [
+   "distal_phalanx_1"
+  ]
+ },
+ "muscle.extensor_hallucis_longus": {
+  "insertion": [
+   "distal_phalanx_1"
+  ]
+ },
+ "muscle.extensor_digitorum_longus": {
+  "insertion": [
+   "middle_phalanx_2",
+   "middle_phalanx_3",
+   "middle_phalanx_4",
+   "middle_phalanx_5",
+   "distal_phalanx_2",
+   "distal_phalanx_3",
+   "distal_phalanx_4",
+   "distal_phalanx_5"
+  ]
+ },
+ "lig.hip_capsule": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.iliofemoral": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.pubofemoral": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.ischiofemoral": {
+  "attachments": [
+   "hip_bone",
+   "femur"
+  ]
+ },
+ "lig.zona_orbicularis": {
+  "attachments": []
+ },
+ "lig.acetabular_labrum": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.transverse_acetabular": {
+  "attachments": [
+   "hip_bone"
+  ]
+ },
+ "lig.head_of_femur": {
+  "attachments": [
+   "femur",
+   "hip_bone"
+  ]
+ },
+ "lig.knee_capsule": {
+  "attachments": [
+   "femur",
+   "tibia",
+   "patella"
+  ]
+ },
+ "lig.tibial_collateral": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.fibular_collateral": {
+  "attachments": [
+   "femur",
+   "fibula"
+  ]
+ },
+ "lig.anterior_cruciate": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.posterior_cruciate": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.medial_meniscus": {
+  "attachments": [
+   "tibia"
+  ]
+ },
+ "lig.lateral_meniscus": {
+  "attachments": [
+   "tibia"
+  ]
+ },
+ "lig.transverse_knee": {
+  "attachments": []
+ },
+ "lig.oblique_popliteal": {
+  "attachments": [
+   "femur",
+   "tibia"
+  ]
+ },
+ "lig.arcuate_popliteal": {
+  "attachments": [
+   "fibula",
+   "tibia",
+   "femur"
+  ]
+ },
+ "lig.superior_tibiofibular_capsule": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.anterior_fibular_head": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.posterior_fibular_head": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.interosseous_membrane_leg": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.anterior_tibiofibular": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.posterior_tibiofibular": {
+  "attachments": [
+   "tibia",
+   "fibula"
+  ]
+ },
+ "lig.deltoid": {
+  "attachments": [
+   "tibia",
+   "talus",
+   "calcaneus",
+   "navicular"
+  ]
+ },
+ "lig.anterior_talofibular": {
+  "attachments": [
+   "fibula",
+   "talus"
+  ]
+ },
+ "lig.calcaneofibular": {
+  "attachments": [
+   "fibula",
+   "calcaneus"
+  ]
+ },
+ "lig.posterior_talofibular": {
+  "attachments": [
+   "fibula",
+   "talus"
+  ]
+ },
+ "lig.interosseous_talocalcaneal": {
+  "attachments": [
+   "talus",
+   "calcaneus"
+  ]
+ }
+}
