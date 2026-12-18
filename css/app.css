@@ -357,6 +357,9 @@ button:disabled { opacity: 0.45; cursor: default; }
 .tr-layer .names .nm { font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .tr-layer .names::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .tr .cnt { flex: none; margin-left: 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tr .tr-gnotes { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; min-width: 44px; margin: 6px 0 6px 6px; padding: 0 9px; border-radius: 10px; border: 1.5px dashed var(--hl); color: var(--hl-ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tr .tr-gnotes.has { border-style: solid; }
+.tr .tr-gnotes[hidden] { display: none; }
 .tr .eye { flex: none; width: 44px; min-width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: var(--muted); }
 .tr .eye[data-state="off"] { color: var(--text); }
 .tr-part .dot { flex: none; width: 12px; height: 12px; margin-right: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
