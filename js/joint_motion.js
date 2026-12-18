@@ -107,7 +107,8 @@ export function mountJointMotion( viewer, app ) {
     const box = element( 'section', 'joint-moves' );
     box.id = 'joint-moves';
     box.append( element( 'h4', null, t( 'joint_moves' ) ) );
-    const kinds = [ ...new Set( joints.map( ( [ , j ] ) => j.kind_name?.[ lang ] ).filter( Boolean ) ) ];
+    // (the kind is said only on a joint's own card: a card it shares, as the facet joints' with the discs, is another kind of joint)
+    const kinds = [ ...new Set( joints.filter( ( [ , j ] ) => j.card === cardId ).map( ( [ , j ] ) => j.kind_name?.[ lang ] ).filter( Boolean ) ) ];
     if ( kinds.length ) box.append( element( 'p', 'joint-kind muted', t( 'joint_kind' ) + ': ' + kinds.join( ', ' ) ) );
     // the movements, by kind (flexion, extension...): one button plays that kind at every joint of the card here
     const groups = new Map();
