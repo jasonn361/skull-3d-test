@@ -89,6 +89,10 @@
   {
    "id": "larynx_cartilages",
    "url": "content/larynx_cartilages/pack.json"
+  },
+  {
+   "id": "trunk_muscles",
+   "url": "content/trunk_muscles/pack.json"
   }
  ]
 }
