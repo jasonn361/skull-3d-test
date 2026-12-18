@@ -100,10 +100,11 @@ export class MuscleMotion {
       }
     }
     for ( const c of this.contracts ) get( c.muscle ).contract = { c, t };
-    // a muscle across three joints or more (the back's long muscles along the spine, a sheet between the ribs): each
-    // point follows the bones nearest to it (blended), not the cut of one joint plane after another
+    // a muscle across two joints or more (the back's long muscles along the spine, a sheet between the ribs, the
+    // trapezius over the clavicle's two joints): each point follows the bones nearest to it (blended), not the cut
+    // of one joint plane after another (which tore a broad sheet such as the trapezius)
     for ( const [ id, e ] of plan ) {
-      if ( new Set( e.bends.map( ( b ) => b.j ) ).size < 3 ) continue;
+      if ( new Set( e.bends.map( ( b ) => b.j ) ).size < 2 ) continue;
       const part = this.v.parts.get( id );
       if ( ! part || ! this._skinBones( part ).length ) continue;
       e.skin = { bones: this._skinBones( part ), M: new Map() };
