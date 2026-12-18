@@ -1,5 +1,1062 @@
 {
  "version": 1,
- "about": "no memory tips for muscles yet (none are made up: a tip needs a real source)",
- "parts": {}
+ "about": "memory tips two sources share (tools/muscles/leg_info.py); \"checked\": the sources looked at where none was found (none are made up)",
+ "parts": {
+  "muscle.piriformis": {
+   "names": {
+    "vi": "cơ hình lê",
+    "vi_alt": [],
+    "en": "piriformis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.piriformis.t1",
+     "subject": "muscle.piriformis",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “piriformis” nghĩa là hình quả lê; tên tiếng Việt “cơ hình lê” dịch đúng nghĩa đó.",
+      "en": "Piriformis means pear-shaped."
+     },
+     "refers_to": [
+      "f.m.piriformis.a"
+     ],
+     "why": {
+      "vi": "Cơ rộng ở xương cùng rồi thon dần tới mấu chuyển lớn, như một quả lê.",
+      "en": "It is broad at the sacrum and narrows to the greater trochanter, like a pear."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.superior_gemellus": {
+   "names": {
+    "vi": "cơ sinh đôi trên",
+    "vi_alt": [],
+    "en": "superior gemellus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.superior_gemellus.t1",
+     "subject": "muscle.superior_gemellus",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “gemellus” nghĩa là sinh đôi; tên tiếng Việt “cơ sinh đôi” dịch đúng nghĩa đó.",
+      "en": "Gemellus means twin."
+     },
+     "refers_to": [
+      "f.m.superior_gemellus.a"
+     ],
+     "why": {
+      "vi": "Cơ sinh đôi trên và dưới là một cặp cơ nhỏ giống nhau, kẹp gân cơ bịt trong ở giữa.",
+      "en": "The superior and inferior gemelli are a matched pair of small muscles on either side of the obturator internus tendon."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "wp-gemelli"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.inferior_gemellus": {
+   "names": {
+    "vi": "cơ sinh đôi dưới",
+    "vi_alt": [],
+    "en": "inferior gemellus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.inferior_gemellus.t1",
+     "subject": "muscle.inferior_gemellus",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “gemellus” nghĩa là sinh đôi; tên tiếng Việt “cơ sinh đôi” dịch đúng nghĩa đó.",
+      "en": "Gemellus means twin."
+     },
+     "refers_to": [
+      "f.m.inferior_gemellus.a"
+     ],
+     "why": {
+      "vi": "Cơ sinh đôi trên và dưới là một cặp cơ nhỏ giống nhau, kẹp gân cơ bịt trong ở giữa.",
+      "en": "The superior and inferior gemelli are a matched pair of small muscles on either side of the obturator internus tendon."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "wp-gemelli"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.quadratus_femoris": {
+   "names": {
+    "vi": "cơ vuông đùi",
+    "vi_alt": [],
+    "en": "quadratus femoris"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.quadratus_femoris.t1",
+     "subject": "muscle.quadratus_femoris",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “quadratus” nghĩa là vuông; tên tiếng Việt “cơ vuông đùi” dịch đúng nghĩa đó.",
+      "en": "Quadratus means square."
+     },
+     "refers_to": [
+      "f.m.quadratus_femoris.a"
+     ],
+     "why": {
+      "vi": "Cơ có hình gần vuông, đi ngang từ ụ ngồi tới xương đùi.",
+      "en": "It is a roughly square muscle running across from the ischial tuberosity to the femur."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.sartorius": {
+   "names": {
+    "vi": "cơ may",
+    "vi_alt": [],
+    "en": "sartorius"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.sartorius.t1",
+     "subject": "muscle.sartorius",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “sartorius” đến từ tiếng Latin sartor, nghĩa là thợ may; tên tiếng Việt “cơ may” dịch đúng nghĩa đó.",
+      "en": "The name sartorius comes from the Latin sartor, a tailor."
+     },
+     "refers_to": [
+      "f.m.sartorius.a"
+     ],
+     "why": {
+      "vi": "Cơ gấp, dạng và xoay ngoài đùi, gấp gối: đúng tư thế ngồi xếp bằng của người thợ may ngày xưa.",
+      "en": "It flexes, abducts and laterally rotates the hip and flexes the knee: the cross-legged pose of an old-time tailor."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.sartorius.t2",
+     "subject": "muscle.sartorius",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
+      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back."
+     },
+     "refers_to": [
+      "f.m.sartorius.a"
+     ],
+     "why": {
+      "vi": "Ba chữ cái giữ đúng thứ tự từ trước ra sau.",
+      "en": "The three letters keep the front-to-back order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-pes-anserinus-mnemonic"
+       },
+       {
+        "ref": "epomedicine-pes-anserinus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.gracilis": {
+   "names": {
+    "vi": "cơ thon",
+    "vi_alt": [],
+    "en": "gracilis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.gracilis.t1",
+     "subject": "muscle.gracilis",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “gracilis” trong tiếng Latin nghĩa là mảnh, thon; tên tiếng Việt “cơ thon” dịch đúng nghĩa đó.",
+      "en": "Gracilis is Latin for slender."
+     },
+     "refers_to": [
+      "f.m.gracilis.a"
+     ],
+     "why": {
+      "vi": "Đây là cơ dài và mảnh nhất ở mặt trong đùi.",
+      "en": "It is the long, thin muscle of the inner thigh."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.gracilis.t2",
+     "subject": "muscle.gracilis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
+      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back."
+     },
+     "refers_to": [
+      "f.m.gracilis.a"
+     ],
+     "why": {
+      "vi": "Ba chữ cái giữ đúng thứ tự từ trước ra sau.",
+      "en": "The three letters keep the front-to-back order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-pes-anserinus-mnemonic"
+       },
+       {
+        "ref": "epomedicine-pes-anserinus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.semitendinosus": {
+   "names": {
+    "vi": "cơ bán gân",
+    "vi_alt": [],
+    "en": "semitendinosus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.semitendinosus.t1",
+     "subject": "muscle.semitendinosus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "Chữ tiếng Anh “Say Grace before Tea”: S, G, T là cơ may (sartorius), cơ thon (gracilis), cơ bán gân (semitendinosus), ba gân bám thành chân ngỗng ở mặt trong xương chày, từ trước ra sau.",
+      "en": "“Say Grace before Tea”: sartorius, gracilis, semitendinosus, the three tendons of the pes anserinus on the medial tibia, from front to back."
+     },
+     "refers_to": [
+      "f.m.semitendinosus.a"
+     ],
+     "why": {
+      "vi": "Ba chữ cái giữ đúng thứ tự từ trước ra sau.",
+      "en": "The three letters keep the front-to-back order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-pes-anserinus-mnemonic"
+       },
+       {
+        "ref": "epomedicine-pes-anserinus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.gastrocnemius": {
+   "names": {
+    "vi": "cơ bụng chân",
+    "vi_alt": [],
+    "en": "gastrocnemius"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.gastrocnemius.t1",
+     "subject": "muscle.gastrocnemius",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “gastrocnemius” nghĩa là “bụng của cẳng chân”; tên tiếng Việt “cơ bụng chân” giữ đúng ý đó.",
+      "en": "Gastrocnemius means the belly of the leg."
+     },
+     "refers_to": [
+      "f.m.gastrocnemius.a"
+     ],
+     "why": {
+      "vi": "Hai đầu cơ tạo thành phần phình to nhất ở bắp chân.",
+      "en": "Its two heads make the bulge of the calf."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.soleus": {
+   "names": {
+    "vi": "cơ dép",
+    "vi_alt": [],
+    "en": "soleus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.soleus.t1",
+     "subject": "muscle.soleus",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “soleus” đến từ tiếng Latin solea, chiếc dép; tên tiếng Việt “cơ dép” dịch đúng nghĩa đó.",
+      "en": "Soleus comes from the Latin solea, a sandal."
+     },
+     "refers_to": [
+      "f.m.soleus.a"
+     ],
+     "why": {
+      "vi": "Cơ dẹt và rộng, nằm dưới cơ bụng chân, như một chiếc đế dép.",
+      "en": "It is a flat, broad muscle under gastrocnemius, like the sole of a sandal."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.tibialis_posterior": {
+   "names": {
+    "vi": "cơ chày sau",
+    "vi_alt": [],
+    "en": "tibialis posterior"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.tibialis_posterior.t1",
+     "subject": "muscle.tibialis_posterior",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.",
+      "en": "“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus."
+     },
+     "refers_to": [
+      "f.m.tibialis_posterior.a"
+     ],
+     "why": {
+      "vi": "Thứ tự các chữ cái giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-posterior-ankle-tendons-mnemonic"
+       },
+       {
+        "ref": "wsu-posterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.flexor_digitorum_longus": {
+   "names": {
+    "vi": "cơ gấp các ngón chân dài",
+    "vi_alt": [],
+    "en": "flexor digitorum longus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.flexor_digitorum_longus.t1",
+     "subject": "muscle.flexor_digitorum_longus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.",
+      "en": "“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus."
+     },
+     "refers_to": [
+      "f.m.flexor_digitorum_longus.a"
+     ],
+     "why": {
+      "vi": "Thứ tự các chữ cái giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-posterior-ankle-tendons-mnemonic"
+       },
+       {
+        "ref": "wsu-posterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.flexor_hallucis_longus": {
+   "names": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "vi_alt": [],
+    "en": "flexor hallucis longus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.flexor_hallucis_longus.t1",
+     "subject": "muscle.flexor_hallucis_longus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "Chữ tiếng Anh “Tom, Dick And Very Nervous Harry”: các thành phần sau mắt cá trong, từ trước ra sau.",
+      "en": "“Tom, Dick And Very Nervous Harry”: behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, posterior tibial artery, vein and tibial nerve, flexor hallucis longus."
+     },
+     "refers_to": [
+      "f.m.flexor_hallucis_longus.a"
+     ],
+     "why": {
+      "vi": "Thứ tự các chữ cái giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-posterior-ankle-tendons-mnemonic"
+       },
+       {
+        "ref": "wsu-posterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.quadratus_plantae": {
+   "names": {
+    "vi": "cơ vuông gan chân",
+    "vi_alt": [],
+    "en": "quadratus plantae"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.quadratus_plantae.t1",
+     "subject": "muscle.quadratus_plantae",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “quadratus” nghĩa là vuông; tên tiếng Việt “cơ vuông gan chân” dịch đúng nghĩa đó.",
+      "en": "Quadratus means square."
+     },
+     "refers_to": [
+      "f.m.quadratus_plantae.a"
+     ],
+     "why": {
+      "vi": "Cơ có hình gần vuông ở gan chân.",
+      "en": "It is a roughly square muscle in the sole."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.lumbricals": {
+   "names": {
+    "vi": "các cơ giun",
+    "vi_alt": [],
+    "en": "lumbricals"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.lumbricals.t1",
+     "subject": "muscle.lumbricals",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “lumbricals” đến từ tiếng Latin lumbricus, con giun đất; tên tiếng Việt “các cơ giun” dịch đúng nghĩa đó.",
+      "en": "Lumbricals comes from the Latin lumbricus, an earthworm."
+     },
+     "refers_to": [
+      "f.m.lumbricals.a"
+     ],
+     "why": {
+      "vi": "Bốn cơ nhỏ, dài và mảnh, bám vào các gân cơ gấp các ngón chân dài, trông như những con giun.",
+      "en": "The four small, thin muscles on the long flexor tendons look like worms."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "meals-muscle-monikers-2"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "muscle.gluteus_maximus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.gluteus_medius": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.gluteus_minimus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.tensor_fasciae_latae": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.iliotibial_tract": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.obturator_internus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.obturator_externus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.iliacus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.psoas_major": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.rectus_femoris": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.vastus_lateralis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.vastus_medialis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.vastus_intermedius": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.pectineus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.adductor_longus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.adductor_brevis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.adductor_magnus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.biceps_femoris": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.short_head_of_biceps_femoris": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.semimembranosus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.tibialis_anterior": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.extensor_digitorum_longus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.extensor_hallucis_longus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.fibularis_tertius": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.fibularis_longus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.fibularis_brevis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.calcaneal_tendon": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.plantaris": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.popliteus": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.extensor_digitorum_brevis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.extensor_hallucis_brevis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.abductor_hallucis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.flexor_digitorum_brevis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.abductor_digiti_minimi": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.flexor_hallucis_brevis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.adductor_hallucis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.flexor_digiti_minimi_brevis": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.dorsal_interossei": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ],
+  "muscle.plantar_interossei": [
+   "anatomyatlases-muscle-terminology",
+   "meals-muscle-monikers-2",
+   "openstax-ap2e-lower-limb-muscles",
+   "rp-pes-anserinus-mnemonic",
+   "epomedicine-pes-anserinus",
+   "rp-posterior-ankle-tendons-mnemonic"
+  ]
+ }
 }

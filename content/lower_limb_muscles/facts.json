@@ -1,5 +1,7223 @@
 {
  "version": 1,
- "facts": [],
+ "facts": [
+  {
+   "id": "f.m.gluteus_maximus.o",
+   "about": "muscle.gluteus_maximus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mông lớn",
+    "en": "gluteus maximus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương cánh chậu phía sau đường mông sau, xương cùng và xương cụt.",
+    "en": "Origin: the ilium behind the posterior gluteal line, the sacrum and the coccyx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-gluteus-maximus"
+    },
+    {
+     "ref": "grays-hip-bone"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_maximus.i",
+   "about": "muscle.gluteus_maximus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mông lớn",
+    "en": "gluteus maximus"
+   },
+   "text": {
+    "vi": "Bám tận: dải chậu chày và lồi củ cơ mông xương đùi.",
+    "en": "Insertion: the iliotibial tract and the gluteal tuberosity of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-gluteus-maximus"
+    },
+    {
+     "ref": "kh-gluteus-maximus"
+    },
+    {
+     "ref": "tma-femur"
+    },
+    {
+     "ref": "wp-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_maximus.a",
+   "about": "muscle.gluteus_maximus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông lớn",
+    "en": "gluteus maximus"
+   },
+   "text": {
+    "vi": "Động tác: duỗi đùi tại khớp hông và góp phần xoay ngoài đùi.",
+    "en": "Action: extends the thigh at the hip and helps rotate it laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_maximus.n",
+   "about": "muscle.gluteus_maximus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông lớn",
+    "en": "gluteus maximus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mông dưới.",
+    "en": "Nerve: inferior gluteal nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_maximus.b",
+   "about": "muscle.gluteus_maximus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông lớn",
+    "en": "gluteus maximus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông trên và động mạch mông dưới.",
+    "en": "Blood supply: superior and inferior gluteal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_medius.o",
+   "about": "muscle.gluteus_medius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mông nhỡ",
+    "en": "gluteus medius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài (mặt mông) xương cánh chậu.",
+    "en": "Origin: the outer (gluteal) surface of the ilium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-gluteus-medius"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "grays-hip-bone"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_medius.i",
+   "about": "muscle.gluteus_medius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mông nhỡ",
+    "en": "gluteus medius"
+   },
+   "text": {
+    "vi": "Bám tận: mặt ngoài mấu chuyển lớn.",
+    "en": "Insertion: the lateral surface of the greater trochanter."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_medius.a",
+   "about": "muscle.gluteus_medius",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông nhỡ",
+    "en": "gluteus medius"
+   },
+   "text": {
+    "vi": "Động tác: dạng đùi và xoay trong đùi.",
+    "en": "Action: abducts the thigh and rotates it medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_medius.n",
+   "about": "muscle.gluteus_medius",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông nhỡ",
+    "en": "gluteus medius"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mông trên.",
+    "en": "Nerve: superior gluteal nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_medius.b",
+   "about": "muscle.gluteus_medius",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông nhỡ",
+    "en": "gluteus medius"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông trên.",
+    "en": "Blood supply: superior gluteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_minimus.o",
+   "about": "muscle.gluteus_minimus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mông bé",
+    "en": "gluteus minimus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài (mặt mông) xương cánh chậu.",
+    "en": "Origin: the outer (gluteal) surface of the ilium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-gluteus-minimus"
+    },
+    {
+     "ref": "wp-hip-bone"
+    },
+    {
+     "ref": "wheelessonline-gluteus-minimus"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "grays-hip-bone"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_minimus.i",
+   "about": "muscle.gluteus_minimus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mông bé",
+    "en": "gluteus minimus"
+   },
+   "text": {
+    "vi": "Bám tận: mặt trước mấu chuyển lớn.",
+    "en": "Insertion: the anterior surface of the greater trochanter."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_minimus.a",
+   "about": "muscle.gluteus_minimus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông bé",
+    "en": "gluteus minimus"
+   },
+   "text": {
+    "vi": "Động tác: dạng đùi và xoay trong đùi.",
+    "en": "Action: abducts the thigh and rotates it medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_minimus.n",
+   "about": "muscle.gluteus_minimus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông bé",
+    "en": "gluteus minimus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mông trên.",
+    "en": "Nerve: superior gluteal nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gluteus_minimus.b",
+   "about": "muscle.gluteus_minimus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ mông bé",
+    "en": "gluteus minimus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông trên.",
+    "en": "Blood supply: superior gluteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tensor_fasciae_latae.o",
+   "about": "muscle.tensor_fasciae_latae",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ căng mạc đùi",
+    "en": "tensor fasciae latae"
+   },
+   "text": {
+    "vi": "Nguyên ủy: phần trước mào chậu và gai chậu trước trên.",
+    "en": "Origin: the anterior iliac crest and the anterior superior iliac spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-asis"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "wp-tfl"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tensor_fasciae_latae.i",
+   "about": "muscle.tensor_fasciae_latae",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ căng mạc đùi",
+    "en": "tensor fasciae latae"
+   },
+   "text": {
+    "vi": "Bám tận: dải chậu chày.",
+    "en": "Insertion: the iliotibial tract."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tensor_fasciae_latae.a",
+   "about": "muscle.tensor_fasciae_latae",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ căng mạc đùi",
+    "en": "tensor fasciae latae"
+   },
+   "text": {
+    "vi": "Động tác: góp phần gấp và dạng đùi, giữ căng dải chậu chày.",
+    "en": "Action: helps flex and abduct the thigh and keeps the iliotibial tract taut."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tensor_fasciae_latae.n",
+   "about": "muscle.tensor_fasciae_latae",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ căng mạc đùi",
+    "en": "tensor fasciae latae"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mông trên.",
+    "en": "Nerve: superior gluteal nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tensor_fasciae_latae.b",
+   "about": "muscle.tensor_fasciae_latae",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ căng mạc đùi",
+    "en": "tensor fasciae latae"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông trên.",
+    "en": "Blood supply: superior gluteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliotibial_tract.o",
+   "about": "muscle.iliotibial_tract",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "dải chậu chày",
+    "en": "iliotibial tract"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mào chậu, nhận thớ của cơ căng mạc đùi và cơ mông lớn.",
+    "en": "Origin: the iliac crest, with fibres from tensor fasciae latae and gluteus maximus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-fascia-lata"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliotibial_tract.i",
+   "about": "muscle.iliotibial_tract",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "dải chậu chày",
+    "en": "iliotibial tract"
+   },
+   "text": {
+    "vi": "Bám tận: lồi cầu ngoài xương chày.",
+    "en": "Insertion: the lateral condyle of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-fascia-lata"
+    },
+    {
+     "ref": "tma-gluteal-region"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliotibial_tract.a",
+   "about": "muscle.iliotibial_tract",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dải chậu chày",
+    "en": "iliotibial tract"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp hông và mặt ngoài khớp gối.",
+    "en": "Function: steadies the hip and the lateral side of the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-fascia-lata"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.piriformis.o",
+   "about": "muscle.piriformis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hình lê",
+    "en": "piriformis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trước (mặt chậu hông) xương cùng.",
+    "en": "Origin: the anterior (pelvic) surface of the sacrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.piriformis.i",
+   "about": "muscle.piriformis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hình lê",
+    "en": "piriformis"
+   },
+   "text": {
+    "vi": "Bám tận: mấu chuyển lớn xương đùi.",
+    "en": "Insertion: the greater trochanter of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.piriformis.a",
+   "about": "muscle.piriformis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ hình lê",
+    "en": "piriformis"
+   },
+   "text": {
+    "vi": "Động tác: xoay ngoài đùi và giữ vững khớp hông.",
+    "en": "Action: rotates the thigh laterally and steadies the hip joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.piriformis.n",
+   "about": "muscle.piriformis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ hình lê",
+    "en": "piriformis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh cơ hình lê.",
+    "en": "Nerve: nerve to piriformis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.piriformis.b",
+   "about": "muscle.piriformis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ hình lê",
+    "en": "piriformis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông trên và động mạch mông dưới.",
+    "en": "Blood supply: superior and inferior gluteal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_gemellus.o",
+   "about": "muscle.superior_gemellus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ sinh đôi trên",
+    "en": "superior gemellus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gai ngồi.",
+    "en": "Origin: the ischial spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-superior-gemellus"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_gemellus.i",
+   "about": "muscle.superior_gemellus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ sinh đôi trên",
+    "en": "superior gemellus"
+   },
+   "text": {
+    "vi": "Bám tận: mấu chuyển lớn xương đùi.",
+    "en": "Insertion: the greater trochanter of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_gemellus.a",
+   "about": "muscle.superior_gemellus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ sinh đôi trên",
+    "en": "superior gemellus"
+   },
+   "text": {
+    "vi": "Động tác: xoay ngoài đùi và giữ vững khớp hông.",
+    "en": "Action: rotates the thigh laterally and steadies the hip joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_gemellus.n",
+   "about": "muscle.superior_gemellus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ sinh đôi trên",
+    "en": "superior gemellus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh cơ bịt trong.",
+    "en": "Nerve: nerve to obturator internus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_gemellus.b",
+   "about": "muscle.superior_gemellus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ sinh đôi trên",
+    "en": "superior gemellus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông dưới.",
+    "en": "Blood supply: inferior gluteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-gemelli"
+    },
+    {
+     "ref": "kh-superior-gemellus-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_gemellus.o",
+   "about": "muscle.inferior_gemellus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ sinh đôi dưới",
+    "en": "inferior gemellus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: ụ ngồi.",
+    "en": "Origin: the ischial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-inferior-gemellus"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_gemellus.i",
+   "about": "muscle.inferior_gemellus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ sinh đôi dưới",
+    "en": "inferior gemellus"
+   },
+   "text": {
+    "vi": "Bám tận: mấu chuyển lớn xương đùi.",
+    "en": "Insertion: the greater trochanter of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_gemellus.a",
+   "about": "muscle.inferior_gemellus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ sinh đôi dưới",
+    "en": "inferior gemellus"
+   },
+   "text": {
+    "vi": "Động tác: xoay ngoài đùi và giữ vững khớp hông.",
+    "en": "Action: rotates the thigh laterally and steadies the hip joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_gemellus.n",
+   "about": "muscle.inferior_gemellus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ sinh đôi dưới",
+    "en": "inferior gemellus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh cơ vuông đùi.",
+    "en": "Nerve: nerve to quadratus femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_gemellus.b",
+   "about": "muscle.inferior_gemellus",
+   "kind": "blood_supply",
+   "relation": null,
+   "status": "sources_differ",
+   "depth": "core",
+   "text": {
+    "en": "inferior gluteal artery (Wikipedia) or medial circumflex femoral artery (Kenhub)",
+    "vi": ""
+   },
+   "sources": [
+    {
+     "ref": "wp-gemelli"
+    },
+    {
+     "ref": "kh-inferior-gemellus-muscle"
+    }
+   ]
+  },
+  {
+   "id": "f.m.obturator_internus.o",
+   "about": "muscle.obturator_internus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bịt trong",
+    "en": "obturator internus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trong màng bịt và bờ lỗ bịt.",
+    "en": "Origin: the inner surface of the obturator membrane and the margins of the obturator foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "wp-obturator-internus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_internus.i",
+   "about": "muscle.obturator_internus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bịt trong",
+    "en": "obturator internus"
+   },
+   "text": {
+    "vi": "Bám tận: mấu chuyển lớn xương đùi.",
+    "en": "Insertion: the greater trochanter of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_internus.a",
+   "about": "muscle.obturator_internus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ bịt trong",
+    "en": "obturator internus"
+   },
+   "text": {
+    "vi": "Động tác: xoay ngoài đùi và giữ vững khớp hông.",
+    "en": "Action: rotates the thigh laterally and steadies the hip joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_internus.n",
+   "about": "muscle.obturator_internus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ bịt trong",
+    "en": "obturator internus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh cơ bịt trong.",
+    "en": "Nerve: nerve to obturator internus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_internus.b",
+   "about": "muscle.obturator_internus",
+   "kind": "blood_supply",
+   "relation": null,
+   "status": "sources_differ",
+   "depth": "core",
+   "text": {
+    "en": "inferior gluteal artery (Radiopaedia) or obturator and internal pudendal arteries (Kenhub)",
+    "vi": ""
+   },
+   "sources": [
+    {
+     "ref": "rp-obturator-internus"
+    },
+    {
+     "ref": "kh-obturator-internus-muscle"
+    }
+   ]
+  },
+  {
+   "id": "f.m.obturator_externus.o",
+   "about": "muscle.obturator_externus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bịt ngoài",
+    "en": "obturator externus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài màng bịt và phần xương quanh lỗ bịt.",
+    "en": "Origin: the outer surface of the obturator membrane and the bone around the obturator foramen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "wp-obturator-externus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_externus.i",
+   "about": "muscle.obturator_externus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bịt ngoài",
+    "en": "obturator externus"
+   },
+   "text": {
+    "vi": "Bám tận: hố mấu chuyển, phía sau mấu chuyển lớn.",
+    "en": "Insertion: the trochanteric fossa, behind the greater trochanter."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_externus.a",
+   "about": "muscle.obturator_externus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ bịt ngoài",
+    "en": "obturator externus"
+   },
+   "text": {
+    "vi": "Động tác: khép đùi và xoay ngoài đùi.",
+    "en": "Action: adducts the thigh and rotates it laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_externus.n",
+   "about": "muscle.obturator_externus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ bịt ngoài",
+    "en": "obturator externus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh bịt.",
+    "en": "Nerve: obturator nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.obturator_externus.b",
+   "about": "muscle.obturator_externus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ bịt ngoài",
+    "en": "obturator externus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch bịt.",
+    "en": "Blood supply: obturator artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_femoris.o",
+   "about": "muscle.quadratus_femoris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ vuông đùi",
+    "en": "quadratus femoris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: phía ngoài ụ ngồi.",
+    "en": "Origin: the lateral side of the ischial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-quadratus-femoris"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_femoris.i",
+   "about": "muscle.quadratus_femoris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ vuông đùi",
+    "en": "quadratus femoris"
+   },
+   "text": {
+    "vi": "Bám tận: củ cơ vuông đùi trên mào gian mấu.",
+    "en": "Insertion: the quadrate tubercle on the intertrochanteric crest."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "tma-femur"
+    },
+    {
+     "ref": "tyh-xuong-khop-chi-duoi"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_femoris.a",
+   "about": "muscle.quadratus_femoris",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ vuông đùi",
+    "en": "quadratus femoris"
+   },
+   "text": {
+    "vi": "Động tác: xoay ngoài đùi.",
+    "en": "Action: rotates the thigh laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_femoris.n",
+   "about": "muscle.quadratus_femoris",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ vuông đùi",
+    "en": "quadratus femoris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh cơ vuông đùi.",
+    "en": "Nerve: nerve to quadratus femoris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_femoris.b",
+   "about": "muscle.quadratus_femoris",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ vuông đùi",
+    "en": "quadratus femoris"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông dưới.",
+    "en": "Blood supply: inferior gluteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-gluteal-region"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliacus.o",
+   "about": "muscle.iliacus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chậu",
+    "en": "iliacus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: hố chậu.",
+    "en": "Origin: the iliac fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "wp-iliac-crest"
+    },
+    {
+     "ref": "grays-hip-bone"
+    },
+    {
+     "ref": "kh-iliacus"
+    },
+    {
+     "ref": "wp-iliacus"
+    },
+    {
+     "ref": "tma-hip-bone"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliacus.i",
+   "about": "muscle.iliacus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chậu",
+    "en": "iliacus"
+   },
+   "text": {
+    "vi": "Bám tận: mấu chuyển bé xương đùi, cùng cơ thắt lưng lớn.",
+    "en": "Insertion: the lesser trochanter of the femur, with psoas major."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliacus.a",
+   "about": "muscle.iliacus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ chậu",
+    "en": "iliacus"
+   },
+   "text": {
+    "vi": "Động tác: gấp đùi tại khớp hông.",
+    "en": "Action: flexes the thigh at the hip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliacus.n",
+   "about": "muscle.iliacus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ chậu",
+    "en": "iliacus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi.",
+    "en": "Nerve: femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.iliacus.b",
+   "about": "muscle.iliacus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ chậu",
+    "en": "iliacus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chậu thắt lưng và các nhánh khác.",
+    "en": "Blood supply: iliolumbar artery, among others."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-iliopsoas-muscle"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_major.o",
+   "about": "muscle.psoas_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thắt lưng lớn",
+    "en": "psoas major"
+   },
+   "text": {
+    "vi": "Nguyên ủy: các đốt sống thắt lưng (thân và mỏm ngang) và đốt sống ngực XII.",
+    "en": "Origin: the lumbar vertebrae (bodies and transverse processes) and T12."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_major.i",
+   "about": "muscle.psoas_major",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thắt lưng lớn",
+    "en": "psoas major"
+   },
+   "text": {
+    "vi": "Bám tận: mấu chuyển bé xương đùi, cùng cơ chậu.",
+    "en": "Insertion: the lesser trochanter of the femur, with iliacus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_major.a",
+   "about": "muscle.psoas_major",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ thắt lưng lớn",
+    "en": "psoas major"
+   },
+   "text": {
+    "vi": "Động tác: gấp đùi tại khớp hông.",
+    "en": "Action: flexes the thigh at the hip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_major.n",
+   "about": "muscle.psoas_major",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ thắt lưng lớn",
+    "en": "psoas major"
+   },
+   "text": {
+    "vi": "Thần kinh: nhánh trước các thần kinh thắt lưng (L1-L3).",
+    "en": "Nerve: anterior rami of the lumbar nerves (L1-L3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_major.b",
+   "about": "muscle.psoas_major",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ thắt lưng lớn",
+    "en": "psoas major"
+   },
+   "text": {
+    "vi": "Mạch máu: chủ yếu động mạch chậu thắt lưng.",
+    "en": "Blood supply: mainly the iliolumbar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-iliopsoas-muscle"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.sartorius.o",
+   "about": "muscle.sartorius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ may",
+    "en": "sartorius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gai chậu trước trên.",
+    "en": "Origin: the anterior superior iliac spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-sartorius"
+    },
+    {
+     "ref": "wp-asis"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.sartorius.i",
+   "about": "muscle.sartorius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ may",
+    "en": "sartorius"
+   },
+   "text": {
+    "vi": "Bám tận: phần trên mặt trong xương chày.",
+    "en": "Insertion: the upper medial surface of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "kh-pes-anserinus"
+    },
+    {
+     "ref": "wp-pes-anserinus"
+    },
+    {
+     "ref": "kh-tibia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.sartorius.a",
+   "about": "muscle.sartorius",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ may",
+    "en": "sartorius"
+   },
+   "text": {
+    "vi": "Động tác: gấp, dạng và xoay ngoài đùi tại khớp hông, gấp cẳng chân tại khớp gối.",
+    "en": "Action: flexes, abducts and laterally rotates the thigh at the hip and flexes the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.sartorius.n",
+   "about": "muscle.sartorius",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ may",
+    "en": "sartorius"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi.",
+    "en": "Nerve: femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.sartorius.b",
+   "about": "muscle.sartorius",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ may",
+    "en": "sartorius"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch đùi.",
+    "en": "Blood supply: femoral artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.rectus_femoris.o",
+   "about": "muscle.rectus_femoris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng đùi",
+    "en": "rectus femoris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gai chậu trước dưới và phần xương cánh chậu ngay trên ổ cối.",
+    "en": "Origin: the anterior inferior iliac spine and the ilium just above the acetabulum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-rectus-femoris"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "wp-hip-bone"
+    },
+    {
+     "ref": "kh-hip-bone"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.rectus_femoris.i",
+   "about": "muscle.rectus_femoris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng đùi",
+    "en": "rectus femoris"
+   },
+   "text": {
+    "vi": "Bám tận: xương bánh chè qua gân cơ tứ đầu đùi.",
+    "en": "Insertion: the patella through the quadriceps tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.rectus_femoris.a",
+   "about": "muscle.rectus_femoris",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ thẳng đùi",
+    "en": "rectus femoris"
+   },
+   "text": {
+    "vi": "Động tác: duỗi cẳng chân tại khớp gối và gấp đùi tại khớp hông.",
+    "en": "Action: extends the knee and flexes the thigh at the hip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.rectus_femoris.n",
+   "about": "muscle.rectus_femoris",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ thẳng đùi",
+    "en": "rectus femoris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi.",
+    "en": "Nerve: femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.rectus_femoris.b",
+   "about": "muscle.rectus_femoris",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ thẳng đùi",
+    "en": "rectus femoris"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch đùi.",
+    "en": "Blood supply: femoral artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_lateralis.o",
+   "about": "muscle.vastus_lateralis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ rộng ngoài",
+    "en": "vastus lateralis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mấu chuyển lớn và mép ngoài đường ráp.",
+    "en": "Origin: the greater trochanter and the lateral lip of the linea aspera."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "tma-femur"
+    },
+    {
+     "ref": "wp-greater-trochanter"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "wp-linea-aspera"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_lateralis.i",
+   "about": "muscle.vastus_lateralis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ rộng ngoài",
+    "en": "vastus lateralis"
+   },
+   "text": {
+    "vi": "Bám tận: xương bánh chè qua gân cơ tứ đầu đùi.",
+    "en": "Insertion: the patella through the quadriceps tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_lateralis.a",
+   "about": "muscle.vastus_lateralis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng ngoài",
+    "en": "vastus lateralis"
+   },
+   "text": {
+    "vi": "Động tác: duỗi cẳng chân tại khớp gối.",
+    "en": "Action: extends the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_lateralis.n",
+   "about": "muscle.vastus_lateralis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng ngoài",
+    "en": "vastus lateralis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi.",
+    "en": "Nerve: femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_lateralis.b",
+   "about": "muscle.vastus_lateralis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng ngoài",
+    "en": "vastus lateralis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch đùi.",
+    "en": "Blood supply: femoral artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_medialis.o",
+   "about": "muscle.vastus_medialis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ rộng trong",
+    "en": "vastus medialis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường gian mấu và mép trong đường ráp.",
+    "en": "Origin: the intertrochanteric line and the medial lip of the linea aspera."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    },
+    {
+     "ref": "wp-linea-aspera"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_medialis.i",
+   "about": "muscle.vastus_medialis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ rộng trong",
+    "en": "vastus medialis"
+   },
+   "text": {
+    "vi": "Bám tận: xương bánh chè qua gân cơ tứ đầu đùi.",
+    "en": "Insertion: the patella through the quadriceps tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_medialis.a",
+   "about": "muscle.vastus_medialis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng trong",
+    "en": "vastus medialis"
+   },
+   "text": {
+    "vi": "Động tác: duỗi cẳng chân tại khớp gối.",
+    "en": "Action: extends the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_medialis.n",
+   "about": "muscle.vastus_medialis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng trong",
+    "en": "vastus medialis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi.",
+    "en": "Nerve: femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_medialis.b",
+   "about": "muscle.vastus_medialis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng trong",
+    "en": "vastus medialis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch đùi.",
+    "en": "Blood supply: femoral artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_intermedius.o",
+   "about": "muscle.vastus_intermedius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ rộng giữa",
+    "en": "vastus intermedius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trước và mặt ngoài thân xương đùi.",
+    "en": "Origin: the anterior and lateral surfaces of the femoral shaft."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_intermedius.i",
+   "about": "muscle.vastus_intermedius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ rộng giữa",
+    "en": "vastus intermedius"
+   },
+   "text": {
+    "vi": "Bám tận: xương bánh chè qua gân cơ tứ đầu đùi.",
+    "en": "Insertion: the patella through the quadriceps tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_intermedius.a",
+   "about": "muscle.vastus_intermedius",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng giữa",
+    "en": "vastus intermedius"
+   },
+   "text": {
+    "vi": "Động tác: duỗi cẳng chân tại khớp gối.",
+    "en": "Action: extends the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_intermedius.n",
+   "about": "muscle.vastus_intermedius",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng giữa",
+    "en": "vastus intermedius"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi.",
+    "en": "Nerve: femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.vastus_intermedius.b",
+   "about": "muscle.vastus_intermedius",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ rộng giữa",
+    "en": "vastus intermedius"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch đùi.",
+    "en": "Blood supply: femoral artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.pectineus.o",
+   "about": "muscle.pectineus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ lược",
+    "en": "pectineus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường lược xương mu.",
+    "en": "Origin: the pectineal line (pecten) of the pubis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-pectineus"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.pectineus.i",
+   "about": "muscle.pectineus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ lược",
+    "en": "pectineus"
+   },
+   "text": {
+    "vi": "Bám tận: đường lược xương đùi, ngay dưới mấu chuyển bé.",
+    "en": "Insertion: the pectineal line of the femur, just below the lesser trochanter."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "wp-pectineus"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.pectineus.a",
+   "about": "muscle.pectineus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ lược",
+    "en": "pectineus"
+   },
+   "text": {
+    "vi": "Động tác: khép và gấp đùi tại khớp hông.",
+    "en": "Action: adducts and flexes the thigh at the hip."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.pectineus.n",
+   "about": "muscle.pectineus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ lược",
+    "en": "pectineus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi, đôi khi thêm thần kinh bịt.",
+    "en": "Nerve: femoral nerve, sometimes also the obturator nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.pectineus.b",
+   "about": "muscle.pectineus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ lược",
+    "en": "pectineus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch bịt (cùng động mạch mũ đùi trong).",
+    "en": "Blood supply: obturator artery (with the medial circumflex femoral artery)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-pectineus-muscle"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_longus.o",
+   "about": "muscle.adductor_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khép dài",
+    "en": "adductor longus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: thân xương mu.",
+    "en": "Origin: the body of the pubis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-adductor-longus"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_longus.i",
+   "about": "muscle.adductor_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khép dài",
+    "en": "adductor longus"
+   },
+   "text": {
+    "vi": "Bám tận: đoạn giữa đường ráp.",
+    "en": "Insertion: the middle of the linea aspera."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-linea-aspera"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_longus.a",
+   "about": "muscle.adductor_longus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép dài",
+    "en": "adductor longus"
+   },
+   "text": {
+    "vi": "Động tác: khép đùi.",
+    "en": "Action: adducts the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_longus.n",
+   "about": "muscle.adductor_longus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép dài",
+    "en": "adductor longus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh bịt.",
+    "en": "Nerve: obturator nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_longus.b",
+   "about": "muscle.adductor_longus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép dài",
+    "en": "adductor longus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch bịt.",
+    "en": "Blood supply: obturator artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_brevis.o",
+   "about": "muscle.adductor_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khép ngắn",
+    "en": "adductor brevis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: thân và ngành dưới xương mu.",
+    "en": "Origin: the body and inferior ramus of the pubis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-adductor-brevis"
+    },
+    {
+     "ref": "grays-hip-bone"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_brevis.i",
+   "about": "muscle.adductor_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khép ngắn",
+    "en": "adductor brevis"
+   },
+   "text": {
+    "vi": "Bám tận: phần trên đường ráp, trên chỗ bám của cơ khép dài.",
+    "en": "Insertion: the upper linea aspera, above adductor longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-linea-aspera"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_brevis.a",
+   "about": "muscle.adductor_brevis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép ngắn",
+    "en": "adductor brevis"
+   },
+   "text": {
+    "vi": "Động tác: khép đùi.",
+    "en": "Action: adducts the thigh."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_brevis.n",
+   "about": "muscle.adductor_brevis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép ngắn",
+    "en": "adductor brevis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh bịt.",
+    "en": "Nerve: obturator nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_brevis.b",
+   "about": "muscle.adductor_brevis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép ngắn",
+    "en": "adductor brevis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch bịt.",
+    "en": "Blood supply: obturator artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_magnus.o",
+   "about": "muscle.adductor_magnus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khép lớn",
+    "en": "adductor magnus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: ngành dưới xương mu, ngành xương ngồi và ụ ngồi.",
+    "en": "Origin: the inferior pubic ramus, the ramus of the ischium and the ischial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-adductor-magnus"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "grays-hip-bone"
+    },
+    {
+     "ref": "wp-ischial-tuberosity"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_magnus.i",
+   "about": "muscle.adductor_magnus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khép lớn",
+    "en": "adductor magnus"
+   },
+   "text": {
+    "vi": "Bám tận: đường ráp, đường trên lồi cầu trong và củ cơ khép.",
+    "en": "Insertion: the linea aspera, the medial supracondylar line and the adductor tubercle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-femur"
+    },
+    {
+     "ref": "tma-femur"
+    },
+    {
+     "ref": "wp-adductor-tubercle"
+    },
+    {
+     "ref": "kh-femur"
+    },
+    {
+     "ref": "wp-linea-aspera"
+    },
+    {
+     "ref": "wp-adductor-magnus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_magnus.a",
+   "about": "muscle.adductor_magnus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép lớn",
+    "en": "adductor magnus"
+   },
+   "text": {
+    "vi": "Động tác: khép đùi; phần khép còn gấp đùi, phần ụ ngồi còn duỗi đùi.",
+    "en": "Action: adducts the thigh; its adductor part also flexes it and its hamstring part extends it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_magnus.n",
+   "about": "muscle.adductor_magnus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép lớn",
+    "en": "adductor magnus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh bịt (phần khép) và phần chày của thần kinh ngồi (phần ụ ngồi).",
+    "en": "Nerve: obturator nerve (adductor part) and the tibial part of the sciatic nerve (hamstring part)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_magnus.b",
+   "about": "muscle.adductor_magnus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép lớn",
+    "en": "adductor magnus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch bịt.",
+    "en": "Blood supply: obturator artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gracilis.o",
+   "about": "muscle.gracilis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thon",
+    "en": "gracilis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: thân và ngành dưới xương mu.",
+    "en": "Origin: the body and inferior ramus of the pubis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-gracilis"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "grays-hip-bone"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gracilis.i",
+   "about": "muscle.gracilis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thon",
+    "en": "gracilis"
+   },
+   "text": {
+    "vi": "Bám tận: phần trên mặt trong xương chày.",
+    "en": "Insertion: the upper medial surface of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "kh-pes-anserinus"
+    },
+    {
+     "ref": "wp-pes-anserinus"
+    },
+    {
+     "ref": "kh-tibia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gracilis.a",
+   "about": "muscle.gracilis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ thon",
+    "en": "gracilis"
+   },
+   "text": {
+    "vi": "Động tác: khép đùi và gấp cẳng chân tại khớp gối.",
+    "en": "Action: adducts the thigh and flexes the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gracilis.n",
+   "about": "muscle.gracilis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ thon",
+    "en": "gracilis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh bịt.",
+    "en": "Nerve: obturator nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gracilis.b",
+   "about": "muscle.gracilis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ thon",
+    "en": "gracilis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch bịt.",
+    "en": "Blood supply: obturator artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-medial-thigh"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.biceps_femoris.o",
+   "about": "muscle.biceps_femoris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "đầu dài cơ nhị đầu đùi",
+    "en": "long head of biceps femoris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: ụ ngồi.",
+    "en": "Origin: the ischial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-hamstring"
+    },
+    {
+     "ref": "wp-ischial-tuberosity"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.biceps_femoris.i",
+   "about": "muscle.biceps_femoris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "đầu dài cơ nhị đầu đùi",
+    "en": "long head of biceps femoris"
+   },
+   "text": {
+    "vi": "Bám tận: chỏm xương mác (gân chung với đầu ngắn).",
+    "en": "Insertion: the head of the fibula (common tendon with the short head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "kh-fibula"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.biceps_femoris.a",
+   "about": "muscle.biceps_femoris",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đầu dài cơ nhị đầu đùi",
+    "en": "long head of biceps femoris"
+   },
+   "text": {
+    "vi": "Động tác: gấp cẳng chân tại khớp gối, duỗi đùi tại khớp hông và xoay ngoài.",
+    "en": "Action: flexes the knee, extends the thigh at the hip and rotates laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.biceps_femoris.n",
+   "about": "muscle.biceps_femoris",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "đầu dài cơ nhị đầu đùi",
+    "en": "long head of biceps femoris"
+   },
+   "text": {
+    "vi": "Thần kinh: phần chày của thần kinh ngồi.",
+    "en": "Nerve: tibial part of the sciatic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.biceps_femoris.b",
+   "about": "muscle.biceps_femoris",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "đầu dài cơ nhị đầu đùi",
+    "en": "long head of biceps femoris"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông dưới và các động mạch xuyên.",
+    "en": "Blood supply: inferior gluteal artery and perforating arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.short_head_of_biceps_femoris.o",
+   "about": "muscle.short_head_of_biceps_femoris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "đầu ngắn cơ nhị đầu đùi",
+    "en": "short head of biceps femoris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường ráp xương đùi.",
+    "en": "Origin: the linea aspera of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-biceps-femoris"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    },
+    {
+     "ref": "kh-femur"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.short_head_of_biceps_femoris.i",
+   "about": "muscle.short_head_of_biceps_femoris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "đầu ngắn cơ nhị đầu đùi",
+    "en": "short head of biceps femoris"
+   },
+   "text": {
+    "vi": "Bám tận: chỏm xương mác (gân chung với đầu dài).",
+    "en": "Insertion: the head of the fibula (common tendon with the long head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.short_head_of_biceps_femoris.a",
+   "about": "muscle.short_head_of_biceps_femoris",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "đầu ngắn cơ nhị đầu đùi",
+    "en": "short head of biceps femoris"
+   },
+   "text": {
+    "vi": "Động tác: gấp cẳng chân tại khớp gối và xoay ngoài cẳng chân khi gối gấp.",
+    "en": "Action: flexes the knee and rotates the leg laterally when the knee is bent."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.short_head_of_biceps_femoris.n",
+   "about": "muscle.short_head_of_biceps_femoris",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "đầu ngắn cơ nhị đầu đùi",
+    "en": "short head of biceps femoris"
+   },
+   "text": {
+    "vi": "Thần kinh: phần mác chung của thần kinh ngồi.",
+    "en": "Nerve: common fibular part of the sciatic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.short_head_of_biceps_femoris.b",
+   "about": "muscle.short_head_of_biceps_femoris",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "đầu ngắn cơ nhị đầu đùi",
+    "en": "short head of biceps femoris"
+   },
+   "text": {
+    "vi": "Mạch máu: các động mạch xuyên.",
+    "en": "Blood supply: perforating arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semitendinosus.o",
+   "about": "muscle.semitendinosus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bán gân",
+    "en": "semitendinosus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: ụ ngồi.",
+    "en": "Origin: the ischial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-hamstring"
+    },
+    {
+     "ref": "wp-ischial-tuberosity"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semitendinosus.i",
+   "about": "muscle.semitendinosus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bán gân",
+    "en": "semitendinosus"
+   },
+   "text": {
+    "vi": "Bám tận: phần trên mặt trong xương chày.",
+    "en": "Insertion: the upper medial surface of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "kh-pes-anserinus"
+    },
+    {
+     "ref": "wp-pes-anserinus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semitendinosus.a",
+   "about": "muscle.semitendinosus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ bán gân",
+    "en": "semitendinosus"
+   },
+   "text": {
+    "vi": "Động tác: gấp cẳng chân tại khớp gối, duỗi đùi tại khớp hông và xoay trong.",
+    "en": "Action: flexes the knee, extends the thigh at the hip and rotates medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semitendinosus.n",
+   "about": "muscle.semitendinosus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ bán gân",
+    "en": "semitendinosus"
+   },
+   "text": {
+    "vi": "Thần kinh: phần chày của thần kinh ngồi.",
+    "en": "Nerve: tibial part of the sciatic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semitendinosus.b",
+   "about": "muscle.semitendinosus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ bán gân",
+    "en": "semitendinosus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mông dưới và các động mạch xuyên.",
+    "en": "Blood supply: inferior gluteal artery and perforating arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semimembranosus.o",
+   "about": "muscle.semimembranosus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bán màng",
+    "en": "semimembranosus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: ụ ngồi.",
+    "en": "Origin: the ischial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-hamstring"
+    },
+    {
+     "ref": "wp-ischial-tuberosity"
+    },
+    {
+     "ref": "tyh-co-mong-dui"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semimembranosus.i",
+   "about": "muscle.semimembranosus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bán màng",
+    "en": "semimembranosus"
+   },
+   "text": {
+    "vi": "Bám tận: lồi cầu trong xương chày.",
+    "en": "Insertion: the medial condyle of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-tibia"
+    },
+    {
+     "ref": "kh-tibia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semimembranosus.a",
+   "about": "muscle.semimembranosus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ bán màng",
+    "en": "semimembranosus"
+   },
+   "text": {
+    "vi": "Động tác: gấp cẳng chân tại khớp gối, duỗi đùi tại khớp hông và xoay trong.",
+    "en": "Action: flexes the knee, extends the thigh at the hip and rotates medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semimembranosus.n",
+   "about": "muscle.semimembranosus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ bán màng",
+    "en": "semimembranosus"
+   },
+   "text": {
+    "vi": "Thần kinh: phần chày của thần kinh ngồi.",
+    "en": "Nerve: tibial part of the sciatic nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.semimembranosus.b",
+   "about": "muscle.semimembranosus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ bán màng",
+    "en": "semimembranosus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch đùi sâu (các nhánh xuyên) và động mạch mông.",
+    "en": "Blood supply: deep femoral (perforating) and gluteal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-hamstrings"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_anterior.o",
+   "about": "muscle.tibialis_anterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chày trước",
+    "en": "tibialis anterior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài xương chày (và màng gian cốt).",
+    "en": "Origin: the lateral surface of the tibia (and the interosseous membrane)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "kh-tibia"
+    },
+    {
+     "ref": "wp-tibia"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_anterior.i",
+   "about": "muscle.tibialis_anterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chày trước",
+    "en": "tibialis anterior"
+   },
+   "text": {
+    "vi": "Bám tận: xương chêm trong và nền xương đốt bàn chân I.",
+    "en": "Insertion: the medial cuneiform and the base of the first metatarsal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-tibialis-anterior"
+    },
+    {
+     "ref": "wp-cuneiform"
+    },
+    {
+     "ref": "kh-cuneiform"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "wp-first-metatarsal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_anterior.a",
+   "about": "muscle.tibialis_anterior",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ chày trước",
+    "en": "tibialis anterior"
+   },
+   "text": {
+    "vi": "Động tác: gấp mu chân và nghiêng bàn chân vào trong.",
+    "en": "Action: dorsiflexes and inverts the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_anterior.n",
+   "about": "muscle.tibialis_anterior",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ chày trước",
+    "en": "tibialis anterior"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác sâu.",
+    "en": "Nerve: deep fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_anterior.b",
+   "about": "muscle.tibialis_anterior",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ chày trước",
+    "en": "tibialis anterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chày trước.",
+    "en": "Blood supply: anterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_longus.o",
+   "about": "muscle.extensor_digitorum_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "en": "extensor digitorum longus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: lồi cầu ngoài xương chày và phần trên xương mác.",
+    "en": "Origin: the lateral condyle of the tibia and the upper fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "kh-tibia"
+    },
+    {
+     "ref": "wp-tibia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_longus.i",
+   "about": "muscle.extensor_digitorum_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "en": "extensor digitorum longus"
+   },
+   "text": {
+    "vi": "Bám tận: bốn ngón chân ngoài (bốn gân).",
+    "en": "Insertion: the lateral four toes (four tendons)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-extensor-digitorum-longus"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_longus.a",
+   "about": "muscle.extensor_digitorum_longus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "en": "extensor digitorum longus"
+   },
+   "text": {
+    "vi": "Động tác: duỗi bốn ngón chân ngoài và gấp mu chân.",
+    "en": "Action: extends the lateral four toes and dorsiflexes the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_longus.n",
+   "about": "muscle.extensor_digitorum_longus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "en": "extensor digitorum longus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác sâu.",
+    "en": "Nerve: deep fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_longus.b",
+   "about": "muscle.extensor_digitorum_longus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "en": "extensor digitorum longus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chày trước.",
+    "en": "Blood supply: anterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_longus.o",
+   "about": "muscle.extensor_hallucis_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "en": "extensor hallucis longus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đoạn giữa mặt trong (mặt trước) xương mác và màng gian cốt.",
+    "en": "Origin: the middle of the medial (anterior) surface of the fibula and the interosseous membrane."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_longus.i",
+   "about": "muscle.extensor_hallucis_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "en": "extensor hallucis longus"
+   },
+   "text": {
+    "vi": "Bám tận: nền đốt xa ngón chân cái.",
+    "en": "Insertion: the base of the distal phalanx of the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-extensor-hallucis-longus"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_longus.a",
+   "about": "muscle.extensor_hallucis_longus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "en": "extensor hallucis longus"
+   },
+   "text": {
+    "vi": "Động tác: duỗi ngón chân cái và gấp mu chân.",
+    "en": "Action: extends the big toe and dorsiflexes the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_longus.n",
+   "about": "muscle.extensor_hallucis_longus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "en": "extensor hallucis longus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác sâu.",
+    "en": "Nerve: deep fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_longus.b",
+   "about": "muscle.extensor_hallucis_longus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "en": "extensor hallucis longus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chày trước.",
+    "en": "Blood supply: anterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_tertius.o",
+   "about": "muscle.fibularis_tertius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mác ba",
+    "en": "fibularis tertius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: phần dưới mặt trong xương mác, cùng cơ duỗi các ngón chân dài.",
+    "en": "Origin: the lower medial surface of the fibula, with extensor digitorum longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_tertius.i",
+   "about": "muscle.fibularis_tertius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mác ba",
+    "en": "fibularis tertius"
+   },
+   "text": {
+    "vi": "Bám tận: xương đốt bàn chân V.",
+    "en": "Insertion: the fifth metatarsal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-fifth-metatarsal"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_tertius.a",
+   "about": "muscle.fibularis_tertius",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác ba",
+    "en": "fibularis tertius"
+   },
+   "text": {
+    "vi": "Động tác: gấp mu chân và nghiêng bàn chân ra ngoài.",
+    "en": "Action: dorsiflexes and everts the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_tertius.n",
+   "about": "muscle.fibularis_tertius",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác ba",
+    "en": "fibularis tertius"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác sâu.",
+    "en": "Nerve: deep fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_tertius.b",
+   "about": "muscle.fibularis_tertius",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác ba",
+    "en": "fibularis tertius"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chày trước.",
+    "en": "Blood supply: anterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_longus.o",
+   "about": "muscle.fibularis_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mác dài",
+    "en": "fibularis longus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: chỏm và phần trên mặt ngoài xương mác.",
+    "en": "Origin: the head and upper lateral surface of the fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "wp-fibula"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_longus.i",
+   "about": "muscle.fibularis_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mác dài",
+    "en": "fibularis longus"
+   },
+   "text": {
+    "vi": "Bám tận: xương chêm trong và nền xương đốt bàn chân I, sau khi băng qua gan chân.",
+    "en": "Insertion: the medial cuneiform and the base of the first metatarsal, crossing under the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "wp-fibularis-longus"
+    },
+    {
+     "ref": "wp-cuneiform"
+    },
+    {
+     "ref": "kh-cuneiform"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_longus.a",
+   "about": "muscle.fibularis_longus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác dài",
+    "en": "fibularis longus"
+   },
+   "text": {
+    "vi": "Động tác: nghiêng bàn chân ra ngoài, gấp gan chân và đỡ các vòm gan chân.",
+    "en": "Action: everts and plantarflexes the foot and supports its arches."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_longus.n",
+   "about": "muscle.fibularis_longus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác dài",
+    "en": "fibularis longus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác nông.",
+    "en": "Nerve: superficial fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_longus.b",
+   "about": "muscle.fibularis_longus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác dài",
+    "en": "fibularis longus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mác.",
+    "en": "Blood supply: fibular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    },
+    {
+     "ref": "kh-peroneal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_brevis.o",
+   "about": "muscle.fibularis_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ mác ngắn",
+    "en": "fibularis brevis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: phần dưới mặt ngoài xương mác.",
+    "en": "Origin: the lower lateral surface of the fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_brevis.i",
+   "about": "muscle.fibularis_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ mác ngắn",
+    "en": "fibularis brevis"
+   },
+   "text": {
+    "vi": "Bám tận: lồi củ xương đốt bàn chân V.",
+    "en": "Insertion: the tuberosity of the fifth metatarsal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "wp-fifth-metatarsal"
+    },
+    {
+     "ref": "kh-fibularis-brevis"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_brevis.a",
+   "about": "muscle.fibularis_brevis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác ngắn",
+    "en": "fibularis brevis"
+   },
+   "text": {
+    "vi": "Động tác: nghiêng bàn chân ra ngoài.",
+    "en": "Action: everts the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_brevis.n",
+   "about": "muscle.fibularis_brevis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác ngắn",
+    "en": "fibularis brevis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác nông.",
+    "en": "Nerve: superficial fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-lateral-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.fibularis_brevis.b",
+   "about": "muscle.fibularis_brevis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ mác ngắn",
+    "en": "fibularis brevis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mác.",
+    "en": "Blood supply: fibular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    },
+    {
+     "ref": "kh-peroneal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gastrocnemius.o",
+   "about": "muscle.gastrocnemius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bụng chân",
+    "en": "gastrocnemius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đầu trong từ lồi cầu trong, đầu ngoài từ lồi cầu ngoài xương đùi.",
+    "en": "Origin: the medial head from the medial condyle, the lateral head from the lateral condyle of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gastrocnemius.i",
+   "about": "muscle.gastrocnemius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bụng chân",
+    "en": "gastrocnemius"
+   },
+   "text": {
+    "vi": "Bám tận: ụ gót qua gân gót.",
+    "en": "Insertion: the calcaneal tuberosity through the calcaneal tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-calcaneus"
+    },
+    {
+     "ref": "kh-calcaneus"
+    },
+    {
+     "ref": "tma-foot-bones"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gastrocnemius.a",
+   "about": "muscle.gastrocnemius",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ bụng chân",
+    "en": "gastrocnemius"
+   },
+   "text": {
+    "vi": "Động tác: gấp gan chân và gấp cẳng chân tại khớp gối.",
+    "en": "Action: plantarflexes the foot and flexes the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gastrocnemius.n",
+   "about": "muscle.gastrocnemius",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ bụng chân",
+    "en": "gastrocnemius"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh chày.",
+    "en": "Nerve: tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.gastrocnemius.b",
+   "about": "muscle.gastrocnemius",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ bụng chân",
+    "en": "gastrocnemius"
+   },
+   "text": {
+    "vi": "Mạch máu: các động mạch cơ bụng chân, nhánh của động mạch khoeo.",
+    "en": "Blood supply: sural arteries, branches of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-gastrocnemius-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.soleus.o",
+   "about": "muscle.soleus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dép",
+    "en": "soleus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường cơ dép xương chày và phần trên xương mác.",
+    "en": "Origin: the soleal line of the tibia and the upper fibula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "wp-tibia"
+    },
+    {
+     "ref": "wp-soleus"
+    },
+    {
+     "ref": "tma-tibia"
+    },
+    {
+     "ref": "kh-tibia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.soleus.i",
+   "about": "muscle.soleus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dép",
+    "en": "soleus"
+   },
+   "text": {
+    "vi": "Bám tận: ụ gót qua gân gót.",
+    "en": "Insertion: the calcaneal tuberosity through the calcaneal tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-calcaneus"
+    },
+    {
+     "ref": "kh-calcaneus"
+    },
+    {
+     "ref": "tma-foot-bones"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.soleus.a",
+   "about": "muscle.soleus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ dép",
+    "en": "soleus"
+   },
+   "text": {
+    "vi": "Động tác: gấp gan chân.",
+    "en": "Action: plantarflexes the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.soleus.n",
+   "about": "muscle.soleus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ dép",
+    "en": "soleus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh chày.",
+    "en": "Nerve: tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.soleus.b",
+   "about": "muscle.soleus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ dép",
+    "en": "soleus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch khoeo (động mạch cơ bụng chân) và của động mạch chày sau.",
+    "en": "Blood supply: branches of the popliteal artery (sural arteries) and of the posterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-soleus-muscle"
+    },
+    {
+     "ref": "tma-posterior-compartment-leg"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.calcaneal_tendon.o",
+   "about": "muscle.calcaneal_tendon",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "gân gót",
+    "en": "calcaneal tendon"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gân chung của cơ bụng chân và cơ dép.",
+    "en": "Origin: the joined tendons of gastrocnemius and soleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.calcaneal_tendon.i",
+   "about": "muscle.calcaneal_tendon",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "gân gót",
+    "en": "calcaneal tendon"
+   },
+   "text": {
+    "vi": "Bám tận: ụ gót.",
+    "en": "Insertion: the calcaneal tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.calcaneal_tendon.a",
+   "about": "muscle.calcaneal_tendon",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "gân gót",
+    "en": "calcaneal tendon"
+   },
+   "text": {
+    "vi": "Chức năng: truyền lực kéo của các cơ cẳng chân sau tới gót, làm gấp gan chân.",
+    "en": "Function: carries the pull of the calf muscles to the heel, plantarflexing the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantaris.o",
+   "about": "muscle.plantaris",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gan chân",
+    "en": "plantaris"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đường trên lồi cầu ngoài xương đùi.",
+    "en": "Origin: the lateral supracondylar line of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantaris.i",
+   "about": "muscle.plantaris",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gan chân",
+    "en": "plantaris"
+   },
+   "text": {
+    "vi": "Bám tận: xương gót, nhập vào gân gót.",
+    "en": "Insertion: the calcaneus, joining the calcaneal tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-calcaneus"
+    },
+    {
+     "ref": "kh-calcaneus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantaris.a",
+   "about": "muscle.plantaris",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ gan chân",
+    "en": "plantaris"
+   },
+   "text": {
+    "vi": "Động tác: góp phần gấp gan chân và gấp cẳng chân.",
+    "en": "Action: helps plantarflex the foot and flex the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantaris.n",
+   "about": "muscle.plantaris",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ gan chân",
+    "en": "plantaris"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh chày.",
+    "en": "Nerve: tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantaris.b",
+   "about": "muscle.plantaris",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ gan chân",
+    "en": "plantaris"
+   },
+   "text": {
+    "vi": "Mạch máu: các động mạch cơ bụng chân, nhánh của động mạch khoeo.",
+    "en": "Blood supply: sural arteries, branches of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-plantaris-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.popliteus.o",
+   "about": "muscle.popliteus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khoeo",
+    "en": "popliteus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: lồi cầu ngoài xương đùi và sụn chêm ngoài.",
+    "en": "Origin: the lateral condyle of the femur and the lateral meniscus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.popliteus.i",
+   "about": "muscle.popliteus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khoeo",
+    "en": "popliteus"
+   },
+   "text": {
+    "vi": "Bám tận: mặt sau phần trên xương chày, trên đường cơ dép.",
+    "en": "Insertion: the posterior surface of the upper tibia, above the soleal line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-tibia"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.popliteus.a",
+   "about": "muscle.popliteus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ khoeo",
+    "en": "popliteus"
+   },
+   "text": {
+    "vi": "Động tác: mở khóa khớp gối bằng cách xoay ngoài xương đùi trên xương chày, và góp phần gấp gối.",
+    "en": "Action: unlocks the knee by rotating the femur laterally on the tibia, and helps flex the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.popliteus.n",
+   "about": "muscle.popliteus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ khoeo",
+    "en": "popliteus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh chày.",
+    "en": "Nerve: tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.popliteus.b",
+   "about": "muscle.popliteus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ khoeo",
+    "en": "popliteus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch khoeo.",
+    "en": "Blood supply: branches of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-popliteus-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_posterior.o",
+   "about": "muscle.tibialis_posterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chày sau",
+    "en": "tibialis posterior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt sau xương chày, xương mác và màng gian cốt.",
+    "en": "Origin: the posterior surfaces of the tibia and fibula and the interosseous membrane."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "kh-tibia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_posterior.i",
+   "about": "muscle.tibialis_posterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chày sau",
+    "en": "tibialis posterior"
+   },
+   "text": {
+    "vi": "Bám tận: mặt gan chân của các xương cổ chân phía trong (lồi củ xương ghe, các xương chêm).",
+    "en": "Insertion: the plantar surfaces of the medial tarsal bones (navicular tuberosity, cuneiforms)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-tibialis-posterior"
+    },
+    {
+     "ref": "kh-calcaneus"
+    },
+    {
+     "ref": "kh-cuneiform"
+    },
+    {
+     "ref": "wp-cuneiform"
+    },
+    {
+     "ref": "tma-foot-bones"
+    },
+    {
+     "ref": "wp-navicular"
+    },
+    {
+     "ref": "kh-navicular"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_posterior.a",
+   "about": "muscle.tibialis_posterior",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ chày sau",
+    "en": "tibialis posterior"
+   },
+   "text": {
+    "vi": "Động tác: nghiêng bàn chân vào trong và gấp gan chân.",
+    "en": "Action: inverts and plantarflexes the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_posterior.n",
+   "about": "muscle.tibialis_posterior",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ chày sau",
+    "en": "tibialis posterior"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh chày.",
+    "en": "Nerve: tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.tibialis_posterior.b",
+   "about": "muscle.tibialis_posterior",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ chày sau",
+    "en": "tibialis posterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chày sau.",
+    "en": "Blood supply: posterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_longus.o",
+   "about": "muscle.flexor_digitorum_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp các ngón chân dài",
+    "en": "flexor digitorum longus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt sau xương chày.",
+    "en": "Origin: the posterior surface of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "kh-tibia"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_longus.i",
+   "about": "muscle.flexor_digitorum_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp các ngón chân dài",
+    "en": "flexor digitorum longus"
+   },
+   "text": {
+    "vi": "Bám tận: các đốt xa bốn ngón chân ngoài.",
+    "en": "Insertion: the distal phalanges of the lateral four toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-flexor-digitorum-longus"
+    },
+    {
+     "ref": "kh-phalanges-of-the-foot"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_longus.a",
+   "about": "muscle.flexor_digitorum_longus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp các ngón chân dài",
+    "en": "flexor digitorum longus"
+   },
+   "text": {
+    "vi": "Động tác: gấp bốn ngón chân ngoài và góp phần gấp gan chân.",
+    "en": "Action: flexes the lateral four toes and helps plantarflex the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_longus.n",
+   "about": "muscle.flexor_digitorum_longus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp các ngón chân dài",
+    "en": "flexor digitorum longus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh chày.",
+    "en": "Nerve: tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_longus.b",
+   "about": "muscle.flexor_digitorum_longus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp các ngón chân dài",
+    "en": "flexor digitorum longus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch chày sau.",
+    "en": "Blood supply: posterior tibial artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_longus.o",
+   "about": "muscle.flexor_hallucis_longus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "en": "flexor hallucis longus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt sau xương mác và màng gian cốt.",
+    "en": "Origin: the posterior surface of the fibula and the interosseous membrane."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-fibula"
+    },
+    {
+     "ref": "kh-fibula"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_longus.i",
+   "about": "muscle.flexor_hallucis_longus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "en": "flexor hallucis longus"
+   },
+   "text": {
+    "vi": "Bám tận: nền đốt xa ngón chân cái.",
+    "en": "Insertion: the base of the distal phalanx of the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-flexor-hallucis-longus"
+    },
+    {
+     "ref": "kh-phalanges-of-the-foot"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_longus.a",
+   "about": "muscle.flexor_hallucis_longus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "en": "flexor hallucis longus"
+   },
+   "text": {
+    "vi": "Động tác: gấp ngón chân cái.",
+    "en": "Action: flexes the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_longus.n",
+   "about": "muscle.flexor_hallucis_longus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "en": "flexor hallucis longus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh chày.",
+    "en": "Nerve: tibial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-posterior-compartment-leg"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_longus.b",
+   "about": "muscle.flexor_hallucis_longus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "en": "flexor hallucis longus"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mác.",
+    "en": "Blood supply: fibular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-flexor-hallucis-longus-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_brevis.o",
+   "about": "muscle.extensor_digitorum_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi các ngón chân ngắn",
+    "en": "extensor digitorum brevis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương gót và mạc giữ gân duỗi dưới.",
+    "en": "Origin: the calcaneus and the inferior extensor retinaculum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-calcaneus"
+    },
+    {
+     "ref": "kh-calcaneus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_brevis.i",
+   "about": "muscle.extensor_digitorum_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi các ngón chân ngắn",
+    "en": "extensor digitorum brevis"
+   },
+   "text": {
+    "vi": "Bám tận: các gân duỗi dài của ngón chân II-IV.",
+    "en": "Insertion: the long extensor tendons of toes 2-4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_brevis.a",
+   "about": "muscle.extensor_digitorum_brevis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi các ngón chân ngắn",
+    "en": "extensor digitorum brevis"
+   },
+   "text": {
+    "vi": "Động tác: duỗi các ngón chân II-IV.",
+    "en": "Action: extends toes 2-4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_brevis.n",
+   "about": "muscle.extensor_digitorum_brevis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi các ngón chân ngắn",
+    "en": "extensor digitorum brevis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác sâu.",
+    "en": "Nerve: deep fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_digitorum_brevis.b",
+   "about": "muscle.extensor_digitorum_brevis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi các ngón chân ngắn",
+    "en": "extensor digitorum brevis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mu chân.",
+    "en": "Blood supply: dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_brevis.o",
+   "about": "muscle.extensor_hallucis_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ duỗi ngón chân cái ngắn",
+    "en": "extensor hallucis brevis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương gót.",
+    "en": "Origin: the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-calcaneus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_brevis.i",
+   "about": "muscle.extensor_hallucis_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ duỗi ngón chân cái ngắn",
+    "en": "extensor hallucis brevis"
+   },
+   "text": {
+    "vi": "Bám tận: nền đốt gần ngón chân cái.",
+    "en": "Insertion: the base of the proximal phalanx of the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_brevis.a",
+   "about": "muscle.extensor_hallucis_brevis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi ngón chân cái ngắn",
+    "en": "extensor hallucis brevis"
+   },
+   "text": {
+    "vi": "Động tác: duỗi ngón chân cái.",
+    "en": "Action: extends the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_brevis.n",
+   "about": "muscle.extensor_hallucis_brevis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi ngón chân cái ngắn",
+    "en": "extensor hallucis brevis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mác sâu.",
+    "en": "Nerve: deep fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.extensor_hallucis_brevis.b",
+   "about": "muscle.extensor_hallucis_brevis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ duỗi ngón chân cái ngắn",
+    "en": "extensor hallucis brevis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch mu chân.",
+    "en": "Blood supply: dorsalis pedis artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_hallucis.o",
+   "about": "muscle.abductor_hallucis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ giạng ngón chân cái",
+    "en": "abductor hallucis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm trong ụ gót, mạc giữ gân gấp và cân gan chân.",
+    "en": "Origin: the medial process of the calcaneal tuberosity, the flexor retinaculum and the plantar aponeurosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-calcaneus"
+    },
+    {
+     "ref": "kh-calcaneus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_hallucis.i",
+   "about": "muscle.abductor_hallucis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ giạng ngón chân cái",
+    "en": "abductor hallucis"
+   },
+   "text": {
+    "vi": "Bám tận: mặt trong nền đốt gần ngón chân cái.",
+    "en": "Insertion: the medial side of the base of the proximal phalanx of the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_hallucis.a",
+   "about": "muscle.abductor_hallucis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ giạng ngón chân cái",
+    "en": "abductor hallucis"
+   },
+   "text": {
+    "vi": "Động tác: dạng và gấp ngón chân cái.",
+    "en": "Action: abducts and flexes the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_hallucis.n",
+   "about": "muscle.abductor_hallucis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ giạng ngón chân cái",
+    "en": "abductor hallucis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh gan chân trong.",
+    "en": "Nerve: medial plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_hallucis.b",
+   "about": "muscle.abductor_hallucis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ giạng ngón chân cái",
+    "en": "abductor hallucis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch gan chân trong.",
+    "en": "Blood supply: medial plantar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_brevis.o",
+   "about": "muscle.flexor_digitorum_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp các ngón chân ngắn",
+    "en": "flexor digitorum brevis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm trong ụ gót và cân gan chân.",
+    "en": "Origin: the medial process of the calcaneal tuberosity and the plantar aponeurosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-calcaneus"
+    },
+    {
+     "ref": "kh-calcaneus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_brevis.i",
+   "about": "muscle.flexor_digitorum_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp các ngón chân ngắn",
+    "en": "flexor digitorum brevis"
+   },
+   "text": {
+    "vi": "Bám tận: các đốt giữa bốn ngón chân ngoài.",
+    "en": "Insertion: the middle phalanges of the lateral four toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_brevis.a",
+   "about": "muscle.flexor_digitorum_brevis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp các ngón chân ngắn",
+    "en": "flexor digitorum brevis"
+   },
+   "text": {
+    "vi": "Động tác: gấp bốn ngón chân ngoài.",
+    "en": "Action: flexes the lateral four toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_brevis.n",
+   "about": "muscle.flexor_digitorum_brevis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp các ngón chân ngắn",
+    "en": "flexor digitorum brevis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh gan chân trong.",
+    "en": "Nerve: medial plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digitorum_brevis.b",
+   "about": "muscle.flexor_digitorum_brevis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp các ngón chân ngắn",
+    "en": "flexor digitorum brevis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch gan chân trong.",
+    "en": "Blood supply: medial plantar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_digiti_minimi.o",
+   "about": "muscle.abductor_digiti_minimi",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ giạng ngón chân út",
+    "en": "abductor digiti minimi"
+   },
+   "text": {
+    "vi": "Nguyên ủy: ụ gót và cân gan chân.",
+    "en": "Origin: the calcaneal tuberosity and the plantar aponeurosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-calcaneus"
+    },
+    {
+     "ref": "kh-calcaneus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_digiti_minimi.i",
+   "about": "muscle.abductor_digiti_minimi",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ giạng ngón chân út",
+    "en": "abductor digiti minimi"
+   },
+   "text": {
+    "vi": "Bám tận: mặt ngoài nền đốt gần ngón chân út.",
+    "en": "Insertion: the lateral side of the base of the proximal phalanx of the little toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_digiti_minimi.a",
+   "about": "muscle.abductor_digiti_minimi",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ giạng ngón chân út",
+    "en": "abductor digiti minimi"
+   },
+   "text": {
+    "vi": "Động tác: dạng và gấp ngón chân út.",
+    "en": "Action: abducts and flexes the little toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_digiti_minimi.n",
+   "about": "muscle.abductor_digiti_minimi",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ giạng ngón chân út",
+    "en": "abductor digiti minimi"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh gan chân ngoài.",
+    "en": "Nerve: lateral plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.abductor_digiti_minimi.b",
+   "about": "muscle.abductor_digiti_minimi",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ giạng ngón chân út",
+    "en": "abductor digiti minimi"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch gan chân ngoài.",
+    "en": "Blood supply: lateral plantar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_plantae.o",
+   "about": "muscle.quadratus_plantae",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ vuông gan chân",
+    "en": "quadratus plantae"
+   },
+   "text": {
+    "vi": "Nguyên ủy: phía trong và phía ngoài mặt dưới xương gót.",
+    "en": "Origin: the medial and lateral sides of the plantar surface of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-quadratus-plantae"
+    },
+    {
+     "ref": "kh-quadratus-plantae"
+    },
+    {
+     "ref": "wp-calcaneus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_plantae.i",
+   "about": "muscle.quadratus_plantae",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ vuông gan chân",
+    "en": "quadratus plantae"
+   },
+   "text": {
+    "vi": "Bám tận: các gân cơ gấp các ngón chân dài.",
+    "en": "Insertion: the tendons of flexor digitorum longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_plantae.a",
+   "about": "muscle.quadratus_plantae",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ vuông gan chân",
+    "en": "quadratus plantae"
+   },
+   "text": {
+    "vi": "Động tác: giúp cơ gấp các ngón chân dài gấp bốn ngón chân ngoài.",
+    "en": "Action: helps flexor digitorum longus flex the lateral four toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_plantae.n",
+   "about": "muscle.quadratus_plantae",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ vuông gan chân",
+    "en": "quadratus plantae"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh gan chân ngoài.",
+    "en": "Nerve: lateral plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadratus_plantae.b",
+   "about": "muscle.quadratus_plantae",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ vuông gan chân",
+    "en": "quadratus plantae"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch gan chân ngoài.",
+    "en": "Blood supply: lateral plantar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.lumbricals.o",
+   "about": "muscle.lumbricals",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals"
+   },
+   "text": {
+    "vi": "Nguyên ủy: các gân cơ gấp các ngón chân dài.",
+    "en": "Origin: the tendons of flexor digitorum longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.lumbricals.i",
+   "about": "muscle.lumbricals",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals"
+   },
+   "text": {
+    "vi": "Bám tận: các trẽ gân duỗi của bốn ngón chân ngoài.",
+    "en": "Insertion: the extensor expansions of the lateral four toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.lumbricals.a",
+   "about": "muscle.lumbricals",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals"
+   },
+   "text": {
+    "vi": "Động tác: gấp các ngón chân ở khớp bàn ngón và duỗi ở các khớp gian đốt.",
+    "en": "Action: flex the toes at the metatarsophalangeal joints and extend them at the interphalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.lumbricals.n",
+   "about": "muscle.lumbricals",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals"
+   },
+   "text": {
+    "vi": "Thần kinh: cơ thứ nhất: thần kinh gan chân trong; ba cơ ngoài: thần kinh gan chân ngoài.",
+    "en": "Nerve: first: medial plantar nerve; lateral three: lateral plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.lumbricals.b",
+   "about": "muscle.lumbricals",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "các cơ giun",
+    "en": "lumbricals"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch gan chân.",
+    "en": "Blood supply: branches of the plantar arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_brevis.o",
+   "about": "muscle.flexor_hallucis_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp ngón chân cái ngắn",
+    "en": "flexor hallucis brevis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt gan chân xương hộp và xương chêm ngoài.",
+    "en": "Origin: the plantar surfaces of the cuboid and lateral cuneiform."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-cuneiform"
+    },
+    {
+     "ref": "tma-foot-bones"
+    },
+    {
+     "ref": "wp-cuboid"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_brevis.i",
+   "about": "muscle.flexor_hallucis_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp ngón chân cái ngắn",
+    "en": "flexor hallucis brevis"
+   },
+   "text": {
+    "vi": "Bám tận: hai bên nền đốt gần ngón chân cái, qua các gân chứa xương vừng.",
+    "en": "Insertion: both sides of the base of the proximal phalanx of the big toe, through tendons holding the sesamoids."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_brevis.a",
+   "about": "muscle.flexor_hallucis_brevis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân cái ngắn",
+    "en": "flexor hallucis brevis"
+   },
+   "text": {
+    "vi": "Động tác: gấp ngón chân cái.",
+    "en": "Action: flexes the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_brevis.n",
+   "about": "muscle.flexor_hallucis_brevis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân cái ngắn",
+    "en": "flexor hallucis brevis"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh gan chân trong.",
+    "en": "Nerve: medial plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_hallucis_brevis.b",
+   "about": "muscle.flexor_hallucis_brevis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân cái ngắn",
+    "en": "flexor hallucis brevis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch gan chân trong.",
+    "en": "Blood supply: medial plantar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_hallucis.o",
+   "about": "muscle.adductor_hallucis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: đầu chéo: nền xương đốt bàn chân II-IV; đầu ngang: dây chằng các khớp bàn ngón.",
+    "en": "Origin: oblique head: bases of metatarsals 2-4; transverse head: the ligaments of the metatarsophalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_hallucis.i",
+   "about": "muscle.adductor_hallucis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "text": {
+    "vi": "Bám tận: mặt ngoài nền đốt gần ngón chân cái.",
+    "en": "Insertion: the lateral side of the base of the proximal phalanx of the big toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_hallucis.a",
+   "about": "muscle.adductor_hallucis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "text": {
+    "vi": "Động tác: khép ngón chân cái và đỡ vòm ngang gan chân.",
+    "en": "Action: adducts the big toe and supports the transverse arch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_hallucis.n",
+   "about": "muscle.adductor_hallucis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "text": {
+    "vi": "Thần kinh: nhánh sâu thần kinh gan chân ngoài.",
+    "en": "Nerve: deep branch of the lateral plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.adductor_hallucis.b",
+   "about": "muscle.adductor_hallucis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "text": {
+    "vi": "Mạch máu: cung động mạch gan chân và nhánh gan đốt bàn chân thứ nhất.",
+    "en": "Blood supply: the plantar arch and its first plantar metatarsal branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digiti_minimi_brevis.o",
+   "about": "muscle.flexor_digiti_minimi_brevis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gấp ngón chân út ngắn",
+    "en": "flexor digiti minimi brevis"
+   },
+   "text": {
+    "vi": "Nguyên ủy: nền xương đốt bàn chân V.",
+    "en": "Origin: the base of the fifth metatarsal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "wp-fifth-metatarsal"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digiti_minimi_brevis.i",
+   "about": "muscle.flexor_digiti_minimi_brevis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gấp ngón chân út ngắn",
+    "en": "flexor digiti minimi brevis"
+   },
+   "text": {
+    "vi": "Bám tận: nền đốt gần ngón chân út.",
+    "en": "Insertion: the base of the proximal phalanx of the little toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digiti_minimi_brevis.a",
+   "about": "muscle.flexor_digiti_minimi_brevis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân út ngắn",
+    "en": "flexor digiti minimi brevis"
+   },
+   "text": {
+    "vi": "Động tác: gấp ngón chân út.",
+    "en": "Action: flexes the little toe."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digiti_minimi_brevis.n",
+   "about": "muscle.flexor_digiti_minimi_brevis",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân út ngắn",
+    "en": "flexor digiti minimi brevis"
+   },
+   "text": {
+    "vi": "Thần kinh: nhánh nông thần kinh gan chân ngoài.",
+    "en": "Nerve: superficial branch of the lateral plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_digiti_minimi_brevis.b",
+   "about": "muscle.flexor_digiti_minimi_brevis",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ gấp ngón chân út ngắn",
+    "en": "flexor digiti minimi brevis"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch gan chân ngoài.",
+    "en": "Blood supply: lateral plantar artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "rp-fdmb-foot"
+    },
+    {
+     "ref": "kh-fdmb-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.dorsal_interossei.o",
+   "about": "muscle.dorsal_interossei",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương).",
+    "en": "Origin: the facing sides of neighbouring metatarsals (each from two)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.dorsal_interossei.i",
+   "about": "muscle.dorsal_interossei",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "text": {
+    "vi": "Bám tận: đốt gần các ngón chân II-IV.",
+    "en": "Insertion: the proximal phalanges of toes 2-4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.dorsal_interossei.a",
+   "about": "muscle.dorsal_interossei",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "text": {
+    "vi": "Động tác: dạng các ngón chân II-IV và gấp ở khớp bàn ngón.",
+    "en": "Action: abduct toes 2-4 and flex them at the metatarsophalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.dorsal_interossei.n",
+   "about": "muscle.dorsal_interossei",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh gan chân ngoài.",
+    "en": "Nerve: lateral plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.dorsal_interossei.b",
+   "about": "muscle.dorsal_interossei",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "text": {
+    "vi": "Mạch máu: các động mạch mu đốt bàn chân.",
+    "en": "Blood supply: dorsal metatarsal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "ttuhsc-leg-foot"
+    },
+    {
+     "ref": "kh-dorsal-interossei-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_interossei.o",
+   "about": "muscle.plantar_interossei",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trong xương đốt bàn chân III-V.",
+    "en": "Origin: the medial sides of metatarsals 3-5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_interossei.i",
+   "about": "muscle.plantar_interossei",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "text": {
+    "vi": "Bám tận: mặt trong đốt gần ngón chân III-V.",
+    "en": "Insertion: the medial sides of the proximal phalanges of toes 3-5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_interossei.a",
+   "about": "muscle.plantar_interossei",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "text": {
+    "vi": "Động tác: khép các ngón chân III-V và gấp ở khớp bàn ngón.",
+    "en": "Action: adduct toes 3-5 and flex them at the metatarsophalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "openstax-ap2e-lower-limb-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_interossei.n",
+   "about": "muscle.plantar_interossei",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh gan chân ngoài.",
+    "en": "Nerve: lateral plantar nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-muscles"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_interossei.b",
+   "about": "muscle.plantar_interossei",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "text": {
+    "vi": "Mạch máu: các động mạch gan đốt bàn chân.",
+    "en": "Blood supply: plantar metatarsal arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-foot-muscles"
+    },
+    {
+     "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  }
+ ],
  "muscles": []
 }

@@ -90,7 +90,17 @@ leg_man = read('models/lower_limb/manifest.json')
 leg_ent = {e['id']: e for e in read('content/lower_limb/entities.json')['entities']}
 leg_facts = read('content/lower_limb/facts.json')['facts']
 
-parts, cards, entities = [], [], []
+parts, cards, entities, facts = [], [], [], []
+from leg_info import INFO, SOURCES as INFO_SOURCES, TENDONS, TIPS, TIPS_SEARCHED
+tips_parts, tips_checked = {}, {}
+FIELDS = [('o', 'attachment', 'origin'), ('i', 'attachment', 'insertion'), ('a', 'function', None), ('n', 'innervation', None), ('b', 'blood_supply', None)]
+LABEL = {'o': ('Nguyên ủy', 'Origin'), 'i': ('Bám tận', 'Insertion'), 'a': ('Động tác', 'Action'), 'n': ('Thần kinh', 'Nerve'), 'b': ('Mạch máu', 'Blood supply')}
+_src = read('content/sources.json')
+for sid, v in INFO_SOURCES.items():
+    if v and sid not in {x['id'] for x in _src['sources']}:
+        _src['sources'].append({'id': sid, 'title': v[0], 'publisher': v[1], 'url': v[2], 'licence': v[3] or 'not stated; read and cite only', 'use': 'cite', 'lang': 'en'})
+open(os.path.join(ROOT, 'content/sources.json'), 'w', encoding='utf-8').write(json.dumps(_src, ensure_ascii=False) + ('\n' if open(os.path.join(ROOT, 'content/sources.json'), encoding='utf-8').read().endswith('\n') else ''))
+known_sources, unknown_sources = {x['id'] for x in _src['sources']}, set()
 order = [p['id'] for p in report['parts']]
 for i, p in enumerate(report['parts']):
     pid = p['id']                       # muscle.<name>_r
@@ -116,8 +126,54 @@ for i, p in enumerate(report['parts']):
     rows.sort(key=lambda f: (f['relation'] != 'origin', f['id']))
     core = [{'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]} for f in rows if f.get('depth') == 'core']
     extra = [{'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]} for f in rows if f.get('depth') != 'core']
-    cards.append({'id': eid, 'type': 'muscle', 'names': {'vi': vi, 'vi_alt': [], 'en': en, 'vi_draft': draft}, 'home': HOME[name],
-                  'also': [], 'text': {'core': core, 'extra': extra}})
+    # the info block (tools/muscles/leg_info.py): origin, insertion, action, nerve, blood supply; the lower limb's own
+    # attachment facts stay in the Relations tab (Chỗ bám) and lend their sources to the origin/insertion lines
+    if name in INFO:
+        core, extra = [], []
+        for key, kind, rel in FIELDS:
+            v = INFO[name].get(key)
+            if not v:
+                continue
+            fid = f'f.m.{name}.{key}'
+            if v[0] == 'differ':
+                facts.append({'id': fid, 'about': eid, 'kind': kind, 'relation': rel, 'status': 'sources_differ', 'depth': 'core',
+                              'text': {'en': v[1], 'vi': ''}, 'sources': [{'ref': r} for r in v[2]]})
+                continue
+            src = list(v[2])
+            if rel in ('origin', 'insertion'):
+                for f in rows:
+                    if f['relation'] == rel:
+                        src += [x['ref'] for x in f.get('sources', [])]
+            src = list(dict.fromkeys(src))
+            assert len(src) >= 2, (name, key, src)
+            for r in src:
+                if r not in known_sources:
+                    unknown_sources.add(r)
+            lab = ('Chức năng', 'Function') if key == 'a' and name in TENDONS else LABEL[key]
+            text = {'vi': lab[0] + ': ' + v[1] + '.', 'en': lab[1] + ': ' + v[0] + '.'}
+            facts.append({'id': fid, 'about': eid, 'kind': kind, 'relation': rel, 'object': {'vi': vi, 'en': en}, 'text': text,
+                          'depth': 'core', 'status': 'cross_checked', 'sources': [{'ref': r} for r in src], 'neighbours': []})
+            core.append({'vi': text['vi'], 'en': text['en'], 'facts_in_text': [fid]})
+    card = {'id': eid, 'type': 'muscle', 'names': {'vi': vi, 'vi_alt': [], 'en': en, 'vi_draft': draft}, 'home': HOME[name],
+            'also': [], 'text': {'core': core, 'extra': extra}}
+    if name in TENDONS:
+        card['subtype'] = 'tendon'
+    # memory tips (tools/muscles/leg_info.py TIPS), or the sources looked at where none two sources share exists
+    if TIPS.get(name):
+        rows_t = []
+        for n, (kind, otype, text, why, src, langs) in enumerate(TIPS[name], 1):
+            for r in src:
+                if r not in known_sources:
+                    unknown_sources.add(r)
+            rows_t.append({'id': f'{eid}.t{n}', 'subject': eid, 'kind': kind, 'rating': 'clean', 'langs': langs, 'text': text,
+                           'refers_to': [f'f.m.{name}.a'], 'why': why,
+                           'origin': {'type': otype, 'label': 'Nghĩa của tên' if otype == 'name-meaning' else 'Mẹo nhớ quốc tế',
+                                      'sources': [{'ref': r} for r in src], 'wording_copied': False},
+                           'checked': {'vi_reader': None, 'status': 'checked'}})
+        tips_parts[eid] = {'names': {'vi': vi, 'vi_alt': [], 'en': en}, 'no_rule_line': False, 'tips': rows_t}
+    else:
+        tips_checked[eid] = TIPS_SEARCHED
+    cards.append(card)
 
 # the groups' own cards (opened from the Parts tree; a group card can play its members' action: js/motion_ui.js)
 for region, groups in TREE.items():
@@ -167,8 +223,10 @@ mtree = {'version': 2, 'section': {'id': MID}, 'label': {'vi': 'Cơ chi dưới'
 C = f'content/{MID}/'
 write(C + 'tree.json', mtree)
 write(C + 'cards.json', {'version': 1, 'cards': cards})
-write(C + 'facts.json', {'version': 1, 'facts': [], 'muscles': []})
-write(C + 'tips.json', {'version': 1, 'about': 'no memory tips for muscles yet (none are made up: a tip needs a real source)', 'parts': {}})
+assert not unknown_sources, sorted(unknown_sources)
+write(C + 'facts.json', {'version': 1, 'facts': facts, 'muscles': []})
+write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (tools/muscles/leg_info.py); "checked": the sources looked at where none was found (none are made up)',
+                        'parts': tips_parts, 'checked': tips_checked})
 write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Muscles the lower limb data does not name (tools/muscles/build_content.py).', 'entities': entities})
 write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'none of its own: the attachments are the lower limb\'s rows', 'relations': [], 'notes': []})

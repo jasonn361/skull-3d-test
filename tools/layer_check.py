@@ -11,7 +11,8 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
   (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),
   action ("function"), nerve ("innervation"), blood supply ("blood_supply"); ligament = its attachments ("attachment")
   + what it does ("function"); nerve = origin ("origin") + what it supplies ("function"); vessel = origin ("origin") +
-  what it supplies ("function"); organ = "function";
+  what it supplies ("function"); organ = "function". A card's "subtype" narrows it: "tendon"/"fascia" = attachments +
+  function, "aponeurosis"/"ring" = function only;
 - memory tips looked for: content/<region>/tips.json has the entity under "parts" (its tips, each on a real source
   or on the card's facts, like the bones' tips) or under "checked" (the sources searched, where no real tip exists).
 Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--quiet]
@@ -110,6 +111,11 @@ def main():
             if not {'name_it', 'point_it'} <= kinds.get(eid, set()):
                 miss.append('questions')
             kind = (c or {}).get('type') or p.get('layer')
+            sub = (c or {}).get('subtype')
+            if sub in ('tendon', 'fascia'):
+                kind = 'ligament'   # (a tendon or a fascial band: its attachments and what it does; no nerve or vessels of its own)
+            elif sub in ('aponeurosis', 'ring'):
+                kind = 'organ'      # (an aponeurosis or tendinous ring: what it does)
             for need in INFO.get(kind, []):
                 if not any(ok(f, shown) for f in facts.get(eid, []) if matches(f, need)):
                     miss.append('info: ' + need)

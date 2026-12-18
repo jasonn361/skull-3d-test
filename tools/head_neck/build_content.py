@@ -28,6 +28,7 @@ LAYER_OF = {'head_muscles': ['skull'], 'neck_muscles': ['vertebral_column']}
 LABEL = {'head_muscles': {'vi': 'Cơ đầu mặt', 'en': 'Muscles of the head'}, 'neck_muscles': {'vi': 'Cơ cổ', 'en': 'Muscles of the neck'}}
 CODED = ['#C0453B', '#A8433A', '#D0644E', '#B8524A', '#9E3B33', '#C95C55', '#B34A3F', '#D17060']
 CART_COLOR = '#E4B383'
+SUBTYPE = {'common_tendinous_ring': 'ring', 'epicranial_aponeurosis': 'aponeurosis'}
 from blood import BLOOD, SOURCES as BLOOD_SOURCES  # noqa: E402
 NEW_SOURCES = [
     ('wp-list-muscles', 'List of skeletal muscles of the human body (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body', 'en'),
@@ -241,6 +242,8 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck')):
         cards.append({'id': eid, 'type': 'muscle', 'names': {'vi': m['vi'], 'vi_alt': m['alt'], 'en': m['en'], 'vi_draft': m['vi_draft']},
                       'home': home, 'also': [], 'group': m['group'], 'text': {'core': rows_core, 'extra': rows_extra},
                       'facts': [f['id'] for f in facts if f['about'] == eid]})
+        if m['name'] in SUBTYPE:                 # (a tendon ring, an aponeurosis: only their function is asked for)
+            cards[-1]['subtype'] = SUBTYPE[m['name']]
         if m['alt']:
             alt_out[eid] = {'vi': m['alt']}
         if eid not in existing:
