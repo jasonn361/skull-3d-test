@@ -1,0 +1,755 @@
+"""Every joint of the skeleton as a movable joint (2026-12-18; the person: "Add all joints to everything").
+
+Writes content/joints.json: for each joint of the textbook lists (Terminologia Anatomica A03, the joints the app's
+cards already name) its kind, the bones it joins, the parts that move with it, its centre and its axes in the app's
+body frame, and its movements, each with the turn that is played and, where two sources agree, the normal range.
+The format is the one js/muscle_motion.js plays (content/<pack>/motions.json: joints + motions), so a muscle's
+action is one or more motion ids of this file.
+
+The geometry is measured on the bones themselves, by one rule per kind of joint:
+  ball and socket      the centre of the sphere fitted to the head (femur, humerus)
+  hinge of a digit     on the head of the bone before it: the head's centre, bending about the line across the digits
+  hinge / pivot        the line through two measured centres (elbow: capitulum and trochlea; forearm: head of the
+                       radius and head of the ulna; ankle: the two malleoli; knee: the two epicondyles)
+  spine segment        the middle of the disc between the two bodies; bending axes of the body frame
+  rib                  the line through its two joints on the vertebra (head and tubercle)
+  plane and fixed      the middle of the gap between the two bones; no movement that is played
+A motion's sign is found by trying it: a test point past the joint must go the way the movement's name says.
+
+    python3 tools/joints/build.py            (needs numpy scipy trimesh)
+"""
+import json, math, os, sys
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from geom import (ROOT, X, Y, Z, V, parts, landmark, has_landmark, mark_points, centre, centroid, unit, pca, long_axis,  # noqa: E402
+                  sphere_fit, circle_axis_point, contact, head_of, read, normals_meet)
+from ranges import RANGES, SOURCES, agreed  # noqa: E402
+
+UP, DOWN, FRONT, BACK = Y, -Y, Z, -Z
+MED, LAT = X, -X  # of the right limbs (the right side is at -x)
+ROMAN = ['', 'I', 'II', 'III', 'IV', 'V']
+P = parts()
+
+# ---------------------------------------------------------------- the skeleton as a tree (what hangs on what)
+CHILD = {}
+
+
+def hang(parent, *kids):
+    for k in kids:
+        if k in P:
+            CHILD.setdefault(parent, []).append(k)
+
+
+SPINE = ['atlas', 'axis'] + [f'vertebra_c{i}' for i in range(3, 8)] + [f'vertebra_t{i}' for i in range(1, 13)] + \
+        [f'vertebra_l{i}' for i in range(1, 6)] + ['sacrum']
+for up, low in zip(SPINE, SPINE[1:]):
+    hang(low, up)
+hang('sacrum', 'coccyx', 'hip_bone_r', 'hip_bone_l')
+LOWER_TEETH = [p for p in P if p.startswith('tooth_3') or p.startswith('tooth_4')]
+CRANIUM = [p for p in P if P and __import__('geom').PART_REGION[p] == 'skull' and p != 'mandible' and p not in LOWER_TEETH]
+hang('atlas', 'occipital_bone')
+hang('occipital_bone', *[p for p in CRANIUM if p != 'occipital_bone'], 'mandible')
+hang('mandible', *LOWER_TEETH)
+for i in range(1, 13):
+    for s in 'rl':
+        hang(f'vertebra_t{i}', f'rib_{i}_{s}')
+        hang(f'rib_{i}_{s}', f'cartilage.costal_{i}_{s}')
+hang('vertebra_t3', 'manubrium'); hang('manubrium', 'sternum_body', 'clavicle_r'); hang('sternum_body', 'xiphoid_process')
+hang('clavicle_r', 'scapula_r'); hang('scapula_r', 'humerus_r'); hang('humerus_r', 'ulna_r'); hang('ulna_r', 'radius_r')
+hang('radius_r', 'scaphoid_r', 'lunate_r', 'triquetrum_r'); hang('triquetrum_r', 'pisiform_r', 'hamate_r')
+hang('scaphoid_r', 'trapezium_r', 'trapezoid_r'); hang('lunate_r', 'capitate_r')
+for n, carpal in ((1, 'trapezium'), (2, 'trapezoid'), (3, 'capitate'), (4, 'hamate'), (5, 'hamate')):
+    hang(f'{carpal}_r', f'metacarpal_{n}_r')
+    hang(f'metacarpal_{n}_r', f'proximal_phalanx_hand_{n}_r')
+    if n > 1:
+        hang(f'proximal_phalanx_hand_{n}_r', f'middle_phalanx_hand_{n}_r'); hang(f'middle_phalanx_hand_{n}_r', f'distal_phalanx_hand_{n}_r')
+    else:
+        hang('proximal_phalanx_hand_1_r', 'distal_phalanx_hand_1_r')
+hang('hip_bone_r', 'femur_r'); hang('femur_r', 'tibia_r'); hang('tibia_r', 'fibula_r', 'patella_r', 'talus_r')
+hang('talus_r', 'calcaneus_r', 'navicular_r'); hang('calcaneus_r', 'cuboid_r')
+hang('navicular_r', 'medial_cuneiform_r', 'intermediate_cuneiform_r', 'lateral_cuneiform_r')
+for n, tarsal in ((1, 'medial_cuneiform'), (2, 'intermediate_cuneiform'), (3, 'lateral_cuneiform'), (4, 'cuboid'), (5, 'cuboid')):
+    hang(f'{tarsal}_r', f'metatarsal_{n}_r')
+    hang(f'metatarsal_{n}_r', f'proximal_phalanx_{n}_r')
+    if n > 1:
+        hang(f'proximal_phalanx_{n}_r', f'middle_phalanx_{n}_r'); hang(f'middle_phalanx_{n}_r', f'distal_phalanx_{n}_r')
+    else:
+        hang('proximal_phalanx_1_r', 'distal_phalanx_1_r'); hang('metatarsal_1_r', 'sesamoids_foot_r')
+DEPTH = {'sacrum': 0}
+
+
+def _depth(n, d):
+    DEPTH[n] = d
+    for k in CHILD.get(n, []):
+        _depth(k, d + 1)
+
+
+_depth('sacrum', 0)
+missing = [p for p in P if p not in DEPTH and p != 'hyoid_bone']
+assert not missing, missing
+
+
+def below(*roots):
+    """the roots and every part that hangs on them"""
+    out, todo = [], list(roots)
+    while todo:
+        n = todo.pop(0)
+        if n in P and n not in out:
+            out.append(n)
+        todo += CHILD.get(n, [])
+    return out
+
+
+def mid(parts_):
+    return np.mean([centroid(p) for p in parts_], axis=0)
+
+
+# ---------------------------------------------------------------- the joints
+JOINTS, MOTIONS, SETS = {}, {}, {}
+KINDS = {  # the kinds of joint (Terminologia Anatomica A03.0.00), named as the Vietnamese texts do
+    'spheroid': ('khớp chỏm', 'ball-and-socket joint'), 'hinge': ('khớp bản lề', 'hinge joint'),
+    'pivot': ('khớp trục', 'pivot joint'), 'ellipsoid': ('khớp elip', 'ellipsoid joint'),
+    'bicondylar': ('khớp lưỡng lồi cầu', 'bicondylar joint'), 'saddle': ('khớp yên', 'saddle joint'),
+    'plane': ('khớp phẳng', 'plane joint'), 'symphysis': ('khớp bán động sụn sợi', 'symphysis'),
+    'synchondrosis': ('khớp sụn trong', 'synchondrosis'), 'syndesmosis': ('khớp sợi', 'syndesmosis'),
+    'suture': ('đường khớp', 'suture'), 'gomphosis': ('khớp răng – huyệt răng', 'gomphosis'),
+}
+MOBILITY = ('free', 'slight', 'fixed')
+
+
+def rot(v, p, axis, deg):
+    k = unit(axis); x = np.asarray(v) - p; t = math.radians(deg)
+    return x * math.cos(t) + np.cross(k, x) * math.sin(t) + k * (k @ x) * (1 - math.cos(t)) + p
+
+
+def r5(a):
+    return [round(float(x), 5) for x in a]
+
+
+def joint(jid, card, kind, bones, roots, pivot, ml, along, band=0.02, mobility='free', names=None, note=None):
+    """roots: the bones just past the joint (what moves = they and all that hangs on them)"""
+    moving = below(*roots) if roots else []
+    assert jid not in JOINTS, jid
+    assert kind in KINDS and mobility in MOBILITY
+    ml = unit(ml)
+    along = unit(along) if along is not None else unit(mid(moving) - pivot)
+    JOINTS[jid] = {'card': card, 'kind': kind, 'mobility': mobility, 'bones': [b for b in bones if b in P],
+                   'pivot': r5(pivot), 'axis': r5(ml), 'along': r5(along), 'band': band,
+                   'order': 100 - min([DEPTH[x] for x in roots if x in DEPTH] or [0]), 'moving': moving, 'motions': []}
+    if names:
+        JOINTS[jid]['name'] = {'vi': names[0], 'en': names[1]}
+    if note:
+        JOINTS[jid]['note'] = note
+    return JOINTS[jid]
+
+
+def axis_of(j, which):
+    J = JOINTS[j]
+    ml, along = np.array(J['axis']), np.array(J['along'])
+    if isinstance(which, str):
+        if which == 'ml': return ml
+        if which == 'ap': return unit(np.cross(along, ml))
+        if which == 'long': return along
+    return unit(which)
+
+
+def move(j, name, which, way, a0, a1, vi, en, rng=None, opp=None, test=None, pivot=None, view=None, slide=None, group=None):
+    """a movement of joint j: at a positive share of the turn the test point (the middle of what moves, or `test`)
+    goes `way`. a0 -> a1: the turn that is played (degrees; the muscle at rest length -> fully shortened).
+    rng: the key of the normal range (tools/joints/ranges.py). group: the kind the cards list it under."""
+    J = JOINTS[j]
+    mid_ = motion_id(j, name)
+    assert mid_ not in MOTIONS, mid_
+    ax = axis_of(j, which)
+    p = np.array(pivot if pivot is not None else J['pivot'], dtype=float)
+    tp = np.array(test, dtype=float) if test is not None else mid(J['moving'])
+    s = 1
+    if slide is None:
+        d = rot(tp, p, ax, 8) - tp
+        assert abs(unit(d) @ unit(way)) > 0.25, (mid_, 'the test point hardly moves that way', unit(d), way)
+        s = 1 if d @ np.asarray(way) > 0 else -1
+    if slide is not None:
+        assert np.asarray(slide) @ np.asarray(way) * (a1 - a0) > 0, mid_
+    m = {'joint': j, 'axis': r5(ax), 'from': a0 * s, 'to': a1 * s, 'kind': group or name, 'name': {'vi': vi, 'en': en}}
+    if pivot is not None:
+        m['pivot'] = r5(p)
+    if slide is not None:
+        m['slide'] = r5(slide)
+    if opp:
+        m['opposite'] = motion_id(j, opp)
+    if rng and rng in RANGES and RANGES[rng]['values']:
+        R = RANGES[rng]
+        m['range'] = {'values': [{'deg': v, 'source': s_} for v, s_ in R['values']], 'unit': R.get('unit', 'deg')}
+        ok = agreed(R)
+        if ok:
+            m['range']['agreed'] = ok
+    # where the camera looks while it plays: the joint and the far end of what moves, at both ends of the turn
+    far = max((centroid(q) for q in J['moving']), key=lambda q: np.linalg.norm(q - p)) if J['moving'] else p
+    if np.linalg.norm(far - p) > 0.25:
+        far = p + unit(far - p) * 0.25
+    pts = [p, rot(far, p, ax, m['from']), rot(far, p, ax, m['to'])]
+    span = max(np.linalg.norm(a - b) for a in pts for b in pts)
+    side = view or ('right' if abs(ax @ X) > 0.7 else 'front' if abs(ax @ Z) > 0.6 else 'front')
+    m['frame'] = {'target': r5(np.mean(pts, axis=0)), 'radius': round(float(span) * 4.5 + 0.2, 3), 'view': side}
+    MOTIONS[mid_] = m
+    J['motions'].append(mid_)
+    return mid_
+
+
+def motion_id(j, name):
+    """hip_r + flexion -> hip_flexion (the right side and the midline have no mark, as the first motions had);
+    a left joint: hip_flexion_l"""
+    if j.endswith('_r'): return f'{j[:-2]}_{name}'
+    if j.endswith('_l'): return f'{j[:-2]}_{name}_l'
+    return f'{j}_{name}'
+
+
+def pair(j, a, b, which, way_a, da, db, vi_a, en_a, vi_b, en_b, rng_a=None, rng_b=None, test=None, rest_a=None, rest_b=None, **kw):
+    """two opposite movements about one axis. da, db: how far each is played from the rest position. Where a
+    movement has nowhere to go past the rest position (knee or elbow extension: db == 0) it is played back from the
+    other one's end (rest_b)."""
+    ma = move(j, a, which, way_a, 0 if rest_a is None else -rest_a, da, vi_a, en_a, rng_a, opp=b, test=test, **kw)
+    way_b = -np.asarray(way_a)
+    mb = move(j, b, which, way_b, 0 if rest_b is None else -rest_b, db, vi_b, en_b, rng_b, opp=a, test=test, **kw)
+    return ma, mb
+
+
+def fixed(jid, card, kind, a, b, mobility='fixed', names=None, note=None, pivot=None):
+    c = pivot if pivot is not None else contact(a, b)[0]
+    return joint(jid, card, kind, [a, b], [], c, X, Y, mobility=mobility, names=names, note=note)
+
+
+# ================================================================ lower limb
+def lower_limb():
+    L = landmark
+    ank_m, ank_l = L('tibia.medial_malleolus'), L('fibula.lateral_malleolus')
+    ankle = (ank_m + ank_l) / 2
+    kn_m, kn_l = L('femur.medial_epicondyle'), L('femur.lateral_epicondyle')
+    knee = (kn_m + kn_l) / 2
+    hip, _ = sphere_fit(mark_points('femur.head', 'femur_r'))
+    toe = centre('distal_phalanx_1_r')
+
+    fixed('sacroiliac_r', 'joint.sacroiliac', 'plane', 'sacrum', 'hip_bone_r', mobility='slight')
+    if 'hip_bone_l' in P:
+        fixed('sacroiliac_l', 'joint.sacroiliac', 'plane', 'sacrum', 'hip_bone_l', mobility='slight')
+        fixed('pubic_symphysis', 'joint.pubic_symphysis', 'symphysis', 'hip_bone_r', 'hip_bone_l', mobility='slight')
+
+    joint('hip_r', 'joint.hip', 'spheroid', ['hip_bone_r', 'femur_r'], ['femur_r'], hip, kn_m - kn_l, knee - hip, band=0.04)
+    pair('hip_r', 'flexion', 'extension', 'ml', FRONT, 60, 10, 'gấp đùi', 'hip flexion', 'duỗi đùi', 'hip extension',
+         'hip_flexion', 'hip_extension', test=knee, rest_b=50)
+    pair('hip_r', 'abduction', 'adduction', 'ap', LAT, 30, 5, 'dạng đùi', 'hip abduction', 'khép đùi', 'hip adduction',
+         'hip_abduction', 'hip_adduction', test=knee, rest_b=25)
+    pair('hip_r', 'lateral_rotation', 'medial_rotation', 'long', LAT, 35, 30, 'xoay ngoài đùi', 'lateral rotation of the hip',
+         'xoay trong đùi', 'medial rotation of the hip', 'hip_lateral_rotation', 'hip_medial_rotation', test=centre('patella_r'))
+
+    joint('knee_r', 'joint.knee', 'bicondylar', ['femur_r', 'tibia_r', 'patella_r'], ['tibia_r'], knee, kn_m - kn_l, ankle - knee, band=0.035)
+    pair('knee_r', 'flexion', 'extension', 'ml', BACK, 80, 0, 'gấp cẳng chân', 'knee flexion', 'duỗi cẳng chân', 'knee extension',
+         'knee_flexion', 'knee_extension', test=ankle, rest_b=70)
+    # turning of the leg on the bent knee: about the tibia's length, through the intercondylar eminence
+    emin = L('tibia.intercondylar_eminence')
+    pair('knee_r', 'lateral_rotation', 'medial_rotation', 'long', LAT, 20, 10, 'xoay ngoài cẳng chân (khi gối gấp)',
+         'lateral rotation of the leg (knee bent)', 'xoay trong cẳng chân (khi gối gấp)', 'medial rotation of the leg (knee bent)',
+         'knee_lateral_rotation', 'knee_medial_rotation', test=toe, pivot=emin)
+
+    fixed('superior_tibiofibular_r', 'joint.superior_tibiofibular', 'plane', 'tibia_r', 'fibula_r', mobility='slight',
+          pivot=L('fibula.head_articular_facet'))
+    fixed('inferior_tibiofibular_r', 'joint.inferior_tibiofibular', 'syndesmosis', 'tibia_r', 'fibula_r', mobility='slight',
+          pivot=L('tibia.fibular_notch'))
+
+    joint('ankle_r', 'joint.ankle', 'hinge', ['tibia_r', 'fibula_r', 'talus_r'], ['talus_r'], ankle, ank_m - ank_l, ankle - knee, band=0.03)
+    pair('ankle_r', 'plantarflexion', 'dorsiflexion', 'ml', DOWN, 40, 20, 'gấp gan chân', 'plantar flexion', 'gấp mu chân', 'dorsiflexion',
+         'ankle_plantarflexion', 'ankle_dorsiflexion', test=toe)
+
+    # the foot's own frame: its length from the heel to the head of the second metatarsal, on the ground
+    heel = L('calcaneus.tuberosity')
+    mt2 = head_of('metatarsal_2_r', centroid('proximal_phalanx_2_r'))[2].mean(0)
+    fwd = unit((mt2 - heel) * [1, 0, 1])
+    medial = unit(np.cross(Y, fwd)); medial = medial if medial @ X > 0 else -medial
+    # the subtalar axis (Inman; Manter): up and forward 42 degrees from the ground, 23 (16) degrees towards the big toe
+    # side of the foot's midline, through the tarsal sinus
+    a_in, a_dev = math.radians(42), math.radians(23)
+    sub_axis = unit(math.cos(a_in) * (math.cos(a_dev) * fwd + math.sin(a_dev) * medial) + math.sin(a_in) * Y)
+    sub_p = contact('talus_r', 'calcaneus_r')[0]
+    joint('subtalar_r', 'joint.subtalar', 'plane', ['talus_r', 'calcaneus_r'], ['calcaneus_r', 'navicular_r'], sub_p, medial, fwd, band=0.02,
+          note='axis: 42 degrees up from the sole, 23 degrees to the medial side of the foot (Inman 1976; Manter 1941: 42 and 16)')
+    sole_pt = mid(['metatarsal_1_r', 'metatarsal_5_r']) + DOWN * 0.02
+    pair('subtalar_r', 'inversion', 'eversion', sub_axis, MED, 20, 10, 'nghiêng trong bàn chân', 'inversion of the foot',
+         'nghiêng ngoài bàn chân', 'eversion of the foot', 'foot_inversion', 'foot_eversion', test=sole_pt, view='front')
+
+    # the other joints of the tarsus and the metatarsus: plane joints that glide a little (nothing is played)
+    T = lambda jid, card, a, b, kind='plane': fixed(jid + '_r', card, kind, a + '_r', b + '_r', mobility='slight')
+    T('talocalcaneonavicular', 'joint.talonavicular', 'talus', 'navicular', kind='spheroid')
+    T('calcaneocuboid', 'joint.calcaneocuboid', 'calcaneus', 'cuboid', kind='saddle')
+    for c in ('medial', 'intermediate', 'lateral'):
+        T(f'cuneonavicular_{c}', 'joint.cuneonavicular', 'navicular', f'{c}_cuneiform')
+    T('intercuneiform_medial', None, 'medial_cuneiform', 'intermediate_cuneiform')
+    T('intercuneiform_lateral', None, 'intermediate_cuneiform', 'lateral_cuneiform')
+    T('cuneocuboid', 'joint.cuneocuboid', 'lateral_cuneiform', 'cuboid')
+    for n, tarsal, card in ((1, 'medial_cuneiform', 'joint.tarsometatarsal_1'), (2, 'intermediate_cuneiform', 'joint.tarsometatarsal_2'),
+                            (3, 'lateral_cuneiform', 'joint.tarsometatarsal_3'), (4, 'cuboid', 'joint.tarsometatarsal_4_5'),
+                            (5, 'cuboid', 'joint.tarsometatarsal_4_5')):
+        T(f'tarsometatarsal_{n}', card, tarsal, f'metatarsal_{n}')
+    for n in range(1, 5):
+        card = {2: 'joint.intermetatarsal_2_3', 3: 'joint.intermetatarsal_3_4'}.get(n)
+        if n == 1:
+            continue  # (the first and second metatarsal bases have no joint between them as a rule)
+        T(f'intermetatarsal_{n}_{n + 1}', card, f'metatarsal_{n}', f'metatarsal_{n + 1}')
+
+    digits('foot')
+
+
+def digit_frame(chain, across, medial):
+    """the joints of one digit: chain = its bones from the metatarsal/metacarpal out. Each joint sits on the head of
+    the bone before it; the bone's axis runs from joint to joint."""
+    gaps = [contact(a, b)[0] for a, b in zip(chain, chain[1:])]
+    out = []
+    for i, (a, b) in enumerate(zip(chain, chain[1:])):
+        start = gaps[i - 1] if i else centroid(a) - (gaps[0] - centroid(a))
+        d = unit(gaps[i] - start)
+        w = unit(across - d * (across @ d))
+        if w @ medial < 0:
+            w = -w
+        t = np.cross(d, w)
+        va = V(a)
+        s = (va - gaps[i]) @ d
+        hv = va[s >= s.max() - min(0.012, (s.max() - s.min()) * 0.25)]
+        th = (hv - gaps[i]) @ t
+        r = (th.max() - th.min()) / 2
+        end = gaps[i] + d * ((hv - gaps[i]) @ d).max()
+        pivot = end - d * r + t * (th.max() + th.min()) / 2 + w * (((hv - gaps[i]) @ w).max() + ((hv - gaps[i]) @ w).min()) / 2
+        nxt = gaps[i + 1] if i + 1 < len(gaps) else centroid(b) + (centroid(b) - gaps[i])
+        out.append({'pivot': pivot, 'ml': w, 'along': unit(nxt - pivot), 'r': r, 'a': a, 'b': b})
+    return out
+
+
+def digits(which):
+    foot = which == 'foot'
+    sfx = '' if foot else '_hand'
+    meta = 'metatarsal' if foot else 'metacarpal'
+    bones = lambda n: [f'{meta}_{n}_r', f'proximal_phalanx{sfx}_{n}_r'] + ([f'middle_phalanx{sfx}_{n}_r'] if n > 1 else []) + [f'distal_phalanx{sfx}_{n}_r']
+    heads = [head_of(bones(n)[0], centroid(bones(n)[1]))[2].mean(0) for n in range(1, 6)]
+    bases = [contact(bones(n)[0], [k for k, v in CHILD.items() if bones(n)[0] in v][0])[0] for n in range(1, 6)]
+    # the palm's (sole's) own plane, from the four bones of the fingers (all five of the foot)
+    pts = np.array(heads[0 if foot else 1:] + bases[0 if foot else 1:])
+    _, e, _ = pca(pts)
+    normal = e[2]
+    palmar = DOWN if foot else FRONT
+    normal = normal if normal @ palmar > 0 else -normal  # towards the sole / the palm
+    for n in range(1, 6):
+        i = n - 1
+        across = heads[min(i + 1, 4)] - heads[max(i - 1, 0)]
+        thumb = (not foot) and n == 1
+        if thumb:
+            across = normal  # the thumb bends across the palm, in the palm's plane: its axis is the palm's normal
+        fr = digit_frame(bones(n), across, MED if not thumb else normal)
+        tip = centroid(bones(n)[-1])
+        flex_way = normal if not thumb else unit(mid([bones(5)[0]]) - mid([bones(1)[0]]))  # the thumb: towards the little finger's side
+        N = ROMAN[n]
+        if foot:
+            digit_vi = 'ngón chân cái' if n == 1 else f'ngón chân {N}'
+            digit_en = 'the big toe' if n == 1 else f'toe {n}'
+        else:
+            digit_vi = 'ngón tay cái' if n == 1 else f'ngón tay {N}'
+            digit_en = 'the thumb' if n == 1 else f'finger {n}'
+        pre = ('mtp' if foot else 'mcp')
+        rk = ('toe' if foot else 'finger') if n > 1 else ('hallux' if foot else 'thumb')
+        # --- the joint at the knuckle
+        f = fr[0]
+        jid = f'{pre}_{n}_r'
+        card = f'joint.metatarsophalangeal_{n}' if foot else 'joint.metacarpophalangeal'
+        hinge_thumb = thumb
+        joint(jid, card, 'hinge' if hinge_thumb else 'ellipsoid', [f['a'], f['b']], [f['b']], f['pivot'], f['ml'], f['along'], band=max(0.006, f['r'] * 1.2))
+        at_vi = 'khớp bàn – đốt ngón chân' if foot else 'khớp bàn – đốt ngón tay'
+        at_en = 'metatarsophalangeal joint' if foot else 'metacarpophalangeal joint'
+        d_flex, d_ext = (30, 40) if foot else ((45, 0) if thumb else (70, 20))
+        pair(jid, 'flexion', 'extension', 'ml', flex_way, d_flex, d_ext, f'gấp {digit_vi} ở {at_vi}', f'flexion of {digit_en} at the {at_en}',
+             f'duỗi {digit_vi} ở {at_vi}', f'extension of {digit_en} at the {at_en}', f'{rk}_mp_flexion', f'{rk}_mp_extension', test=tip,
+             rest_b=(30 if d_ext == 0 else None))
+        if not thumb:
+            # spreading: away from the hand's middle finger / the foot's second toe (the axis of the hand, of the foot)
+            ref = 2 if foot else 3
+            axis_d = unit(np.cross(f['along'], f['ml']))
+            if n == ref:
+                for side, way, vi_s, en_s in (('medial', MED, 'vào trong', 'medially'), ('lateral', LAT, 'ra ngoài', 'laterally')):
+                    pass  # (the reference digit only leans to either side; left for the muscles that need it)
+            else:
+                away = unit(heads[i] - heads[ref - 1])
+                away = away - f['along'] * (away @ f['along'])
+                pair(jid, 'abduction', 'adduction', axis_d, away, 15, 10, f'dạng {digit_vi}', f'abduction of {digit_en}',
+                     f'khép {digit_vi}', f'adduction of {digit_en}', f'{rk}_mp_abduction', None, test=tip, view='front')
+        # --- the joints between the phalanges
+        names = ['ip'] if n == 1 else ['pip', 'dip']
+        for k, f in enumerate(fr[1:]):
+            jn = names[k]
+            jid = f'{jn}_{n}_r' if not foot else f'{jn}_{n}_r'
+            jid = jid if foot else f'{jn}_hand_{n}_r'
+            if foot:
+                card = 'joint.proximal_interphalangeal_3' if (jn, n) == ('pip', 3) else None
+            else:
+                card = 'joint.interphalangeal_hand'
+            joint(jid, card, 'hinge', [f['a'], f['b']], [f['b']], f['pivot'], f['ml'], f['along'], band=max(0.004, f['r'] * 1.2))
+            if foot and not card:  # (no card of its own yet: shown on the two joint ends' cards)
+                JOINTS[jid]['cards'] = [f['a'][:-2] + '.head', f['b'][:-2] + '.base']
+            where = {'ip': ('khớp gian đốt ngón', 'interphalangeal joint'), 'pip': ('khớp gian đốt ngón gần', 'proximal interphalangeal joint'),
+                     'dip': ('khớp gian đốt ngón xa', 'distal interphalangeal joint')}[jn]
+            if foot:
+                d_flex = {'ip': 40, 'pip': 30, 'dip': 30}[jn]
+            else:
+                d_flex = {'ip': 60, 'pip': 80, 'dip': 60}[jn]
+            pair(jid, 'flexion', 'extension', 'ml', flex_way, d_flex, 0, f'gấp {digit_vi} ở {where[0]}', f'flexion of {digit_en} at the {where[1]}',
+                 f'duỗi {digit_vi} ở {where[0]}', f'extension of {digit_en} at the {where[1]}', f'{rk}_{jn}_flexion', f'{rk}_{jn}_extension',
+                 test=tip if k == len(fr) - 2 else centroid(f['b']) + (centroid(f['b']) - f['pivot']), rest_b=d_flex * 0.6)
+    # a muscle of all the toes (fingers) bends them together: the sets
+    pre = 'mtp' if foot else 'mcp'
+    ipn = (lambda jn, n: f'{jn}_{n}') if foot else (lambda jn, n: f'{jn}_hand_{n}')
+    word = ('toes', 'các ngón chân II–V') if foot else ('fingers', 'các ngón tay II–V')
+    for act, vi_act in (('flexion', 'gấp'), ('extension', 'duỗi')):
+        ids = []
+        for n in range(2, 6):
+            ids += [f'{pre}_{n}_{act}', f'{ipn("pip", n)}_{act}', f'{ipn("dip", n)}_{act}']
+        SETS[f'{word[0]}_{act}'] = {'motions': ids, 'name': {'vi': f'{vi_act} {word[1]}', 'en': f'{act} of {"toes" if foot else "fingers"} 2 to 5'}}
+        big = ('hallux', 'ngón chân cái', 'the big toe') if foot else ('thumb', 'ngón tay cái', 'the thumb')
+        SETS[f'{big[0]}_{act}'] = {'motions': [f'{pre}_1_{act}', f'{ipn("ip", 1)}_{act}'], 'name': {'vi': f'{vi_act} {big[1]}', 'en': f'{act} of {big[2]}'}}
+
+
+# ================================================================ upper limb
+def upper_limb():
+    L = landmark
+    # --- the shoulder girdle
+    sc = contact('manubrium', 'clavicle_r')[0]
+    ac = contact('clavicle_r', 'scapula_r')[0]
+    gh, _ = sphere_fit(mark_points('humerus.head', 'humerus_r'))
+    joint('sternoclavicular_r', 'joint.sternoclavicular', 'saddle', ['manubrium', 'clavicle_r'], ['clavicle_r'], sc, Z, ac - sc, band=0.02)
+    pair('sternoclavicular_r', 'elevation', 'depression', Z, UP, 30, 8, 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle',
+         'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front')
+    pair('sternoclavicular_r', 'protraction', 'retraction', Y, FRONT, 20, 20, 'đưa vai ra trước', 'protraction of the shoulder girdle',
+         'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front')
+    # the clavicle turns about its own length as the arm is raised: its front edge goes up
+    move('sternoclavicular_r', 'posterior_rotation', 'long', UP, 0, 30, 'xoay xương đòn ra sau quanh trục dọc', 'backward rotation of the clavicle about its length',
+         'sc_rotation', test=mid(['clavicle_r']) + FRONT * 0.02, view='front')
+    fixed('acromioclavicular_r', 'joint.acromioclavicular', 'plane', 'clavicle_r', 'scapula_r', mobility='slight', pivot=ac)
+
+    elbow_guess = (L('humerus.medial_epicondyle') + L('humerus.lateral_epicondyle')) / 2
+    joint('glenohumeral_r', 'joint.glenohumeral', 'spheroid', ['scapula_r', 'humerus_r'], ['humerus_r'], gh, X, elbow_guess - gh, band=0.04,
+          names=('khớp vai', 'shoulder joint'))
+    pair('glenohumeral_r', 'flexion', 'extension', X, FRONT, 70, 30, 'gấp cánh tay', 'flexion of the arm', 'duỗi cánh tay', 'extension of the arm',
+         'shoulder_flexion', 'shoulder_extension', test=elbow_guess)
+    pair('glenohumeral_r', 'abduction', 'adduction', Z, LAT, 70, 10, 'dạng cánh tay', 'abduction of the arm', 'khép cánh tay', 'adduction of the arm',
+         'shoulder_abduction', 'shoulder_adduction', test=elbow_guess, rest_b=40, view='front')
+    pair('glenohumeral_r', 'lateral_rotation', 'medial_rotation', 'long', LAT, 40, 40, 'xoay ngoài cánh tay', 'lateral rotation of the arm',
+         'xoay trong cánh tay', 'medial rotation of the arm', 'shoulder_lateral_rotation', 'shoulder_medial_rotation',
+         test=mid(['humerus_r']) + FRONT * 0.03 + (elbow_guess - gh) * 0.4, view='front')
+
+    # --- the elbow: the line through the centre of the capitulum and the centre of the trochlea's pulley
+    cap, _ = sphere_fit(mark_points('humerus.capitulum', 'humerus_r'))
+    tro = mark_points('humerus.trochlea', 'humerus_r')
+    ax = unit(tro.mean(0) - cap)
+    for _ in range(3):
+        tc = circle_axis_point(tro, ax, tro.mean(0))
+        ax = unit(tc - cap)
+    ulna_head = mark_points('ulna.head', 'ulna_r').mean(0)
+    wrist = (L('radius.styloid_process') + L('ulna.styloid_process')) / 2
+    elbow = (cap + tc) / 2
+    joint('elbow_r', 'joint.elbow', 'hinge', ['humerus_r', 'ulna_r', 'radius_r'], ['ulna_r'], elbow, tc - cap, wrist - elbow, band=0.035)
+    pair('elbow_r', 'flexion', 'extension', 'ml', FRONT, 90, 0, 'gấp cẳng tay', 'flexion of the forearm', 'duỗi cẳng tay', 'extension of the forearm',
+         'elbow_flexion', 'elbow_extension', test=wrist, rest_b=80)
+
+    # --- the forearm: the radius turns about the line from the middle of its head to the head of the ulna
+    rh = mark_points('radius.articular_facet_of_head', 'radius_r').mean(0)
+    joint('radioulnar_r', 'joint.proximal_radioulnar', 'pivot', ['radius_r', 'ulna_r'], ['radius_r'], rh, tc - cap, ulna_head - rh, band=0.03,
+          names=('khớp quay – trụ gần và xa', 'proximal and distal radio-ulnar joints'),
+          note='the proximal and the distal radio-ulnar joint turn together, about one line (cards joint.proximal_radioulnar and joint.distal_radioulnar)')
+    JOINTS['radioulnar_r']['cards'] = ['joint.proximal_radioulnar', 'joint.distal_radioulnar']
+    styl = L('radius.styloid_process')
+    # pronation: the radius's lower end goes forward and then inward, across the ulna
+    pair('radioulnar_r', 'pronation', 'supination', 'long', FRONT, 80, 0, 'sấp cẳng tay', 'pronation of the forearm', 'ngửa cẳng tay', 'supination of the forearm',
+         'forearm_pronation', 'forearm_supination', test=styl, rest_b=80, view='front')
+
+    # --- the wrist: both rows of carpal bones turn about the head of the capitate
+    cap_head = head_of('capitate_r', centroid('lunate_r'), share=0.3)[2].mean(0)
+    ru = unit(L('ulna.styloid_process') - L('radius.styloid_process'))
+    mc3 = centroid('metacarpal_3_r')
+    hand_along = unit(mc3 - cap_head)
+    ru = unit(ru - hand_along * (ru @ hand_along))
+    joint('radiocarpal_r', 'joint.radiocarpal', 'ellipsoid', ['radius_r', 'scaphoid_r', 'lunate_r', 'triquetrum_r'], ['scaphoid_r', 'lunate_r', 'triquetrum_r'],
+          cap_head, ru, hand_along, band=0.02, names=('khớp cổ tay (khớp quay – cổ tay)', 'wrist joint (radiocarpal joint)'),
+          note='the played turn is the whole wrist: the radiocarpal and the midcarpal joint together')
+    palm = np.cross(hand_along, ru); palm = palm if palm @ FRONT > 0 else -palm
+    pair('radiocarpal_r', 'flexion', 'extension', 'ml', palm, 50, 45, 'gấp bàn tay', 'flexion of the hand at the wrist', 'duỗi bàn tay', 'extension of the hand at the wrist',
+         'wrist_flexion', 'wrist_extension', test=mc3)
+    pair('radiocarpal_r', 'abduction', 'adduction', 'ap', -ru, 15, 25, 'dạng bàn tay (nghiêng quay)', 'abduction of the hand (radial deviation)',
+         'khép bàn tay (nghiêng trụ)', 'adduction of the hand (ulnar deviation)', 'wrist_radial_deviation', 'wrist_ulnar_deviation', test=mc3, view='front')
+    fixed('midcarpal_r', None, 'plane', 'lunate_r', 'capitate_r', mobility='slight', pivot=cap_head, names=('khớp giữa cổ tay', 'midcarpal joint'),
+          note='moves with the radiocarpal joint in every movement of the wrist')
+    fixed('pisotriquetral_r', None, 'plane', 'pisiform_r', 'triquetrum_r', mobility='slight', names=('khớp xương đậu', 'pisiform joint'))
+    for a, b in (('scaphoid', 'lunate'), ('lunate', 'triquetrum'), ('trapezium', 'trapezoid'), ('trapezoid', 'capitate'), ('capitate', 'hamate')):
+        fixed(f'intercarpal_{a}_{b}_r', None, 'plane', f'{a}_r', f'{b}_r', mobility='slight')
+
+    # --- the thumb's saddle joint
+    digits('hand')
+    f = JOINTS['mcp_1_r']
+    flex_axis = np.array(f['axis'])
+    cmc = contact('trapezium_r', 'metacarpal_1_r')[0]
+    mc1 = unit(np.array(f['pivot']) - cmc)
+    flex_axis = unit(flex_axis - mc1 * (flex_axis @ mc1))
+    joint('cmc_1_r', 'joint.carpometacarpal', 'saddle', ['trapezium_r', 'metacarpal_1_r'], ['metacarpal_1_r'], cmc, flex_axis, mc1, band=0.012)
+    tip = centroid('distal_phalanx_hand_1_r')
+    ulnar = unit(centroid('metacarpal_5_r') - centroid('metacarpal_1_r'))
+    palm_n = flex_axis if flex_axis @ FRONT > 0 else -flex_axis
+    pair('cmc_1_r', 'flexion', 'extension', 'ml', ulnar, 20, 20, 'gấp ngón tay cái ở khớp cổ tay – đốt bàn tay', 'flexion of the thumb at the carpometacarpal joint',
+         'duỗi ngón tay cái ở khớp cổ tay – đốt bàn tay', 'extension of the thumb at the carpometacarpal joint', 'thumb_cmc_flexion', 'thumb_cmc_extension', test=tip, view='front')
+    pair('cmc_1_r', 'abduction', 'adduction', 'ap', palm_n, 40, 0, 'dạng ngón tay cái', 'abduction of the thumb', 'khép ngón tay cái', 'adduction of the thumb',
+         'thumb_cmc_abduction', 'thumb_cmc_adduction', test=tip, rest_b=30)
+    for n, carpal in ((2, 'trapezoid'), (3, 'capitate'), (4, 'hamate'), (5, 'hamate')):
+        fixed(f'cmc_{n}_r', 'joint.carpometacarpal', 'plane', f'{carpal}_r', f'metacarpal_{n}_r', mobility='slight')
+    for n in range(2, 5):
+        fixed(f'intermetacarpal_{n}_{n + 1}_r', None, 'plane', f'metacarpal_{n}_r', f'metacarpal_{n + 1}_r', mobility='slight')
+
+
+# ================================================================ spine, ribs
+def body_ends(v, toward):
+    """the middle of the end of a vertebral body that faces `toward` (the body: the front mass of the midline cut)"""
+    pts = V(v)
+    midline = pts[np.abs(pts[:, 0]) < 0.004]
+    order = np.argsort(-midline[:, 2])
+    zs = midline[order, 2]
+    gaps = np.nonzero(np.diff(zs) < -0.006)[0]
+    body = midline[order[:gaps[0] + 1]] if len(gaps) else midline
+    c = (body.min(0) + body.max(0)) / 2
+    d = unit(np.asarray(toward) - c)
+    s = (body - c) @ d
+    return c, body[s >= s.max() - (s.max() - s.min()) * 0.15].mean(0)
+
+
+SEGMENTS = []  # (joint id, upper, lower, label)
+
+
+def spine():
+    L = landmark
+    # --- the skull on the atlas: the two cup-shaped facets of the atlas lie on one sphere; its centre is the pivot
+    ao = normals_meet('atlas.superior_articular_surface', 'atlas')
+    ao[0] = 0
+    if not (0.005 < ao[1] - centre('atlas')[1] < 0.06):
+        raise SystemExit(f'atlanto-occipital centre {ao}, atlas {centre("atlas")}')
+    head = np.array([0, centre('frontal_bone')[1], centre('frontal_bone')[2]])
+    seg('atlanto_occipital', 'joint.atlanto_occipital', 'ellipsoid', 'occipital_bone', 'atlas', ao, 'c0', ('khớp đội – chẩm', 'atlanto-occipital joint'))
+    dens = L('axis.dens')
+    apex = L('axis.apex_of_dens')
+    body = L('axis.body')
+    dens_axis = unit(apex - body)
+    seg('atlanto_axial', 'joint.atlanto_axial_median', 'pivot', 'atlas', 'axis', dens, 'c1', ('khớp đội – trục', 'atlanto-axial joints'), rot_axis=dens_axis,
+        cards=['joint.atlanto_axial_median', 'joint.atlanto_axial_lateral'])
+    for up, low in zip(SPINE[1:], SPINE[2:]):
+        cu, _ = body_ends(up, centroid(low))
+        if low == 'sacrum':
+            top = L('sacrum.base'); cl = top
+        else:
+            cl, _ = body_ends(low, centroid(up))
+            _, top = body_ends(low, cu)
+        _, bottom = body_ends(up, cl)
+        disc = (top + bottom) / 2
+        disc[0] = 0
+        key = (up.split('_')[-1] if up != 'axis' else 'c2')
+        name = f'{key.upper()}–{(low.split("_")[-1]).upper() if low != "sacrum" else "S1"}'
+        jid = f'intervertebral_{key}_{low.split("_")[-1] if low != "sacrum" else "s1"}'
+        card = 'joint.lumbosacral' if low == 'sacrum' else 'joint.intervertebral'
+        seg(jid, card, 'symphysis', up, low, disc, key, (f'khớp gian đốt sống {name}', f'intervertebral joint {name}'),
+            cards=[card, 'joint.facet'] + (['joint.uncovertebral'] if key in ('c2', 'c3', 'c4', 'c5', 'c6') else []), along=unit(cu - cl))
+    fixed('sacrococcygeal', 'joint.sacrococcygeal', 'symphysis', 'sacrum', 'coccyx', mobility='slight')
+    # the whole column, and each part of it, bends as one: the sets
+    region = lambda j: 'cervical' if JOINTS[j]['level'].startswith('c') else 'thoracic' if JOINTS[j]['level'].startswith('t') else 'lumbar'
+    VI = {'flexion': 'gấp', 'extension': 'duỗi', 'lateral_flexion_right': 'nghiêng phải', 'lateral_flexion_left': 'nghiêng trái',
+          'rotation_right': 'xoay phải', 'rotation_left': 'xoay trái'}
+    EN = {'flexion': 'flexion', 'extension': 'extension', 'lateral_flexion_right': 'lateral flexion to the right', 'lateral_flexion_left': 'lateral flexion to the left',
+          'rotation_right': 'rotation to the right', 'rotation_left': 'rotation to the left'}
+    PART = {'cervical': ('cột sống cổ', 'the cervical spine', 'neck'), 'thoracic': ('cột sống ngực', 'the thoracic spine', None),
+            'lumbar': ('cột sống thắt lưng', 'the lumbar spine', None)}
+    for act in VI:
+        allm = []
+        for part in PART:
+            ids = [motion_id(j, act) for j, *_ in SEGMENTS if region(j) == part and motion_id(j, act) in MOTIONS]
+            allm += ids
+            s = {'motions': ids, 'name': {'vi': f'{VI[act]} {PART[part][0]}', 'en': f'{EN[act]} of {PART[part][1]}'}}
+            rk = f'{part}_{act.replace("_right", "").replace("_left", "")}'
+            if rk in RANGES:
+                s['range'] = range_of(rk)
+            SETS[f'{part}_spine_{act}'] = s
+        SETS[f'spine_{act}'] = {'motions': allm, 'name': {'vi': f'{VI[act]} cột sống', 'en': f'{EN[act]} of the spine'}}
+        tl = [m for m in allm if not MOTIONS[m]['joint'].startswith(('atlanto', 'intervertebral_c'))]
+        s = {'motions': tl, 'name': {'vi': f'{VI[act]} cột sống ngực – thắt lưng', 'en': f'{EN[act]} of the thoracic and lumbar spine'}}
+        rk = f'thoracolumbar_{act.replace("_right", "").replace("_left", "")}'
+        if rk in RANGES:
+            s['range'] = range_of(rk)
+        SETS[f'thoracolumbar_spine_{act}'] = s
+
+
+def range_of(rk):
+    R = RANGES[rk]
+    out = {'values': [{'deg': v, 'source': s_} for v, s_ in R['values']], 'unit': R.get('unit', 'deg')}
+    ok = agreed(R)
+    if ok:
+        out['agreed'] = ok
+    return out
+
+
+def seg(jid, card, kind, up, low, pivot, level, names, rot_axis=None, cards=None, along=None):
+    """one segment of the column: the part above turns on the part below. The turns played are the segment's share
+    of the spine's movement (ranges.py SEGMENT: flexion + extension, side bending to one side, turning to one side)."""
+    from ranges import SEGMENT
+    fe, lb, ar = SEGMENT[jid]
+    joint(jid, card, kind, [up, low], [up], pivot, X, along if along is not None else Y, band=0.012, names=names)
+    J = JOINTS[jid]
+    J['level'] = level
+    if cards:
+        J['cards'] = cards
+    SEGMENTS.append((jid, up, low))
+    top = np.array(pivot) + (np.array(J['along'])) * 0.08
+    lab = names
+    flex, ext = fe * 0.6, fe * 0.4
+    if jid == 'atlanto_occipital':
+        flex, ext = fe * 0.4, fe * 0.6
+    rk = lambda a: f'{jid}_{a}' if f'{jid}_{a}' in RANGES else None
+    pair(jid, 'flexion', 'extension', X, FRONT, flex, ext, f'gấp ở {lab[0]}', f'flexion at the {lab[1]}', f'duỗi ở {lab[0]}', f'extension at the {lab[1]}',
+         rk('flexion'), rk('extension'), test=top)
+    pair(jid, 'lateral_flexion_right', 'lateral_flexion_left', Z, LAT, lb, lb, f'nghiêng phải ở {lab[0]}', f'lateral flexion to the right at the {lab[1]}',
+         f'nghiêng trái ở {lab[0]}', f'lateral flexion to the left at the {lab[1]}', rk('lateral_flexion'), rk('lateral_flexion'), test=top, view='front')
+    # turning to the right: a point in front of the axis goes to the right
+    ra = rot_axis if rot_axis is not None else J['along']
+    pair(jid, 'rotation_right', 'rotation_left', ra, LAT, ar, ar, f'xoay phải ở {lab[0]}', f'rotation to the right at the {lab[1]}',
+         f'xoay trái ở {lab[0]}', f'rotation to the left at the {lab[1]}', rk('rotation'), rk('rotation'), test=np.array(pivot) + FRONT * 0.08, view='front')
+
+
+def ribs():
+    T = {x['id']: np.array(x['p']) for x in read('models/thorax/landmarks.json')['landmarks'] if x['id'].startswith('joint.')}
+    last = {}
+    up_ids, down_ids = [], []
+    for i in range(1, 13):
+        for s in 'rl':
+            rib = f'rib_{i}_{s}'
+            vert = f'vertebra_t{i}'
+            head = T.get(f'joint.costovertebral@{rib}')
+            if head is None:
+                head = contact(rib, vert)[0]
+            tub = T.get(f'joint.costotransverse@{rib}')
+            if tub is None:
+                # a floating rib has no joint at its tubercle: it turns as the rib above it does, about a line the same way
+                ax = last[s]
+            else:
+                ax = unit(tub - head)
+            last[s] = ax
+            jid = f'costovertebral_{i}_{s}'
+            v = V(rib)
+            front = v[np.argmax(np.linalg.norm(v - head, axis=1))]  # the rib's far end
+            out_way = unit(UP + (LAT if s == 'r' else MED) * 0.8 + FRONT * 0.3)  # up, out and forward
+            joint(jid, 'joint.costovertebral', 'plane', [rib, vert] + ([f'vertebra_t{i - 1}'] if 1 < i < 11 else []), [rib], head, ax, front - head, band=0.01,
+                  names=(f'các khớp sườn – đốt sống của xương sườn {ROMAN[i] if i < 6 else i}', f'costovertebral joints of rib {i}'))
+            JOINTS[jid]['cards'] = ['joint.costovertebral'] + (['joint.costotransverse'] if i < 11 else [])
+            JOINTS[jid]['name'] = {'vi': f'các khớp sườn – đốt sống của xương sườn {i}', 'en': f'costovertebral joints of rib {i}'}
+            side = ('phải', 'right') if s == 'r' else ('trái', 'left')
+            a, b = pair(jid, 'elevation', 'depression', ax, out_way, 8, 4, f'nâng xương sườn {i} {side[0]} (hít vào)', f'elevation of {side[1]} rib {i} (breathing in)',
+                        f'hạ xương sườn {i} {side[0]} (thở ra)', f'depression of {side[1]} rib {i} (breathing out)', test=front, view='front')
+            up_ids.append(a); down_ids.append(b)
+    SETS['ribs_elevation'] = {'motions': up_ids, 'name': {'vi': 'nâng các xương sườn (hít vào)', 'en': 'elevation of the ribs (breathing in)'}}
+    SETS['ribs_depression'] = {'motions': down_ids, 'name': {'vi': 'hạ các xương sườn (thở ra)', 'en': 'depression of the ribs (breathing out)'}}
+    # the joints at the front of the cage: cartilage, nothing that is played
+    for i in range(1, 11):
+        for s in 'rl':
+            c, rib = f'cartilage.costal_{i}_{s}', f'rib_{i}_{s}'
+            if c not in P:
+                continue
+            fixed(f'costochondral_{i}_{s}', None, 'synchondrosis', rib, c, names=(f'khớp sườn – sụn sườn {i}', f'costochondral joint {i}'))
+            if i <= 7:
+                st = 'manubrium' if i == 1 else 'sternum_body'
+                fixed(f'sternocostal_{i}_{s}', 'joint.sternocostal', 'synchondrosis' if i == 1 else 'plane', c, st, mobility='fixed' if i == 1 else 'slight')
+            else:
+                fixed(f'interchondral_{i - 1}_{i}_{s}', 'joint.interchondral', 'plane', c, f'cartilage.costal_{i - 1}_{s}', mobility='slight')
+    fixed('manubriosternal', 'joint.manubriosternal', 'symphysis', 'manubrium', 'sternum_body', mobility='slight')
+    fixed('xiphisternal', 'joint.xiphisternal', 'synchondrosis', 'sternum_body', 'xiphoid_process')
+
+
+# ================================================================ skull
+def skull():
+    L = landmark
+    lm = {x['id']: x for x in read('models/skull/landmarks.json')['landmarks']}
+    # the jaw: one bone, two joints that always move together
+    mv = V('mandible')
+    head_r = mv[(mv[:, 0] < 0)]
+    top_r = head_r[np.argsort(-head_r[:, 1])[:40]]
+    # the heads (condyles): the highest points far back on each side
+    back = mv[mv[:, 2] < np.percentile(mv[:, 2], 25)]
+    cr = back[back[:, 0] < 0]; cl = back[back[:, 0] > 0]
+    cond_r = cr[np.argsort(-cr[:, 1])[:30]].mean(0); cond_l = cl[np.argsort(-cl[:, 1])[:30]].mean(0)
+    cond_l = cond_r * [-1, 1, 1]  # (one line across, level)
+    for_p = np.array(lm['mandible.mandibular_foramen']['p'])
+    for_mid = for_p * [0, 1, 1]
+    inc = mid([p for p in ('tooth_41', 'tooth_31') if p in P])
+    inc_tip = np.array([0, max(V('tooth_41')[:, 1].max(), V('tooth_31')[:, 1].max()), inc[2]])
+    cmid = (cond_r + cond_l) / 2
+    joint('temporomandibular', None, 'bicondylar', ['temporal_bone_r', 'temporal_bone_l', 'mandible'], ['mandible'], cmid, X, inc_tip - cmid, band=0.02,
+          names=('khớp thái dương – hàm dưới', 'temporomandibular joint'),
+          note='the right and the left joint always move together (one jaw)')
+    JOINTS['temporomandibular']['cards'] = ['mandible.head', 'mandible.condylar_process', 'temporal_bone.mandibular_fossa', 'temporal_bone.articular_tubercle']
+    # opening wide: the heads turn in their sockets and slide forward onto the articular tubercles at the same time;
+    # the two together are a turn about a line across the two mandibular foramina (Moore; Gray)
+    lever = np.linalg.norm((inc_tip - for_mid) * [0, 1, 1])
+    open_deg = math.degrees(RANGES['jaw_opening']['play_mm'] / 1000 / lever)
+    pair('temporomandibular', 'depression', 'elevation', X, DOWN, open_deg, 0, 'hạ hàm dưới (há miệng)', 'depression of the mandible (opening the mouth)',
+         'nâng hàm dưới (ngậm miệng)', 'elevation of the mandible (closing the mouth)', 'jaw_opening', None, test=inc_tip, pivot=for_mid, rest_b=open_deg * 0.7)
+    fwd = unit(np.array([0, -0.35, 1.0]))  # forward and a little down, along the slope of the articular tubercles
+    move('temporomandibular', 'protrusion', X, FRONT, 0, 1, 'đưa hàm dưới ra trước', 'protrusion of the mandible', 'jaw_protrusion', opp='retrusion',
+         test=inc_tip, slide=fwd * 0.006)
+    move('temporomandibular', 'retrusion', X, BACK, 1, 0, 'đưa hàm dưới ra sau', 'retrusion of the mandible', None, opp='protrusion', test=inc_tip, slide=fwd * 0.006)
+    # to one side: the head of that side turns in place about an upright line, the other head slides forward
+    lat_deg = math.degrees(RANGES['jaw_lateral']['play_mm'] / 1000 / np.linalg.norm((inc_tip - cond_r) * [1, 0, 1]))
+    move('temporomandibular', 'lateral_right', Y, LAT, 0, lat_deg, 'đưa hàm dưới sang phải', 'lateral movement of the mandible to the right', 'jaw_lateral',
+         opp='lateral_left', test=inc_tip, pivot=cond_r, view='front')
+    move('temporomandibular', 'lateral_left', Y, MED, 0, lat_deg, 'đưa hàm dưới sang trái', 'lateral movement of the mandible to the left', 'jaw_lateral',
+         opp='lateral_right', test=inc_tip, pivot=cond_l, view='front')
+    # the fixed joints of the skull: every suture and cartilage joint the skull's cards name
+    cards = read('content/skull/cards.json')
+    cards = cards['cards'] if isinstance(cards, dict) and 'cards' in cards else cards
+    cards = list(cards.values()) if isinstance(cards, dict) else cards
+    for c in cards:
+        cid = c.get('id', '')
+        if not cid.startswith('joint.'):
+            continue
+        pieces = [x for x in lm.values() if x.get('card') == cid or x['id'] == cid]
+        if not pieces:
+            continue
+        p = np.mean([x['p'] for x in pieces], axis=0)
+        bones = sorted({x['part'] for x in pieces})
+        kind = 'synchondrosis' if cid in ('joint.spheno_occipital', 'joint.petro_occipital_fissure') else 'suture'
+        joint(cid[6:], cid, kind, bones, [], p, X, Y, mobility='fixed')
+    teeth = [p for p in P if p.startswith('tooth_')]
+    for t in sorted(teeth):
+        jaw = 'mandible' if t in LOWER_TEETH else ('maxilla_r' if t[6] == '1' else 'maxilla_l')
+        fixed(f'gomphosis_{t[6:]}', None, 'gomphosis', t, jaw, names=(f'khớp răng – huyệt răng của răng {t[6:]}', f'dento-alveolar joint of tooth {t[6:]}'))
+
+
+# ================================================================ write
+def main():
+    lower_limb(); upper_limb(); spine(); ribs(); skull()
+    for jid, J in JOINTS.items():
+        k = KINDS[J['kind']]
+        J['kind_name'] = {'vi': k[0], 'en': k[1]}
+        if not J['motions']:
+            for key in ('moving', 'band', 'order', 'along', 'axis'):
+                J.pop(key, None)
+    out = {
+        'version': 1,
+        'about': 'every joint of the skeleton as a movable joint: kind, bones, centre, axes, movements, normal ranges where two sources agree. '
+                 'Written by tools/joints/build.py; played by js/muscle_motion.js (a motion without "moving" uses its joint\'s).',
+        'sources': SOURCES,
+        'joints': JOINTS, 'motions': MOTIONS, 'sets': SETS,
+    }
+    with open(os.path.join(ROOT, 'content/joints.json'), 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+    played = [j for j, J in JOINTS.items() if J['motions']]
+    print(len(JOINTS), 'joints,', len(played), 'with movements,', len(MOTIONS), 'motions,', len(SETS), 'sets,',
+          sum(1 for m in MOTIONS.values() if m.get('range', {}).get('agreed')), 'ranges agreed by two sources;',
+          os.path.getsize(os.path.join(ROOT, 'content/joints.json')) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    main()
