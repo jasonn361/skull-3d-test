@@ -480,18 +480,13 @@
   ]
  },
  "muscle.inguinal_ligament": {
-  "origin": [
-   "hip_bone.anterior_superior_iliac_spine"
-  ],
-  "insertion": [
-   "hip_bone.pubic_tubercle"
+  "attachments": [
+   "hip_bone"
   ]
  },
  "muscle.rectus_sheath": {
-  "origin": [
-   "hip_bone.pubic_crest"
-  ],
-  "insertion": [
+  "attachments": [
+   "hip_bone",
    "xiphoid_process",
    "cartilage.costal_5",
    "cartilage.costal_6",
@@ -499,11 +494,9 @@
   ]
  },
  "muscle.linea_alba": {
-  "origin": [
-   "xiphoid_process"
-  ],
-  "insertion": [
-   "hip_bone.pubic_crest"
+  "attachments": [
+   "xiphoid_process",
+   "hip_bone"
   ]
  },
  "muscle.cremaster": {

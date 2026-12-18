@@ -100,7 +100,7 @@ for name in NAMES:
         rows.append({'vi': tvi, 'en': ten, 'facts_in_text': [fid]})
     core = [r for r, f in zip(rows, F[name]) if f[0] in ('origin', 'insertion', 'course', 'action')]
     extra = [r for r, f in zip(rows, F[name]) if f[0] not in ('origin', 'insertion', 'course', 'action')]
-    cards.append({'id': eid, 'type': 'muscle', 'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': not checked},
+    cards.append({'id': eid, 'type': 'aponeurosis' if kind == 'aponeurosis' else 'muscle', 'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': not checked},
                   'home': HOME[name], 'also': [], 'text': {'core': core, 'extra': extra}})
     # every muscle here (also those a bone pack names: in a view without that pack it would read as a bone)
     entities.append({'id': eid, 'layer': 'muscle', 'names': {'vi': vi, **({'vi_alt': alt} if alt else {}), 'en': en},
