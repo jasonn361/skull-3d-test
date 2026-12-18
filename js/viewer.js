@@ -76,6 +76,8 @@ const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel' ] );
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
 const FADE_ALPHA = 0.08;
+// a part's layer (the layer toggles): its own field, else teeth, else bone (as js/region_picker.js layerOf)
+const partLayer = ( d ) => d?.layer || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
 const fadeMats = new Map();
 function fadeMaterial( hex ) {
   if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
@@ -265,6 +267,7 @@ export class Viewer {
     this.manifest = manifest;
     this.look = manifest.anime_look;
     this.opts = opts;
+    this.layerOff = new Set( opts.layerOff || [] ); // the layers turned off (setLayerOff)
     this.section = opts.section || SKULL;
     const section = this.section;
     this.listeners = {};
@@ -1187,7 +1190,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
-      const show = ! p.hidden && ! p.missing && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      const show = ! p.hidden && ! p.missing && ! this.layerOff.has( partLayer( p.def ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
       const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) );
       p.mesh.visible = show;
@@ -1331,6 +1334,17 @@ export class Viewer {
     this.requestRender();
     this.emit( 'visibility' );
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
+  }
+  // The layer toggles (person, 2026-12-17: only they hide a layer): a layer off is not drawn whatever else
+  // shows or hides parts ("Show all" included); a selected part of it is let go
+  setLayerOff( layer, off ) {
+    if ( off === this.layerOff.has( layer ) ) return;
+    if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
+    if ( off && this.selected && partLayer( this.parts.get( this.selected )?.def ) === layer ) this.select( null );
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+    this.emit( 'layers', [ ...this.layerOff ] );
   }
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The

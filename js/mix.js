@@ -1,0 +1,196 @@
+// The region and layer picker (person, 2026-12-17): the student ticks one or more regions and, apart from
+// them, the layers to show (bones, muscles, later ligaments, nerves, vessels, organs). There is no fixed
+// entry for every combination: a choice is
+// - a registry entry when one is exactly that choice (a region on its own, the trunk view, the leg + pelvis
+//   view, the leg with its muscles: their tuned trees, ghosts and checks are kept), else
+// - a "mix" region made here from its members, as js/joined.js joins any region made of other regions.
+//   Its id names the choice ("mix-pelvis-lower_limb--bone-muscle"), so an address or a saved section
+//   opens it again; the index.html boot adds it to the registry before anything reads it.
+// A layer's parts come from member regions (registry status "member") with "layer_of": the regions they
+// belong to (the leg's muscles: lower_limb). Bones and teeth are one layer here ("bone").
+// Notes stay safe: a part's notes are filed under its home region (js/sections.js homeOf), never under
+// the view, so the same part in any choice shows the same notes.
+// A classic script (no modules): the boot script in index.html runs it before the app.
+( function ( W ) {
+  'use strict';
+  var HARD = { bone: 1, tooth: 1 };
+  // the layers in the picker's order (content/layers.json ids; "tooth" goes with the bones)
+  var LAYERS = [ 'bone', 'tooth', 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
+
+  function regions( reg ) { return ( reg && reg.regions ) || []; }
+  function byId( reg, id ) { var rs = regions( reg ); for ( var i = 0; i < rs.length; i ++ ) if ( rs[ i ].id === id ) return rs[ i ]; return null; }
+  function isBase( r ) { return !! r && r.status === 'ready' && ! ( r.members && r.members.length ) && ! r.mix; }
+  // a region shown only on its own (the inside of bone: its layers are tissues, not body parts)
+  function alone( r ) { return !! r && r.group === 'tissue'; }
+  function order( reg, ids ) {
+    var out = [], rs = regions( reg ), i;
+    for ( i = 0; i < rs.length; i ++ ) if ( ids.indexOf( rs[ i ].id ) >= 0 && out.indexOf( rs[ i ].id ) < 0 ) out.push( rs[ i ].id );
+    return out;
+  }
+  function layersOrder( ls ) {
+    var out = [], i;
+    for ( i = 0; i < LAYERS.length; i ++ ) if ( ls.indexOf( LAYERS[ i ] ) >= 0 ) out.push( LAYERS[ i ] );
+    return out;
+  }
+  // the member regions that hold layer for the region id
+  function layerRegions( reg, id, layer ) {
+    var out = [], rs = regions( reg ), i, r;
+    for ( i = 0; i < rs.length; i ++ ) {
+      r = rs[ i ];
+      if ( r.status !== 'member' || ! r.layer_of || r.layer_of.indexOf( id ) < 0 ) continue;
+      if ( ( r.layers || [] ).indexOf( layer ) >= 0 ) out.push( r.id );
+    }
+    return out;
+  }
+  // the layers a region has (bone always; a soft layer when a member region holds it)
+  function layersOf( reg, id ) {
+    var out = [ 'bone' ], i, r = byId( reg, id );
+    if ( r && ( r.layers || [] ).indexOf( 'tooth' ) >= 0 ) out.push( 'tooth' );
+    for ( i = 2; i < LAYERS.length; i ++ ) if ( layerRegions( reg, id, LAYERS[ i ] ).length ) out.push( LAYERS[ i ] );
+    return out;
+  }
+  // the regions to join for a choice: the bones of the regions ticked (when bones are on) and the member
+  // regions of each other layer that is on
+  function membersOf( reg, ids, layers ) {
+    var out = [], i, j, k, m;
+    ids = order( reg, ids );
+    // (bones and teeth are in the same models: either one brings them; the other is turned off in the page)
+    for ( i = 0; i < ids.length; i ++ ) {
+      if ( layers.indexOf( 'bone' ) >= 0 || ( layers.indexOf( 'tooth' ) >= 0 && layersOf( reg, ids[ i ] ).indexOf( 'tooth' ) >= 0 ) ) out.push( ids[ i ] );
+    }
+    for ( j = 0; j < layers.length; j ++ ) {
+      if ( HARD[ layers[ j ] ] ) continue;
+      for ( i = 0; i < ids.length; i ++ ) {
+        m = layerRegions( reg, ids[ i ], layers[ j ] );
+        for ( k = 0; k < m.length; k ++ ) if ( out.indexOf( m[ k ] ) < 0 ) out.push( m[ k ] );
+      }
+    }
+    return out;
+  }
+  function sameSet( a, b ) {
+    if ( a.length !== b.length ) return false;
+    for ( var i = 0; i < a.length; i ++ ) if ( b.indexOf( a[ i ] ) < 0 ) return false;
+    return true;
+  }
+  function mixId( ids, layers ) { return 'mix-' + ids.join( '-' ) + '--' + layers.join( '-' ); }
+  // a mix id back to its choice, or null
+  function parse( id ) {
+    if ( typeof id !== 'string' || id.indexOf( 'mix-' ) !== 0 ) return null;
+    var body = id.slice( 4 ), at = body.indexOf( '--' );
+    if ( at < 1 ) return null;
+    var ids = body.slice( 0, at ).split( '-' ).filter( Boolean ), layers = body.slice( at + 2 ).split( '-' ).filter( Boolean );
+    return ids.length && layers.length ? { regions: ids, layers: layers } : null;
+  }
+
+  // The section for a choice: a registry entry's id, or a mix id (null: nothing to show)
+  function resolve( reg, ids, layers ) {
+    ids = order( reg, ( ids || [] ).filter( function ( id ) { return isBase( byId( reg, id ) ); } ) );
+    if ( ! ids.length ) return null;
+    // a region shown alone wins over the rest
+    for ( var a = 0; a < ids.length; a ++ ) if ( alone( byId( reg, ids[ a ] ) ) ) return ids[ a ];
+    // only the layers that some region ticked has (a coming layer changes nothing yet)
+    var have = {}, i, j, ls;
+    for ( i = 0; i < ids.length; i ++ ) { ls = layersOf( reg, ids[ i ] ); for ( j = 0; j < ls.length; j ++ ) have[ ls[ j ] ] = 1; }
+    layers = layersOrder( ( layers || [] ).filter( function ( l ) { return have[ l ]; } ) );
+    if ( ! layers.length ) layers = [ 'bone' ];
+    var members = membersOf( reg, ids, layers );
+    if ( ! members.length ) return null;
+    // a region on its own with its bones
+    if ( members.length === 1 && isBase( byId( reg, members[ 0 ] ) ) ) return members[ 0 ];
+    // a ready entry made of exactly these regions
+    var rs = regions( reg );
+    for ( i = 0; i < rs.length; i ++ ) if ( rs[ i ].status === 'ready' && ! rs[ i ].mix && rs[ i ].members && sameSet( rs[ i ].members, members ) ) return rs[ i ].id;
+    // (one name per set of models: the teeth come with the bones, so they are not in the name)
+    var named = layers.filter( function ( l ) { return l !== 'tooth'; } );
+    if ( named.indexOf( 'bone' ) < 0 && layers.indexOf( 'tooth' ) >= 0 ) named.unshift( 'bone' );
+    return mixId( ids, named );
+  }
+
+  // The choice a section stands for: { regions, layers }
+  function selectionOf( reg, id ) {
+    var p = parse( id );
+    if ( p ) return p;
+    var r = byId( reg, id );
+    if ( ! r ) return { regions: [], layers: [ 'bone' ] };
+    if ( ! r.members ) return { regions: [ id ], layers: layersOf( reg, id ).filter( function ( l ) { return HARD[ l ]; } ) };
+    var ids = [], layers = [], i, j, m;
+    for ( i = 0; i < r.members.length; i ++ ) {
+      m = byId( reg, r.members[ i ] );
+      if ( isBase( m ) ) { ids.push( m.id ); for ( j = 0; j < ( m.layers || [ 'bone' ] ).length; j ++ ) if ( HARD[ m.layers[ j ] ] && layers.indexOf( m.layers[ j ] ) < 0 ) layers.push( m.layers[ j ] ); }
+      else if ( m ) {
+        for ( j = 0; j < ( m.layer_of || [] ).length; j ++ ) if ( ids.indexOf( m.layer_of[ j ] ) < 0 && isBase( byId( reg, m.layer_of[ j ] ) ) ) ids.push( m.layer_of[ j ] );
+        for ( j = 0; j < ( m.layers || [] ).length; j ++ ) if ( layers.indexOf( m.layers[ j ] ) < 0 ) layers.push( m.layers[ j ] );
+      }
+    }
+    return { regions: order( reg, ids ), layers: layersOrder( layers ) };
+  }
+
+  // the name of a choice: "Khung chậu + chi dưới + cơ" (sentence case: only the first word capitalised)
+  function lowerFirst( s ) { return s ? s.charAt( 0 ).toLowerCase() + s.slice( 1 ) : s; }
+  function labelOf( reg, ids, layers, layerNames ) {
+    var out = { vi: [], en: [] }, i, r, k;
+    for ( i = 0; i < ids.length; i ++ ) { r = byId( reg, ids[ i ] ); if ( r && r.label ) { out.vi.push( r.label.vi ); out.en.push( r.label.en ); } }
+    for ( i = 0; i < layers.length; i ++ ) if ( ! HARD[ layers[ i ] ] && layerNames[ layers[ i ] ] ) { out.vi.push( layerNames[ layers[ i ] ].vi ); out.en.push( layerNames[ layers[ i ] ].en ); }
+    var label = {};
+    for ( k in out ) label[ k ] = out[ k ].map( function ( s, j ) { return j ? lowerFirst( s ) : s; } ).join( ' + ' );
+    return label;
+  }
+
+  // The registry entry of a mix id (null when the id names no choice that can be shown). Everything is taken
+  // from its members and from the entries already made for part of it: the trees that show a shared bone once
+  // (the leg + pelvis view's), the ghost of the same bones, the muscles' actions.
+  var LAYER_NAMES = { muscle: { vi: 'Cơ', en: 'Muscles' }, ligament: { vi: 'Dây chằng', en: 'Ligaments' }, nerve: { vi: 'Thần kinh', en: 'Nerves' }, vessel: { vi: 'Mạch máu', en: 'Vessels' }, organ: { vi: 'Tạng và tuyến', en: 'Organs and glands' } };
+  function synth( reg, id ) {
+    var p = parse( id );
+    if ( ! p ) return null;
+    if ( resolve( reg, p.regions, p.layers ) !== id ) return null; // not the one name of a choice
+    var ids = order( reg, p.regions ), layers = p.layers, members = membersOf( reg, ids, layers );
+    var first = byId( reg, ids[ 0 ] ), rs = regions( reg ), i, j, r, m;
+    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, ids, layers, LAYER_NAMES ), group: first.group,
+      members: members, layers: layers, features: [ 'landmarks', 'review' ], cases: [ 'landmarks', 'relations', 'review' ] };
+    // the view and the review: the first region's, the review's skips of them all
+    if ( first.view ) { region.view = {}; for ( var k in first.view ) if ( k !== 'framingCases' ) region.view[ k ] = first.view[ k ]; }
+    var kinds = [], skips = [];
+    for ( i = 0; i < ids.length; i ++ ) {
+      r = byId( reg, ids[ i ] );
+      if ( ! r || ! r.review ) continue;
+      for ( j = 0; j < ( r.review.skip_kinds || [] ).length; j ++ ) if ( kinds.indexOf( r.review.skip_kinds[ j ] ) < 0 ) kinds.push( r.review.skip_kinds[ j ] );
+      for ( j = 0; j < ( r.review.skip_ids || [] ).length; j ++ ) if ( skips.indexOf( r.review.skip_ids[ j ] ) < 0 ) skips.push( r.review.skip_ids[ j ] );
+    }
+    region.review = { skip_kinds: kinds, skip_ids: skips };
+    // the trees: an entry's own tree stands for its members (largest first); the rest come from the members
+    var left = members.slice(), trees = [], made = rs.filter( function ( e ) { return e.status === 'ready' && ! e.mix && e.tree && e.members; } )
+      .sort( function ( a, b ) { return b.members.length - a.members.length; } );
+    for ( i = 0; i < made.length; i ++ ) {
+      if ( ! made[ i ].members.every( function ( x ) { return left.indexOf( x ) >= 0; } ) ) continue;
+      trees.push( made[ i ].tree );
+      left = left.filter( function ( x ) { return made[ i ].members.indexOf( x ) < 0; } );
+    }
+    if ( trees.length ) {
+      for ( i = 0; i < left.length; i ++ ) { m = byId( reg, left[ i ] ); trees.push( ( m && m.tree ) || 'content/' + left[ i ] + '/tree.json' ); }
+      region.tree = trees.length === 1 ? trees[ 0 ] : trees;
+    }
+    // the ghost: the one made for the same bones (a view's), else the region's own mirror
+    var bones = members.filter( function ( x ) { return isBase( byId( reg, x ) ); } );
+    for ( i = 0; i < rs.length; i ++ ) {
+      r = rs[ i ];
+      if ( r.mix || ! r.ghost_model || ! r.members ) continue;
+      if ( sameSet( r.members.filter( function ( x ) { return isBase( byId( reg, x ) ); } ), bones ) ) { region.ghost_model = r.ghost_model; break; }
+    }
+    if ( ! region.ghost_model && bones.length === 1 && byId( reg, bones[ 0 ] ).ghost === true ) region.ghost_model = { file: 'models/' + bones[ 0 ] + '/' + bones[ 0 ] + '_ghost.glb' };
+    // the muscles' actions (played on a muscle's card)
+    for ( i = 0; i < members.length; i ++ ) { m = byId( reg, members[ i ] ); if ( m && m.motions ) { region.motions = m.motions; break; } }
+    return region;
+  }
+
+  // add the mix region of id to the registry (once); true when the registry has it
+  function ensure( reg, id ) {
+    if ( ! id || byId( reg, id ) ) return !! byId( reg, id );
+    var r = synth( reg, id );
+    if ( ! r ) return false;
+    reg.regions.push( r );
+    return true;
+  }
+
+  W.SkullMix = { LAYERS: LAYERS, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone };
+} )( typeof window !== 'undefined' ? window : globalThis );
