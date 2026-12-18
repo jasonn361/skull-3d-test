@@ -331,3 +331,31 @@ ACTIONS = [
     ('dorsal_interossei_hand', ['mcp_2_abduction', 'mcp_3_abduction_radial', 'mcp_4_abduction'], 'The dorsal interossei abduct the fingers away from the middle finger.',
      'Các cơ gian cốt mu tay dạng các ngón tay ra xa ngón giữa.', ['thand', 'os']),
 ]
+
+# Heads and parts that are separate Z-Anatomy pieces (they become the muscle's own landmarks; the soft-tissue
+# landmark tool reads content/upper_limb_muscles/subparts.json). (muscle, sub id, en, vi, Z-Anatomy object)
+SUBPARTS = [
+    ('pectoralis_major', 'clavicular_head', 'clavicular head', 'đầu đòn', 'Clavicular head of pectoralis major muscle.r'),
+    ('pectoralis_major', 'sternocostal_head', 'sternocostal head', 'đầu ức sườn', 'Sternocostal head of pectoralis major muscle.r'),
+    ('pectoralis_major', 'abdominal_part', 'abdominal part', 'phần bụng', '(Abdominal part of pectoralis major muscle).r'),
+    ('deltoid', 'clavicular_part', 'clavicular part', 'phần đòn', 'Clavicular part of deltoid muscle.r'),
+    ('deltoid', 'acromial_part', 'acromial part', 'phần cùng vai', 'Acromial part of deltoid muscle.r'),
+    ('deltoid', 'spinal_part', 'spinal part', 'phần gai vai', 'Scapular spinal part of deltoid muscle.r'),
+    ('biceps_brachii', 'long_head', 'long head', 'đầu dài', 'Long head of biceps brachii.r'),
+    ('biceps_brachii', 'short_head', 'short head', 'đầu ngắn', 'Short head of biceps brachii.r'),
+    ('triceps_brachii', 'long_head', 'long head', 'đầu dài', 'Long head of triceps brachii.r'),
+    ('triceps_brachii', 'lateral_head', 'lateral head', 'đầu ngoài', 'Lateral head of triceps brachii.r'),
+    ('triceps_brachii', 'medial_head', 'medial head', 'đầu trong', 'Medial head of triceps brachii.r'),
+    ('pronator_teres', 'humeral_head', 'humeral head', 'đầu cánh tay', 'Superficial head of pronator teres.r'),
+    ('pronator_teres', 'ulnar_head', 'ulnar head', 'đầu trụ', 'Deep head of pronator teres.r'),
+    ('flexor_carpi_ulnaris', 'humeral_head', 'humeral head', 'đầu cánh tay', 'Humeral head of flexor carpi ulnaris.r'),
+    ('flexor_carpi_ulnaris', 'ulnar_head', 'ulnar head', 'đầu trụ', 'Ulnar head of flexor carpi ulnaris.r'),
+    ('flexor_digitorum_superficialis', 'humero_ulnar_head', 'humero-ulnar head', 'đầu cánh tay–trụ', 'Humero-ulnar head of flexor digitorum superficialis.r'),
+    ('flexor_digitorum_superficialis', 'radial_head', 'radial head', 'đầu quay', 'Radial head of flexor digitorum superficialis.r'),
+    ('extensor_carpi_ulnaris', 'humeral_head', 'humeral head', 'đầu cánh tay', 'Humeral head of extensor carpi ulnaris.r'),
+    ('extensor_carpi_ulnaris', 'ulnar_head', 'ulnar head', 'đầu trụ', 'Ulnar head of extensor carpi ulnaris.r'),
+    ('flexor_pollicis_brevis', 'superficial_head', 'superficial head', 'đầu nông', 'Superficial head of flexor pollicis brevis.r'),
+    ('flexor_pollicis_brevis', 'deep_head', 'deep head', 'đầu sâu', 'Deep head of flexor pollicis brevis.r'),
+    ('adductor_pollicis', 'oblique_head', 'oblique head', 'đầu chéo', 'Oblique head of adductor pollicis.r'),
+    ('adductor_pollicis', 'transverse_head', 'transverse head', 'đầu ngang', 'Transverse head of adductor pollicis.r'),
+]

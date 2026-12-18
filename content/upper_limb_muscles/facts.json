@@ -24,7 +24,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "sternum_body"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.pectoralis_minor.origin.1",
@@ -49,7 +52,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "rib_3"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.subclavius.origin.1",
@@ -74,7 +80,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "rib_1"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.serratus_anterior.origin.1",
@@ -99,7 +108,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "rib_1"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.anconeus.origin.1",
@@ -124,7 +136,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.lateral_epicondyle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.anconeus.insertion.2",
@@ -149,7 +164,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "ulna.olecranon"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.pronator_teres.origin.1",
@@ -174,7 +192,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.medial_epicondyle",
+    "ulna.coronoid_process"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_carpi_radialis.origin.1",
@@ -199,7 +221,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.medial_epicondyle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_carpi_radialis.insertion.2",
@@ -224,7 +249,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "metacarpal_2.base",
+    "metacarpal_3.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.palmaris_longus.origin.1",
@@ -249,7 +278,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.medial_epicondyle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.palmaris_longus.insertion.2",
@@ -274,7 +306,8 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": []
   },
   {
    "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1",
@@ -299,7 +332,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.medial_epicondyle",
+    "ulna.olecranon"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_carpi_ulnaris.insertion.2",
@@ -324,7 +361,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "hamate.hook",
+    "metacarpal_5.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1",
@@ -349,7 +390,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.medial_epicondyle",
+    "radius.anterior_surface"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2",
@@ -374,7 +419,13 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "middle_phalanx_hand_2.base",
+    "middle_phalanx_hand_3.base",
+    "middle_phalanx_hand_4.base",
+    "middle_phalanx_hand_5.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_pollicis_longus.insertion.1",
@@ -399,7 +450,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "distal_phalanx_hand_1.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.brachioradialis.insertion.1",
@@ -424,7 +478,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "radius.styloid_process"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1",
@@ -449,7 +506,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.lateral_epicondyle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_digitorum.origin.1",
@@ -474,7 +534,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.lateral_epicondyle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_digitorum.insertion.2",
@@ -499,7 +562,13 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "middle_phalanx_hand_2.base",
+    "middle_phalanx_hand_3.base",
+    "middle_phalanx_hand_4.base",
+    "middle_phalanx_hand_5.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_digiti_minimi.origin.1",
@@ -524,7 +593,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.lateral_epicondyle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2",
@@ -549,7 +621,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "middle_phalanx_hand_5.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1",
@@ -574,7 +649,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "humerus.lateral_epicondyle",
+    "ulna.posterior_border"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.abductor_pollicis_longus.origin.1",
@@ -599,7 +678,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "radius.posterior_surface",
+    "ulna.posterior_surface"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1",
@@ -624,7 +707,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "radius.posterior_surface"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_pollicis_brevis.insertion.2",
@@ -649,7 +735,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_1.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_pollicis_longus.origin.1",
@@ -674,7 +763,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "ulna.posterior_surface"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_pollicis_longus.insertion.2",
@@ -699,7 +791,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "distal_phalanx_hand_1.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_indicis.origin.1",
@@ -724,7 +819,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "ulna.posterior_surface"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.extensor_indicis.insertion.2",
@@ -749,7 +847,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "middle_phalanx_hand_2.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1",
@@ -774,7 +875,11 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "scaphoid.tubercle",
+    "trapezium.tubercle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.abductor_pollicis_brevis.insertion.2",
@@ -799,7 +904,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_1.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1",
@@ -824,7 +932,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "trapezium.tubercle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_pollicis_brevis.insertion.2",
@@ -849,7 +960,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_1.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.opponens_pollicis.origin.1",
@@ -874,7 +988,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "trapezium.tubercle"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.opponens_pollicis.insertion.2",
@@ -899,7 +1016,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "metacarpal_1.body"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.adductor_pollicis.origin.1",
@@ -924,7 +1044,11 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "metacarpal_3.body",
+    "capitate"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.adductor_pollicis.insertion.2",
@@ -949,7 +1073,10 @@
      "ref": "wp-list-skeletal-muscles"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_1.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.origin.1",
@@ -974,7 +1101,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "pisiform"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.abductor_digiti_minimi_hand.insertion.2",
@@ -999,7 +1129,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_5.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.origin.1",
@@ -1024,7 +1157,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "hamate.hook"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.flexor_digiti_minimi_brevis_hand.insertion.2",
@@ -1049,7 +1185,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_5.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.opponens_digiti_minimi.origin.1",
@@ -1074,7 +1213,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "hamate.hook"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2",
@@ -1099,7 +1241,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "metacarpal_5.body"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.lumbricals_hand.origin.1",
@@ -1124,7 +1269,8 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": []
   },
   {
    "id": "f.upper_limb_muscles.lumbricals_hand.insertion.2",
@@ -1149,7 +1295,8 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": []
   },
   {
    "id": "f.upper_limb_muscles.palmar_interossei.origin.1",
@@ -1174,7 +1321,12 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "metacarpal_2.body",
+    "metacarpal_4.body",
+    "metacarpal_5.body"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.palmar_interossei.insertion.2",
@@ -1199,7 +1351,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_2.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1",
@@ -1224,7 +1379,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "metacarpal_3.body"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2",
@@ -1249,7 +1407,10 @@
      "ref": "openstax-ap-11-5"
     }
    ],
-   "neighbours": []
+   "neighbours": [],
+   "bones": [
+    "proximal_phalanx_hand_3.base"
+   ]
   },
   {
    "id": "f.upper_limb_muscles.pectoralis_major.action",

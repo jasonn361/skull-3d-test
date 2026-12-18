@@ -93,6 +93,8 @@ const SECTION_TEXT = {
   // the leg with its muscles (soft tissue, 2026-12-17, tools/muscles)
   section_leg_muscles_view: {"vi": "Chi dưới + cơ", "en": "Lower limb + muscles"},
   section_leg_muscles_view_short: {"vi": "Chi dưới + cơ", "en": "Leg + muscles"},
+  section_arm_muscles_view: {"vi": "Chi trên + cơ", "en": "Upper limb + muscles"},
+  section_arm_muscles_view_short: {"vi": "Chi trên + cơ", "en": "Arm + muscles"},
   section_choose: {"vi": "Chọn chương", "en": "Choose a chapter"},
   section_moved: {"vi": "Đang mở chương Chi dưới. Muốn học Xương đầu mặt, chạm vào nút “Chi dưới” ở góc trên bên trái.", "en": "The lower limb is open. To study the skull, tap the “Lower limb” button at the top left."},
   review_due: {"vi": "Ôn tập: có mục cần ôn hôm nay", "en": "Review: items are due today"},

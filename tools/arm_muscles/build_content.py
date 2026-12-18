@@ -19,9 +19,9 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-from data import TREE, NAMES, ATTACH, ACTIONS, SRC, SOURCES  # noqa: E402
+from data import TREE, NAMES, ATTACH, ACTIONS, SRC, SOURCES, SUBPARTS  # noqa: E402
 
-MID, BONES = 'upper_limb_muscles', 'upper_limb'
+MID, BONES, VIEW = 'upper_limb_muscles', 'upper_limb', 'arm_muscles_view'
 
 
 def read(p):
@@ -63,7 +63,9 @@ for m, relation, bone, en, vi, src, depth in ATTACH:
             'status': 'cross_checked', 'sources': [{'ref': SRC[s]} for s in src], 'neighbours': []}
     facts.append(last)
     if bone: rel_rows.append((m, relation, bone, fid, depth))
-for f in facts: f['object'].pop('key')
+for f in facts:
+    f['object'].pop('key')
+    f['bones'] = [b for _, _, b, fid, _ in rel_rows if fid == f['id']]  # (the bone places: card ids)
 for m, motions, en, vi, src in ACTIONS:
     facts.append({'id': f'f.{MID}.{m}.action', 'about': 'muscle.' + m, 'kind': 'action', 'object': {'vi': NAMES[m][0], 'en': NAMES[m][2]},
                   'text': {'vi': vi, 'en': en}, 'depth': 'core', 'status': 'cross_checked', 'sources': [{'ref': SRC[s]} for s in src],
@@ -138,6 +140,10 @@ C = f'content/{MID}/'
 write(C + 'tree.json', mtree)
 write(C + 'cards.json', {'version': 1, 'cards': cards})
 write(C + 'facts.json', {'version': 1, 'facts': facts, 'muscles': []})
+sub = {}
+for m, sid, en, vi, obj in SUBPARTS:
+    sub.setdefault(f'muscle.{m}_r', []).append({'id': f'muscle.{m}.{sid}', 'en': en, 'vi': vi, 'source_object': obj})
+write(C + 'subparts.json', sub)
 write(C + 'tips.json', {'version': 1, 'about': 'no memory tips for muscles yet (a tip needs a real source)', 'parts': {}})
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')) or not read(C + 'questions.json').get('questions'):
     write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
@@ -148,6 +154,15 @@ write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': mtree[
                         'features': {'relations': True},
                         'models': {'manifest': f'models/{MID}/manifest.json', 'landmarks': f'models/{MID}/landmarks.json', 'regions': f'models/{MID}/landmark_regions.json'},
                         'vi_draft': False})
+# the view "Chi trên + cơ": the arm's own tree, each region with its Muscles layer after its Bones layer. The
+# region and layer picker (js/mix.js) opens it for "upper limb + bones + muscles"; notes leaving a muscle page open it.
+vtree = json.loads(json.dumps(arm_tree))
+vtree['section'] = {'id': VIEW}
+vtree['label'] = {'vi': 'Chi trên + cơ', 'en': 'Upper limb + muscles'}
+for nd in vtree['nodes']:
+    if nd['id'] in TREE:
+        nd['children'].append({'kind': 'layer', 'layer': 'muscle', 'children': layer(nd['id'])})
+write(f'content/{VIEW}/tree.json', vtree)
 # spread: the three heads of the triceps and the two of the biceps are one part each already; nothing interlocks
 write(f'content/{MID}_spread.json', {'views': [], 'midline': {}, 'groups': [], 'units': [], 'rules': {}})
 
@@ -215,9 +230,16 @@ member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['muscle'],
           'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
           'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True,
           'layer_of': [BONES], 'motions': f'content/{MID}/motions.json'}
-regions = [r for r in reg['regions'] if r['id'] != MID]
+armr = next(r for r in reg['regions'] if r['id'] == BONES)
+view = {'id': VIEW, 'status': 'ready', 'label': vtree['label'], 'vi_draft': False, 'group': 'limbs',
+        'members': [BONES, MID], 'tree': f'content/{VIEW}/tree.json', 'layers': ['bone', 'muscle'],
+        'ghost_model': {'file': f'models/{BONES}/{BONES}_ghost.glb', 'bytes': os.path.getsize(os.path.join(ROOT, f'models/{BONES}/{BONES}_ghost.glb'))},
+        'motions': f'content/{MID}/motions.json', 'features': ['landmarks', 'review'], 'cases': ['landmarks', 'relations', 'review'],
+        'view': {**armr['view'], 'framingCases': ['humerus_r', 'muscle.biceps_brachii_r', 'muscle.deltoid_r']},
+        'review': {'skip_kinds': list(armr['review']['skip_kinds']), 'skip_ids': list(armr['review']['skip_ids'])}}
+regions = [r for r in reg['regions'] if r['id'] not in (MID, VIEW)]
 at = next(i for i, r in enumerate(regions) if r['id'] == BONES) + 1
-reg['regions'] = regions[:at] + [member] + regions[at:]
+reg['regions'] = regions[:at] + [view, member] + regions[at:]
 s = s[:mm.start(1)] + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + s[mm.end(1):]
 open(p, 'w', encoding='utf-8').write(s)
 print('parts', len(parts), '| new entities', len(entities), '| facts', len(facts), '| relations', len(relations),
