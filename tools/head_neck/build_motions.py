@@ -144,7 +144,9 @@ for mus in MUSCLES:
         O['motions'][cid] = e
         O['muscles'][pid] = [cid]
 
-for m in (HEAD, NECK):
+for m in (HEAD, NECK):  # parts with no action of their own (a tendon ring, an aponeurosis): layer_check accepts them
+    st = sorted(k for k in MAN[m] if any(k.startswith(f'muscle.{n}') for n in NOT_MUSCLE))
+    if st: out[m]['static'] = st
     json.dump(out[m], open(f'content/{m}/motions.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(m, 'muscles', len(out[m]['muscles']), 'motions', len(out[m]['motions']), 'joints', len(out[m]['joints']))
 if MISSING: print('NOT IN joints.json yet (those muscles fall back to contract):', sorted(MISSING))
