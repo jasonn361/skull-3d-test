@@ -201,13 +201,20 @@ export class PartsTree {
     names.append( nm, sub );
     const cnt = el( 'span', 'cnt' );
     const eye = this._eye();
-    row.append( names, cnt, eye );
+    // (2026-12-18) a group's own notes: a button on its row (the page says whether the group can
+    // have notes: two parts or more, or pages already written)
+    const gn = el( 'button', 'tr-gnotes' );
+    gn.type = 'button';
+    gn.hidden = true;
+    gn.innerHTML = '<svg class="tr-gnotes-i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="tr-gnotes-n"></span>';
+    gn.addEventListener( 'click', ( e ) => { e.stopPropagation(); this.o.beforeTap?.(); this.o.onGroupNotes?.( node.id ); } );
+    row.append( names, cnt, gn, eye );
     const kids = el( 'div', 'tg-kids' );
     kids.id = 'tg-kids-' + node.id.replace( ':', '-' );
     chev.setAttribute( 'aria-controls', kids.id );
     box.append( row, kids );
     const hay = fold( said.join( ' | ' ) );
-    const g = { node, el: box, row, kids, chev, nm, sub, cnt, eye, parts: [], parent, names: node.names || null, hay, intro: null, lv };
+    const g = { node, el: box, row, kids, chev, nm, sub, cnt, eye, gn, parts: [], parent, names: node.names || null, hay, intro: null, lv };
     this.groups.set( node.id, g );
     const toggle = () => this.toggleGroup( node.id ); // (does nothing while a filter is active)
     chev.addEventListener( 'click', toggle );
@@ -476,6 +483,16 @@ export class PartsTree {
       this._setEye( g.eye, shown === 0 ? 'off' : shown < total ? 'half' : 'on', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: nm } ) );
       // hiding the group would leave no part on screen
       g.eye.disabled = shown > 0 && shown >= shownAll;
+      const notes = g.node.kind === 'layer' ? null : this.o.groupNotes?.( g.node.id );
+      g.gn.hidden = notes == null;
+      if ( notes != null ) {
+        const n = notes ? String( notes ) : '+';
+        const nEl = g.gn.lastElementChild;
+        if ( nEl.textContent !== n ) nEl.textContent = n;
+        g.gn.classList.toggle( 'has', notes > 0 );
+        const label = fill( t( notes ? 'group_notes_open_of' : 'group_notes_new_of' ), { name: nm, n: notes } );
+        if ( g.gn.getAttribute( 'aria-label' ) !== label ) { g.gn.setAttribute( 'aria-label', label ); g.gn.title = label; }
+      }
       g.chev.setAttribute( 'aria-label', fill( t( this.isOpen( g.node.id ) ? 'group_close' : 'group_open' ), { name: nm } ) );
       if ( g.intro ) this._fillIntro( g, content );
     }
