@@ -152,7 +152,11 @@ export class MuscleMotion {
       // (the ends stay on their bones; 2026-12-18: so does every point that lies on a bone, the broad origins
       // such as the gluteus medius on the ilium: no swelling within 3 mm of a bone, all of it from 20 mm)
       const k = e.k * Math.cos( u * Math.PI / 2 ) ** 1.5 * this._free( part, R0 );
-      P.addScaledVector( _v2.copy( tmp ).addScaledVector( ax.d, - along ), k );
+      _v2.copy( tmp ).addScaledVector( ax.d, - along ).multiplyScalar( k );
+      // (2026-12-18, the person: neighbouring muscles clipped into each other) a swelling point goes at most a
+      // little under half the room to the nearest other muscle (that one may swell towards it too)
+      if ( k > 0 ) { const room = this._room( part, R0 ) * 0.45, len = _v2.length(); if ( len > room ) _v2.multiplyScalar( room / len ); }
+      P.add( _v2 );
     }
     if ( e.contract ) {
       const { c, t } = e.contract, a = ( c.amount ?? 0.2 ) * t * this._free( part, R0, 0.0025, 0.008 ), F = _v1.set( ...c.fixed ); // (rim on its bones stays: trunk + head/neck threads 2026-12-18)
@@ -207,6 +211,42 @@ export class MuscleMotion {
       }
     }
     return ( part._touch = out );
+  }
+
+  // the room around a resting point: the distance to the nearest point of another muscle shown, up to 30 mm (cached)
+  _room( part, R0 ) {
+    if ( ! part._muscleHash ) {
+      const H = 0.01, hash = new Map(), b = part.def.bbox, pad = 0.03;
+      for ( const [ id, q ] of this.v.parts ) {
+        if ( q === part || q.def.layer !== 'muscle' || ! q.mesh || ! q.def.bbox ) continue;
+        const s = this.saved.get( id ), arr = s?.pos || q.mesh.geometry.getAttribute( 'position' )?.array;
+        if ( ! arr ) continue;
+        for ( let i = 0; i < arr.length; i += 3 ) {
+          const x = arr[ i ], y = arr[ i + 1 ], z = arr[ i + 2 ];
+          if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
+          const key = Math.floor( x / H ) + ',' + Math.floor( y / H ) + ',' + Math.floor( z / H );
+          let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
+          l.push( x, y, z );
+        }
+      }
+      part._muscleHash = { H, hash };
+      part._roomW = new Map();
+    }
+    const key = R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
+    let r = part._roomW.get( key );
+    if ( r !== undefined ) return r;
+    const { H, hash } = part._muscleHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
+    let m = 0.03 * 0.03;
+    for ( let a = - 3; a <= 3; a ++ ) for ( let c = - 3; c <= 3; c ++ ) for ( let d = - 3; d <= 3; d ++ ) {
+      const l = hash.get( ( cx + a ) + ',' + ( cy + c ) + ',' + ( cz + d ) );
+      if ( l ) for ( let k = 0; k < l.length; k += 3 ) {
+        const dx = l[ k ] - R0.x, dy = l[ k + 1 ] - R0.y, dz = l[ k + 2 ] - R0.z, dd = dx * dx + dy * dy + dz * dz;
+        if ( dd < m ) m = dd;
+      }
+    }
+    r = Math.sqrt( m );
+    part._roomW.set( key, r );
+    return r;
   }
 
   // how free a resting point is to swell or thin: 0 on a bone (an attachment) .. 1 from 20 mm away (cached by point)
@@ -391,7 +431,7 @@ export class MuscleMotion {
   relevel() {
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
-    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = null; }
+    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = part._muscleHash = part._roomW = null; }
     this.plan = new Map();
     this.set( this.t );
   }
