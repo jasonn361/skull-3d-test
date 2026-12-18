@@ -152,7 +152,7 @@ def resolve(b, side, depth=0):
     """A relation's "b" -> [(bone part id, landmark id or None)] on the muscle's side."""
     if depth > 4:
         return []
-    cid, mark = (b.split('.', 1)[0], b) if '.' in b else (b, None)
+    cid, mark = (b.split('.', 1)[0], b) if '.' in b and b not in PARTS_OF else (b, None)   # (cartilage.costal_2: a part id with a dot)
     if cid in PARTS_OF:
         ids = PARTS_OF[cid]
         pick = [p for p in ids if p.endswith('_' + side)] or [p for p in ids if not p.endswith(('_r', '_l'))] or sorted(ids)
@@ -265,6 +265,8 @@ def target_points(bone, mark):
 def soft_points(rid_list, part):
     for rid in rid_list:
         m = meshes(rid, 'full').get(part)
+        if m is None and part.endswith(('_r', '_l')):   # an unpaired soft part (linea alba, a sphincter)
+            m = meshes(rid, 'full').get(part[:-2])
         if m is not None:
             return np.vstack([m['v'], m['v'][m['f']].mean(axis=1)])
     return None
@@ -385,7 +387,8 @@ def build(rid, work):
         sources = p.get('source_object') or []
         sources = sources if isinstance(sources, list) else [x.strip() for x in sources.split(', ')]
         pieces = []   # (card id, names, depth, field, facts, how)
-        if layer == 'muscle':
+        # (an aponeurosis kept in the muscle layer, card type "aponeurosis": attachments as a ligament's, "chỗ bám")
+        if layer == 'muscle' and (mc or {}).get('type') != 'aponeurosis':
             att, how, facts = attachments(entity, part, sources)
             for kind, vi_word, en_word in (('origin', 'nguyên ủy', 'origin'), ('insertion', 'bám tận', 'insertion')):
                 if not att[kind]:
