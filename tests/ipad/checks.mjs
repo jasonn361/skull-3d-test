@@ -533,6 +533,65 @@ export const CHECKS = [
     },
   },
   {
+    // 2026-12-18 (his report: "the 3D view does not switch models and layers for you when scrolling to new
+    // regions or parts, it just completely disappears"; "a lot of bugs with 3D view in notes"): the notes' 3D
+    // window follows the page: a page of a part whose layer is off turns that layer on, a page of another
+    // region (the book turned into it) brings that region in at the page, with the 3D window still there;
+    // a snapshot does not leave the pen switched to the text tool
+    id: 'notes3d', title: 'Notes 3D window follows the page: layers, other regions, snapshot keeps the tool', orientations: [ 'portrait' ],
+    query: '?section=leg_muscles_view',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      await p.waitForFunction( () => window.skullApp?.notes, null, { timeout: 120000 } );
+      const mini = () => p.evaluate( () => { const m = document.getElementById( 'np-mini' ); if ( ! m ) return false; const r = m.getBoundingClientRect(); return r.width > 60 && r.height > 60; } );
+      const make = ( id ) => p.evaluate( async ( id ) => {
+        const n = window.skullApp.notes, mp = window.skullApp.manifest.parts.find( ( x ) => x.id === id );
+        if ( ! mp ) return null;
+        const pg = await n.openPageOf( n.partInfo( mp ), { bg: 'lined' } );
+        await new Promise( ( r ) => setTimeout( r, 1200 ) );
+        const pid = pg && pg.page.id;
+        await pg?.close(); await new Promise( ( r ) => setTimeout( r, 800 ) );
+        return pid;
+      }, id );
+      const femur = await make( 'femur_r' ), muscle = await make( 'muscle.sartorius_r' );
+      t.ok( !! femur && !! muscle, 'a bone page and a muscle page are made' );
+      if ( ! femur || ! muscle ) return;
+      // Bones off, then the femur's page with the 3D window on: Bones comes back on, the window shows the femur
+      await p.evaluate( () => { localStorage.setItem( 'skull.notes.view3d', 'mini' ); window.skullApp.viewer.setLayerOff( 'bone', true ); } );
+      await p.evaluate( async ( id ) => { const n = window.skullApp.notes, mp = window.skullApp.manifest.parts.find( ( x ) => x.id === 'femur_r' ); await n.openPageOf( n.partInfo( mp ), { pageId: id } ); }, femur );
+      await p.waitForTimeout( 3000 );
+      const st = await p.evaluate( () => ( { off: [ ...window.skullApp.viewer.layerOff ], chip: [ ...document.querySelectorAll( '#layer-bar button' ) ].map( ( b ) => b.getAttribute( 'aria-pressed' ) ) } ) );
+      t.ok( ! st.off.includes( 'bone' ) && await mini(), 'a bone\'s page with Bones off turns Bones on and shows the bone in the 3D window', JSON.stringify( st ) );
+      await t.shot( 'notes3d-bones-off-page' );
+      // a snapshot from the 3D window: the picture lands chosen; once let go the pen is back
+      await p.evaluate( () => document.getElementById( 'np-mini-snap' )?.click() );
+      await p.waitForTimeout( 2500 );
+      await p.evaluate( async () => { const np = ( await import( './js/note_page.js' ) ).openPage(); np.unchoosePic(); } );
+      const tool = await p.evaluate( async () => ( await import( './js/note_page.js' ) ).openPage()?.ink.tool );
+      t.ok( tool === 'pen', 'after a snapshot the pen is the tool again (not text)', tool );
+      await p.evaluate( async () => { const np = ( await import( './js/note_page.js' ) ).openPage(); await np.close(); } );
+      await p.waitForTimeout( 1500 );
+      // from a bones-only region the book turns into the muscle's page: the 3D window comes back with that region
+      await p.goto( p.url().replace( /\?.*$/, '' ) + '?section=lower_limb' );
+      await p.waitForFunction( () => window.skullApp?.notes, null, { timeout: 120000 } );
+      await L.dismissHints( p );
+      await p.evaluate( async ( id ) => { const n = window.skullApp.notes, mp = window.skullApp.manifest.parts.find( ( x ) => x.id === 'femur_r' ); await n.openPageOf( n.partInfo( mp ), { pageId: id } ); }, femur );
+      await p.waitForTimeout( 3000 );
+      t.ok( await mini(), 'the 3D window shows on the bone page in the bones-only region' );
+      await p.evaluate( async () => { const pg = ( await import( './js/note_page.js' ) ).openPage(); for ( let i = 0; i < 80 && ! pg.book?.leaf?.next?.ready; i ++ ) await new Promise( ( r ) => setTimeout( r, 100 ) ); await pg.book.turn( 'next' ); } ).catch( () => {} );
+      let ok = false, last = null;
+      for ( let i = 0; i < 40 && ! ok; i ++ ) {
+        await p.waitForTimeout( 1000 );
+        last = await p.evaluate( async () => { const np = ( await import( './js/note_page.js' ) ).openPage(); const m = document.getElementById( 'np-mini' ); return { sec: window.skullApp?.section?.id, part: np?.part?.id, mini: !! m && m.getBoundingClientRect().width > 60 }; } ).catch( () => null );
+        ok = !! last && last.part === 'muscle.sartorius_r' && last.mini && last.sec !== 'lower_limb';
+      }
+      t.ok( ok, 'turning into a page of another region brings that region in at the page, with the 3D window showing the new part', JSON.stringify( last ) );
+      await t.shot( 'notes3d-other-region' );
+      t.ok( ! p.problems.length, 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
+    },
+  },
+  {
     id: 'regions', title: 'Every region opens with its model and no errors', orientations: [ 'portrait' ],
     async run( t ) {
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );

@@ -2140,6 +2140,12 @@ class NotePage {
     // 2026-12-17 (his ask): the model in notes is the page's part alone; another part is not chosen
     // (main.js selectPart) until the notes close
     if ( ! this.offModel ) { this.app.partLock = this.lockIds = this.partIds; this.app.partLockName = this.part.name; }
+    // 2026-12-18 (his report: the 3D view in the notes "just completely disappears"): the page's part is
+    // shown whatever the layer buttons say (a muscle's page with Muscles off turns Muscles on)
+    if ( ! this.offModel ) this.layersFor();
+    // ...and a page of a region this 3D view has not loaded (the book turned into it) brings that region
+    // in under its cover, at this page, once the scroll is at rest (the 3D window wanted on)
+    if ( this.o.away && ! this.o.retired && viewWant() !== 'off' && typeof this.o.follow === 'function' ) this.followSoon();
     let shape = window.innerWidth + 'x' + window.innerHeight;
     const sync = () => {
       const now = window.innerWidth + 'x' + window.innerHeight;
@@ -2151,6 +2157,29 @@ class NotePage {
     window.addEventListener( 'resize', sync );
     this.off.push( () => window.removeEventListener( 'resize', sync ) );
     sync();
+  }
+  layersFor() {
+    const v = this.app.viewer;
+    if ( ! v || ! v.layerOff || ! v.layerOff.size || typeof v.setLayerOff !== 'function' ) return;
+    const want = new Set();
+    for ( const id of this.partIds ) {
+      const d = v.parts.get( id )?.def;
+      if ( ! d ) continue;
+      const l = d.layer === 'cartilage' ? 'bone' : d.layer || ( d.material === 'tooth' ? 'tooth' : 'bone' );
+      want.add( l );
+      if ( l === 'tooth' ) want.add( 'bone' );
+    }
+    for ( const l of want ) if ( v.layerOff.has( l ) ) v.setLayerOff( l, false );
+  }
+  followSoon( ms = 900 ) {
+    clearTimeout( this.followT );
+    this.followT = setTimeout( () => {
+      if ( this.closed ) return;
+      // still moving (a finger down, a glide, a turn on its way): wait for rest
+      if ( this.going || this.edit || this.popup || ( this.ink && ( this.ink.glide || this.ink.ptr?.size || this.ink.st ) ) ) { this.followSoon( 500 ); return; }
+      this.o.follow( this.page.id );
+    }, ms );
+    this.off.push( () => clearTimeout( this.followT ) );
   }
   // the 3D window as she wants it (kept for every page)
   applyView() {
@@ -3714,7 +3743,9 @@ class NotePage {
     this.drawBoxes();
     this.ink.boxAction( { on: [ b.hlc ], off: [] } );
     // the text tool, so a drag moves it at once; the picture is chosen (its handle and Delete)
-    if ( this.ink.tool !== 'text' ) { this.dev.tool = 'text'; this.ink.setTool( { tool: 'text' } ); this.saveDevice(); }
+    // 2026-12-18 (sweep: after a snapshot the pen stayed switched to text): the tool she had comes back once
+    // the picture is let go (kept only for this page, not saved as her tool)
+    if ( this.ink.tool !== 'text' ) { this.toolBack = this.ink.tool; this.ink.setTool( { tool: 'text' } ); }
     this.choosePic( b );
     this.syncTools();
     return true;
@@ -3906,6 +3937,9 @@ class NotePage {
     this.picSel = null;
     sel.layer.remove();
     if ( sel.box.el ) sel.box.el.classList.remove( 'chosen' );
+    const back = this.toolBack;
+    this.toolBack = null;
+    if ( back && ! this.closed && this.ink && this.ink.tool === 'text' && ! this.edit ) { this.dev.tool = back; this.ink.setTool( { tool: back } ); this.syncTools(); }
   }
   resizePic( b, w ) {
     if ( this.closed ) return;
@@ -4358,6 +4392,7 @@ class NotePage {
     this.unchoosePic();
     this.closePopup();
     this.cancelShape();
+    this.toolBack = null;
     this.dev.tool = id;
     this.ink.setTool( { tool: id } );
     this.saveDevice();
