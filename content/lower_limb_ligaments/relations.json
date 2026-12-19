@@ -1,7 +1,1296 @@
 {
  "version": 1,
  "pack": "lower_limb_ligaments",
- "about": "none of its own: the lower limb's rows name the ligaments",
- "relations": [],
+ "about": "the foot's ligaments: the bones each attaches to (tools/ligaments/foot_data.py); the other leg ligaments are named by the lower limb's own rows",
+ "relations": [
+  {
+   "id": "r.l.lateral_talocalcaneal.talus",
+   "type": "attaches_to",
+   "a": "lig.lateral_talocalcaneal",
+   "b": "talus",
+   "depth": "core",
+   "fact": "f.l.lateral_talocalcaneal.o"
+  },
+  {
+   "id": "r.l.lateral_talocalcaneal.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.lateral_talocalcaneal",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.lateral_talocalcaneal.o"
+  },
+  {
+   "id": "r.l.medial_talocalcaneal.talus",
+   "type": "attaches_to",
+   "a": "lig.medial_talocalcaneal",
+   "b": "talus",
+   "depth": "core",
+   "fact": "f.l.medial_talocalcaneal.o"
+  },
+  {
+   "id": "r.l.medial_talocalcaneal.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.medial_talocalcaneal",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.medial_talocalcaneal.o"
+  },
+  {
+   "id": "r.l.posterior_talocalcaneal.talus",
+   "type": "attaches_to",
+   "a": "lig.posterior_talocalcaneal",
+   "b": "talus",
+   "depth": "core",
+   "fact": "f.l.posterior_talocalcaneal.o"
+  },
+  {
+   "id": "r.l.posterior_talocalcaneal.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.posterior_talocalcaneal",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.posterior_talocalcaneal.o"
+  },
+  {
+   "id": "r.l.talonavicular.talus",
+   "type": "attaches_to",
+   "a": "lig.talonavicular",
+   "b": "talus",
+   "depth": "core",
+   "fact": "f.l.talonavicular.o"
+  },
+  {
+   "id": "r.l.talonavicular.navicular",
+   "type": "attaches_to",
+   "a": "lig.talonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.l.talonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_calcaneonavicular.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.plantar_calcaneonavicular",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.plantar_calcaneonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_calcaneonavicular.navicular",
+   "type": "attaches_to",
+   "a": "lig.plantar_calcaneonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.l.plantar_calcaneonavicular.o"
+  },
+  {
+   "id": "r.l.bifurcate.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.bifurcate",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.bifurcate.o"
+  },
+  {
+   "id": "r.l.bifurcate.cuboid",
+   "type": "attaches_to",
+   "a": "lig.bifurcate",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.bifurcate.o"
+  },
+  {
+   "id": "r.l.bifurcate.navicular",
+   "type": "attaches_to",
+   "a": "lig.bifurcate",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.l.bifurcate.o"
+  },
+  {
+   "id": "r.l.dorsal_calcaneocuboid.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.dorsal_calcaneocuboid",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.dorsal_calcaneocuboid.o"
+  },
+  {
+   "id": "r.l.dorsal_calcaneocuboid.cuboid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_calcaneocuboid",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.dorsal_calcaneocuboid.o"
+  },
+  {
+   "id": "r.l.plantar_calcaneocuboid.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.plantar_calcaneocuboid",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.plantar_calcaneocuboid.o"
+  },
+  {
+   "id": "r.l.plantar_calcaneocuboid.cuboid",
+   "type": "attaches_to",
+   "a": "lig.plantar_calcaneocuboid",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.plantar_calcaneocuboid.o"
+  },
+  {
+   "id": "r.l.long_plantar.calcaneus",
+   "type": "attaches_to",
+   "a": "lig.long_plantar",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.l.long_plantar.o"
+  },
+  {
+   "id": "r.l.long_plantar.cuboid",
+   "type": "attaches_to",
+   "a": "lig.long_plantar",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.long_plantar.o"
+  },
+  {
+   "id": "r.l.long_plantar.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.long_plantar",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.long_plantar.o"
+  },
+  {
+   "id": "r.l.long_plantar.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.long_plantar",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.long_plantar.o"
+  },
+  {
+   "id": "r.l.long_plantar.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.long_plantar",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.long_plantar.o"
+  },
+  {
+   "id": "r.l.dorsal_cuboideonavicular.cuboid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuboideonavicular",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuboideonavicular.o"
+  },
+  {
+   "id": "r.l.dorsal_cuboideonavicular.navicular",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuboideonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuboideonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_cuboideonavicular.cuboid",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuboideonavicular",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.plantar_cuboideonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_cuboideonavicular.navicular",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuboideonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.l.plantar_cuboideonavicular.o"
+  },
+  {
+   "id": "r.l.dorsal_cuneonavicular.navicular",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuneonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.dorsal_cuneonavicular.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuneonavicular",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.dorsal_cuneonavicular.intermediate_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuneonavicular",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.dorsal_cuneonavicular.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuneonavicular",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_cuneonavicular.navicular",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuneonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.l.plantar_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_cuneonavicular.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuneonavicular",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_cuneonavicular.intermediate_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuneonavicular",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.plantar_cuneonavicular.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuneonavicular",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_cuneonavicular.o"
+  },
+  {
+   "id": "r.l.dorsal_intercuneiform.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_intercuneiform",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_intercuneiform.o"
+  },
+  {
+   "id": "r.l.dorsal_intercuneiform.intermediate_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_intercuneiform",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_intercuneiform.o"
+  },
+  {
+   "id": "r.l.dorsal_intercuneiform.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_intercuneiform",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_intercuneiform.o"
+  },
+  {
+   "id": "r.l.plantar_intercuneiform.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_intercuneiform",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_intercuneiform.o"
+  },
+  {
+   "id": "r.l.plantar_intercuneiform.intermediate_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_intercuneiform",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_intercuneiform.o"
+  },
+  {
+   "id": "r.l.plantar_intercuneiform.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_intercuneiform",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_intercuneiform.o"
+  },
+  {
+   "id": "r.l.interosseous_intercuneiform.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.interosseous_intercuneiform",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.interosseous_intercuneiform.o"
+  },
+  {
+   "id": "r.l.interosseous_intercuneiform.intermediate_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.interosseous_intercuneiform",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.l.interosseous_intercuneiform.o"
+  },
+  {
+   "id": "r.l.interosseous_intercuneiform.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.interosseous_intercuneiform",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.interosseous_intercuneiform.o"
+  },
+  {
+   "id": "r.l.dorsal_cuneocuboid.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuneocuboid",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuneocuboid.o"
+  },
+  {
+   "id": "r.l.dorsal_cuneocuboid.cuboid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_cuneocuboid",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.dorsal_cuneocuboid.o"
+  },
+  {
+   "id": "r.l.plantar_cuneocuboid.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuneocuboid",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_cuneocuboid.o"
+  },
+  {
+   "id": "r.l.plantar_cuneocuboid.cuboid",
+   "type": "attaches_to",
+   "a": "lig.plantar_cuneocuboid",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.plantar_cuneocuboid.o"
+  },
+  {
+   "id": "r.l.interosseous_cuneocuboid.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.interosseous_cuneocuboid",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.interosseous_cuneocuboid.o"
+  },
+  {
+   "id": "r.l.interosseous_cuneocuboid.cuboid",
+   "type": "attaches_to",
+   "a": "lig.interosseous_cuneocuboid",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.interosseous_cuneocuboid.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.intermediate_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.cuboid",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.metatarsal_1",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_tarsometatarsal.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.dorsal_tarsometatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.dorsal_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.intermediate_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.cuboid",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.metatarsal_1",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_tarsometatarsal.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.plantar_tarsometatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.plantar_tarsometatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_cuneometatarsal.medial_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.interosseous_cuneometatarsal",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.l.interosseous_cuneometatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_cuneometatarsal.lateral_cuneiform",
+   "type": "attaches_to",
+   "a": "lig.interosseous_cuneometatarsal",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.l.interosseous_cuneometatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_cuneometatarsal.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.interosseous_cuneometatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.interosseous_cuneometatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_cuneometatarsal.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.interosseous_cuneometatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.interosseous_cuneometatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_cuneometatarsal.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.interosseous_cuneometatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.interosseous_cuneometatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_metatarsal.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.dorsal_metatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_metatarsal.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.dorsal_metatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_metatarsal.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.dorsal_metatarsal.o"
+  },
+  {
+   "id": "r.l.dorsal_metatarsal.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.dorsal_metatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.dorsal_metatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_metatarsal.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.plantar_metatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.plantar_metatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_metatarsal.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.plantar_metatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.plantar_metatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_metatarsal.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.plantar_metatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.plantar_metatarsal.o"
+  },
+  {
+   "id": "r.l.plantar_metatarsal.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.plantar_metatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.plantar_metatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_metatarsal.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.interosseous_metatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_metatarsal.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.interosseous_metatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_metatarsal.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.interosseous_metatarsal.o"
+  },
+  {
+   "id": "r.l.interosseous_metatarsal.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.interosseous_metatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.interosseous_metatarsal.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.metatarsal_1",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.proximal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.proximal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.proximal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.proximal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_capsules.proximal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.mtp_capsules",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.mtp_capsules.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.metatarsal_1",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.proximal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.proximal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.proximal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.proximal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_collateral.proximal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.mtp_collateral",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.mtp_collateral.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.metatarsal_1",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.proximal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.proximal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.proximal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.proximal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.mtp_plantar.proximal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.mtp_plantar",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.mtp_plantar.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metatarsal.metatarsal_1",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metatarsal",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metatarsal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metatarsal.metatarsal_2",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metatarsal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metatarsal.metatarsal_3",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metatarsal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metatarsal.metatarsal_4",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metatarsal.o"
+  },
+  {
+   "id": "r.l.deep_transverse_metatarsal.metatarsal_5",
+   "type": "attaches_to",
+   "a": "lig.deep_transverse_metatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.l.deep_transverse_metatarsal.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.proximal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.proximal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.proximal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.proximal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.proximal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.middle_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "middle_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.middle_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "middle_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.middle_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "middle_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.middle_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "middle_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.distal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "distal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.distal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "distal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.distal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "distal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.distal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "distal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_capsules_foot.distal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_capsules_foot",
+   "b": "distal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_capsules_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.proximal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.proximal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.proximal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.proximal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.proximal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.middle_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "middle_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.middle_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "middle_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.middle_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "middle_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.middle_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "middle_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.distal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "distal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.distal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "distal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.distal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "distal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.distal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "distal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_collateral_foot.distal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_collateral_foot",
+   "b": "distal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_collateral_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.proximal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.proximal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.proximal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.proximal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.proximal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.middle_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "middle_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.middle_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "middle_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.middle_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "middle_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.middle_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "middle_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.distal_phalanx_1",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "distal_phalanx_1",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.distal_phalanx_2",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "distal_phalanx_2",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.distal_phalanx_3",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "distal_phalanx_3",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.distal_phalanx_4",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "distal_phalanx_4",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.ip_plantar_foot.distal_phalanx_5",
+   "type": "attaches_to",
+   "a": "lig.ip_plantar_foot",
+   "b": "distal_phalanx_5",
+   "depth": "core",
+   "fact": "f.l.ip_plantar_foot.o"
+  }
+ ],
  "notes": []
 }

@@ -18,55 +18,55 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 5981,
-   "vertices": 3084,
-   "bytes": 259408,
+   "triangles": 8958,
+   "vertices": 4790,
+   "bytes": 421948,
    "bbox": {
     "min": [
-     -0.12104,
-     0.049011,
-     -0.065459
+     -0.1467,
+     0.008689,
+     -0.067074
     ],
     "max": [
      -0.032201,
      0.889035,
-     0.022837
+     0.128807
     ]
    }
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 14986,
-   "vertices": 7589,
-   "bytes": 583936,
+   "triangles": 21978,
+   "vertices": 11303,
+   "bytes": 891092,
    "bbox": {
     "min": [
-     -0.121075,
-     0.048932,
-     -0.065459
+     -0.1467,
+     0.008637,
+     -0.067166
     ],
     "max": [
      -0.032232,
      0.888882,
-     0.022785
+     0.128807
     ]
    }
   },
   "full": {
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
-   "triangles": 29998,
-   "vertices": 15095,
-   "bytes": 1124444,
+   "triangles": 44998,
+   "vertices": 22813,
+   "bytes": 1720096,
    "bbox": {
     "min": [
-     -0.121104,
-     0.048932,
-     -0.065459
+     -0.146768,
+     0.008682,
+     -0.067193
     ],
     "max": [
      -0.032232,
      0.888882,
-     0.022785
+     0.128763
     ]
    }
   }
@@ -79,13 +79,13 @@
     "Frenula capsulae.r"
    ],
    "triangles": {
-    "low": 672,
-    "medium": 1828,
+    "low": 652,
+    "medium": 1852,
     "full": 2242
    },
    "vertices": {
-    "low": 340,
-    "medium": 918,
+    "low": 330,
+    "medium": 930,
     "full": 1125
    },
    "bbox": {
@@ -113,13 +113,13 @@
     "Transverse part of iliofemoral ligament.r"
    ],
    "triangles": {
-    "low": 246,
-    "medium": 670,
+    "low": 240,
+    "medium": 680,
     "full": 1072
    },
    "vertices": {
-    "low": 127,
-    "medium": 339,
+    "low": 124,
+    "medium": 344,
     "full": 540
    },
    "bbox": {
@@ -146,12 +146,12 @@
     "Pubofemoral ligament.r"
    ],
    "triangles": {
-    "low": 148,
+    "low": 144,
     "medium": 392,
     "full": 392
    },
    "vertices": {
-    "low": 76,
+    "low": 74,
     "medium": 198,
     "full": 198
    },
@@ -179,13 +179,13 @@
     "Ischiofemoral ligament.r"
    ],
    "triangles": {
-    "low": 156,
-    "medium": 424,
+    "low": 150,
+    "medium": 430,
     "full": 672
    },
    "vertices": {
-    "low": 80,
-    "medium": 214,
+    "low": 77,
+    "medium": 217,
     "full": 338
    },
    "bbox": {
@@ -212,14 +212,14 @@
     "Zona orbicularis.r"
    ],
    "triangles": {
-    "low": 84,
-    "medium": 228,
-    "full": 1388
+    "low": 80,
+    "medium": 230,
+    "full": 1230
    },
    "vertices": {
-    "low": 42,
-    "medium": 114,
-    "full": 694
+    "low": 40,
+    "medium": 115,
+    "full": 615
    },
    "bbox": {
     "min": [
@@ -245,13 +245,13 @@
     "Acetabular labrum.r"
    ],
    "triangles": {
-    "low": 272,
-    "medium": 740,
+    "low": 264,
+    "medium": 750,
     "full": 1408
    },
    "vertices": {
-    "low": 136,
-    "medium": 370,
+    "low": 132,
+    "medium": 375,
     "full": 704
    },
    "bbox": {
@@ -278,13 +278,13 @@
     "Transverse acetabular ligament.r"
    ],
    "triangles": {
-    "low": 128,
-    "medium": 348,
+    "low": 124,
+    "medium": 354,
     "full": 568
    },
    "vertices": {
-    "low": 66,
-    "medium": 176,
+    "low": 64,
+    "medium": 179,
     "full": 286
    },
    "bbox": {
@@ -311,13 +311,13 @@
     "Ligament of head of femur.r"
    ],
    "triangles": {
-    "low": 161,
-    "medium": 440,
+    "low": 156,
+    "medium": 444,
     "full": 854
    },
    "vertices": {
-    "low": 80,
-    "medium": 222,
+    "low": 77,
+    "medium": 224,
     "full": 429
    },
    "bbox": {
@@ -344,13 +344,13 @@
     "Articular capsule of knee joint.r"
    ],
    "triangles": {
-    "low": 916,
-    "medium": 2492,
+    "low": 890,
+    "medium": 2526,
     "full": 3338
    },
    "vertices": {
-    "low": 460,
-    "medium": 1248,
+    "low": 447,
+    "medium": 1265,
     "full": 1671
    },
    "bbox": {
@@ -378,13 +378,13 @@
     "Deep part of tibial collateral ligament.r"
    ],
    "triangles": {
-    "low": 250,
-    "medium": 682,
+    "low": 242,
+    "medium": 690,
     "full": 752
    },
    "vertices": {
-    "low": 131,
-    "medium": 347,
+    "low": 127,
+    "medium": 351,
     "full": 382
    },
    "bbox": {
@@ -444,13 +444,13 @@
     "Anterior cruciate ligament.r"
    ],
    "triangles": {
-    "low": 220,
-    "medium": 598,
+    "low": 212,
+    "medium": 606,
     "full": 1616
    },
    "vertices": {
-    "low": 142,
-    "medium": 331,
+    "low": 138,
+    "medium": 335,
     "full": 840
    },
    "bbox": {
@@ -477,13 +477,13 @@
     "Posterior cruciate ligament.r"
    ],
    "triangles": {
-    "low": 142,
-    "medium": 388,
+    "low": 138,
+    "medium": 392,
     "full": 788
    },
    "vertices": {
-    "low": 73,
-    "medium": 196,
+    "low": 71,
+    "medium": 198,
     "full": 396
    },
    "bbox": {
@@ -510,12 +510,12 @@
     "Medial meniscus.r"
    ],
    "triangles": {
-    "low": 196,
+    "low": 190,
     "medium": 284,
     "full": 284
    },
    "vertices": {
-    "low": 100,
+    "low": 97,
     "medium": 144,
     "full": 144
    },
@@ -543,12 +543,12 @@
     "Lateral meniscus.r"
    ],
    "triangles": {
-    "low": 224,
+    "low": 218,
     "medium": 468,
     "full": 468
    },
    "vertices": {
-    "low": 114,
+    "low": 111,
     "medium": 236,
     "full": 236
    },
@@ -576,13 +576,13 @@
     "Transverse ligament of knee.r"
    ],
    "triangles": {
-    "low": 122,
-    "medium": 332,
+    "low": 118,
+    "medium": 336,
     "full": 432
    },
    "vertices": {
-    "low": 61,
-    "medium": 166,
+    "low": 59,
+    "medium": 168,
     "full": 216
    },
    "bbox": {
@@ -609,12 +609,12 @@
     "Oblique popliteal ligament.r"
    ],
    "triangles": {
-    "low": 216,
+    "low": 210,
     "medium": 368,
     "full": 368
    },
    "vertices": {
-    "low": 110,
+    "low": 107,
     "medium": 186,
     "full": 186
    },
@@ -642,13 +642,13 @@
     "Arcuate popliteal ligament.r"
    ],
    "triangles": {
-    "low": 250,
-    "medium": 680,
+    "low": 242,
+    "medium": 690,
     "full": 1288
    },
    "vertices": {
-    "low": 127,
-    "medium": 342,
+    "low": 123,
+    "medium": 347,
     "full": 646
    },
    "bbox": {
@@ -675,13 +675,13 @@
     "Articular capsule of superior tibiofibular joint.r"
    ],
    "triangles": {
-    "low": 152,
-    "medium": 414,
+    "low": 148,
+    "medium": 420,
     "full": 560
    },
    "vertices": {
-    "low": 76,
-    "medium": 207,
+    "low": 74,
+    "medium": 210,
     "full": 280
    },
    "bbox": {
@@ -708,12 +708,12 @@
     "Anterior ligament of fibular head.r"
    ],
    "triangles": {
-    "low": 80,
+    "low": 78,
     "medium": 104,
     "full": 104
    },
    "vertices": {
-    "low": 42,
+    "low": 41,
     "medium": 54,
     "full": 54
    },
@@ -741,12 +741,12 @@
     "Posterior ligament of fibular head.r"
    ],
    "triangles": {
-    "low": 86,
+    "low": 84,
     "medium": 176,
     "full": 176
    },
    "vertices": {
-    "low": 45,
+    "low": 44,
     "medium": 90,
     "full": 90
    },
@@ -774,14 +774,14 @@
     "Interosseous membrane of leg.r"
    ],
    "triangles": {
-    "low": 584,
-    "medium": 1590,
-    "full": 9684
+    "low": 568,
+    "medium": 1612,
+    "full": 8572
    },
    "vertices": {
-    "low": 292,
-    "medium": 795,
-    "full": 4842
+    "low": 284,
+    "medium": 806,
+    "full": 4286
    },
    "bbox": {
     "min": [
@@ -807,12 +807,12 @@
     "Anterior tibiofibular ligament.r"
    ],
    "triangles": {
-    "low": 120,
+    "low": 116,
     "medium": 248,
     "full": 248
    },
    "vertices": {
-    "low": 62,
+    "low": 60,
     "medium": 126,
     "full": 126
    },
@@ -841,13 +841,13 @@
     "Transverse tibiofibular ligament.r"
    ],
    "triangles": {
-    "low": 124,
-    "medium": 340,
+    "low": 120,
+    "medium": 344,
     "full": 352
    },
    "vertices": {
-    "low": 66,
-    "medium": 174,
+    "low": 64,
+    "medium": 176,
     "full": 180
    },
    "bbox": {
@@ -876,12 +876,12 @@
     "Posterior tibiotalar ligament.r"
    ],
    "triangles": {
-    "low": 172,
+    "low": 168,
     "medium": 344,
     "full": 344
    },
    "vertices": {
-    "low": 94,
+    "low": 92,
     "medium": 180,
     "full": 180
    },
@@ -1008,13 +1008,13 @@
     "Talocalcaneal interosseous ligament.r"
    ],
    "triangles": {
-    "low": 84,
-    "medium": 232,
+    "low": 82,
+    "medium": 234,
     "full": 424
    },
    "vertices": {
-    "low": 46,
-    "medium": 120,
+    "low": 45,
+    "medium": 121,
     "full": 216
    },
    "bbox": {
@@ -1033,6 +1033,1065 @@
     -0.074337,
     0.055492,
     -0.036538
+   ]
+  },
+  {
+   "id": "lig.lateral_talocalcaneal_r",
+   "source_objects": [
+    "Lateral talocalcaneal ligament.r"
+   ],
+   "triangles": {
+    "low": 54,
+    "medium": 56,
+    "full": 56
+   },
+   "vertices": {
+    "low": 29,
+    "medium": 30,
+    "full": 30
+   },
+   "bbox": {
+    "min": [
+     -0.095328,
+     0.045183,
+     -0.060243
+    ],
+    "max": [
+     -0.091784,
+     0.05813,
+     -0.044089
+    ]
+   },
+   "center": [
+    -0.093556,
+    0.051657,
+    -0.052166
+   ]
+  },
+  {
+   "id": "lig.medial_talocalcaneal_r",
+   "source_objects": [
+    "Medial talocalcaneal ligament.r"
+   ],
+   "triangles": {
+    "low": 54,
+    "medium": 136,
+    "full": 136
+   },
+   "vertices": {
+    "low": 29,
+    "medium": 70,
+    "full": 70
+   },
+   "bbox": {
+    "min": [
+     -0.059146,
+     0.051776,
+     -0.052848
+    ],
+    "max": [
+     -0.054242,
+     0.062447,
+     -0.038072
+    ]
+   },
+   "center": [
+    -0.056694,
+    0.057111,
+    -0.04546
+   ]
+  },
+  {
+   "id": "lig.posterior_talocalcaneal_r",
+   "source_objects": [
+    "Posterior talocalcaneal ligament.r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 80,
+    "full": 80
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 42,
+    "full": 42
+   },
+   "bbox": {
+    "min": [
+     -0.065759,
+     0.046164,
+     -0.063245
+    ],
+    "max": [
+     -0.057108,
+     0.060491,
+     -0.054061
+    ]
+   },
+   "center": [
+    -0.061433,
+    0.053328,
+    -0.058653
+   ]
+  },
+  {
+   "id": "lig.talonavicular_r",
+   "source_objects": [
+    "Talonavicular ligament.r"
+   ],
+   "triangles": {
+    "low": 70,
+    "medium": 136,
+    "full": 136
+   },
+   "vertices": {
+    "low": 37,
+    "medium": 70,
+    "full": 70
+   },
+   "bbox": {
+    "min": [
+     -0.080137,
+     0.070297,
+     -0.014556
+    ],
+    "max": [
+     -0.065472,
+     0.078511,
+     -0.003301
+    ]
+   },
+   "center": [
+    -0.072805,
+    0.074404,
+    -0.008928
+   ]
+  },
+  {
+   "id": "lig.plantar_calcaneonavicular_r",
+   "source_objects": [
+    "Plantar calcaneonavicular ligament.r"
+   ],
+   "triangles": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "vertices": {
+    "low": 18,
+    "medium": 18,
+    "full": 18
+   },
+   "bbox": {
+    "min": [
+     -0.071392,
+     0.048822,
+     -0.030201
+    ],
+    "max": [
+     -0.061997,
+     0.053605,
+     -0.00928
+    ]
+   },
+   "center": [
+    -0.066694,
+    0.051214,
+    -0.01974
+   ]
+  },
+  {
+   "id": "lig.bifurcate_r",
+   "source_objects": [
+    "Calcaneonavicular ligament.r",
+    "Calcaneocuboid ligament.r"
+   ],
+   "triangles": {
+    "low": 64,
+    "medium": 128,
+    "full": 128
+   },
+   "vertices": {
+    "low": 36,
+    "medium": 68,
+    "full": 68
+   },
+   "bbox": {
+    "min": [
+     -0.097315,
+     0.05584,
+     -0.021914
+    ],
+    "max": [
+     -0.083336,
+     0.064433,
+     -0.009694
+    ]
+   },
+   "center": [
+    -0.090325,
+    0.060136,
+    -0.015804
+   ]
+  },
+  {
+   "id": "lig.dorsal_calcaneocuboid_r",
+   "source_objects": [
+    "Dorsal calcaneocuboid ligament.r"
+   ],
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "vertices": {
+    "low": 8,
+    "medium": 8,
+    "full": 8
+   },
+   "bbox": {
+    "min": [
+     -0.104398,
+     0.045485,
+     -0.031538
+    ],
+    "max": [
+     -0.100804,
+     0.052943,
+     -0.020847
+    ]
+   },
+   "center": [
+    -0.102601,
+    0.049214,
+    -0.026192
+   ]
+  },
+  {
+   "id": "lig.plantar_calcaneocuboid_r",
+   "source_objects": [
+    "Plantar calcaneocuboid ligament.r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 136,
+    "full": 136
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 70,
+    "full": 70
+   },
+   "bbox": {
+    "min": [
+     -0.096682,
+     0.027851,
+     -0.031627
+    ],
+    "max": [
+     -0.079641,
+     0.033784,
+     -0.016937
+    ]
+   },
+   "center": [
+    -0.088162,
+    0.030818,
+    -0.024282
+   ]
+  },
+  {
+   "id": "lig.long_plantar_r",
+   "source_objects": [
+    "Long plantar ligament (built).r"
+   ],
+   "triangles": {
+    "low": 322,
+    "medium": 914,
+    "full": 2226
+   },
+   "vertices": {
+    "low": 159,
+    "medium": 455,
+    "full": 1111
+   },
+   "bbox": {
+    "min": [
+     -0.115297,
+     0.01915,
+     -0.067193
+    ],
+    "max": [
+     -0.08052,
+     0.044466,
+     0.027514
+    ]
+   },
+   "center": [
+    -0.097909,
+    0.031808,
+    -0.01984
+   ]
+  },
+  {
+   "id": "lig.dorsal_cuboideonavicular_r",
+   "source_objects": [
+    "Dorsal cuboideonavicular ligament.r"
+   ],
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "vertices": {
+    "low": 8,
+    "medium": 8,
+    "full": 8
+   },
+   "bbox": {
+    "min": [
+     -0.095982,
+     0.056703,
+     -0.017077
+    ],
+    "max": [
+     -0.088857,
+     0.063303,
+     -0.007871
+    ]
+   },
+   "center": [
+    -0.09242,
+    0.060003,
+    -0.012474
+   ]
+  },
+  {
+   "id": "lig.plantar_cuboideonavicular_r",
+   "source_objects": [
+    "Plantar cuboideonavicular ligament.r"
+   ],
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "vertices": {
+    "low": 8,
+    "medium": 8,
+    "full": 8
+   },
+   "bbox": {
+    "min": [
+     -0.082383,
+     0.047202,
+     -0.012215
+    ],
+    "max": [
+     -0.075416,
+     0.053336,
+     -0.004618
+    ]
+   },
+   "center": [
+    -0.0789,
+    0.050269,
+    -0.008417
+   ]
+  },
+  {
+   "id": "lig.dorsal_cuneonavicular_r",
+   "source_objects": [
+    "Dorsal cuneonavicular ligaments.r"
+   ],
+   "triangles": {
+    "low": 60,
+    "medium": 60,
+    "full": 60
+   },
+   "vertices": {
+    "low": 36,
+    "medium": 36,
+    "full": 36
+   },
+   "bbox": {
+    "min": [
+     -0.096485,
+     0.063108,
+     -0.008015
+    ],
+    "max": [
+     -0.065076,
+     0.073231,
+     0.013198
+    ]
+   },
+   "center": [
+    -0.08078,
+    0.068169,
+    0.002591
+   ]
+  },
+  {
+   "id": "lig.plantar_cuneonavicular_r",
+   "source_objects": [
+    "Plantar cuneonavicular ligaments.r"
+   ],
+   "triangles": {
+    "low": 52,
+    "medium": 52,
+    "full": 52
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "bbox": {
+    "min": [
+     -0.085052,
+     0.041842,
+     -0.005688
+    ],
+    "max": [
+     -0.062349,
+     0.054167,
+     0.00427
+    ]
+   },
+   "center": [
+    -0.073701,
+    0.048005,
+    -0.000709
+   ]
+  },
+  {
+   "id": "lig.dorsal_intercuneiform_r",
+   "source_objects": [
+    "Dorsal intercuneiform ligaments.r"
+   ],
+   "triangles": {
+    "low": 24,
+    "medium": 24,
+    "full": 24
+   },
+   "vertices": {
+    "low": 16,
+    "medium": 16,
+    "full": 16
+   },
+   "bbox": {
+    "min": [
+     -0.096503,
+     0.062779,
+     0.004834
+    ],
+    "max": [
+     -0.074235,
+     0.069188,
+     0.020694
+    ]
+   },
+   "center": [
+    -0.085369,
+    0.065983,
+    0.012764
+   ]
+  },
+  {
+   "id": "lig.plantar_intercuneiform_r",
+   "source_objects": [
+    "Plantar intercuneiform ligaments.r"
+   ],
+   "triangles": {
+    "low": 24,
+    "medium": 24,
+    "full": 24
+   },
+   "vertices": {
+    "low": 16,
+    "medium": 16,
+    "full": 16
+   },
+   "bbox": {
+    "min": [
+     -0.086409,
+     0.044137,
+     0.006372
+    ],
+    "max": [
+     -0.073916,
+     0.049738,
+     0.013628
+    ]
+   },
+   "center": [
+    -0.080163,
+    0.046938,
+    0.01
+   ]
+  },
+  {
+   "id": "lig.interosseous_intercuneiform_r",
+   "source_objects": [
+    "Intercuneiform interosseous ligaments.r"
+   ],
+   "triangles": {
+    "low": 24,
+    "medium": 24,
+    "full": 24
+   },
+   "vertices": {
+    "low": 16,
+    "medium": 16,
+    "full": 16
+   },
+   "bbox": {
+    "min": [
+     -0.092609,
+     0.051472,
+     0.00662
+    ],
+    "max": [
+     -0.074751,
+     0.063066,
+     0.018818
+    ]
+   },
+   "center": [
+    -0.08368,
+    0.057269,
+    0.012719
+   ]
+  },
+  {
+   "id": "lig.dorsal_cuneocuboid_r",
+   "source_objects": [
+    "Dorsal cuneocuboid ligament.r"
+   ],
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "vertices": {
+    "low": 8,
+    "medium": 8,
+    "full": 8
+   },
+   "bbox": {
+    "min": [
+     -0.105045,
+     0.051878,
+     -0.005794
+    ],
+    "max": [
+     -0.0983,
+     0.061573,
+     0.006493
+    ]
+   },
+   "center": [
+    -0.101672,
+    0.056726,
+    0.00035
+   ]
+  },
+  {
+   "id": "lig.plantar_cuneocuboid_r",
+   "source_objects": [
+    "Plantar cuneocuboid ligament.r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 80,
+    "full": 96
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 42,
+    "full": 50
+   },
+   "bbox": {
+    "min": [
+     -0.092855,
+     0.038761,
+     0.001343
+    ],
+    "max": [
+     -0.086477,
+     0.041349,
+     0.009829
+    ]
+   },
+   "center": [
+    -0.089666,
+    0.040055,
+    0.005586
+   ]
+  },
+  {
+   "id": "lig.interosseous_cuneocuboid_r",
+   "source_objects": [
+    "Cuneocuboid interosseous ligament.r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 80,
+    "full": 80
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 42,
+    "full": 42
+   },
+   "bbox": {
+    "min": [
+     -0.095192,
+     0.045156,
+     0.001862
+    ],
+    "max": [
+     -0.091367,
+     0.049157,
+     0.004323
+    ]
+   },
+   "center": [
+    -0.09328,
+    0.047157,
+    0.003093
+   ]
+  },
+  {
+   "id": "lig.dorsal_tarsometatarsal_r",
+   "source_objects": [
+    "Dorsal tarsometatarsal ligaments.r"
+   ],
+   "triangles": {
+    "low": 102,
+    "medium": 292,
+    "full": 392
+   },
+   "vertices": {
+    "low": 59,
+    "medium": 154,
+    "full": 204
+   },
+   "bbox": {
+    "min": [
+     -0.114401,
+     0.034911,
+     -0.005521
+    ],
+    "max": [
+     -0.070258,
+     0.065502,
+     0.035509
+    ]
+   },
+   "center": [
+    -0.092329,
+    0.050206,
+    0.014994
+   ]
+  },
+  {
+   "id": "lig.plantar_tarsometatarsal_r",
+   "source_objects": [
+    "Plantar tarsometatarsal ligaments.r"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 100,
+    "full": 100
+   },
+   "vertices": {
+    "low": 60,
+    "medium": 60,
+    "full": 60
+   },
+   "bbox": {
+    "min": [
+     -0.108045,
+     0.025963,
+     -0.007422
+    ],
+    "max": [
+     -0.0682,
+     0.048632,
+     0.025742
+    ]
+   },
+   "center": [
+    -0.088123,
+    0.037297,
+    0.00916
+   ]
+  },
+  {
+   "id": "lig.interosseous_cuneometatarsal_r",
+   "source_objects": [
+    "Cuneometatarsal interosseous ligaments.r"
+   ],
+   "triangles": {
+    "low": 36,
+    "medium": 36,
+    "full": 36
+   },
+   "vertices": {
+    "low": 24,
+    "medium": 24,
+    "full": 24
+   },
+   "bbox": {
+    "min": [
+     -0.095939,
+     0.045245,
+     0.015144
+    ],
+    "max": [
+     -0.07114,
+     0.055539,
+     0.027021
+    ]
+   },
+   "center": [
+    -0.083539,
+    0.050392,
+    0.021083
+   ]
+  },
+  {
+   "id": "lig.dorsal_metatarsal_r",
+   "source_objects": [
+    "Dorsal metatarsal ligaments.r"
+   ],
+   "triangles": {
+    "low": 56,
+    "medium": 56,
+    "full": 56
+   },
+   "vertices": {
+    "low": 36,
+    "medium": 36,
+    "full": 36
+   },
+   "bbox": {
+    "min": [
+     -0.114604,
+     0.038056,
+     0.005771
+    ],
+    "max": [
+     -0.077825,
+     0.06019,
+     0.037701
+    ]
+   },
+   "center": [
+    -0.096215,
+    0.049123,
+    0.021736
+   ]
+  },
+  {
+   "id": "lig.plantar_metatarsal_r",
+   "source_objects": [
+    "Plantar metatarsal ligaments.r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 48,
+    "full": 48
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "bbox": {
+    "min": [
+     -0.105113,
+     0.027807,
+     0.005326
+    ],
+    "max": [
+     -0.080059,
+     0.045135,
+     0.028597
+    ]
+   },
+   "center": [
+    -0.092586,
+    0.036471,
+    0.016962
+   ]
+  },
+  {
+   "id": "lig.interosseous_metatarsal_r",
+   "source_objects": [
+    "Metatarsal interosseous ligaments.r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 48,
+    "full": 48
+   },
+   "vertices": {
+    "low": 32,
+    "medium": 32,
+    "full": 32
+   },
+   "bbox": {
+    "min": [
+     -0.110201,
+     0.034434,
+     0.008975
+    ],
+    "max": [
+     -0.080519,
+     0.053664,
+     0.033926
+    ]
+   },
+   "center": [
+    -0.09536,
+    0.044049,
+    0.02145
+   ]
+  },
+  {
+   "id": "lig.mtp_capsules_r",
+   "source_objects": [
+    "Articular capsules of metatarsophalangeal joints.r"
+   ],
+   "triangles": {
+    "low": 398,
+    "medium": 1128,
+    "full": 1948
+   },
+   "vertices": {
+    "low": 209,
+    "medium": 574,
+    "full": 984
+   },
+   "bbox": {
+    "min": [
+     -0.140213,
+     0.009065,
+     0.046111
+    ],
+    "max": [
+     -0.059456,
+     0.03375,
+     0.09155
+    ]
+   },
+   "center": [
+    -0.099834,
+    0.021407,
+    0.068831
+   ]
+  },
+  {
+   "id": "lig.mtp_collateral_r",
+   "source_objects": [
+    "Collateral metatarsophalangeal ligaments.r"
+   ],
+   "triangles": {
+    "low": 220,
+    "medium": 626,
+    "full": 1616
+   },
+   "vertices": {
+    "low": 130,
+    "medium": 333,
+    "full": 828
+   },
+   "bbox": {
+    "min": [
+     -0.140842,
+     0.012429,
+     0.047277
+    ],
+    "max": [
+     -0.058723,
+     0.031297,
+     0.089708
+    ]
+   },
+   "center": [
+    -0.099783,
+    0.021863,
+    0.068493
+   ]
+  },
+  {
+   "id": "lig.mtp_plantar_r",
+   "source_objects": [
+    "Plantar metatarsophalangeal ligaments.r"
+   ],
+   "triangles": {
+    "low": 184,
+    "medium": 522,
+    "full": 880
+   },
+   "vertices": {
+    "low": 102,
+    "medium": 271,
+    "full": 450
+   },
+   "bbox": {
+    "min": [
+     -0.136292,
+     0.008734,
+     0.04341
+    ],
+    "max": [
+     -0.068064,
+     0.023135,
+     0.087405
+    ]
+   },
+   "center": [
+    -0.102178,
+    0.015935,
+    0.065408
+   ]
+  },
+  {
+   "id": "lig.deep_transverse_metatarsal_r",
+   "source_objects": [
+    "Deep transverse metatarsal ligament.r"
+   ],
+   "triangles": {
+    "low": 120,
+    "medium": 152,
+    "full": 152
+   },
+   "vertices": {
+    "low": 68,
+    "medium": 84,
+    "full": 84
+   },
+   "bbox": {
+    "min": [
+     -0.13203,
+     0.009445,
+     0.056275
+    ],
+    "max": [
+     -0.077941,
+     0.016037,
+     0.085063
+    ]
+   },
+   "center": [
+    -0.104986,
+    0.012741,
+    0.070669
+   ]
+  },
+  {
+   "id": "lig.ip_capsules_foot_r",
+   "source_objects": [
+    "Articular capsules of proximal interphalangeal joints of foot.r",
+    "Articular capsules of distal interphalangeal joints of foot.r",
+    "Articular capsule of interphalangeal joint of great toe.r"
+   ],
+   "triangles": {
+    "low": 288,
+    "medium": 820,
+    "full": 3624
+   },
+   "vertices": {
+    "low": 162,
+    "medium": 428,
+    "full": 1830
+   },
+   "bbox": {
+    "min": [
+     -0.146583,
+     0.009025,
+     0.074584
+    ],
+    "max": [
+     -0.068712,
+     0.023402,
+     0.128763
+    ]
+   },
+   "center": [
+    -0.107648,
+    0.016214,
+    0.101673
+   ]
+  },
+  {
+   "id": "lig.ip_collateral_foot_r",
+   "source_objects": [
+    "Collateral interphalangeal ligaments of foot.r"
+   ],
+   "triangles": {
+    "low": 334,
+    "medium": 556,
+    "full": 2416
+   },
+   "vertices": {
+    "low": 203,
+    "medium": 314,
+    "full": 1244
+   },
+   "bbox": {
+    "min": [
+     -0.146768,
+     0.010312,
+     0.074228
+    ],
+    "max": [
+     -0.068749,
+     0.019572,
+     0.128658
+    ]
+   },
+   "center": [
+    -0.107759,
+    0.014942,
+    0.101443
+   ]
+  },
+  {
+   "id": "lig.ip_plantar_foot_r",
+   "source_objects": [
+    "Plantar interphalangeal ligaments.r"
+   ],
+   "triangles": {
+    "low": 182,
+    "medium": 434,
+    "full": 1616
+   },
+   "vertices": {
+    "low": 109,
+    "medium": 235,
+    "full": 826
+   },
+   "bbox": {
+    "min": [
+     -0.143982,
+     0.008682,
+     0.073945
+    ],
+    "max": [
+     -0.070979,
+     0.016682,
+     0.128349
+    ]
+   },
+   "center": [
+    -0.10748,
+    0.012682,
+    0.101147
    ]
   }
  ]
