@@ -28,7 +28,10 @@ export function fold( s ) {
 //   { kind: 'part', id (the model's id), num, short, find }
 // groupCards: model part id -> the card of the nearest group above it that has one.
 // (That a card or a tip exists is checked by the content check tool, not here.)
-export function checkTree( data, manifest ) {
+// joined: the tree is the join of the member regions' trees (js/joined.js): a part two members share (the
+// sacrum of the spine and of the pelvis) is listed again by the second one, and a group of it may come back with
+// the same id; the repeat is left out (the part stays where it was listed first), not taken as a broken file.
+export function checkTree( data, manifest, joined = false ) {
   try {
     if ( ! data || typeof data !== 'object' || data.version !== 2 ) return null;
     const section = data.section && typeof data.section.id === 'string' && data.section.id ? data.section.id : null;
@@ -42,12 +45,22 @@ export function checkTree( data, manifest ) {
       if ( ! Array.isArray( n.find ) || ! n.find.every( str ) ) throw new Error( 'find' );
       return n.find.slice();
     };
+    // (2026-12-18: a part named without its side where the model has both sides as parts of their own, the
+    // ligaments, the head and neck muscles, the nerves: both sides, right then left; before, only the right one
+    // was taken, the left ones were left over and the whole tree fell back to one flat group per class)
+    const sides = ( list ) => list.flatMap( ( c ) => {
+      const n = typeof c === 'string' ? { part: c } : c;
+      if ( ! n || typeof n !== 'object' || ! str( n.part ) || known.has( n.part ) ) return [ c ];
+      const r = n.part + '_r', l = n.part + '_l';
+      return known.has( r ) && known.has( l ) ? [ { ...n, part: r }, { ...n, part: l } ] : [ c ];
+    } );
     const opt = ( x ) => { if ( x !== undefined && ! str( x ) ) throw new Error( 'text' ); return x || null; };
     const node = ( n, where, depth, card ) => {
       if ( typeof n === 'string' ) n = { part: n };
       if ( ! n || typeof n !== 'object' ) throw new Error( 'node' );
       if ( n.part !== undefined ) {
         const id = str( n.part ) ? modelPartId( n.part, known ) : null;
+        if ( joined && id && seen.has( id ) && ( where === 'layer' || where === 'group' ) ) return null;
         if ( ! id || seen.has( id ) || ( where !== 'layer' && where !== 'group' ) ) throw new Error( 'part' );
         if ( n.short !== undefined && ! ( str( n.short?.vi ) && str( n.short?.en ) ) ) throw new Error( 'short' );
         seen.add( id );
@@ -57,14 +70,16 @@ export function checkTree( data, manifest ) {
       if ( ! Array.isArray( n.children ) || ! n.children.length ) throw new Error( 'empty' );
       if ( n.kind === 'layer' ) {
         if ( where !== 'region' || ! LAYER_ORDER.includes( n.layer ) ) throw new Error( 'layer' );
-        return { kind: 'layer', layer: n.layer, children: n.children.map( ( c ) => node( c, 'layer', 0, card ) ) };
+        return { kind: 'layer', layer: n.layer, children: sides( n.children ).map( ( c ) => node( c, 'layer', 0, card ) ).filter( Boolean ) };
       }
       if ( n.kind !== 'region' && n.kind !== 'group' ) throw new Error( 'kind' );
       if ( ( n.kind === 'region' ) !== ( where === 'top' ) ) throw new Error( 'place' );
       if ( n.kind === 'group' && depth >= 2 ) throw new Error( 'depth' );
-      if ( ! str( n.id ) || ! /^[\w-]+$/.test( n.id ) || ids.has( n.id ) || ! named( n ) ) throw new Error( 'id' );
-      ids.add( n.id );
-      const out = { kind: n.kind, id: n.id, names: { vi: n.label.vi, en: n.label.en }, card: opt( n.card ), tip: opt( n.tip ), num: opt( n.num ), find: words( n ) };
+      let nid = n.id;
+      if ( joined && n.kind === 'group' && str( nid ) && ids.has( nid ) ) { let k = 2; while ( ids.has( nid + '-' + k ) ) k ++; nid = nid + '-' + k; }
+      if ( ! str( nid ) || ! /^[\w-]+$/.test( nid ) || ids.has( nid ) || ! named( n ) ) throw new Error( 'id' );
+      ids.add( nid );
+      const out = { kind: n.kind, id: nid, names: { vi: n.label.vi, en: n.label.en }, card: opt( n.card ), tip: opt( n.tip ), num: opt( n.num ), find: words( n ) };
       // more cards of the region or group that are about no single part (the teeth's numbering and occlusion
       // cards): one more link each in its intro
       if ( n.extra_cards !== undefined ) {
@@ -72,7 +87,9 @@ export function checkTree( data, manifest ) {
         out.extra = n.extra_cards.slice();
       }
       const below = n.kind === 'group' && out.card ? out.card : card;
-      out.children = n.children.map( ( c ) => node( c, n.kind, n.kind === 'group' ? depth + 1 : 0, below ) );
+      out.children = sides( n.children ).map( ( c ) => node( c, n.kind, n.kind === 'group' ? depth + 1 : 0, below ) ).filter( Boolean );
+      // (joined: a group left with nothing but repeats is left out too)
+      if ( joined && n.kind === 'group' && ! out.children.length ) return null;
       if ( n.kind === 'region' ) {
         const layers = out.children.map( ( c ) => c.layer );
         if ( out.children.some( ( c ) => c.kind !== 'layer' ) || new Set( layers ).size !== layers.length
@@ -148,6 +165,7 @@ export class PartsTree {
   // Builds every row (all at once). `open`: the remembered open rows (unknown ids are left out
   // one by one).
   build( tree, open ) {
+    this._ids = null; // (the pairs: worked out again)
     const keepOpen = open || [ ...this.userOpen ];
     this.data = tree;
     this.groups.clear();
@@ -295,6 +313,13 @@ export class PartsTree {
       this.o.onEye( [ p.id ], this._shown( this.o.viewer(), p.id ) );
     } );
     return row;
+  }
+
+  // the part of the other side, when the model has one
+  _pairOf( id ) {
+    if ( ! this._ids ) this._ids = new Set( this.manifest.parts.map( ( q ) => q.id ) );
+    const m = /_(r|l)$/.exec( id );
+    return m ? this._ids.has( id.slice( 0, -1 ) + ( m[ 1 ] === 'r' ? 'l' : 'r' ) ) : false;
   }
 
   // A feature may supply child rows of a part (its landmarks). The provider receives
@@ -450,7 +475,11 @@ export class PartsTree {
     for ( const r of this.rows.values() ) {
       const id = r.part.id;
       const p = r.part, shown = this._shown( v, id );
-      const label = r.short ? nameOf( r.short ) : nameOf( p );
+      let label = r.short ? nameOf( r.short ) : nameOf( p );
+      // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
+      // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)
+      if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( label ) )
+        label += lang === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       if ( nm.textContent !== label ) nm.textContent = label;
       const subText = '';   // one language only: no second name

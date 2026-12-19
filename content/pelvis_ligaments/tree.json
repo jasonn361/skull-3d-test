@@ -22,7 +22,7 @@
      "children": [
       {
        "kind": "group",
-       "id": "lgg.sacroiliac",
+       "id": "lgg_sacroiliac",
        "label": {
         "vi": "Khớp cùng chậu",
         "en": "Sacroiliac joint"
@@ -33,13 +33,14 @@
         "lig.posterior_sacroiliac",
         "lig.sacrotuberous",
         "lig.sacrospinous"
-       ]
+       ],
+       "card": "lgg.sacroiliac"
       },
       "lig.iliolumbar",
       "lig.obturator_membrane",
       {
        "kind": "group",
-       "id": "lgg.pubic_symphysis",
+       "id": "lgg_pubic_symphysis",
        "label": {
         "vi": "Khớp mu",
         "en": "Pubic symphysis"
@@ -48,11 +49,12 @@
         "lig.interpubic_disc",
         "lig.superior_pubic",
         "lig.inferior_pubic"
-       ]
+       ],
+       "card": "lgg.pubic_symphysis"
       },
       {
        "kind": "group",
-       "id": "lgg.sacrococcygeal",
+       "id": "lgg_sacrococcygeal",
        "label": {
         "vi": "Khớp cùng–cụt",
         "en": "Sacrococcygeal joint"
@@ -60,7 +62,8 @@
        "children": [
         "lig.sacrococcygeal",
         "lig.intercornual"
-       ]
+       ],
+       "card": "lgg.sacrococcygeal"
       }
      ]
     }

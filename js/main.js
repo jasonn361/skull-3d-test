@@ -1265,7 +1265,7 @@ function loadTreeFile() {
 // Builds the tree from the file's data, or (data missing or wrong) one flat group per class. The
 // search text, the open groups and the selection carry over.
 function buildTree( data ) {
-  let checked = data ? checkTree( data, manifest ) : null;
+  let checked = data ? checkTree( data, manifest, !! section.members ) : null;
   if ( data && ! checked ) console.warn( 'parts tree: the file does not match the manifest; one flat group per class is shown' );
   if ( ! checked ) checked = fallbackTree( manifest, section );
   if ( sectionCard ) {
