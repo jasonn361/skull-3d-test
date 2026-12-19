@@ -76,7 +76,7 @@ export const CHECKS = [
         v.on( 'frame', off );
         for ( let i = 0; i < 8; i ++ ) { v.controls._rotateLeft( 0.05 ); v.controls.update(); v.requestRender( true ); await wait( 60 ); }
         for ( let i = 0; i < 40 && v.moving; i ++ ) await wait( 250 ); // (the sharp frame at rest)
-        await wait( 300 );
+        for ( let i = 0; i < 40 && v.renderer.getPixelRatio() !== v.highRatio; i ++ ) await wait( 250 ); // (a slow software frame)
         v.listeners.frame = v.listeners.frame.filter( ( f ) => f !== off );
         const out = { ratios: [ ...seen ], high: v.highRatio, scale: v.moveScale, rest: v.renderer.getPixelRatio() };
         delete window.devicePixelRatio; v.renderer.setPixelRatio( v.highRatio ); v.requestRender();
