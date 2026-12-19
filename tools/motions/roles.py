@@ -16,6 +16,13 @@ PT, SUP, INF, PV, SCA, SO, PH, LX = ('tma-posterior-triangle', 'tma-suprahyoid',
 ARM_A = 'tma-upper-arm'
 ARM_P = 'tma-upper-arm'
 GEM = 'tma-gemelli'
+BS, BI, BX, TC, DI, AW, PW, PF2, PE, IC = ('tma-back-superficial', 'tma-back-intermediate', 'tma-back-intrinsic', 'tma-thoracic-cage-muscles',
+                                          'tma-diaphragm', 'tma-abdominal-wall', 'tma-posterior-abdominal-wall', 'tma-pelvic-floor',
+                                          'tma-perineum-area', 'tma-inguinal-canal')
+# TeachMeAnatomy pages not yet in content/sources.json
+TMA_EXTRA = {'tma-upper-arm': 'https://teachmeanatomy.info/upper-limb/muscles/upper-arm/',
+             'tma-perineum-area': 'https://teachmeanatomy.info/pelvis/areas/perineum/',
+             'tma-inguinal-canal': 'https://teachmeanatomy.info/abdomen/areas/inguinal-canal/'}
 
 ROLES = {
     # ---------------------------------------------------------------- lower limb
@@ -204,4 +211,49 @@ ROLES = {
     'thyro_arytenoid': (LX, 'Slackens the vocal cords, lowering the voice.', 'Làm chùng dây thanh, hạ thấp giọng.', [('relax', 'slacken', 'shorten'), ('vocal',)]),
     'oblique_arytenoid': (LX, 'Brings the arytenoid cartilages together, closing the entrance of the larynx when swallowing.', 'Kéo hai sụn phễu lại gần nhau, đóng lối vào thanh quản khi nuốt.', [('arytenoid',), ('adduct', 'close')]),
     'transverse_arytenoid': (LX, 'Brings the arytenoid cartilages together, closing the back of the gap between the vocal cords.', 'Kéo hai sụn phễu lại gần nhau, đóng phần sau khe thanh môn.', [('arytenoid',), ('adduct', 'close')]),
+    # ---------------------------------------------------------------- trunk
+    'trapezius': (BS, 'Lifts and braces the shoulders and turns the scapula so the arm can be raised above the head; its upper part also tips the head back.',
+                  'Nâng và giữ vững vai, xoay xương vai để giơ tay quá đầu; phần trên còn ngửa đầu ra sau.', [('scapula',), ('elevat',), ('rotat',)]),
+    'latissimus_dorsi': (BS, 'Pulls the arm down and back and turns it in: used for climbing, swimming and pulling oneself up.',
+                         'Kéo cánh tay xuống dưới, ra sau và xoay vào trong: dùng khi leo trèo, bơi và đu người lên.', [('extend', 'extension'), ('adduct',), ('medial',)]),
+    'levator_scapulae': (BS, 'Lifts the scapula, as when shrugging.', 'Nâng xương vai, như khi nhún vai.', [('elevat',), ('scapula',)]),
+    'rhomboid_major': (BS, 'Pulls the scapulae back towards the spine and holds them against the chest wall.', 'Kéo xương vai về phía cột sống và giữ xương vai áp vào thành ngực.', [('retract',), ('scapula',)]),
+    'rhomboid_minor': (BS, 'Pulls the scapulae back towards the spine and holds them against the chest wall.', 'Kéo xương vai về phía cột sống và giữ xương vai áp vào thành ngực.', [('retract',), ('scapula',)]),
+    'serratus_posterior_superior': (BI, 'Raises the upper ribs (thought to help breathing in).', 'Nâng các xương sườn trên (được cho là góp phần hít vào).', [('elevat',), ('rib',)]),
+    'serratus_posterior_inferior': (BI, 'Pulls the lower ribs down (thought to help breathing out).', 'Kéo các xương sườn dưới xuống (được cho là góp phần thở ra).', [('depress',), ('rib',)]),
+    'splenius_capitis': (BX, 'Tips the head back and turns it to the same side.', 'Ngửa đầu ra sau và xoay đầu về cùng bên.', [('extend', 'extension'), ('rotat',)]),
+    'splenius_cervicis': (BX, 'Bends the neck back and turns it to the same side.', 'Ngửa cổ ra sau và xoay cổ về cùng bên.', [('extend', 'extension'), ('rotat',)]),
+    'iliocostalis': (BX, 'Part of the erector spinae: holds the back upright and straightens it after bending forward.', 'Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng sau khi cúi.', [('erector spinae',), ('extend', 'extension')]),
+    'longissimus': (BX, 'Part of the erector spinae: holds the back upright and straightens it after bending forward.', 'Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng sau khi cúi.', [('erector spinae',), ('extend', 'extension')]),
+    'spinalis': (BX, 'Part of the erector spinae: holds the back upright and straightens it.', 'Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng.', [('erector spinae',), ('extend', 'extension')]),
+    'semispinalis': (BX, 'Straightens the back and neck and tips the head back.', 'Duỗi lưng, cổ và ngửa đầu ra sau.', [('extend', 'extension'), ('head',)]),
+    'multifidus': (BX, 'Steadies each vertebra on the next, keeping the spine stable during movement.', 'Giữ vững từng đốt sống trên đốt dưới, giúp cột sống ổn định khi vận động.', [('stabil',), ('vertebra',)]),
+    'rotatores': (BX, 'Steady the vertebrae and help turn the spine.', 'Giữ vững các đốt sống và góp phần xoay cột sống.', [('stabil',), ('rotat',)]),
+    'interspinales': (BX, 'Help straighten the spine and steady it.', 'Góp phần duỗi và giữ vững cột sống.', [('extend', 'extension'), ('spinous',)]),
+    'intertransversarii': (BX, 'Help bend the spine to the side and steady it.', 'Góp phần nghiêng cột sống sang bên và giữ vững cột sống.', [('lateral',), ('transverse process',)]),
+    'levatores_costarum': (BX, 'Raise the ribs.', 'Nâng các xương sườn.', [('elevat',), ('rib',)]),
+    'external_intercostals': (TC, 'Raise the ribs to breathe in.', 'Nâng các xương sườn khi hít vào.', [('elevat',), ('inspiration', 'inhal')]),
+    'internal_intercostals': (TC, 'Pull the ribs down to breathe out forcefully.', 'Kéo các xương sườn xuống khi thở ra gắng sức.', [('depress',), ('expiration', 'exhal')]),
+    'innermost_intercostals': (TC, 'Work with the internal intercostals in breathing out.', 'Phối hợp với các cơ gian sườn trong khi thở ra.', [('innermost',), ('internal intercostal',)]),
+    'subcostales': (TC, 'Help pull the ribs down.', 'Góp phần kéo các xương sườn xuống.', [('subcostal',), ('depress',)]),
+    'transversus_thoracis': (TC, 'Pulls the ribs down in breathing out.', 'Kéo các xương sườn xuống khi thở ra.', [('depress',), ('rib',)]),
+    'diaphragm': (DI, 'The main muscle of breathing: as it contracts it flattens, the chest gets bigger and air flows in.', 'Cơ hô hấp chính: khi co, cơ phẳng xuống, lồng ngực rộng ra và không khí đi vào phổi.', [('inspiration', 'breath'), ('contract',)]),
+    'external_oblique': (AW, 'Bends and turns the trunk and presses on the abdomen (coughing, breathing out hard, pushing).', 'Gấp và xoay thân, ép ổ bụng (khi ho, thở ra mạnh, rặn).', [('rotat',), ('abdominal',)]),
+    'internal_oblique': (AW, 'Bends and turns the trunk and presses on the abdomen.', 'Gấp và xoay thân, ép ổ bụng.', [('rotat',), ('abdominal',)]),
+    'transversus_abdominis': (AW, 'Squeezes the abdomen like a belt and steadies the trunk.', 'Ép ổ bụng như một chiếc đai và giữ vững thân.', [('compress',), ('abdom',)]),
+    'rectus_abdominis': (AW, 'Bends the trunk forward, as when sitting up from lying.', 'Gấp thân ra trước, như khi ngồi dậy từ tư thế nằm.', [('flex',), ('trunk', 'vertebral column', 'torso')]),
+    'pyramidalis': (AW, 'Tightens the linea alba.', 'Làm căng đường trắng.', [('linea alba',), ('pyramidalis',)]),
+    'quadratus_lumborum': (PW, 'Bends the trunk to the side and holds the twelfth rib down during breathing.', 'Nghiêng thân sang bên và giữ xương sườn XII khi thở.', [('lateral',), ('rib',)]),
+    'rectus_sheath': (AW, 'Encloses rectus abdominis and holds it in place.', 'Bao bọc cơ thẳng bụng và giữ cơ ở đúng chỗ.', [('rectus sheath',), ('rectus abdominis',)]),
+    'linea_alba': (AW, 'The midline seam where the abdominal muscles meet.', 'Đường nối ở giữa nơi các cơ bụng gặp nhau.', [('linea alba',), ('midline',)]),
+    'inguinal_ligament': (IC, 'Forms the floor of the inguinal canal and the boundary between the abdomen and the thigh.', 'Tạo nên sàn ống bẹn và ranh giới giữa bụng và đùi.', [('inguinal ligament',), ('floor',)]),
+    'cremaster': (IC, 'Raises the testis (the cremasteric reflex).', 'Kéo tinh hoàn lên (phản xạ da bìu).', [('cremaster',), ('testis', 'testes', 'testicle')]),
+    'levator_ani': (PF2, 'Holds up the pelvic organs and helps keep control of the bowel and bladder.', 'Nâng đỡ các tạng chậu và góp phần kiểm soát đại tiện, tiểu tiện.', [('support',), ('continence',)]),
+    'coccygeus': (PF2, 'Supports the pelvic organs and pulls the coccyx forward.', 'Nâng đỡ các tạng chậu và kéo xương cụt ra trước.', [('coccy',), ('support',)]),
+    'external_anal_sphincter': (PE, 'Keeps the anus closed until one chooses to empty the bowel.', 'Giữ hậu môn khép cho đến khi chủ động đại tiện.', [('anal sphincter',), ('anus', 'anal canal')]),
+    'external_urethral_sphincter': (PE, 'Keeps the urethra closed until one chooses to pass urine.', 'Giữ niệu đạo khép cho đến khi chủ động tiểu tiện.', [('urethra',), ('sphincter',)]),
+    'bulbospongiosus': (PE, 'Empties the last drops of urine and semen from the urethra.', 'Tống những giọt nước tiểu và tinh dịch cuối cùng ra khỏi niệu đạo.', [('urethra',), ('bulbospongiosus',)]),
+    'ischiocavernosus': (PE, 'Helps keep the penis erect.', 'Góp phần duy trì sự cương dương vật.', [('erect',), ('ischiocavernosus',)]),
+    'superficial_transverse_perineal': (PE, 'Steadies the perineal body, the central point of the perineum.', 'Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.', [('perineal body',), ('transverse perine',)]),
+    'deep_transverse_perineal': (PE, 'Steadies the perineal body, the central point of the perineum.', 'Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.', [('perineal body',), ('transverse perine',)]),
 }

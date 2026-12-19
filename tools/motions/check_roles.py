@@ -4,7 +4,7 @@ missing pages are downloaded: Wikipedia article "<English name> muscle" and the 
 A role passes when every keyword group has a word found in both pages (case-insensitive). Failing roles are not shown."""
 import json, os, re, sys, html, time, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
-from roles import ROLES
+from roles import ROLES, TMA_EXTRA
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 CACHE = sys.argv[1]
 SRC = json.load(open(os.path.join(ROOT, 'content/sources.json')))
@@ -55,7 +55,9 @@ WPLIST = 'https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_bo
 OS = {'lower_limb_muscles': ('m46482', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs'),
       'upper_limb_muscles': ('m46495', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs'),
       'head_muscles': ('m46484', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back'),
-      'neck_muscles': ('m46484', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back')}
+      'neck_muscles': ('m46484', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back'),
+      'trunk_muscles': ('m46485', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax'),
+      'trunk_back': ('m46484', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back')}
 
 
 def layer_of(b):
@@ -76,16 +78,17 @@ def others(b):
     out = []
     if list_row(b): out.append((WPLIST, list_row(b)))
     L = layer_of(b)
-    if L and os.path.exists(f'{CACHE}/alt/os_{OS[L][0]}.txt'): out.append((OS[L][1], open(f'{CACHE}/alt/os_{OS[L][0]}.txt').read().lower()))
+    for k in ([L] + (['trunk_back'] if L == 'trunk_muscles' else [])) if L else []:
+        if os.path.exists(f'{CACHE}/alt/os_{OS[k][0]}.txt'): out.append((OS[k][1], open(f'{CACHE}/alt/os_{OS[k][0]}.txt').read().lower()))
     return out
 
 
 out = {}
 bad = []
 for b, (tma, en, vi, kws) in ROLES.items():
-    (wurl, w), turl = wp_text(b), SRC.get(tma, {}).get('url') or 'https://teachmeanatomy.info/upper-limb/muscles/upper-arm/'
+    (wurl, w), turl = wp_text(b), SRC.get(tma, {}).get('url') or TMA_EXTRA[tma]
     t = text_of(turl, f'{CACHE}/tma/{tma}.txt')
-    name_ok = bool(wurl) and en_name(b).split(' ')[0].lower()[:5] in w[:400].replace('bucc', 'buc')
+    name_ok = bool(wurl) and any(x[:5] in w[:400].replace('bucc', 'buc') for x in en_name(b).lower().split() if len(x) >= 5 and x != 'muscle')  # (the article's title: a redirect may name the group)
     has = lambda txt, g: any(k.lower() in txt for k in g)
     # the sources by publisher: a claim must be in two of them (Wikipedia's article and its list are one publisher)
     groups = {'teachmeanatomy': [(turl, t)], 'wikipedia': ([(wurl, w)] if name_ok else []) + [o for o in others(b) if 'wikipedia' in o[0]],
@@ -93,7 +96,7 @@ for b, (tma, en, vi, kws) in ROLES.items():
     found = []
     for g, lst in groups.items():
         for url, txt in lst:
-            if all(has(txt, k) for k in kws): found.append(url); break
+            if all(has(txt, k) for k in kws) and url not in found: found.append(url); break
     if len(found) < 2:
         bad.append((b, 'agrees in', found))
         continue

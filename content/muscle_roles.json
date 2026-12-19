@@ -91,7 +91,7 @@
    "vi": "Một trong các cơ nhỏ ở sâu giữ vững chỏm xương đùi trong ổ cối.",
    "sources": [
     "https://teachmeanatomy.info/encyclopaedia/g/gemelli/",
-    "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
+    "https://en.wikipedia.org/wiki/Superior_gemellus_muscle"
    ],
    "keywords": [
     [
@@ -107,7 +107,7 @@
    "vi": "Một trong các cơ nhỏ ở sâu giữ vững chỏm xương đùi trong ổ cối.",
    "sources": [
     "https://teachmeanatomy.info/encyclopaedia/g/gemelli/",
-    "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+    "https://en.wikipedia.org/wiki/Inferior_gemellus_muscle"
    ],
    "keywords": [
     [
@@ -2593,7 +2593,7 @@
    "vi": "Kéo hai sụn phễu lại gần nhau, đóng phần sau khe thanh môn.",
    "sources": [
     "https://teachmeanatomy.info/neck/viscera/larynx/muscles/",
-    "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
+    "https://en.wikipedia.org/wiki/Transverse_arytenoid_muscle"
    ],
    "keywords": [
     [
@@ -2602,6 +2602,700 @@
     [
      "adduct",
      "close"
+    ]
+   ]
+  },
+  "trapezius": {
+   "en": "Lifts and braces the shoulders and turns the scapula so the arm can be raised above the head; its upper part also tips the head back.",
+   "vi": "Nâng và giữ vững vai, xoay xương vai để giơ tay quá đầu; phần trên còn ngửa đầu ra sau.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/superficial/",
+    "https://en.wikipedia.org/wiki/Trapezius_muscle"
+   ],
+   "keywords": [
+    [
+     "scapula"
+    ],
+    [
+     "elevat"
+    ],
+    [
+     "rotat"
+    ]
+   ]
+  },
+  "latissimus_dorsi": {
+   "en": "Pulls the arm down and back and turns it in: used for climbing, swimming and pulling oneself up.",
+   "vi": "Kéo cánh tay xuống dưới, ra sau và xoay vào trong: dùng khi leo trèo, bơi và đu người lên.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/superficial/",
+    "https://en.wikipedia.org/wiki/Latissimus_dorsi_muscle"
+   ],
+   "keywords": [
+    [
+     "extend",
+     "extension"
+    ],
+    [
+     "adduct"
+    ],
+    [
+     "medial"
+    ]
+   ]
+  },
+  "levator_scapulae": {
+   "en": "Lifts the scapula, as when shrugging.",
+   "vi": "Nâng xương vai, như khi nhún vai.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/superficial/",
+    "https://en.wikipedia.org/wiki/Levator_scapulae_muscle"
+   ],
+   "keywords": [
+    [
+     "elevat"
+    ],
+    [
+     "scapula"
+    ]
+   ]
+  },
+  "rhomboid_major": {
+   "en": "Pulls the scapulae back towards the spine and holds them against the chest wall.",
+   "vi": "Kéo xương vai về phía cột sống và giữ xương vai áp vào thành ngực.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/superficial/",
+    "https://en.wikipedia.org/wiki/Rhomboid_major_muscle"
+   ],
+   "keywords": [
+    [
+     "retract"
+    ],
+    [
+     "scapula"
+    ]
+   ]
+  },
+  "rhomboid_minor": {
+   "en": "Pulls the scapulae back towards the spine and holds them against the chest wall.",
+   "vi": "Kéo xương vai về phía cột sống và giữ xương vai áp vào thành ngực.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/superficial/",
+    "https://en.wikipedia.org/wiki/Rhomboid_minor_muscle"
+   ],
+   "keywords": [
+    [
+     "retract"
+    ],
+    [
+     "scapula"
+    ]
+   ]
+  },
+  "serratus_posterior_superior": {
+   "en": "Raises the upper ribs (thought to help breathing in).",
+   "vi": "Nâng các xương sườn trên (được cho là góp phần hít vào).",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intermediate/",
+    "https://en.wikipedia.org/wiki/Serratus_posterior_superior_muscle"
+   ],
+   "keywords": [
+    [
+     "elevat"
+    ],
+    [
+     "rib"
+    ]
+   ]
+  },
+  "serratus_posterior_inferior": {
+   "en": "Pulls the lower ribs down (thought to help breathing out).",
+   "vi": "Kéo các xương sườn dưới xuống (được cho là góp phần thở ra).",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intermediate/",
+    "https://en.wikipedia.org/wiki/Serratus_posterior_inferior_muscle"
+   ],
+   "keywords": [
+    [
+     "depress"
+    ],
+    [
+     "rib"
+    ]
+   ]
+  },
+  "splenius_capitis": {
+   "en": "Tips the head back and turns it to the same side.",
+   "vi": "Ngửa đầu ra sau và xoay đầu về cùng bên.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Splenius_capitis_muscle"
+   ],
+   "keywords": [
+    [
+     "extend",
+     "extension"
+    ],
+    [
+     "rotat"
+    ]
+   ]
+  },
+  "splenius_cervicis": {
+   "en": "Bends the neck back and turns it to the same side.",
+   "vi": "Ngửa cổ ra sau và xoay cổ về cùng bên.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Splenius_cervicis_muscle"
+   ],
+   "keywords": [
+    [
+     "extend",
+     "extension"
+    ],
+    [
+     "rotat"
+    ]
+   ]
+  },
+  "iliocostalis": {
+   "en": "Part of the erector spinae: holds the back upright and straightens it after bending forward.",
+   "vi": "Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng sau khi cúi.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Iliocostalis_muscle"
+   ],
+   "keywords": [
+    [
+     "erector spinae"
+    ],
+    [
+     "extend",
+     "extension"
+    ]
+   ]
+  },
+  "longissimus": {
+   "en": "Part of the erector spinae: holds the back upright and straightens it after bending forward.",
+   "vi": "Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng sau khi cúi.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Longissimus_muscle"
+   ],
+   "keywords": [
+    [
+     "erector spinae"
+    ],
+    [
+     "extend",
+     "extension"
+    ]
+   ]
+  },
+  "spinalis": {
+   "en": "Part of the erector spinae: holds the back upright and straightens it.",
+   "vi": "Một phần khối cơ dựng sống: giữ lưng thẳng và duỗi lưng.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Spinalis_muscle"
+   ],
+   "keywords": [
+    [
+     "erector spinae"
+    ],
+    [
+     "extend",
+     "extension"
+    ]
+   ]
+  },
+  "semispinalis": {
+   "en": "Straightens the back and neck and tips the head back.",
+   "vi": "Duỗi lưng, cổ và ngửa đầu ra sau.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
+   ],
+   "keywords": [
+    [
+     "extend",
+     "extension"
+    ],
+    [
+     "head"
+    ]
+   ]
+  },
+  "multifidus": {
+   "en": "Steadies each vertebra on the next, keeping the spine stable during movement.",
+   "vi": "Giữ vững từng đốt sống trên đốt dưới, giúp cột sống ổn định khi vận động.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Multifidus_muscle"
+   ],
+   "keywords": [
+    [
+     "stabil"
+    ],
+    [
+     "vertebra"
+    ]
+   ]
+  },
+  "rotatores": {
+   "en": "Steady the vertebrae and help turn the spine.",
+   "vi": "Giữ vững các đốt sống và góp phần xoay cột sống.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
+   ],
+   "keywords": [
+    [
+     "stabil"
+    ],
+    [
+     "rotat"
+    ]
+   ]
+  },
+  "interspinales": {
+   "en": "Help straighten the spine and steady it.",
+   "vi": "Góp phần duỗi và giữ vững cột sống.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
+   ],
+   "keywords": [
+    [
+     "extend",
+     "extension"
+    ],
+    [
+     "spinous"
+    ]
+   ]
+  },
+  "intertransversarii": {
+   "en": "Help bend the spine to the side and steady it.",
+   "vi": "Góp phần nghiêng cột sống sang bên và giữ vững cột sống.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Intertransversarii_muscle"
+   ],
+   "keywords": [
+    [
+     "lateral"
+    ],
+    [
+     "transverse process"
+    ]
+   ]
+  },
+  "levatores_costarum": {
+   "en": "Raise the ribs.",
+   "vi": "Nâng các xương sườn.",
+   "sources": [
+    "https://teachmeanatomy.info/back/muscles/intrinsic/",
+    "https://en.wikipedia.org/wiki/Levatores_costarum_muscle"
+   ],
+   "keywords": [
+    [
+     "elevat"
+    ],
+    [
+     "rib"
+    ]
+   ]
+  },
+  "external_intercostals": {
+   "en": "Raise the ribs to breathe in.",
+   "vi": "Nâng các xương sườn khi hít vào.",
+   "sources": [
+    "https://teachmeanatomy.info/thorax/muscles/thoracic-cage/",
+    "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
+   ],
+   "keywords": [
+    [
+     "elevat"
+    ],
+    [
+     "inspiration",
+     "inhal"
+    ]
+   ]
+  },
+  "internal_intercostals": {
+   "en": "Pull the ribs down to breathe out forcefully.",
+   "vi": "Kéo các xương sườn xuống khi thở ra gắng sức.",
+   "sources": [
+    "https://teachmeanatomy.info/thorax/muscles/thoracic-cage/",
+    "https://en.wikipedia.org/wiki/Internal_intercostal_muscles"
+   ],
+   "keywords": [
+    [
+     "depress"
+    ],
+    [
+     "expiration",
+     "exhal"
+    ]
+   ]
+  },
+  "innermost_intercostals": {
+   "en": "Work with the internal intercostals in breathing out.",
+   "vi": "Phối hợp với các cơ gian sườn trong khi thở ra.",
+   "sources": [
+    "https://teachmeanatomy.info/thorax/muscles/thoracic-cage/",
+    "https://en.wikipedia.org/wiki/Innermost_intercostal_muscles"
+   ],
+   "keywords": [
+    [
+     "innermost"
+    ],
+    [
+     "internal intercostal"
+    ]
+   ]
+  },
+  "subcostales": {
+   "en": "Help pull the ribs down.",
+   "vi": "Góp phần kéo các xương sườn xuống.",
+   "sources": [
+    "https://teachmeanatomy.info/thorax/muscles/thoracic-cage/",
+    "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
+   ],
+   "keywords": [
+    [
+     "subcostal"
+    ],
+    [
+     "depress"
+    ]
+   ]
+  },
+  "transversus_thoracis": {
+   "en": "Pulls the ribs down in breathing out.",
+   "vi": "Kéo các xương sườn xuống khi thở ra.",
+   "sources": [
+    "https://teachmeanatomy.info/thorax/muscles/thoracic-cage/",
+    "https://en.wikipedia.org/wiki/Transversus_thoracis_muscle"
+   ],
+   "keywords": [
+    [
+     "depress"
+    ],
+    [
+     "rib"
+    ]
+   ]
+  },
+  "diaphragm": {
+   "en": "The main muscle of breathing: as it contracts it flattens, the chest gets bigger and air flows in.",
+   "vi": "Cơ hô hấp chính: khi co, cơ phẳng xuống, lồng ngực rộng ra và không khí đi vào phổi.",
+   "sources": [
+    "https://teachmeanatomy.info/thorax/muscles/diaphragm/",
+    "https://en.wikipedia.org/wiki/Diaphragm_muscle"
+   ],
+   "keywords": [
+    [
+     "inspiration",
+     "breath"
+    ],
+    [
+     "contract"
+    ]
+   ]
+  },
+  "external_oblique": {
+   "en": "Bends and turns the trunk and presses on the abdomen (coughing, breathing out hard, pushing).",
+   "vi": "Gấp và xoay thân, ép ổ bụng (khi ho, thở ra mạnh, rặn).",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
+    "https://en.wikipedia.org/wiki/External_oblique_muscle"
+   ],
+   "keywords": [
+    [
+     "rotat"
+    ],
+    [
+     "abdominal"
+    ]
+   ]
+  },
+  "internal_oblique": {
+   "en": "Bends and turns the trunk and presses on the abdomen.",
+   "vi": "Gấp và xoay thân, ép ổ bụng.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
+    "https://en.wikipedia.org/wiki/Internal_oblique_muscle"
+   ],
+   "keywords": [
+    [
+     "rotat"
+    ],
+    [
+     "abdominal"
+    ]
+   ]
+  },
+  "transversus_abdominis": {
+   "en": "Squeezes the abdomen like a belt and steadies the trunk.",
+   "vi": "Ép ổ bụng như một chiếc đai và giữ vững thân.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
+    "https://en.wikipedia.org/wiki/Transversus_abdominis_muscle"
+   ],
+   "keywords": [
+    [
+     "compress"
+    ],
+    [
+     "abdom"
+    ]
+   ]
+  },
+  "rectus_abdominis": {
+   "en": "Bends the trunk forward, as when sitting up from lying.",
+   "vi": "Gấp thân ra trước, như khi ngồi dậy từ tư thế nằm.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
+    "https://en.wikipedia.org/wiki/Rectus_abdominis_muscle"
+   ],
+   "keywords": [
+    [
+     "flex"
+    ],
+    [
+     "trunk",
+     "vertebral column",
+     "torso"
+    ]
+   ]
+  },
+  "pyramidalis": {
+   "en": "Tightens the linea alba.",
+   "vi": "Làm căng đường trắng.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
+    "https://en.wikipedia.org/wiki/Pyramidalis_muscle"
+   ],
+   "keywords": [
+    [
+     "linea alba"
+    ],
+    [
+     "pyramidalis"
+    ]
+   ]
+  },
+  "quadratus_lumborum": {
+   "en": "Bends the trunk to the side and holds the twelfth rib down during breathing.",
+   "vi": "Nghiêng thân sang bên và giữ xương sườn XII khi thở.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/posterior-wall/",
+    "https://en.wikipedia.org/wiki/Quadratus_lumborum_muscle"
+   ],
+   "keywords": [
+    [
+     "lateral"
+    ],
+    [
+     "rib"
+    ]
+   ]
+  },
+  "rectus_sheath": {
+   "en": "Encloses rectus abdominis and holds it in place.",
+   "vi": "Bao bọc cơ thẳng bụng và giữ cơ ở đúng chỗ.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
+    "https://en.wikipedia.org/wiki/Rectus_sheath"
+   ],
+   "keywords": [
+    [
+     "rectus sheath"
+    ],
+    [
+     "rectus abdominis"
+    ]
+   ]
+  },
+  "linea_alba": {
+   "en": "The midline seam where the abdominal muscles meet.",
+   "vi": "Đường nối ở giữa nơi các cơ bụng gặp nhau.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/muscles/abdominal-wall/",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
+   ],
+   "keywords": [
+    [
+     "linea alba"
+    ],
+    [
+     "midline"
+    ]
+   ]
+  },
+  "inguinal_ligament": {
+   "en": "Forms the floor of the inguinal canal and the boundary between the abdomen and the thigh.",
+   "vi": "Tạo nên sàn ống bẹn và ranh giới giữa bụng và đùi.",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/areas/inguinal-canal/",
+    "https://en.wikipedia.org/wiki/Inguinal_ligament"
+   ],
+   "keywords": [
+    [
+     "inguinal ligament"
+    ],
+    [
+     "floor"
+    ]
+   ]
+  },
+  "cremaster": {
+   "en": "Raises the testis (the cremasteric reflex).",
+   "vi": "Kéo tinh hoàn lên (phản xạ da bìu).",
+   "sources": [
+    "https://teachmeanatomy.info/abdomen/areas/inguinal-canal/",
+    "https://en.wikipedia.org/wiki/Cremaster_muscle"
+   ],
+   "keywords": [
+    [
+     "cremaster"
+    ],
+    [
+     "testis",
+     "testes",
+     "testicle"
+    ]
+   ]
+  },
+  "levator_ani": {
+   "en": "Holds up the pelvic organs and helps keep control of the bowel and bladder.",
+   "vi": "Nâng đỡ các tạng chậu và góp phần kiểm soát đại tiện, tiểu tiện.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/muscles/pelvic-floor/",
+    "https://en.wikipedia.org/wiki/Levator_ani_muscle"
+   ],
+   "keywords": [
+    [
+     "support"
+    ],
+    [
+     "continence"
+    ]
+   ]
+  },
+  "coccygeus": {
+   "en": "Supports the pelvic organs and pulls the coccyx forward.",
+   "vi": "Nâng đỡ các tạng chậu và kéo xương cụt ra trước.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/muscles/pelvic-floor/",
+    "https://en.wikipedia.org/wiki/Coccygeus_muscle"
+   ],
+   "keywords": [
+    [
+     "coccy"
+    ],
+    [
+     "support"
+    ]
+   ]
+  },
+  "external_anal_sphincter": {
+   "en": "Keeps the anus closed until one chooses to empty the bowel.",
+   "vi": "Giữ hậu môn khép cho đến khi chủ động đại tiện.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/areas/perineum/",
+    "https://en.wikipedia.org/wiki/External_anal_sphincter_muscle"
+   ],
+   "keywords": [
+    [
+     "anal sphincter"
+    ],
+    [
+     "anus",
+     "anal canal"
+    ]
+   ]
+  },
+  "external_urethral_sphincter": {
+   "en": "Keeps the urethra closed until one chooses to pass urine.",
+   "vi": "Giữ niệu đạo khép cho đến khi chủ động tiểu tiện.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/areas/perineum/",
+    "https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body"
+   ],
+   "keywords": [
+    [
+     "urethra"
+    ],
+    [
+     "sphincter"
+    ]
+   ]
+  },
+  "bulbospongiosus": {
+   "en": "Empties the last drops of urine and semen from the urethra.",
+   "vi": "Tống những giọt nước tiểu và tinh dịch cuối cùng ra khỏi niệu đạo.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/areas/perineum/",
+    "https://en.wikipedia.org/wiki/Bulbospongiosus_muscle"
+   ],
+   "keywords": [
+    [
+     "urethra"
+    ],
+    [
+     "bulbospongiosus"
+    ]
+   ]
+  },
+  "ischiocavernosus": {
+   "en": "Helps keep the penis erect.",
+   "vi": "Góp phần duy trì sự cương dương vật.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/areas/perineum/",
+    "https://en.wikipedia.org/wiki/Ischiocavernosus_muscle"
+   ],
+   "keywords": [
+    [
+     "erect"
+    ],
+    [
+     "ischiocavernosus"
+    ]
+   ]
+  },
+  "superficial_transverse_perineal": {
+   "en": "Steadies the perineal body, the central point of the perineum.",
+   "vi": "Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/areas/perineum/",
+    "https://en.wikipedia.org/wiki/Superficial_transverse_perineal_muscle"
+   ],
+   "keywords": [
+    [
+     "perineal body"
+    ],
+    [
+     "transverse perine"
+    ]
+   ]
+  },
+  "deep_transverse_perineal": {
+   "en": "Steadies the perineal body, the central point of the perineum.",
+   "vi": "Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.",
+   "sources": [
+    "https://teachmeanatomy.info/pelvis/areas/perineum/",
+    "https://en.wikipedia.org/wiki/Deep_transverse_perineal_muscle"
+   ],
+   "keywords": [
+    [
+     "perineal body"
+    ],
+    [
+     "transverse perine"
     ]
    ]
   }
