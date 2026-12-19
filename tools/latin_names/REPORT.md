@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1623 entities have a Latin name; 157 have none (TA98 has no term, or held).
+1660 entities have a Latin name; 163 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -108,6 +108,12 @@
 - lig.palmar_radioulnar: palmar radio-ulnar ligament
 - lig.sacrococcygeal: sacrococcygeal disc
 - lig.sacroiliac: sacroiliac ligaments
+- m_abdominal_anterolateral: Muscles of the anterolateral abdominal wall
+- m_abdominal_posterior: Muscles of the posterior abdominal wall
+- m_back_intermediate: Intermediate back muscles
+- m_back_superficial: Superficial back muscles
+- m_segmental: Segmental muscles
+- m_thoracic_wall: Muscles of the thoracic wall
 - mandible.coronoid_notch: coronoid notch
 - maxilla.canine_eminence: canine eminence
 - medial_cuneiform.metatarsal_1_facet: facet for the first metatarsal
