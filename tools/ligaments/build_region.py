@@ -13,6 +13,17 @@ Questions and landmarks come after: tools/soft_landmarks/build.py <MID>, tools/s
 Idempotent.
 """
 import importlib, json, os, re, sys
+
+
+def after_colon(s):
+    """sentence case after a label and a colon: "Chỗ bám: dây chằng ..." (tools/caps; proper names and acronyms keep their capital)"""
+    import json as _j, os as _o
+    words = _j.load(open(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'caps', 'proper_words.json')))['words']
+    w = (re.findall(r"[^\W\d_][\w'’]*", s) or [''])[0]
+    if not w or w[0] == w[0].lower() or w in words or w.upper() == w or re.search(r'[A-ZĐ]', w[1:]):
+        return s
+    i = s.index(w)
+    return s[:i] + w[0].lower() + s[i + 1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
@@ -138,7 +149,7 @@ for p in sorted(report['parts'], key=lambda p: (order[key_of(p['id'])[0]], p['id
             problems.append(f'{key}: no {k} fact'); continue
         need_sources(key, k, v[2])
         fid = f'f.l.{key}.{"o" if k == "A" else "a"}'
-        text = {'vi': lab[0] + ': ' + v[1], 'en': lab[1] + ': ' + v[0]}
+        text = {'vi': lab[0] + ': ' + after_colon(v[1]), 'en': lab[1] + ': ' + after_colon(v[0])}
         facts.append({'id': fid, 'about': eid, 'kind': kind, 'relation': rel, 'object': {'vi': vi, 'en': en}, 'text': text, 'depth': 'core',
                       'status': 'cross_checked', 'sources': [{'ref': r} for r in v[2]], 'neighbours': []})
         info.append({'vi': text['vi'], 'en': text['en'], 'facts_in_text': [fid]})

@@ -1,7 +1,7 @@
 // The daily review's screens (lean 1b plan, pass 3): the start page, the three question views
 // (reveal, multiple choice, fill in the blank), the end line, and the card's Questions tab.
 // One language at a time; no score, no badges, no draft marks.
-import { fill, getLang, nameOf, t } from './i18n.js';
+import { capFirst, fill, getLang, nameCap, nameOf, t, whyLine } from './i18n.js';
 import { MODES } from './review.js';
 import { shortDate } from './progress.js';
 import { latinOf } from './content.js';
@@ -236,7 +236,7 @@ export function questionView( view, ctx ) {
 
   if ( view.kind === 'reveal' ) {
     const identity = view.template === 'identity';
-    if ( identity ) box.append( el( 'h3', 'rv-name', nameOf( ( ctx.titleOf && ctx.titleOf( view ) ) || view.names ) ) );
+    if ( identity ) box.append( el( 'h3', 'rv-name', nameCap( ( ctx.titleOf && ctx.titleOf( view ) ) || view.names ) ) );
     else box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) );
     const back = el( 'div', 'rv-back' );
     const line = identity ? factText( engine, engine.identity.get( view.item )?.id ) : factText( engine, view.fact );
@@ -270,14 +270,15 @@ export function questionView( view, ctx ) {
     box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) );
     const list = el( 'div', 'rv-options' );
     for ( const o of view.options ) {
-      const b = btn( nameOf( o.names ) || o.key, 'rv-option', () => {
+      const b = btn( nameCap( o.names ) || o.key, 'rv-option', () => {
         const v = ctx.answer( { pick: o.key } );
         if ( ! v.valid ) return;
         marked( list, v, o.key );
         after.append( verdictLine( v.ok ) );
         if ( hide ) { finish(); return; }
         const right = ( v.why || [] ).find( ( w ) => v.right.includes( w.key ) );
-        const rightText = right && ( textOf( right.whyText ) || factText( engine, right.fact ) );
+        const rightOpt = right && view.options.find( ( x ) => x.key === right.key );
+        const rightText = right && whyLine( nameOf( rightOpt && rightOpt.names ), textOf( right.whyText ) || factText( engine, right.fact ) );
         if ( rightText ) after.append( el( 'p', 'rv-fact', rightText ) );
         // a "which is this?" question's why lines only say where each other name is: left out,
         // they read as if the shown one were wrong
@@ -289,7 +290,9 @@ export function questionView( view, ctx ) {
           for ( const [ w, text ] of others ) {
             const li = el( 'li' );
             const opt = view.options.find( ( x ) => x.key === w.key );
-            li.append( el( 'b', null, nameOf( opt && opt.names ) || w.key ), ': ' + text );
+            // a fragment ("là răng nanh ...") follows the name; a sentence comes after a colon
+            const frag = whyLine( 'x', text ) !== capFirst( text );
+            li.append( el( 'b', null, nameCap( opt && opt.names ) || w.key ), ( frag ? ' ' : ': ' ) + text );
             ul.append( li );
           }
           after.append( ul );
@@ -315,7 +318,7 @@ export function questionView( view, ctx ) {
     } else {
       const list = el( 'div', 'rv-options' );
       for ( const o of view.options ) {
-        const b = btn( nameOf( o.names ) || o.key, 'rv-option', () => {
+        const b = btn( nameCap( o.names ) || o.key, 'rv-option', () => {
           const v = ctx.answer( { pick: o.key } );
           if ( ! v.valid ) return;
           marked( list, v, o.key );
@@ -395,7 +398,7 @@ export function questionView( view, ctx ) {
     check.disabled = true;
     const picked = () => [ ...list.children ].filter( ( x ) => x.getAttribute( 'aria-pressed' ) === 'true' ).map( ( x ) => x.dataset.key );
     for ( const o of view.options ) {
-      const b = btn( nameOf( o.names ) || o.key, 'rv-option', () => {
+      const b = btn( nameCap( o.names ) || o.key, 'rv-option', () => {
         if ( b.disabled ) return;
         b.setAttribute( 'aria-pressed', String( b.getAttribute( 'aria-pressed' ) !== 'true' ) );
         check.disabled = ! picked().length;
@@ -419,7 +422,7 @@ export function questionView( view, ctx ) {
       if ( ! hide ) sayStates( list );
       after.append( verdictLine( v.ok ) );
       if ( hide ) { finish(); return; }
-      if ( ! v.ok ) after.append( el( 'p', 'rv-answer', v.right.map( ( k ) => nameOf( engine.answerName( view.qid, k ) ) || k ).join( ', ' ) ) );
+      if ( ! v.ok ) after.append( el( 'p', 'rv-answer', capFirst( v.right.map( ( k ) => nameOf( engine.answerName( view.qid, k ) ) || k ).join( ', ' ) ) ) );
       finish();
     } );
     check.hidden = false;
