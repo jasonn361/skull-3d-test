@@ -1619,6 +1619,11 @@
 "ta": "A03.2.01.007",
 "ta_en": "anterior longitudinal ligament"
 },
+"lig.anterior_meniscofemoral": {
+"la": "lig. meniscofemorale anterius",
+"ta": "A03.6.08.003",
+"ta_en": "anterior meniscofemoral ligament"
+},
 "lig.anterior_sacroiliac": {
 "la": "lig. sacroiliacum anterius",
 "ta": "A03.6.03.002",
@@ -1829,6 +1834,11 @@
 "ta": "A03.6.02.004",
 "ta_en": "inferior pubic ligament"
 },
+"lig.inferior_transverse_scapular": {
+"la": "lig. transversum scapulae inferius",
+"ta": "A03.5.01.004",
+"ta_en": "inferior transverse scapular ligament"
+},
 "lig.inguinal": {
 "la": "lig. inguinale",
 "ta": "A04.5.01.009",
@@ -1929,6 +1939,11 @@
 "ta": "A03.6.08.002",
 "ta_en": "lateral meniscus"
 },
+"lig.lateral_patellar_retinaculum": {
+"la": "retinaculum patellae laterale",
+"ta": "A03.6.08.017",
+"ta_en": "lateral patellar retinaculum"
+},
 "lig.lateral_talocalcaneal": {
 "la": "lig. talocalcaneum laterale",
 "ta": "A03.6.10.102",
@@ -1953,6 +1968,11 @@
 "la": "meniscus medialis",
 "ta": "A03.6.08.005",
 "ta_en": "medial meniscus"
+},
+"lig.medial_patellar_retinaculum": {
+"la": "retinaculum patellae mediale",
+"ta": "A03.6.08.016",
+"ta_en": "medial patellar retinaculum"
 },
 "lig.medial_talocalcaneal": {
 "la": "lig. talocalcaneum mediale",
@@ -2103,6 +2123,11 @@
 "la": "lig. longitudinale posterius",
 "ta": "A03.2.01.008",
 "ta_en": "posterior longitudinal ligament"
+},
+"lig.posterior_meniscofemoral": {
+"la": "lig. meniscofemorale posterius",
+"ta": "A03.6.08.004",
+"ta_en": "posterior meniscofemoral ligament"
 },
 "lig.posterior_sacroiliac": {
 "la": "lig. sacroiliacum posterius",

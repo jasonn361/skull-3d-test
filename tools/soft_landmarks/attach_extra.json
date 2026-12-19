@@ -298,6 +298,28 @@
    "femur"
   ]
  },
+ "lig.anterior_meniscofemoral": {
+  "attachments": [
+   "femur"
+  ]
+ },
+ "lig.posterior_meniscofemoral": {
+  "attachments": [
+   "femur"
+  ]
+ },
+ "lig.medial_patellar_retinaculum": {
+  "attachments": [
+   "patella",
+   "tibia"
+  ]
+ },
+ "lig.lateral_patellar_retinaculum": {
+  "attachments": [
+   "patella",
+   "tibia"
+  ]
+ },
  "lig.superior_tibiofibular_capsule": {
   "attachments": [
    "tibia",
@@ -365,39 +387,296 @@
    "talus",
    "calcaneus"
   ]
- }, "lig.lateral_talocalcaneal": {"attachments": ["talus", "calcaneus"]},
- "lig.medial_talocalcaneal": {"attachments": ["talus", "calcaneus"]},
- "lig.posterior_talocalcaneal": {"attachments": ["talus", "calcaneus"]},
- "lig.talonavicular": {"attachments": ["talus", "navicular"]},
- "lig.plantar_calcaneonavicular": {"attachments": ["calcaneus", "navicular"]},
- "lig.bifurcate": {"attachments": ["calcaneus", "cuboid", "navicular"]},
- "lig.dorsal_calcaneocuboid": {"attachments": ["calcaneus", "cuboid"]},
- "lig.plantar_calcaneocuboid": {"attachments": ["calcaneus", "cuboid"]},
- "lig.long_plantar": {"attachments": ["calcaneus", "cuboid", "metatarsal_2", "metatarsal_3", "metatarsal_4"]},
- "lig.dorsal_cuboideonavicular": {"attachments": ["cuboid", "navicular"]},
- "lig.plantar_cuboideonavicular": {"attachments": ["cuboid", "navicular"]},
- "lig.dorsal_cuneonavicular": {"attachments": ["navicular", "medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform"]},
- "lig.plantar_cuneonavicular": {"attachments": ["navicular", "medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform"]},
- "lig.dorsal_intercuneiform": {"attachments": ["medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform"]},
- "lig.plantar_intercuneiform": {"attachments": ["medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform"]},
- "lig.interosseous_intercuneiform": {"attachments": ["medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform"]},
- "lig.dorsal_cuneocuboid": {"attachments": ["lateral_cuneiform", "cuboid"]},
- "lig.plantar_cuneocuboid": {"attachments": ["lateral_cuneiform", "cuboid"]},
- "lig.interosseous_cuneocuboid": {"attachments": ["lateral_cuneiform", "cuboid"]},
- "lig.dorsal_tarsometatarsal": {"attachments": ["medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform", "cuboid", "metatarsal_1", "metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5"]},
- "lig.plantar_tarsometatarsal": {"attachments": ["medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform", "cuboid", "metatarsal_1", "metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5"]},
- "lig.interosseous_cuneometatarsal": {"attachments": ["medial_cuneiform", "lateral_cuneiform", "metatarsal_2", "metatarsal_3", "metatarsal_4"]},
- "lig.dorsal_metatarsal": {"attachments": ["metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5"]},
- "lig.plantar_metatarsal": {"attachments": ["metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5"]},
- "lig.interosseous_metatarsal": {"attachments": ["metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5"]},
- "lig.mtp_capsules": {"attachments": ["metatarsal_1", "metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5", "proximal_phalanx_1", "proximal_phalanx_2", "proximal_phalanx_3", "proximal_phalanx_4", "proximal_phalanx_5"]},
- "lig.mtp_collateral": {"attachments": ["metatarsal_1", "metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5", "proximal_phalanx_1", "proximal_phalanx_2", "proximal_phalanx_3", "proximal_phalanx_4", "proximal_phalanx_5"]},
- "lig.mtp_plantar": {"attachments": ["metatarsal_1", "metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5", "proximal_phalanx_1", "proximal_phalanx_2", "proximal_phalanx_3", "proximal_phalanx_4", "proximal_phalanx_5"]},
- "lig.deep_transverse_metatarsal": {"attachments": ["metatarsal_1", "metatarsal_2", "metatarsal_3", "metatarsal_4", "metatarsal_5"]},
- "lig.ip_capsules_foot": {"attachments": ["proximal_phalanx_1", "proximal_phalanx_2", "proximal_phalanx_3", "proximal_phalanx_4", "proximal_phalanx_5", "middle_phalanx_2", "middle_phalanx_3", "middle_phalanx_4", "middle_phalanx_5", "distal_phalanx_1", "distal_phalanx_2", "distal_phalanx_3", "distal_phalanx_4", "distal_phalanx_5"]},
- "lig.ip_collateral_foot": {"attachments": ["proximal_phalanx_1", "proximal_phalanx_2", "proximal_phalanx_3", "proximal_phalanx_4", "proximal_phalanx_5", "middle_phalanx_2", "middle_phalanx_3", "middle_phalanx_4", "middle_phalanx_5", "distal_phalanx_1", "distal_phalanx_2", "distal_phalanx_3", "distal_phalanx_4", "distal_phalanx_5"]},
- "lig.ip_plantar_foot": {"attachments": ["proximal_phalanx_1", "proximal_phalanx_2", "proximal_phalanx_3", "proximal_phalanx_4", "proximal_phalanx_5", "middle_phalanx_2", "middle_phalanx_3", "middle_phalanx_4", "middle_phalanx_5", "distal_phalanx_1", "distal_phalanx_2", "distal_phalanx_3", "distal_phalanx_4", "distal_phalanx_5"]},
-
+ },
+ "lig.lateral_talocalcaneal": {
+  "attachments": [
+   "talus",
+   "calcaneus"
+  ]
+ },
+ "lig.medial_talocalcaneal": {
+  "attachments": [
+   "talus",
+   "calcaneus"
+  ]
+ },
+ "lig.posterior_talocalcaneal": {
+  "attachments": [
+   "talus",
+   "calcaneus"
+  ]
+ },
+ "lig.talonavicular": {
+  "attachments": [
+   "talus",
+   "navicular"
+  ]
+ },
+ "lig.plantar_calcaneonavicular": {
+  "attachments": [
+   "calcaneus",
+   "navicular"
+  ]
+ },
+ "lig.bifurcate": {
+  "attachments": [
+   "calcaneus",
+   "cuboid",
+   "navicular"
+  ]
+ },
+ "lig.dorsal_calcaneocuboid": {
+  "attachments": [
+   "calcaneus",
+   "cuboid"
+  ]
+ },
+ "lig.plantar_calcaneocuboid": {
+  "attachments": [
+   "calcaneus",
+   "cuboid"
+  ]
+ },
+ "lig.long_plantar": {
+  "attachments": [
+   "calcaneus",
+   "cuboid",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4"
+  ]
+ },
+ "lig.dorsal_cuboideonavicular": {
+  "attachments": [
+   "cuboid",
+   "navicular"
+  ]
+ },
+ "lig.plantar_cuboideonavicular": {
+  "attachments": [
+   "cuboid",
+   "navicular"
+  ]
+ },
+ "lig.dorsal_cuneonavicular": {
+  "attachments": [
+   "navicular",
+   "medial_cuneiform",
+   "intermediate_cuneiform",
+   "lateral_cuneiform"
+  ]
+ },
+ "lig.plantar_cuneonavicular": {
+  "attachments": [
+   "navicular",
+   "medial_cuneiform",
+   "intermediate_cuneiform",
+   "lateral_cuneiform"
+  ]
+ },
+ "lig.dorsal_intercuneiform": {
+  "attachments": [
+   "medial_cuneiform",
+   "intermediate_cuneiform",
+   "lateral_cuneiform"
+  ]
+ },
+ "lig.plantar_intercuneiform": {
+  "attachments": [
+   "medial_cuneiform",
+   "intermediate_cuneiform",
+   "lateral_cuneiform"
+  ]
+ },
+ "lig.interosseous_intercuneiform": {
+  "attachments": [
+   "medial_cuneiform",
+   "intermediate_cuneiform",
+   "lateral_cuneiform"
+  ]
+ },
+ "lig.dorsal_cuneocuboid": {
+  "attachments": [
+   "lateral_cuneiform",
+   "cuboid"
+  ]
+ },
+ "lig.plantar_cuneocuboid": {
+  "attachments": [
+   "lateral_cuneiform",
+   "cuboid"
+  ]
+ },
+ "lig.interosseous_cuneocuboid": {
+  "attachments": [
+   "lateral_cuneiform",
+   "cuboid"
+  ]
+ },
+ "lig.dorsal_tarsometatarsal": {
+  "attachments": [
+   "medial_cuneiform",
+   "intermediate_cuneiform",
+   "lateral_cuneiform",
+   "cuboid",
+   "metatarsal_1",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ]
+ },
+ "lig.plantar_tarsometatarsal": {
+  "attachments": [
+   "medial_cuneiform",
+   "intermediate_cuneiform",
+   "lateral_cuneiform",
+   "cuboid",
+   "metatarsal_1",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ]
+ },
+ "lig.interosseous_cuneometatarsal": {
+  "attachments": [
+   "medial_cuneiform",
+   "lateral_cuneiform",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4"
+  ]
+ },
+ "lig.dorsal_metatarsal": {
+  "attachments": [
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ]
+ },
+ "lig.plantar_metatarsal": {
+  "attachments": [
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ]
+ },
+ "lig.interosseous_metatarsal": {
+  "attachments": [
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ]
+ },
+ "lig.mtp_capsules": {
+  "attachments": [
+   "metatarsal_1",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5",
+   "proximal_phalanx_1",
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5"
+  ]
+ },
+ "lig.mtp_collateral": {
+  "attachments": [
+   "metatarsal_1",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5",
+   "proximal_phalanx_1",
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5"
+  ]
+ },
+ "lig.mtp_plantar": {
+  "attachments": [
+   "metatarsal_1",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5",
+   "proximal_phalanx_1",
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5"
+  ]
+ },
+ "lig.deep_transverse_metatarsal": {
+  "attachments": [
+   "metatarsal_1",
+   "metatarsal_2",
+   "metatarsal_3",
+   "metatarsal_4",
+   "metatarsal_5"
+  ]
+ },
+ "lig.ip_capsules_foot": {
+  "attachments": [
+   "proximal_phalanx_1",
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5",
+   "middle_phalanx_2",
+   "middle_phalanx_3",
+   "middle_phalanx_4",
+   "middle_phalanx_5",
+   "distal_phalanx_1",
+   "distal_phalanx_2",
+   "distal_phalanx_3",
+   "distal_phalanx_4",
+   "distal_phalanx_5"
+  ]
+ },
+ "lig.ip_collateral_foot": {
+  "attachments": [
+   "proximal_phalanx_1",
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5",
+   "middle_phalanx_2",
+   "middle_phalanx_3",
+   "middle_phalanx_4",
+   "middle_phalanx_5",
+   "distal_phalanx_1",
+   "distal_phalanx_2",
+   "distal_phalanx_3",
+   "distal_phalanx_4",
+   "distal_phalanx_5"
+  ]
+ },
+ "lig.ip_plantar_foot": {
+  "attachments": [
+   "proximal_phalanx_1",
+   "proximal_phalanx_2",
+   "proximal_phalanx_3",
+   "proximal_phalanx_4",
+   "proximal_phalanx_5",
+   "middle_phalanx_2",
+   "middle_phalanx_3",
+   "middle_phalanx_4",
+   "middle_phalanx_5",
+   "distal_phalanx_1",
+   "distal_phalanx_2",
+   "distal_phalanx_3",
+   "distal_phalanx_4",
+   "distal_phalanx_5"
+  ]
+ },
  "_trunk_muscles": "thread 'Add trunk muscles' (2026-12-18): intercostals run from the rib above to the rib below; ends on soft parts where the textbook end has no model (perineal body: where the perineal muscles meet it; linea alba; internal oblique for the cremaster)",
  "muscle.external_intercostals": {
   "origin": [
@@ -1761,6 +2040,11 @@
  "lig.cricotracheal": {
   "attachments": [
    "larynx.cricoid_cartilage"
+  ]
+ },
+ "lig.inferior_transverse_scapular": {
+  "attachments": [
+   "scapula"
   ]
  }
 }

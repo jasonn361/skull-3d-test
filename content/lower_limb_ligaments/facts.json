@@ -947,6 +947,224 @@
    "neighbours": []
   },
   {
+   "id": "f.l.anterior_meniscofemoral.o",
+   "about": "lig.anterior_meniscofemoral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chêm đùi trước",
+    "en": "anterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "en": "Attachments: the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-meniscofemoral"
+    },
+    {
+     "ref": "els-anterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "yhn-lower-limb-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_meniscofemoral.a",
+   "about": "lig.anterior_meniscofemoral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chêm đùi trước",
+    "en": "anterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có.",
+    "en": "Function: helps hold the lateral meniscus in place; not present in every knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-meniscofemoral"
+    },
+    {
+     "ref": "els-anterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_meniscofemoral.o",
+   "about": "lig.posterior_meniscofemoral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chêm đùi sau",
+    "en": "posterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "en": "Attachments: the posterior horn of the lateral meniscus, up and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-meniscofemoral"
+    },
+    {
+     "ref": "els-posterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "yhn-lower-limb-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_meniscofemoral.a",
+   "about": "lig.posterior_meniscofemoral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chêm đùi sau",
+    "en": "posterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có.",
+    "en": "Function: helps hold the lateral meniscus in place; not present in every knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-meniscofemoral"
+    },
+    {
+     "ref": "els-posterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_patellar_retinaculum.o",
+   "about": "lig.medial_patellar_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc hãm bánh chè trong",
+    "en": "medial patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: từ gân cơ rộng trong tới bờ trong xương bánh chè và dây chằng bánh chè, rồi ra sau tới lồi cầu trong xương chày.",
+    "en": "Attachments: from the tendon of vastus medialis to the medial border of the patella and the patellar ligament, and back to the medial condyle of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-medial-patellar-retinaculum"
+    },
+    {
+     "ref": "els-medial-patellar-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_patellar_retinaculum.a",
+   "about": "lig.medial_patellar_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc hãm bánh chè trong",
+    "en": "medial patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống trượt xương bánh chè ra ngoài.",
+    "en": "Function: holds the patella in place and resists its sliding laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-medial-patellar-retinaculum"
+    },
+    {
+     "ref": "els-medial-patellar-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_patellar_retinaculum.o",
+   "about": "lig.lateral_patellar_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc hãm bánh chè ngoài",
+    "en": "lateral patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: từ cơ rộng ngoài và dải chậu chày tới bờ ngoài xương bánh chè và dây chằng bánh chè, rồi ra sau tới lồi cầu ngoài xương chày.",
+    "en": "Attachments: from the vastus lateralis and the iliotibial tract to the lateral border of the patella and the patellar ligament, and back to the lateral condyle of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-lateral-patellar-retinaculum"
+    },
+    {
+     "ref": "els-lateral-patellar-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_patellar_retinaculum.a",
+   "about": "lig.lateral_patellar_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc hãm bánh chè ngoài",
+    "en": "lateral patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống xương bánh chè lệch hoặc nghiêng vào trong.",
+    "en": "Function: holds the patella in place and resists its shifting or tilting medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-lateral-patellar-retinaculum"
+    },
+    {
+     "ref": "aoj-patellar-retinacula"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.superior_tibiofibular_capsule.o",
    "about": "lig.superior_tibiofibular_capsule",
    "kind": "attachment",

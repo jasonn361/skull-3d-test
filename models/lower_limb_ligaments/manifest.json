@@ -13,7 +13,7 @@
  },
  "bbox": {
   "min": [
-   -0.146768,
+   -0.146789,
    0.008682,
    -0.067193
   ],
@@ -26,12 +26,12 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 8958,
-   "vertices": 4790,
-   "bytes": 421948,
+   "triangles": 8962,
+   "vertices": 4800,
+   "bytes": 427920,
    "bbox": {
     "min": [
-     -0.1467,
+     -0.146822,
      0.008689,
      -0.067074
     ],
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 21978,
-   "vertices": 11303,
-   "bytes": 891092,
+   "triangles": 21972,
+   "vertices": 11308,
+   "bytes": 896736,
    "bbox": {
     "min": [
      -0.1467,
@@ -62,12 +62,12 @@
   },
   "full": {
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
-   "triangles": 44998,
-   "vertices": 22813,
-   "bytes": 1720096,
+   "triangles": 44996,
+   "vertices": 22820,
+   "bytes": 1725896,
    "bbox": {
     "min": [
-     -0.146768,
+     -0.146789,
      0.008682,
      -0.067193
     ],
@@ -98,8 +98,8 @@
    "material": "ligament",
    "source_object": "Articular capsule of hip joint.r, Frenula capsulae.r",
    "triangles": {
-    "low": 652,
-    "medium": 1852,
+    "low": 592,
+    "medium": 1644,
     "full": 2242
    },
    "bbox": {
@@ -132,8 +132,8 @@
    "material": "ligament",
    "source_object": "Descending part of iliofemoral ligament.r, Transverse part of iliofemoral ligament.r",
    "triangles": {
-    "low": 240,
-    "medium": 680,
+    "low": 216,
+    "medium": 604,
     "full": 1072
    },
    "bbox": {
@@ -166,8 +166,8 @@
    "material": "ligament",
    "source_object": "Pubofemoral ligament.r",
    "triangles": {
-    "low": 144,
-    "medium": 392,
+    "low": 130,
+    "medium": 364,
     "full": 392
    },
    "bbox": {
@@ -200,8 +200,8 @@
    "material": "ligament",
    "source_object": "Ischiofemoral ligament.r",
    "triangles": {
-    "low": 150,
-    "medium": 430,
+    "low": 136,
+    "medium": 382,
     "full": 672
    },
    "bbox": {
@@ -234,9 +234,9 @@
    "material": "ligament",
    "source_object": "Zona orbicularis.r",
    "triangles": {
-    "low": 80,
-    "medium": 230,
-    "full": 1230
+    "low": 72,
+    "medium": 204,
+    "full": 954
    },
    "bbox": {
     "min": [
@@ -245,14 +245,14 @@
      -0.024157
     ],
     "max": [
-     -0.090214,
-     0.85309,
-     0.005506
+     -0.090213,
+     0.853094,
+     0.005505
     ]
    },
    "center": [
-    -0.105659,
-    0.830602,
+    -0.105658,
+    0.830604,
     -0.009326
    ]
   },
@@ -268,8 +268,8 @@
    "material": "ligament",
    "source_object": "Acetabular labrum.r",
    "triangles": {
-    "low": 264,
-    "medium": 750,
+    "low": 238,
+    "medium": 666,
     "full": 1408
    },
    "bbox": {
@@ -302,8 +302,8 @@
    "material": "ligament",
    "source_object": "Transverse acetabular ligament.r",
    "triangles": {
-    "low": 124,
-    "medium": 354,
+    "low": 112,
+    "medium": 314,
     "full": 568
    },
    "bbox": {
@@ -336,8 +336,8 @@
    "material": "ligament",
    "source_object": "Ligament of head of femur.r",
    "triangles": {
-    "low": 156,
-    "medium": 444,
+    "low": 142,
+    "medium": 396,
     "full": 854
    },
    "bbox": {
@@ -370,8 +370,8 @@
    "material": "ligament",
    "source_object": "Articular capsule of knee joint.r",
    "triangles": {
-    "low": 890,
-    "medium": 2526,
+    "low": 806,
+    "medium": 2244,
     "full": 3338
    },
    "bbox": {
@@ -404,8 +404,8 @@
    "material": "ligament",
    "source_object": "Superficial part of tibial collateral ligament.r, Deep part of tibial collateral ligament.r",
    "triangles": {
-    "low": 242,
-    "medium": 690,
+    "low": 220,
+    "medium": 614,
     "full": 752
    },
    "bbox": {
@@ -472,8 +472,8 @@
    "material": "ligament",
    "source_object": "Anterior cruciate ligament.r",
    "triangles": {
-    "low": 212,
-    "medium": 606,
+    "low": 192,
+    "medium": 538,
     "full": 1616
    },
    "bbox": {
@@ -506,8 +506,8 @@
    "material": "ligament",
    "source_object": "Posterior cruciate ligament.r",
    "triangles": {
-    "low": 138,
-    "medium": 392,
+    "low": 124,
+    "medium": 348,
     "full": 788
    },
    "bbox": {
@@ -540,7 +540,7 @@
    "material": "ligament",
    "source_object": "Medial meniscus.r",
    "triangles": {
-    "low": 190,
+    "low": 172,
     "medium": 284,
     "full": 284
    },
@@ -574,7 +574,7 @@
    "material": "ligament",
    "source_object": "Lateral meniscus.r",
    "triangles": {
-    "low": 218,
+    "low": 198,
     "medium": 468,
     "full": 468
    },
@@ -608,8 +608,8 @@
    "material": "ligament",
    "source_object": "Transverse ligament of knee.r",
    "triangles": {
-    "low": 118,
-    "medium": 336,
+    "low": 106,
+    "medium": 298,
     "full": 432
    },
    "bbox": {
@@ -642,7 +642,7 @@
    "material": "ligament",
    "source_object": "Oblique popliteal ligament.r",
    "triangles": {
-    "low": 210,
+    "low": 190,
     "medium": 368,
     "full": 368
    },
@@ -676,8 +676,8 @@
    "material": "ligament",
    "source_object": "Arcuate popliteal ligament.r",
    "triangles": {
-    "low": 242,
-    "medium": 690,
+    "low": 220,
+    "medium": 612,
     "full": 1288
    },
    "bbox": {
@@ -699,19 +699,155 @@
    ]
   },
   {
+   "id": "lig.anterior_meniscofemoral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Anterior meniscofemoral ligament",
+   "vi": "Dây chằng chêm đùi trước",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior meniscofemoral ligament (built).r",
+   "triangles": {
+    "low": 48,
+    "medium": 128,
+    "full": 576
+   },
+   "bbox": {
+    "min": [
+     -0.085042,
+     0.431633,
+     -0.040741
+    ],
+    "max": [
+     -0.064697,
+     0.445468,
+     -0.032172
+    ]
+   },
+   "center": [
+    -0.07487,
+    0.43855,
+    -0.036456
+   ]
+  },
+  {
+   "id": "lig.posterior_meniscofemoral_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Posterior meniscofemoral ligament",
+   "vi": "Dây chằng chêm đùi sau",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Posterior meniscofemoral ligament (built).r",
+   "triangles": {
+    "low": 72,
+    "medium": 204,
+    "full": 576
+   },
+   "bbox": {
+    "min": [
+     -0.087227,
+     0.430548,
+     -0.05601
+    ],
+    "max": [
+     -0.062065,
+     0.453111,
+     -0.041453
+    ]
+   },
+   "center": [
+    -0.074646,
+    0.441829,
+    -0.048731
+   ]
+  },
+  {
+   "id": "lig.medial_patellar_retinaculum_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Medial patellar retinaculum",
+   "vi": "Mạc hãm bánh chè trong",
+   "color": "#86C2A8",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Medial patellar retinaculum (built).r",
+   "triangles": {
+    "low": 320,
+    "medium": 890,
+    "full": 908
+   },
+   "bbox": {
+    "min": [
+     -0.083204,
+     0.40991,
+     -0.020163
+    ],
+    "max": [
+     -0.03518,
+     0.468086,
+     0.013244
+    ]
+   },
+   "center": [
+    -0.059192,
+    0.438998,
+    -0.003459
+   ]
+  },
+  {
+   "id": "lig.lateral_patellar_retinaculum_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Lateral patellar retinaculum",
+   "vi": "Mạc hãm bánh chè ngoài",
+   "color": "#2F7F62",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral patellar retinaculum (built).r",
+   "triangles": {
+    "low": 264,
+    "medium": 738,
+    "full": 908
+   },
+   "bbox": {
+    "min": [
+     -0.114928,
+     0.409883,
+     -0.021986
+    ],
+    "max": [
+     -0.089635,
+     0.463208,
+     0.011415
+    ]
+   },
+   "center": [
+    -0.102281,
+    0.436545,
+    -0.005285
+   ]
+  },
+  {
    "id": "lig.superior_tibiofibular_capsule_r",
    "class": "ligament",
    "layer": "ligament",
    "side": "R",
    "en": "Articular capsule of the superior tibiofibular joint",
    "vi": "Bao khớp chày mác trên",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Articular capsule of superior tibiofibular joint.r",
    "triangles": {
-    "low": 148,
-    "medium": 420,
+    "low": 134,
+    "medium": 372,
     "full": 560
    },
    "bbox": {
@@ -739,12 +875,12 @@
    "side": "R",
    "en": "Anterior ligament of the fibular head",
    "vi": "Dây chằng chỏm mác trước",
-   "color": "#3F8C70",
+   "color": "#4E9A7C",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Anterior ligament of fibular head.r",
    "triangles": {
-    "low": 78,
+    "low": 70,
     "medium": 104,
     "full": 104
    },
@@ -773,12 +909,12 @@
    "side": "R",
    "en": "Posterior ligament of the fibular head",
    "vi": "Dây chằng chỏm mác sau",
-   "color": "#86C2A8",
+   "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Posterior ligament of fibular head.r",
    "triangles": {
-    "low": 84,
+    "low": 76,
     "medium": 176,
     "full": 176
    },
@@ -807,31 +943,31 @@
    "side": "R",
    "en": "Interosseous membrane of the leg",
    "vi": "Màng gian cốt cẳng chân",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Interosseous membrane of leg.r",
    "triangles": {
-    "low": 568,
-    "medium": 1612,
-    "full": 8572
+    "low": 514,
+    "medium": 1432,
+    "full": 6652
    },
    "bbox": {
     "min": [
      -0.110494,
      0.103226,
-     -0.042405
+     -0.042419
     ],
     "max": [
-     -0.087968,
+     -0.087984,
      0.395937,
      -0.021033
     ]
    },
    "center": [
-    -0.099231,
+    -0.099239,
     0.249582,
-    -0.031719
+    -0.031726
    ]
   },
   {
@@ -841,12 +977,12 @@
    "side": "R",
    "en": "Anterior tibiofibular ligament",
    "vi": "Dây chằng chày mác trước",
-   "color": "#86C2A8",
+   "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Anterior tibiofibular ligament.r",
    "triangles": {
-    "low": 116,
+    "low": 104,
     "medium": 248,
     "full": 248
    },
@@ -875,13 +1011,13 @@
    "side": "R",
    "en": "Posterior tibiofibular ligament",
    "vi": "Dây chằng chày mác sau",
-   "color": "#2F7F62",
+   "color": "#3F8C70",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Posterior tibiofibular ligament.r, Transverse tibiofibular ligament.r",
    "triangles": {
-    "low": 120,
-    "medium": 344,
+    "low": 110,
+    "medium": 306,
     "full": 352
    },
    "bbox": {
@@ -909,12 +1045,12 @@
    "side": "R",
    "en": "Deltoid (medial) ligament of the ankle",
    "vi": "Dây chằng delta",
-   "color": "#5FA88A",
+   "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Tibionavicular ligament.r, Tibiocalcaneal ligament.r, Posterior tibiotalar ligament.r",
    "triangles": {
-    "low": 168,
+    "low": 152,
     "medium": 344,
     "full": 344
    },
@@ -943,7 +1079,7 @@
    "side": "R",
    "en": "Anterior talofibular ligament",
    "vi": "Dây chằng sên mác trước",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Anterior talofibular ligament.r",
@@ -977,7 +1113,7 @@
    "side": "R",
    "en": "Calcaneofibular ligament",
    "vi": "Dây chằng gót mác",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Calcaneofibular ligament.r",
@@ -1011,7 +1147,7 @@
    "side": "R",
    "en": "Posterior talofibular ligament",
    "vi": "Dây chằng sên mác sau",
-   "color": "#3F8C70",
+   "color": "#4E9A7C",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Posterior talofibular ligament.r",
@@ -1045,13 +1181,13 @@
    "side": "R",
    "en": "Interosseous talocalcaneal ligament",
    "vi": "Dây chằng sên gót gian cốt",
-   "color": "#5FA88A",
+   "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Talocalcaneal interosseous ligament.r",
    "triangles": {
-    "low": 82,
-    "medium": 234,
+    "low": 74,
+    "medium": 208,
     "full": 424
    },
    "bbox": {
@@ -1079,12 +1215,12 @@
    "side": "R",
    "en": "Lateral talocalcaneal ligament",
    "vi": "Dây chằng sên gót ngoài",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Lateral talocalcaneal ligament.r",
    "triangles": {
-    "low": 54,
+    "low": 50,
     "medium": 56,
     "full": 56
    },
@@ -1113,12 +1249,12 @@
    "side": "R",
    "en": "Medial talocalcaneal ligament",
    "vi": "Dây chằng sên gót trong",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Medial talocalcaneal ligament.r",
    "triangles": {
-    "low": 54,
+    "low": 50,
     "medium": 136,
     "full": 136
    },
@@ -1147,7 +1283,7 @@
    "side": "R",
    "en": "Posterior talocalcaneal ligament",
    "vi": "Dây chằng sên gót sau",
-   "color": "#3F8C70",
+   "color": "#4E9A7C",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Posterior talocalcaneal ligament.r",
@@ -1181,12 +1317,12 @@
    "side": "R",
    "en": "Talonavicular ligament",
    "vi": "Dây chằng sên ghe",
-   "color": "#86C2A8",
+   "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Talonavicular ligament.r",
    "triangles": {
-    "low": 70,
+    "low": 64,
     "medium": 136,
     "full": 136
    },
@@ -1215,7 +1351,7 @@
    "side": "R",
    "en": "Plantar calcaneonavicular ligament",
    "vi": "Dây chằng gót ghe gan chân",
-   "color": "#2F7F62",
+   "color": "#3F8C70",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar calcaneonavicular ligament.r",
@@ -1249,7 +1385,7 @@
    "side": "R",
    "en": "Bifurcate ligament",
    "vi": "Dây chằng chẻ đôi",
-   "color": "#5FA88A",
+   "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Calcaneonavicular ligament.r, Calcaneocuboid ligament.r",
@@ -1283,7 +1419,7 @@
    "side": "R",
    "en": "Dorsal calcaneocuboid ligament",
    "vi": "Dây chằng gót hộp mu chân",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Dorsal calcaneocuboid ligament.r",
@@ -1317,12 +1453,12 @@
    "side": "R",
    "en": "Plantar calcaneocuboid ligament",
    "vi": "Dây chằng gót hộp gan chân",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar calcaneocuboid ligament.r",
    "triangles": {
-    "low": 60,
+    "low": 56,
     "medium": 136,
     "full": 136
    },
@@ -1351,13 +1487,13 @@
    "side": "R",
    "en": "Long plantar ligament",
    "vi": "Dây chằng dài ở gan chân",
-   "color": "#3F8C70",
+   "color": "#4E9A7C",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Long plantar ligament (built).r",
    "triangles": {
-    "low": 322,
-    "medium": 914,
+    "low": 292,
+    "medium": 810,
     "full": 2226
    },
    "bbox": {
@@ -1385,7 +1521,7 @@
    "side": "R",
    "en": "Dorsal cuboideonavicular ligament",
    "vi": "Dây chằng hộp ghe mu chân",
-   "color": "#86C2A8",
+   "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Dorsal cuboideonavicular ligament.r",
@@ -1419,7 +1555,7 @@
    "side": "R",
    "en": "Plantar cuboideonavicular ligament",
    "vi": "Dây chằng hộp ghe gan chân",
-   "color": "#2F7F62",
+   "color": "#3F8C70",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar cuboideonavicular ligament.r",
@@ -1453,7 +1589,7 @@
    "side": "R",
    "en": "Dorsal cuneonavicular ligaments",
    "vi": "Các dây chằng chêm ghe mu chân",
-   "color": "#5FA88A",
+   "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Dorsal cuneonavicular ligaments.r",
@@ -1487,7 +1623,7 @@
    "side": "R",
    "en": "Plantar cuneonavicular ligaments",
    "vi": "Các dây chằng chêm ghe gan chân",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar cuneonavicular ligaments.r",
@@ -1521,7 +1657,7 @@
    "side": "R",
    "en": "Dorsal intercuneiform ligaments",
    "vi": "Các dây chằng gian chêm mu chân",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Dorsal intercuneiform ligaments.r",
@@ -1555,7 +1691,7 @@
    "side": "R",
    "en": "Plantar intercuneiform ligaments",
    "vi": "Các dây chằng gian chêm gan chân",
-   "color": "#3F8C70",
+   "color": "#4E9A7C",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar intercuneiform ligaments.r",
@@ -1589,7 +1725,7 @@
    "side": "R",
    "en": "Intercuneiform interosseous ligaments",
    "vi": "Các dây chằng gian chêm gian cốt",
-   "color": "#86C2A8",
+   "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Intercuneiform interosseous ligaments.r",
@@ -1623,7 +1759,7 @@
    "side": "R",
    "en": "Dorsal cuneocuboid ligament",
    "vi": "Dây chằng chêm hộp mu chân",
-   "color": "#2F7F62",
+   "color": "#3F8C70",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Dorsal cuneocuboid ligament.r",
@@ -1657,7 +1793,7 @@
    "side": "R",
    "en": "Plantar cuneocuboid ligament",
    "vi": "Dây chằng chêm hộp gan chân",
-   "color": "#5FA88A",
+   "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar cuneocuboid ligament.r",
@@ -1691,7 +1827,7 @@
    "side": "R",
    "en": "Cuneocuboid interosseous ligament",
    "vi": "Dây chằng chêm hộp gian cốt",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Cuneocuboid interosseous ligament.r",
@@ -1725,13 +1861,13 @@
    "side": "R",
    "en": "Dorsal tarsometatarsal ligaments",
    "vi": "Các dây chằng cổ chân – đốt bàn chân mu chân",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Dorsal tarsometatarsal ligaments.r",
    "triangles": {
-    "low": 102,
-    "medium": 292,
+    "low": 98,
+    "medium": 260,
     "full": 392
    },
    "bbox": {
@@ -1759,7 +1895,7 @@
    "side": "R",
    "en": "Plantar tarsometatarsal ligaments",
    "vi": "Các dây chằng cổ chân – đốt bàn chân gan chân",
-   "color": "#3F8C70",
+   "color": "#4E9A7C",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar tarsometatarsal ligaments.r",
@@ -1793,7 +1929,7 @@
    "side": "R",
    "en": "Cuneometatarsal interosseous ligaments",
    "vi": "Các dây chằng chêm – đốt bàn chân gian cốt",
-   "color": "#86C2A8",
+   "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Cuneometatarsal interosseous ligaments.r",
@@ -1827,7 +1963,7 @@
    "side": "R",
    "en": "Dorsal metatarsal ligaments",
    "vi": "Các dây chằng đốt bàn chân mu chân",
-   "color": "#2F7F62",
+   "color": "#3F8C70",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Dorsal metatarsal ligaments.r",
@@ -1861,7 +1997,7 @@
    "side": "R",
    "en": "Plantar metatarsal ligaments",
    "vi": "Các dây chằng đốt bàn chân gan chân",
-   "color": "#5FA88A",
+   "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar metatarsal ligaments.r",
@@ -1895,7 +2031,7 @@
    "side": "R",
    "en": "Metatarsal interosseous ligaments",
    "vi": "Các dây chằng đốt bàn chân gian cốt",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Metatarsal interosseous ligaments.r",
@@ -1929,13 +2065,13 @@
    "side": "R",
    "en": "Articular capsules of the metatarsophalangeal joints",
    "vi": "Bao các khớp đốt bàn chân – đốt ngón chân",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Articular capsules of metatarsophalangeal joints.r",
    "triangles": {
-    "low": 398,
-    "medium": 1128,
+    "low": 360,
+    "medium": 1002,
     "full": 1948
    },
    "bbox": {
@@ -1963,13 +2099,13 @@
    "side": "R",
    "en": "Collateral ligaments of the metatarsophalangeal joints",
    "vi": "Các dây chằng bên khớp đốt bàn chân – đốt ngón chân",
-   "color": "#3F8C70",
+   "color": "#4E9A7C",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Collateral metatarsophalangeal ligaments.r",
    "triangles": {
-    "low": 220,
-    "medium": 626,
+    "low": 200,
+    "medium": 556,
     "full": 1616
    },
    "bbox": {
@@ -1997,13 +2133,13 @@
    "side": "R",
    "en": "Plantar ligaments of the metatarsophalangeal joints",
    "vi": "Các dây chằng gan chân khớp đốt bàn chân – đốt ngón chân",
-   "color": "#86C2A8",
+   "color": "#73B79A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar metatarsophalangeal ligaments.r",
    "triangles": {
-    "low": 184,
-    "medium": 522,
+    "low": 166,
+    "medium": 462,
     "full": 880
    },
    "bbox": {
@@ -2031,12 +2167,12 @@
    "side": "R",
    "en": "Deep transverse metatarsal ligament",
    "vi": "Dây chằng đốt bàn chân ngang sâu",
-   "color": "#2F7F62",
+   "color": "#3F8C70",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Deep transverse metatarsal ligament.r",
    "triangles": {
-    "low": 120,
+    "low": 108,
     "medium": 152,
     "full": 152
    },
@@ -2065,14 +2201,14 @@
    "side": "R",
    "en": "Articular capsules of the interphalangeal joints of the foot",
    "vi": "Bao các khớp gian đốt ngón chân",
-   "color": "#5FA88A",
+   "color": "#86C2A8",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Articular capsules of proximal interphalangeal joints of foot.r, Articular capsules of distal interphalangeal joints of foot.r, Articular capsule of interphalangeal joint of great toe.r",
    "triangles": {
-    "low": 288,
-    "medium": 820,
-    "full": 3624
+    "low": 262,
+    "medium": 730,
+    "full": 3390
    },
    "bbox": {
     "min": [
@@ -2099,31 +2235,31 @@
    "side": "R",
    "en": "Collateral ligaments of the interphalangeal joints of the foot",
    "vi": "Các dây chằng bên khớp gian đốt ngón chân",
-   "color": "#4E9A7C",
+   "color": "#2F7F62",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Collateral interphalangeal ligaments of foot.r",
    "triangles": {
     "low": 334,
     "medium": 556,
-    "full": 2416
+    "full": 1876
    },
    "bbox": {
     "min": [
-     -0.146768,
+     -0.146789,
      0.010312,
-     0.074228
+     0.074216
     ],
     "max": [
      -0.068749,
      0.019572,
-     0.128658
+     0.128631
     ]
    },
    "center": [
-    -0.107759,
+    -0.107769,
     0.014942,
-    0.101443
+    0.101424
    ]
   },
   {
@@ -2133,13 +2269,13 @@
    "side": "R",
    "en": "Plantar ligaments of the interphalangeal joints of the foot",
    "vi": "Các dây chằng gan chân khớp gian đốt ngón chân",
-   "color": "#73B79A",
+   "color": "#5FA88A",
    "natural": "#C9D0D2",
    "material": "ligament",
    "source_object": "Plantar interphalangeal ligaments.r",
    "triangles": {
     "low": 182,
-    "medium": 434,
+    "medium": 386,
     "full": 1616
    },
    "bbox": {
@@ -2172,6 +2308,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/lower_limb_ligaments/landmarks.json",
-  "count": 213
+  "count": 219
  }
 }

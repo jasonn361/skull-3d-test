@@ -926,6 +926,56 @@
    "neighbours": []
   },
   {
+   "id": "f.l.inferior_transverse_scapular.o",
+   "about": "lig.inferior_transverse_scapular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng ngang vai dưới",
+    "en": "inferior transverse scapular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: Dây chằng ngang vai dưới đi từ bờ ngoài gai vai tới phần sau bờ ổ chảo, bắc ngang qua khuyết gai ổ chảo.",
+    "en": "Attachments: The inferior transverse scapular ligament runs from the lateral border of the spine of the scapula to the back of the margin of the glenoid cavity, across the spinoglenoid notch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-inferior-transverse-ligament-of-scapula"
+    },
+    {
+     "ref": "rp-spinoglenoid-notch"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.inferior_transverse_scapular.a",
+   "about": "lig.inferior_transverse_scapular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng ngang vai dưới",
+    "en": "inferior transverse scapular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: Cùng với xương vai, dây chằng tạo thành một lỗ cho thần kinh và mạch trên vai đi qua vào hố dưới gai.",
+    "en": "Function: With the scapula it forms an opening through which the suprascapular nerve and vessels pass into the infraspinous fossa."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-inferior-transverse-ligament-of-scapula"
+    },
+    {
+     "ref": "rp-spinoglenoid-notch"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.elbow_capsule.o",
    "about": "lig.elbow_capsule",
    "kind": "attachment",
