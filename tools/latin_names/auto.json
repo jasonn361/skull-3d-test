@@ -1709,6 +1709,11 @@
 "ta": "A03.3.04.006",
 "ta_en": "costotransverse ligament"
 },
+"lig.costoxiphoid": {
+"la": "ligg. costoxiphoidea",
+"ta": "A03.3.05.005",
+"ta_en": "costoxiphoid ligaments"
+},
 "lig.cricothyroid_capsule": {
 "la": "capsula articularis cricothyroidea",
 "ta": "A06.2.03.007",
@@ -1934,6 +1939,11 @@
 "ta": "A03.6.07.006",
 "ta_en": "ischiofemoral ligament"
 },
+"lig.lateral_costotransverse": {
+"la": "lig. costotransversarium laterale",
+"ta": "A03.3.04.008",
+"ta_en": "lateral costotransverse ligament"
+},
 "lig.lateral_meniscus": {
 "la": "meniscus lateralis",
 "ta": "A03.6.08.002",
@@ -1963,6 +1973,11 @@
 "la": "lig. plantare longum",
 "ta": "A03.6.10.517",
 "ta_en": "long plantar ligament"
+},
+"lig.lumbocostal": {
+"la": "lig. lumbocostale",
+"ta": "A03.3.04.009",
+"ta_en": "lumbocostal ligament"
 },
 "lig.medial_meniscus": {
 "la": "meniscus medialis",
@@ -2184,6 +2199,11 @@
 "ta": "A03.3.04.003",
 "ta_en": "radiate ligament of head of rib"
 },
+"lig.radiate_sternocostal": {
+"la": "ligg. sternocostalia radiata",
+"ta": "A03.3.05.003",
+"ta_en": "radiate sternocostal ligaments"
+},
 "lig.sacrospinous": {
 "la": "lig. sacrospinale",
 "ta": "A03.6.03.007",
@@ -2199,6 +2219,11 @@
 "ta": "A03.1.07.007",
 "ta_en": "sphenomandibular ligament"
 },
+"lig.sternal_membrane": {
+"la": "membrana sterni",
+"ta": "A03.3.05.004",
+"ta_en": "sternal membrane"
+},
 "lig.sternoclavicular_disc": {
 "la": "discus articularis",
 "ta": "A03.5.04.002",
@@ -2213,6 +2238,11 @@
 "la": "lig. stylomandibulare",
 "ta": "A03.1.07.008",
 "ta_en": "stylomandibular ligament"
+},
+"lig.superior_costotransverse": {
+"la": "lig. costotransversarium superius",
+"ta": "A03.3.04.007",
+"ta_en": "superior costotransverse ligament"
 },
 "lig.superior_pubic": {
 "la": "lig. pubicum superius",

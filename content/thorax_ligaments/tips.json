@@ -3,35 +3,82 @@
  "about": "memory tips two sources share (tools/ligaments/data_thorax.py); \"checked\": the sources looked at where none was found",
  "parts": {},
  "checked": {
+  "lig.radiate_sternocostal": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs",
+   "kh-sternocostal-joints"
+  ],
+  "lig.sternal_membrane": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs",
+   "kh-sternocostal-joints"
+  ],
+  "lig.costoxiphoid": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs",
+   "kh-sternocostal-joints"
+  ],
   "lig.radiate_head_of_rib": [
    "tma-thoracic-spine",
    "kh-costovertebral-joints",
    "kh-intercostal-spaces",
-   "tma-ribs"
+   "tma-ribs",
+   "kh-sternocostal-joints"
   ],
   "lig.intra_articular_costal": [
    "tma-thoracic-spine",
    "kh-costovertebral-joints",
    "kh-intercostal-spaces",
-   "tma-ribs"
+   "tma-ribs",
+   "kh-sternocostal-joints"
   ],
   "lig.costotransverse": [
    "tma-thoracic-spine",
    "kh-costovertebral-joints",
    "kh-intercostal-spaces",
-   "tma-ribs"
+   "tma-ribs",
+   "kh-sternocostal-joints"
+  ],
+  "lig.superior_costotransverse": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs",
+   "kh-sternocostal-joints"
+  ],
+  "lig.lateral_costotransverse": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs",
+   "kh-sternocostal-joints"
+  ],
+  "lig.lumbocostal": [
+   "tma-thoracic-spine",
+   "kh-costovertebral-joints",
+   "kh-intercostal-spaces",
+   "tma-ribs",
+   "kh-sternocostal-joints"
   ],
   "lig.external_intercostal_membrane": [
    "tma-thoracic-spine",
    "kh-costovertebral-joints",
    "kh-intercostal-spaces",
-   "tma-ribs"
+   "tma-ribs",
+   "kh-sternocostal-joints"
   ],
   "lig.internal_intercostal_membrane": [
    "tma-thoracic-spine",
    "kh-costovertebral-joints",
    "kh-intercostal-spaces",
-   "tma-ribs"
+   "tma-ribs",
+   "kh-sternocostal-joints"
   ]
  }
 }

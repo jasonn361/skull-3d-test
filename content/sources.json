@@ -12875,6 +12875,105 @@
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "els-radiate-sternochondral",
+   "title": "Radiate sternochondral ligaments (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/radiate-sternochondral-ligaments/23210",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-superior-costotransverse",
+   "title": "Superior costotransverse ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/superior-costotransverse-ligament/24165",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-lateral-costotransverse",
+   "title": "Lateral costotransverse ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lateral-costotransverse-ligament/17229",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-lumbocostal",
+   "title": "Lumbocostal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lumbocostal-ligament-right/21050",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "gray-sternocostal",
+   "title": "Sternocostal articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/sternocostal_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "gray-costovertebral",
+   "title": "Costovertebral articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/costovertebral_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "wp-radiate-sternocostal-ligaments",
+   "title": "Radiate sternocostal ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radiate_sternocostal_ligaments",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-costoxiphoid-ligaments",
+   "title": "Costoxiphoid ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Costoxiphoid_ligaments",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-superior-costotransverse-ligament",
+   "title": "Superior costotransverse ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_costotransverse_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-lateral-costotransverse-ligament",
+   "title": "Lateral costotransverse ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_costotransverse_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-lumbocostal-ligament",
+   "title": "Lumbocostal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lumbocostal_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
   }
  ]
 }

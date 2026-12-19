@@ -18,55 +18,55 @@
  "levels": {
   "low": {
    "file": "models/thorax_ligaments/ligaments_low.glb",
-   "triangles": 5988,
-   "vertices": 3194,
-   "bytes": 241328,
+   "triangles": 7980,
+   "vertices": 4336,
+   "bytes": 336208,
    "bbox": {
     "min": [
      -0.131327,
      1.078298,
-     -0.092717
+     -0.094701
     ],
     "max": [
      0.131327,
-     1.444585,
-     0.112603
+     1.447424,
+     0.113588
     ]
    }
   },
   "medium": {
    "file": "models/thorax_ligaments/ligaments_medium.glb",
-   "triangles": 14996,
-   "vertices": 7698,
-   "bytes": 565680,
+   "triangles": 19978,
+   "vertices": 10335,
+   "bytes": 768264,
    "bbox": {
     "min": [
-     -0.131383,
+     -0.131337,
      1.078338,
-     -0.092754
+     -0.094539
     ],
     "max": [
-     0.131383,
-     1.444776,
-     0.1126
+     0.131337,
+     1.447321,
+     0.113469
     ]
    }
   },
   "full": {
    "file": "models/thorax_ligaments/ligaments_full.glb",
-   "triangles": 30000,
-   "vertices": 15200,
-   "bytes": 1105860,
+   "triangles": 39990,
+   "vertices": 20341,
+   "bytes": 1488784,
    "bbox": {
     "min": [
      -0.131393,
      1.078323,
-     -0.092754
+     -0.094643
     ],
     "max": [
      0.131393,
-     1.444776,
-     0.112614
+     1.447321,
+     0.113469
     ]
    }
   }
@@ -78,14 +78,14 @@
     "Radiate ligament of head of rib.r"
    ],
    "triangles": {
-    "low": 400,
-    "medium": 1086,
-    "full": 3040
+    "low": 308,
+    "medium": 854,
+    "full": 1914
    },
    "vertices": {
-    "low": 224,
-    "medium": 567,
-    "full": 1544
+    "low": 178,
+    "medium": 451,
+    "full": 981
    },
    "bbox": {
     "min": [
@@ -95,14 +95,14 @@
     ],
     "max": [
      -0.0124,
-     1.443073,
-     -0.015322
+     1.443096,
+     -0.015332
     ]
    },
    "center": [
     -0.018717,
-    1.290632,
-    -0.039601
+    1.290644,
+    -0.039606
    ]
   },
   {
@@ -144,12 +144,12 @@
     "Costotransverse ligament.r"
    ],
    "triangles": {
-    "low": 304,
+    "low": 270,
     "medium": 396,
     "full": 396
    },
    "vertices": {
-    "low": 174,
+    "low": 157,
     "medium": 220,
     "full": 220
    },
@@ -177,14 +177,14 @@
     "External intercostal membrane.r"
    ],
    "triangles": {
-    "low": 1120,
-    "medium": 3032,
-    "full": 6736
+    "low": 860,
+    "medium": 2388,
+    "full": 5350
    },
    "vertices": {
-    "low": 576,
-    "medium": 1532,
-    "full": 3384
+    "low": 446,
+    "medium": 1210,
+    "full": 2691
    },
    "bbox": {
     "min": [
@@ -194,13 +194,13 @@
     ],
     "max": [
      -0.017163,
-     1.355563,
+     1.355566,
      0.112614
     ]
    },
    "center": [
     -0.074278,
-    1.216943,
+    1.216945,
     0.065211
    ]
   },
@@ -210,13 +210,13 @@
     "Internal intercostal membrane.r"
    ],
    "triangles": {
-    "low": 1062,
-    "medium": 2876,
+    "low": 816,
+    "medium": 2264,
     "full": 4720
    },
    "vertices": {
-    "low": 551,
-    "medium": 1458,
+    "low": 428,
+    "medium": 1152,
     "full": 2380
    },
    "bbox": {
@@ -238,19 +238,184 @@
    ]
   },
   {
+   "id": "lig.radiate_sternocostal_r",
+   "source_objects": [
+    "Radiate sternocostal ligaments (built).r"
+   ],
+   "triangles": {
+    "low": 568,
+    "medium": 1574,
+    "full": 2970
+   },
+   "vertices": {
+    "low": 308,
+    "medium": 811,
+    "full": 1509
+   },
+   "bbox": {
+    "min": [
+     -0.028156,
+     1.235623,
+     0.055693
+    ],
+    "max": [
+     -0.00276,
+     1.366555,
+     0.113469
+    ]
+   },
+   "center": [
+    -0.015458,
+    1.301089,
+    0.084581
+   ]
+  },
+  {
+   "id": "lig.costoxiphoid_r",
+   "source_objects": [
+    "Costoxiphoid ligaments (built).r"
+   ],
+   "triangles": {
+    "low": 80,
+    "medium": 222,
+    "full": 312
+   },
+   "vertices": {
+    "low": 44,
+    "medium": 115,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.006963,
+     1.233259,
+     0.093923
+    ],
+    "max": [
+     0.003138,
+     1.243465,
+     0.112571
+    ]
+   },
+   "center": [
+    -0.001913,
+    1.238362,
+    0.103247
+   ]
+  },
+  {
+   "id": "lig.superior_costotransverse_r",
+   "source_objects": [
+    "Superior costotransverse ligaments (built).r"
+   ],
+   "triangles": {
+    "low": 286,
+    "medium": 794,
+    "full": 1782
+   },
+   "vertices": {
+    "low": 165,
+    "medium": 419,
+    "full": 913
+   },
+   "bbox": {
+    "min": [
+     -0.036151,
+     1.1443,
+     -0.084548
+    ],
+    "max": [
+     -0.015133,
+     1.442128,
+     -0.03521
+    ]
+   },
+   "center": [
+    -0.025642,
+    1.293214,
+    -0.059879
+   ]
+  },
+  {
+   "id": "lig.lateral_costotransverse_r",
+   "source_objects": [
+    "Lateral costotransverse ligaments (built).r"
+   ],
+   "triangles": {
+    "low": 248,
+    "medium": 644,
+    "full": 1444
+   },
+   "vertices": {
+    "low": 144,
+    "medium": 342,
+    "full": 742
+   },
+   "bbox": {
+    "min": [
+     -0.052316,
+     1.200454,
+     -0.094643
+    ],
+    "max": [
+     -0.032772,
+     1.447315,
+     -0.030627
+    ]
+   },
+   "center": [
+    -0.042544,
+    1.323884,
+    -0.062635
+   ]
+  },
+  {
+   "id": "lig.lumbocostal_r",
+   "source_objects": [
+    "Lumbocostal ligament (built).r"
+   ],
+   "triangles": {
+    "low": 88,
+    "medium": 248,
+    "full": 336
+   },
+   "vertices": {
+    "low": 46,
+    "medium": 126,
+    "full": 170
+   },
+   "bbox": {
+    "min": [
+     -0.042277,
+     1.111232,
+     -0.05241
+    ],
+    "max": [
+     -0.029567,
+     1.130604,
+     -0.04085
+    ]
+   },
+   "center": [
+    -0.035922,
+    1.120918,
+    -0.04663
+   ]
+  },
+  {
    "id": "lig.radiate_head_of_rib_l",
    "source_objects": [
     "Radiate ligament of head of rib.l"
    ],
    "triangles": {
-    "low": 400,
-    "medium": 1086,
-    "full": 3040
+    "low": 308,
+    "medium": 854,
+    "full": 1914
    },
    "vertices": {
-    "low": 224,
-    "medium": 567,
-    "full": 1544
+    "low": 178,
+    "medium": 451,
+    "full": 981
    },
    "bbox": {
     "min": [
@@ -260,14 +425,14 @@
     ],
     "max": [
      0.025033,
-     1.443073,
-     -0.015322
+     1.443096,
+     -0.015332
     ]
    },
    "center": [
     0.018717,
-    1.290632,
-    -0.039601
+    1.290644,
+    -0.039606
    ]
   },
   {
@@ -309,12 +474,12 @@
     "Costotransverse ligament.l"
    ],
    "triangles": {
-    "low": 304,
+    "low": 270,
     "medium": 396,
     "full": 396
    },
    "vertices": {
-    "low": 174,
+    "low": 157,
     "medium": 220,
     "full": 220
    },
@@ -342,14 +507,14 @@
     "External intercostal membrane.l"
    ],
    "triangles": {
-    "low": 1120,
-    "medium": 3032,
-    "full": 6736
+    "low": 860,
+    "medium": 2388,
+    "full": 5350
    },
    "vertices": {
-    "low": 576,
-    "medium": 1532,
-    "full": 3384
+    "low": 446,
+    "medium": 1210,
+    "full": 2691
    },
    "bbox": {
     "min": [
@@ -359,13 +524,13 @@
     ],
     "max": [
      0.131393,
-     1.355563,
+     1.355566,
      0.112614
     ]
    },
    "center": [
     0.074278,
-    1.216943,
+    1.216945,
     0.065211
    ]
   },
@@ -375,13 +540,13 @@
     "Internal intercostal membrane.l"
    ],
    "triangles": {
-    "low": 1062,
-    "medium": 2876,
+    "low": 816,
+    "medium": 2264,
     "full": 4720
    },
    "vertices": {
-    "low": 551,
-    "medium": 1458,
+    "low": 428,
+    "medium": 1152,
     "full": 2380
    },
    "bbox": {
@@ -400,6 +565,204 @@
     0.061131,
     1.283739,
     -0.060012
+   ]
+  },
+  {
+   "id": "lig.radiate_sternocostal_l",
+   "source_objects": [
+    "Radiate sternocostal ligaments (built).l"
+   ],
+   "triangles": {
+    "low": 568,
+    "medium": 1574,
+    "full": 2970
+   },
+   "vertices": {
+    "low": 308,
+    "medium": 811,
+    "full": 1509
+   },
+   "bbox": {
+    "min": [
+     0.00276,
+     1.235623,
+     0.055688
+    ],
+    "max": [
+     0.028156,
+     1.366522,
+     0.113469
+    ]
+   },
+   "center": [
+    0.015458,
+    1.301072,
+    0.084579
+   ]
+  },
+  {
+   "id": "lig.costoxiphoid_l",
+   "source_objects": [
+    "Costoxiphoid ligaments (built).l"
+   ],
+   "triangles": {
+    "low": 80,
+    "medium": 222,
+    "full": 312
+   },
+   "vertices": {
+    "low": 44,
+    "medium": 115,
+    "full": 160
+   },
+   "bbox": {
+    "min": [
+     -0.003138,
+     1.233259,
+     0.093923
+    ],
+    "max": [
+     0.006963,
+     1.243465,
+     0.112571
+    ]
+   },
+   "center": [
+    0.001913,
+    1.238362,
+    0.103247
+   ]
+  },
+  {
+   "id": "lig.superior_costotransverse_l",
+   "source_objects": [
+    "Superior costotransverse ligaments (built).l"
+   ],
+   "triangles": {
+    "low": 370,
+    "medium": 1026,
+    "full": 2300
+   },
+   "vertices": {
+    "low": 207,
+    "medium": 535,
+    "full": 1172
+   },
+   "bbox": {
+    "min": [
+     0.014119,
+     1.142169,
+     -0.084514
+    ],
+    "max": [
+     0.038304,
+     1.442731,
+     -0.033832
+    ]
+   },
+   "center": [
+    0.026211,
+    1.29245,
+    -0.059173
+   ]
+  },
+  {
+   "id": "lig.lateral_costotransverse_l",
+   "source_objects": [
+    "Lateral costotransverse ligaments (built).l"
+   ],
+   "triangles": {
+    "low": 258,
+    "medium": 718,
+    "full": 1608
+   },
+   "vertices": {
+    "low": 149,
+    "medium": 379,
+    "full": 824
+   },
+   "bbox": {
+    "min": [
+     0.030842,
+     1.200378,
+     -0.0926
+    ],
+    "max": [
+     0.0533,
+     1.447321,
+     -0.027164
+    ]
+   },
+   "center": [
+    0.042071,
+    1.32385,
+    -0.059882
+   ]
+  },
+  {
+   "id": "lig.lumbocostal_l",
+   "source_objects": [
+    "Lumbocostal ligament (built).l"
+   ],
+   "triangles": {
+    "low": 104,
+    "medium": 292,
+    "full": 336
+   },
+   "vertices": {
+    "low": 54,
+    "medium": 148,
+    "full": 170
+   },
+   "bbox": {
+    "min": [
+     0.032055,
+     1.111568,
+     -0.052695
+    ],
+    "max": [
+     0.042754,
+     1.135018,
+     -0.040821
+    ]
+   },
+   "center": [
+    0.037404,
+    1.123293,
+    -0.046758
+   ]
+  },
+  {
+   "id": "lig.sternal_membrane",
+   "source_objects": [
+    "Sternal membrane (built)"
+   ],
+   "triangles": {
+    "low": 606,
+    "medium": 644,
+    "full": 644
+   },
+   "vertices": {
+    "low": 305,
+    "medium": 324,
+    "full": 324
+   },
+   "bbox": {
+    "min": [
+     -0.021566,
+     1.243568,
+     0.049696
+    ],
+    "max": [
+     0.019213,
+     1.397122,
+     0.113194
+    ]
+   },
+   "center": [
+    -0.001176,
+    1.320345,
+    0.081445
    ]
   }
  ]
