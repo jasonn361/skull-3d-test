@@ -219,7 +219,8 @@ def layer_children(reg):
         kids = ['lig.' + k for k in ks]
         if gid:
             cid, gvi, gen = groups_out[gid]
-            out.append({'kind': 'group', 'id': cid, 'label': {'vi': cap(gvi), 'en': cap(gen)}, 'children': kids})
+            # (a tree id is letters, digits, _ and - only: the card id keeps its dot, the tree node links to it)
+            out.append({'kind': 'group', 'id': cid.replace('.', '_'), 'label': {'vi': cap(gvi), 'en': cap(gen)}, 'card': cid, 'children': kids})
         else:
             out.extend(kids)
     return out

@@ -22,7 +22,7 @@
      "children": [
       {
        "kind": "group",
-       "id": "lgg.costovertebral",
+       "id": "lgg_costovertebral",
        "label": {
         "vi": "Khớp đầu sườn",
         "en": "Joint of the head of the rib (costovertebral joint)"
@@ -30,18 +30,20 @@
        "children": [
         "lig.radiate_head_of_rib",
         "lig.intra_articular_costal"
-       ]
+       ],
+       "card": "lgg.costovertebral"
       },
       {
        "kind": "group",
-       "id": "lgg.costotransverse",
+       "id": "lgg_costotransverse",
        "label": {
         "vi": "Khớp sườn – mỏm ngang",
         "en": "Costotransverse joint"
        },
        "children": [
         "lig.costotransverse"
-       ]
+       ],
+       "card": "lgg.costotransverse"
       },
       "lig.external_intercostal_membrane",
       "lig.internal_intercostal_membrane"

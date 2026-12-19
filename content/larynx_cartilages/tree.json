@@ -22,7 +22,7 @@
      "children": [
       {
        "kind": "group",
-       "id": "larynx",
+       "id": "larynx_cartilages",
        "label": {
         "vi": "Các sụn thanh quản",
         "en": "Laryngeal cartilages"
@@ -32,7 +32,8 @@
         "larynx.cricoid_cartilage",
         "larynx.arytenoid_cartilage",
         "larynx.epiglottis"
-       ]
+       ],
+       "card": "larynx"
       }
      ]
     }
