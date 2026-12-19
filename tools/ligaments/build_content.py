@@ -86,6 +86,17 @@ leg_rel = read('content/lower_limb/relations.json')['relations']
 parts, cards, entities, facts = [], [], [], []
 # the info block and tips (tools/ligaments/lig_info.py)
 from lig_info import INFO, SOURCES as INFO_SOURCES, COPY_TIPS, TIPS_SEARCHED
+
+
+def after_colon(s):
+    """sentence case after a label and a colon: "Chỗ bám: dây chằng ..." (tools/caps; proper names and acronyms keep their capital)"""
+    import json as _j, os as _o
+    words = _j.load(open(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'caps', 'proper_words.json')))['words']
+    w = (re.findall(r"[^\W\d_][\w'’]*", s) or [''])[0]
+    if not w or w[0] == w[0].lower() or w in words or w.upper() == w or re.search(r'[A-ZĐ]', w[1:]):
+        return s
+    i = s.index(w)
+    return s[:i] + w[0].lower() + s[i + 1:]
 _src = read('content/sources.json')
 for sid, v in INFO_SOURCES.items():
     if v and sid not in {x['id'] for x in _src['sources']}:
@@ -127,7 +138,7 @@ for i, p in enumerate(report['parts']):
             v = INFO[name][key]
             assert len(v[2]) >= 2 and all(r in known_sources for r in v[2]), (name, key, v[2])
             fid = f'f.l.{name}.{key}'
-            text = {'vi': lab[0] + ': ' + v[1] + '.', 'en': lab[1] + ': ' + v[0] + '.'}
+            text = {'vi': lab[0] + ': ' + after_colon(v[1]) + '.', 'en': lab[1] + ': ' + after_colon(v[0]) + '.'}
             facts.append({'id': fid, 'about': eid, 'kind': kind, 'relation': rel, 'object': {'vi': vi, 'en': en}, 'text': text, 'depth': 'core',
                           'status': 'cross_checked', 'sources': [{'ref': r} for r in v[2]], 'neighbours': []})
             info.append({'vi': text['vi'], 'en': text['en'], 'facts_in_text': [fid]})

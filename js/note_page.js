@@ -8,7 +8,7 @@ import { packPoints, unpackPoints } from './notes_pack.js';
 import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOrder, pagePlace, okPicView, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { fold } from './tree.js';
-import { t, fill, nameOf, getLang } from './i18n.js';
+import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { notice } from './ui.js';
 import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
@@ -2562,7 +2562,7 @@ class NotePage {
     for ( const x of layer.querySelectorAll( '.np-full-head' ) ) x.remove();
     const head = el( 'div', 'np-full-head' );
     const words = el( 'div', 'np-full-words' );
-    words.append( el( 'span', 'np-full-title', nameOf( this.part.name ) ), el( 'span', 'np-full-hint', t( 'np_view_hint' ) ) );
+    words.append( el( 'span', 'np-full-title', nameCap( this.part.name ) ), el( 'span', 'np-full-hint', t( 'np_view_hint' ) ) );
     const snap = button( 'np-full-snap' );
     snap.id = 'np-full-snap';
     snap.append( icon( 'camera', 20 ), el( 'span', 'np-full-snap-word', t( 'np_full_snap' ) ) );
@@ -4765,7 +4765,7 @@ class NotePage {
   showHead( name, place ) {
     const n = this.pageHead && this.pageHead.querySelector( '.np-name' );
     if ( ! n || this.closed ) return;
-    if ( name == null ) { n.textContent = nameOf( this.headNames() ); this.syncHead(); this.root.classList.remove( 'np-other' ); return; }
+    if ( name == null ) { n.textContent = nameCap( this.headNames() ); this.syncHead(); this.root.classList.remove( 'np-other' ); return; }
     n.textContent = name;
     this.place.textContent = place;
     this.root.classList.add( 'np-other' );
