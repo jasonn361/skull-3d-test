@@ -39,7 +39,7 @@
      "children": [
       {
        "kind": "group",
-       "id": "lgg.temporomandibular",
+       "id": "lgg_temporomandibular",
        "label": {
         "vi": "Khớp thái dương – hàm dưới",
         "en": "Temporomandibular joint"
@@ -50,7 +50,8 @@
         "lig.lateral_temporomandibular",
         "lig.sphenomandibular",
         "lig.stylomandibular"
-       ]
+       ],
+       "card": "lgg.temporomandibular"
       }
      ]
     }
