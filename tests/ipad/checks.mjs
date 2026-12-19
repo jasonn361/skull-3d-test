@@ -1,6 +1,10 @@
 // The flows a student goes through on an iPad, each run in a fresh tab (empty storage) in portrait
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const SECTION = '?section=lower_limb'; // the region with every feature (cards, notes, review, exam)
 const rx = ( vi, en ) => new RegExp( vi + '|' + en, 'i' );
@@ -75,13 +79,16 @@ export const CHECKS = [
         const seen = new Set(); const off = () => seen.add( v.renderer.getPixelRatio() );
         v.on( 'frame', off );
         for ( let i = 0; i < 8; i ++ ) { v.controls._rotateLeft( 0.05 ); v.controls.update(); v.requestRender( true ); await wait( 60 ); }
-        await wait( 600 );
+        for ( let i = 0; i < 40 && v.moving; i ++ ) await wait( 250 ); // (the sharp frame at rest)
+        for ( let i = 0; i < 40 && v.renderer.getPixelRatio() !== v.highRatio; i ++ ) await wait( 250 ); // (a slow software frame)
         v.listeners.frame = v.listeners.frame.filter( ( f ) => f !== off );
-        const out = { ratios: [ ...seen ], high: v.highRatio, scale: v.moveScale };
+        const out = { ratios: [ ...seen ], high: v.highRatio, scale: v.moveScale, rest: v.renderer.getPixelRatio() };
         delete window.devicePixelRatio; v.renderer.setPixelRatio( v.highRatio ); v.requestRender();
         return out;
       } );
-      t.ok( turn.scale < 1 || ( turn.ratios.length === 1 && turn.ratios[ 0 ] === turn.high ), 'turning on a 2x screen stays sharp: one picture size, ' + turn.high + 'x (seen ' + turn.ratios.join( ', ' ) + ')' );
+      // (perf pass 2: the moving picture follows the frame rate, sharp down to 1x in a few steps; the slow cloud browser
+      // steps down; at rest it is sharp again)
+      t.ok( turn.scale < 1 || ( turn.ratios.every( ( r ) => r >= 1 && r <= turn.high ) && turn.ratios.length <= 4 && turn.rest === turn.high ), 'turning on a 2x screen: never under 1x, a few sizes at most, sharp at rest (seen ' + turn.ratios.join( ', ' ) + '; at rest ' + turn.rest + 'x)' );
       // 3. a tap on a muscle: its outline is on screen soon after, before the spread is worked out
       const pt = await p.evaluate( () => {
         const v = window.skullApp.viewer;
@@ -136,9 +143,39 @@ export const CHECKS = [
       t.ok( !! slide, 'the spread slider is there' );
       if ( slide ) {
         t.ok( slide.ms < 8, 'a move of the spread slider takes ' + slide.ms + ' ms of work (budget 8)' );
-        t.ok( slide.ratios.length <= 1, 'the slider never changes the picture size (' + slide.ratios.join( ', ' ) + ')' );
+        t.ok( slide.ratios.length <= 4 && slide.ratios.every( ( r ) => r >= 1 ), 'the slider keeps the picture at 1x or sharper, a few sizes at most (' + slide.ratios.join( ', ' ) + ')' );
       }
       await t.shot( 'spread-slider' );
+    },
+  },
+  {
+    // (perf pass 2, 2026-12-18: "super laggy even with muscles + bones + all regions") the whole body with every layer:
+    // the page's work after it opened is over soon (no spread worked out ahead), the detailed copy is not loaded ahead,
+    // a frame's own work and a muscle's motion frame fit their budgets
+    id: 'perfbig', title: 'Speed of the whole body with every layer: quiet soon after opening, light frames', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      await p.evaluate( () => { window.__lt = []; new PerformanceObserver( ( l ) => { for ( const e of l.getEntries() ) window.__lt.push( [ e.startTime, e.duration ] ); } ).observe( { type: 'longtask' } ); } );
+      const t0 = await p.evaluate( () => performance.now() );
+      await p.waitForTimeout( 20000 );
+      const t1 = await p.evaluate( () => performance.now() );
+      await p.waitForTimeout( 10000 );
+      const late = await p.evaluate( ( t1 ) => window.__lt.filter( ( x ) => x[ 0 ] > t1 ).reduce( ( a, x ) => a + x[ 1 ], 0 ), t1 );
+      t.ok( late < 500, '20 to 30 s after opening the page is quiet (' + Math.round( late ) + ' ms of long tasks, budget 500)' );
+      const r = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, R = v.renderer, w = v.width, h = v.height;
+        R.setSize( 1, 1, false );
+        const ts = [];
+        for ( let i = 0; i < 20; i ++ ) { v.controls._rotateLeft( 0.02 ); v.controls.update(); const a = performance.now(); v.renderNow(); ts.push( performance.now() - a ); }
+        R.setSize( w, h, false ); v.width = 0; v.resize();
+        ts.sort( ( a, b ) => a - b );
+        return { parts: v.parts.size, kept: [ ...v.kept.keys() ], frame: +ts[ 10 ].toFixed( 1 ) };
+      } );
+      t.ok( ! r.kept.includes( 'full' ), 'the detailed copy of the whole body is not loaded ahead (in memory: ' + r.kept.join( ', ' ) + ')' );
+      t.ok( r.frame < 15, 'one frame of ' + r.parts + ' parts takes ' + r.frame + ' ms of the page\'s own work (budget 15)' );
+      await t.shot( 'whole-body' );
     },
   },
   {
@@ -718,6 +755,69 @@ export const CHECKS = [
           t.ok( r.kind === 'point_it' && r.type === 'landmark' && r.ids > 1 && r.names === false, 'a "tap it" landmark question shows the places that can be tapped, without names (' + r.ids + ' on ' + r.part + ')' );
           await t.shot( 'tap-it-places', p );
         }
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // the person (2026-12-17/18): "not all titles and headers and text follow proper capitalization" and
+    // "newly added stuff have bad naming like show_all". Every name, title, button and text in sentence case
+    // in both languages, and no code ids or keys anywhere on screen. Content rules: tools/caps/check.mjs
+    // (run here too when the repository is at hand); screen rules: L.textProblems. Every layer is turned on
+    // so the newest layers (muscles, ligaments, nerves, cartilages) are walked: the parts list, a card of
+    // each kind with every tab, the Display menu, the region picker, the review dashboard and a question.
+    id: 'names', title: 'Capitalization and real names: sentence case everywhere, no raw ids or keys', orientations: [ 'portrait' ],
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const tool = path.join( repo, 'tools', 'caps', 'check.mjs' );
+      if ( fs.existsSync( tool ) ) {
+        const r = spawnSync( process.execPath, [ tool ], { encoding: 'utf8' } );
+        const lines = ( r.stdout || '' ).trim().split( '\n' );
+        t.ok( r.status === 0, 'content: every name, label and sentence in sentence case (tools/caps/check.mjs)', lines.slice( 0, 12 ).join( ' | ' ) );
+      }
+      const pf = [ path.join( repo, 'tools', 'caps', 'proper_words.json' ) ].find( ( f ) => fs.existsSync( f ) );
+      const proper = pf ? JSON.parse( fs.readFileSync( pf, 'utf8' ) ).words : [];
+      for ( const [ sec, lang ] of [ [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-upper_limb--bone-muscle-ligament-nerve', 'en' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'vi' ], [ 'mix-skull--bone-muscle-ligament-nerve', 'en' ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec + '&lang=' + lang );
+        await L.dismissHints( p );
+        const found = { raw: new Set(), lower: new Set(), title: new Set(), key: new Set() };
+        const scan = async ( where ) => { const r = await L.textProblems( p, proper ); for ( const k of Object.keys( found ) ) for ( const x of r[ k ] ) found[ k ].add( where + ': ' + x ); };
+        await scan( 'main' );
+        await p.evaluate( () => window.skullApp.setPartsOpen( true ) ); await p.waitForTimeout( 700 );
+        for ( let k = 0; k < 3; k ++ ) { await p.evaluate( () => document.querySelectorAll( '#parts-tree [aria-expanded="false"]' ).forEach( ( b ) => b.click() ) ); await p.waitForTimeout( 300 ); }
+        await scan( 'parts list' );
+        if ( lang === 'vi' && /upper_limb--bone/.test( sec ) ) await t.shot( 'names-parts-list-' + lang, p );
+        // one part of each kind: a bone, a muscle, a ligament, a nerve, a cartilage, a group
+        const picks = await p.evaluate( () => { const seen = {}, out = []; for ( const r of document.querySelectorAll( '#parts-tree .tr-part' ) ) { const id = r.dataset.id, k = id.includes( '.' ) ? id.split( '.' )[ 0 ] : 'bone'; if ( ! seen[ k ] ) { seen[ k ] = 1; out.push( id ); } } return out.slice( 0, 6 ); } );
+        await p.evaluate( () => window.skullApp.setPartsOpen( false ) );
+        for ( const id of picks ) {
+          await p.evaluate( ( x ) => window.skullApp.pickFromList( x ), id ); await p.waitForTimeout( 1200 );
+          const tabs = p.locator( '[id^=card-tab-]' );
+          for ( let i = 0; i < await tabs.count(); i ++ ) { if ( ! await tabs.nth( i ).isVisible() ) continue; await tabs.nth( i ).tap().catch( () => {} ); await p.waitForTimeout( 450 ); await scan( 'card ' + id + ' tab ' + ( i + 1 ) ); }
+        }
+        await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 400 );
+        await p.tap( '#btn-display' ).catch( () => {} ); await p.waitForTimeout( 500 ); await scan( 'display menu' ); await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        await p.tap( '#section-btn' ).catch( () => {} ); await p.waitForTimeout( 700 ); await scan( 'region picker' );
+        await p.evaluate( () => document.querySelectorAll( '.picker-x' ).forEach( ( b ) => b.offsetParent && b.click() ) ); await p.waitForTimeout( 400 );
+        if ( await p.locator( '#btn-review' ).isVisible().catch( () => false ) ) {
+          await p.tap( '#btn-review' ); await p.waitForTimeout( 1200 ); await scan( 'review' );
+          // a multiple choice question, answered: its option buttons and the answer lines
+          const asked = await p.evaluate( async () => { const f = window.skullApp?.review; if ( ! f?.beginQuiz ) return false; const k = f.saved.kinds; f.saved.kinds = [ 'mcq', 'name_it' ]; f.saved.scope = 'section'; f.beginQuiz( 'quick' ); f.saved.kinds = k; await new Promise( ( r ) => setTimeout( r, 1500 ) ); return !! document.querySelector( '#review-panel .rv-option' ); } ).catch( () => false );
+          if ( asked ) {
+            await scan( 'question' );
+            await p.evaluate( () => { const o = document.querySelectorAll( '#review-panel .rv-option' ); ( o[ 1 ] || o[ 0 ] )?.click(); } ); await p.waitForTimeout( 800 );
+            await scan( 'answered question' );
+            // a "why" line under the answer stands alone: it starts with a capital
+            const why = await p.evaluate( () => [ ...document.querySelectorAll( '#review-panel .rv-fact, #review-panel .rv-answer' ) ].map( ( e ) => e.innerText.trim() ).filter( ( x ) => /^\p{Ll}/u.test( x ) ) );
+            for ( const w of why ) found.lower.add( 'answer line: ' + w.slice( 0, 60 ) );
+            if ( lang === 'vi' && /skull--bone/.test( sec ) ) await t.shot( 'names-question-' + lang, p );
+          }
+        }
+        const tag = sec.replace( /^mix-|--.*$/g, '' ) + ' ' + lang;
+        t.ok( ! found.raw.size, tag + ': no code ids or keys on screen', [ ...found.raw ].slice( 0, 10 ).join( ' | ' ) );
+        t.ok( ! found.key.size, tag + ': every text key has its text', [ ...found.key ].slice( 0, 10 ).join( ' | ' ) );
+        t.ok( ! found.lower.size, tag + ': every standalone name, title and button starts with a capital', [ ...found.lower ].slice( 0, 10 ).join( ' | ' ) );
+        t.ok( ! found.title.size, tag + ': no Title Case or stray capitals in labels', [ ...found.title ].slice( 0, 10 ).join( ' | ' ) );
         await ctx.close();
       }
     },

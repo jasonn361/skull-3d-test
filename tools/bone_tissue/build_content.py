@@ -154,7 +154,7 @@ def main():
 
     # ---------------- cards
     def card(cid, ctype, names):
-        names = dict(names, vi=names['vi'][:1].upper() + names['vi'][1:], en=names['en'][:1].upper() + names['en'][1:])
+        names = dict(names)  # stored lower case like every other name; the page capitalises it where it stands alone (tools/caps)
         fs = by_about.get(cid, [])
         assert any(f['depth'] == 'core' for f in fs), cid
         text = {'core': [], 'extra': []}

@@ -1,5 +1,5 @@
 // The landmark feature uses the existing card, parts tree and Display menu.
-import { fill, getLang, nameOf, t } from './i18n.js';
+import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { $, notice } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
@@ -68,13 +68,19 @@ export async function prepareFeature( section, options = {} ) {
   // the shaded regions, beside the landmark file: one file for the three levels (the lower limb),
   // or one file per level (regions_files, the skull: only the level in use is downloaded)
   const beside = ( name ) => besideAll( section.landmarksUrl, name );
+  // a joined view: each member's own landmark file (undefined: could not be read), read once
+  let members = null;
+  const memberFiles = () => members ||= Promise.all( ( Array.isArray( section.landmarksUrl ) ? section.landmarksUrl : [] ).map( ( u ) => fetch( u ).then( ( r ) => r.ok ? r.json() : undefined ).catch( () => undefined ) ) );
   const files = data.regions_files;
   if ( files && typeof files === 'object' && Array.isArray( section.landmarksUrl ) ) {
     // (2026-12-18) a joined view where one member keeps one file per level (the skull) and the others one file
     // for all levels (its muscles): each member's own file
     const level = files[ options.level ] ? options.level : files.medium ? 'medium' : Object.keys( files )[ 0 ];
     const own = async ( u, name ) => { const r = await fetch( u.replace( /[^/]+$/, name ), { cache: 'no-cache' } ); return r.ok ? r.json() : null; };
-    const each = async ( lv ) => joinJson( await Promise.all( section.landmarksUrl.map( async ( u ) => ( await own( u, files[ lv ] ) ) || own( u, 'landmark_regions.json' ) ) ) );
+    // (2026-12-18) which members keep one file per level: asked of each member's own landmark file, so the others'
+    // missing per-level files are never requested (four failed downloads in the whole-body view)
+    const perLevel = ( await memberFiles() ).map( ( d ) => d === undefined || !! d?.regions_files );
+    const each = async ( lv ) => joinJson( await Promise.all( section.landmarksUrl.map( async ( u, i ) => ( perLevel[ i ] && await own( u, files[ lv ] ) ) || own( u, 'landmark_regions.json' ) ) ) );
     data.regions = await each( level );
     if ( ! data.regions ) throw new Error( 'Landmark regions: none' );
     data.regions.loaded = [ level ];
@@ -93,7 +99,7 @@ export async function prepareFeature( section, options = {} ) {
       const response = Array.isArray( url ) ? null : await fetch( url, { cache: 'no-cache' } );
       // (a region with members: each member's file that exists; the pelvis has no typical areas, the leg has)
       const patches = Array.isArray( url )
-        ? joinJson( await Promise.all( url.map( ( u ) => readJson( u ).catch( () => null ) ) ) )
+        ? await ( async () => { const own = await memberFiles(); return joinJson( await Promise.all( url.map( ( u, i ) => ( own[ i ] === undefined || own[ i ]?.landmarks?.some( ( m ) => m.typical_area === true ) ) ? readJson( u ).catch( () => null ) : null ) ) ); } )()
         : response.ok ? await response.json() : null;
       if ( patches?.version === 1 && patches.marks ) data.regions.patches = patches;
     } catch { data.regions.patches = null; }   // without them a typical area keeps its plain region
@@ -694,7 +700,7 @@ class LandmarkFeature {
     const bone = this.viewer.parts.get( entry.part )?.def;
     const regions = this.app.tree.ui.groups;
     const regionNames = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) );
-    list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameOf( bone ) ) );
+    list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameCap( bone ) ) );
     if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( ' · ' ) ) );
     return list;
   }
