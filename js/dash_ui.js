@@ -2,7 +2,7 @@
 // the progress tree, the activity bars, her last tests, and "answer review" (one question at a
 // time with her answer and the right one, the model beside it). Drawn by feat_review.js; the
 // numbers come from dash.js. One language at a time.
-import { fill, getLang, nameOf, t } from './i18n.js';
+import { fill, getLang, nameCap, nameOf, t, whyLine } from './i18n.js';
 import { btn, dashBack, el } from './review_ui.js';
 import { DASH_KINDS } from './dash.js';
 import { answerLine, askedLine, saidLine } from './exam.js';
@@ -295,7 +295,7 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
     const list = el( 'div', 'rv-options' );
     for ( const o of v.options ) {
       const b = el( 'div', 'rv-option' );
-      b.textContent = nameOf( o.names ) || o.key;
+      b.textContent = nameCap( o.names ) || o.key;
       const isRight = right.includes( o.key ), isMine = mine.has( o.key );
       if ( isRight && ( isMine || v.kind !== 'choose_all' ) ) b.classList.add( 'right' );
       else if ( isMine ) b.classList.add( 'wrong' );
@@ -315,7 +315,7 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
   if ( v.kind === 'mcq' && v.options ) {
     const o = v.options.find( ( x ) => right.includes( x.key ) );
     const why = o && ( textOf( o.whyText ) || ( () => { const w = engine.why( engine.question( v.qid ), o.key ); const f = w && w.fact && engine.facts.get( w.fact ); return f && engine.shown( f ) ? textOf( f.text ) : ''; } )() );
-    if ( why ) box.append( el( 'p', 'rv-fact', why ) );
+    if ( why ) box.append( el( 'p', 'rv-fact', whyLine( nameOf( o.names ), why ) ) );
   }
   if ( v.kind === 'point_it' || v.kind === 'name_it' || v.template === 'identity' ) box.append( el( 'p', 'rv-note', t( 'dash_on_model' ) ) );
   const nav = el( 'div', 'rv-row' );
