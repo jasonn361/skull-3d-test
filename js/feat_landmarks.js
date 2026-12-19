@@ -1,5 +1,5 @@
 // The landmark feature uses the existing card, parts tree and Display menu.
-import { fill, getLang, nameOf, t } from './i18n.js';
+import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { $, notice } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
@@ -700,7 +700,7 @@ class LandmarkFeature {
     const bone = this.viewer.parts.get( entry.part )?.def;
     const regions = this.app.tree.ui.groups;
     const regionNames = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) );
-    list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameOf( bone ) ) );
+    list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameCap( bone ) ) );
     if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( ' · ' ) ) );
     return list;
   }

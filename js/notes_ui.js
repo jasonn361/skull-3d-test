@@ -8,7 +8,7 @@ import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, dele
 import { compareHlc } from './review.js';
 import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds } from './sections.js';
 import { fold } from './tree.js';
-import { t, fill, nameOf, getLang, addSectionText } from './i18n.js';
+import { addSectionText, fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { notice } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
@@ -517,7 +517,7 @@ class NotesFeature {
       const btn = button( 'note-group-btn' + ( n ? '' : ' empty' ) );
       btn.dataset.group = g.id;
       btn.setAttribute( 'aria-label', nameOf( g.names ) + ', ' + ( n ? fill( t( 'notes_page_count' ), { n } ) : t( 'group_notes_new' ) ) );
-      btn.append( el( 'span', 'note-group-name', nameOf( g.names ) ) );
+      btn.append( el( 'span', 'note-group-name', nameCap( g.names ) ) );
       if ( n ) btn.append( el( 'span', 'note-group-n', String( n ) ) );
       btn.addEventListener( 'click', () => {
         const info = this.groupInfo( g.id );
@@ -1193,7 +1193,7 @@ class NotesFeature {
       const grid = el( 'div', 'note-thumbs' );
       for ( const h of marked ) {
         const b = this.thumbButton( h, 0, () => this.openMarked( h ) );
-        const label = h.title ? h.title : nameOf( h.name );
+        const label = h.title ? h.title : nameCap( h.name );
         b.setAttribute( 'aria-label', h.title ? h.title + ' · ' + nameOf( h.name ) : label );
         b.append( el( 'span', 'note-thumb-name', label ) );
         grid.append( b );
@@ -1209,7 +1209,7 @@ class NotesFeature {
         if ( g.sets ) rows.push( el( 'h4', 'my-notes-kind', t( 'my_notes_sets' ) ) );
         else if ( i === 1 && groups[ 0 ].sets ) rows.push( el( 'h4', 'my-notes-kind', t( 'my_notes_parts' ) ) );
         // (a part with notes whose tree could not be read stays under its own section, with no heading)
-        if ( g.names ) rows.push( el( 'h4', 'my-notes-group', nameOf( g.names ) ) );
+        if ( g.names ) rows.push( el( 'h4', 'my-notes-group', nameCap( g.names ) ) );
         for ( const p of g.parts ) rows.push( this.myRow( p, tr, here ) );
       } );
       if ( ! rows.length ) continue;
@@ -1290,7 +1290,7 @@ class NotesFeature {
     const words = this.boxWords || {};
     row.dataset.find = fold( [ names && names.vi, names && names.en, p.note && p.note.text, ...p.pages.map( ( h ) => h.title ), ...p.pages.map( ( h ) => words[ h.id ] ) ].filter( Boolean ).join( ' ' ) );
     const top = el( 'span', 'my-notes-top' );
-    top.append( el( 'span', 'my-notes-name', nameOf( names ) ) );
+    top.append( el( 'span', 'my-notes-name', nameCap( names ) ) );
     const set = isGroup( p.id ) && this.sets?.get( p.id );
     if ( set ) {
       const n = new Set( set.parts.map( ( x ) => x.replace( /_[rl]$/, '' ) ) ).size;
@@ -1317,7 +1317,7 @@ class NotesFeature {
     row.dataset.find = fold( [ p.name && p.name.vi, p.name && p.name.en, p.note && p.note.text ].filter( Boolean ).join( ' ' ) );
     row.setAttribute( 'aria-expanded', String( open ) );
     const top = el( 'span', 'my-notes-top' );
-    top.append( el( 'span', 'my-notes-name', nameOf( p.name ) ) );
+    top.append( el( 'span', 'my-notes-name', nameCap( p.name ) ) );
     if ( p.pages.length ) top.append( el( 'span', 'my-notes-pages', fill( t( 'my_notes_pages' ), { n: p.pages.length } ) ) );
     row.append( top );
     row.addEventListener( 'click', () => { if ( open ) m.open.delete( p.id ); else m.open.add( p.id ); this.fillMyNotes(); } );

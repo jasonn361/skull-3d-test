@@ -52,7 +52,7 @@
 .rel-two .rel-more { display: none; }
 
 .rel-title { display: flex; align-items: center; gap: 9px; margin: 6px 0; font-weight: 650; font-size: 16px; }
-.rel-sub { margin: 6px 0 2px 30px; font-size: 12.5px; font-weight: 650; letter-spacing: 0.3px; text-transform: uppercase; }
+.rel-sub { margin: 6px 0 2px 30px; font-size: 12.5px; font-weight: 650; }
 .rel-two .rel-sub { margin-left: 6px; }
 .rel-sub-origin { color: var(--rel-origin); }
 .rel-sub-insertion { color: var(--rel-insertion); }
