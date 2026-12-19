@@ -679,12 +679,17 @@ function atRest() {
   return new Promise( ( resolve ) => { if ( ! viewer.moving ) resolve(); else restWaiters.push( resolve ); } );
 }
 
+const FULL_PRELOAD_MAX = 250000; // triangles of a view's detailed level above which it is not loaded ahead
 function preloadFull() {
   if ( preloaded || ! auto ) return;
   preloaded = true;
   // not on a data saver, and not when the device ended at Low last time (the slowest devices,
   // where Full would mostly cost memory): Full is then loaded only when it is wanted (applyDetail)
   if ( navigator.connection?.saveData || savedDetail?.L === 0 || guard.isOff( 'full' ) ) return;
+  // (2026-12-18, perf pass 2) nor for a very large view (several regions with several layers): its detailed copy is
+  // tens of megabytes to download and hundreds to hold, parsed on the page while she works; it is loaded when the
+  // detail governor asks for it
+  if ( ( manifest.levels.full?.triangles || 0 ) > FULL_PRELOAD_MAX ) return;
   loadInBackground( 'full' );
 }
 
