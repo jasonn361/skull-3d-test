@@ -1091,7 +1091,7 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  setOutlines( on ) { this.outlines = !! on; this.applyVisibility(); this.requestRender(); }
+  setOutlines( on ) { this.outlines = !! on; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
     this.applyColours();
@@ -1185,8 +1185,10 @@ export class Viewer {
     if ( show ) this.xray.geometry = p.mesh.geometry;
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
     // the blue outline and its rim go with the x-ray (they need its stencil marks)
+    // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is
+    // selected": the blue outline too; the selection still shows by its see-through overlay)
     for ( const m of [ this.selRim, this.selLine ] ) {
-      m.visible = show;
+      m.visible = show && this.outlines;
       m.matrix.copy( this.xray.matrix );
       m.matrixWorldNeedsUpdate = true;
       m.geometry = this.xray.geometry;
@@ -1238,8 +1240,8 @@ export class Viewer {
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh ) continue;
-      // the selected part keeps its outline even with outlines off (not when it is drawn plain)
-      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain ) );
+      // (outlines off: none at all, the selected part's included; person 2026-12-19)
+      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && this.outlines;
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;

@@ -138,4 +138,9 @@ def main():
     print(f'LAYER CHECK: PASS ({total} parts complete)')
 
 
+
+# (the stray-lines check: every layer's own model has its inner lines baked, tools/baked_lines/check.py)
+import subprocess
+if subprocess.run([sys.executable, '-I', 'tools/baked_lines/check.py']).returncode:
+    sys.exit(1)
 main()

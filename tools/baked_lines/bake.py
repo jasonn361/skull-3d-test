@@ -12,6 +12,11 @@ import glbio
 js = open('js/inner-lines.js').read()
 DEG = {m: tuple(map(float, re.search(m + r":\s*\{[^}]*full:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)", js).groups())) for m in ('bone', 'tooth')}
 MIN_RUN = float(re.search(r"MIN_RUN = \{[^}]*full:\s*([\d.]+)", js).group(1))
+# soft tissue (person 2026-12-19: "the muscles are poorly modeled with stray lines everywhere"): the bone rule drew
+# every facet fold of the muscle, ligament and nerve meshes (thin sheets, tendon edges) as a short stray stroke.
+# Soft parts keep only long, sharp folds; their outline is drawn by the outline pass as for every part.
+SOFT = {'muscle', 'ligament', 'nerve', 'vessel'}
+SOFT_RULE = tuple(float(x) for x in os.environ.get('SOFT', '70,85,0.015').split(','))  # ridge deg, valley deg, shortest run m
 TOOTH = tuple(float(x) for x in os.environ.get('TOOTH', '35,20,0.0015').split(','))  # ridge deg, valley deg, shortest run m
 # the inside-bone view (code-made models; its spongy-bone lattice has some 87,000 crease edges, a
 # 6 MB file and as many line quads on every level, also on the light levels slow devices fall back to)
@@ -109,6 +114,8 @@ if __name__ == '__main__':
                 # teeth (2026-12-17): their grooves and ridges baked here, in place of the on-screen
                 # crease pass of edge-ink.js (whose light-model facets drew stray strokes)
                 edges = creases(V, F, TOOTH[0], TOOTH[1], TOOTH[2], any_order=True)
+            elif mat.get(pid) in SOFT:
+                edges = creases(V, F, SOFT_RULE[0], SOFT_RULE[1], SOFT_RULE[2])
             elif (region, pid) in SCANNED:
                 cfg = SCANNED[(region, pid)]
                 edges = creases(V, F, cfg['ridge'], cfg['valley'], cfg['min_run'], face_ok=scanned_faces_ok(V, F, cfg))
@@ -117,7 +124,7 @@ if __name__ == '__main__':
                 edges = creases(V, F, r, v, MIN_RUN)
             parts.append({'id': pid, 'edges': edges})
         out = f'models/{region}/baked_lines.json'
-        json.dump({'version': 1, 'region': region, 'from': os.path.basename(glb), 'angles': DEG, 'min_run_m': MIN_RUN,
+        json.dump({'version': 1, 'region': region, 'from': os.path.basename(glb), 'angles': DEG, 'min_run_m': MIN_RUN, 'soft_rule': list(SOFT_RULE),
                    'about': 'inner crease lines baked from the full level (tools/baked_lines/bake.py); each edge: a xyz, b xyz, face normal 1, face normal 2',
                    'parts': parts}, open(out, 'w'), separators=(',', ':'))
         done.append(region)
