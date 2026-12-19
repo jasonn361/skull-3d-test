@@ -25,6 +25,13 @@ from the middle of the patella's border and stop short of the tibia, so both are
   between     lies on the bones and the collateral ligaments, pushed clear of them, blending with the joint
               capsule as the sources describe; 1 mm thick.
 
+Patellar ligament: Z-Anatomy draws it as the lower end of "Rectus femoris muscle.r" (no object of its own). The
+faces of that mesh reaching below the apex of the patella (z < PATELLA_APEX_Z) are copied out (points above it brought
+down to its level, a straight cut), moved 0.2 mm
+outwards along their normals (so the copy does not flicker against the muscle when both layers are on), and saved
+as "Patellar ligament (built).r": apex of the patella -> tibial tuberosity (Wikipedia "Patellar tendon", Kenhub
+"The knee joint", Y Hà Nội).
+
     /tmp/bvenv/bin/python tools/ligaments/knee.py in.blend out.blend
 """
 import sys
@@ -72,6 +79,7 @@ SHEETS = {
 SHEET_AVOID = ['Femur.r', 'Tibia.r', 'Patella.r',
                'Superficial part of tibial collateral ligament.r', 'Fibular collateral ligament.r']
 THICK = 1.0 * MM
+PATELLA_APEX_Z = 0.4235   # m (Blender z): the apex of Z-Anatomy's right patella is at 423.8 mm
 AXIS = (-0.075, 0.020)   # m: the knee's long axis (Blender x, y), between the condyles
 
 
@@ -251,5 +259,28 @@ if __name__ == '__main__':
         coll.objects.link(ob)
         print(name, 'rows', grid.shape[0], 'z mm', round(grid[..., 2].min() / MM, 1), '-', round(grid[..., 2].max() / MM, 1),
               'clearance mm', worst)
+    # patellar ligament: the part of the rectus femoris mesh below the patella's apex
+    src = bpy.data.objects['Rectus femoris muscle.r']
+    ev = src.evaluated_get(dg)
+    me = ev.to_mesh()
+    W = ev.matrix_world
+    vs = [W @ v.co for v in me.vertices]
+    nr = [(W.to_3x3() @ v.normal).normalized() for v in me.vertices]
+    # faces that reach below the apex; their vertices above it are brought down onto the apex's level, so the cut
+    # is a clean straight edge where the ligament meets the patella
+    keep = [list(p.vertices) for p in me.polygons if any(vs[i].z < PATELLA_APEX_Z for i in p.vertices)]
+    used = sorted({i for f in keep for i in f})
+    at = {old: new for new, old in enumerate(used)}
+    def place(i):
+        q = vs[i] + nr[i] * 0.0002
+        q.z = min(q.z, PATELLA_APEX_Z)
+        return tuple(q)
+    pl = bpy.data.meshes.new('Patellar ligament (built).r')
+    pl.from_pydata([place(i) for i in used], [], [[at[i] for i in f] for f in keep])
+    pl.update()
+    coll.objects.link(bpy.data.objects.new('Patellar ligament (built).r', pl))
+    zs = [vs[i].z for i in used]
+    print('patellar ligament: kept', len(keep), 'of', len(me.polygons), 'faces; z mm', round(min(zs) * 1000, 1), '-', round(max(zs) * 1000, 1))
+    ev.to_mesh_clear()
     bpy.ops.wm.save_as_mainfile(filepath=sys.argv[2])
     print('saved', sys.argv[2])

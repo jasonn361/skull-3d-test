@@ -432,6 +432,21 @@
    "wp-anterior-meniscofemoral",
    "rp-medial-patellar-retinaculum"
   ],
+  "lig.patellar": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint",
+   "wp-posterior-meniscofemoral",
+   "wp-anterior-meniscofemoral",
+   "rp-medial-patellar-retinaculum"
+  ],
   "lig.anterior_meniscofemoral": [
    "tma-hip-joint",
    "kh-hip-joint",

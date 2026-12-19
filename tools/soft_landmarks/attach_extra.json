@@ -298,6 +298,12 @@
    "femur"
   ]
  },
+ "lig.patellar": {
+  "attachments": [
+   "patella",
+   "tibia"
+  ]
+ },
  "lig.anterior_meniscofemoral": {
   "attachments": [
    "femur"

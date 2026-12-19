@@ -947,6 +947,59 @@
    "neighbours": []
   },
   {
+   "id": "f.l.patellar.o",
+   "about": "lig.patellar",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng bánh chè",
+    "en": "patellar ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: đỉnh xương bánh chè tới lồi củ chày.",
+    "en": "Attachments: the apex of the patella to the tibial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-patellar-tendon"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "yhn-lower-limb-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.patellar.a",
+   "about": "lig.patellar",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng bánh chè",
+    "en": "patellar ligament"
+   },
+   "text": {
+    "vi": "Chức năng: phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày.",
+    "en": "Function: the lower continuation of the quadriceps femoris tendon, from the patella to the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-patellar-tendon"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.anterior_meniscofemoral.o",
    "about": "lig.anterior_meniscofemoral",
    "kind": "attachment",

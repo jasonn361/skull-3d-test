@@ -1,10 +1,10 @@
 """Part list for the right lower limb's ligaments and joint capsules (phase H step 1, 2026-12-18):
 part id <- Z-Anatomy object name(s) (collection '3: Joints'). Built with the muscle steps: LAYER=ligament
 (tools/muscles/run_all.sh). The order here is the node order in every GLB and in manifest.json.
-Left out on purpose: the patellar ligament (in Z-Anatomy it is the end of the rectus femoris mesh, already shown
-with the muscles), the ankle joint capsule and the anterior tibiotalar part of the deltoid ligament (Z-Anatomy
+Left out on purpose: the ankle joint capsule and the anterior tibiotalar part of the deltoid ligament (Z-Anatomy
 has no model of them). (2026-12-19: the foot's ligaments were added, the long plantar one trimmed by tools/ligaments/foot.py; the
-meniscofemoral ligaments and patellar retinacula built by tools/ligaments/knee.py)."""
+meniscofemoral ligaments, patellar retinacula and patellar ligament (cut from the rectus femoris mesh, where
+Z-Anatomy draws it) built by tools/ligaments/knee.py)."""
 PARTS = [
     # hip joint
     ('lig.hip_capsule_r', ['Articular capsule of hip joint.r', 'Frenula capsulae.r']),
@@ -27,6 +27,7 @@ PARTS = [
     ('lig.oblique_popliteal_r', ['Oblique popliteal ligament.r']),
     ('lig.arcuate_popliteal_r', ['Arcuate popliteal ligament.r']),
     # (2026-12-19) meniscofemoral ligaments built by tools/ligaments/knee.py and the patellar retinacula (sheets; Z-Anatomy's straps stop short of the tibia)
+    ('lig.patellar_r', ['Patellar ligament (built).r']),
     ('lig.anterior_meniscofemoral_r', ['Anterior meniscofemoral ligament (built).r']),
     ('lig.posterior_meniscofemoral_r', ['Posterior meniscofemoral ligament (built).r']),
     ('lig.medial_patellar_retinaculum_r', ['Medial patellar retinaculum (built).r']),

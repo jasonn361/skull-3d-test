@@ -72,6 +72,7 @@
         "lig.transverse_knee",
         "lig.oblique_popliteal",
         "lig.arcuate_popliteal",
+        "lig.patellar",
         "lig.anterior_meniscofemoral",
         "lig.posterior_meniscofemoral",
         "lig.medial_patellar_retinaculum",

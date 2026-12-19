@@ -1,5 +1,5 @@
-"""Knee extras (2026-12-19): the meniscofemoral ligaments and the patellar retinacula (both built by
-tools/ligaments/knee.py). Read by build_content.py (NEW, KNEE) and lig_info.py (INFO, SOURCES).
+"""Knee extras (2026-12-19): the patellar ligament, the meniscofemoral ligaments and the patellar retinacula (all
+built by tools/ligaments/knee.py; the patellar ligament keeps the lower limb's own names and relation rows). Read by build_content.py (NEW, KNEE) and lig_info.py (INFO, SOURCES).
 
 Vietnamese names (names only, no text copied): Y Hà Nội "Các xương và khớp của chi dưới" (testyhoc.vn): "các dây
 chằng chêm – đùi trước và sau", "các mạc hãm bánh chè trong và ngoài". One book each = draft.
@@ -14,6 +14,7 @@ SOURCES = {
     'wp-anterior-meniscofemoral': ('Anterior meniscofemoral ligament (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Anterior_meniscofemoral_ligament', 'CC BY-SA 4.0'),
     'els-posterior-meniscofemoral': ('Posterior meniscofemoral ligament (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/posterior-meniscofemoral-ligament/23493', None),
     'els-anterior-meniscofemoral': ('Anterior meniscofemoral ligament (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-right/anterior-meniscofemoral-ligament-right/23752', None),
+    'wp-patellar-tendon': ('Patellar tendon (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Patellar_tendon', 'CC BY-SA 4.0'),
     'kh-knee-joint': ('The knee joint (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/the-knee-joint', None),
     'els-medial-patellar-retinaculum': ('Medial patellar retinaculum (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/medial-patellar-retinaculum/23988', None),
     'els-lateral-patellar-retinaculum': ('Lateral patellar retinaculum (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/lateral-patellar-retinaculum/16985', None),
@@ -32,11 +33,15 @@ NEW = {
     'lateral_patellar_retinaculum': ('mạc hãm bánh chè ngoài', 'lateral patellar retinaculum', False, []),     # Y Hà Nội
 }
 # added to the knee joint's group in the Parts tree, in this order
-KNEE = ['anterior_meniscofemoral', 'posterior_meniscofemoral', 'medial_patellar_retinaculum', 'lateral_patellar_retinaculum']
+KNEE = ['patellar', 'anterior_meniscofemoral', 'posterior_meniscofemoral', 'medial_patellar_retinaculum', 'lateral_patellar_retinaculum']
 
 _MF_A = ('helps hold the lateral meniscus in place; not present in every knee',
          'giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có')
 INFO = {
+    'patellar': {
+        'o': ('the apex of the patella to the tibial tuberosity', 'đỉnh xương bánh chè tới lồi củ chày', ['wp-patellar-tendon', KK, 'yhn-lower-limb-joints']),
+        'a': ('the lower continuation of the quadriceps femoris tendon, from the patella to the tibia', 'phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày',
+              ['wp-patellar-tendon', KK])},
     'anterior_meniscofemoral': {
         'o': ('the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
               'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
