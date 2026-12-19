@@ -50,7 +50,11 @@ export class MuscleMotion {
     const off = new Set( this.motions.map( ( m ) => m.opposite ).filter( Boolean ) );
     this.shortening = new Set( [ ...this.acting ].filter( ( id ) => viewer.parts.has( id ) ) );
     this.stretched = new Set();
-    for ( const [ id, list ] of Object.entries( data.muscles || {} ) ) {
+    // (2026-12-19, the person: a muscle plays its primary movement only; its other actions are "helps", and it joins
+    // the Play of the muscle whose primary movement that is, squeezing as a helper)
+    const lists = {};
+    for ( const src of [ data.muscles || {}, data.helps || {} ] ) for ( const [ id, l ] of Object.entries( src ) ) lists[ id ] = [ ...( lists[ id ] || [] ), ...l ];
+    for ( const [ id, list ] of Object.entries( lists ) ) {
       if ( ! viewer.parts.has( id ) ) continue;
       if ( list.some( ( m ) => on.has( m ) ) ) this.shortening.add( id );
       else if ( list.some( ( m ) => off.has( m ) ) ) this.stretched.add( id );

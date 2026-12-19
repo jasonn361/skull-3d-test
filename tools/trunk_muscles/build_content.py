@@ -256,6 +256,8 @@ for page in ('index.html', 'test.html'):
               'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
               'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': BASES}
     if os.path.exists(os.path.join(ROOT, f'content/{MID}/motions.json')): member['motions'] = f'content/{MID}/motions.json'
+    # (2026-12-18) the trapezius, latissimus, rhomboids and levator scapulae move the arm's bones: js/mix.js brings them
+    member['bones_with'] = ['upper_limb']
     regions = [r for r in reg['regions'] if r['id'] != MID]
     at = max(i for i, r in enumerate(regions) if r.get('status') == 'member') + 1
     reg['regions'] = regions[:at] + [member] + regions[at:]

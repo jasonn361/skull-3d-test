@@ -1,6 +1,6 @@
 // Motion check (2026-12-18, the person: "not all muscles have animations", "some animations just show the muscles
-// moving but not the body moving"): in a section with muscles, every muscle has a Play row, and every muscle whose
-// action turns a joint moves bones in that view (from the start of its action to its end).
+// moving but not the body moving"): in a section with muscles, every muscle has a Play row, every muscle whose
+// action turns a joint moves bones in that view (from the start of its action to its end), and no bone spins (2026-12-19).
 // usage: node tests/motion_visible.mjs URL_WITH_?section=ID [muscle ids...]   (NODE_PATH = where playwright is)
 // Last line: "MOTION VISIBLE: PASS|FAIL". Run it with tests/motion_attach.mjs for every muscle section before a merge:
 //   leg_muscles_view, arm_muscles_view, mix-skull--bone-muscle, mix-vertebral_column--bone-muscle (+ the trunk's)
@@ -21,9 +21,20 @@ for (const id of ids) {
     if (!rng) return { id, row: false };
     const set = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 250)); };
     const snap = () => new Map([...v.parts].filter(([k, q]) => q.mesh && q.def.layer !== 'muscle').map(([k, q]) => [k, q.mesh.matrix.elements.slice()]));
-    await set(0); const a = snap(); await set(1); const c = snap(); await set(0);
+    await set(0); const a = snap(); await set(1); const c = snap();
     const moved = [...c].filter(([k, e]) => e.some((x, i) => Math.abs(x - a.get(k)[i]) > 1e-4)).map(([k]) => k);
-    return { id, row: true, moved: moved.length, why: !!document.getElementById('motion-why') };
+    // (2026-12-19, the person: fingers spun a full turn) every moved bone's turn, in steps of a tenth of the action:
+    // never more than 180 degrees from rest, never a jump of more than 30 degrees between two steps
+    const ang = (e) => Math.acos(Math.max(-1, Math.min(1, (e[0] + e[5] + e[10] - 1) / 2))) * 180 / Math.PI;
+    let spin = null, prev = new Map();
+    for (let k = 0; k <= 10 && moved.length; k++) {
+      await set(k / 10); const sn = snap();
+      for (const b of moved) { const e = sn.get(b), g = ang(e); const sc = Math.hypot(e[0], e[1], e[2]);
+        if (g > 180.5 || Math.abs(sc - 1) > 0.01 || (prev.has(b) && Math.abs(g - prev.get(b)) > 30)) spin = spin || b + ' turns ' + g.toFixed(0) + ' deg at ' + k / 10;
+        prev.set(b, g); }
+    }
+    await set(0);
+    return { id, row: true, moved: moved.length, spin, why: !!document.getElementById('motion-why') };
   }, id);
   const st = await p.evaluate((id) => { const d = window.skullApp.viewer; return null; }, id);
   r.joint = await p.evaluate(async (id) => {
@@ -31,7 +42,7 @@ for (const id of ids) {
     const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {};
     const urls = [].concat(reg.motions || []);
     const all = await Promise.all(urls.map((u) => fetch(u).then((x) => x.json())));
-    return all.some((d) => (d.muscles?.[id] || []).some((m) => d.motions?.[m] && !m.startsWith('contract.')));
+    return all.some((d) => (d.muscles?.[id] || []).some((m) => d.motions?.[m] && d.motions[m].kind !== 'contract'));
   }, id);
   const static_ = await p.evaluate(async (id) => {
     const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {};
@@ -42,6 +53,7 @@ for (const id of ids) {
   if (static_) continue;
   if (!r.row) why = 'no Play row';
   else if (r.joint && !r.moved) why = 'its action turns a joint but no bone moves in this view';
+  else if (r.spin) why = 'a bone spins: ' + r.spin;
   if (why) { bad++; console.log('FAIL', id, why); }
   else console.log('ok  ', id, r.joint ? r.moved + ' bones move' : 'shortens in place', r.why ? '' : '(no "why it matters")');
 }

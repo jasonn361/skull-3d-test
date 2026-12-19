@@ -133,13 +133,19 @@ def main():
             # joint shows its own action words (motions.json "labels", not every joint's movement), and every muscle
             # has its role (content/muscle_roles.json, tools/motions/check_roles.py) or is listed as looked for
             if p.get('layer') == 'muscle' and pid in motions:
-                if any(not m.startswith('contract.') for m in motions[pid]) and pid not in mot.get('labels', {}):
+                if any(mot.get('motions', {}).get(m, {}).get('kind') != 'contract' for m in motions[pid]) and pid not in mot.get('labels', {}):
                     miss.append('action label on the Play row')
                 base = re.sub(r'^muscle\.', '', eid)
                 if base not in roles and base not in ROLES_LOOKED:
                     miss.append('why it matters (tools/motions/roles.py)')
             if miss:
                 problems.append((rid, eid, miss))
+    # (2026-12-19) no joint turns past its range and no bone spins (tools/motions/range_check.py)
+    import subprocess
+    rc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/motions/range_check.py')], capture_output=True, text=True)
+    if rc.returncode:
+        print(rc.stdout.strip())
+        problems.append(('motions', 'range', ['joint turns within range']))
     if problems:
         by = {}
         for rid, eid, miss in problems:
