@@ -29,6 +29,17 @@ def write(obj, *p):
         f.write('\n')
 
 
+def write_if_changed(obj, *p, indent=None):
+    # a shared file keeps its own layout, and is left alone when nothing in it changes (no noise for other branches)
+    if read(*p) == obj:
+        return
+    if indent is None:
+        return write(obj, *p)
+    with open(J(*p), 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=indent)
+        f.write('\n')
+
+
 def vi(s):
     # the app spells "tủy", "hủy" (as the other regions do)
     return s.replace('tuỷ', 'tủy').replace('Tuỷ', 'Tủy').replace('huỷ', 'hủy')
@@ -83,8 +94,16 @@ GROUPS = [
     ('compact', 'bc_compact_bone_model', ('Xương đặc phóng to', 'Compact bone, enlarged'), ('xương đặc và xương xốp', 'compact and spongy bone')),
     ('flat', 'bc_flat_bone_model', ('Xương dẹt: vòm sọ', 'Flat bone: skull vault'), ('xương dẹt (vòm sọ)', 'flat bone (skull vault)')),
 ]
-REGION_CARD = 'bc_bone_tissue'
-LABEL = {'vi': 'Cấu tạo xương', 'en': 'Inside bone'}
+# The cut views (person, 2026-12-18 and 2026-12-21: no "inside bone" page; every part carries its own textbook cut,
+# opened from its card with "See inside"). Each view is a small region hidden from the region picker ("cut_of": the
+# parts whose cards open it). The old page's id bone_tissue stays (notes made there keep their place): it is now the
+# femur's view. The flat bone's slice has its own view, opened from the parietal bones.
+REGIONS = [
+    {'sec': 'bone_tissue', 'label': {'vi': 'Bên trong xương đùi', 'en': 'Inside the femur'}, 'groups': ['long', 'compact'],
+     'card': 'bc_bone_tissue', 'cut_of': ['femur_r'], 'home': 'lower_limb', 'group': 'limbs', 'find': ['mô xương', 'cấu tạo xương', 'bone tissue']},
+    {'sec': 'cut_flat_bone', 'label': {'vi': 'Bên trong xương đỉnh', 'en': 'Inside the parietal bone'}, 'groups': [],
+     'card': 'bc_flat_bone_model', 'cut_of': ['parietal_bone_r', 'parietal_bone_l'], 'home': 'skull', 'group': 'head', 'find': ['xương dẹt', 'flat bone']},
+]
 # research facts not used, and why (owner's rules)
 SKIP_FACTS = {
     # name things the model does not draw (nothing card-only)
@@ -99,13 +118,11 @@ WIDE = {'vi': 'Trên xương đùi, phần này được vẽ dày hơn thực t
         'en': 'On the femur this is drawn thicker than real so that it can be seen.'}
 BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
          'en': 'The compact bone block is drawn about 90 times larger than real.'}
-VAULT = {'vi': 'Lát vòm sọ được vẽ to gấp 1,8 lần kích thước thật.',
-         'en': 'The skull vault slice is drawn 1.8 times larger than real.'}
 SCALE_NOTE = {
     'bc_spongy_bone': {'vi': 'Trên xương đùi, các bè xương được vẽ to và thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
                        'en': 'On the femur the trabeculae are drawn about 3 times thicker and further apart than real so that they can be seen.'},
     'bc_periosteum': WIDE, 'bc_endosteum': WIDE, 'bc_epiphyseal_line': WIDE,
-    'bc_compact_bone_model': BLOCK, 'bc_flat_bone_model': VAULT,
+    'bc_compact_bone_model': BLOCK,
 }
 # parts best seen on the block's top face (the cross-section of the osteons)
 PROXIMAL_FRAME = ['bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line', 'bc_articular_cartilage']
@@ -134,7 +151,6 @@ def main():
     for f in R2['facts']:
         f = dict(f, sources=[ren.get(q, q) for q in f['sources']], text=dict(f['text'], vi=f['text']['vi'].replace('Tĩnh mạch lõi xốp', 'Tĩnh mạch tủy xương sọ')))
         R['facts'].append(f)
-    rep = json.load(open(os.path.join(HERE, 'models_report.json')))
     pub = {s['id']: s['publisher'] for s in R['sources']}
 
     # ---------------- facts (two publishers or more)
@@ -155,6 +171,22 @@ def main():
     for f in facts:
         by_about.setdefault(f['about'], []).append(f)
 
+    global SOURCES
+    SOURCES = R['sources']
+    rep_all = json.load(open(os.path.join(HERE, 'models_report.json')))
+    for cfg in REGIONS:
+        region(cfg, rep_all[cfg['sec']], facts, by_about)
+
+
+SOURCES = []
+# cards shown by two views: one home (the index names it)
+HOME = {'bc_periosteum': 'bone_tissue', 'bc_red_marrow': 'bone_tissue'}
+
+
+def region(cfg, rep, facts, by_about):
+    global SEC, LABEL, REGION_CARD
+    SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
+    ids = list(rep['full']['parts'])
     # ---------------- cards
     def card(cid, ctype, names):
         names = dict(names)  # stored lower case like every other name; the page capitalises it where it stands alone (tools/caps)
@@ -163,26 +195,31 @@ def main():
         text = {'core': [], 'extra': []}
         for f in fs:
             text[f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
-        out = {'id': cid, 'type': ctype, 'names': names, 'home': SEC, 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
-        note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else VAULT if PARTS.get(cid, [None] * 7)[6] == 'flat' else None)
+        out = {'id': cid, 'type': ctype, 'names': names, 'home': HOME.get(cid, SEC), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
+        note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else None)
         if note:
             out['scale_note'] = note
         return out
 
     cards = []
-    for pid, (nvi, nen, alt_vi, alt_en, *_rest) in PARTS.items():
+    for pid in ids:
+        nvi, nen, alt_vi, alt_en, *_rest = PARTS[pid]
         one_src = _rest[-1]
         cards.append(card(pid, 'part', {'vi': nvi, 'vi_alt': alt_vi, 'en': nen, 'vi_draft': one_src}))
     for g, cid, _label, (nvi, nen) in GROUPS:
-        cards.append(card(cid, 'group', {'vi': nvi, 'en': nen, 'vi_draft': False}))
-    cards.append(card(REGION_CARD, 'group', {'vi': 'mô xương', 'en': 'bone tissue', 'vi_draft': False}))
+        if g in cfg['groups'] or cid == REGION_CARD:
+            cards.append(card(cid, 'group', {'vi': nvi[:1].upper() + nvi[1:], 'en': nen[:1].upper() + nen[1:], 'vi_draft': False}))  # a group's name stands alone: capital
+    if REGION_CARD == 'bc_bone_tissue':
+        cards.append(card(REGION_CARD, 'group', {'vi': 'Mô xương', 'en': 'Bone tissue', 'vi_draft': False}))
 
     # ---------------- questions: tap it, and name it (options from the same piece)
     questions = []
     for g, cid, _l, _n in GROUPS:
-        ids = [p for p, v in PARTS.items() if v[6] == g]
-        for i, pid in enumerate(ids):
-            opts = [pid] + [ids[(i + k) % len(ids)] for k in (1, 3, 5)][:3]
+        gids = [p for p in ids if PARTS[p][6] == g] if cfg['groups'] else (ids if cid == REGION_CARD else [])
+        if cfg['groups'] and g not in cfg['groups']:
+            continue
+        for i, pid in enumerate(gids):
+            opts = [pid] + [gids[(i + k) % len(gids)] for k in (1, 3, 5)][:3]
             opts = list(dict.fromkeys(opts))[:4]
             questions.append({'item': pid, 'depth': 'core', 'id': f'point_it.identity:{pid}', 'kind': 'point_it', 'template': 'identity', 'facts': []})
             questions.append({'item': pid, 'depth': 'core', 'id': f'name_it.identity:{pid}', 'kind': 'name_it', 'template': 'identity', 'facts': [], 'options': opts})
@@ -190,10 +227,13 @@ def main():
     # ---------------- tree
     groups = []
     for g, cid, (lvi, len_), _n in GROUPS:
-        groups.append({'kind': 'group', 'id': cid, 'label': {'vi': lvi, 'en': len_}, 'card': cid,
-                       'children': [p for p, v in PARTS.items() if v[6] == g]})
+        if g in cfg['groups']:
+            groups.append({'kind': 'group', 'id': cid, 'label': {'vi': lvi, 'en': len_}, 'card': cid,
+                           'children': [p for p in ids if PARTS[p][6] == g]})
+    if not groups:
+        groups = list(ids)
     tree = {'version': 2, 'section': {'id': SEC}, 'label': LABEL, 'nodes': [
-        {'kind': 'region', 'id': SEC, 'label': LABEL, 'card': REGION_CARD, 'find': ['mô xương', 'cấu tạo xương', 'bone tissue'],
+        {'kind': 'region', 'id': SEC, 'label': LABEL, 'card': REGION_CARD, 'find': cfg['find'],
          'children': [{'kind': 'layer', 'layer': 'bone', 'children': groups}]}]}
 
     # ---------------- manifest
@@ -210,7 +250,8 @@ def main():
     m['bbox'] = {'min': lo, 'max': hi}
     m['levels'] = {lv: {'file': f'models/{SEC}/{SEC}_{lv}.glb', 'triangles': rep[lv]['triangles'], 'bytes': rep[lv]['bytes'], 'bbox': m['bbox']} for lv in ('low', 'medium', 'full')}
     parts = []
-    for pid, (nvi, nen, _a, _b, nat, cod, g, _o) in PARTS.items():
+    for pid in ids:
+        nvi, nen, _a, _b, nat, cod, g, _o = PARTS[pid]
         b = full[pid]['bbox']
         # names as titles: sentence case (owner, 2026-12-17: capitalisation rules in both languages; proper names such as
         # Havers, Volkmann, Sharpey keep their capital)
@@ -220,9 +261,9 @@ def main():
                       'bbox': b, 'center': [round((b['min'][i] + b['max'][i]) / 2, 6) for i in range(3)], 'layer': 'bone', 'piece': g})
     m['parts'] = parts
     m['excluded'] = []
-    m['notes_v2'] = ('Inside bone (brief 09, release 1c-A, first part): three code-made pieces in one scene, each layer a part: a long bone '
-                     'cut lengthwise (no particular bone: a generic adult long bone), a wedge of compact bone enlarged, and a slice of '
-                     'the skull vault enlarged. The periosteum, endosteum and red marrow are one part each across the pieces.')
+    m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue): code-made pieces, each layer a part. '
+                     'bone_tissue: the femur of the leg model cut lengthwise, both halves side by side, and a wedge of compact bone enlarged. '
+                     'cut_flat_bone: a slice across a flat bone of the skull vault.')
     write(m, 'models', SEC, 'manifest.json')
 
     pack = {'version': 1, 'id': SEC, 'section': SEC, 'label': LABEL,
@@ -232,7 +273,8 @@ def main():
     write(pack, 'content', SEC, 'pack.json')
     write(tree, 'content', SEC, 'tree.json')
     write({'version': 1, 'cards': cards}, 'content', SEC, 'cards.json')
-    write({'version': 1, 'facts': facts, 'muscles': []}, 'content', SEC, 'facts.json')
+    have_cards = {c['id'] for c in cards}
+    write({'version': 1, 'facts': [f for f in facts if f['about'] in have_cards], 'muscles': []}, 'content', SEC, 'facts.json')
     write({'version': 1, 'about': 'No memory tips yet: only real, sourced tips are shown (owner, 2026-12-08).', 'parts': {}}, 'content', SEC, 'tips.json')
     write({'version': 1, 'item_names': {}, 'questions': questions}, 'content', SEC, 'questions.json')
     write({'version': 1, 'pack': SEC, 'entities': []}, 'content', SEC, 'entities.json')
@@ -241,26 +283,30 @@ def main():
     # ---------------- shared files
     src = read('content/sources.json')
     have = {s['id'] for s in src['sources']}
-    for s in R['sources']:
+    for s in SOURCES:
         sid = 'bt-' + s['id']
         if sid not in have:
             src['sources'].append({'id': sid, 'title': s['title'], 'publisher': s['publisher'], 'url': s['url'],
                                    'licence': 'CC BY-SA 4.0; read and cite' if s['publisher'] == 'wikipedia' else 'not stated; read and cite only',
                                    'use': 'cite', 'lang': s['lang']})
-    write(src, 'content', 'sources.json')
+    write_if_changed(src, 'content', 'sources.json')
     packs = read('content/packs.json')
     if not any(p['id'] == SEC for p in packs['packs']):
         packs['packs'].append({'id': SEC, 'url': f'content/{SEC}/pack.json'})
-    write(packs, 'content', 'packs.json')
+    write_if_changed(packs, 'content', 'packs.json', indent=1)
     idx = read('content/index.json')
     for c in cards:
+        if HOME.get(c['id'], SEC) != SEC:
+            continue
         row = {'pack': SEC, 'layer': 'bone', 'vi': c['names']['vi'], 'en': c['names']['en'], 'in3d': c['type'] == 'part'}
         if c['type'] == 'group':
             row['group'] = True
-        idx['entities'][c['id']] = row
-    write(idx, 'content', 'index.json')
+        # an entry already there keeps its names as stored (tools/caps owns their case); only its pack follows
+        idx['entities'][c['id']] = dict(idx['entities'][c['id']], pack=SEC) if c['id'] in idx['entities'] else row
+    write_if_changed(idx, 'content', 'index.json')
     alt = read('content/alt_names.json')
-    for pid, (nvi, nen, alt_vi, alt_en, *_r) in PARTS.items():
+    for pid in ids:
+        nvi, nen, alt_vi, alt_en, *_r = PARTS[pid]
         row = {}
         if alt_vi:
             row['vi'] = alt_vi
@@ -270,30 +316,29 @@ def main():
             alt['names'][pid] = row
         else:
             alt['names'].pop(pid, None)
-    write(alt, 'content', 'alt_names.json')
+    write_if_changed(alt, 'content', 'alt_names.json')
 
     # registry block in index.html
     p = J('index.html')
     s = open(p, encoding='utf-8').read()
     mt = re.search(r'var REG = (\{.*?\}); // registry', s)
     reg = json.loads(mt.group(1))
-    entry = {'id': SEC, 'status': 'ready', 'label': LABEL, 'vi_draft': True, 'group': 'tissue', 'layers': ['bone'],
+    entry = {'id': SEC, 'status': 'ready', 'cut_of': cfg['cut_of'], 'cut_home': cfg['home'], 'label': LABEL, 'vi_draft': True, 'group': cfg['group'], 'layers': ['bone'],
              'pack': f'content/{SEC}/pack.json', 'read': ['tree', 'tips', 'cards', 'facts', 'questions'],
              'features': ['review'], 'cases': ['review'], 'spread_off': True, 'select_focus': True,
              'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'minDistance': 0.03, 'focusMaxDistance': 2.4,
-                      'framingCases': ['bc_compact_bone', 'bc_osteon', 'bc_nutrient_foramen'],
+                      'framingCases': [p for p in ('bc_compact_bone', 'bc_osteon', 'bc_nutrient_foramen') if p in ids],
                       # a picked layer is seen from where its cut face shows (the bone and the vault from the front, the block from its corner)
                       # parts spread over the pieces: framed on the femur's upper end, where they show best
-                      'partBox': {p: [-0.05, 0.34, -0.09, 0.05, 0.46, 0.01] for p in PROXIMAL_FRAME},
-                      'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items()}},
+                      'partBox': {p: [-0.06, 0.34, -0.09, 0.195, 0.46, 0.01] for p in PROXIMAL_FRAME if p in ids},
+                      'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items() if p in ids}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs
-    if 'tissue' not in reg['groups']:
-        reg['groups'].append('tissue')
+    reg['groups'] = [g for g in reg['groups'] if g != 'tissue']
     s = s[:mt.start(1)] + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + s[mt.end(1):]
     open(p, 'w', encoding='utf-8').write(s)
-    print(f'cards {len(cards)}, facts {len(facts)}, questions {len(questions)}, sources {len(R["sources"])}')
+    print(SEC, f'cards {len(cards)}, questions {len(questions)}')
 
 
 if __name__ == '__main__':

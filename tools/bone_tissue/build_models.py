@@ -501,64 +501,81 @@ def vault_slice(lv, rng):
 
 
 # ------------------------------------------------------------------ the scene
+# The cut views (person, 2026-12-18/21: no "inside bone" page; every part carries its own textbook cut, opened from
+# its card). Each view is a small region of its own, hidden from the region picker:
+#   bone_tissue    the femur cut lengthwise, its two halves side by side like an opened book, and beside them a wedge
+#                  of the shaft's compact bone enlarged (the textbooks' "diagram of compact bone")
+#   cut_flat_bone  a slice across a flat bone of the skull vault (the textbooks' "anatomy of a flat bone")
+FRONT_X = 0.135          # the front half's middle, beside the back half (room for the brackets between them)
 PLACE = {
     'bone': translate(0.0, 0.0, 0.0),
-    'block': translate(0.165, 0.17, -0.01) @ rot_y(-0.35),
-    'vault': translate(-0.135, 0.22, 0.0) @ scale(1.8) @ translate(0, -0.075, 0),
+    'bone_front': translate(FRONT_X, 0.0, 0.0),
+    'block': translate(0.32, 0.17, -0.01) @ rot_x(0.5) @ rot_y(-0.35),   # turned so its top (the osteons cut across) shows from the front
+    'vault': translate(0.0, 0.0, 0.0),
 }
 # parts shared between pieces: one tappable part each (its card is the same thing in both places)
 JOIN = {'bc_red_marrow_blk': 'bc_red_marrow', 'bc_periosteum_vault': 'bc_periosteum', 'bc_endosteum_blk': 'bc_endosteum',
         'bc_red_marrow_vault': 'bc_red_marrow'}
+GLB = os.path.join(ROOT, 'models', 'lower_limb', 'lower_limb_full.glb')
+REGIONS = {
+    'bone_tissue': [('bone', lambda lv, rng: femur_cut(lv, rng, GLB), 7),
+                    ('bone_front', lambda lv, rng: femur_cut(lv, rng, GLB, half='front'), 7),
+                    ('block', compact_block, 11)],
+    'cut_flat_bone': [('vault', vault_slice, 13)],
+}
 PIECE_OF = {}
 
 
-def build(level):
+def build(level, region):
     lv = LEVELS[level]
     out = {}
-    femur = lambda lv, rng: femur_cut(lv, rng, os.path.join(ROOT, 'models', 'lower_limb', 'lower_limb_full.glb'))
-    for piece, fn in (('bone', femur), ('block', compact_block), ('vault', vault_slice)):
-        rng = np.random.default_rng({'bone': 7, 'block': 11, 'vault': 13}[piece])
+    for piece, fn, seed in REGIONS[region]:
+        rng = np.random.default_rng(seed)
         for pid, m in fn(lv, rng).items():
             m = m.transformed(PLACE[piece])
             key = JOIN.get(pid, pid)
-            PIECE_OF.setdefault(key, set()).add(piece)
+            PIECE_OF.setdefault((region, key), set()).add(piece)
             out[key] = out[key].add(m) if key in out else m
     return out
 
 
-ORDER = [
-    # long bone, outside in
-    'bc_articular_cartilage', 'bc_periosteum', 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line',
-    'bc_endosteum', 'bc_yellow_marrow', 'bc_nutrient_foramen', 'bc_nutrient_artery',
-    'bc_epiphysis', 'bc_metaphysis', 'bc_diaphysis', 'bc_marrow_cavity',
-    # compact bone
-    'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_perforating_canal', 'bc_osteocyte',
-    'bc_interstitial_lamellae', 'bc_outer_circumferential_lamellae', 'bc_sharpey_fibres', 'bc_trabecula',
-    'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels', 'bc_inner_circumferential_lamellae',
-    'bc_periosteum_fibrous', 'bc_periosteum_cambium',
-    # flat bone
-    'bc_outer_table', 'bc_diploe', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater',
-]
+ORDER = {
+    'bone_tissue': [
+        # long bone, outside in
+        'bc_articular_cartilage', 'bc_periosteum', 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line',
+        'bc_endosteum', 'bc_yellow_marrow', 'bc_nutrient_foramen', 'bc_nutrient_artery',
+        'bc_epiphysis', 'bc_metaphysis', 'bc_diaphysis', 'bc_marrow_cavity',
+        # compact bone
+        'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_perforating_canal', 'bc_osteocyte',
+        'bc_interstitial_lamellae', 'bc_outer_circumferential_lamellae', 'bc_sharpey_fibres', 'bc_trabecula',
+        'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels', 'bc_inner_circumferential_lamellae',
+        'bc_periosteum_fibrous', 'bc_periosteum_cambium',
+    ],
+    # flat bone (its periosteum and red marrow are the same parts as the long bone's)
+    'cut_flat_bone': ['bc_periosteum', 'bc_outer_table', 'bc_diploe', 'bc_red_marrow', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater'],
+}
 
 
 def main():
-    out_dir = os.path.join(ROOT, 'models', 'bone_tissue')
-    os.makedirs(out_dir, exist_ok=True)
     report = {}
-    for level in LEVELS:
-        parts = build(level)
-        missing = set(ORDER) ^ set(parts)
-        assert not missing, missing
-        rows = [(pid, parts[pid]) for pid in ORDER]
-        path = os.path.join(out_dir, f'bone_tissue_{level}.glb')
-        size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
-        report[level] = {'bytes': size, 'parts': {}}
-        for pid, m in rows:
-            report[level]['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
-                                           'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
-                                           'pieces': sorted(PIECE_OF.get(pid, []))}
-        report[level]['triangles'] = sum(p['triangles'] for p in report[level]['parts'].values())
-        print(level, report[level]['triangles'], 'triangles', size, 'bytes')
+    for region in REGIONS:
+        out_dir = os.path.join(ROOT, 'models', region)
+        os.makedirs(out_dir, exist_ok=True)
+        report[region] = {}
+        for level in LEVELS:
+            parts = build(level, region)
+            missing = set(ORDER[region]) ^ set(parts)
+            assert not missing, (region, missing)
+            rows = [(pid, parts[pid]) for pid in ORDER[region]]
+            path = os.path.join(out_dir, f'{region}_{level}.glb')
+            size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
+            rep = report[region][level] = {'bytes': size, 'parts': {}}
+            for pid, m in rows:
+                rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
+                                     'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
+                                     'pieces': sorted(PIECE_OF.get((region, pid), []))}
+            rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
+            print(region, level, rep['triangles'], 'triangles', size, 'bytes')
     with open(os.path.join(os.path.dirname(__file__), 'models_report.json'), 'w') as f:
         json.dump(report, f, indent=1)
 
