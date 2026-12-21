@@ -37,6 +37,8 @@ const BRAIN = new THREE.Vector3( 0, 1.625, - 0.025 );
 const CEL_VERT = /* glsl */`
 attribute vec3 snormal;
 attribute vec4 aux;
+attribute vec4 color;      // COLOR_0: its alpha marks tendon on muscles (1 = belly, 0 = tendon; 1 everywhere else)
+varying float vTendon;     // 1 on tendon and aponeurosis (tools/tendons)
 uniform float uNormalMix;  // 0 = light from the shape normal, 1 = from the ordinary normal
 uniform vec3 uBrain;       // middle of the braincase, model space
 uniform vec3 uMidC;        // midline suture course: x = c0 + c1 z + c2 z^2 (0 = the plane x = 0)
@@ -57,6 +59,7 @@ void main() {
   vec4 mv = modelViewMatrix * vec4( position, 1.0 );
   vViewPos = mv.xyz;
   vAux = aux;
+  vTendon = 1.0 - color.a;
   vMid = ( position.x - ( uMidC.x + ( uMidC.y + uMidC.z * position.z ) * position.z ) ) / 0.006;
   vInward = dot( normal, normalize( uBrain - position ) );
   vSn = snormal;
@@ -78,6 +81,9 @@ void main() {
 
 const CEL_FRAG = /* glsl */`
 uniform vec3 uBase;
+uniform vec3 uTendonCol;   // pale tendon tone, its shade, and how far a tendon goes towards them
+uniform vec3 uTendonShade;
+uniform float uTendonK;
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
 uniform vec3 uCavity;
@@ -136,6 +142,7 @@ varying vec3 vN;
 varying vec3 vG;
 varying vec3 vViewPos;
 varying vec4 vAux;
+varying float vTendon;
 varying float vMid;
 varying float vInward;
 varying vec3 vSn;
@@ -254,6 +261,9 @@ void main() {
   // looking into a part from the inside (through an opening): deep; a lighter deep when
   // the part is shown alone, the shade on teeth
   // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
+  // tendons and aponeuroses of a muscle: pale, as textbook figures draw them (person 2026-12-21); the pale tone
+  // is mixed over the part's own tones, so a tinted, greyed or highlighted muscle keeps its tint on the tendon
+  col = mix( col, mix( uTendonShade, uTendonCol, lit ), uTendonK * aaStep( 0.5, vTendon ) );
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
   col = gl_FrontFacing ? col : back;
 #ifdef DEBUG_CH
@@ -395,6 +405,9 @@ export function makeCelMaterial( isTooth, style, debug ) {
     stencilZPass: THREE.ReplaceStencilOp,
     uniforms: {
       uBase: { value: new THREE.Color() },
+      uTendonCol: { value: new THREE.Color( '#EDE6DA' ) },
+      uTendonShade: { value: new THREE.Color( '#CFC5B6' ) },
+      uTendonK: { value: 0.86 },
       uMid: { value: new THREE.Color() },
       uShade: { value: new THREE.Color() },
       uCavity: { value: new THREE.Color() },

@@ -1,0 +1,47 @@
+"""Pale tendons: marks that do not come from the source model's 'Tendon' faces.
+WHOLE: part ids (without _r/_l) that are tendon or aponeurosis all over.
+RULES: part id (without _r/_l) -> f(points, normals, source mark, part id, region) -> mark per vertex (1 = tendon).
+Every rule names the textbook figure its border follows. App coordinates: y up, z forward, right side = -x (metres)."""
+import json, os
+import numpy as np
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+WHOLE = {'rectus_sheath'}
+WHOLE = {'muscle.' + w for w in WHOLE}
+
+
+def _bands():
+    m = json.load(open(os.path.join(ROOT, 'models', 'thorax_muscles', 'manifest.json')))
+    return (m.get('intersections') or {}).get('bands_y') or []
+
+
+def rectus_abdominis(p, n, src, pid, region):
+    """The model's own tendon faces at the two ends; between them the three tendinous intersections sit in the
+    grooves carved by tools/trunk_muscles/intersections.py (levels from Gray's / Kenhub: xiphoid tip, umbilicus,
+    midway), on the front of the muscle only (they are fused to the front of the sheath and seldom go right through)."""
+    b = _bands()
+    if not b:
+        return src
+    S = 0.006
+    t = np.where((p[:, 1] > max(b) + 0.0045 + S) | (p[:, 1] < min(b) - 0.06), src, 0.0)
+    for y in b:
+        band = np.clip(0.5 + (0.0045 - np.abs(p[:, 1] - y)) / (2 * S), 0, 1) * np.clip(0.5 + (n[:, 2] - 0.2) / 0.4, 0, 1)
+        t = np.maximum(t, band)
+    return t
+
+
+RULES = {'muscle.rectus_abdominis': rectus_abdominis}
+
+
+def _oblique_aponeurosis(p, n, src, pid, region):
+    """PREVIEW border (to be replaced by a sourced one): the flat tendon in front, medial to a line just outside
+    the rectus down to the level of the anterior superior iliac spine, and everything below that level."""
+    ax = np.abs(p[:, 0]); y = p[:, 1]; S = 0.006
+    X = np.where(y >= 1.0, 0.09, 0.09 + (1.0 - y) / 0.05 * 0.034)
+    d = np.maximum(X - ax, 0.95 - y)
+    d = np.minimum(d, np.minimum(p[:, 2] - 0.02, 1.25 - y))
+    return np.clip(0.5 + d / (2 * S), 0, 1)
+
+
+RULES['muscle.external_oblique'] = _oblique_aponeurosis
+RULES['muscle.internal_oblique'] = _oblique_aponeurosis
