@@ -1,0 +1,30 @@
+{
+ "muscle.levatores_costarum_r": [
+  {
+   "id": "muscle.levatores_costarum.breves",
+   "en": "levatores costarum breves",
+   "vi": "các cơ nâng sườn ngắn",
+   "source_object": "Levatores breves costarum.r"
+  },
+  {
+   "id": "muscle.levatores_costarum.longi",
+   "en": "levatores costarum longi",
+   "vi": "các cơ nâng sườn dài",
+   "source_object": "Levatores longi costarum.r"
+  }
+ ],
+ "muscle.levatores_costarum_l": [
+  {
+   "id": "muscle.levatores_costarum.breves",
+   "en": "levatores costarum breves",
+   "vi": "các cơ nâng sườn ngắn",
+   "source_object": "Levatores breves costarum.l"
+  },
+  {
+   "id": "muscle.levatores_costarum.longi",
+   "en": "levatores costarum longi",
+   "vi": "các cơ nâng sườn dài",
+   "source_object": "Levatores longi costarum.l"
+  }
+ ]
+}

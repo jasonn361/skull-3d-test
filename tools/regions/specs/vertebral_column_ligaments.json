@@ -1,0 +1,6 @@
+{"src": "vertebral_column_ligaments",
+ "about": "The larynx is taught in the head and neck (Đầu mặt cổ: Mai Văn Thìn 'Tứ chi – Đầu mặt cổ'; Y Hà Nội lists the laryngeal muscles with the neck), not with the vertebral column: its ligaments and membranes go with the skull region's layers, beside the larynx cartilages and the neck muscles.",
+ "dst": {
+  "vertebral_column_ligaments": {"nodes": ["lg_vertebrae"], "layer_of": ["vertebral_column"], "label": {"vi": "Dây chằng cột sống", "en": "Ligaments of the vertebral column"}},
+  "larynx_ligaments": {"nodes": ["lg_larynx"], "layer_of": ["skull"], "label": {"vi": "Các khớp, màng và dây chằng thanh quản", "en": "Joints, membranes and ligaments of the larynx"}}
+ }}

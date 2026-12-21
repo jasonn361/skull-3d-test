@@ -1,0 +1,545 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/trunk_muscles/muscles_low.glb",
+   "triangles": 24804,
+   "vertices": 12304,
+   "bytes": 993152,
+   "bbox": {
+    "min": [
+     -0.184224,
+     0.729791,
+     -0.13236
+    ],
+    "max": [
+     0.184224,
+     1.573791,
+     0.125506
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/trunk_muscles/muscles_medium.glb",
+   "triangles": 63944,
+   "vertices": 31874,
+   "bytes": 2402968,
+   "bbox": {
+    "min": [
+     -0.184099,
+     0.72938,
+     -0.129993
+    ],
+    "max": [
+     0.184099,
+     1.573791,
+     0.125231
+    ]
+   }
+  },
+  "full": {
+   "file": "models/trunk_muscles/muscles_full.glb",
+   "triangles": 134950,
+   "vertices": 67377,
+   "bytes": 4959536,
+   "bbox": {
+    "min": [
+     -0.184747,
+     0.729294,
+     -0.130075
+    ],
+    "max": [
+     0.184747,
+     1.574387,
+     0.125396
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "muscle.levator_ani_r",
+   "source_objects": [
+    "Pubococcygeus muscle.r",
+    "Pubo-analis muscle.r",
+    "Iliococcygeus muscle.r",
+    "Tendinous arch of levator ani.r"
+   ],
+   "triangles": {
+    "low": 224,
+    "medium": 532,
+    "full": 1000
+   },
+   "vertices": {
+    "low": 104,
+    "medium": 258,
+    "full": 492
+   },
+   "bbox": {
+    "min": [
+     -0.046571,
+     0.809745,
+     -0.074957
+    ],
+    "max": [
+     1.6e-05,
+     0.868368,
+     0.020006
+    ]
+   },
+   "center": [
+    -0.023278,
+    0.839057,
+    -0.027475
+   ]
+  },
+  {
+   "id": "muscle.coccygeus_r",
+   "source_objects": [
+    "Coccygeus muscle.r"
+   ],
+   "triangles": {
+    "low": 148,
+    "medium": 350,
+    "full": 608
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 179,
+    "full": 308
+   },
+   "bbox": {
+    "min": [
+     -0.046597,
+     0.836674,
+     -0.077406
+    ],
+    "max": [
+     -0.002592,
+     0.87761,
+     -0.048442
+    ]
+   },
+   "center": [
+    -0.024595,
+    0.857142,
+    -0.062924
+   ]
+  },
+  {
+   "id": "muscle.superficial_transverse_perineal_r",
+   "source_objects": [
+    "Superficial transverse perineal muscle.r"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 156,
+    "full": 156
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 80,
+    "full": 80
+   },
+   "bbox": {
+    "min": [
+     -0.034774,
+     0.79746,
+     -0.035279
+    ],
+    "max": [
+     -0.001773,
+     0.804367,
+     -0.033091
+    ]
+   },
+   "center": [
+    -0.018273,
+    0.800914,
+    -0.034185
+   ]
+  },
+  {
+   "id": "muscle.bulbospongiosus_r",
+   "source_objects": [
+    "Bulbospongiosus muscle.r"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 132,
+    "full": 227
+   },
+   "bbox": {
+    "min": [
+     -0.013866,
+     0.787805,
+     -0.019
+    ],
+    "max": [
+     -0.00061,
+     0.813521,
+     0.02
+    ]
+   },
+   "center": [
+    -0.007238,
+    0.800663,
+    0.0005
+   ]
+  },
+  {
+   "id": "muscle.ischiocavernosus_r",
+   "source_objects": [
+    "Ischiocavernosus muscle.r"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 132,
+    "full": 227
+   },
+   "bbox": {
+    "min": [
+     -0.036308,
+     0.796768,
+     -0.034975
+    ],
+    "max": [
+     -0.005517,
+     0.813977,
+     0.003536
+    ]
+   },
+   "center": [
+    -0.020913,
+    0.805372,
+    -0.015719
+   ]
+  },
+  {
+   "id": "muscle.deep_transverse_perineal_r",
+   "source_objects": [
+    "Deep transverse perineal muscle.r"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 156,
+    "full": 156
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 80,
+    "full": 80
+   },
+   "bbox": {
+    "min": [
+     -0.033231,
+     0.801378,
+     -0.035276
+    ],
+    "max": [
+     -0.001898,
+     0.812551,
+     -0.030696
+    ]
+   },
+   "center": [
+    -0.017565,
+    0.806964,
+    -0.032986
+   ]
+  },
+  {
+   "id": "muscle.levator_ani_l",
+   "source_objects": [
+    "Pubococcygeus muscle.l",
+    "Pubo-analis muscle.l",
+    "Iliococcygeus muscle.l",
+    "Tendinous arch of levator ani.l"
+   ],
+   "triangles": {
+    "low": 224,
+    "medium": 532,
+    "full": 1000
+   },
+   "vertices": {
+    "low": 104,
+    "medium": 258,
+    "full": 492
+   },
+   "bbox": {
+    "min": [
+     -1.6e-05,
+     0.809745,
+     -0.074957
+    ],
+    "max": [
+     0.046571,
+     0.868368,
+     0.020006
+    ]
+   },
+   "center": [
+    0.023278,
+    0.839056,
+    -0.027475
+   ]
+  },
+  {
+   "id": "muscle.coccygeus_l",
+   "source_objects": [
+    "Coccygeus muscle.l"
+   ],
+   "triangles": {
+    "low": 148,
+    "medium": 350,
+    "full": 608
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 179,
+    "full": 308
+   },
+   "bbox": {
+    "min": [
+     0.002592,
+     0.836674,
+     -0.077406
+    ],
+    "max": [
+     0.046597,
+     0.87761,
+     -0.048442
+    ]
+   },
+   "center": [
+    0.024595,
+    0.857142,
+    -0.062924
+   ]
+  },
+  {
+   "id": "muscle.superficial_transverse_perineal_l",
+   "source_objects": [
+    "Superficial transverse perineal muscle.l"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 156,
+    "full": 156
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 80,
+    "full": 80
+   },
+   "bbox": {
+    "min": [
+     0.001773,
+     0.79746,
+     -0.035279
+    ],
+    "max": [
+     0.034774,
+     0.804367,
+     -0.033091
+    ]
+   },
+   "center": [
+    0.018273,
+    0.800914,
+    -0.034185
+   ]
+  },
+  {
+   "id": "muscle.bulbospongiosus_l",
+   "source_objects": [
+    "Bulbospongiosus muscle.l"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 132,
+    "full": 227
+   },
+   "bbox": {
+    "min": [
+     -0.000749,
+     0.787805,
+     -0.019
+    ],
+    "max": [
+     0.012559,
+     0.813521,
+     0.02
+    ]
+   },
+   "center": [
+    0.005905,
+    0.800663,
+    0.0005
+   ]
+  },
+  {
+   "id": "muscle.ischiocavernosus_l",
+   "source_objects": [
+    "Ischiocavernosus muscle.l"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 132,
+    "full": 227
+   },
+   "bbox": {
+    "min": [
+     0.004561,
+     0.796725,
+     -0.033049
+    ],
+    "max": [
+     0.035421,
+     0.814179,
+     0.003465
+    ]
+   },
+   "center": [
+    0.019991,
+    0.805452,
+    -0.014792
+   ]
+  },
+  {
+   "id": "muscle.deep_transverse_perineal_l",
+   "source_objects": [
+    "Deep transverse perineal muscle.l"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 156,
+    "full": 156
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 80,
+    "full": 80
+   },
+   "bbox": {
+    "min": [
+     0.001898,
+     0.801378,
+     -0.035276
+    ],
+    "max": [
+     0.033231,
+     0.812551,
+     -0.030696
+    ]
+   },
+   "center": [
+    0.017565,
+    0.806964,
+    -0.032986
+   ]
+  },
+  {
+   "id": "muscle.external_anal_sphincter",
+   "source_objects": [
+    "External anal sphincter.r",
+    "External anal sphincter.l"
+   ],
+   "triangles": {
+    "low": 148,
+    "medium": 350,
+    "full": 404
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 179,
+    "full": 206
+   },
+   "bbox": {
+    "min": [
+     -0.012089,
+     0.800194,
+     -0.067961
+    ],
+    "max": [
+     0.012089,
+     0.821795,
+     -0.045138
+    ]
+   },
+   "center": [
+    0,
+    0.810995,
+    -0.056549
+   ]
+  },
+  {
+   "id": "muscle.external_urethral_sphincter",
+   "source_objects": [
+    "External urethral sphincter"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 448
+   },
+   "vertices": {
+    "low": 55,
+    "medium": 130,
+    "full": 224
+   },
+   "bbox": {
+    "min": [
+     -0.0044,
+     0.804346,
+     -0.014069
+    ],
+    "max": [
+     0.0044,
+     0.818998,
+     0.005206
+    ]
+   },
+   "center": [
+    0,
+    0.811672,
+    -0.004431
+   ]
+  }
+ ]
+}

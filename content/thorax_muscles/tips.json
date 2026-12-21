@@ -1,0 +1,273 @@
+{
+ "version": 1,
+ "about": "Trunk muscle memory tips (tools/trunk_muscles/tips.py): real circulating mnemonics only, two sources each; \"checked\" lists the sources searched for the muscles with none.",
+ "parts": {
+  "muscle.diaphragm": {
+   "names": {
+    "vi": "cơ hoành",
+    "vi_alt": [],
+    "en": "diaphragm"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "diaphragm.r1",
+     "subject": "muscle.diaphragm",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-phrenic-nerve"
+       },
+       {
+        "ref": "tma-phrenic-nerve"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“C3, 4, 5 keep the diaphragm alive” (giữ nguyên tiếng Anh): thần kinh hoành đi ra từ các rễ cổ C3, C4 và C5.",
+      "en": "C3, 4, 5 keep the diaphragm alive: the phrenic nerve comes from the C3, C4 and C5 roots."
+     },
+     "why": {
+      "vi": "Thần kinh hoành là thần kinh vận động duy nhất của cơ hoành; tổn thương tủy cổ trên C3 làm ngừng thở.",
+      "en": "The phrenic nerve is the only motor nerve of the diaphragm; a spinal cord injury above C3 stops breathing."
+     },
+     "refers_to": [
+      "muscle.diaphragm"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "diaphragm.r1.vi",
+     "subject": "muscle.diaphragm",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "diaphragm.r1",
+      "sources": [
+       {
+        "ref": "kh-phrenic-nerve"
+       },
+       {
+        "ref": "tma-phrenic-nerve"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“C3, 4, 5 keep the diaphragm alive” (giữ nguyên tiếng Anh): thần kinh hoành đi ra từ các rễ cổ C3, C4 và C5."
+     },
+     "why": {
+      "vi": "Thần kinh hoành là thần kinh vận động duy nhất của cơ hoành; tổn thương tủy cổ trên C3 làm ngừng thở."
+     },
+     "refers_to": [
+      "muscle.diaphragm"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "muscle.levatores_costarum": [
+   {
+    "ref": "tma-thoracic-cage-muscles"
+   },
+   {
+    "ref": "kh-intercostal-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.external_intercostals": [
+   {
+    "ref": "tma-thoracic-cage-muscles"
+   },
+   {
+    "ref": "kh-intercostal-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.internal_intercostals": [
+   {
+    "ref": "tma-thoracic-cage-muscles"
+   },
+   {
+    "ref": "kh-intercostal-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.innermost_intercostals": [
+   {
+    "ref": "tma-thoracic-cage-muscles"
+   },
+   {
+    "ref": "kh-intercostal-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.subcostales": [
+   {
+    "ref": "tma-thoracic-cage-muscles"
+   },
+   {
+    "ref": "kh-intercostal-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.transversus_thoracis": [
+   {
+    "ref": "tma-thoracic-cage-muscles"
+   },
+   {
+    "ref": "kh-intercostal-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.rectus_abdominis": [
+   {
+    "ref": "sp-abdominal-wall"
+   },
+   {
+    "ref": "uams-abdomen-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.pyramidalis": [
+   {
+    "ref": "sp-abdominal-wall"
+   },
+   {
+    "ref": "uams-abdomen-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.external_oblique": [
+   {
+    "ref": "sp-abdominal-wall"
+   },
+   {
+    "ref": "uams-abdomen-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.internal_oblique": [
+   {
+    "ref": "sp-abdominal-wall"
+   },
+   {
+    "ref": "uams-abdomen-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.cremaster": [
+   {
+    "ref": "sp-abdominal-wall"
+   },
+   {
+    "ref": "uams-abdomen-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.transversus_abdominis": [
+   {
+    "ref": "sp-abdominal-wall"
+   },
+   {
+    "ref": "uams-abdomen-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.quadratus_lumborum": [
+   {
+    "ref": "sp-abdominal-wall"
+   },
+   {
+    "ref": "uams-abdomen-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ]
+ }
+}

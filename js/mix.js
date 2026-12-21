@@ -202,6 +202,16 @@
     return region;
   }
 
+  // the one name of the choice an id stands for (2026-12-19): a layer can move to the region the textbook
+  // teaches it with (the larynx and the neck muscles from the spine to the skull), so an old address or a
+  // saved section naming the old choice opens what that choice is now; any other id is returned as it is
+  function canon( reg, id ) {
+    if ( typeof id !== 'string' || ! id || byId( reg, id ) ) return id;
+    var p = parse( id );
+    if ( ! p || synth( reg, id ) ) return id;
+    return resolve( reg, p.regions, p.layers ) || id;
+  }
+
   // add the mix region of id to the registry (once); true when the registry has it
   function ensure( reg, id ) {
     if ( ! id || byId( reg, id ) ) return !! byId( reg, id );
@@ -211,5 +221,5 @@
     return true;
   }
 
-  W.SkullMix = { LAYERS: LAYERS, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
+  W.SkullMix = { LAYERS: LAYERS, canon: canon, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
 } )( typeof window !== 'undefined' ? window : globalThis );
