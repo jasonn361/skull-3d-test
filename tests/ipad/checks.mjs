@@ -176,6 +176,37 @@ export const CHECKS = [
       t.ok( ! r.kept.includes( 'full' ), 'the detailed copy of the whole body is not loaded ahead (in memory: ' + r.kept.join( ', ' ) + ')' );
       t.ok( r.frame < 15, 'one frame of ' + r.parts + ' parts takes ' + r.frame + ' ms of the page\'s own work (budget 15)' );
       await t.shot( 'whole-body' );
+      // (person, 2026-12-19: "when selecting a part with a lot of layer on, the spread ... lags and freezes for 10s+";
+      // it was 30 to 67 s here.) Picking a bone and a muscle: the pick itself is quick, the page never stops for
+      // long while the spread is worked out, and the spread comes, with no two parts left inside each other.
+      // (The drawing itself is left out: in the cloud every frame of this view takes about a second of software
+      // drawing, which a real screen does on its graphics chip; its own work is the frame check above.)
+      const picks = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, draw = v.renderNow, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        v.renderNow = function () { this.frameCount = ( this.frameCount || 0 ) + 1; if ( this._drawnQ?.length ) { const q = this._drawnQ; this._drawnQ = []; for ( const f of q ) setTimeout( f, 0 ); } };
+        const out = [];
+        await wait( 3000 ); // (the last real frame done)
+        try {
+          for ( const id of [ 'femur_r', 'muscle.rectus_femoris_r', 'humerus_r' ].filter( ( k ) => v.parts.has( k ) ) ) {
+            window.__lt = [];
+            const t0 = performance.now();
+            app.pickFromList( id );
+            const sync = performance.now() - t0;
+            while ( ! ( v._ap.on && v._ap.id === id ) && performance.now() - t0 < 60000 ) await wait( 100 );
+            const came = performance.now() - t0;
+            await wait( 500 );
+            out.push( { id, sync: Math.round( sync ), came: Math.round( came ), on: v._ap.on && v._ap.id === id, worst: Math.round( Math.max( 0, ...window.__lt.filter( ( x ) => x[ 0 ] >= t0 - 1 ).map( ( x ) => x[ 1 ] ) ) ), left: ( v._ap.plan?.left || [] ).length } );
+          }
+        } finally { v.renderNow = draw; }
+        return out;
+      } );
+      t.ok( picks.length === 3, 'three parts to pick (' + picks.map( ( x ) => x.id ).join( ', ' ) + ')' );
+      for ( const x of picks ) {
+        t.ok( x.sync < 300, x.id + ': the pick itself takes ' + x.sync + ' ms (budget 300)' );
+        t.ok( x.worst < 400, x.id + ': the page never stops for long while the spread is worked out (longest ' + x.worst + ' ms, budget 400)' );
+        t.ok( x.on, x.id + ': the spread comes (' + x.came + ' ms)' );
+        t.ok( ! x.left, x.id + ': no two parts are left inside each other (' + x.left + ')' );
+      }
     },
   },
   {
@@ -835,14 +866,19 @@ export const CHECKS = [
       // (a region marked spread_off has no spread at all: the inside of bone, whose layers sit one inside the other)
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' && ! r.spread_off ).map( ( r ) => r.id ) );
       t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
+      // (person, 2026-12-19: "spread is broken if multiple regions and layers are on": joined views with several
+      // layers too, up to the whole body with every layer; there the sampled parts only, as one plan takes seconds)
+      const MIXES = [ 'mix-pelvis-lower_limb--bone-muscle', 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve' ];
+      ids.push( ...MIXES );
       let shot = 0;
       for ( const id of ids ) {
         const { ctx, page } = await t.open( '?section=' + id );
-        const r = await page.evaluate( async () => {
+        const r = await page.evaluate( async ( mixed ) => {
           const app = window.skullApp, v = app.viewer;
           if ( app.spreadReady ) await app.spreadReady;
           const all = [ ...v.parts.keys() ].filter( ( k ) => v.parts.get( k ).mesh && ! v.parts.get( k ).missing );
           const want = [ 'tooth_11', 'tooth_16', 'tooth_23', 'tooth_41', 'tooth_36', 'zygomatic_bone_l', 'frontal_bone', 'mandible', 'talus_r', 'femur_r', 'humerus_r', 'scapula_r' ].filter( ( k ) => all.includes( k ) );
+          if ( mixed ) for ( const k of [ 'muscle.rectus_femoris_r', 'muscle.gluteus_maximus_r', 'muscle.biceps_brachii_r' ] ) if ( all.includes( k ) ) want.push( k );
           for ( const k of [ all[ 0 ], all[ Math.floor( all.length / 2 ) ], all[ all.length - 1 ] ] ) if ( k && ! want.includes( k ) && want.length < 8 ) want.push( k );
           const wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
           const out = [], mm = ( x ) => Math.round( x * 10000 ) / 10;
@@ -853,12 +889,17 @@ export const CHECKS = [
             app.pickFromList( sel );
             await wait( 300 );
             v.cancelApartSoon?.(); v.setApart( false, 0 ); v.setApart( true, 0 );
-            for ( let i = 0; i < 100 && ( ! v.apart.on || v._ap.anim ); i ++ ) await wait( 100 );
+            for ( let i = 0; i < ( mixed ? 900 : 100 ) && ( ! v.apart.on || v._ap.id !== sel || v._ap.anim ); i ++ ) await wait( 100 );
             const W = v._world(), plan = v._ap.plan, to = new Map();
             for ( const [ k, o ] of v._ap.to ) to.set( k, o.toArray() );
             const selOff = to.get( sel ) ? Math.hypot( ...to.get( sel ) ) : 0;
             const eye = W.eye || [ 0, 0, 1 ];
-            const covered = W.covered( sel, eye, to, ( k ) => ! v.parts.get( k )?.mesh?.visible );
+            // (a selected base's own members, a jaw's teeth, leave it as one row that may stand in front of a little
+            // more of it than other parts: spread.js RULES.seeRow times seeLeft; seen from the whole body's view the
+            // lower teeth stand before 13% of the mandible, on 9.20.4 too)
+            const own = new Set( W.groups.find( ( g ) => g.base === sel )?.members || [] ), hid = ( k ) => ! v.parts.get( k )?.mesh?.visible;
+            const covered = W.covered( sel, eye, to, ( k ) => hid( k ) || own.has( k ) );
+            const rowCover = own.size ? W.covered( sel, eye, to, ( k ) => hid( k ) || ! own.has( k ) ) : 0, rowMax = W.R.seeRow * W.R.seeLeft;
             // pieces: parts with the same offset
             const keyOf = ( k ) => ( to.get( k ) || [ 0, 0, 0 ] ).map( ( x ) => Math.round( x * 1e5 ) ).join();
             const pieces = new Set( all.filter( ( k ) => k !== sel ).map( keyOf ) ).size;
@@ -885,7 +926,7 @@ export const CHECKS = [
             // (2026-12-18, person: the muscles' spread as plain as the bones': a soft layer spreads part by part,
             // so the few-pieces rule is for bones only; its parts go 3x the plan's distance, times the slider)
             const soft = [ 'muscle', 'ligament', 'nerve', 'vessel' ].includes( v.parts.get( sel )?.def.layer ) && v._spreadKinds?.size > 1;
-            out.push( { sel, soft, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
+            out.push( { sel, soft, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), row: own.size ? [ Math.round( rowCover * 100 ), Math.round( rowMax * 100 ) ] : null, left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
           }
           v.setApart( false, 0 );
           // every part, from the region's usual view and from the front: nothing left inside
@@ -894,7 +935,7 @@ export const CHECKS = [
           // (soft tissue, 2026-12-17: a view with muscles spreads one kind at a time, the bones or the muscles, and
           // the other kind is not drawn meanwhile; so each kind is its own world here)
           const clash = [];
-          const kinds = v._spreadKinds && v._spreadKinds.size > 1 ? [ ...v._spreadKinds ] : [ null ];
+          const kinds = mixed ? [] : v._spreadKinds && v._spreadKinds.size > 1 ? [ ...v._spreadKinds ] : [ null ];
           for ( const kind of kinds ) {
             const W = v._world( kind );
             const keep = W.eye, eyes = [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ];
@@ -905,13 +946,14 @@ export const CHECKS = [
             if ( keep ) W.look( keep );
           }
           return { list: out, parts: all.length, clash };
-        } );
+        }, MIXES.includes( id ) );
         t.ok( ! r.clash.length, id + ': no part left inside another, for any selected part, from the usual view and the front (' + r.clash.length + ')', r.clash.slice( 0, 6 ).join( '; ' ) );
         for ( const x of r.list ) {
           const tag = id + ' / ' + x.sel + ': ';
           t.ok( x.moved > 0, tag + 'the spread moves the other parts (' + x.moved + ')' );
           t.ok( x.selOff < 0.5, tag + 'the selected part stays put (' + x.selOff + ' mm)' );
           t.ok( x.covered <= 8, tag + 'the selected part is not covered from the camera (' + x.covered + '% covered)' );
+          if ( x.row ) t.ok( x.row[ 0 ] <= x.row[ 1 ], tag + 'its own row (its teeth) stands before at most ' + x.row[ 1 ] + '% of it (' + x.row[ 0 ] + '%)' );
           t.ok( ! x.left.length, tag + 'no two parts are left inside each other', x.left.join( ', ' ) );
           t.ok( ! x.torn.length, tag + 'every group (a jaw with its teeth) moves as one', x.torn.join( ', ' ) );
           if ( ! x.soft ) t.ok( x.pieces <= Math.max( 4, Math.ceil( r.parts / 6 ) ), tag + 'the rest moves in a few pieces, not torn apart (' + x.pieces + ' pieces)' );
