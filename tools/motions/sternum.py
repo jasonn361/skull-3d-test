@@ -62,10 +62,40 @@ def clean(d):
 RIBS_R = [f'rib_{i}_r' for i in range(1, 13)]
 
 
-def under(probe, T, Ms):
-    """deepest the shoulder blade goes into a rib, past where it is at rest"""
+def under(probe, T, Ms, bone='scapula_r'):
+    """deepest the shoulder blade (or the clavicle) goes into a rib, or a rib into it, past where it is at rest"""
     I = np.eye(4)
-    return max(probe.depth('scapula_r', Ms, r, T.get(r, I)) - probe.depth('scapula_r', I, r, I) for r in RIBS_R if r in probe.pts)
+    out = 0
+    for r in RIBS_R:
+        if r not in probe.pts: continue
+        out = max(out, probe.depth(bone, Ms, r, T.get(r, I)) - probe.depth(bone, I, r, I),
+                  probe.depth(r, T.get(r, I), bone, Ms) - probe.depth(r, I, bone, I))
+    return out
+
+
+def lift(probe, d, mid, sc, moving, sc_pivot, key):
+    """the least turn of the clavicle (and all on it) at the sternoclavicular joint that keeps it off the first ribs:
+    the costoclavicular ligament ties it to the first rib, which carries it up (Wikipedia "Costoclavicular
+    ligament"); None when it needs none"""
+    I = np.eye(4)
+    def worst():
+        return max(under(probe, T, T.get('clavicle_r', I), 'clavicle_r') for T in (C.plan(d, mid, t, sc) for t in (0.5, 1)))
+    if worst() < 0.0002: return None
+    T1 = C.plan(d, mid, 1, sc)
+    pivot = [round(float(x), 6) for x in trimesh.transform_points([sc_pivot], T1.get('clavicle_r', I))[0]]
+    lst = d['muscles'][mid]
+    for deg in (0.5, 1, 1.5, 2, 3, 4, 6):
+        for ax in ([0, 0, 1.0], [0, 1.0, 0]):
+            for sg in (1, -1):
+                g = {'joint': 'sternum', 'pivot': pivot, 'axis': ax, 'from': 0, 'to': round(sg * deg / sc, 4), 'kind': 'follow',
+                     'name': {'vi': 'xương đòn đi theo xương sườn I', 'en': 'the clavicle carried by the first rib'},
+                     'moving': moving, 'order': 99.65}
+                d['motions'][key] = g; d['muscles'][mid] = lst + [key]
+                ok = worst() < 0.0002
+                d['muscles'][mid] = lst; del d['motions'][key]
+                if ok: return g
+    print('  no lift clears', mid)
+    return None
 
 
 def glide(probe, d, mid, sc, girdle, ac, key):
@@ -99,7 +129,7 @@ def glide(probe, d, mid, sc, girdle, ac, key):
 
 def main():
     bones = C.load_bones()
-    probe = C.Probe({k: bones[k] for k in RIBS_R + ['scapula_r'] if k in bones})
+    probe = C.Probe({k: bones[k] for k in RIBS_R + ['scapula_r', 'clavicle_r'] if k in bones})
     E = ends(bones)
     moving = STERNUM + ['clavicle_r']  # (the collarbone rides on the manubrium)
     # the shoulder blade stays on the chest wall: it keeps its tilt and only goes along with the collarbone's end at the
@@ -107,7 +137,8 @@ def main():
     # ran 2.3 mm into the acromion)
     JJ = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']
     girdle, ac = JJ['acromioclavicular_r']['moving'], np.array(JJ['acromioclavicular_r']['pivot'])
-    for L in LAYERS:
+    scp = np.array(json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['motions']['sternoclavicular_elevation']['pivot'])
+    for L in (sys.argv[1:] or LAYERS):
         p = os.path.join(ROOT, 'content', L, 'motions.json')
         if not os.path.exists(p): continue
         d = json.load(open(p))
@@ -160,6 +191,11 @@ def main():
             # acromioclavicular joint by the least angle that keeps it on them (the scapulothoracic "joint":
             # TeachMeAnatomy "The Scapula"; Wikipedia "Scapulothoracic joint")
             d['muscles'][mid] = lst + add
+            g = lift(probe, d, mid, sc, ['clavicle_r'] + girdle, scp, f'sternum_follow__{base}_lift')
+            if g:
+                d['motions'][f'sternum_follow__{base}_lift'] = g
+                d['muscles'][mid].append(f'sternum_follow__{base}_lift')
+                print('  lifts', mid, g['axis'], g['to'])
             g = glide(probe, d, mid, sc, girdle, ac, f'sternum_follow__{base}_glide')
             if g:
                 d['motions'][f'sternum_follow__{base}_glide'] = g

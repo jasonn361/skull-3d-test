@@ -138,14 +138,12 @@ export class MuscleMotion {
     // (ribs 8-10: the cartilage above), as the living cartilage does (its elasticity lets the chest move: Wikipedia
     // "Costal cartilage"): each point follows the nearest of those bones, blended (the muscles' skinning above), so
     // its ends stay on its rib and on the sternum (tools/motions/sternum.py carries the sternum with the ribs)
-    // ribs 8-10: the cartilage joins the one above, which bends too; a point that follows it follows that one's own
+    // from the 6th, the cartilage joins the one above (interchondral joints; ribs 8-10 reach the sternum only through it), which bends too; a point that follows it follows that one's own
     // blend there, so each point's weights come down to ribs and sternum (clip check: 2 mm apart otherwise)
     for ( const [ id, part ] of this.v.parts ) {
       const r = /^cartilage\.costal_(\d+)_([rl])$/.exec( id );
       if ( ! r || ! part.mesh ) continue;
-      const n = + r[ 1 ], ids = [];
-      for ( let k = n; k >= ( n <= 7 ? n : 7 ); k -- ) ids.push( `rib_${ k }_${ r[ 2 ] }` );
-      ids.push( ...STERNUM );
+      const ids = this._cartRigid( id );
       if ( ! ids.some( ( b ) => plan.get( b )?.M ) && ! plan.get( id )?.M ) continue;
       const e = get( id );
       e.skin = { bones: ids.map( ( b ) => ( { id: b } ) ), M: new Map(), cart: id };
@@ -404,9 +402,18 @@ export class MuscleMotion {
     return g.userData.bent && g.userData.restPos ? g.userData.restPos : g.getAttribute( 'position' ).array;
   }
 
+  // a costal cartilage's own bones: its rib, the sternum (ribs 1-7) and, from the 6th, the cartilage above, which it
+  // meets at an interchondral joint (Wikipedia "Costal cartilage", interchondral articulations, from Gray's Anatomy:
+  // the 6th to 8th, sometimes the 5th, 9th and 10th)
   _cartIds( id ) {
     const r = /^cartilage\.costal_(\d+)_([rl])$/.exec( id ), n = + r[ 1 ];
-    return [ `rib_${ n }_${ r[ 2 ] }`, ...( n <= 7 ? STERNUM : [ `cartilage.costal_${ n - 1 }_${ r[ 2 ] }` ] ) ];
+    return [ `rib_${ n }_${ r[ 2 ] }`, ...( n <= 7 ? STERNUM : [] ), ...( n >= 6 ? [ `cartilage.costal_${ n - 1 }_${ r[ 2 ] }` ] : [] ) ];
+  }
+
+  // the bones its points come down to
+  _cartRigid( id, out = new Set() ) {
+    for ( const b of this._cartIds( id ) ) if ( b.startsWith( 'cartilage.' ) ) this._cartRigid( b, out ); else out.add( b );
+    return [ ...out ];
   }
 
   // a costal cartilage's point: its weights over its own bones (inverse distance^4, the three nearest; on a bone,
@@ -423,7 +430,7 @@ export class MuscleMotion {
     const w = ds[ 0 ][ 1 ] < 0.0025 ? [ [ ds[ 0 ][ 0 ], 1 ] ] : ds.map( ( [ b, d ] ) => [ b, 1 / Math.pow( Math.max( d, 0.002 ), 4 ) ] );
     const sum = w.reduce( ( a, [ , v ] ) => a + v, 0 ) || 1;
     for ( const [ b, v ] of w ) {
-      if ( b.startsWith( 'cartilage.' ) && depth < 4 ) for ( const [ c, u ] of this._cartAt( b, x, y, z, depth + 1 ) ) out.set( c, ( out.get( c ) || 0 ) + u * v / sum );
+      if ( b.startsWith( 'cartilage.' ) && depth < 10 ) for ( const [ c, u ] of this._cartAt( b, x, y, z, depth + 1 ) ) out.set( c, ( out.get( c ) || 0 ) + u * v / sum );
       else out.set( b, ( out.get( b ) || 0 ) + v / sum );
     }
     return out;

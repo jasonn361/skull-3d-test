@@ -94,7 +94,7 @@ STERNUM = ['manubrium', 'sternum_body', 'xiphoid_process']
 
 
 class Cartilages:
-    """the costal cartilages bend between their rib and the sternum (ribs 8-10: the cartilage above) the way
+    """the costal cartilages bend between their rib, the sternum (ribs 1-7) and from the 6th the cartilage above the way
     js/muscle_motion.js bends them: each point follows its three nearest of those bones, weighted by 1/d^4 (on a
     bone, within 2.5 mm: that bone alone); the cartilage above's share is passed on by that one's own weights at the
     same point, so every point comes down to ribs and sternum"""
@@ -108,7 +108,8 @@ class Cartilages:
 
     def ids(self, k):
         r = re.match(r'cartilage\.costal_(\d+)_([rl])$', k); n = int(r.group(1))
-        return [b for b in [f'rib_{n}_{r.group(2)}'] + (STERNUM if n <= 7 else [f'cartilage.costal_{n - 1}_{r.group(2)}']) if b in self.bones]
+        return [b for b in [f'rib_{n}_{r.group(2)}'] + (STERNUM if n <= 7 else []) + ([f'cartilage.costal_{n - 1}_{r.group(2)}'] if n >= 6 else [])
+                if b in self.bones]
 
     def tree(self, b, k):
         """bone b's points near cartilage k (the engine's 3 cm box)"""
@@ -130,7 +131,7 @@ class Cartilages:
         out = {}
         for j, b in enumerate(ids):
             if not W[:, j].any(): continue
-            if b.startswith('cartilage.') and depth < 4:
+            if b.startswith('cartilage.') and depth < 10:
                 for c, u in self.weights(b, P, depth + 1).items(): out[c] = out.get(c, 0) + u * W[:, j]
             else: out[b] = out.get(b, 0) + W[:, j]
         return out
@@ -187,8 +188,10 @@ def main():
     bad = 0; seen = {}
     for layer in layers:
         data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
-        for mid in sorted(data.get('muscles', {})):
+        shard = os.environ.get('SHARD')  # i/n: every n-th muscle from the i-th (to run in parallel)
+        for x, mid in enumerate(sorted(data.get('muscles', {}))):
             if only and mid != only: continue
+            if shard and x % int(shard.split('/')[1]) != int(shard.split('/')[0]): continue
             sc = (data.get('scale') or {}).get(mid, 1)
             key = (json.dumps(sorted(data['muscles'][mid])), sc)
             if key in seen:  # same motions, same result (the two sides share none; muscles with one action share it)
@@ -215,8 +218,8 @@ def main():
                         # (two fingers, a bone and the ribs) must not meet by more than GAP
                         if a in bent or b in bent:
                             Pa = bent[a].vertices if a in bent else trimesh.transform_points(probe.pts[a], T.get(a, I))
-                            Bb = bent[b] if b in bent else bones[b].copy().apply_transform(Tb)
-                            d = depth_world(Pa, Bb) - r0
+                            if b in bent: d = depth_world(Pa, bent[b]) - r0
+                            else: d = depth_world(trimesh.transform_points(Pa, np.linalg.inv(Tb)), bones[b]) - r0  # (b's own mesh: its ray cache kept)
                         else:
                             d = probe.depth(a, T[a], b, Tb) - r0
                         if d > (TOL if joint else GAP) and (worst is None or d > worst[0]): worst = (d, a, b, k / STEPS)
