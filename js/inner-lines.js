@@ -322,7 +322,8 @@ export class InnerLines {
         // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
         // draws its grooves too, as before; the baked ones are for the light levels)
         const material = v.parts.get( this.ids[ job.i ] ).def.material;
-        const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && this.baked.get( this.ids[ job.i ] );
+        // (muscles: no baked lines, they were baked at the old flat look's angles; only their sharp folds are drawn)
+        const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && material !== 'muscle' && this.baked.get( this.ids[ job.i ] );
         if ( baked && rest ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
         if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
         job.found.push( [ job.i, baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
