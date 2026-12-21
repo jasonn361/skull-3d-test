@@ -164,6 +164,9 @@ def main():
     I['entities'][CID] = {'pack': 'thorax_muscles', 'layer': 'muscle', 'vi': 'các trẽ gân ngang', 'en': 'tendinous intersections', 'in3d': True,
                           'part': ENT, 'region': True}
     wr(I, 'content/index.json')
+    A = rd('content/alt_names.json')     # the "còn gọi" / "also called" line under the card's name
+    A['names'][CID] = {'vi': ['giao tuyến gân'], 'en': ['tendinous inscriptions']}
+    wr(A, 'content/alt_names.json')
     M = rd('tools/latin_names/manual.json'); M[CID] = 'intersectiones tendineae'
     wr(dict(sorted(M.items())), 'tools/latin_names/manual.json', pretty=True)
     print('done')
