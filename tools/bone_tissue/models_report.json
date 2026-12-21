@@ -1704,421 +1704,442 @@
  },
  "cut_flat_bone": {
   "low": {
-   "bytes": 278060,
+   "bytes": 3388328,
    "parts": {
     "bc_periosteum": {
-     "triangles": 156,
-     "vertices": 240,
+     "triangles": 10473,
+     "vertices": 21308,
      "bbox": {
       "min": [
-       -0.031842,
-       0.078532,
-       -0.045
+       -0.09043,
+       -0.058104,
+       -0.069981
       ],
       "max": [
-       0.031842,
-       0.084983,
-       0.0003
+       0.09043,
+       0.058117,
+       0.069981
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_outer_table": {
-     "triangles": 156,
-     "vertices": 240,
+     "triangles": 11602,
+     "vertices": 21824,
      "bbox": {
       "min": [
-       -0.031729,
-       0.076493,
-       -0.045
+       -0.09013,
+       -0.057817,
+       -0.069683
       ],
       "max": [
-       0.031729,
-       0.084683,
-       0.0
+       0.09013,
+       0.057817,
+       0.069683
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_diploe": {
-     "triangles": 2578,
-     "vertices": 3444,
+     "triangles": 13316,
+     "vertices": 17934,
      "bbox": {
       "min": [
-       -0.030905,
-       0.074638,
-       -0.045
+       -0.087986,
+       -0.049302,
+       -0.0012
       ],
       "max": [
-       0.030905,
-       0.082483,
+       0.087986,
+       0.054333,
        0.0
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_red_marrow": {
-     "triangles": 292,
-     "vertices": 462,
+     "triangles": 1599,
+     "vertices": 2349,
      "bbox": {
       "min": [
-       -0.030313,
-       0.075218,
+       -0.087662,
+       -0.048256,
        -0.0003
       ],
       "max": [
-       0.030313,
-       0.082031,
+       0.087662,
+       0.054004,
        -0.0003
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_inner_table": {
-     "triangles": 156,
-     "vertices": 240,
+     "triangles": 10816,
+     "vertices": 20954,
      "bbox": {
       "min": [
-       -0.030156,
-       0.073155,
-       -0.045
+       -0.09013,
+       -0.057817,
+       -0.069683
       ],
       "max": [
-       0.030156,
-       0.080484,
-       0.0
+       0.09013,
+       0.057817,
+       0.069683
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_diploic_vein": {
-     "triangles": 40,
-     "vertices": 30,
+     "triangles": 384,
+     "vertices": 328,
      "bbox": {
       "min": [
-       -0.021291,
-       0.078627,
-       -0.044078
+       -0.086037,
+       0.004385,
+       -0.006
       ],
       "max": [
-       0.015388,
-       0.080922,
-       0.000337
+       0.086037,
+       0.042133,
+       0.00025
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_dura_mater": {
-     "triangles": 156,
-     "vertices": 240,
+     "triangles": 12166,
+     "vertices": 22796,
      "bbox": {
       "min": [
-       -0.029556,
-       0.072691,
-       -0.045
+       -0.09063,
+       -0.058296,
+       -0.070179
       ],
       "max": [
-       0.029556,
-       0.078884,
-       0.0002
+       0.09063,
+       0.058317,
+       0.070179
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     }
    },
-   "triangles": 3534
+   "triangles": 60356
   },
   "medium": {
-   "bytes": 305916,
+   "bytes": 3388328,
    "parts": {
     "bc_periosteum": {
-     "triangles": 220,
-     "vertices": 336,
+     "triangles": 10473,
+     "vertices": 21308,
      "bbox": {
       "min": [
-       -0.031842,
-       0.078532,
-       -0.045
+       -0.09043,
+       -0.058104,
+       -0.069981
       ],
       "max": [
-       0.031842,
-       0.084991,
-       0.0003
+       0.09043,
+       0.058117,
+       0.069981
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_outer_table": {
-     "triangles": 220,
-     "vertices": 336,
+     "triangles": 11602,
+     "vertices": 21824,
      "bbox": {
       "min": [
-       -0.031729,
-       0.076493,
-       -0.045
+       -0.09013,
+       -0.057817,
+       -0.069683
       ],
       "max": [
-       0.031729,
-       0.084691,
-       0.0
+       0.09013,
+       0.057817,
+       0.069683
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_diploe": {
-     "triangles": 2756,
-     "vertices": 3690,
+     "triangles": 13316,
+     "vertices": 17934,
      "bbox": {
       "min": [
-       -0.030905,
-       0.074638,
-       -0.045
+       -0.087986,
+       -0.049302,
+       -0.0012
       ],
       "max": [
-       0.030905,
-       0.082492,
+       0.087986,
+       0.054333,
        0.0
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_red_marrow": {
-     "triangles": 301,
-     "vertices": 471,
+     "triangles": 1599,
+     "vertices": 2349,
      "bbox": {
       "min": [
-       -0.030314,
-       0.075221,
+       -0.087662,
+       -0.048256,
        -0.0003
       ],
       "max": [
-       0.030314,
-       0.08204,
+       0.087662,
+       0.054004,
        -0.0003
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_inner_table": {
-     "triangles": 220,
-     "vertices": 336,
+     "triangles": 10816,
+     "vertices": 20954,
      "bbox": {
       "min": [
-       -0.030156,
-       0.073155,
-       -0.045
+       -0.09013,
+       -0.057817,
+       -0.069683
       ],
       "max": [
-       0.030156,
-       0.080492,
-       0.0
+       0.09013,
+       0.057817,
+       0.069683
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_diploic_vein": {
-     "triangles": 48,
-     "vertices": 36,
+     "triangles": 384,
+     "vertices": 328,
      "bbox": {
       "min": [
-       -0.02123,
-       0.078627,
-       -0.044071
+       -0.086037,
+       0.004385,
+       -0.006
       ],
       "max": [
-       0.015327,
-       0.08106,
-       0.000334
+       0.086037,
+       0.042133,
+       0.00025
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_dura_mater": {
-     "triangles": 220,
-     "vertices": 336,
+     "triangles": 12166,
+     "vertices": 22796,
      "bbox": {
       "min": [
-       -0.029556,
-       0.072691,
-       -0.045
+       -0.09063,
+       -0.058296,
+       -0.070179
       ],
       "max": [
-       0.029556,
-       0.078892,
-       0.0002
+       0.09063,
+       0.058317,
+       0.070179
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     }
    },
-   "triangles": 3985
+   "triangles": 60356
   },
   "full": {
-   "bytes": 336924,
+   "bytes": 3388328,
    "parts": {
     "bc_periosteum": {
-     "triangles": 284,
-     "vertices": 432,
+     "triangles": 10473,
+     "vertices": 21308,
      "bbox": {
       "min": [
-       -0.031842,
-       0.078532,
-       -0.045
+       -0.09043,
+       -0.058104,
+       -0.069981
       ],
       "max": [
-       0.031842,
-       0.084995,
-       0.0003
+       0.09043,
+       0.058117,
+       0.069981
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_outer_table": {
-     "triangles": 284,
-     "vertices": 432,
+     "triangles": 11602,
+     "vertices": 21824,
      "bbox": {
       "min": [
-       -0.031729,
-       0.076493,
-       -0.045
+       -0.09013,
+       -0.057817,
+       -0.069683
       ],
       "max": [
-       0.031729,
-       0.084695,
-       0.0
+       0.09013,
+       0.057817,
+       0.069683
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_diploe": {
-     "triangles": 2964,
-     "vertices": 3990,
+     "triangles": 13316,
+     "vertices": 17934,
      "bbox": {
       "min": [
-       -0.030905,
-       0.074638,
-       -0.045
+       -0.087986,
+       -0.049302,
+       -0.0012
       ],
       "max": [
-       0.030905,
-       0.082495,
+       0.087986,
+       0.054333,
        0.0
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_red_marrow": {
-     "triangles": 319,
-     "vertices": 489,
+     "triangles": 1599,
+     "vertices": 2349,
      "bbox": {
       "min": [
-       -0.030315,
-       0.075222,
+       -0.087662,
+       -0.048256,
        -0.0003
       ],
       "max": [
-       0.030315,
-       0.082043,
+       0.087662,
+       0.054004,
        -0.0003
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_inner_table": {
-     "triangles": 284,
-     "vertices": 432,
+     "triangles": 10816,
+     "vertices": 20954,
      "bbox": {
       "min": [
-       -0.030156,
-       0.073155,
-       -0.045
+       -0.09013,
+       -0.057817,
+       -0.069683
       ],
       "max": [
-       0.030156,
-       0.080495,
-       0.0
+       0.09013,
+       0.057817,
+       0.069683
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_diploic_vein": {
-     "triangles": 64,
-     "vertices": 48,
+     "triangles": 384,
+     "vertices": 328,
      "bbox": {
       "min": [
-       -0.021326,
-       0.078627,
-       -0.044083
+       -0.086037,
+       0.004385,
+       -0.006
       ],
       "max": [
-       0.015423,
-       0.08106,
-       0.000339
+       0.086037,
+       0.042133,
+       0.00025
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     },
     "bc_dura_mater": {
-     "triangles": 284,
-     "vertices": 432,
+     "triangles": 12166,
+     "vertices": 22796,
      "bbox": {
       "min": [
-       -0.029556,
-       0.072691,
-       -0.045
+       -0.09063,
+       -0.058296,
+       -0.070179
       ],
       "max": [
-       0.029556,
-       0.078895,
-       0.0002
+       0.09063,
+       0.058317,
+       0.070179
       ]
      },
      "pieces": [
-      "vault"
+      "vault",
+      "vault_front"
      ]
     }
    },
-   "triangles": 4483
+   "triangles": 60356
   }
  }
 }

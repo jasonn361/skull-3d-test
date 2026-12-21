@@ -116,6 +116,7 @@ KIND = {'origin': 'structure'}
 # view accurate; enlargements stated)
 WIDE = {'vi': 'Trên xương đùi, phần này được vẽ dày hơn thực tế để dễ nhìn.',
         'en': 'On the femur this is drawn thicker than real so that it can be seen.'}
+WIDE_HERE = {'vi': 'Phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'This is drawn thicker than real so that it can be seen.'}
 BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
          'en': 'The compact bone block is drawn about 90 times larger than real.'}
 SCALE_NOTE = {
@@ -125,7 +126,7 @@ SCALE_NOTE = {
     'bc_compact_bone_model': BLOCK,
 }
 # parts best seen on the block's top face (the cross-section of the osteons)
-PROXIMAL_FRAME = ['bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line', 'bc_articular_cartilage']
+PROXIMAL_FRAME = []  # every picked part is framed whole (both ends of the femur where the part sits in both)
 TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
             'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels'}
 # a research fact reworded to leave out a thing the model does not draw (the cut keeps what both sources say)
@@ -197,6 +198,8 @@ def region(cfg, rep, facts, by_about):
             text[f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
         out = {'id': cid, 'type': ctype, 'names': names, 'home': HOME.get(cid, SEC), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
         note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else None)
+        if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
+            note = WIDE_HERE if cid in ('bc_periosteum', 'bc_dura_mater') else None
         if note:
             out['scale_note'] = note
         return out

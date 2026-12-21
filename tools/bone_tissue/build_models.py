@@ -23,6 +23,7 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
+from parietal_cut import parietal_cut
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -451,77 +452,32 @@ def _xz_frame():
     return m
 
 
-# ------------------------------------------------------------------ 3. skull vault slice (a flat bone)
-def vault_slice(lv, rng):
-    R = 0.085            # curvature radius of the vault (outer surface)
-    span = math.radians(44)
-    # adult parietal bone: outer table about 2.2 mm, diploe about 2 mm, inner table about 1.6 mm (inner thinner than
-    # outer); pericranium about 0.3 mm; dura mater about 0.5 mm on the inner surface
-    T_OUT, T_DIP, T_IN, T_PER, T_DURA = 0.0022, 0.0020, 0.0016, 0.0003, 0.0005
-    depth = 0.045
-    n = lv['ring']
-
-    def arc_band(r0, r1):
-        a = np.linspace(math.pi / 2 - span / 2, math.pi / 2 + span / 2, n)
-        outer = [(r1 * math.cos(t), r1 * math.sin(t)) for t in a]
-        inner = [(r0 * math.cos(t), r0 * math.sin(t)) for t in a[::-1]]
-        return Polygon(outer + inner)
-
-    r_in0 = R - T_PER - T_OUT - T_DIP - T_IN
-    dura = arc_band(r_in0 - T_DURA, r_in0)
-    inner_t = arc_band(r_in0, r_in0 + T_IN)
-    dip = arc_band(r_in0 + T_IN, r_in0 + T_IN + T_DIP)
-    outer_t = arc_band(r_in0 + T_IN + T_DIP, R - T_PER)
-    per = arc_band(R - T_PER, R)
-    # diploe's spaces on the cut face
-    # irregular Voronoi spaces (same method as the femur's spongy bone, not stretched)
-    holes = trabecular_holes(dip.buffer(-0.0002), 0.00125, 0.00042, 1.0, rng)
-    # diploic veins: wide thin-walled channels running through the diploe; two are cut across by the face
-    rm = r_in0 + T_IN + T_DIP / 2
-    veins = []
-    vhole = []
-    for t in (math.pi / 2 - span * 0.22, math.pi / 2 + span * 0.3):
-        c = (rm * math.cos(t), rm * math.sin(t))
-        vhole.append(Point(c).buffer(0.0008, quad_segs=4))
-        pts = [[c[0], c[1], 0.0003], [c[0] + 0.001, c[1], -depth * 0.4], [c[0] - 0.002, c[1], -depth + 0.001]]
-        veins.append(tube(pts, 0.00072, lv['tsides'], caps=False))
-    vh = unary_union(vhole)
-    holes = holes.difference(vh.buffer(0.0002))
-    D = 0.0012
-    parts = {
-        'bc_inner_table': [prism(inner_t, -depth, 0.0)],
-        'bc_outer_table': [prism(outer_t, -depth, 0.0)],
-        'bc_periosteum_vault': [prism(per, -depth, 0.0003)],
-        'bc_diploe': [prism(dip, -depth, -D, top=True), prism(dip.difference(holes).difference(vh), -D, 0.0)],
-        'bc_red_marrow_vault': [prism(holes, -D, -0.0003, bottom=False, walls=False)],
-        'bc_diploic_vein': veins,
-        'bc_dura_mater': [prism(dura, -depth, 0.0002)],
-    }
-    return {k: merge(v) for k, v in parts.items()}
-
-
 # ------------------------------------------------------------------ the scene
 # The cut views (person, 2026-12-18/21: no "inside bone" page; every part carries its own textbook cut, opened from
 # its card). Each view is a small region of its own, hidden from the region picker:
 #   bone_tissue    the femur cut lengthwise, its two halves side by side like an opened book, and beside them a wedge
 #                  of the shaft's compact bone enlarged (the textbooks' "diagram of compact bone")
-#   cut_flat_bone  a slice across a flat bone of the skull vault (the textbooks' "anatomy of a flat bone")
+#   cut_flat_bone  the app's own right parietal bone cut across (coronal), its two halves side by side (the textbooks'
+#                  "anatomy of a flat bone"); tools/bone_tissue/parietal_cut.py
 FRONT_X = 0.135          # the front half's middle, beside the back half (room for the brackets between them)
 PLACE = {
     'bone': translate(0.0, 0.0, 0.0),
     'bone_front': translate(FRONT_X, 0.0, 0.0),
     'block': translate(0.32, 0.17, -0.01) @ rot_x(0.5) @ rot_y(-0.35),   # turned so its top (the osteons cut across) shows from the front
-    'vault': translate(0.0, 0.0, 0.0),
+    'vault': translate(-0.05, 0.0, 0.0),
+    'vault_front': translate(0.05, 0.0, 0.0),
 }
 # parts shared between pieces: one tappable part each (its card is the same thing in both places)
 JOIN = {'bc_red_marrow_blk': 'bc_red_marrow', 'bc_periosteum_vault': 'bc_periosteum', 'bc_endosteum_blk': 'bc_endosteum',
         'bc_red_marrow_vault': 'bc_red_marrow'}
 GLB = os.path.join(ROOT, 'models', 'lower_limb', 'lower_limb_full.glb')
+SKULL_GLB = os.path.join(ROOT, 'models', 'skull_full.glb')
 REGIONS = {
     'bone_tissue': [('bone', lambda lv, rng: femur_cut(lv, rng, GLB), 7),
                     ('bone_front', lambda lv, rng: femur_cut(lv, rng, GLB, half='front'), 7),
                     ('block', compact_block, 11)],
-    'cut_flat_bone': [('vault', vault_slice, 13)],
+    'cut_flat_bone': [('vault', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB), 13),
+                      ('vault_front', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB, which='front'), 17)],
 }
 PIECE_OF = {}
 
