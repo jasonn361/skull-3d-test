@@ -1,0 +1,132 @@
+{
+ "version": 2,
+ "section": {
+  "id": "back_muscles"
+ },
+ "label": {
+  "vi": "Các cơ của lưng",
+  "en": "Muscles of the back"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "t_back",
+   "label": {
+    "vi": "Lưng",
+    "en": "Back"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_back_superficial",
+       "label": {
+        "vi": "Các cơ lưng lớp nông",
+        "en": "Superficial back muscles"
+       },
+       "children": [
+        "muscle.trapezius_r",
+        "muscle.trapezius_l",
+        "muscle.latissimus_dorsi_r",
+        "muscle.latissimus_dorsi_l",
+        "muscle.rhomboid_major_r",
+        "muscle.rhomboid_major_l",
+        "muscle.rhomboid_minor_r",
+        "muscle.rhomboid_minor_l",
+        "muscle.levator_scapulae_r",
+        "muscle.levator_scapulae_l"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_back_intermediate",
+       "label": {
+        "vi": "Các cơ lưng lớp giữa",
+        "en": "Intermediate back muscles"
+       },
+       "children": [
+        "muscle.serratus_posterior_superior_r",
+        "muscle.serratus_posterior_superior_l",
+        "muscle.serratus_posterior_inferior_r",
+        "muscle.serratus_posterior_inferior_l"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_back_deep",
+       "label": {
+        "vi": "Các cơ lưng lớp sâu",
+        "en": "Deep (intrinsic) back muscles"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "m_splenius",
+         "label": {
+          "vi": "Các cơ gối",
+          "en": "Splenius muscles"
+         },
+         "children": [
+          "muscle.splenius_capitis_r",
+          "muscle.splenius_capitis_l",
+          "muscle.splenius_cervicis_r",
+          "muscle.splenius_cervicis_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_erector_spinae",
+         "label": {
+          "vi": "Cơ dựng sống",
+          "en": "Erector spinae"
+         },
+         "children": [
+          "muscle.iliocostalis_r",
+          "muscle.iliocostalis_l",
+          "muscle.longissimus_r",
+          "muscle.longissimus_l",
+          "muscle.spinalis_r",
+          "muscle.spinalis_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_transversospinales",
+         "label": {
+          "vi": "Các cơ ngang gai",
+          "en": "Transversospinales"
+         },
+         "children": [
+          "muscle.semispinalis_r",
+          "muscle.semispinalis_l",
+          "muscle.multifidus_r",
+          "muscle.multifidus_l",
+          "muscle.rotatores_r",
+          "muscle.rotatores_l"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "m_segmental",
+         "label": {
+          "vi": "Các cơ đốt sống",
+          "en": "Segmental muscles"
+         },
+         "children": [
+          "muscle.interspinales_r",
+          "muscle.interspinales_l",
+          "muscle.intertransversarii_r",
+          "muscle.intertransversarii_l"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

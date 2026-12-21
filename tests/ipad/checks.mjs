@@ -490,7 +490,8 @@ export const CHECKS = [
     // left out with a small note and a "Try again", and the rest of the app works. Simulated here with 503s.
     id: 'flaky', title: 'A server error on one file: asked again; a layer that stays missing is left out with a note', orientations: [ 'portrait' ],
     async run( t ) {
-      const SPINE = '?section=mix-vertebral_column--bone';
+      // (2026-12-19: the larynx is taught with the head and neck, so its cartilages load with the skull's bones)
+      const SPINE = '?section=mix-skull--bone';
       // fail: the address part to answer 503 for; times: how many times (Infinity = always)
       const fail503 = ( list ) => async ( page ) => {
         page.simulated = [];
@@ -514,7 +515,7 @@ export const CHECKS = [
 
       // 1. a passing 503 (twice) on the cartilage list and once on a bone file of the spine: everything arrives
       {
-        const { ctx, page } = await t.open( SPINE, fail503( [ [ 'larynx_cartilages/manifest.json', 2 ], [ 'models/vertebral_column/manifest.json', 1 ] ] ) );
+        const { ctx, page } = await t.open( SPINE, fail503( [ [ 'larynx_cartilages/manifest.json', 2 ], [ 'models/manifest.json', 1 ] ] ) );
         const s = await state( page );
         t.ok( page.simulated.length === 3, 'passing 503s were sent (' + page.simulated.length + ' of 3)' );
         t.ok( ! s.failed, 'passing 503: the app starts (no "did not load" card)', s.failText.slice( 0, 160 ) );
@@ -531,7 +532,7 @@ export const CHECKS = [
         const s = await state( page );
         t.ok( ! s.failed, 'layer list always 503: the app still starts', s.failText.slice( 0, 160 ) );
         t.ok( !! await L.bonePoint( page ), 'layer list always 503: the spine is drawn' );
-        t.ok( ! s.members.includes( 'larynx_cartilages' ) && s.members.includes( 'vertebral_column' ), 'layer list always 503: only the cartilage layer is left out', s.members.join( ', ' ) );
+        t.ok( ! s.members.includes( 'larynx_cartilages' ) && s.members.includes( 'skull' ), 'layer list always 503: only the cartilage layer is left out', s.members.join( ', ' ) );
         t.ok( /Lớp sụn chưa tải được/.test( s.notice ) && s.noticeButton, 'layer list always 503: a Vietnamese note names the layer, with "Thử lại"', s.notice );
         await t.shot( 'layer-list-503-note', page );
         // the parts panel and a card still work
@@ -855,6 +856,35 @@ export const CHECKS = [
         }
         await ctx.close();
       }
+    },
+  },
+  {
+    // (2026-12-19, person: "Pelvis and thorax shared same muscles ... why aren't we following the textbooks") Every layer
+    // region belongs to the one existing region the textbooks teach it with (content/textbook_regions.json), and each
+    // region shows only those parts: the trunk muscles had been one set on the spine, the thorax and the pelvis alike.
+    id: 'textbook', title: 'Each region shows only the layers the textbook teaches with it (no shared muscle sets)', orientations: [ 'portrait' ],
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const tool = path.join( repo, 'tools', 'regions', 'check.mjs' );
+      const r = spawnSync( process.execPath, [ tool ], { encoding: 'utf8' } );
+      const lines = ( r.stdout || '' ).trim().split( '\n' );
+      t.ok( r.status === 0, 'data: registry, models and parts trees match the textbook list (tools/regions/check.mjs)', lines.slice( 0, 12 ).join( ' | ' ) );
+      const book = JSON.parse( fs.readFileSync( path.join( repo, 'content', 'textbook_regions.json' ), 'utf8' ) ).members;
+      const base = ( id ) => ( /_[rl]$/.test( id ) ? id.slice( 0, -2 ) : id );
+      const shown = {};
+      for ( const region of [ 'skull', 'vertebral_column', 'thorax', 'pelvis' ] ) {
+        const want = new Set( Object.values( book ).filter( ( m ) => m.region === region && m.layer === 'muscle' ).flatMap( ( m ) => m.parts ) );
+        const { ctx, page: p } = await t.open( '?section=mix-' + region + '--bone-muscle' );
+        const got = await p.evaluate( () => [ ...window.skullApp.viewer.parts.values() ].filter( ( x ) => x.def.layer === 'muscle' && x.mesh && ! x.missing ).map( ( x ) => x.def.id ) );
+        const set = new Set( got.map( base ) );
+        const extra = [ ...set ].filter( ( x ) => ! want.has( x ) ), missing = [ ...want ].filter( ( x ) => ! set.has( x ) );
+        t.ok( ! extra.length && ! missing.length && want.size > 0, region + ': its muscles are exactly the textbook ones (' + want.size + ')', JSON.stringify( { extra: extra.slice( 0, 8 ), missing: missing.slice( 0, 8 ) } ) );
+        if ( region === 'thorax' || region === 'pelvis' ) await t.shot( 'textbook-' + region + '-muscles', p );
+        shown[ region ] = set;
+        await ctx.close();
+      }
+      const both = [ ...shown.thorax ].filter( ( x ) => shown.pelvis.has( x ) || shown.vertebral_column.has( x ) );
+      t.ok( ! both.length, 'no muscle shown by the thorax and by the pelvis or the spine', both.slice( 0, 8 ).join( ', ' ) );
     },
   },
   {

@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "pack": "pelvic_muscles",
+ "about": "Trunk muscles the bone data does not name (tools/trunk_muscles/build_content.py).",
+ "entities": [
+  {
+   "id": "muscle.levator_ani",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.coccygeus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ cụt",
+    "vi_alt": [
+     "cơ ngồi cụt"
+    ],
+    "en": "coccygeus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_anal_sphincter",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.bulbospongiosus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ hành xốp",
+    "vi_alt": [
+     "cơ hành hang"
+    ],
+    "en": "bulbospongiosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.ischiocavernosus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superficial_transverse_perineal",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang đáy chậu nông",
+    "vi_alt": [
+     "cơ ngang nông"
+    ],
+    "en": "superficial transverse perineal muscle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.deep_transverse_perineal",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "vi_alt": [
+     "cơ ngang sâu"
+    ],
+    "en": "deep transverse perineal muscle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_urethral_sphincter",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "m_pelvic_diaphragm",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.levator_ani",
+    "muscle.coccygeus"
+   ]
+  },
+  {
+   "id": "m_urogenital_triangle",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "m_superficial_perineal",
+    "m_deep_perineal"
+   ]
+  },
+  {
+   "id": "m_superficial_perineal",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.superficial_transverse_perineal",
+    "muscle.bulbospongiosus",
+    "muscle.ischiocavernosus"
+   ]
+  },
+  {
+   "id": "m_deep_perineal",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.deep_transverse_perineal",
+    "muscle.external_urethral_sphincter"
+   ]
+  },
+  {
+   "id": "m_anal_triangle",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.external_anal_sphincter"
+   ]
+  }
+ ]
+}

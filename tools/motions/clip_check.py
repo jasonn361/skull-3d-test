@@ -103,7 +103,7 @@ def main():
     only = None
     if '--muscle' in args:
         i = args.index('--muscle'); only = args[i + 1]; args = args[:i] + args[i + 2:]
-    layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'trunk_muscles', 'head_muscles']
+    layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
     bones = load_bones()
     probe = Probe(bones)
     rest_box = boxes(bones, {})

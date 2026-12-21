@@ -26,7 +26,7 @@ ROOT = C.ROOT
 # moves only as far as keeps that within what the clip check allows at a joint (1.5 mm, tools/motions/clip_check.py)
 REACH = 0.0012
 STERNUM = ['manubrium', 'sternum_body', 'xiphoid_process']
-LAYERS = ['trunk_muscles', 'neck_muscles', 'upper_limb_muscles']
+LAYERS = ['thorax_muscles', 'back_muscles', 'neck_muscles', 'upper_limb_muscles']
 
 
 def ends(bones):

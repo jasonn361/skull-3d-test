@@ -1,0 +1,2406 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.trapezius.origin",
+   "about": "muscle.trapezius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "bones": [
+    "occipital_bone.external_occipital_protuberance",
+    "occipital_bone.superior_nuchal_line",
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t12.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: ụ chẩm ngoài, đường gáy trên, dây chằng gáy và các mỏm gai từ đốt sống cổ VII đến đốt sống ngực XII.",
+    "en": "Origin: external occipital protuberance, superior nuchal line, ligamentum nuchae and the spinous processes of C7 to T12."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.insertion",
+   "about": "muscle.trapezius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "bones": [
+    "clavicle",
+    "scapula.acromion",
+    "scapula.spine"
+   ],
+   "text": {
+    "vi": "Bám tận: 1/3 ngoài xương đòn, mỏm cùng vai và gai vai.",
+    "en": "Insertion: lateral third of the clavicle, acromion and spine of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.action",
+   "about": "muscle.trapezius",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Phần trên nâng xương vai, phần giữa kéo xương vai vào trong, phần dưới hạ xương vai; phần trên và dưới cùng xoay xương vai lên trên.",
+    "en": "Upper fibres elevate the scapula, middle fibres retract it, lower fibres depress it; upper and lower fibres together rotate it upward."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.nerve",
+   "about": "muscle.trapezius",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh phụ (dây XI), cùng các sợi từ C3 và C4.",
+    "en": "Accessory nerve (XI), with fibres from C3 and C4."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.blood",
+   "about": "muscle.trapezius",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch ngang cổ.",
+    "en": "Blood supply: the transverse cervical artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.latissimus_dorsi.origin",
+   "about": "muscle.latissimus_dorsi",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ lưng rộng",
+    "en": "latissimus dorsi"
+   },
+   "bones": [
+    "vertebra_t8.spinous_process",
+    "vertebra_t12.spinous_process",
+    "hip_bone.iliac_crest",
+    "rib_10_r",
+    "rib_11_r",
+    "rib_12_r"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai các đốt sống ngực dưới, mạc ngực thắt lưng, mào chậu và các xương sườn dưới cùng.",
+    "en": "Origin: spinous processes of the lower thoracic vertebrae, thoracolumbar fascia, iliac crest and the lowest ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-latissimus-dorsi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.latissimus_dorsi.insertion",
+   "about": "muscle.latissimus_dorsi",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ lưng rộng",
+    "en": "latissimus dorsi"
+   },
+   "bones": [
+    "humerus.intertubercular_sulcus"
+   ],
+   "text": {
+    "vi": "Bám tận: đáy rãnh gian củ xương cánh tay.",
+    "en": "Insertion: floor of the intertubercular sulcus of the humerus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-latissimus-dorsi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.latissimus_dorsi.action",
+   "about": "muscle.latissimus_dorsi",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ lưng rộng",
+    "en": "latissimus dorsi"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Duỗi, khép và xoay trong cánh tay.",
+    "en": "Extends, adducts and medially rotates the arm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-latissimus-dorsi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.latissimus_dorsi.nerve",
+   "about": "muscle.latissimus_dorsi",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ lưng rộng",
+    "en": "latissimus dorsi"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh ngực lưng.",
+    "en": "Thoracodorsal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-latissimus-dorsi"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.latissimus_dorsi.blood",
+   "about": "muscle.latissimus_dorsi",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ lưng rộng",
+    "en": "latissimus dorsi"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch ngực lưng.",
+    "en": "Blood supply: the thoracodorsal artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_major.origin",
+   "about": "muscle.rhomboid_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ trám lớn",
+    "en": "rhomboid major"
+   },
+   "bones": [
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống ngực II đến V.",
+    "en": "Origin: spinous processes of T2 to T5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-major-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_major.insertion",
+   "about": "muscle.rhomboid_major",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ trám lớn",
+    "en": "rhomboid major"
+   },
+   "bones": [
+    "scapula.medial_border"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trong xương vai, từ ngang gai vai xuống góc dưới.",
+    "en": "Insertion: medial border of the scapula, from the level of the spine down to the inferior angle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-major-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_major.action",
+   "about": "muscle.rhomboid_major",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ trám lớn",
+    "en": "rhomboid major"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Kéo xương vai vào trong (về phía cột sống) và xoay xương vai.",
+    "en": "Retracts the scapula and rotates it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-major-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_major.nerve",
+   "about": "muscle.rhomboid_major",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ trám lớn",
+    "en": "rhomboid major"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh vai sau.",
+    "en": "Dorsal scapular nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-major-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_major.blood",
+   "about": "muscle.rhomboid_major",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ trám lớn",
+    "en": "rhomboid major"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch vai sau.",
+    "en": "Blood supply: the dorsal scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_minor.origin",
+   "about": "muscle.rhomboid_minor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ trám bé",
+    "en": "rhomboid minor"
+   },
+   "bones": [
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống cổ VII và đốt sống ngực I.",
+    "en": "Origin: spinous processes of C7 and T1."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-minor-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_minor.insertion",
+   "about": "muscle.rhomboid_minor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ trám bé",
+    "en": "rhomboid minor"
+   },
+   "bones": [
+    "scapula.medial_border"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trong xương vai, ngang mức gai vai.",
+    "en": "Insertion: medial border of the scapula at the level of its spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-minor-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_minor.action",
+   "about": "muscle.rhomboid_minor",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ trám bé",
+    "en": "rhomboid minor"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Kéo xương vai vào trong (về phía cột sống) và xoay xương vai.",
+    "en": "Retracts the scapula and rotates it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-minor-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_minor.nerve",
+   "about": "muscle.rhomboid_minor",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ trám bé",
+    "en": "rhomboid minor"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh vai sau.",
+    "en": "Dorsal scapular nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-rhomboid-minor-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rhomboid_minor.blood",
+   "about": "muscle.rhomboid_minor",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ trám bé",
+    "en": "rhomboid minor"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch vai sau.",
+    "en": "Blood supply: the dorsal scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-back-muscles"
+    },
+    {
+     "ref": "uams-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_scapulae.origin",
+   "about": "muscle.levator_scapulae",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "bones": [
+    "atlas.transverse_process",
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process",
+    "vertebra_c4.transverse_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt sống cổ I đến IV.",
+    "en": "Origin: transverse processes of C1 to C4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-levator-scapulae-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_scapulae.insertion",
+   "about": "muscle.levator_scapulae",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "bones": [
+    "scapula.medial_border",
+    "scapula.superior_angle"
+   ],
+   "text": {
+    "vi": "Bám tận: phần trên bờ trong xương vai.",
+    "en": "Insertion: upper part of the medial border of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-levator-scapulae-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_scapulae.action",
+   "about": "muscle.levator_scapulae",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nâng xương vai.",
+    "en": "Elevates the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-levator-scapulae-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_scapulae.nerve",
+   "about": "muscle.levator_scapulae",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh vai sau.",
+    "en": "Dorsal scapular nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-levator-scapulae-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_scapulae.blood",
+   "about": "muscle.levator_scapulae",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch vai sau.",
+    "en": "Blood supply: the dorsal scapular artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "physiopedia-levator-scapulae"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_superior.origin",
+   "about": "muscle.serratus_posterior_superior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "bones": [
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.",
+    "en": "Origin: ligamentum nuchae and the spinous processes of C7 to T3."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-superior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_superior.insertion",
+   "about": "muscle.serratus_posterior_superior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "bones": [
+    "rib_2_r",
+    "rib_3_r",
+    "rib_4_r",
+    "rib_5_r"
+   ],
+   "text": {
+    "vi": "Bám tận: xương sườn II đến V.",
+    "en": "Insertion: ribs 2 to 5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-superior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_superior.action",
+   "about": "muscle.serratus_posterior_superior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nâng các xương sườn II đến V.",
+    "en": "Elevates ribs 2 to 5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-superior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_superior.nerve",
+   "about": "muscle.serratus_posterior_superior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-superior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_superior.blood",
+   "about": "muscle.serratus_posterior_superior",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn sau.",
+    "en": "Blood supply: the posterior intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_inferior.origin",
+   "about": "muscle.serratus_posterior_inferior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "bones": [
+    "vertebra_t11.spinous_process",
+    "vertebra_t12.spinous_process",
+    "vertebra_l1.spinous_process",
+    "vertebra_l2.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai các đốt sống ngực dưới cùng và thắt lưng trên, từ đốt sống ngực XI.",
+    "en": "Origin: spinous processes of the lowest thoracic and upper lumbar vertebrae, from T11."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-inferior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_inferior.insertion",
+   "about": "muscle.serratus_posterior_inferior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "bones": [
+    "rib_9_r",
+    "rib_10_r",
+    "rib_11_r",
+    "rib_12_r"
+   ],
+   "text": {
+    "vi": "Bám tận: xương sườn IX đến XII.",
+    "en": "Insertion: ribs 9 to 12."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-inferior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_inferior.action",
+   "about": "muscle.serratus_posterior_inferior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Hạ các xương sườn IX đến XII.",
+    "en": "Depresses ribs 9 to 12."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-inferior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_inferior.nerve",
+   "about": "muscle.serratus_posterior_inferior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intermediate"
+    },
+    {
+     "ref": "wp-serratus-posterior-inferior"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.serratus_posterior_inferior.blood",
+   "about": "muscle.serratus_posterior_inferior",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn sau, cùng các nhánh lân cận.",
+    "en": "Blood supply: the posterior intercostal arteries, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_capitis.origin",
+   "about": "muscle.splenius_capitis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "bones": [
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process",
+    "vertebra_t3.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VII đến đốt sống ngực III.",
+    "en": "Origin: ligamentum nuchae and the spinous processes of C7 to T3."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-capitis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_capitis.insertion",
+   "about": "muscle.splenius_capitis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "bones": [
+    "temporal_bone.mastoid_process",
+    "occipital_bone.superior_nuchal_line"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm chũm xương thái dương và xương chẩm.",
+    "en": "Insertion: mastoid process of the temporal bone and the occipital bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-capitis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_capitis.action",
+   "about": "muscle.splenius_capitis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Một bên co: xoay đầu về cùng bên; hai bên co: ngửa đầu.",
+    "en": "One side: turns the head to the same side; both sides: extend the head."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-capitis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_capitis.nerve",
+   "about": "muscle.splenius_capitis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống cổ III và IV.",
+    "en": "Posterior rami of C3 and C4."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-capitis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_capitis.blood",
+   "about": "muscle.splenius_capitis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch cổ sâu, cùng các nhánh lân cận.",
+    "en": "Blood supply: branches of the deep cervical artery, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_cervicis.origin",
+   "about": "muscle.splenius_cervicis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "bones": [
+    "vertebra_t3.spinous_process",
+    "vertebra_t4.spinous_process",
+    "vertebra_t5.spinous_process",
+    "vertebra_t6.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống ngực III đến VI.",
+    "en": "Origin: spinous processes of T3 to T6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-cervicis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_cervicis.insertion",
+   "about": "muscle.splenius_cervicis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "bones": [
+    "atlas.transverse_process",
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt sống cổ I đến III.",
+    "en": "Insertion: transverse processes of C1 to C3."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-cervicis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_cervicis.action",
+   "about": "muscle.splenius_cervicis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Một bên co: xoay cổ về cùng bên; hai bên co: ngửa cổ.",
+    "en": "One side: turns the neck to the same side; both sides: extend the neck."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-cervicis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_cervicis.nerve",
+   "about": "muscle.splenius_cervicis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống cổ dưới.",
+    "en": "Posterior rami of the lower cervical nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-splenius-cervicis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.splenius_cervicis.blood",
+   "about": "muscle.splenius_cervicis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch cổ sâu, cùng các nhánh lân cận.",
+    "en": "Blood supply: branches of the deep cervical artery, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.origin",
+   "about": "muscle.iliocostalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "bones": [
+    "hip_bone.iliac_crest",
+    "sacrum"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: gân chung của cơ dựng sống ở vùng thắt lưng cùng.",
+    "en": "Origin: the common tendon of erector spinae, low in the back."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.insertion",
+   "about": "muscle.iliocostalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "bones": [
+    "rib_6_r.angle",
+    "rib_9_r.angle",
+    "vertebra_c4.transverse_process",
+    "vertebra_c6.transverse_process"
+   ],
+   "text": {
+    "vi": "Bám tận: góc các xương sườn và mỏm ngang các đốt sống cổ dưới.",
+    "en": "Insertion: angles of the ribs and the transverse processes of the lower cervical vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.action",
+   "about": "muscle.iliocostalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
+    "en": "One side: bends the vertebral column to the same side; both sides: extend it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.nerve",
+   "about": "muscle.iliocostalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.blood",
+   "about": "muscle.iliocostalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.origin",
+   "about": "muscle.longissimus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "bones": [
+    "hip_bone.iliac_crest",
+    "sacrum"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: gân chung của cơ dựng sống và mỏm ngang các đốt sống.",
+    "en": "Origin: the common tendon of erector spinae and the transverse processes of vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.insertion",
+   "about": "muscle.longissimus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "bones": [
+    "vertebra_t6.transverse_process",
+    "vertebra_c4.transverse_process",
+    "temporal_bone.mastoid_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm ngang các đốt sống ngực và cổ, các xương sườn dưới và mỏm chũm.",
+    "en": "Insertion: transverse processes of the thoracic and cervical vertebrae, the lower ribs and the mastoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.action",
+   "about": "muscle.longissimus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Một bên co: nghiêng cột sống (và đầu) sang cùng bên; hai bên co: duỗi cột sống.",
+    "en": "One side: bends the vertebral column (and head) to the same side; both sides: extend it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.nerve",
+   "about": "muscle.longissimus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.blood",
+   "about": "muscle.longissimus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.origin",
+   "about": "muscle.spinalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "bones": [
+    "vertebra_l1.spinous_process",
+    "vertebra_t12.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai các đốt sống ngực dưới và thắt lưng trên.",
+    "en": "Origin: spinous processes of the lower thoracic and upper lumbar vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.insertion",
+   "about": "muscle.spinalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "bones": [
+    "vertebra_t2.spinous_process",
+    "axis.spinous_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm gai các đốt sống ngực trên và các đốt sống cổ.",
+    "en": "Insertion: spinous processes of the upper thoracic and the cervical vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.action",
+   "about": "muscle.spinalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Một bên co: nghiêng cột sống sang cùng bên; hai bên co: duỗi cột sống.",
+    "en": "One side: bends the vertebral column to the same side; both sides: extend it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.nerve",
+   "about": "muscle.spinalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.blood",
+   "about": "muscle.spinalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.origin",
+   "about": "muscle.semispinalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "bones": [
+    "vertebra_c4.transverse_process",
+    "vertebra_c7.transverse_process",
+    "vertebra_t6.transverse_process",
+    "vertebra_t10.transverse_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang các đốt sống cổ dưới và ngực (C4 đến T10).",
+    "en": "Origin: transverse processes of the lower cervical and the thoracic vertebrae (C4 to T10)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-semispinalis"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.insertion",
+   "about": "muscle.semispinalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "bones": [
+    "axis.spinous_process",
+    "vertebra_t4.spinous_process",
+    "occipital_bone"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm gai các đốt sống cổ và ngực trên (cao hơn nguyên ủy 4 đến 6 đốt); phần đầu bám vào xương chẩm.",
+    "en": "Insertion: spinous processes of the cervical and upper thoracic vertebrae (4 to 6 levels above the origin); the head part attaches to the occipital bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-semispinalis"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.action",
+   "about": "muscle.semispinalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Duỗi đầu và cột sống; một bên co thì xoay sang bên đối diện.",
+    "en": "Extends the head and vertebral column; one side turns them to the opposite side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.nerve",
+   "about": "muscle.semispinalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-semispinalis"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.blood",
+   "about": "muscle.semispinalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.origin",
+   "about": "muscle.multifidus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "bones": [
+    "sacrum",
+    "hip_bone.posterior_superior_iliac_spine",
+    "vertebra_l3.mammillary_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: xương cùng, gai chậu sau trên, cân cơ dựng sống và mỏm (ngang, núm vú, khớp) các đốt sống.",
+    "en": "Origin: sacrum, posterior superior iliac spine, erector spinae aponeurosis and the processes (transverse, mammillary, articular) of the vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-multifidus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.insertion",
+   "about": "muscle.multifidus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "bones": [
+    "vertebra_l1.spinous_process",
+    "vertebra_t6.spinous_process",
+    "axis.spinous_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm gai các đốt sống phía trên.",
+    "en": "Insertion: spinous processes of the vertebrae above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-multifidus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.action",
+   "about": "muscle.multifidus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Duỗi và nghiêng cột sống sang bên.",
+    "en": "Extends the vertebral column and bends it to the side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    },
+    {
+     "ref": "wp-multifidus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.nerve",
+   "about": "muscle.multifidus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-multifidus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.blood",
+   "about": "muscle.multifidus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rotatores.origin",
+   "about": "muscle.rotatores",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "bones": [
+    "vertebra_t6.transverse_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt sống.",
+    "en": "Origin: transverse process of a vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-rotatores"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rotatores.insertion",
+   "about": "muscle.rotatores",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "bones": [
+    "vertebra_t5.lamina",
+    "vertebra_t5.spinous_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mảnh và mỏm gai đốt sống ở trên.",
+    "en": "Insertion: lamina and spinous process of the vertebra above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-rotatores"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rotatores.action",
+   "about": "muscle.rotatores",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Có nhiều thụ thể cảm giác bản thể: báo vị trí các đốt sống.",
+    "en": "Rich in proprioceptors: they sense the position of the vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-rotatores"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rotatores.nerve",
+   "about": "muscle.rotatores",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-rotatores"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rotatores.blood",
+   "about": "muscle.rotatores",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.origin",
+   "about": "muscle.interspinales",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [
+    "vertebra_l3.spinous_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai một đốt sống.",
+    "en": "Origin: the spinous process of one vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.insertion",
+   "about": "muscle.interspinales",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [
+    "vertebra_l2.spinous_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống ngay trên.",
+    "en": "Insertion: the spinous process of the vertebra just above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.nerve",
+   "about": "muscle.interspinales",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống.",
+    "en": "Posterior rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.action",
+   "about": "muscle.interspinales",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Giữ vững cột sống.",
+    "en": "Stabilise the vertebral column."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.blood",
+   "about": "muscle.interspinales",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.origin",
+   "about": "muscle.intertransversarii",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [
+    "vertebra_l3.transverse_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang một đốt sống.",
+    "en": "Origin: the transverse process of one vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.insertion",
+   "about": "muscle.intertransversarii",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [
+    "vertebra_l2.transverse_process"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt sống ngay trên.",
+    "en": "Insertion: the transverse process of the vertebra just above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.nerve",
+   "about": "muscle.intertransversarii",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các nhánh của thần kinh sống.",
+    "en": "Rami of the spinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "luc-back-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.action",
+   "about": "muscle.intertransversarii",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Giữ vững cột sống.",
+    "en": "Stabilise the vertebral column."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.intertransversarii.blood",
+   "about": "muscle.intertransversarii",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch đốt đoạn ở từng đoạn (động mạch cổ sâu, các động mạch gian sườn sau, động mạch dưới sườn và các động mạch thắt lưng).",
+    "en": "Blood supply: the segmental arteries at each level (deep cervical, posterior intercostal, subcostal and lumbar arteries)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "physiopedia-semispinalis"
+    }
+   ],
+   "neighbours": []
+  }
+ ],
+ "muscles": []
+}

@@ -1,0 +1,2127 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.levatores_costarum.origin",
+   "about": "muscle.levatores_costarum",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "bones": [
+    "vertebra_c7.transverse_process",
+    "vertebra_t6.transverse_process",
+    "vertebra_t11.transverse_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt sống cổ VII đến đốt sống ngực XI.",
+    "en": "Origin: transverse processes of C7 to T11."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levatores_costarum.insertion",
+   "about": "muscle.levatores_costarum",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "bones": [
+    "rib_7_r",
+    "rib_12_r"
+   ],
+   "text": {
+    "vi": "Bám tận: xương sườn ngay bên dưới.",
+    "en": "Insertion: the rib just below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levatores_costarum.action",
+   "about": "muscle.levatores_costarum",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nâng các xương sườn.",
+    "en": "Elevate the ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levatores_costarum.nerve",
+   "about": "muscle.levatores_costarum",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sau các thần kinh sống cùng đoạn.",
+    "en": "Posterior rami of the spinal nerves at the same levels."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-levatores-costarum"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levatores_costarum.blood",
+   "about": "muscle.levatores_costarum",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn sau.",
+    "en": "Blood supply: the posterior intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_intercostals.origin",
+   "about": "muscle.external_intercostals",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "bones": [
+    "rib_5_r"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: bờ dưới một xương sườn.",
+    "en": "Origin: the lower border of a rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-external-intercostal"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_intercostals.insertion",
+   "about": "muscle.external_intercostals",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "bones": [
+    "rib_6_r"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trên xương sườn ngay dưới.",
+    "en": "Insertion: the upper border of the rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-external-intercostal"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_intercostals.action",
+   "about": "muscle.external_intercostals",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nâng các xương sườn khi hít vào.",
+    "en": "Elevate the ribs in breathing in."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-external-intercostal"
+    },
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_intercostals.nerve",
+   "about": "muscle.external_intercostals",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-external-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_intercostals.blood",
+   "about": "muscle.external_intercostals",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian sườn ngoài",
+    "en": "external intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-external-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.origin",
+   "about": "muscle.internal_intercostals",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [
+    "rib_5_r.costal_groove"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: rãnh sườn của một xương sườn.",
+    "en": "Origin: the costal groove of a rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.insertion",
+   "about": "muscle.internal_intercostals",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [
+    "rib_6_r"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trên xương sườn ngay dưới.",
+    "en": "Insertion: the upper border of the rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.course",
+   "about": "muscle.internal_intercostals",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nằm dưới các cơ gian sườn ngoài, thớ cơ chạy chéo ngược chiều.",
+    "en": "Deep to the external intercostals, with fibres running the opposite way."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.action",
+   "about": "muscle.internal_intercostals",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Giữ vững các xương sườn khi thở bình thường.",
+    "en": "Hold the ribs steady in quiet breathing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.nerve",
+   "about": "muscle.internal_intercostals",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_intercostals.blood",
+   "about": "muscle.internal_intercostals",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian sườn trong",
+    "en": "internal intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-internal-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.origin",
+   "about": "muscle.innermost_intercostals",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [
+    "rib_5_r.costal_groove"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: rãnh sườn của một xương sườn.",
+    "en": "Origin: the costal groove of a rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.insertion",
+   "about": "muscle.innermost_intercostals",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [
+    "rib_6_r"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ trên xương sườn ngay dưới.",
+    "en": "Insertion: the upper border of the rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-innermost-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.course",
+   "about": "muscle.innermost_intercostals",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Lớp trong cùng của thành ngực, sâu hơn bó mạch thần kinh gian sườn.",
+    "en": "The deepest layer of the chest wall, deep to the intercostal nerves and vessels."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-innermost-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.action",
+   "about": "muscle.innermost_intercostals",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Hạ các xương sườn khi thở ra.",
+    "en": "Depress the ribs in breathing out."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-innermost-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.nerve",
+   "about": "muscle.innermost_intercostals",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-innermost-intercostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.innermost_intercostals.blood",
+   "about": "muscle.innermost_intercostals",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ gian sườn trong cùng",
+    "en": "innermost intercostal muscles"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-innermost-intercostal"
+    },
+    {
+     "ref": "kh-intercostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_thoracis.origin",
+   "about": "muscle.transversus_thoracis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngang ngực",
+    "en": "transversus thoracis"
+   },
+   "bones": [
+    "sternum_body",
+    "xiphoid_process"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mặt sau phần dưới xương ức và mỏm mũi kiếm.",
+    "en": "Origin: back of the lower sternum and the xiphoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-transversus-thoracis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_thoracis.insertion",
+   "about": "muscle.transversus_thoracis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngang ngực",
+    "en": "transversus thoracis"
+   },
+   "bones": [
+    "cartilage.costal_2_r",
+    "cartilage.costal_6_r"
+   ],
+   "text": {
+    "vi": "Bám tận: sụn sườn II đến VI.",
+    "en": "Insertion: costal cartilages 2 to 6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-transversus-thoracis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_thoracis.action",
+   "about": "muscle.transversus_thoracis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngang ngực",
+    "en": "transversus thoracis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Hạ các xương sườn.",
+    "en": "Depresses the ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-transversus-thoracis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_thoracis.nerve",
+   "about": "muscle.transversus_thoracis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngang ngực",
+    "en": "transversus thoracis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-transversus-thoracis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_thoracis.blood",
+   "about": "muscle.transversus_thoracis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang ngực",
+    "en": "transversus thoracis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch ngực trong.",
+    "en": "Blood supply: the internal thoracic artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "kh-transversus-thoracis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.origin",
+   "about": "muscle.diaphragm",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "bones": [
+    "xiphoid_process",
+    "cartilage.costal_7_r",
+    "rib_12_r",
+    "vertebra_l1",
+    "vertebra_l2",
+    "vertebra_l3"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (trụ phải tới L3, trụ trái tới L2).",
+    "en": "Origin: xiphoid process, inner surface of the lower six ribs and their cartilages, and the lumbar vertebral bodies (right crus to L3, left crus to L2)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.insertion",
+   "about": "muscle.diaphragm",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: trung tâm gân.",
+    "en": "Insertion: central tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.action",
+   "about": "muscle.diaphragm",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cơ hô hấp chính: co lại và hạ xuống khi hít vào.",
+    "en": "The main muscle of breathing: it contracts and flattens in breathing in."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.nerve",
+   "about": "muscle.diaphragm",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh hoành.",
+    "en": "Phrenic nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.blood",
+   "about": "muscle.diaphragm",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch hoành trên, động mạch hoành dưới và động mạch cơ hoành.",
+    "en": "Blood supply: the superior and inferior phrenic arteries and the musculophrenic artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "wp-diaphragm"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rectus_abdominis.origin",
+   "about": "muscle.rectus_abdominis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thẳng bụng",
+    "en": "rectus abdominis"
+   },
+   "bones": [
+    "hip_bone.pubic_crest",
+    "joint.pubic_symphysis"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mào mu và khớp mu.",
+    "en": "Origin: pubic crest and pubic symphysis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-rectus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rectus_abdominis.insertion",
+   "about": "muscle.rectus_abdominis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thẳng bụng",
+    "en": "rectus abdominis"
+   },
+   "bones": [
+    "xiphoid_process",
+    "cartilage.costal_5_r",
+    "cartilage.costal_6_r",
+    "cartilage.costal_7_r"
+   ],
+   "text": {
+    "vi": "Bám tận: mỏm mũi kiếm và sụn sườn V đến VII.",
+    "en": "Insertion: xiphoid process and costal cartilages 5 to 7."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-rectus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rectus_abdominis.action",
+   "about": "muscle.rectus_abdominis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thẳng bụng",
+    "en": "rectus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Gập thân (gập cột sống thắt lưng).",
+    "en": "Flexes the trunk (lumbar spine)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-rectus-abdominis"
+    },
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rectus_abdominis.nerve",
+   "about": "muscle.rectus_abdominis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thẳng bụng",
+    "en": "rectus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.",
+    "en": "Intercostal nerves 7 to 11 and the subcostal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-rectus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rectus_abdominis.blood",
+   "about": "muscle.rectus_abdominis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thẳng bụng",
+    "en": "rectus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch thượng vị trên và động mạch thượng vị dưới.",
+    "en": "Blood supply: the superior and inferior epigastric arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-rectus-abdominis"
+    },
+    {
+     "ref": "physiopedia-rectus-abdominis"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pyramidalis.origin",
+   "about": "muscle.pyramidalis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tháp",
+    "en": "pyramidalis"
+   },
+   "bones": [
+    "hip_bone.pubic_crest"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mào mu, trước cơ thẳng bụng.",
+    "en": "Origin: pubic crest, in front of rectus abdominis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-pyramidalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pyramidalis.insertion",
+   "about": "muscle.pyramidalis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ tháp",
+    "en": "pyramidalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: đường trắng.",
+    "en": "Insertion: linea alba."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-pyramidalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pyramidalis.action",
+   "about": "muscle.pyramidalis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ tháp",
+    "en": "pyramidalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Làm căng đường trắng.",
+    "en": "Tenses the linea alba."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-pyramidalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pyramidalis.nerve",
+   "about": "muscle.pyramidalis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ tháp",
+    "en": "pyramidalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh dưới sườn.",
+    "en": "Subcostal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-pyramidalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pyramidalis.blood",
+   "about": "muscle.pyramidalis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ tháp",
+    "en": "pyramidalis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch thượng vị dưới.",
+    "en": "Blood supply: the inferior epigastric artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-pyramidalis"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_oblique.origin",
+   "about": "muscle.external_oblique",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "bones": [
+    "rib_5_r",
+    "rib_12_r"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mặt ngoài 8 xương sườn dưới.",
+    "en": "Origin: outer surfaces of the lower eight ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-external-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_oblique.insertion",
+   "about": "muscle.external_oblique",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "bones": [
+    "hip_bone.iliac_crest",
+    "hip_bone.anterior_superior_iliac_spine",
+    "hip_bone.pubic_tubercle",
+    "hip_bone.pubic_crest"
+   ],
+   "text": {
+    "vi": "Bám tận: đường trắng, mào mu và củ mu, gai chậu trước trên và mào chậu.",
+    "en": "Insertion: linea alba, pubic crest and tubercle, anterior superior iliac spine and iliac crest."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-external-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_oblique.action",
+   "about": "muscle.external_oblique",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Gập thân.",
+    "en": "Flexes the trunk."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-external-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_oblique.nerve",
+   "about": "muscle.external_oblique",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn VII đến XI và thần kinh dưới sườn.",
+    "en": "Intercostal nerves 7 to 11 and the subcostal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-external-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_oblique.blood",
+   "about": "muscle.external_oblique",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "sp-abdominal-wall"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.inguinal_ligament.course",
+   "about": "muscle.inguinal_ligament",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "dây chằng bẹn",
+    "en": "inguinal ligament"
+   },
+   "bones": [
+    "hip_bone.anterior_superior_iliac_spine",
+    "hip_bone.pubic_tubercle"
+   ],
+   "text": {
+    "vi": "Đi từ gai chậu trước trên tới củ mu; do bờ dưới cân cơ chéo bụng ngoài tạo nên.",
+    "en": "Runs from the anterior superior iliac spine to the pubic tubercle; formed by the lower edge of the external oblique aponeurosis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-inguinal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_oblique.origin",
+   "about": "muscle.internal_oblique",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ chéo bụng trong",
+    "en": "internal oblique"
+   },
+   "bones": [
+    "hip_bone.iliac_crest"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mạc ngực thắt lưng, mào chậu và dây chằng bẹn.",
+    "en": "Origin: thoracolumbar fascia, iliac crest and inguinal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-internal-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_oblique.insertion",
+   "about": "muscle.internal_oblique",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ chéo bụng trong",
+    "en": "internal oblique"
+   },
+   "bones": [
+    "rib_10_r",
+    "rib_11_r",
+    "rib_12_r",
+    "hip_bone.pubic_crest",
+    "hip_bone.pecten_pubis"
+   ],
+   "text": {
+    "vi": "Bám tận: các xương sườn dưới, đường trắng, mào mu và đường lược xương mu.",
+    "en": "Insertion: the lowest ribs, linea alba, pubic crest and pecten pubis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-internal-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_oblique.action",
+   "about": "muscle.internal_oblique",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ chéo bụng trong",
+    "en": "internal oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nghiêng thân sang bên.",
+    "en": "Bends the trunk to the side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_oblique.nerve",
+   "about": "muscle.internal_oblique",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ chéo bụng trong",
+    "en": "internal oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.",
+    "en": "Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-internal-oblique"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.internal_oblique.blood",
+   "about": "muscle.internal_oblique",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ chéo bụng trong",
+    "en": "internal oblique"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "sp-abdominal-wall"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_abdominis.origin",
+   "about": "muscle.transversus_abdominis",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngang bụng",
+    "en": "transversus abdominis"
+   },
+   "bones": [
+    "cartilage.costal_7_r",
+    "rib_12_r",
+    "hip_bone.iliac_crest"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: sụn 6 xương sườn dưới, mạc ngực thắt lưng, mào chậu và dây chằng bẹn.",
+    "en": "Origin: cartilages of the lower six ribs, thoracolumbar fascia, iliac crest and inguinal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-transversus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_abdominis.insertion",
+   "about": "muscle.transversus_abdominis",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngang bụng",
+    "en": "transversus abdominis"
+   },
+   "bones": [
+    "hip_bone.pubic_crest",
+    "hip_bone.pecten_pubis"
+   ],
+   "text": {
+    "vi": "Bám tận: đường trắng, mào mu và đường lược xương mu.",
+    "en": "Insertion: linea alba, pubic crest and pecten pubis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-transversus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_abdominis.action",
+   "about": "muscle.transversus_abdominis",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngang bụng",
+    "en": "transversus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Ép các tạng trong ổ bụng.",
+    "en": "Compresses the abdominal contents."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    },
+    {
+     "ref": "wp-transversus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_abdominis.nerve",
+   "about": "muscle.transversus_abdominis",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngang bụng",
+    "en": "transversus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn dưới, thần kinh dưới sườn, thần kinh chậu hạ vị và chậu bẹn.",
+    "en": "Lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-transversus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.transversus_abdominis.blood",
+   "about": "muscle.transversus_abdominis",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang bụng",
+    "en": "transversus abdominis"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch của thành bụng (các động mạch gian sườn dưới và thắt lưng, động mạch thượng vị trên và dưới, động mạch mũ chậu sâu).",
+    "en": "Blood supply: the arteries of the abdominal wall (lower intercostal and lumbar arteries, superior and inferior epigastric arteries, deep circumflex iliac artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "sp-abdominal-wall"
+    },
+    {
+     "ref": "physiopedia-transversus-abdominis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.linea_alba.course",
+   "about": "muscle.linea_alba",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "đường trắng",
+    "en": "linea alba"
+   },
+   "bones": [
+    "xiphoid_process",
+    "joint.pubic_symphysis"
+   ],
+   "text": {
+    "vi": "Dải xơ ở đường giữa thành bụng, từ mỏm mũi kiếm tới khớp mu; do cân của ba cơ bụng rộng hai bên đan vào nhau.",
+    "en": "Fibrous band in the midline of the abdominal wall, from the xiphoid process to the pubic symphysis, where the aponeuroses of the three flat abdominal muscles meet."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "duke-abdominal-wall"
+    },
+    {
+     "ref": "wp-linea-alba"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.quadratus_lumborum.origin",
+   "about": "muscle.quadratus_lumborum",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ vuông thắt lưng",
+    "en": "quadratus lumborum"
+   },
+   "bones": [
+    "hip_bone.iliac_crest"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: phần sau mào chậu.",
+    "en": "Origin: back part of the iliac crest."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "physiopedia-quadratus-lumborum"
+    },
+    {
+     "ref": "wp-quadratus-lumborum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.quadratus_lumborum.insertion",
+   "about": "muscle.quadratus_lumborum",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ vuông thắt lưng",
+    "en": "quadratus lumborum"
+   },
+   "bones": [
+    "rib_12_r",
+    "vertebra_l1.transverse_process",
+    "vertebra_l2.transverse_process",
+    "vertebra_l3.transverse_process",
+    "vertebra_l4.transverse_process"
+   ],
+   "text": {
+    "vi": "Bám tận: bờ dưới xương sườn XII và mỏm ngang các đốt sống thắt lưng.",
+    "en": "Insertion: lower border of rib 12 and the transverse processes of the lumbar vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "physiopedia-quadratus-lumborum"
+    },
+    {
+     "ref": "wp-quadratus-lumborum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.quadratus_lumborum.action",
+   "about": "muscle.quadratus_lumborum",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ vuông thắt lưng",
+    "en": "quadratus lumborum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nghiêng cột sống sang bên.",
+    "en": "Bends the vertebral column to the side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "physiopedia-quadratus-lumborum"
+    },
+    {
+     "ref": "wp-quadratus-lumborum"
+    },
+    {
+     "ref": "openstax-ap2e-axial-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.quadratus_lumborum.nerve",
+   "about": "muscle.quadratus_lumborum",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ vuông thắt lưng",
+    "en": "quadratus lumborum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh dưới sườn và nhánh trước các thần kinh thắt lưng trên.",
+    "en": "Subcostal nerve and anterior rami of the upper lumbar nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "physiopedia-quadratus-lumborum"
+    },
+    {
+     "ref": "wp-quadratus-lumborum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.quadratus_lumborum.blood",
+   "about": "muscle.quadratus_lumborum",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ vuông thắt lưng",
+    "en": "quadratus lumborum"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch thắt lưng, cùng các nhánh lân cận.",
+    "en": "Blood supply: the lumbar arteries, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-quadratus-lumborum"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.origin",
+   "about": "muscle.subcostales",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [
+    "rib_6.body",
+    "rib_9.body"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mặt trong một xương sườn dưới.",
+    "en": "Origin: inner surface of a lower rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.insertion",
+   "about": "muscle.subcostales",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [
+    "rib_8.angle",
+    "rib_11.angle"
+   ],
+   "text": {
+    "vi": "Bám tận: xương sườn thứ hai hoặc thứ ba bên dưới.",
+    "en": "Insertion: the second or third rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.course",
+   "about": "muscle.subcostales",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các bó cơ mỏng ở mặt trong thành ngực sau, rõ nhất ở phần dưới lồng ngực.",
+    "en": "Thin slips on the inner surface of the back of the thoracic wall, best developed in the lower thorax."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.action",
+   "about": "muscle.subcostales",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Hạ các xương sườn khi thở ra.",
+    "en": "Depress the ribs in breathing out."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "wp-subcostales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.nerve",
+   "about": "muscle.subcostales",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Các thần kinh gian sườn.",
+    "en": "Intercostal nerves."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thoracic-cage-muscles"
+    },
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "elsevier-subcostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.subcostales.blood",
+   "about": "muscle.subcostales",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "các cơ dưới sườn",
+    "en": "subcostales"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các động mạch gian sườn.",
+    "en": "Blood supply: the intercostal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "uams-thorax-muscles"
+    },
+    {
+     "ref": "elsevier-subcostal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.rectus_sheath.course",
+   "about": "muscle.rectus_sheath",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "bao cơ thẳng bụng",
+    "en": "rectus sheath"
+   },
+   "bones": [
+    "hip_bone.pubic_crest",
+    "xiphoid_process"
+   ],
+   "text": {
+    "vi": "Bao xơ bọc cơ thẳng bụng, do cân các cơ bụng rộng tạo nên. Lá trước phủ suốt chiều dài cơ; lá sau chỉ có ở trên đường cung (khoảng giữa rốn và xương mu), dưới đó cơ nằm trên mạc ngang.",
+    "en": "The fibrous sheath around rectus abdominis, formed by the aponeuroses of the flat abdominal muscles. The anterior layer covers the whole muscle; the posterior layer is present only above the arcuate line (about midway between the umbilicus and the pubis), below which the muscle lies on the transversalis fascia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-arcuate-line"
+    },
+    {
+     "ref": "radiopaedia-arcuate-line"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.origin",
+   "about": "muscle.cremaster",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nguyên ủy: cơ chéo bụng trong.",
+    "en": "Origin: the internal oblique."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.insertion",
+   "about": "muscle.cremaster",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: các quai cơ bao quanh thừng tinh, xuống tới tinh hoàn (lớp bao tinh hoàn).",
+    "en": "Insertion: loops around the spermatic cord, down to the testis (tunica vaginalis)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.action",
+   "about": "muscle.cremaster",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Kéo tinh hoàn lên (điều hòa nhiệt độ).",
+    "en": "Raises the testis (temperature control)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.nerve",
+   "about": "muscle.cremaster",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh sinh dục của thần kinh sinh dục đùi.",
+    "en": "Genital branch of the genitofemoral nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "radiopaedia-cremaster"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cremaster.blood",
+   "about": "muscle.cremaster",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ bìu",
+    "en": "cremaster"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch cơ bìu (nhánh của động mạch thượng vị dưới).",
+    "en": "Blood supply: the cremasteric artery (a branch of the inferior epigastric artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cremaster"
+    },
+    {
+     "ref": "uams-abdomen-muscles"
+    },
+    {
+     "ref": "luc-pelvis-muscles"
+    }
+   ],
+   "neighbours": []
+  }
+ ],
+ "muscles": []
+}

@@ -11,7 +11,7 @@ Muscles not listed have one movement already. Run after any layer's motions buil
 """
 import json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-LAYERS = ['lower_limb_muscles', 'upper_limb_muscles', 'head_muscles', 'neck_muscles', 'trunk_muscles']
+LAYERS = ['lower_limb_muscles', 'upper_limb_muscles', 'head_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles']  # (trunk_muscles split by textbook region, PR 70)
 
 # muscle base id: (regex on the motion id, vi, en)
 PRIMARY = {

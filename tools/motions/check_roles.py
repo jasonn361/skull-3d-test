@@ -56,7 +56,9 @@ OS = {'lower_limb_muscles': ('m46482', 'https://openstax.org/books/anatomy-and-p
       'upper_limb_muscles': ('m46495', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs'),
       'head_muscles': ('m46484', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back'),
       'neck_muscles': ('m46484', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back'),
-      'trunk_muscles': ('m46485', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax'),
+      'back_muscles': ('m46485', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax'),
+      'thorax_muscles': ('m46485', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax'),
+      'pelvic_muscles': ('m46485', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax'),
       'trunk_back': ('m46484', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back')}
 
 
@@ -78,7 +80,7 @@ def others(b):
     out = []
     if list_row(b): out.append((WPLIST, list_row(b)))
     L = layer_of(b)
-    for k in ([L] + (['trunk_back'] if L == 'trunk_muscles' else [])) if L else []:
+    for k in ([L] + (['trunk_back'] if L in ('back_muscles', 'thorax_muscles', 'pelvic_muscles') else [])  # (trunk_muscles before the split, PR 70)) if L else []:
         if os.path.exists(f'{CACHE}/alt/os_{OS[k][0]}.txt'): out.append((OS[k][1], open(f'{CACHE}/alt/os_{OS[k][0]}.txt').read().lower()))
     return out
 

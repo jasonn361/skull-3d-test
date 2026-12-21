@@ -1,0 +1,166 @@
+{
+ "version": 1,
+ "pack": "larynx_ligaments",
+ "about": "Ligaments vertebral_column does not name (tools/ligaments/build_region.py).",
+ "entities": [
+  {
+   "id": "lig.cricothyroid_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp nhẫn giáp",
+    "en": "capsule of the cricothyroid joint"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp nhẫn phễu",
+    "en": "capsule of the cricoarytenoid joint"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.thyrohyoid_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng giáp móng",
+    "en": "thyrohyoid membrane"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.quadrangular_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng tứ giác",
+    "en": "quadrangular membrane"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.conus_elasticus",
+   "layer": "ligament",
+   "names": {
+    "vi": "nón đàn hồi",
+    "en": "conus elasticus",
+    "vi_alt": [
+     "màng nhẫn thanh âm"
+    ]
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.median_thyrohyoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng giáp móng giữa",
+    "en": "median thyrohyoid ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.lateral_thyrohyoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng giáp móng bên",
+    "en": "lateral thyrohyoid ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.median_cricothyroid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng nhẫn giáp",
+    "en": "median cricothyroid ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.vestibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng tiền đình",
+    "en": "vestibular ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.vocal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng thanh âm",
+    "en": "vocal ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.thyroepiglottic",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng giáp nắp",
+    "en": "thyroepiglottic ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.hyoepiglottic",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng móng nắp",
+    "en": "hyoepiglottic ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  },
+  {
+   "id": "lig.cricotracheal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng nhẫn khí quản",
+    "en": "cricotracheal ligament"
+   },
+   "vi_status": "draft",
+   "vi_sources": [
+    "vn-ykhoa-thanh-quan"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "version": 1,
+ "pack": "back_muscles",
+ "about": "Trunk muscles the bone data does not name (tools/trunk_muscles/build_content.py).",
+ "entities": [
+  {
+   "id": "muscle.trapezius",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.latissimus_dorsi",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ lưng rộng",
+    "vi_alt": [
+     "cơ lưng to"
+    ],
+    "en": "latissimus dorsi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rhomboid_major",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ trám lớn",
+    "vi_alt": [
+     "cơ hình thoi lớn"
+    ],
+    "en": "rhomboid major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rhomboid_minor",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ trám bé",
+    "vi_alt": [
+     "cơ hình thoi bé"
+    ],
+    "en": "rhomboid minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.levator_scapulae",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nâng vai",
+    "en": "levator scapulae"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.serratus_posterior_superior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ răng sau trên",
+    "en": "serratus posterior superior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.serratus_posterior_inferior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ răng sau dưới",
+    "en": "serratus posterior inferior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.splenius_capitis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gối đầu",
+    "en": "splenius capitis"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.splenius_cervicis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gối cổ",
+    "en": "splenius cervicis"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "muscle.iliocostalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.longissimus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dài",
+    "vi_alt": [
+     "cơ dài nhất"
+    ],
+    "en": "longissimus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.spinalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.semispinalis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.multifidus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ nhiều chân",
+    "vi_alt": [
+     "cơ đa chia"
+    ],
+    "en": "multifidus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rotatores",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ xoay",
+    "en": "rotatores"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.interspinales",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.intertransversarii",
+   "layer": "muscle",
+   "names": {
+    "vi": "các cơ gian ngang",
+    "en": "intertransversarii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "m_back_superficial",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.trapezius",
+    "muscle.latissimus_dorsi",
+    "muscle.rhomboid_major",
+    "muscle.rhomboid_minor",
+    "muscle.levator_scapulae"
+   ]
+  },
+  {
+   "id": "m_back_intermediate",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.serratus_posterior_superior",
+    "muscle.serratus_posterior_inferior"
+   ]
+  },
+  {
+   "id": "m_back_deep",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "m_splenius",
+    "m_erector_spinae",
+    "m_transversospinales",
+    "m_segmental"
+   ]
+  },
+  {
+   "id": "m_splenius",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.splenius_capitis",
+    "muscle.splenius_cervicis"
+   ]
+  },
+  {
+   "id": "m_erector_spinae",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.iliocostalis",
+    "muscle.longissimus",
+    "muscle.spinalis"
+   ]
+  },
+  {
+   "id": "m_transversospinales",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.semispinalis",
+    "muscle.multifidus",
+    "muscle.rotatores"
+   ]
+  },
+  {
+   "id": "m_segmental",
+   "layer": "muscle",
+   "card": true,
+   "members": [
+    "muscle.interspinales",
+    "muscle.intertransversarii"
+   ]
+  }
+ ]
+}
