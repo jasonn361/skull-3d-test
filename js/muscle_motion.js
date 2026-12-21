@@ -443,12 +443,12 @@ export class MuscleMotion {
     // (and one that follows bones none of which turns in this motion: the face's muscles over the still skull)
     if ( ! e.k && ! e.contract && e.skin && e.skin.bones.every( ( b ) => ! e.skin.M.get( b.id ) ) ) {
       this._vx = null;
-      if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; }
+      if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; g.userData.bent = false; }
       return;
     }
     if ( ! e.k && ! e.contract && ! e.skin && e.bends.length && e.bends.every( ( b ) => { const a = vx.ix.bw?.get( b.j ); return a && a.left <= 0 && a.max === 0; } ) ) {
       this._vx = null;
-      if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; }
+      if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; g.userData.bent = false; }
       return;
     }
     s.bent = true;
@@ -472,6 +472,7 @@ export class MuscleMotion {
     this._vx = null;
     pos.needsUpdate = true;
     if ( nrm ) nrm.needsUpdate = true;
+    g.userData.restPos = s.pos; g.userData.bent = true;   // (the landmarks follow: js/follow.js)
     // (perf: the bounds a few times a second, not on every frame; the mesh is not culled while it is bent)
     const now = performance.now();
     if ( ! s.boundsAt || now - s.boundsAt > 250 ) { s.boundsAt = now; g.computeBoundingSphere(); }
@@ -484,7 +485,7 @@ export class MuscleMotion {
     // in, the detailed level replaces the light one mid-motion, and the light one stayed bent (seen on zooming out)
     if ( s?.g?.getAttribute( 'position' ) ) {
       const g = s.g;
-      g.getAttribute( 'position' ).array.set( s.pos ); g.getAttribute( 'position' ).needsUpdate = true;
+      g.getAttribute( 'position' ).array.set( s.pos ); g.getAttribute( 'position' ).needsUpdate = true; g.userData.bent = false;
       if ( s.nrm ) { g.getAttribute( 'normal' ).array.set( s.nrm ); g.getAttribute( 'normal' ).needsUpdate = true; }
       g.computeBoundingSphere();
     }

@@ -7,6 +7,7 @@
 // file per level (models/skull/landmark_regions_<level>.json): data.load( level ) reads another
 // level's values when the page changes level, and the overlay is built once they are in.
 import * as THREE from 'three';
+import { followLocal } from './follow.js';
 
 export const REGION_OFFSET = - 1;
 export const LABEL_GAP = 7;       // CSS px between a region's centre mark and its name
@@ -397,6 +398,9 @@ export class LandmarkRegions {
     if ( ! cuts.size ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
     const G = new Float32Array( total ), M = new Float32Array( total * 2 );
+    // (person 2026-12-19: "all landmarks should move with the animation") each overlay point keeps the bone's point it
+    // sits on (a ribbon point: the nearest one) and its offset from it, so a bent muscle carries its landmarks along
+    const SRC = new Int32Array( total ).fill( - 1 );
     const colour = new THREE.Color();
     const index = new Map(), starts = new Map();
     let o = 0, n = 0;
@@ -416,7 +420,7 @@ export class LandmarkRegions {
       }
       for ( let i = 0; i < cut.corners.length; i++, o++ ) {
         const v = cut.corners[ i ];
-        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v );
+        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v ); SRC[ o ] = v;
         if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
         C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
         G[ o ] = cut.g[ i ];
@@ -434,7 +438,26 @@ export class LandmarkRegions {
     paint.renderOrder = 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkRegions: part, level: viewer.level };
-    paint.onBeforeRender = ( renderer ) => { this.material.uniforms.uPx.value = renderer.getPixelRatio(); };
+    paint.onBeforeRender = ( renderer ) => { this.material.uniforms.uPx.value = renderer.getPixelRatio(); follow(); };
+    // the overlay follows the part's own points when they move (a muscle's motion bends its mesh in place)
+    const rest0 = position.array.slice(), restP = P.slice();
+    let seen = position.version;
+    const follow = () => {
+      if ( position.version === seen ) return;
+      seen = position.version;
+      if ( ! paint.userData.src ) {   // (once: the ribbon points' nearest bone point, on the resting shape)
+        for ( let i = 0; i < total; i ++ ) if ( SRC[ i ] < 0 ) {
+          let best = 0, bd = Infinity; const x = restP[ i * 3 ], y = restP[ i * 3 + 1 ], z = restP[ i * 3 + 2 ];
+          for ( let v = 0; v < position.count; v ++ ) { const dx = rest0[ v * 3 ] - x, dy = rest0[ v * 3 + 1 ] - y, dz = rest0[ v * 3 + 2 ] - z, d = dx * dx + dy * dy + dz * dz; if ( d < bd ) { bd = d; best = v; } }
+          SRC[ i ] = best;
+        }
+        paint.userData.src = SRC;
+      }
+      const a = position.array, out = overlay.getAttribute( 'position' );
+      for ( let i = 0; i < total; i ++ ) { const v = SRC[ i ] * 3; for ( let k = 0; k < 3; k ++ ) P[ i * 3 + k ] = a[ v + k ] + restP[ i * 3 + k ] - rest0[ v + k ]; }
+      out.needsUpdate = true;
+      overlay.computeBoundingSphere();
+    };
     mesh.add( paint );
     // the typical areas of this bone, each its own small mesh over the regions
     const soft = [];
@@ -631,14 +654,14 @@ export class LandmarkRegions {
       if ( selected && ! isSel ) { this._hide( label ); continue; }
       let spot = null, best = isSel ? - Infinity : 0.12;
       for ( const s of record.spots ) {
-        world.copy( s.at ).applyMatrix4( mesh.matrixWorld );
+        followLocal( mesh, s.at, this._follow ||= new Map(), world ).applyMatrix4( mesh.matrixWorld );
         dir.copy( eye ).sub( world );
         const f = facing.copy( s.normal ).applyMatrix3( normalMatrix ).normalize().dot( dir ) / dir.length() + ( s === label.spot ? 0.25 : 0 );
         if ( f > best ) { best = f; spot = s; }
       }
       if ( ! spot ) { this._hide( label ); continue; }
       if ( spot !== label.spot ) { label.spot = spot; label.covered = false; label.fresh = true; }
-      world.copy( spot.at ).applyMatrix4( mesh.matrixWorld );
+      followLocal( mesh, spot.at, this._follow ||= new Map(), world ).applyMatrix4( mesh.matrixWorld );
       dir.copy( eye ).sub( world );
       const distance = dir.length();
       clip.copy( world ).project( camera );
@@ -766,6 +789,6 @@ export class LandmarkRegions {
     const mesh = record && this.viewer.parts.get( record.part ).mesh;
     if ( ! mesh ) return null;
     mesh.updateWorldMatrix( true, false );
-    return record.anchor.clone().applyMatrix4( mesh.matrixWorld );
+    return followLocal( mesh, record.anchor, this._follow ||= new Map(), new THREE.Vector3() ).applyMatrix4( mesh.matrixWorld );
   }
 }
