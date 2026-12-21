@@ -100,7 +100,7 @@ GROUPS = [
 # femur's view. The flat bone's slice has its own view, opened from the parietal bones.
 REGIONS = [
     {'sec': 'bone_tissue', 'label': {'vi': 'Bên trong xương đùi', 'en': 'Inside the femur'}, 'groups': ['long', 'compact'],
-     'card': 'bc_bone_tissue', 'cut_of': ['femur_r'], 'home': 'lower_limb', 'group': 'limbs', 'find': ['mô xương', 'cấu tạo xương', 'bone tissue']},
+     'card': 'bc_bone_tissue', 'cut_of': ['femur_r'], 'moved': {k: 'cut_flat_bone' for k in ('bc_outer_table', 'bc_diploe', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater', 'bc_flat_bone_model')}, 'home': 'lower_limb', 'group': 'limbs', 'find': ['mô xương', 'cấu tạo xương', 'bone tissue']},
     {'sec': 'cut_flat_bone', 'label': {'vi': 'Bên trong xương đỉnh', 'en': 'Inside the parietal bone'}, 'groups': [],
      'card': 'bc_flat_bone_model', 'cut_of': ['parietal_bone_r', 'parietal_bone_l'], 'home': 'skull', 'group': 'head', 'find': ['xương dẹt', 'flat bone']},
 ]
@@ -323,7 +323,7 @@ def region(cfg, rep, facts, by_about):
     s = open(p, encoding='utf-8').read()
     mt = re.search(r'var REG = (\{.*?\}); // registry', s)
     reg = json.loads(mt.group(1))
-    entry = {'id': SEC, 'status': 'ready', 'cut_of': cfg['cut_of'], 'cut_home': cfg['home'], 'label': LABEL, 'vi_draft': True, 'group': cfg['group'], 'layers': ['bone'],
+    entry = {'id': SEC, 'status': 'ready', 'cut_of': cfg['cut_of'], 'cut_home': cfg['home'], **({'moved_parts': cfg['moved']} if cfg.get('moved') else {}), 'label': LABEL, 'vi_draft': True, 'group': cfg['group'], 'layers': ['bone'],
              'pack': f'content/{SEC}/pack.json', 'read': ['tree', 'tips', 'cards', 'facts', 'questions'],
              'features': ['review'], 'cases': ['review'], 'spread_off': True, 'select_focus': True,
              'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'minDistance': 0.03, 'focusMaxDistance': 2.4,

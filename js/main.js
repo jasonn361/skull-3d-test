@@ -2258,6 +2258,12 @@ function applyViewPresets() {
     const asked = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
     // through renames.json (loaded long before the model; not yet loaded: the id as it is)
     const sel = partFor( asked ? mapId( asked, contentLoaded.renames ) : asked );
+    // a part that moved to another cut view (the skull-wall parts once shown beside the femur): an old link or a
+    // note filed under the old view opens the view that holds the part now
+    if ( addressed && asked && ! viewer.parts.has( sel || asked ) && section.movedParts?.[ asked ] ) {
+      const entry = sectionById( section.movedParts[ asked ] );
+      if ( entry ) { const extra = {}; for ( const k of [ 'tab', 'notes', 'from', 'fsel' ] ) if ( params.get( k ) ) extra[ k ] = params.get( k ); switchSection( entry, asked, extra ); return; }
+    }
     if ( sel && viewer.parts.has( sel ) ) {
       const p = viewer.parts.get( sel );
       if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }

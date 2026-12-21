@@ -226,7 +226,7 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   if ( region.select_focus ) options.selectFocus = true;
   // a cut view: the parts whose cards open it, and the region to go back to
   // (it opens facing the cut, as a textbook figure is drawn)
-  if ( Array.isArray( region.cut_of ) ) { options.cutOf = region.cut_of; options.cutHome = region.cut_home || null; options.views = { ...( options.views || VIEWS ), home: ( options.views || VIEWS ).front }; }
+  if ( Array.isArray( region.cut_of ) ) { options.cutOf = region.cut_of; options.cutHome = region.cut_home || null; options.movedParts = region.moved_parts || null; options.views = { ...( options.views || VIEWS ), home: ( options.views || VIEWS ).front }; }
   if ( region.model_strings ) options.modelStrings = region.model_strings === 'views' ? 'views' : true;
   // its layers (content/layers.json ids): two or more give the Parts panel its layer buttons
   if ( Array.isArray( region.layers ) && region.layers.length ) options.layers = [ ...region.layers ];
