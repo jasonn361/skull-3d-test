@@ -66,7 +66,7 @@ void main() {
   e.xy -= e.yz / 255.0;
   gl_FragColor = vec4( uId, e );
 }`;
-const ID_FRAG_BATCH = ID_FRAG.replace( 'uniform float uId;', 'varying float vId;' ).replace( 'vec4( uId, e )', 'vec4( vId, e )' );
+const ID_FRAG_BATCH = ID_FRAG.replace( '// edge-ink', '// ink-batch' ).replace( 'uniform float uId;', 'varying float vId;' ).replace( 'vec4( uId, e )', 'vec4( vId, e )' );
 
 // (2026-12-21) from this many parts on, the off-screen picture draws them as one batch: one draw
 // for all of them in place of one per part (the whole body, every layer: 833 parts, which cost
@@ -519,11 +519,21 @@ export class EdgeInk {
       r.setRenderTarget( this.target );
       r.setClearColor( 0xffffff, 1 );
       let calls = 0, tris = 0;
-      r.render( batch ? this._idScene : v.scene, cam );
+      let drawn = false;
+      if ( batch ) {
+        try { r.render( this._idScene, cam ); drawn = true; }
+        catch ( e ) {
+          // the batch could not be drawn here: the parts one by one as before, from now on
+          this.noBatch = true;
+          console.error( 'ink outline batch failed, drawing the parts one by one: ' + ( e && e.message ) );
+          for ( const m of live ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
+        }
+      }
+      if ( ! drawn ) r.render( v.scene, cam );
       calls += r.info.render.calls; tris += r.info.render.triangles;
       this.lastCalls = calls;
       this.lastTriangles = tris;
-      this.lastBatched = batch ? live.length - alone.length : 0;
+      this.lastBatched = drawn ? live.length : 0;
     } finally {
       r.setRenderTarget( prev );
       r.setClearColor( this._clear, alpha );
