@@ -80,7 +80,7 @@
   }
  },
  "classes": {
-  "bone": {
+  "cartilage": {
    "en": "Cartilages",
    "vi": "Sụn"
   }
@@ -88,7 +88,7 @@
  "parts": [
   {
    "id": "larynx.thyroid_cartilage",
-   "class": "bone",
+   "class": "cartilage",
    "layer": "cartilage",
    "side": "M",
    "en": "Thyroid cartilage",
@@ -121,7 +121,7 @@
   },
   {
    "id": "larynx.cricoid_cartilage",
-   "class": "bone",
+   "class": "cartilage",
    "layer": "cartilage",
    "side": "M",
    "en": "Cricoid cartilage",
@@ -154,7 +154,7 @@
   },
   {
    "id": "larynx.arytenoid_cartilage_r",
-   "class": "bone",
+   "class": "cartilage",
    "layer": "cartilage",
    "side": "R",
    "en": "Arytenoid cartilage",
@@ -187,7 +187,7 @@
   },
   {
    "id": "larynx.arytenoid_cartilage_l",
-   "class": "bone",
+   "class": "cartilage",
    "layer": "cartilage",
    "side": "L",
    "en": "Arytenoid cartilage",
@@ -220,7 +220,7 @@
   },
   {
    "id": "larynx.epiglottis",
-   "class": "bone",
+   "class": "cartilage",
    "layer": "cartilage",
    "side": "M",
    "en": "Epiglottis",

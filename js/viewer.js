@@ -290,6 +290,13 @@ export class Viewer {
       this.shaderError = log.slice( 0, 400 );
       // three.js logs nothing itself while this handler is set: report it (the self-test's
       // 'no console errors' check and the browser console both see it)
+      // the outlines' batch (edge-ink.js _makeBatch): the parts one by one as before, nothing else changes
+      if ( ( gl.getShaderSource( fs ) || '' ).includes( '// ink-batch' ) ) {
+        console.error( 'ink outline batch shader failed, drawing the parts one by one: ' + this.shaderError );
+        if ( this.ink ) this.ink.noBatch = true;
+        setTimeout( () => this.requestRender(), 0 );
+        return;
+      }
       // the ink outlines' own shaders: the hull outlines take over, the cel look stays
       if ( ( gl.getShaderSource( fs ) || '' ).includes( '// edge-ink' ) ) {
         console.error( 'ink outline shader failed, using the hull outlines: ' + this.shaderError );

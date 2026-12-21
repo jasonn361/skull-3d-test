@@ -229,6 +229,43 @@ export const CHECKS = [
       t.ok( ! r.kept.includes( 'full' ), 'the detailed copy of the whole body is not loaded ahead (in memory: ' + r.kept.join( ', ' ) + ')' );
       t.ok( r.frame < 15, 'one frame of ' + r.parts + ' parts takes ' + r.frame + ' ms of the page\'s own work (budget 15)' );
       await t.shot( 'whole-body' );
+      // (person, 2026-12-21: "optimize performance ... so outlines can be used with all layers and regions turned
+      // on".) The outlines' off-screen picture drew every part once more, one draw each (534 draws, about as much
+      // of the page's own work again as the frame itself). Now the parts go as one batch: a handful of draws, and
+      // the picture is the same to the pixel as drawing them one by one, at rest, with a part picked and spread.
+      const inkCheck = () => p.evaluate( async () => {
+        const v = window.skullApp.viewer, R = v.renderer, ink = v.ink;
+        const grab = () => { const g = ink.target, px = new Uint8Array( g.width * g.height * 4 ); R.readRenderTargetPixels( g, 0, 0, g.width, g.height, px ); return px; };
+        for ( let i = 0; i < 40 && ! ink._batch; i ++ ) { v.renderNow(); await new Promise( ( ok ) => setTimeout( ok, 250 ) ); }
+        let diff = 0, drawn = 0, calls = 0, batched = 0;
+        for ( let k = 0; k < 3; k ++ ) {
+          v.controls._rotateLeft( 0.8 ); v.controls.update();
+          v.renderNow(); const A = grab(); calls = Math.max( calls, ink.lastCalls ); batched = ink.lastBatched;
+          ink.oneByOne = true; v.renderNow(); const B = grab(); ink.oneByOne = false;
+          for ( let i = 0; i < A.length; i += 4 ) { if ( A[ i ] !== B[ i ] || A[ i + 1 ] !== B[ i + 1 ] || A[ i + 2 ] !== B[ i + 2 ] || A[ i + 3 ] !== B[ i + 3 ] ) diff ++; if ( B[ i ] !== 255 ) drawn ++; }
+        }
+        v.controls._rotateLeft( - 2.4 ); v.controls.update(); v.renderNow();
+        let shown = 0; for ( const q of v.parts.values() ) if ( q.mesh && q.mesh.visible && ! q.faded ) shown ++;
+        return { active: ink.active, diff, drawn, calls, batched, shown };
+      } );
+      const ink0 = await inkCheck();
+      t.ok( ink0.active && ink0.batched === ink0.shown && ink0.calls <= 4, 'with outlines on, the outlines\' picture of ' + ink0.shown + ' parts takes ' + ink0.calls + ' draws (' + ink0.batched + ' parts in one batch; 534 draws before)' );
+      t.ok( ink0.drawn > 50000 && ink0.diff === 0, 'the outlines\' picture is the same to the pixel as with every part drawn on its own (' + ink0.diff + ' pixels differ, ' + ink0.drawn + ' compared on the model, 3 angles)' );
+      const inkMs = await p.evaluate( () => {
+        const v = window.skullApp.viewer, R = v.renderer, w = v.width, h = v.height, was = v.outlines;
+        R.setSize( 1, 1, false );
+        const on = [], off = [];
+        for ( let i = 0; i < 80; i ++ ) {
+          v.outlines = i % 2 === 0; v.applyVisibility();
+          v.controls._rotateLeft( 0.01 ); v.controls.update();
+          const a = performance.now(); v.renderNow(); ( v.outlines ? on : off ).push( performance.now() - a );
+        }
+        v.outlines = was; v.applyVisibility();
+        R.setSize( w, h, false ); v.width = 0; v.resize();
+        const med = ( x ) => { x.sort( ( a, b ) => a - b ); return x[ x.length >> 1 ]; };
+        return { on: +med( on ).toFixed( 1 ), off: +med( off ).toFixed( 1 ) };
+      } );
+      t.ok( inkMs.on - inkMs.off < Math.max( 2, inkMs.off * 0.6 ), 'outlines add ' + ( inkMs.on - inkMs.off ).toFixed( 1 ) + ' ms to a frame\'s own work of ' + inkMs.off + ' ms (they added about 3 ms, as much as 80% again, before)' );
       // (person, 2026-12-19: "when selecting a part with a lot of layer on, the spread ... lags and freezes for 10s+";
       // it was 30 to 67 s here.) Picking a bone and a muscle: the pick itself is quick, the page never stops for
       // long while the spread is worked out, and the spread comes, with no two parts left inside each other.
@@ -269,6 +306,9 @@ export const CHECKS = [
         t.ok( x.spread, x.id + ': the spread comes (' + x.came + ' ms)' );
         t.ok( ! x.left, x.id + ': no two parts are left inside each other (' + x.left + ')' );
       }
+      // the outlines' picture again with the last part picked and spread (other layers see-through, parts moved)
+      const ink1 = await inkCheck();
+      t.ok( ink1.batched === ink1.shown && ink1.calls <= 4 && ink1.drawn > 20000 && ink1.diff === 0, 'with a part picked and spread, the outlines\' picture (' + ink1.shown + ' parts, ' + ink1.calls + ' draws) is the same to the pixel as with every part drawn on its own (' + ink1.diff + ' pixels differ of ' + ink1.drawn + ')' );
     },
   },
   {
@@ -627,6 +667,65 @@ export const CHECKS = [
     },
   },
   {
+    // 2026-12-18 (his report: "the 3D view does not switch models and layers for you when scrolling to new
+    // regions or parts, it just completely disappears"; "a lot of bugs with 3D view in notes"): the notes' 3D
+    // window follows the page: a page of a part whose layer is off turns that layer on, a page of another
+    // region (the book turned into it) brings that region in at the page, with the 3D window still there;
+    // a snapshot does not leave the pen switched to the text tool
+    id: 'notes3d', title: 'Notes 3D window follows the page: layers, other regions, snapshot keeps the tool', orientations: [ 'portrait' ],
+    query: '?section=leg_muscles_view',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      await p.waitForFunction( () => window.skullApp?.notes, null, { timeout: 120000 } );
+      const mini = () => p.evaluate( () => { const m = document.getElementById( 'np-mini' ); if ( ! m ) return false; const r = m.getBoundingClientRect(); return r.width > 60 && r.height > 60; } );
+      const make = ( id ) => p.evaluate( async ( id ) => {
+        const n = window.skullApp.notes, mp = window.skullApp.manifest.parts.find( ( x ) => x.id === id );
+        if ( ! mp ) return null;
+        const pg = await n.openPageOf( n.partInfo( mp ), { bg: 'lined' } );
+        await new Promise( ( r ) => setTimeout( r, 1200 ) );
+        const pid = pg && pg.page.id;
+        await pg?.close(); await new Promise( ( r ) => setTimeout( r, 800 ) );
+        return pid;
+      }, id );
+      const femur = await make( 'femur_r' ), muscle = await make( 'muscle.sartorius_r' );
+      t.ok( !! femur && !! muscle, 'a bone page and a muscle page are made' );
+      if ( ! femur || ! muscle ) return;
+      // Bones off, then the femur's page with the 3D window on: Bones comes back on, the window shows the femur
+      await p.evaluate( () => { localStorage.setItem( 'skull.notes.view3d', 'mini' ); window.skullApp.viewer.setLayerOff( 'bone', true ); } );
+      await p.evaluate( async ( id ) => { const n = window.skullApp.notes, mp = window.skullApp.manifest.parts.find( ( x ) => x.id === 'femur_r' ); await n.openPageOf( n.partInfo( mp ), { pageId: id } ); }, femur );
+      await p.waitForTimeout( 3000 );
+      const st = await p.evaluate( () => ( { off: [ ...window.skullApp.viewer.layerOff ], chip: [ ...document.querySelectorAll( '#layer-bar button' ) ].map( ( b ) => b.getAttribute( 'aria-pressed' ) ) } ) );
+      t.ok( ! st.off.includes( 'bone' ) && await mini(), 'a bone\'s page with Bones off turns Bones on and shows the bone in the 3D window', JSON.stringify( st ) );
+      await t.shot( 'notes3d-bones-off-page' );
+      // a snapshot from the 3D window: the picture lands chosen; once let go the pen is back
+      await p.evaluate( () => document.getElementById( 'np-mini-snap' )?.click() );
+      await p.waitForTimeout( 2500 );
+      await p.evaluate( async () => { const np = ( await import( './js/note_page.js' ) ).openPage(); np.unchoosePic(); } );
+      const tool = await p.evaluate( async () => ( await import( './js/note_page.js' ) ).openPage()?.ink.tool );
+      t.ok( tool === 'pen', 'after a snapshot the pen is the tool again (not text)', tool );
+      await p.evaluate( async () => { const np = ( await import( './js/note_page.js' ) ).openPage(); await np.close(); } );
+      await p.waitForTimeout( 1500 );
+      // from a bones-only region the book turns into the muscle's page: the 3D window comes back with that region
+      await p.goto( p.url().replace( /\?.*$/, '' ) + '?section=lower_limb' );
+      await p.waitForFunction( () => window.skullApp?.notes, null, { timeout: 120000 } );
+      await L.dismissHints( p );
+      await p.evaluate( async ( id ) => { const n = window.skullApp.notes, mp = window.skullApp.manifest.parts.find( ( x ) => x.id === 'femur_r' ); await n.openPageOf( n.partInfo( mp ), { pageId: id } ); }, femur );
+      await p.waitForTimeout( 3000 );
+      t.ok( await mini(), 'the 3D window shows on the bone page in the bones-only region' );
+      await p.evaluate( async () => { const pg = ( await import( './js/note_page.js' ) ).openPage(); for ( let i = 0; i < 80 && ! pg.book?.leaf?.next?.ready; i ++ ) await new Promise( ( r ) => setTimeout( r, 100 ) ); await pg.book.turn( 'next' ); } ).catch( () => {} );
+      let ok = false, last = null;
+      for ( let i = 0; i < 40 && ! ok; i ++ ) {
+        await p.waitForTimeout( 1000 );
+        last = await p.evaluate( async () => { const np = ( await import( './js/note_page.js' ) ).openPage(); const m = document.getElementById( 'np-mini' ); return { sec: window.skullApp?.section?.id, part: np?.part?.id, mini: !! m && m.getBoundingClientRect().width > 60 }; } ).catch( () => null );
+        ok = !! last && last.part === 'muscle.sartorius_r' && last.mini && last.sec !== 'lower_limb';
+      }
+      t.ok( ok, 'turning into a page of another region brings that region in at the page, with the 3D window showing the new part', JSON.stringify( last ) );
+      await t.shot( 'notes3d-other-region' );
+      t.ok( ! p.problems.length, 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
+    },
+  },
+  {
     id: 'regions', title: 'Every region opens with its model and no errors', orientations: [ 'portrait' ],
     async run( t ) {
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
@@ -943,6 +1042,30 @@ export const CHECKS = [
         t.ok( ! extra.length && ! missing.length && want.size > 0, region + ': its muscles are exactly the textbook ones (' + want.size + ')', JSON.stringify( { extra: extra.slice( 0, 8 ), missing: missing.slice( 0, 8 ) } ) );
         if ( region === 'thorax' || region === 'pelvis' ) await t.shot( 'textbook-' + region + '-muscles', p );
         shown[ region ] = set;
+        await ctx.close();
+      }
+      // (2026-12-21) every part's group (its card's "Nhóm") in the whole-body view is its own region's name for its class:
+      // the larynx cartilages' "bone" = "Sụn" had made the femur "Nhóm: Sụn"
+      {
+        const html = fs.readFileSync( path.join( repo, 'index.html' ), 'utf8' );
+        const reg = JSON.parse( html.match( /var REG = (\{.*?\}); \/\/ registry/ )[ 1 ] );
+        const own = {};
+        for ( const r of reg.regions ) {
+          if ( r.members || r.group === 'tissue' ) continue;
+          const f = path.join( repo, r.manifest || ( r.id === 'skull' ? 'models/manifest.json' : `models/${ r.id }/manifest.json` ) );
+          if ( ! fs.existsSync( f ) ) continue;
+          const m = JSON.parse( fs.readFileSync( f, 'utf8' ) );
+          for ( const x of m.parts ) if ( ! own[ x.id ] ) own[ x.id ] = m.classes?.[ x.class ]?.vi;
+        }
+        const { ctx, page: p } = await t.open( '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve' );
+        const got = await p.evaluate( () => window.skullApp.manifest.parts.map( ( x ) => [ x.id, window.skullApp.manifest.classes?.[ x.class ]?.vi ] ) );
+        const wrong = got.filter( ( [ id, vi ] ) => own[ id ] && own[ id ] !== vi ).map( ( [ id, vi ] ) => id + ': ' + vi + ' (should be ' + own[ id ] + ')' );
+        t.ok( got.length > 500 && ! wrong.length, 'whole body: every part\'s group is its own region\'s (' + got.length + ' parts)', wrong.slice( 0, 8 ).join( '; ' ) );
+        await L.dismissHints( p );
+        await p.evaluate( () => window.skullApp.pickFromList( 'femur_r' ) ); await p.waitForTimeout( 2000 );
+        const card = await p.evaluate( () => document.querySelector( '#card' )?.innerText || document.body.innerText );
+        t.ok( /Nhóm\s*:?\s*\n?\s*Xương/.test( card ) && ! /Nhóm\s*:?\s*\n?\s*Sụn/.test( card ), 'whole body: the femur card says Nhóm: Xương', card.slice( 0, 160 ).replace( /\n/g, ' | ' ) );
+        await t.shot( 'textbook-whole-body-femur-group', p );
         await ctx.close();
       }
       const both = [ ...shown.thorax ].filter( ( x ) => shown.pelvis.has( x ) || shown.vertebral_column.has( x ) );

@@ -189,7 +189,7 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
         cart = next((c for c in CARTILAGES if c[0] == pid), None)
         if cart:
             side = 'R' if pid.endswith('_r') else 'L' if pid.endswith('_l') else 'M'
-            parts.append({'id': pid, 'class': 'bone', 'layer': 'cartilage', 'side': side, 'en': cap(cart[3]), 'vi': cap(cart[2]),
+            parts.append({'id': pid, 'class': 'cartilage', 'layer': 'cartilage', 'side': side, 'en': cap(cart[3]), 'vi': cap(cart[2]),
                           'color': CART_COLOR, 'material': 'bone', 'source_object': ', '.join(p['source_objects']),
                           'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
             continue
@@ -305,7 +305,9 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
     lv = report['levels']
     pal = read('models/lower_limb/landmark_regions.json')['palette']
     leg_man = read('models/lower_limb/manifest.json')
-    classes = {'bone': {'en': 'Cartilages', 'vi': 'Sụn'}} if MID == 'larynx_cartilages' else {'muscle': {'en': 'Muscles', 'vi': 'Cơ'}}
+    # (2026-12-19: its own class: a joined view takes the first member's name for a class, so "bone" here named the
+    # bones of the whole body "Sụn" whenever the larynx loaded first)
+    classes = {'cartilage': {'en': 'Cartilages', 'vi': 'Sụn'}} if MID == 'larynx_cartilages' else {'muscle': {'en': 'Muscles', 'vi': 'Cơ'}}
     manifest = {'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-18.1',
                 'orientation': leg_man['orientation'], 'bbox': lv['full']['bbox'],
                 'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
