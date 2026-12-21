@@ -67,21 +67,23 @@ def wr(obj, p, pretty=None):
         f.write(txt + ('\n' if old.endswith('\n') else ''))
 
 
+ZONE_Y = (0.99, 1.19)     # between the tendon at the two ends of the muscle (app coordinates, metres)
+
+
 def marks():
-    """the painted bands on each rectus, every level, as soft_landmarks stores them"""
-    L = X.levels()
-    jf, bf = X.read_glb(os.path.join(ROOT, X.DIR, 'muscles_full.glb')); Pf = X.parts_of(jf, bf)
-    fields = {s: X.Field(Pf[X.RECTUS.format(s=s)], L['bands'], s) for s in X.SIDES}
+    """the painted bands on each rectus, every level: the model's own tendon bands (the tendon mark in COLOR_0's
+    alpha, tools/tendons/apply.py, from the source model's 'Tendon' faces) between the two ends of the muscle, on its front"""
     lv_parts = {lv: X.parts_of(*X.read_glb(os.path.join(ROOT, X.DIR, f'muscles_{lv}.glb'))) for lv in X.LEVELS}
     out = {}
     for s in X.SIDES:
-        pid = X.RECTUS.format(s=s); fld = fields[s]
+        pid = X.RECTUS.format(s=s)
         mk = {'z': 0.7, 'k': 2, 'c': COLOUR}
         for lv in X.LEVELS:
             d = lv_parts[lv][pid]; v = d['POSITION'].astype(np.float64); n = d['NORMAL'].astype(np.float64)
             m = {'v': v, 'f': d['indices']}
-            w = np.clip((n[:, 2] - 0.15) / 0.45, 0, 1)
-            f = INSIDE - fld.depth(v) * w
+            t = 1.0 - d['COLOR_0'][:, 3].astype(np.float64) / 65535.0
+            zone = (v[:, 1] > ZONE_Y[0]) & (v[:, 1] < ZONE_Y[1]) & (n[:, 2] > 0.15)
+            f = np.where(zone, (0.5 - t) * 0.04, 0.01)
             reg, grow = region_from_field(m, f, soft_mm=1.0), 0
             while not reg and grow < 6:
                 grow += 1; reg = region_from_field(m, f - grow * 0.001, soft_mm=1.0)
@@ -91,8 +93,8 @@ def marks():
             if lv == 'full':
                 inside = np.nonzero(f < 0)[0]
                 # the anchor: the middle of the middle band, on the front
-                c = np.array([fld.sgn * float(np.mean(fld.borders(np.array([L['bands'][1]])))), L['bands'][1], 0])
-                q = inside[np.argmin(np.linalg.norm(v[inside, :2] - c[:2], axis=1))]
+                c = np.array([np.median(v[inside, 0]), np.median(v[inside, 1])])
+                q = inside[np.argmin(np.linalg.norm(v[inside, :2] - c, axis=1))]
                 p_, n_ = v[q], n[q] / (np.linalg.norm(n[q]) + 1e-12)
                 mk['a'] = [[*r5(p_), *[round(float(x), 3) for x in n_]]]
                 mk['mm2'] = round(region_area_mm2(m, f), 1)
