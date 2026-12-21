@@ -231,6 +231,7 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   const section = createSection( id, options );
   section.default = !! region.default;
   section.status = region.status;
+  if ( Array.isArray( region.was ) ) section.was = [ ...region.was ];
   section.label = region.label;
   return section;
 }
@@ -245,7 +246,10 @@ function joinedSection( region, regions ) {
   const members = region.members.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
     .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
   const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
-  const options = { members };
+  // (2026-12-19: the skull with its larynx cartilages, neck muscles... is a view of members; it keeps the skull's own
+  // look and frame, its profile: the profile of the first member that has one)
+  const prof = region.members.map( ( id ) => regions.find( ( r ) => r.id === id )?.profile ).find( ( p ) => p && PROFILES[ p ] );
+  const options = { ...( prof ? PROFILES[ prof ] : {} ), members };
   options.manifestUrl = members.map( ( s ) => s.manifestUrl );
   options.levelUrl = ( level ) => members.map( ( s ) => s.levelUrl( level ) );
   for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );
@@ -284,7 +288,15 @@ export function homeOf( section, partId, manifest ) {
   for ( const m of manifest?.members || [] ) if ( m.parts.includes( partId ) ) return m.id;
   return section.id;
 }
-export const holds = ( section, id ) => id === section.id || ( section.members || [] ).some( ( m ) => m.id === id );
+// (2026-12-19, the textbook region split: a member whose parts were filed under another member before, the trunk
+// muscles now in back_muscles, thorax_muscles, pelvic_muscles, names that id in its registry "was": notes made then
+// carry it, and they stay with the parts)
+export const holds = ( section, id ) => id === section.id || ( section.was || [] ).includes( id ) || ( section.members || [] ).some( ( m ) => m.id === id || ( m.was || [] ).includes( id ) );
+// an old member id -> the member that holds its first parts now (a whole-region notes entry, its label pages)
+export function secAlias( sec ) {
+  for ( const r of REGISTRY.regions || [] ) if ( Array.isArray( r.was ) && r.was.includes( sec ) && ! REGISTRY.regions.some( ( x ) => x.id === sec ) ) return r.id;
+  return sec;
+}
 
 // The registry as the boot script in index.html read it (the block tools/make_registry_block.py writes).
 export const REGISTRY = ( typeof window !== 'undefined' && window.__skull?.registry ) || { regions: [] };

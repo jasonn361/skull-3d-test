@@ -1,0 +1,106 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_muscles"
+ },
+ "label": {
+  "vi": "Các cơ thành ngực – bụng",
+  "en": "Muscles of the thoracic and abdominal walls"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "t_thorax",
+   "label": {
+    "vi": "Ngực",
+    "en": "Thorax"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_thoracic_wall",
+       "label": {
+        "vi": "Các cơ thành ngực",
+        "en": "Muscles of the thoracic wall"
+       },
+       "children": [
+        "muscle.external_intercostals_r",
+        "muscle.external_intercostals_l",
+        "muscle.internal_intercostals_r",
+        "muscle.internal_intercostals_l",
+        "muscle.innermost_intercostals_r",
+        "muscle.innermost_intercostals_l",
+        "muscle.subcostales_r",
+        "muscle.subcostales_l",
+        "muscle.transversus_thoracis_r",
+        "muscle.transversus_thoracis_l",
+        "muscle.levatores_costarum_r",
+        "muscle.levatores_costarum_l"
+       ]
+      },
+      "muscle.diaphragm"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "t_abdomen",
+   "label": {
+    "vi": "Bụng",
+    "en": "Abdomen"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "m_abdominal_anterolateral",
+       "label": {
+        "vi": "Các cơ thành bụng trước bên",
+        "en": "Muscles of the anterolateral abdominal wall"
+       },
+       "children": [
+        "muscle.rectus_abdominis_r",
+        "muscle.rectus_abdominis_l",
+        "muscle.rectus_sheath_r",
+        "muscle.rectus_sheath_l",
+        "muscle.pyramidalis_r",
+        "muscle.pyramidalis_l",
+        "muscle.external_oblique_r",
+        "muscle.external_oblique_l",
+        "muscle.inguinal_ligament_r",
+        "muscle.inguinal_ligament_l",
+        "muscle.internal_oblique_r",
+        "muscle.internal_oblique_l",
+        "muscle.cremaster_r",
+        "muscle.cremaster_l",
+        "muscle.transversus_abdominis_r",
+        "muscle.transversus_abdominis_l",
+        "muscle.linea_alba"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "m_abdominal_posterior",
+       "label": {
+        "vi": "Các cơ thành bụng sau",
+        "en": "Muscles of the posterior abdominal wall"
+       },
+       "children": [
+        "muscle.quadratus_lumborum_r",
+        "muscle.quadratus_lumborum_l"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

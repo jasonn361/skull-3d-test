@@ -813,6 +813,7 @@ function applyTheme() { document.documentElement.setAttribute( 'data-theme', sta
 // ---- controls ----
 // a section by id: a ready one, or a choice of the region and layer picker made now (js/mix.js)
 function sectionById( id ) {
+  id = window.SkullMix?.canon( REGISTRY, id ) ?? id;
   let entry = SECTIONS.find( ( e ) => e.id === id );
   if ( entry ) return entry;
   if ( ! window.SkullMix?.ensure( REGISTRY, id ) ) return null;
