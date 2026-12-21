@@ -84,6 +84,60 @@
      }
     }
    ]
+  },
+  "muscle.rectus_abdominis": {
+   "names": {
+    "vi": "cơ thẳng bụng",
+    "vi_alt": [
+     "cơ thẳng to"
+    ],
+    "en": "rectus abdominis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.rectus_abdominis.tendinous_intersections"
+      ],
+      "sources": [
+       {
+        "ref": "wp-tendinous-intersection"
+       },
+       {
+        "ref": "kh-anterior-abdominal-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Sáu múi” bụng là hai cơ thẳng bụng, mỗi cơ bị ba trẽ gân ngang chia thành ba múi ở phía trên rốn.",
+      "en": "The “six-pack” is the two recti, each cut by three tendinous intersections into three bellies above the umbilicus."
+     },
+     "why": {
+      "vi": "Các trẽ gân dính vào lá trước bao cơ, nên kéo bề mặt thành rãnh ngang: ngang mỏm mũi kiếm, ngang rốn và ở giữa.",
+      "en": "The intersections are fused to the front of the sheath, so they pull the surface into transverse grooves: at the xiphoid, at the umbilicus and midway."
+     },
+     "id": "muscle.rectus_abdominis.t1",
+     "subject": "muscle.rectus_abdominis",
+     "refers_to": [
+      "muscle.rectus_abdominis",
+      "muscle.rectus_abdominis.tendinous_intersections"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
   }
  },
  "checked": {
@@ -163,20 +217,6 @@
    },
    {
     "ref": "kh-intercostal-muscles"
-   },
-   {
-    "ref": "wp-anatomy-mnemonics"
-   },
-   {
-    "ref": "kh-mnemonics"
-   }
-  ],
-  "muscle.rectus_abdominis": [
-   {
-    "ref": "sp-abdominal-wall"
-   },
-   {
-    "ref": "uams-abdomen-muscles"
    },
    {
     "ref": "wp-anatomy-mnemonics"

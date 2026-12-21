@@ -296,8 +296,8 @@
    "source_object": "Rectus abdominis muscle.r",
    "triangles": {
     "low": 218,
-    "medium": 796,
-    "full": 2050
+    "medium": 2072,
+    "full": 4774
    },
    "bbox": {
     "min": [
@@ -329,8 +329,8 @@
    "source_object": "Rectus sheath.r",
    "triangles": {
     "low": 1264,
-    "medium": 2990,
-    "full": 5174
+    "medium": 5724,
+    "full": 10430
    },
    "bbox": {
     "min": [
@@ -395,8 +395,8 @@
    "source_object": "External abdominal oblique muscle.r",
    "triangles": {
     "low": 386,
-    "medium": 1410,
-    "full": 3636
+    "medium": 2820,
+    "full": 6562
    },
    "bbox": {
     "min": [
@@ -461,8 +461,8 @@
    "source_object": "Internal abdominal oblique muscle.r",
    "triangles": {
     "low": 342,
-    "medium": 1246,
-    "full": 3210
+    "medium": 2302,
+    "full": 5342
    },
    "bbox": {
     "min": [
@@ -791,8 +791,8 @@
    "source_object": "Rectus abdominis muscle.l",
    "triangles": {
     "low": 218,
-    "medium": 796,
-    "full": 2050
+    "medium": 2072,
+    "full": 4774
    },
    "bbox": {
     "min": [
@@ -824,8 +824,8 @@
    "source_object": "Rectus sheath.l",
    "triangles": {
     "low": 1264,
-    "medium": 2990,
-    "full": 5174
+    "medium": 5768,
+    "full": 10410
    },
    "bbox": {
     "min": [
@@ -890,8 +890,8 @@
    "source_object": "External abdominal oblique muscle.l",
    "triangles": {
     "low": 386,
-    "medium": 1410,
-    "full": 3636
+    "medium": 2820,
+    "full": 6562
    },
    "bbox": {
     "min": [
@@ -956,8 +956,8 @@
    "source_object": "Internal abdominal oblique muscle.l",
    "triangles": {
     "low": 342,
-    "medium": 1246,
-    "full": 3210
+    "medium": 2302,
+    "full": 5342
    },
    "bbox": {
     "min": [
@@ -1153,5 +1153,14 @@
  "landmarks": {
   "file": "models/thorax_muscles/landmarks.json",
   "count": 69
+ },
+ "intersections": {
+  "about": "rectus abdominis tendinous intersections carved by tools/trunk_muscles/intersections.py",
+  "bands_y": [
+   1.2209,
+   1.1179,
+   1.0149
+  ],
+  "depth_mm": 2.5
  }
 }

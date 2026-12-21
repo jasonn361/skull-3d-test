@@ -98,7 +98,9 @@ def flag_registry(ids):
     open('index.html', 'w').write(html)
 if __name__ == '__main__':
     done = []
+    only = [x for x in os.environ.get('ONLY', '').split(',') if x]   # (ONLY=region,region: bake just those)
     for region, glb, man in regions():
+        if only and region not in only: continue
         mat = {p['id']: p.get('material', 'bone') for p in json.load(open(man))['parts']}
         _, P = glbio.read_glb(glb)
         parts = []
@@ -116,6 +118,18 @@ if __name__ == '__main__':
                 r, v = DEG.get(mat.get(pid, 'bone'), DEG['bone'])
                 edges = creases(V, F, r, v, MIN_RUN)
             parts.append({'id': pid, 'edges': edges})
+        # lines a region's own tool draws that are no crease of the mesh (2026-12-21: the tendinous intersections of
+        # rectus abdominis, tools/trunk_muscles/intersections.py): models/<region>/extra_lines.json, same edge format
+        extra = f'models/{region}/extra_lines.json'
+        if os.path.exists(extra):
+            add = {p['id']: p for p in json.load(open(extra))['parts']}
+            for p in parts:
+                x = add.get(p['id'])
+                if not x: continue
+                def inside(e, Z=x.get('zones', [])):
+                    mx, my = (e[0] + e[3]) / 2, (e[1] + e[4]) / 2
+                    return any(z[0] <= mx <= z[1] and z[2] <= my <= z[3] for z in Z)
+                p['edges'] = [e for e in p['edges'] if not inside(e)] + x.get('kept', []) + x.get('edges', [])
         out = f'models/{region}/baked_lines.json'
         json.dump({'version': 1, 'region': region, 'from': os.path.basename(glb), 'angles': DEG, 'min_run_m': MIN_RUN,
                    'about': 'inner crease lines baked from the full level (tools/baked_lines/bake.py); each edge: a xyz, b xyz, face normal 1, face normal 2',
