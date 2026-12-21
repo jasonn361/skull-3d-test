@@ -22,6 +22,8 @@ import { readJson } from './joined.js';
 const CREASE_DEG = {
   bone: { low: [ 50, 70 ], medium: [ 46, 66 ], full: [ 42, 62 ] },
   tooth: { low: [ 70, 90 ], medium: [ 66, 90 ], full: [ 62, 90 ] },
+  // muscles are shaded smoothly, which shows their bellies and fibres: lines only at real sharp folds
+  muscle: { low: [ 80, 100 ], medium: [ 78, 100 ], full: [ 76, 100 ] },
 };
 // a run of joined crease edges shorter than this (metres) is dropped: kinks of a bumpy surface
 const MIN_RUN = { low: 0.006, medium: 0.005, full: 0.0045 };

@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/neck_muscles/muscles_full.glb",
-   "triangles": 43952,
-   "vertices": 22056,
-   "bytes": 1661232,
+   "triangles": 149926,
+   "vertices": 73083,
+   "bytes": 5362472,
    "bbox": {
     "min": [
      -0.141273,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 612,
     "medium": 1604,
-    "full": 3292
+    "full": 6548
    },
    "bbox": {
     "min": [
@@ -132,7 +132,7 @@
    "triangles": {
     "low": 612,
     "medium": 1604,
-    "full": 3292
+    "full": 6548
    },
    "bbox": {
     "min": [
@@ -165,7 +165,7 @@
    "triangles": {
     "low": 396,
     "medium": 1038,
-    "full": 2130
+    "full": 4952
    },
    "bbox": {
     "min": [
@@ -198,7 +198,7 @@
    "triangles": {
     "low": 396,
     "medium": 1038,
-    "full": 2130
+    "full": 4952
    },
    "bbox": {
     "min": [
@@ -231,7 +231,7 @@
    "triangles": {
     "low": 188,
     "medium": 496,
-    "full": 1020
+    "full": 1394
    },
    "bbox": {
     "min": [
@@ -264,7 +264,7 @@
    "triangles": {
     "low": 188,
     "medium": 496,
-    "full": 1020
+    "full": 1394
    },
    "bbox": {
     "min": [
@@ -297,7 +297,7 @@
    "triangles": {
     "low": 192,
     "medium": 502,
-    "full": 1032
+    "full": 2706
    },
    "bbox": {
     "min": [
@@ -330,7 +330,7 @@
    "triangles": {
     "low": 192,
     "medium": 502,
-    "full": 1032
+    "full": 2706
    },
    "bbox": {
     "min": [
@@ -363,7 +363,7 @@
    "triangles": {
     "low": 164,
     "medium": 434,
-    "full": 892
+    "full": 1088
    },
    "bbox": {
     "min": [
@@ -396,7 +396,7 @@
    "triangles": {
     "low": 164,
     "medium": 434,
-    "full": 892
+    "full": 1088
    },
    "bbox": {
     "min": [
@@ -429,7 +429,7 @@
    "triangles": {
     "low": 100,
     "medium": 230,
-    "full": 472
+    "full": 700
    },
    "bbox": {
     "min": [
@@ -462,7 +462,7 @@
    "triangles": {
     "low": 100,
     "medium": 230,
-    "full": 472
+    "full": 700
    },
    "bbox": {
     "min": [
@@ -495,7 +495,7 @@
    "triangles": {
     "low": 135,
     "medium": 340,
-    "full": 698
+    "full": 1386
    },
    "bbox": {
     "min": [
@@ -528,7 +528,7 @@
    "triangles": {
     "low": 135,
     "medium": 340,
-    "full": 698
+    "full": 1386
    },
    "bbox": {
     "min": [
@@ -561,7 +561,7 @@
    "triangles": {
     "low": 166,
     "medium": 438,
-    "full": 900
+    "full": 2078
    },
    "bbox": {
     "min": [
@@ -594,7 +594,7 @@
    "triangles": {
     "low": 166,
     "medium": 438,
-    "full": 900
+    "full": 2078
    },
    "bbox": {
     "min": [
@@ -627,7 +627,7 @@
    "triangles": {
     "low": 122,
     "medium": 322,
-    "full": 664
+    "full": 1326
    },
    "bbox": {
     "min": [
@@ -660,7 +660,7 @@
    "triangles": {
     "low": 122,
     "medium": 322,
-    "full": 664
+    "full": 1326
    },
    "bbox": {
     "min": [
@@ -693,7 +693,7 @@
    "triangles": {
     "low": 322,
     "medium": 844,
-    "full": 1734
+    "full": 6294
    },
    "bbox": {
     "min": [
@@ -726,7 +726,7 @@
    "triangles": {
     "low": 322,
     "medium": 844,
-    "full": 1734
+    "full": 6294
    },
    "bbox": {
     "min": [
@@ -759,7 +759,7 @@
    "triangles": {
     "low": 164,
     "medium": 430,
-    "full": 884
+    "full": 1980
    },
    "bbox": {
     "min": [
@@ -792,7 +792,7 @@
    "triangles": {
     "low": 164,
     "medium": 430,
-    "full": 884
+    "full": 1980
    },
    "bbox": {
     "min": [
@@ -825,7 +825,7 @@
    "triangles": {
     "low": 98,
     "medium": 180,
-    "full": 328
+    "full": 396
    },
    "bbox": {
     "min": [
@@ -858,7 +858,7 @@
    "triangles": {
     "low": 98,
     "medium": 180,
-    "full": 328
+    "full": 396
    },
    "bbox": {
     "min": [
@@ -891,7 +891,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 304
+    "full": 360
    },
    "bbox": {
     "min": [
@@ -924,7 +924,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 304
+    "full": 360
    },
    "bbox": {
     "min": [
@@ -957,7 +957,7 @@
    "triangles": {
     "low": 126,
     "medium": 332,
-    "full": 682
+    "full": 788
    },
    "bbox": {
     "min": [
@@ -990,7 +990,7 @@
    "triangles": {
     "low": 126,
     "medium": 332,
-    "full": 682
+    "full": 788
    },
    "bbox": {
     "min": [
@@ -1089,7 +1089,7 @@
    "triangles": {
     "low": 100,
     "medium": 228,
-    "full": 468
+    "full": 654
    },
    "bbox": {
     "min": [
@@ -1122,7 +1122,7 @@
    "triangles": {
     "low": 100,
     "medium": 228,
-    "full": 468
+    "full": 654
    },
    "bbox": {
     "min": [
@@ -1221,7 +1221,7 @@
    "triangles": {
     "low": 170,
     "medium": 448,
-    "full": 922
+    "full": 5334
    },
    "bbox": {
     "min": [
@@ -1254,7 +1254,7 @@
    "triangles": {
     "low": 170,
     "medium": 448,
-    "full": 922
+    "full": 5334
    },
    "bbox": {
     "min": [
@@ -1287,7 +1287,7 @@
    "triangles": {
     "low": 126,
     "medium": 334,
-    "full": 686
+    "full": 2948
    },
    "bbox": {
     "min": [
@@ -1320,7 +1320,7 @@
    "triangles": {
     "low": 126,
     "medium": 334,
-    "full": 686
+    "full": 2948
    },
    "bbox": {
     "min": [
@@ -1353,7 +1353,7 @@
    "triangles": {
     "low": 144,
     "medium": 378,
-    "full": 778
+    "full": 3696
    },
    "bbox": {
     "min": [
@@ -1386,7 +1386,7 @@
    "triangles": {
     "low": 144,
     "medium": 378,
-    "full": 778
+    "full": 3696
    },
    "bbox": {
     "min": [
@@ -1419,7 +1419,7 @@
    "triangles": {
     "low": 100,
     "medium": 254,
-    "full": 524
+    "full": 7706
    },
    "bbox": {
     "min": [
@@ -1452,7 +1452,7 @@
    "triangles": {
     "low": 100,
     "medium": 254,
-    "full": 524
+    "full": 7706
    },
    "bbox": {
     "min": [
@@ -1485,7 +1485,7 @@
    "triangles": {
     "low": 136,
     "medium": 360,
-    "full": 740
+    "full": 7706
    },
    "bbox": {
     "min": [
@@ -1518,7 +1518,7 @@
    "triangles": {
     "low": 136,
     "medium": 360,
-    "full": 740
+    "full": 7706
    },
    "bbox": {
     "min": [
@@ -1551,7 +1551,7 @@
    "triangles": {
     "low": 134,
     "medium": 242,
-    "full": 404
+    "full": 3240
    },
    "bbox": {
     "min": [
@@ -1584,7 +1584,7 @@
    "triangles": {
     "low": 134,
     "medium": 242,
-    "full": 404
+    "full": 3240
    },
    "bbox": {
     "min": [
@@ -1617,7 +1617,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 1812
    },
    "bbox": {
     "min": [
@@ -1650,7 +1650,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 1812
    },
    "bbox": {
     "min": [
@@ -1683,7 +1683,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 1624
    },
    "bbox": {
     "min": [
@@ -1716,7 +1716,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 1624
    },
    "bbox": {
     "min": [
@@ -1749,7 +1749,7 @@
    "triangles": {
     "low": 134,
     "medium": 242,
-    "full": 404
+    "full": 5346
    },
    "bbox": {
     "min": [
@@ -1782,7 +1782,7 @@
    "triangles": {
     "low": 134,
     "medium": 242,
-    "full": 404
+    "full": 5346
    },
    "bbox": {
     "min": [
@@ -1815,7 +1815,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 1022
    },
    "bbox": {
     "min": [
@@ -1848,7 +1848,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 1022
    },
    "bbox": {
     "min": [
@@ -1881,7 +1881,7 @@
    "triangles": {
     "low": 100,
     "medium": 180,
-    "full": 300
+    "full": 1822
    },
    "bbox": {
     "min": [

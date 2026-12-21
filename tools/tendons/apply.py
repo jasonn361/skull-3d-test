@@ -21,8 +21,9 @@ SRC = np.load(os.environ.get('TENDON_SOURCE', '/tmp/tendons/source.npz'))
 _prox = {}
 
 
-SOFT = 0.006   # the mark runs from 0 to 1 over this distance each side of the border, so the border drawn at 0.5
-               # is a smooth line through the triangles instead of a sawtooth along their edges
+SOFT = 0.02    # the mark runs from 0 to 1 over this distance each side of the border: wider than a triangle, so the
+               # mark is a plain ramp across the border and the 0.5 line drawn by the shader runs straight through
+               # the triangles instead of in a sawtooth along their edges
 
 
 def soft(d):

@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 73984,
-   "vertices": 36852,
-   "bytes": 2698136,
+   "triangles": 149325,
+   "vertices": 74837,
+   "bytes": 5431336,
    "bbox": {
     "min": [
      -0.140861,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 1110,
     "medium": 2626,
-    "full": 4544
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -132,7 +132,7 @@
    "triangles": {
     "low": 586,
     "medium": 1170,
-    "full": 2982
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -165,7 +165,7 @@
    "triangles": {
     "low": 718,
     "medium": 1260,
-    "full": 2738
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -198,7 +198,7 @@
    "triangles": {
     "low": 514,
     "medium": 1020,
-    "full": 2628
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -264,7 +264,7 @@
    "triangles": {
     "low": 122,
     "medium": 288,
-    "full": 744
+    "full": 1670
    },
    "bbox": {
     "min": [
@@ -296,8 +296,8 @@
    "source_object": "Rectus abdominis muscle.r",
    "triangles": {
     "low": 218,
-    "medium": 2072,
-    "full": 4774
+    "medium": 796,
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -328,9 +328,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.r",
    "triangles": {
-    "low": 964,
-    "medium": 2150,
-    "full": 3413
+    "low": 1264,
+    "medium": 2990,
+    "full": 5174
    },
    "bbox": {
     "min": [
@@ -363,7 +363,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1112
    },
    "bbox": {
     "min": [
@@ -395,8 +395,8 @@
    "source_object": "External abdominal oblique muscle.r",
    "triangles": {
     "low": 386,
-    "medium": 1255,
-    "full": 2674
+    "medium": 1410,
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -429,7 +429,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1056
    },
    "bbox": {
     "min": [
@@ -460,9 +460,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.r",
    "triangles": {
-    "low": 374,
-    "medium": 1178,
-    "full": 2331
+    "low": 342,
+    "medium": 1246,
+    "full": 7219
    },
    "bbox": {
     "min": [
@@ -528,7 +528,7 @@
    "triangles": {
     "low": 374,
     "medium": 1366,
-    "full": 3520
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -561,7 +561,7 @@
    "triangles": {
     "low": 108,
     "medium": 384,
-    "full": 992
+    "full": 2832
    },
    "bbox": {
     "min": [
@@ -594,7 +594,7 @@
    "triangles": {
     "low": 1110,
     "medium": 2626,
-    "full": 4544
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -627,7 +627,7 @@
    "triangles": {
     "low": 586,
     "medium": 1170,
-    "full": 2982
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -660,7 +660,7 @@
    "triangles": {
     "low": 706,
     "medium": 1260,
-    "full": 2738
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -693,7 +693,7 @@
    "triangles": {
     "low": 514,
     "medium": 1020,
-    "full": 2628
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -759,7 +759,7 @@
    "triangles": {
     "low": 122,
     "medium": 288,
-    "full": 744
+    "full": 1670
    },
    "bbox": {
     "min": [
@@ -791,8 +791,8 @@
    "source_object": "Rectus abdominis muscle.l",
    "triangles": {
     "low": 218,
-    "medium": 2072,
-    "full": 4774
+    "medium": 796,
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -823,9 +823,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.l",
    "triangles": {
-    "low": 988,
-    "medium": 2157,
-    "full": 3419
+    "low": 1264,
+    "medium": 2990,
+    "full": 5174
    },
    "bbox": {
     "min": [
@@ -858,7 +858,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1112
    },
    "bbox": {
     "min": [
@@ -890,8 +890,8 @@
    "source_object": "External abdominal oblique muscle.l",
    "triangles": {
     "low": 386,
-    "medium": 1255,
-    "full": 2676
+    "medium": 1410,
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -924,7 +924,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1056
    },
    "bbox": {
     "min": [
@@ -955,9 +955,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.l",
    "triangles": {
-    "low": 363,
-    "medium": 1178,
-    "full": 2334
+    "low": 342,
+    "medium": 1246,
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -1023,7 +1023,7 @@
    "triangles": {
     "low": 374,
     "medium": 1366,
-    "full": 3520
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -1056,7 +1056,7 @@
    "triangles": {
     "low": 108,
     "medium": 384,
-    "full": 992
+    "full": 2832
    },
    "bbox": {
     "min": [
@@ -1088,7 +1088,7 @@
    "triangles": {
     "low": 516,
     "medium": 1882,
-    "full": 4850
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -1153,17 +1153,5 @@
  "landmarks": {
   "file": "models/thorax_muscles/landmarks.json",
   "count": 69
- },
- "intersections": {
-  "about": "rectus abdominis tendinous intersections carved by tools/trunk_muscles/intersections.py",
-  "bands_y": [
-   1.2209,
-   1.1179,
-   1.0149
-  ],
-  "depth_mm": 2.5
- },
- "sheath_opened": {
-  "about": "front of the rectus sheath and the oblique aponeuroses over the rectus cut away (tools/trunk_muscles/open_sheath.py), as textbook figures draw the abdominal wall"
  }
 }

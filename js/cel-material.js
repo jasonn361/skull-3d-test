@@ -84,6 +84,7 @@ uniform vec3 uBase;
 uniform vec3 uTendonCol;   // pale tendon tone, its shade, and how far a tendon goes towards them
 uniform vec3 uTendonShade;
 uniform float uTendonK;
+uniform float uSmooth;     // 1 = smooth light and shade (muscles), 0 = the flat cel tones
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
 uniform vec3 uCavity;
@@ -261,9 +262,16 @@ void main() {
   // looking into a part from the inside (through an opening): deep; a lighter deep when
   // the part is shown alone, the shade on teeth
   // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
+  // muscles are shaded smoothly (person 2026-12-21: the flat tones hid the sculpted bellies and fibres): the
+  // part's tone times a soft light from the ordinary normal, so bulges, grooves and fibres read as form
+  vec3 gs = normalize( vG ) * ( gl_FrontFacing ? 1.0 : - 1.0 );
+  float dl = dot( gs, uLightDir );
+  float sh = mix( 1.0, 0.20 + 1.22 * max( dl, 0.0 ) + 0.10 * max( - dl, 0.0 ), uSmooth );
+  float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth;
+  col = mix( col, uBase * sh + gl2, uSmooth );
   // tendons and aponeuroses of a muscle: pale, as textbook figures draw them (person 2026-12-21); the pale tone
   // is mixed over the part's own tones, so a tinted, greyed or highlighted muscle keeps its tint on the tendon
-  col = mix( col, mix( uTendonShade, uTendonCol, lit ), uTendonK * aaStep( 0.5, vTendon ) );
+  col = mix( col, mix( uTendonShade, uTendonCol, lit ) * sh + gl2, uTendonK * aaStep( 0.5, vTendon ) );
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
   col = gl_FrontFacing ? col : back;
 #ifdef DEBUG_CH
@@ -408,6 +416,7 @@ export function makeCelMaterial( isTooth, style, debug ) {
       uTendonCol: { value: new THREE.Color( '#EDE6DA' ) },
       uTendonShade: { value: new THREE.Color( '#CFC5B6' ) },
       uTendonK: { value: 0.86 },
+      uSmooth: { value: 0 },
       uMid: { value: new THREE.Color() },
       uShade: { value: new THREE.Color() },
       uCavity: { value: new THREE.Color() },

@@ -26,19 +26,19 @@
   },
   "muscle.latissimus_dorsi_l": {
    "from": "source",
-   "tendon_share": 0.267
+   "tendon_share": 0.259
   },
   "muscle.latissimus_dorsi_r": {
    "from": "source",
-   "tendon_share": 0.267
+   "tendon_share": 0.256
   },
   "muscle.levator_scapulae_l": {
    "from": "source",
-   "tendon_share": 0.42
+   "tendon_share": 0.402
   },
   "muscle.levator_scapulae_r": {
    "from": "source",
-   "tendon_share": 0.42
+   "tendon_share": 0.402
   },
   "muscle.longissimus_l": {
    "from": "source",
@@ -58,19 +58,19 @@
   },
   "muscle.rhomboid_major_l": {
    "from": "source",
-   "tendon_share": 0.346
+   "tendon_share": 0.328
   },
   "muscle.rhomboid_major_r": {
    "from": "source",
-   "tendon_share": 0.346
+   "tendon_share": 0.328
   },
   "muscle.rhomboid_minor_l": {
    "from": "source",
-   "tendon_share": 0.28
+   "tendon_share": 0.273
   },
   "muscle.rhomboid_minor_r": {
    "from": "source",
-   "tendon_share": 0.28
+   "tendon_share": 0.273
   },
   "muscle.rotatores_l": {
    "from": "source",
@@ -90,35 +90,35 @@
   },
   "muscle.serratus_posterior_inferior_l": {
    "from": "source",
-   "tendon_share": 0.474
+   "tendon_share": 0.444
   },
   "muscle.serratus_posterior_inferior_r": {
    "from": "source",
-   "tendon_share": 0.474
+   "tendon_share": 0.439
   },
   "muscle.serratus_posterior_superior_l": {
    "from": "source",
-   "tendon_share": 0.242
+   "tendon_share": 0.254
   },
   "muscle.serratus_posterior_superior_r": {
    "from": "source",
-   "tendon_share": 0.242
+   "tendon_share": 0.254
   },
   "muscle.spinalis_l": {
    "from": "source",
-   "tendon_share": 0.099
+   "tendon_share": 0.067
   },
   "muscle.spinalis_r": {
    "from": "source",
-   "tendon_share": 0.099
+   "tendon_share": 0.068
   },
   "muscle.splenius_capitis_l": {
    "from": "source",
-   "tendon_share": 0.377
+   "tendon_share": 0.338
   },
   "muscle.splenius_capitis_r": {
    "from": "source",
-   "tendon_share": 0.379
+   "tendon_share": 0.338
   },
   "muscle.splenius_cervicis_l": {
    "from": "source",
@@ -130,11 +130,11 @@
   },
   "muscle.trapezius_l": {
    "from": "source",
-   "tendon_share": 0.52
+   "tendon_share": 0.511
   },
   "muscle.trapezius_r": {
    "from": "source",
-   "tendon_share": 0.52
+   "tendon_share": 0.513
   }
  },
  "head_muscles": {
@@ -172,11 +172,11 @@
   },
   "muscle.depressor_labii_inferioris_l": {
    "from": "source",
-   "tendon_share": 0.114
+   "tendon_share": 0.163
   },
   "muscle.depressor_labii_inferioris_r": {
    "from": "source",
-   "tendon_share": 0.114
+   "tendon_share": 0.163
   },
   "muscle.depressor_septi_nasi_l": {
    "from": "source",
@@ -188,11 +188,11 @@
   },
   "muscle.digastric_l": {
    "from": "source",
-   "tendon_share": 0.12
+   "tendon_share": 0.122
   },
   "muscle.digastric_r": {
    "from": "source",
-   "tendon_share": 0.12
+   "tendon_share": 0.122
   },
   "muscle.epicranial_aponeurosis_l": {
    "from": "source",
@@ -204,11 +204,11 @@
   },
   "muscle.frontalis_l": {
    "from": "source",
-   "tendon_share": 0.017
+   "tendon_share": 0.012
   },
   "muscle.frontalis_r": {
    "from": "source",
-   "tendon_share": 0.017
+   "tendon_share": 0.012
   },
   "muscle.genioglossus_l": {
    "from": "source",
@@ -340,11 +340,11 @@
   },
   "muscle.nasalis_l": {
    "from": "source",
-   "tendon_share": 0.252
+   "tendon_share": 0.261
   },
   "muscle.nasalis_r": {
    "from": "source",
-   "tendon_share": 0.252
+   "tendon_share": 0.261
   },
   "muscle.occipitalis_l": {
    "from": "source",
@@ -372,19 +372,19 @@
   },
   "muscle.procerus_l": {
    "from": "source",
-   "tendon_share": 0.461
+   "tendon_share": 0.473
   },
   "muscle.procerus_r": {
    "from": "source",
-   "tendon_share": 0.461
+   "tendon_share": 0.473
   },
   "muscle.risorius_l": {
    "from": "source",
-   "tendon_share": 0.534
+   "tendon_share": 0.591
   },
   "muscle.risorius_r": {
    "from": "source",
-   "tendon_share": 0.534
+   "tendon_share": 0.591
   },
   "muscle.stylohyoid_l": {
    "from": "source",
@@ -412,35 +412,35 @@
   },
   "muscle.temporalis_l": {
    "from": "source",
-   "tendon_share": 0.369
+   "tendon_share": 0.352
   },
   "muscle.temporalis_r": {
    "from": "source",
-   "tendon_share": 0.369
+   "tendon_share": 0.352
   },
   "muscle.temporoparietalis_l": {
    "from": "source",
-   "tendon_share": 0.332
+   "tendon_share": 0.37
   },
   "muscle.temporoparietalis_r": {
    "from": "source",
-   "tendon_share": 0.332
+   "tendon_share": 0.371
   },
   "muscle.zygomaticus_major_l": {
    "from": "source",
-   "tendon_share": 0.376
+   "tendon_share": 0.393
   },
   "muscle.zygomaticus_major_r": {
    "from": "source",
-   "tendon_share": 0.376
+   "tendon_share": 0.393
   },
   "muscle.zygomaticus_minor_l": {
    "from": "source",
-   "tendon_share": 0.25
+   "tendon_share": 0.266
   },
   "muscle.zygomaticus_minor_r": {
    "from": "source",
-   "tendon_share": 0.25
+   "tendon_share": 0.266
   }
  },
  "lower_limb_muscles": {
@@ -450,7 +450,7 @@
   },
   "muscle.abductor_hallucis_r": {
    "from": "source",
-   "tendon_share": 0.519
+   "tendon_share": 0.505
   },
   "muscle.adductor_brevis_r": {
    "from": "source",
@@ -462,15 +462,15 @@
   },
   "muscle.adductor_longus_r": {
    "from": "source",
-   "tendon_share": 0.171
+   "tendon_share": 0.17
   },
   "muscle.adductor_magnus_r": {
    "from": "source",
-   "tendon_share": 0.407
+   "tendon_share": 0.386
   },
   "muscle.biceps_femoris_r": {
    "from": "source",
-   "tendon_share": 0.254
+   "tendon_share": 0.236
   },
   "muscle.calcaneal_tendon_r": {
    "from": "source",
@@ -482,31 +482,31 @@
   },
   "muscle.extensor_digitorum_brevis_r": {
    "from": "source",
-   "tendon_share": 0.092
+   "tendon_share": 0.091
   },
   "muscle.extensor_digitorum_longus_r": {
    "from": "source",
-   "tendon_share": 0.543
+   "tendon_share": 0.721
   },
   "muscle.extensor_hallucis_brevis_r": {
    "from": "source",
-   "tendon_share": 0.37
+   "tendon_share": 0.344
   },
   "muscle.extensor_hallucis_longus_r": {
    "from": "source",
-   "tendon_share": 0.439
+   "tendon_share": 0.433
   },
   "muscle.fibularis_brevis_r": {
    "from": "source",
-   "tendon_share": 0.323
+   "tendon_share": 0.344
   },
   "muscle.fibularis_longus_r": {
    "from": "source",
-   "tendon_share": 0.322
+   "tendon_share": 0.417
   },
   "muscle.fibularis_tertius_r": {
    "from": "source",
-   "tendon_share": 0.597
+   "tendon_share": 0.588
   },
   "muscle.flexor_digiti_minimi_brevis_r": {
    "from": "source",
@@ -514,11 +514,11 @@
   },
   "muscle.flexor_digitorum_brevis_r": {
    "from": "source",
-   "tendon_share": 0.616
+   "tendon_share": 0.574
   },
   "muscle.flexor_digitorum_longus_r": {
    "from": "source",
-   "tendon_share": 0.567
+   "tendon_share": 0.59
   },
   "muscle.flexor_hallucis_brevis_r": {
    "from": "source",
@@ -526,11 +526,11 @@
   },
   "muscle.flexor_hallucis_longus_r": {
    "from": "source",
-   "tendon_share": 0.35
+   "tendon_share": 0.385
   },
   "muscle.gastrocnemius_r": {
    "from": "source",
-   "tendon_share": 0.259
+   "tendon_share": 0.268
   },
   "muscle.gluteus_maximus_r": {
    "from": "source",
@@ -538,7 +538,7 @@
   },
   "muscle.gluteus_medius_r": {
    "from": "source",
-   "tendon_share": 0.136
+   "tendon_share": 0.122
   },
   "muscle.gluteus_minimus_r": {
    "from": "source",
@@ -546,11 +546,11 @@
   },
   "muscle.gracilis_r": {
    "from": "source",
-   "tendon_share": 0.368
+   "tendon_share": 0.409
   },
   "muscle.iliacus_r": {
    "from": "source",
-   "tendon_share": 0.096
+   "tendon_share": 0.103
   },
   "muscle.iliotibial_tract_r": {
    "from": "source",
@@ -558,7 +558,7 @@
   },
   "muscle.inferior_gemellus_r": {
    "from": "source",
-   "tendon_share": 0.415
+   "tendon_share": 0.402
   },
   "muscle.lumbricals_r": {
    "from": "source",
@@ -570,7 +570,7 @@
   },
   "muscle.obturator_internus_r": {
    "from": "source",
-   "tendon_share": 0.264
+   "tendon_share": 0.262
   },
   "muscle.pectineus_r": {
    "from": "source",
@@ -586,15 +586,15 @@
   },
   "muscle.plantaris_r": {
    "from": "source",
-   "tendon_share": 0.499
+   "tendon_share": 0.54
   },
   "muscle.popliteus_r": {
    "from": "source",
-   "tendon_share": 0.242
+   "tendon_share": 0.244
   },
   "muscle.psoas_major_r": {
    "from": "source",
-   "tendon_share": 0.164
+   "tendon_share": 0.125
   },
   "muscle.quadratus_femoris_r": {
    "from": "source",
@@ -606,27 +606,27 @@
   },
   "muscle.rectus_femoris_r": {
    "from": "source",
-   "tendon_share": 0.38
+   "tendon_share": 0.385
   },
   "muscle.sartorius_r": {
    "from": "source",
-   "tendon_share": 0.379
+   "tendon_share": 0.387
   },
   "muscle.semimembranosus_r": {
    "from": "source",
-   "tendon_share": 0.267
+   "tendon_share": 0.266
   },
   "muscle.semitendinosus_r": {
    "from": "source",
-   "tendon_share": 0.482
+   "tendon_share": 0.441
   },
   "muscle.short_head_of_biceps_femoris_r": {
    "from": "source",
-   "tendon_share": 0.171
+   "tendon_share": 0.158
   },
   "muscle.soleus_r": {
    "from": "source",
-   "tendon_share": 0.064
+   "tendon_share": 0.045
   },
   "muscle.superior_gemellus_r": {
    "from": "source",
@@ -634,27 +634,27 @@
   },
   "muscle.tensor_fasciae_latae_r": {
    "from": "source",
-   "tendon_share": 0.12
+   "tendon_share": 0.122
   },
   "muscle.tibialis_anterior_r": {
    "from": "source",
-   "tendon_share": 0.27
+   "tendon_share": 0.258
   },
   "muscle.tibialis_posterior_r": {
    "from": "source",
-   "tendon_share": 0.523
+   "tendon_share": 0.54
   },
   "muscle.vastus_intermedius_r": {
    "from": "source",
-   "tendon_share": 0.28
+   "tendon_share": 0.3
   },
   "muscle.vastus_lateralis_r": {
    "from": "source",
-   "tendon_share": 0.115
+   "tendon_share": 0.121
   },
   "muscle.vastus_medialis_r": {
    "from": "source",
-   "tendon_share": 0.074
+   "tendon_share": 0.071
   }
  },
  "neck_muscles": {
@@ -748,11 +748,11 @@
   },
   "muscle.platysma_l": {
    "from": "source",
-   "tendon_share": 0.077
+   "tendon_share": 0.074
   },
   "muscle.platysma_r": {
    "from": "source",
-   "tendon_share": 0.077
+   "tendon_share": 0.074
   },
   "muscle.posterior_crico_arytenoid_l": {
    "from": "source",
@@ -820,11 +820,11 @@
   },
   "muscle.sternocleidomastoid_l": {
    "from": "source",
-   "tendon_share": 0.312
+   "tendon_share": 0.316
   },
   "muscle.sternocleidomastoid_r": {
    "from": "source",
-   "tendon_share": 0.312
+   "tendon_share": 0.316
   },
   "muscle.sternohyoid_l": {
    "from": "source",
@@ -922,11 +922,11 @@
   },
   "muscle.levator_ani_l": {
    "from": "source",
-   "tendon_share": 0.073
+   "tendon_share": 0.113
   },
   "muscle.levator_ani_r": {
    "from": "source",
-   "tendon_share": 0.073
+   "tendon_share": 0.113
   },
   "muscle.superficial_transverse_perineal_l": {
    "from": "none",
@@ -948,7 +948,7 @@
   },
   "muscle.diaphragm": {
    "from": "source",
-   "tendon_share": 0.166
+   "tendon_share": 0.135
   },
   "muscle.external_intercostals_l": {
    "from": "source",
@@ -960,11 +960,11 @@
   },
   "muscle.external_oblique_l": {
    "from": "textbook border",
-   "tendon_share": 0.438
+   "tendon_share": 0.705
   },
   "muscle.external_oblique_r": {
    "from": "textbook border",
-   "tendon_share": 0.443
+   "tendon_share": 0.701
   },
   "muscle.inguinal_ligament_l": {
    "from": "source",
@@ -992,11 +992,11 @@
   },
   "muscle.internal_oblique_l": {
    "from": "textbook border",
-   "tendon_share": 0.64
+   "tendon_share": 0.833
   },
   "muscle.internal_oblique_r": {
    "from": "textbook border",
-   "tendon_share": 0.637
+   "tendon_share": 0.831
   },
   "muscle.levatores_costarum_l": {
    "from": "source",
@@ -1027,12 +1027,12 @@
    "tendon_share": 0.0
   },
   "muscle.rectus_abdominis_l": {
-   "from": "textbook border",
-   "tendon_share": 0.278
+   "from": "source",
+   "tendon_share": 0.285
   },
   "muscle.rectus_abdominis_r": {
-   "from": "textbook border",
-   "tendon_share": 0.278
+   "from": "source",
+   "tendon_share": 0.285
   },
   "muscle.rectus_sheath_l": {
    "from": "whole",
@@ -1051,12 +1051,12 @@
    "tendon_share": 0.0
   },
   "muscle.transversus_abdominis_l": {
-   "from": "source",
-   "tendon_share": 0.0
+   "from": "textbook border",
+   "tendon_share": 0.498
   },
   "muscle.transversus_abdominis_r": {
-   "from": "source",
-   "tendon_share": 0.0
+   "from": "textbook border",
+   "tendon_share": 0.5
   },
   "muscle.transversus_thoracis_l": {
    "from": "source",
@@ -1070,35 +1070,35 @@
  "upper_limb_muscles": {
   "muscle.abductor_digiti_minimi_hand_r": {
    "from": "source",
-   "tendon_share": 0.252
+   "tendon_share": 0.286
   },
   "muscle.abductor_pollicis_brevis_r": {
    "from": "source",
-   "tendon_share": 0.082
+   "tendon_share": 0.064
   },
   "muscle.abductor_pollicis_longus_r": {
    "from": "source",
-   "tendon_share": 0.226
+   "tendon_share": 0.236
   },
   "muscle.adductor_pollicis_r": {
    "from": "source",
-   "tendon_share": 0.091
+   "tendon_share": 0.072
   },
   "muscle.anconeus_r": {
    "from": "source",
-   "tendon_share": 0.279
+   "tendon_share": 0.307
   },
   "muscle.biceps_brachii_r": {
    "from": "source",
-   "tendon_share": 0.321
+   "tendon_share": 0.322
   },
   "muscle.brachialis_r": {
    "from": "source",
-   "tendon_share": 0.296
+   "tendon_share": 0.298
   },
   "muscle.brachioradialis_r": {
    "from": "source",
-   "tendon_share": 0.301
+   "tendon_share": 0.29
   },
   "muscle.coracobrachialis_r": {
    "from": "source",
@@ -1106,19 +1106,19 @@
   },
   "muscle.deltoid_r": {
    "from": "source",
-   "tendon_share": 0.113
+   "tendon_share": 0.11
   },
   "muscle.dorsal_interossei_hand_r": {
    "from": "source",
-   "tendon_share": 0.219
+   "tendon_share": 0.212
   },
   "muscle.extensor_carpi_radialis_brevis_r": {
    "from": "source",
-   "tendon_share": 0.373
+   "tendon_share": 0.365
   },
   "muscle.extensor_carpi_radialis_longus_r": {
    "from": "source",
-   "tendon_share": 0.335
+   "tendon_share": 0.347
   },
   "muscle.extensor_carpi_ulnaris_r": {
    "from": "source",
@@ -1126,19 +1126,19 @@
   },
   "muscle.extensor_digiti_minimi_r": {
    "from": "source",
-   "tendon_share": 0.352
+   "tendon_share": 0.341
   },
   "muscle.extensor_digitorum_r": {
    "from": "source",
-   "tendon_share": 0.626
+   "tendon_share": 0.616
   },
   "muscle.extensor_indicis_r": {
    "from": "source",
-   "tendon_share": 0.387
+   "tendon_share": 0.365
   },
   "muscle.extensor_pollicis_brevis_r": {
    "from": "source",
-   "tendon_share": 0.406
+   "tendon_share": 0.392
   },
   "muscle.extensor_pollicis_longus_r": {
    "from": "source",
@@ -1150,7 +1150,7 @@
   },
   "muscle.flexor_carpi_ulnaris_r": {
    "from": "source",
-   "tendon_share": 0.297
+   "tendon_share": 0.303
   },
   "muscle.flexor_digiti_minimi_brevis_hand_r": {
    "from": "source",
@@ -1158,27 +1158,27 @@
   },
   "muscle.flexor_digitorum_profundus_r": {
    "from": "source",
-   "tendon_share": 0.517
+   "tendon_share": 0.512
   },
   "muscle.flexor_digitorum_superficialis_r": {
    "from": "source",
-   "tendon_share": 0.543
+   "tendon_share": 0.562
   },
   "muscle.flexor_pollicis_brevis_r": {
    "from": "source",
-   "tendon_share": 0.109
+   "tendon_share": 0.114
   },
   "muscle.flexor_pollicis_longus_r": {
    "from": "source",
-   "tendon_share": 0.34
+   "tendon_share": 0.349
   },
   "muscle.infraspinatus_r": {
    "from": "source",
-   "tendon_share": 0.155
+   "tendon_share": 0.153
   },
   "muscle.lumbricals_hand_r": {
    "from": "source",
-   "tendon_share": 0.402
+   "tendon_share": 0.384
   },
   "muscle.opponens_digiti_minimi_r": {
    "from": "source",
@@ -1194,7 +1194,7 @@
   },
   "muscle.palmaris_longus_r": {
    "from": "source",
-   "tendon_share": 0.71
+   "tendon_share": 0.703
   },
   "muscle.pectoralis_major_r": {
    "from": "source",
@@ -1206,11 +1206,11 @@
   },
   "muscle.pronator_quadratus_r": {
    "from": "source",
-   "tendon_share": 0.094
+   "tendon_share": 0.107
   },
   "muscle.pronator_teres_r": {
    "from": "source",
-   "tendon_share": 0.17
+   "tendon_share": 0.162
   },
   "muscle.serratus_anterior_r": {
    "from": "source",
@@ -1242,7 +1242,7 @@
   },
   "muscle.triceps_brachii_r": {
    "from": "source",
-   "tendon_share": 0.256
+   "tendon_share": 0.257
   }
  }
 }

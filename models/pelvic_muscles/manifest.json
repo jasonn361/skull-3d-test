@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/pelvic_muscles/muscles_full.glb",
-   "triangles": 6492,
-   "vertices": 3258,
-   "bytes": 253448,
+   "triangles": 18672,
+   "vertices": 9348,
+   "bytes": 692776,
    "bbox": {
     "min": [
      -0.046597,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 224,
     "medium": 532,
-    "full": 1000
+    "full": 6664
    },
    "bbox": {
     "min": [
@@ -132,7 +132,7 @@
    "triangles": {
     "low": 148,
     "medium": 350,
-    "full": 608
+    "full": 1034
    },
    "bbox": {
     "min": [
@@ -297,7 +297,7 @@
    "triangles": {
     "low": 224,
     "medium": 532,
-    "full": 1000
+    "full": 6664
    },
    "bbox": {
     "min": [
@@ -330,7 +330,7 @@
    "triangles": {
     "low": 148,
     "medium": 350,
-    "full": 608
+    "full": 1034
    },
    "bbox": {
     "min": [

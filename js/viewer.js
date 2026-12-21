@@ -561,6 +561,8 @@ export class Viewer {
     for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
+      // muscles are shaded smoothly; ?smooth=all|none is a look preview for the other layers (not a setting)
+      { const sm = new URLSearchParams( location.search ).get( 'smooth' ); mat.uniforms.uSmooth.value = sm === 'all' ? 1 : sm === 'none' ? 0 : def.material === 'muscle' ? 1 : 0; }
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }

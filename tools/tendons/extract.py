@@ -49,6 +49,8 @@ for path in FILES:
                           for fc in bm.faces], dtype=np.uint8)
             bm.free(); ev.to_mesh_clear()
             w = v @ mw[:3, :3].T + mw[:3, 3]
+            if np.linalg.det(mw[:3, :3]) < 0:           # mirrored object: keep faces pointing out
+                f = f[:, ::-1]
             a = np.stack([w[:, 0], w[:, 2], -w[:, 1]], axis=1)
             vs.append(a); fs.append(f + off); ts.append(t); off += len(a)
             info.append({'object': name, 'faces': int(len(f)), 'tendon': int(t.sum()), 'materials': mats})
