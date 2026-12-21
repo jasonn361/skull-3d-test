@@ -856,6 +856,10 @@ html.no3d #section-list { display: none; }
    does not scroll (the strip under a sheet dragged up must show). ---- */
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
   #card:not(.peek):not(.measuring):not(.dragging) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+  /* (2026-12-21, person: "you remove the blue highlight". A solid sheet that scrolls made Chromium count the 3D
+     picture above it as covered and leave its top undrawn after a pick: the picked bone and its blue outline
+     vanished. A sheet a hair short of solid (0.4%, the same colour to the eye) is not counted as covering.) */
+  #card:not(.peek):not(.measuring):not(.dragging) { background-color: color-mix(in srgb, var(--panel-solid) 99.6%, transparent); }
   #card:not(.peek):not(.measuring) #card-body { flex: none; min-height: auto; overflow: visible; }
   #card:not(.peek) #sheet-handle, #card:not(.peek) .card-head, #card:not(.peek) #card-tabs { position: sticky; z-index: 3; background: var(--panel-solid); }
   #card:not(.peek) #sheet-handle { top: 0; }
