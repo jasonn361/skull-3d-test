@@ -1,0 +1,400 @@
+{
+ "version": 1,
+ "pack": "thorax_muscles",
+ "about": "muscle -> bone attachments, from the cross-checked facts (tools/trunk_muscles/data.py)",
+ "relations": [
+  {
+   "id": "r.muscle.levatores_costarum.origin.vertebra_c7.transverse_process",
+   "type": "origin",
+   "a": "muscle.levatores_costarum",
+   "b": "vertebra_c7.transverse_process",
+   "depth": "core",
+   "fact": "f.levatores_costarum.origin"
+  },
+  {
+   "id": "r.muscle.levatores_costarum.origin.vertebra_t8.transverse_process",
+   "type": "origin",
+   "a": "muscle.levatores_costarum",
+   "b": "vertebra_t8.transverse_process",
+   "depth": "core",
+   "fact": "f.levatores_costarum.origin"
+  },
+  {
+   "id": "r.muscle.levatores_costarum.insertion.rib_7",
+   "type": "insertion",
+   "a": "muscle.levatores_costarum",
+   "b": "rib_7",
+   "depth": "core",
+   "fact": "f.levatores_costarum.insertion"
+  },
+  {
+   "id": "r.muscle.levatores_costarum.insertion.rib_12",
+   "type": "insertion",
+   "a": "muscle.levatores_costarum",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.levatores_costarum.insertion"
+  },
+  {
+   "id": "r.muscle.external_intercostals.origin.rib_5",
+   "type": "origin",
+   "a": "muscle.external_intercostals",
+   "b": "rib_5",
+   "depth": "core",
+   "fact": "f.external_intercostals.origin"
+  },
+  {
+   "id": "r.muscle.external_intercostals.insertion.rib_6",
+   "type": "insertion",
+   "a": "muscle.external_intercostals",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.external_intercostals.insertion"
+  },
+  {
+   "id": "r.muscle.internal_intercostals.origin.rib_5.costal_groove",
+   "type": "origin",
+   "a": "muscle.internal_intercostals",
+   "b": "rib_5.costal_groove",
+   "depth": "core",
+   "fact": "f.internal_intercostals.origin"
+  },
+  {
+   "id": "r.muscle.internal_intercostals.insertion.rib_6",
+   "type": "insertion",
+   "a": "muscle.internal_intercostals",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.internal_intercostals.insertion"
+  },
+  {
+   "id": "r.muscle.innermost_intercostals.origin.rib_5.costal_groove",
+   "type": "origin",
+   "a": "muscle.innermost_intercostals",
+   "b": "rib_5.costal_groove",
+   "depth": "core",
+   "fact": "f.innermost_intercostals.origin"
+  },
+  {
+   "id": "r.muscle.innermost_intercostals.insertion.rib_6",
+   "type": "insertion",
+   "a": "muscle.innermost_intercostals",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.innermost_intercostals.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_thoracis.origin.xiphoid_process",
+   "type": "origin",
+   "a": "muscle.transversus_thoracis",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.transversus_thoracis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_thoracis.insertion.cartilage.costal_2",
+   "type": "insertion",
+   "a": "muscle.transversus_thoracis",
+   "b": "cartilage.costal_2",
+   "depth": "core",
+   "fact": "f.transversus_thoracis.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_thoracis.insertion.cartilage.costal_6",
+   "type": "insertion",
+   "a": "muscle.transversus_thoracis",
+   "b": "cartilage.costal_6",
+   "depth": "core",
+   "fact": "f.transversus_thoracis.insertion"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.cartilage.costal_7",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "cartilage.costal_7",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.rib_12",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.vertebra_l1",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "vertebra_l1",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.vertebra_l2",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "vertebra_l2",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.diaphragm.origin.vertebra_l3",
+   "type": "origin",
+   "a": "muscle.diaphragm",
+   "b": "vertebra_l3",
+   "depth": "core",
+   "fact": "f.diaphragm.origin"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.origin.joint.pubic_symphysis",
+   "type": "origin",
+   "a": "muscle.rectus_abdominis",
+   "b": "joint.pubic_symphysis",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_5",
+   "type": "insertion",
+   "a": "muscle.rectus_abdominis",
+   "b": "cartilage.costal_5",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_6",
+   "type": "insertion",
+   "a": "muscle.rectus_abdominis",
+   "b": "cartilage.costal_6",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_abdominis.insertion.cartilage.costal_7",
+   "type": "insertion",
+   "a": "muscle.rectus_abdominis",
+   "b": "cartilage.costal_7",
+   "depth": "core",
+   "fact": "f.rectus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.pyramidalis.origin.hip_bone.pubic_crest",
+   "type": "origin",
+   "a": "muscle.pyramidalis",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.pyramidalis.origin"
+  },
+  {
+   "id": "r.muscle.external_oblique.origin.rib_5",
+   "type": "origin",
+   "a": "muscle.external_oblique",
+   "b": "rib_5",
+   "depth": "core",
+   "fact": "f.external_oblique.origin"
+  },
+  {
+   "id": "r.muscle.external_oblique.origin.rib_12",
+   "type": "origin",
+   "a": "muscle.external_oblique",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.external_oblique.origin"
+  },
+  {
+   "id": "r.muscle.external_oblique.insertion.hip_bone.anterior_superior_iliac_spine",
+   "type": "insertion",
+   "a": "muscle.external_oblique",
+   "b": "hip_bone.anterior_superior_iliac_spine",
+   "depth": "core",
+   "fact": "f.external_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.external_oblique.insertion.hip_bone.pubic_tubercle",
+   "type": "insertion",
+   "a": "muscle.external_oblique",
+   "b": "hip_bone.pubic_tubercle",
+   "depth": "core",
+   "fact": "f.external_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.external_oblique.insertion.hip_bone.pubic_crest",
+   "type": "insertion",
+   "a": "muscle.external_oblique",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.external_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.inguinal_ligament.attaches_to.hip_bone.anterior_superior_iliac_spine",
+   "type": "attaches_to",
+   "a": "muscle.inguinal_ligament",
+   "b": "hip_bone.anterior_superior_iliac_spine",
+   "depth": "core",
+   "fact": "f.inguinal_ligament.course"
+  },
+  {
+   "id": "r.muscle.inguinal_ligament.attaches_to.hip_bone.pubic_tubercle",
+   "type": "attaches_to",
+   "a": "muscle.inguinal_ligament",
+   "b": "hip_bone.pubic_tubercle",
+   "depth": "core",
+   "fact": "f.inguinal_ligament.course"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.rib_10",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "rib_10",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.rib_11",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "rib_11",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.rib_12",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.hip_bone.pubic_crest",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.internal_oblique.insertion.hip_bone.pecten_pubis",
+   "type": "insertion",
+   "a": "muscle.internal_oblique",
+   "b": "hip_bone.pecten_pubis",
+   "depth": "core",
+   "fact": "f.internal_oblique.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.origin.cartilage.costal_7",
+   "type": "origin",
+   "a": "muscle.transversus_abdominis",
+   "b": "cartilage.costal_7",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.origin.rib_12",
+   "type": "origin",
+   "a": "muscle.transversus_abdominis",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.origin"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.insertion.hip_bone.pubic_crest",
+   "type": "insertion",
+   "a": "muscle.transversus_abdominis",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.transversus_abdominis.insertion.hip_bone.pecten_pubis",
+   "type": "insertion",
+   "a": "muscle.transversus_abdominis",
+   "b": "hip_bone.pecten_pubis",
+   "depth": "core",
+   "fact": "f.transversus_abdominis.insertion"
+  },
+  {
+   "id": "r.muscle.linea_alba.attaches_to.xiphoid_process",
+   "type": "attaches_to",
+   "a": "muscle.linea_alba",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.linea_alba.course"
+  },
+  {
+   "id": "r.muscle.linea_alba.attaches_to.joint.pubic_symphysis",
+   "type": "attaches_to",
+   "a": "muscle.linea_alba",
+   "b": "joint.pubic_symphysis",
+   "depth": "core",
+   "fact": "f.linea_alba.course"
+  },
+  {
+   "id": "r.muscle.quadratus_lumborum.insertion.rib_12",
+   "type": "insertion",
+   "a": "muscle.quadratus_lumborum",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.quadratus_lumborum.insertion"
+  },
+  {
+   "id": "r.muscle.quadratus_lumborum.insertion.vertebra_l3.transverse_process",
+   "type": "insertion",
+   "a": "muscle.quadratus_lumborum",
+   "b": "vertebra_l3.transverse_process",
+   "depth": "core",
+   "fact": "f.quadratus_lumborum.insertion"
+  },
+  {
+   "id": "r.muscle.subcostales.origin.rib_6.body",
+   "type": "origin",
+   "a": "muscle.subcostales",
+   "b": "rib_6.body",
+   "depth": "core",
+   "fact": "f.subcostales.origin"
+  },
+  {
+   "id": "r.muscle.subcostales.origin.rib_9.body",
+   "type": "origin",
+   "a": "muscle.subcostales",
+   "b": "rib_9.body",
+   "depth": "core",
+   "fact": "f.subcostales.origin"
+  },
+  {
+   "id": "r.muscle.subcostales.insertion.rib_8.angle",
+   "type": "insertion",
+   "a": "muscle.subcostales",
+   "b": "rib_8.angle",
+   "depth": "core",
+   "fact": "f.subcostales.insertion"
+  },
+  {
+   "id": "r.muscle.subcostales.insertion.rib_6.angle",
+   "type": "insertion",
+   "a": "muscle.subcostales",
+   "b": "rib_6.angle",
+   "depth": "core",
+   "fact": "f.subcostales.insertion"
+  },
+  {
+   "id": "r.muscle.rectus_sheath.attaches_to.hip_bone.pubic_crest",
+   "type": "attaches_to",
+   "a": "muscle.rectus_sheath",
+   "b": "hip_bone.pubic_crest",
+   "depth": "core",
+   "fact": "f.rectus_sheath.course"
+  },
+  {
+   "id": "r.muscle.rectus_sheath.attaches_to.xiphoid_process",
+   "type": "attaches_to",
+   "a": "muscle.rectus_sheath",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.rectus_sheath.course"
+  }
+ ],
+ "notes": []
+}

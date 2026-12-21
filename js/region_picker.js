@@ -80,7 +80,8 @@ export class RegionPicker {
   byId( id ) { return ( this.registry.regions || [] ).find( ( r ) => r.id === id ) || null; }
   alone( r ) { return !! MIX()?.alone( r ); }
 
-  // the groups in the registry's order, each with its regions; a region in no known group goes last
+  // the groups in the registry's order (head, trunk, limbs, as the textbooks group them), each with its
+  // regions head to toe in the registry's order; a region in no known group goes last
   groups() {
     const ids = [ ...( this.registry.groups || [] ) ];
     for ( const r of this.regions ) if ( ! ids.includes( r.group || '' ) ) ids.push( r.group || '' );
@@ -407,6 +408,9 @@ export class OtherRegions {
     return this.loading;
   }
 
+  // a region's place in the registry (head to toe): equal hits list the higher region first
+  rank( id ) { const i = ( this.regions || [] ).findIndex( ( r ) => r.id === id ); return i < 0 ? 1e6 : i; }
+
   // the tree's filter changed: text as typed, count = the parts the tree shows
   async update( text ) {
     const token = ++ this.token;
@@ -417,7 +421,7 @@ export class OtherRegions {
     if ( token !== this.token ) return;
     const starts = ( x ) => words.some( ( w ) => x.hay.startsWith( w ) || x.hay.includes( ' ' + w ) ) ? 0 : 1;
     const hits = this.entries.filter( ( x ) => words.every( ( w ) => x.hay.includes( w ) ) )
-      .sort( ( a, b ) => ( a.e.part ? 1 : 0 ) - ( b.e.part ? 1 : 0 ) || starts( a ) - starts( b ) || a.i - b.i )
+      .sort( ( a, b ) => ( a.e.part ? 1 : 0 ) - ( b.e.part ? 1 : 0 ) || starts( a ) - starts( b ) || this.rank( a.e.pack ) - this.rank( b.e.pack ) || a.i - b.i )
       .slice( 0, this.limit );
     this.show( hits );
   }
