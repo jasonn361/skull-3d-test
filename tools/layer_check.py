@@ -146,6 +146,13 @@ def main():
     if rc.returncode:
         print(rc.stdout.strip())
         problems.append(('motions', 'range', ['joint turns within range']))
+    # (2026-12-19, the person: "the fingers are clipping with each other") no bone runs into another while a muscle
+    # plays (tools/motions/clip_check.py; a few minutes: NO_CLIP=1 skips it while working, never before a merge)
+    if not os.environ.get('NO_CLIP'):
+        cc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/motions/clip_check.py')], capture_output=True, text=True)
+        if cc.returncode:
+            print('\n'.join(l for l in cc.stdout.splitlines() if l.startswith(('FAIL', 'CLIP'))))
+            problems.append(('motions', 'clip', ['no bone runs into another']))
     if problems:
         by = {}
         for rid, eid, miss in problems:

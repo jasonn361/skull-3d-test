@@ -31,8 +31,10 @@ kn_m, kn_l = L['femur.medial_epicondyle']['p'], L['femur.lateral_epicondyle']['p
 knee = mul(add(kn_m, kn_l), 0.5)
 head = L['femur.head']
 hip = sub(head['p'], mul(unit(head['n']), 0.022))  # the femoral head's centre: ~22 mm in from its surface
+# (2026-12-19) the ankle's axis by the malleoli's tips, as content/joints.json has it (tools/joints/build.py)
+_JA = json.load(open('content/joints.json'))['joints']['ankle_r']
 joints = {
-    'ankle_r': {'pivot': ankle, 'ml': unit(sub(ank_m, ank_l)), 'along': unit(sub(ankle, knee)), 'band': 0.03, 'order': 0},
+    'ankle_r': {'pivot': _JA['pivot'], 'ml': _JA['axis'], 'along': unit(sub(ankle, knee)), 'band': 0.03, 'order': 0},
     'knee_r': {'pivot': knee, 'ml': unit(sub(kn_m, kn_l)), 'along': unit(sub(ankle, knee)), 'band': 0.035, 'order': 1},
     'hip_r': {'pivot': hip, 'ml': unit(sub(kn_m, kn_l)), 'along': unit(sub(knee, hip)), 'band': 0.04, 'order': 2},
 }

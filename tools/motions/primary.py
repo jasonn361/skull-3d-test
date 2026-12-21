@@ -47,7 +47,9 @@ PRIMARY = {
 # a share of the played turn, where the whole of it drives one bone into another (tools/motions/clip_check.py):
 # the clavicle pulled down by the subclavius carries the scapula, whose lower angle (rigid here; it glides in life)
 # ran 4.6 mm into the 7th rib at the full 8 degrees; half of it stays clear
-SCALE = {'subclavius': 0.5}
+# the adductor hallucis draws the big toe to the second toe: at the full 10 degrees the toe ran into it, so it stops
+# at three quarters, where the two meet
+SCALE = {'subclavius': 0.5, 'adductor_hallucis': 0.75}
 
 
 def run():

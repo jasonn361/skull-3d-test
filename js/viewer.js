@@ -3126,7 +3126,7 @@ export class Viewer {
     ink.mesh.visible = inkOn;
     this.camera.layers.set( 0 );
     if ( ! inkOn ) this.camera.layers.enable( HULL_LAYER );
-    if ( this.ghostOn && this.ghostScene && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
+    if ( this.ghostOn && this.ghostScene && ! this._motionGhostOff && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
       // Clear between passes so even the medial view draws the studied parts over the comparison.
       this.camera.updateMatrixWorld();
       renderer.render( this.ghostScene, this.camera );

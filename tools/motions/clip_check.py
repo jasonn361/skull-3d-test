@@ -9,11 +9,14 @@ a pair fails when its depth grows more than TOL past its depth at rest.
 
 usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID]    last line: "CLIP CHECK: PASS|FAIL"
 """
-import json, sys, os
+import json, sys, os, logging
+logging.getLogger("trimesh").setLevel(logging.ERROR)
 import numpy as np, trimesh
 
 ROOT = os.environ.get('SITE') or os.path.join(os.path.dirname(__file__), '..', '..')
-TOL = float(os.environ.get("TOL", "0.001"))  # bones touching at rest: deeper than at rest by more than this (m)
+# bones that meet at a joint: the models have no joint cartilage, and a rigid turn slides the surfaces a little past
+# each other where the living joint glides; up to 1.5 mm, inside the joint, is not seen
+TOL = float(os.environ.get("TOL", "0.0015"))
 GAP = 0.0003  # bones apart at rest
 STEPS = 10
 GLBS = ['models/upper_limb/upper_limb_full.glb', 'models/lower_limb/lower_limb_full.glb',

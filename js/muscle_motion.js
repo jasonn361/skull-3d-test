@@ -406,6 +406,9 @@ export class MuscleMotion {
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
     v._motionParts = new Set( plan.keys() );
+    // (2026-12-19) the faint ghost of neighbouring bones (the other arm, the spine's neighbours) is drawn as it stands
+    // and cannot follow: while bones are turned it is left out, or it hung in the air where they had been
+    v._motionGhostOff = [ ...plan ].some( ( [ id, e ] ) => e.M && v.parts.get( id )?.def?.layer !== 'muscle' );
     v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
     this._lines( plan );
     this.look();
@@ -529,16 +532,19 @@ export class MuscleMotion {
         // each part's lines lie one after the other in the buffers (js/inner-lines.js merge)
         rest = { runs: new Map(), saved: new Map() };
         const s = S.array;
-        for ( let i = 0; i < s.length; ) { let k = i; while ( k < s.length && s[ k ] === s[ i ] ) k ++; rest.runs.set( s[ i ], [ i, k - i ] ); i = k; }
+        // (2026-12-19) a part may have more than one run (its baked lines and the creases found on it): every one
+        // is kept; with only the last, a turned vertebra left its other lines hanging where it had been
+        for ( let i = 0; i < s.length; ) { let k = i; while ( k < s.length && s[ k ] === s[ i ] ) k ++; ( rest.runs.get( s[ i ] ) || rest.runs.set( s[ i ], [] ).get( s[ i ] ) ).push( [ i, k - i ] ); i = k; }
         this.lineRest.set( g, rest );
       }
       const P = new THREE.Vector3(), R0 = new THREE.Vector3();
       for ( const [ id, e ] of plan ) {
-        const slot = L.slot.get( id ), run = rest.runs.get( slot ), part = this.v.parts.get( id );
-        if ( ! run || ! part ) continue;
-        const [ start, n ] = run;
-        if ( ! rest.saved.has( slot ) ) rest.saved.set( slot, [ A.array.slice( start * 3, ( start + n ) * 3 ), B.array.slice( start * 3, ( start + n ) * 3 ) ] );
-        const [ a0, b0 ] = rest.saved.get( slot );
+        const slot = L.slot.get( id ), runs = rest.runs.get( slot ), part = this.v.parts.get( id );
+        if ( ! runs || ! part ) continue;
+        for ( const [ start, n ] of runs ) {
+        const key = slot + ':' + start;
+        if ( ! rest.saved.has( key ) ) rest.saved.set( key, [ A.array.slice( start * 3, ( start + n ) * 3 ), B.array.slice( start * 3, ( start + n ) * 3 ) ] );
+        const [ a0, b0 ] = rest.saved.get( key );
         for ( const [ src, dst ] of [ [ a0, A ], [ b0, B ] ] ) {
           // (perf: the end points' weights cached by index, as a mesh's points; src is this run's own resting copy)
           const vx = this._vx = { g: src, n, i: 0, part: null, ix: null };
@@ -555,6 +561,7 @@ export class MuscleMotion {
           dst.addUpdateRange( start * 3, n * 3 );
           dst.needsUpdate = true;
         }
+        }
       }
     }
   }
@@ -563,8 +570,8 @@ export class MuscleMotion {
     for ( const [ g, rest ] of this.lineRest ) {
       const A = g.getAttribute( 'aA' ), B = g.getAttribute( 'aB' );
       if ( ! A || ! B ) continue;
-      for ( const [ slot, [ a0, b0 ] ] of rest.saved ) {
-        const [ start, n ] = rest.runs.get( slot );
+      for ( const [ key, [ a0, b0 ] ] of rest.saved ) {
+        const start = + key.split( ':' )[ 1 ], n = a0.length / 3;
         A.array.set( a0, start * 3 ); B.array.set( b0, start * 3 );
         A.addUpdateRange( start * 3, n * 3 ); B.addUpdateRange( start * 3, n * 3 );
       }
@@ -580,6 +587,7 @@ export class MuscleMotion {
     this.plan = new Map();
     this.v._motionParts = null;
     this.v._motionRelines = null;
+    this.v._motionGhostOff = false;
     // (the colours put back: none, then whatever the Relations tab paints)
     if ( this._tinted ) { this.v.setTints?.( null ); this._tinted = false; window.skullApp?.relations?.sync?.(); }
     if ( this.v._motionOnly ) { this.v._motionOnly = null; this._onlyKey = ''; this.v.applyVisibility?.(); }

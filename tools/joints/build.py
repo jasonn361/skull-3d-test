@@ -49,7 +49,11 @@ hang('sacrum', 'coccyx', 'hip_bone_r', 'hip_bone_l')
 LOWER_TEETH = [p for p in P if p.startswith('tooth_3') or p.startswith('tooth_4')]
 CRANIUM = [p for p in P if P and __import__('geom').PART_REGION[p] == 'skull' and p != 'mandible' and p not in LOWER_TEETH]
 hang('atlas', 'occipital_bone')
-hang('occipital_bone', *[p for p in CRANIUM if p != 'occipital_bone'], 'mandible')
+# (2026-12-19) the hyoid has no joint with the skull (it hangs by muscles and ligaments) and lies in front of C3
+# (Wikipedia "Hyoid bone"; TeachMeAnatomy "The hyoid bone"): it goes with C3, not with the head, which drove it
+# into C3 when the head turned (tools/motions/clip_check.py)
+hang('occipital_bone', *[p for p in CRANIUM if p not in ('occipital_bone', 'hyoid_bone')], 'mandible')
+hang('vertebra_c3', 'hyoid_bone')
 hang('mandible', *LOWER_TEETH)
 for i in range(1, 13):
     for s in 'rl':
@@ -86,7 +90,7 @@ def _depth(n, d):
 
 
 _depth('sacrum', 0)
-missing = [p for p in P if p not in DEPTH and p != 'hyoid_bone']
+missing = [p for p in P if p not in DEPTH]
 assert not missing, missing
 
 
@@ -258,7 +262,13 @@ def lower_limb():
     fixed('inferior_tibiofibular_r', 'joint.inferior_tibiofibular', 'syndesmosis', 'tibia_r', 'fibula_r', mobility='slight',
           pivot=L('tibia.fibular_notch'))
 
-    joint('ankle_r', 'joint.ankle', 'hinge', ['tibia_r', 'fibula_r', 'talus_r'], ['talus_r'], ankle, ank_m - ank_l, ankle - knee, band=0.03)
+    # (2026-12-19) the ankle's axis runs by the tips of the two malleoli (Lundberg et al., JBJS Br 1989: "close to the
+    # midpoint of a line between the tips of the malleoli"; Milner, Functional Anatomy for Sport and Exercise 2019), not
+    # through their middles: about the middles the talus ran 2.8 mm into the tibia (tools/motions/clip_check.py)
+    down = unit(ankle - knee)
+    tip = lambda mark, bone: max(mark_points(mark, bone), key=lambda q: float(q @ down))
+    tip_m, tip_l = tip('tibia.medial_malleolus', 'tibia_r'), tip('fibula.lateral_malleolus', 'fibula_r')
+    joint('ankle_r', 'joint.ankle', 'hinge', ['tibia_r', 'fibula_r', 'talus_r'], ['talus_r'], (tip_m + tip_l) / 2, tip_m - tip_l, ankle - knee, band=0.03)
     pair('ankle_r', 'plantarflexion', 'dorsiflexion', 'ml', DOWN, 40, 20, 'gấp gan chân', 'plantar flexion', 'gấp mu chân', 'dorsiflexion',
          'ankle_plantarflexion', 'ankle_dorsiflexion', test=toe)
 
@@ -587,8 +597,13 @@ def spine():
     dens = L('axis.dens')
     apex = L('axis.apex_of_dens')
     body = L('axis.body')
-    dens_axis = unit(apex - body)
-    seg('atlanto_axial', 'joint.atlanto_axial_median', 'pivot', 'atlas', 'axis', dens, 'c1', ('khớp đội – trục', 'atlanto-axial joints'), rot_axis=dens_axis,
+    # (2026-12-19) the atlas turns about the vertical axis (MSU upper cervical biomechanics: "rotates around the
+    # vertical (superior/inferior) Y axis") through the dens (WikiMSK "Atlanto-axial joint": the atlas "pivots around
+    # the odontoid process"): about the line from the axis's body to the dens's apex, tilted back 21 degrees, and
+    # through a point on the dens's surface, the atlas ran 3 mm into the axis (tools/motions/clip_check.py)
+    dens_mid = mark_points('axis.dens', 'axis').mean(0)
+    seg('atlanto_axial', 'joint.atlanto_axial_median', 'pivot', 'atlas', 'axis', dens, 'c1', ('khớp đội – trục', 'atlanto-axial joints'), rot_axis=Y,
+        rot_pivot=dens_mid,
         cards=['joint.atlanto_axial_median', 'joint.atlanto_axial_lateral'])
     for up, low in zip(SPINE[1:], SPINE[2:]):
         cu, _ = body_ends(up, centroid(low))
@@ -606,6 +621,21 @@ def spine():
         card = 'joint.lumbosacral' if low == 'sacrum' else 'joint.intervertebral'
         seg(jid, card, 'symphysis', up, low, disc, key, (f'khớp gian đốt sống {name}', f'intervertebral joint {name}'),
             cards=[card, 'joint.facet'] + (['joint.uncovertebral'] if key in ('c2', 'c3', 'c4', 'c5', 'c6') else []), along=unit(cu - cl))
+        # (2026-12-19) below the axis, a neck segment bending to one side turns to the same side with it (WikiMSK
+        # "Coupled movements of the spine": ipsilateral, about 0.5 degree per degree; MSU lower cervical
+        # biomechanics: "rotation is coupled to the same side with sidebending"); per level, degrees of turn per
+        # degree of bend, Ishii et al., Spine 2006: C3-4 0.70, C4-5 0.75, C5-6 0.47, C6-7 0.23 (C2-3 not measured
+        # there: WikiMSK's 0.5). Bent without it, C6 ran 1.4 mm into C7 (tools/motions/clip_check.py)
+        COUPLE = {'c2': 0.5, 'c3': 0.70, 'c4': 0.75, 'c5': 0.47, 'c6': 0.23}
+        if key in COUPLE:
+            Jx = JOINTS[jid]; zr = np.array(MOTIONS[f'{jid}_lateral_flexion_right']['axis']); al = np.array(Jx['along'])
+            rr = np.array(MOTIONS[f'{jid}_rotation_right']['axis']) * np.sign(MOTIONS[f'{jid}_rotation_right']['to'])
+            for side, sg in (('right', 1), ('left', -1)):
+                m = MOTIONS[f'{jid}_lateral_flexion_{side}']
+                # the bend's turn plus the same-side turn about the segment's length: one turn about their sum
+                v = zr * m['to'] + rr * abs(m['to']) * sg * COUPLE[key]
+                m['axis'] = r5(unit(v)); m['to'] = round(float(np.linalg.norm(v)), 2) * (1 if m['to'] >= 0 else 1)
+                m['coupled_rotation'] = COUPLE[key]
     scc = contact('sacrum', 'coccyx')[0]
     joint('sacrococcygeal', 'joint.sacrococcygeal', 'symphysis', ['sacrum', 'coccyx'], ['coccyx'], scc, X, centroid('coccyx') - scc, band=0.008, mobility='slight')
     tipc = L('coccyx.apex')
@@ -647,7 +677,7 @@ def range_of(rk):
     return out
 
 
-def seg(jid, card, kind, up, low, pivot, level, names, rot_axis=None, cards=None, along=None):
+def seg(jid, card, kind, up, low, pivot, level, names, rot_axis=None, cards=None, along=None, rot_pivot=None):
     """one segment of the column: the part above turns on the part below. The turns played are the segment's share
     of its part's range (ranges.py segment_play)."""
     from ranges import segment_play
@@ -668,7 +698,8 @@ def seg(jid, card, kind, up, low, pivot, level, names, rot_axis=None, cards=None
     # turning to the right: a point in front of the axis goes to the right
     ra = rot_axis if rot_axis is not None else J['along']
     pair(jid, 'rotation_right', 'rotation_left', ra, LAT, ar, ar, f'xoay phải ở {lab[0]}', f'rotation to the right at the {lab[1]}',
-         f'xoay trái ở {lab[0]}', f'rotation to the left at the {lab[1]}', rk('rotation'), rk('rotation'), test=np.array(pivot) + FRONT * 0.08, view='front')
+         f'xoay trái ở {lab[0]}', f'rotation to the left at the {lab[1]}', rk('rotation'), rk('rotation'), test=np.array(pivot) + FRONT * 0.08, view='front',
+         pivot=rot_pivot)
 
 
 def ribs():
@@ -827,6 +858,16 @@ def neck():
 # ================================================================ write
 def main():
     lower_limb(); upper_limb(); spine(); ribs(); skull(); neck()
+    # (2026-12-19) the larynx hangs from the hyoid (the thyrohyoid membrane joins the thyroid cartilage to it:
+    # Wikipedia "Thyrohyoid membrane"; "the larynx is suspended from the hyoid bone": UNM "Laryngeal structure and
+    # spaces"): wherever the hyoid is carried (it goes with C3), the larynx's cartilages go too; left behind, they
+    # floated in front of the bending neck
+    LARYNX = ['larynx.thyroid_cartilage', 'larynx.cricoid_cartilage', 'larynx.arytenoid_cartilage_r', 'larynx.arytenoid_cartilage_l', 'larynx.epiglottis']
+    for jid, J in JOINTS.items():
+        if jid in ('hyoid', 'larynx', 'cricothyroid'): continue
+        if 'hyoid_bone' in J.get('moving', []): J['moving'] += [k for k in LARYNX if k not in J['moving']]
+    for m in MOTIONS.values():
+        if m['joint'] not in ('hyoid', 'larynx', 'cricothyroid') and 'hyoid_bone' in m.get('moving', []): m['moving'] += [k for k in LARYNX if k not in m['moving']]
     for jid, J in JOINTS.items():
         k = KINDS[J['kind']]
         J['kind_name'] = {'vi': k[0], 'en': k[1]}

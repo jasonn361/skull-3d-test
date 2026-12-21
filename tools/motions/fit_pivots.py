@@ -33,8 +33,10 @@ def main():
         # the bones near the joint that do not move with it
         p0 = np.asarray(j['pivot'], float)
         near = [b for b in bones if b not in movers and np.linalg.norm(np.clip(p0, *bones[b].bounds) - p0) < 0.05]
+        # the joint's own surfaces: a moving bone and a still one within 3 mm of each other at rest
         pairs = [(a, b) for a in movers for b in near
-                 if np.linalg.norm(np.clip(p0, *bones[a].bounds) - p0) < 0.05]
+                 if np.linalg.norm(np.clip(p0, *bones[a].bounds) - p0) < 0.05 and probe.near(a, b, 0.003)]
+        print(jid, 'pairs', pairs, flush=True)
         rest = {pr: probe.depth(pr[0], I, pr[1], I) for pr in pairs}
         ax = np.asarray(j['axis'], float); ax /= np.linalg.norm(ax)
         u = np.cross(ax, [1, 0, 0] if abs(ax[0]) < 0.9 else [0, 1, 0]); u /= np.linalg.norm(u); v = np.cross(ax, u)
