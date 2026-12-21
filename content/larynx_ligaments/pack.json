@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "larynx_ligaments",
+ "section": "larynx_ligaments",
+ "label": {
+  "vi": "Các khớp, màng và dây chằng thanh quản",
+  "en": "Joints, membranes and ligaments of the larynx"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/larynx_ligaments/manifest.json",
+  "landmarks": "models/larynx_ligaments/landmarks.json",
+  "regions": "models/larynx_ligaments/landmark_regions.json"
+ },
+ "vi_draft": true
+}

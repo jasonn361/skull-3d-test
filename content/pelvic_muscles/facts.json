@@ -1,0 +1,1111 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.levator_ani.origin",
+   "about": "muscle.levator_ani",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "bones": [
+    "hip_bone.pubis",
+    "hip_bone.ischial_spine"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: mặt sau thân xương mu, cung gân cơ nâng hậu môn (trên mạc cơ bịt trong) và gai ngồi.",
+    "en": "Origin: back of the body of the pubis, the tendinous arch of levator ani (on the obturator fascia) and the ischial spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.insertion",
+   "about": "muscle.levator_ani",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "bones": [
+    "coccyx"
+   ],
+   "text": {
+    "vi": "Bám tận: xương cụt, thể đáy chậu, dây chằng hậu môn cụt và cơ bên đối diện ở đường giữa.",
+    "en": "Insertion: coccyx, perineal body, anococcygeal ligament and the opposite muscle in the midline."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.action",
+   "about": "muscle.levator_ani",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nâng đỡ các tạng trong chậu hông.",
+    "en": "Supports the pelvic organs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.nerve",
+   "about": "muscle.levator_ani",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh cơ nâng hậu môn (S4) và nhánh của thần kinh thẹn.",
+    "en": "Nerve to levator ani (S4) and branches of the pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.blood",
+   "about": "muscle.levator_ani",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch mông dưới và động mạch thẹn trong.",
+    "en": "Blood supply: branches of the inferior gluteal and internal pudendal arteries."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "sp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.coccygeus.origin",
+   "about": "muscle.coccygeus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ cụt",
+    "en": "coccygeus"
+   },
+   "bones": [
+    "hip_bone.ischial_spine"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: gai ngồi.",
+    "en": "Origin: ischial spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-coccygeus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.coccygeus.insertion",
+   "about": "muscle.coccygeus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ cụt",
+    "en": "coccygeus"
+   },
+   "bones": [
+    "sacrum",
+    "coccyx"
+   ],
+   "text": {
+    "vi": "Bám tận: đầu dưới xương cùng và bờ xương cụt.",
+    "en": "Insertion: lower end of the sacrum and the edge of the coccyx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-coccygeus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.coccygeus.action",
+   "about": "muscle.coccygeus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ cụt",
+    "en": "coccygeus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Kéo xương cụt ra trước.",
+    "en": "Pulls the coccyx forward."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-coccygeus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.coccygeus.nerve",
+   "about": "muscle.coccygeus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ cụt",
+    "en": "coccygeus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nhánh trước các thần kinh cùng IV và V.",
+    "en": "Anterior rami of S4 and S5."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-coccygeus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.coccygeus.blood",
+   "about": "muscle.coccygeus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ cụt",
+    "en": "coccygeus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch mông dưới, cùng các nhánh lân cận.",
+    "en": "Blood supply: branches of the inferior gluteal artery, among others."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "kh-coccygeus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.origin",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [
+    "coccyx"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: đỉnh xương cụt và dây chằng hậu môn cụt.",
+    "en": "Origin: the tip of the coccyx and the anococcygeal ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-external-anal-sphincter"
+    },
+    {
+     "ref": "wp-external-anal-sphincter"
+    },
+    {
+     "ref": "luc-pelvis-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.insertion",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: thể đáy chậu.",
+    "en": "Insertion: the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-external-anal-sphincter"
+    },
+    {
+     "ref": "wp-external-anal-sphincter"
+    },
+    {
+     "ref": "luc-pelvis-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.course",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "attachment",
+   "relation": "course",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Vòng cơ quanh ống hậu môn.",
+    "en": "A ring of muscle around the anal canal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-external-anal-sphincter"
+    },
+    {
+     "ref": "wp-external-anal-sphincter"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.action",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Đóng ống hậu môn; luôn co nhẹ khi nghỉ.",
+    "en": "Keeps the anal canal closed; it is slightly contracted at rest."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-external-anal-sphincter"
+    },
+    {
+     "ref": "wp-external-anal-sphincter"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.nerve",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh hậu môn dưới (nhánh của thần kinh thẹn).",
+    "en": "Inferior anal nerves (branches of the pudendal nerve)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-external-anal-sphincter"
+    },
+    {
+     "ref": "wp-external-anal-sphincter"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_anal_sphincter.blood",
+   "about": "muscle.external_anal_sphincter",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thắt ngoài hậu môn",
+    "en": "external anal sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch trực tràng dưới.",
+    "en": "Blood supply: the inferior rectal artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-inferior-rectal-artery"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.origin",
+   "about": "muscle.bulbospongiosus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Nguyên ủy: thể đáy chậu và đường đan giữa trên hành dương vật.",
+    "en": "Origin: the perineal body and the midline raphe on the bulb of the penis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.insertion",
+   "about": "muscle.bulbospongiosus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: vật xốp (mặt trên) và màng đáy chậu.",
+    "en": "Insertion: the corpus spongiosum (upper side) and the perineal membrane."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.action",
+   "about": "muscle.bulbospongiosus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Ép hành dương vật, tống những giọt nước tiểu và tinh dịch cuối cùng.",
+    "en": "Compresses the bulb, expelling the last urine and semen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.nerve",
+   "about": "muscle.bulbospongiosus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.bulbospongiosus.blood",
+   "about": "muscle.bulbospongiosus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ hành xốp",
+    "en": "bulbospongiosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-bulbospongiosus"
+    },
+    {
+     "ref": "wp-perineal-artery"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.origin",
+   "about": "muscle.ischiocavernosus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus",
+    "hip_bone.ischial_tuberosity"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: ngành xương ngồi.",
+    "en": "Origin: the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.insertion",
+   "about": "muscle.ischiocavernosus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: trụ dương vật.",
+    "en": "Insertion: the crus of the penis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.action",
+   "about": "muscle.ischiocavernosus",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Ép trụ dương vật (vật hang).",
+    "en": "Compresses the crus of the penis (corpus cavernosum)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.nerve",
+   "about": "muscle.ischiocavernosus",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.ischiocavernosus.blood",
+   "about": "muscle.ischiocavernosus",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngồi hang",
+    "en": "ischiocavernosus"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-ischiocavernosus"
+    },
+    {
+     "ref": "wp-perineal-artery"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.origin",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: ngành xương ngồi.",
+    "en": "Origin: the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.insertion",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: thể đáy chậu.",
+    "en": "Insertion: the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.action",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Giữ vững thể đáy chậu.",
+    "en": "Stabilises the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "elsevier-superficial-transverse-perineal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.nerve",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.superficial_transverse_perineal.blood",
+   "about": "muscle.superficial_transverse_perineal",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang đáy chậu nông",
+    "en": "superficial transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-perineal-artery"
+    },
+    {
+     "ref": "elsevier-superficial-transverse-perineal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.origin",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: ngành xương ngồi.",
+    "en": "Origin: the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.insertion",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: thể đáy chậu.",
+    "en": "Insertion: the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.action",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Giữ vững thể đáy chậu.",
+    "en": "Supports the perineal body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.nerve",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deep_transverse_perineal.blood",
+   "about": "muscle.deep_transverse_perineal",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ ngang đáy chậu sâu",
+    "en": "deep transverse perineal muscle"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: động mạch đáy chậu (nhánh của động mạch thẹn trong).",
+    "en": "Blood supply: the perineal artery (a branch of the internal pudendal artery)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-perineal-artery"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.origin",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [
+    "hip_bone.ischiopubic_ramus"
+   ],
+   "text": {
+    "vi": "Nguyên ủy: chỗ nối ngành dưới xương mu và ngành xương ngồi.",
+    "en": "Origin: where the inferior pubic ramus meets the ischial ramus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "wp-external-urethral-sphincter"
+    },
+    {
+     "ref": "dartmouth-bha-38"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.insertion",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Bám tận: các thớ vòng quanh niệu đạo màng, gặp bên đối diện ở đường giữa.",
+    "en": "Insertion: its fibres encircle the membranous urethra and meet the other side in the midline."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "dartmouth-bha-38"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.action",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thắt niệu đạo màng.",
+    "en": "Constricts the membranous urethra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.nerve",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Thần kinh thẹn.",
+    "en": "Pudendal nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "dartmouth-bha-38"
+    },
+    {
+     "ref": "ttuhsc-perineum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.external_urethral_sphincter.blood",
+   "about": "muscle.external_urethral_sphincter",
+   "kind": "blood_supply",
+   "relation": "blood",
+   "object": {
+    "vi": "cơ thắt niệu đạo",
+    "en": "external urethral sphincter"
+   },
+   "bones": [],
+   "text": {
+    "vi": "Cấp máu: các nhánh của động mạch thẹn trong.",
+    "en": "Blood supply: branches of the internal pudendal artery."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "luc-pelvis-muscles"
+    },
+    {
+     "ref": "sp-pelvic-floor"
+    }
+   ],
+   "neighbours": []
+  }
+ ],
+ "muscles": []
+}

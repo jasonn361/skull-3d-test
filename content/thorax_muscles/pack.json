@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_muscles",
+ "section": "thorax_muscles",
+ "label": {
+  "vi": "Các cơ thành ngực – bụng",
+  "en": "Muscles of the thoracic and abdominal walls"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_muscles/manifest.json",
+  "landmarks": "models/thorax_muscles/landmarks.json",
+  "regions": "models/thorax_muscles/landmark_regions.json"
+ },
+ "vi_draft": true
+}

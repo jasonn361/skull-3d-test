@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "pack": "pelvic_muscles",
+ "about": "muscle -> bone attachments, from the cross-checked facts (tools/trunk_muscles/data.py)",
+ "relations": [
+  {
+   "id": "r.muscle.levator_ani.origin.hip_bone.pubis",
+   "type": "origin",
+   "a": "muscle.levator_ani",
+   "b": "hip_bone.pubis",
+   "depth": "core",
+   "fact": "f.levator_ani.origin"
+  },
+  {
+   "id": "r.muscle.levator_ani.origin.hip_bone.ischial_spine",
+   "type": "origin",
+   "a": "muscle.levator_ani",
+   "b": "hip_bone.ischial_spine",
+   "depth": "core",
+   "fact": "f.levator_ani.origin"
+  },
+  {
+   "id": "r.muscle.coccygeus.origin.hip_bone.ischial_spine",
+   "type": "origin",
+   "a": "muscle.coccygeus",
+   "b": "hip_bone.ischial_spine",
+   "depth": "core",
+   "fact": "f.coccygeus.origin"
+  },
+  {
+   "id": "r.muscle.external_anal_sphincter.origin.coccyx",
+   "type": "origin",
+   "a": "muscle.external_anal_sphincter",
+   "b": "coccyx",
+   "depth": "core",
+   "fact": "f.external_anal_sphincter.origin"
+  },
+  {
+   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.ischiocavernosus",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.origin"
+  },
+  {
+   "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischial_tuberosity",
+   "type": "origin",
+   "a": "muscle.ischiocavernosus",
+   "b": "hip_bone.ischial_tuberosity",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.origin"
+  },
+  {
+   "id": "r.muscle.superficial_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.superficial_transverse_perineal",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.superficial_transverse_perineal.origin"
+  },
+  {
+   "id": "r.muscle.deep_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.deep_transverse_perineal",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.deep_transverse_perineal.origin"
+  },
+  {
+   "id": "r.muscle.external_urethral_sphincter.origin.hip_bone.ischiopubic_ramus",
+   "type": "origin",
+   "a": "muscle.external_urethral_sphincter",
+   "b": "hip_bone.ischiopubic_ramus",
+   "depth": "core",
+   "fact": "f.external_urethral_sphincter.origin"
+  }
+ ],
+ "notes": []
+}

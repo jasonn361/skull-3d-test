@@ -848,3 +848,18 @@ html.no3d #section-list { display: none; }
 .layer-bar-chip .tick:empty { display: none; }
 #layer-bar .layer-bar-chip:not(.on) { background: transparent; color: var(--text); opacity: 1; }
 #layer-bar .layer-bar-chip:not(.on) .name { opacity: 0.75; }
+
+/* ---- the upright sheet, content first (bug sweep 2026-12-19, the owner's pick: "keep a third, content
+   first"): the card stays a third of the screen and scrolls as one, so the tab's text comes straight
+   under the tabs and the buttons, the spread slider and the hint follow it; the handle, the name and
+   the tabs stay on top. Peek (no body) and the height measuring are as before; during a drag the sheet
+   does not scroll (the strip under a sheet dragged up must show). ---- */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  #card:not(.peek):not(.measuring):not(.dragging) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+  #card:not(.peek):not(.measuring) #card-body { flex: none; min-height: auto; overflow: visible; }
+  #card:not(.peek) #sheet-handle, #card:not(.peek) .card-head, #card:not(.peek) #card-tabs { position: sticky; z-index: 3; background: var(--panel-solid); }
+  #card:not(.peek) #sheet-handle { top: 0; }
+  #card:not(.peek) .card-head { top: var(--sh-handle, 28px); }
+  /* the tabs' gaps are padding here, so nothing shows through above or under them while it scrolls */
+  #card:not(.peek) #card-tabs { top: calc(var(--sh-handle, 28px) + var(--sh-head, 0px)); margin-top: 0; margin-bottom: 0; padding-top: 14px; padding-bottom: 10px; }
+}

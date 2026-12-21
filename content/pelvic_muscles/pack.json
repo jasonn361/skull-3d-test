@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "pelvic_muscles",
+ "section": "pelvic_muscles",
+ "label": {
+  "vi": "Các cơ hoành chậu hông và đáy chậu",
+  "en": "Muscles of the pelvic diaphragm and perineum"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/pelvic_muscles/manifest.json",
+  "landmarks": "models/pelvic_muscles/landmarks.json",
+  "regions": "models/pelvic_muscles/landmark_regions.json"
+ },
+ "vi_draft": true
+}

@@ -1,0 +1,1157 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "thorax_muscles",
+ "body": "m",
+ "data_version": "2026-12-18.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.140861,
+   0.729294,
+   -0.097857
+  ],
+  "max": [
+   0.140861,
+   1.454833,
+   0.125396
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_muscles/muscles_low.glb",
+   "triangles": 13210,
+   "vertices": 6465,
+   "bytes": 509804,
+   "bbox": {
+    "min": [
+     -0.140861,
+     0.729294,
+     -0.097857
+    ],
+    "max": [
+     0.140861,
+     1.454833,
+     0.125396
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_muscles/muscles_medium.glb",
+   "triangles": 33836,
+   "vertices": 16778,
+   "bytes": 1252568,
+   "bbox": {
+    "min": [
+     -0.140861,
+     0.729294,
+     -0.097857
+    ],
+    "max": [
+     0.140861,
+     1.454833,
+     0.125396
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_muscles/muscles_full.glb",
+   "triangles": 73984,
+   "vertices": 36852,
+   "bytes": 2698136,
+   "bbox": {
+    "min": [
+     -0.140861,
+     0.729294,
+     -0.097857
+    ],
+    "max": [
+     0.140861,
+     1.454833,
+     0.125396
+    ]
+   }
+  }
+ },
+ "classes": {
+  "muscle": {
+   "en": "Muscles",
+   "vi": "Cơ"
+  }
+ },
+ "parts": [
+  {
+   "id": "muscle.levatores_costarum_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Levatores costarum (right)",
+   "vi": "Các cơ nâng sườn (phải)",
+   "color": "#9E4436",
+   "material": "muscle",
+   "source_object": "Levatores breves costarum.r, Levatores longi costarum.r",
+   "triangles": {
+    "low": 1110,
+    "medium": 2626,
+    "full": 4544
+   },
+   "bbox": {
+    "min": [
+     -0.076967,
+     1.125022,
+     -0.097857
+    ],
+    "max": [
+     -0.023511,
+     1.454833,
+     -0.024492
+    ]
+   },
+   "center": [
+    -0.050239,
+    1.289928,
+    -0.061174
+   ]
+  },
+  {
+   "id": "muscle.external_intercostals_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "External intercostal muscles (right)",
+   "vi": "Các cơ gian sườn ngoài (phải)",
+   "color": "#B0503F",
+   "material": "muscle",
+   "source_object": "External intercostal muscles.r",
+   "triangles": {
+    "low": 586,
+    "medium": 1170,
+    "full": 2982
+   },
+   "bbox": {
+    "min": [
+     -0.140834,
+     1.070476,
+     -0.096945
+    ],
+    "max": [
+     -0.030281,
+     1.441147,
+     0.096611
+    ]
+   },
+   "center": [
+    -0.085558,
+    1.255812,
+    -0.000167
+   ]
+  },
+  {
+   "id": "muscle.internal_intercostals_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Internal intercostal muscles (right)",
+   "vi": "Các cơ gian sườn trong (phải)",
+   "color": "#B0503F",
+   "material": "muscle",
+   "source_object": "Internal intercostal muscles.r",
+   "triangles": {
+    "low": 718,
+    "medium": 1260,
+    "full": 2738
+   },
+   "bbox": {
+    "min": [
+     -0.138552,
+     1.078193,
+     -0.093129
+    ],
+    "max": [
+     -0.013463,
+     1.406824,
+     0.112307
+    ]
+   },
+   "center": [
+    -0.076008,
+    1.242508,
+    0.009589
+   ]
+  },
+  {
+   "id": "muscle.innermost_intercostals_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Innermost intercostal muscles (right)",
+   "vi": "Các cơ gian sườn trong cùng (phải)",
+   "color": "#9E4436",
+   "material": "muscle",
+   "source_object": "Innermost intercostal muscles.r",
+   "triangles": {
+    "low": 514,
+    "medium": 1020,
+    "full": 2628
+   },
+   "bbox": {
+    "min": [
+     -0.13493,
+     1.084057,
+     -0.090431
+    ],
+    "max": [
+     -0.043131,
+     1.408324,
+     0.096331
+    ]
+   },
+   "center": [
+    -0.089031,
+    1.246191,
+    0.00295
+   ]
+  },
+  {
+   "id": "muscle.subcostales_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Subcostales (right)",
+   "vi": "Các cơ dưới sườn (phải)",
+   "color": "#C46552",
+   "material": "muscle",
+   "source_object": "Subcostales.r",
+   "triangles": {
+    "low": 224,
+    "medium": 384,
+    "full": 384
+   },
+   "bbox": {
+    "min": [
+     -0.10907,
+     1.154688,
+     -0.095774
+    ],
+    "max": [
+     -0.050256,
+     1.30851,
+     -0.074555
+    ]
+   },
+   "center": [
+    -0.079663,
+    1.231599,
+    -0.085165
+   ]
+  },
+  {
+   "id": "muscle.transversus_thoracis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Transversus thoracis (right)",
+   "vi": "Cơ ngang ngực (phải)",
+   "color": "#C46552",
+   "material": "muscle",
+   "source_object": "Transversus thoracis muscle.r",
+   "triangles": {
+    "low": 122,
+    "medium": 288,
+    "full": 744
+   },
+   "bbox": {
+    "min": [
+     -0.08844,
+     1.208231,
+     0.054443
+    ],
+    "max": [
+     -0.002798,
+     1.356957,
+     0.105084
+    ]
+   },
+   "center": [
+    -0.045619,
+    1.282594,
+    0.079763
+   ]
+  },
+  {
+   "id": "muscle.rectus_abdominis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Rectus abdominis (right)",
+   "vi": "Cơ thẳng bụng (phải)",
+   "color": "#D06253",
+   "material": "muscle",
+   "source_object": "Rectus abdominis muscle.r",
+   "triangles": {
+    "low": 218,
+    "medium": 796,
+    "full": 2050
+   },
+   "bbox": {
+    "min": [
+     -0.082035,
+     0.850301,
+     0.045004
+    ],
+    "max": [
+     -0.003109,
+     1.258391,
+     0.119586
+    ]
+   },
+   "center": [
+    -0.042572,
+    1.054346,
+    0.082295
+   ]
+  },
+  {
+   "id": "muscle.rectus_sheath_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Rectus sheath (right)",
+   "vi": "Bao cơ thẳng bụng (phải)",
+   "color": "#B8574A",
+   "material": "muscle",
+   "source_object": "Rectus sheath.r",
+   "triangles": {
+    "low": 1264,
+    "medium": 2990,
+    "full": 5174
+   },
+   "bbox": {
+    "min": [
+     -0.083214,
+     0.849303,
+     0.044748
+    ],
+    "max": [
+     -0.001552,
+     1.25999,
+     0.121063
+    ]
+   },
+   "center": [
+    -0.042383,
+    1.054647,
+    0.082905
+   ]
+  },
+  {
+   "id": "muscle.pyramidalis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Pyramidalis (right)",
+   "vi": "Cơ tháp (phải)",
+   "color": "#C24A42",
+   "material": "muscle",
+   "source_object": "Pyramidalis muscle.r",
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "bbox": {
+    "min": [
+     -0.031073,
+     0.850319,
+     0.047971
+    ],
+    "max": [
+     -0.003172,
+     0.922141,
+     0.074766
+    ]
+   },
+   "center": [
+    -0.017122,
+    0.88623,
+    0.061369
+   ]
+  },
+  {
+   "id": "muscle.external_oblique_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "External oblique (right)",
+   "vi": "Cơ chéo bụng ngoài (phải)",
+   "color": "#B8574A",
+   "material": "muscle",
+   "source_object": "External abdominal oblique muscle.r",
+   "triangles": {
+    "low": 386,
+    "medium": 1410,
+    "full": 3636
+   },
+   "bbox": {
+    "min": [
+     -0.140861,
+     0.862045,
+     -0.055079
+    ],
+    "max": [
+     -0.004902,
+     1.279727,
+     0.125396
+    ]
+   },
+   "center": [
+    -0.072882,
+    1.070886,
+    0.035159
+   ]
+  },
+  {
+   "id": "muscle.inguinal_ligament_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Inguinal ligament (right)",
+   "vi": "Dây chằng bẹn (phải)",
+   "color": "#D06253",
+   "material": "muscle",
+   "source_object": "Inguinal ligament.r",
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "bbox": {
+    "min": [
+     -0.123825,
+     0.839713,
+     0.047639
+    ],
+    "max": [
+     -0.019357,
+     0.952726,
+     0.056852
+    ]
+   },
+   "center": [
+    -0.071591,
+    0.896219,
+    0.052246
+   ]
+  },
+  {
+   "id": "muscle.internal_oblique_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Internal oblique (right)",
+   "vi": "Cơ chéo bụng trong (phải)",
+   "color": "#AE3F37",
+   "material": "muscle",
+   "source_object": "Internal abdominal oblique muscle.r",
+   "triangles": {
+    "low": 342,
+    "medium": 1246,
+    "full": 3210
+   },
+   "bbox": {
+    "min": [
+     -0.126891,
+     0.849945,
+     -0.053202
+    ],
+    "max": [
+     -0.002901,
+     1.24124,
+     0.121855
+    ]
+   },
+   "center": [
+    -0.064896,
+    1.045593,
+    0.034327
+   ]
+  },
+  {
+   "id": "muscle.cremaster_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Cremaster (right)",
+   "vi": "Cơ bìu (phải)",
+   "color": "#D06253",
+   "material": "muscle",
+   "source_object": "Cremaster muscle.r",
+   "triangles": {
+    "low": 110,
+    "medium": 348,
+    "full": 896
+   },
+   "bbox": {
+    "min": [
+     -0.056616,
+     0.729294,
+     0.037134
+    ],
+    "max": [
+     -0.006065,
+     0.890985,
+     0.069466
+    ]
+   },
+   "center": [
+    -0.03134,
+    0.810139,
+    0.0533
+   ]
+  },
+  {
+   "id": "muscle.transversus_abdominis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Transversus abdominis (right)",
+   "vi": "Cơ ngang bụng (phải)",
+   "color": "#B8574A",
+   "material": "muscle",
+   "source_object": "Transversus abdominis muscle.r",
+   "triangles": {
+    "low": 374,
+    "medium": 1366,
+    "full": 3520
+   },
+   "bbox": {
+    "min": [
+     -0.132863,
+     0.841395,
+     -0.063152
+    ],
+    "max": [
+     -0.003539,
+     1.262138,
+     0.103905
+    ]
+   },
+   "center": [
+    -0.068201,
+    1.051766,
+    0.020376
+   ]
+  },
+  {
+   "id": "muscle.quadratus_lumborum_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Quadratus lumborum (right)",
+   "vi": "Cơ vuông thắt lưng (phải)",
+   "color": "#AE3F37",
+   "material": "muscle",
+   "source_object": "Quadratus lumborum muscle.r",
+   "triangles": {
+    "low": 108,
+    "medium": 384,
+    "full": 992
+   },
+   "bbox": {
+    "min": [
+     -0.069048,
+     0.940278,
+     -0.073897
+    ],
+    "max": [
+     -0.01749,
+     1.146501,
+     -0.028519
+    ]
+   },
+   "center": [
+    -0.043269,
+    1.043389,
+    -0.051208
+   ]
+  },
+  {
+   "id": "muscle.levatores_costarum_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Levatores costarum (left)",
+   "vi": "Các cơ nâng sườn (trái)",
+   "color": "#9E4436",
+   "material": "muscle",
+   "source_object": "Levatores breves costarum.l, Levatores longi costarum.l",
+   "triangles": {
+    "low": 1110,
+    "medium": 2626,
+    "full": 4544
+   },
+   "bbox": {
+    "min": [
+     0.023511,
+     1.125022,
+     -0.097857
+    ],
+    "max": [
+     0.076967,
+     1.454833,
+     -0.024492
+    ]
+   },
+   "center": [
+    0.050239,
+    1.289927,
+    -0.061175
+   ]
+  },
+  {
+   "id": "muscle.external_intercostals_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "External intercostal muscles (left)",
+   "vi": "Các cơ gian sườn ngoài (trái)",
+   "color": "#B0503F",
+   "material": "muscle",
+   "source_object": "External intercostal muscles.l",
+   "triangles": {
+    "low": 586,
+    "medium": 1170,
+    "full": 2982
+   },
+   "bbox": {
+    "min": [
+     0.030281,
+     1.070476,
+     -0.096945
+    ],
+    "max": [
+     0.140834,
+     1.441147,
+     0.096611
+    ]
+   },
+   "center": [
+    0.085558,
+    1.255811,
+    -0.000167
+   ]
+  },
+  {
+   "id": "muscle.internal_intercostals_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Internal intercostal muscles (left)",
+   "vi": "Các cơ gian sườn trong (trái)",
+   "color": "#B0503F",
+   "material": "muscle",
+   "source_object": "Internal intercostal muscles.l",
+   "triangles": {
+    "low": 706,
+    "medium": 1260,
+    "full": 2738
+   },
+   "bbox": {
+    "min": [
+     0.013463,
+     1.078193,
+     -0.093129
+    ],
+    "max": [
+     0.138552,
+     1.406824,
+     0.112307
+    ]
+   },
+   "center": [
+    0.076008,
+    1.242508,
+    0.009589
+   ]
+  },
+  {
+   "id": "muscle.innermost_intercostals_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Innermost intercostal muscles (left)",
+   "vi": "Các cơ gian sườn trong cùng (trái)",
+   "color": "#9E4436",
+   "material": "muscle",
+   "source_object": "Innermost intercostal muscles.l",
+   "triangles": {
+    "low": 514,
+    "medium": 1020,
+    "full": 2628
+   },
+   "bbox": {
+    "min": [
+     0.043132,
+     1.084057,
+     -0.090431
+    ],
+    "max": [
+     0.13493,
+     1.408324,
+     0.096331
+    ]
+   },
+   "center": [
+    0.089031,
+    1.246191,
+    0.00295
+   ]
+  },
+  {
+   "id": "muscle.subcostales_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Subcostales (left)",
+   "vi": "Các cơ dưới sườn (trái)",
+   "color": "#C46552",
+   "material": "muscle",
+   "source_object": "Subcostales.l",
+   "triangles": {
+    "low": 224,
+    "medium": 384,
+    "full": 384
+   },
+   "bbox": {
+    "min": [
+     0.050256,
+     1.154688,
+     -0.095774
+    ],
+    "max": [
+     0.10907,
+     1.30851,
+     -0.074555
+    ]
+   },
+   "center": [
+    0.079663,
+    1.231599,
+    -0.085165
+   ]
+  },
+  {
+   "id": "muscle.transversus_thoracis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Transversus thoracis (left)",
+   "vi": "Cơ ngang ngực (trái)",
+   "color": "#C46552",
+   "material": "muscle",
+   "source_object": "Transversus thoracis muscle.l",
+   "triangles": {
+    "low": 122,
+    "medium": 288,
+    "full": 744
+   },
+   "bbox": {
+    "min": [
+     0.002798,
+     1.20823,
+     0.054443
+    ],
+    "max": [
+     0.08844,
+     1.356957,
+     0.105084
+    ]
+   },
+   "center": [
+    0.045619,
+    1.282594,
+    0.079763
+   ]
+  },
+  {
+   "id": "muscle.rectus_abdominis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Rectus abdominis (left)",
+   "vi": "Cơ thẳng bụng (trái)",
+   "color": "#D06253",
+   "material": "muscle",
+   "source_object": "Rectus abdominis muscle.l",
+   "triangles": {
+    "low": 218,
+    "medium": 796,
+    "full": 2050
+   },
+   "bbox": {
+    "min": [
+     0.003109,
+     0.850301,
+     0.045004
+    ],
+    "max": [
+     0.082035,
+     1.258391,
+     0.119586
+    ]
+   },
+   "center": [
+    0.042572,
+    1.054346,
+    0.082295
+   ]
+  },
+  {
+   "id": "muscle.rectus_sheath_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Rectus sheath (left)",
+   "vi": "Bao cơ thẳng bụng (trái)",
+   "color": "#B8574A",
+   "material": "muscle",
+   "source_object": "Rectus sheath.l",
+   "triangles": {
+    "low": 1264,
+    "medium": 2990,
+    "full": 5174
+   },
+   "bbox": {
+    "min": [
+     0.001574,
+     0.849346,
+     0.044766
+    ],
+    "max": [
+     0.083402,
+     1.259991,
+     0.121063
+    ]
+   },
+   "center": [
+    0.042488,
+    1.054668,
+    0.082915
+   ]
+  },
+  {
+   "id": "muscle.pyramidalis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Pyramidalis (left)",
+   "vi": "Cơ tháp (trái)",
+   "color": "#C24A42",
+   "material": "muscle",
+   "source_object": "Pyramidalis muscle.l",
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "bbox": {
+    "min": [
+     0.003172,
+     0.850319,
+     0.047971
+    ],
+    "max": [
+     0.031073,
+     0.922141,
+     0.074766
+    ]
+   },
+   "center": [
+    0.017122,
+    0.88623,
+    0.061369
+   ]
+  },
+  {
+   "id": "muscle.external_oblique_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "External oblique (left)",
+   "vi": "Cơ chéo bụng ngoài (trái)",
+   "color": "#B8574A",
+   "material": "muscle",
+   "source_object": "External abdominal oblique muscle.l",
+   "triangles": {
+    "low": 386,
+    "medium": 1410,
+    "full": 3636
+   },
+   "bbox": {
+    "min": [
+     0.004902,
+     0.862045,
+     -0.055079
+    ],
+    "max": [
+     0.140861,
+     1.279727,
+     0.125396
+    ]
+   },
+   "center": [
+    0.072882,
+    1.070886,
+    0.035158
+   ]
+  },
+  {
+   "id": "muscle.inguinal_ligament_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Inguinal ligament (left)",
+   "vi": "Dây chằng bẹn (trái)",
+   "color": "#D06253",
+   "material": "muscle",
+   "source_object": "Inguinal ligament.l",
+   "triangles": {
+    "low": 110,
+    "medium": 260,
+    "full": 450
+   },
+   "bbox": {
+    "min": [
+     0.019357,
+     0.839713,
+     0.047639
+    ],
+    "max": [
+     0.123825,
+     0.952726,
+     0.056852
+    ]
+   },
+   "center": [
+    0.071591,
+    0.896219,
+    0.052246
+   ]
+  },
+  {
+   "id": "muscle.internal_oblique_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Internal oblique (left)",
+   "vi": "Cơ chéo bụng trong (trái)",
+   "color": "#AE3F37",
+   "material": "muscle",
+   "source_object": "Internal abdominal oblique muscle.l",
+   "triangles": {
+    "low": 342,
+    "medium": 1246,
+    "full": 3210
+   },
+   "bbox": {
+    "min": [
+     0.002901,
+     0.849945,
+     -0.053202
+    ],
+    "max": [
+     0.126891,
+     1.24124,
+     0.121855
+    ]
+   },
+   "center": [
+    0.064896,
+    1.045593,
+    0.034327
+   ]
+  },
+  {
+   "id": "muscle.cremaster_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Cremaster (left)",
+   "vi": "Cơ bìu (trái)",
+   "color": "#D06253",
+   "material": "muscle",
+   "source_object": "Cremaster muscle.l",
+   "triangles": {
+    "low": 110,
+    "medium": 348,
+    "full": 896
+   },
+   "bbox": {
+    "min": [
+     0.006059,
+     0.729299,
+     0.037079
+    ],
+    "max": [
+     0.056616,
+     0.890979,
+     0.069471
+    ]
+   },
+   "center": [
+    0.031337,
+    0.810139,
+    0.053275
+   ]
+  },
+  {
+   "id": "muscle.transversus_abdominis_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Transversus abdominis (left)",
+   "vi": "Cơ ngang bụng (trái)",
+   "color": "#B8574A",
+   "material": "muscle",
+   "source_object": "Transversus abdominis muscle.l",
+   "triangles": {
+    "low": 374,
+    "medium": 1366,
+    "full": 3520
+   },
+   "bbox": {
+    "min": [
+     0.003539,
+     0.841395,
+     -0.063152
+    ],
+    "max": [
+     0.132863,
+     1.262138,
+     0.103905
+    ]
+   },
+   "center": [
+    0.068201,
+    1.051766,
+    0.020376
+   ]
+  },
+  {
+   "id": "muscle.quadratus_lumborum_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Quadratus lumborum (left)",
+   "vi": "Cơ vuông thắt lưng (trái)",
+   "color": "#AE3F37",
+   "material": "muscle",
+   "source_object": "Quadratus lumborum muscle.l",
+   "triangles": {
+    "low": 108,
+    "medium": 384,
+    "full": 992
+   },
+   "bbox": {
+    "min": [
+     0.01749,
+     0.940278,
+     -0.073897
+    ],
+    "max": [
+     0.069048,
+     1.146501,
+     -0.028519
+    ]
+   },
+   "center": [
+    0.043269,
+    1.043389,
+    -0.051208
+   ]
+  },
+  {
+   "id": "muscle.diaphragm",
+   "class": "muscle",
+   "layer": "muscle",
+   "en": "Diaphragm",
+   "vi": "Cơ hoành",
+   "color": "#C46552",
+   "material": "muscle",
+   "source_object": "Diaphragm",
+   "triangles": {
+    "low": 516,
+    "medium": 1882,
+    "full": 4850
+   },
+   "bbox": {
+    "min": [
+     -0.125748,
+     1.042253,
+     -0.067036
+    ],
+    "max": [
+     0.124917,
+     1.262088,
+     0.101008
+    ]
+   },
+   "center": [
+    -0.000415,
+    1.152171,
+    0.016986
+   ]
+  },
+  {
+   "id": "muscle.linea_alba",
+   "class": "muscle",
+   "layer": "muscle",
+   "en": "Linea alba",
+   "vi": "Đường trắng",
+   "color": "#AE3F37",
+   "material": "muscle",
+   "source_object": "Linea alba",
+   "triangles": {
+    "low": 114,
+    "medium": 338,
+    "full": 338
+   },
+   "bbox": {
+    "min": [
+     -0.007988,
+     0.841131,
+     0.039246
+    ],
+    "max": [
+     0.01005,
+     1.237017,
+     0.115282
+    ]
+   },
+   "center": [
+    0.001031,
+    1.039074,
+    0.077264
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/thorax_muscles/landmarks.json",
+  "count": 69
+ }
+}

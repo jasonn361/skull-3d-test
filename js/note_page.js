@@ -1805,8 +1805,22 @@ class NotePage {
     const L = this.label;
     if ( ! L || ( L.v !== 2 && L.v !== 3 ) ) return [];
     const out = [ { cls: 'np-label-sub', x: 40, y: 88, text: fill( t( L.tier === 'more' ? 'label_more' : L.tier === 'names' ? 'label_names' : 'label_core' ), { i: ( L.sheet | 0 ) + 1, n: L.of | 0 } ) } ];
-    L.figs.forEach( ( f, i ) => out.push( { cls: 'np-label-fig', x: f.pic.x - TAG_GUTTER, y: f.pic.y - 22, w: f.pic.w + 2 * TAG_GUTTER,
-      text: String.fromCharCode( 65 + i ) + ' · ' + ( f.part ? nameOf( f.part ) + ' · ' : '' ) + t( f.name || 'fig_front' ) } ) );
+    // a narrow figure (a long bone seen from the side) widens its caption into the free room beside it,
+    // up to CAPTION_W and never past the figures beside it in its row or the page's margin (bug sweep
+    // 2026-12-19: "C · Nhìn từ ph…" was cut off over a thin femur)
+    const SW = this.page && this.page.sheet ? this.page.sheet.w : Infinity, CAPTION_W = 260;
+    L.figs.forEach( ( f, i ) => {
+      const own = f.pic.w + 2 * TAG_GUTTER, cx = f.pic.x + f.pic.w / 2;
+      let lo = 8, hi = SW - 8;
+      for ( const g of L.figs ) {
+        if ( g === f || g.pic.y > f.pic.y + 30 || g.pic.y + g.pic.h < f.pic.y - 30 ) continue; // another row
+        if ( g.pic.x + g.pic.w <= f.pic.x ) lo = Math.max( lo, g.pic.x + g.pic.w + 6 );
+        else if ( g.pic.x >= f.pic.x + f.pic.w ) hi = Math.min( hi, g.pic.x - 6 );
+      }
+      const half = Math.max( own / 2, Math.min( CAPTION_W / 2, cx - lo, hi - cx ) );
+      out.push( { cls: 'np-label-fig', x: cx - half, y: f.pic.y - 22, w: 2 * half,
+        text: String.fromCharCode( 65 + i ) + ' · ' + ( f.part ? nameOf( f.part ) + ' · ' : '' ) + t( f.name || 'fig_front' ) } );
+    } );
     return out;
   }
   setAnswers( on ) {
