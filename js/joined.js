@@ -78,8 +78,16 @@ export function joinManifests( section, list ) {
     const extra = twice.reduce( ( s, p ) => s + ( p.triangles?.[ name ] || 0 ), 0 );
     m.levels[ name ] = { file: ls[ 0 ].file, files: ls.map( ( l ) => l.file ), triangles: sum( 'triangles' ) - extra, vertices: sum( 'vertices' ), bytes: sum( 'bytes' ), bbox: box( ls.map( ( l ) => l.bbox ) ) };
   }
-  m.bbox = box( list.map( ( x ) => x.bbox ) );
-  m.members = list.map( ( x, i ) => ( { id: section.members[ i ].id, parts: ( x.parts || [] ).map( ( p ) => p.id ) } ) );
+  // (the hidden models a Play needs, js/sections.js auxMembers, come after the members: not in the bounds)
+  const all = [ ...section.members, ...( section.auxMembers || [] ) ], n = section.members.length;
+  m.bbox = box( list.slice( 0, n ).map( ( x ) => x.bbox ) );
+  m.members = list.map( ( x, i ) => ( { id: all[ i ].id, parts: ( x.parts || [] ).map( ( p ) => p.id ), ...( i >= n ? { aux: true } : {} ) } ) );
+  // (their parts are not the view's parts: kept apart, so no list, count, note or check of the view sees them)
+  if ( n < list.length ) {
+    const base = new Set( list.slice( 0, n ).flatMap( ( x ) => ( x.parts || [] ).map( ( p ) => p.id ) ) );
+    m.auxParts = ( m.parts || [] ).filter( ( p ) => ! base.has( p.id ) );
+    m.parts = ( m.parts || [] ).filter( ( p ) => base.has( p.id ) );
+  }
   if ( section.ghostModel ) m.ghost = { ...section.ghostModel };
   else delete m.ghost;
   return m;

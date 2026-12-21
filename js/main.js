@@ -212,8 +212,21 @@ async function fetchJson( url ) {
 // usual, and a small note says which layer is missing with a "Try again". A region's own bones (status
 // "ready") still stop the start, as before. Notes are filed under each part's home region, so nothing of them changes.
 async function readMemberLists() {
-  const got = await Promise.allSettled( section.manifestUrl.map( fetchJson ) );
+  let got = await Promise.allSettled( section.manifestUrl.map( fetchJson ) );
   const members = section.members || [];
+  // (2026-12-21) the hidden bones a Play needs (auxMembers, after the members): one that cannot be had is left out
+  // quietly (that Play then moves what is in the view, as before)
+  const aux = section.auxMembers || [];
+  if ( aux.length ) {
+    const n = members.length, keepAux = aux.filter( ( m, i ) => got[ n + i ].status === 'fulfilled' );
+    if ( keepAux.length < aux.length ) {
+      const base = section.manifestUrl.slice( 0, n ), level = section.levelUrl;
+      got = [ ...got.slice( 0, n ), ...got.slice( n ).filter( ( g ) => g.status === 'fulfilled' ) ];
+      section.manifestUrl = [ ...base, ...keepAux.map( ( m ) => m.manifestUrl ) ];
+      section.levelUrl = ( l ) => [ ...level( l ).slice( 0, n ), ...keepAux.map( ( m ) => m.levelUrl( l ) ) ];
+      section.auxMembers = keepAux;
+    }
+  }
   const lost = members.filter( ( m, i ) => got[ i ].status === 'rejected' );
   if ( ! lost.length ) return got.map( ( g ) => g.value );
   const firstError = got.find( ( g ) => g.status === 'rejected' ).reason;

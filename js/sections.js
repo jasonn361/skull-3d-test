@@ -244,23 +244,27 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
 // features, cases, view and review come from its own registry entry, as any region's.
 function joinedSection( region, regions ) {
   // (2026-12-19) a member layer whose muscles move the bones of another region brings those bones (registry
-  // "bones_with", as js/mix.js does for a picker choice): the arm's shoulder-girdle muscles turn the clavicle on the
-  // manubrium, so without the ribcage the whole arm moved as one block
-  const ids = [ ...region.members ];
+  // "bones_with"): the arm's shoulder-girdle muscles turn the clavicle on the manubrium, so without the ribcage the
+  // whole arm moved as one block. (2026-12-21, the person: "Only during Play") those bones are models only: they load
+  // hidden (not drawn, counted, picked, framed, listed; none of their cards, questions, landmarks or spread joins the
+  // view) and a muscle's Play shows the ones it moves or moves on (js/muscle_motion.js), so the view looks as before
+  const ids = [ ...region.members ], auxIds = [];
   const hasBones = ids.some( ( id ) => ( regions.find( ( r ) => r.id === id ) || {} ).status === 'ready' );
   for ( const id of hasBones ? [ ...ids ] : [] ) for ( const w of ( regions.find( ( r ) => r.id === id ) || {} ).bones_with || [] ) {
     const b = regions.find( ( r ) => r.id === w );
-    if ( b && b.status === 'ready' && ! b.members && ! ids.includes( w ) ) ids.push( w );
+    if ( b && b.status === 'ready' && ! b.members && ! ids.includes( w ) && ! auxIds.includes( w ) ) auxIds.push( w );
   }
-  const members = ids.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
+  const asSection = ( list ) => list.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
     .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
+  const members = asSection( ids ), aux = asSection( auxIds );
   const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
   // (2026-12-19: the skull with its larynx cartilages, neck muscles... is a view of members; it keeps the skull's own
   // look and frame, its profile: the profile of the first member that has one)
   const prof = region.members.map( ( id ) => regions.find( ( r ) => r.id === id )?.profile ).find( ( p ) => p && PROFILES[ p ] );
   const options = { ...( prof ? PROFILES[ prof ] : {} ), members };
-  options.manifestUrl = members.map( ( s ) => s.manifestUrl );
-  options.levelUrl = ( level ) => members.map( ( s ) => s.levelUrl( level ) );
+  options.manifestUrl = [ ...members, ...aux ].map( ( s ) => s.manifestUrl );
+  options.levelUrl = ( level ) => [ ...members, ...aux ].map( ( s ) => s.levelUrl( level ) );
+  if ( aux.length ) options.auxMembers = aux;
   for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );
   // the leg + pelvis view (2026-12-17): the named lines of the members that have them; the leg's own texts; and
   // its own parts tree where the members' trees would show a shared bone twice
@@ -278,7 +282,7 @@ function joinedSection( region, regions ) {
   // of its part" with several regions picked) the members' own colours and shading rules come along: the skull's
   // "colour by bone" palette, its teeth colours, its suture shading; a view of several regions drew the skull with the
   // raw model colours and no suture rule, so it looked like another skull. Every one of these is keyed by part id.
-  const own = members.filter( ( s ) => s.toothPalette || Object.keys( s.palette || {} ).length );
+  const own = [ ...members, ...aux ].filter( ( s ) => s.toothPalette || Object.keys( s.palette || {} ).length );
   if ( own.length ) {
     options.palette = Object.assign( {}, ...own.map( ( s ) => s.palette ) );
     options.toothPalette = own.find( ( s ) => s.toothPalette )?.toothPalette || null;
@@ -287,7 +291,7 @@ function joinedSection( region, regions ) {
     if ( nm.length ) options.noMidtone = new RegExp( nm.map( ( r ) => '(?:' + r.source + ')' ).join( '|' ) );
     options.sutK = Math.max( ...own.map( ( s ) => s.sutK || 0 ) );
   }
-  options.packed = members.every( ( s ) => s.packed );
+  options.packed = [ ...members, ...aux ].every( ( s ) => s.packed );
   options.features = [ ...( region.features || [] ) ];
   options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
   options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );

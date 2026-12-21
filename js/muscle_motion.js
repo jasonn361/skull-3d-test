@@ -409,6 +409,14 @@ export class MuscleMotion {
     // (2026-12-19) the faint ghost of neighbouring bones (the other arm, the spine's neighbours) is drawn as it stands
     // and cannot follow: while bones are turned it is left out, or it hung in the air where they had been
     v._motionGhostOff = [ ...plan ].some( ( [ id, e ] ) => e.M && v.parts.get( id )?.def?.layer !== 'muscle' );
+    // (2026-12-21, the person: "Only during Play") the hidden bones of other regions that this Play moves, or that
+    // its joints turn on (the still pelvis under the bending spine), are shown while it plays: their whole region
+    const aux = new Set();
+    const touch = ( id ) => { const q = v.parts.get( id ); if ( q?.aux ) aux.add( q.aux ); };
+    for ( const [ id, e ] of plan ) if ( e.M ) touch( id );
+    for ( const m of this.motions ) for ( const b of this.data.joints[ m.joint ]?.bones || [] ) touch( b );
+    const key = [ ...aux ].sort().join( ',' );
+    if ( key !== ( v.auxOn ? [ ...v.auxOn ].sort().join( ',' ) : '' ) ) { v.auxOn = aux.size ? aux : null; v.applyVisibility?.(); }
     v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
     this._lines( plan );
     this.look();
@@ -589,6 +597,7 @@ export class MuscleMotion {
     this.v._motionParts = null;
     this.v._motionRelines = null;
     this.v._motionGhostOff = false;
+    if ( this.v.auxOn ) { this.v.auxOn = null; this.v.applyVisibility?.(); }
     // (the colours put back: none, then whatever the Relations tab paints)
     if ( this._tinted ) { this.v.setTints?.( null ); this._tinted = false; window.skullApp?.relations?.sync?.(); }
     if ( this.v._motionOnly ) { this.v._motionOnly = null; this._onlyKey = ''; this.v.applyVisibility?.(); }

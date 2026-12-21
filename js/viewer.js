@@ -551,7 +551,7 @@ export class Viewer {
     this._pivotHold = null; // the selected part whose view she moved sideways (see the controls' 'end')
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ), muscle: naturalTones( 'muscle' ) };
-    for ( const def of manifest.parts ) {
+    for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
@@ -569,6 +569,11 @@ export class Viewer {
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
     }
+    // (2026-12-21, the person: "Only during Play") the bones of the regions a view's muscles move or move on
+    // (js/sections.js auxMembers) are loaded hidden: not drawn, counted or picked until a Play shows them (auxOn)
+    const auxIds = new Set( ( manifest.auxParts || [] ).map( ( p ) => p.id ) );
+    for ( const m of manifest.members || [] ) if ( m.aux ) for ( const id of m.parts ) { const q = this.parts.get( id ); if ( q && auxIds.has( id ) ) q.aux = m.id; }
+    this.auxOn = null; // the aux regions shown now (a Set of member ids), or null
     // the selection's look (read by the self-test): its outline colour and width
     this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
     this._pulse = null; // { id, t0 }: the soft pulse of a new selection
@@ -814,10 +819,10 @@ export class Viewer {
     // (2026-12-18) a layer of the view (a member region with status "member": muscles, nerves, ligaments, the
     // larynx cartilages) that cannot be had even after the retries is left out (null): its parts stay missing,
     // the rest of the model is drawn, and the page says so (event 'skipped'). A region's own bones still stop the load.
-    const members = this.section.members || [];
+    const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     const skipped = [];
     const buffers = await Promise.all( urls.map( async ( url, i ) => {
-      const optional = members[ i ]?.status === 'member';
+      const optional = members[ i ]?.status === 'member' || i >= ( this.section.members || [] ).length;  // (the hidden bones a Play needs)
       try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); } ); } catch ( e ) {
         if ( ! optional ) throw e;
         console.warn( 'layer left out:', members[ i ].id, e.message );
@@ -1244,7 +1249,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
-      const show = ! p.hidden && ! p.missing && ! this.layerOff.has( partLayer( p.def ) ) && ! ( partLayer( p.def ) === 'tooth' && this.layerOff.has( 'bone' ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ! this.layerOff.has( partLayer( p.def ) ) && ! ( partLayer( p.def ) === 'tooth' && this.layerOff.has( 'bone' ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
       const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) );
       p.mesh.visible = show;
@@ -1254,7 +1259,7 @@ export class Viewer {
         if ( faded ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
         p.mesh.renderOrder = faded ? 2 : 0;
       }
-      if ( show && ! faded ) shown ++;
+      if ( show && ! faded && ! p.aux ) shown ++;
     }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
@@ -2084,7 +2089,7 @@ export class Viewer {
     const key = ! many ? 'all' : kind || this._spreadKind( this._apartWait || this.selected || this._ap.id );
     this._spreadWorlds ||= new Map();
     if ( this._spreadWorlds.has( key ) ) return ( this._spreadWorld = this._spreadWorlds.get( key ) );
-    const parts = [ ...this.parts ].filter( ( [ id ] ) => ! many || this._spreadKind( id ) === key )
+    const parts = [ ...this.parts ].filter( ( [ id, p ] ) => ! p.aux && ( ! many || this._spreadKind( id ) === key ) )
       .map( ( [ id, p ] ) => ( { id, c: p.def.center, min: p.def.bbox.min, max: p.def.bbox.max } ) );
     const up = [ 0, 0, 0 ];
     up[ Math.max( 0, [ 'X', 'Y', 'Z' ].indexOf( this.manifest.up ) ) ] = 1;
@@ -2551,7 +2556,7 @@ export class Viewer {
   // target offsets are added at fit time (see _movedPoints).
   _outlinePoints() {
     if ( this._fitPts && this._fitPts.level === this.level ) return this._movedPoints( this._fitPts );
-    const list = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && ! p.missing );
+    const list = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && ! p.missing && ! p.aux );  // (not the hidden bones a Play needs)
     let total = 0;
     for ( const [ , p ] of list ) total += p.mesh.geometry.getAttribute( 'position' ).count;
     if ( ! total ) return null;

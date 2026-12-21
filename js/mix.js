@@ -80,14 +80,8 @@
         for ( k = 0; k < m.length; k ++ ) if ( out.indexOf( m[ k ] ) < 0 ) out.push( m[ k ] );
       }
     }
-    // (2026-12-18, the person: the neck muscles tilt and turn the head) a layer that moves the bones of another
-    // region brings those bones along (registry "bones_with": the neck muscles bring the skull), when bones are on
-    if ( layers.indexOf( 'bone' ) >= 0 ) {
-      for ( i = 0; i < out.length; i ++ ) {
-        var w = ( byId( reg, out[ i ] ) || {} ).bones_with || [];
-        for ( k = 0; k < w.length; k ++ ) if ( out.indexOf( w[ k ] ) < 0 && isBase( byId( reg, w[ k ] ) ) ) out.push( w[ k ] );
-      }
-    }
+    // (a layer that moves the bones of another region, registry "bones_with", brings them as hidden models:
+    // js/sections.js joinedSection; the choice itself, its id and name, stay as picked)
     return out;
   }
   function sameSet( a, b ) {
