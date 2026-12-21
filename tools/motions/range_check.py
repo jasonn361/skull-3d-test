@@ -34,7 +34,7 @@ for L in sorted(os.listdir(os.path.join(ROOT, 'content'))):
             amt, sg = abs(to - fr), (1 if to >= fr else -1)
             # how far past rest it ends (its own range), and how far into the opposite movement it starts (an
             # extension of the knee plays back from a bent knee: that start is checked against flexion's range)
-            for far, rid in ((max(0, sg * to), mid), (max(0, -sg * fr), m.get('opposite'))):
+            for far, rid in ((max(0, sg * to), m.get('base_motion') or mid), (max(0, -sg * fr), m.get('opposite'))):
                 rm = range_max(rid) if rid else None
                 if far and rm is not None and far > rm + 0.5:
                     bad.append(f'{L} {pid}: {mid} goes {far:.0f} deg into {rid}, range {rm}')
