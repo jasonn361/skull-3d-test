@@ -1649,6 +1649,11 @@
 "ta": "A03.6.08.014",
 "ta_en": "arcuate popliteal ligament"
 },
+"lig.bifurcate": {
+"la": "lig. bifurcatum",
+"ta": "A03.6.10.511",
+"ta_en": "bifurcate ligament"
+},
 "lig.calcaneofibular": {
 "la": "lig. calcaneofibulare",
 "ta": "A03.6.10.011",
@@ -1714,15 +1719,40 @@
 "ta": "A03.5.11.504",
 "ta_en": "deep transverse metacarpal ligament"
 },
+"lig.deep_transverse_metatarsal": {
+"la": "lig. metatarsale transversum profundum",
+"ta": "A03.6.10.804",
+"ta_en": "deep transverse metatarsal ligament"
+},
 "lig.distal_radioulnar_disc": {
 "la": "discus articularis",
 "ta": "A03.5.10.002",
 "ta_en": "articular disc"
 },
+"lig.dorsal_calcaneocuboid": {
+"la": "lig. calcaneocuboideum dorsale",
+"ta": "A03.6.10.515",
+"ta_en": "dorsal calcaneocuboid ligament"
+},
 "lig.dorsal_carpometacarpal": {
 "la": "ligg. carpometacarpalia dorsalia",
 "ta": "A03.5.11.302",
 "ta_en": "dorsal carpometacarpal ligaments"
+},
+"lig.dorsal_cuboideonavicular": {
+"la": "lig. cuboideonaviculare dorsale",
+"ta": "A03.6.10.510",
+"ta_en": "dorsal cuboideonavicular ligament"
+},
+"lig.dorsal_cuneocuboid": {
+"la": "lig. cuneocuboideum dorsale",
+"ta": "A03.6.10.509",
+"ta_en": "dorsal cuneocuboid ligament"
+},
+"lig.dorsal_cuneonavicular": {
+"la": "ligg. cuneonavicularia dorsalia",
+"ta": "A03.6.10.514",
+"ta_en": "dorsal cuneonavicular ligaments"
 },
 "lig.dorsal_intercarpal": {
 "la": "ligg. intercarpalia dorsalia",
@@ -1734,10 +1764,20 @@
 "ta": "A03.5.11.402",
 "ta_en": "dorsal metacarpal ligaments"
 },
+"lig.dorsal_metatarsal": {
+"la": "ligg. metatarsalia dorsalia",
+"ta": "A03.6.10.703",
+"ta_en": "dorsal metatarsal ligaments"
+},
 "lig.dorsal_radiocarpal": {
 "la": "lig. radiocarpale dorsale",
 "ta": "A03.5.11.003",
 "ta_en": "dorsal radiocarpal ligament"
+},
+"lig.dorsal_tarsometatarsal": {
+"la": "ligg. tarsometatarsalia dorsalia",
+"ta": "A03.6.10.602",
+"ta_en": "dorsal tarsometatarsal ligaments"
 },
 "lig.external_intercostal_membrane": {
 "la": "membrana intercostalis externa",
@@ -1804,10 +1844,25 @@
 "ta": "A03.3.01.003",
 "ta_en": "internal intercostal membrane"
 },
+"lig.interosseous_cuneocuboid": {
+"la": "lig. cuneocuboideum interosseum",
+"ta": "A03.6.10.504",
+"ta_en": "cuneocuboid interosseous ligament"
+},
+"lig.interosseous_cuneometatarsal": {
+"la": "ligg. cuneometatarsalia interossea",
+"ta": "A03.6.10.604",
+"ta_en": "cuneometatarsal interosseous ligaments"
+},
 "lig.interosseous_intercarpal": {
 "la": "ligg. intercarpalia interossea",
 "ta": "A03.5.11.106",
 "ta_en": "interosseous intercarpal ligaments"
+},
+"lig.interosseous_intercuneiform": {
+"la": "ligg. intercuneiformia interossea",
+"ta": "A03.6.10.505",
+"ta_en": "intercuneiform interosseous ligaments"
 },
 "lig.interosseous_membrane_forearm": {
 "la": "membrana interossea antebrachii",
@@ -1823,6 +1878,11 @@
 "la": "ligg. metacarpalia interossea",
 "ta": "A03.5.11.404",
 "ta_en": "interosseous metacarpal ligaments"
+},
+"lig.interosseous_metatarsal": {
+"la": "ligg. metatarsalia interossea",
+"ta": "A03.6.10.702",
+"ta_en": "metatarsal interosseous ligaments"
 },
 "lig.interosseous_sacroiliac": {
 "la": "lig. sacroiliacum interosseum",
@@ -1849,6 +1909,16 @@
 "ta": "A03.3.04.004",
 "ta_en": "intra-articular ligament of head of rib"
 },
+"lig.ip_collateral_foot": {
+"la": "ligg. collateralia",
+"ta": "A03.6.10.902",
+"ta_en": "collateral ligaments"
+},
+"lig.ip_plantar_foot": {
+"la": "ligg. plantaria",
+"ta": "A03.6.10.903",
+"ta_en": "plantar ligaments"
+},
 "lig.ischiofemoral": {
 "la": "lig. ischiofemorale",
 "ta": "A03.6.07.006",
@@ -1858,6 +1928,11 @@
 "la": "meniscus lateralis",
 "ta": "A03.6.08.002",
 "ta_en": "lateral meniscus"
+},
+"lig.lateral_talocalcaneal": {
+"la": "lig. talocalcaneum laterale",
+"ta": "A03.6.10.102",
+"ta_en": "lateral talocalcaneal ligament"
 },
 "lig.lateral_thyrohyoid": {
 "la": "lig. thyrohyoideum laterale",
@@ -1879,6 +1954,11 @@
 "ta": "A03.6.08.005",
 "ta_en": "medial meniscus"
 },
+"lig.medial_talocalcaneal": {
+"la": "lig. talocalcaneum mediale",
+"ta": "A03.6.10.103",
+"ta_en": "medial talocalcaneal ligament"
+},
 "lig.median_cricothyroid": {
 "la": "lig. cricothyroideum medianum",
 "ta": "A06.2.03.009",
@@ -1888,6 +1968,16 @@
 "la": "lig. thyrohyoideum medianum",
 "ta": "A06.2.02.014",
 "ta_en": "median thyrohyoid ligament"
+},
+"lig.mtp_collateral": {
+"la": "ligg. collateralia",
+"ta": "A03.6.10.802",
+"ta_en": "collateral ligaments"
+},
+"lig.mtp_plantar": {
+"la": "ligg. plantaria",
+"ta": "A03.6.10.803",
+"ta_en": "plantar ligaments"
 },
 "lig.nuchal": {
 "la": "lig. nuchae",
@@ -1954,6 +2044,46 @@
 "ta": "A03.5.11.109",
 "ta_en": "pisometacarpal ligament"
 },
+"lig.plantar_calcaneocuboid": {
+"la": "lig. calcaneocuboideum plantare",
+"ta": "A03.6.10.518",
+"ta_en": "plantar calcaneocuboid ligament"
+},
+"lig.plantar_calcaneonavicular": {
+"la": "lig. calcaneonaviculare plantare",
+"ta": "A03.6.10.203",
+"ta_en": "plantar calcaneonavicular ligament"
+},
+"lig.plantar_cuboideonavicular": {
+"la": "lig. cuboideonaviculare plantare",
+"ta": "A03.6.10.520",
+"ta_en": "plantar cuboideonavicular ligament"
+},
+"lig.plantar_cuneocuboid": {
+"la": "lig. cuneocuboideum plantare",
+"ta": "A03.6.10.522",
+"ta_en": "plantar cuneocuboid ligament"
+},
+"lig.plantar_cuneonavicular": {
+"la": "ligg. cuneonavicularia plantaria",
+"ta": "A03.6.10.519",
+"ta_en": "plantar cuneonavicular ligaments"
+},
+"lig.plantar_intercuneiform": {
+"la": "ligg. intercuneiformia plantaria",
+"ta": "A03.6.10.521",
+"ta_en": "plantar intercuneiform ligaments"
+},
+"lig.plantar_metatarsal": {
+"la": "ligg. metatarsalia plantaria",
+"ta": "A03.6.10.704",
+"ta_en": "plantar metatarsal ligaments"
+},
+"lig.plantar_tarsometatarsal": {
+"la": "ligg. tarsometatarsalia plantaria",
+"ta": "A03.6.10.603",
+"ta_en": "plantar tarsometatarsal ligaments"
+},
 "lig.posterior_atlanto_occipital": {
 "la": "membrana atlantooccipitalis posterior",
 "ta": "A03.1.08.004",
@@ -1983,6 +2113,11 @@
 "la": "lig. sternoclaviculare posterius",
 "ta": "A03.5.04.004",
 "ta_en": "posterior sternoclavicular ligament"
+},
+"lig.posterior_talocalcaneal": {
+"la": "lig. talocalcaneum posterius",
+"ta": "A03.6.10.104",
+"ta_en": "posterior talocalcaneal ligament"
 },
 "lig.posterior_talofibular": {
 "la": "lig. talofibulare posterius",
@@ -2068,6 +2203,11 @@
 "la": "lig. supraspinale",
 "ta": "A03.2.01.005",
 "ta_en": "supraspinous ligament"
+},
+"lig.talonavicular": {
+"la": "lig. talonaviculare",
+"ta": "A03.6.10.507",
+"ta_en": "talonavicular ligament"
 },
 "lig.tectorial": {
 "la": "membrana tectoria",
