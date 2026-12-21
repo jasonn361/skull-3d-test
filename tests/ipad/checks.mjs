@@ -579,6 +579,73 @@ export const CHECKS = [
     },
   },
   {
+    // 2026-12-19 (person: "Why is pelvis listed above thorax"): regions are listed head to toe everywhere: skull,
+    // spine, thorax, upper limb, pelvis, lower limb (the picker keeps the textbooks' Head / Trunk / Limbs headings,
+    // head to toe inside each). A combined view's id keeps its old region order, so old links and notes still open.
+    id: 'order', title: 'Regions listed head to toe everywhere; old combined-view links still open', orientations: [ 'portrait' ],
+    async run( t ) {
+      const RANK = [ 'skull', 'vertebral_column', 'thorax', 'upper_limb', 'pelvis', 'lower_limb' ];
+      const GROUP_RANK = [ 'skull', 'vertebral_column', 'thorax', 'pelvis', 'upper_limb', 'lower_limb' ];
+      const inOrder = ( ids, rank ) => { const r = ids.map( ( id ) => rank.indexOf( id ) ).filter( ( i ) => i >= 0 ); return r.length >= 2 && r.every( ( v, i ) => ! i || v > r[ i - 1 ] ); };
+      const p = t.page;
+      const reg = await p.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' && ! r.members && ! r.mix ).map( ( r ) => r.id ) );
+      t.ok( inOrder( reg, RANK ) && RANK.every( ( id ) => reg.includes( id ) ), 'the registry lists the regions head to toe', reg.join( ', ' ) );
+      // the picker: headings in the textbooks' order, the regions head to toe inside them
+      await L.dismissHints( p );
+      await p.tap( '#section-btn' ); await p.waitForTimeout( 900 );
+      const pick = await p.evaluate( () => ( { rows: [ ...document.querySelectorAll( '.picker-list .picker-row[data-region]' ) ].map( ( b ) => b.dataset.region ),
+        heads: [ ...document.querySelectorAll( '.picker-list .picker-group' ) ].map( ( h ) => h.textContent.trim() ) } ) );
+      t.ok( inOrder( pick.rows, GROUP_RANK ), 'the region picker lists them head to toe inside Head / Trunk / Limbs', pick.rows.join( ', ' ) + ' | ' + pick.heads.join( ', ' ) );
+      t.ok( pick.heads.length >= 3, 'the picker keeps its group headings (' + pick.heads.join( ', ' ) + ')' );
+      await t.shot( 'order-picker', p );
+      await p.evaluate( () => document.querySelectorAll( '.picker-x' ).forEach( ( b ) => b.offsetParent && b.click() ) ); await p.waitForTimeout( 400 );
+      // the practice scope (all regions) and the notes' region order
+      await p.waitForFunction( () => window.skullApp?.review?.runner && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
+      await p.tap( '#btn-review' ).catch( () => {} ); await p.waitForTimeout( 1200 );
+      const all = p.locator( '[data-scope="all"]' );
+      if ( await all.count() ) { await all.tap(); await p.waitForTimeout( 900 ); }
+      const scope = await p.evaluate( () => [ ...document.querySelectorAll( '#scope-regions [data-region]' ) ].map( ( li ) => li.dataset.region ) );
+      t.ok( inOrder( scope, RANK ), 'practice "All regions" lists them head to toe', scope.join( ', ' ) );
+      const notes = await p.evaluate( async () => { const m = await import( new URL( 'js/notes_ui.js', location.href ).href ); return m.noteRegions().map( ( s ) => s.id ); } ).catch( ( e ) => [ 'error ' + e.message ] );
+      t.ok( inOrder( notes, RANK ), 'notes list the regions head to toe', notes.join( ', ' ) );
+      // a combined view's id is the same as before the reorder, and an old link opens it
+      const ids = await p.evaluate( () => { const M = window.SkullMix, R = window.__skull.registry; return { tp: M.resolve( R, [ 'thorax', 'pelvis' ], [ 'bone' ] ), pu: M.resolve( R, [ 'upper_limb', 'pelvis' ], [ 'bone' ] ) }; } );
+      t.ok( ids.tp === 'mix-pelvis-thorax--bone' && ids.pu === 'mix-pelvis-upper_limb--bone', 'combined views keep their old ids', JSON.stringify( ids ) );
+      const { ctx, page } = await t.open( '?section=mix-pelvis-thorax--bone&lang=en' );
+      const got = await page.evaluate( () => ( { section: window.__skull?.section, title: document.getElementById( 'section-btn' )?.textContent.trim() } ) );
+      t.ok( got.section === 'mix-pelvis-thorax--bone' && !! await L.bonePoint( page ), 'an old combined-view link opens with its model (' + got.title + ')', JSON.stringify( got ) );
+      t.ok( /^Thorax \+ pelvis/.test( got.title || '' ), 'its name reads head to toe', got.title );
+      t.ok( ! page.problems.length, 'no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
+      await ctx.close();
+    },
+  },
+  {
+    // 2026-12-19 (weekly sweep): in portrait the part card (a third of the screen) showed its tabs and no text; the
+    // person picked "content first": the tab's text comes right under the tabs, the buttons and slider below it.
+    id: 'cardtext', title: 'Upright part card: the text shows under the tabs, the buttons scroll into reach', orientations: [ 'portrait' ],
+    async run( t ) {
+      for ( const lang of [ 'vi', 'en' ] ) {
+        const { ctx, page } = await t.open( '?section=lower_limb&lang=' + lang );
+        await L.dismissHints( page );
+        const pt = await L.bonePoint( page );
+        if ( ! pt ) { t.ok( false, lang + ': model drawn' ); await ctx.close(); continue; }
+        await page.touchscreen.tap( pt.x, pt.y ); await page.waitForTimeout( 2000 ); await L.dismissHints( page );
+        const r = await page.evaluate( () => { const c = document.getElementById( 'card' ), b = document.getElementById( 'card-body' ), cr = c.getBoundingClientRect(), br = b.getBoundingClientRect();
+          return { shown: Math.round( Math.min( cr.bottom, br.bottom ) - Math.max( cr.top, br.top ) ), card: Math.round( cr.height ) }; } );
+        t.ok( r.shown >= 80, lang + ': the open card shows its text (' + r.shown + ' of ' + r.card + ' px)' );
+        for ( const sel of [ '#btn-hide', '#btn-apart' ] ) {
+          const b = page.locator( sel );
+          if ( ! await b.count() ) continue;
+          await b.scrollIntoViewIfNeeded().catch( () => {} );
+          const ok = await b.evaluate( ( el ) => { const r = el.getBoundingClientRect(), c = document.getElementById( 'card' ).getBoundingClientRect(); return r.height > 0 && r.top >= c.top - 1 && r.bottom <= c.bottom + 1; } ).catch( () => false );
+          t.ok( ok, lang + ': ' + sel + ' scrolls into reach inside the card' );
+        }
+        await t.shot( 'cardtext-' + lang, page );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // 2026-12-17 (thread "Add tooth numbering and occlusion cards"): each numbering or occlusion card opens from
     // the Teeth row, shows on the model what it says (person 2026-12-16: nothing card-only), on both sides, in one
     // language only, and closing it takes the marks away.
