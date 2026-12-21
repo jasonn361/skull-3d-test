@@ -59,6 +59,25 @@ for ( const r of members ) {
 }
 for ( const id of Object.keys( book ) ) if ( ! members.some( ( r ) => r.id === id ) ) bad( `content/textbook_regions.json names ${ id }, which the registry does not have` );
 
+// (2026-12-21) A part's group ("Nhóm" on its card) is its class's name in the manifest. A joined view (any mix of
+// regions and layers) joins the members' class lists key by key and keeps the FIRST member's name, so two regions
+// that can load together must name the same class the same way: the larynx cartilages' class "bone" named "Sụn"
+// once made every bone of the whole-body view "Nhóm: Sụn". Checked for every region that can be joined (not the
+// ones shown only alone), which covers every mix view.
+const classNames = new Map(); // class -> { names, from }
+for ( const r of reg.regions ) {
+  if ( r.members || r.mix || r.group === 'tissue' ) continue;
+  const f = r.manifest || ( r.id === 'skull' ? 'models/manifest.json' : `models/${ r.id }/manifest.json` );
+  if ( ! fs.existsSync( path.join( ROOT, f ) ) ) continue;
+  const man = read( f );
+  for ( const p of man.parts ) if ( ! ( man.classes || {} )[ p.class ] ) bad( `${ r.id }: ${ p.id } has class ${ p.class }, which its manifest does not name` );
+  for ( const [ k, v ] of Object.entries( man.classes || {} ) ) {
+    const was = classNames.get( k );
+    if ( ! was ) classNames.set( k, { names: v, from: r.id } );
+    else if ( was.names.vi !== v.vi || was.names.en !== v.en ) bad( `class "${ k }": ${ was.from } names it ${ was.names.vi } / ${ was.names.en }, ${ r.id } names it ${ v.vi } / ${ v.en } (a view with both shows one name for all of them)` );
+  }
+}
+
 for ( const p of problems ) console.log( '  FAIL ' + p );
 console.log( `${ members.length } layer regions checked against content/textbook_regions.json` );
 console.log( 'TEXTBOOK REGIONS: ' + ( problems.length ? 'FAIL' : 'PASS' ) );

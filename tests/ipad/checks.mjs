@@ -1004,6 +1004,30 @@ export const CHECKS = [
         shown[ region ] = set;
         await ctx.close();
       }
+      // (2026-12-21) every part's group (its card's "Nhóm") in the whole-body view is its own region's name for its class:
+      // the larynx cartilages' "bone" = "Sụn" had made the femur "Nhóm: Sụn"
+      {
+        const html = fs.readFileSync( path.join( repo, 'index.html' ), 'utf8' );
+        const reg = JSON.parse( html.match( /var REG = (\{.*?\}); \/\/ registry/ )[ 1 ] );
+        const own = {};
+        for ( const r of reg.regions ) {
+          if ( r.members || r.group === 'tissue' ) continue;
+          const f = path.join( repo, r.manifest || ( r.id === 'skull' ? 'models/manifest.json' : `models/${ r.id }/manifest.json` ) );
+          if ( ! fs.existsSync( f ) ) continue;
+          const m = JSON.parse( fs.readFileSync( f, 'utf8' ) );
+          for ( const x of m.parts ) if ( ! own[ x.id ] ) own[ x.id ] = m.classes?.[ x.class ]?.vi;
+        }
+        const { ctx, page: p } = await t.open( '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve' );
+        const got = await p.evaluate( () => window.skullApp.manifest.parts.map( ( x ) => [ x.id, window.skullApp.manifest.classes?.[ x.class ]?.vi ] ) );
+        const wrong = got.filter( ( [ id, vi ] ) => own[ id ] && own[ id ] !== vi ).map( ( [ id, vi ] ) => id + ': ' + vi + ' (should be ' + own[ id ] + ')' );
+        t.ok( got.length > 500 && ! wrong.length, 'whole body: every part\'s group is its own region\'s (' + got.length + ' parts)', wrong.slice( 0, 8 ).join( '; ' ) );
+        await L.dismissHints( p );
+        await p.evaluate( () => window.skullApp.pickFromList( 'femur_r' ) ); await p.waitForTimeout( 2000 );
+        const card = await p.evaluate( () => document.querySelector( '#card' )?.innerText || document.body.innerText );
+        t.ok( /Nhóm\s*:?\s*\n?\s*Xương/.test( card ) && ! /Nhóm\s*:?\s*\n?\s*Sụn/.test( card ), 'whole body: the femur card says Nhóm: Xương', card.slice( 0, 160 ).replace( /\n/g, ' | ' ) );
+        await t.shot( 'textbook-whole-body-femur-group', p );
+        await ctx.close();
+      }
       const both = [ ...shown.thorax ].filter( ( x ) => shown.pelvis.has( x ) || shown.vertebral_column.has( x ) );
       t.ok( ! both.length, 'no muscle shown by the thorax and by the pelvis or the spine', both.slice( 0, 8 ).join( ', ' ) );
     },
