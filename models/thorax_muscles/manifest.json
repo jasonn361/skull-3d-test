@@ -328,9 +328,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.r",
    "triangles": {
-    "low": 1264,
-    "medium": 5724,
-    "full": 10430
+    "low": 964,
+    "medium": 2150,
+    "full": 3413
    },
    "bbox": {
     "min": [
@@ -395,8 +395,8 @@
    "source_object": "External abdominal oblique muscle.r",
    "triangles": {
     "low": 386,
-    "medium": 2820,
-    "full": 6562
+    "medium": 1255,
+    "full": 2674
    },
    "bbox": {
     "min": [
@@ -460,9 +460,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.r",
    "triangles": {
-    "low": 342,
-    "medium": 2302,
-    "full": 5342
+    "low": 374,
+    "medium": 1178,
+    "full": 2331
    },
    "bbox": {
     "min": [
@@ -823,9 +823,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.l",
    "triangles": {
-    "low": 1264,
-    "medium": 5768,
-    "full": 10410
+    "low": 988,
+    "medium": 2157,
+    "full": 3419
    },
    "bbox": {
     "min": [
@@ -890,8 +890,8 @@
    "source_object": "External abdominal oblique muscle.l",
    "triangles": {
     "low": 386,
-    "medium": 2820,
-    "full": 6562
+    "medium": 1255,
+    "full": 2676
    },
    "bbox": {
     "min": [
@@ -955,9 +955,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.l",
    "triangles": {
-    "low": 342,
-    "medium": 2302,
-    "full": 5342
+    "low": 363,
+    "medium": 1178,
+    "full": 2334
    },
    "bbox": {
     "min": [
@@ -1162,5 +1162,8 @@
    1.0149
   ],
   "depth_mm": 2.5
+ },
+ "sheath_opened": {
+  "about": "front of the rectus sheath and the oblique aponeuroses over the rectus cut away (tools/trunk_muscles/open_sheath.py), as textbook figures draw the abdominal wall"
  }
 }

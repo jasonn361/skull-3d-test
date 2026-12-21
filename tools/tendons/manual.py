@@ -33,14 +33,20 @@ def rectus_abdominis(p, n, src, pid, region):
 RULES = {'muscle.rectus_abdominis': rectus_abdominis}
 
 
-def _oblique_aponeurosis(p, n, src, pid, region):
-    """PREVIEW border (to be replaced by a sourced one): the flat tendon in front, medial to a line just outside
-    the rectus down to the level of the anterior superior iliac spine, and everything below that level."""
-    ax = np.abs(p[:, 0]); y = p[:, 1]; S = 0.006
+def oblique_border(p):
+    """Signed distance (metres, + on the aponeurosis) to the line where the flat muscles' fleshy fibres end.
+    External oblique: the fibres become aponeurotic at about the midclavicular line and form the front of the rectus
+    sheath (Gray's, as quoted by Wikipedia "Abdominal external oblique muscle"); each flat muscle forms its aponeurosis
+    anteromedially, over the rectus (TeachMeAnatomy "The anterolateral abdominal wall"). Below the level of the anterior
+    superior iliac spine the sheet is aponeurosis only (its lower edge is the inguinal ligament)."""
+    ax = np.abs(p[:, 0]); y = p[:, 1]
     X = np.where(y >= 1.0, 0.09, 0.09 + (1.0 - y) / 0.05 * 0.034)
     d = np.maximum(X - ax, 0.95 - y)
-    d = np.minimum(d, np.minimum(p[:, 2] - 0.02, 1.25 - y))
-    return np.clip(0.5 + d / (2 * S), 0, 1)
+    return np.minimum(d, np.minimum(p[:, 2] - 0.02, 1.25 - y))
+
+
+def _oblique_aponeurosis(p, n, src, pid, region):
+    return np.clip(0.5 + oblique_border(p) / (2 * 0.0015), 0, 1)
 
 
 RULES['muscle.external_oblique'] = _oblique_aponeurosis
