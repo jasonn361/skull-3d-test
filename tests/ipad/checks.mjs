@@ -192,10 +192,17 @@ export const CHECKS = [
             const t0 = performance.now();
             app.pickFromList( id );
             const sync = performance.now() - t0;
-            while ( ! ( v._ap.on && v._ap.id === id ) && performance.now() - t0 < 60000 ) await wait( 100 );
+            // (person, 2026-12-21, on 9.20.6: "you remove the blue highlight": while the plan was on its way the other
+            // layers stayed solid in front of the selected part and its blue outline.) At once: the part is selected
+            // with its outline, the spread is on for it, and every other layer in front is see-through.
+            while ( ! ( v._ap.on && v._ap.id === id ) && performance.now() - t0 < 60000 ) await wait( 20 );
+            const on = performance.now() - t0, kind = v._spreadKind( id );
+            const solid = [ ...v.parts.entries() ].filter( ( [ k, p ] ) => p.mesh?.visible && ! p.faded && v._spreadKind( k ) !== kind ).length;
+            const rim = !! ( v.selected === id && v.selRim?.visible );
+            while ( ! ( v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob ) && performance.now() - t0 < 60000 ) await wait( 100 );
             const came = performance.now() - t0;
             await wait( 500 );
-            out.push( { id, sync: Math.round( sync ), came: Math.round( came ), on: v._ap.on && v._ap.id === id, worst: Math.round( Math.max( 0, ...window.__lt.filter( ( x ) => x[ 0 ] >= t0 - 1 ).map( ( x ) => x[ 1 ] ) ) ), left: ( v._ap.plan?.left || [] ).length } );
+            out.push( { id, on: Math.round( on ), solid, rim, sync: Math.round( sync ), came: Math.round( came ), spread: !! ( v._ap.on && v._ap.id === id && v._ap.plan ), worst: Math.round( Math.max( 0, ...window.__lt.filter( ( x ) => x[ 0 ] >= t0 - 1 ).map( ( x ) => x[ 1 ] ) ) ), left: ( v._ap.plan?.left || [] ).length } );
           }
         } finally { v.renderNow = draw; }
         return out;
@@ -204,7 +211,9 @@ export const CHECKS = [
       for ( const x of picks ) {
         t.ok( x.sync < 300, x.id + ': the pick itself takes ' + x.sync + ' ms (budget 300)' );
         t.ok( x.worst < 400, x.id + ': the page never stops for long while the spread is worked out (longest ' + x.worst + ' ms, budget 400)' );
-        t.ok( x.on, x.id + ': the spread comes (' + x.came + ' ms)' );
+        t.ok( x.rim, x.id + ': selected with its blue outline' );
+        t.ok( x.on < 1000 && x.solid === 0, x.id + ': at once (' + x.on + ' ms) the other layers are see-through, none drawn solid in front of it (' + x.solid + ' solid)' );
+        t.ok( x.spread, x.id + ': the spread comes (' + x.came + ' ms)' );
         t.ok( ! x.left, x.id + ': no two parts are left inside each other (' + x.left + ')' );
       }
     },
@@ -986,7 +995,7 @@ export const CHECKS = [
             app.pickFromList( sel );
             await wait( 300 );
             v.cancelApartSoon?.(); v.setApart( false, 0 ); v.setApart( true, 0 );
-            for ( let i = 0; i < ( mixed ? 900 : 100 ) && ( ! v.apart.on || v._ap.id !== sel || v._ap.anim ); i ++ ) await wait( 100 );
+            for ( let i = 0; i < ( mixed ? 900 : 100 ) && ( ! v.apart.on || v._ap.id !== sel || v._ap.anim || v._planJob || ! v._ap.plan ); i ++ ) await wait( 100 );
             const W = v._world(), plan = v._ap.plan, to = new Map();
             for ( const [ k, o ] of v._ap.to ) to.set( k, o.toArray() );
             const selOff = to.get( sel ) ? Math.hypot( ...to.get( sel ) ) : 0;
