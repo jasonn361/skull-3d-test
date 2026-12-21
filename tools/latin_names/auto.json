@@ -1619,6 +1619,11 @@
 "ta": "A03.2.01.007",
 "ta_en": "anterior longitudinal ligament"
 },
+"lig.anterior_meniscofemoral": {
+"la": "lig. meniscofemorale anterius",
+"ta": "A03.6.08.003",
+"ta_en": "anterior meniscofemoral ligament"
+},
 "lig.anterior_sacroiliac": {
 "la": "lig. sacroiliacum anterius",
 "ta": "A03.6.03.002",
@@ -1703,6 +1708,11 @@
 "la": "lig. costotransversarium",
 "ta": "A03.3.04.006",
 "ta_en": "costotransverse ligament"
+},
+"lig.costoxiphoid": {
+"la": "ligg. costoxiphoidea",
+"ta": "A03.3.05.005",
+"ta_en": "costoxiphoid ligaments"
 },
 "lig.cricothyroid_capsule": {
 "la": "capsula articularis cricothyroidea",
@@ -1829,6 +1839,11 @@
 "ta": "A03.6.02.004",
 "ta_en": "inferior pubic ligament"
 },
+"lig.inferior_transverse_scapular": {
+"la": "lig. transversum scapulae inferius",
+"ta": "A03.5.01.004",
+"ta_en": "inferior transverse scapular ligament"
+},
 "lig.inguinal": {
 "la": "lig. inguinale",
 "ta": "A04.5.01.009",
@@ -1924,10 +1939,20 @@
 "ta": "A03.6.07.006",
 "ta_en": "ischiofemoral ligament"
 },
+"lig.lateral_costotransverse": {
+"la": "lig. costotransversarium laterale",
+"ta": "A03.3.04.008",
+"ta_en": "lateral costotransverse ligament"
+},
 "lig.lateral_meniscus": {
 "la": "meniscus lateralis",
 "ta": "A03.6.08.002",
 "ta_en": "lateral meniscus"
+},
+"lig.lateral_patellar_retinaculum": {
+"la": "retinaculum patellae laterale",
+"ta": "A03.6.08.017",
+"ta_en": "lateral patellar retinaculum"
 },
 "lig.lateral_talocalcaneal": {
 "la": "lig. talocalcaneum laterale",
@@ -1949,10 +1974,20 @@
 "ta": "A03.6.10.517",
 "ta_en": "long plantar ligament"
 },
+"lig.lumbocostal": {
+"la": "lig. lumbocostale",
+"ta": "A03.3.04.009",
+"ta_en": "lumbocostal ligament"
+},
 "lig.medial_meniscus": {
 "la": "meniscus medialis",
 "ta": "A03.6.08.005",
 "ta_en": "medial meniscus"
+},
+"lig.medial_patellar_retinaculum": {
+"la": "retinaculum patellae mediale",
+"ta": "A03.6.08.016",
+"ta_en": "medial patellar retinaculum"
 },
 "lig.medial_talocalcaneal": {
 "la": "lig. talocalcaneum mediale",
@@ -2104,6 +2139,11 @@
 "ta": "A03.2.01.008",
 "ta_en": "posterior longitudinal ligament"
 },
+"lig.posterior_meniscofemoral": {
+"la": "lig. meniscofemorale posterius",
+"ta": "A03.6.08.004",
+"ta_en": "posterior meniscofemoral ligament"
+},
 "lig.posterior_sacroiliac": {
 "la": "lig. sacroiliacum posterius",
 "ta": "A03.6.03.004",
@@ -2159,6 +2199,11 @@
 "ta": "A03.3.04.003",
 "ta_en": "radiate ligament of head of rib"
 },
+"lig.radiate_sternocostal": {
+"la": "ligg. sternocostalia radiata",
+"ta": "A03.3.05.003",
+"ta_en": "radiate sternocostal ligaments"
+},
 "lig.sacrospinous": {
 "la": "lig. sacrospinale",
 "ta": "A03.6.03.007",
@@ -2174,6 +2219,11 @@
 "ta": "A03.1.07.007",
 "ta_en": "sphenomandibular ligament"
 },
+"lig.sternal_membrane": {
+"la": "membrana sterni",
+"ta": "A03.3.05.004",
+"ta_en": "sternal membrane"
+},
 "lig.sternoclavicular_disc": {
 "la": "discus articularis",
 "ta": "A03.5.04.002",
@@ -2188,6 +2238,11 @@
 "la": "lig. stylomandibulare",
 "ta": "A03.1.07.008",
 "ta_en": "stylomandibular ligament"
+},
+"lig.superior_costotransverse": {
+"la": "lig. costotransversarium superius",
+"ta": "A03.3.04.007",
+"ta_en": "superior costotransverse ligament"
 },
 "lig.superior_pubic": {
 "la": "lig. pubicum superius",

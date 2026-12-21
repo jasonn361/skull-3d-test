@@ -4,6 +4,62 @@
  "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
  "relations": [
   {
+   "id": "r.l.radiate_sternocostal.cartilage.costal_4",
+   "type": "attaches_to",
+   "a": "lig.radiate_sternocostal",
+   "b": "cartilage.costal_4",
+   "depth": "core",
+   "fact": "f.l.radiate_sternocostal.o"
+  },
+  {
+   "id": "r.l.radiate_sternocostal.sternum_body.costal_notches",
+   "type": "attaches_to",
+   "a": "lig.radiate_sternocostal",
+   "b": "sternum_body.costal_notches",
+   "depth": "core",
+   "fact": "f.l.radiate_sternocostal.o"
+  },
+  {
+   "id": "r.l.radiate_sternocostal.manubrium.costal_notches",
+   "type": "attaches_to",
+   "a": "lig.radiate_sternocostal",
+   "b": "manubrium.costal_notches",
+   "depth": "core",
+   "fact": "f.l.radiate_sternocostal.o"
+  },
+  {
+   "id": "r.l.sternal_membrane.manubrium",
+   "type": "attaches_to",
+   "a": "lig.sternal_membrane",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.l.sternal_membrane.o"
+  },
+  {
+   "id": "r.l.sternal_membrane.sternum_body",
+   "type": "attaches_to",
+   "a": "lig.sternal_membrane",
+   "b": "sternum_body",
+   "depth": "core",
+   "fact": "f.l.sternal_membrane.o"
+  },
+  {
+   "id": "r.l.costoxiphoid.cartilage.costal_7",
+   "type": "attaches_to",
+   "a": "lig.costoxiphoid",
+   "b": "cartilage.costal_7",
+   "depth": "core",
+   "fact": "f.l.costoxiphoid.o"
+  },
+  {
+   "id": "r.l.costoxiphoid.xiphoid_process",
+   "type": "attaches_to",
+   "a": "lig.costoxiphoid",
+   "b": "xiphoid_process",
+   "depth": "core",
+   "fact": "f.l.costoxiphoid.o"
+  },
+  {
    "id": "r.l.radiate_head_of_rib.rib_6.head",
    "type": "attaches_to",
    "a": "lig.radiate_head_of_rib",
@@ -50,6 +106,54 @@
    "b": "vertebra_t6.transverse_process",
    "depth": "core",
    "fact": "f.l.costotransverse.o"
+  },
+  {
+   "id": "r.l.superior_costotransverse.rib_6.neck",
+   "type": "attaches_to",
+   "a": "lig.superior_costotransverse",
+   "b": "rib_6.neck",
+   "depth": "core",
+   "fact": "f.l.superior_costotransverse.o"
+  },
+  {
+   "id": "r.l.superior_costotransverse.vertebra_t8.transverse_process",
+   "type": "attaches_to",
+   "a": "lig.superior_costotransverse",
+   "b": "vertebra_t8.transverse_process",
+   "depth": "core",
+   "fact": "f.l.superior_costotransverse.o"
+  },
+  {
+   "id": "r.l.lateral_costotransverse.vertebra_t8.transverse_process",
+   "type": "attaches_to",
+   "a": "lig.lateral_costotransverse",
+   "b": "vertebra_t8.transverse_process",
+   "depth": "core",
+   "fact": "f.l.lateral_costotransverse.o"
+  },
+  {
+   "id": "r.l.lateral_costotransverse.rib_6.tubercle",
+   "type": "attaches_to",
+   "a": "lig.lateral_costotransverse",
+   "b": "rib_6.tubercle",
+   "depth": "core",
+   "fact": "f.l.lateral_costotransverse.o"
+  },
+  {
+   "id": "r.l.lumbocostal.rib_12.body",
+   "type": "attaches_to",
+   "a": "lig.lumbocostal",
+   "b": "rib_12.body",
+   "depth": "core",
+   "fact": "f.l.lumbocostal.o"
+  },
+  {
+   "id": "r.l.lumbocostal.vertebra_l1",
+   "type": "attaches_to",
+   "a": "lig.lumbocostal",
+   "b": "vertebra_l1",
+   "depth": "core",
+   "fact": "f.l.lumbocostal.o"
   },
   {
    "id": "r.l.external_intercostal_membrane.cartilage.costal_4",

@@ -50,6 +50,59 @@ async function openNotePage( t, kind ) {
 
 export const CHECKS = [
   {
+    // (person, 2026-12-21, on 9.21.0: "you remove the blue highlight": after a pick the top of the 3D picture was
+    // not drawn, so the picked bone and its blue outline were gone, while its landmark labels floated over nothing.)
+    // After a pick, the points of the picked part that the screen shows (nothing of the page over them) are drawn,
+    // in the shot of the whole page as the person sees it, and it has its outline.
+    id: 'picked', title: 'A picked part is drawn whole with its blue outline', orientations: [ 'portrait' ],
+    async run( t ) {
+      for ( const [ q, id ] of [ [ 'lower_limb', 'femur_r' ], [ 'mix-pelvis-lower_limb--bone-muscle', 'muscle.rectus_femoris_r' ] ] ) {
+        const { ctx, page } = await t.open( '?section=' + q );
+        await L.dismissHints( page );
+        const ok = await page.evaluate( async ( id ) => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+          if ( ! v.parts.has( id ) ) return false;
+          app.pickFromList( id );
+          const t0 = performance.now();
+          while ( ! ( v.selected === id && v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob && ! v._ap.anim && ! v.tween ) && performance.now() - t0 < 120000 ) await wait( 200 );
+          await wait( 1500 );
+          return true;
+        }, id );
+        t.ok( ok, q + ': ' + id + ' is there to pick' );
+        if ( ! ok ) { await ctx.close(); continue; }
+        const s = await L.shot( page );
+        const r = await page.evaluate( async ( [ s, id ] ) => {
+          const v = window.skullApp.viewer, p = v.parts.get( id ), m = p.mesh, cam = v.camera, canvas = v.renderer.domElement, box = canvas.getBoundingClientRect();
+          const im = await new Promise( ( ok ) => { const i = new Image(); i.onload = () => ok( i ); i.src = 'data:image/png;base64,' + s; } );
+          const c = document.createElement( 'canvas' ); c.width = im.width; c.height = im.height; const x = c.getContext( '2d' ); x.drawImage( im, 0, 0 );
+          const d = x.getImageData( 0, 0, im.width, im.height ).data, W = im.width, H = im.height;
+          const pos = m.geometry.attributes.position, step = Math.max( 1, Math.floor( pos.count / 400 ) ), V = new m.position.constructor();
+          let free = 0, drawn = 0;
+          m.updateMatrixWorld( true );
+          for ( let i = 0; i < pos.count; i += step ) {
+            V.fromBufferAttribute( pos, i ).applyMatrix4( m.matrixWorld ).project( cam );
+            if ( Math.abs( V.x ) > 0.98 || Math.abs( V.y ) > 0.98 || V.z > 1 ) continue;
+            const px = Math.round( box.left + ( V.x + 1 ) / 2 * box.width ), py = Math.round( box.top + ( 1 - V.y ) / 2 * box.height );
+            if ( px < 2 || py < 2 || px >= W - 2 || py >= H - 2 || document.elementFromPoint( px, py ) !== canvas ) continue;
+            free ++;
+            // drawn: anything but the dark background around it (a bone, a muscle, a landmark colour, the outline)
+            let hit = false;
+            for ( let dy = - 2; dy <= 2 && ! hit; dy ++ ) for ( let dx = - 2; dx <= 2 && ! hit; dx ++ ) {
+              const k = ( ( py + dy ) * W + px + dx ) * 4, R = d[ k ], G = d[ k + 1 ], B = d[ k + 2 ];
+              if ( 0.3 * R + 0.59 * G + 0.11 * B > 75 || Math.abs( R - G ) + Math.abs( G - B ) > 60 ) hit = true;
+            }
+            if ( hit ) drawn ++;
+          }
+          return { free, drawn, rim: !! ( v.selected === id && v.selRim?.visible ) };
+        }, [ s, id ] );
+        t.ok( r.rim, q + ': ' + id + ' has its blue outline' );
+        t.ok( r.free >= 20 && r.drawn >= 0.85 * r.free, q + ': ' + id + ' is drawn on the screen where it stands (' + r.drawn + ' of ' + r.free + ' points)' );
+        await t.shot( 'picked-' + q + '-' + id, page );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // (2026-12-18, thread "Fix lag in the 3D view") the person: blur while turning, a muscle's outline late after a
     // tap, the frame rate falling while a muscle plays, a laggy spread slider, lag in the background. Budgets are for
     // the cloud's software-drawn browser (slower than an iPad): numbers well over them mean a regression.
@@ -192,10 +245,17 @@ export const CHECKS = [
             const t0 = performance.now();
             app.pickFromList( id );
             const sync = performance.now() - t0;
-            while ( ! ( v._ap.on && v._ap.id === id ) && performance.now() - t0 < 60000 ) await wait( 100 );
+            // (person, 2026-12-21, on 9.20.6: "you remove the blue highlight": while the plan was on its way the other
+            // layers stayed solid in front of the selected part and its blue outline.) At once: the part is selected
+            // with its outline, the spread is on for it, and every other layer in front is see-through.
+            while ( ! ( v._ap.on && v._ap.id === id ) && performance.now() - t0 < 60000 ) await wait( 20 );
+            const on = performance.now() - t0, kind = v._spreadKind( id );
+            const solid = [ ...v.parts.entries() ].filter( ( [ k, p ] ) => p.mesh?.visible && ! p.faded && v._spreadKind( k ) !== kind ).length;
+            const rim = !! ( v.selected === id && v.selRim?.visible );
+            while ( ! ( v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob ) && performance.now() - t0 < 60000 ) await wait( 100 );
             const came = performance.now() - t0;
             await wait( 500 );
-            out.push( { id, sync: Math.round( sync ), came: Math.round( came ), on: v._ap.on && v._ap.id === id, worst: Math.round( Math.max( 0, ...window.__lt.filter( ( x ) => x[ 0 ] >= t0 - 1 ).map( ( x ) => x[ 1 ] ) ) ), left: ( v._ap.plan?.left || [] ).length } );
+            out.push( { id, on: Math.round( on ), solid, rim, sync: Math.round( sync ), came: Math.round( came ), spread: !! ( v._ap.on && v._ap.id === id && v._ap.plan ), worst: Math.round( Math.max( 0, ...window.__lt.filter( ( x ) => x[ 0 ] >= t0 - 1 ).map( ( x ) => x[ 1 ] ) ) ), left: ( v._ap.plan?.left || [] ).length } );
           }
         } finally { v.renderNow = draw; }
         return out;
@@ -204,7 +264,9 @@ export const CHECKS = [
       for ( const x of picks ) {
         t.ok( x.sync < 300, x.id + ': the pick itself takes ' + x.sync + ' ms (budget 300)' );
         t.ok( x.worst < 400, x.id + ': the page never stops for long while the spread is worked out (longest ' + x.worst + ' ms, budget 400)' );
-        t.ok( x.on, x.id + ': the spread comes (' + x.came + ' ms)' );
+        t.ok( x.rim, x.id + ': selected with its blue outline' );
+        t.ok( x.on < 1000 && x.solid === 0, x.id + ': at once (' + x.on + ' ms) the other layers are see-through, none drawn solid in front of it (' + x.solid + ' solid)' );
+        t.ok( x.spread, x.id + ': the spread comes (' + x.came + ' ms)' );
         t.ok( ! x.left, x.id + ': no two parts are left inside each other (' + x.left + ')' );
       }
     },
@@ -1045,7 +1107,7 @@ export const CHECKS = [
             app.pickFromList( sel );
             await wait( 300 );
             v.cancelApartSoon?.(); v.setApart( false, 0 ); v.setApart( true, 0 );
-            for ( let i = 0; i < ( mixed ? 900 : 100 ) && ( ! v.apart.on || v._ap.id !== sel || v._ap.anim ); i ++ ) await wait( 100 );
+            for ( let i = 0; i < ( mixed ? 900 : 100 ) && ( ! v.apart.on || v._ap.id !== sel || v._ap.anim || v._planJob || ! v._ap.plan ); i ++ ) await wait( 100 );
             const W = v._world(), plan = v._ap.plan, to = new Map();
             for ( const [ k, o ] of v._ap.to ) to.set( k, o.toArray() );
             const selOff = to.get( sel ) ? Math.hypot( ...to.get( sel ) ) : 0;

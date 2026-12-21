@@ -12758,6 +12758,222 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "wp-posterior-meniscofemoral",
+   "title": "Posterior meniscofemoral ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_meniscofemoral_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-meniscofemoral",
+   "title": "Anterior meniscofemoral ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_meniscofemoral_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-meniscofemoral",
+   "title": "Posterior meniscofemoral ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/posterior-meniscofemoral-ligament/23493",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-meniscofemoral",
+   "title": "Anterior meniscofemoral ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-right/anterior-meniscofemoral-ligament-right/23752",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-patellar-retinaculum",
+   "title": "Medial patellar retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/medial-patellar-retinaculum/23988",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-patellar-retinaculum",
+   "title": "Lateral patellar retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/lateral-patellar-retinaculum/16985",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-medial-patellar-retinaculum",
+   "title": "Medial patellar retinaculum (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/medial-patellar-retinaculum",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-lateral-patellar-retinaculum",
+   "title": "Lateral patellar retinaculum (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/lateral-patellar-retinaculum",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "aoj-patellar-retinacula",
+   "title": "The synergistic effect of medial and lateral patellar retinaculum on the stability of patella in full extension (Annals of Joint)",
+   "publisher": "amegroups",
+   "url": "https://aoj.amegroups.org/article/view/3999",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "yhn-lower-limb-joints",
+   "title": "Các xương và khớp của chi dưới (Giải phẫu Y Hà Nội, testyhoc.vn)",
+   "publisher": "testyhoc",
+   "url": "https://testyhoc.vn/cac-xuong-va-khop-cua-chi-duoi-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-spinoglenoid-notch",
+   "title": "Spinoglenoid notch (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/spinoglenoid-notch",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-NC-SA 3.0"
+  },
+  {
+   "id": "wp-inferior-transverse-ligament-of-scapula",
+   "title": "Inferior transverse ligament of scapula (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_transverse_ligament_of_scapula",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-patellar-tendon",
+   "title": "Patellar tendon (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Patellar_tendon",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-radiate-sternochondral",
+   "title": "Radiate sternochondral ligaments (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/radiate-sternochondral-ligaments/23210",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-superior-costotransverse",
+   "title": "Superior costotransverse ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/superior-costotransverse-ligament/24165",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-lateral-costotransverse",
+   "title": "Lateral costotransverse ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lateral-costotransverse-ligament/17229",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-lumbocostal",
+   "title": "Lumbocostal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lumbocostal-ligament-right/21050",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "gray-sternocostal",
+   "title": "Sternocostal articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/sternocostal_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "gray-costovertebral",
+   "title": "Costovertebral articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/costovertebral_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "wp-radiate-sternocostal-ligaments",
+   "title": "Radiate sternocostal ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radiate_sternocostal_ligaments",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-costoxiphoid-ligaments",
+   "title": "Costoxiphoid ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Costoxiphoid_ligaments",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-superior-costotransverse-ligament",
+   "title": "Superior costotransverse ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_costotransverse_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-lateral-costotransverse-ligament",
+   "title": "Lateral costotransverse ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_costotransverse_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-lumbocostal-ligament",
+   "title": "Lumbocostal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lumbocostal_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
   }
  ]
 }

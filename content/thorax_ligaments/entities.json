@@ -4,6 +4,33 @@
  "about": "Ligaments thorax does not name (tools/ligaments/build_region.py).",
  "entities": [
   {
+   "id": "lig.radiate_sternocostal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng tia ức – sườn",
+    "en": "radiate sternocostal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.sternal_membrane",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng ức",
+    "en": "sternal membrane"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.costoxiphoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sườn – mũi ức",
+    "en": "costoxiphoid ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
    "id": "lig.radiate_head_of_rib",
    "layer": "ligament",
    "names": {
@@ -18,6 +45,33 @@
    "names": {
     "vi": "dây chằng sườn – mỏm ngang",
     "en": "costotransverse ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.superior_costotransverse",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sườn – mỏm ngang trên",
+    "en": "superior costotransverse ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.lateral_costotransverse",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sườn – mỏm ngang ngoài",
+    "en": "lateral costotransverse ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.lumbocostal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng thắt lưng – sườn",
+    "en": "lumbocostal ligament"
    },
    "vi_status": "draft"
   },
