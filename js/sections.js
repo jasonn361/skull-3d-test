@@ -242,7 +242,16 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
 // its own is only its ghost (ghost_model: the neighbours of the whole, so nothing is drawn twice). Its
 // features, cases, view and review come from its own registry entry, as any region's.
 function joinedSection( region, regions ) {
-  const members = region.members.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
+  // (2026-12-19) a member layer whose muscles move the bones of another region brings those bones (registry
+  // "bones_with", as js/mix.js does for a picker choice): the arm's shoulder-girdle muscles turn the clavicle on the
+  // manubrium, so without the ribcage the whole arm moved as one block
+  const ids = [ ...region.members ];
+  const hasBones = ids.some( ( id ) => ( regions.find( ( r ) => r.id === id ) || {} ).status === 'ready' );
+  for ( const id of hasBones ? [ ...ids ] : [] ) for ( const w of ( regions.find( ( r ) => r.id === id ) || {} ).bones_with || [] ) {
+    const b = regions.find( ( r ) => r.id === w );
+    if ( b && b.status === 'ready' && ! b.members && ! ids.includes( w ) ) ids.push( w );
+  }
+  const members = ids.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
     .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
   const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
   const options = { members };

@@ -44,6 +44,11 @@ PRIMARY = {
     'external_oblique': (r'_rotation_', 'xoay thân sang bên đối diện', 'rotates the trunk to the other side'),
 }
 
+# a share of the played turn, where the whole of it drives one bone into another (tools/motions/clip_check.py):
+# the clavicle pulled down by the subclavius carries the scapula, whose lower angle (rigid here; it glides in life)
+# ran 4.6 mm into the 7th rib at the full 8 degrees; half of it stays clear
+SCALE = {'subclavius': 0.5}
+
 
 def run():
     for L in LAYERS:
@@ -64,6 +69,9 @@ def run():
             else: helps.pop(pid, None)
             labels[pid] = {'vi': vi, 'en': en}
         if helps: d['helps'] = helps
+        for pid in mus:
+            base = re.sub(r'_[rl]$', '', pid[len('muscle.'):])
+            if base in SCALE: d.setdefault('scale', {})[pid] = SCALE[base]
         json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(L, 'helpers', len(helps))
 

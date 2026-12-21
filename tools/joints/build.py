@@ -433,10 +433,14 @@ def upper_limb():
     ac = contact('clavicle_r', 'scapula_r')[0]
     gh, _ = sphere_fit(mark_points('humerus.head', 'humerus_r'))
     joint('sternoclavicular_r', 'joint.sternoclavicular', 'saddle', ['manubrium', 'clavicle_r'], ['clavicle_r'], sc, Z, ac - sc, band=0.02)
+    # (2026-12-19) elevation/depression and protraction/retraction turn about the costoclavicular ligament (the
+    # clavicle's costal tuberosity), not the joint's surfaces: turned about the joint, the clavicle's sternal end ran
+    # into the manubrium (tools/motions/clip_check.py)
+    cc = mark_points('clavicle.costal_tuberosity', 'clavicle_r').mean(0)
     pair('sternoclavicular_r', 'elevation', 'depression', Z, UP, 30, 8, 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle',
-         'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front')
+         'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front', pivot=cc)
     pair('sternoclavicular_r', 'protraction', 'retraction', Y, FRONT, 20, 20, 'đưa vai ra trước', 'protraction of the shoulder girdle',
-         'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front')
+         'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front', pivot=cc)
     # the clavicle turns about its own length as the arm is raised: its front edge goes up
     move('sternoclavicular_r', 'posterior_rotation', 'long', UP, 0, 30, 'xoay xương đòn ra sau quanh trục dọc', 'backward rotation of the clavicle about its length',
          'sc_rotation', test=mid(['clavicle_r']) + FRONT * 0.02, view='front')

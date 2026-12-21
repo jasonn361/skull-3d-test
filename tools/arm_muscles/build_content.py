@@ -282,7 +282,10 @@ reg = json.loads(mm.group(1))
 member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['muscle'], 'pack': f'content/{MID}/pack.json',
           'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
           'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True,
-          'layer_of': [BONES], 'motions': f'content/{MID}/motions.json'}
+          'layer_of': [BONES], 'motions': f'content/{MID}/motions.json',
+          # (2026-12-19) the shoulder-girdle muscles turn the clavicle on the manubrium: the ribcage comes along
+          # (js/mix.js, js/sections.js), or the whole arm moved as one block
+          'bones_with': ['thorax']}
 if os.path.exists(os.path.join(ROOT, f'models/{MID}/baked_lines.json')): member['baked_lines'] = True  # (tools/baked_lines/bake.py)
 armr = next(r for r in reg['regions'] if r['id'] == BONES)
 view = {'id': VIEW, 'status': 'ready', 'label': vtree['label'], 'vi_draft': False, 'group': 'limbs',

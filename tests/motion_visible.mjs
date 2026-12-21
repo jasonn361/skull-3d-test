@@ -1,6 +1,6 @@
 // Motion check (2026-12-18, the person: "not all muscles have animations", "some animations just show the muscles
 // moving but not the body moving"): in a section with muscles, every muscle has a Play row, every muscle whose
-// action turns a joint moves bones in that view (from the start of its action to its end), and no bone spins (2026-12-19).
+// action turns a joint moves bones in that view (from the start of its action to its end), no bone spins, and no Play moves the whole model: each joint turned keeps one of its own bones shown and still (2026-12-19).
 // usage: node tests/motion_visible.mjs URL_WITH_?section=ID [muscle ids...]   (NODE_PATH = where playwright is)
 // Last line: "MOTION VISIBLE: PASS|FAIL". Run it with tests/motion_attach.mjs for every muscle section before a merge:
 //   leg_muscles_view, arm_muscles_view, mix-skull--bone-muscle, mix-vertebral_column--bone-muscle (+ the trunk's)
@@ -34,7 +34,25 @@ for (const id of ids) {
         prev.set(b, g); }
     }
     await set(0);
-    return { id, row: true, moved: moved.length, spin, why: !!document.getElementById('motion-why') };
+    // (2026-12-19, the person: "the thorax muscles move the entire model") the bone a joint turns on must be in the
+    // view and stay put: a Play that moves nearly every bone shown moves the model, not a body part
+    // every joint it turns: one of the joint's own bones that the turn does not carry is shown and stays still
+    const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {};
+    const files = await Promise.all([].concat(reg.motions || []).map((u) => fetch(u).then((x) => x.json())));
+    const J = await fetch('content/joints.json').then((x) => x.json());
+    // (a chain of joints, the spine's segments: the bone the whole chain rests on, the sacrum, is enough)
+    let whole = null, base = [], rests = false;
+    for (const d of files) for (const mid of d.muscles?.[id] || []) {
+      const m = d.motions?.[mid]; if (!m || m.kind === 'contract' || !m.joint) continue;
+      const own = J.joints?.[m.joint]?.bones; if (!own) continue;
+      const carried = m.moving || d.joints?.[m.joint]?.moving || J.joints[m.joint].moving || [];
+      const fixed = own.filter((b) => !carried.includes(b));
+      base.push(...fixed);
+      if (fixed.some((b) => a.has(b) && !moved.includes(b))) rests = true;
+    }
+    if (base.length && !rests) whole = 'its joints turn on ' + [...new Set(base)].slice(0, 4).join('/') + ', none of which is shown and still';
+    if (moved.length && moved.length === a.size) whole = whole || 'every bone shown moves';
+    return { id, row: true, moved: moved.length, whole, spin, why: !!document.getElementById('motion-why') };
   }, id);
   const st = await p.evaluate((id) => { const d = window.skullApp.viewer; return null; }, id);
   r.joint = await p.evaluate(async (id) => {
@@ -53,6 +71,7 @@ for (const id of ids) {
   if (static_) continue;
   if (!r.row) why = 'no Play row';
   else if (r.joint && !r.moved) why = 'its action turns a joint but no bone moves in this view';
+  else if (r.whole) why = 'moves the whole model: ' + r.whole;
   else if (r.spin) why = 'a bone spins: ' + r.spin;
   if (why) { bad++; console.log('FAIL', id, why); }
   else console.log('ok  ', id, r.joint ? r.moved + ' bones move' : 'shortens in place', r.why ? '' : '(no "why it matters")');
