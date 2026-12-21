@@ -3,23 +3,26 @@ vertebrae and the intercostal membranes. Both sides are real parts (_r, _l).
 
 Names: VTT lecture (màng gian sườn ngoài, màng gian sườn trong); the ribcage's own checked name (dây chằng trong khớp
 đầu sườn); the rest built from the app's checked joint names (khớp đầu sườn, khớp sườn – mỏm ngang) and marked draft.
-Grouping: by joint (Kenhub "Costovertebral joints", TeachMeAnatomy "The thoracic spine"); the membranes belong to the
-intercostal spaces (Kenhub "Intercostal spaces"), not to a joint.
+Grouping: by joint (Kenhub "Costovertebral joints", "Sternocostal joints", TeachMeAnatomy "The thoracic spine"); the
+membranes belong to the intercostal spaces (Kenhub "Intercostal spaces"), not to a joint. (2026-12-19) The sternocostal
+ligaments, the superior and lateral costotransverse and the lumbocostal ligament are built by tools/ligaments/thorax.py
+(Z-Anatomy has none of them); thorax models build from its output blend.
 """
 from common import S, wp
 
 MID, BONES_REGION = 'thorax_ligaments', 'thorax'
 MORE_BONE_REGIONS = ['vertebral_column']
 TITLE = ('Dây chằng lồng ngực', 'Ligaments of the thorax')
-TIPS_SEARCHED = ['tma-thoracic-spine', 'kh-costovertebral-joints', 'kh-intercostal-spaces', 'tma-ribs']
+TIPS_SEARCHED = ['tma-thoracic-spine', 'kh-costovertebral-joints', 'kh-intercostal-spaces', 'tma-ribs', 'kh-sternocostal-joints']
 
 RIBS = [f'rib_{i}' for i in range(1, 13)]
 TV = [f'vertebra_t{i}' for i in range(1, 13)]
 VTT = 'vtt-bai-giang-giai-phau-2026'
 
 TREE = {'thoracic_cage': [
+    ('joint.sternocostal', None, None, ['radiate_sternocostal', 'sternal_membrane', 'costoxiphoid']),
     ('joint.costovertebral', None, None, ['radiate_head_of_rib', 'intra_articular_costal']),
-    ('joint.costotransverse', None, None, ['costotransverse']),
+    ('joint.costotransverse', None, None, ['costotransverse', 'superior_costotransverse', 'lateral_costotransverse', 'lumbocostal']),
     (None, None, None, ['external_intercostal_membrane', 'internal_intercostal_membrane']),
 ]}
 
@@ -65,6 +68,57 @@ L = {
            ['kh-intercostal-spaces', 'dartmouth-bha-ch20'], ['rib_6.angle']),
         F=('It continues the internal intercostal muscle behind the angles of the ribs, closing the inner layer of the intercostal space.',
            'Màng tiếp nối cơ gian sườn trong ở phía sau góc sườn, đóng kín lớp trong của khoang gian sườn.', ['dartmouth-bha-ch20', 'kh-intercostal-spaces'])),
+    # ---- (2026-12-19) built by tools/ligaments/thorax.py; names built from the app's checked joint names, draft
+    'radiate_sternocostal': dict(
+        vi='dây chằng tia ức – sườn', en='radiate sternocostal ligaments', la='ligg. sternocostalia radiata', draft=True,
+        bones=[f'cartilage.costal_{i}' for i in range(2, 8)] + ['manubrium', 'sternum_body'],
+        A=('Thin fans run from the front and back of the sternal ends of the costal cartilages of ribs 2 to 7 onto the front and back of the sternum.',
+           'Các dải mỏng hình quạt đi từ mặt trước và mặt sau đầu ức của sụn sườn II đến VII tỏa lên mặt trước và mặt sau xương ức.',
+           ['kh-sternocostal-joints', 'wp-radiate-sternocostal-ligaments', 'els-radiate-sternochondral'],
+           ['cartilage.costal_4', 'sternum_body.costal_notches', 'manubrium.costal_notches']),
+        F=('They hold the costal cartilages to the sternum, strengthening the sternocostal joints in front and behind.',
+           'Chúng giữ các sụn sườn vào xương ức, tăng cường các khớp ức – sườn ở phía trước và phía sau.',
+           ['els-radiate-sternochondral', 'kh-sternocostal-joints', 'uams-thorax-joints'])),
+    'sternal_membrane': dict(
+        vi='màng ức', en='sternal membrane', la='membrana sterni', draft=True,
+        bones=['manubrium', 'sternum_body'],
+        A=('A fibrous layer over the front of the sternum, woven from the fibres of the radiate sternocostal ligaments of both sides.',
+           'Một lớp sợi phủ mặt trước xương ức, đan từ các thớ của dây chằng tia ức – sườn hai bên.',
+           ['kh-sternocostal-joints', 'gray-sternocostal', 'els-radiate-sternochondral'], ['manubrium', 'sternum_body']),
+        F=('It covers the front of the sternum and is thickest over its lower part.',
+           'Màng phủ mặt trước xương ức và dày nhất ở phần dưới.', ['kh-sternocostal-joints', 'gray-sternocostal'])),
+    'costoxiphoid': dict(
+        vi='dây chằng sườn – mũi ức', en='costoxiphoid ligaments', la='ligg. costoxiphoidea', draft=True,
+        bones=['cartilage.costal_7', 'xiphoid_process'],
+        A=('They join the front and back of the seventh costal cartilage to the front and back of the xiphoid process.',
+           'Chúng nối mặt trước và mặt sau sụn sườn VII với mặt trước và mặt sau mũi ức.',
+           ['wp-costoxiphoid-ligaments', 'gray-sternocostal', 'kh-sternocostal-joints'], ['cartilage.costal_7', 'xiphoid_process']),
+        F=('They are not found in every body and vary in size; those at the back are less distinct.',
+           'Không phải ai cũng có và kích thước thay đổi; các dây chằng ở phía sau kém rõ hơn.', ['wp-costoxiphoid-ligaments', 'gray-sternocostal'])),
+    'superior_costotransverse': dict(
+        vi='dây chằng sườn – mỏm ngang trên', en='superior costotransverse ligament', la='lig. costotransversarium superius', draft=True,
+        bones=RIBS[1:] + TV[:11],
+        A=('It runs from the crest on the upper border of the neck of the rib up to the lower border of the transverse process of the vertebra above; the first rib has none.',
+           'Dây chằng đi từ mào ở bờ trên cổ xương sườn lên bờ dưới mỏm ngang của đốt sống ở trên; xương sườn I không có.',
+           ['wp-superior-costotransverse-ligament', 'kh-costovertebral-joints', 'els-superior-costotransverse'], ['rib_6.neck', 'vertebra_t8.transverse_process']),
+        F=('It strengthens the costotransverse joint.', 'Dây chằng tăng cường khớp sườn – mỏm ngang.',
+           ['els-superior-costotransverse', 'kh-costovertebral-joints'])),
+    'lateral_costotransverse': dict(
+        vi='dây chằng sườn – mỏm ngang ngoài', en='lateral costotransverse ligament', la='lig. costotransversarium laterale', draft=True,
+        bones=RIBS[:10] + TV[:10],
+        A=('A short, thick band from the tip of the transverse process to the rough, non-articular part of the tubercle of its own rib.',
+           'Một dải ngắn, dày đi từ đỉnh mỏm ngang tới phần sần không tiếp khớp của củ sườn cùng số.',
+           ['wp-lateral-costotransverse-ligament', 'kh-costovertebral-joints', 'els-lateral-costotransverse'], ['vertebra_t8.transverse_process', 'rib_6.tubercle']),
+        F=('It strengthens the costotransverse joint from behind.', 'Dây chằng tăng cường khớp sườn – mỏm ngang ở phía sau.',
+           ['wp-lateral-costotransverse-ligament', 'els-lateral-costotransverse'])),
+    'lumbocostal': dict(
+        vi='dây chằng thắt lưng – sườn', en='lumbocostal ligament', la='lig. lumbocostale', draft=True,
+        bones=['rib_12', 'vertebra_l1'],
+        A=('It joins the twelfth rib, near its neck, to the transverse process of the first lumbar vertebra.',
+           'Dây chằng nối xương sườn XII, gần cổ sườn, với mỏm ngang đốt sống thắt lưng I.',
+           ['wp-lumbocostal-ligament', 'els-lumbocostal', 'gray-costovertebral'], ['rib_12.body', 'vertebra_l1']),
+        F=('A strong fibrous band that ties the twelfth rib to the lumbar spine.', 'Một dải sợi chắc buộc xương sườn XII vào cột sống thắt lưng.',
+           ['els-lumbocostal', 'gray-costovertebral'])),
 }
 
 SOURCES = [
@@ -74,6 +128,20 @@ SOURCES = [
       'https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/radiate-ligament-of-head-of-rib/24714'),
     S('els-intra-articular-head-of-rib', 'Intra-articular ligament of head of rib (Elsevier Complete Anatomy)', 'elsevier',
       'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/interarticular-ligament-of-head-of-rib-left/19171'),
+    S('kh-sternocostal-joints', 'Sternocostal joints (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/sternocostal-joints'),
+    S('els-radiate-sternochondral', 'Radiate sternochondral ligaments (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/radiate-sternochondral-ligaments/23210'),
+    S('els-superior-costotransverse', 'Superior costotransverse ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/superior-costotransverse-ligament/24165'),
+    S('els-lateral-costotransverse', 'Lateral costotransverse ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lateral-costotransverse-ligament/17229'),
+    S('els-lumbocostal', 'Lumbocostal ligament (Elsevier Complete Anatomy)', 'elsevier',
+      'https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lumbocostal-ligament-right/21050'),
+    S('uams-thorax-joints', 'Joints and ligaments of the thorax (UAMS Human Structure anatomy tables)', 'uams',
+      'https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/joint-tables/joints-and-ligaments-of-the-thorax'),
+    S('gray-sternocostal', "Sternocostal articulations (Gray's Anatomy, 1918, theodora.com)", 'gray', 'https://www.theodora.com/anatomy/sternocostal_articulations.html', licence='public domain'),
+    S('gray-costovertebral', "Costovertebral articulations (Gray's Anatomy, 1918, theodora.com)", 'gray', 'https://www.theodora.com/anatomy/costovertebral_articulations.html', licence='public domain'),
     S('dartmouth-bha-ch20', 'Human anatomy, chapter 20: The thoracic wall and mediastinum (Dartmouth)', 'dartmouth',
       'https://humananatomy.host.dartmouth.edu/BHA/public_html/part_4/chapter_20.html'),
-] + wp('Radiate ligament of head of rib', 'Costotransverse ligament', 'External intercostal membrane')
+] + wp('Radiate ligament of head of rib', 'Costotransverse ligament', 'External intercostal membrane', 'Radiate sternocostal ligaments', 'Costoxiphoid ligaments',
+        'Superior costotransverse ligament', 'Lateral costotransverse ligament', 'Lumbocostal ligament')

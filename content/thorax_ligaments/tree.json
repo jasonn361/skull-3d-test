@@ -22,16 +22,30 @@
      "children": [
       {
        "kind": "group",
+       "id": "lgg_sternocostal",
+       "label": {
+        "vi": "Khớp ức – sườn",
+        "en": "Sternocostal joints"
+       },
+       "card": "lgg.sternocostal",
+       "children": [
+        "lig.radiate_sternocostal",
+        "lig.sternal_membrane",
+        "lig.costoxiphoid"
+       ]
+      },
+      {
+       "kind": "group",
        "id": "lgg_costovertebral",
        "label": {
         "vi": "Khớp đầu sườn",
         "en": "Joint of the head of the rib (costovertebral joint)"
        },
+       "card": "lgg.costovertebral",
        "children": [
         "lig.radiate_head_of_rib",
         "lig.intra_articular_costal"
-       ],
-       "card": "lgg.costovertebral"
+       ]
       },
       {
        "kind": "group",
@@ -40,10 +54,13 @@
         "vi": "Khớp sườn – mỏm ngang",
         "en": "Costotransverse joint"
        },
+       "card": "lgg.costotransverse",
        "children": [
-        "lig.costotransverse"
-       ],
-       "card": "lgg.costotransverse"
+        "lig.costotransverse",
+        "lig.superior_costotransverse",
+        "lig.lateral_costotransverse",
+        "lig.lumbocostal"
+       ]
       },
       "lig.external_intercostal_membrane",
       "lig.internal_intercostal_membrane"

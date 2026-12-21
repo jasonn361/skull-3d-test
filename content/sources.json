@@ -12407,6 +12407,573 @@
    "licence": "read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "kh-foot-joints",
+   "title": "Joints and ligaments of the foot (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/joints-and-ligaments-of-the-foot",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-subtalar-joint",
+   "title": "Subtalar joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/subtalar-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-subtalar-joint",
+   "title": "The Subtalar Joint (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/joints/subtalar/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-talocalcaneal",
+   "title": "Lateral talocalcaneal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_talocalcaneal_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-talocalcaneal",
+   "title": "Medial talocalcaneal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_talocalcaneal_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-talocalcaneal",
+   "title": "Posterior talocalcaneal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_talocalcaneal_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-talonavicular",
+   "title": "Dorsal talonavicular ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Talonavicular_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-talocalcaneonavicular",
+   "title": "Talocalcaneonavicular joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Talocalcaneonavicular_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-spring-ligament",
+   "title": "Plantar calcaneonavicular ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_calcaneonavicular_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-bifurcate",
+   "title": "Bifurcated ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bifurcate_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-calcaneocuboid-joint",
+   "title": "Calcaneocuboid joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Calcaneocuboid_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-calcaneocuboid",
+   "title": "Dorsal calcaneocuboid ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_calcaneocuboid_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-short-plantar",
+   "title": "Plantar calcaneocuboid ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_calcaneocuboid_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-long-plantar",
+   "title": "Long plantar ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Long_plantar_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cuboideonavicular-joint",
+   "title": "Cuboideonavicular joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cuboideonavicular_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cuneonavicular-joint",
+   "title": "Cuneonavicular joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cuneonavicular_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-intercuneiform-joints",
+   "title": "Intercuneiform joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intercuneiform_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tarsometatarsal-joints",
+   "title": "Tarsometatarsal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tarsometatarsal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-tarsometatarsal",
+   "title": "Plantar tarsometatarsal ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_tarsometatarsal_ligaments",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lisfranc-ligament",
+   "title": "Lisfranc ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lisfranc_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-intermetatarsal-joints",
+   "title": "Intermetatarsal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intermetatarsal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-metatarsal",
+   "title": "Plantar metatarsal ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_metatarsal_ligaments",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-transverse-metatarsal",
+   "title": "Transverse metatarsal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_transverse_metatarsal_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-mtp-joints",
+   "title": "Metatarsophalangeal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Metatarsophalangeal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-mtp-collateral",
+   "title": "Collateral ligaments of metatarsophalangeal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Collateral_ligaments_of_metatarsophalangeal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-plate",
+   "title": "Plantar plate (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_plate",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-ip-joints-foot",
+   "title": "Interphalangeal joints of the foot (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interphalangeal_joints_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-spring-ligament",
+   "title": "Plantar calcaneonavicular ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/plantar-calcaneonavicular-ligament/18781",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-long-plantar",
+   "title": "Long plantar ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/long-plantar-ligament/20688",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-short-plantar",
+   "title": "Plantar calcaneocuboid ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/plantar-calcaneocuboid-ligament/16938",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-dorsal-calcaneocuboid",
+   "title": "Dorsal calcaneocuboid ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/dorsal-calcaneocuboid-ligament/20327",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-tarsometatarsal",
+   "title": "Plantar tarsometatarsal ligaments (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/plantar-tarsometatarsal-ligaments/17671",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-metatarsal",
+   "title": "Plantar metatarsal ligaments (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/plantar-metatarsal-ligaments/16461",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-transverse-metatarsal",
+   "title": "Deep transverse metatarsal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/deep-transverse-metatarsal-ligament/22111",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-mtp-collateral",
+   "title": "Collateral metatarsophalangeal ligaments (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/collateral-metatarsophalangeal-ligaments/21806",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-mtp",
+   "title": "Plantar metatarsophalangeal ligaments (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/plantar-metatarsophalangeal-ligaments/22637",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-mtp-capsules",
+   "title": "Articular capsules of metatarsophalangeal joints (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/articular-capsules-of-metatarsophalangeal-joints/24744",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-ip-foot",
+   "title": "Plantar interphalangeal ligaments of the foot (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/plantar-interphalangeal-ligaments-proximal-left/17030",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-ip-joints-foot",
+   "title": "Interphalangeal joints of foot (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-left/interphalangeal-joints-of-foot-left/17472",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-meniscofemoral",
+   "title": "Posterior meniscofemoral ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_meniscofemoral_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-meniscofemoral",
+   "title": "Anterior meniscofemoral ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_meniscofemoral_ligament",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-meniscofemoral",
+   "title": "Posterior meniscofemoral ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/posterior-meniscofemoral-ligament/23493",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-meniscofemoral",
+   "title": "Anterior meniscofemoral ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb-right/anterior-meniscofemoral-ligament-right/23752",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-patellar-retinaculum",
+   "title": "Medial patellar retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/medial-patellar-retinaculum/23988",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-patellar-retinaculum",
+   "title": "Lateral patellar retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-lower-limb/lateral-patellar-retinaculum/16985",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-medial-patellar-retinaculum",
+   "title": "Medial patellar retinaculum (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/medial-patellar-retinaculum",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-lateral-patellar-retinaculum",
+   "title": "Lateral patellar retinaculum (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/lateral-patellar-retinaculum",
+   "licence": "CC BY-NC-SA 3.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "aoj-patellar-retinacula",
+   "title": "The synergistic effect of medial and lateral patellar retinaculum on the stability of patella in full extension (Annals of Joint)",
+   "publisher": "amegroups",
+   "url": "https://aoj.amegroups.org/article/view/3999",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "yhn-lower-limb-joints",
+   "title": "Các xương và khớp của chi dưới (Giải phẫu Y Hà Nội, testyhoc.vn)",
+   "publisher": "testyhoc",
+   "url": "https://testyhoc.vn/cac-xuong-va-khop-cua-chi-duoi-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-spinoglenoid-notch",
+   "title": "Spinoglenoid notch (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/spinoglenoid-notch",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-NC-SA 3.0"
+  },
+  {
+   "id": "wp-inferior-transverse-ligament-of-scapula",
+   "title": "Inferior transverse ligament of scapula (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_transverse_ligament_of_scapula",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-patellar-tendon",
+   "title": "Patellar tendon (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Patellar_tendon",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-radiate-sternochondral",
+   "title": "Radiate sternochondral ligaments (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/radiate-sternochondral-ligaments/23210",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-superior-costotransverse",
+   "title": "Superior costotransverse ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/superior-costotransverse-ligament/24165",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-lateral-costotransverse",
+   "title": "Lateral costotransverse ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lateral-costotransverse-ligament/17229",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-lumbocostal",
+   "title": "Lumbocostal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-thorax/lumbocostal-ligament-right/21050",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "gray-sternocostal",
+   "title": "Sternocostal articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/sternocostal_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "gray-costovertebral",
+   "title": "Costovertebral articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/costovertebral_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "wp-radiate-sternocostal-ligaments",
+   "title": "Radiate sternocostal ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radiate_sternocostal_ligaments",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-costoxiphoid-ligaments",
+   "title": "Costoxiphoid ligaments (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Costoxiphoid_ligaments",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-superior-costotransverse-ligament",
+   "title": "Superior costotransverse ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_costotransverse_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-lateral-costotransverse-ligament",
+   "title": "Lateral costotransverse ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_costotransverse_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-lumbocostal-ligament",
+   "title": "Lumbocostal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lumbocostal_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
   }
  ]
 }

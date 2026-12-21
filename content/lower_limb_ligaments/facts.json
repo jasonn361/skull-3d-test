@@ -947,6 +947,277 @@
    "neighbours": []
   },
   {
+   "id": "f.l.patellar.o",
+   "about": "lig.patellar",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng bánh chè",
+    "en": "patellar ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: đỉnh xương bánh chè tới lồi củ chày.",
+    "en": "Attachments: the apex of the patella to the tibial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-patellar-tendon"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "yhn-lower-limb-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.patellar.a",
+   "about": "lig.patellar",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng bánh chè",
+    "en": "patellar ligament"
+   },
+   "text": {
+    "vi": "Chức năng: phần tiếp nối phía dưới của gân cơ tứ đầu đùi, từ xương bánh chè tới xương chày.",
+    "en": "Function: the lower continuation of the quadriceps femoris tendon, from the patella to the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-patellar-tendon"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_meniscofemoral.o",
+   "about": "lig.anterior_meniscofemoral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chêm đùi trước",
+    "en": "anterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "en": "Attachments: the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-meniscofemoral"
+    },
+    {
+     "ref": "els-anterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "yhn-lower-limb-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_meniscofemoral.a",
+   "about": "lig.anterior_meniscofemoral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chêm đùi trước",
+    "en": "anterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có.",
+    "en": "Function: helps hold the lateral meniscus in place; not present in every knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-meniscofemoral"
+    },
+    {
+     "ref": "els-anterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_meniscofemoral.o",
+   "about": "lig.posterior_meniscofemoral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chêm đùi sau",
+    "en": "posterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "en": "Attachments: the posterior horn of the lateral meniscus, up and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-meniscofemoral"
+    },
+    {
+     "ref": "els-posterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    },
+    {
+     "ref": "yhn-lower-limb-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_meniscofemoral.a",
+   "about": "lig.posterior_meniscofemoral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chêm đùi sau",
+    "en": "posterior meniscofemoral ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giúp giữ sụn chêm ngoài tại chỗ; không phải gối nào cũng có.",
+    "en": "Function: helps hold the lateral meniscus in place; not present in every knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-meniscofemoral"
+    },
+    {
+     "ref": "els-posterior-meniscofemoral"
+    },
+    {
+     "ref": "kh-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_patellar_retinaculum.o",
+   "about": "lig.medial_patellar_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc hãm bánh chè trong",
+    "en": "medial patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: từ gân cơ rộng trong tới bờ trong xương bánh chè và dây chằng bánh chè, rồi ra sau tới lồi cầu trong xương chày.",
+    "en": "Attachments: from the tendon of vastus medialis to the medial border of the patella and the patellar ligament, and back to the medial condyle of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-medial-patellar-retinaculum"
+    },
+    {
+     "ref": "els-medial-patellar-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_patellar_retinaculum.a",
+   "about": "lig.medial_patellar_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc hãm bánh chè trong",
+    "en": "medial patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống trượt xương bánh chè ra ngoài.",
+    "en": "Function: holds the patella in place and resists its sliding laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-medial-patellar-retinaculum"
+    },
+    {
+     "ref": "els-medial-patellar-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_patellar_retinaculum.o",
+   "about": "lig.lateral_patellar_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc hãm bánh chè ngoài",
+    "en": "lateral patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: từ cơ rộng ngoài và dải chậu chày tới bờ ngoài xương bánh chè và dây chằng bánh chè, rồi ra sau tới lồi cầu ngoài xương chày.",
+    "en": "Attachments: from the vastus lateralis and the iliotibial tract to the lateral border of the patella and the patellar ligament, and back to the lateral condyle of the tibia."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-lateral-patellar-retinaculum"
+    },
+    {
+     "ref": "els-lateral-patellar-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_patellar_retinaculum.a",
+   "about": "lig.lateral_patellar_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc hãm bánh chè ngoài",
+    "en": "lateral patellar retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: giữ xương bánh chè tại chỗ, chống xương bánh chè lệch hoặc nghiêng vào trong.",
+    "en": "Function: holds the patella in place and resists its shifting or tilting medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-lateral-patellar-retinaculum"
+    },
+    {
+     "ref": "aoj-patellar-retinacula"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.superior_tibiofibular_capsule.o",
    "about": "lig.superior_tibiofibular_capsule",
    "kind": "attachment",
@@ -1513,6 +1784,1612 @@
     },
     {
      "ref": "wp-interosseous-talocalcaneal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_talocalcaneal.o",
+   "about": "lig.lateral_talocalcaneal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sên gót ngoài",
+    "en": "lateral talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt ngoài xương sên (mỏm ngoài) tới mặt ngoài xương gót.",
+    "en": "Attachments: the lateral surface of the talus (its lateral process) to the lateral surface of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lateral-talocalcaneal"
+    },
+    {
+     "ref": "kh-subtalar-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_talocalcaneal.a",
+   "about": "lig.lateral_talocalcaneal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sên gót ngoài",
+    "en": "lateral talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường bao khớp dưới sên.",
+    "en": "Function: strengthens the capsule of the subtalar joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-subtalar-joint"
+    },
+    {
+     "ref": "kh-subtalar-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_talocalcaneal.o",
+   "about": "lig.medial_talocalcaneal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sên gót trong",
+    "en": "medial talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: củ trong xương sên tới mỏm đỡ sên của xương gót.",
+    "en": "Attachments: the medial tubercle of the talus to the sustentaculum tali of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-medial-talocalcaneal"
+    },
+    {
+     "ref": "kh-subtalar-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.medial_talocalcaneal.a",
+   "about": "lig.medial_talocalcaneal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sên gót trong",
+    "en": "medial talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường bao khớp dưới sên.",
+    "en": "Function: strengthens the capsule of the subtalar joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-subtalar-joint"
+    },
+    {
+     "ref": "kh-subtalar-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_talocalcaneal.o",
+   "about": "lig.posterior_talocalcaneal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sên gót sau",
+    "en": "posterior talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: củ ngoài xương sên tới phần trên trong xương gót.",
+    "en": "Attachments: the lateral tubercle of the talus to the upper, medial part of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-talocalcaneal"
+    },
+    {
+     "ref": "kh-subtalar-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_talocalcaneal.a",
+   "about": "lig.posterior_talocalcaneal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sên gót sau",
+    "en": "posterior talocalcaneal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường bao khớp dưới sên.",
+    "en": "Function: strengthens the capsule of the subtalar joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-subtalar-joint"
+    },
+    {
+     "ref": "kh-subtalar-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.talonavicular.o",
+   "about": "lig.talonavicular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sên ghe",
+    "en": "talonavicular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: cổ xương sên tới mặt mu xương ghe.",
+    "en": "Attachments: the neck of the talus to the dorsal surface of the navicular."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-talonavicular"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.talonavicular.a",
+   "about": "lig.talonavicular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sên ghe",
+    "en": "talonavicular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường khớp sên – gót – ghe ở mặt mu.",
+    "en": "Function: strengthens the talocalcaneonavicular joint on its dorsal side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-talocalcaneonavicular"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_calcaneonavicular.o",
+   "about": "lig.plantar_calcaneonavicular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gót ghe gan chân",
+    "en": "plantar calcaneonavicular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: bờ trước mỏm đỡ sên của xương gót tới mặt gan chân xương ghe.",
+    "en": "Attachments: the front of the sustentaculum tali of the calcaneus to the plantar surface of the navicular."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-spring-ligament"
+    },
+    {
+     "ref": "wp-talocalcaneonavicular"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_calcaneonavicular.a",
+   "about": "lig.plantar_calcaneonavicular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gót ghe gan chân",
+    "en": "plantar calcaneonavicular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: đỡ chỏm xương sên như một phần ổ khớp và giúp giữ vòm dọc trong của bàn chân.",
+    "en": "Function: carries the head of the talus as part of its socket and helps keep up the medial longitudinal arch of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-talocalcaneonavicular"
+    },
+    {
+     "ref": "els-spring-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.bifurcate.o",
+   "about": "lig.bifurcate",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chẻ đôi",
+    "en": "bifurcate ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt trên phần trước xương gót, chia đôi hình chữ Y ở trước thành một phần tới xương hộp và một phần tới xương ghe.",
+    "en": "Attachments: the upper surface of the front of the calcaneus, splitting in front in a Y into a part to the cuboid and a part to the navicular."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-bifurcate"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.bifurcate.a",
+   "about": "lig.bifurcate",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chẻ đôi",
+    "en": "bifurcate ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường khớp sên – gót – ghe ở phía ngoài.",
+    "en": "Function: strengthens the talocalcaneonavicular joint on its lateral side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-talocalcaneonavicular"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_calcaneocuboid.o",
+   "about": "lig.dorsal_calcaneocuboid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gót hộp mu chân",
+    "en": "dorsal calcaneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương gót tới xương hộp, ở mặt mu của khớp gót – hộp.",
+    "en": "Attachments: the calcaneus to the cuboid, on the dorsal surface of the calcaneocuboid joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-dorsal-calcaneocuboid"
+    },
+    {
+     "ref": "els-dorsal-calcaneocuboid"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_calcaneocuboid.a",
+   "about": "lig.dorsal_calcaneocuboid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gót hộp mu chân",
+    "en": "dorsal calcaneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường bao khớp gót – hộp.",
+    "en": "Function: strengthens the capsule of the calcaneocuboid joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-calcaneocuboid-joint"
+    },
+    {
+     "ref": "els-dorsal-calcaneocuboid"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_calcaneocuboid.o",
+   "about": "lig.plantar_calcaneocuboid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gót hộp gan chân",
+    "en": "plantar calcaneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: củ trước ở mặt gan chân xương gót tới mặt gan chân xương hộp.",
+    "en": "Attachments: the anterior tubercle on the plantar surface of the calcaneus to the plantar surface of the cuboid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-short-plantar"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_calcaneocuboid.a",
+   "about": "lig.plantar_calcaneocuboid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gót hộp gan chân",
+    "en": "plantar calcaneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chức năng: nằm sâu dưới dây chằng gan chân dài, nối xương gót với xương hộp ở gan chân.",
+    "en": "Function: lies deep to the long plantar ligament and joins the calcaneus to the cuboid on the sole."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-short-plantar"
+    },
+    {
+     "ref": "els-short-plantar"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.long_plantar.o",
+   "about": "lig.long_plantar",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng dài ở gan chân",
+    "en": "long plantar ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: mặt gan chân xương gót tới lồi củ xương hộp, các thớ nông đi tiếp tới nền các xương đốt bàn chân.",
+    "en": "Attachments: the plantar surface of the calcaneus to the tuberosity of the cuboid, its superficial fibres going on to the bases of the metatarsals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-long-plantar"
+    },
+    {
+     "ref": "kh-foot-joints"
+    },
+    {
+     "ref": "els-long-plantar"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.long_plantar.a",
+   "about": "lig.long_plantar",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng dài ở gan chân",
+    "en": "long plantar ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng dài nhất của bàn chân; biến rãnh dưới xương hộp thành đường hầm cho gân cơ mác dài.",
+    "en": "Function: the longest ligament of the foot; it turns the groove under the cuboid into a tunnel for the fibularis longus tendon."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-long-plantar"
+    },
+    {
+     "ref": "els-long-plantar"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_cuboideonavicular.o",
+   "about": "lig.dorsal_cuboideonavicular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng hộp ghe mu chân",
+    "en": "dorsal cuboideonavicular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương ghe tới xương hộp, ở mặt mu.",
+    "en": "Attachments: the navicular to the cuboid, on their dorsal surfaces."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuboideonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_cuboideonavicular.a",
+   "about": "lig.dorsal_cuboideonavicular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng hộp ghe mu chân",
+    "en": "dorsal cuboideonavicular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp hộp – ghe.",
+    "en": "Function: holds the cuboideonavicular joint together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuboideonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_cuboideonavicular.o",
+   "about": "lig.plantar_cuboideonavicular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng hộp ghe gan chân",
+    "en": "plantar cuboideonavicular ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương ghe tới xương hộp, ở mặt gan chân.",
+    "en": "Attachments: the navicular to the cuboid, on their plantar surfaces."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuboideonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_cuboideonavicular.a",
+   "about": "lig.plantar_cuboideonavicular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng hộp ghe gan chân",
+    "en": "plantar cuboideonavicular ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp hộp – ghe.",
+    "en": "Function: holds the cuboideonavicular joint together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuboideonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_cuneonavicular.o",
+   "about": "lig.dorsal_cuneonavicular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng chêm ghe mu chân",
+    "en": "dorsal cuneonavicular ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương ghe tới từng xương chêm, ở mặt mu.",
+    "en": "Attachments: the navicular to each of the three cuneiforms, on the dorsal side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuneonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_cuneonavicular.a",
+   "about": "lig.dorsal_cuneonavicular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng chêm ghe mu chân",
+    "en": "dorsal cuneonavicular ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp chêm – ghe.",
+    "en": "Function: hold the cuneonavicular joint together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuneonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_cuneonavicular.o",
+   "about": "lig.plantar_cuneonavicular",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng chêm ghe gan chân",
+    "en": "plantar cuneonavicular ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương ghe tới các xương chêm, ở mặt gan chân, sắp xếp như các dây chằng mu chân.",
+    "en": "Attachments: the navicular to the cuneiforms, on the plantar side, arranged like the dorsal ones."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuneonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_cuneonavicular.a",
+   "about": "lig.plantar_cuneonavicular",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng chêm ghe gan chân",
+    "en": "plantar cuneonavicular ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp chêm – ghe.",
+    "en": "Function: hold the cuneonavicular joint together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-cuneonavicular-joint"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_intercuneiform.o",
+   "about": "lig.dorsal_intercuneiform",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng gian chêm mu chân",
+    "en": "dorsal intercuneiform ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: các dải ngang nối mặt mu các xương chêm kề nhau.",
+    "en": "Attachments: transverse bands between the dorsal surfaces of neighbouring cuneiforms."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_intercuneiform.a",
+   "about": "lig.dorsal_intercuneiform",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng gian chêm mu chân",
+    "en": "dorsal intercuneiform ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp gian chêm.",
+    "en": "Function: hold the intercuneiform joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_intercuneiform.o",
+   "about": "lig.plantar_intercuneiform",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng gian chêm gan chân",
+    "en": "plantar intercuneiform ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: các dải nối mặt gan chân các xương chêm kề nhau, sắp xếp như các dây chằng mu chân.",
+    "en": "Attachments: bands between the plantar surfaces of neighbouring cuneiforms, arranged like the dorsal ones."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_intercuneiform.a",
+   "about": "lig.plantar_intercuneiform",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng gian chêm gan chân",
+    "en": "plantar intercuneiform ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp gian chêm.",
+    "en": "Function: hold the intercuneiform joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_intercuneiform.o",
+   "about": "lig.interosseous_intercuneiform",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng gian chêm gian cốt",
+    "en": "intercuneiform interosseous ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: giữa các mặt không tiếp khớp đối diện nhau của các xương chêm.",
+    "en": "Attachments: between the facing, non-articular surfaces of the cuneiforms."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_intercuneiform.a",
+   "about": "lig.interosseous_intercuneiform",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng gian chêm gian cốt",
+    "en": "intercuneiform interosseous ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp gian chêm.",
+    "en": "Function: hold the intercuneiform joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_cuneocuboid.o",
+   "about": "lig.dorsal_cuneocuboid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chêm hộp mu chân",
+    "en": "dorsal cuneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương chêm ngoài tới xương hộp, ở mặt mu.",
+    "en": "Attachments: the lateral cuneiform to the cuboid, on the dorsal side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_cuneocuboid.a",
+   "about": "lig.dorsal_cuneocuboid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chêm hộp mu chân",
+    "en": "dorsal cuneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp chêm – hộp.",
+    "en": "Function: holds the cuneocuboid joint together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_cuneocuboid.o",
+   "about": "lig.plantar_cuneocuboid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chêm hộp gan chân",
+    "en": "plantar cuneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: xương chêm ngoài tới xương hộp, ở mặt gan chân.",
+    "en": "Attachments: the lateral cuneiform to the cuboid, on the plantar side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_cuneocuboid.a",
+   "about": "lig.plantar_cuneocuboid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chêm hộp gan chân",
+    "en": "plantar cuneocuboid ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp chêm – hộp.",
+    "en": "Function: holds the cuneocuboid joint together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_cuneocuboid.o",
+   "about": "lig.interosseous_cuneocuboid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chêm hộp gian cốt",
+    "en": "cuneocuboid interosseous ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: giữa các mặt không tiếp khớp đối diện của xương chêm ngoài và xương hộp.",
+    "en": "Attachments: between the facing, non-articular surfaces of the lateral cuneiform and the cuboid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_cuneocuboid.a",
+   "about": "lig.interosseous_cuneocuboid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chêm hộp gian cốt",
+    "en": "cuneocuboid interosseous ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững khớp chêm – hộp.",
+    "en": "Function: holds the cuneocuboid joint together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intercuneiform-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_tarsometatarsal.o",
+   "about": "lig.dorsal_tarsometatarsal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng cổ chân – đốt bàn chân mu chân",
+    "en": "dorsal tarsometatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: các dải dẹt chắc từ các xương chêm và xương hộp tới nền năm xương đốt bàn chân, ở mặt mu.",
+    "en": "Attachments: strong flat bands from the cuneiforms and the cuboid to the bases of the five metatarsals, on the dorsal side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-tarsometatarsal-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_tarsometatarsal.a",
+   "about": "lig.dorsal_tarsometatarsal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng cổ chân – đốt bàn chân mu chân",
+    "en": "dorsal tarsometatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp cổ chân – đốt bàn chân.",
+    "en": "Function: hold the tarsometatarsal joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-tarsometatarsal-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_tarsometatarsal.o",
+   "about": "lig.plantar_tarsometatarsal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng cổ chân – đốt bàn chân gan chân",
+    "en": "plantar tarsometatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: các dải dọc và chéo từ các xương cổ chân tới nền các xương đốt bàn chân, ở mặt gan chân.",
+    "en": "Attachments: longitudinal and oblique bands from the tarsal bones to the bases of the metatarsals, on the plantar side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-tarsometatarsal"
+    },
+    {
+     "ref": "els-plantar-tarsometatarsal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_tarsometatarsal.a",
+   "about": "lig.plantar_tarsometatarsal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng cổ chân – đốt bàn chân gan chân",
+    "en": "plantar tarsometatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp cổ chân – đốt bàn chân.",
+    "en": "Function: hold the tarsometatarsal joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-tarsometatarsal-joints"
+    },
+    {
+     "ref": "els-plantar-tarsometatarsal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_cuneometatarsal.o",
+   "about": "lig.interosseous_cuneometatarsal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng chêm – đốt bàn chân gian cốt",
+    "en": "cuneometatarsal interosseous ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: giữa các xương chêm và nền các xương đốt bàn chân; dải chắc nhất đi từ xương chêm trong tới nền xương đốt bàn chân II (dây chằng Lisfranc).",
+    "en": "Attachments: between the cuneiforms and the bases of the metatarsals; the strongest runs from the medial cuneiform to the base of metatarsal II (the Lisfranc ligament)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lisfranc-ligament"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_cuneometatarsal.a",
+   "about": "lig.interosseous_cuneometatarsal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng chêm – đốt bàn chân gian cốt",
+    "en": "cuneometatarsal interosseous ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp cổ chân – đốt bàn chân.",
+    "en": "Function: hold the tarsometatarsal joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-tarsometatarsal-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_metatarsal.o",
+   "about": "lig.dorsal_metatarsal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng đốt bàn chân mu chân",
+    "en": "dorsal metatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: giữa mặt mu nền các xương đốt bàn chân II-V.",
+    "en": "Attachments: between the dorsal surfaces of the bases of metatarsals II-V."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intermetatarsal-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_metatarsal.a",
+   "about": "lig.dorsal_metatarsal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng đốt bàn chân mu chân",
+    "en": "dorsal metatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp gian đốt bàn chân.",
+    "en": "Function: hold the intermetatarsal joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intermetatarsal-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_metatarsal.o",
+   "about": "lig.plantar_metatarsal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng đốt bàn chân gan chân",
+    "en": "plantar metatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: nối ngang mặt gan chân nền các xương đốt bàn chân II-V (không có ở xương thứ nhất).",
+    "en": "Attachments: across the plantar surfaces of the bases of metatarsals II-V (not the first)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-metatarsal"
+    },
+    {
+     "ref": "wp-intermetatarsal-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.plantar_metatarsal.a",
+   "about": "lig.plantar_metatarsal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng đốt bàn chân gan chân",
+    "en": "plantar metatarsal ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp gian đốt bàn chân.",
+    "en": "Function: hold the intermetatarsal joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-metatarsal"
+    },
+    {
+     "ref": "els-plantar-metatarsal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_metatarsal.o",
+   "about": "lig.interosseous_metatarsal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng đốt bàn chân gian cốt",
+    "en": "metatarsal interosseous ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: giữa nền bốn xương đốt bàn chân phía ngoài.",
+    "en": "Attachments: between the bases of the lateral four metatarsals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intermetatarsal-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_metatarsal.a",
+   "about": "lig.interosseous_metatarsal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng đốt bàn chân gian cốt",
+    "en": "metatarsal interosseous ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững các khớp gian đốt bàn chân.",
+    "en": "Function: hold the intermetatarsal joints together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intermetatarsal-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.mtp_capsules.o",
+   "about": "lig.mtp_capsules",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao các khớp đốt bàn chân – đốt ngón chân",
+    "en": "articular capsules of the metatarsophalangeal joints"
+   },
+   "text": {
+    "vi": "Chỗ bám: bao quanh mỗi khớp giữa chỏm xương đốt bàn chân và nền đốt ngón gần.",
+    "en": "Attachments: round each joint between the head of a metatarsal and the base of the proximal phalanx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-mtp-joints"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.mtp_capsules.a",
+   "about": "lig.mtp_capsules",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao các khớp đốt bàn chân – đốt ngón chân",
+    "en": "articular capsules of the metatarsophalangeal joints"
+   },
+   "text": {
+    "vi": "Chức năng: bao các khớp đốt bàn chân – đốt ngón chân; dây chằng gan chân và hai dây chằng bên tăng cường.",
+    "en": "Function: enclose the metatarsophalangeal joints; the plantar and two collateral ligaments strengthen them."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-mtp-joints"
+    },
+    {
+     "ref": "els-mtp-capsules"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.mtp_collateral.o",
+   "about": "lig.mtp_collateral",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng bên khớp đốt bàn chân – đốt ngón chân",
+    "en": "collateral ligaments of the metatarsophalangeal joints"
+   },
+   "text": {
+    "vi": "Chỗ bám: mỗi bên một dây ở mỗi khớp, từ củ ở mặt bên chỏm xương đốt bàn chân tới nền đốt ngón gần.",
+    "en": "Attachments: one on each side of each joint, from the tubercle on the side of the metatarsal head to the base of the proximal phalanx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-mtp-collateral"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.mtp_collateral.a",
+   "about": "lig.mtp_collateral",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng bên khớp đốt bàn chân – đốt ngón chân",
+    "en": "collateral ligaments of the metatarsophalangeal joints"
+   },
+   "text": {
+    "vi": "Chức năng: giữ vững hai bên các khớp đốt bàn chân – đốt ngón chân.",
+    "en": "Function: steady the metatarsophalangeal joints from side to side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-plate"
+    },
+    {
+     "ref": "els-mtp-collateral"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.mtp_plantar.o",
+   "about": "lig.mtp_plantar",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng gan chân khớp đốt bàn chân – đốt ngón chân",
+    "en": "plantar ligaments of the metatarsophalangeal joints"
+   },
+   "text": {
+    "vi": "Chỗ bám: ở mặt gan chân mỗi khớp đốt bàn chân – đốt ngón chân, bám lỏng vào xương đốt bàn và bám chắc vào nền đốt ngón.",
+    "en": "Attachments: the plantar side of each metatarsophalangeal joint, loosely on the metatarsal and firmly on the base of the phalanx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-plate"
+    },
+    {
+     "ref": "els-plantar-mtp"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.mtp_plantar.a",
+   "about": "lig.mtp_plantar",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng gan chân khớp đốt bàn chân – đốt ngón chân",
+    "en": "plantar ligaments of the metatarsophalangeal joints"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường mặt gan chân của bao khớp đốt bàn chân – đốt ngón chân.",
+    "en": "Function: strengthen the plantar side of the capsule of the metatarsophalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-mtp-joints"
+    },
+    {
+     "ref": "els-plantar-mtp"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.deep_transverse_metatarsal.o",
+   "about": "lig.deep_transverse_metatarsal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng đốt bàn chân ngang sâu",
+    "en": "deep transverse metatarsal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dải hẹp nối ngang chỏm các xương đốt bàn chân, liền với các dây chằng gan chân của khớp đốt bàn chân – đốt ngón chân.",
+    "en": "Attachments: a narrow band across the heads of the metatarsals, joining the plantar ligaments of the metatarsophalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-deep-transverse-metatarsal"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.deep_transverse_metatarsal.a",
+   "about": "lig.deep_transverse_metatarsal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng đốt bàn chân ngang sâu",
+    "en": "deep transverse metatarsal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: giữ chỏm các xương đốt bàn chân với nhau.",
+    "en": "Function: holds the heads of the metatarsals together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-deep-transverse-metatarsal"
+    },
+    {
+     "ref": "els-deep-transverse-metatarsal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ip_capsules_foot.o",
+   "about": "lig.ip_capsules_foot",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao các khớp gian đốt ngón chân",
+    "en": "articular capsules of the interphalangeal joints of the foot"
+   },
+   "text": {
+    "vi": "Chỗ bám: bao quanh mỗi khớp gian đốt ngón chân.",
+    "en": "Attachments: round each interphalangeal joint of the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-ip-joints-foot"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ip_capsules_foot.a",
+   "about": "lig.ip_capsules_foot",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao các khớp gian đốt ngón chân",
+    "en": "articular capsules of the interphalangeal joints of the foot"
+   },
+   "text": {
+    "vi": "Chức năng: bao các khớp gian đốt ngón chân (khớp bản lề); mỗi khớp có một dây chằng gan chân và hai dây chằng bên tăng cường.",
+    "en": "Function: enclose the interphalangeal (hinge) joints; one plantar and two collateral ligaments strengthen each."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-ip-joints-foot"
+    },
+    {
+     "ref": "els-ip-joints-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ip_collateral_foot.o",
+   "about": "lig.ip_collateral_foot",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng bên khớp gian đốt ngón chân",
+    "en": "collateral ligaments of the interphalangeal joints of the foot"
+   },
+   "text": {
+    "vi": "Chỗ bám: hai dây ở mỗi khớp gian đốt ngón chân, mỗi bên một dây.",
+    "en": "Attachments: two at each interphalangeal joint of the toes, one on each side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-ip-joints-foot"
+    },
+    {
+     "ref": "kh-foot-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ip_collateral_foot.a",
+   "about": "lig.ip_collateral_foot",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng bên khớp gian đốt ngón chân",
+    "en": "collateral ligaments of the interphalangeal joints of the foot"
+   },
+   "text": {
+    "vi": "Chức năng: tăng cường hai bên bao khớp gian đốt ngón chân.",
+    "en": "Function: strengthen the capsule of the interphalangeal joints on each side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-foot-joints"
+    },
+    {
+     "ref": "els-ip-joints-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ip_plantar_foot.o",
+   "about": "lig.ip_plantar_foot",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "các dây chằng gan chân khớp gian đốt ngón chân",
+    "en": "plantar ligaments of the interphalangeal joints of the foot"
+   },
+   "text": {
+    "vi": "Chỗ bám: ở mặt gan chân mỗi khớp gian đốt ngón chân.",
+    "en": "Attachments: the plantar side of each interphalangeal joint of the toes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-ip-joints-foot"
+    },
+    {
+     "ref": "els-plantar-ip-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.ip_plantar_foot.a",
+   "about": "lig.ip_plantar_foot",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "các dây chằng gan chân khớp gian đốt ngón chân",
+    "en": "plantar ligaments of the interphalangeal joints of the foot"
+   },
+   "text": {
+    "vi": "Chức năng: hạn chế mức duỗi của các khớp gian đốt ngón chân.",
+    "en": "Function: limit how far the toe joints extend."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-plantar-plate"
+    },
+    {
+     "ref": "els-plantar-ip-foot"
     }
    ],
    "neighbours": []

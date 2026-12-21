@@ -27,6 +27,7 @@
         "vi": "Khớp ức–đòn",
         "en": "Sternoclavicular joint"
        },
+       "card": "lgg.sternoclavicular",
        "children": [
         "lig.sternoclavicular_capsule",
         "lig.sternoclavicular_disc",
@@ -34,8 +35,7 @@
         "lig.posterior_sternoclavicular",
         "lig.interclavicular",
         "lig.costoclavicular"
-       ],
-       "card": "lgg.sternoclavicular"
+       ]
       },
       {
        "kind": "group",
@@ -44,14 +44,14 @@
         "vi": "Khớp cùng vai–đòn",
         "en": "Acromioclavicular joint"
        },
+       "card": "lgg.acromioclavicular",
        "children": [
         "lig.acromioclavicular_capsule",
         "lig.acromioclavicular_disc",
         "lig.acromioclavicular",
         "lig.conoid",
         "lig.trapezoid"
-       ],
-       "card": "lgg.acromioclavicular"
+       ]
       },
       {
        "kind": "group",
@@ -60,6 +60,7 @@
         "vi": "Khớp vai",
         "en": "Shoulder joint"
        },
+       "card": "lgg.glenohumeral",
        "children": [
         "lig.shoulder_capsule",
         "lig.glenoid_labrum",
@@ -67,10 +68,10 @@
         "lig.glenohumeral",
         "lig.transverse_humeral",
         "lig.coracoacromial"
-       ],
-       "card": "lgg.glenohumeral"
+       ]
       },
-      "lig.superior_transverse_scapular"
+      "lig.superior_transverse_scapular",
+      "lig.inferior_transverse_scapular"
      ]
     }
    ]
@@ -94,14 +95,14 @@
         "vi": "Khớp khuỷu",
         "en": "Elbow joint"
        },
+       "card": "lgg.elbow",
        "children": [
         "lig.elbow_capsule",
         "lig.ulnar_collateral_elbow",
         "lig.radial_collateral_elbow",
         "lig.annular_radius",
         "lig.quadrate"
-       ],
-       "card": "lgg.elbow"
+       ]
       },
       "lig.interosseous_membrane_forearm",
       "lig.oblique_cord",
@@ -112,12 +113,12 @@
         "vi": "Khớp quay–trụ dưới",
         "en": "Distal radioulnar joint"
        },
+       "card": "lgg.distal_radioulnar",
        "children": [
         "lig.distal_radioulnar_disc",
         "lig.dorsal_radioulnar",
         "lig.palmar_radioulnar"
-       ],
-       "card": "lgg.distal_radioulnar"
+       ]
       }
      ]
     }
@@ -142,6 +143,7 @@
         "vi": "Khớp quay–cổ tay",
         "en": "Radiocarpal joint"
        },
+       "card": "lgg.radiocarpal",
        "children": [
         "lig.wrist_capsule",
         "lig.radial_collateral_wrist",
@@ -149,8 +151,7 @@
         "lig.dorsal_radiocarpal",
         "lig.palmar_radiocarpal",
         "lig.palmar_ulnocarpal"
-       ],
-       "card": "lgg.radiocarpal"
+       ]
       },
       {
        "kind": "group",
@@ -159,14 +160,14 @@
         "vi": "Các khớp gian cổ tay",
         "en": "Intercarpal joints"
        },
+       "card": "lg_intercarpal",
        "children": [
         "lig.dorsal_intercarpal",
         "lig.palmar_intercarpal",
         "lig.interosseous_intercarpal",
         "lig.pisohamate",
         "lig.pisometacarpal"
-       ],
-       "card": "lg_intercarpal"
+       ]
       }
      ]
     }
@@ -191,11 +192,11 @@
         "vi": "Khớp cổ tay–bàn tay",
         "en": "Carpometacarpal joints"
        },
+       "card": "lgg.carpometacarpal",
        "children": [
         "lig.dorsal_carpometacarpal",
         "lig.palmar_carpometacarpal"
-       ],
-       "card": "lgg.carpometacarpal"
+       ]
       },
       {
        "kind": "group",
@@ -204,12 +205,12 @@
         "vi": "Các khớp gian đốt bàn tay",
         "en": "Intermetacarpal joints"
        },
+       "card": "lg_intermetacarpal",
        "children": [
         "lig.dorsal_metacarpal",
         "lig.palmar_metacarpal",
         "lig.interosseous_metacarpal"
-       ],
-       "card": "lg_intermetacarpal"
+       ]
       },
       {
        "kind": "group",
@@ -218,12 +219,12 @@
         "vi": "Khớp đốt bàn–đốt ngón tay",
         "en": "Metacarpophalangeal joints"
        },
+       "card": "lgg.metacarpophalangeal",
        "children": [
         "lig.metacarpophalangeal_capsules",
         "lig.collateral_metacarpophalangeal",
         "lig.deep_transverse_metacarpal"
-       ],
-       "card": "lgg.metacarpophalangeal"
+       ]
       },
       {
        "kind": "group",
@@ -232,13 +233,13 @@
         "vi": "Khớp gian đốt ngón tay",
         "en": "Interphalangeal joints of the hand"
        },
+       "card": "lgg.interphalangeal_hand",
        "children": [
         "lig.proximal_interphalangeal_capsules",
         "lig.distal_interphalangeal_capsules",
         "lig.collateral_interphalangeal_hand",
         "lig.palmar_interphalangeal"
-       ],
-       "card": "lgg.interphalangeal_hand"
+       ]
       }
      ]
     }

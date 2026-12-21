@@ -23,6 +23,7 @@ _P = [
     # ligaments of the scapula itself
     ('coracoacromial', ['Coraco-acromial ligament']),
     ('superior_transverse_scapular', ['Superior transverse scapular ligament']),
+    ('inferior_transverse_scapular', ['Inferior transverse scapular ligament']),
     # shoulder (glenohumeral) joint
     ('shoulder_capsule', ['Articular capsule of glenohumeral joint']),
     ('glenoid_labrum', ['Glenoid labrum']),

@@ -57,6 +57,7 @@ ALT = {
     'posterior_cruciate': ['dây chằng bắt chéo sau'],    # D, V
     'anterior_talofibular': ['dây chằng mác sên trước'], # D; M (sên-mác)
     'posterior_talofibular': ['dây chằng mác sên sau'],  # D; M
+    'long_plantar': ['dây chằng gan chân dài'],          # Huế notes (fig. 3.14), docsachxyz Bàn chân phần 2
 }
 
 # the Parts tree: leg region -> [ (group id, vi, en, [ligaments]) ]; group names = the lower limb's checked joint names
@@ -71,8 +72,16 @@ TREE = {
     'leg': [(None, None, None, ['interosseous_membrane_leg'])],
     'ankle': [('l_inferior_tibiofibular', 'khớp chày mác dưới', 'inferior tibiofibular joint', ['anterior_tibiofibular', 'posterior_tibiofibular']),
               ('l_ankle_joint', 'khớp cổ chân', 'ankle joint', ['deltoid', 'anterior_talofibular', 'calcaneofibular', 'posterior_talofibular'])],
-    'foot': [('l_foot_joints', 'các khớp bàn chân', 'joints of the foot', ['interosseous_talocalcaneal'])],
+    'foot': None,   # (tools/ligaments/foot_data.py)
 }
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import foot_data as _foot
+TREE['foot'] = _foot.TREE_FOOT
+NEW.update(_foot.NEW)
+import knee_data as _knee
+TREE['knee'][0][3].extend(_knee.KNEE)
+NEW.update(_knee.NEW)
 HOME = {m: region for region, groups in TREE.items() for g in groups for m in g[3]}
 NATURAL = '#C9D0D2'   # ligaments: a silvery white, set apart from the cream of bone
 CODED = ['#5FA88A', '#4E9A7C', '#73B79A', '#3F8C70', '#86C2A8', '#2F7F62']
@@ -102,7 +111,7 @@ for sid, v in INFO_SOURCES.items():
     if v and sid not in {x['id'] for x in _src['sources']}:
         _src['sources'].append({'id': sid, 'title': v[0], 'publisher': v[1], 'url': v[2], 'licence': v[3] or 'not stated; read and cite only', 'use': 'cite', 'lang': 'en'})
 _txt = open(os.path.join(ROOT, 'content/sources.json'), encoding='utf-8').read()
-open(os.path.join(ROOT, 'content/sources.json'), 'w', encoding='utf-8').write(json.dumps(_src, ensure_ascii=False) + ('\n' if _txt.endswith('\n') else ''))
+open(os.path.join(ROOT, 'content/sources.json'), 'w', encoding='utf-8').write(json.dumps(_src, ensure_ascii=False, indent=1 if _txt.startswith('{\n') else None) + ('\n' if _txt.endswith('\n') else ''))
 known_sources = {x['id'] for x in _src['sources']}
 leg_tips = {t['id']: t for v in read('content/lower_limb/tips.json')['parts'].values() for t in v.get('tips', [])}
 tips_parts, tips_checked = {}, {}
@@ -201,7 +210,9 @@ write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (t
                         'parts': tips_parts, 'checked': tips_checked})
 write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Ligaments the lower limb data does not name (tools/ligaments/build_content.py).', 'entities': entities})
-write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': "none of its own: the lower limb's rows name the ligaments", 'relations': [], 'notes': []})
+_rel = [{'id': f'r.l.{n}.{b}', 'type': 'attaches_to', 'a': 'lig.' + n, 'b': b, 'depth': 'core', 'fact': f'f.l.{n}.o'}
+        for n, bones in list(_foot.ATTACH.items()) + list(_knee.ATTACH.items()) for b in bones]
+write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': "the foot's ligaments and the knee extras: the bones each attaches to (tools/ligaments/foot_data.py, knee_data.py); the other leg ligaments are named by the lower limb's own rows", 'relations': _rel, 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': tree['label'],
                         'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                         'features': {'relations': True},

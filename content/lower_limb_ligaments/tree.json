@@ -71,7 +71,12 @@
         "lig.lateral_meniscus",
         "lig.transverse_knee",
         "lig.oblique_popliteal",
-        "lig.arcuate_popliteal"
+        "lig.arcuate_popliteal",
+        "lig.patellar",
+        "lig.anterior_meniscofemoral",
+        "lig.posterior_meniscofemoral",
+        "lig.medial_patellar_retinaculum",
+        "lig.lateral_patellar_retinaculum"
        ]
       },
       {
@@ -166,11 +171,143 @@
        "kind": "group",
        "id": "l_foot_joints",
        "label": {
-        "vi": "Các khớp bàn chân",
-        "en": "Joints of the foot"
+        "vi": "Khớp dưới sên",
+        "en": "Subtalar joint"
        },
        "children": [
-        "lig.interosseous_talocalcaneal"
+        "lig.interosseous_talocalcaneal",
+        "lig.lateral_talocalcaneal",
+        "lig.medial_talocalcaneal",
+        "lig.posterior_talocalcaneal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_talocalcaneonavicular",
+       "label": {
+        "vi": "Khớp sên – gót – ghe",
+        "en": "Talocalcaneonavicular joint"
+       },
+       "children": [
+        "lig.talonavicular",
+        "lig.plantar_calcaneonavicular",
+        "lig.bifurcate"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_calcaneocuboid",
+       "label": {
+        "vi": "Khớp gót – hộp",
+        "en": "Calcaneocuboid joint"
+       },
+       "children": [
+        "lig.dorsal_calcaneocuboid",
+        "lig.plantar_calcaneocuboid",
+        "lig.long_plantar"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_cuboideonavicular",
+       "label": {
+        "vi": "Khớp hộp – ghe",
+        "en": "Cuboideonavicular joint"
+       },
+       "children": [
+        "lig.dorsal_cuboideonavicular",
+        "lig.plantar_cuboideonavicular"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_cuneonavicular",
+       "label": {
+        "vi": "Khớp chêm – ghe",
+        "en": "Cuneonavicular joint"
+       },
+       "children": [
+        "lig.dorsal_cuneonavicular",
+        "lig.plantar_cuneonavicular"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_intercuneiform",
+       "label": {
+        "vi": "Khớp gian chêm",
+        "en": "Intercuneiform joints"
+       },
+       "children": [
+        "lig.dorsal_intercuneiform",
+        "lig.plantar_intercuneiform",
+        "lig.interosseous_intercuneiform"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_cuneocuboid",
+       "label": {
+        "vi": "Khớp chêm – hộp",
+        "en": "Cuneocuboid joint"
+       },
+       "children": [
+        "lig.dorsal_cuneocuboid",
+        "lig.plantar_cuneocuboid",
+        "lig.interosseous_cuneocuboid"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_tarsometatarsal",
+       "label": {
+        "vi": "Các khớp cổ chân – đốt bàn chân",
+        "en": "Tarsometatarsal joints"
+       },
+       "children": [
+        "lig.dorsal_tarsometatarsal",
+        "lig.plantar_tarsometatarsal",
+        "lig.interosseous_cuneometatarsal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_intermetatarsal",
+       "label": {
+        "vi": "Các khớp gian đốt bàn chân",
+        "en": "Intermetatarsal joints"
+       },
+       "children": [
+        "lig.dorsal_metatarsal",
+        "lig.plantar_metatarsal",
+        "lig.interosseous_metatarsal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_metatarsophalangeal",
+       "label": {
+        "vi": "Các khớp đốt bàn chân – đốt ngón chân",
+        "en": "Metatarsophalangeal joints"
+       },
+       "children": [
+        "lig.mtp_capsules",
+        "lig.mtp_collateral",
+        "lig.mtp_plantar",
+        "lig.deep_transverse_metatarsal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "l_interphalangeal_foot",
+       "label": {
+        "vi": "Các khớp gian đốt ngón chân",
+        "en": "Interphalangeal joints of the foot"
+       },
+       "children": [
+        "lig.ip_capsules_foot",
+        "lig.ip_collateral_foot",
+        "lig.ip_plantar_foot"
        ]
       }
      ]

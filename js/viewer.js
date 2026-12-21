@@ -1748,10 +1748,15 @@ export class Viewer {
     const changed = on !== a.on || ( on && id !== a.id );
     if ( on ) this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
     if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planJob = null;
-    if ( on && this._planLater( id, ms, keep ) ) return;
+    // (while a large world's plan is on its way, 9.20.6 left everything as it was until it came: the other
+    // layers stayed solid in front of the selected part and its blue outline for seconds. As before 9.20.6,
+    // the spread is on for the part at once: the other layers go see-through, the card's spread buttons show;
+    // the parts stay where they stand until the plan comes and then go to their places.)
+    const later = on && this._planLater( id, ms, keep );
+    if ( later ) { a.rails = []; a.plan = null; if ( ! a.on ) a.to = new Map(); }
     // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom), after the
     // last selection's own spread was undone if she moved nothing by hand (_apartNext)
-    if ( on && keep && a.on ) a.to = this._apartNext( id );
+    else if ( on && keep && a.on ) a.to = this._apartNext( id );
     else if ( on ) { a.to = this._apartTargets( id ); this._apartFresh( id ); }
     else a.to = new Map();
     if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); this._apartFresh( null ); }

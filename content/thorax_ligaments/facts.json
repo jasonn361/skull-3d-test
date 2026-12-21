@@ -2,6 +2,168 @@
  "version": 1,
  "facts": [
   {
+   "id": "f.l.radiate_sternocostal.o",
+   "about": "lig.radiate_sternocostal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng tia ức – sườn",
+    "en": "radiate sternocostal ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: các dải mỏng hình quạt đi từ mặt trước và mặt sau đầu ức của sụn sườn II đến VII tỏa lên mặt trước và mặt sau xương ức.",
+    "en": "Attachments: thin fans run from the front and back of the sternal ends of the costal cartilages of ribs 2 to 7 onto the front and back of the sternum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sternocostal-joints"
+    },
+    {
+     "ref": "wp-radiate-sternocostal-ligaments"
+    },
+    {
+     "ref": "els-radiate-sternochondral"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.radiate_sternocostal.a",
+   "about": "lig.radiate_sternocostal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng tia ức – sườn",
+    "en": "radiate sternocostal ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: chúng giữ các sụn sườn vào xương ức, tăng cường các khớp ức – sườn ở phía trước và phía sau.",
+    "en": "Function: they hold the costal cartilages to the sternum, strengthening the sternocostal joints in front and behind."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-radiate-sternochondral"
+    },
+    {
+     "ref": "kh-sternocostal-joints"
+    },
+    {
+     "ref": "uams-thorax-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.sternal_membrane.o",
+   "about": "lig.sternal_membrane",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "màng ức",
+    "en": "sternal membrane"
+   },
+   "text": {
+    "vi": "Chỗ bám: một lớp sợi phủ mặt trước xương ức, đan từ các thớ của dây chằng tia ức – sườn hai bên.",
+    "en": "Attachments: A fibrous layer over the front of the sternum, woven from the fibres of the radiate sternocostal ligaments of both sides."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sternocostal-joints"
+    },
+    {
+     "ref": "gray-sternocostal"
+    },
+    {
+     "ref": "els-radiate-sternochondral"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.sternal_membrane.a",
+   "about": "lig.sternal_membrane",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "màng ức",
+    "en": "sternal membrane"
+   },
+   "text": {
+    "vi": "Chức năng: màng phủ mặt trước xương ức và dày nhất ở phần dưới.",
+    "en": "Function: it covers the front of the sternum and is thickest over its lower part."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sternocostal-joints"
+    },
+    {
+     "ref": "gray-sternocostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.costoxiphoid.o",
+   "about": "lig.costoxiphoid",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sườn – mũi ức",
+    "en": "costoxiphoid ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: chúng nối mặt trước và mặt sau sụn sườn VII với mặt trước và mặt sau mũi ức.",
+    "en": "Attachments: they join the front and back of the seventh costal cartilage to the front and back of the xiphoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-costoxiphoid-ligaments"
+    },
+    {
+     "ref": "gray-sternocostal"
+    },
+    {
+     "ref": "kh-sternocostal-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.costoxiphoid.a",
+   "about": "lig.costoxiphoid",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sườn – mũi ức",
+    "en": "costoxiphoid ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: không phải ai cũng có và kích thước thay đổi; các dây chằng ở phía sau kém rõ hơn.",
+    "en": "Function: they are not found in every body and vary in size; those at the back are less distinct."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-costoxiphoid-ligaments"
+    },
+    {
+     "ref": "gray-sternocostal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.radiate_head_of_rib.o",
    "about": "lig.radiate_head_of_rib",
    "kind": "attachment",
@@ -156,6 +318,165 @@
     },
     {
      "ref": "kh-costovertebral-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.superior_costotransverse.o",
+   "about": "lig.superior_costotransverse",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sườn – mỏm ngang trên",
+    "en": "superior costotransverse ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng đi từ mào ở bờ trên cổ xương sườn lên bờ dưới mỏm ngang của đốt sống ở trên; xương sườn I không có.",
+    "en": "Attachments: it runs from the crest on the upper border of the neck of the rib up to the lower border of the transverse process of the vertebra above; the first rib has none."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-superior-costotransverse-ligament"
+    },
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "els-superior-costotransverse"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.superior_costotransverse.a",
+   "about": "lig.superior_costotransverse",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sườn – mỏm ngang trên",
+    "en": "superior costotransverse ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng tăng cường khớp sườn – mỏm ngang.",
+    "en": "Function: it strengthens the costotransverse joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-superior-costotransverse"
+    },
+    {
+     "ref": "kh-costovertebral-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_costotransverse.o",
+   "about": "lig.lateral_costotransverse",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng sườn – mỏm ngang ngoài",
+    "en": "lateral costotransverse ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: một dải ngắn, dày đi từ đỉnh mỏm ngang tới phần sần không tiếp khớp của củ sườn cùng số.",
+    "en": "Attachments: A short, thick band from the tip of the transverse process to the rough, non-articular part of the tubercle of its own rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lateral-costotransverse-ligament"
+    },
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "els-lateral-costotransverse"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_costotransverse.a",
+   "about": "lig.lateral_costotransverse",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng sườn – mỏm ngang ngoài",
+    "en": "lateral costotransverse ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng tăng cường khớp sườn – mỏm ngang ở phía sau.",
+    "en": "Function: it strengthens the costotransverse joint from behind."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lateral-costotransverse-ligament"
+    },
+    {
+     "ref": "els-lateral-costotransverse"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lumbocostal.o",
+   "about": "lig.lumbocostal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng thắt lưng – sườn",
+    "en": "lumbocostal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng nối xương sườn XII, gần cổ sườn, với mỏm ngang đốt sống thắt lưng I.",
+    "en": "Attachments: it joins the twelfth rib, near its neck, to the transverse process of the first lumbar vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lumbocostal-ligament"
+    },
+    {
+     "ref": "els-lumbocostal"
+    },
+    {
+     "ref": "gray-costovertebral"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lumbocostal.a",
+   "about": "lig.lumbocostal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng thắt lưng – sườn",
+    "en": "lumbocostal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: một dải sợi chắc buộc xương sườn XII vào cột sống thắt lưng.",
+    "en": "Function: A strong fibrous band that ties the twelfth rib to the lumbar spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-lumbocostal"
+    },
+    {
+     "ref": "gray-costovertebral"
     }
    ],
    "neighbours": []

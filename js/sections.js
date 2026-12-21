@@ -274,6 +274,19 @@ function joinedSection( region, regions ) {
   // (soft tissue, 2026-12-17: the muscles' actions, played on a muscle's card: js/motion_ui.js)
   if ( region.motions ) options.motionsUrl = region.motions;
   options.sourcesUrl = 'content/sources.json';
+  // (person 2026-12-19, "a bunch of different skull variations ... the skull has completely different color for each
+  // of its part" with several regions picked) the members' own colours and shading rules come along: the skull's
+  // "colour by bone" palette, its teeth colours, its suture shading; a view of several regions drew the skull with the
+  // raw model colours and no suture rule, so it looked like another skull. Every one of these is keyed by part id.
+  const own = members.filter( ( s ) => s.toothPalette || Object.keys( s.palette || {} ).length );
+  if ( own.length ) {
+    options.palette = Object.assign( {}, ...own.map( ( s ) => s.palette ) );
+    options.toothPalette = own.find( ( s ) => s.toothPalette )?.toothPalette || null;
+    options.sutureOffset = Object.assign( {}, ...own.map( ( s ) => s.sutureOffset || {} ) );
+    const nm = own.map( ( s ) => s.noMidtone ).filter( ( r ) => r instanceof RegExp );
+    if ( nm.length ) options.noMidtone = new RegExp( nm.map( ( r ) => '(?:' + r.source + ')' ).join( '|' ) );
+    options.sutK = Math.max( ...own.map( ( s ) => s.sutK || 0 ) );
+  }
   options.packed = members.every( ( s ) => s.packed );
   options.features = [ ...( region.features || [] ) ];
   options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
