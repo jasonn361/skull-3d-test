@@ -39,7 +39,7 @@ for (const id of ids) {
     // attached points at rest: within 2.5 mm of a bone vertex
     const T = window.THREE || null;
     const att = []; for (let i = 0; i < pos.count; i += 2) { const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
-    rng.value = '1'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); for (let w = 0; w < 300 && window.__mm?._job; w++) await new Promise(r => setTimeout(r, 50));   // (the push-out is worked out in slices: wait for it)
+    rng.value = '1'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); for (let w = 0; w < 300 && (window.__mm?._job || window.__mm?._late); w++) await new Promise(r => setTimeout(r, 50));   // (the push-out is worked out in slices: wait for it)
     const W = part.mesh.matrix.elements, ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
     let drift = 0, bad = 0;
     for (const [i, bi, vi, o] of att) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');

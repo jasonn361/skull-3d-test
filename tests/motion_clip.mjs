@@ -44,7 +44,7 @@ for (const id of ids) {
         res.set(mi, { inside, maxd }); }
       return res; };
     const R0 = snap();
-    rng.value = '1'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); for (let w = 0; w < 300 && window.__mm?._job; w++) await new Promise(r => setTimeout(r, 50));   // (the push-out is worked out in slices: wait for it)
+    rng.value = '1'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); for (let w = 0; w < 300 && (window.__mm?._job || window.__mm?._late); w++) await new Promise(r => setTimeout(r, 50));   // (the push-out is worked out in slices: wait for it)
     const R1 = snap(), mm = window.__mm;
     const moved = []; R1.forEach((w, mi) => { let m = 0; for (let i = 0; i < w.p.length; i += 3) m = Math.max(m, Math.hypot(w.p[i]-R0[mi].p[i], w.p[i+1]-R0[mi].p[i+1], w.p[i+2]-R0[mi].p[i+2])); if (m > 0.002) moved.push([mi, m]); });
     // the muscles near a moved one (both ways)

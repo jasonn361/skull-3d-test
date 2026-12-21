@@ -94,6 +94,11 @@ export class MuscleMotion {
   // the plan at t: part id -> { M: its whole turn (or null), bends: [ { j, M, band } ], k: thicker (+) or thinner (-) }
   _plan( t ) {
     const plan = new Map();
+    // (perf rule, worst view) the first look at a part (which bones it touches, which it lies near) is done for as many
+    // parts as fit in 50 ms; the rest wait for the next frame (this._planLate), still at rest
+    const t0 = performance.now(), fresh = ( part ) => part._touch == null && part._skinBones == null;
+    const wait = ( part ) => { if ( fresh( part ) && performance.now() - t0 > 50 ) { this._planLate = true; return true; } return false; };
+    this._planLate = false;
     const get = ( id ) => plan.get( id ) || plan.set( id, { M: null, bends: [], k: 0 } ).get( id );
     for ( const m of this.motions ) {
       const j = this.data.joints[ m.joint ];
@@ -101,15 +106,22 @@ export class MuscleMotion {
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
       const moving = m.moving || j.moving;
       for ( const id of moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
+      // (perf, worst view: whole body, every layer) a part whose box comes nowhere near a moving bone's box cannot
+      // touch or ride on one: it is passed by before any point search (_touching, _skinBones)
+      const mvBoxes = ( m._mvBoxes ||= ( moving || [] ).map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
+      const nearMoving = ( part ) => { const b = part.def.bbox; if ( ! b ) return true; return mvBoxes.some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.02 && b.min[ k ] < c.max[ k ] + 0.02 ) ); };
       for ( const [ id, part ] of this.v.parts ) {
         // (person 2026-12-19: "the animation should apply to all layers") a ligament, nerve or vessel near a
         // moving bone goes with it: each point follows the bones nearest to it (as a muscle across two joints)
         if ( SOFT_CARRIED.has( part.def.layer ) && part.mesh ) {
+          if ( ! nearMoving( part ) || wait( part ) ) continue;
           const mv = moving || [];
           if ( this._skinBones( part ).some( ( b ) => mv.includes( b.id ) ) ) get( id ).bends.push( { j, M, band: j.band || 0.02 } );
           continue;
         }
         if ( part.def.layer !== 'muscle' ) continue;
+        if ( ! this.shortening.has( id ) && ! this.stretched.has( id ) && ! nearMoving( part ) ) continue;
+        if ( ! this.shortening.has( id ) && ! this.stretched.has( id ) && wait( part ) ) continue;   // (the acting muscles always)
         const { lo, hi } = this._span( part, j );
         // (2026-12-18) which side of the joint's plane decides only for a muscle that touches no bone on the other
         // side: a short hip rotator lies wholly below the hip's centre yet starts on the pelvis, so it bends too
@@ -131,6 +143,7 @@ export class MuscleMotion {
     for ( const [ id, e ] of plan ) {
       if ( ! e.bends.length ) continue;
       const part = this.v.parts.get( id );
+      if ( part && part._skinBones == null && performance.now() - t0 > 50 && ! this.shortening.has( id ) && ! this.stretched.has( id ) ) { plan.delete( id ); this._planLate = true; continue; }   // (next frame)
       if ( ! part || ! this._skinBones( part ).length ) continue;
       e.skin = { bones: this._skinBones( part ), M: new Map() };
       e.M = null; // (the bones' own turns carry it)
@@ -200,7 +213,7 @@ export class MuscleMotion {
     if ( ! rest ) return out;
     const H = 0.008, hash = new Map();
     for ( let i = 0; i < rest.length; i += 3 ) {
-      const key = Math.floor( rest[ i ] / H ) + ',' + Math.floor( rest[ i + 1 ] / H ) + ',' + Math.floor( rest[ i + 2 ] / H );
+      const key = ( Math.floor( rest[ i ] / H ) + 512 ) * 1048576 + ( Math.floor( rest[ i + 1 ] / H ) + 512 ) * 1024 + ( Math.floor( rest[ i + 2 ] / H ) + 512 );
       let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
       l.push( i );
     }
@@ -210,17 +223,16 @@ export class MuscleMotion {
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
            c.min[ 2 ] > b.max[ 2 ] + pad || c.max[ 2 ] < b.min[ 2 ] - pad ) continue;
-      const pos = q.mesh.geometry.getAttribute( 'position' );
-      if ( ! pos ) continue;
-      search: for ( let i = 0; i < pos.count; i ++ ) {
-        const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
-        if ( x < b.min[ 0 ] - R || x > b.max[ 0 ] + R || y < b.min[ 1 ] - R || y > b.max[ 1 ] + R || z < b.min[ 2 ] - R || z > b.max[ 2 ] + R ) continue;
+      let hit = false;
+      this._bonePointsIn( q, b, R, ( i, x, y, z ) => {
+        if ( hit ) return;
         const cx = Math.floor( x / H ), cy = Math.floor( y / H ), cz = Math.floor( z / H );
-        for ( let a = - 1; a <= 1; a ++ ) for ( let e = - 1; e <= 1; e ++ ) for ( let d = - 1; d <= 1; d ++ ) {
-          const l = hash.get( ( cx + a ) + ',' + ( cy + e ) + ',' + ( cz + d ) );
-          if ( l ) for ( const k of l ) if ( Math.hypot( rest[ k ] - x, rest[ k + 1 ] - y, rest[ k + 2 ] - z ) < R ) { out.add( bid ); break search; }
+        for ( let a = - 1; a <= 1 && ! hit; a ++ ) for ( let e = - 1; e <= 1 && ! hit; e ++ ) for ( let d = - 1; d <= 1 && ! hit; d ++ ) {
+          const l = hash.get( ( cx + a + 512 ) * 1048576 + ( cy + e + 512 ) * 1024 + ( cz + d + 512 ) );
+          if ( l ) for ( const k of l ) { const dx = rest[ k ] - x, dy = rest[ k + 1 ] - y, dz = rest[ k + 2 ] - z; if ( dx * dx + dy * dy + dz * dz < R * R ) { hit = true; break; } }
         }
-      }
+      } );
+      if ( hit ) out.add( bid );
     }
     return ( part._touch = out );
   }
@@ -231,12 +243,13 @@ export class MuscleMotion {
       const H = 0.01, hash = new Map(), b = part.def.bbox, pad = 0.03;
       for ( const [ id, q ] of this.v.parts ) {
         if ( q === part || q.def.layer !== 'muscle' || ! q.mesh || ! q.def.bbox ) continue;
+        { const c = q.def.bbox; if ( [ 0, 1, 2 ].some( ( k ) => c.min[ k ] > b.max[ k ] + pad || c.max[ k ] < b.min[ k ] - pad ) ) continue; }   // (perf: far muscles passed by whole)
         const s = this.saved.get( id ), arr = s?.pos || q.mesh.geometry.getAttribute( 'position' )?.array;
         if ( ! arr ) continue;
         for ( let i = 0; i < arr.length; i += 3 ) {
           const x = arr[ i ], y = arr[ i + 1 ], z = arr[ i + 2 ];
           if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
-          const key = Math.floor( x / H ) + ',' + Math.floor( y / H ) + ',' + Math.floor( z / H );
+          const key = ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + ( Math.floor( z / H ) + 512 );
           let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
           l.push( x, y, z );
         }
@@ -253,7 +266,7 @@ export class MuscleMotion {
     const { H, hash } = part._muscleHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
     let m = 0.03 * 0.03;
     for ( let a = - 3; a <= 3; a ++ ) for ( let c = - 3; c <= 3; c ++ ) for ( let d = - 3; d <= 3; d ++ ) {
-      const l = hash.get( ( cx + a ) + ',' + ( cy + c ) + ',' + ( cz + d ) );
+      const l = hash.get( ( cx + a + 512 ) * 1048576 + ( cy + c + 512 ) * 1024 + ( cz + d + 512 ) );
       if ( l ) for ( let k = 0; k < l.length; k += 3 ) {
         const dx = l[ k ] - R0.x, dy = l[ k + 1 ] - R0.y, dz = l[ k + 2 ] - R0.z, dd = dx * dx + dy * dy + dz * dz;
         if ( dd < m ) m = dd;
@@ -270,15 +283,12 @@ export class MuscleMotion {
       const H = 0.01, hash = new Map(), b = part.def.bbox, pad = 0.025;
       for ( const [ , q ] of this.v.parts ) {
         if ( ! isBone( q ) || ! q.mesh || ! q.def.bbox ) continue;
-        const pos = q.mesh.geometry.getAttribute( 'position' );
-        if ( ! pos ) continue;
-        for ( let i = 0; i < pos.count; i ++ ) {
-          const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
-          if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
-          const key = Math.floor( x / H ) + ',' + Math.floor( y / H ) + ',' + Math.floor( z / H );
+        { const c = q.def.bbox; if ( [ 0, 1, 2 ].some( ( k ) => c.min[ k ] > b.max[ k ] + pad || c.max[ k ] < b.min[ k ] - pad ) ) continue; }   // (perf: far bones passed by whole)
+        this._bonePointsIn( q, b, pad, ( i, x, y, z ) => {
+          const key = ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + ( Math.floor( z / H ) + 512 );
           let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
           l.push( x, y, z );
-        }
+        } );
       }
       part._boneHash = { H, hash };
       part._freeW = new Map();
@@ -293,7 +303,7 @@ export class MuscleMotion {
     const { H, hash } = part._boneHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
     let m = 0.02 * 0.02;
     for ( let a = - 2; a <= 2; a ++ ) for ( let c = - 2; c <= 2; c ++ ) for ( let d = - 2; d <= 2; d ++ ) {
-      const l = hash.get( ( cx + a ) + ',' + ( cy + c ) + ',' + ( cz + d ) );
+      const l = hash.get( ( cx + a + 512 ) * 1048576 + ( cy + c + 512 ) * 1024 + ( cz + d + 512 ) );
       if ( l ) for ( let k = 0; k < l.length; k += 3 ) {
         const dx = l[ k ] - R0.x, dy = l[ k + 1 ] - R0.y, dz = l[ k + 2 ] - R0.z, dd = dx * dx + dy * dy + dz * dz;
         if ( dd < m ) m = dd;
@@ -320,6 +330,37 @@ export class MuscleMotion {
   }
 
   // the bones a chain muscle follows: every bone within 3 cm of its box, with points sampled from their meshes
+  // a bone's points in 2 cm cells, once per bone (shared by every part): the points of a bone inside a box, without
+  // looking at all of them (perf, worst view: every muscle, ligament and nerve near a moving bone looked at every point
+  // of every bone near it)
+  _bonePointsIn( q, b, pad, fn ) {
+    const pos = q.mesh.geometry.getAttribute( 'position' );
+    if ( ! pos ) return;
+    const a = pos.array, n = pos.count, S = 256;
+    // runs of 256 points in the file's own order (which keeps near points together) with each run's box: one quick
+    // pass to make, and a box far from the run passes the whole run by
+    let C = q._runs;
+    if ( ! C || C.g !== q.mesh.geometry ) {
+      const box = new Float32Array( Math.ceil( n / S ) * 6 );
+      for ( let r = 0; r * S < n; r ++ ) {
+        let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = - Infinity, y1 = - Infinity, z1 = - Infinity;
+        for ( let i = r * S, e = Math.min( n, i + S ); i < e; i ++ ) { const x = a[ i * 3 ], y = a[ i * 3 + 1 ], z = a[ i * 3 + 2 ]; if ( x < x0 ) x0 = x; if ( x > x1 ) x1 = x; if ( y < y0 ) y0 = y; if ( y > y1 ) y1 = y; if ( z < z0 ) z0 = z; if ( z > z1 ) z1 = z; }
+        box.set( [ x0, y0, z0, x1, y1, z1 ], r * 6 );
+      }
+      C = q._runs = { g: q.mesh.geometry, box };
+    }
+    const lx = b.min[ 0 ] - pad, ly = b.min[ 1 ] - pad, lz = b.min[ 2 ] - pad, hx = b.max[ 0 ] + pad, hy = b.max[ 1 ] + pad, hz = b.max[ 2 ] + pad, B = C.box;
+    for ( let r = 0; r * S < n; r ++ ) {
+      const o = r * 6;
+      if ( B[ o ] > hx || B[ o + 3 ] < lx || B[ o + 1 ] > hy || B[ o + 4 ] < ly || B[ o + 2 ] > hz || B[ o + 5 ] < lz ) continue;
+      for ( let i = r * S, e = Math.min( n, i + S ); i < e; i ++ ) {
+        const px = a[ i * 3 ], py = a[ i * 3 + 1 ], pz = a[ i * 3 + 2 ];
+        if ( px < lx || px > hx || py < ly || py > hy || pz < lz || pz > hz ) continue;
+        fn( i, px, py, pz );
+      }
+    }
+  }
+
   _skinBones( part ) {
     if ( part._skinBones ) return part._skinBones;
     const b = part.def.bbox, pad = 0.03, out = [];
@@ -331,11 +372,8 @@ export class MuscleMotion {
       // (2026-12-18) the bone's points near the muscle, up to 4000 of them (400 left the rotator cuff nearer the humerus than the scapula it lies on): a coarse sample of the whole bone (96 points
       // over a femur) left an attachment nearer the other bone's sample, so it slid off its own bone
       const pos = q.mesh.geometry.getAttribute( 'position' ), near = [], pts = [];
-      for ( let i = 0; i < pos.count; i ++ ) {
-        const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
-        if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
-        near.push( i );
-      }
+      if ( ! pos ) continue;
+      this._bonePointsIn( q, b, pad, ( i ) => near.push( i ) );
       if ( ! near.length ) continue;
       const step = Math.max( 1, near.length / 4000 );
       for ( let k = 0; k < near.length; k += step ) { const i = near[ Math.floor( k ) ]; pts.push( pos.getX( i ), pos.getY( i ), pos.getZ( i ) ); }
@@ -354,15 +392,7 @@ export class MuscleMotion {
     const key = ix ? null : R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
     let w = key && cache.get( key );
     if ( w ) return w;
-    const ds = bones.map( ( b, i ) => {
-      let m = Infinity;
-      for ( let k = 0; k < b.pts.length; k += 3 ) {
-        const dx = b.pts[ k ] - R0.x, dy = b.pts[ k + 1 ] - R0.y, dz = b.pts[ k + 2 ] - R0.z;
-        const d = dx * dx + dy * dy + dz * dz;
-        if ( d < m ) m = d;
-      }
-      return [ i, Math.sqrt( m ) ];
-    } ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] ).slice( 0, 3 );
+    const ds = this._nearestBones( bones, R0 );
     // a point lying on a bone (within 2.5 mm, as tests/motion_attach.mjs counts it) goes with that bone alone: a
     // tendon pressed between two bones (the rotator cuff under the acromion, over the head of the humerus) was
     // dragged halfway by the other one (arm thread 2026-12-18)
@@ -374,21 +404,66 @@ export class MuscleMotion {
     return w;
   }
 
+  // the three nearest bones to a point and their distances, [ [ bone index, metres ] ...], nearest first. (perf, worst
+  // view: the nerves' 3000 points each against every point of ten bones took 150 ms a part) each bone's points are
+  // put in 2 cm cells once, with each cell's box; a cell (or a whole bone) whose box is farther than the best found
+  // so far is passed by, so the answer is the same as looking at every point
+  _nearestBones( bones, R0 ) {
+    const H = 0.02;
+    if ( ! bones._cells ) bones._cells = bones.map( ( b ) => {
+      const m = new Map();
+      for ( let k = 0; k < b.pts.length; k += 3 ) {
+        const key = ( Math.floor( b.pts[ k ] / H ) + 512 ) * 1048576 + ( Math.floor( b.pts[ k + 1 ] / H ) + 512 ) * 1024 + ( Math.floor( b.pts[ k + 2 ] / H ) + 512 );
+        let c = m.get( key ); if ( ! c ) m.set( key, c = { lo: [ Infinity, Infinity, Infinity ], hi: [ - Infinity, - Infinity, - Infinity ], k: [] } );
+        c.k.push( k ); for ( let q = 0; q < 3; q ++ ) { c.lo[ q ] = Math.min( c.lo[ q ], b.pts[ k + q ] ); c.hi[ q ] = Math.max( c.hi[ q ], b.pts[ k + q ] ); }
+      }
+      const cells = [ ...m.values() ], lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
+      for ( const c of cells ) for ( let q = 0; q < 3; q ++ ) { lo[ q ] = Math.min( lo[ q ], c.lo[ q ] ); hi[ q ] = Math.max( hi[ q ], c.hi[ q ] ); }
+      return { cells, lo, hi };
+    } );
+    const x = R0.x, y = R0.y, z = R0.z;
+    const boxD = ( lo, hi ) => { const dx = Math.max( lo[ 0 ] - x, 0, x - hi[ 0 ] ), dy = Math.max( lo[ 1 ] - y, 0, y - hi[ 1 ] ), dz = Math.max( lo[ 2 ] - z, 0, z - hi[ 2 ] ); return dx * dx + dy * dy + dz * dz; };
+    const order = bones._cells.map( ( c, i ) => [ i, boxD( c.lo, c.hi ) ] ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] );
+    const found = [];   // [ bone index, squared distance ], the nearest three so far
+    for ( const [ bi, lb ] of order ) {
+      if ( found.length === 3 && lb >= found[ 2 ][ 1 ] ) break;
+      const cap = found.length === 3 ? found[ 2 ][ 1 ] : Infinity, pts = bones[ bi ].pts;
+      const cs = bones._cells[ bi ].cells.map( ( c ) => [ c, boxD( c.lo, c.hi ) ] ).filter( ( [ , d ] ) => d < cap ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] );
+      let m = cap;
+      for ( const [ c, d ] of cs ) {
+        if ( d >= m ) break;
+        for ( const k of c.k ) { const dx = pts[ k ] - x, dy = pts[ k + 1 ] - y, dz = pts[ k + 2 ] - z, dd = dx * dx + dy * dy + dz * dz; if ( dd < m ) m = dd; }
+      }
+      if ( m < cap ) { found.push( [ bi, m ] ); found.sort( ( a, b ) => a[ 1 ] - b[ 1 ] ); if ( found.length > 3 ) found.pop(); }
+    }
+    return found.map( ( [ i, d ] ) => [ i, Math.sqrt( d ) ] );
+  }
+
   // t: 0 rest .. 1 the full action
   set( t ) {
     this.t = t;
     const v = this.v;
     const plan = this._plan( t );
-    if ( t > 0 && ! this._corr ) this._settle();
+    if ( t > 0 && ! this._corr && ! this._planLate ) this._settle();   // (once every part has been looked at)
     for ( const id of this.plan.keys() ) if ( ! plan.has( id ) ) this._reset( id );
     this.plan = plan;
+    // (perf rule, worst view: the first pose works out every point's weights, up to a second for the biceps with every
+    // layer on) past 60 ms the rest of the bending waits for the next frame (or a moment later when nothing plays);
+    // the weights already found are kept, so each frame gets further and later frames are quick
+    const t0 = performance.now();
+    let late = false;
+    clearTimeout( this._catch );
     for ( const [ id, e ] of plan ) {
       const part = v.parts.get( id );
       if ( ! part?.mesh ) continue;
       if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
       part.hullMesh.matrix.copy( part.mesh.matrix );
       part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
-      if ( e.bends.length || e.k || e.contract || ( t > 0 && this._corr?.has( id ) ) ) this._bendMesh( id, part, e );
+      if ( e.bends.length || e.k || e.contract || ( t > 0 && this._corr?.has( id ) ) ) {
+        if ( ! late && performance.now() - t0 > 60 ) late = true;
+        if ( late ) continue;
+        this._bendMesh( id, part, e );
+      }
       else this._restoreMesh( id );
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
@@ -396,6 +471,8 @@ export class MuscleMotion {
     v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
     this._lines( plan );
     this.look();
+    this._late = late || this._planLate;   // (more to come on the next frame: the checks wait for it)
+    if ( this._late && ! this._dead ) this._catch = setTimeout( () => { if ( ! this._dead && this.plan === plan ) { this.set( this.t ); this.v.requestRender?.( true ); } }, 16 );
   }
 
   // the options: highlight the affected muscles; show only them (and the bones)
@@ -682,7 +759,7 @@ export class MuscleMotion {
   }
 
   stop() {
-    this._dead = true; this._job = null; clearTimeout( this._timer );
+    this._dead = true; this._job = null; clearTimeout( this._timer ); clearTimeout( this._catch );
     for ( const id of this.plan.keys() ) this._reset( id );
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
