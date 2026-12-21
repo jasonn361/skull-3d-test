@@ -242,8 +242,17 @@ for mid in list(motions):
         for k in ('range', 'frame'): mo.pop(k, None)
         motions[op] = mo
 groups = {gid: ['muscle.' + x + '_r' for x in ms] for gs in TREE.values() for gid, _, _, ms in gs}
+# (2026-12-18, the person: the card's Play row says what the muscle moves) the action sentence without the muscle's
+# own name in front ("Cơ ngực lớn khép cánh tay..." -> "khép cánh tay..."), not every joint's movement
+def _short(text, name):
+    t = text.strip().rstrip('.')
+    if name and t.lower().startswith(name.lower()): t = t[len(name):].lstrip(' ,:')
+    return t[:1].lower() + t[1:]
+labels = {}
+for m, ids, en, vi, *_ in ACTIONS:
+    labels[f'muscle.{m}_r'] = {'vi': _short(vi, NAMES[m][0]), 'en': _short(en, NAMES[m][2])}
 write(C + 'motions.json', {'version': 2, 'about': 'joints and main actions for the muscle motion (js/muscle_motion.js); written by tools/arm_muscles/build_content.py from content/joints.json',
-                           'joints': joints, 'motions': motions, 'muscles': mus, 'groups': groups})
+                           'joints': joints, 'motions': motions, 'muscles': mus, 'groups': groups, 'labels': labels})
 
 # --- content/index.json (built by the PC's merge_content.py; the cloud adds its own entities the same way, so the
 # Latin names tool and the search know them). in3d stays False like the arm's own muscle entries: the member region
@@ -273,7 +282,10 @@ reg = json.loads(mm.group(1))
 member = {'id': MID, 'status': 'member', 'group': 'limbs', 'layers': ['muscle'], 'pack': f'content/{MID}/pack.json',
           'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/muscles_{{level}}.glb',
           'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True,
-          'layer_of': [BONES], 'motions': f'content/{MID}/motions.json'}
+          'layer_of': [BONES], 'motions': f'content/{MID}/motions.json',
+          # (2026-12-19) the shoulder-girdle muscles turn the clavicle on the manubrium: the ribcage comes along
+          # (js/mix.js, js/sections.js), or the whole arm moved as one block
+          'bones_with': ['thorax']}
 if os.path.exists(os.path.join(ROOT, f'models/{MID}/baked_lines.json')): member['baked_lines'] = True  # (tools/baked_lines/bake.py)
 armr = next(r for r in reg['regions'] if r['id'] == BONES)
 view = {'id': VIEW, 'status': 'ready', 'label': vtree['label'], 'vi_draft': False, 'group': 'limbs',

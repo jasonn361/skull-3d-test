@@ -39,6 +39,7 @@ def main():
             e['levels'] = f'models/{dst}/{lv}'
             if 'motions' in e: e['motions'] = f'content/{dst}/motions.json'
             e['layer_of'] = d['layer_of']
+            if 'bones_with' in d: e['bones_with'] = d['bones_with']  # (the bones its muscles move or move on, outside its own region)
             if dst != src: e['was'] = sorted(set((e.get('was') or []) + [src]) - {dst})
             else: e.pop('was', None)
             new.append(e)

@@ -80,6 +80,8 @@
         for ( k = 0; k < m.length; k ++ ) if ( out.indexOf( m[ k ] ) < 0 ) out.push( m[ k ] );
       }
     }
+    // (a layer that moves the bones of another region, registry "bones_with", brings them as hidden models:
+    // js/sections.js joinedSection; the choice itself, its id and name, stay as picked)
     return out;
   }
   function sameSet( a, b ) {

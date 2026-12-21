@@ -1,7 +1,7 @@
 {"src": "trunk_muscles",
  "about": "Textbook regions (Y Hà Nội 'Các cơ và mạc của cổ và thân' 2.1-2.5 and its chapter 'Thành ngực – bụng'; TA98 A04.3-A04.5): muscles of the back with the vertebral column; muscles of the thorax (diaphragm included) and of the abdominal wall, taught together as the thoracic and abdominal wall, with the thorax; pelvic diaphragm and perineum with the pelvis.",
  "dst": {
-  "back_muscles": {"nodes": ["t_back"], "layer_of": ["vertebral_column"], "label": {"vi": "Các cơ của lưng", "en": "Muscles of the back"}},
-  "thorax_muscles": {"nodes": ["t_thorax", "t_abdomen"], "layer_of": ["thorax"], "label": {"vi": "Các cơ thành ngực – bụng", "en": "Muscles of the thoracic and abdominal walls"}},
-  "pelvic_muscles": {"nodes": ["t_pelvic_floor"], "layer_of": ["pelvis"], "label": {"vi": "Các cơ hoành chậu hông và đáy chậu", "en": "Muscles of the pelvic diaphragm and perineum"}}
+  "back_muscles": {"nodes": ["t_back"], "layer_of": ["vertebral_column"], "bones_with": ["thorax", "pelvis", "upper_limb"], "label": {"vi": "Các cơ của lưng", "en": "Muscles of the back"}},
+  "thorax_muscles": {"nodes": ["t_thorax", "t_abdomen"], "layer_of": ["thorax"], "bones_with": ["vertebral_column", "pelvis", "upper_limb"], "label": {"vi": "Các cơ thành ngực – bụng", "en": "Muscles of the thoracic and abdominal walls"}},
+  "pelvic_muscles": {"nodes": ["t_pelvic_floor"], "layer_of": ["pelvis"], "bones_with": ["vertebral_column"], "label": {"vi": "Các cơ hoành chậu hông và đáy chậu", "en": "Muscles of the pelvic diaphragm and perineum"}}
  }}

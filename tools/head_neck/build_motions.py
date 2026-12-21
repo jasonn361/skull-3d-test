@@ -54,6 +54,9 @@ JOINT_ACTIONS = {
     'obliquus_capitis_superior': ['atlanto_occipital_extension'],
     'obliquus_capitis_inferior': ('side', ['atlanto_axial_rotation_right'], ['atlanto_axial_rotation_left']),
 }
+# (2026-12-18, the person: the head tilt) a muscle whose action plays the neck's whole tilt and turn at once plays a
+# share of them (js/muscle_motion.js "scale"), so the head moves the way the muscle pulls it and the muscle is not torn
+SCALE = {'sternocleidomastoid': 0.5}
 RADIAL = {'orbicularis_oris', 'orbicularis_oculi', 'superior_pharyngeal_constrictor', 'middle_pharyngeal_constrictor',
           'inferior_pharyngeal_constrictor'}
 NOT_MUSCLE = {'common_tendinous_ring', 'epicranial_aponeurosis'}  # a tendon ring and a sheet of tendon: move with their muscles
@@ -135,6 +138,9 @@ for mus in MUSCLES:
                     if mo.get('opposite') in J['motions']:
                         op = J['motions'][mo['opposite']]; O['motions'][mo['opposite']] = dict(op)
                 O['muscles'][pid] = ms
+                # the muscle's own words for its action on the card's Play row, not every segment's joint
+                O.setdefault('labels', {})[pid] = {'vi': mus['action'][0], 'en': mus['action'][1]}
+                if name in SCALE: O.setdefault('scale', {})[pid] = SCALE[name]
                 continue
         end, ax = fixed_end(name, side or 'r', mid, mus)
         cid = f'contract.{pid[7:]}'

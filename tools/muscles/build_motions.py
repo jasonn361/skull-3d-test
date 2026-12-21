@@ -31,8 +31,10 @@ kn_m, kn_l = L['femur.medial_epicondyle']['p'], L['femur.lateral_epicondyle']['p
 knee = mul(add(kn_m, kn_l), 0.5)
 head = L['femur.head']
 hip = sub(head['p'], mul(unit(head['n']), 0.022))  # the femoral head's centre: ~22 mm in from its surface
+# (2026-12-19) the ankle's axis by the malleoli's tips, as content/joints.json has it (tools/joints/build.py)
+_JA = json.load(open('content/joints.json'))['joints']['ankle_r']
 joints = {
-    'ankle_r': {'pivot': ankle, 'ml': unit(sub(ank_m, ank_l)), 'along': unit(sub(ankle, knee)), 'band': 0.03, 'order': 0},
+    'ankle_r': {'pivot': _JA['pivot'], 'ml': _JA['axis'], 'along': unit(sub(ankle, knee)), 'band': 0.03, 'order': 0},
     'knee_r': {'pivot': knee, 'ml': unit(sub(kn_m, kn_l)), 'along': unit(sub(ankle, knee)), 'band': 0.035, 'order': 1},
     'hip_r': {'pivot': hip, 'ml': unit(sub(kn_m, kn_l)), 'along': unit(sub(knee, hip)), 'band': 0.04, 'order': 2},
 }
@@ -125,9 +127,10 @@ acts(['mtp_2_abduction_medial', 'mtp_2_abduction_lateral'] + ['mtp_%d_abduction'
 # a muscle that moves many toe joints shows its action as one phrase (the action fact on its card), not every joint's
 import sys; sys.path.insert(0, 'tools/muscles'); import leg_info
 LABELS = {}
+# (2026-12-18, the person: the card says what the muscle moves) every muscle shows its action fact, not joint names
 for mid, lst in ACTS.items():
-    if len(lst) > 2:
-        a = leg_info.INFO[mid[len('muscle.'):-2]]['a']
+    a = leg_info.INFO.get(mid[len('muscle.'):-2], {}).get('a')
+    if a:
         LABELS[mid] = {'vi': a[1], 'en': a[0]}
 STATIC = M('iliotibial_tract', 'calcaneal_tendon')  # band and tendon: they move with their muscles, no action of their own
 
