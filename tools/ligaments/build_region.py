@@ -69,7 +69,7 @@ for s in D.SOURCES:
     if s['id'] not in have:
         src['sources'].append(s)
         have.add(s['id'])
-open(os.path.join(ROOT, 'content/sources.json'), 'w', encoding='utf-8').write(json.dumps(src, ensure_ascii=False) + '\n')
+open(os.path.join(ROOT, 'content/sources.json'), 'w', encoding='utf-8').write(json.dumps(src, ensure_ascii=False, indent=1) + '\n')   # the file's own layout
 
 # ---------------------------------------------------------------- what the bone region already says
 b_ent = {e['id']: e for e in read(f'content/{BR}/entities.json')['entities']}
@@ -269,7 +269,8 @@ write('content/index.json', idx, compact=True)
 man = read('tools/latin_names/manual.json')
 man.update(latin)
 with open(os.path.join(ROOT, 'tools/latin_names/manual.json'), 'w', encoding='utf-8') as f:
-    json.dump(man, f, ensure_ascii=False, sort_keys=True); f.write('\n')
+    # the file's own layout: one sorted key per line
+    f.write('{\n' + ',\n'.join(json.dumps(k, ensure_ascii=False) + ': ' + json.dumps(v, ensure_ascii=False) for k, v in sorted(man.items())) + '\n}\n')
 
 ax = read('tools/soft_landmarks/attach_extra.json')
 ax.update(attach)

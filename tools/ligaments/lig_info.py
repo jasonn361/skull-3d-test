@@ -128,3 +128,8 @@ import foot_data as _foot
 INFO.update(_foot.INFO)
 SOURCES.update(_foot.SOURCES)
 TIPS_SEARCHED = TIPS_SEARCHED + [s for s in _foot.TIPS_SEARCHED if s not in TIPS_SEARCHED]
+# the knee extras (2026-12-19): tools/ligaments/knee_data.py
+import knee_data as _knee
+INFO.update(_knee.INFO)
+SOURCES.update(_knee.SOURCES)
+TIPS_SEARCHED = TIPS_SEARCHED + [s for s in _knee.TIPS_SEARCHED if s not in TIPS_SEARCHED]

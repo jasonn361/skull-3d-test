@@ -276,6 +276,30 @@
    "fact": "f.l.superior_transverse_scapular.o"
   },
   {
+   "id": "r.l.inferior_transverse_scapular.scapula.spine",
+   "type": "attaches_to",
+   "a": "lig.inferior_transverse_scapular",
+   "b": "scapula.spine",
+   "depth": "core",
+   "fact": "f.l.inferior_transverse_scapular.o"
+  },
+  {
+   "id": "r.l.inferior_transverse_scapular.scapula.glenoid_cavity",
+   "type": "attaches_to",
+   "a": "lig.inferior_transverse_scapular",
+   "b": "scapula.glenoid_cavity",
+   "depth": "core",
+   "fact": "f.l.inferior_transverse_scapular.o"
+  },
+  {
+   "id": "r.l.inferior_transverse_scapular.scapula.spinoglenoid_notch",
+   "type": "attaches_to",
+   "a": "lig.inferior_transverse_scapular",
+   "b": "scapula.spinoglenoid_notch",
+   "depth": "core",
+   "fact": "f.l.inferior_transverse_scapular.o"
+  },
+  {
    "id": "r.l.elbow_capsule.humerus.condyle",
    "type": "attaches_to",
    "a": "lig.elbow_capsule",

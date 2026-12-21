@@ -18,7 +18,7 @@ from common import S, wp
 
 MID, BONES_REGION = 'upper_limb_ligaments', 'upper_limb'
 MORE_BONE_REGIONS = ['thorax']
-TIPS_SEARCHED = ['tma-sternoclavicular-joint', 'tma-acromioclavicular-joint', 'tma-shoulder-joint', 'kh-shoulder-joint', 'tma-elbow-joint', 'tma-wrist-joint', 'kh-wrist-joint', 'kh-intercarpal-joints', 'kh-cmc-joints', 'tma-mcp-joint', 'tma-pip-joint']
+TIPS_SEARCHED = ['rp-spinoglenoid-notch', 'tma-sternoclavicular-joint', 'tma-acromioclavicular-joint', 'tma-shoulder-joint', 'kh-shoulder-joint', 'tma-elbow-joint', 'tma-wrist-joint', 'kh-wrist-joint', 'kh-intercarpal-joints', 'kh-cmc-joints', 'tma-mcp-joint', 'tma-pip-joint']
 TITLE = ('Dây chằng chi trên', 'Ligaments of the upper limb')
 
 # Parts tree: upper-limb region node -> [(group card id or None, vi, en, [keys])]
@@ -28,7 +28,7 @@ TREE = {
                                                 'posterior_sternoclavicular', 'interclavicular', 'costoclavicular']),
         ('joint.acromioclavicular', None, None, ['acromioclavicular_capsule', 'acromioclavicular_disc', 'acromioclavicular', 'conoid', 'trapezoid']),
         ('joint.glenohumeral', None, None, ['shoulder_capsule', 'glenoid_labrum', 'coracohumeral', 'glenohumeral', 'transverse_humeral', 'coracoacromial']),
-        (None, None, None, ['superior_transverse_scapular']),
+        (None, None, None, ['superior_transverse_scapular', 'inferior_transverse_scapular']),
     ],
     'forearm': [
         ('joint.elbow', None, None, ['elbow_capsule', 'ulnar_collateral_elbow', 'radial_collateral_elbow', 'annular_radius', 'quadrate']),
@@ -202,6 +202,14 @@ L = {
            ['scapula.suprascapular_notch']),
         F=('It turns the suprascapular notch into a foramen; the suprascapular nerve passes below it and the suprascapular artery above it.',
            'Dây chằng biến khuyết vai thành một lỗ; thần kinh trên vai đi dưới dây chằng, động mạch trên vai đi trên.', ['wp-superior-transverse-scapular-ligament', 'kh-suprascapular-nerve'])),
+    'inferior_transverse_scapular': dict(
+        vi='dây chằng ngang vai dưới', en='inferior transverse scapular ligament', la='lig. transversum scapulae inferius', draft=True,
+        bones=['scapula'],
+        A=('The inferior transverse scapular ligament runs from the lateral border of the spine of the scapula to the back of the margin of the glenoid cavity, across the spinoglenoid notch.',
+           'Dây chằng ngang vai dưới đi từ bờ ngoài gai vai tới phần sau bờ ổ chảo, bắc ngang qua khuyết gai ổ chảo.', ['wp-inferior-transverse-ligament-of-scapula', 'rp-spinoglenoid-notch'],
+           ['scapula.spine', 'scapula.glenoid_cavity', 'scapula.spinoglenoid_notch']),
+        F=('With the scapula it forms an opening through which the suprascapular nerve and vessels pass into the infraspinous fossa.',
+           'Cùng với xương vai, dây chằng tạo thành một lỗ cho thần kinh và mạch trên vai đi qua vào hố dưới gai.', ['wp-inferior-transverse-ligament-of-scapula', 'rp-spinoglenoid-notch'])),
     # ---------------- elbow
     'elbow_capsule': dict(
         vi='bao khớp khuỷu', en='articular capsule of the elbow joint', la='capsula articularis', src=['vn-dai-cuong-he-van-dong'],
@@ -515,10 +523,11 @@ SOURCES = [
     S('vn-vinmec-khop-cung-don', 'Giải phẫu và dấu hiệu trật khớp cùng đòn (Vinmec)', 'vinmec', 'https://www.vinmec.com/vie/bai-viet/giai-phau-va-dau-hieu-trat-khop-cung-don-vi', lang='vi', use='names'),
     S('vn-vinmec-day-chang-cung-qua', 'Vai trò của dây chằng cùng quạ (Vinmec)', 'vinmec', 'https://www.vinmec.com/vie/bai-viet/vai-tro-cua-day-chang-cung-qua-vi', lang='vi', use='names'),
     S('vn-long-chau-co-tay', 'Cấu trúc giải phẫu cổ tay (Nhà thuốc Long Châu)', 'long chau', 'https://nhathuoclongchau.com.vn/bai-viet/cau-truc-giai-phau-co-tay.html', lang='vi', use='names'),
+    S('rp-spinoglenoid-notch', 'Spinoglenoid notch (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/spinoglenoid-notch', licence='CC BY-NC-SA 3.0'),
     S('tyh-trat-khop-vai', 'Trật khớp vai (testyhoc.vn)', 'testyhoc', 'https://testyhoc.vn/trat-khop-vai', lang='vi'),
 ] + wp(
     'Sternoclavicular joint', 'Interclavicular ligament', 'Costoclavicular ligament', 'Acromioclavicular joint', 'Acromioclavicular ligament', 'Conoid ligament',
-    'Trapezoid ligament', 'Coracoclavicular ligament', 'Coracoacromial ligament', 'Superior transverse scapular ligament', 'Shoulder joint', 'Glenoid labrum',
+    'Trapezoid ligament', 'Coracoclavicular ligament', 'Coracoacromial ligament', 'Superior transverse scapular ligament', 'Inferior transverse ligament of scapula', 'Shoulder joint', 'Glenoid labrum',
     'Coracohumeral ligament', 'Transverse humeral ligament', 'Elbow', 'Ulnar collateral ligament of elbow joint', 'Radial collateral ligament of elbow joint',
     'Annular ligament of radius', 'Quadrate ligament', 'Interosseous membrane of forearm', 'Oblique cord', 'Distal radioulnar articulation', 'Triangular fibrocartilage',
     'Wrist', 'Radial collateral ligament of wrist joint', 'Dorsal radiocarpal ligament', 'Palmar radiocarpal ligament', 'Palmar ulnocarpal ligament',

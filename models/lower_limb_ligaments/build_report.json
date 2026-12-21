@@ -18,12 +18,12 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 8958,
-   "vertices": 4790,
-   "bytes": 421948,
+   "triangles": 8960,
+   "vertices": 4801,
+   "bytes": 429252,
    "bbox": {
     "min": [
-     -0.1467,
+     -0.146822,
      0.008689,
      -0.067074
     ],
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 21978,
-   "vertices": 11303,
-   "bytes": 891092,
+   "triangles": 21964,
+   "vertices": 11306,
+   "bytes": 897860,
    "bbox": {
     "min": [
      -0.1467,
@@ -46,7 +46,7 @@
      -0.067166
     ],
     "max": [
-     -0.032232,
+     -0.032244,
      0.888882,
      0.128807
     ]
@@ -54,12 +54,12 @@
   },
   "full": {
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
-   "triangles": 44998,
-   "vertices": 22813,
-   "bytes": 1720096,
+   "triangles": 44996,
+   "vertices": 22822,
+   "bytes": 1727312,
    "bbox": {
     "min": [
-     -0.146768,
+     -0.146789,
      0.008682,
      -0.067193
     ],
@@ -79,13 +79,13 @@
     "Frenula capsulae.r"
    ],
    "triangles": {
-    "low": 652,
-    "medium": 1852,
+    "low": 574,
+    "medium": 1590,
     "full": 2242
    },
    "vertices": {
-    "low": 330,
-    "medium": 930,
+    "low": 291,
+    "medium": 799,
     "full": 1125
    },
    "bbox": {
@@ -113,13 +113,13 @@
     "Transverse part of iliofemoral ligament.r"
    ],
    "triangles": {
-    "low": 240,
-    "medium": 680,
+    "low": 210,
+    "medium": 584,
     "full": 1072
    },
    "vertices": {
-    "low": 124,
-    "medium": 344,
+    "low": 109,
+    "medium": 296,
     "full": 540
    },
    "bbox": {
@@ -146,13 +146,13 @@
     "Pubofemoral ligament.r"
    ],
    "triangles": {
-    "low": 144,
-    "medium": 392,
+    "low": 126,
+    "medium": 352,
     "full": 392
    },
    "vertices": {
-    "low": 74,
-    "medium": 198,
+    "low": 65,
+    "medium": 178,
     "full": 198
    },
    "bbox": {
@@ -179,13 +179,13 @@
     "Ischiofemoral ligament.r"
    ],
    "triangles": {
-    "low": 150,
-    "medium": 430,
+    "low": 132,
+    "medium": 368,
     "full": 672
    },
    "vertices": {
-    "low": 77,
-    "medium": 217,
+    "low": 68,
+    "medium": 186,
     "full": 338
    },
    "bbox": {
@@ -212,14 +212,14 @@
     "Zona orbicularis.r"
    ],
    "triangles": {
-    "low": 80,
-    "medium": 230,
-    "full": 1230
+    "low": 70,
+    "medium": 198,
+    "full": 908
    },
    "vertices": {
-    "low": 40,
-    "medium": 115,
-    "full": 615
+    "low": 35,
+    "medium": 99,
+    "full": 454
    },
    "bbox": {
     "min": [
@@ -228,14 +228,14 @@
      -0.024157
     ],
     "max": [
-     -0.090214,
-     0.85309,
-     0.005506
+     -0.090213,
+     0.853094,
+     0.005505
     ]
    },
    "center": [
-    -0.105659,
-    0.830602,
+    -0.105658,
+    0.830604,
     -0.009326
    ]
   },
@@ -245,13 +245,13 @@
     "Acetabular labrum.r"
    ],
    "triangles": {
-    "low": 264,
-    "medium": 750,
+    "low": 232,
+    "medium": 644,
     "full": 1408
    },
    "vertices": {
-    "low": 132,
-    "medium": 375,
+    "low": 116,
+    "medium": 322,
     "full": 704
    },
    "bbox": {
@@ -278,13 +278,13 @@
     "Transverse acetabular ligament.r"
    ],
    "triangles": {
-    "low": 124,
-    "medium": 354,
+    "low": 108,
+    "medium": 304,
     "full": 568
    },
    "vertices": {
-    "low": 64,
-    "medium": 179,
+    "low": 56,
+    "medium": 154,
     "full": 286
    },
    "bbox": {
@@ -311,13 +311,13 @@
     "Ligament of head of femur.r"
    ],
    "triangles": {
-    "low": 156,
-    "medium": 444,
+    "low": 138,
+    "medium": 382,
     "full": 854
    },
    "vertices": {
-    "low": 77,
-    "medium": 224,
+    "low": 68,
+    "medium": 193,
     "full": 429
    },
    "bbox": {
@@ -344,13 +344,13 @@
     "Articular capsule of knee joint.r"
    ],
    "triangles": {
-    "low": 890,
-    "medium": 2526,
+    "low": 782,
+    "medium": 2168,
     "full": 3338
    },
    "vertices": {
-    "low": 447,
-    "medium": 1265,
+    "low": 393,
+    "medium": 1086,
     "full": 1671
    },
    "bbox": {
@@ -378,13 +378,13 @@
     "Deep part of tibial collateral ligament.r"
    ],
    "triangles": {
-    "low": 242,
-    "medium": 690,
+    "low": 214,
+    "medium": 592,
     "full": 752
    },
    "vertices": {
-    "low": 127,
-    "medium": 351,
+    "low": 113,
+    "medium": 302,
     "full": 382
    },
    "bbox": {
@@ -444,13 +444,13 @@
     "Anterior cruciate ligament.r"
    ],
    "triangles": {
-    "low": 212,
-    "medium": 606,
+    "low": 188,
+    "medium": 520,
     "full": 1616
    },
    "vertices": {
-    "low": 138,
-    "medium": 335,
+    "low": 126,
+    "medium": 292,
     "full": 840
    },
    "bbox": {
@@ -477,13 +477,13 @@
     "Posterior cruciate ligament.r"
    ],
    "triangles": {
-    "low": 138,
-    "medium": 392,
+    "low": 120,
+    "medium": 336,
     "full": 788
    },
    "vertices": {
-    "low": 71,
-    "medium": 198,
+    "low": 62,
+    "medium": 170,
     "full": 396
    },
    "bbox": {
@@ -510,12 +510,12 @@
     "Medial meniscus.r"
    ],
    "triangles": {
-    "low": 190,
+    "low": 168,
     "medium": 284,
     "full": 284
    },
    "vertices": {
-    "low": 97,
+    "low": 86,
     "medium": 144,
     "full": 144
    },
@@ -543,12 +543,12 @@
     "Lateral meniscus.r"
    ],
    "triangles": {
-    "low": 218,
+    "low": 192,
     "medium": 468,
     "full": 468
    },
    "vertices": {
-    "low": 111,
+    "low": 98,
     "medium": 236,
     "full": 236
    },
@@ -576,13 +576,13 @@
     "Transverse ligament of knee.r"
    ],
    "triangles": {
-    "low": 118,
-    "medium": 336,
+    "low": 104,
+    "medium": 288,
     "full": 432
    },
    "vertices": {
-    "low": 59,
-    "medium": 168,
+    "low": 52,
+    "medium": 144,
     "full": 216
    },
    "bbox": {
@@ -609,12 +609,12 @@
     "Oblique popliteal ligament.r"
    ],
    "triangles": {
-    "low": 210,
+    "low": 184,
     "medium": 368,
     "full": 368
    },
    "vertices": {
-    "low": 107,
+    "low": 94,
     "medium": 186,
     "full": 186
    },
@@ -642,13 +642,13 @@
     "Arcuate popliteal ligament.r"
    ],
    "triangles": {
-    "low": 242,
-    "medium": 690,
+    "low": 214,
+    "medium": 592,
     "full": 1288
    },
    "vertices": {
-    "low": 123,
-    "medium": 347,
+    "low": 109,
+    "medium": 298,
     "full": 646
    },
    "bbox": {
@@ -670,18 +670,183 @@
    ]
   },
   {
+   "id": "lig.patellar_r",
+   "source_objects": [
+    "Patellar ligament (built).r"
+   ],
+   "triangles": {
+    "low": 212,
+    "medium": 588,
+    "full": 618
+   },
+   "vertices": {
+    "low": 108,
+    "medium": 296,
+    "full": 311
+   },
+   "bbox": {
+    "min": [
+     -0.100912,
+     0.370286,
+     -0.000814
+    ],
+    "max": [
+     -0.071538,
+     0.4235,
+     0.010067
+    ]
+   },
+   "center": [
+    -0.086225,
+    0.396893,
+    0.004627
+   ]
+  },
+  {
+   "id": "lig.anterior_meniscofemoral_r",
+   "source_objects": [
+    "Anterior meniscofemoral ligament (built).r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 124,
+    "full": 574
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 64,
+    "full": 289
+   },
+   "bbox": {
+    "min": [
+     -0.085042,
+     0.431633,
+     -0.040741
+    ],
+    "max": [
+     -0.064697,
+     0.445468,
+     -0.032172
+    ]
+   },
+   "center": [
+    -0.07487,
+    0.43855,
+    -0.036456
+   ]
+  },
+  {
+   "id": "lig.posterior_meniscofemoral_r",
+   "source_objects": [
+    "Posterior meniscofemoral ligament (built).r"
+   ],
+   "triangles": {
+    "low": 70,
+    "medium": 196,
+    "full": 576
+   },
+   "vertices": {
+    "low": 37,
+    "medium": 100,
+    "full": 290
+   },
+   "bbox": {
+    "min": [
+     -0.087227,
+     0.430548,
+     -0.05601
+    ],
+    "max": [
+     -0.062065,
+     0.453111,
+     -0.041453
+    ]
+   },
+   "center": [
+    -0.074646,
+    0.441829,
+    -0.048731
+   ]
+  },
+  {
+   "id": "lig.medial_patellar_retinaculum_r",
+   "source_objects": [
+    "Medial patellar retinaculum (built).r"
+   ],
+   "triangles": {
+    "low": 310,
+    "medium": 860,
+    "full": 908
+   },
+   "vertices": {
+    "low": 157,
+    "medium": 432,
+    "full": 456
+   },
+   "bbox": {
+    "min": [
+     -0.083204,
+     0.40991,
+     -0.020163
+    ],
+    "max": [
+     -0.03518,
+     0.468086,
+     0.013244
+    ]
+   },
+   "center": [
+    -0.059192,
+    0.438998,
+    -0.003459
+   ]
+  },
+  {
+   "id": "lig.lateral_patellar_retinaculum_r",
+   "source_objects": [
+    "Lateral patellar retinaculum (built).r"
+   ],
+   "triangles": {
+    "low": 256,
+    "medium": 714,
+    "full": 908
+   },
+   "vertices": {
+    "low": 130,
+    "medium": 359,
+    "full": 456
+   },
+   "bbox": {
+    "min": [
+     -0.114928,
+     0.409883,
+     -0.021986
+    ],
+    "max": [
+     -0.089635,
+     0.463208,
+     0.011415
+    ]
+   },
+   "center": [
+    -0.102281,
+    0.436545,
+    -0.005285
+   ]
+  },
+  {
    "id": "lig.superior_tibiofibular_capsule_r",
    "source_objects": [
     "Articular capsule of superior tibiofibular joint.r"
    ],
    "triangles": {
-    "low": 148,
-    "medium": 420,
+    "low": 130,
+    "medium": 360,
     "full": 560
    },
    "vertices": {
-    "low": 74,
-    "medium": 210,
+    "low": 65,
+    "medium": 180,
     "full": 280
    },
    "bbox": {
@@ -708,12 +873,12 @@
     "Anterior ligament of fibular head.r"
    ],
    "triangles": {
-    "low": 78,
+    "low": 68,
     "medium": 104,
     "full": 104
    },
    "vertices": {
-    "low": 41,
+    "low": 36,
     "medium": 54,
     "full": 54
    },
@@ -741,12 +906,12 @@
     "Posterior ligament of fibular head.r"
    ],
    "triangles": {
-    "low": 84,
+    "low": 72,
     "medium": 176,
     "full": 176
    },
    "vertices": {
-    "low": 44,
+    "low": 38,
     "medium": 90,
     "full": 90
    },
@@ -774,31 +939,31 @@
     "Interosseous membrane of leg.r"
    ],
    "triangles": {
-    "low": 568,
-    "medium": 1612,
-    "full": 8572
+    "low": 500,
+    "medium": 1384,
+    "full": 6334
    },
    "vertices": {
-    "low": 284,
-    "medium": 806,
-    "full": 4286
+    "low": 250,
+    "medium": 692,
+    "full": 3167
    },
    "bbox": {
     "min": [
-     -0.110494,
+     -0.110466,
      0.103226,
-     -0.042405
+     -0.042364
     ],
     "max": [
-     -0.087968,
+     -0.087984,
      0.395937,
-     -0.021033
+     -0.020988
     ]
    },
    "center": [
-    -0.099231,
+    -0.099225,
     0.249582,
-    -0.031719
+    -0.031676
    ]
   },
   {
@@ -807,12 +972,12 @@
     "Anterior tibiofibular ligament.r"
    ],
    "triangles": {
-    "low": 116,
+    "low": 102,
     "medium": 248,
     "full": 248
    },
    "vertices": {
-    "low": 60,
+    "low": 53,
     "medium": 126,
     "full": 126
    },
@@ -841,13 +1006,13 @@
     "Transverse tibiofibular ligament.r"
    ],
    "triangles": {
-    "low": 120,
-    "medium": 344,
+    "low": 106,
+    "medium": 296,
     "full": 352
    },
    "vertices": {
-    "low": 64,
-    "medium": 176,
+    "low": 57,
+    "medium": 152,
     "full": 180
    },
    "bbox": {
@@ -876,12 +1041,12 @@
     "Posterior tibiotalar ligament.r"
    ],
    "triangles": {
-    "low": 168,
+    "low": 148,
     "medium": 344,
     "full": 344
    },
    "vertices": {
-    "low": 92,
+    "low": 82,
     "medium": 180,
     "full": 180
    },
@@ -1008,13 +1173,13 @@
     "Talocalcaneal interosseous ligament.r"
    ],
    "triangles": {
-    "low": 82,
-    "medium": 234,
+    "low": 72,
+    "medium": 202,
     "full": 424
    },
    "vertices": {
-    "low": 45,
-    "medium": 121,
+    "low": 40,
+    "medium": 105,
     "full": 216
    },
    "bbox": {
@@ -1041,12 +1206,12 @@
     "Lateral talocalcaneal ligament.r"
    ],
    "triangles": {
-    "low": 54,
+    "low": 48,
     "medium": 56,
     "full": 56
    },
    "vertices": {
-    "low": 29,
+    "low": 26,
     "medium": 30,
     "full": 30
    },
@@ -1074,13 +1239,13 @@
     "Medial talocalcaneal ligament.r"
    ],
    "triangles": {
-    "low": 54,
-    "medium": 136,
+    "low": 48,
+    "medium": 134,
     "full": 136
    },
    "vertices": {
-    "low": 29,
-    "medium": 70,
+    "low": 26,
+    "medium": 69,
     "full": 70
    },
    "bbox": {
@@ -1140,12 +1305,12 @@
     "Talonavicular ligament.r"
    ],
    "triangles": {
-    "low": 70,
+    "low": 62,
     "medium": 136,
     "full": 136
    },
    "vertices": {
-    "low": 37,
+    "low": 33,
     "medium": 70,
     "full": 70
    },
@@ -1273,12 +1438,12 @@
     "Plantar calcaneocuboid ligament.r"
    ],
    "triangles": {
-    "low": 60,
+    "low": 54,
     "medium": 136,
     "full": 136
    },
    "vertices": {
-    "low": 32,
+    "low": 29,
     "medium": 70,
     "full": 70
    },
@@ -1306,13 +1471,13 @@
     "Long plantar ligament (built).r"
    ],
    "triangles": {
-    "low": 322,
-    "medium": 914,
+    "low": 282,
+    "medium": 784,
     "full": 2226
    },
    "vertices": {
-    "low": 159,
-    "medium": 455,
+    "low": 139,
+    "medium": 390,
     "full": 1111
    },
    "bbox": {
@@ -1669,13 +1834,13 @@
     "Dorsal tarsometatarsal ligaments.r"
    ],
    "triangles": {
-    "low": 102,
-    "medium": 292,
+    "low": 98,
+    "medium": 250,
     "full": 392
    },
    "vertices": {
-    "low": 59,
-    "medium": 154,
+    "low": 57,
+    "medium": 133,
     "full": 204
    },
    "bbox": {
@@ -1867,13 +2032,13 @@
     "Articular capsules of metatarsophalangeal joints.r"
    ],
    "triangles": {
-    "low": 398,
-    "medium": 1128,
+    "low": 348,
+    "medium": 968,
     "full": 1948
    },
    "vertices": {
-    "low": 209,
-    "medium": 574,
+    "low": 184,
+    "medium": 494,
     "full": 984
    },
    "bbox": {
@@ -1900,13 +2065,13 @@
     "Collateral metatarsophalangeal ligaments.r"
    ],
    "triangles": {
-    "low": 220,
-    "medium": 626,
+    "low": 198,
+    "medium": 538,
     "full": 1616
    },
    "vertices": {
-    "low": 130,
-    "medium": 333,
+    "low": 119,
+    "medium": 289,
     "full": 828
    },
    "bbox": {
@@ -1933,13 +2098,13 @@
     "Plantar metatarsophalangeal ligaments.r"
    ],
    "triangles": {
-    "low": 184,
-    "medium": 522,
+    "low": 162,
+    "medium": 448,
     "full": 880
    },
    "vertices": {
-    "low": 102,
-    "medium": 271,
+    "low": 91,
+    "medium": 234,
     "full": 450
    },
    "bbox": {
@@ -1966,12 +2131,12 @@
     "Deep transverse metatarsal ligament.r"
    ],
    "triangles": {
-    "low": 120,
+    "low": 106,
     "medium": 152,
     "full": 152
    },
    "vertices": {
-    "low": 68,
+    "low": 61,
     "medium": 84,
     "full": 84
    },
@@ -2001,14 +2166,14 @@
     "Articular capsule of interphalangeal joint of great toe.r"
    ],
    "triangles": {
-    "low": 288,
-    "medium": 820,
-    "full": 3624
+    "low": 252,
+    "medium": 704,
+    "full": 3228
    },
    "vertices": {
-    "low": 162,
-    "medium": 428,
-    "full": 1830
+    "low": 144,
+    "medium": 370,
+    "full": 1632
    },
    "bbox": {
     "min": [
@@ -2036,29 +2201,29 @@
    "triangles": {
     "low": 334,
     "medium": 556,
-    "full": 2416
+    "full": 1786
    },
    "vertices": {
     "low": 203,
     "medium": 314,
-    "full": 1244
+    "full": 929
    },
    "bbox": {
     "min": [
-     -0.146768,
+     -0.146789,
      0.010312,
-     0.074228
+     0.074216
     ],
     "max": [
      -0.068749,
      0.019572,
-     0.128658
+     0.128631
     ]
    },
    "center": [
-    -0.107759,
+    -0.107769,
     0.014942,
-    0.101443
+    0.101424
    ]
   },
   {
@@ -2068,12 +2233,12 @@
    ],
    "triangles": {
     "low": 182,
-    "medium": 434,
+    "medium": 372,
     "full": 1616
    },
    "vertices": {
     "low": 109,
-    "medium": 235,
+    "medium": 204,
     "full": 826
    },
    "bbox": {
