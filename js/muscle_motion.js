@@ -24,7 +24,7 @@ export const SHORT_COLOUR = '#D4231B', LONG_COLOUR = '#F0A92E';
 const REST_COLOUR = '#C9675C';
 const THICKEN = 0.75, THIN = 0.4; // (person 2026-12-18: exaggerated, so it is plain to see) at the full action, a share of each point's distance from the muscle's long axis
 const mixHex = ( a, b, k ) => '#' + new THREE.Color( a ).lerp( new THREE.Color( b ), k ).getHexString();
-const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3();
 
 const STERNUM = [ 'manubrium', 'sternum_body', 'xiphoid_process' ];
 
@@ -196,7 +196,12 @@ export class MuscleMotion {
     if ( e.skin ) {
       const w = e.skin.cart ? this._cartW( part, e.skin, R0 ) : this._skinWeights( part, e.skin.bones, R0 );
       _v3.set( 0, 0, 0 );
-      for ( const [ i, wi ] of w ) { const M = e.skin.M.get( e.skin.bones[ i ].id ); _v3.addScaledVector( M ? _v1.copy( P ).applyMatrix4( M ) : _v1.copy( P ), wi ); }
+      for ( const [ i, wi ] of w ) {
+        const b = e.skin.bones[ i ].id, ck = ! e.skin.cart && b.startsWith( 'cartilage.costal_' ) && this.plan?.get( b )?.skin;
+        // (a muscle on a costal cartilage, the rectus abdominis on the 5th-7th: it goes as the bent cartilage's point there)
+        if ( ck ) { for ( const [ rb, u ] of this._onCart( part, b, R0 ) ) { const M = ck.M.get( rb ); _v3.addScaledVector( M ? _v4.copy( P ).applyMatrix4( M ) : _v4.copy( P ), wi * u ); } continue; }
+        const M = e.skin.M.get( b ); _v3.addScaledVector( M ? _v1.copy( P ).applyMatrix4( M ) : _v1.copy( P ), wi );
+      }
       return P.copy( _v3 );
     }
     for ( const { j, M, band } of e.bends ) {
@@ -434,6 +439,24 @@ export class MuscleMotion {
       else out.set( b, ( out.get( b ) || 0 ) + v / sum );
     }
     return out;
+  }
+
+  // a point of another part (a muscle) as it rides on costal cartilage cid: that cartilage's weights there, as rigid
+  // bone ids (cached by point: per mesh or line array, by index)
+  _onCart( part, cid, R0 ) {
+    const vx = this._vx;
+    let arr = null;
+    if ( vx ) {
+      const wm = part._onCartG || ( part._onCartG = new WeakMap() );
+      arr = wm.get( vx.g );
+      if ( ! arr || arr.length !== vx.n ) { arr = new Array( vx.n ); wm.set( vx.g, arr ); }
+      const hit = arr[ vx.i ]?.[ cid ];
+      if ( hit ) return hit;
+    }
+    let w = [ ...this._cartAt( cid, R0.x, R0.y, R0.z ) ];
+    if ( ! w.length ) w = [ [ cid, 1 ] ];
+    if ( arr ) ( arr[ vx.i ] || ( arr[ vx.i ] = {} ) )[ cid ] = w;
+    return w;
   }
 
   // the same as indices into the skin's bones, heaviest first (cached by point: per mesh or line array, by index)
