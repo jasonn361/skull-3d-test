@@ -67,6 +67,10 @@
    "url": "content/vertebral_column_ligaments/pack.json"
   },
   {
+   "id": "larynx_ligaments",
+   "url": "content/larynx_ligaments/pack.json"
+  },
+  {
    "id": "thorax_ligaments",
    "url": "content/thorax_ligaments/pack.json"
   },
@@ -91,8 +95,16 @@
    "url": "content/larynx_cartilages/pack.json"
   },
   {
-   "id": "trunk_muscles",
-   "url": "content/trunk_muscles/pack.json"
+   "id": "pelvic_muscles",
+   "url": "content/pelvic_muscles/pack.json"
+  },
+  {
+   "id": "thorax_muscles",
+   "url": "content/thorax_muscles/pack.json"
+  },
+  {
+   "id": "back_muscles",
+   "url": "content/back_muscles/pack.json"
   }
  ]
 }

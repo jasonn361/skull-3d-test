@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "about": "Trunk muscle memory tips (tools/trunk_muscles/tips.py): real circulating mnemonics only, two sources each; \"checked\" lists the sources searched for the muscles with none.",
+ "parts": {},
+ "checked": {
+  "muscle.levator_ani": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.coccygeus": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.superficial_transverse_perineal": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.bulbospongiosus": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.ischiocavernosus": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.deep_transverse_perineal": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.external_urethral_sphincter": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ],
+  "muscle.external_anal_sphincter": [
+   {
+    "ref": "tma-pelvic-floor"
+   },
+   {
+    "ref": "sp-pelvic-floor"
+   },
+   {
+    "ref": "luc-pelvis-muscles"
+   },
+   {
+    "ref": "wp-anatomy-mnemonics"
+   },
+   {
+    "ref": "kh-mnemonics"
+   }
+  ]
+ }
+}

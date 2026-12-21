@@ -1,0 +1,232 @@
+{
+ "version": 1,
+ "pack": "larynx_ligaments",
+ "about": "where each ligament attaches (its \"Chỗ bám\" fact)",
+ "relations": [
+  {
+   "id": "r.l.cricothyroid_capsule.larynx.thyroid_cartilage.inferior_horn",
+   "type": "attaches_to",
+   "a": "lig.cricothyroid_capsule",
+   "b": "larynx.thyroid_cartilage.inferior_horn",
+   "depth": "core",
+   "fact": "f.l.cricothyroid_capsule.o"
+  },
+  {
+   "id": "r.l.cricothyroid_capsule.larynx.cricoid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.cricothyroid_capsule",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.l.cricothyroid_capsule.o"
+  },
+  {
+   "id": "r.l.cricoarytenoid_capsule.larynx.arytenoid_cartilage.base",
+   "type": "attaches_to",
+   "a": "lig.cricoarytenoid_capsule",
+   "b": "larynx.arytenoid_cartilage.base",
+   "depth": "core",
+   "fact": "f.l.cricoarytenoid_capsule.o"
+  },
+  {
+   "id": "r.l.cricoarytenoid_capsule.larynx.cricoid_cartilage.lamina",
+   "type": "attaches_to",
+   "a": "lig.cricoarytenoid_capsule",
+   "b": "larynx.cricoid_cartilage.lamina",
+   "depth": "core",
+   "fact": "f.l.cricoarytenoid_capsule.o"
+  },
+  {
+   "id": "r.l.thyrohyoid_membrane.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.thyrohyoid_membrane",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.thyrohyoid_membrane.o"
+  },
+  {
+   "id": "r.l.thyrohyoid_membrane.hyoid_bone.body",
+   "type": "attaches_to",
+   "a": "lig.thyrohyoid_membrane",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.l.thyrohyoid_membrane.o"
+  },
+  {
+   "id": "r.l.thyrohyoid_membrane.hyoid_bone.greater_horn",
+   "type": "attaches_to",
+   "a": "lig.thyrohyoid_membrane",
+   "b": "hyoid_bone.greater_horn",
+   "depth": "core",
+   "fact": "f.l.thyrohyoid_membrane.o"
+  },
+  {
+   "id": "r.l.quadrangular_membrane.larynx.epiglottis",
+   "type": "attaches_to",
+   "a": "lig.quadrangular_membrane",
+   "b": "larynx.epiglottis",
+   "depth": "core",
+   "fact": "f.l.quadrangular_membrane.o"
+  },
+  {
+   "id": "r.l.quadrangular_membrane.larynx.arytenoid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.quadrangular_membrane",
+   "b": "larynx.arytenoid_cartilage",
+   "depth": "core",
+   "fact": "f.l.quadrangular_membrane.o"
+  },
+  {
+   "id": "r.l.quadrangular_membrane.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.quadrangular_membrane",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.quadrangular_membrane.o"
+  },
+  {
+   "id": "r.l.conus_elasticus.larynx.cricoid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.conus_elasticus",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.l.conus_elasticus.o"
+  },
+  {
+   "id": "r.l.conus_elasticus.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.conus_elasticus",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.conus_elasticus.o"
+  },
+  {
+   "id": "r.l.conus_elasticus.larynx.arytenoid_cartilage.vocal_process",
+   "type": "attaches_to",
+   "a": "lig.conus_elasticus",
+   "b": "larynx.arytenoid_cartilage.vocal_process",
+   "depth": "core",
+   "fact": "f.l.conus_elasticus.o"
+  },
+  {
+   "id": "r.l.median_thyrohyoid.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.median_thyrohyoid",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.median_thyrohyoid.o"
+  },
+  {
+   "id": "r.l.median_thyrohyoid.hyoid_bone.body",
+   "type": "attaches_to",
+   "a": "lig.median_thyrohyoid",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.l.median_thyrohyoid.o"
+  },
+  {
+   "id": "r.l.lateral_thyrohyoid.larynx.thyroid_cartilage.superior_horn",
+   "type": "attaches_to",
+   "a": "lig.lateral_thyrohyoid",
+   "b": "larynx.thyroid_cartilage.superior_horn",
+   "depth": "core",
+   "fact": "f.l.lateral_thyrohyoid.o"
+  },
+  {
+   "id": "r.l.lateral_thyrohyoid.hyoid_bone.greater_horn",
+   "type": "attaches_to",
+   "a": "lig.lateral_thyrohyoid",
+   "b": "hyoid_bone.greater_horn",
+   "depth": "core",
+   "fact": "f.l.lateral_thyrohyoid.o"
+  },
+  {
+   "id": "r.l.median_cricothyroid.larynx.cricoid_cartilage.arch",
+   "type": "attaches_to",
+   "a": "lig.median_cricothyroid",
+   "b": "larynx.cricoid_cartilage.arch",
+   "depth": "core",
+   "fact": "f.l.median_cricothyroid.o"
+  },
+  {
+   "id": "r.l.median_cricothyroid.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.median_cricothyroid",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.median_cricothyroid.o"
+  },
+  {
+   "id": "r.l.vestibular.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.vestibular",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.vestibular.o"
+  },
+  {
+   "id": "r.l.vestibular.larynx.arytenoid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.vestibular",
+   "b": "larynx.arytenoid_cartilage",
+   "depth": "core",
+   "fact": "f.l.vestibular.o"
+  },
+  {
+   "id": "r.l.vocal.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.vocal",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.vocal.o"
+  },
+  {
+   "id": "r.l.vocal.larynx.arytenoid_cartilage.vocal_process",
+   "type": "attaches_to",
+   "a": "lig.vocal",
+   "b": "larynx.arytenoid_cartilage.vocal_process",
+   "depth": "core",
+   "fact": "f.l.vocal.o"
+  },
+  {
+   "id": "r.l.thyroepiglottic.larynx.epiglottis.stalk",
+   "type": "attaches_to",
+   "a": "lig.thyroepiglottic",
+   "b": "larynx.epiglottis.stalk",
+   "depth": "core",
+   "fact": "f.l.thyroepiglottic.o"
+  },
+  {
+   "id": "r.l.thyroepiglottic.larynx.thyroid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.thyroepiglottic",
+   "b": "larynx.thyroid_cartilage",
+   "depth": "core",
+   "fact": "f.l.thyroepiglottic.o"
+  },
+  {
+   "id": "r.l.hyoepiglottic.larynx.epiglottis",
+   "type": "attaches_to",
+   "a": "lig.hyoepiglottic",
+   "b": "larynx.epiglottis",
+   "depth": "core",
+   "fact": "f.l.hyoepiglottic.o"
+  },
+  {
+   "id": "r.l.hyoepiglottic.hyoid_bone.body",
+   "type": "attaches_to",
+   "a": "lig.hyoepiglottic",
+   "b": "hyoid_bone.body",
+   "depth": "core",
+   "fact": "f.l.hyoepiglottic.o"
+  },
+  {
+   "id": "r.l.cricotracheal.larynx.cricoid_cartilage",
+   "type": "attaches_to",
+   "a": "lig.cricotracheal",
+   "b": "larynx.cricoid_cartilage",
+   "depth": "core",
+   "fact": "f.l.cricotracheal.o"
+  }
+ ],
+ "notes": []
+}

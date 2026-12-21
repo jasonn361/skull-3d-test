@@ -813,6 +813,7 @@ function applyTheme() { document.documentElement.setAttribute( 'data-theme', sta
 // ---- controls ----
 // a section by id: a ready one, or a choice of the region and layer picker made now (js/mix.js)
 function sectionById( id ) {
+  id = window.SkullMix?.canon( REGISTRY, id ) ?? id;
   let entry = SECTIONS.find( ( e ) => e.id === id );
   if ( entry ) return entry;
   if ( ! window.SkullMix?.ensure( REGISTRY, id ) ) return null;
@@ -1829,6 +1830,16 @@ function sheetNext( from ) {
 
 function wireCard() {
   const el = $( 'card' ), handle = $( 'sheet-handle' ), head = el.querySelector( '.card-head' );
+  // the open sheet scrolls as one (css/app.css, "content first"): the handle, the name and the tabs
+  // stay on top at their own heights, read here
+  if ( window.ResizeObserver ) {
+    const tops = () => { el.style.setProperty( '--sh-handle', handle.offsetHeight + 'px' ); el.style.setProperty( '--sh-head', head.offsetHeight + 'px' ); };
+    const ro = new ResizeObserver( tops );
+    ro.observe( handle ); ro.observe( head );
+  }
+  // the card's own Put back can scroll out of sight: the floating one stands in (placePutBack)
+  let putbackQueued = false;
+  el.addEventListener( 'scroll', () => { if ( putbackQueued ) return; putbackQueued = true; requestAnimationFrame( () => { putbackQueued = false; placePutBack(); } ); }, { passive: true } );
   $( 'card-fold' ).addEventListener( 'click', () => {
     if ( isWide() ) setFold( ! el.classList.contains( 'folded' ) );
     else sheetTo( cardState.sheet === 'peek' ? 'half' : 'peek' );
