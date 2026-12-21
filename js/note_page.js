@@ -8,7 +8,7 @@ import { packPoints, unpackPoints } from './notes_pack.js';
 import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOrder, pagePlace, okPicView, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { fold } from './tree.js';
-import { t, fill, nameOf, getLang } from './i18n.js';
+import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { notice } from './ui.js';
 import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
@@ -1805,8 +1805,22 @@ class NotePage {
     const L = this.label;
     if ( ! L || ( L.v !== 2 && L.v !== 3 ) ) return [];
     const out = [ { cls: 'np-label-sub', x: 40, y: 88, text: fill( t( L.tier === 'more' ? 'label_more' : L.tier === 'names' ? 'label_names' : 'label_core' ), { i: ( L.sheet | 0 ) + 1, n: L.of | 0 } ) } ];
-    L.figs.forEach( ( f, i ) => out.push( { cls: 'np-label-fig', x: f.pic.x - TAG_GUTTER, y: f.pic.y - 22, w: f.pic.w + 2 * TAG_GUTTER,
-      text: String.fromCharCode( 65 + i ) + ' · ' + ( f.part ? nameOf( f.part ) + ' · ' : '' ) + t( f.name || 'fig_front' ) } ) );
+    // a narrow figure (a long bone seen from the side) widens its caption into the free room beside it,
+    // up to CAPTION_W and never past the figures beside it in its row or the page's margin (bug sweep
+    // 2026-12-19: "C · Nhìn từ ph…" was cut off over a thin femur)
+    const SW = this.page && this.page.sheet ? this.page.sheet.w : Infinity, CAPTION_W = 260;
+    L.figs.forEach( ( f, i ) => {
+      const own = f.pic.w + 2 * TAG_GUTTER, cx = f.pic.x + f.pic.w / 2;
+      let lo = 8, hi = SW - 8;
+      for ( const g of L.figs ) {
+        if ( g === f || g.pic.y > f.pic.y + 30 || g.pic.y + g.pic.h < f.pic.y - 30 ) continue; // another row
+        if ( g.pic.x + g.pic.w <= f.pic.x ) lo = Math.max( lo, g.pic.x + g.pic.w + 6 );
+        else if ( g.pic.x >= f.pic.x + f.pic.w ) hi = Math.min( hi, g.pic.x - 6 );
+      }
+      const half = Math.max( own / 2, Math.min( CAPTION_W / 2, cx - lo, hi - cx ) );
+      out.push( { cls: 'np-label-fig', x: cx - half, y: f.pic.y - 22, w: 2 * half,
+        text: String.fromCharCode( 65 + i ) + ' · ' + ( f.part ? nameOf( f.part ) + ' · ' : '' ) + t( f.name || 'fig_front' ) } );
+    } );
     return out;
   }
   setAnswers( on ) {
@@ -2562,7 +2576,7 @@ class NotePage {
     for ( const x of layer.querySelectorAll( '.np-full-head' ) ) x.remove();
     const head = el( 'div', 'np-full-head' );
     const words = el( 'div', 'np-full-words' );
-    words.append( el( 'span', 'np-full-title', nameOf( this.part.name ) ), el( 'span', 'np-full-hint', t( 'np_view_hint' ) ) );
+    words.append( el( 'span', 'np-full-title', nameCap( this.part.name ) ), el( 'span', 'np-full-hint', t( 'np_view_hint' ) ) );
     const snap = button( 'np-full-snap' );
     snap.id = 'np-full-snap';
     snap.append( icon( 'camera', 20 ), el( 'span', 'np-full-snap-word', t( 'np_full_snap' ) ) );
@@ -4765,7 +4779,7 @@ class NotePage {
   showHead( name, place ) {
     const n = this.pageHead && this.pageHead.querySelector( '.np-name' );
     if ( ! n || this.closed ) return;
-    if ( name == null ) { n.textContent = nameOf( this.headNames() ); this.syncHead(); this.root.classList.remove( 'np-other' ); return; }
+    if ( name == null ) { n.textContent = nameCap( this.headNames() ); this.syncHead(); this.root.classList.remove( 'np-other' ); return; }
     n.textContent = name;
     this.place.textContent = place;
     this.root.classList.add( 'np-other' );

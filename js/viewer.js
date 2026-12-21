@@ -73,6 +73,7 @@ const SEL_PULSE_PX = 1.5;
 // light mid-tone between them; teeth clean white with a soft warm-grey shade (only in the
 // gaps between them).
 // the soft tissue layers: spread apart on their own, apart from the bones (Viewer._spreadKind)
+const DYN_STEPS = 3; // the moving picture's steps between sharp and 1x (Viewer.lowRatio)
 const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel' ] );
 const SOFT_SPREAD = 3;
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
@@ -114,6 +115,8 @@ const GHOST_OPACITY = 0.25;
 // What moves and where to is worked out in js/spread.js from the parts' shapes and from the
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
+const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
+const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
 // free turning: how near a pole the camera may come (radians; the turn goes on past it)
@@ -640,10 +643,32 @@ export class Viewer {
   // changes when a movement starts or stops; only when the detail governor finds movement slow (moveScale under 1)
   // does it get smaller: one step to the old moving picture (1 CSS px a pixel), then three quarters of that. A
   // screen of 1 or less keeps the old sizes (moveScale times its own).
+  // (2026-12-18, perf pass 2) Between the sharp picture and the 1x one, the moving picture follows the frame rate
+  // (this._dyn, 0 sharp .. DYN_STEPS 1x): when moving frames come slower than the screen's refresh, one step smaller
+  // (at most one step in 0.4 s); when they come fast again, one step back after 2 s. A heavy view (several regions
+  // and layers, a muscle playing) moves smoothly at a softer picture; a light one stays sharp. At rest: always sharp.
   get lowRatio() {
     const base = Math.min( window.devicePixelRatio || 1, 1 ), hi = this.highRatio, s = this.moveScale;
     if ( hi <= base ) return base * s;
-    return s >= 1 ? hi : s >= 0.75 ? base : base * 0.75;
+    if ( s >= 1 ) return Math.round( ( hi - ( hi - base ) * ( this._dyn || 0 ) / DYN_STEPS ) * 100 ) / 100;
+    return s >= 0.75 ? base : base * 0.75;
+  }
+  // one moving frame drawn dt ms after the one before it: the moving picture's step (see lowRatio)
+  _dynFrame( dt ) {
+    if ( this.forcedRatio || this.moveScale < 1 || this.highRatio <= Math.min( window.devicePixelRatio || 1, 1 ) ) return;
+    const R = this.fpsMeter.refresh || 16.7, now = performance.now();
+    this._dynEma = this._dynEma ? this._dynEma * 0.75 + dt * 0.25 : dt;
+    this._dynN = ( this._dynN || 0 ) + 1;
+    if ( this._dynN < 4 || now - ( this._dynAt || 0 ) < 400 ) return;
+    const d = this._dyn || 0;
+    if ( this._dynEma > R * 1.3 && d < DYN_STEPS ) {
+      // back down soon after a step up: that step is not tried again for a while
+      if ( this._dynUp && now - this._dynAt < 1500 ) this._dynHold = now + 20000;
+      this._dyn = d + 1; this._dynUp = false;
+    } else if ( this._dynEma < R * 1.1 && d > 0 && now - this._dynAt > 2000 && now > ( this._dynHold || 0 ) ) {
+      this._dyn = d - 1; this._dynUp = true;
+    } else return;
+    this._dynAt = now; this._dynEma = 0; this._dynN = 0;
   }
   // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
   get moving() { return !! ( this._moving || this._glide || this.tween || this._offT || this._restTimer || this._ap.anim ); }
@@ -1724,6 +1749,8 @@ export class Viewer {
     }
     const changed = on !== a.on || ( on && id !== a.id );
     if ( on ) this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
+    if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planJob = null;
+    if ( on && this._planLater( id, ms, keep ) ) return;
     // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom), after the
     // last selection's own spread was undone if she moved nothing by hand (_apartNext)
     if ( on && keep && a.on ) a.to = this._apartNext( id );
@@ -1754,6 +1781,39 @@ export class Viewer {
     this.emit( 'rails', this.railState );
   }
 
+  // (perf, 2026-12-19: one pick in the whole body with every layer froze the page for up to a minute.) The
+  // plan of a large world (more than PLAN_STEPS_FROM parts) is worked out over many short turns of at most
+  // PLAN_SLICE_MS (its solids, then SpreadWorld.plannedSteps), between which the page draws and takes touches;
+  // when it is ready, the spread is aimed as it would have been at once. The same plan, only not all in one go.
+  // True while it is on its way (the aim waits for it); false when it can be made at once.
+  _planLater( id, ms, keep ) {
+    const W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
+    if ( ! W || W.parts.size <= PLAN_STEPS_FROM || ( ! W.missing().length && W.ready( id ) ) ) return false;
+    const j = this._planJob;
+    if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
+    const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
+    const step = () => {
+      if ( this._planJob !== job ) return;
+      const t = performance.now();
+      try {
+        let miss = job.g ? [] : W.missing();
+        while ( performance.now() - t < PLAN_SLICE_MS ) {
+          if ( miss.length ) { W.solid( miss.pop() ); continue; }
+          // (the view turned meanwhile: the plan is made for the new one)
+          if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
+          if ( job.g.next().done ) {
+            this._planJob = null;
+            if ( this.selected === id || this._ap.id === id ) this._apartAim( id, job.ms, job.keep );
+            return;
+          }
+        }
+      } catch ( e ) { this._planJob = null; console.error( e ); return; }
+      setTimeout( step, 0 );
+    };
+    setTimeout( step, 0 );
+    return true;
+  }
+
   // the direction from the model to the eye (model space), at the end of a flight that runs
   _eyeDir() {
     const d = this._direction(), s = Math.sin( d.phi );
@@ -1768,6 +1828,8 @@ export class Viewer {
   _apartLook( turned = false ) {
     const a = this._ap, W = this._ap.id ? this._world() : this._spreadWorld;
     if ( ! a.on || ! a.id || a.hand || a.base || ! a.plan || ! a.plan.aside ) return;
+    // (a part just picked whose spread waits for its outline frame: the last part's spread is not made again for this view, perf)
+    if ( this.selected && a.id !== this.selected ) return;
     const dir = this._eyeDir();
     if ( turned ) {
       if ( a.anim || this.tween ) return;
@@ -2079,10 +2141,11 @@ export class Viewer {
       // while nothing moves, so that a selection finds its spread ready
       this._prepDone = true;
       this._planOnce( W );
-      // (a soft layer's plans are not made ahead: one is made when its part is picked, and making them all, some
-      // 50 muscles of a tenth of a second or more each, kept the page busy long after it opened)
-      const soft = this._spreadKinds.size > 1 && W !== this._spreadWorlds?.get( 'hard' );
-      const wait = this._apartWait, plans = soft ? [] : W.unplanned();
+      // (2026-12-18, perf pass 2: no plans are made ahead any more, of any layer. Each one is a single task of 0.1 to
+      // 1 s, and the whole body's 190 bones kept the page stuttering for some 40 s after it opened; and a plan made
+      // ahead is for the view of that moment: the first turn of the model makes it stale. A plan is made when its
+      // part is picked, in a task after the frame that shows the pick.)
+      const wait = this._apartWait, plans = [];
       if ( wait && plans.includes( wait ) ) { W.planned( wait ); setTimeout( step, 0 ); return; }
       if ( wait ) setTimeout( () => this._apartGo(), 0 );
       if ( plans.length ) {
@@ -3020,6 +3083,7 @@ export class Viewer {
       clearTimeout( this._restTimer );
       this._restTimer = setTimeout( () => { this._restTimer = 0; this.requestRender(); }, 150 );
     }
+    if ( moving && wasMoving && follows ) this._dynFrame( dt );
     const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
     this.renderNow();

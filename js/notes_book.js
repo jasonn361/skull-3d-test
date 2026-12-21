@@ -9,7 +9,7 @@
 // Another region is a stop ("Vùng tiếp: ..."): the switch reloads the app, so it waits for one more
 // pull past it, or a tap. The order is notesOrder() of js/notes_ui.js (region, part, page).
 import { paintSheet } from './ink.js';
-import { t, fill, nameOf } from './i18n.js';
+import { fill, nameCap, nameOf, t } from './i18n.js';
 import { lookOf, openPage, toInk, paintBoxes, picHoles, keptPics, readBlob, goLabel, GO_ROOM, GO_PULL, el, button, icon, BLANK_SHEET } from './note_page.js';
 
 const $ = ( id ) => document.getElementById( id );
@@ -310,7 +310,7 @@ export class Book {
         const here = this.go && this.go.here, head = el( 'div', 'nb-join-head np-go-first-head' );
         const key = here && here.labelKey;
         if ( key ) head.append( el( 'span', 'nb-join-kind', t( key ) + ' · ' ) );
-        head.append( el( 'span', 'nb-join-where', nameOf( pg.part.name ) + ' · ' + fill( t( 'page_label' ), { n: pg.index || 1 } ) ) );
+        head.append( el( 'span', 'nb-join-where', nameCap( pg.part.name ) + ' · ' + fill( t( 'page_label' ), { n: pg.index || 1 } ) ) );
         const words = el( 'div', 'np-go-first' );
         words.append( head, el( 'span', 'np-go-endword', t( 'np_go_first' ) ) );
         end.classList.add( 'first' );

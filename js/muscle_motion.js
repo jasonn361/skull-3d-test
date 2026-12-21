@@ -199,11 +199,28 @@ export class MuscleMotion {
       return P.copy( _v3 );
     }
     for ( const { j, M, band } of e.bends ) {
-      const s = _v1.set( ...j.pivot ).sub( R0 ).negate().dot( _v2.set( ...j.along ).normalize() );
-      const w = smooth( - band, band * 0.2, s ); // (fully turned just past the joint: the tendons on the top of the foot run close to its level)
+      const w = this._bendW( j, band, R0 );
       if ( w > 0 ) P.lerp( _v3.copy( P ).applyMatrix4( M ), w );
     }
     return P;
+  }
+
+  // how far a resting point turns with a joint: 0 before it .. 1 just past it (fully turned just past the joint: the
+  // tendons on the top of the foot run close to its level). (perf pass 2: the same for a point on every frame, so it
+  // is kept by the point's index while a mesh or a run of lines is bent)
+  _bendW( j, band, R0 ) {
+    const vx = this._vx;
+    let a = null;
+    if ( vx?.ix ) {
+      const all = vx.ix.bw || ( vx.ix.bw = new Map() );
+      a = all.get( j );
+      if ( ! a || a.band !== band ) { all.set( j, a = new Float32Array( vx.n ).fill( -1 ) ); a.band = band; a.max = 0; a.left = vx.n; }
+      if ( a[ vx.i ] >= 0 ) return a[ vx.i ];
+    }
+    const s = _v1.set( j.pivot[ 0 ], j.pivot[ 1 ], j.pivot[ 2 ] ).sub( R0 ).negate().dot( _v2.set( j.along[ 0 ], j.along[ 1 ], j.along[ 2 ] ).normalize() );
+    const w = smooth( - band, band * 0.2, s );
+    if ( a ) { a[ vx.i ] = w; if ( w > a.max ) a.max = w; a.left --; }
+    return w;
   }
 
   // the bones a muscle lies on at rest: one of its points within 4 mm of the bone's surface
@@ -317,6 +334,7 @@ export class MuscleMotion {
   // the caches by point index of one array of points (a mesh's geometry, a run of drawn lines): the distance to the
   // nearest bone (d, -1: not yet) and the bone weights (w)
   _ix( part, vx ) {
+    if ( vx.part === part && vx.ix ) return vx.ix; // (the one in use, found once per mesh or run)
     const all = part._ixs || ( part._ixs = new WeakMap() );
     let ix = all.get( vx.g );
     if ( ! ix ) all.set( vx.g, ix = { d: new Float32Array( vx.n ).fill( -1 ), r: new Float32Array( vx.n ).fill( -1 ), w: new Array( vx.n ), bones: null } );
@@ -508,8 +526,23 @@ export class MuscleMotion {
     const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' );
     const R0 = new THREE.Vector3(), P = new THREE.Vector3(), N = new THREE.Vector3(), Q = new THREE.Vector3();
     const nr = new THREE.Matrix3();
-    const vx = this._vx = { g, n: pos.count, i: 0 };
+    const vx = this._vx = { g, n: pos.count, i: 0, part: null, ix: null };
+    vx.ix = this._ix( part, vx ); vx.part = part;
     const c0 = this._corr?.get( id ), corr = c0 && c0.g === g ? c0.c : null;
+    // (perf pass 2) a muscle that only lies across a joint's plane, none of its points past it (the face's muscles
+    // for the jaw's joint: 100 of them, all still): nothing to bend, once its weights are known
+    // (and one that follows bones none of which turns in this motion: the face's muscles over the still skull)
+    if ( ! corr && ! e.k && ! e.contract && e.skin && e.skin.bones.every( ( b ) => ! e.skin.M.get( b.id ) ) ) {
+      this._vx = null;
+      if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; g.userData.bent = false; }
+      return;
+    }
+    if ( ! corr && ! e.k && ! e.contract && ! e.skin && e.bends.length && e.bends.every( ( b ) => { const a = vx.ix.bw?.get( b.j ); return a && a.left <= 0 && a.max === 0; } ) ) {
+      this._vx = null;
+      if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; g.userData.bent = false; }
+      return;
+    }
+    s.bent = true;
     for ( let i = 0; i < pos.count; i ++ ) {
       vx.i = i;
       R0.fromArray( s.pos, i * 3 );
@@ -521,10 +554,9 @@ export class MuscleMotion {
         if ( e.skin ) {   // (the normal follows the nearest bone's turn)
           const w = this._skinWeights( part, e.skin.bones, R0 ), M = e.skin.M.get( e.skin.bones[ w[ 0 ][ 0 ] ].id );
           if ( M ) { nr.setFromMatrix4( M ); N.applyMatrix3( nr ).normalize(); }
-        } else for ( const { j, M, band } of e.bends ) {
-          const sd = _v1.set( ...j.pivot ).sub( R0 ).negate().dot( _v2.set( ...j.along ).normalize() );
-          const w = smooth( - band, band * 0.2, sd );
-          if ( w > 0 ) { nr.setFromMatrix4( M ); Q.copy( N ).applyMatrix3( nr ); N.lerp( Q, w ).normalize(); }
+        } else for ( const b of e.bends ) {
+          const w = this._bendW( b.j, b.band, R0 );
+          if ( w > 0 ) { Q.copy( N ).applyMatrix3( b.nr || ( b.nr = new THREE.Matrix3().setFromMatrix4( b.M ) ) ); N.lerp( Q, w ).normalize(); }
         }
         nrm.setXYZ( i, N.x, N.y, N.z );
       }
@@ -728,7 +760,8 @@ export class MuscleMotion {
         const [ a0, b0 ] = rest.saved.get( slot );
         for ( const [ src, dst ] of [ [ a0, A ], [ b0, B ] ] ) {
           // (perf: the end points' weights cached by index, as a mesh's points; src is this run's own resting copy)
-          const vx = this._vx = { g: src, n, i: 0 };
+          const vx = this._vx = { g: src, n, i: 0, part: null, ix: null };
+          vx.ix = this._ix( part, vx ); vx.part = part;
           for ( let i = 0; i < n; i ++ ) {
             vx.i = i;
             R0.fromArray( src, i * 3 );
