@@ -199,7 +199,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.iliofemoral": [
    "tma-hip-joint",
@@ -208,7 +211,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.pubofemoral": [
    "tma-hip-joint",
@@ -217,7 +223,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.ischiofemoral": [
    "tma-hip-joint",
@@ -226,7 +235,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.zona_orbicularis": [
    "tma-hip-joint",
@@ -235,7 +247,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.acetabular_labrum": [
    "tma-hip-joint",
@@ -244,7 +259,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.transverse_acetabular": [
    "tma-hip-joint",
@@ -253,7 +271,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.head_of_femur": [
    "tma-hip-joint",
@@ -262,7 +283,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.knee_capsule": [
    "tma-hip-joint",
@@ -271,7 +295,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.tibial_collateral": [
    "tma-hip-joint",
@@ -280,7 +307,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.fibular_collateral": [
    "tma-hip-joint",
@@ -289,7 +319,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.medial_meniscus": [
    "tma-hip-joint",
@@ -298,7 +331,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.lateral_meniscus": [
    "tma-hip-joint",
@@ -307,7 +343,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.transverse_knee": [
    "tma-hip-joint",
@@ -316,7 +355,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.oblique_popliteal": [
    "tma-hip-joint",
@@ -325,7 +367,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.arcuate_popliteal": [
    "tma-hip-joint",
@@ -334,7 +379,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.superior_tibiofibular_capsule": [
    "tma-hip-joint",
@@ -343,7 +391,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.anterior_fibular_head": [
    "tma-hip-joint",
@@ -352,7 +403,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.posterior_fibular_head": [
    "tma-hip-joint",
@@ -361,7 +415,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.interosseous_membrane_leg": [
    "tma-hip-joint",
@@ -370,7 +427,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.anterior_tibiofibular": [
    "tma-hip-joint",
@@ -379,7 +439,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.posterior_tibiofibular": [
    "tma-hip-joint",
@@ -388,7 +451,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.deltoid": [
    "tma-hip-joint",
@@ -397,7 +463,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.anterior_talofibular": [
    "tma-hip-joint",
@@ -406,7 +475,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.calcaneofibular": [
    "tma-hip-joint",
@@ -415,7 +487,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.posterior_talofibular": [
    "tma-hip-joint",
@@ -424,7 +499,10 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ],
   "lig.interosseous_talocalcaneal": [
    "tma-hip-joint",
@@ -433,7 +511,394 @@
    "kh-knee-joint",
    "tma-ankle-joint",
    "kh-ankle-joint",
-   "epomedicine-cruciate-mnemonics"
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.lateral_talocalcaneal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.medial_talocalcaneal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.posterior_talocalcaneal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.talonavicular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_calcaneonavicular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.bifurcate": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.dorsal_calcaneocuboid": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_calcaneocuboid": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.long_plantar": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.dorsal_cuboideonavicular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_cuboideonavicular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.dorsal_cuneonavicular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_cuneonavicular": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.dorsal_intercuneiform": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_intercuneiform": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.interosseous_intercuneiform": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.dorsal_cuneocuboid": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_cuneocuboid": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.interosseous_cuneocuboid": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.dorsal_tarsometatarsal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_tarsometatarsal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.interosseous_cuneometatarsal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.dorsal_metatarsal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.plantar_metatarsal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.interosseous_metatarsal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.mtp_capsules": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.mtp_collateral": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.mtp_plantar": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.deep_transverse_metatarsal": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.ip_capsules_foot": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.ip_collateral_foot": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
+  ],
+  "lig.ip_plantar_foot": [
+   "tma-hip-joint",
+   "kh-hip-joint",
+   "tma-knee-joint",
+   "kh-knee-joint",
+   "tma-ankle-joint",
+   "kh-ankle-joint",
+   "epomedicine-cruciate-mnemonics",
+   "kh-foot-joints",
+   "kh-subtalar-joint",
+   "tma-subtalar-joint"
   ]
  }
 }

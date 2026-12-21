@@ -120,3 +120,11 @@ INFO = {
 COPY_TIPS = {'anterior_cruciate': ['femur.intercondylar_fossa.t4', 'femur.intercondylar_fossa.r2'],
              'posterior_cruciate': ['femur.intercondylar_fossa.t4', 'femur.intercondylar_fossa.r2']}
 TIPS_SEARCHED = ['tma-hip-joint', 'kh-hip-joint', 'tma-knee-joint', 'kh-knee-joint', 'tma-ankle-joint', 'kh-ankle-joint', 'epomedicine-cruciate-mnemonics']
+
+# the foot (2026-12-19): tools/ligaments/foot_data.py
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import foot_data as _foot
+INFO.update(_foot.INFO)
+SOURCES.update(_foot.SOURCES)
+TIPS_SEARCHED = TIPS_SEARCHED + [s for s in _foot.TIPS_SEARCHED if s not in TIPS_SEARCHED]

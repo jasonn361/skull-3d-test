@@ -131,6 +131,291 @@
     ]
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "lig.lateral_talocalcaneal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sên gót ngoài",
+    "en": "lateral talocalcaneal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.medial_talocalcaneal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sên gót trong",
+    "en": "medial talocalcaneal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.posterior_talocalcaneal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sên gót sau",
+    "en": "posterior talocalcaneal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.talonavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sên ghe",
+    "en": "talonavicular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.plantar_calcaneonavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gót ghe gan chân",
+    "en": "plantar calcaneonavicular ligament",
+    "vi_alt": [
+     "dây chằng lò xo"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.bifurcate",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chẻ đôi",
+    "en": "bifurcate ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_calcaneocuboid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gót hộp mu chân",
+    "en": "dorsal calcaneocuboid ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.plantar_calcaneocuboid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gót hộp gan chân",
+    "en": "plantar calcaneocuboid ligament",
+    "vi_alt": [
+     "dây chằng gan chân ngắn"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.dorsal_cuboideonavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng hộp ghe mu chân",
+    "en": "dorsal cuboideonavicular ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.plantar_cuboideonavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng hộp ghe gan chân",
+    "en": "plantar cuboideonavicular ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_cuneonavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng chêm ghe mu chân",
+    "en": "dorsal cuneonavicular ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.plantar_cuneonavicular",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng chêm ghe gan chân",
+    "en": "plantar cuneonavicular ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_intercuneiform",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng gian chêm mu chân",
+    "en": "dorsal intercuneiform ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.plantar_intercuneiform",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng gian chêm gan chân",
+    "en": "plantar intercuneiform ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.interosseous_intercuneiform",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng gian chêm gian cốt",
+    "en": "intercuneiform interosseous ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_cuneocuboid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chêm hộp mu chân",
+    "en": "dorsal cuneocuboid ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.plantar_cuneocuboid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chêm hộp gan chân",
+    "en": "plantar cuneocuboid ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.interosseous_cuneocuboid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chêm hộp gian cốt",
+    "en": "cuneocuboid interosseous ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_tarsometatarsal",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng cổ chân – đốt bàn chân mu chân",
+    "en": "dorsal tarsometatarsal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.plantar_tarsometatarsal",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng cổ chân – đốt bàn chân gan chân",
+    "en": "plantar tarsometatarsal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.interosseous_cuneometatarsal",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng chêm – đốt bàn chân gian cốt",
+    "en": "cuneometatarsal interosseous ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.dorsal_metatarsal",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng đốt bàn chân mu chân",
+    "en": "dorsal metatarsal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.plantar_metatarsal",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng đốt bàn chân gan chân",
+    "en": "plantar metatarsal ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.interosseous_metatarsal",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng đốt bàn chân gian cốt",
+    "en": "metatarsal interosseous ligaments"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.mtp_capsules",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao các khớp đốt bàn chân – đốt ngón chân",
+    "en": "articular capsules of the metatarsophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.mtp_collateral",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng bên khớp đốt bàn chân – đốt ngón chân",
+    "en": "collateral ligaments of the metatarsophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.mtp_plantar",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng gan chân khớp đốt bàn chân – đốt ngón chân",
+    "en": "plantar ligaments of the metatarsophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.deep_transverse_metatarsal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đốt bàn chân ngang sâu",
+    "en": "deep transverse metatarsal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.ip_capsules_foot",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao các khớp gian đốt ngón chân",
+    "en": "articular capsules of the interphalangeal joints of the foot"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.ip_collateral_foot",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng bên khớp gian đốt ngón chân",
+    "en": "collateral ligaments of the interphalangeal joints of the foot"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.ip_plantar_foot",
+   "layer": "ligament",
+   "names": {
+    "vi": "các dây chằng gan chân khớp gian đốt ngón chân",
+    "en": "plantar ligaments of the interphalangeal joints of the foot"
+   },
+   "vi_status": "draft"
   }
  ]
 }
