@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { followLocal } from './follow.js';
 
 // The landmark points themselves (no drawing: the regions of js/regions.js show them). Kept for
 // the camera pose that looks at a landmark and for the test whether another bone covers it.
@@ -36,7 +37,7 @@ export class LandmarkPins {
     const mesh = pin && this.viewer.parts.get( pin.record.part ).mesh;
     if ( ! mesh ) return null;
     mesh.updateWorldMatrix( true, false );
-    return pin.local.clone().applyMatrix4( mesh.matrixWorld );
+    return followLocal( mesh, pin.local, this._follow ||= new Map(), new THREE.Vector3() ).applyMatrix4( mesh.matrixWorld );
   }
 
   project( id ) {
@@ -83,7 +84,7 @@ export class LandmarkPins {
       offset += 3;
     }
     // fitOutline expects model-space points. Use current spread and slide matrices of the bone.
-    sample.copy( pin.local ).applyMatrix4( mesh.matrix ).toArray( points, offset );
+    followLocal( mesh, pin.local, this._follow ||= new Map(), sample ).applyMatrix4( mesh.matrix ).toArray( points, offset );
     // A section that frames a part by its bounding sphere (the lower limb) frames the landmark's
     // bone the same way, so the margin and the rail arrows stay as for a plain selection.
     const sphere = viewer.section.focusFit === 'sphere' && viewer.stressCount === 1 ? viewer.fitSphere( pin.record.part ) : null;
