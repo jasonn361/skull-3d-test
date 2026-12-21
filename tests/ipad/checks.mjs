@@ -229,6 +229,43 @@ export const CHECKS = [
       t.ok( ! r.kept.includes( 'full' ), 'the detailed copy of the whole body is not loaded ahead (in memory: ' + r.kept.join( ', ' ) + ')' );
       t.ok( r.frame < 15, 'one frame of ' + r.parts + ' parts takes ' + r.frame + ' ms of the page\'s own work (budget 15)' );
       await t.shot( 'whole-body' );
+      // (person, 2026-12-21: "optimize performance ... so outlines can be used with all layers and regions turned
+      // on".) The outlines' off-screen picture drew every part once more, one draw each (534 draws, about as much
+      // of the page's own work again as the frame itself). Now the parts go as one batch: a handful of draws, and
+      // the picture is the same to the pixel as drawing them one by one, at rest, with a part picked and spread.
+      const inkCheck = () => p.evaluate( async () => {
+        const v = window.skullApp.viewer, R = v.renderer, ink = v.ink;
+        const grab = () => { const g = ink.target, px = new Uint8Array( g.width * g.height * 4 ); R.readRenderTargetPixels( g, 0, 0, g.width, g.height, px ); return px; };
+        for ( let i = 0; i < 40 && ! ink._batch; i ++ ) { v.renderNow(); await new Promise( ( ok ) => setTimeout( ok, 250 ) ); }
+        let diff = 0, drawn = 0, calls = 0, batched = 0;
+        for ( let k = 0; k < 3; k ++ ) {
+          v.controls._rotateLeft( 0.8 ); v.controls.update();
+          v.renderNow(); const A = grab(); calls = Math.max( calls, ink.lastCalls ); batched = ink.lastBatched;
+          ink.oneByOne = true; v.renderNow(); const B = grab(); ink.oneByOne = false;
+          for ( let i = 0; i < A.length; i += 4 ) { if ( A[ i ] !== B[ i ] || A[ i + 1 ] !== B[ i + 1 ] || A[ i + 2 ] !== B[ i + 2 ] || A[ i + 3 ] !== B[ i + 3 ] ) diff ++; if ( B[ i ] !== 255 ) drawn ++; }
+        }
+        v.controls._rotateLeft( - 2.4 ); v.controls.update(); v.renderNow();
+        let shown = 0; for ( const q of v.parts.values() ) if ( q.mesh && q.mesh.visible && ! q.faded ) shown ++;
+        return { active: ink.active, diff, drawn, calls, batched, shown };
+      } );
+      const ink0 = await inkCheck();
+      t.ok( ink0.active && ink0.batched === ink0.shown && ink0.calls <= 4, 'with outlines on, the outlines\' picture of ' + ink0.shown + ' parts takes ' + ink0.calls + ' draws (' + ink0.batched + ' parts in one batch; 534 draws before)' );
+      t.ok( ink0.drawn > 50000 && ink0.diff === 0, 'the outlines\' picture is the same to the pixel as with every part drawn on its own (' + ink0.diff + ' pixels differ, ' + ink0.drawn + ' compared on the model, 3 angles)' );
+      const inkMs = await p.evaluate( () => {
+        const v = window.skullApp.viewer, R = v.renderer, w = v.width, h = v.height, was = v.outlines;
+        R.setSize( 1, 1, false );
+        const on = [], off = [];
+        for ( let i = 0; i < 80; i ++ ) {
+          v.outlines = i % 2 === 0; v.applyVisibility();
+          v.controls._rotateLeft( 0.01 ); v.controls.update();
+          const a = performance.now(); v.renderNow(); ( v.outlines ? on : off ).push( performance.now() - a );
+        }
+        v.outlines = was; v.applyVisibility();
+        R.setSize( w, h, false ); v.width = 0; v.resize();
+        const med = ( x ) => { x.sort( ( a, b ) => a - b ); return x[ x.length >> 1 ]; };
+        return { on: +med( on ).toFixed( 1 ), off: +med( off ).toFixed( 1 ) };
+      } );
+      t.ok( inkMs.on - inkMs.off < Math.max( 2, inkMs.off * 0.6 ), 'outlines add ' + ( inkMs.on - inkMs.off ).toFixed( 1 ) + ' ms to a frame\'s own work of ' + inkMs.off + ' ms (they added about 3 ms, as much as 80% again, before)' );
       // (person, 2026-12-19: "when selecting a part with a lot of layer on, the spread ... lags and freezes for 10s+";
       // it was 30 to 67 s here.) Picking a bone and a muscle: the pick itself is quick, the page never stops for
       // long while the spread is worked out, and the spread comes, with no two parts left inside each other.
@@ -269,6 +306,9 @@ export const CHECKS = [
         t.ok( x.spread, x.id + ': the spread comes (' + x.came + ' ms)' );
         t.ok( ! x.left, x.id + ': no two parts are left inside each other (' + x.left + ')' );
       }
+      // the outlines' picture again with the last part picked and spread (other layers see-through, parts moved)
+      const ink1 = await inkCheck();
+      t.ok( ink1.batched === ink1.shown && ink1.calls <= 4 && ink1.drawn > 20000 && ink1.diff === 0, 'with a part picked and spread, the outlines\' picture (' + ink1.shown + ' parts, ' + ink1.calls + ' draws) is the same to the pixel as with every part drawn on its own (' + ink1.diff + ' pixels differ of ' + ink1.drawn + ')' );
     },
   },
   {

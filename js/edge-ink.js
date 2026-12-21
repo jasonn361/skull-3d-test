@@ -39,6 +39,21 @@ void main() {
   gl_Position = projectionMatrix * mv;
 }`;
 
+// the same for the parts drawn as one batch (2026-12-21, see _makeBatch): the part's number and
+// its place come from the batch's own tables; the place is the part's model-view matrix, made on
+// the CPU as three makes it for a part drawn on its own, so the picture is the same to the pixel
+const ID_VERT_BATCH = /* glsl */`
+varying float vZ;
+#include <batching_pars_vertex>
+varying float vId;
+void main() {
+  #include <batching_vertex>
+  vId = getBatchingColor( getIndirectIndex( gl_DrawID ) ).r;
+  vec4 mv = batchingMatrix * vec4( position, 1.0 );
+  vZ = - mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+
 // r: the part (its number / 255, 128 added on a tooth; 1 = background), gba: the distance from the camera / uFar, 24 bits
 const ID_FRAG = /* glsl */`
 // edge-ink
@@ -51,6 +66,16 @@ void main() {
   e.xy -= e.yz / 255.0;
   gl_FragColor = vec4( uId, e );
 }`;
+const ID_FRAG_BATCH = ID_FRAG.replace( '// edge-ink', '// ink-batch' ).replace( 'uniform float uId;', 'varying float vId;' ).replace( 'vec4( uId, e )', 'vec4( vId, e )' );
+
+// (2026-12-21) from this many parts on, the off-screen picture draws them as one batch: one draw
+// for all of them in place of one per part (the whole body, every layer: 833 parts, which cost
+// about as much again as the frame itself in the browser's own work)
+const BATCH_FROM = 64;
+// a part that came, went or changed its level of detail: the batch is made again once the
+// parts have stayed the same this long (until then, the parts not in it are drawn one by one)
+const BATCH_WAIT_MS = 600;
+const noRaycast = () => {};
 
 const INK_VERT = /* glsl */`
 void main() {
@@ -279,7 +304,7 @@ export class EdgeInk {
     } );
   }
 
-  // the material that writes a part's number and distance
+  // the material that writes a part's number and distance (a part drawn on its own)
   idMaterial( slot, fine ) {
     return new THREE.ShaderMaterial( {
       name: 'partid',
@@ -288,6 +313,151 @@ export class EdgeInk {
       side: THREE.DoubleSide,
       uniforms: { uId: { value: ( ( slot % 127 ) + ( fine ? 128 : 0 ) ) / 255 }, uFar: this.far },
     } );
+  }
+
+  // the parts as one batch (a copy of their shapes), made when there are many of them
+  _makeBatch( meshes ) {
+    this._dropBatch();
+    let nv = 0, ni = 0;
+    const list = [], skip = new Set();
+    this._batchTried = meshes.length;
+    for ( const m of meshes ) {
+      const g = m.geometry, pos = g && g.getAttribute( 'position' );
+      if ( ! pos || pos.itemSize !== 3 || pos.isInterleavedBufferAttribute ) { skip.add( m ); continue; }
+      list.push( m );
+      nv += pos.count; ni += g.index ? g.index.count : pos.count;
+    }
+    if ( list.length < BATCH_FROM ) return;
+    const mat = new THREE.ShaderMaterial( {
+      name: 'partid-batch',
+      vertexShader: ID_VERT_BATCH,
+      fragmentShader: ID_FRAG_BATCH,
+      side: THREE.DoubleSide,
+      uniforms: { uFar: this.far },
+    } );
+    const b = new THREE.BatchedMesh( list.length, nv, ni, mat );
+    b.raycast = noRaycast;
+    b.layers.set( ID_LAYER );
+    // each part is culled and put in order here (_sortBatch) as three does for a part drawn on its
+    // own: the batch's matrices are model-view ones, which three's own culling cannot read
+    b.frustumCulled = false;
+    b.perObjectFrustumCulled = false;
+    // (three's order for parts drawn on their own: the render order, the material, the depth, the part)
+    const key = { z: new Float64Array( list.length ), order: new Float64Array( list.length ), mat: new Float64Array( list.length ), id: new Float64Array( list.length ) };
+    b.setCustomSort( ( items ) => items.sort( ( a, c ) => key.order[ a.index ] - key.order[ c.index ] || key.mat[ a.index ] - key.mat[ c.index ] || key.z[ a.index ] - key.z[ c.index ] || key.id[ a.index ] - key.id[ c.index ] ) );
+    const byGeo = new Map(), slot = new Map(), col = new THREE.Color();
+    for ( const m of list ) {
+      const g = m.geometry;
+      let G = byGeo.get( g );
+      if ( G === undefined ) {
+        const pos = g.getAttribute( 'position' );
+        const c = new THREE.BufferGeometry();
+        c.setAttribute( 'position', new THREE.BufferAttribute( pos.array, 3 ) );
+        if ( g.index ) c.setIndex( g.index );
+        else { const ix = new Uint32Array( pos.count ); for ( let i = 0; i < ix.length; i ++ ) ix[ i ] = i; c.setIndex( new THREE.BufferAttribute( ix, 1 ) ); }
+        const gid = b.addGeometry( c );
+        // where its points are in the batch: a shape bent by a muscle's motion is copied there
+        // again whenever it changes (muscle_motion.js)
+        G = { gid, pos, ver: pos.version, start: b.getGeometryRangeAt( gid ).vertexStart };
+        byGeo.set( g, G );
+      }
+      const gid = G.gid;
+      const i = b.addInstance( gid );
+      b.setColorAt( i, col.setRGB( m.userData.idMat.uniforms.uId.value, 0, 0 ) );
+      key.mat[ i ] = m.userData.idMat.id;
+      key.id[ i ] = m.id;
+      slot.set( m, { i, g, M: new THREE.Matrix4().set( 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ), on: true } );
+    }
+    this._idScene = new THREE.Scene();
+    this._idScene.matrixWorldAutoUpdate = false;
+    this._idScene.add( b );
+    b.updateMatrixWorld( true );
+    this._batch = { mesh: b, slot, skip, key, byGeo, restored: this.viewer.contextRestored };
+  }
+
+  _dropBatch() {
+    const B = this._batch;
+    if ( ! B ) return;
+    this._batch = null;
+    // (not after a lost context: deleting its buffers there only draws warnings)
+    if ( B.restored === this.viewer.contextRestored && ! ( this.viewer.contextLost > this.viewer.contextRestored ) ) {
+      B.mesh.geometry.dispose(); B.mesh.material.dispose(); B.mesh.dispose();
+    }
+    this._idScene = null;
+  }
+
+  // the parts to draw one by one this frame (not in the batch yet); the batch's
+  // own parts are set to where and whether they are drawn
+  _sortBatch( list, alone, cam ) {
+    const B = this._batch, now = performance.now();
+    let missing = 0;
+    if ( B && B.restored !== this.viewer.contextRestored ) this._dropBatch();
+    const batch = this._batch;
+    const T = this._t || ( this._t = { mv: new THREE.Matrix4(), ps: new THREE.Matrix4(), fr: new THREE.Frustum(), c: new THREE.Vector4() } );
+    if ( batch ) {
+      for ( const s of batch.slot.values() ) s.seen = false;
+      // as three's projectObject: the frustum, and the place of a part's middle on screen for the order
+      T.ps.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse );
+      T.fr.setFromProjectionMatrix( T.ps, cam.coordinateSystem, cam.reversedDepth );
+    }
+    for ( const m of list ) {
+      const s = batch && batch.slot.get( m );
+      if ( ! s && batch && batch.skip.has( m ) ) { alone.push( m ); continue; }
+      if ( ! s || s.g !== m.geometry ) { missing ++; alone.push( m ); continue; }
+      const G = batch.byGeo.get( s.g ), pos = s.g.getAttribute( 'position' );
+      if ( pos !== G.pos || pos.count !== G.pos.count ) { missing ++; alone.push( m ); continue; }
+      s.seen = true;
+      if ( pos.version !== G.ver ) {
+        // a muscle's motion bent it (or put it back): its points again
+        G.ver = pos.version;
+        const dst = batch.mesh.geometry.getAttribute( 'position' );
+        dst.array.set( pos.array, G.start * 3 );
+        dst.addUpdateRange( G.start * 3, pos.count * 3 );
+        dst.needsUpdate = true;
+      }
+      if ( m.frustumCulled && ! m.intersectsFrustum( T.fr ) ) continue;
+      s.seen = 2;
+      T.mv.multiplyMatrices( cam.matrixWorldInverse, m.matrixWorld );
+      if ( ! s.M.equals( T.mv ) ) { s.M.copy( T.mv ); batch.mesh.setMatrixAt( s.i, s.M ); }
+      const g = m.geometry;
+      if ( g.boundingSphere === null ) g.computeBoundingSphere();
+      batch.key.z[ s.i ] = T.c.copy( g.boundingSphere.center ).applyMatrix4( m.matrixWorld ).applyMatrix4( T.ps ).z;
+      batch.key.order[ s.i ] = m.renderOrder;
+    }
+    if ( batch ) for ( const s of batch.slot.values() ) {
+      const on = s.seen === 2;
+      if ( on !== s.on ) { s.on = on; batch.mesh.setVisibleAt( s.i, on ); }
+      if ( ! s.seen ) missing ++; // a part that went (its copy is only kept until the batch is made again)
+    }
+    // the parts changed: a new batch once they have stayed the same a while
+    const key = missing ? list.length + ':' + missing : '';
+    if ( key !== this._batchKey ) { this._batchKey = key; this._batchSince = now; }
+    const want = missing || ( ! batch && list.length >= BATCH_FROM && this._batchTried !== list.length );
+    if ( want && now - this._batchSince > BATCH_WAIT_MS && ! this._batchSoon ) {
+      this._batchSoon = setTimeout( () => {
+        this._batchSoon = 0;
+        if ( this.failed ) return;
+        try { this._makeBatch( this._live() ); }
+        catch ( e ) { this._dropBatch(); this.noBatch = true; console.error( 'ink outline batch failed, drawing the parts one by one: ' + ( e && e.message ) ); }
+        this._batchKey = null;
+        this.viewer.requestRender();
+      }, 0 );
+    } else if ( want && ! this._batchSoon && ! this._batchLater ) {
+      // check again after the wait, even if nothing is drawn meanwhile
+      this._batchLater = setTimeout( () => { this._batchLater = 0; this.viewer.requestRender(); }, BATCH_WAIT_MS + 50 );
+    }
+  }
+
+  // the parts of the off-screen picture: shown, not faded (the ID layer), all their groups shown
+  _live( meshes = this._lastMeshes || [] ) {
+    const out = [];
+    for ( const m of meshes ) {
+      if ( ! m.userData.idMat || ! m.layers.isEnabled( ID_LAYER ) ) continue;
+      let on = true;
+      for ( let o = m; o; o = o.parent ) if ( ! o.visible ) { on = false; break; }
+      if ( on ) out.push( m );
+    }
+    return out;
   }
 
   // drawn this frame? (with the Outlines setting; never with the fallback look)
@@ -328,21 +498,42 @@ export class EdgeInk {
     this.far.value = cam.far;
     const swapped = this._swapped;
     swapped.length = 0;
-    for ( const m of meshes ) {
-      const id = m.userData.idMat;
-      if ( ! id || ! m.visible ) continue;
-      swapped.push( m, m.material );
-      m.material = id;
-    }
+    this._lastMeshes = meshes;
+    v.scene.updateMatrixWorld();
+    const live = this._live( meshes ), alone = this._alone || ( this._alone = [] );
+    alone.length = 0;
+    if ( this.noBatch || v.stressGroups && v.stressGroups.length ) { this._dropBatch(); for ( const m of live ) alone.push( m ); }
+    else this._sortBatch( live, alone, cam );
+    // (oneByOne: for the tests, the same picture drawn the old way, the batch kept)
+    // a part not in the batch yet (it just came, or changed its level of detail): until the batch
+    // is made again, every part on its own as before, so the order the parts are drawn in, which
+    // decides between two surfaces at the very same depth, never changes
+    const one = this.oneByOne || alone.length > 0;
+    if ( one ) { alone.length = 0; for ( const m of live ) alone.push( m ); }
+    const batch = one ? null : this._batch;
+    if ( ! batch ) for ( const m of alone ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
     const mask = cam.layers.mask, alpha = r.getClearAlpha(), prev = r.getRenderTarget();
     r.getClearColor( this._clear );
     try {
       cam.layers.set( ID_LAYER );
       r.setRenderTarget( this.target );
       r.setClearColor( 0xffffff, 1 );
-      r.render( v.scene, cam );
-      this.lastCalls = r.info.render.calls;
-      this.lastTriangles = r.info.render.triangles;
+      let calls = 0, tris = 0;
+      let drawn = false;
+      if ( batch ) {
+        try { r.render( this._idScene, cam ); drawn = true; }
+        catch ( e ) {
+          // the batch could not be drawn here: the parts one by one as before, from now on
+          this.noBatch = true;
+          console.error( 'ink outline batch failed, drawing the parts one by one: ' + ( e && e.message ) );
+          for ( const m of live ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
+        }
+      }
+      if ( ! drawn ) r.render( v.scene, cam );
+      calls += r.info.render.calls; tris += r.info.render.triangles;
+      this.lastCalls = calls;
+      this.lastTriangles = tris;
+      this.lastBatched = drawn ? live.length : 0;
     } finally {
       r.setRenderTarget( prev );
       r.setClearColor( this._clear, alpha );
@@ -353,6 +544,6 @@ export class EdgeInk {
   }
 
   facts() {
-    return { active: this.active, enabled: this.enabled, failed: this.failed, w: this.target.width, h: this.target.height, calls: this.lastCalls };
+    return { active: this.active, enabled: this.enabled, failed: this.failed, w: this.target.width, h: this.target.height, calls: this.lastCalls, batched: this.lastBatched || 0 };
   }
 }
