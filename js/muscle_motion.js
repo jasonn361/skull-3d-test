@@ -26,6 +26,8 @@ const THICKEN = 0.75, THIN = 0.4; // (person 2026-12-18: exaggerated, so it is p
 const mixHex = ( a, b, k ) => '#' + new THREE.Color( a ).lerp( new THREE.Color( b ), k ).getHexString();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
+const STERNUM = [ 'manubrium', 'sternum_body', 'xiphoid_process' ];
+
 export class MuscleMotion {
   // viewer: the Viewer; data: motions.json; muscleIds: the acting part, or a list (a group acts together)
   constructor( viewer, data, muscleIds ) {
@@ -132,6 +134,24 @@ export class MuscleMotion {
       e.M = null; // (the bones' own turns carry it)
       for ( const b of e.skin.bones ) e.skin.M.set( b.id, plan.get( b.id )?.M || null );
     }
+    // (2026-12-21, the person: everything moves as in life) a costal cartilage bends between its rib and the sternum
+    // (ribs 8-10: the cartilage above), as the living cartilage does (its elasticity lets the chest move: Wikipedia
+    // "Costal cartilage"): each point follows the nearest of those bones, blended (the muscles' skinning above), so
+    // its ends stay on its rib and on the sternum (tools/motions/sternum.py carries the sternum with the ribs)
+    // ribs 8-10: the cartilage joins the one above, which bends too; a point that follows it follows that one's own
+    // blend there, so each point's weights come down to ribs and sternum (clip check: 2 mm apart otherwise)
+    for ( const [ id, part ] of this.v.parts ) {
+      const r = /^cartilage\.costal_(\d+)_([rl])$/.exec( id );
+      if ( ! r || ! part.mesh ) continue;
+      const n = + r[ 1 ], ids = [];
+      for ( let k = n; k >= ( n <= 7 ? n : 7 ); k -- ) ids.push( `rib_${ k }_${ r[ 2 ] }` );
+      ids.push( ...STERNUM );
+      if ( ! ids.some( ( b ) => plan.get( b )?.M ) && ! plan.get( id )?.M ) continue;
+      const e = get( id );
+      e.skin = { bones: ids.map( ( b ) => ( { id: b } ) ), M: new Map(), cart: id };
+      e.M = null;
+      for ( const b of ids ) e.skin.M.set( b, plan.get( b )?.M || null );
+    }
     const u = this.motions.length || this.contracts.length ? t : 0;
     for ( const id of this.shortening ) get( id ).k = THICKEN * u;
     for ( const id of this.stretched ) get( id ).k = - THIN * u;
@@ -176,7 +196,7 @@ export class MuscleMotion {
       }
     }
     if ( e.skin ) {
-      const w = this._skinWeights( part, e.skin.bones, R0 );
+      const w = e.skin.cart ? this._cartW( part, e.skin, R0 ) : this._skinWeights( part, e.skin.bones, R0 );
       _v3.set( 0, 0, 0 );
       for ( const [ i, wi ] of w ) { const M = e.skin.M.get( e.skin.bones[ i ].id ); _v3.addScaledVector( M ? _v1.copy( P ).applyMatrix4( M ) : _v1.copy( P ), wi ); }
       return P.copy( _v3 );
@@ -358,6 +378,74 @@ export class MuscleMotion {
     return ( part._skinBones = out );
   }
 
+  // a costal cartilage's own bones (its rib, the sternum or the cartilage above): their points near it
+  _cartBones( part, ids ) {
+    const key = ids.join( ',' );
+    if ( part._cartBones?.key === key ) return part._cartBones.out;
+    const b = part.def.bbox, pad = 0.03, out = [];
+    for ( const id of ids ) {
+      const q = this.v.parts.get( id );
+      if ( ! q?.mesh ) continue;
+      const a = this._restOf( q ), pts = [];
+      for ( let i = 0; i < a.length; i += 3 ) {
+        const x = a[ i ], y = a[ i + 1 ], z = a[ i + 2 ];
+        if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
+        pts.push( x, y, z );
+      }
+      if ( pts.length ) out.push( { id, pts } );
+    }
+    part._cartBones = { key, out };
+    return out;
+  }
+
+  // a part's points at rest (a bent mesh keeps them aside)
+  _restOf( q ) {
+    const g = q.mesh.geometry;
+    return g.userData.bent && g.userData.restPos ? g.userData.restPos : g.getAttribute( 'position' ).array;
+  }
+
+  _cartIds( id ) {
+    const r = /^cartilage\.costal_(\d+)_([rl])$/.exec( id ), n = + r[ 1 ];
+    return [ `rib_${ n }_${ r[ 2 ] }`, ...( n <= 7 ? STERNUM : [ `cartilage.costal_${ n - 1 }_${ r[ 2 ] }` ] ) ];
+  }
+
+  // a costal cartilage's point: its weights over its own bones (inverse distance^4, the three nearest; on a bone,
+  // within 2.5 mm, that bone alone), the cartilage above's share passed on by that one's weights at the same point
+  _cartAt( cid, x, y, z, depth = 0 ) {
+    const q = this.v.parts.get( cid ), out = new Map();
+    if ( ! q?.mesh ) return out;
+    const ds = this._cartBones( q, this._cartIds( cid ) ).map( ( b ) => {
+      let m = Infinity;
+      for ( let k = 0; k < b.pts.length; k += 3 ) { const dx = b.pts[ k ] - x, dy = b.pts[ k + 1 ] - y, dz = b.pts[ k + 2 ] - z; m = Math.min( m, dx * dx + dy * dy + dz * dz ); }
+      return [ b.id, Math.sqrt( m ) ];
+    } ).sort( ( a, b ) => a[ 1 ] - b[ 1 ] ).slice( 0, 3 );
+    if ( ! ds.length ) return out;
+    const w = ds[ 0 ][ 1 ] < 0.0025 ? [ [ ds[ 0 ][ 0 ], 1 ] ] : ds.map( ( [ b, d ] ) => [ b, 1 / Math.pow( Math.max( d, 0.002 ), 4 ) ] );
+    const sum = w.reduce( ( a, [ , v ] ) => a + v, 0 ) || 1;
+    for ( const [ b, v ] of w ) {
+      if ( b.startsWith( 'cartilage.' ) && depth < 4 ) for ( const [ c, u ] of this._cartAt( b, x, y, z, depth + 1 ) ) out.set( c, ( out.get( c ) || 0 ) + u * v / sum );
+      else out.set( b, ( out.get( b ) || 0 ) + v / sum );
+    }
+    return out;
+  }
+
+  // the same as indices into the skin's bones, heaviest first (cached by point: per mesh or line array, by index)
+  _cartW( part, sk, R0 ) {
+    const vx = this._vx;
+    let arr = null;
+    if ( vx ) {
+      const wm = part._cartWg || ( part._cartWg = new WeakMap() );
+      arr = wm.get( vx.g );
+      if ( ! arr || arr.length !== vx.n ) { arr = new Array( vx.n ); wm.set( vx.g, arr ); }
+      if ( arr[ vx.i ] ) return arr[ vx.i ];
+    }
+    const m = this._cartAt( sk.cart, R0.x, R0.y, R0.z );
+    let w = [ ...m ].map( ( [ b, v ] ) => [ sk.bones.findIndex( ( o ) => o.id === b ), v ] ).filter( ( [ i ] ) => i >= 0 ).sort( ( a, b ) => b[ 1 ] - a[ 1 ] );
+    if ( ! w.length ) w = [ [ 0, 1 ] ];
+    if ( arr ) arr[ vx.i ] = w;
+    return w;
+  }
+
   // a point's weights over those bones: inverse distance to the 4th power, the three nearest (cached by point)
   _skinWeights( part, bones, R0 ) {
     const cache = part._skinW || ( part._skinW = new Map() );
@@ -401,7 +489,7 @@ export class MuscleMotion {
       if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
       part.hullMesh.matrix.copy( part.mesh.matrix );
       part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
-      if ( e.bends.length || e.k || e.contract ) this._bendMesh( id, part, e );
+      if ( e.bends.length || e.k || e.contract || e.skin ) this._bendMesh( id, part, e );
       else this._restoreMesh( id );
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
@@ -479,7 +567,7 @@ export class MuscleMotion {
       if ( nrm && s.nrm ) {
         N.fromArray( s.nrm, i * 3 );
         if ( e.skin ) {   // (the normal follows the nearest bone's turn)
-          const w = this._skinWeights( part, e.skin.bones, R0 ), M = e.skin.M.get( e.skin.bones[ w[ 0 ][ 0 ] ].id );
+          const w = e.skin.cart ? this._cartW( part, e.skin, R0 ) : this._skinWeights( part, e.skin.bones, R0 ), M = e.skin.M.get( e.skin.bones[ w[ 0 ][ 0 ] ].id );
           if ( M ) { nr.setFromMatrix4( M ); N.applyMatrix3( nr ).normalize(); }
         } else for ( const b of e.bends ) {
           const w = this._bendW( b.j, b.band, R0 );

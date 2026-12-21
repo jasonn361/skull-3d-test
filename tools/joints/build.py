@@ -449,6 +449,12 @@ def upper_limb():
     cc = mark_points('clavicle.costal_tuberosity', 'clavicle_r').mean(0)
     pair('sternoclavicular_r', 'elevation', 'depression', Z, UP, 30, 8, 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle',
          'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front', pivot=cc)
+    # (2026-12-21) raised, the convex sternal end rolls up and glides down on the manubrium's concave facet (Neumann,
+    # "Kinesiology of the Musculoskeletal System", sternoclavicular joint: elevation, roll and slide in opposite
+    # directions; Wikipedia "Sternoclavicular joint": in elevation the clavicle moves on the articular disc): it turns about the middle of its own sternal end (its last 15 mm). About the costal tuberosity
+    # the end ran 2.3 mm into the manubrium at half the turn (tools/motions/clip_check.py); now 0.3 mm
+    cv = V('clavicle_r'); se_c = cv[cv[:, 0] > cv[:, 0].max() - 0.015].mean(0)
+    MOTIONS['sternoclavicular_elevation']['pivot'] = [round(float(x), 5) for x in se_c]
     pair('sternoclavicular_r', 'protraction', 'retraction', Y, FRONT, 20, 20, 'đưa vai ra trước', 'protraction of the shoulder girdle',
          'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front', pivot=cc)
     # the clavicle turns about its own length as the arm is raised: its front edge goes up

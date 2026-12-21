@@ -9,9 +9,10 @@ a pair fails when its depth grows more than TOL past its depth at rest.
 
 usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID]    last line: "CLIP CHECK: PASS|FAIL"
 """
-import json, sys, os, logging
+import json, sys, os, logging, re
 logging.getLogger("trimesh").setLevel(logging.ERROR)
 import numpy as np, trimesh
+from scipy.spatial import cKDTree
 
 ROOT = os.environ.get('SITE') or os.path.join(os.path.dirname(__file__), '..', '..')
 # bones that meet at a joint: the models have no joint cartilage, and a rigid turn slides the surfaces a little past
@@ -89,6 +90,73 @@ class Probe:
         return float(d.max())
 
 
+STERNUM = ['manubrium', 'sternum_body', 'xiphoid_process']
+
+
+class Cartilages:
+    """the costal cartilages bend between their rib and the sternum (ribs 8-10: the cartilage above) the way
+    js/muscle_motion.js bends them: each point follows its three nearest of those bones, weighted by 1/d^4 (on a
+    bone, within 2.5 mm: that bone alone); the cartilage above's share is passed on by that one's own weights at the
+    same point, so every point comes down to ribs and sternum"""
+    def __init__(self, bones):
+        self.bones, self.w, self._t = bones, {}, {}
+        for k in bones:
+            if re.match(r'cartilage\.costal_(\d+)_([rl])$', k):
+                W = self.weights(k, bones[k].vertices)
+                ids = sorted(W)
+                self.w[k] = (ids, np.array([W[b] for b in ids]).T)
+
+    def ids(self, k):
+        r = re.match(r'cartilage\.costal_(\d+)_([rl])$', k); n = int(r.group(1))
+        return [b for b in [f'rib_{n}_{r.group(2)}'] + (STERNUM if n <= 7 else [f'cartilage.costal_{n - 1}_{r.group(2)}']) if b in self.bones]
+
+    def tree(self, b, k):
+        """bone b's points near cartilage k (the engine's 3 cm box)"""
+        if (b, k) not in self._t:
+            lo, hi = self.bones[k].bounds - 0.03, self.bones[k].bounds + 0.03
+            V = self.bones[b].vertices; V = V[np.all((V >= lo[0]) & (V <= hi[1]), axis=1)]
+            self._t[(b, k)] = cKDTree(V) if len(V) else None
+        return self._t[(b, k)]
+
+    def weights(self, k, P, depth=0):
+        """rigid bone -> weight of each point of P"""
+        ids = self.ids(k)
+        D = np.array([self.tree(b, k).query(P)[0] if self.tree(b, k) else np.full(len(P), np.inf) for b in ids]).T
+        W = np.zeros_like(D)
+        for i, row in enumerate(D):
+            o = np.argsort(row)[:3]
+            if row[o[0]] < 0.0025: W[i, o[0]] = 1; continue
+            x = 1 / np.maximum(row[o], 0.002) ** 4; W[i, o] = x / x.sum()
+        out = {}
+        for j, b in enumerate(ids):
+            if not W[:, j].any(): continue
+            if b.startswith('cartilage.') and depth < 4:
+                for c, u in self.weights(b, P, depth + 1).items(): out[c] = out.get(c, 0) + u * W[:, j]
+            else: out[b] = out.get(b, 0) + W[:, j]
+        return out
+
+    def active(self, T):
+        """the cartilages a plan bends"""
+        return [k for k, (ids, W) in self.w.items() if k in T or any(b in T for b in ids)]
+
+    def mesh(self, k, T):
+        ids, W = self.w[k]
+        m = self.bones[k]; I = np.eye(4)
+        V = sum(W[:, [j]] * trimesh.transform_points(m.vertices, T.get(b, I)) for j, b in enumerate(ids))
+        return trimesh.Trimesh(V, m.faces, process=False)
+
+
+def depth_world(P, B):
+    """deepest of the points P inside mesh B (both where they are drawn)"""
+    lo, hi = B.bounds
+    P = P[np.all((P >= lo) & (P <= hi), axis=1)]
+    if not len(P): return 0.0
+    ins = B.contains(P)
+    if not ins.any(): return 0.0
+    _, d, _ = trimesh.proximity.closest_point(B, P[ins])
+    return float(d.max())
+
+
 def boxes(bones, T):
     out = {}
     for k, m in bones.items():
@@ -106,6 +174,7 @@ def main():
     layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
     bones = load_bones()
     probe = Probe(bones)
+    cart = Cartilages(bones)
     rest_box = boxes(bones, {})
     rest = {}
     I = np.eye(4)
@@ -129,19 +198,27 @@ def main():
             for k in range(STEPS + 1):
                 T = plan(data, mid, k / STEPS, sc)
                 if not T: break
-                bx = boxes({b: bones[b] for b in T if b in bones}, T)
-                for a in T:
+                bent = {c: cart.mesh(c, T) for c in cart.active(T)}
+                world = lambda x: bent[x] if x in bent else None
+                bx = boxes({b: bones[b] for b in T if b in bones and b not in bent}, T)
+                for c, m in bent.items(): bx[c] = (m.bounds[0], m.bounds[1])
+                for a in list(T) + [c for c in bent if c not in T]:
                     if a not in bones: continue
                     for b in bones:
                         if b == a: continue
                         Tb = T.get(b, I)
-                        if b in T and np.allclose(T[b], T[a], atol=1e-9): continue
+                        if a not in bent and b not in bent and b in T and np.allclose(T[b], T[a], atol=1e-9): continue
                         lo1, hi1 = bx[a]; lo2, hi2 = bx[b] if b in bx else rest_box[b]
                         if np.any(lo1 > hi2) or np.any(lo2 > hi1): continue
                         r0, joint = rest_depth(a, b)
                         # bones that meet at rest (a joint's surfaces) may slide up to TOL deeper; bones apart at rest
                         # (two fingers, a bone and the ribs) must not meet by more than GAP
-                        d = probe.depth(a, T[a], b, Tb) - r0
+                        if a in bent or b in bent:
+                            Pa = bent[a].vertices if a in bent else trimesh.transform_points(probe.pts[a], T.get(a, I))
+                            Bb = bent[b] if b in bent else bones[b].copy().apply_transform(Tb)
+                            d = depth_world(Pa, Bb) - r0
+                        else:
+                            d = probe.depth(a, T[a], b, Tb) - r0
                         if d > (TOL if joint else GAP) and (worst is None or d > worst[0]): worst = (d, a, b, k / STEPS)
             msg = None
             if worst: msg = '%s goes %.1f mm into %s at t=%.1f' % (worst[1], worst[0] * 1000, worst[2], worst[3])

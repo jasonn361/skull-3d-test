@@ -55,7 +55,14 @@ PRIMARY = {
 # (0.5 mm), which in life rises a little with the sternum; nine tenths stays clear
 # the digastric opens the mouth: past about four fifths of the 33 degrees the chin's inner side reached the hyoid bone
 # (held still here; in life the infrahyoid muscles hold it and it moves a little)
-SCALE = {'digastric': 0.8, 'external_intercostals': 0.9, 'subclavius': 0.5, 'adductor_hallucis': 0.75, 'flexor_hallucis_brevis': 0.7, 'flexor_hallucis_longus': 0.7}
+# the abductor hallucis draws the big toe away from the second toe: at the full turn the base of its first phalanx
+# pressed the sesamoid bones (0.6 mm; they glide in life); four fifths stays clear
+# the splenius turns the head and neck: at the full turn the facets of C6 slid 1.9 mm into C7 (the joint's cartilage
+# and capsule give in life, rigid meshes here); three quarters stays within the joint check
+# the rhomboids pull the shoulder back: past about 7 of the 20 degrees the clavicle's middle met the first two ribs
+# (the space between clavicle and first rib closes as the shoulders are braced back in life too: the costoclavicular
+# or "military brace" test, Wikipedia "Thoracic outlet syndrome"); a third stays clear
+SCALE = {'rhomboid_major': 0.35, 'rhomboid_minor': 0.35, 'abductor_hallucis': 0.8, 'splenius_capitis': 0.75, 'splenius_cervicis': 0.75, 'digastric': 0.8, 'external_intercostals': 0.9, 'subclavius': 0.5, 'adductor_hallucis': 0.75, 'flexor_hallucis_brevis': 0.7, 'flexor_hallucis_longus': 0.7}
 
 
 def run():
