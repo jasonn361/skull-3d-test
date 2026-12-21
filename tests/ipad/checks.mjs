@@ -490,7 +490,8 @@ export const CHECKS = [
     // left out with a small note and a "Try again", and the rest of the app works. Simulated here with 503s.
     id: 'flaky', title: 'A server error on one file: asked again; a layer that stays missing is left out with a note', orientations: [ 'portrait' ],
     async run( t ) {
-      const SPINE = '?section=mix-vertebral_column--bone';
+      // (2026-12-19: the larynx is taught with the head and neck, so its cartilages load with the skull's bones)
+      const SPINE = '?section=mix-skull--bone';
       // fail: the address part to answer 503 for; times: how many times (Infinity = always)
       const fail503 = ( list ) => async ( page ) => {
         page.simulated = [];
@@ -514,7 +515,7 @@ export const CHECKS = [
 
       // 1. a passing 503 (twice) on the cartilage list and once on a bone file of the spine: everything arrives
       {
-        const { ctx, page } = await t.open( SPINE, fail503( [ [ 'larynx_cartilages/manifest.json', 2 ], [ 'models/vertebral_column/manifest.json', 1 ] ] ) );
+        const { ctx, page } = await t.open( SPINE, fail503( [ [ 'larynx_cartilages/manifest.json', 2 ], [ 'models/manifest.json', 1 ] ] ) );
         const s = await state( page );
         t.ok( page.simulated.length === 3, 'passing 503s were sent (' + page.simulated.length + ' of 3)' );
         t.ok( ! s.failed, 'passing 503: the app starts (no "did not load" card)', s.failText.slice( 0, 160 ) );
@@ -531,7 +532,7 @@ export const CHECKS = [
         const s = await state( page );
         t.ok( ! s.failed, 'layer list always 503: the app still starts', s.failText.slice( 0, 160 ) );
         t.ok( !! await L.bonePoint( page ), 'layer list always 503: the spine is drawn' );
-        t.ok( ! s.members.includes( 'larynx_cartilages' ) && s.members.includes( 'vertebral_column' ), 'layer list always 503: only the cartilage layer is left out', s.members.join( ', ' ) );
+        t.ok( ! s.members.includes( 'larynx_cartilages' ) && s.members.includes( 'skull' ), 'layer list always 503: only the cartilage layer is left out', s.members.join( ', ' ) );
         t.ok( /Lớp sụn chưa tải được/.test( s.notice ) && s.noticeButton, 'layer list always 503: a Vietnamese note names the layer, with "Thử lại"', s.notice );
         await t.shot( 'layer-list-503-note', page );
         // the parts panel and a card still work
@@ -574,6 +575,73 @@ export const CHECKS = [
         t.ok( !! pt, id + ': model visible' );
         t.ok( ! page.problems.length, id + ': no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
         await t.shot( 'region-' + id, page );
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // 2026-12-19 (person: "Why is pelvis listed above thorax"): regions are listed head to toe everywhere: skull,
+    // spine, thorax, upper limb, pelvis, lower limb (the picker keeps the textbooks' Head / Trunk / Limbs headings,
+    // head to toe inside each). A combined view's id keeps its old region order, so old links and notes still open.
+    id: 'order', title: 'Regions listed head to toe everywhere; old combined-view links still open', orientations: [ 'portrait' ],
+    async run( t ) {
+      const RANK = [ 'skull', 'vertebral_column', 'thorax', 'upper_limb', 'pelvis', 'lower_limb' ];
+      const GROUP_RANK = [ 'skull', 'vertebral_column', 'thorax', 'pelvis', 'upper_limb', 'lower_limb' ];
+      const inOrder = ( ids, rank ) => { const r = ids.map( ( id ) => rank.indexOf( id ) ).filter( ( i ) => i >= 0 ); return r.length >= 2 && r.every( ( v, i ) => ! i || v > r[ i - 1 ] ); };
+      const p = t.page;
+      const reg = await p.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' && ! r.members && ! r.mix ).map( ( r ) => r.id ) );
+      t.ok( inOrder( reg, RANK ) && RANK.every( ( id ) => reg.includes( id ) ), 'the registry lists the regions head to toe', reg.join( ', ' ) );
+      // the picker: headings in the textbooks' order, the regions head to toe inside them
+      await L.dismissHints( p );
+      await p.tap( '#section-btn' ); await p.waitForTimeout( 900 );
+      const pick = await p.evaluate( () => ( { rows: [ ...document.querySelectorAll( '.picker-list .picker-row[data-region]' ) ].map( ( b ) => b.dataset.region ),
+        heads: [ ...document.querySelectorAll( '.picker-list .picker-group' ) ].map( ( h ) => h.textContent.trim() ) } ) );
+      t.ok( inOrder( pick.rows, GROUP_RANK ), 'the region picker lists them head to toe inside Head / Trunk / Limbs', pick.rows.join( ', ' ) + ' | ' + pick.heads.join( ', ' ) );
+      t.ok( pick.heads.length >= 3, 'the picker keeps its group headings (' + pick.heads.join( ', ' ) + ')' );
+      await t.shot( 'order-picker', p );
+      await p.evaluate( () => document.querySelectorAll( '.picker-x' ).forEach( ( b ) => b.offsetParent && b.click() ) ); await p.waitForTimeout( 400 );
+      // the practice scope (all regions) and the notes' region order
+      await p.waitForFunction( () => window.skullApp?.review?.runner && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
+      await p.tap( '#btn-review' ).catch( () => {} ); await p.waitForTimeout( 1200 );
+      const all = p.locator( '[data-scope="all"]' );
+      if ( await all.count() ) { await all.tap(); await p.waitForTimeout( 900 ); }
+      const scope = await p.evaluate( () => [ ...document.querySelectorAll( '#scope-regions [data-region]' ) ].map( ( li ) => li.dataset.region ) );
+      t.ok( inOrder( scope, RANK ), 'practice "All regions" lists them head to toe', scope.join( ', ' ) );
+      const notes = await p.evaluate( async () => { const m = await import( new URL( 'js/notes_ui.js', location.href ).href ); return m.noteRegions().map( ( s ) => s.id ); } ).catch( ( e ) => [ 'error ' + e.message ] );
+      t.ok( inOrder( notes, RANK ), 'notes list the regions head to toe', notes.join( ', ' ) );
+      // a combined view's id is the same as before the reorder, and an old link opens it
+      const ids = await p.evaluate( () => { const M = window.SkullMix, R = window.__skull.registry; return { tp: M.resolve( R, [ 'thorax', 'pelvis' ], [ 'bone' ] ), pu: M.resolve( R, [ 'upper_limb', 'pelvis' ], [ 'bone' ] ) }; } );
+      t.ok( ids.tp === 'mix-pelvis-thorax--bone' && ids.pu === 'mix-pelvis-upper_limb--bone', 'combined views keep their old ids', JSON.stringify( ids ) );
+      const { ctx, page } = await t.open( '?section=mix-pelvis-thorax--bone&lang=en' );
+      const got = await page.evaluate( () => ( { section: window.__skull?.section, title: document.getElementById( 'section-btn' )?.textContent.trim() } ) );
+      t.ok( got.section === 'mix-pelvis-thorax--bone' && !! await L.bonePoint( page ), 'an old combined-view link opens with its model (' + got.title + ')', JSON.stringify( got ) );
+      t.ok( /^Thorax \+ pelvis/.test( got.title || '' ), 'its name reads head to toe', got.title );
+      t.ok( ! page.problems.length, 'no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
+      await ctx.close();
+    },
+  },
+  {
+    // 2026-12-19 (weekly sweep): in portrait the part card (a third of the screen) showed its tabs and no text; the
+    // person picked "content first": the tab's text comes right under the tabs, the buttons and slider below it.
+    id: 'cardtext', title: 'Upright part card: the text shows under the tabs, the buttons scroll into reach', orientations: [ 'portrait' ],
+    async run( t ) {
+      for ( const lang of [ 'vi', 'en' ] ) {
+        const { ctx, page } = await t.open( '?section=lower_limb&lang=' + lang );
+        await L.dismissHints( page );
+        const pt = await L.bonePoint( page );
+        if ( ! pt ) { t.ok( false, lang + ': model drawn' ); await ctx.close(); continue; }
+        await page.touchscreen.tap( pt.x, pt.y ); await page.waitForTimeout( 2000 ); await L.dismissHints( page );
+        const r = await page.evaluate( () => { const c = document.getElementById( 'card' ), b = document.getElementById( 'card-body' ), cr = c.getBoundingClientRect(), br = b.getBoundingClientRect();
+          return { shown: Math.round( Math.min( cr.bottom, br.bottom ) - Math.max( cr.top, br.top ) ), card: Math.round( cr.height ) }; } );
+        t.ok( r.shown >= 80, lang + ': the open card shows its text (' + r.shown + ' of ' + r.card + ' px)' );
+        for ( const sel of [ '#btn-hide', '#btn-apart' ] ) {
+          const b = page.locator( sel );
+          if ( ! await b.count() ) continue;
+          await b.scrollIntoViewIfNeeded().catch( () => {} );
+          const ok = await b.evaluate( ( el ) => { const r = el.getBoundingClientRect(), c = document.getElementById( 'card' ).getBoundingClientRect(); return r.height > 0 && r.top >= c.top - 1 && r.bottom <= c.bottom + 1; } ).catch( () => false );
+          t.ok( ok, lang + ': ' + sel + ' scrolls into reach inside the card' );
+        }
+        await t.shot( 'cardtext-' + lang, page );
         await ctx.close();
       }
     },
@@ -788,6 +856,35 @@ export const CHECKS = [
         }
         await ctx.close();
       }
+    },
+  },
+  {
+    // (2026-12-19, person: "Pelvis and thorax shared same muscles ... why aren't we following the textbooks") Every layer
+    // region belongs to the one existing region the textbooks teach it with (content/textbook_regions.json), and each
+    // region shows only those parts: the trunk muscles had been one set on the spine, the thorax and the pelvis alike.
+    id: 'textbook', title: 'Each region shows only the layers the textbook teaches with it (no shared muscle sets)', orientations: [ 'portrait' ],
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const tool = path.join( repo, 'tools', 'regions', 'check.mjs' );
+      const r = spawnSync( process.execPath, [ tool ], { encoding: 'utf8' } );
+      const lines = ( r.stdout || '' ).trim().split( '\n' );
+      t.ok( r.status === 0, 'data: registry, models and parts trees match the textbook list (tools/regions/check.mjs)', lines.slice( 0, 12 ).join( ' | ' ) );
+      const book = JSON.parse( fs.readFileSync( path.join( repo, 'content', 'textbook_regions.json' ), 'utf8' ) ).members;
+      const base = ( id ) => ( /_[rl]$/.test( id ) ? id.slice( 0, -2 ) : id );
+      const shown = {};
+      for ( const region of [ 'skull', 'vertebral_column', 'thorax', 'pelvis' ] ) {
+        const want = new Set( Object.values( book ).filter( ( m ) => m.region === region && m.layer === 'muscle' ).flatMap( ( m ) => m.parts ) );
+        const { ctx, page: p } = await t.open( '?section=mix-' + region + '--bone-muscle' );
+        const got = await p.evaluate( () => [ ...window.skullApp.viewer.parts.values() ].filter( ( x ) => x.def.layer === 'muscle' && x.mesh && ! x.missing ).map( ( x ) => x.def.id ) );
+        const set = new Set( got.map( base ) );
+        const extra = [ ...set ].filter( ( x ) => ! want.has( x ) ), missing = [ ...want ].filter( ( x ) => ! set.has( x ) );
+        t.ok( ! extra.length && ! missing.length && want.size > 0, region + ': its muscles are exactly the textbook ones (' + want.size + ')', JSON.stringify( { extra: extra.slice( 0, 8 ), missing: missing.slice( 0, 8 ) } ) );
+        if ( region === 'thorax' || region === 'pelvis' ) await t.shot( 'textbook-' + region + '-muscles', p );
+        shown[ region ] = set;
+        await ctx.close();
+      }
+      const both = [ ...shown.thorax ].filter( ( x ) => shown.pelvis.has( x ) || shown.vertebral_column.has( x ) );
+      t.ok( ! both.length, 'no muscle shown by the thorax and by the pelvis or the spine', both.slice( 0, 8 ).join( ', ' ) );
     },
   },
   {

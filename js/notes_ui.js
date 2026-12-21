@@ -6,7 +6,7 @@ import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
 import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
-import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds } from './sections.js';
+import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds, secAlias } from './sections.js';
 import { fold } from './tree.js';
 import { addSectionText, fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { notice } from './ui.js';
@@ -69,7 +69,7 @@ export function notesOrder( trees, list, renames, also = null ) {
   for ( const r of list.notes ) if ( r.text.trim() ) { const p = of( mapId( r.part, renames ) ); p.note = r; p.name = r.name; p.sec = r.sec; }
   for ( const h of list.pages ) {
     if ( shownDeleted( h ) ) continue;
-    if ( wideDiagram( h ) && h.sec ) { const p = of( DIAGRAMS + h.sec ); p.pages.push( h ); p.name = DIAGRAM_NAMES; p.sec = h.sec; p.diagrams = true; continue; }
+    if ( wideDiagram( h ) && h.sec ) { const hs = secAlias( h.sec ); const p = of( DIAGRAMS + hs ); p.pages.push( h ); p.name = DIAGRAM_NAMES; p.sec = hs; p.diagrams = true; continue; }
     const p = of( mapId( h.part, renames ) ); p.pages.push( h ); if ( ! p.name ) { p.name = h.name; p.sec = h.sec; }
   }
   if ( also && ! list.pages.some( ( h ) => h.id === also.id ) ) {
