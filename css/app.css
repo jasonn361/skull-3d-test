@@ -354,7 +354,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .tr-region .names .nm { font-size: 15.5px; font-weight: 700; }
 /* a layer heading (only when its region has two layers or more): small capitals and a rule */
 .tr-layer .names { display: flex; align-items: center; gap: 8px; }
-.tr-layer .names .nm { font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tr-layer .names .nm { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .tr-layer .names::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .tr .cnt { flex: none; margin-left: 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tr .tr-gnotes { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; min-width: 44px; margin: 6px 0 6px 6px; padding: 0 9px; border-radius: 10px; border: 1.5px dashed var(--hl); color: var(--hl-ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -628,7 +628,7 @@ html.no3d #section-list { display: none; }
 .picker-hint.said { color: var(--text); font-weight: 600; }
 .picker-male { margin: 6px 0 0; font-size: 12px; line-height: 1.35; text-align: center; color: var(--muted); }
 .picker-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.picker-group { margin: 10px 8px 2px; font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.picker-group { margin: 10px 8px 2px; font-size: 12px; font-weight: 650; color: var(--muted); }
 .picker-group:first-child { margin-top: 2px; }
 .picker-row {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 12px; border-radius: 10px;
@@ -695,7 +695,7 @@ html.no3d #section-list { display: none; }
 /* search results in the other regions, under the tree (which then takes only its own height) */
 #parts-drawer.has-other #parts-tree { flex: 0 1 auto; }
 #parts-other { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 8px 12px; }
-.other-head { display: flex; align-items: center; gap: 8px; margin: 10px 4px 4px; font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.other-head { display: flex; align-items: center; gap: 8px; margin: 10px 4px 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
 .other-head::before, .other-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .other-hit {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px; border-radius: 10px;
@@ -849,3 +849,18 @@ html.no3d #section-list { display: none; }
 .layer-bar-chip .tick:empty { display: none; }
 #layer-bar .layer-bar-chip:not(.on) { background: transparent; color: var(--text); opacity: 1; }
 #layer-bar .layer-bar-chip:not(.on) .name { opacity: 0.75; }
+
+/* ---- the upright sheet, content first (bug sweep 2026-12-19, the owner's pick: "keep a third, content
+   first"): the card stays a third of the screen and scrolls as one, so the tab's text comes straight
+   under the tabs and the buttons, the spread slider and the hint follow it; the handle, the name and
+   the tabs stay on top. Peek (no body) and the height measuring are as before; during a drag the sheet
+   does not scroll (the strip under a sheet dragged up must show). ---- */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  #card:not(.peek):not(.measuring):not(.dragging) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+  #card:not(.peek):not(.measuring) #card-body { flex: none; min-height: auto; overflow: visible; }
+  #card:not(.peek) #sheet-handle, #card:not(.peek) .card-head, #card:not(.peek) #card-tabs { position: sticky; z-index: 3; background: var(--panel-solid); }
+  #card:not(.peek) #sheet-handle { top: 0; }
+  #card:not(.peek) .card-head { top: var(--sh-handle, 28px); }
+  /* the tabs' gaps are padding here, so nothing shows through above or under them while it scrolls */
+  #card:not(.peek) #card-tabs { top: calc(var(--sh-handle, 28px) + var(--sh-head, 0px)); margin-top: 0; margin-bottom: 0; padding-top: 14px; padding-bottom: 10px; }
+}

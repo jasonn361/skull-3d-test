@@ -429,10 +429,11 @@ class RelationsFeature {
     return wrap;
   }
 
-  placeMark( id ) {
+  placeMark( id, first = false ) {
     const place = element( 'span', 'rel-place' + ( this.hasRegion( id ) ? '' : ' notyet' ) );
     place.dataset.place = id;
-    place.append( this.entityName( id ) );
+    // the first word of the line gets its capital (sentence case, 2026-12-18)
+    place.append( first ? capital( this.entityName( id ), getLang() ) : this.entityName( id ) );
     return place;
   }
 
@@ -462,7 +463,7 @@ class RelationsFeature {
       const places = view.places || ( view.place ? [ view.place ] : [] );
       if ( phrase ) second.append( element( 'span', 'rel-row-phrase', capital( phrase, lang ) + ( places.length ? ' · ' : '' ) ) );
       // one joint through several surfaces: one row that names them all
-      places.forEach( ( place, i ) => { if ( i ) second.append( ', ' ); second.append( this.placeMark( place ) ); } );
+      places.forEach( ( place, i ) => { if ( i ) second.append( ', ' ); second.append( this.placeMark( place, ! i && ! phrase ) ); } );
     }
     main.append( first, second );
     item.append( main );

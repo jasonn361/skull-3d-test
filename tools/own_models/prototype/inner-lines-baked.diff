@@ -1,0 +1,42 @@
+--- /home/user/repo/js/inner-lines.js	2026-12-17 18:17:31.799547807 +0000
++++ js/inner-lines.js	2026-12-17 19:19:02.848573680 +0000
+@@ -230,6 +230,18 @@
+     this.namedMesh.matrixAutoUpdate = false;
+     this.namedMesh.visible = false;
+     viewer.root.add( this.namedMesh );
++    // PILOT: crease lines baked once from the detailed model, the same on every level
++    this.baked = null;
++    fetch( 'models/lower_limb/baked_lines.json' ).then( ( r ) => r.ok ? r.json() : null ).then( ( d ) => {
++      if ( ! d ) return;
++      const out = {};
++      for ( const [ id, E ] of Object.entries( d.parts ) ) {
++        const n = E.length, a = new Float32Array( n * 3 ), b = new Float32Array( n * 3 ), n1 = new Float32Array( n * 3 ), n2 = new Float32Array( n * 3 );
++        E.forEach( ( e, i ) => { a.set( e.slice( 0, 3 ), i * 3 ); b.set( e.slice( 3, 6 ), i * 3 ); n1.set( e.slice( 6, 9 ), i * 3 ); n2.set( e.slice( 9, 12 ), i * 3 ); } );
++        out[ id ] = { n, a, b, n1, n2 };
++      }
++      this.baked = out; this.rebuild();
++    } ).catch( () => {} );
+     const url = viewer.section.namedLinesUrl;
+     if ( url ) readJson( url ).then( ( d ) => {   // (a region with members: the list of its members' files, joined)
+       if ( ! d || ! Array.isArray( d.lines ) ) return;
+@@ -281,7 +293,19 @@
+       const g = job.src[ job.i ];
+       if ( g && g.getAttribute( 'position' ) ) {
+         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
+-        job.found.push( [ job.i, findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
++        let baked = this.baked && this.baked[ this.ids[ job.i ] ];
++        if ( baked ) {
++          if ( ! g.boundsTree ) { this._job = null; this._schedule( 300 ); return; } // wait for the search tree
++          // lay each baked edge on the surface on screen: both ends moved to its nearest point
++          const q = new THREE.Vector3(), hit = { point: new THREE.Vector3(), distance: 0, faceIndex: - 1 };
++          const a = baked.a.slice(), b = baked.b.slice();
++          for ( const arr of [ a, b ] ) for ( let k = 0; k < baked.n; k ++ ) {
++            q.fromArray( arr, k * 3 ); const h = g.boundsTree.closestPointToPoint( q, hit );
++            if ( h && h.distance < 0.004 ) h.point.toArray( arr, k * 3 );
++          }
++          baked = { n: baked.n, a, b, n1: baked.n1, n2: baked.n2 };
++        }
++        job.found.push( [ job.i, baked || findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+       }
+       job.i ++;
+     }

@@ -87,6 +87,49 @@ const EXTRA = {
   slow_model: { en: 'The model is still loading; the connection may be slow.', vi: 'Mô hình vẫn đang tải; có thể kết nối mạng đang chậm.' },
 };
 
+// The model's own buttons and menus (copied from models/manifest.json ui_text, 2026-12-18): the lowest layer of the
+// table, so a section whose manifest has no ui_text (a layer opened on its own) never shows a raw key such as "show_all"
+const BASE_UI = {
+  tap_hint: {"vi": "Chạm vào một phần để xem tên", "en": "Tap a part to see its name"},
+  loading: {"vi": "Đang tải mô hình…", "en": "Loading model…"},
+  look_natural: {"vi": "Màu tự nhiên", "en": "Natural"},
+  look_coded: {"vi": "Tô màu từng xương", "en": "Colour by bone"},
+  detail: {"vi": "Độ chi tiết", "en": "Detail"},
+  detail_low: {"vi": "Thấp", "en": "Low"},
+  detail_medium: {"vi": "Trung bình", "en": "Medium"},
+  detail_full: {"vi": "Đầy đủ", "en": "Full"},
+  views: {"vi": "Góc nhìn", "en": "View"},
+  view_front_full: {"vi": "Nhìn trước", "en": "Front view"},
+  view_back_full: {"vi": "Nhìn sau", "en": "Back view"},
+  view_right_full: {"vi": "Nhìn bên phải", "en": "Right side view"},
+  view_left_full: {"vi": "Nhìn bên trái", "en": "Left side view"},
+  view_top_full: {"vi": "Nhìn trên", "en": "View from above"},
+  view_below_full: {"vi": "Nhìn dưới", "en": "View from below"},
+  tip: {"vi": "Mẹo nhớ", "en": "Memory tip"},
+  more: {"vi": "Xem thêm", "en": "More"},
+  less: {"vi": "Thu gọn", "en": "Less"},
+  view_front: {"vi": "Trước", "en": "Front"},
+  view_back: {"vi": "Sau", "en": "Back"},
+  view_right: {"vi": "Phải", "en": "Right"},
+  view_left: {"vi": "Trái", "en": "Left"},
+  view_top: {"vi": "Trên", "en": "Top"},
+  view_below: {"vi": "Dưới", "en": "Below"},
+  reset: {"vi": "Đặt lại", "en": "Reset"},
+  hide: {"vi": "Ẩn", "en": "Hide"},
+  isolate: {"vi": "Chỉ xem phần này", "en": "Only this"},
+  show_all: {"vi": "Hiện tất cả", "en": "Show all"},
+  parts: {"vi": "Các phần", "en": "Parts"},
+  outlines: {"vi": "Đường viền", "en": "Outlines"},
+  background: {"vi": "Nền", "en": "Background"},
+  dark: {"vi": "Tối", "en": "Dark"},
+  light: {"vi": "Sáng", "en": "Light"},
+  speed_test: {"vi": "Đo tốc độ", "en": "Speed test"},
+  run_speed_test: {"vi": "Chạy đo tốc độ", "en": "Run speed test"},
+  copy_results: {"vi": "Sao chép kết quả", "en": "Copy results"},
+  fdi: {"vi": "Ký hiệu răng (FDI)", "en": "Tooth number (FDI)"},
+  no_3d: {"vi": "Thiết bị này không chạy được mô hình 3D. Ứng dụng sẽ dùng hình ảnh thay thế.", "en": "This device cannot run the 3D model. The app will show pictures instead."},
+};
+
 // Section UI translations copied from the supplied strings.
 const SECTION_TEXT = {
   muscle_attachments: {"vi": "Chỗ bám của cơ", "en": "Muscle attachments"},
@@ -480,7 +523,7 @@ const SECTION_TEXT = {
   rel_group_clinical: {"vi": "Lâm sàng", "en": "Clinical"},
   rel_more_in_all: {"vi": "+{n} ở Đầy đủ", "en": "+{n} in Full detail"},
   rel_later: {"vi": "sẽ có sau", "en": "coming later"},
-  rel_no3d: {"vi": "chưa có 3D", "en": "not in 3D yet"},
+  rel_no3d: {"vi": "Chưa có 3D", "en": "Not in 3D yet"},
   rel_on_model: {"vi": "Hiện trên mô hình", "en": "Show on model"},
   rel_insertions: {"vi": "Bám tận", "en": "Insertions"},
   rel_origins: {"vi": "Nguyên ủy", "en": "Origins"},
@@ -880,15 +923,18 @@ let lang = 'vi';
 let table = {};
 
 export function initText( uiText, modelStrings = false ) {
-  table = { ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ), ...( modelStrings ? LIMB_VIEW_TEXT : {} ) };
+  table = { ...BASE_UI, ...EXTRA, ...SECTION_TEXT, ...uiText, ...( modelStrings === true ? MODEL_TEXT : {} ), ...( modelStrings ? LIMB_VIEW_TEXT : {} ) };
 }
 // a section's name made in the page (the region and layer picker's choices, js/mix.js): kept with the others
 export function addSectionText( key, entry ) { SECTION_TEXT[ key ] = entry; table[ key ] = entry; }
 export function setLang( l ) { lang = l === 'en' ? 'en' : 'vi'; document.documentElement.lang = lang; }
 export function getLang() { return lang; }
+// keys asked for that have no text (the gate's "names" check fails on any: a raw key such as
+// "show_all" must never reach the screen, person 2026-12-18)
+const MISSING = ( typeof window !== 'undefined' ) ? ( ( window.__skull || ( window.__skull = { errors: [] } ) ).missingText = new Set() ) : new Set();
 export function t( key ) {
   const e = table[ key ];
-  if ( ! e ) return key;
+  if ( ! e ) { if ( typeof key === 'string' && /^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test( key ) ) MISSING.add( key ); return key; }
   return e[ lang ] ?? e.en ?? key;
 }
 // The text of a key in one language as the table holds it, with no fall-back to the other
@@ -901,8 +947,32 @@ export function textIn( key, l ) {
 export function textKeys() { return Object.keys( table ); }
 // Name of a manifest entry ({en, vi}) in the current language.
 export function nameOf( entry ) { return entry ? ( entry[ lang ] || entry.en ) : ''; }
-// A text with {name} slots filled from `values` (unknown slots stay as they are).
-export function fill( text, values ) { return text.replace( /\{(\w+)\}/g, ( m, k ) => ( k in values ? String( values[ k ] ) : m ) ); }
+// Sentence case for a text that stands alone (a button, a title, an answer, a list row): names are
+// stored lower case so they read right inside a sentence, and get their capital here (person 2026-12-17).
+export function capFirst( s ) { s = s == null ? '' : String( s ); const i = s.search( /\p{L}/u ); return i < 0 ? s : s.slice( 0, i ) + s.charAt( i ).toLocaleUpperCase( lang ) + s.slice( i + 1 ); }
+// A name that stands alone, with its capital
+export function nameCap( entry ) { return capFirst( nameOf( entry ) ); }
+// A "why" line for an option: a fragment such as "là răng nanh hàm trên bên phải." follows the option's
+// name ("Răng 13 là răng nanh ..."); a whole sentence stands as it is
+export function whyLine( name, text ) {
+  if ( ! text ) return '';
+  const i = text.search( /\p{L}/u );
+  const frag = i >= 0 && text.charAt( i ) === text.charAt( i ).toLowerCase() && text.charAt( i ) !== text.charAt( i ).toUpperCase();
+  return frag && name ? capFirst( name ) + ' ' + text : capFirst( text );
+}
+// A text with {name} slots filled from `values` (unknown slots stay as they are). A name put inside a
+// sentence reads lower case ("…đang hiện riêng thần kinh hàm dưới."), the way names are stored: model part
+// names come with a capital for their own title, so a value that starts a word with a capital after
+// ordinary words loses it, unless it is an acronym, a number or a proper name (sentence case, 2026-12-18).
+const PROPER_START = /^(Angle|Sharpey|Havers|Haversian|Volkmann|Gerdy|Spee|Wilson|Lister|Luschka|Chassaignac|Highmore|Spix|Achilles|Frankfurt|Palmer|Universal|Safari|Chrome|Edge|Apple|Pencil|Cornell|Latin|English|Vietnamese|iPad)\b/u;
+export function inSentence( value, before ) {
+  const v = String( value );
+  if ( ! before || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹\n]\s*$/.test( before ) || ! /\S/.test( before ) ) return v;
+  const m = v.match( /^(\p{Lu})(\p{Ll}[\p{L}\p{M}]*)/u );
+  if ( ! m || PROPER_START.test( v ) ) return v;
+  return v.charAt( 0 ).toLocaleLowerCase( lang ) + v.slice( 1 );
+}
+export function fill( text, values ) { return text.replace( /\{(\w+)\}/g, ( m, k, at ) => ( k in values ? inSentence( values[ k ], text.slice( 0, at ) ) : m ) ); }
 
 // Fill every [data-t] element; [data-t-aria] sets aria-label / title.
 export function applyText( root = document ) {

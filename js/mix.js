@@ -24,7 +24,18 @@
   function isBase( r ) { return !! r && r.status === 'ready' && ! ( r.members && r.members.length ) && ! r.mix; }
   // a region shown only on its own (the inside of bone: its layers are tissues, not body parts)
   function alone( r ) { return !! r && r.group === 'tissue'; }
+  // The order of the regions in a mix id and its members: the registry's "mix_order" (the order the
+  // regions had when mix ids were first made, 2026-12-19), then any later region in the registry's order.
+  // The registry's own order is the one shown, head to toe; a mix id must not change with it, or old
+  // links, the last place opened and notes made in a mix would no longer find their view.
   function order( reg, ids ) {
+    var out = [], rs = regions( reg ), fixed = ( reg && reg.mix_order ) || [], i;
+    for ( i = 0; i < fixed.length; i ++ ) if ( ids.indexOf( fixed[ i ] ) >= 0 && out.indexOf( fixed[ i ] ) < 0 && byId( reg, fixed[ i ] ) ) out.push( fixed[ i ] );
+    for ( i = 0; i < rs.length; i ++ ) if ( ids.indexOf( rs[ i ].id ) >= 0 && out.indexOf( rs[ i ].id ) < 0 ) out.push( rs[ i ].id );
+    return out;
+  }
+  // the same regions in the order they are shown (head to toe: the registry's order)
+  function shown( reg, ids ) {
     var out = [], rs = regions( reg ), i;
     for ( i = 0; i < rs.length; i ++ ) if ( ids.indexOf( rs[ i ].id ) >= 0 && out.indexOf( rs[ i ].id ) < 0 ) out.push( rs[ i ].id );
     return out;
@@ -159,7 +170,7 @@
     if ( resolve( reg, p.regions, p.layers ) !== id ) return null; // not the one name of a choice
     var ids = order( reg, p.regions ), layers = p.layers, members = membersOf( reg, ids, layers );
     var first = byId( reg, ids[ 0 ] ), rs = regions( reg ), i, j, r, m;
-    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, ids, layers, LAYER_NAMES ), group: first.group,
+    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, shown( reg, ids ), layers, LAYER_NAMES ), group: first.group,
       members: members, layers: layers, features: [ 'landmarks', 'review' ], cases: [ 'landmarks', 'relations', 'review' ] };
     // the view and the review: the first region's, the review's skips of them all
     if ( first.view ) { region.view = {}; for ( var k in first.view ) if ( k !== 'framingCases' ) region.view[ k ] = first.view[ k ]; }
@@ -208,5 +219,5 @@
     return true;
   }
 
-  W.SkullMix = { LAYERS: LAYERS, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone };
+  W.SkullMix = { LAYERS: LAYERS, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
 } )( typeof window !== 'undefined' ? window : globalThis );

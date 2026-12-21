@@ -115,6 +115,8 @@ const GHOST_OPACITY = 0.25;
 // What moves and where to is worked out in js/spread.js from the parts' shapes and from the
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
+const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
+const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
 // free turning: how near a pole the camera may come (radians; the turn goes on past it)
@@ -1745,6 +1747,8 @@ export class Viewer {
     }
     const changed = on !== a.on || ( on && id !== a.id );
     if ( on ) this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
+    if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planJob = null;
+    if ( on && this._planLater( id, ms, keep ) ) return;
     // keep: the spread goes on from where the parts stand (see SpreadWorld.planFrom), after the
     // last selection's own spread was undone if she moved nothing by hand (_apartNext)
     if ( on && keep && a.on ) a.to = this._apartNext( id );
@@ -1775,6 +1779,39 @@ export class Viewer {
     this.emit( 'rails', this.railState );
   }
 
+  // (perf, 2026-12-19: one pick in the whole body with every layer froze the page for up to a minute.) The
+  // plan of a large world (more than PLAN_STEPS_FROM parts) is worked out over many short turns of at most
+  // PLAN_SLICE_MS (its solids, then SpreadWorld.plannedSteps), between which the page draws and takes touches;
+  // when it is ready, the spread is aimed as it would have been at once. The same plan, only not all in one go.
+  // True while it is on its way (the aim waits for it); false when it can be made at once.
+  _planLater( id, ms, keep ) {
+    const W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
+    if ( ! W || W.parts.size <= PLAN_STEPS_FROM || ( ! W.missing().length && W.ready( id ) ) ) return false;
+    const j = this._planJob;
+    if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
+    const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
+    const step = () => {
+      if ( this._planJob !== job ) return;
+      const t = performance.now();
+      try {
+        let miss = job.g ? [] : W.missing();
+        while ( performance.now() - t < PLAN_SLICE_MS ) {
+          if ( miss.length ) { W.solid( miss.pop() ); continue; }
+          // (the view turned meanwhile: the plan is made for the new one)
+          if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
+          if ( job.g.next().done ) {
+            this._planJob = null;
+            if ( this.selected === id || this._ap.id === id ) this._apartAim( id, job.ms, job.keep );
+            return;
+          }
+        }
+      } catch ( e ) { this._planJob = null; console.error( e ); return; }
+      setTimeout( step, 0 );
+    };
+    setTimeout( step, 0 );
+    return true;
+  }
+
   // the direction from the model to the eye (model space), at the end of a flight that runs
   _eyeDir() {
     const d = this._direction(), s = Math.sin( d.phi );
@@ -1789,6 +1826,8 @@ export class Viewer {
   _apartLook( turned = false ) {
     const a = this._ap, W = this._ap.id ? this._world() : this._spreadWorld;
     if ( ! a.on || ! a.id || a.hand || a.base || ! a.plan || ! a.plan.aside ) return;
+    // (a part just picked whose spread waits for its outline frame: the last part's spread is not made again for this view, perf)
+    if ( this.selected && a.id !== this.selected ) return;
     const dir = this._eyeDir();
     if ( turned ) {
       if ( a.anim || this.tween ) return;

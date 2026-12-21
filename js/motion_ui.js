@@ -61,7 +61,8 @@ export function mountMotion( viewer, card, url ) {
   viewer.on( 'level', () => { if ( motion ) motion.relevel(); } );
 
   // key: the card's id (a muscle, or a group of them); ids: the muscles that act
-  const start = ( key, ids ) => {
+  // glide: the spread goes home in its own animation first (a Play; see the step's wait), else at once (the scrub)
+  const start = ( key, ids, glide = false ) => {
     if ( ! motion || motion.id !== key ) {
       stop();
       motion = new MuscleMotion( viewer, data, ids );
@@ -71,7 +72,9 @@ export function mountMotion( viewer, card, url ) {
     // the spread would move the parts the motion turns: every part home first
     // (a spread still waiting for its preparation would start mid-motion; the card's button reads its state again)
     if ( viewer.apartPending ) { viewer.cancelApartSoon(); viewer.emit( 'apart', { on: false, id: null } ); }
-    if ( viewer.apart?.on ) viewer.setApart( false, 0 );
+    // (person, 2026-12-18 "a quick geometry explosion when playing for the first time": selecting a muscle spreads
+    // the others, and the first Play put them all back in one frame; now they glide home, then the motion starts)
+    if ( viewer.apart?.on ) viewer.setApart( false, glide ? undefined : 0 );
     // (person, 2026-12-18) on Play the view turns to the side where the muscle is: looking along the joint's
     // axis (the movement is seen flat on), turned 45 degrees towards the acting muscles, framing the joint and
     // the part that moves
@@ -142,11 +145,17 @@ export function mountMotion( viewer, card, url ) {
     range.setAttribute( 'aria-label', t( 'motion_scrub' ) );
     play.addEventListener( 'click', () => {
       if ( ! raf && motion?.id === key ) motion.framed = false; // (each Play turns the view to the muscle again)
-      const m = start( key, ids );
+      const m = start( key, ids, ! raf );
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); return; }
       play.textContent = t( 'motion_pause' );
-      const t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+      let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+      let wait = !! viewer._ap?.anim;
       const step = ( now ) => {
+        // the spread still on its way home: the parts are not touched until it is (then the motion starts from here)
+        if ( wait ) {
+          if ( viewer._ap?.anim ) { t0 = now; raf = requestAnimationFrame( step ); return; }
+          wait = false; t0 = now - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+        }
         const k = ( ( now - t0 ) % PERIOD_MS ) / PERIOD_MS;
         const u = 0.5 - 0.5 * Math.cos( 2 * Math.PI * k ); // rest -> full -> rest, eased
         m.set( u );

@@ -7,7 +7,11 @@
 // All lengths are metres, in the model's own space. Every solid lies on one shared lattice of
 // cubes with side VOX, so the cube ( i, j, k ) covers [ i VOX, ( i + 1 ) VOX ) along x, and so on.
 
-export const VOX = 0.002;
+export const LOCAL_FROM = 80; // parts in a world above which a plan looks only at the parts near the selected one (aside)
+const LOCAL_MIN = 0.12; // m: the least reach of that neighbourhood
+const MERGE_TRIES = 400; // the most pairs of pieces the piece-joining tries in a large world (aside)
+const GAP_PTS = 600; // cubes of each part compared in apartness (perf: 1500 x 1500 took 0.3 s a pair)
+const VOX = 0.002;
 // a part with more surface cubes than this is asked through every second, third, ... of them
 const THIN = 1000;
 
@@ -246,6 +250,7 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
+const plus3 = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
 const mul = ( a, k ) => [ a[ 0 ] * k, a[ 1 ] * k, a[ 2 ] * k ];
 const dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ];
 const cross = ( a, b ) => [ a[ 1 ] * b[ 2 ] - a[ 2 ] * b[ 1 ], a[ 2 ] * b[ 0 ] - a[ 0 ] * b[ 2 ], a[ 0 ] * b[ 1 ] - a[ 1 ] * b[ 0 ] ];
@@ -254,6 +259,8 @@ const unit = ( a ) => { const l = len( a ); return l > 1e-12 ? mul( a, 1 / l ) :
 const clamp = ( x, a, b ) => Math.min( b, Math.max( a, x ) );
 const still = ( a ) => a[ 0 ] === 0 && a[ 1 ] === 0 && a[ 2 ] === 0;
 const same = ( a, b ) => a[ 0 ] === b[ 0 ] && a[ 1 ] === b[ 1 ] && a[ 2 ] === b[ 2 ];
+// runs the steps of a generator (see _aside) to the end; its value
+const run = ( g ) => { for ( ;; ) { const r = g.next(); if ( r.done ) return r.value; } };
 const now = () => ( typeof performance !== 'undefined' ? performance.now() : Date.now() );
 
 // the 26 directions of a cube's faces, edges and corners
@@ -386,15 +393,23 @@ export class SpreadWorld {
   // The plan around sel, kept: worked out once (see plan) and handed out again as long as the
   // rules have not changed. The viewer makes them ahead, one at a time (unplanned), so that a
   // selection finds its spread ready.
-  planned( sel ) {
-    const key = JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 ? this._eyeKey : '' );
+  planned( sel ) { return run( this.plannedSteps( sel ) ); }
+
+  _planKey() { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 ? this._eyeKey : '' ); }
+
+  // the plan around sel is kept already (planned hands it out at once)
+  ready( sel ) { return this._plansKey === this._planKey() && this._plans.has( sel ); }
+
+  // planned as steps (see _aside); its value is the plan
+  *plannedSteps( sel ) {
+    const key = this._planKey();
     if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._plansKey = key; }
     let p = this._plans.get( sel );
     if ( ! p && this.R.aside > 0 ) {
       // (a mirrored pair: one side is worked out, the other is its mirror image)
       const tw = this.twin.get( sel ), other = tw && this.solid( tw ) && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at;
       const eye = this.eye || this.eyes[ 0 ] || [ 0, 0, 1 ], out = this.outer( sel );
-      p = other ? this.mirrorPlan( this.aside( tw, out ? this.mirror( eye ) : eye ) ) : this.aside( sel, eye );
+      p = other ? this.mirrorPlan( yield* this._aside( tw, out ? this.mirror( eye ) : eye ) ) : yield* this._aside( sel, eye );
       if ( this.solid( sel ) && ! this.missing().length ) { this._plans.set( sel, p ); if ( tw && this.solid( tw ) && ! out ) this._plans.set( tw, this.mirrorPlan( p ) ); }
     } else if ( ! p ) {
       // A mirrored pair spreads as mirror images of each other: both sides are worked out on
@@ -495,7 +510,12 @@ export class SpreadWorld {
   // would come nearer and still cover), or leads through the selected part, the line is turned
   // to the nearest of the cube's directions that clears it sooner. Only shapes, places and the
   // eye are used: nothing in here knows a part.
-  aside( sel, from = this.eye ) {
+  // aside, worked out all at once
+  aside( sel, from = this.eye ) { return run( this._aside( sel, from ) ); }
+
+  // aside as steps (perf, 2026-12-19): a generator that yields between units, so that the viewer can work a
+  // large world's plan out over many frames (plannedSteps) without freezing the page; its value is the plan
+  *_aside( sel, from = this.eye ) {
     const t0 = now(), S = this.parts.get( sel ), A = this.solid( sel ), zero = [ 0, 0, 0 ], R = this.R, mid = this.onMid( sel );
     const none = { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, shift: null, pull: 0, aside: true, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
     if ( ! A ) return none;
@@ -534,9 +554,30 @@ export class SpreadWorld {
     };
     // the units, the nearest to the selected part first
     const units = [], used = new Set( [ sel ] ), near = this.near( sel );
+    // (2026-12-18, perf: the whole body with every layer took up to a minute on one pick, the piece-joining
+    // below growing with the square of the parts.) In a large world only the parts that can matter take part:
+    // those within reach of the selected part (what touches it and what a part going aside could run into) and
+    // those in front of it in a view. The rest stays where it is and is not asked about. A small region, every
+    // region on its own, is planned whole as before.
+    const reach = this.parts.size > LOCAL_FROM ? LOCAL_MIN : Infinity, big = reach !== Infinity;
+    const local = ( k ) => {
+      if ( reach === Infinity || near.includes( k ) ) return true;
+      const p = this.parts.get( k ), d = sub( p.c, S.c );
+      if ( len( d ) - p.R - S.R < reach ) return true;
+      // (in front of the selected part as a view sees it: its box, seen from there, meets what the view sees of the part)
+      const mc = mul( plus3( p.min, p.max ), 0.5 ), hx = mul( sub( p.max, p.min ), 0.5 ), c = R.seeCell, pad = 0.02;
+      const ext = ( a ) => Math.abs( a[ 0 ] ) * hx[ 0 ] + Math.abs( a[ 1 ] ) * hx[ 1 ] + Math.abs( a[ 2 ] ) * hx[ 2 ];
+      for ( const V of views ) {
+        if ( dot( sub( mc, S.c ), V.e ) + ext( V.e ) < 0 ) continue;
+        const pu = dot( mc, V.u ), eu = ext( V.u ), pw = dot( mc, V.w ), ew = ext( V.w );
+        if ( pu + eu >= ( V.u0 - 4096 ) * c - pad && pu - eu <= ( V.u1 - 4096 ) * c + pad && pw + ew >= ( V.w0 - 4096 ) * c - pad && pw - ew <= ( V.w1 - 4096 ) * c + pad ) return true;
+      }
+      return false;
+    };
     const add = ( key, ids ) => {
       ids = ids.filter( ( k ) => ! used.has( k ) && this.solid( k ) );
       if ( ! ids.length ) return;
+      if ( ! ids.some( local ) ) { for ( const k of ids ) used.add( k ); return; }
       for ( const k of ids ) used.add( k );
       const lead = this.parts.get( ids.includes( key ) ? key : ids[ 0 ] );
       units.push( { key: lead.id, ids, c: lead.c, R: lead.R, v: zero, kind: null, d: len( sub( lead.c, S.c ) ) } );
@@ -581,6 +622,7 @@ export class SpreadWorld {
     const free = ( U, v ) => ! placed.some( ( Q ) => ! same( Q.v, v ) && this.unitsHit( U, v, Q, Q.v ) || Q.row && ! still( v ) && this.unitsHit( U, short( v ), Q, Q.v ) );
     for ( const U of units ) {
       if ( U.done ) continue;
+      yield;
       const T = mid && ! U.row ? unitOf.get( this.twin.get( U.key ) ) : null, pair = T && T !== U && T.ids.length === U.ids.length ? T : null;
       const touch = U.touch = U.ids.some( ( k ) => near.includes( k ) );
       if ( pair ) pair.touch = touch;
@@ -697,12 +739,21 @@ export class SpreadWorld {
         return dot( v, o ) >= R.seeGroup * a * b && a <= 1.5 * b + R.seeFurther && a >= U.gap - 1e-9 && ! U.ids.some( ( k ) => this.crosses( [ k ], v ) )
           && ! inSel( U, v ) && out( U, v ) && keeps( U, v ) && ! covers( U.ids, v, U.row ? R.seeRow : 1 ) && ! others.some( ( [ X, w ] ) => ! same( w, v ) && this.unitsHit( U, v, X, w ) || X.row && this.unitsHit( U, short( v ), X, w ) );
       } );
-      for ( let again = true; again; ) {
+      // (in a large world, perf: two pieces that did not fit together are not asked again until one of them
+      // changes, and the joining stops after MERGE_TRIES tries; what is left goes as the pieces it already is)
+      const failed = big ? new WeakMap() : null;
+      let tries = 0;
+      const tried = ( A1, B1 ) => failed && ( failed.get( A1 ) || new Set() ).has( B1 );
+      const fail = ( A1, B1 ) => { if ( ! failed ) return; if ( ! failed.has( A1 ) ) failed.set( A1, new Set() ); failed.get( A1 ).add( B1 ); };
+      for ( let again = true; again && ! ( big && tries > MERGE_TRIES ); ) {
         again = false;
         pairs.sort( ( a, b ) => apart( a ) - apart( b ) );
         for ( let i = 0; i < pairs.length; i ++ ) {
           const A1 = blockOf.get( pairs[ i ][ 0 ] ), B1 = blockOf.get( pairs[ i ][ 1 ] );
           if ( A1 === B1 ) { pairs.splice( i --, 1 ); continue; }
+          if ( tried( A1, B1 ) ) continue;
+          if ( big && ++ tries > MERGE_TRIES ) break;
+          yield;
           let us = [ ...A1.us, ...B1.us ], ms = us.map( mate );
           const both = mid && ms.some( ( U ) => us.includes( U ) ); // (the piece reaches over the midline)
           if ( both ) { us = [ ...new Set( [ ...us, ...ms ].flatMap( ( U ) => ( blockOf.get( U ) ? blockOf.get( U ).us : [ U ] ) ) ) ]; ms = null; } else if ( ! mid ) ms = null;
@@ -719,7 +770,7 @@ export class SpreadWorld {
             }
             if ( v ) break;
           }
-          if ( ! v ) continue;
+          if ( ! v ) { fail( A1, B1 ); continue; }
           const join = ( list, x ) => { const B = { us: list, v: x }; for ( const U of list ) { U.v = x; blockOf.set( U, B ); } };
           join( us, v );
           if ( ms ) join( ms, this.mirror( v ) );
@@ -745,6 +796,7 @@ export class SpreadWorld {
         all.sort( ( a, b ) => a.n - b.n );
         for ( const B of all ) {
           if ( B.us.some( ( U ) => U.touch ) ) continue;
+          yield;
           const ms = mid ? B.us.map( mate ) : null, both = ms && ms.some( ( U ) => B.us.includes( U ) );
           for ( const Q of all.filter( ( x ) => x.n >= 2 * B.n && ! still( x.v ) && x.us.some( ( X ) => B.us.some( ( U ) => meets( U, X ) ) ) ).sort( ( a, b ) => b.n - a.n ) ) {
             const v = Q.v;
@@ -768,7 +820,7 @@ export class SpreadWorld {
     const t1 = now(), to = new Map(), kind = new Map();
     for ( const U of units ) if ( ! still( U.v ) ) for ( const k of U.ids ) { to.set( k, U.v.slice() ); kind.set( k, U.kind ); }
     const left = [];
-    for ( let i = 0; i < units.length; i ++ ) for ( let j = i + 1; j < units.length; j ++ ) if ( this.unitsHit( units[ i ], units[ i ].v, units[ j ], units[ j ].v ) ) left.push( [ units[ i ].key, units[ j ].key ] );
+    for ( let i = 0; i < units.length; i ++ ) { yield; for ( let j = i + 1; j < units.length; j ++ ) if ( this.unitsHit( units[ i ], units[ i ].v, units[ j ], units[ j ].v ) ) left.push( [ units[ i ].key, units[ j ].key ] ); }
     // the rail: the free way of the selected part, for her own hand (its set way out, else the
     // longest, towards the eye first)
     const L = clamp( R.railK * S.R, R.railMin, R.railMax ), given = this.out.get( sel ) || null, rails = [];
@@ -1119,7 +1171,7 @@ export class SpreadWorld {
       if ( ! ( B.min[ 0 ] > x1 || B.max[ 0 ] < x0 || B.min[ 1 ] > y1 || B.max[ 1 ] < y0 || B.min[ 2 ] > z1 || B.max[ 2 ] < z0 ) ) {
         const q = B.pts, in_ = [];
         for ( let i = 0, e = B.m * 3; i < e; i += 3 ) if ( q[ i ] >= x0 && q[ i ] <= x1 && q[ i + 1 ] >= y0 && q[ i + 1 ] <= y1 && q[ i + 2 ] >= z0 && q[ i + 2 ] <= z1 ) in_.push( i );
-        const p = A.pts, sa = 3 * Math.max( 1, Math.ceil( A.m / 1500 ) ), sb = Math.max( 1, Math.ceil( in_.length / 1500 ) );
+        const p = A.pts, sa = 3 * Math.max( 1, Math.ceil( A.m / GAP_PTS ) ), sb = Math.max( 1, Math.ceil( in_.length / GAP_PTS ) );
         let dd = Infinity;
         for ( let i = 0, e = A.m * 3; i < e; i += sa ) for ( let j = 0; j < in_.length; j += sb ) {
           const k = in_[ j ], dx = p[ i ] - q[ k ], dy = p[ i + 1 ] - q[ k + 1 ], dz = p[ i + 2 ] - q[ k + 2 ], w = dx * dx + dy * dy + dz * dz;
