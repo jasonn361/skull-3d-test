@@ -1158,7 +1158,8 @@ export const CHECKS = [
         const r = await page.evaluate( async ( mixed ) => {
           const app = window.skullApp, v = app.viewer;
           if ( app.spreadReady ) await app.spreadReady;
-          const all = [ ...v.parts.keys() ].filter( ( k ) => v.parts.get( k ).mesh && ! v.parts.get( k ).missing );
+          // (not the hidden bones a Play brings in, js/viewer.js p.aux: they are not parts of the view)
+          const all = [ ...v.parts.keys() ].filter( ( k ) => v.parts.get( k ).mesh && ! v.parts.get( k ).missing && ! v.parts.get( k ).aux );
           const want = [ 'tooth_11', 'tooth_16', 'tooth_23', 'tooth_41', 'tooth_36', 'zygomatic_bone_l', 'frontal_bone', 'mandible', 'talus_r', 'femur_r', 'humerus_r', 'scapula_r' ].filter( ( k ) => all.includes( k ) );
           if ( mixed ) for ( const k of [ 'muscle.rectus_femoris_r', 'muscle.gluteus_maximus_r', 'muscle.biceps_brachii_r' ] ) if ( all.includes( k ) ) want.push( k );
           for ( const k of [ all[ 0 ], all[ Math.floor( all.length / 2 ) ], all[ all.length - 1 ] ] ) if ( k && ! want.includes( k ) && want.length < 8 ) want.push( k );
@@ -1297,7 +1298,8 @@ export const CHECKS = [
                 const p = v.parts.get( b );
                 if ( ! p?.mesh ) continue;
                 const e = p.mesh.matrix.elements, same = rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 );
-                if ( same && turn > 0.01 ) bad.push( mid + ': ' + b + ' did not move' );
+                // (a costal cartilage bends between its rib and the sternum instead of turning: js/muscle_motion.js)
+                if ( same && turn > 0.01 && ! p.mesh.geometry.userData.bent ) bad.push( mid + ': ' + b + ' did not move' );
                 if ( e.some( ( x ) => ! Number.isFinite( x ) ) ) bad.push( mid + ': ' + b + ' has a broken position' );
               }
               for ( const b of j.bones ) if ( ! j.moving.includes( b ) && v.parts.get( b )?.mesh ) {
