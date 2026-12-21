@@ -19,7 +19,14 @@ for s in ('r', 'l'):
         (f'lig.costotransverse_{s}', [f'Costotransverse ligament.{s}']),
         (f'lig.external_intercostal_membrane_{s}', [f'External intercostal membrane.{s}']),
         (f'lig.internal_intercostal_membrane_{s}', [f'Internal intercostal membrane.{s}']),
+        # (2026-12-19) built by tools/ligaments/thorax.py
+        (f'lig.radiate_sternocostal_{s}', [f'Radiate sternocostal ligaments (built).{s}']),
+        (f'lig.costoxiphoid_{s}', [f'Costoxiphoid ligaments (built).{s}']),
+        (f'lig.superior_costotransverse_{s}', [f'Superior costotransverse ligaments (built).{s}']),
+        (f'lig.lateral_costotransverse_{s}', [f'Lateral costotransverse ligaments (built).{s}']),
+        (f'lig.lumbocostal_{s}', [f'Lumbocostal ligament (built).{s}']),
     ]
+THORAX += [('lig.sternal_membrane', ['Sternal membrane (built)'])]
 PELVIS = []
 for s in ('r', 'l'):
     PELVIS += [

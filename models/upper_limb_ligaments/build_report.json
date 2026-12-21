@@ -18,14 +18,14 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_ligaments/ligaments_low.glb",
-   "triangles": 9572,
-   "vertices": 5040,
-   "bytes": 427404,
+   "triangles": 9580,
+   "vertices": 5048,
+   "bytes": 429280,
    "bbox": {
     "min": [
      -0.330808,
      0.705816,
-     -0.058142
+     -0.06328
     ],
     "max": [
      0.000004,
@@ -37,13 +37,13 @@
   "medium": {
    "file": "models/upper_limb_ligaments/ligaments_medium.glb",
    "triangles": 23992,
-   "vertices": 12250,
-   "bytes": 946692,
+   "vertices": 12254,
+   "bytes": 948268,
    "bbox": {
     "min": [
      -0.330749,
      0.705829,
-     -0.058142
+     -0.06328
     ],
     "max": [
      0.000004,
@@ -54,14 +54,14 @@
   },
   "full": {
    "file": "models/upper_limb_ligaments/ligaments_full.glb",
-   "triangles": 27464,
-   "vertices": 13986,
-   "bytes": 1071712,
+   "triangles": 27796,
+   "vertices": 14156,
+   "bytes": 1085236,
    "bbox": {
     "min": [
      -0.330749,
      0.705829,
-     -0.058142
+     -0.06328
     ],
     "max": [
      0.000004,
@@ -78,12 +78,12 @@
     "Articular capsule of sternoclavicular joint.r"
    ],
    "triangles": {
-    "low": 398,
+    "low": 394,
     "medium": 1008,
     "full": 1008
    },
    "vertices": {
-    "low": 199,
+    "low": 197,
     "medium": 504,
     "full": 504
    },
@@ -276,12 +276,12 @@
     "Articular capsule of acromioclavicular joint.r"
    ],
    "triangles": {
-    "low": 330,
+    "low": 328,
     "medium": 1152,
     "full": 1152
    },
    "vertices": {
-    "low": 165,
+    "low": 164,
     "medium": 576,
     "full": 576
    },
@@ -342,12 +342,12 @@
     "Acromioclavicular ligament.r"
    ],
    "triangles": {
-    "low": 164,
+    "low": 162,
     "medium": 320,
     "full": 320
    },
    "vertices": {
-    "low": 84,
+    "low": 83,
     "medium": 162,
     "full": 162
    },
@@ -502,18 +502,51 @@
    ]
   },
   {
+   "id": "lig.inferior_transverse_scapular_r",
+   "source_objects": [
+    "Inferior transverse scapular ligament.r"
+   ],
+   "triangles": {
+    "low": 12,
+    "medium": 12,
+    "full": 12
+   },
+   "vertices": {
+    "low": 8,
+    "medium": 8,
+    "full": 8
+   },
+   "bbox": {
+    "min": [
+     -0.153015,
+     1.378846,
+     -0.06328
+    ],
+    "max": [
+     -0.139613,
+     1.386295,
+     -0.04826
+    ]
+   },
+   "center": [
+    -0.146314,
+    1.38257,
+    -0.05577
+   ]
+  },
+  {
    "id": "lig.shoulder_capsule_r",
    "source_objects": [
     "Articular capsule of glenohumeral joint.r"
    ],
    "triangles": {
-    "low": 790,
-    "medium": 2950,
+    "low": 784,
+    "medium": 2862,
     "full": 3232
    },
    "vertices": {
-    "low": 395,
-    "medium": 1475,
+    "low": 392,
+    "medium": 1431,
     "full": 1616
    },
    "bbox": {
@@ -540,13 +573,13 @@
     "Glenoid labrum.r"
    ],
    "triangles": {
-    "low": 230,
-    "medium": 848,
+    "low": 228,
+    "medium": 836,
     "full": 848
    },
    "vertices": {
-    "low": 115,
-    "medium": 424,
+    "low": 114,
+    "medium": 418,
     "full": 424
    },
    "bbox": {
@@ -608,12 +641,12 @@
     "Inferior glenohumeral ligament.r"
    ],
    "triangles": {
-    "low": 306,
+    "low": 304,
     "medium": 800,
     "full": 800
    },
    "vertices": {
-    "low": 159,
+    "low": 158,
     "medium": 406,
     "full": 406
    },
@@ -641,13 +674,13 @@
     "Transverse humeral ligament.r"
    ],
    "triangles": {
-    "low": 110,
-    "medium": 410,
+    "low": 108,
+    "medium": 398,
     "full": 464
    },
    "vertices": {
-    "low": 57,
-    "medium": 207,
+    "low": 56,
+    "medium": 201,
     "full": 234
    },
    "bbox": {
@@ -674,12 +707,12 @@
     "Articular capsule of elbow joint.r"
    ],
    "triangles": {
-    "low": 900,
+    "low": 894,
     "medium": 1728,
     "full": 1728
    },
    "vertices": {
-    "low": 450,
+    "low": 447,
     "medium": 864,
     "full": 864
    },
@@ -773,12 +806,12 @@
     "Annular ligament of radius.r"
    ],
    "triangles": {
-    "low": 212,
+    "low": 210,
     "medium": 376,
     "full": 376
    },
    "vertices": {
-    "low": 108,
+    "low": 107,
     "medium": 190,
     "full": 190
    },
@@ -839,13 +872,13 @@
     "Interosseous membrane of forearm.r"
    ],
    "triangles": {
-    "low": 486,
-    "medium": 1820,
+    "low": 484,
+    "medium": 1766,
     "full": 2766
    },
    "vertices": {
-    "low": 245,
-    "medium": 912,
+    "low": 244,
+    "medium": 885,
     "full": 1385
    },
    "bbox": {
@@ -1004,12 +1037,12 @@
     "Articular capsule of radiocarpal joint.r"
    ],
    "triangles": {
-    "low": 648,
+    "low": 644,
     "medium": 1514,
     "full": 1514
    },
    "vertices": {
-    "low": 326,
+    "low": 324,
     "medium": 759,
     "full": 759
    },
@@ -1172,20 +1205,20 @@
     "Ulnocapitate ligament.r"
    ],
    "triangles": {
-    "low": 224,
-    "medium": 408,
-    "full": 408
+    "low": 202,
+    "medium": 288,
+    "full": 288
    },
    "vertices": {
-    "low": 122,
-    "medium": 214,
-    "full": 214
+    "low": 107,
+    "medium": 150,
+    "full": 150
    },
    "bbox": {
     "min": [
      -0.268201,
      0.839481,
-     0.008865
+     0.012218
     ],
     "max": [
      -0.24012,
@@ -1196,7 +1229,7 @@
    "center": [
     -0.254161,
     0.858816,
-    0.018196
+    0.019872
    ]
   },
   {
@@ -1206,12 +1239,12 @@
     "Dorsal scaphotriquetral ligament.r"
    ],
    "triangles": {
-    "low": 182,
+    "low": 180,
     "medium": 544,
     "full": 544
    },
    "vertices": {
-    "low": 95,
+    "low": 94,
     "medium": 276,
     "full": 276
    },
@@ -1247,31 +1280,31 @@
     "Scaphotrapeziotrapezoidal ligament.r"
    ],
    "triangles": {
-    "low": 164,
-    "medium": 420,
-    "full": 448
+    "low": 228,
+    "medium": 834,
+    "full": 888
    },
    "vertices": {
-    "low": 94,
-    "medium": 222,
-    "full": 236
+    "low": 132,
+    "medium": 435,
+    "full": 462
    },
    "bbox": {
     "min": [
-     -0.275257,
-     0.837006,
+     -0.275347,
+     0.832431,
      0.019801
     ],
     "max": [
      -0.243802,
-     0.857507,
-     0.027834
+     0.857825,
+     0.030205
     ]
    },
    "center": [
-    -0.25953,
-    0.847256,
-    0.023818
+    -0.259574,
+    0.845128,
+    0.025003
    ]
   },
   {
@@ -1417,12 +1450,12 @@
    ],
    "triangles": {
     "low": 164,
-    "medium": 310,
+    "medium": 302,
     "full": 416
    },
    "vertices": {
     "low": 94,
-    "medium": 167,
+    "medium": 163,
     "full": 220
    },
    "bbox": {
@@ -1548,12 +1581,12 @@
     "Articular capsules of metacarpophalangeal joints.r"
    ],
    "triangles": {
-    "low": 548,
+    "low": 544,
     "medium": 1740,
     "full": 1740
    },
    "vertices": {
-    "low": 284,
+    "low": 282,
     "medium": 880,
     "full": 880
    },
@@ -1581,13 +1614,13 @@
     "Collateral metacarpophalangeal ligaments.r"
    ],
    "triangles": {
-    "low": 282,
-    "medium": 1040,
+    "low": 280,
+    "medium": 1026,
     "full": 1040
    },
    "vertices": {
-    "low": 161,
-    "medium": 540,
+    "low": 160,
+    "medium": 533,
     "full": 540
    },
    "bbox": {
@@ -1647,13 +1680,13 @@
     "Articular capsules of proximal interphalangeal joints.r"
    ],
    "triangles": {
-    "low": 338,
-    "medium": 1264,
+    "low": 336,
+    "medium": 1226,
     "full": 1540
    },
    "vertices": {
-    "low": 177,
-    "medium": 640,
+    "low": 176,
+    "medium": 621,
     "full": 778
    },
    "bbox": {
@@ -1680,13 +1713,13 @@
     "Articular capsules of distal interphalangeal joints.r"
    ],
    "triangles": {
-    "low": 290,
-    "medium": 1086,
+    "low": 288,
+    "medium": 1054,
     "full": 1672
    },
    "vertices": {
-    "low": 155,
-    "medium": 553,
+    "low": 154,
+    "medium": 537,
     "full": 846
    },
    "bbox": {
@@ -1714,12 +1747,12 @@
    ],
    "triangles": {
     "low": 416,
-    "medium": 962,
+    "medium": 934,
     "full": 1968
    },
    "vertices": {
     "low": 244,
-    "medium": 517,
+    "medium": 503,
     "full": 1020
    },
    "bbox": {
@@ -1747,12 +1780,12 @@
    ],
    "triangles": {
     "low": 228,
-    "medium": 676,
+    "medium": 656,
     "full": 864
    },
    "vertices": {
     "low": 132,
-    "medium": 356,
+    "medium": 346,
     "full": 450
    },
    "bbox": {
