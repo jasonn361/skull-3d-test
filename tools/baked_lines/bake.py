@@ -122,14 +122,12 @@ if __name__ == '__main__':
         # rectus abdominis, tools/trunk_muscles/intersections.py): models/<region>/extra_lines.json, same edge format
         extra = f'models/{region}/extra_lines.json'
         if os.path.exists(extra):
-            add = {p['id']: p for p in json.load(open(extra))['parts']}
-            for p in parts:
-                x = add.get(p['id'])
-                if not x: continue
-                def inside(e, Z=x.get('zones', [])):
-                    mx, my = (e[0] + e[3]) / 2, (e[1] + e[4]) / 2
-                    return any(z[0] <= mx <= z[1] and z[2] <= my <= z[3] for z in Z)
-                p['edges'] = [e for e in p['edges'] if not inside(e)] + x.get('kept', []) + x.get('edges', [])
+            X = json.load(open(extra)); add = {p['id']: p for p in X['parts']}
+            if X.get('only_listed'):   # these parts alone are baked: their lines as listed; the rest find their own
+                parts = [{'id': p['id'], 'edges': p.get('kept', []) + p.get('edges', [])} for p in X['parts']]
+            else:
+                for p in parts:
+                    if p['id'] in add: p['edges'] = p['edges'] + add[p['id']].get('edges', [])
         out = f'models/{region}/baked_lines.json'
         json.dump({'version': 1, 'region': region, 'from': os.path.basename(glb), 'angles': DEG, 'min_run_m': MIN_RUN,
                    'about': 'inner crease lines baked from the full level (tools/baked_lines/bake.py); each edge: a xyz, b xyz, face normal 1, face normal 2',

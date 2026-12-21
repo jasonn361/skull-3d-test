@@ -52,6 +52,7 @@ FADE_MED, FADE_LAT = 0.004, 0.009         # fade at the medial (linea alba) and 
 EDGE = {'full': 0.0035, 'medium': 0.005, 'low': None}   # most height (y) an edge may span inside a band after splitting
 # (the groove changes only along y: an edge is split when it spans more than EDGE in y, or is longer than 4 x EDGE;
 # the light level is not split: far away it only needs the overall shape, and its lines are the baked ones)
+BAND_HALF = 0.0045                        # half the drawn width of an intersection (they are about 1 cm wide)
 COVER_K = 0.85                            # the layers over the rectus go down a little less than it (the gaps only open)
 ZONE = 2.3 * SIGMA                        # band half-width where faces are split
 OCCLUDERS = ['models/back_muscles/muscles_{level}.glb', 'models/pelvic_muscles/muscles_{level}.glb',
@@ -373,10 +374,24 @@ def rebake(B, parts, changed, level, seed=7):
 
 # ------------------------------------------------------------------ the lines along the grooves
 def groove_lines(P, fields, bands):
-    """models/thorax_muscles/extra_lines.json: one ink line along the bottom of each groove, on the front of
-    every part that lies there (the rectus and each layer over it), from the carved full level; merged into the
-    region's baked_lines.json by tools/baked_lines/bake.py (edge format: a xyz, b xyz, face normal 1, 2)"""
-    out = []
+    """the drawn lines: each intersection as a band (its upper and lower edge, BAND_HALF from its middle) on the front
+    of the rectus and of each layer lying on it; and the linea semilunaris (the lateral border of the rectus sheath,
+    from the costal margin to the pubis) on the outermost layer, the external oblique's aponeurosis.
+    Edge format of tools/baked_lines/bake.py: a xyz, b xyz, face normal 1, face normal 2."""
+    def run(m, pts_xy):
+        o = np.stack([pts_xy[:, 0], pts_xy[:, 1], np.full(len(pts_xy), 0.5)], 1)
+        loc, ri, ti = m.ray.intersects_location(o, np.tile([0, 0, -1.0], (len(o), 1)), multiple_hits=False)
+        pts = np.full((len(o), 3), np.nan); nrm = np.zeros((len(o), 3))
+        pts[ri] = loc; nrm[ri] = m.face_normals[ti]
+        out = []
+        for k in range(len(o) - 1):
+            a, b = pts[k], pts[k + 1]
+            if np.isnan(a).any() or np.isnan(b).any() or np.linalg.norm(a - b) > 0.006:
+                continue
+            out.append([round(float(x), 5) for x in a] + [round(float(x), 5) for x in b]
+                       + [round(float(x), 2) for x in nrm[k]] + [round(float(x), 2) for x in nrm[k + 1]])
+        return out
+    res = []
     for s in SIDES:
         fld = fields[s]
         for tmpl in [RECTUS] + COVERS[:3]:     # (transversus abdominis passes behind the rectus at these levels)
@@ -384,24 +399,19 @@ def groove_lines(P, fields, bands):
             m = trimesh.Trimesh(d['POSITION'].astype(np.float64), d['indices'], process=False)
             edges = []
             for yb in bands:
-                med, lat = fld.borders(np.array([yb]))
-                xs = np.arange(med[0] + 0.0015, lat[0] - 0.0025, 0.002)
-                o = np.stack([fld.sgn * xs, np.full(len(xs), yb), np.full(len(xs), 0.5)], 1)
-                loc, ri, ti = m.ray.intersects_location(o, np.tile([0, 0, -1.0], (len(o), 1)), multiple_hits=False)
-                if not len(ri):
-                    continue
-                pts = np.full((len(xs), 3), np.nan); nrm = np.zeros((len(xs), 3))
-                pts[ri] = loc; nrm[ri] = m.face_normals[ti]
-                # only where this part is the front of the wall here (at most 2 mm in front of the rectus' carved front)
-                for k in range(len(xs) - 1):
-                    a, b = pts[k], pts[k + 1]
-                    if np.isnan(a).any() or np.isnan(b).any() or np.linalg.norm(a - b) > 0.004:
-                        continue
-                    edges.append([round(float(x), 5) for x in a] + [round(float(x), 5) for x in b]
-                                 + [round(float(x), 2) for x in nrm[k]] + [round(float(x), 2) for x in nrm[k + 1]])
+                for yy in (yb - BAND_HALF, yb + BAND_HALF):
+                    med, lat = fld.borders(np.array([yy]))
+                    xs = np.arange(med[0] + 0.0015, lat[0] - 0.0025, 0.002)
+                    edges += run(m, np.stack([fld.sgn * xs, np.full(len(xs), yy)], 1))
+            if tmpl == COVERS[1]:
+                ys = np.arange(fld.yy[0] + 0.03, bands[0] + 0.004, 0.003)
+                med, lat = fld.borders(ys)
+                k = np.ones(11) / 11          # the border smoothed over 3 cm (the model's edge is jagged, the line is not)
+                lat = np.convolve(np.pad(lat, 5, mode='edge'), k, mode='valid')
+                edges += run(m, np.stack([fld.sgn * (lat + 0.001), ys], 1))
             if edges:
-                out.append({'id': pid, 'edges': edges})
-    return out
+                res.append({'id': pid, 'edges': edges})
+    return res
 
 
 # ------------------------------------------------------------------ main
@@ -437,16 +447,15 @@ def main():
                 else:                             # the faces lying on the front of the rectus
                     moves = lambda pts, fn, fld=fld: (lambda fz: np.isfinite(fz) & (pts.max(1)[:, 2] > np.nan_to_num(fz, nan=9) - 0.0015))(fld.front_z(pts.mean(1)))   # noqa: E731
                 nd, parents = refine(d, fld, EDGE[level], moves)
-                if level == 'full':
+                if level == 'medium' and pid != COVERS[3].format(s=s):
+                    # the part's own lines as live draws them on the medium level (js/inner-lines.js CREASE_DEG.medium,
+                    # MIN_RUN.medium), from the uncarved model, their ends moved down with the carve: the carve adds no strokes
                     if 'lib' not in CREASES:
                         CREASES['lib'] = crease_lib()
                     CL = CREASES['lib']
-                    r_, v_ = CL['DEG']['bone']
                     V0 = d['POSITION'].astype(np.float64); F0 = d['indices']
-                    e = np.array(CL['creases'](V0, F0, r_, v_, CL['MIN_RUN']), float).reshape(-1, 12)
-                    boxes = zone_boxes(fld)
-                    e = e[in_boxes((e[:, :3] + e[:, 3:6]) / 2, boxes)]
-                    for c in (0, 3):     # the ends follow the surface down (the part's own carve at that place)
+                    e = np.array(CL['creases'](V0, F0, MED_DEG[0], MED_DEG[1], MED_RUN), float).reshape(-1, 12)
+                    for c in (0, 3):
                         pe = e[:, c:c + 3]
                         if pid == RECTUS.format(s=s):
                             kd = cKDTree(V0); _, ii = kd.query(pe); w0 = np.clip((d['NORMAL'][ii, 2] - 0.15) / 0.45, 0, 1)
@@ -454,7 +463,7 @@ def main():
                             fz0 = fld.front_z(pe); w0 = np.where(np.isfinite(fz0) & (pe[:, 2] > np.nan_to_num(fz0, nan=9) - 0.0012), 1.0, 0.0)
                             w0 = w0 * fld.wv[fld.kd.query(pe)[1]] * COVER_K
                         pe[:, 2] -= fld.depth(pe) * w0
-                    CREASES[pid] = {'zones': boxes, 'edges': [[round(float(x), 5) for x in q[:6]] + [round(float(x), 2) for x in q[6:]] for q in e]}
+                    CREASES[pid] = {'edges': [[round(float(x), 5) for x in q[:6]] + [round(float(x), 2) for x in q[6:]] for q in e]}
                 p = nd['POSITION']
                 dep = fld.depth(p)
                 if pid == RECTUS.format(s=s):
@@ -508,17 +517,15 @@ def write_lines(fields, L):
     j, b = read_glb(os.path.join(ROOT, DIR, 'muscles_full.glb'))
     parts = {p['id']: p for p in groove_lines(parts_of(j, b), fields, L['bands'])}
     path = os.path.join(ROOT, DIR, 'extra_lines.json')
-    kept = CREASES if any(k != 'lib' for k in CREASES) else {p['id']: {'zones': p.get('zones', []), 'edges': p.get('kept', [])}
-                                                              for p in (json.load(open(path))['parts'] if os.path.exists(path) else [])}
-    for pid, c in kept.items():
-        if pid == 'lib':
-            continue
-        q = parts.setdefault(pid, {'id': pid, 'edges': []}); q['zones'] = c['zones']; q['kept'] = c['edges']
+    old = {p['id']: p for p in (json.load(open(path))['parts'] if os.path.exists(path) else [])}
+    for pid, q in parts.items():
+        q['kept'] = (CREASES.get(pid) or old.get(pid) or {}).get('edges' if pid in CREASES else 'kept', [])
     parts = list(parts.values())
     json.dump({'version': 1, 'region': 'thorax_muscles', 'about': 'the tendinous intersections of rectus abdominis: one line along each groove '
                '(tools/trunk_muscles/intersections.py); tools/baked_lines/bake.py adds these edges to the parts\' baked lines. '
-               '"zones" [x min, x max, y min, y max]: where the carve bent the mesh; bake.py drops the creases it finds there and uses '
-               '"kept" instead (the creases of the uncarved model there, moved down with the carve), so no stray strokes come from the carve',
+               '"only_listed": the region\'s baked_lines.json holds these parts alone (the others find their own lines on each level, as before); '
+               'their lines are "kept" (the creases of the uncarved medium model, moved down with the carve: what the page drew before) + "edges"',
+               'only_listed': True,
                'parts': parts}, open(os.path.join(ROOT, DIR, 'extra_lines.json'), 'w'), separators=(',', ':'))
     print('extra lines', {p['id']: len(p['edges']) for p in parts})
 
@@ -530,6 +537,7 @@ def mark_part(mark_id):
     return MARK_PART.get(mark_id)
 
 
+MED_DEG, MED_RUN = (46.0, 66.0), 0.005      # js/inner-lines.js CREASE_DEG.bone.medium, MIN_RUN.medium
 MARK_PART = {}
 CREASES = {}     # part id -> the creases of its uncarved full model inside the bands (moved with the carve) + the boxes
 

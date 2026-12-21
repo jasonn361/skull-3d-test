@@ -328,4 +328,4 @@
 /* 2026-12-17 (his ask: "some titles are lowercased"): a landmark's name starts with a capital
    wherever it stands alone (its row, the tree, its label on the model); the data keeps the
    lower-case form for use inside sentences */
-.landmark-row > :last-child::first-letter, .landmark-tree-row > :last-child::first-letter, .lm-label > span::first-letter { text-transform: uppercase; }
+.landmark-row > :last-child::first-letter, .landmark-title > :last-child::first-letter, .landmark-tree-row > :last-child::first-letter, .lm-label > span::first-letter { text-transform: uppercase; }
