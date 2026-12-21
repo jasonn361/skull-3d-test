@@ -532,6 +532,7 @@ export class MuscleMotion {
     this._vx = null;
     pos.needsUpdate = true;
     if ( nrm ) nrm.needsUpdate = true;
+    g.userData.restPos = s.pos; g.userData.bent = true;   // (the landmarks follow: js/follow.js)
     // (perf: the bounds a few times a second, not on every frame; the mesh is not culled while it is bent)
     const now = performance.now();
     if ( ! s.boundsAt || now - s.boundsAt > 250 ) { s.boundsAt = now; g.computeBoundingSphere(); }
@@ -544,7 +545,7 @@ export class MuscleMotion {
     // in, the detailed level replaces the light one mid-motion, and the light one stayed bent (seen on zooming out)
     if ( s?.g?.getAttribute( 'position' ) ) {
       const g = s.g;
-      g.getAttribute( 'position' ).array.set( s.pos ); g.getAttribute( 'position' ).needsUpdate = true;
+      g.getAttribute( 'position' ).array.set( s.pos ); g.getAttribute( 'position' ).needsUpdate = true; g.userData.bent = false;
       if ( s.nrm ) { g.getAttribute( 'normal' ).array.set( s.nrm ); g.getAttribute( 'normal' ).needsUpdate = true; }
       g.computeBoundingSphere();
     }
