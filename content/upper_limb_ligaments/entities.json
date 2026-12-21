@@ -162,6 +162,15 @@
    ]
   },
   {
+   "id": "lig.inferior_transverse_scapular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngang vai dưới",
+    "en": "inferior transverse scapular ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
    "id": "lig.elbow_capsule",
    "layer": "ligament",
    "names": {

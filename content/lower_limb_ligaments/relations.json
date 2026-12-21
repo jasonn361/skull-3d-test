@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "lower_limb_ligaments",
- "about": "the foot's ligaments: the bones each attaches to (tools/ligaments/foot_data.py); the other leg ligaments are named by the lower limb's own rows",
+ "about": "the foot's ligaments and the knee extras: the bones each attaches to (tools/ligaments/foot_data.py, knee_data.py); the other leg ligaments are named by the lower limb's own rows",
  "relations": [
   {
    "id": "r.l.lateral_talocalcaneal.talus",
@@ -1290,6 +1290,54 @@
    "b": "distal_phalanx_5",
    "depth": "core",
    "fact": "f.l.ip_plantar_foot.o"
+  },
+  {
+   "id": "r.l.anterior_meniscofemoral.femur",
+   "type": "attaches_to",
+   "a": "lig.anterior_meniscofemoral",
+   "b": "femur",
+   "depth": "core",
+   "fact": "f.l.anterior_meniscofemoral.o"
+  },
+  {
+   "id": "r.l.posterior_meniscofemoral.femur",
+   "type": "attaches_to",
+   "a": "lig.posterior_meniscofemoral",
+   "b": "femur",
+   "depth": "core",
+   "fact": "f.l.posterior_meniscofemoral.o"
+  },
+  {
+   "id": "r.l.medial_patellar_retinaculum.patella",
+   "type": "attaches_to",
+   "a": "lig.medial_patellar_retinaculum",
+   "b": "patella",
+   "depth": "core",
+   "fact": "f.l.medial_patellar_retinaculum.o"
+  },
+  {
+   "id": "r.l.medial_patellar_retinaculum.tibia",
+   "type": "attaches_to",
+   "a": "lig.medial_patellar_retinaculum",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.l.medial_patellar_retinaculum.o"
+  },
+  {
+   "id": "r.l.lateral_patellar_retinaculum.patella",
+   "type": "attaches_to",
+   "a": "lig.lateral_patellar_retinaculum",
+   "b": "patella",
+   "depth": "core",
+   "fact": "f.l.lateral_patellar_retinaculum.o"
+  },
+  {
+   "id": "r.l.lateral_patellar_retinaculum.tibia",
+   "type": "attaches_to",
+   "a": "lig.lateral_patellar_retinaculum",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.l.lateral_patellar_retinaculum.o"
   }
  ],
  "notes": []

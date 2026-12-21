@@ -5,5 +5,5 @@ _s = importlib.util.spec_from_file_location("_tll", os.path.join(os.path.dirname
 _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 PARTS = _m.THORAX
 BONES = ['models/thorax/thorax_{level}.glb', 'models/vertebral_column/vertebral_column_{level}.glb']
-BUDGET = {"full": 30000, "medium": 15000, "low": 6000}
+BUDGET = {"full": 40000, "medium": 20000, "low": 8000}   # (2026-12-19: +11 built parts)
 MIN = {"full": 160, "medium": 100, "low": 60}
