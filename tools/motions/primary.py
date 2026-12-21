@@ -49,7 +49,13 @@ PRIMARY = {
 # ran 4.6 mm into the 7th rib at the full 8 degrees; half of it stays clear
 # the adductor hallucis draws the big toe to the second toe: at the full 10 degrees the toe ran into it, so it stops
 # at three quarters, where the two meet
-SCALE = {'subclavius': 0.5, 'adductor_hallucis': 0.75}
+# the big toe's flexors bend it at its knuckle: past about 21 of the 30 degrees the base of its first phalanx ran into
+# the sesamoid bones under the metatarsal head (they sit in the flexor hallucis brevis tendons and glide in life)
+# the external intercostals lift the ribs: at the full 8 degrees the second rib touched the underside of the clavicle
+# (0.5 mm), which in life rises a little with the sternum; nine tenths stays clear
+# the digastric opens the mouth: past about four fifths of the 33 degrees the chin's inner side reached the hyoid bone
+# (held still here; in life the infrahyoid muscles hold it and it moves a little)
+SCALE = {'digastric': 0.8, 'external_intercostals': 0.9, 'subclavius': 0.5, 'adductor_hallucis': 0.75, 'flexor_hallucis_brevis': 0.7, 'flexor_hallucis_longus': 0.7}
 
 
 def run():

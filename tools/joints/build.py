@@ -787,9 +787,20 @@ def skull():
     # the two together are a turn about a line across the two mandibular foramina (Moore; Gray)
     lever = np.linalg.norm((inc_tip - for_mid) * [0, 1, 1])
     open_deg = math.degrees(RANGES['jaw_opening']['play_mm'] / 1000 / lever)
-    pair('temporomandibular', 'depression', 'elevation', X, DOWN, open_deg, 0, 'hạ hàm dưới (há miệng)', 'depression of the mandible (opening the mouth)',
-         'nâng hàm dưới (ngậm miệng)', 'elevation of the mandible (closing the mouth)', 'jaw_opening', None, test=inc_tip, pivot=for_mid, rest_b=open_deg * 0.7)
     fwd = unit(np.array([0, -0.35, 1.0]))  # forward and a little down, along the slope of the articular tubercles
+    # (2026-12-21) about the foramina the heads rose into the skull base as the mouth opened (2 mm into the sphenoid,
+    # tools/motions/clip_check.py): as the mouth opens wide the heads slide forwards and DOWN the articular eminence,
+    # ending at the articular tubercles (Wikipedia "Posselt's envelope of motion"; Physiopedia "TMJ movements"). The
+    # turn is about the line across that takes each head from its fossa to its tubercle (the fossa-to-tubercle step
+    # on the model, the 6 mm of the protrusion above) by the opening's angle.
+    at = lambda k: np.mean([lm[f'{k}@temporal_bone_{sd}']['p'] for sd in 'rl'], axis=0)
+    glide = (at('temporal_bone.articular_tubercle') - at('temporal_bone.mandibular_fossa')) * [0, 1, 1]
+    glide = fwd * max(float(np.linalg.norm(glide)), 0.006)
+    t = math.radians(open_deg); Rm = np.array([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]])
+    c2 = cmid[1:]; jaw_pivot = np.array([0.0, *np.linalg.solve(np.eye(2) - Rm, c2 + glide[1:] - Rm @ c2)])
+    assert np.allclose(rot(cmid, jaw_pivot, X, open_deg), cmid + glide, atol=1e-6) and rot(inc_tip, jaw_pivot, X, open_deg)[1] < inc_tip[1]
+    pair('temporomandibular', 'depression', 'elevation', X, DOWN, open_deg, 0, 'hạ hàm dưới (há miệng)', 'depression of the mandible (opening the mouth)',
+         'nâng hàm dưới (ngậm miệng)', 'elevation of the mandible (closing the mouth)', 'jaw_opening', None, test=inc_tip, pivot=jaw_pivot, rest_b=open_deg * 0.7)
     move('temporomandibular', 'protrusion', X, FRONT, 0, 1, 'đưa hàm dưới ra trước', 'protrusion of the mandible', 'jaw_protrusion', opp='retrusion',
          test=inc_tip, slide=fwd * 0.006)
     move('temporomandibular', 'retrusion', X, BACK, 1, 0, 'đưa hàm dưới ra sau', 'retrusion of the mandible', None, opp='protrusion', test=inc_tip, slide=fwd * 0.006)
