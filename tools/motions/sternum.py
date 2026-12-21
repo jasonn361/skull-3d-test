@@ -102,19 +102,25 @@ def glide(probe, d, mid, sc, girdle, ac, key):
     """the least turn of the shoulder blade (and the arm on it) at the acromioclavicular joint, as the Play has
     taken that joint at its end, that keeps it off the ribs all the way; None when it needs none"""
     I = np.eye(4)
+    def ac_joint(T):
+        Ms, Mc = T.get('scapula_r', I), T.get('clavicle_r', I)
+        return max(probe.depth('scapula_r', Ms, 'clavicle_r', Mc) - probe.depth('scapula_r', I, 'clavicle_r', I),
+                   probe.depth('clavicle_r', Mc, 'scapula_r', Ms) - probe.depth('clavicle_r', I, 'scapula_r', I))
     def worst():
+        # off the ribs, and the acromioclavicular joint's surfaces within the clip check's joint margin (1.5 mm)
         out = 0
         for t in (0.5, 1):
             T = C.plan(d, mid, t, sc)
-            out = max(out, under(probe, T, T.get('scapula_r', I)))
+            out = max(out, under(probe, T, T.get('scapula_r', I)), ac_joint(T) - 0.0012)
         return out
     if worst() < 0.0002: return None
     T1 = C.plan(d, mid, 1, sc)
     pivot = [round(float(x), 6) for x in trimesh.transform_points([ac], T1.get('clavicle_r', I))[0]]
-    JA = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']['acromioclavicular_r']['axis']
+    JJ = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']['acromioclavicular_r']
+    JA, JL = JJ['axis'], JJ['along']
     lst = d['muscles'][mid]
     for deg in (1, 2, 3, 4, 6, 8):
-        for ax in (JA, [1.0, 0, 0], [0, 1.0, 0], [0, 0, 1.0]):
+        for ax in (JA, JL, [1.0, 0, 0], [0, 1.0, 0], [0, 0, 1.0]):
             for sg in (1, -1):
                 g = {'joint': 'sternum', 'pivot': pivot, 'axis': [round(float(x), 6) for x in ax], 'from': 0, 'to': round(sg * deg / sc, 4),
                      'kind': 'follow', 'name': {'vi': 'xương vai trượt trên thành ngực', 'en': 'the shoulder blade gliding on the chest wall'},
