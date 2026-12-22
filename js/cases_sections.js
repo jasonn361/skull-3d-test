@@ -38,7 +38,8 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
   // (brief 64: a region made of other regions asks for its members' files itself: the boot only knows it is joined)
   verify( 'section bootstrap and module paths and storage keys agree', boot?.id === section.id
     && same( boot.ids, SECTIONS.map( ( item ) => item.id ) ) && boot.defaultId === defaultSection?.id
-    && ( section.members ? boot.joined === true && Array.isArray( section.manifestUrl ) && section.manifestUrl.length === section.members.length
+    && ( section.base ? ! boot.joined && boot.manifestUrl === section.manifestUrl[ 0 ] && [ 'low', 'medium', 'full' ].every( ( level ) => boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level )[ 0 ] )
+      : section.members ? boot.joined === true && Array.isArray( section.manifestUrl ) && section.manifestUrl.length === section.members.length
       : ! boot.joined && boot.manifestUrl === section.manifestUrl && [ 'low', 'medium', 'full' ].every( ( level ) =>
       boot.levelUrl.replace( '{level}', level ) === section.levelUrl( level ) ) )
     && boot.detailKey === section.detailKey && same( boot.guardKeys, section.guardKeys )
@@ -74,7 +75,7 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
   const before = trigger?.getAttribute( 'aria-expanded' );
   if ( trigger && list && before !== 'true' ) trigger.click();
   verify( 'section chooser lists every configured section', !! list && ! list.hidden && trigger?.getAttribute( 'aria-expanded' ) === 'true'
-    && SECTIONS.filter( ( item ) => ! item.members && ! item.mix ).every( ( item ) => list.textContent.includes( textIn( item.labelKey, lang ) ) ) );
+    && SECTIONS.filter( ( item ) => ( ! item.members || item.base ) && ! item.mix ).every( ( item ) => list.textContent.includes( textIn( item.labelKey, lang ) ) ) );
   if ( trigger && list && before !== 'true' && ! list.hidden ) trigger.click();
 
   if ( ! section.legacyCases ) {

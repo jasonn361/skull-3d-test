@@ -19,6 +19,7 @@ export const BLUE = '#6EC1FF';      // the viewer's selection blue
 const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model, its neighbours in view
 const SEEN_SIZE = 0.15;          // a part asked by name takes at least this share of the free area (a small ligament comes closer)
 const SEEN_NEAREST = 0.2;        // metres: but never closer than this
+const CLOSE_LOOK = 0.0251;        // metres: how close the camera may come to the ear bones shown on their own
 const PLACE_MIN_DISTANCE = 0.22; // metres: the same for a landmark (a tubercle of a rib: closer than a part, its bone is known)
 const ALONE_ENOUGH = 1000;       // CSS px2: a landmark on a bone shown alone is come closer to only this far (the bone tells where it is)
 const BESIDE_DISTANCE = 0.15;    // metres: a place looked at past its bone's neighbours is not come closer to than this, or they are out of view
@@ -119,6 +120,7 @@ export class ReviewModel {
     if ( this.alone && n ) n.hidden = true;
     if ( this.alone ) { v.setPartsHidden( this.alone, false ); this.alone = null; }
     this.way = null;
+    if ( v.closeLook === CLOSE_LOOK ) v.setCloseLook( 0 );
     v.setAsked( null );
   }
 
@@ -158,7 +160,7 @@ export class ReviewModel {
     const beside = others.filter( ( [ , p ] ) => layer( p.def ) === layer( def ) ), left = known && beside.length < others.length && pins.shown( id, pose, drawn( beside ) );
     let keep = left && clear( left ) ? beside : [];
     if ( keep.length ) elsewhere( left, beside );
-    else if ( turn ) {
+    else if ( turn && ! def.close ) {   // (an ear bone: no way past the bone it lies in)
       const near = this.beside( entry.part );
       this.way = pins.wayPast( id, pose, drawn( beside ), { near, closest: closest( near ) } );
       if ( this.way ) keep = beside;
@@ -404,10 +406,23 @@ export class ReviewModel {
     this.showParts( parts, among ? [ ...v.parts ].filter( ( [ , p ] ) => layers.has( partLayer( p.def ) ) ).map( ( [ id ] ) => id ) : parts );
     v.setTints( null );
     this.deselect();
-    this.frameSeen( [ parts[ 0 ] ] );
+    if ( ! this.closeSet( parts[ 0 ], among ) ) this.frameSeen( [ parts[ 0 ] ] );
     // the regions of this detail level, for the tap on an area landmark
     const r = this.app.landmarks?.regions;
     if ( r && v.level && ! r.loaded.has( v.level ) && r.load ) r.loadLevel( v.level ).catch( () => {} );
+  }
+  // "Tap the malleus": no tap reaches an ear bone through the bone round it, so the small bones of its side (manifest
+  // "close") are shown without the rest until the question ends, and framed together. "Tap the neck of the malleus"
+  // (among false): that bone alone fills the view (aloneIfCovered takes the others away)
+  closeSet( part, among ) {
+    const v = this.viewer, def = v.parts.get( part )?.def;
+    if ( ! def?.close ) return false;
+    const all = [ ...v.parts ].filter( ( [ , p ] ) => ! p.hidden ), set = all.filter( ( [ , p ] ) => p.def.close && p.def.side === def.side && ( among || p.def === def ) ).map( ( [ id ] ) => id );
+    const gone = all.map( ( [ id ] ) => id ).filter( ( id ) => ! set.includes( id ) );
+    if ( among && gone.length && v.setPartsHidden( gone, true ) ) this.alone = ( this.alone || [] ).concat( gone );
+    v.setCloseLook( CLOSE_LOOK );
+    v.flyTo( v.poseOf( set.length > 1 ? set : [ part, part ] ), 350 );
+    return true;
   }
   // nothing selected, and the pivot's glide back to the model's middle (after a deselection) is
   // dropped: it would undo the framing of the asked part (viewer._stepPivot)

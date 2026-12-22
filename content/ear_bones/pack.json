@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "ear_bones",
+ "section": "ear_bones",
+ "label": {
+  "vi": "Chuỗi xương con",
+  "en": "Auditory ossicles"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/ear_bones/manifest.json",
+  "landmarks": "models/ear_bones/landmarks.json",
+  "regions": "models/ear_bones/landmark_regions.json"
+ },
+ "vi_draft": false
+}

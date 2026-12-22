@@ -819,7 +819,7 @@ export class Viewer {
   async download( name, onProgress, early, plain ) {
     // brief 64: a region made of other regions has one file per member at each level (joined manifest)
     const files = this.manifest.levels[ name ].files;
-    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain );
+    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain, early );
     // brief 07: a packed region's level comes as its .mo.glb twin, unless that could not be read before
     const file = this.manifest.levels[ name ].file, packed = !! this.section.packed && ! this.meshoptOff && ! plain && packedName( file ) !== file;
     const url = packed ? packedName( file ) : file;
@@ -864,7 +864,7 @@ export class Viewer {
   }
 
   // every member's file of a level, at once; the progress counts the bytes of them all
-  async _downloadAll( name, files, onProgress, plain ) {
+  async _downloadAll( name, files, onProgress, plain, early ) {
     const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
     // (2026-12-22: the bones that only a Play needs, js/joined.js playParts: each packed or not by itself)
@@ -879,7 +879,9 @@ export class Viewer {
     const skipped = [];
     const buffers = await Promise.all( urls.map( async ( url, i ) => {
       const n = ( this.section.members || [] ).length, optional = ( n > 1 && members[ i ]?.status === 'member' ) || i >= n;  // (the hidden bones a Play needs; a view's only layer is not optional)
-      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); } ); } catch ( e ) {
+      // (the inline script's request, for a region that brings member regions with it: the skull)
+      const begun = early?.level === name && early.url === url ? early.response : null;
+      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); }, begun ); } catch ( e ) {
         if ( ! optional ) throw e;
         console.warn( 'layer left out:', members[ i ].id, e.message );
         if ( ! forPlay( i ) ) skipped.push( members[ i ].id );   // (nothing of the view is missing without those)
@@ -892,8 +894,8 @@ export class Viewer {
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
-  async _getOne( url, onBytes ) {
-    const res = await fetchRetry( url );
+  async _getOne( url, onBytes, begun = null ) {
+    const res = begun ? await begun.then( ( r ) => ( r.ok ? r : fetchRetry( url ) ), () => fetchRetry( url ) ) : await fetchRetry( url );
     if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
     if ( ! res.body?.getReader || this.opts.stream === false ) { const b = await res.arrayBuffer(); onBytes( b.byteLength ); return b; }
     const reader = res.body.getReader(), chunks = [];
@@ -3103,6 +3105,11 @@ export class Viewer {
     // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
     const sphere = one && this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
     if ( sphere ) return { theta, phi, radius: sphere.radius, target: sphere.target };
+    // a part of a few millimetres deep in the head (the ear bones: manifest "close", the share of the free area it
+    // takes) is looked at from close by, with the bone round it; the whole skull would leave it a dot. Shown
+    // on its own it fills the view as any part does
+    const near = one && p.def.close && this.stressCount === 1 && ! this.keeping && ! this._soloPart() ? this.fitOutline( theta, phi, p.def.close, this._partPoints( id ) ) : null;
+    if ( near ) return { theta, phi, radius: near.radius, target: near.target };
     const small = one && this.section.smallPartRule( p.def );
     // A section can keep the full assembly in view or fill the free area with the selected part.
     const points = all || ( this.section.focusFrame === 'part' ? this._partPoints( id ) : null );

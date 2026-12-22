@@ -83,7 +83,9 @@ export function checkTree( data, manifest, joined = false ) {
       }
       if ( n.kind !== 'region' && n.kind !== 'group' ) throw new Error( 'kind' );
       if ( ( n.kind === 'region' ) !== ( where === 'top' ) ) throw new Error( 'place' );
-      if ( n.kind === 'group' && depth >= 2 ) throw new Error( 'depth' );
+      // (three deep at most: the arm's nerves, brachial plexus > its part below the clavicle > the branches. At two the arm
+      // with its nerves had no headings at all, 2026-12-22)
+      if ( n.kind === 'group' && depth >= 3 ) throw new Error( 'depth' );
       let nid = n.id;
       if ( joined && n.kind === 'group' && str( nid ) && ids.has( nid ) ) { let k = 2; while ( ids.has( nid + '-' + k ) ) k ++; nid = nid + '-' + k; }
       if ( ! str( nid ) || ! /^[\w-]+$/.test( nid ) || ids.has( nid ) || ! named( n ) ) throw new Error( 'id' );
