@@ -7,7 +7,8 @@
 import math
 
 import numpy as np
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely import make_valid
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import transform, unary_union
 
 from cut_face import DEEP, fitted, lined, marrow, on_the_bone, rims, strip, under, under_lining
@@ -16,7 +17,7 @@ from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, meshes, re
 from geom import Mesh, merge, prism, tube
 from joint_surface import along_cut, cut_ring, joint_surface, sheet
 from parietal_cut import refine
-from strut_groups import end_group, rungs
+from strut_groups import closing, end_group, end_struts, joined, lines_through, rungs
 
 
 def smooth(e0, e1, x):
@@ -97,62 +98,6 @@ def frame(P, I, normal=(0.0, 0.0, 1.0), fit=False):
     n /= np.linalg.norm(n)
     xax = np.cross(dax, n)
     return np.vstack([xax, dax, n]), org
-
-
-def cross_ties(curves, inner, y0, y1, sp, st, rng, sure=()):
-    """Short struts between neighbouring plates (and between the outer plates and the wall), each fastened at both ends.
-    sure: stretches (from, to) in which every two neighbours are tied, so that a marrow cavity that ends there is closed."""
-    plates = [LineString(c) for c in curves if len(c) >= 2]
-    h = sp * 0.55                                            # levels at which the plates' places are looked up
-    n = int((y1 - y0) / h)
-
-    def places(yy):
-        """The walls and plates along a level, left to right: [(name, x)], one list per stretch of bone."""
-        level = LineString([(-1.0, yy), (1.0, yy)])
-        out = []
-        for g in getattr(inner.intersection(level), 'geoms', [inner.intersection(level)]):
-            if g.is_empty or g.length < sp * 0.5:
-                continue
-            xa, _, xe, _ = g.bounds
-            at = []
-            for i, p in enumerate(plates):
-                q = p.intersection(g)
-                if not q.is_empty:
-                    at.append((i, q.centroid.x))
-            out.append([('left', xa)] + sorted(at, key=lambda a: a[1]) + [('right', xe)])
-        return out
-
-    rows = [places(y0 + i * h) for i in range(n + 1)]
-    ties, tied = [], {}
-
-    def tie(i, a, xa, b, xb_, close=False):
-        j = min(max(i + int(rng.integers(-1, 2)), 0), n)       # the far end sits level, a little higher or a little lower
-        far = [x for r in rows[j] for name, x in r if name == b and abs(x - xb_) < sp * 1.5]
-        if not far:                                            # (into the wall a little: it may slope)
-            return False
-        line = LineString([(xa - st * 1.5 * (a == 'left'), y0 + i * h), (far[0] + st * 1.5 * (b == 'right'), y0 + j * h)])
-        if not close and any(line.distance(t) < st * 2 for _, t in tied.get((a, b), [])):
-            return False                                       # (two that cross or touch would run together into a lump)
-        ties.append(line.buffer(st * 0.4, quad_segs=1))
-        tied.setdefault((a, b), []).append((i, line))
-        return True
-    for i in range(n):
-        for row in rows[i]:
-            for (a, xa), (b, xb_) in zip(row, row[1:]):
-                if sp * 0.5 < xb_ - xa < sp * 4.0 and rng.uniform() < 0.16:
-                    tie(i, a, xa, b, xb_)
-    for from_, to in sure:
-        levels = [i for i in range(n + 1) if from_ <= y0 + i * h <= to]
-        pairs = {}
-        for i in levels:
-            for row in rows[i]:
-                for (a, xa), (b, xb_) in zip(row, row[1:]):
-                    pairs.setdefault((a, b), []).append((i, a, xa, b, xb_))
-        for pair, places_ in pairs.items():
-            if not any(i in levels for i, _ in tied.get(pair, [])):
-                order = rng.permutation(len(places_))
-                any(tie(*places_[k]) for k in order) or any(tie(*places_[k], close=True) for k in order)
-    return ties
 
 
 def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
@@ -287,95 +232,57 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     top_edge = [(x, y_c1 + wave * (math.sin(x * 420) + 0.5 * math.sin(x * 1300))) for x in np.linspace(xb[0], xb[2], 30)]
     bot_edge = [(x, y_c0 + wave * (math.sin(x * 380 + 1) + 0.5 * math.sin(x * 1100))) for x in np.linspace(xb[2], xb[0], 30)]
     canal = inner.intersection(Polygon(list(bot_edge[::-1]) + list(top_edge[::-1])).buffer(0))
-    if spec.get('cav_part'):
-        # a tip bone's marrow cavity is small: a narrow space in the middle of its spongy bone
-        mid_, wid_ = [], []
-        for yy in np.linspace(canal.bounds[1], canal.bounds[3], 24):
-            b = inner.intersection(box(-1, yy - 0.0002, 1, yy + 0.0002)).bounds
-            mid_.append(((b[0] + b[2]) / 2, yy))
-            wid_.append((b[2] - b[0]) * spec['cav_part'] / 2)
-        canal = canal.intersection(Polygon([(m[0] - w, m[1]) for m, w in zip(mid_, wid_)] + [(m[0] + w, m[1]) for m, w in zip(mid_, wid_)][::-1]))
-    if spec.get('no_cavity'):
-        canal = Polygon()
+    if spec.get('cav_part') or spec.get('no_cavity'):
+        # no wide canal: the struts run on from one end to the other, more of them where the bone widens
+        wide_ = lambda ys: [b[2] - b[0] for b in (inner.intersection(box(-1, y, 1, y + 0.0004)).bounds for y in ys)]
+        waist = min(wide_(np.linspace(y_s0, y_s1, 30)))
+        n = max(4, round(max(wide_(np.linspace(inner.bounds[1] + 0.001, inner.bounds[3] - 0.001, 50))) / (sp * 1.8)))
+        levels, sides = 0.5 + 0.94 * (np.arange(n) - (n - 1) / 2 + rng.uniform(-0.1, 0.1, n)) / n, ()
+        if spec.get('cav_part'):
+            # a tip bone's marrow cavity is small: a narrow space in the middle, between two of the struts
+            h_ = max(spec['cav_part'] / 2 + st / waist, 0.75 * sp / waist)
+            levels = np.sort(np.append(levels[np.abs(np.abs(levels - 0.5) - h_) > 0.5 / n], [0.5 - h_, 0.5 + h_]))
+            sides = [int(np.argmin(np.abs(levels - 0.5 - q * h_))) for q in (-1, 1)]
+        through = lines_through(inner, levels)
+        canal = Polygon() if not sides else canal.intersection(make_valid(Polygon(np.vstack([through[sides[0]], through[sides[1]][::-1]]))).buffer(-0.7 * st))
+        through = joined(through, sp * 0.9, past=0.0, join=3.0, inside=inner.difference(canal.buffer(sp * 0.5)), first=sides, walls=[inner.exterior.coords])
     eline = unary_union([LineString(l).buffer(spec.get('eline', 0.0004), cap_style=2) for l in lines]).intersection(inner)
     room = inner.difference(eline)
 
-    # trabeculae: plates square to the joint surfaces at both ends, fading into the shaft's canal, with cross-ties and a
-    # sparse network between them; any fans a bone has of its own come from its spec. Drawn about 3 times thicker and
-    # further apart than real, as on the femur.
-    curves = [np.asarray(c) for c in spec.get('fans', lambda c_, i_: [])(ctx, inner)]
-    # the plates rise from the shaft's wall and spread out under the whole joint surface (the wide end is carried on
-    # the narrow shaft), so they lean outward toward the end
+    # trabeculae: struts that begin square to the joint surface at both ends, run along the bone and into each other on the way
+    # to the canal, with short ones across (what is published for each bone: facts_research_3.json, "struts"). Drawn about 3
+    # times thicker and further apart than real, as on the femur.
     def rowx(poly, yy):
         r = poly.intersection(box(-1, yy, 1, yy + 0.0005))
         return (xb[0], xb[2]) if r.is_empty else (r.bounds[0], r.bounds[2])
-    curved = spec.get('curved')
-    through = (spec.get('cav_part') or spec.get('no_cavity')) and not curved
-    lies = inner
-    if curved:
-        # a bone bent like an S: its plates and its network are worked out on the straightened bone, then bent with it
+    past = max(0.02 * L, sp * 2.6) + 1.5 * wave              # (how far the cavity may run on between them)
+    clear = 1.5 * wave + st                                  # (past the canal's uneven end)
+    shut = () if canal.is_empty else ((y_c0 - clear, max(y_m0, y_c0 - past)), (y_c1 + clear, min(y_m1, y_c1 + past)))    # (where the cavity ends)
+    if spec.get('curved'):
+        # a bone bent like an S, spongy all along: a wide network in its middle, worked out on the straightened bone and bent
+        # with it; from its last meshes on, the struts that run along the bone
         at_ = np.linspace(0.04, 0.96, 60)
         k_ = np.polyfit(at_, [sum(rowx(inner, a * L)) / 2 for a in at_], 6)
         mid_x = lambda y: np.polyval(k_, np.clip(np.asarray(y) / L, 0.02, 0.98))
         bend = lambda g, w: transform(lambda x, y: (np.asarray(x) + w * mid_x(y), y), g.segmentize(0.002)).buffer(0)
-        lies = bend(inner, -1)
-    if through:
-        # no wide canal: the plates run on from one end to the other, beside the small cavity, spreading where the bone widens
-        lv_y = np.linspace(-0.004, L + 0.004, 30)
-        rows = [rowx(inner, min(max(yy, inner.bounds[1] + 0.001), inner.bounds[3] - 0.001)) for yy in lv_y]
-        # (past its widest level an end only rounds off: the plates go straight on to the joint surface)
-        i0 = max(range(0, 15), key=lambda i: rows[i][1] - rows[i][0])
-        i1 = max(range(15, 30), key=lambda i: rows[i][1] - rows[i][0])
-        rows = [rows[min(max(i, i0), i1)] for i in range(30)]
-        wmin = min(b - a for (a, b), yy in zip(rows, lv_y) if y_s0 < yy < y_s1)
-        wmax = max(b - a for a, b in rows)
-        n = max(3, int(wmin / (sp * 1.5)) | 1)           # (odd: the cavity lies between the two plates in the middle)
-        for k in range(n + 1):
-            u = 0.06 + 0.88 * k / n + rng.uniform(-0.02, 0.02)
-            curves.append(np.array([(a + (b - a) * u, yy) for (a, b), yy in zip(rows, lv_y)]))
-            if k < n:                                    # the wider ends hold more plates, rising between these
-                for e0_, e1_ in ((0, 12), (18, 30)):
-                    m_ = int((max(b - a for a, b in rows[e0_:e1_]) / wmin - 1) + 0.5)
-                    for j in range(m_):
-                        uu = u + 0.88 / n * (j + 1) / (m_ + 1)
-                        cut_ = int(rng.integers(0, 4))
-                        rr = list(zip(rows, lv_y))[e0_:e1_ - cut_] if e0_ == 0 else list(zip(rows, lv_y))[e0_ + cut_:e1_]
-                        curves.append(np.array([(a + (b - a) * uu, yy) for (a, b), yy in rr]))
-    wide, long_ = (sp * 3.4, 1.7) if curved else (sp * 2.6, 1.0)          # (the network's meshes)
-    if curved:
-        # a wide network in the middle; from its last meshes on, struts that run along the bone
+        lies, wide, long_ = bend(inner, -1), sp * 3.4, 1.7
         net = bend(meshes(bend(room, -1), [(y_s0, y_s1)], wide, st * 0.7, long_, rng), 1)
         middle = unary_union([Polygon(g.exterior) for g in getattr(net, 'geoms', [net])]).buffer(-0.2 * st)
-        ends = [end_group(lambda y: rowx(lies, min(max(y, inner.bounds[1] + 0.001), inner.bounds[3] - 0.001)), y_w, y_e, sp * 1.5,
-                          (wide * 0.8, st * 2.5), inner.exterior.coords, lambda x, y: x + mid_x(y), rng)
+        ends = [end_group(inner, y_w, y_e, sp * 1.5, (wide * 0.8, st * 2.5), rng, lambda y: rowx(lies, y), lambda x, y: x + mid_x(y))
                 for y_w, y_e in ((y_s0 + wide * long_, 0.0), (y_s1 - wide * long_, L))]
         curves = [max(getattr(g, 'geoms', [g]), key=lambda q: q.length) for e in ends for g in [LineString(c).difference(middle) for c in e]]
         curves = [np.array(c.coords) for c in curves if c.length > sp]
         ties = [net] + [LineString(c).buffer(st * 0.4, cap_style=2) for c in rungs(curves, [middle.exterior.coords], room, sp * 2.4, sp * 4, rng)]
-    for y_w, y_e, y_j in () if through or curved else ((y_c0, 0.0, -0.005), (y_c1, L, L + 0.005)):
-        a0, a1 = rowx(lies, y_w)
-        ew = [rowx(lies, y_w + (y_e - y_w) * k) for k in (0.6, 0.7, 0.8, 0.9)]          # (under the whole of the end, where it is widest)
-        e0, e1 = min(w[0] for w in ew), max(w[1] for w in ew)
-        am = (a0 + a1) / 2
-        n = max(4, int((e1 - e0) / (sp * 1.8)))
-        for k in range(n + 1):
-            u = k / n
-            xe = e0 + (e1 - e0) * u + rng.uniform(-0.0004, 0.0004)
-            xw = (a0 + (am - a0) * (u / 0.5) ** 1.6) if u < 0.5 else (a1 - (a1 - am) * ((1 - u) / 0.5) ** 1.6)
-            yw = y_w + (y_w - y_e) * rng.uniform(-0.05, 0.25) * (1 - abs(2 * u - 1))       # (where they begin differs from one to the next)
-            pts = [[xw, yw], [xw + (xe - xw) * 0.35, yw + (y_e - yw) * 0.45], [xe, y_w + (y_e - y_w) * 0.8], [xe, y_j]]
-            curves.append(_spline([np.array(p + [0.0]) for p in pts], 16)[:, :2])
-    struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
-    if not curved:
-        # a sparse network where the plates give way to the canal
-        past = max(0.03 * L, wide * long_) + 1.5 * wave
-        ends = ((0.004, L),) if through else ((0.004, y_c0 + 0.02 * L), (y_c1 - 0.02 * L, L))
-        clear = 1.5 * wave + st                              # (past the canal's uneven end)
-        shut = () if canal.is_empty else ((max(y_m0, y_c0 - past), y_c0 - clear), (y_c1 + clear, min(y_m1, y_c1 + past)))    # (where the cavity ends)
-        ties = [t for y0_, y1_ in ends for t in cross_ties(curves, inner, y0_, y1_, sp, st, rng, shut)]
-        if not through:
-            ties.append(meshes(room, [(y_c0 - past, y_c0 + 0.06 * L), (y_c1 - 0.06 * L, y_c1 + past)], wide, st * 0.7, long_, rng))
-    cavity, spaces = marrow(room, unary_union([struts] + ties), canal, st)
+    elif spec.get('cav_part') or spec.get('no_cavity'):
+        curves = through
+    else:
+        curves = [c for y_w, end in ((y_c0 + past, -1), (y_c1 - past, 1))
+                  for c in end_struts(inner, y_w, end, past, cart_ring, sp, rng, -1 if spec.get('round_end') == end else 0.26)]
+    if not spec.get('curved'):
+        ties = [LineString(c).buffer(st * 0.4, cap_style=2) for c in rungs(curves, [], room, sp * 2.4, sp * 4, rng)]
+    struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2] + ties)
+    struts = unary_union([struts] + closing(room, struts, canal, shut, st, rng))
+    cavity, spaces = marrow(room, struts, canal, st)
     core, lining, rest = lined(cavity, ENDO, st)
     spaces = unary_union([spaces, rest])
     tol = lv['tol'] * 0.5
@@ -637,7 +544,7 @@ HUMERUS_TURN = [(0.0, -0.0005, 4.6), (0.015, -0.0006, 4.6), (0.021, -0.0006, 7.4
 # it runs through the middle of that plate: (across, level, how far forward, its breadth and height), m
 HUMERUS_BULGE = (-0.0005, 0.0290, 0.0042, 0.0090, 0.0100)
 
-HUMERUS = {'limb': 'upper', 'gap': 0.095, 'setup': _humerus_setup, 'turn': HUMERUS_TURN, 'bulge': HUMERUS_BULGE, 'thick': lambda y, up: 0.0010 if y < 0.5 else 0.0014, 'elines': _humerus_elines,
+HUMERUS = {'limb': 'upper', 'round_end': 1, 'gap': 0.095, 'setup': _humerus_setup, 'turn': HUMERUS_TURN, 'bulge': HUMERUS_BULGE, 'thick': lambda y, up: 0.0010 if y < 0.5 else 0.0014, 'elines': _humerus_elines,
            'red': _humerus_red, 'shaft': (0.20, 0.76), 'wall': 0.0042,
            'foramen': {'y': 0.44, 'dir': -1, 'side': 'front', 'bias': (1, 0, 0)}}
 
@@ -666,35 +573,8 @@ def _ulna_elines(c):
     return [_scar(c, 'top', [(0.02, 0.0036), (0.5, 0.0078), (0.98, 0.0114)], BACK), _level_line(c, c['y_d'], 0.0003)]
 
 
-def _ulna_fans(c, inner):
-    """Upper end, as on micro-CT (facts_research_3.json): the coronoid process' struts run square to its joint surface, and
-    from the bottom of the trochlear notch struts spread to the front and the back of the bone."""
-    s = 1.0 if c['ant'][0] > 0 else -1.0                     # the side of the drawing on which the front of the bone lies
-    q = np.array(inner.exterior.coords)[:-1]
-    f, L = q[:, 0] * s, c['L']
-    tip = int(np.argmax(np.where(q[:, 1] > 0.7 * L, f, -1)))                              # the coronoid process' tip
-    beak = int(np.argmax(np.where(q[:, 1] > q[tip, 1] + 0.012, f, -1)))                   # the olecranon's beak
-    way = [(tip + k) % len(q) for k in range((beak - tip) % len(q) + 1)]                  # the notch between the two, the way
-    back = [(tip - k) % len(q) for k in range((tip - beak) % len(q) + 1)]                 # round that stays in front
-    notch = q[min(way, back, key=len)]
-    low = int(np.argmin(notch[:, 0] * s))
-    shelf = LineString(notch[:low + 1])
-    out = []
-    for d in np.arange(0.0035, shelf.length - 0.001, 0.0030):
-        a, b = (np.array(shelf.interpolate(d + e).coords[0]) for e in (-0.003, 0.003))
-        n = np.array([-(b - a)[1], (b - a)[0]])
-        n *= -np.sign(n[1]) / np.linalg.norm(n)              # into the bone: down
-        p = np.array(shelf.interpolate(d).coords[0])
-        out.append(np.array([p - n * 0.001, p + n * 0.05]))
-    for a in (-0.15, -0.6, -1.05):
-        out.append(np.array([notch[low], notch[low] + 0.04 * np.array([-s * math.cos(a), math.sin(a)])]))
-    ray = [LineString(o).intersection(inner) for o in out]
-    ray = [min(getattr(r, 'geoms', [r]), key=lambda g, o=o: g.distance(Point(o[0]))) for r, o in zip(ray, out)]     # as far as the wall
-    return [np.array(r.coords) for r in ray if r.length > 0.002]
-
-
-ULNA = {'limb': 'upper', 'gap': 0.06, 'normal': (1.0, 0.0, 0.0), 'window': ('top', 0.07, 3.0), 'piece_x': 0.15, 'setup': _ulna_setup,
-        'thick': lambda y, up: 0.0010, 'elines': _ulna_elines, 'fans': _ulna_fans,
+ULNA = {'limb': 'upper', 'round_end': 1, 'gap': 0.06, 'normal': (1.0, 0.0, 0.0), 'window': ('top', 0.07, 3.0), 'piece_x': 0.15, 'setup': _ulna_setup,
+        'thick': lambda y, up: 0.0010, 'elines': _ulna_elines,
         'shaft': (0.14, 0.80), 'wall': 0.0021, 'trab': 0.6, 'art_r': 0.6, 'art_out': 0.3, 'for_r': 0.0006,
         'foramen': {'y': 0.66, 'dir': 1, 'side': 'back', 'edge': (0, 0, 1)}}
 

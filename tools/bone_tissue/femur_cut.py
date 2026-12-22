@@ -19,7 +19,7 @@ from shapely.ops import polygonize, unary_union
 from cut_face import DEEP, fitted, lined, marrow, on_the_bone, rims, strip, under, under_lining
 from geom import Mesh, merge, prism, tube
 from joint_surface import along_cut, cut_ring, joint_surface, sheet
-from strut_groups import between, group, rungs, stop_at
+from strut_groups import between, closing, end_struts, group, rungs, stop_at
 
 # periosteum and endosteum are drawn thicker than real (real: about 0.1 mm; one cell layer) so they can be seen
 PERI, ENDO = 0.00035, 0.0003
@@ -27,7 +27,7 @@ PERI, ENDO = 0.00035, 0.0003
 # The five groups of struts in the upper end, each as a few of its curves from one edge to the other: (x, y) in mm in the
 # frame of the cut (x toward the head, y up from the lower end; UPPER_HEAD, in m, is the head's centre there). Traced after
 # a coronal micro-CT section and the lines of load worked out for the same bone (Bishop et al., PeerJ 2018, figure 4), and
-# after the five groups' descriptions in facts_research_3.json, "femur_struts". Ward's triangle is the gap they leave.
+# after the five groups' descriptions in facts_research_3.json, "struts". Ward's triangle is the gap they leave.
 UPPER_HEAD = (0.0372, 0.4318)
 UPPER_GROUPS = {
     # from the inner wall below the head, dense, fanning out to the top of the head
@@ -384,8 +384,8 @@ def femur_cut(lv, rng, glb_path, half='back'):
     eline = unary_union([line_head, line_tr, line_low]).intersection(inner)
     room = inner.difference(eline)
 
-    # trabeculae: the five groups of the upper end (UPPER_GROUPS), vertical plates with cross-ties in the lower end, and a
-    # sparse network where no group runs. Struts are drawn about 3 times thicker and further apart than real (real: about
+    # trabeculae: the five groups of the upper end (UPPER_GROUPS), with a sparse network where no group runs, and the struts
+    # of the lower end. They are drawn about 3 times thicker and further apart than real (real: about
     # 0.2 mm thick, 0.6-0.8 mm apart) so they can be seen.
     sp = lv['trab_sp']
     st = lv['trab_st']
@@ -402,22 +402,18 @@ def femur_cut(lv, rng, glb_path, half='back'):
     ties = []
     for g, every in upper:
         ties += rungs(g, [c for h, _ in upper if h is not g for c in h] + ties, room, every * sp, every * 1.2 * sp, rng)
-    ties = [LineString(c).buffer(st * 0.4, cap_style=2) for c in ties]
     grouped = unary_union([between(g) for g, _ in upper])
-    # lower end: vertical plates, square to the joint surface, fading out up into the shaft's canal
-    for x in np.arange(xb[0] + sp * 0.5, xb[2], sp * 1.8):
-        ytop = y_s0 + rng.uniform(-0.03, 0.05) * L
-        curves.append(np.array([[x + rng.uniform(-0.0004, 0.0004), 0.0], [x, ytop * 0.5], [x + rng.uniform(-0.0006, 0.0006), ytop]]))
-    struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
-    # cross-ties and background network: a sparse Voronoi lattice of thinner struts
-    net = meshes(room, [(y_s0 - 0.02 * L, y_s0 + 0.04 * L), (y_s1 - 0.03 * L, L + 0.1)], sp * 2.6, st * 0.7, 1.0, rng).difference(grouped)
-    # lower-end horizontal ties between the plates
-    for x in np.arange(xb[0] + sp * 0.5, xb[2] - sp, sp * 1.8):
-        for yy in np.arange(0.004, y_s0 + 0.02 * L, sp * 2.2):
-            if rng.uniform() < 0.6:
-                y0 = yy + rng.uniform(-0.6, 0.6) * sp
-                ties.append(LineString([(x, y0), (x + sp * 1.8, y0 + rng.uniform(-0.3, 0.3) * sp)]).buffer(st * 0.4, quad_segs=1))
-    cavity, spaces = marrow(room, unary_union([struts, net] + ties), canal, st)
+    # lower end: struts that begin square to the joint surface and run into each other on the way up to the shaft's canal
+    past = max(0.02 * L, sp * 2.6) + 0.006
+    lower = end_struts(inner, y_s0 + past, -1, past, cart_ring, sp, rng)
+    ties += rungs(lower, [], room, sp * 2.4, sp * 4, rng)
+    ties = [LineString(c).buffer(st * 0.4, cap_style=2) for c in ties]
+    struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves + lower] + ties)
+    # upper end: a sparse network of thinner struts where no group runs
+    net = meshes(room, [(y_s1 - 0.03 * L, L + 0.1)], sp * 2.6, st * 0.7, 1.0, rng).difference(grouped)
+    struts = unary_union([struts, net])
+    struts = unary_union([struts] + closing(room, struts, canal, [(y_s0 - 0.006 - st, y_s0 - past)], st, rng))
+    cavity, spaces = marrow(room, struts, canal, st)
     core, lining, rest = lined(cavity, ENDO, st)
     spaces = unary_union([spaces, rest])
 
