@@ -21,11 +21,10 @@ const MORE = 0.8;     // ... or, when they are hidden where one looks, this shar
 const CLEAR = 1 / 2, ACROSS = 0.8; // ... and through what goes see-through: at least this much as clearly (sight's clear); from the far side, with their own side turned away, this much
 const FLAT = 1 / 2;   // the movement is seen when at least this share of its way does not go straight towards the eye or away from it
 const FARTHEST = 8;   // (metres) no Play is looked at from further away
-const HIDDEN = 0.3;   // a muscle is hidden, or deep, when less than this share of its picture shows
+const HIDDEN = 1 / 4; // a muscle is hidden, or deep, when less than this share of its picture shows
 const HIDES = 1 / 4;  // what goes see-through for a deep one: a part that alone hides at least this share of it ...
 const GAINS = 1 / 8;  // ... without which at least this much more of it is seen ...
-const WELL = 0.6;     // ... and no more of them than it takes to see this much of it; none at all ...
-const SHOWS = 1 / 4;  // ... where less than this much of it would be seen even so
+const WELL = 0.6;     // ... and no more of them than it takes to see this much of it (none at all where it would stay hidden even so)
 const BLUE = 0.2;     // (see sight)
 const LESS = 0.4;     // a side they are hidden from, whatever goes see-through there, counts so much less than one that shows them as they are
 const NAMED = 3;      // the side the data names stands, unless the muscles are seen so many times better from another
@@ -145,7 +144,7 @@ export function sight( viewer, ids, dir, drawn, solid, cells = CELLS ) {
     if ( least.gain >= GAINS * l.n && seen - least.gain < WELL * l.n ) break;
     stays( least.id );
   }
-  if ( seen < SHOWS * l.n ) [ ...through ].forEach( stays );
+  if ( seen < HIDDEN * l.n ) [ ...through ].forEach( stays );
   let clear = l.free;
   for ( const k of new Set( [ ...l.hides.values() ].flat() ) ) clear += ( left[ k ] ? BLUE : 1 ) / ( 1 + l.over[ k ] );
   return { own: l.n * a, shown: l.free * a, clear: clear * a, hidden, through };

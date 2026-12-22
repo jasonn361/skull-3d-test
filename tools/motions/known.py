@@ -212,23 +212,30 @@ FROM = {'raise_gh': [-0.6, 0.15, 0.8], 'lower_gh': [-0.4, 0.1, -1], 'start_gh': 
 # the same for a muscle whose Play others share (else the page takes the side where the least lies in front of it): the back's
 # deep muscles and the hip's rotators from behind, as the books show them, the sole's muscles from below, the toes up. A 4th
 # number: the view turns there also when the muscle itself can be seen from where one looks, unless one looks from about that
-# side already (the least cosine between the two)
-BEHIND, SOLE = [-0.45, 0.15, -0.88], [0.25, -0.85, 0.46]
+# side already (the least cosine between the two). A muscle that lies under its own helpers, which stay solid, shows from no
+# side; without a name the page would take one where a little of it peeps out, the back's muscles through the open ribcage
+BEHIND, SOLE, ASIDE = [-0.45, 0.15, -0.88], [0.25, -0.85, 0.46], [-1, 0, 0]
 SEEN_FROM = {
-    BACK: dict.fromkeys(['splenius_capitis', 'splenius_cervicis', 'iliocostalis', 'longissimus', 'spinalis', 'semispinalis', 'multifidus', 'rotatores', 'interspinales'], BEHIND),
+    BACK: dict.fromkeys(['splenius_capitis', 'splenius_cervicis', 'iliocostalis', 'longissimus', 'spinalis', 'semispinalis', 'multifidus', 'rotatores', 'interspinales',
+                         'rhomboid_major', 'rhomboid_minor', 'serratus_posterior_superior', 'serratus_posterior_inferior'], [*BEHIND, 0]),
     LEG: {**dict.fromkeys(['piriformis', 'superior_gemellus', 'inferior_gemellus', 'quadratus_femoris', 'obturator_externus'], BEHIND), 'tibialis_posterior': [0.4, 0.1, -0.91], 'flexor_hallucis_longus': [0.8, 0.05, -0.6],
+          'popliteus': [*BEHIND, 0],
           'gluteus_maximus': [-0.9, 0.1, -0.45, 0.75],   # (from behind the raised thigh points away: a buttock with a foot under it)
           **dict.fromkeys(['abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi', 'quadratus_plantae', 'lumbricals', 'flexor_hallucis_brevis',
                            'adductor_hallucis', 'flexor_digiti_minimi_brevis', 'plantar_interossei'], SOLE)},
-    # the voice box: the muscles between and behind its small cartilages from behind and above, as they are drawn in the
-    # atlases, the throat's squeezers from behind; from the front one sees none of them, also through what lies before them
-    NECK: {'cricothyroid': [-0.8, 0.1, 0.6], **dict.fromkeys(['oblique_arytenoid', 'transverse_arytenoid'], [0, 0.35, -0.94, 0.5]), 'posterior_crico_arytenoid': [0, 0.5, -0.87, 0.5],
-           **dict.fromkeys(['lateral_crico_arytenoid', 'thyro_arytenoid'], [0, 0.8, -0.6, 0.5]),
-           **dict.fromkeys([f'{x}_pharyngeal_constrictor' for x in ('superior', 'middle', 'inferior')], [-0.35, 0.05, -0.94, 0.5]),
+    # the voice box and the throat: the side where the fewest parts lie before them (from behind, as some atlases draw them,
+    # stands the whole nape, whose tendons and bones stay solid); the neck's short muscles from behind
+    NECK: {'cricothyroid': [-0.8, 0.1, 0.6], 'oblique_arytenoid': [-0.8, 0.1, 0.6], 'transverse_arytenoid': [0, 0, 1],
+           **dict.fromkeys(['posterior_crico_arytenoid', 'lateral_crico_arytenoid', 'thyro_arytenoid'], ASIDE),
+           **dict.fromkeys([f'{x}_pharyngeal_constrictor' for x in ('superior', 'middle', 'inferior')], ASIDE),
+           **dict.fromkeys(['rectus_capitis_posterior_major', 'rectus_capitis_posterior_minor', 'obliquus_capitis_superior', 'obliquus_capitis_inferior'], [*BEHIND, 0]),
            'sternothyroid': [-0.4, 0, 0.92]},   # (from the front, through the sternohyoid)
-    SKULL: {'geniohyoid': [-0.9, 0, 0.45, 0.5]},   # (it draws the hyoid forwards: seen from the side)
-    TRUNK: {'internal_oblique': [-0.55, 0.05, 0.83]},   # (its flank from the front, through the external oblique)
+    SKULL: {'geniohyoid': [-0.9, 0, 0.45, 0.5],   # (it draws the hyoid forwards: seen from the side)
+            'medial_pterygoid': ASIDE},   # (on the inner side of the jaw's angle)
+    TRUNK: {'internal_oblique': [-0.55, 0.05, 0.83],   # (its flank from the front, through the external oblique)
+            'innermost_intercostals': ASIDE},
     ARM: {'subclavius': [-0.3, -0.1, 0.95],   # (from the front, through the pectoralis major; without the ribs the least lies behind it)
+          'coracobrachialis': [0, 0, 1],   # (from the front, through the biceps)
           'palmar_interossei': [-0.1, 0.2, 0.97, 0.85],   # (the palm: from the hand's edge one finger covers the other as they close)
           'extensor_digiti_minimi': [0.75, 0.05, -0.65]},   # (from the little finger's side; from the back of the hand it straightens towards the eye)
 }
