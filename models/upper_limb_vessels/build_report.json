@@ -1,0 +1,2042 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"5: Cardiovascular system\" (CC BY-SA 4.0): vessel centre lines and thickness; tubes rebuilt on their textbook course (tools/vessels)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/upper_limb_vessels/vessels_low.glb",
+   "triangles": 21942,
+   "vertices": 11233,
+   "bytes": 884120,
+   "bbox": {
+    "min": [
+     -0.334,
+     0.70401,
+     -0.079298
+    ],
+    "max": [
+     -0.029433,
+     1.419017,
+     0.092067
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/upper_limb_vessels/vessels_medium.glb",
+   "triangles": 59974,
+   "vertices": 30249,
+   "bytes": 2253640,
+   "bbox": {
+    "min": [
+     -0.334209,
+     0.703955,
+     -0.079296
+    ],
+    "max": [
+     -0.029437,
+     1.418996,
+     0.092073
+    ]
+   }
+  },
+  "full": {
+   "file": "models/upper_limb_vessels/vessels_full.glb",
+   "triangles": 81352,
+   "vertices": 40938,
+   "bytes": 3023336,
+   "bbox": {
+    "min": [
+     -0.334271,
+     0.703973,
+     -0.079296
+    ],
+    "max": [
+     -0.02944,
+     1.41899,
+     0.092087
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "artery.axillary_r",
+   "source_objects": [
+    "Axillary artery.r+Brachial artery.r#0<@-.1556,1.309,-.0187"
+   ],
+   "triangles": {
+    "low": 616,
+    "medium": 768,
+    "full": 768
+   },
+   "vertices": {
+    "low": 310,
+    "medium": 386,
+    "full": 386
+   },
+   "bbox": {
+    "min": [
+     -0.15781,
+     1.308467,
+     -0.020727
+    ],
+    "max": [
+     -0.079775,
+     1.411259,
+     0.001002
+    ]
+   },
+   "center": [
+    -0.118792,
+    1.359863,
+    -0.009863
+   ]
+  },
+  {
+   "id": "artery.superior_thoracic_r",
+   "source_objects": [
+    "built:superior_thoracic_artery"
+   ],
+   "triangles": {
+    "low": 140,
+    "medium": 384,
+    "full": 384
+   },
+   "vertices": {
+    "low": 72,
+    "medium": 194,
+    "full": 194
+   },
+   "bbox": {
+    "min": [
+     -0.096145,
+     1.39049,
+     -0.006292
+    ],
+    "max": [
+     -0.069962,
+     1.403997,
+     0.019403
+    ]
+   },
+   "center": [
+    -0.083053,
+    1.397244,
+    0.006555
+   ]
+  },
+  {
+   "id": "artery.thoracoacromial_r",
+   "source_objects": [
+    "Thoraco-acromial artery.r",
+    "Pectoral branches of thoraco-acromial artery.r",
+    "built:clavicular_branch",
+    "built:acromial_branch",
+    "built:deltoid_branch"
+   ],
+   "triangles": {
+    "low": 520,
+    "medium": 1868,
+    "full": 2912
+   },
+   "vertices": {
+    "low": 270,
+    "medium": 944,
+    "full": 1466
+   },
+   "bbox": {
+    "min": [
+     -0.186743,
+     1.275637,
+     -0.030805
+    ],
+    "max": [
+     -0.02944,
+     1.41899,
+     0.053595
+    ]
+   },
+   "center": [
+    -0.108091,
+    1.347314,
+    0.011395
+   ]
+  },
+  {
+   "id": "artery.lateral_thoracic_r",
+   "source_objects": [
+    "Lateral thoracic artery.r"
+   ],
+   "triangles": {
+    "low": 398,
+    "medium": 1430,
+    "full": 2168
+   },
+   "vertices": {
+    "low": 203,
+    "medium": 719,
+    "full": 1088
+   },
+   "bbox": {
+    "min": [
+     -0.13148,
+     1.184727,
+     -0.013515
+    ],
+    "max": [
+     -0.114972,
+     1.373435,
+     0.066063
+    ]
+   },
+   "center": [
+    -0.123226,
+    1.279081,
+    0.026274
+   ]
+  },
+  {
+   "id": "artery.subscapular_r",
+   "source_objects": [
+    "Subscapular artery.r"
+   ],
+   "triangles": {
+    "low": 206,
+    "medium": 240,
+    "full": 240
+   },
+   "vertices": {
+    "low": 105,
+    "medium": 122,
+    "full": 122
+   },
+   "bbox": {
+    "min": [
+     -0.143114,
+     1.328921,
+     -0.045368
+    ],
+    "max": [
+     -0.132126,
+     1.353696,
+     -0.010827
+    ]
+   },
+   "center": [
+    -0.13762,
+    1.341308,
+    -0.028097
+   ]
+  },
+  {
+   "id": "artery.circumflex_scapular_r",
+   "source_objects": [
+    "Circumflex scapular artery.r"
+   ],
+   "triangles": {
+    "low": 176,
+    "medium": 456,
+    "full": 456
+   },
+   "vertices": {
+    "low": 90,
+    "medium": 230,
+    "full": 230
+   },
+   "bbox": {
+    "min": [
+     -0.141046,
+     1.328439,
+     -0.063052
+    ],
+    "max": [
+     -0.13205,
+     1.364362,
+     -0.044083
+    ]
+   },
+   "center": [
+    -0.136548,
+    1.3464,
+    -0.053567
+   ]
+  },
+  {
+   "id": "artery.thoracodorsal_r",
+   "source_objects": [
+    "Thoracodorsal artery.r"
+   ],
+   "triangles": {
+    "low": 214,
+    "medium": 608,
+    "full": 608
+   },
+   "vertices": {
+    "low": 109,
+    "medium": 306,
+    "full": 306
+   },
+   "bbox": {
+    "min": [
+     -0.141009,
+     1.24704,
+     -0.079294
+    ],
+    "max": [
+     -0.124749,
+     1.330563,
+     -0.043798
+    ]
+   },
+   "center": [
+    -0.132879,
+    1.288801,
+    -0.061546
+   ]
+  },
+  {
+   "id": "artery.anterior_circumflex_humeral_r",
+   "source_objects": [
+    "Anterior circumflex humeral artery.r#0",
+    "Anterior circumflex humeral artery.r#1"
+   ],
+   "triangles": {
+    "low": 256,
+    "medium": 888,
+    "full": 888
+   },
+   "vertices": {
+    "low": 132,
+    "medium": 448,
+    "full": 448
+   },
+   "bbox": {
+    "min": [
+     -0.19522,
+     1.343815,
+     -0.022173
+    ],
+    "max": [
+     -0.143897,
+     1.392019,
+     -0.008464
+    ]
+   },
+   "center": [
+    -0.169558,
+    1.367917,
+    -0.015319
+   ]
+  },
+  {
+   "id": "artery.posterior_circumflex_humeral_r",
+   "source_objects": [
+    "Posterior circumflex humeral artery.r"
+   ],
+   "triangles": {
+    "low": 322,
+    "medium": 624,
+    "full": 624
+   },
+   "vertices": {
+    "low": 163,
+    "medium": 314,
+    "full": 314
+   },
+   "bbox": {
+    "min": [
+     -0.198697,
+     1.341277,
+     -0.044462
+    ],
+    "max": [
+     -0.141255,
+     1.356594,
+     -0.010831
+    ]
+   },
+   "center": [
+    -0.169976,
+    1.348936,
+    -0.027647
+   ]
+  },
+  {
+   "id": "artery.brachial_r",
+   "source_objects": [
+    "Brachial artery.r#0>@-.1556,1.309,-.0187"
+   ],
+   "triangles": {
+    "low": 750,
+    "medium": 1104,
+    "full": 1104
+   },
+   "vertices": {
+    "low": 377,
+    "medium": 554,
+    "full": 554
+   },
+   "bbox": {
+    "min": [
+     -0.223536,
+     1.076632,
+     -0.03184
+    ],
+    "max": [
+     -0.153613,
+     1.310202,
+     -0.01102
+    ]
+   },
+   "center": [
+    -0.188574,
+    1.193417,
+    -0.02143
+   ]
+  },
+  {
+   "id": "artery.deep_brachial_r",
+   "source_objects": [
+    "Deep brachial artery.r",
+    "built:deltoid_branch_of_deep_brachial_artery"
+   ],
+   "triangles": {
+    "low": 340,
+    "medium": 1168,
+    "full": 1168
+   },
+   "vertices": {
+    "low": 174,
+    "medium": 588,
+    "full": 588
+   },
+   "bbox": {
+    "min": [
+     -0.210381,
+     1.219723,
+     -0.049924
+    ],
+    "max": [
+     -0.164413,
+     1.346699,
+     -0.020684
+    ]
+   },
+   "center": [
+    -0.187397,
+    1.283211,
+    -0.035304
+   ]
+  },
+  {
+   "id": "artery.middle_collateral_r",
+   "source_objects": [
+    "Middle collateral artery.r"
+   ],
+   "triangles": {
+    "low": 216,
+    "medium": 776,
+    "full": 848
+   },
+   "vertices": {
+    "low": 110,
+    "medium": 390,
+    "full": 426
+   },
+   "bbox": {
+    "min": [
+     -0.228934,
+     1.117655,
+     -0.054449
+    ],
+    "max": [
+     -0.208851,
+     1.220071,
+     -0.047854
+    ]
+   },
+   "center": [
+    -0.218892,
+    1.168863,
+    -0.051151
+   ]
+  },
+  {
+   "id": "artery.radial_collateral_r",
+   "source_objects": [
+    "Radial collateral artery.r#0<@-.2440,1.1080,-.0245"
+   ],
+   "triangles": {
+    "low": 282,
+    "medium": 672,
+    "full": 672
+   },
+   "vertices": {
+    "low": 143,
+    "medium": 338,
+    "full": 338
+   },
+   "bbox": {
+    "min": [
+     -0.243939,
+     1.107443,
+     -0.049337
+    ],
+    "max": [
+     -0.208842,
+     1.220538,
+     -0.024648
+    ]
+   },
+   "center": [
+    -0.226391,
+    1.16399,
+    -0.036993
+   ]
+  },
+  {
+   "id": "artery.superior_ulnar_collateral_r",
+   "source_objects": [
+    "Superior ulnar collateral artery.r"
+   ],
+   "triangles": {
+    "low": 308,
+    "medium": 1104,
+    "full": 1440
+   },
+   "vertices": {
+    "low": 156,
+    "medium": 554,
+    "full": 722
+   },
+   "bbox": {
+    "min": [
+     -0.203449,
+     1.091761,
+     -0.048908
+    ],
+    "max": [
+     -0.173785,
+     1.245743,
+     -0.028374
+    ]
+   },
+   "center": [
+    -0.188617,
+    1.168752,
+    -0.038641
+   ]
+  },
+  {
+   "id": "artery.inferior_ulnar_collateral_r",
+   "source_objects": [
+    "Inferior ulnar collateral artery.r",
+    "built:posterior_branches_of_inferior_ulnar_collateral_artery"
+   ],
+   "triangles": {
+    "low": 232,
+    "medium": 744,
+    "full": 744
+   },
+   "vertices": {
+    "low": 122,
+    "medium": 378,
+    "full": 378
+   },
+   "bbox": {
+    "min": [
+     -0.225224,
+     1.117141,
+     -0.053489
+    ],
+    "max": [
+     -0.187945,
+     1.145481,
+     -0.012867
+    ]
+   },
+   "center": [
+    -0.206585,
+    1.131311,
+    -0.033178
+   ]
+  },
+  {
+   "id": "artery.ulnar_r",
+   "source_objects": [
+    "Ulnar artery.r",
+    "Deep palmar arch.r#0<@-.2560,.8277,.0275",
+    "Palmar carpal branch of radial artery.r#0>@-.2600,.8665,.0258",
+    "Dorsal carpal branch of ulnar artery.r",
+    "Dorsal metacarpal arteries.r#1"
+   ],
+   "triangles": {
+    "low": 700,
+    "medium": 2248,
+    "full": 2248
+   },
+   "vertices": {
+    "low": 360,
+    "medium": 1134,
+    "full": 1134
+   },
+   "bbox": {
+    "min": [
+     -0.26249,
+     0.797712,
+     -0.021509
+    ],
+    "max": [
+     -0.212567,
+     1.077647,
+     0.039705
+    ]
+   },
+   "center": [
+    -0.237529,
+    0.937679,
+    0.009098
+   ]
+  },
+  {
+   "id": "artery.ulnar_recurrent_r",
+   "source_objects": [
+    "(Ulnar recurrent artery).r",
+    "built:anterior_ulnar_recurrent_artery"
+   ],
+   "triangles": {
+    "low": 260,
+    "medium": 816,
+    "full": 816
+   },
+   "vertices": {
+    "low": 134,
+    "medium": 412,
+    "full": 412
+   },
+   "bbox": {
+    "min": [
+     -0.222258,
+     1.049203,
+     -0.04317
+    ],
+    "max": [
+     -0.197994,
+     1.119899,
+     -0.017608
+    ]
+   },
+   "center": [
+    -0.210126,
+    1.084551,
+    -0.030389
+   ]
+  },
+  {
+   "id": "artery.common_interosseous_r",
+   "source_objects": [
+    "Common interosseous artery.r"
+   ],
+   "triangles": {
+    "low": 120,
+    "medium": 168,
+    "full": 168
+   },
+   "vertices": {
+    "low": 62,
+    "medium": 86,
+    "full": 86
+   },
+   "bbox": {
+    "min": [
+     -0.235911,
+     1.036477,
+     -0.027219
+    ],
+    "max": [
+     -0.221368,
+     1.054599,
+     -0.018761
+    ]
+   },
+   "center": [
+    -0.22864,
+    1.045538,
+    -0.02299
+   ]
+  },
+  {
+   "id": "artery.anterior_interosseous_r",
+   "source_objects": [
+    "built:anterior_interosseous_artery"
+   ],
+   "triangles": {
+    "low": 434,
+    "medium": 1558,
+    "full": 2328
+   },
+   "vertices": {
+    "low": 221,
+    "medium": 783,
+    "full": 1168
+   },
+   "bbox": {
+    "min": [
+     -0.265282,
+     0.840526,
+     -0.027154
+    ],
+    "max": [
+     -0.234002,
+     1.0373,
+     0.026571
+    ]
+   },
+   "center": [
+    -0.249642,
+    0.938913,
+    -0.000292
+   ]
+  },
+  {
+   "id": "artery.posterior_interosseous_r",
+   "source_objects": [
+    "built:posterior_interosseous_artery"
+   ],
+   "triangles": {
+    "low": 262,
+    "medium": 944,
+    "full": 1104
+   },
+   "vertices": {
+    "low": 133,
+    "medium": 474,
+    "full": 554
+   },
+   "bbox": {
+    "min": [
+     -0.251052,
+     0.894928,
+     -0.033176
+    ],
+    "max": [
+     -0.234438,
+     1.037497,
+     -0.000715
+    ]
+   },
+   "center": [
+    -0.242745,
+    0.966213,
+    -0.016945
+   ]
+  },
+  {
+   "id": "artery.recurrent_interosseous_r",
+   "source_objects": [
+    "Recurrent interosseous artery.r"
+   ],
+   "triangles": {
+    "low": 206,
+    "medium": 742,
+    "full": 864
+   },
+   "vertices": {
+    "low": 105,
+    "medium": 373,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     -0.241715,
+     1.017617,
+     -0.054397
+    ],
+    "max": [
+     -0.227717,
+     1.117943,
+     -0.031329
+    ]
+   },
+   "center": [
+    -0.234716,
+    1.06778,
+    -0.042863
+   ]
+  },
+  {
+   "id": "artery.superficial_palmar_arch_r",
+   "source_objects": [
+    "Superficial palmar arch.r#0<@-.2805,.8200,.0375"
+   ],
+   "triangles": {
+    "low": 204,
+    "medium": 408,
+    "full": 408
+   },
+   "vertices": {
+    "low": 104,
+    "medium": 206,
+    "full": 206
+   },
+   "bbox": {
+    "min": [
+     -0.28077,
+     0.808192,
+     0.037281
+    ],
+    "max": [
+     -0.250422,
+     0.840281,
+     0.040553
+    ]
+   },
+   "center": [
+    -0.265596,
+    0.824237,
+    0.038917
+   ]
+  },
+  {
+   "id": "artery.common_palmar_digital_r",
+   "source_objects": [
+    "Common palmar digital arteries.r#1,2,3"
+   ],
+   "triangles": {
+    "low": 222,
+    "medium": 560,
+    "full": 560
+   },
+   "vertices": {
+    "low": 117,
+    "medium": 286,
+    "full": 286
+   },
+   "bbox": {
+    "min": [
+     -0.284828,
+     0.781496,
+     0.038097
+    ],
+    "max": [
+     -0.245905,
+     0.815375,
+     0.047215
+    ]
+   },
+   "center": [
+    -0.265367,
+    0.798435,
+    0.042656
+   ]
+  },
+  {
+   "id": "artery.proper_palmar_digital_r",
+   "source_objects": [
+    "Proper palmar digital arteries.r#3,4,5,6,7,8,9"
+   ],
+   "triangles": {
+    "low": 538,
+    "medium": 1932,
+    "full": 4976
+   },
+   "vertices": {
+    "low": 283,
+    "medium": 980,
+    "full": 2502
+   },
+   "bbox": {
+    "min": [
+     -0.313374,
+     0.703973,
+     0.038726
+    ],
+    "max": [
+     -0.224951,
+     0.827565,
+     0.089589
+    ]
+   },
+   "center": [
+    -0.269163,
+    0.765769,
+    0.064157
+   ]
+  },
+  {
+   "id": "artery.radial_r",
+   "source_objects": [
+    "Radial artery.r+Deep palmar arch.r#0>@-.2845,.8340,.0275",
+    "Palmar carpal branch of radial artery.r#0<@-.2600,.8665,.0258",
+    "Superficial palmar arch.r#0>@-.2805,.8200,.0375",
+    "Dorsal carpal anastomosis.r"
+   ],
+   "triangles": {
+    "low": 726,
+    "medium": 2216,
+    "full": 2216
+   },
+   "vertices": {
+    "low": 371,
+    "medium": 1116,
+    "full": 1116
+   },
+   "bbox": {
+    "min": [
+     -0.289077,
+     0.819451,
+     -0.020368
+    ],
+    "max": [
+     -0.220247,
+     1.07853,
+     0.043274
+    ]
+   },
+   "center": [
+    -0.254662,
+    0.948991,
+    0.011453
+   ]
+  },
+  {
+   "id": "artery.radial_recurrent_r",
+   "source_objects": [
+    "Radial collateral artery.r#0>@-.2440,1.1080,-.0245"
+   ],
+   "triangles": {
+    "low": 182,
+    "medium": 312,
+    "full": 312
+   },
+   "vertices": {
+    "low": 93,
+    "medium": 158,
+    "full": 158
+   },
+   "bbox": {
+    "min": [
+     -0.245998,
+     1.069072,
+     -0.026502
+    ],
+    "max": [
+     -0.23308,
+     1.108111,
+     -0.013072
+    ]
+   },
+   "center": [
+    -0.239539,
+    1.088591,
+    -0.019787
+   ]
+  },
+  {
+   "id": "artery.first_dorsal_metacarpal_r",
+   "source_objects": [
+    "Dorsal metacarpal arteries.r#4",
+    "Dorsal digital arteries of hand.r#7"
+   ],
+   "triangles": {
+    "low": 220,
+    "medium": 790,
+    "full": 1472
+   },
+   "vertices": {
+    "low": 114,
+    "medium": 399,
+    "full": 740
+   },
+   "bbox": {
+    "min": [
+     -0.323534,
+     0.73951,
+     0.014386
+    ],
+    "max": [
+     -0.284248,
+     0.845657,
+     0.05406
+    ]
+   },
+   "center": [
+    -0.303891,
+    0.792584,
+    0.034223
+   ]
+  },
+  {
+   "id": "artery.princeps_pollicis_r",
+   "source_objects": [
+    "Palmar metacarpal arteries.r#3+Proper palmar digital arteries.r#1",
+    "Proper palmar digital arteries.r#0"
+   ],
+   "triangles": {
+    "low": 226,
+    "medium": 812,
+    "full": 1120
+   },
+   "vertices": {
+    "low": 117,
+    "medium": 410,
+    "full": 564
+   },
+   "bbox": {
+    "min": [
+     -0.333776,
+     0.771303,
+     0.026627
+    ],
+    "max": [
+     -0.285329,
+     0.832542,
+     0.072665
+    ]
+   },
+   "center": [
+    -0.309552,
+    0.801923,
+    0.049646
+   ]
+  },
+  {
+   "id": "artery.radialis_indicis_r",
+   "source_objects": [
+    "Common palmar digital arteries.r#0+Proper palmar digital arteries.r#2"
+   ],
+   "triangles": {
+    "low": 234,
+    "medium": 840,
+    "full": 944
+   },
+   "vertices": {
+    "low": 119,
+    "medium": 422,
+    "full": 474
+   },
+   "bbox": {
+    "min": [
+     -0.321498,
+     0.714388,
+     0.028372
+    ],
+    "max": [
+     -0.285207,
+     0.828575,
+     0.080308
+    ]
+   },
+   "center": [
+    -0.303353,
+    0.771481,
+    0.05434
+   ]
+  },
+  {
+   "id": "artery.deep_palmar_arch_r",
+   "source_objects": [
+    "Deep palmar arch.r#0>@-.2560,.8277,.0275<@-.2845,.8340,.0275",
+    "built:perforating_branches_of_deep_palmar_arch"
+   ],
+   "triangles": {
+    "low": 172,
+    "medium": 618,
+    "full": 624
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 317,
+    "full": 320
+   },
+   "bbox": {
+    "min": [
+     -0.286835,
+     0.823665,
+     0.011584
+    ],
+    "max": [
+     -0.250101,
+     0.832821,
+     0.033233
+    ]
+   },
+   "center": [
+    -0.268468,
+    0.828243,
+    0.022409
+   ]
+  },
+  {
+   "id": "artery.palmar_metacarpal_r",
+   "source_objects": [
+    "Palmar metacarpal arteries.r#0,1,2"
+   ],
+   "triangles": {
+    "low": 200,
+    "medium": 720,
+    "full": 1088
+   },
+   "vertices": {
+    "low": 106,
+    "medium": 366,
+    "full": 550
+   },
+   "bbox": {
+    "min": [
+     -0.281782,
+     0.791879,
+     0.02296
+    ],
+    "max": [
+     -0.248247,
+     0.82965,
+     0.043816
+    ]
+   },
+   "center": [
+    -0.265015,
+    0.810764,
+    0.033388
+   ]
+  },
+  {
+   "id": "artery.dorsal_metacarpal_r",
+   "source_objects": [
+    "Dorsal metacarpal arteries.r#0,2,3"
+   ],
+   "triangles": {
+    "low": 266,
+    "medium": 954,
+    "full": 1584
+   },
+   "vertices": {
+    "low": 139,
+    "medium": 483,
+    "full": 798
+   },
+   "bbox": {
+    "min": [
+     -0.281703,
+     0.777901,
+     0.007347
+    ],
+    "max": [
+     -0.247115,
+     0.845518,
+     0.030388
+    ]
+   },
+   "center": [
+    -0.264409,
+    0.81171,
+    0.018867
+   ]
+  },
+  {
+   "id": "artery.dorsal_digital_hand_r",
+   "source_objects": [
+    "Dorsal digital arteries of hand.r#0,1,2,3,4,5,6"
+   ],
+   "triangles": {
+    "low": 324,
+    "medium": 1162,
+    "full": 2912
+   },
+   "vertices": {
+    "low": 176,
+    "medium": 595,
+    "full": 1470
+   },
+   "bbox": {
+    "min": [
+     -0.301375,
+     0.735376,
+     0.028189
+    ],
+    "max": [
+     -0.227809,
+     0.798163,
+     0.058087
+    ]
+   },
+   "center": [
+    -0.264592,
+    0.766769,
+    0.043138
+   ]
+  },
+  {
+   "id": "vein.axillary_r",
+   "source_objects": [
+    "Axillary vein.r"
+   ],
+   "triangles": {
+    "low": 804,
+    "medium": 928,
+    "full": 928
+   },
+   "vertices": {
+    "low": 404,
+    "medium": 466,
+    "full": 466
+   },
+   "bbox": {
+    "min": [
+     -0.157691,
+     1.288562,
+     -0.017492
+    ],
+    "max": [
+     -0.078155,
+     1.40738,
+     0.007462
+    ]
+   },
+   "center": [
+    -0.117923,
+    1.347971,
+    -0.005015
+   ]
+  },
+  {
+   "id": "vein.thoracoacromial_r",
+   "source_objects": [
+    "built:thoracoacromial_vein"
+   ],
+   "triangles": {
+    "low": 312,
+    "medium": 744,
+    "full": 744
+   },
+   "vertices": {
+    "low": 158,
+    "medium": 374,
+    "full": 374
+   },
+   "bbox": {
+    "min": [
+     -0.1264,
+     1.299855,
+     -0.000234
+    ],
+    "max": [
+     -0.106417,
+     1.388797,
+     0.053106
+    ]
+   },
+   "center": [
+    -0.116409,
+    1.344326,
+    0.026436
+   ]
+  },
+  {
+   "id": "vein.lateral_thoracic_r",
+   "source_objects": [
+    "Lateral thoracic vein.r#0"
+   ],
+   "triangles": {
+    "low": 348,
+    "medium": 1246,
+    "full": 1944
+   },
+   "vertices": {
+    "low": 176,
+    "medium": 625,
+    "full": 974
+   },
+   "bbox": {
+    "min": [
+     -0.131692,
+     1.189447,
+     -0.003525
+    ],
+    "max": [
+     -0.116899,
+     1.367935,
+     0.052201
+    ]
+   },
+   "center": [
+    -0.124296,
+    1.278691,
+    0.024338
+   ]
+  },
+  {
+   "id": "vein.subscapular_r",
+   "source_objects": [
+    "Subscapular vein.r#0"
+   ],
+   "triangles": {
+    "low": 228,
+    "medium": 264,
+    "full": 264
+   },
+   "vertices": {
+    "low": 116,
+    "medium": 134,
+    "full": 134
+   },
+   "bbox": {
+    "min": [
+     -0.136718,
+     1.32936,
+     -0.045402
+    ],
+    "max": [
+     -0.128853,
+     1.349062,
+     -0.002475
+    ]
+   },
+   "center": [
+    -0.132786,
+    1.339211,
+    -0.023938
+   ]
+  },
+  {
+   "id": "vein.circumflex_scapular_r",
+   "source_objects": [
+    "Circumflex scapular vein.r"
+   ],
+   "triangles": {
+    "low": 182,
+    "medium": 336,
+    "full": 336
+   },
+   "vertices": {
+    "low": 93,
+    "medium": 170,
+    "full": 170
+   },
+   "bbox": {
+    "min": [
+     -0.14236,
+     1.329085,
+     -0.060692
+    ],
+    "max": [
+     -0.129099,
+     1.363515,
+     -0.043606
+    ]
+   },
+   "center": [
+    -0.135729,
+    1.3463,
+    -0.052149
+   ]
+  },
+  {
+   "id": "vein.thoracodorsal_r",
+   "source_objects": [
+    "Subscapular vein.r#1"
+   ],
+   "triangles": {
+    "low": 214,
+    "medium": 608,
+    "full": 608
+   },
+   "vertices": {
+    "low": 109,
+    "medium": 306,
+    "full": 306
+   },
+   "bbox": {
+    "min": [
+     -0.13908,
+     1.247488,
+     -0.079296
+    ],
+    "max": [
+     -0.124076,
+     1.331052,
+     -0.04381
+    ]
+   },
+   "center": [
+    -0.131578,
+    1.28927,
+    -0.061553
+   ]
+  },
+  {
+   "id": "vein.anterior_circumflex_humeral_r",
+   "source_objects": [
+    "Anterior circumflex humeral vein.r"
+   ],
+   "triangles": {
+    "low": 278,
+    "medium": 1000,
+    "full": 1104
+   },
+   "vertices": {
+    "low": 143,
+    "medium": 504,
+    "full": 556
+   },
+   "bbox": {
+    "min": [
+     -0.195649,
+     1.323915,
+     -0.02399
+    ],
+    "max": [
+     -0.138555,
+     1.392152,
+     -0.007565
+    ]
+   },
+   "center": [
+    -0.167102,
+    1.358034,
+    -0.015777
+   ]
+  },
+  {
+   "id": "vein.posterior_circumflex_humeral_r",
+   "source_objects": [
+    "Posterior circumflex humeral vein.r"
+   ],
+   "triangles": {
+    "low": 248,
+    "medium": 890,
+    "full": 912
+   },
+   "vertices": {
+    "low": 126,
+    "medium": 447,
+    "full": 458
+   },
+   "bbox": {
+    "min": [
+     -0.198416,
+     1.334393,
+     -0.045091
+    ],
+    "max": [
+     -0.13511,
+     1.357277,
+     -0.004824
+    ]
+   },
+   "center": [
+    -0.166763,
+    1.345835,
+    -0.024958
+   ]
+  },
+  {
+   "id": "vein.brachial_r",
+   "source_objects": [
+    "Brachial veins.r"
+   ],
+   "triangles": {
+    "low": 748,
+    "medium": 1008,
+    "full": 1008
+   },
+   "vertices": {
+    "low": 376,
+    "medium": 506,
+    "full": 506
+   },
+   "bbox": {
+    "min": [
+     -0.228905,
+     1.07932,
+     -0.032956
+    ],
+    "max": [
+     -0.152359,
+     1.291126,
+     -0.007294
+    ]
+   },
+   "center": [
+    -0.190632,
+    1.185223,
+    -0.020125
+   ]
+  },
+  {
+   "id": "vein.deep_brachial_r",
+   "source_objects": [
+    "built:deep_brachial_vein"
+   ],
+   "triangles": {
+    "low": 330,
+    "medium": 600,
+    "full": 600
+   },
+   "vertices": {
+    "low": 167,
+    "medium": 302,
+    "full": 302
+   },
+   "bbox": {
+    "min": [
+     -0.208295,
+     1.218966,
+     -0.050788
+    ],
+    "max": [
+     -0.155382,
+     1.288263,
+     -0.015541
+    ]
+   },
+   "center": [
+    -0.181839,
+    1.253615,
+    -0.033164
+   ]
+  },
+  {
+   "id": "vein.radial_r",
+   "source_objects": [
+    "Radial veins.r"
+   ],
+   "triangles": {
+    "low": 584,
+    "medium": 1728,
+    "full": 1728
+   },
+   "vertices": {
+    "low": 294,
+    "medium": 866,
+    "full": 866
+   },
+   "bbox": {
+    "min": [
+     -0.290365,
+     0.829809,
+     -0.017067
+    ],
+    "max": [
+     -0.22538,
+     1.081234,
+     0.030555
+    ]
+   },
+   "center": [
+    -0.257872,
+    0.955522,
+    0.006744
+   ]
+  },
+  {
+   "id": "vein.ulnar_r",
+   "source_objects": [
+    "Ulnar veins.r"
+   ],
+   "triangles": {
+    "low": 610,
+    "medium": 1368,
+    "full": 1368
+   },
+   "vertices": {
+    "low": 307,
+    "medium": 686,
+    "full": 686
+   },
+   "bbox": {
+    "min": [
+     -0.253095,
+     0.840327,
+     -0.020606
+    ],
+    "max": [
+     -0.212316,
+     1.080753,
+     0.041416
+    ]
+   },
+   "center": [
+    -0.232705,
+    0.96054,
+    0.010405
+   ]
+  },
+  {
+   "id": "vein.anterior_interosseous_r",
+   "source_objects": [
+    "built:anterior_interosseous_vein"
+   ],
+   "triangles": {
+    "low": 368,
+    "medium": 1322,
+    "full": 1608
+   },
+   "vertices": {
+    "low": 186,
+    "medium": 663,
+    "full": 806
+   },
+   "bbox": {
+    "min": [
+     -0.252346,
+     0.876598,
+     -0.028787
+    ],
+    "max": [
+     -0.224694,
+     1.056426,
+     0.019149
+    ]
+   },
+   "center": [
+    -0.23852,
+    0.966512,
+    -0.004819
+   ]
+  },
+  {
+   "id": "vein.posterior_interosseous_r",
+   "source_objects": [
+    "built:posterior_interosseous_vein"
+   ],
+   "triangles": {
+    "low": 302,
+    "medium": 1080,
+    "full": 1272
+   },
+   "vertices": {
+    "low": 153,
+    "medium": 542,
+    "full": 638
+   },
+   "bbox": {
+    "min": [
+     -0.247324,
+     0.898933,
+     -0.034491
+    ],
+    "max": [
+     -0.232887,
+     1.037198,
+     -0.003925
+    ]
+   },
+   "center": [
+    -0.240105,
+    0.968066,
+    -0.019208
+   ]
+  },
+  {
+   "id": "vein.deep_palmar_arch_r",
+   "source_objects": [
+    "Deep venous palmar arch.r"
+   ],
+   "triangles": {
+    "low": 162,
+    "medium": 368,
+    "full": 368
+   },
+   "vertices": {
+    "low": 83,
+    "medium": 186,
+    "full": 186
+   },
+   "bbox": {
+    "min": [
+     -0.288786,
+     0.82419,
+     0.025718
+    ],
+    "max": [
+     -0.249624,
+     0.846628,
+     0.039932
+    ]
+   },
+   "center": [
+    -0.269205,
+    0.835409,
+    0.032825
+   ]
+  },
+  {
+   "id": "vein.palmar_metacarpal_r",
+   "source_objects": [
+    "built:palmar_metacarpal_veins"
+   ],
+   "triangles": {
+    "low": 210,
+    "medium": 756,
+    "full": 912
+   },
+   "vertices": {
+    "low": 111,
+    "medium": 384,
+    "full": 462
+   },
+   "bbox": {
+    "min": [
+     -0.281983,
+     0.7946,
+     0.021524
+    ],
+    "max": [
+     -0.24712,
+     0.829853,
+     0.036902
+    ]
+   },
+   "center": [
+    -0.264551,
+    0.812227,
+    0.029213
+   ]
+  },
+  {
+   "id": "vein.superficial_palmar_arch_r",
+   "source_objects": [
+    "Superficial venous palmar arch.r"
+   ],
+   "triangles": {
+    "low": 264,
+    "medium": 672,
+    "full": 672
+   },
+   "vertices": {
+    "low": 134,
+    "medium": 338,
+    "full": 338
+   },
+   "bbox": {
+    "min": [
+     -0.283748,
+     0.806578,
+     0.025116
+    ],
+    "max": [
+     -0.248393,
+     0.871884,
+     0.042946
+    ]
+   },
+   "center": [
+    -0.26607,
+    0.839231,
+    0.034031
+   ]
+  },
+  {
+   "id": "vein.palmar_digital_r",
+   "source_objects": [
+    "Palmar digital veins.r"
+   ],
+   "triangles": {
+    "low": 744,
+    "medium": 2666,
+    "full": 6848
+   },
+   "vertices": {
+    "low": 398,
+    "medium": 1359,
+    "full": 3450
+   },
+   "bbox": {
+    "min": [
+     -0.329332,
+     0.707866,
+     0.037341
+    ],
+    "max": [
+     -0.225812,
+     0.827637,
+     0.092087
+    ]
+   },
+   "center": [
+    -0.277572,
+    0.767752,
+    0.064714
+   ]
+  },
+  {
+   "id": "vein.dorsal_venous_network_hand_r",
+   "source_objects": [
+    "Dorsal venous network of hand.r",
+    "built:cross_links_of_dorsal_venous_network"
+   ],
+   "triangles": {
+    "low": 434,
+    "medium": 1056,
+    "full": 1056
+   },
+   "vertices": {
+    "low": 225,
+    "medium": 536,
+    "full": 536
+   },
+   "bbox": {
+    "min": [
+     -0.292004,
+     0.799618,
+     0.009686
+    ],
+    "max": [
+     -0.237166,
+     0.842276,
+     0.018677
+    ]
+   },
+   "center": [
+    -0.264585,
+    0.820947,
+    0.014181
+   ]
+  },
+  {
+   "id": "vein.dorsal_metacarpal_r",
+   "source_objects": [
+    "built:dorsal_metacarpal_veins"
+   ],
+   "triangles": {
+    "low": 222,
+    "medium": 696,
+    "full": 696
+   },
+   "vertices": {
+    "low": 117,
+    "medium": 354,
+    "full": 354
+   },
+   "bbox": {
+    "min": [
+     -0.282996,
+     0.773766,
+     0.01302
+    ],
+    "max": [
+     -0.246103,
+     0.808808,
+     0.028172
+    ]
+   },
+   "center": [
+    -0.26455,
+    0.791287,
+    0.020596
+   ]
+  },
+  {
+   "id": "vein.dorsal_digital_hand_r",
+   "source_objects": [
+    "Dorsal digital veins of hand.r"
+   ],
+   "triangles": {
+    "low": 664,
+    "medium": 2382,
+    "full": 7984
+   },
+   "vertices": {
+    "low": 352,
+    "medium": 1211,
+    "full": 4012
+   },
+   "bbox": {
+    "min": [
+     -0.334271,
+     0.704254,
+     0.010681
+    ],
+    "max": [
+     -0.224003,
+     0.838416,
+     0.089871
+    ]
+   },
+   "center": [
+    -0.279137,
+    0.771335,
+    0.050276
+   ]
+  },
+  {
+   "id": "vein.intercapitular_hand_r",
+   "source_objects": [
+    "built:intercapitular_veins"
+   ],
+   "triangles": {
+    "low": 150,
+    "medium": 542,
+    "full": 544
+   },
+   "vertices": {
+    "low": 81,
+    "medium": 277,
+    "full": 278
+   },
+   "bbox": {
+    "min": [
+     -0.28427,
+     0.769946,
+     0.023542
+    ],
+    "max": [
+     -0.245486,
+     0.79115,
+     0.049754
+    ]
+   },
+   "center": [
+    -0.264878,
+    0.780548,
+    0.036648
+   ]
+  },
+  {
+   "id": "vein.cephalic_r",
+   "source_objects": [
+    "Cephalic vein.r"
+   ],
+   "triangles": {
+    "low": 1136,
+    "medium": 3000,
+    "full": 3000
+   },
+   "vertices": {
+    "low": 570,
+    "medium": 1502,
+    "full": 1502
+   },
+   "bbox": {
+    "min": [
+     -0.291436,
+     0.832586,
+     -0.021102
+    ],
+    "max": [
+     -0.101627,
+     1.399538,
+     0.020522
+    ]
+   },
+   "center": [
+    -0.196532,
+    1.116062,
+    -0.00029
+   ]
+  },
+  {
+   "id": "vein.basilic_r",
+   "source_objects": [
+    "Basilic vein.r"
+   ],
+   "triangles": {
+    "low": 1078,
+    "medium": 2232,
+    "full": 2232
+   },
+   "vertices": {
+    "low": 541,
+    "medium": 1118,
+    "full": 1118
+   },
+   "bbox": {
+    "min": [
+     -0.239923,
+     0.841648,
+     -0.024807
+    ],
+    "max": [
+     -0.151948,
+     1.290532,
+     0.013937
+    ]
+   },
+   "center": [
+    -0.195935,
+    1.06609,
+    -0.005435
+   ]
+  },
+  {
+   "id": "vein.median_cubital_r",
+   "source_objects": [
+    "Median cubital vein.r#0"
+   ],
+   "triangles": {
+    "low": 312,
+    "medium": 312,
+    "full": 312
+   },
+   "vertices": {
+    "low": 158,
+    "medium": 158,
+    "full": 158
+   },
+   "bbox": {
+    "min": [
+     -0.237327,
+     1.085232,
+     -0.021045
+    ],
+    "max": [
+     -0.185816,
+     1.127503,
+     0.001694
+    ]
+   },
+   "center": [
+    -0.211572,
+    1.106368,
+    -0.009676
+   ]
+  },
+  {
+   "id": "vein.median_antebrachial_r",
+   "source_objects": [
+    "Median antebrachial vein.r#0"
+   ],
+   "triangles": {
+    "low": 538,
+    "medium": 1536,
+    "full": 1536
+   },
+   "vertices": {
+    "low": 271,
+    "medium": 770,
+    "full": 770
+   },
+   "bbox": {
+    "min": [
+     -0.259749,
+     0.855821,
+     -0.016786
+    ],
+    "max": [
+     -0.183077,
+     1.081626,
+     0.042728
+    ]
+   },
+   "center": [
+    -0.221413,
+    0.968723,
+    0.012971
+   ]
+  }
+ ]
+}
