@@ -25,7 +25,14 @@ Facts, each from two independent sources that agree (ids in content/sources.json
   TA   tma-lower-limb-arteries   TV  tma-lower-limb-veins   O   openstax-ap2e-circulatory-pathways (20.5)
   U    uams-arteries-lower-limb, uams-veins-lower-limb
   the Wikipedia article of each vessel (wp-...), Radiopaedia (venous drainage of the foot), Elsevier Complete Anatomy
-  and IMAIOS e-Anatomy pages for the small veins and the digital arteries.
+  and IMAIOS e-Anatomy pages for the small veins, the digital arteries and the small branches at the ankle.
+Vessels the textbooks name that Z-Anatomy has no curve for are drawn by tools/vessels/built.py (the course each
+follows, with its two sources, is given there): động mạch mũ chậu nông and its vein, động mạch gối giữa, động mạch
+quặt ngược chày sau, the two động mạch mắt cá trước, động mạch cổ chân trong, nhánh mũ mác; the perforating arteries
+and veins are redrawn behind the femur. Left out, with the reason: the nutrient arteries of the femur, tibia and
+fibula (Y Hà Nội only; they enter the bone, and the bone's own cut view shows the nutrient artery), tĩnh mạch hiển
+phụ (Y Hà Nội only; present in about half of people and the sources differ on its course), the obturator vein (in
+neither book).
 """
 
 MID = 'lower_limb_vessels'
@@ -55,19 +62,21 @@ GROUPS = [
       'artery.superior_gluteal', 'artery.inferior_gluteal', 'artery.obturator']),
     # VTT 7.2.4.1.1; nhánh bên in VTT's order, the deep femoral artery's own branches (Y Hà Nội) after it
     ('v_ll_femoral', 'động mạch đùi', 'femoral artery', None,
-     ['artery.femoral', 'artery.superficial_epigastric', 'artery.superficial_external_pudendal', 'artery.deep_external_pudendal',
-      'artery.deep_femoral', 'artery.lateral_circumflex_femoral', 'artery.medial_circumflex_femoral', 'artery.perforating',
-      'artery.descending_genicular']),
+     ['artery.femoral', 'artery.superficial_epigastric', 'artery.superficial_circumflex_iliac', 'artery.superficial_external_pudendal',
+      'artery.deep_external_pudendal', 'artery.deep_femoral', 'artery.lateral_circumflex_femoral', 'artery.medial_circumflex_femoral',
+      'artery.perforating', 'artery.descending_genicular']),
     # VTT 7.2.4.1.2: gối trên trong, gối trên ngoài, gối giữa, gối dưới trong, gối dưới ngoài, bụng chân
     ('v_ll_popliteal', 'động mạch khoeo', 'popliteal artery', None,
      ['artery.popliteal', 'artery.superior_medial_genicular', 'artery.superior_lateral_genicular', 'artery.middle_genicular',
       'artery.inferior_medial_genicular', 'artery.inferior_lateral_genicular', 'artery.sural', 'artery.genicular_anastomosis']),
-    # VTT 7.2.4.1.3
-    ('v_ll_anterior_tibial', 'động mạch chày trước', 'anterior tibial artery', None, ['artery.anterior_tibial']),
+    # VTT 7.2.4.1.3: quặt ngược chày trước, chày sau; mắt cá trước ngoài, trước trong
+    ('v_ll_anterior_tibial', 'động mạch chày trước', 'anterior tibial artery', None,
+     ['artery.anterior_tibial', 'artery.anterior_tibial_recurrent', 'artery.posterior_tibial_recurrent',
+      'artery.anterior_lateral_malleolar', 'artery.anterior_medial_malleolar']),
     # VTT 7.2.4.1.4 (its branches on the back of the foot: Y Hà Nội; it ends as the nhánh gan chân sâu)
     ('v_ll_dorsalis_pedis', 'động mạch mu chân', 'dorsalis pedis artery', None,
-     ['artery.dorsalis_pedis', 'artery.lateral_tarsal', 'artery.arcuate', 'artery.dorsal_metatarsal', 'artery.dorsal_digital_foot',
-      'artery.deep_plantar']),
+     ['artery.dorsalis_pedis', 'artery.lateral_tarsal', 'artery.medial_tarsal', 'artery.arcuate', 'artery.dorsal_metatarsal',
+      'artery.dorsal_digital_foot', 'artery.deep_plantar']),
     # VTT 7.2.4.1.5
     ('v_ll_posterior_tibial', 'động mạch chày sau', 'posterior tibial artery', None,
      ['artery.posterior_tibial', 'artery.fibular']),
@@ -84,8 +93,9 @@ GROUPS = [
       'vein.inferior_gluteal']),
     # heading from Y Hà Nội 2.2.2; VTT's order first (hiển bé, hiển lớn and what it receives), then the foot
     ('v_ll_superficial_veins', 'các tĩnh mạch nông', 'superficial veins', 'venae superficiales membri inferioris',
-     ['vein.small_saphenous', 'vein.great_saphenous', 'vein.external_pudendal', 'vein.superficial_epigastric',
-      'vein.dorsal_venous_arch_foot', 'vein.dorsal_metatarsal', 'vein.dorsal_digital_foot', 'vein.intercapitular_foot']),
+     ['vein.small_saphenous', 'vein.great_saphenous', 'vein.superficial_circumflex_iliac', 'vein.external_pudendal',
+      'vein.superficial_epigastric', 'vein.dorsal_venous_arch_foot', 'vein.dorsal_metatarsal', 'vein.dorsal_digital_foot',
+      'vein.intercapitular_foot']),
 ]
 # the group cards: what the textbook says under the heading (two sources)
 GROUP_FACTS = {
@@ -115,6 +125,7 @@ GROUP_FACTS = {
 NAMES = {
     'artery.femoral': ('động mạch đùi', [], 'femoral artery', [], 'arteria femoralis', 'thigh', False),
     'artery.superficial_epigastric': ('động mạch thượng vị nông', [], 'superficial epigastric artery', [], 'a. epigastrica superficialis', 'hip', False),
+    'artery.superficial_circumflex_iliac': ('động mạch mũ chậu nông', [], 'superficial circumflex iliac artery', [], 'a. circumflexa ilium superficialis', 'hip', False),
     'artery.superficial_external_pudendal': ('động mạch thẹn ngoài nông', [], 'superficial external pudendal artery', [], 'a. pudenda externa superficialis', 'hip', False),
     'artery.deep_external_pudendal': ('động mạch thẹn ngoài sâu', [], 'deep external pudendal artery', [], 'a. pudenda externa profunda', 'hip', False),
     'artery.deep_femoral': ('động mạch đùi sâu', [], 'deep artery of thigh', ['deep femoral artery', 'profunda femoris artery'], 'arteria profunda femoris', 'thigh', False),
@@ -131,8 +142,14 @@ NAMES = {
     'artery.inferior_lateral_genicular': ('động mạch gối dưới ngoài', [], 'inferior lateral genicular artery', [], 'a. inferior lateralis genus', 'knee', False),
     'artery.genicular_anastomosis': ('mạng mạch khớp gối', [], 'genicular anastomosis', [], 'rete articulare genus', 'knee', False),
     'artery.anterior_tibial': ('động mạch chày trước', [], 'anterior tibial artery', [], 'arteria tibialis anterior', 'leg', False),
+    'artery.anterior_tibial_recurrent': ('động mạch quặt ngược chày trước', [], 'anterior tibial recurrent artery', [], 'a. recurrens tibialis anterior', 'knee', False),
+    'artery.posterior_tibial_recurrent': ('động mạch quặt ngược chày sau', [], 'posterior tibial recurrent artery', [], 'a. recurrens tibialis posterior', 'knee', False),
+    'artery.anterior_lateral_malleolar': ('động mạch mắt cá trước ngoài', [], 'anterior lateral malleolar artery', [], 'a. malleolaris anterior lateralis', 'foot', False),
+    'artery.anterior_medial_malleolar': ('động mạch mắt cá trước trong', [], 'anterior medial malleolar artery', [], 'a. malleolaris anterior medialis', 'foot', False),
     'artery.dorsalis_pedis': ('động mạch mu chân', [], 'dorsalis pedis artery', ['dorsal artery of foot'], 'arteria dorsalis pedis', 'foot', False),
     'artery.lateral_tarsal': ('động mạch cổ chân ngoài', [], 'lateral tarsal artery', [], 'a. tarsalis lateralis', 'foot', False),
+    # (Y Hà Nội names it in the singular; two are drawn)
+    'artery.medial_tarsal': ('động mạch cổ chân trong', [], 'medial tarsal arteries', [], 'aa. tarsales mediales', 'foot', False),
     'artery.arcuate': ('động mạch cung', [], 'arcuate artery', [], 'a. arcuata', 'foot', False),
     'artery.dorsal_metatarsal': ('các động mạch mu đốt bàn chân', [], 'dorsal metatarsal arteries', [], 'aa. metatarsales dorsales', 'foot', False),
     'artery.dorsal_digital_foot': ('các động mạch mu ngón chân', [], 'dorsal digital arteries of foot', [], 'aa. digitales dorsales', 'foot', False),
@@ -170,6 +187,7 @@ NAMES = {
     'vein.dorsal_digital_foot': ('các tĩnh mạch mu ngón chân', [], 'dorsal digital veins of foot', [], 'vv. digitales dorsales pedis', 'foot', True),
     'vein.intercapitular_foot': ('các tĩnh mạch gian chỏm', [], 'intercapitular veins of foot', [], 'vv. intercapitulares', 'foot', True),
     'vein.great_saphenous': ('tĩnh mạch hiển lớn', ['tĩnh mạch hiển dài'], 'great saphenous vein', ['long saphenous vein'], 'v. saphena magna', 'leg', False),
+    'vein.superficial_circumflex_iliac': ('tĩnh mạch mũ chậu nông', [], 'superficial circumflex iliac vein', [], 'v. circumflexa ilium superficialis', 'hip', False),
     # (Z-Anatomy's "External pudendal veins" run with the superficial external pudendal artery into the great saphenous
     #  vein: VTT's tĩnh mạch thẹn ngoài nông)
     'vein.external_pudendal': ('tĩnh mạch thẹn ngoài nông', ['các tĩnh mạch thẹn ngoài'], 'external pudendal veins', ['superficial external pudendal vein'], 'vv. pudendae externae', 'hip', False),
@@ -188,6 +206,7 @@ OUTSIDE = {
 # branches kept inside a vessel's part, shown as its landmarks: Z-Anatomy object -> (id, vi, en)
 BRANCHES = {
     'Descending branch of lateral circumflex femoral artery': ('descending_branch', 'nhánh xuống động mạch mũ đùi ngoài', 'descending branch of the lateral circumflex femoral artery'),
+    'built:circumflex_fibular_branch': ('circumflex_fibular_branch', 'nhánh mũ mác', 'circumflex fibular branch'),
     'Calcaneal branches of posterior tibial artery.r': ('calcaneal_branches', 'các nhánh gót động mạch chày sau', 'calcaneal branches of the posterior tibial artery'),
     'Calcaneal branches of fibular artery.r': ('calcaneal_branches', 'các nhánh gót động mạch mác', 'calcaneal branches of the fibular artery'),
     'Superficial branch of medial plantar artery.r': ('superficial_branch', 'nhánh nông động mạch gan chân trong', 'superficial branch of the medial plantar artery'),
@@ -201,6 +220,7 @@ BRANCHES = {
 LINKS = [
     ('artery.femoral', 'continuation_of', 'artery.external_iliac'),
     ('artery.superficial_epigastric', 'branch_of', 'artery.femoral'),
+    ('artery.superficial_circumflex_iliac', 'branch_of', 'artery.femoral'),
     ('artery.superficial_external_pudendal', 'branch_of', 'artery.femoral'),
     ('artery.deep_external_pudendal', 'branch_of', 'artery.femoral'),
     ('artery.deep_femoral', 'branch_of', 'artery.femoral'),
@@ -217,8 +237,13 @@ LINKS = [
     ('artery.inferior_lateral_genicular', 'branch_of', 'artery.popliteal'),
     ('artery.anterior_tibial', 'branch_of', 'artery.popliteal'),
     ('artery.posterior_tibial', 'branch_of', 'artery.popliteal'),
+    ('artery.anterior_tibial_recurrent', 'branch_of', 'artery.anterior_tibial'),
+    ('artery.posterior_tibial_recurrent', 'branch_of', 'artery.anterior_tibial'),
+    ('artery.anterior_lateral_malleolar', 'branch_of', 'artery.anterior_tibial'),
+    ('artery.anterior_medial_malleolar', 'branch_of', 'artery.anterior_tibial'),
     ('artery.dorsalis_pedis', 'continuation_of', 'artery.anterior_tibial'),
     ('artery.lateral_tarsal', 'branch_of', 'artery.dorsalis_pedis'),
+    ('artery.medial_tarsal', 'branch_of', 'artery.dorsalis_pedis'),
     ('artery.arcuate', 'branch_of', 'artery.dorsalis_pedis'),
     ('artery.dorsal_metatarsal', 'branch_of', 'artery.arcuate'),
     ('artery.dorsal_metatarsal', 'branch_of', 'artery.dorsalis_pedis'),
@@ -250,6 +275,7 @@ LINKS = [
     ('vein.superior_gluteal', 'tributary_of', 'vein.internal_iliac'),
     ('vein.inferior_gluteal', 'tributary_of', 'vein.internal_iliac'),
     ('vein.great_saphenous', 'tributary_of', 'vein.femoral'),
+    ('vein.superficial_circumflex_iliac', 'tributary_of', 'vein.great_saphenous'),
     ('vein.external_pudendal', 'tributary_of', 'vein.great_saphenous'),
     ('vein.superficial_epigastric', 'tributary_of', 'vein.great_saphenous'),
     ('vein.small_saphenous', 'tributary_of', 'vein.popliteal'),
@@ -263,6 +289,8 @@ ORIGIN = {
                        'The femoral artery is the continuation of the external iliac artery, beginning behind the inguinal ligament.', [Y, TA]),
     'artery.superficial_epigastric': ('Động mạch thượng vị nông tách từ động mạch đùi ngay dưới dây chằng bẹn.',
                                       'The superficial epigastric artery arises from the femoral artery just below the inguinal ligament.', [Y, 'wp-superficial-epigastric-artery']),
+    'artery.superficial_circumflex_iliac': ('Động mạch mũ chậu nông là một nhánh nông của động mạch đùi, tách ra ngay dưới dây chằng bẹn.',
+                                            'The superficial circumflex iliac artery is a superficial branch of the femoral artery, arising just below the inguinal ligament.', [V, Y, 'wp-superficial-circumflex-iliac-artery', 'wp-superficial-epigastric-artery']),
     'artery.superficial_external_pudendal': ('Động mạch thẹn ngoài nông là một nhánh nông của động mạch đùi, tách ra ngay dưới dây chằng bẹn.',
                                              'The superficial external pudendal artery is a superficial branch of the femoral artery, arising just below the inguinal ligament.', [Y, UA]),
     'artery.deep_external_pudendal': ('Động mạch thẹn ngoài sâu là một nhánh của động mạch đùi.',
@@ -286,7 +314,7 @@ ORIGIN = {
     'artery.sural': ('Động mạch bụng chân gồm hai nhánh lớn của động mạch khoeo.',
                      'The sural arteries are two large branches of the popliteal artery.', [Y, 'wp-sural-arteries']),
     'artery.middle_genicular': ('Động mạch gối giữa là một nhánh nhỏ của động mạch khoeo.',
-                                'The middle genicular artery is a small branch of the popliteal artery.', [Y, 'wp-middle-genicular-artery']),
+                                'The middle genicular artery is a small branch of the popliteal artery.', [V, Y, 'wp-middle-genicular-artery']),
     'artery.inferior_medial_genicular': ('Động mạch gối dưới trong là một nhánh của động mạch khoeo.',
                                          'The inferior medial genicular artery is a branch of the popliteal artery.', [Y, UA]),
     'artery.inferior_lateral_genicular': ('Động mạch gối dưới ngoài là một nhánh của động mạch khoeo.',
@@ -295,10 +323,20 @@ ORIGIN = {
                                      'The genicular anastomosis is formed by the superior and inferior genicular arteries of the popliteal artery joining branches of the femoral and anterior tibial arteries.', [Y, 'wp-patellar-network']),
     'artery.anterior_tibial': ('Động mạch chày trước là một nhánh tận của động mạch khoeo, tách ra ở bờ dưới cơ khoeo.',
                                'The anterior tibial artery is a terminal branch of the popliteal artery, arising at the lower border of popliteus.', [Y, 'wp-anterior-tibial-artery']),
+    'artery.anterior_tibial_recurrent': ('Động mạch quặt ngược chày trước là một nhánh của động mạch chày trước, tách ra ngay khi động mạch này vừa đi vào khu cẳng chân trước.',
+                                         'The anterior tibial recurrent artery is a branch of the anterior tibial artery, given off as soon as that artery has entered the anterior compartment of the leg.', [V, Y, 'wp-anterior-tibial-recurrent-artery']),
+    'artery.posterior_tibial_recurrent': ('Động mạch quặt ngược chày sau là một nhánh của động mạch chày trước, tách ra lúc động mạch này còn ở khu cẳng chân sau.',
+                                          'The posterior tibial recurrent artery is a branch of the anterior tibial artery, given off while that artery is still in the posterior compartment of the leg.', [V, Y, 'wp-posterior-tibial-recurrent-artery']),
+    'artery.anterior_lateral_malleolar': ('Động mạch mắt cá trước ngoài là một nhánh của động mạch chày trước, tách ra ở gần cổ chân.',
+                                          'The anterior lateral malleolar artery is a branch of the anterior tibial artery, arising near the ankle.', [V, 'wp-anterior-lateral-malleolar-artery', 'els-anterior-lateral-malleolar-artery']),
+    'artery.anterior_medial_malleolar': ('Động mạch mắt cá trước trong tách từ động mạch chày trước ở trên khớp cổ chân khoảng 5 cm.',
+                                         'The anterior medial malleolar artery arises from the anterior tibial artery about 5 cm above the ankle joint.', [V, Y, 'wp-anterior-medial-malleolar-artery']),
     'artery.dorsalis_pedis': ('Động mạch mu chân là sự tiếp tục của động mạch chày trước sau khi động mạch này đi qua cổ chân.',
                               'The dorsalis pedis artery is the continuation of the anterior tibial artery beyond the ankle.', [Y, TA]),
     'artery.lateral_tarsal': ('Động mạch cổ chân ngoài tách từ động mạch mu chân.',
                               'The lateral tarsal artery arises from the dorsalis pedis artery.', [Y, UA]),
+    'artery.medial_tarsal': ('Động mạch cổ chân trong tách từ động mạch mu chân.',
+                             'The medial tarsal arteries arise from the dorsalis pedis artery.', [Y, 'els-medial-tarsal-arteries']),
     'artery.arcuate': ('Động mạch cung tách từ động mạch mu chân.',
                        'The arcuate artery arises from the dorsalis pedis artery.', [Y, UA]),
     'artery.dorsal_metatarsal': ('Động mạch mu đốt bàn chân thứ nhất tách từ động mạch mu chân; các động mạch thứ hai đến thứ tư tách từ động mạch cung.',
@@ -373,6 +411,8 @@ ORIGIN = {
                                  'The intercapitular veins run between the heads of the metatarsal bones and connect the plantar veins with the dorsal veins of the foot.', ['els-intercapitular-veins-foot', 'wp-plantar-digital-veins']),
     'vein.great_saphenous': ('Tĩnh mạch hiển lớn bắt đầu từ đầu trong của cung tĩnh mạch mu chân và đổ vào tĩnh mạch đùi ở ngay dưới dây chằng bẹn.',
                              'The great saphenous vein begins at the medial end of the dorsal venous arch of the foot and drains into the femoral vein just below the inguinal ligament.', [Y, TV]),
+    'vein.superficial_circumflex_iliac': ('Tĩnh mạch mũ chậu nông đổ vào tĩnh mạch hiển lớn.',
+                                          'The superficial circumflex iliac vein drains into the great saphenous vein.', [V, Y, 'wp-superficial-circumflex-iliac-vein']),
     'vein.external_pudendal': ('Tĩnh mạch thẹn ngoài nông đổ vào tĩnh mạch hiển lớn.',
                                'The external pudendal veins drain into the great saphenous vein.', [Y, 'els-external-pudendal-veins']),
     'vein.superficial_epigastric': ('Tĩnh mạch thượng vị nông đổ vào tĩnh mạch hiển lớn, gần chỗ tĩnh mạch này đổ vào tĩnh mạch đùi.',
@@ -387,6 +427,8 @@ FUNCTION = {
                        'The femoral artery is the main artery of the lower limb; it runs through the femoral triangle and the adductor canal and becomes the popliteal artery after passing through the adductor hiatus.', [Y, TA]),
     'artery.superficial_epigastric': ('Động mạch thượng vị nông đi lên trước dây chằng bẹn, hướng về rốn trong mô dưới da thành bụng.',
                                       'The superficial epigastric artery ascends in front of the inguinal ligament towards the umbilicus in the subcutaneous tissue of the abdominal wall.', [Y, 'wp-superficial-epigastric-artery']),
+    'artery.superficial_circumflex_iliac': ('Động mạch mũ chậu nông chạy ra ngoài và lên trên về phía gai chậu trước trên, tiếp nối với động mạch mũ chậu sâu, động mạch mông trên và động mạch mũ đùi ngoài.',
+                                            'The superficial circumflex iliac artery runs laterally and upwards towards the anterior superior iliac spine and joins the deep circumflex iliac, superior gluteal and lateral circumflex femoral arteries.', [Y, 'wp-superficial-circumflex-iliac-artery']),
     'artery.superficial_external_pudendal': ('Động mạch thẹn ngoài nông đi vào trong, cấp máu cho da phần dưới thành bụng và da bìu hoặc môi lớn.',
                                              'The superficial external pudendal artery runs medially to supply the skin of the lower abdomen and of the scrotum or labium majus.', [Y, 'wp-superficial-external-pudendal-artery']),
     'artery.deep_external_pudendal': ('Động mạch thẹn ngoài sâu đi vào trong, cấp máu cho da bìu hoặc môi lớn.',
@@ -419,10 +461,20 @@ FUNCTION = {
                                      'The genicular anastomosis is a network of joined arteries around the knee that supplies the knee joint.', [TA, 'wp-patellar-network']),
     'artery.anterior_tibial': ('Động mạch chày trước đi qua lỗ ở phần trên màng gian cốt ra khu cẳng chân trước, cấp máu cho khu này; tới cổ chân nó liên tiếp với động mạch mu chân.',
                                'The anterior tibial artery passes through an opening in the upper part of the interosseous membrane into the anterior compartment of the leg, which it supplies; at the ankle it continues as the dorsalis pedis artery.', [Y, 'wp-anterior-tibial-artery']),
+    'artery.anterior_tibial_recurrent': ('Động mạch quặt ngược chày trước đi lên, tiếp nối với các động mạch gối dưới của động mạch khoeo và tham gia mạng mạch khớp gối.',
+                                         'The anterior tibial recurrent artery ascends, joins the inferior genicular arteries of the popliteal artery and takes part in the genicular anastomosis.', [Y, 'wp-anterior-tibial-recurrent-artery']),
+    'artery.posterior_tibial_recurrent': ('Động mạch quặt ngược chày sau đi lên và tiếp nối với động mạch gối dưới ngoài của động mạch khoeo.',
+                                          'The posterior tibial recurrent artery ascends and joins the inferior lateral genicular artery of the popliteal artery.', [Y, 'wp-posterior-tibial-recurrent-artery']),
+    'artery.anterior_lateral_malleolar': ('Động mạch mắt cá trước ngoài đi ra ngoài ở dưới gân cơ duỗi các ngón chân dài và gân cơ mác ba, tới mặt ngoài cổ chân và tiếp nối với nhánh xuyên của động mạch mác.',
+                                          'The anterior lateral malleolar artery runs laterally beneath the tendons of extensor digitorum longus and fibularis tertius to the lateral side of the ankle and joins the perforating branch of the fibular artery.', [Y, 'wp-anterior-lateral-malleolar-artery', 'els-anterior-lateral-malleolar-artery']),
+    'artery.anterior_medial_malleolar': ('Động mạch mắt cá trước trong đi vào trong tới mặt trong cổ chân, tiếp nối với các nhánh của động mạch chày sau và của động mạch gan chân trong.',
+                                         'The anterior medial malleolar artery runs medially to the medial side of the ankle and joins branches of the posterior tibial and medial plantar arteries.', [Y, 'wp-anterior-medial-malleolar-artery']),
     'artery.dorsalis_pedis': ('Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu; nó cấp máu cho mu chân.',
                               'The dorsalis pedis artery runs on the dorsum of the foot to the proximal end of the first intermetatarsal space, where it divides into the first dorsal metatarsal artery and the deep plantar artery; it supplies the dorsum of the foot.', [Y, 'wp-dorsalis-pedis-artery']),
     'artery.lateral_tarsal': ('Động mạch cổ chân ngoài cấp máu cho các xương và khớp cổ chân phía ngoài, và nối với động mạch cung.',
                               'The lateral tarsal artery supplies the lateral tarsal bones and joints and joins the arcuate artery.', [UA, 'wp-lateral-tarsal-artery']),
+    'artery.medial_tarsal': ('Động mạch cổ chân trong gồm hai hoặc ba nhánh nhỏ đi vào trong tới bờ trong bàn chân và tham gia mạng mạch mắt cá trong.',
+                             'The medial tarsal arteries are two or three small branches that run medially to the medial border of the foot and join the medial malleolar network.', ['wp-medial-tarsal-arteries', 'els-medial-tarsal-arteries', Y]),
     'artery.arcuate': ('Động mạch cung đi ra ngoài trên nền các xương đốt bàn chân, dưới gân các cơ duỗi ngón chân, và tách ra các động mạch mu đốt bàn chân thứ hai đến thứ tư.',
                        'The arcuate artery runs laterally over the bases of the metatarsals, beneath the extensor tendons, and gives off the second to fourth dorsal metatarsal arteries.', [Y, 'wp-arcuate-artery-of-the-foot']),
     'artery.dorsal_metatarsal': ('Mỗi động mạch mu đốt bàn chân chia ra ở khoảng kẽ ngón chân thành hai động mạch mu ngón chân cho hai bờ ngón chân liền kề.',
@@ -497,6 +549,8 @@ FUNCTION = {
                                  'Through the intercapitular veins, blood from the plantar digital veins reaches the dorsal digital veins.', ['els-intercapitular-veins-foot', 'wp-dorsal-digital-veins-of-the-foot']),
     'vein.great_saphenous': ('Tĩnh mạch hiển lớn là tĩnh mạch dài nhất cơ thể; nó đi lên trước mắt cá trong rồi dọc mặt trong cẳng chân, gối và đùi, dẫn máu từ lớp nông của chi dưới.',
                              'The great saphenous vein is the longest vein of the body; it ascends in front of the medial malleolus and along the medial side of the leg, knee and thigh, draining the superficial tissues of the lower limb.', [Y, 'wp-great-saphenous-vein']),
+    'vein.superficial_circumflex_iliac': ('Tĩnh mạch mũ chậu nông dẫn máu từ phần dưới thành bụng.',
+                                          'The superficial circumflex iliac vein drains the lower abdominal wall.', ['els-superficial-circumflex-iliac-vein', 'kh-veins-lower-limb']),
     'vein.external_pudendal': ('Tĩnh mạch thẹn ngoài nông dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.',
                                'The external pudendal veins drain the skin of the external genitalia and of the lower anterior abdominal wall.', ['els-external-pudendal-veins', 'sp-anterolateral-abdominal-wall-veins']),
     'vein.superficial_epigastric': ('Tĩnh mạch thượng vị nông dẫn máu từ da phần dưới thành bụng trước, tới ngang rốn.',
@@ -507,11 +561,7 @@ FUNCTION = {
 
 # muscle -> artery (relation supplied_by): from the muscles' own cross-checked blood-supply facts
 # (content/lower_limb_muscles/facts.json f.m.<muscle>.b; the builder takes that fact's sources)
-# Vessels whose names and facts are ready but whose curve is not in the model yet: Z-Anatomy has no such curve and
-# tools/vessels/built.py has not drawn it. The content builder leaves them out everywhere until they are a part.
-#   artery.middle_genicular: Z-Anatomy's object of that name is two large branches from the popliteal artery to the
-#   heads of gastrocnemius (and plantaris) = the sural arteries; none of its lines enters the intercondylar fossa.
-LATER = {'artery.middle_genicular'}
+LATER = set()      # vessels whose data is ready but whose curve is not in the model yet (none now)
 
 SUPPLY = [
     ('gluteus_maximus', 'superior_gluteal'), ('gluteus_maximus', 'inferior_gluteal'), ('gluteus_medius', 'superior_gluteal'),
@@ -564,6 +614,14 @@ SOURCES = [
      'url': 'https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/medial-circumflex-femoral-veins-right/17427'},
     {'id': 'els-plantar-digital-veins', 'title': 'Plantar digital veins (Elsevier Complete Anatomy)', 'publisher': 'Elsevier',
      'url': 'https://elsevier.com/resources/anatomy/cardiovascular-system/veins/plantar-digital-veins-right/18730'},
+    {'id': 'els-anterior-lateral-malleolar-artery', 'title': 'Anterior lateral malleolar artery (Elsevier Complete Anatomy)', 'publisher': 'Elsevier',
+     'url': 'https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-lateral-malleolar-artery-left/19537'},
+    {'id': 'els-medial-tarsal-arteries', 'title': 'Medial tarsal arteries (Elsevier Complete Anatomy)', 'publisher': 'Elsevier',
+     'url': 'https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/medial-tarsal-arteries-left/23189'},
+    {'id': 'els-superficial-circumflex-iliac-vein', 'title': 'Superficial circumflex iliac vein (Elsevier Complete Anatomy)', 'publisher': 'Elsevier',
+     'url': 'https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/superficial-circumflex-iliac-vein/20241'},
+    {'id': 'els-perforating-femoral-arteries', 'title': 'Perforating femoral arteries (Elsevier Complete Anatomy)', 'publisher': 'Elsevier',
+     'url': 'https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/perforating-femoral-arteries/17942'},
     {'id': 'kh-veins-lower-limb', 'title': 'Veins of the lower limb (Kenhub)', 'publisher': 'Kenhub',
      'url': 'https://www.kenhub.com/en/library/anatomy/veins-of-the-lower-limb'},
     {'id': 'sp-anterolateral-abdominal-wall-veins', 'title': 'Anatomy, Anterolateral Abdominal Wall Veins (StatPearls)', 'publisher': 'NCBI Bookshelf',
@@ -594,6 +652,13 @@ WP = {
     'wp-superior-gluteal-veins': 'Superior gluteal veins', 'wp-inferior-gluteal-veins': 'Inferior gluteal veins',
     'wp-dorsal-digital-veins-of-the-foot': 'Dorsal digital veins of the foot', 'wp-great-saphenous-vein': 'Great saphenous vein',
     'wp-small-saphenous-vein': 'Small saphenous vein',
+    'wp-superficial-circumflex-iliac-artery': 'Superficial circumflex iliac artery',
+    'wp-superficial-circumflex-iliac-vein': 'Superficial circumflex iliac vein',
+    'wp-anterior-tibial-recurrent-artery': 'Anterior tibial recurrent artery',
+    'wp-posterior-tibial-recurrent-artery': 'Posterior tibial recurrent artery',
+    'wp-anterior-medial-malleolar-artery': 'Anterior medial malleolar artery',
+    'wp-anterior-lateral-malleolar-artery': 'Anterior lateral malleolar artery',
+    'wp-medial-tarsal-arteries': 'Medial tarsal arteries', 'wp-circumflex-fibular-artery': 'Circumflex fibular artery',
 }
 SOURCES += [{'id': k, 'title': v + ' (Wikipedia)', 'publisher': 'wikipedia', 'url': 'https://en.wikipedia.org/wiki/' + v.replace(' ', '_')}
             for k, v in WP.items()]

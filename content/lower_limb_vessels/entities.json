@@ -22,6 +22,15 @@
    "vi_status": "checked"
   },
   {
+   "id": "artery.superficial_circumflex_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ chậu nông",
+    "en": "superficial circumflex iliac artery"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "artery.superficial_external_pudendal",
    "layer": "vessel",
    "names": {
@@ -106,6 +115,15 @@
    "vi_status": "checked"
   },
   {
+   "id": "artery.middle_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối giữa",
+    "en": "middle genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "artery.superior_medial_genicular",
    "layer": "vessel",
    "names": {
@@ -160,6 +178,42 @@
    "vi_status": "checked"
   },
   {
+   "id": "artery.anterior_tibial_recurrent",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược chày trước",
+    "en": "anterior tibial recurrent artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.posterior_tibial_recurrent",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược chày sau",
+    "en": "posterior tibial recurrent artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_lateral_malleolar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mắt cá trước ngoài",
+    "en": "anterior lateral malleolar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_medial_malleolar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mắt cá trước trong",
+    "en": "anterior medial malleolar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "artery.dorsalis_pedis",
    "layer": "vessel",
    "names": {
@@ -174,6 +228,15 @@
    "names": {
     "vi": "động mạch cổ chân ngoài",
     "en": "lateral tarsal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.medial_tarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cổ chân trong",
+    "en": "medial tarsal arteries"
    },
    "vi_status": "checked"
   },
@@ -516,6 +579,15 @@
     "vi_alt": [
      "tĩnh mạch hiển dài"
     ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.superficial_circumflex_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ chậu nông",
+    "en": "superficial circumflex iliac vein"
    },
    "vi_status": "checked"
   },

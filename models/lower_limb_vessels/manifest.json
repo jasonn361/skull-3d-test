@@ -13,68 +13,68 @@
  },
  "bbox": {
   "min": [
-   -0.146397,
+   -0.146665,
    0.003446,
-   -0.104103
+   -0.104141
   ],
   "max": [
    0.00055,
    1.067752,
-   0.136313
+   0.136314
   ]
  },
  "levels": {
   "low": {
    "file": "models/lower_limb_vessels/vessels_low.glb",
    "triangles": 21936,
-   "vertices": 11318,
-   "bytes": 889220,
+   "vertices": 11338,
+   "bytes": 901140,
    "bbox": {
     "min": [
-     -0.146268,
+     -0.146694,
      0.003313,
-     -0.104083
+     -0.104112
     ],
     "max": [
      0.000532,
      1.067748,
-     0.13631
+     0.136096
     ]
    }
   },
   "medium": {
    "file": "models/lower_limb_vessels/vessels_medium.glb",
-   "triangles": 59954,
-   "vertices": 30327,
-   "bytes": 2258324,
+   "triangles": 59938,
+   "vertices": 30339,
+   "bytes": 2269736,
    "bbox": {
     "min": [
-     -0.14642,
+     -0.146665,
      0.003469,
-     -0.104103
+     -0.104141
     ],
     "max": [
      0.00055,
-     1.067752,
-     0.136281
+     1.067747,
+     0.136271
     ]
    }
   },
   "full": {
    "file": "models/lower_limb_vessels/vessels_full.glb",
-   "triangles": 103296,
-   "vertices": 51998,
-   "bytes": 3818896,
+   "triangles": 106272,
+   "vertices": 53506,
+   "bytes": 3938068,
    "bbox": {
     "min": [
-     -0.146397,
+     -0.146665,
      0.003446,
-     -0.104103
+     -0.104141
     ],
     "max": [
      0.00055,
      1.067752,
-     0.136313
+     0.136314
     ]
    }
   }
@@ -102,7 +102,7 @@
    "material": "vessel",
    "source_object": "Femoral artery.r",
    "triangles": {
-    "low": 1082,
+    "low": 1036,
     "medium": 2784,
     "full": 2784
    },
@@ -136,8 +136,8 @@
    "material": "vessel",
    "source_object": "Superficial epigastric artery.r",
    "triangles": {
-    "low": 336,
-    "medium": 950,
+    "low": 322,
+    "medium": 906,
     "full": 1944
    },
    "bbox": {
@@ -159,19 +159,53 @@
    ]
   },
   {
+   "id": "artery.superficial_circumflex_iliac_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Superficial circumflex iliac artery",
+   "vi": "Động mạch mũ chậu nông",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:superficial_circumflex_iliac_artery",
+   "triangles": {
+    "low": 128,
+    "medium": 362,
+    "full": 832
+   },
+   "bbox": {
+    "min": [
+     -0.11422,
+     0.843856,
+     0.040398
+    ],
+    "max": [
+     -0.056334,
+     0.929824,
+     0.057682
+    ]
+   },
+   "center": [
+    -0.085277,
+    0.88684,
+    0.04904
+   ]
+  },
+  {
    "id": "artery.superficial_external_pudendal_r",
    "class": "artery",
    "layer": "vessel",
    "side": "R",
    "en": "Superficial external pudendal artery",
    "vi": "Động mạch thẹn ngoài nông",
-   "color": "#D65A4E",
+   "color": "#A83228",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Superficial external pudendal artery.r",
    "triangles": {
-    "low": 190,
-    "medium": 536,
+    "low": 182,
+    "medium": 512,
     "full": 1072
    },
    "bbox": {
@@ -199,12 +233,12 @@
    "side": "R",
    "en": "Deep external pudendal artery",
    "vi": "Động mạch thẹn ngoài sâu",
-   "color": "#A83228",
+   "color": "#DD6E60",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Deep external pudendal artery.r",
    "triangles": {
-    "low": 88,
+    "low": 84,
     "medium": 240,
     "full": 240
    },
@@ -233,31 +267,31 @@
    "side": "R",
    "en": "Deep artery of thigh",
    "vi": "Động mạch đùi sâu",
-   "color": "#DD6E60",
+   "color": "#BE4035",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Deep femoral artery.r",
    "triangles": {
-    "low": 616,
-    "medium": 1736,
-    "full": 2528
+    "low": 590,
+    "medium": 1658,
+    "full": 1984
    },
    "bbox": {
     "min": [
-     -0.094707,
-     0.59095,
-     -0.030058
+     -0.094704,
+     0.590949,
+     -0.030059
     ],
     "max": [
-     -0.052207,
-     0.850851,
-     0.048322
+     -0.052205,
+     0.850832,
+     0.048334
     ]
    },
    "center": [
-    -0.073457,
-    0.7209,
-    0.009132
+    -0.073455,
+    0.720891,
+    0.009138
    ]
   },
   {
@@ -267,20 +301,20 @@
    "side": "R",
    "en": "Lateral circumflex femoral artery",
    "vi": "Động mạch mũ đùi ngoài",
-   "color": "#BE4035",
+   "color": "#C8463C",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Lateral circumflex femoral artery.r, Descending branch of lateral circumflex femoral artery",
    "triangles": {
-    "low": 574,
-    "medium": 1620,
-    "full": 3264
+    "low": 552,
+    "medium": 1550,
+    "full": 3232
    },
    "bbox": {
     "min": [
-     -0.142764,
+     -0.143425,
      0.500971,
-     -0.036322
+     -0.036818
     ],
     "max": [
      -0.071544,
@@ -289,9 +323,9 @@
     ]
    },
    "center": [
-    -0.107154,
+    -0.107484,
     0.681478,
-    -0.003869
+    -0.004117
    ]
   },
   {
@@ -301,13 +335,13 @@
    "side": "R",
    "en": "Medial circumflex femoral artery",
    "vi": "Động mạch mũ đùi trong",
-   "color": "#C8463C",
+   "color": "#B5382F",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Medial circumflex femoral artery.r",
    "triangles": {
-    "low": 170,
-    "medium": 480,
+    "low": 162,
+    "medium": 458,
     "full": 960
    },
    "bbox": {
@@ -335,31 +369,31 @@
    "side": "R",
    "en": "Perforating arteries",
    "vi": "Các động mạch xuyên",
-   "color": "#B5382F",
+   "color": "#D65A4E",
    "natural": "#C8463C",
    "material": "vessel",
-   "source_object": "Perforating femoral arteries.r",
+   "source_object": "built:perforating_arteries",
    "triangles": {
-    "low": 302,
-    "medium": 856,
-    "full": 1032
+    "low": 330,
+    "medium": 926,
+    "full": 1296
    },
    "bbox": {
     "min": [
-     -0.127142,
-     0.612509,
-     -0.006823
+     -0.122471,
+     0.612492,
+     -0.034084
     ],
     "max": [
-     -0.075562,
-     0.794653,
-     0.014888
+     -0.076748,
+     0.794699,
+     0.013794
     ]
    },
    "center": [
-    -0.101352,
-    0.703581,
-    0.004032
+    -0.09961,
+    0.703595,
+    -0.010145
    ]
   },
   {
@@ -369,13 +403,13 @@
    "side": "R",
    "en": "Descending genicular artery",
    "vi": "Động mạch gối xuống",
-   "color": "#D65A4E",
+   "color": "#A83228",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Superior medial genicular artery.r",
    "triangles": {
-    "low": 448,
-    "medium": 1266,
+    "low": 430,
+    "medium": 1208,
     "full": 1872
    },
    "bbox": {
@@ -403,12 +437,12 @@
    "side": "R",
    "en": "Popliteal artery",
    "vi": "Động mạch khoeo",
-   "color": "#A83228",
+   "color": "#DD6E60",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Popliteal artery.r",
    "triangles": {
-    "low": 610,
+    "low": 584,
     "medium": 1504,
     "full": 1504
    },
@@ -437,19 +471,19 @@
    "side": "R",
    "en": "Sural arteries",
    "vi": "Động mạch bụng chân",
-   "color": "#C8463C",
+   "color": "#B5382F",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Middle genicular artery.r",
    "triangles": {
-    "low": 192,
-    "medium": 542,
-    "full": 992
+    "low": 184,
+    "medium": 516,
+    "full": 968
    },
    "bbox": {
     "min": [
      -0.102889,
-     0.463258,
+     0.463261,
      -0.061493
     ],
     "max": [
@@ -460,8 +494,42 @@
    },
    "center": [
     -0.07629,
-    0.476026,
+    0.476027,
     -0.052713
+   ]
+  },
+  {
+   "id": "artery.middle_genicular_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Middle genicular artery",
+   "vi": "Động mạch gối giữa",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:middle_genicular_artery",
+   "triangles": {
+    "low": 70,
+    "medium": 196,
+    "full": 224
+   },
+   "bbox": {
+    "min": [
+     -0.076465,
+     0.438291,
+     -0.057563
+    ],
+    "max": [
+     -0.071426,
+     0.461152,
+     -0.040891
+    ]
+   },
+   "center": [
+    -0.073946,
+    0.449721,
+    -0.049227
    ]
   },
   {
@@ -471,31 +539,31 @@
    "side": "R",
    "en": "Superior medial genicular artery",
    "vi": "Động mạch gối trên trong",
-   "color": "#DD6E60",
+   "color": "#BE4035",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Superior medial genicular artery.r",
    "triangles": {
-    "low": 184,
-    "medium": 524,
-    "full": 672
+    "low": 178,
+    "medium": 502,
+    "full": 888
    },
    "bbox": {
     "min": [
-     -0.077701,
-     0.449055,
-     -0.037941
+     -0.077706,
+     0.449058,
+     -0.037939
     ],
     "max": [
-     -0.043526,
-     0.507445,
-     0.011638
+     -0.042183,
+     0.507497,
+     0.011643
     ]
    },
    "center": [
-    -0.060614,
-    0.47825,
-    -0.013151
+    -0.059944,
+    0.478277,
+    -0.013148
    ]
   },
   {
@@ -505,31 +573,31 @@
    "side": "R",
    "en": "Superior lateral genicular artery",
    "vi": "Động mạch gối trên ngoài",
-   "color": "#BE4035",
+   "color": "#C8463C",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Superior lateral genicular artery.r",
    "triangles": {
-    "low": 248,
+    "low": 236,
     "medium": 528,
     "full": 528
    },
    "bbox": {
     "min": [
-     -0.119577,
-     0.478757,
-     -0.035371
+     -0.119556,
+     0.478756,
+     -0.035485
     ],
     "max": [
-     -0.072365,
-     0.528347,
+     -0.072387,
+     0.5283,
      0.004451
     ]
    },
    "center": [
-    -0.095971,
-    0.503552,
-    -0.01546
+    -0.095972,
+    0.503528,
+    -0.015517
    ]
   },
   {
@@ -539,31 +607,31 @@
    "side": "R",
    "en": "Inferior medial genicular artery",
    "vi": "Động mạch gối dưới trong",
-   "color": "#B5382F",
+   "color": "#A83228",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Inferior medial genicular artery.r",
    "triangles": {
-    "low": 264,
+    "low": 252,
     "medium": 648,
     "full": 648
    },
    "bbox": {
     "min": [
-     -0.074582,
-     0.413453,
-     -0.066136
+     -0.074528,
+     0.413471,
+     -0.066102
     ],
     "max": [
-     -0.036192,
-     0.440486,
-     0.008909
+     -0.034818,
+     0.440549,
+     0.008908
     ]
    },
    "center": [
-    -0.055387,
-    0.426969,
-    -0.028613
+    -0.054673,
+    0.42701,
+    -0.028597
    ]
   },
   {
@@ -573,31 +641,31 @@
    "side": "R",
    "en": "Inferior lateral genicular artery",
    "vi": "Động mạch gối dưới ngoài",
-   "color": "#D65A4E",
+   "color": "#DD6E60",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Inferior lateral genicular artery.r",
    "triangles": {
-    "low": 228,
-    "medium": 644,
-    "full": 744
+    "low": 220,
+    "medium": 618,
+    "full": 816
    },
    "bbox": {
     "min": [
-     -0.118165,
-     0.429366,
-     -0.067301
+     -0.118164,
+     0.429268,
+     -0.067139
     ],
     "max": [
-     -0.075023,
-     0.455783,
+     -0.074941,
+     0.455881,
      0.003935
     ]
    },
    "center": [
-    -0.096594,
+    -0.096552,
     0.442575,
-    -0.031683
+    -0.031602
    ]
   },
   {
@@ -607,31 +675,31 @@
    "side": "R",
    "en": "Genicular anastomosis",
    "vi": "Mạng mạch khớp gối",
-   "color": "#A83228",
+   "color": "#BE4035",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Patellar anastomosis.r",
    "triangles": {
-    "low": 388,
-    "medium": 1100,
-    "full": 2192
+    "low": 320,
+    "medium": 902,
+    "full": 1616
    },
    "bbox": {
     "min": [
      -0.116859,
-     0.373711,
-     -0.037914
+     0.414175,
+     -0.005973
     ],
     "max": [
-     -0.055533,
+     -0.055531,
      0.501516,
      0.025709
     ]
    },
    "center": [
-    -0.086196,
-    0.437614,
-    -0.006103
+    -0.086195,
+    0.457845,
+    0.009868
    ]
   },
   {
@@ -641,31 +709,167 @@
    "side": "R",
    "en": "Anterior tibial artery",
    "vi": "Động mạch chày trước",
-   "color": "#DD6E60",
+   "color": "#C8463C",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Anterior tibial artery.r",
    "triangles": {
-    "low": 520,
-    "medium": 1468,
-    "full": 1800
+    "low": 498,
+    "medium": 1400,
+    "full": 1632
    },
    "bbox": {
     "min": [
-     -0.108155,
-     0.084408,
-     -0.054668
+     -0.108122,
+     0.084415,
+     -0.054655
     ],
     "max": [
-     -0.070088,
-     0.388018,
-     -0.008132
+     -0.070084,
+     0.388015,
+     -0.008128
     ]
    },
    "center": [
-    -0.089121,
-    0.236213,
-    -0.0314
+    -0.089103,
+    0.236215,
+    -0.031392
+   ]
+  },
+  {
+   "id": "artery.anterior_tibial_recurrent_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Anterior tibial recurrent artery",
+   "vi": "Động mạch quặt ngược chày trước",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Patellar anastomosis.r",
+   "triangles": {
+    "low": 150,
+    "medium": 424,
+    "full": 448
+   },
+   "bbox": {
+    "min": [
+     -0.113974,
+     0.373769,
+     -0.037914
+    ],
+    "max": [
+     -0.097482,
+     0.421904,
+     0.012325
+    ]
+   },
+   "center": [
+    -0.105728,
+    0.397837,
+    -0.012794
+   ]
+  },
+  {
+   "id": "artery.posterior_tibial_recurrent_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Posterior tibial recurrent artery",
+   "vi": "Động mạch quặt ngược chày sau",
+   "color": "#D65A4E",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:posterior_tibial_recurrent_artery",
+   "triangles": {
+    "low": 76,
+    "medium": 214,
+    "full": 416
+   },
+   "bbox": {
+    "min": [
+     -0.098688,
+     0.382435,
+     -0.052401
+    ],
+    "max": [
+     -0.091955,
+     0.416634,
+     -0.037111
+    ]
+   },
+   "center": [
+    -0.095322,
+    0.399535,
+    -0.044756
+   ]
+  },
+  {
+   "id": "artery.anterior_lateral_malleolar_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Anterior lateral malleolar artery",
+   "vi": "Động mạch mắt cá trước ngoài",
+   "color": "#A83228",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:anterior_lateral_malleolar_artery",
+   "triangles": {
+    "low": 76,
+    "medium": 216,
+    "full": 416
+   },
+   "bbox": {
+    "min": [
+     -0.10554,
+     0.080947,
+     -0.037085
+    ],
+    "max": [
+     -0.080876,
+     0.115076,
+     -0.018536
+    ]
+   },
+   "center": [
+    -0.093208,
+    0.098012,
+    -0.027811
+   ]
+  },
+  {
+   "id": "artery.anterior_medial_malleolar_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Anterior medial malleolar artery",
+   "vi": "Động mạch mắt cá trước trong",
+   "color": "#DD6E60",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:anterior_medial_malleolar_artery",
+   "triangles": {
+    "low": 86,
+    "medium": 240,
+    "full": 496
+   },
+   "bbox": {
+    "min": [
+     -0.091479,
+     0.095174,
+     -0.027819
+    ],
+    "max": [
+     -0.050409,
+     0.135374,
+     -0.017749
+    ]
+   },
+   "center": [
+    -0.070944,
+    0.115274,
+    -0.022784
    ]
   },
   {
@@ -680,26 +884,26 @@
    "material": "vessel",
    "source_object": "Dorsalis pedis artery.r",
    "triangles": {
-    "low": 204,
-    "medium": 384,
-    "full": 384
+    "low": 198,
+    "medium": 408,
+    "full": 408
    },
    "bbox": {
     "min": [
      -0.083886,
-     0.051594,
-     -0.016129
+     0.051595,
+     -0.01617
     ],
     "max": [
-     -0.07013,
-     0.085713,
-     0.049504
+     -0.070109,
+     0.085621,
+     0.049505
     ]
    },
    "center": [
-    -0.077008,
-    0.068654,
-    0.016688
+    -0.076997,
+    0.068608,
+    0.016667
    ]
   },
   {
@@ -714,26 +918,60 @@
    "material": "vessel",
    "source_object": "Lateral tarsal artery.r",
    "triangles": {
-    "low": 180,
-    "medium": 432,
-    "full": 432
+    "low": 172,
+    "medium": 384,
+    "full": 384
    },
    "bbox": {
     "min": [
-     -0.10931,
-     0.036816,
-     -0.022488
+     -0.109405,
+     0.036938,
+     -0.022463
     ],
     "max": [
-     -0.07061,
-     0.086049,
-     -0.013329
+     -0.070609,
+     0.086047,
+     -0.013315
     ]
    },
    "center": [
-    -0.08996,
-    0.061432,
-    -0.017909
+    -0.090007,
+    0.061493,
+    -0.017889
+   ]
+  },
+  {
+   "id": "artery.medial_tarsal_r",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Medial tarsal arteries",
+   "vi": "Động mạch cổ chân trong",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "built:medial_tarsal_arteries",
+   "triangles": {
+    "low": 84,
+    "medium": 240,
+    "full": 560
+   },
+   "bbox": {
+    "min": [
+     -0.081295,
+     0.04816,
+     -0.001758
+    ],
+    "max": [
+     -0.052892,
+     0.076623,
+     0.026327
+    ]
+   },
+   "center": [
+    -0.067094,
+    0.062392,
+    0.012285
    ]
   },
   {
@@ -743,31 +981,31 @@
    "side": "R",
    "en": "Arcuate artery",
    "vi": "Động mạch cung",
-   "color": "#B5382F",
+   "color": "#D65A4E",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Arcuate artery.r",
    "triangles": {
-    "low": 154,
-    "medium": 384,
-    "full": 384
+    "low": 148,
+    "medium": 408,
+    "full": 408
    },
    "bbox": {
     "min": [
-     -0.110184,
+     -0.11035,
      0.036922,
-     -0.014726
+     -0.014735
     ],
     "max": [
-     -0.07979,
-     0.06705,
-     0.021946
+     -0.079959,
+     0.06897,
+     0.022695
     ]
    },
    "center": [
-    -0.094987,
-    0.051986,
-    0.00361
+    -0.095154,
+    0.052946,
+    0.00398
    ]
   },
   {
@@ -777,31 +1015,31 @@
    "side": "R",
    "en": "Dorsal metatarsal arteries",
    "vi": "Các động mạch mu đốt bàn chân",
-   "color": "#D65A4E",
+   "color": "#A83228",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Dorsal metatarsal arteries.r",
    "triangles": {
-    "low": 326,
-    "medium": 920,
-    "full": 1776
+    "low": 314,
+    "medium": 882,
+    "full": 2040
    },
    "bbox": {
     "min": [
-     -0.121292,
+     -0.121281,
      0.019026,
-     -0.005529
+     -0.005648
     ],
     "max": [
      -0.080815,
-     0.062353,
+     0.062947,
      0.082877
     ]
    },
    "center": [
-    -0.101054,
-    0.04069,
-    0.038674
+    -0.101048,
+    0.040986,
+    0.038615
    ]
   },
   {
@@ -811,31 +1049,31 @@
    "side": "R",
    "en": "Dorsal digital arteries of foot",
    "vi": "Các động mạch mu ngón chân",
-   "color": "#A83228",
+   "color": "#DD6E60",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Dorsal digital arteries of foot.r",
    "triangles": {
-    "low": 326,
-    "medium": 918,
-    "full": 3664
+    "low": 312,
+    "medium": 878,
+    "full": 3616
    },
    "bbox": {
     "min": [
-     -0.146389,
-     0.011645,
-     -0.01467
+     -0.146391,
+     0.011643,
+     -0.01468
     ],
     "max": [
      -0.08335,
-     0.038267,
-     0.131607
+     0.038261,
+     0.131591
     ]
    },
    "center": [
-    -0.11487,
-    0.024956,
-    0.058469
+    -0.114871,
+    0.024952,
+    0.058456
    ]
   },
   {
@@ -845,31 +1083,31 @@
    "side": "R",
    "en": "Deep plantar artery",
    "vi": "Nhánh gan chân sâu",
-   "color": "#DD6E60",
+   "color": "#BE4035",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Deep plantar artery.r",
    "triangles": {
-    "low": 86,
-    "medium": 160,
-    "full": 160
+    "low": 84,
+    "medium": 176,
+    "full": 176
    },
    "bbox": {
     "min": [
-     -0.088325,
-     0.039668,
-     0.016063
+     -0.088238,
+     0.039539,
+     0.016129
     ],
     "max": [
-     -0.079374,
-     0.057633,
-     0.037475
+     -0.079413,
+     0.057689,
+     0.037509
     ]
    },
    "center": [
-    -0.083849,
-    0.04865,
-    0.026769
+    -0.083825,
+    0.048614,
+    0.026819
    ]
   },
   {
@@ -879,30 +1117,30 @@
    "side": "R",
    "en": "Posterior tibial artery",
    "vi": "Động mạch chày sau",
-   "color": "#BE4035",
+   "color": "#C8463C",
    "natural": "#C8463C",
    "material": "vessel",
-   "source_object": "Popliteal artery.r, Posterior tibial artery.r, Calcaneal branches of posterior tibial artery.r",
+   "source_object": "Popliteal artery.r, Posterior tibial artery.r, built:circumflex_fibular_branch, Calcaneal branches of posterior tibial artery.r",
    "triangles": {
-    "low": 706,
-    "medium": 1992,
-    "full": 3128
+    "low": 688,
+    "medium": 1930,
+    "full": 3320
    },
    "bbox": {
     "min": [
-     -0.09649,
-     0.038572,
-     -0.075587
+     -0.120086,
+     0.038562,
+     -0.075588
     ],
     "max": [
-     -0.052748,
+     -0.052713,
      0.387325,
-     -0.030321
+     -0.03032
     ]
    },
    "center": [
-    -0.074619,
-    0.212948,
+    -0.086399,
+    0.212943,
     -0.052954
    ]
   },
@@ -913,31 +1151,31 @@
    "side": "R",
    "en": "Fibular artery",
    "vi": "Động mạch mác",
-   "color": "#C8463C",
+   "color": "#B5382F",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Fibular artery.r, Calcaneal branches of fibular artery.r",
    "triangles": {
-    "low": 598,
-    "medium": 1686,
-    "full": 4048
+    "low": 572,
+    "medium": 1608,
+    "full": 3584
    },
    "bbox": {
     "min": [
-     -0.113062,
+     -0.113084,
      0.0441,
      -0.076884
     ],
     "max": [
      -0.077001,
-     0.375493,
+     0.375439,
      -0.047645
     ]
    },
    "center": [
-    -0.095031,
-    0.209797,
-    -0.062264
+    -0.095042,
+    0.209769,
+    -0.062265
    ]
   },
   {
@@ -947,31 +1185,31 @@
    "side": "R",
    "en": "Medial plantar artery",
    "vi": "Động mạch gan chân trong",
-   "color": "#B5382F",
+   "color": "#D65A4E",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Medial plantar artery.r, Superficial branch of medial plantar artery.r",
    "triangles": {
-    "low": 188,
-    "medium": 534,
-    "full": 720
+    "low": 182,
+    "medium": 510,
+    "full": 768
    },
    "bbox": {
     "min": [
      -0.06796,
-     0.020091,
+     0.020047,
      -0.031054
     ],
     "max": [
-     -0.058747,
+     -0.058729,
      0.043506,
-     0.073418
+     0.073554
     ]
    },
    "center": [
-    -0.063353,
-    0.031799,
-    0.021182
+    -0.063344,
+    0.031776,
+    0.02125
    ]
   },
   {
@@ -981,13 +1219,13 @@
    "side": "R",
    "en": "Lateral plantar artery",
    "vi": "Động mạch gan chân ngoài",
-   "color": "#D65A4E",
+   "color": "#A83228",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Lateral plantar artery.r",
    "triangles": {
-    "low": 110,
-    "medium": 310,
+    "low": 104,
+    "medium": 296,
     "full": 456
    },
    "bbox": {
@@ -1015,13 +1253,13 @@
    "side": "R",
    "en": "Deep plantar arch",
    "vi": "Cung mạch gan chân sâu",
-   "color": "#A83228",
+   "color": "#DD6E60",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Plantar arch.r",
    "triangles": {
-    "low": 140,
-    "medium": 398,
+    "low": 134,
+    "medium": 376,
     "full": 400
    },
    "bbox": {
@@ -1031,15 +1269,15 @@
      -0.011745
     ],
     "max": [
-     -0.059748,
-     0.042873,
-     0.017978
+     -0.05975,
+     0.042235,
+     0.018094
     ]
    },
    "center": [
-    -0.081909,
-    0.03141,
-    0.003116
+    -0.08191,
+    0.031091,
+    0.003175
    ]
   },
   {
@@ -1049,20 +1287,20 @@
    "side": "R",
    "en": "Plantar metatarsal arteries",
    "vi": "Các động mạch gan đốt bàn chân",
-   "color": "#DD6E60",
+   "color": "#BE4035",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Plantar metatarsal arteries.r, Perforating branches of plantar metatarsal arteries.r",
    "triangles": {
-    "low": 314,
-    "medium": 884,
-    "full": 2144
+    "low": 300,
+    "medium": 844,
+    "full": 2224
    },
    "bbox": {
     "min": [
      -0.121027,
-     0.01554,
-     -0.00135
+     0.015543,
+     -0.001329
     ],
     "max": [
      -0.080934,
@@ -1072,8 +1310,8 @@
    },
    "center": [
     -0.100981,
-    0.029469,
-    0.035202
+    0.029471,
+    0.035213
    ]
   },
   {
@@ -1083,13 +1321,13 @@
    "side": "R",
    "en": "Common plantar digital arteries",
    "vi": "Các động mạch gan ngón chân chung",
-   "color": "#BE4035",
+   "color": "#C8463C",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Common plantar digital arteries.r",
    "triangles": {
-    "low": 138,
-    "medium": 388,
+    "low": 132,
+    "medium": 372,
     "full": 560
    },
    "bbox": {
@@ -1100,13 +1338,13 @@
     ],
     "max": [
      -0.083301,
-     0.025848,
+     0.025845,
      0.083034
     ]
    },
    "center": [
     -0.103132,
-    0.018906,
+    0.018904,
     0.062655
    ]
   },
@@ -1117,31 +1355,31 @@
    "side": "R",
    "en": "Proper plantar digital arteries",
    "vi": "Các động mạch gan ngón chân riêng",
-   "color": "#C8463C",
+   "color": "#B5382F",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Proper plantar digital arteries.r",
    "triangles": {
-    "low": 348,
-    "medium": 984,
-    "full": 3888
+    "low": 334,
+    "medium": 942,
+    "full": 4000
    },
    "bbox": {
     "min": [
      -0.143671,
-     0.008147,
-     -0.011698
+     0.008144,
+     -0.011695
     ],
     "max": [
-     -0.083358,
+     -0.083293,
      0.021235,
-     0.131876
+     0.131866
     ]
    },
    "center": [
-    -0.113514,
-    0.014691,
-    0.060089
+    -0.113482,
+    0.014689,
+    0.060085
    ]
   },
   {
@@ -1151,31 +1389,31 @@
    "side": "R",
    "en": "Superior gluteal artery",
    "vi": "Động mạch mông trên",
-   "color": "#B5382F",
+   "color": "#D65A4E",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Superior gluteal artery.r",
    "triangles": {
-    "low": 264,
-    "medium": 744,
-    "full": 1632
+    "low": 252,
+    "medium": 710,
+    "full": 1608
    },
    "bbox": {
     "min": [
      -0.078012,
-     0.910905,
+     0.910903,
      -0.07323
     ],
     "max": [
-     -0.029663,
+     -0.029744,
      0.955027,
-     -0.015368
+     -0.015346
     ]
    },
    "center": [
-    -0.053837,
-    0.932966,
-    -0.044299
+    -0.053878,
+    0.932965,
+    -0.044288
    ]
   },
   {
@@ -1185,14 +1423,14 @@
    "side": "R",
    "en": "Inferior gluteal artery",
    "vi": "Động mạch mông dưới",
-   "color": "#D65A4E",
+   "color": "#A83228",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Inferior gluteal artery.r",
    "triangles": {
-    "low": 292,
-    "medium": 824,
-    "full": 1536
+    "low": 280,
+    "medium": 786,
+    "full": 1440
    },
    "bbox": {
     "min": [
@@ -1201,15 +1439,15 @@
      -0.06566
     ],
     "max": [
-     -0.029773,
-     0.925959,
-     -0.015675
+     -0.02977,
+     0.925993,
+     -0.015694
     ]
    },
    "center": [
-    -0.050261,
-    0.868067,
-    -0.040667
+    -0.05026,
+    0.868084,
+    -0.040677
    ]
   },
   {
@@ -1219,31 +1457,31 @@
    "side": "R",
    "en": "Obturator artery",
    "vi": "Động mạch bịt",
-   "color": "#A83228",
+   "color": "#DD6E60",
    "natural": "#C8463C",
    "material": "vessel",
    "source_object": "Obturator artery.r",
    "triangles": {
-    "low": 152,
-    "medium": 430,
-    "full": 552
+    "low": 146,
+    "medium": 410,
+    "full": 672
    },
    "bbox": {
     "min": [
-     -0.054828,
-     0.852947,
-     -0.038086
+     -0.054437,
+     0.85295,
+     -0.038079
     ],
     "max": [
-     -0.038633,
-     0.896576,
-     0.012868
+     -0.038639,
+     0.896575,
+     0.012873
     ]
    },
    "center": [
-    -0.046731,
-    0.874761,
-    -0.012609
+    -0.046538,
+    0.874762,
+    -0.012603
    ]
   },
   {
@@ -1253,12 +1491,12 @@
    "side": "R",
    "en": "Femoral vein",
    "vi": "Tĩnh mạch đùi",
-   "color": "#6E98D0",
+   "color": "#4370AE",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Femoral vein.r",
    "triangles": {
-    "low": 1088,
+    "low": 1042,
     "medium": 2496,
     "full": 2496
    },
@@ -1287,13 +1525,13 @@
    "side": "R",
    "en": "Deep vein of thigh",
    "vi": "Tĩnh mạch đùi sâu",
-   "color": "#4370AE",
+   "color": "#4A78B8",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Deep femoral vein.r",
    "triangles": {
-    "low": 612,
-    "medium": 1722,
+    "low": 586,
+    "medium": 1644,
     "full": 2240
    },
    "bbox": {
@@ -1321,31 +1559,31 @@
    "side": "R",
    "en": "Lateral circumflex femoral veins",
    "vi": "Các tĩnh mạch mũ đùi ngoài",
-   "color": "#4A78B8",
+   "color": "#3D69A6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Lateral circumflex femoral veins.r",
    "triangles": {
-    "low": 450,
-    "medium": 1272,
-    "full": 1464
+    "low": 432,
+    "medium": 1216,
+    "full": 1432
    },
    "bbox": {
     "min": [
-     -0.14581,
-     0.819573,
-     -0.036997
+     -0.146665,
+     0.819213,
+     -0.037715
     ],
     "max": [
-     -0.04011,
+     -0.040119,
      0.864067,
-     0.049248
+     0.049235
     ]
    },
    "center": [
-    -0.09296,
-    0.84182,
-    0.006125
+    -0.093392,
+    0.84164,
+    0.00576
    ]
   },
   {
@@ -1355,13 +1593,13 @@
    "side": "R",
    "en": "Medial circumflex femoral veins",
    "vi": "Các tĩnh mạch mũ đùi trong",
-   "color": "#3D69A6",
+   "color": "#5C89C6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Medial circumflex femoral veins.r",
    "triangles": {
-    "low": 214,
-    "medium": 606,
+    "low": 206,
+    "medium": 578,
     "full": 984
    },
    "bbox": {
@@ -1389,31 +1627,31 @@
    "side": "R",
    "en": "Perforating veins",
    "vi": "Các tĩnh mạch xuyên",
-   "color": "#5C89C6",
+   "color": "#345C96",
    "natural": "#4A78B8",
    "material": "vessel",
-   "source_object": "Perforating veins.r",
+   "source_object": "built:perforating_veins",
    "triangles": {
-    "low": 252,
-    "medium": 708,
-    "full": 1248
+    "low": 344,
+    "medium": 968,
+    "full": 2424
    },
    "bbox": {
     "min": [
-     -0.125609,
-     0.617064,
-     -0.004654
+     -0.121752,
+     0.615086,
+     -0.032686
     ],
     "max": [
-     -0.076494,
-     0.785762,
-     0.033797
+     -0.076192,
+     0.790245,
+     0.033167
     ]
    },
    "center": [
-    -0.101051,
-    0.701413,
-    0.014572
+    -0.098972,
+    0.702665,
+    0.000241
    ]
   },
   {
@@ -1423,31 +1661,31 @@
    "side": "R",
    "en": "Popliteal vein",
    "vi": "Tĩnh mạch khoeo",
-   "color": "#345C96",
+   "color": "#6E98D0",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Anterior tibial veins.r, Popliteal vein.r",
    "triangles": {
-    "low": 664,
-    "medium": 1760,
-    "full": 1760
+    "low": 636,
+    "medium": 1344,
+    "full": 1344
    },
    "bbox": {
     "min": [
-     -0.101726,
-     0.372967,
-     -0.070243
+     -0.101764,
+     0.372755,
+     -0.070262
     ],
     "max": [
-     -0.065676,
-     0.571612,
-     -0.011258
+     -0.065664,
+     0.571673,
+     -0.011317
     ]
    },
    "center": [
-    -0.083701,
-    0.47229,
-    -0.040751
+    -0.083714,
+    0.472214,
+    -0.04079
    ]
   },
   {
@@ -1457,31 +1695,31 @@
    "side": "R",
    "en": "Genicular veins",
    "vi": "Các tĩnh mạch gối",
-   "color": "#6E98D0",
+   "color": "#4370AE",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Genicular veins.r",
    "triangles": {
-    "low": 648,
-    "medium": 1828,
-    "full": 4104
+    "low": 622,
+    "medium": 1750,
+    "full": 4416
    },
    "bbox": {
     "min": [
-     -0.12104,
-     0.367844,
-     -0.069892
+     -0.121053,
+     0.367833,
+     -0.070048
     ],
     "max": [
-     -0.03644,
-     0.532499,
-     0.01645
+     -0.035215,
+     0.532641,
+     0.01652
     ]
    },
    "center": [
-    -0.07874,
-    0.450171,
-    -0.026721
+    -0.078134,
+    0.450237,
+    -0.026764
    ]
   },
   {
@@ -1491,31 +1729,31 @@
    "side": "R",
    "en": "Anterior tibial veins",
    "vi": "Các tĩnh mạch chày trước",
-   "color": "#4370AE",
+   "color": "#4A78B8",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Anterior tibial veins.r",
    "triangles": {
-    "low": 520,
-    "medium": 1464,
-    "full": 1464
+    "low": 498,
+    "medium": 1392,
+    "full": 1392
    },
    "bbox": {
     "min": [
-     -0.114944,
-     0.11918,
-     -0.043324
+     -0.114988,
+     0.119179,
+     -0.043264
     ],
     "max": [
-     -0.090409,
-     0.376042,
-     -0.01298
+     -0.09041,
+     0.375522,
+     -0.012949
     ]
    },
    "center": [
-    -0.102677,
-    0.247611,
-    -0.028152
+    -0.102699,
+    0.247351,
+    -0.028106
    ]
   },
   {
@@ -1525,31 +1763,31 @@
    "side": "R",
    "en": "Posterior tibial veins",
    "vi": "Các tĩnh mạch chày sau",
-   "color": "#4A78B8",
+   "color": "#3D69A6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Posterior tibial veins.r",
    "triangles": {
-    "low": 644,
-    "medium": 1814,
-    "full": 2280
+    "low": 616,
+    "medium": 1732,
+    "full": 1824
    },
    "bbox": {
     "min": [
-     -0.101635,
-     0.034017,
-     -0.062937
+     -0.101653,
+     0.034023,
+     -0.062924
     ],
     "max": [
-     -0.048686,
-     0.375574,
-     -0.03033
+     -0.048622,
+     0.375546,
+     -0.030294
     ]
    },
    "center": [
-    -0.075161,
-    0.204795,
-    -0.046633
+    -0.075137,
+    0.204784,
+    -0.046609
    ]
   },
   {
@@ -1559,31 +1797,31 @@
    "side": "R",
    "en": "Fibular veins",
    "vi": "Các tĩnh mạch mác",
-   "color": "#3D69A6",
+   "color": "#5C89C6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Fibular veins.r",
    "triangles": {
-    "low": 596,
-    "medium": 1678,
-    "full": 2112
+    "low": 570,
+    "medium": 1602,
+    "full": 1824
    },
    "bbox": {
     "min": [
-     -0.107167,
-     0.032982,
-     -0.07307
+     -0.107213,
+     0.032949,
+     -0.073058
     ],
     "max": [
-     -0.083859,
-     0.354293,
-     -0.039743
+     -0.084004,
+     0.354049,
+     -0.039129
     ]
    },
    "center": [
-    -0.095513,
-    0.193637,
-    -0.056406
+    -0.095608,
+    0.193499,
+    -0.056093
    ]
   },
   {
@@ -1593,13 +1831,13 @@
    "side": "R",
    "en": "Medial plantar veins",
    "vi": "Các tĩnh mạch gan chân trong",
-   "color": "#5C89C6",
+   "color": "#345C96",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Medial plantar veins.r",
    "triangles": {
-    "low": 178,
-    "medium": 504,
+    "low": 170,
+    "medium": 480,
     "full": 840
    },
    "bbox": {
@@ -1627,13 +1865,13 @@
    "side": "R",
    "en": "Lateral plantar veins",
    "vi": "Các tĩnh mạch gan chân ngoài",
-   "color": "#345C96",
+   "color": "#6E98D0",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Lateral plantar veins.r",
    "triangles": {
-    "low": 106,
-    "medium": 300,
+    "low": 102,
+    "medium": 286,
     "full": 408
    },
    "bbox": {
@@ -1661,12 +1899,12 @@
    "side": "R",
    "en": "Plantar venous arch",
    "vi": "Cung tĩnh mạch gan chân",
-   "color": "#6E98D0",
+   "color": "#4370AE",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Plantar venous arch.r",
    "triangles": {
-    "low": 152,
+    "low": 146,
     "medium": 336,
     "full": 336
    },
@@ -1695,13 +1933,13 @@
    "side": "R",
    "en": "Plantar metatarsal veins",
    "vi": "Các tĩnh mạch gan đốt bàn chân",
-   "color": "#4370AE",
+   "color": "#4A78B8",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Plantar metatarsal veins.r",
    "triangles": {
-    "low": 294,
-    "medium": 830,
+    "low": 282,
+    "medium": 792,
     "full": 1776
    },
    "bbox": {
@@ -1729,14 +1967,14 @@
    "side": "R",
    "en": "Plantar digital veins",
    "vi": "Các tĩnh mạch gan ngón chân",
-   "color": "#4A78B8",
+   "color": "#3D69A6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Plantar digital veins.r",
    "triangles": {
-    "low": 382,
-    "medium": 1078,
-    "full": 4688
+    "low": 366,
+    "medium": 1030,
+    "full": 4640
    },
    "bbox": {
     "min": [
@@ -1745,15 +1983,15 @@
      -0.0116
     ],
     "max": [
-     -0.061102,
-     0.019436,
-     0.136313
+     -0.060833,
+     0.019432,
+     0.136314
     ]
    },
    "center": [
-    -0.102609,
-    0.011441,
-    0.062356
+    -0.102474,
+    0.011439,
+    0.062357
    ]
   },
   {
@@ -1763,14 +2001,14 @@
    "side": "R",
    "en": "Superior gluteal veins",
    "vi": "Các tĩnh mạch mông trên",
-   "color": "#3D69A6",
+   "color": "#5C89C6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Superior gluteal veins.r",
    "triangles": {
-    "low": 324,
-    "medium": 914,
-    "full": 1808
+    "low": 310,
+    "medium": 872,
+    "full": 1880
    },
    "bbox": {
     "min": [
@@ -1797,13 +2035,13 @@
    "side": "R",
    "en": "Inferior gluteal veins",
    "vi": "Các tĩnh mạch mông dưới",
-   "color": "#5C89C6",
+   "color": "#345C96",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Inferior gluteal veins.r",
    "triangles": {
-    "low": 374,
-    "medium": 1054,
+    "low": 358,
+    "medium": 1006,
     "full": 2176
    },
    "bbox": {
@@ -1831,31 +2069,31 @@
    "side": "R",
    "en": "Dorsal venous arch of foot",
    "vi": "Cung tĩnh mạch mu chân",
-   "color": "#345C96",
+   "color": "#6E98D0",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Dorsal venous arch of foot.r",
    "triangles": {
-    "low": 188,
-    "medium": 532,
-    "full": 648
+    "low": 182,
+    "medium": 510,
+    "full": 720
    },
    "bbox": {
     "min": [
-     -0.112681,
-     0.043939,
-     -0.030091
+     -0.112674,
+     0.043918,
+     -0.030022
     ],
     "max": [
-     -0.067168,
-     0.063893,
+     -0.067169,
+     0.064472,
      0.034518
     ]
    },
    "center": [
-    -0.089924,
-    0.053916,
-    0.002214
+    -0.089921,
+    0.054195,
+    0.002248
    ]
   },
   {
@@ -1865,31 +2103,31 @@
    "side": "R",
    "en": "Dorsal metatarsal veins",
    "vi": "Các tĩnh mạch mu đốt bàn chân",
-   "color": "#6E98D0",
+   "color": "#4370AE",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Dorsal metatarsal veins.r",
    "triangles": {
-    "low": 368,
-    "medium": 1036,
-    "full": 2088
+    "low": 352,
+    "medium": 990,
+    "full": 2456
    },
    "bbox": {
     "min": [
-     -0.13851,
-     0.019537,
-     -0.000762
+     -0.138546,
+     0.019558,
+     -0.000765
     ],
     "max": [
-     -0.07742,
-     0.063581,
+     -0.077403,
+     0.064054,
      0.082906
     ]
    },
    "center": [
-    -0.107965,
-    0.041559,
-    0.041072
+    -0.107975,
+    0.041806,
+    0.041071
    ]
   },
   {
@@ -1899,14 +2137,14 @@
    "side": "R",
    "en": "Dorsal digital veins of foot",
    "vi": "Các tĩnh mạch mu ngón chân",
-   "color": "#4370AE",
+   "color": "#4A78B8",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Dorsal digital veins of foot.r",
    "triangles": {
-    "low": 264,
-    "medium": 746,
-    "full": 3104
+    "low": 254,
+    "medium": 714,
+    "full": 3056
    },
    "bbox": {
     "min": [
@@ -1917,13 +2155,13 @@
     "max": [
      -0.083349,
      0.03026,
-     0.131615
+     0.131602
     ]
    },
    "center": [
     -0.114873,
     0.021893,
-    0.093117
+    0.093111
    ]
   },
   {
@@ -1933,31 +2171,31 @@
    "side": "R",
    "en": "Intercapitular veins of foot",
    "vi": "Các tĩnh mạch gian chỏm",
-   "color": "#4A78B8",
+   "color": "#3D69A6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Intercapitular veins of foot.r",
    "triangles": {
-    "low": 250,
-    "medium": 704,
-    "full": 1456
+    "low": 240,
+    "medium": 674,
+    "full": 1440
    },
    "bbox": {
     "min": [
      -0.12392,
      0.013457,
-     0.001504
+     0.001507
     ],
     "max": [
      -0.081628,
-     0.043941,
+     0.043943,
      0.072064
     ]
    },
    "center": [
     -0.102774,
-    0.028699,
-    0.036784
+    0.0287,
+    0.036785
    ]
   },
   {
@@ -1967,31 +2205,65 @@
    "side": "R",
    "en": "Great saphenous vein",
    "vi": "Tĩnh mạch hiển lớn",
-   "color": "#3D69A6",
+   "color": "#5C89C6",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Great saphenous vein.r",
    "triangles": {
-    "low": 1056,
-    "medium": 2976,
-    "full": 6360
+    "low": 1012,
+    "medium": 2840,
+    "full": 5520
    },
    "bbox": {
     "min": [
-     -0.071887,
+     -0.071392,
      0.058295,
      -0.061631
     ],
     "max": [
-     -0.019281,
-     0.855333,
-     0.057255
+     -0.019291,
+     0.855276,
+     0.057362
     ]
    },
    "center": [
-    -0.045584,
-    0.456814,
-    -0.002188
+    -0.045342,
+    0.456786,
+    -0.002134
+   ]
+  },
+  {
+   "id": "vein.superficial_circumflex_iliac_r",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "R",
+   "en": "Superficial circumflex iliac vein",
+   "vi": "Tĩnh mạch mũ chậu nông",
+   "color": "#345C96",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built:superficial_circumflex_iliac_vein",
+   "triangles": {
+    "low": 138,
+    "medium": 390,
+    "full": 944
+   },
+   "bbox": {
+    "min": [
+     -0.116445,
+     0.845659,
+     0.04043
+    ],
+    "max": [
+     -0.037711,
+     0.927812,
+     0.057682
+    ]
+   },
+   "center": [
+    -0.077078,
+    0.886736,
+    0.049056
    ]
   },
   {
@@ -2001,13 +2273,13 @@
    "side": "R",
    "en": "External pudendal veins",
    "vi": "Tĩnh mạch thẹn ngoài nông",
-   "color": "#5C89C6",
+   "color": "#6E98D0",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "External pudendal veins.r",
    "triangles": {
-    "low": 174,
-    "medium": 494,
+    "low": 168,
+    "medium": 470,
     "full": 960
    },
    "bbox": {
@@ -2035,13 +2307,13 @@
    "side": "R",
    "en": "Superficial epigastric vein",
    "vi": "Tĩnh mạch thượng vị nông",
-   "color": "#345C96",
+   "color": "#4370AE",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Superficial epigastric vein.r",
    "triangles": {
-    "low": 432,
-    "medium": 1220,
+    "low": 414,
+    "medium": 1164,
     "full": 2976
    },
    "bbox": {
@@ -2069,31 +2341,31 @@
    "side": "R",
    "en": "Small saphenous vein",
    "vi": "Tĩnh mạch hiển bé",
-   "color": "#6E98D0",
+   "color": "#4A78B8",
    "natural": "#4A78B8",
    "material": "vessel",
    "source_object": "Small saphenous vein.r",
    "triangles": {
-    "low": 740,
-    "medium": 2084,
-    "full": 2880
+    "low": 708,
+    "medium": 1990,
+    "full": 2328
    },
    "bbox": {
     "min": [
      -0.108246,
-     0.034298,
-     -0.104103
+     0.034204,
+     -0.104141
     ],
     "max": [
-     -0.07315,
-     0.490447,
+     -0.073155,
+     0.490431,
      -0.028721
     ]
    },
    "center": [
-    -0.090698,
-    0.262372,
-    -0.066412
+    -0.0907,
+    0.262318,
+    -0.066431
    ]
   }
  ],

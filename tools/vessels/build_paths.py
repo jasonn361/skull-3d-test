@@ -7,20 +7,24 @@ checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRA
      descending genicular artery (its two lines that leave the femoral artery at the adductor hiatus);
    - "<object>#0<Other" = line 0 from its start to where the object Other meets it, "<object>#0>Other" = from there to
      its end. Z-Anatomy's "Popliteal artery" runs on past the origin of the anterior tibial artery, to where the
-     fibular artery leaves: that last stretch is the posterior tibial artery;
+     fibular artery leaves: that last stretch is the posterior tibial artery. Other may name one end of one of its
+     lines: "Other#1^" = where its line 1 starts, "Other#1$" = where it ends;
    - "a+b" = the stretches end to end, drawn as one tube.
 2. Thickness: Z-Anatomy gives every vessel its own radius along its length. It is kept, except
    - where two independent measurement studies agree on a vessel's diameter at a level (SIZES in sizes.py, sources
      beside each entry): there the tube gets that diameter, interpolated along the height between levels;
    - at the start of a side branch, where Z-Anatomy flares the branch out to the width of its parent: the branch
      is held to its own widest measured or drawn size beyond the flare (CAP in sizes.py).
-3. Vessels Z-Anatomy lacks are drawn from their textbook course (BUILT, built.py), placed on this model's own bones
-   and muscles.
+3. No vessel is left inside a bone (clear.py): where Z-Anatomy's line lies under the surface of this model's bone it
+   is lifted onto the bone, and the ends that sit on it follow. raw_report.json lists what was moved and how far.
+4. Vessels Z-Anatomy lacks, or runs on the wrong side of a bone, are drawn from their textbook course (BUILT,
+   built.py), placed on this model's own bones, muscles and ligaments.
 
 Run: /tmp/bvenv/bin/python -I tools/vessels/build_paths.py [ZA_LINES_JSON] [WORKDIR]
      (LAYER=vessel REGION=lower_limb in the environment, as for tools/muscles)
-Out: WORKDIR/raw.npz (<part>__v, <part>__f), WORKDIR/raw_report.json (per part: its pieces, in vertex order),
-     WORKDIR/lines.json (per part: per piece: polylines [x, y, z, r]) for the landmark tool."""
+Out: WORKDIR/raw.npz (<part>__v, <part>__f), WORKDIR/raw_report.json (per part: its pieces, in vertex order; under
+     "_cleared": the lines lifted out of bones), WORKDIR/lines.json (per part: per piece: polylines [x, y, z, r]) for
+     the landmark tool."""
 import sys, os, json
 import numpy as np
 
@@ -36,6 +40,8 @@ ZA = args[0] if args else '/tmp/vessels_za_lines.json'
 WORK = args[1] if len(args) > 1 else WORK_DEFAULT
 os.makedirs(WORK, exist_ok=True)
 za = json.load(open(ZA))
+import clear  # noqa: E402
+za, CLEARED = clear.clear(za, clear.objects_of(PARTS), REGION)      # (everything below reads the lifted lines)
 
 MIN_R = 0.0003   # the thinnest tube drawn (0.6 mm thick): Z-Anatomy's finest twigs end at 0.4 mm
 
@@ -134,10 +140,13 @@ def tube(a):
 
 
 def meeting(line, other):
-    """Index of the point of `line` that an end of the object `other` (or of its lines "#k,...") lies on."""
+    """Index of the point of `line` that an end of the object `other` (or of its lines "#k,...") lies on; "#k^" names
+    the start of line k alone, "#k$" its end."""
     obj, _, pick = other.partition('#')
+    which = {'^': (0,), '$': (-1,)}.get(pick[-1:], (0, -1))
+    pick = pick.rstrip('^$')
     src = za[obj]['lines']
-    ends = np.array([src[int(k)][i][:3] for k in (pick.split(',') if pick else range(len(src))) for i in (0, -1)], float)
+    ends = np.array([src[int(k)][i][:3] for k in (pick.split(',') if pick else range(len(src))) for i in which], float)
     d = np.linalg.norm(np.asarray(line, float)[:, None, :3] - ends[None], axis=2)
     if d.min() > 0.003:
         raise SystemExit(f'{other} does not meet the line it should cut (nearest end {d.min() * 1000:.1f} mm away)')
@@ -209,6 +218,7 @@ if __name__ == '__main__':
         report[pid] = info
         lines_out[pid] = plines
     np.savez_compressed(os.path.join(WORK, 'raw.npz'), **raw)
+    report['_cleared'] = CLEARED
     json.dump(report, open(os.path.join(WORK, 'raw_report.json'), 'w'), indent=1)
     json.dump(lines_out, open(os.path.join(WORK, 'lines.json'), 'w'))
     print('parts', len(PARTS), 'triangles', sum(len(raw[p + '__f']) for p, _ in PARTS), '->', WORK)

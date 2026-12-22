@@ -13,6 +13,11 @@
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
+  "artery.superficial_circumflex_iliac": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
   "artery.superficial_external_pudendal": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
@@ -58,6 +63,11 @@
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
+  "artery.middle_genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
   "artery.superior_medial_genicular": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
@@ -88,12 +98,37 @@
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
+  "artery.anterior_tibial_recurrent": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.posterior_tibial_recurrent": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.anterior_lateral_malleolar": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.anterior_medial_malleolar": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
   "artery.dorsalis_pedis": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
   "artery.lateral_tarsal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.medial_tarsal": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
@@ -279,6 +314,11 @@
    "tma-lower-limb-veins"
   ],
   "vein.great_saphenous": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.superficial_circumflex_iliac": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"

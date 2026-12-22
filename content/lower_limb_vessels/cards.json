@@ -76,6 +76,37 @@
    }
   },
   {
+   "id": "artery.superficial_circumflex_iliac",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch mũ chậu nông",
+    "vi_alt": [],
+    "en": "superficial circumflex iliac artery",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mũ chậu nông là một nhánh nông của động mạch đùi, tách ra ngay dưới dây chằng bẹn.",
+      "en": "The superficial circumflex iliac artery is a superficial branch of the femoral artery, arising just below the inguinal ligament.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_superficial_circumflex_iliac.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch mũ chậu nông chạy ra ngoài và lên trên về phía gai chậu trước trên, tiếp nối với động mạch mũ chậu sâu, động mạch mông trên và động mạch mũ đùi ngoài.",
+      "en": "The superficial circumflex iliac artery runs laterally and upwards towards the anterior superior iliac spine and joins the deep circumflex iliac, superior gluteal and lateral circumflex femoral arteries.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_superficial_circumflex_iliac.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
    "id": "artery.superficial_external_pudendal",
    "type": "vessel",
    "names": {
@@ -394,6 +425,37 @@
    }
   },
   {
+   "id": "artery.middle_genicular",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch gối giữa",
+    "vi_alt": [],
+    "en": "middle genicular artery",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch gối giữa là một nhánh nhỏ của động mạch khoeo.",
+      "en": "The middle genicular artery is a small branch of the popliteal artery.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_middle_genicular.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch gối giữa xuyên qua mặt sau bao khớp gối để cấp máu cho các cấu trúc bên trong khớp, trong đó có các dây chằng chéo.",
+      "en": "The middle genicular artery pierces the back of the knee joint capsule to supply the structures inside the joint, including the cruciate ligaments.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_middle_genicular.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
    "id": "artery.superior_medial_genicular",
    "type": "vessel",
    "names": {
@@ -591,6 +653,130 @@
    }
   },
   {
+   "id": "artery.anterior_tibial_recurrent",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược chày trước",
+    "vi_alt": [],
+    "en": "anterior tibial recurrent artery",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược chày trước là một nhánh của động mạch chày trước, tách ra ngay khi động mạch này vừa đi vào khu cẳng chân trước.",
+      "en": "The anterior tibial recurrent artery is a branch of the anterior tibial artery, given off as soon as that artery has entered the anterior compartment of the leg.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_anterior_tibial_recurrent.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch quặt ngược chày trước đi lên, tiếp nối với các động mạch gối dưới của động mạch khoeo và tham gia mạng mạch khớp gối.",
+      "en": "The anterior tibial recurrent artery ascends, joins the inferior genicular arteries of the popliteal artery and takes part in the genicular anastomosis.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_anterior_tibial_recurrent.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.posterior_tibial_recurrent",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược chày sau",
+    "vi_alt": [],
+    "en": "posterior tibial recurrent artery",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch quặt ngược chày sau là một nhánh của động mạch chày trước, tách ra lúc động mạch này còn ở khu cẳng chân sau.",
+      "en": "The posterior tibial recurrent artery is a branch of the anterior tibial artery, given off while that artery is still in the posterior compartment of the leg.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_posterior_tibial_recurrent.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch quặt ngược chày sau đi lên và tiếp nối với động mạch gối dưới ngoài của động mạch khoeo.",
+      "en": "The posterior tibial recurrent artery ascends and joins the inferior lateral genicular artery of the popliteal artery.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_posterior_tibial_recurrent.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.anterior_lateral_malleolar",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch mắt cá trước ngoài",
+    "vi_alt": [],
+    "en": "anterior lateral malleolar artery",
+    "vi_draft": false
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mắt cá trước ngoài là một nhánh của động mạch chày trước, tách ra ở gần cổ chân.",
+      "en": "The anterior lateral malleolar artery is a branch of the anterior tibial artery, arising near the ankle.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_anterior_lateral_malleolar.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch mắt cá trước ngoài đi ra ngoài ở dưới gân cơ duỗi các ngón chân dài và gân cơ mác ba, tới mặt ngoài cổ chân và tiếp nối với nhánh xuyên của động mạch mác.",
+      "en": "The anterior lateral malleolar artery runs laterally beneath the tendons of extensor digitorum longus and fibularis tertius to the lateral side of the ankle and joins the perforating branch of the fibular artery.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_anterior_lateral_malleolar.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.anterior_medial_malleolar",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch mắt cá trước trong",
+    "vi_alt": [],
+    "en": "anterior medial malleolar artery",
+    "vi_draft": false
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch mắt cá trước trong tách từ động mạch chày trước ở trên khớp cổ chân khoảng 5 cm.",
+      "en": "The anterior medial malleolar artery arises from the anterior tibial artery about 5 cm above the ankle joint.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_anterior_medial_malleolar.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch mắt cá trước trong đi vào trong tới mặt trong cổ chân, tiếp nối với các nhánh của động mạch chày sau và của động mạch gan chân trong.",
+      "en": "The anterior medial malleolar artery runs medially to the medial side of the ankle and joins branches of the posterior tibial and medial plantar arteries.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_anterior_medial_malleolar.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
    "id": "artery.dorsalis_pedis",
    "type": "vessel",
    "names": {
@@ -655,6 +841,37 @@
       "en": "The lateral tarsal artery supplies the lateral tarsal bones and joints and joins the arcuate artery.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_lateral_tarsal.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "artery.medial_tarsal",
+   "type": "vessel",
+   "names": {
+    "vi": "động mạch cổ chân trong",
+    "vi_alt": [],
+    "en": "medial tarsal arteries",
+    "vi_draft": false
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Động mạch cổ chân trong tách từ động mạch mu chân.",
+      "en": "The medial tarsal arteries arise from the dorsalis pedis artery.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_medial_tarsal.origin"
+      ]
+     },
+     {
+      "vi": "Động mạch cổ chân trong gồm hai hoặc ba nhánh nhỏ đi vào trong tới bờ trong bàn chân và tham gia mạng mạch mắt cá trong.",
+      "en": "The medial tarsal arteries are two or three small branches that run medially to the medial border of the foot and join the medial malleolar network.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_medial_tarsal.function"
       ]
      }
     ],
@@ -1910,6 +2127,37 @@
       "en": "The great saphenous vein is the longest vein of the body; it ascends in front of the medial malleolus and along the medial side of the leg, knee and thigh, draining the superficial tissues of the lower limb.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_great_saphenous.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "vein.superficial_circumflex_iliac",
+   "type": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ chậu nông",
+    "vi_alt": [],
+    "en": "superficial circumflex iliac vein",
+    "vi_draft": false
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tĩnh mạch mũ chậu nông đổ vào tĩnh mạch hiển lớn.",
+      "en": "The superficial circumflex iliac vein drains into the great saphenous vein.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.vein_superficial_circumflex_iliac.origin"
+      ]
+     },
+     {
+      "vi": "Tĩnh mạch mũ chậu nông dẫn máu từ phần dưới thành bụng.",
+      "en": "The superficial circumflex iliac vein drains the lower abdominal wall.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.vein_superficial_circumflex_iliac.function"
       ]
      }
     ],

@@ -20,6 +20,14 @@
    "fact": "f.lower_limb_vessels.artery_superficial_epigastric.origin"
   },
   {
+   "id": "r.artery.superficial_circumflex_iliac.branch_of.artery.femoral",
+   "type": "branch_of",
+   "a": "artery.superficial_circumflex_iliac",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_superficial_circumflex_iliac.origin"
+  },
+  {
    "id": "r.artery.superficial_external_pudendal.branch_of.artery.femoral",
    "type": "branch_of",
    "a": "artery.superficial_external_pudendal",
@@ -108,6 +116,14 @@
    "fact": "f.lower_limb_vessels.artery_sural.origin"
   },
   {
+   "id": "r.artery.middle_genicular.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.middle_genicular",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_middle_genicular.origin"
+  },
+  {
    "id": "r.artery.inferior_medial_genicular.branch_of.artery.popliteal",
    "type": "branch_of",
    "a": "artery.inferior_medial_genicular",
@@ -140,6 +156,38 @@
    "fact": "f.lower_limb_vessels.artery_posterior_tibial.origin"
   },
   {
+   "id": "r.artery.anterior_tibial_recurrent.branch_of.artery.anterior_tibial",
+   "type": "branch_of",
+   "a": "artery.anterior_tibial_recurrent",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_anterior_tibial_recurrent.origin"
+  },
+  {
+   "id": "r.artery.posterior_tibial_recurrent.branch_of.artery.anterior_tibial",
+   "type": "branch_of",
+   "a": "artery.posterior_tibial_recurrent",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_posterior_tibial_recurrent.origin"
+  },
+  {
+   "id": "r.artery.anterior_lateral_malleolar.branch_of.artery.anterior_tibial",
+   "type": "branch_of",
+   "a": "artery.anterior_lateral_malleolar",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_anterior_lateral_malleolar.origin"
+  },
+  {
+   "id": "r.artery.anterior_medial_malleolar.branch_of.artery.anterior_tibial",
+   "type": "branch_of",
+   "a": "artery.anterior_medial_malleolar",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_anterior_medial_malleolar.origin"
+  },
+  {
    "id": "r.artery.dorsalis_pedis.continuation_of.artery.anterior_tibial",
    "type": "continuation_of",
    "a": "artery.dorsalis_pedis",
@@ -154,6 +202,14 @@
    "b": "artery.dorsalis_pedis",
    "depth": "core",
    "fact": "f.lower_limb_vessels.artery_lateral_tarsal.origin"
+  },
+  {
+   "id": "r.artery.medial_tarsal.branch_of.artery.dorsalis_pedis",
+   "type": "branch_of",
+   "a": "artery.medial_tarsal",
+   "b": "artery.dorsalis_pedis",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_medial_tarsal.origin"
   },
   {
    "id": "r.artery.arcuate.branch_of.artery.dorsalis_pedis",
@@ -402,6 +458,14 @@
    "b": "vein.femoral",
    "depth": "core",
    "fact": "f.lower_limb_vessels.vein_great_saphenous.origin"
+  },
+  {
+   "id": "r.vein.superficial_circumflex_iliac.tributary_of.vein.great_saphenous",
+   "type": "tributary_of",
+   "a": "vein.superficial_circumflex_iliac",
+   "b": "vein.great_saphenous",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_superficial_circumflex_iliac.origin"
   },
   {
    "id": "r.vein.external_pudendal.tributary_of.vein.great_saphenous",
