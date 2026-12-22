@@ -119,8 +119,9 @@ export function openSide( viewer, ids, usual = null ) {
   if ( usual ) {
     const drawn = ( id, part ) => part.mesh?.visible && ! part.aux, eye = ( s ) => new THREE.Vector3().setFromSphericalCoords( 1, s.phi, s.theta ).applyQuaternion( viewer.frameQi );
     const cells = THREE.MathUtils.clamp( Math.ceil( Math.max( ...box.getSize( new THREE.Vector3() ).toArray() ) / SURE ), LEAST, MOST );
+    // (n cells show the part, free of them with nothing in front; the cells of both looks are the same size)
     const there = seen( viewer, ids, eye( side ), drawn, cells );
-    if ( there.shown < OPEN * there.own || seen( viewer, ids, eye( usual ), drawn, cells ).shown >= ENOUGH * there.shown ) return usual;
+    if ( there.free < OPEN * there.n || seen( viewer, ids, eye( usual ), drawn, cells ).free >= ENOUGH * there.free ) return usual;
   }
   return side;
 }
