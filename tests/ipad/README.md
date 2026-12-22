@@ -17,6 +17,11 @@ landscape 1080x810), with touch only, and go through:
 | `flaky` | a server error (HTTP 503) on one file: passing errors are asked again and everything loads; a layer whose files stay missing (the larynx cartilages, the leg's muscles) is left out, the rest works, and a note in the page's language names the layer with a "Try again" (portrait) |
 | `regions` | every ready region opens with its model and no errors (portrait) |
 | `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest, one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms |
+| `keepview` | a region or a layer added or taken away keeps the angle, the zoom, the selected part and what is hidden (portrait) |
+| `inview` | after a change to other regions something of the model is always in the picture (portrait) |
+| `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them (portrait) |
+| `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
+| `outlinesoff` | with Outlines off nothing has an outline: a selected bone, muscle or landmark, a note picture; switched on again it is all back (portrait) |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 
