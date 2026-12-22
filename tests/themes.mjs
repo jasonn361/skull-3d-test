@@ -9,7 +9,8 @@
 //            and off, upright and sideways, bones alone and a view with muscles, ligaments and nerves
 //   notes    a 3D picture taken for notes has the theme's two colours and no scenery, and the model is as
 //            clear in it
-//   own      a picture of the student's own is used, kept after a reload in its own database, and removed again;
+//   own      each theme takes a picture of the student's own and brings it back (one tap apart, and after a
+//            reload), kept in the pictures' own database, removed one at a time;
 //            the study database (notes, progress) is as it was
 //   plain    a page with no theme chosen is untouched (no marks on <html>, the app's own background)
 //   boot     a saved theme is on the page before the first paint (no flash of the default look)
@@ -249,24 +250,59 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
   }
   if ( run( 'own' ) ) {
     const study = first.dbs.filter( ( d ) => d.startsWith( 'study' ) ).join();
-    // a picture drawn here (two colours), chosen through the menu's own file field
-    const jpeg = Buffer.from( ( await page.evaluate( () => { const c = document.createElement( 'canvas' ); c.width = 900; c.height = 1200; const x = c.getContext( '2d' ); const g = x.createLinearGradient( 0, 0, 0, 1200 ); g.addColorStop( 0, '#7b4a8e' ); g.addColorStop( 1, '#f08a5d' ); x.fillStyle = g; x.fillRect( 0, 0, 900, 1200 ); return c.toDataURL( 'image/jpeg', 0.9 ); } ) ).split( ',' )[ 1 ], 'base64' );
+    // two pictures drawn here (each its own two colours), chosen through the menu's own file field
+    const drawn = async ( top, bottom ) => Buffer.from( ( await page.evaluate( ( [ top, bottom ] ) => { const c = document.createElement( 'canvas' ); c.width = 900; c.height = 1200; const x = c.getContext( '2d' ); const g = x.createLinearGradient( 0, 0, 0, 1200 ); g.addColorStop( 0, top ); g.addColorStop( 1, bottom ); x.fillStyle = g; x.fillRect( 0, 0, 900, 1200 ); return c.toDataURL( 'image/jpeg', 0.9 ); }, [ top, bottom ] ) ).split( ',' )[ 1 ], 'base64' );
+    const A = { top: [ 123, 74, 142 ], file: await drawn( '#7b4a8e', '#f08a5d' ) }, B = { top: [ 31, 122, 77 ], file: await drawn( '#1f7a4d', '#2d6cdf' ) };
+    const choose = async ( pic ) => { await page.locator( '#own-file' ).setInputFiles( { name: 'picture.jpg', mimeType: 'image/jpeg', buffer: pic.file } ); };
+    const shownOwn = ( what ) => page.waitForFunction( () => document.documentElement.getAttribute( 'data-art' ) === 'own', null, { timeout: 15000 } ).then( () => page.waitForTimeout( 400 ), () => fail( 'own', what ) );
+    // the colour at the top of the picture now behind the model, and what the menu shows
+    const look = () => page.evaluate( async () => {
+      const t = window.skullApp.themes, r = document.documentElement, out = { skin: t.skin, art: r.getAttribute( 'data-art' ), calm: r.getAttribute( 'data-calm' ), of: t.own ? t.own.skin : null, top: null };
+      if ( t.shown ) { const im = await new Promise( ( ok ) => { const i = new Image(); i.onload = () => ok( i ); i.src = t.own.url; } ); const c = document.createElement( 'canvas' ); c.width = c.height = 4; const x = c.getContext( '2d' ); x.drawImage( im, 0, 0, im.width, 16, 0, 0, 4, 4 ); out.top = [ ...x.getImageData( 1, 1, 1, 1 ).data ].slice( 0, 3 ); }
+      out.row = ! document.getElementById( 'own-row' ).hidden; out.pressed = document.querySelector( '#art-seg button[aria-pressed="true"]' )?.dataset.art;
+      out.tiles = [ ...document.querySelectorAll( '#skin-grid .skin-view.own' ) ].map( ( v ) => v.parentElement.dataset.skin ).sort().join();
+      return out;
+    } );
+    const is = ( got, pic ) => !! got.top && near( got.top, pic.top, 14 );
+    const tile = async ( skin ) => { await page.locator( `#skin-grid button[data-skin="${ skin }"]` ).tap(); await page.waitForTimeout( 500 ); };
     await page.locator( '#btn-display' ).tap(); await page.waitForTimeout( 400 );
-    await page.locator( '#own-file' ).setInputFiles( { name: 'picture.jpg', mimeType: 'image/jpeg', buffer: jpeg } );
-    await page.waitForFunction( () => document.documentElement.getAttribute( 'data-art' ) === 'own', null, { timeout: 15000 } ).catch( () => fail( 'own', 'the chosen picture was not put behind the model' ) );
-    await page.waitForTimeout( 600 );
-    const shown = await page.evaluate( () => ! document.getElementById( 'own-row' ).hidden && document.querySelector( '#art-seg button[data-art="own"]' ).getAttribute( 'aria-pressed' ) === 'true' );
-    if ( ! shown ) fail( 'own', 'the menu does not show the own picture as the background chosen' );
+    // a picture for the look without a theme
+    await choose( A ); await shownOwn( 'the chosen picture was not put behind the model' );
+    let got = await look();
+    if ( ! is( got, A ) || ! got.row || got.pressed !== 'own' ) fail( 'own', 'the menu or the page does not show the picture chosen: ' + JSON.stringify( got ) );
     await page.locator( '#calm-seg button[data-calm="soft"]' ).tap(); await page.waitForTimeout( 200 );
+    // another theme has no picture of its own yet: it shows its own background; then it gets a second picture
+    await tile( 'comic' ); got = await look();
+    if ( got.art || got.row || got.pressed !== 'theme' ) fail( 'own', 'a theme with no picture of its own took another theme\'s: ' + JSON.stringify( got ) );
+    await choose( B ); await shownOwn( 'the second theme\'s picture was not put behind the model' );
+    got = await look();
+    if ( ! is( got, B ) || got.calm ) fail( 'own', 'the second theme does not show its own picture at its own strength: ' + JSON.stringify( got ) );
+    // each theme brings its own picture back, one tap apart
+    await tile( 'default' ); await shownOwn( 'the first picture did not come back with its theme' ); got = await look();
+    if ( ! is( got, A ) || got.calm !== 'soft' || got.tiles !== 'comic,default' ) fail( 'own', 'back on the first theme: ' + JSON.stringify( got ) );
+    await tile( 'sky' ); got = await look();
+    if ( got.art || got.row ) fail( 'own', 'a theme with no picture of its own shows one: ' + JSON.stringify( got ) );
+    await tile( 'default' ); await shownOwn( 'the first picture did not come back the second time' );
+    // all of it is kept over a reload, in the pictures' own database
     await page.reload(); await page.waitForFunction( () => { const l = document.getElementById( 'loading' ); return l && l.hidden; }, null, { timeout: 120000 } ); await page.waitForTimeout( 1500 );
-    const back = await state(), lit = await clarity( page );
-    if ( back.art !== 'own' || ! back.own || back.calm !== 'soft' ) fail( 'own', 'the own picture or its strength was not kept over a reload: ' + JSON.stringify( back ) );
-    if ( ! back.dbs.some( ( d ) => d.startsWith( 'appearance@' ) ) ) fail( 'own', 'the own picture is not in its own database: ' + back.dbs.join( ', ' ) );
+    const back = await state(), lit = await clarity( page ); got = await look();
+    if ( back.art !== 'own' || ! back.own || back.calm !== 'soft' || ! is( got, A ) ) fail( 'own', 'the own picture or its strength was not kept over a reload: ' + JSON.stringify( back ) + ' ' + JSON.stringify( got ) );
+    if ( ! back.dbs.some( ( d ) => d.startsWith( 'appearance@' ) ) ) fail( 'own', 'the own pictures are not in their own database: ' + back.dbs.join( ', ' ) );
     if ( back.dbs.filter( ( d ) => d.startsWith( 'study' ) ).join() !== study ) fail( 'own', `the study database changed: ${ study } -> ${ back.dbs.join( ', ' ) }` );
-    notes.push( `own picture (soft, light): surface ${ lit.surface }, ink ${ lit.ink }` );
-    await page.evaluate( () => window.skullApp.themes.remove() ); await page.waitForTimeout( 500 );
-    const gone = await page.evaluate( async () => { const d = await new Promise( ( ok ) => { const r = indexedDB.open( 'appearance' ); r.onsuccess = () => ok( r.result ); } ); const rec = await new Promise( ( ok ) => { const q = d.transaction( 'files' ).objectStore( 'files' ).get( 'background' ); q.onsuccess = () => ok( q.result ); } ); d.close(); return { rec: !! rec, art: document.documentElement.getAttribute( 'data-art' ) }; } );
-    if ( gone.rec || gone.art ) fail( 'own', 'the own picture was not removed: ' + JSON.stringify( gone ) );
+    notes.push( `own picture (soft, ${ await page.evaluate( () => document.documentElement.getAttribute( 'data-theme' ) ) }): surface ${ lit.surface }, ink ${ lit.ink }` );
+    await page.locator( '#btn-display' ).tap(); await page.waitForTimeout( 400 );
+    await tile( 'comic' ); await shownOwn( 'the second theme\'s picture did not come back after a reload' ); got = await look();
+    if ( ! is( got, B ) || got.tiles !== 'comic,default' ) fail( 'own', 'after a reload the second theme: ' + JSON.stringify( got ) );
+    // taking one theme's picture away leaves the other's
+    const kept = () => page.evaluate( async () => { const d = await new Promise( ( ok ) => { const r = indexedDB.open( 'appearance' ); r.onsuccess = () => ok( r.result ); } ); const keys = await new Promise( ( ok ) => { const q = d.transaction( 'files' ).objectStore( 'files' ).getAllKeys(); q.onsuccess = () => ok( q.result ); } ); d.close(); return keys.sort().join(); } );
+    await page.locator( '#own-remove' ).tap(); await page.waitForTimeout( 500 ); got = await look();
+    let keys = await kept();
+    if ( got.art || got.row || keys !== 'background:default,thumb:default' ) fail( 'own', 'one theme\'s picture was not taken away alone: ' + JSON.stringify( got ) + ' kept: ' + keys );
+    await tile( 'default' ); await shownOwn( 'the first picture went with the second' ); got = await look();
+    if ( ! is( got, A ) ) fail( 'own', 'the first picture is not the one shown after the second was removed: ' + JSON.stringify( got ) );
+    await page.locator( '#own-remove' ).tap(); await page.waitForTimeout( 500 ); got = await look(); keys = await kept();
+    if ( got.art || got.row || keys || got.tiles ) fail( 'own', 'the last picture was not removed: ' + JSON.stringify( got ) + ' kept: ' + keys );
+    await page.locator( '#btn-display' ).tap().catch( () => {} ); await page.waitForTimeout( 300 );
   }
   if ( run( 'boot' ) ) {
     // a theme saved on the device is on <html> when the page's own first script has run, before any module

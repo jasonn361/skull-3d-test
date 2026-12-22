@@ -118,6 +118,8 @@
 :root[data-theme="light"] #skin-grid [data-skin="comic"] .skin-view { background-image: url(../themes/comic_day.svg); }
 :root[data-theme="light"] #skin-grid [data-skin="sky"] .skin-view { background-image: url(../themes/sky_day.svg); }
 :root[data-theme="light"] #skin-grid [data-skin="meadow"] .skin-view { background-image: url(../themes/meadow_day.svg); }
+/* ... or the own picture it carries (js/themes.js puts it on the tile) */
+.skin-view.own { background-position: center; }
 #own-row { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
 #own-row[hidden] { display: none; }
 .own-line { display: flex; align-items: center; gap: 6px; }

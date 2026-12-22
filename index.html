@@ -152,9 +152,10 @@
   document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
   // the theme and background chosen (js/themes.js, css/themes.css), set before the first paint. An
   // own picture comes with the module: until then the theme's two colours, not its picture.
-  var skin = q.get('skin') || s.skin, art = q.get('art') || s.art;
-  if (skin === 'comic' || skin === 'sky' || skin === 'meadow') document.documentElement.setAttribute('data-skin', skin);
-  if (art === 'plain' || art === 'own') document.documentElement.setAttribute('data-art', 'plain');
+  var skin = q.get('skin') || s.skin;
+  if (skin === 'comic' || skin === 'sky' || skin === 'meadow') document.documentElement.setAttribute('data-skin', skin); else skin = 'default';
+  var art = q.get('art') || (s.skinArt && s.skinArt[skin]);
+  if (art === 'plain' || (art === 'own' && s.ownPics && s.ownPics.indexOf && s.ownPics.indexOf(skin) >= 0)) document.documentElement.setAttribute('data-art', 'plain');
   document.documentElement.lang = lang;
   // the page's own words are Vietnamese until i18n.js fills them: on the English page they stay out of sight till then
   if (lang === 'en') document.documentElement.classList.add('t-wait');
