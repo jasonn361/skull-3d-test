@@ -1241,13 +1241,14 @@ export async function runSelfTest( app ) {
           viewer.requestRender();
           await home();
           let spot = null, apart = - 1;
-          for ( let y = r.top + 20; y < r.bottom - 20 && apart < 3; y += 10 ) {
-            for ( let x = r.left + 20; x < r.right - 20 && apart < 3; x += 10 ) {
+          for ( let y = r.top + 20; y < r.bottom - 20 && apart < 2; y += 10 ) {
+            for ( let x = r.left + 20; x < r.right - 20 && apart < 2; x += 10 ) {
               const id = pickFrom( dry.down, x, y );
               if ( ! id ) continue;
-              const s = ( pickFrom( dry.down, x + 4, y + 2 ) !== id ) + ( pickFrom( dry.lift, x, y ) !== id ) + ( pickFrom( dry.lift, x + 4, y + 2 ) !== id );
-              // (not a hair inside the outline: the second run's camera differs from the first in the last digits)
-              const steady = s > apart && [ [ - 2, 0 ], [ 2, 0 ], [ 0, - 2 ], [ 0, 2 ] ].every( ( [ dx, dy ] ) => pickFrom( dry.down, x + dx, y + dy ) === id );
+              // (the wobble's own 4 px are judged on the teeth above; well inside the part, because the second run's
+              // camera is not quite the first one's)
+              const s = ( pickFrom( dry.lift, x, y ) !== id ) + ( pickFrom( dry.lift, x + 4, y + 2 ) !== id );
+              const steady = s > apart && [ [ - 8, 0 ], [ 8, 0 ], [ 0, - 8 ], [ 0, 8 ] ].every( ( [ dx, dy ] ) => pickFrom( dry.down, x + dx, y + dy ) === id );
               if ( steady ) { apart = s; spot = [ x, y ]; }
             }
           }
