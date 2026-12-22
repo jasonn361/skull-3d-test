@@ -51,7 +51,7 @@ def vi(s):
 # term research) and a Vietnamese anatomy study handout (docs.google.com 1UyL1z_B4wvU-beBczLLD_ZGSOi5Wznrf) are taken as
 # they are; where they differ (marrow cavity: ổ tủy / ống tủy; Vinmec: khoang tủy) the HMU name leads and the others are "còn gọi".
 PARTS = {
-    'bc_articular_cartilage': ('sụn khớp', 'articular cartilage', [], ['joint cartilage'], '#D8E4E6', '#9FD0E6', 'long', False),
+    'bc_articular_cartilage': ('sụn khớp', 'articular cartilage', [], ['joint cartilage'], '#9FD0E6', '#9FD0E6', 'long', False),
     'bc_periosteum': ('màng xương', 'periosteum', ['màng ngoài xương', 'ngoại cốt mạc'], [], '#E6C3B8', '#E79AA0', 'long', False),
     'bc_compact_bone': ('xương đặc', 'compact bone', ['xương vỏ'], ['cortical bone'], '#EAE0CB', '#E6CD8A', 'long', False),
     'bc_spongy_bone': ('xương xốp', 'spongy bone', ['xương bè'], ['cancellous bone', 'trabecular bone'], '#EEE5D2', '#D9C690', 'long', False),
@@ -104,6 +104,15 @@ REGIONS = [
     {'sec': 'cut_flat_bone', 'label': {'vi': 'Bên trong xương đỉnh', 'en': 'Inside the parietal bone'}, 'groups': [],
      'card': 'bc_flat_bone_model', 'cut_of': ['parietal_bone_r', 'parietal_bone_l'], 'home': 'skull', 'group': 'head', 'find': ['xương dẹt', 'flat bone']},
 ]
+# the other long bones (tools/bone_tissue/long_cut.py): the same layers as the femur's, so the same cards (their home
+# stays the femur's view)
+LONG = {'tibia': ('xương chày', 'tibia', 'lower_limb'), 'fibula': ('xương mác', 'fibula', 'lower_limb'),
+        'humerus': ('xương cánh tay', 'humerus', 'upper_limb'), 'radius': ('xương quay', 'radius', 'upper_limb'),
+        'ulna': ('xương trụ', 'ulna', 'upper_limb')}
+for _b, (_vi, _en, _home) in LONG.items():
+    if os.path.exists(J('models', 'cut_' + _b)):
+        REGIONS.append({'sec': 'cut_' + _b, 'label': {'vi': 'Bên trong ' + _vi, 'en': 'Inside the ' + _en}, 'groups': [], 'shared': True,
+                        'card': 'bc_long_bone_model', 'cut_of': [_b + '_r', _b + '_l'], 'home': _home, 'group': 'limbs', 'find': []})
 # research facts not used, and why (owner's rules)
 SKIP_FACTS = {
     # name things the model does not draw (nothing card-only)
@@ -119,6 +128,10 @@ WIDE = {'vi': 'Trên xương đùi, phần này được vẽ dày hơn thực t
 WIDE_HERE = {'vi': 'Phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'This is drawn thicker than real so that it can be seen.'}
 PIECE_NOTE = {'vi': 'Mẩu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 10 lần.',
               'en': 'The piece beside the halves is part of this same cut, drawn about 10 times larger than real.'}
+SPONGY_HERE = {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
+               'en': 'The trabeculae are drawn about 3 times thicker and further apart than real so that they can be seen.'}
+END_NOTE = {'vi': 'Đầu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 3 lần.',
+            'en': 'The bone end beside the halves is part of this same cut, drawn about 3 times larger than real.'}
 BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
          'en': 'The compact bone block is drawn about 90 times larger than real.'}
 SCALE_NOTE = {
@@ -189,6 +202,7 @@ HOME = {'bc_periosteum': 'bone_tissue', 'bc_red_marrow': 'bone_tissue'}
 def region(cfg, rep, facts, by_about):
     global SEC, LABEL, REGION_CARD
     SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
+    home = lambda cid: 'bone_tissue' if cfg.get('shared') else HOME.get(cid, SEC)
     ids = list(rep['full']['parts'])
     # ---------------- cards
     def card(cid, ctype, names):
@@ -198,11 +212,15 @@ def region(cfg, rep, facts, by_about):
         text = {'core': [], 'extra': []}
         for f in fs:
             text[f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
-        out = {'id': cid, 'type': ctype, 'names': names, 'home': HOME.get(cid, SEC), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
+        out = {'id': cid, 'type': ctype, 'names': names, 'home': home(cid), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
         note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else None)
         if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
+        if cfg.get('shared'):
+            note = SPONGY_HERE if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
+            if rep['full'].get('piece_box'):     # a thin bone: every card says that the end beside the halves is enlarged
+                note = {k: ((note[k] + ' ') if note else '') + END_NOTE[k] for k in ('vi', 'en')}
         if note:
             out['scale_note'] = note
         return out
@@ -269,7 +287,7 @@ def region(cfg, rep, facts, by_about):
     m['excluded'] = []
     m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue): code-made pieces, each layer a part. '
                      'bone_tissue: the femur of the leg model cut lengthwise, both halves side by side, and a wedge of compact bone enlarged. '
-                     'cut_flat_bone: a slice across a flat bone of the skull vault.')
+                     'cut_flat_bone: a slice across a flat bone of the skull vault. cut_<bone>: that long bone cut lengthwise, both halves side by side.')
     write(m, 'models', SEC, 'manifest.json')
 
     pack = {'version': 1, 'id': SEC, 'section': SEC, 'label': LABEL,
@@ -302,7 +320,7 @@ def region(cfg, rep, facts, by_about):
     write_if_changed(packs, 'content', 'packs.json', indent=1)
     idx = read('content/index.json')
     for c in cards:
-        if HOME.get(c['id'], SEC) != SEC:
+        if home(c['id']) != SEC:
             continue
         row = {'pack': SEC, 'layer': 'bone', 'vi': c['names']['vi'], 'en': c['names']['en'], 'in3d': c['type'] == 'part'}
         if c['type'] == 'group':
@@ -337,7 +355,9 @@ def region(cfg, rep, facts, by_about):
                       # a picked layer is seen from where its cut face shows (the bone and the vault from the front, the block from its corner)
                       # parts spread over the pieces: framed on the femur's upper end, where they show best
                       # the fine parts of the parietal cut are framed on its enlarged piece, where they can be read
-                      'partBox': {p: [0.115, -0.05, -0.06, 0.255, 0.05, 0.03] for p in ('bc_diploe', 'bc_red_marrow', 'bc_diploic_vein')} if SEC == 'cut_flat_bone' else {},
+                      'partBox': {p: [0.115, -0.05, -0.06, 0.255, 0.05, 0.03] for p in ('bc_diploe', 'bc_red_marrow', 'bc_diploic_vein')} if SEC == 'cut_flat_bone'
+                                 # a thin long bone's fine layers are framed on its enlarged end
+                                 else {p: rep['full']['piece_box'] for p in ('bc_articular_cartilage', 'bc_periosteum', 'bc_spongy_bone', 'bc_epiphyseal_line', 'bc_endosteum') if p in ids} if rep['full'].get('piece_box') else {},
                       'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items() if p in ids}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]

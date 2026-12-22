@@ -212,6 +212,32 @@ export async function atRest( page, most = 8000, gap = 250 ) {
   return false;
 }
 
+// How much of an element lies on top, where a person can see and tap it: a grid of n x n points over its box,
+// each asked what the page has there. Returns { points, top, cover: { what: points }, box } (points off the
+// screen are left out), or null when the element is not on the page. (2026-12-22: a note page's menus opened
+// under the text row, the small 3D window and the full screen 3D.)
+export function onTop( page, sel, n = 12 ) {
+  return page.evaluate( ( [ sel, n ] ) => {
+    const e = document.querySelector( sel );
+    if ( ! e ) return null;
+    const r = e.getBoundingClientRect(), cover = {};
+    let points = 0, top = 0;
+    for ( let i = 0; i < n; i ++ ) for ( let j = 0; j < n; j ++ ) {
+      const x = r.left + ( i + 0.5 ) * r.width / n, y = r.top + ( j + 0.5 ) * r.height / n;
+      if ( x < 0 || y < 0 || x >= innerWidth || y >= innerHeight ) continue;
+      points ++;
+      const h = document.elementFromPoint( x, y );
+      if ( h && e.contains( h ) ) { top ++; continue; }
+      let c = h;
+      while ( c && ! c.id && c.parentElement ) c = c.parentElement;
+      const own = h ? ( h.id ? '#' + h.id : '.' + ( String( h.className && h.className.baseVal !== undefined ? h.className.baseVal : h.className ).split( ' ' )[ 0 ] || h.tagName.toLowerCase() ) ) : 'nothing';
+      const k = own + ( c && c !== h && c.id ? ' in #' + c.id : '' );
+      cover[ k ] = ( cover[ k ] || 0 ) + 1;
+    }
+    return { points, top, cover, box: [ r.left, r.top, r.width, r.height ].map( Math.round ) };
+  }, [ sel, n ] );
+}
+
 // How well every piece of text on screen can be read (2026-12-22: the Home Screen hint card had dark text
 // on its dark fill in the Light setting, 1.03:1, and nothing measured it). For each text: its colour as the
 // styles give it (faded by any opacity on the way up) against what is really painted behind it, read from a
