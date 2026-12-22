@@ -124,6 +124,7 @@ const GHOST_OPACITY = 0.25;
 const APART_MS = 280;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
 const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
+const PLAN_SLICE_FEW = 40; // ms: the same in a world of fewer parts, whose pictures are drawn sooner
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
 // free turning: how near a pole the camera may come (radians; the turn goes on past it)
@@ -2038,10 +2039,12 @@ export class Viewer {
   // plan of a large world (more than PLAN_STEPS_FROM parts) is worked out over many short turns of at most
   // PLAN_SLICE_MS (its solids, then SpreadWorld.plannedSteps), between which the page draws and takes touches;
   // when it is ready, the spread is aimed as it would have been at once. The same plan, only not all in one go.
+  // (2026-12-22: so are those of the ribcage and the spine, SpreadWorld.many, small as their worlds are: several plans
+  // are made there and the calmest is taken, and a broad muscle's held the page for seconds.)
   // True while it is on its way (the aim waits for it); false when it can be made at once.
   _planLater( id, ms, keep ) {
     const W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
-    if ( ! W || W.parts.size <= PLAN_STEPS_FROM || ( ! W.missing().length && W.ready( id ) ) ) return false;
+    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many ) || ( ! W.missing().length && W.ready( id ) ) ) return false;
     const j = this._planJob;
     if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
     const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
@@ -2050,7 +2053,7 @@ export class Viewer {
       const t = performance.now();
       try {
         let miss = job.g ? [] : W.missing();
-        while ( performance.now() - t < PLAN_SLICE_MS ) {
+        while ( performance.now() - t < ( W.parts.size > PLAN_STEPS_FROM ? PLAN_SLICE_MS : PLAN_SLICE_FEW ) ) {
           if ( miss.length ) { W.solid( miss.pop() ); continue; }
           // (the view turned meanwhile: the plan is made for the new one)
           if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
