@@ -3204,7 +3204,9 @@ export const CHECKS = [
     async run( t ) {
       const VIEWS = [
         // (stays: what cannot be seen from any side, under the thigh's muscles and inside the knee, keeps the side it has had)
-        { sec: 'mix-lower_limb--bone-muscle-ligament', picks: { patella_r: 'front', 'lig.patellar_r': 'front', 'muscle.tibialis_anterior_r': 'front', tibia_r: 'front', 'muscle.gluteus_maximus_r': 'back', metatarsal_1_r: '' }, stays: [ 'muscle.vastus_intermedius_r', 'muscle.popliteus_r', 'lig.anterior_cruciate_r' ] },
+        // (again: a part the camera stands on is framed again from the same side when the window is turned, whatever has been
+        // switched off since: without that the femur turned by 118 degrees)
+        { sec: 'mix-lower_limb--bone-muscle-ligament', picks: { patella_r: 'front', 'lig.patellar_r': 'front', 'muscle.tibialis_anterior_r': 'front', tibia_r: 'front', 'muscle.gluteus_maximus_r': 'back', metatarsal_1_r: '' }, stays: [ 'muscle.vastus_intermedius_r', 'muscle.popliteus_r', 'lig.anterior_cruciate_r' ], again: 'femur_r' },
         { sec: 'mix-lower_limb--bone-muscle-ligament', left: true, picks: { patella_r: 'front', 'muscle.tibialis_anterior_r': 'front' } },
         { sec: 'mix-upper_limb--bone-muscle-ligament', picks: { 'muscle.biceps_brachii_r': 'front', 'muscle.palmaris_longus_r': 'front', 'muscle.triceps_brachii_r': 'back', humerus_r: '' }, stays: [ 'muscle.supinator_r', 'lig.annular_radius_r' ] },
         // (stays: what lies deep, inside the voice box and under the jaw muscles, keeps the side it lies on)
@@ -3212,7 +3214,7 @@ export const CHECKS = [
         // (the ear bones lie inside the temporal bones: looked at from their own side, from close by)
         { sec: 'skull', picks: {}, stays: [ 'temporal_bone_r', 'mandible', 'occipital_bone', 'zygomatic_bone_l', 'parietal_bone_r', 'malleus_r', 'incus_l', 'stapes_r' ] },
       ];
-      await Promise.all( VIEWS.map( async ( { sec, left = false, picks, stays = [] } ) => {
+      await Promise.all( VIEWS.map( async ( { sec, left = false, picks, stays = [], again = null } ) => {
         const { ctx, page: p } = await t.open( '?section=' + sec + '&level=low' );
         await p.waitForFunction( ( ids ) => window.skullApp?.viewer?.level && ids.every( ( id ) => window.skullApp.viewer.parts.has( id ) ), [ ...Object.keys( picks ), ...stays ], { timeout: 240000 } ); await L.dismissHints( p );
         const r = await p.evaluate( async ( [ ids, stays, left ] ) => {
@@ -3244,6 +3246,15 @@ export const CHECKS = [
         }
         for ( const [ id, turned ] of r.turned ) t.ok( turned <= 1, name + ': ' + id + ' keeps its usual side (' + turned + ' degrees from it)' );
         if ( r.n ) t.ok( r.poor.length <= 0.08 * r.n, name + ': of ' + r.n + ' parts that can be seen from outside, ' + r.poor.length + ' would be looked at from a side that shows less than a third of what their best one does (at most 8%)', r.poor.slice( 0, 8 ).join( ', ' ) );
+        if ( again ) {
+          const eye = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let w = 0, n = 0; w < 80 && n < 3; w ++ ) { await new Promise( ( ok ) => setTimeout( ok, 120 ) ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } return v._eyeDir(); } );
+          await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), again ); await p.waitForTimeout( 500 );
+          const a = await eye();
+          await p.evaluate( () => document.querySelector( '#layer-bar .layer-bar-chip[data-layer="muscle"]' ).click() ); await p.waitForTimeout( 800 );
+          await p.setViewportSize( { width: 1080, height: 810 } ); await p.waitForTimeout( 800 );
+          const b = await eye(), deg = Math.acos( Math.min( 1, ( a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) / Math.hypot( ...a ) / Math.hypot( ...b ) ) ) * 180 / Math.PI;
+          t.ok( deg < 1, name + ': ' + again + ' stays seen from its side when the muscles are switched off and the window is turned (' + deg.toFixed( 1 ) + ' degrees)' );
+        }
         await ctx.close();
       } ) );
     },

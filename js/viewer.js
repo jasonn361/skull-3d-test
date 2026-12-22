@@ -475,6 +475,7 @@ export class Viewer {
       if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
     } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
+    this.focusSide = null; // and the side found for it then (js/side.js): { id, theta, phi, study }
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
@@ -3020,10 +3021,15 @@ export class Viewer {
     if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
+    const stay = ! side && this.keepAngle && this.spreadOnSelect;
+    // The camera stands on this part already (the window was turned, a panel opened): it is framed again from the side
+    // found for it then. What is drawn may have changed since (a layer switched off), and the view would turn for it.
+    const s = this.focusSide, again = ! side && ! stay && id === this.focusId && s && s.id === id && s.study === this.studySide ? s : null;
     this.focusId = id;
     this.framed = false;
-    const stay = ! side && this.keepAngle && this.spreadOnSelect;
-    this.flyTo( { ...this.poseOf( [ id ], stay ? this._direction() : side ), keepRoll: stay }, ms );
+    const pose = this.poseOf( [ id ], stay ? this._direction() : side || again );
+    this.focusSide = side || stay ? null : { id, theta: pose.theta, phi: pose.phi, study: this.studySide };
+    this.flyTo( { ...pose, keepRoll: stay }, ms );
   }
 
   // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
