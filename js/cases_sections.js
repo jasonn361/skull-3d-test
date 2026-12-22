@@ -53,16 +53,17 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
   for ( const value of [ 'vi', 'en' ] ) {
     setLang( value );
     await wait( 40 );
-    const bar = $( 'topbar' );
-    const boxes = [ bar.querySelector( '.brand' ), $( 'views' ), $( 'btn-display' ), $( 'lang-seg' ) ].map( ( el ) => el.getBoundingClientRect() );
-    const W = document.documentElement.clientWidth;
-    const fits = boxes.every( ( rect ) => rect.width > 0 && rect.left >= - 0.5 && rect.right <= W + 0.5 );
-    const row = Math.max( ...boxes.map( ( rect ) => rect.top ) ) < Math.min( ...boxes.map( ( rect ) => rect.bottom ) );
-    const noOverlap = boxes.slice( 1 ).every( ( rect, i ) => boxes[ i ].right <= rect.left + 0.5 );
+    // (redesign) the frame: the rail, the stage's strips and the views inside the window, none over another; the
+    // region's button in the list's head
+    const seen = ( el ) => !! el && ! el.hidden && el.getClientRects().length > 0 && el.offsetHeight > 0;
+    const parts = [ $( 'rail' ), $( 'views' ), ...$( 'topbar' ).children ].filter( seen ), boxes = parts.map( ( el ) => el.getBoundingClientRect() );
+    const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+    const fits = boxes.every( ( r ) => r.width > 0 && r.left >= - 0.5 && r.top >= - 0.5 && r.right <= W + 0.5 && r.bottom <= H + 0.5 );
+    const noOverlap = boxes.every( ( a, i ) => boxes.every( ( b, k ) => k <= i || a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5 ) );
     const title = $( 'section-btn' );
     const label = textIn( section.titleKey || section.labelKey, value ); // (brief 64: a long name has a short one on the button)
-    result.layouts[ value ] = { fits, row, noOverlap, width: W, overflow: bar.scrollWidth - bar.clientWidth };
-    verify( 'section top bar fits (' + value + ')', fits && ( W < 810 || ( row && noOverlap ) ) && bar.scrollWidth <= bar.clientWidth + 1, result.layouts[ value ] );
+    result.layouts[ value ] = { fits, noOverlap, width: W, overflow: document.documentElement.scrollWidth - W };
+    verify( 'section frame fits: rail, strips and views (' + value + ')', fits && noOverlap && document.documentElement.scrollWidth <= W, result.layouts[ value ] );
     verify( 'section title identifies the current section (' + value + ')', !! title && title.textContent.includes( label ) );
     const name = title?.querySelector( '.section-name' );
     verify( 'section title shows the whole name, not cut (' + value + ')', !! name && name.scrollWidth <= name.clientWidth + 0.5,
@@ -584,18 +585,18 @@ async function runFramingCases( app, verify, stage, result ) {
     const mx = 0.08 * fw, my = 0.08 * fh;
     const small = section.smallPartRule( viewer.parts.get( id ).def );
     const size = Math.max( bx.r - bx.l, bx.b - bx.t ) / Math.min( fw, fh );
-    const corner = rect( $( 'corner' ) );
+    const foot = rect( $( 'views' ) ); // (redesign: the views stand at the stage's foot)
     const cx = ( bx.l + bx.r ) / 2, cy = ( bx.t + bx.b ) / 2, reach = Math.hypot( bx.r - bx.l, bx.b - bx.t ) / 2 + 90;
     const arrows = [ ...document.querySelectorAll( '#rails button' ) ].map( rect ).filter( Boolean );
     const hits = ( a, c ) => !! c && a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t;
-    const arrowsOk = arrows.every( ( a ) => a.l >= free.l && a.r <= free.r && a.t >= free.t && a.b <= free.b && ! hits( a, corner )
+    const arrowsOk = arrows.every( ( a ) => a.l >= free.l && a.r <= free.r && a.t >= free.t && a.b <= free.b && ! hits( a, foot )
       && Math.hypot( ( a.l + a.r ) / 2 - cx, ( a.t + a.b ) / 2 - cy ) <= reach );
     const inside = bx.l >= free.l + mx && bx.r <= free.r - mx && bx.t >= free.t + my && bx.b <= free.b - my;
     const row = { id, box: [ bx.l, bx.t, bx.r, bx.b ].map( Math.round ), free: [ free.l, free.t, free.r, free.b ].map( Math.round ),
       size: + size.toFixed( 3 ), small, arrows: arrows.map( ( a ) => [ Math.round( a.l ), Math.round( a.t ) ] ), rails: viewer.rails.length,
       distance: + viewer.camera.position.distanceTo( viewer.controls.target ).toFixed( 3 ) };
     rows.push( row );
-    verify( 'section framing: ' + id + ' fits the free area with a margin' + ( small ? ', not too large' : '' ) + ', arrows near it and clear of the corner',
+    verify( 'section framing: ' + id + ' fits the free area with a margin' + ( small ? ', not too large' : '' ) + ', arrows near it and clear of the views',
       inside && ( ! small || size <= 0.4 ) && arrowsOk && viewer.rails.length > 0 && arrows.length > 0, row );
   }
   viewer.cancelApartSoon();

@@ -22,7 +22,7 @@
 export function fitAudit( opt ) {
   opt = opt || {};
   const W = innerWidth, H = innerHeight, TOL = 0.75;
-  const POPUPS = '#display-menu, #lang-menu, #section-list, .np-pop, #note-bg-menu, .note-hold, #hint, #notice, #install-hint, .install-hint, [role="menu"], [role="dialog"], [role="listbox"], [role="tooltip"]';
+  const POPUPS = '#display-menu, #lang-menu, #layer-pop, #section-list, .np-pop, #note-bg-menu, .note-hold, #hint, #notice, #install-hint, .install-hint, [role="menu"], [role="dialog"], [role="listbox"], [role="tooltip"]';
   const CONTROLS = 'button, a[href], summary, label, [role="tab"], [role="button"], [role="switch"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="radio"], [role="checkbox"]';
   const CHOSEN = '[aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-checked="true"], .on, .active, .sel, .selected, .current';
   const st = new Map(), rc = new Map();

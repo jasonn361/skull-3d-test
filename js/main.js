@@ -387,7 +387,7 @@ async function start() {
     // (another module's opening or closing of the parts list is not the student's own choice: it is not remembered)
     showHome: () => setPage( 'home' ),
     setPartsOpen: ( open ) => setPartsOpen( open, { remember: false } ), setDrawerOpen: ( open ) => setPartsOpen( open, { remember: false } ),
-    restoreParts: () => setPartsOpen( listStays() && ! state.listFolded, { remember: false } ), openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
+    restoreParts: () => setPartsOpen( listStays() && ! state.listFolded, { remember: false } ), openGroupCard, menu, sectionMenu, treeReady, WIDE, FEW, PHONE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
     // (redesign) a feature's own button stands in the side rail, above the gap ("Ôn tập": feat_review.js)
     topbar: { addButton: ( button ) => $( 'rail-gap' ).before( button ) },
