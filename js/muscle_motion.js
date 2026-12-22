@@ -90,7 +90,12 @@ export class MuscleMotion {
   }
 
   get ok() { return this.motions.length > 0 || this.contracts.length > 0; }
-  get affected() { return new Set( [ ...this.shortening, ...this.stretched, ...this.pulled ] ); }
+  // (with their tendons, where such a one is a part of its own: data.tendons, { tendon: [its muscles] }; tools/motions/attached.py)
+  get affected() {
+    const on = new Set( [ ...this.shortening, ...this.stretched, ...this.pulled ] );
+    for ( const [ id, of ] of Object.entries( this.data.tendons || {} ) ) if ( this.v.parts.has( id ) && of.some( ( m ) => on.has( m ) ) ) on.add( id );
+    return on;
+  }
   // the parts that others pull along by more than 1 mm at the full action: led, all of them; pulled, those that neither
   // work with the movement nor against it
   get led() {

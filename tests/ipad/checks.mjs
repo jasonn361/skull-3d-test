@@ -4,6 +4,7 @@ import * as L from './lib.mjs';
 import { carriedCheck } from './layers_fn.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
+import { everyPlay, tendonsSeen } from './play_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -3056,8 +3057,8 @@ export const CHECKS = [
       // [ view, muscle, looked at from (degrees round the body: 0 in front, 180 behind), does it turn ]
       const VIEWS = [
         [ 'mix-lower_limb--bone-muscle', [ [ 'muscle.gastrocnemius_r', 180, false ], [ 'muscle.gastrocnemius_r', 0, true ] ] ],
-        // (the pronator quadratus lies under the tendons: seen through them from in front, no turn)
-        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ], [ 'muscle.pronator_quadratus_r', 0, false ], [ 'muscle.pronator_quadratus_r', 180, true ] ] ],
+        // (the pectoralis minor lies under the major: seen through it from in front, no turn)
+        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ], [ 'muscle.pectoralis_minor_r', 0, false ], [ 'muscle.pectoralis_minor_r', 180, true ] ] ],
         [ 'mix-vertebral_column--bone-muscle', [ [ 'muscle.latissimus_dorsi_r', 180, false ] ] ],
       ];
       for ( const [ sec, cases ] of VIEWS ) {
@@ -3098,7 +3099,7 @@ export const CHECKS = [
         }, [ group, bone ] );
         t.ok( bone ? g.play && g.moved > 0.3 : ! g.play, group + ( bone ? ': the group\'s card plays their movement' : ': muscles without a movement in common have no Play' ), JSON.stringify( g ) );
         if ( sec.startsWith( 'mix-upper_limb' ) ) {
-          // (coordinator, 2026-12-22) what lies in front of a covered muscle goes see-through while its Play runs and comes
+          // (coordinator, 2026-12-22) what hides a deep muscle goes see-through while its Play runs and comes
           // back after. Nothing is hidden by it, what the person hid and the layers stay as they are; the landmark colours step back
           // and return, their switch stays on
           const r = await page.evaluate( async () => {
@@ -3106,10 +3107,10 @@ export const CHECKS = [
             const list = ( f ) => [ ...v.parts ].filter( ( [ , p ] ) => p.mesh && f( p ) ).map( ( [ id ] ) => id );
             const own = () => JSON.stringify( [ list( ( p ) => p.hidden ), [ ...v.layerOff ], !! v.keeping, window.skullApp.state.landmarks ] );
             const now = () => ( { own: own(), faded: list( ( p ) => p.faded ), shown: list( ( p ) => p.mesh.visible ).length, quiet: !! lm.regions.quiet } );
-            window.skullApp.pickFromList( 'muscle.pronator_quadratus_r' ); await wait( 1500 );
+            window.skullApp.pickFromList( 'muscle.pectoralis_minor_r' ); await wait( 1500 );
             if ( v.apartPending ) v.cancelApartSoon(); if ( v.apart?.on ) v.setApart( false, 0 );
             v.hide( 'muscle.palmaris_longus_r' ); lm.setGlobal( true );
-            v.flyTo( { theta: 0, phi: 85 * Math.PI / 180, radius: 1.4, target: v.partCenter( 'muscle.pronator_quadratus_r' ) }, 0 ); await wait( 500 );
+            v.flyTo( { theta: 0, phi: 85 * Math.PI / 180, radius: 1.4, target: v.partCenter( 'muscle.pectoralis_minor_r' ) }, 0 ); await wait( 500 );
             const before = now(); document.getElementById( 'motion-play' ).click(); await wait( 900 );
             const during = now(); document.getElementById( 'motion-play' ).click(); await wait( 100 );
             v.select( null ); await wait( 900 );
@@ -3117,7 +3118,7 @@ export const CHECKS = [
             return { before, during, after };
           } );
           const { before, during, after } = r;
-          t.ok( ! before.faded.length && during.faded.length > 0 && during.shown === before.shown && ! during.faded.includes( 'muscle.pronator_quadratus_r' ), 'what lies in front of the pronator quadratus goes see-through, nothing is hidden', before.shown + ' -> ' + during.shown + ' shown, see-through: ' + during.faded.join( ' ' ) );
+          t.ok( ! before.faded.length && during.faded.length > 0 && during.shown === before.shown && ! during.faded.includes( 'muscle.pectoralis_minor_r' ), 'what lies in front of the pectoralis minor goes see-through, nothing is hidden', before.shown + ' -> ' + during.shown + ' shown, see-through: ' + during.faded.join( ' ' ) );
           t.ok( ! after.faded.length && after.shown === before.shown, 'after the Play it is all back', after.faded.join( ' ' ) + ' ' + after.shown + ' of ' + before.shown );
           t.ok( during.own === before.own && after.own === before.own, 'what the person hid, the layers and the landmark switch stay as they are', [ before, during, after ].map( ( x ) => x.own ).join( ' | ' ).slice( 0, 300 ) );
           t.ok( ! before.quiet && during.quiet && ! after.quiet, 'the landmark colours step back during the Play and return', [ before, during, after ].map( ( x ) => x.quiet ).join( ' ' ) );
@@ -3148,6 +3149,43 @@ export const CHECKS = [
           t.ok( hand.shown && hand.x > 0 && hand.x < hand.w && hand.y > hand.bar - 10 && hand.y < hand.card, 'the raised arm is in the picture down to the fingers', JSON.stringify( hand ) );
         }
         await t.shot( 'playview-' + sec.split( '--' )[ 0 ], page );
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // (person 2026-12-22: "Some of the tendons disappear when the animation play loke the achilles heel", "Some animations ghost
+    // adjacent muscles", "Even the muscles that are affected") Every Play there is, from the view it opens in (js/play_view.js).
+    id: 'playsolid', title: 'While a muscle plays, tendons, neighbours and the muscles that take part stay as they are', orientations: [ 'portrait' ],
+    async run( t ) {
+      // [ view, how many Plays it has at least, tendons of a muscle that are parts of their own, [ muscle, tendons that have to be
+      // seen all along ] ]
+      const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], sheath = [ 'muscle.linea_alba', 'muscle.rectus_sheath_r' ];
+      const VIEWS = [
+        [ 'mix-lower_limb--bone-muscle', 60, { 'muscle.gastrocnemius_r': calcaneal, 'muscle.soleus_r': calcaneal, 'muscle.tensor_fasciae_latae_r': tract, 'muscle.gluteus_maximus_r': tract },
+          [ [ 'muscle.soleus_r', calcaneal ], [ 'muscle.gastrocnemius_r', [ ...calcaneal, 'muscle.gastrocnemius_r' ] ], [ 'muscle.vastus_intermedius_r', tract ], [ 'muscle.extensor_hallucis_longus_r', [ 'muscle.extensor_digitorum_longus_r' ] ] ] ],
+        [ 'mix-upper_limb--bone-muscle', 55, {}, [ [ 'muscle.supinator_r', [ 'muscle.extensor_carpi_radialis_longus_r', 'muscle.extensor_digitorum_r' ] ] ] ],
+        [ 'mix-skull-vertebral_column--bone-muscle', 90, { 'muscle.frontalis_r': galea, 'muscle.occipitalis_r': galea }, [ [ 'muscle.frontalis_r', galea ] ] ],
+        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': sheath }, [ [ 'muscle.rectus_abdominis_r', sheath ] ] ],
+      ];
+      for ( const [ sec, least, tendonsOf, cases ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + sec );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && [ ...window.skullApp.viewer.parts.keys() ].some( ( k ) => k.startsWith( 'muscle.' ) ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        const all = await page.evaluate( everyPlay, tendonsOf );
+        t.ok( all.plays >= least, sec + ': ' + all.plays + ' Plays, ' + all.through.length + ' make something see-through', all.through.join( '; ' ) );
+        t.ok( ! all.bad.length, sec + ': only what hides a deep muscle goes see-through, never what takes part, a tendon or its bones', all.bad.slice( 0, 12 ).join( '; ' ) );
+        t.ok( ! all.pale.length, sec + ': no tendon in the picture is lost to it', all.pale.slice( 0, 12 ).join( '; ' ) );
+        t.ok( ! all.gone.length, sec + ': "Show only affected muscles" leaves all that take part, with their tendons', all.gone.slice( 0, 12 ).join( '; ' ) );
+        for ( const [ id, tendons ] of cases ) {
+          const r = await page.evaluate( tendonsSeen, { id, tendons } );
+          for ( const k of tendons ) {
+            const x = r?.tendons[ k ];
+            t.ok( x && x.rest > 50 && Math.min( ...x.play ) > 0.6 * x.rest, id + ' plays: the tendon of ' + k + ' stays in sight', JSON.stringify( x ) );
+          }
+          await t.shot( 'playsolid-' + id.replace( 'muscle.', '' ), page );
+        }
         await ctx.close();
       }
     },
