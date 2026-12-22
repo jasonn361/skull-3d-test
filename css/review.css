@@ -43,8 +43,8 @@ body.reviewing:not(.rv-card-front) #hint { display: none; }
 .rv-note { margin: 0 0 12px; color: var(--muted); }
 .rv-seg { display: flex; gap: 2px; margin: 0 0 14px; }
 .rv-label { margin: 0 0 6px; font-size: 13px; color: var(--muted, inherit); }
-/* (4 px at the sides: "20 questions" stands on one line, as "20 câu" does) */
-.rv-seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 4px; background: var(--hover); }
+/* (14 px as the card's chips: "20", "40" and "60 questions" stand on one line on every iPad, as "20 câu" does) */
+.rv-seg-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 3px; background: var(--hover); font-size: 14px; }
 /* one of several: the filled pill of the card's tabs; a switch that is on: the blue tint and line of a chosen layer */
 .rv-seg-btn[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
 .rv-toggle[aria-pressed="true"], .rv-btn.chosen { background: color-mix(in srgb, var(--hl) 12%, var(--panel-solid)); color: var(--hl-ink); box-shadow: inset 0 0 0 1.5px var(--hl); }
@@ -96,6 +96,8 @@ body.reviewing:not(.rv-card-front) #hint { display: none; }
 
 /* the mock exam (exam.js) */
 .rv-exam { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* (on the dashboard its section has the line: two lines with an empty band between them stood above its title) */
+.dash-sec > .rv-exam { margin-top: 0; padding-top: 0; border-top: 0; }
 /* "Study one part" (2026-12-15) */
 .rv-part { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .rv-select { display: block; width: 100%; min-height: 44px; margin: 6px 0; padding: 8px 10px; font: inherit; font-size: 16px;

@@ -2052,6 +2052,9 @@ function syncApart() {
   if ( b.getAttribute( 'aria-pressed' ) !== pressed ) b.setAttribute( 'aria-pressed', pressed );
   b.disabled = ! on && ! viewer.canApart();
   if ( w.dataset.t !== key || w.textContent !== t( key ) ) { w.dataset.t = key; w.textContent = t( key ); }
+  // (the button keeps the width of the longer of its two words: css/app.css #btn-apart::after)
+  const other = t( on ? 'apart' : 'together' );
+  if ( b.dataset.other !== other ) b.dataset.other = other;
   const amt = $( 'spread-amount' );
   if ( amt ) {
     const show = !! viewer.apart.on, turns = amt.hidden === show;

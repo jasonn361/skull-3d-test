@@ -521,7 +521,8 @@ html.np-open #hint { display: none; }
 .np-lm-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
 .np-lm-canvas { display: block; border-radius: 10px; touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab; }
 .np-lm-hint { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; max-width: 300px; }
-.np-lm-name { margin: 2px 0 0; font-size: 15px; font-weight: 650; text-align: center; max-width: 300px; }
+/* (in its landmark's colour, drawn towards the words' colour until it reads on the light and on the dark box) */
+.np-lm-name { margin: 2px 0 0; font-size: 15px; font-weight: 650; text-align: center; max-width: 300px; color: color-mix(in srgb, var(--c) 55%, var(--text)); }
 /* brief 48: her note pages as one book: the page before over the sheet, the next page under it,
    with a labelled join between two pages (js/notes_book.js) */
 .nb-leaf { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; will-change: transform; overflow: visible; }
@@ -578,7 +579,8 @@ html.np-open #hint { display: none; }
 .lg-seg-btn:disabled { opacity: 0.45; }
 .lg-foot { position: sticky; bottom: -12px; display: flex; align-items: center; gap: 8px; margin: 4px -12px -12px; padding: 8px 12px 12px; background: var(--panel-solid); border-top: 1px solid var(--line); }
 .lg-foot .lg-seg { flex: 1; min-width: 0; }
-@container note-bg (max-width: 269px) { #note-bg-menu.inline .lg-seg { grid-template-columns: minmax(0, 1fr); } }
+/* (one under the other in a card's column: "Names + core landmarks" stood on three lines in a third of it) */
+@container note-bg (max-width: 340px) { #note-bg-menu.inline .lg-seg { grid-template-columns: minmax(0, 1fr); } }
 /* (redesign) in the card the three choices take the whole width and the button its own row under them: side by
    side each choice was a 44 px column its words did not fit */
 #note-bg-menu.inline .lg-foot { flex-wrap: wrap; border-radius: 0 0 14px 14px; }

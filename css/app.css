@@ -426,7 +426,15 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 .card-actions button svg { flex: none; }
 /* (a label is never cut: one that does not fit its half of the row takes two lines) */
 .card-actions button > span { min-width: 0; overflow-wrap: break-word; }
+/* (and one that needs a little more than its share of the row gets it: "Xem bên trong" stood on two lines where
+   "See inside" stood on one) */
+@media (min-width: 1000px) { .card-actions { grid-template-columns: minmax(max-content, 0.9fr) minmax(max-content, 1.1fr); } }
+@media (min-width: 1000px) and (max-width: 1060px) { .card-actions button { gap: 5px; padding: 4px 6px; } }
 @media (hover: hover) { .card-actions button:hover { background: var(--line); } }
+/* the spread button says "Spread apart" or "Put back" and is always as wide as the longer of the two (data-other
+   holds the word that is not shown: main.js): pressing it neither moves the other buttons nor turns one row into two */
+#btn-apart:not([hidden]) { display: inline-grid; grid-template-columns: auto auto; align-content: center; row-gap: 0; }
+#btn-apart::after { content: attr(data-other); grid-column: 2; height: 0; overflow: hidden; visibility: hidden; }
 /* "Spread apart" on: "Put back", drawn in the selection colour */
 #btn-apart[aria-pressed="true"] { background: color-mix(in srgb, var(--hl) 12%, transparent); color: var(--hl-ink); box-shadow: inset 0 0 0 1.5px var(--hl); }
 /* the jump chips: one tap opens a section of the card and brings it into view */
@@ -859,11 +867,15 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
   .card-meta { margin-top: 0; }
   #card-alt, #card-latin { flex: 0 1 auto; margin-right: 12px; }
   /* the buttons in one row; two rows of three when a label does not fit (main.js) */
-  .card-actions { display: flex; flex-wrap: nowrap; margin-top: 10px; }
-  .card-actions button { flex: 1 1 auto; justify-content: center; padding: 4px 8px; font-size: 14px; white-space: nowrap; }
+  .card-actions { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 10px; }
+  .card-actions button { flex: 1 1 auto; justify-content: center; padding: 4px 6px; font-size: 14px; white-space: nowrap; }
+  /* (the sign and the word stay together in the button's middle) */
+  #btn-apart > svg { justify-self: end; }
+  #btn-apart > span { justify-self: start; }
+  #btn-apart::after { grid-column: 1 / -1; padding-left: 24px; }
   .card-actions.fit-test button { flex: 0 0 auto; }
   .card-actions.two-rows { flex-wrap: wrap; }
-  .card-actions.two-rows button { flex: 1 1 calc(33.333% - 6px); }
+  .card-actions.two-rows button { flex: 1 1 calc(33.333% - 4px); }
   /* peek: the handle, the head and the buttons; no body */
   #card.peek #card-body, #card.peek #card-tabs, #card.peek .card-meta, #card.peek #keep-hint { display: none !important; }
   /* sizes for the heights are read with the body at its natural size */
@@ -1015,7 +1027,9 @@ html.no3d #section-list { display: none; }
 #card-depth { margin: 2px 2px 6px; box-shadow: none; }
 .section-description, .section-fact { margin: 0 0 8px; overflow-wrap: break-word; }
 .section-scale-note { margin: 4px 0 8px; font-size: 0.9em; font-style: italic; color: var(--muted); }
-.section-fact-lines { margin: 10px 0; padding-left: 20px; }
+/* (as the lines above them: the same place, the same dots) */
+.section-fact-lines { margin: 10px 0; padding-left: 18px; }
+.section-fact-lines li::marker { color: var(--hl); }
 .section-card-badge, .tree-name-draft {
   display: inline-block; padding: 1px 6px; border: 1px solid var(--line); border-radius: 8px;
   font-size: 12px; font-weight: 500; color: var(--muted);
@@ -1340,6 +1354,8 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   #card-path, #card-facts { order: 2; }
   .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-actions button { justify-content: flex-start; padding: 4px 10px; font-size: 13.5px; white-space: normal; }
+  #btn-apart > svg { justify-self: start; }
+  #btn-apart::after { grid-column: 2; padding-left: 0; }
   /* (peek: the steps and the name; the buttons come with the next height) */
   #card.peek .card-actions { display: none; }
   /* (the chip above it says "Overview" already: its first lines, a muscle's Play among them, stand higher) */
