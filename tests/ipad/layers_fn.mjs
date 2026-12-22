@@ -45,3 +45,26 @@ export const carriedCheck = async (id) => {
     rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
     return { id, moved_bones: moved.length, layers: [...layers], points: pts, left: left.length, e: left.slice(0, 6) };
   };
+
+// how far every part but the bones and teeth goes in a muscle's Play (its farthest point, in mm), to hold the same view with
+// and without the bones layer side by side
+export const movedCheck = async (id) => {
+    const app = window.skullApp, v = app.viewer, wait = (ms) => new Promise(r => setTimeout(r, ms));
+    app.pickFromList(id); await wait(1500);
+    for (let w = 0, lv = null, still = 0; w < 100 && still < 5; w++) { await wait(200); if (!v.tween && v.level === lv) still++; else still = 0; lv = v.level; }
+    const rng = document.getElementById('motion-range'); if (!rng) return null;
+    if (v.apart?.on) { v.setApart(false, 0); await wait(100); }
+    rng.value = '1'; rng.dispatchEvent(new Event('input')); await wait(800);
+    const out = {};
+    for (const [k, q] of v.parts) {
+      if (!q.mesh || ['bone', 'cartilage', 'tooth'].includes(q.def.layer || 'bone') || /^(teeth|tooth)/.test(q.def.class || '')) continue;
+      const g = q.mesh.geometry, now = g.getAttribute('position').array, rest = g.userData.bent && g.userData.restPos ? g.userData.restPos : now, W = q.mesh.matrix.elements; let far = 0;
+      for (let i = 0; i < now.length; i += 9) {
+        const x = now[i], y = now[i + 1], z = now[i + 2];
+        far = Math.max(far, Math.hypot(W[0] * x + W[4] * y + W[8] * z + W[12] - rest[i], W[1] * x + W[5] * y + W[9] * z + W[13] - rest[i + 1], W[2] * x + W[6] * y + W[10] * z + W[14] - rest[i + 2]));
+      }
+      out[k] = +(far * 1000).toFixed(1);
+    }
+    rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
+    return { layers: Object.fromEntries([...v.parts].filter(([k]) => out[k] > 1).map(([k, q]) => [q.def.layer, 1])), out, region: Object.fromEntries((app.manifest.members || []).map((m) => [m.id, m.parts])) };
+  };

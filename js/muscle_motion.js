@@ -40,6 +40,9 @@ export class MuscleMotion {
   // viewer: the Viewer; data: motions.json; muscleIds: the acting part; group: what a group's card plays (data.plays), or none
   constructor( viewer, data, muscleIds, group = null ) {
     this.v = viewer;
+    // the parts a Play reckons with: the view's own, and where the bones layer is left out its bones too, which are never
+    // drawn (js/viewer.js playParts, 2026-12-22)
+    this.parts = viewer.playParts ? new Map( [ ...viewer.parts, ...viewer.playParts ] ) : viewer.parts;
     this.data = data;
     // a group (muscleIds: its members): the movement its muscles share, and those that make it (tools/motions/groups.py)
     this.acting = new Set( group ? group.acting : [ muscleIds ].flat() );
@@ -119,11 +122,11 @@ export class MuscleMotion {
     for ( const [ id, j ] of Object.entries( joins || {} ) ) {
       const at = ( typeof j.at?.[ 0 ] === 'number' ? [ j.at ] : j.at || [] ).map( ( a ) => new THREE.Vector3( ...a ) );
       const own = Array.isArray( j.parts ) ? Object.fromEntries( j.parts.map( ( p ) => [ p, {} ] ) ) : j.parts || {};
-      const parts = Object.entries( own ).filter( ( [ p ] ) => this.v.parts.get( p )?.def?.bbox );
+      const parts = Object.entries( own ).filter( ( [ p ] ) => this.parts.get( p )?.def?.bbox );
       // (the sheets that share a line between two bones go by the same bones, those near the whole of them: the rectus and the
       // transversus over one another did not count the same ribs, and slid apart)
       if ( j.between ) {
-        const own = parts.map( ( [ p ] ) => this.v.parts.get( p ) ), of = ( far, k ) => far( ...own.map( ( q ) => q.def.bbox[ far === Math.min ? 'min' : 'max' ][ k ] ) );
+        const own = parts.map( ( [ p ] ) => this.parts.get( p ) ), of = ( far, k ) => far( ...own.map( ( q ) => q.def.bbox[ far === Math.min ? 'min' : 'max' ][ k ] ) );
         const box = { min: [ 0, 1, 2 ].map( ( k ) => of( Math.min, k ) ), max: [ 0, 1, 2 ].map( ( k ) => of( Math.max, k ) ) };
         for ( const q of own ) q._skinBox = box;
       }
@@ -131,7 +134,7 @@ export class MuscleMotion {
     }
     const lead = new Set( this.acting );
     // (a part pulls only where it reaches, within 2 cm: one half of the lips does not pull the other half's corner by itself)
-    const pulls = ( j, p ) => { const b = this.v.parts.get( p ).def.bbox; return lead.has( p ) && j.parts.find( ( [ q ] ) => q === p )[ 1 ].leads !== false && j.at.some( ( a ) => Math.hypot( ...a.toArray().map( ( x, k ) => Math.max( 0, b.min[ k ] - x, x - b.max[ k ] ) ) ) < 0.02 ); };
+    const pulls = ( j, p ) => { const b = this.parts.get( p ).def.bbox; return lead.has( p ) && j.parts.find( ( [ q ] ) => q === p )[ 1 ].leads !== false && j.at.some( ( a ) => Math.hypot( ...a.toArray().map( ( x, k ) => Math.max( 0, b.min[ k ] - x, x - b.max[ k ] ) ) ) < 0.02 ); };
     while ( left.length ) {
       const now = left.filter( ( j ) => j.parts.some( ( [ p ] ) => pulls( j, p ) ) );
       if ( ! now.length ) break;
@@ -161,7 +164,7 @@ export class MuscleMotion {
     const known = ( this._moving ||= new Map() ).get( m );
     if ( known ) return known;
     const l = m.moving || this.data.joints[ m.joint ].moving || [];
-    const twins = l.includes( 'manubrium' ) ? l.map( ( id ) => id.replace( /_r$/, '_l' ) ).filter( ( id ) => this.v.parts.get( id )?.def.mirror_of && ! l.includes( id ) ) : [];
+    const twins = l.includes( 'manubrium' ) ? l.map( ( id ) => id.replace( /_r$/, '_l' ) ).filter( ( id ) => this.parts.get( id )?.def.mirror_of && ! l.includes( id ) ) : [];
     const all = twins.length ? [ ...l, ...twins ] : l;
     this._moving.set( m, all );
     return all;
@@ -183,7 +186,7 @@ export class MuscleMotion {
   // they pull on and of the moving bones' on their way, in the model's own frame; and way, the longest way that any of what
   // they move goes (none: a muscle that only shortens)
   extent() {
-    const out = [], c = new THREE.Vector3(), parts = this.v.parts, lead = this.lead, first = new Map(), way = new THREE.Vector3(), d = new THREE.Vector3();
+    const out = [], c = new THREE.Vector3(), parts = this.parts, lead = this.lead, first = new Map(), way = new THREE.Vector3(), d = new THREE.Vector3();
     this.lead = 1;
     const corners = ( b, M, id ) => {
       for ( let k = 0; b && k < 8; k ++ ) {
@@ -224,16 +227,16 @@ export class MuscleMotion {
       const M = this._turn( m, t );
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
       const moving = this.moving( m );
-      for ( const id of moving ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
+      for ( const id of moving ) if ( this.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
       // (person 2026-12-19 and 2026-12-22: "all layers should animate when they are turned on. The ligaments on fingers
       // are static when playing animation") every other layer's part that lies by a moving bone goes with the bones:
       // each of its points follows the bones nearest to it (as a muscle across two joints does, below). The rule is
       // by what a part is not (not a bone, a cartilage, a tooth, a muscle), so a new layer (vessels, organs) is carried
       // with no change here. A part whose box comes nowhere near a moving bone's box is passed by at once.
       let mvBoxes = null;   // (made only when another layer is in the view)
-      const boxes = () => ( mvBoxes ||= moving.map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
+      const boxes = () => ( mvBoxes ||= moving.map( ( b ) => this.parts.get( b )?.def.bbox ).filter( Boolean ) );
       const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && boxes().some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
-      for ( const [ id, part ] of this.v.parts ) {
+      for ( const [ id, part ] of this.parts ) {
         if ( this.drape?.has( id ) ) continue;   // (its shape comes ready made, below)
         if ( carried( part ) ) {
           if ( ! part.mesh || ! nearMoving( part ) ) continue;
@@ -253,7 +256,7 @@ export class MuscleMotion {
         // joint's plane they lie (the serratus and the pectoralis minor went round with the arm)
         // (a view without any bones gives no bone to ride on: there the side of the joint's plane decides, as before.
         // With bones in the view a muscle on no bone at all, the bulbospongiosus, stays still: it swung round with the back)
-        if ( ( touch.size || ( this._bonesShown ??= [ ...this.v.parts.values() ].some( ( q ) => isBone( q ) && q.mesh ) ) ) && ! onMoving && ! this.shortening.has( id ) && ! this.stretched.has( id ) ) continue;
+        if ( ( touch.size || ( this._bonesShown ??= [ ...this.parts.values() ].some( ( q ) => isBone( q ) && q.mesh ) ) ) && ! onMoving && ! this.shortening.has( id ) && ! this.stretched.has( id ) ) continue;
         if ( hi <= 0 && ! onMoving ) continue;
         if ( lo >= 0 && ! onStill ) whole( id );
         else get( id ).bends.push( { j, M, band: j.band || 0.02 } );
@@ -269,7 +272,7 @@ export class MuscleMotion {
     // of one joint plane after another (which tore a broad sheet such as the trapezius)
     for ( const [ id, e ] of plan ) {
       if ( ! e.bends.length ) continue;
-      const part = this.v.parts.get( id ), bones = part && this._carriers( part );
+      const part = this.parts.get( id ), bones = part && this._carriers( part );
       if ( ! bones?.length ) continue;
       e.skin = { bones, M: new Map() };
       e.M = null; // (the bones' own turns carry it)
@@ -281,7 +284,7 @@ export class MuscleMotion {
     // its ends stay on its rib and on the sternum (tools/motions/sternum.py carries the sternum with the ribs)
     // from the 6th, the cartilage joins the one above (interchondral joints; ribs 8-10 reach the sternum only through it), which bends too; a point that follows it follows that one's own
     // blend there, so each point's weights come down to ribs and sternum (clip check: 2 mm apart otherwise)
-    for ( const [ id, part ] of this.v.parts ) {
+    for ( const [ id, part ] of this.parts ) {
       const r = /^cartilage\.costal_(\d+)_([rl])$/.exec( id );
       if ( ! r || ! part.mesh ) continue;
       const ids = this._cartRigid( id );
@@ -296,7 +299,7 @@ export class MuscleMotion {
     for ( const id of this.shortening ) get( id ).k = THICKEN * u;
     for ( const id of this.stretched ) get( id ).k = - THIN * u;
     for ( const c of this.contracts ) get( c.muscle ).k *= c.swell ?? 1;
-    if ( this.drape ) for ( const id of this.drape.parts.keys() ) if ( this.v.parts.has( id ) ) plan.set( id, { M: null, bends: [], k: 0, drape: this.drape } );
+    if ( this.drape ) for ( const id of this.drape.parts.keys() ) if ( this.parts.has( id ) ) plan.set( id, { M: null, bends: [], k: 0, drape: this.drape } );
     return plan;
   }
 
@@ -320,7 +323,7 @@ export class MuscleMotion {
     const was = this.plan;
     this.plan = plan;   // (a point on a bent cartilage asks for the cartilage's own plan)
     // where a part, moved as the plan has it so far, takes a point of the place
-    const own = ( id, J ) => { const e = plan.get( id ), P = new THREE.Vector3().copy( J ); if ( ! e ) return P; this._bendOwn( this.v.parts.get( id ), e, J, P ); if ( e.pull ) this._pulls( this.v.parts.get( id ), e, J, P ); return e.M ? P.applyMatrix4( e.M ) : P; };
+    const own = ( id, J ) => { const e = plan.get( id ), P = new THREE.Vector3().copy( J ); if ( ! e ) return P; this._bendOwn( this.parts.get( id ), e, J, P ); if ( e.pull ) this._pulls( this.parts.get( id ), e, J, P ); return e.M ? P.applyMatrix4( e.M ) : P; };
     for ( const j of this.chain ) for ( const [ id, o ] of j.parts ) {
       const c = j.lead.includes( id ) && plan.get( id )?.contract;
       if ( c ) ( c.joins ||= [] ).push( { key: j.id, at: j.at, ...this._hold( j, id, o, j.at[ j.at.length >> 1 ] ) } );
@@ -330,7 +333,7 @@ export class MuscleMotion {
       const mid = j.at[ j.at.length >> 1 ];
       // each point of the place goes with those who pull; two that pull together do not add up past the stronger one.
       // With nobody pulling, it settles between its parts (each an equal spring)
-      const ends = j.between && this.motions.length && this.v.parts.has( j.between[ 0 ] ) ? j.between.map( ( b ) => plan.get( b )?.M ) : null;
+      const ends = j.between && this.motions.length && this.parts.has( j.between[ 0 ] ) ? j.between.map( ( b ) => plan.get( b )?.M ) : null;
       const to = j.at.map( ( J, i ) => {
         const D = new THREE.Vector3(); let most = 0;
         if ( ends ) {
@@ -343,7 +346,7 @@ export class MuscleMotion {
           if ( mv && this.acting.has( id ) ) d.set( ...( Array.isArray( mv[ 0 ] ) ? mv[ i ] : mv ) ).multiplyScalar( done );
           else if ( c && ! c.slit && this.acting.has( id ) ) {
             d.set( ...c.fixed ).sub( J );
-            if ( ! c.radial ) { const ax = _v1.set( ...( c.axis || this._axisFrom( this.v.parts.get( id ), _v2.set( ...c.fixed ) ) ) ).normalize(); d.copy( ax.multiplyScalar( d.dot( ax ) ) ); }
+            if ( ! c.radial ) { const ax = _v1.set( ...( c.axis || this._axisFrom( this.parts.get( id ), _v2.set( ...c.fixed ) ) ) ).normalize(); d.copy( ax.multiplyScalar( d.dot( ax ) ) ); }
             d.multiplyScalar( ( c.amount ?? 0.2 ) * done );
           } else d.copy( own( id, J ) ).sub( J );
           D.add( d ); most = Math.max( most, d.length() );
@@ -382,11 +385,11 @@ export class MuscleMotion {
       if ( far == null ) {
         const twin = id.replace( /_([rl])$/, ( m, x ) => ( x === 'r' ? '_l' : '_r' ) );
         far = 0;
-        for ( const p of twin !== id && j.parts.some( ( [ q ] ) => q === twin ) ? [ id, twin ] : [ id ] ) { const a = this._restOf( this.v.parts.get( p ) ); for ( let i = 0; i < a.length; i += 3 ) far = Math.max( far, Math.hypot( a[ i ] - mid.x, a[ i + 1 ] - mid.y, a[ i + 2 ] - mid.z ) ); }
+        for ( const p of twin !== id && j.parts.some( ( [ q ] ) => q === twin ) ? [ id, twin ] : [ id ] ) { const a = this._restOf( this.parts.get( p ) ); for ( let i = 0; i < a.length; i += 3 ) far = Math.max( far, Math.hypot( a[ i ] - mid.x, a[ i + 1 ] - mid.y, a[ i + 2 ] - mid.z ) ); }
       }
       h = { reach: far, mid, core };
     }
-    if ( o.on ) h.on = this._skinBones( this.v.parts.get( id ) ).filter( ( b ) => o.on === true || o.on.includes( b.id ) );
+    if ( o.on ) h.on = this._skinBones( this.parts.get( id ) ).filter( ( b ) => o.on === true || o.on.includes( b.id ) );
     cache.set( key, h );
     return h;
   }
@@ -541,7 +544,7 @@ export class MuscleMotion {
       const map = this._glideMap = new Map(), was = this._vx, R0 = new THREE.Vector3(), G = new THREE.Vector3();
       this._vx = null;
       for ( const [ id, e ] of this._full ) {
-        const part = e.glide && this.v.parts.get( id );
+        const part = e.glide && this.parts.get( id );
         if ( ! part?.mesh ) continue;
         const r = this._restOf( part ), step = 3 * Math.max( 1, Math.ceil( r.length / 6000 ) );
         for ( let i = 0; i < r.length; i += step ) {
@@ -607,7 +610,7 @@ export class MuscleMotion {
     if ( ! part._hard ) {
       const list = part._hard = [], b = part.def.bbox, over = this.contracts.some( ( c ) => c.over && c.muscle === part.def.id );
       const twin = part.def.id.replace( /_([rl])$/, ( m, x ) => ( x === 'r' ? '_l' : '_r' ) ), mine = new Set( this.chain.flatMap( ( j ) => j.parts.map( ( [ p ] ) => p ) ) );
-      for ( const [ id, q ] of this.v.parts ) {
+      for ( const [ id, q ] of this.parts ) {
         if ( ! q.mesh || ! q.def.bbox || q.aux || mine.has( id ) || ( q.def.layer === 'muscle' && ( ! over || q === part || id === twin ) ) || carried( q ) ) continue;
         const c = q.def.bbox, g = q.mesh.geometry, N = g.getAttribute( 'normal' )?.array;
         if ( ! N || ! g.index || [ 0, 1, 2 ].some( ( k ) => c.min[ k ] > b.max[ k ] + 0.03 || c.max[ k ] < b.min[ k ] - 0.03 ) ) continue;
@@ -781,7 +784,7 @@ export class MuscleMotion {
       l.push( i );
     }
     const b = part.def.bbox, pad = 0.01, R = 0.0055, near = part._near = new Set();
-    for ( const [ bid, q ] of this.v.parts ) {
+    for ( const [ bid, q ] of this.parts ) {
       if ( ! isBone( q ) || ! q.mesh || ! q.def.bbox || this._beside( id, bid ) ) continue;
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
@@ -807,7 +810,7 @@ export class MuscleMotion {
     const H = 0.01, key = ( x, y, z ) => ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + Math.floor( z / H ) + 512;
     if ( ! part._muscleHash ) {
       const hash = new Map(), b = part.def.bbox, pad = 0.03;
-      for ( const [ id, q ] of this.v.parts ) {
+      for ( const [ id, q ] of this.parts ) {
         if ( q === part || q.def.layer !== 'muscle' || ! q.mesh || ! q.def.bbox ) continue;
         const s = this.saved.get( id ), g = q.mesh.geometry, arr = s?.pos || g.getAttribute( 'position' )?.array, nrm = s?.nrm || g.getAttribute( 'normal' )?.array;
         if ( ! arr || ! nrm ) continue;
@@ -845,7 +848,7 @@ export class MuscleMotion {
   _free( part, R0, lo = 0.003, hi = 0.02 ) {   // (a contract, which slides along the muscle, frees its points within 8 mm: a face muscle lies on bone all along)
     if ( ! part._boneHash ) {
       const H = 0.01, hash = new Map(), b = part.def.bbox, pad = 0.025;
-      for ( const [ , q ] of this.v.parts ) {
+      for ( const [ , q ] of this.parts ) {
         if ( ! isBone( q ) || ! q.mesh || ! q.def.bbox ) continue;
         const pos = q.mesh.geometry.getAttribute( 'position' );
         if ( ! pos ) continue;
@@ -922,7 +925,7 @@ export class MuscleMotion {
 
   _bonesNear( part, counts ) {
     const b = part._skinBox || part.def.bbox, pad = 0.03, out = [];
-    for ( const [ id, q ] of this.v.parts ) {
+    for ( const [ id, q ] of this.parts ) {
       if ( ! isBone( q ) || ! q.mesh || ! q.def.bbox || ! counts( id ) ) continue;
       const c = q.def.bbox;
       if ( c.min[ 0 ] > b.max[ 0 ] + pad || c.max[ 0 ] < b.min[ 0 ] - pad || c.min[ 1 ] > b.max[ 1 ] + pad || c.max[ 1 ] < b.min[ 1 ] - pad ||
@@ -963,7 +966,7 @@ export class MuscleMotion {
     if ( part._cartBones?.key === key ) return part._cartBones.out;
     const b = part.def.bbox, pad = 0.03, out = [];
     for ( const id of ids ) {
-      const q = this.v.parts.get( id );
+      const q = this.parts.get( id );
       if ( ! q?.mesh ) continue;
       const a = this._restOf( q ), pts = [];
       for ( let i = 0; i < a.length; i += 3 ) {
@@ -1000,7 +1003,7 @@ export class MuscleMotion {
   // a costal cartilage's point: its weights over its own bones (inverse distance^4, the three nearest; on a bone,
   // within 2.5 mm, that bone alone), the cartilage above's share passed on by that one's weights at the same point
   _cartAt( cid, x, y, z, depth = 0 ) {
-    const q = this.v.parts.get( cid ), out = new Map();
+    const q = this.parts.get( cid ), out = new Map();
     if ( ! q?.mesh ) return out;
     const ds = this._cartBones( q, this._cartIds( cid ) ).map( ( b ) => {
       let m = Infinity;

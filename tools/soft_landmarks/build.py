@@ -37,6 +37,7 @@ import attach_names  # noqa: E402  (the names of the attachment landmarks: no mo
 TAG = 'made by tools/soft_landmarks/build.py'
 LEVELS = ('full', 'medium', 'low')
 GAP_MAX, BANDS, MIN_MM2 = 0.02, (0.003, 0.005, 0.008, 0.012), 25.0
+HELD = 0.0031   # a ligament holds a bone of its textbook list when it comes this near to it (m)
 Z, K = 0.7, 2
 
 
@@ -431,7 +432,7 @@ def build(rid, work):
                 if not part.endswith(('_r', '_l')) and bone.endswith('_r') and bone[:-2] + '_l' in PARTS_OF.get(content_id(bone), ()):
                     targets.append((bone[:-2] + '_l', None))   # (a midline ligament between a pair of bones, the pubic symphysis: both sides)
                 f, gap = paint(rid, part, targets, others)
-                if f is None or gap > 0.003:
+                if f is None or gap > HELD:
                     continue
                 bc = C.get(content_id(bone)) or {}
                 bvi, ben = bone_names(content_id(bone))

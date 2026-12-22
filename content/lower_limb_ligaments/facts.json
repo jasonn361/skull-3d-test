@@ -1123,7 +1123,7 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "mạc hãm bánh chè trong",
+    "vi": "mạc giữ bánh chè trong",
     "en": "medial patellar retinaculum"
    },
    "text": {
@@ -1148,7 +1148,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "mạc hãm bánh chè trong",
+    "vi": "mạc giữ bánh chè trong",
     "en": "medial patellar retinaculum"
    },
    "text": {
@@ -1173,7 +1173,7 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "mạc hãm bánh chè ngoài",
+    "vi": "mạc giữ bánh chè ngoài",
     "en": "lateral patellar retinaculum"
    },
    "text": {
@@ -1198,7 +1198,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "mạc hãm bánh chè ngoài",
+    "vi": "mạc giữ bánh chè ngoài",
     "en": "lateral patellar retinaculum"
    },
    "text": {

@@ -607,6 +607,9 @@ export class Viewer {
     const auxIds = new Set( ( manifest.auxParts || [] ).map( ( p ) => p.id ) );
     for ( const m of manifest.members || [] ) if ( m.aux ) for ( const id of m.parts ) { const q = this.parts.get( id ); if ( q && auxIds.has( id ) ) q.aux = m.id; }
     this.auxOn = null; // the aux regions shown now (a Set of member ids), or null
+    // (2026-12-22) the bones of a view without the bones layer (js/joined.js playParts): only a Play reckons with them
+    // (js/muscle_motion.js). They are not among the parts above and have no place in the scene: part id -> { def, aux, mesh: { geometry } }
+    this.playParts = manifest.playParts?.length ? new Map( manifest.playParts.map( ( p ) => [ p.def.id, { ...p, mesh: null } ] ) ) : null;
     // the selection's look (read by the self-test): its outline colour and width
     this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
     this._pulse = null; // { id, t0 }: the soft pulse of a new selection
@@ -846,28 +849,30 @@ export class Viewer {
 
   // every member's file of a level, at once; the progress counts the bytes of them all
   async _downloadAll( name, files, onProgress, plain ) {
+    const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
-    const urls = files.map( ( f ) => ( packed ? packedName( f ) : f ) );
+    // (2026-12-22: the bones that only a Play needs, js/joined.js playParts: each packed or not by itself)
+    const forPlay = ( i ) => !! this.section.playBones && i >= this.section.members.length;
+    const urls = files.map( ( f, i ) => ( ( forPlay( i ) ? members[ i ].packed && ! this.meshoptOff && ! plain : packed ) ? packedName( f ) : f ) );
     const expected = this.manifest.levels[ name ].bytes || 0;
     const start = performance.now();
     let got = 0;
     // (2026-12-18) a layer of the view (a member region with status "member": muscles, nerves, ligaments, the
     // larynx cartilages) that cannot be had even after the retries is left out (null): its parts stay missing,
     // the rest of the model is drawn, and the page says so (event 'skipped'). A region's own bones still stop the load.
-    const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     const skipped = [];
     const buffers = await Promise.all( urls.map( async ( url, i ) => {
-      const optional = members[ i ]?.status === 'member' || i >= ( this.section.members || [] ).length;  // (the hidden bones a Play needs)
+      const n = ( this.section.members || [] ).length, optional = ( n > 1 && members[ i ]?.status === 'member' ) || i >= n;  // (the hidden bones a Play needs; a view's only layer is not optional)
       try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); } ); } catch ( e ) {
         if ( ! optional ) throw e;
         console.warn( 'layer left out:', members[ i ].id, e.message );
-        skipped.push( members[ i ].id );
+        if ( ! forPlay( i ) ) skipped.push( members[ i ].id );   // (nothing of the view is missing without those)
         return null;
       }
     } ) );
     if ( skipped.length ) { this.skippedMembers = [ ...new Set( [ ...( this.skippedMembers || [] ), ...skipped ] ) ]; this.emit( 'skipped', this.skippedMembers ); }
     onProgress?.( 1 );
-    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed, url: urls.join( ' + ' ) };
+    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: packed || urls.some( ( u, i ) => u !== files[ i ] ), url: urls.join( ' + ' ) };
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
@@ -977,6 +982,13 @@ export class Viewer {
       const ms = Array.isArray( o.material ) ? o.material : [ o.material ];
       ms.forEach( ( m ) => m.dispose() );
     } );
+    // (the bones that only a Play needs: their points, apart from the view's parts; never drawn, so nothing of them to free)
+    const play = new Map();
+    for ( const [ id, p ] of this.playParts || [] ) {
+      const own = p.def.mirror_of ? null : found.get( id );
+      if ( own ) { prepGeometry( own ); play.set( id, own ); found.delete( id ); }
+    }
+    for ( const [ id, p ] of this.playParts || [] ) if ( play.has( p.def.mirror_of ) ) play.set( id, mirrorGeometry( play.get( p.def.mirror_of ) ) );
     // (js/joined.js: the left twins of bones modelled on the right only)
     const twins = [ ...this.parts ].filter( ( [ id, p ] ) => p.def.mirror_of && ! found.has( id ) && found.has( p.def.mirror_of ) );
     const unknown = [ ...found.keys() ].filter( ( id ) => ! this.parts.has( id ) );
@@ -1007,7 +1019,7 @@ export class Viewer {
       if ( ! g ) { missing.push( id ); continue; }
       triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3;
     }
-    return { name, geoms: found, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
+    return { name, geoms: found, play, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
   }
 
   // Put a parsed level on screen in one go (no await in here): the geometry of every part, the
@@ -1049,6 +1061,7 @@ export class Viewer {
         }
         p.missing = false;
       }
+      for ( const [ id, p ] of this.playParts || [] ) { const g = set.play.get( id ); p.mesh = g ? { geometry: g } : null; }
       if ( dispose ) {
         for ( const g of old ) {
           disposeTwin( g );
