@@ -2148,7 +2148,14 @@ export const CHECKS = [
         const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
         return { ok: !! hit && b.contains( hit ), drawer: ! document.getElementById( 'parts-drawer' ).hidden, at: Math.round( r.left ) + ',' + Math.round( r.top ) };
       } );
-      for ( const c of cuts ) {
+      // the parts panel open or shut, and its slide over
+      const drawer = async ( page, open ) => {
+        const is = () => page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden );
+        if ( await is() !== open ) await page.tap( '#parts-tab' );
+        await page.waitForFunction( ( open ) => ! document.getElementById( 'parts-drawer' ).hidden === open, open, { timeout: 10000 } ).catch( () => {} );
+        await page.waitForTimeout( 400 );
+      };
+      const look = async ( c ) => {
         if ( process.env.INSIDE_TRACE ) console.log( Date.now() % 1000000, c.id );
         const part = c.parts[ 0 ];
         const { ctx, page } = await t.open( '?section=' + c.home + '&select=' + part );
@@ -2157,17 +2164,17 @@ export const CHECKS = [
         t.ok( shown, c.id + ': the card of ' + part + ' has the See inside button' );
         if ( shown ) {
           // the parts panel open before the view opens (as when the part was found by the search)
-          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) await page.tap( '#parts-tab' );
+          await drawer( page, true );
           await page.evaluate( () => document.getElementById( 'btn-inside' ).click() );
           await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.id, { timeout: 30000 } ).catch( () => {} );
           await L.waitReady( page );
           const title = await page.evaluate( () => document.querySelector( '#section-btn .section-name' )?.textContent.trim() );
           t.ok( title === c.label.vi, c.id + ': the view is named in the page language', title );
-          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) { await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 ); }
+          await drawer( page, true );
           const open = await reach( page );
           t.ok( open.drawer && open.ok, c.id + ': Close can be tapped while the parts panel is open', JSON.stringify( open ) );
           if ( c === cuts[ 0 ] ) await t.shot( 'inside-panel-open', page );
-          await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 );
+          await drawer( page, false );
           const shut = await reach( page );
           t.ok( ! shut.drawer && shut.ok, c.id + ': Close can be tapped with the panel closed', JSON.stringify( shut ) );
           t.ok( !! await L.bonePoint( page ), c.id + ': the cut model is drawn' );
@@ -2179,7 +2186,10 @@ export const CHECKS = [
         }
         t.ok( ! page.problems.length, c.id + ': no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
         await ctx.close();
-      }
+      };
+      // three views at a time (one after the other took 26 seconds a view, and every bone gets one)
+      const left = cuts.slice();
+      await Promise.all( [ 0, 1, 2 ].map( async () => { while ( left.length ) await look( left.shift() ); } ) );
     },
   },
   {
