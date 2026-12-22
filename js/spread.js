@@ -262,7 +262,7 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // being 1; calmFew, calmGood: a plan that counts no more than this is taken without asking for the next one
   // showMost, showSoft: how far a part may go to uncover the selected one (see _unhide), a bone or a soft part;
   // showTries: how many places are looked at for that
-  still: 0, calmTouch: 0.25, calmLeft: 0.08, calmPart: 0.5, calmFar: 0.028, calmHold: 0.35, calmFew: 20, calmGood: 60,
+  still: 0, calmTouch: 0.25, calmLeft: 0.08, calmPart: 0.5, calmFar: 0.028, calmHold: 0.35, calmFew: 20, calmGood: 80,
   showMost: 0.1, showSoft: 0.4, showOver: 2500, showTries: 160, calmLoose: 10 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
