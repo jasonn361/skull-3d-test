@@ -4,7 +4,8 @@
 // points that end deeper than 12 mm inside a bone they were outside of fail too. A Play that starts away from rest (the
 // arm raised, 2026-12-22) is measured at its start and half way as well. A muscle that draws on a soft place (the corner of the
 // mouth, the eyebrow) slides over the bone with that end: only what the place does not take along counts, unless its data
-// fastens it to a bone there (motions.json, joins, "on"). Run it for every muscle layer
+// fastens it to a bone there (motions.json, joins, "on"). A bone that a muscle only lies beside (the ribs under the shoulder
+// blade's own muscles; motions.json "beside" and "ends") does not count for it. Run it for every muscle layer
 // before asking for a merge (the release list in tools/layer_check.py points here).
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import { noDraw, share } from './motion_opts.mjs';
@@ -45,18 +46,21 @@ for (const id of ids) {
     const T = window.THREE || null;
     // (2026-12-22) a muscle whose shapes are worked out beforehand (motions.json "drape") is a broad sheet that slides over
     // the ribs and the shoulder blade under it: its painted origin and insertion are what has to stay on the bone
+    const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {}, files = [];
+    for (const u of [].concat(reg.motions || [])) files.push([u, await (await fetch(u)).json()]);
     const own = await (async () => {
-      const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {};
-      for (const u of [].concat(reg.motions || [])) {
-        if (!(await (await fetch(u)).json()).drape?.[id]) continue;
-        const marks = (await (await fetch(u.replace(/^content\//, 'models/').replace('motions.json', 'landmark_regions.json'))).json()).marks;
-        const { decodeRuns } = await import(new URL('js/regions.js', location.href).href), base = id.replace(/_[rl]$/, ''), S = new Set();
-        for (const w of ['origin', 'insertion']) { const m = (marks[`${base}.${w}@${id}`] || marks[`${base}.${w}`])?.[v.level]; if (m?.t) for (const t of decodeRuns(m.t)) for (let c = 0; c < 3; c++) S.add(g.index.getX(t * 3 + c)); }
-        return S;
-      }
-      return null;
+      const u = files.find(([, d]) => d.drape?.[id])?.[0]; if (!u) return null;
+      const marks = (await (await fetch(u.replace(/^content\//, 'models/').replace('motions.json', 'landmark_regions.json'))).json()).marks;
+      const { decodeRuns } = await import(new URL('js/regions.js', location.href).href), base = id.replace(/_[rl]$/, ''), S = new Set();
+      for (const w of ['origin', 'insertion']) { const m = (marks[`${base}.${w}@${id}`] || marks[`${base}.${w}`])?.[v.level]; if (m?.t) for (const t of decodeRuns(m.t)) for (let c = 0; c < 3; c++) S.add(g.index.getX(t * 3 + c)); }
+      return S;
     })();
-    const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
+    // (2026-12-22) motions.json "beside" and "ends" (tools/motions/carry.py): a muscle slides over a bone it only lies beside, and
+    // one that lies on the ribs all the way (the serratus anterior) is fastened only at the places given ("at")
+    const of = (k) => files.map(([, d]) => d[k]?.[id]).find(Boolean), beside = of('beside'), ends = of('ends');
+    const held = (i, bone) => { if (beside?.includes(bone)) return false; if (!ends) return true; const e = ends.find((e) => e.on.includes(bone)); if (!e) return false; if (!e.at) return true;
+      for (let j = 0; j < e.at.length; j += 3) if (Math.hypot(e.at[j] - rest[3 * i], e.at[j + 1] - rest[3 * i + 1], e.at[j + 2] - rest[3 * i + 2]) < 0.008) return true; return false; };
+    const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q && (own || held(i, bones[q[0]][0]))) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
     const slide = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); };
     const ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
     // (a ring that closes, the lips: its rim goes too)
