@@ -586,6 +586,103 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-22) In the Light setting the "add to Home Screen" card could not be read: its fill is always dark
+    // and its text took the Light setting's dark colour (1.03:1). No check opened the app in the Light setting.
+    // Here every text of that card (each of its forms), of the messages and of the main screens is measured
+    // against what is painted behind it (lib.mjs textContrast), in the Light and in the Dark setting.
+    id: 'readable', title: 'Every text can be read in the Light and the Dark setting: hint card, messages, main screens', orientations: [ 'portrait' ],
+    async run( t ) {
+      // One page at a time: two open pages share the renderer, and every reading then takes five times as long.
+      // The Dark setting is read on the page the run opened; that page is closed before the Light setting's opens.
+      const dark = t.page;
+      for ( const look of [ 'dark', 'light' ] ) {
+        const name = look === 'light' ? 'Light' : 'Dark';
+        if ( look === 'light' ) {
+          const sofar = dark.problems.length;
+          await dark.context().close();
+          dark.problems.length = sofar; // requests cut off by the closing are not errors of the page
+          t.page = ( await t.open( SECTION + '&bg=light' ) ).page;
+        }
+        const p = t.page;
+        t.ok( ( await p.getAttribute( 'html', 'data-theme' ) ) === look, name + ' setting: the page opens in it' );
+        const bad = [];
+        let texts = 0, screens = 0;
+        // one screen: every text on it (inside: only the texts of that box, which must be there)
+        const read = async ( screen, inside, least = 1 ) => {
+          await p.waitForTimeout( 500 );
+          let rows = await L.textContrast( p );
+          if ( inside ) { rows = rows.filter( ( r ) => r.where.startsWith( inside ) ); if ( rows.length < least ) bad.push( screen + ': not on screen (' + rows.length + ' texts in ' + inside + ')' ); }
+          texts += rows.length; screens ++;
+          const weak = L.hardToRead( rows );
+          if ( weak.length ) bad.push( screen + ': ' + L.readingList( weak ) );
+        };
+        const told = ( what ) => { t.ok( ! bad.length, name + ' setting: ' + what + ' (' + screens + ' screens, ' + texts + ' texts)', bad.join( ' || ' ) ); bad.length = 0; texts = 0; screens = 0; };
+        const tap = async ( sel ) => { const e = await L.visible( p, sel ); if ( ! e ) throw new Error( 'not on screen: ' + sel ); await e.tap(); await p.waitForTimeout( 700 ); };
+        const step = async ( screen, go ) => { try { await go(); await read( screen ); } catch ( e ) { bad.push( screen + ': could not be opened (' + String( e.message || e ).split( '\n' )[ 0 ].slice( 0, 120 ) + ')' ); } };
+
+        // the Home Screen hint card: as it comes up on a first visit, then each form it has for a device
+        await p.waitForSelector( '#install-hint', { timeout: 15000 } ).catch( () => {} );
+        await read( 'the hint card as it comes up', '#install-hint', 4 );
+        await t.shot( look + '-hint-card', p );
+        for ( const form of [ 'ios-safari', 'ios-chrome', 'ios-other', 'android', 'chrome', 'chrome+install', 'edge', 'mac-safari', 'other' ] ) {
+          await p.evaluate( async ( form ) => { const m = await import( './js/install_hint.js' ); m.showHint( { found: { kind: form.split( '+' )[ 0 ], ver: 0 }, prompt: form.includes( '+' ) ? { prompt() {} } : null } ); }, form );
+          await read( 'the hint card (' + form + ')', '#install-hint', 2 );
+        }
+        told( 'the Home Screen hint card in each of its forms' );
+        await L.dismissHints( p );
+
+        // messages: the first hint, a message, one with a button, one with a close button, the new version message
+        await p.evaluate( () => { const h = document.getElementById( 'hint' ); h.hidden = false; h.classList.remove( 'fade' ); } );
+        await read( 'the first hint', '#hint' );
+        await p.evaluate( () => { document.getElementById( 'hint' ).hidden = true; } );
+        const say = ( text, label, cls ) => p.evaluate( async ( [ text, label, cls ] ) => { const u = await import( './js/ui.js' ); u.notice( text, 0, label ? { label, cls: cls || undefined, fn: () => {} } : null ); }, [ text, label || '', cls || '' ] );
+        await say( 'Đã lưu tiến độ và ghi chú ra tệp.' ); await read( 'a message', '#notice' );
+        await say( 'Không tải được dữ liệu của vùng này.', 'Thử lại' ); await read( 'a message with a button', '#notice', 2 );
+        await say( 'Ghi chú này chưa lưu được.', '✕', 'notice-x' ); await read( 'a message with a close button', '#notice' );
+        await p.evaluate( async () => { const u = await import( './js/ui.js' ); u.notice( '', 1 ); } );
+        await p.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
+        await p.evaluate( () => window.skullApp.update.check() );
+        await read( 'the new version message', '#update-banner', 2 );
+        await t.shot( look + '-new-version', p );
+        await p.unroute( '**/index.html' );
+        await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} );
+        told( 'the first hint, messages and the new version message' );
+
+        // the main screens
+        await step( 'main view', async () => {} );
+        await step( 'region picker', () => tap( '#section-btn' ) );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        if ( ( await p.getAttribute( '#section-btn', 'aria-expanded' ) ) === 'true' ) await tap( '#section-btn' ).catch( () => {} );
+        await step( 'Display menu', () => tap( '#btn-display' ) );
+        await tap( '#btn-display' ).catch( () => {} );
+        await step( 'parts list', () => tap( '#parts-tab' ) );
+        await tap( '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) );
+        await step( 'part card', async () => { const pt = await L.bonePoint( p, await freeBox( p ) ); if ( ! pt ) throw new Error( 'no bone on screen' ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 1500 ); await L.dismissHints( p ); } );
+        await t.shot( look + '-card', p );
+        for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => tap( '#card-tab-' + tab ) );
+        await step( 'new page: kinds', () => tap( '#note-page-add' ) );
+        await step( 'note page', async () => { await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 ); } );
+        await step( 'note page: add menu', async () => { await p.locator( '.np-tool[aria-label="Thêm"], .np-tool[aria-label="Add"]' ).first().tap(); await p.waitForTimeout( 600 ); } );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        await step( 'note page: more menu', () => tap( '#np-more' ) );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        if ( await L.visible( p, '.np-menu' ) ) await tap( '#np-more' ).catch( () => {} );
+        await tap( '.np-back' ).catch( () => {} );
+        await tap( '#card-close' ).catch( () => {} );
+        await step( 'My notes', () => tap( '#my-notes-quick' ) );
+        for ( const x of [ '.my-notes-close', '[aria-label="Đóng"]', '[aria-label="Close"]' ] ) { const e = await L.visible( p, x ); if ( e ) { await e.tap(); break; } }
+        await p.waitForTimeout( 500 ); await L.dismissHints( p );
+        await step( 'review: today', async () => { await tap( '#btn-review' ); await p.waitForTimeout( 800 ); } );
+        for ( const [ i, tab ] of [ [ 1, 'practice' ], [ 2, 'mock exam' ], [ 3, 'progress' ] ] ) await step( 'review: ' + tab, async () => { await p.locator( '.dash-nav-btn' ).nth( i ).tap(); await p.waitForTimeout( 600 ); } );
+        await step( 'review question', async () => { await p.locator( '.dash-nav-btn' ).nth( 0 ).tap(); await p.waitForTimeout( 500 ); await tap( '#review-start' ); await p.waitForTimeout( 1000 ); } );
+        await step( 'review question answered', async () => { if ( ! await L.answerStep( p, await freeBox( p ) ) ) throw new Error( 'no answer to give' ); await p.waitForTimeout( 600 ); } );
+        await t.shot( look + '-review', p );
+        told( 'the main screens' );
+        if ( p !== dark ) t.ok( ! p.problems.length, name + ' setting: no errors on the page', p.problems.slice( 0, 8 ).join( ' | ' ) );
+      }
+    },
+  },
+  {
     // (2026-12-18) The live app once stopped at "The 3D model did not load this time" over one HTTP 503 from
     // GitHub Pages on models/larynx_cartilages/manifest.json. A file the server cannot give for a moment is asked
     // for again (js/net.js); a layer of a view (a member region: cartilage, muscles...) that still cannot be had is

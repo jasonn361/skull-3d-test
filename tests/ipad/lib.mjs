@@ -194,6 +194,96 @@ export async function answerStep( page, modelBox ) {
   return null;
 }
 
+// How well every piece of text on screen can be read (2026-12-22: the Home Screen hint card had dark text
+// on its dark fill in the Light setting, 1.03:1, and nothing measured it). For each text: its colour as the
+// styles give it (faded by any opacity on the way up) against what is really painted behind it, read from a
+// picture of the screen, as a WCAG contrast ratio. Text that is not on top at its place (covered, cut off,
+// scrolled away), switched-off controls and marks without a letter or digit are left out.
+// Returns rows { text, ratio, seen, size, large, where, fg, bg }: ratio = text colour against the
+// background; seen = the strongest pixel in the text's box against that background (what the eye gets at
+// best); large = 24 px and up, or 18.66 px and up in bold (the size from which 3:1 is enough).
+export async function textContrast( page ) {
+  const picture = 'data:image/png;base64,' + ( await page.screenshot() ).toString( 'base64' );
+  return page.evaluate( async ( picture ) => {
+    const im = await new Promise( ( ok, no ) => { const i = new Image(); i.onload = () => ok( i ); i.onerror = no; i.src = picture; } );
+    const W = innerWidth, H = innerHeight, cv = document.createElement( 'canvas' );
+    cv.width = W; cv.height = H;
+    const cx = cv.getContext( '2d', { willReadFrequently: true } );
+    cx.drawImage( im, 0, 0, W, H );
+    const px = cx.getImageData( 0, 0, W, H ).data;
+    const lum = ( c ) => { const f = ( v ) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ( ( v + 0.055 ) / 1.055 ) ** 2.4; }; return 0.2126 * f( c[ 0 ] ) + 0.7152 * f( c[ 1 ] ) + 0.0722 * f( c[ 2 ] ); };
+    const ratio = ( a, b ) => { const la = lum( a ), lb = lum( b ); return ( Math.max( la, lb ) + 0.05 ) / ( Math.min( la, lb ) + 0.05 ); };
+    const rgba = ( s ) => { const m = ( s || '' ).match( /[\d.]+/g ); if ( ! m ) return null; const v = m.map( Number ); return [ v[ 0 ], v[ 1 ], v[ 2 ], v.length > 3 ? v[ 3 ] : 1 ]; };
+    const far = ( a, b ) => Math.max( Math.abs( a[ 0 ] - b[ 0 ] ), Math.abs( a[ 1 ] - b[ 1 ] ), Math.abs( a[ 2 ] - b[ 2 ] ) );
+    const whereOf = ( e ) => { const parts = []; for ( let x = e; x && x !== document.body && parts.length < 5; x = x.parentElement ) { if ( x.id ) { parts.unshift( '#' + x.id ); break; } parts.unshift( x.tagName.toLowerCase() + ( x.classList.length ? '.' + [ ...x.classList ].slice( 0, 2 ).join( '.' ) : '' ) ); } return parts.join( ' > ' ); };
+    // while we look, every element can be hit, so that elementFromPoint tells what is painted on top
+    // (messages and hints let touches through)
+    const st = document.createElement( 'style' );
+    st.textContent = '* { pointer-events: auto !important; }';
+    document.head.append( st );
+    const out = [];
+    try {
+      const walker = document.createTreeWalker( document.body, NodeFilter.SHOW_TEXT ), range = document.createRange();
+      // styles are asked once per element (a page holds thousands of texts, most of them not on screen)
+      const styles = new Map(), styleOf = ( e ) => { let v = styles.get( e ); if ( ! v ) styles.set( e, v = getComputedStyle( e ) ); return v; };
+      for ( let n = walker.nextNode(); n; n = walker.nextNode() ) {
+        const el = n.parentElement;
+        if ( ! el || ! /[\p{L}\p{N}]/u.test( n.textContent ) || /^(SCRIPT|STYLE|NOSCRIPT|OPTION|TITLE)$/.test( el.tagName ) ) continue;
+        // first where it is: its largest line box (none when it is not laid out), on the screen
+        range.selectNodeContents( n );
+        let box = null;
+        for ( const r of range.getClientRects() ) if ( r.width >= 3 && r.height >= 6 && ( ! box || r.width * r.height > box.width * box.height ) ) box = r;
+        if ( ! box || box.bottom <= 0 || box.top >= H || box.right <= 0 || box.left >= W ) continue;
+        const text = n.textContent.trim(), cs = styleOf( el );
+        if ( cs.visibility !== 'visible' || cs.display === 'none' ) continue;
+        if ( el.closest( ':disabled, [aria-disabled="true"], [inert], [hidden]' ) ) continue;
+        // faded by its own or a parent's opacity; cut by a scrolling or clipping parent
+        let alpha = 1, x0 = box.left, y0 = box.top, x1 = box.right, y1 = box.bottom;
+        for ( let x = el; x && x !== document.documentElement; x = x.parentElement ) {
+          const s = styleOf( x );
+          alpha *= + s.opacity;
+          if ( /hidden|clip|auto|scroll/.test( s.overflowX + s.overflowY ) ) { const b = x.getBoundingClientRect(); x0 = Math.max( x0, b.left ); y0 = Math.max( y0, b.top ); x1 = Math.min( x1, b.right ); y1 = Math.min( y1, b.bottom ); }
+        }
+        if ( alpha < 0.05 ) continue;
+        x0 = Math.max( 0, x0 ); y0 = Math.max( 0, y0 ); x1 = Math.min( W, x1 ); y1 = Math.min( H, y1 );
+        if ( x1 - x0 < 3 || y1 - y0 < 6 || ( x1 - x0 ) * ( y1 - y0 ) < 0.6 * box.width * box.height ) continue;
+        const top = document.elementFromPoint( ( x0 + x1 ) / 2, ( y0 + y1 ) / 2 );
+        if ( ! top || ! ( top === el || el.contains( top ) ) ) continue;
+        const col = rgba( cs.webkitTextFillColor && cs.webkitTextFillColor !== cs.color ? cs.webkitTextFillColor : cs.color );
+        if ( ! col ) continue;
+        alpha *= col[ 3 ];
+        if ( alpha < 0.05 ) continue;
+        // behind it: the commonest colour in its box, a little wider than the letters
+        const ax = Math.max( 0, Math.floor( x0 - 3 ) ), bx = Math.min( W, Math.ceil( x1 + 3 ) ), ay = Math.max( 0, Math.floor( y0 - 1 ) ), by = Math.min( H, Math.ceil( y1 + 1 ) );
+        const bins = new Map();
+        let count = 0;
+        for ( let y = ay; y < by; y ++ ) for ( let x = ax; x < bx; x ++ ) {
+          const i = ( y * W + x ) * 4, k = ( px[ i ] >> 3 ) << 10 | ( px[ i + 1 ] >> 3 ) << 5 | ( px[ i + 2 ] >> 3 );
+          let b = bins.get( k );
+          if ( ! b ) bins.set( k, b = [ 0, 0, 0, 0 ] );
+          b[ 0 ] += px[ i ]; b[ 1 ] += px[ i + 1 ]; b[ 2 ] += px[ i + 2 ]; b[ 3 ] ++; count ++;
+        }
+        const ranked = [ ...bins.values() ].sort( ( a, b ) => b[ 3 ] - a[ 3 ] ).map( ( b ) => [ b[ 0 ] / b[ 3 ], b[ 1 ] / b[ 3 ], b[ 2 ] / b[ 3 ], b[ 3 ] / count ] );
+        let bg = ranked[ 0 ];
+        // heavy letters can be the commonest colour themselves: then the next common colour is the background
+        if ( far( bg, col ) < 28 ) { const other = ranked.find( ( b ) => b[ 3 ] >= 0.12 && far( b, col ) >= 28 ); if ( other ) bg = other; }
+        const fg = [ 0, 1, 2 ].map( ( i ) => col[ i ] * alpha + bg[ i ] * ( 1 - alpha ) );
+        let seen = 1;
+        for ( let y = ay; y < by; y ++ ) for ( let x = ax; x < bx; x ++ ) { const i = ( y * W + x ) * 4, r = ratio( [ px[ i ], px[ i + 1 ], px[ i + 2 ] ], bg ); if ( r > seen ) seen = r; }
+        const size = parseFloat( cs.fontSize ), bold = ( + cs.fontWeight || 400 ) >= 700;
+        out.push( { text: text.replace( /\s+/g, ' ' ).slice( 0, 50 ), ratio: Math.round( ratio( fg, bg ) * 100 ) / 100, seen: Math.round( seen * 100 ) / 100, size: Math.round( size * 10 ) / 10, large: size >= 24 || ( size >= 18.66 && bold ), where: whereOf( el ), fg: fg.map( Math.round ).join( ',' ), bg: bg.slice( 0, 3 ).map( Math.round ).join( ',' ) } );
+      }
+    } finally { st.remove(); }
+    return out;
+  }, picture );
+}
+// The texts among textContrast()'s rows that are hard to read: under 4.3:1, or under 2.9:1 for large
+// text, by its colour and by every pixel of it. (WCAG AA asks 4.5:1 and 3:1; the small allowance is for
+// a background that is not one flat colour under the letters. The weakest text of the app today, the
+// credits link on the page's own background, measures 4.5:1.)
+export const hardToRead = ( rows ) => rows.filter( ( r ) => { const bar = r.large ? 2.9 : 4.3; return r.ratio < bar && r.seen < bar; } );
+export const readingList = ( rows, max = 6 ) => rows.slice( 0, max ).map( ( r ) => r.ratio + ':1 ' + JSON.stringify( r.text ) + ' (' + r.where + ')' ).join( ' | ' ) + ( rows.length > max ? ' | and ' + ( rows.length - max ) + ' more' : '' );
+
 // visible text and labels that contain Vietnamese letters (for the English view)
 const VI_LETTERS = '[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]';
 export function vietnameseOnScreen( page ) {
