@@ -158,7 +158,14 @@ export const LAYOUT_CHECKS = [
       await L.fingerPath( p, L.line( x0, y0, x1, y1 ) ); await L.fingerPath( p, L.line( x0, y1, x1, y0 ) ); await p.waitForTimeout( 1500 );
       const drawn = await kept(); t.ok( drawn.strokes >= 2 && drawn.pages === 1, 'finger strokes are saved (' + drawn.strokes + ')', j( drawn ) );
       await tap( p, '#mode-toggle', 700 ); t.ok( await pageOpen( p ) && await p.evaluate( () => document.documentElement.dataset.theme ) === 'dark', 'the light and dark switch works beside the page' );
-      await t.shot( 'note-page-dark' ); await tap( p, '#mode-toggle', 500 );
+      await t.shot( 'note-page-dark' );
+      // the names on the page's own model are white boxes like on the main model, in both looks (they were dark in the light one)
+      const names = () => p.evaluate( () => { const c = document.querySelector( '#np-full .np-full-canvas' ), W = c.width, d = c.getContext( '2d' ).getImageData( 0, 0, W, c.height ).data;
+        let rows = 0; for ( let y = 0; y < c.height; y += 2 ) for ( let x = 0, run = 0; x < W; x ++ ) { const i = ( y * W + x ) * 4; run = d[ i ] === 255 && d[ i + 1 ] === 255 && d[ i + 2 ] === 255 ? run + 1 : 0; if ( run >= 12 ) { rows ++; break; } } return rows; } );
+      const mode = ( m ) => p.evaluate( async ( m ) => ( await import( './js/note_page.js' ) ).openPage().setMode( m ), m );
+      await mode( 'split' ); await p.waitForTimeout( 3000 ); const nd = await names(); await tap( p, '#mode-toggle', 1200 ); const nl = await names();
+      t.ok( nd >= 20 && nl >= 20, 'the landmark names on the page\'s model stand in white boxes, dark look and light look (rows of pure white: ' + nd + ', ' + nl + ')' );
+      await t.shot( 'note-page-names' ); await mode( 'off' ); await p.waitForTimeout( 600 );
       await tap( p, '#rail-model' ); await waitPage( p, false ); await p.waitForTimeout( 1000 ); r = await rail();
       t.ok( r.at === 'rail-model' && ! r.display && ! r.lang && r.page === 'model', '"Model" leaves the page for the model', j( r ) );
       await again(); await tap( p, '#rail-home' ); await waitPage( p, false ); await p.waitForTimeout( 1000 ); r = await rail();
@@ -314,6 +321,9 @@ export const LAYOUT_CHECKS = [
       const table = () => p.evaluate( () => [ ...document.querySelectorAll( '#card .fact-table .fact-row' ) ].map( ( r ) => [ r.querySelector( 'dt' ).textContent, r.querySelector( 'dd' ).innerText ] ) );
       const rest = await play();
       t.ok( rest.seen && ! rest.more, 'Play stands on the card without scrolling; its switches wait', j( rest ) );
+      // the section names have room beside them (coordinator, 2026-12-22: "the words nearly touch the edges"), all in one row
+      const room = () => p.evaluate( () => { const l = [ ...document.querySelectorAll( '#card-tabs [role="tab"]' ) ].filter( ( b ) => b.getClientRects().length ).map( ( b ) => { const g = document.createRange(); g.selectNodeContents( b.firstChild ); const w = g.getBoundingClientRect(), r = b.getBoundingClientRect(); return { word: g.toString().trim(), left: w.left - r.left, right: r.right - w.right, top: r.top }; } );
+        return { n: l.length, least: Math.min( ...l.flatMap( ( x ) => [ x.left, x.right ] ) ), rows: new Set( l.map( ( x ) => Math.round( x.top ) ) ).size, l }; } );
       await t.shot( 'muscle-card' );
       await tap( p, '#motion-play', 1200 ); const on = await play();
       t.ok( on.says !== rest.says && on.more && Math.abs( on.w - rest.w ) < 0.6, 'playing: the button says "Pause" at the same width, the switches are there', j( { rest, on } ) );
@@ -323,6 +333,7 @@ export const LAYOUT_CHECKS = [
       t.ok( off.says === rest.says && off.more, 'a second tap stops it; the switches stay', j( off ) );
       for ( const lang of [ 'vi', 'en' ] ) {
         if ( lang === 'en' ) await L.setLanguage( p, 'en' );
+        const r = await room(); t.ok( ! r.n || ( r.least >= 8 && r.rows === 1 ), lang + ': ' + ( r.n ? 'at least 8 px beside each section name, all in one row (' + r.least.toFixed( 1 ) + ' px)' : 'a sheet in two columns has headings, no section buttons' ), j( r ) );
         for ( const [ id, least ] of [ [ 'muscle.gluteus_maximus_r', 5 ], [ 'lig.iliofemoral_r', 2 ] ] ) {
           await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await p.waitForTimeout( 1200 );
           const rows = await table();
