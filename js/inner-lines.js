@@ -269,6 +269,9 @@ export class InnerLines {
       this.named = by;
       viewer.requestRender();
     } ).catch( () => {} );
+    // baked lines laid before the search trees were there are laid again as soon as the trees are built
+    // (2026-12-22: only a drawn frame noticed it, see sync, and a view at rest draws none)
+    viewer.on( 'trees', () => { if ( this.levels.get( viewer.level )?.raw ) this._schedule( 0 ); } );
     // before each frame is put together (after the world matrices, before the draw list): the
     // lines, and the look values that follow what is shown (see frameLook)
     const prev = viewer.scene.onBeforeRender;
