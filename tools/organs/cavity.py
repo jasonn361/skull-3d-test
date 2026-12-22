@@ -10,13 +10,16 @@ neighbours (neighbours.py) are first made into three smooth walls, each on its o
 
 For each wall, on one grid over both lungs and the recesses below them:
 1. its solids are marked (exact near their surfaces, so that a thin nerve is not missed);
-2. it is made thick: what lies behind the chest wall as seen from a lung's own upright axis belongs to it, and
-   so does what lies below the diaphragm (a thin muscle sheet would fade when smoothed; a lung never lies behind
-   a rib or under the diaphragm). This also means nothing of a lung stays behind a vessel that runs through it
-   in the source (the left subclavian artery runs 13 mm inside Z-Anatomy's and BodyParts3D's left lung): the
-   lung gets the groove the textbooks draw there. The spaces between the ribs are levelled on the way (BRIDGE):
-   the models leave them open beside the spine and set the muscles back in them elsewhere, while in the body
-   the wall's lining runs from rib to rib, so a lung shows the ribs as faint grooves, not as ridges and pits;
+2. it is made thick: what lies behind the chest wall as seen from a lung's own core belongs to it (the core is
+   the upright line through the lung's middle, ending CORE short of its top and bottom, so that the view goes
+   up and outward at the apex and down and outward at the base), and so does what lies below the diaphragm (a
+   thin muscle sheet would fade when smoothed; a lung never lies behind a rib or under the diaphragm). This
+   also means nothing of a lung stays behind a vessel that runs through it in the source (the left subclavian
+   artery runs 13 mm inside Z-Anatomy's and BodyParts3D's left lung, across its top): the lung keeps its summit
+   behind the artery and gets the groove the textbooks draw in front of it. The spaces between the ribs are
+   levelled first (BRIDGE): the models leave them open beside the spine and set the muscles back in them
+   elsewhere, while in the body the wall's lining runs from rib to rib, so a lung shows the ribs as faint
+   grooves, not as ridges and pits;
 3. gaps narrower than twice CLOSE are closed (a vessel 5 mm off the spine and the spine are one wall to a lung;
    the mediastinum's lining runs from one of its organs to the next, not into the clefts between them);
 4. it is smoothed over SMOOTH, then pushed back out wherever the smoothing let a solid stand out of it, so the
@@ -44,6 +47,7 @@ BELOW = 0.125             # and how far below them it reaches (the costodiaphrag
 SKIN = 0.00025            # a grid point this near a solid counts as in it (so that thin solids are not missed)
 BAND = 3                  # grid steps round a surface that are measured exactly
 BEHIND = 0.030            # how far behind its surface a wall is made thick
+CORE = 0.050              # a lung's core ends this far short of its top and of its bottom
 BRIDGE = 0.024            # a dip in the chest wall lower than this from top to bottom is levelled (the spaces between the ribs)
 WALLS = {                 # CLOSE: gaps under twice this are closed; SMOOTH: the scale the wall is smoothed over
     'W': {'close': 0.004, 'smooth': 0.003},
@@ -89,11 +93,11 @@ def solid_mask(grid, wall, rng):
     return mask, int(band.sum())
 
 
-def behind_axis(mask, grid, ax, az, cols, reach, bridge):
-    """Among the columns `cols` (a slice along x): the grid points within `reach` behind a marked point, seen along
-    level rays from the upright axis through (ax, az). Before that the dips of the marked surface are levelled:
-    its first point in each direction at each level is taken, and along each upright line of that surface a dip
-    less than `bridge` high is filled up to where it is that high."""
+def between_ribs(mask, grid, ax, az, cols, reach, bridge):
+    """Among the columns `cols` (a slice along x): the grid points that level the dips of the marked surface, seen
+    along level rays from the upright axis through (ax, az). The surface's first point in each direction at each
+    level is taken, and along each upright line of it a dip less than `bridge` high is filled up to where it is
+    that high (at most `reach` deep)."""
     h = grid.h
     X = grid.lo[0] + np.arange(grid.n[0])[cols] * h - ax
     Z = grid.lo[2] + np.arange(grid.n[2]) * h - az
@@ -106,27 +110,44 @@ def behind_axis(mask, grid, ax, az, cols, reach, bridge):
     wide = np.ceil(0.75 * NT / (2 * np.pi * np.maximum(np.arange(NR), 1))).astype(int)
     FAR = np.float32(1e3)
     first = np.full((grid.n[1], NT), FAR, dtype=np.float32)   # the nearest marked point in each direction at each level
-    lasts = {}
     for j in range(grid.n[1]):
         m = mask[cols, j, :]
         if not m.any():
             continue
-        last = np.full((NR, NT), -1e9, dtype=np.float32)
-        np.maximum.at(last, (rb[m], tb[m]), R[m])
+        hit = np.zeros((NR, NT), dtype=bool)
+        hit[rb[m], tb[m]] = True
         for k in range(1, int(wide[3:].max()) + 1):
             rows = wide >= k
-            last[rows] = np.maximum(last[rows], np.maximum(np.roll(last[rows], k, axis=1), np.roll(last[rows], -k, axis=1)))
-        hit = last > -1e8
+            hit[rows] |= np.roll(hit[rows], k, axis=1) | np.roll(hit[rows], -k, axis=1)
         first[j] = np.where(hit.any(0), hit.argmax(0) * h, FAR)
-        lasts[j] = np.maximum.accumulate(last, axis=0)      # the outermost marked point at or inside each radius
     level = ndimage.grey_opening(first, size=(int(round(bridge / h)), 1), mode='nearest')
     out = np.zeros((len(X), grid.n[1], grid.n[2]), dtype=bool)
     for j in range(grid.n[1]):
-        if j in lasts:
-            gap = R - lasts[j][rb, tb]
-            out[:, j, :] = (gap >= 0) & (gap <= reach)
         lv = level[j][tb]
-        out[:, j, :] |= (lv < FAR) & (R >= lv) & (R <= np.minimum(first[j][tb], lv + reach))
+        out[:, j, :] = (lv < FAR) & (R >= lv) & (R <= np.minimum(first[j][tb], lv + reach))
+    return out
+
+
+def behind(mask, grid, core, cols, reach):
+    """Among the columns `cols`: the grid points up to `reach` behind a marked point as seen from the lung's core
+    (ax, az, y0, y1: the upright line through (ax, az) from height y0 to y1). Every marked point is carried
+    straight away from the nearest point of the core, step by step."""
+    ax, az, y0, y1 = core
+    h = grid.h
+    sub = mask[cols]
+    idx = np.argwhere(sub)
+    off = np.array([cols.start or 0, 0, 0])
+    P = (grid.lo + (idx + off) * h).astype(np.float32)
+    C = np.stack([np.full(len(P), ax, dtype=np.float32), np.clip(P[:, 1], y0, y1), np.full(len(P), az, dtype=np.float32)], 1)
+    u = P - C
+    u /= np.maximum(np.linalg.norm(u, axis=1), 1e-9)[:, None]
+    out = np.zeros(sub.shape, dtype=bool)
+    hi = np.array(sub.shape) - 1
+    for t in np.arange(h, reach + h / 2, h, dtype=np.float32):
+        q = np.rint(idx + (t / h) * u).astype(np.int64)
+        ok = ((q >= 0) & (q <= hi)).all(1)
+        q = q[ok]
+        out[q[:, 0], q[:, 1], q[:, 2]] = True
     return out
 
 
@@ -191,11 +212,11 @@ if __name__ == '__main__':
     grid = sdf.Grid(lo, lungs.max(0) + PAD, H)
     log('grid', grid.n.tolist(), grid.size)
     xs = grid.lo[0] + np.arange(grid.n[0]) * H
-    axes = {}                                               # each lung's upright axis and the columns on its side
+    axes = {}                                               # each lung's upright axis, its core's ends and the columns on its side
     mid = int(np.searchsorted(xs, 0.0))
     for side, cols in (('right', slice(0, mid)), ('left', slice(mid, grid.n[0]))):
         p = np.concatenate([v for n, v in lobes.items() if n.endswith(side + ' lung')])
-        axes[side] = (float(p[:, 0].mean()), float(p[:, 2].mean()), cols)
+        axes[side] = (float(p[:, 0].mean()), float(p[:, 2].mean()), float(p[:, 1].min()) + CORE, float(p[:, 1].max()) - CORE, cols)
     out = {'lo': grid.lo, 'h': np.float64(H)}
     report = {'grid': grid.n.tolist(), 'step_mm': H * 1000, 'vessels': firm.vessels, 'thin_wall_vessels_left_out': firm.left_out, 'walls': {}}
     for key, par in WALLS.items():
@@ -204,8 +225,9 @@ if __name__ == '__main__':
         log(key, 'solids marked:', int(mask.sum()), 'points,', measured, 'measured exactly;', len(wall._f), 'solids')
         solid = int(mask.sum())
         if key == 'W':
-            for side, (ax, az, cols) in axes.items():
-                mask[cols] |= behind_axis(mask, grid, ax, az, cols, BEHIND, BRIDGE)
+            for side, (ax, az, y0, y1, cols) in axes.items():
+                mask[cols] |= between_ribs(mask, grid, ax, az, cols, BEHIND, BRIDGE)
+                mask[cols] |= behind(mask, grid, (ax, az, y0, y1), cols, BEHIND)
         elif key == 'D':
             mask |= below(mask, grid, BEHIND)
         thick = int(mask.sum())

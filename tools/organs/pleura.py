@@ -20,7 +20,9 @@ How, on a grid, per side:
    down to the line of reflection;
 4. the whole kept WALL_GAP inside the three smooth walls and off the thymus, and on its own side of the middle
    between the two lungs. In a slit between the chest wall and the diaphragm or the mediastinum the sac is a
-   leaf like the lung's there (lungs.py), never thinner than LEAF_MIN, so a recess is one unbroken sheet;
+   leaf like the lung's there (lungs.py): LEAF_MIN thick at least, passing a pinched spot by dipping into the
+   walls, and ending where the two walls shut on each other for good. So a recess is one unbroken sheet down
+   to the line of reflection, or to where the diaphragm meets the wall if that comes first;
 5. what is not joined to the lung is dropped, hollows are filled.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/pleura.py [WORK] [right|left]
@@ -38,6 +40,7 @@ import sdf  # noqa: E402
 from meshops import decimate  # noqa: E402
 from neighbours import chest  # noqa: E402
 from cavity import Room  # noqa: E402
+from lungs import SHUT, PINCH, DIP  # noqa: E402
 from sources import WORK as WORK_DEFAULT, safe, LOBES  # noqa: E402
 
 H = 0.00075               # grid step
@@ -158,10 +161,14 @@ def build(WORK, side):
     del slit, low, floor, c_d
     # 4. inside the walls (a leaf in their slits), off the thymus, on its own side of the middle between the two lungs
     c = {k: np.full(grid.n, WALL_GAP, dtype=np.float32) for k in 'WMD'}
+    size = int(round(PINCH / H)) + 1
     for a, b in (('W', 'D'), ('W', 'M')):
-        cab = WALL_GAP + facing(R[a], R[b]) * (np.minimum(WALL_GAP, (R[a] + R[b] - LEAF_MIN) / 2) - WALL_GAP)
+        w = R[a] + R[b]                                                          # the slit's width
+        wide = ndimage.minimum_filter(ndimage.maximum_filter(w, size=size), size=size)      # ... with its pinches levelled
+        leaf = LEAF_MIN * smoothstep((wide - SHUT[0]) / (SHUT[1] - SHUT[0]))
+        cab = WALL_GAP + facing(R[a], R[b]) * (np.maximum(np.minimum(WALL_GAP, (w - leaf) / 2), -DIP - INSIDE) - WALL_GAP)
         c[a] = np.minimum(c[a], cab); c[b] = np.minimum(c[b], cab)
-        del cab
+        del cab, w, wide, leaf
     for k in 'WMD':
         sac = join(sac, c[k] - R[k], ROUND, 1)
     del c
