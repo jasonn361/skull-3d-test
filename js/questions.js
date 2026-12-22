@@ -24,7 +24,7 @@ const BLANK = '____';
 // when it is one. A part with no kind (a joint capsule among the ligaments, a tendon among the
 // muscles, a part of a cut view) is asked as "which part"; the same for a group.
 const NAME_PROMPT = { bone: 'q_name_it_bone', tooth: 'q_name_it_tooth', cartilage: 'q_name_it_cartilage', muscle: 'q_name_it_muscle',
-  ligament: 'q_name_it_ligament', nerve: 'q_name_it_nerve' };
+  ligament: 'q_name_it_ligament', nerve: 'q_name_it_nerve', vessel: 'q_name_it_vessel' };
 const GROUP_PROMPT = { bone: 'q_name_it_group', tooth: 'q_name_it_teeth', cartilage: 'q_name_it_cartilages' };
 // every prompt key a "name it" can carry (the self-test checks each one's wording)
 export const NAME_PROMPTS = [ 'q_name_it', 'q_name_it_part', 'q_name_it_parts', ...Object.values( NAME_PROMPT ), ...Object.values( GROUP_PROMPT ) ];
@@ -470,7 +470,7 @@ export class Engine {
       const k = ofPart( id );
       return k === undefined ? 'bone' : k;
     }
-    if ( c.type === 'muscle' || c.type === 'ligament' || c.type === 'nerve' ) return ! c.subtype && ofPart( id ) === c.type ? c.type : null;
+    if ( c.type === 'muscle' || c.type === 'ligament' || c.type === 'nerve' || c.type === 'vessel' ) return ! c.subtype && ofPart( id ) === c.type ? c.type : null;
     return null;
   }
   // The fixed prompt of a "name it" about the item, and of the identity questions that reuse it.

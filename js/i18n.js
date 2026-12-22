@@ -265,6 +265,7 @@ const SECTION_TEXT = {
   q_name_it_muscle: {"vi": "Cơ được tô sáng là cơ nào?", "en": "Which muscle is highlighted?"},
   q_name_it_ligament: {"vi": "Dây chằng được tô sáng là dây chằng nào?", "en": "Which ligament is highlighted?"},
   q_name_it_nerve: {"vi": "Dây thần kinh được tô sáng là dây thần kinh nào?", "en": "Which nerve is highlighted?"},
+  q_name_it_vessel: {"vi": "Mạch máu được tô sáng là mạch máu nào?", "en": "Which blood vessel is highlighted?"},
   q_name_it_part: {"vi": "Phần được tô sáng là phần nào?", "en": "Which part is highlighted?"},
   q_name_it_parts: {"vi": "Những phần được tô sáng là phần nào?", "en": "Which parts are highlighted?"},
   q_right: {"vi": "Đúng", "en": "Correct"},

@@ -626,7 +626,7 @@ async function namedHighlight( app, f, { check, stage, out } ) {
   // What a part is comes from the model's manifest here (its layer; a tooth by its material), not
   // from the engine's own answer; a group is judged by every member.
   const WORD = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
-    q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve' };
+    q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel' };
   const isA = new Map();
   for ( const p of app.manifest?.parts || [] ) { const id = p.id.replace( /_[rl]$/, '' ); if ( ! isA.has( id ) ) isA.set( id, p.material === 'tooth' ? 'tooth' : p.layer || 'bone' ); }
   const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
@@ -643,7 +643,7 @@ async function namedHighlight( app, f, { check, stage, out } ) {
     if ( Array.isArray( v.options ) && v.options.length > 1 && ! v.options.some( ( o ) => o.key !== q.item && f.engine.kind( o.key ) === word ) ) alone.push( q.id + ' the only ' + word );
     if ( v.kind === 'true_false' && f.engine.kind( v.claim ) !== word ) alone.push( q.id + ' ' + word + ' or ' + v.claim );
   }
-  check( 'name it: only a bone is asked as a bone; a tooth, a cartilage, a muscle, a ligament and a nerve each by its own kind', ! miscalled.length, miscalled.slice( 0, 5 ).join( ' ' ) );
+  check( 'name it: only a bone is asked as a bone; a tooth, a cartilage, a muscle, a ligament, a nerve and a blood vessel each by its own kind', ! miscalled.length, miscalled.slice( 0, 5 ).join( ' ' ) );
   check( 'name it: the wording never gives the answer away (a named kind has another choice of that kind)', ! alone.length, alone.slice( 0, 5 ).join( ' ' ) );
   const lm = app.landmarks;
   if ( ! lm ) return;

@@ -1574,7 +1574,7 @@ export const CHECKS = [
   {
     // (2026-12-22) The review asked "Which bone is highlighted?" about a cartilage of the larynx, the rib
     // cartilages, a muscle, a ligament and a nerve. A "name it" names the kind of thing it asks about: a bone
-    // only for a bone, a tooth for a tooth, a cartilage, muscle, ligament or nerve for those, and "which part"
+    // only for a bone, a tooth for a tooth, a cartilage, muscle, ligament, nerve or blood vessel for those, and "which part"
     // for a part with no kind (a joint capsule among the ligaments, a tendon among the muscles).
     // On the engine: every question's wording against what the model's own manifest says the part is (its
     // layer; a tooth by its material), with every member of a group counted. On the screen, in Vietnamese and
@@ -1585,12 +1585,14 @@ export const CHECKS = [
     async run( t ) {
       // how the prompt of each kind reads: [ Vietnamese, English ]
       const SAYS = { bone: [ /^(Những )?xương /i, /\bbones?\b/i ], tooth: [ /^(Những )?răng /i, /\b(tooth|teeth)\b/i ], cartilage: [ /^(Những )?sụn /i, /\bcartilages?\b/i ],
-        muscle: [ /^Cơ /, /\bmuscle\b/i ], ligament: [ /^Dây chằng /, /\bligament\b/i ], nerve: [ /^Dây thần kinh /, /\bnerve\b/i ], part: [ /^(Những )?phần /i, /\bparts?\b/i ] };
+        muscle: [ /^Cơ /, /\bmuscle\b/i ], ligament: [ /^Dây chằng /, /\bligament\b/i ], nerve: [ /^Dây thần kinh /, /\bnerve\b/i ], vessel: [ /^Mạch máu /, /\bblood vessel\b/i ], part: [ /^(Những )?phần /i, /\bparts?\b/i ] };
       const BONE = [ /xương/i, /\bbones?\b/i ];
       // the kinds each view must have questions of (a view that lost them cannot pass): the skull with the
       // larynx's cartilages and the teeth; the thorax with every soft layer and the rib cartilages (asked as
-      // "which parts": their other choices are groups of ribs, so "which cartilages" would give the answer away)
-      const VIEWS = [ [ 'mix-skull--bone', [ 'bone', 'tooth', 'cartilage' ] ], [ 'mix-thorax--bone-muscle-ligament-nerve', [ 'bone', 'muscle', 'ligament', 'nerve', 'part' ] ] ];
+      // "which parts": their other choices are groups of ribs, so "which cartilages" would give the answer away); the leg
+      // with its arteries and veins
+      const VIEWS = [ [ 'mix-skull--bone', [ 'bone', 'tooth', 'cartilage' ] ], [ 'mix-thorax--bone-muscle-ligament-nerve', [ 'bone', 'muscle', 'ligament', 'nerve', 'part' ] ],
+        [ 'mix-lower_limb--bone-vessel', [ 'bone', 'vessel' ] ] ];
       const ready = ( p ) => p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
       for ( const [ id, need ] of VIEWS ) {
         const { ctx, page: p } = await t.open( '?section=' + id + '&lang=vi' );
@@ -1606,7 +1608,7 @@ export const CHECKS = [
             const f = window.skullApp.review, e = f?.engine;
             if ( ! e ) return null;
             const KIND = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
-              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_part: 'part', q_name_it_parts: 'part' };
+              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel', q_name_it_part: 'part', q_name_it_parts: 'part' };
             const isA = new Map();
             for ( const part of window.skullApp.manifest.parts ) { const k = part.id.replace( /_[rl]$/, '' ); if ( ! isA.has( k ) ) isA.set( k, part.material === 'tooth' ? 'tooth' : part.layer || 'bone' ); }
             const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
