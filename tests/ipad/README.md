@@ -14,6 +14,7 @@ landscape 1080x810), with touch only, and go through:
 | `fillin` | a fill-in (label) page makes all its figure pages at once, no "Next figures" button, Show answers works |
 | `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
+| `answers` | after a test every question is listed with its own right answer, in words: the data of every view in both languages (`tools/right_answers/check.mjs`, 5 s, also runs by itself), then on the screen the list of misses and the same test opened again from the dashboard (portrait) |
 | `language` | the English view has no Vietnamese text (main view, every card tab, review dashboard) and switching back gives the Vietnamese view |
 | `readable` | every text can be read in the Light and in the Dark setting: the Home Screen hint card in each of its forms, the first hint, messages, the new version message and the main screens (region picker, Display menu, parts list, part card and its tabs, note page and its menus, My notes, review and a question); each text's colour is measured against what is painted behind it and must reach 4.3:1, or 2.9:1 for large text (portrait) |
 | `flaky` | a server error (HTTP 503) on one file: passing errors are asked again and everything loads; a layer whose files stay missing (the larynx cartilages, the leg's muscles) is left out, the rest works, and a note in the page's language names the layer with a "Try again" (portrait) |
@@ -22,6 +23,11 @@ landscape 1080x810), with touch only, and go through:
 | `spreadmix` | several regions on (portrait): in the spread what hangs together goes together as it does in each region on its own (forearm and hand, ribs and spine), an arm or leg beside the selected part stays in one piece, and the spread is kept, with a part selected or none, when regions or layers are added or taken away |
 | `playview` | (portrait) Play turns the view only when its muscle is hidden from where one looks (the calf from in front, the biceps from behind); else the angle stays, also after a turn by hand |
 | `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms |
+| `keepview` | a region or a layer added or taken away keeps the angle, the zoom, the selected part and what is hidden (portrait) |
+| `inview` | after a change to other regions something of the model is always in the picture (portrait) |
+| `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them (portrait) |
+| `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
+| `outlinesoff` | with Outlines off nothing has an outline: a selected bone, muscle or landmark, a note picture; switched on again it is all back (portrait) |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 
