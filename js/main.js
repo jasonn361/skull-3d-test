@@ -859,7 +859,21 @@ function setAuto( on ) {
 
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
 function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf ); if ( persist ) save( 'outlines' ); syncControls(); }
-function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
+// (redesign) The look changes in one frame, everywhere at once. The short colour fades that buttons and panels
+// have for their own states would each run their own way through it (light words on a panel that is still
+// light), so they are off while it changes: html.look-flip, css/app.css. The rail's switch keeps its own motion.
+let lookFlip = 0;
+function applyTheme() {
+  const root = document.documentElement;
+  if ( root.getAttribute( 'data-theme' ) !== state.theme ) {
+    root.classList.add( 'look-flip' );
+    const mine = ++ lookFlip, end = () => { if ( mine === lookFlip ) root.classList.remove( 'look-flip' ); };
+    requestAnimationFrame( () => requestAnimationFrame( end ) ); // (two frames: the first one paints the new look)
+    setTimeout( end, 250 );                                       // (a page that draws no frame: not left on)
+  }
+  root.setAttribute( 'data-theme', state.theme );
+  viewer?.setTheme( state.theme );
+}
 // The choice of look: light, dark, or auto (as the device). Kept on this device.
 function setThemeMode( mode ) {
   state.themeMode = oneOf( mode, THEME_MODES ) || 'auto';

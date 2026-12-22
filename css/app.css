@@ -775,6 +775,10 @@ html.no3d #display-menu, html.no3d #parts-drawer, html.no3d #card, html.no3d .lo
   #display-menu[hidden], #section-list[hidden], #lang-menu[hidden] { animation: none; opacity: 0; transform: scale(0.97); pointer-events: none; }
 }
 .pop-out { animation: pop-out var(--t-out) var(--ease-in) forwards !important; pointer-events: none !important; }
+/* the look changes (light, dark): every colour at once, in one frame. The short fades of single buttons and
+   panels are off for it (main.js applyTheme sets html.look-flip for two frames); the switch's knob is the one
+   thing that moves. */
+html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.look-flip ::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* a section switch is a navigation: browsers that can, fade between the two pages themselves (the cover in
    index.html is the same picture on both sides); the others ignore the rule */
