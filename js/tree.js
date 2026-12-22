@@ -276,8 +276,9 @@ export class PartsTree {
   _intro( g, cards, lv ) {
     const box = el( 'div', 'intro' );
     box.style.setProperty( '--lv', lv );
-    const txt = el( 'p', 'txt' ), links = el( 'div', 'links' );
+    const txt = el( 'p', 'txt' ), links = el( 'div', 'links' ), lead = el( 'span', 'k' );
     box.append( txt, links );
+    links.append( lead );
     const buttons = cards.map( ( card ) => {
       const b = el( 'button', 'lk' );
       b.type = 'button';
@@ -287,21 +288,26 @@ export class PartsTree {
       return { b, card };
     } );
     g.kids.append( box );
-    return { box, txt, buttons, cards };
+    return { box, txt, links, lead, buttons, cards };
   }
 
   _fillIntro( g, content ) {
-    const { box, txt, buttons, cards } = g.intro;
-    let text = '', any = false;
+    const { box, txt, links, lead, buttons, cards } = g.intro;
+    const there = ( card ) => !! content?.cards.has( card.id ), n = cards.filter( there ).length, many = n > 1;
+    let text = '';
+    // one card: "Card: name" as a line of text. Several (the teeth have eight): the word once, then a chip for each,
+    // so that every one has its own 44 px to the finger
+    links.classList.toggle( 'many', many );
+    lead.hidden = ! many;
+    lead.textContent = many ? t( 'card_links' ) : '';
     for ( const { b, card } of buttons ) {
-      const has = !! content?.cards.has( card.id );
-      b.hidden = ! has;
-      any = any || has;
+      b.hidden = ! there( card );
       const own = card.names || content?.cards.get( card.id )?.names;
       let name = nameOf( own );
-      if ( card.extra ) name = name.charAt( 0 ).toUpperCase() + name.slice( 1 );
-      const label = fill( t( 'card_link' ), { name } );
+      if ( card.extra || many ) name = name.charAt( 0 ).toUpperCase() + name.slice( 1 );
+      const whole = fill( t( 'card_link' ), { name } ), label = many ? name : whole;
       if ( b.textContent !== label ) b.textContent = label;
+      if ( many ) b.setAttribute( 'aria-label', whole ); else b.removeAttribute( 'aria-label' );
     }
     for ( const card of cards ) {
       if ( text || card.extra ) break;
@@ -310,7 +316,7 @@ export class PartsTree {
     }
     if ( txt.textContent !== text ) txt.textContent = text;
     txt.hidden = ! text;
-    box.hidden = ! any || !! this.filter;
+    box.hidden = ! n || !! this.filter;
   }
 
   _partRow( node, parent, lv, extraHay ) {

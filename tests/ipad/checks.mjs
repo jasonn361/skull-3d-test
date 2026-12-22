@@ -545,8 +545,8 @@ export const CHECKS = [
       for ( const lang of [ 'vi', 'en' ] ) {
         await L.dismissHints( p );
         if ( lang === 'en' ) {
-          await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
-          await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 800 );
+          await L.closeReview( p );
+          await L.setLanguage( p, 'en' );
         }
         await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 60000 } ).catch( () => {} );
         await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
@@ -1431,8 +1431,8 @@ export const CHECKS = [
         for ( const lang of [ 'vi', 'en' ] ) {
           const at = lang === 'vi' ? 0 : 1, tag = id + ' ' + lang + ': ';
           if ( lang === 'en' ) {
-            await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
-            await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1500 );
+            await L.closeReview( p );
+            await L.setLanguage( p, 'en' );
           }
           await ready( p );
           await L.dismissHints( p );
@@ -1490,7 +1490,7 @@ export const CHECKS = [
             t.ok( !! study && study.kind === 'name_it' && study.item === r.sample.cartilage && SAYS.cartilage[ at ].test( study.said ) && ! BONE[ at ].test( study.said ),
               tag + '"study this part" asks a cartilage as a cartilage ("' + ( study?.said || '' ) + '")', JSON.stringify( study ) );
             await t.shot( 'askedas-study-' + lang, p );
-            await p.evaluate( () => { document.querySelector( '#review-panel .rv-x' )?.click(); } ); await p.waitForTimeout( 400 );
+            await L.closeReview( p );
             await p.evaluate( () => document.getElementById( 'btn-review' ).click() ); await p.waitForTimeout( 900 );
           }
           for ( const [ k, item ] of Object.entries( r.sample ).filter( ( [ k ] ) => need.includes( k.replace( / group$/, '' ) ) ) ) {
@@ -2200,12 +2200,17 @@ export const CHECKS = [
         return { name: b.textContent.trim() || b.id, ok: !! hit && b.contains( hit ) && inside && r.height <= 48, at: [ r.left, r.top, r.right, r.bottom ].map( Math.round ).join( ',' ), under: hit && ! b.contains( hit ) ? ( hit.id || hit.className || hit.tagName ) : '' };
       } ), sel );
       const bad = ( list ) => list.filter( ( b ) => ! b.ok ).map( ( b ) => b.name + ' at ' + b.at + ( b.under ? ' under ' + b.under : '' ) ).join( ' | ' );
+      // under 600 px the layers stand behind one button at the top
+      const layers = async ( open ) => { if ( await L.visible( p, '#btn-layers' ) && !! await L.visible( p, '#layer-pop' ) !== open ) { await p.tap( '#btn-layers', { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 450 ); } };
       await L.dismissHints( p );
       for ( const lang of [ 'vi', 'en' ] ) {
-        if ( lang === 'en' ) { await p.setViewportSize( { width: 810, height: 1080 } ); await p.evaluate( () => [ ...document.querySelectorAll( 'button' ) ].find( ( b ) => b.textContent.trim() === 'EN' )?.click() ); await p.waitForTimeout( 600 ); }
+        if ( lang === 'en' ) { await size( p, 810, 1080 ); await L.setLanguage( p, 'en' ); }
         for ( const [ w, h ] of SIZES ) {
           await size( p, w, h );
-          const chips = await reach( p, '#layer-bar button' ), views = await reach( p, '#views button' );
+          const views = await reach( p, '#views button' );
+          await layers( true );
+          const chips = await reach( p, '#layer-bar button' );
+          await layers( false );
           t.ok( chips.length >= 5 && chips.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every layer button can be tapped (' + chips.length + ')', bad( chips ) );
           t.ok( views.length >= 7 && views.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every view button can be tapped', bad( views ) );
           if ( w === 584 || w === 375 ) await t.shot( lang + '-' + w );
@@ -2216,6 +2221,7 @@ export const CHECKS = [
         await size( p, w, h );
         for ( const sel of [ '.layer-bar-chip[data-layer="muscle"]', '.layer-bar-cover' ] ) {
           const pressed = () => p.locator( '#layer-bar ' + sel ).getAttribute( 'aria-pressed' );
+          await layers( true );
           const before = await pressed();
           await p.tap( '#layer-bar ' + sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
           const once = await pressed();

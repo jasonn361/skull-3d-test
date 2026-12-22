@@ -891,7 +891,7 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
             $( 'np-view-done' ).click();
             await until( () => ! pg.viewEdit );
             await settle();
-            test( 'ink drawn on a 3D picture rides on the model while it turns, and stays where the model took it', had === 1 && lifted && !! now && Math.hypot( now.nx - c[ 0 ], now.ny - c[ 1 ] ) > 4 && pg.ink.inkIn( near ) === 0, { had, lifted, now } );
+            test( 'ink drawn on a 3D picture rides on the model while it turns, and stays where the model took it', had === 1 && lifted && !! now && Math.hypot( now.nx - c[ 0 ], now.ny - c[ 1 ] ) > 4 && pg.ink.inkIn( near ) === 0, { had, lifted, now, from: c, left: pg.ink.inkIn( near ) } );
             press( '[data-tool="undo"]' );
             await settle();
             test( 'undo puts the picture and its ink back as they were', pg.ink.inkIn( near ) === 1 );
@@ -1040,6 +1040,8 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
             test( 'choosing it opens a small 3D view on the page itself: the page stays open, the main 3D view stays hidden, nothing is chosen on the model',
               !! lv && !! cv && cv.width > 0 && openPage() === page0 && ! lp2.closed && $( 'view' ).hidden && v.selected === sel0 && app.landmarks.active === act0 && lp2.lmView.session.frames > 0,
               { lv: !! lv, open: openPage() === page0, hidden: $( 'view' ).hidden, sel: v.selected, sel0, act: app.landmarks.active, frames: lp2.lmView && lp2.lmView.session.frames } );
+            // (it grows out of the number as it opens: measured once it stands still)
+            if ( lv ) await Promise.race( [ Promise.all( lv.getAnimations( { subtree: true } ).map( ( x ) => x.finished.catch( () => {} ) ) ), wait( 1000 ) ] );
             const lr2 = lv && lv.getBoundingClientRect();
             test( 'the 3D view sits right beside the number, inside the screen, its close button at least 44 px', !! lr2 && gapTo( lr2 ) <= 24 && inScreen( lr2 )
               && $( 'np-lm-close' ).getBoundingClientRect().width >= 43.5 && $( 'np-lm-close' ).getBoundingClientRect().height >= 43.5,
@@ -1478,10 +1480,14 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
           const mid = { sel: viewer.selected, head: headNow() };
           up();
           pg = await ready( await opened( pb1 ) );
-          // (2026-12-17: it follows once the scroll is at rest, so a fast scroll does not stop for it)
-          await until( () => viewer.selected === P2, 4000 );
-          test( 'scrolled into the next part the head names it at once, but the 3D view behind chooses it only when she lets go there',
-            mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { mid, sel: viewer.selected, tab: card.active } );
+          test( 'scrolled into the next part the head names it at once; the 3D view behind is left alone (its pick would make the scroll stutter)',
+            mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P1, { mid, sel: viewer.selected } );
+          // (2026-12-17: the part is chosen when the notes close, on its Notes tab)
+          await pg.close();
+          await until( () => viewer.selected === P2 && card.active === 'notes', 4000 );
+          test( 'the notes closed there, that part is the one chosen on the model, its notes in the card', viewer.selected === P2 && card.active === 'notes', { sel: viewer.selected, tab: card.active } );
+          await feature.openPageOf( info( P2 ), { pageId: pb1 } );
+          pg = await ready( await opened( pb1 ) );
         }
         // 2026-12-16 (his ask: "seamlessly scroll"): the other region's page lies in the book too, under
         // a join naming the region; it opens in place (no reload); leaving it opens that region
@@ -1513,8 +1519,10 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
           // arriving with notes=<page>: the page opens once the notes are read
           const arrive = await feature.openFromAddress( pa2 );
           pg = await opened( pa2 );
-          test( 'an address with notes=<page> opens that page, its part chosen', !! arrive && !! pg && pg.page.id === pa2 && viewer.selected === P1 );
+          test( 'an address with notes=<page> opens that page', !! arrive && !! pg && pg.page.id === pa2 );
           await pg.close();
+          await until( () => viewer.selected === P1, 4000 );
+          test( 'its part is the one chosen when that page closes', viewer.selected === P1, { sel: viewer.selected } );
           await notes.deletePage( pq1 );
           await settle();
           await feature.openPageOf( info( P2 ), { pageId: pb1 } );

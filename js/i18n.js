@@ -39,6 +39,7 @@ const EXTRA = {
   search_label: { en: 'Find a part', vi: 'Tìm một phần' },
   search_placeholder: { en: 'Search name or number', vi: 'Tìm tên hoặc số' },
   card_link: { en: 'Card: {name}', vi: 'Thẻ: {name}' },
+  card_links: { en: 'Cards', vi: 'Các thẻ' },
   search_clear: { en: 'Clear the search', vi: 'Xóa ô tìm kiếm' },
   nothing_found: { en: 'Nothing found', vi: 'Không tìm thấy' },
   eye_hide: { en: 'Hide {name}', vi: 'Ẩn {name}' },

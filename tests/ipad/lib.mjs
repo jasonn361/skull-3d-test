@@ -118,6 +118,13 @@ export async function setLanguage( page, lang ) {
   await page.locator( '#lang-seg button[data-lang="' + lang + '"]' ).tap(); await page.waitForTimeout( 1500 );
 }
 
+// The review, shut: its X steps back one place at a time (the answers of a test, then the dashboard, then the page)
+export async function closeReview( page ) {
+  for ( let i = 0; i < 4 && await page.evaluate( () => ! document.getElementById( 'review-panel' )?.hidden ); i ++ ) {
+    await page.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await page.waitForTimeout( 400 );
+  }
+}
+
 // ---- touch gestures (Chrome DevTools touch events: real touchstart/move/end and pointer events)
 async function cdp( page ) { return page._cdp || ( page._cdp = await page.context().newCDPSession( page ) ); }
 // The touches are sent on a clock, without waiting for each to be handled: a software-drawn page

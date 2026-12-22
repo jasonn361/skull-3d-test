@@ -17,6 +17,7 @@
 //   box-spill     a painted box sticks out of the painted box it sits in
 //   uneven        a chosen item's highlight is not centred in its track (top and bottom gaps differ)
 //   button-over   two buttons are drawn over each other (their shapes, pictures or words)
+//   tap-taken     a tap on the middle of a button reaches another one (its see-through tap area lies over it)
 //   run-on        the words of two neighbouring buttons stand so close that they read as one
 // It also counts the lines of every control's label, to compare Vietnamese with English (checks_layout.mjs "fit").
 export function fitAudit( opt ) {
@@ -104,6 +105,8 @@ export function fitAudit( opt ) {
     if ( parseFloat( s.fontSize ) < 1 || /vertical|sideways/.test( s.writingMode ) ) continue;
     // a label kept for screen readers only (a 1 px clipped box)
     if ( s.position === 'absolute' && ( R( el ).width <= 2 || R( el ).height <= 2 ) ) continue;
+    // or pushed out of a small drawn mark on purpose (the pencil of a part with notes)
+    if ( /%$/.test( s.textIndent ) && parseFloat( s.textIndent ) >= 100 ) continue;
     range.selectNodeContents( n );
     const frags = [ ...range.getClientRects() ].filter( ( r ) => r.width > 0.5 && r.height > 0.5 );
     if ( ! frags.length ) continue;
@@ -130,7 +133,7 @@ export function fitAudit( opt ) {
         // lost below: a whole line under the edge of a box that does not scroll
         } else if ( Math.min( row.r, c.r ) - Math.max( row.l, c.l ) > 0.5 ) {
           const by = c.chain.find( ( q ) => q.y && ( ib <= q.t + 0.5 || it >= q.b - 0.5 ) );
-          if ( by && ! /auto|scroll/.test( cs( by.e ).overflowY ) && by.b - by.t > 4 && ! by.e.closest( '#stage, .np-page, .np-paper' ) ) add( 'lost', el, text, rect, { by: keyOf( by.e ) + ' (height)' } );
+          if ( by && ! /auto|scroll/.test( cs( by.e ).overflowY ) && by.b - by.t > 4 && ! by.e.closest( '#stage, .np-page, .np-paper' ) && ! el.closest( '.nb-leaf, #np-bg' ) ) add( 'lost', el, text, rect, { by: keyOf( by.e ) + ' (height)' } );
         }
         continue;
       }
@@ -340,6 +343,14 @@ export function fitAudit( opt ) {
       if ( between( A.e.parentElement, top ) || between( B.e.parentElement, top ) ) continue; // one lies on a panel of its own
       if ( [ A.e, B.e ].some( ( e ) => { for ( let x = e; x && x !== top; x = x.parentElement ) if ( cs( x ).position === 'sticky' ) return true; return false; } ) ) continue; // a list scrolled under its own header
       add( 'button-over', A.e, named( A.e ), side( A.v ), { with: keyOf( B.e ), text2: named( B.e ).slice( 0, 40 ), px: rnd( Math.min( w, h ) ), box2: boxOf( side( B.v ) ) } );
+    }
+    // the middle of a button is its own (a point in its middle, and one a quarter up and down)
+    if ( cs( A.e ).pointerEvents !== 'none' ) for ( const k of [ 0.5, 0.25, 0.75 ] ) {
+      const x = ( A.v.l + A.v.r ) / 2, y = A.v.t + ( A.v.b - A.v.t ) * k;
+      const top = x >= 0 && y >= 0 && x < W && y < H ? document.elementFromPoint( x, y ) : null, C = top && top.closest( CONTROLS );
+      if ( ! C || related( C, A.e ) || between( top, lca( top, A.e ) ) ) continue;
+      add( 'tap-taken', A.e, named( A.e ), side( A.v ), { with: keyOf( C ), text2: named( C ).slice( 0, 40 ), at: k } );
+      break;
     }
     // a picture button partly under a panel (the words' own test is above)
     if ( A.words || A.e.closest( POPUPS ) || cs( A.e ).pointerEvents === 'none' ) continue;
