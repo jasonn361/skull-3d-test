@@ -97,7 +97,7 @@ VEINS = [
     ('vein.plantar_venous_arch_r', ['Plantar venous arch.r']),
     ('vein.plantar_metatarsal_r', ['Plantar metatarsal veins.r']),
     ('vein.plantar_digital_r', ['Plantar digital veins.r']),
-    ('vein.superior_gluteal_r', ['Superior gluteal veins.r']),
+    ('vein.superior_gluteal_r', ['Superior gluteal veins.r#0,1,2,3,4,5,6']),      # (line 7 lies in line 0: a second trunk over its last 15 mm)
     ('vein.inferior_gluteal_r', ['Inferior gluteal veins.r']),
     # các tĩnh mạch nông
     ('vein.dorsal_venous_arch_foot_r', ['Dorsal venous arch of foot.r']),

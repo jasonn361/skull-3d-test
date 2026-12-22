@@ -36,10 +36,11 @@ Rebuild (leg):
 Files:
 - leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").
 - routes_leg.py: the course of every vessel that the source has in another layer than the books: way points read off cross
-  sections of our own models (ROUTES), lines the source lacks (DRAWN), what may run through a muscle (THROUGH), what runs
-  over and under what (ORDER), the textbook relations the check tests (BESIDE, ROWS) and what it accepts, with the reason
-  (EXCEPT).
-- planes.py: settles the lines along those routes, outside bones, nerves, other vessels and muscles, and checks the result.
+  sections of our own models (ROUTES), lines the source lacks (DRAWN), what may run through a muscle or a joint capsule
+  (THROUGH), what runs over and under what (ORDER), where a vessel turns sharply by nature (BENDS), the textbook
+  relations the check tests (BESIDE, ROWS) and what it accepts, with the reason (EXCEPT).
+- planes.py: settles the lines along those routes, outside bones, nerves, other vessels, muscles and joint capsules, takes
+  the sharp bends out that this leaves, and checks the result.
   The nerves use it too (LAYER=nerve, tools/nerves/routes_leg.py). surf.py: the surfaces of our models it reads.
 - data_leg.py: names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function
   facts with two sources each, muscle supply, named branches (BRANCHES, BRANCH_FACTS), places on the course (COURSE,
