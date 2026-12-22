@@ -40,9 +40,20 @@ for ( const sec of [ 'lower_limb', 'vertebral_column', 'skull' ] ) {
 const before = await dump( page );
 const st = await L.notesStore( page );
 console.log( 'seeded pages', st.pages.length, 'blobs', st.blobs.length, st.pages.map( ( p ) => p.part + '@' + p.sec ).join( ' ' ) );
+// My notes is opened in each of four views of the new build. (Until 2026-12-22 this step asked for a button by an id that
+// never was, so it clicked nothing and only loaded the views.) The list must come up and name every part that got a page
+// on the old build: `listedIn` holds, per view, the parts it does not name, or null where the list did not open.
+const seededParts = [ ...new Set( st.pages.map( ( p ) => p.part ) ) ], listedIn = [];
 for ( const sec of [ 'pelvis', 'lower_limb', 'vertebral_column', 'skull' ] ) {
   await page.goto( srv.url + 'new/?section=' + sec + '&lang=vi' ); await L.waitReady( page );
-  await page.evaluate( () => document.getElementById( 'btn-mynotes' )?.click() ); await page.waitForTimeout( 1500 );
+  await page.waitForFunction( () => document.getElementById( 'my-notes-quick' ) || document.getElementById( 'my-notes-btn' ), null, { timeout: 20000 } ).catch( () => {} );
+  await page.evaluate( () => ( document.getElementById( 'my-notes-quick' ) || document.getElementById( 'my-notes-btn' ) )?.click() );
+  await page.waitForFunction( ( ids ) => ids.every( ( id ) => document.querySelector( '#my-notes .my-notes-row[data-part="' + id + '"]' ) ), seededParts, { timeout: 20000 } ).catch( () => {} );
+  listedIn.push( [ sec, await page.evaluate( ( ids ) => {
+    const p = document.getElementById( 'my-notes' ), r = p?.getBoundingClientRect();
+    return p && r.width > 0 && r.height > 0 ? ids.filter( ( id ) => ! p.querySelector( '.my-notes-row[data-part="' + id + '"]' ) ) : null;
+  }, seededParts ) ] );
+  await page.waitForTimeout( 1500 );
 }
 const after = await dump( page );
 const a = JSON.parse( before ), b = JSON.parse( after );
@@ -56,6 +67,7 @@ console.log( bad.length || st.pages.length < 3 ? 'FAIL ' + bad.join( ', ' ) : 'o
 // ---- a picture over writing that was there before it, made by hand on the old build ----
 const h = noteHand( page ), J = JSON.stringify, inside = ( q, r ) => q[ 0 ] >= r[ 0 ] - 3 && q[ 2 ] <= r[ 2 ] + 3 && q[ 1 ] >= r[ 1 ] - 3 && q[ 3 ] <= r[ 3 ] + 3;
 const faults = [], ok = ( c, what, more = '' ) => { if ( ! c ) faults.push( what ); console.log( '  ' + ( c ? 'ok   ' : 'FAIL ' ) + what + ( c ? '' : ' -- ' + more ) ); return !! c; };
+ok( seededParts.length >= 3 && listedIn.every( ( [ , missing ] ) => missing && ! missing.length ), 'new build: My notes opens in each of the four views and names every part that got a page on the old build (' + seededParts.length + ')', J( listedIn ) );
 const go = async ( build ) => { await page.goto( srv.url + build + '/?section=lower_limb&lang=vi' ); await L.waitReady( page ); await L.dismissHints( page ); await page.waitForFunction( () => window.skullApp?.notes, null, { timeout: 60000 } ); };
 const open = async ( id ) => {
   await page.evaluate( async ( id ) => {
