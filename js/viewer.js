@@ -537,6 +537,8 @@ export class Viewer {
     // the camera eases to keep the selected part and its arrows in view at the end of a spread
     // or a slide (keepInView; false: never, as some older test cases expect)
     this.keepView = true;
+    // a view of several regions (js/main.js): a part picked from the list does not turn the view, see _focusPart
+    this.keepAngle = false;
     this._fingers = new Set(); // pointers pressed anywhere on the page now (see keepInView)
     this._kivWant = false;
     {
@@ -2915,7 +2917,10 @@ export class Viewer {
     return r / Math.sin( Math.atan( Math.min( tanV * fh, tanH * fw ) * fill ) );
   }
 
-  // Turn the camera so the part faces the viewer.
+  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays and the
+  // camera only moves to the part: the spread clears what stands in front of it. (The way from the middle of the view
+  // to the part is no guide there: with the arm on, the jaw was looked at from behind and above.) Without the spread
+  // (a review question) the view turns to the part as before.
   // side: { theta, phi } to look from (else the part's own side)
   focusPart( id, ms = 350, side = null ) {
     this._focusPart( id, ms, side );
@@ -2928,7 +2933,8 @@ export class Viewer {
     if ( this.keeping && this.frameShown( ms ) ) return;
     this.focusId = id;
     this.framed = false;
-    this.flyTo( this.poseOf( [ id ], side ), ms );
+    const stay = ! side && this.keepAngle && this.spreadOnSelect;
+    this.flyTo( { ...this.poseOf( [ id ], stay ? this._direction() : side ), keepRoll: stay }, ms );
   }
 
   // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
