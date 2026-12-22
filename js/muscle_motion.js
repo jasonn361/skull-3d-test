@@ -49,7 +49,8 @@ export class MuscleMotion {
       // the joint furthest out first: its turn is made in the resting frame, then the ones nearer the body carry it
       .sort( ( a, b ) => ( a.order ?? data.joints[ a.joint ].order ?? 0 ) - ( b.order ?? data.joints[ b.joint ].order ?? 0 ) );
     // (2026-12-18) a muscle that moves no joint (the diaphragm, a sphincter, the face's muscles): it shortens toward
-    // its fixed end, {kind: "contract", muscle, fixed: [x, y, z], axis?: [x, y, z], radial?: true, amount?: 0.2}
+    // its fixed end, {kind: "contract", muscle, fixed: [x, y, z], axis?: [x, y, z], radial?: true, amount?: 0.2, slit?: _slitAt,
+    // swell?: how much of the usual swelling it shows, 0 for a sphincter: round a ring's middle it would widen the opening}
     this.contracts = all.filter( ( m ) => m.kind === 'contract' && viewer.parts.has( m.muscle ) );
     // (the two halves of a ring or a sheet act as one: the lips, the back of the scalp: each half's list names both)
     for ( const c of this.contracts ) this.acting.add( c.muscle );
@@ -90,14 +91,16 @@ export class MuscleMotion {
 
   get ok() { return this.motions.length > 0 || this.contracts.length > 0; }
   get affected() { return new Set( [ ...this.shortening, ...this.stretched, ...this.pulled ] ); }
-  // the parts that others pull along by more than 1 mm at the full action
-  get pulled() {
-    if ( ! this._pulled ) {
+  // the parts that others pull along by more than 1 mm at the full action: led, all of them; pulled, those that neither
+  // work with the movement nor against it
+  get led() {
+    if ( ! this._led ) {
       const by = this.chain.some( ( j ) => j.lead.length ) ? [ ...this._planFull() ] : [];
-      this._pulled = new Set( by.filter( ( [ id, e ] ) => ! this.shortening.has( id ) && ! this.stretched.has( id ) && e.pull?.some( ( q ) => q.led && q.by.some( ( d ) => d.length() > 0.001 ) ) ).map( ( [ id ] ) => id ) );
+      this._led = new Set( by.filter( ( [ id, e ] ) => ! this.acting.has( id ) && e.pull?.some( ( q ) => q.led && q.by.some( ( d ) => d.length() > 0.001 ) ) ).map( ( [ id ] ) => id ) );
     }
-    return this._pulled;
+    return this._led;
   }
+  get pulled() { return new Set( [ ...this.led ].filter( ( id ) => ! this.shortening.has( id ) && ! this.stretched.has( id ) ) ); }
 
   // Joins: where parts hold on to one another with no bone between them (the muscles that meet at the corner of the
   // mouth, a muscle on another one's tendon). When one of them pulls there, the others go along:
@@ -282,6 +285,7 @@ export class MuscleMotion {
     const u = this.motions.length || this.contracts.length ? t : 0;
     for ( const id of this.shortening ) get( id ).k = THICKEN * u;
     for ( const id of this.stretched ) get( id ).k = - THIN * u;
+    for ( const c of this.contracts ) get( c.muscle ).k *= c.swell ?? 1;
     if ( this.drape ) for ( const id of this.drape.parts.keys() ) if ( this.v.parts.has( id ) ) plan.set( id, { M: null, bends: [], k: 0, drape: this.drape } );
     return plan;
   }
@@ -660,14 +664,14 @@ export class MuscleMotion {
     return P;
   }
 
-  // A ring that closes a slit (the eyelids, the lips): {slit: [points of the line where its edges meet], reach}. Each
-  // point's way at the full action: the edge of the opening goes all the way to that line, what lies further out less,
+  // A ring that closes a slit (the eyelids, the lips, a sphincter): {slit: [points of the line where its edges meet], reach,
+  // across: from one edge to the other, else upwards}. Each point's way at the full action: the edge of the opening goes all the way to that line, what lies further out less,
   // and nothing from `reach` on. How far the edge is from the line, above and below, is read off the part itself.
   _slitAt( part, c, R0, out ) {
     const vx = this._vx, ix = vx && this._ix( part, vx );
     let a = null;
     if ( ix ) { a = ix.slit ||= new Float32Array( vx.n * 3 ).fill( NaN ); if ( ! Number.isNaN( a[ vx.i * 3 ] ) ) return out.fromArray( a, vx.i * 3 ); }
-    const line = c.slit, N = 48;
+    const line = c.slit, N = 48, [ wx, wy, wz ] = c.across || [ 0, 1, 0 ];
     const near = ( x, y, z ) => {
       let best = Infinity, s = 0, q = null;
       for ( let k = 0; k < line.length - 1; k ++ ) {
@@ -676,9 +680,9 @@ export class MuscleMotion {
         const P = [ A[ 0 ] + L[ 0 ] * u, A[ 1 ] + L[ 1 ] * u, A[ 2 ] + L[ 2 ] * u ], d = Math.hypot( x - P[ 0 ], y - P[ 1 ], z - P[ 2 ] );
         if ( d < best ) { best = d; q = P; s = ( k + u ) / ( line.length - 1 ); }
       }
-      return { q, d: best, s, up: y >= q[ 1 ] ? 0 : 1 };
+      return { q, d: best, s, up: ( x - q[ 0 ] ) * wx + ( y - q[ 1 ] ) * wy + ( z - q[ 2 ] ) * wz >= 0 ? 0 : 1 };
     };
-    let e = part._slit;   // the opening's half width, above and below, along the line: the inner rim of the part's surface
+    let e = part._slit;   // the opening's half width, on either side, along the line: the inner rim of the part's surface
     if ( ! e ) {
       e = part._slit = [ 0, 1 ].map( () => new Float32Array( N + 1 ).fill( Infinity ) );
       const r = this._restOf( part ), ix = part.mesh.geometry.index?.array, m = ix ? ix.length : r.length / 3, at = [];

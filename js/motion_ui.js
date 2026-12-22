@@ -64,16 +64,17 @@ export function mountMotion( viewer, card, url ) {
   const tell = () => { viewer.motionShown = !! motion && opts.highlight; viewer.emit( 'motion', { on: viewer.motionShown } ); };
 
   // What lies in front of a covered muscle goes see-through while its Play runs (js/play_view.js): the muscles that work with
-  // it in a see-through red, those that are stretched in yellow, all else as the see-through layers are.
+  // it in a see-through red, those that are stretched in yellow, all else as the see-through layers are; what it pulls along
+  // less so, for that is to be seen moving.
   let under = null; // { ids, aux, keep, eye: where the eye stood at the last look, at }
-  const seeThrough = ( parts ) => viewer.setSeeThrough( motion ? new Map( [ ...parts ].map( ( id ) => [ id, ! motion.highlight ? null : motion.shortening.has( id ) ? SHORT_COLOUR : motion.stretched.has( id ) ? LONG_COLOUR : null ] ) ) : null, parts.layers );
+  const seeThrough = ( parts ) => viewer.setSeeThrough( motion ? new Map( [ ...parts ].map( ( id ) => [ id, ! motion.highlight ? null : motion.shortening.has( id ) ? SHORT_COLOUR : motion.stretched.has( id ) ? LONG_COLOUR : null ] ) ) : null, parts.layers, parts.led );
   // she turned the model: what lies in front now (at most twice a second, once she has turned it by 12 degrees)
   const lookAgain = ( now = performance.now() ) => {
     if ( ! under || ! motion || viewer.tween || now - under.at < 500 ) return;
     const eye = viewer._eyeDir();
     if ( eye[ 0 ] * under.eye[ 0 ] + eye[ 1 ] * under.eye[ 1 ] + eye[ 2 ] * under.eye[ 2 ] > 0.978 ) return;
     under.eye = eye; under.at = now;
-    seeThrough( coversNow( viewer, under.ids, under.aux, under.keep ) );
+    seeThrough( coversNow( viewer, under.ids, under.aux, under.keep, motion.led ) );
   };
   viewer.controls?.addEventListener?.( 'end', () => { if ( under ) setTimeout( lookAgain, 520 ); } );
 
@@ -127,12 +128,12 @@ export function mountMotion( viewer, card, url ) {
       // the side it is seen from, should it have to be turned to: the one its data names (tools/motions/known.py; a Play put
       // together from several turns; the belly wall: from behind one would look at its inside), else where the least lies in
       // front of the muscle
-      const from = data.seen_from?.[ data.plays?.[ key ]?.like || key ] || [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
+      const play = data.plays?.[ key ], from = play?.from || data.seen_from?.[ play?.like || key ] || [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
       const axis = first && new THREE.Vector3( ...( first.axis || data.joints[ first.joint ].axis ) ).normalize();
-      to.must = !! from?.[ 3 ];
+      to.must = from?.[ 3 ];
       to.dir = from ? new THREE.Vector3( ...from.slice( 0, 3 ) ).normalize() : ownSide( viewer, [ ...motion.acting ], { aux, axis, way: to.way, keep } );
       // (it turns only when the muscle is hidden from where one looks: js/play_view.js)
-      const seen = viewer.motionView = playView( viewer, [ ...motion.acting ], to, aux, keep ); // (motionView: for the tests)
+      const seen = viewer.motionView = playView( viewer, [ ...motion.acting ], to, aux, keep, motion.led ); // (motionView: for the tests)
       // (moved: the view stays on the joint, not glided back onto the muscle)
       if ( seen.did !== 'kept' ) viewer._pivotHold = viewer.selected;
       under = seen.covered ? { ids: [ ...motion.acting ], aux, keep, eye: viewer._eyeDir(), at: performance.now() } : null;
@@ -224,7 +225,7 @@ export function mountMotion( viewer, card, url ) {
       input.addEventListener( 'change', () => {
         opts[ key ] = input.checked;
         if ( key === 'only' && input.checked && ! motion ) start( key, ids ).set( + range.value );
-        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( under ) seeThrough( coversNow( viewer, under.ids, under.aux, under.keep ) ); }
+        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( under ) seeThrough( coversNow( viewer, under.ids, under.aux, under.keep, motion.led ) ); }
         tell();
       } );
       box.append( input, element( 'span', null, t( word ) ) );

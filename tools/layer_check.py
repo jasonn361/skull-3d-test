@@ -144,8 +144,9 @@ def main():
     # (2026-12-19, the person: "the fingers are clipping with each other") no bone runs into another while a muscle
     # plays (tools/motions/clip_check.py; a few minutes: NO_CLIP=1 skips it while working, never before a merge)
     import subprocess
-    checks = [('range', 'joint turns within range'), ('clip', 'no bone runs into another')]
-    for name, what in checks[:1] if os.environ.get('NO_CLIP') else checks:
+    # (2026-12-22) and several layers together play the same as each on its own (tools/motions/merge_check.py)
+    checks = [('range', 'joint turns within range'), ('merge', 'the same Play in a view of several layers'), ('clip', 'no bone runs into another')]
+    for name, what in checks[:-1] if os.environ.get('NO_CLIP') else checks:
         r = subprocess.run([sys.executable, os.path.join(ROOT, f'tools/motions/{name}_check.py')], capture_output=True, text=True)
         if not r.returncode:
             continue

@@ -10,7 +10,8 @@ most of its muscles share, as their main one or as one they help with, the way t
   - muscles that turn no joint (the perineum's, the lips') all act together;
   - no movement in common (one lifts ribs, the other lowers them): no Play on the group's card, each muscle has its own;
     but for TOGETHER, below.
-Writes "plays": { group: { like: the muscle whose Play it is, motions, acting } }. The group's row takes that muscle's words.
+Writes "plays": { group: { like: the muscle whose Play it is, motions, acting, from: where it is seen from } }. The group's row
+takes that muscle's words.
     python3 tools/motions/groups.py      (idempotent)
 """
 import json, os, re
@@ -22,6 +23,10 @@ DIGITS = r'^(mcp|pip|dip|ip|mtp)_'
 # and upwards in one squeeze (Bø and others 2001, "Dynamic MRI of the pelvic floor muscles in an upright sitting position";
 # J Phys Ther Sci 2018;30:544, PMC5908999, says the same of three earlier studies)
 TOGETHER = {'m_pelvic_diaphragm': 'levator_ani_r'}
+# where a group is seen from, when not from its muscle's own side ("seen_from", tools/motions/known.py): the perineum from
+# below, as it is drawn in the books; from the front the pubic bones hide it
+BELOW = [0, -0.92, 0.38, 0.5]
+FROM = dict.fromkeys(['m_superficial_perineal', 'm_deep_perineal', 'm_urogenital_triangle', 'm_anal_triangle'], BELOW)
 
 
 def group_play(d, ids, like=None):
@@ -71,6 +76,8 @@ def main():
         d = json.load(open(p, encoding='utf-8'))
         if not d.get('groups'): continue
         d['plays'] = {g: x for g, x in ((g, group_play(d, ids, TOGETHER.get(g))) for g, ids in d['groups'].items()) if x}
+        for g, x in d['plays'].items():
+            if g in FROM: x['from'] = FROM[g]
         json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         for g in d['groups']:
             x = d['plays'].get(g)

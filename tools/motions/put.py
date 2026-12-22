@@ -16,9 +16,9 @@ def put(joins, motions, muscles, joints=None, helps=None, labels=None):
         d = json.load(open(p, encoding='utf-8')); was = json.dumps(d)
         mine = {k: l for k, l in muscles.items() if k in d['muscles']}
         for k, l in mine.items(): d['muscles'][k] = list(l); left.pop(('muscle', k), None)
-        used = {m for src in ('muscles', 'helps') for l in d.get(src, {}).values() for m in l}
+        used = {m for l in d['muscles'].values() for m in l}
         for k, m in motions.items():
-            if k not in d['motions'] and k not in used: continue
+            if k not in used: continue   # (one that a muscle only helps with needs no copy there)
             d['motions'][k] = {**d['motions'].get(k, {}), **m}; left.pop(('motion', k), None)
             j = d['motions'][k].get('joint')
             if j in joints: d.setdefault('joints', {})[j] = joints[j]

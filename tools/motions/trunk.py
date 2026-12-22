@@ -85,8 +85,11 @@ def floor():
         L[f'muscle.bulbospongiosus_{s}'] = two('bulbospongiosus')
         M[f'contract_ischiocavernosus_{s}'] = {'name': {'vi': 'ép trụ dương vật', 'en': 'compression of the crus of the penis'}}
         L[f'muscle.ischiocavernosus_{s}'] = two('ischiocavernosus')
-    M['contract_external_anal_sphincter'] = {'name': {'vi': 'đóng ống hậu môn', 'en': 'closing of the anal canal'}}
-    M['contract_external_urethral_sphincter'] = {'name': {'vi': 'thắt niệu đạo màng', 'en': 'narrowing of the membranous urethra'}}
+    # the two sphincters close as the lids do (js/muscle_motion.js, slit): the rim of the opening goes to a line, across the anal
+    # canal from front to back, along the urethra's middle. Without the swelling round their middle, which widens a ring
+    line = lambda c, d, lo, hi: [R5((np.array(c) + np.array(d) / np.linalg.norm(d) * u) * MM) for u in (lo, hi)]
+    M['contract_external_anal_sphincter'] = {'slit': line((0, 810.2, -55.9), (0, -0.69, 0.73), -9, 5), 'across': [1.0, 0.0, 0.0], 'reach': 0.016, 'swell': 0, 'name': {'vi': 'đóng ống hậu môn', 'en': 'closing of the anal canal'}}
+    M['contract_external_urethral_sphincter'] = {'slit': line((0, 811.7, -4.4), (0, -0.39, 0.92), -8.6, 8.6), 'reach': 0.0065, 'swell': 0, 'name': {'vi': 'thắt niệu đạo màng', 'en': 'narrowing of the membranous urethra'}}
     return J, M, L
 
 

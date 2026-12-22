@@ -23,6 +23,7 @@ const AROUND = 0.6, ROOM = 0.05, ASIDE = 0.2, BEFORE = 0.02;
 const COVERS = 0.04;  // what lies in front of at least this share of it goes see-through
 const SEEN = 0.055, SIZE = 0.15; // it can be followed when the movement's way takes up this much of the free screen's shorter side, and the muscle this much ...
 const CLOSER = 0.45;  // ... but the view never moves in further than until muscle and movement fill this much of it
+const SWEEP = 0.4;    // (metres) a limb that goes this far stays in the picture on all its way, however small the muscle is
 const SMALL = 0.15;   // (metres) what moves has to be seen too when it is no larger than this (toes, fingers, the hyoid bone, the voice box's cartilages); a limb is seen by the muscles it carries
 
 // a part's resting points (bent by a Play: js/muscle_motion.js keeps them aside)
@@ -138,13 +139,22 @@ const littleOnes = ( viewer, ids, keep ) => {
 
 // What has to go see-through for an eye in the direction dir to see the muscles ids, and to see what they move when that is
 // as small as they are (the voice box's cartilages, the hyoid bone); and what stands well in front of the place round them
-// (the other half of the scalp, where one looks at the voice box from above). keep: the parts that act or move. A Set of ids,
-// with layers: how many of them lie over the muscles on average.
-function throughFor( viewer, ids, dir, drawn, keep ) {
-  const seen = look( viewer, ids, dir, drawn ), out = coversOf( seen, keep );
-  out.layers = [ ...out ].reduce( ( n, id ) => n + seen.covers.get( id ), 0 );
+// (the other half of the scalp, where one looks at the voice box from above). keep: the parts that act or move.
+// along: the parts the muscles pull with them. Those have to be seen moving (the person, 2026-12-22: "If muscles pull other
+// muscles then show it"): they stay as they are, unless they alone hide more than half of the muscles; then they go half
+// see-through. A Set of ids, with layers: how many of them lie over the muscles on average, and led: { ids, layers }, the same
+// for what goes half see-through.
+function throughFor( viewer, ids, dir, drawn, keep, along ) {
+  const seen = look( viewer, ids, dir, drawn ), out = coversOf( seen, keep ), over = ( l ) => l.reduce( ( n, id ) => n + seen.covers.get( id ), 0 );
+  const led = [ ...out ].filter( ( id ) => along.has( id ) );
+  if ( led.length ) {
+    const l = look( viewer, ids, dir, ( id, part ) => led.includes( id ) && drawn( id, part ) );
+    if ( l.shown < COVERED * l.own ) out.led = { ids: new Set( led ), layers: over( led ) };
+    else for ( const id of led ) out.delete( id );
+  }
+  out.layers = over( [ ...out ].filter( ( id ) => ! along.has( id ) ) );
   const round = look( viewer, ids, dir, drawn, 16, null, Math.max( AROUND, ROOM / Math.max( 0.01, lengthOf( viewer, ids ) ) ) );
-  for ( const [ id, share ] of round.aside ) if ( share > ASIDE && ! keep.has( id ) ) out.add( id );
+  for ( const [ id, share ] of round.aside ) if ( share > ASIDE && ! keep.has( id ) && ! along.has( id ) ) out.add( id );
   const moved = littleOnes( viewer, ids, keep );
   if ( moved.length && lengthOf( viewer, moved ) <= 1.5 * lengthOf( viewer, ids ) ) {
     const l = look( viewer, moved, dir, ( id, part ) => drawn( id, part ) && ! out.has( id ) );
@@ -170,7 +180,7 @@ export function ownSide( viewer, ids, { aux = new Set(), axis = null, way = null
 }
 
 // What goes see-through for the eye where it stands now (she turns the model while a deep muscle plays)
-export function coversNow( viewer, ids, aux, keep ) { return throughFor( viewer, ids, here( viewer ), drawnWith( aux ), keep ); }
+export function coversNow( viewer, ids, aux, keep, along ) { return throughFor( viewer, ids, here( viewer ), drawnWith( aux ), keep, along ); }
 
 // From how far away a length of so many metres takes up this share of the free screen's shorter side.
 function distanceFor( viewer, metres, share ) {
@@ -179,14 +189,14 @@ function distanceFor( viewer, metres, share ) {
 }
 
 // The view on Play. ids: the muscles that act; aux: the hidden regions whose bones the Play brings along; keep: the parts that
-// never go see-through (those that act or move); to: { dir: from the model towards the eye, the muscles' own side; points: what
+// never go see-through (those that act or move); along: those the muscles pull with them; to: { dir: from the model towards the eye, the muscles' own side; points: what
 // the picture has to hold (both in the model's frame); way: the longest way the movement takes anything (js/muscle_motion.js
-// extent); closer: it turns no joint (the face's, the throat's), so the view need not hold a limb's way; must: from the other sides it
-// cannot be made out, also through what lies in front (the muscles behind the voice box) }.
+// extent); closer: it turns no joint (the face's, the throat's), so the view need not hold a limb's way; must: the least cosine
+// between dir and where one looks from, else the view turns, whatever shows from there (the muscles behind the voice box) }.
 // Returns { did: 'turned', 'moved' or 'kept', covered: hidden by more than half where it is then looked at, deep, through: what
 // goes see-through for that (throughFor), share: how much of the muscles showed from where she looked, of what shows from
 // their own side }.
-export function playView( viewer, ids, to, aux = new Set(), keep = new Set() ) {
+export function playView( viewer, ids, to, aux = new Set(), keep = new Set(), along = new Set() ) {
   const now = here( viewer ), drawn = drawnWith( aux ), best = look( viewer, ids, to.dir, drawn, CELLS, keep ), seen = look( viewer, ids, now, drawn, CELLS, keep );
   const under = ( l, share ) => l.shown < share * l.own, deep = under( best, DEEP );
   const closer = deep || to.closer, { points, way } = to;
@@ -201,10 +211,10 @@ export function playView( viewer, ids, to, aux = new Set(), keep = new Set() ) {
     return f;
   };
   const scale = viewer.root.matrixWorld.getMaxScaleOnAxis(), farthest = distanceFor( viewer, lengthOf( viewer, ids ) * scale, SIZE );
-  // a small muscle that moves a whole limb (the hip's short rotators): the view goes back only as long as the muscle can
-  // still be followed, and the far end of the limb may leave the picture
+  // a small muscle that turns a whole limb (the hip's short rotators): the view goes back only as long as the muscle can
+  // still be followed, and the far end of the limb may leave the picture; not when the limb swings (the teres major)
   const whole = ( f ) => {
-    if ( f.radius <= farthest ) return f;
+    if ( f.radius <= farthest || way?.length() > SWEEP ) return f;
     const box = new THREE.Box3(), at = new THREE.Vector3();
     for ( const id of ids ) { const b = viewer.parts.get( id )?.def.bbox; if ( b ) { box.expandByPoint( at.fromArray( b.min ) ); box.expandByPoint( at.fromArray( b.max ) ); } }
     return { radius: farthest, target: box.getCenter( at ).applyMatrix4( viewer.root.matrixWorld ).lerp( f.target, farthest / f.radius ) };
@@ -216,8 +226,8 @@ export function playView( viewer, ids, to, aux = new Set(), keep = new Set() ) {
   // be seen from here but can from there: the small thing they move is hidden (the big toe from behind), or it goes straight
   // towards the eye (the fingers closing, seen from their side)
   const moved = littleOnes( viewer, ids, keep ), sees = ( d ) => look( viewer, moved, d, drawn ).clear;
-  const turn = ( under( best, COVERED ) ? seen.clear < ( now.dot( to.dir ) < 0 ? ACROSS : CLEAR ) * best.clear : share < ENOUGH ) || ( moved.length > 0 && sees( now ) < CLEAR * sees( to.dir ) ) || ( flat( way, now ) < FLAT && flat( way, to.dir ) > FLAT ) || ( !! to.must && now.dot( to.dir ) < 0.5 );
-  const covered = under( turn ? best : seen, COVERED ), through = covered ? throughFor( viewer, ids, turn ? to.dir : now, drawn, keep ) : new Set();
+  const turn = ( under( best, COVERED ) ? seen.clear < ( now.dot( to.dir ) < 0 ? ACROSS : CLEAR ) * best.clear : share < ENOUGH ) || ( moved.length > 0 && sees( now ) < CLEAR * sees( to.dir ) ) || ( flat( way, now ) < FLAT && flat( way, to.dir ) > FLAT ) || now.dot( to.dir ) < ( to.must ?? - 2 );
+  const covered = under( turn ? best : seen, COVERED ), through = covered ? throughFor( viewer, ids, turn ? to.dir : now, drawn, keep, along ) : new Set();
   const end = viewer.tween?.b, target = end ? end.target : viewer.controls.target;
   const radius = end ? end.radius : viewer.camera.position.distanceTo( target );
   const dir = turn ? viewer._toFrame( to.dir.clone().transformDirection( viewer.root.matrixWorld ) ) : viewer._direction(), f = whole( frame( dir ) );

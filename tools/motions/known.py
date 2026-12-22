@@ -174,7 +174,7 @@ WORDS = {LEG: {
 }, NECK: {
     'sternocleidomastoid': ('nghiêng đầu sang cùng bên và xoay mặt sang bên đối diện', 'tilts the head to the same side and turns the face to the other side'),
     **dict.fromkeys(['scalenus_anterior', 'scalenus_medius', 'scalenus_posterior'], ('nghiêng cổ sang cùng bên', 'tilts the neck to the same side')),
-    'obliquus_capitis_superior': ('duỗi đầu', 'extends the head'),
+    **dict.fromkeys(['obliquus_capitis_superior', 'rectus_capitis_posterior_major'], ('duỗi đầu', 'extends the head')),
     'omohyoid': ('hạ xương móng', 'lowers the hyoid'), 'thyrohyoid': ('nâng thanh quản khi nuốt', 'raises the larynx in swallowing'),
     'palatopharyngeus': ('nâng hầu và thanh quản khi nuốt', 'raises the pharynx and larynx in swallowing'),
 }, SKULL: {
@@ -190,22 +190,27 @@ WORDS = {LEG: {
 FROM = {'raise_gh': [-0.6, 0.15, 0.8], 'lower_gh': [-0.4, 0.1, -1], 'start_gh': [-0.35, 0.35, -0.85], 'turn_out_hold': [-0.7, 0.3, -0.65], 'turn_in_hold': [-0.35, 0.3, 0.9],
         'press_down_sc': [-0.3, 0.15, 1]}
 # the same for a muscle whose Play others share (else the page takes the side where the least lies in front of it): the back's
-# deep muscles and the hip's rotators from behind, as the books show them, the sole's muscles from below, the toes up
+# deep muscles and the hip's rotators from behind, as the books show them, the sole's muscles from below, the toes up. A 4th
+# number: the view turns there also when the muscle itself can be seen from where one looks, unless one looks from about that
+# side already (the least cosine between the two)
 BEHIND, SOLE = [-0.45, 0.15, -0.88], [0.25, -0.85, 0.46]
 SEEN_FROM = {
     BACK: dict.fromkeys(['splenius_capitis', 'splenius_cervicis', 'iliocostalis', 'longissimus', 'spinalis', 'semispinalis', 'multifidus', 'rotatores', 'interspinales'], BEHIND),
     LEG: {**dict.fromkeys(['piriformis', 'superior_gemellus', 'inferior_gemellus', 'quadratus_femoris', 'obturator_externus'], BEHIND), 'tibialis_posterior': [0.4, 0.1, -0.91], 'flexor_hallucis_longus': [0.8, 0.05, -0.6],
+          'gluteus_maximus': [-0.9, 0.1, -0.45, 0.75],   # (from behind the raised thigh points away: a buttock with a foot under it)
           **dict.fromkeys(['abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi', 'quadratus_plantae', 'lumbricals', 'flexor_hallucis_brevis',
                            'adductor_hallucis', 'flexor_digiti_minimi_brevis', 'plantar_interossei'], SOLE)},
     # the voice box: the muscles between and behind its small cartilages from behind and above, as they are drawn in the
     # atlases, the throat's squeezers from behind; from the front one sees none of them, also through what lies before them
-    # (the 1: the view always turns there)
-    NECK: {'cricothyroid': [-0.8, 0.1, 0.6], **dict.fromkeys(['oblique_arytenoid', 'transverse_arytenoid'], [0, 0.35, -0.94, 1]), 'posterior_crico_arytenoid': [0, 0.5, -0.87, 1],
-           **dict.fromkeys(['lateral_crico_arytenoid', 'thyro_arytenoid'], [0, 0.8, -0.6, 1]),
-           **dict.fromkeys([f'{x}_pharyngeal_constrictor' for x in ('superior', 'middle', 'inferior')], [-0.35, 0.05, -0.94, 1])},
-    SKULL: {'geniohyoid': [-0.9, 0, 0.45, 1]},   # (it draws the hyoid forwards: seen from the side)
+    NECK: {'cricothyroid': [-0.8, 0.1, 0.6], **dict.fromkeys(['oblique_arytenoid', 'transverse_arytenoid'], [0, 0.35, -0.94, 0.5]), 'posterior_crico_arytenoid': [0, 0.5, -0.87, 0.5],
+           **dict.fromkeys(['lateral_crico_arytenoid', 'thyro_arytenoid'], [0, 0.8, -0.6, 0.5]),
+           **dict.fromkeys([f'{x}_pharyngeal_constrictor' for x in ('superior', 'middle', 'inferior')], [-0.35, 0.05, -0.94, 0.5]),
+           'sternothyroid': [-0.4, 0, 0.92]},   # (from the front, through the sternohyoid)
+    SKULL: {'geniohyoid': [-0.9, 0, 0.45, 0.5]},   # (it draws the hyoid forwards: seen from the side)
     TRUNK: {'internal_oblique': [-0.55, 0.05, 0.83]},   # (its flank from the front, through the external oblique)
-    ARM: {'subclavius': [-0.3, -0.1, 0.95]},   # (from the front, through the pectoralis major; without the ribs the least lies behind it)
+    ARM: {'subclavius': [-0.3, -0.1, 0.95],   # (from the front, through the pectoralis major; without the ribs the least lies behind it)
+          'palmar_interossei': [-0.1, 0.2, 0.97, 0.85],   # (the palm: from the hand's edge one finger covers the other as they close)
+          'extensor_digiti_minimi': [0.75, 0.05, -0.65]},   # (from the little finger's side; from the back of the hand it straightens towards the eye)
 }
 # (VTT page; the muscle's own fact in content/lower_limb_muscles/facts.json says the same)
 HELPS = {
@@ -238,6 +243,7 @@ def bring(D, d, mid):
     if mid not in d['motions']:
         x = next((o['motions'][mid] for o in D.values() if mid in o['motions']), None) or {k: v for k, v in M[side].items() if k != 'range'}
         d['motions'][mid] = copy.deepcopy(x)
+        if side in RANGES: d['motions'][mid]['from'], d['motions'][mid]['to'] = RANGES[side]
     j = d['motions'][mid]['joint']
     if j not in d['joints']:
         x = next((o['joints'][j] for o in D.values() if o is not d and j in o.get('joints', {}) and o['joints'][j].get('moving')), None) or J['joints'][j]
@@ -297,9 +303,12 @@ def main():
             mine = d['muscles'][pid] + d['helps'].get(pid, [])
             for i, m in OWN.items():
                 if m.get('base_motion') in mine and i not in mine: d['helps'].setdefault(pid, []).append(i)
-        # the ones only an earlier Play used
-        used = {x for src in ('muscles', 'helps') for l in d[src].values() for x in l}
-        for k in [k for k in d['motions'] if k.startswith(MADE) and k not in used]: del d['motions'][k]
+        # what no muscle of the layer uses goes: a view of several layers merges their files, and an old copy in one of them (the
+        # trunk's three all held the belly wall's and the perineum's) stood in the way of the right one
+        for src in ('muscles', 'helps'): d[src] = {k: list(dict.fromkeys(l)) for k, l in d[src].items()}
+        used = {x for l in d['muscles'].values() for x in l} | {x for l in d['helps'].values() for x in l if d['motions'].get(x, {}).get('joint')}
+        for k in [k for k in d['motions'] if k not in used]: del d['motions'][k]
+        for j in set(d['joints']) - {m.get('joint') for m in d['motions'].values()}: del d['joints'][j]
     for L, d in D.items():
         if sys.argv[1:] and L not in sys.argv[1:]: continue
         json.dump(d, open(path(L), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
