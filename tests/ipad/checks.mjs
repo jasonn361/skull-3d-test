@@ -200,6 +200,17 @@ export const CHECKS = [
         t.ok( slide.ratios.length <= 4 && slide.ratios.every( ( r ) => r >= 1 ), 'the slider keeps the picture at 1x or sharper, a few sizes at most (' + slide.ratios.join( ', ' ) + ')' );
       }
       await t.shot( 'spread-slider' );
+      // (2026-12-22, live 9.26.1) nothing touched, nothing drawn: a view with too few parts for the outlines'
+      // batch (under 64) kept asking for one, a draw every 0.65 s for ever (9 in 6 s on the skull and on the
+      // arm with the collarbone picked)
+      for ( const q of [ '?section=skull', '?section=upper_limb&select=clavicle_r' ] ) {
+        await p.goto( new URL( q, p.url() ).href ); await L.waitReady( p ); await L.dismissHints( p );
+        await p.waitForTimeout( 8000 );
+        const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+        await p.waitForTimeout( 6000 );
+        const still = await p.evaluate( ( f0 ) => { const v = window.skullApp.viewer; return { draws: v.frameCount - f0, parts: v.parts.size, ink: v.ink.active }; }, f0 );
+        t.ok( still.ink && still.draws === 0, q + ' (' + still.parts + ' parts, outlines on): left alone for 6 s, the 3D view is not drawn again (' + still.draws + ' draws)' );
+      }
     },
   },
   {
@@ -215,7 +226,10 @@ export const CHECKS = [
       const t0 = await p.evaluate( () => performance.now() );
       await p.waitForTimeout( 20000 );
       const t1 = await p.evaluate( () => performance.now() );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
       await p.waitForTimeout( 10000 );
+      const still = await p.evaluate( ( f1 ) => { const v = window.skullApp.viewer; return { draws: v.frameCount - f1, ink: v.ink.active }; }, f1 );
+      t.ok( still.ink && still.draws === 0, 'left alone from 20 to 30 s after opening, with outlines on, the whole body is not drawn again (' + still.draws + ' draws)' );
       const late = await p.evaluate( ( t1 ) => window.__lt.filter( ( x ) => x[ 0 ] > t1 ).reduce( ( a, x ) => a + x[ 1 ], 0 ), t1 );
       t.ok( late < 500, '20 to 30 s after opening the page is quiet (' + Math.round( late ) + ' ms of long tasks, budget 500)' );
       const r = await p.evaluate( async () => {
