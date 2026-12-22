@@ -271,6 +271,10 @@ function joinedSection( region, regions ) {
   options.manifestUrl = [ ...members, ...aux ].map( ( s ) => s.manifestUrl );
   options.levelUrl = ( level ) => [ ...members, ...aux ].map( ( s ) => s.levelUrl( level ) );
   if ( aux.length ) options.auxMembers = aux;
+  // (2026-12-22) registry "bones_mirror": regions modelled on the right side only, whose bones the layer's left muscles
+  // move too (the back's left muscles and the arm): their left twins are made from the right ones (js/joined.js)
+  const twins = [ ...new Set( ( hasBones ? ids : [] ).flatMap( ( id ) => ( regions.find( ( r ) => r.id === id ) || {} ).bones_mirror || [] ) ) ].filter( ( id ) => [ ...members, ...aux ].some( ( s ) => s.id === id ) );
+  if ( twins.length ) options.auxMirror = twins;
   for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );
   // the leg + pelvis view (2026-12-17): the named lines of the members that have them; the leg's own texts; and
   // its own parts tree where the members' trees would show a shared bone twice
