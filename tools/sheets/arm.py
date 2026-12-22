@@ -28,7 +28,7 @@ model has them cross at the tubercle, under the strap; their tendons are moved t
 import numpy as np
 import trimesh
 from scipy.interpolate import PchipInterpolator
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import gaussian_filter, map_coordinates, minimum_filter
 from wrap import MM, Under, cast, ends, grid_normals, lift, line, mesh, onto, ramp, resample, ribbon, round_end, section, smooth_rows, strap, tight, unit
 
 m = lambda *names: ['muscle.%s_r' % n for n in names]   # noqa: E731
@@ -130,13 +130,22 @@ def palm(P):
     def on_fan(x, y, up=.15 * MM):
         """just in front of the sheet's back at x, y (nearest place where there is any)"""
         g = trimesh.intersections.mesh_plane(fan, [0, 1, 0], [0, y, 0]).reshape(-1, 3); k = np.argsort(np.abs(g[:, 0] - x))[:10]; return np.array([x, y, g[k][:, 2].min() + up])
+    h = .4 * MM; gx, gy = np.arange(-.306, -.228, h), np.arange(.768, .802, h); o = np.stack([*np.meshgrid(gx, gy), np.zeros((len(gy), len(gx)))], -1)
+    z = minimum_filter(cast({'fan': cut_palm(P)}, ['fan'], o.reshape(-1, 3), front).reshape(o.shape[:2]), 7, mode='nearest'); there = np.isfinite(z)      # the sheet's back: the deepest place within 1.2 mm
+    rows = np.where(there.any(1))[0]; z = np.stack([np.interp(gx, gx[there[r]], z[r][there[r]]) for r in rows])[np.clip(np.arange(len(gy)) - rows[0], 0, len(rows) - 1)]      # level across the gaps between its bands
+    at = lambda Z, S, order=1: map_coordinates(Z, [(S[..., 1] - gy[0]) / h, (S[..., 0] - gx[0]) / h], order=order, mode='nearest')      # noqa: E731
+    def behind(S, T):
+        """S, let down where it (T thick) would come through the sheet"""
+        d = np.where(at(there.astype(float), S, 0) > 0, np.minimum(at(gaussian_filter(z, 1, mode='nearest'), S) - T - .05 * MM - S[..., 2], 0), 0); S[..., 2] += gaussian_filter(minimum_filter(d, (3, 3), mode='nearest'), 1, mode='nearest'); return S
     for n, (x0, x1, y0, y1, half) in BANDS.items():         # a band's end: out of the sheet, over the flexor tendons to the base of the finger, forked there
         rows, cols = 22, 30; w = np.linspace(-1, 1, rows); tx = finger(P, n)
         A = np.array([on_fan(x, y0, 0) for x in np.linspace(x0, x1, rows)]); A[:, 2] = gaussian_filter(A[:, 2], 2, mode='nearest'); B = np.stack([tx + half * MM * w, np.full(rows, y1), np.full(rows, .1)], 1); B = onto(P, under, B, -front) + front * .3 * MM
         S, _ = strap(U, A, B, front, .35 * MM, cols, (under, under), sink=0, floor=(-2 * MM, -2 * MM), reach=.3 * MM, across=1.2, along=1.2, end=None); q = 1 - .34 * (1 - np.abs(w)) ** 1.1 - .10 * np.abs(w) ** 6
         S = np.stack([np.stack([np.interp(np.linspace(0, q[i], cols), np.linspace(0, 1, cols), S[i, :, k]) for k in range(3)], 1) for i in range(rows)]); free = np.interp(np.arange(cols), [0, 6], [0, 1])[None, :] * np.ones((rows, 1))
-        out.append(dict(S=S, T=.7 * MM * ramp(rows, .25, .45)[:, None] * np.interp(np.arange(cols), [0, 8, cols - 1], [.3, 1, .45])[None, :], c0=c0, under=under, size=dict(full=(23, 16), medium=(8, 6), low=(4, 4)), seed=20 + n, relief=.6, pitch=2.2 * MM, free=free))
-    out.append(dict(ribbon([on_fan(x, y, .05 * MM) for x, y in zip(np.linspace(-.2935, -.2385, 9), np.linspace(.7935, .7900, 9))], 6.5 * MM, .45 * MM, front), c0=c0, under=under, size=dict(full=(9, 34), medium=(4, 16), low=(3, 9)), seed=7))      # the transverse bundles
+        T = .7 * MM * ramp(rows, .25, .45)[:, None] * np.interp(np.arange(cols), [0, 8, cols - 1], [.3, 1, .45])[None, :]
+        out.append(dict(S=behind(S, 1.4 * T), T=T, c0=c0, under=under, size=dict(full=(23, 16), medium=(8, 6), low=(4, 4)), seed=20 + n, relief=.6, pitch=2.2 * MM, free=free))
+    bundles = ribbon([on_fan(x, y) for x, y in zip(np.linspace(-.2935, -.2385, 9), np.linspace(.7935, .7900, 9))], 6.5 * MM, .45 * MM, front); bundles['S'][..., 2] = at(gaussian_filter(z, 2, mode='nearest'), bundles['S']) - .3 * MM
+    out.append(dict(bundles, c0=c0, under=under, size=dict(full=(9, 34), medium=(4, 16), low=(3, 9)), seed=7))      # the transverse bundles: behind the long ones, seen between them
     fl = m('flexor_digitorum_superficialis', 'flexor_digitorum_profundus'); near = lambda g, x: g[np.abs(g[:, 0] - x) < 7 * MM]   # noqa: E731
     tip = [(lambda g: g[np.argmax(g[:, 2])])(near(section(P, fl + ['proximal_phalanx_hand_%d_r' % n], y), x)) + [0, 0, .6 * MM] for n, x, y in ((2, -.2990, .7580), (3, -.2770, .7605), (4, -.2560, .7635), (5, -.2350, .7685))]
     side = lambda n, y, s: (lambda g: np.array([g[:, 0].min() if s < 0 else g[:, 0].max(), y, g[:, 2].max() - 3.5 * MM]) + [s * .9 * MM, 0, 0])(section(P, ['proximal_phalanx_hand_%d_r' % n], y))   # noqa: E731

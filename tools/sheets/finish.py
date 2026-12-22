@@ -43,10 +43,11 @@ def one(q, P, level):
 
 def build(sheets, P, level):
     """the part's mesh, and how far each sheet had to be lifted. Several sheets become one closed surface; where they run
-    in the same plane for long that costs more triangles than it is worth far away, so there they stay one in another"""
-    parts = [one(q, P, level) for q in sheets]; vf = [p[0] for p in parts]; out = vf[0]
+    in the same plane for long that costs more triangles than it is worth far away, so there they stay one in another. So
+    does a solid of the source model: its folds cross one another, and a union would tear holes there"""
+    parts = [one(q, P, level) for q in sheets]; own = [p[0] for p, q in zip(parts, sheets) if 'solid' in q]; vf = [p[0] for p, q in zip(parts, sheets) if 'solid' not in q]
     if len(vf) > 1:
         out = union(*vf, tolerance=.02 * MM if level == 'full' else .05 * MM)
-        if level != 'full' and len(out[1]) > 1.3 * sum(len(f) for _, f in vf):
-            n = np.cumsum([0] + [len(v) for v, _ in vf]); out = np.concatenate([v for v, _ in vf]), np.concatenate([f + k for (_, f), k in zip(vf, n)])
-    return out, [p[1] for p in parts]
+        vf = [out] if level == 'full' or len(out[1]) <= 1.3 * sum(len(f) for _, f in vf) else vf
+    vf = own + vf; n = np.cumsum([0] + [len(v) for v, _ in vf])
+    return (np.concatenate([v for v, _ in vf]), np.concatenate([f + k for (_, f), k in zip(vf, n)])), [p[1] for p in parts]

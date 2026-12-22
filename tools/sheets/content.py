@@ -2,7 +2,7 @@
     python3 tools/sheets/content.py
 
 Writes sheet_parts.py into the two packs of the limbs' muscles (cards, facts, entities, rows, memory tips, place in the
-parts tree, "static", "sheets" and the groups of the Plays) and into the files that every pack shares (index.json,
+parts tree, "static", "sheets", "onto" and the groups of the Plays) and into the files that every pack shares (index.json,
 textbook_regions.json, sources.json, alt_names.json, relation_types.json, the Latin in tools/latin_names/manual.json).
 Idempotent, and each file keeps its layout, so that a rerun changes only our rows.
 
@@ -12,7 +12,7 @@ packs from their own tables and drop these parts. What comes after it: README.md
 import json
 import os
 
-from sheet_parts import HELD, PACK, PARTS, SOURCES, compartment
+from sheet_parts import ENDS_ON, HELD, PACK, PARTS, SOURCES, compartment
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 FORMS = [(kw, tail) for kw in ({}, {'indent': 1}, {'indent': 2}, {'separators': (',', ':')}) for tail in ('', '\n')]
@@ -183,6 +183,8 @@ def pack(name):
     laid = json.load(open(os.path.join(ROOT, 'tools/sheets/laid.json')))
     end = lambda pid, sheet, side, bone, over, reach: {'at': laid[pid][sheet][side], **({'on': bone + '_r'} if bone else {}), **({'over': [f'muscle.{m}_r' for m in over]} if over else {}), **({'reach': reach} if reach != 1 else {})}      # noqa: E731
     data['sheets'] = {f'muscle.{pid}_r': {'ends': [end(pid, *x) for x in HELD[pid]]} for pid in mine if pid in HELD}
+    if onto := {f'muscle.{m}_r': [f'muscle.{pid}_r' for pid in on] for m, on in ENDS_ON.items() if set(on) <= set(mine)}:
+        data['onto'] = onto
     for pid in mine:
         node, after = PARTS[pid]['place']
         if node in data['groups']:

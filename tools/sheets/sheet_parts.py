@@ -376,6 +376,8 @@ HELD = {
     'inferior_fibular_retinaculum': [(0, 'end', 'calcaneus', [], 1)],
     'flexor_retinaculum_foot': [(0, 'start', 'tibia', [], 1), (0, 'end', 'calcaneus', [], 1)],
 }
+# a muscle that ends on a sheet and on no bone goes along with the bones of that one (motions.json "onto")
+ENDS_ON = {'palmaris_longus': ['flexor_retinaculum_hand']}
 
 # id: (title, publisher, address[, language]); all read 2026-12-22
 WIKI = 'https://en.wikipedia.org/wiki/'

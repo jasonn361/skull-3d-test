@@ -63,8 +63,9 @@ Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and ve
   compartments of the wrist and of the tarsal tunnel, the skin ligaments of palm and sole.
 - They have no Play of their own ("static" in motions.json, like the iliotibial tract) and go along in the Plays of what
   they lie on. A strap across a joint is held by its ends (`HELD` in `sheet_parts.py`, `sheets` in motions.json,
-  `_sheets` in `js/muscle_motion.js`): each end goes with its bone (the start of the biceps sheet with the biceps
-  tendon), the rest spans between, and where a tendon or a bone rises under it, it is lifted as far as that rises. The
+  `_sheets` in `js/muscle_motion.js`): each end goes with its bone, the rest spans between, and where a tendon or
+  a bone rises under it, it is lifted as far as that rises. The biceps sheet starts on the biceps tendon and goes with
+  it: straight fibres run from there to its end on the forearm, so it stays taut when the elbow bends (`_heldBy`). The
   flexor retinaculum of the hand and the sheets of palm and sole follow the nearest bones, like every other soft part.
 - A landmark is a place the book names: what the sheet is fixed to, the six compartments of the wrist, the limbs of the Y
   at the ankle, the bands to the fingers and toes. `tools/soft_landmarks/build.py` leaves them alone (`attach_extra.json`).

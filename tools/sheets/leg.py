@@ -133,7 +133,7 @@ def sole(P):
     body = gaussian_filter(S[..., 1], (4, 3), mode='nearest'); w = np.clip((z - .015) / .02, 0, 1); S[..., 1] = body * (1 - w) + S[..., 1] * w
     S[:, 0] = onto(P, ['calcaneus_r'], np.c_[S[:, 0, 0], np.full(len(S), -.02), S[:, 0, 2]], [0, 1, 0]) + [0, .5 * MM, 0]; free = np.clip((z - z[:, :1] - 1.2 * MM) / (5 * MM), 0, 1)
     col = lambda z, x: float((z > x).argmax() / (cols - 1)); slits = [col(S[k * per, :, 2], PART + 1.5 * MM + d) for k, d in enumerate((0, 2 * MM, 1 * MM, 0))]; fork = [(f > .22).argmax() / (cols - 1) for f in F]      # noqa: E731
-    way = [(lambda i: S[k * per + per // 2, i] + down * .1 * MM)(np.abs(S[k * per, :, 2] - z).argmin()) for k, z in enumerate((.0560, .0590, .0570, .0515, .0445))]; way = [way[0] + [2 * MM, 0, -.4 * MM]] + way + [way[-1] + [-1.5 * MM, 0, -1 * MM]]
+    way = [(lambda i: S[k * per + per // 2, i] + down * .1 * MM)(np.abs(S[k * per, :, 2] - z).argmin()) for k, z in enumerate((.0560, .0590, .0570, .0515, .0445))]; way = [way[0] + [1.5 * MM, .5 * MM, -.3 * MM]] + way + [way[-1] + [-1.2 * MM, .5 * MM, -.8 * MM]]      # its ends lie behind the outer bands
     return [dict(S=S, T=T, c0=c0, under=under, bands=5, slits=slits, forks=fork, size=dict(full=(6, 58), medium=(4, 30), low=(2, 16)), seed=31, relief=.22, pitch=2.4 * MM, free=free),
             dict(ribbon(way, 5.5 * MM, .4 * MM, down), c0=c0, under=under, size=dict(full=(8, 36), medium=(4, 18), low=(3, 11)), seed=32)]      # the transverse bundles that join the bands
 
