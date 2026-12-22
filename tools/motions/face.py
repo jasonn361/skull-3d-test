@@ -43,6 +43,21 @@ LIP = {'core': 0.0105, 'reach': 0.021}         # a lip goes whole (it is 19 mm h
 LIPS_MEET = [[-0.0236, 1.5291, 0.0775], [-0.0180, 1.5299, 0.0855], [-0.0100, 1.5300, 0.0902], [0, 1.5300, 0.0917], [0.0100, 1.5300, 0.0902], [0.0180, 1.5299, 0.0855], [0.0236, 1.5291, 0.0775]]
 LIDS_MEET = [[-0.0435, 1.5892, 0.0690], [-0.0390, 1.5880, 0.0748], [-0.0350, 1.5871, 0.0768], [-0.0310, 1.5866, 0.0781], [-0.0270, 1.5867, 0.0783], [-0.0230, 1.5878, 0.0776], [-0.0190, 1.5888, 0.0763], [-0.0155, 1.5889, 0.0752]]
 
+# the edge of the upper eyelid, and how far below it the lower lid's edge lies
+LID = [[-0.0440, 1.5897, 0.0673], [-0.0393, 1.5950, 0.0753], [-0.0351, 1.5963, 0.0782], [-0.0310, 1.5966, 0.0796], [-0.0269, 1.5961, 0.0792], [-0.0229, 1.5946, 0.0781], [-0.0186, 1.5919, 0.0760], [-0.0154, 1.5893, 0.0742]]
+LID_LOW = [[-0.0438, 1.5887, 0.0677], [-0.0391, 1.5861, 0.0738], [-0.0351, 1.5850, 0.0759], [-0.0310, 1.5846, 0.0771], [-0.0270, 1.5847, 0.0774], [-0.0229, 1.5859, 0.0768], [-0.0189, 1.5874, 0.0760], [-0.0153, 1.5884, 0.0737]]
+# the eyebrow: between the two brows, its inner end, then outwards along the upper edge of the orbicularis oculi
+BROW = [[-0.0040, 1.6190, 0.0868], [-0.0105, 1.6080, 0.0822], [-0.0190, 1.6130, 0.0850], [-0.0300, 1.6162, 0.0832], [-0.0410, 1.6148, 0.0766], [-0.0495, 1.6110, 0.0668]]
+# edges that are held: the frontalis in the galea, the occipitalis on the upper nuchal line, the temporoparietalis above the ear
+FRONTALIS_TOP = [[-0.0048, 1.6626, 0.0784], [-0.0125, 1.6689, 0.0734], [-0.0201, 1.6723, 0.0683], [-0.0299, 1.6736, 0.0619], [-0.0399, 1.6724, 0.0538], [-0.0493, 1.6669, 0.0476], [-0.0560, 1.6570, 0.0451]]
+OCCIPITALIS_LOW = [[-0.0172, 1.5861, -0.0941], [-0.0272, 1.5876, -0.0903], [-0.0376, 1.5873, -0.0810], [-0.0476, 1.5874, -0.0706], [-0.0569, 1.5903, -0.0595]]
+TEMPOROPARIETALIS_LOW = [[-0.0585, 1.5930, -0.0587], [-0.0627, 1.5853, -0.0449], [-0.0649, 1.5814, -0.0299], [-0.0619, 1.5774, -0.0150], [-0.0667, 1.6027, 0.0139], [-0.0680, 1.6274, 0.0289], [-0.0621, 1.6466, 0.0388]]
+# the galea from its front edge over the top to the back, in the middle of its right half
+GALEA = [[-0.0278, 1.6742, 0.0617], [-0.0280, 1.6898, 0.0365], [-0.0279, 1.6983, 0.0089], [-0.0280, 1.7010, -0.0186], [-0.0280, 1.6980, -0.0463], [-0.0279, 1.6851, -0.0702], [-0.0282, 1.6647, -0.0879], [-0.0281, 1.6414, -0.0985], [-0.0278, 1.6181, -0.1029]]
+# the cheek at half its height, from the back to the front, and the room between it and the teeth (mm, less a hair)
+CHEEK = [[-0.0341, 1.5410, 0.0500], [-0.0338, 1.5380, 0.0560], [-0.0326, 1.5370, 0.0620], [-0.0310, 1.5360, 0.0670]]
+CHEEK_IN = [[3.2, 0, 0], [3.2, 0, 0], [2.6, 0, -0.4], [1.8, 0, -0.6]]
+
 # origins (the middle of the patch on the bone)
 ORIGIN = {
     'zygomaticus_major': [-0.0537, 1.5742, 0.0537],
@@ -54,6 +69,10 @@ ORIGIN = {
     'depressor_anguli_oris': [-0.0250, 1.5040, 0.0640],
     'depressor_labii_inferioris': [-0.0220, 1.5030, 0.0690],
     'mentalis': [-0.0134, 1.5102, 0.0763],
+    'buccinator': [-0.0280, 1.5400, 0.0430],
+    'corrugator_supercilii': [-0.0096, 1.6031, 0.0804],
+    'procerus': [-0.0023, 1.5957, 0.0886],
+    'levator_palpebrae_superioris': [-0.0155, 1.6037, 0.0334],
 }
 
 
@@ -64,7 +83,7 @@ def line(name, at):
 def build():
     mid = lambda L: np.asarray(L[1], float)
     # muscle: (place, how far in mm, which way)
-    out = line('risorius', CORNER); out[1] = 0          # VTT p. 32: outwards; the model's muscle slopes down a little
+    out = line('risorius', CORNER); out[1] = 0.15       # VTT p. 32: outwards and a little up; the model's muscle slopes down
     plat = u(u(line('depressor_anguli_oris', CORNER)) + u([-0.28, -0.63, -0.73]))   # its fibres pass back over the angle of the jaw; with the depressor of the corner: an oblique line (Aesthet Surg J 2023;43:202)
     corner = {
         'zygomaticus_major': 9 * line('zygomaticus_major', CORNER),
@@ -72,40 +91,63 @@ def build():
         'risorius': 5 * u(out),                          # the sideways share of a smile (S1: 4.9 mm)
         'depressor_anguli_oris': 6 * line('depressor_anguli_oris', CORNER),
         'platysma': 6.5 * plat,
+        'buccinator': 5 * u([-0.3, 0.1, -0.95]),         # back along the row of teeth; S2: 7.0 to 8.7 mm, together with the cheek
     }
     upper = {k: 6 * line(k, mid(UPPER)) for k in ('levator_labii_superioris', 'zygomaticus_minor', 'levator_labii_superioris_alaeque_nasi')}
     lower = {
         'depressor_labii_inferioris': 5 * line('depressor_labii_inferioris', mid(LOWER)),
         'platysma': 5 * u(line('depressor_labii_inferioris', mid(LOWER)) + plat),
+        'mentalis': np.array([0, 4.8, 1.6]),             # VTT p. 33: up and forwards; S3: chin 10.8 mm, corners 5.4 mm
     }
+    # each point of the eyebrow, from between the brows outwards
+    brow = {
+        'frontalis': [[0, 6, 0], [0, 8, -0.4], [0, 10, -0.6], [0, 10, -1.2], [0, 10, -1.6], [0, 9, -1.8]],                    # S3: 10.3 mm
+        'corrugator_supercilii': [[0, -1, 0], [2, -1.5, 0], [5.5, -3.5, 0.2], [8, -5, 0.4], [5.5, -3, 2], [3, -1, 1.8]],       # VTT p. 30, 31: the middle of the brow, down (and inwards); S2: 10.7 mm
+        'procerus': [[0, -7.5, 0.6], [0.4, -6.5, -0.6], [0, -3, 0], [0, -1, 0], [0, 0, 0], [0, 0, 0]],                         # VTT p. 31: the inner end down; S3: 8.5 mm
+    }
+    # the galea slides back along the skull; no measured way found: a quarter of the occipitalis' 29 mm of fibres, as any muscle shortens
+    back = [7 * u(np.subtract(GALEA[min(i + 1, len(GALEA) - 1)], GALEA[max(i - 1, 0)])) for i in range(len(GALEA))]
     J, M, H = {}, {}, {}
     for s in 'rl':
         f = (lambda v: R5(v)) if s == 'r' else (lambda v: R5([-v[0], v[1], v[2]]))
         p = lambda k: f'muscle.{k}_{s}'
         fx = lambda k: {'fixed': f(ORIGIN[k])}
         lips = lambda o: {'muscle.orbicularis_oris_r': dict(o), 'muscle.orbicularis_oris_l': dict(o)}
-        mv = lambda d: {p(k): f(np.asarray(v) * MM) for k, v in d.items()}
+        mv = lambda d: {p(k): [f(np.asarray(x) * MM) for x in v] if np.ndim(v) == 2 else f(np.asarray(v) * MM) for k, v in d.items()}
         J[f'mouth_corner_{s}'] = {'at': [f(x) for x in CORNER_LINE],
-            'parts': {**{p(k): fx(k) for k in ('zygomaticus_major', 'levator_anguli_oris', 'risorius', 'depressor_anguli_oris')}, p('buccinator'): {}, **lips({'reach': 0.045}), p('platysma'): {'reach': 0}},
+            'parts': {**{p(k): fx(k) for k in ('zygomaticus_major', 'levator_anguli_oris', 'risorius', 'depressor_anguli_oris', 'buccinator')}, **lips({'reach': 0.045}), p('platysma'): {'reach': 0}},
             'move': mv(corner)}
         J[f'upper_lip_{s}'] = {'at': [f(x) for x in UPPER],
             'parts': {**{p(k): {**fx(k), 'core': LIP['core']} for k in upper}, **lips(LIP)}, 'move': mv(upper)}
         J[f'lower_lip_{s}'] = {'at': [f(x) for x in LOWER],
-            'parts': {p('depressor_labii_inferioris'): {**fx('depressor_labii_inferioris'), 'core': LIP['core']}, **lips(LIP), p('platysma'): {'reach': 0}}, 'move': mv(lower)}
+            'parts': {p('depressor_labii_inferioris'): {**fx('depressor_labii_inferioris'), 'core': LIP['core']}, **lips(LIP), p('platysma'): {'reach': 0}, p('mentalis'): {'reach': 0}}, 'move': mv(lower)}
+        J[f'cheek_{s}'] = {'at': [f(x) for x in CHEEK], 'parts': {p('buccinator'): {'core': 0.004, 'reach': 0.014, 'glide': False}}, 'move': mv({'buccinator': CHEEK_IN})}
+        J[f'eyelid_{s}'] = {'at': [f(x) for x in LID], 'parts': {p('orbicularis_oculi'): {'core': 0.0015, 'reach': 0.013}, p('levator_palpebrae_superioris'): fx('levator_palpebrae_superioris')},
+            'move': mv({'levator_palpebrae_superioris': 1.2 * (np.array(LID) - np.array(LID_LOW)) / MM})}
+        J[f'eyebrow_{s}'] = {'at': [f(x) for x in BROW],
+            'parts': {p('frontalis'): {'fixed': [f(x) for x in FRONTALIS_TOP]}, **{p(k): fx(k) for k in ('corrugator_supercilii', 'procerus')}, p('orbicularis_oculi'): {'core': 0.004, 'reach': 0.0125}}, 'move': mv(brow)}
+        J[f'scalp_{s}'] = {'at': [f(x) for x in GALEA],
+            'parts': {p('occipitalis'): {'fixed': [f(x) for x in OCCIPITALIS_LOW]}, p('epicranial_aponeurosis'): {'core': 0.09, 'reach': 0.1},
+                      p('frontalis'): {'fixed': [f(x) for x in BROW]}, p('temporoparietalis'): {'fixed': [f(x) for x in TEMPOROPARIETALIS_LOW]}}, 'move': mv({'occipitalis': back})}
         # VTT p. 37: the platysma works with the depressors of the lower lip and of the corner of the mouth
         for k in ('depressor_anguli_oris', 'depressor_labii_inferioris'): H.setdefault(p(k), []).append(f'contract.platysma_{s}')
         for k in ORIGIN:
-            at = CORNER if k in corner else mid(UPPER) if k in upper else mid(LOWER)
+            at = CORNER if k in corner else mid(UPPER) if k in upper else mid(LOWER) if k in lower else {'corrugator_supercilii': BROW[3], 'procerus': BROW[0], 'levator_palpebrae_superioris': LID[3]}[k]
             M[f'contract.{k}_{s}'] = {'fixed': f(ORIGIN[k]), 'axis': f(-line(k, at))}
         M[f'contract.platysma_{s}'] = {'amount': 0.12, 'over': True}
         M[f'contract.orbicularis_oris_{s}'] = {'slit': [f(x) for x in LIPS_MEET][:: 1 if s == 'r' else -1], 'reach': 0.021, 'fixed': [0, 1.53, 0.0917]}
+        M[f'contract.buccinator_{s}'] |= {'amount': 0}
+        M[f'contract.levator_palpebrae_superioris_{s}'] |= {'from': -1, 'to': 0, 'amount': 0}   # opens the eye: it starts closed
+        for k, l in (('frontalis', FRONTALIS_TOP), ('occipitalis', OCCIPITALIS_LOW)): M[f'contract.{k}_{s}'] = {'fixed': f(l[len(l) // 2]), 'amount': 0}
         M[f'contract.orbicularis_oculi_{s}'] = {'slit': [f(x) for x in LIDS_MEET], 'reach': 0.021, 'fixed': f(LIDS_MEET[3])}
-    return J, M, H
+    # one muscle in two halves of the model, or two that only work together: both act
+    P = {f'muscle.{k}_{s}': [f'contract.{k}_r', f'contract.{k}_l'] for k in ('orbicularis_oris', 'mentalis', 'procerus', 'occipitalis') for s in 'rl'}
+    return J, M, H, P
 
 
 if __name__ == '__main__':
-    J, M, H = build()
+    J, M, H, P = build()
     if '--out' in sys.argv:
-        json.dump({'joins': J, 'motions': M, 'helps': H}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1)
+        json.dump({'joins': J, 'motions': M, 'helps': H, 'muscles': P}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1)
         print('trial written')
         sys.exit()

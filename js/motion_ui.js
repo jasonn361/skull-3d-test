@@ -169,7 +169,7 @@ export function mountMotion( viewer, card, url ) {
       const fresh = motion?.id !== key;
       const m = start( key, ids, ! raf );
       // (2026-12-22) a Play that starts away from rest (the arm overhead) goes there first, not in one jump
-      if ( fresh && m.motions.some( ( x ) => x.from ) ) m.lead = 0;
+      if ( fresh && [ ...m.motions, ...m.contracts ].some( ( x ) => x.from ) ) m.lead = 0;
       let led = null;
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); return; }
       play.textContent = t( 'motion_pause' );
