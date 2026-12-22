@@ -1,7 +1,7 @@
 """Leg nerves (lumbar + sacral plexus), right side; the left is the mirrored ghost like the leg muscles.
 PARTS: part id -> source pieces. The first piece is the nerve itself; the others are its named branches, kept in the
 same part and shown as its landmarks ("nhánh ..."), the way a muscle's heads are. "built:<id>" = drawn here from
-sources because Z-Anatomy has no such curve (tools/nerves/build_paths.py BUILT)."""
+sources because Z-Anatomy has no such curve (routes_leg.py DRAWN)."""
 
 PARTS = [
     ('nerve.iliohypogastric_r', ['Iliohypogastric nerve.r']),

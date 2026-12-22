@@ -11,14 +11,15 @@ Writes
 
 Names, groups, facts and the muscle-nerve pairs: tools/nerves/data_leg.py (two sources for every fact).
 Relations: muscle -> nerve "innervated_by" (shown on both cards, under "Thần kinh" on the muscle's and "Cơ" on the
-nerve's), nerve -> nerve "branch_of". Idempotent.   python3 tools/nerves/build_content.py
+nerve's), nerve -> nerve "branch_of". Idempotent.   python3 tools/nerves/build_content.py [leg | arm | trunk | head]
+Only the courses or sizes changed (same parts, names and facts): add --manifest, then nothing but the manifest is written.
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import importlib
-REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm | trunk (tools/nerves/data_<key>.py)
+REGION_KEY = ([a for a in sys.argv[1:] if not a.startswith('-')] or ['leg'])[0]          # leg | arm | trunk (tools/nerves/data_<key>.py)
 D = importlib.import_module('data_' + REGION_KEY)
 
 MID = D.MID
@@ -165,7 +166,12 @@ manifest = {
     'source': report.get('source'),
     'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0},
 }
+if '--manifest' in sys.argv:
+    manifest['landmarks']['count'] = len(read(f'models/{MID}/landmarks.json')['landmarks'])
 write(f'models/{MID}/manifest.json', manifest)
+if '--manifest' in sys.argv:
+    print(MID, len(parts), 'parts, manifest only')
+    sys.exit()
 for fn, empty in (('landmarks.json', {'version': 1, 'section': MID, 'units': 'm', 'frame': 'manifest', 'landmarks': []}),
                   ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read(next(f for f in (f'models/{D.BONE_REGION}/landmark_regions.json', f'models/{D.BONE_REGION}/landmark_regions_full.json') if os.path.exists(os.path.join(ROOT, f))))['palette'], 'marks': {}}),
                   ('typical_area_patches.json', {'version': 1, 'section': MID, 'rings': 4, 'segs': 32, 'about': 'none (every nerve landmark is a painted stretch of the nerve)', 'marks': {}})):

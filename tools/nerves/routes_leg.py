@@ -126,9 +126,10 @@ ROUTES = {
     # then with the great saphenous vein down the inner side of the leg and in front of the medial malleolus "tới tận khớp đốt
     # bàn - đốt ngón chân cái" (Y Hà Nội). Z-Anatomy's ends above the ankle
     'Saphenous nerve.r#1': {'on': {'start': ('Saphenous nerve.r#0', (-.0442, .3860, -.0228))}, 'way': [
-        'start', (-.0442, .3860, -.0228), (-.0480, .3700, -.0212), (-.0520, .3550, -.0195)]},
+        'start', (-.0442, .3860, -.0228), (-.0480, .3700, -.0212), (-.0520, .3550, -.0195), (-.0560, .3400, -.0188), (-.0590, .3200, -.0188), (-.0612, .3000, -.0190), (-.0634, .2800, -.0190), (-.0655, .2600, -.0188),
+        (-.0680, .2400, -.0184), (-.0698, .2200, -.0186), (-.0712, .2000, -.0205)]},
     'Saphenous nerve.r#1+': {'way': [
-        (-.0660, .1050, -.0150), (-.0600, .0920, -.0150), (-.0565, .0800, -.0050), (-.0555, .0700, .0080), (-.0560, .0600, .0220), (-.0575, .0500, .0360), (-.0600, .0400, .0520), (-.0625, .0300, .0660), 'end']},
+        (-.0690, .1400, -.0190), (-.0668, .1200, -.0172), (-.0645, .1050, -.0155), (-.0600, .0920, -.0150), (-.0565, .0800, -.0050), (-.0555, .0700, .0080), (-.0560, .0600, .0220), (-.0575, .0500, .0360), (-.0600, .0400, .0520), (-.0625, .0300, .0660), 'end']},
     'Saphenous nerve.r#2': {'on': {'start': ('Saphenous nerve.r#0', (-.0442, .3860, -.0228))}, 'way': [
         'start', (-.0442, .3860, -.0228), (-.0440, .3780, -.0330), (-.0420, .3700, -.0440)]},
     # leaves it behind sartorius at the knee, comes through the muscle and passes below the patella over the patellar ligament.
@@ -146,13 +147,14 @@ ROUTES = {
     'Posterior branch of obturator nerve.r#0': {'way': [
         (-.0405, .8540, .0150), (-.0395, .8460, .0165), (-.0430, .8360, .0170), (-.0470, .8230, .0185), (-.0475, .8080, .0165)]},
     # ---------------------------------------------------------------- back of the knee and calf
-    # "ở hố khoeo TK chày nằm nông và ngoài nhất, rồi đến TM, ĐM khoeo": straight down the middle of the fossa, crossing the
-    # vessels to their inner side below the joint line, under the tendinous arch of soleus, then between soleus and the deep
-    # muscles with the posterior tibial artery, across it to its lateral side. Z-Anatomy runs it through soleus
+    # "ở hố khoeo TK chày nằm nông và ngoài nhất, rồi đến TM, ĐM khoeo": straight down the middle of the fossa, directly behind
+    # the vessels at the joint line, then across them to their inner side, under the tendinous arch of soleus, between soleus
+    # and the deep muscles with the posterior tibial artery, and across that to its lateral side. Z-Anatomy runs it through
+    # soleus. (Between y .475 and .387 nerve, vein and artery were laid side by side together, tools/vessels/routes_leg.py)
     'Tibial nerve.r#0': {'way': [
-        (-.0815, .5200, -.0405), (-.0845, .5050, -.0430), (-.0840, .4900, -.0495), (-.0810, .4750, -.0580), (-.0785, .4600, -.0650), (-.0765, .4480, -.0660), (-.0712, .4360, -.0625), (-.0733, .4240, -.0670),
-        (-.0740, .4120, -.0672), (-.0740, .4020, -.0630), (-.0740, .3940, -.0615), (-.0745, .3860, -.0605), (-.0825, .3780, -.0520), (-.0870, .3680, -.0490), (-.0860, .3580, -.0480), (-.0835, .3460, -.0497),
-        (-.0855, .3340, -.0517), (-.0905, .3200, -.0525), (-.0935, .3050, -.0495)]},
+        (-.0815, .5200, -.0405), (-.0845, .5050, -.0430), (-.0840, .4900, -.0495), (-.0808, .4750, -.0575), (-.0800, .4630, -.0623), (-.0795, .4510, -.0656), (-.0796, .4430, -.0669), (-.0795, .4350, -.0679),
+        (-.0783, .4270, -.0681), (-.0766, .4190, -.0669), (-.0754, .4110, -.0657), (-.0747, .4030, -.0638), (-.0745, .3950, -.0620), (-.0749, .3870, -.0602), (-.0825, .3780, -.0520), (-.0870, .3680, -.0490),
+        (-.0860, .3580, -.0480), (-.0835, .3460, -.0497), (-.0855, .3340, -.0517), (-.0905, .3200, -.0525), (-.0935, .3050, -.0495)]},
     # "sau mắt cá trong, dưới mạc giữ gân gấp": behind the vessels, in front of flexor hallucis longus
     'Tibial nerve.r#0+': {'way': [
         (-.0745, .1250, -.0600), (-.0718, .1100, -.0610), (-.0690, .1000, -.0620), (-.0668, .0900, -.0610), (-.0643, .0800, -.0610), (-.0612, .0700, -.0650), (-.0612, .0600, -.0672), (-.0605, .0500, -.0650), 'end']},
@@ -179,7 +181,7 @@ ROUTES = {
     # through the front wall of the compartment and beneath extensor digitorum longus to the interosseous membrane; lateral to
     # the anterior tibial artery, in front of it at mid-leg, then lateral again; on the foot lateral to the dorsal artery
     'Deep fibular nerve.r#0': {'on': {'start': ('Common fibular nerve.r#0', (-.1205, .3850, -.0440))}, 'way': [
-        (-.1062, .3550, -.0365), (-.1062, .3450, -.0358), (-.1060, .3300, -.0345), (-.1050, .3100, -.0335), (-.1040, .2900, -.0325), (-.1015, .2650, -.0300), (-.0990, .2450, -.0290),
+        (-.1062, .3550, -.0365), (-.1062, .3450, -.0358), (-.1057, .3300, -.0338), (-.1042, .3100, -.0322), (-.1032, .2900, -.0315), (-.1012, .2650, -.0300), (-.0990, .2450, -.0290),
         (-.0975, .2250, -.0302), (-.0965, .1750, -.0315), (-.0955, .1500, -.0275), (-.0910, .1250, -.0235), (-.0840, .1000, -.0190)]},
     'Deep fibular nerve.r#0+': {'way': [
         (-.0845, .0790, -.0057), (-.0845, .0700, .0060), (-.0840, .0672, .0200), (-.0835, .0578, .0340), (-.0795, .0460, .0550), 'end']},

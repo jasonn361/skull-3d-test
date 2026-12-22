@@ -28,7 +28,7 @@ REGION_NODE = ('n_lower_limb', {'vi': 'Chi dưới', 'en': 'Lower limb'})
 AFTER = ('lower_limb_muscles', 'lower_limb_ligaments')
 GROUP_HOME = 'hip'
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'tma-lumbar-plexus', 'tma-sacral-plexus']
-LICENCE_NOTE = 'Nerve thickness and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).'
+LICENCE_NOTE = 'Nerve thickness, the stretches Z-Anatomy has in another layer than the textbooks, and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).'
 EXTRA_BRANCH = [('sural', 'medial_sural_cutaneous'), ('sural', 'common_fibular')]
 
 # plexus groups (textbook grouping: plexus > nerve > branches)
