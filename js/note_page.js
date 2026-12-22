@@ -123,6 +123,8 @@ function markClashes( list ) {
   for ( const b of list ) if ( b.prev ) n.set( b.prev, ( n.get( b.prev ) || 0 ) + 1 );
   for ( const b of list ) b.clash = !! b.prev && n.get( b.prev ) > 1;
 }
+// how tall a stored box can be at most: a picture's height; a text's when every letter is as wide as it is high
+const boxMost = ( b ) => ( b.pic ? b.w * b.pic.ar : Math.max( b.h || 0, 3 * b.size, 2 * BOX_PAD.y + Math.max( INK.RULE_STEP, b.size * 1.4 ) * b.text.split( '\n' ).reduce( ( n, s ) => n + 1 + Math.floor( s.length * b.size / Math.max( 20, b.w - 2 * BOX_PAD.x ) ), 0 ) ) );
 // the boxes into a picture of the page (the thumbnail, Share): under the ink, as on the page
 // 2026-12-17 (his ask): a box's text style (fmt bits: 1 bold, 2 italic, 4 underline, 8 struck through)
 export const boxFont = ( b ) => ( ( b.fmt & 2 ) ? 'italic ' : '' ) + ( ( b.fmt & 1 ) ? '700 ' : '400 ' ) + b.size + 'px ' + BOX_FONT;
@@ -2754,7 +2756,7 @@ class NotePage {
     for ( const b of this.boxes.values() ) {
       if ( ! this.fullFits( f, b ) ) continue;
       const meta = this.picView( b ), top = b.top ?? b.y, H = b.w * b.pic.ar, pc = { ...meta.cam, aspect: 1 / b.pic.ar };
-      for ( const rec of this.ink.insideRecs( [ b.x, top, b.x + b.w, top + H ] ) ) {
+      for ( const rec of this.ink.insideRecs( [ b.x, top, b.x + b.w, top + H ], this.inkOf( b ) ) ) {
         const cx = ( rec.x0 + rec.x1 ) / 2, cy = ( rec.y0 + rec.y1 ) / 2;
         let a = null;
         try { a = sess.anchorFor( pc, ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
@@ -3045,9 +3047,26 @@ class NotePage {
     const list = this.shownBoxes();
     for ( let i = list.length - 1; i >= 0; i -- ) {
       const b = list[ i ], r = this.boxRect( b ), m = 4;
-      if ( b.el && ! b.el.hidden && x >= r[ 0 ] - m && x <= r[ 2 ] + m && y >= r[ 1 ] - m && y <= r[ 3 ] + m ) return { id: b.hlc, b: r };
+      if ( b.el && ! b.el.hidden && x >= r[ 0 ] - m && x <= r[ 2 ] + m && y >= r[ 1 ] - m && y <= r[ 3 ] + m ) return { id: b.hlc, b: r, own: this.inkOf( b ) };
     }
     return null;
+  }
+  // 2026-12-22 (a picture moved or deleted took the writing along that was there before it): which strokes belong
+  // to a box: those written on it. What was on the page before the box, or lay wholly beside the place the box had
+  // when it was written, stays where it is when the box is moved, sized, turned or deleted. The stored stamps tell
+  // which came first (a stroke and a version of a box are never changed). Where they cannot (a version is missing,
+  // two devices changed the box at once, a pinned note goes where its model goes) the stroke goes along, as before.
+  // Answers the test for a stroke that lies inside the box as it is now.
+  inkOf( b ) {
+    const now = b.hlc, clash = b.clash;
+    let line = null, whole = false;
+    return ( rec ) => {
+      if ( ! now ) return false;   // a box not stored yet: all that is on the page was there before it
+      if ( ! line ) { line = []; for ( let v = this.boxAll.get( now ); v && line.length < 10000; v = this.boxAll.get( v.prev ) ) { line.push( v ); whole = ! v.prev; } }
+      const v = clash ? line[ 0 ] : line.find( ( x ) => compareHlc( x.hlc, rec.hlc ) < 0 );   // the box as it was then
+      if ( ! v ) return ! whole;
+      return v === line[ 0 ] || !! v.at || ( rec.x1 > v.x && rec.x0 < v.x + v.w && rec.y1 > v.y && rec.y0 < v.y + boxMost( v ) );
+    };
   }
   boxesIn( inside ) {
     const out = [];
@@ -3302,7 +3321,7 @@ class NotePage {
         stop( ev );
         this.keepT = performance.now() + 60000;
         const b = edit.box, w0 = edit.ta.offsetWidth || b.w, h0 = edit.ta.offsetHeight || ( b.h || 0 );
-        drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, w0, h0, w: b.w, h: b.h || 0, s: this.ink.getView().scale || 1,
+        drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, w0, h0, w: b.w, h: b.h || 0, s: this.ink.getView().scale || 1, own: this.inkOf( b ),
           from: [ b.lx ?? b.x, b.top ?? b.y, ( b.lx ?? b.x ) + w0, ( b.top ?? b.y ) + h0 ] };
         try { g.setPointerCapture( ev.pointerId ); } catch ( err ) { /* the moves still come while over the handle */ }
         g.classList.add( 'on' );
@@ -3340,7 +3359,7 @@ class NotePage {
         this.growEdit();
         // the ink inside the box: stretched to its new size
         const to = [ d.from[ 0 ], d.from[ 1 ], d.from[ 0 ] + edit.ta.offsetWidth, d.from[ 1 ] + edit.ta.offsetHeight ];
-        if ( ( f.w || f.h ) && this.ink.reshape ) this.ink.reshape( d.from, to );
+        if ( ( f.w || f.h ) && this.ink.reshape ) this.ink.reshape( d.from, to, null, d.own );
         try { edit.ta.focus( { preventScroll: true } ); } catch ( err ) { /* stays */ }
       };
       g.addEventListener( 'pointerup', end );
@@ -4107,17 +4126,17 @@ class NotePage {
   resizePic( b, w ) {
     if ( this.closed ) return;
     if ( w === b.w || ! b.hlc ) { this.drawBoxes(); return; }
-    const old = b.hlc, top = b.top ?? b.y, from = [ b.x, top, b.x + b.w, top + b.w * b.pic.ar ];
+    const old = b.hlc, own = this.inkOf( b ), top = b.top ?? b.y, from = [ b.x, top, b.x + b.w, top + b.w * b.pic.ar ];
     this.adopt( b, this.boxStored( this.notes.editBox( this.page, b.hlc, { w } ) ).box );
     // 2026-12-17: the ink written on the picture is stretched with it (in the same undo step)
     const act = { on: [ b.hlc ], off: [ old ] };
-    if ( this.ink.reshape ) this.ink.reshape( from, [ b.x, top, b.x + w, top + w * b.pic.ar ], act ); else this.ink.boxAction( act );
+    if ( this.ink.reshape ) this.ink.reshape( from, [ b.x, top, b.x + w, top + w * b.pic.ar ], act, own ); else this.ink.boxAction( act );
     this.drawBoxes();
     if ( this.picSel && this.picSel.box === b ) this.placePicSel();
   }
   deletePic( b ) {
     if ( this.closed || ! b.hlc ) return;
-    const old = b.hlc;
+    const old = b.hlc, own = this.inkOf( b );
     // 2026-12-17 (his ask): the notes pinned on a 3D picture belong to it and go with it (one undo step)
     const pins = this.pinsOf( b ), ptop = b.top ?? b.y, rect = [ b.x, ptop, b.x + b.w, ptop + b.w * b.pic.ar ];
     if ( this.edit && pins.includes( this.edit.box ) ) this.endEdit();
@@ -4135,8 +4154,8 @@ class NotePage {
       if ( q.dot ) q.dot.remove();
       gone.push( q.hlc );
     }
-    // what was drawn on it goes with it too
-    if ( this.ink.eraseIn ) this.ink.eraseIn( rect, { on: [], off: gone } ); else this.ink.boxAction( { on: [], off: gone } );
+    // what was drawn on it goes with it too (not what was there before it)
+    if ( this.ink.eraseIn ) this.ink.eraseIn( rect, { on: [], off: gone }, own ); else this.ink.boxAction( { on: [], off: gone } );
     this.drawBoxes();
     this.syncTools();
   }
@@ -4268,7 +4287,7 @@ class NotePage {
   liftRiders( ed, layer, s ) {
     const b = ed.box, top = b.top ?? b.y, H = b.w * b.pic.ar, sess = ed.session;
     if ( ! this.ink.lift || ! sess || ! sess.anchorAt ) return;
-    const recs = this.ink.lift( [ b.x, top, b.x + b.w, top + H ] );
+    const recs = this.ink.lift( [ b.x, top, b.x + b.w, top + H ], this.inkOf( b ) );
     if ( ! recs.length ) return;
     const cam = sess.cam, f = camAxis( cam );
     ed.riders = recs.map( ( rec ) => {

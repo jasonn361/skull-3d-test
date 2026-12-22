@@ -1705,7 +1705,8 @@ export class Ink {
     const st = this.st = { kind: grab || this.tool === 'text' ? 'text' : this.tool === 'tape' ? 'tape' : 'lasso', grab: !!grab, pid: rec.id, type: rec.type, t0: t, lastEv: t, n: 0, s: this.view.s,
       hits: [], resolved: rec.type !== 'touch', dx: 0, dy: 0, recs: null, boxes: [], armed: false };
     // the text tool: a tap is the host's (a new box, or the box under it to edit); a drag that
-    // starts on a box moves that box. The box under the point: { id, b: [x0, y0, x1, y1] } or null.
+    // starts on a box moves that box. The box under the point: { id, b: [x0, y0, x1, y1], own } or null
+    // (own: which strokes inside it go along).
     if (st.kind === 'text') st.hit = grab || (this.o.boxAt && this.o.boxAt(x, y)) || null;
     if (st.kind === 'lasso' && this.selection) {
       const b = this.selection.box, m = 12 / this.view.s;
@@ -1752,7 +1753,7 @@ export class Ink {
         if (Math.hypot(x1 - x0, y1 - y0) * v.s < K.TAP_PX) return;
         // 2026-12-17 (his ask): a picture moves only once it is chosen (its frame shows first)
         if (this.o.canDrag && !this.o.canDrag(h)) return;
-        st.armed = true; this._ride(st, h.b);
+        st.armed = true; this._ride(st, h.b, h.own);
       }
       // 2026-12-17 (his ask): a box can be carried onto the page before or after (the page says which
       // ways it may go: its own part's pages, or a new page at the end)
@@ -1952,12 +1953,13 @@ export class Ink {
   // is marked deleted, both in one undo step.
   // 2026-12-17 (his ask: what is written on a note moves with it): the strokes that lie inside a
   // box [x0, y0, x1, y1] (sheet units) ride with it when it is moved, stretched or carried away
-  _inside(b) {
+  // (own: the host's test for one of them, 2026-12-22: false for what was there before the box and stays)
+  _inside(b, own) {
     const m = 3;
-    return this.recs.filter(r => !r.erased && !r.tmp && !r.tape && r.x0 >= b[0] - m && r.x1 <= b[2] + m && r.y0 >= b[1] - m && r.y1 <= b[3] + m);
+    return this.recs.filter(r => !r.erased && !r.tmp && !r.tape && r.x0 >= b[0] - m && r.x1 <= b[2] + m && r.y0 >= b[1] - m && r.y1 <= b[3] + m && (!own || own(r)));
   }
   inkIn(b) { return b ? this._inside(b).length : 0; }
-  insideRecs(b) { return b ? this._inside(b) : []; }
+  insideRecs(b, own) { return b ? this._inside(b, own) : []; }
   // 2026-12-17: a stroke drawn elsewhere (the notes' split / full 3D view) put on the page with the
   // pen's or highlighter's current colour and width: one ordinary stroke, one undo step
   // (look: { colour, width } it was drawn with, when that is not the pen's now)
@@ -1974,8 +1976,8 @@ export class Ink {
   looseRec(points, look) { return this._mkRec({ hlc: '', tool: look.hl ? 'highlighter' : 'pen', colour: look.colour, width: look.width, smooth: K.SMOOTH, press: false, points: points.map(p => ({ ...p, p: 0.5 })) }); }
   penLook(hl) { const sel = this.sel[hl ? 'highlighter' : 'pen'], tab = hl ? PALETTE.highlighter : PALETTE.pen; return { col: tab.colours[sel.c] || tab.colours[0], W: tab.widths[sel.w] != null ? tab.widths[sel.w] : tab.widths[hl ? 0 : 1], alpha: hl ? K.HL_ALPHA : 1 }; }
   // the box from was made the size of to: the strokes inside it are stretched with it (one undo step)
-  reshape(from, to, boxAct) {
-    const recs = this._inside(from);
+  reshape(from, to, boxAct, own) {
+    const recs = this._inside(from, own);
     if (!recs.length) { if (boxAct) this.boxAction(boxAct); return false; }
     const kx = (to[2] - to[0]) / Math.max(1, from[2] - from[0]), ky = (to[3] - to[1]) / Math.max(1, from[3] - from[1]);
     const f = p => ({ x: q4(to[0] + (p.x - from[0]) * kx), y: q4(to[1] + (p.y - from[1]) * ky), p: p.p, t: p.t });
@@ -1985,8 +1987,8 @@ export class Ink {
   }
   // 2026-12-17: strokes lifted off the page while the host shows them elsewhere (a 3D picture being
   // turned: they turn with the model), then put back as they were (drop) or where they went (land)
-  lift(b) {
-    const recs = this._inside(b);
+  lift(b, own) {
+    const recs = this._inside(b, own);
     if (!recs.length) return recs;
     for (const r of recs) r.tmp = true;
     const m = 4 / this.view.s;
@@ -2012,8 +2014,8 @@ export class Ink {
     ctx.globalAlpha = 1;
   }
   // the riding strokes leave the page's layer for the live one (moved there by the view's transform)
-  _ride(st, b) {
-    st.recs = this._inside(b);
+  _ride(st, b, own) {
+    st.recs = this._inside(b, own);
     if (!st.recs.length) return;
     for (const r of st.recs) r.tmp = true;
     const m = 4 / this.view.s;
@@ -2157,8 +2159,8 @@ export class Ink {
   }
   // "Clear page": every stroke that shows is marked deleted, as one undo step
   // the strokes inside b go (a picture deleted with what was drawn on it), with the host's boxAct: one step
-  eraseIn(b, boxAct) {
-    const ids = b ? this._inside(b).map(r => r.hlc) : [];
+  eraseIn(b, boxAct, own) {
+    const ids = b ? this._inside(b, own).map(r => r.hlc) : [];
     if (!ids.length) { if (boxAct) this.boxAction(boxAct); return 0; }
     this._giveMarks(ids.map(id => this._mark(id, true)));
     const a = { type: 'erase', hlcs: ids, undoDel: false };
