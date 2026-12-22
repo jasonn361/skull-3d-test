@@ -11,7 +11,7 @@
 // - at the end: the score, and the list of misses and unanswered questions with their answers.
 // The scope is the open section (only the lower limb has questions so far).
 import { fill, getLang, nameOf, t } from './i18n.js';
-import { btn, dashBack, el } from './review_ui.js';
+import { btn, dashBack, el, sureTap } from './review_ui.js';
 
 export const EXAM_COUNTS = [ 20, 40, 60 ];
 export const SECONDS_PER_QUESTION = 45;
@@ -98,22 +98,15 @@ export function examBlock( { count, onCount, onStart, disabled } ) {
   return box;
 }
 
-// The line above each exam question: the time left and "Hand in" (a second tap hands in)
-export function examHead( { left, onFinish, label = null } ) {
-  const head = el( 'div', 'rv-exam-head' );
-  // an untimed quiz (left null) names itself where the clock would be
-  const time = el( 'p', 'rv-clock', left == null ? ( label || '' ) : fill( t( 'exam_left' ), { time: clock( left ) } ) );
-  time.id = 'exam-clock';
-  if ( left != null ) time.setAttribute( 'role', 'timer' );
+// What a test adds to the top line of its questions: the time left (null: an untimed one) and "Hand in" (a
+// second tap within 4 s hands in)
+export function examHead( { left, onFinish } ) {
+  const time = left == null ? null : el( 'p', 'rv-clock', fill( t( 'exam_left' ), { time: clock( left ) } ) );
+  if ( time ) { time.id = 'exam-clock'; time.setAttribute( 'role', 'timer' ); }
   const end = btn( t( 'exam_finish' ), 'rv-btn rv-exam-finish' );
   end.id = 'exam-finish';
-  end.addEventListener( 'click', () => {
-    if ( end.dataset.sure === '1' ) { onFinish(); return; }
-    end.dataset.sure = '1';
-    end.textContent = t( 'exam_finish_sure' );
-  } );
-  head.append( time, end );
-  return head;
+  end.addEventListener( 'click', () => { if ( sureTap( end, end, 'exam_finish', 'exam_finish_sure' ) ) onFinish(); } );
+  return [ time, end ].filter( Boolean );
 }
 
 // What a question asked, in one line, for the list at the end
@@ -144,7 +137,10 @@ export function answerLine( engine, view, verdict ) {
     const q = engine.question( view.qid );
     return q ? q.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) : '';
   }
-  const right = verdict && verdict.right && verdict.right.length ? verdict.right : [ view.answer || view.item ].filter( Boolean );
+  // (not answered, or read back from the list of tests: the question's own right option. The item asked about stood
+  // here before: "The acromion joins …" gave "acromion" as its answer)
+  const q = engine.question( view.qid );
+  const right = verdict && verdict.right && verdict.right.length ? verdict.right : [ q ? engine.answerOf( q ) : view.item ].filter( Boolean );
   return right.map( ( k ) => ( view.template === 'number' && view.kind === 'fill' ? k : nameOf( engine.answerName( view.qid, k ) ) || k ) ).join( ', ' );
 }
 
@@ -163,12 +159,11 @@ export function saidLine( engine, view, verdict, resp ) {
 }
 
 // The end: the score, and every miss and unanswered question with its answer.
-// rows: [ { view, verdict or null } ] in the order asked; timeUp: the time ended it.
-export function examResult( { engine, rows, timeUp, onAgain, onBack, onDash = null, onReview = null, onRetry = null, title = null, took = null, limit = null, over: overMs = 0 } ) {
+// rows: [ { view, verdict or null } ] in the order asked; timeUp: the time ended it. (Its name stands in the top line.)
+export function examResult( { engine, rows, timeUp, onAgain, onBack, onDash = null, onReview = null, onRetry = null, took = null, limit = null, over: overMs = 0 } ) {
   const box = el( 'div', 'rv-exam-end' );
   box.id = 'exam-result';
   const n = rows.length, right = rows.filter( ( r ) => r.verdict && r.verdict.ok ).length;
-  if ( title ) box.append( el( 'h3', 'rv-exam-title', title ) );
   const lateN = rows.filter( ( r ) => r.late ).length;
   if ( timeUp ) box.append( el( 'p', 'rv-note', lateN ? fill( t( 'exam_time_up_late' ), { n: lateN } ) : t( 'exam_time_up' ) ) );
   const score = el( 'p', 'rv-score', fill( t( 'exam_score' ), { right, n } ) );

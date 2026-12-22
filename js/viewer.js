@@ -1733,8 +1733,9 @@ export class Viewer {
   // (setApart( false )), which alone sends every part home.
 
   // a part is selected and shown, at least one other part is shown, and no stress copies
-  canApart() {
-    const p = this.selected && this.parts.get( this.selected );
+  canApart() { return this._canCentre( this.selected ); }
+  _canCentre( id ) {
+    const p = id && this.parts.get( id );
     if ( ! p || ! p.mesh || ! p.mesh.visible || this.stressCount !== 1 ) return false;
     return this.shownCount() >= 2;
   }
@@ -1757,6 +1758,14 @@ export class Viewer {
     return was;
   }
 
+  // The spread around a part that is not selected (a review question about it must not give its name away): it
+  // stays where it is and the others move away from it; setApart( false ) puts them back.
+  setApartAround( id, ms = APART_MS ) {
+    if ( ! this._canCentre( id ) || ( this._ap.on && this._ap.id === id ) ) return false;
+    this._apartAim( id, this._apartMs( ms ) );
+    return true;
+  }
+
   _apartMs( ms ) { return ms > 0 && ! reducedMotion() ? ms : 0; }
 
   // the target offset of a part while spread (null: none)
@@ -1768,7 +1777,7 @@ export class Viewer {
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
   // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
   // bones, so the gaps did not show)
-  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
+  _spreadK( id ) { return id === this.selected || id === this._ap.id ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
   setSpreadScale( k ) {
     k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
     if ( k === this.spreadScale ) return;
@@ -1793,7 +1802,7 @@ export class Viewer {
     if ( this._inAway ) return;
     if ( ! a.on && ! a.anim ) return;
     if ( shown < 2 ) this._apartAim( null, 0 );
-    else if ( a.on && a.id && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+    else if ( a.on && a.id && ! this._canCentre( a.id ) ) this._apartAim( null, this._apartMs( APART_MS ) );
   }
 
   // no part is selected any more while spread: every part stays where it is, without rails

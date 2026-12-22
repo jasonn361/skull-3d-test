@@ -52,7 +52,7 @@ const STEPS = [
   [ 'dash-progress', 'Review: progress', async ( p ) => { await p.locator( '.dash-nav-btn' ).nth( 3 ).tap(); } ],
   [ 'question', 'Review question', async ( p ) => { await p.locator( '.dash-nav-btn' ).nth( 0 ).tap(); await p.waitForTimeout( 400 ); await tap( p, '#review-start' ); } ],
   [ 'answered', 'Review question answered', async ( p, t ) => { await L.answerStep( p, await t.free() ); } ],
-  [ 'exam', 'Mock exam question', async ( p ) => { await tap( p, '#review-panel .rv-x' ); await p.waitForTimeout( 500 ); await tap( p, '#btn-review' ); await p.waitForTimeout( 800 ); await p.locator( '.dash-nav-btn' ).nth( 2 ).tap(); await tap( p, '#exam-start' ); } ],
+  [ 'exam', 'Mock exam question', async ( p ) => { await tap( p, '#review-exit' ); await p.waitForTimeout( 600 ); await p.locator( '.dash-nav-btn' ).nth( 2 ).tap(); await tap( p, '#exam-start' ); } ],
   [ 'exam-result', 'Mock exam result', async ( p, t ) => { for ( let i = 0; i < 6; i ++ ) { if ( ! await L.answerStep( p, await t.free() ) ) break; await p.waitForTimeout( 300 ); } await tap( p, '#exam-finish' ); await p.waitForTimeout( 400 ); const f = await L.visible( p, '#exam-finish' ); if ( f ) await f.tap(); } ],
 ];
 

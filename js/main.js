@@ -381,6 +381,7 @@ async function start() {
   const tipsReady = contentReady;
   const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList,
     // (another module's opening or closing of the parts list is not the student's own choice: it is not remembered)
+    showHome: () => setPage( 'home' ),
     setPartsOpen: ( open ) => setPartsOpen( open, { remember: false } ), setDrawerOpen: ( open ) => setPartsOpen( open, { remember: false } ),
     restoreParts: () => setPartsOpen( isWide() && ! state.listFolded, { remember: false } ), openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
@@ -2061,19 +2062,29 @@ const cardState = {
 const viewsWidth = new Map();
 function fitViews( width, mayGo ) {
   const foot = $( 'stage-foot' ), six = $( 'views' ).querySelector( '.views-six' ), reset = $( 'views' ).querySelector( '.reset' );
+  const own = $( 'review-apart' ), more = own && own.getClientRects().length ? 1 : 0; // ("Spread apart" of a review question)
   if ( ! six || ! reset || $( 'app' ).clientWidth < 600 ) { foot.classList.remove( 'views-tight', 'views-gone' ); return; } // (a phone: css/app.css)
-  const key = ( document.fonts?.status || '' ) + six.textContent;
+  const key = ( document.fonts?.status || '' ) + six.textContent + more;
   let w = viewsWidth.get( key );
   if ( ! w ) {
     foot.classList.remove( 'views-tight', 'views-gone' );
-    const full = six.offsetWidth;
+    // (its longer word, whichever it shows)
+    const side = () => reset.offsetWidth + 8 + ( more ? ownWidth( own ) + 8 : 0 ), full = six.offsetWidth, w0 = full + side();
     foot.classList.add( 'views-tight' );
-    w = { full: full + reset.offsetWidth + 8, tight: six.offsetWidth + reset.offsetWidth + 8 };
+    w = { full: w0, tight: six.offsetWidth + side() };
     if ( full ) viewsWidth.set( key, w ); // (0: the stage is not shown yet)
   }
   const tight = w.full > width - 24;
   foot.classList.toggle( 'views-tight', tight );
   foot.classList.toggle( 'views-gone', mayGo && tight && w.tight > width - 12 );
+}
+// the width of a button that says one of two words ("Spread apart" / "Put back"), with the longer of them
+function ownWidth( b ) {
+  const word = b.lastElementChild, was = word.textContent, on = b.getAttribute( 'aria-pressed' ) === 'true', w = b.offsetWidth;
+  word.textContent = t( on ? 'apart' : 'together' );
+  const w2 = b.offsetWidth;
+  word.textContent = was;
+  return Math.max( w, w2 );
 }
 // the side card's width: 340 px on an iPad sideways (1080), between 320 and 420
 const cardWidth = ( W ) => Math.round( Math.min( 420, Math.max( 320, 0.315 * W ) ) );
@@ -2492,10 +2503,13 @@ function updateInsets( animate = true, framing = true ) {
   lastWide = wide;
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
   const fromRight = ( box ) => Math.round( W - ( box.left - app.left ) );
+  // (redesign) a round of the review fills the screen: the model stands in the review's frame, and the rail, the
+  // list, the top strip and the card are put away (css/review.css: body.rv-focus)
+  const frame = document.body.classList.contains( 'rv-focus' ) ? rect( $( 'review-stage' ) ) : null;
   // the stage's left edge: the rail, and the parts list beside it when wide
   const railR = railWidth(), dw = drawerWidth( W, wide );
   const listed = wide && drawerOpen();
-  const stageL = railR + ( listed ? dw : 0 );
+  const stageL = frame ? Math.round( frame.left - app.left ) : railR + ( listed ? dw : 0 );
   root.setProperty( '--drawer-w', dw + 'px' );
   root.setProperty( '--card-w', cardWidth( W ) + 'px' );
   root.setProperty( '--stage-l', stageL + 'px' );
@@ -2504,7 +2518,7 @@ function updateInsets( animate = true, framing = true ) {
   // upright, the open list lies over the stage: the stage's foot (the views, the spread's slider) moves
   // beside the list. With hardly any room there (a phone) it stays where it is, under the list
   let footL = stageL, footUnder = false;
-  if ( ! wide && drawerOpen() && W - ( railR + dw ) >= 224 ) { footL = railR + dw; footUnder = true; }
+  if ( ! frame && ! wide && drawerOpen() && W - ( railR + dw ) >= 224 ) { footL = railR + dw; footUnder = true; }
   root.setProperty( '--foot-l', footL + 'px' );
   // wide: the card's fold comes first (numbers only), for the stage's right edge; upright: the
   // sheet is placed further down, once the top strip's bottom is known
@@ -2524,6 +2538,7 @@ function updateInsets( animate = true, framing = true ) {
     stageR = Math.max( speed ? fromRight( speed ) + 6 : 0, side && ! folded ? fromRight( side ) : 0 );
     topR = Math.max( stageR, side && folded ? fromRight( side ) : 0 );
   }
+  if ( frame ) stageR = topR = Math.round( W - ( frame.right - app.left ) );
   root.setProperty( '--stage-r', stageR + 'px' );
   root.setProperty( '--top-r', topR + 'px' );
   fitViews( W - footL - stageR, footUnder );
@@ -2533,13 +2548,14 @@ function updateInsets( animate = true, framing = true ) {
   let barB = strip.length ? Math.round( Math.max( ...strip.map( ( el ) => el.getBoundingClientRect().bottom ) ) - app.top ) : 0;
   // upright, the open list lies over the strip (and holds the layers meanwhile): the strip's place is
   // kept as it was, so the model does not move when the list opens or closes
-  if ( ! wide && drawerOpen() && stripKept !== null ) barB = stripKept; else stripKept = wide ? null : barB;
+  if ( frame ) barB = Math.round( frame.top - app.top );
+  else if ( ! wide && drawerOpen() && stripKept !== null ) barB = stripKept; else stripKept = wide ? null : barB;
   root.setProperty( '--bar-b', barB + 'px' );
   if ( ! wide ) placeCard( W, H, barB, false );
   const card = wide ? null : reviewPanel || myNotes || rect( $( 'card' ) );
   const sheet = wide ? null : [ speed, card ].filter( Boolean ).sort( ( a, b ) => a.top - b.top )[ 0 ] || null;
   // the stage's bottom edge: the sheet's top (upright)
-  const stageB = sheet ? Math.max( 0, Math.round( H - ( sheet.top - app.top ) ) ) : 0;
+  const stageB = frame ? Math.round( H - ( frame.bottom - app.top ) ) : sheet ? Math.max( 0, Math.round( H - ( sheet.top - app.top ) ) ) : 0;
   root.setProperty( '--stage-b', stageB + 'px' );
   placePanels( { app, H, wide, sheet } );
   if ( ! viewer ) return;
@@ -2554,13 +2570,13 @@ function updateInsets( animate = true, framing = true ) {
   // a stage too short for it (a tall sheet): the spread's slider is put away
   document.body.classList.toggle( 'stage-short', H - bottom - top < 150 );
   // upright: the list lies over the model; a framing that starts while it is open keeps clear of it (see framingStarts)
-  if ( ! wide && drawerOpen() && uprightInset ) left = railR + dw + 6;
+  if ( ! frame && ! wide && drawerOpen() && uprightInset ) left = railR + dw + 6;
   // (the names on the model keep clear of it at once: one stood half under the list, its first letters covered)
-  const under = ! wide && drawerOpen() ? railR + dw : 0;
+  const under = ! frame && ! wide && drawerOpen() ? railR + dw : 0;
   if ( ( viewer.coverLeft || 0 ) !== under ) { viewer.coverLeft = under; viewer.requestRender(); }
   // (the notices stand above the stage's foot: the views, and the spread's slider while it shows)
   const foot = rect( $( 'stage-foot' ) );
-  placeToasts( { W, H, left: ! wide && drawerOpen() ? railR + dw + 6 : left, right, bottom: Math.max( bottom, foot ? Math.round( H - ( foot.top - app.top ) ) + 6 : 0 ) } );
+  placeToasts( { W, H, left: ! frame && ! wide && drawerOpen() ? railR + dw + 6 : left, right, bottom: Math.max( bottom, foot ? Math.round( H - ( foot.top - app.top ) ) + 6 : 0 ) } );
   const prev = viewer.insets;
   viewer.setInsets( { left, right, top, bottom }, animate );
   // a part framed from the list or select=, or the parts shown on their own ("Only this", and the
