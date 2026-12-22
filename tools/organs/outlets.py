@@ -78,3 +78,11 @@ class Shared:
         out = field.copy(); o = out.reshape(-1); far = np.abs(field).max(); change = w > 0
         o[at[change]] = np.clip(np.maximum(wall, between), -far, far)[change]
         return out
+
+
+def sharing(name, fitted):
+    """for tidy(): how the chamber `name` shares that wall (None for an atrium); fitted(name) -> (vertices, faces) of a chamber"""
+    if not name.endswith('ventricle'):
+        return None
+    wall = Shared(fitted('right_ventricle'), fitted('left_ventricle'))
+    return lambda grid, field: wall.field(name.split('_')[0], grid, field)
