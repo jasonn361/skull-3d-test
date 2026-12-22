@@ -66,7 +66,7 @@ for ( const id of Object.keys( book ) ) if ( ! members.some( ( r ) => r.id === i
 // ones shown only alone), which covers every mix view.
 const classNames = new Map(); // class -> { names, from }
 for ( const r of reg.regions ) {
-  if ( r.members || r.mix || r.group === 'tissue' ) continue;
+  if ( r.members || r.mix || r.group === 'tissue' || r.cut_of ) continue;
   const f = r.manifest || ( r.id === 'skull' ? 'models/manifest.json' : `models/${ r.id }/manifest.json` );
   if ( ! fs.existsSync( path.join( ROOT, f ) ) ) continue;
   const man = read( f );

@@ -107,6 +107,10 @@
    "url": "content/back_muscles/pack.json"
   },
   {
+   "id": "cut_flat_bone",
+   "url": "content/cut_flat_bone/pack.json"
+  },
+  {
    "id": "lower_limb_vessels",
    "url": "content/lower_limb_vessels/pack.json"
   }

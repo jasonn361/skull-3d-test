@@ -75,7 +75,7 @@ export class RegionPicker {
   }
 
   // the picker's rows: the regions that are not made of other regions (nor a choice made in the page)
-  get regions() { return ( this.registry.regions || [] ).filter( ( r ) => r && typeof r.id === 'string' && r.label && ! ( r.members && r.members.length ) && ! r.mix && r.status !== 'member' ); }
+  get regions() { return ( this.registry.regions || [] ).filter( ( r ) => r && typeof r.id === 'string' && r.label && ! ( r.members && r.members.length ) && ! r.mix && r.status !== 'member' && ! r.cut_of ); }  // (a cut view opens from its part's card, not from here)
   ready( r ) { return r.status === 'ready'; }
   byId( id ) { return ( this.registry.regions || [] ).find( ( r ) => r.id === id ) || null; }
   alone( r ) { return !! MIX()?.alone( r ); }
