@@ -15,7 +15,7 @@
 // the same way, brings the pictures back, and runs the menu row.
 import { t, fill } from './i18n.js';
 
-export const SCENES = [ 'hills', 'lanterns' ]; // the app's painted scenes: themes/<name>_day.jpg, _night.jpg and their small copies (_s)
+export const SCENES = [ 'hills', 'lanterns', 'sea', 'forest' ]; // the app's painted scenes: themes/<name>_day.jpg, _night.jpg and their small copies (_s)
 export const BUILT_IN = [ 'default', 'cats', ...SCENES ];
 export const CALMS = [ 'vivid', 'medium', 'soft' ];
 

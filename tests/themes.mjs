@@ -74,6 +74,10 @@ const setLook = ( page, backdrop, bright, calm = null ) => page.evaluate( async 
   for ( let i = 0; i < 300 && th.picId && ! th.shown; i ++ ) await new Promise( ( r ) => setTimeout( r, 50 ) );
   if ( th.shown ) await loaded( th.own.url );
   await new Promise( ( r ) => requestAnimationFrame( () => requestAnimationFrame( r ) ) );
+  // a change of look fades in (the credits link's fill, the buttons): wait until nothing is on its way any
+  // more, so that a busy machine reads the same colours as a quiet one
+  const moving = () => document.getAnimations().some( ( a ) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity );
+  for ( let i = 0; i < 80 && moving(); i ++ ) await new Promise( ( r ) => setTimeout( r, 50 ) );
   return { backdrop: document.documentElement.getAttribute( 'data-backdrop' ), shown: th.shown };
 }, [ backdrop, bright, calm, PICTURES ] ).then( async ( r ) => { await page.waitForTimeout( 350 ); return r; } );
 

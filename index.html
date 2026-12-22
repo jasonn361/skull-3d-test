@@ -154,7 +154,7 @@
   // first paint, at its strength. A picture of the student's own comes with the module: until then the page's
   // own background. (The names here are js/themes.js BUILT_IN.)
   var backdrop = q.get('backdrop') || s.backdrop;
-  if (/^(cats|hills|lanterns)$/.test(backdrop)) {
+  if (/^(cats|hills|lanterns|sea|forest)$/.test(backdrop)) {
     document.documentElement.setAttribute('data-backdrop', backdrop);
     var calm = s.backdropCalm && s.backdropCalm[backdrop];
     if (calm === 'vivid' || calm === 'soft') document.documentElement.setAttribute('data-calm', calm);
@@ -478,6 +478,8 @@
         <button type="button" data-backdrop="cats"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_cats">Mèo</span></button>
         <button type="button" data-backdrop="hills"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_hills">Đồi cỏ</span></button>
         <button type="button" data-backdrop="lanterns"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_lanterns">Đèn lồng</span></button>
+        <button type="button" data-backdrop="sea"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_sea">Bờ biển</span></button>
+        <button type="button" data-backdrop="forest"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_forest">Rừng cây</span></button>
         <button type="button" id="backdrop-add"><span class="backdrop-view" aria-hidden="true">+</span><span data-t="backdrop_add">Thêm ảnh</span></button>
       </div>
       <div id="own-row" hidden>

@@ -27,6 +27,10 @@
 :root[data-backdrop="hills"][data-theme="light"] { --bg-art: url(../themes/hills_day.jpg); }
 :root[data-backdrop="lanterns"] { --bg-art: url(../themes/lanterns_night.jpg); }
 :root[data-backdrop="lanterns"][data-theme="light"] { --bg-art: url(../themes/lanterns_day.jpg); }
+:root[data-backdrop="sea"] { --bg-art: url(../themes/sea_night.jpg); }
+:root[data-backdrop="sea"][data-theme="light"] { --bg-art: url(../themes/sea_day.jpg); }
+:root[data-backdrop="forest"] { --bg-art: url(../themes/forest_night.jpg); }
+:root[data-backdrop="forest"][data-theme="light"] { --bg-art: url(../themes/forest_day.jpg); }
 
 /* ---- a picture of the student's own ---- */
 :root[data-backdrop="own"] { --bg-art: var(--bg-own, none); --bg-art-at: center center; }
@@ -63,6 +67,10 @@
 :root[data-theme="light"] #backdrop-grid [data-backdrop="hills"] .backdrop-view { background-image: url(../themes/hills_day_s.jpg); }
 #backdrop-grid [data-backdrop="lanterns"] .backdrop-view { background-image: url(../themes/lanterns_night_s.jpg); }
 :root[data-theme="light"] #backdrop-grid [data-backdrop="lanterns"] .backdrop-view { background-image: url(../themes/lanterns_day_s.jpg); }
+#backdrop-grid [data-backdrop="sea"] .backdrop-view { background-image: url(../themes/sea_night_s.jpg); }
+:root[data-theme="light"] #backdrop-grid [data-backdrop="sea"] .backdrop-view { background-image: url(../themes/sea_day_s.jpg); }
+#backdrop-grid [data-backdrop="forest"] .backdrop-view { background-image: url(../themes/forest_night_s.jpg); }
+:root[data-theme="light"] #backdrop-grid [data-backdrop="forest"] .backdrop-view { background-image: url(../themes/forest_day_s.jpg); }
 /* the "add pictures" tile: a plus on a dashed frame */
 #backdrop-add .backdrop-view { background: none; border-style: dashed; border-color: currentColor; font-size: 24px; line-height: 1; opacity: 0.75; }
 #own-row { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }

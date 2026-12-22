@@ -33,6 +33,8 @@ const EXTRA = {
   backdrop_cats: { en: 'Cats', vi: 'Mèo' },
   backdrop_hills: { en: 'Hills', vi: 'Đồi cỏ' },
   backdrop_lanterns: { en: 'Lanterns', vi: 'Đèn lồng' },
+  backdrop_sea: { en: 'Seaside', vi: 'Bờ biển' },
+  backdrop_forest: { en: 'Forest', vi: 'Rừng cây' },
   backdrop_pic: { en: 'Picture {n}', vi: 'Ảnh {n}' },
   backdrop_add: { en: 'Add pictures', vi: 'Thêm ảnh' },
   calm_label: { en: 'Picture strength', vi: 'Độ rõ của ảnh' },
