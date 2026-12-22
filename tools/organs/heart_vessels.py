@@ -1,4 +1,5 @@
-"""The heart's own vessels: the coronary arteries and the cardiac veins, as tubes on the fitted heart.
+"""The heart's own vessels: the coronary arteries and the cardiac veins, as tubes on the fitted heart, and the room the heart
+makes for them.
 
 Parts, after the Võ Trường Toản lecture, 7.2.1.5 (book pages 163 to 166): the right and the left coronary artery, each
 with its branches; the great cardiac vein, the coronary sinus, the anterior, the middle and the small cardiac vein, the
@@ -7,9 +8,9 @@ wall: they are only openings on its inner side.)
 
 Courses: Z-Anatomy's curves, moved with the heart they lie on (room.py). What had to be decided, piece by piece:
 - The coronary sinus is the vein's last SINUS before the right atrium (both books: it is the widened end of the great
-  cardiac vein, about 2.5 cm long); Z-Anatomy draws 74 mm of the vein under that name. The rest belongs to the great
-  cardiac vein, and so does the left marginal vein, which joins it (Y Hà Nội 20: the two make up the great cardiac vein;
-  Z-Anatomy calls it another inferior vein of the left ventricle).
+  cardiac vein, about 2.5 cm long on the outside); Z-Anatomy draws 74 mm of the vein under that name. The rest belongs to
+  the great cardiac vein, and so does the left marginal vein, which joins it (Y Hà Nội 20: the two make up the great
+  cardiac vein; Z-Anatomy calls it another inferior vein of the left ventricle).
 - An object Z-Anatomy leaves unnamed ('????????') holds the small cardiac vein (from the right border, with the right
   marginal artery, back and down in the coronary sulcus to the coronary sinus) and the veins in front of the right
   ventricle, tied together by a vein in the front of the sulcus. The books let the front ones open into the right
@@ -19,13 +20,25 @@ Courses: Z-Anatomy's curves, moved with the heart they lie on (room.py). What ha
 - Built here, because no source has them: a branch to the right atrium (the sinuatrial nodal branch, from the first
   stretch of the right coronary artery up behind the auricle to the node at the root of the superior vena cava) and the
   oblique vein of the left atrium (down the back of the atrium, past the left pulmonary veins, to the coronary sinus).
+- Widths: Z-Anatomy's for the arteries (the right one 4.0 mm at its start and 3.1 further on, the left trunk 4.0, the
+  anterior interventricular branch 3.6 to 1.9, the circumflex 3.6 to 2.3: they agree with what is measured, PMC8322926
+  and PMC5560873) and the measured ones along the great cardiac vein and the sinus (VEIN_WIDTH).
 
-Placing: the middle of every tube lies at least UP of its radius over the heart's wall (so more than half of it shows)
-but for the septal branches, which run inside the septum. A branch starts on its stem. The veins keep clear of the
-arteries and of each other: beside them where they run together, over them where they cross. All stay in the pericardium.
+Placing (settle): all lines are laid on the heart together, each drawn back to its own course as far as it can.
+- A tube lies in the wall with at most SUNK of its radius (SUNK_MOST at the most), but for the septal branches, which run
+  inside the septum. A branch starts in its stem, on the side it leaves by. No bend is sharper than about 30 degrees in 2 mm.
+- The veins keep clear of the arteries and of each other: beside them where they run together, over them where they cross.
+- Under the left auricle there is no room for them between it and the ventricles: they are pushed out of the filled left
+  atrium as far as the ventricles let them (so the left coronary artery passes round the auricle and not through it), and
+  the auricle's underside gets a groove (Room.groove, cut by tidy.py).
+- Where a vessel would come nearer than SAC_GAP to the pericardium, the heart's wall gives way with the vessels on it
+  (Room.warp: every piece of the heart moves with it, the valves too).
+- The coronary sinus and the two veins that join it inside the wall of the right atrium end in the middle of that wall.
 
-Run: /tmp/bvenv/bin/python -I tools/organs/heart_vessels.py [WORK]     (after build_raw.py)
-Out: /tmp/heart_vessels_build/raw.npz (<part>__v, __f), lines.json (part -> {piece: [[x, y, z, r], ...]}), raw_report.json"""
+Run: /tmp/bvenv/bin/python -I tools/organs/heart_vessels.py [WORK]     (after pericardium.py, before build_raw.py)
+Out: WORK/heart_room.npz (what the heart gives way: Room), and for the vessel layer (tools/vessels, the same form)
+/tmp/heart_vessels_build/raw.npz (<part>__v, <part>__f: closed tubes that overlap), raw_report.json (per part: its pieces, in
+vertex order), lines.json (part -> piece -> [polyline [x, y, z, radius]])"""
 import sys, os, json
 import numpy as np
 from scipy import ndimage, sparse
@@ -36,7 +49,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sdf  # noqa: E402
-from meshops import decimate  # noqa: E402
+from meshops import cut, decimate, tube_mesh  # noqa: E402
 from room import Fit, Shift, away, tube_samples  # noqa: E402
 from sources import WORK as WORK_DEFAULT, load_bp  # noqa: E402
 
@@ -45,7 +58,6 @@ MM = 0.001
 CHAMBERS = ('right_atrium', 'left_atrium', 'right_ventricle', 'left_ventricle')
 SINUS = 0.035             # the coronary sinus: this much of the vein from its opening in the right atrium on
 STEP = 0.0005             # points along a line
-SIDES = 16
 MIN_W = 0.0007            # the thinnest twig drawn (its width)
 GAP = 0.00015             # two vessels keep this far apart
 SUNK, SUNK_MOST = 0.65, 0.0010    # a tube lies in the heart's wall with this share of its radius, but no deeper than that
@@ -60,7 +72,7 @@ AURICLE = np.array([0.026, 1.302, 0.002])                                     # 
 # what is built here (mm): the branch to the sinuatrial node and the oblique vein, over the atria's outer faces; where the small
 # cardiac vein joins the sinus (from the opening), and its way there from the sulcus
 NODAL = [(4, 1332, 44), (-4, 1336, 32), (-17, 1337, 31), (-28, 1333, 24)]
-OBLIQUE = [(19, 1267, -4), (30, 1277, -18), (40, 1288, -16), (41, 1303, -6)]
+OBLIQUE = [(19, 1267, -4), (29, 1280, -20), (38, 1286, -20), (43, 1290, -14), (41, 1303, -6)]
 SMALL_JOINS, SMALL_LEAD = 0.0055, [(1.0, 1267, 14.0), (1.3, 1262, 15.5), (2.2, 1257.5, 19.5)]
 
 
@@ -123,6 +135,26 @@ class Field:
         return ndimage.map_coordinates(self.d, c, order=1, mode='nearest').astype(np.float64), n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
 
 
+class Body(Field):
+    """the same for a hollow chamber taken as filled: below 0 in its wall and in its cavity, so the way out never leads into the cavity.
+    A place is in the cavity where the chamber's wall is met in most directions from it (MOST)"""
+    MOST, ACROSS = 0.72, 0.0016
+
+    def __init__(self, v, f, wall):
+        import trimesh
+        self.grid = wall.grid; h = self.grid.h; k = int(round(self.ACROSS / h)); inside = wall.d < 0
+        rough = np.zeros(self.grid.n, dtype=bool); rough[::k, ::k, ::k] = True
+        rough &= ~inside & self.grid.box(v.min(0), v.max(0)); flat = np.flatnonzero(rough.ravel()); P = self.grid.points(flat)
+        n = 64; z = 1 - (2 * np.arange(n) + 1) / n; a = np.pi * (1 + 5 ** 0.5) * np.arange(n)
+        W = np.stack([np.sqrt(1 - z ** 2) * np.cos(a), np.sqrt(1 - z ** 2) * np.sin(a), z], 1)
+        met = trimesh.Trimesh(v, f, process=False).ray.intersects_any(np.repeat(P, n, 0), np.tile(W, (len(P), 1))).reshape(-1, n).mean(1)
+        cavity = np.zeros(self.grid.n, dtype=bool); cavity.reshape(-1)[flat[met > self.MOST]] = True
+        cavity = ndimage.maximum_filter(cavity, size=k + 1) & ~inside
+        full = ndimage.binary_closing(inside | cavity, iterations=1) | inside
+        d = np.where(full, -np.maximum(ndimage.distance_transform_edt(full) - 0.5, 0) * h, np.where(inside, 0, wall.d))
+        self.d = ndimage.gaussian_filter(np.clip(d, -self.FAR * 2, self.FAR), 0.8).astype(np.float32); self.g = np.stack(np.gradient(self.d, h))
+
+
 class Heart:
     """the four chambers' walls (heart_fit.npz: the fitted heart, before it makes room for its vessels) and the pericardium"""
 
@@ -131,11 +163,12 @@ class Heart:
         self.shape = {k: decimate(d[k + '__v'].astype(np.float64), d[k + '__f'].astype(np.int64), 40000) for k in CHAMBERS}
         allv = np.concatenate([v for v, _ in self.shape.values()]); lo, hi = allv.min(0) - 0.012, allv.max(0) + 0.012
         self.wall = {k: Field(*self.shape[k], lo, hi) for k in CHAMBERS}
+        self.auricle = Body(*self.shape['left_atrium'], self.wall['left_atrium'])
         d = np.load(os.path.join(work, 'pericardium.npz'))
         self.sac = sdf.signed_closest(d['pericardium__v'].astype(np.float64), d['pericardium__f'].astype(np.int64))
 
     def under(self, P):
-        """0 for what lies under the left auricle, which gives way to the vessels there (dent), 1 elsewhere, evenly in between"""
+        """0 for what lies under the left auricle, which gives way to the vessels there (groove), 1 elsewhere, evenly in between"""
         return 1 - np.clip(((P - AURICLE) / 0.004).min(1), 0, 1)
 
     def at(self, line):
@@ -176,10 +209,27 @@ class Line:
         K = self.wide[width]; size = (K * need[None]).max(1); d = K @ (way * need[:, None])
         self.u += size[:, None] * d / np.maximum(np.linalg.norm(d, axis=1), 1e-12)[:, None]
 
+    def root(self, lines):
+        """where a branch begins: in the vessel it leaves, but not on that one's middle line: towards the side it leaves by, as
+        far as its first ring stays inside"""
+        o = lines[self.tie[0]]; s = self.tie[1]; at, r = o.point(s), float(np.interp(s, o.s, o.r))
+        t = o.point(s + 0.001) - o.point(s - 0.001); t /= max(np.linalg.norm(t), 1e-12)
+        w = self.point(min(1.5 * r + 0.003, self.s[-1])) - at; w -= (w @ t) * t
+        return at + w / max(np.linalg.norm(w), 1e-12) * min(0.6 * r, 0.8 * np.sqrt(max(r ** 2 - self.r[0] ** 2, 0)))
+
+    def round_off(self, most=26, over=18):
+        """opens a bend that turns more than `most` degrees over 2 mm (`over`: how much more it takes to open it at the full rate)"""
+        p = self.p; t = np.gradient(p, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-12)[:, None]; b = np.zeros(len(p))
+        b[2:-2] = np.degrees(np.arccos(np.clip((t[4:] * t[:-4]).sum(1), -1, 1))) if len(p) > 4 else 0
+        w = np.clip((b - most) / over, 0, 1)
+        if w.max() > 0:
+            w = gaussian_filter1d(ndimage.maximum_filter1d(w, 9), 3, mode='nearest') * np.clip(np.minimum(self.s, self.s[-1] - self.s) / 0.002, 0, 1)
+            self.u += (0.5 * w)[:, None] * (gaussian_filter1d(p, 0.0015 / STEP, axis=0, mode='nearest') - p)
+
     def fix(self, lines):
         """puts the line's beginning back where it belongs, the shift fading out along it"""
         if self.tie:
-            shift = lines[self.tie[0]].point(self.tie[1]) - self.p[0]
+            shift = self.root(lines) - self.p[0]
         elif self.held:
             shift = self.a[0, :3] - self.p[0]
         else:
@@ -217,6 +267,7 @@ def settle(lines, heart, log, rounds=140):
             l.fix(lines)
             if l.inside:
                 continue
+            l.round_off()
             p = l.p; up = heart.at(l)[1]; t = np.gradient(p, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-12)[:, None]
             need, way = np.zeros(len(p)), np.zeros((len(p), 3))
             for q in before[k]:
@@ -231,6 +282,9 @@ def settle(lines, heart, log, rounds=140):
                 worst['others'] = (need.max(), k)
             l.move(0.7 * need, way, 'other')
             ramp = np.clip((l.s - l.join) / 0.004, 0, 1) if l.tie or l.held else 1
+            give = 1 - heart.under(l.p)                                             # (under the left auricle: out of it as far as the ventricles let it)
+            if give.max() > 0:
+                d, n = heart.auricle(l.p); l.move(np.maximum(l.r + GAP - d, 0) * give * ramp * 0.35 * np.clip((0.9 * rounds - i) / 10, 0, 1), n, 'wall')
             need = np.maximum(l.r - l.sunk - heart.at(l)[0], 0) * ramp
             if need.max() > worst['wall'][0]:
                 worst['wall'] = (need.max(), k)
@@ -405,47 +459,35 @@ def into_atrium(heart, a, artery):
 
 # ------------------------------------------------------------------ the heart makes room
 class Room:
-    """what the heart's pieces give way to its vessels (WORK/heart_room.npz): warp(points, piece)"""
+    """what the heart gives way to its vessels (WORK/heart_room.npz)"""
 
     def __init__(self, path):
-        d = np.load(path); self.d = d
-        self.press = Shift(d['press_lo'], float(d['press_cell']), d['press'])
+        d = np.load(path)
+        self.press = Shift(d['press_lo'], float(d['press_cell']), d['press']); self.line = d['groove']; self.tree = cKDTree(self.line[:, :3])
 
-    def warp(self, p, piece):
-        p = np.asarray(p, dtype=np.float64)
-        if piece == 'left_atrium':
-            p = p + dent(p, *(self.d['dent_' + k] for k in ('at', 'into', 'deep', 'wide')))
-        return p + self.press.at(p)
+    def warp(self, p):
+        """the points of any piece of the heart, moved in where a vessel would come too near the pericardium"""
+        return np.asarray(p, dtype=np.float64) + self.press.at(np.asarray(p, dtype=np.float64))
+
+    def groove(self, p):
+        """how far inside the groove for the vessels under the left auricle a point lies (below 0 outside it; after warp)"""
+        d, i = self.tree.query(p, distance_upper_bound=0.004); far = ~np.isfinite(d)
+        return np.where(far, -0.002, self.line[np.where(far, 0, i), 3] - np.where(far, 0, d))
 
 
-def dents(lines, heart):
-    """under the left auricle: for every point of a line there, how far the auricle's wall has to give way (deep), which way
-    (into: straight into it), and over what width"""
-    at, into, deep, wide = [], [], [], []
+def grooves(lines, heart, shift):
+    """the groove: points (x, y, z, how far round them the wall is taken away) along the vessels under the left auricle, and further
+    out of the atrium from there, so no skin of its wall is left under them"""
+    out = []
     for l in lines.values():
-        if l.inside:
+        g = 1 - heart.under(l.p)
+        if l.inside or g.max() <= 0:
             continue
-        d, n = heart.wall['left_atrium'](l.p); e = np.maximum(l.r + GAP - d, 0) * (1 - heart.under(l.p))         # (under: 0 there)
-        n = gaussian_filter1d(n, 0.003 / STEP, axis=0, mode='nearest'); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
-        m = e > 0.00005
-        at.append(np.c_[l.p, d][m]); into.append(-n[m]); deep.append(e[m]); wide.append(l.r[m])
-    return [np.concatenate(x) for x in (at, into, deep, wide)]
-
-
-def dent(p, at, into, deep, wide):
-    """how far the points of the left atrium move: as deep as the deepest vessel beside them needs, less further into the wall
-    (it is pressed together, not pushed out on its other side) and further to the side"""
-    out = np.zeros_like(p)
-    if not len(at):
-        return out
-    near = np.flatnonzero(cKDTree(at[:, :3]).query(p, distance_upper_bound=0.022)[0] < 0.022)
-    for part in np.array_split(near, max(len(near) // 20000, 1)):
-        w = p[part][:, None] - at[None, :, :3]; t = (w * into).sum(2); side = np.sqrt(np.maximum((w ** 2).sum(2) - t ** 2, 0))
-        bell = np.clip(1 - (side / (2.4 * wide)) ** 2, 0, None) ** 2
-        fade = np.clip(1 - np.clip(t - at[:, 3], 0, None) / np.maximum(2.6 * deep, 0.010), 0, None) ** 2
-        k = deep * bell * fade; way = (k[:, :, None] * into).sum(1)
-        out[part] = k.max(1)[:, None] * way / np.maximum(np.linalg.norm(way, axis=1), 1e-12)[:, None]
-    return out
+        n = gaussian_filter1d(heart.auricle(l.p)[1], 0.003 / STEP, axis=0, mode='nearest'); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+        a = np.c_[l.p + shift.at(l.p), l.r + GAP - 0.004 * (1 - g), n]; t = np.arange(0, l.s[-1], 0.0001)
+        a = np.stack([np.interp(t, l.s, a[:, k]) for k in range(7)], 1); a = a[a[:, 3] > 0]
+        out += [np.c_[a[:, :3] + k * 0.0008 * a[:, 4:], a[:, 3]] for k in range(4)]
+    return np.concatenate(out)
 
 
 def press(lines, heart, log):
@@ -488,6 +530,50 @@ def look(lines, heart, log):
     log('lines with something to mend:', bad)
 
 
+# ------------------------------------------------------------------ the tubes
+def rings(a):
+    """the line's points a tube takes a ring at: about its radius apart, the last one always"""
+    keep, s = [0], arc(a)
+    for i in range(1, len(a)):
+        if s[i] - s[keep[-1]] >= np.clip(2.2 * a[i, 3], 0.0012, 0.004):
+            keep.append(i)
+    if keep[-1] != len(a) - 1:
+        keep[-1 if len(keep) > 1 and s[-1] - s[keep[-1]] < 0.0008 else len(keep):] = [len(a) - 1]
+    return a[keep]
+
+
+def in_the_wall(lines, heart, stem):
+    """the middle of the right atrium's wall where the coronary sinus passes it: (the length along the sinus, the place, the way out of
+    the atrium)"""
+    l = lines[stem]; d = heart.wall['right_atrium'](l.p)[0]; through = np.flatnonzero((d < 0) & (l.s < 0.030)); a, b = through[0], through[-1]
+    n = heart.wall['right_atrium'](l.p[b:b + 5])[1].mean(0)
+    return 0.5 * (l.s[a] + l.s[b]), 0.5 * (l.p[a] + l.p[b]), n / np.linalg.norm(n)
+
+
+def build(lines, cuts, heart, shift, stem, log):
+    """-> (raw, report, lines) as the vessel layer's steps read them"""
+    raw, report, out = {}, {}, {}; at, place, way = in_the_wall(lines, heart, stem)
+    log('the sinus passes the wall of the right atrium', round(at * 1000, 1), 'mm from its opening, at', (place * 1000).round(1).tolist(), 'way out', way.round(2).tolist())
+    rows = []
+    for k, l in lines.items():
+        a = np.c_[l.p + shift.at(l.p), l.r]; start = 0.0
+        if l.tie and l.tie[0] == stem and l.tie[1] < 0.015:                                        # (it joins the sinus inside the wall)
+            behind = np.flatnonzero(((l.p - place) @ way < 0) & (l.s < 0.015))
+            start = float(l.s[behind.max()]) if len(behind) else 0.0
+            log(*k, 'begins in the wall', round(start * 1000, 1), 'mm from the middle of the sinus')
+        rows += [(part, piece, part_of(a, max(x, start), y)) for part, piece, x, y in cuts.get(k, [(*k, 0, None)])]
+    for part in dict.fromkeys(r[0] for r in rows):
+        vs, fs, info, off = [], [], [], 0; out[part] = {}
+        for _, piece, a in (r for r in rows if r[0] == part):
+            w = a[:, 3].max(); v, f = tube_mesh(rings(a) * [1, 1, 1, 2], 8 if w < 0.001 else 12 if w < 0.003 else 16)
+            if part == 'vein.coronary_sinus':
+                v, f = cut(v, f, place + shift.at(place[None])[0], -way)
+            vs.append(v); fs.append(f + off); off += len(v)
+            info.append({'object': piece, 'vertices': len(v), 'triangles': len(f), 'lines': 1}); out[part][piece] = [np.round(a, 6).tolist()]
+        raw[part + '__v'], raw[part + '__f'], report[part] = np.concatenate(vs), np.concatenate(fs).astype(np.int32), info
+    return raw, report, out
+
+
 if __name__ == '__main__':
     WORK = sys.argv[1] if len(sys.argv) > 1 else WORK_DEFAULT
     os.makedirs(OUT, exist_ok=True)
@@ -496,14 +582,9 @@ if __name__ == '__main__':
     settle(lines, heart, print)
     look(lines, heart, print)
     shift = press(lines, heart, print)
-    at, into, deep, wide = dents(lines, heart)
-    print('under the left auricle:', len(at), 'points, at most', round(float(deep.max()) * 1000, 2), 'mm deep')
     np.savez(os.path.join(WORK, 'heart_room.npz'), press_lo=shift.lo, press_cell=shift.cell, press=shift.field.astype(np.float32),
-             dent_at=at, dent_into=into, dent_deep=deep, dent_wide=wide)
-    out = {}
-    for k, l in lines.items():
-        a = np.c_[l.p + shift.at(l.p), l.r]
-        for part, piece, start, end in cuts.get(k, [(*k, 0, None)]):
-            out.setdefault(part, {})[piece] = part_of(a, start, end).tolist()
-    json.dump(out, open(os.path.join(OUT, 'lines.json'), 'w'))
-    np.savez('/tmp/chk/hv/draft.npz', **{f'{p}|{k}': np.array(l) * [1, 1, 1, 2] for p, a in out.items() for k, l in a.items()})
+             groove=grooves(lines, heart, shift).astype(np.float32))
+    raw, report, out = build(lines, cuts, heart, shift, ('vein.great_cardiac', 'trunk'), print)
+    np.savez_compressed(os.path.join(OUT, 'raw.npz'), **raw)
+    json.dump(report, open(os.path.join(OUT, 'raw_report.json'), 'w'), indent=1); json.dump(out, open(os.path.join(OUT, 'lines.json'), 'w'))
+    print('parts', len(report), 'triangles', sum(len(raw[k + '__f']) for k in report), '->', OUT)

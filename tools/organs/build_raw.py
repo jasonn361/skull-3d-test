@@ -6,7 +6,8 @@ pericardium.py, lungs.py, thymus.py, pleura.py). Here:
   - the oesophagus (Z-Anatomy's, its lower stretch led through the opening of the app's diaphragm and past the
     aorta by gullet.py) is cut under the cricoid cartilage (its start) and at the superior thoracic aperture into
     its neck and chest part (borders.py), each cut closed;
-  - the four heart chambers lose the loose strands, pits and pinholes the source's open patches left (tidy.py);
+  - the heart's pieces make room for its own vessels (heart_vessels.py, Room), and the four chambers lose the loose
+    strands, pits and pinholes the source's open patches left (tidy.py);
   - the tricuspid and the mitral valve are put together from the leaflets the source has and the front one built here;
   - every piece is brought down to its triangle count in pieces.py (Blender's collapse decimate), except the lung
     lobes, which keep the shape lungs.py gave them; the pleural sacs are moved off the lungs again after that
@@ -25,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import borders  # noqa: E402
 from gullet import through_the_hiatus  # noqa: E402
+from heart_vessels import Room  # noqa: E402
 from meshops import cut, decimate, no_specks, split_long  # noqa: E402
 from pleura import cover  # noqa: E402
 from pieces import of_member, AS_BUILT, VALVE_SHARES  # noqa: E402
@@ -88,8 +90,10 @@ def piece(row):
         parts = [take(d, n) for n in name.split('+')]
     vs, fs, off, info = [], [], 0, []
     tidied = {}
+    if kind in ('heart', 'valve'):                    # (the heart gives way to its own vessels)
+        room = Room(os.path.join(WORK, 'heart_room.npz')); parts = [(room.warp(v), f) for v, f in parts]
     if kind == 'heart' and name in CHAMBERS:
-        v, f, tidied = tidy(*parts[0])
+        v, f, tidied = tidy(*parts[0], groove=room.groove if name == 'left_atrium' else None)
         parts = [(v, f)]
     share = VALVE_SHARES[name] if kind == 'valve' else [len(f) for _, f in parts]
     for (v, f), k in zip(parts, share):

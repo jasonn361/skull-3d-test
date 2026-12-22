@@ -21,6 +21,7 @@ import sdf  # noqa: E402
 THIN, PIT, EVEN, H = 0.0008, 0.0012, 0.0003, 0.0003
 LEAST, GROW = 0.0010, 0.0003
 BALL, SHARE, RIM = 0.0020, 0.65, 0.0016      # a wall fills at least SHARE of the disc of radius BALL round its points
+EDGE = 0.0006
 
 
 def grown(field, grid, level, sign):
@@ -53,8 +54,9 @@ def strands(field, core, thin, even, h):
     return slim & (ndimage.distance_transform_edt(~wall, sampling=h) > RIM) if wall.any() else slim
 
 
-def tidy(v, f, thin=THIN, pit=PIT, even=EVEN, h=H):
-    """-> (vertices, faces, {'taken_off_mm3', 'filled_mm3'})"""
+def tidy(v, f, thin=THIN, pit=PIT, even=EVEN, h=H, groove=None):
+    """-> (vertices, faces, {'taken_off_mm3', 'filled_mm3'}). groove: points -> how far inside a groove they lie that is cut into the
+    piece (heart_vessels.py, Room.groove), its rims rounded over EDGE"""
     r = int(np.ceil(max(thin, pit) / h)) + 2
     grid = sdf.Grid(v.min(0), v.max(0), h, pad=(r + 3) * h)
     field, _ = sdf.solid_field(grid, v, f, r=r)
@@ -67,7 +69,10 @@ def tidy(v, f, thin=THIN, pit=PIT, even=EVEN, h=H):
     air, near = grown(out, grid, -pit, -1)                                       # the air further than PIT from it
     new = np.where(near, np.minimum(out, pit + even - air), out).astype(np.float32)
     filled = ((out > 0) & (new < 0)).sum()
-    w, g = sdf.mesh(new, grid)
+    if groove is not None:
+        b = grid.eval(groove, where=new < 0.0010, fill=-1.0)
+        new = np.maximum(new, b) + np.float32(0.25 * EDGE) * np.clip(1 - np.abs(new - b) / EDGE, 0, None) ** 2
+    w, g = sdf.mesh(new.astype(np.float32), grid)
     w, g, _ = sdf.keep_big(w, g, min_share=0.002)
     return w, g, {'taken_off_mm3': round(float(off) * h ** 3 * 1e9, 1), 'filled_mm3': round(float(filled) * h ** 3 * 1e9, 1)}
 
