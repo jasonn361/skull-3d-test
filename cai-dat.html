@@ -74,7 +74,7 @@ html.en-only [lang="vi"] { display: none; }
   try {
     var s = {}, q = new URLSearchParams(location.search);
     try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
-    var th = q.get('bg') || s.themeMode; // her choice on the model page (light, dark); else as the device
+    var th = q.get('bg') || s.themeMode; // the choice made on the model page (light, dark); else as the device
     if (th === 'light' || th === 'dark') root.setAttribute('data-theme', th);
     var lang = (q.get('lang') || s.lang) === 'en' ? 'en' : 'vi';
     document.addEventListener('DOMContentLoaded', function () {

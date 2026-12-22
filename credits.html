@@ -76,7 +76,7 @@ html:not(.en-only) section[lang="en"], html:not(.en-only) .back-en { display: no
   try {
     var s = {}, q = new URLSearchParams(location.search);
     try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
-    var th = q.get('bg') || s.themeMode; // her choice on the model page (light, dark); else as the device
+    var th = q.get('bg') || s.themeMode; // the choice made on the model page (light, dark); else as the device
     if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
     // the English page (the language the model page saved, or ?lang=en): English only
     if ((q.get('lang') || s.lang) === 'en') { document.documentElement.lang = 'en'; document.documentElement.className += ' en-only'; document.title = 'Credits and licences'; }

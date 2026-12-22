@@ -51,8 +51,10 @@ const MIX = () => ( typeof window !== 'undefined' && window.SkullMix ) || null;
 export class RegionPicker {
   // panel: the picker's element (#section-list); registry: the boot's block; current: the region id;
   // layerName(id): a layer's name or ''; onPick(id): a choice to open (a region id or a mix id); onClose()
-  constructor( { panel, registry, current, layerName, onPick, onClose, layersOff } ) {
+  // extra: what a picker drawn another way needs (the Study page's cards, js/home.js), set before the first build
+  constructor( { panel, registry, current, layerName, onPick, onClose, layersOff, extra } ) {
     this.panel = panel;
+    this.extra = extra || {};
     this.layersOff = layersOff;
     this.registry = registry || { regions: [] };
     this.current = current;
@@ -73,6 +75,10 @@ export class RegionPicker {
     this.layersOn = new Set( [ ...has ].filter( ( l ) => ! off.includes( l ) ) );
     if ( ! this.layersOn.size ) this.layersOn.add( 'bone' );
   }
+
+  // the class of a region's row, and the hint's own words (the Study page draws cards and has no figure)
+  get rowClass() { return 'picker-row'; }
+  hintText() { return t( 'picker_hint' ); }
 
   // the picker's rows: the regions that are not made of other regions (nor a choice made in the page)
   get regions() { return ( this.registry.regions || [] ).filter( ( r ) => r && typeof r.id === 'string' && r.label && ! ( r.members && r.members.length ) && ! r.mix && r.status !== 'member' && ! r.cut_of ); }  // (a cut view opens from its part's card, not from here)
@@ -105,7 +111,7 @@ export class RegionPicker {
     const body = el( 'div', 'picker-body' );
     const fig = el( 'div', 'picker-fig' );
     fig.append( this.figure() );
-    this.hint = el( 'p', 'picker-hint', t( 'picker_hint' ) );
+    this.hint = el( 'p', 'picker-hint', this.hintText() );
     this.hint.setAttribute( 'aria-live', 'polite' );
     fig.append( this.hint );
     // the model is a male body (the owner's ask, 2026-12-15): said once, under the hint
@@ -213,7 +219,7 @@ export class RegionPicker {
   // rows, shapes, layer chips and the Show button as the ticks are
   sync() {
     const p = this.panel;
-    for ( const b of p.querySelectorAll( '.picker-row[data-region]' ) ) {
+    for ( const b of p.querySelectorAll( '.' + this.rowClass + '[data-region]' ) ) {
       const on = this.ticked.has( b.dataset.region );
       b.classList.toggle( 'cur', on );
       if ( b.getAttribute( 'role' ) === 'checkbox' ) b.setAttribute( 'aria-checked', String( on ) );
@@ -266,8 +272,8 @@ export class RegionPicker {
     this.said = region || true;
     this.hint.textContent = text;
     this.hint.classList.add( 'said' );
-    this.panel.querySelectorAll( '.picker-row.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
-    if ( region ) this.panel.querySelector( `.picker-row[data-region="${ region }"]` )?.classList.add( 'said' );
+    this.panel.querySelectorAll( '.' + this.rowClass + '.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
+    if ( region ) this.panel.querySelector( `.${ this.rowClass }[data-region="${ region }"]` )?.classList.add( 'said' );
     clearTimeout( this.saidTimer );
     this.saidTimer = setTimeout( () => this.unsay(), 2200 );
   }
@@ -276,9 +282,9 @@ export class RegionPicker {
     clearTimeout( this.saidTimer );
     this.said = null;
     if ( ! this.hint ) return;
-    this.hint.textContent = t( 'picker_hint' );
+    this.hint.textContent = this.hintText();
     this.hint.classList.remove( 'said' );
-    this.panel.querySelectorAll( '.picker-row.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
+    this.panel.querySelectorAll( '.' + this.rowClass + '.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
   }
 
   // the words again (the language changed, the layer names arrived); the ticks stay

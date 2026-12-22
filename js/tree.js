@@ -468,6 +468,26 @@ export class PartsTree {
     return hit ? { vi: hit.vi, en: hit.en } : { vi: layer, en: layer };
   }
 
+  // A part's row name in one language: its short name where the row has one.
+  // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
+  // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)
+  labelIn( id, l = getLang() ) {
+    const r = this.rows.get( id );
+    if ( ! r ) return '';
+    const p = r.part, e = r.short || p;
+    let label = ( e && ( e[ l ] || e.en ) ) || '';
+    if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( label ) )
+      label += l === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' );
+    return label;
+  }
+  // The names of the groups above a part, the outermost first, in both languages (a layer's heading is not
+  // part of the way): the Study page keeps them with the part last studied
+  wayOf( id ) {
+    const way = [];
+    for ( let g = this.rows.get( id )?.parent; g; g = g.parent ) if ( g.node.kind !== 'layer' && g.names && ( g.names.vi || g.names.en ) ) way.unshift( { vi: g.names.vi || g.names.en, en: g.names.en || '' } );
+    return way;
+  }
+
   // Names, counts, eyes, the selected and hidden rows, the intro lines (current language and state).
   refresh() {
     const v = this.o.viewer();
@@ -489,11 +509,7 @@ export class PartsTree {
         const said = t( state === 'known' ? 'dash_lg_known' : state === 'learning' ? 'dash_lg_learning' : 'dash_lg_fresh' );
         if ( r.prog.title !== said ) { r.prog.title = said; r.prog.setAttribute( 'aria-label', said ); r.prog.setAttribute( 'role', 'img' ); }
       }
-      let label = r.short ? nameOf( r.short ) : nameOf( p );
-      // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
-      // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)
-      if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( label ) )
-        label += lang === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' );
+      const label = this.labelIn( id, lang );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       if ( nm.textContent !== label ) nm.textContent = label;
       const subText = '';   // one language only: no second name

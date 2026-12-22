@@ -260,7 +260,7 @@ class ReviewFeature {
 
   // (redesign) How far each part of the model has got in the review, for the marks of the parts
   // list: 'known' (every item of the part is known well), 'learning' (some item was answered),
-  // 'new'. Only the parts the review holds; null before her answers are read.
+  // 'new'. Only the parts the review holds; null before the answers are read.
   partStates() {
     if ( ! this.engine || ! this.store || ! this.runner ) return null;
     const stats = makeStats( this.engine, this.store, this.runner.zone );
@@ -285,6 +285,57 @@ class ReviewFeature {
       if ( state ) out.set( p.id, state );
     }
     return out;
+  }
+  // (redesign) What the Study page shows (js/home.js): today's plan, the overview's numbers, and how far each
+  // region in view has got. A region's items are those of its parts' cards (a layer's region counts with the
+  // region it lies on, the registry's layer_of); null before the answers are read.
+  homeData() {
+    if ( ! this.engine || ! this.store || ! this.runner ) return null;
+    let plan = null;
+    try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
+    const zone = this.runner.zone, today = this.runner.today();
+    const stats = makeStats( this.engine, this.store, zone );
+    let ov = null;
+    try { ov = overview( stats, today, zone, this.store.all ? this.store.all() : [] ); } catch ( e ) { ov = null; }
+    const byCard = new Map();
+    for ( const [ id, it ] of this.engine.items ) {
+      const key = it.type === 'landmark' && it.part ? it.part : id;
+      if ( ! byCard.has( key ) ) byCard.set( key, [] );
+      byCard.get( key ).push( id );
+    }
+    const itemsOf = ( card ) => {
+      if ( byCard.has( card ) ) return byCard.get( card );
+      const focus = focusOf( this.engine, card );
+      return focus ? this.engine.partItems( focus ) : [];
+    };
+    const baseOf = ( id ) => { const r = ( REGISTRY.regions || [] ).find( ( x ) => x.id === id ); return r && Array.isArray( r.layer_of ) && r.layer_of.length ? r.layer_of : [ id ]; };
+    const manifest = this.app.manifest || {};
+    const members = ( manifest.members || [] ).filter( ( m ) => ! m.aux );
+    const lots = members.length ? members.map( ( m ) => ( { ids: baseOf( m.id ), parts: m.parts } ) )
+      : [ { ids: baseOf( this.section.id ), parts: ( manifest.parts || [] ).map( ( p ) => p.id ) } ];
+    const sets = new Map();
+    for ( const lot of lots ) for ( const id of lot.ids ) {
+      if ( ! sets.has( id ) ) sets.set( id, new Set() );
+      const set = sets.get( id );
+      for ( const part of lot.parts ) for ( const k of itemsOf( this.cardId( { part } ) ) ) set.add( k );
+    }
+    const regions = {};
+    for ( const [ id, set ] of sets ) { const sum = sumStats( [ ...set ], stats.statOf ); regions[ id ] = { known: sum.known, learning: sum.learning, items: sum.items }; }
+    const total = plan ? plan.list.length : 0;
+    return {
+      plan: plan ? { due: plan.remaining, fresh: plan.fresh.length, total, paused: !! plan.paused, done: total ? '' : doneLine( plan ) } : null,
+      ov, regions, quick: QUICK_N, canAsk: !! ( this.engine.q && this.engine.q.size ),
+    };
+  }
+  // the Study page's button: the panel open on today's review (a short practice once it is done)
+  startDaily() {
+    if ( ! this.runner ) return false;
+    if ( ! this.open ) this.openPanel();
+    let plan = null;
+    try { plan = this.runner.plan(); } catch ( e ) { plan = null; }
+    if ( plan && plan.list.length ) this.begin();
+    else if ( this.engine && this.engine.q && this.engine.q.size ) this.beginQuiz( 'quick' );
+    return true;
   }
   syncBackPill() {
     const p = this.backPill;
@@ -499,7 +550,7 @@ class ReviewFeature {
     this.dot.hidden = ! has();
     try { await this.store.flush(); } catch ( e ) { /* the store retries by itself */ }
     this.dot.hidden = ! has();
-    // (redesign) the marks of the parts list follow her answers
+    // (redesign) the marks of the parts list follow the answers
     try { this.host.progressChanged?.(); } catch ( e ) { /* the list as it is */ }
     // another tab's answers are read by the flush: the start page shows the plan as it is now
     // (only on the start page: the end page and the exam's result stay)

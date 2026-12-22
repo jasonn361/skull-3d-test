@@ -9,12 +9,13 @@ import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guar
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
-import { SECTIONS, REGISTRY, chooseSection, sectionFromRegion } from './sections.js';
+import { SECTIONS, REGISTRY, chooseSection, sectionFromRegion, homeOf } from './sections.js';
 import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './region_picker.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
 import { readJson, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
+import { Home, partPicture } from './home.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -72,7 +73,7 @@ const prefs = ( () => {
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
     sheathOpen: s.sheathOpen !== false, // the front of the rectus sheath cut away, so that the six-pack shows
-    // the look: `themeMode` is her choice (light, dark, auto), kept only once she made one; without it the
+    // the look: `themeMode` is the choice made (light, dark, auto), kept only once one was made; without it the
     // page follows the device. `theme` is the look last chosen by name (older copies of the app read it).
     theme: s.theme === 'light' ? 'light' : 'dark',
     themeMode: oneOf( s.themeMode, THEME_MODES ) || undefined,
@@ -107,7 +108,7 @@ const state = {
   // every visit opens on Core (the textbook landmarks); All lasts only for the visit it was chosen in
   depth: 'core',
   crude: studySettings.crude !== false,
-  // (redesign) wide, the parts list stands beside the rail unless she folded it away (kept on this device)
+  // (redesign) wide, the parts list stands beside the rail unless it was folded away (kept on this device)
   listFolded: studySettings.listFolded === true,
   level: firstModel( null, SELFTEST, savedDetail, [] ),
 };
@@ -122,7 +123,7 @@ const urlOverrides = {
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
 };
 for ( const [ k, v ] of Object.entries( urlOverrides ) ) if ( v !== null ) state[ k ] = v;
-// (bg= in the address is the look of this visit; else her choice; else as the device)
+// (bg= in the address is the look of this visit; else the choice made; else as the device)
 state.themeMode = urlOverrides.theme || prefs.themeMode || 'auto';
 state.theme = lookOf( state.themeMode );
 // automatic detail is on unless level= in the address pins a level, or the self-test runs (it
@@ -376,7 +377,7 @@ async function start() {
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
   const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList,
-    // (another module's opening or closing of the parts list is not her own choice: it is not remembered)
+    // (another module's opening or closing of the parts list is not the student's own choice: it is not remembered)
     setPartsOpen: ( open ) => setPartsOpen( open, { remember: false } ), setDrawerOpen: ( open ) => setPartsOpen( open, { remember: false } ),
     restoreParts: () => setPartsOpen( isWide() && ! state.listFolded, { remember: false } ), openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
@@ -465,7 +466,7 @@ async function start() {
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
     setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
     refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); },
-    // (redesign) her answers changed: the marks of the parts list are read again
+    // (redesign) the answers changed: the marks of the parts list are read again
     progressChanged: readProgress,
     revealCard: () => {
       if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
@@ -526,6 +527,9 @@ async function start() {
       } catch ( error ) { console.warn( 'study feature not ready:', error.message ); }
     } ) );
   }
+
+  // the Study page's numbers: once the review has read the answers, or when it will not come
+  Promise.resolve( app.featuresReady ).then( () => app.review?.ready ).then( () => readHomeData( true ), () => readHomeData( true ) );
 
   // the new-version banner: a check on focus and every ten minutes (the self-test only gets the hooks)
   import( './update_check.js' ).then( ( m ) => { app.update = m.startUpdateCheck( { current: VERSION, auto: ! SELFTEST } ); } ).catch( ( e ) => console.warn( 'update check not loaded:', e.message ) );
@@ -679,11 +683,14 @@ function wireDetail() {
     // was hidden: that is a rest, so the settle time starts again too)
     viewer.fpsMeter.drop();
     if ( ! document.hidden ) { quietUntil = performance.now() + 1000; settleLeft = SETTLE_MS; }
+    // (redesign) the app goes to the background on the model: the part in view is kept with its picture,
+    // for the Study page's "continue" card of the next visit
+    else if ( ! pageIs( 'home' ) && ! SELFTEST ) rememberPart( viewer.selected, true );
     syncGuard(); // hidden: the marker is cleared (a page that dies in the background is not the level's fault)
   } );
   // the page is left (reload, close, another address, the back-forward cache): the marker is
   // cleared, so only a page that dies keeps it; back from the cache: as on becoming visible
-  window.addEventListener( 'pagehide', () => { pageGone = true; syncGuard(); } );
+  window.addEventListener( 'pagehide', () => { pageGone = true; syncGuard(); keepPage(); } );
   window.addEventListener( 'pageshow', () => { pageGone = false; syncGuard(); } );
 }
 
@@ -698,7 +705,7 @@ function syncGuard() {
   const lv = viewer.level || null;
   const total = lv ? manifest.levels[ lv ]?.triangles : 0;
   const drawn = viewer.contextLost <= viewer.contextRestored;
-  guard.screen( lv, total && drawn ? viewer.shownTriangles()[ lv ] / total : 0, ! document.hidden && ! pageGone && ! notePageOpen );
+  guard.screen( lv, total && drawn ? viewer.shownTriangles()[ lv ] / total : 0, ! document.hidden && ! pageGone && ! notePageOpen && ! pageIs( 'home' ) );
 }
 // For tests: the state ({ ok, bad, risk, ... }), the proving time, the first model the page would
 // choose for given stored texts (the inline script's own choice is window.__skull.guard.pick),
@@ -850,7 +857,7 @@ function setAuto( on ) {
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
 function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf ); if ( persist ) save( 'outlines' ); syncControls(); }
 function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
-// Her choice of look: light, dark, or auto (as the device). Kept on this device.
+// The choice of look: light, dark, or auto (as the device). Kept on this device.
 function setThemeMode( mode ) {
   state.themeMode = oneOf( mode, THEME_MODES ) || 'auto';
   state.theme = lookOf( state.themeMode );
@@ -909,19 +916,27 @@ function wireCutViews() {
 function wireSectionControls() {
   const button = $( 'section-btn' ), list = $( 'section-list' ), row = $( 'region-row' );
   // the region picker (brief 06 B4): every region of the registry, the coming ones faint
-  // (redesign: its button heads the parts list; the rail's "Study" opens it too, until the Study page is built)
-  sectionMenu = new DisplayMenu( { button, menu: list, align: 'left', maxWidth: 640, also: [ $( 'rail-home' ) ],
+  // (redesign: its button heads the parts list; the rail's "Study" opens the Study page, which shows the same choice as cards)
+  sectionMenu = new DisplayMenu( { button, menu: list, align: 'left', maxWidth: 640,
     onChange: ( open ) => {
       row.setAttribute( 'aria-expanded', String( open ) );
       if ( open ) { menu.close(); loadLayers(); picker?.reset(); picker?.sync(); } else picker?.unsay();
     } } );
+  // a choice of regions and layers is opened (the popover's and the Study page's "Show")
+  const pickRegion = ( id, layers ) => {
+    // the same section: its layers are turned on or off where they are
+    if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); setPage( 'model' ); return; }
+    const entry = sectionById( id ); if ( entry ) switchSection( entry, null, { off: offFor( id, layers ) } );
+  };
   picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
-    onPick: ( id, layers ) => {
-      // the same section: its layers are turned on or off where they are
-      if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); return; }
-      const entry = sectionById( id ); if ( entry ) switchSection( entry, null, { off: offFor( id, layers ) } );
-    },
-    onClose: () => sectionMenu.close() } );
+    onPick: pickRegion, onClose: () => sectionMenu.close() } );
+  // the Study page: the same choice as cards, with today's review, the part last studied and the numbers
+  home = new Home( { box: $( 'home' ), registry: REGISTRY, current: section.id, hasReview: !! section.questionsUrl,
+    sectionName: () => t( section.labelKey ), layerName, layerColour, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
+    onPick: pickRegion,
+    onReview: () => { const review = window.skullApp?.review; if ( ! review?.runner ) return; setPage( 'model', false ); review.startDaily(); },
+    onPart: openLast } );
+  if ( pageIs( 'home' ) ) home.show( true );
   // the "Region" line of the Parts panel opens the same picker
   row.querySelector( '.region-row-v' ).textContent = t( section.labelKey );
   row.hidden = REGISTRY.regions.length < 2;
@@ -1011,7 +1026,7 @@ function loadLayers() {
       .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
       .then( ( d ) => { treeLayers = Array.isArray( d?.layers ) ? d.layers : []; } )
       .catch( ( e ) => { console.warn( 'layer names not loaded:', e && e.message ); treeLayers = []; } )
-      .then( () => { refreshTree(); picker?.refresh(); chips?.sync(); layerBar?.build(); } );
+      .then( () => { refreshTree(); picker?.refresh(); chips?.sync(); layerBar?.build(); home?.refresh(); } );
   }
   return layersLoad;
 }
@@ -1215,7 +1230,7 @@ function wireControls() {
     // a notice that is up is written again (the slow-model note keeps its mark: it goes when the model arrives)
     { const was = slowNote?.isConnected; ui.refreshNotice(); if ( was ) slowNote = $( 'notice' ).firstChild; }
     refreshTree();
-    picker?.refresh(); layerBar?.build();
+    picker?.refresh(); layerBar?.build(); home?.refresh();
     $( 'region-row' ).querySelector( '.region-row-v' ).textContent = t( section.labelKey );
     if ( others?.hits.length ) others.update( $( 'parts-search' ).value );
     syncDrawerLabel();
@@ -1336,26 +1351,97 @@ function wireControls() {
   } );
 }
 
-// ---- the side rail (redesign): Study (the regions, until the Study page is built: see
-// wireSectionControls), Model, then the features' own buttons (Notes: notes_ui.js; Review:
-// feat_review.js); at its foot Display and the language. "Model" is where she is, unless the notes
-// list or the review is open; a tap on it closes them and brings the model back. ----
+// ---- the side rail (redesign): Study (the Study page, js/home.js), Model, then the features' own
+// buttons (Notes: notes_ui.js; Review: feat_review.js); at its foot Display, the look and the language.
+// "Model" is the page in view, unless the Study page, the notes list or the review is open; a tap on it
+// closes them and brings the model back. ----
+let syncRail = () => {};
 function wireRail() {
-  const rail = $( 'rail' ), model = $( 'rail-model' );
+  const rail = $( 'rail' ), model = $( 'rail-model' ), study = $( 'rail-home' );
   model.addEventListener( 'click', () => {
     menu.close(); sectionMenu.close();
     const app = window.skullApp;
     try { app?.notes?.closeMyNotes?.( false ); } catch ( e ) { /* nothing open */ }
     try { if ( app?.review?.open ) app.review.close(); } catch ( e ) { /* nothing open */ }
+    setPage( 'model', false );
     $( 'view' ).focus( { preventScroll: true } );
   } );
-  const sync = () => {
-    const elsewhere = [ ...rail.querySelectorAll( '.rail-btn[aria-expanded="true"]' ) ].some( ( b ) => b.id !== 'btn-display' && b.id !== 'rail-home' );
+  study.addEventListener( 'click', () => setPage( 'home' ) );
+  // the notes list and the review lie on the stage: a tap on their buttons leaves the Study page first
+  rail.addEventListener( 'click', ( e ) => {
+    if ( pageIs( 'home' ) && e.target.closest?.( '#my-notes-quick, #btn-review' ) ) setPage( 'model', false );
+  }, true );
+  syncRail = () => {
+    const onHome = pageIs( 'home' );
+    const elsewhere = onHome || [ ...rail.querySelectorAll( '.rail-btn[aria-expanded="true"]' ) ].some( ( b ) => b.id !== 'btn-display' );
+    if ( onHome !== study.hasAttribute( 'aria-current' ) ) { if ( onHome ) study.setAttribute( 'aria-current', 'page' ); else study.removeAttribute( 'aria-current' ); }
     if ( elsewhere === ! model.hasAttribute( 'aria-current' ) ) return;
     if ( elsewhere ) model.removeAttribute( 'aria-current' ); else model.setAttribute( 'aria-current', 'page' );
   };
-  new MutationObserver( sync ).observe( rail, { subtree: true, attributes: true, attributeFilter: [ 'aria-expanded' ], childList: true } );
-  sync();
+  new MutationObserver( syncRail ).observe( rail, { subtree: true, attributes: true, attributeFilter: [ 'aria-expanded' ], childList: true } );
+  syncRail();
+}
+
+// ---- the Study page (js/home.js) and the model: which of the two shows (html[data-page], set before the
+// first paint by index.html), kept for this tab so that a reload stays on the same page ----
+let home = null;
+function pageIs( name ) { return document.documentElement.dataset.page === name; }
+// (kept with the address it was seen at: a reload of that address opens the same page, any other address
+// opens what it names; written again as the page is left, since the address can change under it)
+function keepPage() { try { sessionStorage.setItem( 'skull.page', JSON.stringify( { page: pageIs( 'home' ) ? 'home' : 'model', search: location.search } ) ); } catch ( e ) { /* private mode: not kept */ } }
+function setPage( name, focus = true ) {
+  const on = name === 'home';
+  if ( on === pageIs( 'home' ) ) return;
+  // (a note page covers the whole window: it is closed by its own button first)
+  if ( on && notePageOpen ) return;
+  if ( on ) {
+    menu?.close(); sectionMenu?.close();
+    const app = window.skullApp;
+    try { app?.notes?.closeMyNotes?.( false ); } catch ( e ) { /* nothing open */ }
+    try { if ( app?.review?.open ) app.review.close(); } catch ( e ) { /* nothing open */ }
+    rememberPart( viewer?.selected, true ); // the part being left, with its picture as the view shows it now
+    // an animation that plays would run on behind the page: it is paused where it is
+    try { window.__motion?.pause?.(); app?.joints?.pause?.(); } catch ( e ) { /* nothing playing */ }
+  }
+  document.documentElement.dataset.page = on ? 'home' : 'model';
+  keepPage();
+  syncRail();
+  home?.show( on );
+  if ( viewer ) {
+    if ( ! on ) { viewer.fpsMeter.drop(); viewer.requestRender(); }
+    syncGuard();
+  }
+  if ( focus ) ( on ? $( 'home' ) : $( 'view' ) ).focus( { preventScroll: true } );
+}
+// The part in view, for the Study page's "continue" card: where it is (the section, its region), its name
+// and the groups above it in both languages, its place among its group's parts; with a small picture of it
+// when asked (the Study page opens, the app goes to the background). Not while the review or a note page
+// has the model, and not before the parts list is read.
+function rememberPart( id, picture = false ) {
+  if ( ! home || ! id || ! tree || ! viewer || notePageOpen || window.skullApp?.review?.open ) return;
+  if ( ! tree.rows.has( id ) || sectionCard?.group ) return;
+  const order = stepOrder(), row = tree.rows.get( id );
+  const mates = row.parent ? row.parent.parts.filter( ( k ) => order.includes( k ) ) : order;
+  const member = homeOf( section, id, manifest ), reg = REGISTRY.regions.find( ( r ) => r.id === member );
+  const rec = { section: section.id, part: id, region: reg?.layer_of?.[ 0 ] || member,
+    name: { vi: tree.labelIn( id, 'vi' ), en: tree.labelIn( id, 'en' ) }, way: tree.wayOf( id ),
+    i: mates.indexOf( id ) + 1, n: mates.length };
+  let pic = null;
+  if ( picture ) { try { pic = partPicture( window.skullApp, id ); } catch ( e ) { pic = null; } }
+  home.remember( rec, pic );
+}
+// "Continue": the part last studied is opened again (in its own section, which is loaded first when another is in view)
+function openLast( last ) {
+  if ( last.section !== section.id ) {
+    const entry = sectionById( last.section );
+    if ( entry ) { switchSection( entry, last.part ); return; }
+  }
+  setPage( 'model', false );
+  if ( viewer?.parts.has( last.part ) ) {
+    if ( viewer.selected !== last.part ) { framingStarts(); pickFromList( last.part ); }
+    else if ( $( 'card' ).hidden ) onSelect( last.part );
+  }
+  $( 'view' ).focus( { preventScroll: true } );
 }
 
 // ---- the marks of the parts list (redesign): how far the review has got with each part
@@ -1368,11 +1454,19 @@ function readProgress() {
   const legend = $( 'tree-legend' );
   if ( legend && legend.hidden === !! partProgress ) legend.hidden = ! partProgress;
   refreshTree();
+  readHomeData();
+}
+// the Study page's numbers (feat_review.js homeData); done: the review has started, or there is none
+function readHomeData( done = false ) {
+  if ( ! home ) return;
+  let data = null;
+  try { data = window.skullApp?.review?.homeData?.() || null; } catch ( e ) { data = null; }
+  home.setData( data, done );
 }
 
 // The parts list opens or closes (its chip on the stage, its fold button, the search button, Escape,
 // the line under the card's buttons, panel=parts and drawer=1 in the address).
-// Wide, it stands beside the rail and is open unless she folded it away (remember: her own choice is
+// Wide, it stands beside the rail and is open unless it was folded away (remember: the student's own choice is
 // kept on this device); upright, it lies over the stage and starts closed. layout: false when the
 // caller measures the page itself.
 let booting = true; // until the page's first layout: the list then waits for the tree's file rather than build a stand-in
@@ -1771,6 +1865,7 @@ function onSelect( id, quiet ) {
   if ( ! quiet ) {
     rememberSelection( id );
     if ( id ) cardSelected();
+    rememberPart( id );
   }
   syncKeep();
   refreshTree();
@@ -2450,7 +2545,7 @@ function hideHint() {
 
 // ---- URL presets for screenshots ----
 function applyPanelPresets() {
-  // the parts list: beside the rail when wide (unless she folded it away), closed when upright;
+  // the parts list: beside the rail when wide (unless it was folded away), closed when upright;
   // panel=parts or drawer=1 in the address opens it, drawer=0 closes it (none of them is remembered)
   const asked = params.get( 'panel' ) === 'parts' || params.get( 'drawer' ) === '1' ? true : params.get( 'drawer' ) === '0' ? false : null;
   lastWide = isWide();

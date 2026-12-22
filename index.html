@@ -54,6 +54,7 @@
     "./js/install_hint.js": "./js/install_hint.js?v=9.26.0",
     "./js/update_check.js": "./js/update_check.js?v=9.26.0",
     "./js/guard.js": "./js/guard.js?v=9.26.0",
+    "./js/home.js": "./js/home.js?v=9.26.0",
     "./js/i18n.js": "./js/i18n.js?v=9.26.0",
     "./js/inner-lines.js": "./js/inner-lines.js?v=9.26.0",
     "./js/joined.js": "./js/joined.js?v=9.26.0",
@@ -110,6 +111,7 @@
 <link rel="modulepreload" href="js/sections.js?v=9.26.0">
 <link rel="modulepreload" href="js/joined.js?v=9.26.0">
 <link rel="modulepreload" href="js/region_picker.js?v=9.26.0">
+<link rel="modulepreload" href="js/home.js?v=9.26.0">
 <script src="js/mix.js?v=9.26.0"></script>
 <script>
 // Classic watchdog: runs on every browser. Shows the "no 3D" card when WebGL 2 is
@@ -146,11 +148,19 @@
     var label = document.querySelector('#section-btn .section-name');
     if (label && !W.__skull.titleReady) label.textContent = sectionName;
   });
-  // the look (data-theme: light or dark): bg= in the address, else the one she chose (Light, Dark), else
+  // the look (data-theme: light or dark): bg= in the address, else the one chosen (Light, Dark), else
   // the device's own setting ("Auto", where every device starts; main.js follows a change while the page is open)
   var theme = q.get('bg') || s.themeMode;
   if (theme !== 'light' && theme !== 'dark') theme = W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', theme);
+  // the page shown first (data-page: home or model): home=1 or home=0 in the address; else, at the address
+  // this tab was left at, the page that was in view (main.js keeps both, so a reload stays on it); else the
+  // Study page on a plain start (an address that names no content) and the model on any other (a link to a
+  // region, a part, a note, a test)
+  var page = q.get('home') === '1' ? 'home' : q.get('home') === '0' ? 'model' : null;
+  if (!page) { try { var kept = JSON.parse(sessionStorage.getItem('skull.page') || 'null'); if (kept && kept.search === location.search) page = kept.page; } catch (e) {} }
+  if (page !== 'home' && page !== 'model') { page = 'home'; q.forEach(function (v, k) { if (['src', 'lang', 'bg', 'backdrop'].indexOf(k) < 0) page = 'model'; }); }
+  document.documentElement.setAttribute('data-page', page);
   document.documentElement.lang = lang;
   // the page's own words are Vietnamese until i18n.js fills them: on the English page they stay out of sight till then
   if (lang === 'en') document.documentElement.classList.add('t-wait');
@@ -420,6 +430,45 @@
   <div id="rails"></div>
   <button type="button" id="btn-putback" hidden data-t-aria="together_all"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M3.5 3.5 7 7M7 3.5V7H3.5M20.5 3.5 17 7M17 3.5V7h3.5M3.5 20.5 7 17M7 20.5V17H3.5M20.5 20.5 17 17M17 20.5V17h3.5"/></g></svg><span class="putback-word" data-t="together">Ghép lại</span></button>
   <div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progress-fill"></div></div>
+
+  <!-- the Study page ("Học", js/home.js): today's review, the part last studied, the numbers, the regions and
+       layers to open. It lies over the stage beside the rail while html[data-page="home"]. -->
+  <section id="home" tabindex="-1" aria-labelledby="home-title">
+    <div id="home-scroll">
+      <header class="home-head">
+        <h1 id="home-title" data-t="home_title">Giải phẫu 3D</h1>
+        <p id="home-streak" class="home-streak" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 2.8-1 4.4-2.4 6C8.2 10.6 7 12.3 7 14.5a5 5 0 0 0 10 0c0-1.6-.6-3-1.5-4.2-.4 1-1.1 1.8-2 2.2.6-3.2-.2-6.7-1.5-9.5z"/></svg><span></span></p>
+      </header>
+      <div class="home-cols">
+        <div class="home-side">
+          <section id="home-today" class="home-card" aria-labelledby="home-today-h">
+            <p class="home-eyebrow"><span data-t="dash_today_word">Hôm nay</span><span id="home-where"></span></p>
+            <h2 id="home-today-h" class="home-h" data-t="dash_daily">Ôn tập hằng ngày</h2>
+            <p id="home-today-line" class="home-line"></p>
+            <p id="home-today-note" class="home-note" hidden></p>
+            <button type="button" id="home-start" class="home-primary" hidden></button>
+          </section>
+          <button type="button" id="home-last" class="home-card" hidden>
+            <span class="home-last-pic"><img id="home-last-img" alt="" decoding="async"></span>
+            <span class="home-last-words">
+              <span class="home-eyebrow" data-t="home_continue">Học tiếp</span>
+              <span id="home-last-name" class="home-last-name"></span>
+              <span id="home-last-way" class="home-last-way"></span>
+              <span id="home-last-step" class="home-last-step"><span class="home-bar" aria-hidden="true"><span id="home-last-bar" class="home-bar-known"></span></span><span id="home-last-pos"></span></span>
+            </span>
+            <span class="home-last-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9.5 6l6 6-6 6"/></svg></span>
+          </button>
+          <div id="home-stats" class="home-card" hidden></div>
+        </div>
+        <section id="home-pick"></section>
+      </div>
+    </div>
+    <footer id="home-foot">
+      <p class="home-male"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.8v.1"/></g></svg><span data-t="picker_male">Mô hình là cơ thể nam. Mô hình nữ sẽ có sau.</span></p>
+      <span id="home-sum" class="home-sum"></span>
+      <button type="button" id="home-go" class="home-primary" data-t="picker_show">Xem</button>
+    </footer>
+  </section>
 
   <!-- the rail: the app's places (Home, the model, notes, review), then the settings -->
   <nav id="rail" data-t-aria="nav_label">

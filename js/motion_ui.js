@@ -52,6 +52,15 @@ export function mountMotion( viewer, card, url ) {
     motion = null;
   };
   viewer.on( 'select', stop );
+  // (redesign) the model is covered (the Study page): a playing animation stands still where it is, as after a
+  // tap on Pause, instead of running on behind the page
+  const pause = () => {
+    if ( ! raf ) return;
+    cancelAnimationFrame( raf );
+    raf = 0;
+    const play = document.getElementById( 'motion-play' );
+    if ( play ) play.textContent = t( 'motion_play' );
+  };
   // a group's card opened or closed: whatever played goes back to rest
   for ( const name of [ 'openGroup', 'closeGroup' ] ) {
     const own = card[ name ].bind( card );
@@ -201,5 +210,5 @@ export function mountMotion( viewer, card, url ) {
     row.append( ...( why ? [ label, why ] : [ label ] ), controls, switches, legend );
     box.append( row );
   };
-  return { stop };
+  return { stop, pause };
 }

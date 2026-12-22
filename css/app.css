@@ -242,7 +242,7 @@ html.no3d #fps { display: none; }
   overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
 }
 #parts-none { flex: none; margin: 8px 16px 16px; font-size: 15px; }
-/* what the marks in front of the parts mean (her review progress) */
+/* what the marks in front of the parts mean (the review's progress) */
 #tree-legend {
   flex: none; display: flex; flex-wrap: wrap; gap: 4px 9px; padding: 8px 10px calc(var(--safe-b) + 8px);
   border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted);
@@ -641,7 +641,7 @@ h3.sec-head { margin: 0; }
 #parts-tree .tr.on button:focus-visible { outline-color: #fff; }
 /* the part's colour dot only says something while each bone has its own colour (Display: colour by bone) */
 :root:not([data-look="coded"]) .tr-part .dot { display: none; }
-/* her progress with a part (the review's own numbers): not yet studied, learning, known well */
+/* the progress with a part (the review's own numbers): not yet studied, learning, known well */
 .prog { flex: none; display: inline-block; width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 1.6px var(--muted); }
 .prog[hidden] { display: none; }
 .prog[data-prog="learning"] { box-shadow: inset 0 0 0 1.6px var(--hl); background: linear-gradient(90deg, var(--hl) 50%, transparent 50%); }
@@ -1001,3 +1001,170 @@ html.no3d #section-list { display: none; }
 .motion-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 14px; }
 .motion-key { display: inline-flex; align-items: center; gap: 6px; }
 .motion-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+
+/* ---- the Study page ("Học", js/home.js): today's review, the part last studied, the numbers, the regions and
+   layers as cards. It lies over the stage beside the rail while html[data-page="home"] (set before the
+   first paint by index.html); its frame is the chrome, its cards the tiles on it. ---- */
+#home {
+  position: absolute; z-index: 13; left: calc(var(--safe-l) + var(--rail-w)); top: 0; right: 0; bottom: var(--kb, 0px);
+  display: none; flex-direction: column; background: var(--chrome); color: var(--text); outline: none;
+  transition: background-color var(--t), color var(--t);
+}
+html[data-page="home"] #home { display: flex; }
+html.no3d #home { display: none; }
+/* the rail's mark before main.js sets it: Study is the page in view */
+html[data-page="home"] #rail #rail-home { background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); }
+html[data-page="home"] #rail #rail-model:not([aria-expanded="true"]) { background: transparent; color: var(--muted); font-weight: 500; box-shadow: none; }
+/* nothing of the stage is said over the Study page */
+html[data-page="home"] #hint, html[data-page="home"] .loading, html[data-page="home"] #btn-putback { display: none; }
+/* a message while the Study page shows (a region that is coming, the first visit's card): in its middle, above its foot */
+html[data-page="home"] .toast { left: calc(50% + (var(--safe-l) + var(--rail-w)) / 2); bottom: calc(var(--safe-b) + 82px); max-width: calc(100% - var(--safe-l) - var(--rail-w) - 24px); }
+#home-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  padding: calc(var(--safe-t) + 14px) calc(var(--safe-r) + 20px) 22px 20px;
+}
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin: 0 0 12px; }
+#home-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.home-streak {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 8px 15px 8px 12px; border-radius: 20px;
+  background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); font-size: 14.5px; font-weight: 600; white-space: nowrap;
+}
+.home-cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+.home-side { display: grid; gap: 12px; min-width: 0; }
+.home-card {
+  display: block; width: 100%; min-width: 0; padding: 18px; border-radius: 18px; text-align: left;
+  background: var(--panel-solid); color: inherit; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.home-eyebrow { display: block; margin: 0 0 2px; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.home-h { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.home-line { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.home-note { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+button.home-primary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 23px;
+  background: var(--hl); color: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center;
+}
+#home-start { margin-top: 14px; }
+@media (hover: hover) { button.home-primary:not(:disabled):hover { background: color-mix(in srgb, var(--hl) 88%, #000); } }
+button.home-primary:disabled { background: var(--hl); opacity: 0.45; }
+
+/* "continue": the part last studied, its way and its place among its group's parts */
+button#home-last { display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; }
+@media (hover: hover) { button#home-last:hover { background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--hl); } }
+.home-last-pic, .home-region-pic {
+  flex: none; position: relative; display: block; overflow: hidden; border-radius: 12px;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+.home-last-pic { width: 76px; height: 88px; }
+.home-last-pic img, .home-region-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home-last-words { flex: 1 1 auto; min-width: 0; display: block; }
+.home-last-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+.home-last-way { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.home-last-way .sep { margin: 0 6px; opacity: 0.7; }
+.home-last-step { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.home-last-step .home-bar { flex: 0 1 56px; }
+.home-last-go {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text);
+}
+/* a thin bar: known well in the selection blue, being learned in its tint */
+.home-bar { display: flex; height: 4px; min-width: 24px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.home-bar-known { flex: none; width: 0; background: var(--hl); }
+.home-bar-learning { flex: none; width: 0; background: color-mix(in srgb, var(--hl) 38%, transparent); }
+
+/* the numbers: days in a row, answers today, the right share of 7 days, items known well */
+#home-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+.home-stat { min-width: 0; }
+.home-stat p { margin: 0; }
+.home-stat-n { font-size: 20px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.home-stat-w { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+
+/* the regions and layers */
+#home-pick { min-width: 0; }
+.home-pick-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 2px 0 4px; }
+.home-pick-hint { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.home-pick-hint.said { color: var(--text); font-weight: 600; }
+.home-group { margin: 12px 0 6px; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--muted); }
+.home-regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 10px; }
+button.home-region {
+  display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 108px; padding: 8px 10px 8px 8px; border-radius: 16px; text-align: left;
+  background: var(--panel-solid); color: inherit; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); cursor: pointer;
+  transition: background-color var(--t), box-shadow var(--t);
+}
+@media (hover: hover) { button.home-region:not(.soon):hover { background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px color-mix(in srgb, var(--hl) 55%, var(--line)); } }
+button.home-region.cur { box-shadow: var(--shadow-s), inset 0 0 0 2px var(--hl); }
+button.home-region.soon { cursor: default; opacity: 0.6; }
+.home-region-pic { width: 56px; height: 92px; }
+.home-tick {
+  position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--panel-solid); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 38%, transparent);
+}
+.home-region.cur .home-tick {
+  box-shadow: none; background: var(--hl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.4 11.4l3 3 6.2-6.6'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+}
+.home-region.soon .home-tick { display: none; }
+.home-region-words { flex: 1 1 auto; min-width: 0; display: block; }
+.home-region-name { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
+.home-region.cur .home-region-name { color: var(--hl-ink); }
+.home-region-layers { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 13px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+.home-dots { display: inline-flex; gap: 3px; }
+.home-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--layer-c, currentColor); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
+.home-region .home-bar { margin-top: 9px; }
+.home-region-prog { display: block; margin-top: 5px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+/* the layer chips: the layer's colour, its name, a tick while it is on */
+.home-layers { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-layers .picker-layer {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 22px; border: 0;
+  background: var(--panel-solid); color: var(--text); font-size: 15px; font-weight: 500; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+}
+.home-layers .picker-layer::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--layer-c, currentColor); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
+.home-layers .picker-layer-tick { order: 3; font-size: 13px; font-weight: 700; }
+.home-layers .picker-layer-soon { margin-left: -4px; }
+.home-layers .picker-layer.on {
+  background: color-mix(in srgb, var(--hl) 13%, var(--panel-solid)); color: var(--hl-ink); font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px var(--hl);
+}
+.home-layers .picker-layer.off { opacity: 0.55; }
+.home-layers .picker-layer.soon { background: var(--panel-solid); border: 0; color: var(--muted); opacity: 0.85; cursor: default; }
+.home-layers .picker-layer.soon::before { background: color-mix(in srgb, var(--muted) 70%, transparent); box-shadow: none; }
+@media (hover: hover) { .home-layers .picker-layer:not(.soon):not(.on):hover { background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px color-mix(in srgb, var(--hl) 55%, var(--line)); } }
+.home-layer-note { margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+/* the foot: the model is a male body (said here, where the regions are chosen), the choice in words, "Show" */
+#home-foot {
+  flex: none; display: flex; align-items: center; gap: 10px 16px; min-height: 68px;
+  padding: 10px calc(var(--safe-r) + 20px) calc(var(--safe-b) + 10px) 20px;
+  background: var(--panel-solid); border-top: 1px solid var(--line);
+  transition: background-color var(--t), border-color var(--t);
+}
+.home-male { flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.home-male svg { flex: none; margin-top: 1px; }
+.home-sum { flex: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
+#home-go { flex: none; min-width: 78px; }
+
+/* upright (or a narrow window): one column. Today and "continue" side by side, the numbers in one row */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .home-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home-side { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: stretch; }
+  #home-stats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 12px 6px; }
+  #home-stats .home-stat { padding: 0 12px; }
+  #home-stats .home-stat + .home-stat { border-left: 1px solid var(--line); }
+  /* only one of the two cards there: it takes the row */
+  .home-side > .home-card:only-child, #home-today:has(+ #home-last[hidden]), #home-today[hidden] + #home-last { grid-column: 1 / -1; }
+  #home-pick { margin-top: 6px; }
+}
+@media (max-width: 640px) {
+  #home-scroll { padding-left: 14px; padding-right: calc(var(--safe-r) + 14px); }
+  .home-side { grid-template-columns: minmax(0, 1fr); }
+  #home-stats { grid-template-columns: 1fr 1fr; gap: 14px 0; }
+  #home-stats .home-stat:nth-child(odd) { border-left: 0; }
+  .home-regions { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+  #home-foot { flex-wrap: wrap; padding-left: 14px; padding-right: calc(var(--safe-r) + 14px); }
+  .home-male { flex-basis: 100%; }
+  .home-sum { margin-left: auto; }
+}
+@media (forced-colors: active) {
+  .home-card, button.home-region, .home-layers .picker-layer, .home-streak { border: 1px solid ButtonText; }
+  button.home-region.cur, .home-layers .picker-layer.on { border: 3px solid Highlight; }
+}
