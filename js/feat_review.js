@@ -13,7 +13,7 @@ import { ReviewModel } from './review_model.js';
 import { Sequence } from './questions.js';
 import { schedule } from './review.js';
 import { EXAM_COUNTS, SECONDS_PER_QUESTION, clock, examBlock, examHead, examResult, pickExam } from './exam.js';
-import { DASH_KINDS, activity, addHistory, focusOf, makeStats, overview, packTest, progressTree, readHistory, weakItems, wrongItems } from './dash.js';
+import { DASH_KINDS, activity, addHistory, focusOf, makeStats, overview, packTest, progressTree, readHistory, underLayers, weakItems, wrongItems } from './dash.js';
 import { activityBars, answerReview, dashNav, topIn, historyList, itemList, kindChips, legend, progressTree as treeView, section, seg, tiles, tool } from './dash_ui.js';
 
 // a quick quiz: this many questions, untimed
@@ -146,6 +146,8 @@ class ReviewFeature {
     const n = ( list || [] ).find( ( x ) => x && x.id === id && x.label );
     return n ? cap( nameOf( n.label ) ) : t( 'region_' + id ) !== 'region_' + id ? cap( t( 'region_' + id ) ) : this.sectionName();
   }
+  // the name of a layer (Bones, Muscles...), as over the rows of the parts list
+  layerLabel( id ) { return cap( nameOf( ( this.layerNames || [] ).find( ( l ) => l && l.id === id ) ) || '' ); }
   own( run ) { this.owning ++; try { return run(); } finally { this.owning --; } }
   writeSettings() {
     try { localStorage.setItem( SETTINGS_KEY( this.section ), JSON.stringify( this.saved ) ); } catch ( e ) { /* private mode: the switch still works this visit */ }
@@ -401,8 +403,10 @@ class ReviewFeature {
   async start() {
     try {
       if ( ! this.viewer.firstFrameAt ) await new Promise( ( resolve ) => this.viewer.on( 'firstframe', resolve ) );
-      const [ content, questions, tree ] = await Promise.all( [ this.app.contentReady, this.fetchJson( this.section.questionsUrl ), this.fetchJson( this.section.treeUrl ) ] );
+      const [ content, questions, tree, layers ] = await Promise.all( [ this.app.contentReady, this.fetchJson( this.section.questionsUrl ), this.fetchJson( this.section.treeUrl ),
+        this.fetchJson( REGISTRY.layers || 'content/layers.json' ).catch( () => null ) ] );
       if ( ! content || ! questions ) return false;
+      this.layerNames = Array.isArray( layers?.layers ) ? layers.layers : [];
       this.questionsData = questions;
       this.treeData = tree;
       this.content = content;
@@ -644,7 +648,7 @@ class ReviewFeature {
     const pr = section( 'dash-progress', 'dash_sec_progress' );
     pr.append( legend() );
     pr.append( treeView( progressTree( this.engine, stats ), {
-      labelOf: ( r ) => this.regionLabel( r.id ), nameOf: ( id ) => cap( nameOfItem( id ) ), statOf: stats.statOf,
+      labelOf: ( r ) => this.regionLabel( r.id ), nameOf: ( id ) => cap( nameOfItem( id ) ), layerOf: ( l ) => this.layerLabel( l ), statOf: stats.statOf,
       onStudy: ( f ) => this.beginStudy( f ), onShow: ( id ) => this.showItem( id ),
     } ) );
     pr.append( el( 'h3', 'dash-h', t( 'dash_activity' ) ), activityBars( activity( stats, today, zone ) ) );
@@ -715,7 +719,10 @@ class ReviewFeature {
       g.append( head );
       if ( open && bones.length ) {
         const items = el( 'div', 'rv-pick-items' );
-        for ( const b of bones ) items.append( row( b.focus, this.focusLabel( b.focus ), whole || picked.has( b.focus ), 'rv-pick-row', ( on ) => toggle( b.focus, on ), whole ) );
+        for ( const b of underLayers( bones, ( l ) => this.layerLabel( l ) ) ) {
+          if ( b.head ) items.append( el( 'h4', 'rv-layer', b.head ) );
+          items.append( row( b.focus, this.focusLabel( b.focus ), whole || picked.has( b.focus ), 'rv-pick-row', ( on ) => toggle( b.focus, on ), whole ) );
+        }
         g.append( items );
       }
       box.append( g );

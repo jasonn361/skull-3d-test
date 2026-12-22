@@ -313,5 +313,8 @@ body.rv-locked #parts-tab, body.rv-locked #parts-drawer { visibility: hidden; }
 .rv-pick-more[aria-expanded="true"]::after { content: " ▴"; }
 .rv-pick-items { padding: 0 0 4px 26px; border-top: 1px solid var(--line); }
 .rv-pick-clear { align-self: flex-start; margin-top: 4px; }
+/* the name of a layer over its rows (Bones, Muscles...), in a region that holds two or more */
+.rv-layer { margin: 12px 0 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.rv-pick-items .rv-layer { padding-left: 8px; }
 .rv-tour { margin: 6px 0 12px; }
 .rv-tour-list { margin: 4px 0 6px; padding-left: 18px; }

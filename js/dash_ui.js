@@ -4,7 +4,7 @@
 // numbers come from dash.js. One language at a time.
 import { fill, getLang, nameCap, nameOf, t, whyLine } from './i18n.js';
 import { btn, dashBack, el } from './review_ui.js';
-import { DASH_KINDS } from './dash.js';
+import { DASH_KINDS, underLayers } from './dash.js';
 import { answerLine, askedLine, saidLine } from './exam.js';
 
 const pct = ( x ) => ( x == null ? '–' : Math.round( x * 100 ) + '%' );
@@ -158,9 +158,10 @@ const ICONS = {
   test: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
 };
 
-// the progress tree: a region, its bones, each bone's landmarks (opened on demand: a few hundred
-// rows would cost an old iPad its frame)
-export function progressTree( tree, { labelOf, nameOf: name, statOf, onStudy, onShow } ) {
+// the progress tree: a region, its parts (under the names of their layers when it holds two or
+// more: bones, muscles...), each part's landmarks (opened on demand: a few hundred rows would cost
+// an old iPad its frame)
+export function progressTree( tree, { labelOf, nameOf: name, layerOf, statOf, onStudy, onShow } ) {
   const box = el( 'div', 'dash-tree' );
   box.id = 'dash-tree';
   const row = ( label, sum, focus, cls ) => {
@@ -181,7 +182,8 @@ export function progressTree( tree, { labelOf, nameOf: name, statOf, onStudy, on
       d.dataset.filled = '1';
       const go = btn( t( 'dash_study_region' ), 'rv-btn dash-row-go', () => onStudy( r.focus ) );
       d.append( go );
-      for ( const b of r.bones ) {
+      for ( const b of underLayers( r.bones, layerOf ) ) {
+        if ( b.head ) d.append( el( 'h4', 'rv-layer', b.head ) );
         const bd = el( 'details', 'dash-bone' );
         const bs = el( 'summary' );
         bs.append( row( name( b.id ), b.sum, b.focus, 'bone' ) );
