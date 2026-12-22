@@ -536,6 +536,8 @@ export class Viewer {
     // the camera eases to keep the selected part and its arrows in view at the end of a spread
     // or a slide (keepInView; false: never, as some older test cases expect)
     this.keepView = true;
+    // a view of several regions (js/main.js): a part picked from the list does not turn the view, see _focusPart
+    this.keepAngle = false;
     this._fingers = new Set(); // pointers pressed anywhere on the page now (see keepInView)
     this._kivWant = false;
     {
@@ -2877,7 +2879,10 @@ export class Viewer {
     return { radius: THREE.MathUtils.clamp( rf / Math.sin( half ), lo, hi ), target, r };
   }
 
-  // Turn the camera so the part faces the viewer.
+  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays and the
+  // camera only moves to the part: the spread clears what stands in front of it. (The way from the middle of the view
+  // to the part is no guide there: with the arm on, the jaw was looked at from behind and above.) Without the spread
+  // (a review question) the view turns to the part as before.
   // side: { theta, phi } to look from (else the part's own side)
   focusPart( id, ms = 350, side = null ) {
     this._focusPart( id, ms, side );
@@ -2894,9 +2899,10 @@ export class Viewer {
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const pc = this.partCenter( id );
     let theta, phi;
-    const fixed = this.section.partView[ id ];
+    const fixed = this.section.partView[ id ], stay = ! side && this.keepAngle && this.spreadOnSelect;
     const dir = pc.clone().sub( center );
     if ( side ) ( { theta, phi } = side );
+    else if ( stay ) ( { theta, phi } = this._direction() );
     else if ( fixed || dir.length() < 0.018 ) {
       const view = this.section.views[ fixed || 'front' ];
       theta = this._viewTheta( view );
@@ -2911,13 +2917,13 @@ export class Viewer {
     // sphere: a set share of the free area, the distance kept within the section's limits, so a
     // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
     const sphere = this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
-    if ( sphere ) { this.flyTo( { theta, phi, radius: sphere.radius, target: sphere.target }, ms ); return; }
+    if ( sphere ) { this.flyTo( { theta, phi, radius: sphere.radius, target: sphere.target, keepRoll: stay }, ms ); return; }
     const small = this.section.smallPartRule( p.def );
     // A section can keep the full assembly in view or fill the free area with the selected part.
     const points = this.section.focusFrame === 'part' ? this._partPoints( id ) : null;
     const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
-    if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
-    this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) }, ms );
+    if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target, keepRoll: stay }, ms ); return; }
+    this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ), keepRoll: stay }, ms );
   }
 
   // The camera's roll about its view axis (radians, -PI to PI): 0 upright (its up towards the
