@@ -692,6 +692,13 @@ export async function runCases( app, { check, stage, out } ) {
       for ( const view of card.views ) for ( const lang of [ 'vi', 'en' ] ) if ( ! feature.title( view, lang ) ) nameless.push( view.rel.id + ' ' + lang );
     }
     test( 'relations: every row of every part has a title in both languages', ! nameless.length, nameless.slice( 0, 8 ) );
+    // (2026-12-22: "second metacarpal (base of the second metacarpal)", "Origin: neck of femur (femur)")
+    const doubled = new Set();
+    for ( const card of cards ) for ( const view of card.views ) for ( const id of [ ...( view.others || [] ), view.other ] ) for ( const lang of [ 'vi', 'en' ] ) {
+      const bone = index.boneOf( id ), low = ( of ) => feature.entityName( of, lang ).toLocaleLowerCase( lang );
+      if ( bone && bone !== id && low( bone ) && feature.boneLabel( id, lang ).toLocaleLowerCase( lang ).split( low( bone ) ).length !== 2 ) doubled.add( feature.boneLabel( id, lang ) );
+    }
+    test( 'relations: a place is named with its bone, and the bone is said once', ! doubled.size, [ ...doubled ].slice( 0, 8 ) );
   } finally {
     setLanguage( original.lang );
 

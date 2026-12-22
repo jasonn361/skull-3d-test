@@ -251,11 +251,17 @@ class RelationsFeature {
     return view.rel.type === 'articulates_at' && this.hasRegion( view.rel.b ) ? view.rel.b : null;
   }
 
+  // A place's name and its bone's, unless the place's own name says it: [ 'ổ cối', 'xương chậu' ], but
+  // [ 'nền xương bàn tay II', '' ] ("second metacarpal (base of the second metacarpal)" says it twice)
+  placeOnBone( id, lang = getLang() ) {
+    const bone = this.index.boneOf( id ), name = this.entityName( id, lang ), of = bone && bone !== id ? this.entityName( bone, lang ) : '';
+    return [ name, name.toLocaleLowerCase( lang ).includes( of.toLocaleLowerCase( lang ) ) ? '' : of ];
+  }
+
   // "xương chậu (ổ cối)": a facing landmark is named after its bone
   boneLabel( id, lang = getLang() ) {
-    const bone = this.index.boneOf( id );
-    if ( bone && bone !== id ) return this.entityName( bone, lang ) + ' (' + this.entityName( id, lang ) + ')';
-    return this.entityName( id, lang );
+    const [ name, bone ] = this.placeOnBone( id, lang );
+    return bone ? bone + ' (' + name + ')' : name;
   }
 
   title( view, lang = getLang() ) {
@@ -762,8 +768,8 @@ class RelationsFeature {
 
   // "mặt ngoài ... (xương chậu)": a far end is named with its bone after it
   boneLabelReverse( id ) {
-    const bone = this.index.boneOf( id );
-    return bone && bone !== id ? this.entityName( id ) + ' (' + this.entityName( bone ) + ')' : this.entityName( id );
+    const [ name, bone ] = this.placeOnBone( id );
+    return bone ? name + ' (' + bone + ')' : name;
   }
 
   // the Overview's one line: "Liên quan: 3 khớp · 8 cơ · 5 dây chằng →"
