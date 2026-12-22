@@ -17,6 +17,13 @@ export const RELATION_COLOURS = { insertion: '#1E4FB5', origin: '#B3261E', both:
 const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
 // (no 'spaces': that group also holds glands, so its heading "Khoang, hố, tuyến" is the word used)
 const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', clinical: 'clinical' };
+// The heading of a group on a card of a given layer (the i18n key). "Cơ bám" (muscles attached) is said of a
+// bone. The muscles on a nerve's or a vessel's card are the ones it supplies, so there the heading says so in the
+// textbook's words (coordinator, 2026-12-22; VTT: "các cơ ... do thần kinh bịt chi phối" p.119, "ĐM ngực trên:
+// cấp máu cho các cơ ngực" p.168).
+export const groupKey = ( group, layer ) => 'rel_group_' + group + ( group === 'muscles' && ( layer === 'nerve' || layer === 'vessel' ) ? '_' + layer : '' );
+// the relations that name an end of the far thing: a muscle's origin and insertion, a ligament's attachments
+const END_TYPES = new Set( [ 'origin', 'insertion', 'attaches_to' ] );
 const TWO_COLUMN_MIN = 700; // CSS px: an upright iPad's sheet; a phone keeps one accordion
 
 function element( tag, className, text ) {
@@ -171,12 +178,22 @@ class RelationsFeature {
     return entity.vi_status === 'to_check' || entity.names?.vi_draft === true ? draftBadge() : null;
   }
 
-  // the model part of an entity's bone, when it is in the 3D model now
+  // The model part an entity is, or sits on, when the page has it in 3D now: a bone, a landmark's bone, or a
+  // part of any other layer the view has loaded (a muscle, a ligament, a nerve, a vessel).
+  // (2026-12-22: the rule knew bones only, from the time when only bones were in 3D. Every row that led to a
+  // muscle, a ligament, a nerve or a vessel said "not in 3D yet" beside a part that was drawn, and had no arrow.)
   partOf( id ) {
-    const bone = this.index.boneOf( id );
-    const part = bone && modelPartId( bone, this.viewer.parts );
+    const entity = this.index.entity( id );
+    if ( ! entity || entity.layer === 'joint' ) return null;
+    const part = modelPartId( this.index.boneOf( id ) || id, this.viewer.parts );
     return part && ! this.viewer.parts.get( part )?.missing ? part : null;
   }
+
+  // a group's heading on the card that is drawn
+  groupName( group ) { return t( groupKey( group, this.index.entity( this.cardId )?.layer ) ); }
+
+  // the name of the part a row leads to: a landmark's row leads to its bone
+  partName( id, lang = getLang() ) { return this.entityName( this.index.boneOf( id ) || id, lang ); }
 
   // The painted region of a place on the selected bone: the place itself (the lower limb: one
   // model entry per card), or its card's entry on that bone (the skull: a suture or a point lies
@@ -293,7 +310,7 @@ class RelationsFeature {
       dot.style.background = GROUP_DOT[ group ];
       const chev = element( 'span', 'rel-chev' );
       chev.setAttribute( 'aria-hidden', 'true' );
-      head.append( chev, dot, element( 'span', 'rel-grp-name', t( 'rel_group_' + group ) ) );
+      head.append( chev, dot, element( 'span', 'rel-grp-name', this.groupName( group ) ) );
       const more = ! total ? t( 'rel_later' ) : total > rows.length ? fill( t( 'rel_more_in_all' ), { n: total - rows.length } ) : '';
       if ( more ) head.append( element( 'span', 'rel-more', more ) );
       // 0 under Core with more under All: the "+n in All" hint says it; no misleading "0"
@@ -311,7 +328,7 @@ class RelationsFeature {
         const title = element( 'p', 'rel-title' );
         const dot = element( 'span', 'rel-dot' );
         dot.style.background = GROUP_DOT[ current ];
-        title.append( dot, t( 'rel_group_' + current ) + ' · ' + rows.length );
+        title.append( dot, this.groupName( current ) + ' · ' + rows.length );
         right.append( title, this.rowList( rows, current ) );
       }
       root.append( right );
@@ -388,8 +405,11 @@ class RelationsFeature {
   // what the colours on the model mean (only while they are drawn)
   legend( id, group ) {
     if ( ! this.onModel || ( group !== 'joints' && group !== 'muscles' ) ) return null;
+    // (the two attachment colours are explained where a card has attachment sites to paint: a nerve's or a
+    // vessel's card lists the muscles it supplies, with nothing painted, and showed the legend all the same)
+    const sites = group === 'muscles' && this.index.relationsFor( id, this.depth ).some( ( view ) => view.group === 'muscles' && ( view.rel.type === 'origin' || view.rel.type === 'insertion' ) );
     const rows = group === 'joints' ? ( this.joining( id ).size ? [ [ RELATION_COLOURS.joins, fill( t( 'rel_legend_joins' ), { name: this.entityName( id ) } ) ] ] : [] )
-      : this.landmarks ? [ [ RELATION_COLOURS.insertion, t( 'rel_legend_insertion' ) ], [ RELATION_COLOURS.origin, t( 'rel_legend_origin' ) ] ] : [];
+      : this.landmarks && sites ? [ [ RELATION_COLOURS.insertion, t( 'rel_legend_insertion' ) ], [ RELATION_COLOURS.origin, t( 'rel_legend_origin' ) ] ] : [];
     if ( ! rows.length ) return null;
     const legend = element( 'p', 'rel-legend' );
     legend.dataset.legend = group;
@@ -469,7 +489,7 @@ class RelationsFeature {
     item.append( main );
     const target = this.target( view );
     if ( target ) {
-      const name = this.entityName( this.index.boneOf( target.id ) );
+      const name = this.partName( target.id );
       const go = button( '→', 'rel-go', () => this.jump( view, target ) );
       go.setAttribute( 'aria-label', fill( t( 'rel_go' ), { name } ) );
       go.title = go.getAttribute( 'aria-label' );
@@ -504,15 +524,28 @@ class RelationsFeature {
     const pair = ( key, value ) => { if ( value ) facts.append( element( 'dt', null, t( key ) ), element( 'dd', null, value ) ); };
     const places = view.places?.length ? view.places : [ view.place || view.own ];
     const where = places.map( ( id ) => this.entityName( id ) ).join( ', ' );
-    pair( 'rel_where', where.charAt( 0 ).toLocaleUpperCase( lang ) + where.slice( 1 ) ); // a name that opens the line starts with a capital
+    // (a row of a nerve's, a vessel's or a muscle's card that has no place of its own is about the whole part:
+    // "where" would only repeat the card's own name, "Where: femoral artery" on the femoral artery's card)
+    const whole = ! view.places?.length && ! view.place && this.index.entity( this.cardId )?.layer !== 'bone';
+    if ( ! whole ) pair( 'rel_where', where.charAt( 0 ).toLocaleUpperCase( lang ) + where.slice( 1 ) ); // a name that opens the line starts with a capital
     const ends = [];
     const jumps = new Map();
-    const note = ( id ) => { const part = this.partOf( id ); if ( part && contentPartId( part ) !== this.cardId && ! jumps.has( part ) ) jumps.set( part, id ); };
+    const far = new Set(); // the parts that are the row's far end itself (the rest are that thing's other ends)
+    const note = ( id, own = false ) => {
+      const part = this.partOf( id );
+      if ( ! part || contentPartId( part ) === this.cardId ) return;
+      if ( ! jumps.has( part ) ) jumps.set( part, id );
+      if ( own ) far.add( part );
+    };
     if ( rel.type === 'articulates_at' && view.side === 'a' ) for ( const id of view.others ) note( id );
     else if ( rel.type !== 'clinical' ) {
-      note( view.other );
+      note( view.other, true );
       // the hub's other ends: a muscle's origin when this is its insertion, a ligament's far end
+      // (2026-12-22: only what names an end. Every other relation of the far thing was listed here too, in the
+      // words its own card uses, which read the wrong way round under "other end": "supplies: superior gluteal
+      // nerve" of a muscle, "branch of: medial plantar nerve" of the tibial nerve. They are on that thing's card.)
       for ( const sibling of this.index.siblings( view ) ) {
+        if ( ! END_TYPES.has( sibling.type ) ) continue;
         if ( this.depth !== 'all' && sibling.depth !== 'core' ) continue;
         const end = sibling.a === view.other ? sibling.b : sibling.a;
         const kind = this.index.types[ sibling.type ]?.[ sibling.a === view.other ? 'phrase_b' : 'phrase_a' ]?.[ lang ] || '';
@@ -563,8 +596,10 @@ class RelationsFeature {
       actions.append( show );
     }
     for ( const [ part, id ] of jumps ) {
-      const name = capital( this.entityName( this.index.boneOf( id ) ), lang );
-      const key = rel.type === 'articulates_at' || rel.type === 'clinical' ? 'rel_jump' : 'rel_jump_other';
+      const name = capital( this.partName( id, lang ), lang );
+      // "(other end)" is said of the far thing's other ends only (a muscle's origin when this is its insertion),
+      // never of the far thing itself (the muscle, now that it is a part of the model)
+      const key = rel.type === 'articulates_at' || rel.type === 'clinical' || far.has( part ) ? 'rel_jump' : 'rel_jump_other';
       const go = button( fill( t( key ), { name } ), 'rel-action rel-jump', () => this.jump( view, { id, part } ) );
       go.dataset.to = part;
       actions.append( go );
@@ -650,6 +685,9 @@ class RelationsFeature {
   // go to the other part and open its Relations tab on the matching row
   jump( view, target ) {
     const from = this.cardId;
+    // a part of a layer that is turned off: its layer comes back on with it, as the layer's own button would do
+    // (coordinator, 2026-12-22: such a row has the arrow like any other, it does not say "not in 3D")
+    for ( const layer of this.viewer.layersOffOf?.( target.part ) || [] ) this.viewer.setLayerOff( layer, false );
     if ( ! this.host.jumpTo( target.part ) ) return false;
     const id = contentPartId( target.part );
     const rows = this.index.relationsFor( id, 'all' );

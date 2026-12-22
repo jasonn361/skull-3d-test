@@ -4,7 +4,7 @@
 import { getLang, t, textIn } from './i18n.js';
 import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
-import { RELATION_COLOURS } from './feat_relations.js';
+import { RELATION_COLOURS, groupKey } from './feat_relations.js';
 
 const $ = ( id ) => document.getElementById( id );
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -495,7 +495,7 @@ export async function runCases( app, { check, stage, out } ) {
       if ( $( 'card-tab-relations' ).firstChild.textContent.trim() !== textIn( 'tab_relations', lang ) ) langBad.push( lang + ' tab' );
       for ( const group of RELATION_GROUPS ) {
         const name = panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-grp-name` )?.textContent;
-        if ( name !== textIn( 'rel_group_' + group, lang ) ) langBad.push( lang + ' ' + group );
+        if ( name !== textIn( groupKey( group, index.entity( top.id )?.layer ), lang ) ) langBad.push( lang + ' ' + group );
       }
       if ( ! $( 'rel-onmodel' ).textContent.includes( textIn( 'rel_on_model', lang ) ) ) langBad.push( lang + ' switch' );
       const rows = rowsOf( firstGroup );

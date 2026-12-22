@@ -1448,6 +1448,12 @@ export class Viewer {
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
   }
+  // the layers turned off that keep a part from being drawn: its own, and for a tooth the bones' (the teeth go
+  // with the bones). A part opened from a row of a card turns them on again (js/feat_relations.js jump).
+  layersOffOf( id ) {
+    const p = this.parts.get( id ), layer = p ? partLayer( p.def ) : null;
+    return [ layer, layer === 'tooth' ? 'bone' : null ].filter( ( l ) => l && this.layerOff.has( l ) );
+  }
   // The window in the front of the rectus sheath (person, 2026-12-22: "Have both"): open, the parts over the
   // rectus abdominis are drawn without their window triangles (the six-pack shows, as textbook figures draw it);
   // shut, whole (as on a body). Same points either way, so selection, hidden parts, landmark paint, the camera

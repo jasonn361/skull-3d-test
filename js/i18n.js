@@ -522,6 +522,9 @@ const SECTION_TEXT = {
   rel_group_joints: {"vi": "Khớp và xương kề bên", "en": "Joints and neighbouring bones"},
   rel_group_ligaments: {"vi": "Dây chằng", "en": "Ligaments"},
   rel_group_muscles: {"vi": "Cơ bám", "en": "Muscles attached"},
+  // on a nerve's and a vessel's card: the muscles it supplies (VTT's words: "chi phối", "cấp máu cho")
+  rel_group_muscles_nerve: {"vi": "Cơ được chi phối", "en": "Muscles supplied"},
+  rel_group_muscles_vessel: {"vi": "Cơ được cấp máu", "en": "Muscles supplied"},
   rel_group_nerves: {"vi": "Thần kinh", "en": "Nerves"},
   rel_group_vessels: {"vi": "Mạch máu", "en": "Vessels"},
   rel_group_spaces: {"vi": "Khoang, hố, tuyến", "en": "Spaces and glands"},
