@@ -23,7 +23,7 @@ for ( const sec of [ 'lower_limb', 'vertebral_column', 'skull' ] ) {
   const pt = await L.bonePoint( page );
   if ( ! pt ) { console.log( 'no bone', sec ); continue; }
   await page.touchscreen.tap( pt.x, pt.y ); await page.waitForTimeout( 1500 );
-  await page.tap( '#card-tab-notes' ); await page.waitForTimeout( 700 );
+  await L.openCardTab( page, 'notes' );
   await page.tap( '#note-page-add' ); await page.waitForTimeout( 700 );
   await page.locator( '.note-bg-row' ).first().tap(); await page.waitForTimeout( 1500 );
   const finger = await L.visible( page, '#np-finger' );

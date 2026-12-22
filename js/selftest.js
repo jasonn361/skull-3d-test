@@ -100,6 +100,7 @@ export async function runSelfTest( app ) {
   // every stage starts with the parts unmoved: a spread is switched off at once
   const stage = ( name ) => { viewer.setApart( false, 0 ); out.stage = name; pre.textContent = JSON.stringify( { running: name, now: Math.round( performance.now() ), date: Date.now() - Math.round( performance.timeOrigin ), frames: viewer.frameCount, trees: viewer.treesReady, level: viewer.level } ); };
   const check = ( name, pass, detail ) => { out.checks = ( out.checks || 0 ) + 1; if ( ! pass ) { out.ok = false; out.failures.push( name + ( detail ? ': ' + detail : '' ) ); } };
+  const hooks = { check, stage, out, readFrame, tapBox }; // what the case files get
   const forcedToon = new URLSearchParams( location.search ).get( 'shader' ) === 'toon';
   // the sheet's height at the first selection of the visit (checked in the stage 'card')
   viewer.on( 'select', ( id ) => { if ( id && ! ( 'firstSheet' in out ) ) out.firstSheet = app.sheet.height; } );
@@ -123,11 +124,14 @@ export async function runSelfTest( app ) {
     out.viewNameAtStart = viewer.viewName(); // checked in the stage 'view mark'
     // the view buttons drawn as pressed at the start (checked in the stage 'layout')
     out.viewMarkAtStart = [ ...document.querySelectorAll( '#views button' ) ].filter( ( b ) => b.getAttribute( 'aria-pressed' ) === 'true' ).map( ( b ) => b.dataset.view );
-    // &stages=layout,card: only these (each is a function of its own), for work on the page's frame
+    // &stages=layout,card: only these, for work on one piece of the page (tests/ipad/README.md)
     const only = ( new URLSearchParams( location.search ).get( 'stages' ) || '' ).split( ',' ).filter( Boolean );
     if ( only.length ) {
-      const all = { 'view mark': runViewMarkCases, layout: runLayoutCases, card: runCardCases };
-      for ( const name of only ) { stage( name ); await all[ name ]( app, check, out ); }
+      const file = ( url ) => async () => ( await import( url ) ).runCases( app, hooks );
+      const all = { 'view mark': () => runViewMarkCases( app, check, out ), layout: () => runLayoutCases( app, check, out ), card: () => runCardCases( app, check, out ),
+        section: () => runSectionCases( app, hooks ), regions: file( './cases_regions.js' ), language: file( './cases_language.js' ),
+        features: async () => { for ( const url of app.section.caseModules || [] ) await file( url )(); }, notes: file( './notes_cases.js' ), parts: () => runPartsCases( app, hooks ) };
+      for ( const name of only ) { stage( name ); if ( all[ name ] ) await all[ name ](); else check( 'stage ' + name + ' exists', false, Object.keys( all ).join( ', ' ) ); }
       return finish();
     }
     // the crash guard's marker as the page found it (a marker left by an earlier visit stays: the
@@ -3087,7 +3091,6 @@ export async function runSelfTest( app ) {
   return finish();
 
   async function sectionCases() {
-    const hooks = { check, stage, out, readFrame };
     await runSectionCases( app, hooks );
     // brief 06 B4: the region picker, the Region line, the layer buttons, the search in other regions
     await ( await import( './cases_regions.js' ) ).runCases( app, hooks );

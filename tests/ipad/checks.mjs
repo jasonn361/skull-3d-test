@@ -43,7 +43,7 @@ async function openNotePage( t, kind ) {
   const p = t.page;
   if ( ! await tapBone( t ) ) return false;
   await L.dismissHints( p );
-  await p.tap( '#card-tab-notes' ); await p.waitForTimeout( 700 );
+  await L.openCardTab( p, 'notes' );
   await p.tap( '#note-page-add' ); await p.waitForTimeout( 700 );
   await p.locator( '.note-bg-row', { hasText: kind } ).first().tap();
   await p.waitForTimeout( 1500 );
@@ -394,15 +394,11 @@ export const CHECKS = [
       await L.dismissHints( p );
       t.ok( await cardShown( p ), 'card opens on a tap' );
       t.ok( ( await p.textContent( '#card-name' ) || '' ).trim().length > 1, 'card shows the part name' );
-      const tabs = p.locator( '[id^=card-tab-]' );
-      const n = await tabs.count();
-      t.ok( n >= 2, 'card has tabs (' + n + ')' );
-      for ( let i = 0; i < n; i ++ ) {
-        const tab = tabs.nth( i );
-        if ( ! await tab.isVisible() ) continue;
-        const name = ( await tab.textContent() ).trim();
-        await tab.tap(); await p.waitForTimeout( 700 );
-        t.ok( ( await p.innerText( '#card-body' ) ).trim().length > 0, 'tab "' + name + '" shows something' );
+      const tabs = await L.cardTabs( p );
+      t.ok( tabs.length >= 2, 'card has sections (' + tabs.map( ( x ) => x.name ).join( ', ' ) + ')' );
+      for ( const [ i, { id, name } ] of tabs.entries() ) {
+        await L.openCardTab( p, id );
+        t.ok( ( await p.innerText( '#card-panel-' + id ) ).trim().length > 0, 'section "' + name + '" shows something' );
         if ( i === 1 ) await t.shot( 'card-tab-' + ( i + 1 ) );
       }
       await p.tap( '#card-close' ); await p.waitForTimeout( 800 );
@@ -579,8 +575,7 @@ export const CHECKS = [
       const scan = async ( where ) => { for ( const s of await L.vietnameseOnScreen( p ) ) found.push( where + ': ' + s ); };
       await scan( 'main view' );
       if ( await tapBone( t ) ) {
-        const tabs = p.locator( '[id^=card-tab-]' );
-        for ( let i = 0; i < await tabs.count(); i ++ ) { if ( ! await tabs.nth( i ).isVisible() ) continue; const n = ( await tabs.nth( i ).textContent() ).trim(); await tabs.nth( i ).tap(); await p.waitForTimeout( 600 ); await scan( 'card ' + n ); }
+        for ( const { id, name } of await L.cardTabs( p ) ) { await L.openCardTab( p, id, 600 ); await scan( 'card ' + name ); }
         await t.shot( 'english-card' );
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
       }
@@ -630,6 +625,8 @@ export const CHECKS = [
       // One page at a time: two open pages share the renderer, and every reading then takes five times as long.
       // The Dark setting is read on the page the run opened; that page is closed before the Light setting's opens.
       const dark = t.page;
+      await dark.emulateMedia( { colorScheme: 'dark' } ); // (the look follows the device until one is chosen)
+      await dark.waitForTimeout( 600 );
       for ( const look of [ 'dark', 'light' ] ) {
         const name = look === 'light' ? 'Light' : 'Dark';
         if ( look === 'light' ) {
@@ -698,7 +695,7 @@ export const CHECKS = [
         await tap( '#rail-model' ).catch( () => {} );
         await step( 'part card', async () => { const pt = await L.bonePoint( p, await freeBox( p ) ); if ( ! pt ) throw new Error( 'no bone on screen' ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 1500 ); await L.dismissHints( p ); } );
         await t.shot( look + '-card', p );
-        for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => tap( '#card-tab-' + tab ) );
+        for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => L.openCardTab( p, tab ) );
         await step( 'new page: kinds', () => tap( '#note-page-add' ) );
         await step( 'note page', async () => { await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 ); } );
         await step( 'note page: add menu', async () => { await p.locator( '.np-tool[aria-label="Thêm"], .np-tool[aria-label="Add"]' ).first().tap(); await p.waitForTimeout( 600 ); } );
@@ -1432,8 +1429,7 @@ export const CHECKS = [
         await p.evaluate( () => window.skullApp.setPartsOpen( false ) );
         for ( const id of picks ) {
           await p.evaluate( ( x ) => window.skullApp.pickFromList( x ), id ); await p.waitForTimeout( 1200 );
-          const tabs = p.locator( '[id^=card-tab-]' );
-          for ( let i = 0; i < await tabs.count(); i ++ ) { if ( ! await tabs.nth( i ).isVisible() ) continue; await tabs.nth( i ).tap().catch( () => {} ); await p.waitForTimeout( 450 ); await scan( 'card ' + id + ' tab ' + ( i + 1 ) ); }
+          for ( const tab of await L.cardTabs( p ) ) { await L.openCardTab( p, tab.id, 450 ).catch( () => {} ); await scan( 'card ' + id + ', ' + tab.name ); }
         }
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 400 );
         await p.tap( '#btn-display' ).catch( () => {} ); await p.waitForTimeout( 500 ); await scan( 'display menu' ); await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );

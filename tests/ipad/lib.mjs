@@ -99,6 +99,19 @@ export async function pickRegions( page, regions ) {
   const { width, height } = page.viewportSize();
   if ( width < height ) await setList( page, false ).catch( () => {} );
 }
+// The card's sections (overview, landmarks, relations, notes): a row of chips over them; on the wide sheet of an
+// upright iPad, where the overview stands beside the others, each section's own heading instead.
+export async function cardTabs( page ) {
+  return page.evaluate( () => { const shown = ( e ) => !! e && e.getClientRects().length > 0;
+    return [ ...document.querySelectorAll( '[id^=card-tab-]' ) ].filter( ( b ) => shown( b ) || shown( document.getElementById( b.id.replace( '-tab-', '-sec-' ) ) ) )
+      .map( ( b ) => ( { id: b.id.replace( 'card-tab-', '' ), name: b.textContent.trim() } ) ); } );
+}
+export async function openCardTab( page, id, wait = 700 ) {
+  const head = page.locator( '#card-sec-' + id );
+  if ( await page.locator( '#card-tab-' + id ).isVisible().catch( () => false ) || ! await head.isVisible().catch( () => false ) ) await page.tap( '#card-tab-' + id, { timeout: 15000 } );
+  else if ( await head.getAttribute( 'aria-expanded' ) !== 'true' ) await head.tap( { timeout: 15000 } );
+  await page.waitForTimeout( wait );
+}
 // The language: a menu on the rail; on a phone in the Display menu
 export async function setLanguage( page, lang ) {
   await page.tap( await page.locator( '#btn-lang' ).isVisible() ? '#btn-lang' : '#btn-display' ); await page.waitForTimeout( 400 );

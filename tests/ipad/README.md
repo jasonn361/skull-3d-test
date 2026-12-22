@@ -59,6 +59,14 @@ Before a release, run it on the exact folder that will be published and stop if 
 node tests/ipad/run.mjs --site <build>/site --out <build>/ipad-tests || exit 1
 ```
 
+What a student has on the device must be the same after the release. Two gates open the build that is live and then
+the new one at the same address (a folder with `old/` and `new/`, links are enough), and end with PASS or FAIL:
+
+```
+node tests/ipad/notes_gate.mjs ROOT              # the stored notes are the same, byte for byte
+node tests/ipad/carry_gate.mjs ROOT [portrait]   # settings, note pages, review answers and the progress numbers are too
+```
+
 Bump the release number first (`node tools/bump_version.mjs patch|minor|major`, see `VERSIONING.md`)
 and check it with `node tools/bump_version.mjs --check`.
 
@@ -73,6 +81,13 @@ result) in Vietnamese and English, portrait and landscape, and saves `tour.html`
 languages side by side, plus `findings.md`: VI labels that wrap where EN fits, text cut off,
 low contrast, small tap targets and Vietnamese left in the English view. It is the starting
 point of the weekly bug sweep and of the audit after each major update.
+
+## The page's own self-test
+
+`?selftest=1&section=upper_limb` runs the app's built-in cases (10 to 40 minutes in the cloud; the title says
+`SELFTEST DONE` or `FAIL`, the page lists what failed). `&stages=` runs only some of them: `layout,card` the page's frame (the
+rail, the menus, the list and its search, the card's column and its sheet; 2 to 4 minutes), and `section`, `regions`,
+`language`, `features` (landmarks, relations, review), `notes`, `parts` (the parts list) by themselves.
 
 ## Adding a check
 

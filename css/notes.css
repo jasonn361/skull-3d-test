@@ -171,7 +171,9 @@ body.my-notes-open #card { visibility: hidden; }
 .my-notes-name { min-width: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
 .my-notes-pages { flex: none; padding: 1px 8px; border-radius: 10px; background: var(--hover); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .my-notes-line { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.my-notes-empty { margin: 18px 4px; color: var(--muted); }
+.my-notes-empty, .my-notes-wait { margin: 18px 4px; color: var(--muted); }
+/* (said only when the list takes longer than a moment) */
+.my-notes-wait { animation: appear 160ms linear 400ms both; }
 /* brief 12 C: the search field, a part's first page beside its row, the button beside the section name */
 .my-notes-find {
   flex: none; display: block; width: 100%; min-height: 44px; margin: 0 0 8px; padding: 8px 12px; font: inherit; font-size: 16px;
@@ -183,8 +185,6 @@ body.my-notes-open #card { visibility: hidden; }
 .my-notes-row.has-thumb { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; }
 .my-notes-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
 .my-notes-row[hidden], .my-notes-retired[hidden], .my-notes-sec[hidden], .my-notes-group[hidden], .my-notes-kind[hidden], .my-notes-sec > .note-thumbs[hidden] { display: none; }
-#topbar .brand.has-quick { flex-direction: row; align-items: center; gap: 2px; }
-#topbar .brand .my-notes-quick { flex: none; width: 44px; height: 44px; }
 #my-notes-quick[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
 .my-notes-retired .note-thumbs, .my-notes-sec > .note-thumbs { margin: 6px 10px 8px; }
 .my-notes-text {
@@ -469,14 +469,6 @@ html.np-open #hint { display: none; }
   .np-dot, .note-bg-pic { forced-color-adjust: none; }
   .part-name .note-mark { forced-color-adjust: none; background: CanvasText; }
 }
-#topbar .brand.has-quick #title { flex: 1 1 auto; min-width: 0; }
-/* a phone: the section name keeps the room (My notes stays in the parts list) */
-@media (max-width: 479px) {
-  #topbar .brand .my-notes-quick { display: none; }
-}
-/* the section name did not fit beside it (main.js fitTitle): the name keeps the room */
-#topbar .brand.no-quick .my-notes-quick { display: none; }
-#topbar .brand.no-quick { flex-direction: column; }
 /* brief 12 F: the buttons over a label page's numbered tags (the tags themselves are drawn in the page) */
 .np-tag-hits { position: absolute; inset: 0; pointer-events: none; }
 .np-tag-hit { position: absolute; box-sizing: border-box; pointer-events: auto; touch-action: none; padding: 0; margin: 0; min-height: 0; min-width: 0; max-width: none; border-radius: 50%; background: transparent; border: 0; cursor: pointer; }

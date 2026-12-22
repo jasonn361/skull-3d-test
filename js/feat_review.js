@@ -818,13 +818,14 @@ class ReviewFeature {
     daily.append( el( 'h3', 'dash-h', t( 'dash_daily' ) ) );
     const due = plan ? plan.remaining : 0, fresh = plan ? plan.fresh.length : 0;
     const total = plan ? plan.list.length : 0;
-    daily.append( el( 'p', 'rv-today', total ? fill( t( due && fresh ? 'dash_daily_both' : due ? 'dash_daily_due' : 'dash_daily_new' ), { due, new: fresh } ) : t( 'dash_daily_none' ) ) );
+    // (a finished day: one line says so and names the next review's date; the button under it offers more)
+    const finished = !! plan && ! total;
+    daily.append( el( 'p', 'rv-today' + ( finished ? ' rv-done' : '' ), total ? fill( t( due && fresh ? 'dash_daily_both' : due ? 'dash_daily_due' : 'dash_daily_new' ), { due, new: fresh } ) : finished ? doneLine( plan ) : t( 'dash_daily_none' ) ) );
     if ( plan && plan.paused ) daily.append( el( 'p', 'rv-note', t( 'review_only_today' ) ) );
     const start = btn( total ? fill( t( 'dash_start_n' ), { n: total } ) : fill( t( 'dash_start_more' ), { n: QUICK_N } ), 'rv-primary', () => ( total ? this.begin() : this.beginQuiz( 'quick' ) ) );
     start.id = 'review-start';
     start.disabled = ! plan || ( ! total && ! ( this.engine && this.engine.q.size ) );
     daily.append( start );
-    if ( plan && ! total ) daily.append( el( 'p', 'rv-done', doneLine( plan ) ) );
     st.append( daily );
     if ( weak.length ) {
       const w = el( 'div', 'dash-card' );

@@ -75,9 +75,11 @@ const prefs = ( () => {
     outlines: s.outlines !== false,
     sheathOpen: s.sheathOpen !== false, // the front of the rectus sheath cut away, so that the six-pack shows
     // the look: `themeMode` is the choice made (light, dark, auto), kept only once one was made; without it the
-    // page follows the device. `theme` is the look last chosen by name (older copies of the app read it).
+    // page follows the device. `theme` is the look last chosen by name (older copies of the app read it). They wrote
+    // their own start, "dark", along with every other setting, so "dark" there says nothing, but "light" was a
+    // tap on Light: it stays (index.html, credits.html and cai-dat.html read the two the same way).
     theme: s.theme === 'light' ? 'light' : 'dark',
-    themeMode: oneOf( s.themeMode, THEME_MODES ) || undefined,
+    themeMode: oneOf( s.themeMode, THEME_MODES ) || ( s.theme === 'light' ? 'light' : undefined ),
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
     open: readOpen( s.open ), // the parts tree's open groups, per section: { skull: [ group ids ] }
   };
@@ -981,9 +983,9 @@ function wireSectionControls() {
   // the reload button and row are wired in wireControls (07.14's own, kept at the merge)
 }
 
-// When the section's name does not fit the title button (the upright iPad), the chevron goes
-// (the button still opens the list and says so to a screen reader), which gives the name its room.
-// Still too long: the My notes button beside it goes too (brief 12; My notes stays in the parts list).
+// The region's name at the head of the parts list: one line, or as many as it needs (several regions in view);
+// a word too long even then takes the chevron's room (the button still opens the picker and says so to a screen
+// reader).
 function fitTitle() {
   const btn = $( 'section-btn' ), name = btn?.querySelector( '.section-name' );
   if ( ! name ) return;
@@ -996,13 +998,9 @@ function fitTitle() {
     document.fonts?.ready?.then( () => fitTitle(), () => {} );
   }
   btn.classList.remove( 'tight', 'two' );
-  brand?.classList.remove( 'no-quick' );
   const over = () => name.scrollWidth > name.clientWidth + 0.5 || name.scrollHeight > name.clientHeight + 1;
-  // 2026-12-16 (audit: the chevron and My notes went from the upright iPad's bar): the name takes
-  // two lines first; only a name too long even then loses the chevron, then My notes
   if ( over() ) btn.classList.add( 'two' );
   if ( over() ) btn.classList.add( 'tight' );
-  if ( brand?.querySelector( '.my-notes-quick' ) && over() ) brand.classList.add( 'no-quick' );
 }
 
 // The address of the other section: the section and the language, and what the student has open

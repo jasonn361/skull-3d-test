@@ -1065,14 +1065,19 @@ class NotesFeature {
   // the part ids of each section's tree, top group by top group: { id, names, groups: [ { names, parts } ] }
   async trees() {
     if ( this.treeData ) return this.treeData;
+    return this.treeJob || ( this.treeJob = this.readTrees().finally( () => { this.treeJob = null; } ) );
+  }
+  async readTrees() {
+    // (a region made of other regions has no notes of its own: its members' are theirs)
+    // The files are asked for together: one after the other, My notes stood empty for that long on a slow line.
+    const regions = noteRegions();
+    const files = await Promise.all( regions.map( async ( section ) => {
+      try { const r = section.treeUrl ? await fetch( section.treeUrl, { cache: 'no-cache' } ) : null; return r && r.ok ? await r.json() : null; } catch ( e ) { return null; }
+    } ) );
     const out = [];
     this.sets = new Map();
-    // (a region made of other regions has no notes of its own: its members' are theirs)
-    for ( const section of noteRegions() ) {
-      let data = null;
-      try {
-        if ( section.treeUrl ) { const r = await fetch( section.treeUrl, { cache: 'no-cache' } ); if ( r.ok ) data = await r.json(); }
-      } catch ( e ) { data = null; }
+    for ( const [ i, section ] of regions.entries() ) {
+      const data = files[ i ];
       // (a layer's region has no name in the region list: its tree's name heads its notes)
       if ( data && data.label && typeof data.label === 'object' && t( section.labelKey ) === section.labelKey ) addSectionText( section.labelKey, data.label );
       const groups = [];
@@ -1152,6 +1157,7 @@ class NotesFeature {
     this.my = { el: panel, body, title, find, from: from || this.myBtn, open: new Set(), off: () => window.removeEventListener( 'keydown', key, true ) };
     this.myBtn.setAttribute( 'aria-expanded', 'true' );
     if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'true' );
+    if ( ! this.treeData ) body.append( el( 'p', 'my-notes-wait', t( 'my_notes_wait' ) ) );
     this.fillMyNotes();
     // upright, the parts list lies over the sheet's place: it closes, as it does for a card
     if ( this.app.WIDE && ! matchMedia( this.app.WIDE ).matches ) this.app.setDrawerOpen?.( false );

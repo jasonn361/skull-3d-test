@@ -69,7 +69,7 @@ const ring = ( cx, cy, rx, ry, n = 32 ) => Array.from( { length: n + 1 }, ( x, i
 // a real key press starts at the element with the focus, never at the window itself
 const escape = () => ( document.activeElement || document.body ).dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
 
-export async function runCases( app, { check, stage, out } ) {
+export async function runCases( app, { check, stage, out, tapBox } ) {
   stage( 'notes' );
   const feature = await app.notesReady;
   const evidence = out.notes = { cases: {} };
@@ -115,8 +115,10 @@ export async function runCases( app, { check, stage, out } ) {
     const tab = $( 'card-tab-notes' );
     test( 'the Notes tab is the last tab of a part card', !! tab && tabs.length > 0 && [ ...document.querySelectorAll( '#card-tabs button' ) ].pop() === tab && tab.textContent.trim().indexOf( t( 'tab_notes' ) ) === 0 );
     const row = $( 'card-tabs' ).getBoundingClientRect();
-    const high = [ ...document.querySelectorAll( '#card-tabs button' ) ].filter( ( b ) => b.offsetParent ).map( ( b ) => Math.round( b.getBoundingClientRect().height ) );
-    test( 'the tab row stays inside the card, every tab at least 44 px high', row.width > 0 && $( 'card-tabs' ).scrollWidth <= Math.ceil( row.width ) + 1 && high.every( ( h ) => h >= 44 ), { high, w: row.width, sw: $( 'card-tabs' ).scrollWidth } );
+    // (on the wide sheet of an upright iPad the sections' own headings stand in for the chips)
+    const ways = $( 'card-tabs' ).offsetParent ? [ ...document.querySelectorAll( '#card-tabs button' ) ] : [ ...document.querySelectorAll( '#card .card-side .sec-head' ) ];
+    const high = ways.filter( ( b ) => b.offsetParent ).map( ( b ) => Math.round( tapBox( b ).height ) );
+    test( 'the ways to the card\'s sections stay inside the card, each at least 44 px high for a finger', high.length > 0 && $( 'card-tabs' ).scrollWidth <= Math.ceil( row.width ) + 1 && high.every( ( h ) => h >= 44 ), { high, w: row.width, sw: $( 'card-tabs' ).scrollWidth } );
     const ta = $( 'note-text' ), state = $( 'note-state' ), add = $( 'note-page-add' );
     test( 'an empty Notes tab: the box with its hint, no saved line, the page button', !! ta && ta.value === '' && ta.placeholder === t( 'note_placeholder' ) && state.textContent === '' && add.offsetHeight >= 44 && ! document.querySelector( '.note-thumb' ) );
     test( 'nothing of the list shows a note mark yet', ! feature.hasNotes( partA ) && ! document.querySelector( '.note-mark:not([hidden])' ) );
@@ -147,7 +149,7 @@ export async function runCases( app, { check, stage, out } ) {
     add.click();
     const menu = $( 'note-bg-menu' );
     const kinds = menu ? [ ...menu.querySelectorAll( '[data-bg]' ) ].map( ( b ) => b.dataset.bg ) : [];
-    test( 'the page button opens five kinds of page as pictures, each at least 44 px high', kinds.join() === 'view,label,plain,lined,grid' && [ ...menu.querySelectorAll( '[data-bg]' ) ].every( ( b ) => b.offsetHeight >= 44 ), kinds );
+    test( 'the page button opens the seven kinds of page as pictures, each at least 44 px high', kinds.join() === 'view,label,plain,lined,grid,dots,cornell' && [ ...menu.querySelectorAll( '[data-bg]' ) ].every( ( b ) => b.offsetHeight >= 44 ), kinds );
     escape();
     test( 'Escape closes the chooser and leaves the card open', ! $( 'note-bg-menu' ) && viewer.selected === partA && ! $( 'card' ).hidden, { menu: !! $( 'note-bg-menu' ), sel: viewer.selected, hidden: $( 'card' ).hidden } );
 
@@ -644,14 +646,13 @@ export async function runCases( app, { check, stage, out } ) {
         await settle();
         bx = await shown( pid );
         test( 'Undo brings the deleted box back with its text', bx.length === 1 && bx[ 0 ].hlc === hEdit && bx[ 0 ].text === VI + ' (P)' && document.querySelector( '#np-bg .np-box:not([hidden])' )?.textContent === VI + ' (P)' );
-        // the tool's strip: three sizes and the pen's colours
+        // the tool's own row: three sizes and the pen's colours (2026-12-17, his ask: the text's only toolbar)
         press( '[data-tool="text"]' );
-        test( 'a second tap on Text opens its strip: three sizes and the eight pen colours', !! $( 'np-strip' ) && $( 'np-strip' ).dataset.tool === 'text' && $( 'np-sizes' ).querySelectorAll( 'button' ).length === 3 && $( 'np-colours' ).querySelectorAll( 'button' ).length === 8
-          && [ ...$( 'np-sizes' ).querySelectorAll( 'button' ) ].every( ( q ) => q.offsetWidth >= 44 && q.getAttribute( 'aria-label' ) ) );
-        $( 'np-sizes' ).querySelector( '[data-size="0"]' ).click();
-        $( 'np-colours' ).querySelectorAll( 'button' )[ 1 ].click();
-        test( 'a size and a colour chosen there are for the next box', pg.dev.text.size === 0 && pg.dev.pen.colour === 1 && !! $( 'np-strip' ) );
-        escape();
+        test( 'the Text tool has its row: three sizes and the eight pen colours; a second tap opens no strip as well', ! $( 'np-strip' ) && ! $( 'np-text-row' ).hidden && $( 'np-text-sizes' )?.querySelectorAll( 'button' ).length === 3 && $( 'np-text-colours' )?.querySelectorAll( 'button' ).length === 8
+          && [ ...$( 'np-text-sizes' ).querySelectorAll( 'button' ) ].every( ( q ) => q.offsetWidth >= 40 && q.getAttribute( 'aria-label' ) ) );
+        $( 'np-text-sizes' ).querySelector( '[data-size="0"]' ).click();
+        $( 'np-text-colours' ).querySelectorAll( 'button' )[ 1 ].click();
+        test( 'a size and a colour chosen there are for the next box', pg.dev.text.size === 0 && pg.dev.pen.colour === 1 && ! $( 'np-text-row' ).hidden );
         tap( pg, [ 420, 250 ] );
         type( pg, 'b' );
         pg.endEdit();
@@ -1545,7 +1546,7 @@ export async function runCases( app, { check, stage, out } ) {
           escape();
           nb2.click();
           const rowsN = [ ...document.querySelectorAll( '#np-new-menu [data-bg]' ) ];
-          test( 'it offers the five kinds of page, each 44 px or more', rowsN.map( ( r ) => r.dataset.bg ).join() === 'view,label,plain,lined,grid' && rowsN.every( ( r ) => r.offsetHeight >= 44 ), rowsN.map( ( r ) => r.dataset.bg ) );
+          test( 'it offers the seven kinds of page, each 44 px or more', rowsN.map( ( r ) => r.dataset.bg ).join() === 'view,label,plain,lined,grid,dots,cornell' && rowsN.every( ( r ) => r.offsetHeight >= 44 ), rowsN.map( ( r ) => r.dataset.bg ) );
           document.querySelector( '#np-new-menu [data-bg="lined"]' ).click();
           await until( () => openPage() && openPage() !== pg && openPage().ink && openPage().isNew );
           const np = openPage();

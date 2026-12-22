@@ -52,7 +52,8 @@ const progress = async ( page ) => {
 
 // ---- the old build: settings, two note pages with a line drawn on each, one starred, answers of a review round ----
 const base = srv.url + 'old/';
-const { page } = await L.openApp( browser, base, '?section=upper_limb&home=0', orient );
+// (a device in dark mode: the light look has to come from the setting)
+const { page } = await L.openApp( browser, base, '?section=upper_limb&home=0', orient, ( page ) => page.emulateMedia( { colorScheme: 'dark' } ) );
 await L.dismissHints( page );
 for ( const sel of [ '#lang-seg [data-lang="en"]', '#theme-seg [data-theme="light"]', '#look-seg [data-look="coded"]', '#btn-outlines', '#depth-seg [data-depth="all"]', '#ghost-seg [data-ghost="off"]' ] ) await click( page, sel, 400 );
 const vp = page.viewportSize();
