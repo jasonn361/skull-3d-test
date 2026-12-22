@@ -117,6 +117,26 @@
   {
    "id": "neck_organs",
    "url": "content/neck_organs/pack.json"
+  },
+  {
+   "id": "cut_tibia",
+   "url": "content/cut_tibia/pack.json"
+  },
+  {
+   "id": "cut_fibula",
+   "url": "content/cut_fibula/pack.json"
+  },
+  {
+   "id": "cut_humerus",
+   "url": "content/cut_humerus/pack.json"
+  },
+  {
+   "id": "cut_radius",
+   "url": "content/cut_radius/pack.json"
+  },
+  {
+   "id": "cut_ulna",
+   "url": "content/cut_ulna/pack.json"
   }
  ]
 }

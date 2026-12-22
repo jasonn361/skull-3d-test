@@ -23,6 +23,7 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
+from long_cut import SPECS, long_bone_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
 
@@ -482,7 +483,23 @@ REGIONS = {
                       ('vault_front', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB, which='front'), 17),
                       ('vault_block', lambda lv, rng: parietal_block(lv, rng, SKULL_GLB), 19)],
 }
+ARM_GLB = os.path.join(ROOT, 'models', 'upper_limb', 'upper_limb_full.glb')
+LONG_ORDER = ['bc_articular_cartilage', 'bc_periosteum', 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line',
+              'bc_endosteum', 'bc_yellow_marrow', 'bc_nutrient_foramen', 'bc_nutrient_artery',
+              'bc_epiphysis', 'bc_metaphysis', 'bc_diaphysis', 'bc_marrow_cavity']
+# the other long bones (tools/bone_tissue/long_cut.py): region cut_<bone>, the two halves side by side
+for _bone, _spec in SPECS.items():
+    _glb = ARM_GLB if _spec['limb'] == 'upper' else GLB
+    PLACE[_bone] = translate(0.0, 0.0, 0.0)
+    PLACE[_bone + '_front'] = translate(_spec['gap'], 0.0, 0.0)
+    REGIONS['cut_' + _bone] = [
+        (_bone, lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s), 23),
+        (_bone + '_front', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, half='front'), 23)]
+    if _spec.get('window'):      # a thin bone: one end of the same cut enlarged beside the halves
+        PLACE[_bone + '_piece'] = translate(_spec['piece_x'], 0.0, 0.0)
+        REGIONS['cut_' + _bone].append((_bone + '_piece', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, window=s['window']), 23))
 PIECE_OF = {}
+PIECE_BOX = {}
 
 
 def build(level, region):
@@ -493,6 +510,9 @@ def build(level, region):
         for pid, m in fn(lv, rng).items():
             m = m.transformed(PLACE[piece])
             key = JOIN.get(pid, pid)
+            if piece.endswith('_piece'):      # the enlarged piece's box: fine parts are framed on it (build_content.py)
+                bx = PIECE_BOX.setdefault((level, region), [m.pos.min(0), m.pos.max(0)])
+                bx[0], bx[1] = np.minimum(bx[0], m.pos.min(0)), np.maximum(bx[1], m.pos.max(0))
             PIECE_OF.setdefault((region, key), set()).add(piece)
             out[key] = out[key].add(m) if key in out else m
     return out
@@ -516,16 +536,19 @@ ORDER = {
 
 
 def main():
-    report = {}
-    for region in REGIONS:
+    rp = os.path.join(os.path.dirname(__file__), 'models_report.json')
+    only = sys.argv[1:]          # region ids to rebuild; none = all
+    report = json.load(open(rp)) if only else {}
+    for region in (only or REGIONS):
         out_dir = os.path.join(ROOT, 'models', region)
         os.makedirs(out_dir, exist_ok=True)
         report[region] = {}
         for level in LEVELS:
             parts = build(level, region)
-            missing = set(ORDER[region]) ^ set(parts)
+            order = ORDER.get(region) or [p for p in LONG_ORDER if p in parts]
+            missing = set(order) ^ set(parts)
             assert not missing, (region, missing)
-            rows = [(pid, parts[pid]) for pid in ORDER[region]]
+            rows = [(pid, parts[pid]) for pid in order]
             path = os.path.join(out_dir, f'{region}_{level}.glb')
             size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
             rep = report[region][level] = {'bytes': size, 'parts': {}}
@@ -533,9 +556,11 @@ def main():
                 rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
                                      'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
                                      'pieces': sorted(PIECE_OF.get((region, pid), []))}
+            if (level, region) in PIECE_BOX:
+                rep['piece_box'] = [round(float(v), 4) for v in np.concatenate(PIECE_BOX[(level, region)])]
             rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
             print(region, level, rep['triangles'], 'triangles', size, 'bytes')
-    with open(os.path.join(os.path.dirname(__file__), 'models_report.json'), 'w') as f:
+    with open(rp, 'w') as f:
         json.dump(report, f, indent=1)
 
 
