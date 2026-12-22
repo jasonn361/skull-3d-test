@@ -24,6 +24,21 @@ export const carriedCheck = async (id) => {
       // the resting shape: the engine keeps it on a bent geometry (a motion may begin away from rest, the hip bent
       // before the gluteus maximus straightens it, so the shape at the slider's start is not the resting one)
       const g0 = q.mesh.geometry, r0 = g0.userData.bent && g0.userData.restPos ? g0.userData.restPos : g0.getAttribute('position').array, now = q.mesh.geometry.getAttribute('position').array, W = q.mesh.matrix.elements; let worst = 0, on = 0;
+      // a ligament that brings its own shares (js/follow_shares.js) goes by those: a point that belongs to one bone, as its
+      // ends do, must be where that bone took it, also when the bone stood still
+      const own = g0.userData.follow;
+      if (own) {
+        for (let i = 0; i < r0.length; i += 9) {
+          const p = i / 3, b = own.bones[own.i[p * 4]], M = v.parts.get(b)?.mesh?.matrix.elements;
+          if (own.w[p * 2] < 0.98 * 65535 || !M) continue;
+          if (isMoved.has(b)) { on++; pts++; }
+          const want = ap(M, r0[i], r0[i + 1], r0[i + 2]), got = ap(W, now[i], now[i + 1], now[i + 2]);
+          worst = Math.max(worst, Math.hypot(want[0] - got[0], want[1] - got[1], want[2] - got[2]));
+        }
+        if (on) layers.add(q.def.layer);
+        if (worst > 0.002) left.push(k + ' ' + (worst * 1000).toFixed(1) + ' mm off its own bone');
+        continue;
+      }
       for (let i = 0; i < r0.length; i += 9) {
         const x = r0[i], y = r0[i + 1], z = r0[i + 2], cx = Math.floor(x / H), cy = Math.floor(y / H), cz = Math.floor(z / H); const nearB = new Map();
         for (let a = -2; a <= 2; a++) for (let c = -2; c <= 2; c++) for (let d = -2; d <= 2; d++) { const l = hash.get((cx + a) + ',' + (cy + c) + ',' + (cz + d)); if (!l) continue;
