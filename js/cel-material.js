@@ -88,6 +88,7 @@ uniform vec3 uTendonShade;
 uniform float uTendonK;
 uniform vec2 uSmoothAB;    // smooth shading: the light in full shade, and what the light adds
 uniform float uSmoothN;    // smooth shading: share of the ordinary normal (the rest is the shape normal)
+uniform float uSmoothWarm; // smooth shading: 1 = shade towards the part's own shade tone (all but muscles)
 uniform float uSmooth;     // 1 = smooth light and shade (muscles), 0 = the flat cel tones
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
@@ -285,8 +286,12 @@ void main() {
   float dl = dot( gs, uLightDir );
   float sh = mix( 1.0, uSmoothAB.x + uSmoothAB.y * max( dl, 0.0 ) + 0.10 * max( - dl, 0.0 ), uSmooth );
   float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth;
-  vec3 sm = uBase * sh + gl2;
-  sm = mix( sm, uMid * ( 0.25 + 0.7 * sh ), hollow * uHollowMid );
+  // (bones, teeth, ligaments, nerves: from the part's own warm shade tone to its base tone, so that the side away
+  // from the light keeps the colour of the part and does not go grey)
+  float lw = pow( max( dl, 0.0 ), 0.8 );
+  vec3 sm = mix( uBase * sh, mix( uShade * 0.86, uBase * 1.05, lw ), uSmoothWarm ) + gl2;
+  // hollows (eye sockets, nose): a clear step darker, still under the light
+  sm = mix( sm, mix( uMid * ( 0.25 + 0.7 * sh ), mix( uShade * 0.62, uMid * 0.9, lw ), uSmoothWarm ), hollow * uHollowMid );
   sm = mix( sm, deep * ( 0.8 + 0.2 * sh ), cav * uCavShow );
   sm = mix( sm, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) );
   col = mix( col, sm, uSmooth );
@@ -446,6 +451,7 @@ export function makeCelMaterial( isTooth, style, debug ) {
       uTendonShade: { value: new THREE.Color( '#CFC5B6' ) },
       uTendonK: { value: 0.86 },
       uSmooth: { value: 0 },
+      uSmoothWarm: { value: 0 },
       uSmoothN: { value: 1 },
       uSmoothAB: { value: new THREE.Vector2( 0.20, 1.22 ) },
       uMid: { value: new THREE.Color() },

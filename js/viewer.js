@@ -564,7 +564,7 @@ export class Viewer {
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
       // every layer is shaded smoothly (person, 2026-12-22); the cut views of "See inside" stay flat, as textbook
       // diagrams of a cut are drawn. ?smooth=none shows the flat look (a look check, not a setting)
-      { const sm = new URLSearchParams( location.search ).get( 'smooth' ); mat.uniforms.uSmooth.value = sm === 'none' || this.section.cutOf ? 0 : 1; if ( def.material !== 'muscle' ) { mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 ); mat.uniforms.uSmoothN.value = Number( new URLSearchParams( location.search ).get( 'sn' ) ?? 0.7 ); } }
+      { const sm = new URLSearchParams( location.search ).get( 'smooth' ); mat.uniforms.uSmooth.value = sm === 'none' || this.section.cutOf ? 0 : 1; if ( def.material !== 'muscle' ) { mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 ); mat.uniforms.uSmoothWarm.value = 1; mat.uniforms.uSmoothN.value = Number( new URLSearchParams( location.search ).get( 'sn' ) ?? 0.5 ); } }
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
