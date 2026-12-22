@@ -31,6 +31,9 @@ IN = {'superior': (0.62, 0.78), 'middle': (0.85, 0.53)}
 FANS = ('superior', 'middle', 'inferior')
 # the bones and cartilages each one arises from (VTT p. 187, 188): there it stays
 ON = {'superior': ['sphenoid_bone', 'mandible', 'occipital_bone'], 'middle': ['hyoid_bone'], 'inferior': ['larynx.thyroid_cartilage', 'larynx.cricoid_cartilage']}
+# the two that run down inside the tube's wall (VTT p. 188: the inner, lengthwise layer; the palatopharyngeus: TeachMeAnatomy "The
+# Pharynx", testyhoc.vn "Hầu"): the closing wall takes them along, or they come out through it
+INSIDE = {'stylopharyngeus': ['temporal_bone_{s}', 'larynx.thyroid_cartilage'], 'palatopharyngeus': ['palatine_bone_{s}', 'maxilla_{s}', 'larynx.thyroid_cartilage']}
 
 
 def pharynx():
@@ -40,14 +43,15 @@ def pharynx():
     on = lambda i: {'glide': False, 'on': ON[i.split('.')[1].split('_')[0]]}
     mv = {}
     for k in FANS: mv |= both(k, [R5([0, 0, d * MM]) for d in FORWARD[k]])
-    J['pharynx_back'] = {'at': [R5(np.array(p) * MM) for p in BACK], 'parts': {i: {'core': 0.002, 'reach': 0.02, **on(i)} for i in ids}, 'move': mv}
+    inside = lambda s, reach: {f'muscle.{k}_{s}': {'core': 0.002, 'reach': reach, 'glide': False, 'leads': False, 'on': [b.format(s=s) for b in v]} for k, v in INSIDE.items()}
+    J['pharynx_back'] = {'at': [R5(np.array(p) * MM) for p in BACK], 'parts': {i: {'core': 0.002, 'reach': 0.02, **on(i)} for i in ids} | inside('r', 0.02) | inside('l', 0.02), 'move': mv}
     for s in 'rl':
         x = -1 if s == 'l' else 1   # (the lines are the right side's)
         f = lambda v: R5([v[0] * x * MM, v[1] * MM, v[2] * MM])
         mv = {}
         for k in FANS[:2]: mv |= both(k, [f([d * IN[k][0], 0, d * IN[k][1]]) for d in INWARD[k]])
         # (the inferior one's sides stand on the larynx: only its back comes forward)
-        J[f'pharynx_side_{s}'] = {'at': [f(p) for p in SIDE], 'parts': {i: {'core': 0.002, 'reach': 0.016, **on(i), **({'leads': False} if 'inferior' in i else {})} for i in ids if i.endswith('_' + s)}, 'move': mv}
+        J[f'pharynx_side_{s}'] = {'at': [f(p) for p in SIDE], 'parts': {i: {'core': 0.002, 'reach': 0.016, **on(i), **({'leads': False} if 'inferior' in i else {})} for i in ids if i.endswith('_' + s)} | inside(s, 0.016), 'move': mv}
     for k in FANS:
         for s in 'rl':
             M[f'contract.{k}_pharyngeal_constrictor_{s}'] = {'amount': 0}

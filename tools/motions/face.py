@@ -47,6 +47,12 @@ LIDS_MEET = [[-0.0435, 1.5892, 0.0690], [-0.0390, 1.5880, 0.0748], [-0.0350, 1.5
 # the edge of the upper eyelid, and how far below it the lower lid's edge lies
 LID = [[-0.0440, 1.5897, 0.0673], [-0.0393, 1.5950, 0.0753], [-0.0351, 1.5963, 0.0782], [-0.0310, 1.5966, 0.0796], [-0.0269, 1.5961, 0.0792], [-0.0229, 1.5946, 0.0781], [-0.0186, 1.5919, 0.0760], [-0.0154, 1.5893, 0.0742]]
 LID_LOW = [[-0.0438, 1.5887, 0.0677], [-0.0391, 1.5861, 0.0738], [-0.0351, 1.5850, 0.0759], [-0.0310, 1.5846, 0.0771], [-0.0270, 1.5847, 0.0774], [-0.0229, 1.5859, 0.0768], [-0.0189, 1.5874, 0.0760], [-0.0153, 1.5884, 0.0737]]
+# the upper lid half way up (5 mm over its edge): it comes down round the eye, not straight through where the eyeball lies
+LID_FRONT = [[-0.0420, 1.5945, 0.0705], [-0.0392, 1.5988, 0.0735], [-0.0351, 1.6005, 0.0760], [-0.0310, 1.6010, 0.0772], [-0.0269, 1.6005, 0.0770], [-0.0229, 1.5990, 0.0758], [-0.0190, 1.5965, 0.0745]]
+# the levator palpebrae from its origin to its front edge, along its middle, and on behind the closed lid: it runs along this
+# line, over the superior rectus under it
+LIFTER = [[-0.0155, 1.6037, 0.0320], [-0.0195, 1.6032, 0.0380], [-0.0220, 1.6036, 0.0430], [-0.0245, 1.6049, 0.0480], [-0.0265, 1.6062, 0.0530], [-0.0285, 1.6073, 0.0580], [-0.0300, 1.6078, 0.0625], [-0.0308, 1.6076, 0.0665], [-0.0310, 1.6065, 0.0700], [-0.0310, 1.6046, 0.0730], [-0.0310, 1.6026, 0.0752], [-0.0310, 1.6006, 0.0764]]
+LIFTER_ON = [[-0.0310, 1.5980, 0.0751], [-0.0310, 1.5940, 0.0749], [-0.0310, 1.5900, 0.0749], [-0.0310, 1.5865, 0.0746]]
 # the eyebrow: between the two brows, its inner end, then outwards along the upper edge of the orbicularis oculi
 BROW = [[-0.0040, 1.6190, 0.0868], [-0.0105, 1.6080, 0.0822], [-0.0190, 1.6130, 0.0850], [-0.0300, 1.6162, 0.0832], [-0.0410, 1.6148, 0.0766], [-0.0495, 1.6110, 0.0668]]
 # edges that are held: the frontalis in the galea, the occipitalis on the upper nuchal line, the temporoparietalis above the ear
@@ -135,6 +141,14 @@ def build():
     for q in np.array(TEMPOROPARIETALIS_TOP):
         n, d = u(q - HEAD), np.subtract(EAR, q)
         side.append(5 * np.linalg.norm(d) / 0.098 * u(d - n * (d @ n)))
+    # the eye shut (the start of the lifter's Play): the edge of the lid down by 1.2 of the opening, the lid's middle round the
+    # eye with it, the lifter longer by 12 mm along its own line (each point by its share of the length)
+    shut = 1.2 * (np.array(LID_LOW) - np.array(LID)) / MM
+    front = [[0, 0.7 * np.interp(-q[0], [-x[0] for x in LID[::-1]], [d[1] for d in shut[::-1]]), 2.8] for q in LID_FRONT]
+    run = np.array(LIFTER + LIFTER_ON); far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(run, axis=0), axis=1))]
+    at_ = lambda x: np.array([np.interp(x, far, run[:, k]) for k in range(3)])
+    full = far[len(LIFTER) - 1]
+    longer = [(at_(x + 12 * MM * x / full) - at_(x)) / MM for x in far[:len(LIFTER)]]
     way = CORNER - ORIGIN['buccinator']
     cheek = [corner['buccinator'] * np.clip((np.array(q) - ORIGIN['buccinator']) @ way / (way @ way), 0, 1) + [d, 0, 0] for q, d in zip(CHEEK, CHEEK_IN)]
     J, M, H = {}, {}, {}
@@ -152,8 +166,10 @@ def build():
         J[f'lower_lip_{s}'] = {'at': [f(x) for x in LOWER],
             'parts': {p('depressor_labii_inferioris'): {**fx('depressor_labii_inferioris'), 'core': LIP['core']}, **lips(LIP), p('platysma'): {'reach': 0}, p('mentalis'): {'reach': 0}}, 'move': mv(lower)}
         J[f'cheek_{s}'] = {'at': [f(x) for x in CHEEK], 'parts': {p('buccinator'): {'core': 0.004, 'reach': 0.014, 'glide': False}}, 'move': mv({'buccinator': cheek})}
-        J[f'eyelid_{s}'] = {'at': [f(x) for x in LID], 'parts': {p('orbicularis_oculi'): {'core': 0.0015, 'reach': 0.013}, p('levator_palpebrae_superioris'): fx('levator_palpebrae_superioris')},
-            'move': mv({'levator_palpebrae_superioris': 1.2 * (np.array(LID) - np.array(LID_LOW)) / MM})}
+        lid = lambda at, parts, d: {'at': [f(x) for x in at], 'parts': parts, 'move': mv({'levator_palpebrae_superioris': -np.array(d)})}
+        J[f'eyelid_{s}'] = lid(LID, {p('orbicularis_oculi'): {'core': 0.0015, 'reach': 0.013}, p('levator_palpebrae_superioris'): {'reach': 0}}, shut)
+        J[f'eyelid_front_{s}'] = lid(LID_FRONT, {p('orbicularis_oculi'): {'core': 0.001, 'reach': 0.007}, p('levator_palpebrae_superioris'): {'reach': 0}}, front)
+        J[f'lifter_{s}'] = lid(LIFTER, {p('levator_palpebrae_superioris'): {'core': 0.005, 'reach': 0.0145, 'glide': False}}, longer)
         J[f'eyebrow_{s}'] = {'at': [f(x) for x in BROW],
             'parts': {p('frontalis'): {'fixed': [f(x) for x in FRONTALIS_TOP]}, **{p(k): fx(k) for k in ('corrugator_supercilii', 'procerus')}, p('orbicularis_oculi'): {'core': 0.004, 'reach': 0.0125, 'leads': False}}, 'move': mv(brow)}
         J[f'scalp_{s}'] = {'at': [f(x) for x in GALEA],
