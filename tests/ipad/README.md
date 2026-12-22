@@ -14,6 +14,7 @@ landscape 1080x810), with touch only, and go through:
 | `fillin` | a fill-in (label) page makes all its figure pages at once, no "Next figures" button, Show answers works |
 | `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
+| `answers` | after a test every question is listed with its own right answer, in words: the data of every view in both languages (`tools/right_answers/check.mjs`, 5 s, also runs by itself), then on the screen the list of misses and the same test opened again from the dashboard (portrait) |
 | `language` | the English view has no Vietnamese text (main view, every card tab, review dashboard) and switching back gives the Vietnamese view |
 | `readable` | every text can be read in the Light and in the Dark setting: the Home Screen hint card in each of its forms, the first hint, messages, the new version message and the main screens (region picker, Display menu, parts list, part card and its tabs, note page and its menus, My notes, review and a question); each text's colour is measured against what is painted behind it and must reach 4.3:1, or 2.9:1 for large text (portrait) |
 | `flaky` | a server error (HTTP 503) on one file: passing errors are asked again and everything loads; a layer whose files stay missing (the larynx cartilages, the leg's muscles) is left out, the rest works, and a note in the page's language names the layer with a "Try again" (portrait) |
@@ -30,6 +31,11 @@ landscape 1080x810), with touch only, and go through:
 | `round` | a round of questions fills the screen; leaving it goes back to where it was started |
 | `phone` | a phone, upright (390x844) and on its side (844x390), by real taps: list, card, layers, look, language, turning it |
 | `fit` | every label fits its box in Vietnamese and in English, nothing lies over anything else, each highlight is as large as its box (measured by `fit_audit.mjs`), on an iPad and a phone |
+| `keepview` | a region or a layer added or taken away keeps the angle, the zoom, the selected part and what is hidden (portrait) |
+| `inview` | after a change to other regions something of the model is always in the picture (portrait) |
+| `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them (portrait) |
+| `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
+| `outlinesoff` | with Outlines off nothing has an outline: a selected bone, muscle or landmark, a note picture; switched on again it is all back (portrait) |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 

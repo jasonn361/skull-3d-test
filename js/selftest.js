@@ -342,34 +342,36 @@ export async function runSelfTest( app ) {
     const named1 = () => ( inner && inner.namedMesh.visible ? 1 : 0 );
     app.setOutlines( true );
     viewer.renderNow();
-    const callsOn = viewer.lastInfo.calls, hullsOn = hulls(), linesOn = innerOn(), namedOn = named1();
+    // (the selected part's blue line and its rim: one call each)
+    const marks = () => ( viewer.selLine?.visible ? 1 : 0 ) + ( viewer.selRim?.visible ? 1 : 0 );
+    const callsOn = viewer.lastInfo.calls, hullsOn = hulls(), linesOn = innerOn(), namedOn = named1(), marksOn = marks();
     // the ink outlines (edge-ink.js): one full-screen pass, and the parts drawn once more off
     // screen in place of the hulls (as many draws as there were hulls)
     const ink = viewer.ink, inkOn = ink && ink.mesh.visible ? 1 : 0;
     const inkFacts = ink ? ink.facts() : null, buf = viewer.renderer.getDrawingBufferSize( viewer.camera.position.clone() );
     app.setOutlines( false );
     viewer.renderNow();
-    const callsOff = viewer.lastInfo.calls, hullsOff = hulls(), linesOff = innerOn();
+    const callsOff = viewer.lastInfo.calls, hullsOff = hulls(), linesOff = innerOn(), marksOff = marks();
     const inkOff = ink && ink.mesh.visible ? 1 : 0;
     app.setOutlines( true );
     out.drawCalls = { outlinesOn: callsOn, outlinesOff: callsOff };
     out.innerLines = inner ? inner.facts : null;
-    // exactly the hulls of the parts that are not selected go (103 -> 53 with the mandible
-    // selected), and the inner lines' one call when no part keeps its outline; the fallback toon
+    // every hull goes, the selected part's and its blue line too (person 2026-12-19: outlines off means none at all),
+    // and the inner lines' one call; the fallback toon
     // material draws no outlines, so with shader=toon the toggle changes nothing (an unforced
     // fallback fails here and in 'cel shader in use')
     check( 'outlines toggle', forcedToon ? callsOff === callsOn
-      : ( ! viewer.fallback && hullsOff === ( viewer.selected ? 1 : 0 ) && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff + linesOn - linesOff + inkOn - inkOff ),
-    callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff + ', inner lines ' + linesOn + ' -> ' + linesOff + ', ink ' + inkOn + ' -> ' + inkOff );
+      : ( ! viewer.fallback && hullsOff === 0 && marksOff === 0 && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff + linesOn - linesOff + inkOn - inkOff + marksOn - marksOff ),
+    callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff + ', inner lines ' + linesOn + ' -> ' + linesOff + ', ink ' + inkOn + ' -> ' + inkOff + ', blue line and rim ' + marksOn + ' -> ' + marksOff );
     // ink outlines: on with the outlines (not with the fallback look or ink=0), their off-screen
     // picture as large as the frame, every shown part drawn into it; off with the outlines
     out.ink = inkFacts;
     check( 'ink outlines', forcedToon || ( ink && ! ink.enabled ) ? inkOn === 0 && inkOff === 0
       : ( inkOn === 1 && inkOff === 0 && ! inkFacts.failed && inkFacts.w === buf.x && inkFacts.h === buf.y && inkFacts.calls === hullsOn ),
     JSON.stringify( inkFacts ) + ', frame ' + buf.x + ' x ' + buf.y + ', parts ' + hullsOn );
-    // inner lines: found for the level on screen, drawn with the outlines, kept with the selected part's outline
+    // inner lines: found for the level on screen, drawn with the outlines, gone with them
     check( 'inner lines', forcedToon ? linesOn === 0
-      : ( !! inner?.facts[ viewer.level ]?.edges && linesOn === 1 + namedOn && linesOff === ( viewer.selected ? 1 + namedOn : 0 ) ),
+      : ( !! inner?.facts[ viewer.level ]?.edges && linesOn === 1 + namedOn && linesOff === 0 ),
     JSON.stringify( inner?.facts[ viewer.level ] || null ) + ', drawn ' + linesOn + ' -> ' + linesOff );
     out.namedLines = inner ? inner.namedFacts : null;
     if ( wantNamed ) check( 'named anatomy lines: read, laid on the level on screen and drawn with the outlines',

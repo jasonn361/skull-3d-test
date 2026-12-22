@@ -343,8 +343,9 @@ export function questionView( view, ctx ) {
     }
     box.append( list );
   } else if ( view.kind === 'name_it' ) {
-    // the item is shown on the model; she picks its name from four, or types it
-    box.append( el( 'p', 'rv-prompt', view.prompt ? t( view.prompt ) : '' ) );
+    // the item is shown on the model; she picks its name from four, or types it (the question's own
+    // prompt, when the file gives one, in place of the fixed one: as for every other kind)
+    box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) );
     const settle = ( v, list ) => {
       after.append( verdictLine( v.ok ) );
       if ( hide ) { finish(); return; }

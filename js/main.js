@@ -403,7 +403,7 @@ async function start() {
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
   // (a cut view is drawn without ink lines: its fine structures, the trabeculae, would be lost under them)
-  viewer.setOutlines( state.outlines && ! section.cutOf );
+  viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
   if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
@@ -865,7 +865,7 @@ function setAuto( on ) {
 }
 
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
-function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf ); if ( persist ) save( 'outlines' ); syncControls(); }
+function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines ); if ( persist ) save( 'outlines' ); syncControls(); }
 // (redesign) The look changes in one frame, everywhere at once. The short colour fades that buttons and panels
 // have for their own states would each run their own way through it (light words on a panel that is still
 // light), so they are off while it changes: html.look-flip, css/app.css. The rail's switch keeps its own motion.
