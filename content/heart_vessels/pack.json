@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "heart_vessels",
+ "section": "heart_vessels",
+ "label": {
+  "vi": "Mạch máu của tim",
+  "en": "Vessels of the heart"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/heart_vessels/manifest.json",
+  "landmarks": "models/heart_vessels/landmarks.json",
+  "regions": "models/heart_vessels/landmark_regions.json"
+ },
+ "vi_draft": false
+}

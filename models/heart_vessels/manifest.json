@@ -1,0 +1,413 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "heart_vessels",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.029898,
+   1.240054,
+   -0.017957
+  ],
+  "max": [
+   0.082807,
+   1.335907,
+   0.079075
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/heart_vessels/vessels_low.glb",
+   "triangles": 6490,
+   "vertices": 3439,
+   "bytes": 257548,
+   "bbox": {
+    "min": [
+     -0.029841,
+     1.240042,
+     -0.017957
+    ],
+    "max": [
+     0.082873,
+     1.335883,
+     0.079207
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/heart_vessels/vessels_medium.glb",
+   "triangles": 15994,
+   "vertices": 8191,
+   "bytes": 599728,
+   "bbox": {
+    "min": [
+     -0.029942,
+     1.240047,
+     -0.017957
+    ],
+    "max": [
+     0.082794,
+     1.335932,
+     0.079051
+    ]
+   }
+  },
+  "full": {
+   "file": "models/heart_vessels/vessels_full.glb",
+   "triangles": 39044,
+   "vertices": 19716,
+   "bytes": 1429596,
+   "bbox": {
+    "min": [
+     -0.029898,
+     1.240054,
+     -0.017957
+    ],
+    "max": [
+     0.082807,
+     1.335907,
+     0.079075
+    ]
+   }
+  }
+ },
+ "classes": {
+  "artery": {
+   "en": "Arteries",
+   "vi": "Động mạch"
+  },
+  "vein": {
+   "en": "Veins",
+   "vi": "Tĩnh mạch"
+  }
+ },
+ "parts": [
+  {
+   "id": "artery.right_coronary",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Right coronary artery",
+   "vi": "Động mạch vành phải",
+   "color": "#C8463C",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Right coronary artery, Right inferolateral branch of right coronary artery, FMA3840, FMA71669, built: sinuatrial nodal branch",
+   "triangles": {
+    "low": 1440,
+    "medium": 3688,
+    "full": 11904
+   },
+   "bbox": {
+    "min": [
+     -0.029898,
+     1.240394,
+     -0.009638
+    ],
+    "max": [
+     0.077026,
+     1.335907,
+     0.078919
+    ]
+   },
+   "center": [
+    0.023564,
+    1.28815,
+    0.034641
+   ]
+  },
+  {
+   "id": "artery.left_coronary",
+   "class": "artery",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Left coronary artery",
+   "vi": "Động mạch vành trái",
+   "color": "#B5382F",
+   "natural": "#C8463C",
+   "material": "vessel",
+   "source_object": "Left coronary artery, Anterior interventricular artery, Circumflex artery of heart, Septal branches of anterior interventricular artery, FMA3862",
+   "triangles": {
+    "low": 1254,
+    "medium": 3210,
+    "full": 9512
+   },
+   "bbox": {
+    "min": [
+     0.021465,
+     1.245012,
+     -0.010879
+    ],
+    "max": [
+     0.082807,
+     1.332576,
+     0.079075
+    ]
+   },
+   "center": [
+    0.052136,
+    1.288794,
+    0.034098
+   ]
+  },
+  {
+   "id": "vein.great_cardiac",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Great cardiac vein",
+   "vi": "Tĩnh mạch vành lớn",
+   "color": "#5C89C6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Great cardiac vein, Coronary sinus, Inferior vein of left ventricle",
+   "triangles": {
+    "low": 1160,
+    "medium": 2974,
+    "full": 6280
+   },
+   "bbox": {
+    "min": [
+     0.022297,
+     1.243013,
+     -0.016849
+    ],
+    "max": [
+     0.081228,
+     1.318259,
+     0.077693
+    ]
+   },
+   "center": [
+    0.051763,
+    1.280636,
+    0.030422
+   ]
+  },
+  {
+   "id": "vein.coronary_sinus",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Coronary sinus",
+   "vi": "Xoang tĩnh mạch vành",
+   "color": "#345C96",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Coronary sinus",
+   "triangles": {
+    "low": 332,
+    "medium": 332,
+    "full": 332
+   },
+   "bbox": {
+    "min": [
+     0.000744,
+     1.25902,
+     -0.009596
+    ],
+    "max": [
+     0.026308,
+     1.268727,
+     0.013835
+    ]
+   },
+   "center": [
+    0.013526,
+    1.263874,
+    0.00212
+   ]
+  },
+  {
+   "id": "vein.anterior_cardiac",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Anterior cardiac veins",
+   "vi": "Các tĩnh mạch tim trước",
+   "color": "#6E98D0",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "????????",
+   "triangles": {
+    "low": 448,
+    "medium": 1148,
+    "full": 1760
+   },
+   "bbox": {
+    "min": [
+     -0.016396,
+     1.256129,
+     0.062598
+    ],
+    "max": [
+     0.032859,
+     1.31004,
+     0.079036
+    ]
+   },
+   "center": [
+    0.008232,
+    1.283085,
+    0.070817
+   ]
+  },
+  {
+   "id": "vein.middle_cardiac",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Middle cardiac vein",
+   "vi": "Tĩnh mạch tim giữa",
+   "color": "#4370AE",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Middle cardiac vein",
+   "triangles": {
+    "low": 648,
+    "medium": 1662,
+    "full": 3840
+   },
+   "bbox": {
+    "min": [
+     0.005308,
+     1.240054,
+     0.006351
+    ],
+    "max": [
+     0.073867,
+     1.262374,
+     0.061271
+    ]
+   },
+   "center": [
+    0.039588,
+    1.251214,
+    0.033811
+   ]
+  },
+  {
+   "id": "vein.small_cardiac",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Small cardiac vein",
+   "vi": "Tĩnh mạch tim nhỏ",
+   "color": "#4A78B8",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "????????",
+   "triangles": {
+    "low": 504,
+    "medium": 1294,
+    "full": 2184
+   },
+   "bbox": {
+    "min": [
+     -0.019584,
+     1.243471,
+     0.008053
+    ],
+    "max": [
+     0.057366,
+     1.268023,
+     0.061118
+    ]
+   },
+   "center": [
+    0.018891,
+    1.255747,
+    0.034585
+   ]
+  },
+  {
+   "id": "vein.posterior_of_left_ventricle",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Posterior vein of the left ventricle",
+   "vi": "Tĩnh mạch sau của tâm thất trái",
+   "color": "#3D69A6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "Inferior vein of left ventricle (//Posterior '')",
+   "triangles": {
+    "low": 456,
+    "medium": 1174,
+    "full": 2720
+   },
+   "bbox": {
+    "min": [
+     0.019088,
+     1.240642,
+     -0.010712
+    ],
+    "max": [
+     0.079647,
+     1.262071,
+     0.047724
+    ]
+   },
+   "center": [
+    0.049368,
+    1.251357,
+    0.018506
+   ]
+  },
+  {
+   "id": "vein.oblique_of_left_atrium",
+   "class": "vein",
+   "layer": "vessel",
+   "side": "none",
+   "en": "Oblique vein of the left atrium",
+   "vi": "Tĩnh mạch chếch của tâm nhĩ trái",
+   "color": "#5C89C6",
+   "natural": "#4A78B8",
+   "material": "vessel",
+   "source_object": "built: oblique vein of left atrium",
+   "triangles": {
+    "low": 248,
+    "medium": 512,
+    "full": 512
+   },
+   "bbox": {
+    "min": [
+     0.022039,
+     1.265238,
+     -0.017957
+    ],
+    "max": [
+     0.046464,
+     1.303803,
+     -0.005615
+    ]
+   },
+   "center": [
+    0.034252,
+    1.28452,
+    -0.011786
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html Vessels of the heart: Z-Anatomy centre lines, smaller branches after BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan), the same body; tubes rebuilt and laid on the heart (tools/organs/heart_vessels.py).",
+ "source": "Z-Anatomy Startup.blend, collection \"5: Cardiovascular system\" (CC BY-SA 4.0): vessel centre lines and thickness; smaller branches from BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan), the same body; tubes rebuilt and laid on the heart (tools/organs/heart_vessels.py)",
+ "landmarks": {
+  "file": "models/heart_vessels/landmarks.json",
+  "count": 29
+ }
+}

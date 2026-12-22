@@ -1,0 +1,383 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"5: Cardiovascular system\" (CC BY-SA 4.0): vessel centre lines and thickness; smaller branches from BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan), the same body; tubes rebuilt and laid on the heart (tools/organs/heart_vessels.py)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/heart_vessels/vessels_low.glb",
+   "triangles": 6490,
+   "vertices": 3439,
+   "bytes": 257548,
+   "bbox": {
+    "min": [
+     -0.029841,
+     1.240042,
+     -0.017957
+    ],
+    "max": [
+     0.082873,
+     1.335883,
+     0.079207
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/heart_vessels/vessels_medium.glb",
+   "triangles": 15994,
+   "vertices": 8191,
+   "bytes": 599728,
+   "bbox": {
+    "min": [
+     -0.029942,
+     1.240047,
+     -0.017957
+    ],
+    "max": [
+     0.082794,
+     1.335932,
+     0.079051
+    ]
+   }
+  },
+  "full": {
+   "file": "models/heart_vessels/vessels_full.glb",
+   "triangles": 39044,
+   "vertices": 19716,
+   "bytes": 1429596,
+   "bbox": {
+    "min": [
+     -0.029898,
+     1.240054,
+     -0.017957
+    ],
+    "max": [
+     0.082807,
+     1.335907,
+     0.079075
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "artery.right_coronary",
+   "source_objects": [
+    "Right coronary artery",
+    "Right inferolateral branch of right coronary artery",
+    "FMA3840",
+    "FMA71669",
+    "built: sinuatrial nodal branch"
+   ],
+   "triangles": {
+    "low": 1440,
+    "medium": 3688,
+    "full": 11904
+   },
+   "vertices": {
+    "low": 784,
+    "medium": 1908,
+    "full": 6016
+   },
+   "bbox": {
+    "min": [
+     -0.029898,
+     1.240394,
+     -0.009638
+    ],
+    "max": [
+     0.077026,
+     1.335907,
+     0.078919
+    ]
+   },
+   "center": [
+    0.023564,
+    1.28815,
+    0.034641
+   ]
+  },
+  {
+   "id": "artery.left_coronary",
+   "source_objects": [
+    "Left coronary artery",
+    "Anterior interventricular artery",
+    "Circumflex artery of heart",
+    "Septal branches of anterior interventricular artery",
+    "FMA3862"
+   ],
+   "triangles": {
+    "low": 1254,
+    "medium": 3210,
+    "full": 9512
+   },
+   "vertices": {
+    "low": 675,
+    "medium": 1653,
+    "full": 4804
+   },
+   "bbox": {
+    "min": [
+     0.021465,
+     1.245012,
+     -0.010879
+    ],
+    "max": [
+     0.082807,
+     1.332576,
+     0.079075
+    ]
+   },
+   "center": [
+    0.052136,
+    1.288794,
+    0.034098
+   ]
+  },
+  {
+   "id": "vein.great_cardiac",
+   "source_objects": [
+    "Great cardiac vein",
+    "Coronary sinus",
+    "Inferior vein of left ventricle"
+   ],
+   "triangles": {
+    "low": 1160,
+    "medium": 2974,
+    "full": 6280
+   },
+   "vertices": {
+    "low": 602,
+    "medium": 1509,
+    "full": 3162
+   },
+   "bbox": {
+    "min": [
+     0.022297,
+     1.243013,
+     -0.016849
+    ],
+    "max": [
+     0.081228,
+     1.318259,
+     0.077693
+    ]
+   },
+   "center": [
+    0.051763,
+    1.280636,
+    0.030422
+   ]
+  },
+  {
+   "id": "vein.coronary_sinus",
+   "source_objects": [
+    "Coronary sinus"
+   ],
+   "triangles": {
+    "low": 332,
+    "medium": 332,
+    "full": 332
+   },
+   "vertices": {
+    "low": 168,
+    "medium": 168,
+    "full": 168
+   },
+   "bbox": {
+    "min": [
+     0.000744,
+     1.25902,
+     -0.009596
+    ],
+    "max": [
+     0.026308,
+     1.268727,
+     0.013835
+    ]
+   },
+   "center": [
+    0.013526,
+    1.263874,
+    0.00212
+   ]
+  },
+  {
+   "id": "vein.anterior_cardiac",
+   "source_objects": [
+    "????????"
+   ],
+   "triangles": {
+    "low": 448,
+    "medium": 1148,
+    "full": 1760
+   },
+   "vertices": {
+    "low": 234,
+    "medium": 584,
+    "full": 890
+   },
+   "bbox": {
+    "min": [
+     -0.016396,
+     1.256129,
+     0.062598
+    ],
+    "max": [
+     0.032859,
+     1.31004,
+     0.079036
+    ]
+   },
+   "center": [
+    0.008232,
+    1.283085,
+    0.070817
+   ]
+  },
+  {
+   "id": "vein.middle_cardiac",
+   "source_objects": [
+    "Middle cardiac vein"
+   ],
+   "triangles": {
+    "low": 648,
+    "medium": 1662,
+    "full": 3840
+   },
+   "vertices": {
+    "low": 350,
+    "medium": 857,
+    "full": 1946
+   },
+   "bbox": {
+    "min": [
+     0.005308,
+     1.240054,
+     0.006351
+    ],
+    "max": [
+     0.073867,
+     1.262374,
+     0.061271
+    ]
+   },
+   "center": [
+    0.039588,
+    1.251214,
+    0.033811
+   ]
+  },
+  {
+   "id": "vein.small_cardiac",
+   "source_objects": [
+    "????????"
+   ],
+   "triangles": {
+    "low": 504,
+    "medium": 1294,
+    "full": 2184
+   },
+   "vertices": {
+    "low": 254,
+    "medium": 649,
+    "full": 1094
+   },
+   "bbox": {
+    "min": [
+     -0.019584,
+     1.243471,
+     0.008053
+    ],
+    "max": [
+     0.057366,
+     1.268023,
+     0.061118
+    ]
+   },
+   "center": [
+    0.018891,
+    1.255747,
+    0.034585
+   ]
+  },
+  {
+   "id": "vein.posterior_of_left_ventricle",
+   "source_objects": [
+    "Inferior vein of left ventricle (//Posterior '')"
+   ],
+   "triangles": {
+    "low": 456,
+    "medium": 1174,
+    "full": 2720
+   },
+   "vertices": {
+    "low": 246,
+    "medium": 605,
+    "full": 1378
+   },
+   "bbox": {
+    "min": [
+     0.019088,
+     1.240642,
+     -0.010712
+    ],
+    "max": [
+     0.079647,
+     1.262071,
+     0.047724
+    ]
+   },
+   "center": [
+    0.049368,
+    1.251357,
+    0.018506
+   ]
+  },
+  {
+   "id": "vein.oblique_of_left_atrium",
+   "source_objects": [
+    "built: oblique vein of left atrium"
+   ],
+   "triangles": {
+    "low": 248,
+    "medium": 512,
+    "full": 512
+   },
+   "vertices": {
+    "low": 126,
+    "medium": 258,
+    "full": 258
+   },
+   "bbox": {
+    "min": [
+     0.022039,
+     1.265238,
+     -0.017957
+    ],
+    "max": [
+     0.046464,
+     1.303803,
+     -0.005615
+    ]
+   },
+   "center": [
+    0.034252,
+    1.28452,
+    -0.011786
+   ]
+  }
+ ]
+}

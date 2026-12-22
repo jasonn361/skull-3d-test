@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "pack": "heart_vessels",
+ "about": "The vessels of the heart (tools/vessels/build_content.py heart).",
+ "entities": [
+  {
+   "id": "artery.right_coronary",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch vành phải",
+    "en": "right coronary artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.left_coronary",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch vành trái",
+    "en": "left coronary artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.great_cardiac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch vành lớn",
+    "en": "great cardiac vein",
+    "vi_alt": [
+     "tĩnh mạch tim lớn"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.coronary_sinus",
+   "layer": "vessel",
+   "names": {
+    "vi": "xoang tĩnh mạch vành",
+    "en": "coronary sinus",
+    "vi_alt": [
+     "xoang vành"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.anterior_cardiac",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch tim trước",
+    "en": "anterior cardiac veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.middle_cardiac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch tim giữa",
+    "en": "middle cardiac vein",
+    "vi_alt": [
+     "tĩnh mạch gian thất sau"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.small_cardiac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch tim nhỏ",
+    "en": "small cardiac vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.posterior_of_left_ventricle",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch sau của tâm thất trái",
+    "en": "posterior vein of the left ventricle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.oblique_of_left_atrium",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch chếch của tâm nhĩ trái",
+    "en": "oblique vein of the left atrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.ascending_aorta",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chủ lên",
+    "en": "ascending aorta"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_atrium",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "tâm nhĩ phải",
+    "en": "right atrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_ventricle",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "tâm thất phải",
+    "en": "right ventricle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_ventricle",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "tâm thất trái",
+    "en": "left ventricle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_atrium",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "tâm nhĩ trái",
+    "en": "left atrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.heart.coronary_sulcus",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "rãnh vành",
+    "en": "coronary sulcus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.heart.anterior_interventricular_sulcus",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "rãnh gian thất trước",
+    "en": "anterior interventricular sulcus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.heart.posterior_interventricular_sulcus",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "rãnh gian thất sau",
+    "en": "posterior interventricular sulcus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_atrium.auricle",
+   "layer": "organ",
+   "external": true,
+   "part": "organ.right_atrium",
+   "names": {
+    "vi": "tiểu nhĩ phải",
+    "en": "right auricle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_atrium.auricle",
+   "layer": "organ",
+   "external": true,
+   "part": "organ.left_atrium",
+   "names": {
+    "vi": "tiểu nhĩ trái",
+    "en": "left auricle"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

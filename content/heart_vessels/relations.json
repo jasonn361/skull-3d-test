@@ -1,0 +1,320 @@
+{
+ "version": 1,
+ "pack": "heart_vessels",
+ "about": "vessel -> vessel (branch_of, continuation_of, tributary_of), muscle -> artery (supplied_by) and vessel -> bone landmark or space (passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.artery.right_coronary.branch_of.artery.ascending_aorta",
+   "type": "branch_of",
+   "a": "artery.right_coronary",
+   "b": "artery.ascending_aorta",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_right_coronary.origin"
+  },
+  {
+   "id": "r.artery.left_coronary.branch_of.artery.ascending_aorta",
+   "type": "branch_of",
+   "a": "artery.left_coronary",
+   "b": "artery.ascending_aorta",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_left_coronary.origin"
+  },
+  {
+   "id": "r.vein.coronary_sinus.continuation_of.vein.great_cardiac",
+   "type": "continuation_of",
+   "a": "vein.coronary_sinus",
+   "b": "vein.great_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_coronary_sinus.origin"
+  },
+  {
+   "id": "r.vein.middle_cardiac.tributary_of.vein.coronary_sinus",
+   "type": "tributary_of",
+   "a": "vein.middle_cardiac",
+   "b": "vein.coronary_sinus",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_middle_cardiac.origin"
+  },
+  {
+   "id": "r.vein.small_cardiac.tributary_of.vein.coronary_sinus",
+   "type": "tributary_of",
+   "a": "vein.small_cardiac",
+   "b": "vein.coronary_sinus",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_small_cardiac.origin"
+  },
+  {
+   "id": "r.vein.posterior_of_left_ventricle.tributary_of.vein.coronary_sinus",
+   "type": "tributary_of",
+   "a": "vein.posterior_of_left_ventricle",
+   "b": "vein.coronary_sinus",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_posterior_of_left_ventricle.origin"
+  },
+  {
+   "id": "r.vein.oblique_of_left_atrium.tributary_of.vein.coronary_sinus",
+   "type": "tributary_of",
+   "a": "vein.oblique_of_left_atrium",
+   "b": "vein.coronary_sinus",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_oblique_of_left_atrium.origin"
+  },
+  {
+   "id": "r.organ.right_atrium.supplied_by.artery.right_coronary",
+   "type": "supplied_by",
+   "a": "organ.right_atrium",
+   "b": "artery.right_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_right_coronary.function"
+  },
+  {
+   "id": "r.organ.right_ventricle.supplied_by.artery.right_coronary",
+   "type": "supplied_by",
+   "a": "organ.right_ventricle",
+   "b": "artery.right_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_right_coronary.function"
+  },
+  {
+   "id": "r.organ.left_ventricle.supplied_by.artery.right_coronary",
+   "type": "supplied_by",
+   "a": "organ.left_ventricle",
+   "b": "artery.right_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_right_coronary.function"
+  },
+  {
+   "id": "r.organ.left_atrium.supplied_by.artery.left_coronary",
+   "type": "supplied_by",
+   "a": "organ.left_atrium",
+   "b": "artery.left_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_left_coronary.function"
+  },
+  {
+   "id": "r.organ.left_ventricle.supplied_by.artery.left_coronary",
+   "type": "supplied_by",
+   "a": "organ.left_ventricle",
+   "b": "artery.left_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_left_coronary.function"
+  },
+  {
+   "id": "r.organ.right_ventricle.drained_by.vein.great_cardiac",
+   "type": "drained_by",
+   "a": "organ.right_ventricle",
+   "b": "vein.great_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_great_cardiac.function"
+  },
+  {
+   "id": "r.organ.left_ventricle.drained_by.vein.great_cardiac",
+   "type": "drained_by",
+   "a": "organ.left_ventricle",
+   "b": "vein.great_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_great_cardiac.function"
+  },
+  {
+   "id": "r.organ.left_atrium.drained_by.vein.great_cardiac",
+   "type": "drained_by",
+   "a": "organ.left_atrium",
+   "b": "vein.great_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_great_cardiac.function"
+  },
+  {
+   "id": "r.organ.right_ventricle.drained_by.vein.anterior_cardiac",
+   "type": "drained_by",
+   "a": "organ.right_ventricle",
+   "b": "vein.anterior_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_anterior_cardiac.function"
+  },
+  {
+   "id": "r.organ.right_ventricle.drained_by.vein.middle_cardiac",
+   "type": "drained_by",
+   "a": "organ.right_ventricle",
+   "b": "vein.middle_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_middle_cardiac.function"
+  },
+  {
+   "id": "r.organ.left_ventricle.drained_by.vein.middle_cardiac",
+   "type": "drained_by",
+   "a": "organ.left_ventricle",
+   "b": "vein.middle_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_middle_cardiac.function"
+  },
+  {
+   "id": "r.organ.right_atrium.drained_by.vein.small_cardiac",
+   "type": "drained_by",
+   "a": "organ.right_atrium",
+   "b": "vein.small_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_small_cardiac.function"
+  },
+  {
+   "id": "r.organ.right_ventricle.drained_by.vein.small_cardiac",
+   "type": "drained_by",
+   "a": "organ.right_ventricle",
+   "b": "vein.small_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_small_cardiac.function"
+  },
+  {
+   "id": "r.organ.left_ventricle.drained_by.vein.posterior_of_left_ventricle",
+   "type": "drained_by",
+   "a": "organ.left_ventricle",
+   "b": "vein.posterior_of_left_ventricle",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_posterior_of_left_ventricle.function"
+  },
+  {
+   "id": "r.organ.left_atrium.drained_by.vein.oblique_of_left_atrium",
+   "type": "drained_by",
+   "a": "organ.left_atrium",
+   "b": "vein.oblique_of_left_atrium",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_oblique_of_left_atrium.function"
+  },
+  {
+   "id": "r.vein.coronary_sinus.tributary_of.organ.right_atrium",
+   "type": "tributary_of",
+   "a": "vein.coronary_sinus",
+   "b": "organ.right_atrium",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_coronary_sinus.origin"
+  },
+  {
+   "id": "r.vein.anterior_cardiac.tributary_of.organ.right_atrium",
+   "type": "tributary_of",
+   "a": "vein.anterior_cardiac",
+   "b": "organ.right_atrium",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_anterior_cardiac.origin"
+  },
+  {
+   "id": "r.organ.heart.coronary_sulcus.contains.artery.right_coronary",
+   "type": "contains",
+   "a": "organ.heart.coronary_sulcus",
+   "b": "artery.right_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_right_coronary.origin"
+  },
+  {
+   "id": "r.organ.heart.coronary_sulcus.contains.vein.great_cardiac",
+   "type": "contains",
+   "a": "organ.heart.coronary_sulcus",
+   "b": "vein.great_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_great_cardiac.origin"
+  },
+  {
+   "id": "r.organ.heart.coronary_sulcus.contains.vein.coronary_sinus",
+   "type": "contains",
+   "a": "organ.heart.coronary_sulcus",
+   "b": "vein.coronary_sinus",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_coronary_sinus.origin"
+  },
+  {
+   "id": "r.organ.heart.coronary_sulcus.contains.vein.small_cardiac",
+   "type": "contains",
+   "a": "organ.heart.coronary_sulcus",
+   "b": "vein.small_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_small_cardiac.origin"
+  },
+  {
+   "id": "r.organ.heart.coronary_sulcus.contains.artery.left_coronary",
+   "type": "contains",
+   "a": "organ.heart.coronary_sulcus",
+   "b": "artery.left_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_left_coronary.circumflex_branch"
+  },
+  {
+   "id": "r.organ.heart.anterior_interventricular_sulcus.contains.artery.left_coronary",
+   "type": "contains",
+   "a": "organ.heart.anterior_interventricular_sulcus",
+   "b": "artery.left_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_left_coronary.anterior_interventricular_branch"
+  },
+  {
+   "id": "r.organ.heart.anterior_interventricular_sulcus.contains.vein.great_cardiac",
+   "type": "contains",
+   "a": "organ.heart.anterior_interventricular_sulcus",
+   "b": "vein.great_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_great_cardiac.origin"
+  },
+  {
+   "id": "r.organ.heart.posterior_interventricular_sulcus.contains.artery.right_coronary",
+   "type": "contains",
+   "a": "organ.heart.posterior_interventricular_sulcus",
+   "b": "artery.right_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_right_coronary.posterior_interventricular_branch"
+  },
+  {
+   "id": "r.organ.heart.posterior_interventricular_sulcus.contains.vein.middle_cardiac",
+   "type": "contains",
+   "a": "organ.heart.posterior_interventricular_sulcus",
+   "b": "vein.middle_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_middle_cardiac.origin"
+  },
+  {
+   "id": "r.artery.right_coronary.borders.organ.right_atrium.auricle",
+   "type": "borders",
+   "a": "artery.right_coronary",
+   "b": "organ.right_atrium.auricle",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_right_coronary.origin"
+  },
+  {
+   "id": "r.artery.left_coronary.borders.organ.left_atrium.auricle",
+   "type": "borders",
+   "a": "artery.left_coronary",
+   "b": "organ.left_atrium.auricle",
+   "depth": "core",
+   "fact": "f.heart_vessels.artery_left_coronary.origin"
+  },
+  {
+   "id": "r.vein.great_cardiac.borders.artery.left_coronary",
+   "type": "borders",
+   "a": "vein.great_cardiac",
+   "b": "artery.left_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_great_cardiac.anterior_interventricular_vein"
+  },
+  {
+   "id": "r.vein.middle_cardiac.borders.artery.right_coronary",
+   "type": "borders",
+   "a": "vein.middle_cardiac",
+   "b": "artery.right_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_middle_cardiac.origin"
+  },
+  {
+   "id": "r.vein.small_cardiac.borders.artery.right_coronary",
+   "type": "borders",
+   "a": "vein.small_cardiac",
+   "b": "artery.right_coronary",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_small_cardiac.origin"
+  },
+  {
+   "id": "r.vein.posterior_of_left_ventricle.borders.vein.middle_cardiac",
+   "type": "borders",
+   "a": "vein.posterior_of_left_ventricle",
+   "b": "vein.middle_cardiac",
+   "depth": "core",
+   "fact": "f.heart_vessels.vein_posterior_of_left_ventricle.origin"
+  }
+ ],
+ "notes": []
+}

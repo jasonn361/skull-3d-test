@@ -1,0 +1,57 @@
+{
+ "version": 2,
+ "section": {
+  "id": "heart_vessels"
+ },
+ "label": {
+  "vi": "Mạch máu của tim",
+  "en": "Vessels of the heart"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "v_heart",
+   "label": {
+    "vi": "Tim",
+    "en": "Heart"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "vessel",
+     "children": [
+      {
+       "kind": "group",
+       "id": "v_heart_arteries",
+       "label": {
+        "vi": "Động mạch của tim",
+        "en": "Arteries of the heart"
+       },
+       "children": [
+        "artery.right_coronary",
+        "artery.left_coronary"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "v_heart_veins",
+       "label": {
+        "vi": "Tĩnh mạch của tim",
+        "en": "Veins of the heart"
+       },
+       "children": [
+        "vein.great_cardiac",
+        "vein.coronary_sinus",
+        "vein.anterior_cardiac",
+        "vein.middle_cardiac",
+        "vein.small_cardiac",
+        "vein.posterior_of_left_ventricle",
+        "vein.oblique_of_left_atrium"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

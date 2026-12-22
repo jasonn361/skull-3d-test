@@ -55,13 +55,13 @@ LINES = {
     'organ.heart.anterior_interventricular_sulcus': [F(
         'Rãnh gian thất trước chạy trên mặt ức sườn của tim, ngăn cách tâm thất phải với tâm thất trái.',
         'The anterior interventricular sulcus runs on the sternocostal surface of the heart and separates the right ventricle from the left ventricle.', VTT, YT, SU), F(
-        'Trong rãnh có nhánh gian thất trước của động mạch vành trái và tĩnh mạch tim lớn.',
+        'Trong rãnh có nhánh gian thất trước của động mạch vành trái và tĩnh mạch vành lớn.',
         'It holds the anterior interventricular branch of the left coronary artery and the great cardiac vein.', VTT, SU)],
     'organ.heart.posterior_interventricular_sulcus': [F(
         'Rãnh gian thất sau chạy trên mặt hoành của tim, ngăn cách tâm thất phải với tâm thất trái.',
         'The posterior interventricular sulcus runs on the diaphragmatic surface of the heart and separates the right ventricle from the left ventricle.', VTT, YT), F(
-        'Trong rãnh có động mạch gian thất sau và tĩnh mạch tim giữa.',
-        'It holds the posterior interventricular artery and the middle cardiac vein.', VTT, SU)],
+        'Trong rãnh có nhánh gian thất sau của động mạch vành phải và tĩnh mạch tim giữa.',
+        'It holds the posterior interventricular branch of the right coronary artery and the middle cardiac vein.', VTT, SU)],
     'organ.heart.interatrial_sulcus': [F(
         'Rãnh gian nhĩ chạy dọc trên đáy tim, ngăn cách tâm nhĩ phải với tâm nhĩ trái.',
         'The interatrial groove runs down the base of the heart and separates the right atrium from the left atrium.', VTT, YT)],
