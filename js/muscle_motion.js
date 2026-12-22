@@ -449,16 +449,46 @@ export class MuscleMotion {
     _gl.set( 0, 0, 0 );
     const e = this._full?.get( part.def.id );
     if ( e?.glide ) {
-      const own = ( P ) => { this._bendOwn( part, e, R0, P ); if ( e.pull ) this._pulls( part, e, R0, P ); return P; };
-      if ( own( _gp ).distanceTo( R0 ) > 0.0003 ) {
+      this._bendOwn( part, e, R0, _gp );
+      if ( e.pull ) this._pulls( part, e, R0, _gp );
+      if ( _gp.distanceTo( R0 ) > 0.0003 ) {
         this._glideAt( R0, _gl );
-        // (a thin muscle that lies on the bone: once more by the bone's own small bumps, outwards only, or they show through it)
-        const f0 = this._height( part, R0, _v1, 4e-6 );
-        if ( f0 && f0.d < 0.004 ) { const f1 = this._height( part, own( _gp ).add( _gl ), _v1, 4e-6 ), up = f1 ? Math.min( 0.002, f0.h - f1.h ) : 0; if ( up > 0 && f1.d < 0.004 ) _gl.addScaledVector( _v1, up ); }
+        this._bumps( part, e, R0, _gl );
       }
     }
     if ( a ) _gl.toArray( a, vx.i * 3 );
     return _gl;
+  }
+
+  // A thin muscle that lies on the bone goes out once more by the bone's own small bumps, or they show through it: at
+  // most 2 mm, the most that is needed within 2 mm of there, so its two sides go together (each by its own need, the
+  // inner side came out through the outer one).
+  _bumps( part, e, X, out ) {
+    const H = 0.005, key = ( x, y, z ) => ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + Math.floor( z / H ) + 512;
+    if ( ! e.bumps ) {
+      const map = e.bumps = new Map(), was = this._vx, r = this._restOf( part ), R0 = new THREE.Vector3(), P = new THREE.Vector3(), G = new THREE.Vector3(), n = new THREE.Vector3();
+      this._vx = null;
+      for ( let i = 0; i < r.length; i += 3 ) {
+        const f0 = this._height( part, R0.set( r[ i ], r[ i + 1 ], r[ i + 2 ] ), n, 4e-6 );
+        if ( ! f0 || f0.d > 0.004 ) continue;
+        this._bendOwn( part, e, R0, P );
+        if ( e.pull ) this._pulls( part, e, R0, P );
+        if ( P.distanceTo( R0 ) <= 0.0003 ) continue;
+        const f1 = this._height( part, P.add( this._glideAt( R0, G ) ), n, 4e-6 ), up = f1 && f1.d < 0.004 ? Math.min( 0.002, f0.h - f1.h ) : 0;
+        if ( ! ( up > 0 ) ) continue;
+        const c = key( R0.x, R0.y, R0.z );
+        let l = map.get( c ); if ( ! l ) map.set( c, l = [] );
+        l.push( R0.x, R0.y, R0.z, n.x * up, n.y * up, n.z * up, up );
+      }
+      this._vx = was;
+    }
+    let best = 0, l0 = null, k0 = 0;
+    for ( let a = - 1; a <= 1; a ++ ) for ( let b = - 1; b <= 1; b ++ ) for ( let c = - 1; c <= 1; c ++ ) {
+      const l = e.bumps.get( key( X.x + a * H, X.y + b * H, X.z + c * H ) );
+      if ( l ) for ( let k = 0; k < l.length; k += 7 ) { const u = l[ k + 6 ] * ( 1 - smooth( 0.002, 0.005, Math.hypot( X.x - l[ k ], X.y - l[ k + 1 ], X.z - l[ k + 2 ] ) ) ); if ( u > best ) { best = u; l0 = l; k0 = k; } }
+    }
+    if ( l0 ) { const q = best / l0[ k0 + 6 ]; out.x += l0[ k0 + 3 ] * q; out.y += l0[ k0 + 4 ] * q; out.z += l0[ k0 + 5 ] * q; }
+    return out;
   }
 
   // The way out for the height, evened out over about 5 mm and the same for all the parts there: two muscles that touch
