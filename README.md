@@ -49,9 +49,11 @@ No question is answered by "Remembered" or "Not yet": every question in the revi
   `js/rails.js`. What is special about a region is in `content/skull_spread.json`: the
   midline, the groups that move as one unit (a jaw with its teeth) and a part's own way out
   (a tooth's long axis). Without that file the general rules alone are used.
-- **Look:** cel shading with outlines and thin inner lines (`js/inner-lines.js`, one extra
-  draw call, from each detail level's own mesh). No dark tone in the hollows (`uCavShow` 0 in
-  `js/cel-material.js`) and no baked crease shadow (`uAoShow` 0); 1 brings either back.
+- **Look:** smooth light and shade on every layer (`uSmooth` 1 in `js/cel-material.js`; set per
+  part in `js/viewer.js`) with outlines and thin inner lines (`js/inner-lines.js`, one extra
+  draw call, from each detail level's own mesh). The cut views of "See inside" keep the flat
+  cel tones, and `smooth=none` in the address shows them everywhere. No dark tone in the hollows
+  (`uCavShow` 0) and no baked crease shadow (`uAoShow` 0); 1 brings either back.
   Suture lines are drawn with `uSutRise` 0.6 at every level. The fallback look (`shader=toon`)
   draws no inner lines.
 - **Ending a selection:** the card's X, Escape (one thing per press: the menu, the search

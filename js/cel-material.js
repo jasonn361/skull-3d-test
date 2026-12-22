@@ -90,7 +90,7 @@ uniform vec2 uSmoothAB;    // smooth shading: the light in full shade, and what 
 uniform float uSmoothN;    // smooth shading: share of the ordinary normal (the rest is the shape normal)
 uniform float uSmoothWarm; // smooth shading: 1 = shade towards the part's own shade tone (all but muscles)
 uniform float uHollowSoft; // smooth shading: half width of the soft edge of the hollow tone (in the hollow measure)
-uniform float uSmooth;     // 1 = smooth light and shade (muscles), 0 = the flat cel tones
+uniform float uSmooth;     // 1 = smooth light and shade (every layer), 0 = the flat cel tones (cut views)
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
 uniform vec3 uCavity;
@@ -276,9 +276,6 @@ void main() {
   sut *= smoothstep( uSutRise * 0.75, uSutRise, zg / max( mmPx, 1e-6 ) * 6.0 );
   // (inside cavities too: there they show how the walls' bones join)
   col = mix( col, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) );
-  // looking into a part from the inside (through an opening): deep; a lighter deep when
-  // the part is shown alone, the shade on teeth
-  // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
   // smooth light and shade (person 2026-12-21: muscles first, the flat tones hid their sculpted bellies and fibres;
   // 2026-12-22: every layer): the part's tone times a soft light from the ordinary normal, so bulges, grooves and
   // fibres read as form. Deep cavities keep their deep tone and the sutures their lines.
@@ -307,6 +304,9 @@ void main() {
   // tendons and aponeuroses of a muscle: pale, as textbook figures draw them (person 2026-12-21); the pale tone
   // is mixed over the part's own tones, so a tinted, greyed or highlighted muscle keeps its tint on the tendon
   col = mix( col, mix( uTendonShade, uTendonCol, lit ) * sh + gl2, uTendonK * aaStep( 0.5, vTendon ) );
+  // looking into a part from the inside (through an opening): deep; a lighter deep when
+  // the part is shown alone, the shade on teeth
+  // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
   // (the inner face of a tendon or an aponeurosis is pale too)
   back = mix( back, mix( uTendonShade, uTendonCol, 0.6 ), uTendonK * aaStep( 0.5, vTendon ) );
