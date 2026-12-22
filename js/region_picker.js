@@ -289,7 +289,8 @@ export class RegionPicker {
 // loaded is turned on or off where it is (only these toggles hide a layer); one that is not (the leg's
 // muscles while only its bones are open) opens the same regions with it.
 export class LayerBar {
-  // box: #layer-bar; layers(): the layer ids to offer; loaded(id); isOff(id); setOff(id, off); add(id); layerName(id)
+  // box: #layer-bar; layers(): the layer ids to offer; loaded(id); isOff(id); setOff(id, off); add(id); layerName(id);
+  // colour(id): the colour of the layer's dot (optional)
   constructor( opts ) { Object.assign( this, opts ); this.build(); }
   build() {
     const box = this.box, ids = this.layers();
@@ -319,6 +320,8 @@ export class LayerBar {
       c.querySelector( '.tick' ).textContent = on ? '✓' : '';
       const n = this.layerName( id );
       if ( n ) c.querySelector( '.name' ).textContent = n;
+      const colour = this.colour?.( id ) || '';
+      if ( ( c.style.getPropertyValue( '--layer-c' ) || '' ) !== colour ) { if ( colour ) c.style.setProperty( '--layer-c', colour ); else c.style.removeProperty( '--layer-c' ); }
     }
   }
 }

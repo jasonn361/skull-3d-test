@@ -127,7 +127,7 @@ const other = () => ( getLang() === 'vi' ? 'en' : 'vi' );
 export class PartsTree {
   // opts: { root, none, manifest, viewer: () => viewer, onPick( id ), onEye( ids, hidden ), onSave( openIds ), beforeTap(),
   //   content: () => the section's content or null, depth: () => 'core' | 'all', layers: () => the layer list or null,
-  //   onCard( cardId, names ), onGroupOpen( regionId, partIds ) }
+  //   onCard( cardId, names ), onGroupOpen( regionId, partIds ), progress: () => Map of part id -> 'new' | 'learning' | 'known', or null }
   constructor( opts ) {
     this.o = opts;
     this.root = opts.root;
@@ -140,7 +140,7 @@ export class PartsTree {
     this.autoOpen = new Set(); // rows opened for a selection (not remembered)
     this.filter = ''; // the folded words of the search, joined by one space
     this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay, intro, lv }
-    this.rows = new Map(); // part id -> { el, name, eye, parent, hay, num, find, short, part, node }
+    this.rows = new Map(); // part id -> { el, name, eye, prog, parent, hay, num, find, short, part, node }
     this.provider = null;
     this.branches = new Map(); // part id -> its landmark rows
   }
@@ -302,10 +302,14 @@ export class PartsTree {
     name.innerHTML = ( num ? '<span class="num"></span>' : '' ) + '<span class="names"><span class="nm"></span><span class="sub"></span></span><span class="tree-name-draft" hidden></span><span class="note-mark" hidden></span><span class="tag"></span>';
     if ( num ) name.querySelector( '.num' ).textContent = num;
     const eye = this._eye();
-    row.append( slot, dot, name, eye );
+    // (redesign) how far the review has got with this part: a ring (not yet), half a disc (learning),
+    // a tick (known well); no mark for a part the review does not hold (o.progress, see refresh)
+    const prog = el( 'i', 'prog' );
+    prog.hidden = true;
+    row.append( slot, dot, prog, name, eye );
     const short = node.short;
     const hay = fold( [ short?.vi, short?.en, p.vi, p.en, ...node.find, ...( extraHay || [] ) ].filter( Boolean ).join( ' | ' ) );
-    const r = { el: row, name, eye, slot, parent, hay, num, find: node.find, short, part: p, node };
+    const r = { el: row, name, eye, slot, prog, parent, hay, num, find: node.find, short, part: p, node };
     this.rows.set( p.id, r );
     name.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onPick( p.id ); } );
     eye.addEventListener( 'click', () => {
@@ -472,9 +476,19 @@ export class PartsTree {
     for ( const p of this.manifest.parts ) if ( this._shown( v, p.id ) ) shownAll ++;
     const content = this.o.content?.();
     const lang = getLang(), second = other();
+    const progress = this.o.progress?.() || null; // part id -> 'new' | 'learning' | 'known'
     for ( const r of this.rows.values() ) {
       const id = r.part.id;
       const p = r.part, shown = this._shown( v, id );
+      const state = progress?.get( id ) || '';
+      if ( ( r.prog.dataset.prog || '' ) !== state ) {
+        r.prog.hidden = ! state;
+        if ( state ) r.prog.dataset.prog = state; else delete r.prog.dataset.prog;
+      }
+      if ( state ) {
+        const said = t( state === 'known' ? 'dash_lg_known' : state === 'learning' ? 'dash_lg_learning' : 'dash_lg_fresh' );
+        if ( r.prog.title !== said ) { r.prog.title = said; r.prog.setAttribute( 'aria-label', said ); r.prog.setAttribute( 'role', 'img' ); }
+      }
       let label = r.short ? nameOf( r.short ) : nameOf( p );
       // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
       // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)

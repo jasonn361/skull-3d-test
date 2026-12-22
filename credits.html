@@ -76,7 +76,7 @@ html:not(.en-only) section[lang="en"], html:not(.en-only) .back-en { display: no
   try {
     var s = {}, q = new URLSearchParams(location.search);
     try { s = JSON.parse(localStorage.getItem('skull.settings') || '{}') || {}; } catch (e) {}
-    var th = q.get('bg') || s.theme;
+    var th = q.get('bg') || s.themeMode; // her choice on the model page (light, dark); else as the device
     if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
     // the English page (the language the model page saved, or ?lang=en): English only
     if ((q.get('lang') || s.lang) === 'en') { document.documentElement.lang = 'en'; document.documentElement.className += ' en-only'; document.title = 'Credits and licences'; }
@@ -125,6 +125,9 @@ html:not(.en-only) section[lang="en"], html:not(.en-only) .back-en { display: no
       <li>meshoptimizer (giải nén các tệp mô hình) &ndash; <a href="licenses/meshoptimizer-LICENSE.txt">văn bản giấy phép</a></li>
     </ul>
 
+    <h2>Phông chữ</h2>
+    <p>Chữ trong ứng dụng dùng phông Be Vietnam Pro của nhóm The Be Vietnam Pro Project Authors, theo giấy phép SIL Open Font License 1.1 &ndash; <a href="licenses/BeVietnamPro-OFL.txt">văn bản giấy phép</a>.</p>
+
     <h2>Mẹo ghi nhớ</h2>
     <!-- vi: draft for brief 13 (brief 04) -->
     <p>Mỗi mẹo đều ghi nguồn gốc: mẹo nhớ quốc tế (kèm liên kết đến nơi tìm thấy), phỏng theo mẹo nhớ quốc tế, nghĩa của tên, hoặc ví von trong giáo trình. Các mẹo chưa phải nội dung chính thức của giáo trình. Mô hình và các mẹo được cung cấp nguyên trạng, không kèm bất kỳ bảo đảm nào; hãy đối chiếu lại với giáo trình của bạn.</p>
@@ -163,6 +166,9 @@ html:not(.en-only) section[lang="en"], html:not(.en-only) .back-en { display: no
       <li>three-mesh-bvh &ndash; <a href="licenses/three-mesh-bvh-LICENSE.txt">licence text</a></li>
       <li>meshoptimizer (unpacks the model files) &ndash; <a href="licenses/meshoptimizer-LICENSE.txt">licence text</a></li>
     </ul>
+
+    <h2>Typeface</h2>
+    <p>The app's text is set in Be Vietnam Pro by The Be Vietnam Pro Project Authors, under the SIL Open Font License 1.1 &ndash; <a href="licenses/BeVietnamPro-OFL.txt">licence text</a>.</p>
 
     <h2>Memory tips</h2>
     <p>Each memory tip says where it comes from: an international mnemonic (with a link to where it was found), one adapted from it, what the name means, or a textbook comparison. The tips are not official course-book text. The model and the tips come as they are, with no warranty; check facts against your course book.</p>

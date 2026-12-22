@@ -42,6 +42,10 @@ loadAltNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); }
 // latin_names.json: the "Tên Latin: …" / "Latin: …" line; a card drawn before it arrived is redrawn
 loadLatinNames().then( ( table ) => { if ( table?.size ) sectionCard?.refresh(); } );
 const SETTINGS_KEY = 'skull.settings';
+// The look of the app: light, dark, or "auto" = as the device is set (and it follows the device while the page is open)
+const THEME_MODES = [ 'light', 'dark', 'auto' ];
+const deviceDark = ( () => { try { return window.matchMedia?.( '(prefers-color-scheme: dark)' ) || null; } catch ( e ) { return null; } } )();
+const lookOf = ( mode ) => ( mode === 'light' || mode === 'dark' ? mode : deviceDark?.matches ? 'dark' : 'light' );
 const objectRecord = ( value ) => value && typeof value === 'object' && ! Array.isArray( value ) ? value : {};
 
 function readSettings() {
@@ -67,7 +71,10 @@ const prefs = ( () => {
     lang: s.lang === 'en' ? 'en' : 'vi',
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
+    // the look: `themeMode` is her choice (light, dark, auto), kept only once she made one; without it the
+    // page follows the device. `theme` is the look last chosen by name (older copies of the app read it).
     theme: s.theme === 'light' ? 'light' : 'dark',
+    themeMode: oneOf( s.themeMode, THEME_MODES ) || undefined,
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
     open: readOpen( s.open ), // the parts tree's open groups, per section: { skull: [ group ids ] }
   };
@@ -99,6 +106,8 @@ const state = {
   // every visit opens on Core (the textbook landmarks); All lasts only for the visit it was chosen in
   depth: 'core',
   crude: studySettings.crude !== false,
+  // (redesign) wide, the parts list stands beside the rail unless she folded it away (kept on this device)
+  listFolded: studySettings.listFolded === true,
   level: firstModel( null, SELFTEST, savedDetail, [] ),
 };
 const urlOverrides = {
@@ -111,6 +120,9 @@ const urlOverrides = {
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
 };
 for ( const [ k, v ] of Object.entries( urlOverrides ) ) if ( v !== null ) state[ k ] = v;
+// (bg= in the address is the look of this visit; else her choice; else as the device)
+state.themeMode = urlOverrides.theme || prefs.themeMode || 'auto';
+state.theme = lookOf( state.themeMode );
 // automatic detail is on unless level= in the address pins a level, or the self-test runs (it
 // pins Medium unless level= says otherwise)
 let auto = ! urlOverrides.level && ! SELFTEST;
@@ -309,11 +321,11 @@ async function start() {
   applyText();
   refreshTree(); // the count on the tab (the tree itself comes with its file)
   treeReady = treeLoad.then( ( d ) => buildTree( d ) );
-  menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), credits: $( 'credits-link' ),
+  menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), side: 'beside',
     onChange: ( open ) => { if ( open ) sectionMenu?.close(); } } );
   wireSectionControls();
   wireCutViews();
-  if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets() } );
+  if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets(), twoCol: sheetTwoCol } );
   syncControls();
 
   try {
@@ -361,10 +373,13 @@ async function start() {
   } ) : Promise.resolve( null );
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
-  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
-    setDrawerOpen: setPartsOpen, openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
+  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList,
+    // (another module's opening or closing of the parts list is not her own choice: it is not remembered)
+    setPartsOpen: ( open ) => setPartsOpen( open, { remember: false } ), setDrawerOpen: ( open ) => setPartsOpen( open, { remember: false } ),
+    restoreParts: () => setPartsOpen( isWide() && ! state.listFolded, { remember: false } ), openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
-    topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
+    // (redesign) a feature's own button stands in the side rail, above the gap ("Ôn tập": feat_review.js)
+    topbar: { addButton: ( button ) => $( 'rail-gap' ).before( button ) },
     tree: { get data() { return needTree().data; }, build: ( d ) => buildTree( d ), get ui() { return needTree(); }, get builds() { return treeBuilds; } },
     get savedSettings() { return savedSettings; },
     sheet: { get height() { return ! isWide() && ! $( 'card' ).hidden ? cardState.sheet : null; }, heights: () => ( cardState.px ? { ...cardState.px } : null ) },
@@ -400,7 +415,8 @@ async function start() {
   } );
   viewer.on( 'fallback', () => { ui.notice( () => t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   // (2026-12-18) a layer turned on from elsewhere (a notes page of a part whose layer was off): the buttons follow
-  viewer.on( 'layers', () => { chips?.sync(); layerBar?.sync(); } );
+  viewer.on( 'layers', () => { chips?.sync(); layerBar?.sync(); syncStep(); } );
+  layerBar?.sync(); // (the dots take the model's own colours now that the viewer is there)
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
     clearTimeout( slowTimer );
@@ -428,6 +444,9 @@ async function start() {
   wirePointer();
   applyPanelPresets();
   updateInsets( false );
+  booting = false;
+  // the web font arrives after the first layout: the widths it changes are measured again
+  document.fonts?.ready?.then( () => { fitTitle(); updateInsets( false, false ); }, () => {} );
 
   lock( true );
   try {
@@ -443,6 +462,8 @@ async function start() {
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
     setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
     refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); },
+    // (redesign) her answers changed: the marks of the parts list are read again
+    progressChanged: readProgress,
     revealCard: () => {
       if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
       else if ( ! isWide() && cardState.sheet === 'peek' ) sheetTo( 'half' );
@@ -826,6 +847,22 @@ function setAuto( on ) {
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
 function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf ); if ( persist ) save( 'outlines' ); syncControls(); }
 function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
+// Her choice of look: light, dark, or auto (as the device). Kept on this device.
+function setThemeMode( mode ) {
+  state.themeMode = oneOf( mode, THEME_MODES ) || 'auto';
+  state.theme = lookOf( state.themeMode );
+  applyTheme();
+  save( 'themeMode' );
+  if ( state.themeMode !== 'auto' ) save( 'theme' );
+  syncControls();
+}
+// "Auto": the device went dark or light while the page is open
+deviceDark?.addEventListener?.( 'change', () => {
+  if ( state.themeMode !== 'auto' || state.theme === lookOf( 'auto' ) ) return;
+  state.theme = lookOf( 'auto' );
+  applyTheme();
+  syncControls();
+} );
 
 // ---- controls ----
 // a section by id: a ready one, or a choice of the region and layer picker made now (js/mix.js)
@@ -869,7 +906,8 @@ function wireCutViews() {
 function wireSectionControls() {
   const button = $( 'section-btn' ), list = $( 'section-list' ), row = $( 'region-row' );
   // the region picker (brief 06 B4): every region of the registry, the coming ones faint
-  sectionMenu = new DisplayMenu( { button, menu: list, credits: $( 'credits-link' ), align: 'left', maxWidth: 600,
+  // (redesign: its button heads the parts list; the rail's "Study" opens it too, until the Study page is built)
+  sectionMenu = new DisplayMenu( { button, menu: list, align: 'left', maxWidth: 640, also: [ $( 'rail-home' ) ],
     onChange: ( open ) => {
       row.setAttribute( 'aria-expanded', String( open ) );
       if ( open ) { menu.close(); loadLayers(); picker?.reset(); picker?.sync(); } else picker?.unsay();
@@ -992,7 +1030,7 @@ function wireLayerChips() {
   for ( const r of sel.regions ) for ( const l of M?.layersOf( REGISTRY, r ) || [] ) offered.add( l );
   for ( const l of section.layers || [] ) offered.add( l );
   const loaded = ( id ) => partsOf( id ).length > 0;
-  layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
+  layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName, colour: layerColour,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
     add: ( id ) => {
@@ -1002,6 +1040,34 @@ function wireLayerChips() {
       if ( entry && entry !== section ) switchSection( entry, null, { off: offFor( target, on ) } );
     } } );
   if ( chips.shown || ! $( 'layer-bar' ).hidden ) loadLayers();
+}
+
+// The dot on a layer's button: the colour most of the layer's parts have on the model in the
+// natural look; a layer this view has not loaded: a usual colour of its kind.
+const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#b9c6d2', muscle: '#b9544a', nerve: '#e2c044', vessel: '#c0392f', organ: '#c98f7c' };
+const layerDots = new Map();
+function layerColour( id ) {
+  if ( layerDots.has( id ) ) return layerDots.get( id );
+  if ( ! viewer ) return LAYER_DOT[ id ] || '';
+  const count = new Map();
+  for ( const p of manifest.parts ) {
+    if ( layerOf( p ) !== id ) continue;
+    const base = viewer.parts.get( p.id )?.natural?.base;
+    if ( base?.getHexString ) { const hex = '#' + base.getHexString(); count.set( hex, ( count.get( hex ) || 0 ) + 1 ); }
+  }
+  let best = '', most = 0;
+  for ( const [ hex, n ] of count ) if ( n > most ) { best = hex; most = n; }
+  const colour = best || LAYER_DOT[ id ] || '';
+  layerDots.set( id, colour );
+  return colour;
+}
+
+// Where the layers' buttons stand: in the parts list while it is open beside the rail (wide), on
+// the stage's top strip otherwise (the list folded away, or upright where it lies over the stage).
+function placeLayerBar( listed ) {
+  const bar = $( 'layer-bar' ), slot = $( 'layer-slot' );
+  if ( listed ) { if ( bar.parentNode !== slot ) slot.append( bar ); }
+  else if ( bar.parentNode !== $( 'topbar' ) ) $( 'parts-tab' ).after( bar );
 }
 
 // The cover goes once the first frame is drawn (and the Parts tree, when the drawer is to be open).
@@ -1079,11 +1145,15 @@ function updateGhost() {
 
 function syncControls() {
   ui.setPressed( 'look-seg', 'look', state.look );
+  // (the parts list shows each part's colour dot only while the parts are colour-coded: css/app.css)
+  if ( document.documentElement.dataset.look !== state.look ) document.documentElement.dataset.look = state.look;
   ui.setPressed( 'lang-seg', 'lang', state.lang );
   ui.setPressed( 'stress-seg', 'stress', viewer ? viewer.stressCount : 1 );
   $( 'btn-outlines' ).setAttribute( 'aria-pressed', String( state.outlines ) );
   $( 'btn-outlines' ).hidden = !! section.cutOf;
-  ui.setPressed( 'theme-seg', 'theme', state.theme );
+  ui.setPressed( 'theme-seg', 'theme', state.themeMode );
+  ui.setPressed( 'mode-seg', 'mode', state.theme );
+  $( 'mode-note' ).hidden = state.themeMode !== 'auto';
   ui.setPressed( 'ghost-seg', 'ghost', state.ghost );
   ui.setPressed( 'ghost-side-seg', 'ghostSide', state.ghostSide );
   ui.setPressed( 'depth-seg', 'depth', state.depth );
@@ -1137,9 +1207,8 @@ function wireControls() {
     if ( b.classList.contains( 'reset' ) ) viewer.reset(); else viewer.view( b.dataset.view );
   } ) );
   $( 'btn-outlines' ).addEventListener( 'click', () => setOutlines( ! state.outlines ) );
-  document.querySelectorAll( '#theme-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => {
-    state.theme = b.dataset.theme === 'light' ? 'light' : 'dark'; applyTheme(); save( 'theme' ); syncControls();
-  } ) );
+  document.querySelectorAll( '#theme-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setThemeMode( b.dataset.theme ) ) );
+  document.querySelectorAll( '#mode-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setThemeMode( b.dataset.mode ) ) );
   $( 'card-close' ).addEventListener( 'click', closeCard );
   $( 'btn-hide' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; if ( viewer.keeping && viewer.framed ) framingStarts(); viewer.hide( viewer.selected ); } );
   $( 'btn-isolate' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; framingStarts(); viewer.isolate( viewer.selected ); } );
@@ -1173,7 +1242,7 @@ function wireControls() {
     syncApart();
   } );
   railArrows = new RailArrows( {
-    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'parts-tab' ), $( 'parts-drawer' ), $( 'hint' ), $( 'notice' ), $( 'btn-putback' ) ],
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'btn-putback' ) ],
     // the arrows went away with the keyboard focus: to the card's spread button, else the model
     focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
@@ -1191,11 +1260,15 @@ function wireControls() {
   // a hint or a notice came or went (no frame is drawn for that): the arrows keep clear of it
   for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( () => { placePutBack(); railArrows.layout(); } ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
   wireCard();
+  // (redesign) the card's stepper: the part before or after this one, in the order of the parts list
+  $( 'step-prev' ).addEventListener( 'click', () => step( - 1 ) );
+  $( 'step-next' ).addEventListener( 'click', () => step( 1 ) );
+  wireRail();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
   // (a search that hides that row stays, and nothing scrolls)
   $( 'keep-hint' ).addEventListener( 'click', () => {
     if ( ! drawerOpen() ) setPartsOpen( true );
-    if ( viewer.selected ) tree.scrollTo( viewer.selected );
+    if ( viewer.selected ) needTree().scrollTo( viewer.selected );
   } );
   wireDrawer();
   $( 'btn-speed' ).addEventListener( 'click', () => { menu.close(); setSpeedOpen( $( 'speed' ).hidden ); } );
@@ -1226,7 +1299,8 @@ function wireControls() {
     else if ( menu.isOpen ) menu.close();
     else if ( ! $( 'speed' ).hidden ) setSpeedOpen( false );
     else if ( drawerOpen() && field.value ) { e.preventDefault(); setSearch( '' ); }
-    else if ( drawerOpen() ) setPartsOpen( false );
+    // (the list over the stage, upright, closes; beside the rail it is part of the page and stays)
+    else if ( drawerOpen() && ! isWide() ) setPartsOpen( false );
     else if ( ! featureAction( 'closeLandmark' ) ) closeCard();
   } );
   // keyboard on the focused model: arrows turn it, + and - zoom
@@ -1240,38 +1314,77 @@ function wireControls() {
   } );
 }
 
-// The parts drawer opens or closes (the tab, its X, Escape, the line under the card's buttons,
-// panel=parts and drawer=1 in the address). It always starts closed.
-function setPartsOpen( open ) {
+// ---- the side rail (redesign): Study (the regions, until the Study page is built: see
+// wireSectionControls), Model, then the features' own buttons (Notes: notes_ui.js; Review:
+// feat_review.js); at its foot Display and the language. "Model" is where she is, unless the notes
+// list or the review is open; a tap on it closes them and brings the model back. ----
+function wireRail() {
+  const rail = $( 'rail' ), model = $( 'rail-model' );
+  model.addEventListener( 'click', () => {
+    menu.close(); sectionMenu.close();
+    const app = window.skullApp;
+    try { app?.notes?.closeMyNotes?.( false ); } catch ( e ) { /* nothing open */ }
+    try { if ( app?.review?.open ) app.review.close(); } catch ( e ) { /* nothing open */ }
+    $( 'view' ).focus( { preventScroll: true } );
+  } );
+  const sync = () => {
+    const elsewhere = [ ...rail.querySelectorAll( '.rail-btn[aria-expanded="true"]' ) ].some( ( b ) => b.id !== 'btn-display' && b.id !== 'rail-home' );
+    if ( elsewhere === ! model.hasAttribute( 'aria-current' ) ) return;
+    if ( elsewhere ) model.removeAttribute( 'aria-current' ); else model.setAttribute( 'aria-current', 'page' );
+  };
+  new MutationObserver( sync ).observe( rail, { subtree: true, attributes: true, attributeFilter: [ 'aria-expanded' ], childList: true } );
+  sync();
+}
+
+// ---- the marks of the parts list (redesign): how far the review has got with each part
+// (feat_review.js partStates: 'new', 'learning', 'known'); the legend at the list's foot shows with them ----
+let partProgress = null;
+function readProgress() {
+  let next = null;
+  try { next = window.skullApp?.review?.partStates?.() || null; } catch ( e ) { next = null; }
+  partProgress = next && next.size ? next : null;
+  const legend = $( 'tree-legend' );
+  if ( legend && legend.hidden === !! partProgress ) legend.hidden = ! partProgress;
+  refreshTree();
+}
+
+// The parts list opens or closes (its chip on the stage, its fold button, the search button, Escape,
+// the line under the card's buttons, panel=parts and drawer=1 in the address).
+// Wide, it stands beside the rail and is open unless she folded it away (remember: her own choice is
+// kept on this device); upright, it lies over the stage and starts closed. layout: false when the
+// caller measures the page itself.
+let booting = true; // until the page's first layout: the list then waits for the tree's file rather than build a stand-in
+function setPartsOpen( open, { remember = true, layout = true } = {} ) {
   open = !! open;
+  if ( remember && isWide() && state.listFolded !== ! open ) { state.listFolded = ! open; save( 'listFolded' ); }
   if ( open === drawerOpen() ) return;
   const field = $( 'parts-search' ), drawer = $( 'parts-drawer' );
-  // focus inside the closing drawer would be lost: it goes to the tab that opens it
+  // focus inside the closing list would be lost: it goes to the chip that opens it
   const focusBack = ! open && drawer.contains( document.activeElement );
   if ( ! open && document.activeElement === field ) field.blur();
-  if ( open ) { needTree(); lowerSheetForDrawer(); }
+  if ( open ) { if ( ! booting || tree ) needTree(); lowerSheetForDrawer(); }
   drawer.hidden = ! open;
+  document.body.classList.toggle( 'list-open', open );
   $( 'parts-tab' ).setAttribute( 'aria-expanded', String( open ) );
   $( 'parts-tab' ).classList.toggle( 'open', open );
   syncDrawerLabel();
-  // upright: the framing inset of a drawer that was open goes when it closes
+  // upright: the framing inset of a list that was open goes when it closes
   if ( ! open ) uprightInset = false;
-  updateInsets();
+  if ( layout ) updateInsets();
   if ( focusBack ) $( 'parts-tab' ).focus( { preventScroll: true } );
-  if ( open ) { refreshTree(); if ( viewer?.selected ) tree.scrollTo( viewer.selected ); }
+  if ( open && tree ) { refreshTree(); if ( viewer?.selected ) tree.scrollTo( viewer.selected ); }
 }
 
-// Upright in a short window: the drawer opening over a sheet at half (or tall) leaves it too
+// Upright in a short window: the list opening over a sheet at half (or tall) leaves it too
 // little room above the sheet, so the sheet goes down to peek (not remembered as the user's height). If
-// that is still too little, the drawer reaches down over the sheet (placePanels).
-const DRAWER_ROOM = 220; // px between the top bar and the sheet's top that the drawer wants
+// that is still too little, the list reaches down over the sheet (placePanels).
+const DRAWER_ROOM = 280; // px from the window's top to the sheet's top that the list wants
 function lowerSheetForDrawer() {
   const el = $( 'card' );
   if ( isWide() || el.hidden || ! cardState.px || ! cardState.sheet || cardState.sheet === 'peek' || cardState.drag ) return;
-  // the sheet's top once the drawer is open (a tall sheet comes down to half then)
+  // the sheet's top once the list is open (a tall sheet comes down to half then)
   const px = cardState.px, h = cardState.sheet === 'tall' ? px.half || px.peek : px[ cardState.sheet ];
-  const barB = $( 'topbar' ).getBoundingClientRect().bottom;
-  if ( el.getBoundingClientRect().bottom - h - barB < DRAWER_ROOM ) cardState.sheet = 'peek';
+  if ( el.getBoundingClientRect().bottom - h - $( 'app' ).getBoundingClientRect().top < DRAWER_ROOM ) cardState.sheet = 'peek';
 }
 
 // ---- the parts drawer: tab, tree, eyes, search (tree.js holds the tree itself) ----
@@ -1318,6 +1431,7 @@ function buildTree( data ) {
       groupNotes: ( id ) => window.skullApp?.notes?.groupNotes?.( id ) ?? null,
       onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
       onFilter: ( text ) => others?.update( text ),
+      progress: () => partProgress,
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       } } );
@@ -1329,6 +1443,8 @@ function buildTree( data ) {
   if ( treeLayers === null && [ ...tree.groups.values() ].some( ( g ) => g.node.kind === 'layer' ) ) loadLayers();
   if ( viewer?.selected ) tree.reveal( viewer.selected, drawerOpen() );
   refreshTree();
+  // (the card's stepper and path come with the tree: the head may grow)
+  if ( syncStep() ) updateInsets();
   return tree.data;
 }
 
@@ -1375,7 +1491,7 @@ function setSearch( text ) {
   const f = $( 'parts-search' );
   if ( f.value !== text ) f.value = text;
   $( 'search-clear' ).hidden = ! f.value;
-  tree.setFilter( f.value );
+  needTree().setFilter( f.value );
 }
 
 // A framing is about to start (a pick from the tree, an eye while parts are kept, "Only this", a
@@ -1413,6 +1529,8 @@ function wireDrawer() {
     if ( ok ) setPartsOpen( ! drawerOpen() );
   } );
   $( 'drawer-close' ).addEventListener( 'click', () => setPartsOpen( false ) );
+  // the stage's search button (shown while the list is put away): the list opens with the field ready
+  $( 'stage-search' ).addEventListener( 'click', () => { setPartsOpen( true ); field.focus( { preventScroll: true } ); } );
   field.addEventListener( 'input', () => setSearch( field.value ) );
   field.addEventListener( 'keydown', ( e ) => {
     // Enter (the on-screen keyboard's Search key) takes the focus off the field and keeps the filter
@@ -1491,6 +1609,60 @@ function partLocked( lock ) {
   ui.notice( () => fill( t( 'np_lock' ), { part: named ? nameOf( named ) : p ? nameOf( p.def ) : '' } ), 3500 );
 }
 
+// ---- the card's stepper and path (redesign): "Part 2 / 5" inside the part's own group of the
+// parts list, the part before and the part after it in the list's order (the textbook's), and the
+// groups the part stands under. Parts of a layer that is turned off are passed over. ----
+function stepOrder() {
+  if ( ! tree || ! viewer ) return [];
+  const off = viewer.layerOff;
+  return [ ...tree.rows.keys() ].filter( ( id ) => { const p = viewer.parts.get( id ); return p && ! p.missing && ! ( off.size && off.has( layerOf( p.def ) ) ); } );
+}
+function stepFrom( id, by, order = stepOrder() ) {
+  const i = order.indexOf( id );
+  return i < 0 || order.length < 2 ? null : order[ ( i + by + order.length ) % order.length ];
+}
+// a part's or a group's name as its row of the parts list shows it
+function stepName( id ) {
+  return tree?.rows.get( id )?.name.querySelector( '.nm' )?.textContent || '';
+}
+// Fills the stepper and the path for the selected part (none on a group's card, or before the
+// parts list is read). True when the stepper came or went (the card's head changed its height).
+function syncStep() {
+  const box = $( 'card-step' ), path = $( 'card-path' );
+  if ( ! box || ! path ) return false;
+  const id = viewer?.selected, row = id && ! sectionCard?.group ? tree?.rows.get( id ) : null;
+  // the groups above the part, the outermost first (a layer's heading is not part of the way)
+  path.textContent = '';
+  const way = [];
+  for ( let g = row?.parent; g; g = g.parent ) if ( g.node.kind !== 'layer' && g.nm.textContent ) way.unshift( g.nm.textContent );
+  way.forEach( ( name, i ) => {
+    if ( i ) { const sep = document.createElement( 'span' ); sep.className = 'sep'; sep.setAttribute( 'aria-hidden', 'true' ); sep.textContent = '›'; path.append( sep ); }
+    path.append( name );
+  } );
+  path.hidden = ! way.length;
+  const order = row ? stepOrder() : [];
+  const next = row ? stepFrom( id, 1, order ) : null, prev = row ? stepFrom( id, - 1, order ) : null;
+  const was = box.hidden;
+  box.hidden = ! next;
+  if ( next ) {
+    // counted inside the part's own group (the whole list for a part that stands in none)
+    const mates = row.parent ? row.parent.parts.filter( ( k ) => order.includes( k ) ) : order;
+    $( 'step-pos' ).textContent = fill( t( 'step_pos' ), { i: mates.indexOf( id ) + 1, n: mates.length } );
+    $( 'step-next-name' ).textContent = stepName( next );
+    for ( const [ b, key, to ] of [ [ $( 'step-prev' ), 'step_prev', prev ], [ $( 'step-next' ), 'step_next', next ] ] ) {
+      const said = fill( t( key ), { name: stepName( to ) } );
+      b.setAttribute( 'aria-label', said ); b.title = said;
+    }
+  }
+  return was !== box.hidden;
+}
+function step( by ) {
+  const to = viewer?.selected && stepFrom( viewer.selected, by );
+  if ( ! to || featureAction( 'blockPartPick' ) ) return;
+  framingStarts();
+  pickFromList( to );
+}
+
 // ---- Relations: a jump to another part keeps the way back (up to five steps). The back button
 // sits at the top of the card; any other choice of a part forgets the way back. ----
 const navStack = [];
@@ -1539,6 +1711,7 @@ function syncBack() {
 function openGroupCard( id, names ) {
   if ( featureAction( 'blockPartPick' ) ) return;
   if ( ! sectionCard?.openGroup( id, manifest, state, names ) ) return;
+  syncStep();
   cardSelected();
   updateInsets();
 }
@@ -1570,6 +1743,7 @@ function onSelect( id, quiet ) {
     sectionCard.render( manifest, part, state, side );
   } else ui.renderCard( manifest, part );
   for ( const feature of featureHandles ) feature.afterCard?.( part );
+  syncStep();
   if ( ! quiet && ! jumping && navStack.length ) navStack.length = 0;
   syncBack();
   if ( ! quiet ) {
@@ -1583,7 +1757,8 @@ function onSelect( id, quiet ) {
   // closed stays closed.
   if ( id && ! quiet && tree ) tree.reveal( id, false );
   updateInsets();
-  if ( id && ! quiet ) { if ( drawerOpen() ) tree.scrollTo( id ); hideHint(); }
+  // (the list beside the rail is open from the start, before the tree's file has come: it then reveals the row itself, buildTree)
+  if ( id && ! quiet ) { if ( drawerOpen() && tree ) tree.scrollTo( id ); hideHint(); }
   // the card closed with the focus in it: the focus goes to the row of the part that was
   // selected (drawer open), else to the model
   if ( focusBack ) {
@@ -1661,7 +1836,7 @@ function placePutBack() {
   b.hidden = false;
   const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
   const w = b.offsetWidth, h = b.offsetHeight;
-  const boxes = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'display-menu', 'speed', 'topbar' ]
+  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'display-menu', 'speed', 'views', 'spread-amount' ]
     .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
     .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
     .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
@@ -1692,7 +1867,12 @@ const cardState = {
   wide: null, // the layout the card was placed in last
   drag: null,
 };
-const cardWidth = ( W ) => Math.min( 440, Math.max( 340, 0.34 * W ) ); // clamp( 340px, 34vw, 440px )
+// the side card's width: 340 px on an iPad sideways (1080), between 320 and 420
+const cardWidth = ( W ) => Math.round( Math.min( 420, Math.max( 320, 0.315 * W ) ) );
+// the rail's width while it is a column at the left edge (0: no rail there)
+const railWidth = () => { const r = $( 'rail' ); return r && r.getClientRects().length && r.offsetHeight > r.offsetWidth ? r.offsetLeft + r.offsetWidth : 0; };
+// the sheet in two columns (the overview left, the other sections right): upright, a sheet at least 700 px wide
+const sheetTwoCol = () => ! isWide() && $( 'app' ).clientWidth - railWidth() >= 700;
 const lowerOf = ( a, b ) => ( SHEET.indexOf( a ) <= SHEET.indexOf( b ) ? a : b );
 
 // a new part is selected (not a refresh of the card's text): the sheet opens at half the first
@@ -1701,7 +1881,7 @@ function cardSelected() {
   if ( ! cardState.first ) cardState.want = null;
   cardState.sheet = cardState.first ? cardState.last : lowerOf( cardState.last, 'half' );
   cardState.first = false;
-  $( 'card-body' ).scrollTop = 0;
+  if ( sectionCard ) sectionCard.toTop(); else $( 'card-body' ).scrollTop = 0;
 }
 
 // The heights a sheet can take now; while the drawer is open the sheet goes no higher than half.
@@ -1726,13 +1906,16 @@ function placeCard( W, H, barB, wide ) {
     cardState.sheet = lowerOf( cardState.last, 'half' );
   }
   cardState.wide = wide;
+  // two columns on a wide sheet: the card's text is drawn again when that changes (card.js reads the same)
+  const two = sheetTwoCol();
+  if ( el.classList.contains( 'two-col' ) !== two ) { el.classList.toggle( 'two-col', two ); if ( open ) sectionCard?.refresh(); }
   fitButtons( wide );
   // a drag of the sheet in progress ends when the card stops being a sheet (closed, or the
   // layout turned wide): nothing of it stays on the card
   if ( cardState.drag && ( wide || ! open ) ) dropDrag();
   if ( wide ) {
     if ( el.style.height ) el.style.height = '';
-    el.classList.remove( 'peek', 'two-col' );
+    el.classList.remove( 'peek' );
     cardState.px = null;
     autoFold( W );
     const folded = open && ( cardState.userFold || cardState.autoFold );
@@ -1764,7 +1947,6 @@ function dropDrag() {
 // a height that adds nothing does not exist.
 function sheetHeights( H, barB ) {
   const el = $( 'card' );
-  el.classList.toggle( 'two-col', el.offsetWidth >= 700 );
   el.classList.remove( 'peek' );
   el.classList.add( 'measuring' );
   const full = el.offsetHeight;
@@ -1775,7 +1957,8 @@ function sheetHeights( H, barB ) {
   // from tab to tab; it no longer shrinks to a short tab's content)
   // a third of the height, like the review panel (his ask, 2026-12-16; was 46 %)
   const half = full > peek + 1 ? Math.max( peek, Math.round( H / 3 ) ) : null;
-  const tallCap = H - parseFloat( getComputedStyle( el ).bottom ) - ( barB + 140 );
+  // (the tallest sheet leaves the model 140 px between the stage's top strip and the views)
+  const tallCap = H - parseFloat( getComputedStyle( el ).bottom ) - ( barB + 140 + $( 'views' ).offsetHeight + 18 );
   const top = half || peek;
   const tall = full > top + 1 && tallCap > top + 1 ? Math.min( full, Math.round( tallCap ) ) : null;
   return { peek, half, tall };
@@ -1797,25 +1980,27 @@ function syncFoldButton( open ) {
   if ( b.dataset.tAria !== key ) { b.dataset.tAria = key; b.setAttribute( 'aria-label', t( key ) ); b.title = t( key ); }
 }
 
-// The four buttons in one row on the sheet; two rows of two when a label would not fit (wide:
-// always two rows of two). A label is never cut and never shrunk.
+// The card's buttons: on the sheet in one row, each at its own width; when they do not fit so, two
+// rows of three. Wide: two in a row (css/app.css). A label is never cut and never shrunk.
 function fitButtons( wide ) {
   const row = document.querySelector( '#card .card-actions' );
-  if ( wide || $( 'card' ).hidden ) { row.classList.remove( 'two-rows' ); return; }
-  row.classList.remove( 'two-rows' );
-  const tight = [ ...row.children ].some( ( b ) => b.scrollWidth > b.clientWidth + 0.5 );
+  row.classList.remove( 'two-rows', 'fit-test' );
+  if ( wide || $( 'card' ).hidden || row.hidden ) return;
+  row.classList.add( 'fit-test' );
+  const tight = row.scrollWidth > row.clientWidth + 0.5;
+  row.classList.remove( 'fit-test' );
   row.classList.toggle( 'two-rows', tight );
 }
 
-// The page's own fold of the side card, from numbers only: with the drawer open, a card open and
-// a free width (window - left inset - (card + 12)) under 340 px, the page folds the card; when that
-// no longer holds, it unfolds a card it folded itself (never one the user folded). A card the user
-// unfolded stays unfolded until the drawer closes.
+// The page's own fold of the side card, from numbers only: with the parts list open beside the rail,
+// a card open and a free width (window - rail - list - card) under 340 px, the page folds the card;
+// when that no longer holds, it unfolds a card it folded itself (never one the user folded). A card
+// the user unfolded stays unfolded until the list closes.
 function autoFold( W ) {
   const open = ! $( 'card' ).hidden, drawer = drawerOpen();
   if ( ! drawer ) cardState.keepOpen = false;
-  const left = drawer ? drawerWidth( W, true ) + 48 + 6 : 0;
-  const want = drawer && open && W - left - ( cardWidth( W ) + 12 ) < 340;
+  const left = railWidth() + ( drawer ? drawerWidth( W, true ) : 0 );
+  const want = drawer && open && W - left - cardWidth( W ) < 340;
   if ( want && ! cardState.autoFold && ! cardState.userFold && ! cardState.keepOpen ) cardState.autoFold = true;
   else if ( ! want && cardState.autoFold ) cardState.autoFold = false;
 }
@@ -2075,48 +2260,94 @@ function wirePointer() {
   canvas.addEventListener( 'contextmenu', ( e ) => e.preventDefault() );
 }
 
-// ---- layout: keep the skull in the middle of the free area ----
+// ---- layout: keep the model in the middle of the free stage ----
+// The page's pieces (css/app.css): the rail at the left edge; the parts list beside it (wide: the
+// stage begins at its right edge; upright: it lies over the stage); the card at the right (wide) or
+// as a sheet at the bottom (upright). The stage is what is left: its top strip (the list's chip, the
+// layers, the search button), the model, its foot (the spread's slider, the views). The canvas
+// fills the window; the viewer's insets put the model into the stage.
 const lastSize = { w: 0, h: 0 }; // the app's size at the last call
+let lastWide = null; // the layout at the last call
+let stripKept = null; // upright: the top strip's bottom while the parts list was last closed
 // framing: false when a framing of the page's own follows at once (it is not done twice)
 function updateInsets( animate = true, framing = true ) {
   const app = $( 'app' ).getBoundingClientRect();
   const W = app.width, H = app.height;
-  // panels below the top bar start under it, however many rows it takes
-  const barB = Math.round( $( 'topbar' ).getBoundingClientRect().bottom - app.top );
-  document.documentElement.style.setProperty( '--bar-b', barB + 'px' );
   // while the search field has focus, a change of the window's height alone (the on-screen
   // keyboard) moves nothing: no re-framing, no new insets
   if ( viewer && document.activeElement === $( 'parts-search' ) && W === lastSize.w && H !== lastSize.h ) return;
-  const wide = isWide();
-  placeCard( W, H, barB, wide );
+  const wide = isWide(), root = document.documentElement.style;
+  // the layout turned: the parts list takes the new layout's own state (see setPartsOpen)
+  if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( wide && ! state.listFolded, { remember: false, layout: false } ); }
+  lastWide = wide;
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
+  const fromRight = ( box ) => Math.round( W - ( box.left - app.left ) );
+  // the stage's left edge: the rail, and the parts list beside it when wide
+  const railR = railWidth(), dw = drawerWidth( W, wide );
+  const listed = wide && drawerOpen();
+  const stageL = railR + ( listed ? dw : 0 );
+  root.setProperty( '--drawer-w', dw + 'px' );
+  root.setProperty( '--card-w', cardWidth( W ) + 'px' );
+  root.setProperty( '--stage-l', stageL + 'px' );
+  // the layers' buttons stand in the open list (upright it would cover them on the stage)
+  placeLayerBar( drawerOpen() );
+  // upright, the open list lies over the stage: the stage's foot (the views, the spread's slider) moves
+  // beside the list when the views fit there (else the list covers it)
+  let footL = stageL;
+  if ( ! wide && drawerOpen() ) {
+    const six = $( 'views' ).querySelector( '.views-six' ), reset = $( 'views' ).querySelector( '.reset' );
+    if ( W - ( railR + dw ) - 24 >= ( six?.offsetWidth || 0 ) + ( reset?.offsetWidth || 0 ) + 8 ) footL = railR + dw;
+  }
+  root.setProperty( '--foot-l', footL + 'px' );
+  // wide: the card's fold comes first (numbers only), for the stage's right edge; upright: the
+  // sheet is placed further down, once the top strip's bottom is known
+  if ( wide ) placeCard( W, H, 0, true );
   const speed = rect( $( 'speed' ) );
   // while the review panel is open it takes the card's place: the model keeps the free 2/3 beside
   // it (wide) or above it (upright) (review dashboard, 2026-12-15)
   const reviewPanel = document.body.classList.contains( 'reviewing' ) ? rect( $( 'review-panel' ) ) : null;
-  const card = reviewPanel || rect( $( 'card' ) );
+  let stageR = 0, topR = 0;
+  if ( wide ) {
+    const side = reviewPanel || rect( $( 'card' ) );
+    const folded = ! reviewPanel && $( 'card' ).classList.contains( 'folded' );
+    // the card: its width while open and unfolded; folded, the model does not count it, but the
+    // top strip ends before it
+    stageR = Math.max( speed ? fromRight( speed ) + 6 : 0, side && ! folded ? fromRight( side ) : 0 );
+    topR = Math.max( stageR, side && folded ? fromRight( side ) : 0 );
+  }
+  root.setProperty( '--stage-r', stageR + 'px' );
+  root.setProperty( '--top-r', topR + 'px' );
+  // the top strip's bottom (0: nothing stands in it): panels under it start there (the notes' and
+  // the review's panels read --bar-b), and the tallest sheet keeps clear of it
+  const strip = [ ...$( 'topbar' ).children ].filter( ( el ) => ! el.hidden && el.getClientRects().length && el.offsetHeight > 0 );
+  let barB = strip.length ? Math.round( Math.max( ...strip.map( ( el ) => el.getBoundingClientRect().bottom ) ) - app.top ) : 0;
+  // upright, the open list lies over the strip (and holds the layers meanwhile): the strip's place is
+  // kept as it was, so the model does not move when the list opens or closes
+  if ( ! wide && drawerOpen() && stripKept !== null ) barB = stripKept; else stripKept = wide ? null : barB;
+  root.setProperty( '--bar-b', barB + 'px' );
+  if ( ! wide ) placeCard( W, H, barB, false );
+  const card = wide ? null : reviewPanel || rect( $( 'card' ) );
   const sheet = wide ? null : [ speed, card ].filter( Boolean ).sort( ( a, b ) => a.top - b.top )[ 0 ] || null;
-  const dw = drawerWidth( W, wide );
-  placePanels( { app, W, H, barB, wide, dw, sheet } );
+  // the stage's bottom edge: the sheet's top (upright)
+  const stageB = sheet ? Math.max( 0, Math.round( H - ( sheet.top - app.top ) ) ) : 0;
+  root.setProperty( '--stage-b', stageB + 'px' );
+  placePanels( { app, H, wide, sheet } );
   if ( ! viewer ) return;
   // the window's resize event comes before the canvas' own resize observer: take the new canvas
   // size first, so a turned iPad is framed for its new shape (returns at once when unchanged)
   viewer.resize();
-  const corner = $( 'corner' ).getBoundingClientRect();
-  let left = 0, right = 0, top = barB + 6, bottom = 0;
-  if ( wide ) {
-    // the drawer open: the model's centre moves into the free area right of it and its tab
-    if ( drawerOpen() ) left = dw + 48 + 6;
-    // the card: its width plus 12 px while open and unfolded; folded, it does not count
-    const side = card && ( reviewPanel || ! $( 'card' ).classList.contains( 'folded' ) ) ? W - ( card.left - app.left ) : 0;
-    right = Math.max( speed ? W - ( speed.left - app.left ) + 6 : 0, side );
-  } else {
-    // upright: the drawer floats over the model (see framingStarts); the card or the speed panel
-    // at the bottom, else the corner row
-    if ( drawerOpen() && uprightInset ) left = dw + 48 + 6;
-    bottom = H - ( ( sheet ? sheet.top : corner.top ) - app.top ) + 6;
-  }
-  placeToasts( { app, W, H, left, right, bottom, wide, sheet, corner } );
+  // the model's free area: right of the rail and the list, left of the card, under the top strip,
+  // above the views (the spread's slider above them is not counted: it comes and goes)
+  const views = rect( $( 'views' ) );
+  let left = stageL;
+  const right = stageR, top = barB + ( barB ? 6 : 8 ), bottom = views ? Math.round( H - ( views.top - app.top ) ) + 6 : stageB + 6;
+  // a stage too short for it (a tall sheet): the spread's slider is put away
+  document.body.classList.toggle( 'stage-short', H - bottom - top < 150 );
+  // upright: the list lies over the model; a framing that starts while it is open keeps clear of it (see framingStarts)
+  if ( ! wide && drawerOpen() && uprightInset ) left = railR + dw + 6;
+  // (the notices stand above the stage's foot: the views, and the spread's slider while it shows)
+  const foot = rect( $( 'stage-foot' ) );
+  placeToasts( { W, H, left: ! wide && drawerOpen() ? railR + dw + 6 : left, right, bottom: Math.max( bottom, foot ? Math.round( H - ( foot.top - app.top ) ) + 6 : 0 ) } );
   const prev = viewer.insets;
   viewer.setInsets( { left, right, top, bottom }, animate );
   // a part framed from the list or select=, or the parts shown on their own ("Only this", and the
@@ -2131,7 +2362,7 @@ function updateInsets( animate = true, framing = true ) {
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
   }
   // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
-  // the drawer floats over it); the floating "Put back" first (the arrows keep clear of it)
+  // the list lies over it); the floating "Put back" first (the arrows keep clear of it)
   placePutBack();
   if ( railArrows ) railArrows.layout();
   for ( const feature of featureHandles ) feature.sync?.();
@@ -2145,47 +2376,27 @@ function layoutRect( el, app ) {
   return { left, top, right: left + el.offsetWidth, bottom: top + el.offsetHeight, width: el.offsetWidth, height: el.offsetHeight };
 }
 
-// The drawer: 300 px wide in windows up to 1180 px, 320 px above; upright 320 px, at most 85 % of
-// the width.
+// The parts list: 260 px wide beside the rail in windows up to 1180 px, 300 px above; upright (over
+// the stage) 320 px, at most 85 % of the room right of the rail.
 function drawerWidth( W, wide ) {
-  return wide ? ( W > 1180 ? 320 : 300 ) : Math.min( 320, Math.floor( W * 0.85 ) );
+  return wide ? ( W > 1180 ? 300 : 260 ) : Math.min( 320, Math.floor( ( W - railWidth() ) * 0.85 ) );
 }
 
-// Places the drawer and its tab (measured, not fixed figures): the drawer from under the top bar
-// to 6 px above the corner row (upright with the card open: to the card's top); the tab in the
-// middle of the free height beside it (between the top bar and the corner row, or the card's top
-// upright), compact under 172 px of free height.
-function placePanels( { app, W, H, barB, wide, dw, sheet } ) {
-  const corner = $( 'corner' ).getBoundingClientRect();
-  const low = ( sheet ? sheet.top : corner.top ) - app.top; // the bottom of the free height
-  // upright, the drawer ends at the sheet's top; with under 160 px left for it there, it reaches
-  // down to the corner row, over the sheet
-  const drawerLow = sheet && low - ( barB + 8 ) - 6 < 160 ? corner.top - app.top : low;
-  const root = document.documentElement.style;
-  root.setProperty( '--drawer-w', dw + 'px' );
-  root.setProperty( '--drawer-top', ( barB + 8 ) + 'px' );
-  // (8 px above the corner strip, the edge used everywhere else: audit row 4)
-  root.setProperty( '--drawer-bottom', Math.max( 0, H - drawerLow + 8 ) + 'px' );
-  const free = low - barB;
-  const compact = free < 172;
-  const tab = $( 'parts-tab' );
-  tab.classList.toggle( 'compact', compact );
-  const th = compact ? 100 : 148;
-  root.setProperty( '--tab-top', Math.round( compact ? barB + 8 : barB + ( free - th ) / 2 ) + 'px' );
-  root.setProperty( '--tab-left', ( drawerOpen() ? dw - 1 : 0 ) + 'px' );
+// Upright, the parts list ends at the sheet's top; with under 260 px left for it there, it reaches
+// down to the window's bottom, over the sheet. (Wide, it stands beside the rail, top to bottom.)
+function placePanels( { app, H, wide, sheet } ) {
+  let bottom = 0;
+  if ( ! wide && sheet ) { const low = sheet.top - app.top; if ( low >= 260 ) bottom = Math.round( H - low ); }
+  document.documentElement.style.setProperty( '--drawer-bottom', bottom + 'px' );
 }
 
-// The first-visit hint and the notices: centred between the left and right insets (the drawer
-// counts upright too, where it floats), at most the free width less 24 px wide, their bottom 12 px
-// above the highest of the free area's bottom, the corner row (wide, or upright with no card) and
-// the card's top (upright).
-function placeToasts( { app, W, H, left, right, bottom, wide, sheet, corner } ) {
-  const l = drawerOpen() ? Math.max( left, drawerWidth( W, wide ) + 48 + 6 ) : left;
-  const y = Math.min( H - bottom, corner.top - app.top, sheet ? sheet.top - app.top : H );
+// The first-visit hint and the notices: centred in the free area (the list counts upright too, where
+// it lies over the stage), at most the free width less 24 px wide, 6 px above the views.
+function placeToasts( { W, H, left, right, bottom } ) {
   const root = document.documentElement.style;
-  root.setProperty( '--toast-x', Math.round( l + ( W - l - right ) / 2 ) + 'px' );
-  root.setProperty( '--toast-w', Math.max( 120, Math.round( W - l - right - 24 ) ) + 'px' );
-  root.setProperty( '--toast-b', Math.round( H - y + 12 ) + 'px' );
+  root.setProperty( '--toast-x', Math.round( left + ( W - left - right ) / 2 ) + 'px' );
+  root.setProperty( '--toast-w', Math.max( 120, Math.round( W - left - right - 24 ) ) + 'px' );
+  root.setProperty( '--toast-b', Math.round( bottom + 6 ) + 'px' );
 }
 
 // ---- hint toast ----
@@ -2199,12 +2410,14 @@ function showHint() {
   h.hidden = false;
   hintTimer = setTimeout( hideHint, 6000 );
 }
+// (redesign: the views stand at the stage's foot, so the hint stands right above them; the class keeps its old name)
 function placeHint( h ) {
   const v = $( 'views' ), r = v && v.getClientRects().length ? v.getBoundingClientRect() : null;
   if ( ! r ) { h.classList.remove( 'under-views' ); return; }
+  const app = $( 'app' ).getBoundingClientRect(), foot = $( 'stage-foot' ).getBoundingClientRect();
   h.classList.add( 'under-views' );
-  h.style.setProperty( '--hint-top', Math.round( r.bottom + 10 ) + 'px' );
-  h.style.setProperty( '--hint-x', Math.round( r.left + r.width / 2 ) + 'px' );
+  h.style.setProperty( '--hint-b', Math.round( app.bottom - Math.min( r.top, foot.top ) + 10 ) + 'px' );
+  h.style.setProperty( '--hint-x', Math.round( r.left - app.left + r.width / 2 ) + 'px' );
 }
 function hideHint() {
   clearTimeout( hintTimer );
@@ -2215,7 +2428,11 @@ function hideHint() {
 
 // ---- URL presets for screenshots ----
 function applyPanelPresets() {
-  if ( params.get( 'panel' ) === 'parts' || params.get( 'drawer' ) === '1' ) setPartsOpen( true );
+  // the parts list: beside the rail when wide (unless she folded it away), closed when upright;
+  // panel=parts or drawer=1 in the address opens it, drawer=0 closes it (none of them is remembered)
+  const asked = params.get( 'panel' ) === 'parts' || params.get( 'drawer' ) === '1' ? true : params.get( 'drawer' ) === '0' ? false : null;
+  lastWide = isWide();
+  setPartsOpen( asked ?? ( lastWide && ! state.listFolded ), { remember: false, layout: false } );
   // find=<text>: the Parts search text carried over from the other section
   const find = params.get( 'find' );
   if ( find && drawerOpen() ) treeReady.then( () => setSearch( find.slice( 0, 80 ) ) );

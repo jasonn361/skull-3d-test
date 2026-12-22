@@ -343,7 +343,8 @@ class LandmarkFeature {
     this.card.showTab( 'landmarks' );
     if ( needsRefresh ) this.host.refreshCard();
     this.host.revealCard();
-    this.card.body.scrollTop = 0;
+    // (the Landmarks section, with the chosen landmark's card at its top, comes into view)
+    this.card.scrollToTab( 'landmarks' );
     if ( previousAddress !== this.addressed ) this.refreshTree();
     this.app.tree.ui.revealChild( entry.part, id, ! $( 'parts-drawer' ).hidden );
     this.markTreeSelection();

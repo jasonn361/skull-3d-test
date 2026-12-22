@@ -1,26 +1,12 @@
-/* The daily review "Ôn tập" (js/feat_review.js) and the card's Questions tab: the same panel,
-   buttons and type as the card. */
-.rv-button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 14px; border-radius: var(--r); }
-.rv-button[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
-.rv-dot { position: absolute; top: 9px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 2px var(--panel-solid); }
+/* The daily review "Ôn tập" (js/feat_review.js): the same panel, buttons and type as the card.
+   Its button stands in the side rail (css/app.css draws it: .rail-btn); the dot says that items are due. */
+.rv-dot { position: absolute; top: 5px; right: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 2px var(--chrome, var(--panel-solid)); }
 .rv-dot[hidden] { display: none; }
-.rv-button svg { flex: none; }
-/* upright and under 900 px: the icon only, as the Display button (the bar stays one row at 810 px) */
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .rv-button { padding: 0; width: 52px; justify-content: center; }
-  .rv-button .rv-word { display: none; }
-}
-/* upright from 700 px: with the review button the right side needs a little more than half of the
-   room the view row leaves, so it may take it (the view row then sits a few pixels left of the
-   middle) and the bar keeps one row at 810 px in both languages */
-@media (min-width: 700px) and (not ((min-width: 900px) and (min-aspect-ratio: 1/1))) {
-  #topbar:has(#btn-review:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); }
-}
 
 /* the panel takes the card's place (the card is hidden while it is open) */
 #review-panel {
   position: absolute; z-index: 11;
-  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 8px); bottom: calc(var(--safe-b) + 12px);
+  right: calc(var(--safe-r) + 12px); top: calc(var(--safe-t) + 12px); bottom: calc(var(--safe-b) + 12px);
   width: clamp(340px, 34vw, 440px);
   padding: 12px 12px 14px 16px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
   animation: rise var(--t) ease-out;
@@ -33,8 +19,8 @@ body.reviewing.rv-card-front #review-panel { display: none; }
 /* the asked landmark is painted on its bone without its name (the name would be the answer) */
 body.reviewing:not(.rv-card-front) #landmark-labels, body.rv-hide-names #landmark-labels { display: none; }
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  /* a sheet like the card: solid, and 36 px up so the corner strip (Credits, fps) stays clear */
-  #review-panel { left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); top: auto; bottom: calc(var(--safe-b) + 36px); width: auto; max-height: min(62%, 560px); background: var(--panel-solid); }
+  /* a sheet like the card, beside the rail: solid */
+  #review-panel { left: calc(var(--safe-l) + var(--rail-w, 0px) + 10px); right: calc(var(--safe-r) + 10px); top: auto; bottom: calc(var(--safe-b) + 10px); width: auto; max-height: min(62%, 560px); background: var(--panel-solid); }
 }
 /* the "tap a part" hint is not for the panel's time (it covered the Start button) */
 body.reviewing:not(.rv-card-front) #hint { display: none; }
@@ -255,7 +241,7 @@ details[open] > summary .dash-row-words::before { transform: rotate(90deg); }
 .rv-areview .rv-option.mine { box-shadow: inset 4px 0 0 currentColor; }
 .rv-areview .rv-verdict { margin-top: 4px; }
 
-/* "Ôn phần này" on the part's card, under its name */
+/* the pill under the card's name that goes back to the open review ("Ôn phần này" itself is one of the card's buttons now) */
 .card-review-part { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 6px 0 0; padding: 4px 12px; border-radius: 999px; font-size: 14px; background: var(--hover); border: 1px solid var(--line); }
 .card-review-part[hidden] { display: none; }
 .dash-name::first-letter, .dash-row-name::first-letter, .rv-areview .rv-option::first-letter, .rv-miss-a::first-letter { text-transform: uppercase; }

@@ -13,7 +13,7 @@ import { ReviewModel } from './review_model.js';
 import { Sequence } from './questions.js';
 import { schedule } from './review.js';
 import { EXAM_COUNTS, SECONDS_PER_QUESTION, clock, examBlock, examHead, examResult, pickExam } from './exam.js';
-import { DASH_KINDS, activity, addHistory, focusOf, makeStats, overview, packTest, progressTree, readHistory, weakItems, wrongItems } from './dash.js';
+import { DASH_KINDS, activity, addHistory, focusOf, makeStats, overview, packTest, progressTree, readHistory, sumStats, weakItems, wrongItems } from './dash.js';
 import { activityBars, answerReview, dashNav, topIn, historyList, itemList, kindChips, legend, progressTree as treeView, section, seg, tiles, tool } from './dash_ui.js';
 
 // a quick quiz: this many questions, untimed
@@ -160,20 +160,20 @@ class ReviewFeature {
     css.rel = 'stylesheet';
     css.href = new URL( 'css/review.css' + new URL( import.meta.url ).search, document.baseURI ).href;
     document.head.append( css );
-    // the top bar button, with its dot when items are due (no number: no pressure)
-    const b = this.button = btn( '', 'panel rv-button' );
+    // the rail's button (redesign: it stood in the top bar), with its dot when items are due (no number: no pressure)
+    const b = this.button = btn( '', 'rail-btn rv-button' );
     b.id = 'btn-review';
     b.hidden = true;
     b.setAttribute( 'aria-expanded', 'false' );
     b.setAttribute( 'aria-controls', 'review-panel' );
     b.setAttribute( 'aria-label', t( 'review_button' ) );
-    this.word = el( 'span', 'rv-word', t( 'review_button' ) );
+    this.word = el( 'span', 'rail-word rv-word', t( 'review_button' ) );
     this.word.dataset.t = 'review_button';
     this.dot = el( 'span', 'rv-dot' );
     this.dot.hidden = true;
     this.dot.setAttribute( 'aria-hidden', 'true' );
-    // a stack of cards with a tick (the same 20 px line icons as the Display button)
-    b.insertAdjacentHTML( 'afterbegin', '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg>' );
+    // a stack of cards with a tick (the rail's 22 px line icons)
+    b.insertAdjacentHTML( 'afterbegin', '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="m8 13.5 2.2 2.2L14.2 11.5"/></g></svg>' );
     b.append( this.word, this.dot );
     // open: the button closes the panel; with the part's card in front it brings the panel back
     b.addEventListener( 'click', () => ( this.open ? ( this.cardIsFront ? this.reviewFront() : this.close() ) : this.openPanel() ) );
@@ -218,19 +218,22 @@ class ReviewFeature {
     }
     // "Ôn phần này" on the part's card: the review opens on that part (coordinator's suggestion,
     // in the dashboard ask of 2026-12-15)
-    const rp = this.partButton = btn( t( 'dash_card_review' ), 'card-review-part', () => this.reviewPart() );
+    // (redesign: one of the card's buttons, after "See inside"; it stood under the name)
+    const rp = this.partButton = btn( '', 'act-review', () => this.reviewPart() );
     rp.id = 'card-review-part';
     rp.hidden = true;
-    rp.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg>' );
+    rp.insertAdjacentHTML( 'afterbegin', '<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg>' );
+    rp.append( el( 'span', null, t( 'dash_card_review' ) ) );
     // with the card in front of the open panel: one tap back to the review (or the running test, its clock in the pill)
     const bp = this.backPill = btn( '', 'card-review-part card-back-review', () => this.reviewFront() );
     bp.id = 'card-back-review';
     bp.hidden = true;
     bp.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6"/><path d="M4 12h16"/></g></svg>' );
     bp.append( el( 'span', null, '' ) );
-    const title = document.querySelector( '#card .card-title' );
-    if ( title ) {
-      title.append( rp, bp );
+    const title = document.querySelector( '#card .card-title' ), actions = document.querySelector( '#card .card-actions' );
+    if ( title && actions ) {
+      actions.append( rp );
+      title.append( bp );
       const name = document.getElementById( 'card-name' );
       if ( name ) new MutationObserver( () => this.syncPartButton() ).observe( name, { childList: true, characterData: true, subtree: true } );
       this.viewer.on( 'select', () => this.syncPartButton() );
@@ -248,9 +251,40 @@ class ReviewFeature {
     if ( ! b ) return;
     this.syncBackPill();
     const want = !! this.cardFocus() && ! this.open;
+    if ( want && b.lastChild.textContent !== t( 'dash_card_review' ) ) b.lastChild.textContent = t( 'dash_card_review' );
     if ( b.hidden === ! want ) return;
     b.hidden = ! want;
-    if ( want ) b.lastChild.textContent = t( 'dash_card_review' );
+    // (the card's buttons take one row or two on the sheet: measured again with one more or one fewer)
+    this.host.layout?.( false, false );
+  }
+
+  // (redesign) How far each part of the model has got in the review, for the marks of the parts
+  // list: 'known' (every item of the part is known well), 'learning' (some item was answered),
+  // 'new'. Only the parts the review holds; null before her answers are read.
+  partStates() {
+    if ( ! this.engine || ! this.store || ! this.runner ) return null;
+    const stats = makeStats( this.engine, this.store, this.runner.zone );
+    // a part's items: its own card's and its landmarks' (whatever the kind of part: a bone, a muscle, a nerve)
+    const byCard = new Map();
+    for ( const [ id, it ] of this.engine.items ) {
+      const key = it.type === 'landmark' && it.part ? it.part : id;
+      if ( ! byCard.has( key ) ) byCard.set( key, [] );
+      byCard.get( key ).push( id );
+    }
+    const seen = new Map(), out = new Map();
+    for ( const p of this.app.manifest.parts ) {
+      const card = this.cardId( { part: p.id } );
+      if ( ! seen.has( card ) ) {
+        let ids = byCard.get( card );
+        // a part asked only with its group (one metatarsal): the group's items
+        if ( ! ids ) { const focus = focusOf( this.engine, card ); ids = focus ? this.engine.partItems( focus ) : []; }
+        const sum = sumStats( ids, stats.statOf );
+        seen.set( card, ! sum.items ? null : sum.known === sum.items ? 'known' : sum.known + sum.learning > 0 ? 'learning' : 'new' );
+      }
+      const state = seen.get( card );
+      if ( state ) out.set( p.id, state );
+    }
+    return out;
   }
   syncBackPill() {
     const p = this.backPill;
@@ -295,7 +329,8 @@ class ReviewFeature {
     const on = this.locked();
     if ( on === document.body.classList.contains( 'rv-locked' ) ) return;
     document.body.classList.toggle( 'rv-locked', on );
-    if ( on ) this.app.setPartsOpen?.( false );
+    // (the parts list is put away for a question; after it, it stands where the layout has it: beside the rail when wide)
+    if ( on ) this.app.setPartsOpen?.( false ); else this.app.restoreParts?.();
   }
   // a part she taps (or picks from the list) with the panel open opens no card (his word 2026-12-16):
   // it becomes the target of the part tests (Practice: study this part, test this part, the
@@ -464,6 +499,8 @@ class ReviewFeature {
     this.dot.hidden = ! has();
     try { await this.store.flush(); } catch ( e ) { /* the store retries by itself */ }
     this.dot.hidden = ! has();
+    // (redesign) the marks of the parts list follow her answers
+    try { this.host.progressChanged?.(); } catch ( e ) { /* the list as it is */ }
     // another tab's answers are read by the flush: the start page shows the plan as it is now
     // (only on the start page: the end page and the exam's result stay)
     if ( this.open && ! this.seq && ! this.result && this.body.querySelector( '.rv-start' ) ) this.renderStart();

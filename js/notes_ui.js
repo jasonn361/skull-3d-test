@@ -1040,23 +1040,24 @@ class NotesFeature {
     b.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else this.openMyNotes(); } );
     document.querySelector( '#parts-drawer .drawer-head' ).append( b );
     this.myBtn = b;
-    // brief 12 C: My notes beside the section name too (2 taps to a note, was 4)
-    const brand = document.querySelector( '#topbar .brand' );
-    if ( brand ) {
-      const q = button( 'icon my-notes-quick', t( 'my_notes' ) );
+    // brief 12 C: My notes in one tap (2 taps to a note, was 4). Redesign: "Ghi chú" in the side
+    // rail, after the model's button (it stood beside the section's name); the list's own button
+    // above is kept for the code and not shown.
+    const model = document.getElementById( 'rail-model' );
+    if ( model ) {
+      const q = button( 'rail-btn my-notes-quick', t( 'my_notes' ) );
       q.id = 'my-notes-quick';
       q.setAttribute( 'aria-expanded', 'false' );
-      q.append( icon( 'notes', 20 ) );
+      q.append( icon( 'notes', 22 ), this.quickWord = el( 'span', 'rail-word', t( 'nav_notes' ) ) );
       q.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else { this.openMyNotes( q ); } } );
-      brand.querySelector( '#title' )?.after( q );
-      brand.classList.add( 'has-quick' );
+      model.after( q );
       this.myQuick = q;
     }
     new MutationObserver( () => this.relabel() ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
   }
   relabel() {
     this.myWord.textContent = t( 'my_notes' );
-    if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); }
+    if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); this.quickWord.textContent = t( 'nav_notes' ); }
     this.failKey = null; if ( this.fail ) this.syncFail();
     if ( this.saveWord ) { this.syncSaveRow(); this.loadWord.textContent = t( 'load_file' ); }
     if ( this.my ) this.fillMyNotes();

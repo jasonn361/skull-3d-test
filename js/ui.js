@@ -81,11 +81,13 @@ export function renderCard( manifest, part, side = part?.side ) {
   // one language only: the line under the name holds the page language's own other names ("còn gọi: …" / "also called: …")
   renderAka( $( 'card-alt' ), part.id, t( 'aka' ) );
   renderLatin( $( 'card-latin' ), part.id );
+  // (redesign: one quiet line under the name. The group and the side read without their labels,
+  // which a screen reader still gets: the third value marks such a row)
   const facts = [];
-  facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
+  facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ), true ] );
   const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );
   // (a part with no side at all, such as a layer inside bone, has no side row)
-  if ( side !== 'none' ) facts.push( [ t( 'side' ), sideLabel ] );
+  if ( side !== 'none' ) facts.push( [ t( 'side' ), sideLabel, true ] );
   if ( part.fdi ) {
     facts.push( [ t( 'fdi' ), String( part.fdi ) ] );
     const other = toothNumbers( part.fdi );
@@ -93,8 +95,9 @@ export function renderCard( manifest, part, side = part?.side ) {
   }
   const dl = $( 'card-facts' );
   dl.textContent = '';
-  for ( const [ k, v ] of facts ) {
+  for ( const [ k, v, quiet ] of facts ) {
     const dt = document.createElement( 'dt' ); dt.textContent = k;
+    if ( quiet ) dt.className = 'quiet';
     const dd = document.createElement( 'dd' ); dd.textContent = v;
     dl.append( dt, dd );
   }
