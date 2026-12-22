@@ -12,17 +12,37 @@ def outer(W, k):
     return o
 
 
-def carve(W, k, keep, h=0.4, m=0.12, mv=20, blur=0.4, n=6000, grow=0.0):
+def even_rim(G, F, blur, reach=4, soft=5.0):
+    """a ring's free inner edge as one smooth line: where the ring is squeezed so thin that nothing is left of it, the edge steps back slowly on both sides (reach, soft: degrees round the ring)"""
+    q = G.P[(ndi.gaussian_filter(F.astype(np.float32), blur / G.h) < 0).ravel()]
+    c = q.mean(0)
+    u, _, n = np.linalg.svd(q - c, full_matrices=False)[2]
+    w = np.cross(n, u)
+    at = lambda p: (np.hypot((p - c) @ u, (p - c) @ w), np.degrees(np.arctan2((p - c) @ w, (p - c) @ u)) % 360)
+    r, a = at(q)
+    i = a.astype(int)
+    e = np.full(360, np.inf)
+    np.minimum.at(e, i, r)
+    e = ndi.minimum_filter1d(e, 3, mode="wrap")
+    g = lambda x, k: ndi.gaussian_filter1d(x, k, mode="wrap")
+    s = g(e, 25)
+    e = g(ndi.maximum_filter1d(e - s, 2 * reach + 1, mode="wrap"), soft) + s
+    r, a = at(G.P)
+    return np.maximum(F, (np.interp(a, np.arange(361) + 0.5, np.r_[e, e[:1]], period=None) - r).reshape(G.n))
+
+
+def carve(W, k, keep, h=0.4, m=0.12, mv=20, blur=0.4, n=6000, grow=0.0, even=False):
     """a solid part made to keep m mm clear of the given surfaces"""
     v, f = raw(W.region)(k)
     G = Grid(v.min(0) - 2, v.max(0) + 2, h)
     F = np.maximum.reduce([G.sd(Solid([(v, f)])) - grow] + [m - G.sd(W.solid(q)) for q in keep])
+    F = even_rim(G, F, blur) if even else F
     W.shape(k, *simp(*G.mesh(F, blur=blur, minvol=mv), n))
     W.say(k, "solid", G.vol[:3])
 
 
 def fit(W):
-    carve(W, "glenoid_labrum_r", ["room:humerus_r|cart.head_of_humerus_r", "bone:cart.glenoid_cavity_r"])
+    carve(W, "glenoid_labrum_r", ["room:humerus_r|cart.head_of_humerus_r", "bone:cart.glenoid_cavity_r"], even=True)
     W.skin("shoulder_capsule_r", B, on=[(R, 0.45), ("part:glenoid_labrum_r", 0.25)], src=outer(W, "shoulder_capsule_r"), L=1.6, m=0.4, n=50)
     S = ["shoulder_capsule_r"]
     g = lambda k, un=S, **kw: W.band(k, B, on=[(R, 0.5)], under=un, **kw)

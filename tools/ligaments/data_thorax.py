@@ -62,7 +62,7 @@ L = {
            ['wp-external-intercostal-membrane', 'dartmouth-bha-ch20', 'kh-intercostal-spaces'])),
     'internal_intercostal_membrane': dict(
         vi='màng gian sườn trong', en='internal intercostal membrane', la='membrana intercostalis interna', src=[VTT],
-        bones=RIBS + TV,
+        bones=RIBS,   # (its inner end passes into the superior costotransverse ligament: it holds no vertebra itself)
         A=('The internal intercostal membrane lies at the back, between the ribs, from the angles of the ribs to the vertebral column.',
            'Màng gian sườn trong nằm ở phía sau, giữa các xương sườn, từ góc sườn tới cột sống.',
            ['kh-intercostal-spaces', 'dartmouth-bha-ch20'], ['rib_6.angle']),

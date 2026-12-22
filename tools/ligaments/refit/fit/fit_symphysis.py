@@ -107,12 +107,12 @@ def disc(W, pid):
     half = [np.c_[u * X, up(Q + (end + (out - end) * (1 - u**4))[:, None] * N)] for u in c]
     mid = Q.mean(0)
 
-    # the end that lies on the joint surface: .15 mm clear of the cartilage (far away: simply inside the bone)
+    # the end that lies on the joint surface: .15 mm clear of the cartilage, with two rings on its rounded lip (far away: simply inside the bone)
     def ring(k):
-        p = Q - 0.45 * N if k == 1 else mid + (Q - mid) * k if k else mid[None]
+        p = Q - (0.15 if k == 2 else 0.8) * N if k >= 1 else mid + (Q - mid) * k if k else mid[None]
         return np.c_[(ray(C, p) - 0.15 if W.lv != "low" else ray(B, p) + 0.6), p]
 
-    E = [ring(k) for k in {"medium": (1, 0.8, 0.5, 0), "low": (0,)}.get(W.lv, (1, 0.86, 0.6, 0.3, 0))]
+    E = [ring(k) for k in {"medium": (2, 1, 0.75, 0.45, 0), "low": (0,)}.get(W.lv, (2, 1, 0.8, 0.55, 0.3, 0))]
     flip = lambda p: p * np.array([-1, 1, 1])
     v, f = loft(np.array([flip(h) for h in half[::-1]] + half[1:]), [[flip(e) for e in E], E])
     W.say(pid, W.lv, "triangles", len(f), "half width", X.min().round(1), X.max().round(1))

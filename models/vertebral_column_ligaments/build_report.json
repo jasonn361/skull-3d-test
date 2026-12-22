@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/vertebral_column_ligaments/ligaments_low.glb",
-   "triangles": 8545,
-   "vertices": 4603,
-   "bytes": 377940,
+   "triangles": 9661,
+   "vertices": 5161,
+   "bytes": 418132,
    "bbox": {
     "min": [
      -0.050052,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
-   "triangles": 19235,
-   "vertices": 9952,
-   "bytes": 763344,
+   "triangles": 20077,
+   "vertices": 10373,
+   "bytes": 793660,
    "bbox": {
     "min": [
      -0.050052,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/vertebral_column_ligaments/ligaments_full.glb",
-   "triangles": 38438,
-   "vertices": 19554,
-   "bytes": 1454820,
+   "triangles": 40096,
+   "vertices": 20383,
+   "bytes": 1514520,
    "bbox": {
     "min": [
      -0.050052,
@@ -992,14 +992,14 @@
     "Supraspinous ligament"
    ],
    "triangles": {
-    "low": 120,
-    "medium": 484,
-    "full": 860
+    "low": 1236,
+    "medium": 1326,
+    "full": 2518
    },
    "vertices": {
-    "low": 62,
-    "medium": 244,
-    "full": 432
+    "low": 620,
+    "medium": 665,
+    "full": 1261
    },
    "bbox": {
     "min": [
