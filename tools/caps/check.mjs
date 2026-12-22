@@ -10,7 +10,8 @@
 //  - a SENTENCE starts with a capital, so does every sentence after . ! ?; capitals inside only for proper names.
 //  - a FRAGMENT (a phrase glued to a name in the page) may start lower case; no capitals inside.
 // Every field holding {vi, en} text must have a rule here: a new kind of field fails until it is listed.
-// In every kind of text: no id or key where words should stand ("... vào cartilage.costal 5", "show_all").
+// In every kind of text: no id or key where words should stand ("... vào cartilage.costal 5", "show_all"), and one
+// way to write the dash: "khớp cùng – cụt" with spaces between two names (Vietnamese), "II–IV" without in a run.
 // Run: node tools/caps/check.mjs [--json]; exit 1 when anything is wrong. Part of the release gate.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -104,8 +105,19 @@ function rawIds( s ) {
   return [ ...new Set( [ ...t.matchAll( ID_DOT ), ...t.matchAll( ID_UNDERSCORE ) ].map( ( m ) => m[ 0 ] ).filter( ( x ) => ! NOT_ID.has( x ) ) ) ];
 }
 
+// The dash between two names stands between spaces in Vietnamese: "khớp cùng – cụt", as the textbook (VTT) writes it.
+// Until 2026-12-22 14 names had none ("khớp cùng–cụt"), beside about 250 that did. A run of numbers has the dash
+// without spaces and no hyphen, in both languages: "II–IV", "C2–C3", "toes 2–4". tools/caps/fix.py corrects both.
+const NUMBER = /^([CTLS]?\d+|[IVX]+)$/;
+function dashes( s, vi ) {
+  const bad = [];
+  if ( vi ) for ( const m of s.matchAll( /(?<=([\p{L}\p{N}]+))–(?=([\p{L}\p{N}]+))/gu ) ) if ( ! ( NUMBER.test( m[ 1 ] ) && NUMBER.test( m[ 2 ] ) ) ) bad.push( 'the dash between two names has a space on each side: "' + m[ 1 ] + ' – ' + m[ 2 ] + '"' );
+  for ( const m of s.matchAll( /(?<![\p{L}\p{N}_-])([CTLS]?\d+|[IVX]+)-([CTLS]?\d+|[IVX]+)(?![\p{L}\p{N}_-])/gu ) ) bad.push( 'a run of numbers has a dash, not a hyphen: "' + m[ 1 ] + '–' + m[ 2 ] + '"' );
+  return bad;
+}
+
 function judge( rule, s, extra ) {
-  const out = [];
+  const out = dashes( s, extra?.lang !== 'en' );
   // (a text of the code that is one word with no space is a key of its own, not something shown: 'origin_adapted')
   const ids = rule === 'ui' && ! /\s/.test( s.trim() ) ? [] : rawIds( s );
   if ( ids.length ) out.push( 'an id or a key where words should stand: ' + ids.join( ', ' ) + ' (give the part its real name; a builder must stop when it has none)' );

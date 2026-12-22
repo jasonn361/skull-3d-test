@@ -11,6 +11,8 @@
 //     both on the Vietnamese page, or what the short form itself stands for does not come first
 //   - a name typed as before is not found any more: every name's own words, the start and the inside of each
 //     word still fit surely (the old search looked for the letters anywhere in a name)
+//   - a Vietnamese name with a dash ("khớp quay – trụ dưới") is not found when the dash is typed without spaces,
+//     as a hyphen, or left out
 //     node tools/search/check.mjs        exit 0 pass / 1 fail; last line "PART SEARCH: PASS|FAIL"
 import fs from 'node:fs';
 import path from 'node:path';
@@ -182,6 +184,14 @@ for ( const [ text, want ] of GOLD ) {
   }
   if ( lost.length ) bad( 'found before, not now: ' + lost.join( '; ' ) );
   if ( asked < 5000 ) bad( 'only ' + asked + ' names tried' );
+  // the dash, however it is typed, and the same with no tone marks
+  const dashed = index.entries.filter( ( e ) => / – /.test( e.vi || '' ) ), dropped = [];
+  for ( const e of dashed ) for ( const dash of [ ' – ', '–', '-', ' - ', ' ' ] ) for ( const name of [ e.vi, fold( e.vi ) ] ) {
+    const text = name.replaceAll( ' – ', dash );
+    if ( ! score( plan( text, short ), e.rec, true ) && dropped.length < 12 ) dropped.push( e.id + ' by "' + text + '"' );
+  }
+  if ( dropped.length ) bad( 'a name with a dash is not found however it is typed: ' + dropped.join( '; ' ) );
+  if ( dashed.length < 50 ) bad( 'only ' + dashed.length + ' names with a dash tried' );
   // tone marks and case never matter
   if ( fold( 'Đốt SỐNG cổ' ) !== 'dot song co' || plain( 'facet (zygapophyseal) joint' ) !== 'facet zygapophyseal joint' ) bad( 'fold() or plain() changed' );
 }

@@ -352,7 +352,7 @@ SUBPARTS = [
     ('pronator_teres', 'ulnar_head', 'ulnar head', 'đầu trụ', 'Deep head of pronator teres.r'),
     ('flexor_carpi_ulnaris', 'humeral_head', 'humeral head', 'đầu cánh tay', 'Humeral head of flexor carpi ulnaris.r'),
     ('flexor_carpi_ulnaris', 'ulnar_head', 'ulnar head', 'đầu trụ', 'Ulnar head of flexor carpi ulnaris.r'),
-    ('flexor_digitorum_superficialis', 'humero_ulnar_head', 'humero-ulnar head', 'đầu cánh tay–trụ', 'Humero-ulnar head of flexor digitorum superficialis.r'),
+    ('flexor_digitorum_superficialis', 'humero_ulnar_head', 'humero-ulnar head', 'đầu cánh tay – trụ', 'Humero-ulnar head of flexor digitorum superficialis.r'),
     ('flexor_digitorum_superficialis', 'radial_head', 'radial head', 'đầu quay', 'Radial head of flexor digitorum superficialis.r'),
     ('extensor_carpi_ulnaris', 'humeral_head', 'humeral head', 'đầu cánh tay', 'Humeral head of extensor carpi ulnaris.r'),
     ('extensor_carpi_ulnaris', 'ulnar_head', 'ulnar head', 'đầu trụ', 'Ulnar head of extensor carpi ulnaris.r'),
