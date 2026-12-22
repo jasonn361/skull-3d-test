@@ -281,6 +281,62 @@
   {
    "id": "cut_patella",
    "url": "content/cut_patella/pack.json"
+  },
+  {
+   "id": "cut_tooth_11",
+   "url": "content/cut_tooth_11/pack.json"
+  },
+  {
+   "id": "cut_tooth_16",
+   "url": "content/cut_tooth_16/pack.json"
+  },
+  {
+   "id": "cut_tooth_46",
+   "url": "content/cut_tooth_46/pack.json"
+  },
+  {
+   "id": "cut_tooth_47",
+   "url": "content/cut_tooth_47/pack.json"
+  },
+  {
+   "id": "cut_tooth_12",
+   "url": "content/cut_tooth_12/pack.json"
+  },
+  {
+   "id": "cut_tooth_13",
+   "url": "content/cut_tooth_13/pack.json"
+  },
+  {
+   "id": "cut_tooth_14",
+   "url": "content/cut_tooth_14/pack.json"
+  },
+  {
+   "id": "cut_tooth_15",
+   "url": "content/cut_tooth_15/pack.json"
+  },
+  {
+   "id": "cut_tooth_17",
+   "url": "content/cut_tooth_17/pack.json"
+  },
+  {
+   "id": "cut_tooth_41",
+   "url": "content/cut_tooth_41/pack.json"
+  },
+  {
+   "id": "cut_tooth_42",
+   "url": "content/cut_tooth_42/pack.json"
+  },
+  {
+   "id": "cut_tooth_43",
+   "url": "content/cut_tooth_43/pack.json"
+  },
+  {
+   "id": "cut_tooth_44",
+   "url": "content/cut_tooth_44/pack.json"
+  },
+  {
+   "id": "cut_tooth_45",
+   "url": "content/cut_tooth_45/pack.json"
   }
  ]
 }

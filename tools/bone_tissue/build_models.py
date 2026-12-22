@@ -35,6 +35,7 @@ from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
+from tooth_cut import CUTS as TEETH, tooth_view
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -57,6 +58,12 @@ LEVELS['full']['spine'] = dict(tsides=6, h=0.0030, seam=0.0012, tol=0.0001, sp=0
 LEVELS['low']['patella'] = dict(tsides=4, h=0.0040, seam=0.0024, tol=0.0002, sp=0.0016, st=0.00046)
 LEVELS['medium']['patella'] = dict(tsides=5, h=0.0024, seam=0.0016, tol=0.00013, sp=0.0013, st=0.0004)
 LEVELS['full']['patella'] = dict(tsides=6, h=0.0014, seam=0.0010, tol=0.00008, sp=0.0011, st=0.00034)
+# the teeth's views (tooth_cut.py), all in millimetres of the real tooth: h: the tooth's facets longer than this are split and
+# rounded; step, pulp: how fine the bone and the gum, and the pulp, are worked out; astray: how far a surface may go astray where
+# triangles are left out; tol, sp, st as above
+LEVELS['low']['tooth'] = dict(tsides=4, h=1.6, step=0.5, pulp=(0.20, 0.50, 0.20), astray=0.050, tol=0.050, sp=1.10, st=0.26)
+LEVELS['medium']['tooth'] = dict(tsides=5, h=1.0, step=0.35, pulp=(0.15, 0.40, 0.15), astray=0.025, tol=0.030, sp=0.95, st=0.23)
+LEVELS['full']['tooth'] = dict(tsides=6, h=0.6, step=0.22, pulp=(0.10, 0.28, 0.12), astray=0.012, tol=0.012, sp=0.85, st=0.20)
 
 # ------------------------------------------------------------------ 1. long bone (y up, cut face in z = 0, facing +z)
 L = 0.40          # length (m)
@@ -548,9 +555,15 @@ REGIONS['cut_sacrum'] = [(_p, lambda lv, rng, p=_p: sacrum_view(lv['spine'], rng
 # the kneecap: cut lengthwise beside its ridge, with the ends of the quadriceps tendon and the patellar ligament, and cut across
 # at half its height (patella_cut.py)
 REGIONS['cut_patella'] = [(_p, lambda lv, rng, p=_p: patella_view(lv['patella'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
+# the teeth: each kind cut in its socket, and the edge of its gum enlarged (tooth_cut.py), made from the right tooth
+for _n in TEETH:
+    REGIONS['cut_tooth_' + _n] = [(_p, lambda lv, rng, n=_n, p=_p: tooth_view(lv['tooth'], rng, n, p), 31 + _i) for _i, _p in enumerate(('whole', 'edge'))]
+TOOTH_ORDER = ['bc_enamel', 'bc_dentine', 'bc_dental_pulp', 'bc_pulp_chamber', 'bc_root_canal', 'bc_apical_foramen', 'bc_cementum', 'lig.periodontal', 'bc_gingiva', 'bc_gingival_sulcus',
+               'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'space.mandibular_canal', 'space.maxillary_sinus',
+               *(f'{_k}.{_q}' for _k in ('nerve', 'artery', 'vein') for _q in ('inferior_alveolar', 'incisive', 'posterior_superior_alveolar', 'middle_superior_alveolar', 'anterior_superior_alveolar')), 'bc_superior_alveolar_veins']
 SPINAL = ('cut_spine', 'cut_sacrum')
-BOXED = (*SPINAL, 'cut_patella')          # (their pieces come already in place; parts can be framed on one of them)
-for _p in ('half', 'across', 'rings', 'frontal', 'joint'):
+BOXED = (*SPINAL, 'cut_patella', 'cut_tooth')          # (their pieces come already in place; parts can be framed on one of them)
+for _p in ('half', 'across', 'rings', 'frontal', 'joint', 'whole', 'edge'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
 PIECE_BOX = {}
@@ -597,7 +610,7 @@ def build_region(region):
     rep_all, paths = {}, {}
     for level in LEVELS:
         parts = build(level, region)
-        order = ORDER.get(region) or [p for p in (SPINE_ORDER if region.startswith(SPINAL) else LONG_ORDER) if p in parts]
+        order = ORDER.get(region) or [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else LONG_ORDER) if p in parts]
         missing = set(order) ^ set(parts)
         assert not missing, (region, missing)
         rows = [(pid, parts[pid]) for pid in order]
@@ -630,11 +643,13 @@ def main():
     only = sys.argv[1:]          # region ids to rebuild; none = all
     report = json.load(open(rp)) if only else {}
     ids = only or list(REGIONS)
-    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:      # each region is built on its own
-        for region, rep_all in zip(ids, pool.map(build_region, ids)):
-            report[region] = rep_all
-    with open(rp, 'w') as f:
-        json.dump(report, f, indent=1)
+    try:
+        with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:      # each region is built on its own
+            for region, rep_all in zip(ids, pool.map(build_region, ids)):
+                report[region] = rep_all
+    finally:                 # (the regions that were finished before one failed keep their entry)
+        with open(rp, 'w') as f:
+            json.dump(report, f, indent=1)
 
 
 if __name__ == '__main__':

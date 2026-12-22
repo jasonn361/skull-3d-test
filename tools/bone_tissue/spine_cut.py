@@ -98,9 +98,10 @@ def largest(g):
 _READ = {}
 
 
-def rounded(P, I, h, alpha=0.75, rounds=4):
+def rounded(P, I, h, alpha=0.75, rounds=4, value=None):
     """A surface whose sides longer than h (m) are split, each new point moved onto the curved surface that its two ends'
-    normals describe; across a sharp edge it stays in the middle (the rule of the skull vault's cut: parietal_cut.refine)."""
+    normals describe; across a sharp edge it stays in the middle (the rule of the skull vault's cut: parietal_cut.refine).
+    value: values at its points, which the new ones get too (returned as well)."""
     for _ in range(rounds):
         e, s = sides(I)
         a, b = e.T
@@ -115,7 +116,9 @@ def rounded(P, I, h, alpha=0.75, rounds=4):
         q = np.where(soft, (1 - alpha) * q + alpha * (on(a) + on(b)) / 2, q)
         I = cut_sides(I, s, cut, len(P))[0]
         P = np.vstack([P, q])
-    return P, I
+        if value is not None:
+            value = np.concatenate([value, (value[a] + value[b]) / 2])
+    return (P, I) if value is None else (P, I, value)
 
 
 def surface(path, name, h=0.0):

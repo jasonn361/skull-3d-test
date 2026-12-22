@@ -98,7 +98,23 @@ PARTS = {
     'bc_nucleus_pulposus': ('nhân tủy', 'nucleus pulposus', ['nhân nhầy', 'nhân keo'], [], '#A9C7C4', '#8FD0C0', 'spine', False),
     'bc_quadriceps_tendon': ('gân cơ tứ đầu đùi', 'quadriceps tendon', ['gân tứ đầu đùi'], ['quadriceps femoris tendon'], '#D9DDDF', '#C79BE8', 'patella', False),
     'bc_cartilage_end_plate': ('mâm sụn', 'cartilage end plate', ['tấm sụn tận cùng'], ['cartilaginous end plate'], '#8FC4DE', '#8F9FE0', 'spine', False),
+    'bc_enamel': ('men răng', 'enamel', [], ['tooth enamel'], '#F6F5EF', '#BBD7F2', 'tooth', False),
+    'bc_dentine': ('ngà răng', 'dentine', [], ['dentin'], '#EED9A6', '#F5D6A8', 'tooth', False),
+    'bc_cementum': ('chất xương răng', 'cementum', ['xê măng', 'chất xi măng'], ['cement'], '#C9A56C', '#C9B676', 'tooth', False),
+    'bc_dental_pulp': ('tủy răng', 'dental pulp', [], ['tooth pulp'], '#CB6A66', '#E58FB8', 'tooth', False),
+    'bc_pulp_chamber': ('buồng tủy', 'pulp chamber', [], [], '#3E9C74', '#3E9C74', 'tooth', False),
+    'bc_root_canal': ('ống tủy chân răng', 'root canal', ['ống tủy', 'ống chân răng'], [], '#6F6BC8', '#9C92E0', 'tooth', False),
+    'bc_apical_foramen': ('lỗ đỉnh chân răng', 'apical foramen', ['lỗ chóp chân răng', 'lỗ chóp răng'], [], '#5A4636', '#5A4636', 'tooth', False),
+    'bc_gingiva': ('lợi', 'gingiva', ['nướu'], ['gum'], '#DB8D88', '#EDA7B9', 'tooth', False),
+    'bc_gingival_sulcus': ('rãnh lợi', 'gingival sulcus', ['khe nướu'], ['gingival crevice'], '#3F5E8C', '#3F5E8C', 'tooth', False),
+    'bc_superior_alveolar_veins': ('tĩnh mạch huyệt răng trên', 'superior alveolar veins', ['tĩnh mạch ổ răng trên'], [], '#4A78B8', '#4370AE', 'tooth', False),
 }
+# what the app already names without showing it: these views show it, under the names that the index has
+NAMED = {'lig.periodontal': ('#D8A294', '#C79BE8'), **{'nerve.' + n: ('#E2C044', '#E0B526') for n in ('inferior_alveolar', 'incisive', 'anterior_superior_alveolar', 'middle_superior_alveolar', 'posterior_superior_alveolar')},
+         **{'artery.' + n: ('#C8463C', '#D65A4E') for n in ('inferior_alveolar', 'anterior_superior_alveolar', 'posterior_superior_alveolar')}, 'vein.inferior_alveolar': ('#4A78B8', '#4370AE')}
+_index, _alt = read('content/index.json')['entities'], read('content/alt_names.json')['names']
+for _id, (_nat, _cod) in NAMED.items():
+    PARTS[_id] = (_index[_id]['vi'], _index[_id]['en'], _alt.get(_id, {}).get('vi', []), _alt.get(_id, {}).get('en', []), _nat, _cod, 'tooth', False)
 # real tissue is not one flat colour: red marrow holds islands of fat, yellow marrow is a little uneven
 MOTTLE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.5, 'scale': 500},
           'bc_yellow_marrow': {'color': '#CFA764', 'k': 0.35, 'scale': 350}}
@@ -177,9 +193,26 @@ REGIONS.append({'sec': 'cut_sacrum', 'label': {'vi': 'Bên trong xương cùng c
 # the kneecap (tools/bone_tissue/patella_cut.py)
 REGIONS.append({'sec': 'cut_patella', 'label': {'vi': 'Bên trong xương bánh chè', 'en': 'Inside the patella'}, 'groups': [], 'shared': True,
                 'card': 'bc_patella_model', 'cut_of': ['patella_r', 'patella_l'], 'home': 'lower_limb', 'group': 'limbs', 'find': []})
+# the teeth (tools/bone_tissue/tooth_cut.py): one view for each kind of tooth, opened from the right one and the left one
+TOOTH = [q + k for q in '14' for k in '1234567']
+TOOTH_HOME = {'nerve.incisive': 'cut_tooth_41', 'nerve.anterior_superior_alveolar': 'cut_tooth_11', 'artery.anterior_superior_alveolar': 'cut_tooth_11', 'nerve.middle_superior_alveolar': 'cut_tooth_14',
+              'nerve.posterior_superior_alveolar': 'cut_tooth_16', 'artery.posterior_superior_alveolar': 'cut_tooth_16', 'bc_superior_alveolar_veins': 'cut_tooth_16'}      # (all others: the lower first molar's)
+TOOTH_GROUPS = [
+    ('bc_tooth_model', ('Răng', 'Tooth'), ['bc_enamel', 'bc_dentine', 'bc_cementum', 'bc_dental_pulp', 'bc_pulp_chamber', 'bc_root_canal', 'bc_apical_foramen']),
+    ('bc_periodontium', ('Mô nha chu', 'Periodontium'), ['bc_gingiva', 'bc_gingival_sulcus', 'lig.periodontal']),
+    ('bc_tooth_jaw', ('Xương quanh răng', 'Bone around the tooth'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'space.mandibular_canal', 'space.maxillary_sinus']),
+    ('bc_tooth_supply', ('Mạch máu và thần kinh', 'Vessels and nerves'), [k for k in NAMED if k != 'lig.periodontal'] + ['bc_superior_alveolar_veins']),
+]
+for _n in TOOTH:
+    if os.path.exists(J('models', 'cut_tooth_' + _n)):
+        _vi, (_en, _where) = _index['tooth_' + _n]['vi'].replace(' bên phải', ''), _index['tooth_' + _n]['en'].split(', ')
+        REGIONS.append({'sec': 'cut_tooth_' + _n, 'label': {'vi': 'Bên trong ' + _vi, 'en': f"Inside the {_where.split()[0]} {_en}"}, 'groups': [], 'shared': True, 'tooth': _n,
+                        'card': None, 'cut_of': ['tooth_' + _n, 'tooth_' + {'1': '2', '4': '3'}[_n[0]] + _n[1]], 'home': 'skull', 'group': 'head', 'find': []})
 # the ligaments of these views are the ligament layer's own parts: their cards and facts are copied from there at every
 # build, so that both places say the same; their rows in the index and their other names stay the layer's
 LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments', 'cut_patella': 'lower_limb_ligaments'}
+# (the jaw's canal and the sinus of the teeth's views are spaces of the skull: the same, with the colours they have here)
+SPACES = {'space.mandibular_canal': ('#3E9C74', '#3E9C74'), 'space.maxillary_sinus': ('#3E9C74', '#3E9C74')}
 HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella'}      # (the home of the cards that only these views have, by the group in PARTS)
 # what a view's parts are apart from bone tissue: the classes of the ligament layer and of the muscles' tendons
 CLASSES = {'cut_patella': ({'bone': {'en': 'Bone tissue', 'vi': 'Mô xương'}, 'tendon': {'en': 'Tendons', 'vi': 'Gân'}, 'ligament': {'en': 'Ligaments', 'vi': 'Dây chằng'}},
@@ -306,6 +339,51 @@ def patella_note(cid):
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
+TOOTH_BOTH = {'bc_enamel', 'bc_dentine', 'bc_cementum', 'lig.periodontal', 'bc_gingiva', 'bc_compact_bone'}       # (what both pieces of a tooth's view show)
+
+
+def tooth_note(cid, n, ids):
+    upper, side = n[0] == '1', ('môi', 'lip') if n[1] in '123' else ('má', 'cheek')
+    far = ('khẩu cái', 'palate') if upper else ('lưỡi', 'tongue')
+    thick = {'vi': 'Trong hình, phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'In this view it is drawn thicker than real so that it can be seen.'}
+    line = lambda nvi, nen: {'vi': f'Trong hình, {nvi} được đánh dấu bằng một đường viền.', 'en': f'In this view {nen} marked by an outline.'}
+    own = {
+        'bc_enamel': {'vi': 'Trong hình, độ dày của men răng chỉ là gần đúng. Ở mẩu phóng to, các đường mảnh cho thấy hướng của các trụ men; trụ men thật nhỏ hơn và nhiều hơn rất nhiều.',
+                      'en': 'In this view, the thickness of the enamel is approximate. In the enlarged piece the fine lines show the direction of the enamel rods; the real ones are far finer and far more numerous.'},
+        'bc_dentine': {'vi': 'Ở mẩu phóng to, các đường mảnh cho thấy hướng của các ống ngà; ống ngà thật nhỏ hơn và nhiều hơn rất nhiều.',
+                       'en': 'In the enlarged piece the fine lines show the direction of the dentinal tubules; the real ones are far finer and far more numerous.'},
+        'lig.periodontal': {'vi': 'Ở mẩu phóng to, các đường mảnh cho thấy hướng của các bó sợi.', 'en': 'In the enlarged piece the fine lines show the direction of the fibre bundles.'},
+        'bc_gingiva': {'vi': 'Ở mẩu phóng to, dải nhạt ở mặt ngoài của lợi là lớp biểu mô; các đường mảnh cho thấy hướng của các bó sợi, các chấm là những bó sợi bị cắt ngang.',
+                       'en': 'In the enlarged piece the pale band on the outside of the gingiva is its epithelium; the fine lines show the direction of its fibre bundles, and the dots are bundles cut across.'},
+        'bc_cementum': {'vi': 'Ở hình bên trái, lớp này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'In the picture on the left this layer is drawn thicker than real so that it can be seen.'},
+        'bc_dental_pulp': {'vi': 'Trong hình, hình dạng của tủy răng chỉ là gần đúng.', 'en': 'In this view, the shape of the pulp is approximate.'},
+        'bc_pulp_chamber': line('buồng tủy', 'the chamber is'), 'bc_root_canal': line('mỗi ống tủy', 'each canal is'),
+        'bc_apical_foramen': {'vi': 'Trong hình, mỗi lỗ được đánh dấu bằng một vòng nhỏ.', 'en': 'In this view each opening is marked by a small ring.'},
+        'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
+        'space.mandibular_canal': {'vi': 'Trong hình, thành ống được đánh dấu bằng đường kẻ; vị trí của ống chỉ là gần đúng.', 'en': 'In this view the walls of the canal are marked by lines; its position is approximate.'},
+        'space.maxillary_sinus': {'vi': 'Trong hình, sàn xoang được đánh dấu bằng một đường kẻ.', 'en': 'In this view the floor of the sinus is marked by a line.'},
+        'bc_gingival_sulcus': line('rãnh lợi', 'the sulcus is'),
+        **{k: thick for k in NAMED if k != 'lig.periodontal'}, 'bc_superior_alveolar_veins': thick,
+    }
+    # what the cut shows of the canals where a root has two (facts_research_7.json, notes), and what no two sources state for the upper jaw
+    if n in ('16', '17'):
+        own['bc_root_canal'] = {'vi': own['bc_root_canal']['vi'] + ' Mặt cắt đi qua chân ngoài gần và chân trong; trong hình, chân ngoài gần chỉ có một ống tủy.',
+                                'en': own['bc_root_canal']['en'] + ' The cut passes through the mesiobuccal root and the palatal root; in this view the mesiobuccal root has one canal.'}
+    elif n in ('46', '47'):
+        own['bc_root_canal'] = {'vi': own['bc_root_canal']['vi'] + ' Mặt cắt chỉ đi qua một trong hai ống tủy của chân gần.',
+                                'en': own['bc_root_canal']['en'] + ' The cut passes through only one of the two canals of the mesial root.'}
+    if upper:
+        own['bc_yellow_marrow'] = {'vi': 'Trong hình, loại tủy xương được vẽ ở đây chỉ là gần đúng.', 'en': 'In this view, the kind of marrow drawn here is approximate.'}
+    if n in ('46', '47'):
+        where = {'vi': 'Bên trái: răng bổ dọc từ trước ra sau, nhìn từ phía má, phía trước ở bên phải, vẽ lớn hơn thực tế khoảng 4 lần. Bên phải: bờ lợi ở phía má, bổ từ phía má sang phía lưỡi qua chân răng gần, vẽ lớn hơn thực tế khoảng 16 lần.',
+                 'en': 'Left: the tooth cut lengthwise from front to back, seen from the cheek, the front on the right, drawn about 4 times larger than real. Right: the edge of the gum on the cheek side, cut from the cheek to the tongue through the mesial root, drawn about 16 times larger than real.'}
+    else:
+        where = {'vi': f'Bên trái: răng bổ dọc từ phía {side[0]} (bên trái) sang phía {far[0]} (bên phải), vẽ lớn hơn thực tế khoảng 4 lần. Bên phải: bờ lợi ở phía {side[0]} của chính mặt cắt này, vẽ lớn hơn thực tế khoảng 16 lần.',
+                 'en': f'Left: the tooth cut lengthwise from the {side[1]} (left) to the {far[1]} (right), drawn about 4 times larger than real. Right: the edge of the gum on the {side[1]} side of this same cut, drawn about 16 times larger than real.'}
+    return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
+
+
 # parts best seen on the block's top face (the cross-section of the osteons)
 PROXIMAL_FRAME = []  # every picked part is framed whole (both ends of the femur where the part sits in both)
 TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
@@ -340,20 +418,15 @@ def main():
     R['facts'] += R4['facts']
     only_in = {f['id']: f['where'] for f in R4['facts']}
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
-    # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has)
-    R5 = json.load(open(os.path.join(HERE, 'facts_research_5.json'), encoding='utf-8'))
-    R['sources'] += R5['sources']
-    R['facts'] += R5['facts']
-    only_in.update({f['id']: f['where'] for f in R5['facts']})
-    for k, v in R5['not_in'].items():
-        not_in.setdefault(k, []).extend(v['views'])
-    # the kneecap's view, in the same way
-    R6 = json.load(open(os.path.join(HERE, 'facts_research_6.json'), encoding='utf-8'))
-    R['sources'] += R6['sources']
-    R['facts'] += R6['facts']
-    only_in.update({f['id']: f['where'] for f in R6['facts']})
-    for k, v in R6['not_in'].items():
-        not_in.setdefault(k, []).extend(v['views'])
+    # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's and
+    # the teeth's, in the same way
+    for n in (5, 6, 7):
+        more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
+        R['sources'] += more['sources']
+        R['facts'] += more['facts']
+        only_in.update({f['id']: f['where'] for f in more['facts']})
+        for k, v in more['not_in'].items():
+            not_in.setdefault(k, []).extend(v['views'])
     assert not set(not_in) - {f['id'] for f in R['facts']}, not_in
     pub = {s['id']: s['publisher'] for s in R['sources']}
     pub.update({'=' + s['id']: s['publisher'] for s in read('content/sources.json')['sources']})
@@ -393,21 +466,27 @@ HOME = {'bc_periosteum': 'bone_tissue', 'bc_red_marrow': 'bone_tissue'}
 def region(cfg, rep, facts, by_about):
     global SEC, LABEL, REGION_CARD
     SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
-    spine = cfg.get('spine')
-    layer = LIGAMENTS.get(SEC) or (LIGAMENTS['cut_spine'] if spine else None)
+    spine, tooth = cfg.get('spine'), cfg.get('tooth')
+    layer = 'skull' if tooth else LIGAMENTS.get(SEC) or (LIGAMENTS['cut_spine'] if spine else None)
     if layer:                                    # (the parts of the ligament layer keep their own home)
         times = rep['full'].get('times')
         home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else ATLAS if cid in ATLAS_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' else SEC if cid == REGION_CARD else HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else layer
-        note_of = (lambda cid: spine_note(cid, cfg, times)) if spine else patella_note
+        if tooth:
+            home = lambda cid: TOOTH_HOME.get(cid, 'cut_tooth_46') if cid not in PARTS or PARTS[cid][6] == 'tooth' else 'bone_tissue'
+        note_of = (lambda cid: spine_note(cid, cfg, times)) if spine else (lambda cid: tooth_note(cid, tooth, ids)) if tooth else patella_note
     else:
         home = lambda cid: 'bone_tissue' if cfg.get('shared') else HOME.get(cid, SEC)
-    groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else []
+    groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else TOOTH_GROUPS if tooth else []
     ids = list(rep['full']['parts'])
     row_of = dict(PARTS)
     lent = {}
     if layer:
-        lent = {c['id']: c for c in read('content', layer, 'cards.json')['cards']}
-        for q in read('models', layer, 'manifest.json')['parts']:
+        lent = {c['id']: c for c in read('content', layer, 'cards.json')['cards'] if not tooth or c['id'] in SPACES}
+        for pid, (nat, cod) in SPACES.items() if tooth else ():
+            n = lent[pid]['names']               # (a landmark there, a part of the cut here)
+            lent[pid] = {'id': pid, 'type': 'part', 'names': {k: n[k] for k in ('vi', 'vi_alt', 'en', 'vi_draft')}, 'home': layer, 'also': [], 'text': lent[pid]['text'], 'facts': lent[pid]['facts']}
+            row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], nat, cod, 'tooth', n['vi_draft'])
+        for q in [] if tooth else read('models', layer, 'manifest.json')['parts']:
             pid = re.sub(r'_[rl]$', '', q['id'])     # (a pair of them is one part of the cut)
             if pid in ids:
                 n = lent[pid]['names']
@@ -459,9 +538,9 @@ def region(cfg, rep, facts, by_about):
     for g, cid, _label, (nvi, nen) in GROUPS:
         if g in cfg['groups'] or cid == REGION_CARD:
             cards.append(card(cid, 'group', {'vi': nvi[:1].upper() + nvi[1:], 'en': nen[:1].upper() + nen[1:], 'vi_draft': False}))  # a group's name stands alone: capital
-    own_groups = [(cid, dict(zip(('vi', 'en'), label or (lent[cid]['names']['vi'], lent[cid]['names']['en']))), [p for p in gids if p in ids]) for cid, label, gids in groups_here] if spine else []
+    own_groups = [(cid, dict(zip(('vi', 'en'), label or (lent[cid]['names']['vi'], lent[cid]['names']['en']))), [p for p in gids if p in ids]) for cid, label, gids in groups_here]
     own_groups = [g for g in own_groups if g[2]]
-    assert not spine or sorted(p for g in own_groups for p in g[2]) == sorted(ids), ids
+    assert not own_groups or sorted(p for g in own_groups for p in g[2]) == sorted(ids), ids
     for cid, label, _g in own_groups:
         cards.append(card(cid, 'group', dict(label, vi_draft=False)))
     if REGION_CARD == 'bc_bone_tissue':
@@ -470,7 +549,7 @@ def region(cfg, rep, facts, by_about):
     # ---------------- questions: tap it, and name it (options from the same piece)
     questions = []
     for g, cid, _l, _n in [(None, *g[:2], None) for g in own_groups] or GROUPS:
-        gids = next(q[2] for q in own_groups if q[0] == cid) if spine else [p for p in ids if PARTS[p][6] == g] if cfg['groups'] else (ids if cid == REGION_CARD else [])
+        gids = next(q[2] for q in own_groups if q[0] == cid) if own_groups else [p for p in ids if PARTS[p][6] == g] if cfg['groups'] else (ids if cid == REGION_CARD else [])
         if cfg['groups'] and g not in cfg['groups']:
             continue
         for i, pid in enumerate(gids):
@@ -533,6 +612,9 @@ def region(cfg, rep, facts, by_about):
     if SEC == 'cut_patella':
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/patella_cut.py): the kneecap with the ends of the quadriceps tendon and of the patellar ligament, '
                          'cut lengthwise beside its ridge, and the kneecap cut across at about half its height.')
+    if tooth:
+        m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/tooth_cut.py): a tooth in its socket with the jaw around it, cut lengthwise and drawn 4 times larger than real, '
+                         'and the edge of the gum on the side of the cheek or the lip, drawn 16 times larger than real.')
     write(m, 'models', SEC, 'manifest.json')
 
     pack = {'version': 1, 'id': SEC, 'section': SEC, 'label': LABEL,
@@ -572,7 +654,10 @@ def region(cfg, rep, facts, by_about):
         if c['type'] == 'group':         # (the index stores a name lower case: the page capitalises it)
             row.update({lang: row[lang][:1].lower() + row[lang][1:] for lang in ('vi', 'en')}, group=True)
         # an entry already there keeps its names as stored (tools/caps owns their case); only its pack follows
-        idx['entities'][c['id']] = dict(idx['entities'][c['id']], pack=SEC) if c['id'] in idx['entities'] else row
+        old = idx['entities'].get(c['id'])
+        if c['id'] in NAMED and old['pack'] == 'skull':      # (named so far without being shown: a part of its own from here on)
+            old = {k: v for k, v in dict(old, in3d=True).items() if k != 'part'}
+        idx['entities'][c['id']] = dict(old, pack=SEC) if old else row
     write_if_changed(idx, 'content', 'index.json')
     alt = read('content/alt_names.json')
     for pid in ids:
@@ -632,6 +717,15 @@ def region(cfg, rep, facts, by_about):
     if SEC == 'cut_patella':      # (the same: on both cuts, the ligament on the one that shows it)
         bx = rep['full']['boxes']
         entry['view']['partBox'] = {p: bx['half'] if p == 'lig.patellar' else [*np.minimum(bx['half'], bx['across'])[:3].tolist(), *np.maximum(bx['half'], bx['across'])[3:].tolist()] for p in ids}
+        entry['view']['focusSphereFill'] = 0.85
+    if tooth:                     # (the same: what both pieces show, on both; what one of them shows, on that one)
+        bx = rep['full']['boxes']
+        both = [*np.minimum(bx['whole'], bx['edge'])[:3].tolist(), *np.maximum(bx['whole'], bx['edge'])[3:].tolist()]
+        entry['view']['partBox'] = {p: both if p in TOOTH_BOTH else bx['edge' if p == 'bc_gingival_sulcus' else 'whole'] for p in ids}
+        tips = rep['full']['parts']['bc_apical_foramen']['bbox']      # (the tiny openings at the tips of the roots: on the ends of the roots)
+        room = 0.15 * (bx['whole'][4] - bx['whole'][1])
+        near = [*np.maximum(np.subtract(tips['min'], room), bx['whole'][:3]).tolist(), *np.minimum(np.add(tips['max'], room), bx['whole'][3:]).tolist()]
+        entry['view']['partBox']['bc_apical_foramen'] = np.round([*near[:2], max(near[2], -0.008), *near[3:]], 4).tolist()
         entry['view']['focusSphereFill'] = 0.85
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs
