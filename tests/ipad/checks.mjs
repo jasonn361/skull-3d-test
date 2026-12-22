@@ -1357,14 +1357,15 @@ export const CHECKS = [
           await scan();
           if ( scope === 'all' ) {
             const r = await p.evaluate( () => {
-              const regs = ( window.__skull?.registry?.regions || [] ).filter( ( x ) => x.status === 'ready' );
+              const ready = ( window.__skull?.registry?.regions || [] ).filter( ( x ) => x.status === 'ready' ), regs = ready.filter( ( x ) => ! x.cut_of );
               const listed = new Set( [ ...document.querySelectorAll( '#scope-regions [data-region]' ) ].map( ( li ) => li.dataset.region ) );
               // (a member with status "member", the leg's muscles inside "Chi dưới + cơ", is no region of its own and has no questions yet)
               const own = new Set( regs.map( ( x ) => x.id ) );
               const missing = regs.filter( ( x ) => ! listed.has( x.id ) && ! ( x.members || [] ).length || ( x.members || [] ).some( ( m ) => own.has( m ) && ! listed.has( m ) ) ).map( ( x ) => x.id );
-              return { missing, n: listed.size };
+              return { missing, n: listed.size, inside: ready.filter( ( x ) => x.cut_of && listed.has( x.id ) ).map( ( x ) => x.id ) };
             } );
             t.ok( r.n > 0 && ! r.missing.length, id + ' ' + lang + ': All regions lists every region of the picker (' + r.n + ' listed)', r.missing.join( ', ' ) );
+            t.ok( ! r.inside.length, id + ' ' + lang + ': no inside view is listed as a region', r.inside.join( ', ' ) );
             // the person (2026-12-17): every region has practice questions (the skull had none)
             const none = await p.evaluate( () => [ ...document.querySelectorAll( '#scope-regions [data-region]' ) ].filter( ( li ) => li.querySelector( '.rv-region-none' ) ).map( ( li ) => li.dataset.region ) );
             t.ok( ! none.length, id + ' ' + lang + ': every region has practice questions', none.join( ', ' ) );

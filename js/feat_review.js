@@ -35,9 +35,9 @@ const cap = ( s ) => ( s ? s.charAt( 0 ).toLocaleUpperCase( getLang() ) + s.slic
 const readSession = ( key ) => { try { return JSON.parse( sessionStorage.getItem( key ) || 'null' ); } catch ( e ) { return null; } };
 const writeSession = ( key, v ) => { try { if ( v == null ) sessionStorage.removeItem( key ); else sessionStorage.setItem( key, JSON.stringify( v ) ); } catch ( e ) { /* private mode */ } };
 // the regions of the region picker that stand on their own (a combined view, such as the trunk, is
-// its members); review: the region has questions
+// its members, and an inside view belongs to the parts it is opened from); review: the region has questions
 export function practiceRegions( registry = REGISTRY ) {
-  return ( registry.regions || [] ).filter( ( r ) => r && r.status === 'ready' && ! ( Array.isArray( r.members ) && r.members.length ) )
+  return ( registry.regions || [] ).filter( ( r ) => r && r.status === 'ready' && ! r.cut_of && ! ( Array.isArray( r.members ) && r.members.length ) )
     .map( ( r ) => ( { id: r.id, label: r.label, review: ( r.features || [] ).includes( 'review' ) && ( r.read || [] ).includes( 'questions' ) } ) );
 }
 // the group names of a region (its tree.json), fetched once
