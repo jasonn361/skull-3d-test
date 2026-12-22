@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
 from long_cut import SPECS, long_bone_cut, ray_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
-from spine_cut import disc_box, layout, spine_view
+from spine_cut import COLUMN, disc_box, layout, spine_view
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -524,7 +524,7 @@ for _limb, _g, _foot in (('hand', ARM_GLB, False), ('foot', GLB, True)):
                                 (_k + '_front', lambda lv, rng, g=_g, n=_n, f=_foot: ray_cut(lv, rng, g, n, f, 'front'), 29)]
 # the spine: two neighbouring vertebrae with their disc, cut lengthwise in the middle and across through the disc, and the
 # disc's rings enlarged (tools/bone_tissue/spine_cut.py): region cut_spine_<upper>_<lower>; its pieces come already in place
-SPINE = [('l3', 'l4')]
+SPINE = [(_a, _b) for _a, _b in zip(COLUMN, COLUMN[1:]) if _a != 'c1' and _b != 's1']
 SPINE_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_vertebral_canal',
                'bc_anulus_fibrosus', 'bc_nucleus_pulposus', 'bc_cartilage_end_plate', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal',
                'bc_articular_cartilage', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal']

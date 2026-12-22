@@ -177,6 +177,90 @@
   {
    "id": "cut_spine_l3_l4",
    "url": "content/cut_spine_l3_l4/pack.json"
+  },
+  {
+   "id": "cut_spine_c2_c3",
+   "url": "content/cut_spine_c2_c3/pack.json"
+  },
+  {
+   "id": "cut_spine_c3_c4",
+   "url": "content/cut_spine_c3_c4/pack.json"
+  },
+  {
+   "id": "cut_spine_c4_c5",
+   "url": "content/cut_spine_c4_c5/pack.json"
+  },
+  {
+   "id": "cut_spine_c5_c6",
+   "url": "content/cut_spine_c5_c6/pack.json"
+  },
+  {
+   "id": "cut_spine_c6_c7",
+   "url": "content/cut_spine_c6_c7/pack.json"
+  },
+  {
+   "id": "cut_spine_c7_t1",
+   "url": "content/cut_spine_c7_t1/pack.json"
+  },
+  {
+   "id": "cut_spine_t1_t2",
+   "url": "content/cut_spine_t1_t2/pack.json"
+  },
+  {
+   "id": "cut_spine_t2_t3",
+   "url": "content/cut_spine_t2_t3/pack.json"
+  },
+  {
+   "id": "cut_spine_t3_t4",
+   "url": "content/cut_spine_t3_t4/pack.json"
+  },
+  {
+   "id": "cut_spine_t4_t5",
+   "url": "content/cut_spine_t4_t5/pack.json"
+  },
+  {
+   "id": "cut_spine_t5_t6",
+   "url": "content/cut_spine_t5_t6/pack.json"
+  },
+  {
+   "id": "cut_spine_t6_t7",
+   "url": "content/cut_spine_t6_t7/pack.json"
+  },
+  {
+   "id": "cut_spine_t7_t8",
+   "url": "content/cut_spine_t7_t8/pack.json"
+  },
+  {
+   "id": "cut_spine_t8_t9",
+   "url": "content/cut_spine_t8_t9/pack.json"
+  },
+  {
+   "id": "cut_spine_t9_t10",
+   "url": "content/cut_spine_t9_t10/pack.json"
+  },
+  {
+   "id": "cut_spine_t10_t11",
+   "url": "content/cut_spine_t10_t11/pack.json"
+  },
+  {
+   "id": "cut_spine_t11_t12",
+   "url": "content/cut_spine_t11_t12/pack.json"
+  },
+  {
+   "id": "cut_spine_t12_l1",
+   "url": "content/cut_spine_t12_l1/pack.json"
+  },
+  {
+   "id": "cut_spine_l1_l2",
+   "url": "content/cut_spine_l1_l2/pack.json"
+  },
+  {
+   "id": "cut_spine_l2_l3",
+   "url": "content/cut_spine_l2_l3/pack.json"
+  },
+  {
+   "id": "cut_spine_l4_l5",
+   "url": "content/cut_spine_l4_l5/pack.json"
   }
  ]
 }

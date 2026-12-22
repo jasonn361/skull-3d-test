@@ -307,6 +307,24 @@
    ]
   },
   {
+   "id": "f.bc_articular_cartilage.costal_facets",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "extra",
+   "where": [
+    "cut_spine_c7_t1",
+    "cut_spine_t*"
+   ],
+   "text": {
+    "vi": "Ở các đốt sống ngực, sụn khớp còn phủ các hố sườn ở hai bên thân đốt sống, nơi khớp với các đầu sườn.",
+    "en": "In the thoracic vertebrae it also covers the costal facets on the sides of the bodies, where the heads of the ribs join."
+   },
+   "sources": [
+    "gray-thoracic",
+    "=tma-thoracic-spine"
+   ]
+  },
+  {
    "id": "f.lig.ligamenta_flava.colour",
    "about": "lig.ligamenta_flava",
    "kind": "structure",
@@ -464,6 +482,13 @@
    "publisher": "longchau",
    "url": "https://nhathuoclongchau.com.vn/bai-viet/giai-phau-khop-lien-mau-la-gi.html",
    "lang": "vi"
+  },
+  {
+   "id": "gray-thoracic",
+   "title": "The thoracic vertebrae (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://theodora.com/anatomy/the_thoracic_vertebrae.html",
+   "lang": "en"
   }
  ],
  "notes": [
@@ -486,6 +511,7 @@
   "fibres": "65 degrees from the vertical (Wheeless), 60 (Kenhub): drawn 60",
   "flavum": "cervical 2.4 (C6-C7 2.67; https://pmc.ncbi.nlm.nih.gov/articles/PMC3854599), thoracic T10-T11 3.27 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5821932), lumbar 2.66-3.85 by level (https://pmc.ncbi.nlm.nih.gov/articles/PMC4444243), 3.4-3.8 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4404540)",
   "other_ligaments": "anterior longitudinal: narrower and thicker over the bodies than over the discs (Gray, Wheeless), as thick as the space the model leaves; supraspinous: 5-6 wide and 3-4 thick (Wheeless; https://pmc.ncbi.nlm.nih.gov/articles/PMC4130951); posterior longitudinal and interspinous: no thickness found, the card says approximate",
-  "facet_cartilage": "no usable mean found: the 1.56 of https://pmc.ncbi.nlm.nih.gov/articles/PMC3011863 is bone under the cartilage; drawn 0.6 (neck) to 1.0 (sacrum), limited by the model's joint spaces, the card says approximate"
+  "facet_cartilage": "no usable mean found: the 1.56 of https://pmc.ncbi.nlm.nih.gov/articles/PMC3011863 is bone under the cartilage; drawn 0.6 (neck) to 1.0 (sacrum), limited by the model's joint spaces, the card says approximate",
+  "axis": "compact bone: tip of the dens 2.61 (sd 1.74), base of the dens 1.79 (0.74), body 0.78 (0.30); share of bone in the spongy bone 0.49, 0.27, 0.17 (28 axes, https://pmc.ncbi.nlm.nih.gov/articles/PMC10106346, table 2); spongy bone loosest at the base of the dens (https://pmc.ncbi.nlm.nih.gov/articles/PMC3489288). Drawn: 2.6 at the tip, 1.8 at the base, 0.8-1.1 in the body (spine_cut.DENS_WALL). The vein's opening in the back wall at 30-44 % of the whole height, in all of 25 axes (https://pubmed.ncbi.nlm.nih.gov/27591099): drawn at 37 %. A remnant of cartilage at the base of the dens is found in most adults (26 of 30, PMC3489288): not drawn"
  }
 }
