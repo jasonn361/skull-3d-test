@@ -21,7 +21,7 @@ from cut_face import _area, _filled, fitted, marrow, under
 from femur_cut import _spline, clip_back, read_part, section, skin, smooth_outline, trabecular_holes, vertex_normals
 from geom import Mesh, merge, polys_of, prism, rot_x, translate, triangulate, tube
 from joint_marks import marks
-from joint_surface import JointSurface, along_cut, cut_ring, cut_sides, dots, nearest, sheet, sides
+from joint_surface import JointSurface, along_cut, cut_ring, cut_sides, dots, nearest, normals, sheet, sides
 from strut_groups import joined, lines_through, rungs
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -36,6 +36,7 @@ FLAVUM = {'c3': 0.0024, 'c7': 0.0027, 't1': 0.0026, 't10': 0.0033, 't12': 0.0029
 RING = {'c2': (0.32, 0.29), 'c3': (0.36, 0.27), 'c5': (0.35, 0.31), 'c6': (0.35, 0.31), 'c7': (0.36, 0.22),              # the anulus' share of the disc
         'l1': (0.175, 0.09), 'l2': (0.175, 0.10), 'l3': (0.19, 0.125), 'l4': (0.205, 0.156), 'l5': (0.141, 0.136)}       # in front of and behind the nucleus, in the median plane
 END_PLATE = 0.0007                                                    # cartilage end plate
+FLAVUM_BESIDE = 0.0015                                                # the two yellow ligaments of a level begin a little beside the midline: there both are whole
 
 
 def bone_id(k):
@@ -49,6 +50,32 @@ def welded(P, I):
     F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 2] != F[:, 0])]
     used, F = np.unique(F, return_inverse=True)
     return P[one][used], F.reshape(-1, 3)
+
+
+def welded_faces(m):
+    """A mesh's triangles with one number for all corners that lie at one place."""
+    return np.unique(np.round(m.pos * 1e7).astype(np.int64), axis=0, return_inverse=True)[1].ravel()[m.tri]
+
+
+def used(P, I):
+    """Only those of the points that the triangles use."""
+    at, I = np.unique(I, return_inverse=True)
+    return P[at], I.reshape(-1, 3)
+
+
+def pieces(I, n):
+    """The separate pieces of a surface with n points: for every triangle a number that all triangles of its piece share."""
+    own = np.arange(n)
+    while True:
+        new = own.copy()
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            low = np.minimum(new[I[:, a]], new[I[:, b]])
+            np.minimum.at(new, I[:, a], low)
+            np.minimum.at(new, I[:, b], low)
+        new = new[new]
+        if (new == own).all():
+            return own[I[:, 0]]
+        own = new
 
 
 def by_level(table, k):
@@ -101,6 +128,14 @@ def median(path, name, h=0.0):
     return Polygon() if g is None else g
 
 
+def flava(y, h=0.0):
+    """The two yellow ligaments of one level: the model's pieces that reach over the height y."""
+    P, I = surface(LIGS, 'lig.ligamenta_flava', h)
+    own = pieces(I, len(P))
+    v = P[I][:, :, 1]
+    return used(P, I[np.isin(own, [k for k in np.unique(own) if v[own == k].min() - 0.003 < y < v[own == k].max()])])
+
+
 def reach(g, v, side):
     """How far a shape reaches at the levels v: its first (side -1) or last (1) place; nan where it does not."""
     x0, _, x1, _ = g.bounds
@@ -110,13 +145,20 @@ def reach(g, v, side):
 
 def corners(body):
     """The four rims of a vertebral body in the median plane: upper front, upper back, lower front, lower back; and the
-    directions along the body from front to back (e) and up (n)."""
+    directions along the body from front to back (e) and up (n). The axis has no upper rims: its dens rises from the body,
+    here from half its whole height on, and its lower end alone gives the directions."""
     p = shapely.get_coordinates(body.exterior)[:-1]
+    dens = np.ptp(p[:, 1]) > 1.6 * np.ptp(p[:, 0])
     e = np.array([1.0, 0.0])
     for _ in range(4):
         n = np.array([-e[1], e[0]])
         c = [p[np.argmax(p @ (a * e + b * n))] for a, b in ((-1.8, 1), (1.8, 1), (-1.8, -1), (1.8, -1))]
-        e = (c[1] - c[0]) + (c[3] - c[2])
+        if dens:
+            h = p @ n
+            line = np.outer([-1.0, 1.0], e) + n * (h.min() + 0.5 * np.ptp(h))
+            b = shapely.get_coordinates(LineString(line).intersection(largest(body)))
+            c[:2] = b[np.argsort(b @ e)[[0, -1]]]
+        e = (c[1] - c[0]) * (not dens) + (c[3] - c[2])
         e /= np.linalg.norm(e)
     return c, e, np.array([-e[1], e[0]])
 
@@ -227,7 +269,7 @@ def lined_in(g, thick):
     for _ in range(6):                                                # (no steps in the wall)
         t = (np.roll(t, 1) + 2 * t + np.roll(t, -1)) / 4
     room = make_valid(Polygon(q - out * t[:, None])).intersection(g.buffer(-0.6 * t.min()))
-    return smooth_outline(largest(room), 0.0003)
+    return unary_union([smooth_outline(q, 0.0003) for q in polys_of(room)])
 
 
 def body_room(g, k):
@@ -301,7 +343,7 @@ class MedianCut:
 
     def between(self, top, low, e_top, e_low):
         """The strip of the plane between two lines across the spine: through top along e_top, and through low along e_low."""
-        far = 0.2
+        far = 0.05
         return Polygon([top - far * e_top, top + far * e_top, low + far * e_low, low - far * e_low])
 
     def ligaments(self):
@@ -321,39 +363,46 @@ class MedianCut:
         strip = Polygon(np.vstack([np.column_stack([line, v]), np.column_stack([line + 0.006, v])[::-1]]))
         strip = make_valid(strip).intersection(self.between(af, bf, ea, eb)).difference(self.column)
         out['lig.anterior_longitudinal'] = largest(strip)
-        # along their back: a band 1 mm thick at the model's line, on the discs and the rims, bridging the hollow of the bodies
+        # along their back: a band 1 mm thick at the model's line, on the discs and the rims (where the model's stands off the
+        # disc it is brought to it: there it is fastened), bridging the hollow of the bodies
         m = median(LIGS, 'lig.posterior_longitudinal')
         line, wall = reach(m, v, 1), reach(self.column, v, 1)
         wall = np.where(np.isnan(wall), np.interp(v, v[~np.isnan(wall)], wall[~np.isnan(wall)]), wall)
+        own = line
+        y0, y1 = sorted(r[1] for r in self.disc.rims[1::2])
+        on = (v > y0 - 0.002) & (v < y1 + 0.002)
+        line = np.where(on, np.minimum(line, soft(wall) + 0.0012), line)
         line = soft(np.maximum(np.where(np.isnan(line), -9, line), soft(wall) + 0.0009))
+        self.moved = v[~np.isnan(own)], (line - own)[~np.isnan(own)]  # (how far to the back of the model's: ligament_solids)
         inn = np.where(line - 0.0010 - wall < 0.0006, wall - 0.001, line - 0.0010)
         inn = np.minimum(soft(inn), line - 0.0009)
         strip = Polygon(np.vstack([np.column_stack([line, v]), np.column_stack([inn, v])[::-1]]))
-        out['lig.posterior_longitudinal'] = largest(make_valid(strip).intersection(self.between(ab, bb, ea, eb)).difference(self.column))
+        strip = make_valid(strip).intersection(self.between(ab, bb, ea, eb)).intersection(box(-9, -9, 9, m.bounds[3]))        # (it ends on the axis)
+        out['lig.posterior_longitudinal'] = largest(strip.difference(self.column))
         self.canal_front = (v, line)
-        # between the arches: the ligamentum flavum from the lower half of the front of the lamina above to the upper margin of
-        # the lamina below, as thick as measured; behind it the interspinous ligament, and the supraspinous over the tips
+        # between the arches: the yellow ligament from the lower part of the front of the lamina above to the upper margin of the
+        # lamina below, as thick as measured; behind it the interspinous ligament, and the supraspinous over the tips
         up, low = self.arch[a], self.arch[b]
         thick = by_level(FLAVUM, a)
-        m = median(LIGS, 'lig.ligamenta_flava')
         fu, fl = (g.bounds for g in (up, low))
-        front = shapely.get_coordinates(up.exterior)
-        front = front[front[:, 0] < fu[0] + 0.0025]                   # the front of the lamina above
-        top_v = front[:, 1].min() + 0.55 * (front[:, 1].max() - front[:, 1].min())
         lf = shapely.get_coordinates(low.exterior)
         lf = lf[np.argmax(lf @ np.array([-1.0, 1.0]))]                # the front of the upper margin of the lamina below
-        w = np.arange(lf[1] - 0.001, top_v + 0.0002, 0.0003)
+        self.level = lf[1]
+        P, I = flava(lf[1])
+        m = section(P @ MEDIAN.T, I, 2, -FLAVUM_BESIDE)
+        top_v = m.bounds[3] + 0.0015
+        w = np.arange(lf[1] - 0.003, top_v + 0.0002, 0.0003)
         line = reach(m, w, -1)
         bone = reach(self.bones.intersection(box(fu[0] - 0.001, -9, 9, 9)), w, -1)
-        k = np.clip((w - w[0]) / (w[-1] - w[0]), 0, 1)
-        line = np.where(np.isnan(bone), line, np.minimum(line, bone - 0.0009 * np.clip((w[-1] - w) / 0.003, 0, 1)))
+        bone = np.where(w > m.bounds[1], bone, np.nan) - 0.0009 * np.clip((w[-1] - w) / 0.003, 0, 1)
+        line = np.fmin(line, bone)                                    # (above the model's it thins out on the lamina)
         line = soft(np.where(np.isnan(line), np.interp(w, w[~np.isnan(line)], line[~np.isnan(line)]), line))
-        q = np.clip((lf[1] + 0.005 - w) / 0.005, 0, 1) ** 2           # (at its lower end it comes in to the bone)
-        line = line * (1 - q) + np.maximum(line, lf[0]) * q
-        band = make_valid(Polygon(np.vstack([np.column_stack([line, w]), np.column_stack([line + thick, w])[::-1]]))).buffer(0.0003).buffer(-0.0003)
-        band = largest(band.difference(self.bones).intersection(box(-9, lf[1] - 0.0002, 9, top_v)))
+        q = np.clip((lf[1] + 0.005 - w) / 0.005, 0, 1) ** 2           # (at its lower end it comes in to the bone and sits on it)
+        line = line * (1 - q) + np.maximum(line, lf[0] + np.maximum(0, lf[1] - w)) * q
+        front = LineString(np.column_stack([line, w]))
+        band = smooth_outline(front.buffer(-thick, single_sided=True, join_style='round'), 0.0003)
+        band = largest(band.difference(self.bones).intersection(box(-9, w[0], 9, top_v)))
         out['lig.ligamenta_flava'] = band
-        self.ends['lig.ligamenta_flava'] = ((np.array([0, top_v]), np.array([0, 1.0])), (np.array([0, lf[1] - 0.0002]), np.array([0, -1.0])))
         hull = shapely.convex_hull(shapely.union_all([up, low]))
         behind = Polygon(np.vstack([np.column_stack([line + 0.5 * thick, w]), [[9, w[-1]], [9, w[0] - 9], [line[0] + 0.5 * thick, w[0] - 9]]]))
         gap = hull.difference(self.bones).difference(band).intersection(behind)
@@ -466,12 +515,71 @@ def facets(k):
     return _FACETS[k]
 
 
-class Bone:
-    """One vertebra cut by a frame's plane: its surface behind it with the joint cartilage on it, and the shape of the cut."""
+SLIT = 0.0002                                                         # the space between the two sheets of cartilage of a joint
+_ROOM = {}
 
-    def __init__(self, k, frame, lv):
+
+def eased(P, S, U, near, far, r=0.002):
+    """The ways U of the points S carried over to the points P: evened out over r, whole up to `near` from the nearest of S and
+    nothing from `far` on."""
+    out = np.zeros_like(P)
+    if not len(S):
+        return out
+    on = np.flatnonzero(((P > S.min(0) - far) & (P < S.max(0) + far)).all(1))
+    s2 = (S ** 2).sum(1)
+    for i in range(0, len(on), 500):
+        p = P[on[i:i + 500]]
+        d = np.maximum(0, (p ** 2).sum(1)[:, None] + s2 - 2 * (p @ S.T))
+        low = d.min(1, keepdims=True)
+        w = np.exp((low - d) / (2 * r * r))
+        k = np.clip((far - np.sqrt(low)) / (far - near), 0, 1)
+        out[on[i:i + 500]] = (w @ U) / w.sum(1, keepdims=True) * k * k * (3 - 2 * k)
+    return out
+
+
+def joint_room(a, b):
+    """The models' joint processes of two neighbours stand so close that their cartilage has no room, in places they even run
+    into each other (most between C6 and C7: 1 mm). So both give way, half each, until two sheets of cartilage and a thin
+    slit fit between them. Returns for a and for b points of the bone and their ways."""
+    if (a, b) not in _ROOM:
+        P, I, on, beside, face = {}, {}, {}, {}, {k: facets(k).v[facets(k).phi > 0] for k in (a, b)}
+        for k, o in ((a, b), (b, a)):
+            P[k], I[k] = surface(BONES, bone_id(k), 0.002)
+            on[k] = nearest(P[k], face[k])[1] < 0.0015
+            beside[k] = (nearest(P[k], face[o][::4])[1] < 0.006) & (np.abs(P[k][:, 0]) > 0.004)
+        X, need = dict(P), by_level(CART, a) + by_level(CART, b) + SLIT
+        for _ in range(10):
+            new, most = {}, 0.0
+            for k, o in ((a, b), (b, a)):
+                T = I[o][(beside[o] | on[o])[I[o]].any(1)]
+                S, t = dots(X[o], T, 0.0008)
+                n = normals(X[o], T)[t]
+                w = np.flatnonzero(beside[k])
+                x, N = X[k][w], vertex_normals(X[k], I[k])[w]
+                j = nearest(x, S)[0]
+                v, n = x - S[j], n[j]
+                gap = (v * n).sum(1)
+                f = ((N * n).sum(1) < -0.3) & (np.linalg.norm(v - gap[:, None] * n, axis=1) < 0.0015) & (np.abs(gap) < 0.004)
+                push = np.maximum(0, np.where(on[k][w], need, 2 * SLIT) - gap)[f] / 2
+                side = np.clip((np.abs(P[k][:, :1]) - 0.002) / 0.004, 0, 1)               # (nothing moves in the midline)
+                way = X[k] + eased(P[k], P[k][w][f], push[:, None] * n[f], 0.004, 0.010) * side - P[k]
+                new[k] = P[k] + way * np.minimum(1, 0.0015 / (np.linalg.norm(way, axis=1, keepdims=True) + 1e-12))
+                most = max(most, push.max(initial=0))
+            X = new
+            if most < 0.00005:
+                break
+        _ROOM[a, b] = {k: (P[k], X[k] - P[k]) for k in (a, b)}
+    return _ROOM[a, b]
+
+
+class Bone:
+    """One vertebra of a pair cut by a frame's plane: its surface behind it with the joint cartilage on it, and the shape of
+    the cut."""
+
+    def __init__(self, k, both, frame, lv):
         X, I = surface(BONES, bone_id(k), lv['h'])
         P, N, I, inside, on = facets(k).cut(X, vertex_normals(X, I), X, I, lv['seam'])
+        P = P + eased(P, *joint_room(*both)[k], 0.002, 0.004, 0.001)
         t = sheet(inside, by_level(CART, k), 0.00003)
         Q, N = frame(P), N @ frame.R.T
         g = section(Q, I, 2, 0.0) if Q[:, 2].max() > 0 else None
@@ -505,7 +613,7 @@ def body_struts(g, k, rng, sp, st):
     out = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in sway if len(c) >= 2] + [LineString(c).buffer(st * 0.36, cap_style=2) for c in ties])
     # where the columns spread, some more between them
     way = lambda p: min(sway, key=lambda c: ((c - p) ** 2).sum(1).min())
-    for _ in range(3):
+    for _ in range(6):
         wide = [c for c in polys_of(g.difference(out)) if c.area > 2.6 * sp * sp]
         if not wide:
             break
@@ -536,23 +644,54 @@ def at_body(p, w=0.0):
     return TO_BODY(np.column_stack([p, np.full(len(p), w)]))
 
 
+SHEET = 0.00053                                                       # how thick the model's own sheets are
+
+
+def until(P, D, T, far):
+    """How far it is from the points P in the directions D to the triangles T; at most far."""
+    a, e, f = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    out = np.full(len(P), float(far))
+    for i in range(0, len(P), 400):
+        q, d = P[i:i + 400, None], D[i:i + 400, None]
+        h = np.cross(d, f)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            det = 1 / (h * e).sum(2)
+            u = ((q - a) * h).sum(2) * det
+            c = np.cross(q - a, e)
+            v = (d * c).sum(2) * det
+            t = (f * c).sum(2) * det
+        t = np.where((u >= 0) & (v >= 0) & (u + v <= 1) & (t >= 0), t, far)
+        out[i:i + 400] = np.minimum(out[i:i + 400], t.min(1))
+    return out
+
+
 def ligament_solids(M, lv):
     """The model's ligament sheets between the two vertebrae of a median cut M, as thick as they are drawn on its face: the
-    anterior longitudinal ligament lies on the bodies and the disc, the ligamentum flavum reaches back to the laminae."""
+    anterior longitudinal ligament lies on the bodies and the disc, the two yellow ligaments reach back to the laminae."""
     out = {}
-    names = {'lig.anterior_longitudinal': 0.0, 'lig.posterior_longitudinal': PLL - 0.0004, 'lig.ligamenta_flava': by_level(FLAVUM, M.a) - 0.0004}
-    for name, more in names.items():
-        P, I = surface(LIGS, name, 2 * lv['h'])
-        (top, up), (low, down) = M.ends[name]
-        y0, y1 = sorted((top[1], low[1]))
-        near = ((P[I][:, :, 1] > y0 - 0.02) & (P[I][:, :, 1] < y1 + 0.02)).any(1)       # only that stretch of the long sheet
-        P, I = between(P, I[near], (at_body(top)[0], TO_BODY([*up, 0])), (at_body(low)[0], TO_BODY([*down, 0])))
+    for name, more in (('lig.anterior_longitudinal', 0.0), ('lig.posterior_longitudinal', PLL - SHEET), ('lig.ligamenta_flava', by_level(FLAVUM, M.a) - SHEET)):
+        if name == 'lig.ligamenta_flava':
+            P, I = flava(M.level, 2 * lv['h'])
+        else:
+            P, I = surface(LIGS, name, 2 * lv['h'])
+            (top, up), (low, down) = M.ends[name]
+            y0, y1 = sorted((top[1], low[1]))
+            near = ((P[I][:, :, 1] > y0 - 0.02) & (P[I][:, :, 1] < y1 + 0.02)).any(1)   # only that stretch of the long sheet
+            P, I = between(P, I[near], (at_body(top)[0], TO_BODY([*up, 0])), (at_body(low)[0], TO_BODY([*down, 0])))
         N = vertex_normals(P, I)
         if name == 'lig.anterior_longitudinal':
             P = on_the_column(P, N, M)
         else:
-            side = N[:, 2] * (1 if name == 'lig.posterior_longitudinal' else -1)          # the one grows forward, the other back
-            P = P + N * more * np.clip(side / 0.5, 0, 1)[:, None]
+            side = N[:, 2] * (1 if name == 'lig.posterior_longitudinal' else -1)          # the one grows forward, the other back,
+            grow = more * np.clip(side / 0.5, 0, 1)
+            if name == 'lig.ligamenta_flava':                         # but not into the lamina on whose front it lies
+                T = np.vstack([X[J] for X, J in (surface(BONES, bone_id(k), lv['h']) for k in (M.a, M.b))])
+                T = T[((T.max(1) > P.min(0) - more) & (T.min(1) < P.max(0) + more)).all(1)]
+                for D in (N, np.tile([0, 0, -1.0], (len(N), 1))):
+                    grow = np.minimum(grow, np.maximum(until(P - 0.0008 * D, D, T, 0.0008 + more) - 0.0006, 0))
+            P = P + N * grow[:, None]
+        if name == 'lig.posterior_longitudinal':
+            P = P - np.outer(np.interp(P[:, 1], *M.moved), [0, 0, 1.0])
         out[name] = P, I
     return out
 
@@ -584,21 +723,9 @@ def on_the_column(P, N, M):
 def shell(P, I):
     """The outer one of a surface's separate pieces (the model's discs hold a small ball inside)."""
     P, F = welded(P, I)
-    own = np.arange(len(P))
-    while True:
-        new = own.copy()
-        for a, b in ((0, 1), (1, 2), (2, 0)):
-            low = np.minimum(new[F[:, a]], new[F[:, b]])
-            np.minimum.at(new, F[:, a], low)
-            np.minimum.at(new, F[:, b], low)
-        new = new[new]
-        if (new == own).all():
-            break
-        own = new
-    lab = own[F[:, 0]]
-    best = max(np.unique(lab), key=lambda k: np.ptp(P[F[lab == k]].reshape(-1, 3), axis=0).prod())
-    used, I = np.unique(F[lab == best], return_inverse=True)
-    return P[used], I.reshape(-1, 3)
+    own = pieces(F, len(P))
+    best = max(np.unique(own), key=lambda k: np.ptp(P[F[own == k]].reshape(-1, 3), axis=0).prod())
+    return used(P, F[own == best])
 
 
 def disc_skin(plan, frame):
@@ -654,7 +781,16 @@ class Plan:
         L = self.y1 - self.y0
         q = shapely.get_coordinates(self.outline.exterior)
         q = np.column_stack([q[:, 0] * (1 - 2 * self.side), self.y0 + b * L + (q[:, 1] - self.y0) * (1 - f - b)])
-        self.core = smooth_outline(Polygon(q).buffer(0), 0.3 * (1 - f - b) * L)
+        # (the nucleus: the outline drawn in, the same on both sides and without its small bumps)
+        g = Polygon(q).buffer(0)
+        c, m = np.array([0.0, g.centroid.y]), 144
+        t = 2 * math.pi * np.arange(m) / m
+        x0, y0, x1, y1 = g.bounds
+        way = np.column_stack([np.sin(t) * (x1 - x0) / (y1 - y0), np.cos(t)])
+        r = shapely.length(shapely.intersection(shapely.linestrings(np.stack([np.tile(c, (m, 1)), c + way * 0.1], 1)), g))
+        r = np.fft.rfft((r + r[-np.arange(m)]) / 2 / np.linalg.norm(way, axis=1))
+        r[5:] = 0
+        self.core = Polygon(c + way * np.fft.irfft(r, m)[:, None])
         self.half = self.core.bounds[2]                               # half the nucleus' width
         self.n = int(np.clip(round(f * d.length / 0.00095), 5, 8))    # the number of rings drawn
 
@@ -692,11 +828,10 @@ def small_face(g, k, lv, rng, deep):
     q = by_size(k)
     sp, st = lv['sp'] * q, lv['st'] * q
     wall = arch_wall(k, g)
-    room = lined_in(g, lambda o: np.full(len(o), wall)).intersection(deep)
-    if room.area < 4 * sp * sp:                                       # (too slender for spongy bone)
+    rooms = [q for q in polys_of(lined_in(g, lambda o: np.full(len(o), wall)).intersection(deep)) if q.area > 4 * sp * sp]
+    if not rooms:                                                     # (too slender for spongy bone)
         return Polygon(), Polygon()
-    room = largest(room)
-    return room, _area(trabecular_holes(room, sp * 1.15, st, 1.0, rng))
+    return unary_union(rooms), unary_union([_area(trabecular_holes(q, sp * 1.15, st, 1.0, rng)) for q in rooms])
 
 
 def end_plates(M, plan, lv, frame):
@@ -757,7 +892,7 @@ def heights(Q, I, at, side):
     return z * side
 
 
-SIDE = {'lig.interspinous': 0.0008, 'lig.supraspinous': 0.00275, 'lig.nuchal': 0.0005}       # half the breadth of the ligaments that lie in the median plane
+SIDE = {'lig.interspinous': 0.0008, 'lig.supraspinous': 0.00275, 'lig.nuchal': 0.0007}       # half the breadth of the ligaments that lie in the median plane
 
 
 def median_half(lv, rng, a, b):
@@ -774,7 +909,7 @@ def median_half(lv, rng, a, b):
     walls, rooms, spaces, ways = [], [], [], []
     cut = []
     for k in (a, b):
-        B = Bone(k, frame, lv)
+        B = Bone(k, (a, b), frame, lv)
         add('bc_compact_bone', B.solid)
         if len(B.cartilage.tri):
             add('bc_articular_cartilage', B.cartilage)
@@ -825,7 +960,8 @@ def median_half(lv, rng, a, b):
         add('bc_anulus_fibrosus', prism(drawn['rest'], -deep, 0.0))
     # the ligaments
     for k, (P, I) in ligament_solids(M, lv).items():
-        add(k, cut_solid(P, I, frame, 0.8 * deep)[0], prism(drawn[k], -deep, 0.0))
+        far = (0.8 * deep, deep) if k != 'lig.ligamenta_flava' else (FLAVUM_BESIDE, FLAVUM_BESIDE + 0.0003)
+        add(k, cut_solid(P, I, frame, far[0])[0], prism(drawn[k], -far[1], 0.0))
     for k, w in SIDE.items():
         if k in drawn and not drawn[k].is_empty:
             w = max(w, deep)
@@ -850,7 +986,16 @@ def across(lv, rng, a, b):
     st, deep = lv['st'] * q, 0.0008 * q
     bones, cut, rooms, spaces, cart = [], [], [], [], []
     for k in (a, b):
-        B = Bone(k, frame, lv)
+        B = Bone(k, (a, b), frame, lv)
+        if k == a:                                                    # (where the lip of the body above hangs down before the disc, the disc is shown)
+            lip = plan.outline.buffer(0.001)
+            B.cut = unary_union([g for g in polys_of(B.cut) if not lip.contains(g.centroid)])
+            F = welded_faces(B.solid)
+            own = pieces(F, F.max() + 1)
+            for one in np.unique(own):
+                if lip.contains(Point(B.solid.pos[B.solid.tri[own == one]].reshape(-1, 3).mean(0)[:2])):
+                    B.solid.tri = B.solid.tri[own != one]
+                    own = own[own != one]
         add('bc_compact_bone', B.solid)
         if len(B.cartilage.tri):
             add('bc_articular_cartilage', B.cartilage)
@@ -978,11 +1123,13 @@ def peeled(lv, rng, a, b, times):
     # (the outline without the corners of its polygon)
     far = [np.convolve(np.pad(q, 6, mode='reflect', reflect_type='odd'), np.hanning(15)[1:-1] / 7, 'valid') for q in far]
     curve = lambda k: c + way * (far[0] * (1 - k) + far[1] * k)[:, None]
-    # between the bones: as high as the disc is at each place
+    # as high as the disc is at each place: between the bones, and no higher than the model's disc
     bones = [(plan.frame(P), I) for P, I in (surface(BONES, bone_id(k), 0.002) for k in (a, b))]
+    disc = plan.frame(plan.disc[0]), plan.disc[1]
     soft = lambda q: np.convolve(np.pad(q, 6, mode='edge'), np.ones(13) / 13, 'valid')
     rim = curve(0.75)
-    top, low = soft(heights(*bones[0], rim, 1)), soft(heights(*bones[1], rim, -1))
+    top = soft(np.minimum(heights(*bones[0], rim, 1), heights(*disc, rim, -1)))
+    low = soft(np.maximum(heights(*bones[1], rim, -1), heights(*disc, rim, 1)))
     ends = np.radians(np.interp(np.arange(n), [0, n - 1], [0, 156]))    # where each ring ends: the inner ones reach farther
 
     def spot(k, q, t):
@@ -1030,7 +1177,7 @@ def peeled(lv, rng, a, b, times):
         w = np.interp(w, s, fine)
         out.add(Mesh(spot(k1, w, t), np.column_stack([np.cos(w), np.sin(w), 0 * w]), T, pale, line).oriented())
     # the nucleus in the middle: its front half, up against the innermost ring and a hair higher than that
-    g = plan.core.buffer(0.00025).intersection(box(-1, c[1], 1, 1))
+    g = Polygon(curve(0.0)).buffer(0.00015).intersection(box(-1, c[1], 1, 1))
     nuc = merge([pillow(g, 0.0, 0.5, 0.0002, bottom=False), pillow(g, 0.0, 0.5, 0.0002, frame=np.diag([1, 1, -1.0, 1]), bottom=False)])
     x, y, z = nuc.pos.T
     q = np.arctan2(np.maximum(y - c[1], 0), x - c[0])
