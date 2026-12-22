@@ -16,6 +16,7 @@ usage: python3 tools/motions/throat.py [--out trial.json]
 """
 import json, os, sys
 import numpy as np
+from put import put
 
 MM = 0.001
 R5 = lambda v: [round(float(x), 5) for x in v]
@@ -96,3 +97,5 @@ if __name__ == '__main__':
     if '--out' in sys.argv:
         json.dump({'joins': J, 'joints': joints, 'motions': M, 'helps': {}, 'muscles': P}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1)
         print('trial written')
+        sys.exit()
+    put(J, M, P, joints)

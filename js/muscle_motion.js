@@ -37,17 +37,13 @@ const _hit = {}, _near = new THREE.Vector3(), _t1 = new THREE.Vector3(), _t2 = n
 const STERNUM = [ 'manubrium', 'sternum_body', 'xiphoid_process' ];
 
 export class MuscleMotion {
-  // viewer: the Viewer; data: motions.json; muscleIds: the acting part, or a list (a group acts together)
-  constructor( viewer, data, muscleIds ) {
+  // viewer: the Viewer; data: motions.json; muscleIds: the acting part; group: what a group's card plays (data.plays), or none
+  constructor( viewer, data, muscleIds, group = null ) {
     this.v = viewer;
     this.data = data;
-    this.acting = new Set( Array.isArray( muscleIds ) ? muscleIds : [ muscleIds ] );
-    const mine = ( id ) => data.muscles?.[ id ] || [];
-    // a group: the action most of its members have (the quadriceps: knee extension)
-    const count = new Map();
-    for ( const id of this.acting ) for ( const m of mine( id ) ) count.set( m, ( count.get( m ) || 0 ) + 1 );
-    const top = Math.max( 0, ...count.values() );
-    const ids = [ ...count ].filter( ( [ , n ] ) => n === top ).map( ( [ m ] ) => m );
+    // a group (muscleIds: its members): the movement its muscles share, and those that make it (tools/motions/groups.py)
+    this.acting = new Set( group ? group.acting : [ muscleIds ].flat() );
+    const ids = group ? group.motions : [ ...new Set( [ muscleIds ].flat().flatMap( ( id ) => data.muscles?.[ id ] || [] ) ) ];
     const all = ids.map( ( id ) => ( { id, ...data.motions[ id ] } ) );
     this.motions = all.filter( ( m ) => data.joints?.[ m.joint ] )
       // the joint furthest out first: its turn is made in the resting frame, then the ones nearer the body carry it
@@ -68,8 +64,11 @@ export class MuscleMotion {
     for ( const src of [ data.muscles || {}, data.helps || {} ] ) for ( const [ id, l ] of Object.entries( src ) ) lists[ id ] = [ ...( lists[ id ] || [] ), ...l ];
     for ( const [ id, list ] of Object.entries( lists ) ) {
       if ( ! viewer.parts.has( id ) ) continue;
-      if ( list.some( ( m ) => on.has( m ) ) ) this.shortening.add( id );
-      else if ( list.some( ( m ) => off.has( m ) ) ) this.stretched.add( id );
+      // (one that works with a part of the movement and against another does neither: the tibialis anterior turns the sole
+      // inwards as the tibialis posterior does, and lifts the foot that this one lowers)
+      const with_ = list.some( ( m ) => on.has( m ) ), against = list.some( ( m ) => off.has( m ) );
+      if ( with_ && ! against ) this.shortening.add( id );
+      else if ( against && ! with_ ) this.stretched.add( id );
     }
     // (2026-12-18) a muscle whose action plays several movements at full range at once (the sternocleidomastoid:
     // the neck's whole tilt and turn) plays a share of each: motions.json "scale": { muscle id: share }
@@ -142,6 +141,19 @@ export class MuscleMotion {
     return new THREE.Matrix4().makeTranslation( p.x, p.y, p.z ).multiply( R ).multiply( new THREE.Matrix4().makeTranslation( - p.x, - p.y, - p.z ) );
   }
 
+  // the bones a motion moves: its own list, else its joint's (content/joints.json). Only the right arm is modelled; where its
+  // left twins are in the view (js/joined.js, for the back's left muscles) they go with the trunk as the right ones do: left
+  // behind, they held the left trapezius up in the air while the back bent forwards
+  moving( m ) {
+    const known = ( this._moving ||= new Map() ).get( m );
+    if ( known ) return known;
+    const l = m.moving || this.data.joints[ m.joint ].moving || [];
+    const twins = l.includes( 'manubrium' ) ? l.map( ( id ) => id.replace( /_r$/, '_l' ) ).filter( ( id ) => this.v.parts.get( id )?.def.mirror_of && ! l.includes( id ) ) : [];
+    const all = twins.length ? [ ...l, ...twins ] : l;
+    this._moving.set( m, all );
+    return all;
+  }
+
   // where a muscle lies along a joint's long axis: before it (hi <= 0), past it (lo >= 0), or across it
   _span( part, j ) {
     const p = new THREE.Vector3( ...j.pivot ), along = new THREE.Vector3( ...j.along ).normalize();
@@ -183,7 +195,7 @@ export class MuscleMotion {
       const at = new Map();
       for ( const m of this.motions ) {
         const M = this._turn( m, t );
-        for ( const id of m.moving || this.data.joints[ m.joint ].moving || [] ) if ( parts.has( id ) ) at.set( id, at.has( id ) ? M.clone().multiply( at.get( id ) ) : M );
+        for ( const id of this.moving( m ) ) if ( parts.has( id ) ) at.set( id, at.has( id ) ? M.clone().multiply( at.get( id ) ) : M );
       }
       for ( const [ id, M ] of at ) corners( parts.get( id ).def.bbox, M, id );
     }
@@ -199,32 +211,31 @@ export class MuscleMotion {
       const j = this.data.joints[ m.joint ];
       const M = this._turn( m, t );
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
-      const moving = m.moving || j.moving;
-      for ( const id of moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
+      const moving = this.moving( m );
+      for ( const id of moving ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
       // (person 2026-12-19 and 2026-12-22: "all layers should animate when they are turned on. The ligaments on fingers
       // are static when playing animation") every other layer's part that lies by a moving bone goes with the bones:
       // each of its points follows the bones nearest to it (as a muscle across two joints does, below). The rule is
       // by what a part is not (not a bone, a cartilage, a tooth, a muscle), so a new layer (vessels, organs) is carried
       // with no change here. A part whose box comes nowhere near a moving bone's box is passed by at once.
       let mvBoxes = null;   // (made only when another layer is in the view)
-      const boxes = () => ( mvBoxes ||= ( moving || [] ).map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
+      const boxes = () => ( mvBoxes ||= moving.map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
       const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && boxes().some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
       for ( const [ id, part ] of this.v.parts ) {
         if ( this.drape?.has( id ) ) continue;   // (its shape comes ready made, below)
         if ( carried( part ) ) {
           if ( ! part.mesh || ! nearMoving( part ) ) continue;
-          const mv = moving || [];
-          if ( this._skinBones( part ).some( ( b ) => mv.includes( b.id ) ) ) get( id ).bends.push( { j, M, band: j.band || 0.02 } );
+          if ( this._skinBones( part ).some( ( b ) => moving.includes( b.id ) ) ) get( id ).bends.push( { j, M, band: j.band || 0.02 } );
           continue;
         }
         if ( part.def.layer !== 'muscle' ) continue;
         const { lo, hi } = this._span( part, j );
         // (2026-12-18) which side of the joint's plane decides only for a muscle that touches no bone on the other
         // side: a short hip rotator lies wholly below the hip's centre yet starts on the pelvis, so it bends too
-        const touch = this._touching( id, part ), mv = moving || [];
+        const touch = this._touching( id, part );
         // (2026-12-22: a bone up to 5.5 mm away that stays still holds the muscle too. The adductor brevis lies 5 mm off the
         // pubis it starts on: it turned with the thigh as one stiff piece, into the hip bone)
-        const onMoving = [ ...touch ].some( ( b ) => mv.includes( b ) ), onStill = [ ...part._near || touch ].some( ( b ) => ! mv.includes( b ) );
+        const onMoving = [ ...touch ].some( ( b ) => moving.includes( b ) ), onStill = [ ...part._near || touch ].some( ( b ) => ! moving.includes( b ) );
         // (person 2026-12-18: "some animations move entire muscle sections that aren't used or affected") only the
         // muscles that act, are stretched, or ride on a moving bone move; the rest stay put whichever side of the
         // joint's plane they lie (the serratus and the pectoralis minor went round with the arm)

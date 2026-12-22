@@ -1,0 +1,226 @@
+"""The movement each other muscle is best known for (2026-12-22). Run after shoulder.py, before sternum.py and arm_hang.py.
+
+The person, 2026-12-22: "use the correct main action for each muscle", and the rule that came of it: a Play shows the
+movement its muscle is best known for, among those the VTT book and a second source name; it starts where the muscle is
+long and ends where it is short, so that the movement can be recognised; every turn stays inside its joint's range.
+Every muscle of the arm, the back, the trunk and the leg was gone through against the VTT book (the pages below); the
+second source is the muscle's own cross-checked fact (content/<layer>/facts.json). What is not listed here already did so.
+
+1. RANGES: a joint's turn that starts away from rest, in every layer that holds it (the elbow straightens from bent, the
+   heel is raised from a foot drawn up, the wrist's muscles pull it from the other side).
+2. PLAYS: Plays put together from several turns, or from others than before. Their turns are the joints' own
+   (content/joints.json: same points, same axes).
+3. HELPS: further movements in which a muscle works with others (person, 2026-12-19: "secondary movements will be paired
+   with muscles that have primary movements for that movement"): both the VTT book and the muscle's own fact name them.
+    python3 tools/motions/known.py [layer ...]      (idempotent; only these layers are written)
+"""
+import copy, json, os, re, sys
+from shoulder import AC, AC_AXIS, GH, J, LIFT, ROOT, SC, TURN, part
+
+ARM, BACK, LEG, TRUNK = 'upper_limb_muscles', 'back_muscles', 'lower_limb_muscles', 'thorax_muscles'
+LAYERS = [ARM, BACK, LEG, TRUNK, 'pelvic_muscles', 'neck_muscles', 'head_muscles']
+M = J['motions']
+FINGERS = (2, 3, 4, 5)
+# the joints below the ribcage's ring (ribs 1 to 10 and the sternum): here the trunk bends and straightens as one
+LOWER_BACK = ['t10_t11', 't11_t12', 't12_l1', 'l1_l2', 'l2_l3', 'l3_l4', 'l4_l5', 'l5_s1']
+SPINE = [f't{i}_t{i + 1}' for i in range(1, 12)] + LOWER_BACK[2:]
+
+RANGES = {
+    'elbow_extension': (-110, 0),                 # triceps, anconeus (VTT p. 87): the bent forearm is straightened
+    'radiocarpal_flexion': (30, -50),             # the wrist's flexors (p. 88, 89)
+    'radiocarpal_extension': (-40, 45),           # the wrist's extensors (p. 90, 91)
+    **{f'mcp_{i}_extension': (-45, 20) for i in FINGERS},   # the fingers' extensors (p. 90, 92): from a loose fist
+    **{f'pip_hand_{i}_extension': (-50, 0) for i in FINGERS},
+    **{f'dip_hand_{i}_extension': (-30, 0) for i in FINGERS},
+    # serratus anterior: the shoulder blade drawn forward from behind. Not further back than 7 degrees: there the clavicle's
+    # middle met the first two ribs (tools/motions/clip_check.py; in life too that space closes as the shoulders are braced
+    # back: the costoclavicular or "military brace" test, Wikipedia "Thoracic outlet syndrome")
+    'sternoclavicular_protraction': (-7, 20),
+    'sternoclavicular_retraction': (15, -7),      # rhomboids (p. 69): from the shoulder drawn forward, as far back as that
+    'hip_flexion': (10, -60),                     # iliacus, psoas major (p. 117)
+    'ankle_plantarflexion': (-15, 40),            # gastrocnemius, soleus (p. 127): the heel is raised
+    'ankle_dorsiflexion': (25, -20),              # tibialis anterior (p. 123)
+    'subtalar_inversion': (-8, 20), 'subtalar_eversion': (15, -10),
+    # erector spinae (p. 70): the trunk straightens from bent forward
+    **{f'intervertebral_{x}_extension': (round(0.9 * M[f'intervertebral_{x}_flexion']['to'], 2), M[f'intervertebral_{x}_extension']['to']) for x in LOWER_BACK},
+}
+NO_SCALE = ['rhomboid_major', 'rhomboid_minor']   # (tools/motions/primary.py played a third of their turn: now a range of its own)
+
+ELBOW = M['elbow_flexion']['axis']
+GH_TURN = M['glenohumeral_lateral_rotation']['axis']
+KNEE, KNEE_TURN = M['knee_flexion']['axis'], M['knee_medial_rotation']['axis']
+
+
+def bent():
+    """the elbow held at a right angle, so that the arm's turn about its own length can be seen"""
+    return part('elbow_r', ELBOW, -90, -90, 'posture', 'giữ khuỷu gấp vuông góc', 'the elbow held at a right angle', J['joints']['elbow_r']['order'] - 0.1)
+
+
+# the movements put together anew: id -> motion. Orders: the turn furthest out first (js/muscle_motion.js)
+OWN = {
+    # deltoid (VTT p. 84): the arm raised to the side up to shoulder height (it hangs 12 degrees out at rest), the shoulder
+    # blade turning up with it, about 1 degree for 2 of the arm
+    'raise_gh': part(GH, [0.0, 0.0, 1.0], 0, -56, 'abduction', 'dạng cánh tay', 'abduction of the arm', 81, None, 'glenohumeral_adduction', 'glenohumeral_abduction'),
+    'raise_ac': part(AC, AC_AXIS, 0, 12, 'upward_rotation', 'xoay xương vai lên trên (góc dưới ra ngoài)', 'upward rotation of the scapula (inferior angle outwards)', 82, None, 'acromioclavicular_downward_rotation', 'acromioclavicular_upward_rotation'),
+    'raise_sc': part(SC, [0.0, 0.0, 1.0], 0, -12, 'elevation', 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle', 83, LIFT, 'sternoclavicular_depression', 'sternoclavicular_elevation'),
+    # teres major (p. 85): the same way back, down to the side
+    'lower_gh': part(GH, [0.0, 0.0, 1.0], -56, 0, 'adduction', 'khép cánh tay', 'adduction of the arm', 81, None, 'glenohumeral_abduction', 'glenohumeral_adduction'),
+    'lower_ac': part(AC, AC_AXIS, 12, 0, 'downward_rotation', 'xoay xương vai xuống dưới (góc dưới vào trong)', 'downward rotation of the scapula (inferior angle inwards)', 82, None, 'acromioclavicular_upward_rotation', 'acromioclavicular_downward_rotation'),
+    'lower_sc': part(SC, [0.0, 0.0, 1.0], -12, 0, 'depression', 'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 83, LIFT, 'sternoclavicular_elevation', 'sternoclavicular_depression'),
+    # supraspinatus (p. 85): starts that movement
+    'start_gh': part(GH, [0.0, 0.0, 1.0], 0, -30, 'abduction', 'dạng cánh tay', 'abduction of the arm', 81, None, 'glenohumeral_adduction', 'glenohumeral_abduction'),
+    # infraspinatus, teres minor (p. 85): the arm turned outwards, from inwards; subscapularis (p. 85): the other way
+    'turn_out_hold': bent(),
+    'turn_out_gh': part(GH, GH_TURN, -45, 60, 'lateral_rotation', 'xoay ngoài cánh tay', 'lateral rotation of the arm', 81, None, 'glenohumeral_medial_rotation', 'glenohumeral_lateral_rotation'),
+    'turn_in_hold': bent(),
+    'turn_in_gh': part(GH, GH_TURN, 60, -45, 'medial_rotation', 'xoay trong cánh tay', 'medial rotation of the arm', 81, None, 'glenohumeral_lateral_rotation', 'glenohumeral_medial_rotation'),
+    # pectoralis minor (p. 84: down; its fact: forwards and downwards): from the shoulder a little up and back
+    'press_down_sc': part(SC, [0.0, 0.0, 1.0], -10, 6, 'depression', 'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 83, LIFT, 'sternoclavicular_elevation', 'sternoclavicular_depression'),
+    'press_forward_sc': part(SC, [0.0, 1.0, 0.0], -5, 15, 'protraction', 'đưa vai ra trước', 'protraction of the shoulder girdle', 83.5, TURN, 'sternoclavicular_retraction', 'sternoclavicular_protraction'),
+    # popliteus (p. 128: bends the leg and turns it inwards): the start of the knee's bending, the shin turning in
+    'unlock_turn': part('knee_r', KNEE_TURN, 0, -10, 'medial_rotation', 'xoay trong cẳng chân (khi gối gấp)', 'medial rotation of the leg (knee bent)', 1, M['knee_medial_rotation'].get('pivot'), 'knee_lateral_rotation', 'knee_medial_rotation'),
+    'unlock_bend': part('knee_r', KNEE, 0, 30, 'flexion', 'gấp cẳng chân', 'knee flexion', 1.1, None, 'knee_extension', 'knee_flexion'),
+}
+
+
+# (what is only carried along: other muscles turn the shoulder blade while these move the arm)
+CARRIED = {'raise_ac', 'raise_sc', 'lower_ac', 'lower_sc'}
+NEW_JOINTS = {LEG: ['subtalar_r']}
+
+
+def to_other(ids, side):
+    """the turn of these joints to the side away from the muscle's"""
+    return [f'{x}_rotation_{"left" if side == "r" else "right"}' for x in ids]
+
+
+iv = lambda l: [f'intervertebral_{x}' for x in l]
+HEAD = ['atlanto_occipital', 'atlanto_axial'] + iv(['c2_c3', 'c3_c4', 'c4_c5', 'c5_c6', 'c6_c7', 'c7_t1'])
+STRAIGHTEN = [f'intervertebral_{x}_extension' for x in LOWER_BACK]
+UP = ('duỗi cột sống, từ tư thế cúi ra trước', 'extends the spine, from bending forwards')
+AWAY = ('xoay cột sống sang bên đối diện', 'turns the spine to the other side')
+# muscle: its layer, its turns (or, by side, a function giving them), the Play row's words
+PLAYS = {
+    'deltoid': (ARM, ['raise_gh', 'raise_ac', 'raise_sc'], 'dạng cánh tay lên ngang vai', 'raises the arm to the side, up to shoulder height'),
+    'teres_major': (ARM, ['lower_gh', 'lower_ac', 'lower_sc'], 'khép cánh tay, từ ngang vai xuống sát thân', 'adducts the arm, from shoulder height down to the side'),
+    'supraspinatus': (ARM, ['start_gh'], 'khởi động động tác dạng cánh tay', 'starts abduction of the arm'),
+    'infraspinatus': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
+    'teres_minor': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
+    'subscapularis': (ARM, ['turn_in_hold', 'turn_in_gh'], 'xoay trong cánh tay', 'rotates the arm medially'),
+    'pectoralis_minor': (ARM, ['press_down_sc', 'press_forward_sc'], 'kéo xương vai xuống dưới và ra trước', 'pulls the scapula downwards and forwards'),
+    # the hand's lumbricals (p. 95): the knuckles bend while the fingers straighten
+    'lumbricals_hand': (ARM, [f'mcp_{i}_flexion' for i in FINGERS] + [f'{k}_hand_{i}_extension' for k in ('pip', 'dip') for i in FINGERS], None, None),
+    # the leg
+    'sartorius': (LEG, ['knee_flexion', 'hip_lateral_rotation', 'hip_abduction', 'hip_flexion'], 'gấp, dạng và xoay ngoài đùi, gấp cẳng chân (tư thế ngồi của thợ may)', "flexes, abducts and laterally rotates the thigh and flexes the knee (the tailor's sitting position)"),
+    'popliteus': (LEG, ['unlock_turn', 'unlock_bend'], 'gấp và xoay trong cẳng chân', 'flexes the leg and rotates it medially'),
+    'tibialis_anterior': (LEG, ['ankle_dorsiflexion'], 'gấp bàn chân về phía mu chân', 'dorsiflexes the foot'),
+    'fibularis_tertius': (LEG, ['subtalar_eversion', 'ankle_dorsiflexion'], None, None),
+    'fibularis_longus': (LEG, ['subtalar_eversion'], 'nghiêng ngoài bàn chân', 'everts the foot'),
+    # (the VTT book, p. 126, names only the sole's way for the fibularis brevis, the other sources eversion: both are played)
+    'fibularis_brevis': (LEG, ['subtalar_eversion', 'ankle_plantarflexion'], 'nghiêng ngoài và gấp bàn chân về phía gan chân', 'everts and plantarflexes the foot'),
+    'tibialis_posterior': (LEG, ['subtalar_inversion', 'ankle_plantarflexion'], None, None),
+    # the sole's spreaders and closers (p. 130 to 132): the movement they are named for; the bending is their help
+    'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the big toe'),
+    'abductor_digiti_minimi': (LEG, ['mtp_5_abduction'], 'dạng ngón chân út', 'abducts the little toe'),
+    'dorsal_interossei': (LEG, ['mtp_2_abduction_medial', 'mtp_2_abduction_lateral', 'mtp_3_abduction', 'mtp_4_abduction'], 'dạng các ngón chân II–IV', 'abduct toes II to IV'),
+    'plantar_interossei': (LEG, [f'mtp_{i}_adduction' for i in (3, 4, 5)], 'khép các ngón chân III–V về phía ngón II', 'adduct toes III to V towards toe II'),
+    # the back (p. 70) and the trunk
+    'iliocostalis': (BACK, STRAIGHTEN, *UP), 'longissimus': (BACK, STRAIGHTEN, *UP), 'spinalis': (BACK, STRAIGHTEN, *UP),
+    'semispinalis': (BACK, lambda s: to_other(HEAD, s), 'xoay đầu và cổ sang bên đối diện', 'turns the head and neck to the other side'),
+    'multifidus': (BACK, lambda s: to_other(iv(SPINE), s), *AWAY),
+    # the lumbar spine alone turns by 4 degrees: the trunk turns in the thoracic spine
+    'external_oblique': (TRUNK, lambda s: to_other(iv(SPINE), s), 'xoay thân sang bên đối diện', 'rotates the trunk to the other side'),
+    'inguinal_ligament': (TRUNK, lambda s: to_other(iv(SPINE), s), None, None),   # (the lower edge of its tendon: it goes with it)
+}
+SCALE = {'semispinalis': 0.75}   # (as the splenius, tools/motions/primary.py)
+# where each is seen best from when its muscle is hidden (js/play_view.js): the eye's direction
+FROM = {'raise_gh': [-0.6, 0.15, 0.8], 'lower_gh': [-0.4, 0.1, -1], 'start_gh': [-0.35, 0.35, -0.85], 'turn_out_hold': [-0.7, 0.3, -0.65], 'turn_in_hold': [-0.35, 0.3, 0.9],
+        'press_down_sc': [-0.3, 0.15, 1]}
+# (VTT page; the muscle's own fact in content/lower_limb_muscles/facts.json says the same)
+HELPS = {
+    'gluteus_maximus': ['hip_lateral_rotation'],                             # p. 112
+    'gluteus_medius': ['hip_medial_rotation'], 'gluteus_minimus': ['hip_medial_rotation'], 'tensor_fasciae_latae': ['hip_flexion'],   # p. 113
+    'obturator_externus': ['hip_adduction'],                                 # p. 114
+    'rectus_femoris': ['hip_flexion'],                                       # p. 116
+    'pectineus': ['hip_flexion'], 'gracilis': ['knee_flexion'],              # p. 118
+    'biceps_femoris': ['hip_extension', 'knee_lateral_rotation'], 'short_head_of_biceps_femoris': ['knee_lateral_rotation'],   # p. 121
+    'semitendinosus': ['hip_extension', 'knee_medial_rotation'], 'semimembranosus': ['hip_extension', 'knee_medial_rotation'],   # p. 122
+    'tibialis_anterior': ['subtalar_inversion'],                             # p. 123
+    'gastrocnemius': ['knee_flexion'],                                       # p. 127
+    'popliteus': ['knee_flexion', 'knee_medial_rotation'],                   # p. 128
+}
+# the interossei of the hand bend the knuckles and straighten the fingers together with the lumbricals (p. 96; second: Wikipedia
+# "Palmar interossei muscles")
+CURL = lambda fingers: [f'mcp_{i}_flexion' for i in fingers] + [f'{k}_hand_{i}_extension' for k in ('pip', 'dip') for i in fingers]
+HELPS_ARM = {'palmar_interossei': CURL((2, 4, 5)), 'dorsal_interossei_hand': CURL((2, 3, 4))}
+MADE = ('sternum_follow__', 'arm_hang__', 'left_arm__')   # (sternum.py, arm_hang.py: worked out anew for the new Plays)
+
+
+def path(layer): return os.path.join(ROOT, 'content', layer, 'motions.json')
+
+
+def bring(D, d, mid):
+    """a motion (and its joint) into a layer that does not hold it yet: from another layer, else from content/joints.json"""
+    side = re.sub(r'_l$', '', mid)
+    if mid not in d['motions']:
+        x = next((o['motions'][mid] for o in D.values() if mid in o['motions']), None) or {k: v for k, v in M[side].items() if k != 'range'}
+        d['motions'][mid] = copy.deepcopy(x)
+    j = d['motions'][mid]['joint']
+    if j not in d['joints']:
+        x = next((o['joints'][j] for o in D.values() if o is not d and j in o.get('joints', {}) and o['joints'][j].get('moving')), None) or J['joints'][j]
+        d['joints'][j] = copy.deepcopy({k: v for k, v in x.items() if k in ('card', 'pivot', 'axis', 'along', 'band', 'order', 'moving', 'bones')})
+        if d is D[LEG]: d['joints'][j]['order'] -= 96   # (this layer counts from the ankle: 0, knee 1, hip 2)
+    return mid
+
+
+def main():
+    D = {L: json.load(open(path(L), encoding='utf-8')) for L in LAYERS}
+    # the lists without what an earlier run put there
+    for L, d in D.items():
+        for j in NEW_JOINTS.get(L, []): d['joints'].pop(j, None)
+        for src in ('muscles', 'helps'):
+            for l in d.setdefault(src, {}).values(): l[:] = [m for m in l if m not in OWN]
+        for i in OWN: d['motions'].pop(i, None)
+    # 1
+    for d in D.values():
+        for mid, m in d['motions'].items():
+            if re.sub(r'_l$', '', mid) in RANGES: m['from'], m['to'] = RANGES[re.sub(r'_l$', '', mid)]
+        for pid in list(d.get('scale', {})):
+            if pid[7:-2] in NO_SCALE: del d['scale'][pid]
+    # 3
+    for d, b, ms in [(D[LEG], b, ms) for b, ms in HELPS.items()] + [(D[ARM], b, ms) for b, ms in HELPS_ARM.items()]:
+        pid = f'muscle.{b}_r'
+        d['helps'][pid] = list(dict.fromkeys(d['helps'].get(pid, []) + ms))
+    # 2
+    for b, (L, ms, vi, en) in PLAYS.items():
+        d = D[L]
+        for s in 'rl':
+            pid = f'muscle.{b}_{s}'
+            if pid not in d['muscles']: continue
+            mine = ms(s) if callable(ms) else ms
+            for i in mine:
+                if i in OWN: d['motions'][i] = {**copy.deepcopy(OWN[i]), **({'frame': {'from': FROM[i]}} if i in FROM else {})}
+                bring(D, d, i)
+            d['motions'].update({i: d['motions'][i] for i in mine})
+            was = [m for m in d['muscles'][pid] + d['helps'].get(pid, []) if not m.startswith(MADE)]
+            base = [OWN[i]['base_motion'] for i in mine if OWN.get(i, {}).get('base_motion') and i not in CARRIED]
+            d['muscles'][pid] = list(mine)
+            d['helps'][pid] = [m for m in dict.fromkeys(was + base) if m not in mine]
+            if not d['helps'][pid]: del d['helps'][pid]
+            if vi: d.setdefault('labels', {})[pid] = {'vi': vi, 'en': en}
+            if b in SCALE: d.setdefault('scale', {})[pid] = SCALE[b]
+    # every muscle that has one of these movements works with them, as its main action or as a helper
+    for d in D.values():
+        for pid in d['muscles']:
+            mine = d['muscles'][pid] + d['helps'].get(pid, [])
+            for i, m in OWN.items():
+                if m.get('base_motion') in mine and i not in mine: d['helps'].setdefault(pid, []).append(i)
+        # the ones only an earlier Play used
+        used = {x for src in ('muscles', 'helps') for l in d[src].values() for x in l}
+        for k in [k for k in d['motions'] if k.startswith(MADE) and k not in used]: del d['motions'][k]
+    for L, d in D.items():
+        if sys.argv[1:] and L not in sys.argv[1:]: continue
+        json.dump(d, open(path(L), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(L, len(d['motions']), 'motions', [b for b, p in PLAYS.items() if p[0] == L])
+
+
+if __name__ == '__main__': main()

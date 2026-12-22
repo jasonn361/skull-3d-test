@@ -26,6 +26,7 @@ usage: python3 tools/motions/face.py [--out trial.json]   (trial: for JOINS=tria
 """
 import json, os, sys
 import numpy as np
+from put import put
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 u = lambda v: np.asarray(v, float) / np.linalg.norm(v)
@@ -174,3 +175,4 @@ if __name__ == '__main__':
         json.dump({'joins': J, 'motions': M, 'helps': H, 'muscles': P}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1)
         print('trial written')
         sys.exit()
+    put(J, M, P, helps=H)

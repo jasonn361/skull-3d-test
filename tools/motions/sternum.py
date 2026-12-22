@@ -14,7 +14,8 @@ the rigid move that best carries the cartilages' sternal ends (their points with
 where their ribs take them (least squares, Kabsch). What the Play already does to the sternum (it hangs on T3) is put
 right by one turn and one slide after everything else (joint "sternum", order 99 / 99.5), written into the layer's
 motions.json (sternum_follow__*). A rib muscle of one side plays the ribs of both sides (they meet at the sternum).
-Idempotent; run after the layer builders and tools/motions/primary.py:   python3 tools/motions/sternum.py
+Idempotent; run after the layer builders and tools/motions/primary.py, shoulder.py, known.py:
+    python3 tools/motions/sternum.py [layer ...] [--muscle ID,ID]     (minutes for each; --muscle: only theirs anew)
 """
 import json, os, re, sys
 import numpy as np, trimesh
@@ -50,8 +51,13 @@ def kabsch(P, Q):
     return R, cq - R @ cp
 
 
-def clean(d):
+def clean(d, only=None):
     """earlier runs' moves out (idempotent)"""
+    if only:
+        for mid in only & set(d.get('muscles', {})): d['muscles'][mid] = [x for x in d['muscles'][mid] if not x.startswith(FOLLOW[0])]
+        used = {x for l in d['muscles'].values() for x in l}
+        for k in [k for k in d['motions'] if k.startswith(FOLLOW[0]) and k not in used]: del d['motions'][k]
+        return
     for mid in d.get('muscles', {}):
         d['muscles'][mid] = [d['motions'][x].get('base_motion', x) if x.startswith('rib_turn__') and x in d['motions'] else x
                              for x in d['muscles'][mid] if not x.startswith(FOLLOW[:3])]
@@ -144,11 +150,13 @@ def main():
     JJ = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']
     girdle, ac = JJ['acromioclavicular_r']['moving'], np.array(JJ['acromioclavicular_r']['pivot'])
     scp = np.array(json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['motions']['sternoclavicular_elevation']['pivot'])
-    for L in (sys.argv[1:] or LAYERS):
+    args, only, seen = sys.argv[1:], None, {}
+    if '--muscle' in args: i = args.index('--muscle'); only = set(args[i + 1].split(',')); args = args[:i] + args[i + 2:]
+    for L in (args or LAYERS):
         p = os.path.join(ROOT, 'content', L, 'motions.json')
         if not os.path.exists(p): continue
         d = json.load(open(p))
-        clean(d)
+        clean(d, only)
         # the ribs of both sides meet at the sternum: a rib muscle of one side plays the ribs of both sides, and its
         # fellow of the other side, sharing the movement, squeezes with it
         for mid in list(d.get('muscles', {})):
@@ -159,7 +167,15 @@ def main():
             if mine and theirs: d['muscles'][mid] += [x for x in theirs if x not in d['muscles'][mid]]
         n = 0
         for mid, lst in d.get('muscles', {}).items():
+            if only and mid not in only: continue
             sc = (d.get('scale') or {}).get(mid, 1)
+            # (the same movement as an earlier muscle's: the same moves)
+            key, base = (json.dumps(sorted(lst)), sc), mid.replace('muscle.', '')
+            if key in seen:
+                d.setdefault('joints', {})['sternum'] = seen[key][1]
+                for k, m in seen[key][0].items(): d['motions'][f'sternum_follow__{base}_{k}'] = m; d['muscles'][mid] = d['muscles'][mid] + [f'sternum_follow__{base}_{k}']
+                n += 1
+                continue
             T = C.plan(d, mid, 1, sc)
             if not any(k in T for k in E): continue
             I = np.eye(4)
@@ -176,7 +192,6 @@ def main():
             ang = float(np.degrees(np.linalg.norm(rv)))
             if ang < 0.02 and np.linalg.norm(dv) < 0.0002: continue
             ax = rv / np.linalg.norm(rv) if np.linalg.norm(rv) > 1e-12 else np.array([1.0, 0, 0])
-            base = mid.replace('muscle.', '')
             d.setdefault('joints', {})['sternum'] = {'pivot': [round(float(x), 5) for x in c], 'axis': [1.0, 0.0, 0.0], 'along': [0.0, -1.0, 0.0],
                                                      'band': 0.02, 'order': 99}
             name = {'vi': 'xương ức đi theo các xương sườn', 'en': 'the sternum carried by the ribs'}
@@ -207,6 +222,7 @@ def main():
                 d['motions'][f'sternum_follow__{base}_glide'] = g
                 d['muscles'][mid].append(f'sternum_follow__{base}_glide')
                 print('  glides', mid, g['axis'], g['to'])
+            seen[key] = ({k.rsplit('_', 1)[1]: d['motions'][k] for k in d['muscles'][mid] if k.startswith(FOLLOW[0])}, d['joints']['sternum'])
             n += 1
         json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(L, 'sternum follows in', n)

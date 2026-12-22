@@ -7,7 +7,7 @@ step, for each moved bone and each other bone whose boxes meet, the moved bone's
 other bone are found and their depth measured. Bones already touching at rest (joint surfaces) may keep that overlap;
 a pair fails when its depth grows more than TOL past its depth at rest.
 
-usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID]    last line: "CLIP CHECK: PASS|FAIL"
+usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID,ID]    last line: "CLIP CHECK: PASS|FAIL"
 """
 import json, sys, os, logging, re
 logging.getLogger("trimesh").setLevel(logging.ERROR)
@@ -178,7 +178,7 @@ def main():
     args = sys.argv[1:]
     only = None
     if '--muscle' in args:
-        i = args.index('--muscle'); only = args[i + 1]; args = args[:i] + args[i + 2:]
+        i = args.index('--muscle'); only = set(args[i + 1].split(',')); args = args[:i] + args[i + 2:]
     layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
     bones = load_bones(twins=True)
     twins = {b for b, m in bones.items() if m.metadata.get('twin')}
@@ -198,7 +198,7 @@ def main():
         data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
         shard = os.environ.get('SHARD')  # i/n: every n-th muscle from the i-th (to run in parallel)
         for x, mid in enumerate(sorted(data.get('muscles', {}))):
-            if only and mid != only: continue
+            if only and mid not in only: continue
             if shard and x % int(shard.split('/')[1]) != int(shard.split('/')[0]): continue
             sc = (data.get('scale') or {}).get(mid, 1)
             key = (json.dumps(sorted(data['muscles'][mid])), sc)

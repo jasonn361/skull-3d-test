@@ -17,6 +17,7 @@ usage: python3 tools/motions/trunk.py [--out trial.json]
 """
 import json, os, sys
 import numpy as np
+from put import put
 
 MM = 0.001
 R5 = lambda v: [round(float(x), 5) for x in v]
@@ -95,3 +96,5 @@ if __name__ == '__main__':
     if '--out' in sys.argv:
         json.dump({'joins': J | J2, 'joints': {}, 'motions': M | M2, 'helps': {}, 'muscles': L | L2}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1, ensure_ascii=False)
         print('trial written')
+        sys.exit()
+    put(J | J2, M | M2, L | L2)

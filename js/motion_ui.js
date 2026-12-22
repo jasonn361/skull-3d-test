@@ -18,9 +18,6 @@ function element( tag, className, text ) {
   return node;
 }
 
-// the camera on Play: turned this far from the joint's axis towards the muscle; the right leg's outer side
-const TURN = THREE.MathUtils.degToRad( 45 ), LATERAL = new THREE.Vector3( -1, 0, 0 );
-
 export function mountMotion( viewer, card, url ) {
   let data = null, motion = null, raf = 0, row = null;
   const opts = { highlight: true, only: false }; // the two switches, kept while the page is open
@@ -66,26 +63,26 @@ export function mountMotion( viewer, card, url ) {
   // (js/feat_landmarks.js; the setting "Show on model" stays as it is)
   const tell = () => { viewer.motionShown = !! motion && opts.highlight; viewer.emit( 'motion', { on: viewer.motionShown } ); };
 
-  // What lies in front of a deep muscle goes see-through while its Play runs (js/play_view.js): the muscles that work with it
-  // in a see-through red, those that are stretched in yellow, all else as the see-through layers are.
-  let deep = null; // { ids, aux, keep, eye: where the eye stood at the last look, at }
+  // What lies in front of a covered muscle goes see-through while its Play runs (js/play_view.js): the muscles that work with
+  // it in a see-through red, those that are stretched in yellow, all else as the see-through layers are.
+  let under = null; // { ids, aux, keep, eye: where the eye stood at the last look, at }
   const seeThrough = ( parts ) => viewer.setSeeThrough( motion ? new Map( [ ...parts ].map( ( id ) => [ id, ! motion.highlight ? null : motion.shortening.has( id ) ? SHORT_COLOUR : motion.stretched.has( id ) ? LONG_COLOUR : null ] ) ) : null, parts.layers );
   // she turned the model: what lies in front now (at most twice a second, once she has turned it by 12 degrees)
   const lookAgain = ( now = performance.now() ) => {
-    if ( ! deep || ! motion || viewer.tween || now - deep.at < 500 ) return;
+    if ( ! under || ! motion || viewer.tween || now - under.at < 500 ) return;
     const eye = viewer._eyeDir();
-    if ( eye[ 0 ] * deep.eye[ 0 ] + eye[ 1 ] * deep.eye[ 1 ] + eye[ 2 ] * deep.eye[ 2 ] > 0.978 ) return;
-    deep.eye = eye; deep.at = now;
-    seeThrough( coversNow( viewer, deep.ids, deep.aux, deep.keep ) );
+    if ( eye[ 0 ] * under.eye[ 0 ] + eye[ 1 ] * under.eye[ 1 ] + eye[ 2 ] * under.eye[ 2 ] > 0.978 ) return;
+    under.eye = eye; under.at = now;
+    seeThrough( coversNow( viewer, under.ids, under.aux, under.keep ) );
   };
-  viewer.controls?.addEventListener?.( 'end', () => { if ( deep ) setTimeout( lookAgain, 520 ); } );
+  viewer.controls?.addEventListener?.( 'end', () => { if ( under ) setTimeout( lookAgain, 520 ); } );
 
   const stop = () => {
     if ( raf ) cancelAnimationFrame( raf );
     raf = 0;
     const was = motion;
     if ( motion ) motion.stop();
-    motion = deep = null;
+    motion = under = null;
     viewer.setSeeThrough?.( null );
     if ( was ) tell();
   };
@@ -103,7 +100,7 @@ export function mountMotion( viewer, card, url ) {
   const start = ( key, ids, glide = false ) => {
     if ( ! motion || motion.id !== key ) {
       stop();
-      motion = new MuscleMotion( viewer, data, ids );
+      motion = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
       motion.id = key;
       Object.assign( motion, opts );
       const m = motion, d = drapeOf( ids );
@@ -116,57 +113,29 @@ export function mountMotion( viewer, card, url ) {
     // (person, 2026-12-18 "a quick geometry explosion when playing for the first time": selecting a muscle spreads
     // the others, and the first Play put them all back in one frame; now they glide home, then the motion starts)
     if ( viewer.apart?.on ) viewer.setApart( false, glide ? undefined : 0 );
-    // (person, 2026-12-18) on Play the view turns to the side where the muscle is: looking along the joint's
-    // axis (the movement is seen flat on), turned 45 degrees towards the acting muscles, framing the joint and
-    // the part that moves
+    // (person, 2026-12-18) on Play the view turns to the side where the muscle is, when it cannot be seen from here
     if ( ! motion.framed ) {
       motion.framed = true;
-      const m0 = motion.motions[ 0 ], f = m0?.frame, j = m0 && data.joints[ m0.joint ];
-      const dir = new THREE.Vector3(), to = { points: null, extent: () => motion.extent() }, aux = new Set(), keep = new Set( motion.acting );
+      // what the picture has to hold: the muscle, and all the places the movement takes the bones to. A small movement that
+      // turns no joint (the face's, the throat's) is come nearer to
+      const first = motion.motions[ 0 ], aux = new Set(), keep = new Set( motion.acting ), to = { ...motion.extent(), closer: ! first };
       for ( const m of motion.motions ) {
-        const moving = m.moving || data.joints[ m.joint ]?.moving || [];
+        const moving = motion.moving( m );
         for ( const b of moving ) keep.add( b );
         for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...moving, ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
       }
-      if ( f && j ) {
-        const W = viewer.root.matrixWorld;
-        let radius = f.radius * 1.25; // (a little wider: the muscle belly and the joint both in view)
-        const target = new THREE.Vector3( ...f.target );
-        const a = new THREE.Vector3( ...( m0.axis || j.axis ) ).normalize(), pivot = new THREE.Vector3( ...j.pivot );
-        const centre = new THREE.Vector3(); let n = 0;
-        for ( const id of ids ) { const c = viewer.parts.get( id )?.def.center; if ( c ) { centre.add( new THREE.Vector3( ...c ) ); n ++; } }
-        // (2026-12-22) a Play put together from several turns (tools/motions/shoulder.py) says itself where it is seen best
-        // from, and its picture holds the whole movement (the arm overhead)
-        if ( f.from ) { dir.fromArray( f.from ).normalize(); to.points = motion.extent().points; }
-        else if ( n ) {
-          const mid = centre.divideScalar( n ).clone(), off = centre.sub( pivot ), along = off.dot( a );
-          // the side of the axis the muscle lies on; near the middle: the outer side (the usual side view)
-          const side = Math.abs( along ) > 0.005 ? Math.sign( along ) : Math.sign( a.dot( LATERAL ) ) || 1;
-          // turned towards the front or back side the muscle lies on (the up-down part of the offset only runs
-          // along the limb, so it is left out); the joint and the muscle's middle both in the frame
-          const perp = off.clone().addScaledVector( a, - along ); perp.y = 0; perp.addScaledVector( a, - perp.dot( a ) );
-          target.lerp( mid.add( pivot ).multiplyScalar( 0.5 ), 0.7 );
-          radius = Math.max( radius, off.length() * 3.2 );
-          dir.copy( a ).multiplyScalar( side * Math.cos( TURN ) );
-          if ( perp.lengthSq() > 1e-8 ) dir.addScaledVector( perp.normalize(), Math.sin( TURN ) );
-        }
-        to.radius = radius * W.getMaxScaleOnAxis(); to.target = target.applyMatrix4( W );
-      } else {
-        // a muscle that moves no joint (the face's, the throat's): seen from the side that shows it best, or that its data
-        // names (the belly wall: from behind one would look at its inside)
-        const from = motion.contracts.find( ( c ) => c.frame?.from )?.frame.from;
-        if ( from ) dir.fromArray( from ).normalize(); else dir.copy( ownSide( viewer, [ ...motion.acting ], aux ) );
-        to.closer = true;
-      }
-      if ( dir.lengthSq() > 1e-8 ) {
-        to.dir = dir;
-        // (only when the muscle is hidden from where one looks: js/play_view.js)
-        const seen = playView( viewer, ids, to, aux, keep );
-        // (moved: the view stays on the joint, not glided back onto the muscle)
-        if ( seen.did !== 'kept' ) viewer._pivotHold = viewer.selected;
-        deep = seen.deep ? { ids, aux, keep, eye: viewer._eyeDir(), at: performance.now() } : null;
-        seeThrough( seen.through );
-      }
+      // the side it is seen from, should it have to be turned to: the one its data names (a Play put together from several
+      // turns, tools/motions/shoulder.py, known.py; the belly wall: from behind one would look at its inside), else where most
+      // of the muscle shows
+      const from = [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
+      const axis = first && new THREE.Vector3( ...( first.axis || data.joints[ first.joint ].axis ) ).normalize();
+      to.dir = from ? new THREE.Vector3( ...from ).normalize() : ownSide( viewer, [ ...motion.acting ], aux, axis, keep );
+      // (it turns only when the muscle is hidden from where one looks: js/play_view.js)
+      const seen = viewer.motionView = playView( viewer, [ ...motion.acting ], to, aux, keep ); // (motionView: for the tests)
+      // (moved: the view stays on the joint, not glided back onto the muscle)
+      if ( seen.did !== 'kept' ) viewer._pivotHold = viewer.selected;
+      under = seen.covered ? { ids: [ ...motion.acting ], aux, keep, eye: viewer._eyeDir(), at: performance.now() } : null;
+      seeThrough( seen.through );
     }
     return motion;
   };
@@ -175,14 +144,15 @@ export function mountMotion( viewer, card, url ) {
   card.motionRow = ( part, box ) => {
     if ( data?.muscles?.[ part.id ]?.length ) row_( part.id, [ part.id ], box );
   };
-  // a group's card (the hamstrings, the quadriceps...): its members together, in the action most of them have
+  // a group's card (the hamstrings, the quadriceps...): the movement most of its muscles share (tools/motions/groups.py);
+  // no movement in common, no Play
   card.motionGroupRow = ( groupId, box ) => {
-    const ids = ( data?.groups?.[ groupId ] || [] ).filter( ( id ) => viewer.parts.has( id ) );
+    const ids = ( data?.plays?.[ groupId ]?.acting || [] ).filter( ( id ) => viewer.parts.has( id ) );
     if ( ids.length ) row_( groupId, ids, box );
   };
 
   const row_ = ( key, ids, box ) => {
-    const probe = new MuscleMotion( viewer, data, ids );
+    const probe = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
     if ( ! probe.ok ) return;
     drapeOf( ids );
     const acts = [ ...probe.motions, ...probe.contracts ].map( ( m ) => m.id );
@@ -190,7 +160,7 @@ export function mountMotion( viewer, card, url ) {
     row = element( 'div', 'motion-row' );
     row.id = 'motion-row';
     // (a muscle's own label, when its file gives one: "nghiêng thân sang phải", not every segment's joint)
-    const own = data.labels?.[ key ]?.[ lang ] || ( ids.length === 1 && data.labels?.[ ids[ 0 ] ]?.[ lang ] );
+    const own = data.labels?.[ key ]?.[ lang ] || data.labels?.[ data.plays?.[ key ]?.like || key ]?.[ lang ];
     const names = own ? [ own ] : [ ...new Set( acts.map( ( a ) => data.motions[ a ]?.name?.[ lang ] ).filter( Boolean ) ) ];
     const label = element( 'span', 'motion-name', t( 'motion_label' ) + ': ' + names.join( ', ' ) );
     const play = element( 'button', 'motion-play', t( 'motion_play' ) );
@@ -253,7 +223,7 @@ export function mountMotion( viewer, card, url ) {
       input.addEventListener( 'change', () => {
         opts[ key ] = input.checked;
         if ( key === 'only' && input.checked && ! motion ) start( key, ids ).set( + range.value );
-        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( deep ) seeThrough( coversNow( viewer, deep.ids, deep.aux, deep.keep ) ); }
+        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( under ) seeThrough( coversNow( viewer, under.ids, under.aux, under.keep ) ); }
         tell();
       } );
       box.append( input, element( 'span', null, t( word ) ) );
