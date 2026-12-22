@@ -362,6 +362,21 @@ MARKS = {
     'plantar_aponeurosis': ['calcaneus.medial_process', *(band(f'band_{n}', *SOLE, f'ngón chân {r}', f'{NTH[n]} toe', True) for n, r in ((1, 'I'), (2, 'II'), (3, 'III'), (4, 'IV'), (5, 'V')))],
 }
 
+# What each end of a sheet goes with in the Plays (motions.json "sheets", js/muscle_motion.js): which sheet of the part
+# and which of its ends (laid.json), the bone, the muscles it is fixed to there, how far its hold goes against the others'.
+# The wrist's strap stays on the radius up to the head of the ulna; the biceps sheet hangs between the biceps tendon and
+# the forearm, whose fascia goes with the ulna. The flexor retinaculum of the hand and the two sheets of palm and sole lie on their bones
+# all along: they go with the nearest of them, as every other soft part does.
+HELD = {
+    'bicipital_aponeurosis': [(0, 'start', None, ['biceps_brachii'], 1), (0, 'end', 'ulna', [], 1)],
+    'extensor_retinaculum_hand': [(0, 'start', 'radius', [], 3), (0, 'end', 'triquetrum', [], 1)],
+    'superior_extensor_retinaculum': [(0, 'start', 'fibula', [], 1), (0, 'end', 'tibia', [], 1)],
+    'inferior_extensor_retinaculum': [(0, 'start', 'calcaneus', [], 1), (0, 'end', 'tibia', [], 1), (1, 'end', 'navicular', [], 1)],
+    'superior_fibular_retinaculum': [(0, 'start', 'fibula', [], 1), (0, 'end', 'calcaneus', [], 1)],
+    'inferior_fibular_retinaculum': [(0, 'end', 'calcaneus', [], 1)],
+    'flexor_retinaculum_foot': [(0, 'start', 'tibia', [], 1), (0, 'end', 'calcaneus', [], 1)],
+}
+
 # id: (title, publisher, address[, language]); all read 2026-12-22
 WIKI = 'https://en.wikipedia.org/wiki/'
 KH = 'https://www.kenhub.com/en/library/anatomy/'

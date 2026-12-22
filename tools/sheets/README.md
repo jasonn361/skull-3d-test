@@ -22,7 +22,7 @@ parts of the muscle layer (with `_r` in the models; the left side is mirrored by
 | `arm.py`, `leg.py` | the course of every sheet, and what lies under it |
 | `wrap.py`, `finish.py` | laying a sheet (rows pulled tight over what is under them) and giving it thickness, per level |
 | `build.py` | puts the sheets into the models and moves what runs on them clear; writes `laid.json` (their ends and middles) |
-| `content.py` | writes the packs, the shared files and the Latin names |
+| `content.py` | writes the packs, the shared files, the Latin names and what holds each sheet in the Plays (`HELD`) |
 | `landmarks.py` | paints the landmarks and writes their cards |
 | `palm_piece.npz` | the lower end of the palmaris longus, cut off by `build.py`: the middle of the palmar aponeurosis |
 
@@ -62,7 +62,10 @@ Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and ve
 - Told on the card but not drawn: the fibres that part the two fibular tendons at the trochlea, the septa between the
   compartments of the wrist and of the tarsal tunnel, the skin ligaments of palm and sole.
 - They have no Play of their own ("static" in motions.json, like the iliotibial tract) and go along in the Plays of what
-  they lie on.
+  they lie on. A strap across a joint is held by its ends (`HELD` in `sheet_parts.py`, `sheets` in motions.json,
+  `_sheets` in `js/muscle_motion.js`): each end goes with its bone (the start of the biceps sheet with the biceps
+  tendon), the rest spans between, and where a tendon or a bone rises under it, it is lifted as far as that rises. The
+  flexor retinaculum of the hand and the sheets of palm and sole follow the nearest bones, like every other soft part.
 - A landmark is a place the book names: what the sheet is fixed to, the six compartments of the wrist, the limbs of the Y
   at the ankle, the bands to the fingers and toes. `tools/soft_landmarks/build.py` leaves them alone (`attach_extra.json`).
 - A row "passes beneath" (`passes_under`) stands on the card of what runs there and on the strap's, there in the order of
