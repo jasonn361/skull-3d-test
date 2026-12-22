@@ -1924,7 +1924,7 @@ export class Viewer {
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
   // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
   // bones, so the gaps did not show)
-  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
+  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
   setSpreadScale( k ) {
     k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
     if ( k === this.spreadScale ) return;
@@ -2154,6 +2154,7 @@ export class Viewer {
     a.solidMs = t1 - t0;
     a.computeMs = performance.now() - t1;
     a.plan = plan;
+    a.near = !! plan.near; // (only what hides the selected part went, as far as it has to, see SpreadWorld._aside: drawn where it is)
     a.paths = plan.kind;
     a.rails = plan.rails.map( ( r ) => ( { dir: new THREE.Vector3().fromArray( r.dir ), len: r.len } ) );
     a.rest = new THREE.Vector3();
