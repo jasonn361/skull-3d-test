@@ -262,7 +262,7 @@ export const LAYOUT_CHECKS = [
       const calm = () => p.evaluate( async () => { const v = window.skullApp.viewer; let q = 0; const t0 = performance.now(); while ( q < 4 && performance.now() - t0 < 12000 ) { await new Promise( ( r ) => setTimeout( r, 90 ) ); q = v.tween || v.apartPending ? 0 : q + 1; } } );
       const state = () => p.evaluate( () => { const $ = ( id ) => document.getElementById( id ), vis = ( e ) => !! e && e.getClientRects().length > 0 && getComputedStyle( e ).visibility !== 'hidden', b = ( e ) => { const r = e.getBoundingClientRect(); return [ r.left, r.top, r.right, r.bottom ].map( Math.round ); }, f = $( 'review-stage' );
         return { round: document.body.classList.contains( 'rv-focus' ), page: $( 'review-panel' ).dataset.page || '', open: !! window.skullApp.review?.open, away: [ 'rail', 'topbar', 'parts-drawer', 'home', 'card' ].filter( ( id ) => vis( $( id ) ) ).join(), home: vis( $( 'home' ) ), card: vis( $( 'card' ) ), count: document.querySelector( '.rv-count' )?.textContent || '', apart: window.skullApp.viewer.apart.on,
-          frame: vis( f ) ? b( f ) : null, views: b( $( 'views' ) ), exit: $( 'review-exit' )?.textContent || '' }; } );
+          frame: vis( f ) ? b( f ) : null, views: b( $( 'views' ) ), exit: $( 'review-exit' )?.textContent || '', title: document.querySelector( '#review-panel .rv-title' )?.textContent || '', part: $( 'card-name' )?.textContent.trim() || '' }; } );
       await p.waitForFunction( () => window.skullApp?.review?.runner && document.getElementById( 'home-start' )?.offsetParent, null, { timeout: 60000 } );
       await tap( p, '#home-start', 1200 ); await calm(); let s = await state();
       t.ok( s.round && s.page === 'ask' && ! s.away, 'a question takes the whole screen: rail, list, Home and card are away', j( s ) );
@@ -286,9 +286,13 @@ export const LAYOUT_CHECKS = [
       await tap( p, '#rail-model' ); await p.evaluate( () => { const v = window.skullApp.viewer; window.skullApp.pickFromList( v.parts.has( 'mandible' ) ? 'mandible' : [ ...v.parts.keys() ][ 0 ] ); } ); await p.waitForTimeout( 1500 ); await calm();
       await p.locator( '#card-review-part' ).scrollIntoViewIfNeeded(); await tap( p, '#card-review-part', 1200 ); s = await state();
       t.ok( s.round && s.page === 'ask', '"Review this part" on a card opens its questions', j( s ) );
+      const own = ( x ) => x.part && x.title && ! x.title.toLowerCase().includes( x.part.toLowerCase() );
+      t.ok( own( s ), 'the part\'s own name, asked for in the round, is not written over its questions', j( [ s.part, s.title ] ) );
       await tap( p, '#review-exit', 900 ); s = await state(); t.ok( ! s.round && s.card, 'leaving goes back to that card', j( s ) );
       // a test asks once before it is given up
-      await p.evaluate( () => window.skullApp.review.openPanel() ); await p.evaluate( () => window.skullApp.review.beginExam( 10 ) ); await p.waitForTimeout( 1200 );
+      await p.evaluate( () => window.skullApp.review.openPanel() ); await p.evaluate( () => { const a = window.skullApp; a.review.beginExam( 5, a.review.cardFocus() ); } ); await p.waitForTimeout( 900 ); s = await state();
+      t.ok( s.round && own( s ), 'nor over a test of that part', j( [ s.part, s.title ] ) );
+      await p.evaluate( () => window.skullApp.review.beginExam( 10 ) ); await p.waitForTimeout( 1200 );
       const exit = ( await state() ).exit; // (one question answered: which kind it is depends on the day)
       for ( let i = 0; i < 4 && ! await L.visible( p, '#review-panel .rv-next' ); i ++ ) { await L.answerStep( p, null ).catch( () => {} ); await p.waitForTimeout( 500 ); }
       await tap( p, '#review-exit', 300 ); s = await state(); t.ok( s.round && s.exit !== exit, 'leaving a running test asks once (' + s.exit.trim() + ')', j( s ) );

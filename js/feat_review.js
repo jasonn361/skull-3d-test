@@ -937,6 +937,14 @@ class ReviewFeature {
     if ( ! m ) return '';
     return m[ 1 ] === 'region' ? this.regionLabel( m[ 2 ] ) : cap( nameOf( this.engine.names( m[ 2 ] ) ) );
   }
+  // The name over a round's questions: a test's label, the region or group studied, else the daily review. A part whose
+  // own name is asked for in the round ("Which muscle is highlighted?") is not named there: what the round is stands in
+  // its place ("Study this part"), and the name comes back at the round's end.
+  askTitle( exam, focus ) {
+    const label = exam ? exam.label : focus ? this.focusLabel( focus ) : t( 'dash_daily' );
+    const asked = focus && this.engine.partItems( focus ).some( ( id ) => cap( nameOf( this.engine.names( id ) ) ) === label );
+    return asked ? t( exam ? 'part_test' : 'part_study' ) : label;
+  }
   // Custom: every group of the region with its bones, each one a box to tick (a group ticked holds its bones)
   customPicker() {
     const picked = new Set( this.customList() );
@@ -1359,7 +1367,7 @@ class ReviewFeature {
     this.unmark( true );
     document.body.classList.add( 'rv-asking' );
     this.setCentre( null );
-    this.setRound( { title: exam ? exam.label : seq.src === 'study' ? this.focusLabel( seq.focus ) : t( 'dash_daily' ), exam,
+    this.setRound( { title: this.askTitle( exam, exam ? exam.focus : seq.src === 'study' ? seq.focus : null ), exam,
       at: view.index + 1, of: view.total, count: fill( t( 'dash_q_of' ), { i: view.index + 1, n: view.total } ) }, view.kind === 'choose_all' ? 'ask-many' : 'ask' );
     swap( this.body, node );
     if ( exam ) { this.tickExam(); this.showOverNotice(); }
