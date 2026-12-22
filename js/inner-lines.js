@@ -31,7 +31,8 @@ const MIN_RUN = { low: 0.006, medium: 0.005, full: 0.0045 };
 const MIN_RUN_MUSCLE = 0.025;
 // organs have the outline alone: a lung, a sac or a heart chamber has no sharp fold of its own, and the rings of the
 // airway show in the shading (their many small folds came out as broken dashes)
-const NO_LINES = new Set( [ 'organ' ] );
+const SMOOTH = new Set( [ 'organ' ] );
+const NO_LINES = { n: 0, a: new Float32Array( 0 ), b: new Float32Array( 0 ), n1: new Float32Array( 0 ), n2: new Float32Array( 0 ) };
 const LINE_VERT = /* glsl */`
 attribute vec3 aA;
 attribute vec3 aB;
@@ -328,7 +329,7 @@ export class InnerLines {
         if ( g.index ) r.setIndex( g.index );
         g = r;
       }
-      if ( g && g.getAttribute( 'position' ) && ! NO_LINES.has( v.parts.get( this.ids[ job.i ] ).def.material ) ) {
+      if ( g && g.getAttribute( 'position' ) ) {
         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
         // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
         // draws its grooves too, as before; the baked ones are for the light levels)
@@ -337,7 +338,7 @@ export class InnerLines {
         const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && material !== 'muscle' && this.baked.get( this.ids[ job.i ] );
         if ( baked && rest ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
         if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
-        job.found.push( [ job.i, baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+        job.found.push( [ job.i, SMOOTH.has( material ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
       }
       job.i ++;
     }
