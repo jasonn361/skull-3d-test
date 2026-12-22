@@ -276,16 +276,16 @@ def lines_of_load(bone, edge, value, spacing, rng, h=4e-4):
     return _follow(bone, corner, u, h, *_starts(edge, bears, bone, np.concatenate([rim, at, long_ - rim[::-1]])))
 
 
-def lines_through(bone, levels, h=4e-4, step=5e-4, near=0.004):
+def lines_through(bone, levels, h=4e-4, step=5e-4, near=0.004, above=0.5):
     """The curves along which the struts of a small bone run from its upper end to its lower one, side by side along its walls:
-    one for every level (0: the left wall, 1: the right one)."""
+    one for every level (0: the left wall, 1: the right one). The upper end is what faces up above that share of the height."""
     p = shapely.get_coordinates(shapely.segmentize(shapely.geometry.polygon.orient(bone, -1).exterior, step))[:-1]
     p = np.roll(p, -int(np.argmin(p[:, 1])), axis=0)             # clockwise from the lowest point: left wall, upper end, right wall
     k = int(near / step)
     d = np.roll(p, -k, axis=0) - np.roll(p, k, axis=0)
     faces = d[:, 0] / np.linalg.norm(d, axis=1)
     middle, at = (p[:, 1].min() + p[:, 1].max()) / 2, np.arange(len(p))
-    up, down = np.flatnonzero((faces > 0.7) & (p[:, 1] > middle)), (faces < -0.7) & (p[:, 1] < middle)
+    up, down = np.flatnonzero((faces > 0.7) & (p[:, 1] > p[:, 1].min() + above * np.ptp(p[:, 1]))), (faces < -0.7) & (p[:, 1] < middle)
     left, right = np.flatnonzero(down & (at < up[0])), np.flatnonzero(down & (at > up[-1]))
     value = np.where(at < up[0], 0.0, 1.0)
     value[up[0]:up[-1] + 1] = np.nan

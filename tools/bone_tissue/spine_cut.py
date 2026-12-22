@@ -254,28 +254,39 @@ class Disc:
 
 # ------------------------------------------------------------------ the layers of the median cut
 WALLS = {'c3': (0.00038, 0.0003, 0.0004), 't6': (0.0004, 0.0003, 0.0004), 'l1': (0.0005, 0.00035, 0.0005), 'l5': (0.0006, 0.0004, 0.0006)}   # compact bone of the body: in front, behind, above and below
+DENS_WALL = (0.20, 0.42, 0.50, 0.79), (0.0008, 0.0011, 0.0018, 0.0026) # the axis: its body, the base and the tip of the dens (height as a share of the whole)
 ARCH_WALL = 0.0010                                                    # compact bone of the arch and the spinous process
 
 
 def lined_in(g, thick):
-    """The room inside a bone's wall: thick(normals) gives the wall's thickness for the outward directions at its outline."""
+    """The room inside a bone's wall: thick(normals, points) gives the wall's thickness for the outward directions at its outline."""
     line = LineString(shapely.get_coordinates(g.exterior)).segmentize(0.0003)
     q = shapely.get_coordinates(line)[:-1]
     d = np.roll(q, -2, axis=0) - np.roll(q, 2, axis=0)
     out = np.column_stack([d[:, 1], -d[:, 0]]) / (np.linalg.norm(d, axis=1)[:, None] + 1e-15)
     if not shapely.is_ccw(g.exterior):
         out = -out
-    t = thick(out)
+    t = thick(out, q)
     for _ in range(6):                                                # (no steps in the wall)
         t = (np.roll(t, 1) + 2 * t + np.roll(t, -1)) / 4
-    room = make_valid(Polygon(q - out * t[:, None])).intersection(g.buffer(-0.6 * t.min()))
-    return unary_union([smooth_outline(q, 0.0003) for q in polys_of(room)])
+    spots = shapely.buffer(shapely.points(q), t, quad_segs=6)
+    wall = shapely.union_all(shapely.convex_hull(shapely.union(spots, np.roll(spots, -1))))
+    return unary_union([smooth_outline(q, 0.0003) for q in polys_of(g.difference(wall))])
 
 
 def body_room(g, k):
     front, back, ends = by_level(WALLS, k)
     _, e, n = corners(g)
-    return lined_in(g, lambda o: front * np.maximum(0, -(o @ e)) ** 2 + back * np.maximum(0, o @ e) ** 2 + ends * (o @ n) ** 2)
+
+    def thick(o, q):
+        side = np.maximum(0, -(o @ e)) ** 2 * front + np.maximum(0, o @ e) ** 2 * back
+        end = np.full(len(q), ends)
+        if k == 'c2':
+            h = (q @ n - (q @ n).min()) / np.ptp(q @ n)
+            side = np.interp(h, *DENS_WALL) * (o @ e) ** 2
+            end = np.where(o @ n > 0, np.interp(h, *DENS_WALL), 0.0006)
+        return side + end * (o @ n) ** 2
+    return lined_in(g, thick)
 
 
 VEIN = {'c3': 0.16, 't6': 0.18, 't10': 0.22, 'l1': 0.30, 'l5': 0.34}  # height of the vein's opening in the back wall, as a share of the body's
@@ -289,7 +300,7 @@ def vein(g, k, rng):
     deep = (np.linalg.norm(c[1] - c[0]) + np.linalg.norm(c[3] - c[2])) / 2
     tall = (np.linalg.norm(c[1] - c[3]) + np.linalg.norm(c[0] - c[2])) / 2
     h = by_level(VEIN, k) * tall
-    mid = (c[1] + c[3]) / 2 + n * 0.07 * tall                         # in the back wall
+    mid = (c[1] + c[3]) / 2 + n * (0.07 if k != 'c2' else 0.24) * tall  # in the back wall (of the axis: at 0.37 of its whole height)
     wall = largest(g).boundary
     mid = shapely.get_coordinates(wall.intersection(LineString([mid - e * deep * 0.3, mid + e * deep * 0.2])))
     mid = mid[np.argmax(mid @ e)]
@@ -401,11 +412,14 @@ class MedianCut:
         line = line * (1 - q) + np.maximum(line, lf[0] + np.maximum(0, lf[1] - w)) * q
         front = LineString(np.column_stack([line, w]))
         band = smooth_outline(front.buffer(-thick, single_sided=True, join_style='round'), 0.0003)
-        band = largest(band.difference(self.bones).intersection(box(-9, w[0], 9, top_v)))
+        band = largest(band.buffer(0.001).buffer(-0.001).difference(self.bones).intersection(box(-9, w[0], 9, top_v)))
         out['lig.ligamenta_flava'] = band
         hull = shapely.convex_hull(shapely.union_all([up, low]))
         behind = Polygon(np.vstack([np.column_stack([line + 0.5 * thick, w]), [[9, w[-1]], [9, w[0] - 9], [line[0] + 0.5 * thick, w[0] - 9]]]))
         gap = hull.difference(self.bones).difference(band).intersection(behind)
+        solid = unary_union([self.bones, band, gap])                  # (no crumbs of nothing between the two ligaments and the bone)
+        crumbs = solid.buffer(0.001).buffer(-0.001).difference(solid).intersection(behind.buffer(0.5 * thick))
+        gap = unary_union([gap] + [g.buffer(0.00001) for g in polys_of(crumbs) if g.distance(gap) < 1e-6 and g.distance(band) < 1e-6]).difference(self.bones).difference(band)
         tips = []
         for n in ('lig.supraspinous', 'lig.nuchal'):
             m = median(LIGS, n)
@@ -599,7 +613,7 @@ def body_struts(g, k, rng, sp, st):
     ones across that tie them together."""
     n = max(5, int(round((g.bounds[2] - g.bounds[0]) / sp)))
     levels = np.sort(np.clip((np.arange(n) + 0.5 + rng.uniform(-0.24, 0.24, n)) / n, 0.01, 0.99))
-    curves = lines_through(g, levels, h=3e-4, step=4e-4, near=0.003)
+    curves = lines_through(g, levels, h=3e-4, step=4e-4, near=0.003, above=0.5 if k != 'c2' else 0.9)    # (in the axis up into the tip of the dens)
     sway = []
     for c in curves:                                                  # (uneven, as in the bone, not ruled)
         s = np.linspace(0, 1, len(c))
@@ -670,8 +684,9 @@ def ligament_solids(M, lv):
     anterior longitudinal ligament lies on the bodies and the disc, the two yellow ligaments reach back to the laminae."""
     out = {}
     for name, more in (('lig.anterior_longitudinal', 0.0), ('lig.posterior_longitudinal', PLL - SHEET), ('lig.ligamenta_flava', by_level(FLAVUM, M.a) - SHEET)):
-        if name == 'lig.ligamenta_flava':
+        if name == 'lig.ligamenta_flava':                             # (the one on the body's right, and the other as its mirror image)
             P, I = flava(M.level, 2 * lv['h'])
+            P, I = used(P, I[P[I][:, :, 0].mean(1) < 0])
         else:
             P, I = surface(LIGS, name, 2 * lv['h'])
             (top, up), (low, down) = M.ends[name]
@@ -684,7 +699,9 @@ def ligament_solids(M, lv):
         else:
             side = N[:, 2] * (1 if name == 'lig.posterior_longitudinal' else -1)          # the one grows forward, the other back,
             grow = more * np.clip(side / 0.5, 0, 1)
-            if name == 'lig.ligamenta_flava':                         # but not into the lamina on whose front it lies
+            if name == 'lig.ligamenta_flava':                         # but not into the lamina on whose front it lies, and thin at its lower end
+                foot = np.array([P[np.abs(P[:, 0] - x) < 0.0015][:, 1].min() for x in P[:, 0]])
+                grow = grow * np.clip((P[:, 1] - foot) / 0.004, 0, 1)
                 T = np.vstack([X[J] for X, J in (surface(BONES, bone_id(k), lv['h']) for k in (M.a, M.b))])
                 T = T[((T.max(1) > P.min(0) - more) & (T.min(1) < P.max(0) + more)).all(1)]
                 for D in (N, np.tile([0, 0, -1.0], (len(N), 1))):
@@ -692,6 +709,8 @@ def ligament_solids(M, lv):
             P = P + N * grow[:, None]
         if name == 'lig.posterior_longitudinal':
             P = P - np.outer(np.interp(P[:, 1], *M.moved), [0, 0, 1.0])
+        if name == 'lig.ligamenta_flava':
+            P, I = np.vstack([P, P * [-1.0, 1, 1]]), np.vstack([I, I[:, ::-1] + len(P)])
         out[name] = P, I
     return out
 
@@ -728,14 +747,17 @@ def shell(P, I):
     return used(P, F[own == best])
 
 
-def disc_skin(plan, frame):
-    """The surface of the model's disc behind a cut frame's plane: its wall and its two ends, with an edge between them."""
+def disc_skin(plan, frame, ends=0.0):
+    """The surface of the model's disc behind a cut frame's plane: its wall and its two ends, with an edge between them. The
+    ends may begin a little (ends) behind the plane: they reach into the bone in places and would show through its marrow."""
     P, I = plan.disc
     n = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]])
-    ends = np.abs(n @ plan.frame.R[2]) > 0.72 * np.linalg.norm(n, axis=1)
+    flat = np.abs(n @ plan.frame.R[2]) > 0.72 * np.linalg.norm(n, axis=1)
     Q, out = frame(P), Mesh()
-    for T in (I[~ends], I[ends]):
-        out.add(Mesh(*clip_back(Q, vertex_normals(Q, T), T)[:3]))
+    for T, z in ((I[~flat], 0.0), (I[flat], -ends)):
+        pos, nrm, tri = clip_back(Q, vertex_normals(Q, T), T)[:3]
+        pos[:, 2] = np.minimum(pos[:, 2], z)
+        out.add(Mesh(pos, nrm, tri))
     return out
 
 
@@ -828,7 +850,7 @@ def small_face(g, k, lv, rng, deep):
     q = by_size(k)
     sp, st = lv['sp'] * q, lv['st'] * q
     wall = arch_wall(k, g)
-    rooms = [q for q in polys_of(lined_in(g, lambda o: np.full(len(o), wall)).intersection(deep)) if q.area > 4 * sp * sp]
+    rooms = [q for q in polys_of(lined_in(g, lambda o, _: np.full(len(o), wall)).intersection(deep)) if q.area > 4 * sp * sp]
     if not rooms:                                                     # (too slender for spongy bone)
         return Polygon(), Polygon()
     return unary_union(rooms), unary_union([_area(trabecular_holes(q, sp * 1.15, st, 1.0, rng)) for q in rooms])
@@ -951,7 +973,7 @@ def median_half(lv, rng, a, b):
     lens = swept(ring, plan.half, 8)
     add('bc_nucleus_pulposus', lens)
     add('bc_anulus_fibrosus', Mesh(lens.pos, -lens.nrm, lens.tri[:, [0, 2, 1]]))          # the hollow of the anulus in which it lies
-    add('bc_anulus_fibrosus', disc_skin(plan, frame))
+    add('bc_anulus_fibrosus', disc_skin(plan, frame, 1.2 * deep))
     for i in range(plan.n):
         m = prism(drawn['ring%d' % i], -deep, 0.0)
         m.pale[:] = (plan.n - i) % 2 == 0                             # (the outermost ring is not pale)
@@ -1201,7 +1223,8 @@ def layout(a, b):
     if (a, b) in _LAYOUTS:
         return _LAYOUTS[a, b]
     M, plan = pair(a, b)
-    P = np.vstack([surface(BONES, bone_id(k), 0.002)[0] for k in (a, b)])
+    P = [surface(BONES, bone_id(k), 0.002)[0] for k in (a, b)] + [q for q, _ in ligament_solids(M, dict(h=0.004)).values()]
+    P = np.vstack(P + [at_body(shapely.get_coordinates(shapely.segmentize(M.lig[k], 0.001))) for k in SIDE if k in M.lig])
     boxes = []
     for f in (Frame(MEDIAN), plan.frame):
         q = f(P)
