@@ -1,23 +1,28 @@
-"""The sacral foramina, painted at all four pairs (2026-12-22). Both landmarks were painted round the third pair only, the
-place of the source's own name spot, while their cards say "four pairs" (so do Gray and the VTT lecture, book page 50).
+"""Holes in the spine's bones, painted as holes (2026-12-22): the sacral foramina at all four pairs, the transverse foramina of
+C1 to C7 all round. The sacral ones were painted round the third pair only, the place of the source's own name spot, while
+their cards say "four pairs" (so do Gray and the VTT lecture, book page 50); the transverse ones on one wall only, and the
+view looked at that wall from the side, where no hole could be seen.
 
-  sacrum.anterior_sacral_foramina      the four pairs of holes on the pelvic surface
-  sacrum.posterior_sacral_foramina     the four pairs on the dorsal surface
+  sacrum.anterior_sacral_foramina, sacrum.posterior_sacral_foramina     the four pairs on each surface
+  atlas, axis, vertebra_c3 ... vertebra_c7 .transverse_foramen          the hole in each transverse process
 
-How: the bone is filled into a grid and closed with a ball that rolls over its holes but into none of them. How deep a
-place lies below that smooth outline tells a hole's rim (RIM) from its walls inside. Painted is the margin of each hole and
-its wall as far in as the hole is one of its own: a little deeper, and it opens into the sacral canal. Where the bone is
-thin, the front hole and the back hole of a pair share the wall (SHARE). HOLES says where the holes of the model lie; the
-rest is measured, so both sides and every level follow the same rule.
+Painted is the wall of each hole with a narrow margin round its rim. Where a hole is, is measured on the most detailed model:
+
+  sacrum     the bone is filled into a grid and closed with a ball that rolls over its holes but into none of them. How deep
+             a place lies below that smooth outline tells a hole's rim (RIM) from its walls inside, which are painted as far
+             in as the hole is one of its own: a little deeper, and it opens into the sacral canal. Where the bone is thin,
+             the front hole and the back hole of a pair share the wall (SHARE). HOLES says where the holes of the model lie.
+  neck       seen along the hole (NECK), light falls through it: that tube, as high as bone stands right beside it. The hole
+             of the axis turns outward on its way up, so no light falls through: it is found with the ball, as in the sacrum.
 
 A painted area is stored as one number at each corner of the bone's triangles, and its border runs where they pass nought
 (js/regions.js), so it is one straight line across each triangle. The numbers written are the ones that bring that line
 nearest to the rim (least squares over points on the triangles). "missed" in the report is the area on the wrong side.
 
-The landmarks keep their colour, their order and their cards. Their names can stand beside every hole, and the view turns
-to the face of the sacrum on which the holes lie. Every region with a sacrum gets the same marks. Idempotent.
+The landmarks keep their colour, their order and their cards. Their names can stand beside every hole, and the view turns so
+that one looks into the holes. Every region with these bones gets the same marks. Idempotent.
 
-    python3 tools/audit_gaps/sacral_foramina.py        (needs numpy, scipy, trimesh, rtree)"""
+    python3 tools/audit_gaps/foramina.py [bone ids]        (needs numpy, scipy, trimesh, rtree)"""
 import os
 import sys
 
@@ -32,9 +37,9 @@ sys.path.insert(0, os.path.join(HERE, '..', 'soft_landmarks'))
 import build as B  # noqa: E402  (read and write helpers of the landmark files)
 from build import region_from_field  # noqa: E402
 
-BONE, HOME = 'sacrum', 'vertebral_column'
+HOME = 'vertebral_column'
 CELL = 0.0005       # m: the grid
-BALL = 0.009        # m: the ball: wider than any of the holes, smaller than the hollow of the pelvic surface
+BALL = 0.009        # m: the sacrum's ball: wider than any of the holes, smaller than the hollow of the pelvic surface
 RIM = 0.0008        # m: so far below the smooth outline a hole begins
 SHARE = 0.65        # the front hole's part of the way through the bone
 MARGIN = 0.0016     # m: painted is what lies this near the free space of a hole, so also a narrow margin round its rim
@@ -46,6 +51,16 @@ HOLES = {
     'sacrum.posterior_sacral_foramina': {'front': False, 'from': [0.0, 0.418, -0.908],
                                          'at': [((-24.4, 944.7, -55.3), 3.5), ((-17.0, 929.0, -67.8), 4.0), ((-15.2, 908.5, -78.9), 4.0), ((-15.8, 889.1, -80.9), 4.0)]},
 }
+# the transverse foramina: from where one looks into them (degrees forward of straight above, below nought: backward) and how
+# the tube runs; the axis: the middle of its hole on the body's right (mm)
+NECK = {'atlas': (15, -10), 'vertebra_c3': (12, -10), 'vertebra_c4': (12, 0), 'vertebra_c5': (15, 10), 'vertebra_c6': (15, 12), 'vertebra_c7': (28, 28)}
+AXIS = {'axis': (180 - 25, (-17.9, 1526.2, -14.0))}
+AXIS_BALL = 0.0045  # m
+BESIDE = 0.0012     # m: bone this near the tube is the hole's wall
+TALL = 0.0035       # m: and is painted this far up and down from the middle of the ring
+OPEN = 8e-6         # m2: a gap smaller than this is no hole
+OFF = 0.009         # m: the canal lies nearer the midline than this
+NECK_MARGIN = 0.0020
 NEAR_HOLE = 0.004   # m: the pocket of a hole lies this near its middle
 AROUND = 0.015      # m: and ends this near it
 STEP = 0.0003       # m: the points on the bone lie this close together
@@ -54,9 +69,9 @@ NEAR = 0.0015       # m: a point this far from the border counts for little when
 HOLD = 1e-3         # how much each corner's own distance counts beside the points
 
 
-def filled(v, f):
+def filled(v, f, ball=BALL):
     """The bone as cells: its lower corner (m) and which cells lie inside (a column passes the skin an even number of times)."""
-    pad = int(np.ceil(BALL / CELL)) + 4
+    pad = int(np.ceil(ball / CELL)) + 4
     lo = v.min(0) - pad * CELL
     n = np.ceil((v.max(0) - lo) / CELL).astype(int) + pad
     e = np.zeros((n[0], n[1], n[2] + 1), np.int16)
@@ -107,6 +122,48 @@ def pockets(v, f):
     return out, depth_at
 
 
+def tubes(v, f, tilt):
+    """The transverse foramina of one vertebra, right and left: the tube through which light falls, seen `tilt` degrees forward
+    of straight above, where bone stands right beside it."""
+    t = np.radians(tilt)
+    way = np.array([0, np.cos(t), np.sin(t)])
+    turn = np.stack([[1.0, 0, 0], np.cross(way, [1.0, 0, 0]), way], 1)
+    lo, bone = filled(v @ turn, f, BESIDE)
+    lab, n = ndi.label(~bone.any(2))
+    out = []
+    for j in range(1, n + 1):
+        hole = lab == j
+        x, y = np.argwhere(hole).mean(0)
+        if j == lab[0, 0] or hole.sum() * CELL ** 2 < OPEN or abs(lo[0] + (x + 0.5) * CELL) < OFF:
+            continue
+        out_of, back = ndi.distance_transform_edt(~hole, return_indices=True)
+        wall = np.argwhere(~hole & (out_of * CELL < BESIDE) & bone.any(2))
+        low = bone[tuple(wall.T)].argmax(1)
+        high = bone.shape[2] - 1 - bone[tuple(wall.T)][:, ::-1].argmax(1)
+        a = np.arctan2(wall[:, 1] - y, wall[:, 0] - x)                # the ring's middle goes gently up and down round the hole
+        wave = np.stack([np.ones(len(a)), np.cos(a), np.sin(a), np.cos(2 * a), np.sin(2 * a)], 1)
+        w = 1.0 / (high - low + 1)
+        middle = wave @ np.linalg.lstsq(wave * w[:, None], (low + high) / 2 * w, rcond=None)[0]
+        low, high = (np.clip(h, middle - TALL / CELL, middle + TALL / CELL) for h in (low, high))
+        edge = np.stack([back[0][tuple(wall.T)], back[1][tuple(wall.T)]], 1)      # (the tube's own cell next to that bone)
+        cells = np.concatenate([np.column_stack([np.repeat(e[None], len(z), 0), z]) for e, z in zip(edge, (np.arange(p, q + 0.5) for p, q in zip(low, high)))])
+        out.append((lo + (np.unique(np.round(cells), axis=0) + 0.5) * CELL) @ turn.T)
+    assert len(out) == 2, f'{len(out)} holes'
+    return sorted(out, key=lambda p: p[:, 0].mean())
+
+
+def bent(v, f, middle):
+    """The transverse foramina of the axis, right and left."""
+    lo, bone = filled(v, f, AXIS_BALL)
+    far = ndi.distance_transform_edt(~bone) * CELL > AXIS_BALL
+    closed = bone | (ndi.distance_transform_edt(~far) * CELL > AXIS_BALL)
+    lab, _ = ndi.label(closed & ~bone & (ndi.distance_transform_edt(closed) * CELL > RIM))
+    p = lo + (np.argwhere(lab > 0) + 0.5) * CELL
+    name = lab[lab > 0]
+    near = [int(np.argmin(np.linalg.norm(p - np.array([s * middle[0], *middle[1:]]) / 1000, axis=1))) for s in (1, -1)]
+    return [p[name == name[j]] for j in near]
+
+
 def points_on(v, f):
     """Points STEP apart all over these triangles: their triangle, their weights at its corners, the area each stands for."""
     tri, w, a = [], [], []
@@ -121,7 +178,7 @@ def points_on(v, f):
     return np.concatenate(tri), np.concatenate(w), np.concatenate(a)
 
 
-def paint(bone, holes):
+def paint(bone, holes, margin):
     """The painted area of one level: a number at each point of the bone (below nought inside), its size and what it misses
     (mm2), and the points looked at: where they are, how near a hole and which, how the bone faces there."""
     v, f = bone['v'], bone['f']
@@ -134,7 +191,7 @@ def paint(bone, holes):
     gap = np.stack([t.query(p, distance_upper_bound=ROUND)[0] for t in trees])
     k = gap.min(0) < ROUND
     tri, w, a, p, gap = tri[k], w[k], a[k], p[k], gap[:, k]
-    inside = gap.min(0) < MARGIN
+    inside = gap.min(0) < margin
     d = np.empty(len(p))
     d[inside], d[~inside] = -cKDTree(p[~inside]).query(p[inside])[0], cKDTree(p[inside]).query(p[~inside])[0]
     used, c = np.unique(f[take], return_inverse=True)
@@ -155,36 +212,51 @@ def paint(bone, holes):
     return out, a[drawn].sum() * 1e6, a[drawn != inside].sum() * 1e6, (p, gap.min(0), gap.argmin(0), normal[tri])
 
 
-def spots(points, depth_at, n):
-    """For each hole the place for its name: on the margin, where it is farthest from the midline, so that the name beside it
-    covers no hole; and how the face of the bone lies round it: [x, y, z, direction]."""
+def spots(points, outside, n, margin, way):
+    """For each hole the place for its name: on the margin, below and away from the midline as the landmark's own view shows it,
+    so that the name beside it covers no hole; and how the face of the bone lies round it: [x, y, z, direction]. The first one
+    gets the name in that view: the uppermost hole on the right of the picture, where there is most room."""
     p, gap, hole, normal = points
-    outside = depth_at(p) < RIM
+    down = np.array([0, -abs(way[2]), way[1] * np.sign(way[2])])
     out = []
     for h in range(n):
-        ring = outside & (hole == h) & (gap > MARGIN)
-        margin = np.where(outside & (hole == h) & (gap < 0.7 * MARGIN))[0]
-        k = margin[np.argmax(np.abs(p[margin, 0]))]
-        way = normal[ring].mean(0)
-        out.append([*B.r5(p[k]), *[round(float(x), 3) for x in way / np.linalg.norm(way)]])
-    return out
+        ring = outside & (hole == h) & (gap > margin)
+        rim = np.where(outside & (hole == h) & (gap < 0.7 * margin))[0]
+        place = p[rim] - p[rim].mean(0)
+        k = rim[np.argmax(0.5 * np.sign(p[rim, 0].mean()) * place[:, 0] + 0.87 * place @ down)]
+        face = normal[ring].mean(0)
+        out.append([*B.r5(p[k]), *[round(float(x), 3) for x in face / np.linalg.norm(face)]])
+    first = next(a for a in out if a[0] * way[2] > 0)
+    out.remove(first)
+    return [first[:3] + [round(float(x), 3) for x in way], *out]
+
+
+def measured(bone):
+    """What is painted on one bone: {landmark: (its holes, the direction from which it is seen, margin, which points lie outside)}."""
+    m = B.meshes(HOME, 'full')[bone]
+    if bone == 'sacrum':
+        holes, depth_at = pockets(m['v'], m['f'])
+        return {k: (holes[k], np.array(h['from']), MARGIN, lambda points: depth_at(points[0]) < RIM) for k, h in HOLES.items()}
+    tilt = np.radians((NECK.get(bone) or AXIS[bone])[0])
+    way = np.array([0, np.cos(tilt), np.sin(tilt)])
+    holes = tubes(m['v'], m['f'], NECK[bone][1]) if bone in NECK else bent(m['v'], m['f'], AXIS[bone][1])
+    return {f'{bone}.transverse_foramen': (holes, way, NECK_MARGIN, lambda points: points[3] @ way > 0.35)}
 
 
 def main():
-    full = B.meshes(HOME, 'full')[BONE]
-    holes, depth_at = pockets(full['v'], full['f'])
-    done = {}
-    for k, h in HOLES.items():
-        facing = np.array(h['from']) / np.linalg.norm(h['from'])
-        mark = done[k] = {}
-        for lv in B.LEVELS:
-            bone = B.meshes(HOME, lv)[BONE]
-            g, size, missed, points = paint(bone, holes[k])
-            mark[lv] = region_from_field(bone, g / np.abs(g).max(), soft_mm=1000)
-            print(f'{k} {lv}: {size:.0f} mm2 at {len(holes[k])} holes, missed {missed:.0f}')
-            if lv == 'full':
-                mark['mm2'], mark['a'] = round(size), spots(points, depth_at, len(holes[k]))
-        mark['n'] = [round(float(x), 3) for x in facing]
+    done, of = {}, {}
+    for bone in sys.argv[1:] or ['sacrum', *AXIS, *NECK]:
+        for k, (holes, way, margin, outside) in measured(bone).items():
+            way = way / np.linalg.norm(way)
+            mark, of[k] = done.setdefault(k, {}), bone
+            for lv in B.LEVELS:
+                m = B.meshes(HOME, lv)[bone]
+                g, size, missed, points = paint(m, holes, margin)
+                mark[lv] = region_from_field(m, g / np.abs(g).max(), soft_mm=1000)
+                print(f'{k} {lv}: {size:.0f} mm2 at {len(holes)} holes, missed {missed:.0f}')
+                if lv == 'full':
+                    mark['mm2'], mark['a'] = round(size), spots(points, outside(points), len(holes), margin, way)
+            mark['n'] = [round(float(x), 3) for x in way]
     for rid in B.BONE_REGIONS:
         _, home = B.model_paths(rid)
         if not os.path.exists(os.path.join(B.ROOT, home, 'landmark_regions.json')):
@@ -193,16 +265,17 @@ def main():
         mine = [l for l in L['landmarks'] if l['id'] in done]
         if not mine:
             continue
-        for lv in B.LEVELS:                                           # (the marks fit only the same triangles)
-            a, b = B.meshes(HOME, lv)[BONE], B.meshes(rid, lv)[BONE]
-            if a['f'].shape != b['f'].shape or (a['f'] != b['f']).any() or np.abs(a['v'] - b['v']).max() > 1e-6:
-                sys.exit(f'{rid}: another sacrum on level {lv}')
+        for bone in {of[l['id']] for l in mine}:
+            for lv in B.LEVELS:                                       # (the marks fit only the same triangles)
+                a, b = B.meshes(HOME, lv)[bone], B.meshes(rid, lv)[bone]
+                if a['f'].shape != b['f'].shape or (a['f'] != b['f']).any() or np.abs(a['v'] - b['v']).max() > 1e-6:
+                    sys.exit(f'{rid}: another {bone} on level {lv}')
         for l in mine:
-            new = done[l['id']]
+            new, bone = done[l['id']], of[l['id']]
             R['marks'][l['id']].update({x: new[x] for x in (*B.LEVELS, 'mm2', 'a')})
             l['p'], l['n'] = new['a'][0][:3], new['n']
             l.pop('raw_gap_mm', None)
-            l['lod_gap_mm'] = {lv: round(float(B.trimesh.proximity.closest_point(B.meshes(rid, lv)[BONE]['mesh'], [l['p']])[1][0]) * 1000, 2) for lv in ('medium', 'low')}
+            l['lod_gap_mm'] = {lv: round(float(B.trimesh.proximity.closest_point(B.meshes(rid, lv)[bone]['mesh'], [l['p']])[1][0]) * 1000, 2) for lv in ('medium', 'low')}
         one_line = open(os.path.join(B.ROOT, home, 'landmarks.json'), encoding='utf-8').read().count('\n') < 2
         (B.write if one_line else B.write_landmarks)(L, f'{home}/landmarks.json')
         B.write(R, f'{home}/landmark_regions.json')
