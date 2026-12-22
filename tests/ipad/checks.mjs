@@ -54,8 +54,10 @@ async function openNotePage( t, kind ) {
 // Every question that highlights something, measured (seen_fn.mjs), in every region with all its layers (where most is
 // covered) and, for the parts, in every cut view (where only the area counts: a cut view shows each part as its builder
 // set it, a thin shell of bone with an enlarged piece beside it). What lies under a bar or the panel does not count.
-// (200 px2, as for a place: the vomer seen from the front in the nose has 240, and she makes it out at once)
-const SEEN_PART = 0.25, SEEN_PART_PX = 200, SEEN_PLACE_PX = 200;
+const SEEN_PART = 0.25, SEEN_PART_PX = 250, SEEN_PLACE_PX = 200;
+// a part that shows less by nature: the vomer stands edge on in the nose, and from the front, where it is made out at once, it
+// has 240 px2 (from below the neck's windpipe and gullet cover it)
+const SEEN_LESS = { vomer: 200 };
 async function seenIn( t, places ) {
   const views = await t.page.evaluate( () => {
     const all = window.__skull?.registry?.regions || [], ORDER = [ 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
@@ -64,7 +66,7 @@ async function seenIn( t, places ) {
     return { regions: own.filter( ( r ) => ! r.cut_of ).map( ( r ) => 'mix-' + r.id + '--' + [ 'bone', ...soft( r.id ) ].join( '-' ) ), cuts: own.filter( ( r ) => r.cut_of ).map( ( r ) => r.id ) };
   } );
   t.ok( views.regions.length >= 6 && views.cuts.length >= 7, 'the regions and the cut views are listed (' + views.regions.length + ', ' + views.cuts.length + ')' );
-  const small = ( r, cut = false ) => ( places ? r.px < SEEN_PLACE_PX : r.px < SEEN_PART_PX || ! cut && r.share < SEEN_PART );
+  const small = ( r, cut = false ) => ( places ? r.px < SEEN_PLACE_PX : r.px < ( SEEN_LESS[ r.item ] ?? SEEN_PART_PX ) || ! cut && r.share < SEEN_PART );
   const list = ( rows ) => rows.slice( 0, 8 ).map( ( r ) => r.item + ' ' + r.px + ' px2' + ( r.share === null ? '' : ' ' + Math.round( r.share * 100 ) + '%' ) ).join( ' | ' );
   const one = async ( id ) => {
     const { ctx, page } = await t.open( '?section=' + id );

@@ -12,40 +12,50 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
   const app = window.skullApp, f = app.review, e = f.engine, v = app.viewer, lm = app.landmarks;
   for ( let i = 0; i < 200 && ! v.treesReady; i ++ ) await new Promise( ( r ) => setTimeout( r, 100 ) );
   if ( places ) for ( const level of [ 'full', 'medium', 'light' ] ) await lm.regions.loadLevel( level ).catch( () => {} );
-  const S = places ? 2 : 4, c = v.canvas.getBoundingClientRect(), W = Math.round( c.width / S ), H = Math.round( c.height / S );
+  const c = v.canvas.getBoundingClientRect();
   const bars = [ '#review-panel', '#topbar', '#layer-bar', '#cut-bar', '#parts-tab' ].map( ( s ) => document.querySelector( s ) ).filter( ( x ) => x && x.offsetParent !== null || x && getComputedStyle( x ).position === 'fixed' && ! x.hidden )
     .map( ( x ) => x.getBoundingClientRect() ).filter( ( b ) => b.width && b.height );
-  const under = ( x, y ) => { const X = c.left + ( x + .5 ) * S, Y = c.top + ( y + .5 ) * S; return bars.some( ( b ) => X >= b.left && X <= b.right && Y >= b.top && Y <= b.bottom ); };
-  const small = new THREE.WebGLRenderTarget( W, H, { stencilBuffer: true, depthBuffer: true } );
-  const frame = () => {
+  const under = ( x, y, S ) => { const X = c.left + ( x + .5 ) * S, Y = c.top + ( y + .5 ) * S; return bars.some( ( b ) => X >= b.left && X <= b.right && Y >= b.top && Y <= b.bottom ); };
+  // a picture of the screen in which one point stands for S x S px. The small one does for nearly all; a part with fewer than
+  // FEW points of its own in it (a nerve as thin as a hair) is measured again in one of the screen's own size
+  const SMALL = places ? 2 : 4, FEW = 8, pictures = new Map();
+  const picture = ( S ) => {
+    if ( ! pictures.has( S ) ) {
+      const W = Math.round( c.width / S ), H = Math.round( c.height / S );
+      pictures.set( S, { S, W, H, target: new THREE.WebGLRenderTarget( W, H, { stencilBuffer: true, depthBuffer: true } ) } );
+    }
+    return pictures.get( S );
+  };
+  const frame = ( { W, H, target } ) => {
     const r = v.renderer, was = r.getRenderTarget(), colour = r.getClearColor( new THREE.Color() ), alpha = r.getClearAlpha(), b = new Uint8Array( W * H * 4 );
-    r.setClearColor( 0x000000, 0 ); r.setRenderTarget( small ); r.clear( true, true, true );
+    r.setClearColor( 0x000000, 0 ); r.setRenderTarget( target ); r.clear( true, true, true );
     v.camera.updateMatrixWorld(); r.render( v.scene, v.camera );
-    r.readRenderTargetPixels( small, 0, 0, W, H, b );
+    r.readRenderTargetPixels( target, 0, 0, W, H, b );
     r.setRenderTarget( was ); r.setClearColor( colour, alpha );
     return b;
   };
   // the small picture is linear light: compared as the eye sees it
   const eye = Float32Array.from( { length: 256 }, ( _, i ) => { const x = i / 255; return 255 * ( x <= 0.0031308 ? 12.92 * x : 1.055 * x ** ( 1 / 2.4 ) - 0.055 ); } );
   const differ = ( a, b, i ) => Math.max( Math.abs( eye[ a[ i ] ] - eye[ b[ i ] ] ), Math.abs( eye[ a[ i + 1 ] ] - eye[ b[ i + 1 ] ] ), Math.abs( eye[ a[ i + 2 ] ] - eye[ b[ i + 2 ] ] ) ) > 14;
-  const measure = ( view ) => {
-    const marked = frame();
-    let plain, shape = null;
+  const measure = ( view, at = picture( SMALL ) ) => {
+    const { S, W, H } = at, marked = frame( at );
+    let plain, shape = null, markAgain = null;
     if ( places ) {
       const paint = lm.relationPaint, was = paint?.colours;
       if ( ! was ) return { item: view.item, px: 0, share: null, under: 0 };
       paint.colours = new Map( [ ...was.keys() ].map( ( id ) => [ id, '#1f5aff' ] ) ); lm.sync();
-      plain = frame();
+      plain = frame( at );
       paint.colours = was; lm.sync();
     } else {
       const own = new Set( view.mark.parts.map( ( p ) => v.parts.get( f.modelPart( p ) )?.mesh ).filter( Boolean ) ), hid = [];
       v.scene.traverse( ( o ) => { if ( ( o.isMesh || o.isLine || o.isPoints || o.isSprite ) && o.visible !== own.has( o ) ) { hid.push( [ o, o.visible ] ); o.visible = own.has( o ); } } );
-      shape = frame();
+      shape = frame( at );
       for ( const [ o, was ] of hid ) o.visible = was;
       const tints = v._tints, through = v._through;
       v.setTints( null );
-      plain = frame();
-      if ( now && tints ) v.setTints( new Map( [ ...tints ].map( ( [ id, tone ] ) => [ id, '#' + tone.base.getHexString() ] ) ), { through } );
+      plain = frame( at );
+      markAgain = () => tints && v.setTints( new Map( [ ...tints ].map( ( [ id, tone ] ) => [ id, '#' + tone.base.getHexString() ] ) ), { through } );
+      if ( now ) markAgain();
     }
     // all: the points of the part's own shape (a landmark: of its paint); own: those marked; seen: every point marked, the
     // outline round the part too (a thin nerve is little else)
@@ -53,15 +63,15 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
     for ( let k = 0, i = 0; k < W * H; k ++, i += 4 ) {
       const on = differ( marked, plain, i ), inside = shape ? shape[ i + 3 ] >= 128 : on;
       if ( ! on && ! inside ) continue;
-      const off = under( k % W, H - 1 - Math.floor( k / W ) );
+      const off = under( k % W, H - 1 - Math.floor( k / W ), S );
       if ( inside ) { all ++; if ( off ) hidden ++; else if ( on ) own ++; }
       if ( on && ! off ) seen ++;
     }
-    // (a nerve thinner than a point of the small picture has almost no shape there, of one point or none: its outline tells)
-    const thin = all < 8;
-    return { item: view.item, px: seen * S * S, share: shape ? ( thin ? Number( seen > 0 ) : own / all ) : null, under: all ? hidden / all : 0 };
+    if ( shape && S > 1 && all < FEW ) { markAgain(); return measure( view, picture( 1 ) ); }
+    return { item: view.item, px: seen * S * S, share: shape ? ( all ? own / all : 0 ) : null, under: all ? hidden / all : 0 };
   };
-  if ( now ) { const view = f.currentView(); const out = view?.mark ? [ measure( view ) ] : []; small.dispose(); return out; }
+  const dispose = () => { for ( const { target } of pictures.values() ) target.dispose(); };
+  if ( now ) { const view = f.currentView(); const out = view?.mark ? [ measure( view ) ] : []; dispose(); return out; }
   const fly = v.flyTo, rows = [], done = new Set(), layerOf = ( id ) => v.parts.get( id )?.def.layer || 'bone';
   v.flyTo = ( to, ms, ...rest ) => fly.call( v, to, 0, ...rest );
   v.suspended = true;
@@ -78,7 +88,7 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
   } finally {
     f.unmark(); f.model.endQuestion();
     if ( layer ) v.setLayerOff( layer, false );
-    v.flyTo = fly; v.suspended = false; small.dispose();
+    v.flyTo = fly; v.suspended = false; dispose();
   }
   return rows;
 };
