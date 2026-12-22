@@ -238,6 +238,10 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
   position: absolute; z-index: 5; background: var(--panel-solid); border: 1px solid var(--line); border-radius: var(--r);
   box-shadow: var(--shadow); animation: pop-in var(--t-pop) var(--ease-out); transform-origin: var(--pop-o, 50% 0);
 }
+/* a menu, strip or panel opens over everything else on the page. At 5 it lay under the full 3D view (7: a menu
+   opened there could not be seen at all), under the small 3D window and with the scroll handle drawn across it (6).
+   The selection's small bar keeps its own place on the sheet. */
+#note-page .np-pop:not(#np-sel) { z-index: 9; }
 .np-strip { display: flex; align-items: center; gap: 4px; padding: 8px; }
 .np-strip-group { display: flex; align-items: center; gap: 4px; }
 .np-choice { display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px; padding: 0; border-radius: 50%; }
