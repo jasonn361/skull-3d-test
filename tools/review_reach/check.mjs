@@ -7,7 +7,7 @@
 //
 // No browser: the page's own modules and files (tools/page_modules.mjs).
 // 1. Every view of the picker, both languages: no question and no item is left out by the engine; every item is listed
-//    under a region of the practice list and under a part she can practise; a group holds all its members.
+//    under a region of the practice list and under a part that can be practised; a group holds all its members.
 // 2. Every view: the day's new items, day after day, bring up every item.
 // 3. Each region with all its layers, and all regions with all layers, lived through with the app's own store and a
 //    fake clock, after a student answered every part in tests before the review asked about them: no pile of due parts,
@@ -26,7 +26,7 @@ const some = ( list ) => list.length + ' (' + list.slice( 0, 4 ).join( ', ' ) + 
 const DAY = 86400000;
 const at = ( day, hour = 12 ) => Date.parse( day + 'T00:00:00Z' ) + hour * 3600000;
 
-if ( dayDiff( PARTS_FROM, studyDay( Date.now(), null ) ) > 0 ) fail( 'js/questions.js', 'PARTS_FROM ' + PARTS_FROM + ' is a day to come: what she answers until then would not count' );
+if ( dayDiff( PARTS_FROM, studyDay( Date.now(), null ) ) > 0 ) fail( 'js/questions.js', 'PARTS_FROM ' + PARTS_FROM + ' is a day to come: an answer given until then would not count' );
 
 // ---- 1 and 2: every view
 const asked = new Set();
@@ -103,7 +103,7 @@ for ( const id of [ ...full, everything ] ) {
   for ( let d = 0; d < days; d ++ ) {
     const day = addDays( PARTS_FROM, d );
     let fresh = 0, due = 0;
-    // she opens the review three times that day: the morning's is left half way
+    // the student opens the review three times that day: the morning's is left half way
     for ( const [ hour, share ] of [ [ 8, 0.5 ], [ 13, 1 ], [ 20, 1 ] ] ) {
       clock.t = at( day, hour );
       const plan = runner.plan();

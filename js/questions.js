@@ -456,7 +456,7 @@ export class Engine {
     const top = this.items.get( id );
     return top ? ( top.type === 'landmark' || top.type === 'metatarsal' ? [] : this._of( id ) ) : this.members.has( id ) ? this._of( id ) : [];
   }
-  // The parts she can pick: the regions that hold items, then every part and group that is asked, in
+  // The parts to pick from: the regions that hold items, then every part and group that is asked, in
   // tree order, each with the layer it stands in (a single metatarsal is studied with its group)
   studyParts() {
     const out = [];
