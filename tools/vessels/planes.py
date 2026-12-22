@@ -537,7 +537,8 @@ def settle(za, objects, region, log=None):
     for n, (name, d) in enumerate(getattr(routes, 'DRAWN', {}).items()):  # (lines the source lacks: they come last, in this order)
         for k, way in enumerate(d['lines'], len(za[name]['lines']) if name in za else 0):
             Q = spline(way)
-            L.append({'obj': name, 'k': k, 'kind': kind(name), 'P0': Q, 'R0': np.full(len(Q), d.get('r', 0.0005)), 'len': float(arc(Q)[-1]),
+            r = np.atleast_1d(d.get('r', 0.0005))                         # (one radius, or those of its start and its end)
+            L.append({'obj': name, 'k': k, 'kind': kind(name), 'P0': Q, 'R0': np.linspace(r[0], r[-1], len(Q)), 'len': float(arc(Q)[-1]),
                       'ends': {}, 'rank': (False, -1.0, float(-n), name, -k), 'drawn': True})
     number = {f"{l['obj']}#{l['k']}": i for i, l in enumerate(L)}
     used = set()
@@ -682,7 +683,7 @@ def settle(za, objects, region, log=None):
 def settled(za, objects, region, work):
     """settle(), kept in WORK/settled.json until anything it reads has changed (it takes about a minute)."""
     f = FILES[region]
-    files = [os.path.join(HERE, n) for n in ('planes.py', 'clear.py', 'surf.py')] + [routes_path(region)]
+    files = [os.path.join(HERE, n) for n in ('planes.py', 'clear.py', 'surf.py', 'fingers.py')] + [routes_path(region)]
     models = f['bones'] + f.get('near_bones', []) + f['soft'] + f.get('near_muscles', []) + (f.get('nerves', []) if LAYER != 'nerve' else [])
     files += [os.path.join(ROOT, n if isinstance(n, str) else n[0]) for n in models]
     h = hashlib.sha1(json.dumps([[o, za[o]['lines']] for o in objects]).encode())
