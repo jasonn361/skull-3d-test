@@ -1,13 +1,17 @@
 """Step 2: nerve centre lines -> tubes, written as tools/muscles' raw.npz so the shared steps (decimate, bake, GLBs,
 checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRACT is set).
 
-1. Paths: Z-Anatomy's own centre lines (tools/nerves/dump_za.py), as drawn there.
+1. Paths: Z-Anatomy's own centre lines (tools/nerves/dump_za.py). In a region with a routes_<region>.py here, every
+   nerve then runs in the layer the textbook gives it: a stretch Z-Anatomy has in another layer is led along its
+   textbook course, and every line is moved, no further than needed, out of the bones, the muscles it only passes and the
+   other nerves (tools/vessels/planes.py, the same tool the vessels use; raw_report.json "_moved" lists what was moved).
 2. Thickness: Z-Anatomy draws most nerves 1 mm thick. Where two independent ultrasound reference studies agree on
    a nerve's cross-sectional area (CSA) at a level, the tube there gets the round diameter of that area,
    d = 2 sqrt(CSA / pi) (PROFILE, sources beside each entry); between levels it is interpolated along the height,
    and above a nerve's first level (its roots) Z-Anatomy's own radius is kept. Everything else keeps Z-Anatomy's.
-3. Nerves Z-Anatomy lacks are drawn from their textbook course (BUILT), placed on this model's own bones and
-   muscles (models/lower_limb, models/lower_limb_muscles), at Z-Anatomy's usual small-nerve thickness (1 mm).
+3. Nerves Z-Anatomy lacks are drawn from their textbook course ("built:<id>"), placed on this model's own bones and
+   muscles, at Z-Anatomy's usual small-nerve thickness (1 mm): the leg's in routes_leg.py (DRAWN), the others in
+   arm_build.py, head_build.py and trunk_build.py.
 
 Run: /tmp/bvenv/bin/python -I tools/nerves/build_paths.py [ZA_LINES_JSON] [WORKDIR]
 Out: WORKDIR/raw.npz (<part>__v, <part>__f), WORKDIR/raw_report.json (per part: its pieces, in vertex order),
@@ -62,11 +66,12 @@ PROFILE.update({
 })
 THIN = 0.0005   # Z-Anatomy's usual small-nerve radius (1 mm thick)
 REGION = os.environ.get('REGION', 'lower_limb')
+SIZED = set()   # the nerves whose lines carry their measured sizes already
 
 
 def profiled(name, line, k):
     a = np.array(line, dtype=float)
-    if k != 0 or name not in PROFILE:   # (k: 0 = the object's main, longest line)
+    if k != 0 or name not in PROFILE or name in SIZED:   # (k: 0 = the object's main, longest line)
         return a
     prof = PROFILE[name]
     ys = [y for y, _ in prof]
@@ -87,36 +92,38 @@ def profiled(name, line, k):
     return out
 
 
+def main_line(name):
+    """Which of an object's lines is the nerve itself: the longest."""
+    return max(range(len(za[name]['lines'])), key=lambda k: len(za[name]['lines'][k]))
+
+
+def takes(piece, obj, k):
+    """Whether a part's piece draws line k of the object ("Object": all its lines, "Object#0,1": only these)."""
+    o, _, only = piece.partition('#')
+    return o == obj and (not only or str(k) in only.split(','))
+
+
+MOVED = {}
+sys.path.insert(0, os.path.join(HERE, '..', 'vessels'))
+import clear, planes  # noqa: E402,E401
+if os.path.exists(planes.routes_path(REGION)):   # (the measured sizes first, so that the tube that is drawn finds its place)
+    pieces = [n for _, ps in PARTS for n in ps]
+    for name in clear.objects_of(PARTS):
+        km = main_line(name)
+        za[name]['lines'] = [profiled(name, l, 0 if k == km else 1).tolist() if any(takes(n, name, k) for n in pieces) else []
+                             for k, l in enumerate(za[name]['lines'])]
+        SIZED.add(name)
+    za, MOVED = planes.settled(za, clear.objects_of(PARTS), REGION, WORK)
+
+
 # ------------------------------------------------------------------ the model's own bones and muscles
 def glb(path):
     sc = trimesh.load(os.path.join(ROOT, path), process=False)
     return {n: g for n, g in sc.geometry.items()}
 
 
-if REGION == 'lower_limb':
-    MUS = glb('models/lower_limb_muscles/muscles_full.glb')
-    LMK = {}
-    for f in ('models/lower_limb/landmarks.json',):
-        for l in json.load(open(os.path.join(ROOT, f)))['landmarks']:
-            LMK.setdefault(l['id'], np.array(l['p']))
-elif REGION == 'upper_limb':
+if REGION == 'upper_limb':
     MUS = glb(os.environ.get('ARM_MUSCLES', 'models/upper_limb_muscles/muscles_full.glb'))
-
-
-def surface_points(mesh, facing=None, ylim=None):
-    v, n = np.asarray(mesh.vertices), np.asarray(mesh.vertex_normals)
-    keep = np.ones(len(v), bool)
-    if facing is not None:
-        keep &= n @ np.asarray(facing, float) > 0.5
-    if ylim is not None:
-        keep &= (v[:, 1] >= ylim[0]) & (v[:, 1] <= ylim[1])
-    return v[keep], n[keep]
-
-
-def nearest_on(line, p):
-    a = np.asarray(line)[:, :3]
-    i = int(np.argmin(np.linalg.norm(a - p, axis=1)))
-    return i, a[i]
 
 
 def spline(ctrl, step=0.002):
@@ -137,101 +144,8 @@ def with_r(pts, r=THIN):
     return np.concatenate([pts, np.full((len(pts), 1), r)], 1)
 
 
-def off_surface(mesh, p, mm=2.5):
-    """The point `mm` outside the mesh surface nearest to p."""
-    from scipy.spatial import cKDTree
-    key = id(mesh)
-    if key not in _TREES:
-        _TREES[key] = cKDTree(np.asarray(mesh.vertices))
-    _, i = _TREES[key].query(p)
-    n = np.asarray(mesh.vertex_normals)[i]
-    return np.asarray(mesh.vertices)[i] + n / np.linalg.norm(n) * mm / 1000
-
-
-_TREES = {}
-
-
-def built_lines():
-    sci = profiled('Sciatic nerve.r', za['Sciatic nerve.r']['lines'][0], 0)
-    pir, gmax, oi, gem = (MUS[k] for k in ('muscle.piriformis_r', 'muscle.gluteus_maximus_r', 'muscle.obturator_internus_r',
-                                           'muscle.superior_gemellus_r'))
-    med = np.array([1.0, 0, 0])   # (right side: medial = +x, posterior = -z)
-    # where the sciatic nerve passes the lower border of piriformis (greater sciatic foramen, infrapiriform part)
-    pv = np.asarray(pir.vertices)
-    low_pir = pv[pv[:, 1] < np.percentile(pv[:, 1], 15)]
-    i_exit = int(np.argmin([np.min(np.linalg.norm(low_pir - p[:3], axis=1)) for p in sci]))
-    E = sci[i_exit, :3]
-    r_sci = sci[i_exit, 3]
-    i_in = max(0, i_exit - 8)   # a little upstream, inside the pelvis (the plexus)
-    S = sci[i_in, :3]
-    out = {}
-    # inferior gluteal nerve (L5-S2): below piriformis, medial to the sciatic nerve, into the deep surface of gluteus
-    # maximus over its inferior third, about 5 cm from the tip of the greater trochanter (Wikipedia; TeachMeAnatomy)
-    gt = LMK['femur.greater_trochanter']
-    gv, gn = np.asarray(gmax.vertices), np.asarray(gmax.vertex_normals)
-    gy0, gy1 = gv[:, 1].min(), gv[:, 1].max()
-    deep = (gn @ np.array([0, 0, 1.0]) > 0.3) & (gv[:, 1] < gy0 + (gy1 - gy0) * 0.6)
-    dv = gv[deep]
-    dist = np.linalg.norm(dv - gt, axis=1)
-    e1 = E + med * (r_sci + 0.004) + np.array([0, 0.002, -0.003])
-    s1 = S + med * (r_sci + 0.003)
-    # entry points: it divides as soon as it leaves the foramen and fans into the deep surface (Gray's 1918; Wikipedia):
-    # three branches, 30-60 mm from the exit, one up and out, one out, one down and in (seen from behind)
-    near = dv[(np.linalg.norm(dv - e1, axis=1) > 0.03) & (np.linalg.norm(dv - e1, axis=1) < 0.06)]
-    picks = []
-    for want in (np.array([-0.6, 0.8, 0]), np.array([-1.0, 0.0, 0]), np.array([0.3, -0.95, 0])):
-        d = near - e1
-        d[:, 2] = 0
-        score = (d / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]) @ want
-        for q in picks:
-            score[np.linalg.norm(near - q, axis=1) < 0.015] = -9
-        picks.append(near[int(np.argmax(score))])
-    lines = []
-    for q in picks:
-        mid = off_surface(gmax, 0.5 * (e1 + q), 3.0)
-        lines.append(with_r(spline([s1, e1, mid, off_surface(gmax, q, 1.0)])))
-    print('exit to trochanter mm', round(float(np.linalg.norm(e1 - gt)) * 1000), 'exit', np.round(e1, 3))
-    print('inferior gluteal: entry points (mm from greater trochanter)', [round(float(np.linalg.norm(q - gt)) * 1000) for q in picks],
-          'from exit', [round(float(np.linalg.norm(q - e1)) * 1000) for q in picks])
-    out['inferior_gluteal'] = lines
-    # nerve to obturator internus (L5-S2): below piriformis, medial to the sciatic nerve; round the base of the ischial
-    # spine lateral to the pudendal nerve; back in through the lesser sciatic foramen; into the pelvic surface of
-    # obturator internus; on the way, a branch to the upper posterior surface of superior gemellus (Wikipedia; UAMS)
-    sp, ln = LMK['hip_bone.ischial_spine'], LMK['hip_bone.lesser_sciatic_notch']
-    e2 = E + med * (r_sci + 0.008) + np.array([0, -0.004, -0.002])
-    s2 = S + med * (r_sci + 0.006)
-    around = sp + np.array([-0.006, 0.002, -0.006])         # behind the base of the spine, on its lateral side
-    through = ln + np.array([0.004, 0, -0.004])
-    ov, on_ = np.asarray(oi.vertices), np.asarray(oi.vertex_normals)
-    pelvic = ov[(on_ @ med > 0.5) & (np.abs(ov[:, 1] - ln[1]) < 0.012)]
-    q = pelvic[np.argsort(np.linalg.norm(pelvic - ln, axis=1))][min(len(pelvic) - 1, len(pelvic) // 3)]
-    inside = through + med * 0.008 + np.array([0, 0, 0.006])
-    out['to_obturator_internus'] = [with_r(spline([s2, e2, around, through, inside, off_surface(oi, q, 1.0)]))]
-    gvv, gnn = np.asarray(gem.vertices), np.asarray(gem.vertex_normals)
-    post = gvv[(gnn @ np.array([0, 0, -1.0]) > 0.4)]
-    t = post[np.argmax(post[:, 1])] if len(post) else gvv[np.argmax(gvv[:, 1])]
-    out['to_superior_gemellus'] = [with_r(spline([around, 0.5 * (around + t) + np.array([0, 0, -0.003]), off_surface(gem, t, 1.0)]))]
-    # lateral sural cutaneous nerve (L4-S2): from the common fibular nerve in the popliteal fossa, down over the lateral
-    # head of gastrocnemius under the skin, to the skin of the upper lateral and back of the leg (Gray's 1918, UAMS)
-    cfn = profiled('Common fibular nerve.r', za['Common fibular nerve.r']['lines'][0], 0)
-    gas = MUS['muscle.gastrocnemius_r']
-    sv = np.asarray(gas.vertices)
-    start_i = int(np.argmin(np.abs(cfn[:, 1] - 0.505)))
-    st = cfn[start_i, :3]
-    ys = np.linspace(st[1] - 0.025, 0.30, 7)
-    ctrl = [st]
-    for y in ys:
-        band = sv[np.abs(sv[:, 1] - y) < 0.004]
-        if not len(band):
-            continue
-        p = band[np.argmax(band @ np.array([-0.75, 0, -0.66]))]   # the posterolateral edge of the lateral head
-        ctrl.append(off_surface(gas, p, 2.5))
-    out['lateral_sural_cutaneous'] = [with_r(spline(ctrl))]
-    return out
-
-
-if REGION == 'lower_limb':
-    BUILT = built_lines()
+if REGION == 'lower_limb':                       # (its drawn nerves: routes_leg.py DRAWN, in za already)
+    BUILT = {}
 elif REGION == 'upper_limb':
     sys.path.insert(0, HERE)
     import arm_build
@@ -298,23 +212,28 @@ raw, report, lines_out = {}, {}, {}
 for pid, pieces in PARTS:
     vs, fs, off, info, plines = [], [], 0, [], {}
     for name in pieces:
-        if name.startswith('built:'):
+        obj = name.partition('#')[0]
+        if name.startswith('built:') and name not in za:
             ls = BUILT[name[6:]]
+            source = [[name]] * len(ls)
         else:
-            km = max(range(len(za[name]['lines'])), key=lambda k: len(za[name]['lines'][k]))
-            ls = [profiled(name, l, 0 if k == km else 1) for k, l in enumerate(za[name]['lines']) if len(l) > 1]
+            km = main_line(obj)
+            keep = [k for k, l in enumerate(za[obj]['lines']) if len(l) > 1 and takes(name, obj, k)]
+            ls = [profiled(obj, za[obj]['lines'][k], 0 if k == km else 1) for k in keep]
+            source = [[f'{obj}#{k}'] for k in keep]
         plines[name] = [np.round(np.asarray(l), 6).tolist() for l in ls]
         n0 = 0
         for l in ls:
             v, f = tube(l)
             vs.append(v); fs.append(f + off); off += len(v); n0 += len(v)
         info.append({'object': name, 'vertices': int(n0), 'triangles': int(sum(len(x) for x in fs[-len(ls):])),
-                     'lines': len(ls), 'built': name.startswith('built:'), 'profiled': name in PROFILE})
+                     'lines': len(ls), 'from': source, 'built': name.startswith('built:'), 'profiled': obj in PROFILE})
     raw[pid + '__v'] = np.concatenate(vs)
     raw[pid + '__f'] = np.concatenate(fs).astype(np.int32)
     report[pid] = info
     lines_out[pid] = plines
 np.savez_compressed(os.path.join(WORK, 'raw.npz'), **raw)
+report['_moved'] = MOVED
 json.dump(report, open(os.path.join(WORK, 'raw_report.json'), 'w'), indent=1)
 json.dump(lines_out, open(os.path.join(WORK, 'lines.json'), 'w'))
 print('parts', len(PARTS), 'triangles', sum(len(raw[p + '__f']) for p, _ in PARTS), '->', WORK)
