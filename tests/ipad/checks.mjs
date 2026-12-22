@@ -2730,6 +2730,24 @@ export const CHECKS = [
         t.ok( r.on && r.moved > 0 && r.far <= most, `${ sel }: what covers it goes, no farther than ${ most } mm (${ r.moved } parts, ${ r.far.toFixed( 0 ) } mm)`, JSON.stringify( r ) );
         await t.shot( 'spreadtrunk-' + sel.replace( /\W/g, '-' ), page );
       }
+      // the plan of a broad muscle takes a while (several are made, the calmest is taken): the page draws and takes
+      // touches meanwhile. On 10.2.1 it stood still for one to two seconds. (Only the reckoning: no pictures drawn)
+      const held = await page.evaluate( async ( sels ) => {
+        const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), out = [], render = v.renderer.render;
+        v.renderer.render = () => {};
+        const seen = new PerformanceObserver( ( l ) => { for ( const e of l.getEntries() ) out[ out.length - 1 ].longest = Math.max( out[ out.length - 1 ].longest, Math.round( e.duration ) ); } );
+        for ( const sel of sels ) {
+          v.setApart( false, 0 ); await wait( 500 );
+          out.push( { sel, longest: 0, ms: 0 } );
+          if ( out.length === 1 ) seen.observe( { entryTypes: [ 'longtask' ] } );
+          const t0 = performance.now(); window.skullApp.pickFromList( sel );
+          for ( let i = 0; i < 800 && ! ( v._ap.id === sel && v._ap.plan && ! v._planJob ); i ++ ) await wait( 25 );
+          out[ out.length - 1 ].ms = Math.round( performance.now() - t0 ); await wait( 300 );
+        }
+        seen.disconnect(); v.renderer.render = render;
+        return out;
+      }, [ 'muscle.internal_intercostals_r', 'muscle.diaphragm', 'muscle.external_intercostals_l' ] );
+      t.ok( held.every( ( x ) => x.longest <= 400 ), 'the page is never held for long while a broad muscle\'s spread is worked out (at most 400 ms)', JSON.stringify( held ) );
       await ctx.close();
     },
   },
